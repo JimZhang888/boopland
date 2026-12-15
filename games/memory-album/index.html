@@ -5,39 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eee9db">
   <title data-i18n="memoryAlbum.title">相册翻翻</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6" data-load-images="#board image,#back-art"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="style.css">
+  <img hidden alt="" src="album-back.webp" id="back-art">
   <main class="desk">
     <nav class="nav">
-      <a class="nav-link" href="../../games.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M5 12h15"/></svg><span data-i18n="common.back">返回大厅</span></a>
-      <button class="nav-link" id="help" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9a2.6 2.6 0 0 1 5 .8c0 2.4-2.5 2.2-2.5 4.1m0 2.2v.15"/></svg><span data-i18n="memoryAlbum.help">玩法</span></button>
+      <a class="nav-link" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M5 12h15"/></svg><span data-i18n="common.back"></span></a>
+      <button class="nav-link" id="journey" data-i18n-title="trip.journey"><svg viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></svg><span data-i18n="trip.journey"></span></button>
+      <button class="nav-link" id="daily" data-i18n-title="trip.daily"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span data-i18n="trip.daily"></span></button>
+      <button class="nav-link" id="shelf" data-i18n-title="trip.shelf"><svg viewBox="0 0 24 24"><path d="M4 19V5q0-2 3-2h13v15H7q-6 1 0 3h13M9 3v9l3-2 3 2V3"/></svg><span data-i18n="trip.shelf"></span></button>
+      <button class="nav-link" id="pause" data-i18n-label="trip.pause" data-i18n-title="trip.pause"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9v6m6-6v6" stroke-width="2.5"/></svg><span data-i18n="trip.pause"></span></button>
+      <button class="nav-link" id="help" data-i18n-label="memoryAlbum.help" data-i18n-title="memoryAlbum.help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.6 2.6 0 0 1 5 .8c0 2.4-2.5 2.2-2.5 4.1m0 2.2v.15"/></svg><span data-i18n="memoryAlbum.help"></span></button>
     </nav>
     <div class="book">
       <section class="left-page" aria-labelledby="game-name">
         <header class="title-block">
-          <p class="destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="memoryAlbum.destination">江南 · 水乡速写</span></p>
+          <p class="destination" id="destination"></p>
           <h1 id="game-name" data-i18n="memoryAlbum.title">相册翻翻</h1>
         </header>
         <div class="postcard" aria-hidden="true">
-          <img src="canal.webp" alt="" draggable="false">
-          <svg class="postmark" viewBox="0 0 108 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M2 28q10-6 20-2t17 1m-35 7q10-5 19-1t15 0m-33 7q10-4 19 0t13 0"/>
-            <g transform="rotate(-14 68 37)"><circle cx="68" cy="37" r="31" stroke-dasharray="122 2 68 3"/><circle cx="68" cy="37" r="26" stroke-width=".9"/><path d="M44 35q17-7 24-16 9 10 24 15l-7 3-16-7-18 8zM53 38v9m8-12v12m14-13v12m7-10v10m-32 2 37-1m-29 6 19-1m-13-35 7-.2"/></g>
+          <svg viewBox="0 0 328 189" class="portrait" stroke="#644937" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none">
+            <defs>
+              <radialGradient id="coat" cx=".36" cy=".26" r=".73"><stop stop-color="#e4b783"/><stop offset=".76" stop-color="#bc8154"/><stop offset="1" stop-color="#9e6140"/></radialGradient>
+              <radialGradient id="cream"><stop stop-color="#fff6d9"/><stop offset="1" stop-color="#f4d4aa"/></radialGradient>
+              <linearGradient id="cloth" x2=".8" y2="1"><stop stop-color="#85a297"/><stop offset="1" stop-color="#437273"/></linearGradient>
+              <pattern id="fur" width="8" height="13" patternUnits="userSpaceOnUse"><path d="m1 4 1-2m4 7-1 2" stroke-width="1" opacity=".2"/></pattern>
+              <filter id="rough"><feTurbulence baseFrequency=".07" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter>
+            </defs>
+            <path d="M18 167q80-7 195-2t100 3M47 172l87 1m-54 4 24-1" opacity=".43" stroke-width="1"/>
+            <ellipse cx="143" cy="165" rx="103" ry="6" stroke="none" fill="#805134" opacity=".15"/>
+            <g filter="url(#rough)">
+              <path d="M76 148Q35 159 23 124q-2 36 54 39" fill="url(#coat)"/>
+              <path d="M60 161q-1-46 37-72l50 6q36 41 17 68Z" fill="url(#cloth)"/>
+              <path d="M52 152q5-36 31-44l10 11q-15 16-13 42l-19 2Z" fill="#d0a06b"/>
+              <path d="M57 143l18 5m-12-4 6-15 6 2-5 15m13-36q26 20 25 46m37-43 2 29" stroke="#805738" stroke-width="3"/>
+              <path d="M60 147l13 4m17-33q14 16 12 38" stroke="#ffe8b6" stroke-dasharray="2 4" stroke-width="1"/>
+              <path d="M92 101Q76 115 50 101l8 11-10 4q17 10 51-7m-10-14q28 12 65 0l-4 15-26 20-37-20z" fill="#ba5c42"/>
+              <path d="m93 109 32 14 24-17m-90 3 21 3" stroke="#f5cc88" stroke-width="2"/>
+              <g class="otter">
+                <path d="M73 62Q59 59 62 45q5-17 24-9m76 9q9-17 20-5 6 11-8 20" fill="url(#coat)"/>
+                <path d="M71 54q-6-18 10-12m86 5q12-11 9 3" fill="#8b5341"/>
+                <path id="head" d="M68 77Q65 42 95 28q12-6 29-7l-6-6q12 0 19 7l4-6 2 8q23 6 31 27t-3 38q-11 21-48 22-43 3-55-28l-5-6Z" fill="url(#coat)"/>
+                <use href="#head" fill="url(#fur)" stroke="none"/>
+                <path d="M83 85q0-13 22-12 23-21 45 0 24 0 19 15-10 21-43 21-35 1-43-24" fill="url(#cream)" stroke="none"/>
+                <path d="M103 48q4-5 9-3m33-1q6-1 8 3M80 60l4-6m-4 12 5-5m5-23 8-5m6-2 7-2m43 4 4 3" stroke-width="1.4"/>
+                <g class="eyes" fill="#3c3026">
+                  <ellipse cx="108" cy="61" rx="4.2" ry="5.5"/><ellipse cx="152" cy="59" rx="4" ry="5.3"/>
+                  <path d="M109 59h.5m43-2h.5" stroke="#fff9de" stroke-width="2.6"/>
+                </g>
+                <path d="M119 70q6-6 18-2 3 4-8 9-9-1-10-7" fill="#49312a"/>
+                <path d="M124 69h5" stroke="#eaa87d" stroke-width="1.3"/>
+                <path d="M129 77v4q-7 8-12 0m12 0q6 7 13-1m-17 6q4 7 9-1"/>
+                <path d="m99 79-30-5m30 10-35 2m35 3-22 6m76-19 28-8m-27 13 36-1m-36 6 26 5" stroke-width="1.15"/>
+                <path d="M93 72h8m58-3h5" stroke="#de8262" stroke-width="7" opacity=".7"/>
+              </g>
+              <g class="camera">
+                <path d="m99 133 6-9h14l5 6h34q7 0 7 5v24q0 4-5 4l-58 1q-7 0-7-6v-21Z" fill="#e2c58e"/>
+                <path d="m96 140 68-2v20l-68 2Z" fill="#385c57"/>
+                <rect x="149" y="132" width="9" height="4" rx="1" fill="#fff7d5"/>
+                <circle cx="133" cy="147" r="18" fill="#e2c88e"/><circle cx="133" cy="147" r="14" fill="#456766"/>
+                <circle cx="133" cy="147" r="9" fill="#283f45"/><path d="M126 145q1-4 5-5" stroke="#fffbe3" stroke-width="3"/>
+                <path d="M77 147q3 19 29 15 9-4 3-11 5-7-2-8 1-6-4-6-5-1-14 6m88-9q-5-6-10-1l-7 8q-6 2-2 8-4 5 2 8 13 9 23-11" fill="url(#coat)"/>
+                <path d="m107 143-6 2m8 6h-6m55-2 6-1m-5 8 5-3" stroke-width="1.2"/>
+              </g>
+            </g>
+            <path d="M198 39l4-14m4 19 14-10m-10 17 10-2" stroke="#c18c44" stroke-width="3"/>
           </svg>
+          <span id="keepsake"></span>
         </div>
         <section class="collection" aria-labelledby="collection-title">
-          <div class="section-line"><h2 id="collection-title" data-i18n="memoryAlbum.collection">我的相册</h2><span id="progress">0 / 6</span></div>
+          <div class="section-line"><h2 id="collection-title" data-i18n="memoryAlbum.collection"></h2><span id="progress"></span></div>
           <div id="pockets" class="pockets" aria-hidden="true"></div>
         </section>
         <div class="setup">
           <div class="modes" role="group" data-i18n-label="memoryAlbum.size" id="modes">
-            <button type="button" data-count="6"></button><button type="button" data-count="8"></button><button type="button" data-count="12"></button>
+            <button data-count="6"></button><button data-count="8"></button><button data-count="12"></button>
           </div>
-          <button class="new-game" id="new" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c5 0 6 10 11 10h3m-4-3 4 3-4 3M4 17h3c1.6 0 3-1.1 4.1-3m2-4c1.4-2 3-3 5-3h3m-4-3 4 3-4 3"/></svg><span data-i18n="memoryAlbum.newGame">重新洗牌</span></button>
+          <button id="free" class="new-game" data-i18n="trip.free"></button>
+          <button class="new-game" id="new"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span></span></button>
         </div>
       </section>
       <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -45,26 +94,36 @@
         <header class="board-heading">
           <h2 id="board-title"></h2>
           <div class="stats">
-            <div><span data-i18n="memoryAlbum.flips">翻牌</span><strong id="flips">0</strong></div>
-            <div><span data-i18n="memoryAlbum.best">最佳</span><strong id="best">—</strong></div>
+            <div><span data-i18n="memoryAlbum.flips"></span><strong id="flips"></strong></div>
+            <div><span data-i18n="memoryAlbum.best"></span><strong id="best"></strong></div>
+            <div><span data-i18n="trip.par"></span><strong id="par"></strong></div>
           </div>
         </header>
         <div id="play-area" class="play-area"><div id="board" class="board"></div></div>
-        <p class="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4zM14 6l4 4M4 16l4 4"/></svg><span id="message" role="status" aria-live="polite"></span></p>
+        <div class="foot">
+          <p class="status"><span id="message" role="status" aria-live="polite"></span></p>
+          <div class="assist">
+            <button id="quality-preview" class="new-game"><span data-i18n="trip.expose"></span> +4</button>
+            <button id="hint" class="new-game"><span data-i18n="trip.hint"></span> +2</button>
+          </div>
+          <div class="finish">
+            <button id="review" class="new-game" data-i18n="trip.review"></button>
+            <button id="next" class="new-game primary"></button>
+          </div>
+        </div>
       </section>
     </div>
   </main>
   <dialog id="rules" aria-labelledby="rules-title">
-    <h2 id="rules-title" data-i18n="memoryAlbum.help">玩法</h2>
-    <p data-i18n="memoryAlbum.instructions"></p>
-    <p data-i18n="memoryAlbum.scoring"></p>
-    <form method="dialog"><button class="new-game" data-i18n="memoryAlbum.close">回到相册</button></form>
+    <header><h2 id="rules-title"></h2><button id="close" data-i18n-label="memoryAlbum.close">×</button></header>
+    <div id="content"></div>
+    <footer id="footer"></footer>
   </dialog>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="art.js"></script>
-  <script src="./quality.js"></script>
-<script src="./notes.js"></script>
-<script src="game.js"></script>
+  <script src="notes.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>

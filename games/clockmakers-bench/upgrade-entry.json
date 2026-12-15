@@ -1,0 +1,26 @@
+{
+  "description": "挑齿轮、换层传动，校准双针的转向和圈数。完成 30 张维修单，再试每日单。",
+  "locales": {
+    "en": {
+      "description": "Fit gears across two layers and match both hands’ directions and turns in 30 repairs and a daily order."
+    },
+    "ja": {
+      "description": "二段の歯車で、二本の針の向きと回転数を合わせよう。修理は全30件。毎日の依頼も届くよ。"
+    },
+    "ko": {
+      "description": "두 층에 기어를 끼워 두 바늘의 방향과 회전 수를 맞추세요. 수리 주문 30건과 오늘의 주문이 기다려요."
+    },
+    "fr": {
+      "description": "Reliez deux étages de roues et réglez le sens et les tours des aiguilles dans 30 réparations et un défi quotidien."
+    },
+    "de": {
+      "description": "Verbinde zwei Zahnradebenen und stimme Richtung und Umdrehungen beider Zeiger ab. 30 Reparaturen und ein Tagesauftrag warten."
+    },
+    "es": {
+      "description": "Conecta dos niveles de engranajes y ajusta el sentido y las vueltas de las dos agujas en 30 encargos y un reto diario."
+    },
+    "pt-BR": {
+      "description": "Encaixe engrenagens em dois níveis e ajuste o sentido e as voltas dos ponteiros em 30 reparos e um desafio diário."
+    }
+  }
+}

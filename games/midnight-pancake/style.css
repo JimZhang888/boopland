@@ -86,3 +86,320 @@ html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .title h1{letter-spac
   .orders .recipe-item svg { width:34px; height:34px; }
   .orders .recipe-item span { font-size:12px; }
 }
+
+/* Five nights • kitchen tickets */
+.overlay { background:#f5eddddb; padding:6px; }
+.overlay-card { width:min(100%,514px); padding:18px 28px; }
+.overlay-card:focus { outline:none }
+.game-shell:not([data-state=ready]) .intro-art { display:none }
+.overlay-card .intro-art { height:112px; margin:12px auto }
+.overlay-card h2 { font-size:29px; text-wrap:balance }
+.overlay-card .intro-note { max-width:100%; font-size:13px; margin:10px 0; color:#635a4b; line-height:1.45 }
+.eyebrow { font:600 12px/1.45 var(--sans); letter-spacing:.5px }
+.overlay-foot { color:#73654d; font-size:12px; }
+.overlay-foot:empty { display:none }
+.quick-guide { padding:10px 4px; margin-bottom:12px; gap:6px; }
+.quick-guide b { color:#a46038 }
+#choices { display:grid; grid-template-columns:1.55fr 1fr; gap:10px; margin-top:12px }
+#choices button { padding:6px; min-height:46px; font:600 15px/1.25 var(--sans); overflow-wrap:anywhere }
+#other,#plan button { background:#fff6e4; border:1px solid #cdb796; border-radius:5px 8px 6px 7px; color:#644634 }
+#other:hover,#plan button:enabled:hover { background-color:#fae9cb; border-color:#97653e }
+#plan button[aria-pressed=true] { background:#e1ead6; border-color:#6a8159; color:#345531; box-shadow:inset 0 -2px #759366 }
+#plan button:disabled { opacity:.57; box-shadow:none }
+#plan { display:grid; gap:8px; border-block:1px dashed #cdb697; padding-block:9px; font-size:13px }
+#plan button { min-height:44px; padding:4px; font-size:13px; line-height:1.22 }
+.stock-line { display:flex; align-items:center; gap:6px }
+.stock-line img { width:41px; height:36px; object-fit:contain }
+#stock-label { margin-right:auto; font-weight:600 }
+#quantity { min-width:65px; font-size:17px; color:#744223; font-variant-numeric:tabular-nums }
+#plan .stock-line button { min-width:44px; font:22px var(--sans) }
+#flour, #equipment { display:grid; grid-template-columns:1fr 1.6fr; gap:6px }
+#equipment { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#equipment button { overflow-wrap:anywhere; text-wrap:balance }
+#supply, #receipt { font-size:12px; line-height:1.5; color:#655943; white-space:pre-line }
+#balance { font-weight:600; color:#526445 }
+#balance.short { color:#a54224 }
+#plan:not([hidden]) ~ #choices { margin-top:10px }
+#shell[data-state=plan] .ticket-top { display:none }
+#shell[data-state=plan] .eyebrow { margin-top:0 }
+#shell[data-state=finished] .eyebrow { margin-top:12px }
+#shell[data-state=ending] .overlay-card:before { content:''; display:block; height:106px; background:url("wrap.webp") center/contain no-repeat }
+#shell[data-state=ending] .ticket-top { display:none }
+.result-stats { margin:12px 0; padding:12px 0; gap:10px }
+.result-stats span { font-size:12px; overflow-wrap:anywhere }
+#restart { font-size:13px; min-height:44px; color:#845532 }
+.help-head { position:sticky; top:-22px; background:#fffaf0; z-index:1 }
+.reward { position:absolute; inset:0; margin:auto; height:1.5em; text-align:center; color:#ffe7a3; font:700 24px Georgia; pointer-events:none }
+.guest-avatar { background:#efe3c9; border:1px solid #ccb995; }
+.guest-avatar svg { transform-origin:50% 100%; animation:greet .6s ease both }
+.eyes { transform-origin:40px 38px; animation:blink 5s linear infinite }
+.order:nth-child(2) .eyes { animation-delay:1.5s }
+.order:nth-child(3) .eyes { animation-delay:2.8s }
+.worry,.delighted,.urgent .smile,.can-serve .smile { display:none }
+.urgent:not(.can-serve) .worry,.can-serve .delighted { display:block }
+.order.urgent .guest-avatar { background:#f6c6af }
+.order.can-serve .guest-avatar { background:#d5e8b8; transform:rotate(-6deg) }
+.order[data-type]:not([data-type=""]) .guest-info small { color:#9a5016; font-weight:700 }
+.order[data-type=rush] .guest-info small { color:#a13b20 }
+.order .guest-info small { font-size:12px; }
+.orders .order:not(.waiting) { background-image:url("../../assets/game-grain.svg") }
+.order.can-serve .guest-info small { color:#426f38!important }
+.recipe { gap:0 }
+.portion { display:flex; align-items:center; justify-content:center; min-width:0; gap:4px }
+.portion + .portion:before { content:'+'; color:#80461c; font:bold 19px/1 var(--sans); padding:0 4px }
+.recipe-item { position:relative; min-width:auto; border-radius:50% }
+.recipe-item.marked { background:#d6e7c8; box-shadow:0 0 0 2px #769261 }
+.recipe-item.marked:after { content:'✓'; position:absolute; bottom:-3px; right:-1px; font:bold 11px/13px var(--sans); color:white; width:13px; text-align:center; background:#476331; border-radius:50% }
+.portion.packed { opacity:.66 }
+.order[data-type=duo] .recipe-item span,.recipe:has(.recipe-item:nth-child(4)) .recipe-item span { display:none }
+.ingredient.added:enabled { background:#deebd1; border-color:#658749; box-shadow:inset 0 -3px #b4caa3 }
+.ingredient .check { right:1px; top:1px; font-size:14px; border-radius:50%; color:white; background:#506c40; width:18px }
+.ingredient:disabled { opacity:.8 }
+.ingredient.added:disabled { opacity:1 }
+.pan[data-stage=back] .topping.is-added { animation:scatter .26s ease-out }
+.heat-track { height:7px; background:#ddd1b6 }
+.heat-safe { background:#86a564 }
+.heat-pin { height:100%; width:3px; background:#462e21 }
+.pan[data-ready=true][data-ideal=false] .heat-fill { background:#c98043 }
+.pan[data-ready=true][data-ideal=false] .pan-status { color:#8b4826 }
+.pan-number b { color:#854b29 }
+.pan-number { color:#62503a }
+.pan.selected { box-shadow: inset 0 0 0 1px #ad754a }
+.stove-heading { font-family:var(--sans); font-weight:600 }
+#shell:not([data-state=playing]) .guest-avatar * { animation-play-state:paused }
+@keyframes greet { 0%{transform:translateY(15px) rotate(8deg)} 60%{transform:rotate(-6deg)} 100%{transform:rotate(0)} }
+@keyframes blink { 0%,91%,95%,100%{transform:scaleY(1)} 93%{transform:scaleY(.1)} }
+@keyframes scatter { from { opacity:.15; translate:0 -23px } to { opacity:1; translate:0 0 } }
+@media (min-width:701px) and (min-height:451px) {
+ .orders { padding:5px 1.4%; gap:11px }
+ .guest-avatar { width:56px; height:56px }
+ .order { padding-inline:11px }
+ .order .recipe-item span { font-size:11px }
+ .ingredient .ingredient-name { font-size:11px }
+ .pan-status { font-size:13px }
+ .footer, .footer>span, .stat>span { font-size:13px }
+ .stove-heading { font-size:15px }
+ .ledger { grid-template-columns:minmax(175px,1.45fr) repeat(4,1fr) }
+ .shift>div { white-space:normal }
+ .shift { min-width:0 }
+ .shift b { font-size:15px }
+}
+@media (min-width:701px) and (max-width:1160px) {
+ .orders .order .recipe-item span { display:none }
+ .orders .recipe-item svg { width:30px; height:30px }
+ .guest-avatar { width:45px; height:45px }
+ .guest-info b { font-size:14px }
+ .guest-row { gap:5px }
+}
+@media (max-width:700px) and (min-height:451px) {
+ .overlay { inset:64px 5px 5px }
+ .overlay-card { padding:16px }
+ .orders { gap:5px; }
+ .order { padding-inline:3px }
+ .order .guest-info small { font-size:10px; overflow-wrap:anywhere; margin:1px 0 0 }
+ .guest-info b { font-size:11px }
+ .guest-row { gap:2px }
+ .guest-avatar { width:36px; height:36px }
+ .wait-time { top:-7px; right:1px; font:600 10px var(--sans) }
+ .guest-info { padding-top:6px }
+ .portion { gap:1px }
+ .portion + .portion:before { font-size:13px; padding:0 1px }
+ .recipe-item svg { width:min(5.6vw,30px); height:27px }
+ .order:has(.recipe-item:nth-child(5)) .recipe-item svg { width:5vw }
+ .recipe-item.marked:after { font-size:9px; width:11px; line-height:11px }
+ .guest-info small { text-align:left }
+ .stove-heading { gap:6px }
+ .little-star { display:none }
+ .pan-status { font-size:10px; }
+ .title p { display:none }
+ .footer { font-size:11px }
+ .footer>span { font-size:10px }
+ .stat>span { font-size:10px }
+ .reward { font-size:18px }
+ html:not([lang="zh-CN"]) .guest-info b { display:none }
+ html:not([lang="zh-CN"]) .order .guest-info small { font-size:11px }
+ #shell[data-state=plan] .overlay-card { padding:13px }
+}
+@media (max-height:730px) {
+ .overlay-card { padding:14px 20px }
+ .overlay-card h2 { font-size:24px; }
+ .overlay-card .intro-art { height:74px; margin:8px auto }
+ .eyebrow, .overlay-card .intro-note { margin-block:7px; font-size:12px }
+ .ticket-top { display:none }
+ .overlay-foot { font-size:11px; margin-top:6px }
+ #plan { gap:5px; padding-block:6px }
+ #plan button { font-size:12px }
+ #supply,#balance { font-size:11px }
+}
+@media (max-width:380px) {
+ .overlay { top:54px; padding:3px }
+ .overlay-card { padding:12px 14px }
+ .overlay-card h2 { font-size:22px }
+ .overlay-card .intro-note { font-size:11px }
+ .overlay-card .intro-art { height:66px }
+ .eyebrow { font-size:11px }
+ .quick-guide { padding:7px 0; gap:3px; margin-bottom:7px }
+ #choices button { font-size:13px }
+ #choices { margin-top:7px }
+ .guest-avatar { width:31px; height:31px }
+ .guest-info b { font-size:10px }
+ .order .guest-info small { font-size:9px }
+ .guest-row { gap:2px }
+ .ingredient .check { font-size:12px; width:15px }
+ #plan .stock-line button { min-width:41px }
+ .stock-line img { display:none }
+ #plan button { font-size:11px }
+ #flour,#equipment { gap:4px }
+ .footer { font-size:10px }
+ .footer>span { font-size:9px }
+ .stove-heading { font-size:10px }
+ .stat>span { font-size:9px }
+ .pan-status { font-size:9px }
+}
+@media (max-height:450px) and (min-width:480px) {
+ .overlay { inset:48px 6px 3px; padding:3px }
+ .overlay-card { width:min(100%,680px); padding:10px 15px; display:grid; grid-template-columns:minmax(0,1fr) 34%; column-gap:16px; align-items:center; }
+ .overlay-card>* { grid-column:1 }
+ #choices { grid-column:2; grid-row:1/7; display:flex; flex-direction:column; margin:0 }
+ .overlay-card h2 { font-size:20px; letter-spacing:0 }
+ .eyebrow { font-size:10px; margin:0 0 2px }
+ .quick-guide { padding:5px 0; margin:0 }
+ .overlay-card .intro-note { font-size:11px; margin-block:4px }
+ .game-shell[data-state=paused] .overlay-card { max-width:540px }
+ #shell[data-state=plan] .overlay-card { grid-template-columns:minmax(0,1fr) 35%; column-gap:12px; padding:10px }
+ #shell[data-state=plan] #choices { grid-row:3/5; gap:4px }
+ #shell[data-state=plan] #choices button { font-size:13px; min-height:42px }
+ #shell[data-state=plan] h2 { display:none }
+ #shell[data-state=plan] .eyebrow { grid-column:2; grid-row:1 }
+ #shell[data-state=plan] .intro-note { grid-column:2; grid-row:2 }
+ #plan { grid-column:1; grid-row:1/6; gap:4px; padding:0; border:0 }
+ #plan button { font-size:11px; padding:2px; min-height:44px }
+ #supply,#balance { font-size:10px; line-height:1.3 }
+ .stock-line img { display:none }
+ #shell[data-state=finished] .eyebrow { margin:0 }
+ #shell[data-state=ending] .overlay-card:before { display:none }
+ #receipt { font-size:10px }
+ .result-stats { padding:5px 0; margin:5px 0; gap:6px }
+ .result-stats span { font-size:10px }
+ .overlay-foot:not(:empty) { display:block; font-size:10px; margin:0 }
+ #restart { margin-top:0 }
+ .portion { gap:0 }
+ .portion + .portion:before { font-size:11px; padding-inline:1px }
+ .order .guest-info small { font-size:10px }
+ .guest-info b { display:none }
+ .guest-row { gap:3px }
+ .order { padding:3px; gap:1px }
+ .order .recipe-item svg { width:17px; height:19px }
+ .recipe-item.marked:after { font-size:8px; width:10px; line-height:10px }
+ .guest-info { overflow-wrap:anywhere; line-height:1 }
+ .order .wait-time { top:0; right:3px; font:9px var(--sans) }
+ .guest-avatar { width:29px; height:29px }
+ .pan-status { font-size:9px }
+ .stove-heading { font-size:9px }
+ .reward { font-size:15px }
+ .shift>div { white-space:normal }
+ .shift small { display:none }
+ .action-row .primary { font-size:11px }
+ .prep-title { display:none }
+ .order .recipe { padding-top:9px }
+}
+@media (max-height:450px) and (min-width:780px) {
+ .order .recipe-item svg { width:21px; height:23px }
+ .guest-avatar { width:37px; height:37px }
+ .prep-title { display:flex }
+ .stove-heading { font-size:11px }
+ .pan-status { font-size:10px }
+ .order .guest-info small { font-size:11px }
+ .overlay-card h2 { font-size:23px }
+ #plan button,#shell[data-state=plan] .intro-note { font-size:12px }
+ #shell[data-state=plan] h2 { display:block; grid-column:2; grid-row:1; align-self:end; margin-top:25px }
+ #shell[data-state=plan] .eyebrow { align-self:start }
+}
+
+
+.ticket-title { display:flex; align-items:center; justify-content:center; gap:12px }
+#plan-face { display:none }
+#shell[data-state=plan] #plan-face { display:block; width:48px; border-radius:50%; overflow:hidden; background:#efe4cd; border:1px solid #b68959 }
+#equipment button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+.gear-art { width:48px; height:36px; flex-shrink:0 }
+.pan-number b { display:none }
+.pan-number { font-weight:bold; }
+.ingredient .ingredient-name { color:#533a22 }
+.ingredient.added:enabled { background-color:#e0ead8!important }
+.ingredient { transition:transform .16s,box-shadow .15s }
+.order .recipe-item { border-radius:8px }
+.order .portion { gap:6px }
+@media (max-width:700px), (max-height:450px) {
+ .order .portion { gap:1px }
+ #shell[data-state=plan] #plan-face { width:36px }
+}
+@media (max-height:660px) {
+ .gear-art { width:38px; height:28px }
+}
+@media (max-height:450px) and (min-width:480px) {
+ #shell[data-state=plan] .ticket-title { display:none }
+ #shell[data-state=plan] #plan-face { display:none }
+ .gear-art { display:none }
+}
+@media (min-height:380px) and (max-height:450px) and (min-width:780px) {
+ #shell[data-state=plan] .ticket-title { display:flex; grid-column:2; grid-row:1 }
+ .gear-art { display:block }
+}
+@media (min-width:701px) and (min-height:451px) and (max-height:770px) {
+ .prep { padding-block:10px }
+ .prep-title { margin-bottom:9px }
+ .prep-tip { min-height:24px; margin:7px 0; line-height:1.35 }
+ .pan-art { transform:scale(1.12) }
+}
+@media (min-width:701px) and (max-height:600px) and (min-height:451px) {
+ .prep-title,.prep-tip { display:none }
+ .prep { gap:7px; justify-content:center; padding:6px }
+ .game-shell { min-height:450px; gap:6px; grid-template-rows:44px 48px minmax(0,1fr) 20px; padding-block:7px }
+ .play-area { grid-template-rows:100px minmax(0,1fr); gap:6px }
+ .ledger { padding-block:3px }
+ .stat strong { font-size:20px }
+ .order { padding-block:2px; gap:2px }
+ .stove-note { display:none }
+ .overlay { inset-block:54px 4px }
+}
+
+
+/* Keep the queue legible when the landscape tickets become narrow. */
+.pan.selected:after { bottom:3px; left:4px; width:6px; height:6px; border-width:1px }
+.combo-line { bottom:0 }
+html:is(:lang(en),:lang(fr),:lang(de),:lang(es),:lang(pt-BR)) { --serif:Georgia,'Segoe UI',serif }
+html:not(:lang(zh-CN)) .title h1 { font-family:Georgia,"Segoe UI",serif }
+@media (min-width:701px) and (min-height:451px) {
+ .guest-avatar { width:49px; height:49px }
+ .pan-art { transform:none }
+}
+@media (max-width:700px) and (min-height:451px) {
+ html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .title h1 { font-size:18px; line-height:1.14; text-wrap:balance }
+}
+@media (max-width:380px) {
+ html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .title h1 { font-size:16px; }
+}
+@media (max-height:450px) and (min-width:480px) {
+ .topbar .back { min-height:38px }
+ .order .guest-info small { font-size:10px; }
+ .order .recipe { padding-top:6px }
+}
+@media (max-height:450px) and (max-width:779px) and (min-width:480px) {
+ .play-area { grid-template-columns:169px minmax(0,1fr); gap:6px }
+ .order .guest-info small { font-size:9px; }
+ .order .recipe-item svg { width:16px; height:18px }
+ .pan-status { font-size:9px; line-height:1.1 }
+ .order .guest-info { font-size:9px }
+ .order .guest-avatar { width:28px; height:28px }
+ .kitchen { gap:5px }
+ .order .wait-time { font-size:9px }
+ .ingredient .ingredient-name { font-size:9px!important }
+}
+@media (min-width:1161px) {
+ html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .order .recipe-item span { display:none }
+}
+
+
+.pan .turner { display:none }
+.pan[data-stage=front][data-ready=true] .turner { display:block; animation:lift .28s ease-out }
+@keyframes lift { from { translate:11px -14px; opacity:0 } to { translate:0 0; opacity:1 } }

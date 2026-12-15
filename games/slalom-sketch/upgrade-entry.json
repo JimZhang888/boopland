@@ -1,0 +1,12 @@
+{
+  "description": "在十二条雪道间压刃过门，抢穿金旗加速，和自己的影子竞逐巡回杯与每日赛。",
+  "locales": {
+    "en": { "description": "Carve through 12 pistes, take gold gates for speed and chase your ghost in cups and daily races." },
+    "ja": { "description": "12の雪道で旗門を抜け、金旗で加速。カップ戦や日替わりコースで自分のゴーストに挑もう。" },
+    "ko": { "description": "12개 코스에서 금색 기문으로 가속하고 컵 대회와 일일 경기에서 자신의 고스트를 앞질러 보세요." },
+    "fr": { "description": "Slalomez sur 12 pistes, accélérez aux portes dorées et défiez votre fantôme en coupe ou sur le tracé du jour." },
+    "de": { "description": "Fahre auf 12 Pisten durch goldene Tore für mehr Tempo und jage deinen Geist im Pokal und im Tagesrennen." },
+    "es": { "description": "Recorre 12 pistas, acelera en las puertas doradas y supera a tu fantasma en copas y carreras diarias." },
+    "pt-BR": { "description": "Desça 12 pistas, acelere nos portões dourados e desafie seu fantasma nas copas e na corrida diária." }
+  }
+}

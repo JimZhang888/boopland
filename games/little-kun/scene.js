@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (!window.LittleKun) return; // The shared loader owns failed-script retry.
   const forms = typeof Image !== 'function' ? [] : window.LittleKun.STAGES.map((_, index) => {
     const image = new Image();
     image.src = './fish' + index + '.webp';
@@ -7,6 +8,9 @@
   });
   const shoal = typeof Image === 'function' ? new Image() : null;
   if (shoal) shoal.src = './shoal.webp';
+  const guests = typeof Image === 'function' ? new Image() : null;
+  if (guests) guests.src = './visitors.svg';
+  if (shoal?.decode) window.BooplandLoader?.waitFor(Promise.all([shoal, guests, forms[0]].map(image=>image.decode())));
   // Source rectangles exclude the empty gutters between fish in the atlas.
   const species = [
     [26,22,321,120], [407,5,331,157], [32,172,308,158],
@@ -53,7 +57,18 @@
         const a = Math.random() * TAU, speed = 18 + Math.random() * 65;
         this.particles.push({ x: event.x, y: event.y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: .8, total: .8, radius: 2 + Math.random() * 3, color });
       }
-      if (label) this.particles.push({ x: event.x, y: event.y - 20, vx: 0, vy: -32, life: 1.1, total: 1.1, label, color });
+      // Merge overlapping catches in a single breath, keeping the fish visible.
+      if (label && event.type==='eat' && event.points) {
+        const group=this.particles.find(a=>a.label?.startsWith('+') && a.score && a.life>.68 &&
+          Math.hypot(a.x-event.x,a.y-event.y)*this.scale<80);
+        if(group) {
+          group.score+=event.points;
+          group.label='+'+group.score;
+          group.life=1;
+          label='';
+        }
+      }
+      if (label) this.particles.push({ x: event.x, y: event.y - 20, vx: 0, vy: -32, life: 1.1, total: 1.1, label, score:event.points, color });
       if (['evolve', 'surge', 'pearl'].includes(event.type)) this.rings.push({ x: event.x, y: event.y, life: 1.2, type: event.type });
       if (this.particles.length > 180) this.particles.splice(0, this.particles.length - 180);
     }
@@ -62,6 +77,12 @@
       // The fish may face left, but its eye and fins never turn upside down.
       const flip = Math.cos(angle) < 0; c.rotate(flip ? angle - Math.PI : angle); c.scale(flip ? -1 : 1, 1);
       const form = forms[shape];
+      if (!this.reduced.matches) c.rotate(Math.sin(phase) * (player ? .046 : .062));
+      if (!player && shape >= 6 && guests?.naturalWidth) {
+        c.shadowColor='#fff2ab'; c.shadowBlur=6;
+        c.drawImage(guests,0,(shape-6)*300,600,300,-1.5*r,-.75*r,3*r,1.5*r);
+        c.restore(); return;
+      }
       if (player && form?.naturalWidth) {
         const width = r * 2.7;
         const height = width * form.naturalHeight / form.naturalWidth;
@@ -69,7 +90,7 @@
         c.restore();
         return;
       }
-      if (!player && shoal?.naturalWidth) {
+      if (!player && shape < 6 && shoal?.naturalWidth) {
         const [sx, sy, sw, sh] = species[shape];
         const width = r * 2.44, height = width * sh / sw;
         c.globalAlpha = relation === 'peer' ? .7 : .96;
@@ -138,13 +159,89 @@
       c.fillStyle = '#8b402c'; c.font = 'bold ' + 9 / this.scale + 'px sans-serif';
       c.textAlign = 'center'; c.fillText('!', 0, s * .4); c.restore();
     }
+    currents(c, left, top) {
+      const g = this.game, band = g.won ? 1650 : 840, r = g.won ? 100 : 63;
+      const right = left + g.view.w;
+      c.save(); c.lineWidth = 1.2 / this.scale; c.lineCap = 'round';
+      for (let row = Math.floor((top-g.tide)/band); row <= Math.ceil((top+g.view.h-g.tide)/band); row++) {
+        const at = x => g.streamY(x) + row * band;
+        if (at(0)+r+50 < top || at(0)-r-50 > top+g.view.h) continue;
+        c.beginPath();
+        for(let x=left-40; x<right+40; x+=20) c.lineTo(x,at(x)-r);
+        for(let x=right+40; x>left-40; x-=20) c.lineTo(x,at(x)+r);
+        c.closePath(); c.fillStyle='#3b98ad2e'; c.fill(); c.strokeStyle='#396f815e'; c.stroke();
+        for (let j=-1;j<=1;j++) {
+          const shift = (this.reduced.matches ? 0 : g.time*85) + j*60;
+          for(let x=Math.floor((left-shift)/150)*150+shift; x<right+60; x+=150) {
+            const y = at(x)+j*r*.61;
+            c.save(); c.translate(x,y); c.rotate(Math.cos(x/225)*.21);
+            c.strokeStyle=j ? '#fffeea99' : '#39758594'; c.beginPath(); c.moveTo(-44,4);
+            c.quadraticCurveTo(-18,-2,8,0);
+            if (!j) { c.moveTo(0,-7); c.lineTo(10,0); c.lineTo(1,8); }
+            c.stroke(); c.restore();
+          }
+        }
+      }
+      c.restore();
+    }
+    visitorMark(c, f, w, h) {
+      const s = this.scale, dx = (f.x-this.camera.x)*s, dy = (f.y-this.camera.y)*s;
+      const k = Math.min(1, (w/2-17)/(Math.abs(dx)||1), (h/2-49)/(Math.abs(dy)||1));
+      c.save(); c.translate(this.camera.x + k*dx/s, this.camera.y + k*dy/s);
+      c.scale(1/s,1/s);
+      if (k < 1) {
+        c.rotate(Math.atan2(dy,dx));
+        c.fillStyle='#946224'; c.strokeStyle='#fff7dd'; c.lineWidth=1.5;
+        c.beginPath(); c.moveTo(12,0); c.lineTo(-1,7); c.lineTo(-1,-7); c.closePath(); c.fill(); c.stroke();
+        c.rotate(-Math.atan2(dy,dx));
+      } else c.translate(0,-f.radius*s*.74-9);
+      c.fillStyle='#ffda70'; c.strokeStyle='#86522a'; c.lineWidth=1.4;
+      c.beginPath(); c.moveTo(0,-8); c.quadraticCurveTo(2,-2,7,0); c.quadraticCurveTo(1,2,0,8);
+      c.quadraticCurveTo(-1,2,-7,0); c.quadraticCurveTo(-2,-1,0,-8); c.fill(); c.stroke();
+      c.restore();
+    }
+    traitMarks(c,p) {
+      const g=this.game, r=p.radius;
+      if (!g.traits.length) return;
+      c.save(); c.translate(p.x,p.y); c.rotate(p.angle);
+      if(Math.cos(p.angle)<0) c.scale(1,-1);
+      c.lineWidth=Math.max(1/this.scale,r*.023); c.lineCap='round';
+      // Long trailing filaments for the wake, a pair of swept wings for the dash.
+      if(g.traits.includes(0)) {
+        c.strokeStyle='#427579';
+        for(const sign of [-1,1]) {
+          const bend = sign*r*.5 + r*Math.sin(g.time*4)*.14;
+          c.beginPath(); c.moveTo(-r*.7,0); c.bezierCurveTo(-r*1.35,bend,-1.55*r,-bend,-1.9*r,bend); c.stroke();
+          c.fillStyle='#ffe6ab'; c.beginPath(); c.arc(-1.9*r,bend,r*.065,0,TAU); c.fill(); c.stroke();
+        }
+      } else {
+        c.fillStyle='#edb76e'; c.strokeStyle='#91633a';
+        for (let j=0;j<2;j++){
+          c.beginPath(); c.moveTo(-r*.28,0); c.quadraticCurveTo(-r*(.62+j*.23),-1.08*r,-r*(1+j*.2),-r*(.95-j*.27));
+          c.quadraticCurveTo(-r*.99,-r*.45,-r*.4,0); c.fill(); c.stroke();
+        }
+      }
+      c.restore();
+      if(g.traits.includes(3)){
+        c.strokeStyle='#80506aaf'; c.lineWidth=1.5/this.scale;
+        for(let j=0;j<2;j++) { c.beginPath(); c.arc(p.x,p.y,r*(1.46+.21*j),p.angle-.43,p.angle+.43); c.stroke(); }
+      }
+      if(g.shell || (g.won && g.traits.includes(2))){
+        c.strokeStyle='#faf4da'; c.lineWidth=1.7/this.scale;
+        c.beginPath(); c.arc(p.x,p.y,r*1.47,0,TAU); c.stroke();
+        c.fillStyle='#fff3cd'; c.beginPath(); c.arc(p.x+r,p.y-r,r*.135,0,TAU); c.fill(); c.stroke();
+      }
+    }
     draw(dt = 0) {
       const c = this.ctx, g = this.game, w = this.width, h = this.height;
       this.updateCamera(dt); c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, w, h);
-      const wash = c.createLinearGradient(0, 0, w * .3, h); wash.addColorStop(0, '#f6eac8'); wash.addColorStop(.65, '#a2d4ce'); wash.addColorStop(1, g.won ? '#93c8bf' : '#72b0b6'); c.fillStyle = wash; c.fillRect(0, 0, w, h);
+      const wash = c.createLinearGradient(0, 0, w * .3, h); wash.addColorStop(0, ['#f6eac8','#e7efe2','#eee6df'][g.sea]);
+      wash.addColorStop(.65, ['#abd8ce','#a1d1d5','#a9c4d2'][g.sea]);
+      wash.addColorStop(1, ['#80bab8','#79aeb9','#87a5bc'][g.sea]); c.fillStyle = wash; c.fillRect(0, 0, w, h);
       c.save(); c.translate(w / 2, h / 2); c.scale(this.scale, this.scale); c.translate(-this.camera.x, -this.camera.y);
       const left = this.camera.x - w / this.scale / 2, top = this.camera.y - h / this.scale / 2;
-      // Anchored plants and ripples make camera motion readable without a grid.
+      if (g.sea === 1) this.currents(c,left,top);
+      // Anchored ripples make camera motion readable without a grid.
       for (let gx = Math.floor(left / 240); gx <= Math.ceil((left + w / this.scale) / 240); gx++) {
         for (let gy = Math.floor(top / 220); gy <= Math.ceil((top + h / this.scale) / 220); gy++) {
           const seed = gx * 71 + gy * 371, x = gx * 240 + noise(seed) * 150, y = gy * 220 + noise(seed + 1) * 150;
@@ -152,7 +249,7 @@
           c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 12, y - 7, x + 26, y + 5, x + 40, y - 2); c.stroke();
           c.strokeStyle = '#f8f5e6a0';
           c.beginPath(); c.moveTo(x + 14, y + 6); c.quadraticCurveTo(x + 28, y + 10, x + 49, y + 4); c.stroke();
-          if (noise(seed + 2) > .85) this.plant(x + 80, y + 65, seed);
+
           c.strokeStyle = '#38798073';
           for (let b = 0; b < 2; b++) { c.beginPath(); c.arc(x + b * 21, y - 65 + Math.sin(g.time * .4 + seed + b) * 5, 2.5 + b, 0, TAU); c.stroke(); }
         }
@@ -165,13 +262,26 @@
       const colors = ['#b8c8a4', '#a4beb7', '#c3c99a', '#b1c3bd'];
       for (const f of g.fish) {
         const rel = g.relation(f), danger = rel === 'danger';
-        const speciesIndex = danger ? 4 + f.variant % 2 : f.color;
+        const speciesIndex = f.rare !== undefined ? f.rare + 6 : f.species;
+        if (danger && f.aim > 0) {
+          c.save(); c.translate(f.x,f.y); c.rotate(f.bearing); c.lineWidth=2/this.scale;
+          c.strokeStyle='#ad553d'; c.setLineDash([10,7]);
+          c.beginPath(); c.moveTo(0,0); c.lineTo(190,0); c.stroke();
+          c.fillStyle='#9b4729'; c.beginPath(); c.moveTo(190,0); c.lineTo(172,-11); c.lineTo(172,11); c.fill();
+          c.restore();
+        }
         this.fish(c, f.x, f.y, f.radius, f.angle, danger ? '#b7a9a2' : colors[f.color],
           speciesIndex, g.time * 7 + f.phase, false, rel);
       }
       const p = g.player;
+      this.traitMarks(c,p);
+      const pull = g.pull();
+      if(pull.range || (g.won && g.route===2)){
+        c.save(); c.lineWidth=1.4/this.scale; c.strokeStyle=pull.range ? '#fff8d4df' : '#4a648c88';
+        c.setLineDash([6,7]); c.beginPath(); c.arc(p.x,p.y,pull.range || g.reach,0,TAU); c.stroke(); c.restore();
+      }
       if (g.dash > 0 || g.won) {
-        c.save(); c.translate(p.x, p.y); c.rotate(p.angle); c.strokeStyle = '#8bafaa80'; c.lineWidth = 1.5;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.angle); c.strokeStyle = '#fff9dfd9'; c.lineWidth = 1.6/this.scale;
         for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-p.radius * (1.5 + i * .1), (i - 1) * p.radius * .4); c.quadraticCurveTo(-p.radius * 2.5, (i - 1) * p.radius * .5, -p.radius * (3.3 + Math.sin(g.time * 3 + i) * .3), (i - 1) * p.radius * .2); c.stroke(); } c.restore();
       }
       if (g.invulnerable > 0) { c.strokeStyle = '#f4edd9'; c.lineWidth = 2 / this.scale; c.beginPath(); c.ellipse(p.x, p.y, p.radius * 1.5, p.radius * 1.25, 0, 0, TAU); c.stroke(); }
@@ -180,32 +290,24 @@
       c.shadowColor = '#fff8cc'; c.shadowBlur = 7 * this.dpr;
       this.fish(c, p.x, p.y, p.radius, p.angle, window.LittleKun.STAGES[g.stage].color, g.stage, g.time * (g.dash ? 22 : 9), true);
       c.restore();
+      for(const f of g.fish) if(f.rare!==undefined) this.visitorMark(c,f,w,h);
       if (g.time < 6 && g.status === 'playing') {
         c.fillStyle = '#546e60'; c.beginPath(); c.moveTo(p.x - 5 / this.scale, p.y - p.radius - 16 / this.scale); c.lineTo(p.x + 5 / this.scale, p.y - p.radius - 16 / this.scale); c.lineTo(p.x, p.y - p.radius - 10 / this.scale); c.fill();
       }
       for (let i = this.rings.length - 1; i >= 0; i--) {
         const ring = this.rings[i]; ring.life -= dt;
         c.strokeStyle = `rgba(139,160,139,${Math.max(0, ring.life * .5)})`; c.lineWidth = 2 / this.scale;
-        c.beginPath(); c.arc(ring.x, ring.y, ring.type === 'surge' ? 410 * Math.max(0, ring.life) / 1.2 : (1.2 - ring.life) * 180 + 25, 0, TAU); c.stroke();
+        c.beginPath(); c.arc(ring.x, ring.y, ring.type === 'surge' ? g.reach * Math.max(0, ring.life) / 1.2 : (1.2 - ring.life) * 180 + 25, 0, TAU); c.stroke();
         if (ring.life <= 0) this.rings.splice(i, 1);
       }
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const a = this.particles[i]; a.life -= dt; a.x += a.vx * dt; a.y += a.vy * dt;
         c.save(); c.globalAlpha = Math.max(0, a.life / a.total); c.fillStyle = a.color;
-        if (a.label) { c.font = `${13 / this.scale}px Georgia`; c.textAlign = 'center'; c.fillText(a.label, a.x, a.y); }
+        if (a.label) { c.font = `${13 / this.scale}px Georgia`; c.textAlign = 'center'; c.strokeStyle='#fffae7'; c.lineWidth=2.6/this.scale; c.strokeText(a.label,a.x,a.y); c.fillStyle='#4c583e'; c.fillText(a.label, a.x, a.y); }
         else { c.beginPath(); c.arc(a.x, a.y, a.radius, 0, TAU); c.fill(); } c.restore();
         if (a.life <= 0) this.particles.splice(i, 1);
       }
       c.restore(); c.fillStyle = this.paper; c.fillRect(0, 0, w, h);
-    }
-    plant(x, y, seed) {
-      const c = this.ctx; c.save(); c.translate(x, y); c.globalAlpha = .66; c.strokeStyle = '#3f7961'; c.lineWidth = 1.3;
-      for (let i = 0; i < 4; i++) {
-        const bend = Math.sin(seed + i) * 14, height = 20 + noise(seed + i) * 45;
-        c.beginPath(); c.moveTo(i * 5, 0); c.quadraticCurveTo(i * 6 + bend, -height / 2, i * 5 + bend, -height); c.stroke();
-        c.fillStyle = i % 2 ? '#a3bba0' : '#b2c7ac'; c.beginPath(); c.ellipse(i * 5 + bend * .5 - 4, -height * .4, 4, 10, -.8, 0, TAU); c.fill();
-      }
-      c.strokeStyle = '#a4b19d'; c.beginPath(); c.ellipse(8, 2, 23, 5, 0, 0, TAU); c.stroke(); c.restore();
     }
   }
   window.KunScene = KunScene;

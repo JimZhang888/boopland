@@ -76,3 +76,99 @@ test('the theatre train uses two shared shafts and returns to the lower layer', 
   assert.equal(repaired.result, 'ok');
   assert.equal(repaired.rates[3].n / repaired.rates[3].d, -1 / 5);
 });
+
+const {daily,nearest,hint,valid,same} = context.window.ClockBench;
+function checkMotion(o,train,state){
+  const {contacts,rates,phase,readings}=state;
+  for (const {a,b,za,zb,plane,angle} of contacts) {
+    assert.equal(train[a][plane],za);
+    assert.equal(train[b][plane],zb);
+    assert.equal(!!rates[a],!!rates[b]);
+    if(!rates[a])continue;
+    // Opposite velocities, no slip at either pitch radius. The two
+    // angular offsets at the contact must add to precisely half a pitch.
+    assert.equal(rates[a].n*za*rates[b].d,-rates[b].n*zb*rates[a].d);
+    for(const turn of [0,.375,o.inputTurns]){
+      const theta=i=>phase[i]+turn*2*Math.PI*rates[i].n/rates[i].d;
+      const pitch=((angle-theta(a))*za+(angle+Math.PI-theta(b))*zb)/Math.PI;
+      assert.ok(Math.abs(pitch-2*Math.round((pitch-1)/2)-1)<1e-7,'phase '+pitch);
+    }
+  }
+  for(const [id,value] of Object.entries(o.targets||{})){
+    const r=readings[o.nodes.findIndex(n=>n.id===id)];
+    assert.equal(r?r.n/r.d:0,value);
+  }
+}
+test('enumerate all builds, including direction, split hand, speed and stalled drives',()=>{
+  assert.equal(orders.length,30);
+  const results={},solved=[],pars=[];
+  let total=0;
+  for (const o of orders) {
+    let successes=0, min=Infinity;
+    const start=initial(o);
+    assert.ok(valid(o,start));
+    for(const fit of assemblies(o.nodes)){
+      const state=inspect(o,fit);
+      ++total;results[state.result]=(results[state.result]||0)+1;
+      if(state.result!=='ok')continue;
+      ++successes;
+      checkMotion(o,fit,state);
+      min=Math.min(min,fit.reduce((acc,p,i)=>acc+!same(p,start[i]),0));
+    }
+    assert.ok(successes>0 && min>0);
+    assert.equal(nearest(o,start).changed.length,min);
+    solved.push(successes);pars.push(min);
+    for(let left=min;left;--left){
+      const move=hint(o,start);
+      start[move.index]=move.part;
+      assert.ok(valid(o,start));
+      assert.equal(nearest(o,start).changed.length,left-1);
+    }
+    assert.equal(hint(o,start),null);
+  }
+  for(const key of ['gap','direction','jam','ratio','secondary','ok'])assert.ok(results[key]);
+  console.log(JSON.stringify({total,results,solved,pars}));
+});
+test('a connected odd cycle stalls, even when pitch spacing is perfect',()=>{
+  const o={nodes:[{x:0,y:0},{x:20,y:0},{x:10,y:Math.sqrt(300)}],inputTurns:1,handTurns:-1};
+  const a=inspect(o,[[20],[20],[20]]);
+  assert.equal(a.contacts.length,3);assert.equal(a.result,'jam');assert.ok(a.conflict);
+  const dual=inspect({...o,nodes:o.nodes.slice(0,2)},[[20,16],[20,24]]);
+  assert.equal(dual.contacts.length,2);assert.equal(dual.result,'jam');assert.ok(dual.conflict);
+  assert.equal(inspect(orders[18],initial(orders[18])).result,'secondary');
+  const stop=orders[24],fit=nearest(stop,initial(stop)).best.slice();
+  fit[1]=[24,24];assert.equal(inspect(stop,fit).result,'secondary');
+});
+test('one correction at a time from every legal position, including removing wheels',()=>{
+  let corrections=0,removed=0;
+  for(const o of orders)for(const fit of assemblies(o.nodes)){
+    const first=nearest(o,fit).changed.length, clue=hint(o,fit);
+    if(!first){assert.equal(clue,null);continue}
+    const next=fit.slice();next[clue.index]=clue.part;
+    ++corrections;if(!clue.part.length)++removed;
+    assert.ok(valid(o,next));assert.equal(nearest(o,next).changed.length,first-1);
+  }
+  assert.ok(removed>0);
+  console.log({corrections,removed});
+});
+test('dated work has an exact dual target, distinct local days, stable retries and a manual solution',()=>{
+  const dates=new Set();let builds=0,answers=0;
+  for(let i=0;i<96;i++){
+    const date=new Date(Date.UTC(2026,11,16+i)).toISOString().slice(0,10);
+    const o=daily(date);
+    assert.deepEqual(o,daily(date));
+    assert.ok(Object.keys(o.targets).length);
+    const key=JSON.stringify(o.nodes);assert.ok(!dates.has(key));dates.add(key);
+    const start=initial(o);
+    assert.notEqual(inspect(o,start).result,'ok');
+    let solved=0;
+    for(const fit of assemblies(o.nodes)){
+      ++builds;
+      const state=inspect(o,fit);
+      if(state.result==='ok'){++solved;checkMotion(o,fit,state)}
+    }
+    assert.ok(solved>0,date);
+    answers+=solved;
+  }
+  console.log({days:dates.size,builds,answers});
+});

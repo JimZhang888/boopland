@@ -1,84 +1,109 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const art = window.AlbumArt;
+  const E = window.AlbumEngine, art = window.AlbumArt;
   const t = (key, values) => BooplandI18n.t('memoryAlbum.' + key, values);
-  const board = $('board');
-  const area = $('play-area');
-  const pockets = $('pockets');
-  const modes = [...$('modes').querySelectorAll('button')];
+  const tr = key => BooplandI18n.t('trip.' + key);
+  const board = $('board'), area = $('play-area'), pockets = $('pockets');
+  const modes = [...$('modes').children];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const records = new Map();
   const flights = new Map();
-  let game;
-  let pending = null;
-
-  function bestFor(count) {
-    let best = records.get(count) || Infinity;
+  const dialog = $('rules'), content = $('content'), footer = $('footer');
+  const saveKey = 'boopland-memory-album-v2';
+  const oldKey = n => 'boopland-memory-album-best-' + n;
+  const validScore = (v,min) => Number.isSafeInteger(v) && v >= min && v < 1000000;
+  const newFree = n => 'f'+n+'-'+(1+Math.floor(Math.random()*4294967295));
+  const page = g => g.key[0]==='p' ? Number(g.key.slice(1)) : -1;
+  const recordKey = g => g.key[0]==='f' ? 'f'+g.count : g.key;
+  let memoryOnly = false;
+  const album = { best:{}, stars:{}, found:[], favorite:null };
+  function load() {
+    let data;
     try {
-      const saved = Number(localStorage.getItem('boopland-memory-album-best-' + count));
-      if (Number.isSafeInteger(saved) && saved >= count * 2) best = Math.min(best, saved);
-    } catch { /* Keep session records if storage is unavailable. */ }
-    return best;
-  }
-
-  function saveBest() {
-    const best = Math.min(game.flips, bestFor(game.count));
-    records.set(game.count, best);
-    try { localStorage.setItem('boopland-memory-album-best-' + game.count, String(best)); }
-    catch { /* The in-memory record still works. */ }
-  }
-
-  function shuffleDeck(count) {
-    const pool=art.ids.slice();
-    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-    const ids = pool.slice(0, count);
-    const deck = [...ids, ...ids];
-    for (let i = deck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [deck[i], deck[j]] = [deck[j], deck[i]];
+      for (const n of E.sizes) {
+        const v = Number(localStorage.getItem(oldKey(n)));
+        if (validScore(v,n*2) && !(v%2)) album.best['f'+n] = v;
+      }
+      const raw = localStorage.getItem(saveKey);
+      if (raw && raw.length < 100000) {
+        try { data = JSON.parse(raw); } catch { return; }
+      }
+    } catch { memoryOnly = true; }
+    if (!data || data.version!==2) return;
+    if (Array.isArray(data.found)) album.found = E.ids.filter(id=>data.found.includes(id));
+    if (album.found.includes(data.favorite)) album.favorite = data.favorite;
+    for (const [k,v] of Object.entries(data.best || {})) {
+      if (!/^f(6|8|12)$|^p([0-9]|1[01])$/.test(k) && !(k[0]==='d' && E.validDay(k.slice(1)))) continue;
+      const g = E.create(k.startsWith('f') ? k+'-1' : k);
+      if (!validScore(v,g.deck.length) || (g.size===2 && v%2)) continue;
+      album.best[k] = Math.min(album.best[k]||Infinity,v);
+      const s = data.stars?.[k];
+      album.stars[k] = [1,2,3].includes(s) && (s!==3 || v<=g.par) ? s : 1;
     }
-    return deck;
+    return E.restore(data.round);
   }
-
-  function later(ms, callback) {
-    const owner = game;
-    pending = setTimeout(() => {
-      if (owner !== game) return;
-      pending = null;
-      callback();
-    }, ms);
+  function persist() {
+    try {
+      const days = Object.keys(album.best).filter(k=>k.startsWith('d')).sort().reverse();
+      for (const k of days.slice(60)) { delete album.best[k]; delete album.stars[k]; }
+      const round = game.log.length<=4096 ? {key:game.key,log:game.log} : null;
+      localStorage.setItem(saveKey,JSON.stringify({version:2,...album,round}));
+      if (game.done && game.key[0]==='f') localStorage.setItem(oldKey(game.count),album.best[recordKey(game)]);
+    } catch { memoryOnly = true; }
   }
-
-  function part(tag, className) {
+  let game = load() || E.create(newFree(6));
+  let showing = null, preview = false, timer, due, remaining, callback;
+  let panel = '', nextKey, selected, step = 0;
+  const busy = () => !!showing || preview;
+  function after(ms,fn) {
+    callback = fn;
+    due = performance.now()+ms;
+    timer = setTimeout(()=>{callback=null; fn();}, ms);
+  }
+  function freeze() {
+    if (callback) {
+      remaining = Math.max(0,due-performance.now());
+      clearTimeout(timer);
+    }
+    document.body.classList.add('covered');
+    for (const [animation] of flights) animation.pause();
+  }
+  function thaw() {
+    document.body.classList.remove('covered');
+    if (callback) after(remaining,callback);
+    for (const [animation] of flights) animation.play();
+  }
+  function part(tag, className='', text='') {
     const node = document.createElement(tag);
     node.className = className;
+    node.textContent = text;
     return node;
   }
-
-  function imageFor(id) {
-    const frame = part('span', 'image');
+  function action(text, fn, style='new-game') {
+    const b = part('button',style,text);
+    b.type='button';
+    b.addEventListener('click',fn);
+    return b;
+  }
+  function imageFor(id, ink=false) {
+    const frame = part('span', 'image'+(ink?' ink':''));
     frame.style.setProperty('--tone', art.color(id));
     frame.append(art.picture(id));
     return frame;
   }
-
-  function makeCard(id, index) {
+  function makeCard({id,ink}, index) {
     const card = part('button', 'photo');
     card.type = 'button';
     card.dataset.index = index;
     const turn = part('span', 'turn');
     const back = part('span', 'back');
-    const print = part('span', 'print');
-    print.setAttribute('aria-hidden', 'true');
-    back.append(print);
+    back.append(part('span','print'));
     const front = part('span', 'front');
-    front.append(imageFor(id));
+    front.append(imageFor(id,ink));
     turn.append(back, front);
     card.append(turn);
     return card;
   }
-
   function fitBoard() {
     const total = board.childElementCount;
     if (!total) return;
@@ -111,50 +136,6 @@
     board.style.setProperty('--board-h', Math.floor(best.rows * best.h + (best.rows - 1) * best.gap) + 'px');
   }
 
-  function refresh() {
-    const complete = game.phase === 'complete';
-    $('board-title').textContent = t(complete ? 'gallery' : 'board');
-    $('progress').textContent = game.collected.length + ' / ' + game.count;
-    const preview=$('quality-preview');if(preview)preview.disabled=game.phase!=='play'||game.faceUp.length>0||!!game.peeked;
-    $('flips').textContent = game.flips;
-    const best = bestFor(game.count);
-    $('best').textContent = Number.isFinite(best) ? best : '—';
-    $('message').textContent = t(game.message, { item: game.last ? t(game.last) : '', n: game.flips });
-    modes.forEach(button => {
-      const n = Number(button.dataset.count);
-      button.textContent = t('pairs', { n });
-      button.setAttribute('aria-pressed', String(n === game.count));
-    });
-    if (complete) {
-      [...board.children].forEach((figure, i) => {
-        figure.querySelector('figcaption').textContent = t(game.collected[i]);
-      });
-    } else {
-      [...board.children].forEach((button, i) => {
-        const seen = game.phase==='preview'||game.faceUp.includes(i);
-        const stored = game.collected.includes(game.deck[i]);
-        button.setAttribute('aria-label', t(stored ? 'empty' : seen ? 'open' : 'card', { n: i + 1, item: t(game.deck[i]) }));
-        button.setAttribute('aria-disabled', String(stored || seen || game.phase !== 'play'));
-      });
-    }
-  }
-
-  function newRound(count) {
-    clearTimeout(pending);
-    pending = null;
-    for (const [animation, node] of flights) {
-      animation.cancel();
-      node.remove();
-    }
-    flights.clear();
-    game = { count, deck: shuffleDeck(count), collected: [], faceUp: [], flips: 0, phase: 'play', message: 'ready', last: null };
-    pockets.style.setProperty('--count', count);
-    pockets.replaceChildren(...Array.from({ length: count }, () => part('span', 'pocket')));
-    board.replaceChildren(...game.deck.map(makeCard));
-    refresh();
-    fitBoard();
-  }
-
   function flyToPocket(id, source, target) {
     if (reducedMotion.matches || !Element.prototype.animate) return;
     const end = target.getBoundingClientRect();
@@ -176,96 +157,405 @@
     animation.onfinish = () => { node.remove(); flights.delete(animation); };
   }
 
+  function ruleText(g) {
+    const lines = [];
+    if (g.size===3) lines.push(tr('threeRule'));
+    if (g.shade) lines.push(tr('shadowRule'));
+    if (g.drift) lines.push(tr('swapRule'));
+    return lines.join(' ') || t('ready');
+  }
+  const starText = n => '★'.repeat(n)+'☆'.repeat(3-n);
+  const chapter = i => tr('chapter'+Math.floor(i/3));
+  const finished = () => game.done && !showing;
+  const openPage = i => i%3===0 || !!album.best['p'+(i-1)];
+  const completePages = () => E.pages.filter((_,i)=>album.best['p'+i]).length;
+  function message() {
+    if (preview) return tr('expose')+' · 2.2 s · +4';
+    if (showing) {
+      if (showing.match) return t('match',{item:t(showing.cards[0].id)})+(game.streak>1?' · '+tr('chain')+' ×'+game.streak:'');
+      return game.drift ? tr('swapRule') : t('miss');
+    }
+    if (game.done) return starText(E.stars(game))+'  '+ (page(game)>=0 ? tr('s'+page(game)) : t('win',{n:game.flips}));
+    if (game.hint>=0) return tr('point');
+    if (game.face.length) {
+      return (game.deck[game.face[0]].ink?'？':t(game.deck[game.face[0]].id))+' · '+game.face.length+'/'+game.size+'  '+t('one');
+    }
+    return ruleText(game);
+  }
+  function refresh() {
+    const done = finished(), free = game.key[0]==='f', p = page(game);
+    const have = game.collected.length-Number(!!showing?.match);
+    $('destination').textContent = free ? t('destination') : p>=0 ? chapter(p)+' · '+(p+1)+'/12' : tr('daily')+' · '+game.key.slice(1);
+    $('board-title').textContent = done ? t('gallery') : free ? t('board') : tr(game.rule);
+    $('progress').textContent = have+' / '+game.count;
+    $('flips').textContent = game.flips;
+    $('best').textContent = album.best[recordKey(game)] || '—';
+    $('par').textContent = game.par;
+    $('message').textContent = message();
+    $('message').className = showing ? showing.match ? 'yes' : 'no' : done ? 'win' : '';
+    $('quality-preview').disabled = busy() || !!game.face.length || game.peeked;
+    $('hint').disabled = busy() || game.hints>=2 || game.hint>=0;
+    $('hint').title = game.face.length ? tr('point') : tr('againHint');
+    $('hint').dataset.left = 2-game.hints;
+    $('modes').hidden = !free;
+    $('free').hidden = free;
+    $('new').querySelector('span').textContent = free ? t('newGame') : tr('retry');
+    $('next').textContent = free ? tr('retry') : p>=0 && p<11 ? tr('next') : tr('journey');
+    document.querySelector('.finish').hidden = !done;
+    document.querySelector('.assist').hidden = done;
+    $('daily').classList.toggle('stamped',!!album.best['d'+E.day()]);
+    $('journey').classList.toggle('stamped',completePages()===12);
+    for (const b of modes) {
+      const n = +b.dataset.count;
+      b.textContent = t('pairs',{n});
+      b.setAttribute('aria-pressed',String(free && n===game.count));
+    }
+    if (done) {
+      [...board.children].forEach((figure,i)=> {
+        figure.querySelector('figcaption').textContent = t(game.collected[i]);
+      });
+    } else {
+      [...board.children].forEach((b,i)=>{
+        const chosen = showing?.slots.includes(i);
+        // The engine has already swapped the two slots. Announce the visible
+        // faces until their crossing animation actually lands.
+        const card = chosen ? showing.cards[showing.slots.indexOf(i)] : game.deck[i];
+        const mounted = game.collected.includes(card.id) && !chosen;
+        const up = !mounted && (preview || game.face.includes(i) || chosen);
+        b.className = 'photo'+(mounted?' mounted':up?' up':'')+(chosen ? showing.match?' match':' miss':'')+(game.hint===i?' marked':'');
+        b.disabled = mounted;
+        const label = t(mounted?'empty':up?'open':'card',{n:i+1,item:t(card.id)});
+        b.setAttribute('aria-label',label+(game.hint===i?' · '+tr('point'):''));
+        b.setAttribute('aria-disabled', String(!!(mounted || up || busy())));
+      });
+    }
+  }
   function showAlbum() {
-    game.phase = 'complete';
-    game.message = 'win';
-    saveBest();
-    board.replaceChildren(...game.collected.map(id => {
-      const print = part('figure', 'album-print');
-      print.append(imageFor(id), document.createElement('figcaption'));
+    board.replaceChildren(...game.collected.map(id=>{
+      const print = part('figure','album-print');
+      print.append(imageFor(id),part('figcaption'));
       return print;
     }));
   }
-
-  function mountPair() {
-    const [a, b] = game.faceUp;
-    const id = game.deck[a];
-    const buttons = [board.children[a], board.children[b]];
-    const source = buttons[1].getBoundingClientRect();
-    const returnFocus = buttons.includes(document.activeElement);
-    const target = pockets.children[game.collected.length];
-    game.collected.push(id);
-    game.last = id;
-    game.faceUp = [];
-    buttons.forEach(button => {
-      button.className = 'photo mounted';
-      button.disabled = true;
-    });
-    target.classList.add('filled');
-    target.style.setProperty('--tone', art.color(id));
-    target.append(art.picture(id));
-    if (game.collected.length === game.count) showAlbum();
-    else game.phase = 'play';
+  function fillPocket(i,id) {
+    const slot = pockets.children[i];
+    slot.classList.add('filled');
+    slot.style.setProperty('--tone',art.color(id));
+    slot.replaceChildren(art.picture(id));
+  }
+  function keepsake() {
+    const subject = page(game)>=0 ? game.subject : album.favorite || game.collected.at(-1) || 'teapot';
+    $('keepsake').replaceChildren(imageFor(subject));
+  }
+  function render() {
+    pockets.style.setProperty('--count',game.count);
+    pockets.replaceChildren(...Array.from({length:game.count},()=>part('span','pocket')));
+    game.collected.forEach((id,i)=>fillPocket(i,id));
+    if (game.done) showAlbum();
+    else board.replaceChildren(...game.deck.map(makeCard));
+    keepsake();
     refresh();
     fitBoard();
-    flyToPocket(id, source, target);
-    if (returnFocus) (board.querySelector('button:enabled') || $('new')).focus({ preventScroll: true });
   }
-
-  function turnBack() {
-    game.phase = 'closing';
-    game.faceUp.forEach(i => board.children[i].classList.remove('up', 'miss'));
-    later(reducedMotion.matches ? 0 : 250, () => {
-      game.faceUp = [];
-      game.phase = 'play';
-      game.message = 'ready';
+  function start(key) {
+    clearTimeout(timer);
+    callback = showing = null;
+    preview = false;
+    for (const [animation,node] of flights) { animation.cancel(); node.remove(); }
+    flights.clear();
+    game = E.create(key);
+    closePanel();
+    persist();
+    render();
+  }
+  function request(key) {
+    nextKey = key;
+    if (!game.done && game.log.length) openPanel('restart');
+    else start(key);
+  }
+  function resolve() {
+    const turn = showing;
+    showing = null;
+    const buttons = turn.slots.map(i=>board.children[i]);
+    if (turn.match) {
+      const id = turn.cards[0].id;
+      const focus = buttons.includes(document.activeElement) && document.activeElement.matches(':focus-visible');
+      const slot = game.collected.length-1;
+      fillPocket(slot,id);
+      flyToPocket(id,buttons.at(-1).getBoundingClientRect(),pockets.children[slot]);
+      keepsake();
+      if (game.done) showAlbum();
       refresh();
-    });
+      fitBoard();
+      if (focus) (board.querySelector('button:enabled') || $('review')).focus({preventScroll:true});
+    } else {
+      if (game.drift) {
+        for (const i of turn.slots) {
+          const {id,ink} = game.deck[i];
+          board.children[i].querySelector('.front').replaceChildren(imageFor(id,ink));
+        }
+      }
+      refresh();
+    }
   }
-
-  function flip(i) {
-    if (game.phase !== 'play' || game.faceUp.includes(i) || game.collected.includes(game.deck[i])) return;
-    game.faceUp.push(i);
-    game.flips++;
-    board.children[i].classList.add('up');
-    game.message = 'one';
-    if (game.faceUp.length === 2) {
-      game.phase = 'showing';
-      const match = game.deck[game.faceUp[0]] === game.deck[i];
-      game.message = match ? 'match' : 'miss';
-      if (match) game.last = game.deck[i];
-      game.faceUp.forEach(index => board.children[index].classList.add(match ? 'match' : 'miss'));
-      later(match ? 540 : 900, match ? mountPair : turnBack);
+  function moveApart() {
+    const [a,b] = showing.slots.map(i=>board.children[i]);
+    if (reducedMotion.matches || !a.animate) { resolve(); return; }
+    for (const [from,to,dir] of [[a,b,1],[b,a,-1]]) {
+      const x = to.offsetLeft-from.offsetLeft, y = to.offsetTop-from.offsetTop;
+      const animation = from.animate([
+        {transform:'translate(0,0)'},
+        {transform:'translate('+(x/2+dir*12)+'px,'+(y/2-dir*18)+'px) rotate('+dir*7+'deg) scale(.91)'},
+        {transform:'translate('+x+'px,'+y+'px)'}
+      ],{duration:390, easing:'ease-in-out'});
+      flights.set(animation,part('span'));
+      animation.onfinish = ()=>flights.delete(animation);
+    }
+    after(390,resolve);
+  }
+  function act(i) {
+    if (busy() || panel || game.done) return;
+    if (i===-2 && !game.face.length) {
+      $('message').textContent = tr('againHint');
+      return;
+    }
+    const before = game.turns.length;
+    if (!E.act(game,i)) return;
+    if (i===-1) {
+      preview = true;
+      after(2200,()=>{preview=false;refresh();});
+    } else if (game.turns.length!==before) {
+      showing = game.turns.at(-1);
+      showing.columns = Number(board.style.getPropertyValue('--columns'));
+      if (showing.match) {
+        const id = showing.cards[0].id;
+        if (!album.found.includes(id)) album.found.push(id);
+        if (game.done) {
+          const k = recordKey(game);
+          album.best[k] = Math.min(album.best[k]||Infinity,game.flips);
+          album.stars[k] = Math.max(album.stars[k]||0,E.stars(game));
+        }
+        if (!reducedMotion.matches) document.querySelector('.portrait').classList.add('snap');
+        after(reducedMotion.matches ? 220 : 510,resolve);
+      } else after(game.drift ? 720 : 860,game.drift ? moveApart : resolve);
     }
     refresh();
+    persist();
+  }
+  function closePanel() {
+    if (!panel) return;
+    panel='';
+    dialog.close();
+    thaw();
+  }
+  function openPanel(name) {
+    if (!panel) freeze();
+    if (name==='review') step = Math.max(0,game.turns.findIndex(x=>!x.match));
+    if (name==='shelf') selected = album.favorite || album.found.at(-1);
+    panel=name;
+    paintPanel();
+    if (!dialog.open) dialog.showModal();
+    content.scrollTop=0;
+    $('close').focus({preventScroll:true});
+  }
+  function strip(id, text) {
+    const wrap=part('div','scrap');
+    wrap.append(imageFor(id),part('p','',text));
+    return wrap;
+  }
+  function summary(g) {
+    const row=part('div','summary');
+    const n=page(g);
+    row.append(strip(g.subject,(n<0 ? g.key.slice(1) : (n+1)+' · '+t(g.subject))+'\n'+tr(g.rule)+' · '+g.count+' × '+g.size+' · '+tr('par')+' '+g.par));
+    row.append(part('p','',ruleText(g)));
+    if (album.best[g.key]) {
+      row.append(part('b','',starText(album.stars[g.key])+' · '+t('best')+' '+album.best[g.key]));
+      if (n>=0) row.append(part('p','entry',tr('s'+n)));
+    }
+    return row;
+  }
+  function journey() {
+    const n = completePages();
+    const stars = E.pages.reduce((total,_,i)=>total+(album.stars['p'+i]||0),0);
+    content.append(part('p','ledger',(n===12 ? tr('all')+' · ' : '')+n+'/12   ·   ★ '+stars+'/36'));
+    for (let i=0;i<12;i+=3) {
+      const row=part('div','route');
+      content.append(part('h3','',chapter(i)),row);
+      for (let j=i;j<i+3;j++) {
+        const g=E.create('p'+j);
+        const b=action('',()=>{selected=j;openPanel('page');},'tile');
+        b.dataset.page=j;
+        const badge = album.stars[g.key] ? starText(album.stars[g.key]) : openPage(j) ? tr(g.rule) : '—';
+        b.append(imageFor(g.subject),part('span','',(j+1)+' · '+badge));
+        b.disabled = !openPage(j);
+        row.append(b);
+      }
+    }
+    content.append(part('p','',tr('unlock')),part('p','',tr('medals')));
+  }
+  function shelf() {
+    content.append(part('p','',album.found.length+'/12 · '+tr('seen')));
+    const grid=part('div','vault');
+    for (const id of E.ids) {
+      const got=album.found.includes(id);
+      const b=action('',()=>{selected=id;paintPanel();content.querySelector('[aria-pressed=true]').focus({preventScroll:true});},'tile');
+      b.disabled=!got;
+      b.setAttribute('aria-pressed',String(selected===id));
+      b.append(imageFor(id,!got),part('span','',(album.favorite===id?'★ ':'')+(got?t(id):'…')));
+      grid.append(b);
+    }
+    content.append(grid);
+    if (selected) {
+      const n=E.pages.findIndex(([,pool])=>E.ids[pool[0]]===selected);
+      content.append(strip(selected,album.best['p'+n] ? tr('s'+n) : tr('notes')+' · '+chapter(n)+' '+(n+1)+'/12'));
+      const fav=action((album.favorite===selected?'✓ ':'')+tr('favorite'),()=>{
+        album.favorite=album.favorite===selected ? null : selected;
+        keepsake();persist();paintPanel();
+      },'new-game primary');
+      footer.append(fav);
+    }
+  }
+  // Replay the information available before this turn, carrying known
+  // faces across swaps. Unseen slots stay anonymous in the review.
+  function traceBoard(turn) {
+    const slots = Array(game.deck.length).fill(null);
+    for (let j=0;j<step;j++) {
+      const past=game.turns[j];
+      past.slots.forEach((i,k)=>{
+        slots[i] = past.match ? false : past.cards[game.drift ? 1-k : k];
+      });
+    }
+    turn.slots.forEach((i,k)=>{ slots[i]=turn.cards[k]; });
+    const map=part('div','trace');
+    map.style.setProperty('--across',turn.columns || (game.deck.length>=18?6:4));
+    slots.forEach((card,i)=>{
+      const active=turn.slots.includes(i);
+      const cell=part('span',active ? (turn.match?'hit':'missed') : '');
+      if (card) cell.append(imageFor(card.id,card.ink));
+      else cell.textContent=card===false?'✓':'';
+      cell.append(part('small','',String(i+1)));
+      map.append(cell);
+    });
+    return map;
+  }
+  function review() {
+    const turn=game.turns[step];
+    const box=part('div','recap');
+    box.append(part('b','',starText(E.stars(game))+' · '+t('flips')+' '+game.flips+'/'+game.par),
+      part('span','',tr('misses')+' '+game.misses+' · '+tr('chain')+' ×'+game.longest),
+      part('span','',game.peeked || game.hints ? tr('expose')+' +'+(game.peeked?4:0)+' · '+tr('hint')+' +'+(game.hints*2) : '✓ '+tr('perfect')));
+    const cards=part('div','contact');
+    turn.slots.forEach((i,j)=>{
+      const {id,ink}=turn.cards[j];
+      const f=part('figure','tile');
+      const where='#'+(i+1)+(!turn.match && game.drift?' → #'+(turn.slots[1-j]+1):'');
+      f.append(imageFor(id,ink),part('figcaption','',t(id)+'\n'+where));
+      cards.append(f);
+    });
+    const bar=part('div','timeline');
+    game.turns.forEach((x,j)=>{
+      const b=action(x.match?'✓':'×',()=>{step=j;paintPanel();},x.match?'hit':'missed');
+      b.setAttribute('aria-pressed',String(step===j));
+      b.setAttribute('aria-label',(j+1)+' · '+(x.match?'✓':'×'));
+      bar.append(b);
+    });
+    content.append(box,cards,part('p','caption',(step+1)+' / '+game.turns.length+' · '+t('flips')+' '+turn.cost+' · '+(turn.match?'✓':game.drift?tr('swapRule'):t('miss'))),bar);
+    content.append(traceBoard(turn));
+    if (game.misses) content.append(part('p','',tr('again')));
+    content.append(part('p','',tr('medals')));
+    const prev=action('‹ '+tr('back'),()=>{step--;paintPanel();});
+    const next=action(tr('forward')+' ›',()=>{step++;paintPanel();});
+    prev.disabled=step===0;
+    next.disabled=step===game.turns.length-1;
+    footer.append(prev,next);
+    requestAnimationFrame(()=>{bar.scrollLeft=step*48-bar.clientWidth/2+24;});
+  }
+  function paintPanel() {
+    dialog.dataset.panel=panel;
+    $('rules-title').textContent = panel==='help' ? t('help') : panel==='page' ? chapter(selected) : tr(panel);
+    content.replaceChildren();
+    footer.replaceChildren();
+    const launch = key => footer.append(action(tr('play'),()=>request(key),'new-game primary'));
+    if (panel==='journey') journey();
+    if (panel==='page') {
+      const g=E.create('p'+selected);
+      content.append(summary(g),part('p','',tr('medals')));
+      footer.append(action('‹ '+tr('journey'),()=>openPanel('journey')));
+      launch(g.key);
+    }
+    if (panel==='shelf') shelf();
+    if (panel==='daily') {
+      const g=E.create('d'+E.day());
+      content.append(summary(g),part('p','',tr('today')));
+      const days=part('div','days');
+      for (let i=6;i>=0;i--) {
+        const d=new Date();
+        d.setDate(d.getDate()-i);
+        const value=album.stars['d'+E.day(d)];
+        days.append(part('span',value?'won':'',d.getDate()+'\n'+(value?'★'+value:'·')));
+      }
+      content.append(days,part('p','',tr('medals')));
+      launch(g.key);
+    }
+    if (panel==='help') {
+      content.append(strip(game.subject,tr(game.rule)+'\n'+ruleText(game)));
+      if (game.size===2) content.append(part('p','',t('instructions')));
+      content.append(part('p','',tr('aids')),part('p','',tr('medals')),part('p','',t('scoring')));
+    }
+    if (panel==='restart') {
+      content.append(part('p','',tr('warn')));
+      footer.append(action(tr('resume'),closePanel),action(tr('play'),()=>start(nextKey),'new-game primary'));
+    }
+    if (panel==='pause') {
+      content.append(strip(game.subject,tr(game.rule)+' · '+game.collected.length+'/'+game.count+'\n'+t('flips')+' '+game.flips+' · '+tr('par')+' '+game.par));
+      const back=part('a','nav-link',BooplandI18n.t('common.back'));
+      back.href=BooplandI18n.withLanguage('../../games.html');
+      footer.append(back,action(tr('resume'),closePanel,'new-game primary'));
+    }
+    if (panel==='review') review();
+    if (memoryOnly) content.prepend(part('p','no',tr('session')));
+    if (!footer.childElementCount) footer.append(action(t('close'),closePanel,'new-game primary'));
   }
 
-  board.addEventListener('click', event => {
-    const card = event.target.closest('button.photo');
-    if (card && board.contains(card)) flip(Number(card.dataset.index));
+  board.addEventListener('click',e=>{
+    const b=e.target.closest('button.photo');
+    if (b) act(+b.dataset.index);
   });
-  board.addEventListener('keydown', event => {
-    const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -Number(board.style.getPropertyValue('--columns')), ArrowDown: Number(board.style.getPropertyValue('--columns')) };
-    if (!Object.hasOwn(steps, event.key) || !event.target.matches('button.photo')) return;
-    event.preventDefault();
-    let i = Number(event.target.dataset.index);
-    for (i += steps[event.key]; i >= 0 && i < board.children.length; i += steps[event.key]) {
-      if (!board.children[i].disabled) { board.children[i].focus(); break; }
+  board.addEventListener('keydown',e=>{
+    const cols=Number(board.style.getPropertyValue('--columns'));
+    const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols};
+    if (!Object.hasOwn(steps,e.key) || !e.target.matches('button.photo')) return;
+    e.preventDefault();
+    for (let i=+e.target.dataset.index+steps[e.key];i>=0 && i<board.children.length;i+=steps[e.key]) {
+      if (!board.children[i].disabled) { board.children[i].focus({preventScroll:true}); break; }
     }
   });
-  modes.forEach(button => button.addEventListener('click', () => {
-    const count = Number(button.dataset.count);
-    if (game.count !== count) newRound(count);
-  }));
-  GameQuality.button('quality-preview','preview',()=>{
-    if(game.phase!=='play'||game.faceUp.length||game.peeked)return;
-    game.peeked=true;game.flips+=4;game.phase='preview';
-    for(const card of board.children)card.classList.add('up');refresh();
-    later(2200,()=>{for(const card of board.children)if(!card.classList.contains('mounted'))card.classList.remove('up');game.phase='play';refresh();});
-  },$('help')).title=GameQuality.t('preview')+' (+4)';
-  $('new').addEventListener('click', () => newRound(game.count));
-  $('help').addEventListener('click', () => $('rules').showModal());
-  window.addEventListener('boopland:languagechange', () => { refresh(); fitBoard(); });
+  for (const b of modes) b.onclick=()=>{if (game.count!==+b.dataset.count) request(newFree(+b.dataset.count));};
+  for (const name of ['pause','help','journey','shelf','daily','review']) $(name).onclick=()=>openPanel(name);
+  $('new').onclick=()=>request(game.key[0]==='f' ? newFree(game.count) : game.key);
+  $('next').onclick=()=>{
+    if (game.key[0]==='f') start(game.key);
+    else if (page(game)>=0 && page(game)<11) { selected=page(game)+1;openPanel('page'); }
+    else openPanel('journey');
+  };
+  $('free').onclick=()=>request(newFree(6));
+  $('quality-preview').onclick=()=>act(-1);
+  $('hint').onclick=()=>act(-2);
+  $('close').onclick=closePanel;
+  dialog.oncancel=e=>{e.preventDefault();closePanel();};
+  document.querySelector('.portrait').addEventListener('animationend',()=>document.querySelector('.portrait').classList.remove('snap'));
+  window.addEventListener('boopland:languagechange',()=>{refresh();fitBoard();if(panel)paintPanel();});
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden && !panel && game.log.length && !finished()) openPanel('pause');
+    if (!document.hidden && panel==='daily') paintPanel();
+  });
   new ResizeObserver(fitBoard).observe(area);
-  newRound(6);
+  render();
+  // The loader also decodes the WebP as an HTML image. A failed SVG request
+  // must not be hidden by a later successful decode of the same URL.
+  const firstPrint = board.querySelector('image');
+  if (firstPrint) window.BooplandLoader?.waitFor(new Promise((resolve,reject)=>{
+    firstPrint.addEventListener('load',resolve,{once:true});
+    firstPrint.addEventListener('error',reject,{once:true});
+  }));
 })();

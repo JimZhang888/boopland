@@ -19,3 +19,44 @@
   Object.keys(messages).forEach((lang,i)=>{messages[lang].needEvidence=needEvidence[i];});
   BooplandI18n.register('detective', messages);
 })();
+
+(() => {
+  const rows={
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa',
+    resume:'继续调查|Resume|再開|계속|Reprendre|Weiter|Continuar|Continuar',
+    night:'夜展手记|Night exhibition|夜の展覧会|야간 전시|Expo nocturne|Nachtausstellung|Muestra nocturna|Mostra noturna',
+    random:'随机案|Shuffle case|ランダム事件|무작위 사건|Affaire aléatoire|Zufallsfall|Caso al azar|Caso aleatório',
+    newDeal:'换一案|New draw|次の抽選|다시 뽑기|Nouveau tirage|Neu ziehen|Otro caso|Sortear outro',
+    replace:'替换当前随机案？主线案卷不受影响。|Replace this random case? Story cases will stay intact.|ランダム事件を入れ替える？本編は残ります。|이 무작위 사건을 바꿀까요? 본편 기록은 남아요.|Remplacer cette affaire aléatoire ? Les dossiers fixes restent intacts.|Zufallsfall ersetzen? Die festen Fälle bleiben erhalten.|¿Cambiar este caso al azar? Las historias se conservan.|Trocar o caso aleatório? Os casos fixos ficam salvos.',
+    chain:'推理链|Evidence chain|推理の鎖|추리 연결|Raisonnement|Beweiskette|Deducción|Dedução',
+    selectTwo:'选出两件能一起锁定经手人的物证。再点可撤下。|Pick two clues that together identify the person. Tap again to remove.|人物を特定できる証拠を二つ選ぶ。再度押すと外れる。|담당자를 밝힐 증거 둘을 골라요. 다시 누르면 해제돼요.|Deux indices doivent identifier la personne. Retouchez pour retirer.|Zwei Belege zusammen müssen die Person bestimmen. Erneut tippen zum Entfernen.|Elige dos pruebas que juntas identifiquen a la persona. Toca de nuevo para quitar.|Escolha duas provas que juntas identifiquem a pessoa. Toque de novo para tirar.',
+    derive:'两件物证指向哪个标记或数值？|Which mark or value follows from the pair?|二つから導ける印や値は？|두 증거가 가리키는 무늬나 값은?|Quel signe ou résultat en déduire ?|Welches Zeichen oder Ergebnis folgt daraus?|¿Qué marca o valor se deduce del par?|Que marca ou valor se deduz do par?',
+    check:'核对推理链|Check chain|照合する|연결 확인|Vérifier|Prüfen|Comprobar|Conferir',
+    needProof:'选两件物证和一个推论。|Select two clues and one result.|証拠二つと推論一つを選ぼう。|증거 둘과 결과 하나를 골라요.|Choisissez deux indices et un résultat.|Zwei Beweise und ein Ergebnis wählen.|Elige dos pruebas y un resultado.|Escolha duas provas e um resultado.',
+    wrongProof:'这两件无法锁定经手人。核对日期和用途。|This pair cannot identify the person. Check date and purpose.|これでは特定できない。日付と用途を確認。|특정할 수 없어요. 날짜와 용도를 확인해요.|Duo insuffisant. Vérifiez la date et l’usage.|Das Paar reicht nicht. Datum und Zweck prüfen.|Par insuficiente. Comprueba fecha y uso.|Par insuficiente. Confira a data e o uso.',
+    wrongValue:'物证配对正确，再检查推论。|Right pair. Recheck the conclusion.|証拠は合っている。推論を見直そう。|조합은 맞아요. 결론을 확인해요.|Bon duo. Revoyez le résultat.|Paar stimmt. Ergebnis überprüfen.|Par correcto. Revisa el resultado.|Par certo. Confira o resultado.',
+    who:'01 · 经手人是谁？|01 · Who did it?|01 · 担当者は誰？|01 · 담당자는 누구죠?|01 · Qui était-ce ?|01 · Wer war es?|01 · ¿Quién fue?|01 · Quem foi?',
+    nextHint:'再想一步|Another nudge|次のヒント|다음 힌트|Autre piste|Nächster Tipp|Otra pista|Outra dica',
+    tip0:'点现场的数字。绿色表示已收集，随时可以回看。|Tap scene numbers. Green means collected. Revisit any clue.|現場の番号を押そう。緑は発見済み。いつでも読み直せる。|현장 숫자를 눌러요. 초록은 수집 완료, 다시 볼 수 있어요.|Touchez les numéros. En vert, les indices déjà trouvés, à relire librement.|Zahlen antippen. Grüne Belege sind gesammelt und erneut lesbar.|Toca los números. El verde indica pruebas que puedes releer.|Toque nos números. Verde indica provas já coletadas, que pode rever.',
+    tip1:'先找证词里能核实的细节。记忆模糊不等于说谎。|Look for a testable claim. Faulty memory need not be a lie.|確かめられる事実を探す。記憶違いもある。|검증할 수 있는 말을 찾아요. 기억이 틀릴 수도 있어요.|Cherchez un fait vérifiable. La mémoire peut tromper.|Suche eine prüfbare Behauptung. Erinnerung kann täuschen.|Busca un dato comprobable. La memoria puede fallar.|Procure um fato verificável. A memória pode falhar.',
+    tip2:'先找起因，再找现场最后留下的状态。|Find the cause and the final state of the scene.|原因と最後に残る状態を探そう。|원인과 마지막 상태를 찾아요.|Cherchez la cause puis l’état final.|Suche Ursache und Endzustand.|Busca la causa y el estado final.|Busque a causa e o estado final.',
+    tip3:'把证词里的事件和同一事件的记录并排比较。三人中一人的时间正确。|Match each claim to its event log. One witness has the right time.|同じ出来事の証言と記録を照合。正しい時刻は一人だけ。|같은 사건의 증언과 기록을 비교해요. 한 명만 시각이 맞아요.|Comparez chaque récit au relevé du même fait. Un seul horaire est juste.|Vergleiche jede Aussage mit demselben Ereignis. Eine Zeit stimmt.|Contrasta cada relato con su registro. Solo una hora es correcta.|Compare cada relato ao registro do mesmo fato. Só um horário está certo.',
+    tip4:'快钟减去偏差，慢钟加上偏差。证词说的是标准时间。|Subtract if fast, add if slow. Witnesses mean real time.|進みは引き、遅れは足す。証言は標準時。|빠르면 빼고 느리면 더해요. 증언은 표준시 기준이에요.|Soustrayez l’avance, ajoutez le retard. Les témoins parlent en heure réelle.|Vorlauf abziehen, Nachlauf addieren. Aussagen meinen die echte Zeit.|Resta el adelanto y suma el atraso. Los relatos usan hora real.|Subtraia o adiantamento e some o atraso. Os relatos usam hora real.',
+    tip5:'把今日有效的记录和对应名册连起来。昨日的记录不能作证。|Link a current record to its roster. Yesterday’s copy cannot prove today’s case.|今日の記録と対応する名簿を結ぶ。昨日の記録は使えない。|오늘 기록과 맞는 명단을 이어요. 어제 기록은 쓸 수 없어요.|Reliez un relevé du jour à sa liste. Écartez la copie d’hier.|Heutigen Beleg und passende Liste verbinden. Gestern zählt nicht.|Une un registro de hoy con su lista. Descarta la copia de ayer.|Ligue um registro de hoje à sua lista. Descarte a cópia de ontem.',
+    tip6:'排时间线要用校准后的全部三条记录，包括没人记错的那条。|Order all three corrected logs, including the accurate account.|正しい証言の分も含め三記録を補正し並べる。|맞는 증언까지 포함해 기록 셋을 보정하고 정렬해요.|Classez les trois relevés corrigés, même celui du témoignage exact.|Alle drei korrigierten Zeiten sortieren, auch die der richtigen Aussage.|Ordena los tres registros corregidos, incluido el del relato correcto.|Ordene os três registros corrigidos, inclusive o do relato certo.',
+    clueFocus:'留意「{clue}」里能确定的事实。|What does “{clue}” establish?|「{clue}」で何が分かる？|「{clue}」로 무엇을 알 수 있죠?|Que prouve « {clue} » ?|Was belegt „{clue}“?|¿Qué demuestra «{clue}»?|O que prova “{clue}”?',
+    look:'再读一次 {name} 的原话。|Reread what {name} said.|{name}の証言を読み直そう。|{name}의 말을 다시 읽어요.|Relisez les mots de {name}.|Was sagte {name} genau?|Relee lo que dijo {name}.|Releia o relato de {name}.',
+    perfect:'独立破案|Unaided|自力解決|홀로 해결|Sans aide|Ohne Hilfe|Sin ayuda|Sem ajuda',
+    guide:'夜展案先校准时钟，再挑战两份错误证词。用两件物证推得经手人的标记，最后还原事件。无提示、无误判可得星印。|For the night files, correct clocks and challenge two inaccurate accounts. Link two exhibits to derive an identifier, then reconstruct. Earn a star with no hints or mistakes.|夜展は時計を直し二つの証言を反証。証拠二つで人物の印を導き再現。ヒントも誤りもなければ星。|야간 전시는 시각 보정 후 증언 둘을 반박해요. 증거 둘로 표식을 추론하고 재구성해요. 힌트와 실수 없이 풀면 별을 받아요.|Expo : corrigez les horloges, contestez deux récits et tirez un signe de deux indices. Reconstituez sans erreur ni aide pour une étoile.|Nachtausstellung: Uhren korrigieren, zwei Aussagen widerlegen und aus zwei Belegen das Merkmal ableiten. Ohne Tipps und Fehler gibt es einen Stern.|En la muestra corrige los relojes, refuta dos relatos y deduce una marca con dos pruebas. Sin ayuda ni errores ganas una estrella.|Na mostra, corrija os relógios, conteste dois relatos e deduza uma marca com duas provas. Sem dicas ou erros você ganha uma estrela.',
+    confirms:'校准后时间吻合，这条记录支持证词。|The corrected time agrees. This log supports the account.|時刻を直すと一致。この記録は証言を裏付ける。|보정한 시각이 같아요. 증언과 맞는 기록이에요.|L’heure corrigée confirme le témoignage.|Die korrigierte Zeit bestätigt die Aussage.|La hora corregida confirma el relato.|A hora corrigida confirma o relato.',
+    different:'核对同一件事的记录，再比较时间。|Match the same event before comparing times.|同じ出来事の記録と時刻を比べよう。|같은 사건의 기록과 시각을 대조해요.|Comparez les heures du même événement.|Vergleiche Zeiten desselben Ereignisses.|Compara las horas del mismo suceso.|Compare os horários do mesmo fato.',
+    tip7:'留意「一直」「从没」这样的断言。找到一个反例就够了。|Look for words like “always” or “never”. One exception is enough.|「ずっと」「一度も」に注目。一度の例外で覆せる。|항상 또는 한 번도 같은 말에 주목해요. 반례는 하나면 돼요.|« Toujours » ou « jamais » ? Une exception suffit.|Achte auf „immer“ oder „nie“. Ein Gegenbeispiel genügt.|Busca “siempre” o “nunca”. Basta una excepción.|Procure “sempre” ou “nunca”. Basta uma exceção.',
+    clear:'撤下|Clear|外す|제거|Retirer|Lösen|Quitar|Retirar',
+    record:'经手记录|Record|記録|기록|Registre|Nachweis|Registro|Registro'
+  };
+  Object.entries(DetectiveMessages).forEach(([lang,m],i)=>{
+    for(const [key,row] of Object.entries(rows)) m[key]=row.split('|')[i];
+    m.caseProgress=m.caseProgress.replace('/ 3','/ 12');
+  });
+  BooplandI18n.register('detective',DetectiveMessages);
+})();

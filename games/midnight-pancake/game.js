@@ -3,7 +3,20 @@
   const E = window.MidnightPancake, art = window.PancakeArt;
   const $ = id => document.getElementById(id);
   const t = (key, values) => BooplandI18n.t('pancake.' + key, values);
-  const game = new E.Game();
+  const N = window.PancakeNights;
+  if (!E || !N || !art || !window.BooplandI18n) return; // the shared loader handles retry
+  const nightKey = 'boopland-midnight-pancake-nights-v1';
+  let game = new E.Game(), screen = '', profile = N.fresh(), history = [], current = null;
+  let plan, pendingTime = 0, savedAt = 0;
+  const campaign = () => game instanceof N.Shift;
+  const stateOf = () => screen || (game.paused ? 'paused' : game.state);
+  const night = p => t('night', {n:p.night+1});
+  const goal = config => t('goal', {q:config.quota, p:config.target});
+  function store() {
+    const data = {v:1, turns:current ? history.concat(current.snapshot()) : history};
+    try { localStorage.setItem(nightKey, JSON.stringify(data)); }
+    catch { storageOK = false; }
+  }
   const shell = $('shell'), overlay = $('overlay'), help = $('help-dialog');
   const storageKey = 'boopland-midnight-pancake-best-v1';
   let best = 0, storageOK = true, newBest = false;
@@ -11,7 +24,13 @@
   let message = { key: 'pourTip', values: {}, kind: '', until: Infinity };
   let overlayState = '', renderedLanguage = '', orderSignatures = ['', '', ''];
   const write = (node, value) => { const next = String(value); if (node.textContent !== next) node.textContent = next; };
-  try { best = E.cleanBest(JSON.parse(localStorage.getItem(storageKey))); } catch { storageOK = false; }
+  try {
+    const score = localStorage.getItem(storageKey);
+    const ledger = localStorage.getItem(nightKey);
+    if (score) try { best = E.cleanBest(JSON.parse(score)); } catch { best = 0; }
+    if (ledger) try { ({profile,history,current} = N.restore(JSON.parse(ledger))); }
+    catch { profile = N.fresh(); history = []; current = null; }
+  } catch { storageOK = false; }
 
   const pans = Array.from({ length: 2 }, (_, index) => {
     const button = document.createElement('button');
@@ -23,13 +42,13 @@
   });
   const orders = Array.from({ length: 3 }, (_, index) => {
     const button = document.createElement('button'); button.className = 'order waiting';
-    button.addEventListener('click', () => perform(() => game.serve(index)));
+    button.addEventListener('click', () => perform(() => input('serve', index)));
     $('orders').append(button); return { button };
   });
   const ingredients = E.INGREDIENTS.map((name, index) => {
     const button = document.createElement('button'); button.className = 'ingredient';
     button.innerHTML = '<kbd aria-hidden="true">' + 'QWERT'[index] + '</kbd>' + art.ingredient(index) + '<span class="ingredient-name"></span><span class="check" aria-hidden="true">✓</span>';
-    button.addEventListener('click', () => perform(() => game.ingredient(index)));
+    button.addEventListener('click', () => perform(() => input('ingredient', index)));
     $('ingredients').append(button); return { button, label: button.querySelector('.ingredient-name'), name };
   });
 
@@ -59,21 +78,42 @@
       $('message').animate([{ opacity: .4, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 220 });
     }
   }
-  function selectPan(index) { if (game.select(index)) render(); }
+  function input(name, arg) {
+    return campaign() ? game.input(name, arg) : game[name](arg);
+  }
+  function selectPan(index) { if (input('select',index) === true) render(); }
+  function flourish(result) {
+    const guest = orders[result.slot]?.button;
+    const pan = pans[game.selected].button;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (guest && result.event === 'serve') {
+      const bubble = document.createElement('span');
+      bubble.className = 'reward';
+      bubble.textContent = (result.seal ? '★ ' : '✓ ') + '+¥' + result.earned;
+      guest.append(bubble);
+      bubble.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,offset:.2},
+        {opacity:1,offset:.75},{opacity:0,transform:'translateY(-15px)'}],{duration:1250}).onfinish = () => bubble.remove();
+    } else if (!result.ok) {
+      pan.animate([{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:210});
+    }
+  }
   function perform(command) {
     if (!game.active || help.open) return;
     const result = command();
     const key = {
       pour: 'msgPour', perfectFlip: 'msgPerfectFlip', flip: 'msgFlip', wrap: 'msgWrap', serve: 'msgServe',
       wrongOrder: 'msgWrongOrder', needEgg: 'msgNeedEgg', discard: 'msgDiscard', tooEarly: 'msgTooEarly',
-      wrapFirst: 'msgWrapFirst', chooseGuest: 'wrappedTip', flipFirst: 'frontTip'
+      needPair:'needPair', wrapFirst: 'msgWrapFirst', chooseGuest: 'wrappedTip', flipFirst: 'frontTip'
     }[result.event];
     if (key) notify(key, result, result.ok ? 'positive' : 'warning');
+    if (result.refill) notify('refill', {}, 'warning');
     if (result.ok || result.event === 'wrongOrder') beep(result.event);
+    if (campaign() && game.state === 'finished') return settle();
     render();
+    flourish(result);
   }
   function status(pan) {
-    if (pan.stage === 'front') return pan.heat >= E.FRONT_BURN - 1800 ? 'danger' : pan.heat >= E.FRONT_READY ? 'frontReady' : 'frontCooking';
+    if (pan.stage === 'front') return pan.heat >= E.FRONT_BURN - 1800 ? 'danger' : pan.heat > E.FRONT_PERFECT ? 'lateFlip' : pan.heat >= E.FRONT_READY ? 'frontReady' : 'frontCooking';
     if (pan.stage === 'back') return pan.heat >= E.BACK_BURN - 3000 ? 'danger' : pan.heat >= E.BACK_READY ? 'backReady' : 'backCooking';
     return pan.stage;
   }
@@ -81,7 +121,7 @@
   function renderOrders(languageChanged) {
     orders.forEach((view, slot) => {
       const order = game.orders[slot];
-      const signature = order ? order.id + ':' + order.mask : 'empty';
+      const signature = order ? order.id + ':' + order.mask + ':' + order.type + ':' + order.second : 'empty';
       if (signature !== orderSignatures[slot] || languageChanged) {
         orderSignatures[slot] = signature;
         if (!order) {
@@ -93,69 +133,190 @@
           view.guest = view.button.querySelector('.guest-info b'); view.ticket = view.button.querySelector('.guest-info small');
           view.wait = view.button.querySelector('.wait-time'); view.patience = view.button.querySelector('.patience i');
           const recipe = view.button.querySelector('.recipe');
-          E.INGREDIENTS.forEach((name, index) => {
-            if (!(order.mask & (1 << index))) return;
-            const item = document.createElement('span'); item.className = 'recipe-item';
-            item.innerHTML = art.ingredient(index) + '<span></span>'; write(item.lastElementChild, t(name));
-            item.title = t(name); recipe.append(item);
-          });
+          view.button.dataset.type = order.type || '';
+          for (const mask of [order.mask, order.second].filter(Boolean)) {
+            const group = document.createElement('span');
+            group.className = 'portion';
+            group.dataset.mask = mask;
+            E.INGREDIENTS.forEach((name, index) => {
+              if (!(mask & (1 << index))) return;
+              const item = document.createElement('span'); item.className = 'recipe-item';
+              item.dataset.bit = 1 << index;
+              item.innerHTML = art.ingredient(index) + '<span></span>'; write(item.lastElementChild, t(name));
+              item.title = t(name); group.append(item);
+            });
+            recipe.append(group);
+          }
+          view.groups = Array.from(recipe.children); view.progress = null;
           write(view.guest, t('guest' + order.face));
         }
       }
       view.button.disabled = !game.active || !order;
       view.button.classList.toggle('waiting', !order);
-      const matches = Boolean(order && game.pan.stage === 'wrapped' && order.mask === game.pan.ingredients);
+      const matches = Boolean(order && (order.second ? game.pairReady(order) :
+        game.pan.stage === 'wrapped' && order.mask === game.pan.ingredients));
       view.button.classList.toggle('can-serve', matches && game.active);
       view.button.classList.toggle('urgent', Boolean(order && order.patience / order.total < .25));
-      if (!order) return;
+      if (!order) {
+        const exhausted = campaign() && game.nextId > game.config.tickets.length;
+        const label = t(exhausted ? 'noMore' : 'arriving');
+        write(view.button.querySelector('.waiting-note span'),label);
+        view.button.setAttribute('aria-label',label);
+        return;
+      }
       const seconds = Math.max(0, Math.ceil(order.patience / 1000));
-      write(view.ticket, matches ? t('serveHere') : t('order', { n: order.id.toString().padStart(2, '0') }));
+      const progress = game.pans.map(p => p.stage + p.ingredients).join('/') + game.selected;
+      if (progress !== view.progress || languageChanged) {
+        for (const group of view.groups) {
+          const mask = Number(group.dataset.mask);
+          const done = order.second && game.pans.some(p => p.stage==='wrapped' && p.ingredients===mask);
+          group.classList.toggle('packed', Boolean(done));
+          for (const item of group.children) item.classList.toggle('marked', Boolean(done ||
+            (['back','wrapped'].includes(game.pan.stage) && (mask & game.pan.ingredients) === game.pan.ingredients &&
+             (Number(item.dataset.bit) & game.pan.ingredients))));
+        }
+        view.progress = progress;
+      }
+      write(view.ticket, matches ? t('serveHere') : order.type ? t(order.type) : t('order', { n: order.id.toString().padStart(2, '0') }));
       write(view.wait, seconds + 's');
       view.patience.style.transform = 'scaleX(' + Math.max(0, order.patience / order.total) + ')';
-      const label = t('orderLabel', { guest: t('guest' + order.face), items: E.INGREDIENTS.filter((_, i) => order.mask & (1 << i)).map(name => t(name)).join(' · '), seconds });
+      const label = t('orderLabel', { guest: t('guest' + order.face) + (order.type ? ' ' + t(order.type) : ''), items: [order.mask,order.second].filter(Boolean).map(mask => E.INGREDIENTS.filter((_, i) => mask & (1 << i)).map(name => t(name)).join(' · ')).join(' + '), seconds });
       if (view.button.getAttribute('aria-label') !== label) view.button.setAttribute('aria-label', label);
     });
   }
+  const toolButtons = Object.keys(N.gear).map(name => {
+    const button = document.createElement('button');
+    button.dataset.tool = name;
+    button.innerHTML = art.tool(name) + '<span></span>';
+    button.addEventListener('click', () => {
+      plan.tool = plan.tool === name ? '' : name;
+      renderPlan();
+    });
+    $('equipment').append(button);
+    return button;
+  });
+  function renderPlan() {
+    const config = N.nights[profile.night];
+    if (!$('plan-face').childElementCount || $('plan-face').dataset.night !== String(profile.night)) {
+      $('plan-face').innerHTML = art.guest([0,2,3,5,4][profile.night]);
+      $('plan-face').dataset.night = String(profile.night);
+    }
+    const left = profile.bank - N.cost(plan) - N.toolCost(plan);
+    write($('stock-label'), t('kits'));
+    write($('quantity'), plan.quantity + ' / ' + config.portions);
+    $('less').disabled = plan.quantity <= 0;
+    $('more').disabled = plan.quantity >= config.portions + 3;
+    for (const key of ['less','more']) $(key).setAttribute('aria-label', t('kits') + (key === 'less' ? ' −1' : ' +1'));
+    for (const name of ['plain','rich']) {
+      write($(name),t(name));
+      $(name).setAttribute('aria-pressed',String(plan.rich === (name === 'rich')));
+    }
+    write($('supply'), t('supply'));
+    for (const button of toolButtons) {
+      const name = button.dataset.tool, owned = profile.tools.includes(name);
+      write(button.lastElementChild, t(name) + (owned ? ' ✓' : ' · ¥' + N.gear[name]));
+      button.setAttribute('aria-pressed', String(plan.tool === name || owned));
+      button.disabled = owned || N.gear[name] > profile.bank;
+    }
+    write($('balance'),t('wallet',{b:profile.bank,c:N.cost(plan),u:N.toolCost(plan),r:left}));
+    $('balance').classList.toggle('short',left < 0);
+    $('start').disabled = !N.validPlan(profile,plan);
+  }
+  function stats(rows) {
+    $('result-stats').hidden = false;
+    $('result-stats').replaceChildren(...rows.map(([key, value]) => {
+      const item = document.createElement('div'), number = document.createElement('strong'), label = document.createElement('span');
+      number.textContent = value; label.textContent = t(key); item.append(number, label); return item;
+    }));
+  }
   function renderOverlay(languageChanged) {
-    const state = game.paused ? 'paused' : game.state;
+    const state = stateOf();
     overlay.hidden = state === 'playing';
     $('play-area').inert = state !== 'playing';
     if (state === 'playing' || (state === overlayState && !languageChanged)) return;
     overlayState = state;
-    const ready = state === 'ready', paused = state === 'paused';
-    $('quick-guide').hidden = !ready; $('result-stats').hidden = state !== 'finished'; $('restart').hidden = !paused;
-    write($('overlay-kicker'), t(ready || paused ? 'introKicker' : 'endKicker'));
-    write($('overlay-title'), t(ready ? 'name' : paused ? 'pausedTitle' : 'endTitle'));
-    write($('overlay-description'), t(ready ? 'introDescription' : paused ? 'pausedDescription' : 'endDescription', { count: game.served }));
-    write($('start'), t(ready ? 'start' : paused ? 'resume' : 'again'));
-    write($('overlay-foot'), t(ready ? 'roundNote' : newBest && storageOK ? 'newBest' : storageOK ? 'saved' : 'memoryOnly'));
-    if (state === 'finished') {
+    const ready = state === 'ready', paused = state === 'paused', planning = state === 'plan';
+    $('quick-guide').hidden = !ready;
+    $('plan').hidden = !planning;
+    $('result-stats').hidden = $('receipt').hidden = true;
+    $('restart').hidden = !paused;
+    $('start').disabled = false;
+    const done = profile.night === N.nights.length;
+    let kicker = t('introKicker'), title = t('name'), desc = t('introDescription');
+    let primary, secondary = t('home'), foot = '';
+    if (ready) {
+      primary = done ? t('readEnd') : current ? t(current.paused ? 'resume' : 'againNight') + ' · ' + night(profile) :
+        profile.night ? t('journey') + ' · ' + night(profile) : t('journey');
+      secondary = t('classic');
+      foot = t('best',{value:best});
+    } else if (planning) {
+      const n = profile.night + 1, config = N.nights[profile.night];
+      kicker = night(profile) + ' / 5  ·  ' + config.seconds + 's  ·  ' + goal(config);
+      title = t('night'+n);
+      desc = t('brief'+n);
+      primary = t('start');
+      renderPlan();
+    } else if (paused) {
+      title = t('pausedTitle'); primary = t('resume');
+      desc = campaign() ? t('brief'+(profile.night+1)) + ' ' + goal(game.config) : t('pausedDescription');
+      write($('restart'),t(campaign() ? 'againNight' : 'restart'));
+      kicker = campaign() ? night(profile) + ' · ' + t('stock',{n:game.stock}) : kicker;
+    } else if (state === 'ending') {
+      const end = N.ending(profile);
+      kicker = t('journey') + ' · 5 / 5';
+      title = t(end); desc = t(end+'End'); primary = t('reset');
+      stats([['book','¥'+profile.bank],['served',profile.served],['stamps',profile.stamps+'/5']]);
+      foot = t('ruleBooks');
+    } else {
       const results = [['earnings', '¥' + game.coins], ['served', game.served], ['bestCombo', '×' + game.bestCombo], ['perfects', game.perfects], ['missed', game.missed], ['waste', game.waste]];
-      $('result-stats').replaceChildren(...results.map(([key, value]) => {
-        const item = document.createElement('div'), number = document.createElement('strong'), label = document.createElement('span');
-        number.textContent = value; label.textContent = t(key); item.append(number, label); return item;
-      }));
+      if (campaign()) {
+        kicker = night(game.profile) + ' · ' + goal(game.config);
+        title = t(game.passed ? 'sold' : 'short');
+        desc = t('net') + ' ¥' + game.profit + '  ·  ' + t('served') + ' ' + game.served +
+          '  ·  ' + (game.stamped ? '★ ' : '') + t('stamps') + ' ' + profile.stamps + '/5';
+        $('receipt').hidden = false;
+        write($('receipt'),t('books',{c:N.cost(game.plan),e:game.refills*11,r:game.refunds*5,s:game.stock}) +
+          (game.passed ? '\n' + t('total',{b:game.profile.bank,p:game.profit,u:N.toolCost(game.plan),r:profile.bank}) : ''));
+        primary = t(done ? 'readEnd' : game.passed ? 'next' : 'againNight');
+      } else {
+        kicker = t('endKicker'); title = t('endTitle'); desc = t('endDescription',{count:game.served});
+        primary = t('again'); foot = t(newBest ? 'newBest':'saved');
+      }
+      stats(results);
     }
+    write($('overlay-kicker'), kicker);
+    write($('overlay-title'), title);
+    write($('overlay-description'), desc);
+    write($('start'), primary); write($('other'), secondary);
+    write($('overlay-foot'), storageOK ? foot : t('memoryOnly'));
+    const card = overlay.querySelector('.overlay-card');
+    if (!languageChanged) card.scrollTop = 0;
   }
   function render() {
     const language = BooplandI18n.language, languageChanged = language !== renderedLanguage;
     renderedLanguage = language;
-    const state = game.paused ? 'paused' : game.state;
+    const state = stateOf();
     shell.dataset.state = state;
-    write($('coins'), game.coins); write($('served'), game.served); write($('combo'), '×' + game.combo);
-    write($('phase'), t('phase' + game.phase)); write($('best'), t('best', { value: best }));
+    write($('coins'), campaign() ? game.profit : game.coins);
+    write($('money-label'),t(campaign()?'net':'earnings'));
+    write($('served'), campaign() ? game.served + '/' + game.config.quota : game.served);
+    write($('status-line'),campaign() ? night(game.profile) + ' · ' + t('stock',{n:game.stock}) + ' · ' + t('net') + ' ≥¥' + game.config.target : t('stallNote')); write($('combo'), '×' + game.combo);
+    write($('phase'), t('phase' + game.phase)); write($('best'), campaign() ? '¥' + game.coins + ' − ¥' + game.expenses : t('best', { value: best }));
     const seconds = Math.ceil(game.remaining / 1000);
     write($('timer'), Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'));
     document.querySelector('.timer-stat').classList.toggle('urgent', seconds <= 15);
     $('combo-fill').style.width = (game.combo ? Math.max(0, 1 - (game.elapsed - game.lastServe) / E.COMBO_WINDOW) * 100 : 0) + '%';
     pans.forEach((view, index) => {
-      const pan = game.pans[index], statusKey = status(pan), isReady = ['frontReady', 'backReady', 'danger'].includes(statusKey);
+      const pan = game.pans[index], statusKey = status(pan), isReady = ['frontReady', 'lateFlip', 'backReady', 'danger'].includes(statusKey);
+      const ideal = (pan.stage === 'front' && pan.heat >= E.FRONT_READY && pan.heat <= E.FRONT_PERFECT) ||
+        (pan.stage === 'back' && pan.perfect && pan.heat <= E.BACK_PERFECT) || (pan.stage === 'wrapped' && pan.perfect);
+      view.button.dataset.ideal = String(ideal);
       view.button.dataset.stage = pan.stage; view.button.dataset.ready = String(isReady);
       view.button.dataset.danger = String(statusKey === 'danger');
       view.button.classList.toggle('selected', index === game.selected);
       view.button.setAttribute('aria-pressed', String(index === game.selected));
       view.button.disabled = !game.active;
-      write(view.name, t('panNumber', { n: index + 1 })); write(view.status, t(statusKey));
+      write(view.name, t('panNumber', { n: index + 1 })); write(view.status, (ideal && isReady ? '★ ' : '')+t(statusKey));
       view.button.setAttribute('aria-label', t('panLabel', { n: index + 1, status: t(statusKey) }));
       const percent = pan.stage === 'burnt' ? 100 : Math.min(100, pan.heat / (pan.stage === 'front' ? E.FRONT_BURN : E.BACK_BURN) * 100);
       view.fill.style.width = percent + '%'; view.pin.style.left = 'calc(' + percent + '% - 1px)';
@@ -192,38 +353,98 @@
       try { localStorage.setItem(storageKey, JSON.stringify(best)); } catch { storageOK = false; }
     }
   }
+  function settle() {
+    stopLoop();
+    if (game.passed) {
+      profile = game.next;
+      history.push(game.snapshot());
+      current = null;
+    }
+    store();
+    beep('finish');
+    render();
+    $('start').focus({preventScroll:true});
+  }
   function tick(now) {
     frame = 0;
     if (!game.active || document.hidden || help.open) return;
-    const events = game.tick(lastTime ? Math.min(100, Math.max(0, now - lastTime)) : 0); lastTime = now;
+    const dt = lastTime ? Math.min(160, Math.max(0, now - lastTime)) : 0;
+    lastTime = now;
+    const events = [];
+    if (campaign()) {
+      pendingTime += dt;
+      while (pendingTime >= 50 && game.active) {
+        events.push(...game.step());
+        pendingTime -= 50;
+      }
+      if (!game.active) return settle();
+      if (game.elapsed >= savedAt + 2000) { store(); savedAt = game.elapsed; }
+    } else events.push(...game.tick(dt));
     for (const event of events) {
       if (event.event === 'burn') notify('msgBurn', { n: event.pan + 1 }, 'warning');
       if (event.event === 'leave') notify('msgLeave', {}, 'warning');
-      if (event.event === 'rush') notify('msgRush', {}, 'positive', 5000);
+      if (event.event === 'rush' && !campaign()) notify('msgRush', {}, 'positive', 5000);
       if (event.event === 'finish') saveResult();
       beep(event.event);
     }
-    render();
+    if (!campaign() || events.length || pendingTime < dt) render();
     if (game.active) frame = requestAnimationFrame(tick);
     else { lastTime = 0; $('start').focus({ preventScroll: true }); }
   }
   function stopLoop() { cancelAnimationFrame(frame); frame = 0; lastTime = 0; }
   function run() { if (!frame && game.active && !document.hidden && !help.open) { lastTime = 0; frame = requestAnimationFrame(tick); } }
-  function start() {
-    stopLoop(); game.start(); newBest = false; overlayState = '';
+  function resetDisplay() {
+    stopLoop(); newBest = false; overlayState = ''; orderSignatures = ['', '', ''];
+    savedAt = pendingTime = 0;
+  }
+  function show(mode) {
+    resetDisplay(); screen = mode; game = new E.Game();
+    if (mode === 'plan') plan = N.suggest(profile);
+    render();
+    overlay.querySelector('.overlay-card').focus({preventScroll:true});
+  }
+  function start(classic) {
+    resetDisplay(); screen = '';
+    if (classic) { game = new E.Game(); game.start(); }
+    else { current = game = new N.Shift(profile,plan); store(); }
     notify('pourTip', {}, '', 6000); beep('start'); render(); run(); $('action').focus({ preventScroll: true });
+  }
+  function replan() {
+    current = null; store(); show('plan');
+  }
+  function proceed() {
+    switch (stateOf()) {
+      case 'ready':
+        if (profile.night === N.nights.length) return show('ending');
+        if (!current || !current.paused) return replan();
+        resetDisplay(); game = current; screen = '';
+        notify(tip()); return pause(false);
+      case 'paused': return pause(false);
+      case 'plan': if (N.validPlan(profile,plan)) start(false); return;
+      case 'ending': history = []; profile = N.fresh(); return replan();
+      case 'finished':
+        if (!campaign()) return start(true);
+        if (profile.night === N.nights.length) return show('ending');
+        return replan();
+    }
   }
   function pause(value, focus = true) {
     if (game.state !== 'playing') return;
-    game.pause(value); stopLoop(); if (value) stopSound();
+    game.pause(value); stopLoop(); if (value) { stopSound(); if (campaign()) store(); }
     overlayState = ''; render();
     if (value && focus && !help.open) $('start').focus({ preventScroll: true });
     if (!value) { run(); $('action').focus({ preventScroll: true }); }
   }
-  $('action').addEventListener('click', () => perform(() => game.action()));
-  $('discard').addEventListener('click', () => perform(() => game.discard()));
-  $('start').addEventListener('click', () => game.paused ? pause(false) : start());
-  $('restart').addEventListener('click', start);
+  $('action').addEventListener('click', () => perform(() => input('action')));
+  $('discard').addEventListener('click', () => perform(() => input('discard')));
+  $('start').addEventListener('click', proceed);
+  $('other').addEventListener('click', () => stateOf() === 'ready' ? start(true) : show(''));
+  $('restart').addEventListener('click', () => campaign() ? replan() : start(true));
+  for (const key of ['less','more','plain','rich']) $(key).addEventListener('click', () => {
+    if (key === 'less' || key === 'more') plan.quantity += key === 'more' ? 1 : -1;
+    else plan.rich = key === 'rich';
+    renderPlan();
+  });
   $('pause').addEventListener('click', () => pause(!game.paused));
   $('sound').addEventListener('click', () => { sound = !sound; if (sound) beep('toggle'); else stopSound(); render(); });
   $('help').addEventListener('click', () => { pause(true, false); stopSound(); help.showModal(); });
@@ -236,14 +457,14 @@
     if (!game.active) return;
     if (event.code === 'Space') {
       if (event.target.closest('button,a') && !event.target.closest('#play-area')) return;
-      event.preventDefault(); perform(() => game.action());
+      event.preventDefault(); perform(() => input('action'));
     }
     if (event.code === 'Digit1' || event.code === 'Digit2') { event.preventDefault(); selectPan(Number(event.code.slice(-1)) - 1); }
     const ingredient = ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT'].indexOf(event.code);
-    if (ingredient >= 0) { event.preventDefault(); perform(() => game.ingredient(ingredient)); }
+    if (ingredient >= 0) { event.preventDefault(); perform(() => input('ingredient', ingredient)); }
     const customer = ['Digit7', 'Digit8', 'Digit9'].indexOf(event.code);
-    if (customer >= 0) { event.preventDefault(); perform(() => game.serve(customer)); }
-    if (event.code === 'KeyX') { event.preventDefault(); perform(() => game.discard()); }
+    if (customer >= 0) { event.preventDefault(); perform(() => input('serve', customer)); }
+    if (event.code === 'KeyX') { event.preventDefault(); perform(() => input('discard')); }
   });
   window.addEventListener('blur', () => { if (game.active) pause(true, false); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true, false); stopLoop(); stopSound(); } });

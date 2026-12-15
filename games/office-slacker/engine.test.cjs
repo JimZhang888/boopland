@@ -91,5 +91,75 @@ test('all eight translations have the same keys and placeholder contracts', () =
   const registry = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), registry);
   const cards = registry.window.GAME_LIST.filter(g => g.path.includes('office-slacker'));
   assert.equal(cards.length, 1); assert.equal(Object.keys(cards[0].locales).length, 7);
-  for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1])), `Missing asset: ${match[1]}`);
+  for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split(/[?#]/)[0])), `Missing asset: ${match[1]}`);
+});
+
+const E = require('./engine.js');
+test('a missed beat can be retried, loops are visible and cancelled presses never collect',()=>{
+  const g=new Game(); g.start();
+  const hold=ms=>{g.hold(true);step(g,ms);g.hold(false);};
+  hold(600); assert.equal(g.beat,0);
+  hold(720); assert.equal(g.beat,1);
+  hold(2980); assert.equal(g.tasks,1); assert.equal(g.task.id,'stretch');
+  assert.ok(g.energy>70);
+  g.hold(true); step(g,3200); g.pause();
+  assert.equal(g.tasks,1); assert.equal(g.chain,0);
+  g.pause(false); g.hold(true); step(g,3400); g.hold(false,false);assert.equal(g.tasks,1);
+});
+test('three paper folds alternate timing and flight requires a real risky dodge',()=>{
+  const g=new Game();g.start(2);
+  for (const ms of [600,1700,600]) {g.hold(true);step(g,ms);g.hold(false);}
+  assert.deepEqual(g.done,['fold']);assert.equal(g.task.id,'flight');
+  g.bag=['inspect'];step(g,1600);assert.equal(g.phase,'approach');
+  g.hold(true);step(g,1000);g.hold(false);step(g,2800);
+  assert.deepEqual(g.done,['fold','flight']);assert.equal(g.runs,1);assert.equal(g.perfects,1);assert.equal(g.riskScore,65);
+});
+test('energy has a measurable opportunity cost, recovery and café refill',()=>{
+  const g=new Game();g.start(1);g.duration=30000;g.hold(true);
+  step(g,8000);assert.equal(g.energy,0);const s=g.score;
+  step(g,1000);assert.ok(Math.abs(g.score-s-21)<.001);
+  g.hold(false,false);step(g,1000);assert.ok(Math.abs(g.energy-26)<.001);
+  g.route=[['fake',1600]];g.phase='approach';g.advance([]);
+  assert.equal(g.energy,100);const start=g.score;g.hold(true);step(g,1000);
+  assert.ok(Math.abs(g.score-start-40)<.001);assert.equal(g.energy,100);
+});
+test('a fake never awards a risk bonus, a missed check breaks the streak',()=>{
+  const g=new Game();g.start();g.bag=['double','coffee'];
+  step(g,6200,s=>s.hold(s.phase==='approach'));assert.equal(g.phase,'fake');assert.equal(g.runs,0);
+  while(g.phase!=='turn'){g.hold(g.phase==='approach');g.tick(20);}
+  assert.equal(g.runs,1);
+  g.hold(false);step(g,3800);assert.equal(g.runs,0);assert.equal(g.peak,1);
+});
+test('daily schedule repeats across normal frame lengths and retains minimum warning',()=>{
+  const route=dt=>{
+    const g=new Game();g.start(1,'2026-12-16');const timeline=[];
+    while(g.state==='playing'){
+      const events=g.tick(dt);
+      if(events.includes(g.phase)){
+        if(g.warning)assert.ok(g.duration>=900);
+        timeline.push([g.phase,Math.round(g.elapsed-g.phaseTime)]);
+      }
+    }
+    return timeline;
+  };
+  assert.deepEqual(route(16),route(49));assert.deepEqual(route(33),route(80));
+});
+test('daily requires target, three tasks, peak and survival; awards survive sanitation',()=>{
+  const g=new Game();g.start(0,'2026-12-16');
+  g.score=2100;g.state='finished';assert.equal(g.won,false);
+  g.tasks=3;assert.equal(g.won,false);g.peak=g.plan.need;assert.equal(g.won,true);
+  const b=E.record(E.cleanBook({badges:['bad'],stamps:[0,0,'0',null]},2400),g);
+  assert.equal(b.best,2400);assert.ok(b.cleared);assert.ok(b.badges.includes('dailyWin'));
+  assert.ok(!b.badges.includes('bad'));assert.ok(b.badges.includes('master'));
+  g.state='fired';assert.equal(g.won,false);assert.ok(E.record(b,g).cleared);
+  for(const raw of [NaN,null,[],{peak:'bad',tasks:[1,2],deskBest:42},'{}'])assert.deepEqual(E.cleanBook(raw),E.cleanBook(null));
+});
+test('loader count, local files, and localized upgrade metadata',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+  assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]),[...html.matchAll(/<script src="[^"]+"/g)].length-1);
+  const entry=require('./upgrade-entry.json');
+  assert.equal(Object.keys(entry.locales).length,7);
+  for (const v of [entry,...Object.values(entry.locales)])assert.ok(v.description.length>10);
+  const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8');
+  for(const [,url] of css.matchAll(/url\(["']?([^'")]+)["']?\)/g))assert.ok(fs.existsSync(path.resolve(__dirname,url)),url);
 });

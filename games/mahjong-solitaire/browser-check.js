@@ -14,7 +14,7 @@ const browserPath = process.env.MAHJONG_BROWSER || [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 ].find(candidate => fs.existsSync(candidate));
 if (!browserPath) throw new Error('Chrome or Edge is required. Set MAHJONG_BROWSER to its executable.');
-const qa = path.resolve(__dirname, 'qa');
+const qa = process.env.MAHJONG_QA || path.resolve(__dirname, 'qa');
 fs.mkdirSync(qa, { recursive: true });
 const profile = fs.mkdtempSync(path.join(qa, 'browser-profile-'));
 const browser = spawn(browserPath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
@@ -70,7 +70,7 @@ async function size(width, height, mobile = width < 900) {
 const entryUrl = pathToFileURL(path.join(__dirname, 'index.html')).href;
 async function navigate(language = 'zh-CN') {
   await command('Page.navigate', { url: `${entryUrl}?lang=${language}` });
-  await waitFor(`document.readyState === 'complete' && !!window.MahjongSolitaire && !!document.querySelector('#menu-dialog[open]')`, 'game startup');
+  await waitFor(`location.protocol === 'file:' && document.readyState === 'complete' && !!window.MahjongSolitaire && !!document.querySelector('#menu-dialog[open]')`, 'game startup');
   await frame();
 }
 async function installSession(value) {
@@ -121,7 +121,7 @@ async function screenshot(name) {
       } else if (data.method === 'Runtime.exceptionThrown') errors.push(data.params.exceptionDetails);
       else if (data.method === 'Log.entryAdded' && data.params.entry.level === 'error') errors.push(data.params.entry);
     });
-    const target = await command('Target.createTarget', { url: 'about:blank' }, null);
+    const target = (await command('Target.getTargets', {}, null)).targetInfos.find(t => t.type === 'page');
     sessionId = (await command('Target.attachToTarget', { targetId: target.targetId, flatten: true }, null)).sessionId;
     await command('Page.enable'); await command('Runtime.enable'); await command('Log.enable');
     await size(1280, 720, false); await navigate(); await screenshot('intro-desktop');
@@ -269,7 +269,8 @@ async function screenshot(name) {
 
     // Verify relative assets under a URL subdirectory on an ephemeral loopback server.
     const allowed = new Map([
-      ...['index.html','style.css','translations.js','engine.js','game.js'].map(name=>[`/preview/games/mahjong-solitaire/${name}`,path.join(__dirname,name)]),
+      ...['index.html','style.css','translations.js','engine.js','game.js','leaf.webp','stone.webp','star.webp','blossom.webp'].map(name=>[`/preview/games/mahjong-solitaire/${name}`,path.join(__dirname,name)]),
+      ...['game-loader.js','loading-notes.js','assets/illustrated-play.css','assets/game-paper.css','assets/game-grain.svg','assets/desk-linen.svg','assets/fonts/huiwen-lobby-titles.woff2','assets/fonts/huiwen-loading.woff2'].map(name => ['/preview/'+name,path.resolve(__dirname,'../../'+name)]),
       ['/preview/i18n.js',path.resolve(__dirname,'../../i18n.js')],
       ['/preview/analytics.js',path.resolve(__dirname,'../../analytics.js')]
     ]);
@@ -278,7 +279,7 @@ async function screenshot(name) {
       if(pathname==='/favicon.ico') {response.writeHead(204);response.end();return;}
       const filename=allowed.get(pathname);
       if(!filename) {response.writeHead(404);response.end();return;}
-      response.setHeader('Content-Type',filename.endsWith('.css')?'text/css':filename.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');
+      response.setHeader('Content-Type',filename.endsWith('.webp')?'image/webp':filename.endsWith('.svg')?'image/svg+xml':filename.endsWith('.woff2')?'font/woff2':filename.endsWith('.css')?'text/css':filename.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');
       response.end(fs.readFileSync(filename));
     });
     await new Promise(resolve=>previewServer.listen(0,'127.0.0.1',resolve));
@@ -295,6 +296,7 @@ async function screenshot(name) {
     await navigate();
     assert.equal(await evaluate(`document.querySelector('#save-note').textContent`),messages['zh-CN'].saveOff);
     await click('#start');
+    await size(390,844);
     const blockedPair=await evaluate(`(() => {const groups={};for(const el of document.querySelectorAll('.tile[data-free="true"]')){const face=el.dataset.face,key=MahjongSolitaire.matchKey(face);(groups[key]??=[]).push(+el.dataset.id);}return Object.values(groups).find(ids=>ids.length>=2).slice(0,2);})()`);
     for(const id of blockedPair) await click(`[data-id="${id}"]`,true);
     assert.equal(await evaluate(`document.querySelector('#remaining').textContent`),'142');

@@ -156,12 +156,25 @@ test('static package has local resources, both shared scripts and a complete int
   const fs=require('node:fs'),path=require('node:path');
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){
-    assert.ok(!/^https?:/.test(match[1]));assert.ok(fs.existsSync(path.resolve(__dirname,match[1])),match[1]);
+    assert.ok(!/^https?:/.test(match[1]));assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split('?')[0])),match[1]);
   }
   assert.ok(html.includes('../../i18n.js'));assert.ok(html.includes('../../analytics.js'));
   const entry=require('./catalog-entry.json');assert.equal(entry.category,'解谜');assert.match(entry.color,/^#[0-9a-f]{6}$/i);
-  assert.equal(entry.path,'./games/relic-cabinet/index.html');assert.equal(entry.cover,'./games/relic-cabinet/cover-boop.webp');
+  assert.equal(entry.path,'./games/relic-cabinet/index.html');assert.equal(entry.cover,'./games/relic-cabinet/cover-art-v2.webp');
   assert.equal(Object.keys(entry.locales).length,7);for(const locale of Object.values(entry.locales)){assert.ok(locale.title.length>2);assert.ok(locale.description.length>20);}
-  const cover=fs.readFileSync(path.join(__dirname,'cover-boop.webp'));
+  const cover=fs.readFileSync(path.join(__dirname,'cover-art-v2.webp'));
   assert.equal(cover.toString('ascii',0,4),'RIFF');assert.equal(cover.toString('ascii',8,12),'WEBP');
+});
+
+test('shift translations, script count and upgrade record',()=>{
+  const S=require('./shift-locales.js');
+  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+  assert.equal([...html.matchAll(/<script .*?src=/g)].length-2,+html.match(/data-scripts="(\d+)"/)[1]);
+  for(const lang of Object.keys(L)){
+    for(const [key,source] of Object.entries(S.en)){
+      const v=S[lang][key];assert.ok(v && v.trim().length,lang+'.'+key);
+      assert.deepEqual((v.match(/\{\w+\}/g)||[]).sort(),(source.match(/\{\w+\}/g)||[]).sort());
+    }
+    const info=require('./upgrade-entry.json');assert.ok((lang==='zh-CN'?info:info.locales[lang]).description.length>20);
+  }
 });

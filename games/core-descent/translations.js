@@ -1,5 +1,7 @@
 /* All visible and assistive copy follows the site's single language setting. */
 (() => {
+  // The shared loader owns the retry screen if an earlier script fails.
+  if(!window.BooplandI18n)return;
   const keys = ['name','pageTitle','notebook','sideTitle','sideText','best','floorUnit','keyHint','pauseHint','depth','health','help','guide','normal','normalHint','crumble','crumbleHint','spike','spikeHint','spring','springHint','belt','beltHint','core','scribble','footnote','kicker','intro','start','restart','introHint','canvas','left','right','pause','resume','soundOn','soundOff','close','rules','dangers','gotIt','controlTip','zone0','zone1','zone2','zone3','zone4','paused','pausedText','over','overText','won','wonText','result','healthLabel','milestone','fall','ceiling','spikes'];
   const rows = {
     'zh-CN': ['垂直极限','垂直极限 · Boopland','地底探险手记','好奇心，向下。','纸的另一面，藏着一个未被发现的世界。','最深足迹','层','左右移动，走下平台','空格 / P 暂停','下潜层数','探险体力','探险指南','脚下的小秘密','岩石平台','初次落脚，恢复体力','碎裂平台','短暂停留，就会坍塌','尖刺平台','小心！会损失 2 格体力','弹簧平台','向上弹起，留意头顶','传送平台','它会悄悄把你推向一边','地心','下一层，会有什么呢？','把好奇心，写进地球的褶皱里。','一场向下的纸上冒险','带上一点勇气，去第 999 层看看。','开始下潜 ↓','重新出发','← → / A D 移动 · 手机按住下方方向键','铅笔手绘的地心探险游戏。使用左右方向键移动。','向左移动','向右移动','暂停','继续下潜 ↓','开启音效','关闭音效','关闭','用方向键或 A / D 左右移动，也可以按住屏幕下方的箭头。走出平台边缘就会下落，无需跳跃。抵达第 999 层，发现地心！','平台会不断上升。避开头顶和脚下的尖刺，也别掉出画面底部。体力耗尽，探险就结束了。','知道了','别停留，往下走。','01 / 泥土浅层','02 / 化石岩层','03 / 水晶洞穴','04 / 炽热深处','05 / 地心边境','歇一小会儿','探险手记夹好书签了，准备好就继续。','这次，先到这里','抖掉帽子上的灰，再探一次吧。','你好，地心！','你穿过了 999 层，把好奇心带到了地球深处。','抵达 {floor} 层 · 水晶 {gems} 颗 · {time} 秒','体力 {hp} / 6','第 {floor} 层 · 继续向下！','没能落在下一块平台上。','碰到了头顶的尖刺。','尖刺耗尽了你的体力。'],
@@ -15,5 +17,50 @@
     if(values.length!==keys.length)throw new Error('Incomplete core translations: '+lang);
     return [lang,Object.fromEntries(keys.map((key,index)=>[key,values[index]]))];
   }));
+  const terms = {
+    journey: ["探险", "Expedition", "探検", "탐험", "Voyage", "Reise", "Viaje", "Viagem"],
+    sprint: ["限时", "Sprint", "タイム", "타임런", "Sprint", "Sprint", "Reloj", "Corrida"],
+    endless: ["无尽", "Endless", "無限", "무한", "Infini", "Endlos", "Sin fin", "Infinito"],
+    modes: ["选模式", "Modes", "モード", "모드", "Modes", "Modi", "Modos", "Modos"],
+    goaljourney: ["走下平台，落在第 999 层。沿途收集五种矿样。", "Step off the edge. Land on floor 999 and collect five specimens along the way.", "端から降りて999階へ。途中で5種の鉱石を集めよう。", "발판에서 내려가 999층에 착지하세요. 광물 표본은 5종이에요.", "Quittez le bord et posez-vous au 999e étage. Trouvez les cinq spécimens.", "Geh über den Rand bis Ebene 999. Sammle unterwegs fünf Proben.", "Baja por el borde hasta el piso 999. Busca las cinco muestras.", "Saia pela borda até pousar no andar 999. Encontre as cinco amostras."],
+    goalsprint: ["32 秒，30 层。认准双箭头，冲刺抄近路。", "30 floors in 32 s. Dash on double arrows for a shortcut.", "32秒で30階へ。二重矢印でダッシュして近道へ。", "32초 안에 30층까지. 겹화살표에서 돌진하면 지름길로 가요.", "30 étages en 32 s. Foncez sur les doubles flèches pour couper.", "30 Ebenen in 32 s. Auf Doppelpfeilen spurten und abkürzen.", "30 pisos en 32 s. Usa el impulso sobre las flechas dobles para atajar.", "30 andares em 32 s. Use o impulso nas setas duplas para cortar caminho."],
+    goalendless: ["每 48 层换地层和落差。这次能潜多深？", "Terrain and drop length change every 48 floors. How deep can you go?", "48階ごとに地層と落差が変化。どこまで行ける？", "48층마다 지층과 낙차가 바뀌어요. 얼마나 깊이 갈 수 있을까요?", "Terrain et dénivelé changent tous les 48 étages. Jusqu’où irez-vous ?", "Alle 48 Ebenen wechseln Gestein und Fallhöhe. Wie tief kommst du?", "Cambian el terreno y la caída cada 48 pisos. ¿Hasta dónde llegarás?", "O terreno e a queda mudam a cada 48 andares. Até onde você vai?"],
+    dash: ["冲刺", "Dash", "ダッシュ", "돌진", "Élan", "Spurt", "Impulso", "Impulso"],
+    keys: ["X 冲刺 · P 暂停", "X dash · P pause", "X ダッシュ · P 停止", "X 돌진 · P 일시 정지", "X élan · P pause", "X Spurt · P Pause", "X impulso · P pausa", "X impulso · P pausa"],
+    controls: ["按住画布瞄准横向位置。按 X 或点冲刺向面朝方向突进，空中可减缓坠落，每次落脚刷新。水晶或连续三次落在平台中央补 1 次。", "Hold on the board to steer toward your finger. X or Dash bursts forward and brakes a fall, once per landing. Crystals or three center landings in a row refill one charge.", "画面長押しで横移動。Xかダッシュで向いた方に進み、落下を減速。着地ごとに1回。水晶か中央に3連続着地で1回補充。", "화면을 길게 눌러 좌우로 이동해요. X나 돌진으로 앞으로 나아가며 낙하 속도를 줄여요. 착지마다 한 번, 수정이나 중앙 3연속 착지로 1회 충전해요.", "Maintenez le doigt sur l’écran pour viser. X ou Élan pour foncer et freiner la chute, une fois par appui au sol. Un cristal ou trois arrivées centrées rendent une charge.", "Zum Steuern gedrückt halten. X oder Spurt beschleunigt nach vorn und bremst den Fall, einmal pro Landung. Ein Kristall oder drei mittige Landungen in Folge laden einmal auf.", "Mantén pulsado para dirigir. X o Impulso te lanza hacia delante y frena la caída una vez por aterrizaje. Un cristal o tres aterrizajes centrados seguidos dan una carga.", "Mantenha pressionado para guiar. X ou Impulso avança e freia a queda uma vez por pouso. Um cristal ou três pousos centrais seguidos dão uma carga."],
+    fork: ["岔路二选一。矿样补 1 次冲刺，护盾抵一次伤害。双箭头上点冲刺滑入竖井，跳过两块平台和沿途奖励。", "Pick a side. A specimen gives one charge and a one-hit shield. Dash on double arrows to skip two platforms and their rewards.", "標本で1回補充し、盾で1回防御。二重矢印でダッシュすると足場2枚と報酬を飛ばす。", "표본으로 돌진 1회와 피해를 한 번 막는 방패를 얻어요. 겹화살표에서 돌진하면 두 발판과 보상을 건너뛰어요.", "Un spécimen donne une charge et un bouclier à usage unique. Élan sur les doubles flèches saute deux plateformes et leurs bonus.", "Eine Probe gibt eine Ladung und schützt vor einem Treffer. Spurte auf Doppelpfeilen, um zwei Plattformen samt Boni zu überspringen.", "Una muestra da una carga y un escudo para un golpe. El impulso sobre flechas dobles salta dos plataformas y sus premios.", "Uma amostra dá uma carga e um escudo de um uso. O impulso nas setas duplas pula duas plataformas e seus prêmios."],
+    saveInfo: ["探险失足可从上个分岔口重试。各模式暂停时分别保存进度。", "Retry an expedition at the last fork. Each mode saves separately when paused.", "探検は直前の分岐から再挑戦可。中断時にモード別で保存。", "탐험은 마지막 갈림길에서 재도전할 수 있어요. 일시 정지 시 모드별로 저장해요.", "Reprenez le voyage à la dernière bifurcation. Sauvegarde par mode à la pause.", "Reise ab der letzten Gabelung wiederholen. Pause speichert jeden Modus separat.", "Reintenta el viaje desde el último cruce. La pausa guarda cada modo por separado.", "Recomece a viagem na última bifurcação. A pausa salva cada modo separadamente."],
+    volatile: ["无法写入存档，仅本次打开有效", "Storage unavailable. This session only.", "保存不可。今回のみ有効", "저장 불가 · 이번 세션만 유지", "Stockage indisponible. Session en cours uniquement.", "Speicher gesperrt. Nur diese Sitzung.", "Sin almacenamiento. Solo esta sesión.", "Sem armazenamento. Só nesta sessão."],
+    resumeAt: ["从 {floor} 层继续", "Resume · {floor}", "{floor}階から続ける", "{floor}층부터 계속", "Reprendre · {floor}", "Weiter · {floor}", "Continuar · {floor}", "Continuar · {floor}"],
+    samples: ["矿样手记", "Specimens", "標本帳", "광물 도감", "Spécimens", "Proben", "Muestras", "Amostras"],
+    shield: ["护盾", "Shield", "シールド", "방패", "Bouclier", "Schild", "Escudo", "Escudo"],
+    shaft: ["竖井", "Shaft", "縦穴", "수직 갱도", "Puits", "Schacht", "Pozo", "Poço"],
+    shaftHint: ["双箭头上冲刺 ↓", "Dash on ⇊", "⇊でダッシュ", "⇊에서 돌진", "Élan sur ⇊", "Spurt auf ⇊", "Impulso en ⇊", "Impulso em ⇊"],
+    cache: ["矿样", "Specimen", "標本", "표본", "Spécimen", "Probe", "Muestra", "Amostra"],
+    cacheHint: ["护盾或竖井", "Shield or shaft", "盾か縦穴", "방패 또는 갱도", "Bouclier ou puits", "Schild oder Schacht", "Escudo o pozo", "Escudo ou poço"],
+    rail: ["滑轨", "Rail", "レール", "레일", "Rail", "Schiene", "Riel", "Trilho"],
+    railHint: ["跟着滑轨横移", "Moves side to side", "左右に動く", "좌우 이동", "Glisse de côté", "Fährt seitwärts", "Se desliza", "Desliza de lado"],
+    prism: ["棱镜", "Prism", "プリズム", "프리즘", "Prisme", "Prisma", "Prisma", "Prisma"],
+    prismHint: ["踩中间得护盾", "Center gives shield", "中央で盾を獲得", "중앙 착지 시 방패", "Bouclier au centre", "Schild in der Mitte", "Escudo en el centro", "Escudo no centro"],
+    ember: ["熔岩", "Ember", "溶岩", "용암", "Braise", "Glut", "Brasa", "Brasa"],
+    emberHint: ["热条满前离开", "Leave before it heats", "熱くなる前に降りる", "달아오르기 전에 이동", "Partez avant la surchauffe", "Vor der Hitze runter", "Sal antes de que arda", "Saia antes de aquecer"],
+    wind: ["风口", "Vent", "風穴", "바람길", "Souffle", "Wind", "Viento", "Vento"],
+    windHint: ["逆风调整落点", "Steer into the wind", "風に逆らって調整", "바람을 거슬러 조절", "Visez face au vent", "Gegen den Wind steuern", "Corrige contra el viento", "Corrija contra o vento"],
+    heat: ["在熔岩上停得太久了。", "You stayed on the hot plate too long.", "溶岩に長く乗りすぎた。", "용암에 너무 오래 머물렀어요.", "Vous êtes resté sur la braise.", "Zu lange auf der Glut.", "Te quedaste sobre las brasas.", "Tempo demais sobre a brasa."],
+    timeout: ["时间到。试试在双箭头上冲刺。", "Out of time. Try dashing on double arrows.", "時間切れ。二重矢印でダッシュしよう。", "시간 초과. 겹화살표에서 돌진하세요.", "Temps écoulé. Essayez l’élan sur les doubles flèches.", "Zeit um. Spurte auf Doppelpfeilen.", "Sin tiempo. Usa el impulso en las flechas dobles.", "Tempo esgotado. Use o impulso nas setas duplas."],
+    sprintWon: ["赶上了！", "In time!", "間に合った！", "시간 내 도착!", "À temps !", "Geschafft!", "¡A tiempo!", "A tempo!"],
+    bestTime: ["最快", "Best time", "最速", "최단 시간", "Record", "Bestzeit", "Mejor tiempo", "Melhor tempo"],
+    chain: ["居中连击", "Center streak", "中央連続", "연속 중앙", "Série centrée", "Mittentreffer", "Racha central", "Série central"],
+    walk: ["走出边缘下落", "Walk off the edge", "端から降りよう", "끝에서 내려가요", "Quittez le bord", "Über den Rand gehen", "Sal por el borde", "Saia pela borda"],
+    readyDash: ["水晶补充冲刺", "Crystals refill dash", "水晶で補充", "수정으로 충전", "Cristal pour l’élan", "Kristall lädt Spurt", "Cristal para impulso", "Cristal dá impulso"],
+    empty: ["需要水晶", "Find a crystal", "水晶が必要", "수정 필요", "Cristal requis", "Kristall nötig", "Busca un cristal", "Ache um cristal"],
+    wait: ["落地再冲刺", "Land to dash again", "着地で再使用", "착지 후 돌진", "Attendez le sol", "Erst landen", "Toca suelo primero", "Pouse primeiro"]
+  };
+  Object.keys(rows).forEach((lang,i)=>{
+    for(const [key,values] of Object.entries(terms)){
+      if(!values[i])throw new Error(lang+': '+key);
+      dictionaries[lang][key]=values[i];
+    }
+  });
   BooplandI18n.register('core',dictionaries);
 })();

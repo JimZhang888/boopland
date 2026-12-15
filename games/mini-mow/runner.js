@@ -72,14 +72,14 @@
       ctx.rotate(lean);
       ctx.translate(0, -4);
       arm(ctx, -near, side, front, swing, run);
-      coat(ctx, side, front, swing, pass, run, dash);
+      coat(ctx, side, front, swing, pass, run, dash, p.hero);
       arm(ctx, near, side, front, swing, run);
 
       ctx.translate(0, -14 - .3 * breath);
       ctx.rotate(-lean * .65 + .045 * pass + bank * .07);
       const blink = this.reduced ? 1 : min(1, abs(time % 3.9 - 3.45) * 17);
       head(ctx, sin(this.look), cos(this.look), blink, run);
-      hat(ctx, sin(this.look), cos(this.look), pass, bank, dash, breath);
+      hat(ctx, sin(this.look), cos(this.look), pass, bank, dash, breath,p.hero);
       ctx.restore();
     }
   }
@@ -140,7 +140,7 @@
     oval(ctx, hand, y, 2.45, 2.65, skin, ink, -.4 * side);
   }
 
-  function coat(ctx, side, front, swing, pass, run, dash) {
+  function coat(ctx, side, front, swing, pass, run, dash, hero) {
     const tail = -side * (run * 3 + dash * 2);
     ctx.beginPath();
     ctx.moveTo(-6, -6);
@@ -149,7 +149,7 @@
     ctx.quadraticCurveTo(6, 6 - pass, 10 + tail, 7 - side * run);
     ctx.lineTo(6, -6);
     ctx.closePath();
-    paint(ctx, '#b3ba62', green);
+    paint(ctx, ['#b3ba62','#dd8961','#6aaca3'][hero] || '#b3ba62', green);
     segment(ctx, -5 + tail * .5, 3.5, -6 + tail * .8, 5.8, 1, '#858e42');
     segment(ctx, -6, 2, 6, 1.7, 1.7, '#835438');
 
@@ -172,7 +172,7 @@
     ctx.lineTo(8, -5);
     ctx.quadraticCurveTo(3, -4, knot, -2 - front * 1.5);
     ctx.quadraticCurveTo(-5, -4, -8, -6);
-    paint(ctx, '#909c4c', green);
+    paint(ctx, ['#909c4c','#af5450','#477570'][hero] || '#909c4c', green);
     if (front >= -.2) {
       segment(ctx, knot, -3.6, knot - 2, -.8, 1.2, '#e9a446', ink);
       oval(ctx, knot, -3.5, 1.4, 1.2, '#ffc364', ink);
@@ -250,10 +250,21 @@
     }
   }
 
-  function hat(ctx, side, front, pass, bank, dash, breath) {
+  function hat(ctx, side, front, pass, bank, dash, breath, hero) {
     ctx.save();
     ctx.translate(-.7 * side, -7 + front * .75 + .54 * pass);
     ctx.rotate(-.19 * side - .07 * pass - .1 * bank - .11 * side * dash);
+    if (hero === 1) {
+      for (const sign of [-1,1]) {
+        ctx.save();
+        ctx.translate(sign*4,-6);
+        ctx.rotate(sign*.32 - side*(.32+.4*dash) - pass*.18);
+        oval(ctx,0,-6,3.9,10,'#e5915b',ink);
+        oval(ctx,0,-7,1.8,6.7,'#ffd1a7');
+        segment(ctx,-2,-13,-1,-14,.8,'#fff2ce');
+        ctx.restore();
+      }
+    }
     oval(ctx, 0, 0, 20.2, 4.8 - 1.7 * front, '#edb966', ink);
     oval(ctx, 0, -.7, 18.9, 3.7 - 1.45 * front, '#ffdb8c');
     ctx.beginPath();
@@ -272,7 +283,7 @@
     ctx.quadraticCurveTo(0, -.2, 10.5, -3.2);
     ctx.lineTo(11.4, -.2);
     ctx.quadraticCurveTo(0, 3.8, -11.6, -.2);
-    paint(ctx, '#ab6034', ink);
+    paint(ctx, hero===2?'#3f8378':'#ab6034', ink);
 
     ctx.translate(-6 * front - 5 * side, -1.4);
     ctx.rotate(-.34 * side - .22 * pass - .35 * bank + .09 * breath);
@@ -283,6 +294,14 @@
     paint(ctx, '#9fac43', green);
     segment(ctx, -.4, -.4, -7, -6, .8, '#62722f');
     segment(ctx, -3, -3, -3.5, -5, .7, '#dfdd79');
+    if (hero===2) {
+      for(let i=0;i<6;i++){
+        ctx.rotate(PI/3);
+        oval(ctx,0,-4,2.3,3.7,'#fffafa','#976c4c');
+      }
+      oval(ctx,0,0,3.1,3,'#ffc963',ink);
+      oval(ctx,-1,-1,1,.8,'#fff2a3');
+    }
     ctx.restore();
   }
 

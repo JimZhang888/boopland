@@ -1,0 +1,12 @@
+{
+  "description": "查六件物证，找两处矛盾。沿着推理链解开十二宗小案，再抽一份随机案卷。",
+  "locales": {
+    "en": {"description": "Six clues, two contradictions. Follow the evidence through twelve mysteries, then draw a random case."},
+    "ja": {"description": "六つの証拠から二つの矛盾を探そう。十二の謎を解いたらランダム事件にも挑戦。"},
+    "ko": {"description": "증거 여섯 개에서 모순 둘을 찾아 열두 사건을 풀고 무작위 사건에도 도전해요."},
+    "fr": {"description": "Six indices, deux contradictions. Résolvez douze mystères, puis tirez une affaire au hasard."},
+    "de": {"description": "Sechs Beweise, zwei Widersprüche. Löse zwölf Rätsel und ziehe danach einen Zufallsfall."},
+    "es": {"description": "Seis pistas, dos contradicciones. Resuelve doce misterios y prueba un caso al azar."},
+    "pt-BR": {"description": "Seis pistas, duas contradições. Resolva doze mistérios e sorteie outro caso."}
+  }
+}

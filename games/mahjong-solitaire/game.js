@@ -1,10 +1,12 @@
 (function () {
   'use strict';
   const E = window.MahjongSolitaire, I = window.BooplandI18n;
+  // The shared loader owns the retry UI if a startup dependency fails.
+  if (!E || !I) return;
   const t = (key, values) => I.t(`stackPairs.${key}`, values);
   const $ = id => document.getElementById(id);
   const SAVE_KEY = 'boopland-mahjong-solitaire-v1';
-  const dialogs = [$('menu-dialog'), $('help-dialog'), $('result-dialog')];
+  const dialogs = [$('atlas'), $('menu-dialog'), $('help-dialog'), $('result-dialog')];
   let storage;
   try { storage = window.localStorage; } catch { storage = null; }
   const loaded = E.readSave(storage, SAVE_KEY);
@@ -47,7 +49,7 @@
       : drawings[face];
     return `<span class="rank" aria-hidden="true">${badge}</span><svg class="motif" viewBox="0 0 44 48" aria-hidden="true">${path}</svg>`;
   }
-  function currentGame() { return session?.game || savedSession?.game || preview; }
+  function currentGame() { return review?.game || session?.game || savedSession?.game || preview; }
   function anyDialog() { return dialogs.some(dialog => dialog.open); }
   function closeDialogs() { dialogs.forEach(dialog => { if (dialog.open) dialog.close(); }); lastTick = performance.now(); }
   function timeText(seconds) {
@@ -65,18 +67,129 @@
   }
   function save() {
     if (!session) return;
-    saveState = E.writeSave(storage, SAVE_KEY, session) ? 'ok' : 'unavailable';
+    slots[session.day ? 'daily' : 'main'] = session;
+    saveState = E.writeSave(storage, session.day ? DAILY_KEY : SAVE_KEY, session) ? 'ok' : 'unavailable';
+    if (saveState === 'ok') {
+      try { storage.setItem(SAVE_KEY + '-active',session.day ? 'daily' : 'main'); } catch {}
+    }
     updateSaveNote();
   }
   function newSeed() {
     try { return window.crypto.getRandomValues(new Uint32Array(1))[0]; }
     catch { return (Date.now() ^ Math.floor(Math.random() * 0x100000000)) >>> 0; }
   }
-  function updateMode() {
-    const journey = $('mode').value === 'journey';
-    $('mode-description').textContent = t(journey ? 'journeyDesc' : 'singleDesc');
-    $('start').textContent = t(journey ? 'start' : 'startSingle');
+  const DAILY_KEY = SAVE_KEY + '-daily', RECORD_KEY = SAVE_KEY + '-scores';
+  const slots = { daily: E.readSave(storage, DAILY_KEY).session, main: savedSession };
+  if (!slots.daily?.day) slots.daily = null;
+  let bests = {};
+  try {
+    const raw = storage.getItem(RECORD_KEY);
+    if (raw && raw.length < 100000) {
+      for (const [key, rec] of Object.entries(JSON.parse(raw))) {
+        if (/^[a-z0-9-]+:[a-z]+$/.test(key) && [1,2,3].includes(rec?.stars) &&
+            Number.isInteger(rec.seconds) && rec.seconds >= 0 && rec.seconds <= 315360000) bests[key] = rec;
+      }
+    }
+  } catch { /* Continue with the in-memory book. */ }
+  const dayStamp = () => {
+    const date = new Date();
+    return [date.getFullYear(), date.getMonth()+1, date.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  };
+  let today = E.daily(dayStamp()), level = 'classic', page = 0, review = null, rescue = null;
+  let confirm = false, lastSlot = 'main';
+  try { lastSlot = storage.getItem(SAVE_KEY + '-active'); } catch {}
+  const slot = () => $('mode').value === 'daily' ? 'daily' : 'main';
+  const medal = s => s.hints ? 1 : s.undos ? 2 : 3;
+  const stars = n => '★'.repeat(n) + '☆'.repeat(3-n);
+  function scoreKey(s) { return (s.day || s.mode) + ':' + s.game.level; }
+  function record(s) {
+    const key = scoreKey(s), value = { stars: medal(s), seconds: s.seconds };
+    const old = bests[key];
+    if (old && (old.stars > value.stars || (old.stars === value.stars && old.seconds <= value.seconds))) return;
+    bests[key] = value;
+    const dates = Object.keys(bests).filter(k => /^\d/.test(k)).sort();
+    for (const k of dates.slice(0,-90)) delete bests[k];
+    try { storage.setItem(RECORD_KEY, JSON.stringify(bests)); }
+    catch { saveState = 'unavailable'; }
   }
+  function recordText(key) {
+    const score = bests[key];
+    return score ? stars(score.stars) + ' · ' + timeText(score.seconds) : '—';
+  }
+  function thumbnail(layout) {
+    const tones = ['#e0d0ab','#99af81','#d29360','#72949a','#985e51'];
+    const blocks = E.positions(layout).sort((a,b) => a.z-b.z || a.y-b.y).map(({x,y,z}) =>
+      '<rect width="8.7" height="9" rx="1.5" x="'+(x*4.5+4-z*.78)+'" y="'+(y*4.6+10-z*2)+'" fill="'+tones[z]+'"/>');
+    return '<svg viewBox="0 0 117 88" stroke="#725e48" stroke-width=".5" aria-hidden="true">'+blocks.join('')+'</svg>';
+  }
+  const art = Object.fromEntries(E.layoutIds.map(id => [id,thumbnail(id)]));
+  function showAtlas() {
+    const cleared = E.layoutIds.filter(id => bests[id+':'+level]).length;
+    $('atlas-title').textContent = t('gallery') + ' · ' + t(level) + '  ' + cleared + '/24';
+    $('sheet').textContent = (page+1) + ' / 4';
+    $('plates').replaceChildren(...E.layoutIds.slice(page*6,page*6+6).map(id => {
+      const btn = document.createElement('button');
+      btn.dataset.layout = id;
+      btn.innerHTML = art[id] + '<b></b><small></small>';
+      btn.querySelector('b').textContent = t(id);
+      btn.querySelector('small').textContent = recordText(id+':'+level);
+      btn.addEventListener('click', () => {
+        $('atlas').close(); $('mode').value = id; changeMode(); $('mode').focus();
+      });
+      return btn;
+    }));
+  }
+  function setupMenu() {
+    for (const id of ['journey','daily',...E.layoutIds]) $('mode').add(new Option(t(id),id));
+    if (lastSlot === 'daily' && slots.daily) $('mode').value = 'daily';
+    else if (savedSession) {
+      $('mode').value = savedSession.mode;
+      level = savedSession.game.level;
+    } else if (slots.daily) $('mode').value = 'daily';
+    for (const host of document.querySelectorAll('.bird,#guide')) host.append($('sparrow').content.cloneNode(true));
+    $('trip').onclick = () => { $('mode').value = 'journey'; changeMode(); };
+    $('today').onclick = () => { $('mode').value = 'daily'; changeMode(); };
+    $('browse').onclick = () => {
+      page = Math.floor(Math.max(0,E.layoutIds.indexOf($('mode').value))/6);
+      showAtlas(); $('atlas').showModal();
+    };
+    $('atlas-back').onclick = () => $('atlas').close();
+    $('earlier').onclick = () => { page = (page+3)%4; showAtlas(); };
+    $('later').onclick = () => { page = (page+1)%4; showAtlas(); };
+    for (const b of document.querySelectorAll('[data-level]')) b.onclick = () => {
+      level = b.dataset.level; changeMode();
+    };
+  }
+  function changeMode() { confirm = false; updateMode(); }
+  function updateMode() {
+    const mode = $('mode').value, journey = mode === 'journey', daily = mode === 'daily';
+    const layout = journey ? 'garden' : daily ? today.mode : mode;
+    const challenge = daily ? today.game.level : level;
+    const saved = slots[slot()];
+    for (const opt of $('mode').options) opt.textContent = t(opt.value);
+    for (const id of ['trip','browse','today']) $(id).setAttribute('aria-pressed',id === (journey?'trip':daily?'today':'browse'));
+    for (const b of document.querySelectorAll('[data-level]')) {
+      b.disabled = daily;
+      b.setAttribute('aria-pressed',challenge === b.dataset.level);
+    }
+    $('mini').innerHTML = art[layout];
+    $('mode-description').textContent = daily ? today.day + ' · ' + t(layout) :
+      journey ? t('journeyDesc') : '144 · ' + t('available') + ' × 72';
+    const key = (daily ? today.day : mode) + ':' + challenge;
+    $('best').textContent = t('best') + '  ' + recordText(key);
+    $('challenge').textContent = t(challenge+'Tip');
+    $('progress-note').textContent = saved ? [saved.day, t(saved.game.layout),t(saved.game.level),saved.game.history.length+'/72', timeText(saved.seconds)].filter(Boolean).join(' · ') : '';
+    $('continue').hidden = !saved;
+    $('resume').hidden = !saved;
+    $('resume').textContent = t('resume');
+    $('review').hidden = !saved?.game.history.length;
+    $('restart').hidden = !session || session !== saved;
+    $('start').classList.toggle('primary', !saved);
+    $('start').textContent = t(confirm ? 'replace' : journey ? 'start' : 'startSingle');
+    updateSaveNote();
+    if ($('atlas').open) showAtlas();
+  }
+
   function buildBoard(state) {
     if (builtTiles === state.tiles) return;
     builtTiles = state.tiles;
@@ -96,6 +209,7 @@
       return button;
     });
     $('board').replaceChildren(fragment);
+
     layoutBoard();
   }
   function layoutBoard() {
@@ -103,61 +217,100 @@
     const width = viewport.clientWidth, height = viewport.clientHeight;
     if (!width || !height || !builtTiles) return;
     const maxZ = Math.max(...state.tiles.map(tile => tile.z));
+    const stepY = Math.min(42, Math.max(26, 39 * height / width));
     const designWidth = (Math.max(...state.tiles.map(tile => tile.x)) + 2) * 28 + 24 + maxZ * 3;
-    const designHeight = (Math.max(...state.tiles.map(tile => tile.y)) + 2) * 36 + 24 + maxZ * 7;
+    const designHeight = (Math.max(...state.tiles.map(tile => tile.y)) + 2) * stepY + 24 + maxZ * 4.8;
     const fit = Math.min((width - 8) / designWidth, (height - 8) / designHeight, 1.5);
-    const scale = Math.max(.08, zoomed ? Math.max(fit * 1.8, 44 / 54) : fit);
+    const scale = Math.max(.08, zoomed ? Math.max(fit * 1.8, 44.1 / 54) : fit);
     const tiny = !zoomed && 54 * scale < 26;
     if (smallTiles !== tiny) { smallTiles = tiny; updateMessage(); }
     $('board').style.width = `${designWidth * scale}px`;
     $('board').style.height = `${designHeight * scale}px`;
     $('board').style.marginTop = `${Math.max(0, (height - designHeight * scale) / 2)}px`;
-    $('board').style.setProperty('--rank-size', `${Math.max(8, 54 * scale * .32)}px`);
+    $('board').style.setProperty('--rank-size', `${Math.max(9, 54 * scale * .36)}px`);
     for (const tile of state.tiles) {
       const button = tileElements[tile.id];
       if (!button) continue;
       button.style.width = `${54 * scale}px`;
-      button.style.height = `${70 * scale}px`;
+      button.style.height = `${(2 * stepY - 2) * scale}px`;
       button.style.left = `${(tile.x * 28 + (maxZ - tile.z) * 3 + 12) * scale}px`;
-      button.style.top = `${(tile.y * 36 + (maxZ - tile.z) * 7 + 12) * scale}px`;
+      button.style.top = `${(tile.y * stepY + (maxZ - tile.z) * 4.8 + 12) * scale}px`;
       button.style.zIndex = tile.z * 1000 + tile.y * 10 + tile.x;
     }
+  }
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function flutter(ids, kind) {
+    if (reduced()) return;
+    for (const id of ids) {
+      const el = tileElements[id];
+      if (kind === 'gone') {
+        const ghost = el.cloneNode(true);
+        ghost.removeAttribute('data-id'); ghost.removeAttribute('data-free');
+        ghost.setAttribute('aria-hidden','true');
+        ghost.className = 'tile ghost is-free';
+        ghost.tabIndex = -1; ghost.inert = true;
+        $('board').append(ghost);
+        ghost.animate([{opacity:1},{opacity:0,transform:'translateY(-24%) rotate('+(id%2?-9:9)+'deg) scale(.78)'}],
+          {duration:260,easing:'ease-out'}).finished.then(() => ghost.remove(), () => ghost.remove());
+      } else {
+        el.animate(kind === 'block' ? [{boxShadow:'inset 0 0 0 3px #b14d24',transform:'translateX(2px)'},{transform:'translateX(-1px)',offset:.23},{}] :
+          [{boxShadow:'inset 0 0 0 3px #688742'},{}],{duration:620});
+      }
+    }
+    $('guide').animate([{transform:'rotate(-8deg)'},{transform:'translateY(-5px) rotate(8deg)'},{}],300);
   }
   function refreshResult() {
     if (!session) return;
     const won = E.status(session.game) === 'won';
     const nextPage = won && session.mode === 'journey' && session.round < 2;
     const finalJourney = won && session.mode === 'journey' && session.round === 2;
-    $('result-mark').textContent = won ? '✧' : '↶';
-    $('result-chapter').textContent = $('round').textContent;
+    $('result-mark').replaceChildren($('sparrow').content.cloneNode(true));
+    $('result-mark').classList.toggle('blocked', !won);
+    $('result-chapter').textContent = $('round').textContent + ' · ' + t(session.game.level);
     $('result-title').textContent = t(won ? finalJourney ? 'journeyWon' : 'wonTitle' : 'stuckTitle');
     $('result-text').textContent = won
       ? t('wonText', { count: session.mode === 'journey' ? (session.round + 1) * 144 : 144, time: timeText(session.seconds), hints: session.hints })
       : t('stuckText', { count: E.remaining(session.game) });
-    $('next').textContent = t(nextPage ? 'next' : won ? 'newJourney' : 'menu');
+    $('award').textContent = won ? stars(medal(session)) + ' · ' + t('undo') + ' × ' + session.undos +
+      (nextPage ? '' : '  /  ' + t('best') + ' ' + recordText(scoreKey(session))) : '';
+    $('rescue').hidden = !rescue;
+    if (rescue) $('rescue').textContent = t('rescue',{n:rescue.count});
+    $('next').textContent = t(nextPage ? 'next' : 'menu');
+    $('next').classList.toggle('primary',won);
     $('result-undo').disabled = session.game.history.length === 0;
   }
+  let previousZoom = false;
   function render() {
     const state = currentGame(), active = session || savedSession;
     buildBoard(state);
+    if (previousZoom !== zoomed) { previousZoom = zoomed; layoutBoard(); }
     const free = new Set(E.freeTiles(state).map(tile => tile.id));
     const removed = new Set(state.removed);
     if (!free.has(focused)) focused = free.values().next().value ?? null;
+    const lens = review?.from === 'lens';
+    const marked = lens ? [] : review ? session.game.history[review.index] : hinted;
+    const z = lens ? review.levels[review.index] : null;
+    const siblings = lens && selected !== null ? state.tiles.filter(t => t.z === z && !removed.has(t.id) && t.match === state.tiles[selected].match) : [];
+    const release = marked?.length === 2 ? E.released(state,marked) : [];
     for (const tile of state.tiles) {
       const button = tileElements[tile.id], available = free.has(tile.id);
-      button.hidden = removed.has(tile.id);
+      const twin = available && E.coversTwin(state,tile.id);
+      button.hidden = removed.has(tile.id) || (lens && tile.z !== z);
+      button.classList.toggle('sibling', siblings.includes(tile));
       button.classList.toggle('is-free', available);
       button.classList.toggle('is-blocked', !available);
-      button.classList.toggle('is-selected', selected === tile.id);
-      button.classList.toggle('is-hint', hinted.includes(tile.id));
+      button.classList.toggle('is-selected', !review && selected === tile.id);
+      button.classList.toggle('is-hint', !!marked?.includes(tile.id));
+      button.classList.toggle('is-twin', twin);
+      button.classList.toggle('opening', release.includes(tile.id));
       button.dataset.free = String(available);
-      button.setAttribute('aria-disabled', String(!available));
-      button.setAttribute('aria-pressed', String(selected === tile.id));
-      button.tabIndex = available && focused === tile.id ? 0 : -1;
+      button.setAttribute('aria-disabled', String(!available || !!review));
+      button.setAttribute('aria-pressed', String(!review && selected === tile.id));
+      button.tabIndex = !review && available && focused === tile.id ? 0 : -1;
       if (!button.hidden) {
         const reason = E.access(state, tile.id).reason;
-        const description = t(selected === tile.id ? 'selectedState' : reason);
-        const label = t('tileLabel', { face: faceName(tile.face), layer: tile.z + 1, state: description });
+        const description = t(!review && selected === tile.id ? 'selectedState' : reason);
+        const label = t('tileLabel', { face: faceName(tile.face), layer: tile.z + 1, state: description }) + (twin ? ' · '+t('twin') : '');
         button.setAttribute('aria-label', label);
         button.title = label;
       }
@@ -166,7 +319,9 @@
     $('remaining').textContent = E.remaining(state);
     $('pairs').textContent = E.pairs(state).length;
     $('time').textContent = timeText(active?.seconds || 0);
-    $('round').textContent = t('round', { current: (active?.round || 0) + 1, total: active?.mode === 'journey' || !active ? 3 : 1, layout: t(state.layout) });
+    $('round').textContent = active && active.mode !== 'journey' ? t(state.layout) :
+      t('round', { current: (active?.round || 0) + 1, total: 3, layout: t(state.layout) });
+    $('layers').textContent = [active?.day, t(state.level), t('hint') + ' × ' + (active?.hints || 0), t('undo') + ' × ' + (active?.undos || 0)].filter(Boolean).join(' · ');
     $('progress').value = state.history.length;
     $('undo').disabled = !session || state.history.length === 0;
     $('hint').disabled = !session || E.status(state) !== 'playing';
@@ -174,77 +329,183 @@
     $('zoom').setAttribute('aria-pressed', String(zoomed));
     $('zoom-label').removeAttribute('data-i18n');
     $('zoom-label').textContent = t(zoomed ? 'zoomOut' : 'zoomIn');
-    $('resume').hidden = !session && !savedSession;
-    $('restart').hidden = !session;
-    $('start').classList.toggle('primary', !session && !savedSession);
-    updateMode(); updateMessage(); updateSaveNote(); refreshResult();
-    layoutBoard();
+    $('review-bar').hidden = !review;
+    $('tools').hidden = !!review;
+    $('help').hidden = !!review;
+    $('board').inert = !!review;
+    $('inspect').disabled = !!review && !lens;
+    $('inspect').setAttribute('aria-pressed', String(lens));
+    $('rewind').hidden = lens;
+    $('review-bar').classList.toggle('lens', lens);
+    $('timeline').setAttribute('aria-label',t(lens ? 'inspect' : 'review'));
+    if (review) {
+      $('leave').textContent = t(lens ? 'close' : review.from === 'menu' ? 'menu' : 'result');
+      const index = review.index;
+      if (lens) {
+        $('timeline').max = review.levels.length - 1;
+        $('timeline').value = index;
+        $('previous').disabled = index === 0;
+        $('forward').disabled = index === review.levels.length - 1;
+        const n = state.tiles.filter(tile => tile.z === z && !removed.has(tile.id)).length;
+        $('message').textContent = t('lensStatus',{z:z+1,n}) +
+          (selected === null ? '' : ' · ' + faceName(state.tiles[selected].face) + ' × ' + siblings.length);
+        return;
+      }
+      $('timeline').max = session.game.history.length-1;
+      $('timeline').value = index;
+      $('previous').disabled = index === 0;
+      $('forward').disabled = index === session.game.history.length-1;
+      const left = E.pairs(E.removePair(state,...marked).state).length;
+      $('message').textContent = (index+1) + '/' + session.game.history.length + ' · ' + faceName(state.tiles[marked[0]].face) +
+        ' · ' + t('opens',{n:release.length}) + ' · ' + t('available') + ' ' + E.pairs(state).length + ' → ' + left;
+    } else updateMessage();
   }
   function checkEnd() {
     if (session && E.status(session.game) !== 'playing') {
+      const won = !E.remaining(session.game);
+      rescue = won ? null : E.recover(session.game);
+      if (won && (session.mode !== 'journey' || session.round === 2)) record(session);
       refreshResult(); closeDialogs(); $('result-dialog').showModal();
+      $('result-dialog').scrollTop = 0;
     }
   }
   function choose(id) {
-    if (!session || anyDialog()) return;
-    const tile = session.game.tiles[id], availability = E.access(session.game, id);
+    if (!session || anyDialog() || review) return;
+    const game = session.game, tile = game.tiles[id], availability = E.access(game,id);
     if (!tile || availability.reason === 'removed') return;
-    if (!availability.free) { announce(availability.covered ? 'coveredMessage' : 'sidesMessage'); return; }
-    const keyboardFocus = $('board').contains(document.activeElement);
-    hinted = []; focused = id;
-    if (selected === id) { selected = null; announce('welcome'); render(); return; }
+    if (!availability.free) {
+      flutter(E.blockers(game,id),'block');
+      announce(availability.covered ? 'coveredMessage' : 'sidesMessage'); return;
+    }
+    const keyboardFocus = $('board').contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+    focused = id;
+    if (selected === id) { selected = null; hinted = []; announce('welcome'); render(); return; }
     if (selected === null) {
-      selected = id; announce('selected', { faceId: tile.face }); render(); return;
+      selected = id;
+      if (hinted.includes(id)) {
+        const other = hinted.find(n => n !== id);
+        hinted = [other];
+        if (zoomed) tileElements[other].scrollIntoView({ block:'center',inline:'center',behavior:'instant' });
+      } else hinted = [];
+      announce(E.coversTwin(game,id) ? 'twin' : 'selected',{ faceId: tile.face }); render(); return;
     }
-    const result = E.removePair(session.game, selected, id);
-    if (!result.ok) {
-      selected = id; announce('different'); render(); return;
-    }
+    hinted = [];
+    const pair = [selected,id], result = E.removePair(game,...pair);
+    if (!result.ok) { selected = id; announce('different'); render(); return; }
+    const opened = E.released(game,pair);
+    flutter(pair,'gone');
     session = { ...session, game: result.state };
     selected = null;
-    announce('matched', { count: E.remaining(session.game) });
+    const trapped = session.game.tiles.some(other => other.match === tile.match && !session.game.removed.includes(other.id) && E.coversTwin(session.game,other.id));
+    announce(trapped ? 'trap' : 'gain', { n: opened.length, count:E.remaining(session.game) });
     save(); render();
+    flutter(opened,'free');
     if (keyboardFocus && focused !== null) tileElements[focused].focus({ preventScroll: !zoomed });
     checkEnd();
   }
+  function rollback(game, path) {
+    const count = session.game.history.length - game.history.length;
+    session = { ...session, game, undos:session.undos + count, hints:session.hints + (path ? 1 : 0) };
+    selected = null; hinted = path ? path[0] : [];
+    review = null; rescue = null;
+    closeDialogs();
+    announce(path ? 'verified' : count === 1 ? 'undoDone' : 'rolled', {n:path ? E.released(game,path[0]).length : count});
+    save(); render();
+    if (zoomed) tileElements[hinted[0] ?? focused]?.scrollIntoView({ block:'center',inline:'center' });
+  }
   function undo() {
     if (!session || !session.game.history.length) return;
-    session = { ...session, game: E.undo(session.game) };
-    selected = null; hinted = [];
-    closeDialogs(); announce('undoDone'); save(); render();
+    rollback(E.undo(session.game));
   }
   function showHint() {
-    if (!session || anyDialog()) return;
+    if (!session || anyDialog() || review) return;
     const suggestion = E.hint(session.game);
     if (!suggestion) { announce('noHint'); checkEnd(); return; }
     selected = null; hinted = suggestion.pair; focused = hinted[0];
     session = { ...session, hints: session.hints + 1 };
-    announce(suggestion.certified ? 'hintSafe' : 'hintLegal');
+    announce(suggestion.certified ? 'verified' : 'hintLegal',{n:E.released(session.game,hinted).length});
     save(); render();
     if (zoomed) tileElements[hinted[0]].scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
   }
+  function reviewStep(index) {
+    const g = session.game;
+    review.index = index;
+    if (review.from === 'lens') { render(); return; }
+    review.game = {...g, history:g.history.slice(0,index), removed:g.removed.slice(0,index*2)};
+    render();
+  }
+  function openReview(from) {
+    if (from === 'menu') activate();
+    closeDialogs(); zoomed = false; selected = null; hinted = [];
+    review = {from};
+    reviewStep(session.game.history.length-1);
+    $('timeline').focus();
+  }
+  function exitReview() {
+    const from = review.from;
+    review = null;
+    if (from === 'lens') { render(); $('inspect').focus({preventScroll:true}); return; }
+    announce('welcome'); render();
+    if (from === 'menu') openMenu(); else checkEnd();
+  }
   function openMenu() {
     closeDialogs();
-    if (session) { $('mode').value = session.mode; save(); }
-    render(); $('menu-dialog').showModal();
+    if (today.day !== dayStamp()) today = E.daily(dayStamp());
+    if (session) {
+      $('mode').value = session.day ? 'daily' : session.mode;
+      if (!session.day) level = session.game.level;
+      save();
+    }
+    render(); changeMode(); $('menu-dialog').showModal();
   }
   function begin() {
-    session = E.createSession($('mode').value, newSeed());
+    if (slot() === 'daily' && today.day !== dayStamp()) { today = E.daily(dayStamp()); changeMode(); }
+    const previous = slots[slot()];
+    if (previous?.game.history.length && E.remaining(previous.game) && !confirm) {
+      confirm = true; updateMode(); return;
+    }
+    session = slot() === 'daily' ? E.daily(today.day) : E.createSession($('mode').value, newSeed(),level);
     savedSession = null; selected = null; focused = null; hinted = []; zoomed = false; fraction = 0;
     closeDialogs(); announce('welcome'); save(); render();
     $('viewport').scrollTo(0, 0);
   }
+  function activate() {
+    const next = slots[slot()];
+    if (session !== next) {
+      selected = null; focused = null; hinted = []; zoomed = false; fraction = 0;
+      session = next; savedSession = null;
+    }
+  }
   function resume() {
-    if (!session && savedSession) { session = savedSession; savedSession = null; }
+    activate();
     if (!session) return;
-    closeDialogs(); announce('welcome'); render(); checkEnd();
+    closeDialogs(); save(); if (!selected && !hinted.length) announce('welcome'); render(); checkEnd();
   }
   function restart() {
     if (!session) return;
-    session = { ...session, game: E.restart(session.game) };
-    selected = null; focused = null; hinted = [];
+    session = { ...session, game: E.restart(session.game), undos:session.undos + session.game.history.length };
+    selected = null; focused = null; hinted = []; zoomed = false;
     closeDialogs(); announce('welcome'); save(); render();
   }
+  $('rescue').onclick = () => { if (rescue) rollback(rescue.game,rescue.path); };
+  $('inspect').onclick = () => {
+    if (review) { exitReview(); return; }
+    const g = session.game;
+    const levels = [...new Set(g.tiles.filter(t => !g.removed.includes(t.id)).map(t => t.z))].sort((a,b)=>a-b);
+    zoomed = false;
+    review = { from:'lens', levels };
+    reviewStep(selected === null ? levels.length-1 : levels.indexOf(g.tiles[selected].z));
+    $('timeline').focus();
+  };
+  $('review').onclick = () => openReview('menu');
+  $('result-review').onclick = () => openReview('result');
+  $('timeline').oninput = e => reviewStep(+e.target.value);
+  $('previous').onclick = () => reviewStep(review.index-1);
+  $('forward').onclick = () => reviewStep(review.index+1);
+  $('leave').onclick = exitReview;
+  $('rewind').onclick = () => rollback(review.game);
+
+
   function showHelp(origin) {
     helpReturn = origin; closeDialogs();
     $('close-help').textContent = t(origin === 'menu' ? 'menu' : 'close');
@@ -253,7 +514,7 @@
   }
   function closeHelp() {
     closeDialogs();
-    if (helpReturn === 'menu' || !session) openMenu();
+    if (helpReturn === 'menu' || !session) { changeMode(); $('menu-dialog').showModal(); }
   }
   function toggleZoom() {
     if (!session || anyDialog()) return;
@@ -267,7 +528,7 @@
   $('start').addEventListener('click', begin);
   $('resume').addEventListener('click', resume);
   $('restart').addEventListener('click', restart);
-  $('mode').addEventListener('change', updateMode);
+  $('mode').addEventListener('change', changeMode);
   $('hint').addEventListener('click', showHint);
   $('undo').addEventListener('click', undo);
   $('zoom').addEventListener('click', toggleZoom);
@@ -283,12 +544,12 @@
     session = nextSession; selected = null; hinted = []; focused = null; zoomed = false;
     closeDialogs(); announce('welcome'); save(); render(); $('viewport').scrollTo(0, 0);
   });
-  $('menu-dialog').addEventListener('cancel', event => { event.preventDefault(); if (session) resume(); });
+  $('menu-dialog').addEventListener('cancel', event => { event.preventDefault(); if (session) { closeDialogs(); checkEnd(); } });
   $('help-dialog').addEventListener('cancel', event => { event.preventDefault(); closeHelp(); });
   $('result-dialog').addEventListener('cancel', event => { event.preventDefault(); });
 
   $('board').addEventListener('keydown', event => {
-    if (!event.key.startsWith('Arrow') || !session || anyDialog()) return;
+    if (review || !event.key.startsWith('Arrow') || !session || anyDialog()) return;
     event.preventDefault();
     const candidates = E.freeTiles(session.game);
     if (!candidates.length) return;
@@ -311,6 +572,7 @@
   });
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || !session || anyDialog() || event.repeat) return;
+    if (review) { if (event.key === 'Escape') { event.preventDefault(); exitReview(); } return; }
     const key = event.key.toLowerCase();
     if (key === 'h') { event.preventDefault(); showHint(); }
     if (key === 'u') { event.preventDefault(); undo(); }
@@ -340,7 +602,7 @@
 
   new ResizeObserver(layoutBoard).observe($('viewport'));
   window.addEventListener('boopland:languagechange', () => {
-    render(); $('close-help').textContent = t(helpReturn === 'menu' ? 'menu' : 'close');
+    render(); updateMode(); if ($('result-dialog').open) refreshResult(); $('close-help').textContent = t(helpReturn === 'menu' ? 'menu' : 'close');
   });
   document.addEventListener('visibilitychange', () => { lastTick = performance.now(); if (document.hidden) save(); });
   window.addEventListener('pagehide', save);
@@ -348,7 +610,7 @@
   window.setInterval(() => {
     const now = performance.now(), delta = Math.min(2, (now - lastTick) / 1000);
     lastTick = now;
-    if (!session || document.hidden || anyDialog() || E.status(session.game) !== 'playing') return;
+    if (!session || (review && review.from !== 'lens') || document.hidden || anyDialog() || E.status(session.game) !== 'playing') return;
     fraction += delta;
     const whole = Math.floor(fraction);
     if (whole) {
@@ -358,5 +620,5 @@
     }
   }, 500);
 
-  I.apply(); render(); openMenu();
+  setupMenu(); I.apply(); openMenu();
 })();

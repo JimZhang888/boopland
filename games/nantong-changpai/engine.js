@@ -318,7 +318,66 @@
     }
     const best = bestDiscard(v); return { kind: 'discard', uid: best.uid };
   }
-  const api = { type, old, family, counts, groups, rng, partitions, waits, distance, baseValue, baseScore, winningScore, create, actions, act, view, bestDiscard, decide };
+  // Check v1 saves before use. Recompute pending claims and settlement from
+  // ownership, so a truncated reaction or a forged score cannot be resumed.
+  function valid(s) {
+    const seat = n => [0,1,2].includes(n);
+    const face = n => Number.isInteger(n) && n>=0 && n<30;
+    const uid = n => Number.isInteger(n) && n>=0 && n<120;
+    const same = (a,b) => JSON.stringify(a)===JSON.stringify(b);
+    try {
+      if (s.version!==1 || !seat(s.current) || !seat(s.dealer) || !Number.isSafeInteger(s.round) || s.round<1 ||
+        !['initial','draw','discard','reaction','over'].includes(s.phase) ||
+        !Array.isArray(s.players) || s.players.length!==3 || !Array.isArray(s.indicators) || s.indicators.length!==2 ||
+        !Array.isArray(s.deck) || s.deck.length>51 || !Array.isArray(s.discards) || s.discards.length>80 ||
+        !seat(s.event.player) || !['dealt','drawnGame','won','dragon','peng','minggang','angang','jiagang','addingKong','drew','discarded'].includes(s.event.key) ||
+        (s.event.card!=null && !face(s.event.card)) || !Number.isInteger(s.serial) ||
+        !Number.isInteger(s.initialIndex) || s.initialIndex<0 || s.initialIndex>3) return false;
+      if (s.phase==='initial' ? (s.initialIndex===3 || s.current!==(s.dealer+s.initialIndex)%3 || s.discards.length) : s.initialIndex!==3) return false;
+      if (!s.discards.every(d=>seat(d.player)&&uid(d.uid)&&typeof d.claimed==='boolean') ||
+          new Set(s.discards.map(d=>d.uid)).size!==s.discards.length) return false;
+      if (s.phase==='draw' && !s.deck.length) return false;
+      if ((s.phase==='reaction')!==!!s.reaction || (s.phase==='over')!==!!s.result) return false;
+      const all = s.deck.concat(s.indicators,s.discards.filter(d=>!d.claimed).map(d=>d.uid));
+      for (const [i,p] of s.players.entries()) {
+        if (!Number.isSafeInteger(p.score) || Math.abs(p.score)>1e10 || !Array.isArray(p.initial) || !p.initial.every(face) ||
+            !Array.isArray(p.hand) || !Array.isArray(p.melds) || groups(p)>7 || !Number.isInteger(p.draws)) return false;
+        const extra = s.phase==='over' ? s.result.winner : s.phase==='initial' ? s.dealer :
+          s.reaction?.origin==='rob' ? s.reaction.from : s.phase==='discard' ? s.current : null;
+        if (p.hand.length+3*groups(p)!==(i===extra?23:22)) return false;
+        all.push(...p.hand);
+        for (const m of p.melds) {
+          if (!face(m.card) || !seat(m.from) || !Array.isArray(m.tiles) || !m.tiles.every(u=>type(u)===m.card) ||
+              !['peng','angang','minggang','jiagang','dragon'].includes(m.kind) ||
+              m.groups!==(m.tiles.length===2?0:1)) return false;
+          if (m.kind==='dragon' ? m.tiles.length+s.indicators.filter(u=>type(u)===m.card).length!==4 :
+              m.tiles.length!==(m.kind==='peng'?3:4)) return false;
+          all.push(...m.tiles);
+        }
+      }
+      if (all.length!==120 || new Set(all).size!==120 || !all.every(uid)) return false;
+      if (s.reaction) {
+        const r=s.reaction, last=s.discards.at(-1);
+        if (!['rob','discard'].includes(r.origin) || !seat(r.from) || !uid(r.tile) || !Number.isInteger(r.at) || r.at<0 || r.at>=4) return false;
+        if (r.origin==='rob' ? (!s.players[r.from].hand.includes(r.tile) || !s.players[r.from].melds.some(m=>m.kind==='peng'&&m.card===type(r.tile))) :
+            (!last || last.uid!==r.tile || last.player!==r.from || last.claimed)) return false;
+        const copy=JSON.parse(JSON.stringify(s));
+        makeReaction(copy,r.tile,r.from,r.origin);
+        if (!same(copy.reaction?.tasks,r.tasks) || r.tasks[r.at].player!==s.current) return false;
+      }
+      if (s.result) {
+        const {winner,info} = s.result;
+        if (winner===null ? s.deck.length!==0 : (!seat(winner) || !info || typeof info.self!=='boolean' ||
+          (info.card!=null&&!face(info.card)) || (!info.self&&!seat(info.from)))) return false;
+        const copy=JSON.parse(JSON.stringify(s));
+        finish(copy,winner,info);
+        if (!same(copy.result,s.result)) return false;
+      }
+      actions(s);
+      return true;
+    } catch { return false; }
+  }
+  const api = { valid, type, old, family, counts, groups, rng, partitions, waits, distance, baseValue, baseScore, winningScore, create, actions, act, view, bestDiscard, decide };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.NantongEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -9,11 +9,12 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=fold3">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
       <h1 data-i18n="paperFlight.name">纸飞机</h1>
+      <button id="help" class="icon-button" data-i18n-label="paperFlight.help" data-i18n-title="paperFlight.help">?</button>
     </header>
     <section class="desk">
       <aside class="margin-note left-note" aria-hidden="true">
@@ -33,27 +34,56 @@
           <canvas id="game" tabindex="0" role="img" data-i18n-label="paperFlight.canvas" data-i18n="paperFlight.canvas">纸飞机射击游戏</canvas>
           <div id="toast" class="toast" role="status" hidden></div>
           <div id="power" class="power" hidden></div>
-          <section id="overlay" class="overlay" aria-labelledby="overlay-title">
-            <div class="overlay-card">
-              <div class="intro-art" aria-hidden="true"><svg viewBox="0 0 180 125"><path class="art-trail" d="M17 102c61 13 58-29 29-21s-11 27 38 12"/><path class="art-fill" d="m35 45 118-27-57 88-13-41Z"/><path d="m35 45 118-27-57 88-13-41-48-20 48 20 70-47M83 65l13 41-25-27M39 46l111-25-54 81M87 65l60-41"/><path class="art-hatch" d="m87 71 9-5m-7 11 14-9m-13 16 18-12m-16 18 10-7M22 32l7-4m-5-4 3 11m117 53 9-4m-7-3 3 10"/></svg></div>
-              <p id="overlay-kicker" class="kicker" data-i18n="paperFlight.kicker">一场写在草稿纸上的冒险</p>
-              <h2 id="overlay-title" data-i18n="paperFlight.name">纸飞机</h2>
-              <p id="overlay-description" class="overlay-description" data-i18n="paperFlight.intro">折一架纸飞机，飞过铅笔画的天空。</p>
+          <div class="meter"><div id="run"></div></div>
+        </div>
+        <section id="overlay" class="overlay" aria-labelledby="overlay-title">
+          <div class="overlay-card">
+            <div class="hero">
+              <div class="illustration" aria-hidden="true">
+                <svg viewBox="0 0 260 118">
+                  <path class="dotted" d="M14 95Q130 117 76 82C32 65 41 125 108 84"/>
+                  <path class="spark" d="M65 9Q65 23 78 25Q65 26 64 41Q63 26 52 25Q63 23 65 9Z"/>
+                  <path d="M180 30l6 -4m6 -4 6 -4M86 48l-10 5m10-1 -7 4M196 91l3-7m3 9 3-8"/>
+                </svg>
+                <img id="heroPlane" src="airframe-player.webp" alt="">
+                <img class="rival" src="airframe-dart.webp" alt="">
+                <img class="rival2" src="airframe-wing.webp" alt="">
+              </div>
+              <p id="overlay-kicker" class="kicker"></p>
+              <h2 id="overlay-title"></h2>
               <div id="results" class="results" hidden></div>
-              <button id="start" class="primary" data-i18n="paperFlight.start">起飞吧 <span aria-hidden="true">↗</span></button>
-              <button id="restart" class="text-button" data-i18n="paperFlight.restart" hidden>重新起飞</button>
-              <div id="instructions" class="instructions">
+              <p id="overlay-description" class="overlay-description"></p>
+            </div>
+            <div class="choices">
+              <div id="select">
+                <button id="routes" class="choice"><b id="routeName"></b><span id="marks"></span><i>›</i></button>
+                <button id="hangar" class="choice"><img src="airframe-player.webp" alt=""><span id="frameName"></span><i>›</i></button>
+              </div>
+              <button id="start" class="primary" data-i18n="paperFlight.start">起飞吧 ↗</button>
+              <div class="other">
+                <button id="restart" hidden data-i18n="paperFlight.restart"></button>
+                <button id="home" hidden data-i18n="paperFlight.routes"></button>
+                <button id="endless" data-i18n="paperFlight.endless"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="panel" hidden aria-labelledby="panel-title">
+          <header><h2 id="panel-title"></h2><button id="close" class="icon-button" data-i18n-label="paperFlight.close">×</button></header>
+          <div id="list"></div>
+          <div id="instructions" class="instructions">
                 <p><span aria-hidden="true">↔</span><span data-i18n="paperFlight.move">鼠标移动 / 手指拖动 / 方向键或 WASD</span></p>
                 <p><span aria-hidden="true">✧</span><span data-i18n="paperFlight.fire">自动射击 · 躲开敌机与弹幕</span></p>
                 <p><span aria-hidden="true">▱</span><span data-i18n="paperFlight.eraseHelp">橡皮擦清屏 · 按空格或点按钮 · 每局 2 次</span></p>
-                <p class="pickups-help" data-i18n="paperFlight.pickups">拾取 ↑ 火力、◇ 护盾、＋ 修复</p>
-              </div>
-            </div>
-          </section>
-        </div>
+            <p data-i18n="paperFlight.pickups"></p>
+            <p data-i18n="paperFlight.gateGuide"></p>
+            <p data-i18n="paperFlight.windGuide"></p>
+            <p data-i18n="paperFlight.starsGuide"></p>
+          </div>
+        </section>
         <footer class="controls">
           <button id="sound" class="icon-button" aria-pressed="false" data-i18n-label="paperFlight.soundOn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4ZM17 9l5 6m0-6-5 6"/></svg></button>
-          <p class="flight-tip" data-i18n="paperFlight.tip">自由飞行 · 自动射击</p>
+          <div class="mission"><b id="objective"></b><span id="detail"></span></div>
           <button id="erase" class="erase-button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 9-10 9 8-8 9H9Zm4-5 9 8M9 21h13"/></svg><span data-i18n="paperFlight.eraser">橡皮擦</span><b id="erasers">2</b></button>
         </footer>
       </div>
@@ -67,9 +97,9 @@
     <p class="page-foot" data-i18n="paperFlight.footnote">小小的飞机，也有大大的天空。</p>
   </main>
   <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
-  <script src="engine.js"></script>
+  <script src="translations.js?v=fold3"></script>
+  <script src="engine.js?v=fold3"></script>
   <script src="./notes.js"></script>
-<script src="game.js?v=20261213-cloudsea"></script>
+  <script src="game.js?v=fold3"></script>
 </body>
 </html>

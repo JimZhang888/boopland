@@ -3,57 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#fcf1de">
   <title data-i18n="pageTitle">毛线解结 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="4" data-load-images="#node-layer image"></script>
   <link rel="icon" type="image/svg+xml" href="./cover.svg">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=48">
   <div class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
-      <h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="19" r="12"/><path d="M9 10q15 0 20 16M6 17q12-6 23 3M7 24q9-10 21-11M12 29q0-14 10-21M26 29c2 8 10 8 10 1"/></svg><span data-i18n="name">毛线解结</span></h1>
-      <button type="button" id="help" class="icon-button" data-i18n-label="help" aria-label="玩法说明">?</button>
+      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
+      <h1><img alt="" src="spool.webp"><span data-i18n="name">毛线解结</span></h1>
+      <div><button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button id="help" data-i18n-label="help" data-i18n-title="help">?</button></div>
     </header>
     <main class="workspace">
-      <section class="paper" data-i18n-label="boardSection" aria-label="毛线桌面">
-        <div class="paper-heading"><div><span class="eyebrow" data-i18n="eyebrow">慢慢理，慢慢来</span><h2 id="level-title"></h2></div><span class="page-number" id="page-number" aria-hidden="true"></span></div>
+      <section class="paper" data-i18n-label="boardSection">
+        <div class="paper-heading"><span id="page-number"></span><div class="headline"><h2 id="level-title"></h2><div class="complete-stamp" id="complete-stamp" hidden><img alt="" src="mittens.webp"><span data-i18n="untangled">舒展开了</span></div></div><span id="target" data-i18n-title="goldRule"></span></div>
         <div class="board-space" id="board-space">
-          <svg id="board" viewBox="0 0 1000 1000" role="group" data-i18n-label="boardLabel" aria-label="拖动毛线节点，让所有线段分开" aria-describedby="status">
+          <svg id="board" viewBox="0 0 1000 1000" role="group" data-i18n-label="boardLabel" aria-describedby="status">
             <defs>
-              <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="24" cy="24" r="1.4" fill="#858b73" opacity=".16"/></pattern>
+              <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="24" cy="24" r="1.45" fill="#918164" opacity=".26"/></pattern>
+              <radialGradient id="pearl" cx=".32" cy=".25" r=".8"><stop stop-color="#fff3b8"/><stop offset=".55" stop-color="#f4c369"/><stop offset="1" stop-color="#d48a37"/></radialGradient>
             </defs>
             <rect x="25" y="25" width="950" height="950" rx="28" fill="url(#dots)"/>
-            <path class="corner-mark" d="M22 76V24h52M925 24h51v52M24 925v51h52M926 976h50v-52"/>
-            <g id="hint-layer" aria-hidden="true"></g>
+            <g id="rails" aria-hidden="true"></g>
             <g id="yarn-layer" aria-hidden="true"></g>
+            <g id="hint-layer" aria-hidden="true"></g>
             <g id="cross-layer" aria-hidden="true"></g>
             <g id="node-layer"></g>
             <g id="target-layer" aria-hidden="true" pointer-events="none"></g>
             <g id="petal-layer" aria-hidden="true"></g>
           </svg>
-          <div class="complete-stamp" id="complete-stamp" hidden><span aria-hidden="true">✳</span><span data-i18n="untangled">舒展开了</span></div>
+
         </div>
-        <div class="legend"><span><i class="dot-symbol"></i><span data-i18n="dragLegend">捏住圆点，轻轻拖动</span></span><span><i class="cross-symbol">×</i><span data-i18n="crossLegend">还有交叉的地方</span></span></div>
       </section>
       <aside class="notebook" id="notebook">
-        <div class="note-heading"><span data-i18n="notebook">解结小记</span><span aria-hidden="true">✳</span></div>
-        <div class="intro"><h2 data-i18n="intro">让绕在一起的，<br>慢慢分开。</h2><p data-i18n="subtitle">不赶时间，只理一团小小的毛线。</p></div>
-        <div class="stats"><div class="stat"><span data-i18n="crossings">剩余交叉</span><strong id="cross-count">0</strong><div class="thread-meter" aria-hidden="true"><i id="thread-meter"></i></div></div><div class="stat"><span data-i18n="moves">轻轻挪动</span><strong id="move-count">0</strong><small data-i18n="noRush">没有步数限制</small></div></div>
-        <div class="status-note" id="status-note"><span id="status-icon" aria-hidden="true">↗</span><p id="status" role="status" aria-live="polite" aria-atomic="true"></p></div>
-        <button type="button" id="next" class="primary" hidden><span data-i18n="next">下一团毛线</span><span aria-hidden="true">→</span></button>
-        <div class="notebook-bottom"><svg class="yarn-doodle" viewBox="0 0 210 72" aria-hidden="true"><path d="M5 52c18 15 37 10 38-7 2-19-26-12-16 3s49 16 61-10"/><circle cx="111" cy="32" r="27"/><path d="M88 18q26-4 46 28M85 31q23-12 52 2M89 48q11-27 38-36M101 57q-6-28 15-51M133 48c6 24 27 19 35 6s22-11 36 0"/></svg><p class="margin-note" data-i18n="marginNote">每个结，都有松开的那一刻。</p><div class="collection"><span id="collection-count"></span><span aria-hidden="true">↙</span></div><button id="levels" type="button" class="level-button"><span aria-hidden="true">▦</span><span data-i18n="levels">毛线收集册</span><span aria-hidden="true">↗</span></button></div>
+        <div class="companion" aria-hidden="true">
+          <svg id="kit" viewBox="0 0 240 136" fill="#fff4d9" stroke="#744f38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <defs><linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#ffdda6"/><stop offset="1" stop-color="#e6a460"/></linearGradient></defs>
+            <ellipse cx="120" cy="118" rx="95" ry="9" fill="#9f764b" opacity=".13" stroke="none"/>
+            <path d="M101 112Q65 125 38 111C4 96 22 63 34 71S27 96 54 99L96 87" fill="url(#fur)"/>
+            <path d="M33 89l-10 5m17 3-7 9m17-6-5 11" stroke="#b87042" stroke-width="6"/>
+            <path d="M70 114Q54 82 90 61C131 44 162 70 158 107Q144 127 70 114" fill="url(#fur)"/>
+            <path d="M65 93l12 4M68 84l11 6M76 74l9 8" stroke="#bb7841" stroke-width="5"/>
+            <path d="M134 91Q173 93 170 110Q168 120 145 112L129 110"/>
+            <g id="head">
+              <path d="M85 48Q79 10 87 8Q92 6 116 26Q132 23 144 28Q165 7 171 13T169 55Q181 84 147 94Q116 102 91 88Q69 74 85 48Z" fill="url(#fur)"/>
+              <path d="M91 37L88 17Q96 20 105 30M152 32Q159 24 166 21L164 43" fill="#ed9f84" stroke-width="1.2"/>
+              <path d="M120 29l2 11m7-12-1 16m11-14-4 10M83 59l12 4m-12 4 10 2m77-7-9 2m8 5-10 1" stroke="#b97040" stroke-width="4" opacity=".85"/>
+              <path d="M102 91Q91 77 112 71Q123 67 126 47Q131 69 147 73Q159 81 149 92Q127 100 102 91" stroke="none"/>
+              <path d="M106 87Q87 80 68 84M99 80L73 74M151 81l34-6m-34 12q15-6 31-3" fill="none" stroke-width="1.2"/>
+              <g id="eyes" fill="#493829"><ellipse cx="111" cy="60" rx="4" ry="5"/><ellipse cx="145" cy="60" rx="4" ry="5"/><path d="M110 58h.5m33 0h.5" stroke="#fff7df" stroke-width="2.6"/></g>
+              <path id="smile" d="M105 61q6-9 12 0m22 0q6-9 12 0" fill="none" stroke-width="3"/>
+              <path d="M124 70q5-3 10 0l-5 4z" fill="#c58176"/><path d="M129 74q-3 8-8 3m8-3q3 8 8 2" fill="none"/>
+              <path d="M104 70l6 1m38 0 5-1" stroke-width="5" stroke="#ef947a" opacity=".75"/>
+              <path d="M98 93q23 11 51 2l-1 7q-22 10-50-1z" fill="#7d9c7c"/><circle cx="131" cy="105" r="6" fill="url(#pearl)"/><path d="M131 108v2"/>
+            </g>
+            <path d="M83 105C80 125 113 122 111 112Q110 104 96 106M93 119l1-5m6 5 1-4"/>
+            <path d="M188 120c-18 16-54-5-65 5s24 11 14 1-58 9-82-7" fill="none" stroke="#ce7b57" stroke-width="2.8"/>
+            <image id="toy" href="peach.webp" x="163" y="72" width="52" height="52"/>
+            <path id="heart" d="M193 34c-11-18-25 1 0 15 25-14 11-32 0-15z" fill="#e79576"/>
+          </svg>
+        </div>
+        <div class="stats">
+          <button id="locate" class="stat" data-i18n-title="locate"><span data-i18n="crossings"></span><strong id="cross-count"></strong><i class="thread-meter"><i id="thread-meter"></i></i></button>
+          <div class="stat"><span data-i18n="moves"></span><strong id="move-count"></strong></div>
+          <div class="stat"><span data-i18n="best"></span><strong id="best"></strong></div>
+        </div>
+        <div class="status-note"><p id="status" role="status" aria-live="polite" aria-atomic="true"></p></div>
+
+        <div class="collection"><span id="collection-count"></span><span id="gold-count"></span></div>
+        <nav class="shelf">
+          <button id="levels"><img alt="" src="spool.webp"><span data-i18n="levels"></span></button>
+          <button id="daily"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6l23-1 1 21-23 1zM3 12l23-1M9 3v5m11-5v5M10 20l3 3 7-8"/></svg><span data-i18n="daily"></span></button>
+        <button id="next" class="primary" hidden></button></nav>
       </aside>
     </main>
-    <footer class="toolbar"><span class="footer-note" data-i18n="footer">把一点点耐心，留给自己。</span><div class="tools"><button type="button" id="undo"><span aria-hidden="true">↶</span><span data-i18n="undo">撤销</span></button><button type="button" id="reset"><span aria-hidden="true">⟲</span><span data-i18n="reset">重新理</span></button><button type="button" id="hint" aria-pressed="false"><span aria-hidden="true">✧</span><span data-i18n="hint">小提示</span></button></div><span class="brand" aria-hidden="true">boopland <i>❧</i></span></footer>
+    <footer class="tools">
+      <button id="undo"><span>↶</span><span data-i18n="undo"></span></button>
+      <button id="reset"><span>⟲</span><span data-i18n="reset"></span></button>
+      <button id="hint" aria-pressed="false"><span>✧</span><span id="hint-label"></span></button>
+    </footer>
   </div>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" type="button" class="icon-button" data-i18n-label="close" aria-label="关闭">×</button></div><div id="dialog-content"></div></dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" data-i18n-label="close">×</button></div><div id="dialog-content"></div></dialog>
   <noscript>请启用 JavaScript 来玩毛线解结。 / Please enable JavaScript to play Yarn Untangle.</noscript>
   <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
-  <script src="./engine.js"></script>
-  <script src="./game.js"></script>
+  <script src="./translations.js?v=48"></script>
+  <script src="./engine.js?v=48"></script>
+  <script src="./game.js?v=48"></script>
 </body>
 </html>

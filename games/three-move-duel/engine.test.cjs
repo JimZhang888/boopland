@@ -153,3 +153,117 @@ test('integration record and all eight dictionaries match, including substitutio
   }
 });
 
+
+const M=require('./match.js');
+test('seven spaces: all flags, moves, positions, rings and priorities remain symmetric',()=>{
+  const flip=s=>s==='player'?'rival':s==='rival'?'player':null;
+  const mirror=b=>({...b,player:6-b.rival,rival:6-b.player,playerHP:b.rivalHP,rivalHP:b.playerHP,
+    initiative:flip(b.initiative),playerDash:b.rivalDash,rivalDash:b.playerDash,
+    playerStar:b.rivalStar,rivalStar:b.playerStar});
+  let cases=0;
+  for(let ring=0;ring<4;ring++) for(let p=0;p<6;p++) for(let r=p+1;r<7;r++)
+    for(const initiative of [null,'player','rival']) for(let mask=0;mask<16;mask++){
+      const state=Object.freeze({...E.cup(ring),player:p,rival:r,initiative,playerHP:2,
+        playerStar:!!(mask&1),rivalStar:!!(mask&2),playerDash:!!(mask&4),rivalDash:!!(mask&8)});
+      for(const a of E.MOVES)for(const b of E.MOVES) {
+        const left=E.resolveBeat(state,a,b),right=E.resolveBeat(mirror(state),b,a);
+        assert.deepEqual(left.board,mirror(right.board));
+        assert.ok(left.board.player>=0&&left.board.player<left.board.rival&&left.board.rival<=6);
+        assert.equal(left.playerResult,right.rivalResult);assert.equal(left.rivalResult,right.playerResult);
+        cases++;
+      }
+    }
+  assert.equal(cases,64512);
+});
+test('landing, leap, priority and expiration survive round boundaries',()=>{
+  const base={...E.cup(0),player:4,rival:5};
+  const first=E.resolveBeat(base,'retreat','guard');
+  assert.ok(first.board.playerStar&&first.board.playerDash);
+  const next={...first.board,round:2};
+  const score=E.resolveBeat(next,'thrust','thrust');
+  assert.equal(score.playerResult,'spark');assert.equal(score.rivalResult,'miss');
+  assert.equal(score.board.rivalHP,2);assert.ok(!score.board.playerStar&&!score.board.playerDash);
+  const block=E.resolveBeat(next,'thrust','guard');
+  assert.equal(block.board.initiative,'rival');
+  const jump=E.resolveBeat(next,'advance','retreat');
+  assert.equal(jump.playerResult,'dash');assert.equal(jump.board.player,5);
+  assert.equal(E.resolveBeat(next,'advance','guard').playerResult,'clash');
+  assert.deepEqual(E.stars({...E.cup(3),round:2}),[1,3,5]);
+  assert.deepEqual(E.stars({...E.cup(3),round:3}),[2,4]);
+});
+test('practice exhausts all scripts and never changes duel streaks',()=>{
+  const targets=[['332','334'],['434','443'],['133'],['343'],['313'],['433'],['113'],['233'],['423'],['413'],['434'],['213']];
+  let stats=M.stats({streak:3,wins:3});
+  assert.equal(M.lessons.length,targets.length);
+  targets.forEach((solutions,i)=>{
+    assert.deepEqual(M.solutions(i).map(E.encode),solutions);
+    for(const moves of scripts) {
+      const match={...M.start('practice',i),rounds:[E.encode(moves)],review:true};
+      const s=M.restore(match);
+      assert.equal(s.outcome,solutions.includes(E.encode(moves))?'solved':'retry');
+      stats=M.award(stats,s.match,s.outcome);
+    }
+  });
+  assert.equal(stats.streak,3);
+  assert.equal(stats.solved,4095);
+});
+test('all cup rounds seal first, then accept 64 different drafts and replay deterministically',()=>{
+  const routes=[['341','211','143','114','142','112'],['131','123','212','221','121','143'],
+    ['133','211','221','134','121','212'],['212','121','432','321','231','212']];
+  let stats=M.stats();
+  routes.forEach((route,index)=>{
+    let board=E.cup(index),previous=[];
+    const replay=M.restore({...M.start('cup',index,1),rounds:route,review:true});
+    for(let r=0;r<route.length;r++) {
+      const locked=E.planRival(E.STYLES[index],board,previous,1);
+      assert.ok(Object.isFrozen(locked));
+      for(const moves of scripts) {
+        const log=E.play(board,moves,locked);
+        log.forEach((beat,i)=>assert.equal(beat.rivalMove,locked[i]));
+      }
+      assert.deepEqual(locked,replay.history[r].locked);
+      previous=E.decode(route[r]);
+      const log=E.play(board,previous,locked);
+      assert.deepEqual(log,replay.history[r].log);
+      board={...log.at(-1).board,round:r+2};
+    }
+    assert.equal(replay.outcome,'win');
+    stats=M.award(stats,replay.match,replay.outcome);
+  });
+  assert.equal(stats.cups,1);assert.equal(stats.perfect,1);assert.equal(stats.streak,4);
+  const draw=M.award(stats,M.start(),'draw');
+  assert.equal(draw.streak,0);assert.equal(draw.best,4);assert.equal(draw.draws,1);
+  assert.equal(M.award(stats,M.start(),'loss').streak,0);
+  assert.equal(M.award(draw,M.start('cup',3,1,false),'win').perfect,1);
+});
+test('invalid state is rejected before play and no stored HP or script can override a match',()=>{
+  for(const bad of [{rounds:['345']},{rounds:['324','343','444']},{mode:'__proto__'},{draft:32},
+    {rounds:['333'],review:true,draft:'1'},{index:-1},{mode:'practice',index:12},{seed:NaN}])
+    assert.throws(()=>M.restore({...M.start(),...bad}));
+  const s=M.restore({...M.start(),rivalHP:0,locked:['guard','guard','guard']});
+  assert.equal(s.board.rivalHP,3);assert.equal(E.encode(s.locked),'143');
+});
+
+test('forecast is exactly the visible opener’s 16 continuations and never touches the draft',()=>{
+  const state=Object.freeze(E.initial());
+  for(const draft of E.scripts)for(const opener of E.MOVES){
+    const choices=E.variants(state,draft,opener);
+    assert.equal(choices.length,16);
+    assert.equal(new Set(choices.map(c=>E.encode(c.moves))).size,16);
+    choices.forEach((item,i)=>{
+      assert.equal(item.moves[0],opener);
+      if(i)assert.ok(item.margin>=choices[i-1].margin);
+    });
+  }
+  assert.ok(E.variants(state,E.decode('324'),'advance').every(x=>x.margin===1));
+  const variants=E.variants(state,E.decode('333'),'advance');
+  assert.ok(variants.at(-1).margin>variants[0].margin);
+});
+test('upgrade entry matches the eight-language local proposal and preserves lobby art',()=>{
+  const proposal=require('./upgrade-entry.json'), manifest=require('./lobby-entry.json');
+  assert.equal(proposal.description,manifest.description);
+  assert.equal(manifest.color,'#fdf2df');
+  assert.equal(manifest.cover,'./games/three-move-duel/cover-art-v2.webp');
+  assert.equal(Object.keys(proposal.locales).length,7);
+  for(const lang of Object.keys(proposal.locales))assert.equal(proposal.locales[lang].description,manifest.locales[lang].description);
+});

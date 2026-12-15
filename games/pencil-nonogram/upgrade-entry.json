@@ -1,0 +1,26 @@
+{
+  "description": "循着行列数字解开 48 幅小画，给图鉴上色。每天挑战一枚窗花，也能自绘出题。",
+  "locales": {
+    "en": {
+      "description": "Solve 48 pixel pictures and color your album. Try a daily rosette or draw your own puzzle."
+    },
+    "ja": {
+      "description": "数字を頼りに48枚の絵を解き、図鑑に色を塗ろう。毎日の切り紙模様や自作問題も楽しめます。"
+    },
+    "ko": {
+      "description": "숫자로 그림 48장을 풀고 도감에 색을 입혀요. 매일 새 무늬를 풀거나 직접 문제를 그려 보세요."
+    },
+    "fr": {
+      "description": "Révélez 48 dessins et coloriez votre album. Résolvez la rosace du jour ou créez vos grilles."
+    },
+    "de": {
+      "description": "Löse 48 Bilderrätsel und male dein Album aus. Entdecke die tägliche Rosette oder gestalte eigene Rätsel."
+    },
+    "es": {
+      "description": "Descubre 48 dibujos y colorea tu álbum. Resuelve la roseta diaria o crea tu propio puzle."
+    },
+    "pt-BR": {
+      "description": "Revele 48 desenhos e pinte seu álbum. Resolva a roseta diária ou crie seu próprio desafio."
+    }
+  }
+}

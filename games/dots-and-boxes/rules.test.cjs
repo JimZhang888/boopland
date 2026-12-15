@@ -117,3 +117,122 @@ test('all eight dictionaries have the same keys and placeholders as the base, an
     }
   }
 });
+
+const { shapes, analyze, components, canonical } = require('./rules.js');
+const { start, lesson, lessons, daily, restore, standard } = require('./practice.js');
+const book = require('./opening.js');
+
+test('cutouts have no orphan edges or phantom boxes; all six boards finish', () => {
+  for (const [shape,rows] of Object.entries(shapes)) {
+    const b=newBoard(shape);
+    assert.equal(b.boxes.length,rows.join('').replaceAll('.','').length);
+    for (const c of b.boxes) {
+      assert.equal(c.edges.length,4);
+      assert.equal(new Set(c.edges).size,4);
+    }
+    for (const e of b.edges) assert.ok([1,2].includes(e.cells.length));
+    while (!outcome(b)) assert.ok(draw(b,chooseEdge(b,'expert',()=>.25)));
+    assert.equal(b.score[0]+b.score[1],b.boxes.length);
+  }
+});
+
+// Independent minimax using the four sides of each cell, no game score
+// transitions, symmetry, opening book or cached policy from the engine.
+function oracle(b) {
+  const free=b.edges.filter(e=>e.owner===null), masks=b.boxes.map(c=>free.reduce((m,e,i)=>m|(e.cells.includes(b.boxes.indexOf(c))?1<<i:0),0));
+  const full=(1<<free.length)-1;
+  const table=new Map([[full,0]]);
+  function score(m,i) {
+    const n=m|(1<<i);
+    const gain=masks.filter(k=>(k&n)===k && (k&m)!==k).length;
+    return gain?gain+value(n):-value(n);
+  }
+  function value(m) {
+    if (!table.has(m)) {
+      let best=-100;
+      for (let i=0;i<free.length;i++) if (!(m&(1<<i))) best=Math.max(best,score(m,i));
+      table.set(m,best);
+    }
+    return table.get(m);
+  }
+  return {value,score};
+}
+
+test('every legal move value on all 4095 nonterminal 2x2 states agrees with minimax', () => {
+  const check=oracle(newBoard(2));
+  assert.equal(check.value(0),2);
+  for (let mask=0;mask<4095;mask++) {
+    const b=newBoard(2);
+    for (let i=0;i<12;i++) if (mask&(1<<i)) draw(b,i);
+    const a=analyze(b,'expert',()=>0);
+    assert.equal(a.rank+0,check.value(mask)+0);
+    assert.equal(check.score(mask,a.id)+0,check.value(mask)+0);
+    for (const [id,v] of a.values) assert.equal(v+0,check.score(mask,id)+0);
+  }
+});
+
+test('3x3 expert crosses the book boundary and either starter finishes 3:6', () => {
+  assert.equal(book.size,67496);
+  for (const first of [0,1]) {
+    const b=start({...standard(),first});
+    let m=0;
+    while (!outcome(b)) {
+      const a=analyze(b,'expert',()=>.37);
+      if (b.moves<=7) assert.equal(a.rank+0,book.get(canonical(m)));
+      m|=1<<a.id;
+      draw(b,a.id);
+    }
+    assert.equal(b.score[first],3);
+    assert.equal(b.score[1-first],6);
+  }
+});
+
+test('lessons are solvable to the exact target against best responses', () => {
+  for (let i=0;i<lessons.length;i++) {
+    const b=lesson(i);
+    const optimum=oracle(b).value(0);
+    assert.equal(b.target,(b.boxes.length+optimum)/2);
+    while (!outcome(b)) draw(b,chooseEdge(b,'expert',()=>.6));
+    assert.equal(b.score[0],b.target);
+  }
+});
+
+test('hard-hearted handout on a chain and a loop beats greedy capture', () => {
+  for (const [index,leave] of [[4,2],[6,4]]) {
+    const b=lesson(index), greedy=chooseEdge(b,'normal',()=>0), a=analyze(b);
+    assert.ok(a.values.get(greedy)<a.rank);
+    assert.equal(components(b).find(p=>p.tips).leave,leave);
+    assert.equal(draw(b,a.id).closed.length,0);
+    while (b.turn===1) draw(b,chooseEdge(b,'expert',()=>0));
+    assert.equal(b.score[1],leave);
+    while (!outcome(b)) draw(b,chooseEdge(b,'expert',()=>0));
+    assert.equal(b.score[0],b.target);
+  }
+});
+
+test('on a large ending before the exact threshold, keep control over a long chain', () => {
+  const b=newBoard(5);
+  const walk=[5,6,7,8,9,14,13,12,11,10,15,16,17,18,19,24,23,22,21,20];
+  const free=new Set([b.boxes[0].edges.find(i=>b.edges[i].cells.includes(1)),
+    b.boxes[1].edges[0], b.boxes[5].edges.find(i=>b.edges[i].x===0&&b.edges[i].vertical),
+    b.boxes[20].edges.find(i=>b.edges[i].x===0&&b.edges[i].vertical)]);
+  walk.slice(1).forEach((c,i)=>free.add(b.boxes[c].edges.find(e=>b.edges[e].cells.includes(walk[i]))));
+  for (const e of b.edges) if (!free.has(e.id)) draw(b,e.id);
+  assert.ok(free.size>17);
+  assert.equal(chooseEdge(b,'expert'),b.boxes[1].edges[0]);
+});
+
+test('daily replay is deterministic; illegal or duplicate moves cannot restore', () => {
+  for (const date of ['2026-12-16','2026-12-17','2028-02-29']) {
+    const b=daily(date);
+    assert.deepEqual(b,daily(date));
+    while (!outcome(b)) draw(b,chooseEdge(b,'expert',()=>0));
+    assert.equal(b.score[0],b.target);
+  }
+  for (const data of [null,{}, {config:{mode:'daily',date:'2026-02-31'},moves:[]},
+    {config:{...standard(),shape:'large'},moves:[]},{config:standard(),moves:[1,1]},
+    {config:standard(),moves:[null]}, {config:{mode:'lesson',index:-1},moves:[0]}]) {
+    assert.equal(restore(data,false),null);
+  }
+  assert.equal(restore({config:{...standard(),shape:'large'},moves:[1,2]},true).board.moves,2);
+});

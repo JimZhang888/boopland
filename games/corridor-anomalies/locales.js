@@ -71,5 +71,84 @@
     'pt-BR':['O relógio marca nove em vez de três.','Uma das seis caixas de correio sumiu.','A andorinha do quadro está de cabeça para baixo.','O pacote flutua acima do chão.','O guarda-chuva verde ficou vermelho-ferrugem e listrado.','A tampa da caixa de correio está aberta.','Surgiram pegadas no teto.','A porta ganhou uma segunda maçaneta.','O centro do girassol virou um olho.','O regador ganhou um segundo bico.','Todas as folhas da hera secaram e caíram.','O vaso suspenso está de cabeça para baixo.','Um peixe apareceu no laguinho vazio.','O sol na janela virou uma lua.','O cacto virou um cogumelo grande.','O banco está flutuando.','O peixe do aquário virou um esqueleto.','Há bolhas flutuando fora do aquário.','A âncora na parede está de cabeça para baixo.','A concha ficou grande demais.','A agulha vermelha da bússola aponta para baixo.','O mar da vigia está de cabeça para baixo.','Uma poça apareceu no chão.','A ponta da corda ganhou uma cabeça de cobra.','O pássaro de papel virou um caracol.','A paisagem e a moldura estão inclinadas.','A linha do carretel sobe pela parede.','O busto de gesso abriu três olhos.','A tesoura ficou grande demais.','A lanterna redonda virou uma estrela.','Há tinta derramada no chão.','O banquinho flutua acima do chão.']
   };
   for(const [lang,items] of Object.entries(anomalies))items.forEach((text,index)=>{ui[lang]['a'+index]=text;});
+  const labels={
+    routes:'巡查|Patrol|巡回|순찰|Ronde|Runde|Ronda|Ronda',
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa',
+    classic:'经典四章|Classic · 4 chapters|通常の4章|기본 4장|Classique · 4 chapitres|Klassisch · 4 Kapitel|Clásico · 4 capítulos|Clássico · 4 capítulos',
+    patrol:'种子巡查|Seeded patrol|シード巡回|시드 순찰|Ronde numérotée|Patrouille mit Startzahl|Ronda con semilla|Ronda com semente',
+    c4:'麦香面包房|Honey Loaf Bakery|小麦のパン屋|밀향 제과점|Boulangerie au miel|Honigbäckerei|Panadería de miel|Padaria de mel',
+    c5:'屋顶观星室|Rooftop Observatory|屋上の天文台|옥상 천문대|Observatoire du toit|Dachsternwarte|Observatorio del ático|Observatório do terraço',
+    time0:'晨光|Dawn|朝|아침|Aube|Morgen|Alba|Manhã',
+    time1:'薄暮|Dusk|夕方|황혼|Crépuscule|Abend|Ocaso|Tarde',
+    time2:'月夜|Moonlight|月夜|달밤|Nuit|Nacht|Noche|Noite',
+    routeHint:'六站巡查，记住每站的新基准。无异常前行，有变化就选一处或两处。摆动本身不算变化。|Six stops. Study each new reference. Go on if unchanged, otherwise choose one or two changes. Ignore gentle motion.|全6駅。毎回の基準を覚え、同じなら直進、違えば1か所か2か所を選択。揺れは数えません。|여섯 곳에서 새 기준을 기억하세요. 같으면 전진, 다르면 한 곳 또는 두 곳을 고르세요. 흔들림은 무시하세요.|Six étapes. Retenez chaque référence. Avancez si rien ne change, sinon choisissez un ou deux écarts. Ignorez les oscillations.|Sechs Stationen mit je eigener Vorlage. Bei gleicher Szene weitergehen, sonst eine oder zwei Änderungen wählen. Wippen zählt nicht.|Seis paradas, cada una con su referencia. Si todo coincide, avanza. Si no, elige uno o dos cambios. Ignora el balanceo.|Seis paradas, cada uma com sua referência. Se nada mudou, avance. Senão, escolha uma ou duas mudanças. Ignore o balanço.',
+    seedHint:'同一编号可重走原路。每组三个编号（0–2、3–5…）能集齐 72 种变化。经典进度单独保留。|Replay by number. Each trio (0–2, 3–5…) covers all 72 changes. Classic progress is separate.|同じ番号で再挑戦。3番号ずつ（0～2、3～5…）で全72種が登場。通常編は別保存。|같은 번호로 재도전하세요. 세 번호씩(0–2, 3–5…) 72종을 모두 볼 수 있어요. 기본 진행은 따로 저장돼요.|Rejouez le même numéro. Chaque trio (0–2, 3–5…) couvre les 72 écarts. Sauvegarde classique séparée.|Gleiche Zahl, gleiche Route. Jedes Trio (0–2, 3–5…) enthält alle 72 Änderungen. Der klassische Spielstand bleibt erhalten.|Repite el número para volver a jugar. Cada trío (0–2, 3–5…) cubre los 72 cambios. La partida clásica se guarda aparte.|Repita o número para refazer a rota. Cada trio (0–2, 3–5…) cobre as 72 mudanças. O progresso clássico é salvo à parte.',
+    seed:'编号|Route no.|番号|번호|Numéro|Startzahl|Número|Número',
+    newRoute:'开始巡查|Start patrol|巡回開始|순찰 시작|Partir|Starten|Iniciar ronda|Iniciar ronda',
+    overwrite:'将替换未完成的巡查，保留观察册与错题。|Replace the unfinished patrol? Notes and mistakes are kept.|途中の巡回を上書きします。記録と間違いは残ります。|진행 중인 순찰을 바꿉니다. 기록과 오답은 남습니다.|Remplacer la ronde en cours ? Notes et erreurs conservées.|Laufende Runde ersetzen? Notizen und Fehler bleiben erhalten.|¿Reemplazar la ronda en curso? Se conservan notas y errores.|Substituir a ronda atual? As notas e os erros serão mantidos.',
+    retry:'重试这条路线|Retry this route|同じ道に再挑戦|이 경로 재도전|Refaire cette ronde|Route wiederholen|Repetir ruta|Repetir rota',
+    resume:'继续|Resume|再開|계속|Reprendre|Fortsetzen|Continuar|Continuar',
+    same:'前行|Go on|直進|전진|Avancer|Weiter|Avanzar|Avançar',
+    one:'一处|One|1か所|한 곳|Un écart|Eins|Uno|Uma',
+    pair:'两处|Two|2か所|두 곳|Deux|Zwei|Dos|Duas',
+    ask:'有几处变化？完全相同就前行。|How many changes? Go on if identical.|何か所違う？同じなら直進。|몇 곳이 바뀌었나요? 같으면 전진하세요.|Combien d’écarts ? Avancez si tout est identique.|Wie viele Änderungen? Bei gleicher Szene weiter.|¿Cuántos cambios? Avanza si todo coincide.|Quantas mudanças? Se for igual, avance.',
+    notes:'观察册|Field guide|観察帳|관찰 수첩|Observations|Feldbuch|Guía|Guia',
+    review:'错题回看|Mistakes|見直し|오답 노트|Erreurs|Fehler|Errores|Erros',
+    empty:'判断失误后，可在这里对照原图重看。|Missed a change? Compare both views here after a mistake.|間違えたらここで基準と見比べられます。|틀린 장면은 여기서 기준과 비교할 수 있어요.|Après une erreur, comparez les deux vues ici.|Nach einem Fehler kannst du hier beide Szenen vergleichen.|Tras un error, compara aquí ambas escenas.|Após um erro, compare as duas cenas aqui.',
+    yourChoice:'你的选择|Your choice|選んだ答え|내 선택|Votre choix|Deine Wahl|Tu elección|Sua escolha',
+    actual:'当时的回廊|Observed scene|実際の景色|당시 장면|Scène observée|Beobachtung|Escena observada|Cena observada',
+    best:'最佳|Best|最高|최고|Record|Rekord|Récord|Recorde',
+    end:'六站巡查完成|Six stops complete|全6駅巡回完了|여섯 곳 순찰 완료|Six étapes terminées|Sechs Stationen geschafft|Seis paradas completas|Seis paradas concluídas',
+    nextSeed:'下一条路线|Next route|次の巡回|다음 경로|Ronde suivante|Nächste Route|Siguiente ruta|Próxima rota',
+    description:'巡过六座手绘回廊，辨认晨昏里的一处或两处变化，也别错过平静无事的一轮。|Patrol six illustrated corridors. Spot one or two changes, or walk on when all is quiet.|手描きの六つの回廊を巡り、1か所か2か所の変化を探そう。何もなければそのまま進もう。|손으로 그린 회랑 여섯 곳에서 한두 곳의 변화를 찾고, 그대로라면 전진하세요.|Parcourez six galeries dessinées à la main. Repérez un ou deux écarts, ou avancez si rien n’a changé.|Erkunde sechs gezeichnete Gänge. Finde eine oder zwei Änderungen oder geh weiter, wenn alles gleich ist.|Recorre seis pasillos ilustrados. Detecta uno o dos cambios, o avanza si todo sigue igual.|Patrulhe seis corredores ilustrados. Ache uma ou duas mudanças ou avance se tudo estiver igual.'
+  };
+  // Reversible comparisons describe exactly which detail to inspect.
+  const pairs=[
+    '信封两侧的翅膀|Wings on the envelope|封筒の翼|봉투의 날개|Ailes de l’enveloppe|Flügel am Brief|Alas del sobre|Asas do envelope',
+    '猫咪睡着还是醒着|Cat asleep or awake|猫の寝起き|고양이의 잠|Chat endormi ou éveillé|Katze wach oder schlafend|Gato dormido o despierto|Gato acordado ou dormindo',
+    '箭头朝向|Arrow direction|矢印の向き|화살표 방향|Sens de la flèche|Pfeilrichtung|Sentido de la flecha|Direção da seta',
+    '地毯的条纹和圆点|Stripes or dots on the rug|敷物の縞と水玉|깔개 무늬|Rayures ou pois du tapis|Streifen oder Punkte am Teppich|Rayas o puntos de la alfombra|Listras ou bolinhas do tapete',
+    '蜜蜂和蝴蝶互换|Bee or butterfly|蜂と蝶|벌과 나비|Abeille ou papillon|Biene oder Falter|Abeja o mariposa|Abelha ou borboleta',
+    '篮子里的苹果|Apples in the basket|かごのリンゴ|바구니 속 사과|Pommes du panier|Äpfel im Korb|Manzanas de la cesta|Maçãs na cesta',
+    '蜗牛上下颠倒|Snail flipped over|カタツムリの上下|달팽이의 위아래|Escargot retourné|Schnecke auf dem Kopf|Caracol invertido|Caracol invertido',
+    '小盆栽的花|Flower in the little pot|小鉢の花|작은 화분의 꽃|Fleur du petit pot|Blüte im kleinen Topf|Flor de la maceta|Flor do vasinho',
+    '水母上下颠倒|Jellyfish flipped over|クラゲの上下|해파리 방향|Méduse retournée|Qualle umgedreht|Medusa invertida|Água-viva invertida',
+    '灯塔的光束|Lighthouse beams|灯台の光|등대 불빛|Faisceaux du phare|Leuchtturmlicht|Luz del faro|Luz do farol',
+    '螃蟹的大钳子|Crab claws|カニのはさみ|게의 집게|Pinces du crabe|Krebsscheren|Pinzas del cangrejo|Pinças do caranguejo',
+    '小船的帆|Boat sails|船の帆|배의 돛|Voiles du bateau|Bootssegel|Velas del barco|Velas do barco',
+    '风筝尾巴|Kite tail|たこの尾|연 꼬리|Queue du cerf-volant|Drachenschwanz|Cola de la cometa|Cauda da pipa',
+    1,
+    '蝴蝶结与飞蛾互换|Bow or moth|リボンと蛾|리본과 나방|Nœud ou papillon de nuit|Schleife oder Motte|Lazo o polilla|Laço ou mariposa',
+    '滚筒的倾斜方向|Roller tilt|ローラーの傾き|롤러 기울기|Inclinaison du rouleau|Neigung der Rolle|Inclinación del rodillo|Inclinação do rolo',
+    1,
+    '炉火明灭|Oven flames|窯の火|화덕 불꽃|Flammes du four|Ofenfeuer|Fuego del horno|Chamas do forno',
+    '烟囱冒烟|Chimney smoke|煙突の煙|굴뚝 연기|Fumée de cheminée|Rauch am Kamin|Humo de la chimenea|Fumaça da chaminé',
+    '麦束上的蝴蝶结|Bow on the wheat|麦束のリボン|밀 다발 리본|Nœud sur le blé|Schleife am Weizen|Lazo del trigo|Laço no trigo',
+    '天平倾斜|Tilt of the scales|てんびんの傾き|저울 기울기|Pente de la balance|Neigung der Waage|Inclinación de la balanza|Inclinação da balança',
+    '面包上下颠倒|Loaf flipped over|パンの上下|빵의 위아래|Pain retourné|Brot umgedreht|Pan invertido|Pão invertido',
+    '蛋糕上的樱桃|Cherries on the cake|ケーキのサクランボ|케이크 위 체리|Cerises du gâteau|Kirschen auf der Torte|Cerezas del pastel|Cerejas no bolo',
+    '打蛋器倒转|Whisk flipped over|泡立て器の上下|거품기 방향|Fouet retourné|Schneebesen umgedreht|Batidor invertido|Batedor invertido',
+    '扭结面包转了九十度|Pretzel turned sideways|プレッツェルが横向き|프레첼 방향|Bretzel de côté|Brezel seitwärts|Bretzel girado|Pretzel de lado',
+    '果酱种类与标签|Jam and label|ジャムの種類とラベル|잼과 라벨|Confiture et étiquette|Marmelade und Etikett|Mermelada y etiqueta|Geleia e rótulo',
+    '面粉袋的爪印|Paw print on the flour sack|粉袋の足跡|밀가루 포대 발자국|Patte sur le sac de farine|Pfotenabdruck am Mehlsack|Huella en el saco de harina|Patinha no saco de farinha',
+    2,
+    '望远镜仰角|Telescope angle|望遠鏡の傾き|망원경 각도|Angle du télescope|Winkel des Fernrohrs|Ángulo del telescopio|Ângulo do telescópio',
+    '星座连线倒转|Constellation flipped over|星座の上下|별자리 방향|Constellation retournée|Sternbild umgedreht|Constelación invertida|Constelação invertida',
+    '月相盈亏|Moon phase|月の満ち欠け|달의 위상|Phase de la lune|Mondphase|Fase de la luna|Fase da lua',
+    '土星光环|Saturn’s rings|土星の環|토성의 고리|Anneaux de Saturne|Saturnringe|Anillos de Saturno|Anéis de Saturno',
+    '星图上最大的星换边|Largest star changed sides|星図の大きな星の位置|별 지도 큰 별 위치|Grande étoile déplacée|Position des größten Sterns|Posición de la estrella mayor|Posição da estrela maior',
+    '地球仪的大陆倒转|Continents flipped over|地球儀の大陸の上下|지구본 대륙 방향|Continents retournés|Kontinente umgedreht|Continentes invertidos|Continentes invertidos',
+    '彗星尾巴朝向|Comet tail direction|彗星の尾の向き|혜성 꼬리 방향|Sens de la queue de comète|Richtung des Kometenschweifs|Dirección de la cola del cometa|Direção da cauda do cometa',
+    '书本开合|Book open or closed|本の開閉|책의 열림과 닫힘|Livre ouvert ou fermé|Buch offen oder zu|Libro abierto o cerrado|Livro aberto ou fechado',
+    1,
+    '墨水瓶里的羽毛笔|Quill in the inkwell|インク瓶の羽ペン|잉크병 속 깃펜|Plume dans l’encrier|Feder im Tintenfass|Pluma del tintero|Pena no tinteiro',
+    '圆窗里是猫还是星星|Cat or star in the round window|丸窓の猫と星|둥근 창 속 고양이와 별|Chat ou étoile dans le hublot|Katze oder Stern im Fenster|Gato o estrella en la ventana|Gato ou estrela na janela',
+    '陨石离地悬浮|Meteorite floating off the floor|隕石の浮上|떠오른 운석|Météorite en lévitation|Schwebender Meteorit|Meteorito flotante|Meteorito flutuante'
+  ];
+  pairs.forEach((line,i)=>labels['a'+(32+i)]=typeof line==='number'?pairs[line]:line);
+  for(const [key,line] of Object.entries(labels)){
+    const values=line.split('|');
+    ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].forEach((lang,i)=>{ui[lang][key]=values[i];});
+  }
   return ui;
 });

@@ -1,0 +1,26 @@
+{
+  "description": "巡过六座手绘回廊，辨认晨昏里的一处或两处变化，也别错过平静无事的一轮。",
+  "locales": {
+    "en": {
+      "description": "Patrol six illustrated corridors. Spot one or two changes, or walk on when all is quiet."
+    },
+    "ja": {
+      "description": "手描きの六つの回廊を巡り、1か所か2か所の変化を探そう。何もなければそのまま進もう。"
+    },
+    "ko": {
+      "description": "손으로 그린 회랑 여섯 곳에서 한두 곳의 변화를 찾고, 그대로라면 전진하세요."
+    },
+    "fr": {
+      "description": "Parcourez six galeries dessinées à la main. Repérez un ou deux écarts, ou avancez si rien n’a changé."
+    },
+    "de": {
+      "description": "Erkunde sechs gezeichnete Gänge. Finde eine oder zwei Änderungen oder geh weiter, wenn alles gleich ist."
+    },
+    "es": {
+      "description": "Recorre seis pasillos ilustrados. Detecta uno o dos cambios, o avanza si todo sigue igual."
+    },
+    "pt-BR": {
+      "description": "Patrulhe seis corredores ilustrados. Ache uma ou duas mudanças ou avance se tudo estiver igual."
+    }
+  }
+}

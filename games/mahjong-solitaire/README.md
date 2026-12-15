@@ -1,3 +1,5 @@
+> 2026-12-16 已升级为 24 种布局、三档难度、每日题、看层和复盘。当前玩法、存档、测试和复跑步骤见 [UPGRADE.md](UPGRADE.md)，大厅合并用 [upgrade-entry.json](upgrade-entry.json)。下文、catalog-entry.json 和 qa/ 保留为早期三布局版记录。
+
 # 叠牌寻对 / Paper Tile Pairs
 
 第 3/30 款新增小游戏。入口是 `index.html`，所属目录是 `games/mahjong-solitaire/`，分类为「棋牌」。纯静态原生 HTML、CSS、JavaScript，无构建、外部字体、图片请求、CDN 或本地 `fetch`。直接打开入口即可游玩，也支持静态服务器和网站子目录。

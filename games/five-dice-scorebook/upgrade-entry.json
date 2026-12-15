@@ -1,0 +1,26 @@
+{
+  "description": "留骰、重掷，八栏各记一次。和赤狐、夜枭比一局，或看准骰序破解残局。",
+  "locales": {
+    "en": {
+      "description": "Hold dice, reroll and fill eight lines once each. Face Fox or Owl, or plan ahead in open-roll puzzles."
+    },
+    "ja": {
+      "description": "残す目を決めて振り直し、8欄を一度ずつ埋めよう。キツネやフクロウと対戦したり、出目が見える詰め問題にも挑戦。"
+    },
+    "ko": {
+      "description": "주사위를 골라 남기고 다시 굴려 여덟 칸을 채워요. 여우나 부엉이와 겨루거나 다음 눈이 보이는 끝내기 문제를 풀어 보세요."
+    },
+    "fr": {
+      "description": "Gardez des dés, relancez et remplissez huit lignes. Affrontez Renard ou Hibou, ou résolvez des finales à jets visibles."
+    },
+    "de": {
+      "description": "Behalte Würfel, würfle erneut und fülle acht Zeilen. Spiele gegen Fuchs oder Eule oder löse Endspiele mit offenen Würfen."
+    },
+    "es": {
+      "description": "Guarda dados, vuelve a tirar y llena ocho casillas. Juega contra Zorro o Búho o resuelve finales con tiradas a la vista."
+    },
+    "pt-BR": {
+      "description": "Guarde dados, role de novo e preencha oito linhas. Enfrente Raposa ou Coruja ou resolva finais com jogadas à vista."
+    }
+  }
+}

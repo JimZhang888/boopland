@@ -1,4 +1,5 @@
-BooplandI18n.register('fiveDice', {
+(() => {
+const messages = {
   'zh-CN': {
     title: '五骰记分簿', help: '玩法', helpTitle: '这本记分簿怎么玩', best: '本机最高', round: '回合', rolls: '投掷', sheet: '我的记分簿', total: '合计', roll: '掷骰子', reroll: '重掷', spent: '投掷完毕',
     startHint: '先掷五枚骰子，看看手气。', turnHint: '点骰子保留，或选一栏记分。', allHint: '已全部保留。选一栏，或点骰子放开。', chooseHint: '三掷已用完，选一栏记分。', nextHint: '已记入「{name}」{n} 分。开始下一轮吧。',
@@ -63,4 +64,65 @@ BooplandI18n.register('fiveDice', {
     keep: 'Guardado', die: 'Dado {i}, valor {n}', pending: 'Livre', preview: '{n} pontos possíveis', locked: '{n} pontos registrados', write: 'Marcar {n}', zero: 'Marcar 0', cancel: 'Cancelar', close: 'Entendi',
     help1: 'Role os cinco dados. Você pode rolar de novo até duas vezes. Toque em um dado para guardá-lo e toque novamente para soltá-lo.', help2: 'Veja os pontos possíveis nas linhas em branco. Escolha uma e confirme. Se a combinação não sair, ela vale zero. Você também pode optar por marcar zero.', help3: 'Preencha uma linha por rodada. Depois de anotada, a pontuação fica travada. A soma das oito linhas é seu placar final.', finished: 'Oito rodadas completas', record: 'Novo recorde pessoal', again: 'Jogar de novo', finalScore: 'Pontuação final'
   }
+};
+const extra = {
+  order: ['换栏复算','Reassign lines','欄を入れ替える','칸 재배치','Réaffecter','Neu zuordnen','Redistribuir','Redistribuir'],
+  orderNote: ['固定每轮最终骰面，看看事后怎样分栏得分最高。原成绩不变。','Best allocation in hindsight with the same final dice each round. Your score stays unchanged.','各回の最後の出目で、事後に最良の組み合わせを計算します。実際の点数は変わりません。','각 라운드의 마지막 눈을 유지한 채 최선의 칸 배치를 계산해요. 실제 점수는 그대로예요.','Meilleure répartition après coup avec les mêmes dés finaux. Le score reste inchangé.','Beste Zuordnung im Rückblick mit denselben Endwürfen. Dein Ergebnis bleibt bestehen.','La mejor asignación a posteriori con los mismos dados finales. Tu puntuación no cambia.','Melhor distribuição em retrospecto com os mesmos dados finais. Sua pontuação não muda.'],
+  ink: ['落笔后本轮结束，该栏锁定。','Writing ends the round and locks this line.','記入するとこの欄が確定し、ラウンドが終わります。','기록하면 칸이 잠기고 라운드가 끝나요.','Le choix bloque la ligne et termine la manche.','Eintragen sperrt die Zeile und beendet die Runde.','Anotar cierra la casilla y termina la ronda.','Marcar trava a linha e encerra a rodada.'],
+  modes: ["玩法模式","Modes","モード","모드","Modes","Modi","Modos","Modos"],
+  solo: ["自由局","Solo","ひとり","혼자","Solo","Solo","Solo","Solo"],
+  fox: ["赤狐","Fox","キツネ","여우","Renard","Fuchs","Zorro","Raposa"],
+  owl: ["夜枭","Owl","フクロウ","부엉이","Hibou","Eule","Búho","Coruja"],
+  foxStyle: ["只争本轮最高期望分","Maximizes this round’s average","今のラウンドの期待値を優先","이번 라운드 기대점수 우선","Vise le meilleur gain moyen de la manche","Maximiert den Rundenerwartungswert","Maximiza la media de esta ronda","Maximiza a média da rodada"],
+  owlStyle: ["为整局最高期望分留栏","Plans for the best expected total","最終得点の期待値を優先","최종 기대점수 우선","Vise le meilleur total moyen","Plant für die höchste erwartete Summe","Busca la mejor media final","Busca a melhor média final"],
+  fair: ["对战共用每轮每列的骰序。电脑看不到后续点数，双方都落笔后揭晓。","Both sides get the same rolls by round and position. Rivals cannot see future throws. Scores appear after both write.","各回の同じ位置に同じ出目。相手は先の目を読めず、双方の記入後に公開。","같은 라운드와 위치에 같은 눈이 나와요. 상대는 다음 눈을 모르며 양쪽 기록 후 결과가 보여요.","Mêmes jets par manche et par dé. L’adversaire ignore la suite. Résultat après les deux choix.","Gleiche Würfe je Runde und Position. Der Gegner kennt keine künftigen Würfe. Auflösung nach beiden Einträgen.","Mismas tiradas por ronda y posición. El rival no conoce el futuro. Se revela al anotar ambos.","Mesmas jogadas por rodada e posição. O rival não vê o futuro. Resultado após os dois marcarem."],
+  seed: ["种子挑战","Seed challenge","シード挑戦","시드 도전","Défi à code","Code-Partie","Reto con código","Desafio com código"],
+  seedInfo: ["相同种子固定每轮每列点数。输入 1–16 位字母、数字或短横线。","Same code, same throws per round and position. Use 1–16 letters A–Z, digits or hyphens.","同じコードなら各回・各位置で同じ出目。半角英数字とハイフンで1～16文字。","같은 코드는 라운드와 위치별로 눈이 같아요. 영문, 숫자, 하이픈 1~16자.","Même code, mêmes jets par manche et position. 1 à 16 lettres A–Z, chiffres ou tirets.","Gleicher Code, gleiche Würfe je Runde und Position. 1–16 Zeichen aus A–Z, Ziffern oder Bindestrich.","Mismo código, mismas tiradas por ronda y posición. Usa 1–16 letras A–Z, dígitos o guiones.","Mesmo código, mesmas jogadas por rodada e posição. Use 1–16 letras A–Z, dígitos ou hífens."],
+  today: ["今日种子","Today’s seed","今日のコード","오늘의 시드","Code du jour","Tagescode","Código de hoy","Código de hoje"],
+  task: ["残局","Endgame","詰め問題","끝내기","Finale","Endspiel","Final","Final"],
+  forecast: ["看骰序","Forecast","出目表","눈 미리 보기","Prévision","Vorschau","Previsión","Previsão"],
+  taskRule: ["只填亮起的栏，每栏须得分。重掷次数全题共用。表中每列对应一枚骰子，保留会跳过该列的新点数。","Score above zero on every active line. Rerolls are shared across rounds. Each column is one die. Holding skips its next value.","有効な欄すべてで1点以上。振り直しは全回共通。表の各列が各サイコロに対応し、キープすると次の目を飛ばす。","활성 칸마다 1점 이상 얻으세요. 다시 굴리기 횟수는 전 라운드 공용이에요. 각 열은 주사위 한 개로, 보관하면 다음 눈을 건너뛰어요.","Marquez sur chaque ligne active. Relances partagées entre manches. Une colonne par dé. Garder un dé saute sa prochaine valeur.","Jede aktive Zeile muss Punkte bringen. Alle Runden teilen sich die Nachwürfe. Jede Spalte ist ein Würfel. Behalten überspringt den nächsten Wert.","Puntúa en cada casilla activa. Las rondas comparten repeticiones. Cada columna es un dado. Guardarlo salta el valor siguiente.","Pontue em cada linha ativa. As rodadas dividem as novas jogadas. Cada coluna é um dado. Guardá-lo pula o próximo valor."],
+  last: ["最后填 {name}","End with {name}","最後は{name}","마지막은 {name}","Finir par {name}","Zuletzt {name}","Termina con {name}","Termine com {name}"],
+  budget: ["共余 {n} 次重掷","{n} rerolls left in all","残り計{n}回","전체 재굴림 {n}회","{n} relances en tout","{n} Nachwürfe übrig","Quedan {n} repeticiones","Restam {n} repetições"],
+  goal: ["目标","Goal","目標","목표","Cible","Ziel","Meta","Meta"],
+  peak: ["满星","Perfect","満点","만점","Parfait","Perfekt","Perfecto","Perfeito"],
+  hint: ["提示一步","One hint","ヒント","힌트","Indice","Tipp","Pista","Dica"],
+  impossible: ["这条路线已无法达标。试着把重掷留给别的栏。","Target out of reach. Try saving rerolls for another line.","もう目標には届きません。別の欄に振り直しを残してみよう。","목표에 닿을 수 없어요. 다른 칸에 다시 굴릴 기회를 남겨 보세요.","Objectif hors de portée. Gardez des relances pour une autre ligne.","Ziel unerreichbar. Spare Nachwürfe für eine andere Zeile.","Meta imposible. Reserva repeticiones para otra casilla.","Meta fora de alcance. Guarde jogadas para outra linha."],
+  won: ["胜出","Victory","勝利","승리","Victoire","Sieg","Victoria","Vitória"],
+  lost: ["惜败","Defeat","敗北","패배","Défaite","Niederlage","Derrota","Derrota"],
+  tie: ["平局","Draw","引き分け","무승부","Égalité","Remis","Empate","Empate"],
+  cleared: ["达标","Cleared","クリア","성공","Réussi","Geschafft","Logrado","Concluído"],
+  failed: ["未达标","Missed goal","目標未達","목표 미달","Cible manquée","Ziel verfehlt","Meta fallida","Meta perdida"],
+  noZero: ["不可有零分","No zeros","0点不可","0점 금지","Aucun zéro","Keine Null","Sin ceros","Sem zeros"],
+  next: ["下一题","Next puzzle","次の問題","다음 문제","Défi suivant","Weiter","Siguiente","Próximo"],
+  pause: ["暂停","Pause","一時停止","일시정지","Pause","Pause","Pausa","Pausa"],
+  resume: ["继续","Resume","再開","계속","Reprendre","Weiter","Seguir","Continuar"],
+  saved: ["已自动保存","Saved automatically","自動保存済み","자동 저장됨","Sauvegarde automatique","Automatisch gespeichert","Guardado automático","Salvo automaticamente"],
+  offline: ["仅本页保留进度","Progress lasts in this tab only","このページのみで保存","현재 페이지에서만 유지","Cette page uniquement","Nur auf dieser Seite gespeichert","Solo en esta página","Só nesta página"],
+  start: ["开局","Start","開始","시작","Jouer","Start","Jugar","Jogar"],
+  restart: ["重试","Retry","再挑戦","재도전","Réessayer","Erneut","Reintentar","Tentar de novo"],
+  replace: ["新局将替换当前进度。","Starting will replace this game.","進行中のゲームを上書きします。","현재 진행 상황을 덮어씁니다.","La partie en cours sera remplacée.","Das laufende Spiel wird ersetzt.","Se reemplazará la partida actual.","A partida atual será substituída."],
+  history: ["复盘","Review","振り返り","복기","Bilan","Rückblick","Repaso","Revisão"],
+  archive: ["最近六局","Last six games","最近の6局","최근 6판","Six dernières parties","Letzte sechs Spiele","Últimas seis partidas","Últimas seis partidas"],
+  empty: ["记下一栏后，可查看每掷点数和保留选择。","Score a line to review every roll and hold.","記入後に出目とキープを確認できます。","기록 후 각 눈과 보관을 확인하세요.","Marquez pour revoir les jets et dés gardés.","Nach dem Eintragen siehst du Würfe und gehaltene Würfel.","Anota para revisar tiradas y dados guardados.","Marque para rever jogadas e dados guardados."],
+  compare: ["比一比","Compare","比較","비교","Comparer","Vergleich","Comparar","Comparar"],
+  recommend: ["建议","Suggestion","おすすめ","추천","Conseil","Tipp","Sugerencia","Sugestão"],
+  estimate: ["按公平骰计算整局预计总分，含已得分。百分比是照当前留法再掷一次，该栏能得分的概率。","Expected final score with fair dice, including points banked. Percentages show the chance of scoring on each line after one more roll with your current holds.","公平なサイコロでの最終得点の期待値（記入済みを含む）。％は今のキープであと1回振ったときに各欄で得点できる確率。","기록한 점수를 포함한 공정한 주사위의 최종 기대점수예요. %는 현재 보관대로 한 번 더 굴려 해당 칸에 득점할 확률이에요.","Total moyen avec des dés équilibrés, acquis inclus. Le % indique la chance de marquer sur la ligne après une relance avec les dés gardés.","Erwartete Endsumme mit fairen Würfeln, inklusive bisheriger Punkte. % zeigt die Chance auf Punkte je Zeile nach einem weiteren Wurf mit aktueller Auswahl.","Total final esperado con dados justos, incluido lo anotado. El % indica la probabilidad de puntuar en cada casilla tras otra tirada con la selección actual.","Total final esperado com dados justos, incluindo os pontos atuais. A % indica a chance de pontuar na linha após mais uma jogada com a seleção atual."],
+  now: ["现在记","Score now","今記入","지금 기록","Inscrire","Eintragen","Anotar","Marcar"],
+  expected: ["预计总分","Est. total","予想合計","예상 합계","Total prévu","Prognose","Total prev.","Total prev."],
+  current: ["按当前留法","Current holds","今のキープ","현재 보관","Choix actuel","Aktuelle Wahl","Selección actual","Seleção atual"],
+  use: ["按此留骰","Use holds","この通りキープ","이대로 보관","Appliquer","Übernehmen","Aplicar","Aplicar"],
+  release: ["全放开","Release all","全解除","모두 해제","Tout libérer","Alle lösen","Soltar todo","Soltar todos"],
+  warning: ["记入后锁定，剩余投掷作废。","Final entry. Unused rolls expire.","確定後は変更不可。残りの投げは失効。","기록 후 변경 불가. 남은 기회는 사라져요.","Choix définitif. Lancers restants perdus.","Endgültiger Eintrag. Restwürfe verfallen.","Anotación definitiva. Pierdes las tiradas restantes.","Registro definitivo. Jogadas restantes expiram."],
+  zeroConfirm: ["确认放弃 {n} 分？","Give up {n} points?","{n}点を放棄しますか？","{n}점을 포기할까요?","Renoncer à {n} points ?","{n} Punkte aufgeben?","¿Renunciar a {n} puntos?","Desistir de {n} pontos?"],
+  retrySame: ["重试同一种子","Retry this seed","同じシードで再挑戦","같은 시드로 재도전","Rejouer ce code","Code wiederholen","Repetir código","Repetir código"],
+  keyboard: ["键盘 1–5 留骰，R 重掷，C 比较，P 暂停。","Keys 1–5 hold, R rolls, C compares, P pauses.","1～5でキープ、Rで振る、Cで比較、Pで一時停止。","1~5 보관, R 굴리기, C 비교, P 일시정지.","1–5 garder, R lancer, C comparer, P pause.","1–5 halten, R würfeln, C vergleichen, P Pause.","1–5 guardar, R tirar, C comparar, P pausa.","1–5 guardar, R rolar, C comparar, P pausa."],
+  lock: ["保留到最后","Reserved for last","最後の欄","마지막 칸","En dernier","Zuletzt","Al final","No final"],
+  againHint: ["重掷没保留的骰子，或选一栏记分。","Reroll free dice or score a line.","残りを振るか、欄を選ぼう。","남은 주사위를 굴리거나 기록하세요.","Relancez les dés libres ou marquez.","Neu würfeln oder eintragen.","Vuelve a tirar o anota.","Role os livres ou marque."],
+  pick: ["请选一栏记分","Choose a line to score","欄を選ぼう","기록할 칸 선택","Choisissez une ligne","Zeile wählen","Elige una casilla","Escolha uma linha"]
+};
+["zh-CN","en","ja","ko","fr","de","es","pt-BR"].forEach((locale,i) => {
+  for (const [k,v] of Object.entries(extra)) messages[locale][k] = v[i];
 });
+BooplandI18n.register('fiveDice', messages);
+})();

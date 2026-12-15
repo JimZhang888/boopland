@@ -78,7 +78,7 @@ test('eight complete dictionaries share interpolation fields; all static resourc
     assert.deepEqual((messages[key].match(/\{\w+\}/g) || []).sort(), (value.match(/\{\w+\}/g) || []).sort(), key);
   }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, file)), file);
+  for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, file.split(/[?#]/)[0])), file);
   for (const [, key] of html.matchAll(/data-i18n(?:-label)?="nineGrid\.([^"]+)"/g)) assert.ok(catalogue.en[key], key);
   const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), sandbox);
   const records = sandbox.window.GAME_LIST.filter(row => row.path === './games/nine-grid/index.html');
@@ -98,4 +98,69 @@ test('restores the exact encounter and continued random floor layout from accept
   assert.equal(state.floor, 2);
   assert.equal(E.restore({...record, commands:['start',9]}), null);
   assert.equal(E.restore({version:9}), null);
+});
+
+
+function expedition(role, commands = [], seed = 1) {
+  const s = E.create(seed);
+  for (const command of [role, ...commands]) assert.ok(E.applyCommand(s, command), command);
+  return s;
+}
+test('scout diagonal is once per stage and never wraps; locked gate takes nothing', () => {
+  const s = expedition('scout');
+  assert.equal(E.canMove(s,2),false);
+  assert.ok(E.canMove(s,3)); E.move(s,3); E.loot(s,'shield');
+  assert.ok(s.used); assert.equal(E.canMove(s,1),false);
+  E.move(s,0); const food=s.food; assert.equal(E.move(s,1),false);
+  assert.equal(s.food,food); assert.equal(s.message.values.n,1);
+});
+test('dew rescue and dry challenge on the same thorn tile are mutually exclusive', () => {
+  const dry = expedition('herbalist',[6]);
+  assert.equal(dry.enemy.atk,6); assert.equal(E.canBrew(dry),false);
+  while(dry.enemy) E.fight(dry);
+  assert.equal(dry.gold,28);assert.equal(dry.flowers,0);assert.ok(dry.rune);
+  const wet = expedition('herbalist',['brew',6,7,6]);
+  assert.equal(wet.gold,4);assert.equal(wet.potions,0);assert.equal(wet.flowers,1);
+  assert.equal(wet.runes,1);assert.equal(wet.dew,0);assert.equal(wet.kills,0);assert.ok(wet.rune);
+  const scout=expedition('scout',[5,8,'flask',7,6,3,'shield',0,1,'camp','brook']);
+  assert.equal(scout.flowers,1);assert.equal(scout.used,false);assert.equal(scout.need,1);
+});
+test('camp charges once, effects stack, dew persists, illegal routes are inert', () => {
+  const s=expedition('keeper',[4,'guard','attack',3,'flask',0,1,'camp']);
+  assert.equal(E.descend(s),false);assert.equal(E.applyCommand(s,'ruins'),false);
+  const gold=s.gold;assert.ok(E.applyCommand(s,'well'));assert.equal(s.gold,gold-12);
+  assert.equal(E.canBuild(s,'forge'),false);assert.ok(E.applyCommand(s,'ridge'));
+  assert.equal(s.dew,1);assert.equal(s.need,2);assert.equal(s.tiles.filter(x=>x.thorn).length,2);
+  // Synthetic boundaries, separate from full command replays.
+  s.phase='camp';s.gold=23;assert.equal(E.canBuild(s,'well'),false);
+  s.gold=24;assert.ok(E.applyCommand(s,'well'));assert.equal(s.gold,0);
+  assert.ok(E.applyCommand(s,'grove'));assert.equal(s.dew,3);
+  s.phase='camp';s.gold=100;assert.equal(E.canBuild(s,'well'),false);
+  s.hp=10;s.food=0;E.applyCommand(s,'kitchen');E.applyCommand(s,'brook');
+  assert.equal(s.hp,17);assert.equal(s.food,4);
+});
+test('keeper charged strike, first-hit bonus and retreat round persist correctly', () => {
+  const s=expedition('keeper',[6]);s.camp.forge=1;
+  assert.equal(E.power(s,true),5);E.fight(s,true);assert.equal(s.enemy.hp,6);
+  assert.equal(E.power(s),9);E.retreat(s);E.move(s,6);
+  assert.equal(E.power(s),9);const hp=s.hp;E.fight(s);assert.equal(s.hp,hp);assert.equal(s.charged,false);
+});
+test('restore rejects corrupt and incompatible records without running unbounded command streams',()=>{
+  for(const commands of [[null],['herbalist','brew','brew'],['start','camp'],['start',{}],['keeper',4,'shield'],Array(10001).fill(0)])
+    assert.equal(E.restore({version:2,seed:5,commands}),null);
+  assert.equal(E.restore({version:1,seed:5,commands:['keeper']}),null);
+});
+test('full expedition replays reach all endings and score only once',()=>{
+  const routes=require('./expedition-runs.json');
+  for(const run of routes){
+    const s=E.restore(run);assert.equal(s.phase,'won');assert.equal(s.ending,run.ending);
+    assert.equal(E.score(s),run.score);assert.equal(s.floorsCleared,5);
+    const snapshot=JSON.stringify(s);
+    for(const cmd of ['peace','challenge','guard','attack','retreat','brew','camp',0,1,'start','scout','potion','well'])
+      assert.equal(E.applyCommand(s,cmd),false);
+    assert.equal(JSON.stringify(s),snapshot);
+    if(s.ending==='garden'){assert.equal(s.kills,0);assert.equal(s.flowers,7)}
+    if(s.ending==='home')assert.equal(s.hp,1);
+    if(s.ending==='village')assert.ok(E.buildings.every(b=>s.camp[b]>0));
+  }
 });

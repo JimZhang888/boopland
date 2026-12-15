@@ -6,17 +6,20 @@
   <meta name="theme-color" content="#f5f3eb">
   <meta name="description" data-i18n-content="description" content="与电脑队友一起，打一桌纸间拖拉机。双副牌、亮主、扣底，从 2 升到 A。">
   <title data-i18n="title">纸间升级 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <div class="shell">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
       <h1><span aria-hidden="true">♧</span> <span data-i18n="name">纸间升级</span><small data-i18n="subtitle">拖拉机 · 双副牌</small></h1>
-      <div class="top-actions"><button id="pause" class="icon" data-i18n-label="pause" title="暂停">Ⅱ</button><button id="help" class="icon" data-i18n-label="help" title="玩法">?</button></div>
+      <div class="top-actions">
+        <button id="league" data-i18n="league">联赛</button>
+        <button id="school" data-i18n="school">残局</button>
+        <button id="pause" class="icon" data-i18n-label="pause" title="暂停">Ⅱ</button><button id="help" class="icon" data-i18n-label="help" title="玩法">?</button></div>
     </header>
     <main class="sheet">
       <section class="scoreboard" data-i18n-label="scores">
@@ -31,16 +34,20 @@
         <div id="seat-3" class="seat seat-right"></div>
         <div id="center-note" class="center-note"></div>
         <div id="plays" class="plays"></div>
+        <div id="pot"></div>
         <div class="table-foot"><span data-i18n="pointCards">分牌</span><b>5</b><span>·</span><b>10</b><span>·</span><b>K</b><span class="bottom-note" id="bottom-note"></span></div>
       </section>
       <section class="hand-area" data-i18n-label="yourHand">
-        <div class="hand-heading"><span id="you"></span><span id="selection"></span><button id="clear" class="link-button" data-i18n="clear">清空选择</button></div>
+        <div class="hand-heading"><span id="you"></span><span id="selection"></span>
+          <button id="sort" class="link-button" data-i18n="groups">对子优先</button>
+          <button id="expand" class="link-button" data-i18n="expand">摊开</button><button id="clear" class="link-button" data-i18n="clear">清空选择</button></div>
         <div id="hand" class="hand"></div>
       </section>
       <div class="status"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite"></p></div>
       <nav class="controls" data-i18n-label="controls">
+        <button id="learn" data-i18n="learn">残局练习</button>
         <button id="hint"><span aria-hidden="true">✧ </span><span data-i18n="hint">提示</span></button>
-        <button id="last" data-i18n="last">上一墩</button>
+        <button id="last" data-i18n="review">上一墩</button>
         <button id="restart" data-i18n="restart">新对局</button>
         <button id="primary" class="primary">开始发牌</button>
       </nav>
@@ -48,11 +55,12 @@
     <footer><span aria-hidden="true">✎</span> <span data-i18n="footer">一副好牌，也要一位好搭档。</span><span id="save-note"></span></footer>
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title">
-    <div class="dialog-sheet"><header><h2 id="dialog-title"></h2><button id="close" class="icon" data-i18n-label="close">×</button></header><div id="dialog-body"></div><div id="dialog-actions"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a></div>
+    <div class="dialog-sheet"><header><h2 id="dialog-title"></h2><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a><button id="close" class="icon" data-i18n-label="close">×</button></header><div id="dialog-body"></div><div id="dialog-actions"></div></div>
   </dialog>
   <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
-  <script src="engine.js"></script>
-  <script src="game.js"></script>
+  <script src="translations.js?v=2"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="lessons.js"></script>
+  <script src="game.js?v=2"></script>
 </body>
 </html>

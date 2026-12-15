@@ -23,6 +23,7 @@ test('Every static binding, dynamic literal and tile face has translations', () 
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const source = fs.readFileSync(path.join(__dirname, 'game.js'), 'utf8');
   const required = [...html.matchAll(/data-i18n(?:-label)?="stackPairs\.([\w]+)"/g), ...source.matchAll(/\bt\('([\w]+)'/g), ...source.matchAll(/announce\('([\w]+)'/g)].map(match => match[1]);
+  required.push(...E.layoutIds,...E.levels,...E.levels.map(k=>k+'Tip'));
   for (const face of E.FACES) {
     const [group, number] = face.split('-');
     required.push(['flower', 'season'].includes(group) ? `${group}${number}` : group);
@@ -43,9 +44,10 @@ test('Catalog has the requested path, category and seven translated entries', ()
 test('The entry uses existing local resources, one analytics loader and shared i18n before the game', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(+html.match(/data-scripts="(\d+)"/)[1], scripts.length - 2);
   assert.equal(scripts.filter(src => src === '../../analytics.js').length, 1);
   assert.ok(scripts.indexOf('../../i18n.js') < scripts.indexOf('game.js'));
-  for (const src of scripts) assert.ok(fs.existsSync(path.resolve(__dirname, src)), src);
+  for (const src of scripts) assert.ok(fs.existsSync(path.resolve(__dirname, src.split('?')[0])), src);
   assert.match(html, /href="\.\.\/\.\.\/games\.html"/);
   assert.doesNotMatch(html, /type="module"|https?:\/\//);
 });

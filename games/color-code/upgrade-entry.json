@@ -1,0 +1,26 @@
+{
+  "description": "用六枚彩章破译三至五位密码，划掉不可能的颜色，挑战每日密信和二十道推理题。",
+  "locales": {
+    "en": {
+      "description": "Crack three to five stamps in order. Cross out colors and try the daily code or 20 logic puzzles."
+    },
+    "ja": {
+      "description": "6色の印で3〜5桁の暗号を解こう。日替わりの手紙と20問の推理に挑戦。"
+    },
+    "ko": {
+      "description": "여섯 색 도장으로 3~5자리 암호를 푸세요. 매일 새 편지와 추리 문제 20개가 기다려요."
+    },
+    "fr": {
+      "description": "Déchiffrez trois à cinq tampons. Éliminez les couleurs et relevez le défi du jour ou 20 énigmes."
+    },
+    "de": {
+      "description": "Knacke Codes aus drei bis fünf Stempeln. Streiche Farben und löse den Tagescode oder 20 Rätsel."
+    },
+    "es": {
+      "description": "Descifra de tres a cinco sellos. Descarta colores y resuelve el código diario o 20 enigmas."
+    },
+    "pt-BR": {
+      "description": "Decifre de três a cinco carimbos. Elimine cores e resolva o código diário ou 20 enigmas."
+    }
+  }
+}

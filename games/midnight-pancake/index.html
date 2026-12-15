@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pancake.pageTitle">深夜煎饼摊 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6" data-load-images="#ingredients image, #pans image"></script>
   <link rel="icon" type="image/svg+xml" href="cover.svg">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -24,7 +24,7 @@
 
     <section class="ledger" data-i18n-label="pancake.stats">
       <div class="shift"><span class="open-dot"></span><div><b id="phase">晚风刚好</b><small>21:00 — 00:00</small></div><svg class="moon-art" viewBox="0 0 60 50" aria-hidden="true"><path d="M34 7C7 4 5 41 34 43c8-1 14-5 17-12C26 42 17 18 34 7Z"/><path d="m47 6 1 7m-4-4 7 1M9 6l1 4m-3-2 6 1"/></svg></div>
-      <div class="stat"><span data-i18n="pancake.earnings">营业额</span><strong><small>¥</small><span id="coins">0</span></strong></div>
+      <div class="stat"><span id="money-label" data-i18n="pancake.earnings">营业额</span><strong><small>¥</small><span id="coins">0</span></strong></div>
       <div class="stat"><span data-i18n="pancake.served">已出餐</span><strong id="served">0</strong></div>
       <div class="stat combo-stat"><span data-i18n="pancake.combo">连续出餐</span><strong id="combo">×0</strong><span class="combo-line"><i id="combo-fill"></i></span></div>
       <div class="stat timer-stat"><span data-i18n="pancake.remaining">收摊倒计时</span><strong id="timer">2:00</strong></div>
@@ -35,7 +35,7 @@
       <div class="kitchen">
         <section class="stove-board" data-i18n-label="pancake.stoves">
           <div class="awning" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="stove-heading"><span class="little-star" aria-hidden="true">✧</span><span data-i18n="pancake.stallNote">忙碌的夜，也要好好吃饭。</span><span class="little-star" aria-hidden="true">✧</span></div>
+          <div class="stove-heading"><span class="little-star" aria-hidden="true">✧</span><span id="status-line" data-i18n="pancake.stallNote">忙碌的夜，也要好好吃饭。</span><span class="little-star" aria-hidden="true">✧</span></div>
           <div class="pans" id="pans"></div>
           <p class="stove-note" data-i18n="pancake.stoveHint">两口锅轮流照看，好味道不用久等。</p>
         </section>
@@ -51,15 +51,30 @@
     <footer class="footer"><p id="message" role="status" aria-live="polite"></p><span id="best"></span></footer>
 
     <section class="overlay" id="overlay" aria-labelledby="overlay-title">
-      <div class="overlay-card">
+      <div class="overlay-card" tabindex="-1">
         <div class="ticket-top"><span>BOOPLAND</span><span aria-hidden="true">☾</span><span>NO. 021</span></div>
         <div class="intro-art" aria-hidden="true"><img src="./stall.webp" width="990" height="600" alt=""></div>
         <p class="eyebrow" id="overlay-kicker"></p>
-        <h2 id="overlay-title"></h2>
+        <div class="ticket-title"><span id="plan-face"></span><h2 id="overlay-title"></h2></div>
         <p class="intro-note" id="overlay-description"></p>
         <ol class="quick-guide" id="quick-guide"><li><b>01</b><span data-i18n="pancake.quick1">摊饼 · 等火候变绿后翻面</span></li><li><b>02</b><span data-i18n="pancake.quick2">加料 · 按客人的小票来</span></li><li><b>03</b><span data-i18n="pancake.quick3">卷饼 · 点击对应客人交单</span></li></ol>
+        <div id="plan" hidden>
+          <div class="stock-line">
+            <img src="./egg.webp" alt="">
+            <span id="stock-label"></span>
+            <button id="less">−</button><strong id="quantity"></strong><button id="more">+</button>
+          </div>
+          <div id="flour"><button id="plain"></button><button id="rich"></button></div>
+          <p id="supply"></p>
+          <div id="equipment"></div>
+          <p id="balance" role="status"></p>
+        </div>
         <div class="result-stats" id="result-stats" hidden></div>
-        <button id="start" class="primary"></button>
+        <div id="receipt" hidden></div>
+        <div id="choices">
+          <button id="start" class="primary"></button>
+          <button id="other"></button>
+        </div>
         <button id="restart" class="text-button" data-i18n="pancake.restart" hidden>重新开摊</button>
         <p class="overlay-foot" id="overlay-foot"></p>
       </div>
@@ -67,13 +82,14 @@
   </main>
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="help-head"><h2 id="help-title" data-i18n="pancake.helpTitle">摊主的小抄</h2><button id="close-help" class="icon-button" data-i18n-label="pancake.close">×</button></div>
-    <ol class="help-list"><li data-i18n="pancake.rule1"></li><li data-i18n="pancake.rule2"></li><li data-i18n="pancake.rule3"></li><li data-i18n="pancake.rule4"></li><li data-i18n="pancake.rule5"></li></ol>
+    <ol class="help-list"><li data-i18n="pancake.rule1"></li><li data-i18n="pancake.rule2"></li><li data-i18n="pancake.rule3"></li><li data-i18n="pancake.rule4"></li><li data-i18n="pancake.rule5"></li><li data-i18n="pancake.ruleNight"></li><li data-i18n="pancake.ruleSpecial"></li><li data-i18n="pancake.ruleBooks"></li></ol>
     <p class="keyboard-help" data-i18n="pancake.keys"></p>
     <button id="help-done" class="primary" data-i18n="pancake.gotIt">记住啦</button>
   </dialog>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
+  <script src="nights.js"></script>
   <script src="art.js"></script>
   <script src="game.js"></script>
 </body>

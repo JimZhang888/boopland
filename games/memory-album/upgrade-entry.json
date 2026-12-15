@@ -1,0 +1,26 @@
+{
+  "description": "翻找水乡速写，挑战剪影、换位和三张配组。集齐十二页旅途手记，每天再试一局。",
+  "locales": {
+    "en": {
+      "description": "Match river-town sketches, silhouettes and trios. Fill twelve journal pages and try a daily puzzle."
+    },
+    "ja": {
+      "description": "水郷の絵を影や3枚組で合わせよう。旅日記は全12ページ。日替わりの問題も。"
+    },
+    "ko": {
+      "description": "물의 고장 스케치를 그림자나 세 장씩 맞춰 보세요. 여행 일지 12장과 매일 새 도전이 기다려요."
+    },
+    "fr": {
+      "description": "Associez croquis, ombres et trios au fil de l’eau. Complétez douze pages et relevez le défi du jour."
+    },
+    "de": {
+      "description": "Finde passende Skizzen, Schatten und Trios. Fülle zwölf Reiseseiten und löse das Tagesrätsel."
+    },
+    "es": {
+      "description": "Empareja dibujos y siluetas o forma tríos. Llena doce páginas de viaje y prueba el reto diario."
+    },
+    "pt-BR": {
+      "description": "Combine desenhos e silhuetas ou forme trios. Complete doze páginas de viagem e tente o desafio diário."
+    }
+  }
+}

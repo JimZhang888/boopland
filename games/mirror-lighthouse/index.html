@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f3e8">
   <title data-i18n="mirror-lighthouse.title">镜面灯塔</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images="#board image"></script>
   <link rel="icon" type="image/svg+xml" href="cover.svg">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=42">
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M5 12h15"/></symbol>
@@ -20,29 +20,69 @@
       <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
       <symbol id="i-light" viewBox="0 0 24 24"><path d="m5 22 2-1 1.5-12h7L17 21l2 1Zm2-13h10M9 8V5h6v3m-8-3 5-4 5 4M4 6H1m22 0h-3m-10 8 5-2"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+
+      <symbol id="i-atlas" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3Zm7-3v17m6-14v17"/></symbol>
+      <symbol id="i-day" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2ZM3 9h18M7 2v4m10-4v4m-5 5 1 2.7 3 .8-2.6 1.2L12 19l-1.4-3.3L8 14.5l3-.8Z"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-preview" viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
     </defs>
   </svg>
   <main class="shell">
     <header class="topbar">
       <a class="back" href="../../games.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
       <h1><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg><span data-i18n="mirror-lighthouse.title">镜面灯塔</span></h1>
-      <button class="help" id="help" data-i18n-label="mirror-lighthouse.guide"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="mirror-lighthouse.guide">航海手册</span></button>
+      <div class="tools"><button id="pause" data-i18n-label="mirror-lighthouse.pause" data-i18n-title="mirror-lighthouse.pause"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button><button class="help" id="help" data-i18n-label="mirror-lighthouse.guide"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="mirror-lighthouse.guide">航海手册</span></button></div>
     </header>
     <div class="desk">
       <aside class="journal">
-        <div class="plate" aria-hidden="true"><img src="tower.webp" alt=""></div>
         <div class="picker">
-          <div class="chart-index"><span class="fine-line"></span><span id="index"></span><span class="fine-line"></span></div>
-          <nav class="charts" id="charts" data-i18n-label="mirror-lighthouse.charts"></nav>
+          <button id="atlas" data-i18n-label="mirror-lighthouse.charts" data-i18n-title="mirror-lighthouse.charts"><svg class="icon" aria-hidden="true"><use href="#i-atlas"/></svg><span data-i18n="mirror-lighthouse.charts">选择海图</span></button>
+          <button id="daily"><svg class="icon" aria-hidden="true"><use href="#i-day"/></svg><span>每日挑战</span></button>
         </div>
-        <div class="notes"><h2 id="chart-title"></h2><p id="brief"></p></div>
-        <div class="readout" aria-live="polite" aria-atomic="true">
-          <div class="status-line"><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg><span id="status"></span><strong id="count"></strong></div>
-          <p class="hint-text" id="hint-text" hidden></p>
+        <div class="notes">
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 150 130" fill="none" stroke="#665240" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="72" cy="119" rx="54" ry="5" fill="#9a805e" stroke="none" opacity=".16"/>
+              <path fill="#e9a554" d="m55 102-3 14 16 2-2-5-8-2 4-9m19 0 2 13 17-1-3-4-9-1-1-9"/>
+              <path fill="#fffdf4" d="M99 65q21 35-8 42-31 9-61-13L10 82l16 1-10-9 26 5Q61 47 99 65Z"/>
+              <path fill="#ebe4d7" stroke="none" d="M53 99q39 9 51-15 6 25-26 24-10 2-25-9"/>
+              <g id="wing">
+                <path fill="#becfca" d="M66 71Q53 61 29 82L11 93l18-1-5 6 14-1 2 5q37-9 26-31Z"/>
+                <path fill="#6d8283" d="m27 84-16 9 18-1-5 6 14-1 2 5 9-4q-10 1-10-6l-5 1 1-5-7 1Z"/>
+                <path stroke="#7c948c" d="m46 83-4 4m14-6-10 8m13-3-6 5" stroke-width="1.2"/>
+              </g>
+              <path fill="#b84f36" d="m51 56-19-3 6 8-10 6q14 3 24-3 28 18 49 4l-2-10Z"/>
+              <path stroke="#f2b37c" d="m41 57 3 8m11-3q24 10 40 4"/>
+              <g id="head">
+                <path fill="#fffdf5" d="M49 57Q42 26 71 19q39-7 41 28 0 19-32 18-19-1-31-8Z"/>
+                <path fill="#ede1ce" stroke="none" d="M51 52q20 14 47 9-28 8-47-5Z"/>
+                <path fill="#f2bb59" d="M104 44q15-4 26 6-5 9-23 8l-5-7Z"/>
+                <path d="M105 50q15 4 25 0"/>
+                <ellipse fill="#e9a285" opacity=".62" stroke="none" cx="79" cy="52" rx="8" ry="4"/>
+                <g id="eye"><ellipse cx="91" cy="42" rx="3.6" ry="4.8" fill="#554438"/><circle cx="92" cy="40" r="1.4" stroke="none" fill="white"/></g>
+                <path id="smile" d="M85 44q5-9 12-1" stroke-width="3"/>
+                <path d="m72 48-2 3m7-2-2 4m7-3-2 4" stroke="#d59072" stroke-width="1"/>
+                <path d="M47 37Q20 21 54 13 91 2 103 19l-6 7Z" fill="#537769"/>
+                <path fill="#35594d" d="M45 32q34-15 54-11 12 1 17 6-15 5-26 3-22-1-42 11Z"/>
+                <path d="M49 35q19-10 40-10m-35-7q9-6 20-6" stroke="#f3d79b"/>
+                <circle cx="75" cy="19" r="4" fill="#f6d28c"/>
+              </g>
+              <path stroke="#b47735" d="m125 33 6-6m-2 12 10-3m-18-9 1-6" stroke-width="2.6"/>
+            </svg>
+          </div>
+          <div class="heading"><span id="index"></span><h2 id="chart-title"></h2></div>
         </div>
+        <div class="readout" aria-live="polite">
+          <div class="status-line"><svg class="icon" aria-hidden="true"><use href="#i-light"/></svg><strong id="count"></strong><span id="status"></span><span id="storage" hidden>!</span></div>
+          <div class="stats"><span><small data-i18n="mirror-lighthouse.moves"></small><b id="moves"></b></span><span><small data-i18n="mirror-lighthouse.par"></small><b id="par"></b></span><span><small data-i18n="mirror-lighthouse.best"></small><b id="best"></b></span></div>
+        </div>
+        <div class="message" aria-live="polite"><p id="brief"></p><p id="hint-text" hidden></p></div>
         <div class="actions">
+          <button id="undo" data-i18n-label="mirror-lighthouse.undo" data-i18n-title="mirror-lighthouse.undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+          <button id="restart" data-i18n-label="mirror-lighthouse.reset" data-i18n-title="mirror-lighthouse.reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+          <button id="preview" data-i18n-label="mirror-lighthouse.preview" data-i18n-title="mirror-lighthouse.preview"><svg class="icon" aria-hidden="true"><use href="#i-preview"/></svg></button>
           <button class="primary" id="action"><svg class="icon" aria-hidden="true"><use id="action-icon" href="#i-hint"/></svg><span id="action-label"></span></button>
-          <button class="restart" id="restart"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="mirror-lighthouse.reset">重开</span></button>
         </div>
       </aside>
       <section class="map-panel" data-i18n-label="mirror-lighthouse.chart">
@@ -50,6 +90,7 @@
           <div class="map">
             <svg id="board" viewBox="0 0 660 660" aria-hidden="true">
               <defs>
+                <radialGradient id="lagoon" cx=".47" cy=".48" r=".74"><stop stop-color="#cde5da"/><stop offset=".8" stop-color="#bfdbd2"/><stop offset="1" stop-color="#d9e6dd"/></radialGradient>
                 <pattern id="wash" patternUnits="userSpaceOnUse" width="97" height="81"><path d="M7 58q5 2 12 0m32-45 9-1m14 55 6-1" stroke="#78958a" opacity=".22" fill="none" stroke-width="1.5"/></pattern>
                 <pattern id="grid" patternUnits="userSpaceOnUse" x="42" y="42" width="96" height="96"><path d="M0 96V0h96" fill="none" stroke="#8fa59a" stroke-dasharray="3 5" stroke-width="1.35"/><path d="M0 5V0h5" fill="none" stroke="#869c91" stroke-width="1.8"/></pattern>
                 <pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7"><path d="m-1 7 8-6m-3 8 5-4" fill="none" stroke="#5a6b5e" opacity=".37" stroke-width="1"/></pattern>
@@ -74,9 +115,33 @@
                   <path d="m-26 17 12 10-3-9 33-46m-33 46 46-38" fill="#e5dbea" stroke="#83778c" stroke-width="1.5"/>
                   <path d="m-9 10 23-25" stroke="#fff8ee" stroke-width="2"/>
                 </g>
+
+                <g id="port-art" stroke="#376273" stroke-width="2.4" stroke-linecap="round">
+                  <circle r="30" fill="#a9d9d7"/><circle r="21" fill="#4d8796"/>
+                  <path d="M-27 0A24 26 0 1 1 21 8Q14 27-6 19T-14-9Q-5-21 9-12T9 6Q1 13-4 5" stroke="#f6fff3" stroke-width="3.4" fill="none"/>
+                  <path d="m-8-32 8-7 8 7m-16 64 8 7 8-7" fill="#f3ce8e"/>
+                </g>
+                <g id="link-art" stroke-linejoin="round">
+                  <use href="#mirror-art"/>
+                  <g fill="none" stroke="#9f432b" stroke-width="5.5" transform="translate(-20 -22) rotate(-35)">
+                    <rect x="-18" y="-7" width="21" height="14" rx="7"/><rect x="-3" y="-7" width="21" height="14" rx="7"/>
+                  </g>
+                </g>
+                <g id="buoy-art" stroke="#785735" stroke-width="2.3">
+                  <path fill="#e6af56" d="M-7-19h14l8 27h-30Z"/><path stroke="#fff7da" stroke-width="7" d="M-9-5H9"/>
+                  <path fill="#e49143" d="M-24 7Q0 1 24 7l-8 11q-17 6-32 0Z"/>
+                  <circle cy="-22" r="11" fill="var(--lamp,#775941)"/>
+                  <path d="M-32 20q9 5 17 2m34-1q7 3 15-3m-49 9q14 4 26 0" fill="none" stroke="#678c82"/>
+                </g>
+                <g id="gate-art" stroke="#704e3e" stroke-width="2.5" stroke-linejoin="round">
+                  <path fill="#bc8461" d="M-29 24v-50h10v50zm48 0v-50h10v50Z"/>
+                  <g class="bar"><rect x="-25" y="-11" width="50" height="22" rx="4" fill="#fff4db"/>
+                    <path stroke="#af4e3f" stroke-width="8" d="m-21 8 10-16M-5 8 5-8M11 8 21-8"/></g>
+                  <path fill="#d2af70" d="M-32-25v-6h16v6zm48 0v-6h16v6Z"/>
+                </g>
                 <g id="tower-art">
                   <image x="-30" y="-48" width="60" height="74" href="./tower.webp"/>
-                  <rect x="-5" y="-37" rx="1.5" width="10" height="7" fill="var(--window,#747361)" stroke="#754e34"/>
+                  <path d="M-10-36q11-4 20 0v6q-9 2-20 0Z" fill="var(--window,#726857)" stroke="#65493b"/><path d="M-4-37v8m8-8v8" stroke="#624e37"/>
                 </g>
                 <g id="flare" fill="none" stroke="#bf8e43" stroke-width="2.5" stroke-linecap="round"><path d="m-15-36-8-5m9 14-12 1m11 5-6 4M15-36l8-5m-8 14 12 1m-11 5 6 4m-22-30v-6"/></g>
                 <g id="lamp-art">
@@ -108,12 +173,24 @@
     <div class="dialog-head"><h2 id="guide-title" data-i18n="mirror-lighthouse.guide">航海手册</h2><button id="close" data-i18n-label="mirror-lighthouse.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <p data-i18n="mirror-lighthouse.rules">点击斜镜转动九十度，将光送入每一座灯塔。</p>
     <dl id="guide-list"></dl>
-    <p class="keynote" data-i18n="mirror-lighthouse.keys">键盘可用 Tab 选择镜片，空格或回车转动。</p>
+    <p data-i18n="mirror-lighthouse.scoring"></p><p data-i18n="mirror-lighthouse.planning"></p><p class="keynote" data-i18n="mirror-lighthouse.keys">键盘可用 Tab 选择镜片，空格或回车转动。</p>
+  </dialog>
+  <dialog id="book" aria-labelledby="book-title">
+    <div class="dialog-head"><h2 id="book-title" data-i18n="mirror-lighthouse.charts"></h2><button id="close-book" data-i18n-label="mirror-lighthouse.close" data-i18n-title="mirror-lighthouse.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="summary"></div>
+    <nav id="charts" data-i18n-label="mirror-lighthouse.charts"></nav>
+    <p id="save-note"></p>
+  </dialog>
+  <dialog id="rest" aria-labelledby="pause-title">
+    <div class="dialog-head"><h2 id="pause-title" data-i18n="mirror-lighthouse.pause"></h2></div>
+    <p id="progress"></p>
+    <button class="primary" id="resume" data-i18n="mirror-lighthouse.resume"></button>
+    <a class="back" href="../../games.html" data-i18n="common.back"></a>
   </dialog>
   <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
-  <script src="optics.js"></script>
-  <script src="./quality.js"></script>
-<script src="game.js"></script>
+  <script src="translations.js?v=42"></script>
+  <script src="optics.js?v=42"></script>
+  <script src="logbook.js"></script>
+<script src="game.js?v=42"></script>
 </body>
 </html>

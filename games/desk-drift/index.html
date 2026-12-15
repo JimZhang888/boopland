@@ -9,7 +9,7 @@
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
-<body>
+<body class="ready">
   <link rel="stylesheet" href="style.css">
   <main class="game-shell">
     <header class="topbar">
@@ -22,35 +22,62 @@
     </header>
     <section class="workspace">
       <div class="notebook">
+        <div class="map-heading"><h2 id="course"></h2><span id="rank"></span></div>
         <div class="dashboard">
-          <div class="lap-clock"><small data-i18n="deskDrift.thisLap">这一圈</small><strong id="timer">00.00</strong></div>
+          <div class="lap-clock"><small id="lap-label">这一圈</small><strong id="timer">00.00</strong></div>
           <div class="best-clock"><small data-i18n="deskDrift.best">个人最佳</small><b id="best">— —</b></div>
-          <div class="delta-clock"><small data-i18n="deskDrift.vsGhost">对比幽灵</small><b id="delta">— —</b></div>
+          <div class="delta-clock"><small id="delta-label">对比幽灵</small><b id="delta">— —</b></div>
+          <div class="jumps"><button>1</button><button>2</button><button>3</button></div>
           <div class="dashboard-actions"><button id="restart" class="icon" data-i18n-label="deskDrift.retry">↺</button><button id="pause" class="icon" data-i18n-label="deskDrift.pause">Ⅱ</button></div>
         </div>
         <div id="stage" class="stage">
           <canvas id="game" tabindex="0" role="img" data-i18n-label="deskDrift.canvas" data-i18n="deskDrift.canvas">课桌上的玩具车计时赛道</canvas>
-          <div class="stage-label" aria-hidden="true"><span>BOOPLAND MOTOR CLUB</span><span>01 / DESK CIRCUIT</span></div>
-          <div id="toast" class="toast" role="status" hidden></div>
         </div>
-        <div class="telemetry"><span id="status" role="status"></span><span><span data-i18n="deskDrift.hits">碰撞</span> <b id="hits">0</b></span><span class="speed"><i id="speed-bar"></i><b id="speed">0</b></span></div>
+        <div class="telemetry"><span id="toast" role="status" hidden></span><span id="status" role="status"></span><span><span data-i18n="deskDrift.hits">碰撞</span> <b id="hits">0</b></span><span class="speed"><i id="speed-bar"></i><b id="speed">0</b></span></div>
+        <div class="replay-controls">
+          <button id="stop" class="icon">Ⅱ</button>
+          <input id="seek" type="range" min="0" step="0.01" data-i18n-label="deskDrift.replay">
+          <button id="rate">1×</button>
+          <button id="exit" data-i18n="deskDrift.garage"></button>
+        </div>
         <footer class="controls">
           <div class="steering"><button class="drive" data-control="left" data-i18n-label="deskDrift.left"><span>↶</span><small>A / ←</small></button><button class="drive" data-control="right" data-i18n-label="deskDrift.right"><span>↷</span><small>D / →</small></button></div>
           <p class="control-note" data-i18n="deskDrift.auto">自动油门，专心过弯。</p>
           <button class="drive drift" data-control="drift"><span data-i18n="deskDrift.drift">漂移</span><small>SPACE</small></button>
         </footer>
       </div>
+      <section class="garage">
+        <div class="modes">
+          <button data-mode="time" data-i18n="deskDrift.trial"></button>
+          <button data-mode="drift" data-i18n="deskDrift.challenge"></button>
+          <button data-mode="cup" data-i18n="deskDrift.cup"></button>
+        </div>
+        <div id="tracks"></div>
+        <div class="route">
+          <div id="brief"></div>
+          <div id="objective"></div>
+          <div id="targets"></div>
+        </div>
+        <div class="tuning">
+          <button id="prev" class="icon" data-i18n-label="deskDrift.prev">‹</button>
+          <img src="./car.webp" alt="" id="model">
+          <div><b id="tune"></b><small id="spec"></small></div>
+          <button id="next" class="icon" data-i18n-label="deskDrift.next">›</button>
+        </div>
+        <div id="tip"></div>
+        <div class="launch"><button id="replay"></button><button class="primary" id="go" data-i18n="deskDrift.start"></button></div>
+      </section>
       <aside class="journal">
         <div class="tape" aria-hidden="true"></div>
-        <p class="eyebrow">ONE MORE LITTLE LAP</p>
-        <h2 data-i18n="deskDrift.noteTitle">就差零点几秒。</h2>
-        <p class="note-intro" data-i18n="deskDrift.noteIntro">每一次转弯，都比上一圈更懂一点。</p>
+        <p class="eyebrow" id="race-label"></p>
+        <h2 id="race-title">就差零点几秒。</h2>
+        <p class="note-intro" id="race-goal">每一次转弯，都比上一圈更懂一点。</p>
         <div class="journal-rule"></div>
         <div class="section-label"><span data-i18n="deskDrift.sectors">分段手记</span><small data-i18n="deskDrift.vsBest">对比最佳圈</small></div>
         <ol class="sectors">
-          <li><span class="sector-num">01</span><div><b data-i18n="deskDrift.sector1">尺边直道</b><small id="sector-time-0">— —</small></div><strong id="sector-delta-0">—</strong></li>
-          <li><span class="sector-num">02</span><div><b data-i18n="deskDrift.sector2">笔筒回弯</b><small id="sector-time-1">— —</small></div><strong id="sector-delta-1">—</strong></li>
-          <li><span class="sector-num">03</span><div><b data-i18n="deskDrift.sector3">橡皮擦弯</b><small id="sector-time-2">— —</small></div><strong id="sector-delta-2">—</strong></li>
+          <li><span class="sector-num">01</span><div><b id="section-1">尺边直道</b><small id="sector-time-0">— —</small></div><strong id="sector-delta-0">—</strong></li>
+          <li><span class="sector-num">02</span><div><b id="section-2">笔筒回弯</b><small id="sector-time-1">— —</small></div><strong id="sector-delta-1">—</strong></li>
+          <li><span class="sector-num">03</span><div><b id="section-3">橡皮擦弯</b><small id="sector-time-2">— —</small></div><strong id="sector-delta-2">—</strong></li>
         </ol>
         <div class="ghost-note"><span class="ghost-dot" aria-hidden="true"></span><p id="ghost-note"></p></div>
         <div class="journal-rule"></div>
@@ -63,13 +90,17 @@
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-paper">
-      <p id="dialog-kicker" class="eyebrow"></p>
+      <div class="dialog-top"><a href="../../games.html" data-i18n="common.back"></a><span id="dialog-kicker"></span></div>
       <h2 id="dialog-title"></h2>
       <div class="dialog-scroll">
         <p id="dialog-description"></p>
         <div id="dialog-content"></div>
       </div>
-      <button id="primary" class="primary"></button>
+      <div class="finish-actions">
+        <button id="garage" data-i18n="deskDrift.garage"></button>
+        <button id="again" data-i18n="deskDrift.retry"></button>
+        <button id="primary" class="primary"></button>
+      </div>
       <p class="dialog-hint" data-i18n="deskDrift.shortcuts">R 重试 · P 暂停</p>
     </div>
   </dialog>

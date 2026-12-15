@@ -84,7 +84,8 @@
     <pattern id="knurl" width="3.5" height="4" patternUnits="userSpaceOnUse"><path d="M.7 0v4" stroke="#6a604d" stroke-width="1.3"/></pattern>
     </defs>`;
 
-  function caseDrawing() {
+  function caseDrawing(chapter=0) {
+    const shell=['#ce9042','#a37350','#89a38c','#849ba6','#c78752','#b18662'][chapter];
     const romans = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
     const numerals = romans.map((v,i) => {
       return `<text x="0" y="-140" transform="rotate(${i*30})" text-anchor="middle" font-family="Georgia,serif" font-size="8.7" fill="#696452">${v}</text>`;
@@ -104,18 +105,18 @@
       + path('M-12-168q-4-5-3-13q1-6 15-8q14 1 15 8q1 8-3 13Z','#b6a17a',ink,1.4)
       + path('M-12-168q-4-5-3-13q1-6 15-8q14 1 15 8q1 8-3 13Z','url(#knurl)','none')
       + path('M-11-168h22m-23 3h24','none',ink,1.5)
-      + circle(164,'#c78936',ink,1.9) + circle(163,'url(#patina)','none') + circle(161.8,'none','#756b54',.8) + path(bezel,'none','#756f5c',.9)
+      + circle(164,shell,ink,1.9) + circle(163,'url(#patina)','none') + circle(161.8,'none','#756b54',.8) + path(bezel,'none','#756f5c',.9)
       + circle(155.6,'#edbe71',ink,1.4) + circle(153.3,'#f3ead5','#847f6b',.85)
       + path('M-131-74q21-38 53-56m-48 54q18-31 40-46m166 248q36-21 53-57','none','#fff6de',1)
       + ticks(149.2,152,120,5,'#706c5d',.76) + numerals
-      + circle(137.2,'#a2723c','#777561',.8) + circle(134.6,'url(#enamel)',ink,1.25)
+      + circle(137.2,shell,'#777561',.8) + circle(134.6,'url(#enamel)',ink,1.25)
       + circle(131.9,'url(#micro)','#ad9f7e',.85)
       + path('M-122-35q13-58 62-79q26-11 47-8m72 13q45 25 58 54m-222 12q8-37 22-51','none','#a99f82',.9)
       + path('M-119-43q18-41 38-54l10 8q3 3 15-4l19-16q8-6 24-6q30-2 54 10l26 10q10 5 17 16l20 28q3-38-43-66q-58-37-123-11q-51 20-62 75Z','#c4bda0','#807d66',.85)
       + path('M-116-55q19-48 55-62m116 2q28 12 48 40','none','#e5ddc6',1.2)
       + path(crescent,'#b9b699','#78755c',1) + path(crescent,'url(#hatch)','none')
       + path(scroll,'none','#77755f',1) + path('M-82 93q30 28 69 30m26 0q45-4 67-29','none','#827b63',.8)
-      + circle(7,'#ead29a','#7e7a66',.9,0,106) + circle(4.6,'#853e32','#71412c',.7,0,106) + circle(1.4,'#fff1be','none',0,-1.4,104.5)
+      + circle(7,'#ead29a','#7e7a66',.9,0,106) + circle(4.6,['#853e32','#346360','#93612b','#486583','#A13F3C','#426b52'][chapter],'#71412c',.7,0,106) + circle(1.4,'#fff1be','none',0,-1.4,104.5)
       + screw(-77,-91) + screw(79,-88,3.5,22) + screw(-87,78,3.2,25) + screw(88,79) + screw(0,-118,3,20)
       + '</g>';
   }
@@ -128,7 +129,7 @@
         <path d="M-3-81q-5-7-9 0l2 48 4 70 4 35 2 4-1-46-1-66-1-45Zm-4 1 5 49 7 68 4 33 3 5-3-43-5-67-4-46q-1-4-5 1Z" fill="#d3d4c1"/>
         <path d="m-9-77 4 51m3-56 4 50m-12-42 5-3m-4 7 5-3m0-3 4-2m-3 6 4-3"/>
       </g>
-      <g transform="translate(61 317) rotate(-28)">
+      <g transform="translate(457 105) rotate(28)">
         <path d="M-3-27v-22l3-7 2 7v22Z" fill="#bfc4af"/><path d="M-4-27h8v9h-8Z" fill="#b9b8a3"/>
         <path d="M-5-19q5-3 10 0l1 39-2 12h-8l-3-12Z" fill="#b57449"/><path d="m-3-14 1 32m4-34v35m-8 2h11m-9 5h8"/>
       </g></g></g>`;
@@ -138,5 +139,45 @@
     return `<svg aria-hidden="true" viewBox="-23 -23 46 46">` + part.map((n,p)=>n ? wheel(n,unit,p?'high':'low') : '').join('')
       + screw(0,0,2.7) + '</svg>';
   }
-  window.ClockArt = {circle,path,wheel,screw,defs,caseDrawing,toolsDrawing,mini};
+  // Pip braces a loupe in both paws. The eyes, tail and brass rim react
+  // independently to a blocked train and to the final test.
+  const maker=`<svg viewBox="0 0 162 154" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#694d38" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="85" cy="139" rx="62" ry="7" fill="#814a28" opacity=".15" stroke="none"/>
+      <path class="tail" d="M53 132C19 145 4 122 13 111S31 115 23 119C28 111 18 109 16 117S32 139 51 125Z" fill="#eeb390"/>
+      <path d="M73 73Q35 75 32 117Q30 135 52 136L93 135Q109 119 95 89Z" fill="#b48662"/>
+      <path d="M50 81Q65 82 71 100L63 132Q52 138 33 130L30 121Q42 124 45 106L42 99Z" fill="#64837c"/>
+      <path d="M34 126Q45 128 49 106M41 131L48 131M54 91Q68 110 54 124" stroke="#eadab2" stroke-width="1.1" fill="none" stroke-dasharray="2 3"/>
+      <path d="M68 129Q74 139 88 136Q94 130 83 129M46 132Q44 140 53 140H68Q72 134 63 132" fill="#f5c799"/>
+      <path d="M62 138L61 135M67 138L65 135" stroke-width="1.1"/>
+      <g class="head">
+        <path d="M72 45C69 22 85 9 101 18S111 52 98 59" fill="#bb8763"/>
+        <path d="M77 40Q78 16 95 23T101 49" fill="#e9ac8c" stroke="#895640"/>
+        <path d="M48 57Q51 30 79 32Q98 32 106 51Q110 65 126 67Q128 79 104 87Q88 100 62 93Q38 89 40 64Z" fill="#c48f60"/>
+        <path d="M52 78Q65 78 74 70Q87 57 102 66Q112 72 126 69Q124 84 97 89Q68 104 52 78Z" fill="#ffe3b6" stroke="none"/>
+        <path d="M57 62Q34 84 20 60C6 36 29 11 50 24Q66 33 57 51" fill="#c58d64"/>
+        <path d="M49 55C35 68 20 50 28 36S58 34 49 55Z" fill="#f2ba96" stroke="#9c6348"/>
+        <path d="M32 48Q30 39 37 38M52 30Q45 23 36 24M53 79L59 82M52 74L60 78M62 44L70 40M69 46L74 43M71 52L74 50" stroke="#f6cc97" fill="none" stroke-width="1.2"/>
+        <path d="M65 34Q70 25 76 26L74 31Q83 25 85 29L81 33" fill="#d9a775"/>
+        <path d="M119 67Q123 61 129 65Q133 69 124 73Q118 73 119 67" fill="#634137"/>
+        <path d="M123 66L126 66" stroke="#efdabb"/>
+        <ellipse cx="78" cy="73" rx="8" ry="4.6" fill="#de845f" opacity=".66" stroke="none"/>
+        <path d="M103 76l13 4M104 73l11 1M102 79l9 5M78 61Q80 57 85 57" fill="none" stroke-width="1.1"/>
+        <g class="eye"><ellipse cx="91" cy="58" rx="4.6" ry="6.5" fill="#483626"/><circle cx="92.8" cy="55.7" r="1.65" fill="white" stroke="none"/></g>
+        <g class="smile" fill="none"><path d="M85 59Q91 50 96 58M88 81Q94 89 101 80" stroke-width="2.6"/></g>
+        <path d="M46 86Q65 101 89 93L92 100Q64 109 43 92Z" fill="#b85437"/>
+      </g>
+      <g class="loupe">
+        <path d="M122 96L99 131Q96 136 90 130L113 91Z" fill="#a0613f"/>
+        <circle cx="130" cy="84" r="23" fill="#d8a352"/>
+        <circle cx="130" cy="84" r="18.7" fill="#d3ebdf" fill-opacity=".52"/>
+        <path d="M116 89Q111 78 125 71M118 91L119 93M134 63Q147 66 150 79M105 107L113 112" stroke="#fff5d2" fill="none" stroke-width="2.4"/>
+        <path d="M63 106Q63 123 78 124L100 116L96 104L78 110" fill="#94a893"/>
+        <path d="M91 107Q99 98 106 102L111 108Q112 116 99 117L95 116Z" fill="#ffdbaf"/>
+        <path d="M105 104l4 5m-8-3 4 5" fill="none" stroke-width="1.2"/>
+      </g>
+      <path class="spark" d="M136 16L139 26L149 29L139 32L136 42L133 32L123 29L133 26Z" fill="#fff5b0"/>
+      <path class="surprise" d="M136 29L134 45M133 52L133 53" fill="none" stroke="#a14e39" stroke-width="5"/>
+    </g></svg>`;
+  window.ClockArt = {maker,circle,path,wheel,screw,defs,caseDrawing,toolsDrawing,mini};
 })();

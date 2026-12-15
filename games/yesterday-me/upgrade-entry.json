@@ -1,0 +1,12 @@
+{
+  "description": "录下昨天的自己，一起搬箱、托桥、赶上延时门。翻过 24 页时间手记，找回每一片金叶。",
+  "locales": {
+    "en": { "description": "Record your past self. Carry boxes, hold up bridges and race timed gates together. Find a golden leaf on each of 24 pages." },
+    "ja": { "description": "過去の自分を記録し、一緒に箱を運び、橋を支え、時間差の扉を抜けよう。全24ページで金の葉を探そう。" },
+    "ko": { "description": "과거의 나를 기록해 함께 상자를 옮기고 다리를 받치며 시간에 맞춰 문을 통과하세요. 24쪽마다 금빛 잎이 숨어 있어요." },
+    "fr": { "description": "Enregistrez vos échos pour porter des caisses, soutenir des ponts et franchir des portes minutées. Trouvez les 24 feuilles d’or." },
+    "de": { "description": "Nimm dein früheres Ich auf. Tragt Kisten, stützt Brücken und passiert Zeittore. Auf jeder der 24 Seiten wartet ein goldenes Blatt." },
+    "es": { "description": "Graba a tu yo de ayer. Carguen cajas, sostengan puentes y crucen puertas a tiempo. Busquen una hoja dorada en cada una de las 24 páginas." },
+    "pt-BR": { "description": "Grave seu eu de ontem. Levem caixas, sustentem pontes e cruzem portões a tempo. Ache uma folha dourada em cada uma das 24 páginas." }
+  }
+}

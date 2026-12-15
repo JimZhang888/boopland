@@ -86,7 +86,7 @@
       const stars = document.createElement('p'); stars.className = 'star-rules'; stars.textContent = t('stars', { seconds: s.level.par }); $('dialog-body').append(stars);
       if (done) {
         const saved = document.createElement('p'); saved.className = 'star-rules'; saved.textContent = t(canSave ? 'saved' : 'noSave'); $('dialog-body').append(saved);
-        $('dialog-secondary').hidden = false; setText('dialog-secondary', t('restart'));
+        $('dialog-secondary').hidden = s.index === E.LEVELS.length - 1; setText('dialog-secondary', t('restart'));
       }
     }
     const action = done ? s.index < 2 ? 'next' : 'restart' : failed ? 'restart' : kind === 'paused' ? 'resume' : kind === 'help' ? 'close' : 'start';
@@ -177,7 +177,7 @@
   });
   const mapping = { ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right' };
   document.addEventListener('keydown', event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
+    if (!$('rooms').hidden || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     if (mapping[key] && s.status === 'playing') { event.preventDefault(); keys.add(mapping[key]); aim = false; }
     if (event.repeat) return;
@@ -189,8 +189,19 @@
   window.addEventListener('blur', () => { clearInput(); pause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInput(); pause(); audio?.suspend().catch(() => {}); } });
   window.addEventListener('pagehide', () => { if (s.status === 'playing') s.status = 'paused'; stop(); audio?.suspend().catch(() => {}); });
-  window.addEventListener('pageshow', event => { if (event.persisted && s.status === 'paused') show('paused'); });
+  window.addEventListener('pageshow', event => { if ($('rooms').hidden && event.persisted && s.status === 'paused') show('paused'); });
   window.addEventListener('boopland:languagechange', () => { update(); chapters(); if (dialog.open) renderDialog(); draw(); });
-  new ResizeObserver(resize).observe($('board-wrap'));
-  chapters(); update(); resize(); show('ready');
+  new ResizeObserver(()=>{ if($('rooms').hidden)resize() }).observe($('board-wrap'));
+  function enter() {
+    $('rooms').hidden = true;
+    document.querySelector('.game-shell').hidden = false;
+    chapters(); update(); resize(); show(s.status);
+  }
+  document.querySelector('.switch').addEventListener('click', () => {
+    stop(); dialog.close();
+    document.querySelector('.game-shell').hidden = true;
+    window.dispatchEvent(new Event('rooms'));
+  });
+  window.ClassicCat = { enter, beep };
+  chapters(); update();
 })();

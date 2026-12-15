@@ -1,38 +1,38 @@
 {
   "title": "奇物鉴定室",
-  "description": "用工具观察三十件原创奇物，翻查图鉴与旧案，解开雾湾六天二十四份委托中的灯塔往事。",
+  "description": "用四件工具解开雾湾的二十四份委托。夜班的封签每批都变，靠有限几次检查找出藏着奇物的布袋。",
   "path": "./games/relic-cabinet/index.html",
   "category": "解谜",
-  "color": "#c6d4c3",
-  "cover": "./games/relic-cabinet/cover-boop.webp",
+  "color": "#fdf2df",
+  "cover": "./games/relic-cabinet/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "The Relic Cabinet",
-      "description": "Examine thirty curious relics, consult an illustrated atlas and solve twenty-four requests across six days in Mistbay."
+      "description": "Solve 24 requests with four tools, then work the night shift and track down sealed relics with limited tests."
     },
     "ja": {
       "title": "奇物鑑定室",
-      "description": "三十の奇物を道具で調べ、図鑑と記録を照合。六日間、二十四件の依頼から灯台の秘密を解き明かそう。"
+      "description": "四つの道具で24件の依頼を解こう。夜は毎回変わる荷札を照合し、限られた検査で奇物の袋を特定。"
     },
     "ko": {
       "title": "기묘한 물건 감정실",
-      "description": "서른 가지 기묘한 물건을 조사하고 도감과 기록을 대조하며 엿새 동안 스물네 의뢰를 해결하세요."
+      "description": "네 가지 도구로 의뢰 24건을 풀고, 밤에는 매번 바뀌는 꼬리표와 제한된 검사로 물건이 든 주머니를 찾으세요."
     },
     "fr": {
       "title": "Le Cabinet des curiosités",
-      "description": "Examinez trente curiosités, consultez un atlas illustré et résolvez vingt-quatre demandes en six jours dans la baie des brumes."
+      "description": "Résolvez 24 demandes avec quatre outils. La nuit, recoupez les étiquettes pour retrouver le bon sac en quelques tests."
     },
     "de": {
       "title": "Das Kuriositätenkabinett",
-      "description": "Untersuche dreißig Relikte, vergleiche Atlas und Archiv und löse in sechs Tagen vierundzwanzig Aufträge in der Nebelbucht."
+      "description": "Löse 24 Aufträge mit vier Werkzeugen. Finde nachts mit wenigen Tests den richtigen Beutel anhand wechselnder Etiketten."
     },
     "es": {
       "title": "El Gabinete de reliquias",
-      "description": "Examina treinta reliquias, consulta el atlas y resuelve veinticuatro encargos en seis días en la bahía de niebla."
+      "description": "Resuelve 24 encargos con cuatro herramientas. De noche, compara etiquetas y encuentra la bolsa con pocas pruebas."
     },
     "pt-BR": {
       "title": "O Gabinete de relíquias",
-      "description": "Examine trinta relíquias, consulte o atlas e resolva vinte e quatro pedidos em seis dias na baía da névoa."
+      "description": "Resolva 24 pedidos com quatro ferramentas. À noite, compare as etiquetas e encontre o saco certo com poucos testes."
     }
   }
 }

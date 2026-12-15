@@ -122,5 +122,115 @@ test('the lobby entry is unique and every file URL resolves without modules or n
   assert.equal(records.length, 1); assert.equal(Object.keys(records[0].locales).length, 7); assert.ok(fs.existsSync(path.resolve(root, records[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   assert.ok(html.includes('href="../../games.html"')); assert.ok(!/type="module"|https?:\/\//.test(html));
-  for (const [, resource] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource)), resource);
+  for (const [, resource] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/)[0])), resource);
+});
+
+function solve(track,setup,slide){
+  const r=E.makeRun(track.index,setup);
+  for(let i=0;i<120*45&&!r.finished;i++){
+    const p=track.at(r.progress+40);
+    const a=E.angleDiff(Math.atan2(p.y-r.car.y,p.x-r.car.x),r.car.angle);
+    const inZone=track.zones.some(([from,to])=>r.progress>=from-10&&r.progress<=to);
+    E.step(r,{steer:Math.abs(a)>.06?Math.sign(a):0,drift:slide&&inZone||Math.abs(a)>.65},1/120);
+  }
+  return r;
+}
+test('all course/setup/event combinations finish cleanly, with a gold line in each event',()=>{
+  assert.equal(E.tracks.length,6);
+  assert.equal(new Set(E.cupOrder).size,6);
+  for(const c of E.tracks)for(const slide of [false,true]){
+    let max=0;
+    for(let setup=0;setup<E.setups.length;setup++){
+      const r=solve(c,setup,slide),record=E.recordOf(r);
+      assert.ok(r.finished);assert.equal(r.nextGate,4);assert.equal(r.hits,0);
+      assert.ok(E.validRecord(record,c.index));
+      assert.ok(!E.validRecord(record,(c.index+1)%6));
+      assert.equal(E.timeAtProgress(record,c.length),record.time);
+      if(slide)assert.ok(r.score>0);
+      max=Math.max(max,E.medals(c,slide,slide?r.score:r.time));
+    }
+    assert.equal(max,3);
+  }
+});
+test('inside and outside edges remain on the same physical road, including hairpins',()=>{
+  for(const c of E.tracks)for(let s=0;s<c.length;s+=1){
+    const p=c.at(s);
+    for(const offset of [-38,38]){
+      const n=c.nearest(p.x-offset*Math.sin(p.angle),p.y+offset*Math.cos(p.angle));
+      const d=Math.abs(n.s-s);
+      assert.ok(Math.min(d,c.length-d)<9,c.index+' '+s+' '+n.s);
+      assert.ok(n.distance>36);
+    }
+  }
+});
+test('skipping a bend, crossing a gate out of order and reversing cannot advance checkpoints',()=>{
+  for(const c of E.tracks){
+    const r=E.makeRun(c.index);
+    for(const fraction of [.25,.34,.68,.94,.999-30/c.length]){
+      const p=c.at(c.length*fraction);
+      Object.assign(r.car,{x:p.x,y:p.y,vx:0,vy:0});
+      E.step(r,{steer:1,drift:true},1/120);
+      assert.equal(r.progress,0);assert.equal(r.nextGate,1);assert.equal(r.score,0);
+      assert.ok(Math.hypot(r.car.x-c.at(0).x,r.car.y-c.at(0).y)<1);
+    }
+    const p=c.at(0);
+    Object.assign(r.car,{angle:p.angle+Math.PI,vx:-80*Math.cos(p.angle),vy:-80*Math.sin(p.angle)});
+    for(let k=0;k<75;k++)E.step(r,{},1/120);
+    assert.ok(r.progress<0);assert.equal(r.nextGate,1);assert.equal(r.finished,false);
+    const gate=c.length/3;
+    function cross(s,dir){
+      const pos=c.at(s);
+      Object.assign(r.car,{x:pos.x,y:pos.y,vx:dir*99*Math.cos(pos.angle),vy:dir*99*Math.sin(pos.angle),angle:pos.angle});
+      r.lastS=r.progress=s;
+      E.step(r,{},1/120);
+    }
+    cross(gate-.2,1);cross(gate+.2,-1);cross(gate-.2,1);
+    assert.equal(r.splits.length,1);assert.equal(r.nextGate,2);
+  }
+});
+test('drift score requires new forward distance, slip and no collision cooldown',()=>{
+  const c=E.tracks[0],s=c.zones[0][0]+10,p=c.at(s);
+  function restart(furthest,cooldown=0,drift=true){
+    const r=E.makeRun();
+    Object.assign(r,{lastS:s,progress:s,furthest,cooldown});
+    Object.assign(r.car,{x:p.x,y:p.y,angle:p.angle-.3,steer:-1,vx:85*Math.cos(p.angle),vy:85*Math.sin(p.angle)});
+    for(let i=0;i<12;i++)E.step(r,{steer:-1,drift},1/120);
+    return r.score;
+  }
+  assert.ok(restart(s)>0);assert.equal(restart(s+100),0);
+  assert.equal(restart(s,.5),0);assert.equal(restart(s,0,false),0);
+});
+test('offset tape strips affect only the marked side of the road',()=>{
+  for(const c of E.tracks)for(const strip of c.strips){
+    function testSide(side){
+      const r=E.makeRun(c.index),p=c.at(strip.s),offset=20*side;
+      Object.assign(r.car,{x:p.x-offset*Math.sin(p.angle),y:p.y+offset*Math.cos(p.angle),angle:p.angle-.16,vx:80*Math.cos(p.angle),vy:80*Math.sin(p.angle)});
+      r.offset=offset;r.lastS=r.progress=strip.s;
+      E.step(r,{},1/120);
+      return r;
+    }
+    const off=testSide(-strip.side),on=testSide(strip.side);
+    assert.equal(off.surface,0);assert.equal(on.surface,strip.type);
+    assert.ok(Math.hypot(on.car.vx,on.car.vy)>Math.hypot(off.car.vx,off.car.vy));
+  }
+});
+test('legacy ghost and malformed new metadata',()=>{
+  const old=E.recordOf(drive());
+  delete old.zones;delete old.setup;delete old.score;
+  assert.ok(E.validRecord(old,0));
+  for(const field of [{setup:8},{score:77,zones:null},{score:9,zones:[10,2,1]},{hits:999},{samples:[null,...old.samples.slice(1)]}]){
+    assert.equal(E.validRecord({...old,...field}),false);
+  }
+});
+test('a parked steering wheel cannot drive a whole lap, and a stalled driver can pivot',()=>{
+  for(const c of E.tracks){
+    const r=E.makeRun(c.index);
+    for(let i=0;i<21601;i++)E.step(r,{},1/120);
+    assert.equal(r.finished,false);assert.equal(r.expired,true);assert.equal(r.score,0);
+  }
+  const r=E.makeRun();
+  const start=r.car.angle;
+  r.car.vx=0;r.car.vy=0;r.stuck=.3;
+  E.step(r,{steer:-1},1/120);
+  assert.ok(r.car.angle<start-.008);
 });

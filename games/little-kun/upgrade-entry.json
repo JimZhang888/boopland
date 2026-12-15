@@ -1,0 +1,12 @@
+{
+  "description": "冲刺追鱼，选两次进化，化鲲后吞潮洄游，点亮三海图鉴。",
+  "locales": {
+    "en": { "description": "Dash after prey, choose two traits and roam three seas as Kun to fill your field guide." },
+    "ja": { "description": "ダッシュで小魚を追い、二度の進化を選ぼう。鯤になって三つの海を巡り、図鑑を集めよう。" },
+    "ko": { "description": "돌진으로 먹이를 잡고 두 번의 진화를 선택하세요. 곤이 되어 세 바다를 돌며 도감을 채워 보세요." },
+    "fr": { "description": "Chassez, choisissez deux talents et parcourez trois mers en Kun pour compléter votre carnet." },
+    "de": { "description": "Jage im Sprint, wähle zwei Fähigkeiten und erkunde als Kun drei Meere für deinen Atlas." },
+    "es": { "description": "Atrapa peces, elige dos rasgos y recorre tres mares como Kun para completar tu guía." },
+    "pt-BR": { "description": "Cace com impulso, escolha duas habilidades e percorra três mares como Kun para completar o guia." }
+  }
+}

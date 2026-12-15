@@ -1,0 +1,12 @@
+{
+  "description": "飞叶绕身，捡绿晶配本领。选个伙伴守住三分钟，或追纸鹤、转风车，挑战无尽草地。",
+  "locales": {
+    "en": { "description": "Dodge and pair upgrades. Survive three minutes, chase paper cranes on tour or try Endless." },
+    "ja": { "description": "葉をまとい、緑の石で技を組み合わせよう。3分間の草原、折り鶴を追う旅、エンドレスに挑戦。" },
+    "ko": { "description": "잎을 두르고 초록 보석으로 능력을 조합해요. 3분 생존, 종이학을 쫓는 여행과 무한 모드에 도전하세요." },
+    "fr": { "description": "Esquivez et combinez vos talents. Tenez trois minutes, suivez les grues en papier ou jouez sans fin." },
+    "de": { "description": "Weiche aus und kombiniere Talente. Halte drei Minuten durch, jage Papierkraniche oder spiele endlos." },
+    "es": { "description": "Esquiva y combina mejoras. Aguanta tres minutos, sigue a las grullas de papel o juega sin fin." },
+    "pt-BR": { "description": "Desvie e combine melhorias. Resista três minutos, siga as garças de papel ou jogue sem fim." }
+  }
+}

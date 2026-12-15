@@ -1,0 +1,12 @@
+{
+  "description": "再翻一张，还是收手？看余牌、点亮提灯、用护羽化险，和小狐比拼五轮寻宝，挑战六条路线。",
+  "locales": {
+    "en": { "description": "Draw or bank? Read the deck, light a lantern and use a feather to dodge traps. Face Fox over five rounds or take on six trails." },
+    "ja": { "description": "もう一枚、それとも持ち帰る？ 残り札を読み、ランタンと守り羽を使ってキツネと5回勝負。六つの試練にも挑もう。" },
+    "ko": { "description": "한 장 더 뽑을까, 멈출까? 남은 카드를 읽고 등불과 깃털을 활용해 여우와 다섯 라운드를 겨루고 여섯 도전에 나서세요." },
+    "fr": { "description": "Piocher ou s’arrêter ? Surveillez la pioche, utilisez la lanterne et la plume, puis affrontez le renard en cinq manches ou relevez six défis." },
+    "de": { "description": "Noch eine Karte oder aufhören? Behalte den Stapel im Blick, nutze Laterne und Feder und fordere den Fuchs in fünf Runden heraus. Sechs Pfade warten." },
+    "es": { "description": "¿Otra carta o te plantas? Estudia el mazo y usa el farol y la pluma. Compite con el zorro en cinco rondas o acepta seis retos." },
+    "pt-BR": { "description": "Vira outra ou para por aqui? Observe o baralho, use a lanterna e a pena e dispute cinco rodadas com a raposa ou encare seis desafios." }
+  }
+}

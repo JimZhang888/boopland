@@ -1,12 +1,17 @@
 {
   "slug": "relic-cabinet",
   "status": "complete",
+  "baseline": "700f28e",
   "tests": {
-    "command": "node --test games/relic-cabinet/engine.test.cjs games/relic-cabinet/browser.test.cjs",
-    "passed": 29,
-    "failed": 0
+    "command": "node --test --test-concurrency=1 games/relic-cabinet/engine.test.cjs games/relic-cabinet/night.test.cjs games/relic-cabinet/browser.test.cjs",
+    "passed": 34,
+    "failed": 0,
+    "supplement": "D:/boopland/.qa/upgrade45/relic-cabinet/full.json"
   },
   "browserVerified": true,
-  "knownIssues": [],
-  "summary": "已完成三十件原创奇物、二十四案/六天、四种工具、六章图鉴、二十案交叉线索、两种结局、三级提示、笔记、失败回退、种子存档及八国语言。二十九项测试全部通过：独立求解器和三十二个种子完成七百六十八案；真实 Chrome 点击完成二十四案并验证续玩与结局。中文/德语的 320×568、568×320、1280×720 首次说明和开始后布局均验证，另覆盖平板、file://、HTTP、触摸及存储异常。原创场景封面、catalog-entry.json 和 README.md 已交付；未修改公共清单或其他游戏。"
+  "knownIssues": [
+    "小视口部分按钮短边低于 44 CSS 像素。",
+    "实测为 Chrome 自动化与触控模拟，未做真机和其他浏览器实测。"
+  ],
+  "summary": "保留 30 件、24 案与两种结局，新增来客对白、逐条互证、线索册和六批夜班。夜班按动态封签和实际测量排除装袋排列，限次取证、失败重装、逐步复盘，详见 UPGRADE.md。"
 }

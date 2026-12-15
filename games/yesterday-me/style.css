@@ -66,3 +66,133 @@ dialog{width:min(510px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflo
     letter-spacing:0; hyphens:auto; overflow-wrap:anywhere;
   }
 }
+
+/* The same notebook keeps its time controls alongside the page on wide screens. */
+.game-shell{padding-top:env(safe-area-inset-top)}
+.chapter-note{display:flex;gap:24px;margin-left:auto;font:14px var(--sans);color:#696c4e}
+.chapterbar{gap:22px}
+#best{min-height:44px;color:#785730;background:#fcf0d7;border:1px solid #cfb58b;font-size:13px;padding:5px 12px}
+#best:disabled{opacity:1;background:transparent;border-color:transparent}
+.chapterbar:has(#best:disabled) #challenge{display:none}
+.scene{background:url("../../assets/game-grain.svg"),linear-gradient(#fff9ed,#fff5e2)}
+.scene-caption{font-size:13px;top:10px;left:12px;color:#5d583f}
+.instruction p{font-size:14px}
+#hint{font:13px var(--sans);width:auto;min-width:44px;border-radius:8px 6px 9px 7px;background:#f4ebd4;padding:0 10px}
+.diary-note{display:flex;justify-content:space-between;align-items:center;font:14px var(--sans);color:#5e684e}
+.memory-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.quiet-button{max-width:none;font-size:12px;border:1px solid #dcd5c1;padding:4px}
+#paths,#step{background:#e8efdf}
+#paths:not(:disabled):hover,#step:not(:disabled):hover{background:#d3e1cb}
+.live-record{padding:10px;border-radius:6px 12px 5px 7px}
+.memory.filled{background:#dce7ef80;color:#41637a;border-color:#9fb6c2}
+.memory.filled.second{background:#f0d9dd66;color:#8f5064;border-color:#c7a1ab}
+.memory-head{font-size:13px}
+.memory small{font-size:12px;color:#5c6454}
+.memory.filled .ghost-dot{background:currentColor}
+.touch-key{min-width:52px;height:54px;box-shadow:0 2px 0 #c5c7ae;border:1px solid #bebfa3;background:#fffaf0}
+.touch-key.pressed{background:#d1e1bf;color:#425338;box-shadow:inset 0 2px 4px #9ba582}
+.action-key{width:74px}
+.action-key small{font-size:11px;line-height:1.1}
+[data-input=wait]{width:52px}
+[data-input=wait] span{font-size:25px}
+#carry{width:100px}
+#rewind,#retry{font-size:14px}
+#rewind{min-height:52px}
+.dialog-top{position:sticky;top:-18px;background:var(--folio);z-index:1}
+.dialog-buttons button{font-size:14px}
+.hint-number{font-size:15px;line-height:1.6;color:#6d552e}
+.dialog-subtitle,.help-step p{font-size:14px;color:#535d4a}
+.level-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+.level-choice{padding:8px;min-height:65px}
+.level-choice small{color:#76562f}
+.level-choice:nth-child(6n+1){border-left:3px solid #b09759}
+.wide{width:min(850px,calc(100% - 22px))}
+.review canvas{width:100%;height:min(48dvh,45vw,415px);background:url("../../assets/game-grain.svg"),#fff4da}
+.review-buttons,.scrub{display:flex;align-items:center;gap:8px}
+.review-buttons>*{min-height:44px;font:14px var(--sans);padding:6px 10px;flex:1;min-width:0}
+.review-buttons select{background:#fff9e9;color:var(--ink);border:1px solid #bcbda8;border-radius:7px}
+.scrub input{flex:1;min-width:55px;height:44px;cursor:pointer}
+.scrub output{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-height:800px) and (min-width:621px){
+  .topbar{height:53px}.chapterbar{min-height:57px;padding-block:5px}
+  .controls{padding-block:8px}.diary-heading{display:none}.diary-note{margin:12px 0 4px}
+  .memory{padding:8px;min-height:58px}.memories{margin-top:12px}
+}
+@media(max-width:900px){
+  .chapter-note{display:none}#best{font-size:12px;max-width:126px;padding:4px}
+  .quiet-button{font-size:11px}.memory-head{font-size:11px}.memory small{font-size:10px}
+  .take-controls{gap:5px}.move-controls{gap:6px}
+  #rewind,#retry{font-size:12px}
+  .instruction p{font-size:12px}
+  .action-key{width:57px}#carry{width:70px}
+  .touch-key{min-width:44px}
+  .action-key small{font-size:10px}
+}
+@media(min-width:621px) and (max-height:620px){
+  .memory small,.memory-head{font-size:10px}
+  .memories{display:flex;gap:5px;margin:0}.memory{flex:1;min-width:0;padding:5px}
+  .time-diary{padding:5px 8px;gap:4px}.live-record{padding:4px}
+  .diary-note,.tape-scale,footer{display:none}.memory-actions{padding:0}
+}
+@media(max-width:620px) and (min-height:481px){
+  .game-shell{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+  .chapterbar{gap:4px;padding:5px 8px}.level-button{gap:6px}
+  .level-button small{letter-spacing:0}
+  #best{font-size:11px;max-width:99px}
+  .scene-caption{top:4px;left:6px;font-size:11px}
+  .instruction p{line-height:1.28}#hint{padding:4px 6px;font-size:12px}
+  .time-diary{padding:7px;gap:6px;grid-template-columns:1fr 1.6fr}
+  .diary-note{display:none}.memory-actions{grid-template-columns:repeat(4,1fr);gap:4px}
+  .memory{padding:5px 4px;min-height:52px}.memory small{line-height:1.15}
+  .memory-head{font-size:10px}.quiet-button{display:grid;justify-items:center;font-size:10px;gap:1px;padding:3px 1px;line-height:1.1}
+  .live-record{padding:4px}.record-head{gap:1px}
+  .controls{padding:8px;gap:8px}.touch-key{flex:1;height:52px}
+  #carry{flex:1.42}#rewind{min-height:46px}
+  .level-grid{grid-template-columns:repeat(2,1fr)}.dialog-title{font-size:24px}
+  .dialog-top{top:-12px}
+  .review-buttons{flex-wrap:wrap;gap:4px}.review-buttons>*{font-size:12px;padding:5px;min-width:70px}
+  .review-buttons select{min-width:100px}
+  .scrub output{font-size:11px}
+}
+@media(max-width:620px) and (max-height:650px) and (min-height:481px){
+  .game-shell{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+  .topbar{height:44px}.chapterbar{min-height:48px;padding:1px 8px}
+  .time-diary{padding:4px;gap:4px}.memory{min-height:47px}
+  .touch-key,#rewind{height:44px;min-height:44px}.controls{padding:5px 6px;gap:5px}
+  .instruction{padding:2px 6px}.instruction p{font-size:11px}
+  .scene .toast{top:1px;font-size:10px;padding:2px 4px}
+}
+@media(max-height:480px){
+  .chapter-note,#best,.diary-note,.diary-heading{display:none}
+  .chapterbar{gap:4px;padding:0}.level-button{min-height:44px}
+  .scene-caption,.scene .toast{font-size:10px;top:1px;left:4px}
+  .instruction{min-height:44px;padding:0 6px}.instruction p{line-height:1.18;font-size:11px}#hint{font-size:11px;padding:0 5px}
+  .time-diary{padding:4px 5px;gap:4px}.live-record{padding:3px}.record-head{flex-wrap:nowrap}
+  .record-head output{font-size:17px}.memories{display:flex;gap:3px;margin:0}
+  .memory{padding:4px;min-height:45px}.memory-head,.memory small{font-size:9px;line-height:1.1}
+  .memory small{margin-top:2px}.memory .mini-track{margin-top:3px}
+  .memory-actions{gap:3px;padding:0}.quiet-button{font-size:10px;line-height:1.1;padding:2px;gap:3px}
+  .touch-key,#rewind{height:44px;min-height:44px;min-width:44px}
+  .controls{padding:5px 6px}.move-controls,.take-controls{gap:4px}
+  #rewind,#retry{font-size:11px;padding:3px 5px}
+  #retry{width:44px;justify-content:center}
+  [data-input=wait]{width:44px}
+  dialog{padding:8px 15px;max-height:calc(100dvh - 12px)}.dialog-top{top:-8px}
+  .dialog-title{font-size:22px;margin:4px 0}.dialog-buttons{margin-top:8px}
+  .wide:has(.review) .dialog-title{display:none}
+  .review canvas{height:calc(100dvh - 176px)}
+  .hint-number{font-size:13px;margin:4px 0}
+  #dialog-content:has(.success-drawing) .hint-number{grid-column:1/-1}
+}
+@media(max-width:350px){
+  .identity h1{font-size:17px}.top-actions{gap:0}.back{font-size:10px}
+  .level-button strong{font-size:12px}
+}
+@media(max-width:500px) and (max-height:480px){
+  .game-shell{min-width:500px}
+}
+@media(max-width:620px) and (min-height:481px){
+  .game-shell,.notebook,.workspace,.controls,.scene-column,.move-controls{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .time-diary{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .quiet-button {min-width:0;overflow-wrap:anywhere}
+}

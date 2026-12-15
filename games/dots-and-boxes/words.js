@@ -1,8 +1,9 @@
-BooplandI18n.register('dots-and-boxes', {
+(() => {
+const words = {
   'zh-CN': {
     title: '点格成方', rules: '玩法', board: '连点棋盘', score: '记分栏', you: '你', cpu: '电脑',
     small: '3 × 3 练习棋盘', large: '5 × 5 进阶棋盘', size: '棋盘大小', practice: '练习棋盘', advanced: '进阶棋盘', lines: '已画 {used} / {total} 边',
-    unlock: '下完一局小棋盘，即可解锁 5 × 5。', unlocked: '5 × 5 已解锁，可以挑战进阶棋盘了。', smart: '进阶电脑会避开容易送分的边。',
+    unlock: '下完一局 3 × 3，即可解锁 5 × 5。', unlocked: '5 × 5 已解锁，可以挑战进阶棋盘了。', smart: '进阶电脑会避开容易送分的边。',
     yourTurn: '轮到你落笔', cpuTurn: '轮到电脑', first: '点一条虚线，或依次点两个相邻的点。', wait: '电脑正在挑选下一条边。', basic: '谁封上第四条边，方格就归谁。', safe: '留意已有两条边的格子。', capture: '描上绿色虚线，就能封住一格。', again: '封成一格，得 1 分，再走一笔。', double: '一笔封两格，得 2 分，再走一笔。',
     neighbor: '再点一个横向或纵向相邻的点。', invalid: '这条边不能画，请选相邻的空边。', win: '你赢了！', loss: '电脑获胜', tie: '平局', final: '最终比分　你 {you} · 电脑 {cpu}',
     rule1: '轮流连两个横向或纵向相邻的点。同一条边只能画一次。', rule2: '画下一个格子的第四条边就得 1 分，并继续行动。一条共用边可以同时封两格。', rule3: '棋盘画满后，格子多的一方获胜。下完一局 3 × 3 棋盘即可解锁 5 × 5。', keys: '键盘：Tab 进入棋盘，方向键选边，回车或空格落笔。',
@@ -11,7 +12,7 @@ BooplandI18n.register('dots-and-boxes', {
   en: {
     title: 'Dots and Boxes', rules: 'How to play', board: 'Playing grid', score: 'Score sheet', you: 'You', cpu: 'Computer',
     small: '3 × 3 practice grid', large: '5 × 5 advanced grid', size: 'Grid size', practice: 'Practice grid', advanced: 'Advanced grid', lines: '{used} / {total} lines',
-    unlock: 'Finish a small grid to unlock 5 × 5.', unlocked: 'The 5 × 5 grid is ready to play.', smart: 'The computer now avoids giving away boxes.',
+    unlock: 'Finish a 3 × 3 grid to unlock 5 × 5.', unlocked: 'The 5 × 5 grid is ready to play.', smart: 'The computer now avoids giving away boxes.',
     yourTurn: 'Your pencil', cpuTurn: 'Computer’s turn', first: 'Tap a dotted line, or tap two neighboring dots.', wait: 'The computer is choosing a line.', basic: 'The fourth side wins the box.', safe: 'Watch for boxes that already have two sides.', capture: 'Trace the green dashes to claim a box.', again: 'One box, one point. Draw again.', double: 'Two boxes, two points. Draw again.',
     neighbor: 'Choose a dot one step across or down the grid.', invalid: 'Choose an undrawn line between neighboring dots.', win: 'You win!', loss: 'Computer wins', tie: 'A draw', final: 'Final score · You {you} · Computer {cpu}',
     rule1: 'Take turns joining neighboring dots across or down. Draw each line only once.', rule2: 'Draw the fourth side to claim a box, score a point and go again. A shared side can close two boxes at once.', rule3: 'When the grid is full, the most boxes wins. Finish a 3 × 3 game to unlock the 5 × 5 grid.', keys: 'Keyboard: Tab to the grid, use the arrows to choose a line, then Enter or Space to draw.',
@@ -20,7 +21,7 @@ BooplandI18n.register('dots-and-boxes', {
   ja: {
     title: '点と四角', rules: '遊び方', board: 'ゲーム盤', score: '得点表', you: 'あなた', cpu: 'コンピューター',
     small: '3 × 3 の練習盤', large: '5 × 5 の上級盤', size: '盤の大きさ', practice: '練習盤', advanced: '上級盤', lines: '引いた線 {used} / {total}',
-    unlock: '小さい盤で一局遊ぶと 5 × 5 が開きます。', unlocked: '5 × 5 の上級盤で遊べます。', smart: '上級の相手はマスを渡す手を避けます。',
+    unlock: '3 × 3 で一局遊ぶと 5 × 5 が開きます。', unlocked: '5 × 5 の上級盤で遊べます。', smart: '上級の相手はマスを渡す手を避けます。',
     yourTurn: 'あなたの番', cpuTurn: '相手の番', first: '点線をタップするか、隣り合う二点を順にタップ。', wait: '相手が次の線を選んでいます。', basic: '四本目の辺を引いた人がそのマスを取ります。', safe: 'すでに二辺あるマスに注意。', capture: '緑の破線をなぞるとマスを取れます。', again: '一マスで1点。続けてもう一手。', double: '一度に二マスで2点。続けてもう一手。',
     neighbor: '上下左右に隣り合う点を選んでください。', invalid: '隣り合う点の間で、まだ空いている辺を選んでください。', win: 'あなたの勝ち！', loss: '相手の勝ち', tie: '引き分け', final: '最終得点　あなた {you} · 相手 {cpu}',
     rule1: '上下左右に隣り合う二点を交互につなぎます。同じ辺は一度だけ引けます。', rule2: '四本目の辺を引くと一マスで1点を取り、続けて線を引けます。共通の辺なら二マスを同時に取れます。', rule3: '盤が埋まると終了。取ったマスの多い方が勝ちです。3 × 3 を一局終えると 5 × 5 が開きます。', keys: 'キーボードでは Tab で盤に移り、矢印で辺を選び、Enter またはスペースで引きます。',
@@ -29,7 +30,7 @@ BooplandI18n.register('dots-and-boxes', {
   ko: {
     title: '점과 상자', rules: '게임 방법', board: '게임판', score: '점수표', you: '나', cpu: '컴퓨터',
     small: '3 × 3 연습판', large: '5 × 5 고급판', size: '게임판 크기', practice: '연습판', advanced: '고급판', lines: '그은 선 {used} / {total}',
-    unlock: '작은 판을 끝내면 5 × 5가 열려요.', unlocked: '이제 5 × 5 고급판을 선택할 수 있어요.', smart: '고급 상대는 쉽게 칸을 내주지 않아요.',
+    unlock: '3 × 3 판을 끝내면 5 × 5가 열려요.', unlocked: '이제 5 × 5 고급판을 선택할 수 있어요.', smart: '고급 상대는 쉽게 칸을 내주지 않아요.',
     yourTurn: '내 차례', cpuTurn: '컴퓨터 차례', first: '점선을 누르거나 이웃한 두 점을 차례로 누르세요.', wait: '컴퓨터가 다음 선을 고르고 있어요.', basic: '네 번째 변을 그은 쪽이 그 칸을 차지해요.', safe: '이미 두 변이 그어진 칸을 살피세요.', capture: '초록 점선을 이으면 한 칸을 얻어요.', again: '한 칸으로 1점! 한 번 더 이어요.', double: '한 번에 두 칸으로 2점! 한 번 더 이어요.',
     neighbor: '상하좌우로 한 칸 옆의 점을 고르세요.', invalid: '서로 이웃한 두 점 사이의 빈 변을 고르세요.', win: '내가 이겼어요!', loss: '컴퓨터 승리', tie: '무승부', final: '최종 점수　나 {you} · 컴퓨터 {cpu}',
     rule1: '가로나 세로로 이웃한 두 점을 번갈아 이으세요. 같은 변은 한 번만 그을 수 있어요.', rule2: '네 번째 변을 그으면 한 칸과 1점을 얻고 한 번 더 그어요. 두 칸이 공유하는 변으로 한꺼번에 2점을 얻을 수 있어요.', rule3: '판이 다 차면 더 많은 칸을 차지한 쪽이 이겨요. 3 × 3 한 판을 마치면 5 × 5가 열려요.', keys: '키보드에서는 Tab으로 판에 들어가고 방향키로 변을 고른 뒤 Enter나 스페이스를 누르세요.',
@@ -38,7 +39,7 @@ BooplandI18n.register('dots-and-boxes', {
   fr: {
     title: 'La Pipopipette', rules: 'Règles du jeu', board: 'Grille de jeu', score: 'Feuille de score', you: 'Vous', cpu: 'Ordinateur',
     small: 'Grille d’initiation 3 × 3', large: 'Grande grille 5 × 5', size: 'Taille de la grille', practice: 'Grille d’initiation', advanced: 'Grande grille', lines: '{used} / {total} traits',
-    unlock: 'Terminez une petite grille pour ouvrir la 5 × 5.', unlocked: 'La grille 5 × 5 est disponible.', smart: 'L’ordinateur évite de vous offrir des cases.',
+    unlock: 'Terminez une grille 3 × 3 pour ouvrir la 5 × 5.', unlocked: 'La grille 5 × 5 est disponible.', smart: 'L’ordinateur évite de vous offrir des cases.',
     yourTurn: 'À vous de tracer', cpuTurn: 'Tour de l’ordinateur', first: 'Touchez un trait pointillé ou deux points voisins.', wait: 'L’ordinateur choisit son trait.', basic: 'Le quatrième côté rapporte la case.', safe: 'Surveillez les cases qui ont déjà deux côtés.', capture: 'Suivez les tirets verts pour fermer une case.', again: 'Une case, un point. On rejoue.', double: 'Deux cases, deux points. On rejoue.',
     neighbor: 'Choisissez un point juste à côté, sur la même ligne ou colonne.', invalid: 'Choisissez un côté libre entre deux points voisins.', win: 'Vous gagnez !', loss: 'L’ordinateur gagne', tie: 'Égalité', final: 'Score final · Vous {you} · Ordinateur {cpu}',
     rule1: 'À tour de rôle, reliez deux points voisins horizontalement ou verticalement. Chaque trait est unique.', rule2: 'Tracer le quatrième côté rapporte la case et un point, et permet de rejouer. Un côté commun peut fermer deux cases.', rule3: 'Une fois la grille remplie, le plus grand nombre de cases gagne. Finissez une partie en 3 × 3 pour ouvrir la grille 5 × 5.', keys: 'Clavier : Tab pour entrer dans la grille, flèches pour choisir un côté, Entrée ou Espace pour tracer.',
@@ -47,10 +48,10 @@ BooplandI18n.register('dots-and-boxes', {
   de: {
     title: 'Käsekästchen', rules: 'Spielregeln', board: 'Spielfeld', score: 'Punktestand', you: 'Du', cpu: 'Computer',
     small: '3 × 3 Übungsfeld', large: '5 × 5 für Fortgeschrittene', size: 'Feldgröße', practice: 'Übungsfeld', advanced: 'Großes Spielfeld', lines: '{used} / {total} Linien',
-    unlock: 'Beende das kleine Feld, um 5 × 5 freizuschalten.', unlocked: 'Das Feld mit 5 × 5 Kästchen ist frei.', smart: 'Der Computer vermeidet es, Kästchen zu verschenken.',
+    unlock: 'Beende das 3 × 3-Feld, um 5 × 5 freizuschalten.', unlocked: 'Das Feld mit 5 × 5 Kästchen ist frei.', smart: 'Der Computer vermeidet es, Kästchen zu verschenken.',
     yourTurn: 'Du bist dran', cpuTurn: 'Computer am Zug', first: 'Tippe auf eine Punktlinie oder auf zwei benachbarte Punkte.', wait: 'Der Computer wählt eine Linie.', basic: 'Die vierte Seite sichert das Kästchen.', safe: 'Achte auf Kästchen mit zwei fertigen Seiten.', capture: 'Zieh die grün gestrichelte Linie für ein Kästchen.', again: 'Ein Kästchen, ein Punkt. Noch ein Zug.', double: 'Zwei Kästchen, zwei Punkte. Noch ein Zug.',
     neighbor: 'Wähle einen Punkt direkt darüber, darunter oder daneben.', invalid: 'Wähle eine freie Seite zwischen benachbarten Punkten.', win: 'Du gewinnst!', loss: 'Der Computer gewinnt', tie: 'Unentschieden', final: 'Endstand · Du {you} · Computer {cpu}',
-    rule1: 'Verbindet abwechselnd zwei benachbarte Punkte waagerecht oder senkrecht. Jede Linie darf nur einmal gezogen werden.', rule2: 'Die vierte Seite bringt ein Kästchen, einen Punkt und einen weiteren Zug. Mit einer gemeinsamen Seite kannst du zwei Kästchen schließen.', rule3: 'Ist das Feld voll, gewinnt, wer mehr Kästchen hat. Beende ein Spiel auf dem kleinen Feld, um 5 × 5 freizuschalten.', keys: 'Tastatur: Mit Tab aufs Feld, mit den Pfeiltasten eine Seite wählen und mit Eingabe oder Leertaste zeichnen.',
+    rule1: 'Verbindet abwechselnd zwei benachbarte Punkte waagerecht oder senkrecht. Jede Linie darf nur einmal gezogen werden.', rule2: 'Die vierte Seite bringt ein Kästchen, einen Punkt und einen weiteren Zug. Mit einer gemeinsamen Seite kannst du zwei Kästchen schließen.', rule3: 'Ist das Feld voll, gewinnt, wer mehr Kästchen hat. Beende ein Spiel auf dem 3 × 3-Feld, um 5 × 5 freizuschalten.', keys: 'Tastatur: Mit Tab aufs Feld, mit den Pfeiltasten eine Seite wählen und mit Eingabe oder Leertaste zeichnen.',
     hEdge: 'Waagerechte Linie, Zeile {row}, Spalte {col}', vEdge: 'Senkrechte Linie, Zeile {row}, Spalte {col}', restart: 'Neu anfangen', change: 'Spielfeld wechseln?', confirmCopy: 'Ein neues Spiel setzt das aktuelle Feld und die Punkte zurück.', cancel: 'Weiterspielen', confirm: 'Neues Spiel', close: 'Schließen', okay: 'Verstanden'
   },
   es: {
@@ -65,10 +66,80 @@ BooplandI18n.register('dots-and-boxes', {
   'pt-BR': {
     title: 'Pontos e quadrados', rules: 'Como jogar', board: 'Tabuleiro', score: 'Placar', you: 'Você', cpu: 'Computador',
     small: 'Tabuleiro de treino 3 × 3', large: 'Tabuleiro avançado 5 × 5', size: 'Tamanho', practice: 'Tabuleiro de treino', advanced: 'Tabuleiro avançado', lines: '{used} / {total} linhas',
-    unlock: 'Termine o tabuleiro pequeno para liberar o de 5 × 5.', unlocked: 'O tabuleiro de 5 × 5 está liberado.', smart: 'O computador evita entregar quadrados.',
+    unlock: 'Termine o tabuleiro 3 × 3 para liberar o de 5 × 5.', unlocked: 'O tabuleiro de 5 × 5 está liberado.', smart: 'O computador evita entregar quadrados.',
     yourTurn: 'Sua vez de riscar', cpuTurn: 'Vez do computador', first: 'Toque em uma linha pontilhada ou em dois pontos vizinhos.', wait: 'O computador está escolhendo uma linha.', basic: 'O quarto lado vale o quadrado.', safe: 'Atenção aos quadrados que já têm dois lados.', capture: 'Trace a linha verde para ganhar um quadrado.', again: 'Um quadrado, um ponto e mais uma jogada.', double: 'Dois quadrados, dois pontos e mais uma jogada.',
     neighbor: 'Escolha o ponto vizinho na mesma linha ou coluna.', invalid: 'Escolha um lado livre entre dois pontos vizinhos.', win: 'Você venceu!', loss: 'O computador venceu', tie: 'Empate', final: 'Resultado · Você {you} · Computador {cpu}',
     rule1: 'Na sua vez, ligue dois pontos vizinhos na horizontal ou na vertical. Cada linha só pode ser traçada uma vez.', rule2: 'Quem traça o quarto lado ganha o quadrado, marca um ponto e joga de novo. Um lado em comum pode fechar dois quadrados de uma vez.', rule3: 'Quando o tabuleiro encher, vence quem tiver mais quadrados. Termine uma partida no 3 × 3 para liberar o tabuleiro de 5 × 5.', keys: 'Teclado: Tab para entrar no tabuleiro, setas para escolher um lado e Enter ou Espaço para traçar.',
     hEdge: 'Linha horizontal, fileira {row}, coluna {col}', vEdge: 'Linha vertical, fileira {row}, coluna {col}', restart: 'Reiniciar jogo', change: 'Trocar de tabuleiro?', confirmCopy: 'Um novo jogo limpa o tabuleiro e o placar atuais.', cancel: 'Continuar', confirm: 'Novo jogo', close: 'Fechar', okay: 'Entendi'
   }
+};
+const extra = {
+  avoid:["这笔可送出 {n} 格。金线能避开第三边。","This offers {n} boxes. Gold avoids a third side.","{n} マスを渡す恐れ。金の線は三辺目を避ける。","{n}칸을 내줄 수 있어요. 금색 선은 세 번째 변을 피해요.","Ce coup offre {n} cases. Le trait doré évite un troisième côté.","Der Zug bietet {n} Kästchen an. Gold vermeidet die dritte Seite.","Ofreces {n} casillas. La línea dorada evita el tercer lado.","Você oferece {n} quadrados. O traço dourado evita o terceiro lado."],
+  pause:["暂停","Pause","一時停止","일시 정지","Pause","Pause","Pausa","Pausar"],
+  resume:["继续","Resume","再開","계속","Reprendre","Weiter","Continuar","Continuar"],
+  setup:["对局设置","Match setup","対局設定","대국 설정","Options de jeu","Optionen","Opciones","Opções"],
+  easy:["入门","Easy","入門","입문","Facile","Leicht","Fácil","Fácil"],
+  normal:["稳健","Careful","堅実","신중","Prudent","Vorsichtig","Prudente","Cauteloso"],
+  expert:["高手","Expert","上級","고수","Expert","Profi","Experto","Avançado"],
+  duo:["同屏双人","Two players","二人対戦","두 명","À deux","Zu zweit","Dos personas","Duas pessoas"],
+  easyTip:["有格就收，偶尔送出第三边。","Takes boxes, sometimes gives a third side.","取れるマスは取り、三辺目も引く。","칸을 챙기지만 세 번째 변도 그어요.","Prend les cases, offre parfois un troisième côté.","Nimmt Kästchen, schenkt manchmal dritte Seiten.","Cierra casillas, a veces deja un tercer lado.","Fecha quadrados, às vezes dá um terceiro lado."],
+  normalTip:["有格就收，尽量不送第三边。","Takes boxes and avoids giving a third side.","マスを取り、三辺目を避ける。","칸을 챙기고 세 번째 변을 피해요.","Prend les cases et évite les troisièmes côtés.","Nimmt Kästchen und vermeidet dritte Seiten.","Cierra casillas y evita terceros lados.","Fecha quadrados e evita dar o terceiro lado."],
+  expertTip:["会让格控局。2×2、3×3 全盘最优，3×3 后手有利。","Trades boxes for control. Perfect on 2×2 and 3×3. Second player has the edge on 3×3.","マスを譲り主導権を握る。2×2・3×3 は最善手。3×3 は後手有利。","칸을 내주며 주도권을 잡아요. 2×2와 3×3은 최적 수, 3×3은 후공 유리.","Sacrifie des cases. Jeu optimal en 2×2 et 3×3. Avantage au second en 3×3.","Opfert Kästchen. Spielt 2×2 und 3×3 optimal. Bei 3×3 ist der zweite Zug im Vorteil.","Cede casillas. Juego óptimo en 2×2 y 3×3. En 3×3 conviene jugar segundo.","Cede quadrados. Jogo perfeito em 2×2 e 3×3. Em 3×3 há vantagem em jogar depois."],
+  duoTip:["共用屏幕，没得分才换手。","Share the screen. Pass only if you score nothing.","同じ画面で、得点しなければ交代。","한 화면에서 점수를 못 얻으면 교대해요.","Sur le même écran, passez la main si vous ne marquez pas.","Teilt den Bildschirm. Nur ohne Punkt wechselt ihr.","Compartan pantalla. Cambien si no puntúan.","Dividam a tela. Só troquem se não pontuarem."],
+  firstMove:["先手","First move","先手","선공","Commence","Anfang","Empieza","Começa"],
+  one:["一号","P1","1人目","1번","J1","P1","J1","J1"],
+  two:["二号","P2","2人目","2번","J2","P2","J2","J2"],
+  turn:["{p} 落笔","{p} to draw","{p} の番","{p} 차례","À {p} de jouer","{p} am Zug","Turno de {p}","Vez de {p}"],
+  wins:["{p} 获胜","{p} wins","{p} の勝ち","{p} 승리","{p} gagne","{p} gewinnt","Gana {p}","{p} venceu"],
+  tiny:["迷你","Mini","ミニ","미니","Mini","Mini","Mini","Mini"],
+  stair:["阶梯","Stairs","階段","계단","Escalier","Treppe","Escalera","Escada"],
+  ring:["回廊","Ring","回廊","고리","Anneau","Ring","Anillo","Anel"],
+  kite:["菱形","Kite","ひし形","마름모","Losange","Raute","Rombo","Losango"],
+  hint:["提示","Hint","ヒント","힌트","Indice","Tipp","Pista","Dica"],
+  undo:["悔棋","Undo","待った","무르기","Annuler","Zurück","Deshacer","Desfazer"],
+  replay:["回看","Replay","棋譜","복기","Revoir","Rückblick","Revisar","Rever"],
+  prev:["上一步","Previous move","前の手","이전 수","Coup précédent","Voriger Zug","Jugada anterior","Lance anterior"],
+  next:["下一步","Next move","次の手","다음 수","Coup suivant","Nächster Zug","Siguiente jugada","Próximo lance"],
+  mistake:["关键失分","Costly move","失点した手","실점한 수","Coup coûteux","Punktverlust","Error clave","Erro decisivo"],
+  lessons:["残局课","Lessons","終盤教室","끝내기","Leçons","Lektionen","Lecciones","Lições"],
+  daily:["每日挑战","Daily","今日の一問","오늘의 문제","Défi du jour","Tagesrätsel","Reto diario","Desafio diário"],
+  nextLesson:["下一课","Next lesson","次の問題","다음 수업","Leçon suivante","Weiter","Otra lección","Próxima lição"],
+  target:["目标 {n} 格","Goal {n}","目標 {n} マス","목표 {n}칸","Objectif {n}","Ziel {n}","Meta {n}","Meta {n}"],
+  cleared:["达成目标","Goal met","目標達成","목표 달성","Objectif atteint","Ziel erreicht","Meta lograda","Meta alcançada"],
+  missed:["还差 {n} 格","{n} short","あと {n} マス","{n}칸 부족","Il manque {n}","Es fehlen {n}","Faltan {n}","Faltam {n}"],
+  challenge:["从灰线起步，拿到最多格。电脑会走最优手。","Start with grey lines. Get the most boxes possible against perfect play.","灰色の線から開始。最善手の相手から最大数のマスを取ろう。","회색 선에서 시작해 최적의 상대에게 최대한 많은 칸을 얻으세요.","Partez des traits gris. Prenez le maximum de cases face au jeu parfait.","Beginne mit grauen Linien. Hol gegen perfektes Spiel so viele Kästchen wie möglich.","Parte de las líneas grises. Consigue el máximo ante un rival perfecto.","Comece nas linhas cinza. Obtenha o máximo contra um rival perfeito."],
+  best:["最佳 {n}","Best {n}","最高 {n}","최고 {n}","Record {n}","Rekord {n}","Récord {n}","Recorde {n}"],
+  noSave:["仅本次有效","Session only","保存不可","저장 불가","Sans sauvegarde","Ohne Speichern","Sin guardar","Sem salvar"],
+  strategy:["第三边会送分。长链剩两格时，试着封住远端，让对手一笔收两格，再替你打开下一条链。回看中金色虚线表示更优走法。","A third side gives away a box. With two left in a chain, try the far end. Your rival takes both and must open the next chain. Gold dashes in replay show a better move.","三辺目は相手の得点に。鎖の残り二マスで奥を閉じると、相手が二マスを取り次の鎖を開きます。棋譜の金色の破線は改善手です。","세 번째 변은 칸을 내줘요. 두 칸이 남으면 먼 끝을 막아 보세요. 상대가 둘 다 얻고 다음 줄을 열어요. 복기의 금색 점선은 더 나은 수예요.","Le troisième côté offre une case. À deux cases de la fin, fermez le bout éloigné. L’autre prend les deux et ouvre la chaîne suivante. Les tirets dorés à la relecture indiquent un meilleur coup.","Die dritte Seite verschenkt ein Kästchen. Schließe bei zwei übrigen das ferne Ende. Dein Gegenüber nimmt beide und öffnet die nächste Kette. Goldene Striche im Rückblick zeigen bessere Züge.","El tercer lado regala una casilla. Si quedan dos en cadena, cierra el extremo lejano. Tu rival toma ambas y abre la siguiente cadena. Al revisar, los trazos dorados indican una jugada mejor.","O terceiro lado dá um quadrado. Quando restarem dois, feche a ponta distante. O rival pega ambos e abre a próxima cadeia. Ao rever, o tracejado dourado indica um lance melhor."],
+  predict:["最优应对可得 {n} 格","Perfect play yields {n}","最善で {n} マス","최적이면 {n}칸","Jeu optimal, {n} cases","Optimal sind {n} Kästchen","Juego óptimo, {n} casillas","Jogo perfeito, {n} quadrados"],
+  better:["{p} 最终可得 {n} 格，改走金线可得 {m} 格。","{p} can finish with {n}, or {m} via gold.","{p} は最善で {n} マス。金の線なら {m} マス。","{p} 최종 {n}칸, 금색 선이면 {m}칸.","{p} peut finir à {n}, ou {m} avec le trait doré.","{p} erreicht {n}, mit Gold wären es {m}.","{p} puede lograr {n}, o {m} con la línea dorada.","{p} pode obter {n}, ou {m} na linha dourada."],
+  hold:["让出 {n} 格，逼对方开链。","Give up {n} to force an opening.","{n} マス譲って鎖を開かせる。","{n}칸을 주고 다음 줄을 열게 해요.","Cédez {n} pour forcer une ouverture.","Gib {n} ab und erzwinge die Öffnung.","Cede {n} para forzar la apertura.","Ceda {n} para forçar a abertura."],
+  collect:["顺着缺口连收 {n} 格。","Follow the gaps for {n} boxes.","隙間を追って {n} マス連取。","빈틈을 따라 {n}칸 연속 획득.","Suivez les trous pour prendre {n} cases.","Folge den Lücken für {n} Kästchen.","Sigue los huecos y toma {n} casillas.","Siga as lacunas e pegue {n} quadrados."],
+  offer:["这笔可让对方连收 {n} 格。","This offers a run of {n}.","相手が {n} マス連取できる。","상대가 {n}칸 연속 획득 가능.","Ce coup offre {n} cases de suite.","Dieser Zug bietet {n} Kästchen an.","Ofreces {n} casillas seguidas.","Você oferece {n} em sequência."],
+  quiet:["这条边不会送出第三边。","No third side here.","三辺目にならない手。","세 번째 변을 피하는 수예요.","Pas de troisième côté ici.","Hier entsteht keine dritte Seite.","Aquí evitas el tercer lado.","Aqui você evita o terceiro lado."],
+  againCpu:["对手得 {n} 分，继续落笔。","Rival scores {n} and goes again.","相手が {n} 点取り続けます。","상대가 {n}점 얻고 또 그어요.","L’adversaire marque {n} et rejoue.","Gegenseite holt {n} und spielt weiter.","El rival suma {n} y repite.","Rival marca {n} e joga de novo."],
+  streak:["连收 {n} 格","{n} in a row","{n} マス連取","{n}칸 연속","Série de {n}","{n} in Folge","Racha de {n}","Série de {n}"],
+  l0:["封格连走","Draw again","続けて引く","연속 수","Rejouer","Noch einmal","Repite turno","Jogue de novo"],
+  l1:["一笔双格","Double catch","一手で二つ","두 칸 한 번에","Coup double","Doppelschlag","Dos a la vez","Dupla"],
+  l2:["转弯长链","Zigzag","曲がる鎖","꺾인 줄","Zigzag","Zickzack","Zigzag","Zigue-zague"],
+  l3:["拆短链","Split the pair","二つを分ける","짧은 줄 나누기","Séparer la paire","Paar teilen","Parte el par","Separe o par"],
+  l4:["留二控局","Leave two","二つ譲る","두 칸 주기","Céder deux","Zwei abgeben","Cede dos","Ceda dois"],
+  l5:["适时停笔","When to stop","止めどき","멈출 때","Savoir s’arrêter","Wann stoppen?","Cuándo parar","Quando parar"],
+  l6:["环路留四","Leave four","四つ譲る","네 칸 주기","Céder quatre","Vier abgeben","Cede cuatro","Ceda quatro"],
+  l7:["先破环","Loop first","輪を先に","고리 먼저","Boucle d’abord","Ring zuerst","Primero el anillo","Anel primeiro"],
+  l8:["双环博弈","Twin loops","二つの輪","두 고리","Deux boucles","Zwei Ringe","Dos anillos","Dois anéis"],
+  tip0:["补第四边，得分后还是你走。","Close the fourth side to move again.","四辺目を引いてもう一手。","네 번째 변을 채우고 한 번 더.","Fermez une case pour rejouer.","Vierte Seite schließen und weiterspielen.","Cierra el cuarto lado y repite.","Feche o quarto lado e repita."],
+  tip1:["两格共缺的那条边，一笔值两分。","A shared gap is worth two points.","共通の隙間で一度に二点。","공통으로 빈 변은 2점이에요.","Un côté manquant en commun vaut deux points.","Die gemeinsame Lücke bringt zwei Punkte.","El hueco compartido vale dos.","A lacuna em comum vale dois."],
+  tip2:["从三边格出发，沿弯道一路封格。","Start with three sides and follow the bend.","三辺のマスから曲がり角をたどろう。","세 변이 있는 칸부터 돌아가세요.","Partez de trois côtés et suivez le virage.","Folge der Kurve ab dem Feld mit drei Seiten.","Empieza con tres lados y sigue la curva.","Comece com três lados e siga a curva."],
+  tip3:["从中间拆开短链，对手必须拿两格或放弃它们。","Split the short chain in the middle to offer a double.","短い鎖の中央を引き二マスを渡そう。","짧은 줄 가운데를 나눠 두 칸을 주세요.","Coupez la petite chaîne au milieu pour offrir deux cases.","Teile die kurze Kette in der Mitte für zwei Kästchen.","Parte la cadena corta por el centro y ofrece dos.","Divida a cadeia curta no meio para oferecer dois."],
+  tip4:["别急着拿。封最远一边，让对手双取后开长链。","Close the far end. Let your rival take two and open the long chain.","奥を閉じて二つ譲り長い鎖を開かせよう。","먼 끝을 막고 두 칸을 주면 긴 줄이 열려요.","Fermez le bout éloigné pour céder deux et faire ouvrir la longue chaîne.","Schließe das ferne Ende. Gib zwei ab, um die lange Kette zu bekommen.","Cierra el extremo lejano. Cede dos para que abran la cadena larga.","Feche a ponta distante. Ceda dois para que abram a cadeia longa."],
+  tip5:["先收三格，再用上一课的留二法。","Take three, then leave the final two.","三つ取って最後の二つを譲ろう。","세 칸을 얻고 마지막 두 칸은 주세요.","Prenez trois cases, puis cédez les deux dernières.","Nimm drei und lass die letzten zwei übrig.","Toma tres y cede las dos últimas.","Pegue três e ceda os últimos dois."],
+  tip6:["左环已断，在断口对面落笔，送出两对双格。","Play opposite the break in the left loop. Give up two pairs.","左の輪の切れ目の反対側を引き、二組譲ろう。","왼쪽 고리의 끊긴 곳 반대편을 그어 두 쌍을 주세요.","Tracez en face de la coupure à gauche. Cédez deux paires.","Ziehe gegenüber der Lücke im linken Ring. Gib zwei Paare ab.","Juega frente al corte del anillo izquierdo. Cede dos pares.","Jogue em frente à abertura do anel esquerdo. Ceda dois pares."],
+  tip7:["左上四格成环，先从这里下手争平。","Open the top left loop first to draw.","左上の輪から開いて引き分けよう。","왼쪽 위 고리부터 열어 비겨 보세요.","Ouvrez la boucle en haut à gauche pour égaliser.","Öffne links oben den Ring zum Remis.","Abre el anillo superior izquierdo para empatar.","Abra o anel superior esquerdo para empatar."],
+  tip8:["从右下角入手，留意两个环和一条长链。","Start at lower right. Watch both loops and the long chain.","右下から始め、二つの輪と長い鎖に注目。","오른쪽 아래부터 두 고리와 긴 줄을 살펴요.","Commencez en bas à droite. Surveillez les deux boucles et la longue chaîne.","Beginne rechts unten. Beachte beide Ringe und die lange Kette.","Empieza abajo a la derecha. Vigila los dos anillos y la cadena larga.","Comece embaixo à direita. Observe os dois anéis e a cadeia longa."]
+};
+['zh-CN','en','ja','ko','fr','de','es','pt-BR'].forEach((lang,i)=>{
+  for (const [key,row] of Object.entries(extra)) words[lang][key]=row[i];
 });
+BooplandI18n.register('dots-and-boxes',words);
+})();

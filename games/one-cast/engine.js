@@ -60,12 +60,12 @@
     }
     get remaining() { return this.state==='bite' ? Math.max(0,1-this.elapsed/BITE_WINDOW) : 0; }
   }
-  function cleanSave(value) {
+  function cleanSave(value, species=FISH) {
     const out={best:0,fish:{}};
     if(!value || typeof value!=='object') return out;
     const valid=n=>Number.isFinite(n)&&n>=0;
     if(valid(value.best)) out.best=Math.min(999999999,Math.floor(value.best));
-    FISH.forEach(f=>{ const item=value.fish?.[f.id]; if(item && valid(item.count) && item.count>=1 && valid(item.weight)) out.fish[f.id]={count:Math.min(999999,Math.floor(item.count)),weight:Math.min(f.max,Math.max(f.min,item.weight))}; });
+    species.forEach(f=>{ const item=value.fish?.[f.id]; if(item && valid(item.count) && item.count>=1 && valid(item.weight)) out.fish[f.id]={count:Math.min(999999,Math.floor(item.count)),weight:Math.min(f.max,Math.max(f.min,item.weight))}; });
     return out;
   }
   return Object.freeze({Game,FISH,BITE_WINDOW,PERFECT_WINDOW,cleanSave});

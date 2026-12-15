@@ -2,19 +2,17 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
-const os=require('node:os');
 const http=require('node:http');
 const {pathToFileURL}=require('node:url');
-let chromium;
-try{({chromium}=require('playwright'));}catch{({chromium}=require('C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));}
+const {chromium}=require('D:/boopland/.qa/p4art/node_modules/playwright-core');
 const D=require('./data.js');
 const E=require('./engine.js');
 const L=require('./locales.js');
 const url=pathToFileURL(path.join(__dirname,'index.html')).href;
-const shots=path.join(os.tmpdir(),'relic-cabinet-qa');
+const shots='D:/boopland/.qa/upgrade45/relic-cabinet/regression';
 fs.mkdirSync(shots,{recursive:true});
 let browser;
-test.before(async()=>{browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});});
+test.before(async()=>{browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--mute-audio']});});
 test.after(async()=>{await browser?.close();});
 async function setup(viewport,lang='zh-CN',options={}){
   const context=await browser.newContext({viewport,locale:lang,hasTouch:viewport.width<=800,...options});
@@ -49,6 +47,7 @@ for(const lang of ['zh-CN','de'])for(const viewport of [{width:320,height:568},{
       assert.equal(await page.title(),L[lang].title);
       await bounds(page,['#modal-title','#modal-x','#modal-actions .primary','.modal-back']);
       await page.screenshot({path:path.join(shots,`${lang}-${viewport.width}-welcome.png`)});
+      await page.locator('#modal-content summary').click();
       const scroll=await page.locator('#modal-content').evaluate(e=>e.scrollHeight>e.clientHeight);if(viewport.height<=568)assert.ok(scroll);
       await begin(page);await desk(page);
       await bounds(page,['.back','#tray','#stage','#tools','#open-atlas','#submit','#notes','#restart']);
@@ -123,8 +122,8 @@ test('damaged save falls back to playable introduction; blocked storage remains 
 test('static HTTP access loads without external requests and the back link keeps its language',async()=>{
   const root=path.resolve(__dirname,'../..');const server=http.createServer((req,res)=>{
     const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(p==='/favicon.ico'){res.writeHead(204);return res.end();}
-    const file=path.join(root,p);fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();}else{res.setHeader('Content-Type',file.endsWith('.svg')?'image/svg+xml':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(data);}});
+    const file=path.join(root,p);fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();}else{res.setHeader('Content-Type',file.endsWith('.webp')?'image/webp':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(data);}});
   });await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const port=server.address().port;
-  const context=await browser.newContext({viewport:{width:1024,height:768}}),page=await context.newPage(),errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:'))external.push(r.url());});
+  const context=await browser.newContext({viewport:{width:1024,height:768}}),page=await context.newPage(),errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:'))external.push(r.url());});
   try{await page.goto(`http://127.0.0.1:${port}/games/relic-cabinet/index.html?lang=de`);await begin(page);await bounds(page,['.back','#tools','#submit']);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok((await page.locator('.back').getAttribute('href')).endsWith('/games.html?lang=de'));}finally{await context.close();await new Promise(resolve=>server.close(resolve));}
 });

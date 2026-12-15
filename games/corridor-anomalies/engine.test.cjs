@@ -164,3 +164,69 @@ test('all eight complete dictionaries include all 32 truthful anomaly descriptio
     for(let i=0;i<32;i++)assert.ok(dict['a'+i].length>4);
   }
 });
+
+const P=require('./patrol.js');
+test('Beyond 4096 classic actions the old replay is still playable',()=>{
+  let s=E.step(E.create(72),'begin');
+  for(let i=0;i<2100;i++)s=E.step(E.step(s,observe(s)==='forward'?'back':'forward'),'next');
+  assert.equal(s.mistakes,2100);
+  assert.deepEqual(E.restore(E.save(s)).state,s);
+  assert.equal(finishChapter(s).chapter,1);
+});
+test('72 motifs, 40 reversible pairs, each has a real difference at three times of day',()=>{
+  assert.equal(P.all.length,72);
+  assert.equal(new Set(P.all.map(a=>a.id)).size,72);
+  for(const [index,a] of P.all.entries()){
+    for(const dict of Object.values(locales))assert.ok(dict['a'+index].trim());
+    for(const period of [0,1,2])for(const mask of [0,4095]){
+      const c={chapter:a.chapter,mask,period,ids:[a.id]};
+      const base=P.model(c,true),actual=P.model(c);
+      assert.deepEqual(Object.keys(base).filter(k=>base[k]!==actual[k]),[a.feature]);
+      assert.notEqual(S.render(base),S.render(actual));
+      assert.doesNotMatch(S.render(actual),/undefined|NaN/);
+      if(index>=32)assert.equal(actual[a.feature],mask===0);
+    }
+  }
+});
+test('3,000 consecutive routes: all six stops, balanced periods, 0/1/2, all choices and full solves',()=>{
+  const seen=new Set();let rounds=0;
+  for(let seed=0;seed<3000;seed++){
+    let s=P.create(seed);
+    assert.deepEqual(s.route,P.create(seed).route);
+    assert.equal(new Set(s.route.map(r=>r.chapter)).size,6);
+    for(const p of [0,1,2])assert.equal(s.route.filter(r=>r.period===p).length,2);
+    for(const stop of s.route){
+      const deck=stop.rows.flat();
+      assert.equal(new Set(deck).size,deck.length);
+      assert.ok(stop.rows.some(row=>!row.length));
+      assert.ok(stop.rows.some(row=>row.length===2));
+      for(const id of deck)seen.add(id);
+      s=P.step(s,'begin');
+      for(const ids of stop.rows){
+        const c=P.card(s),base=P.model(c,true),actual=P.model(c);
+        const delta=Object.keys(base).filter(k=>base[k]!==actual[k]);
+        assert.equal(ids.length,delta.length);
+        for(const choice of P.answers)assert.equal(P.step(s,choice).last.correct,choice===P.answers[delta.length]);
+        s=P.step(P.step(s,P.answers[delta.length]),'next');rounds++;
+      }
+    }
+    assert.equal(s.phase,'victory');assert.equal(s.mistakes,0);
+    assert.throws(()=>P.step(s,'begin'));
+    if(seed%3===2){assert.equal(seen.size,72);seen.clear();}
+  }
+  console.log('Full patrol decisions checked',rounds);
+});
+test('All patrol checkpoints restore independently, damaged patrols do not execute arbitrary data',()=>{
+  const f=P.read(null);f.run=P.create(999999);f.active=true;
+  const check=()=>assert.deepEqual(P.read(P.save(f)),f);
+  check();
+  while(f.run.phase!=='victory'){
+    const s=f.run;
+    f.run=P.step(s,s.phase==='baseline'?'begin':s.phase==='feedback'?'next':'forward');
+    if(f.run.phase==='feedback'&&!f.run.last.correct)f.errors.push({...P.card(f.run),choice:'forward'});
+    check();
+  }
+  assert.throws(()=>P.create(-1));assert.throws(()=>P.create(1000000));
+  for(const item of [{run:{seed:1,actions:['pair']}},{errors:[{ids:['__proto__']}]},{notes:{'stars-1':{}}},{best:{x:88}}])
+    assert.equal(P.read(JSON.stringify({...JSON.parse(P.save(f)),...item})).corrupt,true);
+});

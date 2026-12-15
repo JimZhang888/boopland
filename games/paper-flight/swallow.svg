@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="184" viewBox="-85 -92 170 184">
+  <defs>
+    <linearGradient id="paper" x2=".8" y2=".6"><stop stop-color="#fffbea"/><stop offset=".6" stop-color="#f6e7ca"/><stop offset="1" stop-color="#c9ad89"/></linearGradient>
+    <linearGradient id="paint" x2=".4" y2="1"><stop stop-color="#548793"/><stop offset=".9" stop-color="#bddad4"/></linearGradient>
+    <pattern id="grain" width="6" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)"><path d="M1 0v4m2 1v3m2-7v1" stroke="#655044" opacity=".22" stroke-width=".85"/></pattern>
+  </defs>
+  <g stroke="#715745" stroke-width="1.65" stroke-linejoin="round">
+    <g id="fold">
+      <path fill="url(#paper)" d="M0-88L63 61 20 39 29 84 0 48Z"/>
+      <path fill="url(#paint)" d="M11-59L48 25 17 12Z"/>
+      <path fill="url(#paint)" d="M14 23L56 45 62 60 15 37Z"/>
+      <path fill="url(#grain)" d="M13-47L57 56 13 37Z"/>
+      <path fill="#689199" d="M6 4L28 82 0 46Z"/>
+      <path fill="#ad8765" d="M0-59L23 39 0 61Z"/>
+      <path fill="url(#paper)" d="M0-88L15 51 0 71Z"/>
+      <path fill="url(#grain)" d="M3-9L14 51 0 69Z"/>
+      <path stroke="#fff9de" d="M4-32L12 50 3 61"/>
+    </g>
+    <use href="#fold" transform="scale(-1 1)"/>
+    <path fill="url(#paint)" d="M0-15L7 26 0 33 -7 26Z"/>
+  </g>
+</svg>

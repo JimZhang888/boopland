@@ -1,0 +1,26 @@
+{
+  "description": "在礁石间藏好异形小船，轮流翻格找齐船队。可与好友同屏对局，或解开 12 道残局。",
+  "locales": {
+    "en": {
+      "description": "Hide shaped boats among reefs. Play the computer, pass the device to a friend or solve 12 puzzles."
+    },
+    "ja": {
+      "description": "岩をよけて船を隠し、交互にマスを開こう。ひとりでもふたりでも遊べる対戦と12の詰め問題。"
+    },
+    "ko": {
+      "description": "암초 사이에 다양한 모양의 배를 숨겨요. 컴퓨터나 친구와 번갈아 찾고 퍼즐 12개도 풀어 보세요."
+    },
+    "fr": {
+      "description": "Cachez vos bateaux entre les récifs. Jouez en solo, à deux sur le même écran ou relevez 12 défis."
+    },
+    "de": {
+      "description": "Verstecke Schiffe zwischen Riffen. Spiele gegen den Computer, zu zweit am selben Gerät oder löse 12 Rätsel."
+    },
+    "es": {
+      "description": "Esconde barcos de distintas formas entre arrecifes. Juega a solas, por turnos en pareja o resuelve 12 retos."
+    },
+    "pt-BR": {
+      "description": "Esconda barcos entre recifes. Jogue contra o computador, reveze com um amigo ou resolva 12 desafios."
+    }
+  }
+}

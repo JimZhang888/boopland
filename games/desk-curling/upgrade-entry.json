@@ -1,0 +1,12 @@
+{
+  "description": "轮流弹出三枚瓶盖，抢占靶心。双人同桌，或挑战三位电脑对手，练技巧、解残局、争夺课桌杯。",
+  "locales": {
+    "en": { "description": "Flick three caps each and finish closest to the center. Share a desk or face three computer rivals, try drills, solve puzzles and win the Desk Cup." },
+    "ja": { "description": "三つのふたを交互にはじいて中心を狙おう。ふたりで遊ぶほか、3タイプのコンピューター対戦や練習、詰め問題、机上杯も。" },
+    "ko": { "description": "병뚜껑 세 개씩 번갈아 튕겨 중앙을 차지하세요. 둘이 겨루거나 컴퓨터 상대 셋과 대결하고, 기술 훈련과 마지막 한 수, 책상 컵에 도전해요." },
+    "fr": { "description": "Trois capsules chacun pour finir au plus près du centre. Jouez à deux ou affrontez trois adversaires virtuels. Entraînez-vous, relevez les défis et gagnez la coupe." },
+    "de": { "description": "Schnippt je drei Deckel zur Mitte. Spielt zu zweit oder gegen drei Computergegner. Übe deine Technik, löse Rätsel und hol dir den Pokal." },
+    "es": { "description": "Lanza tres chapas y acaba más cerca del centro. Juega a dúo o contra tres rivales virtuales, practica, resuelve retos y gana la copa." },
+    "pt-BR": { "description": "Lance três tampinhas e fique mais perto do centro. Jogue em dupla ou contra três rivais virtuais, treine, resolva desafios e conquiste a copa." }
+  }
+}

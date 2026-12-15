@@ -112,10 +112,12 @@
         if (!item || r.case !== i || mismatch(D.cases[i], item, x.records.slice(0, i)).length ||
           D.cases[i].tools.some(t => !x.observations[item.id]?.includes(t))) return fallback();
       }
-      if (x.index < 24 && !tray(x.seed, x.index).includes(x.selected)) return fallback();
+      if (x.index < 24 ? !tray(x.seed, x.index).includes(x.selected) : x.selected!==null) return fallback();
+      if (x.status==='receipt' && x.selected!==x.records.at(-1).item) return fallback();
+      if (x.mistakes%6!==(6-x.trust)%6 || (x.status==='lost'&&x.mistakes===0)) return fallback();
       const clean = create(x.seed);
       for (const key of ['index','status','trust','mistakes','notes','hints','records','observations','identities','selected','ending']) clean[key] = clone(x[key]);
-      clean.activeTool = D.tools.includes(x.activeTool) ? x.activeTool : null;
+      clean.activeTool = D.tools.includes(x.activeTool) && x.observations[x.selected]?.includes(x.activeTool) ? x.activeTool : null;
       clean.feedback = x.status === 'receipt' ? { kind: 'success', item: x.records.at(-1).item } : null;
       return { state: clean, recovered: false };
     } catch { return fallback(); }

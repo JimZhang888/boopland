@@ -5,7 +5,7 @@
   function fraction(n, d = 1) {
     if (d === 0) return null;
     const divisor = gcd(n, d) || 1;
-    return { n: n / divisor * Math.sign(d), d: Math.abs(d) / divisor };
+    return { n: n / divisor * Math.sign(d) || 0, d: Math.abs(d) / divisor };
   }
   function calculate(a, b, operator) {
     switch (operator) {
@@ -33,6 +33,7 @@
     const result = {
       id: Math.max(...cards.map(card => card.id)) + 1,
       value,
+      tree: branch(first, second, operator),
       expression: `(${first.expression} ${symbol(operator)} ${second.expression})`
     };
     return {
@@ -76,7 +77,68 @@
     }
     return signature([2, 3, 4, 6]) === old ? [3, 3, 8, 8] : [2, 3, 4, 6];
   }
-  const api = Object.freeze({ fraction, calculate, format, isTwentyFour, symbol, operand, makeCards, combine, solve, newPuzzle });
+  // A leaf is its number. Ignore the order and grouping of like sums/products,
+  // without equating e.g. two different subtractions that give the same value.
+  const routeKey = card => card.tree?.key || card.expression;
+  function branch(first, second, op) {
+    const commutes = op === '+' || op === '*';
+    const parts = [first, second].flatMap(card =>
+      commutes && card.tree?.op === op ? card.tree.parts : [routeKey(card)]);
+    if (commutes) parts.sort();
+    return { op, parts, key: '(' + parts.join(op) + ')' };
+  }
+
+  function replay(numbers, moves) {
+    if (!Array.isArray(moves) || moves.length > 3) return null;
+    let cards = makeCards(numbers);
+    const history = [];
+    for (const m of moves) {
+      if (!Array.isArray(m) || m.length !== 3) return null;
+      const next = combine(cards, m[0], m[1], m[2]);
+      if (!next) return null;
+      history.push({ cards, step: next.step, result: next.result });
+      cards = next.cards;
+    }
+    return { cards, history };
+  }
+
+  function routes(cards) {
+    const found = new Map();
+    function visit(hand, steps, cost) {
+      if (hand.length === 1) {
+        if (!isTwentyFour(hand[0].value)) return;
+        const key = routeKey(hand[0]);
+        if (!found.has(key) || cost < found.get(key).cost)
+          found.set(key, {key, steps, cost, expression: hand[0].expression.slice(1,-1)});
+        return;
+      }
+      for (const a of hand) for (const b of hand) {
+        if (a === b) continue;
+        for (const op of (a.id < b.id ? '+*-/' : '-/')) {
+          const next = combine(hand, a.id, b.id, op);
+          if (!next) continue;
+          const v = next.result.value;
+          const weight = (v.d !== 1 ? 1000 : 0) + (v.n < 0 ? 100 : 0) +
+            (op === '/' ? 20 : op === '-' ? 5 : 0) + Math.abs(v.n) / (100 * v.d);
+          visit(next.cards, [...steps, next.step], cost + weight);
+        }
+      }
+    }
+    visit(cards, [], 0);
+    return [...found.values()].sort((a,b) => a.cost - b.cost);
+  }
+
+  // Same local date, same five hands on any device. No server clock required.
+  function daily(day, levels) {
+    let seed = 2166136261;
+    for (const c of day) seed = Math.imul(seed ^ c.charCodeAt(0), 16777619);
+    return levels.map(group => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return group[Math.floor(seed / 4294967296 * group.length)];
+    });
+  }
+
+  const api = Object.freeze({ fraction, calculate, format, isTwentyFour, symbol, operand, makeCards, combine, solve, newPuzzle, routes, routeKey, replay, daily });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.TwentyFour = api;
 })();

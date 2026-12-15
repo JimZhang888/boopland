@@ -1,0 +1,12 @@
+{
+  "description": "跟美侯、二候学认长牌，解残局，打双将轮庄赛。逐手复盘，看看换张牌能多听几张。",
+  "locales": {
+    "en": { "description": "Learn the cards, solve endgames and play a rotating-dealer match. Review each discard to find more winning draws." },
+    "ja": { "description": "牌の見分け方を学び、終盤問題や双将の連戦に挑戦。打牌を振り返り、待ちの広さを比べよう。" },
+    "ko": { "description": "장패를 익히고 끝내기 문제와 쌍장 연전에 도전하세요. 복기하며 버림패에 따른 대기 패 수를 비교해 보세요." },
+    "fr": { "description": "Apprenez à lire les cartes et résolvez des fins de manche. Après le tournoi, comparez les défausses du dernier jeu." },
+    "de": { "description": "Lerne die Langkarten kennen, löse Endspiele und spiele ein Turnier. Vergleiche danach deine Ablagen und Gewinnchancen." },
+    "es": { "description": "Aprende a leer las cartas, resuelve finales y disputa un torneo. Revisa tus descartes para encontrar más opciones de victoria." },
+    "pt-BR": { "description": "Aprenda a ler as cartas, resolva finais de rodada e dispute um torneio. Reveja os descartes e compare as saídas." }
+  }
+}

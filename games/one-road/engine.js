@@ -40,23 +40,6 @@
   });
   const create = level => ({ level, path: [level.start.slice()], won: false });
   const connected = state => state.level.houses.filter(h => state.path.some(p => same(h, p))).length;
-  function move(state, point) {
-    if (state.won) return { changed: false, reason: 'done' };
-    const last = state.path.at(-1);
-    if (same(last, point)) return { changed: false, reason: 'same' };
-    if (!point || !point.every(Number.isInteger) || point.some(v => v < 0 || v >= state.level.size)) return { changed: false, reason: 'outside' };
-    if (Math.abs(last[0] - point[0]) + Math.abs(last[1] - point[1]) !== 1) return { changed: false, reason: 'adjacent' };
-    if (same(point, state.path.at(-2))) {
-      state.path.pop();
-      return { changed: true, reason: 'undo' };
-    }
-    if (state.level.obstacles.some(o => same(o.position, point))) return { changed: false, reason: 'obstacle' };
-    if (state.path.some(p => same(p, point))) return { changed: false, reason: 'crossing' };
-    if (same(point, state.level.finish) && connected(state) !== state.level.houses.length) return { changed: false, reason: 'missing' };
-    state.path.push(point.slice());
-    state.won = same(point, state.level.finish);
-    return { changed: true, reason: state.won ? 'win' : 'move' };
-  }
   function undo(state) {
     if (state.path.length < 2) return false;
     state.path.pop(); state.won = false; return true;
@@ -66,7 +49,222 @@
     const extra = state.path.length - 1 - state.level.target;
     return extra <= 0 ? 3 : extra <= 2 ? 2 : 1;
   }
-  const api = { levels, create, move, undo, connected, stars, same, key, expand };
+  const winds = { '>':[1,0], '<':[-1,0], '^':[0,-1], v:[0,1] };
+  function parse(map, id) {
+    const rows = map.split('/');
+    const l = { id, size:rows.length, houses:[], numbers:[], obstacles:[], special:[] };
+    rows.forEach((row,y) => {
+      if (row.length !== rows.length) throw Error('Bad row ' + id);
+      [...row].forEach((c,x) => {
+        const p = [x,y];
+        if (c === 'S') l.start = p;
+        if (c === 'F') l.finish = p;
+        if (c === '#') l.obstacles.push({ position:p, type:['tree','water','rock'][(x+y*2+id+l.obstacles.length)%3] });
+        if (/[H1-9]/.test(c)) l.houses.push(p);
+        if (/[1-9]/.test(c)) l.numbers[Number(c)-1] = p;
+        if ('GK-|<>^v'.includes(c)) l.special.push({ position:p, kind:c });
+      });
+    });
+    return l;
+  }
+
+  // Board edges are directed. Move validation and search use the same edge rules.
+  function edge(a,b,dx,dy) {
+    if ((a === '-' || b === '-') && dy || (a === '|' || b === '|') && dx) return 'bridge';
+    if (winds[a] && !same(winds[a],[dx,dy])) return 'wind';
+    return '';
+  }
+  const isVisited = (s,p) => s.path.some(q => same(q,p));
+  const kind = (l,p) => l.special?.find(o => same(o.position,p))?.kind;
+  const collected = s => (s.level.special || []).filter(o => isVisited(s,o.position));
+  function reason(s,p) {
+    if (s.won) return 'done';
+    const l=s.level, last=s.path.at(-1);
+    if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isInteger) || p.some(v => v < 0 || v >= l.size)) return 'outside';
+    if (same(last,p)) return 'same';
+    const dx=p[0]-last[0], dy=p[1]-last[1];
+    if (Math.abs(dx)+Math.abs(dy) !== 1) return 'adjacent';
+    if (same(p,s.path.at(-2))) return 'undo';
+    if (l.obstacles.some(o => same(o.position,p))) return 'obstacle';
+    if (isVisited(s,p)) return 'crossing';
+    const a=kind(l,last), b=kind(l,p);
+    const block=edge(a,b,dx,dy);
+    if (block) return block;
+    if (b === 'G' && !collected(s).some(o=>o.kind==='K')) return 'locked';
+    const n=l.numbers?.findIndex(q=>same(p,q));
+    if (n>0 && !isVisited(s,l.numbers[n-1])) return 'order';
+    if (same(p,l.finish)) {
+      if (connected(s)!==l.houses.length) return 'missing';
+      if (l.special && collected(s).length!==l.special.length) return 'missMark';
+    }
+    return 'move';
+  }
+  function move(s,p) {
+    const why=reason(s,p);
+    if (why==='undo') { undo(s); return { changed:true, reason:why }; }
+    if (why!=='move') return { changed:false, reason:why };
+    s.path.push(p.slice());
+    s.won=same(p,s.level.finish);
+    return { changed:true, reason:s.won?'win':'move' };
+  }
+  function restore(l,path) {
+    if (!Array.isArray(path) || !path.length || path.length>l.size*l.size || !Array.isArray(path[0]) ||
+      path[0].length!==2 || !same(l.start,path[0])) return null;
+    const s=create(l);
+    for (const p of path.slice(1)) {
+      if (reason(s,p)!=='move') return null;
+      move(s,p);
+    }
+    return s;
+  }
+  // Enumerate simple paths on these small, bounded maps once. Retain all lengths
+  // for prefix hints, not just ties at the global minimum.
+  const cache = new WeakMap();
+  function routes(l) {
+    if (cache.has(l)) return cache.get(l);
+    const n=l.size, ix=([x,y])=>y*n+x;
+    const cells=Array.from({length:n*n},(_,i)=>[i%n,Math.floor(i/n)]);
+    const used=new Uint8Array(cells.length), required=used.slice(), before=new Int16Array(cells.length).fill(-1);
+    const types=[];
+    for (const p of l.houses) required[ix(p)]=1;
+    for (const o of l.obstacles) used[ix(o.position)]=1;
+    for (const {position,kind} of l.special||[]) {
+      types[ix(position)]=kind;
+      required[ix(position)]=1;
+    }
+    if (types.includes('G')) before[types.indexOf('G')]=types.indexOf('K');
+    l.numbers?.forEach((p,i)=>{ if(i) before[ix(p)]=ix(l.numbers[i-1]); });
+    const adjacent=cells.map(([x,y],i)=>Object.values(winds).flatMap(([dx,dy])=>{
+      const a=x+dx,b=y+dy,j=b*n+a;
+      return a>=0 && b>=0 && a<n && b<n && !edge(types[i],types[j],dx,dy) ? [j] : [];
+    }));
+    const end=ix(l.finish), path=[], all=[];
+    function walk(i,left) {
+      if (i===end) {
+        if (!left) all.push([...path,cells[i]]);
+        return;
+      }
+      path.push(cells[i]); used[i]=1;
+      for (const j of adjacent[i]) {
+        if (!used[j] && (before[j]===-1 || used[before[j]])) walk(j,left-required[j]);
+      }
+      path.pop(); used[i]=0;
+    }
+    walk(ix(l.start),required.reduce((a,b)=>a+b,0));
+    all.sort((a,b)=>a.length-b.length);
+    cache.set(l,all);
+    return all;
+  }
+  function solve(l) {
+    const all=routes(l);
+    l.solution=all[0];
+    l.target=(l.solution?.length || 0)-1;
+    return l;
+  }
+  function advice(s) {
+    let paths=routes(s.level), i=1;
+    for (; i<s.path.length; i++) {
+      const rest=paths.filter(path=>same(path[i],s.path[i]));
+      if (!rest.length) break;
+      paths=rest;
+    }
+    return { back:s.path.length-i, route:paths[0], best:paths[0].length-1 };
+  }
+  const maps = [
+    // Bell lane
+    'S..2F/.#.#./1..../.#.../..H..',
+    '..1..S/.##.../H...#./.#.2../...#../F.H.3.',
+    'H...../.#.S#./.2...1/..F.../...#../..3.H.',
+    '1.2.H../.#.#.#./.....#./.#.S.#./H..#..3/.#...#./..4...F',
+    // Locksmith quarter
+    'S..GF/.#.../...H./...#./K..H.',
+    '.K...H/.##.#./H...#./..#..G/.#..../S...HF',
+    '..H.../.#..#./.G#..K/F..#../....#./.H.S.H',
+    'H.....K/.#...#./..H#.../.#.S.#./..#..H./.#..#../F.G...H',
+    // Wind passes
+    'S.>../...#./H...H/.#.#./.F...',
+    '..H..F/.#..#./.v..../..#..H/.#..^./S..H..',
+    'H..>../.#.#.H/..#.../S..v#./.#..../..H..F',
+    '..H...F/...#.#./...<..H/.#..#../H..#.^./.#...#./S..>..H',
+    // Mill bridges
+    'S..H./...../..-../.#.../H...F',
+    '..H..S/.#..#./|....H/..#.../.#..#./..H-.F',
+    'H..#../....H./..-.|#/.#..../S..#../..H..F',
+    'S..H..F/.....#./.|.#..|/..#.#../H..-..H/.#...#./..H....',
+    // Ferry markets
+    'S..#..K/.#..1#./..H#.../.#...#./...G..2/.#..#../H..3..F',
+    'S..>.H./.#..#../.2...1./..F#.#./.#...<./...#.../.H..3..',
+    '......H/K..#.#./..-..#./H.#.S../.#..#.G/..|.#../H....F.',
+    'F..#..H/.#.-.#./..H...^/.#...#./....-../.#...#./H..<..S',
+    // Summit loop
+    'S..1..K/.#...#./..H#.../.#.G.#./..#..2./.#...#./.3.>.F.',
+    '..H..1./.#..#../.2..-.#/..F#.../....#v./...-.../S...3.H',
+    'H....K./.#..#../..-..#./.#.S..v/.G..#../.#.#..|/F..H..H',
+    'S..1..K/....#../.|.#..2/..H.G#./.#..#../...#.v./3..-..F'
+  ];
+  maps.forEach((map,i)=>levels.push(solve(parse(map,i+13))));
+
+  // An extra stop outside every shortest road creates a new, longer optimum.
+  // Prefer stops that still leave room for all three star bands.
+  function detours(l) {
+    const lengths=new Map();
+    for (const path of routes(l)) for (const p of path) {
+      if (!lengths.has(p)) lengths.set(p,new Set());
+      lengths.get(p).add(path.length-1);
+    }
+    return [...lengths].filter(([,s])=>!s.has(l.target)).map(([point,s])=>{
+      const target=Math.min(...s);
+      return { point, target, bands:s.has(target+2) && s.size>=3 };
+    }).sort((a,b)=>Number(b.bands)-Number(a.bands) || b.target-a.target);
+  }
+  const extras=new WeakMap();
+  function bonus(l) {
+    if (!extras.has(l)) extras.set(l,solve({ ...l, bonus:true,
+      special:[...l.special||[],{ kind:'P', position:detours(l)[0].point }] }));
+    return extras.get(l);
+  }
+  // Local calendar day. Choose a proven detour and relocate an unnumbered
+  // house onto it. The same witness guarantees that the new map is soluble.
+  function daily(day) {
+    let seed=Date.parse(day+'T00:00:00Z')/86400000;
+    const round=Math.floor(seed/24);
+    const pick=list=>{
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      return list[Math.floor(seed/4294967296*list.length)];
+    };
+    const base=levels[12+((seed%24)+24)%24];
+    const stop=pick(detours(base)).point;
+    const witness=pick(routes(base).filter(path=>path.includes(stop)));
+    const free=witness.filter(p=>!same(p,stop) && !same(p,base.start) && !same(p,base.finish)
+      && !kind(base,p) && !base.houses.some(h=>same(h,p)));
+    const ordinary=base.houses.filter(h=>!base.numbers.some(q=>same(h,q)));
+    const removed=pick(ordinary);
+    const relocated=pick(free);
+    const houses=[...base.houses.filter(h=>h!==removed),relocated];
+    // After all eight orientations, add a second call along the same road
+    // before repeating the orientation cycle.
+    if(round&8) houses.push(pick(free.filter(p=>p!==relocated)));
+    const turns=round&3, flip=!!(round&4);
+    function transform([x,y]) {
+      const end=base.size-1;
+      if (flip) x=end-x;
+      for(let i=0;i<turns;i++) [x,y]=[end-y,x];
+      return [x,y];
+    }
+    function rotate(c) {
+      if ('-|'.includes(c) && turns%2) return c==='-'?'|':'-';
+      if (!winds[c]) return c;
+      const cycle='>v<^';
+      if (flip && winds[c][0]) c=c==='>'?'<':'>';
+      return cycle[(cycle.indexOf(c)+turns)%4];
+    }
+    return solve({ id:base.id, date:day, size:base.size, start:transform(base.start), finish:transform(base.finish),
+      houses:houses.map(transform), numbers:base.numbers.map(transform),
+      obstacles:base.obstacles.map(o=>({type:o.type, position:transform(o.position)})),
+      special:[...base.special,{kind:'P',position:stop}].map(o=>({kind:rotate(o.kind),position:transform(o.position)}))
+    });
+  }
+  const api = { levels, create, move, undo, connected, stars, same, key, expand, routes, parse, advice, reason, kind, collected, restore, winds, isVisited, daily, bonus };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.OneRoad = api;
 })(typeof window === 'undefined' ? globalThis : window);

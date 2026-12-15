@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4efdf">
   <title data-i18n="echo-maze.title">回声迷宫</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="8"></script>
   <link rel="icon" href="./bat.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -14,10 +14,18 @@
   <script defer src="../../i18n.js"></script>
   <script defer src="./words.js"></script>
   <script defer src="./maps.js"></script>
+  <script defer src="./surveys.js"></script>
+  <script defer src="./logbook.js"></script>
   <script defer src="./maze.js"></script>
   <script defer src="./chart.js"></script>
   <script defer src="./game.js"></script>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-3 10 0 5-3 10 0v15q-5-3-10 0-5-3-10 0zM12 5v15M5 9q2-1 4 0m6 0q2-1 4 0"/></symbol>
+    <symbol id="day" viewBox="0 0 24 24"><path d="M4 5h16l1 16H3zM7 3v5m10-5v5M4 10h16m-8 2 1 2 2 .6-2 1.4-1 2-1-2-2-1.4 2-.6z"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3l15 5-15 6zm-3-1h7"/></symbol>
+    <symbol id="trail" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18h9c5 0 5-6 0-6H8C3 12 3 5 8 5h9"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12q11-15 22 0-11 15-22 0z"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
     <symbol id="back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17"/></symbol>
     <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13-1q5 4 0 8m3-11q7 7 0 14"/></symbol>
     <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0 6 6m0-6-6 6"/></symbol>
@@ -33,36 +41,45 @@
 
   <main class="shell">
     <nav class="nav">
-      <a class="back" href="../../games.html"><svg class="icon"><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+      <a data-i18n-label="common.back" class="back" href="../../games.html"><svg class="icon"><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
       <div class="tools">
-        <button id="audio" class="utility"><svg class="icon"><use href="#sound"/></svg></button>
+        <button class="utility" id="aid" data-i18n-label="echo-maze.hint" data-i18n-title="echo-maze.hint"><svg class="icon"><use href="#eye"/></svg></button><button class="utility" id="pause" data-i18n-label="echo-maze.pause" data-i18n-title="echo-maze.pause"><svg class="icon"><use href="#stop"/></svg></button><button id="audio" class="utility"><svg class="icon"><use href="#sound"/></svg></button>
         <button id="restart" class="utility" data-i18n-label="echo-maze.restart" data-i18n-title="echo-maze.restart"><svg class="icon"><use href="#retry"/></svg></button>
         <button id="help-button" class="utility" data-i18n-label="echo-maze.help" data-i18n-title="echo-maze.help"><svg class="icon"><use href="#help"/></svg></button>
       </div>
     </nav>
     <header class="mast">
-      <div><h1 data-i18n="echo-maze.title">回声迷宫</h1>
-        <p data-i18n="echo-maze.sub">循着回声，带小蝙蝠飞出黑暗。</p></div>
       <div class="bat-print" aria-hidden="true"><img src="./wing.webp" alt=""></div>
+      <div class="heading"><h1 data-i18n="echo-maze.title">回声迷宫</h1>
+        <p data-i18n="echo-maze.sub"></p></div>
+      <div class="modes"><button class="utility" id="atlas" data-i18n-label="echo-maze.atlas" data-i18n-title="echo-maze.atlas"><svg class="icon"><use href="#book"/></svg><span data-i18n="echo-maze.atlas"></span></button><button class="utility" id="daily" data-i18n-label="echo-maze.daily" data-i18n-title="echo-maze.daily"><svg class="icon"><use href="#day"/></svg><span data-i18n="echo-maze.daily"></span></button></div>
     </header>
 
     <div class="spread">
       <section class="plate">
         <div class="plate-head">
           <div class="chapter"><span class="folio" id="folio"></span><h2 id="room"></h2></div>
-          <progress id="progress" aria-hidden="true"></progress>
+          <div id="tasks"></div><progress id="progress" aria-hidden="true"></progress>
         </div>
-        <div class="mapbox"><canvas id="map" role="img"></canvas></div>
+        <div class="mapbox"><canvas id="map" role="img"></canvas><div id="meter"></div></div>
         <div class="plate-foot">
-          <div class="legends">
-            <span><svg class="icon"><use href="#tinybat"/></svg><b data-i18n="echo-maze.bat">小蝙蝠</b></span>
-            <span><svg class="icon wall"><use href="#wall"/></svg><b data-i18n="echo-maze.rock">岩壁</b></span>
-            <span><svg class="icon gate"><use href="#door"/></svg><b data-i18n="echo-maze.exit">出口</b></span>
+          <div class="actions"><button class="utility" id="mark" data-i18n-label="echo-maze.mark" data-i18n-title="echo-maze.mark"><svg class="icon"><use href="#flag"/></svg><span data-i18n="echo-maze.mark"></span></button><button class="utility" id="review" data-i18n-label="echo-maze.review" data-i18n-title="echo-maze.review"><svg class="icon"><use href="#trail"/></svg><span data-i18n="echo-maze.review"></span></button></div><div class="legends">
+            <span><svg class="icon"><use href="#tinybat"/></svg><b data-i18n="echo-maze.bat"></b></span>
+            <span><svg class="icon wall"><use href="#wall"/></svg><b data-i18n="echo-maze.rock"></b></span>
+            <span><svg class="icon gate"><use href="#door"/></svg><b data-i18n="echo-maze.exit"></b></span>
           </div>
           <div class="steps"><svg class="icon"><use href="#foot"/></svg><span id="steps"></span></div>
         </div>
       </section>
 
+      <section id="track" hidden>
+        <h2 id="track-title"></h2>
+        <output id="position"></output>
+        <input id="slider" type="range" min="0" value="0" step="1" data-i18n-label="echo-maze.review">
+        <div class="jump"><button id="prev">−</button><button id="play">▶</button><button id="forward">+</button></div>
+        <button id="compare"></button><button id="close-track" class="primary" data-i18n="echo-maze.back"></button>
+        <p data-i18n="echo-maze.trace"></p>
+      </section>
       <section class="controls">
         <div class="bearing">
           <div class="compass" aria-hidden="true">
@@ -94,10 +111,15 @@
 
   <dialog id="sheet" aria-labelledby="sheet-title">
     <div class="sheet-inner">
-      <svg class="sheet-symbol icon" aria-hidden="true"><use href="#door"/></svg>
-      <h2 id="sheet-title"></h2><p id="sheet-body"></p>
-      <button class="primary" id="proceed"></button>
-      <a class="sheet-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      <div class="sheet-content">
+        <div id="stamp"><img src="./wing.webp" alt=""><img src="./arch.webp" alt=""></div>
+        <h2 id="sheet-title"></h2>
+        <div id="tabs"></div>
+        <div id="sheet-body"></div>
+        <div id="extra"></div>
+      </div>
+      <div class="sheet-nav"><button class="primary" id="proceed"></button>
+      <a class="sheet-back" href="../../games.html" data-i18n="common.back">返回大厅</a></div>
     </div>
   </dialog>
 </body>

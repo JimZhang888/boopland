@@ -1,0 +1,26 @@
+{
+  "description": "看准起手排三招，踩星隔格得分。挑战四位纸偶，改招复盘。",
+  "locales": {
+    "en": {
+      "description": "Read the opener, plan three moves and use star tiles to score from afar. Face four paper rivals and replay your choices."
+    },
+    "ja": {
+      "description": "初手を読んで三手を組み、星のマスから遠くをタッチ。四人の紙人形に挑み、手を変えて振り返ろう。"
+    },
+    "ko": {
+      "description": "첫 수를 읽고 세 수를 짜세요. 별 칸을 활용해 종이 인형 넷에 도전하고 다른 수도 복기해 보세요."
+    },
+    "fr": {
+      "description": "Lisez le premier geste, préparez trois coups et profitez des étoiles. Défiez quatre rivaux de papier et revoyez vos choix."
+    },
+    "de": {
+      "description": "Lies den ersten Zug und plane drei Schritte. Nutze Sternfelder, fordere vier Papierfiguren heraus und teste Varianten."
+    },
+    "es": {
+      "description": "Lee el inicio y planea tres pasos. Usa las casillas de estrella, reta a cuatro figuras de papel y revisa tus jugadas."
+    },
+    "pt-BR": {
+      "description": "Leia o primeiro passo e planeje três jogadas. Use as casas com estrela, desafie quatro figuras de papel e reveja suas escolhas."
+    }
+  }
+}

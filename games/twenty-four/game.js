@@ -1,185 +1,461 @@
 (() => {
   'use strict';
-  const engine = window.TwentyFour;
-  const i18n = window.BooplandI18n;
-  const t = (key, values) => i18n.t(`twentyFour.${key}`, values);
-  const byId = id => document.getElementById(id);
-  const cardContainer = byId('cards');
-  const dialog = byId('dialog');
-  let numbers = [];
-  let cards = [];
-  let history = [];
-  let selected = [];
-  let solved = 0;
-  let credited = false;
-  let statusKey = 'ready';
-  let statusValues = {};
-  let dialogKind = '';
-  let hint = null;
+  const E=window.TwentyFour, M=window.Practice, I=window.BooplandI18n;
+  const $=id=>document.getElementById(id), t=(key,values)=>I.t('twentyFour.'+key,values);
+  const dialog=$('dialog'), content=$('dialog-content');
+  const ops=[...document.querySelectorAll('[data-operator]')];
+  const el=(tag,text,cls='')=>{
+    const node=document.createElement(tag);
+    node.className=cls;
+    if (text!=null) node.textContent=text;
+    return node;
+  };
+  const button=(label,fn,cls='')=>{
+    const b=el('button',label,cls);
+    b.addEventListener('click',fn);
+    return b;
+  };
+  const pad=n=>String(n).padStart(2,'0');
+  const clock=ms=>pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60);
+  const nums=ns=>ns.join(' · ');
+  const chapter=id=>Math.floor(id/32);
+  const title=i=>t('topic'+i);
+  const daily=()=>s.mode==='daily';
+  const finished=()=>daily()&&s.daily.results.length===5;
+  const round=()=>daily()?s.daily.round:s[s.mode];
+  const handId=()=>M.index.get(M.sig(round().numbers));
+  const board=()=>E.replay(round().numbers,round().moves);
+  const focus=id=>$(id)?.focus({preventScroll:true});
+  let s, panel='', param={}, notice='', transient=false;
+  try {s=M.restore(JSON.parse(localStorage.getItem(M.key)));}
+  catch {s=M.restore();}
 
-  function setStatus(key, values = {}) {
-    statusKey = key;
-    statusValues = values;
+  let last=performance.now(), lastSaved=0;
+  function tick(){
+    const now=performance.now();
+    if (!document.hidden && !dialog.open && !finished() && round().moves.length<3)
+      round().elapsed+=Math.max(0,Math.round(now-last));
+    last=now;
   }
-
-  function renderCards() {
-    // Reuse buttons while selecting so keyboard focus stays on the chosen card.
-    const current = new Map([...cardContainer.children].map(button => [Number(button.dataset.card), button]));
-    for (const button of current.values()) if (!cards.some(card => card.id === Number(button.dataset.card))) button.remove();
-    cards.forEach((card, index) => {
-      let button = current.get(card.id);
-      if (!button) {
-        button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'number-card';
-        button.dataset.card = card.id;
-        const order = document.createElement('span');
-        order.className = 'card-order';
-        order.setAttribute('aria-hidden', 'true');
-        const value = document.createElement('span');
-        value.className = 'card-value';
-        value.setAttribute('aria-hidden', 'true');
-        button.append(order, value);
-        button.addEventListener('click', () => selectCard(card.id));
-        cardContainer.append(button);
+  function save(){
+    lastSaved=performance.now();
+    try {localStorage.setItem(M.key,JSON.stringify(s));}
+    catch {transient=true;}
+  }
+  function updateGoal(){
+    const r=round(), id=handId(), group=chapter(id);
+    $('chapter').textContent=s.mode==='train'?title(group):t(s.mode);
+    const penalty=M.penalty(r);
+    $('goal-title').textContent=daily()?
+      (finished()?t('result'):((s.daily.results.length+1)+'/5  ·  '+clock(M.total(s.daily.results).time+r.elapsed)+(penalty?'  +'+penalty+'s':''))):
+      s.mode==='train'?(group+1)+' – '+pad(id%32+1)+' / '+M.levels[group].length:
+      s.mode==='review'?t('pending',{n:s.errors.length}):t('solved',{count:s.solved});
+  }
+  function renderCards(cards){
+    const container=$('cards'), r=round();
+    const old=new Map([...container.children].map(b=>[+b.dataset.card,b]));
+    for (const [id,b] of old) if (!cards.some(c=>c.id===id)) b.remove();
+    cards.forEach(({id,value},i)=>{
+      let b=old.get(id);
+      if (!b) {
+        b=button('',()=>choose(id),'number-card'+(id>4?' merge':''));
+        b.dataset.card=id;
       }
-      const order = selected.indexOf(card.id);
-      const value = engine.format(card.value);
-      button.setAttribute('aria-pressed', String(order !== -1));
-      button.setAttribute('aria-label', t(order === -1 ? 'card' : 'selectedCard', { index: index + 1, value, order: order + 1 }));
-      button.disabled = cards.length === 1;
-      button.children[0].textContent = order === -1 ? '·' : String(order + 1).padStart(2, '0');
-      button.children[1].textContent = value;
-      button.children[1].classList.toggle('long', value.length > 3);
+      // Undo may restore a lower id before an existing card.
+      if (container.children[i]!==b) container.insertBefore(b,container.children[i]||null);
+      const order=r.selected.indexOf(id), v=E.format(value);
+      b.disabled=cards.length===1||finished();
+      b.setAttribute('aria-pressed',String(order!==-1));
+      b.setAttribute('aria-label',t(order<0?'card':'selectedCard',{value:v,index:i+1,order:order+1}));
+      b.setAttribute('aria-keyshortcuts',String(i+1));
+      const face=el('span',null,'card-value');
+      if (value.d!==1) {
+        face.classList.add('fraction');
+        face.append(el('span',value.n),el('span',value.d));
+      } else {
+        face.textContent=v;
+        if (v.length>=4) face.classList.add('long');
+      }
+      b.replaceChildren(el('span',order+1,'card-order'),face,el('span',i+1,'position'));
     });
   }
-
-  function render() {
-    renderCards();
-    const chosen = selected.map(id => cards.find(card => card.id === id));
-    byId('selection').textContent = chosen.length === 2
-      ? t('selected', { first: engine.operand(chosen[0].value), second: engine.operand(chosen[1].value) })
-      : chosen.length === 1 ? t('pickSecond', { value: engine.format(chosen[0].value) }) : t('pickTwo');
-    if (cards.length === 1) byId('selection').textContent = `${engine.format(cards[0].value)} ${engine.isTwentyFour(cards[0].value) ? '= 24 ✓' : '≠ 24'}`;
-    byId('swap').disabled = chosen.length !== 2;
-    document.querySelectorAll('[data-operator]').forEach(button => { button.disabled = chosen.length !== 2; });
-    byId('undo').disabled = history.length === 0;
-    byId('reset').disabled = history.length === 0 && selected.length === 0;
-    byId('original').textContent = t('original', { numbers: numbers.join(' · ') });
-    byId('solved').textContent = t('solved', { count: solved });
-    byId('history').replaceChildren(...Array.from({ length: 3 }, (_, index) => {
-      const item = document.createElement('li');
-      item.textContent = history[index]?.step.text || '· · ·';
-      if (!history[index]) { item.className = 'empty'; item.setAttribute('aria-hidden', 'true'); }
-      return item;
-    }));
-    byId('status').textContent = t(statusKey, statusValues);
-    byId('status').className = `status ${statusKey === 'win' ? 'success' : ['zero', 'missed', 'noPath'].includes(statusKey) ? 'notice' : ''}`;
-    if (dialog.open) renderDialog();
+  function render(){
+    const r=round(), {cards,history}=board(), selected=r.selected.map(id=>cards.find(c=>c.id===id));
+    const end=cards.length===1, win=end&&E.isTwentyFour(cards[0].value);
+    document.body.dataset.mood=win?'win':end?'miss':selected.length?'pick':'idle';
+    document.body.dataset.timed=String(daily()&&!finished());
+    for(const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed',String(s.mode===b.id));
+    $('count').textContent=s.errors.length||'';
+    updateGoal();
+    renderCards(cards);
+    $('selection').textContent=end?(E.format(cards[0].value)+(win?' = 24 ✓':' ≠ 24')):
+      selected.length===2?t('selected',{first:E.operand(selected[0].value),second:E.operand(selected[1].value)}):
+      selected.length?t('pickSecond',{value:E.format(selected[0].value)}):t('pickTwo');
+    $('another').hidden=!win||daily()||E.routes(E.makeCards(r.numbers)).length<2;
+    $('selection').hidden=!$('another').hidden;
+    $('swap').disabled=selected.length!==2||finished();
+    ops.forEach(b=>{
+      b.disabled=$('swap').disabled;
+      b.textContent=E.symbol(b.dataset.operator);
+      if(!b.disabled){
+        const v=E.calculate(selected[0].value,selected[1].value,b.dataset.operator);
+        const result=v?E.format(v):'—';
+        b.append(el('small',result,result.length>4?'wide':''));
+        b.setAttribute('aria-label',t(b.dataset.i18nLabel)+'  '+result);
+      }
+    });
+    $('undo').disabled=finished()||!r.moves.length;
+    $('reset').disabled=finished()||(!r.moves.length&&!r.selected.length);
+    $('original').textContent=t('original',{numbers:nums(r.numbers)});
+    $('history').replaceChildren(...[0,1,2].map(i=>el('li',history[i]?.step.text||'· · ·',history[i]?'':'empty')));
+    const kind=notice||(finished()?'result':win?'win':end?'missed':selected.length===2?'chooseOperator':
+      history.length?'continue':s.mode==='train'?'lesson'+chapter(handId()):'goalShort');
+    $('status').textContent=t(kind,{value:E.format(cards[0].value)});
+    $('status').className=win?'success':end||notice==='zero'?'notice':'';
+    const mark=s.marks[M.sig(r.numbers)];
+    $('solved').textContent=win?t('found',{n:mark?.keys.length||1}):t('solved',{count:s.solved});
+    $('next').textContent=(finished()?t('result'):daily()?t('skip'):s.mode==='review'&&!s.errors.length?t('train'):t('next'))+' →';
+    $('hint').disabled=finished();
+    for (const b of document.querySelectorAll('button[data-i18n-label]')) b.title=t(b.dataset.i18nLabel);
+    if(dialog.open) paintPanel();
+  }
+  function commit(msg=''){
+    notice=msg;
+    save();render();
+  }
+  function choose(id){
+    const r=round();
+    if(finished()||r.moves.length===3) return;
+    const a=r.selected;
+    r.selected=a.includes(id)?a.filter(k=>k!==id):a.length===2?[id]:[...a,id];
+    commit();
+  }
+  function apply(op){
+    const r=round();
+    if(finished()||r.selected.length!==2)return;
+    const [a,b]=r.selected;
+    if(!E.combine(board().cards,a,b,op))return commit('zero');
+    tick();
+    r.moves.push([a,b,op]);
+    r.selected=[];
+    if(r.moves.length===3){
+      const done=board();
+      M.finish(s,r,done);
+      if(daily() && M.won(done)){
+        save();
+        render();
+        return open(finished()?'result':'leg',{r});
+      }
+    }
+    commit();
+    if (r.moves.length===3) focus(M.won(board())?'next':'undo');
+    else $('cards').lastChild.focus({preventScroll:true});
+  }
+  function rewind(n){
+    if(finished())return;
+    tick();
+    round().moves.length=n;
+    round().selected=[];
+    commit();
+    $('cards').firstChild.focus({preventScroll:true});
+  }
+  function switchTo(mode,r){
+    tick();
+    if(dialog.open)close();
+    if(r) s[mode]=r;
+    s.mode=mode;
+    commit();
+  }
+  function next(){
+    switch(s.mode){
+      case 'free':return switchTo('free',M.fresh(E.newPuzzle(s.free.numbers)));
+      case 'train':{
+        const id=handId()+1;
+        if(id===M.bank.length)return open('train',{group:0,page:0});
+        return switchTo('train',M.fresh(M.bank[id]));
+      }
+      case 'review':{
+        if(!s.errors.length)return switchTo('train');
+        const i=s.errors.findIndex(e=>M.sig(e.numbers)===M.sig(s.review.numbers));
+        return switchTo('review',M.fresh(s.errors[(i+1)%s.errors.length].numbers));
+      }
+      case 'daily':return open(finished()?'result':'skip');
+    }
   }
 
-  function selectCard(id) {
-    if (cards.length === 1) return;
-    if (selected.includes(id)) selected = selected.filter(value => value !== id);
-    else selected = selected.length === 2 ? [id] : [...selected, id];
-    setStatus(selected.length === 2 ? 'chooseOperator' : history.length ? 'continue' : 'ready');
-    render();
+  function add(...items){content.append(...items);}
+  const p=(text,cls)=>add(el('p',text,cls));
+  const action=(name,fn,cls='primary')=>add(button(t(name),fn,cls));
+  function item(name,v){
+    const line=el('div',null,'record');
+    line.append(el('span',name),el('b',v));
+    add(line);
   }
-
-  function operate(operator) {
-    if (selected.length !== 2) return;
-    const next = engine.combine(cards, selected[0], selected[1], operator);
-    if (!next) { setStatus('zero'); render(); return; }
-    history.push({ cards, step: next.step });
-    cards = next.cards;
-    selected = [];
-    if (cards.length === 1) {
-      if (engine.isTwentyFour(cards[0].value)) {
-        if (!credited) { solved++; credited = true; }
-        setStatus('win');
-      } else setStatus('missed', { value: engine.format(cards[0].value) });
-    } else setStatus('continue');
-    render();
-    if (cards.length === 1) byId(statusKey === 'win' ? 'next' : 'undo').focus({ preventScroll: true });
-    else cardContainer.querySelector(`[data-card="${next.result.id}"]`).focus({ preventScroll: true });
+  function row(...children){
+    const line=el('div',null,'row');
+    line.append(...children);
+    add(line);
   }
-
-  function restart() {
-    cards = engine.makeCards(numbers);
-    history = [];
-    selected = [];
-    setStatus('ready');
-    render();
-  }
-
-  function newPuzzle() {
-    numbers = engine.newPuzzle(numbers);
-    credited = false;
-    restart();
-  }
-
-  function renderDialog() {
-    const content = byId('dialog-content');
-    content.replaceChildren();
-    const paragraph = (key, values, className) => {
-      const node = document.createElement('p');
-      node.textContent = t(key, values);
-      if (className) node.className = className;
-      content.append(node);
+  function arrows(label,change){
+    const arrow=dir=>{
+      const b=button(dir<0?'‹':'›',()=>change(dir),'arrow');
+      b.setAttribute('aria-label',t(dir<0?'prevPage':'nextPage'));
+      return b;
     };
-    byId('dialog-title').textContent = t(dialogKind === 'rules' ? 'rules' : dialogKind === 'answer' ? 'answer' : 'hintTitle');
-    if (dialogKind === 'rules') ['rule1', 'rule2', 'rule3'].forEach(key => paragraph(key));
-    if (dialogKind === 'answer') {
-      paragraph('answerIntro');
-      const list = document.createElement('ol');
-      list.className = 'solution';
-      engine.solve(engine.makeCards(numbers)).forEach(step => {
-        const item = document.createElement('li');
-        item.textContent = step.text;
-        list.append(item);
-      });
-      content.append(list);
-      paragraph('answerNote', {}, 'solution-note');
+    row(arrow(-1),el('strong',label),arrow(1));
+  }
+  function steps(list){
+    const ol=el('ol',null,'solution');
+    for(const step of list) ol.append(el('li',step.text));
+    add(ol);
+  }
+  function open(kind,values={}){
+    tick();
+    panel=kind;param=values;
+    paintPanel();
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+    focus('close-dialog');
+  }
+  function close(){
+    dialog.close();panel='';last=performance.now();
+  }
+  function training(group=chapter(M.index.get(M.sig(s.train.numbers))),page=0){
+    const list=M.levels[group];
+    const done=list.filter(ns=>s.marks[M.sig(ns)]).length;
+    arrows((group+1)+' · '+title(group)+'  '+done+'/'+list.length,dir=>open('train',{group:(group+dir+5)%5,page:0}));
+    p(t('lesson'+group));
+    const grid=el('div',null,'levels');
+    list.slice(page*16,page*16+16).forEach((ns,i)=>{
+      const id=M.sig(ns),mark=s.marks[id], current=id===M.sig(s.train.numbers);
+      const b=button(pad(page*16+i+1)+(mark?mark.clean?' ★':' ✓':''),()=>switchTo('train',current&&s.train.moves.length<3?null:M.fresh(ns)),
+        [mark?'done':'',current?'current':''].join(' '));
+      b.title=nums(ns);b.setAttribute('aria-label',b.textContent+' · '+b.title);
+      grid.append(b);
+    });
+    add(grid);
+    if(list.length>16)arrows(page===0?'01 – 16':'17 – 32',()=>open('train',{group,page:1-page}));
+    p(t('marks'),'note');
+    if(s.mode!=='train')action('resume',()=>switchTo('train'));
+  }
+  function review(){
+    p(t('fixRule'));
+    if(!s.errors.length)return p(t('empty'),'formula');
+    for(const e of s.errors) {
+      const entry=button(nums(e.numbers),()=>switchTo('review',M.fresh(e.numbers)),'entry');
+      entry.append(el('span','× '+e.count+'   ›'));
+      const last=s.recent.find(r=>M.sig(r.numbers)===M.sig(e.numbers)&&!M.won(E.replay(r.numbers,r.moves)));
+      if(!last) {add(entry);continue;}
+      const list=el('div',null,'list');
+      const c=E.replay(last.numbers,last.moves).cards[0];
+      list.append(entry,el('span',c.expression.slice(1,-1)+' = '+E.format(c.value)+' ≠ 24','note'));
+      add(list);
     }
-    if (dialogKind === 'hint') {
-      if (hint === null) paragraph('noPath');
-      else if (!hint.length) paragraph('solvedHint');
-      else paragraph('hintStep', { step: hint[0].text });
+  }
+  function stats(){
+    if(transient)p(t('offline'),'note');
+    item(t('train'),M.bank.filter(ns=>s.marks[M.sig(ns)]).length+' / '+M.bank.length);
+    item(t('solved',{count:s.solved}),t('clean',{n:s.clean}));
+    item(t('streak'),s.streak+' / '+s.bestStreak);
+    item(t('misses'),s.misses+' / '+s.fixed);
+    p(t('marks'),'note');
+    if(Object.keys(s.records).length) {
+      p(t('best'),'formula');
+      for(const [day,v] of Object.entries(s.records).reverse().slice(0,7))item(day,v.count+'/5  ·  '+clock(v.time));
+    }
+    if(s.recent.length)p(t('recent'),'formula');
+    for(const r of s.recent) {
+      const b=E.replay(r.numbers,r.moves);
+      const entry=button((M.won(b)?'✓ ':'✕ ')+nums(r.numbers),()=>open('replay',{r}),'entry');
+      entry.append(el('span',(r.assists?'✧ ':'')+clock(r.elapsed)+' ›'));
+      add(entry);
+    }
+  }
+  function replay(r){
+    const b=E.replay(r.numbers,r.moves);
+    p(nums(r.numbers)+'   ·   '+clock(r.elapsed),'formula');
+    steps(b.history.map(h=>h.step));
+    p(b.cards[0].expression.slice(1,-1)+' = '+E.format(b.cards[0].value),'formula');
+    action('reset',()=>switchTo('free',M.fresh(r.numbers)));
+    action('stats',()=>open('stats'),'');
+  }
+
+  function support(amount){
+    const r=round();
+    if(M.won(board())||finished()||r.assists>=amount)return;
+    r.assists=amount;
+    if(amount===2)M.markError(s,r);
+    commit();
+  }
+  function showHint(){
+    if(finished())return;
+    const b=board();
+    support(1);
+    if(M.won(b))return open('hintTitle',{solved:true});
+    // Walk back only as far as necessary, preserving any viable moves.
+    for(let i=round().moves.length;i>=0;i--){
+      const hand=E.replay(round().numbers,round().moves.slice(0,i)).cards;
+      const routes=E.routes(hand);
+      if(!routes.length)continue;
+      if(i!==round().moves.length)return open('hintTitle',{undo:i});
+      const mark=s.marks[M.sig(round().numbers)];
+      const unseen=routes.filter(x=>!mark?.keys.includes(x.key));
+      const choices=unseen.length?unseen:routes;
+      const pair=route=>route.steps.length===3 && route.steps[2].operator==='*' &&
+        route.steps[1].firstId<5 && route.steps[1].secondId<5;
+      const preferred=(s.mode==='train'&&chapter(handId())===1&&choices.find(pair))||choices[0];
+      return open('hintTitle',{hand,route:preferred,depth:0});
+    }
+  }
+  function hint({undo,solved,hand,route,depth}){
+    if(solved)return p(t('solvedHint'));
+    if(undo!==undefined){
+      p(t('noPath'));
+      p(t('rollback',{n:round().moves.length-undo}),'formula');
+      return action('resume',()=>{close();rewind(undo);});
+    }
+    const first=route.steps[0];
+    const move=E.combine(hand,first.firstId,first.secondId,first.operator);
+    const value=id=>E.operand(hand.find(c=>c.id===id).value);
+    p(t('aim',{v:E.format(move.result.value)}));
+    if(depth>0)p(depth===1?value(first.firstId)+'  □  '+value(first.secondId):first.text,'formula');
+    if(depth<2)action('more',()=>open('hintTitle',{...param,depth:depth+1}));
+    if(depth>0)action('pickPair',()=>{
+      round().selected=[first.firstId,first.secondId];
+      close();commit();
+    },depth===2?'primary':'');
+  }
+  function showAnswers(){
+    support(2);
+    const routes=E.routes(E.makeCards(round().numbers));
+    open('answer',{routes,pos:0});
+  }
+  function answers({routes,pos}){
+    const route=routes[pos], mark=s.marks[M.sig(round().numbers)];
+    if(routes.length>1)arrows((pos+1)+' / '+routes.length,dir=>open('answer',{routes,pos:(pos+dir+routes.length)%routes.length}));
+    p((mark?.keys.includes(route.key)?'✓ ':'')+route.expression+' = 24','formula');
+    steps(route.steps);
+    p(t('distinct'),'note');
+    if(!daily()&&M.won(board())&&routes.length>1)action('another',()=>{close();rewind(0);});
+  }
+
+  function dailyPanel(){
+    const day=M.today();
+    p(day+'  ·  5 × 24','formula');
+    p(t('raceRule'));
+    p(t('costs'),'note');
+    const best=s.records[day];
+    if(best)item(t('best'),best.count+'/5  ·  '+clock(best.time));
+    if(s.daily?.results.length<5){
+      add(button(t('resume')+' · '+s.daily.day+' · '+(s.daily.results.length+1)+'/5',()=>switchTo('daily'),'primary'));
+    }
+    if(!s.daily||s.daily.day!==day||s.daily.results.length===5)
+      action('start',()=>switchTo('daily',M.series(day)));
+    if(s.daily?.results.length===5)action('result',()=>open('result'),'');
+  }
+  function summary(){
+    const {day,results}=s.daily, total=M.total(results), best=s.records[day];
+    p(day+'   ·   '+total.count+'/5  ·  '+clock(total.time),'formula');
+    E.daily(day,M.levels).forEach((ns,i)=>{
+      const x=results[i];
+      item((x.pass?'✓ ':'✕ ')+nums(ns),clock(x.time)+(x.penalty?' +'+x.penalty+'s':''));
+    });
+    if(best)item(t('best'),best.count+'/5 · '+clock(best.time));
+    action('start',()=>switchTo('daily',M.series(M.today())));
+    action('review',()=>open('review'),'');
+  }
+  function paintPanel(){
+    $('dialog-title').textContent=t(panel);
+    content.replaceChildren();
+    switch(panel){
+      case 'rules':
+        for(const key of ['rule1','rule2','rule3','keys','marks','fixRule'])p(t(key));
+        if(transient)p(t('offline'));
+        break;
+      case 'train':training(param.group,param.page);break;
+      case 'review':review();break;
+      case 'stats':stats();break;
+      case 'hintTitle':hint(param);break;
+      case 'answer':answers(param);break;
+      case 'daily':dailyPanel();break;
+      case 'skip':
+        p(t('costs'));
+        action('resume',close);
+        action('skip',()=>{
+          M.recordLeg(s,false);
+          close();commit();
+          if(finished())open('result');
+        },'');
+        break;
+      case 'result':summary();break;
+      case 'leg':
+        p(nums(param.r.numbers)+'  ·  '+clock(param.r.elapsed)+'  +'+M.penalty(param.r)+'s','formula');
+        steps(E.replay(param.r.numbers,param.r.moves).history.map(h=>h.step));
+        action('next',close);
+        break;
+      case 'replay':replay(param.r);break;
+      case 'pause':
+        p(t(s.mode)+' · '+clock(round().elapsed),'formula');
+        action('resume',close);
+        break;
     }
   }
 
-  function showDialog(kind) {
-    dialogKind = kind;
-    if (kind === 'hint') hint = engine.solve(cards);
-    renderDialog();
-    dialog.showModal();
+  $('another').onclick=()=>rewind(0);
+  $('swap').onclick=()=>{round().selected.reverse();commit();};
+  $('undo').onclick=()=>rewind(round().moves.length-1);
+  $('reset').onclick=()=>rewind(0);
+  $('next').onclick=next;
+  $('hint').onclick=showHint;
+  $('answer').onclick=showAnswers;
+  $('pause').onclick=()=>open('pause');
+  $('help').onclick=()=>open('rules');
+  $('tally').onclick=$('stats').onclick=()=>open('stats');
+  $('train').onclick=()=>{
+    const id=M.index.get(M.sig(s.train.numbers));
+    open('train',{group:chapter(id),page:Math.floor(id%32/16)});
+  };
+  $('free').onclick=()=>switchTo('free',s.free||M.fresh(E.newPuzzle(round().numbers)));
+  $('review').onclick=()=>open('review');
+  $('daily').onclick=()=>open('daily');
+  $('level').onclick=()=>s.mode==='free'?open('stats'):$(s.mode).click();
+  $('close-dialog').onclick=close;
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  dialog.addEventListener('click',e=>{
+    const b=dialog.getBoundingClientRect();
+    if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))close();
+  });
+  for(const b of ops)b.onclick=()=>apply(b.dataset.operator);
+  window.addEventListener('boopland:languagechange',render);
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.isComposing)return;
+    const k=e.key.toLowerCase();
+    if(dialog.open){
+      if(k==='p'&&panel==='pause'){e.preventDefault();close();}
+      return;
+    }
+    const op=({'+':'+','-':'-','−':'-','*':'*','×':'*','x':'*','/':'/','÷':'/'})[k];
+    const target=({backspace:'undo',z:'undo',r:'reset',s:'swap',h:'hint',p:'pause'})[k];
+    if(op){e.preventDefault();apply(op);}
+    else if(/^[1-4]$/.test(k)){e.preventDefault();$('cards').children[+k-1]?.click();}
+    else if(target){e.preventDefault();$(target).click();}
+    else if(k==='escape'){round().selected=[];commit();}
+  });
+  function suspend(){
+    if(!dialog.open&&!finished()&&round().moves.length<3)open('pause');
+    save();
   }
-
-  document.querySelectorAll('[data-operator]').forEach(button => button.addEventListener('click', () => operate(button.dataset.operator)));
-  byId('swap').addEventListener('click', () => { selected.reverse(); render(); });
-  byId('undo').addEventListener('click', () => {
-    if (!history.length) return;
-    cards = history.pop().cards;
-    selected = [];
-    setStatus(history.length ? 'continue' : 'ready');
-    render();
-    cardContainer.querySelector('button').focus({ preventScroll: true });
-  });
-  byId('reset').addEventListener('click', restart);
-  byId('next').addEventListener('click', newPuzzle);
-  byId('help').addEventListener('click', () => showDialog('rules'));
-  byId('hint').addEventListener('click', () => showDialog('hint'));
-  byId('answer').addEventListener('click', () => showDialog('answer'));
-  byId('close-dialog').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) {
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  } });
-  window.addEventListener('boopland:languagechange', render);
-  document.addEventListener('keydown', event => {
-    if (dialog.open || event.ctrlKey || event.metaKey || event.altKey || event.target.closest('select, input, textarea, [contenteditable]')) return;
-    const operator = ({ '+': '+', '-': '-', '−': '-', '*': '*', 'x': '*', 'X': '*', '/': '/', '÷': '/' })[event.key];
-    if (operator && selected.length === 2) { event.preventDefault(); operate(operator); }
-  });
-  newPuzzle();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else last=performance.now();});
+  window.addEventListener('pagehide',suspend);
+  window.addEventListener('pageshow',()=>{last=performance.now();});
+  setInterval(()=>{
+    if(dialog.open||document.hidden||finished()||round().moves.length===3)return;
+    tick();
+    if(daily())updateGoal();
+    if(performance.now()-lastSaved>5000)save();
+  },500);
+  save();
+  render();
+  if(finished())open('result');
+  else if(daily())open('pause');
 })();

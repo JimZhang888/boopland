@@ -49,38 +49,40 @@ window.GAME_LIST = [
   },
   {
     title: "小鱼化鲲",
-    description: "吃掉小鱼，灵巧冲刺，历经六种形态，最终成为自在吞潮的北冥鲲。",
+    description: "冲刺追鱼，选两次进化，化鲲后吞潮洄游，点亮三海图鉴。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/little-kun/index.html",
-    compositeScore: 85.0,
+    compositeScore: 94.3,
     category: "动作",
     color: "#fbedd6",
     cover: "./games/little-kun/cover-art-v2.webp",
     locales: {
-      en: { title: "Little Fish, Great Kun", description: "Eat smaller fish, dash past danger and grow through six forms into Kun, a mythical giant of the sea." },
-      ja: { title: "小魚から鯤へ", description: "小魚を食べ、すいっと危険をかわそう。六つの姿を経て、魚群を引き寄せる北冥の鯤へ。" },
-      ko: { title: "작은 물고기, 전설의 곤", description: "작은 물고기를 먹고 돌진으로 위험을 피하세요. 여섯 모습을 거쳐 바다의 전설 곤이 되세요." },
-      fr: { title: "Petit poisson, grand Kun", description: "Mangez les petits poissons, évitez le danger et passez par six formes jusqu’au géant mythique Kun." },
-      de: { title: "Kleiner Fisch, großer Kun", description: "Friss kleine Fische, sprinte an Gefahren vorbei und wachse durch sechs Gestalten zum sagenhaften Kun." },
-      es: { title: "Pequeño pez, gran Kun", description: "Come peces pequeños, esquiva peligros y crece a través de seis formas hasta ser el mítico Kun." },
-      'pt-BR': { title: "Pequeno peixe, grande Kun", description: "Coma peixes menores, desvie dos perigos e cresça por seis formas até virar o lendário Kun." }
+      en: { title: "Little Fish, Great Kun", description: "Dash after prey, choose two traits and roam three seas as Kun to fill your field guide." },
+      ja: { title: "小魚から鯤へ", description: "ダッシュで小魚を追い、二度の進化を選ぼう。鯤になって三つの海を巡り、図鑑を集めよう。" },
+      ko: { title: "작은 물고기, 전설의 곤", description: "돌진으로 먹이를 잡고 두 번의 진화를 선택하세요. 곤이 되어 세 바다를 돌며 도감을 채워 보세요." },
+      fr: { title: "Petit poisson, grand Kun", description: "Chassez, choisissez deux talents et parcourez trois mers en Kun pour compléter votre carnet." },
+      de: { title: "Kleiner Fisch, großer Kun", description: "Jage im Sprint, wähle zwei Fähigkeiten und erkunde als Kun drei Meere für deinen Atlas." },
+      es: { title: "Pequeño pez, gran Kun", description: "Atrapa peces, elige dos rasgos y recorre tres mares como Kun para completar tu guía." },
+      'pt-BR': { title: "Pequeno peixe, grande Kun", description: "Cace com impulso, escolha duas habilidades e percorra três mares como Kun para completar o guia." }
     }
   },
   {
     title: "一页侦探",
-    description: "一张现场速写，几份证词。寻找物证中的矛盾，把三个小小悬案还原成完整的故事。",
+    description: "查六件物证，找两处矛盾。沿着推理链解开十二宗小案，再抽一份随机案卷。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/one-page-detective/index.html",
-    compositeScore: 81.3,
+    compositeScore: 93,
     category: "解谜",
     color: "#fbeedc",
     cover: "./games/one-page-detective/cover-art-v2.webp",
     locales: {
-      en: { title: "One-Page Detective", description: "One scene, a few witnesses. Find clues, challenge contradictions and piece together three little mysteries." },
-      ja: { title: "一枚の探偵", description: "一枚の現場といくつかの証言。証拠から矛盾を見つけ、三つの小さな事件を解き明かそう。" },
-      ko: { title: "한 장의 탐정", description: "한 장의 현장과 몇 가지 증언. 증거로 모순을 찾고 세 가지 작은 사건의 진실을 맞춰요." },
-      fr: { title: "Détective sur une page", description: "Un lieu, quelques témoins. Trouvez les indices, confrontez les contradictions et résolvez trois petits mystères." },
-      de: { title: "Ein-Seiten-Detektiv", description: "Ein Schauplatz, ein paar Aussagen. Sammle Beweise, entdecke Widersprüche und löse drei kleine Rätsel." },
-      es: { title: "Detective de una página", description: "Un lugar y varios testigos. Reúne pruebas, descubre contradicciones y resuelve tres pequeños misterios." },
-      'pt-BR': { title: "Detetive de uma página", description: "Um cenário e algumas testemunhas. Encontre provas, revele contradições e resolva três pequenos mistérios." }
+      en: { title: "One-Page Detective", description: "Six clues, two contradictions. Follow the evidence through twelve mysteries, then draw a random case." },
+      ja: { title: "一枚の探偵", description: "六つの証拠から二つの矛盾を探そう。十二の謎を解いたらランダム事件にも挑戦。" },
+      ko: { title: "한 장의 탐정", description: "증거 여섯 개에서 모순 둘을 찾아 열두 사건을 풀고 무작위 사건에도 도전해요." },
+      fr: { title: "Détective sur une page", description: "Six indices, deux contradictions. Résolvez douze mystères, puis tirez une affaire au hasard." },
+      de: { title: "Ein-Seiten-Detektiv", description: "Sechs Beweise, zwei Widersprüche. Löse zwölf Rätsel und ziehe danach einen Zufallsfall." },
+      es: { title: "Detective de una página", description: "Seis pistas, dos contradicciones. Resuelve doce misterios y prueba un caso al azar." },
+      'pt-BR': { title: "Detetive de uma página", description: "Seis pistas, duas contradições. Resolva doze mistérios e sorteie outro caso." }
     }
   },
   {
@@ -140,56 +142,59 @@ window.GAME_LIST = [
   },
   {
     title: "昨天的我",
-    description: "录下几秒钟前的自己，让分身踩住开关、搬箱和托住桥台。和过去的你，一起走到出口。",
+    description: "录下昨天的自己，一起搬箱、托桥、赶上延时门。翻过 24 页时间手记，找回每一片金叶。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/yesterday-me/index.html",
-    compositeScore: 84.3,
+    compositeScore: 93,
     category: "解谜",
     color: "#fff2dd",
     cover: "./games/yesterday-me/cover-art-v2.webp",
     locales: {
-      en: { title: "Yesterday, Me", description: "Record your past self. Let echoes hold switches, carry boxes and support bridges as you find the way out together." },
-      ja: { title: "昨日のぼく", description: "数秒前の自分を記録。分身とスイッチを押し、箱を運び、橋を支えて、一緒に出口へ向かおう。" },
-      ko: { title: "어제의 나", description: "몇 초 전의 나를 기록해요. 분신과 스위치를 누르고 상자를 옮기며 다리를 받쳐 함께 출구로 가요." },
-      fr: { title: "Moi, hier", description: "Enregistrez votre ancien vous. Avec vos échos, pressez les boutons, portez les caisses et soutenez les ponts jusqu’à la sortie." },
-      de: { title: "Mein gestriges Ich", description: "Zeichne dein früheres Ich auf. Haltet Schalter, tragt Kisten und stützt Brücken, um gemeinsam den Ausgang zu erreichen." },
-      es: { title: "Mi yo de ayer", description: "Graba a tu yo anterior. Colabora con tus ecos para pulsar interruptores, llevar cajas y sostener puentes hasta la salida." },
-      'pt-BR': { title: "Meu eu de ontem", description: "Grave seu eu anterior. Seus ecos seguram botões, carregam caixas e sustentam pontes para chegarem juntos à saída." }
+      en: { title: "Yesterday, Me", description: "Record your past self. Carry boxes, hold up bridges and race timed gates together. Find a golden leaf on each of 24 pages." },
+      ja: { title: "昨日のぼく", description: "過去の自分を記録し、一緒に箱を運び、橋を支え、時間差の扉を抜けよう。全24ページで金の葉を探そう。" },
+      ko: { title: "어제의 나", description: "과거의 나를 기록해 함께 상자를 옮기고 다리를 받치며 시간에 맞춰 문을 통과하세요. 24쪽마다 금빛 잎이 숨어 있어요." },
+      fr: { title: "Moi, hier", description: "Enregistrez vos échos pour porter des caisses, soutenir des ponts et franchir des portes minutées. Trouvez les 24 feuilles d’or." },
+      de: { title: "Mein gestriges Ich", description: "Nimm dein früheres Ich auf. Tragt Kisten, stützt Brücken und passiert Zeittore. Auf jeder der 24 Seiten wartet ein goldenes Blatt." },
+      es: { title: "Mi yo de ayer", description: "Graba a tu yo de ayer. Carguen cajas, sostengan puentes y crucen puertas a tiempo. Busquen una hoja dorada en cada una de las 24 páginas." },
+      'pt-BR': { title: "Meu eu de ontem", description: "Grave seu eu de ontem. Levem caixas, sustentem pontes e cruzem portões a tempo. Ache uma folha dourada em cada uma das 24 páginas." }
     }
   },
   {
     title: "桌面漂移",
-    description: "绕过课桌上的文具，漂移过弯，追上自己的最佳圈幽灵。就差零点几秒，再来一圈。",
+    description: "开着小车跑遍六条课桌赛道，换调校追幽灵，在橙色弯道连漂，捧走六站杯赛的奖杯。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/desk-drift/index.html",
-    compositeScore: 85,
+    compositeScore: 94.3,
     category: "动作",
     color: "#fdf1dc",
     cover: "./games/desk-drift/cover-art-v2.webp",
     locales: {
-      en: { title: "Desk Drift", description: "Drift around desk stationery and chase your best-lap ghost. Just a fraction away. One more lap." },
-      ja: { title: "机上ドリフト", description: "机の文具を回り、ドリフトで自己ベストのゴーストを追おう。あとほんの少し、もう一周。" },
-      ko: { title: "책상 드리프트", description: "책상 위 문구를 돌아 드리프트하며 최고 기록의 고스트를 쫓아요. 아주 조금만 더, 한 바퀴 더." },
-      fr: { title: "Drift de bureau", description: "Dérapez autour des fournitures et poursuivez le fantôme de votre record. À quelques dixièmes. Encore un tour." },
-      de: { title: "Schreibtisch-Drift", description: "Drifte um Schreibwaren und jage den Geist deiner Bestzeit. Nur ein paar Zehntel. Noch eine Runde." },
-      es: { title: "Derrape de escritorio", description: "Derrapa entre útiles de escritorio y persigue el fantasma de tu mejor vuelta. A unas décimas. Otra vuelta." },
-      'pt-BR': { title: "Drift na mesa", description: "Derrape entre materiais de papelaria e persiga o fantasma da sua melhor volta. Por alguns décimos. Mais uma volta." }
+      en: { title: "Desk Drift", description: "Tune your car for six desk circuits. Chase your ghost, chain drifts on orange bends and race for the cup." },
+      ja: { title: "机上ドリフト", description: "机の上の6コース。車を調整してゴーストを追い、オレンジのカーブでドリフトをつないでカップを狙おう。" },
+      ko: { title: "책상 드리프트", description: "책상 위 여섯 코스를 달려요. 차를 조정해 고스트를 쫓고 주황색 커브에서 드리프트를 이어 컵에 도전하세요." },
+      fr: { title: "Drift de bureau", description: "Réglez votre bolide sur six circuits de bureau. Suivez votre fantôme et enchaînez les dérapages pour remporter la coupe." },
+      de: { title: "Schreibtisch-Drift", description: "Stimme dein Auto für sechs Tischkurse ab. Jage deinen Geist und drifte durch orange Kurven zum Pokal." },
+      es: { title: "Derrape de escritorio", description: "Ajusta tu coche en seis circuitos de escritorio. Persigue a tu fantasma y encadena derrapes para ganar la copa." },
+      'pt-BR': { title: "Drift na mesa", description: "Ajuste o carrinho para seis pistas de mesa. Persiga seu fantasma e emende derrapagens para conquistar a copa." }
     }
   },
   {
     title: "猫咪潜行",
-    description: "观察巡逻和视野，躲进纸箱、扔出纸团，引开守卫，带着小鱼干悄悄回家。",
+    description: "钻纸箱、扔纸团，穿过 24 间鱼铺，把鱼干和毛线球带回家。也能挑战经典实时潜行。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/cat-stealth/index.html",
-    compositeScore: 83.8,
+    compositeScore: 93,
     category: "策略",
     color: "#fdf2df",
     cover: "./games/cat-stealth/cover-art-v2.webp",
     locales: {
-      en: { title: "Sneaky Little Cat", description: "Watch patrols, hide in boxes and toss paper to distract guards. Bring every little fish safely home." },
-      ja: { title: "こっそりねこ", description: "巡回と視界を観察し、箱に隠れて紙玉で番人を誘おう。干し魚を持ってそっと帰ろう。" },
-      ko: { title: "살금살금 고양이", description: "순찰과 시야를 살피고 상자에 숨어 종이공으로 경비를 유인해요. 생선을 챙겨 조용히 집으로!" },
-      fr: { title: "Chat en douce", description: "Observez les patrouilles, cachez-vous dans les cartons et lancez du papier pour rapporter les poissons." },
-      de: { title: "Leise Katzenpfoten", description: "Beobachte Patrouillen, verstecke dich in Kartons und lenke Wachen mit Papier ab. Bring alle Fische heim." },
-      es: { title: "Gato sigiloso", description: "Observa patrullas, escóndete en cajas y distrae a los guardias con papel. Lleva los peces a casa." },
-      'pt-BR': { title: "Gatinho furtivo", description: "Observe patrulhas, esconda-se em caixas e distraia os guardas com papel. Leve todos os peixes para casa." }
+      en: { title: "Sneaky Little Cat", description: "Hide in boxes and toss paper to bring fish and yarn home through 24 puzzles. Or sneak in real time." },
+      ja: { title: "こっそりねこ", description: "箱に隠れて紙玉を投げ、24の部屋から魚と毛糸玉を持ち帰ろう。リアルタイム潜入も遊べます。" },
+      ko: { title: "살금살금 고양이", description: "상자에 숨고 종이공을 던져 24개 방에서 생선과 털실을 챙겨요. 실시간 잠입에도 도전해요." },
+      fr: { title: "Chat en douce", description: "Cachez-vous dans les cartons et lancez du papier pour rapporter poissons et pelotes. 24 puzzles et un mode en temps réel." },
+      de: { title: "Leise Katzenpfoten", description: "Versteck dich im Karton und wirf Papierbälle. Hol Fisch und Wolle in 24 Rätseln. Oder spiele den Echtzeitklassiker." },
+      es: { title: "Gato sigiloso", description: "Escóndete en cajas y lanza papel para llevar peces y ovillos a casa. Hay 24 puzles y un modo en tiempo real." },
+      'pt-BR': { title: "Gatinho furtivo", description: "Esconda-se em caixas e jogue papel para levar peixes e novelos para casa. São 24 enigmas e um modo em tempo real." }
     }
   },
   {
@@ -249,21 +254,21 @@ window.GAME_LIST = [
   },
   {
     title: "纸间升级",
-    searchAliases: ["纸间升级 · 拖拉机"],
-    description: "与电脑队友搭档，亮主、扣底、连对争分。双副牌的一桌默契，从 2 打到 A。",
+    searchAliases: ["纸间升级 · 拖拉机", "精品焕新", "焕新四十五款", "Boopland Renewed 45"],
+    description: "和青禾搭档，从 2 打过 A。练习甩牌与抠底，复盘时换一手试试。",
     path: "./games/tractor/index.html",
-    compositeScore: 84.8, // v1 基础分 86.8；传统牌棋偏好 -2。
+    compositeScore: 91.5, // v1 基础分 93.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#fdf1de",
     cover: "./games/tractor/cover-art-v2.webp",
     locales: {
-      en: { title: "Paper Tractor · Shengji", description: "Team up with a computer, declare trumps and capture points with pairs and tractors. Two decks, from 2 to ace." },
-      ja: { title: "紙のトラクター · 升級", description: "コンピューターの相棒と切り札を宣言し、連続ペアで得点を集めよう。2組のカードで2からAへ。" },
-      ko: { title: "종이 트랙터 · 승급", description: "컴퓨터 팀원과 으뜸패를 정하고 연속 쌍으로 점수를 모아요. 두 벌의 카드로 2에서 A까지." },
-      fr: { title: "Tractor de papier · Shengji", description: "Faites équipe avec un ordinateur, annoncez l’atout et marquez avec des paires. Deux jeux, du 2 à l’as." },
-      de: { title: "Papier-Tractor · Shengji", description: "Mit einem Computerpartner Trumpf ansagen und Punkte mit Paarfolgen sammeln. Zwei Decks, von 2 bis Ass." },
-      es: { title: "Tractor de papel · Shengji", description: "Forma equipo con la computadora, anuncia triunfos y suma puntos con parejas. Dos barajas, del 2 al as." },
-      'pt-BR': { title: "Tractor de papel · Shengji", description: "Junte-se a um parceiro virtual, declare trunfos e marque pontos com pares. Dois baralhos, do 2 ao ás." }
+      en: { title: "Paper Tractor · Shengji", description: "Play from 2 through ace with Clover. Practice throws and kitty bonuses, then replay any trick." },
+      ja: { title: "紙のトラクター · 升級", description: "クローバーと2からA突破へ。複合出しや底取りを練習し、好きな手から再挑戦。" },
+      ko: { title: "종이 트랙터 · 승급", description: "클로버와 2부터 A 너머까지. 묶어 내기와 바닥 점수를 익히고 원하는 트릭부터 다시 해 봐요." },
+      fr: { title: "Tractor de papier · Shengji", description: "Avec Trèfle, du 2 au-delà de l’as. Exercez-vous aux jets et aux bonus, puis rejouez un pli." },
+      de: { title: "Papier-Tractor · Shengji", description: "Mit Klee von 2 bis über Ass. Übe Kombiwürfe und Stockboni und spiele Stiche erneut." },
+      es: { title: "Tractor de papel · Shengji", description: "Con Trébol, del 2 hasta superar el as. Practica lanzamientos y bonos, y repite cualquier baza." },
+      'pt-BR': { title: "Tractor de papel · Shengji", description: "Com Trevo, vá do 2 além do ás. Treine lances mistos e bônus e refaça qualquer vaza." }
     }
   },
   {
@@ -304,20 +309,21 @@ window.GAME_LIST = [
   },
   {
     title: "南通长牌",
-    description: "一盏茶，一副长牌。与两位电脑牌友玩双将，碰杠听胡，慢慢过招。",
+    description: "跟美侯、二候学认长牌，解残局，打双将轮庄赛。逐手复盘，看看换张牌能多听几张。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/nantong-changpai/index.html",
-    compositeScore: 80.5, // v1 基础分 82.5；传统牌棋偏好 -2。
+    compositeScore: 91.5, // v1 基础分 93.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#fdf2e1",
     cover: "./games/nantong-changpai/cover-art-v2.webp",
     locales: {
-      en: { title: "Nantong Long Cards", description: "A cup of tea and a traditional card game. Play two computer opponents, form sets, and discover double-general scoring." },
-      ja: { title: "南通長牌", description: "お茶と一緒に、二人のコンピューターと長牌対戦。ポン・カン・和了で楽しむ双将ルール。" },
-      ko: { title: "난퉁 장패", description: "차 한 잔과 전통 카드 놀이. 컴퓨터 친구 둘과 쌍장 규칙으로 퐁, 깡, 승리를 즐겨요." },
-      fr: { title: "Cartes de Nantong", description: "Un thé et un jeu traditionnel. Affrontez deux adversaires virtuels et découvrez les règles des deux généraux." },
-      de: { title: "Nantong-Langkarten", description: "Eine Tasse Tee und ein traditionelles Kartenspiel gegen zwei Computer. Entdecke die Regeln mit zwei Generälen." },
-      es: { title: "Cartas de Nantong", description: "Un té y un juego tradicional. Juega contra dos rivales y descubre las reglas de los dos generales." },
-      'pt-BR': { title: "Cartas de Nantong", description: "Um chá e um jogo tradicional. Enfrente dois oponentes e descubra as regras dos dois generais." }
+      en: { title: "Nantong Long Cards", description: "Learn the cards, solve endgames and play a rotating-dealer match. Review each discard to find more winning draws." },
+      ja: { title: "南通長牌", description: "牌の見分け方を学び、終盤問題や双将の連戦に挑戦。打牌を振り返り、待ちの広さを比べよう。" },
+      ko: { title: "난퉁 장패", description: "장패를 익히고 끝내기 문제와 쌍장 연전에 도전하세요. 복기하며 버림패에 따른 대기 패 수를 비교해 보세요." },
+      fr: { title: "Cartes de Nantong", description: "Apprenez à lire les cartes et résolvez des fins de manche. Après le tournoi, comparez les défausses du dernier jeu." },
+      de: { title: "Nantong-Langkarten", description: "Lerne die Langkarten kennen, löse Endspiele und spiele ein Turnier. Vergleiche danach deine Ablagen und Gewinnchancen." },
+      es: { title: "Cartas de Nantong", description: "Aprende a leer las cartas, resuelve finales y disputa un torneo. Revisa tus descartes para encontrar más opciones de victoria." },
+      'pt-BR': { title: "Cartas de Nantong", description: "Aprenda a ler as cartas, resolva finais de rodada e dispute um torneio. Reveja os descartes e compare as saídas." }
     }
   },
   {
@@ -399,20 +405,21 @@ window.GAME_LIST = [
   },
   {
     title: "行李箱收纳师",
-    description: "转一转，放一放，把旅行小物装得刚刚好。六段旅程，收集六枚出发印章。",
+    description: "转一转，装好六站旅途的 30 箱行李。常用的放上面，易碎的挨着软垫，每天再试一张新清单。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/suitcase-story/index.html",
-    compositeScore: 84.5,
+    compositeScore: 93.8,
     category: "解谜",
     color: "#fdf2df",
     cover: "./games/suitcase-story/cover-art-v2.webp",
     locales: {
-      en: { title: "Suitcase Stories", description: "Turn, tuck, and find a just-right place for every travel essential. Six little journeys, six stamps to collect." },
-      ja: { title: "スーツケースの物語", description: "回して、並べて、旅の小物をぴったり収納。6つの旅で出発スタンプを集めよう。" },
-      ko: { title: "여행 가방 정리사", description: "돌리고 놓으며 여행 소품의 자리를 찾아요. 여섯 여행에서 출발 도장을 모아 보세요." },
-      fr: { title: "Petite valise", description: "Tournez et rangez chaque objet à sa juste place. Six petits voyages et six tampons à collectionner." },
-      de: { title: "Kleine Kofferreise", description: "Drehen, packen und für jedes Reiseding den richtigen Platz finden. Sechs Reisen, sechs Stempel zum Sammeln." },
-      es: { title: "Pequeña maleta", description: "Gira y encuentra el lugar perfecto para cada objeto. Seis pequeños viajes y seis sellos para coleccionar." },
-      'pt-BR': { title: "Pequena mala", description: "Gire e ache o lugar certinho para cada objeto. Seis pequenas viagens e seis carimbos para colecionar." }
+      en: { title: "Suitcase Stories", description: "Pack 30 cases across six stops. Keep essentials on top and fragile items padded, then try the daily list." },
+      ja: { title: "スーツケースの物語", description: "6つの旅先で30個のケースに荷造り。よく使う物は上に、割れ物は布の隣に。毎日の荷物にも挑戦。" },
+      ko: { title: "여행 가방 정리사", description: "여섯 여행지의 가방 30개를 꾸려요. 자주 쓰는 짐은 위에, 깨지기 쉬운 짐은 천 옆에. 오늘의 짐에도 도전하세요." },
+      fr: { title: "Petite valise", description: "30 valises pour six étapes. Gardez les essentiels en haut, protégez les objets fragiles et essayez la liste du jour." },
+      de: { title: "Kleine Kofferreise", description: "Packe 30 Koffer für sechs Reiseziele. Wichtiges nach oben, Zerbrechliches ans Polster. Jeden Tag eine neue Liste." },
+      es: { title: "Pequeña maleta", description: "Prepara 30 maletas para seis destinos. Pon lo esencial arriba, protege lo frágil y prueba la lista diaria." },
+      'pt-BR': { title: "Pequena mala", description: "Arrume 30 malas para seis destinos. Deixe o essencial em cima, proteja os itens frágeis e experimente a lista diária." }
     }
   },
   {
@@ -492,20 +499,21 @@ window.GAME_LIST = [
   },
   {
     title: "上班摸鱼",
-    description: "按住摸鱼，松手工作。识破老板的假动作，带着快乐准时下班。",
+    description: "按住摸鱼，红灯松手。换工位做小任务，连躲巡查，挑战每日目标。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/office-slacker/index.html",
-    compositeScore: 82.8,
+    compositeScore: 92.5,
     category: "休闲",
     color: "#fef2df",
     cover: "./games/office-slacker/cover-art-v2.webp",
     locales: {
-      en: { title: "Office Slacker", description: "Hold to slack, release to work. Dodge the boss’s tricks and make it to clock-out." },
-      ja: { title: "こっそりサボり", description: "押してサボる、離して仕事。上司のフェイントを見抜いて定時退社！" },
-      ko: { title: "월급 루팡", description: "누르면 딴짓, 떼면 업무. 사장님의 속임수를 피하고 무사히 퇴근해요." },
-      fr: { title: "Pause au bureau", description: "Maintenez pour flâner, relâchez pour travailler. Déjouez les feintes du patron !" },
-      de: { title: "Büro-Auszeit", description: "Halten zum Faulenzen, loslassen zum Arbeiten. Durchschaue die Tricks des Chefs!" },
-      es: { title: "Escapada de oficina", description: "Mantén para holgazanear, suelta para trabajar. ¡Esquiva los trucos del jefe!" },
-      'pt-BR': { title: "Folga no escritório", description: "Segure para enrolar, solte para trabalhar. Escape dos truques do chefe!" }
+      en: { title: "Office Slacker", description: "Hold to slack, release on red. Try desk tasks, dodge checks in a row and beat the daily." },
+      ja: { title: "こっそりサボり", description: "押してサボり、赤で離す。席ごとのお題と連続回避で日替わりに挑戦！" },
+      ko: { title: "월급 루팡", description: "꾹 눌러 딴짓하고 빨강에 떼세요. 자리별 과제와 연속 회피로 오늘의 목표에 도전！" },
+      fr: { title: "Pause au bureau", description: "Maintenez pour flâner, relâchez au rouge. Enchaînez les esquives et les défis du jour." },
+      de: { title: "Büro-Auszeit", description: "Halten zum Faulenzen, bei Rot loslassen. Meistere kleine Aufgaben und das Tagesziel." },
+      es: { title: "Escapada de oficina", description: "Mantén para descansar y suelta en rojo. Cumple tareas y encadena esquivas en el reto diario." },
+      'pt-BR': { title: "Folga no escritório", description: "Segure para enrolar e solte no vermelho. Cumpra tarefas e encadeie esquivas no desafio diário." }
     }
   },
   {
@@ -547,77 +555,81 @@ window.GAME_LIST = [
   },
   {
     title: "迷你割草",
-    description: "飞叶绕身，种子开路。在手绘草地上升级成长，守住三分钟。",
+    description: "飞叶绕身，捡绿晶配本领。选个伙伴守住三分钟，或追纸鹤、转风车，挑战无尽草地。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/mini-mow/index.html",
-    compositeScore: 82,
+    compositeScore: 93,
     category: "动作",
     color: "#fdf2e1",
     cover: "./games/mini-mow/cover-art-v2.webp",
     locales: {
-      en: { title: "Mini Meadow", description: "Orbiting leaves, flying seeds. Grow stronger and survive three minutes in a pencil-drawn meadow." },
-      ja: { title: "ちいさな草原", description: "葉と種で戦い、強くなって、手描きの草原で3分間生き延びよう。" },
-      ko: { title: "작은 풀밭", description: "잎과 씨앗으로 싸우며 성장하고 손으로 그린 풀밭에서 3분을 버텨요." },
-      fr: { title: "Petite prairie", description: "Feuilles en orbite et graines volantes : survivez trois minutes dans une prairie au crayon." },
-      de: { title: "Kleine Wiese", description: "Kreisende Blätter und fliegende Samen: Wachse und überlebe drei Minuten auf der Bleistiftwiese." },
-      es: { title: "Mini pradera", description: "Hojas orbitales y semillas voladoras. Mejora y sobrevive tres minutos en una pradera a lápiz." },
-      'pt-BR': { title: "Mini campina", description: "Folhas ao redor e sementes voadoras. Evolua e sobreviva três minutos numa campina a lápis." }
+      en: { title: "Mini Meadow", description: "Dodge and pair upgrades. Survive three minutes, chase paper cranes on tour or try Endless." },
+      ja: { title: "ちいさな草原", description: "葉をまとい、緑の石で技を組み合わせよう。3分間の草原、折り鶴を追う旅、エンドレスに挑戦。" },
+      ko: { title: "작은 풀밭", description: "잎을 두르고 초록 보석으로 능력을 조합해요. 3분 생존, 종이학을 쫓는 여행과 무한 모드에 도전하세요." },
+      fr: { title: "Petite prairie", description: "Esquivez et combinez vos talents. Tenez trois minutes, suivez les grues en papier ou jouez sans fin." },
+      de: { title: "Kleine Wiese", description: "Weiche aus und kombiniere Talente. Halte drei Minuten durch, jage Papierkraniche oder spiele endlos." },
+      es: { title: "Mini pradera", description: "Esquiva y combina mejoras. Aguanta tres minutos, sigue a las grullas de papel o juega sin fin." },
+      'pt-BR': { title: "Mini campina", description: "Desvie e combine melhorias. Resista três minutos, siga as garças de papel ou jogue sem fim." }
     }
   },
   {
     title: "24 点",
-    description: "四张数字牌，加减乘除，拼出刚刚好的 24。",
+    description: "四张牌凑出 24。分层练习、每日五题，回看错题找新解。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/twenty-four/index.html",
     order: 33,
-    compositeScore: 80.8, // v1 基础分 82.8；传统牌棋偏好 -2。
+    compositeScore: 91.8, // v1 基础分 93.8；传统牌棋偏好 -2。
     category: "益智",
     color: "#fdf2df",
     cover: "./games/twenty-four/cover-art-v2.webp",
     locales: {
-      en: { title: "Make 24", description: "Four number cards and a little arithmetic. Can you make 24?" },
-      ja: { title: "24 パズル", description: "4枚の数字カードと四則演算で、ぴったり24をつくろう。" },
-      ko: { title: "24 만들기", description: "숫자 카드 네 장과 사칙연산으로 정확히 24를 만들어 보세요." },
-      fr: { title: "Faire 24", description: "Quatre cartes et un peu de calcul pour arriver exactement à 24." },
-      de: { title: "Mach 24", description: "Vier Zahlenkarten und die vier Grundrechenarten. Schaffst du genau 24?" },
-      es: { title: "Haz 24", description: "Cuatro cartas y las cuatro operaciones para llegar justo a 24." },
-      'pt-BR': { title: "Faça 24", description: "Quatro cartas e as quatro operações para chegar exatamente a 24." }
+      en: { title: "Make 24", description: "Make 24 with four cards. Train by topic, race through five daily hands and revisit mistakes." },
+      ja: { title: "24 パズル", description: "4枚で24を作ろう。テーマ別練習、毎日5問の挑戦、間違えた問題の復習も。" },
+      ko: { title: "24 만들기", description: "카드 네 장으로 24를 만드세요. 주제별 연습, 매일 다섯 문제와 오답 복습까지." },
+      fr: { title: "Faire 24", description: "Faites 24 avec quatre cartes. Entraînez-vous, relevez cinq défis par jour et revoyez vos erreurs." },
+      de: { title: "Mach 24", description: "Bilde mit vier Karten 24. Übe nach Thema, löse täglich fünf Aufgaben und lerne aus Fehlern." },
+      es: { title: "Haz 24", description: "Forma 24 con cuatro cartas. Practica por temas, supera cinco retos diarios y repasa tus errores." },
+      'pt-BR': { title: "Faça 24", description: "Faça 24 com quatro cartas. Treine por tema, resolva cinco desafios diários e reveja seus erros." }
     }
   },
   {
     title: "纸飞机",
-    description: "驾驶铅笔画的纸飞机，在草稿纸的天空里躲闪、射击。",
+    description: "驾纸飞机借风穿星门，躲开弹幕，留好橡皮擦。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/paper-flight/index.html",
     order: 34,
-    compositeScore: 83.3,
+    compositeScore: 95,
     category: "动作",
     color: "#fdf2df",
     cover: "./games/paper-flight/cover-art-v2.webp",
     locales: {
-      en: { title: "Paper Flight", description: "Fly a pencil-drawn paper plane. Dodge and shoot across a notebook sky." },
-      ja: { title: "紙飛行機", description: "鉛筆で描いた紙飛行機で、ノートの空をよけて撃って飛ぼう。" },
-      ko: { title: "종이비행기", description: "연필로 그린 종이비행기를 타고 노트 속 하늘에서 피하고 쏘아요." },
-      fr: { title: "Vol de papier", description: "Pilotez un avion dessiné au crayon. Esquivez et tirez dans un ciel de papier." },
-      de: { title: "Papierflug", description: "Fliege durch einen Bleistifthimmel. Weiche aus und schieße mit deinem Papierflieger." },
-      es: { title: "Vuelo de papel", description: "Pilota un avión dibujado a lápiz. Esquiva y dispara por un cielo de papel." },
-      'pt-BR': { title: "Voo de papel", description: "Pilote um avião desenhado a lápis. Desvie e atire pelo céu de um caderno." }
+      en: { title: "Paper Flight", description: "Ride the wind through star gates, dodge ink and save your erasers." },
+      ja: { title: "紙飛行機", description: "風に乗って星のゲートを抜けよう。インクをよけて消しゴムを温存！" },
+      ko: { title: "종이비행기", description: "바람을 타고 별 문을 통과하세요. 잉크를 피하고 지우개는 아껴 두세요." },
+      fr: { title: "Vol de papier", description: "Filez dans le vent entre les étoiles. Évitez l’encre et gardez vos gommes." },
+      de: { title: "Papierflug", description: "Flieg mit dem Wind durchs Sternentor. Weiche Tinte aus und spare Radierer." },
+      es: { title: "Vuelo de papel", description: "Cruza portales de estrellas con el viento. Esquiva la tinta y reserva tus gomas." },
+      'pt-BR': { title: "Voo de papel", description: "Pegue o vento e passe pelos portais de estrelas. Desvie da tinta e poupe as borrachas." }
     }
   },
   {
     title: "垂直极限",
-    description: "戴上矿工帽，在铅笔画的地底世界里一路向下，勇闯 999 层。",
+    description: "踩准落点，收矿样或冲进竖井，挑战地心 999 层、限时赛与无尽下潜。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/core-descent/index.html",
     order: 35,
-    compositeScore: 82,
+    compositeScore: 91.3,
     category: "动作",
     color: "#fcf0db",
     cover: "./games/core-descent/cover-art-v2.webp",
     locales: {
-      en: { title: "Vertical Limit", description: "Put on your miner’s hat and descend 999 pencil-drawn floors." },
-      ja: { title: "垂直の限界", description: "探検帽をかぶって、鉛筆画の地底世界で999階を目指そう。" },
-      ko: { title: "수직의 한계", description: "탐험 모자를 쓰고 연필로 그린 지하 세계의 999층을 향해 내려가요." },
-      fr: { title: "Limite verticale", description: "Enfilez votre casque et descendez 999 étages dessinés au crayon." },
-      de: { title: "Vertikales Limit", description: "Setz deinen Helm auf und erkunde 999 mit Bleistift gezeichnete Ebenen." },
-      es: { title: "Límite vertical", description: "Ponte el casco y desciende 999 pisos dibujados a lápiz." },
-      'pt-BR': { title: "Limite vertical", description: "Coloque seu capacete e desça 999 andares desenhados a lápis." }
+      en: { title: "Vertical Limit", description: "Collect specimens or dash down shafts. Tackle 999 floors, a sprint or an endless descent." },
+      ja: { title: "垂直の限界", description: "着地点を狙って標本を集めるか、縦穴で近道。999階の地心探検、タイムアタック、無限降下に挑戦。" },
+      ko: { title: "수직의 한계", description: "발판에 착지해 표본을 모으거나 수직 갱도로 돌진하세요. 999층 탐험과 타임런, 무한 하강에 도전해요." },
+      fr: { title: "Limite verticale", description: "Récoltez des spécimens ou foncez dans les puits. Explorez 999 étages, en sprint ou sans fin." },
+      de: { title: "Vertikales Limit", description: "Sammle Proben oder kürze durch Schächte ab. Erkunde 999 Ebenen, sprinte oder tauche endlos ab." },
+      es: { title: "Límite vertical", description: "Recoge muestras o toma atajos por los pozos. Baja 999 pisos, corre contra el reloj o desciende sin fin." },
+      'pt-BR': { title: "Limite vertical", description: "Colete amostras ou corte caminho pelos poços. Desça 999 andares, corra contra o tempo ou siga sem fim." }
     }
   },
   {
@@ -660,97 +672,102 @@ window.GAME_LIST = [
   },
   {
     title: "叠叠高",
-    description: "看准时机叠起纸块，把小小的快乐，一层层送向云朵。",
+    description: "点准绿线叠高楼，切边换金票，巧用胶带完成九张蓝图。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/paper-stack/index.html",
     order: 39,
-    compositeScore: 82.8,
+    compositeScore: 95,
     category: "休闲",
     color: "#fcf1de",
     cover: "./games/paper-stack/cover-art-v2.webp",
     locales: {
-      en: { title: "Paper Stack", description: "Time each tap and stack little paper blocks up toward the clouds." },
-      ja: { title: "つみつみタワー", description: "タイミングを合わせて紙のブロックを積み、雲に近づこう。" },
-      ko: { title: "차곡차곡 탑", description: "타이밍을 맞춰 종이 블록을 쌓고 구름에 조금 더 가까이 가요." },
-      fr: { title: "Tour de papier", description: "Empilez des blocs de papier au bon moment pour rejoindre les nuages." },
-      de: { title: "Papierturm", description: "Stapele Papierblöcke im richtigen Moment bis hinauf zu den Wolken." },
-      es: { title: "Torre de papel", description: "Apila bloques de papel en el momento justo para acercarte a las nubes." },
-      'pt-BR': { title: "Torre de papel", description: "Empilhe blocos de papel na hora certa para chegar mais perto das nuvens." }
+      en: { title: "Paper Stack", description: "Stack on green or trade a slice for a ticket. Build nine towers or play endlessly." },
+      ja: { title: "つみつみタワー", description: "緑の線でぴったり積もう。端を切って券を集め、9枚の設計図を完成させよう。" },
+      ko: { title: "차곡차곡 탑", description: "초록 선에 맞춰 쌓거나 가장자리를 잘라 티켓을 모으세요. 도면 9장을 완성해 보세요." },
+      fr: { title: "Tour de papier", description: "Empilez sur le trait vert ou échangez une tranche contre un ticket. Réalisez neuf plans." },
+      de: { title: "Papierturm", description: "Triff die grüne Linie oder tausche ein Stück gegen ein Ticket. Baue nach neun Plänen." },
+      es: { title: "Torre de papel", description: "Apila en la línea verde o cambia un trozo por un billete. Completa nueve planos." },
+      'pt-BR': { title: "Torre de papel", description: "Empilhe na linha verde ou troque uma fatia por um bilhete. Complete nove plantas." }
     }
   },
   {
     title: "一键钓鱼",
-    description: "和小猫坐在湖边，抛一竿、等一等，把小小惊喜收进鱼篓。",
+    description: "和草帽猫选点抛竿，收放鱼线借力追鱼，集齐图鉴，挑战四水巡回赛。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/one-cast/index.html",
     order: 40,
-    compositeScore: 81.0,
+    compositeScore: 94.3,
     category: "休闲",
     color: "#fff0da",
     cover: "./games/one-cast/cover-art-v2.webp",
     locales: {
-      en: { title: "One Cast", description: "Cast, wait, and reel in little surprises with a cat by the lake." },
-      ja: { title: "ひと押し釣り", description: "湖畔の猫と、投げて、待って、小さな驚きを釣り上げよう。" },
-      ko: { title: "원터치 낚시", description: "호숫가 고양이와 줄을 던지고 기다려 작은 기쁨을 낚아요." },
-      fr: { title: "Un lancer", description: "Lancez, attendez et pêchez de petites surprises avec un chat au bord du lac." },
-      de: { title: "Ein Wurf", description: "Wirf aus, warte und angle mit einer Katze kleine Überraschungen am See." },
-      es: { title: "Un lance", description: "Lanza, espera y pesca pequeñas sorpresas con un gato junto al lago." },
-      'pt-BR': { title: "Uma fisgada", description: "Lance, espere e pesque pequenas surpresas com um gato à beira do lago." }
+      en: { title: "One Cast", description: "Pick a spot with the cat, play the line and fill your journal on a four-water fishing tour." },
+      ja: { title: "ひと押し釣り", description: "麦わら猫と釣り場を選び、糸を巻いたり緩めたり。図鑑を埋めて四つの水辺の大会へ。" },
+      ko: { title: "원터치 낚시", description: "밀짚모자 고양이와 포인트를 고르고 줄을 감고 풀어 보세요. 도감을 채우고 네 물길 대회에 도전해요." },
+      fr: { title: "Un lancer", description: "Avec le chat, choisissez où lancer, dosez la tension et complétez votre carnet sur quatre plans d’eau." },
+      de: { title: "Ein Wurf", description: "Wähle mit der Katze eine Stelle, halte die Schnur auf Spannung und fülle dein Fischbuch an vier Gewässern." },
+      es: { title: "Un lance", description: "Elige dónde lanzar con el gato, regula la tensión y llena tu diario en un torneo por cuatro aguas." },
+      'pt-BR': { title: "Uma fisgada", description: "Escolha onde lançar com o gato, controle a linha e complete seu diário em quatro locais de pesca." }
     }
   },
   {
     title: "我是老司机",
-    description: "握好小方向盘，在手绘停车场里慢慢转弯、倒车，把每一格停得刚刚好。",
+    description: "握好方向盘，练转弯、倒车和侧方停车，再选条配送路线，回看车辙挑战个人最佳。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/old-driver/index.html",
     order: 41,
-    compositeScore: 80,
+    compositeScore: 91.3,
     category: "休闲",
     color: "#fdefd9",
     cover: "./games/old-driver/cover-art-v2.webp",
     locales: {
-      en: { title: "Parking Pro", description: "Steer, reverse, and find the perfect spot in eight hand-drawn parking challenges." },
-      ja: { title: "駐車の達人", description: "手描きの駐車場でゆっくり曲がって、バックして、8つの課題に挑戦。" },
-      ko: { title: "주차의 달인", description: "손으로 그린 주차장에서 회전과 후진을 연습하고 8개 과제에 도전해요." },
-      fr: { title: "As du créneau", description: "Braquez, reculez et trouvez la place parfaite dans huit défis dessinés au crayon." },
-      de: { title: "Parkprofi", description: "Lenke, fahre rückwärts und meistere acht handgezeichnete Parkübungen." },
-      es: { title: "As del aparcamiento", description: "Gira, retrocede y encuentra el sitio perfecto en ocho retos dibujados a mano." },
-      'pt-BR': { title: "Ás do volante", description: "Vire, dê ré e encontre a vaga perfeita em oito desafios desenhados à mão." }
+      en: { title: "Parking Pro", description: "Practice turns, reversing and parallel parking. Choose a delivery route and replay your drive to beat your best." },
+      ja: { title: "駐車の達人", description: "カーブやバック、縦列駐車を練習。配達ルートを選んで走りを振り返り、自己ベストを目指そう。" },
+      ko: { title: "주차의 달인", description: "회전, 후진, 평행 주차를 익히고 배송 경로를 골라 보세요. 주행 기록을 돌아보고 최고 기록에 도전하세요." },
+      fr: { title: "As du créneau", description: "Travaillez virages, marche arrière et créneaux. Choisissez un trajet de livraison et revoyez votre parcours pour battre votre record." },
+      de: { title: "Parkprofi", description: "Übe Kurven, Rückwärtsfahren und Einparken. Wähle eine Lieferroute und sieh dir deine Fahrt an, um deinen Rekord zu knacken." },
+      es: { title: "As del aparcamiento", description: "Practica giros, marcha atrás y aparcamiento en paralelo. Elige una ruta de reparto y repasa tu recorrido para batir tu récord." },
+      'pt-BR': { title: "Ás do volante", description: "Pratique curvas, ré e baliza. Escolha uma rota de entrega e reveja o percurso para superar seu recorde." }
     }
   },
   {
     title: "一笔修路",
-    description: "用一条不交叉的小路连接每一户，绕过树木、石头和池塘。",
+    description: "一笔串起家家户户，取钥匙、过木桥。挑战 36 座村庄、加送路线和每日题。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/one-road/index.html",
     order: 42,
-    compositeScore: 81.5,
+    compositeScore: 93,
     category: "益智",
     color: "#fdf2e1",
     cover: "./games/one-road/cover-art-v2.webp",
     locales: {
-      en: { title: "One Road", description: "Connect every home with one unbroken road. Wind around trees, rocks and ponds without crossing your path." },
-      ja: { title: "ひと筆の道", description: "木、岩、池を避けながら、交差しない一本の道ですべての家をつなごう。" },
-      ko: { title: "한 줄 길 잇기", description: "나무, 바위, 연못을 피해 교차하지 않는 하나의 길로 모든 집을 이어요." },
-      fr: { title: "Un seul chemin", description: "Reliez chaque maison par une route sans croisement, en contournant arbres, rochers et mares." },
-      de: { title: "Ein Weg", description: "Verbinde jedes Haus mit einem Weg ohne Kreuzungen und umgehe Bäume, Steine und Teiche." },
-      es: { title: "Un solo camino", description: "Conecta todas las casas con una ruta sin cruces, rodeando árboles, rocas y estanques." },
-      'pt-BR': { title: "Um só caminho", description: "Conecte todas as casas com uma estrada sem cruzamentos, contornando árvores, pedras e lagos." }
+      en: { title: "One Road", description: "Connect every home in one stroke. Find keys, cross bridges and tackle 36 villages, parcel routes and a daily puzzle." },
+      ja: { title: "ひと筆の道", description: "ひと筆で家をつなぎ、鍵を拾って橋を渡ろう。36の村とお届けルート、日替わり問題に挑戦。" },
+      ko: { title: "한 줄 길 잇기", description: "한 줄로 집을 잇고 열쇠를 찾아 다리를 건너요. 마을 36곳과 추가 배달, 매일 바뀌는 퍼즐이 기다려요." },
+      fr: { title: "Un seul chemin", description: "Reliez les maisons d’un trait. Clés, ponts, livraisons et défi du jour vous attendent dans 36 villages." },
+      de: { title: "Ein Weg", description: "Verbinde alle Häuser in einem Zug. Entdecke Schlüssel, Brücken, Paketwege und das Tagesrätsel in 36 Dörfern." },
+      es: { title: "Un solo camino", description: "Une las casas de un trazo. Busca llaves y cruza puentes en 36 aldeas, con entregas y un reto diario." },
+      'pt-BR': { title: "Um só caminho", description: "Ligue as casas com um só traço. Ache chaves e cruze pontes em 36 vilas, com entregas e um desafio diário." }
     }
   },
   {
     title: "九宫格探险",
-    description: "带上口粮与勇气，在九格森林里选择路线，把每一小步走得更远。",
+    description: "选旅伴走五层九宫格，采露解救生灵，建营地、走岔路，探寻三种结局。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/nine-grid/index.html",
     order: 43,
-    compositeScore: 82,
+    compositeScore: 93,
     category: "策略",
     color: "#faf1e4",
     cover: "./games/nine-grid/cover-art-v2.webp",
     locales: {
-      en: { title: "Nine Little Steps", description: "Plan a path through nine woodland tiles, balancing battles, treasure and supplies." },
-      ja: { title: "九マスの旅", description: "食料と勇気を持って、怪物・宝箱・補給の九マスを歩こう。" },
-      ko: { title: "아홉 칸의 모험", description: "식량과 용기를 챙겨 전투, 보물, 보급 사이로 안전한 길을 찾아요." },
-      fr: { title: "Neuf petits pas", description: "Tracez votre route entre monstres, trésors et provisions sur neuf cases de forêt." },
-      de: { title: "Neun kleine Schritte", description: "Plane deinen Weg über neun Waldfelder zwischen Monstern, Schätzen und Vorräten." },
-      es: { title: "Nueve pequeños pasos", description: "Planea tu ruta por nueve casillas entre monstruos, tesoros y provisiones." },
-      'pt-BR': { title: "Nove pequenos passos", description: "Planeje sua rota por nove casas entre monstros, tesouros e provisões." }
+      en: { title: "Nine Little Steps", description: "Choose a traveler, rescue creatures with dew and build camp across five branching grids with three endings." },
+      ja: { title: "九マスの旅", description: "旅人を選んで五つの九マスの森へ。露で仲間を救い、野営地を育て、三つの結末を探そう。" },
+      ko: { title: "아홉 칸의 모험", description: "여행자를 골라 아홉 칸 숲 다섯 곳을 누비세요. 이슬로 친구를 구하고 야영지를 가꿔 세 결말을 찾아요." },
+      fr: { title: "Neuf petits pas", description: "Choisissez votre guide, sauvez les créatures avec la rosée et bâtissez votre camp. Cinq grilles, trois fins." },
+      de: { title: "Neun kleine Schritte", description: "Wähle deine Figur, rette Wesen mit Tau und baue dein Lager aus. Fünf Waldkarten führen zu drei Enden." },
+      es: { title: "Nueve pequeños pasos", description: "Elige viajero, rescata criaturas con rocío y mejora el campamento. Cinco tableros y tres finales." },
+      'pt-BR': { title: "Nove pequenos passos", description: "Escolha seu viajante, salve criaturas com orvalho e amplie o acampamento. Cinco tabuleiros e três finais." }
     }
   },
   {
@@ -833,21 +850,22 @@ window.GAME_LIST = [
   },
   {
     title: "弹弓快递",
-    description: "拉动弹弓，借一点风和反弹，把每个包裹稳稳送进远处的邮箱。",
+    description: "借风反弹、连开闸门，赶上会移动的邮箱，沿途收集 24 枚羽印。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/slingshot-post/index.html",
     order: 48,
-    compositeScore: 84.5,
+    compositeScore: 93,
     category: "益智",
     color: "#fdf2df",
     cover: "./games/slingshot-post/cover-art-v2.webp",
     locales: {
-      en: { title: "Slingshot Post", description: "Pull, aim and deliver parcels with a little wind, a clever bounce and a trusty slingshot." },
-      ja: { title: "ぱちんこ郵便", description: "ぱちんこを引いて、風と跳ね返りを味方に、遠くのポストへ小包を届けよう。" },
-      ko: { title: "새총 우체국", description: "새총을 당겨 바람과 반사를 이용하고, 먼 우체통에 작은 소포를 배달해요." },
-      fr: { title: "Poste au lance-pierre", description: "Visez et livrez vos colis grâce au vent, aux rebonds et à un fidèle lance-pierre." },
-      de: { title: "Schleuderpost", description: "Zieh die Schleuder zurück und bringe Pakete mit Wind und geschickten Abprallern zum Briefkasten." },
-      es: { title: "Correo con tirachinas", description: "Apunta y entrega paquetes con ayuda del viento, los rebotes y tu fiel tirachinas." },
-      'pt-BR': { title: "Correio de estilingue", description: "Mire e entregue pacotes com a ajuda do vento, dos saltos e de um fiel estilingue." }
+      en: { title: "Slingshot Post", description: "Ride air currents, chain switches and catch moving mailboxes across 24 stops." },
+      ja: { title: "ぱちんこ郵便", description: "風とジャンプで仕掛けをつなぎ、動くポストに届ける全24駅。" },
+      ko: { title: "새총 우체국", description: "기류와 발판을 타고 스위치를 이어 24곳의 우체통에 배달하세요." },
+      fr: { title: "Poste au lance-pierre", description: "Jouez avec le vent et les rebonds pour livrer 24 étapes aux boîtes mobiles." },
+      de: { title: "Schleuderpost", description: "Mit Wind, Sprüngen und Schaltern an 24 Stationen zustellen." },
+      es: { title: "Correo con tirachinas", description: "Usa el viento, los rebotes y los botones para entregar en 24 paradas." },
+      'pt-BR': { title: "Correio de estilingue", description: "Use o vento, os saltos e os botões para fazer entregas em 24 paradas." }
     }
   },
   {
@@ -1025,40 +1043,42 @@ window.GAME_LIST = [
   },
   {
     title: "深夜煎饼摊",
-    description: "摊饼、翻面、加料、交单，交替照看两口锅，用连续出餐温暖每一位夜归人。",
+    description: "双锅摊饼，赶急单、配双份。备好五夜的食材，攒下升级小摊的钱。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/midnight-pancake/index.html",
     order: 58,
-    compositeScore: 83.3,
+    compositeScore: 93,
     category: "休闲",
     color: "#fdf2df",
     cover: "./games/midnight-pancake/cover-art-v2.webp",
     locales: {
-      en: { title: "Midnight Pancakes", description: "Spread, flip, fill and serve. Juggle two griddles and keep hungry night owls happy with satisfying combos." },
-      ja: { title: "深夜のクレープ屋", description: "生地を広げ、裏返し、具をのせてお渡し。二つの鉄板で夜帰る人を温め、連続提供を楽しもう。" },
-      ko: { title: "심야 전병 가게", description: "반죽을 펴고 뒤집고 재료를 넣어 전달해요. 두 철판을 번갈아 보며 연속 완성의 즐거움을 느껴요." },
-      fr: { title: "Crêpes de minuit", description: "Étalez, retournez, garnissez et servez. Jonglez entre deux plaques pour régaler les noctambules et enchaîner les commandes." },
-      de: { title: "Mitternachts-Crêpes", description: "Verteilen, wenden, belegen und servieren. Behalte zwei Platten im Blick und verwöhne Nachtschwärmer mit leckeren Serien." },
-      es: { title: "Crepes de medianoche", description: "Extiende, voltea, rellena y sirve. Atiende dos planchas y encadena pedidos para alegrar a los noctámbulos." },
-      'pt-BR': { title: "Crepes da meia-noite", description: "Espalhe, vire, recheie e sirva. Cuide de duas chapas e encadeie pedidos para alegrar os clientes da madrugada." }
+      en: { title: "Midnight Pancakes", description: "Juggle two griddles, rush orders and meals for two. Plan supplies and upgrade your stall over five nights." },
+      ja: { title: "深夜のクレープ屋", description: "二つの鉄板で急ぎの注文も二人前も。五夜の仕込みをやりくりして屋台を育てよう。" },
+      ko: { title: "심야 전병 가게", description: "두 철판으로 급한 주문과 2인분을 챙기세요. 닷새 동안 재료를 준비하고 가게를 키워요." },
+      fr: { title: "Crêpes de minuit", description: "Deux plaques pour les commandes express et les duos. Gérez vos stocks et améliorez le stand en cinq soirs." },
+      de: { title: "Mitternachts-Crêpes", description: "Zwei Platten für Eil- und Doppelbestellungen. Plane Vorräte und baue deinen Stand in fünf Nächten aus." },
+      es: { title: "Crepes de medianoche", description: "Atiende pedidos urgentes y dobles en dos planchas. Gestiona las provisiones y mejora tu puesto en cinco noches." },
+      'pt-BR': { title: "Crepes da meia-noite", description: "Atenda pedidos urgentes e duplos em duas chapas. Planeje o estoque e melhore a barraca em cinco noites." }
     }
   },
   {
     title: "铅笔数织",
-    description: "跟着行列数字填格子，让小猫、盆栽、咖啡杯慢慢显现，收进十二页日常图鉴。",
+    description: "循着行列数字解开 48 幅小画，给图鉴上色。每天挑战一枚窗花，也能自绘出题。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/pencil-nonogram/index.html",
     order: 59,
-    compositeScore: 84.5,
+    compositeScore: 94.3,
     category: "益智",
     color: "#fdf2e1",
     cover: "./games/pencil-nonogram/cover-art-v2.webp",
     locales: {
-      en: { title: "Pencil Nonogram", description: "Follow number clues to reveal cats, plants and coffee cups. Collect twelve little pictures in your album." },
-      ja: { title: "えんぴつノノグラム", description: "行と列の数字を頼りに猫や鉢植え、コーヒーカップを描こう。12枚の絵を図鑑に集めよう。" },
-      ko: { title: "연필 네모로직", description: "행과 열의 숫자로 고양이, 화분, 커피잔을 완성하고 열두 장의 그림을 도감에 모아요." },
-      fr: { title: "Nonogramme au crayon", description: "Suivez les nombres pour révéler chats, plantes et tasses de café. Collectionnez douze images dans votre album." },
-      de: { title: "Bleistift-Nonogramm", description: "Entdecke Katzen, Pflanzen und Kaffeetassen mit Zahlenhinweisen. Sammle zwölf kleine Bilder in deinem Album." },
-      es: { title: "Nonograma a lápiz", description: "Sigue las pistas numéricas y descubre gatos, plantas y tazas de café. Reúne doce dibujos en tu álbum." },
-      'pt-BR': { title: "Nonograma a lápis", description: "Siga as pistas numéricas e revele gatos, plantas e xícaras de café. Colecione doze desenhos no seu álbum." }
+      en: { title: "Pencil Nonogram", description: "Solve 48 pixel pictures and color your album. Try a daily rosette or draw your own puzzle." },
+      ja: { title: "えんぴつノノグラム", description: "数字を頼りに48枚の絵を解き、図鑑に色を塗ろう。毎日の切り紙模様や自作問題も楽しめます。" },
+      ko: { title: "연필 네모로직", description: "숫자로 그림 48장을 풀고 도감에 색을 입혀요. 매일 새 무늬를 풀거나 직접 문제를 그려 보세요." },
+      fr: { title: "Nonogramme au crayon", description: "Révélez 48 dessins et coloriez votre album. Résolvez la rosace du jour ou créez vos grilles." },
+      de: { title: "Bleistift-Nonogramm", description: "Löse 48 Bilderrätsel und male dein Album aus. Entdecke die tägliche Rosette oder gestalte eigene Rätsel." },
+      es: { title: "Nonograma a lápiz", description: "Descubre 48 dibujos y colorea tu álbum. Resuelve la roseta diaria o crea tu propio puzle." },
+      'pt-BR': { title: "Nonograma a lápis", description: "Revele 48 desenhos e pinte seu álbum. Resolva a roseta diária ou crie seu próprio desafio." }
     }
   },
   {
@@ -1102,40 +1122,42 @@ window.GAME_LIST = [
   },
   {
     title: "纸间节拍",
-    description: "左手敲桌，右手拍手。接住音符、按住长音、左右交替，让连击把日常敲成小小音乐会。",
+    description: "双轨接音符，按住长音。也能无声练眼力，认豆豆、躲石头，双指合按后逐题复盘。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/paper-beat/index.html",
     order: 62,
-    compositeScore: 80.8,
+    compositeScore: 90.8,
     category: "休闲",
     color: "#fdeeda",
     cover: "./games/paper-beat/cover-art-v2.webp",
     locales: {
-      en: { title: "Paper Beat", description: "Tap, clap and catch the rhythm. Hold long notes and alternate hands through three little desk concerts." },
-      ja: { title: "紙のビート", description: "左でトン、右でパン。長い音を伸ばし、左右交互にリズムを刻む、机の上の小さな音楽会。" },
-      ko: { title: "종이 비트", description: "왼쪽은 톡톡, 오른쪽은 짝짝. 긴 음을 누르고 좌우로 번갈아 세 곡의 작은 음악회를 즐겨요." },
-      fr: { title: "Rythme de papier", description: "Tapez, applaudissez et suivez le rythme. Tenez les notes longues et alternez les mains dans trois petits concerts." },
-      de: { title: "Papiertakt", description: "Klopfen, klatschen und den Takt treffen. Halte lange Noten und wechsle die Hände in drei kleinen Tischkonzerten." },
-      es: { title: "Ritmo de papel", description: "Toca, aplaude y atrapa el ritmo. Mantén notas largas y alterna las manos en tres pequeños conciertos." },
-      'pt-BR': { title: "Batida de papel", description: "Toque, bata palmas e pegue o ritmo. Segure notas longas e alterne as mãos em três pequenos concertos." }
+      en: { title: "Paper Beat", description: "Catch notes and hold long ones on two lanes. In silent drills, spot beans, dodge stones and review each try." },
+      ja: { title: "紙のビート", description: "2本のレーンで音符をキャッチ。長い音は押したまま。無音練習では石を避けてまめを見分け、1問ずつ振り返ろう。" },
+      ko: { title: "종이 비트", description: "두 줄의 음표를 잡고 긴 음은 길게 눌러요. 무음 연습에서는 돌을 피하고 콩을 찾아 한 문제씩 복기해요." },
+      fr: { title: "Rythme de papier", description: "Attrapez les notes sur deux pistes et tenez les longues. En silence, repérez les haricots, évitez les pierres et revoyez vos essais." },
+      de: { title: "Papiertakt", description: "Triff Noten auf zwei Spuren und halte lange Töne. Übe lautlos mit Bohnen und Steinen und sieh dir jeden Versuch an." },
+      es: { title: "Ritmo de papel", description: "Atrapa las notas en dos carriles y mantén las largas. En silencio, distingue los brotes de las piedras y revisa cada intento." },
+      'pt-BR': { title: "Batida de papel", description: "Pegue as notas em duas pistas e segure as longas. No treino sem som, ache os feijões, evite as pedras e reveja cada tentativa." }
     }
   },
   {
     title: "毛线解结",
-    description: "捏住线头，挪动圆点，让交叉的毛线慢慢分开。解开最后一个结，看整团线轻轻舒展。",
+    description: "拖动毛线，沿滑轨绕过珠针，带着成对的线团一起解结。挑战 48 关和每日线团。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/yarn-untangle/index.html",
     order: 63,
-    compositeScore: 84.5,
+    compositeScore: 95,
     category: "解谜",
     color: "#fcf1de",
     cover: "./games/yarn-untangle/cover-art-v2.webp",
     locales: {
-      en: { title: "Yarn Untangle", description: "Gently move yarn ends and dots to untangle twelve little puzzles. Undo the last crossing and watch the threads unfold." },
-      ja: { title: "毛糸ほどき", description: "糸の端や丸い点をそっと動かして、12玉の毛糸をほどこう。最後の交差が消えると、糸がのびのび広がります。" },
-      ko: { title: "실타래 풀기", description: "실 끝과 동그란 점을 옮겨 열두 실타래를 풀어요. 마지막 교차가 사라지면 실이 부드럽게 펼쳐져요." },
-      fr: { title: "Fils emmêlés", description: "Déplacez doucement les points pour démêler douze pelotes. Défaites le dernier croisement et regardez les fils se déployer." },
-      de: { title: "Wolle entwirren", description: "Bewege Fadenenden und Punkte, um zwölf kleine Knäuel zu entwirren. Löse die letzte Kreuzung und sieh zu, wie sich alles entfaltet." },
-      es: { title: "Desenredar lana", description: "Mueve las puntas y los puntos para desenredar doce ovillos. Deshaz el último cruce y mira cómo los hilos se despliegan." },
-      'pt-BR': { title: "Desenrolar lã", description: "Mova as pontas e os pontos para soltar doze novelos. Desfaça o último cruzamento e veja os fios se abrirem suavemente." }
+      en: { title: "Yarn Untangle", description: "Slide along rails, work around pins and move paired yarn balls through 48 puzzles and a daily tangle." },
+      ja: { title: "毛糸ほどき", description: "まち針をよけ、レールや連動する糸玉を使って毛糸をほどこう。全48面と今日の毛糸に挑戦。" },
+      ko: { title: "실타래 풀기", description: "핀을 피해 레일을 따라 움직이고 짝을 이룬 실을 함께 옮겨요. 48개 퍼즐과 오늘의 실타래를 풀어 보세요." },
+      fr: { title: "Fils emmêlés", description: "Contournez les épingles, suivez les rails et déplacez les pelotes par deux dans 48 puzzles et un défi quotidien." },
+      de: { title: "Wolle entwirren", description: "Entwirre 48 Knäuel und ein Tagesrätsel mit festen Nadeln, Gleitschienen und gekoppelten Wollpaaren." },
+      es: { title: "Desenredar lana", description: "Rodea alfileres, desliza ovillos por carriles y mueve parejas en 48 rompecabezas y un enredo diario." },
+      'pt-BR': { title: "Desenrolar lã", description: "Contorne alfinetes, deslize pelos trilhos e mova novelos em dupla em 48 quebra-cabeças e um desafio diário." }
     }
   },
   {
@@ -1179,21 +1201,22 @@ window.GAME_LIST = [
   },
   {
     title: "课桌冰壶",
-    description: "两人轮流弹瓶盖，每人三枚。轻轻滑向靶心，或撞开对方的瓶盖，看谁最后离圆心最近。",
+    description: "轮流弹出三枚瓶盖，抢占靶心。双人同桌，或挑战三位电脑对手，练技巧、解残局、争夺课桌杯。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/desk-curling/index.html",
     order: 66,
-    compositeScore: 85.0,
+    compositeScore: 96,
     category: "休闲",
     color: "#fdf2df",
     cover: "./games/desk-curling/cover-art-v2.webp",
     locales: {
-      en: { title: "Desk Curling", description: "Take turns flicking three bottle caps each. Nudge your rival aside and leave your cap closest to the center." },
-      ja: { title: "机の上のカーリング", description: "一人三つのボトルキャップを交互にはじこう。相手を押しのけ、最後に中心に一番近いキャップを残せるかな。" },
-      ko: { title: "책상 컬링", description: "병뚜껑을 세 개씩 나눠 번갈아 튕겨요. 상대 뚜껑을 밀어내고 내 뚜껑을 중심에 가장 가깝게 놓아 보세요." },
-      fr: { title: "Curling de bureau", description: "À tour de rôle, lancez vos trois capsules. Écartez celles de votre adversaire pour finir au plus près du centre." },
-      de: { title: "Tischcurling", description: "Schnippt abwechselnd je drei Kronkorken über den Tisch. Wer nach dem letzten Stoß am nächsten an der Mitte liegt, gewinnt." },
-      es: { title: "Curling de escritorio", description: "Cada jugador tiene tres chapas. Jugad por turnos: gana quien deje su chapa más cerca del centro al final de la ronda." },
-      'pt-BR': { title: "Curling de mesa", description: "Cada pessoa tem três tampinhas. Joguem por turnos e afastem as tampinhas rivais. Ganha quem terminar mais perto do centro." }
+      en: { title: "Desk Curling", description: "Flick three caps each and finish closest to the center. Share a desk or face three computer rivals, try drills, solve puzzles and win the Desk Cup." },
+      ja: { title: "机の上のカーリング", description: "三つのふたを交互にはじいて中心を狙おう。ふたりで遊ぶほか、3タイプのコンピューター対戦や練習、詰め問題、机上杯も。" },
+      ko: { title: "책상 컬링", description: "병뚜껑 세 개씩 번갈아 튕겨 중앙을 차지하세요. 둘이 겨루거나 컴퓨터 상대 셋과 대결하고, 기술 훈련과 마지막 한 수, 책상 컵에 도전해요." },
+      fr: { title: "Curling de bureau", description: "Trois capsules chacun pour finir au plus près du centre. Jouez à deux ou affrontez trois adversaires virtuels. Entraînez-vous, relevez les défis et gagnez la coupe." },
+      de: { title: "Tischcurling", description: "Schnippt je drei Deckel zur Mitte. Spielt zu zweit oder gegen drei Computergegner. Übe deine Technik, löse Rätsel und hol dir den Pokal." },
+      es: { title: "Curling de escritorio", description: "Lanza tres chapas y acaba más cerca del centro. Juega a dúo o contra tres rivales virtuales, practica, resuelve retos y gana la copa." },
+      'pt-BR': { title: "Curling de mesa", description: "Lance três tampinhas e fique mais perto do centro. Jogue em dupla ou contra três rivais virtuais, treine, resolva desafios e conquiste a copa." }
     }
   },
   {
@@ -1219,21 +1242,22 @@ window.GAME_LIST = [
   {
     order: 66,
     title: "再翻一张",
-    description: "再翻一张，还是见好就收？五轮寻宝里，留意余牌，在同类陷阱再现前把宝物装进口袋。",
+    description: "再翻一张，还是收手？看余牌、点亮提灯、用护羽化险，和小狐比拼五轮寻宝，挑战六条路线。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/one-more-card/index.html",
-    compositeScore: 82.8,
+    compositeScore: 91.8,
     category: "策略",
     color: "#fdf0de",
     cover: "./games/one-more-card/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "再翻一张", description: "再翻一张，还是见好就收？五轮寻宝里，留意余牌，在同类陷阱再现前把宝物装进口袋。" },
-      "en": { title: "One More Card", description: "Draw again or pocket your finds? Read the remaining deck and bank your treasure before a trap repeats across five rounds." },
-      "ja": { title: "もう一枚", description: "もう一枚めくる？ それとも引き上げる？ 山札の残りを読み、同じ罠が再び出る前に宝を持ち帰ろう。全5ラウンド。" },
-      "ko": { title: "한 장만 더", description: "한 장 더 뒤집을까, 여기서 멈출까? 다섯 라운드 동안 남은 카드를 살피며 같은 함정이 다시 나오기 전에 보물을 챙기세요." },
-      "fr": { title: "Encore une carte", description: "Piocher ou empocher le butin ? Pendant cinq manches, surveillez les cartes restantes et encaissez avant de retomber dans le même piège." },
-      "de": { title: "Noch eine Karte", description: "Weiterziehen oder den Schatz sichern? Behalte in fünf Runden die übrigen Karten im Blick, bevor dieselbe Falle erneut zuschnappt." },
-      "es": { title: "Una carta más", description: "¿Robas otra carta o te plantas? Durante cinco rondas, vigila el mazo y guarda tu tesoro antes de que se repita una trampa." },
-      "pt-BR": { title: "Só mais uma carta", description: "Virar outra carta ou guardar o tesouro? Em cinco rodadas, acompanhe as cartas restantes e guarde seus pontos antes que uma armadilha se repita." }
+      "zh-CN": { title: "再翻一张", description: "再翻一张，还是收手？看余牌、点亮提灯、用护羽化险，和小狐比拼五轮寻宝，挑战六条路线。" },
+      "en": { title: "One More Card", description: "Draw or bank? Read the deck, light a lantern and use a feather to dodge traps. Face Fox over five rounds or take on six trails." },
+      "ja": { title: "もう一枚", description: "もう一枚、それとも持ち帰る？ 残り札を読み、ランタンと守り羽を使ってキツネと5回勝負。六つの試練にも挑もう。" },
+      "ko": { title: "한 장만 더", description: "한 장 더 뽑을까, 멈출까? 남은 카드를 읽고 등불과 깃털을 활용해 여우와 다섯 라운드를 겨루고 여섯 도전에 나서세요." },
+      "fr": { title: "Encore une carte", description: "Piocher ou s’arrêter ? Surveillez la pioche, utilisez la lanterne et la plume, puis affrontez le renard en cinq manches ou relevez six défis." },
+      "de": { title: "Noch eine Karte", description: "Noch eine Karte oder aufhören? Behalte den Stapel im Blick, nutze Laterne und Feder und fordere den Fuchs in fünf Runden heraus. Sechs Pfade warten." },
+      "es": { title: "Una carta más", description: "¿Otra carta o te plantas? Estudia el mazo y usa el farol y la pluma. Compite con el zorro en cinco rondas o acepta seis retos." },
+      "pt-BR": { title: "Só mais uma carta", description: "Vira outra ou para por aqui? Observe o baralho, use a lanterna e a pena e dispute cinco rodadas com a raposa ou encare seis desafios." }
     }
   },
   {
@@ -1281,21 +1305,22 @@ window.GAME_LIST = [
   {
     order: 69,
     title: "三招定胜负",
-    description: "五格短桥上，看破对手起手，将进、退、刺、挡排成三招，逐拍过招。",
+    description: "看准起手排三招，踩星隔格得分。挑战四位纸偶，改招复盘。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/three-move-duel/index.html",
-    compositeScore: 83.8,
+    compositeScore: 92,
     category: "策略",
     color: "#fdf2df",
     cover: "./games/three-move-duel/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "三招定胜负", description: "五格短桥上，看破对手起手，将进、退、刺、挡排成三招，逐拍过招。" },
-      "en": { title: "Three-Move Duel", description: "On a five-space bridge, read your rival’s opening and line up three moves. Advance, retreat, thrust or guard as each beat unfolds." },
-      "ja": { title: "三手で決着", description: "五マスの橋で相手の初手を読み、前進・後退・突き・防御から三手を組んで一手ずつ勝負。" },
-      "ko": { title: "세 수의 결투", description: "다섯 칸 다리에서 상대의 첫 수를 읽고 전진, 후퇴, 찌르기, 막기로 세 수를 짜서 겨뤄 보세요." },
-      "fr": { title: "Duel en trois coups", description: "Sur un pont de cinq cases, lisez le premier geste du rival. Composez trois coups pour avancer, reculer, piquer ou parer." },
-      "de": { title: "Duell in drei Zügen", description: "Lies den ersten Zug des Gegners auf einer Brücke mit fünf Feldern. Plane drei Züge aus Vorstoß, Rückzug, Stich und Deckung." },
-      "es": { title: "Duelo en tres pasos", description: "En un puente de cinco casillas, lee el primer gesto del rival. Encadena tres golpes para avanzar, retirarte, estocar o cubrirte." },
-      "pt-BR": { title: "Duelo em três golpes", description: "Em uma ponte de cinco casas, leia o primeiro gesto do rival. Combine três golpes para avançar, recuar, estocar ou aparar." }
+      "zh-CN": { title: "三招定胜负", description: "看准起手排三招，踩星隔格得分。挑战四位纸偶，改招复盘。" },
+      "en": { title: "Three-Move Duel", description: "Read the opener, plan three moves and use star tiles to score from afar. Face four paper rivals and replay your choices." },
+      "ja": { title: "三手で決着", description: "初手を読んで三手を組み、星のマスから遠くをタッチ。四人の紙人形に挑み、手を変えて振り返ろう。" },
+      "ko": { title: "세 수의 결투", description: "첫 수를 읽고 세 수를 짜세요. 별 칸을 활용해 종이 인형 넷에 도전하고 다른 수도 복기해 보세요." },
+      "fr": { title: "Duel en trois coups", description: "Lisez le premier geste, préparez trois coups et profitez des étoiles. Défiez quatre rivaux de papier et revoyez vos choix." },
+      "de": { title: "Duell in drei Zügen", description: "Lies den ersten Zug und plane drei Schritte. Nutze Sternfelder, fordere vier Papierfiguren heraus und teste Varianten." },
+      "es": { title: "Duelo en tres pasos", description: "Lee el inicio y planea tres pasos. Usa las casillas de estrella, reta a cuatro figuras de papel y revisa tus jugadas." },
+      "pt-BR": { title: "Duelo em três golpes", description: "Leia o primeiro passo e planeje três jogadas. Use as casas com estrela, desafie quatro figuras de papel e reveja suas escolhas." }
     }
   },
   {
@@ -1342,61 +1367,64 @@ window.GAME_LIST = [
   {
     order: 72,
     title: "猜色密码",
-    description: "用六枚彩色印章推理四位密码。读懂每次留下的线索，在八次内打开信封。",
+    description: "用六枚彩章破译三至五位密码，划掉不可能的颜色，挑战每日密信和二十道推理题。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/color-code/index.html",
-    compositeScore: 82.8,
+    compositeScore: 94.3,
     category: "益智",
     color: "#fcefdd",
     cover: "./games/color-code/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "猜色密码", description: "用六枚彩色印章推理四位密码。读懂每次留下的线索，在八次内打开信封。" },
-      "en": { title: "Color Code", description: "Use six ink stamps to crack a four-place code. Read each clue and open the envelope in eight guesses." },
-      "ja": { title: "色の暗号", description: "6色のスタンプで4つの暗号を推理。手がかりを読み、8回以内に封筒を開けよう。" },
-      "ko": { title: "색 암호", description: "여섯 색 도장으로 네 자리 암호를 추리하세요. 단서를 모아 여덟 번 안에 봉투를 여세요." },
-      "fr": { title: "Code couleur", description: "Déchiffrez un code de quatre tampons en huit essais grâce aux indices de chaque rangée." },
-      "de": { title: "Farbcode", description: "Knacke mit sechs Farbstempeln einen vierstelligen Code. Acht Versuche und die Hinweise auf dem Bogen helfen dir." },
-      "es": { title: "Código de colores", description: "Descifra un código de cuatro sellos. Lee las pistas y abre el sobre en ocho intentos." },
-      "pt-BR": { title: "Código de cores", description: "Decifre um código de quatro carimbos. Leia as pistas e abra o envelope em oito tentativas." }
+      "zh-CN": { title: "猜色密码", description: "用六枚彩章破译三至五位密码，划掉不可能的颜色，挑战每日密信和二十道推理题。" },
+      "en": { title: "Color Code", description: "Crack three to five stamps in order. Cross out colors and try the daily code or 20 logic puzzles." },
+      "ja": { title: "色の暗号", description: "6色の印で3〜5桁の暗号を解こう。日替わりの手紙と20問の推理に挑戦。" },
+      "ko": { title: "색 암호", description: "여섯 색 도장으로 3~5자리 암호를 푸세요. 매일 새 편지와 추리 문제 20개가 기다려요." },
+      "fr": { title: "Code couleur", description: "Déchiffrez trois à cinq tampons. Éliminez les couleurs et relevez le défi du jour ou 20 énigmes." },
+      "de": { title: "Farbcode", description: "Knacke Codes aus drei bis fünf Stempeln. Streiche Farben und löse den Tagescode oder 20 Rätsel." },
+      "es": { title: "Código de colores", description: "Descifra de tres a cinco sellos. Descarta colores y resuelve el código diario o 20 enigmas." },
+      "pt-BR": { title: "Código de cores", description: "Decifre de três a cinco carimbos. Elimine cores e resolva o código diário ou 20 enigmas." }
     }
   },
   {
     order: 73,
     title: "相册翻翻",
-    description: "翻开草鞋、茶壶和渡船的速写，用尽量少的翻牌次数集齐一本水乡相册。",
+    description: "翻找水乡速写，挑战剪影、换位和三张配组。集齐十二页旅途手记，每天再试一局。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/memory-album/index.html",
-    compositeScore: 81.0,
+    compositeScore: 94.3,
     category: "益智",
     color: "#fdf2e1",
     cover: "./games/memory-album/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "相册翻翻", description: "翻开草鞋、茶壶和渡船的速写，用尽量少的翻牌次数集齐一本水乡相册。" },
-      "en": { title: "Memory Album", description: "Match sketches of sandals, teapots and ferries to fill a water-town travel album in as few flips as possible." },
-      "ja": { title: "旅の絵合わせ", description: "わらじや急須、渡し舟の絵を合わせよう。なるべく少ない枚数で水郷の旅のアルバムを完成させよう。" },
-      "ko": { title: "여행 짝맞추기", description: "짚신, 찻주전자, 나룻배 그림의 짝을 찾아보세요. 되도록 적게 뒤집어 물의 고장 여행 앨범을 완성하세요." },
-      "fr": { title: "Album de voyage", description: "Retrouvez les paires de sandales, de théières et de barques pour remplir votre album du Jiangnan en retournant le moins de photos possible." },
-      "de": { title: "Reisealbum", description: "Finde Paare mit Sandalen, Teekannen und Fähren. Fülle dein Reisealbum mit möglichst wenigen aufgedeckten Fotos." },
-      "es": { title: "Álbum de viaje", description: "Empareja dibujos de sandalias, teteras y barcas para llenar tu álbum de viaje con el menor número de giros." },
-      "pt-BR": { title: "Álbum de viagem", description: "Encontre pares de sandálias, bules e barcas para completar seu álbum de viagem com o menor número de viradas." }
+      "zh-CN": { title: "相册翻翻", description: "翻找水乡速写，挑战剪影、换位和三张配组。集齐十二页旅途手记，每天再试一局。" },
+      "en": { title: "Memory Album", description: "Match river-town sketches, silhouettes and trios. Fill twelve journal pages and try a daily puzzle." },
+      "ja": { title: "旅の絵合わせ", description: "水郷の絵を影や3枚組で合わせよう。旅日記は全12ページ。日替わりの問題も。" },
+      "ko": { title: "여행 짝맞추기", description: "물의 고장 스케치를 그림자나 세 장씩 맞춰 보세요. 여행 일지 12장과 매일 새 도전이 기다려요." },
+      "fr": { title: "Album de voyage", description: "Associez croquis, ombres et trios au fil de l’eau. Complétez douze pages et relevez le défi du jour." },
+      "de": { title: "Reisealbum", description: "Finde passende Skizzen, Schatten und Trios. Fülle zwölf Reiseseiten und löse das Tagesrätsel." },
+      "es": { title: "Álbum de viaje", description: "Empareja dibujos y siluetas o forma tríos. Llena doce páginas de viaje y prueba el reto diario." },
+      "pt-BR": { title: "Álbum de viagem", description: "Combine desenhos e silhuetas ou forme trios. Complete doze páginas de viagem e tente o desafio diário." }
     }
   },
   {
     order: 74,
     title: "熄灯之后",
-    description: "街角只剩一块招牌亮着。轻点星灯，让最后一盏也变成弯月。",
+    description: "把星灯翻成弯月。试走五种联动灯阵，用最少步解开四十块招牌和每日新题。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/lights-out/index.html",
-    compositeScore: 82.8,
+    compositeScore: 93.8,
     category: "益智",
     color: "#fdf2df",
     cover: "./games/lights-out/cover-art-v2.webp",
     locales: {
-      'zh-CN': { title: "熄灯之后", description: "街角只剩一块招牌亮着。轻点星灯，让最后一盏也变成弯月。" },
-      en: { title: "After Lights Out", description: "One sign still glows above the rooftops. Tap its starry lamps until every star becomes a crescent." },
-      ja: { title: "灯りが消えたあと", description: "街角にひとつだけ光る看板。星のランプを押して、最後のひとつまで三日月に変えましょう。" },
-      ko: { title: "불이 꺼진 뒤", description: "골목 끝에 간판 하나만 빛납니다. 별 모양 등을 눌러 마지막 별까지 초승달로 바꿔 보세요." },
-      fr: { title: "Tous feux éteints", description: "Une seule enseigne brille encore au coin de la rue. Touchez ses étoiles pour les changer toutes en croissants de lune." },
-      de: { title: "Lichter aus", description: "An der Straßenecke leuchtet noch ein Schild. Tippe auf die Sternlichter, bis nur noch Mondsicheln zu sehen sind." },
-      es: { title: "Luces apagadas", description: "Solo queda un letrero encendido en la esquina. Toca sus estrellas hasta que todas se conviertan en lunas crecientes." },
-      'pt-BR': { title: "Luzes apagadas", description: "Na esquina, só um letreiro continua aceso. Toque nas estrelas até que a última vire uma lua crescente." }
+      'zh-CN': { title: "熄灯之后", description: "把星灯翻成弯月。试走五种联动灯阵，用最少步解开四十块招牌和每日新题。" },
+      en: { title: "After Lights Out", description: "Turn stars into crescents. Plan the fewest moves across 40 signs, five switching rules and a daily puzzle." },
+      ja: { title: "灯りが消えたあと", description: "星を三日月に。5種類の連動を試しながら、40枚の看板と毎日の問題を最短手で解こう。" },
+      ko: { title: "불이 꺼진 뒤", description: "별을 초승달로 바꾸세요. 다섯 가지 연동 규칙으로 간판 40개와 매일 새 문제를 최소 횟수로 풀어 보세요." },
+      fr: { title: "Tous feux éteints", description: "Changez les étoiles en croissants de lune en un minimum de coups. 40 enseignes, cinq règles et un défi par jour." },
+      de: { title: "Lichter aus", description: "Verwandle Sterne mit möglichst wenigen Zügen in Mondsicheln. 40 Schilder, fünf Schaltregeln und ein tägliches Rätsel." },
+      es: { title: "Luces apagadas", description: "Convierte estrellas en lunas con el mínimo de jugadas. Prueba cinco reglas en 40 letreros y un reto diario." },
+      'pt-BR': { title: "Luzes apagadas", description: "Transforme estrelas em luas com o mínimo de jogadas. Experimente cinco regras em 40 letreiros e um desafio diário." }
     }
   },
   {
@@ -1423,21 +1451,22 @@ window.GAME_LIST = [
   {
     order: 76,
     title: "山道速降",
-    description: "在三条手绘雪道上左右压刃，依次穿过旗门，挑战自己的最快用时。",
+    description: "在十二条雪道间压刃过门，抢穿金旗加速，和自己的影子竞逐巡回杯与每日赛。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/slalom-sketch/index.html",
-    compositeScore: 80.8,
+    compositeScore: 94.3,
     category: "动作",
     color: "#fef3e2",
     cover: "./games/slalom-sketch/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "山道速降", description: "在三条手绘雪道上左右压刃，依次穿过旗门，挑战自己的最快用时。" },
-      "en": { title: "Slalom Sketch", description: "Carve through three hand-drawn ski courses, thread the gates in order and race your personal best." },
-      "ja": { title: "山道スラローム", description: "手描きの雪道をエッジで滑り、三つのコースで旗門を順に抜けて自己ベストを狙おう。" },
-      "ko": { title: "산길 슬라럼", description: "손으로 그린 세 설원을 누비며 기문을 차례로 통과하고 개인 최고 기록을 경신하세요." },
-      "fr": { title: "Slalom alpin", description: "Enchaînez les virages sur trois pistes dessinées à la main, passez les portes dans l’ordre et battez votre record." },
-      "de": { title: "Bergslalom", description: "Ziehe deine Spuren durch drei gezeichnete Pisten, durchfahre die Tore der Reihe nach und schlage deine Bestzeit." },
-      "es": { title: "Eslalon de montaña", description: "Traza curvas en tres pistas dibujadas a mano, pasa las puertas en orden y supera tu mejor tiempo." },
-      "pt-BR": { title: "Slalom na serra", description: "Faça curvas em três pistas desenhadas à mão, passe pelos portões em ordem e supere seu melhor tempo." }
+      "zh-CN": { title: "山道速降", description: "在十二条雪道间压刃过门，抢穿金旗加速，和自己的影子竞逐巡回杯与每日赛。" },
+      "en": { title: "Slalom Sketch", description: "Carve through 12 pistes, take gold gates for speed and chase your ghost in cups and daily races." },
+      "ja": { title: "山道スラローム", description: "12の雪道で旗門を抜け、金旗で加速。カップ戦や日替わりコースで自分のゴーストに挑もう。" },
+      "ko": { title: "산길 슬라럼", description: "12개 코스에서 금색 기문으로 가속하고 컵 대회와 일일 경기에서 자신의 고스트를 앞질러 보세요." },
+      "fr": { title: "Slalom alpin", description: "Slalomez sur 12 pistes, accélérez aux portes dorées et défiez votre fantôme en coupe ou sur le tracé du jour." },
+      "de": { title: "Bergslalom", description: "Fahre auf 12 Pisten durch goldene Tore für mehr Tempo und jage deinen Geist im Pokal und im Tagesrennen." },
+      "es": { title: "Eslalon de montaña", description: "Recorre 12 pistas, acelera en las puertas doradas y supera a tu fantasma en copas y carreras diarias." },
+      "pt-BR": { title: "Slalom na serra", description: "Desça 12 pistas, acelere nos portões dourados e desafie seu fantasma nas copas e na corrida diária." }
     }
   },
   {
@@ -1548,64 +1577,66 @@ window.GAME_LIST = [
   {
     order: 82,
     title: "镜面灯塔",
-    description: "转动海岛上的斜镜，绕过礁石，让一束光分头点亮两座灯塔。",
+    description: "在 42 张海图和每日挑战中转镜分光，穿过潮门、打开水闸，点亮整片灯塔群。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/mirror-lighthouse/index.html",
-    compositeScore: 80.3,
+    compositeScore: 93.8,
     category: "解谜",
     color: "#fdeed8",
     cover: "./games/mirror-lighthouse/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "镜面灯塔", description: "转动海岛上的斜镜，绕过礁石，让一束光分头点亮两座灯塔。" },
-      "en": { title: "Mirror Lighthouse", description: "Turn the island mirrors, steer past reefs and split a single beam to light two lighthouses." },
-      "ja": { title: "鏡の灯台", description: "島の鏡を回して岩礁をかわし、一筋の光を二手に分けて二つの灯台をともそう。" },
-      "ko": { title: "거울 등대", description: "섬의 거울을 돌려 암초를 피하고 한 줄기 빛을 둘로 나누어 두 등대를 밝혀 보세요." },
-      "fr": { title: "Le phare aux miroirs", description: "Orientez les miroirs des îles, évitez les récifs et divisez un rayon pour allumer deux phares." },
-      "de": { title: "Der Spiegelleuchtturm", description: "Drehe die Inselspiegel, lenke das Licht an Riffen vorbei und teile den Strahl, um zwei Leuchttürme zu entzünden." },
-      "es": { title: "El faro de los espejos", description: "Gira los espejos de las islas, esquiva los arrecifes y divide un rayo para encender dos faros." },
-      "pt-BR": { title: "O farol dos espelhos", description: "Gire os espelhos das ilhas, desvie dos recifes e divida um feixe para acender dois faróis." }
+      "zh-CN": { title: "镜面灯塔", description: "在 42 张海图和每日挑战中转镜分光，穿过潮门、打开水闸，点亮整片灯塔群。" },
+      "en": { title: "Mirror Lighthouse", description: "Split beams, cross tideways and open gates to light the beacons on 42 charts and a daily challenge." },
+      "ja": { title: "鏡の灯台", description: "42枚の海図と毎日の挑戦。鏡で光を分け、潮の門と水門を抜けて灯台をともそう。" },
+      "ko": { title: "거울 등대", description: "해도 42장과 오늘의 도전에서 거울로 빛을 나누고 수문을 열어 등대를 모두 밝히세요." },
+      "fr": { title: "Le phare aux miroirs", description: "Sur 42 cartes et un défi quotidien, divisez les rayons et ouvrez les portes pour éclairer les phares." },
+      "de": { title: "Der Spiegelleuchtturm", description: "Teile Licht, öffne Tore und entzünde die Leuchtfeuer auf 42 Karten und im Tagesrätsel." },
+      "es": { title: "El faro de los espejos", description: "Divide la luz y abre compuertas para encender todos los faros en 42 cartas y un reto diario." },
+      "pt-BR": { title: "O farol dos espelhos", description: "Divida a luz e abra comportas para acender os faróis em 42 cartas e um desafio diário." }
     }
   },
   {
     "order": 83,
     "title": "电梯值班员",
-    "description": "在五层老楼里编排电梯停靠，用四个座位应对三班客流，赶在乘客失去耐心前把他们送到。",
+    "description": "在五层老楼排好停靠顺序，分区接客，为行李和急客留座。挑战五天班表和每日客流。",
     "category": "策略",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     "path": "./games/elevator-dispatch/index.html",
-    compositeScore: 80.8,
+    compositeScore: 91.8,
     "cover": "./games/elevator-dispatch/cover-art-v3.webp",
     "color": "#fcefdd",
     "locales": {
       "zh-CN": {
         "title": "电梯值班员",
-        "description": "在五层老楼里编排电梯停靠，用四个座位应对三班客流，赶在乘客失去耐心前把他们送到。"
+        "description": "在五层老楼排好停靠顺序，分区接客，为行李和急客留座。挑战五天班表和每日客流。"
       },
       "en": {
         "title": "Elevator Operator",
-        "description": "Run a four-seat lift in a five-floor building. Plan your stops through three shifts and deliver passengers before their patience runs out."
+        "description": "Plan stops across five floors. Choose boarding zones and save room for luggage and hurried riders over five days and a daily challenge."
       },
       "ja": {
         "title": "エレベーター係",
-        "description": "5階建ての古いビルで定員4人のエレベーターを運転。3回の勤務で停車順を決め、お客を待たせずに送り届けよう。"
+        "description": "5階建てのビルで停車順と乗車区間を決め、大荷物や急ぎの客に席を確保。5日分の勤務と日替わりの挑戦が待っている。"
       },
       "ko": {
         "title": "엘리베이터 안내원",
-        "description": "5층짜리 오래된 건물에서 네 명 정원의 승강기를 맡으세요. 세 번의 근무 동안 정차 순서를 짜서 손님들을 늦지 않게 데려다주세요."
+        "description": "5층 건물에서 정차 순서와 탑승 구간을 정하고 큰 짐과 급한 손님을 위해 자리를 남겨 두세요. 5일 근무와 일일 도전에 나서 보세요."
       },
       "fr": {
         "title": "Le liftier",
-        "description": "Aux commandes d’un vieil ascenseur de quatre places, organisez vos arrêts sur cinq niveaux et gardez vos voyageurs de bonne humeur pendant trois services."
+        "description": "Sur cinq étages, choisissez les arrêts et les zones pour garder de la place aux bagages et aux voyageurs pressés. Cinq jours de service et un défi quotidien."
       },
       "de": {
         "title": "Der Aufzugwärter",
-        "description": "Bediene den alten Vierpersonenaufzug über fünf Etagen. Plane in drei Schichten die Halte, bevor deine Fahrgäste die Geduld verlieren."
+        "description": "Plane Halte und Einstiegszonen auf fünf Etagen. Halte Platz für Gepäck und Eilige frei. Fünf Diensttage und eine Tagesaufgabe warten."
       },
       "es": {
         "title": "El ascensorista",
-        "description": "Conduce un viejo ascensor de cuatro plazas entre cinco plantas. Organiza las paradas durante tres turnos antes de que se agote la paciencia de tus pasajeros."
+        "description": "Planifica paradas y zonas en cinco plantas. Deja sitio para maletas y viajeros con prisa en cinco días de turnos y un reto diario."
       },
       "pt-BR": {
         "title": "O ascensorista",
-        "description": "Opere um elevador antigo de quatro lugares em um prédio de cinco andares. Planeje as paradas por três turnos antes que os passageiros percam a paciência."
+        "description": "Planeje paradas e zonas em cinco andares. Reserve espaço para malas e passageiros com pressa em cinco dias de turnos e um desafio diário."
       }
     }
   },
@@ -1657,41 +1688,43 @@ window.GAME_LIST = [
   {
     order: 85,
     title: "机械钟表铺",
-    description: "挑选齿轮，接起指针，让六只老钟按顾客指定的方向和速度走动。",
+    description: "挑齿轮、换层传动，校准双针的转向和圈数。完成 30 张维修单，再试每日单。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/clockmakers-bench/index.html",
-    compositeScore: 80,
+    compositeScore: 94.3,
     category: "解谜",
     color: "#feefd9",
     cover: "./games/clockmakers-bench/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "机械钟表铺", description: "挑选齿轮，接起指针，让六只老钟按顾客指定的方向和速度走动。" },
-      "en": { title: "Clockmaker’s Bench", description: "Fit gears to six old clocks and make each hand turn at the speed and in the direction its owner requests." },
-      "ja": { title: "からくり時計店", description: "歯車を選んで六つの古時計を修理し、針を注文どおりの速さと向きで動かそう。" },
-      "ko": { title: "태엽 시계 공방", description: "톱니바퀴를 골라 오래된 시계 여섯 개를 고치고, 주문한 방향과 속도에 시곗바늘을 맞춰 보세요." },
-      "fr": { title: "L’atelier d’horlogerie", description: "Réparez six vieilles horloges en choisissant les roues qui donneront à chaque aiguille le sens et la vitesse demandés." },
-      "de": { title: "Die Uhrmacherwerkstatt", description: "Setze Zahnräder in sechs alte Uhren ein, bis ihre Zeiger so schnell und in die Richtung laufen, wie es der Auftrag verlangt." },
-      "es": { title: "El taller de relojería", description: "Repara seis relojes antiguos con engranajes que muevan las agujas en el sentido y a la velocidad del encargo." },
-      "pt-BR": { title: "Oficina de relojoaria", description: "Conserte seis relógios antigos com engrenagens que façam os ponteiros girar no sentido e na velocidade de cada encomenda." }
+      "zh-CN": { title: "机械钟表铺", description: "挑齿轮、换层传动，校准双针的转向和圈数。完成 30 张维修单，再试每日单。" },
+      "en": { title: "Clockmaker’s Bench", description: "Fit gears across two layers and match both hands’ directions and turns in 30 repairs and a daily order." },
+      "ja": { title: "からくり時計店", description: "二段の歯車で、二本の針の向きと回転数を合わせよう。修理は全30件。毎日の依頼も届くよ。" },
+      "ko": { title: "태엽 시계 공방", description: "두 층에 기어를 끼워 두 바늘의 방향과 회전 수를 맞추세요. 수리 주문 30건과 오늘의 주문이 기다려요." },
+      "fr": { title: "L’atelier d’horlogerie", description: "Reliez deux étages de roues et réglez le sens et les tours des aiguilles dans 30 réparations et un défi quotidien." },
+      "de": { title: "Die Uhrmacherwerkstatt", description: "Verbinde zwei Zahnradebenen und stimme Richtung und Umdrehungen beider Zeiger ab. 30 Reparaturen und ein Tagesauftrag warten." },
+      "es": { title: "El taller de relojería", description: "Conecta dos niveles de engranajes y ajusta el sentido y las vueltas de las dos agujas en 30 encargos y un reto diario." },
+      "pt-BR": { title: "Oficina de relojoaria", description: "Encaixe engrenagens em dois níveis e ajuste o sentido e as voltas dos ponteiros em 30 reparos e um desafio diário." }
     }
   },
   {
     order: 86,
     title: "回声迷宫",
-    description: "带小蝙蝠穿过 60 座暗色纸迷宫。每关可用三次回声照亮岩壁，循罗盘找到出口。",
+    description: "用三次回声带小蝙蝠飞出 60 座迷宫。再闯 18 关与每日洞穴，追萤火、穿涡洞、点亮晶石。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/echo-maze/index.html",
-    compositeScore: 82,
+    compositeScore: 94.3,
     category: "解谜",
     color: "#fdf2df",
     cover: "./games/echo-maze/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "回声迷宫", description: "带小蝙蝠穿过 60 座暗色纸迷宫。每关可用三次回声照亮岩壁，循罗盘找到出口。" },
-      "en": { title: "Echo Maze", description: "Guide a little bat through 60 dark paper mazes. Sound three echoes in each cave to reveal its walls and find the way out." },
-      "ja": { title: "こだまの迷路", description: "小さなコウモリと60の暗い紙の迷路へ。各洞窟で3回使えるこだまで岩壁を照らし、出口を探そう。" },
-      "ko": { title: "메아리 미로", description: "작은 박쥐와 함께 어두운 종이 미로 60곳을 탐험하세요. 동굴마다 세 번의 메아리로 암벽을 밝히고 출구를 찾으세요." },
-      "fr": { title: "Le labyrinthe des échos", description: "Guidez une chauve-souris à travers 60 labyrinthes de papier plongés dans le noir. Trois échos par grotte révèlent les parois." },
-      "de": { title: "Echolabyrinth", description: "Hilf einer Fledermaus durch 60 dunkle Papierlabyrinthe. Drei Echos pro Höhle machen die Felswände sichtbar." },
-      "es": { title: "El laberinto de los ecos", description: "Guía a un murciélago por 60 laberintos de papel a oscuras. Usa tres ecos por cueva para ver las paredes y hallar la salida." },
-      "pt-BR": { title: "Labirinto dos Ecos", description: "Guie um morcego por 60 labirintos de papel no escuro. Use três ecos por caverna para iluminar as paredes e encontrar a saída." }
+      "zh-CN": { title: "回声迷宫", description: "用三次回声带小蝙蝠飞出 60 座迷宫。再闯 18 关与每日洞穴，追萤火、穿涡洞、点亮晶石。" },
+      "en": { title: "Echo Maze", description: "Guide a bat through 60 mazes with three echoes each. Gather fireflies, warp through spirals and light crystals in 18 extra caves and a daily maze." },
+      "ja": { title: "こだまの迷路", description: "3回のこだまでコウモリを60の迷路から救おう。追加の18面と毎日の洞窟では、蛍を集め、渦を抜け、水晶を灯そう。" },
+      "ko": { title: "메아리 미로", description: "메아리 세 번으로 박쥐를 이끌어 미로 60곳을 탈출하세요. 추가 18개 동굴과 매일 바뀌는 미로에서 반딧불을 모으고 소용돌이를 지나 수정을 밝혀 보세요." },
+      "fr": { title: "Le labyrinthe des échos", description: "Trois échos par labyrinthe pour guider une chauve-souris à travers 60 grottes. Dans les 18 défis et le dédale du jour, découvrez lucioles, spirales et cristaux." },
+      "de": { title: "Echolabyrinth", description: "Führe eine Fledermaus mit je drei Echos durch 60 Labyrinthe. In 18 weiteren Höhlen und im Tagesrätsel warten Glühwürmchen, Wirbel und Kristalle." },
+      "es": { title: "El laberinto de los ecos", description: "Guía al murciélago por 60 laberintos con tres ecos en cada uno. Descubre luciérnagas, espirales y cristales en 18 cuevas extra y el reto diario." },
+      "pt-BR": { title: "Labirinto dos Ecos", description: "Guie o morcego por 60 labirintos com três ecos em cada um. Descubra vaga-lumes, espirais e cristais em 18 cavernas extras e no desafio diário." }
     }
   },
   {
@@ -1742,21 +1775,22 @@ window.GAME_LIST = [
   {
     order: 88,
     title: "方格舰队",
-    description: "在方格海图上藏好三艘舰船，循着命中的坐标，抢先找出并击沉对方舰队。",
+    description: "在礁石间藏好异形小船，轮流翻格找齐船队。可与好友同屏对局，或解开 12 道残局。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/grid-fleet/index.html",
-    compositeScore: 83.3,
+    compositeScore: 91.3,
     category: "策略",
     color: "#fdf2df",
     cover: "./games/grid-fleet/cover-art-v2.webp",
     locales: {
-      "zh-CN": { title: "方格舰队", description: "在方格海图上藏好三艘舰船，循着命中的坐标，抢先找出并击沉对方舰队。" },
-      "en": { title: "Grid Fleet", description: "Hide three ships on your chart. Follow the trail of hits and sink the opposing fleet before it finds yours." },
-      "ja": { title: "方眼艦隊", description: "海図に3隻の艦を隠そう。命中したマスを手がかりに、相手より先に敵艦隊を沈めよう。" },
-      "ko": { title: "격자 함대", description: "해도에 함선 세 척을 숨기세요. 명중한 좌표를 단서로 상대 함대를 먼저 찾아 격침하세요." },
-      "fr": { title: "Bataille sur quadrillage", description: "Cachez trois navires sur la carte. Suivez la piste de vos tirs au but et coulez la flotte adverse avant qu’elle ne trouve la vôtre." },
-      "de": { title: "Flotte im Raster", description: "Verstecke drei Schiffe auf deiner Seekarte. Folge den Treffern und versenke die gegnerische Flotte, bevor sie deine findet." },
-      "es": { title: "Flota en cuadrícula", description: "Esconde tres barcos en la carta náutica. Sigue el rastro de tus aciertos y hunde la flota rival antes de que encuentre la tuya." },
-      "pt-BR": { title: "Frota na grade", description: "Esconda três navios na carta náutica. Siga as pistas de cada acerto e afunde a frota adversária antes que ela encontre a sua." }
+      "zh-CN": { title: "方格舰队", description: "在礁石间藏好异形小船，轮流翻格找齐船队。可与好友同屏对局，或解开 12 道残局。" },
+      "en": { title: "Grid Fleet", description: "Hide shaped boats among reefs. Play the computer, pass the device to a friend or solve 12 puzzles." },
+      "ja": { title: "方眼艦隊", description: "岩をよけて船を隠し、交互にマスを開こう。ひとりでもふたりでも遊べる対戦と12の詰め問題。" },
+      "ko": { title: "격자 함대", description: "암초 사이에 다양한 모양의 배를 숨겨요. 컴퓨터나 친구와 번갈아 찾고 퍼즐 12개도 풀어 보세요." },
+      "fr": { title: "Bataille sur quadrillage", description: "Cachez vos bateaux entre les récifs. Jouez en solo, à deux sur le même écran ou relevez 12 défis." },
+      "de": { title: "Flotte im Raster", description: "Verstecke Schiffe zwischen Riffen. Spiele gegen den Computer, zu zweit am selben Gerät oder löse 12 Rätsel." },
+      "es": { title: "Flota en cuadrícula", description: "Esconde barcos de distintas formas entre arrecifes. Juega a solas, por turnos en pareja o resuelve 12 retos." },
+      "pt-BR": { title: "Frota na grade", description: "Esconda barcos entre recifes. Jogue contra o computador, reveze com um amigo ou resolva 12 desafios." }
     }
   },
   {
@@ -1782,41 +1816,43 @@ window.GAME_LIST = [
   {
     order: 90,
     title: "五骰记分簿",
-    description: "摇动五枚骰子，留下喜欢的点数。八轮里，每个组合只有一次落笔的机会。",
+    description: "留骰、重掷，八栏各记一次。和赤狐、夜枭比一局，或看准骰序破解残局。",
     category: "棋牌",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/five-dice-scorebook/index.html",
-    compositeScore: 84,
+    compositeScore: 94.3,
     cover: "./games/five-dice-scorebook/cover-art-v2.webp",
     color: "#fdf1de",
     locales: {
-      "zh-CN": { title: "五骰记分簿", description: "摇动五枚骰子，留下喜欢的点数。八轮里，每个组合只有一次落笔的机会。" },
-      "en": { title: "Five Dice Scorebook", description: "Roll five dice and hold your favorites. Over eight rounds, each line in your scorebook can be filled just once." },
-      "ja": { title: "五つのサイコロ手帳", description: "五つのサイコロを振り、好きな目を残そう。全8回、同じマスに得点を入れられるのは一度だけ。" },
-      "ko": { title: "다섯 주사위 점수첩", description: "주사위 다섯 개를 굴리고 마음에 드는 눈을 남겨 보세요. 여덟 라운드 동안 각 칸에는 한 번만 점수를 쓸 수 있어요." },
-      "fr": { title: "Le carnet des cinq dés", description: "Lancez cinq dés et gardez ceux qui vous plaisent. En huit manches, chaque ligne du carnet ne peut servir qu’une fois." },
-      "de": { title: "Fünf Würfel im Heft", description: "Wirf fünf Würfel und behalte, was dir gefällt. In acht Runden darfst du jede Zeile deines Hefts nur einmal füllen." },
-      "es": { title: "El cuaderno de cinco dados", description: "Lanza cinco dados y conserva los que quieras. A lo largo de ocho rondas, cada casilla del cuaderno se rellena una sola vez." },
-      "pt-BR": { title: "Caderno dos cinco dados", description: "Role cinco dados e guarde os que quiser. Ao longo de oito rodadas, cada linha do caderno só pode ser preenchida uma vez." }
+      "zh-CN": { title: "五骰记分簿", description: "留骰、重掷，八栏各记一次。和赤狐、夜枭比一局，或看准骰序破解残局。" },
+      "en": { title: "Five Dice Scorebook", description: "Hold dice, reroll and fill eight lines once each. Face Fox or Owl, or plan ahead in open-roll puzzles." },
+      "ja": { title: "五つのサイコロ手帳", description: "残す目を決めて振り直し、8欄を一度ずつ埋めよう。キツネやフクロウと対戦したり、出目が見える詰め問題にも挑戦。" },
+      "ko": { title: "다섯 주사위 점수첩", description: "주사위를 골라 남기고 다시 굴려 여덟 칸을 채워요. 여우나 부엉이와 겨루거나 다음 눈이 보이는 끝내기 문제를 풀어 보세요." },
+      "fr": { title: "Le carnet des cinq dés", description: "Gardez des dés, relancez et remplissez huit lignes. Affrontez Renard ou Hibou, ou résolvez des finales à jets visibles." },
+      "de": { title: "Fünf Würfel im Heft", description: "Behalte Würfel, würfle erneut und fülle acht Zeilen. Spiele gegen Fuchs oder Eule oder löse Endspiele mit offenen Würfen." },
+      "es": { title: "El cuaderno de cinco dados", description: "Guarda dados, vuelve a tirar y llena ocho casillas. Juega contra Zorro o Búho o resuelve finales con tiradas a la vista." },
+      "pt-BR": { title: "Caderno dos cinco dados", description: "Guarde dados, role de novo e preencha oito linhas. Enfrente Raposa ou Coruja ou resolva finais com jogadas à vista." }
     }
   },
   {
     order: 91,
     title: "点格成方",
-    description: "和电脑轮流在点间画线。封上最后一条边，收下一格，再走一笔。",
+    description: "点线封格再走一笔。跟电脑或好友较量，在残局课和每日挑战里学会留两格、抢长链。",
     category: "棋牌",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/dots-and-boxes/index.html",
-    compositeScore: 84,
+    compositeScore: 93.8,
     cover: "./games/dots-and-boxes/cover-art-v2.webp",
     color: "#fcf1de",
     locales: {
-      "zh-CN": { title: "点格成方", description: "和电脑轮流在点间画线。封上最后一条边，收下一格，再走一笔。" },
-      en: { title: "Dots and Boxes", description: "Take turns drawing lines with the computer. Close the fourth side to claim a box and draw again." },
-      ja: { title: "点と四角", description: "コンピューターと交互に点をつなごう。四本目の辺を引くと、そのマスをもらえてもう一手。" },
-      ko: { title: "점과 상자", description: "컴퓨터와 번갈아 점을 이으세요. 네 번째 변을 그으면 한 칸을 차지하고 한 번 더 둘 수 있어요." },
-      fr: { title: "La Pipopipette", description: "Reliez deux points à tour de rôle avec l’ordinateur. Tracez le quatrième côté pour gagner la case et rejouer." },
-      de: { title: "Käsekästchen", description: "Verbinde abwechselnd mit dem Computer zwei Punkte. Wer die vierte Seite zeichnet, bekommt das Kästchen und ist noch einmal dran." },
-      es: { title: "Timbiriche", description: "Tú y la computadora se turnan para unir puntos. Cierra el cuarto lado para ganar una casilla y volver a jugar." },
-      "pt-BR": { title: "Pontos e quadrados", description: "Ligue os pontos em turnos com o computador. Feche o quarto lado para ganhar o quadrado e jogar de novo." }
+      "zh-CN": { title: "点格成方", description: "点线封格再走一笔。跟电脑或好友较量，在残局课和每日挑战里学会留两格、抢长链。" },
+      en: { title: "Dots and Boxes", description: "Close a box to draw again. Face a friend or the computer, then master chains in lessons and daily puzzles." },
+      ja: { title: "点と四角", description: "マスを閉じてもう一手。友達やコンピューターと対戦し、終盤教室と毎日の問題で鎖の攻防を学ぼう。" },
+      ko: { title: "점과 상자", description: "칸을 닫으면 한 번 더! 친구나 컴퓨터와 겨루고 끝내기 수업과 오늘의 문제로 긴 줄을 공략하세요." },
+      fr: { title: "La Pipopipette", description: "Fermez une case pour rejouer. Affrontez un ami ou l’ordinateur et maîtrisez les chaînes avec les leçons et le défi du jour." },
+      de: { title: "Käsekästchen", description: "Schließe ein Kästchen und zieh erneut. Spiele zu zweit oder gegen den Computer und übe Ketten in Lektionen und Tagesrätseln." },
+      es: { title: "Timbiriche", description: "Cierra una casilla para repetir turno. Juega contra un amigo o la computadora y domina las cadenas con lecciones y retos diarios." },
+      "pt-BR": { title: "Pontos e quadrados", description: "Feche um quadrado e jogue de novo. Enfrente um amigo ou o computador e domine as cadeias nas lições e nos desafios diários." }
     }
   },
   {
@@ -1843,41 +1879,43 @@ window.GAME_LIST = [
   {
     order: 93,
     title: "荒岛七日",
-    description: "每天三枚骰子，取水、觅食、拾木、修船。看准天气，在第七天日落前乘筏离岛。",
+    description: "每天分配三枚骰子，预判风雨，搭营备粮。七天内造筏出海，或点燃三次信火等船来。",
     category: "策略",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/seven-day-island/index.html",
-    compositeScore: 84.5,
+    compositeScore: 94.3,
     cover: "./games/seven-day-island/cover-art-v2.webp",
     color: "#fdf2df",
     locales: {
-      "zh-CN": { title: "荒岛七日", description: "每天三枚骰子，取水、觅食、拾木、修船。看准天气，在第七天日落前乘筏离岛。" },
-      "en": { title: "Seven Days Ashore", description: "Three dice a day to find water, gather food and timber, and build a raft. Catch the tide by the seventh sunset." },
-      "ja": { title: "孤島の七日間", description: "一日三つのサイコロを水くみ、食料探し、木拾い、いかだ作りに振り分けよう。七日目の日暮れが脱出の期限。" },
-      "ko": { title: "무인도에서의 7일", description: "매일 주사위 세 개로 물과 식량을 구하고 나무를 모아 뗏목을 만드세요. 일곱째 날 해 질 무렵이 마지막 기회예요." },
-      "fr": { title: "Sept jours sur l’île", description: "Trois dés par jour pour trouver de l’eau, des vivres et du bois. Achevez votre radeau avant le septième coucher de soleil." },
-      "de": { title: "Sieben Tage auf der Insel", description: "Drei Würfel pro Tag für Wasser, Proviant, Holz und Floßbau. Lege spätestens am siebten Abend ab." },
-      "es": { title: "Siete días en la isla", description: "Reparte tres dados al día entre agua, comida, madera y construcción. Zarpa en tu balsa antes del séptimo anochecer." },
-      "pt-BR": { title: "Sete dias na ilha", description: "Distribua três dados por dia entre água, comida, madeira e construção. Parta na jangada até o sétimo pôr do sol." }
+      "zh-CN": { title: "荒岛七日", description: "每天分配三枚骰子，预判风雨，搭营备粮。七天内造筏出海，或点燃三次信火等船来。" },
+      "en": { title: "Seven Days Ashore", description: "Assign three dice a day, read the weather and stock your camp. Build a raft or light three signal fires in seven days." },
+      "ja": { title: "孤島の七日間", description: "天気を読み、毎日3つのサイコロで野営と採集。7日以内にいかだを作るか、のろしを3回上げよう。" },
+      "ko": { title: "무인도에서의 7일", description: "날씨를 살피며 매일 주사위 세 개로 야영지를 짓고 식량을 모으세요. 7일 안에 뗏목을 만들거나 봉화를 세 번 올리세요." },
+      "fr": { title: "Sept jours sur l’île", description: "Trois dés par jour pour préparer le camp selon la météo. En sept jours, construisez un radeau ou allumez trois feux de détresse." },
+      "de": { title: "Sieben Tage auf der Insel", description: "Plane mit drei Würfeln pro Tag und behalte das Wetter im Blick. Baue in sieben Tagen ein Floß oder entzünde drei Signalfeuer." },
+      "es": { title: "Siete días en la isla", description: "Reparte tres dados al día según el clima y abastece el campamento. Tienes siete días para construir una balsa o encender tres hogueras de señal." },
+      "pt-BR": { title: "Sete dias na ilha", description: "Distribua três dados por dia conforme o clima e abasteça o acampamento. Em sete dias, faça uma jangada ou acenda três fogueiras de sinalização." }
     }
   },
   {
     order: 94,
     title: "晴雨花铺",
-    description: "经营街角花铺的七天。看晴雨备花，按订单扎束，赶在花谢前把生意做好。",
+    description: "看晴雨备花，按客人喜好扎束。赶在花谢前接好订单，扩建你的四季花铺。",
     category: "策略",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/weather-florist/index.html",
-    compositeScore: 82.8,
+    compositeScore: 93,
     cover: "./games/weather-florist/cover-art-v2.webp",
     color: "#fdf0de",
     locales: {
-      "zh-CN": { title: "晴雨花铺", description: "经营街角花铺的七天。看晴雨备花，按订单扎束，赶在花谢前把生意做好。" },
-      "en": { title: "Rain or Shine Florist", description: "Run a corner flower shop for seven days. Read the weather, stock fresh stems and fill orders before the flowers wilt." },
-      "ja": { title: "晴雨の花屋", description: "街角の花屋を営む7日間。空模様を読み、花を仕入れ、しおれる前に注文の花束を届けよう。" },
-      "ko": { title: "맑음비 꽃집", description: "일주일 동안 골목 꽃집을 운영하세요. 날씨에 맞춰 꽃을 들이고 시들기 전에 주문받은 꽃다발을 만드세요." },
-      "fr": { title: "Fleurs de saison", description: "Tenez une boutique de fleurs pendant sept jours. Suivez la météo et composez vos bouquets avant que les fleurs ne fanent." },
-      "de": { title: "Blumen bei jedem Wetter", description: "Führe sieben Tage lang einen Blumenladen. Plane deinen Einkauf nach dem Wetter und binde die Sträuße, bevor die Blumen verwelken." },
-      "es": { title: "Flores entre sol y lluvia", description: "Lleva una floristería de barrio durante siete días. Compra según el tiempo y prepara los ramos antes de que se marchiten." },
-      "pt-BR": { title: "Floricultura Sol e Chuva", description: "Cuide de uma floricultura de bairro por sete dias. Compre conforme o clima e monte os buquês antes que as flores murchem." }
+      "zh-CN": { title: "晴雨花铺", description: "看晴雨备花，按客人喜好扎束。赶在花谢前接好订单，扩建你的四季花铺。" },
+      "en": { title: "Rain or Shine Florist", description: "Stock up for the weather and tailor bouquets to each order. Grow your shop through four seasons." },
+      "ja": { title: "晴雨の花屋", description: "空模様を読んで花を仕入れ、好みに合わせて花束を。四季を通して花屋を育てよう。" },
+      "ko": { title: "맑음비 꽃집", description: "날씨에 맞춰 꽃을 들이고 손님 취향에 따라 꽃다발을 묶어 사계절 꽃집을 키워 보세요." },
+      "fr": { title: "Fleurs de saison", description: "Adaptez vos achats à la météo et vos bouquets aux goûts des clients. Faites grandir votre boutique au fil des saisons." },
+      "de": { title: "Blumen bei jedem Wetter", description: "Kaufe nach Wetterlage ein und binde Wunschsträuße. Baue deinen Laden über vier Jahreszeiten aus." },
+      "es": { title: "Flores entre sol y lluvia", description: "Compra según el tiempo y prepara ramos al gusto de tus clientes. Haz crecer tu floristería en cuatro estaciones." },
+      "pt-BR": { title: "Floricultura Sol e Chuva", description: "Compre de acordo com o tempo e monte buquês ao gosto dos clientes. Expanda sua floricultura ao longo das quatro estações." }
     }
   },
   {
@@ -1904,61 +1942,64 @@ window.GAME_LIST = [
   {
     order: 96,
     title: "旧物拍卖会",
-    description: "翻看旧相机的落款与补痕，查一查同款成交价。在六场竞拍中，决定何时举牌、何时收手。",
+    description: "核对落款与来源印记，揣摩两位藏家的出价上限。在五天的拍卖中，用有限筹码凑齐委托藏品。",
     category: "策略",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/attic-auction/index.html",
-    compositeScore: 80.8,
+    compositeScore: 93,
     cover: "./games/attic-auction/cover-art-v2.webp",
     color: "#fcf1e0",
     locales: {
-      "zh-CN": { title: "旧物拍卖会", description: "翻看旧相机的落款与补痕，查一查同款成交价。在六场竞拍中，决定何时举牌、何时收手。" },
-      "en": { title: "Attic Auction", description: "Inspect maker’s marks and old repairs, then check past sales. Choose when to raise your paddle across six lots." },
-      "ja": { title: "屋根裏の競売会", description: "古いカメラの銘や修理跡を確かめ、過去の落札例を手がかりに、六つの品に値を付けよう。" },
-      "ko": { title: "다락방 경매", description: "오래된 카메라의 각인과 수리 흔적을 살피고 낙찰 기록을 비교하세요. 여섯 번의 경매에서 언제 팻말을 들지 정해 보세요." },
-      "fr": { title: "Les enchères du grenier", description: "Examinez les signatures et les réparations, puis comparez les ventes passées. À vous de choisir quand enchérir sur les six lots." },
-      "de": { title: "Die Dachbodenauktion", description: "Prüfe Signaturen und alte Reparaturen, vergleiche frühere Verkaufspreise und entscheide bei sechs Losen, wann du mitbietest." },
-      "es": { title: "Subasta en el desván", description: "Examina las firmas y los arreglos, y compara ventas anteriores. Decide cuándo levantar la paleta en seis subastas." },
-      "pt-BR": { title: "Leilão no sótão", description: "Examine marcas e reparos, compare vendas anteriores e decida quando levantar a placa ao longo de seis lotes." }
+      "zh-CN": { title: "旧物拍卖会", description: "核对落款与来源印记，揣摩两位藏家的出价上限。在五天的拍卖中，用有限筹码凑齐委托藏品。" },
+      "en": { title: "Attic Auction", description: "Check seals and read your rivals across five days of auctions. Stretch your chips to fill a collector’s order." },
+      "ja": { title: "屋根裏の競売会", description: "銘と来歴印を照らし合わせ、二人の上限を読む。5日間の競売で依頼の品をそろえよう。" },
+      "ko": { title: "다락방 경매", description: "각인과 출처 인장을 대조하고 두 라이벌의 한도를 읽으세요. 닷새간의 경매에서 의뢰받은 물품을 모아 보세요." },
+      "fr": { title: "Les enchères du grenier", description: "Vérifiez les sceaux et devinez les limites de vos rivaux. Cinq jours pour réunir les objets commandés." },
+      "de": { title: "Die Dachbodenauktion", description: "Prüfe die Siegel und schätze die Gebote deiner Rivalen. Erfülle in fünf Auktionstagen deine Sammelaufträge." },
+      "es": { title: "Subasta en el desván", description: "Comprueba sellos y calcula hasta dónde pujarán tus rivales. Completa encargos en cinco días de subastas." },
+      "pt-BR": { title: "Leilão no sótão", description: "Confira os selos e descubra até onde seus rivais vão. Complete encomendas em cinco dias de leilões." }
     }
   },
   {
     order: 97,
     title: "山间小旅馆",
-    description: "翻开三天的预订，为六间山中客房安排日出、清静与结伴而来的旅人。",
+    description: "为六间客房排房，改造天窗与暖炉，留住熟客，迎接周末账单。",
     category: "策略",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/hillside-inn/index.html",
-    compositeScore: 80.3,
+    compositeScore: 93,
     cover: "./games/hillside-inn/cover-art-v2.webp",
     color: "#fdf0da",
     locales: {
-      "zh-CN": { title: "山间小旅馆", description: "翻开三天的预订，为六间山中客房安排日出、清静与结伴而来的旅人。" },
-      "en": { title: "Hillside Inn", description: "Run a six-room mountain inn for three nights. Find a sunrise view, a quiet corner or two rooms side by side." },
-      "ja": { title: "山あいの小宿", description: "山あいの六室の宿を三日間切り盛り。朝日、静けさ、連れの隣室を望む旅人に部屋を割り当てよう。" },
-      "ko": { title: "산속 작은 여관", description: "산속 여관의 여섯 객실을 사흘간 운영하세요. 일출과 고요함, 일행의 옆방을 바라는 손님을 맞이하세요." },
-      "fr": { title: "L’Auberge des cimes", description: "Tenez une auberge de six chambres pendant trois nuits. Offrez le soleil levant, le calme ou deux chambres voisines aux voyageurs." },
-      "de": { title: "Bergherberge", description: "Führe drei Nächte lang eine Bergherberge mit sechs Zimmern. Finde Morgensonne, Ruhe und Nachbarzimmer für deine Gäste." },
-      "es": { title: "Posada de montaña", description: "Gestiona seis habitaciones de montaña durante tres noches. Busca amaneceres, silencio y cuartos contiguos para tus huéspedes." },
-      "pt-BR": { title: "Pousada da Serra", description: "Cuide de seis quartos na serra por três noites. Encontre sol da manhã, silêncio e quartos vizinhos para seus hóspedes." }
+      "zh-CN": { title: "山间小旅馆", description: "为六间客房排房，改造天窗与暖炉，留住熟客，迎接周末账单。" },
+      "en": { title: "Hillside Inn", description: "Fill six rooms, fit skylights and stoves, and win over regulars before the rent comes due." },
+      "ja": { title: "山あいの小宿", description: "六室の宿で部屋を割り振り、天窓やストーブを設置。常連を増やして週末の家賃を払おう。" },
+      "ko": { title: "산속 작은 여관", description: "여섯 객실을 배정하고 천창과 난로를 달아 보세요. 단골을 늘려 주말 임대료를 마련하세요." },
+      "fr": { title: "L’Auberge des cimes", description: "Attribuez six chambres, installez lucarnes et poêles, puis fidélisez vos clients pour payer le loyer." },
+      "de": { title: "Bergherberge", description: "Vergib sechs Zimmer, baue Dachfenster und Öfen ein und gewinne Stammgäste für die Wochenmiete." },
+      "es": { title: "Posada de montaña", description: "Asigna seis cuartos, instala tragaluces y estufas y gana clientes fieles para pagar el alquiler." },
+      "pt-BR": { title: "Pousada da Serra", description: "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel." }
     }
   },
   {
     order: 98,
     title: "手摇八音盒",
-    description: "对照参考谱，在纸带上打孔，摇出四段小曲，也可以谱一首自己的旋律。",
+    description: "对照参考谱打孔，摇动八音盒。也能静静修复十六张纸带，把收藏的图案变成谜题。",
     category: "益智",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/music-box-roll/index.html",
-    compositeScore: 82,
+    compositeScore: 91.3,
     cover: "./games/music-box-roll/cover-art-v2.webp",
     color: "#fdf2df",
     locales: {
-      "zh-CN": { title: "手摇八音盒", description: "对照参考谱，在纸带上打孔，摇出四段小曲，也可以谱一首自己的旋律。" },
-      "en": { title: "Hand-Crank Music Box", description: "Punch a paper roll to restore four little tunes, then turn the crank on a melody of your own." },
-      "ja": { title: "手回しオルゴール", description: "見本を見ながら紙の帯に穴を開け、四つの小曲を仕上げよう。自由に作曲してハンドルを回すこともできます。" },
-      "ko": { title: "손잡이 오르골", description: "견본 악보를 보고 종이 띠에 구멍을 뚫어 네 곡을 완성하세요. 나만의 곡을 쓰고 손잡이를 돌려 들어 보세요." },
-      "fr": { title: "Boîte à musique à manivelle", description: "Perforez une bande de papier pour retrouver quatre airs, puis tournez la manivelle pour jouer votre propre mélodie." },
-      "de": { title: "Die Kurbelspieluhr", description: "Stanze Löcher in einen Papierstreifen, ergänze vier kleine Melodien und spiele mit der Kurbel dein eigenes Lied." },
-      "es": { title: "Caja de música de manivela", description: "Perfora una tira de papel para completar cuatro melodías y gira la manivela para escuchar tu propia composición." },
-      "pt-BR": { title: "Caixinha de música de manivela", description: "Perfure uma tira de papel para completar quatro melodias e gire a manivela para tocar uma composição sua." }
+      "zh-CN": { title: "手摇八音盒", description: "对照参考谱打孔，摇动八音盒。也能静静修复十六张纸带，把收藏的图案变成谜题。" },
+      "en": { title: "Hand-Crank Music Box", description: "Punch a roll and turn the crank, or restore 16 paper designs in silence and turn your own into puzzles." },
+      "ja": { title: "手回しオルゴール", description: "見本に合わせて穴を開け、ハンドルを回そう。音のない紙工房では16枚の図案を直して、自作の絵をパズルに。" },
+      "ko": { title: "손잡이 오르골", description: "악보를 보고 구멍을 뚫어 손잡이를 돌려 보세요. 조용한 종이 공방에서 도안 16개를 고치고 직접 만든 그림을 퍼즐로 바꿔 보세요." },
+      "fr": { title: "Boîte à musique à manivelle", description: "Perforez la bande et tournez la manivelle. En silence, réparez 16 motifs et transformez vos dessins en énigmes." },
+      "de": { title: "Die Kurbelspieluhr", description: "Stanze Löcher und drehe die Kurbel. Repariere in aller Ruhe 16 Papiermuster und verwandle eigene Bilder in Rätsel." },
+      "es": { title: "Caja de música de manivela", description: "Perfora la tira y gira la manivela. Restaura 16 diseños en silencio y convierte los tuyos en rompecabezas." },
+      "pt-BR": { title: "Caixinha de música de manivela", description: "Perfure a tira e gire a manivela. Restaure 16 desenhos em silêncio e transforme os seus em quebra-cabeças." }
     }
   },
   {
@@ -2064,40 +2105,41 @@ window.GAME_LIST = [
   },
   {
     "title": "叠牌寻对",
-    "description": "从层层纸牌间寻找自由的对子，走过三套144张布局，慢慢解开叠放的时光。",
+    "description": "在 24 种叠牌布局里找出自由对子，每天解一局，复盘看看哪一步打开了新牌。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     "path": "./games/mahjong-solitaire/index.html",
-    compositeScore: 85, // v1 基础分 87；传统牌棋偏好 -2。
+    compositeScore: 91.5, // v1 基础分 93.5；传统牌棋偏好 -2。
     "cover": "./games/mahjong-solitaire/cover-art-v2.webp",
     "category": "棋牌",
     "color": "#fcf1de",
     "locales": {
       "en": {
         "title": "Paper Tile Pairs",
-        "description": "Find free pairs in a layered paper stack. Three full 144-tile layouts, with hints, undo and saved progress."
+        "description": "Match free tiles in 24 layouts, try the daily deal and replay moves to see what opened up."
       },
       "ja": {
         "title": "重ね牌あわせ",
-        "description": "重なる紙の牌から取れる組を探そう。各144枚の三つの配置を、ヒント・手戻し・続きからの再開で楽しめます。"
+        "description": "24種の配置で取れるペアを探そう。毎日の一局や手順の振り返りも楽しめます。"
       },
       "ko": {
         "title": "겹겹이 짝 찾기",
-        "description": "겹친 종이 패에서 열린 짝을 찾으세요. 각 144장인 세 가지 배치와 힌트, 되돌리기, 이어하기를 제공합니다."
+        "description": "24가지 배치에서 열린 짝을 찾고 매일 새 판에 도전하세요. 복기로 어떤 패가 열렸는지 살펴보세요."
       },
       "fr": {
         "title": "Paires de papier",
-        "description": "Trouvez les paires libres dans une pile de papier. Trois plateaux de 144 tuiles, avec indices, annulation et sauvegarde."
+        "description": "Associez les tuiles libres de 24 plateaux, relevez le défi du jour et revoyez vos coups."
       },
       "de": {
         "title": "Papierpaare",
-        "description": "Finde freie Paare im Papierstapel. Drei Muster mit je 144 Steinen, Tipps, Rückgängig-Funktion und gespeichertem Fortschritt."
+        "description": "Finde freie Paare in 24 Mustern, löse das Tagesrätsel und sieh dir deine Züge noch einmal an."
       },
       "es": {
         "title": "Parejas de papel",
-        "description": "Encuentra parejas libres entre capas de papel. Tres diseños de 144 fichas, con pistas, deshacer y progreso guardado."
+        "description": "Busca parejas libres en 24 diseños, resuelve el reto diario y repasa tus jugadas."
       },
       "pt-BR": {
         "title": "Pares de papel",
-        "description": "Encontre pares livres entre camadas de papel. Três formatos de 144 peças, com dicas, desfazer e progresso salvo."
+        "description": "Encontre pares livres em 24 formatos, jogue o desafio diário e reveja suas jogadas."
       }
     },
     "order": 102
@@ -3508,40 +3550,41 @@ window.GAME_LIST = [
   },
   {
     "title": "异样回廊",
-    "description": "穿过四座手绘回廊，记住寻常细节，辨认三十二种悄然变化。",
+    "description": "巡过六座手绘回廊，辨认晨昏里的一处或两处变化，也别错过平静无事的一轮。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     "path": "./games/corridor-anomalies/index.html",
-    compositeScore: 84,
+    compositeScore: 91.3,
     "category": "解谜",
     "color": "#fdf1dc",
     "cover": "./games/corridor-anomalies/cover-art-v2.webp",
     "locales": {
       "en": {
         "title": "The Odd Passage",
-        "description": "Explore four hand-drawn corridors, remember ordinary details and spot thirty-two quiet changes."
+        "description": "Patrol six illustrated corridors. Spot one or two changes, or walk on when all is quiet."
       },
       "ja": {
         "title": "異変の回廊",
-        "description": "手描きの四つの回廊を巡り、いつもの景色に潜む三十二の変化を見つけよう。"
+        "description": "手描きの六つの回廊を巡り、1か所か2か所の変化を探そう。何もなければそのまま進もう。"
       },
       "ko": {
         "title": "이상한 회랑",
-        "description": "손으로 그린 네 회랑을 살피며 익숙한 풍경 속 서른두 가지 변화를 찾아보세요."
+        "description": "손으로 그린 회랑 여섯 곳에서 한두 곳의 변화를 찾고, 그대로라면 전진하세요."
       },
       "fr": {
         "title": "Le Passage insolite",
-        "description": "Explorez quatre couloirs dessinés à la main et repérez trente-deux changements dans leurs détails familiers."
+        "description": "Parcourez six galeries dessinées à la main. Repérez un ou deux écarts, ou avancez si rien n’a changé."
       },
       "de": {
         "title": "Der seltsame Gang",
-        "description": "Erkunde vier handgezeichnete Gänge und entdecke zweiunddreißig Veränderungen in vertrauten Details."
+        "description": "Erkunde sechs gezeichnete Gänge. Finde eine oder zwei Änderungen oder geh weiter, wenn alles gleich ist."
       },
       "es": {
         "title": "El pasaje extraño",
-        "description": "Explora cuatro pasillos dibujados a mano y descubre treinta y dos cambios en sus detalles cotidianos."
+        "description": "Recorre seis pasillos ilustrados. Detecta uno o dos cambios, o avanza si todo sigue igual."
       },
       "pt-BR": {
         "title": "O corredor estranho",
-        "description": "Explore quatro corredores desenhados à mão e perceba trinta e duas mudanças em detalhes familiares."
+        "description": "Patrulhe seis corredores ilustrados. Ache uma ou duas mudanças ou avance se tudo estiver igual."
       }
     },
     "order": 139
@@ -3828,40 +3871,41 @@ window.GAME_LIST = [
   },
   {
     "title": "奇物鉴定室",
-    "description": "用工具观察三十件原创奇物，翻查图鉴与旧案，解开雾湾六天二十四份委托中的灯塔往事。",
+    "description": "用四件工具解开雾湾的二十四份委托。夜班的封签每批都变，靠有限几次检查找出藏着奇物的布袋。",
+    searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     "path": "./games/relic-cabinet/index.html",
-    compositeScore: 84.5,
+    compositeScore: 93,
     "category": "解谜",
     "color": "#fdf2df",
     "cover": "./games/relic-cabinet/cover-art-v2.webp",
     "locales": {
       "en": {
         "title": "The Relic Cabinet",
-        "description": "Examine thirty curious relics, consult an illustrated atlas and solve twenty-four requests across six days in Mistbay."
+        "description": "Solve 24 requests with four tools, then work the night shift and track down sealed relics with limited tests."
       },
       "ja": {
         "title": "奇物鑑定室",
-        "description": "三十の奇物を道具で調べ、図鑑と記録を照合。六日間、二十四件の依頼から灯台の秘密を解き明かそう。"
+        "description": "四つの道具で24件の依頼を解こう。夜は毎回変わる荷札を照合し、限られた検査で奇物の袋を特定。"
       },
       "ko": {
         "title": "기묘한 물건 감정실",
-        "description": "서른 가지 기묘한 물건을 조사하고 도감과 기록을 대조하며 엿새 동안 스물네 의뢰를 해결하세요."
+        "description": "네 가지 도구로 의뢰 24건을 풀고, 밤에는 매번 바뀌는 꼬리표와 제한된 검사로 물건이 든 주머니를 찾으세요."
       },
       "fr": {
         "title": "Le Cabinet des curiosités",
-        "description": "Examinez trente curiosités, consultez un atlas illustré et résolvez vingt-quatre demandes en six jours dans la baie des brumes."
+        "description": "Résolvez 24 demandes avec quatre outils. La nuit, recoupez les étiquettes pour retrouver le bon sac en quelques tests."
       },
       "de": {
         "title": "Das Kuriositätenkabinett",
-        "description": "Untersuche dreißig Relikte, vergleiche Atlas und Archiv und löse in sechs Tagen vierundzwanzig Aufträge in der Nebelbucht."
+        "description": "Löse 24 Aufträge mit vier Werkzeugen. Finde nachts mit wenigen Tests den richtigen Beutel anhand wechselnder Etiketten."
       },
       "es": {
         "title": "El Gabinete de reliquias",
-        "description": "Examina treinta reliquias, consulta el atlas y resuelve veinticuatro encargos en seis días en la bahía de niebla."
+        "description": "Resuelve 24 encargos con cuatro herramientas. De noche, compara etiquetas y encuentra la bolsa con pocas pruebas."
       },
       "pt-BR": {
         "title": "O Gabinete de relíquias",
-        "description": "Examine trinta relíquias, consulte o atlas e resolva vinte e quatro pedidos em seis dias na baía da névoa."
+        "description": "Resolva 24 pedidos com quatro ferramentas. À noite, compare as etiquetas e encontre o saco certo com poucos testes."
       }
     },
     "order": 147

@@ -1,0 +1,26 @@
+{
+  "description": "开着小车跑遍六条课桌赛道，换调校追幽灵，在橙色弯道连漂，捧走六站杯赛的奖杯。",
+  "locales": {
+    "en": {
+      "description": "Tune your car for six desk circuits. Chase your ghost, chain drifts on orange bends and race for the cup."
+    },
+    "ja": {
+      "description": "机の上の6コース。車を調整してゴーストを追い、オレンジのカーブでドリフトをつないでカップを狙おう。"
+    },
+    "ko": {
+      "description": "책상 위 여섯 코스를 달려요. 차를 조정해 고스트를 쫓고 주황색 커브에서 드리프트를 이어 컵에 도전하세요."
+    },
+    "fr": {
+      "description": "Réglez votre bolide sur six circuits de bureau. Suivez votre fantôme et enchaînez les dérapages pour remporter la coupe."
+    },
+    "de": {
+      "description": "Stimme dein Auto für sechs Tischkurse ab. Jage deinen Geist und drifte durch orange Kurven zum Pokal."
+    },
+    "es": {
+      "description": "Ajusta tu coche en seis circuitos de escritorio. Persigue a tu fantasma y encadena derrapes para ganar la copa."
+    },
+    "pt-BR": {
+      "description": "Ajuste o carrinho para seis pistas de mesa. Persiga seu fantasma e emende derrapagens para conquistar a copa."
+    }
+  }
+}

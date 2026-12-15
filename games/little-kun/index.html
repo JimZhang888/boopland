@@ -16,6 +16,9 @@
       <a class="back" href="../../games.html"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
       <div class="title"><span class="title-mark" aria-hidden="true">≈</span><h1 data-i18n="name">小鱼化鲲</h1><span class="subtitle" data-i18n="subtitle">一场游向辽阔的旅行</span></div>
       <nav class="tools" aria-label="Game" data-i18n-label="tools">
+        <button id="book" class="icon-button" type="button" data-i18n-label="book" data-i18n-title="book">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4L2 18Q8 17 12 20Q16 17 22 18L22 4Q16 3 12 6V20M5 9l4 1M5 12l4 1M15 10l4-1M15 13l4-1"/></svg>
+        </button>
         <button id="sound" class="icon-button" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path id="sound-mark" d="m17 9 5 6m0-6-5 6"/></svg></button>
         <button id="help" class="icon-button" type="button" data-i18n-label="help">?</button>
         <button id="pause" class="icon-button" type="button" disabled>Ⅱ</button>
@@ -25,6 +28,7 @@
       <section class="ocean" id="ocean" data-i18n-label="oceanLabel">
         <canvas id="sea" data-i18n-label="canvasLabel" role="img" tabindex="0"></canvas>
         <div class="sea-top"><span class="sea-label"><i></i><span id="sea-name">浅湾 · 万物初生</span></span><span class="health" id="health" role="img"></span></div>
+        <div class="mission" id="mission" hidden></div>
         <div class="sea-note" id="sea-note" data-i18n="seaNote">小小一尾，也能游成传说。</div>
         <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
         <div id="combo" class="combo" hidden></div>
@@ -34,16 +38,21 @@
           <span class="eyebrow" id="overlay-kicker">北冥手记 / 01</span>
           <h2 id="overlay-title">从一尾小鱼，到北冥之鲲。</h2>
           <p id="overlay-description">吃掉小鱼，绕开大鱼。慢慢长大，把整片海游成自己的天地。</p>
+          <p class="result" id="log-line" hidden></p>
           <p class="result" id="result" hidden></p>
           </div>
-          <div class="overlay-actions"><button id="start" class="primary" type="button">游进大海 <span>→</span></button><button id="restart" class="secondary" type="button" data-i18n="restart" hidden>重新出发</button></div>
+          <div class="picks" id="picks" hidden>
+            <button id="pick0" type="button"><b id="name0"></b><span id="desc0"></span></button>
+            <button id="pick1" type="button"><b id="name1"></b><span id="desc1"></span></button>
+          </div>
+          <div class="overlay-actions" id="actions"><button id="start" class="primary" type="button">游进大海 <span>→</span></button><button id="restart" class="secondary" type="button" data-i18n="restart" hidden>重新出发</button></div>
           <span class="start-hint" id="start-hint" data-i18n="startHint">鼠标跟随 / WASD · 手机按住海面拖动</span>
         </div>
         <div id="joystick" class="joystick" aria-hidden="true" hidden><i id="joystick-knob"></i></div>
-        <div class="sea-bottom"><span id="control-hint">鼠标 / WASD 游动 · 空格冲刺</span><span class="coordinates" aria-hidden="true">N 36° · E 120°</span></div>
+        <div class="sea-bottom"><span id="control-hint">鼠标 / WASD 游动 · 空格冲刺</span><span class="coordinates" id="traits"></span></div>
       </section>
       <aside class="journal">
-        <div class="journal-heading"><span data-i18n="journal">我的海洋手记</span><span aria-hidden="true">↗</span></div>
+        <button type="button" class="journal-heading" id="log-link"><span data-i18n="book"></span><span id="log-count"></span></button>
         <section class="current-form"><span class="tiny" data-i18n="current">此刻的你</span><div class="form-line"><h2 id="form-name">豆丁鱼</h2><span id="form-number">01 / 06</span></div><div class="growth-heading"><span id="next-form"></span><span id="growth-text">0 / 16</span></div><div id="growth" class="growth-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-label="growth"><i id="growth-fill"></i></div></section>
         <div class="stats"><div><span data-i18n="score">本次得分</span><strong id="score">0</strong></div><div><span data-i18n="eaten">吃掉小鱼</span><strong id="eaten">0</strong></div></div>
         <section class="journey"><h3 data-i18n="journey">长大，有迹可循</h3><ol id="evolution"></ol></section>
@@ -54,7 +63,19 @@
     </main>
     <footer><span class="brand">boopland.</span><span data-i18n="footer">不必生来庞大，尽管向远处游。</span><span id="saved">最佳记录自动保存</span></footer>
   </div>
-  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-head"><span class="eyebrow" data-i18n="kicker">北冥手记 / 01</span><button id="close-help" class="icon-button" type="button" data-i18n-label="close">×</button></div><h2 id="help-title" data-i18n="helpTitle">小鱼的远行指南</h2><p data-i18n="rule1"></p><p data-i18n="rule2"></p><p data-i18n="rule3"></p><p data-i18n="rule4"></p><p data-i18n="rule5"></p><button id="help-done" class="primary" type="button" data-i18n="understood">知道啦</button></dialog>
+  <dialog id="book-dialog" aria-labelledby="book-title">
+    <div class="dialog-head"><h2 id="book-title" data-i18n="book"></h2><button class="icon-button" id="close-book" type="button" data-i18n-label="close">×</button></div>
+    <div class="book-body" tabindex="0">
+      <p id="records"></p>
+      <div class="specimens" id="specimens"></div>
+      <h3 data-i18n="stamps"></h3><div id="stamps"></div>
+      <h3 data-i18n="family"></h3><div id="family"></div>
+      <p data-i18n="guide"></p>
+      <p data-i18n="migration"></p>
+      <p id="save-note"></p>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-head"><span class="eyebrow" data-i18n="kicker">北冥手记 / 01</span><button id="close-help" class="icon-button" type="button" data-i18n-label="close">×</button></div><h2 id="help-title" data-i18n="helpTitle">小鱼的远行指南</h2><p data-i18n="rule1"></p><p data-i18n="rule2"></p><p data-i18n="rule3"></p><p data-i18n="rule4"></p><p data-i18n="guide"></p><p data-i18n="rule5"></p><p data-i18n="migration"></p><button id="help-done" class="primary" type="button" data-i18n="understood">知道啦</button></dialog>
   <noscript>请启用 JavaScript 来游玩。 / Please enable JavaScript to play.</noscript>
   <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./scene.js"></script><script src="./game.js"></script>
 </body>

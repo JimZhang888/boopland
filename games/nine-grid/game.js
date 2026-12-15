@@ -2,144 +2,348 @@
   'use strict';
   const E = window.NineGrid, art = window.NineGridArt, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('nineGrid.' + key, values);
-  const monsterNames = ['slime', 'wolf', 'spirit', 'guardian'];
-  let state = E.create(), lastMessage = '', best = 0, recorded = false;
-  const saveKey = 'boopland-nine-grid-run-v1';
-  let commands = [];
-  try {
-    const record = JSON.parse(localStorage.getItem(saveKey));
-    const restored = E.restore(record);
-    if (restored) { state = restored; commands = record.commands; }
-  } catch { /* Optional storage. */ }
-  try { best = Math.max(0, Number(localStorage.getItem('boopland-nine-grid-best')) || 0); } catch { /* Play without persistence. */ }
+  const names = ['slime', 'wolf', 'spirit', 'guardian'];
+  const ends = ['garden', 'village', 'home'];
+  const saveKey = 'boopland-nine-grid-run-v1', bestKey = 'boopland-nine-grid-best', albumKey = 'boopland-nine-grid-endings';
+  let unavailable = false;
+  function load(key) {
+    let raw;
+    try { raw = localStorage.getItem(key); } catch { unavailable = true; }
+    try { return raw && raw.length < 200000 ? JSON.parse(raw) : null; } catch { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { unavailable = true; }
+  }
+  const randomSeed = () => Math.floor(Math.random() * 1000000000);
+  const record = load(saveKey), prior = load(bestKey), collection = load(albumKey);
+  const found = new Set(Array.isArray(collection) ? collection.filter(id => ends.includes(id)) : []);
+  let best = Number.isSafeInteger(prior) && prior > 0 && prior < 1000000 ? prior : 0;
+  let state = E.restore(record), commands = state ? record.commands : [], selected = 'scout';
+  function ready(seed = randomSeed()) {
+    state = E.create(seed); E.applyCommand(state, selected); state.phase = 'ready';
+    state.log.length = 0; state.message = null;
+  }
+  if (!state || state.phase === 'ready') ready();
+  else {
+    selected = state.role || 'scout';
+    if (record.version === 1) save(saveKey, {version: 2, seed: state.seed, commands});
+  }
+  function finish() {
+    if (!['won','lost'].includes(state.phase)) return;
+    best = Math.max(best, E.score(state)); save(bestKey, best);
+    if (state.ending) { found.add(state.ending); save(albumKey, [...found]); }
+  }
+  finish();
+  function node(tag, text, cls) {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
   function message(item) {
     if (!item) return '';
+    if (state.role && item.key === 'locked') return t('lockedQuest', { n: item.values.n ?? state.need - state.runes });
     const values = { ...item.values };
-    if ('kind' in values) values.monster = t(monsterNames[values.kind]);
+    if ('kind' in values) values.monster = t(names[values.kind]);
     if ('choice' in values) values.item = t(values.choice);
     return t(item.key, values);
   }
-  function action(label, command, className = 'primary', title = '') {
-    const button = document.createElement('button'); button.className = className; button.textContent = label;
-    if (title) button.title = title;
-    button.addEventListener('click', () => execute(command)); $('actions').append(button);
+  function token(key, value) {
+    const el = node('span', '', 'token');
+    el.innerHTML = art(key); el.append(String(value));
+    el.title = t(key); el.setAttribute('aria-label', t(key) + ' ' + value); return el;
+  }
+  const hero = role => !role || role === 'scout' ? 'hero' : role;
+  const floorName = (route, i) => t(!route || route === 'moss' ? 'floor' + (i + 1) : route);
+  function open(id) { $(id).showModal(); $(id).scrollTop = 0; }
+  function reset() {
+    commands = []; ready(); save(saveKey, null); render();
   }
   function execute(command) {
-    if (command === 'restart') {
-      state = E.create(); commands = []; recorded = false; lastMessage = ''; command = 'start';
+    if (document.querySelector('dialog[open]')) return;
+    const before = { pos: state.pos, floor: state.floor, hp: state.hp, flowers: state.flowers, phase: state.phase };
+    if (command === 'retry') {
+      command = state.role || 'start'; commands = []; state = E.create(state.seed);
+    } else if (state.phase === 'ready') {
+      if (![...E.roles, 'start'].includes(command)) return;
+      state = E.create(state.seed);
     }
     if (!E.applyCommand(state, command)) return;
-    commands.push(command);
-    try { localStorage.setItem(saveKey, JSON.stringify({version: 1, seed: state.seed, commands})); } catch { /* Play without storage. */ }
-    render();
+    if (state.message?.key !== 'locked') commands.push(command);
+    save(saveKey, { version: 2, seed: state.seed, commands });
+    finish(); render(before);
   }
-  function move(index) { execute(index); }
-  function renderBoard() {
-    // Keep buttons stable so keyboard focus survives each turn.
-    if (!$('board').children.length) for (let i = 0; i < 9; i++) {
-      const cell = document.createElement('button'); cell.type = 'button'; cell.dataset.index = String(i); cell.addEventListener('click', () => move(i)); $('board').append(cell);
+  function action(cmd, label, style = '', hint = '', onClick = () => execute(cmd), box = $('actions')) {
+    const el = node('button', label, style); el.dataset.cmd = cmd;
+    if (hint) el.append(node('small', hint));
+    el.addEventListener('click', onClick); box.append(el); return el;
+  }
+  function createBoard() {
+    for (let i = 0; i < 9; i++) {
+      const el = node('button'); el.dataset.index = i; el.onclick = () => execute(i); $('board').append(el);
     }
-    state.tiles.forEach((tile, i) => {
-      const current = i === state.pos, reachable = E.adjacent(i, state.pos) && state.phase === 'explore';
-      const fighting = current && state.phase === 'combat';
-      const locked = tile.type === 'exit' && !state.rune;
-      const name = tile.enemy && !tile.cleared ? monsterNames[tile.enemy.kind] : tile.type;
-      let drawing = tile.cleared ? 'path' : name;
-      let label = t(tile.cleared ? 'cleared' : name), detail = tile.type === 'chest' ? t('chooseOne') : tile.type === 'supply' ? '+9 ♥ · +5 ◇' : '';
-      if (tile.enemy && !tile.cleared) detail = `${tile.enemy.hp} ♥ · ${tile.enemy.atk} ⚔`;
-      if (tile.type === 'exit' && !tile.enemy) { drawing = 'exit'; detail = t(locked ? 'needRune' : state.floor === E.FLOORS ? 'finalGate' : 'nextFloor'); }
-      if (tile.cleared) detail = t('empty');
-      if (current && !fighting) { drawing = 'hero'; label = t('you'); detail = t('here'); }
-      const cell = $('board').children[i];
-      cell.className = ['cell', tile.type, tile.cleared ? 'cleared' : '', current ? 'current' : '', reachable ? 'reachable' : '', locked ? 'locked' : ''].filter(Boolean).join(' ');
-      cell.disabled = !reachable;
-      cell.setAttribute('aria-label', t('cellLabel', { row: Math.floor(i / 3) + 1, col: i % 3 + 1, name: label, detail }));
-      if (current) cell.setAttribute('aria-current', 'location'); else cell.removeAttribute('aria-current');
-      cell.innerHTML = `<span class="cell-coordinate" aria-hidden="true">${String.fromCharCode(65 + i % 3)}${Math.floor(i / 3) + 1}</span><span class="cell-marker" aria-hidden="true">${current ? fighting ? '⚔' : '●' : locked ? '⌑' : reachable ? '↗' : tile.cleared ? '✓' : ''}</span><span class="cell-art">${art(drawing)}</span><span class="cell-label"></span><span class="cell-detail"></span>`;
-      cell.querySelector('.cell-label').textContent = label; cell.querySelector('.cell-detail').textContent = detail;
-    });
+  }
+  function drawCell(tile, i) {
+    const s = state, here = i === s.pos, fighting = here && ['combat','offer'].includes(s.phase);
+    const gate = tile.type === 'exit', locked = gate && !s.rune;
+    const near = E.canMove(s, i), leap = near && !E.adjacent(i, s.pos);
+    const thorn = tile.thorn && !tile.cleared, spring = tile.spring && !tile.cleared;
+    const rescue = thorn && s.dew > 0;
+    const enemy = tile.enemy || (gate && s.floor === E.FLOORS && E.guardian(s));
+    let draw = enemy ? names[enemy.kind] : tile.type, label = t(draw), detail = '';
+    if (enemy) detail = enemy.hp + ' ♥ · ' + enemy.atk + ' ⚔';
+    if (gate && !enemy) detail = s.role ? '◇ ' + Math.min(s.runes,s.need) + '/' + s.need : t(locked ? 'needRune' : 'nextFloor');
+    if (tile.type === 'supply') detail = (s.role ? '+5 ♥  +3 ' : '+9 ♥  +5 ') + t('food');
+    if (tile.type === 'chest') detail = t('chooseOne');
+    if (spring) label = t('spring');
+    if (rescue) detail = t('rescue') + ' ✿';
+    if (tile.cleared) { draw = tile.bloom ? 'flower' : tile.type === 'camp' ? 'camp' : 'path'; label = t(draw === 'path' ? 'cleared' : draw); detail = t('empty'); }
+    if (here && !fighting) { draw = hero(s.role); label = t(s.role || 'you'); detail = t('here'); }
+    const el = $('board').children[i];
+    el.disabled = !near;
+    el.className = ['cell',tile.type, tile.cleared && 'cleared', here && 'current', near && 'reachable', locked && 'locked',
+      leap && 'leap', spring && 'spring', thorn && 'thorn', rescue && 'rescue', fighting && 'fighting'].filter(Boolean).join(' ');
+    const full = t('cellLabel',{row: 1 + Math.floor(i / 3), col: i % 3 + 1, name: (thorn ? t('thorn') + ' ' : '') + label, detail});
+    el.setAttribute('aria-label', full); el.title = full;
+    if (here) el.setAttribute('aria-current','location'); else el.removeAttribute('aria-current');
+    const arrow = {'-4':'↖','-3':'↑','-2':'↗','-1':'←',1:'→',2:'↙',3:'↓',4:'↘'};
+    const mark = here ? fighting ? '!' : '●' : locked ? '◇' : near ? arrow[i - s.pos] : tile.cleared ? '✓' : '';
+    const stamp = spring ? 'dew' : thorn ? rescue ? 'flower' : 'thorn' : '';
+    const markup = '<span class="symbol">' + (stamp ? art(stamp) : '') + '</span><span class="marker">' + mark +
+      '</span><span class="cell-art">' + (spring ? art('waves','terrain') : '') + art(draw,'piece') +
+      (thorn ? art('vines','terrain') : '') + '</span><span class="cell-label"></span><span class="cell-detail"></span>';
+    if (markup !== el.drawing) { el.innerHTML = markup; el.drawing = markup; }
+    el.querySelector('.cell-label').textContent = label; el.querySelector('.cell-detail').textContent = detail;
+  }
+  function drawEnding(s) {
+    const el = $('finish');
+    el.hidden = !s.ending;
+    if (el.hidden) return;
+    const graphic = node('div','','scene');
+    function sticker(id,x,y,size,cls = '') {
+      return '<g transform="translate('+x+' '+y+') scale('+size/100+')"><g class="'+cls+'">'+
+        art(id).replace('<svg ', '<svg width="100" height="100" ')+'</g></g>';
+    }
+    const vignette = s.ending === 'garden' ?
+      sticker('guardian',120,7,133) + sticker(hero(s.role),14,17,130) + sticker('flower',111,66,43,'gift') :
+      s.ending === 'village' ? sticker('camp',70,0,120) + sticker('well',176,48,80) + sticker('kitchen',15,79,61) +
+      sticker('forge',143,92,58)+sticker(hero(s.role),44,30,120) :
+      sticker('exit',103,0,153) + sticker(hero(s.role),30,22,124) + sticker('leaf',93,9,33,'gift');
+    graphic.innerHTML = '<svg viewBox="0 0 260 158" aria-hidden="true"><ellipse cx="129" cy="135" rx="105" ry="10" fill="#aa8c5b" opacity=".16"/>'+vignette+'</svg>';
+    const stamp = node('div','','stamp');
+    stamp.append(token('coin',s.gold),token('flower',s.flowers),token('rune',s.floorsCleared+'/5'),node('b',t('best')+' '+best));
+    el.replaceChildren(node('h2',t(s.ending)),graphic,node('p',s.path.map(floorName).join(' → ')),stamp);
+  }
+  function renderMap() {
+    const s = state, camp = s.phase === 'camp';
+    drawEnding(s);
+    $('board').hidden = camp || !!s.ending; $('workshop').hidden = !camp;
+    $('floor-name').textContent = s.floor + '/5 · ' + (camp ? t('camp') : floorName(s.route,s.floor-1));
+    $('progress').replaceChildren(...(s.role ? [token('rune',Math.min(s.runes,s.need)+'/'+s.need),token('dew',s.dew+'/'+(1+s.camp.well)),token('flower',s.flowers >= 4 ? s.flowers+'✓' : s.flowers+'/4')] : [token('rune',+s.rune+'/1')]));
+    if (!camp) s.tiles.forEach(drawCell);
+    else {
+      const box = $('workshop'); box.replaceChildren();
+      const top = node('div','','tent'); top.innerHTML = art('camp'); top.append(node('strong',message(s.message))); box.append(top);
+      for (const id of E.buildings) {
+        const level = s.camp[id], el = action(id,'','project','', undefined, box);
+        el.disabled = !E.canBuild(s,id); el.classList.toggle('built',id === s.built);
+        el.innerHTML = art(id);
+        const info = node('span', t(id) + '  ' + level + '/2');
+        info.append(node('small',t(id+'Tip')));
+        el.append(info,level === 2 || id === s.built ? node('b','✓') : token('coin',E.price(s,id)));
+      }
+    }
+    let hint = s.phase === 'explore' ? (s.rune ? 'runeHint' : 'moveHint') : 'eventHint';
+    if (s.phase === 'ready') hint = 'terrain';
+    if (s.role && s.phase === 'explore' && !s.rune && !s.dew) hint = 'terrain';
+    if (!s.food && s.phase === 'explore') hint = 'hungerLoss';
+    if (s.phase === 'combat') hint = 'hitTip';
+    if (s.phase === 'offer') hint = 'gardenGoal';
+    if (['lost','won'].includes(s.phase)) hint = 'endHint';
+    $('map-hint').textContent = camp ? '↑ '+t('danger')+'  ·  '+t('thorn')+' ×2 '+t('gold') : t(hint);
   }
   function renderEvent() {
-    const phase = state.phase, event = $('event'); event.className = 'event ' + phase; $('actions').replaceChildren(); $('enemy-stats').hidden = true;
-    let title = 'exploreTitle', copy = message(state.message), icon = 'leaf', kicker = 'yourTurn';
-    if (phase === 'ready') { title = 'readyTitle'; copy = t('readyCopy'); icon = 'camp'; kicker = 'departure'; action(t('start') + '  ↗', 'start'); }
+    const s = state, phase = s.phase;
+    $('event').className = phase; $('actions').replaceChildren(); $('roles').replaceChildren();
+    $('enemy-stats').textContent = '';
+    let title = t('exploreTitle'), copy = message(s.message), icon = 'leaf';
+    if (phase === 'ready') {
+      for (const id of E.roles) {
+        const btn = action('pick-'+id,t(id),'pick','',() => { selected = id; ready(s.seed); render(); },$('roles'));
+        btn.setAttribute('aria-pressed', String(id === selected)); btn.insertAdjacentHTML('afterbegin', art(hero(id)));
+      }
+      title = ''; copy = t(selected+'Tip');
+      action('seed','#' + s.seed,'seed','',()=> { $('seed').value = s.seed; open('seed-dialog'); }).title = t('seed');
+      action('start',t('classic')); action(selected,t('start'),'primary');
+    }
     if (phase === 'explore') {
-      if (state.message?.key === 'supplyMessage') { title = 'supplyTitle'; icon = 'supply'; }
-      if (state.message?.key === 'defeated') { title = 'defeatTitle'; icon = 'rune'; }
-      if (state.message?.key === 'lootMessage') { title = 'lootTitle'; icon = 'chest'; }
-      if (state.message?.key === 'locked') { title = 'lockedTitle'; icon = 'exit'; }
-      if (!state.food) copy += ' ' + t('starving');
+      const titles = {
+        supplyMessage:['supplyTitle','supply'], springMessage:['spring','dew'], fullMessage:['spring','dew'],
+        victory:['defeatTitle','rune'], defeated:['defeatTitle','rune'], lootMessage:['lootTitle','chest'],
+        locked:['lockedTitle','exit'], bloom:['rescue','flower'], brewed:['dew','dew']
+      };
+      if (Object.hasOwn(titles,s.message.key)) { const pair = titles[s.message.key]; title = t(pair[0]); icon = pair[1]; }
+      if (s.role === 'herbalist' && !s.used) {
+        const btn = action('brew',t('brew') + '  −1','brew');
+        btn.insertAdjacentHTML('beforeend',art('potion')); btn.disabled = !E.canBrew(s);
+      }
     }
     if (phase === 'combat') {
-      title = monsterNames[state.enemy.kind]; icon = title; kicker = 'combat';
-      $('enemy-stats').hidden = false;
-      const health = document.createElement('span'); health.textContent = t('enemyHp', { hp: state.enemy.hp, max: state.enemy.maxHp });
-      const intent = document.createElement('span'); intent.textContent = t(state.enemy.round % 3 === 2 ? 'heavyIntent' : 'intent', { hit: E.estimate(state) });
-      $('enemy-stats').replaceChildren(health, intent);
-      action(t('attackAction', { hit: state.atk }), 'attack');
-      action(t('guardAction'), 'guard', 'secondary', t('guardTip', { hit: Math.max(1, Math.floor(state.atk / 2)), damage: E.estimate(state, true) }));
-      action(t('retreat'), 'retreat', 'retreat', t('retreatTip', { hit: Math.max(1, state.enemy.atk - state.armor) }));
+      icon = names[s.enemy.kind]; title = t(icon);
+      const heavy = s.enemy.round % 3 === 2;
+      $('enemy-stats').textContent = s.enemy.hp + '/' + s.enemy.maxHp + ' ♥';
+      copy = t(heavy ? 'heavyIntent':'intent',{hit:E.estimate(s)}) + (s.charged ? '  ·  ' + t('attack') + ' +4' : '');
+      if (s.message.key === 'potionMessage') copy += '  +' + s.message.values.hp + ' ♥';
+      $('event').classList.toggle('heavy',heavy);
+      for (const guard of [false,true]) {
+        const dealt = E.power(s,guard), cost = dealt >= s.enemy.hp ? 0 : E.estimate(s,guard);
+        const btn = action(guard ? 'guard':'attack',t(guard ? 'guard':'attack')+' '+dealt,guard ? '' : 'primary', cost ? '−'+cost+' ♥' : '✓ 0 ♥');
+        if (cost >= s.hp) btn.classList.add('danger');
+        btn.title = t('guardTip',{hit:dealt,damage:cost});
+      }
+      const hit = Math.max(1,s.enemy.atk-s.armor), cost = hit + (s.food ? 0 : 3);
+      action('retreat',t('retreat'),cost>=s.hp ? 'danger' : '', '−'+cost+' ♥'+(s.food ? ' −1 '+t('food') : '')).title = s.food ? t('retreatTip',{hit}) : t('rule3');
     }
     if (phase === 'treasure') {
-      title = 'treasureTitle'; icon = 'chest'; kicker = 'found'; copy = t('chestMessage');
-      for (const choice of ['blade', 'shield', 'flask']) { action(t(choice), choice, 'choice'); const hint = document.createElement('small'); hint.textContent = t(choice + 'Effect'); $('actions').lastChild.append(hint); }
+      title = t('treasureTitle'); icon = 'chest';
+      for (const [id,pic] of [['blade','sword'],['shield','shield'],['flask','potion']]) {
+        const hint = s.role && id === 'flask' ? t('kit') : t(id+'Effect');
+        const btn = action(id,t(id),'choice',hint); btn.insertAdjacentHTML('afterbegin',art(pic));
+      }
     }
-    if (phase === 'stairs') { title = 'stairsTitle'; icon = 'exit'; kicker = 'clearedFloor'; copy = t('stairsMessage'); action(t('continue'), 'descend'); action(t('stay'), 'stay', 'secondary'); }
-    if (phase === 'won' || phase === 'lost') {
-      title = phase === 'won' ? 'wonTitle' : 'lostTitle'; icon = phase === 'won' ? 'rune' : 'camp'; kicker = 'journeyEnd';
-      copy = t(phase === 'won' ? 'wonCopy' : 'lostCopy', { score: E.score(state), floor: state.floor, moves: state.moves, gold: state.gold });
-      action(t('again') + '  ↗', 'restart');
+    if (phase === 'stairs') {
+      icon = 'exit'; title = t('stairsTitle'); copy = t(s.role ? 'rest':'stairsMessage');
+      action(s.role ? 'camp':'descend',t(s.role ? 'camp':'continue'),'primary'); action('stay',t('stay'));
     }
-    $('event-title').textContent = t(title); $('event-copy').textContent = copy; $('event-icon').innerHTML = art(icon); $('event-kicker').textContent = t(kicker);
+    if (phase === 'camp') {
+      title = t('fork'); icon = 'camp';
+      copy = '+'+(4+3*s.camp.kitchen)+' ♥   +'+(2+2*s.camp.kitchen)+' '+t('food')+'   +'+s.camp.well+' '+t('dew');
+      E.forks(s).forEach((id,i) => {
+        const route = E.routes[id];
+        const btn = action(id,t(id)+(i ? ' ↑' : ''),i ? 'high':'low');
+        const row = node('small'); row.append(token('dew',route.springs),token('thorn',route.thorns),token('rune',route.need)); btn.append(row);
+      });
+    }
+    if (phase === 'offer') {
+      icon = 'guardian'; title = t('guardian'); copy = t('offer');
+      action('peace',t('peace'),'primary'); action('challenge',t('challenge'));
+    }
+    if (phase === 'lost' || phase === 'won') {
+      const won = phase === 'won';
+      title = t(won ? s.ending ? 'journeyEnd' : 'wonTitle' : 'lostTitle');
+      icon = !won || s.ending === 'village' ? 'camp' : s.ending === 'garden' ? 'flower' : 'rune';
+      copy = (won ? t(s.ending ? s.ending+'Story' : 'wonMessage') : t(s.cause)) +
+        '  ·  '+t('score')+' '+E.score(s)+'  ·  '+t('steps',{count:s.moves});
+      action('retry',t('retry'),'primary'); action('new',t('new'),'','',reset);
+    }
+    $('event-icon').innerHTML = art(icon);
+    $('event-title').textContent = title; $('event-copy').textContent = copy;
   }
-  function render() {
-    const oldAction = document.activeElement?.parentElement === $('actions') ? [...$('actions').children].indexOf(document.activeElement) : -1;
-    if (['won', 'lost'].includes(state.phase) && !recorded) {
-      recorded = true; best = Math.max(best, E.score(state));
-      try { localStorage.setItem('boopland-nine-grid-best', String(best)); } catch { /* Optional record. */ }
+  function renderStats() {
+    const s = state;
+    $('portrait').innerHTML = art(hero(s.role));
+    $('traveler').textContent = s.phase === 'ready' ? t('quest') : t(s.role || 'travelerName');
+    $('trait').textContent = s.phase === 'ready' ? t('firstStep') : s.role ? t(s.role+'Tip') + (s.used ? ' ✓' : '') : t('classic');
+    for (const [id,val,max] of [['hp',s.hp,s.maxHp],['food',s.food,s.maxFood]]) {
+      $(id).textContent = val+'/'+max;
+      $(id+'-bar').style.width = val/max*100+'%';
+      $(id).parentElement.classList.toggle('low',val <= (id === 'hp' ? 10 : 3));
     }
+    for (const [id,pic,val] of [['attack','sword',s.atk],['armor','shield',s.armor],['gold','coin',s.gold]]) {
+      const el = $(id+'-stat'); el.innerHTML = art(pic); el.append(String(val)); el.title = t(id); el.setAttribute('aria-label',t(id)+' '+val);
+    }
+    const potion = $('potion');
+    potion.innerHTML = art('potion'); potion.append(t('drink')+' ×'+s.potions);
+    potion.disabled = !['explore','combat','treasure','stairs'].includes(s.phase) || !s.potions || s.hp === s.maxHp;
+    potion.title = t('potionTip'); potion.setAttribute('aria-label',t('potionLabel',{count:s.potions}));
+    $('turns').textContent = t('steps',{count:s.moves}); $('best').textContent = best || '—';
+    $('seed-note').textContent = unavailable ? t('offline') : '#'+s.seed;
+    $('log').replaceChildren(...(s.log.length ? s.log.slice(0,3).map(item => node('li',message(item))) :
+      ends.map(id => node('li',(found.has(id)?'✓ ':'◇ ')+t(id)+' · '+t(id+'Goal')))));
+  }
+  function renderBook() {
+    const s = state, book = $('book'), guide = $('guide');
+    const route = s.path ? s.path.map(floorName).join(' → ') : t('classic');
+    book.replaceChildren(node('p','#'+s.seed+' · '+t(s.role || 'classic')+' · '+t('steps',{count:s.moves})),
+      node('p',route),node('p',t('score')+' '+E.score(s)+' · '+t('best')+' '+best));
+    if (unavailable) book.prepend(node('strong',t('offline')));
+    if (s.role) {
+      book.append(node('p',t(s.role+'Tip')+(s.used?' ✓':'')),node('p',E.buildings.map(b=>t(b)+' ×'+s.camp[b]).join(' · ')));
+    }
+    book.append(node('h3',t('endings')+'  '+found.size+'/3'));
+    for (const id of ends) book.append(node('p',(found.has(id)?'✓ ':'◇ ')+t(id)+' · '+t(id+'Goal')));
+    if (s.log.length) book.append(node('h3',t('notes')),...s.log.map(item => node('p',message(item))));
+    guide.replaceChildren();
+    function line(pic,key,header = '') {
+      const row = node('p'); row.innerHTML = art(pic); row.append((header ? t(header)+' · ' : '')+t(key)); guide.append(row);
+    }
+    if (s.role) {
+      line('hero','questGuide'); line('rune','gateGuide'); line('dew','waterGuide'); line('camp','campGuide');
+      E.roles.forEach(r => line(hero(r),r+'Tip',r));
+      guide.append(node('h3',t('endings')));
+      ends.forEach((id,i) => line(['flower','camp','exit'][i],id+'Goal',id));
+    }
+    guide.append(node('h3',t('combat')));
+    line('shield','rule2'); line('potion','rule3');
+    guide.append(node('h3',t('classic')));
+    line('hero','rule1'); line('chest','rule4'); line('exit','rule5');
+  }
+  function render(before) {
+    const active = document.activeElement, prev = active?.dataset?.cmd;
     document.title = t('pageTitle');
-    $('hp').textContent = `${state.hp}/${state.maxHp}`; $('food').textContent = `${state.food}/${state.maxFood}`;
-    $('hp-bar').style.width = `${state.hp / state.maxHp * 100}%`; $('food-bar').style.width = `${state.food / state.maxFood * 100}%`;
-    $('hp').parentElement.classList.toggle('low', state.hp <= 10); $('food').parentElement.classList.toggle('low', state.food <= 3);
-    [['attack-stat', 'sword', state.atk, 'attack'], ['armor-stat', 'shield', state.armor, 'armor'], ['gold-stat', 'coin', state.gold, 'gold']].forEach(([id, icon, value, key]) => {
-      $(id).innerHTML = art(icon, 'mini-icon') + `<span>${value}</span>`; $(id).title = t(key); $(id).setAttribute('aria-label', `${t(key)} ${value}`);
-    });
-    $('potion').innerHTML = art('potion', 'mini-icon') + `<span>${t('drink')} · ${state.potions}</span>`;
-    $('potion').disabled = !['explore', 'combat', 'treasure', 'stairs'].includes(state.phase) || !state.potions || state.hp === state.maxHp;
-    $('potion').title = t('potionTip'); $('potion').setAttribute('aria-label', t('potionLabel', { count: state.potions }));
-    $('floor-name').textContent = t('floorLabel', { floor: state.floor, name: t('floor' + state.floor) });
-    $('floor-short').textContent = `${state.floor}/5`;
-    $('floor-dots').innerHTML = Array.from({ length: E.FLOORS }, (_, i) => `<span class="floor-dot ${i < state.floor ? 'active' : ''}"></span>`).join('');
-    $('turns').textContent = t('steps', { count: state.moves }); $('best').textContent = best || '—';
-    $('map-hint').textContent = t(state.phase === 'ready' ? 'readyHint' : state.phase === 'explore' ? state.rune ? 'runeHint' : 'moveHint' : ['won', 'lost'].includes(state.phase) ? 'endHint' : 'eventHint');
-    $('log').replaceChildren(...state.log.slice(0, 3).map(item => { const li = document.createElement('li'); li.textContent = message(item); li.title = li.textContent; return li; }));
-    renderBoard(); renderEvent();
-    if (oldAction >= 0) { const next = $('actions').children[Math.min(oldAction, $('actions').children.length - 1)]; if (next) next.focus({ preventScroll: true }); else $('board').querySelector('button:not(:disabled)')?.focus({ preventScroll: true }); }
-    const announcement = message(state.message);
-    if (announcement !== lastMessage) { $('announcement').textContent = announcement; lastMessage = announcement; }
-    requestAnimationFrame(sizeBoard);
+    document.body.dataset.phase = state.phase;
+    renderStats(); renderMap(); renderEvent();
+    if (document.querySelector('dialog[open]')) renderBook();
+    if (prev || active?.matches('.cell')) {
+      const next = document.querySelector('[data-cmd="'+prev+'"]:enabled') ||
+        document.querySelector('#actions button:enabled:not(.brew), #board:not([hidden]) button:enabled');
+      if (next && next !== active) next.focus({preventScroll:true});
+    }
+    $('announcement').textContent = $('event-title').textContent+' '+$('event-copy').textContent;
+    if (before && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cell = $('board').children[state.pos], art = cell.querySelector('.piece');
+      if (state.ending) $('finish').animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'none'}],300);
+      else if (state.phase === 'camp') $('workshop').animate([{opacity:.6},{opacity:1}],{duration:200});
+      else if (['combat','offer'].includes(state.phase) && before.phase === 'explore') {
+        art.animate([{transform:'translateY(8%) scale(.88)'},{transform:'translateY(-5%) scale(1.05)'},{transform:'none'}],240);
+      } else if (state.pos !== before.pos && before.floor === state.floor) {
+        const a = $('board').children[before.pos].getBoundingClientRect(), b = cell.getBoundingClientRect();
+        art.animate([{transform:'translate('+(a.left-b.left)*.52+'px,'+(a.top-b.top)*.52+'px) rotate(-9deg)'},{transform:'translateY(-8%) rotate(4deg)'},{transform:'none'}],{duration:230,easing:'ease-out'});
+      } else if (before.hp !== state.hp) {
+        art.animate([{transform:'rotate(-8deg)'},{transform:'rotate(6deg)'},{transform:'none'}],180);
+      }
+      if (before.hp !== state.hp) $('hp').animate([{color:'#b34d32',transform:'scale(1.2)'},{transform:'none'}],330);
+      if (state.flowers > before.flowers) {
+        $('progress').lastChild.animate([{transform:'scale(1.2) rotate(8deg)'},{transform:'none'}],400);
+        const flower = node('span', '', 'petals'); flower.innerHTML = window.NineGridArt('flower');
+        cell.append(flower);
+        flower.animate([{opacity:0, transform:'scale(.5)'},{opacity:1, transform:'translateY(-25%) rotate(8deg)'},{opacity:0, transform:'translateY(-68%) rotate(-12deg)'}],650).onfinish = () => flower.remove();
+      }
+    }
   }
-  function sizeBoard() {
-    const area = $('map-area'), style = getComputedStyle(area);
-    const size = Math.floor(Math.min(area.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), area.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom), 550));
-    $('board').style.setProperty('--board-size', Math.max(120, size) + 'px');
-  }
-  $('portrait').innerHTML = art('hero');
-  $('potion').addEventListener('click', () => execute('potion'));
-  $('help').addEventListener('click', () => $('help-dialog').showModal());
-  $('restart').addEventListener('click', () => { if (['ready', 'won', 'lost'].includes(state.phase)) execute('restart'); else $('restart-dialog').showModal(); });
-  $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
-  $('confirm-restart').addEventListener('click', () => { $('restart-dialog').close(); execute('restart'); });
+  $('potion').onclick = () => execute('potion');
+  $('help').onclick = () => { renderBook(); open('help-dialog'); };
+  $('pause').onclick = () => { renderBook(); open('pause-dialog'); };
+  $('restart').onclick = () => ['won','lost','ready'].includes(state.phase) ? reset() : open('restart-dialog');
+  $('confirm-restart').onclick = () => { $('restart-dialog').close(); reset(); };
+  document.querySelectorAll('[data-close]').forEach(btn => { btn.onclick = () => btn.closest('dialog').close(); });
+  $('roll').onclick = () => { $('seed').value = randomSeed(); };
+  $('seed-form').onsubmit = e => {
+    e.preventDefault(); ready(Number($('seed').value)); $('seed-dialog').close(); render();
+  };
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || document.querySelector('dialog[open]')) return;
     const key = event.key.toLowerCase();
-    const directions = { arrowup: -3, w: -3, arrowdown: 3, s: 3, arrowleft: -1, a: -1, arrowright: 1, d: 1 };
-    if (Object.hasOwn(directions, key)) { event.preventDefault(); move(state.pos + directions[key]); }
+    const directions = { arrowup:-3, w:-3, arrowdown:3, s:3, arrowleft:-1, a:-1, arrowright:1, q:-4, e:-2, z:2, c:4 };
+    if (key === 'p' || key === 'escape') { event.preventDefault(); $('pause').click(); }
+    if (Object.hasOwn(directions,key)) {
+      event.preventDefault();
+      const i = state.pos+directions[key];
+      if (E.adjacent(state.pos,i) === !['q','e','z','c'].includes(key)) execute(i);
+    }
     if (key === 'h') { event.preventDefault(); execute('potion'); }
-    if (state.phase === 'combat' && ['1', '2', '3'].includes(key)) { event.preventDefault(); execute({ 1: 'attack', 2: 'guard', 3: 'retreat' }[key]); }
+    if (state.phase === 'combat' && ['1','2','3'].includes(key)) { event.preventDefault(); execute(['','attack','guard','retreat'][key]); }
   });
-  window.addEventListener('boopland:languagechange', render);
-  new ResizeObserver(sizeBoard).observe($('map-area'));
-  render();
+  window.addEventListener('boopland:languagechange', () => render());
+  createBoard(); render();
 })();

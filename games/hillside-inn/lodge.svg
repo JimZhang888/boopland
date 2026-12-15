@@ -6,16 +6,7 @@
     <path d="M3 5q3 2 5 1m6 0 4-1m6 0q2 2 5 1M13 18l5 1m6 0 4-1m6 0 5 1" stroke="#ffdb9c" stroke-width="1.9" opacity=".66"/>
   </pattern>
   <pattern id="wood" width="74" height="9" patternUnits="userSpaceOnUse"><path d="M0 8.7h74M7 5q13-2 19-1m30 1h10" stroke="#9d876c" stroke-width=".8" opacity=".55"/></pattern>
-  <g id="pine"><path d="m0-76-10 20 5-2-11 18 6-2-12 19 9-3-15 18 23-4 2 13h5l-1-14 20 3-11-16 6 3-11-18 5 1-10-16 5 2z" fill="currentColor" stroke="#53675c" stroke-width="1.1"/><path d="M0-66-1-1m0-17-13 6m13-17 10 5m-10-15-9 5m10-14 5 3" stroke="#4e6658" stroke-width="1.2" opacity=".8"/></g>
-  <g id="rock" stroke="#7b8170" fill="#c8c8b5"><path d="m0 0 4-7 9-2 7 4 4 5z"/><path d="m5-6 5 1m4-2 4 5"/></g>
 </defs>
-<path d="M0 170q96-23 167-21 70-21 135-7 105 19 149-5 91-27 229-11v264H0z" fill="#c5cfb4"/>
-<g color="#859c85"><use href="#pine" transform="translate(14 204) scale(.9)"/><use href="#pine" transform="translate(35 181) scale(.65)"/><use href="#pine" transform="translate(647 183) scale(.87)"/><use href="#pine" transform="translate(668 168) scale(.77)"/></g>
-<path d="M0 293q134-42 292-13 192 18 388-20v130H0z" fill="#b4bd9f"/>
-<path d="M0 340q115-19 252-16 211 12 428-9v75H0z" fill="#c8c7a8"/>
-<path d="M284 347q-32 11-83 19-58 9-81 24h152q29-15 85-28l49-17z" fill="#e1d4b7"/>
-<g stroke="#a5a88d" stroke-width="1.2"><path d="m2 350 29-2m-12 8 20-1m15 15 44-5m3 6 16-2m307-5 28 1m147-7 47 1m-18 9 37-1M266 377l13-3m-237-55 19-3"/><path d="m45 350 2-5 2 4 3-6m469 23 3-4 1 4 4-7m70-12 2-6 2 5 3-4m71-42 4-6m-71 51 2-6"/></g>
-<g color="#708b77"><use href="#pine" transform="translate(24 334) scale(1.52)"/><use href="#pine" transform="translate(-6 319) scale(1.12)"/><use href="#pine" transform="translate(651 325) scale(1.38)"/><use href="#pine" transform="translate(679 342) scale(1.74)"/></g>
 <path d="M44 346q227-11 578 0l-15 6-542 2z" fill="#6e7562" opacity=".24"/>
 <!-- Timber guesthouse, open on the front like a dollhouse. -->
 <g stroke="#625d50" stroke-width="2">
@@ -35,6 +26,4 @@
 <path d="M55 148v190m546-184-2 183m-546-91 547 1" stroke="#916b4b" stroke-width="6"/>
 </g>
 <path d="M470 28q-12-6 4-14 8-5 5-11m7 24q-4-4 2-8" stroke="#a5aca0" stroke-width="2"/>
-<g><use href="#rock" transform="translate(23 350) scale(.7)"/><use href="#rock" transform="translate(637 344)"/><use href="#rock" transform="translate(659 345) scale(.52)"/></g>
-<g stroke="#6d7966" stroke-width="1.1"><path d="m13 342 3-8 1 7 4-5m46 12 2-4 2 3 2-6m543 8 3-6 2 4m28 1 2-4 2 2m9 5 5-5"/></g>
 </svg>

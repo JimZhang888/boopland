@@ -1,44 +1,43 @@
 {
   "title": "三招定胜负",
-  "description": "五格短桥上，看破对手起手，将进、退、刺、挡排成三招，逐拍过招。",
+  "description": "看准起手排三招，踩星隔格得分。挑战四位纸偶，改招复盘。",
   "category": "策略",
   "path": "./games/three-move-duel/index.html",
-  "cover": "./games/three-move-duel/cover-boop.webp",
-  "color": "#dbe0cf",
+  "cover": "./games/three-move-duel/cover-art-v2.webp",
+  "color": "#fdf2df",
   "order": 69,
   "locales": {
     "zh-CN": {
       "title": "三招定胜负",
-      "description": "五格短桥上，看破对手起手，将进、退、刺、挡排成三招，逐拍过招。"
+      "description": "看准起手排三招，踩星隔格得分。挑战四位纸偶，改招复盘。"
     },
     "en": {
       "title": "Three-Move Duel",
-      "description": "On a five-space bridge, read your rival’s opening and line up three moves. Advance, retreat, thrust or guard as each beat unfolds."
+      "description": "Read the opener, plan three moves and use star tiles to score from afar. Face four paper rivals and replay your choices."
     },
     "ja": {
       "title": "三手で決着",
-      "description": "五マスの橋で相手の初手を読み、前進・後退・突き・防御から三手を組んで一手ずつ勝負。"
+      "description": "初手を読んで三手を組み、星のマスから遠くをタッチ。四人の紙人形に挑み、手を変えて振り返ろう。"
     },
     "ko": {
       "title": "세 수의 결투",
-      "description": "다섯 칸 다리에서 상대의 첫 수를 읽고 전진, 후퇴, 찌르기, 막기로 세 수를 짜서 겨뤄 보세요."
+      "description": "첫 수를 읽고 세 수를 짜세요. 별 칸을 활용해 종이 인형 넷에 도전하고 다른 수도 복기해 보세요."
     },
     "fr": {
       "title": "Duel en trois coups",
-      "description": "Sur un pont de cinq cases, lisez le premier geste du rival. Composez trois coups pour avancer, reculer, piquer ou parer."
+      "description": "Lisez le premier geste, préparez trois coups et profitez des étoiles. Défiez quatre rivaux de papier et revoyez vos choix."
     },
     "de": {
       "title": "Duell in drei Zügen",
-      "description": "Lies den ersten Zug des Gegners auf einer Brücke mit fünf Feldern. Plane drei Züge aus Vorstoß, Rückzug, Stich und Deckung."
+      "description": "Lies den ersten Zug und plane drei Schritte. Nutze Sternfelder, fordere vier Papierfiguren heraus und teste Varianten."
     },
     "es": {
       "title": "Duelo en tres pasos",
-      "description": "En un puente de cinco casillas, lee el primer gesto del rival. Encadena tres golpes para avanzar, retirarte, estocar o cubrirte."
+      "description": "Lee el inicio y planea tres pasos. Usa las casillas de estrella, reta a cuatro figuras de papel y revisa tus jugadas."
     },
     "pt-BR": {
       "title": "Duelo em três golpes",
-      "description": "Em uma ponte de cinco casas, leia o primeiro gesto do rival. Combine três golpes para avançar, recuar, estocar ou aparar."
+      "description": "Leia o primeiro passo e planeje três jogadas. Use as casas com estrela, desafie quatro figuras de papel e reveja suas escolhas."
     }
   }
 }
-

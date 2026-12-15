@@ -1,0 +1,12 @@
+{
+  "description": "把星灯翻成弯月。试走五种联动灯阵，用最少步解开四十块招牌和每日新题。",
+  "locales": {
+    "en": {"description": "Turn stars into crescents. Plan the fewest moves across 40 signs, five switching rules and a daily puzzle."},
+    "ja": {"description": "星を三日月に。5種類の連動を試しながら、40枚の看板と毎日の問題を最短手で解こう。"},
+    "ko": {"description": "별을 초승달로 바꾸세요. 다섯 가지 연동 규칙으로 간판 40개와 매일 새 문제를 최소 횟수로 풀어 보세요."},
+    "fr": {"description": "Changez les étoiles en croissants de lune en un minimum de coups. 40 enseignes, cinq règles et un défi par jour."},
+    "de": {"description": "Verwandle Sterne mit möglichst wenigen Zügen in Mondsicheln. 40 Schilder, fünf Schaltregeln und ein tägliches Rätsel."},
+    "es": {"description": "Convierte estrellas en lunas con el mínimo de jugadas. Prueba cinco reglas en 40 letreros y un reto diario."},
+    "pt-BR": {"description": "Transforme estrelas em luas com o mínimo de jogadas. Experimente cinco regras em 40 letreiros e um desafio diário."}
+  }
+}

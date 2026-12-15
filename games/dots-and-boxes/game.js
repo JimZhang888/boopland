@@ -6,19 +6,43 @@
   const svg = $('board');
   const dialog = $('dialog');
   const unlockKey = 'boopland-dots-and-boxes-large-v1';
-  const ink = ['#526736', '#b34f33'];
-  const paper = ['#dce8b8', '#ffdaba'];
-  let board = newBoard(3);
-  let unlocked = false;
-  try { unlocked = localStorage.getItem(unlockKey) === '1'; } catch { /* Keep playing in memory. */ }
-  let pendingTimer = null;
-  let selectedDot = null;
-  let focusedEdge = 0;
-  let invalidPick = false;
-  let dialogMode = 'rules';
-  let nextSize = 3;
-  let keyboardBoard = false;
-  let edgeViews, dotViews, boxViews;
+  const {shapes,analyze,run,captures,components}=window.DotsAndBoxes;
+  const {standard,restore,start,today,lessons,validDate}=window.DotsPractice;
+  const saveKey='boopland-dots-and-boxes-v2';
+  const ink=['#526736','#b34f33','#776c59'];
+  const paper=['#dce8b8','#ffdaba'];
+  let unlocked=false,stored=true,cleared=[],record={},saved;
+  try {
+    unlocked=localStorage.getItem(unlockKey)==='1';
+    const raw=localStorage.getItem(saveKey);
+    if (raw && raw.length<8192) {
+      const data=JSON.parse(raw);
+      if (Array.isArray(data?.cleared)) cleared=lessons.map((_,i)=>data.cleared[i]===true);
+      if (validDate(data?.record?.date) && Number.isInteger(data.record.best) &&
+          data.record.best>=0 && data.record.best<=13) record={date:data.record.date,best:data.record.best,pass:data.record.pass===true};
+      saved=restore(data,unlocked);
+    }
+  } catch (error) { stored=error instanceof SyntaxError; }
+  let config=saved?.config || standard(),board=saved?.board || start(config),moves=saved?.moves || [];
+  let match=config.mode==='match' ? config : standard();
+  let pendingTimer,selectedDot=null,focusedEdge=0,invalidPick=false,dialogMode,draft;
+  let keyboardBoard=false,edgeViews,dotViews,boxViews,latest,route;
+  let cursor=null,guide=null,feedback=null,drag=null,highlights=[];
+  const duo=()=>config.mode==='match' && config.level==='duo';
+  const level=()=>config.mode==='match' ? config.level : 'expert';
+  const label=p=>t(duo() ? p ? 'two' : 'one' : p ? 'cpu' : 'you');
+  const scoring=()=>board.target!==undefined;
+  const completed=()=>scoring() && board.score[0]>=board.target && outcome(board);
+  const nextLesson=()=>completed() && config.mode==='lesson' && config.index<lessons.length-1;
+  const shapeName=name=>name==='small'?'3 × 3':name==='large'?'5 × 5':name==='tiny'?'2 × 2':t(name);
+
+  function save() {
+    try {
+      if (unlocked) localStorage.setItem(unlockKey,'1');
+      localStorage.setItem(saveKey,JSON.stringify({config,moves,cleared,record}));
+      stored=true;
+    } catch { stored=false; }
+  }
 
   function make(parent, tag, attrs) {
     const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -31,9 +55,11 @@
     selectedDot = null;
     invalidPick = false;
     focusedEdge = 0;
+    guide=null;
+    drag=null;
     svg.replaceChildren();
-    const span = board.size * 100 + 36;
-    svg.setAttribute('viewBox', `-18 -18 ${span} ${span}`);
+    const span = board.size * 100 + 36, height=board.height*100+36;
+    svg.setAttribute('viewBox', `-18 -18 ${span} ${height}`);
     const defs = make(svg, 'defs', {});
     const bead = make(defs, 'radialGradient', { id:'bead', cx:'.32', cy:'.26', r:'.78' });
     for (const [offset, color] of [[0,'#aab977'],[.62,'#70844b'],[1,'#425334']]) {
@@ -47,17 +73,18 @@
       d: 'M20 0H0V20', fill: 'none', stroke: '#b3a582', 'stroke-width': .62, opacity: .48
     });
     make(svg, 'rect', {
-      x: -18, y: -18, width: span, height: span, fill: 'url(#notebook-rule)',
+      x: -18, y: -18, width: span, height, fill: 'url(#notebook-rule)',
       'pointer-events': 'none', 'aria-hidden': 'true'
     });
     for (let side = 0; side < 2; side++) {
       const pattern = make(defs, 'pattern', { id: `grain-${side}`, width: 9, height: 9, patternUnits: 'userSpaceOnUse' });
       make(pattern, 'path', { d: side ? 'M-2 2 7 11 M7 2l4 4' : 'M-2 7 7-2 M6 9l4-4', fill: 'none', stroke: ink[side], 'stroke-width': .8, opacity: .21 });
     }
+    const paperCells = make(svg,'g',{'aria-hidden':true});
     const cells = make(svg, 'g', { 'aria-hidden': 'true' });
     boxViews = board.boxes.map((_, i) => {
-      const x = (i % board.size) * 100;
-      const y = Math.floor(i / board.size) * 100;
+      const {x:col,y:row}=board.boxes[i],x=100*col,y=100*row;
+      make(paperCells,'rect',{x,y,width:100,height:100,fill:'#fffbec',opacity:.42});
       const group = make(cells, 'g', { transform: `translate(${x} ${y})`, visibility: 'hidden' });
       const wash = make(group, 'path', { d: 'M.8 2 Q49-.8 99 1.6L98.7 97.5Q46 100 1.6 98Z' });
       const hatch = make(group, 'rect', { x: 4, y: 4, width: 92, height: 92 });
@@ -67,7 +94,9 @@
       return { group, wash, hatch, mark };
     });
     const strokes = make(svg, 'g', { 'aria-hidden': 'true' });
+    route=make(svg,'g',{'aria-hidden':true,'pointer-events':'none'});
     const inputs = make(svg, 'g', {});
+    latest=make(inputs,'path',{class:'latest',d:'M42 -11 Q52 -14 58 -10 M50 -11 l1 -5',visibility:'hidden'});
     edgeViews = board.edges.map(edge => {
       const length = 100;
       const group = make(strokes, 'g', { transform: edgeTransform(edge) });
@@ -83,7 +112,7 @@
       });
       const hitGroup = make(inputs, 'g', { transform: edgeTransform(edge) });
       const hit = make(hitGroup, 'path', {
-        class: 'edge-hit', d: 'M0 0 48-40 52-40 100 0 52 40 48 40Z',
+        class: 'edge-hit', d: 'M0 0 48 -47 52 -47 100 0 52 47 48 47Z',
         role: 'button', tabindex: -1, 'data-edge': edge.id
       });
       make(hitGroup, 'path', { class: 'ghost', d: 'M7 0Q52-.8 93 0' });
@@ -91,9 +120,10 @@
     });
     const dots = make(svg, 'g', { 'aria-hidden': 'true' });
     dotViews = [];
-    for (let y = 0; y <= board.size; y++) {
+    for (let y = 0; y <= board.height; y++) {
       for (let x = 0; x <= board.size; x++) {
         const id = y * (board.size + 1) + x;
+        if (!board.edges.some(e=>(e.x===x && e.y===y) || (e.x+!e.vertical===x && e.y+Number(e.vertical)===y))) continue;
         const center = { cx: x * 100, cy: y * 100 };
         const hit = make(dots, 'circle', { ...center, r: 15, class: 'node-hit', 'data-dot': id });
         const ring = make(dots, 'circle', { ...center, r: 10, class: 'node-ring' });
@@ -102,7 +132,7 @@
           d: 'M-5.7.5C-6.5-3.8-1.8-6.8 2.3-5.1 6.8-3.7 6.9 1.7 3.5 4.6-.5 7-5 5.4-5.7.5Z',
           class: 'graph-dot'
         });
-        dotViews.push({ hit, ring });
+        dotViews[id]={ hit, ring };
       }
     }
   }
@@ -111,107 +141,282 @@
     return `translate(${edge.x * 100} ${edge.y * 100})${edge.vertical ? ' rotate(90)' : ''}`;
   }
 
+
   function hasHumanTurn() {
-    return !outcome(board) && board.turn === 0;
+    return cursor===null && !outcome(board) && (!board.turn || duo());
   }
 
-  function setTurnCopy(result, hint) {
-    $('turn-title').textContent = t(result || (board.turn === 0 ? 'yourTurn' : 'cpuTurn'));
-    let message;
-    if (result) message = t('final', { you: board.score[0], cpu: board.score[1] });
-    else if (invalidPick) message = t('invalid');
-    else if (selectedDot !== null) message = t('neighbor');
-    else if (board.last?.closed.length) message = t(board.last.closed.length === 2 ? 'double' : 'again');
-    else if (board.turn === 1) message = t('wait');
-    else if (!board.moves) message = t('first');
-    else if (hint) message = t('capture');
-    else message = t(board.size === 3 ? 'basic' : 'safe');
-    $('turn-tip').textContent = message;
-    $('turn-box').dataset.side = result ? (result === 'loss' ? 'cpu' : 'you') : (board.turn ? 'cpu' : 'you');
+  function future(b,rank) {
+    const rest=b.boxes.length-b.score[0]-b.score[1];
+    return b.score[b.turn]+(rest+rank)/2;
+  }
+  function hintFor(b) {
+    const a=analyze(b,'expert',()=>0),e=b.edges[a.id];
+    const chain=components(b)?.find(p=>p.edges.has(e));
+    const handout=!a.cap && chain?.tips && chain.n===chain.leave;
+    const cells=a.cap || a.gift ? run(b,e) : [];
+    if (handout) return {...a,key:'hold',cells:[...chain.cells]};
+    // Trace the optimal run only as far as the next handout.
+    if (a.cap && a.values) {
+      const clone=typeof structuredClone==='function'?structuredClone(b):JSON.parse(JSON.stringify(b));
+      let next=a, path=[];
+      while (next.cap) {
+        path.push(...draw(clone,next.id).closed);
+        if (outcome(clone)) break;
+        next=analyze(clone,'expert',()=>0);
+      }
+      return {...a,key:'collect',cells:path};
+    }
+    return {...a,key:a.cap?'collect':a.gift?'offer':'quiet',cells};
+  }
+  function paintRoute() {
+    route.replaceChildren();
+    if (!guide) return;
+    guide.cells.forEach((i,k)=>{
+      const b=board.boxes[i],x=b.x*100+50,y=b.y*100+50;
+      make(route,'circle',{cx:x,cy:y,r:20,fill:'#ffebaf',stroke:'#a56832','stroke-dasharray':'4 3','stroke-width':1.5});
+      make(route,'text',{x,y:y+9,fill:'#7b481d','font-size':26,'font-weight':'bold','text-anchor':'middle'}).textContent=guide.key==='collect'?k+1:'·';
+    });
+  }
+  function copy(result,hint) {
+    const p=label(board.turn),n=board.last?.closed.length;
+    let title=duo()?t('turn',{p}):t(board.turn?'cpuTurn':'yourTurn'),msg;
+    if (cursor!==null) {
+      title=t('replay')+' · '+cursor+' / '+moves.length;
+      msg=feedback?.risk ? t('avoid',{n:feedback.risk}) : feedback?.loss ? t('better',feedback)
+        : feedback ? feedback.p+'  +'+n+(feedback.m!==undefined?' · '+t('predict',{n:feedback.m}):'')
+        : scoring()?t('challenge'):t('basic');
+    } else if (result) {
+      title=scoring()?t(completed()?'cleared':'missed',{n:board.target-board.score[0]})
+        : duo() && result!=='tie'?t('wins',{p:label(result==='loss'?1:0)}):t(result);
+      const final=label(0)+' '+board.score[0]+' · '+label(1)+' '+board.score[1];
+      msg=!stored?t('noSave'):config.mode==='daily'?t('best',{n:record.best})+' · '+final
+        : config.mode==='match' && config.shape==='small' ? t('unlocked') : final;
+    } else if (guide) {
+      msg=t(guide.key,{n:guide.cells.length});
+      if (guide.values) msg+=' '+t('predict',{n:future(board,guide.rank)});
+    } else if (invalidPick) msg=t('invalid');
+    else if (selectedDot!==null) msg=t('neighbor');
+    else if (n) {
+      msg=!hasHumanTurn()?t('againCpu',{n}):t(n===2?'double':'again');
+      if (board.combo>1) title+=' · '+t('streak',{n:board.combo});
+    }
+    else if (!hasHumanTurn()) msg=t('wait');
+    else if (config.mode==='lesson' && !moves.length) msg=t('tip'+config.index);
+    else if (config.mode==='daily' && !moves.length) msg=t('challenge');
+    else if (!moves.length) msg=t('first');
+    else if (hint) msg=t('capture');
+    else msg=t(board.moves>4?'safe':'basic');
+    $('turn-title').textContent=title;
+    $('turn-tip').textContent=msg;
+    $('turn-box').dataset.side=(result ? result==='loss' : board.turn) ? 'cpu':'you';
   }
 
   function render() {
-    const human = hasHumanTurn();
-    const result = outcome(board);
-    const hint = human && board.size === 3 ? board.edges.find(e => legal(board, e.id) && e.cells.some(i => board.boxes[i].sides === 3)) : null;
-    if (!legal(board, focusedEdge)) focusedEdge = board.edges.find(e => legal(board, e.id))?.id ?? -1;
+    const human=hasHumanTurn(), result=outcome(board);
+    const hint=human && level()==='easy' && !guide && board.size===3 ?
+      board.edges.find(e=>legal(board,e.id) && captures(board,e)) : null;
+    if (!legal(board,focusedEdge)) focusedEdge=board.edges.find(e=>legal(board,e.id))?.id ?? -1;
     for (const edge of board.edges) {
-      const { guide, drawn, echo, flecks, hit } = edgeViews[edge.id];
-      const taken = edge.owner !== null;
-      guide.style.visibility = taken ? 'hidden' : 'visible';
-      guide.classList.toggle('hint', edge === hint);
-      for (const path of [drawn, echo, flecks]) {
-        path.style.visibility = taken ? 'visible' : 'hidden';
-        if (taken) path.setAttribute('stroke', ink[edge.owner]);
+      const v=edgeViews[edge.id],taken=edge.owner!==null;
+      v.guide.style.visibility=taken?'hidden':'visible';
+      v.guide.classList.toggle('hint',edge===hint);
+      v.guide.classList.toggle('gold',edge.id===guide?.id);
+      for (const path of [v.drawn,v.echo,v.flecks]) {
+        path.style.visibility=taken?'visible':'hidden';
+        if (taken) path.setAttribute('stroke',ink[edge.owner]);
       }
-      hit.parentNode.style.display = human && !taken ? '' : 'none';
-      hit.setAttribute('tabindex', human && edge.id === focusedEdge ? '0' : '-1');
-      hit.setAttribute('aria-label', t(edge.vertical ? 'vEdge' : 'hEdge', { row: edge.y + 1, col: edge.x + 1 }));
+      v.hit.parentNode.style.display=human && !taken?'':'none';
+      v.hit.setAttribute('tabindex',human && edge.id===focusedEdge?'0':'-1');
+      v.hit.setAttribute('aria-label', t(edge.vertical?'vEdge':'hEdge',{row:edge.y+1,col:edge.x+1})+(edge.id===guide?.id?' · '+t('hint'):''));
     }
-    board.boxes.forEach((box, i) => {
-      if (box.owner === null) return;
-      const { group, wash, hatch, mark } = boxViews[i];
-      wash.setAttribute('fill', paper[box.owner]);
-      hatch.setAttribute('fill', `url(#grain-${box.owner})`);
-      if (group.getAttribute('visibility') === 'hidden') {
-        mark.setAttribute('href', box.owner ? './cross.webp' : './circle.webp');
-        mark.classList.add('just-closed');
-      }
-      group.setAttribute('visibility', 'visible');
+    paintRoute();
+    latest.setAttribute('visibility',board.last?'visible':'hidden');
+    if (board.last) latest.setAttribute('transform',edgeTransform(board.edges[board.last.id]));
+    board.boxes.forEach((box,i)=>{
+      const {group,wash,hatch,mark}=boxViews[i];
+      if (box.owner===null) { group.setAttribute('visibility','hidden'); return; }
+      wash.setAttribute('fill',paper[box.owner]);
+      hatch.setAttribute('fill','url(#grain-'+box.owner+')');
+      mark.setAttribute('href',box.owner?'./cross.webp':'./circle.webp');
+      mark.classList.toggle('just-closed',group.getAttribute('visibility')==='hidden' && cursor===null);
+      group.setAttribute('visibility','visible');
     });
-    dotViews.forEach(({ hit, ring }, id) => {
-      hit.style.display = human ? '' : 'none';
-      ring.classList.toggle('selected', selectedDot === id);
+    dotViews.forEach(({hit,ring},id)=>{
+      hit.style.display=human?'':'none';
+      ring.classList.toggle('selected',selectedDot===id);
     });
-    $('sheet-name').textContent = t(board.size === 3 ? 'practice' : 'advanced');
-    $('dimensions').textContent = `${board.size} × ${board.size}`;
-    $('you-score').textContent = board.score[0];
-    $('cpu-score').textContent = board.score[1];
-    $('move-count').textContent = t('lines', { used: board.moves, total: board.edges.length });
-    $('ink-fill').style.width = `${100 * board.moves / board.edges.length}%`;
-    $('small').setAttribute('aria-pressed', board.size === 3);
-    $('large').setAttribute('aria-pressed', board.size === 5);
-    $('large').disabled = !unlocked;
-    $('large').querySelector('svg').toggleAttribute('hidden', unlocked);
-    $('unlock-note').textContent = t(!unlocked ? 'unlock' : board.size === 3 ? 'unlocked' : 'smart');
-    setTurnCopy(result, hint);
+    $('sheet-name').textContent=config.mode==='lesson' ? (config.index+1)+' · '+t('l'+config.index) :
+      config.mode==='daily' ? config.date : t(config.level);
+    $('dimensions').textContent=scoring()?t('target',{n:board.target}):shapeName(config.shape);
+    for (let i=0;i<2;i++) {
+      $('label'+i).textContent=label(i);
+      const score=$(i?'cpu-score':'you-score');
+      score.textContent=board.score[i];
+      score.parentElement.classList.toggle('active',result?board.score[i]>=board.score[1-i]:board.turn===i);
+      score.parentElement.classList.toggle('victory',!!result && board.score[i]>board.score[1-i]);
+    }
+    $('move-count').textContent=t('lines',{used:board.moves-board.base,total:board.edges.length-board.base});
+    $('ink-fill').style.width=(100*(board.moves-board.base)/(board.edges.length-board.base))+'%';
+    $('normal').hidden=cursor!==null;
+    $('review').hidden=cursor===null;
+    $('prev').disabled=!cursor;
+    $('next').disabled=cursor===moves.length;
+    $('mistake').disabled=!highlights.some(i=>i!==cursor);
+    $('seek').max=moves.length;
+    $('seek').value=cursor || 0;
+    $('hint').disabled=!human;
+    $('hint').setAttribute('aria-pressed',!!guide);
+    $('undo').disabled=!!result || undoIndex()<0;
+    $('replay').disabled=!moves.length;
+    $('setup-label').textContent=t('setup');
+    $('lesson-label').textContent=t(nextLesson()?'nextLesson':'lessons');
+    $('progress').textContent=cleared.filter(Boolean).length+'/'+lessons.length;
+    $('daily-mark').textContent=record.date===today() && record.pass?'✓':'';
+    copy(result,hint);
     if (dialog.open) renderDialog();
   }
-
   function haltComputer() {
     clearTimeout(pendingTimer);
-    pendingTimer = null;
+    pendingTimer=null;
   }
-
   function queueComputer() {
     haltComputer();
-    if (board.turn !== 1 || outcome(board) || dialog.open || document.hidden) return;
-    pendingTimer = setTimeout(() => {
-      pendingTimer = null;
-      move(chooseEdge(board, board.size === 5));
-    }, board.last?.closed.length ? 850 : 620);
+    if (duo() || board.turn!==1 || outcome(board) || dialog.open || document.hidden || cursor!==null) return;
+    pendingTimer=setTimeout(()=>{
+      pendingTimer=null;
+      if (!dialog.open && !document.hidden && cursor===null) {
+        const random=scoring()?()=>0:Math.random;
+        move(chooseEdge(board,level(),random));
+      }
+    },board.last?.closed.length?520:600);
   }
-
   function move(id) {
-    const played = draw(board, id);
+    const played=draw(board,id);
     if (!played) return;
-    selectedDot = null;
-    invalidPick = false;
-    if (played.done && board.size === 3 && !unlocked) {
-      unlocked = true;
-      try { localStorage.setItem(unlockKey, '1'); } catch { /* Session unlock still applies. */ }
+    moves.push(id);
+    guide=null;
+    selectedDot=null;
+    invalidPick=false;
+    if (played.done) {
+      if (config.mode==='match' && config.shape==='small') unlocked=true;
+      if (completed() && config.mode==='lesson') cleared[config.index]=true;
+      if (config.mode==='daily') {
+        const best=Math.max(record.date===config.date?record.best:0,board.score[0]);
+        record={date:config.date,best,pass:best>=board.target};
+      }
     }
+    save();
     render();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      edgeViews[id].drawn.animate([{strokeDasharray:'0 106'},{strokeDasharray:'106 106'}],{duration:145});
+      const n=played.closed.length;
+      if (n) {
+        const badge=$(played.player?'cpu-score':'you-score').parentElement;
+        badge.querySelector('.buddy').animate([{translate:'0 0'},{translate:'0 -8px',rotate:'-8deg'},{translate:'0 0'}],{duration:360});
+        for (const i of played.closed) {
+          const group=boxViews[i].group;
+          const spark=make(group,'path',{d:'M21 30l-7-5M31 21l-1-9M73 66l10 1M68 76l5 7',stroke:'#b67b22','stroke-width':3,'stroke-linecap':'round',fill:'none'});
+          spark.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>spark.remove();
+        }
+      }
+    }
     if (keyboardBoard && !dialog.open) {
       if (played.done) {
-        keyboardBoard = false;
-        (board.size === 3 ? $('large') : $('reset')).focus({ preventScroll: true });
-      } else if (hasHumanTurn()) edgeViews[focusedEdge].hit.focus({ preventScroll: true });
+        keyboardBoard=false;
+        $('replay').focus({preventScroll:true});
+      } else if (hasHumanTurn()) edgeViews[focusedEdge].hit.focus({preventScroll:true});
     }
     queueComputer();
   }
 
+  function undoIndex() {
+    for (let i=moves.length-1;i>=0;i--) if (duo() || board.edges[moves[i]].owner===0) return i;
+    return -1;
+  }
+  function at(index) {
+    const b=start(config);
+    for (let i=0;i<index;i++) draw(b,moves[i]);
+    return b;
+  }
+  function undo() {
+    const i=undoIndex();
+    if (i<0 || outcome(board)) return;
+    haltComputer();
+    moves=moves.slice(0,i);
+    board=at(i);
+    selectedDot=guide=null;
+    invalidPick=false;
+    save();
+    render();
+  }
+  function evaluate(b,id) {
+    const a=analyze(b,'expert',()=>0);
+    const stat={p:label(b.turn),id:a.id,loss:0};
+    if (a.values) {
+      stat.n=future(b,a.values.get(id));
+      stat.m=future(b,a.rank);
+      stat.loss=stat.m-stat.n;
+    } else {
+      // A local warning is useful before the exact horizon, but cannot
+      // prove the move loses points. Exclude deliberate handouts.
+      const edge=b.edges[id];
+      if (!a.gift && !a.cap && edge.cells.some(i=>b.boxes[i].sides===2)
+          && !b.boxes.some(c=>c.sides===3)) stat.risk=run(b,edge).length;
+    }
+    return stat;
+  }
+  function review(index) {
+    haltComputer();
+    cursor=index;
+    invalidPick=false;
+    selectedDot=guide=feedback=null;
+    if (cursor===null) board=at(moves.length);
+    else {
+      board=at(Math.max(0,index-1));
+      if (index) {
+        feedback=evaluate(board,moves[index-1]);
+        if (feedback.loss || feedback.risk) guide={id:feedback.id,cells:[]};
+        draw(board,moves[index-1]);
+      }
+    }
+    render();
+    if (cursor===null) queueComputer();
+  }
+  function critical() {
+    if (cursor===null) {
+      const b=start(config),entries=[];
+      moves.forEach((id,i)=>{
+        if (duo() || b.turn===0) {
+          const {loss,risk}=evaluate(b,id);
+          if (loss || risk) entries.push({i:i+1,weight:loss?100+loss:risk});
+        }
+        draw(b,id);
+      });
+      highlights=entries.sort((x,y)=>y.weight-x.weight).map(o=>o.i);
+    }
+    const next=highlights.indexOf(cursor)+1;
+    review(highlights[next] || highlights[0] || moves.length);
+  }
+  $('undo').onclick=undo;
+  $('replay').onclick=()=>{critical();$('seek').focus({preventScroll:true});};
+  $('exit').onclick=()=>{review(null);$('replay').focus({preventScroll:true});};
+  $('prev').onclick=()=>review(cursor-1);
+  $('next').onclick=()=>review(cursor+1);
+  $('seek').oninput=()=>review(Number($('seek').value));
+  $('mistake').onclick=critical;
+  $('hint').onclick=()=>{
+    if (!hasHumanTurn()) return;
+    selectedDot=null;
+    invalidPick=false;
+    guide=guide ? null:hintFor(board);
+    if (guide) focusedEdge=guide.id;
+    render();
+    if (guide && $('hint').matches(':focus-visible')) edgeViews[guide.id].hit.focus({preventScroll:true});
+  };
+
   function pickDot(id) {
+    guide=null;
     if (selectedDot === null || selectedDot === id) {
       selectedDot = selectedDot === id ? null : id;
       invalidPick = false;
@@ -229,11 +434,38 @@
     render();
   }
 
-  svg.addEventListener('click', event => {
-    if (!hasHumanTurn() || dialog.open) return;
-    const { edge, dot } = event.target.dataset;
-    if (edge !== undefined) move(Number(edge));
-    else if (dot !== undefined) pickDot(Number(dot));
+  // Pointer capture keeps a drag from turning into two taps when it
+  // leaves the SVG. Only adjacent endpoints commit a stroke.
+  const readDot=e=>document.elementFromPoint(e.clientX,e.clientY)?.dataset.dot;
+  svg.addEventListener('pointerdown',e=>{
+    if (e.button || !hasHumanTurn() || !e.isPrimary || dialog.open) return;
+    const {dot,edge}=e.target.dataset;
+    if (dot===undefined && edge===undefined) return;
+    drag={id:e.pointerId,dot,edge,x:e.clientX,y:e.clientY};
+    svg.setPointerCapture(e.pointerId);
+    if (dot!==undefined) dotViews[dot].ring.classList.add('selected');
+  });
+  function cancelDrag() {
+    if (drag?.dot!==undefined) dotViews[drag.dot].ring.classList.toggle('selected',Number(drag.dot)===selectedDot);
+    drag=null;
+  }
+  svg.addEventListener('lostpointercapture',cancelDrag);
+  svg.addEventListener('pointercancel',cancelDrag);
+  svg.addEventListener('pointerup',e=>{
+    if (!drag || drag.id!==e.pointerId || !hasHumanTurn() || dialog.open) return;
+    const {dot,edge,x,y}=drag;
+    cancelDrag();
+    const end=readDot(e);
+    if (dot!==undefined && end!==undefined && end!==dot) {
+      selectedDot=Number(dot);
+      pickDot(Number(end));
+    } else if (Math.hypot(e.clientX-x,e.clientY-y)<15) {
+      if (dot!==undefined) pickDot(Number(dot));
+      else move(Number(edge));
+    }
+  });
+  svg.addEventListener('click',e=>{
+    if (e.detail===0 && e.target.dataset.edge!==undefined && hasHumanTurn() && !dialog.open) move(Number(e.target.dataset.edge));
   });
   document.addEventListener('pointerdown', () => { keyboardBoard = false; });
   document.addEventListener('focusin', event => {
@@ -270,49 +502,147 @@
     edgeViews[pick].hit.focus();
   });
 
-  function start(size) {
+
+  function fresh(c) {
     haltComputer();
-    board = newBoard(size);
-    keyboardBoard = false;
+    config=c;
+    if (c.mode==='match') match=c;
+    board=start(c);
+    moves=[];
+    cursor=null;
+    keyboardBoard=false;
     buildBoard();
+    save();
     render();
+    queueComputer();
+  }
+
+  const options=$('options');
+  function makeText(tag,txt,container=options) {
+    const el=document.createElement(tag);
+    el.textContent=txt;
+    container.append(el);
+    return el;
+  }
+  function buttons(items,field) {
+    const group=makeText('div','');
+    group.className=field;
+    items.forEach(([value,name])=>{
+      const btn=makeText('button',name,group);
+      btn.id=field==='shape'?value:field+value;
+      if (field==='shape') {
+        const rows=shapes[value];
+        const art=make(btn,'svg',{viewBox:'0 0 '+rows[0].length+' '+rows.length,'aria-hidden':true});
+        rows.forEach((line,y)=>[...line].forEach((ch,x)=>{
+          if (ch==='#') make(art,'rect',{x:x+.06,y:y+.06,width:.88,height:.88,rx:.13,fill:'currentColor',opacity:.85});
+        }));
+        btn.prepend(art);
+        if (value==='large' && !unlocked) btn.disabled=true;
+      }
+      btn.setAttribute('aria-pressed',draft[field]===value);
+      btn.onclick=()=>{
+        if (draft[field]===value) return;
+        if (field==='shape' && draft.level==='easy' && value==='large') draft.level='normal';
+        draft[field]=value;
+        const top=dialog.scrollTop;
+        renderDialog();
+        $(btn.id).focus({preventScroll:true});
+        dialog.scrollTop=top;
+      };
+    });
   }
   function renderDialog() {
-    const rules = dialogMode === 'rules';
-    $('dialog-heading').textContent = t(rules ? 'rules' : nextSize === board.size ? 'restart' : 'change');
-    $('rule-content').hidden = !rules;
-    $('confirm-copy').hidden = rules;
-    $('cancel').hidden = rules;
-    $('accept').textContent = t(rules ? 'okay' : 'confirm');
+    const mode=dialogMode;
+    const actions={rules:'okay',setup:'confirm',reset:'confirm',pause:'resume',lesson:'confirm',daily:'confirm',lessons:'close'};
+    $('dialog-heading').textContent=t(mode==='reset'?'restart':mode==='lesson'?'lessons':mode);
+    $('rule-content').hidden=mode!=='rules';
+    $('confirm-copy').hidden=mode!=='reset' && !(mode==='setup' && moves.length && !outcome(board));
+    $('cancel').hidden=mode!=='reset';
+    $('cancel').textContent=t(mode==='lesson'?'lessons':'cancel');
+    $('accept').textContent=t(actions[mode]);
+    options.replaceChildren();
+    if (mode==='setup') {
+      buttons(Object.keys(shapes).map(name=>[name,shapeName(name)]),'shape');
+      if (!unlocked) makeText('p',t('unlock'));
+      buttons(['easy','normal','expert','duo'].map(key=>[key,t(key)]),'level');
+      makeText('p',t(draft.level+'Tip'));
+      makeText('h3',t('firstMove'));
+      buttons([0,1].map(i=>[i,t(draft.level==='duo'?i?'two':'one':i?'cpu':'you')]),'first');
+    } else if (mode==='lessons') {
+      makeText('p',t('challenge'));
+      const group=makeText('div','');
+      group.className='lesson-grid';
+      lessons.forEach((_,i)=>{
+        const btn=makeText('button',(i+1)+' · '+t('l'+i)+(cleared[i]?' ✓':''),group);
+        btn.id='lesson'+i;
+        if (cleared[i]) btn.className='passed';
+        btn.onclick=()=>{
+          draft={mode:'lesson',index:i};
+          showDialog('lesson');
+        };
+      });
+    } else if (mode==='lesson' || mode==='daily') {
+      const puzzle=start(draft);
+      const daily=mode==='daily';
+      $('dialog-heading').textContent=daily?t('daily')+' · '+draft.date:t('l'+draft.index);
+      $('accept').textContent=t('confirm');
+      makeText('h3',t('target',{n:puzzle.target})+(daily && record.date===draft.date?' · '+t('best',{n:record.best}):''));
+      makeText('p',daily?t('challenge'):t('tip'+draft.index));
+      if (moves.length && !outcome(board)) $('confirm-copy').hidden=false;
+      if (!daily) $('cancel').hidden=false;
+    } else if (mode==='pause') {
+      makeText('p',stored?$('sheet-name').textContent+' · '+$('move-count').textContent:t('noSave'));
+      makeText('h3',label(0)+'  '+board.score[0]+'   /   '+label(1)+'  '+board.score[1]);
+    }
+    options.hidden=!options.childElementCount;
   }
   function showDialog(mode) {
     haltComputer();
-    dialogMode = mode;
+    cancelDrag();
+    dialogMode=mode;
     renderDialog();
-    dialog.showModal();
-    (mode === 'rules' ? $('accept') : $('cancel')).focus();
+    if (!dialog.open) dialog.showModal();
+    $('close').focus({preventScroll:true});
+    dialog.scrollTop=0;
   }
-  function requestBoard(size) {
-    if (size === 5 && !unlocked) return;
-    if (!board.moves || outcome(board)) return start(size);
-    nextSize = size;
-    showDialog('reset');
-  }
-  $('small').addEventListener('click', () => { if (board.size !== 3) requestBoard(3); });
-  $('large').addEventListener('click', () => { if (board.size !== 5) requestBoard(5); });
-  $('reset').addEventListener('click', () => requestBoard(board.size));
-  $('help').addEventListener('click', () => showDialog('rules'));
-  $('close').addEventListener('click', () => dialog.close());
-  $('cancel').addEventListener('click', () => dialog.close());
-  $('accept').addEventListener('click', () => {
+  $('setup').onclick=()=>{
+    draft={...match};
+    showDialog('setup');
+  };
+  $('reset').onclick=()=>moves.length && !outcome(board)?showDialog('reset'):fresh(config);
+  $('lessons').onclick=()=>{
+    if (nextLesson()) {
+      draft={mode:'lesson',index:config.index+1};
+      showDialog('lesson');
+    } else showDialog('lessons');
+  };
+  $('daily').onclick=()=>{draft={mode:'daily',date:today()};showDialog('daily');};
+  $('pause').onclick=()=>showDialog('pause');
+  $('help').onclick=()=>showDialog('rules');
+  $('close').onclick=()=>dialog.close();
+  $('cancel').onclick=()=>dialogMode==='lesson'?showDialog('lessons'):dialog.close();
+  $('accept').onclick=()=>{
     dialog.close();
-    if (dialogMode === 'reset') start(nextSize);
+    if (dialogMode==='reset') fresh(config);
+    if (['setup','lesson','daily'].includes(dialogMode)) fresh(draft);
+  };
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && !dialog.open) {
+      e.preventDefault();
+      if (cursor!==null) review(null);
+      else if (selectedDot!==null || guide) {
+        selectedDot=guide=null;
+        invalidPick=false;
+        render();
+      } else showDialog('pause');
+    }
   });
-  dialog.addEventListener('close', queueComputer);
-  document.addEventListener('visibilitychange', queueComputer);
-  window.addEventListener('pagehide', haltComputer);
-  window.addEventListener('pageshow', queueComputer);
-  window.addEventListener('boopland:languagechange', render);
+  dialog.addEventListener('close',queueComputer);
+  document.addEventListener('visibilitychange',queueComputer);
+  window.addEventListener('pagehide',haltComputer);
+  window.addEventListener('pageshow',queueComputer);
+  window.addEventListener('boopland:languagechange',()=>cursor!==null?review(cursor):render());
   buildBoard();
   render();
+  queueComputer();
 })();

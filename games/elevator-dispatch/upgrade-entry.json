@@ -1,0 +1,12 @@
+{
+  "description": "在五层老楼排好停靠顺序，分区接客，为行李和急客留座。挑战五天班表和每日客流。",
+  "locales": {
+    "en": { "description": "Plan stops across five floors. Choose boarding zones and save room for luggage and hurried riders over five days and a daily challenge." },
+    "ja": { "description": "5階建てのビルで停車順と乗車区間を決め、大荷物や急ぎの客に席を確保。5日分の勤務と日替わりの挑戦が待っている。" },
+    "ko": { "description": "5층 건물에서 정차 순서와 탑승 구간을 정하고 큰 짐과 급한 손님을 위해 자리를 남겨 두세요. 5일 근무와 일일 도전에 나서 보세요." },
+    "fr": { "description": "Sur cinq étages, choisissez les arrêts et les zones pour garder de la place aux bagages et aux voyageurs pressés. Cinq jours de service et un défi quotidien." },
+    "de": { "description": "Plane Halte und Einstiegszonen auf fünf Etagen. Halte Platz für Gepäck und Eilige frei. Fünf Diensttage und eine Tagesaufgabe warten." },
+    "es": { "description": "Planifica paradas y zonas en cinco plantas. Deja sitio para maletas y viajeros con prisa en cinco días de turnos y un reto diario." },
+    "pt-BR": { "description": "Planeje paradas e zonas em cinco andares. Reserve espaço para malas e passageiros com pressa em cinco dias de turnos e um desafio diário." }
+  }
+}

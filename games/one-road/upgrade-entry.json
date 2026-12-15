@@ -1,0 +1,26 @@
+{
+  "description": "一笔串起家家户户，取钥匙、过木桥。挑战 36 座村庄、加送路线和每日题。",
+  "locales": {
+    "en": {
+      "description": "Connect every home in one stroke. Find keys, cross bridges and tackle 36 villages, parcel routes and a daily puzzle."
+    },
+    "ja": {
+      "description": "ひと筆で家をつなぎ、鍵を拾って橋を渡ろう。36の村とお届けルート、日替わり問題に挑戦。"
+    },
+    "ko": {
+      "description": "한 줄로 집을 잇고 열쇠를 찾아 다리를 건너요. 마을 36곳과 추가 배달, 매일 바뀌는 퍼즐이 기다려요."
+    },
+    "fr": {
+      "description": "Reliez les maisons d’un trait. Clés, ponts, livraisons et défi du jour vous attendent dans 36 villages."
+    },
+    "de": {
+      "description": "Verbinde alle Häuser in einem Zug. Entdecke Schlüssel, Brücken, Paketwege und das Tagesrätsel in 36 Dörfern."
+    },
+    "es": {
+      "description": "Une las casas de un trazo. Busca llaves y cruza puentes en 36 aldeas, con entregas y un reto diario."
+    },
+    "pt-BR": {
+      "description": "Ligue as casas com um só traço. Ache chaves e cruze pontes em 36 vilas, com entregas e um desafio diário."
+    }
+  }
+}

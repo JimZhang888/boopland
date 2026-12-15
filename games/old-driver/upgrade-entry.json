@@ -1,0 +1,26 @@
+{
+  "description": "握好方向盘，练转弯、倒车和侧方停车，再选条配送路线，回看车辙挑战个人最佳。",
+  "locales": {
+    "en": {
+      "description": "Practice turns, reversing and parallel parking. Choose a delivery route and replay your drive to beat your best."
+    },
+    "ja": {
+      "description": "カーブやバック、縦列駐車を練習。配達ルートを選んで走りを振り返り、自己ベストを目指そう。"
+    },
+    "ko": {
+      "description": "회전, 후진, 평행 주차를 익히고 배송 경로를 골라 보세요. 주행 기록을 돌아보고 최고 기록에 도전하세요."
+    },
+    "fr": {
+      "description": "Travaillez virages, marche arrière et créneaux. Choisissez un trajet de livraison et revoyez votre parcours pour battre votre record."
+    },
+    "de": {
+      "description": "Übe Kurven, Rückwärtsfahren und Einparken. Wähle eine Lieferroute und sieh dir deine Fahrt an, um deinen Rekord zu knacken."
+    },
+    "es": {
+      "description": "Practica giros, marcha atrás y aparcamiento en paralelo. Elige una ruta de reparto y repasa tu recorrido para batir tu récord."
+    },
+    "pt-BR": {
+      "description": "Pratique curvas, ré e baliza. Escolha uma rota de entrega e reveja o percurso para superar seu recorde."
+    }
+  }
+}

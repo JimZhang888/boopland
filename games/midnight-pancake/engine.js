@@ -86,6 +86,7 @@
       if (!this.active || !Number.isInteger(slot) || slot < 0 || slot > 2 || !this.orders[slot]) return { ok: false, event: 'inactive' };
       if (this.pan.stage !== 'wrapped') return { ok: false, event: 'wrapFirst' };
       const order = this.orders[slot];
+      if (order.patience <= 0) return { ok:false, event:'inactive' };
       if (order.mask !== this.pan.ingredients) {
         this.combo = 0;
         // A wrong handoff keeps both the order and the pancake recoverable.
@@ -111,7 +112,11 @@
         if (!['front', 'back'].includes(pan.stage)) continue;
         const ready = pan.stage === 'front' ? FRONT_READY : BACK_READY;
         const burn = pan.stage === 'front' ? FRONT_BURN : BACK_BURN;
-        const before = pan.heat; pan.heat += step;
+        const before = pan.heat;
+        const increment = before + step;
+        // A thermostat keeps the normal warm-up, then halves further heating.
+        pan.heat = this.thermostat && increment > ready
+          ? increment - Math.min(step, increment - ready) / 2 : increment;
         if (pan.heat >= burn) {
           pan.stage = 'burnt'; this.waste++; this.combo = 0;
           events.push({ event: 'burn', pan: i });
@@ -134,12 +139,12 @@
         if (this.phase !== previousPhase) events.push({ event: 'rush' });
         for (let i = 0; i < this.orders.length; i++) {
           if (!this.orders[i] && this.elapsed >= this.nextAt[i]) {
-            this.spawn(i); events.push({ event: 'arrive', slot: i });
+            this.spawn(i); if (this.orders[i]) events.push({ event: 'arrive', slot: i });
           }
         }
       }
       return events;
     }
   }
-  return { Game, SHIFT, FRONT_READY, FRONT_PERFECT, FRONT_BURN, BACK_READY, BACK_PERFECT, BACK_BURN, COMBO_WINDOW, INGREDIENTS, countBits, cleanBest };
+  return { Game, emptyPan, SHIFT, FRONT_READY, FRONT_PERFECT, FRONT_BURN, BACK_READY, BACK_PERFECT, BACK_BURN, COMBO_WINDOW, INGREDIENTS, countBits, cleanBest };
 });

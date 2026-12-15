@@ -91,3 +91,101 @@ test('200 seeded full rounds preserve all cards, follow legally, score correctly
   assert(tractorCount > 30, `Expected real tractor plays, got ${tractorCount}`);
   console.log(`Simulated ${totalTricks} tricks and ${tractorCount} tractor leads.`);
 });
+
+test('mixed throws split, reduce against any seat, and require matching trump structure to cut',()=>{
+  const lead=[...pair('h',13),card('h',14)], weaker=[...pair('h',4),card('h',5)], cut=[...pair('s',3),card('s',8)];
+  const s={...E.create(0),...ctx,phase:'play',hands:[lead,weaker,cut,[card('c',3),card('c',4),card('c',6)]]};
+  assert.equal(E.shape(lead,s).type,'throw');
+  for(const hand of s.hands.slice())assert.equal(E.play(s,s.turn,hand.map(c=>c.id)),null);
+  assert.equal(s.turn,2);
+  assert.equal(E.winner([play(0,lead),play(1,[card('s',8),card('s',9),card('s',10)])],s),0);
+  assert.equal(E.winner([play(0,lead),play(1,cut),play(2,[...pair('s',5),card('s',2)])],s),2);
+  const q={...E.create(0),...ctx,phase:'play',hands:[weaker,cut,lead,[card('c',3),card('c',4),card('c',6)]]};
+  assert.equal(E.play(q,0,weaker.map(c=>c.id)),null);
+  assert.equal(q.trick[0].reduced,3); assert.equal(q.trick[0].cards[0].r,5); assert.equal(q.hands[0].length,2);
+  assert.equal(E.validate(lead,[lead[0],lead[2]],null,s),null);
+  assert.equal(E.validate(lead,[lead[0],card('c',3)],null,s),'invalidCards');
+  assert.equal(E.validate([...lead,card('c',3)],[lead[0],card('c',3)],null,s),'leadShape');
+  assert.equal(E.validate([...weaker,card('h',2)],[weaker[0],weaker[2],card('h',2)],lead,s),'followShape');
+  const t={...E.create(1),phase:'collect',...ctx,turn:1,hands:[[],[],[],[]],bottom:[card('d',5)],trick:[play(0,lead),play(1,cut)]};
+  E.collect(t);assert.equal(t.result.bonus,20);
+});
+test('partial selection highlights exactly the extensions of legal follows',()=>{
+  const hand=[...pair('h',3),...pair('h',4),...pair('h',6),card('h',8),card('s',2)];
+  let checks=0;
+  for(const lead of [[card('s',3)],pair('h',10),[...pair('h',10),...pair('h',11)],[...pair('h',13),card('h',14)],[...pair('c',5),card('c',6)]]){
+    const rule=E.follows(hand,lead,ctx);
+    const sets=Array.from({length:1<<hand.length},(_,bits)=>hand.filter((_,i)=>bits>>i&1));
+    const legal=sets.filter(g=>g.length===lead.length&&!E.validate(hand,g,lead,ctx));
+    for(const g of sets.filter(g=>g.length<=lead.length)){
+      checks++;
+      assert.equal(E.fits(rule,g),legal.some(l=>g.every(c=>l.includes(c))));
+    }
+  }
+  console.log('Verified partial selections:',checks);
+});
+test('partner feeds points on a safe trick, learns public voids, never sees other cards',()=>{
+  const s={...E.create(22),...ctx,phase:'play',turn:0,hands:[[card('h',3),card('h',10)],[card('c',5)],[],[]],
+    trick:[play(1,[card('h',8)]),play(2,[card('h',14)]),play(3,[card('h',4)])]};
+  const a=E.view(s,0);
+  assert.deepEqual(E.aiPlay(a),['0-h-10']);
+  s.hands[1]=[card('s',14)];s.bottom=[];s.seed=55;
+  assert.deepEqual(E.view(s,0),a);
+  s.history=[{plays:[...s.trick,play(0,[card('c',4)])]}];
+  assert.deepEqual(E.view(s,2).voids[0],['h']);
+  assert.deepEqual(Object.keys(a).sort(),['player','hand','counts','phase','turn','dealer','trump','level','bid','trick','seen','score','plan','voids'].sort());
+});
+test('all nine practice positions have working solutions, alternatives, and retry',()=>{
+  global.window={Tractor:E}; require('./lessons'); const L=window.TractorLessons;
+  for (const [index,key] of L.names.entries()){
+    const s=L.load(index); let steps=0;
+    while(L.grade(index,s)===null){
+      assert(++steps<=15);const p=s.turn;
+      if(s.phase==='collect') E.collect(s);
+      else assert.equal(E.play(s,p,p?E.aiPlay(E.view(s,p)):L.hint(index,s)),null);
+    }
+    console.log(index+1,key,s.score,s.result?.bottomMultiplier??'-');
+    assert.equal(L.grade(index,s),true);
+    assert.equal(L.grade(index,L.load(index)),null);
+  }
+  const fail=L.load(0);E.play(fail,0,[card('h',3).id]);E.play(fail,1,E.aiPlay(E.view(fail,1)));E.collect(fail);
+  assert.equal(L.grade(0,fail),false);
+  delete global.window;
+});
+function step(s) {
+  const p=s.turn,v=E.view(s,p);
+  if(s.phase==='bid')return E.bid(s,p,E.aiBid(v));
+  if(s.phase==='bury')return E.bury(s,p,E.aiBury(v));
+  if(s.phase==='collect')return E.collect(s);
+  return E.play(s,p,E.aiPlay(v));
+}
+test('v1 migration, rejected corruption, cross-round leagues, postgame forks and replays',()=>{
+  let rounds=0, migrated=0, forks=0, throws=0, champions=[0,0];
+  for(let seed=0;seed<12;seed++){
+    let s=E.create(seed*700);
+    while(s.champion===null){
+      if(s.result)s=E.deal(s);
+      s.plan=['steady','draw','reserve'][seed%3];
+      assert(s.round<100);
+      while(!s.result){
+        if(s.phase==='collect'&&E.shape(s.trick[0].cards,s).type==='throw')throws++;
+        if(s.round===1&&(s.trickNumber%5===0||s.phase==='bury')){
+          const old=structuredClone(s); delete old.history;delete old.league;delete old.plan;delete old.quick;
+          const restored=E.restore(old);assert(restored);assert.equal(restored.history.length,s.trickNumber);migrated++;
+        }
+        assert.equal(step(s),null);
+      }
+      rounds++;assert.equal(s.league.length,s.round);
+      const back=E.restore(JSON.parse(JSON.stringify(s)));assert(back);assert.deepEqual(back.result,s.result);
+      assert.equal(back.league.length,s.round);
+      assert.equal(E.restore({...s,score:s.score+5}),null);
+      assert.equal(E.restore({...s,turn:(s.turn+1)%4}),null);
+      const branch=E.branch(s,s.trickNumber-2);assert(branch);assert.equal(branch.turn,0);
+      while(!branch.result)assert.equal(step(branch),null);
+      forks++;
+    }
+    champions[s.champion]++;
+  }
+  console.log({rounds,migrated,forks,throws,champions});
+  assert(throws>0);
+});

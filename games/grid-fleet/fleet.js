@@ -1,112 +1,196 @@
-/* The navigator receives a public log of its own attempts. Ship positions live
-   with the referee and are never passed to the targeting function. */
+// Pure rules. A player (including the computer) sees only the public board and their reports.
 const GridFleet = (() => {
   'use strict';
+  const shapes = {
+    jade: ['####'], blue: ['###'], olive: ['##'],
+    elbow: ['##','#.'], hook: ['###','#..'], tee: ['###','.#.'],
+    step: ['.##','##.']
+  };
+  const pick = (list, random) => list[Math.floor(random() * list.length)];
 
-  const size = 8;
-  const lengths = Object.freeze([4, 3, 2]);
-  const allCells = Array.from({ length: size * size }, (_, i) => i);
-
-  function footprint(index, bow, vertical) {
-    if (!Number.isInteger(bow) || bow < 0 || bow >= size * size || !lengths[index]) return [];
-    const start = vertical ? Math.floor(bow / size) : bow % size;
-    if (start + lengths[index] > size) return [];
-    return Array.from({ length: lengths[index] }, (_, i) => bow + i * (vertical ? size : 1));
+  function rotations(rows) {
+    const result = [];
+    let cells = rows.flatMap((row,y) => [...row].flatMap((v,x) => v === '#' ? [[x,y]] : []));
+    for (let r=0; r<4; r++) {
+      cells.sort(([x,y],[a,b]) => y-b || x-a);
+      const anchor = cells[0][0];
+      const offsets = cells.map(([x,y]) => [x-anchor,y]);
+      if (!result.some(o => JSON.stringify(o) === JSON.stringify(offsets))) result.push(offsets);
+      const bottom = Math.max(...cells.map(c => c[1]));
+      cells = cells.map(([x,y]) => [bottom-y,x]);
+    }
+    return result;
   }
 
-  function placement(fleet, index, bow, vertical) {
-    const cells = footprint(index, bow, vertical);
-    if (!cells.length) return 'edge';
-    const blocked = fleet.some((ship, i) => i !== index && ship &&
-      footprint(i, ship.bow, ship.vertical).some(cell => cells.includes(cell)));
-    return blocked ? 'overlap' : 'ok';
-  }
-
-  function pick(options, random) {
-    return options[Math.floor(random() * options.length)];
-  }
-
-  function randomFleet(random = Math.random) {
-    const fleet = [];
-    lengths.forEach((length, index) => {
-      const candidates = [];
-      for (const bow of allCells) {
-        for (const vertical of [false, true]) {
-          if (placement(fleet, index, bow, vertical) === 'ok') candidates.push({ bow, vertical });
+  function board(size, names, rocks) {
+    const blocked = new Set(rocks);
+    const inside = c => Number.isInteger(c) && c>=0 && c<size*size;
+    const water = Array.from({length:size*size}, (_,i)=>i).filter(c=> !blocked.has(c));
+    const forms = names.map(name => rotations(shapes[name]));
+    const lengths = Object.freeze(forms.map(f => f[0].length));
+    function offsets(i,r) { return forms[i]?.[Number(r)] || []; }
+    function footprint(i,bow,r) {
+      if (!inside(bow)) return [];
+      const body = [];
+      for (const [dx,dy] of offsets(i,r)) {
+        const x = bow%size + dx, c = bow+dx+dy*size;
+        if (x<0 || x>=size || !inside(c)) return [];
+        body.push(c);
+      }
+      return body;
+    }
+    const rotation = s => s.r ?? Number(s.vertical);
+    const body = (s,i) => footprint(i,s.bow,rotation(s));
+    function placement(fleet,i,bow,r) {
+      const cells = footprint(i,bow,r);
+      if (!cells.length) return 'edge';
+      if (cells.some(c => blocked.has(c))) return 'rock';
+      return fleet.some((s,j)=>j!==i && s && body(s,j).some(c=>cells.includes(c))) ? 'overlap' : 'ok';
+    }
+    const options = forms.map((f,i) => water.flatMap(bow=> f.flatMap((_,r)=>{
+      const cells = footprint(i,bow,r);
+      return cells.length && cells.every(c=>!blocked.has(c)) ? [{bow,r,cells}] : [];
+    })));
+    function valid(fleet) {
+      return Array.isArray(fleet) && fleet.length === names.length &&
+        names.every((_,i)=> {
+          const s = fleet[i];
+          return !!s && (Number.isInteger(s.r) || (s.r===undefined && typeof s.vertical==='boolean')) &&
+            placement(fleet,i,s.bow,rotation(s))==='ok';
+        });
+    }
+    function randomFleet(random=Math.random) {
+      const used = new Set();
+      return options.map(list=>{
+        const {bow,r,cells} = pick(list.filter(p=>p.cells.every(c=>!used.has(c))),random);
+        cells.forEach(c=>used.add(c));
+        return {bow,r,vertical:!!r};
+      });
+    }
+    // A turn clockwise can slide the anchor away from a blocked edge.
+    function rotate(fleet,i) {
+      const s = fleet[i], r = (rotation(s)+1)%forms[i].length;
+      const dist = p => Math.abs(p.bow%size-s.bow%size) + Math.abs(Math.floor(p.bow/size)-Math.floor(s.bow/size));
+      const next = options[i].filter(p=>p.r===r && placement(fleet,i,p.bow,r)==='ok')
+        .sort((a,b)=>dist(a)-dist(b))[0];
+      return next ? {bow:next.bow,r} : null;
+    }
+    const neighbors = c => [c-1,c+1,c-size,c+size].filter(x=>inside(x) && Math.abs(x%size-c%size)<=1);
+    function chooseShot(history,random=Math.random,skill=1) {
+      const marked = new Set(history.map(p=>p.cell));
+      const open = water.filter(c=>!marked.has(c));
+      if (!skill) return pick(open,random);
+      const done = history.filter(p=>p.kind==='sunk');
+      const sunk = new Set(done.flatMap(p=>p.sunkCells));
+      const hits = new Set(history.filter(p=>p.kind==='hit' && !sunk.has(p.cell)).map(p=>p.cell));
+      const scores = new Map();
+      const add = (c,n)=>scores.set(c,(scores.get(c)||0)+n);
+      if (skill===2) {
+        const unavailable = new Set([...marked].filter(c=>!hits.has(c)));
+        options.forEach((list,i)=>{
+          if (done.some(p=>same(p.sunkCells,i))) return;
+          for (const {cells} of list) {
+            if (cells.some(c=>unavailable.has(c))) continue;
+            const count = cells.filter(c=>hits.has(c)).length;
+            for (const c of cells) if (!marked.has(c)) add(c, count ? 40*count*count : 1);
+          }
+        });
+      } else {
+        for (const c of hits) {
+          for (const next of neighbors(c)) {
+            if (marked.has(next) || blocked.has(next)) continue;
+            const opposite = 2*c-next;
+            add(next, neighbors(c).includes(opposite) && hits.has(opposite) ? 3 : 1);
+          }
         }
       }
-      fleet.push(pick(candidates, random));
-    });
-    return fleet;
-  }
-
-  function neighbors(cell) {
-    const adjacent = [];
-    if (cell % size > 0) adjacent.push(cell - 1);
-    if (cell % size < size - 1) adjacent.push(cell + 1);
-    if (cell >= size) adjacent.push(cell - size);
-    if (cell < size * (size - 1)) adjacent.push(cell + size);
-    return adjacent;
-  }
-
-  function chooseShot(history, random = Math.random) {
-    const marked = new Set(history.map(report => report.cell));
-    const sunk = new Set(history.flatMap(report => report.sunkCells || []));
-    const hits = new Set(history.filter(report => report.kind === 'hit' && !sunk.has(report.cell)).map(report => report.cell));
-    const scores = new Map();
-    for (const hit of hits) {
-      for (const next of neighbors(hit)) {
-        if (marked.has(next)) continue;
-        const opposite = hit - (next - hit);
-        const aligned = neighbors(hit).includes(opposite) && hits.has(opposite);
-        scores.set(next, (scores.get(next) || 0) + (aligned ? 3 : 1));
-      }
-    }
-    if (scores.size) {
       const best = Math.max(...scores.values());
-      return pick([...scores.keys()].filter(cell => scores.get(cell) === best), random);
+      return pick(scores.size ? open.filter(c=>scores.get(c)===best) : open,random);
     }
-    return pick(allCells.filter(cell => !marked.has(cell)), random);
+    function same(cells,i) {
+      return options[i].some(p=>p.cells.length===cells.length && p.cells.every(c=>cells.includes(c)));
+    }
+
+    // Local feasibility only. Another ship might account for any open hit.
+    function fits(history,i,lines) {
+      const excluded = new Set(history.flatMap(p=>p.sunkCells || (p.kind==='miss'?[p.cell]:[])));
+      const known = new Set(history.map(p=>p.cell));
+      if (history.some(p=>p.sunkCells && same(p.sunkCells,i))) return [];
+      return options[i].filter(({cells})=>{
+        if (cells.some(c=>excluded.has(c)) || cells.every(c=>known.has(c))) return false;
+        if (!lines) return true;
+        const rows=lines.rows.slice(),cols=lines.cols.slice();
+        for (const c of cells) {
+          if (known.has(c)) continue;
+          if (--rows[Math.floor(c/size)]<0 || --cols[c%size]<0) return false;
+        }
+        return true;
+      });
+    }
+
+    function createMatch(home,away,solo=false) {
+      if (!valid(home) || !valid(away)) throw new Error('Invalid fleet placement');
+      const charts = [away,home].map(f=>f.map(body));
+      const logs = [[],[]];
+      let turn=0, winner=null;
+      function play(side,cell) {
+        if (winner!==null || side!==turn || !inside(cell) || blocked.has(cell)) return null;
+        const log = logs[side];
+        if (log.some(p=>p.cell===cell)) return null;
+        const ship = charts[side].find(cells=>cells.includes(cell));
+        const report = {cell,kind:ship?'hit':'miss'};
+        if (ship && ship.every(c=>c===cell || log.some(p=>p.cell===c))) {
+          report.kind='sunk';
+          report.sunkCells=Object.freeze(ship.slice());
+        }
+        log.push(Object.freeze(report));
+        if (log.filter(p=>p.kind==='sunk').length===names.length) winner=side;
+        else if (!solo) turn=1-side;
+        return report;
+      }
+      return Object.freeze({
+        get winner(){return winner;}, get turn(){return turn;},
+        history(side){return logs[side].slice();},
+        play, fire(cell){return play(0,cell);},
+        reply(random=Math.random,skill=1){
+          if (turn!==1 || winner!==null) return null;
+          return play(1,chooseShot(logs[1].slice(),random,skill));
+        }
+      });
+    }
+    return Object.freeze({size,names,rocks,water,forms,lengths,offsets,footprint,body,placement,options,
+      valid,randomFleet,rotate,same,fits,chooseShot,createMatch});
   }
 
-  function createMatch(home, away) {
-    if (![home, away].every(fleet => fleet.length === lengths.length &&
-      lengths.every((_, i) => fleet[i] && placement(fleet, i, fleet[i].bow, fleet[i].vertical) === 'ok'))) {
-      throw new Error('Invalid fleet placement');
+  const boards = [
+    board(8,['jade','blue','olive'],[]),
+    board(6,['blue','elbow','olive'],[8,27]),
+    board(8,['hook','jade','elbow','olive'],[9,14,26,29,34,37,49,54]),
+    board(9,['tee','step','blue','elbow','olive'],[4,12,14,27,35,37,43,45,53,66,68,76])
+  ];
+  // Chart, pieces [anchor, rotation], public opening moves.
+  const puzzles = [
+    [1,[[13,1],[28,2],[10,1]],[33,19,34,25,10,30,3,0,1,7,20]],
+    [1,[[23,1],[11,2],[28,1]],[23,16,11,4,13,21,18]],
+    [1,[[13,1],[6,0],[3,0]],[3,24,10]],
+    [0,[[34,0],[58,0],[30,1]],[30,38,37,58,35,13,16,4,5,46,21]],
+    [0,[[11,0],[26,0],[8,1]],[11,13,27,44,17,55,0]],
+    [0,[[28,1],[33,1],[59,0]],[36,43,47]],
+    [2,[[35,3],[7,1],[39,2],[56,0]],[47,43,46,52,51,31,35,11,60,25,21,40,44]],
+    [2,[[41,1],[59,0],[38,0],[55,1]],[41,42,46,61,59,45,3,32,22]],
+    [2,[[10,0],[2,0],[19,3],[40,1]],[5,10,4,42,45]],
+    [3,[[15,3],[11,1],[73,0],[1,2],[61,0]],[74,20,25,75,15,24,1,11,64,34,60,77,23,50]],
+    [3,[[56,1],[23,0],[48,0],[61,3],[2,0]],[31,50,64,65,24,49,55,78,63,36]],
+    [3,[[29,0],[40,1],[54,0],[47,1],[79,0]],[80,40,29,56,63,0]]
+  ];
+  function remaining(b,fleet,history) {
+    const n=b.size, rows=Array(n).fill(0), cols=rows.slice();
+    const known=new Set(history.map(p=>p.cell));
+    for (const c of fleet.flatMap(b.body)) if (!known.has(c)) {
+      rows[Math.floor(c/n)]++;
+      cols[c%n]++;
     }
-    const charts = [away, home].map(fleet => fleet.map((ship, i) => footprint(i, ship.bow, ship.vertical)));
-    const logs = [[], []];
-    let turn = 0;
-    let winner = null;
-
-    function shoot(side, cell) {
-      if (winner !== null || turn !== side || !allCells.includes(cell)) return null;
-      const log = logs[side];
-      if (log.some(report => report.cell === cell)) return null;
-      const ship = charts[side].find(cells => cells.includes(cell));
-      const report = { cell, kind: ship ? 'hit' : 'miss' };
-      if (ship && ship.every(c => c === cell || log.some(prior => prior.cell === c))) {
-        report.kind = 'sunk';
-        // A sinking announces the outline to both players under identical rules.
-        report.sunkCells = Object.freeze([...ship]);
-      }
-      log.push(Object.freeze(report));
-      if (log.filter(item => item.kind === 'sunk').length === lengths.length) winner = side;
-      else turn = 1 - side;
-      return report;
-    }
-
-    return Object.freeze({
-      get winner() { return winner; },
-      get turn() { return turn; },
-      history(side) { return logs[side].slice(); },
-      fire(cell) { return shoot(0, cell); },
-      reply(random = Math.random) {
-        if (winner !== null || turn !== 1) return null;
-        return shoot(1, chooseShot(logs[1].slice(), random));
-      }
-    });
+    return {rows,cols};
   }
-
-  return Object.freeze({ size, lengths, footprint, placement, randomFleet, chooseShot, createMatch });
+  return Object.freeze({...boards[0],boards,puzzles,remaining});
 })();

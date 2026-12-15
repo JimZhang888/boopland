@@ -1,0 +1,26 @@
+{
+  "description": "点线封格再走一笔。跟电脑或好友较量，在残局课和每日挑战里学会留两格、抢长链。",
+  "locales": {
+    "en": {
+      "description": "Close a box to draw again. Face a friend or the computer, then master chains in lessons and daily puzzles."
+    },
+    "ja": {
+      "description": "マスを閉じてもう一手。友達やコンピューターと対戦し、終盤教室と毎日の問題で鎖の攻防を学ぼう。"
+    },
+    "ko": {
+      "description": "칸을 닫으면 한 번 더! 친구나 컴퓨터와 겨루고 끝내기 수업과 오늘의 문제로 긴 줄을 공략하세요."
+    },
+    "fr": {
+      "description": "Fermez une case pour rejouer. Affrontez un ami ou l’ordinateur et maîtrisez les chaînes avec les leçons et le défi du jour."
+    },
+    "de": {
+      "description": "Schließe ein Kästchen und zieh erneut. Spiele zu zweit oder gegen den Computer und übe Ketten in Lektionen und Tagesrätseln."
+    },
+    "es": {
+      "description": "Cierra una casilla para repetir turno. Juega contra un amigo o la computadora y domina las cadenas con lecciones y retos diarios."
+    },
+    "pt-BR": {
+      "description": "Feche um quadrado e jogue de novo. Enfrente um amigo ou o computador e domine as cadeias nas lições e nos desafios diários."
+    }
+  }
+}

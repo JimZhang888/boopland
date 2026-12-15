@@ -1,0 +1,12 @@
+{
+  "description": "看晴雨备花，按客人喜好扎束。赶在花谢前接好订单，扩建你的四季花铺。",
+  "locales": {
+    "en": {"description":"Stock up for the weather and tailor bouquets to each order. Grow your shop through four seasons."},
+    "ja": {"description":"空模様を読んで花を仕入れ、好みに合わせて花束を。四季を通して花屋を育てよう。"},
+    "ko": {"description":"날씨에 맞춰 꽃을 들이고 손님 취향에 따라 꽃다발을 묶어 사계절 꽃집을 키워 보세요."},
+    "fr": {"description":"Adaptez vos achats à la météo et vos bouquets aux goûts des clients. Faites grandir votre boutique au fil des saisons."},
+    "de": {"description":"Kaufe nach Wetterlage ein und binde Wunschsträuße. Baue deinen Laden über vier Jahreszeiten aus."},
+    "es": {"description":"Compra según el tiempo y prepara ramos al gusto de tus clientes. Haz crecer tu floristería en cuatro estaciones."},
+    "pt-BR": {"description":"Compre de acordo com o tempo e monte buquês ao gosto dos clientes. Expanda sua floricultura ao longo das quatro estações."}
+  }
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="stackPairs.pageTitle">叠牌寻对 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="4" data-load-images="#board image"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
     </header>
     <section class="notebook" aria-labelledby="round">
       <div class="hud">
-        <div class="chapter"><span class="chapter-mark" aria-hidden="true">▱</span><strong id="round">1/3 · 纸园</strong><span id="layers" data-i18n="stackPairs.layers">四层纸牌 · 144 张</span></div>
+        <button class="chapter" id="inspect" aria-pressed="false"><span class="chapter-mark" aria-hidden="true"></span><strong id="round">1/3 · 纸园</strong><span id="layers"></span><span id="inspect-label" data-i18n="stackPairs.inspect"></span></button>
         <div class="stat"><span data-i18n="stackPairs.remaining">余牌</span><strong id="remaining">144</strong></div>
         <div class="stat"><span data-i18n="stackPairs.available">可配对</span><strong id="pairs">—</strong></div>
         <div class="stat time-stat"><span data-i18n="stackPairs.time">用时</span><strong id="time">00:00</strong></div>
@@ -30,12 +30,19 @@
           <div id="board" class="board" role="group" data-i18n-label="stackPairs.boardLabel" aria-label="叠牌牌桌" tabindex="0"></div>
         </div>
       </div>
-      <div class="message-row"><span class="small-leaf" aria-hidden="true">❧</span><p id="message" role="status" aria-live="polite" aria-atomic="true"></p></div>
-      <footer class="controls">
+      <div class="message-row"><span id="guide" aria-hidden="true"></span><p id="message" role="status" aria-live="polite" aria-atomic="true"></p></div>
+      <footer class="controls" id="tools">
         <button id="hint" aria-keyshortcuts="h"><span aria-hidden="true">⌁</span><span data-i18n="stackPairs.hint">提示</span></button>
         <button id="undo" aria-keyshortcuts="u" disabled><span aria-hidden="true">↶</span><span data-i18n="stackPairs.undo">撤销</span></button>
         <button id="zoom" aria-keyshortcuts="z" aria-pressed="false"><span aria-hidden="true">⊕</span><span id="zoom-label" data-i18n="stackPairs.zoomIn">放大</span></button>
         <button id="menu"><span aria-hidden="true">☷</span><span data-i18n="stackPairs.menu">菜单</span></button>
+      </footer>
+      <footer id="review-bar" hidden>
+        <button id="previous" data-i18n-label="stackPairs.previous">‹</button>
+        <input id="timeline" type="range" min="0" step="1" data-i18n-label="stackPairs.review">
+        <button id="forward" data-i18n-label="stackPairs.forward">›</button>
+        <button id="rewind" data-i18n="stackPairs.rewind"></button>
+        <button id="leave" class="primary"></button>
       </footer>
     </section>
   </main>
@@ -43,36 +50,58 @@
   <dialog id="menu-dialog" aria-labelledby="menu-title">
     <div class="dialog-paper">
       <div class="dialog-links dialog-nav"><button id="menu-help" class="text-button" data-i18n="stackPairs.help">玩法</button><a href="../../games.html" data-i18n="common.back">返回大厅</a></div>
-      <h2 id="menu-title" data-i18n="stackPairs.introTitle">把一叠光阴，慢慢配成对。</h2>
       <div class="dialog-scroll">
-      <div class="intro-art" aria-hidden="true">
-        <svg viewBox="0 0 180 104" fill="none"><path class="wash" d="m28 25 42-9 13 62-43 9zM75 20l44-3 5 66-44 2zM122 15l42 7-10 65-44-7z"/><path d="m26 22 43-9 14 63-44 10zM30 26l37-8 12 55-37 9M75 17l44-3 5 66-44 3zM79 22l36-3 4 57-35 2M123 12l43 7-11 65-44-7zM126 17l35 6-9 56-36-6"/><image href="leaf.webp" x="35" y="30" width="32" height="34"/><image href="stone.webp" x="82" y="31" width="34" height="34"/><image href="star.webp" x="123" y="29" width="34" height="35"/><path class="pencil" d="m15 91 143 3m-131 1 102 3M12 47l7 2m-3-7-1 10m158 9 5 1m-2-4-1 8"/></svg>
-      </div>
-      <p class="eyebrow" data-i18n="stackPairs.tagline">一层一层，读完这叠纸牌。</p>
-      <p class="intro-copy" data-i18n="stackPairs.introText">从纸牌的顶层与两侧出发，找出相同图案。每张新牌局都藏着一条通往清空的路。</p>
-      <div class="mode-field">
-        <label for="mode" data-i18n="stackPairs.modeLabel">选择行程</label>
-        <select id="mode">
-          <option value="journey" data-i18n="stackPairs.journey">三页之旅</option>
-          <option value="garden" data-i18n="stackPairs.garden">纸园</option>
-          <option value="bridge" data-i18n="stackPairs.bridge">风桥</option>
-          <option value="stairs" data-i18n="stackPairs.stairs">星阶</option>
-        </select>
-      </div>
-      <p id="mode-description" class="mode-description"></p>
+        <div class="welcome">
+          <div class="sketch" aria-hidden="true">
+            <i class="sample"><b>3</b><img src="star.webp" alt=""></i>
+            <i class="sample"><b>3</b><img src="star.webp" alt=""></i>
+            <span class="bird"></span>
+          </div>
+          <div><h2 id="menu-title" data-i18n="stackPairs.title"></h2>
+          <p id="intro" data-i18n="stackPairs.introText"></p></div>
+        </div>
+        <div class="routes">
+          <button id="trip" data-i18n="stackPairs.journey"></button>
+          <button id="browse" data-i18n="stackPairs.gallery"></button>
+          <button id="today" data-i18n="stackPairs.daily"></button>
+        </div>
+        <div class="route-info">
+          <div id="mini" aria-hidden="true"></div>
+          <div>
+            <label for="mode" class="sr" data-i18n="stackPairs.modeLabel"></label>
+            <select id="mode"></select>
+            <p id="mode-description"></p>
+            <div id="best"></div>
+          </div>
+        </div>
+        <div class="levels">
+          <button data-level="easy" data-i18n="stackPairs.easy"></button>
+          <button data-level="classic" data-i18n="stackPairs.classic"></button>
+          <button data-level="expert" data-i18n="stackPairs.expert"></button>
+        </div>
+        <p id="challenge"></p>
+      <p id="progress-note"></p>
       <p id="save-note" class="save-note"></p>
       </div>
-      <button id="resume" class="primary wide" data-i18n="stackPairs.resume" hidden>继续游玩</button>
+      <div id="continue"><button id="resume" class="primary" hidden></button><button id="review" data-i18n="stackPairs.review" hidden></button></div>
       <div class="dialog-actions"><button id="start" class="primary" data-i18n="stackPairs.start">开始新旅程</button><button id="restart" data-i18n="stackPairs.restart" hidden>重开本局</button></div>
     </div>
   </dialog>
 
+  <dialog id="atlas" aria-labelledby="atlas-title">
+    <div class="dialog-paper">
+      <div class="dialog-nav dialog-links"><button class="text-button" id="atlas-back" data-i18n="stackPairs.menu"></button><a href="../../games.html" data-i18n="common.back"></a></div>
+      <h2 id="atlas-title"></h2>
+      <div id="plates"></div>
+      <div class="pagination"><button id="earlier" data-i18n-label="stackPairs.previous">‹</button><span id="sheet"></span><button id="later" data-i18n-label="stackPairs.forward">›</button></div>
+    </div>
+  </dialog>
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-paper help-paper">
       <div class="dialog-actions dialog-nav"><button id="close-help" class="text-button" data-i18n="stackPairs.close">返回牌桌</button><a href="../../games.html" data-i18n="common.back">返回大厅</a></div>
       <h2 id="help-title" data-i18n="stackPairs.helpTitle">读懂叠牌</h2>
       <div class="rule-sketch" aria-hidden="true"><svg viewBox="0 0 330 90" fill="none"><path class="wash" d="M40 26h42v54H40zm47 0h42v54H87zm47 0h42v54h-42z"/><path d="M40 26h42v54H40zm47 0h42v54H87zm47 0h42v54h-42zM93 7h42v54H93zM23 51H7m9-7-9 7 9 7m174-7h17m-9-7 9 7-9 7"/><path class="wash" d="M234 24h39v52h-39zm48 0h39v52h-39z"/><path d="M234 24h39v52h-39zm48 0h39v52h-39zM244 52l7 7 12-17m28 10 7 7 12-17"/></svg></div>
-      <ol class="rules"><li data-i18n="stackPairs.rule1"></li><li data-i18n="stackPairs.rule2"></li><li data-i18n="stackPairs.rule3"></li><li data-i18n="stackPairs.rule4"></li><li data-i18n="stackPairs.rule5"></li><li data-i18n="stackPairs.rule6"></li></ol>
+      <ol class="rules"><li data-i18n="stackPairs.rule1"></li><li data-i18n="stackPairs.rule2"></li><li data-i18n="stackPairs.rule3"></li><li data-i18n="stackPairs.rule4"></li><li data-i18n="stackPairs.lensRule"></li><li data-i18n="stackPairs.clue"></li><li data-i18n="stackPairs.rule5"></li><li data-i18n="stackPairs.medals"></li><li data-i18n="stackPairs.rule6"></li></ol>
       <p class="keyboard-note" data-i18n="stackPairs.keyboard"></p>
       <p class="keyboard-note" data-i18n="stackPairs.zoomHelp"></p>
     </div>
@@ -85,10 +114,33 @@
       <p id="result-chapter" class="eyebrow"></p>
       <h2 id="result-title"></h2>
       <p id="result-text"></p>
-      <div class="dialog-actions result-actions"><button id="next" class="primary"></button><button id="result-undo" data-i18n="stackPairs.resultUndo">撤销最后一对</button><button id="result-restart" data-i18n="stackPairs.restart">重开本局</button></div>
+      <p id="award"></p>
+      <div class="dialog-actions result-actions"><button id="rescue" class="primary"></button><button id="result-review" data-i18n="stackPairs.review"></button><button id="next" class="primary"></button><button id="result-undo" data-i18n="stackPairs.resultUndo">撤销最后一对</button><button id="result-restart" data-i18n="stackPairs.restart">重开本局</button></div>
     </div>
   </dialog>
 
+  <template id="sparrow">
+    <svg viewBox="0 0 120 106" class="sparrow" fill="none" stroke="#684e38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <ellipse stroke="none" cx="61" cy="96" rx="40" ry="5" fill="#a47141" opacity=".22"/>
+      <path d="M56 82l2 11-9 3m9-3 4 3m11-12 3 10-7 3m7-3 6 1" stroke-width="2.4"/>
+      <path fill="#956344" d="M40 66Q27 55 6 59l17 14-12 1q14 12 36 7"/>
+      <path d="M13 61l21 9m-16 6 15 2" stroke="#edbb7c"/>
+      <path fill="#e7b579" d="M28 68Q41 57 43 40C47 8 89 5 98 34c6 20-12 20-8 32 5 18-26 32-49 18-10-4-13-12-13-16Z"/>
+      <path fill="#fff0cd" stroke="none" d="M65 32q17-11 28 1l2 7-7 24q5 27-32 23Q42 68 65 32"/>
+      <path fill="#a36a44" d="M39 56Q32 26 54 20l-5-8 13 5-1-9 10 8q20-1 27 18c-25-8-26 14-48 14Z"/>
+      <path d="M47 31q7-9 16-9M45 38q9-11 16-11m11-6 8 2" stroke="#eec28f"/>
+      <path fill="#f6bb51" d="m94 39 17 6-17 6 3-6Z"/>
+      <path fill="#704930" d="M75 54q1 8 12 13l4-13"/>
+      <ellipse fill="#ed9573" stroke="none" cx="71" cy="48" rx="8" ry="5" opacity=".76"/>
+      <circle class="eye" fill="#483527" cx="83" cy="39" r="4.6"/><circle class="eye" stroke="none" fill="#fff8de" cx="84" cy="37" r="1.6"/>
+      <g class="wing">
+        <path fill="#b97a51" d="M60 64C52 48 35 55 24 66q4 4 9 4l-2 5q20 7 29-11Z"/>
+        <path d="m35 63 7-4m-5 10 11-7m-4 10 9-7" stroke="#f8cd90" stroke-width="3"/>
+        <path d="m31 70 6-3m-3 9 7-4"/>
+      </g>
+      <path stroke="#ad7247" opacity=".7" d="m66 73 2 3m5-3 1 2m-16 4 4 3m17-6 2-1"/>
+    </svg>
+  </template>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>

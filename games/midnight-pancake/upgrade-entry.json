@@ -1,0 +1,26 @@
+{
+  "description": "双锅摊饼，赶急单、配双份。备好五夜的食材，攒下升级小摊的钱。",
+  "locales": {
+    "en": {
+      "description": "Juggle two griddles, rush orders and meals for two. Plan supplies and upgrade your stall over five nights."
+    },
+    "ja": {
+      "description": "二つの鉄板で急ぎの注文も二人前も。五夜の仕込みをやりくりして屋台を育てよう。"
+    },
+    "ko": {
+      "description": "두 철판으로 급한 주문과 2인분을 챙기세요. 닷새 동안 재료를 준비하고 가게를 키워요."
+    },
+    "fr": {
+      "description": "Deux plaques pour les commandes express et les duos. Gérez vos stocks et améliorez le stand en cinq soirs."
+    },
+    "de": {
+      "description": "Zwei Platten für Eil- und Doppelbestellungen. Plane Vorräte und baue deinen Stand in fünf Nächten aus."
+    },
+    "es": {
+      "description": "Atiende pedidos urgentes y dobles en dos planchas. Gestiona las provisiones y mejora tu puesto en cinco noches."
+    },
+    "pt-BR": {
+      "description": "Atenda pedidos urgentes e duplos em duas chapas. Planeje o estoque e melhore a barraca em cinco noites."
+    }
+  }
+}

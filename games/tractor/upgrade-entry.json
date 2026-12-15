@@ -1,0 +1,26 @@
+{
+  "description": "和青禾搭档，从 2 打过 A。练习甩牌与抠底，复盘时换一手试试。",
+  "locales": {
+    "en": {
+      "description": "Play from 2 through ace with Clover. Practice throws and kitty bonuses, then replay any trick."
+    },
+    "ja": {
+      "description": "クローバーと2からA突破へ。複合出しや底取りを練習し、好きな手から再挑戦。"
+    },
+    "ko": {
+      "description": "클로버와 2부터 A 너머까지. 묶어 내기와 바닥 점수를 익히고 원하는 트릭부터 다시 해 봐요."
+    },
+    "fr": {
+      "description": "Avec Trèfle, du 2 au-delà de l’as. Exercez-vous aux jets et aux bonus, puis rejouez un pli."
+    },
+    "de": {
+      "description": "Mit Klee von 2 bis über Ass. Übe Kombiwürfe und Stockboni und spiele Stiche erneut."
+    },
+    "es": {
+      "description": "Con Trébol, del 2 hasta superar el as. Practica lanzamientos y bonos, y repite cualquier baza."
+    },
+    "pt-BR": {
+      "description": "Com Trevo, vá do 2 além do ás. Treine lances mistos e bônus e refaça qualquer vaza."
+    }
+  }
+}

@@ -116,3 +116,118 @@ test('later mornings have conflicting requests even if all rooms are vacant', ()
     assert.equal(perfect,0);
   }
 });
+
+function tick(s) {
+  assert.ok(inn.settle(s));
+  const l=s.book.at(-1);
+  assert.equal(l.fee,inn.sum(l.entries,'fee'));
+  assert.equal(l.net,l.fee-l.cleaning-l.build-l.bill+l.award);
+  assert.equal(s.cash,l.balance);
+  assert.ok(inn.advance(s));
+}
+
+test('weather changes locked-room quiet and purchasing can be reversed before close',()=>{
+  const s=inn.create('season');
+  assert.ok(inn.place(s,'iris',0));
+  assert.ok(inn.place(s,'sora',2));
+  assert.equal(inn.preview(s).fee,100);
+  tick(s);
+  assert.equal(s.cash,264);
+  assert.equal(inn.assessment(s,0)[0].reason,'rainNoise');
+  assert.equal(inn.fit(s,2,'skylight'),false);
+  assert.ok(inn.fit(s,0,'felt'));
+  assert.equal(inn.assessment(s,0)[0].ok,true);
+  assert.equal(inn.fit(s,1,'stove'),false);
+  assert.equal(inn.preview(s).build,80);
+  assert.ok(inn.fit(s,0,null));
+  assert.equal(inn.assessment(s,0)[0].ok,false);
+  assert.ok(inn.fit(s,0,'stove'));
+  assert.equal(inn.charge(s,0).fee,55);
+  assert.equal(inn.sign(s,'pair'),false);
+  tick(s);
+  assert.equal(s.relations.iris.visits,1);
+  assert.deepEqual(inn.restore(inn.pack(s)),s);
+});
+
+test('winter heating, floor requests and festival amounts',()=>{
+  const s=inn.create('sprint');
+  inn.place(s,'sora',5);
+  assert.equal(inn.charge(s,5).fee,50);
+  assert.ok(inn.fit(s,5,'stove'));
+  assert.equal(inn.charge(s,5).fee,85);
+  inn.place(s,'sora',2);
+  assert.equal(inn.charge(s,2).praise,0);
+  tick(s);tick(s);
+  assert.equal(inn.event(s),'fair');
+  inn.place(s,'jo',0);inn.place(s,'kit',1);
+  assert.equal(inn.charge(s,0).tips.fair,20);
+  inn.place(s,'kit',2);
+  assert.equal(inn.charge(s,0).tips.fair,undefined);
+});
+
+test('favourite room and repeat bonuses only on return arrival, two stamps make one regular',()=>{
+  const s=inn.create('season');
+  for(let day=0;day<=6;day++){
+    if(day%3===0){
+      inn.place(s,'sora',2);
+      const e=inn.charge(s,2);
+      assert.ok(e.praise);
+      if(day>0)assert.equal(e.tips.home,15);
+      if(day===6){
+        assert.equal(e.tips.regular,10);
+        assert.equal(e.tips.lantern,20);
+      }
+    }
+    tick(s);
+    if(day===3)assert.equal(inn.regulars(s),1);
+  }
+  assert.equal(s.result,'debt');
+  assert.equal(s.book[6].bill,1320);
+  assert.equal(inn.advance(s),false);
+  assert.deepEqual(inn.restore(inn.pack(s)),s);
+});
+
+test('free mode accepts unpaid rent and supports explicit close only at a receipt',()=>{
+  const s=inn.create('free');
+  assert.equal(inn.finish(s),false);
+  for(let n=0;n<7;n++)tick(s);
+  assert.equal(s.cash,-1140);
+  assert.equal(s.phase,'desk');
+  assert.equal(inn.fit(s,0,'stove'),false);
+  assert.ok(inn.sign(s,'quiet'));
+  assert.ok(inn.settle(s));
+  assert.ok(inn.finish(s));
+  assert.deepEqual(inn.restore(inn.pack(s)),s);
+});
+
+test('original state migration, corrupt decisions and forged balances',()=>{
+  const s=opening();tick(s);
+  const old={day:1,phase:'desk',beds:s.beds,book:s.book};
+  assert.deepEqual(inn.restore(old),s);
+  const packed=inn.pack(s);
+  packed.cash=999999;
+  assert.equal(inn.restore(packed).cash,170);
+  for(const bad of [null,{},[],{...packed,phase:'done'},{...packed,mode:'none'},
+    {...packed,days:[]},{...packed,days:[[Array(6).fill('sora'),'sun',null]]},
+    {...packed,days:[[Array(6).fill(null),'sun',[1,'stove']]]}]) assert.equal(inn.restore(bad),null);
+  packed.days[1][0][2]=null;
+  assert.equal(inn.restore(packed),null);
+});
+
+test('arrival groups, stay duration, pair links and accounting remain consistent for 52 weeks',()=>{
+  const s=inn.create('free');
+  for(let i=0;i<364;i++){
+    const all=inn.bookings(s);
+    for(const g of all){
+      assert.equal(inn.locate(s,g.id),-1);
+      if(g.friend)assert.equal(all.find(a=>a.id===g.friend).friend,g.id);
+      if(i%7===6)assert.equal(g.nights,1);
+      const slot=s.beds.indexOf(null);
+      if(slot>=0)assert.ok(inn.place(s,g.id,slot));
+    }
+    const before=s.cash;
+    tick(s);
+    assert.equal(s.cash,before+s.book.at(-1).net);
+  }
+  assert.deepEqual(inn.restore(inn.pack(s)),s);
+});

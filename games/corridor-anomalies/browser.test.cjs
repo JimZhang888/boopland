@@ -2,18 +2,18 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const os=require('node:os');
+
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const http=require('node:http');
-const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'D:/boopland/.qa/p4art/node_modules/playwright-core');
 const fileURL=pathToFileURL(path.join(__dirname,'index.html')).href;
 const KEY='boopland-corridor-anomalies-v1';
-const shotDir=path.join(os.tmpdir(),'boopland-corridor-verification');
+const shotDir=path.resolve(__dirname,'../../../.qa/upgrade45/corridor-anomalies/classic');
 fs.mkdirSync(shotDir,{recursive:true});
 
 test('real Chrome: layouts, rendering, complete UI playthrough and safe recovery',async t=>{
-  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--allow-file-access-from-files']});
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--mute-audio']});
   const errors=[],external=[];
   async function open(width=1280,height=720,lang='zh-CN',setup){
     const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:true});

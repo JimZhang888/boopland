@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="detective.pageTitle">一页侦探 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="7"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="8" data-load-images="#scene image"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -15,7 +15,7 @@
   <header class="topbar">
     <a class="back" href="../../games.html"><span aria-hidden="true">↶</span> <span data-i18n="common.back">返回大厅</span></a>
     <h1><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9M8 12q0-5 5-5"/></svg><span data-i18n="detective.name">一页侦探</span></h1>
-    <div class="top-actions"><button id="archive" data-i18n="detective.archive">案卷夹</button><button id="help" class="icon-button" data-i18n-label="detective.help">?</button></div>
+    <div class="top-actions"><button id="archive" data-i18n="detective.archive">案卷夹</button><button id="pause" class="icon-button" data-i18n-label="detective.pause">Ⅱ</button><button id="help" class="icon-button" data-i18n-label="detective.help">?</button></div>
   </header>
   <section class="case-heading">
     <div class="case-number" aria-hidden="true"><small>FILE</small><strong id="case-number">01</strong></div>
@@ -36,7 +36,7 @@
         <button id="tab-links" role="tab" aria-controls="notes-content" data-tab="links" data-i18n="detective.links">矛盾</button>
       </div>
       <div id="notes-content" class="notes-content" role="tabpanel" tabindex="0"></div>
-      <div class="pairing"><p id="pair-label"></p><button id="challenge" class="primary" disabled><span data-i18n="detective.challenge">指出矛盾</span><span aria-hidden="true">↗</span></button></div>
+      <div class="pairing"><button id="clear" hidden data-i18n-label="detective.clear">×</button><p id="pair-label"></p><button id="challenge" class="primary" disabled><span data-i18n="detective.challenge">指出矛盾</span><span aria-hidden="true">↗</span></button></div>
     </aside>
   </section>
   <footer class="bottom-bar">
@@ -50,6 +50,7 @@
 <script src="translations.js"></script>
 <script src="cases.js"></script>
 <script src="case-translations.js"></script>
+<script src="festival.js"></script>
 <script src="engine.js"></script>
 <script src="art.js"></script>
 <script src="game.js"></script>

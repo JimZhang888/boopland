@@ -1,0 +1,26 @@
+{
+  "description": "在 42 张海图和每日挑战中转镜分光，穿过潮门、打开水闸，点亮整片灯塔群。",
+  "locales": {
+    "en": {
+      "description": "Split beams, cross tideways and open gates to light the beacons on 42 charts and a daily challenge."
+    },
+    "ja": {
+      "description": "42枚の海図と毎日の挑戦。鏡で光を分け、潮の門と水門を抜けて灯台をともそう。"
+    },
+    "ko": {
+      "description": "해도 42장과 오늘의 도전에서 거울로 빛을 나누고 수문을 열어 등대를 모두 밝히세요."
+    },
+    "fr": {
+      "description": "Sur 42 cartes et un défi quotidien, divisez les rayons et ouvrez les portes pour éclairer les phares."
+    },
+    "de": {
+      "description": "Teile Licht, öffne Tore und entzünde die Leuchtfeuer auf 42 Karten und im Tagesrätsel."
+    },
+    "es": {
+      "description": "Divide la luz y abre compuertas para encender todos los faros en 42 cartas y un reto diario."
+    },
+    "pt-BR": {
+      "description": "Divida a luz e abra comportas para acender os faróis em 42 cartas e um desafio diário."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" stroke="#845438" fill="none" stroke-linejoin="round" stroke-width="1.5">
+<defs><linearGradient id="fold"><stop stop-color="#d4a260"/><stop offset=".45" stop-color="#f9d9a0"/><stop offset=".9" stop-color="#dca967"/></linearGradient></defs>
+<path fill="url(#fold)" d="M9 6Q44 8 75 32l45-30 11 22-51 34 8 22-40 4 11-28L19 30z"/>
+<path fill="url(#fold)" d="m14 11 54 21 54-24-40 42-15 6-20-9Z"/>
+<path d="m22 21 37 22-18-19m73-8L83 45l8-11M61 77l4-20 10 21m5-35-9 7" stroke="#b37b49"/>
+<path d="m59 47 24-7 1 7-23 6z" fill="#b35c4e"/>
+<path d="M66 49Q49 74 31 75l10-13-11-1q13 0 31-14zm5-1 37 16-10 3 2 9Q84 71 71 48Z" fill="#d17b5a"/>
+<path d="M67 48C43 26 21 37 31 48c6 8 27 6 36 0 24-28 42-21 37-9-5 12-27 11-37 9" fill="#e08b6e"/>
+<path d="M37 46q8-3 24 2m9-2 24-8" stroke="#945242" stroke-width="3"/><path d="m59 43 10-1 2 11-9 1Z" fill="#c66551"/>
+</svg>

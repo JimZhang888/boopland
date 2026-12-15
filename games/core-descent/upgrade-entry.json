@@ -1,0 +1,12 @@
+{
+  "description": "踩准落点，收矿样或冲进竖井，挑战地心 999 层、限时赛与无尽下潜。",
+  "locales": {
+    "en": { "description": "Collect specimens or dash down shafts. Tackle 999 floors, a sprint or an endless descent." },
+    "ja": { "description": "着地点を狙って標本を集めるか、縦穴で近道。999階の地心探検、タイムアタック、無限降下に挑戦。" },
+    "ko": { "description": "발판에 착지해 표본을 모으거나 수직 갱도로 돌진하세요. 999층 탐험과 타임런, 무한 하강에 도전해요." },
+    "fr": { "description": "Récoltez des spécimens ou foncez dans les puits. Explorez 999 étages, en sprint ou sans fin." },
+    "de": { "description": "Sammle Proben oder kürze durch Schächte ab. Erkunde 999 Ebenen, sprinte oder tauche endlos ab." },
+    "es": { "description": "Recoge muestras o toma atajos por los pozos. Baja 999 pisos, corre contra el reloj o desciende sin fin." },
+    "pt-BR": { "description": "Colete amostras ou corte caminho pelos poços. Desça 999 andares, corra contra o tempo ou siga sem fim." }
+  }
+}

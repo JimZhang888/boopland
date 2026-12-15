@@ -1,0 +1,12 @@
+{
+  "description": "和草帽猫选点抛竿，收放鱼线借力追鱼，集齐图鉴，挑战四水巡回赛。",
+  "locales": {
+    "en": { "description": "Pick a spot with the cat, play the line and fill your journal on a four-water fishing tour." },
+    "ja": { "description": "麦わら猫と釣り場を選び、糸を巻いたり緩めたり。図鑑を埋めて四つの水辺の大会へ。" },
+    "ko": { "description": "밀짚모자 고양이와 포인트를 고르고 줄을 감고 풀어 보세요. 도감을 채우고 네 물길 대회에 도전해요." },
+    "fr": { "description": "Avec le chat, choisissez où lancer, dosez la tension et complétez votre carnet sur quatre plans d’eau." },
+    "de": { "description": "Wähle mit der Katze eine Stelle, halte die Schnur auf Spannung und fülle dein Fischbuch an vier Gewässern." },
+    "es": { "description": "Elige dónde lanzar con el gato, regula la tensión y llena tu diario en un torneo por cuatro aguas." },
+    "pt-BR": { "description": "Escolha onde lançar com o gato, controle a linha e complete seu diário em quatro locais de pesca." }
+  }
+}

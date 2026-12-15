@@ -1,0 +1,26 @@
+{
+  "description": "对照参考谱打孔，摇动八音盒。也能静静修复十六张纸带，把收藏的图案变成谜题。",
+  "locales": {
+    "en": {
+      "description": "Punch a roll and turn the crank, or restore 16 paper designs in silence and turn your own into puzzles."
+    },
+    "ja": {
+      "description": "見本に合わせて穴を開け、ハンドルを回そう。音のない紙工房では16枚の図案を直して、自作の絵をパズルに。"
+    },
+    "ko": {
+      "description": "악보를 보고 구멍을 뚫어 손잡이를 돌려 보세요. 조용한 종이 공방에서 도안 16개를 고치고 직접 만든 그림을 퍼즐로 바꿔 보세요."
+    },
+    "fr": {
+      "description": "Perforez la bande et tournez la manivelle. En silence, réparez 16 motifs et transformez vos dessins en énigmes."
+    },
+    "de": {
+      "description": "Stanze Löcher und drehe die Kurbel. Repariere in aller Ruhe 16 Papiermuster und verwandle eigene Bilder in Rätsel."
+    },
+    "es": {
+      "description": "Perfora la tira y gira la manivela. Restaura 16 diseños en silencio y convierte los tuyos en rompecabezas."
+    },
+    "pt-BR": {
+      "description": "Perfure a tira e gire a manivela. Restaure 16 desenhos em silêncio e transforme os seus em quebra-cabeças."
+    }
+  }
+}

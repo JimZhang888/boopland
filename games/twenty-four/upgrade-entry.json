@@ -1,0 +1,26 @@
+{
+  "description": "四张牌凑出 24。分层练习、每日五题，回看错题找新解。",
+  "locales": {
+    "en": {
+      "description": "Make 24 with four cards. Train by topic, race through five daily hands and revisit mistakes."
+    },
+    "ja": {
+      "description": "4枚で24を作ろう。テーマ別練習、毎日5問の挑戦、間違えた問題の復習も。"
+    },
+    "ko": {
+      "description": "카드 네 장으로 24를 만드세요. 주제별 연습, 매일 다섯 문제와 오답 복습까지."
+    },
+    "fr": {
+      "description": "Faites 24 avec quatre cartes. Entraînez-vous, relevez cinq défis par jour et revoyez vos erreurs."
+    },
+    "de": {
+      "description": "Bilde mit vier Karten 24. Übe nach Thema, löse täglich fünf Aufgaben und lerne aus Fehlern."
+    },
+    "es": {
+      "description": "Forma 24 con cuatro cartas. Practica por temas, supera cinco retos diarios y repasa tus errores."
+    },
+    "pt-BR": {
+      "description": "Faça 24 com quatro cartas. Treine por tema, resolva cinco desafios diários e reveja seus erros."
+    }
+  }
+}

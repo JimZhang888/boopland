@@ -1,245 +1,433 @@
 (() => {
   'use strict';
-  const game = window.Island;
-  const i18n = window.BooplandI18n;
-  const t = (key, values) => i18n.t('seven-day-island.' + key, values);
+  const game = window.Island, i18n = window.BooplandI18n;
+  // A failed dependency is handled by the shared loader and its Retry button.
+  if (!game || !i18n || !window.paintShore) return;
   const $ = id => document.getElementById(id);
-  const diceButtons = [...document.querySelectorAll('[data-die]')];
-  const jobButtons = [...document.querySelectorAll('[data-job]')];
-  const instruction = document.querySelector('#planner > p');
-  instruction.removeAttribute('data-i18n');
-  const recordKey = 'boopland-seven-day-island-last-v1';
-  const dots = [[], [4], [0,8], [0,4,8], [0,2,6,8], [0,2,4,6,8], [0,2,3,5,6,8]];
-  const skyIcon = sky => sky === 'clear' ? 'sun' : sky;
-  let state = game.newVoyage(), mode = 'tutorial', selected = 0, history = [], panel = 'notes';
-  let lastResult = null;
-  try {
-    const saved = JSON.parse(localStorage.getItem(recordKey));
-    if (saved && ['escaped','depleted','stranded'].includes(saved.result) &&
-        Number.isInteger(saved.n) && saved.n >= 0 && saved.n <= game.DAYS) lastResult = saved;
-  } catch { /* Play locally when storage is unavailable. */ }
-
-  function el(name, value) {
+  const t = (key, values) => i18n.t('seven-day-island.'+key,values);
+  const dice = [...document.querySelectorAll('[data-die]')];
+  const jobs = [...document.querySelectorAll('[data-job]')];
+  const dots = [[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+  const wins = ['escaped','rescued'], outcomes = [...wins,'depleted','stranded'];
+  const keys = ['water','food','wood','build'];
+  const recordKey = 'boopland-seven-day-island-last-v1', key = 'boopland-seven-day-island-v2';
+  let state = game.newVoyage(), selected = 0, history = [], panel, last = null, achievements = {}, stored = true;
+  let confirmAction, message, confirmKey, gesture;
+  const dialog = $('dialog');
+  const el = (name,...children) => {
     const node = document.createElement(name);
-    if (value !== undefined) node.textContent = value;
+    node.append(...children);
     return node;
-  }
-
-  function icon(key) {
+  };
+  function icon(k) {
     const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'ico');
-    svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS(ns, 'use');
-    use.setAttribute('href', '#i-' + key);
+    const svg = document.createElementNS(ns,'svg'), use = document.createElementNS(ns,'use');
+    svg.setAttribute('class','ico');
+    svg.setAttribute('aria-hidden','true');
+    use.setAttribute('href','#i-'+(k==='clear'?'sun':k));
     svg.append(use);
     return svg;
   }
-
-  function rationPair(key, cost, sign) {
-    const node = el('span');
-    node.className = 'cost-pair';
-    node.setAttribute('aria-label', t('r' + key) + ' ' + cost);
-    node.title = t('r' + key) + ' ' + cost;
-    node.append(icon(key), sign + cost);
-    return node;
+  function pair(k,value) {
+    const span = el('span',icon(k),String(value));
+    span.title = (keys.includes(k) ? t('r'+k) : t(k==='signal'?'asignal':k))+' '+value;
+    span.setAttribute('aria-label',span.title);
+    return span;
   }
-
-  function renderCoast() {
-    const {day, chart, stock, result} = state;
-    const today = chart[day - 1].weather;
-    const tomorrow = chart[day]?.weather;
-    $('day').textContent = t('day', {n:day});
-    $('today').replaceChildren(icon(skyIcon(today)), t(today));
-    $('cost').replaceChildren(...['water','food'].map(k => rationPair(k, game.costs[today][k], '−')));
-    if (tomorrow) {
-      const label = el('span');
-      label.className = 'cost-pair';
-      label.append(icon(skyIcon(tomorrow)), t(tomorrow));
-      const cost = el('small');
-      cost.className = 'cost-pair';
-      cost.append(...['water','food'].map(k => rationPair(k, game.costs[tomorrow][k], '')));
-      $('forecast').replaceChildren(label, cost);
-    } else $('forecast').replaceChildren(icon('night'), t('lastTide'));
-
-    const next = result ? stock : game.forecast(state);
-    game.jobs.forEach(k => {
-      const field = k === 'build' ? 'raft' : k;
-      const now = stock[field], later = next[field], number = $('s-' + k);
-      number.replaceChildren(String(now));
-      if (later !== now) {
-        const projection = el('em', '→' + later);
-        if (!later && (k === 'water' || k === 'food')) projection.className = 'danger';
-        number.append(projection);
-      }
-      if (field === 'raft') number.append(el('i', '/' + game.TARGET));
-      number.setAttribute('aria-label', t('withStock', {item:t('r' + k), now, next:later}));
-    });
-
-    document.querySelectorAll('.raft-log').forEach((log, i) =>
-      log.classList.toggle('built', stock.raft > i * game.TARGET / 6));
-    document.querySelector('.chart').classList.toggle('sailing', result === 'escaped');
-    document.querySelector('.chart').dataset.weather = today;
-    [...$('timeline').children].forEach((li, i) => {
-      li.classList.toggle('past', i + 1 < day);
-      if (i + 1 === day) li.setAttribute('aria-current','step');
-      else li.removeAttribute('aria-current');
-      li.setAttribute('aria-label', t('day', {n:i+1}));
-    });
-  }
-
-  function renderPlanner() {
-    const {dice} = state.chart[state.day - 1];
-    const count = state.tasks.filter(Boolean).length;
-    const future = game.forecast(state);
-    const repairPips = state.tasks.reduce((sum, k, i) => sum + (k === 'build' ? dice[i] : 0), 0);
-    let cue = 'choose';
-    if (count === 3) {
-      cue = 'ready';
-      if (!future.water || !future.food) cue = 'risk';
-      else if (future.raft < game.TARGET && repairPips > future.raft - state.stock.raft) cue = 'shortWood';
+  const read = name => {
+    try {return JSON.parse(localStorage.getItem(name))} catch {return null}
+  };
+  const validRecord = r => r && outcomes.includes(r.result) && Number.isInteger(r.n) && r.n>=0 && r.n<=7;
+  const saved = read(key), legacy = read(recordKey);
+  if (validRecord(legacy)) last = legacy;
+  if (saved) {
+    state = game.restore(saved.run) || state;
+    if (validRecord(saved.last)) last = saved.last;
+    if ([0,1,2].includes(saved.selected)) selected = saved.selected;
+    for (const name of [...outcomes,...game.lands.flatMap(l=>game.roles.flatMap(r=>wins.map(w=>[l,r,w].join('-'))))]) {
+      const n = saved.achievements?.[name];
+      if (Number.isInteger(n) && n>=0 && n<=7) achievements[name] = n;
     }
-    instruction.textContent = t(cue);
-    instruction.classList.toggle('warning', cue === 'risk' || cue === 'shortWood');
-    $('counter').textContent = count + ' / 3';
-    diceButtons.forEach((button,i) => {
-      const job = state.tasks[i], value = dice[i], label = t(job ? 'a' + job : 'free');
-      button.setAttribute('aria-pressed', String(i === selected));
-      button.setAttribute('aria-label', t('dieLabel', {i:i+1,p:value,job:label}));
-      button.querySelector('.die-job').textContent = label;
-      const face = button.querySelector('.face');
-      if (face.dataset.value === String(value)) return;
-      face.dataset.value = value;
-      face.replaceChildren(...dots[value].map(index => {
+  }
+  if (last && !(last.result in achievements)) achievements[last.result] = last.n;
+  function persist() {
+    try {
+      localStorage.setItem(key,JSON.stringify({run:game.save(state),selected,last,achievements}));
+      stored = true;
+    } catch {stored = false}
+    $('pause').classList.toggle('volatile',!stored);
+    $('pause').title = t(stored?'pause':'volatile');
+  }
+  function record() {
+    const {result,land,role,survived:n} = state;
+    last = {result,n};
+    achievements[result] = n;
+    if (wins.includes(result)) {
+      const badge = [land,role,result].join('-');
+      achievements[badge] = Math.min(n,achievements[badge]??8);
+    }
+    try {localStorage.setItem(recordKey,JSON.stringify(last))} catch { /* memory only */ }
+  }
+  function weather(node,c,label) {
+    if (!c) return node.replaceChildren(icon('night'),t('lastTide'));
+    const title = el('small',t(label),' · ',t(c.weather));
+    const cost = el('b',icon(c.weather),pair('water','−'+c.water),pair('food','−'+c.food));
+    if (c.wood) cost.append(pair('wood','+1'));
+    node.replaceChildren(title,cost);
+  }
+  function renderBoard(f) {
+    const {day,stock,chart,result} = state;
+    $('day').textContent = t('day',{n:day});
+    $('mode-name').textContent = (state.guided?t('guide'):t(state.land))+' · #'+state.seed+' ⌄';
+    $('timeline').replaceChildren(...chart.map(({weather},i)=>{
+      const step = el('span',String(i+1),icon(weather));
+      if (i+1===day) step.setAttribute('aria-current','step');
+      if (i+1<day) step.className = 'past';
+      step.title = t('day',{n:i+1})+' · '+t(weather);
+      return step;
+    }));
+    weather($('today'),f.cost,'rations');
+    weather($('forecast'),chart[day] && game.conditions(state,day+1),'tomorrow');
+    keys.forEach(k=>{
+      const prop = k==='build'?'raft':k, n = stock[prop], next = result?n:f.stock[prop];
+      const count = $('s-'+k);
+      count.replaceChildren(String(n));
+      if (!result) count.append(el('em','→'+next));
+      count.classList.toggle('danger',!next && (k==='water'||k==='food'));
+      count.setAttribute('aria-label',t('withStock',{item:t('r'+k),now:n,next}));
+    });
+    const goals = $('goals');
+    goals.replaceChildren(el('span',icon('build'),t('rbuild')+' '+(result?stock:f.stock).raft+'/24'),el('small',t('or')),
+      el('span',icon('signal'),t('asignal')+' '+(result?state.fires:f.fires)+'/3'),icon('next'));
+    window.paintShore(state,f,state.tasks[history.at(-1)?.index] || state.tasks[selected] || state.tasks.find(Boolean));
+  }
+  const need = (k,n) => t('need',{item:t('r'+k),n});
+  function hint(f) {
+    const full = state.tasks.every(Boolean);
+    const vital = ['water','food'];
+    if (f.result==='depleted') return vital.filter(k=>f.raw[k]<=0).map(k=>need(k,1-f.raw[k])).join(' · ');
+    if (wins.includes(f.result)) return '✓ '+t(f.result);
+    if (f.issue) return t(f.issue,{n:f.missing});
+    if (full && f.result==='stranded') return t('stranded')+' · '+t('goal');
+    if (!f.lit && state.day===3+2*state.fires) return t('lastFire');
+    if (full && state.day<7) {
+      const limit=game.raftLimit(state,f);
+      if (limit<game.TARGET && state.day>=3+2*f.fires)
+        return t('limit',{n:limit});
+      const next = game.conditions(state,state.day+1);
+      const short = vital.filter(k=>next[k]>=f.stock[k]+Number(f.camp&&state.supply===k));
+      if (short.length) return t('tomorrow')+' · '+short.map(k=>need(k,next[k]+1-f.stock[k]-Number(f.camp&&state.supply===k))).join(' · ');
+    }
+    if (f.lit) return '✓ '+t('asignal')+' '+f.fires+'/3 · '+t('rwood')+' −'+f.fuel;
+    if (!state.camp && f.camp) return t('campTip');
+    return t(full?'safe':'choose');
+  }
+  function renderPlanner(f) {
+    const {tasks,role,skill,camp} = state;
+    const count = tasks.filter(Boolean).length;
+    $('counter').textContent = count+' / 3';
+    dice.forEach((btn,i)=>{
+      const p = f.dice[i], job = tasks[i], label = t(job?'a'+job:'free');
+      btn.setAttribute('aria-pressed',i===selected);
+      btn.setAttribute('aria-label',t('dieLabel',{i:i+1,p,job:label}));
+      btn.classList.toggle('boosted',p!==f.cost.dice[i]);
+      btn.querySelector('.die-job').replaceChildren(...(job?[icon(job),label]:[label]));
+      const face = btn.querySelector('.face');
+      if (+face.dataset.value===p) return;
+      face.dataset.value=p;
+      face.replaceChildren(...dots[p].map(d=>{
         const pip = el('i');
-        pip.style.gridArea = (Math.floor(index/3)+1) + ' / ' + (index%3+1);
+        pip.style.gridArea = (Math.floor(d/3)+1)+' / '+(d%3+1);
         return pip;
       }));
     });
-    jobButtons.forEach(button => {
-      const job = button.dataset.job;
-      const gain = (job === 'build' ? '≤' : '+') + dice[selected];
-      button.querySelector('.gain').textContent = gain;
-      button.setAttribute('aria-pressed', String(job === state.tasks[selected]));
-    });
-    $('commit').disabled = count !== 3;
-    $('clear').disabled = !history.length;
-  }
-
-  function renderEnd() {
-    const {result, day, stock, survived} = state;
-    $('outcome').textContent = t(result);
-    let detail;
-    if (result === 'escaped') detail = t('winLine', {day});
-    else if (result === 'stranded') detail = t('timeoutLine', {left:game.TARGET-stock.raft});
-    else {
-      const items = ['water','food'].filter(k => !stock[k]).map(k => t('r'+k));
-      detail = t('failLine', {day, n:survived, item:items.join(' / ')});
-    }
-    $('outcome-detail').textContent = detail;
-    $('outcome-stock').textContent = t('rbuild') + ' ' + stock.raft + ' / ' + game.TARGET;
-  }
-
-  function renderDialog() {
-    $('notes').hidden = panel !== 'notes';
-    $('modes').hidden = panel !== 'modes';
-    $('dialog-title').textContent = t(panel === 'notes' ? 'journal' : 'voyages');
-    const chart = game.newVoyage(game.TUTORIAL).chart;
-    $('route').replaceChildren(...game.tutorialRoute.map((row,d) => el('li',
-      row.map((job,i) => chart[d].dice[i] + ' ' + t('a'+job)).join(' · '))));
-    $('last').textContent = lastResult ? t('previous', {...lastResult, result:t(lastResult.result)}) : '';
-  }
-
-  function render() {
-    document.title = t('title');
-    $('mode-name').textContent = t(mode);
-    $('planner').hidden = Boolean(state.result);
-    $('end').hidden = !state.result;
-    renderCoast();
-    if (state.result) renderEnd(); else renderPlanner();
-    if ($('dialog').open) renderDialog();
-  }
-
-  function showPanel(which) {
-    panel = which;
-    renderDialog();
-    $('dialog').showModal();
-    $('close').focus();
-  }
-
-  function start(nextMode, seed) {
-    mode = nextMode;
-    if (seed === undefined) {
-      if (mode === 'tutorial') seed = game.TUTORIAL;
-      else {
-        const value = new Uint32Array(1);
-        do {
-          if (globalThis.crypto?.getRandomValues) crypto.getRandomValues(value);
-          else value[0] = Math.floor(Math.random() * 4294967296);
-        } while (value[0] === state.seed || value[0] === game.TUTORIAL);
-        seed = value[0];
+    const power = $('skill'), changes = game.hand(state,selected);
+    const powerKey = ['flip','boost','move'][game.roles.indexOf(role)];
+    power.disabled = skill===null && changes[selected]===f.dice[selected];
+    power.setAttribute('aria-pressed',skill!==null);
+    const p = skill??selected;
+    power.replaceChildren(skill===null?t(powerKey):'↶ '+t(powerKey),el('b',f.dice[p]+'→'+(skill===null?changes[p]:f.cost.dice[p])));
+    if (role!=='wright') power.append(pair(role==='skipper'?'water':'food',skill===null?'−1':'+1'));
+    power.title = t(role+'Info');
+    $('role').textContent = t(role)+' ?';
+    jobs.forEach(btn=>{
+      const job=btn.dataset.job, toggle = job==='camp' && camp;
+      const sim = {...state,tasks:tasks.slice()};
+      game.assign(sim,selected,job);
+      const after = game.inspect(sim);
+      const before = {...state,tasks:tasks.slice()};
+      before.tasks[selected]=null;
+      const base = game.inspect(before);
+      const late = state.day>3+2*state.fires;
+      btn.disabled = job==='signal' && (state.day < state.nextFire || late);
+      const label = t(toggle?'switch':'a'+job);
+      btn.querySelector('strong').textContent = label;
+      const gain = btn.querySelector('.gain');
+      btn.setAttribute('aria-pressed',!toggle && tasks[selected]===job);
+      const v = f.dice[selected];
+      if (btn.disabled) gain.textContent=late?t('tooLate'):t('day',{n:state.nextFire});
+      else if (toggle) gain.replaceChildren(pair(state.supply,'+1'),' ⇄');
+      else if (job==='camp') gain.replaceChildren(f.gain.camp+'/4',pair('wood','−3'));
+      else if (job==='signal') gain.replaceChildren(f.gain.signal+'/'+f.need,pair('wood',f.gain.signal>f.need?'−5':'−3'));
+      else if (job==='build') {
+        const planks=Math.max(0,after.repair-base.repair);
+        gain.replaceChildren('+'+planks+' / '+v,pair('wood','−'+planks));
       }
-    }
-    state = game.newVoyage(seed);
-    selected = 0;
-    history = [];
-    if ($('dialog').open) $('dialog').close();
-    render();
-    $('live').textContent = t(mode) + ' · ' + t('day',{n:1});
-    diceButtons[0].focus({preventScroll:true});
+      else gain.textContent = '+'+(after.gain[job]-base.gain[job]);
+      btn.title = job==='signal'?t('fireRule'):job==='camp'?t('campRule'):job==='build'?t('woodRule'):label;
+    });
+    $('hint').textContent = hint(f);
+    const late = count===3 && !f.result && state.day>=3+2*f.fires && game.raftLimit(state,f)<game.TARGET;
+    $('hint').className = f.issue || f.result==='depleted' || late || (count===3 && f.result==='stranded')?'warning':'';
+    $('commit').disabled = count!==3;
+    $('commit').querySelector('span').textContent = t('commit');
+    $('clear').disabled = !history.length && !count && skill===null;
   }
-
-  diceButtons.forEach((btn,i) => btn.addEventListener('click', () => {
-    selected = i;
-    renderPlanner();
-  }));
-  jobButtons.forEach(btn => btn.addEventListener('click', () => {
-    const job = btn.dataset.job, i = selected;
-    if (state.result || state.tasks[i] === job) return;
-    const previous = state.tasks[i];
-    if (!game.assign(state, i, job)) return;
-    history.push({i, previous});
-    const next = state.tasks.findIndex(k => k === null);
-    if (next >= 0) selected = next;
+  function renderEnd() {
+    const {result,day,stock,survived} = state;
+    const win = wins.includes(result);
+    $('stamp').replaceChildren(icon(({escaped:'sail',rescued:'signal',depleted:'water',stranded:'night'})[result]));
+    $('outcome').textContent=t(result);
+    const item = ['water','food'].filter(k=>!stock[k]).map(k=>t('r'+k)).join(' / ');
+    $('outcome-detail').textContent = t(({escaped:'winLine',rescued:'rescueLine',stranded:'timeoutLine',depleted:'failLine'})[result],
+      {day,n:survived,item,left:24-stock.raft});
+    $('outcome-stock').textContent = '#'+state.seed+' · '+t(state.land)+' · '+t(state.role);
+    $('rewind').hidden=win;
+    $('replay').className=win?'primary':'secondary';
+  }
+  function render() {
+    document.title=t('title');
+    $('planner').hidden=!!state.result;
+    $('end').hidden=!state.result;
+    const f=game.inspect(state);
+    renderBoard(f);
+    if (state.result) renderEnd(); else renderPlanner(f);
+    if (dialog.open) renderDialog();
+  }
+  function saveAndRender() {
+    persist();
     render();
-    $('live').textContent = t('assigned', {die:state.chart[state.day-1].dice[i], job:t('a'+job)}) + ' · ' + $('counter').textContent;
-  }));
-  $('clear').onclick = () => {
-    const undo = history.pop();
-    if (!undo || state.result) return;
-    selected = undo.i;
-    state.tasks[selected] = undo.previous;
-    render();
-    $('live').textContent = t('undo') + ' · ' + $('counter').textContent;
-  };
-  $('commit').onclick = () => {
-    if (!game.endDay(state)) return;
-    selected = 0;
-    history = [];
-    if (state.result) {
-      lastResult = {result:state.result,n:state.survived};
-      try { localStorage.setItem(recordKey,JSON.stringify(lastResult)); } catch { /* In-memory record is still shown. */ }
+  }
+  function selectSetup() {
+    $('land-info').textContent=t($('land').value+'Info');
+    $('crew-info').textContent=t($('crew').value+'Info');
+  }
+  function renderDialog() {
+    document.querySelectorAll('.dialog-body>section').forEach(s=>s.hidden=s.id!==panel);
+    $('dialog-title').textContent = t(({notes:'journal',modes:'voyages',chart:'chart',paused:'pause',book:'album',confirm:confirmKey})[panel]);
+    if (panel==='notes') {
+      const chart=game.newVoyage().chart;
+      $('route').replaceChildren(...game.tutorialRoute.map((row,d)=>el('li',row.map((job,i)=>chart[d].dice[i]+' '+t('a'+job)).join(' · '))));
     }
-    render();
-    $('live').textContent = state.result ? $('outcome-detail').textContent : t('day',{n:state.day});
-    (state.result ? $('replay') : diceButtons[0]).focus({preventScroll:true});
+    if (panel==='paused') $('save-message').textContent=t(stored?'saved':'volatile');
+    if (panel==='modes') {
+      for (const [name,items,current] of [['land',game.lands,state.land],['crew',game.roles,state.role]]) {
+        const choice = dialog.open && $(name).value || current;
+        $(name).replaceChildren(...items.map(k=>new Option(t(k),k,false,k===choice)));
+      }
+      selectSetup();
+      $('last').textContent=last?t('previous',{n:last.n,result:t(last.result)}):'';
+      if (!stored) $('last').append(' '+t('volatile'));
+    }
+    if (panel==='chart') {
+      $('report').textContent=(state.guided?t('guide')+' · ':'')+'#'+state.seed+' · '+t(state.land)+' · '+t(state.land+'Info')+' '+t(state.role)+' · '+t(state.role+'Info');
+      $('week').replaceChildren(...state.chart.map((d,i)=>{
+        const c=game.conditions(state,i+1);
+        const past=state.log[i], previous=game.restore(game.save(state),i);
+        const roll=past?game.hand(previous,past.skill):i+1===state.day?game.hand(state):d.dice;
+        const li=el('li',el('b',String(i+1)),icon(c.weather),el('strong',roll.join(' · ')),pair('water','−'+c.water),pair('food','−'+c.food));
+        if(c.wood) li.append(pair('wood','+1'));
+        if (past) {
+          const next=game.restore(game.save(state),i+1);
+          const {water,food,wood,raft}=next.stock;
+          const row=el('button',past.tasks.map(k=>t('a'+k)).join(' · '),' ↶');
+          row.title=t('rewind');
+          row.onclick=()=>ask('rewind',()=>t('day',{n:i+1})+' · '+t('replace'),()=>rewind(i));
+          li.append(el('small',pair('water',water),pair('food',food),pair('wood',wood),pair('build',raft),pair('signal',next.fires)), row);
+        }
+        if (i+1===state.day) li.setAttribute('aria-current','step');
+        return li;
+      }));
+    }
+    if (panel==='book') {
+      $('collection').replaceChildren(...outcomes.map((k,i)=>el('div',icon(['sail','signal','water','night'][i]),t(k),k in achievements?'✓':'—')));
+      $('badges').replaceChildren(...game.lands.flatMap(l=>game.roles.map(r=>el('div',el('b',t(l)+' · '+t(r)),...wins.map((k,i)=>{
+        const n=achievements[[l,r,k].join('-')];
+        return pair(i?'signal':'build',n?n+'/7':'—');
+      })))));
+    }
+    if (panel==='confirm') {
+      $('question').textContent=message();
+      $('accept').textContent=t(confirmKey);
+      $('accept').setAttribute('aria-label',t(confirmKey));
+      $('accept').title=t(confirmKey);
+    }
+  }
+  function show(name) {
+    panel=name;
+    if(name==='modes') {$('seed').value=state.seed; $('seed').setCustomValidity('')}
+    renderDialog();
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop=0;
+    $(name==='confirm'?'cancel':'close').focus({preventScroll:true});
+  }
+  function ask(k,question,action) {
+    confirmAction=action;
+    message=question;
+    confirmKey=k;
+    show('confirm');
+  }
+  function replace(next) {
+    state=next;
+    selected=0;
+    history=[];
+    dialog.close();
+    saveAndRender();
+    dice[0].focus({preventScroll:true});
+  }
+  function start(next) {
+    if (!state.result && (state.log.length || state.tasks.some(Boolean) || state.skill!==null)) {
+      ask('again',()=>t('replace'),()=>replace(next));
+    } else replace(next);
+  }
+  function rewind(index) {
+    const prev=game.restore(game.save(state),index);
+    Object.assign(prev,game.plan(state.log[index]));
+    replace(prev);
+  }
+  function random(land,role) {
+    let seed;
+    do {seed=Math.floor(Math.random()*4294967296)} while(seed===state.seed || seed===game.TUTORIAL);
+    start(game.newVoyage(seed,land,role,false));
+  }
+  function push(index) {
+    history.push({index,plan:game.plan(state)});
+    if (history.length>90) history.shift();
+  }
+  function assign(i,job) {
+    if (state.result || dialog.open) return;
+    if(job==='camp' && state.camp) {
+      push(i);
+      state.supply=state.supply==='water'?'food':'water';
+    } else {
+      if (state.tasks[i]===job) return;
+      push(i);
+      game.assign(state,i,job);
+      selected = state.tasks.indexOf(null);
+      if(selected<0) selected=i;
+      $('live').textContent=t('assigned',{die:game.hand(state)[i],job:t('a'+job)});
+    }
+    saveAndRender();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('.arms').animate([{transform:'translateY(4px)'},{transform:'translateY(-7px)'},{transform:'none'}],{duration:330});
+    }
+  }
+  function commit() {
+    if(!game.endDay(state)) return;
+    history=[];
+    selected=0;
+    if(state.result) record();
+    saveAndRender();
+    $('live').textContent=state.result?$('outcome-detail').textContent:t('day',{n:state.day});
+    (state.result?$(wins.includes(state.result)?'replay':'rewind'):dice[0]).focus({preventScroll:true});
+  }
+  $('commit').onclick=()=>{
+    const f=game.inspect(state);
+    const loss=['stranded','depleted'].includes(f.result);
+    if (loss || (f.issue && !f.result)) ask('commit',()=>hint(f)+(loss?' · '+t('lost'):''),commit);
+    else commit();
   };
-  $('journal').onclick = () => showPanel('notes');
-  $('voyages').onclick = () => showPanel('modes');
-  $('close').onclick = () => $('dialog').close();
-  $('dialog').addEventListener('click', event => {
-    const bounds = $('dialog').getBoundingClientRect();
-    if (event.target === $('dialog') && (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom)) $('dialog').close();
+  $('skill').onclick=()=>{
+    push(selected);
+    state.skill=state.skill===null?selected:null;
+    saveAndRender();
+  };
+  $('clear').onclick=()=>{
+    const undo=history.pop();
+    selected=undo?.index??0;
+    Object.assign(state,undo?.plan??{tasks:[null,null,null],skill:null,supply:'water'});
+    saveAndRender();
+  };
+  // Chrome may suppress the compatibility click on the first tap after a fling.
+  // Consume only a single-finger tap that starts and ends on Undo.
+  let undoTap;
+  $('clear').addEventListener('touchstart',e=>{
+    undoTap=e.touches.length===1?e.touches[0]:null;
+  },{passive:true});
+  $('clear').addEventListener('touchend',e=>{
+    const point=e.changedTouches[0], start=undoTap;
+    undoTap=null;
+    if (!start || !e.cancelable || start.identifier!==point.identifier) return;
+    e.preventDefault();
+    if(Math.hypot(point.clientX-start.clientX,point.clientY-start.clientY)<12 &&
+       $('clear').contains(document.elementFromPoint(point.clientX,point.clientY))) $('clear').click();
+  },{passive:false});
+  jobs.forEach(btn=>btn.onclick=()=>assign(selected,btn.dataset.job));
+  dice.forEach((btn,i)=>{
+    btn.onclick=()=>{selected=i; saveAndRender()};
+    btn.onpointerdown=e=>{
+      if(!e.isPrimary || e.button!==0 || gesture) return;
+      gesture={i,x:e.clientX,y:e.clientY,id:e.pointerId};
+    };
   });
-  $('start-tutorial').onclick = () => start('tutorial');
-  $('start-random').onclick = $('new-random').onclick = () => start('random');
-  $('replay').onclick = () => start(mode, state.seed);
-  for (let day = 1; day <= game.DAYS; day++) {
-    const li = el('li');
-    li.append(el('span', day));
-    $('timeline').append(li);
+  function release(e) {
+    if(!gesture || e.pointerId!==gesture.id) return;
+    // Moving touch capture from the die to the body emits a loss on the die first.
+    if(e.type==='lostpointercapture' && e.target!==document.body) return;
+    const {ghost,i,target}=gesture;
+    gesture=null;
+    if(!ghost) return;
+    ghost.remove();
+    target?.classList.remove('drop');
+    if(e.type==='pointerup' && target) assign(i,target.dataset.job);
   }
-  window.addEventListener('boopland:languagechange', render);
-  render();
+  window.addEventListener('pointermove',e=>{
+    if(!gesture || e.pointerId!==gesture.id) return;
+    const g=gesture;
+    if(!g.ghost && Math.hypot(g.x-e.clientX,g.y-e.clientY)<8) return;
+    if(!g.ghost) {
+      g.ghost=dice[g.i].querySelector('.face').cloneNode(true);
+      g.ghost.classList.add('ghost');
+      document.body.append(g.ghost);
+      document.body.setPointerCapture(e.pointerId);
+    }
+    g.ghost.style.left=e.clientX+'px';
+    g.ghost.style.top=e.clientY+'px';
+    g.target?.classList.remove('drop');
+    g.target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.job');
+    if(g.target?.disabled || state.camp && g.target?.dataset.job==='camp') g.target=null;
+    g.target?.classList.add('drop');
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture']) window.addEventListener(event,release);
+  window.addEventListener('blur',()=>{if(gesture) release({pointerId:gesture.id})});
+  $('journal').onclick=$('goals').onclick=()=>show('notes');
+  $('role').onclick=$('view').onclick=$('timeline').onclick=$('today').onclick=$('forecast').onclick=$('past').onclick=()=>show('chart');
+  $('voyages').onclick=$('mode-name').onclick=()=>show('modes');
+  $('album').onclick=$('gallery').onclick=$('medals').onclick=()=>show('book');
+  $('pause').onclick=()=>show('paused');
+  $('close').onclick=$('cancel').onclick=$('resume').onclick=()=>dialog.close();
+  $('accept').onclick=()=>{dialog.close();confirmAction()};
+  $('land').onchange=$('crew').onchange=selectSetup;
+  $('start-tutorial').onclick=()=>start(game.newVoyage());
+  $('start-random').onclick=()=>random($('land').value,$('crew').value);
+  $('new-random').onclick=()=>random(state.land,state.role);
+  $('seed').oninput=()=>$('seed').setCustomValidity('');
+  $('start-seed').onclick=()=>{
+    const seed=$('seed'), n=Number(seed.value);
+    if (!/^\d+$/.test(seed.value) || !game.validSeed(n)) {
+      seed.setCustomValidity(t('badSeed'));
+      seed.reportValidity();
+      return;
+    }
+    start(game.newVoyage(n,$('land').value,$('crew').value,false));
+  };
+  $('restart').onclick=$('replay').onclick=()=>start(game.newVoyage(state.seed,state.land,state.role,state.guided));
+  $('rewind').onclick=()=>rewind(state.day-1);
+  dialog.onclick=e=>{
+    if(e.target!==dialog) return;
+    const b=dialog.getBoundingClientRect();
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dialog.close();
+  };
+  window.addEventListener('boopland:languagechange',render);
+  saveAndRender();
 })();

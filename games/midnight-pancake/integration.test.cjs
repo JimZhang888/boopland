@@ -28,9 +28,9 @@ test('UI translation references resolve, including the cooking states', () => {
   const script = fs.readFileSync(path.join(__dirname, 'game.js'), 'utf8');
   const keys = new Set([
     ...[...html.matchAll(/data-i18n(?:-[\w-]+)?="pancake\.([^"]+)"/g)].map(match => match[1]),
-    ...[...script.matchAll(/\bt\('([\w]+)'/g)].map(match => match[1]).filter(key => !['guest', 'phase'].includes(key)),
+    ...[...script.matchAll(/\bt\('([\w]+)'/g)].map(match => match[1]).filter(key => !['guest', 'phase','brief'].includes(key)),
     'frontCooking', 'backCooking', 'frontReady', 'backReady', 'empty', 'wrapped', 'burnt', 'danger',
-    ...E.INGREDIENTS
+    ...E.INGREDIENTS, ...Array.from({length:5},(_,i)=>'brief'+(i+1)), ...Array.from({length:5},(_,i)=>'night'+(i+1)), ...Array.from({length:6},(_,i)=>'guest'+i), ...['phase0','phase1','phase2','gold','duo','rush','tea','heat','ladle','artisanEnd','shopEnd','neighborsEnd']
   ]);
   for (const key of keys) assert.equal(typeof translations.en[key], 'string', key);
 });
@@ -38,7 +38,7 @@ test('entry point and relative resources are valid for file URLs and subdirector
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const resource = match[1]; assert.ok(!/^https?:|^\//.test(resource), resource);
-    assert.ok(fs.existsSync(path.resolve(__dirname, resource)), resource);
+    assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/)[0])), resource);
   }
   assert.equal((html.match(/\.\.\/\.\.\/analytics\.js/g) || []).length, 1);
   assert.ok(html.indexOf('../../i18n.js') < html.indexOf('translations.js'));

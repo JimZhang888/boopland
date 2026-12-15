@@ -142,3 +142,112 @@ test('lobby registration, eight-language card copy and relative assets are valid
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const [, asset] of html.matchAll(/(?:src|href)="(\.\.?\/[^"?#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, asset)), asset);
 });
+
+
+const P = require('./puzzles.js');
+test('24 different puzzle boards, valid landings and collision-free patrols', () => {
+  assert.equal(P.rooms.length, 24);
+  assert.equal(new Set(P.rooms.map(l => l.tiles)).size, 24);
+  for (const l of P.rooms) {
+    assert.equal(l.rows.length, 6);
+    l.rows.forEach(row => assert.equal(row.length, 8));
+    assert.match(l.tiles, /^[.HFYBKGO#<>v^]+$/);
+    for (const char of 'HY') assert.equal(l.tiles.split(char).length, 2);
+    assert.ok(l.tiles.includes('B') && l.fish.length >= 2 && l.fish.length <= 4);
+    assert.equal(l.tiles.includes('K'), l.tiles.includes('G'));
+    assert.ok([0, 2].includes(l.tunnels.length));
+    for (const [i, tile] of [...l.tiles].entries()) {
+      if (tile in P.slides) {
+        const goal = i + P.delta[P.slides[tile]];
+        assert.ok(P.adjacent(i, goal) && !'#GO<>^v'.includes(l.tiles[goal]));
+      }
+    }
+    for (const route of l.routes) route.forEach((pos, i) => {
+      assert.ok(pos >= 0 && pos < 48 && !'#G'.includes(l.tiles[pos]));
+      assert.ok(route.facing || P.adjacent(pos, route[(i + 1) % route.length]));
+    });
+    for (let turn = 0; turn < l.cycle; turn++) {
+      const dogs = new Set(l.routes.map(route => route[turn % route.length]));
+      assert.equal(dogs.size, l.routes.length);
+    }
+    assert.ok(!P.danger(l, { ...P.initial(l), turn: -1 }).has(l.home));
+  }
+});
+
+test('preview matches the actual landing, gates and box cover at every beat', () => {
+  for (const l of P.rooms) for (let turn = 0; turn < l.cycle; turn++) {
+    for (const key of [false, true]) {
+      const s = { ...P.initial(l), turn, key };
+      const forecast = P.danger(l, s);
+      for (let at = 0; at < 48; at++) {
+        const tile = l.tiles[at];
+        if (tile === 'B') assert.ok(!forecast.has(at));
+        if (tile === '#' || (tile === 'G' && !key)) continue;
+        for (const a of 'URDL.') {
+          const next = P.move(l, { ...s, at }, a);
+          if (next) {
+            assert.ok(next.at >= 0 && next.at < 48 && l.tiles[next.at] !== '#');
+            assert.equal(next.status === 'caught', forecast.has(next.at));
+            if (l.tiles[next.at] === 'G') assert.ok(key);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('paper changes one dog for this beat and the following three, no infinite reuse', () => {
+  const l = P.rooms[4];
+  let s = P.initial(l);
+  assert.equal(P.move(l, s, '2'), null);
+  assert.ok(P.danger(l, s).has(l.yarn));
+  s = P.move(l, s, '1');
+  assert.equal(s.turn, 1);
+  assert.equal(s.left, 0);
+  for (let t = 3; t > 0; t--) {
+    assert.equal(s.timer, t);
+    assert.ok(!P.danger(l, s).has(l.yarn));
+    assert.equal(P.move(l, s, '0'), null);
+    s = P.move(l, s, '.');
+  }
+  assert.ok(P.danger(l, s).has(l.yarn));
+  assert.equal(P.solve(l, undefined, true, true), null);
+  assert.ok(P.solve(l, undefined, false, true));
+});
+
+test('all puzzle missions: three stars, viable next hints, exact replay and post-finish stop', () => {
+  for (const [i, l] of P.rooms.entries()) {
+    const best = P.solve(l);
+    const frames = P.replay(l, best);
+    const end = frames.at(-1);
+    assert.equal(end.at, l.home);
+    assert.equal(P.stars(l, end), 3, 'Map ' + (i + 1));
+    assert.equal(P.stars(l, { ...end, yarn: false }), 2);
+    assert.equal(P.stars(l, { ...end, turn: l.par + 1 }), 2);
+    assert.equal(P.stars(l, { ...end, yarn: false, turn: l.par + 1 }), 1);
+    assert.equal(P.replay(l, best + 'U'), null);
+    for (const f of frames.slice(0, -1)) {
+      const path = P.solve(l, f);
+      assert.equal(path.length, best.length - f.turn);
+      assert.notEqual(P.move(l, f, path[0]).status, 'caught');
+      assert.deepEqual(P.replay(l, best.slice(0, f.turn)).at(-1), f);
+    }
+  }
+});
+
+test('v2 saves are verified by replay. Partial, stale and impossible paths cannot unlock rooms', () => {
+  const best = P.rooms.map(l => P.solve(l));
+  assert.equal(P.clean({best}).unlocked, 23);
+  assert.equal(P.clean({best: ['UURR', ...best.slice(1)]}).unlocked, 0);
+  assert.equal(P.clean({best: [best[0], null, best[2]]}).best[2], '');
+  for (const path of [false, {}, null, [], 'R'.repeat(5000), 'UURR', 'L0~', '2']) {
+    assert.equal(P.clean({index: 0, path}).path, '');
+  }
+  assert.equal(P.clean({index: 0, path: 'UUR'}).path, 'UUR');
+  assert.equal(P.clean({index: 99, path: 'UUR'}).path, '');
+  const copy = require('./upgrade-entry.json');
+  assert.deepEqual(Object.keys(copy.locales).sort(), ['en','ja','ko','fr','de','es','pt-BR'].sort());
+  for (const v of [copy, ...Object.values(copy.locales)]) assert.match(v.description, /24/);
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]), [...html.matchAll(/<script src="(?![^"]*game-loader)/g)].length);
+});

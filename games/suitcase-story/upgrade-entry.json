@@ -1,0 +1,12 @@
+{
+  "description": "转一转，装好六站旅途的 30 箱行李。常用的放上面，易碎的挨着软垫，每天再试一张新清单。",
+  "locales": {
+    "en": { "description": "Pack 30 cases across six stops. Keep essentials on top and fragile items padded, then try the daily list." },
+    "ja": { "description": "6つの旅先で30個のケースに荷造り。よく使う物は上に、割れ物は布の隣に。毎日の荷物にも挑戦。" },
+    "ko": { "description": "여섯 여행지의 가방 30개를 꾸려요. 자주 쓰는 짐은 위에, 깨지기 쉬운 짐은 천 옆에. 오늘의 짐에도 도전하세요." },
+    "fr": { "description": "30 valises pour six étapes. Gardez les essentiels en haut, protégez les objets fragiles et essayez la liste du jour." },
+    "de": { "description": "Packe 30 Koffer für sechs Reiseziele. Wichtiges nach oben, Zerbrechliches ans Polster. Jeden Tag eine neue Liste." },
+    "es": { "description": "Prepara 30 maletas para seis destinos. Pon lo esencial arriba, protege lo frágil y prueba la lista diaria." },
+    "pt-BR": { "description": "Arrume 30 malas para seis destinos. Deixe o essencial em cima, proteja os itens frágeis e experimente a lista diária." }
+  }
+}

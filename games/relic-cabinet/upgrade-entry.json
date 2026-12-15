@@ -1,0 +1,26 @@
+{
+  "description": "用四件工具解开雾湾的二十四份委托。夜班的封签每批都变，靠有限几次检查找出藏着奇物的布袋。",
+  "locales": {
+    "en": {
+      "description": "Solve 24 requests with four tools, then work the night shift and track down sealed relics with limited tests."
+    },
+    "ja": {
+      "description": "四つの道具で24件の依頼を解こう。夜は毎回変わる荷札を照合し、限られた検査で奇物の袋を特定。"
+    },
+    "ko": {
+      "description": "네 가지 도구로 의뢰 24건을 풀고, 밤에는 매번 바뀌는 꼬리표와 제한된 검사로 물건이 든 주머니를 찾으세요."
+    },
+    "fr": {
+      "description": "Résolvez 24 demandes avec quatre outils. La nuit, recoupez les étiquettes pour retrouver le bon sac en quelques tests."
+    },
+    "de": {
+      "description": "Löse 24 Aufträge mit vier Werkzeugen. Finde nachts mit wenigen Tests den richtigen Beutel anhand wechselnder Etiketten."
+    },
+    "es": {
+      "description": "Resuelve 24 encargos con cuatro herramientas. De noche, compara etiquetas y encuentra la bolsa con pocas pruebas."
+    },
+    "pt-BR": {
+      "description": "Resolva 24 pedidos com quatro ferramentas. À noite, compare as etiquetas e encontre o saco certo com poucos testes."
+    }
+  }
+}

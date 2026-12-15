@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f3eb">
   <meta name="description" content="按住摸鱼，松手工作。躲过老板的假动作，准时快乐下班。" data-i18n-content="description">
   <title>上班摸鱼 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images="#employee-head image, .boss-head image"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -14,9 +14,10 @@
   <link rel="stylesheet" href="./style.css">
   <div class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
-      <div class="title"><span class="tiny-fish" aria-hidden="true">><(((°></span><h1 data-i18n="name">上班摸鱼</h1><span class="edition">NO. 015</span></div>
+      <a class="back" data-i18n-label="common.back" href="../../games.html"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
+      <div class="title"><span class="tiny-fish" aria-hidden="true">><(((°></span><h1 data-i18n="name">上班摸鱼</h1></div>
       <div class="tools">
+        <button id="album" class="icon-button" data-i18n-label="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4q1-2 4-2h12v17H7q-4 0-3 3Zm0 17q0 2 4 2h12v-4M7 2v17m4-10 3-4 3 4-3 4Z"/></svg></button>
         <button id="sound" class="icon-button" type="button" data-i18n-label="soundOn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15 8q5 4 0 8m3-11q8 7 0 14"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/></svg></button>
         <button id="help" class="icon-button" type="button" data-i18n-label="help"><span aria-hidden="true">?</span></button>
         <button id="pause" class="icon-button" type="button" data-i18n-label="pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
@@ -26,18 +27,29 @@
     <main class="desk">
       <section class="game-paper" data-i18n-label="name">
         <div class="hud">
-          <div class="stat"><span data-i18n="score">摸鱼分</span><div><strong id="score">0</strong><small class="score-target">/ 800</small><span id="combo" class="combo">×1</span></div></div>
+          <div class="stat"><span data-i18n="score">摸鱼分</span><div><strong id="score">0</strong><small id="target" class="score-target">/ 800</small><span id="combo" class="combo">×1</span></div></div>
           <div class="stat timer-stat"><span data-i18n="time">距离下班</span><strong id="timer">01:00</strong></div>
           <div class="stat strike-stat"><span data-i18n="warnings">被抓次数</span><div id="strikes" class="strikes" role="img"><i></i><i></i><i></i></div></div>
         </div>
         <div id="stage" class="stage" data-phase="safe" data-activity="work">
-          <div class="office-tag"><span class="status-dot"></span><span id="status" role="status">工位已就绪</span></div>
-          <span class="office-number" data-i18n="office">快乐有限公司 · 摸鱼部</span>
+          <div class="office-tag">
+            <strong id="signal" aria-hidden="true"></strong><span id="status" role="status"></span>
+            <b id="countdown"></b><i id="cue-fill"></i>
+          </div>
           <svg id="office" class="office" viewBox="26 44 848 497" role="img" data-i18n-label="sceneLabel">
             <defs>
+              <g id="bubble" stroke="#805730" stroke-width="2" fill="#f0af60"><path d="M22 36Q40 11 64 34 48 59 22 36L7 50q4-13-1-25Z"/><path d="M44 23q-9 13 0 23m-13-9 6-3" fill="none"/><circle cx="53" cy="32" r="2"/><circle cx="64" cy="17" r="6" fill="#afdad3"/><circle cx="54" cy="9" r="3" fill="#fef4e4"/></g>
+              <g id="stretch" fill="#fbcb74" stroke="#845d39" stroke-width="2"><circle cx="38" cy="32" r="20"/><path d="M36 9V2m16 10 6-8m1 17 11-5M16 21 5 15m16-1-6-8m25 51v6m16-12 7 7m-44-8-8 7m50-20 9 1m-56 0-9 1M25 31q3 5 7 0m12 0q4 5 7 0m-18 6q6 12 11 0" fill="none"/></g>
+              <g id="snack" stroke="#855536" stroke-width="2"><path d="m48 35 11-30m-5 30L71 8"/><path d="M10 33q29-15 56-1l-26 17Z" fill="#f9cf7a"/><path d="M8 31q1 17 20 23v5h20v-5q16-4 20-23Z" fill="#df9172"/><path d="M12 38h51m-43-15q-5-5 0-14m11 11q6-6 2-16" stroke="#b99460" fill="none"/></g>
+              <g id="brew" stroke="#865837" stroke-width="2"><path d="M54 27q22-4 14 14-4 7-18 6" fill="#e5bb93"/><path d="M9 24q2 35 22 35t26-35Z" fill="#d9885d"/><ellipse cx="33" cy="24" rx="24" ry="6" fill="#a26541"/><path d="m17 35 6 12m0-33q-5-4 0-12m13 12q7-6 2-12" fill="none" stroke="#f6c894"/></g>
+              <g id="fold" stroke="#875d3b" stroke-width="2"><path d="M3 41 15 9l23 22L70 8 58 50l-27 8Z" fill="#eed686"/><path d="m4 40 34-9 20 19-31-8 4 16" fill="#e8a370"/></g>
+              <g id="flight" stroke="#805936" stroke-width="2"><path d="m5 30 65-22-24 46-14-13L70 8 18 36l6 18 8-13Z" fill="#f2c883"/><path d="m58 17-36 19 2 18m-5-6L6 53m12 3-7 5" fill="none"/></g>
               <linearGradient id="wall-light" x2="1" y2=".42">
                 <stop stop-color="#fff3cf"/><stop offset="1" stop-color="#e7d6b4"/>
               </linearGradient>
+              <linearGradient id="wool" x2=".4" y2="1"><stop stop-color="#ffcf7c"/><stop offset="1" stop-color="#db9346"/></linearGradient>
+              <linearGradient id="wood" x2=".8" y2="1"><stop stop-color="#f8d59b"/><stop offset="1" stop-color="#d7a56a"/></linearGradient>
+              <linearGradient id="suit" x2=".8" y2="1"><stop stop-color="#acbaa0"/><stop offset="1" stop-color="#7e906e"/></linearGradient>
               <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0v7" stroke="#717966" stroke-width=".7" opacity=".2"/></pattern>
               <pattern id="floor" width="110" height="58" patternUnits="userSpaceOnUse"><path d="M0 57h110M55 0v57M3 8h25m39 32h31" fill="none" stroke="#c4a478" stroke-width="1"/></pattern>
               <clipPath id="door-clip"><path d="M672 121h140v273H672z"/></clipPath>
@@ -49,18 +61,47 @@
               <path d="M38 324q402-5 823-1m-823 7q407-5 823-1" fill="none" stroke="#b1b699"/>
               <path d="M38 423q420-9 824 1v115H38Z" fill="#f3dfc1" stroke="none"/>
               <path d="M38 423q420-9 824 1v115H38Z" fill="url(#floor)" stroke="none"/>
-              <path d="M101 132h198v150L537 501l-216 1L101 279Z" fill="#fffae4" opacity=".36" stroke="none"/>
               <path d="M35 421q433 3 829-1M36 428q440 3 829 0" fill="none" stroke="#c3c8b7"/>
-              <path d="M53 70q400-7 795 1v351" fill="none" stroke="#d8dbcc"/>
-              <path d="M100 207L494 423H596L301 206Z M100 130L301 130L700 424H635Z" fill="#fff7d8" opacity=".34" stroke="none"/>
-              <g class="window">
-                <path d="m91 119 220-3 2 177-224-1Z" fill="#dde7e3"/>
-                <path d="M102 130h198v149H101Z" fill="#e9efea" stroke="#a9b7a7" stroke-width="1"/>
-                <image x="102" y="130" width="197" height="149" preserveAspectRatio="none" href="./../../assets/paper-play/vale.webp" pointer-events="none"/>
-                <g fill="#fafaf0" stroke="none" class="cloud"><path d="M123 164q-8-15 9-17 4-16 19-10 11 0 12 13 19 0 18 14Z"/><path d="M219 207q-7-11 5-13 5-13 17-6 12-3 15 8 15 0 14 11Z"/></g>
-                <path d="M201 121v168M92 211h216" stroke="#b6beab" stroke-width="5"/>
-                <path d="m80 293 242-1-1 10H80Z" fill="#e0ddca"/>
-                <path d="m87 305 227-1" fill="none" stroke="#b9bcaa" stroke-width="1"/>
+              <g class="station" transform="translate(78 126)" stroke="#806448" stroke-width="2.5">
+                <path d="m11 165 202-2 8 10-214 2Z" fill="#d3a372"/>
+                <path d="M24 175v20l29-20m117-1 32 20v-20" fill="#bc8656"/>
+                <path d="M11 174l198-1" stroke="#a9794e"/>
+                <g class="tank">
+                  <path d="M18 41l184-1-3 122-177 3Z" fill="#eff6df"/>
+                  <path d="M22 61q23 6 45 1t47 0 43-1 41-1l-3 99-169 2Z" fill="#abd7cd" stroke="#84b3a9"/>
+                  <path d="M26 147q34-11 80 2t89-7v16l-169 2Z" fill="#e5ce97" stroke="none"/>
+                  <path d="M39 149q-13-36-1-54 15 11 6 48 3-23 20-24-4 28-21 33m133-8q3-24-16-39-4 21 12 37-1-29 16-54 5 15-9 58" fill="#759f77" stroke="#5a8769"/>
+                  <g class="goldie">
+                    <path d="M77 104Q96 69 137 96q-21 37-60 8L60 121q6-15-4-28Z" fill="#f6ad59"/>
+                    <path d="M94 89q4-12 15-10l5 9m-19 14-9 8 12-1m12-19q-9 11 3 20" fill="#ffcf7c"/>
+                    <circle cx="124" cy="96" r="3" fill="#695536"/>
+                  </g>
+                  <path d="m36 73 21-21M40 82l10-10m112-2 21-21" stroke="#fffbe7" opacity=".7"/>
+                  <g class="bubbles" stroke="#fbfbec" fill="none"><circle cx="150" cy="79" r="6"/><circle cx="142" cy="69" r="3"/></g>
+                  <path d="M11 31h199v12l-197 2Z" fill="#93a78d"/>
+                </g>
+                <g class="pantry">
+                  <path d="M31 46q3-11 15-11h97q13 0 14 11l3 116H31Z" fill="#c87555"/>
+                  <path d="M31 55h121m-120 7h124" stroke="#f6c996"/>
+                  <path d="M44 78l99-1v68H45Z" fill="#805c45"/>
+                  <path d="M62 79h59l-4 12H71Z" fill="#c0bca4"/>
+                  <path d="M91 91v21" stroke="#d2a56f" stroke-dasharray="6 5"/>
+                  <path d="M110 113q30-5 6 18h-9m-38-22h45l-5 30H75Z" fill="#fff5d9"/>
+                  <ellipse cx="91" cy="110" rx="22" ry="5" fill="#ae7650"/>
+                  <circle cx="125" cy="50" r="6" fill="#ecde9b"/>
+                  <path d="M43 34l-3-17 32-3-1 20m13 0-1-20 34 1v19m49 125-1-48 38 1-1 47Z" fill="#fbebc8"/>
+                  <path d="M162 105h43v10h-43Z" fill="#8d966c"/>
+                  <path class="steam" d="M54 14q7-8 0-17m44 11q-7-10 2-17" fill="none" stroke="#9b8465"/>
+                </g>
+                <g class="studio">
+                  <path d="M39 158l5-75 135-1 2 76Z" fill="#91a6b3"/>
+                  <path d="M54 124h115l-4 32H58Z" fill="#5e726e"/>
+                  <path d="M59 88l2-59 89-2 9 61m-85 46 77-1 19 28H49Z" fill="#fff9df"/>
+                  <path d="m76 49 45 1m-46 9 27 1m-24 83 50 1m-43 6 52 1" fill="none" stroke="#beb6a3"/>
+                  <path d="M28 86q3-10 11-10h145q13 0 12 11v28H27Z" fill="#a7c2c4"/>
+                  <circle cx="169" cy="94" r="7" fill="#f3cc77"/>
+                  <path class="paper-plane" d="m103 46 91-33-37 56-22-15 59-41-73 37 6 19 8-15Z" fill="#f5cd85"/>
+                </g>
               </g>
               <g class="clock" transform="translate(464 135)">
                 <path d="M-34 0a34 33 0 1 1 68 0 34 33 0 1 1-68 0" fill="#e2b477"/><circle r="29" fill="#fff7e4"/>
@@ -83,12 +124,15 @@
                     <ellipse cx="0" cy="137" rx="55" ry="9" fill="#768068" opacity=".15" stroke="none"/>
                     <path d="M-21 89-27 132h23l8-37m9-4 6 40h22L32 86" fill="#6e7867"/>
                     <path d="m-29 132 27 1v9h-38q-2-8 11-10m49 0 22 1 8 9H19Z" fill="#565f51"/>
-                    <path d="M-30-10q-17 9-18 48l10 49q37 18 78 1l6-59Q43 0 23-12Z" fill="#939f87"/>
+                    <path d="M-30-10q-17 9-18 48l10 49q37 18 78 1l6-59Q43 0 23-12Z" fill="url(#suit)"/>
                     <path d="m-12-9 12 35 16-36" fill="#f4efdf"/>
                     <path d="m0 5 7 1 1 10 8 36-9 13-8-14 3-35Z" fill="#c6947c"/>
                     <path d="m-33 7-9 30 19 17m57-40 7 25-21 12" fill="none" stroke-width="12" stroke="#939f87"/>
                     <path d="m-33 7-9 30 19 17m57-40 7 25-21 12" fill="none"/>
+                    <path d="m-23-4 3 19 6 2-5 6L0 57M23-6l1 17-8 4 7 5-10 19M-30 73h16m32 0h17m-41-29 1 29" fill="none" stroke="#5e725a" stroke-width="1.6"/>
+                    <path d="M-21-4l6 13L1 60-21 23l4-6-5-3Z" fill="url(#hatch)" stroke="none"/>
                     <g class="boss-cup"><path d="M-33 41h25l-3 25h-19Z" fill="#f4eddb"/><path d="M-8 46q17-3 11 12-4 5-13 0" fill="none"/><path d="M-26 31q-5-7 1-14m10 15q5-6 0-12" fill="none" stroke="#b9c2ac"/></g>
+                    <path d="m-38 33 18 9-7 13-19-9m75-12-15 9 7 14 21-11" fill="#a3ad92"/><path d="m-31 43 9-2q12-1 9 9l-11 6m50-11q-7-5-12 2t8 11" fill="#f6d4ac"/>
                     <g class="boss-head">
                       <image class="glance" href="./glance.webp" x="-55" y="-96" width="104" height="104"/>
                       <image class="watch" href="./watch.webp" x="-55" y="-96" width="104" height="104"/>
@@ -101,7 +145,7 @@
               <path d="M777 162q3 67 1 121m8-49 2-75m7 18q4 54 1 100m-20 24 1 66m12-59 2 59m8-52-1 42" fill="none" stroke="#ab9a7c" stroke-width="1" opacity=".65"/>
               <path d="m779 160 9-7m-6 8 8-6m-3 219 7-4" fill="none" stroke="#f5edd7" stroke-width=".9"/>
               <path d="M786 269v17" stroke-width="4"/>
-              <g id="boss-alert" transform="translate(735 94) scale(1.26)"><path d="M-16 0 0-27 17 0Z" fill="#ead1a3" stroke="#ac8a55"/><path d="M0-17v7m0 5v1" stroke="#987244" stroke-width="2.5"/></g>
+              <g id="boss-alert" transform="translate(725 146) scale(1.4)"><path d="M-16 0 0-27 17 0Z" fill="#ead1a3" stroke="#ac8a55"/><path d="M0-17v7m0 5v1" stroke="#987244" stroke-width="2.5"/></g>
               <image href="./plant.webp" x="57" y="295" width="139" height="148"/>
               <ellipse cx="445" cy="496" rx="217" ry="16" fill="#c3b38b" stroke="none" opacity=".4"/>
               <g id="chair">
@@ -118,7 +162,7 @@
                   <path d="M399 489h42m-15-7-4 4m9-3-3 3m-9-27 6 5m-30-25-22-4" fill="none" stroke-width="1.5"/>
                 </g>
                 <g id="employee-upper">
-                  <path d="M340 309q-24 4-25 33l5 64q38 15 75-1l-4-66q-1-25-18-30Z" fill="#e8ac56" stroke="#895a38"/>
+                  <path d="M340 309q-24 4-25 33l5 64q38 15 75-1l-4-66q-1-25-18-30Z" fill="url(#wool)" stroke="#895a38"/>
                   <path d="M315 346q25 12 27 45l49-7 2 19q-33 12-71 2Z" fill="#be7833" opacity=".25" stroke="none"/>
                   <path d="M341 313q10 31 34 4m-37-2q15 34 40 5M324 396q32 8 67 0m-66 5q27 8 64 1m-58-18 10 5m-5-8 7 4" fill="none" stroke="#ad7437" stroke-width="1.7"/>
                   <g id="employee-head">
@@ -126,6 +170,8 @@
                     <image class="slack-face" href="./break.webp" x="286" y="188" width="143" height="143"/>
                     <image class="caught-face" href="./caught.webp" x="286" y="188" width="143" height="143"/>
                   </g>
+                  <path d="M351 323l1 15 8-9 10 7 2-15m-12 12 4 27m-41-18 1-8 5-7" stroke="#9f6a3c" fill="none" stroke-width="1.5"/>
+                  <path d="M320 370q13 18 40 16l28 4 3 15q-29 10-68 0Z" fill="url(#hatch)" stroke="none"/>
                   <g class="work-arms" stroke="#855936">
                     <path d="M377 341l13 39q1 5 9 5l55 1-1-16-47-4-12-31" fill="#d5994b"/>
                     <path d="M449 373q16-4 23 7l-1 7-22-2Z" fill="#ffd7ac"/>
@@ -137,15 +183,20 @@
                     <path d="M342 343l-11 28q-4 11-15 3l-27-32 14-11 17 18 5-17m53 11 12 25q6 9 14 0l22-30-14-10-13 17-6-15" fill="#eeb25e"/>
                     <path d="M295 349l14-11m-11 16 14-11m97-9 13 10m-17-5 13 10m-102 9 6 2m70-4 10-1" fill="none" stroke-width="1.5"/>
                     <path d="M412 330q0-12 4-12l4 5q13-13 11 0l-8 15Zm-110 2q4-16-6-16l-11 6q-4 8 6 17Z" fill="#ffdaab"/>
-                    <g class="phone"><path d="m286 302 26-3 5 43-26 3Z" fill="#7f8e7a"/><path d="m290 308 18-2 3 25-17 2Z" fill="#dde5cb" stroke="none"/><circle cx="303" cy="338" r="1.5" fill="#f8f7e9"/></g><path d="M291 324q11-3 8 3l-9 7" fill="#ffdaab" stroke-width="1.3"/></g>
+                    <path d="m318 366 6 5 5-9m63 0 8 5 5-8" stroke-width="1.4" fill="none" stroke="#b87a3a"/>
+                    <g class="phone"><path d="m286 302 26-3 5 43-26 3Z" fill="#7f8e7a"/><path d="m290 308 18-2 3 25-17 2Z" fill="#dde5cb" stroke="none"/><path d="m295 315 6-1m-5 4 8-1m-7 4 5-1" stroke="#9baf88" stroke-width="1.5"/><circle cx="303" cy="338" r="1.5" fill="#f8f7e9"/></g><path d="M291 324q11-3 8 3l-9 7" fill="#ffdaab" stroke-width="1.3"/></g>
                   <g class="snack"><path d="M279 328h37q-3 29-17 29-17-1-20-29" fill="#e5a98d"/><path d="m282 325 31 2" stroke="#faf6e7" stroke-width="5"/><path d="m308 321 12-24m-5 27 13-24" stroke="#aa936b"/><path d="M292 312q-6-7 1-13m11 14q5-9-1-15" fill="none" stroke="#bec0a8"/></g>
+                  <g class="prop coffee" stroke="#865433"><path d="M276 307q-21-3-13 15 5 6 15 4m-6-24 42-3-1 37-30 1Z" fill="#ca7955"/><ellipse cx="293" cy="301" rx="21" ry="5" fill="#976239"/><path d="m283 311 5 15m6-30q-8-9-3-20m10 15q6-8 2-16" fill="none" stroke="#fff4db"/></g>
+                  <g class="prop crane"><path d="m275 332-21-42 39 20 33-23-12 43-26 8Z" fill="#fde8a5"/><path d="m275 332 18-22 21 20-33-8" fill="#e9ad70"/></g>
+                  <g class="prop plane"><path d="m256 313 80-27-42 57-13-18 55-39-66 33 8 22 3-16Z" fill="#f5ca84"/></g>
                   <g class="music-notes" fill="#8fa17a" stroke="none"><path d="M265 269v-25l21-4v23h-4v-17l-13 2v21Z"/><ellipse cx="261" cy="269" rx="8" ry="5"/><ellipse cx="279" cy="264" rx="7" ry="5"/><path d="M433 251v-23l14 7v5l-10-5v17Z"/><ellipse cx="430" cy="252" rx="7" ry="5"/></g>
                 </g>
               </g>
               <g class="desk-art">
                 <path d="m405 416-11 82h13l14-82m227 0 18 81h13l-15-81" fill="#b2b69e"/>
-                <path d="m392 397 283 2 17 17-312-2Z" fill="#e8c38e"/>
+                <path d="m392 397 283 2 17 17-312-2Z" fill="url(#wood)"/>
                 <path d="m380 414 311 2v10l-312-2Z" fill="#c69059"/>
+                <path d="M383 414l303 1m-276 10 9-1m12-3 17 1m106-2 53 1" fill="none" stroke="#f5d999"/>
                 <path d="M393 419q95 5 204 0m34 1 38 1" stroke="#966337" fill="none" stroke-width="1.2"/>
                 <path d="M431 426v40h54v-39" fill="#e6dfca"/><path d="M451 442h13" stroke="#a0a58f"/>
                 <path d="m457 289 184 2-3 113-184-3Z" fill="#cbd3be"/>
@@ -155,6 +206,9 @@
                   <g class="screen-fish"><path d="M474 300h156v95H474Z" fill="#deebe2" stroke="none"/><path d="M477 373q25-13 50 0t50 0 53 0m-153 9q25-13 50 0t50 0 53 0" stroke="#b8cfc3" fill="none"/><g class="swimming-fish"><path d="M518 344q19-30 52-1-31 31-52 1l-19 13q6-13-1-25Z" fill="#eca95f" stroke="#98613b"/>
                     <path d="M539 341q-13 4-3 10m-9-12-5 4m-17-3 6 4m-5 5 6-3" stroke="#b8763d" stroke-width="1.5" fill="none"/><circle cx="553" cy="341" r="2.2" fill="#69705f"/><path d="m534 333-4 11 5 10" fill="none" stroke="#b19e70"/><circle cx="577" cy="334" r="4" fill="none" stroke="#a7c0b3"/></g><path d="M596 393q-9-20 1-32m0 19 10-9" fill="none" stroke="#a7ba99" stroke-width="3"/></g>
                 </g>
+                <path d="M461 293l174 2m-174 4-2 97 34 1" fill="none" stroke="#f7f3dc" stroke-width="2"/>
+                <path d="M460 397l172 3 4-95m-54 94 6-3m-2 4 6-4m1 4 4-3" fill="none" stroke="#7c876c" stroke-width="1.25"/>
+                <circle cx="623" cy="398" r="1.7" fill="#668d63" stroke="none"/>
                 <path d="m533 405-4 9h42l-5-9" fill="#c0c7b1"/>
                 <path d="m416 400 69 1 9 9-86-1Z" fill="#edf0de"/><path d="m423 404 55 1m-47-4-3 8m15-8-2 8m15-8v8m12-8 2 8" stroke="#a6b29a" stroke-width="1"/>
                 <image href="./cup.webp" x="644" y="342" width="48" height="54"/>
@@ -162,42 +216,70 @@
               </g>
               <g class="paper-ball"><path d="m727 467 12-9 13 5 5 14-9 10-17-3Z" fill="#f4f1e3" stroke="#aeb49d"/><path d="m739 458 2 18-10 8m10-8 16 1m-16-1 11-13" fill="none" stroke="#c4c9b6" stroke-width="1"/></g>
               <path fill="url(#hatch)" stroke="none" opacity=".55" d="M53 70h795v12H53ZM85 305h213v8H85ZM669 131l95 110v30l-92-91ZM315 405l-13-23 4 21 11 14ZM384 426h295v7H384Z"/>
+              <path d="M282 336q-12 44 13 81h13q-17-45-14-86M645 428l10 41h10l-10-40M324 407l30 5 2 10-23-1Z" fill="url(#hatch)" stroke="none"/>
               <path d="M204 480q26-8 57-2m-47 8h22" fill="none" stroke="#d0d3bf" stroke-width="1"/>
             </g>
           </svg>
           <div id="reaction" class="reaction" aria-live="polite"></div>
-          <div class="scene-caption"><span class="caption-rule"></span><span id="caption" data-i18n="readyCaption">工位上的是我，灵魂已经下班了。</span><span class="caption-rule"></span></div>
-          <div id="overlay" class="overlay" hidden>
-            <div class="overlay-card">
-              <span id="result-stamp" class="result-stamp" aria-hidden="true">✓</span>
-              <p id="overlay-kicker" class="eyebrow"></p><h2 id="overlay-title"></h2><p id="overlay-note"></p>
-              <div id="result-stats" class="result-stats" hidden><div><span data-i18n="score">摸鱼分</span><strong id="result-score">0</strong></div><div><span data-i18n="dodges">躲过巡查</span><strong id="result-dodges">0</strong></div></div>
-              <button id="overlay-action" class="primary" type="button"></button>
-            </div>
+          <div class="scene-caption"><span class="caption-rule"></span><span id="caption">工位上的是我，灵魂已经下班了。</span><span class="caption-rule"></span></div>
           </div>
+        <div class="meters">
+          <div class="risk-row"><span data-i18n="suspicion"></span><div id="risk" class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-label="suspicion"><i id="risk-fill"></i></div><b id="risk-value"></b></div>
+          <div class="risk-row"><span data-i18n="energy"></span><div id="energy" class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-label="energy"><i id="energy-fill"></i></div><b id="energy-value"></b></div>
         </div>
-        <div class="risk-row"><span data-i18n="suspicion">老板怀疑值</span><div id="risk" class="risk-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-label="suspicion"><div id="risk-fill"></div></div><span id="risk-value">0%</span></div>
       </section>
-
       <aside class="notebook">
-        <div class="note-heading"><span class="eyebrow" data-i18n="memo">今日工位便签</span><span class="note-pin" aria-hidden="true"></span></div>
-        <h2 data-i18n="motto">认真摸鱼，<br>准时下班。</h2>
-        <div class="goal"><div><span data-i18n="target">今日小目标</span><strong><span id="goal-score">0</span><small> / 800</small></strong></div><svg class="goal-fish" viewBox="0 0 80 60" aria-hidden="true"><path d="M21 29q23-28 49 0-26 29-49 0L7 42V17Z"/><path d="m43 16-4 13 5 15m-14-26 4-9 14 5"/><circle cx="58" cy="27" r="2"/></svg></div>
-        <div class="goal-track"><div id="goal-fill"></div></div>
-        <ol class="rules"><li><span class="rule-number">01</span><div><strong data-i18n="tip1">按住，快乐摸鱼</strong><p data-i18n="tip1note">连摸越久，得分越高。</p></div></li><li><span class="rule-number">02</span><div><strong data-i18n="tip2">松手，假装努力</strong><p data-i18n="tip2note">老板盯着你时，赶紧装忙。</p></div></li><li><span class="rule-number">03</span><div><strong data-i18n="tip3">小心，回马枪！</strong><p data-i18n="tip3note">他走了，但可能没完全走。</p></div></li></ol>
-        <div class="best"><span data-i18n="best">我的摸鱼纪录</span><strong id="best">0</strong></div>
-        <p id="storage-note" class="storage-note" data-i18n="saved">小小战绩，自动记下。</p>
-        <div class="memo-footer" aria-hidden="true"><svg viewBox="0 0 140 42"><path d="M8 31q25-28 50-9t35-7m-5 0 7-2-2 7M106 25q12-25 22-7t-17 12"/></svg></div>
+        <section id="setup">
+          <div class="tabs"><button id="classic" data-i18n="classic"></button><button id="daily" data-i18n="daily"></button></div>
+          <div class="picker">
+            <button id="prev" data-i18n-label="prev">‹</button>
+            <div><b id="station"></b><div id="perk"></div></div>
+            <button id="next" data-i18n-label="next">›</button>
+          </div>
+          <div class="daily-goal" id="daily-goal"></div>
+          <div class="previews"><div><svg viewBox="0 0 76 66" aria-hidden="true"><use id="preview0"></use></svg><span id="label0"></span></div><div><svg viewBox="0 0 76 66" aria-hidden="true"><use id="preview1"></use></svg><span id="label1"></span></div><div><svg viewBox="0 0 76 66" aria-hidden="true"><use id="preview2"></use></svg><span id="label2"></span></div></div>
+          <ol class="rules"><li><strong data-i18n="tip1"></strong><p data-i18n="tip1note"></p></li><li><strong data-i18n="tip2"></strong><p data-i18n="tip2note"></p></li><li><strong data-i18n="tip3"></strong><p data-i18n="tip3note"></p></li></ol>
+          <div class="best"><span data-i18n="best"></span><strong id="best"></strong></div>
+        </section>
+        <section id="active" hidden>
+          <div class="progress"><span id="task-total"></span><b id="runs"></b></div>
+          <div class="task">
+            <svg viewBox="0 0 76 66" aria-hidden="true"><use id="task-icon"></use></svg>
+            <div><b id="task-title"></b> <span id="beat"></span><div id="task-tip"></div></div>
+          </div>
+          <div class="rail"><i id="zone"></i><b id="cursor"></b></div>
+          <div id="pace"></div><div id="queue"></div>
+          <div class="detail"><b id="venue"></b><p id="power"></p><p id="risk-help" data-i18n="riskHelp"></p></div>
+        </section>
+        <p id="storage-note" class="storage-note" hidden></p>
       </aside>
+      <footer class="controls">
+        <button id="action" class="primary hold-button" type="button"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M10 14q10-14 22 0-12 14-22 0L3 21V7Z"/><circle cx="26" cy="12" r="1"/></svg><span id="action-label">开始上班</span><span id="action-hint" class="action-hint">60 秒，快乐下班</span></button>
+      </footer>
+    <div id="overlay" role="region" aria-labelledby="overlay-title" class="overlay" hidden>
+        <div class="overlay-card">
+          <div class="report">
+            <img id="result-face" src="./work.webp" alt="">
+            <div><p id="overlay-kicker" class="eyebrow"></p><h2 id="overlay-title"></h2></div>
+          </div>
+          <p id="overlay-note"></p>
+          <div id="result-stats" hidden>
+            <div class="summary"><span><b id="result-score"></b> <span data-i18n="score"></span></span><span><b id="result-dodges"></b> <span data-i18n="dodges"></span></span></div>
+            <div id="breakdown"></div>
+            <div id="review"></div>
+            <div id="reward"></div>
+          </div>
+          <div class="buttons"><button id="home" data-i18n="change"></button><button id="overlay-action" class="primary"></button></div>
+        </div>
+      </div>
     </main>
-
-    <footer class="controls">
-      <div class="control-note"><span class="keycap" aria-hidden="true">SPACE</span><div><strong data-i18n="control">按住摸鱼 · 松手工作</strong><span data-i18n="controlNote">鼠标 / 触屏 / 空格都可以</span></div></div>
-      <button id="action" class="primary hold-button" type="button"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M10 14q10-14 22 0-12 14-22 0L3 21V7Z"/><circle cx="26" cy="12" r="1"/></svg><span id="action-label" data-i18n="start">开始上班</span><span id="action-hint" class="action-hint" data-i18n="roundLength">60 秒，快乐下班</span></button>
-      <div class="brand-note"><span>boopland.</span><small data-i18n="footer">给忙碌，摸个小小的鱼。</small></div>
-    </footer>
   </div>
-  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><span class="eyebrow" data-i18n="manual">员工生存手册</span><button id="close-help" class="icon-button" type="button" data-i18n-label="close">×</button></div><h2 id="help-title" data-i18n="helpTitle">摸鱼，也是一门技术。</h2><img class="break-sketch" src="./office.webp" alt=""><ol><li data-i18n="rule1"></li><li data-i18n="rule2"></li><li data-i18n="rule3"></li><li data-i18n="rule4"></li><li data-i18n="rule5"></li></ol><button id="help-done" class="primary" type="button" data-i18n="understood">明白，回到工位</button></dialog>
+  <dialog id="book" aria-labelledby="book-title">
+    <div class="dialog-top"><h2 id="book-title" data-i18n="album"></h2><button id="close-book" class="icon-button" data-i18n-label="close">×</button></div>
+    <p id="totals"></p><div id="desks"></div><p id="today"></p><div id="badges"></div>
+    <p id="save-info"></p>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><span class="eyebrow" data-i18n="manual">员工生存手册</span><button id="close-help" class="icon-button" type="button" data-i18n-label="close">×</button></div><h2 id="help-title" data-i18n="helpTitle">摸鱼，也是一门技术。</h2><img class="break-sketch" src="./office.webp" alt=""><ol><li data-i18n="rule1"></li><li data-i18n="rule2"></li><li data-i18n="rule3"></li><li data-i18n="rule4"></li><li data-i18n="taskHelp"></li><li data-i18n="energyHelp"></li><li data-i18n="riskHelp"></li><li data-i18n="dailyHelp"></li><li data-i18n="rule5"></li></ol><button id="help-done" class="primary" type="button" data-i18n="understood">明白，回到工位</button></dialog>
   <noscript>请启用 JavaScript 来游玩。Please enable JavaScript to play.</noscript>
   <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./notes.js"></script>
 <script src="./game.js"></script>

@@ -229,3 +229,81 @@ test('Unavailable storage and damaged JSON never stop new gameplay; valid saves 
   assert.equal(E.writeSave(memory, 'save', session), true);
   assert.deepEqual(E.readSave(memory, 'save').session, session);
 });
+
+test('All shapes are distinct, every layer even and every tile supported', () => {
+  const distinct = new Set();
+  for (const layout of E.layoutIds) {
+    const positions = E.positions(layout);
+    const layers = new Map();
+    for (const {x,y,z} of positions) {
+      layers.set(z,(layers.get(z)||0)+1);
+      if (z) assert.ok(positions.some(other => other.z === z-1 && Math.abs(other.x-x)<2 && Math.abs(other.y-y)<2));
+    }
+    assert.ok([...layers.values()].every(n=>n%2===0));
+    distinct.add(positions.map(t=>[t.x,t.y,t.z].join('/')).sort().join(','));
+  }
+  assert.equal(distinct.size,24);
+});
+
+test('Extra levels use the whole deck and pass the cell oracle on every step', () => {
+  for (const level of ['easy','expert']) for (const layout of E.layoutIds) for (let i=0;i<12;i++) {
+    let state = E.createGame(layout, i, level);
+    assert.equal(E.verify(state),true);
+    assert.equal(E.verify(state,state.solution.slice(1)),false);
+    assert.equal(E.verify(state,[state.solution[0],...state.solution.slice(0,71)]),false);
+    assert.deepEqual(state.tiles.map(t=>t.face).sort(),E.createGame('garden',0).tiles.map(t=>t.face).sort());
+    const gone = new Set();
+    for (const pair of state.solution) {
+      const free = oracleFree(state.tiles,gone);
+      assert.deepEqual(E.freeTiles(state).map(t=>t.id),free);
+      assert.ok(pair.every(id=>free.includes(id)));
+      assert.equal(independentMatch(state.tiles[pair[0]].face),independentMatch(state.tiles[pair[1]].face));
+      pair.forEach(id=>gone.add(id));
+      state = E.removePair(state,...pair).state;
+    }
+    assert.equal(gone.size,144);
+    assert.equal(E.status(state),'won');
+    assert.deepEqual(E.restore(E.snapshot(state)),state);
+  }
+});
+
+test('Daily deals rotate across all shapes, keep dates on restore and reject forged saves', () => {
+  const seen = new Set();
+  for (let i=0;i<366;i++) {
+    const day = new Date(Date.UTC(2026,0,1+i)).toISOString().slice(0,10);
+    const session = E.daily(day);
+    seen.add(session.mode);
+    assert.ok(E.verify(session.game));
+    assert.deepEqual(E.restoreSession(JSON.parse(JSON.stringify(E.sessionSnapshot(session)))),session);
+    if (i===23) assert.equal(seen.size,24);
+  }
+  const daily = E.sessionSnapshot(E.daily('2026-12-16'));
+  for(const day of ['2026-12-17','2026-02-29',null,'bad']) assert.equal(E.restoreSession({...daily,day}),null);
+  assert.equal(E.restoreSession({...daily,undos:-1}),null);
+  assert.equal(E.restoreSession({...daily,game:{...daily.game,level:'bogus'}}),null);
+});
+
+test('The folded corner marks a genuine vertical lock. Recovery finds a playable branch', () => {
+  let s = E.createGame('garden',0,'expert');
+  assert.ok(E.coversTwin(s, 59) || s.tiles.some(t=>E.coversTwin(s,t.id)));
+  const rng = E.random(0);
+  while(E.status(s)==='playing') {
+    const pairs=E.pairs(s);
+    s=E.removePair(s,...pairs[Math.floor(rng()*pairs.length)]).state;
+  }
+  assert.equal(E.status(s),'stuck');
+  const r=E.recover(s);
+  assert.ok(E.verify(r.game,r.path));
+  assert.deepEqual(r.game.history,s.history.slice(0,-r.count));
+  let branch=r.game;
+  while(E.remaining(branch)) {
+    const suggestion=E.hint(branch);
+    assert.equal(suggestion.certified,true);
+    branch=E.removePair(branch,...suggestion.pair).state;
+  }
+  const stack=fixture([[0,0,0],[0,0,1],[2,0,1],[4,0,1]]);
+  assert.deepEqual(E.blockers(stack,0),[1]);
+  assert.deepEqual(E.blockers(stack,2),[1,3]);
+  assert.ok(E.coversTwin(stack,1));
+  assert.deepEqual(E.released(stack,[1,3]),[0,2]);
+});

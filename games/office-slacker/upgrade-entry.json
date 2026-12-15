@@ -1,0 +1,26 @@
+{
+  "description": "按住摸鱼，红灯松手。换工位做小任务，连躲巡查，挑战每日目标。",
+  "locales": {
+    "en": {
+      "description": "Hold to slack, release on red. Try desk tasks, dodge checks in a row and beat the daily."
+    },
+    "ja": {
+      "description": "押してサボり、赤で離す。席ごとのお題と連続回避で日替わりに挑戦！"
+    },
+    "ko": {
+      "description": "꾹 눌러 딴짓하고 빨강에 떼세요. 자리별 과제와 연속 회피로 오늘의 목표에 도전！"
+    },
+    "fr": {
+      "description": "Maintenez pour flâner, relâchez au rouge. Enchaînez les esquives et les défis du jour."
+    },
+    "de": {
+      "description": "Halten zum Faulenzen, bei Rot loslassen. Meistere kleine Aufgaben und das Tagesziel."
+    },
+    "es": {
+      "description": "Mantén para descansar y suelta en rojo. Cumple tareas y encadena esquivas en el reto diario."
+    },
+    "pt-BR": {
+      "description": "Segure para enrolar e solte no vermelho. Cumpra tarefas e encadeie esquivas no desafio diário."
+    }
+  }
+}

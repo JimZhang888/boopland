@@ -1,0 +1,26 @@
+{
+  "description": "点准绿线叠高楼，切边换金票，巧用胶带完成九张蓝图。",
+  "locales": {
+    "en": {
+      "description": "Stack on green or trade a slice for a ticket. Build nine towers or play endlessly."
+    },
+    "ja": {
+      "description": "緑の線でぴったり積もう。端を切って券を集め、9枚の設計図を完成させよう。"
+    },
+    "ko": {
+      "description": "초록 선에 맞춰 쌓거나 가장자리를 잘라 티켓을 모으세요. 도면 9장을 완성해 보세요."
+    },
+    "fr": {
+      "description": "Empilez sur le trait vert ou échangez une tranche contre un ticket. Réalisez neuf plans."
+    },
+    "de": {
+      "description": "Triff die grüne Linie oder tausche ein Stück gegen ein Ticket. Baue nach neun Plänen."
+    },
+    "es": {
+      "description": "Apila en la línea verde o cambia un trozo por un billete. Completa nueve planos."
+    },
+    "pt-BR": {
+      "description": "Empilhe na linha verde ou troque uma fatia por um bilhete. Complete nove plantas."
+    }
+  }
+}

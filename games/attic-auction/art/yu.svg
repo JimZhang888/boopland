@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="gold" x2="95%" y2="8%"><stop offset="0" stop-color="#8e603d"/><stop offset="0.16666666666666666" stop-color="#d9a15e"/><stop offset="0.3333333333333333" stop-color="#fce7a6"/><stop offset="0.5" stop-color="#c99450"/><stop offset="0.6666666666666666" stop-color="#b27b42"/><stop offset="0.8333333333333334" stop-color="#e7b065"/><stop offset="1" stop-color="#815131"/></linearGradient><linearGradient id="leather" x2="95%" y2="8%"><stop offset="0" stop-color="#49372b"/><stop offset="0.3333333333333333" stop-color="#75523a"/><stop offset="0.6666666666666666" stop-color="#976347"/><stop offset="1" stop-color="#573924"/></linearGradient><linearGradient id="blue" x2="95%" y2="8%"><stop offset="0" stop-color="#34555c"/><stop offset="0.25" stop-color="#698681"/><stop offset="0.5" stop-color="#99afa5"/><stop offset="0.75" stop-color="#547975"/><stop offset="1" stop-color="#243d47"/></linearGradient><linearGradient id="glaze" x2="95%" y2="8%"><stop offset="0" stop-color="#97a39c"/><stop offset="0.2" stop-color="#ccd2bf"/><stop offset="0.4" stop-color="#faf2db"/><stop offset="0.6" stop-color="#eee4c9"/><stop offset="0.8" stop-color="#b9c5ad"/><stop offset="1" stop-color="#808b87"/></linearGradient><linearGradient id="paper" x2="95%" y2="8%"><stop offset="0" stop-color="#ccb893"/><stop offset="0.25" stop-color="#f7e4be"/><stop offset="0.5" stop-color="#fff0c9"/><stop offset="0.75" stop-color="#ecd6ab"/><stop offset="1" stop-color="#c0a889"/></linearGradient><pattern id="h" width="6" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M1 0v7m3-2v4" stroke="#382a28" stroke-opacity=".38" stroke-width=".9"/></pattern>
+<pattern id="knurl" width="5" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h5" stroke="#73462c" stroke-opacity=".75"/></pattern>
+<radialGradient id="glass" cx="37%" cy="30%"><stop stop-color="#c0e0ce"/><stop offset=".68" stop-color="#51776d"/><stop offset="1" stop-color="#2c3e41"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".43" numOctaves="3" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter></defs>
+
+<g id="ink" stroke="#594332" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="256" cy="254" r="244" fill="#ead7b7" stroke="#ad976e"/>
+ <g transform="translate(512 0) scale(-1 1)">
+ <circle cx="111" cy="179" r="85" fill="#503931"/><path d="M51 195q26-67 99-71M49 166q30-54 83-55" stroke="#96785c"/>
+ <path d="M93 440Q102 345 202 333L306 339Q403 356 425 425 285 557 93 440Z" fill="#476862"/>
+ <path d="M171 349l86 137 87-140-66-49Z" fill="#fff1cf"/><path d="M213 290l-3 65 63 33 39-48-19-72Z" fill="#e1ab82"/>
+ <path d="M131 217Q117 75 256 65 395 57 393 203L409 265l-22 11Q386 360 296 359 235 353 185 289 112 298 131 217Z" fill="#f1c9a4"/>
+ <path d="M161 208Q162 164 222 173 304 156 319 103 342 164 395 174Q395 37 252 35 56 34 114 252L140 271Z" fill="#523d35"/>
+ <path d="M134 155Q146 89 250 81M162 161Q255 143 295 85M340 92q12 35 41 51M178 137q43-12 68-31" stroke="#967969" stroke-width="5"/>
+ <path d="M188 234Q152 192 142 237 141 281 183 282M158 234q18-8 15 21" fill="#f1bd98"/>
+ <ellipse cx="266" cy="267" rx="29" ry="12" stroke="none" fill="#df9279"/>
+ <path d="M250 194q24-15 49-6m63 4q13-12 26-4" stroke-width="10"/>
+ <path d="M261 224q18-13 33-2m72 1q10-8 21-2" stroke-width="7"/>
+ <ellipse cx="286" cy="231" rx="7" ry="10" fill="#382820"/><ellipse cx="381" cy="230" rx="6" ry="10" fill="#382820"/>
+ <path d="M337 234l10 25-12 7M311 297q17 13 40-6" stroke-width="6"/>
+ <path d="M163 273q-13 17-1 31 16-7-1-31" fill="#d6a14b"/><path d="M191 330Q253 378 348 363L362 401 260 427 154 365Z" fill="#c97046"/>
+ <path d="M179 353q68 47 164 27M209 376l6 14" stroke="#ffcf83"/><path d="M257 418l-40 56 32 11 17-67 32 65 36-14-57-53" fill="#d69455"/>
+ </g></g>
+<use href="#ink" filter="url(#grain)" opacity=".52"/>
+</svg>

@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-width:280px;min-height:100%;color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;background:var(--paper)}
 body{background-image:radial-gradient(#959d7a18 .7px,transparent .8px),radial-gradient(#a6987712 .8px,transparent 1px);background-size:11px 13px,17px 19px}
-button,a{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 button{border:1px solid #9da88e;border-radius:7px 10px 8px 6px;background:var(--card);padding:8px 13px;min-height:44px;cursor:pointer;line-height:1.2;box-shadow:0 2px 0 #79836512;transition:background .12s,transform .12s}
 button:hover{background:#e9eddf}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}
 button:focus-visible,a:focus-visible,.scene:focus-visible{outline:3px solid #8f704b;outline-offset:2px}
@@ -85,4 +85,163 @@ svg .painting { visibility:visible; }
 .scene {
   background:url("../../assets/game-grain.svg"),
              linear-gradient(90deg,#f3e1bf,#fcf5e6 25% 75%,#f3e1bf);
+}
+
+/* The artboard has its own clear area even at short landscape heights. */
+.game-shell{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.tools button{min-width:44px}
+#routes{background:#f9e6bf;border-color:#bb9761;color:#754b2a}
+#pause{font-weight:bold}
+.scene{inset:0;display:grid;place-items:center;background:url("../../assets/game-grain.svg"),#f5ecda}
+.scene svg{width:min(100%,166.667cqh);height:min(100%,60cqw);overflow:hidden}
+.scene{container-type:size}
+.scene-bottom{inset:auto 10px 6px}
+.scene-top{inset:5px 10px auto}
+.scene-top button,.scene-bottom button{margin-left:auto}
+.scene-top>span,.scene-bottom>span{color:#564831;background:#fff9e9ef}
+[data-mode=patrol] .choices{grid-template-columns:repeat(3,1fr)}
+[data-mode=patrol] #forward{order:-1}
+#pair{background-color:#e7dfc9;border-color:#ad9a70}
+#advance{width:100%;max-width:min(100%,400px);min-width:0}
+.strip{display:flex;align-items:center;gap:16px}
+.strip svg{width:25%;flex:none;border:1px solid #baa987;border-radius:50%;aspect-ratio:1;object-fit:cover;background:#fbefd8}
+.modal-content .chapter-note{font-size:16px;line-height:1.55}
+.rule-signs{margin:8px 0}
+.rule-signs span{flex:1;width:auto}
+.rule-signs span:first-child{background:#f7e4ca}
+.rule-signs span:last-child{background:#e0eadb}
+.wide,.mistake{width:100%;margin:5px auto}
+.wide{background:#f4dfb6;border-color:#c39b6a}
+.mistake{text-align:left}
+.route-row,.tabs{display:flex;align-items:center;gap:8px;margin:8px 0}
+.route-row input,.modal-content select{height:44px;min-width:0;width:100%;border:1px solid #ad987c;border-radius:6px;background:#fffdf3;color:var(--ink);font:inherit;padding:0 10px}
+.route-row input{flex:1;font-size:18px;letter-spacing:.12em}
+.route-row button{font-size:21px;padding:0;min-width:48px}
+.tabs button{font-size:13px;flex:1;min-width:0;overflow-wrap:anywhere;padding:4px}
+.modal-content .entry{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;width:100%}
+.entry:not(.unknown):hover{background:#e7ebdb}
+.entry svg{min-width:0}
+.entry.unknown p:first-child{font-size:24px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.comparison svg{display:block;width:100%;border-radius:5px}
+.comparison p{font-weight:600;margin:5px 0}
+.comparison .caption{grid-column:1/-1;border-bottom:1px dashed var(--line);padding-bottom:8px;color:var(--rust)}
+.modal-footer,.modal-footer>div{min-width:0}
+.modal-footer button{overflow-wrap:anywhere;min-width:0}
+.modal-footer a{min-width:64px}
+.modal-content{overflow-wrap:anywhere}
+@media(max-width:650px){
+  .game-shell{padding-inline:8px}
+  .tools{gap:4px}
+  .tools button{font-size:11px;padding:5px;flex:auto}
+  #pause{flex:0 0 44px}
+  .strip{gap:8px}
+  .strip svg{width:23%}
+  .modal-content .chapter-note{font-size:14px}
+  .tabs{gap:4px}
+  .tabs button{font-size:12px}
+  .modal-footer button{padding-inline:7px}
+  .chapter-heading strong{font-size:13px}
+  .chapter-heading>span{white-space:normal}
+  .journey span{height:17px;width:17px}
+}
+@media(max-width:480px){
+  .comparison{grid-template-columns:1fr}
+  .comparison svg{max-height:175px}
+}
+@media(min-height:431px){
+  .stage{--tab:51px}
+  .scene{inset:var(--tab) 0 var(--tab)}
+  .stage{background:url("../../assets/game-grain.svg"),#f5ecda}
+  .scene-top{top:4px}
+  .scene-bottom{bottom:4px}
+  .scene-top>span,.scene-bottom>span{font-size:12px;background:transparent;border:none}
+  .scene-top button,.scene-bottom button{padding:4px 10px}
+}
+@media(min-width:880px) and (min-height:431px){
+  .stage{--rail:clamp(108px,13vw,172px)}
+  .scene{inset:0 var(--rail)}
+  .scene-top,.scene-bottom{inset-inline:8px}
+  .scene-top>*,.scene-bottom>*{max-width:calc(var(--rail) - 17px)!important}
+  .scene-top button,.scene-bottom button{font-size:13px}
+  .decision-panel{padding:6px 14px}
+  .statusbar{padding:9px 14px}
+  .scores{font-size:14px}
+  .message{font-size:15px}
+  .message strong{font-size:16px}
+}
+@media(max-height:430px) and (min-width:460px){
+  .scene-top{left:calc(100% + 10px);right:auto;width:158px;top:0}
+  .scene-bottom{bottom:2px;left:6px;right:6px}
+  .scene-bottom span{background:#fff9e9dc}
+  .scene-bottom #zoom-out{font-size:11px}
+  .tools button{flex:none;padding:4px 6px}
+  .topbar h1{font-size:15px;letter-spacing:normal}
+  .game-shell{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}
+  .stage+.decision-panel{padding-top:45px}
+  [data-mode=patrol] .choices{grid-template-columns:1fr 1fr;gap:4px}
+  [data-mode=patrol] #forward{grid-column:span 2}
+  .message{line-height:1.25}
+  .footnote{font-size:9px;min-height:14px}
+  .scene-top>span{white-space:normal}
+  .scene-top button{max-width:58%}
+  .modal-content .chapter-note{font-size:14px}
+  .strip svg{width:17%}
+}
+@media(max-height:430px) and (max-width:620px){
+  .tools{gap:3px}
+  .topbar{gap:6px}
+  .tools button{font-size:10px}
+  .topbar h1{font-size:14px}
+  .scores{font-size:10px}
+}
+@keyframes lift{to{transform:translateY(-7px)}}
+@keyframes rock{to{transform:rotate(6deg)}}
+@keyframes twitch{to{transform:rotate(-14deg)}}
+@keyframes stretch{to{transform:scaleY(.92)}}
+@keyframes glimmer{to{opacity:.76}}
+@keyframes flap{to{transform:scaleX(.76)}}
+@keyframes drift{to{transform:translate(5px,-5px)}}
+@media(prefers-reduced-motion:no-preference){
+  .scene :is(.hovering,.swing,.wag,.breathe,.shine,.flutter,.drift){
+    transform-box:fill-box;transform-origin:center;animation:lift 1.9s ease-in-out infinite alternate
+  }
+  .scene .swing{animation-name:rock;transform-origin:top}
+  .scene .wag{animation-name:twitch;transform-origin:left}
+  .scene .breathe{animation-name:stretch;transform-origin:bottom}
+  .scene .shine{animation:glimmer 1.4s ease-in-out infinite alternate}
+  .scene .flutter{animation:flap .8s ease-in-out infinite alternate}
+  .scene .drift{animation-name:drift}
+  body:is(.asleep,:has(dialog[open])) .scene *{animation-play-state:paused}
+}
+
+@media(max-width:650px) and (min-height:431px) and (max-height:675px){
+  .scene{bottom:23px}
+  .scene-bottom{bottom:1px}
+  .scene-bottom #zoom-out{position:absolute;left:0;top:0;transform:translateY(-100%);max-width:44%}
+  .stage:has(.zoomed) .scene-bottom{top:48px;bottom:auto}
+  .stage:has(.zoomed) #scene-label{visibility:hidden}
+  .scene-top button{font-size:11px;max-width:52%}
+  .scene-bottom>span{font-size:10px}
+}
+
+.lobby,#reference,#zoom-out{min-width:44px}
+@media(max-height:430px) and (min-width:460px){
+  .scene-bottom{inset:auto auto 1px 5px}
+  .scene-bottom span{font-size:9px;max-width:none;padding:2px 4px}
+  .stage:has(.zoomed) .scene-bottom{left:calc(100% + 9px);bottom:auto;top:0;width:65px}
+  .stage:has(.zoomed) #scene-label{visibility:hidden}
+  .scene-bottom #zoom-out{font-size:10px;max-width:100%;padding-inline:3px;margin:0;overflow-wrap:anywhere}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .scene .suspended>*{animation:lift 2s ease-in-out infinite alternate}
+}
+@media(max-height:430px) and (min-width:460px){
+  [data-phase=feedback] .message{overflow:auto;justify-content:safe center;min-height:0}
+}
+@media(min-width:880px){
+  .tools button{font-size:14px}
+  .footnote{font-size:12px}
+  .scene-top button,.scene-bottom button{min-width:82px}
 }

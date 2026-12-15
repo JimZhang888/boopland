@@ -1,0 +1,26 @@
+{
+  "description": "驾纸飞机借风穿星门，躲开弹幕，留好橡皮擦。",
+  "locales": {
+    "en": {
+      "description": "Ride the wind through star gates, dodge ink and save your erasers."
+    },
+    "ja": {
+      "description": "風に乗って星のゲートを抜けよう。インクをよけて消しゴムを温存！"
+    },
+    "ko": {
+      "description": "바람을 타고 별 문을 통과하세요. 잉크를 피하고 지우개는 아껴 두세요."
+    },
+    "fr": {
+      "description": "Filez dans le vent entre les étoiles. Évitez l’encre et gardez vos gommes."
+    },
+    "de": {
+      "description": "Flieg mit dem Wind durchs Sternentor. Weiche Tinte aus und spare Radierer."
+    },
+    "es": {
+      "description": "Cruza portales de estrellas con el viento. Esquiva la tinta y reserva tus gomas."
+    },
+    "pt-BR": {
+      "description": "Pegue o vento e passe pelos portais de estrelas. Desvie da tinta e poupe as borrachas."
+    }
+  }
+}

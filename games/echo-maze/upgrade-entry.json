@@ -1,0 +1,12 @@
+{
+  "description": "用三次回声带小蝙蝠飞出 60 座迷宫。再闯 18 关与每日洞穴，追萤火、穿涡洞、点亮晶石。",
+  "locales": {
+    "en": { "description": "Guide a bat through 60 mazes with three echoes each. Gather fireflies, warp through spirals and light crystals in 18 extra caves and a daily maze." },
+    "ja": { "description": "3回のこだまでコウモリを60の迷路から救おう。追加の18面と毎日の洞窟では、蛍を集め、渦を抜け、水晶を灯そう。" },
+    "ko": { "description": "메아리 세 번으로 박쥐를 이끌어 미로 60곳을 탈출하세요. 추가 18개 동굴과 매일 바뀌는 미로에서 반딧불을 모으고 소용돌이를 지나 수정을 밝혀 보세요." },
+    "fr": { "description": "Trois échos par labyrinthe pour guider une chauve-souris à travers 60 grottes. Dans les 18 défis et le dédale du jour, découvrez lucioles, spirales et cristaux." },
+    "de": { "description": "Führe eine Fledermaus mit je drei Echos durch 60 Labyrinthe. In 18 weiteren Höhlen und im Tagesrätsel warten Glühwürmchen, Wirbel und Kristalle." },
+    "es": { "description": "Guía al murciélago por 60 laberintos con tres ecos en cada uno. Descubre luciérnagas, espirales y cristales en 18 cuevas extra y el reto diario." },
+    "pt-BR": { "description": "Guie o morcego por 60 labirintos com três ecos em cada um. Descubra vaga-lumes, espirais e cristais em 18 cavernas extras e no desafio diário." }
+  }
+}

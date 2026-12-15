@@ -39,6 +39,7 @@ test('all six forms are reachable, heal, and unlock an invulnerable Kun with suc
   const g = quiet(); g.health = 2;
   for (let stage = 1; stage < 6; stage++) {
     while (g.xp < LittleKun.STAGES[stage].xp) g.eat(creature(g, 10));
+    if (stage === 2 || stage === 4) { assert.equal(g.status, 'choice'); assert.ok(g.choose(0)); }
     assert.equal(g.stage, stage); assert.ok(g.health >= 3); assert.equal(g.energy, 100);
   }
   assert.equal(g.status, 'won'); assert.ok(g.drainEvents().some(e => e.type === 'won'));
@@ -76,5 +77,81 @@ test('lobby contains one valid entry, seven localized cards and existing local a
   const entries = scope.window.GAME_LIST.filter(g => g.path === './games/little-kun/index.html'); assert.equal(entries.length, 1); const entry = entries[0];
   assert.equal(Object.keys(entry.locales).length, 7); assert.ok(fs.existsSync(path.join(root, entry.cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(!url.startsWith('/')); assert.ok(fs.existsSync(path.resolve(__dirname, url)), url); }
+  for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(!url.startsWith('/')); assert.ok(fs.existsSync(path.resolve(__dirname, url.split(/[?#]/)[0])), url); }
+});
+
+test('safe arrivals and no immediate harm at all camera sizes and six stages', () => {
+  let total=0;
+  for (const [w,h] of [[320,320],[430,830],[1300,430],[1280,720],[2100,710]]) {
+    for(let seed=1;seed<=40;seed++){
+      const g=new LittleKun(rng(seed)); g.setView(w,h); g.start();
+      for (const f of g.fish) assert.ok(Math.hypot(g.player.x-f.x,g.player.y-f.y)>=(g.relation(f)==='danger'?349.99:89.99));
+      assert.ok(g.fish.filter(f=>g.relation(f)==='food').length>=9);
+      advance(g,1.5); assert.equal(g.health,4);
+      LittleKun.STAGES.forEach(({radius},stage)=>{
+        g.stage=stage; g.player.radius=radius; g.won=stage===5;
+        for(let i=0;i<40;i++){
+          const f=g.spawn(), distance=Math.hypot(g.player.x-f.x,g.player.y-f.y);
+          assert.ok(distance>g.player.radius+f.radius*.55);
+          if (g.relation(f)==='danger') assert.ok(distance>=Math.max(350,230+radius+f.radius)-1e-6);
+          total++;
+        }
+      });
+    }
+  }
+  assert.equal(total,48000);
+});
+test('thresholds, generous bite and dash substeps at the 50 ms stall cap',()=>{
+  const g=quiet();
+  assert.equal(g.relation(creature(g,18*.91)),'food');
+  assert.equal(g.relation(creature(g,18*1.12)),'danger');
+  g.fish=[creature(g,10,23.6)];g.tick(1/120);assert.equal(g.eaten,0);
+  g.fish=[creature(g,10,23.4)];g.tick(1/120);assert.equal(g.eaten,1);
+  g.fish=[creature(g,6,34),creature(g,33,40)];g.player.vx=540;
+  g.ability();g.tick(.05,{x:1});assert.equal(g.eaten,2);assert.equal(g.health,4);
+});
+test('trait gates freeze time, reject bad choices and retain existing fish across changes',()=>{
+  const g=quiet();g.xp=47;g.fish=[creature(g,27)];g.eat(creature(g,10));
+  assert.equal(g.status,'choice');assert.ok(!g.choose(-1));assert.ok(!g.ability());g.resume();advance(g,.5);
+  assert.equal(g.time,0);assert.ok(g.choose(0));assert.ok(!g.choose(1));
+  assert.equal(g.fish[0].radius,27);advance(g,1);assert.equal(g.eaten,2);
+  g.xp=189;g.eat(creature(g,8));assert.ok(g.choose(1));assert.equal(g.breed,1);
+});
+test('silk fins pull at low speed, wings refund per catch, echo starts after dash, shell can recharge',()=>{
+  const silk=quiet(),plain=quiet();
+  silk.traits=[0];silk.fish=[creature(silk,12,83)];plain.fish=[creature(plain,12,83)];
+  advance(silk,.6);advance(plain,.6);assert.equal(silk.eaten,1);assert.equal(plain.eaten,0);
+  const g=quiet();g.traits=[1,3];g.ability();g.eat(creature(g,10));assert.equal(g.energy,79);assert.equal(g.pull().rate,6);
+  advance(g,.35);assert.equal(g.pull().rate,5);advance(g,.4);assert.equal(g.pull().rate,0);
+  const b=quiet();b.traits=[0];b.status='choice';b.choose(0);b.invulnerable=0;
+  b.fish=[creature(b,40)];b.tick(.01);assert.equal(b.health,4);assert.ok(!b.shell);
+  b.pearls=[{x:b.player.x,y:b.player.y,life:4}];b.tick(.02);assert.ok(b.shell);
+});
+test('regional stream can be crossed, and the shark commits to its telegraphed heading',()=>{
+  const g=quiet();g.stage=2;g.xp=48;g.tide=g.player.y-Math.sin(g.player.x/225)*50;
+  const x=g.player.x;advance(g,.5);assert.ok(g.player.x-x>40);assert.ok(g.inStream);
+  advance(g,1,{y:1});assert.ok(!g.inStream);
+  const q=quiet();q.time=9;q.stage=4;q.xp=190;const shark=creature(q,130,224);shark.rest=0;shark.species=5;q.fish=[shark];
+  q.tick(.02);assert.ok(shark.aim>0);advance(q,.6,{y:1});assert.equal(shark.x,q.player.x+224);
+  advance(q,.9,{y:1});assert.ok(shark.x<2450);assert.equal(q.health,4);
+});
+test('three local rare encounters, three distinct stamps and four migration endings',()=>{
+  for(let path=0;path<4;path++){
+    const g=quiet();
+    for(let sea=0;sea<3;sea++){
+      g.visitors();const star=g.fish.find(f=>f.rare===sea);assert.ok(star);assert.equal(g.relation(star),'food');
+      if(sea===1)g.ability();
+      g.eat(star);
+      while(g.status==='playing'&&!g.won)g.eat(creature(g,10));
+      if(sea<2)g.choose(sea===0?path>>1:path%2);
+    }
+    assert.equal(g.seals,7);assert.equal(g.breed,path);g.resume();g.fish=[];
+    g.ability();for(let i=0;i<6;i++)g.eat(creature(g,12));g.checkRoute();assert.equal(g.route,0);
+    g.eat({...creature(g,12),rare:0});g.checkRoute();assert.equal(g.route,1);
+    g.eat({...creature(g,12),rare:1});g.checkRoute();assert.equal(g.route,1);
+    g.tide=g.player.y;advance(g,2.1);assert.equal(g.route,2);
+    g.ability();g.eat({...creature(g,12),rare:2});g.checkRoute();assert.equal(g.route,2);
+    g.eat({...creature(g,12),rare:2});g.checkRoute();assert.equal(g.status,'home');
+    g.resume();assert.equal(g.status,'playing');assert.equal(g.route,3);
+  }
 });

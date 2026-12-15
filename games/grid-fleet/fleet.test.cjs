@@ -103,3 +103,85 @@ test('computer wins immediately on its final hit, never shoots twice at a cell a
   assert.equal(game.fire(0), null);
   assert.equal(game.reply(), null);
 });
+
+test('all charts handle every shape, rotation and anchor including blocked squares', () => {
+  for (const b of engine.boards) {
+    const random = seeded(771 + b.size);
+    for (let k=0; k<500; k++) assert.ok(b.valid(b.randomFleet(random)));
+    const f=b.randomFleet(random);
+    for (const [i,forms] of b.forms.entries()) {
+      for (const [r,offsets] of forms.entries()) for (let c=0;c<b.size*b.size;c++) {
+        const cells=offsets.map(([x,y])=>c+x+y*b.size);
+        const crosses=offsets.some(([x,y])=>c%b.size+x<0 || c%b.size+x>=b.size || Math.floor(c/b.size)+y>=b.size);
+        const collision=f.some((s,j)=>j!==i && b.body(s,j).some(x=>cells.includes(x)));
+        const expect=crosses?'edge':cells.some(x=>b.rocks.includes(x))?'rock':collision?'overlap':'ok';
+        assert.equal(b.placement(f,i,c,r),expect);
+        if (!crosses) assert.equal(new Set(b.footprint(i,c,r)).size,b.lengths[i]);
+      }
+      assert.equal(b.placement(f,i,0,forms.length),'edge');
+      for (let k=0;k<4;k++) {
+        const next=b.rotate(f,i);
+        if (next) f[i]=next;
+        assert.ok(b.valid(f));
+      }
+    }
+    const g=b.createMatch(f,f);
+    for (const c of b.rocks) assert.equal(g.fire(c),null);
+  }
+});
+
+test('every puzzle fits its clues, wins exactly once and preserves its public line totals',()=>{
+  for (const [map,ships,start] of engine.puzzles) {
+    const b=engine.boards[map], f=ships.map(([bow,r])=>({bow,r}));
+    const g=b.createMatch(f,f,true);
+    const last=f.flatMap(b.body).filter(c=>!start.includes(c));
+    const total=last.length;
+    start.forEach(c=>assert.ok(g.fire(c)));
+    assert.equal(g.winner,null);
+    for (const [k,c] of last.entries()) {
+      const {rows,cols}=engine.remaining(b,f,g.history(0));
+      for (const counts of [rows,cols]) assert.equal(counts.reduce((s,v)=>s+v,0),total-k);
+      assert.ok(rows[Math.floor(c/b.size)]&&cols[c%b.size]);
+      const history=g.history(0);
+      f.forEach((s,i)=>{
+        const actual=b.body(s,i);
+        const candidates=b.fits(history,i,{rows,cols});
+        if (actual.every(x=>history.some(p=>p.cell===x))) assert.equal(candidates.length,0);
+        else assert.ok(candidates.some(p=>p.bow===s.bow&&p.r===s.r));
+        assert.ok(candidates.every(p=>!history.some(h=>h.kind==='miss'&&p.cells.includes(h.cell))));
+      });
+      assert.ok(g.fire(c));
+      assert.equal(g.fire(c),null);
+    }
+    assert.equal(g.winner,0);
+  }
+});
+
+test('both sides obey the same rules. All AI levels use only public reports on each chart',()=>{
+  const rand=seeded(734184);
+  for (const [m,b] of engine.boards.entries()) {
+    for (const skill of [0,1,2]) {
+      const turns=[];
+      for (let k=0; k<80; k++) {
+        const f=b.randomFleet(rand);
+        const a=b.createMatch(f,b.randomFleet(rand)), twin=b.createMatch(b.randomFleet(rand),f);
+        const trial=rand();
+        a.play(0,b.water[0]);twin.play(0,b.water[0]);
+        assert.equal(a.reply(()=>trial,skill).cell,twin.reply(()=>trial,skill).cell);
+        while (a.winner===null) {
+          const p=a.turn, log=a.history(p);
+          const roll=rand();
+          const c=b.chooseShot(log,()=>roll,skill);
+          assert.ok(b.water.includes(c)&&!log.some(r=>r.cell===c));
+          const next=p===1?a.reply(()=>roll,skill):a.play(0,c);
+          assert.equal(next.cell,c);
+          assert.ok(Object.isFrozen(next));
+          assert.equal(a.play(p,c),null);
+        }
+        assert.equal(a.history(a.winner).filter(r=>r.kind==='sunk').length,b.names.length);
+        turns.push(a.history(a.winner).length);
+      }
+      console.log(JSON.stringify({map:m,skill,games:turns.length,averageWinnerTurns:turns.reduce((a,c)=>a+c,0)/turns.length}));
+    }
+  }
+});

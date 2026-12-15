@@ -30,9 +30,9 @@
     get done() { return this.entries.size === lines.length; }
     get total() { return [...this.entries.values()].reduce((sum, n) => sum + n, 0); }
     get canRoll() { return !this.done && this.rolls < 3 && !this.held.every(Boolean); }
-    roll() {
+    roll(row) {
       if (!this.canRoll) return false;
-      this.dice = this.held.map((keep, i) => keep ? this.dice[i] : this.draw());
+      this.dice = this.held.map((keep, i) => keep ? this.dice[i] : row ? row[i] : this.draw());
       this.rolls++;
       return true;
     }

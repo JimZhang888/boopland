@@ -117,3 +117,108 @@ test('six lots reconcile to cash and appraised value under 256 replayable biddin
   }
 });
 
+
+test('every physical clue has text in all languages and every document has one correct appraisal',()=>{
+  let words;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'text.js'),'utf8'),{BooplandI18n:{register(_,m){words=m}}});
+  assert.equal(Object.keys(words).length,8);
+  for(const lexicon of Object.values(words)){
+    assert.deepEqual(Object.keys(lexicon).sort(),Object.keys(words.en).sort());
+    for(const item of A.catalogue)for(const suffix of ['','_0','_1','_2']) assert.ok(lexicon[item.id+suffix]);
+  }
+  const conditions=[ [4,-8],[-4,-12],[-4,4],[-8,-12],[4,-8],[-8,4],[-4,4],[4,-8],[-8,4],[-4,-8],[-4,4],[4,-8] ];
+  for(const [i,item] of A.catalogue.entries())assert.deepEqual([...item.changes.slice(1)],conditions[i]);
+  for(let d=0;d<5;d++)for(let code=0;code<25;code++){
+    const s=A.create(d,code);
+    let matches=0;
+    for(const [i,item] of s.items.entries()){
+      s.index=i;
+      let delta=0;
+      if(d){
+        const [a,b,c]=item.seals;
+        const pairs=Number(a===b)+Number(a===c)+Number(b===c);
+        const match=[null,a===c,pairs===1,pairs===0,pairs===0||pairs===3][d];
+        matches+=Number(match);delta=match?16:-16;
+        assert.equal(delta,item.origin);
+      }
+      const [mark,wear,repair]=item.changes;
+      const appraisal=item.base+mark+wear+repair+delta;
+      assert.equal(A.valueOf(item),appraisal);
+      assert.equal(new Set(A.options(s)).size,3);
+      assert.ok(A.options(s).includes(appraisal));
+    }
+    assert.equal(matches,d?3:0);
+  }
+});
+test('actual limits stay inside the inferred bounds, all turns restore, and the hypothetical winning bid reconciles',()=>{
+  let turns=0;
+  for(let d=0;d<5;d++)for(let code=0;code<25;code++){
+    const s=A.create(d,code);
+    s.contract=code%2;
+    const check=()=>{
+      const copy=A.restore(JSON.parse(JSON.stringify(A.pack(s))));
+      assert.deepEqual(copy,s);
+      turns++;
+    };
+    while(s.phase!=='summary'){
+      s.estimate=A.options(s)[(code+s.index)%3];
+      check(); A.start(s);
+      while(s.phase==='bid'){
+        check();
+        for(const actor of [1,2]){
+          const [lo,hi]=A.range(s,actor);
+          const cap=A.limit(s,actor);
+          assert.ok(lo<=cap&&cap<=hi,[d,code,s.index,actor,lo,cap,hi].join(','));
+        }
+        if(s.turn)A.computer(s);
+        else if((code+s.index)%3===0||!A.act(s,0,'raise'))A.act(s,0,'pass');
+      }
+      check();
+      const sale=s.sales.at(-1);
+      if(sale.buyer===0)assert.equal(A.winningBid(s,sale),sale.price);
+      A.next(s);
+    }
+    check();
+    for(let a=0;a<3;a++)assert.equal(s.funds[a],A.days[d].funds[a]-s.sales.reduce((sum,r)=>sum+(r.buyer===a?r.price:0),0));
+  }
+  console.log('Transcript checkpoints:',turns);
+});
+test('damaged progress cannot skip lots, falsify estimates, or exceed control bounds',()=>{
+  const saved=A.pack(A.create(1,2));
+  for(const input of [null,{},5,{day:-1},{day:5},{contract:2},{code:25},{code:'1'},{phase:'summary'},{moves:[[999,0,-1]]},{moves:[[null,11,-1]]},{moves:[[null,-1,-1]]},{moves:Array(7).fill([null,0,-1])}]){
+    assert.equal(A.restore(input),null);
+    if(input&&Object.keys(input).length)assert.equal(A.restore({...saved,...input}),null);
+  }
+});
+test('both commission paths are feasible and every sale day admits a three-seal finish',()=>{
+  let paths=0;
+  function search(s){
+    if(s.phase==='summary'){
+      paths++;
+      const r=A.ledger(s);
+      return [r.bonus>0,r.badges.every(Boolean)];
+    }
+    s.estimate=A.valueOf(A.current(s));
+    A.start(s);
+    const possible=[false,false];
+    for(const buy of [false,true]){
+      const next={...s,active:[...s.active],funds:[...s.funds],events:[],sales:[...s.sales]};
+      while(next.phase==='bid'){
+        if(next.turn)A.computer(next);
+        else if(!buy||!A.act(next,0,'raise'))A.act(next,0,'pass');
+      }
+      if(buy&&next.leader!==0)continue;
+      A.next(next);
+      const result=search(next);
+      for(let j=0;j<2;j++)possible[j] ||= result[j];
+    }
+    return possible;
+  }
+  for(let day=0;day<5;day++)for(let code=0;code<25;code++){
+    const pair=A.create(day,code),trio=A.create(day,code);
+    trio.contract=1;
+    const a=search(pair),b=search(trio);
+    assert.ok(a[0]&&b[0]&&(a[1]||b[1]),[day,code].join(':'));
+  }
+  console.log('Legal buy-or-pass routes:',paths);
+});

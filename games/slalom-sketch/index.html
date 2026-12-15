@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f1e8">
   <title data-i18n="slalom.title">山道速降</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -19,61 +19,72 @@
     <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
     <symbol id="left-arrow" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
     <symbol id="right-arrow" viewBox="0 0 24 24"><path d="m13 5 7 7-7 7m7-7H4"/></symbol>
-    <symbol id="route-one" viewBox="0 0 51 46"><path d="M12 6c22-4 40 6 20 13S2 29 16 34s21 0 21 7"/><circle cx="12" cy="6" r="2.7"/><path class="dot" d="m34 39 3 4 3-4"/></symbol>
-    <symbol id="route-two" viewBox="0 0 51 46"><path d="M33 5C7 6 5 11 29 16s17 8-4 10-19 8 1 10l5 4"/><circle cx="33" cy="5" r="2.7"/><path class="dot" d="m27 41 5 1-1-5"/></symbol>
-    <symbol id="route-three" viewBox="0 0 51 46"><path d="M12 6c28-2 38 3 19 11S8 25 23 28s16 4 5 8l-5 5"/><circle cx="12" cy="6" r="2.7"/><path class="dot" d="m23 37-1 5 5-1"/></symbol>
+    <symbol id="ghost" viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11l-4-4-4 4-4-4z"/><path d="M9 9v2m6-2v2"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12q0 12-6 12T6 3ZM6 5H2q0 6 6 6m10-6h4q0 6-6 6m-4 4v5m-5 1h10"/></symbol>
+    <symbol id="day" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
   </defs></svg>
   <main class="shell">
     <header class="mast">
       <div class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#mountains"/></svg>
-        <div><p data-i18n="slalom.discipline">单人滑雪计时赛</p><h1 data-i18n="slalom.title">山道速降</h1></div>
+        <div><p data-i18n="slalom.discipline"></p><h1 data-i18n="slalom.title">山道速降</h1></div>
       </div>
+      <button id="help" data-i18n-label="slalom.help">?</button>
       <a class="back" href="../../games.html"><svg class="icon"><use href="#left-arrow"/></svg><span data-i18n="common.back">返回大厅</span></a>
     </header>
     <div class="spread">
       <section class="race">
         <div class="hud">
-          <div class="stat timer"><svg class="icon"><use href="#clock"/></svg><div><span data-i18n="slalom.time">滑行用时</span><strong id="time">00:00.00</strong></div></div>
-          <div class="stat"><div><span data-i18n="slalom.gates">已穿旗门</span><strong id="gates">0 / 6</strong></div></div>
-          <div class="stat"><div><span data-i18n="slalom.penalty">罚秒</span><strong id="penalty">+0 s</strong></div></div>
+          <div class="stat timer"><svg class="icon"><use href="#clock"/></svg><div><span data-i18n="slalom.time"></span><strong id="time">00:00.00</strong></div></div>
+          <div class="stat"><div><span data-i18n="slalom.gates"></span><strong id="gates">0 / 6</strong></div></div>
+          <div class="stat"><div><span data-i18n="slalom.penalty"></span><strong id="penalty">+0 s</strong></div></div>
           <button id="pause" class="pause" disabled data-i18n-label="slalom.pause" data-i18n-title="slalom.pause"><svg class="icon"><use href="#pause-icon"/></svg></button>
         </div>
         <div class="slope">
-          <canvas id="scene" data-i18n-label="slalom.canvas" role="img"></canvas>
-          <div id="feedback" role="status" class="feedback"></div>
-          <div id="overlay" hidden>
-            <section class="slip" aria-labelledby="state-title">
-              <svg class="slip-icon icon"><use href="#flag"/></svg>
-              <h2 id="state-title"></h2>
-              <span id="course-state"></span>
-              <strong id="total" hidden></strong>
-              <p id="breakdown" hidden></p>
-              <div class="actions"><button id="resume" class="primary"></button><button id="secondary" class="secondary"></button></div>
-            </section>
-          </div>
+          <canvas id="scene" data-i18n-label="slalom.canvas" role="img" tabindex="-1"></canvas>
+          <div class="signs"><span id="forecast"></span><span id="velocity"></span></div>
+          <div class="feedback" role="status"><span id="split"></span><span id="feedback"></span></div>
         </div>
         <div class="edges">
-          <button class="edge" data-dir="-1" data-i18n-label="slalom.left"><svg class="icon"><use href="#left-arrow"/></svg><span data-i18n="slalom.left">左压刃</span></button>
-          <span id="steer-note" data-i18n="slalom.steer">长按转弯，松开回正</span>
-          <button class="edge" data-dir="1" data-i18n-label="slalom.right"><span data-i18n="slalom.right">右压刃</span><svg class="icon"><use href="#right-arrow"/></svg></button>
+          <button class="edge" data-dir="-1" data-i18n-label="slalom.left"><svg class="icon"><use href="#left-arrow"/></svg><span data-i18n="slalom.left"></span></button>
+          <button class="edge" data-dir="0" data-i18n="slalom.brake"></button>
+          <button class="edge" data-dir="1" data-i18n-label="slalom.right"><span data-i18n="slalom.right"></span><svg class="icon"><use href="#right-arrow"/></svg></button>
         </div>
       </section>
       <aside class="course-paper">
-        <div class="panorama"><img src="ridge.svg" alt=""></div>
-        <div class="side-content">
-          <h2 class="courses-title"><svg class="icon"><use href="#flag"/></svg><span data-i18n="slalom.courses">选择赛道</span></h2>
-          <div id="routes" role="group" data-i18n-label="slalom.courses"></div>
-          <select id="mobile-route" data-i18n-label="slalom.courses"></select>
-          <p id="lesson"></p>
-          <div class="best"><span><svg class="icon"><use href="#watch"/></svg><span data-i18n="slalom.best">个人最佳</span></span><strong id="best">—</strong></div>
+        <div id="modes">
+          <button data-event="solo"><svg class="icon"><use href="#flag"/></svg><span data-i18n="slalom.solo"></span></button>
+          <button data-event="cup"><svg class="icon"><use href="#cup"/></svg><span data-i18n="slalom.cup"></span></button>
+          <button data-event="daily"><svg class="icon"><use href="#day"/></svg><span data-i18n="slalom.daily"></span></button>
+        </div>
+        <div class="nav">
+          <button id="prev" data-i18n-label="slalom.prev">‹</button>
+          <button id="choose" data-i18n-label="slalom.courses"><span id="track"></span><small id="note"></small></button>
+          <button id="next" data-i18n-label="slalom.next">›</button>
+        </div>
+        <div class="atlas">
+          <svg id="map" viewBox="0 0 300 108" aria-hidden="true"></svg>
+          <div id="targets"></div>
+        </div>
+        <div class="tips"><p id="steer-note" data-i18n="slalom.steer"></p><p id="lesson"></p></div>
+        <div class="best"><span><svg class="icon"><use href="#watch"/></svg><span data-i18n="slalom.best"></span></span><strong id="best">—</strong><small id="storage"></small></div>
+        <div class="launch">
+          <button id="show-ghost" data-i18n-label="slalom.shadow" data-i18n-title="slalom.shadow"><svg class="icon"><use href="#ghost"/></svg></button>
           <button id="go" class="primary"><span></span><svg class="icon"><use href="#right-arrow"/></svg></button>
         </div>
       </aside>
+      <div id="overlay" hidden>
+        <section class="slip" role="dialog" aria-labelledby="state-title">
+          <header><img src="racer.webp" alt=""><div><h2 id="state-title"></h2><p id="course-state"></p></div><button id="close" data-i18n-label="slalom.close">×</button></header>
+          <div id="content"></div>
+          <div class="actions"><button id="resume" class="primary"></button><button id="restart"></button><button id="secondary"></button></div>
+        </section>
+      </div>
     </div>
   </main>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
+  <script src="records.js"></script>
   <script src="scene.js"></script>
   <script src="game.js"></script>
 </body>

@@ -22,7 +22,7 @@
     <section class="workspace">
       <div class="notebook">
         <div class="dashboard">
-          <button id="courses" class="course-button"><span class="course-number" id="level-number">01</span><span><small data-i18n="driver.course">驾驶练习</small><b id="level-name"></b></span><span class="chevron" aria-hidden="true">⌄</span></button>
+          <button id="courses" class="course-button"><span class="course-number" id="level-number">01</span><span><small id="mode"></small><b id="level-name"></b></span><span class="chevron" aria-hidden="true">⌄</span></button>
           <div class="stats"><div><small data-i18n="driver.time">用时</small><b id="timer">00:00</b></div><div><small data-i18n="driver.hits">碰撞</small><b id="hits">0 <em>/ 5</em></b></div></div>
           <button id="restart" class="icon-button" data-i18n-label="driver.restart">↺</button>
           <button id="pause" class="icon-button" data-i18n-label="driver.pause">Ⅱ</button>
@@ -30,21 +30,21 @@
         <div class="stage" id="stage">
           <p class="mission-note" id="pocket-note"></p>
           <canvas id="game" role="img" tabindex="0" data-i18n-label="driver.canvas" data-i18n="driver.canvas">俯视停车练习场</canvas>
+          <canvas width="428" height="168" id="scope" aria-hidden="true" hidden></canvas>
+          <p id="aux-tip" aria-hidden="true"></p>
           <div id="toast" class="toast" role="status" hidden></div>
-          <div class="stage-caption" aria-hidden="true"><span>BOOPLAND MOTOR CLUB</span><span id="sheet-number">PRACTICE / 01</span></div>
-          <section id="overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title">
-            <div class="overlay-card">
-              <button id="close-overlay" class="close-button icon-button" data-i18n-label="driver.close">×</button>
-              <div id="overlay-art" class="overlay-art" aria-hidden="true">P</div>
-              <p id="overlay-kicker" class="kicker"></p>
-              <h2 id="overlay-title"></h2>
-              <p id="overlay-description" class="overlay-description"></p>
-              <div id="overlay-content"></div>
-              <div class="overlay-actions"><button id="primary-action" class="primary"></button><button id="secondary-action" class="secondary" hidden></button></div>
-            </div>
-          </section>
+        </div>
+        <div class="instruments">
+          <button id="precise" aria-pressed="false"><span aria-hidden="true">45°</span> <span data-i18n="driver.precise"></span></button>
+          <div class="meter"><strong id="range"></strong><span id="yaw"></span></div>
+          <button id="line" aria-pressed="true"></button>
         </div>
         <div class="driving-status"><span class="status-dot" id="status-dot"></span><span id="driving-tip" role="status"></span><div class="hold-track" aria-hidden="true"><i id="hold-progress"></i></div></div>
+        <section id="replay" hidden>
+          <button id="exit-replay" class="secondary" data-i18n="driver.close"></button>
+          <input type="range" min="0" step="1" id="scrub" data-i18n-label="driver.review">
+          <output id="readout"></output>
+        </section>
         <footer class="controls">
           <div class="steering controls-group">
             <button class="drive-button" data-control="left" data-i18n-label="driver.left"><span aria-hidden="true">↶</span><small>A / ←</small></button>
@@ -53,29 +53,41 @@
           </div>
           <div class="speedometer"><strong><b id="speed">0</b><small>km/h</small></strong><span id="gear">N</span></div>
           <div class="pedals controls-group">
-            <button class="drive-button reverse" data-control="reverse" data-i18n-label="driver.reverse"><span data-i18n="driver.reverse">倒车</span><small>S / ↓</small></button>
-            <button class="drive-button brake" data-control="brake" data-i18n-label="driver.brake"><span data-i18n="driver.brake">刹车</span><small>SPACE</small></button>
-            <button class="drive-button accelerator" data-control="forward" data-i18n-label="driver.forward"><span data-i18n="driver.forward">前进</span><small>W / ↑</small></button>
+            <button class="drive-button reverse" data-control="reverse" data-i18n-label="driver.reverse"><span data-i18n="driver.pedalR">倒车</span><small>S / ↓</small></button>
+            <button class="drive-button brake" data-control="brake" data-i18n-label="driver.brake"><span data-i18n="driver.pedalBrake">刹车</span><small>SPACE</small></button>
+            <button class="drive-button accelerator" data-control="forward" data-i18n-label="driver.forward"><span data-i18n="driver.pedalD">前进</span><small>W / ↑</small></button>
           </div>
         </footer>
       </div>
       <aside class="field-notes">
         <div class="tape" aria-hidden="true"></div>
-        <p class="note-eyebrow">DRIVER'S NOTEBOOK</p>
+        <p class="note-eyebrow" data-i18n="driver.allCourses"></p>
         <img class="note-car" src="./olive.webp" alt="">
         <h2 data-i18n="driver.noteTitle">慢一点，稳一点。</h2>
         <p id="mission-note" class="mission-note"></p>
         <div class="note-divider"></div>
         <p class="note-label" data-i18n="driver.target">本关目标</p>
-        <ul class="checklist"><li data-i18n="driver.check1">完整停进绿色车位</li><li data-i18n="driver.check2">车头对齐车位箭头</li><li data-i18n="driver.check3">松开油门，停稳 1.2 秒</li></ul>
+        <ul class="checklist"><li id="task">完整停进绿色车位</li><li data-i18n="driver.check2">车头对齐车位箭头</li><li data-i18n="driver.check3">松开油门，停稳 1.2 秒</li></ul>
         <p class="par-note" id="par-note"></p>
         <div class="note-divider"></div>
-        <div class="progress-heading"><span data-i18n="driver.license">老司机进度</span><b id="total-stars">0 / 24 ★</b></div>
+        <div class="progress-heading"><span data-i18n="driver.license">老司机进度</span><b id="total-stars">0 / 60 ★</b></div>
         <div id="level-list" class="level-list"></div>
-        <p class="note-foot" data-i18n="driver.noteFoot">每一次调整，都离刚刚好更近。</p>
+        <p id="personal" class="note-foot"></p>
       </aside>
     </section>
-    <p class="page-foot"><span data-i18n="driver.footnote">把方向握在手里，把日子停在喜欢的位置。</span><span class="keyboard-tip" data-i18n="driver.shortcuts">P 暂停 · R 重来</span></p>
+    <p class="page-foot"><span data-i18n="driver.drag">把方向握在手里，把日子停在喜欢的位置。</span><span class="keyboard-tip" data-i18n="driver.shortcuts">P 暂停 · R 重来</span></p>
+
+          <section id="overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+            <div class="overlay-card">
+              <button id="close-overlay" class="close-button icon-button" data-i18n-label="driver.close">×</button>
+              <div id="overlay-art" class="overlay-art" aria-hidden="true">P</div>
+              <p id="overlay-kicker" class="kicker"></p>
+              <h2 id="overlay-title"></h2>
+              <p id="overlay-description" class="overlay-description"></p>
+              <div id="overlay-content"></div>
+              <div class="overlay-actions"><button id="review" class="secondary" data-i18n="driver.review" hidden></button><button id="primary-action" class="primary"></button><button id="secondary-action" class="secondary" hidden></button></div>
+            </div>
+          </section>
   </main>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>

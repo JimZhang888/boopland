@@ -25,10 +25,20 @@
       <path fill="${colors[index]}" d="M10 79c1-23 16-25 29-25s31 1 32 25"/>
       <path fill="#ead9bb" d="M20 29C18 10 57 9 60 31l-2 12c-3 20-34 19-37 0Z"/>
       ${hair[index]}<path d="${creases[index]}" stroke="#e3d4b6" stroke-width=".9" opacity=".6"/>
-      <path d="M29 36v3m20-4v3m-14 9c3 3 6 3 10-1"/>
+      <path d="M21 35q-6-3-4 4t6 5m36-9q6-4 4 3t-5 5" fill="#f0cfa6"/>
+      <path d="M22 44q8 10 19 10 10 0 16-11-2 14-17 14T22 44Z" fill="#cd967c" stroke="none" opacity=".4"/>
+      <g class="eyes" fill="#4f4135"><ellipse cx="30" cy="38" rx="1.2" ry="2"/><ellipse cx="49" cy="38" rx="1.2" ry="2"/></g>
+      <path class="smile" d="m35 47c3 3 6 3 10-1"/>
+      <path class="worry" d="m35 49q4-5 9 0"/>
+      <path class="delighted" d="m34 46q5 10 12 0Z" fill="#ad5a3b"/>
+      <path d="m43 52 3-1m-13-9 1-1m12 1 2-1" stroke="#ad7654" opacity=".4"/>
+      <path d="M13 79q1-17 15-20l9 20m28-1q-1-14-14-19l-8 20" fill="#ffffff" opacity=".23" stroke="none"/>
       <path d="M28 33q2-2 4-1m14 0q3-1 5 1m-12 6-1 3h2" stroke="#8b7962" stroke-width=".9"/>
       <path stroke="#c49481" stroke-width="3" opacity=".5" d="m24 43 5 1m22-1 5-1"/>
       <path d="m31 59 9 9 9-10m-8 10v11"/><path d="M20 73q3-7 7-8m27 0q6 3 8 9" stroke="#f1e5ca" stroke-width="1" stroke-dasharray="2 2"/>
+      ${index === 2 ? '<path fill="#e5ad55" d="M13 25q1-19 24-19t27 18l-2 4q-16-7-47 2Z"/><path d="M24 21q1-7 6-9m3 8 5-10m5 9 2-7m11 9-3-7M21 29q3 22 15 26M58 30q-1 17-14 26"/><path d="M16 23q23-6 44-2" stroke="#ffedaf"/>' : ''}
+      ${index === 5 ? '<path fill="#d99f62" d="m23 60 5-4q12 7 24 0l6 5q-16 15-35-1Z"/><path d="m26 61q13 9 28-1" stroke="#ffe0b2" stroke-dasharray="1 3"/>' : ''}
+      ${index === 1 || index === 4 ? '<path d="m23 19 5 4 6-6" stroke="#c54f35" stroke-width="3"/><path d="M22 43v3m35-3v3" stroke="#fff0c6"/>' : ''}
       ${index === 3 ? '<path d="M24 33h13v10H24Zm20 0h13v10H44Zm-7 4h7"/>' : ''}
     </svg>`;
   }
@@ -44,11 +54,25 @@
         <g class="brown-spots" fill="#bc955c" stroke="none" opacity=".45"><ellipse cx="115" cy="132" rx="6" ry="3"/><ellipse cx="155" cy="112" rx="4" ry="2"/><ellipse cx="224" cy="126" rx="7" ry="4"/><ellipse cx="238" cy="171" rx="4" ry="3"/><ellipse cx="137" cy="179" rx="7" ry="3"/><ellipse cx="179" cy="165" rx="5" ry="3"/><ellipse cx="198" cy="193" rx="5" ry="2"/></g>
         <path d="M96 147q-2 9 5 16m3 4 5 3m7 6 5 2m132-55 7 5m2 4 2 4m-69 61 16-3" stroke="#af8a5c" stroke-width="1" opacity=".55"/>
         <path class="spread-swirl" d="M180 150c27 19 65-3 47-22-24-27-98-16-105 13-10 41 109 57 141 15" stroke="#c1a672" opacity=".65"/>
+        <g fill="#9f5019" stroke="none" opacity=".34">${Array.from({length:49},(_,i)=>{
+          const a=i*2.4,r=Math.sqrt(i+1)*.137;
+          return '<ellipse cx="'+(180+104*r*Math.cos(a))+'" cy="'+(150+59*r*Math.sin(a))+'" rx="'+(1+i%5*.55)+'" ry="'+(1+i%4*.44)+'"/>';
+        }).join('')}</g>
+        <path d="M87 149Q99 91 199 99M121 194q88 33 150-29" opacity=".7" stroke="#ffe8a7" stroke-width="3"/>
         <g class="topping topping-0" transform="translate(101 106) scale(1.92 1.2)">${paths[0]}</g>
         <g class="topping topping-2" transform="translate(179 109) scale(1.7 1.12)">${paths[2]}</g>
         <g class="topping topping-1" transform="translate(161 143) rotate(-8) scale(1.6 1.03)">${paths[1]}</g>
         <g class="topping topping-3" transform="translate(130 140) rotate(-10) scale(1.5 .8)">${paths[3]}</g>
-        <g class="topping topping-4" stroke="#6f8657" stroke-width="3.5"><path d="m120 145 4 3m39-19 4-3m53 28 4 3m-45 23 3-3m-36-13 4 2m76-31 4-3m-29 56 5-1"/></g>
+        <g class="topping topping-4" stroke="#637838" stroke-width="4.5">
+        <g fill="#b3c963" stroke="#596d34" stroke-width="1.1">${[[102,146],[127,170],[215,118],[151,143],[201,184],[242,149],[136,115],[249,172],[174,178],[214,159]].map(([x,y])=>'<path d="M'+x+' '+y+'l7-3 2 6-6 3Z"/>').join('')}</g><path d="m120 145 4 3m39-19 4-3m53 28 4 3m-45 23 3-3m-36-13 4 2m76-31 4-3m-29 56 5-1"/></g>
+      </g>
+      <g class="turner" stroke="#634832" stroke-linejoin="round" stroke-width="1.7">
+        <path d="M266 126q5-10 18-12l-5-7-41 7 16 29 16-6Z" fill="#815434" opacity=".28" stroke="none"/>
+        <path d="M284 91l-29 16q-14-3-24 7l18 25q15-1 16-19l28-19Z" fill="#ded9bd"/>
+        <path d="m243 114 10-4m-6 9 10-5m-6 10 9-5m-5 10 6-4" stroke="#97836b" stroke-width="3"/>
+        <path d="M271 99l50-34q9-6 14 0t-3 13l-52 33Z" fill="#a95332"/>
+        <path d="M277 100l43-29m-36 34 37-25" stroke="#f5c08c" stroke-width="1.4"/>
+        <circle cx="328" cy="72" r="2.4" fill="#ffd994"/>
       </g>
       <g class="wrapped-art"><image href="wrap.webp" x="110" y="66" width="140" height="146"/></g>
       <g class="empty-art" stroke="#7a836c" opacity=".7"><path d="M170 139h20m-10-10v20"/><ellipse cx="180" cy="139" rx="29" ry="19" stroke-dasharray="3 5"/></g>
@@ -56,5 +80,32 @@
       <g class="burn-marks" stroke="#58584b" stroke-width="3"><path d="m148 131 12 10m0-12-11 13m44-7 12 10m0-12-11 13m-34 23c8-10 18-9 28-2"/></g>
     </svg>`;
   }
-  window.PancakeArt = { ingredient, guest, pan };
+  function tool(kind) {
+    const drawing = {
+      tea: `<ellipse cx="33" cy="40" rx="24" ry="5" fill="#d8bb8c"/>
+        <path d="M49 19q16-4 8 9-3 5-11 4" stroke-width="3"/>
+        <path d="M12 16q1 23 13 24h12q12-3 13-24" fill="#98b2a2"/>
+        <ellipse cx="31" cy="16" rx="19" ry="5.7" fill="#fcf2df"/>
+        <ellipse cx="31" cy="17" rx="15" ry="3.3" fill="#c48944"/>
+        <path d="M21 18q7-3 14-2m-14 8q-1 10 7 12" stroke="#fff3ce" stroke-width="2"/>
+        <path d="M26 12q4-3 1-6t2-5m6 10q4-3 1-6" stroke="#9e8065"/>
+        <path d="M33 30q3-7 9-5-2 8-9 5t3 5" fill="#e7e6c6"/>`,
+      heat: `<path d="M11 22l4 15q16 8 36 0l3-15" fill="#bb764b"/>
+        <path d="M10 18Q0 16 4 24l7 2m42-8q12-4 8 4l-8 4" stroke-width="3"/>
+        <ellipse cx="32" cy="20" rx="24" ry="12" fill="#58473a"/>
+        <ellipse cx="32" cy="19" rx="20" ry="9" fill="#eab762"/>
+        <path d="M16 20q1-7 17-7m-1 13q10 0 15-5" stroke="#fff0bf"/>
+        <path d="M21 17l2 1m11 3h3m-11 1 1 1m12-7 2 1"/>
+        <circle cx="32" cy="35" r="8" fill="#fdf3dd"/>
+        <path d="m32 35 3-4m-8 3q4-8 10-3" stroke="#bb4c31" stroke-width="2"/>`,
+      ladle: `<path d="M8 17l5 24 36 1 6-23" fill="#9ba880"/>
+        <path d="m15 23 3 14m1-13 2 14m24-14-2 15" stroke="#627852"/>
+        <path d="M10 18 7 8l41 1 6 10" fill="#bdc7a8"/>
+        <path d="m7 9 1-4 41 1-1 4M6 17h50v6L6 22Z" fill="#f2dc9f"/>
+        <path d="M13 16q5-11 13-1 1-8 9-4t12 5" fill="#db9a4d"/>
+        <path d="M33 26q-8-1-8 6t9 6q6-2 4-8m-9-3 4-2-2-2m4 10 3-3 3 3" stroke="#fff2cb" stroke-width="2"/>`
+    };
+    return `<svg class="gear-art" viewBox="0 0 64 48" fill="none" stroke="#654c36" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${drawing[kind]}</svg>`;
+  }
+  window.PancakeArt = { ingredient, guest, pan, tool };
 })();

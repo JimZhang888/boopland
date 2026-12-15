@@ -1,0 +1,12 @@
+{
+  "description": "为六间客房排房，改造天窗与暖炉，留住熟客，迎接周末账单。",
+  "locales": {
+    "en": { "description": "Fill six rooms, fit skylights and stoves, and win over regulars before the rent comes due." },
+    "ja": { "description": "六室の宿で部屋を割り振り、天窓やストーブを設置。常連を増やして週末の家賃を払おう。" },
+    "ko": { "description": "여섯 객실을 배정하고 천창과 난로를 달아 보세요. 단골을 늘려 주말 임대료를 마련하세요." },
+    "fr": { "description": "Attribuez six chambres, installez lucarnes et poêles, puis fidélisez vos clients pour payer le loyer." },
+    "de": { "description": "Vergib sechs Zimmer, baue Dachfenster und Öfen ein und gewinne Stammgäste für die Wochenmiete." },
+    "es": { "description": "Asigna seis cuartos, instala tragaluces y estufas y gana clientes fieles para pagar el alquiler." },
+    "pt-BR": { "description": "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel." }
+  }
+}

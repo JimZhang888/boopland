@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (!window.BooplandI18n || !window.LittleKun || !window.KunScene) return;
   const $ = id => document.getElementById(id), i18n = window.BooplandI18n;
   const t = (key, values) => i18n.t('littleKun.' + key, values);
   const game = new window.LittleKun(), scene = new window.KunScene($('sea'), game), keys = new Set();
@@ -7,13 +8,92 @@
   let best = 0, storedStage = 0, memoryOnly = false, sound = false, audioContext;
   let frame = 0, last = 0, uiTime = 0, toastUntil = 0, toastKey = '', toastValues = {};
   let mouse = null, stick = null, helpWasPlaying = false;
-  try { const data = JSON.parse(localStorage.getItem(storageKey)); best = Number.isSafeInteger(data?.best) && data.best >= 0 ? data.best : 0; storedStage = Number.isInteger(data?.stage) && data.stage >= 0 && data.stage <= 5 ? data.stage : 0; } catch { /* Damaged saves do not prevent play. */ }
-  try { localStorage.setItem(storageKey, JSON.stringify({ best, stage: storedStage })); } catch { memoryOnly = true; }
+  const bounded = (v, max) => Number.isSafeInteger(v) && v >= 0 && v <= max ? v : 0;
+  let data;
+  try { data = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Start clean. */ }
+  best = bounded(data?.best, Number.MAX_SAFE_INTEGER); storedStage = bounded(data?.stage, 5);
+  const readList = (list, size) => Array.from({length:size}, (_,i) => bounded(Array.isArray(list) && list[i], 1e9));
+  const seen = readList(data?.seen,9), times = readList(data?.times,4);
+  let seals = bounded(data?.seals,7), breeds = bounded(data?.breeds,15);
   for (let i = 0; i < 6; i++) { const li = document.createElement('li'); li.innerHTML = '<span class="step"></span><img src="./fish' + i + '.webp" alt=""><span class="stage-name"></span><small></small>'; $('evolution').append(li); }
   function save() {
-    if (game.score <= best && game.stage <= storedStage) return;
     best = Math.max(best, game.score); storedStage = Math.max(storedStage, game.stage);
-    try { localStorage.setItem(storageKey, JSON.stringify({ best, stage: storedStage })); } catch { memoryOnly = true; }
+    seals |= game.seals;
+    if (game.won) {
+      const id = game.breed;
+      breeds |= 1 << id;
+      if(game.route===3) times[id] = Math.min(times[id] || Infinity, Math.max(1,Math.round(game.returnTime*100)));
+    }
+    try { localStorage.setItem(storageKey, JSON.stringify({ best, stage: storedStage, seen, times, seals, breeds })); }
+    catch { memoryOnly = true; }
+  }
+  save();
+  const count = () => seen.filter(Boolean).length + ' / 9';
+  const duration = n => Math.floor(n/6000) + ':' + String(Math.floor(n/100)%60).padStart(2,'0') + '.' + String(n%100).padStart(2,'0');
+  const traits = i => t('trait'+Math.floor(i/2))+' + '+t('trait'+(2+i%2));
+  function showBook() {
+    $('records').textContent = t('stage'+storedStage)+' · '+t('best')+' '+best.toLocaleString(i18n.language)+' · '+count();
+    $('save-note').textContent = t(memoryOnly ? 'memoryOnly' : 'storage');
+    $('specimens').innerHTML = ''; $('stamps').innerHTML = ''; $('family').innerHTML = '';
+    seen.forEach((n,i) => {
+      const cell = document.createElement('div'), picture = document.createElement('canvas');
+      picture.width=200; picture.height=106;
+      scene.fish(picture.getContext('2d'),108,52,i<6?68:62,0,'#a4beb7',i);
+      cell.append(picture);
+      const label = document.createElement('span');
+      label.textContent = (i>=6?'✦ ':'')+t('species'+i)+' ×'+n;
+      cell.append(label);
+      if(!n) cell.className='missing';
+      $('specimens').append(cell);
+    });
+    for(let i=0;i<3;i++){
+      const line = document.createElement('div');
+      line.textContent = (seals & (1<<i) ? '✓ ' : '○ ')+t('goal'+i)+' ×'+[5,3,1][i]+' · '+t('tip'+i);
+      $('stamps').append(line);
+    }
+    times.forEach((n,i) => {
+      const line=document.createElement('div');
+      line.textContent=(breeds & (1<<i)?'✓ ':'○ ')+t('breed'+i)+' · '+traits(i)+(n?' · '+duration(n):'');
+      $('family').append(line);
+    });
+  }
+  function goal() {
+    if (!game.won) {
+      const i=game.sea, done=game.seals & (1<<i);
+      return (done?'✓ ':'◇ ')+t('goal'+i)+(done?'':'  '+[game.combo,game.rushMeals,0][i]+'/'+[5,3,1][i]);
+    }
+    if (game.route===3) return t('finish')+' · '+duration(Math.round(game.returnTime*100));
+    const task = game.route===0 ? t('leg0')+'  '+Math.min(5,game.breathMeals)+'/5 '+(game.leaderMeal?'✓':'☆')
+      : game.route===1 ? (game.crossing<2?t('leg1')+'  '+game.crossing.toFixed(1):t('leg2'))
+        : t('leg3')+'  '+game.twinMeals+'/2';
+    return (game.route+1)+'/3 · '+task;
+  }
+  function overlay() {
+    const status = game.status, picking=status==='choice', a = game.traits.length*2;
+    $('overlay').setAttribute('data-mode',status);
+    $('overlay').setAttribute('data-stage',game.stage);
+    $('actions').hidden = picking; $('picks').hidden = !picking;
+    $('start-hint').hidden = status !== 'ready';
+    $('restart').hidden = !['paused','won','home'].includes(status);
+    $('log-line').hidden = ['ready','choice'].includes(status);
+    $('log-line').textContent = status==='home'? duration(Math.round(game.returnTime*100))+' · '+t('breed'+game.breed)
+      : (status==='won'?t('breed'+game.breed)+' · ':'') + goal();
+    $('result').hidden = !['won', 'over','home'].includes(status);
+    $('result').textContent = t('result', { score: game.score, count: game.eaten, name: t('stage'+game.stage) });
+    if(picking){
+      $('overlay-kicker').textContent = t('evolved',{name:t('stage'+game.stage)});
+      $('overlay-title').textContent = t('choose');
+      $('overlay-description').textContent = t('tip'+game.sea);
+      for(let i=0;i<2;i++){
+        $('name'+i).textContent = ['≈','➶','◉','◎'][a+i]+'  '+t('trait'+(a+i));
+        $('desc'+i).textContent = t('how'+(a+i));
+      }
+      return;
+    }
+    const state = { ready: ['readyTitle','intro','start'], paused:['paused','pausedDesc','resume'], over:['over','overDesc','again'],
+      won:['won','hint','continue'], home:['finish','complete','againFree'] }[status];
+    $('overlay-title').textContent=t(state[0]); $('overlay-description').textContent=t(state[1]); $('start').textContent=t(state[2])+' →';
+    $('overlay-kicker').textContent=t(game.won?'route':'kicker');
   }
   function unlockAudio() {
     if (!sound) return;
@@ -29,6 +109,7 @@
   }
   function toast(key, values = {}) { toastKey = key; toastValues = values; toastUntil = game.time + 3; $('toast').textContent = t(key, values); $('toast').hidden = false; }
   function clearInput() { keys.clear(); mouse = null; stick = null; $('joystick').hidden = true; }
+  let lastHealth = -1, lastStage = -1, lastLanguage;
   function updateUI() {
     document.title = t('pageTitle');
     const active = game.status === 'playing', form = window.LittleKun.STAGES[game.stage];
@@ -38,9 +119,15 @@
     $('next-form').textContent = game.won ? t('complete') : t('next', { name: t('stage' + (game.stage + 1)) });
     $('growth-text').textContent = game.won ? '∞' : `${game.xp - form.xp} / ${window.LittleKun.STAGES[game.stage + 1].xp - form.xp}`;
     $('growth-fill').style.width = `${game.progress() * 100}%`; $('growth').setAttribute('aria-valuenow', Math.round(game.progress() * 100));
-    $('health').innerHTML = Array.from({ length: 4 }, (_, i) => `<span${i >= game.health ? ' class="empty"' : ''}>♡</span>`).join('');
+    if (lastHealth !== game.health) $('health').innerHTML = Array.from({ length: 4 }, (_, i) => `<span${i >= game.health ? ' class="empty"' : ''}>♡</span>`).join('');
+    lastHealth=game.health;
     $('health').setAttribute('aria-label', t('health', { value: game.health }));
-    $('sea-name').textContent = t('sea' + Math.min(2, Math.floor(game.stage / 2)));
+    $('sea-name').textContent = t('sea'+game.sea);
+    $('mission').hidden = !active;
+    $('mission').textContent = goal();
+    $('traits').textContent = game.won ? t('breed'+game.breed) : game.traits.map(i=>t('trait'+i)).join(' · ');
+    $('traits').hidden = !game.traits.length;
+    $('log-count').textContent=count()+' ↗';
     $('pause').disabled = !['playing', 'paused'].includes(game.status); $('pause').textContent = game.status === 'paused' ? '▷' : 'Ⅱ'; $('pause').setAttribute('aria-label', t(game.status === 'paused' ? 'resume' : 'pause'));
     $('ability').disabled = !active || game.energy < (game.won ? 50 : 30) || game.cooldown > 0;
     $('ability-name').textContent = t(game.won ? 'surge' : 'dash'); $('ability-hint').textContent = t(game.won ? 'surgeHint' : 'dashHint'); $('ability-symbol').textContent = game.won ? '◎' : '↝';
@@ -49,16 +136,11 @@
     $('sound-mark').setAttribute('d', sound ? 'M17 8q5 4 0 8m3-11q7 7 0 14' : 'm17 9 5 6m0-6-5 6');
     $('saved').textContent = t(memoryOnly ? 'memoryOnly' : 'saved');
     $('combo').hidden = game.combo < 3 || !active; $('combo').textContent = t('combo', { count: game.combo });
-    [...$('evolution').children].forEach((li, i) => { li.className = i === game.stage ? 'active' : i < game.stage ? 'done' : ''; li.querySelector('.step').textContent = i < game.stage ? '✓' : i === 5 ? '✧' : '0' + (i + 1); li.querySelector('.stage-name').textContent = t('stage' + i); li.querySelector('small').textContent = i === game.stage ? t('here') : i === 5 ? t('legendary') : ''; });
-    $('control-hint').textContent = t(stick || matchMedia('(pointer: coarse)').matches ? 'touchControls' : 'controls');
+    if (lastStage !== game.stage || lastLanguage!==i18n.language) [...$('evolution').children].forEach((li, i) => { li.className = i === game.stage ? 'active' : i < game.stage ? 'done' : ''; li.querySelector('.step').textContent = i < game.stage ? '✓' : i === 5 ? '✧' : '0' + (i + 1); li.querySelector('.stage-name').textContent = t('stage' + i); li.querySelector('small').textContent = i === game.stage ? t('here') : i === 5 ? t('legendary') : ''; });
+    lastStage=game.stage; lastLanguage=i18n.language;
+    $('control-hint').textContent = game.won ? t(stick || matchMedia('(pointer: coarse)').matches?'surge':'surgeHint') : t(stick || matchMedia('(pointer: coarse)').matches ? 'touchControls' : 'controls');
     if (toastKey) $('toast').textContent = t(toastKey, toastValues); $('toast').hidden = !active || game.time > toastUntil || !toastKey;
-    if (active) return;
-    const states = { ready: ['readyTitle', 'intro', 'start'], paused: ['paused', 'pausedDesc', 'resume'], over: ['over', 'overDesc', 'again'], won: ['won', 'wonDesc', 'continue'] };
-    const state = states[game.status];
-    $('overlay-title').textContent = t(state[0]); $('overlay-description').textContent = t(state[1]); $('start').textContent = t(state[2]) + ' →';
-    $('overlay-kicker').textContent = t(game.status === 'won' ? 'legendary' : 'kicker');
-    $('start-hint').hidden = game.status !== 'ready'; $('restart').hidden = !['paused', 'won'].includes(game.status);
-    $('result').hidden = !['won', 'over'].includes(game.status); $('result').textContent = t('result', { score: game.score, count: game.eaten, name: t(form.key) });
+    if (!active) overlay();
   }
   function input() {
     const x = Number(keys.has('ArrowRight') || keys.has('KeyD')) - Number(keys.has('ArrowLeft') || keys.has('KeyA'));
@@ -75,14 +157,24 @@
     let ate = false;
     for (const e of game.drainEvents()) {
       scene.effect(e, e.type === 'eat' ? '+' + e.points : e.type === 'pearl' ? '+ ♡' : '');
-      if (e.type === 'eat') ate = true;
+      if (e.type === 'eat') {
+        ate = true;
+        if (Number.isInteger(e.species)) seen[e.species]++;
+      }
+      else if (e.type === 'rare') toast('species'+(6+e.sea));
+      else if (e.type === 'blocked') toast(e.type);
+      else if (e.type === 'seal') toast('stamp');
+      else if (e.type === 'leg') toast(game.route===1?'leg2':'leg3');
       else if (e.type === 'evolve') { toast('evolved', { name: t('stage' + e.stage) }); tone('evolve'); }
       else if (e.type === 'hit') { toast('hurt'); tone('hit'); }
       else if (e.type === 'pearl') { toast('healed'); tone('eat'); }
       else if (e.type === 'dash' || e.type === 'surge') tone(e.type);
-      if (e.type === 'won' || e.type === 'over') { clearInput(); save(); updateUI(); $('start').focus({ preventScroll: true }); }
+      if(e.type==='evolve' && game.status==='choice') {
+        clearInput(); toastKey=''; updateUI(); $('pick0').focus({ preventScroll:true });
+      }
+      if (e.type === 'won' || e.type === 'over' || e.type==='home') { clearInput(); save(); updateUI(); $('start').focus({ preventScroll: true }); }
     }
-    if (ate) { tone('eat'); save(); }
+    if (ate) { tone('eat'); save(); if(game.status!=='playing') updateUI(); }
   }
   function loop(now) {
     frame = 0; const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
@@ -93,8 +185,12 @@
   }
   function run() { if (!frame && game.status === 'playing' && !document.hidden) { last = 0; frame = requestAnimationFrame(loop); } }
   function begin() {
+    if (game.status === 'choice') return;
     unlockAudio(); clearInput();
-    if (game.status === 'paused' || game.status === 'won') game.resume();
+    if (game.status === 'paused' || game.status === 'won' || game.status==='home') {
+      if(game.won) toastKey='';
+      game.resume();
+    }
     else { game.start(); scene.particles = []; scene.rings = []; scene.updateCamera(1, true); toastKey = ''; }
     updateUI(); $('sea').focus({ preventScroll: true }); run();
   }
@@ -105,17 +201,35 @@
     updateUI(); scene.draw(0);
   }
   function ability() { unlockAudio(); if (game.ability()) { events(); updateUI(); } }
+  function pick(index){
+    if (!game.choose(index)) return;
+    clearInput(); toast('trait'+game.traits.at(-1));
+    updateUI(); $('sea').focus({preventScroll:true}); run();
+  }
+  for (const i of [0,1]) $('pick'+i).addEventListener('click',()=>pick(i));
   $('start').addEventListener('click', begin);
   $('restart').addEventListener('click', () => { game.status = 'ready'; begin(); });
   $('pause').addEventListener('click', () => game.status === 'paused' ? begin() : pause());
-  $('ability').addEventListener('click', ability);
+  // Browsers may suppress click for a second finger while the stick has capture.
+  $('ability').addEventListener('pointerdown', e=>{
+    if (e.pointerType === 'touch') { e.preventDefault(); ability(); }
+  });
+  $('ability').addEventListener('click', e=>{ if(e.pointerType !== 'touch') ability(); });
   $('sound').addEventListener('click', () => { sound = !sound; if (sound) { unlockAudio(); tone('eat'); } else if (audioContext) audioContext.suspend().catch(() => {}); updateUI(); });
+  function openBook(){
+    helpWasPlaying = game.status==='playing';
+    pause(); showBook(); $('book-dialog').showModal();
+  }
+  $('book').addEventListener('click',openBook);
+  $('log-link').addEventListener('click',openBook);
+  $('close-book').addEventListener('click',()=>$('book-dialog').close());
   function openHelp() { helpWasPlaying = game.status === 'playing'; pause(); $('help-dialog').showModal(); }
   function closeHelp() { $('help-dialog').close(); }
   $('help').addEventListener('click', openHelp); $('close-help').addEventListener('click', closeHelp); $('help-done').addEventListener('click', closeHelp);
-  $('help-dialog').addEventListener('close', () => { if (helpWasPlaying && game.status === 'paused' && !document.hidden) begin(); helpWasPlaying = false; });
+  for (const id of ['book-dialog','help-dialog']) $(id).addEventListener('close', () => { if (helpWasPlaying && game.status === 'paused' && !document.hidden) begin(); helpWasPlaying = false; });
   window.addEventListener('keydown', e => {
-    if ($('help-dialog').open || e.ctrlKey || e.altKey || e.metaKey) return;
+    if ($('help-dialog').open || $('book-dialog').open || e.ctrlKey || e.altKey || e.metaKey) return;
+    if(game.status==='choice'){ if(!e.repeat && ['Digit1','Digit2'].includes(e.code)) pick(Number(e.code.at(-1))-1); return; }
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) { if (game.status === 'playing') { e.preventDefault(); keys.add(e.code); mouse = null; } return; }
     if ((e.code === 'KeyP' || e.code === 'Escape') && !e.repeat) { e.preventDefault(); game.status === 'paused' ? begin() : pause(); }
     if (e.code === 'Space' && !e.repeat && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); if (game.status === 'playing') ability(); else begin(); }
@@ -144,9 +258,11 @@
   canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') mouse = null; });
   window.addEventListener('blur', () => { helpWasPlaying = false; pause(); clearInput(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { helpWasPlaying = false; pause(); if (audioContext) audioContext.suspend().catch(() => {}); } });
-  window.addEventListener('boopland:languagechange', () => { updateUI(); });
+  window.addEventListener('boopland:languagechange', () => { updateUI(); if($('book-dialog').open) showBook(); });
   // The shared language loader also applies static bindings on DOMContentLoaded.
   document.addEventListener('DOMContentLoaded', updateUI);
+  window.addEventListener('pagehide', () => { pause(); clearInput(); });
+  window.addEventListener('orientationchange', clearInput);
   new ResizeObserver(() => { scene.resize(); scene.draw(0); }).observe($('ocean'));
   scene.resize(); updateUI(); scene.draw(0);
 })();

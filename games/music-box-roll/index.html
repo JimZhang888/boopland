@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="music-box-roll.title">手摇八音盒</title>
-<script src="../../game-loader.js?v=1" data-scripts="3"></script>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
 <link rel="icon" href="cover.svg" type="image/svg+xml"><script defer src="../../analytics.js"></script>
 </head><body>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="paper.css">
 <script src="../../i18n.js"></script>
 <script defer src="words.js"></script>
 <script defer src="game.js"></script>
+<script defer src="paper-words.js"></script>
+<script defer src="paper-engine.js"></script>
+<script defer src="paper.js"></script>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><symbol id="i-roll" viewBox="0 0 24 24"><path d="M4 6h14c3 0 3.2 5 .3 5H16M4 6c-2.2 0-2.5 4.5 0 4.5h1V18c0 1.2.8 2 2 2h14c-3 0-3-3-3-4V8"/><path d="M8 10h5m-5 4h7"/><circle cx="10" cy="10" r=".9"/><circle cx="13" cy="14" r=".9"/></symbol>
 <symbol id="i-bird" viewBox="0 0 24 24"><image href="./bird.webp" width="24" height="24"/></symbol>
 <symbol id="i-rain" viewBox="0 0 24 24"><image href="./rain.webp" width="24" height="24"/></symbol>
@@ -31,7 +35,12 @@
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol></svg>
 <div class="shell">
 <header class="mast"><div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-roll"/></svg></span><h1 data-i18n="music-box-roll.title">手摇八音盒</h1></div>
-<nav class="tools"><button id="sound" class="tool" data-i18n-label="music-box-roll.mute" data-i18n-title="music-box-roll.mute"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="help" class="tool" data-i18n-label="music-box-roll.help" data-i18n-title="music-box-roll.help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button><a class="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a></nav></header>
+<nav id="modes">
+<button data-mode="box" aria-pressed="true"><img src="cylinder.webp" alt=""><span data-i18n="paperRoll.box"></span></button>
+<button data-mode="repair" aria-pressed="false"><img src="bird.webp" alt=""><span data-i18n="paperRoll.repair"></span></button>
+<button data-mode="design" aria-pressed="false"><img src="pen.webp" alt=""><span data-i18n="paperRoll.design"></span></button>
+</nav>
+<nav class="tools"><button id="pause" class="tool" hidden data-i18n-label="paperRoll.pause" data-i18n-title="paperRoll.pause"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button><button id="sound" class="tool" data-i18n-label="music-box-roll.mute" data-i18n-title="music-box-roll.mute"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="help" class="tool" data-i18n-label="music-box-roll.help" data-i18n-title="music-box-roll.help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button><a class="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a></nav></header>
 <main class="bench">
 <aside class="side">
 <button id="instrument" class="instrument" data-i18n-label="music-box-roll.crankHelp" data-i18n-title="music-box-roll.crankHelp">
@@ -55,7 +64,31 @@
 <div class="transport"><button class="primary" id="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span></span></button><button class="submit" id="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span></span></button><span class="meter" aria-hidden="true">♩ <b id="bpm">96</b> <i></i> 4/4</span></div>
 </section>
 </main>
+<main id="atelier" hidden>
+  <header class="cardInfo">
+    <img id="friend" src="bird.webp" alt="">
+    <div class="identity"><small id="series"></small><h2 id="cardTitle"></h2></div>
+    <button id="library"></button>
+  </header>
+  <div class="field">
+    <div id="frame">
+      <div id="cuts" role="group" data-i18n-label="paperRoll.design"></div>
+    </div>
+  </div>
+  <div class="keyline"><span id="goal"></span><strong id="tally"></strong></div>
+  <aside id="kit">
+    <div id="badges"></div>
+    <div id="toolsRow"></div>
+    <div id="prompt" role="status"></div>
+    <div id="commands"></div>
+  </aside>
+  <small id="volatile" hidden data-i18n="paperRoll.volatile"></small>
+</main>
 </div>
 <dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="close" class="tool" data-i18n-label="music-box-roll.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="dialogContent"></div><form method="dialog" class="dialog-actions"><button id="cancel" value="cancel"></button><button id="accept" value="accept" class="primary"></button></form></dialog>
+<dialog id="pad" aria-labelledby="padTitle">
+ <div class="dialog-head"><h2 id="padTitle"></h2><button id="padClose" class="tool" data-i18n-label="music-box-roll.close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <section id="padBody"></section>
+ <div class="dialog-actions" id="padActions"></div>
+</dialog>
 </body></html>
-

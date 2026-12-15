@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f2e8">
   <title data-i18n="attic-auction.title">旧物拍卖会</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="4" data-load-images="#specimen"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -33,18 +33,20 @@
   <header class="mast">
     <div class="identity"><span class="crest"><svg class="icon"><use href="#gavel"/></svg></span><h1 data-i18n="attic-auction.title">旧物拍卖会</h1></div>
     <nav>
+      <button id="pause" class="nav-link" data-i18n-label="attic-auction.pause"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><span data-i18n="attic-auction.pause"></span></button>
       <button id="help" class="nav-link" data-i18n-label="attic-auction.help"><svg class="icon"><use href="#helpIcon"/></svg><span data-i18n="attic-auction.rulesBtn">玩法</span></button>
       <a id="back" class="nav-link" href="../../games.html" data-i18n-label="common.back"><svg class="icon"><use href="#arrow"/></svg><span data-i18n="common.back">返回大厅</span></a>
     </nav>
   </header>
   <section class="desk">
     <section class="plate" id="plate" aria-labelledby="plate-label">
-      <div class="plate-head"><div><span id="plate-label" class="small-caps" data-i18n="attic-auction.lot">拍品</span><span class="lot-counter"><b id="lot-number">01</b> <i>/</i> 06</span></div><span class="registration" aria-hidden="true">⊕</span><h2 id="plate-title"></h2></div>
+      <div class="plate-head"><div><span id="plate-label" class="small-caps" data-i18n="attic-auction.lot">拍品</span><span class="lot-counter"><b id="lot-number">01</b> <i>/</i> 06</span></div><button id="date" data-action="tour"></button><h2 id="plate-title"></h2></div>
       <div class="exhibit">
         <div class="print" id="print"><div class="shadow"></div><img id="specimen" src="art/camera.webp" alt=""><div id="pins"></div></div>
         <div class="ticket" id="ticket"><i aria-hidden="true"></i><span id="ticket-label"></span><strong id="ticket-value"></strong></div>
       </div>
       <div class="sequence" id="sequence"></div>
+      <button id="request" data-action="contract"></button>
     </section>
     <section class="sheet">
       <div class="sheet-head">
@@ -57,7 +59,7 @@
   <footer class="foot">
     <div class="wallet"><span class="wallet-icon"><svg class="icon"><use href="#chips"/></svg></span><div><span data-i18n="attic-auction.funds">我的筹码</span><strong id="balance"></strong></div></div>
     <button class="ledger-link" id="ledger" data-i18n-label="attic-auction.collection"><svg class="icon"><use href="#bookIcon"/></svg><span data-i18n="attic-auction.collection">收藏账簿</span></button>
-    <div class="actions" id="actions"></div>
+    <span id="score-now"></span><span id="save-error" hidden></span><div class="actions" id="actions"></div>
   </footer>
   <div class="sr" id="announcement" role="status" aria-live="polite"></div>
 </main>

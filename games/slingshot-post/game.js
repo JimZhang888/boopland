@@ -27,88 +27,199 @@
   }
   function setHint(key,values={}) {hint=key;hintValues=values;$('play-hint').textContent=t(key,values);}
   function syncAim() {
-    $('angle').value=Math.round(aim.angle);$('power').value=Math.round(aim.power);
-    $('angle-value').textContent=Math.round(aim.angle)+'°';$('power-value').textContent=Math.round(aim.power)+'%';
+    const shown=replay?.flight||aim;
+    $('angle').value=Math.round(shown.angle);$('power').value=Math.round(shown.power);
+    $('angle-value').textContent=Math.round(shown.angle)+'°';$('power-value').textContent=Math.round(shown.power)+'%';
   }
+  let official=null, replay=null, phase=0, receipt=null;
+  function readReceipt(){
+    receipt=null;
+    const recipe=save.receipts[game.index];
+    if(!recipe)return;
+    const flight=E.simulate(game.index,recipe);
+    if(flight.state==='won')receipt=flight.last;
+  }
+  const total=()=>save.best.reduce((a,b)=>a+b,0);
+  const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
   function showOverlay() {
-    const key=paused?'pause':game.state==='won'?'won':game.state==='lost'?'lost':'';
+    const key=replay?'':paused?'pause':game.state==='won'?'won':game.state==='lost'?'lost':'';
     $('overlay').hidden=!key;$('overlay').classList.toggle('paused',key==='pause');
     if(!key){overlayKey='';return;}
-    const total=save.best.reduce((a,b)=>a+b,0),final=game.index===E.LEVELS.length-1;
-    $('result-kicker').textContent=t('stamp');
+    const final=game.index===E.LEVELS.length-1, practice=game.practice;
+    $('result-kicker').textContent=t(practice?'practice':'stamp');
     $('result-stamp').textContent=key==='pause'?'Ⅱ':key==='won'?'✓':'↻';
-    $('result-title').textContent=t(key==='pause'?'pauseTitle':key==='lost'?'lostTitle':final?'finishTitle':game.shots===1?'perfect':'delivered');
-    $('result-note').textContent=t(key==='pause'?'pauseNote':key==='lost'?'lostNote':final?'finishNote':'result',{shots:game.shots,stars:final?total:game.stars});
-    $('result-stars').textContent=key==='won'?'★'.repeat(game.stars)+'☆'.repeat(3-game.stars):'';
-    $('result-main').textContent=t(key==='pause'?'resume':key==='lost'?'retry':final?'replayRoute':'next');
+    $('result-title').textContent=t(key==='pause'?'pauseTitle':key==='lost'?'lostTitle':practice?'delivered':final?'finishTitle':game.shots===1?'perfect':'delivered');
+    $('result-note').textContent=t(key==='pause'?'pauseNote':key==='lost'?game.last.reason:practice?'training':final?'finishNote':'result',
+      {shots:game.shots,stars:final?total():game.stars})+(final&&!practice&&key==='won'?' · '+collection():'');
+    $('result-stars').textContent=key==='won'&&!practice?stars(game.stars)+(game.picked?'  ✦':''):'';
+    $('result-main').textContent=t(key==='pause'?'resume':key==='lost'?'retry':practice?'returnRun':final?'replayRoute':'next');
     $('result-retry').hidden=key!=='won';
-    if(overlayKey!==key){overlayKey=key;$('result-main').focus({preventScroll:true});}
+    if(overlayKey!==key){overlayKey=key;if(!$('dialog').open)$('result-main').focus({preventScroll:true});}
+  }
+  function collection(){return t('feathers')+' '+save.feathers.filter(Boolean).length+' / '+E.LEVELS.length;}
+  function syncTimeline(){
+    const period=E.cycle(game.level), seek=$('seek');
+    const tuning=game.practice && game.state==='ready' && !!period;
+    $('timeline').hidden=!replay&&!tuning;
+    $('playback').hidden=!replay;
+    $('time-label').textContent=replay?'':t('phase');
+    $('playback').textContent=replay?.playing?'Ⅱ':'▷';
+    $('playback').setAttribute('aria-label',t(replay?.playing?'pause':'review'));
+    seek.setAttribute('aria-label',t(replay?'review':'phase'));
+    seek.disabled=paused;
+    if(replay || tuning){
+      seek.max=replay?replay.flight.duration:period;
+      seek.value=replay?replay.t:phase;
+      $('clock').textContent=Number(seek.value).toFixed(2)+' s';
+    }
+    $('phase').hidden=!period;
+    $('phase').classList.toggle('timed',!!game.level.window);
   }
   function updateUI() {
-    $('level-heading').textContent=String(game.index+1).padStart(2,'0')+' · '+t('level'+(game.index+1));
-    $('postal-number').textContent=String(game.index+1).padStart(2,'0')+' / 08';
+    const l=game.level,disabled=game.state!=='ready'||paused||$('dialog').open||!!replay;
+    $('mini-guide').textContent=replay?'':game.last?Math.round(game.last.angle)+'°   /   '+Math.round(game.last.power)+'%   ·   '+game.last.duration.toFixed(2)+' s':t('collect');
+    const n=String(game.index+1).padStart(2,'0');
+    $('level-heading').textContent=n+' · '+t('level'+(game.index+1));
+    $('postal-number').textContent=n+' / '+E.LEVELS.length;
     $('mission-text').textContent=t('mission'+(game.index+1));
-    $('attempts').textContent=t('count',{count:Math.max(0,3-game.shots)});
-    $('level-best').textContent='★'.repeat(save.best[game.index])+'☆'.repeat(3-save.best[game.index]);
-    $('total-stars').textContent=save.best.reduce((a,b)=>a+b,0)+' / 24';
-    $('wind-label').textContent=t(game.level.wind>0?'tailwind':game.level.wind<0?'headwind':'calm',{value:Math.abs(game.level.wind)/10});
-    $('wind-arrow').textContent=game.level.wind>0?'→':game.level.wind<0?'←':'⌁';
-    $('play-hint').textContent=t(hint,hintValues);
-    $('stage').dataset.state=paused?'paused':game.state;
-    $('stage-note').hidden=game.index!==0||game.shots>0||!!drag||paused;
-    const disabled=game.state!=='ready'||paused||$('dialog').open;
+    $('attempts').textContent=game.practice?'∞':t('count',{count:Math.max(0,3-game.shots)});
+    $('bonus').textContent=(save.feathers[game.index]||game.picked?'✦ ':'◇ ')+t('feathers');
+    $('bonus').classList.toggle('lit',game.picked||save.feathers[game.index]);
+    scene.collected=save.feathers[game.index];
+    $('level-best').textContent=stars(save.best[game.index]);
+    $('total-stars').textContent=total()+' / '+E.LEVELS.length*3;
+    $('wind-label').textContent=l.flows?l.flows.map(f=>f.period?'↕':f.ax?'←':f.ay>0?'↓':'↑').join(' ')+(l.wind?'  → '+Math.abs(l.wind)/10:''):t(l.wind>0?'tailwind':l.wind<0?'headwind':'calm',{value:Math.abs(l.wind)/10});
+    $('wind-arrow').textContent=l.wind>0?'→':l.wind<0?'←':'⌁';
+    $('play-hint').textContent=replay?Math.round(replay.flight.angle)+'° · '+Math.round(replay.flight.power)+'% · '+t(replay.flight.reason==='win'?'delivered':replay.flight.reason):t(hint,hintValues);
+    $('stage').dataset.state=replay?'replay':paused?'paused':game.state;
+    $('stage-note').hidden=game.index!==0||game.shots>0||!!drag||paused||!!replay||game.practice;
     for(const id of ['launch','angle','power'])$(id).disabled=disabled;
-    $('pause').disabled=game.state==='won'||game.state==='lost';
+    $('pause').disabled=!!replay||game.state==='won'||game.state==='lost';
     $('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',t(paused?'resume':'pause'));
+    $('practice').textContent=t(game.practice?'returnRun':'practice');
+    $('practice').setAttribute('aria-pressed',String(game.practice));
+    $('practice').disabled=!!replay||paused||game.state==='flying';
+    const archived=!game.last && receipt && !game.practice;
+    $('review').disabled=(!game.last&&!archived)||paused||game.state==='flying';
+    $('review').textContent=t(replay?'close':archived?'receipt':'review');
+    $('review').setAttribute('aria-pressed',String(!!replay));
     $('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));
     $('sound').setAttribute('aria-pressed',String(sound));$('mute-mark').hidden=sound;
     $('save-note').textContent=t(persistent?'saved':'unsaved');
-    syncAim();showOverlay();
+    syncAim();syncTimeline();showOverlay();
   }
   function processEvents() {
     const events=game.drainEvents();if(!events.length)return;
     for(const event of events){
       if(event==='launch')setHint('flying');
-      if(event==='switch'){setHint('switched');scene.burst(game.level.switch.x,game.level.switch.y,'switch');}
+      if(event==='relay'||event==='switch'){
+        const p=event==='switch'&&game.level.relay?game.level.relay:game.level.switch;
+        setHint(event==='relay'?'secondBell':'switched');scene.burst(p.x,p.y,'switch');
+      }
+      if(event==='feather'){const f=game.level.feather;scene.burst(f.x,f.y,'switch');setHint('caught');}
       if(event==='bounce'){setHint('bounced');if(game.ball)scene.burst(game.ball.x,game.ball.y,'bounce');}
-      if(event==='locked')setHint('locked');
-      if(event==='miss')setHint('missed');
+      if(event==='locked'||event==='closed')setHint(event);
+      if(event==='miss'){
+        setHint(game.last.reason);
+        scene.burst(Math.max(18,Math.min(982,game.last.x)),game.last.y,'miss');
+        if(game.practice)game.time=phase;
+      }
       if(event==='win'){
-        save.best[game.index]=Math.max(save.best[game.index],game.stars);
-        save=E.cleanSave(save);persist();setHint('delivered');
+        if(!game.practice){
+          save.best[game.index]=Math.max(save.best[game.index],game.stars);
+          if(game.picked)save.feathers[game.index]=true;
+          save.receipts[game.index]={...game.start};receipt=game.last;
+          save=E.cleanSave(save);persist();
+        }
+        setHint('delivered');
         const target=E.targetAt(game.level,game.time);scene.burst(target.x,target.y,'win');
       }
-      beep(event);
+      if(['launch','switch','bounce','locked','miss','win','bump'].includes(event))beep(event);
     }
     updateUI();
   }
+  function draw(dt=0){
+    let shown=game;
+    if(replay){
+      replay.t=Math.min(replay.flight.duration,replay.t+(replay.playing?dt*.55:0));
+      if(replay.t>=replay.flight.duration)replay.playing=false;
+      shown=E.simulate(game.index,replay.flight,replay.t);
+      syncTimeline();
+    }
+    const period=E.cycle(shown.level);
+    if(period)$('phase').firstElementChild.style.left=100*(shown.time%period)/period+'%';
+    scene.replaying=!!replay;
+    scene.draw(shown,aim,!!drag,dt);
+  }
   function frame(now) {
-    raf=0;const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
-    if(!paused&&!$('dialog').open&&!document.hidden){game.advance(dt);processEvents();scene.draw(game,aim,!!drag,dt);}
-    if(!paused&&!$('dialog').open&&!document.hidden&&(game.state==='ready'||game.state==='flying'||scene.particles.length))raf=requestAnimationFrame(frame);
+    raf=0;const dt=Math.min((now-lastTime)/1000,.08);lastTime=now;
+    if(paused||$('dialog').open||document.hidden)return;
+    if(!replay && !(game.practice&&game.state==='ready')){game.advance(dt);processEvents();}
+    draw(dt);
+    if(replay?replay.playing:game.state==='ready'||game.state==='flying'||scene.particles.length)raf=requestAnimationFrame(frame);
   }
   function startLoop() {if(!raf&&!document.hidden&&!paused&&!$('dialog').open){lastTime=performance.now();raf=requestAnimationFrame(frame);}}
-  function stopLoop() {cancelAnimationFrame(raf);raf=0;scene.draw(game,aim,!!drag,0);}
+  function stopLoop() {cancelAnimationFrame(raf);raf=0;draw();}
+  function review(){
+    if($('review').disabled)return;
+    cancelDrag(false);scene.particles=[];
+    replay=replay?null:{t:0,playing:true,flight:game.last||receipt};
+    updateUI();draw();startLoop();
+  }
+  function switchMode(){
+    if($('practice').disabled)return;
+    cancelDrag(false);scene.particles=[];
+    if(game.practice){
+      game=official.game;
+      if(game.state!=='ready')aim=official.aim;
+      setHint(official.hint,official.hintValues);official=null;
+    }else{
+      official={game,aim:{...aim},hint,hintValues};
+      game=new E.Game(game.index,true);
+      phase=0;setHint('training');
+    }
+    updateUI();draw();startLoop();
+  }
+  $('review').addEventListener('click',review);
+  $('practice').addEventListener('click',switchMode);
+  $('seek').addEventListener('input',()=>{
+    if(replay){replay.playing=false;replay.t=Number($('seek').value);}
+    else if(game.practice && game.state==='ready'){phase=game.time=Number($('seek').value);}
+    syncTimeline();draw();
+  });
+  $('playback').addEventListener('click',()=>{
+    if(!replay)return;
+    if(replay.t>=replay.flight.duration)replay.t=0;
+    replay.playing=!replay.playing;syncTimeline();startLoop();
+  });
   function cancelDrag(message=true) {
     if(!drag)return;const old=drag;drag=null;aim=old.initial;canvas.classList.remove('dragging');
     if(canvas.hasPointerCapture(old.id))canvas.releasePointerCapture(old.id);
-    if(message)setHint('cancelAim');syncAim();updateUI();scene.draw(game,aim,false,0);
+    if(message)setHint('cancelAim');
+    syncAim();updateUI();scene.draw(game,aim,false,0);
   }
-  function loadLevel(index) {
+  function loadLevel(index,fromMap=false) {
     if(index<0||index>=save.unlocked)return;
-    cancelDrag(false);paused=false;game.reset(index);aim={angle:game.level.aim[0],power:game.level.aim[1]};scene.particles=[];
-    setHint('ready');overlayKey='';persist();updateUI();startLoop();canvas.focus({preventScroll:true});
+    cancelDrag(false);paused=false;replay=null;
+    if(fromMap && official){game=official.game;official=null;}
+    game.reset(index);readReceipt();
+    if(game.practice)game.time=phase;
+    else aim={angle:game.level.aim[0],power:game.level.aim[1]};
+    scene.particles=[];
+    setHint(game.practice?'training':'ready');overlayKey='';if(!game.practice)persist();updateUI();draw();startLoop();canvas.focus({preventScroll:true});
   }
   function launch() {
-    if($('dialog').open||paused)return;
+    if($('dialog').open||paused||replay||drag)return;
     if(game.launch(aim.angle,aim.power)){processEvents();startLoop();canvas.focus({preventScroll:true});}
   }
   function togglePause(force) {
+    if(replay){replay.playing=false;syncTimeline();return;}
     if(game.state==='won'||game.state==='lost')return;
     cancelDrag(false);paused=typeof force==='boolean'?force:!paused;game.paused=paused||$('dialog').open;
     updateUI();if(paused){stopLoop();audio?.suspend().catch(()=>{});}else{if(sound)audio?.resume().catch(()=>{});startLoop();canvas.focus({preventScroll:true});}
   }
   function renderRoute() {
+    $('collection').textContent='★ '+total()+' / '+E.LEVELS.length*3+'    ·    ✦ '+collection();
     $('route-grid').replaceChildren();
     E.LEVELS.forEach((level,index)=>{
       const button=document.createElement('button');button.type='button';button.className='route-stop'+(index===game.index?' current':'');
@@ -117,13 +228,14 @@
       if(index===game.index)button.setAttribute('aria-current','step');
       const number=document.createElement('b'),name=document.createElement('span'),stars=document.createElement('small');
       number.textContent=String(index+1).padStart(2,'0');name.textContent=t('level'+(index+1));stars.textContent=button.disabled?t('lockedStop'):'★'.repeat(save.best[index])+'☆'.repeat(3-save.best[index]);
-      button.append(number,name,stars);button.addEventListener('click',()=>{$('dialog').close();loadLevel(index);});$('route-grid').append(button);
+      if(save.feathers[index]){stars.textContent+=' ✦';button.setAttribute('aria-label',button.getAttribute('aria-label')+' · '+t('feathers'));}
+      button.append(number,name,stars);button.addEventListener('click',()=>{$('dialog').close();loadLevel(index,true);});$('route-grid').append(button);
     });
   }
   function openDialog(kind) {
     cancelDrag(false);dialogKind=kind;game.paused=true;
     $('dialog-title').textContent=t(kind==='route'?'route':'help');$('help-content').hidden=kind!=='help';$('route-content').hidden=kind!=='route';
-    if(kind==='route')renderRoute();$('dialog').showModal();updateUI();stopLoop();audio?.suspend().catch(()=>{});
+    if(kind==='route')renderRoute();$('dialog').showModal();$('dialog').scrollTop=0;if(kind==='route')$('route-grid').querySelector('.current')?.scrollIntoView({block:'nearest'});updateUI();stopLoop();audio?.suspend().catch(()=>{});
   }
   $('dialog').addEventListener('close',()=>{game.paused=paused;updateUI();if(!paused){if(sound)audio?.resume().catch(()=>{});startLoop();}});
   $('dialog').addEventListener('click',event=>{if(event.target!==$('dialog'))return;const r=$('dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)$('dialog').close();});
@@ -134,6 +246,7 @@
   $('result-main').addEventListener('click',()=>{
     if(paused)togglePause(false);
     else if(game.state==='lost')loadLevel(game.index);
+    else if(game.practice)switchMode();
     else if(game.index===E.LEVELS.length-1)openDialog('route');
     else loadLevel(game.index+1);
   });
@@ -141,45 +254,57 @@
     if(!sound){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio??=new Audio();audio.resume().then(()=>beep('switch')).catch(()=>{});}catch{return;}}
     sound=!sound;if(!sound)audio?.suspend().catch(()=>{});updateUI();
   });
-  for(const id of ['angle','power'])$(id).addEventListener('input',()=>{aim[id]=Number($(id).value);syncAim();setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});startLoop();});
+  for(const id of ['angle','power'])$(id).addEventListener('input',()=>{aim[id]=Number($(id).value);syncAim();setHint(game.practice?'training':'ready');startLoop();});
   function updateDrag(event) {
-    const p=scene.point(event),dx=E.ORIGIN.x-p.x,dy=p.y-E.ORIGIN.y,length=Math.hypot(dx,dy);
-    drag.valid=dx>5&&length>Math.max(8,7/scene.scale);
-    aim={angle:Math.max(5,Math.min(80,Math.atan2(dy,Math.max(0,dx))*180/Math.PI)),power:Math.max(8,Math.min(100,length/.92))};
+    // Keep the drag transform stable if a translated hint wraps midway.
+    const dx=(drag.x-event.clientX)/drag.scale,dy=(event.clientY-drag.y)/drag.scale;
+    const length=Math.hypot(dx,dy);
+    drag.valid=dx>2&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>6;
+    aim={angle:Math.max(5,Math.min(80,Math.atan2(dy,Math.max(0,dx))*180/Math.PI)),power:Math.max(8,Math.min(100,length/drag.unit))};
     syncAim();setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});
   }
   canvas.addEventListener('pointerdown',event=>{
-    if(event.button!==0||drag||game.state!=='ready'||paused||$('dialog').open)return;
-    const p=scene.point(event);if(Math.hypot(p.x-E.ORIGIN.x,p.y-E.ORIGIN.y)>Math.max(42,25/scene.scale))return;
-    event.preventDefault();canvas.focus({preventScroll:true});drag={id:event.pointerId,valid:false,initial:{...aim}};
+    if(event.button!==0||drag||replay||game.state!=='ready'||paused||$('dialog').open)return;
+    const p=scene.point(event);const direct=Math.hypot(p.x-E.ORIGIN.x,p.y-E.ORIGIN.y)<=Math.max(42,25/scene.scale);
+    if(!direct && p.x<230)return;
+    event.preventDefault();canvas.focus({preventScroll:true});drag={id:event.pointerId,valid:false,initial:{...aim},x:event.clientX,y:event.clientY,
+      scale:scene.scale,unit:direct ? .92 : Math.min(1.6/scene.scale,3.2)};
     canvas.setPointerCapture(event.pointerId);canvas.classList.add('dragging');$('stage-note').hidden=true;
   });
   canvas.addEventListener('pointermove',event=>{if(drag?.id!==event.pointerId)return;event.preventDefault();updateDrag(event);});
   canvas.addEventListener('pointerup',event=>{
-    if(drag?.id!==event.pointerId)return;event.preventDefault();const shouldLaunch=drag.valid,old=drag;
+    if(drag?.id!==event.pointerId)return;event.preventDefault();updateDrag(event);const shouldLaunch=drag.valid,old=drag;
     drag=null;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
     if(shouldLaunch)launch();else{aim=old.initial;setHint('cancelAim');updateUI();}
   });
-  canvas.addEventListener('pointercancel',()=>cancelDrag());canvas.addEventListener('lostpointercapture',()=>{if(drag)cancelDrag();});
+  canvas.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancelDrag();});canvas.addEventListener('lostpointercapture',()=>{if(drag)cancelDrag();});
   window.addEventListener('keydown',event=>{
     if($('dialog').open||event.ctrlKey||event.metaKey||event.altKey)return;
+    if(replay){
+      if(event.key==='Escape'){event.preventDefault();review();}
+      else if(event.code==='Space'&&event.target.tagName!=='BUTTON'){event.preventDefault();if(!event.repeat)$('playback').click();}
+      return;
+    }
     const tag=event.target.tagName;
-    if(['INPUT','TEXTAREA','SELECT'].includes(tag)||event.target.isContentEditable)return;
+    if(['TEXTAREA','SELECT'].includes(tag)||event.target.isContentEditable)return;
     if(event.key==='Escape'&&drag){event.preventDefault();cancelDrag();return;}
     if(event.key.toLowerCase()==='p'||event.key==='Escape'){event.preventDefault();if(!event.repeat)togglePause();return;}
     if(event.key.toLowerCase()==='r'){event.preventDefault();if(!event.repeat)loadLevel(game.index);return;}
-    if(paused||game.state!=='ready'||drag)return;
+    if(paused||game.state!=='ready'||drag||tag==='INPUT')return;
     if(event.code==='Space'&&tag!=='BUTTON'&&tag!=='A'){event.preventDefault();if(!event.repeat)launch();}
     if(event.key.startsWith('Arrow')){
       event.preventDefault();if(event.key==='ArrowLeft')aim.angle=Math.min(80,aim.angle+1);if(event.key==='ArrowRight')aim.angle=Math.max(5,aim.angle-1);
       if(event.key==='ArrowUp')aim.power=Math.min(100,aim.power+1);if(event.key==='ArrowDown')aim.power=Math.max(8,aim.power-1);
-      syncAim();setHint('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});startLoop();
+      syncAim();setHint(game.practice?'training':'ready');startLoop();
     }
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden){togglePause(true);stopLoop();audio?.suspend().catch(()=>{});}else startLoop();});
+  document.addEventListener('freeze',()=>{togglePause(true);stopLoop();audio?.suspend().catch(()=>{});});
+  document.addEventListener('resume',()=>startLoop());
   window.addEventListener('blur',()=>{if(!$('dialog').open)togglePause(true);});
   window.addEventListener('pagehide',()=>{stopLoop();audio?.suspend().catch(()=>{});});
   window.addEventListener('pageshow',()=>startLoop());
-  window.addEventListener('boopland:languagechange',()=>{updateUI();if($('dialog').open){$('dialog-title').textContent=t(dialogKind==='route'?'route':'help');if(dialogKind==='route')renderRoute();}scene.draw(game,aim,!!drag,0);});
-  updateUI();persist();scene.draw(game,aim,false,0);startLoop();
+  window.addEventListener('boopland:languagechange',()=>{updateUI();if($('dialog').open){$('dialog-title').textContent=t(dialogKind==='route'?'route':'help');if(dialogKind==='route')renderRoute();}draw();});
+  window.addEventListener('resize',()=>cancelDrag());
+  readReceipt();updateUI();persist();draw();startLoop();
 })();

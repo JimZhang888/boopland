@@ -1,0 +1,26 @@
+{
+  "description": "在 24 种叠牌布局里找出自由对子，每天解一局，复盘看看哪一步打开了新牌。",
+  "locales": {
+    "en": {
+      "description": "Match free tiles in 24 layouts, try the daily deal and replay moves to see what opened up."
+    },
+    "ja": {
+      "description": "24種の配置で取れるペアを探そう。毎日の一局や手順の振り返りも楽しめます。"
+    },
+    "ko": {
+      "description": "24가지 배치에서 열린 짝을 찾고 매일 새 판에 도전하세요. 복기로 어떤 패가 열렸는지 살펴보세요."
+    },
+    "fr": {
+      "description": "Associez les tuiles libres de 24 plateaux, relevez le défi du jour et revoyez vos coups."
+    },
+    "de": {
+      "description": "Finde freie Paare in 24 Mustern, löse das Tagesrätsel und sieh dir deine Züge noch einmal an."
+    },
+    "es": {
+      "description": "Busca parejas libres en 24 diseños, resuelve el reto diario y repasa tus jugadas."
+    },
+    "pt-BR": {
+      "description": "Encontre pares livres em 24 formatos, jogue o desafio diário e reveja suas jogadas."
+    }
+  }
+}

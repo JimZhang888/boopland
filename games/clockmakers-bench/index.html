@@ -22,19 +22,23 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-3M10 4l-6 6 6 6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 4v7h7"/></symbol>
+  <symbol id="i-day" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4m-8 8 3 3 5-5"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10q0-3 3-3"/></symbol>
 </defs></svg>
 <div class="shell">
 <header class="mast">
   <a class="back" href="../../games.html" data-i18n-label="common.back"><svg aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
   <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11c-6-8 8-15 10-5 0 2-1 4-3 5m-7 2 8-2M19 5l6-1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="26" r="16" fill="#d7c59a" stroke="currentColor" stroke-width="1.7"/><circle cx="23" cy="26" r="12.8" fill="#f7f1dd" stroke="currentColor"/><path d="m23 26-2-8m2 8 7-3m-7-8v2m12 9h-2m-10 12v-2m-12-10h2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="23" cy="26" r="1.7" fill="currentColor"/></svg><h1 data-i18n="clockmakers-bench.title">机械钟表铺</h1></div>
-  <nav><button id="orders" data-i18n-label="clockmakers-bench.choose"><svg aria-hidden="true"><use href="#i-orders"/></svg><span id="completed"></span></button><button id="help" class="help" data-i18n-label="clockmakers-bench.helpLabel">?</button></nav>
+  <nav><button id="orders"><svg aria-hidden="true"><use href="#i-orders"/></svg><span id="completed"></span></button><button id="daily" data-i18n-label="clockmakers-bench.daily" data-i18n-title="clockmakers-bench.daily"><svg aria-hidden="true"><use href="#i-day"/></svg><span data-i18n="clockmakers-bench.daily"></span></button><button id="help" class="help" data-i18n-label="clockmakers-bench.helpLabel">?</button></nav>
 </header>
 <main class="worktop">
   <section class="stage" data-i18n-label="clockmakers-bench.bench">
     <div class="stage-heading"><svg><use href="#i-bench"/></svg><span data-i18n="clockmakers-bench.bench">工作台</span></div><span class="sheetNo" id="figure" aria-hidden="true"></span>
     <div class="ruler-top" aria-hidden="true"></div><div class="ruler-left" aria-hidden="true"></div>
     <svg id="drawing" viewBox="0 -18 510 422" xmlns="http://www.w3.org/2000/svg" role="group" data-i18n-label="clockmakers-bench.assembly"></svg>
-    <div class="stage-foot"><div class="legend"><span><i class="drive-dot"></i><b data-i18n="clockmakers-bench.driver">主动轮</b></span><span><i class="hand-mark"></i><b data-i18n="clockmakers-bench.hand">指针</b></span></div><span class="scale" aria-hidden="true"></span></div>
+    <button id="zoom" aria-pressed="false"><svg aria-hidden="true"><use href="#i-lens"/></svg><b>+</b></button><div id="maker" aria-hidden="true"></div><div class="stage-foot"><button id="crank" data-i18n-label="clockmakers-bench.crank" data-i18n-title="clockmakers-bench.crank"><svg aria-hidden="true"><use href="#i-winder"/></svg><span></span></button><div class="legend"><span><i class="drive-dot"></i><b data-i18n="clockmakers-bench.driver">主动轮</b></span><span><i class="hand-mark"></i><b data-i18n="clockmakers-bench.hand">指针</b></span></div><button id="lens" data-i18n-title="clockmakers-bench.lens"><svg aria-hidden="true"><use href="#i-lens"/></svg><span id="reading"></span></button></div>
   </section>
   <section class="ticket">
     <div class="ticket-head"><span><svg aria-hidden="true"><use href="#i-ticket"/></svg><span data-i18n="clockmakers-bench.orders">维修单</span></span><b id="serial"></b></div>
@@ -43,21 +47,25 @@
     <div class="spec" data-i18n-label="clockmakers-bench.request">
       <div><span><svg><use href="#i-winder"/></svg><b data-i18n="clockmakers-bench.driver">主动轮</b></span><strong id="driveGoal"></strong><small id="driveDir"></small></div>
       <div><span><svg><use href="#i-hand"/></svg><b data-i18n="clockmakers-bench.hand">指针</b></span><strong id="handGoal"></strong><small id="handDir"></small></div>
+      <div id="extra" hidden><span><b id="extraId"></b></span><strong id="extraGoal"></strong><small id="extraDir"></small></div>
     </div>
   </section>
   <section class="tray">
     <div class="tray-head"><h2><svg aria-hidden="true"><use href="#i-tray"/></svg><span data-i18n="clockmakers-bench.tray">零件盘</span></h2><div id="shafts"></div></div>
-    <p id="trayHint" data-i18n="clockmakers-bench.guide">选轴位，再点零件装上。</p>
+    <p id="trayHint">选轴位，再点零件装上。</p>
     <div class="parts" id="parts"></div>
-    <button id="remove" data-i18n-label="clockmakers-bench.remove" data-i18n-title="clockmakers-bench.remove"><svg aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="clockmakers-bench.remove">取下齿轮</span></button>
+    <div class="tools"><div id="steps"></div>
+    <button id="undo" data-i18n-label="quality.undo" data-i18n-title="quality.undo"><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+    <button id="reset" data-i18n-label="quality.retry" data-i18n-title="quality.retry"><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+    <button id="remove" data-i18n-label="clockmakers-bench.remove" data-i18n-title="clockmakers-bench.remove"><svg aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="clockmakers-bench.remove">取下齿轮</span></button></div>
   </section>
   <section class="test-area">
     <div id="readout" role="status" aria-live="polite"><span id="lamp"></span><div><b id="status"></b><span id="detail"></span></div></div>
-    <div class="actions"><button id="run"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button><button id="next" hidden><span></span><svg aria-hidden="true"><use href="#i-next"/></svg></button></div>
+    <div class="actions"><button id="speed" data-i18n-title="clockmakers-bench.speed">1×</button><button id="run"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button><button id="next" hidden><span></span><svg aria-hidden="true"><use href="#i-next"/></svg></button></div>
     <div id="meter" aria-hidden="true"><i></i></div>
   </section>
 </main></div>
-<dialog id="sheet"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="close" data-i18n-label="clockmakers-bench.close">×</button></div><div id="dialogBody"></div></dialog>
+<dialog id="sheet" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="close" data-i18n-label="clockmakers-bench.close">×</button></div><div id="dialogBody"></div></dialog>
 <script src="../../i18n.js"></script><script src="messages.js"></script><script src="mechanism.js"></script><script src="art.js"></script><script src="./quality.js"></script>
 <script src="bench.js"></script>
 </body></html>

@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = messages;
   else root.BooplandI18n.register('stackPairs', messages);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  return {
+  const messages = {
     'zh-CN': {
       title: '叠牌寻对', pageTitle: '叠牌寻对 · Boopland', tagline: '一层一层，读完这叠纸牌。',
       garden: '纸园', bridge: '风桥', stairs: '星阶', journey: '三页之旅', round: '{current}/{total} · {layout}',
@@ -229,4 +229,59 @@
       layers: 'Quatro camadas · 144 peças', paused: 'Em pausa. Continue quando quiser.', ready: 'As peças estão prontas.'
     }
   };
+  const extra = {
+    inspect: ['看层','Layers','各段','층 보기','Étages','Ebenen','Capas','Camadas'],
+    lensRule: ['点局名看每一层，可先选一张牌，再逐层找同类。此时只看不取，计时继续。','Tap the board name to see each layer. Select a tile first to trace its matches. This view is read-only and the clock runs.','盤面名を押すと各段を確認できます。牌を選んでから開くと同じ組を表示。閲覧中も時間は進みます。','판 이름을 누르면 층별로 볼 수 있어요. 패를 먼저 고르면 같은 패가 표시돼요. 보는 동안에도 시간은 흘러요.','Touchez le nom du plateau pour voir ses étages. Choisissez d’abord une tuile pour repérer ses doubles. Consultation seule, le temps continue.','Tippe auf den Brettnamen für die Ebenen. Wähle zuerst einen Stein, um passende Steine zu sehen. Nur Ansicht, die Zeit läuft weiter.','Toca el nombre del tablero para ver sus capas. Elige antes una ficha para localizar sus parejas. Solo consulta, el tiempo sigue.','Toque no nome do tabuleiro para ver as camadas. Selecione uma peça antes para localizar as iguais. Só consulta, o tempo continua.'],
+    lensStatus: ['第 {z} 层 · 共 {n} 张 · 仅查看','Layer {z} · {n} tiles · View only','第{z}段・{n}枚・閲覧中','{z}층 · {n}장 · 보기 전용','Étage {z} · {n} tuiles · Aperçu','Ebene {z} · {n} Steine · Ansicht','Capa {z} · {n} fichas · Vista','Camada {z} · {n} peças · Consulta'],
+    result: ['返回结算','Results','結果','결과','Résultats','Ergebnis','Resultados','Resultados'],
+    pond: ["环池", "Pond", "池", "연못", "Bassin", "Teich", "Estanque", "Lago"],
+    sails: ["双帆", "Sails", "帆", "돛", "Voiles", "Segel", "Velas", "Velas"],
+    wings: ["蝶翼", "Wings", "蝶の羽", "나비 날개", "Ailes", "Flügel", "Alas", "Asas"],
+    arches: ["拱廊", "Arches", "回廊", "회랑", "Arcades", "Bögen", "Arcos", "Arcos"],
+    isles: ["群岛", "Islets", "群島", "섬들", "Îlots", "Inseln", "Islas", "Ilhas"],
+    comet: ["流星", "Comet", "彗星", "혜성", "Comète", "Komet", "Cometa", "Cometa"],
+    lantern: ["灯笼", "Lantern", "灯籠", "등불", "Lanterne", "Laterne", "Farol", "Lanterna"],
+    bow: ["蝴蝶结", "Bow", "リボン", "리본", "Nœud", "Schleife", "Lazo", "Laço"],
+    pages: ["书页", "Pages", "本の頁", "책장", "Pages", "Seiten", "Páginas", "Páginas"],
+    crown: ["小王冠", "Crown", "王冠", "왕관", "Couronne", "Krone", "Corona", "Coroa"],
+    spiral: ["回纹", "Spiral", "渦巻き", "소용돌이", "Spirale", "Spirale", "Espiral", "Espiral"],
+    shell: ["扇贝", "Shell", "貝殻", "조개", "Coquillage", "Muschel", "Concha", "Concha"],
+    hearth: ["心形", "Heart", "ハート", "하트", "Cœur", "Herz", "Corazón", "Coração"],
+    anchor: ["船锚", "Anchor", "いかり", "닻", "Ancre", "Anker", "Ancla", "Âncora"],
+    tide: ["潮汐", "Tide", "潮", "파도", "Marée", "Gezeiten", "Marea", "Maré"],
+    cross: ["十字", "Cross", "十字", "십자", "Croix", "Kreuz", "Cruz", "Cruz"],
+    peaks: ["山峰", "Peaks", "峰", "봉우리", "Sommets", "Gipfel", "Cumbres", "Picos"],
+    maze: ["迷宫", "Maze", "迷路", "미로", "Labyrinthe", "Labyrinth", "Laberinto", "Labirinto"],
+    gates: ["城门", "Gates", "城門", "성문", "Portes", "Tore", "Puertas", "Portões"],
+    ridge: ["山脊", "Ridge", "尾根", "능선", "Crête", "Grat", "Cresta", "Serra"],
+    vault: ["藏书阁", "Vault", "書庫", "서고", "Voûte", "Gewölbe", "Bóveda", "Abóbada"],
+    gallery: ["图册 · 24", "24 layouts", "図鑑 · 24", "배치 24종", "24 motifs", "24 Muster", "24 diseños", "24 formas"],
+    daily: ["每日一题", "Daily", "今日の一局", "오늘의 한 판", "Défi du jour", "Tagesrätsel", "Reto diario", "Desafio diário"],
+    easy: ["轻松", "Easy", "やさしい", "쉬움", "Facile", "Leicht", "Fácil", "Fácil"],
+    classic: ["经典", "Classic", "定番", "기본", "Classique", "Klassisch", "Clásico", "Clássico"],
+    expert: ["进阶", "Expert", "上級", "고급", "Expert", "Profi", "Experto", "Avançado"],
+    easyTip: ["同类常四张齐出，适合练习拆层。", "Groups of four often open together. Practise peeling layers.", "同じ組の4枚がそろいやすく、段を崩す練習に。", "같은 패 네 장이 함께 열려 층을 풀기 쉬워요.", "Les groupes de quatre se libèrent souvent ensemble.", "Vier gleiche Steine liegen oft gleichzeitig frei.", "Suelen quedar libres cuatro fichas del mismo grupo.", "Quatro peças do mesmo grupo costumam ficar livres juntas."],
+    classicTip: ["同类散在各层，留意哪一对能打开更多牌。", "Look across layers for the pair that frees more tiles.", "段をまたいで、より多くの牌を開ける組を探しましょう。", "여러 층을 살펴 더 많은 패를 여는 짝을 찾으세요.", "Cherchez la paire qui libère le plus de tuiles.", "Suche das Paar, das mehr Steine freilegt.", "Busca la pareja que libere más fichas.", "Procure o par que libera mais peças."],
+    expertTip: ["同类常上下相压。优先配走带棕色折角的牌。", "Beware of stacked twins. Prioritize brown corners.", "同じ組が重なります。茶色い折り目の牌から取りましょう。", "같은 패가 겹쳐요. 갈색 모서리를 먼저 고르세요.", "Les doubles se recouvrent. Visez les coins bruns.", "Gleiche Steine liegen übereinander. Braune Ecken zuerst.", "Se apilan fichas iguales. Prioriza las esquinas marrones.", "Há peças iguais empilhadas. Priorize os cantos marrons."],
+    introText: ["找两张亮牌，图案和数字都相同就能配对。", "Match two bright tiles with the same picture and number.", "絵と数字が同じ明るい牌を2枚選びます。", "그림과 숫자가 같은 밝은 패 두 장을 고르세요.", "Associez deux tuiles claires de même motif et numéro.", "Verbinde helle Steine mit gleichem Bild und gleicher Zahl.", "Une fichas claras con el mismo dibujo y número.", "Junte peças claras com a mesma figura e número."],
+    best: ["最佳", "Best", "最高", "최고", "Record", "Bestwert", "Récord", "Recorde"],
+    review: ["复盘", "Replay", "振り返り", "복기", "Revoir", "Rückblick", "Repasar", "Rever"],
+    previous: ["上一个", "Previous", "前へ", "이전", "Précédent", "Zurück", "Anterior", "Anterior"],
+    forward: ["下一个", "Next", "次へ", "다음", "Suivant", "Weiter", "Siguiente", "Próximo"],
+    rewind: ["从这步重走", "Play from here", "ここから再開", "여기서 재개", "Rejouer d’ici", "Ab hier spielen", "Jugar desde aquí", "Jogar daqui"],
+    rescue: ["退回 {n} 步并提示可解路线", "Undo {n} and show a winning move", "{n}手戻して解ける一手を表示", "{n}수 되돌리고 해답 보기", "Reculer de {n} et voir un coup gagnant", "{n} zurück und Lösungszug zeigen", "Deshacer {n} y ver una jugada ganadora", "Voltar {n} e ver uma jogada vencedora"],
+    replace: ["确认替换这份进度", "Replace this save?", "この記録を上書き", "진행 기록 덮어쓰기", "Remplacer la partie ?", "Spielstand ersetzen?", "¿Sustituir partida?", "Substituir partida?"],
+    opens: ["新开放 {n} 张", "{n} freed", "{n}枚開放", "{n}장 열림", "{n} libérées", "{n} frei", "{n} libres", "{n} livres"],
+    gain: ["新开放 {n} 张，还剩 {count} 张。", "Freed {n} · {count} tiles left", "{n}枚開放・残り{count}枚", "{n}장 열림 · {count}장 남음", "{n} libérées · reste {count}", "{n} freigelegt · {count} übrig", "{n} liberadas · quedan {count}", "{n} liberadas · restam {count}"],
+    twin: ["棕色折角表示下方压着同类牌，优先取走。", "Brown corner! A match lies below. Take this tile first.", "茶色の角は下に同じ組の牌。先に取りましょう。", "갈색 모서리 아래 같은 패가 있어요. 먼저 빼세요.", "Coin brun, un double dessous. Retirez celle-ci d’abord.", "Braune Ecke! Ein Doppel liegt darunter. Zuerst nehmen.", "Esquina marrón. Hay otra igual debajo. Retira esta primero.", "Canto marrom! Há outra igual embaixo. Tire esta primeiro."],
+    trap: ["最后两张同类牌上下相压了。撤销，先取带折角的牌。", "Last two matches stacked! Undo and take the folded corner first.", "最後の2枚が重なりました。戻して折り目の牌から。", "남은 두 패가 겹쳐요. 취소하고 접힌 패부터 고르세요.", "Les deux dernières se couvrent. Annulez et prenez le coin plié.", "Letzte zwei übereinander! Zurück und die Falte zuerst nehmen.", "Las dos últimas se tapan. Deshaz y elige la esquina doblada.", "As duas últimas se cobrem. Desfaça e tire a peça com dobra."],
+    verified: ["虚线这对可通关，取走后新开放 {n} 张。", "Dashed pair leads to a solution · {n} freed", "点線の組でクリア可能・{n}枚開放", "점선 짝으로 완주 가능 · {n}장 열림", "Paire en pointillé gagnante · {n} libérées", "Gestricheltes Paar führt zum Ziel · {n} frei", "Pareja punteada con solución · libera {n}", "Par tracejado leva à solução · libera {n}"],
+    rolled: ["已回退 {n} 步。", "Undid {n} moves.", "{n}手戻しました。", "{n}수 되돌렸어요.", "Retour de {n} coups.", "{n} Züge zurück.", "Se deshicieron {n} jugadas.", "Voltamos {n} jogadas."],
+    clue: ["棕色折角表示压着同类牌。最后两张同类牌若上下相压就无法取完。复盘时，虚线标出当时取走的一对，拖动滑块可回看并从该步重走。", "A brown corner covers a match. If the last two copies overlap, they lock. Replay marks the pair you took. Scrub to a move and play again from there.", "茶色い角は同じ組の牌が下にある印。最後の2枚が重なると取れません。振り返りでは点線が取った組です。つまみで手を選び、そこからやり直せます。", "갈색 모서리는 아래에 같은 패가 있다는 뜻이에요. 마지막 둘이 겹치면 막혀요. 복기의 점선은 지운 짝이에요. 슬라이더로 돌아가 다시 두세요.", "Le coin brun couvre un double. Si les deux dernières se couvrent, elles se bloquent. En relecture, le pointillé indique la paire retirée. Choisissez un coup avec le curseur pour le rejouer.", "Braune Ecken verdecken einen passenden Stein. Überlappen die letzten zwei, sind sie blockiert. Im Rückblick ist das entfernte Paar gestrichelt. Mit dem Regler wählst du den Zug zum Weiterspielen.", "Una esquina marrón tapa otra igual. Si se solapan las dos últimas, se bloquean. Al repasar, la línea punteada indica la pareja quitada. Elige una jugada con el deslizador para repetirla.", "Um canto marrom cobre outra igual. Se as últimas duas se sobrepõem, ficam presas. Ao rever, o tracejado marca o par removido. Use o controle para escolher de onde voltar a jogar."],
+    medals: ["清空得一星，不用提示得两星，再不回退得三星。重开累计已走的步数为回退。星数相同时用时短者优先。每日题按本地日期更新，进度单独保存。", "Clear for one star, skip hints for two, and avoid undo for three. Restart counts as undoing your moves. Faster times break ties. Daily deals use local dates and a separate save.", "クリアで星1、ヒントなしで2、さらに戻さずに3。やり直しも戻した手に含み、同点は短時間優先。今日の一局は現地日付で更新し別に保存。", "완주하면 별 하나, 힌트 없이 둘, 되돌리기도 없이 셋. 재시작도 수를 되돌린 것으로 봐요. 동점은 시간순이에요. 오늘의 판은 현지 날짜로 바뀌며 따로 저장돼요.", "Une étoile pour finir, deux sans indice, trois sans indice ni retour. Recommencer annule vos coups. À égalité, le meilleur temps gagne. Défi du jour selon la date locale, sauvegardé séparément.", "Ein Stern fürs Abräumen, zwei ohne Tipps, drei zusätzlich ohne Rückzüge. Neustart zählt als Rücknahme der Züge. Bei Gleichstand zählt die Zeit. Das Tagesrätsel folgt dem Ortsdatum und wird separat gespeichert.", "Una estrella por terminar, dos sin pistas y tres si tampoco deshaces. Reiniciar cuenta como deshacer las jugadas. Desempata el menor tiempo. El reto diario sigue la fecha local y se guarda aparte.", "Uma estrela ao terminar, duas sem dicas e três se também não desfizer. Reiniciar desfaz as jogadas. O menor tempo desempata. O desafio diário usa a data local e é salvo à parte."],
+  };
+  Object.keys(messages).forEach((locale, index) => {
+    for (const [key, values] of Object.entries(extra)) messages[locale][key] = values[index];
+  });
+  return messages;
 });

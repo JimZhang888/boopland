@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f1e9">
   <title data-i18n="dots-and-boxes.title">点格成方</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -13,13 +13,43 @@
   <link rel="stylesheet" href="game.css">
   <script src="../../i18n.js"></script>
   <script defer src="words.js"></script>
+  <script defer src="opening.js"></script>
   <script defer src="rules.js"></script>
+  <script defer src="practice.js"></script>
   <script defer src="game.js"></script>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
+      <symbol id="buddy" viewBox="0 0 70 84">
+        <g fill="none" stroke="#584633" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+          <ellipse cx="35" cy="78" rx="29" ry="3" stroke="none" fill="#66421e" opacity=".13"/>
+          <path d="M26 67q-9 5-10 9 5 3 9 0m13-7q1 7 10 9l-4-4" stroke-width="2.3"/>
+          <path d="M15 37Q12 14 27 11 43 6 52 26l-4 32Q41 72 28 72 9 69 12 48Z" fill="currentColor"/>
+          <path d="M18 33Q17 12 28 12q11-3 18 9l-7 11-11-4Z" fill="#fff6c9" opacity=".36" stroke="none"/>
+          <path d="M15 37Q12 24 20 15L35 3Q37 1 39 4L52 26 41 23l-2 9-10-5-4 9Z" fill="#f5d6a8"/>
+          <path d="M29 9 36 3q2-2 4 3l3 5q-7-3-14-2Z" fill="#574936"/>
+          <path d="m25 19 6-6m-6 10 3-3m9-6 1 6m6-4 3 5M16 42l2-3m-3 9 3-4" stroke="#8b6b47" opacity=".55" stroke-width="1"/>
+          <path d="M13 55q11 11 34 6l-1 6Q28 76 13 62Z" fill="#eedbb3"/>
+          <path d="M14 60q10 9 31 4m-25-3-.6 3m4-2-.5 3" stroke-width=".8"/>
+          <path d="M15 37q-4 18 2 19M19 38l-2 9" opacity=".55" stroke="white" stroke-width="2"/>
+          <path d="M26 43q0-6 3-6t2 6q-3 5-5 0Zm15-3q0-5 2-5 3 0 2 6-2 5-4-1Z" fill="#41392f"/>
+          <path d="M28 39h.5M43 37h.4" stroke="white"/>
+          <path d="M32 48q6 9 8-1" stroke-width="1.9"/>
+          <path d="M23 47l4-.3M45 45h2" stroke-width="4" stroke="#ffb193" opacity=".82"/>
+          <path d="M17 47q-8-6-12 4-2 6 7 4m36-5q6 2 11-6" stroke-width="2"/>
+          <path d="M58 47q-6-3-3-8 2-2 4 2 1-8 5-5 5 8-6 11Z" fill="#fff8e5"/>
+          <path d="M8 50q2-4 6 1 4 7-3 7-8-4-3-8Z" fill="#fff8e5"/>
+          <path d="M50 11l4-6m1 12 8-3" stroke="#c18335" stroke-width="2.5"/>
+        </g>
+      </symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12l17-.2"/></symbol>
       <symbol id="i-help" viewBox="0 0 24 24"><path d="M3 5.2c3.5-1.2 6.1-.8 9 1.1 2.8-1.9 5.4-2.3 9-1.1v14c-3.6-.9-6-.6-9 1-2.9-1.6-5.4-1.9-9-1zM12 6.5v13"/></symbol>
       <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.1 9A8 8 0 1 1 4 15M4 3v6.5h6.4"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10q18-3 16 10"/></symbol>
+      <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 16C-5 1 27-2 15 16Zm1 3h4m-3 3h2m-1-7v-4l-2-2m2 2 2-2"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 6v5h5M4 10a8.6 8.6 0 1 1 .6 6M12 7v5l4 2"/></symbol>
+      <symbol id="i-daily" viewBox="0 0 24 24"><path d="M3 6l18-.5-.4 15L3 21ZM7 3v5m10-5v5M4 10h16m-12 5 3 2 5-5"/></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><path d="M5 5l14-.3.2 14L5 19Z M5 12h14M12 5v14"/><path d="M5 5h.01M19 5h.01M5 19h.01M19 19h.01M12 12h.01" stroke-width="4"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m-.2-12L6 18"/></symbol>
       <symbol id="i-logo" viewBox="0 0 32 32">
@@ -45,9 +75,10 @@
         <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span>
       </a>
       <h1><svg aria-hidden="true"><use href="#i-logo"/></svg><span data-i18n="dots-and-boxes.title">点格成方</span></h1>
+      <div class="utility"><button class="top-link" id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
       <button class="top-link help" id="help" data-i18n-label="dots-and-boxes.rules">
         <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="dots-and-boxes.rules">玩法</span>
-      </button>
+      </button></div>
     </header>
     <main class="desk">
       <section class="notebook" aria-labelledby="sheet-name">
@@ -63,26 +94,48 @@
         </div>
       </section>
       <section class="scores" aria-labelledby="score-title">
-        <h2 id="score-title" data-i18n="dots-and-boxes.score">记分栏</h2>
+        <h2 id="score-title" class="sr" data-i18n="score"></h2>
         <div class="score-pair">
-          <div class="score-box yours"><span class="score-label"><i class="stamp ring" aria-hidden="true"></i><span data-i18n="dots-and-boxes.you">你</span></span><strong id="you-score">0</strong></div>
-          <div class="score-box theirs"><span class="score-label"><i class="stamp cross" aria-hidden="true"></i><span data-i18n="dots-and-boxes.cpu">电脑</span></span><strong id="cpu-score">0</strong></div>
+          <div class="score-box yours">
+            <svg class="buddy" aria-hidden="true" viewBox="0 0 70 84"><use href="#buddy"/></svg>
+            <span class="score-label"><i class="stamp ring" aria-hidden="true"></i><span id="label0"></span></span>
+            <strong id="you-score">0</strong>
+          </div>
+          <div class="score-box theirs">
+            <svg class="buddy" aria-hidden="true" viewBox="0 0 70 84"><use href="#buddy"/></svg>
+            <span class="score-label"><i class="stamp cross" aria-hidden="true"></i><span id="label1"></span></span>
+            <strong id="cpu-score">0</strong>
+          </div>
         </div>
       </section>
       <section class="turn" id="turn-box" role="status" aria-live="polite" aria-atomic="true">
         <div class="turn-heading"><span class="tip-mark" aria-hidden="true">✎</span><h2 id="turn-title"></h2></div>
         <p id="turn-tip"></p>
       </section>
-      <section class="settings" aria-labelledby="size-label">
-        <h2 id="size-label" data-i18n="dots-and-boxes.size">棋盘大小</h2>
-        <div class="controls">
-          <div class="sizes" role="group" aria-labelledby="size-label">
-            <button id="small" data-i18n-label="dots-and-boxes.small" aria-pressed="true">3 × 3</button>
-            <button id="large" data-i18n-label="dots-and-boxes.large" aria-pressed="false" aria-describedby="unlock-note" disabled><svg class="icon lock" aria-hidden="true"><use href="#i-lock"/></svg>5 × 5</button>
+      <section class="settings" data-i18n-label="size">
+        <div id="normal">
+          <div class="tools">
+            <button id="hint" data-i18n-label="hint" data-i18n-title="hint"><svg class="icon" aria-hidden="true"><use href="#i-hint"/></svg><span data-i18n="hint"></span></button>
+            <button id="undo" data-i18n-label="undo" data-i18n-title="undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
+            <button id="replay" data-i18n-label="replay" data-i18n-title="replay"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span data-i18n="replay"></span></button>
           </div>
-          <button id="reset" class="reset" data-i18n-label="dots-and-boxes.restart" data-i18n-title="dots-and-boxes.restart"><svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg></button>
+          <div class="controls">
+            <button id="setup" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg><span id="setup-label"></span></button>
+            <button id="reset" class="reset" data-i18n-label="restart" data-i18n-title="restart"><svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg></button>
+          </div>
+          <div class="extras">
+            <button id="lessons"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span id="lesson-label"></span><small id="progress"></small></button>
+            <button id="daily"><svg class="icon" aria-hidden="true"><use href="#i-daily"/></svg><span data-i18n="daily"></span><small id="daily-mark"></small></button>
+          </div>
         </div>
-        <p id="unlock-note"></p>
+        <div id="review" hidden>
+          <div class="scrub">
+            <button id="prev" data-i18n-label="prev">‹</button>
+            <input id="seek" type="range" min="0" data-i18n-label="replay">
+            <button id="next" data-i18n-label="next">›</button>
+          </div>
+          <div class="extras"><button id="mistake" data-i18n="mistake"></button><button class="primary" id="exit" data-i18n="close"></button></div>
+        </div>
       </section>
     </main>
   </div>
@@ -101,10 +154,12 @@
         <g fill="#404b40"><circle cx="34" cy="12" r="3.7"/><circle cx="76" cy="12" r="3.7"/><circle cx="34" cy="54" r="3.7"/><circle cx="76" cy="54" r="3.7"/><circle cx="134" cy="12" r="3.7"/><circle cx="176" cy="12" r="3.7"/><circle cx="134" cy="54" r="3.7"/><circle cx="176" cy="54" r="3.7"/></g>
       </svg>
       <ol><li data-i18n="dots-and-boxes.rule1"></li><li data-i18n="dots-and-boxes.rule2"></li><li data-i18n="dots-and-boxes.rule3"></li></ol>
+      <p class="strategy" data-i18n="strategy"></p>
       <p class="key-hint" data-i18n="dots-and-boxes.keys"></p>
     </div>
+    <div id="options" hidden></div>
     <p id="confirm-copy" data-i18n="dots-and-boxes.confirmCopy"></p>
-    <div class="dialog-actions"><button id="cancel" data-i18n="dots-and-boxes.cancel"></button><button class="primary" id="accept"></button></div>
+    <div class="dialog-actions"><a href="../../games.html" id="back" data-i18n-label="common.back" data-i18n-title="common.back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></a><button id="cancel"></button><button class="primary" id="accept"></button></div>
   </dialog>
 </body>
 </html>

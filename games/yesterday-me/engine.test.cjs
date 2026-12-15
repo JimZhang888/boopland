@@ -74,5 +74,75 @@ test('lobby entry and local resources exist, with no build or network requiremen
   const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');const root=path.resolve(__dirname,'../..');
   const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),ctx);
   const entries=ctx.window.GAME_LIST.filter(e=>e.path==='./games/yesterday-me/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);assert.ok(fs.existsSync(path.join(root,entries[0].cover)));
-  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){assert.ok(fs.existsSync(path.resolve(__dirname,match[1])),match[1]);}assert.ok(!html.includes('type="module"'));
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split('?')[0])),match[1]);}assert.ok(!html.includes('type="module"'));
+});
+
+const {guide,readTapes,restore}=require('./engine.js');
+function snapshot(g){
+  return JSON.stringify([g.frame,g.phase,g.actors,g.boxes,g.plates,g.gates,g.bridges,g.sequence,g.leafBy,g.mistake]);
+}
+for(const [i,level] of LEVELS.entries())test('page '+(i+1)+': guides, leaf, lock state and frame-exact replay after seek',()=>{
+  const tapes=guide(i),g=new Game(i);
+  assert.equal(tapes.length,level.ideal+1);
+  for (const [j,tape] of tapes.entries()){
+    const repeat=restore(i,tapes.slice(0,j));
+    assert.ok(tape.length<=LIMIT);
+    for(const bits of tape){
+      g.step(bits);repeat.step(bits);
+      assert.equal(snapshot(g),snapshot(repeat));
+    }
+    assert.equal(g.frame,tape.length);
+    const end=snapshot(g);
+    assert.ok(repeat.back());
+    assert.ok(g.frame-repeat.frame>=1&&g.frame-repeat.frame<=15);
+    for(const bits of tape.slice(repeat.frame))repeat.step(bits);
+    assert.equal(snapshot(repeat),end);
+    repeat.seek(Math.floor(tape.length*.38));
+    for(const bits of tape.slice(repeat.frame))repeat.step(bits);
+    assert.equal(snapshot(repeat),end);
+    if(j<tapes.length-1)assert.equal(g.rewind(),'saved');
+  }
+  assert.equal(g.phase,'won');
+  assert.notEqual(g.leafBy,null);
+  assert.equal(snapshot(readTapes(i,tapes,true)),snapshot(g));
+  assert.equal(g.total,tapes.flat().length);
+});
+test('delay is measured in frames, opens only for its window, then requires a new press',()=>{
+  const g=new Game(6),p=g.plates[0];
+  walk(g,227);tick(g,p.delay-(g.frame-p.since)-1);
+  assert.equal(p.active,false);tick(g);assert.equal(p.active,true);
+  tick(g,p.span-1);assert.equal(p.remaining,1);
+  tick(g);assert.equal(p.active,false);tick(g,200);assert.equal(p.since,-1);
+  walk(g,331);walk(g,222);assert.ok(p.since>=0);
+});
+test('leaving an hourglass breaks its charge, two actors must overlap for a duet',()=>{
+  const g=new Game(7);walk(g,225);tick(g,30);walk(g,315);assert.equal(g.plates[0].elapsed,0);
+  walk(g,225);tick(g,100);assert.equal(g.gates[0].open,true);walk(g,315);assert.equal(g.gates[0].open,false);
+  const d=new Game(14);echo(d,270);tick(d,100,I.WAIT);assert.equal(d.plates[0].count,1);assert.equal(d.gates[0].open,false);
+  walk(d,274);assert.equal(d.gates[0].open,true);walk(d,376);assert.equal(d.gates[0].open,false);
+});
+test('wrong sequence restarts, correct order latches and retry clears it',()=>{
+  const g=new Game(12);walk(g,222);assert.equal(g.sequence,0);assert.ok(g.mistake>0);
+  walk(g,531);assert.equal(g.sequence,1);walk(g,221);assert.equal(g.sequence,2);
+  walk(g,615);assert.equal(g.gates[0].open,true);g.retry();assert.equal(g.sequence,0);
+});
+test('fall is terminal and step-back can recover before the gap',()=>{
+  const g=new Game(11);echo(g,172);tick(g,300,I.RIGHT);assert.equal(g.phase,'fell');
+  while(g.frame>90)g.back();assert.equal(g.phase,'running');assert.ok(g.player.alive);
+  g.retry();for(const bits of guide(11).at(-1))g.step(bits);assert.equal(g.phase,'won');
+});
+test('corrupt, oversized and forged winning records are rejected',()=>{
+  for(const v of [null,1,{},[["1"]],[[32]],[[1.2]],[[0,2]],[[2],[1]],[[1],[1],[1],[1]],[Array(LIMIT+1).fill(2)]])
+    assert.equal(readTapes(0,v),null);
+  assert.equal(readTapes(0,[[2]],true),null);
+  assert.equal(readTapes(0,guide(0)),null);
+  const tapes=guide(0);tapes[1].push(1);assert.equal(readTapes(0,tapes,true),null);
+});
+test('every page is named, guided and has a usable localized instruction',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  vm.runInNewContext(fs.readFileSync(__dirname+'/translations.js','utf8'),{BooplandI18n:{register:(_,messages)=>{
+    for(const dict of Object.values(messages))LEVELS.forEach((_,i)=>{
+      assert.ok(dict['level'+i]);assert.ok(dict['hint'+i]);if(i<6)assert.ok(dict['task'+i]);
+    });
+  }}});
 });

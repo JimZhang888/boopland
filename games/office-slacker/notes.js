@@ -1,2 +1,42 @@
-window.BooplandI18n.register('qualityNotes',{"zh-CN": {"note": "在接近或回头警告时继续摸鱼至少 0.3 秒，再安全躲过巡视，可获得 26–50 分冒险奖励。"}, "en": {"note": "Slack for at least 0.3 s during an approach or turn warning, then evade the inspection to earn 26–50 bonus points."}, "ja": {"note": "接近・振り返りの警告中に0.3秒以上サボり、その後見つからずに巡回を終えると26〜50点のボーナス。"}, "ko": {"note": "접근 또는 뒤돌아보기 경고 중 0.3초 이상 쉬다가 점검을 무사히 피하면 26~50점 보너스를 얻습니다."}, "fr": {"note": "Flânez au moins 0,3 s pendant un avertissement, puis évitez le contrôle pour gagner 26 à 50 points bonus."}, "de": {"note": "Trödle während einer Annäherungs- oder Umkehrwarnung mindestens 0,3 s und entkomme der Kontrolle für 26–50 Bonuspunkte."}, "es": {"note": "Descansa al menos 0,3 s durante un aviso y evita la inspección para ganar de 26 a 50 puntos extra."}, "pt-BR": {"note": "Enrole por pelo menos 0,3 s durante um aviso e escape da inspeção para ganhar de 26 a 50 pontos extras."}});
-(() => {function mount(){const host=document.querySelector("#help-dialog");if(!host)return;const p=document.createElement('p');p.dataset.i18n='qualityNotes.note';p.textContent=BooplandI18n.t('qualityNotes.note');p.style.cssText='font-size:12px;line-height:1.45';host.append(p);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();})();
+// Retain the numeric v1 record for older pages. Everything else is additive.
+window.OfficeBook = (() => {
+  'use strict';
+  if (!window.OfficeSlacker) return;
+  const legacy='boopland-office-slacker-v1', key='boopland-office-slacker-v2';
+  const E=OfficeSlacker;
+  let saved=true;
+  function read(name) {
+    let raw;
+    try { raw=localStorage.getItem(name); } catch { saved=false; }
+    try { return JSON.parse(raw); } catch { return null; }
+  }
+  let book=E.cleanBook(read(key),read(legacy));
+  function save(game) {
+    const before=book;
+    book=E.record(book,game);
+    try {
+      localStorage.setItem(key,JSON.stringify(book));
+      localStorage.setItem(legacy,JSON.stringify(book.best));
+      saved=true;
+    } catch { saved=false; }
+    return { high:book.best>before.best, earned:book.badges.filter(id=>!before.badges.includes(id)) };
+  }
+  function entry(host,earned,label,detail) {
+    const row=document.createElement('div'), title=document.createElement('b');
+    if (earned) row.className='earned';
+    title.textContent=(earned?'✓ ':'○ ')+label;
+    row.append(title,document.createTextNode(detail));
+    document.getElementById(host).append(row);
+  }
+  function render(t) {
+    const $=id=>document.getElementById(id);
+    $('totals').textContent=t('best')+' '+book.best+' · '+t('wins')+' '+book.wins+' · '+t('runs')+' '+book.peak;
+    $('desks').replaceChildren(); $('badges').replaceChildren();
+    book.deskBest.forEach((score,i)=>entry('desks',book.stamps.includes(i),t('desk'+i),String(score)));
+    const today=E.dayKey();
+    $('today').textContent=t('daily')+' · '+today+' · '+(today===book.date?book.dailyBest+(book.cleared?' ✓':''):'—');
+    E.badges.forEach((id,i)=>entry('badges',book.badges.includes(id),t('medal'+i),t('earn'+i)+(i===4?' '+book.tasks.length+'/6':i===5?' '+book.stamps.length+'/3':'')));
+    $('save-info').textContent=t(saved?'saved':'memoryOnly');
+  }
+  return {save,render,get best(){return book.best;},get saved(){return saved;},get data(){return book;}};
+})();

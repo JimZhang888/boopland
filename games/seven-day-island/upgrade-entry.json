@@ -1,0 +1,26 @@
+{
+  "description": "每天分配三枚骰子，预判风雨，搭营备粮。七天内造筏出海，或点燃三次信火等船来。",
+  "locales": {
+    "en": {
+      "description": "Assign three dice a day, read the weather and stock your camp. Build a raft or light three signal fires in seven days."
+    },
+    "ja": {
+      "description": "天気を読み、毎日3つのサイコロで野営と採集。7日以内にいかだを作るか、のろしを3回上げよう。"
+    },
+    "ko": {
+      "description": "날씨를 살피며 매일 주사위 세 개로 야영지를 짓고 식량을 모으세요. 7일 안에 뗏목을 만들거나 봉화를 세 번 올리세요."
+    },
+    "fr": {
+      "description": "Trois dés par jour pour préparer le camp selon la météo. En sept jours, construisez un radeau ou allumez trois feux de détresse."
+    },
+    "de": {
+      "description": "Plane mit drei Würfeln pro Tag und behalte das Wetter im Blick. Baue in sieben Tagen ein Floß oder entzünde drei Signalfeuer."
+    },
+    "es": {
+      "description": "Reparte tres dados al día según el clima y abastece el campamento. Tienes siete días para construir una balsa o encender tres hogueras de señal."
+    },
+    "pt-BR": {
+      "description": "Distribua três dados por dia conforme o clima e abasteça o acampamento. Em sete dias, faça uma jangada ou acenda três fogueiras de sinalização."
+    }
+  }
+}

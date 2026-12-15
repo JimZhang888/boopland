@@ -52,7 +52,7 @@ main { min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr) auto; r
 .floorplan>.sectionHead { padding:7px 16px; border-bottom:1px solid var(--rule) }
 h2 { font-size:clamp(19px,1.85vw,26px); font-weight:650; line-height:1.18 }
 .counter { color:var(--muted); font-size:.82rem; white-space:nowrap; font-variant-numeric:tabular-nums }
-.land { display:grid; align-items:center; min-height:0; background:linear-gradient(to bottom,#e5e9df 49%,#c8c7a8 49%) }
+.land { display:grid; align-items:center; min-height:0; background:var(--card) }
 .model { width:100%; min-height:0; height:100%; max-height:560px; position:relative }
 .lodge { position:absolute; width:100%; height:100%; object-fit:fill; user-select:none; pointer-events:none }
 .rooms { position:absolute; left:8.82%; top:39.25%; width:78.98%; height:47.69%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:3px }
@@ -251,7 +251,7 @@ dialog::backdrop { background:#273b30a6 }
 .orders { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
 .room.selected, .card.selected { outline-color:#596c49; box-shadow:inset 0 0 0 4px #e8ecce }
 .card { border-radius:4px 8px 5px 6px; box-shadow:1px 2px #79542626 }
-.land { background:#f9eacc url("../../assets/paper-play/vale.webp") center top / cover no-repeat }
+.land { background:var(--card) url("../../assets/game-grain.svg") }
 .room {
   container-type:size;
   background:linear-gradient(90deg,#ab743e19,transparent 8%),linear-gradient(#efd8ab,#fff1cf 18%,#fbe4ba 68%,#cb955e 69%,#f2d194 73%,#dfb179);
@@ -306,4 +306,288 @@ dialog::backdrop { background:#273b30a6 }
   header h1 { font-size:clamp(20px,3.25vw,28px); text-wrap:balance }
   header h1 .ico { flex:none }
   header .tools { min-width:0 }
+}
+
+/* A guest book and a cutaway inn on the same sheet of paper. */
+body {min-height:100dvh}
+.shell {max-height:990px}
+header {grid-template-columns:minmax(120px,1fr) auto minmax(245px,1fr)}
+header h1 {font-size:clamp(21px,2.35vw,31px)}
+#modes,#services button,.choice {
+  border:1px solid #bca98a; border-radius:6px 9px 5px 7px;
+  background:var(--card) url("../../assets/game-grain.svg"); font-weight:600;
+  min-height:44px; padding:5px 12px; color:#604e36; font-size:.91rem;
+}
+#modes {border-color:#7f9370;color:#426144;background-color:#edf0db}
+#services {display:flex;gap:6px;align-items:center}
+#services .ico {margin-right:5px}
+#services button:enabled:hover,#modes:hover,.choice:enabled:hover,.historyBtn:hover {background-color:#f5e7c9}
+button:disabled:not(.room,.card,.choice) {opacity:.57}
+button:enabled:active {box-shadow:inset 0 2px 4px #67563127}
+.status {padding-top:clamp(6px,1.4vh,14px)}
+.day {gap:5px}
+.day strong {white-space:nowrap}
+#weather {display:flex}
+#weather>* {width:31px;height:31px;color:#b17643}
+body:not([data-mode=classic]) .daydots {display:none}
+.floorplan {position:relative;border-color:#bcab8e}
+.land {overflow:hidden;position:relative}
+.model {position:absolute;width:109%;left:-3%;height:108%;top:-6%;max-height:none}
+#live {position:absolute;top:0;left:50%;transform:translateX(-50%);min-height:45px;display:flex;align-items:center;gap:3px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#516542}
+#live span {display:flex;align-items:center;gap:4px;border-left:1px solid #cdbd9b;margin-left:8px;padding-left:8px;color:#855d41}
+#live .ico:not(:first-child) {color:#a56e38}
+.legend {border-color:#d2c4ad}
+.legend>span {font-size:.86rem}
+.badge {width:1.6em;height:1.6em;vertical-align:middle;flex:none}
+.roomTop .badge {width:1.15em;height:1.15em}
+.roomTop,.roomBottom {position:relative;z-index:1}
+.room .portrait {position:absolute;left:7%;height:56%;top:23%;width:40%;filter:drop-shadow(0 2px 1px #774f2d38)}
+.room.assigned::after {left:39%;width:16%;top:46%;height:31%;transform:rotate(-9deg)}
+.room.home::before {outline:2px dashed #aa4f3b;outline-offset:-5px}
+.roomBottom {margin-inline:-1px}
+.match {padding:2px 4px;border-radius:5px 3px 6px 4px;background:#ffe2c7;color:#7e4129;font-weight:bold;font-size:clamp(12px,1.1vw,16px)}
+.match.good {background:#e5f0d2;color:#395131}
+.card .memento,.card.booked .memento {display:block;width:clamp(43px,5vw,68px);background:none;border:0}
+.memento .portrait,.card.booked .memento svg {width:100%;height:100%;visibility:visible}
+.card.booked .memento::after {content:"";position:absolute;left:13%;bottom:6%;width:10%;height:43%;background:url("./trolley.webp") center/contain no-repeat}
+.cardBits {font-size:clamp(13px,1vw,16px);gap:4px 8px}
+.cardBits>span {white-space:nowrap}
+.card.selected {background:#fff1cf url("../../assets/game-grain.svg");outline-color:#9d5f33}
+.card.booked {background:#e9eddc url("../../assets/game-grain.svg")}
+.miniRoom,.rate {font-size:clamp(13px,1vw,16px)}
+.love,.stamp {color:#9a5039}
+.shortNight {display:none}
+.orders {background:transparent;box-shadow:none}
+#undo {flex:none;border:1px solid #bfbb9f;background:var(--card)}
+#undo:disabled {opacity:.44}
+.sheetHead {padding-left:5px}
+.sheetHead .back {width:40px;justify-content:center}
+.sheetHead h2 {text-align:center}
+.sheetBody {overflow-wrap:anywhere}
+.sheetBody .portrait {width:46px;height:46px;flex:none}
+.sheetBody .detail {padding-left:55px}
+.sheetBody .rowHead {line-height:1.26}
+.historyBtn {justify-content:space-between}
+.mode,.upgrade {padding:12px 5px;gap:13px;line-height:1.45}
+.mode b,.upgrade b {font-size:1.08em}
+.mode[aria-pressed=true],.choice[aria-pressed=true] {color:#354e2f;background:#e4ecd8 url("../../assets/game-grain.svg");box-shadow:inset 0 0 0 2px #83936b}
+.bill {padding:9px 12px;background:#f4ebd6 url("../../assets/game-grain.svg")}
+.bill div {display:flex;justify-content:space-between}
+.bill div:nth-last-child(2) {border-top:1px dashed #ac9b7a;padding-top:5px;margin-top:5px}
+.event,.targets,.salute {display:flex;align-items:center;gap:9px;justify-content:center;margin:7px 0}
+.event {justify-content:flex-start;font-weight:600}
+.event .badge,.upgrade .badge {width:34px;height:34px}
+.targets {gap:5px;align-items:stretch}
+.targets span {flex:1;background:#f4e7cf;padding:6px;text-align:center;font-size:.93em;border-radius:4px;color:#814c2e}
+.targets span.met {background:#e6ecd9;color:#425d40}
+.targets b {display:block}
+.weekSummary {background:#f0ead8 url("../../assets/game-grain.svg");padding:9px;margin:9px 0;border-left:3px solid #bd9664}
+.options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
+.choice {padding:6px 3px;font-size:.9em;overflow-wrap:anywhere}
+.upgrades .choice .badge {width:1.18em;height:1.18em}
+.upgrade>b {white-space:nowrap;margin-left:auto}
+details {border-top:1px dashed #bcae95}
+summary {cursor:pointer;min-height:45px;padding:8px 0;font-weight:bold;line-height:1.8}
+summary small {float:right;color:#865a39}
+details[open] {background:#fcf4e4}
+.album {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.album>div {padding:6px;background:#f4edd9;border-radius:6px}
+.salute .portrait {width:17%;height:auto}
+@media (prefers-reduced-motion:no-preference){
+  .portrait {transform-origin:center bottom;transition:transform .16s}
+  .card.selected .portrait,.card:hover .portrait {transform:rotate(-6deg) translateY(-3px)}
+  .room:hover .portrait {transform:translateY(-3px)}
+  .salute .portrait {animation:greet .5s ease-out}
+  .salute .portrait:nth-child(2n) {animation-delay:.12s}
+  @keyframes greet {50%{transform:rotate(8deg) translateY(-6px)}}
+}
+@media(max-width:1050px){
+  .totals>span>span:not(#cash,#stars) {display:none}
+  .totals {gap:10px}
+  #services button {padding-inline:8px}
+  .cardBits {font-size:12px;gap:4px}
+  .card .memento,.card.booked .memento {width:39px}
+  .compactWish {display:none}
+  .legend>span {font-size:12px}
+  #live {font-size:13px}
+}
+@media(max-width:900px){
+  header {grid-template-columns:auto 1fr auto}
+  .back>span {display:none}
+  .back {width:40px;justify-content:center}
+  header .tools {gap:2px}
+  .iconBtn {width:38px}
+  .day strong {font-size:17px}
+  #weather>* {width:23px;height:23px}
+  #heading {font-size:16px}
+  .sectionHead .counter {font-size:12px}
+  .floorplan>.sectionHead {padding-inline:7px}
+  .card.booked .memento::after {display:none}
+}
+@media(max-width:700px){
+  header:not(:lang(zh-CN)),header:lang(zh-CN) {grid-template-columns:auto 1fr auto}
+  header h1,header:lang(zh-CN) h1 {display:flex;font-size:17px}
+  header h1 .ico {display:none}
+  .tools {grid-column:3}
+  #modes {font-size:13px;padding-inline:8px}
+  #services button {font-size:13px;padding:3px 7px;line-height:1.1}
+  #services .ico {display:none}
+  #services {gap:3px}
+  .status {gap:4px;padding-inline:0}
+  #quality-forecast {max-width:none}
+  .totals {gap:5px}
+  .totals>span {gap:2px}
+  .totals b {font-size:.95rem}
+  .daydots {display:none}
+  .day {gap:2px}
+  .day strong {font-size:15px}
+  .legend>span {font-size:11px}
+  .sheetBody {padding:9px 12px;font-size:.89rem}
+  .sheetBody .portrait {width:36px;height:36px}
+  .salute .portrait {width:20%;height:auto}
+  .sheetBody .detail {padding-left:45px}
+  .sheetTotals {gap:8px;padding:8px}
+  .actions {padding:7px 9px}
+}
+@media(max-width:520px) and (orientation:portrait){
+  .shell {padding-top:max(3px,env(safe-area-inset-top))}
+  header {height:46px}
+  header:not(:lang(zh-CN)) h1 {display:none}
+  .iconBtn {width:36px}
+  .status {padding-top:4px}
+  body:not([data-mode=classic]) .status {display:grid;grid-template-columns:1fr auto;row-gap:3px}
+  body:not([data-mode=classic]) #services {grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.1fr}
+  #services button {min-height:36px}
+  main {row-gap:5px}
+  .legend {padding:3px;gap:6px}
+  .sectionHead #heading {font-size:14px}
+  #live {font-size:12px;min-height:30px;left:auto;right:6px;transform:none}
+  #occupancy {display:none}
+  .model {height:118%;top:-13%}
+  #undo {height:40px;min-height:40px;padding:3px}
+  footer {gap:5px}
+  #confirm {max-width:41%;padding-inline:6px}
+  #confirm .ico {display:none}
+  .card .memento,.card.booked .memento {width:26px}
+  .roomGuest {margin-left:-2px}
+  .room {padding:3px}
+  .roomTop {margin-left:-1px;font-size:12px}
+  .match {font-size:11px;padding:1px 2px}
+  .roomTop .badge {width:12px;height:12px}
+}
+@media (max-width:640px) and (orientation:portrait) and (min-height:760px){
+  .card .memento,.card.booked .memento {width:clamp(32px,4.8vh,50px)}
+  .cardCopy {gap:1px}
+  .card {padding:2px 9px}
+  .cardBits {gap:6px}
+  .compactWish {display:inline}
+  .room .portrait {height:52%;top:25%}
+  .model {height:114%;top:-11%}
+}
+@media(max-width:640px) and (orientation:portrait) and (max-height:759px){
+  .desk {grid-template-rows:minmax(165px,1fr) auto;gap:5px}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(47px,8vh,59px);gap:4px}
+  .card .memento,.card.booked .memento {width:23px}
+  .shortNight {display:inline}
+  .compactWish,.longNight {display:none}
+  .card {padding:2px 4px;gap:3px}
+  .cardTop .name,.name {font-size:14px}
+  .miniRoom,.cardTop .rate,.cardBits {font-size:11.5px}
+  .miniRoom .ico {display:none}
+  .cardBits {gap:4px}
+  .cardBits .ico {width:12px;height:12px}
+  .cardBits>span {gap:1px}
+  .cardCopy {gap:1px}
+  .model {height:135%;top:-27%}
+  .orders {gap:3px}
+  .legend>span:last-child {display:none}
+}
+@media(max-width:640px) and (orientation:portrait) and (max-height:620px){
+  .model {height:157%;top:-43%}
+  .legend {display:none}
+  .floorplan {grid-template-rows:30px 1fr}
+  .sectionHead,.orders>.sectionHead {min-height:25px;padding-block:2px}
+  .orders h2 {font-size:15px}
+  #guidance {font-size:12px}
+  footer {min-height:45px;padding-top:2px}
+  footer button {min-height:40px!important}
+  #services button {min-height:32px}
+}
+@media(max-width:375px) and (orientation:portrait){
+  header h1,header:lang(zh-CN) h1 {font-size:15px}
+  .tools .iconBtn {width:33px}
+  #modes {padding-inline:5px}
+  .album .rowHead {gap:4px;font-size:13px}
+  .sheetBody .rowHead {gap:4px}
+  .sheetBody {padding-inline:9px}
+  .actions button {padding-inline:6px;font-size:13px}
+  .totals b {font-size:.86rem}
+  .match {font-size:11px}
+  .room .portrait {top:24%;height:50%;left:12%}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .shell {padding-inline:max(5px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-right))}
+  header,.status {min-height:33px;height:33px;padding:0}
+  .status {margin-top:1px}
+  .iconBtn,#modes,#services button,.back {min-height:31px;height:31px;padding:3px 7px}
+  #services button {font-size:13px}
+  .legend {display:none}
+  .floorplan {grid-template-rows:24px 1fr}
+  #live {min-height:24px;font-size:12px;right:5px;left:auto;transform:none}
+  #occupancy {display:none}
+  #heading {font-size:14px}
+  .model {height:138%;top:-30%}
+  .card .memento,.card.booked .memento {width:28px}
+  .cardTop .name {font-size:14px}
+  .cardBits,.miniRoom,.rate {font-size:11.5px}
+  .cardBits {gap:4px}
+  .compactWish {display:none}
+  .cardCopy {gap:2px}
+  .match {font-size:11px;padding:1px 2px}
+  .roomTop {font-size:12px}
+  footer button {max-width:34%}
+  #unassign>span {display:none}
+  #confirm .ico {display:none}
+  .sheetHead {padding-block:2px}
+  .actions {padding-block:3px}
+  .actions button {min-height:36px}
+}
+@media(max-height:360px) and (orientation:landscape){
+  .orders>.sectionHead {display:none}
+  .orders {grid-template-rows:1fr}
+  .desk {gap:5px}
+  .cardBits {line-height:1}
+  .cardBits .ico {width:12px;height:12px}
+  .card .memento,.card.booked .memento {width:26px}
+  .cardCopy {gap:1px}
+  #modes,#services button {font-size:12px}
+  #guidance {font-size:11.7px}
+}
+@media(min-width:901px) and (max-height:680px) and (orientation:landscape){
+  header {height:49px}
+  main {row-gap:6px}
+  .cardBits {font-size:12px}
+  .card .memento,.card.booked .memento {width:40px}
+}
+@container (max-height:67px) {
+  .roomTop {font-size:12px;line-height:1}
+  .roomGuest {line-height:1.1;font-size:12px}
+  .room .portrait {left:16%;height:48%;top:24%}
+}
+
+
+
+@container (max-width:103px) {
+  .roomBottom {gap:1px}
+  .roomGuest {gap:1px;padding-inline:2px;font-family:"Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap}
+  .roomGuest .ico {width:10px;height:11px}
+  .match {padding-inline:2px;white-space:nowrap}
+}
+@container (max-width:92px) {
+  .roomGuest .ico {position:absolute;bottom:100%;left:1px;box-sizing:content-box;padding:2px;color:white;background:#496044;border-radius:4px 4px 0 0}
+  .roomTop {gap:1px}
+  .roomTop .ico,.roomTop .badge {width:12px;height:12px}
+}
+@media (min-width:521px) and (max-width:640px) and (orientation:portrait) {
+  #live {min-height:30px}
 }

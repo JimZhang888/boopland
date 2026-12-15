@@ -1,0 +1,12 @@
+{
+  "description": "选旅伴走五层九宫格，采露解救生灵，建营地、走岔路，探寻三种结局。",
+  "locales": {
+    "en": { "description": "Choose a traveler, rescue creatures with dew and build camp across five branching grids with three endings." },
+    "ja": { "description": "旅人を選んで五つの九マスの森へ。露で仲間を救い、野営地を育て、三つの結末を探そう。" },
+    "ko": { "description": "여행자를 골라 아홉 칸 숲 다섯 곳을 누비세요. 이슬로 친구를 구하고 야영지를 가꿔 세 결말을 찾아요." },
+    "fr": { "description": "Choisissez votre guide, sauvez les créatures avec la rosée et bâtissez votre camp. Cinq grilles, trois fins." },
+    "de": { "description": "Wähle deine Figur, rette Wesen mit Tau und baue dein Lager aus. Fünf Waldkarten führen zu drei Enden." },
+    "es": { "description": "Elige viajero, rescata criaturas con rocío y mejora el campamento. Cinco tableros y tres finales." },
+    "pt-BR": { "description": "Escolha seu viajante, salve criaturas com orvalho e amplie o acampamento. Cinco tabuleiros e três finais." }
+  }
+}

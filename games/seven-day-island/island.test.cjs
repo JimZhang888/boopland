@@ -84,3 +84,115 @@ test('replaying a seed restores the dice, weather, stores and day', () => {
     assert.ok(game.costs[day.weather]);
   }
 });
+
+test('all three skills change a hand without changing the original draw',()=>{
+  const a=game.newVoyage();
+  assert.deepEqual(game.hand(a,2),[4,5,6]);
+  a.skill=2;
+  assert.equal(game.inspect(a).raw.water,2);
+  a.role='scout';
+  assert.deepEqual(game.hand(a),[4,5,3]);
+  assert.equal(game.inspect(a).raw.food,2);
+  a.role='wright';
+  assert.deepEqual(game.hand(a),[2,5,3]);
+  assert.deepEqual(game.hand(a,1),[4,5,1]);
+  assert.deepEqual(a.chart[0].dice,[4,5,1]);
+});
+
+test('camp can use fresh timber and food switch is free on later days',()=>{
+  const s=game.newVoyage();
+  s.tasks=['camp','wood','water'];
+  const next=game.inspect(s);
+  assert.equal(next.camp,true);
+  assert.deepEqual(next.stock,{water:5,food:3,wood:4,raft:0});
+  game.endDay(s);
+  assert.equal(game.assign(s,0,'camp'),false);
+  s.supply='food';
+  assert.equal(game.forecast(s).food,2);
+  assert.equal(game.forecast(s).water,3);
+});
+
+test('exact signal burns three timber instead of five, and camp comes first',()=>{
+  const s=game.newVoyage();
+  s.stock.wood=6;
+  s.tasks=['camp','signal','food'];
+  assert.equal(game.inspect(s).fires,1);
+  assert.equal(game.inspect(s).stock.wood,0);
+  s.tasks[2]='signal';
+  const excess=game.inspect(s);
+  assert.equal(excess.camp,true);
+  assert.equal(excess.issue,'lowWood');
+  assert.equal(excess.missing,2);
+  assert.equal(excess.fires,0);
+  s.stock.wood=8;
+  game.endDay(s);
+  assert.equal(s.fires,1);
+  assert.equal(s.nextFire,3);
+  assert.equal(game.assign(s,1,'signal'),false);
+});
+test('terrain changes one harvest total, not each die; chains change the next day',()=>{
+  const a=game.newVoyage(93,'grove','skipper',false);
+  a.tasks=['wood','wood','food'];
+  assert.equal(game.inspect(a).gain.wood,11);
+  assert.equal(game.conditions(a,4).food,4);
+  assert.equal(game.conditions(a,5).water,1);
+  assert.equal(game.conditions(a,6).wood,1);
+  a.land='reef';
+  assert.equal(game.inspect(a).gain.wood,8);
+  assert.equal(game.inspect(a).gain.food,3);
+  assert.equal(game.conditions(a,4).food,3);
+});
+test('five days to signal a ship, with save/replay and a day-five fallback',()=>{
+  const s=game.newVoyage(3811,'grove','scout',false);
+  const path=[
+    [['wood','signal','camp'],1,'water'],
+    [['wood','food','food'],1,'food'],
+    [['food','wood','signal'],2,'food'],
+    [['food','water','food'],0,'water'],
+    [['signal','signal','signal'],null,'water']
+  ];
+  for(const [tasks,skill,supply] of path) {
+    tasks.forEach((j,i)=>assert.ok(game.assign(s,i,j)));
+    Object.assign(s,{skill,supply});
+    assert.deepEqual(game.restore(game.save(s)),s);
+    assert.ok(game.endDay(s));
+  }
+  assert.equal(s.result,'rescued');
+  const snapshot=game.save(s);
+  assert.deepEqual(game.restore(snapshot),s);
+  const retry=game.restore(snapshot,4);
+  assert.equal(retry.day,5);
+  assert.equal(retry.fires,2);
+  assert.equal(retry.result,null);
+  assert.equal(game.restore({...snapshot,log:[...s.log,...s.log]}),null);
+  assert.equal(game.restore({...snapshot,seed:-3}),null);
+  assert.equal(game.restore({...snapshot,role:'unknown'}),null);
+  snapshot.log[1].tasks[0]='signal';
+  assert.equal(game.restore(snapshot),null);
+});
+test('all daily assignments on representative weather charts respect nonnegative inventory and preview parity',()=>{
+  for(const land of game.lands)for(const role of game.roles)for(let d=1;d<=7;d++) {
+    const base=game.newVoyage(3811,land,role,false);
+    for(const a of game.jobs)for(const b of game.jobs)for(const c of game.jobs) {
+      const s={...base,day:d,tasks:[a,b,c],log:[]};
+      const f=game.inspect(s);
+      assert.ok(Object.values(f.stock).every(x=>Number.isInteger(x)&&x>=0));
+      assert.ok(game.endDay(s));
+      assert.deepEqual(s.stock,f.stock);
+      assert.equal(s.result,f.result);
+      if(!s.stock.water||!s.stock.food)assert.equal(s.result,'depleted');
+    }
+  }
+});
+
+test('optimistic raft limit preserves tutorial wins but catches a route spent gathering',()=>{
+  const s=game.newVoyage(), gather=game.newVoyage();
+  for(const row of game.tutorialRoute){
+    s.tasks=row.slice();
+    assert.equal(game.raftLimit(s,game.inspect(s)),24);
+    game.endDay(s);
+    gather.tasks=['water','food','wood'];
+    if(gather.day===6)assert.ok(game.raftLimit(gather,game.inspect(gather))<24);
+    game.endDay(gather);
+  }
+});

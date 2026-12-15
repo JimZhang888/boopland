@@ -1,0 +1,12 @@
+{
+  "description": "核对落款与来源印记，揣摩两位藏家的出价上限。在五天的拍卖中，用有限筹码凑齐委托藏品。",
+  "locales": {
+    "en": { "description": "Check seals and read your rivals across five days of auctions. Stretch your chips to fill a collector’s order." },
+    "ja": { "description": "銘と来歴印を照らし合わせ、二人の上限を読む。5日間の競売で依頼の品をそろえよう。" },
+    "ko": { "description": "각인과 출처 인장을 대조하고 두 라이벌의 한도를 읽으세요. 닷새간의 경매에서 의뢰받은 물품을 모아 보세요." },
+    "fr": { "description": "Vérifiez les sceaux et devinez les limites de vos rivaux. Cinq jours pour réunir les objets commandés." },
+    "de": { "description": "Prüfe die Siegel und schätze die Gebote deiner Rivalen. Erfülle in fünf Auktionstagen deine Sammelaufträge." },
+    "es": { "description": "Comprueba sellos y calcula hasta dónde pujarán tus rivales. Completa encargos en cinco días de subastas." },
+    "pt-BR": { "description": "Confira os selos e descubra até onde seus rivais vão. Complete encomendas em cinco dias de leilões." }
+  }
+}

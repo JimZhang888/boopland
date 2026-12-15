@@ -1,0 +1,26 @@
+{
+  "description": "钻纸箱、扔纸团，穿过 24 间鱼铺，把鱼干和毛线球带回家。也能挑战经典实时潜行。",
+  "locales": {
+    "en": {
+      "description": "Hide in boxes and toss paper to bring fish and yarn home through 24 puzzles. Or sneak in real time."
+    },
+    "ja": {
+      "description": "箱に隠れて紙玉を投げ、24の部屋から魚と毛糸玉を持ち帰ろう。リアルタイム潜入も遊べます。"
+    },
+    "ko": {
+      "description": "상자에 숨고 종이공을 던져 24개 방에서 생선과 털실을 챙겨요. 실시간 잠입에도 도전해요."
+    },
+    "fr": {
+      "description": "Cachez-vous dans les cartons et lancez du papier pour rapporter poissons et pelotes. 24 puzzles et un mode en temps réel."
+    },
+    "de": {
+      "description": "Versteck dich im Karton und wirf Papierbälle. Hol Fisch und Wolle in 24 Rätseln. Oder spiele den Echtzeitklassiker."
+    },
+    "es": {
+      "description": "Escóndete en cajas y lanza papel para llevar peces y ovillos a casa. Hay 24 puzles y un modo en tiempo real."
+    },
+    "pt-BR": {
+      "description": "Esconda-se em caixas e jogue papel para levar peixes e novelos para casa. São 24 enigmas e um modo em tempo real."
+    }
+  }
+}

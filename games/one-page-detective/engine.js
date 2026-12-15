@@ -6,10 +6,11 @@
 })(typeof window === 'object' ? window : globalThis, () => {
   const integer = (v, max) => Number.isInteger(v) && v >= 0 && v < max;
   const unique = (list, max) => Array.isArray(list) ? [...new Set(list.filter(v => integer(v, max)))] : [];
-  const fresh = () => ({found:[],links:[],witness:null,evidence:null,tab:'witnesses',actor:null,order:[2,0,1],solved:false,hints:0});
+  const startOrder = d => d?.order.join() === '2,0,1' ? [1,2,0] : [2,0,1];
+  const fresh = d => ({found:[],links:[],witness:null,evidence:null,tab:'witnesses',actor:null,order:startOrder(d),solved:false,hints:0,errors:0,proof:[],value:null,verified:false,star:false});
   const ready = s => s.found.length === 6 && s.links.length === 2;
   function restore(raw, definition) {
-    const s = fresh();
+    const s = fresh(definition);
     if (!raw || typeof raw !== 'object') return s;
     s.found = unique(raw.found, 6);
     s.links = unique(raw.links, definition.pairs.length).filter(i => s.found.includes(definition.pairs[i].e));
@@ -19,8 +20,20 @@
     s.actor = integer(raw.actor, 3) ? raw.actor : null;
     if (unique(raw.order, 3).length === 3 && raw.order.length === 3) s.order = raw.order.slice();
     s.hints = Number.isSafeInteger(raw.hints) && raw.hints >= 0 ? raw.hints : 0;
-    s.solved = raw.solved === true && ready(s) && s.actor === definition.actor && s.order.every((id,i) => id === definition.order[i]);
+    s.errors = Number.isSafeInteger(raw.errors) && raw.errors >= 0 ? raw.errors : 0;
+    if (definition.proof && ready(s)) {
+      s.proof = unique(raw.proof,6).slice(0,2);
+      s.value = integer(raw.value,3) ? raw.value : null;
+      s.verified = raw.verified === true && check(s,definition)==='verified';
+    }
+    s.solved = (!definition.proof || s.verified) && raw.solved === true && ready(s) && s.actor === definition.actor && s.order.every((id,i) => id === definition.order[i]);
+    s.star = s.solved && !s.hints && !s.errors && raw.star===true;
     return s;
+  }
+  function check(s,d) {
+    if (!ready(s) || !d.proof || s.proof.length!==2 || !integer(s.value,3)) return 'needProof';
+    if (!d.proof.every(id=>s.proof.includes(id))) return 'wrongProof';
+    return s.value===d.answer ? 'verified' : 'wrongValue';
   }
   function collect(s, id) {
     if (!integer(id,6)) return false;
@@ -48,10 +61,12 @@
   }
   function solve(s, definition) {
     if (!ready(s) || !integer(s.actor,3)) return 'incomplete';
+    if (definition.proof && (!s.verified || check(s,definition)!=='verified')) return 'needProof';
     if (s.actor !== definition.actor) return 'wrongActor';
     if (!s.order.every((id,i) => id === definition.order[i])) return 'wrongOrder';
     s.solved = true;
+    s.star = !s.hints && !s.errors;
     return 'solved';
   }
-  return Object.freeze({fresh,restore,ready,collect,challenge,move,solve});
+  return Object.freeze({fresh,restore,ready,collect,challenge,move,solve,check,startOrder});
 });

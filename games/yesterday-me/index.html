@@ -18,22 +18,25 @@
       <div class="top-actions"><button id="help" class="icon-button" data-i18n-label="yesterday.help" title="?">?</button><button id="pause" class="icon-button" data-i18n-label="yesterday.pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
     </header>
     <section class="notebook">
-      <div class="chapterbar"><button id="levels" class="level-button"><span id="page-number">01</span><span><small data-i18n="yesterday.chapter">时间合作手记</small><strong id="level-name"></strong></span><span aria-hidden="true">⌄</span></button><div class="chapter-note" data-i18n="yesterday.motto">这一次，有上一次的我陪你。</div><span class="chapter-progress" id="chapter-progress">1 / 6</span></div>
+      <div class="chapterbar"><button id="levels" class="level-button"><span id="page-number">01</span><span><small data-i18n="yesterday.chapter">时间合作手记</small><strong id="level-name"></strong></span><span aria-hidden="true">⌄</span></button><div class="chapter-note"><span id="chapter-progress"></span><span id="challenge"></span></div>
+        <button id="best" disabled></button></div>
       <div class="workspace">
         <div class="scene-column">
           <div class="scene" id="scene"><canvas id="game" tabindex="0" role="application" data-i18n-label="yesterday.canvas" data-i18n="yesterday.canvas">移动、跳跃，录下动作，与过去的自己合作。</canvas><div class="scene-caption"><span class="ink-dot"></span><span id="phase-label"></span></div><div class="toast" id="toast" role="status" hidden></div></div>
-          <div class="instruction"><span aria-hidden="true">✎</span><p id="instruction" role="status"></p><button id="hint" data-i18n-label="yesterday.hint" aria-pressed="false">?</button></div>
+          <div class="instruction"><span aria-hidden="true">✎</span><p id="instruction" role="status"></p><button id="hint" data-i18n="yesterday.hint">关卡提示</button></div>
         </div>
         <aside class="time-diary" data-i18n-label="yesterday.diary">
           <div class="diary-heading"><span data-i18n="yesterday.diary">留给自己的时间</span><span aria-hidden="true">◷</span></div>
           <div class="live-record"><div class="record-head"><span><i class="record-dot"></i><b data-i18n="yesterday.now">现在的我</b></span><output id="clock">00.0</output></div><div class="tape"><div id="live-fill"></div><span></span><span></span><span></span></div><div class="tape-scale"><span>0 s</span><span>30 s</span></div></div>
           <div id="memories" class="memories"></div>
-          <p class="diary-note" data-i18n="yesterday.memoryNote">走过的路，会变成下一次的帮手。</p>
-          <div class="memory-actions"><button id="undo" class="quiet-button" disabled><span aria-hidden="true">↶</span><span data-i18n="yesterday.undo">撤回分身</span></button><button id="reset" class="quiet-button"><span aria-hidden="true">↺</span><span data-i18n="yesterday.reset">重置本关</span></button></div>
+          <div class="diary-note"><span data-i18n="yesterday.total"></span> <output id="total"></output></div>
+          <div class="memory-actions">
+            <button id="step" class="quiet-button"><span aria-hidden="true">↤</span><span data-i18n="yesterday.backStep"></span></button>
+            <button id="paths" class="quiet-button"><span aria-hidden="true">⌁</span><span data-i18n="yesterday.preview"></span></button><button id="undo" class="quiet-button" disabled><span aria-hidden="true">↶</span><span data-i18n="yesterday.undo">撤回分身</span></button><button id="reset" class="quiet-button"><span aria-hidden="true">↺</span><span data-i18n="yesterday.reset">重置本关</span></button></div>
         </aside>
       </div>
       <div class="controls">
-        <div class="move-controls" role="group" data-i18n-label="yesterday.moveControls"><button class="touch-key" data-input="left" data-i18n-label="yesterday.left">←</button><button class="touch-key" data-input="right" data-i18n-label="yesterday.right">→</button><button class="touch-key action-key" data-input="jump"><span aria-hidden="true">↟</span><small data-i18n="yesterday.jump">跳跃</small></button><button class="touch-key action-key" data-input="act" id="carry"><span aria-hidden="true">◇</span><small data-i18n="yesterday.carry">搬 / 放</small></button></div>
+        <div class="move-controls" role="group" data-i18n-label="yesterday.moveControls"><button class="touch-key" data-input="left" data-i18n-label="yesterday.left">←</button><button class="touch-key" data-input="right" data-i18n-label="yesterday.right">→</button><button class="touch-key action-key" data-input="wait" data-i18n-label="yesterday.wait"><span aria-hidden="true">◷</span></button><button class="touch-key action-key" data-input="jump"><span aria-hidden="true">↟</span><small data-i18n="yesterday.jump">跳跃</small></button><button class="touch-key action-key" data-input="act" id="carry" data-i18n-label="yesterday.carry"><span aria-hidden="true">◇</span><small data-i18n="yesterday.carry">搬 / 放</small></button></div>
         <div class="take-controls"><button id="retry" class="retry-button" data-i18n-label="yesterday.retry"><span aria-hidden="true">↻</span><span data-i18n="yesterday.retry">重走这一遍</span><kbd>T</kbd></button><button id="rewind" class="primary"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="m14 5-9 7 9 7Zm10 0-9 7 9 7Z"/></svg><span data-i18n="yesterday.rewind">留下分身 · 重来</span><kbd>R</kbd></button></div>
       </div>
     </section>

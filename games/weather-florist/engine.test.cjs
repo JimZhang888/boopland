@@ -90,3 +90,76 @@ test('zero purchases and no sales are legal through all seven days',()=>{
   assert.equal(s.ledger.length,7);
   assert.equal(F.next(s),false);
 });
+
+test('planning allocates stock once and supports substitutions without negative inventory',()=>{
+  const s=F.start()
+  F.open(s,[1,1,0,0,0]);F.close(s);F.next(s)
+  const one=F.addPlan(s,F.empty(),[],'walk',false)
+  assert.deepEqual(one.cart,[0,0,2,0,0])
+  assert.equal(F.addPlan(s,one.cart,one.plan,'walk',true).error,'complete')
+  F.open(s,[0,0,1,2,0])
+  const before=structuredClone(s)
+  assert.equal(F.serve(s,'2-1',6),'invalid')
+  assert.equal(F.serve(s,'2-1'),'shortStock')
+  assert.deepEqual(s,before)
+  assert.equal(F.serve(s,'2-1',2),null)
+  assert.equal(s.sales,15)
+  assert.equal(F.serve(s,'2-1',2),'invalid')
+  assert.deepEqual(F.countStock(s),[1,1,0,0,0])
+  F.close(s)
+  assert.equal(s.ledger[1].lostCost,3)
+  assert.deepEqual(F.replay(s.journal),s)
+  assert.deepEqual(F.rewind(s,false).stock,before.stock.filter(l=>l.kind<2))
+})
+
+test('seasonal weather, four kinds, visitor calls, gift sizing and prices',()=>{
+  const s=F.start()
+  s.season=1
+  assert.equal(F.duration(s,1),2)
+  s.day=1
+  assert.equal(F.duration(s,1),3)
+  s.tools=['ice']
+  assert.equal(F.duration(s,1),4)
+  s.tools.push('cart','phone')
+  assert.equal(F.quote(s,[1,1,1,1,0]).cost,11)
+  assert.equal(F.quote(s,[1,1,1,1,1]).error,'maxKinds')
+  const plan=F.addPlan(s,F.empty(),[],'walk',true)
+  assert.equal(F.addPlan(s,plan.cart,plan.plan,'walk',true).error,'complete')
+  s.season=2
+  assert.equal(F.design(s,'walk',3).price,F.design(s,'walk').price)
+  s.season=3
+  const gift=F.design(s,'booked')
+  assert.equal(F.sum(gift.stems),4)
+  assert.equal(gift.price,25)
+  s.tools=['silk']
+  assert.equal(F.design(s,'booked',gift.like).price,31)
+})
+
+test('replay rejects malformed and impossible operations',()=>{
+  for(const actions of [[['next']],[['open',[-1,0,0,0,0]]],[['expand','silk']],[['serve','1-1',1]],
+    [['open',[2,1,0,0,0]],['serve','1-1',1],['serve','1-1',1]],Array(310).fill(['close'])]){
+    assert.throws(()=>F.replay(actions))
+  }
+})
+
+test('opening week with all favorites advances with stock and can be retried exactly',()=>{
+  const s=F.start()
+  for(let i=0;i<7;i++){
+    const d=F.today(s), recipe=F.design(s,'booked',d.likes[0])
+    const cart=recipe.stems.map(n=>n*d.booked[1])
+    if (i===6) cart[0]++
+    assert.equal(F.open(s,cart),null)
+    for(const o of s.orders.filter(o=>o.source==='booked'))assert.equal(F.serve(s,o.id,d.likes[0]),null)
+    F.close(s);F.next(s)
+  }
+  assert.equal(F.result(s).passed,true)
+  assert.equal(F.expand(s,'bad'),false)
+  assert.equal(F.expand(s,'cart'),true)
+  assert.equal(F.countStock(s)[0],1)
+  assert.equal(s.stock[0].expires,0)
+  const initial=structuredClone(s)
+  F.open(s,F.empty());F.close(s);F.next(s)
+  assert.equal(s.ledger[0].lostCost,4)
+  assert.deepEqual(F.rewind(s,true),initial)
+  assert.deepEqual(F.replay(s.journal),s)
+})

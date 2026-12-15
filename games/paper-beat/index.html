@@ -5,12 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="beat.pageTitle">纸间节拍 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="7"></script>
   <link rel="icon" type="image/svg+xml" href="cover.svg">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reflex.css">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="pear" cx=".33" cy=".19" r=".82">
+        <stop stop-color="#fff9c3"/><stop offset=".54" stop-color="#d2db83"/><stop offset="1" stop-color="#9bad60"/>
+      </radialGradient>
+      <radialGradient id="aqua" cx=".33" cy=".19" r=".82">
+        <stop stop-color="#edfff1"/><stop offset=".54" stop-color="#a6d9cf"/><stop offset="1" stop-color="#67acb3"/>
+      </radialGradient>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+        <path d="M1 0v5" stroke="#6c513a" opacity=".38" stroke-width="1.3"/>
+      </pattern>
+      <g id="face" stroke="#563f2f" stroke-width="2.8">
+        <path d="M41 100q8-4 15-1m51-3q6-3 14-1" stroke="#ee9174" opacity=".68" stroke-width="9"/>
+        <g class="open-eyes" fill="#553c2d">
+          <ellipse cx="56" cy="87" rx="3.2" ry="5.5"/><ellipse cx="105" cy="83" rx="3.3" ry="5.5"/>
+          <path d="M55 84h1m48-4h1" stroke="white" stroke-width="2.8"/>
+          <path d="M74 93q7 10 15-1" fill="none"/>
+        </g>
+        <g class="laugh" fill="none">
+          <path d="M48 89q6-15 16-3m33-2q7-14 16-1" stroke-width="4"/>
+          <path d="M72 91q10 2 19-2-5 25-19 2z" fill="#b86852"/>
+        </g>
+        <g class="oops" fill="none">
+          <path d="M50 80l12 7-11 5m59-16-11 7 12 5m-35 10q6-8 13-1" stroke-width="3.8"/>
+          <path d="M130 48q-20 23-4 22 12-3 4-22z" fill="#d7f2fb" stroke="#657b80" stroke-width="1.6"/>
+        </g>
+      </g>
+      <g id="bean" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M23 91C20 59 42 35 78 34 114 30 137 55 139 89 143 123 120 139 81 139 43 140 22 124 23 91Z"/>
+        <path fill="none" stroke-width="1" opacity=".55" d="M21 94Q16 39 71 33M93 33Q144 37 141 99M128 125Q100 148 55 138"/>
+        <path d="M30 108Q65 144 121 111L136 97Q131 138 80 137 43 137 30 108" fill="url(#hatch)" stroke="none"/>
+        <path d="M41 67Q46 54 57 52m7-4 3-1" fill="none" stroke="#fffde2" stroke-width="5.3"/>
+        <path d="M48 120q9-10 19 1t-3 18q-18 1-16-19zm50-3q17-12 18 6 2 15-12 13-14-5-6-19z" stroke-width="2"/>
+        <path d="M53 123l2 4m3-6 2 4m43-5 2 4m3-5 1 4" stroke-width="1.4" opacity=".7"/>
+        <use href="#face"/>
+      </g>
+      <symbol id="leaf-bean" viewBox="0 0 160 160">
+        <use href="#bean" fill="url(#pear)" stroke="#70633b"/>
+        <g stroke="#49603d" stroke-width="2.1">
+          <path d="M83 40Q58 45 45 14 72 6 83 40Z" fill="#abca6d"/>
+          <path d="M83 40Q82 9 121 7 116 41 83 40Z" fill="#81ae61"/>
+          <path d="M83 47Q81 30 110 15m-28 25-25-20m40 5 1-6m-5 11 10-1" fill="none"/>
+        </g>
+      </symbol>
+      <symbol id="star-bean" viewBox="0 0 160 160">
+        <use href="#bean" fill="url(#aqua)" stroke="#42666a"/>
+        <path d="M92 19l15-14 5 19 18 9-18 9-5 17-14-15-20 2 9-17-9-16z" stroke="#895936" stroke-width="2.4" fill="#ffd273"/>
+        <path d="M81 19l13 5 10-10" stroke="#fff3b5" stroke-width="3"/>
+        <path d="M86 41l6-7m4 6 12-13m-7 18 8-10" stroke="#c88a3b"/>
+      </symbol>
+      <symbol id="stone" viewBox="0 0 160 160">
+        <path d="M23 125Q14 112 27 88L50 53Q60 43 81 46L117 57Q130 63 134 82L141 117Q140 140 113 139L52 140Q28 139 23 125Z" stroke="#786859" stroke-width="2.5" fill="#c8bfb1"/>
+        <path d="M25 124L61 116 110 120 134 83Q151 132 122 137L60 139Q33 138 25 124Z" fill="url(#hatch)" stroke="#978875"/>
+        <path d="M34 92L59 57 106 64" stroke="#f8eed9" stroke-width="4"/>
+        <path d="M65 75l33 29m-33 2 32-33" stroke="#884b39" stroke-width="9"/>
+      </symbol>
+      <symbol id="pocket" viewBox="0 0 160 160">
+        <ellipse cx="80" cy="143" rx="73" ry="13" fill="#866644" stroke="none" opacity=".14"/>
+        <path d="M10 133q-1-19 20-19l99-1q21 1 20 22t-22 17l-96 1Q9 152 10 133Z" fill="currentColor" stroke="#776243" stroke-width="2.3"/>
+        <path d="M14 127q22-16 130-4-1 15-23 16l-91 1q-16-2-16-13z" fill="#ffffe0" opacity=".51" stroke="#7d683f"/>
+        <path d="M102 150l8-9m0 9 9-10m0 9 8-10m0 9 9-10" stroke="#84713d" opacity=".6"/>
+      </symbol>
+    </defs>
+  </svg>
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
@@ -48,6 +113,11 @@
           <div class="countdown" id="countdown" hidden></div>
           <section class="overlay" id="overlay" aria-labelledby="overlay-title"><div class="overlay-card" id="overlay-card"></div></section>
         </div>
+        <button id="beans">
+          <svg viewBox="0 0 320 160" aria-hidden="true"><use href="#leaf-bean" width="163" height="160"/><use href="#star-bean" x="145" width="163" height="160"/></svg>
+          <span><b data-i18n="beans.title"></b><small data-i18n="beans.entry"></small></span>
+          <span aria-hidden="true">→</span>
+        </button>
         <div class="pads">
           <button id="pad-left" class="pad pad-left" data-i18n-label="beat.leftLabel"><img src="tap.webp" alt=""><span data-i18n="beat.tap">敲桌</span><kbd>A / F / ←</kbd></button>
           <button id="pad-right" class="pad pad-right" data-i18n-label="beat.rightLabel"><img src="clap.webp" alt=""><span data-i18n="beat.clap">拍手</span><kbd>J / L / →</kbd></button>
@@ -67,9 +137,33 @@
     <p data-i18n="beat.helpPause">P / Esc 暂停，切换窗口也会自动暂停。继续时有三拍准备；未结束的长音请重新按住。最佳得分保存在本机。</p>
     <button id="got-it" class="primary" data-i18n="beat.gotIt">明白了</button>
   </dialog>
+  <main id="studio" hidden>
+    <header class="topbar">
+      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="beans.title"></h1>
+      <div class="tools">
+        <button id="guide" class="icon-button" data-i18n-label="beat.help">?</button>
+        <button id="freeze" class="icon-button" data-i18n-label="beat.pause" hidden>Ⅱ</button>
+        <button id="exit" data-i18n="beans.exit"></button>
+      </div>
+    </header>
+    <div id="desk" tabindex="-1"></div>
+  </main>
+  <dialog id="bean-help" aria-labelledby="bean-help-title">
+    <button id="close-bean" class="icon-button close-dialog" data-i18n-label="beat.close">×</button>
+    <h2 id="bean-help-title" data-i18n="beans.title"></h2>
+    <p data-i18n="beans.help1"></p>
+    <p data-i18n="beans.help2"></p>
+    <p data-i18n="beans.help3"></p>
+    <p data-i18n="beans.help4"></p>
+    <button id="understood" class="primary" data-i18n="beat.gotIt"></button>
+  </dialog>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
   <script src="game.js"></script>
+  <script src="reflex-i18n.js"></script>
+  <script src="reflex-engine.js"></script>
+  <script src="reflex.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 
 function seeded(seed = 1) { return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }; }
-function fresh() { const game = new MeadowGame(seeded()); game.start(); game.spawnClock = 999; return game; }
+function fresh() { const game = new MeadowGame(seeded()); game.start(); game.enemies = []; game.spawnClock = 999; return game; }
 function advance(game, seconds, input = {}) { for (let i = 0; i < Math.ceil(seconds * 60); i++) game.step(1 / 60, input); }
 function enemy(game, dx = 0, type = 'slime') { const e = game.spawn(type); e.x = game.player.x + dx; e.y = game.player.y; e.speed = 0; return e; }
 
@@ -19,7 +19,7 @@ test('movement normalizes diagonals, preserves bounds, and clamps long frames', 
 test('pause and upgrade freeze all simulation; restart clears a previous run', () => {
   const g = fresh(); advance(g, 1); g.pause(); const snapshot = JSON.stringify(g); advance(g, 2, { x: 1 }); assert.equal(JSON.stringify(g), snapshot);
   g.resume(); g.gainXP(8); const frozen = JSON.stringify(g); advance(g, 2); assert.equal(JSON.stringify(g), frozen);
-  g.start(); assert.equal(g.time, 0); assert.equal(g.mode, 'running'); assert.equal(g.level, 1); assert.equal(g.player.hp, 100); assert.deepEqual(g.enemies, []);
+  g.start(); assert.equal(g.time, 0); assert.equal(g.mode, 'running'); assert.equal(g.level, 1); assert.equal(g.player.hp, 100); assert.equal(g.enemies.length,4); assert.ok(g.enemies.every(e=>e.age===0 && e.type==='slime'));
 });
 
 test('dash grants contact protection, cannot be spammed, and recharges', () => {
@@ -85,9 +85,9 @@ test('eight complete dictionaries, valid relative resources, and one lobby entry
   let dictionary;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register(scope, messages) { dictionary = messages; } } });
   assert.equal(Object.keys(dictionary).length, 8);
-  for (const values of Object.values(dictionary)) { assert.equal(Object.keys(values).length, 60); assert.ok(Object.values(values).every(v => typeof v === 'string' && v.length > 0)); }
+  for (const values of Object.values(dictionary)) { assert.equal(Object.keys(values).length, 106); assert.ok(Object.values(values).every(v => typeof v === 'string' && v.length > 0)); }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1])), match[1]);
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split('?')[0])), match[1]);
   const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), sandbox);
   const entry = sandbox.window.GAME_LIST.filter(g => g.path === './games/mini-mow/index.html'); assert.equal(entry.length, 1); assert.equal(Object.keys(entry[0].locales).length, 7);
 });

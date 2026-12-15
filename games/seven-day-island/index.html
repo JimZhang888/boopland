@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f2e8">
   <title data-i18n="seven-day-island.title">荒岛七日</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images=".job img"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -14,6 +14,7 @@
   <script defer src="../../i18n.js"></script>
   <script defer src="strings.js"></script>
   <script defer src="island.js"></script>
+  <script defer src="shore.js"></script>
   <script defer src="play.js"></script>
 <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4q5-1 8 2 4-3 8-2v14q-4-1-8 2-4-3-8-2zM12 6v14"/></symbol>
@@ -31,42 +32,66 @@
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 8M3 3v7h7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
 <symbol id="i-night" viewBox="0 0 24 24"><path d="M2 16h20M6 15a6 6 0 0 1 12 0M12 2v3M3 7l2 2m14 0 2-2M5 20h14"/></symbol>
-<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="7.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></g></symbol></defs></svg>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="7.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></g></symbol>
+<symbol id="i-camp" viewBox="0 0 64 64" stroke="#775638" stroke-width="1.3" stroke-linejoin="round">
+ <path fill="#e9b35f" d="M3 54L19 13L44 11L62 50L37 55Z"/><path fill="#fbe1a3" d="M19 13L4 54L37 55Z"/><path fill="#94613d" d="M19 22Q24 47 32 54H10Q18 40 19 22Z"/>
+ <path fill="#d27648" d="M19 15V3l11 4-11 3"/><path fill="none" stroke-dasharray="2 2" d="M23 16l16 36 20-3M42 14l15 32"/><path d="M28 26l22-2 5 12-22 2" fill="#fcdb94" stroke-width=".6"/>
+</symbol>
+<symbol id="i-signal" viewBox="0 0 48 48" stroke="#855434" stroke-width="1.6" stroke-linejoin="round">
+ <path d="M25 39Q2 34 13 13L17 23Q28 11 23 3Q35 7 32 23L38 16Q44 30 25 39Z" fill="#ea8553"/><path fill="#ffe289" d="M23 37Q14 31 23 21L24 27L29 20Q34 31 23 37Z"/>
+ <path fill="#b87a46" d="M5 39L41 32L43 37L6 45Z"/><path fill="#dba566" d="M7 32L42 40L40 45L5 38Z"/>
+</symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+</defs></svg>
 <main class="shell">
 <nav>
-  <a class="back" href="../../games.html"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
-  <div class="nav-right"><button id="journal" data-i18n-label="seven-day-island.journal"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="seven-day-island.journal"></span></button><button id="voyages" data-i18n-label="seven-day-island.voyages"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span id="mode-name"></span><span class="chevron" aria-hidden="true">⌄</span></button></div>
+<a class="back" href="../../games.html" data-i18n-label="common.back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="seven-day-island.title"></h1>
+<div><button id="journal" class="" data-i18n-label="seven-day-island.journal" data-i18n-title="seven-day-island.journal"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="seven-day-island.journal"></span></button><button id="voyages" class="" data-i18n-label="seven-day-island.voyages" data-i18n-title="seven-day-island.voyages"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span data-i18n="seven-day-island.voyages"></span></button><button id="pause" class="" data-i18n-label="seven-day-island.pause" data-i18n-title="seven-day-island.pause"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span data-i18n="seven-day-island.pause"></span></button></div>
 </nav>
-<header class="heading"><div class="identity"><div class="emblem"><svg class="ico" aria-hidden="true"><use href="#i-sail"/></svg></div><div><h1 data-i18n="seven-day-island.title">荒岛七日</h1><p data-i18n="seven-day-island.aim"></p></div></div><ol id="timeline" data-i18n-label="seven-day-island.days"></ol></header>
-<section class="board">
-<div class="coast">
-  <section class="chart">
-    <div class="day-line"><h2 id="day"></h2><span class="today" id="today"></span></div>
-    <div class="picture"><svg class="map" viewBox="0 0 760 422" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="weather-art hot-sky" stroke="#be9761" fill="none"><circle cx="140" cy="83" r="24" fill="#e7cc90" opacity=".75"/><circle cx="140" cy="83" r="28" stroke-dasharray="7 5" opacity=".6"/></g>
-    <g class="weather-art rain-sky"><path d="M0 0h760v422H0Z" fill="#778e9b" opacity=".13"/><path d="M72 122l-5 9m17 -19 -4 8m88 -27 -5 9m20 -1 -5 8m163 25 -5 9m11 -19 -5 9m25 -13 -4 7m80 20 -5 8m135 -47 -5 9m13 -2 -5 9m48 52 -3 6m-614 50 -5 9m65 7 -4 8m321 36 -4 8m133 -22 -5 8m170 -16 -5 8m-13 -18 -4 7m-233 114 -4 7" fill="none" stroke="#7f99a1" stroke-width="1.8"/></g>
-    <g class="weather-art wind-sky" stroke="#92a597" stroke-linecap="round" fill="none" stroke-width="1.3"><path d="M80 118q55 -7 77 -4t27 -3q3 -6 -3 -7M114 122q28 -3 51 -1M395 90q54 -7 73 -3t26 -2m-69 11 34 -2M39 279q25 -5 40 -2m512 -48q34 -5 63 -2"/></g><g transform="translate(695 65)" stroke="#657e71" stroke-linejoin="round" opacity=".8"><circle r="20" fill="none" stroke-width=".8"/><circle r="15.5" fill="none" stroke-width=".6"/><g fill="#f6efda" stroke-width="1"><g transform="rotate(0)"><path d="M0 -27 4 0 0 3 -4 0Z"/><path d="M0 -27 0 0 -4 0Z" fill="#7d9586"/></g><g transform="rotate(90)"><path d="M0 -27 4 0 0 3 -4 0Z"/><path d="M0 -27 0 0 -4 0Z" fill="#7d9586"/></g><g transform="rotate(180)"><path d="M0 -27 4 0 0 3 -4 0Z"/><path d="M0 -27 0 0 -4 0Z" fill="#7d9586"/></g><g transform="rotate(270)"><path d="M0 -27 4 0 0 3 -4 0Z"/><path d="M0 -27 0 0 -4 0Z" fill="#7d9586"/></g></g><circle r="2.2" fill="#54685e"/></g><g transform="translate(405 358) rotate(-9) scale(1.45)" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="10" rx="31" ry="4" fill="#7e9d90" opacity=".35"/><g class="raft-log" data-log="0" transform="translate(-8 -5)"><path d="M-19 0l28 -7q4 -1 6 2q1 3 -2 4l-30 7Z" /><ellipse cx="-17.8" cy="3" rx="2.9" ry="3.7" transform="rotate(-25 -18 3)" /><path d="m-13 1 8-2m3-1 3-.6" fill="none" stroke="#625847" stroke-opacity=".52" stroke-width=".65"/></g><g class="raft-log" data-log="1" transform="translate(-4.8 -2.5)"><path d="M-19 0l28 -7q4 -1 6 2q1 3 -2 4l-30 7Z" /><ellipse cx="-17.8" cy="3" rx="2.9" ry="3.7" transform="rotate(-25 -18 3)" /><path d="m-13 1 8-2m3-1 3-.6" fill="none" stroke="#625847" stroke-opacity=".52" stroke-width=".65"/></g><g class="raft-log" data-log="2" transform="translate(-1.5999999999999996 0)"><path d="M-19 0l28 -7q4 -1 6 2q1 3 -2 4l-30 7Z" /><ellipse cx="-17.8" cy="3" rx="2.9" ry="3.7" transform="rotate(-25 -18 3)" /><path d="m-13 1 8-2m3-1 3-.6" fill="none" stroke="#625847" stroke-opacity=".52" stroke-width=".65"/></g><g class="raft-log" data-log="3" transform="translate(1.6000000000000014 2.5)"><path d="M-19 0l28 -7q4 -1 6 2q1 3 -2 4l-30 7Z" /><ellipse cx="-17.8" cy="3" rx="2.9" ry="3.7" transform="rotate(-25 -18 3)" /><path d="m-13 1 8-2m3-1 3-.6" fill="none" stroke="#625847" stroke-opacity=".52" stroke-width=".65"/></g><g class="raft-log" data-log="4" transform="translate(4.800000000000001 5)"><path d="M-19 0l28 -7q4 -1 6 2q1 3 -2 4l-30 7Z" /><ellipse cx="-17.8" cy="3" rx="2.9" ry="3.7" transform="rotate(-25 -18 3)" /><path d="m-13 1 8-2m3-1 3-.6" fill="none" stroke="#625847" stroke-opacity=".52" stroke-width=".65"/></g><g class="raft-log" data-log="5" transform="translate(8 7.5)"><path d="M-19 0l28 -7q4 -1 6 2q1 3 -2 4l-30 7Z" /><ellipse cx="-17.8" cy="3" rx="2.9" ry="3.7" transform="rotate(-25 -18 3)" /><path d="m-13 1 8-2m3-1 3-.6" fill="none" stroke="#625847" stroke-opacity=".52" stroke-width=".65"/></g><g id="raft-sail" stroke="#5b6556" stroke-width="1.3"><path d="M0 1v-36"/><path d="M2 -33q11 6 18 19l-18 5Z" fill="#f4e9cb"/><path d="M5-27q7 6 11 12L5-12M7-17l3-1" fill="none" stroke="#ac9873" stroke-width=".65"/></g></g></svg></div>
-    <div class="weather"><div><small data-i18n="seven-day-island.rations"></small><span class="readout" id="cost"></span></div><div><small data-i18n="seven-day-island.tomorrow"></small><span class="readout" id="forecast"></span></div></div>
-  </section>
-  <section class="stores"><div class="stores-head"><h2 data-i18n="seven-day-island.camp"></h2><small data-i18n="seven-day-island.projection"></small></div>
-    <div class="stock"><div class="stock-item"><img class="ico" src="./water.webp" alt=""><div><small data-i18n="seven-day-island.rwater"></small><b id="s-water"></b></div></div><div class="stock-item"><img class="ico" src="./food.webp" alt=""><div><small data-i18n="seven-day-island.rfood"></small><b id="s-food"></b></div></div><div class="stock-item"><img class="ico" src="./wood.webp" alt=""><div><small data-i18n="seven-day-island.rwood"></small><b id="s-wood"></b></div></div><div class="stock-item"><img class="ico" src="./build.webp" alt=""><div><small data-i18n="seven-day-island.rbuild"></small><b id="s-build"></b></div></div></div>
-  </section>
+<div class="board">
+<section class="coast">
+<div class="chart">
+<div class="day-line"><h2 id="day"></h2><button id="mode-name"></button></div>
+<button id="view" data-i18n-label="seven-day-island.chart">
+<svg id="shore" viewBox="0 0 540 250" aria-hidden="true" stroke="#795e42" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"></svg>
+</button>
+<button id="timeline" data-i18n-label="seven-day-island.chart"></button>
+<div class="weather"><button id="today"></button><button id="forecast"></button></div>
 </div>
+<div class="stores">
+<div class="stores-head"><h2 data-i18n="seven-day-island.camp"></h2><small data-i18n="seven-day-island.projection"></small></div>
+<div class="stock"><div class="stock-item"><div><img src="./water.webp" alt=""><small data-i18n="seven-day-island.rwater"></small></div><b id="s-water"></b></div><div class="stock-item"><div><img src="./food.webp" alt=""><small data-i18n="seven-day-island.rfood"></small></div><b id="s-food"></b></div><div class="stock-item"><div><img src="./wood.webp" alt=""><small data-i18n="seven-day-island.rwood"></small></div><b id="s-wood"></b></div><div class="stock-item"><div><img src="./build.webp" alt=""><small data-i18n="seven-day-island.rbuild"></small></div><b id="s-build"></b></div></div>
+<button id="goals"></button>
+</div>
+</section>
 <section class="workpad">
-  <div id="planner">
-    <div class="section-heading"><h2><svg class="ico" aria-hidden="true"><use href="#i-dice"/></svg><span data-i18n="seven-day-island.allocation"></span></h2><span class="counter" id="counter"></span></div>
-    <p data-i18n="seven-day-island.choose"></p>
-    <div class="dice-row"><button class="die" data-die="0"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="1"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="2"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button></div>
-    <div class="job-grid"><button class="job" data-job="water"><img class="ico" src="./water.webp" alt=""><span><strong data-i18n="seven-day-island.awater"></strong><small class="gain"></small></span></button><button class="job" data-job="food"><img class="ico" src="./food.webp" alt=""><span><strong data-i18n="seven-day-island.afood"></strong><small class="gain"></small></span></button><button class="job" data-job="wood"><img class="ico" src="./wood.webp" alt=""><span><strong data-i18n="seven-day-island.awood"></strong><small class="gain"></small></span></button><button class="job" data-job="build"><img class="ico" src="./build.webp" alt=""><span><strong data-i18n="seven-day-island.abuild"></strong><small class="gain"></small></span></button></div>
-    <div class="commit-row"><button id="commit" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-night"/></svg><span data-i18n="seven-day-island.commit"></span></button><button id="clear" class="clear" data-i18n-title="seven-day-island.undo" data-i18n-label="seven-day-island.undo"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg></button></div>
-  </div>
-  <div class="end" id="end" hidden><div class="end-mark"><svg class="ico" aria-hidden="true"><use href="#i-sail"/></svg></div><h2 id="outcome"></h2><p id="outcome-detail"></p><p id="outcome-stock"></p><button class="primary" id="replay"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="seven-day-island.replay"></span></button><button class="secondary" id="new-random"><span data-i18n="seven-day-island.fresh"></span></button></div>
-</section>
-</section>
-</main>
-<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" data-i18n-label="seven-day-island.close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="planner">
+<div class="section-heading"><h2 data-i18n="seven-day-island.allocation"></h2><span id="counter"></span></div>
+<div class="dice-row"><button class="die" data-die="0"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="1"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button><button class="die" data-die="2"><span class="face" aria-hidden="true"></span><span class="die-job"></span></button></div>
+<div class="tools"><button id="skill"></button><button id="role"></button></div>
+<div class="job-grid"><button class="job" data-job="water"><img src="./water.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="food"><img src="./food.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="wood"><img src="./wood.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="build"><img src="./build.webp" alt=""><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="camp"><svg class="ico" aria-hidden="true"><use href="#i-camp"/></svg><span><strong></strong><small class="gain"></small></span></button><button class="job" data-job="signal"><svg class="ico" aria-hidden="true"><use href="#i-signal"/></svg><span><strong></strong><small class="gain"></small></span></button></div>
+<p id="hint" role="status"></p>
+<div class="commit-row"><button id="commit" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-night"/></svg><span></span></button><button id="clear" class="" data-i18n-label="seven-day-island.undo" data-i18n-title="seven-day-island.undo"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="seven-day-island.undo"></span></button></div>
+</div>
+<div class="end" id="end" hidden><div id="stamp"></div><h2 id="outcome"></h2><p id="outcome-detail"></p><p id="outcome-stock"></p>
+<button id="rewind" class="primary" data-i18n-label="seven-day-island.rewind" data-i18n-title="seven-day-island.rewind"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="seven-day-island.rewind"></span></button><button id="replay" class="secondary" data-i18n-label="seven-day-island.replay" data-i18n-title="seven-day-island.replay"><span data-i18n="seven-day-island.replay"></span></button><button id="new-random" class="secondary" data-i18n-label="seven-day-island.fresh" data-i18n-title="seven-day-island.fresh"><span data-i18n="seven-day-island.fresh"></span></button><button id="album" class="link" data-i18n-label="seven-day-island.album" data-i18n-title="seven-day-island.album"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="seven-day-island.album"></span></button></div>
+</section></div></main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+<div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="" data-i18n-label="seven-day-island.close" data-i18n-title="seven-day-island.close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span data-i18n="seven-day-island.close"></span></button></div>
 <div class="dialog-body">
-<section id="notes"><p data-i18n="seven-day-island.how"></p><p data-i18n="seven-day-island.woodRule"></p><p data-i18n="seven-day-island.endRule"></p><details><summary data-i18n="seven-day-island.route"></summary><p data-i18n="seven-day-island.routeHelp"></p><ol id="route"></ol></details></section>
-<section id="modes"><p data-i18n="seven-day-island.restartNote"></p><button class="mode-option" id="start-tutorial"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span><strong data-i18n="seven-day-island.tutorial"></strong><small data-i18n="seven-day-island.fixed"></small></span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button><button class="mode-option" id="start-random"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span><strong data-i18n="seven-day-island.random"></strong><small data-i18n="seven-day-island.shuffle"></small></span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button><p id="last"></p></section>
+<section id="notes"><img src="cover-art-v2.webp" alt=""><p data-i18n="seven-day-island.aim"></p><p data-i18n="seven-day-island.how"></p><p data-i18n="seven-day-island.woodRule"></p><p data-i18n="seven-day-island.campRule"></p><p data-i18n="seven-day-island.fireRule"></p><p data-i18n="seven-day-island.endRule"></p><p data-i18n="seven-day-island.chainRule"></p>
+<details><summary data-i18n="seven-day-island.route"></summary><p data-i18n="seven-day-island.routeHelp"></p><ol id="route"></ol></details></section>
+<section id="modes">
+<div id="setup"><label><span data-i18n="seven-day-island.land"></span><select id="land"></select><small id="land-info"></small></label><label><span data-i18n="seven-day-island.crew"></span><select id="crew"></select><small id="crew-info"></small></label></div>
+<label><span data-i18n="seven-day-island.seed"></span><input id="seed" inputmode="numeric" maxlength="10" pattern="[0-9]+" autocomplete="off"></label>
+<p id="restart-note" data-i18n="seven-day-island.restartNote"></p>
+<button id="start-seed" class="primary" data-i18n-label="seven-day-island.startSeed" data-i18n-title="seven-day-island.startSeed"><span data-i18n="seven-day-island.startSeed"></span></button><button id="start-random" class="secondary" data-i18n-label="seven-day-island.random" data-i18n-title="seven-day-island.random"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span data-i18n="seven-day-island.random"></span></button><button id="start-tutorial" class="secondary" data-i18n-label="seven-day-island.tutorial" data-i18n-title="seven-day-island.tutorial"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="seven-day-island.tutorial"></span></button><small data-i18n="seven-day-island.fixed"></small>
+<p id="last"></p><button id="gallery" class="link" data-i18n-label="seven-day-island.album" data-i18n-title="seven-day-island.album"><span data-i18n="seven-day-island.album"></span></button></section>
+<section id="chart"><p id="report"></p><ol id="week"></ol><small data-i18n="seven-day-island.chainRule"></small></section>
+<section id="book"><div id="collection"></div><div id="badges"></div></section>
+<section id="paused"><p id="save-message"></p><button id="resume" class="primary" data-i18n-label="seven-day-island.resume" data-i18n-title="seven-day-island.resume"><span data-i18n="seven-day-island.resume"></span></button><button id="restart" class="secondary" data-i18n-label="seven-day-island.replay" data-i18n-title="seven-day-island.replay"><span data-i18n="seven-day-island.replay"></span></button><button id="past" class="secondary" data-i18n-label="seven-day-island.chart" data-i18n-title="seven-day-island.chart"><span data-i18n="seven-day-island.chart"></span></button><button id="medals" class="secondary" data-i18n-label="seven-day-island.album" data-i18n-title="seven-day-island.album"><span data-i18n="seven-day-island.album"></span></button><a href="../../games.html" data-i18n="common.back"></a></section>
+<section id="confirm"><p id="question"></p><button id="cancel" class="primary" data-i18n-label="seven-day-island.cancel" data-i18n-title="seven-day-island.cancel"><span data-i18n="seven-day-island.cancel"></span></button><button id="accept" class="secondary" data-i18n-label="seven-day-island.commit" data-i18n-title="seven-day-island.commit"><span data-i18n="seven-day-island.commit"></span></button></section>
 </div></dialog>
 <div class="sr-only" id="live" aria-live="polite" role="status"></div>
 </body></html>

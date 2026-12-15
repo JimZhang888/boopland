@@ -1,0 +1,12 @@
+{
+  "description": "拖动毛线，沿滑轨绕过珠针，带着成对的线团一起解结。挑战 48 关和每日线团。",
+  "locales": {
+    "en": { "description": "Slide along rails, work around pins and move paired yarn balls through 48 puzzles and a daily tangle." },
+    "ja": { "description": "まち針をよけ、レールや連動する糸玉を使って毛糸をほどこう。全48面と今日の毛糸に挑戦。" },
+    "ko": { "description": "핀을 피해 레일을 따라 움직이고 짝을 이룬 실을 함께 옮겨요. 48개 퍼즐과 오늘의 실타래를 풀어 보세요." },
+    "fr": { "description": "Contournez les épingles, suivez les rails et déplacez les pelotes par deux dans 48 puzzles et un défi quotidien." },
+    "de": { "description": "Entwirre 48 Knäuel und ein Tagesrätsel mit festen Nadeln, Gleitschienen und gekoppelten Wollpaaren." },
+    "es": { "description": "Rodea alfileres, desliza ovillos por carriles y mueve parejas en 48 rompecabezas y un enredo diario." },
+    "pt-BR": { "description": "Contorne alfinetes, deslize pelos trilhos e mova novelos em dupla em 48 quebra-cabeças e um desafio diário." }
+  }
+}

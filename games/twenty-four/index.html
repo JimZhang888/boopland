@@ -5,72 +5,117 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pageTitle">24 点 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=3">
   <div class="game-shell">
-    <header class="topbar">
-      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
+    <header>
+      <a class="back" href="../../games.html" data-i18n-label="common.back">
+        <svg viewBox="0 0 30 20"><path d="M28 10Q17 9 3 10M11 3L2 10Q7 13 11 18"/></svg>
+        <span data-i18n="common.back">返回大厅</span>
+      </a>
       <h1 data-i18n="name">24 点</h1>
-      <div class="top-actions">
-        <button class="icon-button" id="help" type="button" data-i18n-label="rules" aria-label="玩法说明">?</button>
+      <div class="actions">
+        <button id="stats" data-i18n-label="stats"><svg viewBox="0 0 28 28"><path d="M3 23L25 23M6 20L6 13L9 13L9 20M13 20L13 6L16 6L16 20M20 20L20 10L23 10L23 20"/></svg></button>
+        <button id="pause" data-i18n-label="pause"><svg viewBox="0 0 28 28"><path stroke-width="3.5" d="M10 6L10 22M18 6L18 22"/></svg></button>
+        <button id="help" data-i18n-label="rules">?</button>
       </div>
     </header>
-
-    <main class="workspace">
+    <nav>
+      <button id="train"><svg viewBox="0 0 28 28"><path d="M14 23Q9 20 3 22V6Q8 4 14 7Q20 4 25 6V22Q20 20 14 23V7M6 10L11 11M17 11L22 10M6 14L11 15"/></svg><span data-i18n="train"></span></button>
+      <button id="free"><svg viewBox="0 0 28 28"><path d="M5 7Q10 7 14 14T23 21M5 21Q10 21 14 14T23 7M20 3L24 7L20 10M20 18L24 21L20 25"/></svg><span data-i18n="free"></span></button>
+      <button id="daily"><svg viewBox="0 0 28 28"><path d="M4 6L24 6L24 24L4 24ZM4 11H24M9 3V8M19 3V8M10 16L13 19L18 14"/></svg><span data-i18n="daily"></span></button>
+      <button id="review"><svg viewBox="0 0 28 28"><path d="M6 4Q14 3 22 4V24L14 19L6 24ZM11 9L17 15M17 9L11 15"/></svg><span data-i18n="review"></span><small id="count"></small></button>
+    </nav>
+    <main>
       <section class="play-area" aria-labelledby="goal-title">
         <div class="goal">
-          <div><p class="eyebrow" data-i18n="eyebrow">四个数字，一点巧思</p><h2 id="goal-title" data-i18n="goal">让答案，刚好是</h2></div>
-          <span class="target" aria-hidden="true">24<span class="target-spark">✧</span></span>
-          <span class="sr-only">24</span>
+          <svg id="pip" viewBox="0 0 148 110" aria-hidden="true">
+            <defs>
+              <linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#f2bb76"/><stop offset="1" stop-color="#c87745"/></linearGradient>
+              <pattern id="grain" width="160" height="160" patternUnits="userSpaceOnUse"><image href="../../assets/game-grain.svg" width="160" height="160"/></pattern>
+            </defs>
+            <ellipse cx="71" cy="100" rx="59" ry="5" fill="#856338" stroke="none" opacity=".17"/>
+            <g class="tail">
+              <path fill="url(#fur)" d="M69 96C28 110 0 88 5 51C9 16 40 18 47 35C55 56 27 58 36 42C19 44 27 72 55 67"/>
+              <path fill="#ffe2a1" stroke="none" d="M9 44C18 13 51 26 45 44Q42 51 36 48C46 38 28 31 19 62L17 55L11 69Z"/>
+              <path d="M10 76Q9 87 28 94M27 29L21 31M34 48L35 44M14 74L18 80M24 82L29 87"/>
+            </g>
+            <path fill="url(#fur)" d="M39 89Q32 71 60 52L94 59Q106 69 94 94L105 96Q108 104 81 101L52 100Q39 104 33 99Q32 95 42 94Z"/>
+            <path fill="#fff0c9" stroke="none" d="M60 97Q54 75 80 67Q96 70 89 97Z"/>
+            <g class="head">
+              <path fill="url(#fur)" d="M46 32C43 17 48 4 56 9L68 19Q79 15 84 19Q91 3 99 9Q105 15 102 31Q108 34 110 46L114 51L111 52Q115 65 93 68Q65 75 47 63L41 58L44 57L39 50L43 49Q40 40 46 32Z"/>
+              <path fill="#db8b6e" d="M51 26Q48 9 55 14L62 21ZM90 21Q100 4 98 27Z"/>
+              <path fill="#fff2d2" stroke="none" d="M45 51Q48 42 62 46Q71 51 78 47Q85 42 91 47Q103 42 110 52Q113 65 89 68Q55 72 45 51Z"/>
+              <path d="M56 31L61 29M91 29L96 31M73 20L78 14M78 19L83 15M48 39L52 35M56 64L62 66"/>
+              <g class="eyes" fill="#463729" stroke="none">
+                <ellipse cx="68" cy="41" rx="3.7" ry="5.1"/><ellipse cx="95" cy="40" rx="3.4" ry="5"/>
+                <path stroke="white" stroke-width="2" d="M69 39h.4M96 38h.4"/>
+              </g>
+              <path class="happy" d="M62 42Q67 34 72 41M91 41Q96 34 100 41" stroke-width="2.8"/>
+              <path fill="#603f2b" d="M78 48Q82 46 87 48Q83 54 78 48Z"/>
+              <path d="M82 51Q82 56 77 54M82 51Q84 56 88 53"/>
+              <path stroke="#f5a078" stroke-width="5" opacity=".65" d="M56 51L63 52M99 50L104 49"/>
+              <path d="M45 48L34 45M46 52L33 53M108 46L117 43M109 50L118 51" stroke-width="1"/>
+            </g>
+            <path fill="#719884" d="M49 63Q74 75 97 67L96 75Q79 83 48 71ZM57 74L52 90L62 87L67 76Z"/>
+            <g class="pen">
+              <path fill="#ebba4d" d="M55 75L128 43L132 52L58 84Z"/>
+              <path fill="#ffebbd" d="M128 43L144 42L132 52Z"/>
+              <path fill="#594b38" d="M138 43L144 42L139 46Z"/>
+              <path fill="#d88373" d="M54 75Q48 80 58 85L65 82L61 72Z"/>
+              <path d="M63 72L67 81M65 71L69 80M73 71L127 47" stroke-width="1"/>
+              <path fill="#f1b570" d="M63 83Q61 70 70 72Q81 76 72 84ZM95 67Q101 57 106 65Q111 73 101 75L97 74"/>
+              <path d="M67 75L68 79M71 74L72 77M100 65L102 68"/>
+            </g>
+            <path fill="url(#grain)" stroke="none" d="M6 47Q13 20 44 31L52 9L79 20L98 9L110 39L100 100H36Q2 90 6 47Z"/>
+            <path stroke="#cb8937" stroke-width="2.5" d="M119 28L124 18M127 32L137 27M110 23L109 18"/>
+          </svg>
+          <button id="level"><strong id="chapter"></strong><span id="goal-title"></span></button>
+          <div class="target">24</div>
         </div>
-        <div class="cards" id="cards" role="group" data-i18n-label="cards" aria-label="数字牌"></div>
-        <div class="calculator">
-          <div class="selection-row">
-            <output id="selection" aria-live="polite"></output>
-            <button id="swap" class="icon-button" type="button" data-i18n-label="swap" aria-label="交换两个数字的顺序" disabled>⇄</button>
-          </div>
-          <div class="operators" role="group" data-i18n-label="operators" aria-label="选择运算符">
-            <button type="button" data-operator="+" data-i18n-label="add" aria-label="加">+</button>
-            <button type="button" data-operator="-" data-i18n-label="subtract" aria-label="减">−</button>
-            <button type="button" data-operator="*" data-i18n-label="multiply" aria-label="乘">×</button>
-            <button type="button" data-operator="/" data-i18n-label="divide" aria-label="除">÷</button>
-          </div>
+        <div class="cards" id="cards" role="group" data-i18n-label="cards"></div>
+        <div class="selection-row">
+          <button id="undo" data-i18n-label="undo"><svg viewBox="0 0 28 28"><path d="M11 4L4 11L11 17M5 11Q26 8 23 19Q21 23 15 23"/></svg></button>
+          <output id="selection" aria-live="polite"></output>
+          <button id="another" data-i18n="another" hidden></button>
+          <button id="swap" data-i18n-label="swap">⇄</button>
+        </div>
+        <div class="operators" role="group" data-i18n-label="operators">
+          <button data-operator="+" data-i18n-label="add">+</button>
+          <button data-operator="-" data-i18n-label="subtract">−</button>
+          <button data-operator="*" data-i18n-label="multiply">×</button>
+          <button data-operator="/" data-i18n-label="divide">÷</button>
         </div>
       </section>
-
       <aside class="notebook" aria-labelledby="notebook-title">
         <div class="notebook-header">
-          <h2 id="notebook-title" data-i18n="notebook">演算手记</h2>
-          <div class="edit-actions">
-            <button id="undo" class="icon-button" type="button" data-i18n-label="undo" aria-label="撤销一步">↶</button>
-            <button id="reset" class="icon-button" type="button" data-i18n-label="reset" aria-label="重算这题">⟲</button>
-          </div>
+          <h2 id="notebook-title" data-i18n="notebook"></h2>
+          <button id="reset" data-i18n-label="reset">⟲</button>
         </div>
-        <p id="original" class="original"></p>
-        <ol id="history" class="history"></ol>
-        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="tally"><span aria-hidden="true">✿</span><span id="solved"></span></div>
+        <p id="original"></p>
+        <ol id="history"></ol>
+        <p id="status" role="status"></p>
+        <button id="tally"><span id="solved"></span> ›</button>
       </aside>
     </main>
-
-    <footer class="toolbar">
-      <button id="hint" type="button"><span aria-hidden="true">✧</span><span data-i18n="hint">一点提示</span></button>
-      <button id="answer" type="button"><span data-i18n="answer">看看解答</span></button>
-      <button id="next" class="primary" type="button"><span data-i18n="next">换一题</span><span aria-hidden="true">→</span></button>
+    <footer>
+      <button id="hint"><svg viewBox="0 0 28 28"><path d="M11 20Q11 17 8 14C2 3 22 -2 22 10Q22 14 18 17L17 20ZM12 24H16M14 19V13L11 11M14 13L17 11"/></svg><span data-i18n="hint"></span></button>
+      <button id="answer" data-i18n="answer"></button>
+      <button id="next" class="primary"></button>
     </footer>
   </div>
-
   <dialog id="dialog" aria-labelledby="dialog-title">
-    <div class="dialog-header"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" type="button" data-i18n-label="close" aria-label="关闭">×</button></div>
+    <div class="dialog-header"><h2 id="dialog-title"></h2><button id="close-dialog" data-i18n-label="close">×</button></div>
     <div id="dialog-content"></div>
   </dialog>
   <noscript>请开启 JavaScript 以游玩 24 点。 / Please enable JavaScript to play.</noscript>
   <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
-  <script src="./engine.js"></script>
-  <script src="./game.js"></script>
+  <script src="./translations.js?v=3"></script>
+  <script src="./engine.js?v=3"></script>
+  <script src="./model.js?v=3"></script>
+  <script src="./game.js?v=3"></script>
 </body>
 </html>

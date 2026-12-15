@@ -1,17 +1,14 @@
 (() => {
   'use strict';
+  if (!window.OfficeSlacker || !window.OfficeBook || !window.BooplandI18n) return;
   const $ = id => document.getElementById(id);
   const t = (key, values) => BooplandI18n.t('slacker.' + key, values);
   const game = new OfficeSlacker.Game();
   const shell = document.querySelector('.game-shell');
   const stage = $('stage'), action = $('action'), overlay = $('overlay'), dialog = $('help-dialog');
-  const saveKey = 'boopland-office-slacker-v1';
-  let best = 0, storageOK = true, newBest = false;
-  let frame = 0, lastTime = 0, pointer = null, spaceDown = false;
-  let reactionKey = '', reactionUntil = 0, lastVariant = -1;
-  let sound = false, audio = null;
-  try { best = OfficeSlacker.cleanBest(JSON.parse(localStorage.getItem(saveKey))); }
-  catch { storageOK = false; }
+  const album=$('book'), E=OfficeSlacker;
+  let frame=0, lastTime=0, pointer=null, spaceDown=false, desk=0, isDaily=false;
+  let reactionKey='', reactionUntil=0, result=null, sound=false, audio=null;
   function text(id, value) { const node = $(id); if (node.textContent !== String(value)) node.textContent = value; }
   function beep(type) {
     if (!sound || document.hidden || game.paused || dialog.open) return;
@@ -30,130 +27,210 @@
     } catch { sound = false; }
   }
   function stopSound() { if (audio?.state === 'running') audio.suspend().catch(() => {}); }
-  function release() {
-    game.hold(false); spaceDown = false;
-    if (pointer !== null) {
-      const old = pointer; pointer = null;
-      if (action.hasPointerCapture?.(old)) action.releasePointerCapture(old);
-    }
+  function release(manual=false) {
+    game.hold(false,manual); spaceDown=false;
+    const id=pointer; pointer=null;
+    if (id!==null && action.hasPointerCapture?.(id)) action.releasePointerCapture(id);
   }
-  function react(key, duration = 1600) { reactionKey = key; reactionUntil = game.elapsed + duration; }
-  function saveResult() {
-    newBest = Math.floor(game.score) > best;
-    if (newBest) {
-      best = Math.floor(game.score);
-      try { localStorage.setItem(saveKey, JSON.stringify(best)); }
-      catch { storageOK = false; }
-    }
+  function react(key, duration=1600) { reactionKey=key; reactionUntil=game.elapsed+duration; }
+  function ready() {
+    stopLoop(); release(); game.reset(desk,isDaily?E.dayKey():''); result=null;
+    render(); action.focus({preventScroll:true});
   }
   function start() {
-    release(); game.start(); newBest = false; reactionKey = ''; lastVariant = -1;
-    beep('start'); render(); run();
+    release(); game.start(desk,isDaily?E.dayKey():''); result=null; reactionKey='';
+    beep('start'); render(); action.focus({preventScroll:true}); run();
   }
-  function pause(value) {
-    if (game.state !== 'playing') return;
+  function pause(value=true) {
+    if (game.state!=='playing') return;
     release(); game.pause(value); stopSound(); render();
-    if (value) stopLoop(); else run();
+    if (value) stopLoop(); else { action.focus({preventScroll:true}); run(); }
+  }
+  function drawSetup() {
+    const {plan}=game, data=OfficeBook.data;
+    $('classic').setAttribute('aria-pressed',!isDaily); $('daily').setAttribute('aria-pressed',isDaily);
+    $('prev').disabled=$('next').disabled=isDaily;
+    for (let i=0;i<3;i++) {
+      const icon=$('preview'+i);
+      icon.setAttribute('href','#'+game.taskAt(i).id);
+      text('label'+i,t(game.taskAt(i).id));
+    }
+    text('station',t('desk'+plan.desk)+(data.stamps.includes(plan.desk)?' ✓':''));
+    text('perk',t('perk'+plan.desk)); text('best',data.best);
+    text('daily-goal',isDaily ? plan.date.slice(5)+' · '+t('tasks')+' 3 · '+t('runs')+' '+plan.need+
+      (data.date===plan.date && data.cleared?' ✓':'') : t('control'));
+    $('storage-note').hidden=OfficeBook.saved;
+    text('storage-note',t('memoryOnly'));
+  }
+  function drawTask() {
+    const {task,beat,meter:m,plan}=game;
+    const hit=m.hit&&!game.watching;
+    const flight=task.id==='flight';
+    const dailyNeed=isDaily?' / '+plan.need:'';
+    const icon=$('task-icon');
+    if (icon.getAttribute('href')!=='#'+task.id) icon.setAttribute('href','#'+task.id);
+    text('task-total',t('tasks')+' '+game.tasks+(isDaily?'/3':''));
+    text('runs',t('runs')+' '+game.runs+dailyNeed+(isDaily&&game.peak>=plan.need?' ✓':''));
+    text('queue',t('nextTask')+'  '+t(game.taskAt(1).id)+'  →  '+t(game.taskAt(2).id));
+    text('task-title',t(task.id)); text('beat',beat+'/'+task.beats.length+' · +'+task.points);
+    text('task-tip',t(flight?'send':task.id==='stretch'?'stretchTip':'band'));
+    $('zone').style.left=100*m.lo/m.period+'%';
+    $('zone').style.right=Math.max(0,100-100*m.hi/m.period)+'%';
+    $('cursor').style.left=Math.min(100,100*m.ms/m.period)+'%';
+    $('active').dataset.hit=hit;
+    const timing=m.hi===Infinity ? '≥ '+(m.lo/1000)+' s' : (m.lo/1000)+'–'+(m.hi/1000)+' s';
+    const cue=game.watching?t('tip2'):hit?t('release'):m.ms>m.hi?(task.id==='bubble'?'↻ '+timing:t('late')):timing;
+    text('pace',hit?'✓ '+cue:cue);
+    text('venue',t('desk'+plan.desk)); text('power',t('perk'+plan.desk));
+  }
+  function report() {
+    const paused=game.paused, fired=game.state==='fired', good=game.won;
+    const face=paused?'work':fired?'caught':good?'break':'glance';
+    $('result-face').src='./'+face+'.webp';
+    text('overlay-kicker',t(paused?'pauseKicker':result?.high?'newBest':'endKicker'));
+    text('overlay-title',t(paused?'pausedTitle':fired?'loseTitle':good?'winTitle':isDaily?'dailyFail':'doneTitle'));
+    text('overlay-note',t(paused?'pausedNote':fired?'loseNote':good?'winNote':isDaily?'dailyHelp':'doneNote'));
+    text('overlay-action',t(paused?'resume':'again'));
+    $('result-stats').hidden=paused;
+    if (paused) return;
+    text('result-score',Math.floor(game.score)+' / '+game.target);
+    text('result-dodges',game.dodges);
+    text('breakdown',t('tasks')+' '+game.tasks+(isDaily?'/3':'')+' (+'+game.taskScore+') · '+
+      t('runs')+' '+game.peak+(isDaily?'/'+game.plan.need:'')+' (+'+game.riskScore+')');
+    const errors=game.log.filter(x=>x.caught);
+    const lines=errors.map(x=>Math.floor(x.at/1000)+'s · '+t(x.cue==='turn'?'returnCue':'firstCue')+
+      ' · '+t('redHeld',{n:(x.held/1000).toFixed(2)}));
+    if (!errors.length) lines.push(game.tiredTime>2000?t('tiredReview',{n:(game.tiredTime/1000).toFixed(1)}):
+      game.tasks<3?t('taskHelp'):t('perfectTotal',{n:game.perfects}));
+    text('review',lines.join('\n'));
+    text('reward',!OfficeBook.saved?t('memoryOnly'):result?.earned.length?'✓ '+result.earned.map(id=>t('medal'+E.badges.indexOf(id))).join(' · '):'');
+  }
+  function paintMeter(id,value) {
+    const n=Math.round(value);
+    $(id).setAttribute('aria-valuenow',n); $(id+'-fill').style.width=n+'%'; text(id+'-value',n+'%');
   }
   function render() {
-    const playing = game.state === 'playing', ended = ['finished', 'fired'].includes(game.state);
-    const variant = Math.floor(game.slackTime / 3000) % 3;
-    const activity = game.caughtFor > 0 ? 'caught' : game.slacking ? 'slack' : 'work';
-    shell.dataset.state = game.state; shell.dataset.paused = String(game.paused || dialog.open || document.hidden);
-    stage.dataset.phase = game.phase; stage.dataset.activity = activity; stage.dataset.variant = variant;
-    text('score', Math.floor(game.score)); text('goal-score', Math.floor(game.score));
-    text('combo', '×' + game.multiplier); text('best', best);
-    const seconds = Math.ceil(game.remaining / 1000);
-    text('timer', String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0'));
-    document.querySelector('.timer-stat').classList.toggle('urgent', seconds <= 10);
-    $('strikes').setAttribute('aria-label', t('strikeLabel', { count: game.strikes }));
-    [...$('strikes').children].forEach((node, index) => node.classList.toggle('used', index < game.strikes));
-    const risk = Math.round(game.suspicion);
-    $('risk').setAttribute('aria-valuenow', risk); $('risk-fill').style.width = risk + '%';
-    $('risk-fill').style.background = risk > 65 ? 'var(--red)' : risk > 25 ? 'var(--amber)' : '#b9c7a4';
-    text('risk-value', risk + '%'); $('goal-fill').style.width = Math.min(100, game.score / OfficeSlacker.TARGET * 100) + '%';
-    $('clock-hand').setAttribute('d', `M0 0v17M0 0l${Math.sin(game.elapsed / OfficeSlacker.SHIFT * Math.PI * 2) * 23} ${-Math.cos(game.elapsed / OfficeSlacker.SHIFT * Math.PI * 2) * 23}`);
-    const statusKey = game.caughtFor > 0 ? 'caughtStatus' : game.state === 'ready' ? 'readyStatus' : game.phase + 'Status';
-    text('status', t(statusKey));
-    text('caption', t(game.state === 'ready' ? 'readyCaption' : activity === 'caught' ? 'caughtCaption' : activity === 'slack' ? 'slack' + variant : 'workCaption'));
-    const showReaction = !!reactionKey && game.elapsed < reactionUntil && !ended;
-    $('reaction').hidden = !showReaction;
-    $('reaction').classList.toggle('show', showReaction);
-    if (reactionKey) text('reaction', t(reactionKey));
-    text('storage-note', t(storageOK ? 'saved' : 'memoryOnly'));
-    action.classList.toggle('is-held', game.slacking);
-    if (playing) action.setAttribute('aria-pressed', String(game.slacking)); else action.removeAttribute('aria-pressed');
-    action.disabled = game.paused || (playing && game.caughtFor > 0);
-    text('action-label', t(ended ? 'again' : game.paused ? 'pausedButton' : game.caughtFor > 0 ? 'caughtButton' : playing ? game.slacking ? 'slacking' : 'hold' : 'start'));
-    text('action-hint', t(game.slacking ? 'releaseHint' : playing ? 'holdHint' : 'roundLength'));
-    $('pause').disabled = !playing;
-    $('pause').setAttribute('aria-label', t(game.paused ? 'resume' : 'pause'));
-    $('pause').querySelector('path').setAttribute('d', game.paused ? 'm8 5 11 7-11 7Z' : 'M8 5v14M16 5v14');
-    $('sound').setAttribute('aria-pressed', String(sound)); $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
-    overlay.hidden = !ended && !game.paused;
-    $('result-stats').hidden = !ended;
-    if (ended || game.paused) {
-      const good = game.state === 'finished' && game.score >= OfficeSlacker.TARGET;
-      text('overlay-kicker', t(game.paused ? 'pauseKicker' : newBest ? 'newBest' : 'endKicker'));
-      text('overlay-title', t(game.paused ? 'pausedTitle' : game.state === 'fired' ? 'loseTitle' : good ? 'winTitle' : 'doneTitle'));
-      text('overlay-note', t(game.paused ? 'pausedNote' : game.state === 'fired' ? 'loseNote' : good ? 'winNote' : 'doneNote'));
-      text('overlay-action', t(game.paused ? 'resume' : 'again'));
-      text('result-stamp', game.paused ? 'Ⅱ' : game.state === 'fired' ? '!' : '✓');
-      text('result-score', Math.floor(game.score)); text('result-dodges', game.dodges);
+    const playing=game.state==='playing', setup=game.state==='ready', ended=!playing&&!setup;
+    const variant=game.task.pose;
+    const activity=game.caughtFor>0?'caught':game.slacking?'slack':'work';
+    shell.dataset.state=game.state; shell.dataset.paused=String(game.paused||dialog.open||album.open||document.hidden);
+    stage.dataset.phase=game.phase; stage.dataset.activity=activity; stage.dataset.variant=variant; stage.dataset.desk=game.plan.desk;
+    $('setup').hidden=!setup; $('active').hidden=setup; $('storage-note').hidden=!setup||OfficeBook.saved;
+    if (setup) drawSetup(); else drawTask();
+    if (album.open) OfficeBook.render(t);
+    text('score',Math.floor(game.score)); text('target','/ '+game.target);
+    const coffee=game.plan.desk===1&&game.phase==='fake';
+    text('combo','×'+Number((game.multiplier*(coffee?2:game.energy<=0 ? .35 : 1)).toFixed(2)));
+    const seconds=Math.ceil(game.remaining/1000);
+    text('timer',String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'));
+    $('timer').classList.toggle('urgent',seconds<=10);
+    $('strikes').setAttribute('aria-label',t('strikeLabel',{count:game.strikes}));
+    [...$('strikes').children].forEach((node,i)=>node.classList.toggle('used',i<game.strikes));
+    paintMeter('risk',game.suspicion); paintMeter('energy',game.energy);
+    $('energy').classList.toggle('low',game.energy<=20);
+    $('clock-hand').setAttribute('d','M0 0v17M0 0l'+Math.sin(game.elapsed/E.SHIFT*Math.PI*2)*23+' '+(-Math.cos(game.elapsed/E.SHIFT*Math.PI*2)*23));
+    const caught=game.caughtFor>0;
+    const statusKey=caught?'caughtStatus':setup?'readyHint':game.phase+'Status';
+    text('status',t(statusKey));
+    text('signal',caught?'×':setup?'☆':({safe:'✓',approach:'!',turn:'↶',watch:'×',fake:'☕',leave:'→'})[game.phase]);
+    text('countdown',setup?'':(Math.ceil((caught?game.caughtFor:game.left)/100)/10).toFixed(1)+'s');
+    $('cue-fill').style.transform='scaleX('+(setup?1:caught?game.caughtFor/1400:game.left/game.duration)+')';
+    text('caption',setup?t('readyCaption'):caught?t('caughtCaption'):game.slacking?t('slack'+variant):t('workCaption'));
+    const flash=game.flash;
+    let reaction=reactionKey&&game.elapsed<reactionUntil?t(reactionKey):'';
+    if (flash && game.elapsed<flash.until) {
+      reaction=t(flash.key,{...flash.data,name:flash.data.name?t(flash.data.name):''});
+      if (flash.data.flight) reaction+=' · '+t('flight')+' +'+flash.data.flight;
+    }
+    if (game.warning) reaction=game.riskTime>=300?'★ '+t(game.left<=450?'release':'bank'):t('riskCue');
+    if (game.watching) reaction=game.slacking ? t('suspicion')+' ↑ '+Math.round(game.suspicion)+'%' : game.riskTime>=300?'★ '+t('banked'):game.cue==='turn'?t('turnCaption'):t('workCaption');
+    if (caught) reaction=t('caughtCaption');
+    $('reaction').hidden=!playing||!reaction; text('reaction',reaction);
+    action.classList.toggle('is-held',game.slacking);
+    action.classList.toggle('alert',game.watching&&!caught);
+    if (playing) action.setAttribute('aria-pressed',String(game.slacking)); else action.removeAttribute('aria-pressed');
+    action.disabled=game.paused||ended||caught;
+    text('action-label',t(ended?'again':game.paused?'pausedButton':caught?'caughtButton':
+      setup?'start':game.watching?(game.slacking?'release':'wait'):game.slacking?'slacking':'hold'));
+    text('action-hint',t(setup?'roundLength':game.watching?'tip2':game.energy<=5?'low':game.slacking?'releaseHint':'holdHint'));
+    $('pause').disabled=!playing;
+    $('pause').setAttribute('aria-label',t(game.paused?'resume':'pause'));
+    $('pause').querySelector('path').setAttribute('d',game.paused?'m8 5 11 7-11 7Z':'M8 5v14M16 5v14');
+    $('sound').setAttribute('aria-pressed',String(sound)); $('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));
+    const show=ended||game.paused;
+    $('setup').inert=show;
+    const opening=show&&overlay.hidden;
+    overlay.hidden=!show;
+    if (show) {
+      report();
+      if (opening) { $('overlay-action').focus({preventScroll:true}); overlay.firstElementChild.scrollTop=0; }
     }
   }
   function tick(now) {
-    frame = 0;
-    if (document.hidden || game.paused || dialog.open || game.state !== 'playing') return;
-    const events = game.tick(lastTime ? now - lastTime : 0); lastTime = now;
+    frame=0;
+    if (document.hidden||game.paused||dialog.open||album.open||game.state!=='playing') return;
+    const events=game.tick(lastTime?now-lastTime:0); lastTime=now;
     for (const event of events) {
       beep(event);
-      if (event === 'caught') { release(); react('caughtCaption', 1400); }
-      if (event === 'fake') react('fakeCaption', 1700);
-      if (event === 'turn') react('turnCaption', 1500);
-      if (event === 'dodge' && game.caughtFor <= 0) react('dodgeCaption', 1100);
-      if (event === 'finished' || event === 'fired') { release(); saveResult(); }
-    }
-    const variant = Math.floor(game.slackTime / 3000) % 3;
-    if (game.slacking && variant !== lastVariant && !events.includes('caught')) {
-      if (game.elapsed >= reactionUntil) react('slack' + variant, 1700);
-      lastVariant = variant;
+      if (event==='caught') { release(); react('caughtCaption',1400); }
+      if (event==='fake') react('fakeCaption',1550);
+      if (event==='turn') react('turnCaption',850);
+      if (event==='dodge'&&game.caughtFor<=0) react('dodgeCaption',1100);
+      if (event==='finished'||event==='fired') { release(); result=OfficeBook.save(game); }
     }
     render();
-    if (game.state === 'playing') frame = requestAnimationFrame(tick);
+    if (game.state==='playing') frame=requestAnimationFrame(tick);
   }
-  function stopLoop() { cancelAnimationFrame(frame); frame = 0; lastTime = 0; }
-  function run() { if (!frame && !document.hidden && !game.paused && !dialog.open && game.state === 'playing') { lastTime = 0; frame = requestAnimationFrame(tick); } }
-  action.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || pointer !== null || game.state !== 'playing' || game.paused || game.caughtFor > 0) return;
-    pointer = event.pointerId; action.setPointerCapture(pointer); game.hold(true); render();
-  });
-  action.addEventListener('pointerup', event => { if (event.pointerId === pointer) { release(); render(); } });
-  action.addEventListener('pointercancel', () => { release(); render(); });
-  action.addEventListener('lostpointercapture', () => { if (pointer !== null) { release(); render(); } });
-  action.addEventListener('contextmenu', event => event.preventDefault());
-  action.addEventListener('click', () => { if (game.state !== 'playing') start(); });
-  $('pause').addEventListener('click', () => pause(!game.paused));
-  $('overlay-action').addEventListener('click', () => { if (game.paused) pause(false); else start(); action.focus({ preventScroll: true }); });
-  $('sound').addEventListener('click', () => { sound = !sound; if (sound) beep('toggle'); else stopSound(); render(); });
-  $('help').addEventListener('click', () => { if (game.state === 'playing') pause(true); release(); dialog.showModal(); stopSound(); render(); });
-  function closeHelp() { dialog.close(); }
-  $('close-help').addEventListener('click', closeHelp); $('help-done').addEventListener('click', closeHelp);
-  dialog.addEventListener('close', () => { render(); run(); });
-  document.addEventListener('keydown', event => {
-    if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.code === 'Space') {
-      if (event.target.closest('button, a, input, select, textarea') && event.target !== action) return;
-      event.preventDefault(); if (event.repeat || spaceDown) return; spaceDown = true;
-      if (game.state !== 'playing') start(); else if (!game.paused) { game.hold(true); render(); }
+  function stopLoop() { cancelAnimationFrame(frame); frame=0; lastTime=0; }
+  function run() {
+    if (!frame&&!document.hidden&&!game.paused&&!dialog.open&&!album.open&&game.state==='playing') {
+      lastTime=0; frame=requestAnimationFrame(tick);
     }
-    if ((event.code === 'KeyP' || event.code === 'Escape') && !event.repeat && game.state === 'playing') { event.preventDefault(); pause(!game.paused); }
+  }
+  action.addEventListener('pointerdown',event=>{
+    if (event.button!==0||!event.isPrimary||pointer!==null||spaceDown||game.state!=='playing'||game.paused||game.caughtFor>0) return;
+    pointer=event.pointerId;
+    try { action.setPointerCapture(pointer); } catch { /* Window also receives releases. */ }
+    game.hold(true); render();
   });
-  document.addEventListener('keyup', event => { if (event.code === 'Space') { spaceDown = false; game.hold(pointer !== null); render(); } });
-  window.addEventListener('blur', () => { release(); if (game.state === 'playing') pause(true); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { release(); pause(true); stopLoop(); stopSound(); } render(); });
-  window.addEventListener('pagehide', () => { release(); pause(true); stopLoop(); stopSound(); });
-  window.addEventListener('pageshow', () => { render(); run(); });
-  window.addEventListener('boopland:languagechange', () => { document.title = t('pageTitle'); render(); });
-  document.title = t('pageTitle'); render();
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) window.addEventListener(type,event=>{
+    if (event.pointerId===pointer) { release(type==='pointerup'); render(); }
+  });
+  action.addEventListener('contextmenu',event=>event.preventDefault());
+  action.addEventListener('click',()=>{ if (game.state==='ready') start(); });
+  $('classic').onclick=()=>{ isDaily=false; ready(); };
+  $('daily').onclick=()=>{ isDaily=true; ready(); };
+  $('prev').onclick=()=>{ desk=(desk+2)%3; ready(); };
+  $('next').onclick=()=>{ desk=(desk+1)%3; ready(); };
+  $('home').onclick=ready;
+  $('pause').onclick=()=>pause(!game.paused);
+  $('overlay-action').onclick=()=>game.paused?pause(false):start();
+  $('sound').addEventListener('click', () => { sound = !sound; if (sound) beep('toggle'); else stopSound(); render(); });
+  for (const [button,panel,close] of [['help',dialog,'close-help'],['album',album,'close-book']]) {
+    $(button).onclick=()=>{ pause(); release(); panel.showModal(); panel.scrollTop=0; stopSound(); render(); };
+    $(close).onclick=()=>panel.close();
+    panel.addEventListener('close',()=>{ render(); run(); });
+  }
+  $('help-done').onclick=()=>dialog.close();
+  document.addEventListener('keydown',event=>{
+    if (dialog.open||album.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    if (event.code==='Space') {
+      if (event.target.closest('button,a,input,select,textarea')&&event.target!==action) return;
+      event.preventDefault();
+      if (event.repeat||spaceDown||pointer!==null) return;
+      if (game.state!=='playing') start();
+      else if (!game.paused&&!game.caughtFor) { spaceDown=true; game.hold(true); render(); }
+    }
+    if ((event.code==='KeyP'||event.code==='Escape')&&!event.repeat&&game.state==='playing') {
+      event.preventDefault(); pause(!game.paused);
+    }
+  });
+  document.addEventListener('keyup',event=>{ if (event.code==='Space'&&spaceDown) { release(true); render(); } });
+  function suspend() { release(); pause(); stopLoop(); stopSound(); }
+  window.addEventListener('blur',suspend);
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) suspend(); render(); });
+  window.addEventListener('pagehide',suspend);
+  window.addEventListener('pageshow',()=>{ render(); run(); });
+  window.addEventListener('boopland:languagechange',()=>{ document.title=t('pageTitle'); render(); });
+  document.title=t('pageTitle'); render();
 })();

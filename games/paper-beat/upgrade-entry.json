@@ -1,0 +1,26 @@
+{
+  "description": "双轨接音符，按住长音。也能无声练眼力，认豆豆、躲石头，双指合按后逐题复盘。",
+  "locales": {
+    "en": {
+      "description": "Catch notes and hold long ones on two lanes. In silent drills, spot beans, dodge stones and review each try."
+    },
+    "ja": {
+      "description": "2本のレーンで音符をキャッチ。長い音は押したまま。無音練習では石を避けてまめを見分け、1問ずつ振り返ろう。"
+    },
+    "ko": {
+      "description": "두 줄의 음표를 잡고 긴 음은 길게 눌러요. 무음 연습에서는 돌을 피하고 콩을 찾아 한 문제씩 복기해요."
+    },
+    "fr": {
+      "description": "Attrapez les notes sur deux pistes et tenez les longues. En silence, repérez les haricots, évitez les pierres et revoyez vos essais."
+    },
+    "de": {
+      "description": "Triff Noten auf zwei Spuren und halte lange Töne. Übe lautlos mit Bohnen und Steinen und sieh dir jeden Versuch an."
+    },
+    "es": {
+      "description": "Atrapa las notas en dos carriles y mantén las largas. En silencio, distingue los brotes de las piedras y revisa cada intento."
+    },
+    "pt-BR": {
+      "description": "Pegue as notas em duas pistas e segure as longas. No treino sem som, ache os feijões, evite as pedras e reveja cada tentativa."
+    }
+  }
+}

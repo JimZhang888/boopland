@@ -51,3 +51,171 @@
 .wheel circle:first-child { fill:#eac28d }
 .wheel circle:nth-child(2) { fill:#fff9eb }
 .wheel circle:nth-child(3) { fill:#bd8055 }
+
+/* Driving desk and route book */
+.notebook{grid-template-rows:auto minmax(0,1fr) auto auto auto}
+.instruments,.tabs,#replay{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.instruments{padding:3px 15px;background:#fbf7ea url("../../assets/game-grain.svg");border-top:1px solid #d9cbb4}
+.instruments button,.tabs button{min-height:44px;padding:4px 12px;font-size:13px;font-weight:600;border:1px solid #bba88d;border-radius:7px 9px 6px 9px;background:#fff9ed;color:#755d41}
+.instruments button{min-width:96px}
+.instruments button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#e0ead8 url("../../assets/game-grain.svg");border-color:#829774;color:#405b39;box-shadow:inset 0 0 0 2px #f5f7e8}
+.meter{display:flex;align-items:center;gap:18px;font:600 15px Consolas,monospace;color:#4d604c}
+.meter span{color:#8b6038}
+#timer.late{color:#ad4427}
+#replay{padding:5px 10px;min-height:64px}
+#scrub{flex:1;min-width:40px;height:44px;cursor:ew-resize}
+#readout{font:13px Consolas,monospace}
+.reviewing :is(.controls,.hold-track,#pocket-note){display:none!important}
+.reviewing .instruments button{visibility:hidden}
+.reviewing .level-list,.game-shell:has(#overlay:not([hidden])) .workspace{pointer-events:none}
+.driving-status{font-size:13px;color:#424f35}
+.drive-button.pressed,.drive-button.accelerator.pressed{background:#bdd1ac;border-color:#5d7550;color:#233c21}
+.drive-button.reverse.pressed{background:#c2dce3;border-color:#4d7481}
+.drive-button.brake.pressed{background:#efbba1;border-color:#965337}
+.drive-button.reverse{background-color:#e3edf0}
+.controls{background:#fffaed url("../../assets/game-grain.svg")}
+#overlay{position:fixed;inset:max(62px,calc(env(safe-area-inset-top) + 50px)) 0 0;background:#eae1ca8a;padding:10px max(8px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
+.overlay-card{width:456px;color:#514732}
+.overlay-description,.help-lines,#overlay-content{font-size:13px;line-height:1.6;color:#545b44}
+.overlay-description{margin:8px 0 12px}
+.overlay-card[data-kind=intro] h2{font:32px var(--paper-title)}
+.overlay-card[data-kind=intro] .help-lines p{position:relative;padding-left:24px}
+.overlay-card[data-kind=intro] .help-lines p:before{content:'↳';position:absolute;left:1px;color:#91744b;font-size:18px;top:-5px}
+.overlay-card:has(.help-lines) #overlay-art.lesson-art{display:block;position:relative;width:236px;height:95px;background:none;border:0;transform:none;max-width:100%;margin:3px auto 7px}
+.lesson-art i{position:absolute;display:block}
+.mini-path{left:24%;top:48%;width:38%;height:22%;border-radius:0 0 90%;border:3px dashed #78885d;border-top:0;border-left:0;transform:rotate(-10deg)}
+.mini-car{background:url(olive.webp) center/contain no-repeat;width:39%;height:63%;left:0;top:35%;transform:rotate(-18deg);filter:drop-shadow(1px 3px 1px #754f383b)}
+.mini-bay{width:41%;height:59%;right:0;top:10%;border:3px solid #748353;border-left:none;border-radius:2px 9px 6px 2px;background:#d8e5b590;box-shadow:inset 0 0 0 4px #fff7dc;transform:rotate(3deg)}
+.mini-bay:before{content:'P →';font:700 25px Georgia;position:absolute;inset:22% 0 0;text-align:center}
+.mini-cone{background:url(cone.webp) center/contain no-repeat;width:13%;height:34%;left:19%;top:-1%;transform:rotate(-7deg)}
+.mini-cone.other{left:36%;top:0;transform:rotate(4deg)}
+@media(prefers-reduced-motion:no-preference){
+  .mini-car{animation:drive-in .85s ease-out}
+  @keyframes drive-in{from{transform:translate(-20px,8px) rotate(-6deg)}}
+  .overlay-art.stars{animation:stamp .28s ease-out}
+  @keyframes stamp{from{transform:scale(1.23) rotate(-4deg);opacity:.3}}
+}
+.overlay-art.stars{width:fit-content;max-width:75%;height:auto;line-height:1.1;margin-bottom:5px;color:#b07b2a}
+.overlay-actions{position:sticky;bottom:-1px;background:url("../../assets/game-grain.svg"),#fffaf0;padding:4px 0;gap:6px}
+.overlay-actions button{padding:8px 13px}
+#primary-action{order:-1}
+.result-grid{gap:8px;padding:10px 0}
+.result-grid strong{font-size:18px}
+.result-grid span{font-size:12px;margin-top:2px}
+.best-row{background:#f1efdd;border:1px dashed #c7b991;padding:6px 1px}
+.overlay-card[data-kind=courses] .overlay-art{display:none}
+.tabs{gap:4px;margin-bottom:10px}
+.tabs button{flex:1;padding:4px}
+.course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.course-grid .level-button{font-weight:600;font-family:inherit;font-size:13px;min-height:61px;line-height:1.3}
+.course-grid .level-button small{font-size:12px;letter-spacing:.3px;color:#947026}
+.level-button.locked{opacity:.8;color:#6b6659}
+.level-button em{font:11px/1.3 'Segoe UI',sans-serif;color:#675533}
+.note-foot,.mission-note,.par-note,.checklist{color:#56583f}
+.level-list:has(:only-child),.level-list:has(:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
+.level-list .level-button small{font-size:10px}
+.toast{font-size:12px;width:max-content;pointer-events:none}
+#courses{color:#485a39}
+#courses .chevron{display:block;font-size:16px}
+#courses b{overflow-wrap:anywhere}
+@media(max-width:600px){
+  .dashboard{gap:4px;padding:3px 6px}
+  #courses .chevron{font-size:12px}
+  #courses{gap:4px}
+  .controls{padding:9px 6px;gap:4px;flex-wrap:nowrap}
+  .instruments{padding:2px 5px;gap:2px}
+  .instruments button{font-size:12px;min-width:74px;padding:3px 5px}
+  .meter{gap:2px;flex-direction:column;font-size:12px}
+  .driving-status{font-size:12px;min-height:39px;padding:4px 8px}
+  .page-foot{display:none}
+  .game-shell{grid-template-rows:auto minmax(0,1fr)}
+  .overlay-card{padding:16px 14px}
+  .overlay-card h2{font-size:23px}
+  .overlay-actions button{font-size:12px;padding:6px 9px}
+  .overlay-actions{margin-top:6px}
+  .overlay-description,.help-lines,#overlay-content{font-size:12px}
+  .course-grid .level-button{font-size:12px;min-height:54px}
+  #overlay{inset-block-start:max(54px,calc(env(safe-area-inset-top) + 48px))}
+  #readout{font-size:11px;width:85px}
+  #exit-replay{padding:5px}
+  #pocket-note{line-height:1.35}
+}
+@media(max-width:370px){
+  .speedometer{display:none}
+  .course-number{display:none}
+  .stats{gap:5px}
+  #courses b{font-size:11px}
+  .topbar .back{flex:0 1 90px}
+  .topbar h1{font-size:16px;letter-spacing:0}
+  .top-actions .icon-button{width:40px;min-width:40px}
+  .drive-button>span{max-width:44px}
+}
+@media(max-height:520px) and (min-width:480px){
+  .game-shell{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:max(3px,env(safe-area-inset-bottom));padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right));gap:2px}
+  #overlay{inset-block-start:max(48px,calc(env(safe-area-inset-top) + 44px));padding-block:3px max(env(safe-area-inset-bottom),5px)}
+  .notebook{padding:0 77px;grid-template-rows:46px minmax(0,1fr) 27px}
+  .dashboard{padding:0 4px;gap:5px}
+  .controls{inset:46px 0 0}
+  .controls-group{bottom:6px;gap:6px}
+  .steering{left:6px}.pedals{right:6px}
+  .drive-button,.drive-button.accelerator{height:clamp(44px,16vh,64px);min-height:44px;width:65px;min-width:65px;gap:1px}
+  .drive-button>span{max-width:62px}
+  .speedometer,.wheel{display:none}
+  .instruments{display:contents}
+  .instruments button{position:absolute;top:2px;left:4px;width:68px;min-width:0;font-size:11px;padding:1px}
+  .instruments #line{left:auto;right:4px}
+  .meter{position:absolute;left:1px;top:24%;width:73px;flex-direction:column;gap:2px;font-size:11px}
+  .driving-status{font-size:11px;min-height:26px;padding:3px 6px}
+  .reviewing .notebook{grid-template-rows:44px minmax(0,1fr) 26px 44px}
+  #replay{padding:0;min-height:44px}
+  .overlay-card{width:510px;padding:10px 16px}
+  .overlay-actions{margin:4px 0 0;padding-block:1px}
+  .overlay-card:has(.help-lines) #overlay-art.lesson-art{display:none}
+  .overlay-card[data-kind=intro] h2{font-size:23px}
+  .kicker{display:none}
+  .overlay-description,.help-lines,#overlay-content{font-size:12px;line-height:1.35}
+  .overlay-description{margin:5px 0}
+  .help-lines p,#overlay-content p{margin:4px 0}
+  .result-grid{padding:4px;gap:2px}
+  .result-grid strong{font-size:15px}
+  .result-grid span{font-size:11px}
+  .overlay-card[data-kind=courses] h2{margin-inline:32px}
+  .course-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .course-grid .level-button{font-size:11px;min-height:48px}
+}
+
+.overlay-card[data-kind=courses] .overlay-actions{position:static}
+@media(max-height:520px) and (min-width:480px){
+  .notebook{grid-template-columns:minmax(0,1fr)}
+  .dashboard,.stage,.driving-status,#replay{grid-column:1}
+  .dashboard{grid-row:1}.stage{grid-row:2}.driving-status{grid-row:3}#replay{grid-row:4}
+  .overlay-card[data-kind=courses] .overlay-description{margin:3px 24px}
+  .tabs{margin:4px 0}
+  .meter{top:49px}
+  .overlay-card[data-kind=courses] h2{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+  .overlay-card[data-kind=courses] .close-button{right:0;top:0}
+  .overlay-card[data-kind=courses] .tabs{margin-right:24px}
+}
+
+@media(max-height:520px) and (min-width:480px){
+  .notebook .controls{background:none}
+
+  .overlay-card[data-kind=courses] .close-button{z-index:2}
+}
+
+#scope,#aux-tip{display:none}
+@container (aspect-ratio < 4 / 5) and (min-height:440px){
+  #scope,#aux-tip{display:block;position:absolute;bottom:calc(25% - 17.5cqw);transform:translateY(50%);margin:0}
+  #scope{width:210px;max-height:calc(50% - 35cqw - 6px);object-fit:contain;border-radius:12px;border:1px dashed #b3a684;background:#fff9ea}
+  #aux-tip{font-size:12px;line-height:1.45;max-width:min(88%,440px);color:#63563e}
+}
+@media(max-height:520px) and (min-width:480px){
+  .overlay-card[data-kind=courses] .overlay-actions{display:flex}
+}
+.drive-button{padding-inline:1px}@media(max-width:370px){.drive-button>span{max-width:46px}}
+@media(max-height:520px) and (min-width:480px){
+  .overlay-card[data-kind=won] .overlay-art.stars{position:absolute;top:13px;left:12px;display:block;font-size:17px;letter-spacing:0}
+  .overlay-card[data-kind=won] h2{margin-inline:50px;font-size:18px}
+}
+.overlay-card h2{text-wrap:balance}
+@media(max-width:359px){.overlay-card:not([data-kind=intro]) h2{font-size:20px}}

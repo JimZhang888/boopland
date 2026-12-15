@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#73502f" stroke-width="2">
+ <defs>
+  <linearGradient id="brass"><stop stop-color="#9c622b"/><stop offset=".33" stop-color="#ffe1a0"/><stop offset=".7" stop-color="#d39944"/><stop offset="1" stop-color="#ac6c2b"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffef9f"/><stop offset="1" stop-color="#ffcf67" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle cx="80" cy="88" r="78" fill="url(#glow)" stroke="none"/>
+ <ellipse cx="80" cy="141" rx="48" ry="6" fill="#896326" opacity=".17" stroke="none"/>
+ <path d="M57 59Q26 38 64 15 83 3 106 24q27 21-3 39" stroke-width="4"/>
+ <path d="M57 59Q26 38 64 15 83 3 106 24q27 21-3 39" stroke="#e1af61" stroke-width="1.8"/>
+ <path d="M60 59q-2 24-10 32-10 18 10 29h43q19-15 7-34l-12-27" fill="#fce8a8"/>
+ <path d="M59 110q-8-14 4-26l3-15m38 18 3 14" stroke="#fff9dd" stroke-width="4"/>
+ <path d="M77 113q-21-11-5-28l1 8q11-10 7-22 25 24 9 40Z" fill="#f29838" stroke="#bd641f"/>
+ <path d="M80 111q-10-6 3-19 1 7 4 9l-1 9" fill="#fff8d2" stroke="none"/>
+ <g fill="url(#brass)">
+  <path d="M47 59q12-7 14-21l38 1q5 13 15 20-31 8-67 0Z"/>
+  <path d="M64 39q5-16 16-16 13 2 16 16Z"/>
+  <path d="M43 59q35-6 74-1v8q-36 5-74 0ZM59 115l11-7h20l13 7 8 21q-28 10-63 1Z"/>
+  <path d="M43 135q36-6 72-1l1 6q-32 7-71 1Zm9-23q31-5 54 0v6q-26 3-54-1Z"/>
+  <path d="M45 66h6l8 46h-7Zm63 0h6l-7 46h-6Z"/>
+ </g>
+ <path d="M67 45v5m9-5v5m9-5v5m9-5v5" stroke-width="4"/>
+ <path d="M48 61q17-2 25-2M60 124l12-1m-21 14h18M70 34l5-6" stroke="#fff0aa" stroke-width="2.4"/>
+ <path d="M89 123l10 6m-5-7 10 6m-1-4 2 1M50 72l3 12M91 53l11 1M68 35l20 1" stroke-width="1"/>
+ <path d="M15 70l15 6m-8 23 12-5m90-18 17-8m-16 28 12 6" stroke="#d5952c" stroke-width="3"/>
+</svg>

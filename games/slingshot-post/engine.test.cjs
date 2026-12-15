@@ -87,9 +87,9 @@ test('aim preview is deterministic and cannot consume or change the live run', (
   assert.deepEqual(a,b);assert.ok(a.length>5);assert.equal(JSON.stringify(g),before);
 });
 test('save validation keeps real best scores without trusting unlock counters', () => {
-  assert.deepEqual(E.cleanSave(null),{best:[0,0,0,0,0,0,0,0],unlocked:1,current:0});
+  assert.deepEqual(E.cleanSave(null),{best:Array(24).fill(0),feathers:Array(24).fill(false),receipts:Array(24).fill(null),unlocked:1,current:0});
   const save=E.cleanSave({best:[3,2,0,99,-1,'3',null,2.1],unlocked:999,current:99});
-  assert.equal(save.unlocked,3);assert.equal(save.current,2);assert.deepEqual(save.best,[3,2,0,3,0,0,0,0]);
+  assert.equal(save.unlocked,3);assert.equal(save.current,2);assert.deepEqual(save.best.slice(0,8),[3,2,0,3,0,0,0,0]);
 });
 test('all eight languages have every UI key and matching placeholders', () => {
   let messages;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(_,value)=>messages=value}});
@@ -108,6 +108,71 @@ test('lobby registration is unique, fully localized, and uses existing local ass
   assert.equal(Object.keys(entries[0].locales).length,7);
   assert.ok(fs.existsSync(path.join(root,entries[0].cover)));
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-  for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1])),match[1]);
+  for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split(/[?#]/)[0])),match[1]);
   assert.ok(!/type="module"|https?:\/\//.test(html));
+});
+
+
+test('24 alternate arcs collect their feather and deliver without hidden state', () => {
+  const routes=[[55,78,0],[52,50,0],[54,74,0],[49,84,0],[22,97,0],[58,77,0],[41,57,.48],[31,63,0],
+    [49,62,0],[49,86,0],[41,86,0],[51,94,1],[50,82,4.32],[54,79,0],[46,81,1.5],[30,55,0],
+    [30,86,0],[37,73,0],[8,75,0],[36,42,0],[26,97,0],[41,88,0],[23,53,0],[15,64,0]];
+  assert.equal(routes.length,E.LEVELS.length);
+  for(const [index,[angle,power,time]] of routes.entries()){
+    const live=new E.Game(index);
+    live.time=time;
+    run(live,angle,power);
+    assert.equal(live.state,'won','stop '+(index+1));
+    assert.equal(live.picked,true);
+    assert.ok(live.eligible());
+    assert.ok(live.trail.every(p=>p.y>=0));
+    const log=JSON.stringify(live.last);
+    const replay=E.simulate(index,live.last,live.last.duration);
+    assert.deepEqual(replay.last,live.last);
+    assert.equal(JSON.stringify(live.last),log);
+    if(live.level.relay)assert.deepEqual(live.marks.filter(m=>['relay','switch'].includes(m.kind)).map(m=>m.kind),['relay','switch']);
+    if(live.level.double)assert.equal(live.boards,3);
+  }
+});
+test('legacy save, invalid values and feather requirements',()=>{
+  const migrated=E.cleanSave({best:[3,1,2,3,2,3,1,3],current:7});
+  assert.equal(migrated.current,7);assert.equal(migrated.unlocked,9);
+  assert.equal(migrated.best.length,24);assert.ok(!migrated.feathers.some(Boolean));
+  const bad=E.cleanSave({best:[null,2,1],current:-44,feathers:[true,'yes',true]});
+  assert.equal(bad.current,0);assert.equal(bad.unlocked,1);
+  assert.deepEqual(bad.feathers.slice(0,3),[false,false,true]);
+});
+test('practice never grants stars or consumes an official parcel',()=>{
+  const real=new E.Game(0), practice=new E.Game(0,true);
+  for(let i=0;i<6;i++){run(practice,5,8);assert.equal(practice.state,'ready');}
+  run(practice,55,78);assert.equal(practice.state,'won');assert.equal(practice.stars,0);
+  assert.equal(real.shots,0);
+});
+test('changing air, power relay and clock change outcomes',()=>{
+  const f=E.LEVELS[21].flows[0];
+  assert.equal(E.flowAt(f,1,false),0);assert.ok(E.flowAt(f,1,true)>0);assert.ok(E.flowAt(f,4,true)<0);
+  const arc={angle:54,power:79,time:0};
+  assert.equal(E.simulate(13,arc).state,'won');
+  assert.equal(E.simulate(13,{...arc,time:1.4}).last.reason,'closed');
+  assert.equal(E.simulate(20,{angle:36,power:75,time:0}).last.reason,'expired');
+  const g=new E.Game(16);g.launch(20,70);Object.assign(g.ball,{x:g.level.relay.x,y:g.level.relay.y});
+  g.step(E.STEP);assert.equal(g.active,0);assert.equal(g.gateOpen(),false);
+});
+test('dynamic preview correctly samples moving gates and relay arcs',()=>{
+  for(const [index,l] of E.LEVELS.entries()){
+    const [angle,power]=l.aim,time=.84,g=new E.Game(index);g.time=time;
+    const points=E.preview(index,angle,power,time);g.launch(angle,power);
+    for(let i=0;i<210&&g.state==='flying';i++){
+      g.step(E.STEP);
+      if(i%9===0&&g.ball)assert.deepEqual(points[i/9],{x:g.ball.x,y:g.ball.y});
+    }
+  }
+});
+
+test('a receipt carries only a finite playable recipe and cannot unlock a route',()=>{
+  const valid={angle:42,power:78,time:1.22};
+  const data=E.cleanSave({best:[3,1,1],receipts:[{...valid,stars:7},{...valid,angle:Infinity},{...valid,time:-5},valid]});
+  assert.deepEqual(data.receipts[0],valid);assert.equal(data.unlocked,4);
+  assert.ok(data.receipts.slice(1).every(r=>r===null));
+  assert.equal(E.simulate(0,data.receipts[0]).state,'won');
 });

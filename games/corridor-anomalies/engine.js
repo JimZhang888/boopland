@@ -15,10 +15,10 @@
     ['paperSnail', 'tiltedArt', 'risingThread', 'watchingBust', 'giantScissors', 'starLantern', 'inkSpill', 'floatingStool']
   ];
   const REGIONS = [
-    [[255,84],[92,235],[738,140],[240,380],[765,365],[113,370],[442,62],[476,262]],
-    [[127,275],[770,403],[253,166],[706,96],[450,427],[437,183],[237,365],[655,337]],
-    [[150,238],[239,339],[264,149],[730,369],[440,125],[723,166],[446,427],[596,353]],
-    [[161,280],[739,163],[704,370],[260,271],[372,368],[443,75],[464,438],[591,372]]
+    [[255,84],[145,289],[738,140],[240,380],[765,303],[113,370],[442,62],[424,262]],
+    [[127,275],[725,382],[253,166],[706,96],[450,427],[437,183],[237,365],[655,337]],
+    [[150,238],[239,339],[264,149],[730,369],[440,125],[723,166],[446,427],[640,375]],
+    [[161,280],[739,163],[755,309],[258,233],[372,368],[443,75],[464,438],[591,372]]
   ];
   const ANOMALIES = FEATURES.flatMap((list, chapter) => list.map((feature, index) => Object.freeze({
     id: CHAPTERS[chapter] + '-' + (index + 1), chapter, feature, region: REGIONS[chapter][index]
@@ -65,8 +65,10 @@
     return state.current === null ? 'forward' : 'back';
   }
   function step(original, action) {
-    const state = JSON.parse(JSON.stringify(original));
-    if (state.actions.length >= 4096) throw new Error('Notebook full');
+    return apply({ ...original, actions: original.actions.slice(), deck: original.deck.slice(), completed: original.completed.slice(), journal: original.journal.slice() }, action);
+  }
+  function apply(state, action) {
+
     if (action === 'begin' && state.phase === 'baseline') {
       deal(state);
     } else if ((action === 'forward' || action === 'back') && state.phase === 'decision') {
@@ -101,13 +103,16 @@
   function save(state) {
     return JSON.stringify({ version: VERSION, seed: state.seed, actions: state.actions });
   }
-  function restore(raw, fallbackSeed = 1) {
+  function restore(raw, fallbackSeed = 1, onMistake) {
     if (!raw) return { state: create(fallbackSeed), recovered: false, corrupt: false };
     try {
       const parsed = JSON.parse(raw);
-      if (!parsed || parsed.version !== VERSION || !Number.isInteger(parsed.seed) || parsed.seed < 0 || parsed.seed > 0xffffffff || !Array.isArray(parsed.actions) || parsed.actions.length > 4096) throw new Error('Invalid save');
+      if (!parsed || parsed.version !== VERSION || !Number.isInteger(parsed.seed) || parsed.seed < 0 || parsed.seed > 0xffffffff || !Array.isArray(parsed.actions) || parsed.actions.length > 500000) throw new Error('Invalid save');
       let state = create(parsed.seed);
-      for (const action of parsed.actions) state = step(state, action);
+      for (const action of parsed.actions) {
+        apply(state, action);
+        if (state.phase === 'feedback' && !state.last.correct) onMistake?.(state);
+      }
       return { state, recovered: true, corrupt: false };
     } catch { return { state: create(fallbackSeed), recovered: false, corrupt: true }; }
   }

@@ -1,0 +1,26 @@
+{
+  "locales": {
+    "en": {
+      "description": "Ride air currents, chain switches and catch moving mailboxes across 24 stops."
+    },
+    "ja": {
+      "description": "風とジャンプで仕掛けをつなぎ、動くポストに届ける全24駅。"
+    },
+    "ko": {
+      "description": "기류와 발판을 타고 스위치를 이어 24곳의 우체통에 배달하세요."
+    },
+    "fr": {
+      "description": "Jouez avec le vent et les rebonds pour livrer 24 étapes aux boîtes mobiles."
+    },
+    "de": {
+      "description": "Mit Wind, Sprüngen und Schaltern an 24 Stationen zustellen."
+    },
+    "es": {
+      "description": "Usa el viento, los rebotes y los botones para entregar en 24 paradas."
+    },
+    "pt-BR": {
+      "description": "Use o vento, os saltos e os botões para fazer entregas em 24 paradas."
+    }
+  },
+  "description": "借风反弹、连开闸门，赶上会移动的邮箱，沿途收集 24 枚羽印。"
+}
