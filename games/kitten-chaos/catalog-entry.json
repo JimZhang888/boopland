@@ -1,0 +1,38 @@
+{
+  "title": "猫咪拆家",
+  "description": "跃上桌面，挥爪撞出连锁，在主人回来前把东西全推下去。",
+  "category": "动作",
+  "path": "./games/kitten-chaos/index.html",
+  "color": "#fdedd2",
+  "cover": "./games/kitten-chaos/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Kitten Chaos",
+      "description": "Leap onto the shelves and start a chain reaction. Knock it all down before they get home!"
+    },
+    "ja": {
+      "title": "いたずら子猫",
+      "description": "棚に飛び乗って前足でひと押し。飼い主が帰る前に連鎖で全部落とそう。"
+    },
+    "ko": {
+      "title": "말썽꾸러기 고양이",
+      "description": "선반 위로 뛰어올라 앞발로 톡! 집사가 오기 전에 줄줄이 떨어뜨리세요."
+    },
+    "fr": {
+      "title": "Chaton en folie",
+      "description": "Bondis sur les étagères et déclenche des chutes en chaîne avant leur retour !"
+    },
+    "de": {
+      "title": "Katzenchaos",
+      "description": "Spring aufs Regal und löse mit der Pfote eine Kettenreaktion aus. Räume alles ab, bevor jemand heimkommt!"
+    },
+    "es": {
+      "title": "Gatito travieso",
+      "description": "Salta a los estantes y provoca caídas en cadena antes de que vuelvan a casa."
+    },
+    "pt-BR": {
+      "title": "Gatinho levado",
+      "description": "Pule nas prateleiras e derrube tudo em sequência antes que voltem para casa."
+    }
+  }
+}

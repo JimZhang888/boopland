@@ -1,0 +1,17 @@
+{
+  "title": "糖葫芦小摊",
+  "description": "照着点单串鲜果，掐准火候转一圈，裹出晶亮的糖衣。",
+  "path": "./games/tanghulu-cart/index.html",
+  "category": "休闲",
+  "color": "#fcf0d9",
+  "cover": "./games/tanghulu-cart/cover-play.webp",
+  "locales": {
+    "en": { "title": "Tanghulu Cart", "description": "Thread fruit to order, time the syrup and turn each skewer for a glassy crunch." },
+    "ja": { "title": "あめがけ屋台", "description": "注文どおりに果物を串に刺し、火加減を見ながらくるりと回して飴をまとわせよう。" },
+    "ko": { "title": "탕후루 가게", "description": "주문대로 과일을 꽂고 시럽을 알맞게 끓여 돌돌 돌리며 반짝이는 설탕옷을 입혀요." },
+    "fr": { "title": "Fruits caramélisés", "description": "Composez la brochette, surveillez le sirop et tournez les fruits pour les enrober de sucre croquant." },
+    "de": { "title": "Zuckerfrüchte", "description": "Spieße das gewünschte Obst auf, erhitze den Sirup und drehe den Spieß für eine knackige Zuckerhülle." },
+    "es": { "title": "Fruta de cristal", "description": "Ensarta la fruta que te pidan, controla el fuego y gira la brocheta para darle un baño crujiente." },
+    "pt-BR": { "title": "Fruta de vidro", "description": "Monte o espeto do pedido, acerte o ponto da calda e gire as frutas para criar uma casquinha crocante." }
+  }
+}

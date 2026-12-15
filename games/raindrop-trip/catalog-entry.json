@@ -1,0 +1,38 @@
+{
+  "title": "雨滴旅行",
+  "description": "滑动玻璃窗，汇聚露珠，分给每盆花刚刚好的水。",
+  "path": "./games/raindrop-trip/index.html",
+  "category": "益智",
+  "color": "#fcf0db",
+  "cover": "./games/raindrop-trip/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Raindrop Trip",
+      "description": "Tilt the glass, gather dew and split the drops to give each flower just enough water."
+    },
+    "ja": {
+      "title": "雨粒の旅",
+      "description": "窓を傾けて露を集め、雨粒を分けて花にぴったりの水をあげよう。"
+    },
+    "ko": {
+      "title": "빗방울 여행",
+      "description": "창을 기울여 이슬을 모으고 빗방울을 나눠 꽃마다 알맞게 물을 주세요."
+    },
+    "fr": {
+      "title": "Voyage d’une goutte",
+      "description": "Inclinez la vitre, recueillez la rosée et partagez l’eau entre les fleurs sans en perdre une goutte."
+    },
+    "de": {
+      "title": "Reise des Tropfens",
+      "description": "Neige die Scheibe, sammle Tau und teile die Tropfen so auf, dass jede Blume genug Wasser bekommt."
+    },
+    "es": {
+      "title": "Viaje de una gota",
+      "description": "Inclina el cristal, recoge el rocío y divide las gotas para regar cada flor con el agua justa."
+    },
+    "pt-BR": {
+      "title": "Viagem da gotinha",
+      "description": "Incline o vidro, junte o orvalho e divida as gotas para regar cada flor na medida certa."
+    }
+  }
+}

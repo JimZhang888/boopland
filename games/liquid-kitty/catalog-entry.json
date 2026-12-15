@@ -1,0 +1,17 @@
+{
+  "title": "液体猫咪",
+  "description": "带软乎乎的猫咪挤过弯管，叼上小鱼，装满爪印杯。",
+  "category": "解谜",
+  "path": "./games/liquid-kitty/index.html",
+  "color": "#fdedd2",
+  "cover": "./games/liquid-kitty/cover-play.webp",
+  "locales": {
+    "en": { "title": "Liquid Kitty", "description": "Guide a squishy cat through twisting tubes, catch fish and fill the paw-print cup." },
+    "ja": { "title": "液体ねこ", "description": "くねくねした管をすり抜け、魚を集めて肉球の器をねこでいっぱいにしよう。" },
+    "ko": { "title": "액체 고양이", "description": "말랑한 고양이를 구불구불한 관으로 이끌어 물고기를 먹고 발바닥 컵을 채워요." },
+    "fr": { "title": "Chat liquide", "description": "Guidez le chat dans les tuyaux, attrapez les poissons et remplissez le bol orné d’une patte." },
+    "de": { "title": "Flüssigkätzchen", "description": "Lenke das weiche Kätzchen durch die Rohre, sammle Fische und fülle den Pfotennapf." },
+    "es": { "title": "Gatito líquido", "description": "Guía al gatito por los tubos, atrapa peces y llena el cuenco con huella." },
+    "pt-BR": { "title": "Gatinho líquido", "description": "Guie o gatinho pelos tubos, pegue os peixes e encha a tigela com patinha." }
+  }
+}

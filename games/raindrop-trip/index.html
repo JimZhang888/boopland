@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="raindrop-trip">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">雨滴旅行</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg height="0" width="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="back" viewBox="0 0 32 32"><path d="M27 16Q18 15 5 16m10-10L5 16l10 10"/></symbol>
+<symbol id="ask" viewBox="0 0 32 32"><path d="M16 3C33 2 33 29 16 29S-1 4 16 3ZM11 12c0-8 15-5 9 2-2 2-4 1-4 5M16 23v.6"/></symbol>
+<symbol id="stop" viewBox="0 0 32 32"><path fill="#839985" d="M9 6h4v20H9zM19 6h4v20h-4z"/></symbol>
+<symbol id="grid" viewBox="0 0 32 32"><path d="M4 4h9v9H4zM19 4h9v9h-9zM4 19h9v9H4zM19 19h9v9h-9z"/></symbol>
+<symbol id="bulb" viewBox="0 0 32 32"><path fill="#f9d779" d="M12 22c0-5-5-5-5-11a9 9 0 0 1 18 0c0 6-5 6-5 11Z"/><path d="M13 26h6m-4 3h2m-1-7v-8l-3-3m3 3 3-3"/></symbol>
+<symbol id="undo" viewBox="0 0 32 32"><path d="M11 4 4 11l7 7M5 11c9 0 22-2 22 8 0 9-10 9-15 8"/></symbol>
+<symbol id="reset" viewBox="0 0 32 32"><path d="M6 12a11 11 0 1 1 .4 10M5 4v9l9-1"/></symbol>
+<symbol id="close" viewBox="0 0 32 32"><path d="m7 7 18 18M7 25 25 7"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path d="m16 2 4.4 8.7 9.6 1.5-7 7 1.6 9.8L16 24l-8.7 4.6L9 19l-7-7 9.6-1.3Z"/></symbol>
+<symbol id="moves" viewBox="0 0 32 32"><path d="M5 22 23 5M12 5h12v12M6 27l7-7"/></symbol>
+</defs></svg>
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
+<h1 data-i18n="title"></h1>
+<button id="info" data-i18n-label="help" data-i18n-title="help"><svg><use href="#ask"/></svg></button>
+<button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#stop"/></svg></button>
+</header>
+<section id="stats">
+<button id="map" class="paper"><svg><use href="#grid"/></svg><b></b></button>
+<span id="goal"><i class="flower" aria-hidden="true"></i><b></b></span>
+<span id="count"><svg><use href="#moves"/></svg><b></b><small> / </small><i class="stars"></i><strong></strong></span>
+</section>
+<div id="stage"><canvas tabindex="0" role="application"></canvas></div>
+<footer>
+<div id="status" role="status"></div>
+<nav>
+<button class="paper" id="prev"><svg><use href="#undo"/></svg><span data-i18n="undo"></span></button>
+<button class="paper" id="hint"><svg><use href="#bulb"/></svg><span data-i18n="hint"></span></button>
+<button class="paper" id="again"><svg><use href="#reset"/></svg><span data-i18n="retry"></span></button>
+</nav>
+</footer>
+</main>
+<dialog aria-labelledby="heading">
+<div class="cap"><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a><h2 id="heading"></h2><button id="exit" data-i18n-label="close"><svg><use href="#close"/></svg></button></div>
+<div id="body"></div>
+<small id="local" hidden data-i18n="local"></small>
+<div id="actions"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script><script src="game.js"></script>
+</body></html>
+

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="kitten-chaos">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="kitten-chaos.title">猫咪拆家</title>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="left"><path d="M21 12Q12 11.5 3 12M10 5Q7 9 3 12L10 19"/></g>
+  <g id="pause"><path d="M8 5L8 19M16 5L16 19" stroke-width="4"/></g>
+  <g id="help"><path d="M3 8C7 -3 23 1 22 13S1 26 2 12Q2 9 4 6M9 9C9 4 17 5 15 10C14 12 12 12 12 14M12 17V17.5"/></g>
+  <g id="retry"><path d="M5 9C8 0 21 3 21 12S9 24 4 16M4 4V10L10 9"/></g>
+  <g id="watch"><circle cx="12" cy="13.6" r="8.5"/><path d="M12 8L12 14L15 15M10 2H14M12 2V5M18 7L20 5"/></g>
+  <g id="leaf"><path d="M4 17Q0 5 21 3Q21 23 6 19M3 22L15 10"/></g>
+  <g id="chain"><path d="M10 8L13 5C19 -1 26 7 20 12L16 16M14 16L10 20C5 25 -2 17 4 12L8 8M8 16L16 8"/></g>
+  <g id="fall"><path d="M12 2V15M6 9L12 15L18 9M3 18L4 21H20L21 18"/></g>
+  <g id="paw" fill="currentColor" stroke-width=".5"><ellipse cx="4" cy="10" rx="2.3" ry="3"/><ellipse cx="9" cy="5.5" rx="2.3" ry="3.2"/><ellipse cx="15.5" cy="5.5" rx="2.3" ry="3.2"/><ellipse cx="20" cy="10" rx="2.3" ry="3"/><path d="M5 17Q12 4 19 17Q21 23 14 21Q12 20 10 21Q3 23 5 17"/></g>
+  <g id="star"><path d="M12 1L15.5 8L23 9L17.4 14.5L19 22L12 18.5L5 22L6.5 14.5L1 9L8.4 8Z"/></g>
+ </defs>
+</svg>
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#left"/></svg></a>
+    <h1 data-i18n="kitten-chaos.title">猫咪拆家</h1>
+    <button id="how" data-i18n-label="kitten-chaos.help" data-i18n-title="kitten-chaos.help"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#help"/></svg></button>
+    <button id="stop" data-i18n-label="kitten-chaos.pause" data-i18n-title="kitten-chaos.pause"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pause"/></svg></button>
+  </header>
+  <section class="bar">
+    <button id="rooms"><strong></strong><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></svg></button>
+    <div id="timer"><i class="sprite thing5"></i><b></b></div>
+  </section>
+  <div id="stage">
+    <canvas width="600" height="600" tabindex="0" role="application" aria-describedby="hint"></canvas>
+  </div>
+  <div id="hint" role="status"></div>
+  <section id="goals"></section>
+  <footer>
+    <div>
+      <button id="timed"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#watch"/></svg><span data-i18n="kitten-chaos.timed"></span></button>
+      <button id="free"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#leaf"/></svg><span data-i18n="kitten-chaos.free"></span></button>
+    </div>
+    <button id="again" data-i18n-label="kitten-chaos.retry" data-i18n-title="kitten-chaos.retry"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#retry"/></svg></button>
+  </footer>
+</main>
+<dialog aria-labelledby="caption">
+  <nav>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#left"/></svg></a>
+    <h2 id="caption"></h2>
+    <button id="close" aria-label=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+  </nav>
+  <article></article>
+  <aside role="status"></aside>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

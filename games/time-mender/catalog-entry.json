@@ -1,0 +1,17 @@
+{
+  "title": "时间修理师",
+  "description": "拨动怀表催树长高、让断桥复原，陪小熊猫踏准每一拍回家。",
+  "category": "解谜",
+  "path": "./games/time-mender/index.html",
+  "color": "#fdf1da",
+  "cover": "./games/time-mender/cover-play.webp",
+  "locales": {
+    "en": {"title":"Time Mender","description":"Grow trees and rewind broken bridges to guide a red panda home, one tick at a time."},
+    "ja": {"title":"時の修理屋","description":"懐中時計で木を育て、壊れた橋の時を戻そう。レッサーパンダと一歩ずつ家へ。"},
+    "ko": {"title":"시간 수리공","description":"회중시계로 나무를 키우고 무너진 다리를 복구해 레서판다를 집까지 데려가세요."},
+    "fr": {"title":"Répare le temps","description":"Fais pousser les arbres et remonte le temps des ponts brisés pour ramener le panda roux chez lui."},
+    "de": {"title":"Zeitwerkstatt","description":"Lass Bäume wachsen und dreh für kaputte Brücken die Zeit zurück. So findet der Rote Panda heim."},
+    "es": {"title":"Repara el tiempo","description":"Haz crecer árboles y rebobina los puentes rotos para llevar al panda rojo a casa."},
+    "pt-BR": {"title":"Conserte o tempo","description":"Faça as árvores crescerem e volte no tempo para reparar pontes e levar o panda-vermelho para casa."}
+  }
+}

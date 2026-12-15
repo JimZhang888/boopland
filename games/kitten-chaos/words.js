@@ -1,0 +1,46 @@
+(() => {
+  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const rows={
+    title:'猫咪拆家|Kitten Chaos|いたずら子猫|말썽꾸러기 고양이|Chaton en folie|Katzenchaos|Gatito travieso|Gatinho levado',
+    timed:'限时|Timed|時間制|시간제|Chrono|Auf Zeit|Con reloj|Com tempo',
+    free:'练习|Practice|練習|연습|Entraînement|Üben|Práctica|Treino',
+    retry:'重试|Retry|やり直す|다시 하기|Rejouer|Neustart|Reintentar|Repetir',
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa',
+    help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielhilfe|Cómo jugar|Como jogar',
+    resume:'继续|Resume|続ける|계속|Reprendre|Weiter|Seguir|Continuar',
+    close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+    rooms:'选房间|Rooms|部屋を選ぶ|방 선택|Pièces|Zimmer|Salas|Cômodos',
+    next:'下一关|Next|次の部屋|다음 방|Suite|Weiter|Siguiente|Próximo',
+    win:'拆家成功！|All clear!|大成功！|성공!|Bien joué !|Geschafft!|¡Logrado!|Conseguiu!',
+    lost:'主人回来了！|They’re home!|飼い主が帰宅！|집사가 왔어요!|Ils sont rentrés !|Sie sind zurück!|¡Ya llegaron!|Chegaram em casa!',
+    fall:'落地|On the floor|床に落とす|떨어뜨리기|Au sol|Am Boden|Al suelo|No chão',
+    chain:'单爪连落|Best chain|一撃の連鎖|한 번에|En un coup|Beste Kette|En un golpe|De uma vez',
+    paw:'出爪上限|Swat limit|前足の回数|발짓 제한|Coups max.|Max. Hiebe|Límite de golpes|Limite de golpes',
+    saved:'最佳|Best|ベスト|최고 기록|Record|Rekord|Récord|Recorde',
+    none:'仅本页保留进度|Progress lasts for this page only.|このページを閉じると記録は消えます。|이 페이지에서만 기록이 유지돼요.|Record valable sur cette page uniquement.|Fortschritt gilt nur auf dieser Seite.|El progreso solo dura en esta página.|O progresso só dura nesta página.',
+    intro:'点杯子出爪，把东西全推到地毯上。|Tap the mug. Knock everything onto the rug.|カップをタップ。全部じゅうたんに落とそう。|컵을 톡! 모두 카펫 위로 떨어뜨리세요.|Touche la tasse. Fais tout tomber sur le tapis.|Tippe auf die Tasse. Wirf alles auf den Teppich.|Toca la taza. Tíralo todo a la alfombra.|Toque na caneca. Derrube tudo no tapete.',
+    tip:'按住看路线，左右拖动控制方向和力度。|Hold to aim. Drag left or right for power.|長押しで軌道を確認。左右に引いて強さを調整。|꾹 눌러 경로를 보고 좌우로 끌어 힘을 조절하세요.|Maintiens pour viser. Glisse de côté pour doser.|Halte zum Zielen. Ziehe seitlich für mehr Kraft.|Mantén para apuntar. Arrastra a los lados para dar fuerza.|Segure para mirar. Arraste para os lados para ajustar a força.',
+    slick:'蓝色桌面更滑，毛线球能滚很远。|Blue shelves are slick. Yarn rolls far.|青い棚は滑るよ。毛糸玉は遠くまで転がる。|파란 선반은 미끄러워요. 털실이 멀리 굴러가요.|Sur le bleu, ça glisse. La pelote roule loin.|Blau ist glatt. Wolle rollt besonders weit.|El azul resbala. El ovillo rueda lejos.|O azul é liso. O novelo rola longe.',
+    dodge:'等机器人走开再跳，撞到会少 3 秒。|Wait for the vacuum to pass. A bump costs 3 s.|掃除機をよけよう。当たると3秒ロス。|청소기를 피하세요. 부딪히면 3초를 잃어요.|Évite le robot. Un choc coûte 3 s.|Weiche dem Sauger aus. Ein Stoß kostet 3 s.|Evita el robot. Un choque cuesta 3 s.|Desvie do robô. Uma batida custa 3 s.',
+    calm:'练习不限时，不记星。躲开机器人！|No timer or stars. Dodge the vacuum!|時間も星もなし。掃除機をよけよう！|시간과 별 제한 없이 청소기를 피하세요!|Ni chrono ni étoiles. Évite le robot !|Ohne Zeit und Sterne. Meide den Sauger!|Sin tiempo ni estrellas. ¡Evita el robot!|Sem tempo nem estrelas. Desvie do robô!',
+    wait:'这里会撞上！等一等或换个落点。|Collision ahead! Wait or aim elsewhere.|ぶつかるよ！待つか、着地点を変えよう。|부딪혀요! 기다리거나 다른 곳을 노리세요.|Attention ! Attends ou vise ailleurs.|Vorsicht! Warte oder ziele woandershin.|¡Cuidado! Espera o apunta a otro sitio.|Cuidado! Espere ou mire em outro lugar.',
+    hit:'被撞下来了，快跳回去！|Knocked off! Jump back up.|落とされた！もう一度ジャンプ！|떨어졌어요! 다시 뛰세요.|À terre ! Remonte vite.|Runtergefallen! Spring wieder hoch.|¡Al suelo! Vuelve a saltar.|Caiu! Pule de volta.',
+    again:'没碰到，再点一次。|Missed! Tap again.|空振り！もう一度タップ。|빗나갔어요. 다시 톡!|Raté ! Touche à nouveau.|Daneben! Tippe erneut.|¡Fallaste! Toca otra vez.|Errou! Toque de novo.',
+    combo:'一爪落了 {n} 件！|{n} down in one swat!|一撃で{n}個！|한 번에 {n}개!|{n} objets d’un coup !|{n} mit einem Hieb!|¡{n} de un golpe!|{n} de uma vez!',
+    left:'还剩 {n} 件|{n} left|残り{n}個|{n}개 남음|Reste à faire tomber · {n}|Noch übrig · {n}|Quedan · {n}|Restam · {n}',
+    switch:'切换模式将重开本关|Switching restarts this room.|モード変更でこの部屋をやり直します。|모드를 바꾸면 이 방이 초기화돼요.|Changer de mode relance cette pièce.|Moduswechsel startet das Zimmer neu.|Cambiar de modo reinicia la sala.|Trocar de modo reinicia o cômodo.',
+    change:'切换模式|Change mode|モード変更|모드 변경|Changer de mode|Modus wechseln|Cambiar modo|Trocar modo',
+    cancel:'取消|Cancel|キャンセル|취소|Annuler|Abbrechen|Cancelar|Cancelar',
+    teach:'主人回来前，把所有东西推到地毯上。点物件跳过去，自动朝近桌沿出爪。|Get everything onto the rug before they get home. Tap an item to leap and swat toward the nearer edge.|帰宅前に全部じゅうたんへ。物をタップすると飛び乗り、近い端へ押すよ。|집사가 오기 전에 모두 카펫에 떨어뜨리세요. 물건을 누르면 뛰어올라 가까운 끝으로 밀어요.|Fais tout tomber sur le tapis avant leur retour. Touche un objet pour bondir et le pousser vers le bord le plus proche.|Vor der Rückkehr muss alles auf den Teppich. Tippe auf ein Ding, um hinzuspringen und es zur näheren Kante zu schubsen.|Tira todo a la alfombra antes de que vuelvan. Toca un objeto para saltar y empujarlo al borde más cercano.|Derrube tudo no tapete antes que voltem. Toque no objeto para pular e bater em direção à borda mais próxima.',
+    aim:'按住预览，往想推的方向拖，越远越有力。点空桌面可躲避。|Hold to preview. Drag in the swat direction, farther for more force. Tap an empty shelf to dodge.|長押しで軌道表示。押す方向へ長く引くほど強くなる。空いた棚をタップして逃げよう。|꾹 눌러 경로를 보세요. 밀 방향으로 멀리 끌수록 강해요. 빈 선반을 눌러 피하세요.|Maintiens pour viser. Glisse plus loin dans le sens du coup pour plus de force. Touche une étagère vide pour esquiver.|Halte für die Vorschau. Ziehe weiter in Schlagrichtung für mehr Kraft. Tippe zum Ausweichen auf ein freies Brett.|Mantén para ver la ruta. Arrastra más lejos en la dirección del golpe para dar más fuerza. Toca un estante libre para esquivar.|Segure para ver a rota. Arraste mais na direção do golpe para dar mais força. Toque numa prateleira livre para desviar.',
+    earn:'限时清空得一星。单爪连落达标、总出爪不超上限各加一星。|Clear in time for one star. Earn one more each for the chain target and staying within the swat limit.|時間内に全部落とすと星1つ。連鎖目標と回数制限を達成すると各1つ追加。|시간 내에 모두 떨어뜨리면 별 하나. 연쇄 목표와 횟수 제한을 지키면 각각 별 하나씩 추가돼요.|Une étoile pour finir à temps, une pour la chaîne et une pour respecter la limite de coups.|Ein Stern fürs Abräumen auf Zeit, je einer fürs Kettenziel und fürs Einhalten des Schlaglimits.|Una estrella por terminar a tiempo, otra por la cadena y otra por no superar el límite de golpes.|Uma estrela por terminar a tempo, outra pela sequência e outra por não ultrapassar o limite de golpes.',
+    keys:'← → 选物件，Enter 出爪，Shift + 方向键改向，Esc 暂停。|← → select, Enter swats, Shift + arrow aims, Esc pauses.|← → で選択、Enter で押す、Shift ＋ 矢印で方向変更、Esc で停止。|← → 선택, Enter 밀기, Shift + 화살표 방향, Esc 일시 정지.|← → choisir, Entrée frapper, Maj + flèche viser, Échap pause.|← → wählen, Enter schlagen, Umschalt + Pfeil zielen, Esc Pause.|← → elegir, Intro golpear, Mayús + flecha apuntar, Esc pausa.|← → escolher, Enter bater, Shift + seta mirar, Esc pausar.',
+    board:'房间 {n}，剩余 {k} 件。{keys}|Room {n}, {k} left. {keys}|部屋{n}、残り{k}個。{keys}|방 {n}, {k}개 남음. {keys}|Pièce {n}, reste {k}. {keys}|Zimmer {n}, noch {k}. {keys}|Sala {n}, quedan {k}. {keys}|Cômodo {n}, faltam {k}. {keys}',
+    badge:'星星 {n} / {max}|Stars {n} / {max}|星 {n} / {max}|별 {n} / {max}|Étoiles {n} / {max}|Sterne {n} / {max}|Estrellas {n} / {max}|Estrelas {n} / {max}',
+    items:'杯子,小黄鸭,毛线球,书本|Mug,Duck,Yarn,Books|カップ,アヒル,毛糸玉,本|컵,오리,털실,책|Tasse,Canard,Pelote,Livres|Tasse,Ente,Wolle,Bücher|Taza,Pato,Ovillo,Libros|Caneca,Pato,Novelo,Livros',
+    names:'茶桌,玩具角,小书房,客厅,餐厅,阁楼,浴室,阳台,工作间,厨房,双人房,大客厅|Tea table,Play nook,Study,Lounge,Dining room,Attic,Bathroom,Balcony,Studio,Kitchen,Twin room,Great hall|お茶の間,遊び場,書斎,居間,食堂,屋根裏,浴室,ベランダ,作業場,台所,二人部屋,大広間|찻상,놀이방,서재,거실,식당,다락방,욕실,발코니,작업실,부엌,쌍둥이 방,대청마루|Thé,Jeux,Bureau,Salon,Repas,Grenier,Bain,Balcon,Atelier,Cuisine,Chambre,Grand salon|Teetisch,Spielecke,Büro,Stube,Esszimmer,Dachboden,Bad,Balkon,Atelier,Küche,Doppelzimmer,Festsaal|Mesa de té,Juguetes,Estudio,Salón,Comedor,Desván,Baño,Balcón,Taller,Cocina,Cuarto doble,Gran sala|Mesa de chá,Brinquedos,Escritório,Sala,Jantar,Sótão,Banheiro,Sacada,Ateliê,Cozinha,Quarto duplo,Salão'
+  };
+  BooplandI18n.register('kitten-chaos',Object.fromEntries(languages.map((l,i)=>[l,
+    Object.fromEntries(Object.entries(rows).map(([k,row])=>[k,row.split('|')[i]]))
+  ])));
+})();

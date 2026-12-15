@@ -5790,6 +5790,207 @@ window.GAME_LIST = [
       "pt-BR": { title: "Termas do Gato", description: "Combine quartos, banhos e refeições para atrair hóspedes raros." }
     }
   },
+  // 新游第三辑 · 2026-12-15
+  {
+    title: "猫咪拆家",
+    description: "跃上桌面，挥爪撞出连锁，在主人回来前把东西全推下去。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/kitten-chaos/index.html",
+    category: "动作",
+    color: "#fdedd2",
+    cover: "./games/kitten-chaos/cover-play.webp",
+    compositeScore: 91.8,
+    order: 227,
+    locales: {
+      en: { title: "Kitten Chaos", description: "Leap onto the shelves and start a chain reaction. Knock it all down before they get home!" },
+      ja: { title: "いたずら子猫", description: "棚に飛び乗って前足でひと押し。飼い主が帰る前に連鎖で全部落とそう。" },
+      ko: { title: "말썽꾸러기 고양이", description: "선반 위로 뛰어올라 앞발로 톡! 집사가 오기 전에 줄줄이 떨어뜨리세요." },
+      fr: { title: "Chaton en folie", description: "Bondis sur les étagères et déclenche des chutes en chaîne avant leur retour !" },
+      de: { title: "Katzenchaos", description: "Spring aufs Regal und löse mit der Pfote eine Kettenreaktion aus. Räume alles ab, bevor jemand heimkommt!" },
+      es: { title: "Gatito travieso", description: "Salta a los estantes y provoca caídas en cadena antes de que vuelvan a casa." },
+      "pt-BR": { title: "Gatinho levado", description: "Pule nas prateleiras e derrube tudo em sequência antes que voltem para casa." }
+    }
+  },
+  {
+    title: "液体猫咪",
+    description: "带软乎乎的猫咪挤过弯管，叼上小鱼，装满爪印杯。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/liquid-kitty/index.html",
+    category: "解谜",
+    color: "#fdedd2",
+    cover: "./games/liquid-kitty/cover-play.webp",
+    compositeScore: 90.8,
+    order: 228,
+    locales: {
+      en: { title: "Liquid Kitty", description: "Guide a squishy cat through twisting tubes, catch fish and fill the paw-print cup." },
+      ja: { title: "液体ねこ", description: "くねくねした管をすり抜け、魚を集めて肉球の器をねこでいっぱいにしよう。" },
+      ko: { title: "액체 고양이", description: "말랑한 고양이를 구불구불한 관으로 이끌어 물고기를 먹고 발바닥 컵을 채워요." },
+      fr: { title: "Chat liquide", description: "Guidez le chat dans les tuyaux, attrapez les poissons et remplissez le bol orné d’une patte." },
+      de: { title: "Flüssigkätzchen", description: "Lenke das weiche Kätzchen durch die Rohre, sammle Fische und fülle den Pfotennapf." },
+      es: { title: "Gatito líquido", description: "Guía al gatito por los tubos, atrapa peces y llena el cuenco con huella." },
+      "pt-BR": { title: "Gatinho líquido", description: "Guie o gatinho pelos tubos, pegue os peixes e encha a tigela com patinha." }
+    }
+  },
+  {
+    title: "小小游乐园",
+    description: "铺路搭起摩天轮，调票价、疏长队，收集游客的笑脸。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/pocket-funfair/index.html",
+    category: "策略",
+    color: "#fbf0e3",
+    cover: "./games/pocket-funfair/cover-play.webp",
+    compositeScore: 94.3,
+    order: 229,
+    locales: {
+      en: { title: "Pocket Funfair", description: "Lay paths, build a Ferris wheel and balance fares and queues to keep guests smiling." },
+      ja: { title: "ちいさな遊園地", description: "道を引き、観覧車を建てよう。料金や行列を工夫して、みんなを笑顔に。" },
+      ko: { title: "꼬마 놀이공원", description: "길을 내고 관람차를 세워요. 요금과 대기 줄을 관리해 손님에게 웃음을 선물하세요." },
+      fr: { title: "Mini fête foraine", description: "Tracez les allées, installez la grande roue et gérez tarifs et files pour faire sourire les visiteurs." },
+      de: { title: "Kleiner Jahrmarkt", description: "Baue Wege und ein Riesenrad. Halte die Gäste mit fairen Preisen und kurzen Schlangen bei Laune." },
+      es: { title: "Mini feria", description: "Traza caminos, instala una noria y ajusta precios y colas para que todos sonrían." },
+      "pt-BR": { title: "Mini Parque", description: "Abra caminhos, monte a roda-gigante e ajuste preços e filas para ver os visitantes sorrirem." }
+    }
+  },
+  {
+    title: "时间修理师",
+    description: "拨动怀表催树长高、让断桥复原，陪小熊猫踏准每一拍回家。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/time-mender/index.html",
+    category: "解谜",
+    color: "#fdf1da",
+    cover: "./games/time-mender/cover-play.webp",
+    compositeScore: 93,
+    order: 230,
+    locales: {
+      en: { title: "Time Mender", description: "Grow trees and rewind broken bridges to guide a red panda home, one tick at a time." },
+      ja: { title: "時の修理屋", description: "懐中時計で木を育て、壊れた橋の時を戻そう。レッサーパンダと一歩ずつ家へ。" },
+      ko: { title: "시간 수리공", description: "회중시계로 나무를 키우고 무너진 다리를 복구해 레서판다를 집까지 데려가세요." },
+      fr: { title: "Répare le temps", description: "Fais pousser les arbres et remonte le temps des ponts brisés pour ramener le panda roux chez lui." },
+      de: { title: "Zeitwerkstatt", description: "Lass Bäume wachsen und dreh für kaputte Brücken die Zeit zurück. So findet der Rote Panda heim." },
+      es: { title: "Repara el tiempo", description: "Haz crecer árboles y rebobina los puentes rotos para llevar al panda rojo a casa." },
+      "pt-BR": { title: "Conserte o tempo", description: "Faça as árvores crescerem e volte no tempo para reparar pontes e levar o panda-vermelho para casa." }
+    }
+  },
+  {
+    title: "彩笔大作战",
+    description: "拖动星星猫，抢闪电加粗笔迹。盖过对手的颜色，看看谁占的纸面最大！",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/crayon-rush/index.html",
+    category: "动作",
+    color: "#fdf2df",
+    cover: "./games/crayon-rush/cover-play.webp",
+    compositeScore: 93.5,
+    order: 231,
+    locales: {
+      en: { title: "Crayon Rush", description: "Steer the star cat and grab bolts for wider strokes. Paint over your rivals to claim the most paper!" },
+      ja: { title: "クレヨン合戦", description: "星の猫を動かして、稲妻で線を太くしよう。相手の色を上塗りして、一番広く塗れるかな？" },
+      ko: { title: "크레용 대작전", description: "별 고양이로 번개를 모아 선을 굵게 만들고 상대의 색을 덮어 가장 넓게 칠하세요!" },
+      fr: { title: "Bataille de crayons", description: "Guidez le chat étoilé et attrapez les éclairs pour élargir votre trait. Recouvrez les autres couleurs pour gagner !" },
+      de: { title: "Farbstift-Rallye", description: "Lenke die Sternenkatze und sammle Blitze für breitere Spuren. Wer am Ende die größte Fläche hat, gewinnt!" },
+      es: { title: "Duelo de ceras", description: "Guía al gato con estrella y recoge rayos para ensanchar el trazo. ¡Pinta sobre tus rivales y cubre más papel!" },
+      "pt-BR": { title: "Duelo de Giz de Cera", description: "Guie o gato da estrela e pegue raios para alargar o traço. Cubra as cores dos rivais e conquiste a maior área!" }
+    }
+  },
+  {
+    title: "小偷长长手",
+    description: "伸长爪子绕开饼干，等糖球滚过，把甜点带回来。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/stretch-hand/index.html",
+    category: "解谜",
+    color: "#fdeed4",
+    cover: "./games/stretch-hand/cover-play.webp",
+    compositeScore: 91.8,
+    order: 232,
+    locales: {
+      en: { title: "The Stretchy Thief", description: "Stretch around biscuits, dodge rolling candy and bring the treat home." },
+      ja: { title: "のびのび怪盗", description: "手を伸ばしてクッキーを回り込み、転がる飴をよけておやつを持ち帰ろう。" },
+      ko: { title: "쭉쭉 도둑", description: "앞발을 쭉 뻗어 과자를 돌아가고 구르는 사탕을 피해 간식을 가져와요." },
+      fr: { title: "Le bras élastique", description: "Contournez les biscuits, évitez les bonbons qui roulent et ramenez le dessert." },
+      de: { title: "Langfinger", description: "Greif um die Kekse herum, weiche rollenden Bonbons aus und hol den Nachtisch." },
+      es: { title: "El ladrón elástico", description: "Rodea las galletas, esquiva los caramelos que ruedan y trae el postre." },
+      "pt-BR": { title: "O ladrão elástico", description: "Contorne os biscoitos, desvie das balas que rolam e traga o doce de volta." }
+    }
+  },
+  {
+    title: "雨滴旅行",
+    description: "滑动玻璃窗，汇聚露珠，分给每盆花刚刚好的水。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/raindrop-trip/index.html",
+    category: "益智",
+    color: "#fcf0db",
+    cover: "./games/raindrop-trip/cover-play.webp",
+    compositeScore: 92.5,
+    order: 233,
+    locales: {
+      en: { title: "Raindrop Trip", description: "Tilt the glass, gather dew and split the drops to give each flower just enough water." },
+      ja: { title: "雨粒の旅", description: "窓を傾けて露を集め、雨粒を分けて花にぴったりの水をあげよう。" },
+      ko: { title: "빗방울 여행", description: "창을 기울여 이슬을 모으고 빗방울을 나눠 꽃마다 알맞게 물을 주세요." },
+      fr: { title: "Voyage d’une goutte", description: "Inclinez la vitre, recueillez la rosée et partagez l’eau entre les fleurs sans en perdre une goutte." },
+      de: { title: "Reise des Tropfens", description: "Neige die Scheibe, sammle Tau und teile die Tropfen so auf, dass jede Blume genug Wasser bekommt." },
+      es: { title: "Viaje de una gota", description: "Inclina el cristal, recoge el rocío y divide las gotas para regar cada flor con el agua justa." },
+      "pt-BR": { title: "Viagem da gotinha", description: "Incline o vidro, junte o orvalho e divida as gotas para regar cada flor na medida certa." }
+    }
+  },
+  {
+    title: "一根面条",
+    description: "慢提筷子，绕过配菜，松开活结，把一整根面拉出碗。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/one-noodle/index.html",
+    category: "休闲",
+    color: "#feefd7",
+    cover: "./games/one-noodle/cover-play.webp",
+    compositeScore: 90.5,
+    order: 234,
+    locales: {
+      en: { title: "One Noodle", description: "Lift gently, dodge toppings and loosen knots to pull out one whole noodle." },
+      ja: { title: "一本の麺", description: "具をよけ、結び目をほどきながら、箸で麺を一本丸ごと引き上げよう。" },
+      ko: { title: "면 한 가닥", description: "고명을 피해 젓가락을 살살 들어 올리고 매듭을 풀어 면 한 가닥을 온전히 꺼내세요." },
+      fr: { title: "Une nouille", description: "Levez doucement les baguettes, évitez la garniture et défaites les nœuds pour sortir la nouille entière." },
+      de: { title: "Eine Nudel", description: "Hebe die Stäbchen langsam an, weiche den Zutaten aus und löse die Knoten, bis die ganze Nudel draußen ist." },
+      es: { title: "Un fideo", description: "Levanta los palillos despacio, esquiva los ingredientes y deshaz los nudos para sacar el fideo entero." },
+      "pt-BR": { title: "Um fio de massa", description: "Levante os hashis devagar, desvie dos ingredientes e desfaça os nós para tirar o fio inteiro." }
+    }
+  },
+  {
+    title: "糖葫芦小摊",
+    description: "照着点单串鲜果，掐准火候转一圈，裹出晶亮的糖衣。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/tanghulu-cart/index.html",
+    category: "休闲",
+    color: "#fcf0d9",
+    cover: "./games/tanghulu-cart/cover-play.webp",
+    compositeScore: 93,
+    order: 235,
+    locales: {
+      en: { title: "Tanghulu Cart", description: "Thread fruit to order, time the syrup and turn each skewer for a glassy crunch." },
+      ja: { title: "あめがけ屋台", description: "注文どおりに果物を串に刺し、火加減を見ながらくるりと回して飴をまとわせよう。" },
+      ko: { title: "탕후루 가게", description: "주문대로 과일을 꽂고 시럽을 알맞게 끓여 돌돌 돌리며 반짝이는 설탕옷을 입혀요." },
+      fr: { title: "Fruits caramélisés", description: "Composez la brochette, surveillez le sirop et tournez les fruits pour les enrober de sucre croquant." },
+      de: { title: "Zuckerfrüchte", description: "Spieße das gewünschte Obst auf, erhitze den Sirup und drehe den Spieß für eine knackige Zuckerhülle." },
+      es: { title: "Fruta de cristal", description: "Ensarta la fruta que te pidan, controla el fuego y gira la brocheta para darle un baño crujiente." },
+      "pt-BR": { title: "Fruta de vidro", description: "Monte o espeto do pedido, acerte o ponto da calda e gire as frutas para criar uma casquinha crocante." }
+    }
+  },
+  {
+    title: "影子捉迷藏",
+    description: "转动提灯，接起树影，带小精灵穿过月亮门。",
+    searchAliases: ["新游第三辑", "十款新作", "Boopland Vol. 3"],
+    path: "./games/shadow-path/index.html",
+    category: "解谜",
+    color: "#fcf0dd",
+    cover: "./games/shadow-path/cover-play.webp",
+    compositeScore: 93.8,
+    order: 236,
+    locales: {
+      en: { title: "Shadow Hideaway", description: "Move the lantern to join the shadows and guide a little spirit to the moon door." },
+      ja: { title: "影のかくれんぼ", description: "ランプを動かして木の影をつなぎ、小さな精霊を月の扉まで導こう。" },
+      ko: { title: "그림자 숨바꼭질", description: "등불을 움직여 나무 그림자를 잇고 작은 정령을 달의 문까지 안내하세요." },
+      fr: { title: "Cache-cache dans l’ombre", description: "Déplace la lanterne pour relier les ombres et guider le petit esprit vers la porte de lune." },
+      de: { title: "Schattenspiel", description: "Verbinde mit der Laterne die Baumschatten und führe den kleinen Geist zum Mondtor." },
+      es: { title: "Escondite en la sombra", description: "Mueve el farol para unir las sombras y guiar al pequeño espíritu hasta la puerta lunar." },
+      "pt-BR": { title: "Esconde-esconde na sombra", description: "Mova a lanterna para unir as sombras e guiar o pequeno espírito até o portal lunar." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

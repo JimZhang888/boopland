@@ -1,0 +1,108 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;place-items:center;font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#493f34}
+main{display:grid;grid-template-areas:"head" "bar" "stage" "hint" "goals" "foot";grid-template-rows:auto auto minmax(0,1fr) auto auto auto;grid-template-columns:minmax(0,1fr);width:min(100%,680px);height:100%;min-height:0;gap:clamp(4px,1.1vh,12px)}
+button,a{font:inherit;cursor:pointer;min-height:44px;min-width:44px;color:inherit;display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:3px;border:1px solid transparent;border-radius:20px;background:none;transition:background-color .15s,transform .12s;-webkit-tap-highlight-color:transparent}
+button:active,a:active{transform:scale(.95)}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #658887;outline-offset:1px}
+button:hover,a:hover{background-color:#a78e6623}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px;flex-shrink:0}
+header,nav,.bar,footer,footer>div,#timer,#goals,.goal,.row,.line,.buttons{display:flex;align-items:center}
+header,nav{border-bottom:1px solid var(--line);grid-area:head}
+h1,h2{flex:1;text-align:center;margin:0;font:600 clamp(19px,3.6vmin,27px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+h1:lang(zh-CN),h2:lang(zh-CN){font:normal clamp(25px,4vmin,32px)/1.1 var(--paper-title);letter-spacing:2px}
+.bar{grid-area:bar;justify-content:space-between}
+#rooms,#again,footer>div,.buttons button,.room{border:1px solid #c8b497;background:linear-gradient(#fffcf3ae,#f3e6ce73),url("../../assets/game-grain.svg");box-shadow:0 2px 0 #81572c1c}
+#rooms{padding:0 10px;font-weight:600;line-height:1.1;max-width:72%}
+#rooms strong{font:bold 20px Georgia;color:#a35630}
+#rooms svg{width:17px}
+#timer{font:bold 22px Georgia,serif;color:#526640;font-variant-numeric:tabular-nums}
+#timer.urgent{color:#a4351a}
+#timer i{width:38px}
+.sprite{display:inline-block;width:50px;aspect-ratio:1;background:url("things.webp") 0 0 / 300% 200% no-repeat;flex:none}
+.cat{background-image:url("kitten.webp")}
+.thing1{background-position:50% 0}.thing2{background-position:100% 0}.thing3{background-position:0 100%}.thing4{background-position:50% 100%}.thing5{background-position:100% 100%}
+#stage{grid-area:stage;min-height:0;min-width:0;display:grid;place-items:center;container-type:size}
+canvas{display:block;width:min(100cqw,100cqh);height:auto;aspect-ratio:1;touch-action:none;user-select:none;cursor:crosshair;border-radius:5%;box-shadow:0 2px 0 #8053251f,0 6px 16px #8c664611;-webkit-touch-callout:none}
+#hint{grid-area:hint;text-align:center;font-size:clamp(14px,2.1vh,18px);align-content:center;min-height:2.8em;color:#604527;text-wrap:balance;font-weight:500}
+#goals{grid-area:goals;justify-content:space-around;gap:4px;border-top:1px dashed var(--line);padding:9px 0}
+.goal{justify-content:center;gap:4px;white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}
+.goal span{display:none}
+.goal svg,.row svg{color:#90572e;width:20px}
+.star{fill:#f1e7d3!important;color:#b49d79!important;width:19px!important;stroke-width:1.4}
+.star.on{fill:#ffcc59!important;color:#ac6726!important}
+.goal.met b{color:var(--green)}
+footer{grid-area:foot;gap:10px}
+footer>div{flex:1;padding:3px;border-radius:24px}
+footer>div>button{flex:1;padding:3px;line-height:1.1;font-weight:600}
+footer button[aria-pressed=true]{background:linear-gradient(#708d66,#526d50);border-color:#455f41;color:#fffdf5}
+#again{width:49px;height:49px;border-radius:50%;color:#754928}
+dialog{color:inherit;border-radius:20px 24px 17px 22px;border:1px solid;width:min(94vw,436px);max-width:none;max-height:94dvh;padding:6px clamp(10px,3vw,22px) 16px;overscroll-behavior:contain}
+dialog nav{position:sticky;top:-6px;background:url("../../assets/game-grain.svg"),var(--card);z-index:2}
+dialog article{text-align:center}
+dialog h2{font-size:21px}
+dialog p{margin:10px auto}
+dialog aside:not(:empty){font-size:13px;color:#904122;margin-top:10px;text-align:center}
+.row{gap:12px;text-align:left;margin:12px 0}
+.row .sprite{width:46px}
+.row svg{margin:0 12px}
+.buttons{gap:6px;justify-content:center;margin-top:14px}
+.buttons button{flex:1;font-weight:600;line-height:1.15;padding:4px;overflow-wrap:anywhere}
+.buttons svg{width:19px}
+.buttons .small{flex:none;width:44px}
+.grid{display:grid;gap:7px;grid-template-columns:repeat(4,1fr);margin-top:10px}
+.room{border-radius:13px;flex-direction:column;gap:1px;min-height:55px}
+.room b{font:bold 19px Georgia}
+.room[aria-current=true]{border:2px solid #547453;background-color:#bdd5a8}
+.room span{display:flex}
+.room .star{width:15px!important;height:16px}
+.big{width:106px;margin:10px auto 0}
+.medals{display:flex;justify-content:center;gap:6px;margin:5px 0}
+.medals svg{width:33px!important;height:34px}
+.line{justify-content:center;gap:8px;margin:6px auto}
+.line svg{width:20px}
+.record{font-size:14px;color:var(--green)}
+@media(max-width:370px),(max-height:675px){
+ main{gap:3px}body{font-size:14px}#timer{font-size:18px}#timer i{width:32px}
+ #goals{padding:5px 0}.goal{font-size:15px;gap:3px}footer{gap:6px}
+ #rooms{font-size:14px;padding:0 7px}.row{margin:8px 0}.room .star{width:13px!important}
+ .buttons{margin-top:9px}dialog p{margin:6px auto}
+}
+@media(min-aspect-ratio:6/5) and (min-width:525px){
+ main{width:min(100%,calc(100dvh + clamp(240px,29vw,370px)));max-height:900px;max-width:1300px;grid-template-areas:"stage head" "stage bar" "stage goals" "stage hint" "stage foot";grid-template-columns:minmax(0,1fr) clamp(242px,29vw,370px);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(8px,2.3vh,26px) clamp(10px,2.3vw,34px)}
+ #goals{flex-direction:column;justify-content:center;gap:clamp(10px,4.5vh,45px);border-bottom:1px dashed var(--line)}
+ .goal{width:100%;gap:9px;padding:0 6px}.goal span{display:inline;flex:1;white-space:normal}.goal b{font-size:20px}
+ .goal .star{width:25px!important;height:26px}
+ h1{font-size:clamp(18px,2vw,25px)}
+}
+@media(max-height:515px) and (min-aspect-ratio:6/5){
+ main{gap:4px 12px}
+ h1{font-size:17px}h1:lang(zh-CN){font-size:23px}
+ #goals{flex-direction:row;gap:4px;justify-content:space-between;padding:4px 0}
+ .goal{width:auto;padding:0;gap:2px}.goal span{display:none}.goal b{font-size:14px}.goal svg,.goal .star{width:16px!important}
+ #hint{font-size:14px;min-height:3em}footer>div>button{gap:3px;font-size:13px}footer>div svg{display:none}
+ dialog{width:min(94vw,534px);padding:2px 10px 9px}
+ .grid{grid-template-columns:repeat(6,1fr);gap:5px}.room{min-height:48px}
+ dialog .big{width:69px;float:left;margin:8px 8px 0 4px}.buttons{clear:both}.row{margin:6px 0}.row .sprite{width:34px}.row svg{margin:0 7px}.medals svg{height:25px}
+}
+@media(prefers-reduced-motion:reduce){button,a{transition:none}button:active,a:active{transform:none}}
+
+.buttons button.primary{background:linear-gradient(#6d8967,#4d684b)}
+@media(max-height:515px){
+ dialog.help .buttons{display:none}
+ dialog.help nav{top:-2px}
+}
+@media(max-width:360px),(max-height:515px){
+ .buttons button{font-size:13px}
+}
+
+@media(max-width:370px),(min-aspect-ratio:6/5) and (max-width:1120px){
+ footer:lang(fr)>div svg{display:none}
+}
+@media(min-aspect-ratio:6/5) and (max-width:900px){
+ h1:not(:lang(zh-CN)){font:600 16px/1.15 "Segoe UI",sans-serif;text-wrap:balance}
+}
+@media(max-height:340px){
+ dialog.help .row{margin:4px 0}
+ dialog.help .record{margin-bottom:0}
+}
+

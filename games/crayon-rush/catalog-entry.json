@@ -1,0 +1,17 @@
+{
+  "title": "彩笔大作战",
+  "description": "拖动星星猫，抢闪电加粗笔迹。盖过对手的颜色，看看谁占的纸面最大！",
+  "path": "./games/crayon-rush/index.html",
+  "category": "动作",
+  "color": "#fdf2df",
+  "cover": "./games/crayon-rush/cover-play.webp",
+  "locales": {
+    "en": {"title": "Crayon Rush", "description": "Steer the star cat and grab bolts for wider strokes. Paint over your rivals to claim the most paper!"},
+    "ja": {"title": "クレヨン合戦", "description": "星の猫を動かして、稲妻で線を太くしよう。相手の色を上塗りして、一番広く塗れるかな？"},
+    "ko": {"title": "크레용 대작전", "description": "별 고양이로 번개를 모아 선을 굵게 만들고 상대의 색을 덮어 가장 넓게 칠하세요!"},
+    "fr": {"title": "Bataille de crayons", "description": "Guidez le chat étoilé et attrapez les éclairs pour élargir votre trait. Recouvrez les autres couleurs pour gagner !"},
+    "de": {"title": "Farbstift-Rallye", "description": "Lenke die Sternenkatze und sammle Blitze für breitere Spuren. Wer am Ende die größte Fläche hat, gewinnt!"},
+    "es": {"title": "Duelo de ceras", "description": "Guía al gato con estrella y recoge rayos para ensanchar el trazo. ¡Pinta sobre tus rivales y cubre más papel!"},
+    "pt-BR": {"title": "Duelo de Giz de Cera", "description": "Guie o gato da estrela e pegue raios para alargar o traço. Cubra as cores dos rivais e conquiste a maior área!"}
+  }
+}

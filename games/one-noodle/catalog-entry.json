@@ -1,0 +1,38 @@
+{
+  "title": "一根面条",
+  "description": "慢提筷子，绕过配菜，松开活结，把一整根面拉出碗。",
+  "category": "休闲",
+  "path": "./games/one-noodle/index.html",
+  "color": "#feefd7",
+  "cover": "./games/one-noodle/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "One Noodle",
+      "description": "Lift gently, dodge toppings and loosen knots to pull out one whole noodle."
+    },
+    "ja": {
+      "title": "一本の麺",
+      "description": "具をよけ、結び目をほどきながら、箸で麺を一本丸ごと引き上げよう。"
+    },
+    "ko": {
+      "title": "면 한 가닥",
+      "description": "고명을 피해 젓가락을 살살 들어 올리고 매듭을 풀어 면 한 가닥을 온전히 꺼내세요."
+    },
+    "fr": {
+      "title": "Une nouille",
+      "description": "Levez doucement les baguettes, évitez la garniture et défaites les nœuds pour sortir la nouille entière."
+    },
+    "de": {
+      "title": "Eine Nudel",
+      "description": "Hebe die Stäbchen langsam an, weiche den Zutaten aus und löse die Knoten, bis die ganze Nudel draußen ist."
+    },
+    "es": {
+      "title": "Un fideo",
+      "description": "Levanta los palillos despacio, esquiva los ingredientes y deshaz los nudos para sacar el fideo entero."
+    },
+    "pt-BR": {
+      "title": "Um fio de massa",
+      "description": "Levante os hashis devagar, desvie dos ingredientes e desfaça os nós para tirar o fio inteiro."
+    }
+  }
+}

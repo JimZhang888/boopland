@@ -1,0 +1,38 @@
+{
+  "title": "小偷长长手",
+  "description": "伸长爪子绕开饼干，等糖球滚过，把甜点带回来。",
+  "path": "./games/stretch-hand/index.html",
+  "category": "解谜",
+  "color": "#fdeed4",
+  "cover": "./games/stretch-hand/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "The Stretchy Thief",
+      "description": "Stretch around biscuits, dodge rolling candy and bring the treat home."
+    },
+    "ja": {
+      "title": "のびのび怪盗",
+      "description": "手を伸ばしてクッキーを回り込み、転がる飴をよけておやつを持ち帰ろう。"
+    },
+    "ko": {
+      "title": "쭉쭉 도둑",
+      "description": "앞발을 쭉 뻗어 과자를 돌아가고 구르는 사탕을 피해 간식을 가져와요."
+    },
+    "fr": {
+      "title": "Le bras élastique",
+      "description": "Contournez les biscuits, évitez les bonbons qui roulent et ramenez le dessert."
+    },
+    "de": {
+      "title": "Langfinger",
+      "description": "Greif um die Kekse herum, weiche rollenden Bonbons aus und hol den Nachtisch."
+    },
+    "es": {
+      "title": "El ladrón elástico",
+      "description": "Rodea las galletas, esquiva los caramelos que ruedan y trae el postre."
+    },
+    "pt-BR": {
+      "title": "O ladrão elástico",
+      "description": "Contorne os biscoitos, desvie das balas que rolam e traga o doce de volta."
+    }
+  }
+}

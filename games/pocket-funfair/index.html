@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="fair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">小小游乐园</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="fair.css">
+<main>
+  <header class="topbar">
+    <a data-i18n-label="common.back" data-i18n-title="common.back" href="../../games.html" data-icon="back"></a>
+    <h1 data-i18n="title"></h1>
+    <button id="album" data-i18n-label="album" data-i18n-title="album" data-icon="album"></button>
+    <button id="help" data-i18n-label="help" data-i18n-title="help" data-icon="help"></button>
+    <button id="reset" data-i18n-label="new" data-i18n-title="new" data-icon="reset"></button>
+  </header>
+  <section id="stats">
+    <button id="day"></button><button id="money"></button><button id="goal"></button>
+  </section>
+  <div id="stage"><canvas tabindex="0" role="application" data-i18n-label="map"></canvas></div>
+  <aside>
+    <button id="mission"></button>
+    <div id="tools"></div>
+    <div id="hint" role="status"></div>
+    <footer>
+      <button id="speed">1×</button>
+      <button id="go" class="primary"></button>
+      <button id="clock"></button>
+    </footer>
+  </aside>
+</main>
+<dialog aria-labelledby="heading">
+  <header><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="close"></button></header>
+  <article></article>
+  <nav></nav>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="park.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

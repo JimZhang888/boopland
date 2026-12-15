@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tanghulu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="tanghulu.title">糖葫芦小摊</title>
+<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="cart.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 32 32"><path d="M14 6 4 16l10 10M5 16Q17 15 28 16"/></svg></a>
+    <h1 data-i18n="tanghulu.title"></h1>
+    <button data-act="book" data-i18n-label="tanghulu.book" data-i18n-title="tanghulu.book"><svg viewBox="0 0 32 32"><path fill="#f1d5a3" d="M16 8Q10 4 3 6L4 26Q11 24 16 28Q22 24 29 25L30 6Q23 4 16 8V28"/><path fill="#bc5944" d="M10 13C6 10 5 16 10 19C16 15 13 10 10 13Z"/><path d="M20 13l6-1M20 18l5-1"/></svg></button>
+    <button data-act="help" data-i18n-label="tanghulu.help" data-i18n-title="tanghulu.help"><svg viewBox="0 0 32 32"><path d="M16 3C-1 3-2 29 16 29C34 29 34 3 16 3ZM12 12C12 5 25 8 19 15Q15 17 16 19M16 23v.6"/></svg></button>
+    <button data-act="pause" data-i18n-label="tanghulu.pause" data-i18n-title="tanghulu.pause"><svg viewBox="0 0 32 32"><path fill="#9eaf88" d="M7 6h6l-.5 20H7ZM20 6h5v20h-5Z"/></svg></button>
+  </header>
+  <section id="desk">
+    <div id="stats"></div>
+    <div id="client"></div>
+    <div id="hint" aria-live="polite"></div>
+    <div id="bench"></div>
+    <nav id="actions"></nav>
+  </section>
+  <section id="receipt" hidden></section>
+  <aside id="shade" hidden><div id="sheet" role="dialog" aria-labelledby="caption"></div></aside>
+  <div id="toast" role="status" hidden></div>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="kitchen.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

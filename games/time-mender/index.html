@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="time-mender">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="time-mender.title">时间修理师</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<main id="book">
+  <header>
+    <a href="../../games.html" data-icon="back" data-i18n-label="common.back"><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="time-mender.title"></h1>
+    <button id="help" data-icon="help"></button><button id="pause" data-icon="pause"></button>
+  </header>
+  <section id="stats">
+    <button id="levels" data-icon="levels"><b></b>⌄</button>
+    <span id="moves"></span><span id="goal" data-icon="medal"><b></b></span>
+    <span id="gears" data-icon="gear"><b></b></span>
+  </section>
+  <div id="scene">
+    <canvas role="img"></canvas><div id="objects"></div>
+  </div>
+  <section id="panel">
+    <div id="message" role="status"></div>
+    <div id="detail"></div>
+    <div id="actions">
+      <button id="reverse" data-icon="reverse"></button><button id="hold" data-icon="hold"></button>
+      <button id="tick" data-icon="tick"></button><button id="fast" data-icon="fast"></button>
+    </div>
+    <div id="tools">
+      <button id="undo" data-icon="undo"></button>
+      <button id="hint" data-icon="hint"></button>
+      <button id="reset" data-icon="reset"></button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <div id="paper">
+    <div id="top"><a href="../../games.html" data-icon="back" data-i18n-label="common.back"></a>
+    <h2 id="heading"></h2><button id="close" data-icon="close"></button></div>
+    <div id="info"></div>
+    <div id="options"></div>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="clock.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

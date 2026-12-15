@@ -1,0 +1,38 @@
+{
+  "title": "影子捉迷藏",
+  "description": "转动提灯，接起树影，带小精灵穿过月亮门。",
+  "category": "解谜",
+  "path": "./games/shadow-path/index.html",
+  "color": "#fcf0dd",
+  "cover": "./games/shadow-path/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Shadow Hideaway",
+      "description": "Move the lantern to join the shadows and guide a little spirit to the moon door."
+    },
+    "ja": {
+      "title": "影のかくれんぼ",
+      "description": "ランプを動かして木の影をつなぎ、小さな精霊を月の扉まで導こう。"
+    },
+    "ko": {
+      "title": "그림자 숨바꼭질",
+      "description": "등불을 움직여 나무 그림자를 잇고 작은 정령을 달의 문까지 안내하세요."
+    },
+    "fr": {
+      "title": "Cache-cache dans l’ombre",
+      "description": "Déplace la lanterne pour relier les ombres et guider le petit esprit vers la porte de lune."
+    },
+    "de": {
+      "title": "Schattenspiel",
+      "description": "Verbinde mit der Laterne die Baumschatten und führe den kleinen Geist zum Mondtor."
+    },
+    "es": {
+      "title": "Escondite en la sombra",
+      "description": "Mueve el farol para unir las sombras y guiar al pequeño espíritu hasta la puerta lunar."
+    },
+    "pt-BR": {
+      "title": "Esconde-esconde na sombra",
+      "description": "Mova a lanterna para unir as sombras e guiar o pequeno espírito até o portal lunar."
+    }
+  }
+}

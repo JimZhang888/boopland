@@ -1,0 +1,58 @@
+(() => {
+  const rows={
+    title:'雨滴旅行|Raindrop Trip|雨粒の旅|빗방울 여행|Voyage d’une goutte|Reise des Tropfens|Viaje de una gota|Viagem da gotinha',
+    help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielhilfe|Cómo jugar|Como jogar',
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa',
+    undo:'撤回|Undo|戻す|무르기|Annuler|Zurück|Deshacer|Desfazer',
+    hint:'提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica',
+    retry:'重试|Retry|やり直す|재도전|Rejouer|Neustart|Reintentar|Repetir',
+    restart:'从头再来？|Start over?|最初からやり直す？|다시 시작할까요?|Recommencer ?|Neu starten?|¿Reiniciar?|Recomeçar?',
+    resume:'继续|Resume|続ける|계속|Reprendre|Weiter|Seguir|Continuar',
+    levels:'选关|Levels|ステージ選択|단계 선택|Niveaux|Levelwahl|Niveles|Fases',
+    stage:'第 {i} 关|Level {i}|ステージ {i}|{i}단계|Niveau {i}|Level {i}|Nivel {i}|Fase {i}',
+    amount:'已浇水 {water} / {goal}|Water delivered {water} / {goal}|水やり {water} / {goal}|준 물 {water} / {goal}|Eau versée {water} / {goal}|Wasser geliefert {water} / {goal}|Agua entregada {water} / {goal}|Água entregue {water} / {goal}',
+    steps:'{n} 步 · 三星 ≤ {par} 步|Moves {n} · ★★★ ≤ {par}|{n} 手 · ★★★ は {par} 手以内|{n}회 · ★★★ {par}회 이하|Coups {n} · ★★★ ≤ {par}|Züge {n} · ★★★ ≤ {par}|Movimientos {n} · ★★★ ≤ {par}|Jogadas {n} · ★★★ ≤ {par}',
+    record:'{s} 星，最佳 {n} 步|Stars {s}, best {n}|星 {s} 個、ベスト {n} 手|별 {s}개, 최고 {n}회|Étoiles {s}, record {n}|Sterne {s}, Rekord {n}|Estrellas {s}, récord {n}|Estrelas {s}, recorde {n}',
+    best:'最佳 {n} 步|Best {n}|ベスト {n} 手|최고 {n}회|Record {n}|Rekord {n}|Récord {n}|Recorde {n}',
+    board:'滑动玻璃窗或按方向键，让雨滴滑行|Swipe the glass or use arrow keys to slide the drops|ガラスをスワイプするか矢印キーで雨粒を動かそう|창을 밀거나 방향키로 물방울을 움직이세요|Glissez sur la vitre ou utilisez les flèches|Über das Glas wischen oder Pfeiltasten drücken|Desliza sobre el cristal o usa las flechas|Deslize no vidro ou use as setas',
+    close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+    ok:'知道了|Got it|わかった|알겠어요|Compris|Verstanden|Entendido|Entendi',
+    cancel:'取消|Cancel|やめる|취소|Annuler|Abbrechen|Cancelar|Cancelar',
+    next:'下一关|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima',
+    won:'花开了！|In bloom!|咲いた！|꽃이 피었어요!|En fleurs !|Es blüht!|¡Floreció!|Floresceu!',
+    last:'抵达最后一扇窗！|Last window reached!|最後の窓に到着！|마지막 창에 도착했어요!|Dernière vitre atteinte !|Letztes Fenster erreicht!|¡Última ventana!|Última janela!',
+    fail:'换条路试试|Try another route|別の道を試そう|다른 길로 가 봐요|Autre chemin ?|Anderer Weg?|Prueba otra ruta|Tente outro caminho',
+    dry:'红海绵吸走了水。撤回，绕开它。|The red sponge soaked up the water. Undo and go around it.|赤いスポンジに吸われたよ。戻して避けよう。|빨간 스펀지가 물을 흡수했어요. 되돌리고 피하세요.|L’éponge rouge a absorbé l’eau. Annulez et contournez-la.|Der rote Schwamm hat das Wasser aufgesaugt. Geh zurück und um ihn herum.|La esponja roja absorbió el agua. Deshaz y rodéala.|A esponja vermelha absorveu a água. Desfaça a jogada e desvie.',
+    excess:'这盆水给多了。先分开雨滴。|One pot got too much. Split the drop first.|水をあげすぎたよ。先に雨粒を分けよう。|물을 너무 많이 줬어요. 먼저 물방울을 나누세요.|Un pot a reçu trop d’eau. Divisez la goutte avant.|Ein Topf bekam zu viel. Teile den Tropfen vorher.|Una maceta recibió de más. Divide la gota antes.|Um vaso recebeu água demais. Divida a gota antes.',
+    empty:'雨滴用完了。先汇聚小露珠。|Out of drops. Gather the small beads first.|雨粒がなくなったよ。先に露を集めよう。|물방울이 없어요. 이슬부터 모으세요.|Plus de gouttes. Récupérez la rosée avant.|Kein Tropfen übrig. Sammle zuerst Tau.|Sin gotas. Recoge primero el rocío.|Sem gotas. Junte o orvalho antes.',
+    stuck:'从这里到不了终点。撤回再试。|No route left. Undo and try again.|ここからは届かないよ。一手戻そう。|길이 막혔어요. 무르고 다시 해 보세요.|Passage bloqué. Annulez le coup.|Kein Weg mehr. Geh einen Zug zurück.|No hay salida. Deshaz el movimiento.|Sem saída. Desfaça a jogada.',
+    wall:'挡住了，换个方向滑|Blocked. Swipe another way.|動けないよ。別の方向へ|막혔어요. 다른 방향으로 미세요|Bloqué. Changez de direction.|Blockiert. Andere Richtung wählen.|Bloqueado. Cambia de dirección.|Bloqueado. Mude de direção.',
+    local:'存储不可用，进度仅在本页保留|Storage off. Progress lasts only on this page.|保存できません。このページ内のみ有効です。|저장할 수 없어 이 페이지에서만 유지돼요.|Sauvegarde indisponible. Progrès limités à cette page.|Speichern nicht möglich. Fortschritt nur auf dieser Seite.|Sin almacenamiento. Progreso solo en esta página.|Sem armazenamento. Progresso só nesta página.',
+    up:'向上滑|Swipe up|上にスワイプ|위로 밀기|Glissez vers le haut|Nach oben wischen|Desliza arriba|Deslize para cima',
+    down:'向下滑|Swipe down|下にスワイプ|아래로 밀기|Glissez vers le bas|Nach unten wischen|Desliza abajo|Deslize para baixo',
+    left:'向左滑|Swipe left|左にスワイプ|왼쪽으로 밀기|Glissez à gauche|Nach links wischen|Desliza a la izquierda|Deslize à esquerda',
+    right:'向右滑|Swipe right|右にスワイプ|오른쪽으로 밀기|Glissez à droite|Nach rechts wischen|Desliza a la derecha|Deslize à direita',
+    swipe:'向右滑，汇聚露珠去浇花|Swipe right to gather dew for the flower|右にスワイプして露を集めよう|오른쪽으로 밀어 이슬을 모으세요|Glissez à droite pour recueillir la rosée|Wische nach rechts und sammle Tau|Desliza a la derecha para reunir rocío|Deslize à direita para juntar orvalho',
+    finish:'向下滑，把水送进花盆|Swipe down to water the flower|下にスワイプして水をあげよう|아래로 밀어 물을 주세요|Glissez vers le bas pour arroser|Zum Gießen nach unten wischen|Desliza abajo para regar|Deslize para baixo para regar',
+    leaf:'叶片能黏住雨滴，再滑就出发|Leaves hold drops until the next swipe|葉にくっついたら、もう一度スワイプ|잎에 붙으면 다시 밀어 출발하세요|La feuille retient la goutte jusqu’au prochain geste|Blätter halten Tropfen bis zum nächsten Zug fest|Las hojas retienen las gotas hasta el siguiente gesto|A folha segura a gota até a próxima jogada',
+    sponge:'红海绵会吸水，别碰它|Avoid the thirsty red sponge|赤いスポンジに気をつけて|빨간 스펀지를 피하세요|Évitez l’éponge rouge|Meide den roten Schwamm|Evita la esponja roja|Desvie da esponja vermelha',
+    dew:'小露珠加 1，先攒够水再浇花|Each bead adds 1. Gather enough before watering.|露は 1 ずつ。集めてから花へ|이슬 하나에 물 1. 먼저 모으세요|Chaque perle ajoute 1. Faites le plein avant d’arroser.|Tau bringt je 1. Erst sammeln, dann gießen.|Cada perla suma 1. Reúne agua antes de regar.|Cada gotinha soma 1. Junte água antes de regar.',
+    split:'滑过双箭头，雨滴分成两颗|Cross the double arrow to split in two|両矢印で雨粒を二つに分けよう|양방향 화살표에서 둘로 갈라져요|La double flèche divise la goutte en deux|Der Doppelpfeil teilt den Tropfen|La flecha doble divide la gota en dos|A seta dupla divide a gota em duas',
+    odd:'平分后多出的 1 给左边或上边|The extra unit goes left or up|余りの 1 は左か上へ|남는 1은 왼쪽이나 위쪽으로 가요|L’unité en plus va à gauche ou en haut|Der Rest geht nach links oder oben|La unidad sobrante va a la izquierda o arriba|A unidade extra vai à esquerda ou para cima',
+    twice:'每次滑动，所有蓝雨滴一起走|All blue drops move together|青い雨粒は一緒に動くよ|파란 물방울은 함께 움직여요|Toutes les gouttes bleues bougent ensemble|Alle blauen Tropfen bewegen sich zusammen|Las gotas azules se mueven juntas|Todas as gotas azuis se movem juntas',
+    three:'分水器可以反复用，别多浇|Reuse the splitter. Avoid overwatering.|何度でも分けられるよ。水のあげすぎに注意|여러 번 나눠도 돼요. 물은 필요한 만큼만|Divisez plusieurs fois sans trop arroser|Mehrfach teilen, sparsam gießen|Divide varias veces sin regar de más|Divida várias vezes sem regar demais',
+    four:'四盆花，每一滴都要用上|Four pots. Every drop counts.|鉢は四つ。一滴も無駄にしないで|화분 네 개에 한 방울도 아낌없이|Quatre pots. Chaque goutte compte.|Vier Töpfe. Jeder Tropfen zählt.|Cuatro macetas. Cada gota cuenta.|Quatro vasos. Cada gota conta.',
+    how:'上下左右滑动，雨滴一起滑到底。拖住看路线，拉回原处取消。|Swipe in four directions to tilt the glass. Drag to preview and slide back to cancel.|上下左右にスワイプ。ドラッグで経路を見て、元の位置に戻すと取消。|상하좌우로 미세요. 끌어서 경로를 보고 원위치로 돌아오면 취소돼요.|Glissez dans les quatre directions. Maintenez pour voir le trajet, revenez au départ pour annuler.|In vier Richtungen wischen. Zum Vorschauen ziehen, zum Abbrechen zurückziehen.|Desliza en cuatro direcciones. Arrastra para ver la ruta y vuelve al inicio para cancelar.|Deslize em quatro direções. Arraste para ver a rota e volte ao início para cancelar.',
+    collect:'透明露珠原地等待，每颗加 1。蓝雨滴相遇也会合流。|Clear beads stay put and add 1 each. Blue drops merge on contact.|透明な露は動かず、触れると 1 増加。青い雨粒も合体。|투명한 이슬은 멈춰 있고 닿으면 1이 늘어요. 파란 방울끼리도 합쳐져요.|La rosée immobile ajoute 1 par perle. Les gouttes bleues fusionnent au contact.|Jede ruhende Tauperle bringt 1. Blaue Tropfen verschmelzen bei Kontakt.|Cada perla fija suma 1. Las gotas azules se unen al tocarse.|Cada gotinha parada soma 1. As gotas azuis se juntam ao se tocar.',
+    stop:'木块挡路，叶片黏住雨滴一回合。|Wood blocks the way. Leaves hold drops for one turn.|木は壁。葉は一手だけ雨粒を止めるよ。|나무는 길을 막고 잎은 한 번 붙잡아요.|Le bois bloque le trajet. La feuille retient la goutte un tour.|Holz blockiert. Blätter halten Tropfen einen Zug lang fest.|La madera bloquea. Las hojas retienen un turno.|A madeira bloqueia. A folha segura por uma jogada.',
+    danger:'红海绵会吸走整颗雨滴。|Red sponges soak up the entire drop.|赤いスポンジは雨粒を丸ごと吸うよ。|빨간 스펀지는 한 방울을 전부 흡수해요.|L’éponge rouge absorbe toute la goutte.|Rote Schwämme saugen ganze Tropfen auf.|La esponja roja absorbe la gota entera.|A esponja vermelha absorve a gota inteira.',
+    divide:'水量至少为 2 时沿箭头平分，余下的 1 给左边或上边。|At 2 or more, split evenly along the arrows. Any extra goes left or up.|2 以上なら矢印に沿って等分。余りは左か上へ。|2 이상이면 화살표를 따라 반으로 나눠요. 남은 1은 왼쪽이나 위로 가요.|Dès 2, partage égal selon les flèches. Le reste va à gauche ou en haut.|Ab 2 gleichmäßig in Pfeilrichtung teilen. Der Rest geht nach links oder oben.|A partir de 2 se divide por igual. Lo que sobra va a la izquierda o arriba.|A partir de 2, divide-se por igual. A sobra vai à esquerda ou para cima.',
+    pot:'浇满每一盆。数字是还缺的水量，花盆会喝下整滴，开花后挡路。|Fill every pot. Numbers show water still needed. Pots drink whole drops and block the way once full.|数字はあと必要な量。鉢は一滴丸ごと受け取り、咲くと壁に。全部咲かせよう。|숫자는 더 필요한 물이에요. 화분은 한 방울을 다 마시고 꽃이 피면 길을 막아요. 모두 피우세요.|Arrosez chaque pot. Le nombre indique le manque. Le pot boit toute la goutte et bloque le passage une fois plein.|Gieße alle Töpfe. Die Zahl zeigt den Bedarf. Jeder Topf nimmt ganze Tropfen und blockiert den Weg, sobald er voll ist.|Llena todas las macetas. El número indica cuánto falta. Beben gotas enteras y bloquean al llenarse.|Encha todos os vasos. O número mostra quanto falta. Cada vaso bebe a gota inteira e bloqueia ao encher.',
+    score:'★★★ ≤ {n}　 ★★ ≤ {m}　 ★ 通关|★★★ ≤ {n}　 ★★ ≤ {m}　 ★ Finish|★★★ ≤ {n}　 ★★ ≤ {m}　 ★ クリア|★★★ ≤ {n}　 ★★ ≤ {m}　 ★ 완료|★★★ ≤ {n}　 ★★ ≤ {m}　 ★ Réussite|★★★ ≤ {n}　 ★★ ≤ {m}　 ★ Geschafft|★★★ ≤ {n}　 ★★ ≤ {m}　 ★ Ganar|★★★ ≤ {n}　 ★★ ≤ {m}　 ★ Concluir'
+  };
+  const catalog={};
+  BooplandI18n.languages.forEach(({code},i)=>{
+    catalog[code]=Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,v.split('|')[i]]));
+  });
+  BooplandI18n.register('raindrop-trip',catalog);
+})();

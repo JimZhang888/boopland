@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="crayon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="crayon.title">Crayon Rush</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg class="symbols" aria-hidden="true"><defs>
+<g id="back"><path d="M10 5Q7 8 3 12L10 19M4 12Q11 11 21 12"/></g>
+<g id="book"><path fill="#f4d898" d="M4 4L17 3Q20 3 20 5L20 20L5 21Q3 21 3 18L3 6Z"/><path d="M7 5L7 20M11 9L17 8M11 12L15 12"/></g>
+<g id="query"><circle cx="12" cy="12" r="9"/><path d="M9 9C9 5 16 6 15 10C15 12 12 11 12 14M12 17L12 17.2"/></g>
+<g id="stop"><path stroke-width="3.5" d="M8 5L8 19M16 5L16 19"/></g>
+<g id="down"><path d="M6 9L12 15L18 9"/></g>
+<g id="close"><path d="M5 5L19 19M5 19L19 5"/></g>
+<g id="cup"><path fill="#f8cc69" d="M7 3L17 3Q18 16 12 16Q6 16 7 3ZM12 16V20M7 21H17"/><path d="M7 6H3Q2 12 8 12M17 6H21Q22 12 16 12"/></g>
+<g id="bolt"><path fill="#f9c355" d="M14 2L4 14L11 14L9 22L20 9L13 9Z"/></g>
+<g id="timer"><circle cx="12" cy="14" r="8" fill="#fffbee"/><path d="M10 2H14M12 3V6M18 7L20 5M12 9V14L16 15"/></g>
+<g id="redo"><path d="M4 10Q6 3 13 4C24 5 23 21 12 21Q6 21 4 16M3 4L4 10L10 9"/></g>
+</defs></svg>
+<main>
+  <header>
+    <a id="lobby" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#back"/></svg></a>
+    <h1 data-i18n="crayon.title"></h1>
+    <button id="help" data-i18n-label="crayon.help" data-i18n-title="crayon.help"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#query"/></svg></button>
+    <button id="pause" data-i18n-label="crayon.pause" data-i18n-title="crayon.pause"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#stop"/></svg></button>
+  </header>
+  <nav>
+    <button id="mode"></button>
+    <button id="field"></button>
+    <button id="records" data-i18n-label="crayon.records" data-i18n-title="crayon.records"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#book"/></svg></button>
+  </nav>
+  <section id="hud">
+    <div id="timerBox"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#timer"/></svg><b id="clock"></b></div>
+    <div id="score"></div>
+    <div id="coverage" aria-hidden="true"></div>
+  </section>
+  <div id="paper">
+    <canvas width="864" height="864" id="board" tabindex="0" role="application" data-i18n-label="crayon.board"></canvas>
+  </div>
+  <div id="bottom">
+    <div id="notice" aria-live="polite"></div>
+    <div id="pad" tabindex="0" role="application" data-i18n-label="crayon.pad"><div id="stick"></div><span data-i18n="crayon.pad"></span></div>
+    <button id="results" data-i18n="crayon.result" hidden></button>
+  </div>
+</main>
+<div id="veil" hidden>
+  <section id="sheet" role="dialog" aria-labelledby="heading">
+    <div class="top"><h2 id="heading"></h2><button id="dismiss" data-i18n-label="crayon.close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="content"></div>
+    <div id="actions"></div>
+  </section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
+

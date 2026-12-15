@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="shadow-path">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">影子捉迷藏</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+<link rel="icon" href="../../assets/paper-plane.svg">
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<img hidden id="sheet" src="sprites.webp" alt="">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="back" viewBox="0 0 32 32"><path d="M27 16Q14 15 4 16L14 6M4 16L14 26"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><path d="M3 5Q10 4 16 8Q22 4 29 5L28 26Q22 25 16 28Q10 25 3 26Z" fill="#ffe7b6"/><path d="M16 8V28M7 12L12 13M7 16L12 17M21 14L24 12"/></symbol>
+<symbol id="bulb" viewBox="0 0 32 32"><path d="M12 22C12 18 6 17 6 11C6 -1 26 -1 26 11C26 17 20 18 20 22Z" fill="#ffce6d"/><path d="M16 22V14L12 11M16 14L20 11M12 25H20M14 28H18"/></symbol>
+<symbol id="bars" viewBox="0 0 32 32"><path fill="#86a18e" d="M8 6L12 5L13 26H7ZM20 5L25 6L24 26H19Z"/></symbol>
+<symbol id="question" viewBox="0 0 32 32"><path d="M29 16C29 33 3 33 3 16C3 -1 29 -1 29 16ZM11 12C10 5 22 5 21 12C20 16 15 15 15 19M15 23V24"/></symbol>
+<symbol id="turn" viewBox="0 0 32 32"><path d="M5 13C11 0 28 4 28 17C28 29 11 33 5 22M5 4V14L14 13"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path fill="#abcac0" d="M12 6L12 12Q31 10 28 26Q25 17 12 19L13 25L2 16Z"/></symbol>
+<symbol id="close" viewBox="0 0 32 32"><path d="M7 7L25 25M24 7L7 25"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path fill="#ffca59" stroke="#9f632c" d="M16 2Q18 3 21 11L30 12L23 20L25 29L16 24L6 29L8 19L2 12L11 10Z"/></symbol>
+</defs></svg>
+<main>
+<header><a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<div><button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#question"/></svg></button><button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#bars"/></svg></button></div></header>
+<section id="arena">
+<div id="stage"><div id="dial" role="group" data-i18n-label="board"><canvas aria-hidden="true"></canvas><div id="targets"></div></div></div>
+<aside>
+<div id="hud"><button id="map" data-i18n-title="map"><svg><use href="#book"/></svg><b></b></button><span id="steps"></span><span id="stars"><svg><use href="#star"/></svg><b></b></span></div>
+<div id="note"><canvas width="480" height="212" aria-hidden="true"></canvas></div>
+<div id="status" role="status" aria-live="polite"></div>
+<nav>
+<button id="undo" data-i18n-label="undo"><svg><use href="#arrow"/></svg><span data-i18n="undo"></span></button>
+<button id="hint" data-i18n-label="hint"><svg><use href="#bulb"/></svg><span data-i18n="hint"></span><i></i></button>
+<button id="retry" data-i18n-label="retry"><svg><use href="#turn"/></svg><span data-i18n="retry"></span></button>
+</nav>
+</aside>
+</section>
+</main>
+<dialog aria-labelledby="heading">
+<div id="paper">
+<div class="row"><a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a><button id="dismiss" data-i18n-label="close"><svg><use href="#close"/></svg></button></div>
+<h2 id="heading"></h2>
+<div id="content"></div>
+<small id="warning" hidden data-i18n="memory"></small>
+<div id="options"></div>
+</div></dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="levels.js"></script>
+<script src="engine.js"></script>
+<script src='paint.js'></script>
+<script src="game.js"></script>
+</body></html>
+

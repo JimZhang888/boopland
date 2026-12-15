@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="kitty">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="kitty.title">液体猫咪</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="./style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="back" d="M20 12Q10 11.6 4 12M10 5L3 12L10 19"/>
+  <path id="question" d="M7 8C7 1 18 2 17 8C17 11 12 11 12 15M12 19V20"/>
+  <path id="stop" d="M8 5L7.8 19M16 5L16.2 19" stroke-width="3.6"/>
+  <path id="grid" d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/>
+  <path id="redo" d="M4 10A8 8 0 1 1 5 16M4 4L3.5 10L10 9"/>
+  <path id="undoIcon" d="M9 4L3 10L9 16M4 10C16 9 20 10 20 19"/>
+  <g id="idea"><path d="M9 16C9 13 5 13 5 8A7 7 0 0 1 19 8C19 12 15 13 15 16Z" fill="#ffe198"/><path d="M10 9L12 11L14 9M12 11V15M9 19H15M11 22H13"/></g>
+  <path id="cross" d="M5 5L19 19M5 19L19 5"/>
+ </defs>
+</svg>
+<main>
+ <header>
+  <div class="top">
+   <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
+   <h1 data-i18n="kitty.title">液体猫咪</h1>
+   <button id="help" data-i18n-label="kitty.help"><svg><use href="#question"/></svg></button>
+   <button id="pause" data-i18n-label="kitty.pause"><svg><use href="#stop"/></svg></button>
+  </div>
+  <div class="stats">
+   <button id="select"><svg><use href="#grid"/></svg><strong id="number"></strong><small>/ 18</small></button>
+   <canvas id="track" role="img" width="304" height="86"></canvas>
+   <div id="extras"></div>
+  </div>
+ </header>
+ <section id="stage">
+  <canvas tabindex="0" role="application" id="game" aria-describedby="guide"></canvas>
+ </section>
+ <footer>
+  <p id="guide" aria-live="polite"></p>
+  <div class="tools">
+   <button id="undo"><svg><use href="#undoIcon"/></svg><span data-i18n="kitty.undo"></span></button>
+   <button id="hint"><svg><use href="#idea"/></svg><span data-i18n="kitty.hint"></span></button>
+   <button id="reset"><svg><use href="#redo"/></svg><span data-i18n="kitty.reset"></span></button>
+  </div>
+ </footer>
+</main>
+<dialog aria-labelledby="heading">
+ <div class="top">
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
+  <h2 id="heading"></h2>
+  <button id="close" data-i18n-label="kitty.close"><svg><use href="#cross"/></svg></button>
+ </div>
+ <div id="content"></div>
+ <div id="actions"></div>
+ <p id="memory" hidden data-i18n="kitty.memory"></p>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./engine.js"></script>
+<script src="./flow.js"></script>
+<script src="./paint.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

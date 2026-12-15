@@ -1,0 +1,17 @@
+{
+  "title": "小小游乐园",
+  "description": "铺路搭起摩天轮，调票价、疏长队，收集游客的笑脸。",
+  "path": "./games/pocket-funfair/index.html",
+  "category": "策略",
+  "color": "#fbf0e3",
+  "cover": "./games/pocket-funfair/cover-play.webp",
+  "locales": {
+    "en": {"title":"Pocket Funfair","description":"Lay paths, build a Ferris wheel and balance fares and queues to keep guests smiling."},
+    "ja": {"title":"ちいさな遊園地","description":"道を引き、観覧車を建てよう。料金や行列を工夫して、みんなを笑顔に。"},
+    "ko": {"title":"꼬마 놀이공원","description":"길을 내고 관람차를 세워요. 요금과 대기 줄을 관리해 손님에게 웃음을 선물하세요."},
+    "fr": {"title":"Mini fête foraine","description":"Tracez les allées, installez la grande roue et gérez tarifs et files pour faire sourire les visiteurs."},
+    "de": {"title":"Kleiner Jahrmarkt","description":"Baue Wege und ein Riesenrad. Halte die Gäste mit fairen Preisen und kurzen Schlangen bei Laune."},
+    "es": {"title":"Mini feria","description":"Traza caminos, instala una noria y ajusta precios y colas para que todos sonrían."},
+    "pt-BR": {"title":"Mini Parque","description":"Abra caminhos, monte a roda-gigante e ajuste preços e filas para ver os visitantes sorrirem."}
+  }
+}
