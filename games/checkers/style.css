@@ -69,3 +69,145 @@ dialog{padding:0;border:1px solid #89957e;border-radius:9px 6px 8px 7px;backgrou
 .sketch-disc.red,.player .mini-piece.red {background:transparent url(clay.webp) center/contain no-repeat}
 .intro-sketch .sketch-disc,.player .mini-piece {border:none;box-shadow:none;filter:drop-shadow(0 2px 1px #69422540)}
 .turn-card.result {background:#fff2d3}
+
+/* The inked route stays behind the discs. Flip the coordinate strips too. */
+html body,body :is(dialog,.dialog-paper),body button.primary:enabled:not(.paused) {}
+html body{background-image:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 33% 14%,#fffaf0,transparent 78%)}
+body :is(dialog,.dialog-paper),body button.primary:enabled:not(.paused){background-image:url("../../assets/game-grain.svg")}
+.board-frame{padding:clamp(4px,1vmin,10px);border-radius:8px 6px 8px 9px}
+.board{outline:none;box-shadow:0 1px 1px #fef3c787;border:1.5px solid #775834}
+.flipped :is(.board,.cell,.file-labels,.rank-labels,.file-labels span,.rank-labels span){rotate:180deg}
+#route{position:absolute;pointer-events:none;inset:clamp(4px,1vmin,10px);width:calc(100% - 2 * clamp(4px,1vmin,10px));fill:#926036;stroke:#774923;stroke-width:5;stroke-linecap:round}
+#route path{fill:none;stroke-dasharray:8 12}
+.board-frame .board .cell .piece{width:81%;height:81%;z-index:1;transition:scale .16s}
+.board-frame .board .cell.selected .piece{scale:1.08;z-index:3}
+.board-frame .board .cell.victim .piece{outline:2px dashed #ffefbc;outline-offset:2px}
+.board-frame .board .cell .piece.king svg{width:62%;height:62%;fill:#ffdf80;stroke:#643a20;filter:drop-shadow(0 1px 1px #3d311c)}
+.board .cell.destination::after{width:36%;height:36%;border:2px dashed #715130;background:#fff3bd}
+.board .cell.destination.promotion::after{content:"♛";width:70%;height:70%;color:#7a4720;display:grid;place-items:center;font-size:clamp(15px,3.6vmin,34px)}
+.board .cell.dark.last:not(.selected,.destination,.hinted){background:linear-gradient(#ffd38399,#eace8f94),url(wash.webp) center/150%}
+.cell:active:not(:disabled){transform:none}
+.board .cell.dark.available:hover .piece{scale:1.05}
+.cell.last:has(.piece){z-index:2}
+.notebook:has(#memo:not([hidden])) .difficulty-note{display:none}
+#board .cell:focus-visible{outline:3px dashed #48462f;outline-offset:-3px}
+.leap{display:block;width:min(65%,242px);margin:-8px auto 0}
+.leap{margin:3px auto 0}
+#setup-title{text-align:center;margin:6px auto;font-weight:600;color:#644932}
+#intro{text-align:center;margin:8px auto 16px;font-size:13px}
+.tabs,#lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lesson-grid{grid-template-columns:repeat(6,1fr);margin-top:14px}
+.tabs button,#lesson-grid button{padding:4px 1px;font-size:13px;line-height:1.15;background:#fffdf7;border-color:#cdc0a6}
+.tabs button[aria-pressed=true],#lesson-grid button[aria-pressed=true]{background:#e6ecd4;border-color:#728655;color:#344824;font-weight:600;box-shadow:inset 0 -3px #738455}
+#lesson-info,#mode-note{min-height:36px}
+.settings{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin-top:13px}
+.settings label{min-width:0}
+.settings select{background:#fffdf7}
+#replace-note{margin:4px 0}
+#replace-note:empty{display:none}
+#setup-help{margin:0;min-height:38px}
+#setup-dialog .dialog-paper{padding:14px 22px 22px}
+#setup-dialog #continue:not([hidden])+#start{color:var(--ink);background-color:#fff9ed;border-color:#a69a7f}
+#rules-dialog .dialog-top{position:sticky;top:0;background:var(--folio);z-index:2}
+.turn-card{padding:12px;border-radius:8px 11px 7px 6px;border:1px solid #d6be953d}
+.turn-card.result{background:#f1e2be url("../../assets/game-grain.svg")}
+.player{position:relative}
+.player.on{font-weight:600;color:#41542e}
+.player.on:after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:3px;background:#7d8f59;transform:rotate(-1deg);border-radius:50%}
+.player .mini-piece{width:21px;height:21px}
+#memo{border-left:3px solid #cc9453;padding-left:10px;color:#705332;font-size:14px;line-height:1.5}
+#replay,#memo{grid-column:1/-1}
+.pager,.review-actions{display:flex;gap:5px}
+#scrub{width:70px;min-width:0;flex:1}
+.pager button{font:bold 24px/1 Georgia;width:44px}
+.review-actions{margin-top:6px}
+.review-actions button{flex:1;font-size:13px;padding:4px}
+.actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.actions button{font-size:12px;line-height:1.12;padding:4px 1px;overflow-wrap:anywhere;flex-direction:column}
+.notebook{gap:14px}
+.notations p{overflow-wrap:anywhere}
+@media(min-width:761px) and (min-height:501px) and (orientation:landscape){
+ .game-shell{max-width:min(1440px,calc(100dvh + 320px))}
+ .desk{grid-template-columns:minmax(0,1fr) clamp(296px,28vw,355px)}
+ .notebook{padding-inline:16px}
+ .actions button{min-height:56px}
+}
+@media(max-width:900px) and (min-height:501px) and (orientation:portrait),(max-width:760px) and (min-height:501px){
+ .notebook{gap:7px}
+ .turn-card{padding:7px 9px;min-height:58px}
+ .actions button{flex-direction:row}
+ .chapter-line{flex-wrap:wrap;gap:4px}
+ .chapter h2{font-size:16px}
+ .player .mini-piece{width:16px;height:16px}
+ #memo{font-size:12px;line-height:1.35}
+ .topbar h1{font-size:17px}
+ .topbar .icon{width:40px}
+}
+@media(max-height:700px){
+ .notebook{gap:7px}
+ .turn-card{padding:6px 8px}
+ .turn-detail{min-height:0;margin-top:3px}
+ .turn-card .primary{margin-top:5px}
+ .leap{width:138px}
+ #setup-dialog .dialog-paper{padding:8px 12px 12px}
+ #intro{margin:4px auto 8px}
+ .settings{margin:7px 0}
+ #setup-title{margin:4px 0;font-size:22px}
+ #mode-note{margin:5px 0}
+}
+@media(max-height:500px){
+ .leap,#setup-title{display:none}
+ .desk{grid-template-columns:minmax(0,1fr) minmax(258px,40%)}
+ .notebook{gap:5px;padding:7px}
+ .chapter h2{font-size:16px}
+ .players{padding:3px 0}
+ .player.on:after{bottom:-2px;height:2px}
+ .player .mini-piece{width:16px;height:16px}
+ .turn-card{padding:4px 6px}
+ .turn-detail,#memo{font-size:11px;line-height:1.23}
+ .actions button{font-size:11px}
+ .turn-card .primary{min-height:36px;padding:2px 4px;font-size:14px}
+ .notebook:has(#replay:not([hidden])) .chapter,.notebook:has(.result) .notations{display:none}
+ #setup-dialog{max-width:min(650px,calc(100vw - 32px))}
+ #setup-dialog #intro{display:none}
+ #setup-dialog .dialog-paper{padding:4px 12px 8px}
+}
+@media(max-width:375px){
+ .topbar .icon{width:36px}
+ .back>span:first-child{display:none}
+ .actions button{flex-direction:column;font-size:11px}
+ .notebook{gap:5px}
+ .topbar h1{font-size:16px}
+ .turn-card{min-height:0}
+ #lesson-grid{grid-template-columns:repeat(4,1fr)}
+ .tabs button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+
+#coach{padding:4px;font-size:12px;max-width:28%;overflow-wrap:anywhere}
+#coach[aria-pressed=true]{background:#f6d483}
+.dialog-buttons button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:400px) and (min-height:501px){
+ .notebook:has(.result) #memo,.notebook:has(.result) .notations{display:none}
+ .notebook:has(#memo:not([hidden])) .chapter-line{display:grid;gap:1px}
+ .notebook:has(#memo:not([hidden])) .chapter-line>span{font-size:12px}
+ .notebook:has(#memo:not([hidden])) .chapter h2{font-size:14px}
+ .notebook:has(#memo:not([hidden])) .turn-card{min-height:58px}
+ .notebook:has(#memo:not([hidden])) .notations{display:none}
+ .notebook:has(#memo:not([hidden])) .turn-card.result{min-height:0}
+ #setup-dialog .settings{grid-template-columns:1fr}
+ #setup-dialog .settings label{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr);align-items:center}
+}
+@media(max-height:370px){
+ .notebook:has(.result) #memo{display:none}
+ .notebook:has(#memo:not([hidden])) .notations{display:none}
+}
+.game-shell{
+ padding-left:max(var(--pad,12px),env(safe-area-inset-left));
+ padding-right:max(var(--pad,12px),env(safe-area-inset-right));
+ padding-top:max(var(--pad,12px),env(safe-area-inset-top));
+ padding-bottom:max(var(--pad,12px),env(safe-area-inset-bottom));
+}
+@media(max-width:760px){.game-shell{--pad:10px}}
+@media(max-height:500px),(max-width:360px){.game-shell{--pad:7px}}

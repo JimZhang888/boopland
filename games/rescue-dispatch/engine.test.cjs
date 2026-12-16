@@ -242,3 +242,82 @@ test('32 seeded eight-day campaigns win using only legal actions; checkpointed p
   assert.deepEqual(autoCampaign(20261201, true), autoCampaign(20261201));
 });
 module.exports = { autoCampaign };
+
+test('shift swaps preserve mission names and RNG, lock on dispatch, retry restores dawn',()=>{
+  const a=start(12), b=act(a,{type:'schedule',shift:'rush'}), c=act(b,{type:'schedule',shift:'stagger'});
+  assert.equal(c.rng,a.rng);
+  assert.equal(b.tasks[0].reward,a.tasks[0].reward+2);
+  assert.equal(b.tasks[0].due,a.tasks[0].due-1);
+  assert.equal(c.tasks[1].open,2);
+  assert.deepEqual(c.tasks.map(x=>x.kind),a.tasks.map(x=>x.kind));
+  const sent=act(b,{type:'dispatch',task:'d1-0',team:['aya']});
+  assert.equal(E.apply(sent,{type:'schedule',shift:'steady'}).ok,false);
+  const loaded=E.restore(E.serialize(ticks(sent,3)));
+  const retry=act(loaded,{type:'retry'});
+  for(const key of ['rng','tasks','trust','funds','heroes','upgrades','history'])assert.deepEqual(retry[key],a[key]);
+});
+
+test('forecasts do not consume RNG, predict tired returns and honour exact completion boundaries',()=>{
+  const s=act(start(),{type:'dispatch',task:'d1-0',team:['aya']});
+  const copy=structuredClone(s), plans=E.options(s,s.tasks[3]);
+  assert.ok(plans.length>0);
+  for(const p of plans){
+    if(p.ids.includes('aya'))assert.ok(p.tick>=4);
+    const actual=E.preview(ticks(s,p.tick),'d1-3',p.ids);
+    assert.ok(actual.ok);
+    for(const k of ['chance','finishAt','returnAt','effort','totals'])assert.deepEqual(actual[k],p[k]);
+  }
+  assert.deepEqual(s,copy);
+  let fast=s;
+  while(fast.phase==='playing'){
+    const slow=ticks(fast,E.nextStop(fast)-fast.tick);
+    fast=act(fast,{type:'skip'});
+    for(const key of ['phase','tasks','heroes','funds','trust','rng','history'])assert.deepEqual(fast[key],slow[key]);
+  }
+});
+
+test('role unlocks, retraining cost, conditional skill boost and save validation',()=>{
+  assert.equal(E.apply(start(),{type:'role',hero:'aya',role:'solo'}).ok,false);
+  const s=autoCampaign(47,false,7);
+  assert.ok(s.heroes[0].xp>=9);
+  const solo=act(s,{type:'role',hero:'aya',role:'solo'});
+  assert.deepEqual(E.preview(solo,'d7-0',['aya']).totals,E.preview(s,'d7-0',['aya']).totals.map(v=>v+3));
+  assert.deepEqual(E.preview(solo,'d7-0',['aya','basil']).totals,E.preview(s,'d7-0',['aya','basil']).totals);
+  const pair=act(solo,{type:'role',hero:'aya',role:'pair'});
+  assert.equal(pair.funds,s.funds-5);
+  assert.deepEqual(E.preview(pair,'d7-0',['aya','basil']).totals,E.preview(s,'d7-0',['aya','basil']).totals.map(v=>v+2));
+  assert.deepEqual(E.restore(E.serialize(pair)),pair);
+  for(const damage of [x=>x.heroes[0].xp=-1,x=>x.dawn.heroes[0].busy='x',x=>x.history[0].calls[0].team=['?'],x=>x.routes=['letters'],x=>x.shift='fake',x=>x.pledged=true]){
+    const bad=structuredClone(pair);damage(bad);assert.equal(E.validate(bad),false);
+  }
+});
+
+test('branch choice is exclusive, handoffs bind the actual team and open house is reversible on retry',()=>{
+  const won=autoCampaign(45);
+  assert.equal(E.apply(won,{type:'extend',route:'puppets'}).ok,false);
+  const a=act(won,{type:'extend',route:'letters'}), b=act(won,{type:'extend',route:'toys'});
+  assert.deepEqual(a.tasks[3].depends,['d9-2']);
+  assert.deepEqual(b.tasks[4].depends,['d9-1']);
+  const pledged=act(a,{type:'pledge'});
+  assert.equal(E.apply(pledged,{type:'pledge'}).ok,false);
+  assert.equal(act(pledged,{type:'retry'}).funds,a.funds);
+  let s=ticks(pledged,1);
+  s=act(s,{type:'dispatch',task:'d9-2',team:['cleo','emi']});
+  s=ticks(s,4);
+  assert.equal(s.tasks[2].status,'success');
+  assert.equal(E.preview(s,'d9-3',['aya','basil']).reason,'handoff');
+  assert.ok(E.options(s,s.tasks[3]).every(p=>p.ids.includes('cleo')||p.ids.includes('emi')));
+});
+
+test('daily shift ends in one day and replay keeps its seeded contract',()=>{
+  let s=act(E.createGame(20261216,true),{type:'start'});
+  const opening=structuredClone(s);
+  assert.equal(E.contract(s).kind,'thrift');
+  while(s.phase==='playing')s=act(s,{type:'skip'});
+  assert.equal(s.phase,'lost');
+  assert.equal(E.apply(s,{type:'nextDay'}).ok,false);
+  s=act(E.restore(E.serialize(s)),{type:'retry'});
+  assert.deepEqual(s.tasks,opening.tasks);
+  assert.deepEqual(s.heroes,opening.heroes);
+  assert.deepEqual(E.contract(s),E.contract(opening));
+});

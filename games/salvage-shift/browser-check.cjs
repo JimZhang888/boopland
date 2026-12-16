@@ -1,5 +1,5 @@
 /* Uses the supplied local Playwright runtime; never installs dependencies. */
-const { chromium } = require('C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require('D:/boopland/.qa/p4art/node_modules/playwright-core');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -10,7 +10,7 @@ const E = require('./engine.js');
 const { solveCampaign } = require('./simulator.cjs');
 const KEY = 'boopland-salvage-shift-v1';
 const base = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const artifacts = path.join(os.tmpdir(), 'salvage-shift-qa');
+const artifacts = 'D:/boopland/.qa/upgrade88/salvage-shift/regression';
 fs.mkdirSync(artifacts, { recursive: true });
 let passed = 0;
 const errors = [];
@@ -142,7 +142,7 @@ async function open(browser, size, lang, raw, url = base) {
     });
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     try{const v=await open(browser,[1280,720],'de',undefined,`http://127.0.0.1:${server.address().port}/games/salvage-shift/index.html`);await v.page.locator('#modal-actions .primary').click();assert.equal(await v.page.evaluate(()=>SalvageGame.snapshot().status),'active');assert.ok((await v.page.locator('.back').getAttribute('href')).endsWith('games.html?lang=de'));await v.context.close();passed++;}finally{await new Promise(resolve=>server.close(resolve));}
-    const cover=await browser.newPage({viewport:{width:660,height:400}});await cover.goto(pathToFileURL(path.join(__dirname,'cover.svg')).href);await cover.screenshot({path:path.join(artifacts,'cover.png')});await cover.close();
+    const cover=await browser.newPage({viewport:{width:660,height:400}});await cover.goto(pathToFileURL(path.join(__dirname,'cover-art-v2.webp')).href);await cover.screenshot({path:path.join(artifacts,'cover.png')});await cover.close();
     assert.deepEqual(errors,[],'no browser console, page or resource failures');
     assert.deepEqual(external,[],'file and loopback play make no remote requests');
     console.log(JSON.stringify({passed,failed:0,browser:'Chrome headless',artifacts,summaries,errors},null,2));

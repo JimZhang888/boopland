@@ -128,7 +128,7 @@
       const result = scoreRound(state.roundPoints);
       state.totals = state.totals.map((total, p) => total + result.delta[p]);
       state.result = { ...result, raw: state.roundPoints.slice(), totals: state.totals.slice(), round: state.round };
-      state.history.push(state.result);
+      state.history.push({ ...state.result, tricks: state.completed });
       state.phase = state.totals.some(total => total >= 100) ? 'matchEnd' : 'roundEnd';
       if (state.phase === 'matchEnd') {
         const lowest = Math.min(...state.totals);
@@ -172,7 +172,11 @@
   function apply(state, action) {
     assert(action && typeof action === 'object', 'Invalid action');
     if (action.type === 'pass') {
-      pass(state, state.hands.map((hand, p) => p === 0 ? action.cards : choosePass(hand)));
+      // Old v1 saves imply the original strategy. New events carry the
+      // three simultaneous choices so a future AI change cannot alter a deal.
+      const others = action.others === undefined ? state.hands.slice(1).map(hand => choosePass(hand)) : action.others;
+      assert(Array.isArray(others) && others.length === 3, 'Invalid exchange');
+      pass(state, [action.cards, ...others]);
     } else if (action.type === 'play') play(state, action.player, action.card);
     else if (action.type === 'collect') collect(state);
     else if (action.type === 'next') nextRound(state);
@@ -180,9 +184,12 @@
     return state;
   }
 
-  function restore(save) {
+  function restore(save, offset = 1) {
     assert(save && save.version === 1 && Array.isArray(save.actions) && save.actions.length <= 20000, 'Invalid save');
     const state = create(save.seed);
+    assert([0,1,2,3].includes(offset), 'Invalid direction');
+    state.passOffset = offset;
+    if (!offset) state.phase = 'play';
     for (const action of save.actions) apply(state, action);
     return state;
   }

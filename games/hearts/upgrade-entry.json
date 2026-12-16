@@ -1,0 +1,12 @@
+{
+  "description": "和三位牌友避分、射月。练残局，挑战六副赛季牌，逐墩试算换张牌的结果。",
+  "locales": {
+    "en": { "description": "Dodge points or shoot the moon. Try six season deals, solve endgames and replay tricks with a different card." },
+    "ja": { "description": "罰点を避けるか、月を狙うか。終盤練習とシーズンの6局に挑み、別の札で結果を比べよう。" },
+    "ko": { "description": "벌점을 피하거나 슛 더 문에 도전하세요. 끝내기와 시즌 여섯 판을 즐기고 다른 카드로 트릭을 복기해요." },
+    "fr": { "description": "Évitez les points ou visez le grand chelem. Jouez six donnes, travaillez les fins de manche et comparez vos cartes pli par pli." },
+    "de": { "description": "Meide Punkte oder wage den Durchmarsch. Spiele sechs Saisonblätter, löse Endspiele und vergleiche Karten Stich für Stich." },
+    "es": { "description": "Evita puntos o alcanza la luna. Juega seis repartos de temporada, resuelve finales y prueba otras cartas al repasar las bazas." },
+    "pt-BR": { "description": "Evite pontos ou acerte a lua. Jogue seis rodadas da temporada, resolva finais e teste outras cartas ao rever as vazas." }
+  }
+}

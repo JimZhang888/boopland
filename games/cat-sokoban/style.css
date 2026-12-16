@@ -141,3 +141,146 @@ dialog::backdrop { background: #424c4059; backdrop-filter: blur(3px); }.dialog-h
   .next-button { grid-column: 1 / -1; margin: 5px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Winter rooms and journal tools */
+body[data-theme="frost"] { --wall:#b7cbce; --floor:#f2e2c9; --skirting:#bcc4b6; --green:#4c6c70; --paper:#edf0e8; --day:none; --night:block }
+body[data-theme="ribbon"] { --wall:#e2bfac; --floor:#f4dfc6; --skirting:#c3ad8c; --green:#765848; --paper:#f6eee0 }
+body, body .paper-panel, body dialog { background-image:url(../../assets/game-grain.svg) }
+.paper-grain { display:none }
+.top-tools { justify-self:end; display:flex; gap:8px }
+.top-tools button { border-radius:50% }
+.top-tools svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round }
+#offline { font-size:11px; color:#914f36 }
+.board-tools svg { stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+.cat.walking.pushing .cat-face { animation:brace .22s ease-out }
+.cat[data-facing="left"] { --lean:-1 }
+@keyframes brace { 30% { transform:rotate(calc(7deg * var(--lean,1))) scale(1.08,.89) } 70% { transform:translateY(-2px) } }
+.risk use { transform-origin:32px 32px; animation:notice .25s ease-out }
+@keyframes notice { from { transform:scale(.7) rotate(-9deg) } }
+.board[data-won="true"] .cat-face { animation:celebrate .55s ease-in-out 2 }
+.chapter-stamps { gap:5px; margin-bottom:9px }
+.chapter-stamp { min-height:44px; padding:2px; display:flex; flex-direction:column; align-items:center; justify-content:center }
+.chapter-stamp svg { height:24px; width:24px }
+.chapter-stamp small { font-size:10px }
+.challenge-row { font-size:12px }
+#medals { color:#886523 }
+dialog { overscroll-behavior:contain; scroll-padding:62px 4px 8px; }
+.dialog-heading { position:sticky; z-index:3; top:-24px; background:var(--card); padding:4px 0; margin-top:-4px }
+.dialog-heading h2 { font-size:22px }
+dialog[data-mode="levels"] { width:min(580px,calc(100vw - 20px)) }
+.level-choice { padding:6px 3px; gap:2px }
+.room-preview { max-width:100%; height:60px }
+.chapter-tabs { gap:5px }
+.chapter-tabs button { padding:4px; font:13px/1.2 var(--sans); overflow-wrap:anywhere }
+.chapter-tabs small { display:block; font-size:10px; letter-spacing:1px; margin-bottom:3px; opacity:.87 }
+.level-grid { margin-top:10px; gap:6px }
+.room-name { overflow-wrap:anywhere }
+.mode-row { display:flex; gap:8px; margin:12px 0 }
+.mode-row button,.days button,.days + button { min-height:44px; padding:6px; flex:1; font-size:14px; overflow-wrap:anywhere }
+.days { display:grid; gap:8px; margin:15px 0 }
+.days button { display:flex; align-items:center; justify-content:space-between; gap:5px; padding-inline:12px }
+.days button span { font-size:12px }
+.days button span:last-child { min-width:35px; text-align:right }
+.dialog-actions { gap:6px; margin-top:12px }
+.dialog-actions button { padding:7px; font-size:14px; overflow-wrap:anywhere; min-width:0 }
+.hint-note { margin-block:14px; padding:15px; font-size:19px }
+.dialog-copy { margin-block:10px; line-height:1.55 }
+.review-board { display:block; width:100%; height:min(37dvh,380px) }
+.review-board[data-open="true"] { --gate-opacity:.13; --gate-mark:block }
+.review-board .actor, .review-board .actor * { animation:none!important; transition:none!important }
+.readout,.edit-note { text-align:center; font-size:14px; margin:9px 0 }
+.readout + .mode-row button { font:24px Georgia }
+.scrub { display:block; width:100%; accent-color:var(--green); margin:0; height:26px }
+.workshop { display:grid; grid-template-columns:5fr 3fr; gap:16px; align-items:center; margin-top:14px }
+.draft,.tray { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px }
+.tray { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
+.workshop button { aspect-ratio:1; padding:1px; min-width:0; position:relative; font-size:24px }
+.workshop svg { width:100%; height:100%; position:absolute; inset:0; display:block }
+.draft { background:#ac9779; border:3px solid #b49c7e; border-radius:6px; gap:1px }
+.draft button { border:0; border-radius:1px; background:var(--floor) }
+.tray button[aria-pressed="true"] { border-color:var(--green); outline:2px solid var(--green); background:#dbe6ca }
+.edit-note { line-height:1.55; color:var(--green); font-size:13px }
+@media(min-width:701px) and (max-height:890px) {
+  .notebook-title,.gentle-rule {display:none}
+  .little-sketch { margin-bottom:10px; max-height:136px }
+  .stats { padding-block:7px }
+  .control-section { margin-block:9px }
+}
+@media(min-width:701px) and (max-height:760px) {
+  .chapter-stamps {display:none}
+  .board-heading { gap:6px; padding:10px }
+  .level-heading h2 { font-size:21px }
+}
+@media(max-width:1000px) {
+  .board-tools .levels-button span {display:none}
+  .board-tools .levels-button { width:44px; padding:0 }
+  .board-tools .levels-button svg { width:21px; height:21px }
+}
+@media(min-width:701px) and (max-width:899px) and (max-height:849px) {
+  .desk { gap:18px; grid-template-columns:minmax(0,1fr) 205px }
+  .game-shell { padding-inline:15px }
+}
+@media(max-width:700px) {
+  .topbar { grid-template-columns:1fr auto 1fr; gap:5px }
+  .top-tools {gap:3px}
+  .top-tools button { border:0; padding:0 }
+  .back {font-size:11px}
+  .board-heading {padding-inline:9px}
+  .board-tools {gap:3px}
+  .eyebrow {letter-spacing:0}
+  .eyebrow:before {display:none}
+  .level-heading h2 {font-size:17px; overflow-wrap:anywhere}
+  .challenge-row {font-size:10px}
+  .stat > span { overflow-wrap:anywhere }
+}
+@media(max-width:419px) {
+  .topbar h1 { font-size:17px;letter-spacing:0 }
+  .topbar h1 svg,.back>span:first-child,.board-heading:before {display:none}
+  .topbar {grid-template-columns:minmax(0,1fr) auto 90px}
+  .topbar .back {font-size:10px}
+  .board-heading { min-height:64px; padding-block:6px }
+  .level-heading h2 {font-size:16px}
+  .chapter-tabs { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .chapter-tabs button {font-size:12px}
+  .room-name { font-size:12px }
+  .room-preview {height:42px}
+  .level-choice strong {font-size:18px}
+  .workshop { grid-template-columns:1fr; gap:10px}
+  .draft { width:min(100%,235px); margin:auto }
+  .tray { grid-template-columns:repeat(7,minmax(0,1fr)) }
+  .tray button { min-height:40px }
+  .dialog-actions button,.mode-row button {font-size:13px}
+}
+@media(max-width:500px),(max-height:500px) {
+  dialog { padding:10px 12px }
+  .dialog-heading {top:-10px}
+  .dialog-heading h2 {font-size:19px}
+  .win-art {width:70px;height:70px}
+}
+@media(max-height:500px) and (min-width:501px) {
+  .board-heading {padding:1px 7px}
+  .level-heading h2 {font-size:15px}
+  .board-caption {min-height:27px;padding:3px 5px}
+  .game-shell { gap:4px }
+  .notebook {gap:2px}
+  .stats {padding-block:3px}
+  dialog[data-mode="review"] #dialog-content {display:grid; grid-template-columns:46% minmax(0,1fr); gap:0 12px; align-items:center}
+  .review-board { grid-column:1; grid-row:1 / span 5; height:min(62dvh,240px) }
+  .readout { margin:2px 0; font-size:12px }
+  dialog[data-mode="review"] .mode-row {margin:4px 0}
+  dialog[data-mode="review"] .scrub {width:100%}
+  dialog[data-mode="review"] .dialog-actions {margin-top:4px}
+  .workshop {width:min(74%,106dvh);float:left; margin:4px 12px 0 0; gap:10px}
+  .workshop + .dialog-actions {flex-direction:column}
+  .edit-note {font-size:12px; line-height:1.3}
+  .workshop + .dialog-actions {margin-top:4px}
+  .workshop + .dialog-actions button {padding:4px}
+  .level-choice {padding:3px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .board .actor, .board .actor *, .board .risk use { animation:none!important;transition:none!important }
+}
+
+@media(min-width:380px) and (max-width:419px) and (min-height:740px) {
+  .board-heading:before { display:block; flex-basis:62px; margin-right:3px }
+  .level-heading {flex:1}
+}

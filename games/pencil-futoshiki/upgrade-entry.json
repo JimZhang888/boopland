@@ -1,0 +1,12 @@
+{
+  "description": "顺着不等号逐格缩小候选。72 道唯一解谜题，另有日题、分步提示和错步复盘。",
+  "locales": {
+    "en": { "description": "Follow the signs to narrow down each cell. Solve 72 unique-solution puzzles, play daily challenges and review mistakes with step-by-step hints." },
+    "ja": { "description": "不等号をたどって候補を絞ろう。答えが一つに決まる72問と日替わり問題。段階ヒントと振り返り付き。" },
+    "ko": { "description": "부등호를 따라 후보를 좁혀 보세요. 정답이 하나인 72문제와 일일 문제, 단계별 힌트와 실수 복습을 담았어요." },
+    "fr": { "description": "Suivez les signes pour éliminer les candidats. 72 grilles à solution unique, des défis quotidiens, des indices progressifs et vos erreurs à revoir." },
+    "de": { "description": "Grenze mit den Zeichen die Zahlen ein. 72 eindeutig lösbare Rätsel, tägliche Aufgaben, schrittweise Tipps und ein Blick zurück auf Fehler." },
+    "es": { "description": "Sigue los signos para descartar candidatos. 72 retos de solución única, un desafío diario, pistas por pasos y repaso de errores." },
+    "pt-BR": { "description": "Use os sinais para eliminar candidatos. São 72 desafios de solução única, além do desafio diário, dicas por etapas e revisão dos erros." }
+  }
+}

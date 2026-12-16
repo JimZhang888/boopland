@@ -2,15 +2,15 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const os = require('node:os');
+
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
-const playwrightPath = process.env.PLAYWRIGHT_MODULE || 'C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright';
+const playwrightPath = process.env.PLAYWRIGHT_MODULE || 'D:/boopland/.qa/p4art/node_modules/playwright-core';
 const { chromium } = require(playwrightPath);
 const base = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const shots = path.join(os.tmpdir(), 'boopland-card-shop-notebook-qa');
+const shots = process.env.CARD_QA || path.resolve(__dirname,'../../..','.qa/upgrade88/card-shop-notebook/legacy');
 let browser;
-test.before(async () => { fs.mkdirSync(shots,{recursive:true}); browser = await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}); });
+test.before(async () => { fs.mkdirSync(shots,{recursive:true}); browser = await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--mute-audio']}); });
 test.after(async () => { if(browser) await browser.close(); });
 async function fresh(width=1280,height=720,lang='en') {
   const context = await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<800});

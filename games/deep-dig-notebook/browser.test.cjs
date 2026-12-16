@@ -1,12 +1,12 @@
 'use strict';
 const {test,after}=require('node:test');
 const assert=require('node:assert/strict');
-const path=require('node:path'),fs=require('node:fs'),os=require('node:os'),http=require('node:http');
+const path=require('node:path'),fs=require('node:fs'),http=require('node:http');
 const {pathToFileURL}=require('node:url');
-const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'D:/boopland/.qa/p4art/node_modules/playwright-core');
 const E=require('./engine.js'),{makePilot}=require('./solver.cjs'),messages=require('./text.js');
 const entry=pathToFileURL(path.join(__dirname,'index.html')).href,KEY='boopland-deep-dig-notebook-v1';
-const output=path.join(os.tmpdir(),'boopland-deep-dig-browser');fs.mkdirSync(output,{recursive:true});
+const output=process.env.DEEP_DIG_QA||path.resolve(__dirname,'../../../.qa/upgrade88/deep-dig-notebook');fs.mkdirSync(output,{recursive:true});
 let browser;const errors=[];
 async function getBrowser(){return browser||=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});}
 async function pageFor(viewport={width:1280,height:720},language='en'){
@@ -20,21 +20,21 @@ async function checkBox(page,selector){const b=await page.locator(selector).boun
 async function assertFit(page){const r=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight}));assert(r.sw<=r.w+1&&r.sh<=r.h+1,'Page overflow '+JSON.stringify(r));}
 test('Chinese and German first-run/play layouts fit mobile portrait, short landscape, tablet and desktop',async()=>{
  for(const viewport of [{width:320,height:568},{width:568,height:320},{width:1280,height:720},{width:768,height:1024}])for(const lang of ['zh-CN','de']){
-  const {page,context}=await pageFor(viewport,lang);await assertFit(page);await checkBox(page,'.modal-back');await checkBox(page,'#modal-footer button');assert.equal(await page.title(),messages[lang].title);
+  const {page,context}=await pageFor(viewport,lang);await assertFit(page);await checkBox(page,'.modal-back');await checkBox(page,'#modal-footer button:first-child');assert.equal(await page.title(),messages[lang].title);
   await page.screenshot({path:path.join(output,`${lang}-${viewport.width}-intro.png`)});await begin(page);
   for(const selector of ['.back','#energy','#bag','#goal','#mine','#return','#cell','#camp','[data-dir="0,-1"]','[data-dir="0,1"]'])await checkBox(page,selector);
   const overlaps=await page.evaluate(()=>{const a=document.querySelector('#goal').getBoundingClientRect(),b=document.querySelector('.controls').getBoundingClientRect();return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;});assert(!overlaps,'Goal overlaps controls');
   for(let n=0;n<6;n++)await page.locator('[data-dir="0,1"]').click();const s=await read(page);assert(s.dug>0&&s.energy<32);assert.equal(await page.locator('#energy').textContent(),s.energy+'/32');
   await assertFit(page);await page.screenshot({path:path.join(output,`${lang}-${viewport.width}-play.png`)});
   await page.locator('#camp').click();assert.equal(await page.locator('#notice').textContent(),messages[lang].campOnly);
-  await page.locator('#return').click();await page.locator('#camp').click();await checkBox(page,'#modal-footer button');await page.screenshot({path:path.join(output,`${lang}-${viewport.width}-shop.png`)});
+  await page.locator('#return').click();await page.locator('#camp').click();await checkBox(page,'#modal-footer button:first-child');await page.screenshot({path:path.join(output,`${lang}-${viewport.width}-shop.png`)});
   await context.close();
  }
 });
 test('all language titles, modal labels and lobby links are localized',async()=>{
  for(const lang of Object.keys(messages)){
   const {page,context}=await pageFor({width:568,height:320},lang);assert.equal(await page.title(),messages[lang].title);assert.equal(await page.locator('#modal-title').textContent(),messages[lang].helpTitle);assert((await page.locator('.back').getAttribute('href')).endsWith('games.html?lang='+lang));
-  await begin(page);await page.locator('#goal').click();await checkBox(page,'#modal-footer button');assert((await page.locator('#modal-body').textContent()).includes(messages[lang].goal11));await context.close();
+  await begin(page);await page.locator('#goal').click();await checkBox(page,'#modal-footer button:first-child');assert((await page.locator('#modal-body').textContent()).includes(messages[lang].goal11));await context.close();
  }
 });
 test('distant clicks and taps leave the miner at the same size and facing',async()=>{
@@ -93,7 +93,7 @@ test('real browser completes the entire campaign by replaying legal controls and
 test('a genuinely exhausted expedition shows rescue and returns safely on small screens',async()=>{
  const exhausted=E.newGame();while(exhausted.phase==='playing'){const r=E.perform(exhausted,{type:'step',dx:0,dy:1});assert(r.ok);}assert.equal(exhausted.phase,'stranded');
  for(const [viewport,lang]of [[{width:320,height:568},'zh-CN'],[{width:568,height:320},'de']]){
-  const {page,context}=await pageFor(viewport,lang);await page.addInitScript(({key,save})=>localStorage.setItem(key,save),{key:KEY,save:E.serialize(exhausted)});await page.reload();await begin(page);assert.equal(await page.locator('#modal-title').textContent(),messages[lang].lossTitle);await checkBox(page,'#modal-footer button');await page.screenshot({path:path.join(output,lang+'-'+viewport.width+'-rescue.png')});await begin(page);const s=await read(page);assert.equal(s.phase,'playing');assert.equal(s.y,0);assert.equal(s.rescues,1);assert.deepEqual(s.hp,exhausted.hp);assert.equal(s.lost.length,Math.floor(exhausted.bag.length/2));await context.close();
+  const {page,context}=await pageFor(viewport,lang);await page.addInitScript(({key,save})=>localStorage.setItem(key,save),{key:KEY,save:E.serialize(exhausted)});await page.reload();await begin(page);assert.equal(await page.locator('#modal-title').textContent(),messages[lang].lossTitle);await checkBox(page,'#modal-footer button:first-child');await page.screenshot({path:path.join(output,lang+'-'+viewport.width+'-rescue.png')});await begin(page);const s=await read(page);assert.equal(s.phase,'playing');assert.equal(s.y,0);assert.equal(s.rescues,1);assert.deepEqual(s.hp,exhausted.hp);assert.equal(s.lost.length,Math.floor(exhausted.bag.length/2));await context.close();
  }
 });
 test('static HTTP serves the same game without missing files or console errors',async()=>{

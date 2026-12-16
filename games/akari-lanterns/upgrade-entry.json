@@ -1,0 +1,26 @@
+{
+  "description": "沿横竖光路放纸灯，绕过隔墙照亮每一格。60 关和每日一题，可试填、逐步推理与复盘。",
+  "locales": {
+    "en": {
+      "description": "Light every square around the walls. Try ideas, follow deductions and replay moves in 60 puzzles plus a daily challenge."
+    },
+    "ja": {
+      "description": "壁を避けて縦横の光ですべてのマスを照らそう。全60問と日替り問題。仮置き、段階ヒント、手順の再生も。"
+    },
+    "ko": {
+      "description": "벽을 피해 가로세로 빛으로 모든 칸을 밝혀요. 60문제와 오늘의 문제에 가정, 단계별 힌트와 복기를 지원해요."
+    },
+    "fr": {
+      "description": "Éclairez chaque case entre les murs. 60 grilles et un défi quotidien avec essais, indices pas à pas et relecture."
+    },
+    "de": {
+      "description": "Erhelle alle Felder zwischen den Mauern. 60 Rätsel und ein Tagesrätsel mit Probezügen, Tipps und Rückblick."
+    },
+    "es": {
+      "description": "Ilumina cada casilla entre muros. 60 niveles y un reto diario con pruebas, pistas paso a paso y repaso de jugadas."
+    },
+    "pt-BR": {
+      "description": "Ilumine cada casa entre muros. 60 fases e um desafio diário com testes, dicas passo a passo e revisão de jogadas."
+    }
+  }
+}

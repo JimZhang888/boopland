@@ -8,13 +8,16 @@
     const width = Math.max(...rows.map(row => row.length));
     const height = rows.length;
     const floors = new Set(), goals = new Set(), boxes = [], tunnels = new Set(), bells = new Set(), gates = new Set();
+    const ice = new Set(), arrows = new Map();
     let player = -1;
     rows.forEach((row, y) => {
       for (let x = 0; x < width; x++) {
         const tile = row[x] || '#', position = y * width + x;
-        if (!'# .$@*+o!='.includes(tile)) throw new Error('Unknown tile: ' + tile);
+        if (!'# .$@*+o!=~^>v<'.includes(tile)) throw new Error('Unknown tile: ' + tile);
         if (tile === '#') continue;
         floors.add(position);
+        if (tile === '~') ice.add(position);
+        if ('^>v<'.includes(tile)) arrows.set(position, Object.keys(DIRECTIONS)['^>v<'.indexOf(tile)]);
         if (tile === 'o') tunnels.add(position);
         if (tile === '!') bells.add(position);
         if (tile === '=') gates.add(position);
@@ -27,19 +30,31 @@
       }
     });
     if (player < 0 || !boxes.length || goals.size !== boxes.length) throw new Error('Cat, boxes and matching goals are required.');
-    const level = { width, height, floors, goals, boxes, player, tunnels, bells, gates };
-    // Reverse-pull reachability identifies tiles from which no goal can be reached.
-    const safe = new Set(goals), queue = [...goals];
-    for (let i = 0; i < queue.length; i++) {
-      for (const direction of Object.keys(DIRECTIONS)) {
-        const previous = neighbor(level, queue[i], direction);
-        const support = neighbor(level, previous, direction);
-        if (floors.has(previous) && !tunnels.has(previous) && floors.has(support) && !safe.has(previous)) {
-          safe.add(previous); queue.push(previous);
-        }
+    const level = { width, height, floors, goals, boxes, player, tunnels, bells, gates, ice, arrows };
+    // Optimistic pushes: gates can be open, and a second box could stop a
+    // slide on any ice cell. Distances remain admissible even in mixed rooms.
+    const reverse = new Map([...floors].map(p => [p, []]));
+    for (const p of floors) for (const d of Object.keys(DIRECTIONS)) {
+      const next = neighbor(level, p, d);
+      if (tunnels.has(p) || !floors.has(2 * p - next) || next < 0) continue;
+      let dest = next;
+      while (floors.has(dest) && !tunnels.has(dest) && (!arrows.has(dest) || arrows.get(dest) === d)) {
+        reverse.get(dest).push(p);
+        if (!ice.has(dest)) break;
+        dest = neighbor(level, dest, d);
       }
     }
-    level.safe = safe;
+    level.safe = new Set();
+    level.dist = [...goals].map(goal => {
+      const q = [goal], dist = new Map([[goal, 0]]);
+      for (const pos of q) {
+        level.safe.add(pos);
+        for (const p of reverse.get(pos)) if (!dist.has(p)) {
+          dist.set(p, dist.get(pos) + 1); q.push(p);
+        }
+      }
+      return dist;
+    });
     return level;
   }
 
@@ -80,13 +95,26 @@
     return null;
   }
 
+  function landing(state, box, direction) {
+    const canEnter = p => passable(state, p, true) && !state.boxes.includes(p)
+      && (!state.level.arrows.has(p) || state.level.arrows.get(p) === direction);
+    let dest = neighbor(state.level, box, direction);
+    if (!canEnter(dest)) return -1;
+    while (state.level.ice.has(dest)) {
+      const next = neighbor(state.level, dest, direction);
+      if (!canEnter(next)) break;
+      dest = next;
+    }
+    return dest;
+  }
+
   function move(state, direction) {
     if (state.won || !DIRECTIONS[direction]) return { moved: false };
     const target = neighbor(state.level, state.player, direction);
     if (!passable(state, target)) return { moved: false };
     const box = state.boxes.indexOf(target);
-    const destination = neighbor(state.level, target, direction);
-    if (box >= 0 && (!passable(state, destination, true) || state.boxes.includes(destination))) return { moved: false };
+    const destination = box >= 0 ? landing(state, target, direction) : -1;
+    if (box >= 0 && destination < 0) return { moved: false };
     const wasOpen = state.gateOpen;
     state.history.push({ player: state.player, box, from: target, direction, pushes: state.pushes, gateOpen: wasOpen });
     state.player = target;
@@ -138,7 +166,75 @@
     return state;
   }
 
-  const api = Object.freeze({ DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable, walkPath,
+  // Minimum-push A*. Each edge stores the shortest walk to one pushing stance.
+  // Do not conflate a search budget with proof of a deadlock.
+  function solve(state, limit = 18000) {
+    const { level } = state, costs = new Map(), frontier = [], seen = new Map();
+    const names = Object.keys(DIRECTIONS);
+    function enqueue(player, boxes, gateOpen, route, pushes) {
+      const key = boxes.slice().sort((a,b) => a-b).join(',');
+      if (!costs.has(key)) {
+        function assign(i, mask) {
+          if (i === boxes.length) return 0;
+          let best = Infinity;
+          for (let j = 0; j < boxes.length; j++) {
+            if ((mask & (1 << j)) || !level.dist[j].has(boxes[i])) continue;
+            best = Math.min(best, level.dist[j].get(boxes[i]) + assign(i+1, mask | (1 << j)));
+          }
+          return best;
+        }
+        costs.set(key, assign(0, 0));
+      }
+      const h = costs.get(key);
+      if (!Number.isFinite(h)) return;
+      (frontier[pushes + h] ??= []).push({ player, boxes, gateOpen, level, key, route, pushes, h });
+    }
+    enqueue(state.player, state.boxes, state.gateOpen, '', 0);
+    let visited = 0;
+    while (true) {
+      const bucket = frontier.find(list => list?.length);
+      if (!bucket) return { dead: true, visited };
+      const n = bucket.pop();
+      if (!n.h) return { route: n.route, pushes: n.pushes, visited };
+      if (++visited > limit) return { limit: true, visited };
+      const paths = new Map([[n.player, '']]);
+      let first = n.player;
+      for (const [cell,path] of paths) {
+        first = Math.min(first, cell);
+        for (const d of names) {
+          const p = neighbor(level, cell, d);
+          if (!paths.has(p) && passable(n,p) && !n.boxes.includes(p)) paths.set(p,path+LETTERS[d]);
+        }
+      }
+      const k = n.key+'|'+first+'|'+Number(n.gateOpen);
+      if (seen.has(k) && seen.get(k) <= n.pushes) continue;
+      seen.set(k,n.pushes);
+      for (const box of n.boxes) for (const d of names) {
+        const stance = 2*box - neighbor(level, box, d);
+        if (!paths.has(stance)) continue;
+        const to = landing(n,box,d);
+        if (!level.safe.has(to)) continue;
+        const boxes = n.boxes.map(b => b === box ? to : b);
+        enqueue(box, boxes, n.gateOpen || level.bells.has(to), n.route+paths.get(stance)+LETTERS[d], n.pushes+1);
+      }
+    }
+  }
+
+  function risks(state) {
+    if (state.won || deadlocked(state)) return [];
+    const list = [];
+    for (const direction of Object.keys(DIRECTIONS)) {
+      const box = neighbor(state.level, state.player, direction);
+      if (!state.boxes.includes(box)) continue;
+      const to = landing(state,box,direction);
+      if (to < 0) continue;
+      const boxes = state.boxes.map(b => b === box ? to : b);
+      if (deadlocked({...state,boxes})) list.push({direction, to});
+    }
+    return list;
+  }
+
+  const api = Object.freeze({ landing, solve, risks, DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable, walkPath,
     serialize: state => state.history.map(step => LETTERS[step.direction]).join(''),
     placed: state => state.boxes.filter(position => state.level.goals.has(position)).length
   });

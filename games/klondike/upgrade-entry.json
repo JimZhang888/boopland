@@ -1,0 +1,12 @@
+{
+  "description": "红黑相间，按花色从 A 收到 K。翻一张或三张，挑战有解题库和每日牌局，复盘时换条路再试。",
+  "locales": {
+    "en": {"description":"Draw one or three and build each suit from ace to king. Try solvable deals and daily challenges, or rewind to explore another line."},
+    "ja": {"description":"1枚・3枚めくりで同じマークをAからKへ。解ける問題集や今日の一局に挑み、分岐に戻って別の手も試そう。"},
+    "ko": {"description":"한 장 또는 세 장씩 뽑아 무늬별로 A부터 K까지 모으세요. 풀이가 있는 문제와 오늘의 판에 도전하고 복기로 다른 수를 시도하세요."},
+    "fr": {"description":"Piochez une ou trois cartes et montez chaque couleur de l’as au roi. Tentez les défis résolubles et la donne du jour, puis explorez une autre piste."},
+    "de": {"description":"Ziehe eine oder drei Karten und sammle jede Farbe vom Ass bis zum König. Löse Aufgaben und Tagesspiele und gehe zurück, um andere Züge zu testen."},
+    "es": {"description":"Roba una o tres cartas y ordena cada palo del as al rey. Prueba los retos con solución y la partida diaria. Retrocede para explorar otra ruta."},
+    "pt-BR": {"description":"Compre uma ou três cartas e monte cada naipe do ás ao rei. Experimente jogos com solução e desafios diários. Volte para testar outro caminho."}
+  }
+}

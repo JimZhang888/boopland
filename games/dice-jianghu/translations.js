@@ -119,5 +119,59 @@
     if (row.length !== keys.length) throw new Error('Translation count: ' + language + ' ' + row.length + '/' + keys.length);
     return [language, Object.fromEntries(keys.map((key, i) => [key, row[i]]))];
   }));
+  const extra = [
+    ["wind","逐风","Wind","風","바람","Vent","Wind","Viento","Vento"],
+    ["tide","听潮","Tide","潮","파도","Marée","Flut","Marea","Maré"],
+    ["spring","回春","Bloom","春","봄","Éveil","Blüte","Flor","Flor"],
+    ["classic","旧江湖","Classic","旧江湖","기본","Classique","Klassik","Clásico","Clássico"],
+    ["windRule","两枚出招骰相差 1，下回合攻 +6。若也格挡，本回合攻 +4。","Consecutive Strike dice give +6 attack next turn. Add Guard for +4 attack now.","攻撃の連番で次の手に攻+6。防御も使うと今も攻+4。","공격 눈이 연속이면 다음 턴 공격 +6. 방어도 하면 이번 턴 공격 +4.","Deux dés d’attaque consécutifs donnent +6 au tour suivant. Parez aussi pour +4 en attaque ce tour.","Zwei aufeinanderfolgende Angriffswürfel geben nächste Runde +6 Angriff. Mit Block sofort +4 Angriff dazu.","Dados consecutivos al atacar dan +6 de ataque el turno siguiente. Si bloqueas, +4 de ataque ahora.","Dados consecutivos no ataque dão +6 de ataque no próximo turno. Com defesa, +4 de ataque agora."],
+    ["tideRule","出招与格挡各一枚凑 7，盾 +6。全挡时反击 5。","A Strike die and a Guard die totaling 7 give +6 block. Full block counters for 5.","攻撃と防御の各1個が計7で盾+6。完全防御で反撃5。","공격과 방어 하나씩 합이 7이면 방패 +6. 완전히 막으면 반격 5.","Un dé d’attaque et un de parade totalisant 7 donnent +6 en parade. Parade totale → riposte de 5.","Ein Angriffs- und ein Blockwürfel ergeben 7 → +6 Block. Voller Block kontert mit 5.","Un dado de ataque y otro de bloqueo que sumen 7 dan +6 de bloqueo. Bloqueo total devuelve 5.","Um dado de ataque e um de defesa somando 7 dão +6 de defesa. Defesa total devolve 5."],
+    ["springRule","一枚调息骰不小于一枚出招骰，攻 +5。多余回血转盾，最多 5。","A Recover die ≥ a Strike die adds 5 attack. Excess healing gives up to 5 block.","調息の目が攻撃の目以上で攻+5。余った回復は最大5まで盾に。","회복 눈 하나가 공격 눈 하나 이상이면 공격 +5. 초과 회복은 최대 5까지 방패로 전환.","Un dé de soin ≥ un dé d’attaque donne +5 en attaque. Les soins en trop donnent jusqu’à 5 de parade.","Heilwürfel ≥ Angriffswürfel gibt +5 Angriff. Überschüssige Heilung gibt bis zu 5 Block.","Un dado de cura ≥ uno de ataque da +5 de ataque. La cura sobrante da hasta 5 de bloqueo.","Dado de cura ≥ dado de ataque dá +5 de ataque. A cura extra dá até 5 de defesa."],
+    ["classicRule","原版六关，沿主路前进，无流派加成。","Six original duels on one path, without school bonuses.","元の一本道の六戦。流派の効果なし。","원작의 여섯 대결. 분기와 문파 보너스 없음.","Six duels d’origine sur une voie, sans bonus d’école.","Sechs klassische Duelle ohne Abzweigungen und Schulboni.","Seis duelos originales sin desvíos ni bonos de escuela.","Seis duelos originais sem desvios nem bônus de escola."],
+    ["schools","流派","School","流派","문파","École","Schule","Escuela","Escola"],
+    ["trials","试炼","Trials","試練","시련","Défis","Prüfung","Retos","Desafios"],
+    ["trial0","自在行","Free journey","自由旅","자유 여행","Voyage libre","Freie Reise","Viaje libre","Viagem livre"],
+    ["trial1","追风 · ≤16 回合","Sprint · ≤16 turns","疾風 · 16手以内","질주 · 16턴 이내","Sprint · ≤16 tours","Sprint · ≤16 Runden","Sprint · ≤16 turnos","Corrida · ≤16 turnos"],
+    ["trial2","连云 · ≥21 连招","Chain · ≥21 combos","連雲 · 技21回以上","연결 · 연계 21회 이상","Chaîne · ≥21 combos","Kette · ≥21 Kombos","Cadena · ≥21 combos","Corrente · ≥21 combos"],
+    ["trial3","长生 · 剩余体力 ≥40","Vitality · ≥40 HP left","長命 · 残り体力40以上","장수 · 남은 체력 40 이상","Vitalité · ≥40 PV restants","Vitalität · ≥40 LP übrig","Vigor · ≥40 de vida final","Vigor · ≥40 de vida final"],
+    ["trialInfo","试炼固定骰序，重掷不改后续四骰。对手攻 +2，通关并达标得印。","Fixed hands in trials, unaffected by rerolls. Foes get +2 attack. Win and meet the goal for a seal.","試練の出目は固定。振り直しても次は同じ。敵の攻+2。勝利と目標達成で印を獲得。","시련의 눈은 고정이며 다시 던져도 다음 턴은 같아요. 적 공격 +2. 목표를 달성하고 이기면 인장을 받아요.","En défi les jets sont fixes, même après relance. Adversaire +2 en attaque. Gagnez avec l’objectif pour un sceau.","Feste Würfe trotz Neuwurf. Gegner haben +2 Angriff. Siege mit erfülltem Ziel für ein Siegel.","Tiradas fijas incluso si repites. Rivales con +2 de ataque. Gana y cumple la meta para recibir un sello.","Rolagens fixas mesmo se repetir. Rivais com +2 de ataque. Vença e cumpra a meta para ganhar um selo."],
+    ["map","行路图","Map","旅の地図","지도","Carte","Karte","Mapa","Mapa"],
+    ["review","复盘","Review","振り返り","복기","Revoir","Rückblick","Repaso","Rever"],
+    ["pause","暂停","Pause","一時停止","일시 정지","Pause","Pause","Pausa","Pausa"],
+    ["route","下一程 · 二选一","Choose your path","次の道を選ぶ","다음 길 선택","Choisissez la voie","Wähle den Weg","Elige tu ruta","Escolha o caminho"],
+    ["road0","对手盾 +5，任意连招可破","Foe +5 block unless you combo","敵の盾+5、技で解除","적 방패 +5, 연계로 해제","Adversaire +5 parade, annulé par un combo","Gegner +5 Block, entfällt bei Kombo","Rival +5 bloqueo salvo si haces combo","Rival +5 defesa salvo com combo"],
+    ["road1","对手攻 +5，三栏用齐可解","Foe +5 attack unless all 3 moves used","敵の攻+5、全3種で解除","적 공격 +5, 세 동작으로 해제","Adversaire +5 attaque sauf si les 3 gestes sont joués","Gegner +5 Angriff, entfällt bei allen 3 Aktionen","Rival +5 ataque salvo si usas las 3 acciones","Rival +5 ataque salvo se usar as 3 ações"],
+    ["branch1","渡口","Ferry","渡し場","나루","Bac","Fähre","Barca","Balsa"],
+    ["branch2","茶亭","Teahouse","茶屋","찻집","Salon de thé","Teehaus","Casa de té","Casa de chá"],
+    ["branch3","暖泉","Hot spring","温泉","온천","Source","Quelle","Termas","Termas"],
+    ["branch4","回音谷","Echo vale","響谷","메아리골","Val d’écho","Echotal","Valle del eco","Vale do eco"],
+    ["branch5","青山南麓","South pass","青山南口","청산 남쪽","Col sud","Südpass","Paso sur","Passo sul"],
+    ["event10","水镜 · 重掷改为翻面（7 减原点数）","Mirror · Flip instead of rerolling (7 − die)","水鏡 · 振り直しは裏返しに（7−目）","거울 · 다시 던지는 대신 뒤집기(7−눈)","Miroir · Retournez le dé au lieu de relancer (7 − dé)","Spiegel · Umdrehen statt neu würfeln (7 − Wert)","Espejo · Voltea en vez de repetir (7 − dado)","Espelho · Vire em vez de rolar (7 − dado)"],
+    ["event11","渡船 · 登岸时回血 6","Ferry · Heal 6 on arrival","渡し船 · 到着時に6回復","나룻배 · 도착 시 체력 +6","Bac · Soigne 6 à l’arrivée","Fähre · Heile 6 bei Ankunft","Barca · Recupera 6 al llegar","Balsa · Cure 6 ao chegar"],
+    ["event20","钟鸣 · 最小格挡骰计两次","Bell · Count lowest Guard die twice","鐘 · 最小の防御の目を2回加算","종 · 최소 방어 눈 두 번 합산","Cloche · Plus petit dé de parade doublé","Glocke · Kleinster Blockwürfel zählt doppelt","Campana · Duplica el menor dado de bloqueo","Sino · Dobre o menor dado de defesa"],
+    ["event21","新茶 · 每回合可重掷两次","Tea · Two rerolls each turn","新茶 · 毎手番2回振り直せる","새 차 · 턴마다 다시 던지기 2회","Thé · Deux relances par tour","Tee · Zwei Neuwürfe pro Runde","Té · Repite dos veces por turno","Chá · Duas novas rolagens por turno"],
+    ["event30","独行 · 只用一枚出招时攻 +5","Solitude · Just one Strike die gives +5 attack","独行 · 攻撃が1個だけなら攻+5","독행 · 공격 주사위 하나만 쓰면 공격 +5","Solitude · Un seul dé d’attaque donne +5 en attaque","Alleingang · Genau ein Angriffswürfel gibt +5 Angriff","Soledad · Solo un dado de ataque da +5 de ataque","Solidão · Só um dado de ataque dá +5 de ataque"],
+    ["event31","温泉 · 调息时盾 +3","Bath · Recover gives +3 block","湯治 · 調息で盾+3","온천 · 회복 시 방패 +3","Bain · Soin donne +3 parade","Bad · Heilung gibt +3 Block","Baño · Curar da +3 de bloqueo","Banho · Curar dá +3 de defesa"],
+    ["event40","静坐 · 未重掷时盾 +4","Stillness · Skip reroll for +4 block","静坐 · 振り直さずに盾+4","명상 · 다시 던지지 않으면 방패 +4","Calme · Sans relance, +4 parade","Ruhe · Ohne Neuwurf +4 Block","Calma · Sin repetir, +4 de bloqueo","Calma · Sem repetir, +4 de defesa"],
+    ["event41","谷响 · 至少三枚出招时攻 +5","Echo · ≥3 Strike dice give +5 attack","山彦 · 攻撃3個以上で攻+5","메아리 · 공격 3개 이상이면 공격 +5","Écho · ≥3 dés d’attaque donnent +5 en attaque","Echo · ≥3 Angriffswürfel geben +5 Angriff","Eco · ≥3 dados de ataque dan +5 de ataque","Eco · ≥3 dados de ataque dão +5 de ataque"],
+    ["event50","誓约 · 先失 5 血，出招时攻 +5","Vow · Lose 5 HP now, +5 attack on Strike","誓い · 体力を5払い、攻撃時に攻+5","맹세 · 체력 5 소모, 공격 시 공격 +5","Vœu · Perdez 5 PV, +5 en attaque si vous frappez","Eid · Verliere 5 LP, +5 Angriff beim Angreifen","Voto · Pierde 5 de vida, +5 al atacar","Voto · Perca 5 de vida, +5 ao atacar"],
+    ["event51","归山 · 立即回血 12","Homecoming · Heal 12 now","帰山 · 今すぐ12回復","귀환 · 즉시 체력 +12","Retour · Soigne 12 maintenant","Heimkehr · Heile sofort 12","Regreso · Recupera 12 ahora","Retorno · Cure 12 agora"],
+    ["duelOnly","路遇与对手加成都仅限下一战","Road effects last one duel","道の効果は次の一戦のみ","길 효과는 다음 한 대결만 적용","Effets pour le prochain duel uniquement","Wegeffekte gelten für ein Duell","Efectos solo para el siguiente duelo","Efeitos só no próximo duelo"],
+    ["rethink","点骰换招，试算另一种结果。原局不变。","Tap dice to switch moves and compare. Your run stays intact.","骰子を押して別の技を試す。本局は変わりません。","주사위를 눌러 다른 수를 비교해요. 실제 대결은 그대로예요.","Touchez un dé pour changer de geste sans modifier la partie.","Tippe für einen anderen Zug auf Würfel. Die Partie bleibt erhalten.","Toca dados para comparar jugadas sin alterar tu partida.","Toque nos dados para comparar ações sem mudar a partida."],
+    ["original","原招","Original","元の技","원래 수","Initial","Original","Original","Original"],
+    ["alternate","试招","What if","仮の技","다른 수","Essai","Variante","Prueba","Teste"],
+    ["same","同局重试","Same seed","同じ出目で再挑戦","같은 시드","Même tirage","Gleiche Würfe","Misma semilla","Mesma semente"],
+    ["flip","翻面","Flip","反転","뒤집기","Retourner","Drehen","Voltear","Virar"],
+    ["recast","重掷","Reroll","振り直し","다시","Relancer","Neuwurf","Repetir","Repetir"],
+    ["noSave","无法存档，仅本次有效","Storage off · session only","保存不可・今回のみ","저장 불가 · 이번만","Sauvegarde indisponible","Speichern nicht möglich","Sin guardado","Sem gravação"],
+    ["nextTurn","下回合","Next turn","次の手","다음 턴","Tour suivant","Nächste Runde","Próximo turno","Próximo turno"],
+    ["select","选定","Choose","決定","선택","Choisir","Wählen","Elegir","Escolher"],
+    ["openHand","点招式，依次放入亮起的骰子","Tap a move for the highlighted die","光る骰子の技を選ぶ","빛나는 주사위의 동작 선택","Choisissez un geste pour le dé marqué","Aktion für markierten Würfel wählen","Elige acción para el dado marcado","Ação para o dado marcado"],
+    ["routeHelp","第一掷前可选流派和试炼。胜后选心法，再择路。点行路图查看当前路遇。","Choose a school and trial before rolling. After a win, pick a skill and a path. See road effects on the map.","初手前に流派と試練を選択。勝利後に心法と道を選び、地図で効果を確認。","첫 턴 전 문파와 시련을 선택해요. 승리 후 심법과 길을 고르고 지도에서 효과를 확인해요.","Avant le premier jet, choisissez école et défi. Après chaque victoire, choisissez technique et voie. Voir les effets sur la carte.","Vor dem ersten Wurf Schule und Prüfung wählen. Nach jedem Sieg Technik und Weg wählen. Die Karte zeigt Effekte.","Elige escuela y reto antes de tirar. Tras ganar, elige técnica y ruta. Consulta los efectos en el mapa.","Escolha escola e desafio antes de jogar. Após vencer, escolha técnica e caminho. Veja os efeitos no mapa."]
+  ];
+  const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  for (const [key,...line] of extra) {
+    languages.forEach((lang,i) => { dictionaries[lang][key] = line[i]; });
+  }
   BooplandI18n.register('jianghu', dictionaries);
 })();

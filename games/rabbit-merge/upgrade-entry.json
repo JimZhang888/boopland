@@ -1,0 +1,26 @@
+{
+  "description": "在四种篮筐里碰出月亮兔，按顺序完成合成订单，或挑战每日同序的 30 投。",
+  "locales": {
+    "en": {
+      "description": "Merge bunnies in four baskets, fill orders in sequence or try the same 30 drops all day."
+    },
+    "ja": {
+      "description": "4種類のかごでうさぎを合体。順番に注文をこなしたり、毎日決まった30匹で記録に挑もう。"
+    },
+    "ko": {
+      "description": "네 가지 바구니에서 토끼를 합쳐 주문을 순서대로 완성하거나, 매일 같은 순서의 30마리로 기록에 도전해요."
+    },
+    "fr": {
+      "description": "Fusionnez les lapins dans quatre paniers. Suivez les commandes ou tentez les 30 lancers du jour."
+    },
+    "de": {
+      "description": "Vereine Häschen in vier Körben. Erfülle Aufträge der Reihe nach oder versuche dich an den 30 Würfen des Tages."
+    },
+    "es": {
+      "description": "Junta conejitos en cuatro cestas, completa pedidos en orden o prueba los 30 lanzamientos del día."
+    },
+    "pt-BR": {
+      "description": "Junte coelhos em quatro cestas, complete pedidos em ordem ou tente as 30 jogadas do dia."
+    }
+  }
+}

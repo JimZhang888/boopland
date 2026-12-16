@@ -1,0 +1,54 @@
+(function(){
+ 'use strict';
+ const keys='zone0|zone1|zone2|zone3|zone4|boat|card|indigo|sluice|launch|pier|press|dryer|gallery|daily|best|retry|leave|find|follow|pinned|score|clean|dailyInfo|dailyWin|ending|story3|story4|say_art|say_harbor|say_foam|needInk|printed|dried|sailing|prompt_sluice|prompt_launch|prompt_pier|prompt_press|prompt_dryer|prompt_gallery|alt|guided|tabs|introPlus'.split('|');
+ const words={
+ 'zh-CN':`早市|花园|洗衣巷|河埠|印坊|纸船|明信片|蓝墨水|水闸|船台|码头|印台|风扇|画墙|每日挑战|最佳|再试一次|回到手记|找物|带路|追踪中|被抓 {n} 次|零失手|独立小镇，完成三件事。试试一次也不被抓！重试会重置挑战，原手记不变。|今日三件，全都搞定！|三十件小事都记下了。皮普寄来一张明信片，落款是一枚湿漉漉的爪印。|水轮一转，纸船就能运货。把东西和船放在左边船台，再叫一声。到右边码头收货。|红蓝两色能套印成紫色。在印台旁叫一声，让纸船和明信片一起上色。|这爪印真眼熟！|水上邮局？|河里也洗衣？|印台还缺颜料|印上了！|墨迹干了！|开船啦！|卷心菜、木箱或装水的壶可以开闸|放好纸船和货物，在船台叫一声|在右岸取回船和货物|放颜料和纸张，叫一声压印|放印好的明信片，叫一声吹干|放彩船和干画片，叫一声邀客|或|点任务名追踪，点「找物」带路。|手记|五个街区，三十场恶作剧。点物件拿起，在目标旁放下。打开手记找线索。 `,
+ en:`Market|Garden|Laundry|Wharf|Print shop|Paper boat|Postcard|Blue ink|Sluice|Slipway|Pier|Press|Fan|Gallery|Daily|Best|Retry|Back to story|Find|Guide me|Tracked|Caught × {n}|No catches|A separate town with three goals. Try for a clean run! Retrying resets only the challenge.|Three tricks in one day!|Thirty tricks later, Pip sends you a postcard signed with a soggy paw print.|Start the wheel. Leave the boat and cargo on the left slipway and chirp. Collect them at the right pier.|Red and blue make purple. Chirp at the press to print the boat and postcard together.|I know that paw!|Floating post office?|River laundry?|Add ink first|Fresh off the press!|Ink dry!|All aboard!|Open with cabbage, a crate or a full pot|Leave boat and cargo here and chirp|Collect boat and cargo here|Add colour and paper, then chirp|Leave a print and chirp to dry it|Leave a coloured boat and dry card, then chirp|or|Tap a title to track it. Find leads you to items.|Notes|Five streets, thirty tricks. Tap an item to take it, then drop it near a target. Check your notes for clues.`,
+ ja:`朝市|庭|洗濯場|川岸|印刷所|紙の船|はがき|青インク|水門|船台|桟橋|印刷台|扇風機|画廊|今日の挑戦|ベスト|再挑戦|手帳に戻る|物探し|案内|追跡中|捕まった回数 {n}|捕獲ゼロ|別の町で三つ達成しよう。捕まらずにできるかな？ 再挑戦しても手帳はそのまま。|今日の三つを達成！|三十のいたずらの後、ピップから濡れた足跡のはがきが届いた。|水車を回し、左の船台に船と荷物を置いて鳴こう。右の桟橋で受け取れるよ。|赤と青で紫に。印刷台で鳴けば、船とはがきが同時に染まる。|見覚えのある足跡！|水上郵便局？|川で洗濯？|まずはインクを|刷れた！|乾いた！|出航！|キャベツ、木箱、水入りのポットで開く|船と荷物を置いて鳴こう|船と荷物を受け取ろう|色と紙を置いて鳴こう|刷ったはがきを置いて鳴こう|色付きの船と乾いたはがきを置いて鳴こう|または|題名で追跡、物探しで案内。|手帳|五つの街で三十のいたずら。物をタップして拾い、目的地に置こう。ヒントは手帳に。 `,
+ ko:`시장|정원|빨래터|나루|인쇄소|종이배|엽서|파란 잉크|수문|선대|부두|인쇄대|선풍기|전시장|오늘의 도전|최고|다시 도전|수첩으로|물건 찾기|안내|추적 중|잡힌 횟수 {n}|무사 통과|별도 마을에서 세 가지를 완수해요. 한 번도 안 잡힐 수 있을까요? 재도전해도 수첩은 그대로예요.|오늘의 세 가지 성공!|서른 가지 장난을 마치자 핍이 젖은 발자국이 찍힌 엽서를 보내 왔어요.|물레방아를 돌리고 왼쪽 선대에 배와 짐을 놓고 울어요. 오른쪽 부두에서 찾아요.|빨강과 파랑을 섞으면 보라색! 인쇄대에서 울면 배와 엽서를 함께 물들여요.|낯익은 발자국!|물 위의 우체국?|강에서 빨래를?|잉크부터 놓아요|인쇄 완료!|말랐어요!|출항!|양배추나 상자, 물이 든 주전자로 열어요|배와 짐을 놓고 울어요|배와 짐을 찾아요|물감과 종이를 놓고 울어요|인쇄한 엽서를 놓고 울어요|색칠한 배와 마른 엽서를 놓고 울어요|또는|제목을 눌러 추적하고 물건 찾기로 이동해요.|수첩|다섯 동네에서 서른 가지 장난을 쳐요. 물건을 눌러 집고 목표 옆에 내려놓아요. 수첩에서 힌트를 봐요.`,
+ fr:`Marché|Jardin|Lavoir|Quai|Atelier|Bateau en papier|Carte postale|Encre bleue|Écluse|Cale|Ponton|Presse|Ventilateur|Galerie|Défi du jour|Record|Réessayer|Retour au récit|Objets|Guider|Suivi|Prises × {n}|Sans capture|Trois objectifs dans un village à part. Évitez les voisins ! Rejouer ne modifie pas le carnet.|Trois farces réussies !|Après trente farces, Pip vous envoie une carte signée d’une empreinte mouillée.|Lancez la roue. Posez bateau et objets sur la cale à gauche et criez. Récupérez le tout à droite.|Rouge et bleu donnent du violet. Criez près de la presse pour imprimer le bateau et la carte ensemble.|Je connais cette patte !|Poste flottante ?|Lessive en rivière ?|Ajoutez de l’encre|Tout juste imprimé !|Encre sèche !|En route !|Chou, caisse ou théière pleine pour ouvrir|Posez bateau et objets puis criez|Récupérez bateau et objets ici|Posez encre et papier puis criez|Posez la carte imprimée puis criez|Posez le bateau coloré et la carte sèche puis criez|ou|Touchez un titre pour le suivre ou Objets pour vous guider.|Carnet|Cinq quartiers, trente farces. Touchez un objet et posez-le près du but. Le carnet vous aide.`,
+ de:`Markt|Garten|Wäsche|Hafen|Druckerei|Papierboot|Postkarte|Blaue Tinte|Schleuse|Rampe|Steg|Presse|Lüfter|Galerie|Tagesziel|Rekord|Nochmal|Zur Geschichte|Suchen|Hinführen|Markiert|Erwischt × {n}|Unentdeckt|Drei Ziele in einem eigenen Dorf. Bleib unentdeckt! Ein Neustart ändert dein Heft nicht.|Drei Streiche geschafft!|Nach dreißig Streichen schickt Pip dir eine Karte mit einem nassen Pfotenabdruck.|Dreh das Rad. Lege Boot und Fracht links auf die Rampe und rufe. Hol beides rechts ab.|Rot und Blau ergeben Violett. Rufe an der Presse, um Karte und Boot zugleich zu bedrucken.|Diese Pfote kenne ich!|Schwimmende Post?|Flusswäsche?|Erst Tinte auflegen|Frisch gedruckt!|Tinte trocken!|Leinen los!|Kohl, Kiste oder volle Kanne öffnet die Schleuse|Boot und Fracht ablegen und rufen|Boot und Fracht hier abholen|Farbe und Papier auflegen und rufen|Bedruckte Karte ablegen und rufen|Buntes Boot und trockene Karte ablegen und rufen|oder|Titel antippen zum Markieren. Die Suche führt zu Dingen.|Heft|Fünf Viertel, dreißig Streiche. Tippe Dinge an und lege sie am Ziel ab. Im Heft gibt es Tipps.`,
+ es:`Plaza|Jardín|Lavado|Puerto|Taller|Barco de papel|Postal|Tinta azul|Compuerta|Rampa|Muelle|Prensa|Ventilador|Galería|Reto diario|Récord|Reintentar|Volver al cuento|Buscar|Guíame|Marcado|Capturas × {n}|Sin capturas|Tres metas en otro pueblo. ¡Evita que te atrapen! Reintentar no afecta al cuaderno.|¡Tres bromas logradas!|Tras treinta bromas, Pip te envía una postal firmada con una huella mojada.|Activa la rueda. Deja el barco y la carga en la rampa izquierda y chilla. Recógelos a la derecha.|Rojo y azul dan morado. Chilla en la prensa para imprimir el barco y la postal juntos.|¡Conozco esa huella!|¿Correo flotante?|¿Lavado en el río?|Falta tinta|¡Recién impreso!|¡Tinta seca!|¡A navegar!|Abre con col, caja o tetera llena|Deja el barco y la carga y chilla|Recoge el barco y la carga|Pon color y papel y chilla|Deja la postal impresa y chilla|Deja el barco de color y la postal seca y chilla|o|Toca un título para seguirlo. Buscar te guía a los objetos.|Notas|Cinco barrios, treinta bromas. Toca un objeto y déjalo cerca del destino. Hay pistas en el cuaderno.`,
+ 'pt-BR':`Feira|Jardim|Varal|Porto|Oficina|Barco de papel|Cartão-postal|Tinta azul|Comporta|Rampa|Cais|Prensa|Ventilador|Galeria|Desafio diário|Recorde|Tentar de novo|Voltar à história|Buscar|Guiar|Marcado|Capturas × {n}|Sem capturas|Três metas em outra vila. Tente escapar de todos! Recomeçar não altera o caderno.|Três travessuras feitas!|Depois de trinta travessuras, Pip envia um cartão assinado com uma pata molhada.|Gire a roda. Deixe barco e carga na rampa à esquerda e chame. Pegue tudo à direita.|Vermelho e azul dão roxo. Chame na prensa para estampar o barco e o cartão juntos.|Conheço essa pata!|Correio flutuante?|Lavagem no rio?|Falta tinta|Acabou de sair!|Tinta seca!|Vamos navegar!|Abra com repolho, caixa ou bule cheio|Deixe o barco e a carga e chame|Pegue o barco e a carga aqui|Ponha tinta e papel e chame|Ponha o cartão impresso e chame|Ponha o barco colorido e o cartão seco e chame|ou|Toque no título para marcar. Buscar guia até os objetos.|Notas|Cinco bairros, trinta travessuras. Toque no objeto e deixe-o perto do destino. Veja as dicas no caderno.`
+ };
+ const titles={
+  'zh-CN':'让水轮转起来|纸船第一次靠岸|让纸船拖出一河泡泡|让皮普来码头收包裹|用纸船寄出干了的画片|紫船借风，扬帆过河|给印台添一抹红|调出蓝色的墨|在明信片上套印紫爪印|给纸船印上颜色|把紫爪印吹干|请邻居看彩船和明信片展',
+  en:'Get the water wheel turning|Sail the paper boat to the pier|Leave a bubbly wake|Bring Pip a parcel by boat|Mail a dry print by boat|Give the purple boat a sail|Add red to the press|Make blue ink|Print a purple paw on the postcard|Print a colour on the paper boat|Dry the purple paw print|Invite neighbours to a boat and postcard exhibit',
+  ja:'水車を回そう|紙の船を桟橋へ|泡の航跡をつくろう|ピップに船で荷物を届ける|乾いた絵はがきを船で送る|紫の船に帆をつけて出航|印刷台に赤を加える|青インクを作る|はがきに紫の足跡を刷る|紙の船に色を刷る|紫の足跡を乾かす|船とはがきの展覧会に招待',
+  ko:'물레방아 돌리기|종이배를 부두로 보내기|배 뒤에 거품 남기기|배로 핍에게 소포 보내기|마른 엽서를 배로 보내기|보라색 배에 돛을 달아 띄우기|인쇄대에 빨강 더하기|파란 잉크 만들기|엽서에 보라색 발자국 찍기|종이배에 색 입히기|보라색 발자국 말리기|배와 엽서 전시회에 이웃 초대하기',
+  fr:'Faites tourner la roue|Amenez le bateau au ponton|Laissez un sillage de bulles|Expédiez un colis à Pip par bateau|Envoyez une carte sèche par bateau|Hissez une voile sur le bateau violet|Ajoutez du rouge à la presse|Créez une encre bleue|Imprimez une patte violette sur la carte|Colorez le bateau à la presse|Séchez la patte violette|Invitez les voisins à voir le bateau et la carte',
+  de:'Dreh das Wasserrad|Segle mit dem Boot zum Steg|Zieh eine Schaumspur|Schicke Pip ein Paket per Boot|Verschicke die trockene Karte per Boot|Setze Segel auf dem lila Boot|Gib Rot auf die Presse|Mische blaue Tinte|Druck eine lila Pfote auf die Karte|Bedrucke das Papierboot|Trockne den lila Abdruck|Zeige den Nachbarn Boot und Karte',
+  es:'Gira la rueda de agua|Lleva el barco al muelle|Deja una estela de burbujas|Envía un paquete a Pip en barco|Envía una postal seca en barco|Pon una vela al barco morado y navega|Añade rojo a la prensa|Crea tinta azul|Imprime una huella morada en la postal|Colorea el barco en la prensa|Seca la huella morada|Invita al barrio a ver el barco y la postal',
+  'pt-BR':'Gire a roda de água|Leve o barco até o cais|Deixe um rastro de bolhas|Envie o pacote a Pip de barco|Envie um cartão seco de barco|Coloque uma vela no barco roxo e navegue|Ponha vermelho na prensa|Faça tinta azul|Imprima uma pata roxa no cartão|Estampe o barco de papel|Seque a pata roxa|Convide a vizinhança para ver o barco e o cartão'
+ };
+ const dict=window.RaccoonLocale.dict;
+ for(const [lang,d] of Object.entries(dict)){
+  const vals=words[lang].split('|');
+  if(vals.length!==keys.length)throw Error('river locale '+lang);
+  keys.forEach((key,k)=>d[key]=vals[k].trim());
+  d.progress=d.progress.replace('18','30');
+  titles[lang].split('|').forEach((v,k)=>d['task'+(18+k)]=v);
+  const alt=' '+d.alt+' ', go=' → ', shout=go+d.noise;
+  const red=d.sock+alt+d.apple,blue=d.indigo+alt+d.teapot+go+d.fountain;
+  const ink='('+red+') + ('+blue+')';
+  const sail=d.sluice+' ✓ · '+d.boat+' + ';
+  const launch=go+d.launch+shout;
+  const recipes=[
+   d.cabbage+alt+d.crate+alt+'('+d.can+go+d.pond+')'+go+d.sluice,
+   d.sluice+' ✓ · '+d.boat+launch,
+   sail+d.soap+launch,sail+d.parcel+launch,
+   d.task28+' ✓ · '+sail+d.card+launch,
+   ink+' + '+d.boat+go+d.press+shout+' · '+sail+'('+d.umbrella+alt+d.ribbon+')'+launch,
+   '('+red+')'+go+d.press,'('+blue+')'+go+d.press,
+   ink+' + '+d.card+go+d.press+shout,
+   d.indigo+' + '+d.boat+go+d.press+shout,
+   d.task26+' ✓ · '+d.card+go+d.dryer+shout+alt+d.line,
+   d.task27+' ✓ · '+d.task28+' ✓ · '+d.boat+' + '+d.card+go+d.gallery+shout
+  ];
+  recipes.forEach((v,k)=>{
+   d['hint'+(18+k)+'a']=d['prompt_'+['sluice','launch','launch','pier','dryer','press','press','press','press','press','dryer','gallery'][k]];
+   d['hint'+(18+k)+'b']=v;
+  });
+ }
+ BooplandI18n.register('raccoon',dict);
+})();

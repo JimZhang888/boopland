@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#dce5d8">
   <title>Block Dispatch</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="4" data-load-images="#map img"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -15,10 +15,77 @@
   <script defer src="engine.js"></script>
   <script defer src="strings.js"></script>
   <script defer src="app.js"></script>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path stroke="#825739" opacity=".28" d="M2 0v5"/>
+    </pattern>
+    <g id="sun">
+      <path fill="#ffebbd" d="M11 43C10 6 66 2 69 37S15 81 11 43Z" stroke="none"/>
+      <path d="M39 4v9m2 54 1 8M5 43l8-1m53-4 9-1M15 18l6 5m38 34 6 6m-7-43 6-7M16 66l7-8"/>
+      <path fill="#efbc5e" d="M19 40C20 14 60 12 61 39S19 70 19 40Z"/>
+      <path fill="#ffdf8e" stroke="none" d="M24 42Q20 19 48 22q17 23-9 32z"/>
+      <path d="M29 39q2-4 5-1m11-1q2-3 5-1m-14 8q4 5 8-1"/>
+      <path stroke="#dc8a64" stroke-width="3" d="M28 44h3m17-2h3"/>
+    </g>
+    <g id="book">
+      <path fill="#ceb085" d="M14 17L59 9l8 56-46 7z"/>
+      <path fill="#fff7da" d="M17 18l46-7 3 51-46 6z"/>
+      <path fill="#90ac93" d="M11 14l48-7 6 51-47 8Q12 29 11 14Z"/>
+      <path fill="url(#shade)" d="M11 14l9-1 6 51-8 2Z"/>
+      <path fill="#fff3cd" d="M26 24l28-4 1 16-27 4Z"/>
+      <path d="M31 29l18-3m-17 8 11-2m-9 14 10-1" stroke-width="1.2"/>
+      <path fill="#ce7850" d="M45 60l1 14 5-5 6 4-2-14Z"/>
+      <path d="M14 17l42-6m-34 49 39-5" stroke="#fff3cd" stroke-dasharray="3 4" stroke-width="1"/>
+    </g>
+    <g id="letters">
+      <path fill="#b5c4b1" d="M5 33l54-20 14 38-53 20Z"/>
+      <path fill="#fff7db" d="M18 7l48 9-7 41-49-9z"/>
+      <path d="M23 15l26 5m-28 2 35 7m-37-1 31 6" stroke-width="1.3"/>
+      <path fill="#f6cf86" d="M8 28l61 4-2 36-60-3Z"/>
+      <path fill="url(#shade)" d="M8 28l27 27 34-23z" stroke="none"/>
+      <path d="M9 63l24-18m33 21L46 47"/>
+      <path fill="#ffe2a7" d="M8 28l30 24 31-20Z"/>
+      <path fill="#c77550" d="M31 48c-2-9 15-10 14-1s-13 11-14 1Z"/>
+      <path d="M35 47l3 3 4-5" stroke="#ffe0b1"/>
+    </g>
+    <g id="toys">
+      <path fill="#fff0cf" d="M38 11v34l-24-3Z"/>
+      <path d="M40 6v48"/>
+      <path fill="#bd6e50" d="M42 9l22 9-22 5z"/>
+      <path fill="#8bb4ad" d="M44 24v19l17-2z"/>
+      <path fill="#d1935e" d="M6 47l67-2-15 19-37 2Z"/>
+      <path d="M13 53l53-2m-49 7 45-2" stroke="#fff3ce"/>
+      <path fill="url(#shade)" stroke="none" d="M20 58l43-2-6 8-35 1Z"/>
+      <path d="M9 69q6 5 13-1 11 6 18 0 10 5 18-1 9 4 14-1" stroke="#689691"/>
+    </g>
+    <g id="lanterns">
+      <path d="M28 18Q40-6 52 17M40 60v12"/>
+      <path fill="#7d9988" d="M25 14h29v7H25zm2 41h25v8H27Z"/>
+      <path fill="#e79a6b" d="M24 20q-27 16 1 36l29-1q26-19-1-35Z"/>
+      <path fill="#fac67f" d="M30 20q-14 18 1 36h15q15-20 1-36Z"/>
+      <path fill="#ffdea3" d="M37 20q-6 18 0 36h5q6-18 0-36Z"/>
+      <path d="M34 66l-2 8m4-7v10m9-11 3 8m-5-7 1 10" stroke="#ae6846"/>
+      <path d="M19 24l39-1M19 51h39" stroke-dasharray="2 3"/>
+    </g>
+    <g id="puppets">
+      <path fill="#b38964" d="M17 27C1 13 26 1 30 19q10-4 20 0 10-19 16 0 2 5-4 10 20 34-5 36H23Q2 62 17 27Z"/>
+      <path fill="#ffe6b8" d="M21 44q5-11 19-6 15-5 19 6 0 11-16 9-18 4-22-9Z"/>
+      <path fill="#fffaf2" d="M34 48h12v10H34zm6 1v9"/>
+      <path fill="#544236" d="M33 39q7-5 14 0-6 11-14 0Zm-7-7a1.6 2 0 1 1 3 0 1.6 2 0 1 1-3 0m25-1a1.6 2 0 1 1 3 0 1.6 2 0 1 1-3 0"/>
+      <path fill="#90af9e" d="M16 57q21 9 46-1l-2 13q-17 6-41 0Z"/>
+      <path d="M21 65q16 6 36-1" stroke-dasharray="2 3"/>
+    </g>
+    <g id="solo"><path fill="#e8b85f" d="M40 9l10 20 22 3-16 16 4 22-20-10-20 11 4-23L8 32l22-4Z"/><path d="M40 16l-7 17-17 2m24 24V39l15 22Z" fill="url(#shade)"/></g>
+    <g id="pair"><path fill="#e6af83" d="M9 26l18-13 21 13-2 24-18 10L9 48Z"/><path fill="#98b3a4" d="M32 36l21-13 18 11-1 22-19 12-19-11Z"/><path fill="url(#shade)" d="M32 36l14-9v22l-14 9Z"/></g>
+    <g id="guide"><path fill="#d8a466" d="M14 10h6l4 60h-6Z"/><path fill="#82aa9c" d="M21 16q12-10 26-2t23 0L60 28l11 15q-14 6-23 0T22 44Z"/><path stroke-dasharray="3 3" stroke="#ffefd5" d="M24 20q9-8 21-2t17 2M26 37q12-6 24 2"/></g>
+  </defs>
+</svg>
 <main class="shell">
   <header class="topbar">
     <a class="back" href="../../games.html" data-i18n="common.back"></a>
     <h1 data-i18n="dispatch.title"></h1>
+    <button id="pause" class="icon-button" data-i18n-label="dispatch.pause">Ⅱ</button>
     <button id="help" class="icon-button" data-i18n-label="dispatch.help">?</button>
     <button id="restart" class="icon-button" data-i18n-label="dispatch.newGame">↻</button>
   </header>
@@ -27,6 +94,7 @@
   </section>
   <nav class="tabs" data-i18n-label="dispatch.navigation">
     <button data-tab="dispatch" class="selected" data-i18n="dispatch.desk" aria-pressed="true"></button>
+    <button data-tab="plan" data-i18n="dispatch.plan" aria-pressed="false"></button>
     <button data-tab="team" data-i18n="dispatch.team" aria-pressed="false"></button>
     <button data-tab="journal" data-i18n="dispatch.journal" aria-pressed="false"></button>
   </nav>
@@ -46,12 +114,13 @@
       <div id="requirements" class="requirements"></div>
       <div id="crew" class="crew"></div>
       <div class="forecast" id="forecast" aria-live="polite"></div>
-      <button id="details" class="text-button" data-i18n="dispatch.details"></button>
+      <div class="desk-links"><button id="details" class="text-button" data-i18n="dispatch.details"></button><button id="suggest" data-i18n="dispatch.suggest"></button></div>
     </div>
   </section>
+  <section id="plan-view" class="view scroll-view" hidden></section>
   <section id="team-view" class="view scroll-view" hidden><div id="base-upgrades" class="base-upgrades"></div><div id="team-cards" class="team-cards"></div></section>
   <section id="journal-view" class="view scroll-view" hidden><div id="journal-content"></div></section>
-  <footer class="controls"><div id="notice" role="status"></div><div class="control-row"><button id="dispatch" class="primary" data-i18n="dispatch.send"></button><button id="advance" class="secondary"></button></div></footer>
+  <footer class="controls"><div id="notice" role="status"></div><div class="control-row"><button id="dispatch" class="primary" data-i18n="dispatch.send"></button><button id="advance" class="secondary"></button><button id="skip"></button></div></footer>
 </main>
 <div id="overlay" class="overlay" hidden>
   <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">

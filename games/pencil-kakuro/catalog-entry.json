@@ -1,38 +1,38 @@
 {
   "title": "铅笔数和",
-  "description": "用 1–9 接通横纵数和，翻开 24 页铅笔题册，慢慢解出交叉的线索。",
+  "description": "用 1–9 填出横纵数和，在 90 道题和每日题里筛组合、找交点，回看每一步推理。",
   "path": "./games/pencil-kakuro/index.html",
   "category": "益智",
-  "color": "#dce5d8",
+  "color": "#fdeed6",
   "locales": {
     "en": {
       "title": "Pencil Kakuro",
-      "description": "Connect crossing sums with 1–9 and work through 24 quiet pages of pencil puzzles."
+      "description": "Fill crossing sums with 1–9. Filter combinations and retrace the logic in 90 puzzles and a daily challenge."
     },
     "ja": {
       "title": "えんぴつカックロ",
-      "description": "1–9で縦横の合計をつなぐ、24ページのえんぴつ問題帳。交差する手がかりをゆっくり解こう。"
+      "description": "1〜9で縦横の合計を合わせよう。全90問と今日の問題で、組み合わせを絞り、解き方を振り返れます。"
     },
     "ko": {
       "title": "연필 카쿠로",
-      "description": "1–9로 가로세로 합을 맞추고, 24쪽 연필 문제집에서 교차하는 단서를 풀어 보세요."
+      "description": "1~9로 가로세로 합을 맞춰 보세요. 90문제와 오늘의 문제에서 조합을 좁히고 풀이를 복기해요."
     },
     "fr": {
       "title": "Kakuro au crayon",
-      "description": "Reliez les sommes croisées avec les chiffres de 1 à 9 dans un carnet de 24 grilles au crayon."
+      "description": "Croisez les sommes avec les chiffres de 1 à 9. Filtrez les combinaisons et revoyez le raisonnement sur 90 grilles et le défi du jour."
     },
     "de": {
       "title": "Bleistift-Kakuro",
-      "description": "Verbinde kreuzende Summen mit den Zahlen 1–9 und löse 24 ruhige Seiten voller Bleistifträtsel."
+      "description": "Bilde mit 1–9 die passenden Summen. Filtere Kombinationen und prüfe den Lösungsweg in 90 Rätseln und der Tagesaufgabe."
     },
     "es": {
       "title": "Kakuro a lápiz",
-      "description": "Une sumas cruzadas con números del 1 al 9 en un tranquilo cuaderno de 24 puzles a lápiz."
+      "description": "Cruza sumas con las cifras del 1 al 9. Filtra combinaciones y repasa la lógica en 90 puzles y el reto diario."
     },
     "pt-BR": {
       "title": "Kakuro a lápis",
-      "description": "Ligue somas cruzadas com números de 1 a 9 num tranquilo caderno com 24 desafios a lápis."
+      "description": "Cruze somas com os números de 1 a 9. Filtre combinações e reveja o raciocínio em 90 desafios e no problema do dia."
     }
   },
-  "cover": "./games/pencil-kakuro/cover-boop.webp"
+  "cover": "./games/pencil-kakuro/cover-art-v2.webp"
 }

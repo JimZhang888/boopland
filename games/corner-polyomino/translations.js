@@ -82,6 +82,56 @@
       won:'Você ganhou esta rodada',lost:'A IA Lápis ganhou esta rodada',draw:'Esta rodada terminou empatada',matchWon:'Três rodadas · Você venceu',matchLost:'Três rodadas · A IA venceu',matchDraw:'Três rodadas · Empate',roundEnd:'Rodada {n} · Abaixe os lápis',resultRemaining:'Quadrados restantes: você {you} · IA {ai} (menos é melhor)',roundRow:'Rodada {n}',overall:'Pontos totais {you} : {ai} · Quadrados restantes acumulados {leftYou} : {leftAI}',noSelection:'Nenhuma peça restante',paused:'Pausado · Feche a janela para continuar'
     }
   };
+  const additions = {
+    drop: ["可达格降幅最大","Biggest reach loss","範囲の最大減少","범위가 가장 줄어든 수","Plus forte baisse de portée","Größter Raumverlust","Mayor caída de alcance","Maior perda de alcance"],
+    lostCells: ["斜线格在这手之后暂时够不到","Hatching marks empty squares now out of reach","斜線は届かなくなった空きマス","빗금은 이제 닿지 않는 빈칸","Hachures sur les cases vides devenues inaccessibles","Schraffierte freie Felder sind jetzt außer Reichweite","El rayado marca huecos que ya no alcanzas","As hachuras marcam casas vazias agora fora do alcance"],
+    stalled: ["你已无步，等待蓝方收尾","No moves left. Blue is finishing.","もう置けません。青の最終手を待とう","둘 곳이 없어 파랑이 마무리 중이에요","Plus de coup possible. Bleu termine.","Keine Züge mehr. Blau spielt zu Ende.","Sin jugadas. Azul termina.","Sem jogadas. Azul está terminando."],
+    courses: ["残局课","Lessons","詰め問題","끝내기","Leçons","Kurse","Retos","Desafios"],
+    match: ["回对弈","Match","対局へ","대국","Match","Partie","Partida","Partida"],
+    pause: ["暂停","Pause","一時停止","일시 정지","Pause","Pause","Pausa","Pausar"],
+    timeline: ["复盘","Review","棋譜","복기","Revoir","Verlauf","Repaso","Rever"],
+    first: ["初始局面","Opening","初期配置","시작","Début","Start","Inicio","Início"],
+    prev: ["上一手","Previous move","前の手","이전 수","Coup précédent","Voriger Zug","Jugada anterior","Jogada anterior"],
+    forward: ["下一手","Next move","次の手","다음 수","Coup suivant","Nächster Zug","Jugada siguiente","Próxima jogada"],
+    last: ["最后一手","Last move","最後の手","마지막 수","Dernier coup","Letzter Zug","Última jugada","Última jogada"],
+    live: ["结束复盘","Exit review","棋譜を閉じる","복기 종료","Quitter la relecture","Zurück zum Spiel","Cerrar repaso","Sair da revisão"],
+    maps: ["主题棋盘","Boards","盤面","테마 보드","Plateaux","Bretter","Tableros","Tabuleiros"],
+    map0: ["方格纸","Grid","方眼紙","모눈종이","Papier","Papier","Papel","Papel"],
+    map1: ["曲水","River","小川","개울","Rivière","Fluss","Río","Rio"],
+    map2: ["石庭","Stones","石庭","돌 정원","Pierres","Steine","Rocas","Pedras"],
+    map3: ["信笺","Letters","手紙","편지","Lettres","Briefe","Cartas","Cartas"],
+    r_rock: ["图案格不能落子","Keep off marked terrain","模様のマスは使用不可","무늬 칸에는 놓을 수 없어요","Évitez les cases illustrées","Motivfelder sind gesperrt","Evita las casillas dibujadas","Evite casas ilustradas"],
+    noFit: ["这块暂无落点，换一块试试","No fit. Try another piece.","置けません。別のピースを選ぼう","다른 조각을 골라 보세요","Aucune place. Changez de pièce.","Passt nicht. Wähle ein anderes Teil.","No cabe. Prueba otra pieza.","Não cabe. Escolha outra peça."],
+    fit: ["换落点","Fits","置き場","후보","Coups","Züge","Opciones","Opções"],
+    space: ["可达格","Reach","範囲","범위","Portée","Raum","Alcance","Alcance"],
+    corners: ["活角","Corners","角","모서리","Coins","Ecken","Esquinas","Cantos"],
+    wash: ["浅绿标出下一手可达格，未计对手回应","Green wash shows reach before a reply","薄緑は相手が打つ前の範囲","상대가 두기 전의 범위를 연두색으로 표시","Vert clair avant la réponse adverse","Hellgrün vor dem Gegenzug","Verde claro antes de la respuesta rival","Verde claro antes da resposta rival"],
+    boardTip: ["点实心圆试拼，橙点是角接，叉号标出冲突","Tap solid dots to fit. Orange joins corners. × marks conflicts.","濃い丸で仮置き。橙は接点、×は衝突","진한 점으로 미리 보기 · 주황은 연결, ×는 충돌","Point plein pour essayer · Orange pour les coins joints · × pour les conflits","Voller Punkt zum Testen · Orange verbindet · × zeigt Konflikte","Punto lleno para probar · Naranja une · × marca conflictos","Ponto cheio para testar · Laranja une · × marca conflitos"],
+    fitHelp: ["点实心圆，拼板会贴到这个角。重复点可换拼法，也可用「换落点」遍历该块所有合法位置和朝向。划线的拼板目前无处可放。图案格不可占。","Tap a solid dot to fit a corner. Tap again to cycle fits there. Fits cycles every legal position and pose of this piece. Slashed pieces have no fit now. Illustrated terrain is blocked.","濃い丸を繰り返し押して角に合う置き方を変更。「置き場」で全候補を順に表示。斜線付きは今は置けず、模様のマスは使えません。","진한 점을 반복해서 눌러 그 모서리에 맞춰 보세요. 후보 버튼은 이 조각의 모든 위치와 방향을 보여 줍니다. 사선 조각은 지금 놓을 수 없고 무늬 칸은 막혀 있어요.","Touchez un point plein plusieurs fois pour tester ce coin. Coups parcourt toutes les positions et orientations valides. Les pièces barrées ne passent pas pour le moment. Les cases illustrées sont interdites.","Tippe mehrmals auf einen vollen Punkt, um diese Ecke zu testen. Züge zeigt alle passenden Lagen des Teils. Durchgestrichene Teile passen gerade nicht. Motivfelder sind gesperrt.","Toca un punto lleno varias veces para probar esa esquina. Opciones recorre todas las posiciones y orientaciones válidas. Las piezas tachadas no caben ahora. Evita las casillas ilustradas.","Toque várias vezes num ponto cheio para testar o canto. Opções percorre todas as posições e orientações válidas. Peças riscadas não cabem agora. Casas ilustradas são bloqueadas."],
+    spaceHelp: ["可达格是你用剩余拼板走一步能覆盖的不同格子。活角是其中能连接的格子。箭头前后比较落子前和落子后，未计对手回应。点「可达格」看范围。","Reach counts distinct squares you can cover in one move with your tray. Corners are usable contact squares among them. Arrows compare before and after placement, before a reply. Tap Reach to see the area.","範囲は残りのピースで次の一手に覆えるマスの総数。角はそのうちつなげるマス。矢印は相手が打つ前の配置前後の変化。「範囲」で表示。","범위는 남은 조각으로 한 수에 덮을 수 있는 서로 다른 칸 수입니다. 모서리는 그중 연결 가능한 칸입니다. 화살표는 상대가 두기 전 내 수의 전후를 비교합니다. 범위를 눌러 확인하세요.","La portée compte les cases distinctes couvrables en un coup. Les coins sont les points de contact utilisables. La flèche compare avant et après la pose, avant toute réponse. Touchez Portée pour voir la zone.","Raum zählt alle Felder, die du mit einem Zug erreichen kannst. Ecken sind die nutzbaren Anschlussfelder. Der Pfeil zeigt die Änderung vor dem Gegenzug. Tippe auf Raum, um die Fläche zu sehen.","Alcance cuenta las casillas distintas que puedes cubrir en una jugada. Esquinas cuenta los contactos posibles. La flecha compara antes y después de colocar, sin respuesta rival. Toca Alcance para ver la zona.","Alcance conta casas distintas que você pode cobrir numa jogada. Cantos são as casas de contato disponíveis. A seta compara antes e depois de colocar, sem a resposta rival. Toque em Alcance para ver a área."],
+    mission: ["蓝方已无路。用剩下的绿块补足目标格数。提示给出最优下一手，可随时撤销。课程单独保存。","Blue is blocked. Add the target number of green squares. Hints show an optimal move. Undo anytime. Lessons save separately.","青はパス。緑で目標マス数を追加しよう。ヒントは最善手。何度でも戻せます。対局とは別に保存。","파랑은 더 둘 수 없어요. 목표만큼 초록 칸을 더 채우세요. 힌트는 최선의 수입니다. 언제든 되돌릴 수 있고 대국과 따로 저장돼요.","Bleu est bloqué. Ajoutez le nombre indiqué de cases vertes. L’indice propose un coup optimal. Annulez à volonté. Sauvegarde séparée.","Blau ist blockiert. Ergänze die geforderte Zahl grüner Felder. Tipps zeigen einen optimalen Zug. Jederzeit rückgängig. Kurse werden separat gespeichert.","Azul no puede jugar. Añade las casillas verdes indicadas. La pista muestra una jugada óptima. Deshaz cuando quieras. Guardado independiente.","Azul não pode jogar. Adicione o número indicado de casas verdes. A dica mostra uma jogada ótima. Desfaça à vontade. Progresso salvo à parte."],
+    goal: ["补格 {n}/{total}","Add {n}/{total}","追加 {n}/{total}","추가 {n}/{total}","Ajout {n}/{total}","Plus {n}/{total}","Suma {n}/{total}","Soma {n}/{total}"],
+    solved: ["补格达标","Target reached","目標達成","목표 달성","Objectif atteint","Ziel erreicht","Meta lograda","Meta atingida"],
+    short: ["还差几格","Short of the goal","あと少し","조금 부족해요","Objectif manqué","Ziel verfehlt","Faltan casillas","Faltam casas"],
+    backtrack: ["这条路已达不到目标，撤销后换个角试试","Goal out of reach. Undo and try a different corner.","目標に届きません。戻して別の角を試そう","목표에 닿을 수 없어요. 되돌려 다른 모서리를 시도하세요","Objectif hors de portée. Annulez et essayez un autre coin.","Ziel unerreichbar. Nimm zurück und teste eine andere Ecke.","Ya no llegas. Deshaz y prueba otra esquina.","Meta fora de alcance. Desfaça e tente outro canto."],
+    nextLesson: ["下一课","Next lesson","次の問題","다음 문제","Leçon suivante","Nächster Kurs","Siguiente reto","Próximo desafio"],
+    retry: ["重新挑战","Retry","やり直す","다시 도전","Réessayer","Neuer Versuch","Reintentar","Tentar de novo"],
+    lesson0: ["找最长的直线","Find the longest line","最長の直線を探そう","가장 긴 직선을 찾아요","La plus longue ligne","Die längste Linie","La línea más larga","A maior linha"],
+    lesson1: ["翻面贴住下沿","Flip along the bottom","反転して下辺へ","뒤집어 아래쪽에 맞춰요","Miroir en bas","Unten spiegeln","Refleja en la base","Espelhe na base"],
+    lesson2: ["先用四格搭桥","Bridge with four first","まず4マスで橋を架ける","네 칸으로 먼저 이어요","Un pont de quatre","Brücke aus vier","Puente de cuatro","Ponte de quatro"],
+    lesson3: ["同块两面，留出直道","Flip to leave a lane","反転で直線を残す","뒤집어 직선을 남겨요","Retournez et gardez un couloir","Spiegeln und Platz lassen","Refleja y deja un carril","Espelhe e abra passagem"],
+    lesson4: ["沿左岸向上接","Climb the left bank","左岸を登ろう","왼쪽 둑을 따라 올라가요","Remontez la rive gauche","Links nach oben","Sube por la izquierda","Suba pela esquerda"],
+    lesson5: ["单格打开阶梯","Start a stair with one","1マスから階段へ","한 칸으로 계단을 열어요","Un point pour l’escalier","Ein Feld zur Treppe","Un punto para la escalera","Um ponto para a escada"],
+    lesson6: ["三块都要用五格","Three pieces of five","5マスを3個使おう","다섯 칸짜리 세 개","Trois pièces de cinq","Drei Fünfer","Tres piezas de cinco","Três peças de cinco"],
+    lesson7: ["让短线引出长线","Short lines unlock long ones","短い線から長い線へ","짧은 선으로 긴 선을 열어요","Du court au long","Von kurz zu lang","De corto a largo","Da curta à longa"],
+    lesson8: ["给下方的分叉留空","Leave room to fork below","下の分岐を空けよう","아래 갈림길을 비워요","Gardez une fourche en bas","Unten verzweigen","Deja una bifurcación abajo","Deixe uma bifurcação embaixo"],
+    lesson9: ["从右上方折返","Turn from the top right","右上から折り返す","오른쪽 위에서 돌아와요","Repartez en haut à droite","Rechts oben wenden","Gira arriba a la derecha","Vire no alto à direita"],
+    lesson10: ["沿底边向左延伸","Extend left along the bottom","下辺を左へ伸ばそう","아래쪽에서 왼쪽으로","Longez le bas vers la gauche","Unten nach links","Abajo hacia la izquierda","Embaixo à esquerda"],
+    lesson11: ["用最小块开启六连步","Start six moves with one square","1マスから6手つなごう","한 칸으로 여섯 수를 이어요","Six coups à partir d’une case","Sechs Züge ab einem Feld","Seis jugadas desde una casilla","Seis jogadas a partir de uma casa"]
+  };
+  ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].forEach((lang,index)=>{
+    for (const [key,values] of Object.entries(additions)) messages[lang][key]=values[index];
+  });
   if (typeof module === 'object' && module.exports) module.exports = messages;
   else root.BooplandI18n.register('corner', messages);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

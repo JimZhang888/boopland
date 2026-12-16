@@ -47,6 +47,26 @@
           <ellipse cx="38" cy="19" rx="4.4" ry="6.6" transform="rotate(14 38 19)"/><ellipse cx="48" cy="28" rx="4.5" ry="6.3" transform="rotate(29 48 28)"/>
         </g>
       </symbol>
+      <symbol id="ice-art" viewBox="0 0 64 64">
+        <path d="M2 6Q3 1 8 2L57 1Q63 2 62 9L63 56Q62 63 56 62L6 63Q1 62 2 57Z" fill="#b3d6da" stroke="#7d9fa4" stroke-width="1.4"/>
+        <path d="M4 32L34 3H45L4 44M25 60L60 25V38L38 60" fill="#e9f6ee" opacity=".55"/>
+        <path d="M4 54L19 39M46 21L58 9M5 18L16 6M44 59L57 46" fill="none" stroke="#fffdf1" stroke-width="2" stroke-linecap="round"/>
+        <g transform="rotate(12 32 32)" stroke="#53858f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="flake" d="M32 16V48M27 19l5 4 5-4M27 45l5-4 5 4"/>
+          <use href="#flake" transform="rotate(60 32 32)"/><use href="#flake" transform="rotate(120 32 32)"/>
+        </g>
+      </symbol>
+      <symbol id="arrow-art" viewBox="0 0 64 64">
+        <path d="M5 7Q33 5 59 7L58 59Q32 60 5 58Z" fill="#b37e60" stroke="#926756"/>
+        <path d="M5 5Q32 3 59 5L58 54Q32 56 5 54Z" fill="#d89d80" stroke="#966652" stroke-width="1.5"/>
+        <path d="M9 9L55 8L54 51H9Z" fill="none" stroke="#ffe3bd" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <path d="M26 45L26 28L16 28L32 13L48 28L38 28L38 45Z" fill="#fff3d2" stroke="#825943" stroke-linejoin="round" stroke-width="1.7"/>
+        <path d="M29 42L29 25L23 25L32 17" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+      </symbol>
+      <symbol id="warning-art" viewBox="0 0 64 64">
+        <path d="M12 48L29 14Q32 7 36 15L52 47Q55 54 48 54L16 54Q9 54 12 48Z" fill="#bd5b42" stroke="#fff8e6" stroke-width="3"/>
+        <path d="M32 25v12m0 7v1" stroke="#fff9dd" fill="none" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
       <symbol id="goal-art" viewBox="0 0 64 64">
         <path d="M7 12l-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m53-40 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1" stroke="#7e8965" stroke-linecap="round" stroke-width="2"/>
         <path d="M7 10q24-1 50 .3L56.5 53q-24 1.5-49 .4z" fill="#98b580" stroke="#697d5c" stroke-width="1.3"/>

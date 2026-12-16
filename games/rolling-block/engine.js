@@ -35,12 +35,18 @@
   function supported(level, p, mask) {
     return footprint(p).every(([x, y]) => {
       const t = tile(level, x, y);
+      if (t === '1') return !!(mask & 4);
+      if (t === '2') return !(mask & 4);
       return t !== ' ' && t !== '.' && (t !== 'a' && t !== 'b' || !!(mask & (t === 'a' ? 1 : 2)));
     });
   }
   function activeSwitches(level, p) {
     const cells = footprint(p);
     return (level.switches || []).filter(s => (!s.hard || p.o === 'U') && cells.some(([x, y]) => x === s.x && y === s.y));
+  }
+  // Bits 0/1 are the old bridges. Bit 2 is the tide, higher bits remember gems.
+  function gems(level, mask) {
+    return (level.gems || []).filter((_, i) => !(mask & (8 << i)));
   }
   function initial(level) {
     return { x: level.start[0], y: level.start[1], o: 'U', mask: level.initialMask || 0, moves: 0, status: 'playing', reason: null };
@@ -50,13 +56,29 @@
     const next = { ...state, ...roll(state, direction), moves: state.moves + 1, reason: null };
     const fail = reason => ({ ...next, status: 'failed', reason });
     // A switch cannot rescue an unsupported landing. The whole footprint lands first.
-    if (!supported(level, next, state.mask)) return fail('edge');
+    if (level.tide) next.mask ^= 4;
+    if (!supported(level, next, next.mask)) {
+      const sank = footprint(next).some(([x,y]) => ['1','2'].includes(tile(level,x,y)) &&
+        !supported(level, {x,y,o:'U'}, next.mask));
+      return fail(sank ? 'tideFall' : 'edge');
+    }
     if (next.o === 'U' && tile(level, next.x, next.y) === '~') return fail('fragile');
     const previous = new Set(activeSwitches(level, state));
     // All newly pressed switches fire together. XOR is order-independent; holding one does not repeat it.
     for (const s of activeSwitches(level, next)) if (!previous.has(s)) next.mask ^= s.mask;
     if (!supported(level, next, next.mask)) return fail('bridge');
-    if (next.o === 'U' && next.x === level.goal[0] && next.y === level.goal[1]) next.status = 'won';
+    // Only the first upright contact teleports. Exits are normal ground.
+    if (next.o === 'U' && level.portals) {
+      const i = level.portals.findIndex(([x,y]) => next.x === x && next.y === y);
+      if (i !== -1) [next.x,next.y] = level.portals[1-i];
+    }
+    if (level.gems) {
+      const cells = footprint(next);
+      level.gems.forEach(([x,y], i) => {
+        if (cells.some(([a,b]) => a === x && b === y)) next.mask |= 8 << i;
+      });
+    }
+    if (next.o === 'U' && !gems(level,next.mask).length && next.x === level.goal[0] && next.y === level.goal[1]) next.status = 'won';
     return next;
   }
   function key(s) { return `${s.x},${s.y},${s.o},${s.mask}`; }
@@ -101,10 +123,12 @@
       let run = createRun(level);
       for (const direction of raw.path) {
         if (run.state.status !== 'playing') return null;
-        run = move(level, run, direction);
+        run.history.push(run.state);
+        run.path.push(direction);
+        run.state = step(level,run.state,direction);
       }
       return { ...run, hinted: raw.hinted };
     } catch { return null; }
   }
-  return Object.freeze({ DIRECTIONS, footprint, roll, tile, supported, activeSwitches, initial, step, key, solve, createRun, move, undo, restart, pack, restore });
+  return Object.freeze({ DIRECTIONS, gems, footprint, roll, tile, supported, activeSwitches, initial, step, key, solve, createRun, move, undo, restart, pack, restore });
 });

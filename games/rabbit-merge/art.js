@@ -48,7 +48,7 @@
     ctx.restore();
 
     if (showLevel) {
-      const size = Math.max(8, Math.min(12, rx * .23));
+      const size = Math.max(10, Math.min(14, rx * .3));
       const badgeX = x + rx * .64, badgeY = y + ry * .55;
       ctx.beginPath(); ctx.arc(badgeX, badgeY, size, 0, Math.PI * 2);
       ctx.fillStyle = '#faf4e2'; ctx.fill(); ctx.strokeStyle = '#83745c'; ctx.lineWidth = 1; ctx.stroke();
@@ -67,12 +67,50 @@
     }
   }
 
-  function basket(ctx) {
+  function bolster(ctx, p, variant) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    const cloth = [['#abb88b','#708453'],['#dfaa88','#a9684f'],['#a3b9bc','#637f83']][variant - 1];
+    const shape = (factor) => {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.rx * factor, p.ry * factor, 0, 0, Math.PI * 2);
+    };
+    shape(1);
+    ctx.fillStyle = cloth[0]; ctx.fill();
+    ctx.strokeStyle = cloth[1]; ctx.lineWidth = 2; ctx.stroke();
+    ctx.clip();
+    ctx.strokeStyle = '#fff6df33'; ctx.lineWidth = 5;
+    for (let i = -300; i < 300; i += 18) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 180,-180); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i - 180,-180); ctx.stroke();
+    }
+    shape(.93); ctx.strokeStyle = '#fff8dd'; ctx.lineWidth = 1.8; ctx.setLineDash([5,4]); ctx.stroke();
+    ctx.setLineDash([]);
+    const side = p.x === LEFT ? 1 : p.x === RIGHT ? -1 : 0;
+    ctx.translate(side * p.rx * .37,-p.ry * .42);
+    ctx.beginPath(); ctx.arc(0,0,10,0,Math.PI * 2); ctx.fillStyle = '#f5dfaf'; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = '#896447'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-3,-3); ctx.lineTo(3,3); ctx.moveTo(3,-3); ctx.lineTo(-3,3); ctx.stroke();
+    ctx.restore();
+  }
+
+  function basket(ctx, game) {
     ctx.fillStyle = '#fff5de82';
     ctx.fillRect(LEFT, DANGER, RIGHT - LEFT, FLOOR - DANGER);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(LEFT, DANGER, RIGHT - LEFT, FLOOR - DANGER); ctx.clip();
+    for (const pad of RabbitRoutes.baskets[game.route.basket]) bolster(ctx, pad, game.route.basket);
+    ctx.restore();
     ctx.lineWidth = 1.7;
     ctx.strokeStyle = '#857654aa';
     for (const wall of [LEFT, RIGHT]) {
+      const dir = wall === LEFT ? -1 : 1;
+      ctx.fillStyle = '#f2d6a1'; ctx.fillRect(wall,127,dir*7,FLOOR - 127);
+      ctx.strokeStyle = '#ab7c4b'; ctx.lineWidth = 1.3;
+      for (let y = 130; y < FLOOR; y += 19) {
+        ctx.beginPath(); ctx.moveTo(wall,y); ctx.quadraticCurveTo(wall+dir*6,y+2,wall+dir*9,y+11); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.ellipse(wall+dir*4,128,9,5,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(wall, 127); ctx.lineTo(wall, FLOOR - 5); ctx.stroke();
       ctx.strokeStyle = '#a09272'; ctx.lineWidth = .75;
       const outer = wall + (wall === LEFT ? -5 : 5);
@@ -88,43 +126,83 @@
       ctx.strokeStyle = i % 2 ? '#f2d8a8' : '#a78253';
       ctx.beginPath(); ctx.moveTo(19, 551 + 7 * i); ctx.quadraticCurveTo(220, 548 + 7 * i, 421, 551 + 7 * i); ctx.stroke();
     }
-    ctx.strokeStyle = '#9d795355';
-    for (let x = 29; x < 415; x += 16) {
-      const y = 552 + (x % 3) * 4;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 3, y + 6); ctx.stroke();
+    for (let row = 0; row < 2; row++) {
+      for (let x = 26 + row * 13; x < 413; x += 26) {
+        const y = 554 + row * 10 + Math.sin(x / 50);
+        ctx.beginPath(); ctx.moveTo(x - 8, y + 3); ctx.quadraticCurveTo(x, y - 7, x + 14, y - 3);
+        ctx.strokeStyle = '#a97745'; ctx.lineWidth = 8; ctx.stroke();
+        ctx.strokeStyle = '#f3d399'; ctx.lineWidth = 6; ctx.stroke();
+        ctx.strokeStyle = '#fff0c2'; ctx.lineWidth = 1.3; ctx.stroke();
+      }
     }
   }
 
   function guide(ctx, game, x) {
+    if (game.finalAt) return;
     const { rx, ry } = HEADS[game.current];
-    let end = FLOOR - ry;
-    for (const body of game.rabbits) {
-      const offset = (x - body.x) / (body.rx + rx);
-      if (Math.abs(offset) >= 1) continue;
-      end = Math.min(end, body.y - (body.ry + ry) * Math.sqrt(1 - offset ** 2));
-    }
+    const { y, match, blocked, contact } = RabbitMerge.landing(game, x);
     ctx.save();
-    ctx.globalAlpha = game.cooldown ? .45 : .9;
-    ctx.strokeStyle = '#567347'; ctx.lineWidth = 1.65;
-    if (end > SPAWN_Y + ry + 5) {
-      ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(x, SPAWN_Y + ry + 5); ctx.lineTo(x, end); ctx.stroke();
-      ctx.setLineDash([]);
-      const tip = end;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x - 5, tip - 5); ctx.lineTo(x, tip + 1); ctx.lineTo(x + 5, tip - 5); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(x, end + ry - 1, rx * .63, 4, 0, 0, Math.PI * 2); ctx.stroke();
+    // While the last drop is still in the mouth, keep just its own silhouette.
+    if (blocked && game.cooldown > 0) { ctx.restore(); return; }
+    ctx.globalAlpha = game.cooldown ? .55 : 1;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = match ? 3.2 : 2;
+    ctx.strokeStyle = blocked ? '#af5037' : match ? '#507741' : '#9a794e';
+    if (blocked) {
+      ctx.beginPath(); ctx.moveTo(x-10,104); ctx.lineTo(x+10,124);
+      ctx.moveTo(x-10,124); ctx.lineTo(x+10,104); ctx.stroke();
+    } else {
+      if (match) {
+        ctx.beginPath(); ctx.ellipse(contact.x,contact.y,contact.rx+3,contact.ry+3,0,0,Math.PI*2); ctx.stroke();
+      }
+      if (y > SPAWN_Y + ry * 2) {
+        ctx.setLineDash([3,8]); ctx.beginPath(); ctx.moveTo(x, SPAWN_Y + ry + 4); ctx.lineTo(x,y-ry); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+      ctx.fillStyle = match ? '#c7dfaa88' : '#ead2a455'; ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x-7,y); ctx.lineTo(x+7,y);
+      if (match) { ctx.moveTo(x,y-7); ctx.lineTo(x,y+7); }
+      else { ctx.moveTo(x-7,y); ctx.lineTo(x,y+6); ctx.lineTo(x+7,y); }
+      ctx.stroke();
     }
     rabbit(ctx, game.current, x, SPAWN_Y, rx, ry, 0, true);
+    if (game.cooldown) {
+      ctx.beginPath(); ctx.arc(x,SPAWN_Y,rx+5,-Math.PI/2,Math.PI*(1.5-2*game.cooldown/RabbitMerge.DROP_DELAY));
+      ctx.strokeStyle='#618158'; ctx.stroke();
+    }
     ctx.restore();
   }
 
   function paint(ctx, game, x, sparks, reducedMotion) {
-    basket(ctx);
+    basket(ctx, game);
+    const side = game.route.orders[game.done]?.type;
+    if (side === 'L' || side === 'R') {
+      ctx.save();
+      const x0 = side === 'L' ? LEFT : 220;
+      ctx.fillStyle = '#92ab6322';
+      ctx.fillRect(x0,DANGER,198,FLOOR-DANGER);
+      ctx.strokeStyle = '#6d844a99'; ctx.lineWidth = 1.6;
+      ctx.setLineDash([6,8]); ctx.beginPath(); ctx.moveTo(220,DANGER); ctx.lineTo(220,FLOOR); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineJoin = 'round'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x0+85,143); ctx.lineTo(x0+94,152); ctx.lineTo(x0+110,134); ctx.stroke();
+      ctx.restore();
+    }
+    if (game.danger > 0) {
+      ctx.fillStyle = '#ce65411f';
+      ctx.fillRect(LEFT,0,RIGHT-LEFT,DANGER);
+      ctx.fillStyle = '#af5037';
+      ctx.fillRect(LEFT,DANGER-4,(RIGHT-LEFT)*game.danger/RabbitMerge.DANGER_TIME,4);
+    }
     ctx.lineWidth = game.danger > 0 ? 2.5 : 1.4;
     ctx.strokeStyle = game.danger > 0 ? '#a65e48' : '#ad8057';
     ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(LEFT, DANGER); ctx.lineTo(RIGHT, DANGER); ctx.stroke(); ctx.setLineDash([]);
     for (const body of game.rabbits.slice().sort((a, b) => b.y - a.y)) {
-      rabbit(ctx, body.level, body.x, body.y, body.rx, body.ry, body.angle, true);
+      const pop = !reducedMotion && body.cascade && body.age < .25 ? Math.sin(body.age * Math.PI * 4) * .09 : 0;
+      ctx.fillStyle = '#85694129';
+      ctx.beginPath(); ctx.ellipse(body.x,body.y+body.ry*.88,body.rx*.82,body.ry*.16,0,0,Math.PI*2); ctx.fill();
+      rabbit(ctx, body.level, body.x, body.y-pop*body.ry, body.rx*(1-pop*.55), body.ry*(1+pop), body.angle, true);
     }
     if (game.mode === 'playing') guide(ctx, game, x);
     for (const spark of sparks) {
@@ -135,8 +213,10 @@
       ctx.font = '700 22px sans-serif'; ctx.textAlign = 'center';
       ctx.textBaseline = 'middle'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
       ctx.strokeStyle = '#fff6db'; ctx.fillStyle = '#4d6a43';
-      const label = `+${spark.points}${spark.combo > 1 ? ` ×${Math.min(spark.combo, 5)}` : ''}`;
-      ctx.strokeText(label, spark.x, y); ctx.fillText(label, spark.x, y);
+      const label = `+${spark.points}${spark.cascade > 1 ? ` ↗${spark.cascade}` : ''}`;
+      const inset = ctx.measureText(label).width / 2 + 6;
+      const labelX = Math.max(inset, Math.min(440-inset,spark.x));
+      ctx.strokeText(label, labelX, y); ctx.fillText(label, labelX, y);
       if (!reducedMotion) for (let i = 0; i < 6; i++) {
         const direction = Math.PI * i / 3;
         ctx.beginPath(); ctx.ellipse(spark.x + Math.cos(direction) * (16 + age * 70),

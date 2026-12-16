@@ -2,6 +2,52 @@
   'use strict';
   const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
   const rows = {
+    motifInfo:['展出熟客喜爱的动物，按喜好以原价或更低成交还能获2墨。','Display a regular’s favorite animal and sell their preferred set at list price or less for 2 extra ink.','常連の好きな動物を展示し、希望の品を定価以下で売るとインク+2。','단골이 좋아하는 동물을 전시하고 원하는 팩을 정가 이하로 팔면 잉크 +2.','Exposez l’animal favori et vendez la série préférée au prix de base ou moins pour 2 encres.','Lieblingstier ausstellen und Wunschserie zum Listenpreis oder günstiger verkaufen für 2 Tinte.','Expón su animal favorito y vende su serie al precio base o menos para ganar 2 de tinta.','Exponha o animal favorito e venda a série pelo preço base ou menos para ganhar 2 de tinta.'],
+    meet:['来访','Visiting','来店','방문','Visite','Besuch','Visita','Visita'],
+    book:['举办','Host','開催','개최','Lancer','Buchen','Organizar','Realizar'],
+    budgetShort:['预算','Budget','予算','예산','Budget','Budget','Tope','Limite'],
+    goalClub: ["街坊手记","Neighborhood","街の手記","이웃 수첩","Quartier","Nachbarschaft","Barrio","Bairro"],
+    targetClub: ["14天内让6位熟客各攒5颗心，集7章（至少2类），净资产 ≥500。","Day 14 · 5 hearts each for all 6 regulars, 7 stamps (2+ types), net worth ≥500.","14日で常連6人に各♥5、2種以上のスタンプ計7個、純資産500以上。","14일간 단골 6명 모두 ♥5, 도장 2종 이상 총 7개, 순자산 500 이상.","Jour 14 · 5 cœurs par habitué (6), 7 tampons (2 types min.), patrimoine ≥500.","Tag 14 · je 5 Herzen bei 6 Stammgästen, 7 Stempel (mind. 2 Arten), Vermögen ≥500.","Día 14 · 5 corazones por cliente habitual (6), 7 sellos (2 tipos mín.) y patrimonio ≥500.","Dia 14 · 5 corações por cliente fiel (6), 7 selos (mín. 2 tipos) e patrimônio ≥500."],
+    pause: ["暂停","Pause","一時停止","일시 정지","Pause","Pause","Pausa","Pausa"],
+    club: ["街坊会","Club","交流会","모임","Club","Treff","Club","Clube"],
+    regulars: ["熟客","Regulars","常連","단골","Habitués","Stammgäste","Habituales","Clientes fiéis"],
+    fair: ["平价日","Fair prices","お得市","알뜰 장터","Prix doux","Spartag","Precio justo","Preço justo"],
+    gallery: ["主题展","Card show","展示会","카드전","Expo","Schau","Muestra","Mostra"],
+    party: ["交换会","Swap meet","交換会","교환회","Troc","Tauschfest","Trueque","Trocas"],
+    planInfo: ["首轮前可选一场，费用12，达标日末盖章。","Choose one before round 1 for 12. Meet its goal for a stamp at closing.","第1回の前に一つ選択。費用12。達成すると閉店時にスタンプ。","첫 손님 전에 하나 선택. 참가비 12. 달성하면 마감 때 도장 획득.","Avant la 1re vague, choisissez une activité pour 12. Objectif atteint, tampon à la fermeture.","Vor Runde 1 ein Fest für 12 buchen. Bei Erfolg gibt es abends einen Stempel.","Elige un evento por 12 antes de la primera ronda. Cumple el objetivo para recibir un sello al cierre.","Escolha um evento por 12 antes da primeira rodada. Cumpra a meta para ganhar um selo no fim do dia."],
+    plan1: ["按顾客喜好，以原价或更低卖8包。奖励42现金。","Sell 8 preferred packs at or below list price. Earn 42 cash.","希望の品を定価以下で8パック販売。現金42。","원하는 팩을 정가 이하로 8개 판매. 현금 42 획득.","Vendez 8 paquets demandés au tarif de base ou moins. Gain de 42 en caisse.","8 Wunschpacks zum Listenpreis oder günstiger verkaufen. Dafür gibt es 42 in bar.","Vende 8 sobres preferidos al precio base o menos. Gana 42 en efectivo.","Venda 8 pacotes favoritos pelo preço base ou menos. Ganhe 42 em dinheiro."],
+    plan2: ["先从收藏展出一张，全天锁定。每轮引来两位同系列爱好者，卖5包该系列得12墨。","Display a card from your album all day. Two fans per round come for its set. Sell 5 of that set for 12 ink.","図鑑の1枚を終日展示。毎回ファンが2人来店。そのシリーズを5パック売ってインク12。","수집첩의 카드 한 장을 하루 동안 전시. 매번 팬 2명이 방문해요. 해당 시리즈 5팩 판매 시 잉크 12.","Exposez une carte de l’album toute la journée. Deux fans par vague. Vendez 5 paquets de cette série pour 12 encres.","Eine Albumkarte den ganzen Tag ausstellen. Zwei Fans je Runde. 5 Packs dieser Serie verkaufen für 12 Tinte.","Expón una carta del álbum todo el día. Llegan dos fans por ronda. Vende 5 sobres de esa serie para ganar 12 de tinta.","Exponha uma carta do álbum o dia todo. Dois fãs por rodada. Venda 5 pacotes dessa série para ganhar 12 de tinta."],
+    plan3: ["交换少花2墨。换1次卡，再让另两位熟客都加心，得8墨。","Save 2 ink per swap. Swap once and earn hearts from both other regulars for 8 ink.","交換はインク2引き。1回交換し、他の常連2人とも仲良くなるとインク8。","교환에 잉크 2 할인. 한 번 교환하고 다른 두 단골에게도 하트를 받으면 잉크 8.","Économisez 2 encres par échange. Faites un échange et gagnez un cœur auprès des deux autres habitués pour 8 encres.","Tausch kostet 2 Tinte weniger. Einmal tauschen und von beiden anderen Stammgästen Herzen erhalten für 8 Tinte.","Ahorra 2 de tinta al cambiar. Haz un cambio y gana un corazón de cada uno de los otros dos habituales para obtener 8 de tinta.","Economize 2 de tinta na troca. Troque uma vez e ganhe um coração de cada um dos outros dois clientes fiéis para receber 8 de tinta."],
+    heartInfo: ["每轮首位是熟客。按喜好以原价或更低成交得♥1，每颗心让下次预算加1，最多加5。","A regular comes first each round. Sell their favorite at list price or less for ♥1. Each heart adds 1 to future budgets, up to 5.","毎回最初は常連。希望の品を定価以下で売ると♥1。次回から予算が♥ごとに1増え、最大+5。","매번 첫 손님은 단골이에요. 선호 팩을 정가 이하로 팔면 ♥1. 다음 예산이 하트당 1씩 최대 5 늘어요.","Un habitué arrive en premier. Vendez sa série au prix de base ou moins pour ♥1. Chaque cœur augmente son budget de 1, jusqu’à +5.","Zuerst kommt ein Stammgast. Wunschserie zum Listenpreis oder darunter verkaufen für ♥1. Pro Herz künftig 1 mehr Budget, bis +5.","Cada ronda empieza con un habitual. Dale su serie al precio base o menos para ♥1. Cada corazón suma 1 a futuros presupuestos, hasta +5.","Cada rodada começa com um cliente fiel. Venda sua série pelo preço base ou menos para ♥1. Cada coração aumenta o orçamento futuro em 1, até +5."],
+    swap: ["换卡","Swap","交換","교환","Échanger","Tausch","Cambiar","Trocar"],
+    swapInfo: ["每天一次，用一张重复卡替代交易，得♥2。先在收藏里标记想要的缺卡，熟客就会带来已解锁的心愿卡。","Once a day, trade a spare instead of selling for ♥2. Mark a missing card in the album and regulars will bring it once unlocked.","1日1回、販売の代わりにダブりを交換すると♥2。図鑑で欲しいカードを指定すると解放後に常連が持参。","하루 한 번 판매 대신 중복 카드를 교환하면 ♥2. 수집첩에서 원하는 빈 카드를 표시하면 해금 후 단골이 가져와요.","Une fois par jour, troquez un double au lieu de vendre pour ♥2. Marquez une carte manquante dans l’album et les habitués l’apporteront dès son déblocage.","Einmal täglich ein Duplikat statt Verkauf tauschen für ♥2. Fehlende Karte im Album markieren. Stammgäste bringen sie nach Freischaltung mit.","Una vez al día, cambia una repetida en lugar de vender para ganar ♥2. Marca una carta que te falte y te la traerán al desbloquearla.","Uma vez por dia, troque uma repetida em vez de vender para ganhar ♥2. Marque a carta que falta e os clientes a trarão quando for liberada."],
+    wish: ["标记心愿","Wishlist","欲しい","찜하기","Souhait","Wunsch","Pedir","Desejar"],
+    unwish: ["取消心愿","Unmark","解除","찜 해제","Retirer","Entfernen","Quitar","Remover"],
+    spares: ["请先开包收集重复卡","Open packs for spare cards","開封してダブりを集めよう","팩을 열어 중복 카드를 모으세요","Ouvrez des paquets pour obtenir des doubles","Öffne Packs für Duplikate","Abre sobres para conseguir repetidas","Abra pacotes para obter repetidas"],
+    give: ["选择送出的重复卡","Pick a spare to give","渡すダブりを選ぶ","줄 중복 카드 선택","Choisissez un double à donner","Duplikat zum Abgeben wählen","Elige la repetida que darás","Escolha a repetida para entregar"],
+    list: ["原价","List","定価","정가","Base","Basis","Base","Base"],
+    hearts: ["爱心","Hearts","ハート","하트","Cœurs","Herzen","Corazones","Corações"],
+    stamps: ["活动印章","Stamps","スタンプ","도장","Tampons","Stempel","Sellos","Selos"],
+    variety: ["不同活动章","Stamp types","スタンプの種類","도장 종류","Tampons différents","Stempelarten","Sellos distintos","Tipos de selo"],
+    margin: ["销售毛利¹","Sales margin¹","販売粗利¹","판매 이익¹","Marge¹","Rohertrag¹","Margen¹","Margem¹"],
+    marginNote: ["¹ 售价减基础批发价，不含日费。","¹ Sales less base wholesale cost, before fees.","¹ 売価から基本卸値を引く。日費を除く。","¹ 판매가에서 기본 도매가를 뺀 값. 일일 비용 제외.","¹ Ventes moins coût de gros de base, hors frais.","¹ Erlös abzüglich Basis-Einkaufspreis, vor Gebühren.","¹ Ventas menos coste mayorista base, sin gastos.","¹ Vendas menos custo de atacado base, sem despesas."],
+    extend: ["续写至28天","Play to day 28","28日まで続ける","28일까지 계속","Jouer jusqu’au jour 28","Bis Tag 28 spielen","Seguir hasta el día 28","Jogar até o dia 28"],
+    master: ["街角博览会","Corner fair","街角フェア","골목 박람회","Foire du quartier","Straßenfest","Feria del barrio","Feira do bairro"],
+    marathon: ["保留店铺。第3、4周各完成任意两项，第28天集齐48种且净资产 ≥850。","Keep your shop. Meet any two tasks in each of weeks 3 and 4. Finish day 28 with all 48 cards and net worth ≥850.","店を引き継ぎ、第3・4週は各週2項目以上達成。28日目に全48種と純資産850以上。","가게를 유지해요. 3주와 4주에 각각 두 과제를 달성하고 28일에 48종과 순자산 850 이상 확보.","Gardez la boutique. Remplissez deux objectifs par semaine en semaines 3 et 4. Au jour 28, obtenez les 48 cartes et un patrimoine ≥850.","Behalte den Laden. Erfülle in Woche 3 und 4 je zwei Aufgaben. An Tag 28 alle 48 Karten und Vermögen ≥850.","Conserva la tienda. Cumple dos tareas en cada semana (3 y 4). Termina el día 28 con las 48 cartas y patrimonio ≥850.","Mantenha a loja. Cumpra duas tarefas por semana nas semanas 3 e 4. Termine o dia 28 com as 48 cartas e patrimônio ≥850."],
+    balance: ["现金变化","Cash change","現金増減","현금 변화","Variation de caisse","Kassenänderung","Cambio de caja","Variação de caixa"],
+    stockSpend: ["进货支出","Purchases","仕入れ","매입","Achats","Einkauf","Compras","Compras"],
+    upgradeSpend: ["设施支出","Facilities","設備費","시설비","Travaux","Ausbau","Mejoras","Melhorias"],
+    refund: ["退货及重复卡收入","Returns & spares","返品・ダブり売却","반품 및 중복 판매","Retours et doubles","Retouren und Duplikate","Devoluciones y repetidas","Devoluções e repetidas"],
+    old: ["旧手记仅保留原有日结明细","Earlier notebook, original figures only","旧手記は元の明細のみ","이전 수첩은 원래 내역만 표시","Ancien carnet, données originales","Altes Heft, ursprüngliche Angaben","Cuaderno anterior, datos originales","Caderno antigo, dados originais"],
+    today: ["今日安排","Today","本日の予定","오늘 일정","Aujourd’hui","Heute","Hoy","Hoje"],
+    day28: ["第 {n}/28 天","Day {n}/28","{n}/28日目","{n}/28일","Jour {n}/28","Tag {n}/28","Día {n}/28","Dia {n}/28"],
+    quick: ["先迎客，按喜好推荐。点售价可恢复原价。","Start a round and offer favorites. Tap the price to reset it.","来店後に希望の品をおすすめ。価格を押すと定価に戻ります。","손님을 맞고 선호 팩을 추천하세요. 가격을 누르면 정가로 돌아가요.","Accueillez les clients et proposez leurs favoris. Touchez le prix pour le rétablir.","Runde starten und Wünsche erfüllen. Preis antippen zum Zurücksetzen.","Recibe clientes y ofrece sus favoritos. Toca el precio para restablecerlo.","Receba os clientes e ofereça os favoritos. Toque no preço para restaurá-lo."],
+    name0: ["小禾","Mira","コムギ","미루","Mira","Mira","Mira","Mira"],
+    name1: ["阿衡","Haru","ハル","하루","Haru","Haru","Haru","Haru"],
+    name2: ["橙子","Cleo","ミカン","귤이","Cleo","Cleo","Cleo","Cleo"],
+    name3: ["林婆婆","Lin","リンさん","린 할머니","Lin","Lin","Lin","Lin"],
+    name4: ["小绫","Aya","アヤ","아야","Aya","Aya","Aya","Aya"],
+    name5: ["小柏","Teo","カシワ","나무","Teo","Teo","Teo","Teo"],
     title: ['街角卡牌店','Corner Card Shop','街角カード店','골목 카드 가게','Cartes du coin','Kartenladen ums Eck','Cartas de la esquina','Cartas da esquina'],
     subtitle: ['一本小店的十四日手记','Fourteen days in a little shop','小さなお店の14日間','작은 가게의 14일 기록','Quatorze jours dans une boutique','Vierzehn Tage im kleinen Laden','Catorce días en una tiendita','Catorze dias numa lojinha'],
     welcome: ['把小店，开成故事','A shop full of little stories','物語が集まるお店へ','이야기가 모이는 가게','Une boutique pleine d’histoires','Ein Laden voller Geschichten','Una tienda llena de historias','Uma loja cheia de histórias'],
@@ -146,6 +192,7 @@
   languages.forEach((lang, index) => {
     const d = dictionaries[lang] = {};
     Object.entries(rows).forEach(([key, values]) => { if (values.length !== 8 || !values[index]) throw new Error('Translation missing: ' + key); d[key] = values[index]; });
+    animals[index].forEach((name,i)=>{d['animal'+i]=name});
     sets[index].forEach((name, i) => { d['set' + i] = name; });
     for (let set = 0; set < 4; set++) for (let motif = 0; motif < 12; motif++) {
       const a = animals[index][motif], p = places[index][set];

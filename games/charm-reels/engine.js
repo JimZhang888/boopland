@@ -42,10 +42,103 @@
     return sample(s,tickets);
   }
   function limits(s) { return {spins:6 + Number(has(s,'spool')),rerolls:1+Number(has(s,'hinge')),locks:has(s,'clip')?6:4}; }
-  function newGame(seed) {
+  // The classic seed stream and shop stay untouched. Routes change two starter
+  // tickets, offer a targeted workshop trade and reward spatial combinations.
+  const ROUTES = Object.freeze({
+    classic: [],
+    bloom: ['seed','dew','flower','sun'],
+    dusk: ['moon','star','moon','mushroom'],
+    loom: ['bell','thread','key','lantern']
+  });
+  const lanes = {
+    bloom:[[0,1,2],[3,4,5],[6,7,8]],
+    dusk:[[0,3,6],[1,4,7],[2,5,8]],
+    loom:[[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],[0,3],[3,6],[1,4],[4,7],[2,5],[5,8]]
+  };
+  function patterns(board,route) {
+    if(!lanes[route])return [];
+    const [a,b,c,d]=ROUTES[route];
+    return lanes[route].filter(cells=>{
+      const ids=cells.map(i=>board[i]);
+      return (ids.includes(a)&&ids.includes(b))||(ids.includes(c)&&ids.includes(d));
+    });
+  }
+  // Each request only checks a single collection, never uncollected previews.
+  const tasks=[['rows',1],['links',5],['diag',1],['group',4],['lines',1],['rows',2],
+    ['links',7],['groups',2],['lines',2],['diag',2],['group',5],['rows',3]];
+  function goal(s,result) {
+    let [key,target]=tasks[s.round];
+    if(s.route!=='classic'&&s.round===9){key='duet';target=2;}
+    if(key==='lines'){
+      if(s.route==='classic')key='diag';
+      else if(s.route==='loom')target*=2;
+    }
+    let value=0;
+    if(result){
+      const {events,resolved}=result;
+      const count=kind=>events.filter(e=>e.kind===kind).length;
+      const diagonals=[[0,4,8],[2,4,6]].filter(line=>line.every(i=>BY_ID[resolved[i]].family===BY_ID[resolved[4]].family));
+      const pairs=ROUTES[s.route];
+      const duet=key==='duet'?[0,2].filter(i=>events.some(e=>e.kind==='pattern'&&
+        e.cells.some(c=>resolved[c]===pairs[i])&&e.cells.some(c=>resolved[c]===pairs[i+1]))).length:0;
+      value={duet,rows:count('row'),links:count('link'),groups:count('group'),
+        group:Math.max(0,...events.filter(e=>e.kind==='group').map(e=>e.count)),
+        lines:count('pattern'),diag:diagonals.length}[key];
+    }
+    return {key,target,value,done:value>=target};
+  }
+  function extra(route='classic'){
+    return {route,swaps:1,badges:[],log:[],frames:[]};
+  }
+  function score(s,board=s.board){return evaluate(board,s.charms,{spins:s.spins,route:s.route});}
+  function frame(s,action,held=[]) {return {board:s.board.slice(),action,held};}
+  function forecast(s) {
+    // A separate fixed stream for the estimate. Common samples make comparisons
+    // stable across changes of hold mask. No reads of the run's random state.
+    const weights=Object.entries(weightsFor(s));
+    const tickets=weights.flatMap(([id,w])=>Array(w).fill(id));
+    const base=score(s).total;
+    const priority=s.board.map((_,i)=>{
+      let cost=0;
+      for(const [id,w] of weights){
+        const b=s.board.slice();b[i]=id;
+        cost+=(base-score(s,b).total)*w;
+      }
+      return {i,cost};
+    }).sort((a,b)=>b.cost-a.cost);
+    const keep=priority.filter(x=>x.cost>0).slice(0,limits(s).locks).map(x=>x.i);
+    const random={rng:0x5013a9d};
+    function trial(held){
+      random.rng=0x5013a9d;
+      let sum=0,better=0;
+      for(let i=0;i<192;i++){
+        const b=s.board.map((id,j)=>{
+          const pick=sample(random,tickets);
+          return held[j]?id:pick;
+        });
+        const value=score(s,b).total;
+        sum+=value;better+=Number(value>base);
+      }
+      return {mean:Math.round(sum/192),better:Math.round(better*100/192),held};
+    }
+    const current=trial(s.locked),proposal=trial(s.board.map((_,i)=>keep.includes(i)));
+    return {base,current,proposal:proposal.mean>=current.mean?proposal:current};
+  }
+  function chance(s,id,n) {
+    const w=weightsFor(s),all=Object.values(w).reduce((a,b)=>a+b,0);
+    return 1-(1-(w[id]||0)/all)**n;
+  }
+  function newGame(seed,route='classic') {
+    if(typeof route!=='string'||!Object.hasOwn(ROUTES,route))route='classic';
+    const pool=START_POOL.slice();
+    if(route!=='classic') {
+      const [a,b,c,d]=ROUTES[route];
+      pool[10]=route==='bloom'?c:a;
+      pool[11]=route==='bloom'?d:b;
+    }
     seed = String(seed || 'PAPER-012').trim().slice(0,40) || 'PAPER-012';
     return {version:VERSION,seed,rng:hash(seed)||1,round:0,phase:'ready',ink:55,earned:0,
-      spins:6,rerolls:0,board:[],locked:[],pool:[...START_POOL],charms:[],turn:0,
+      spins:6,rerolls:0,board:[],locked:[],pool,...extra(route),charms:[],turn:0,
       last:null,history:[],shop:null,total:0};
   }
   function evaluate(board,charms=[],context={}) {
@@ -91,6 +184,9 @@
       const cells=resolved.slice(row*3,row*3+3);
       if(cells.every(id=>BY_ID[id].family===BY_ID[cells[0]].family)) emit(4,'row',owns('ribbon')?20:10,{row});
     }
+    if(context.route && context.route!=='classic'){
+      patterns(resolved,context.route).forEach(cells=>emit(4,'pattern',context.route==='loom'?6:12,{cells,id:resolved[cells[0]]}));
+    }
     if(owns('lens')) emit(5,'charm',5*board.filter(id=>id==='mirror').length,{id:'lens'});
     if(owns('echo')) {
       const strongest=events.filter(e=>e.stage===2 || e.stage===3).reduce((a,e)=>!a||e.amount>a.amount?e:a,null);
@@ -117,16 +213,27 @@
   }
   function reduce(state,action) {
     if (!state || !action) return state;
-    const s=copy(state), type=action.type;
+    const s={...copy({...state,log:[]}),log:state.log.slice()}, type=action.type;
+    const held=()=>s.locked.flatMap((v,i)=>v?[i]:[]);
     if(type==='spin' && s.phase==='ready' && s.spins>0) {
-      s.spins--;s.turn++;s.rerolls=limits(s).rerolls;s.board=Array.from({length:9},()=>draw(s));s.locked=Array(9).fill(false);s.phase='select';
+      s.spins--;s.turn++;s.rerolls=limits(s).rerolls;s.board=Array.from({length:9},()=>draw(s));s.locked=Array(9).fill(false);s.phase='select';s.frames=[frame(s,'spin')];
     } else if(type==='lock' && s.phase==='select' && Number.isInteger(action.index) && action.index>=0 && action.index<9) {
       if(!s.locked[action.index] && s.locked.filter(Boolean).length>=limits(s).locks) return state;
       s.locked[action.index]=!s.locked[action.index];
     } else if(type==='reroll' && s.phase==='select' && s.rerolls>0 && s.locked.some(v=>!v)) {
       s.rerolls--;s.board=s.board.map((id,i)=>s.locked[i]?id:draw(s));
+      s.frames.push(frame(s,'reroll',held()));
+    } else if(type==='swap' && s.phase==='select' && s.swaps>0){
+      const {a,b}=action;
+      if(!integer(a,0,8)||!integer(b,0,8)||s.board[a]===s.board[b])return state;
+      for(const list of [s.board,s.locked])[list[a],list[b]]=[list[b],list[a]];
+      s.swaps--;s.frames.push(frame(s,'swap',held()));
     } else if(type==='settle' && s.phase==='select') {
-      const tally=evaluate(s.board,s.charms,{spins:s.spins});
+      const tally=score(s);
+      const badge=!s.badges.includes(s.round)&&goal(s,tally).done;
+      if(badge){s.badges.push(s.round);s.swaps++;}
+      s.log.push({round:s.round,turn:s.turn,spins:s.spins,charms:s.charms,frames:s.frames,total:tally.total,badge});
+      s.frames=[];
       s.earned+=tally.total;s.ink+=tally.total;s.total+=tally.total;s.last={...tally,turn:s.turn};
       s.phase=s.spins===0 && s.earned<QUOTAS[s.round]?'lost':'ready';
       s.rerolls=0;s.locked=Array(9).fill(false);
@@ -143,15 +250,43 @@
     } else if(type==='remove' && s.phase==='shop' && s.pool.includes(action.id) && s.pool.length>6) {
       const cost=removePrice(s);if(s.ink<cost)return state;
       s.ink-=cost;s.pool.splice(s.pool.indexOf(action.id),1);s.shop.removals++;
+    } else if(type==='trade' && s.phase==='shop' && !s.shop.traded && s.ink>=28){
+      if(!ROUTES[s.route].includes(action.to)||!s.pool.includes(action.from)||action.from===action.to)return state;
+      s.pool[s.pool.indexOf(action.from)]=action.to;s.ink-=28;s.shop.traded=true;
     } else if(type==='refresh' && s.phase==='shop' && s.shop.refreshes<2 && s.ink>=8*(s.shop.refreshes+1)) {
-      const old=s.shop;s.ink-=8*(old.refreshes+1);s.shop=makeShop(s);s.shop.refreshes=old.refreshes+1;s.shop.removals=old.removals;
+      const old=s.shop;s.ink-=8*(old.refreshes+1);s.shop=makeShop(s);s.shop.refreshes=old.refreshes+1;s.shop.removals=old.removals;if(old.traded)s.shop.traded=true;
     } else if(type==='next' && s.phase==='shop') {
-      s.round++;s.earned=0;s.spins=limits(s).spins;s.phase='ready';s.shop=null;s.last=null;s.board=[];s.locked=[];s.rerolls=0;
+      s.round++;s.swaps=1;s.earned=0;s.spins=limits(s).spins;s.phase='ready';s.shop=null;s.last=null;s.board=[];s.locked=[];s.rerolls=0;
     } else return state;
     return s;
   }
   const integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
-  function valid(s) {
+  function validNotes(s,deep){
+    const board=b=>Array.isArray(b)&&b.length===9&&b.every(isSymbolId);
+    const holds=h=>Array.isArray(h)&&h.length<=6&&new Set(h).size===h.length&&h.every(i=>integer(i,0,8));
+    const frames=f=>Array.isArray(f)&&f.length>0&&f.length<=5&&f.every((x,i)=>x&&board(x.board)&&holds(x.held)&&
+      (i===0?['spin','resume'].includes(x.action):['swap','reroll'].includes(x.action)));
+    if(typeof s.route!=='string'||!Object.hasOwn(ROUTES,s.route)||!integer(s.swaps,0,2)||
+      !Array.isArray(s.badges)||new Set(s.badges).size!==s.badges.length||!s.badges.every(r=>integer(r,0,s.round))||
+      !Array.isArray(s.frames)||!Array.isArray(s.log)||s.log.length>s.turn)return false;
+    if(s.phase==='select'){
+      if(!frames(s.frames)||s.frames.length+s.swaps+s.rerolls>5||s.frames.at(-1).board.some((id,i)=>id!==s.board[i]))return false;
+    }else if(s.frames.length)return false;
+    if(s.shop&&s.shop.traded!==undefined&&typeof s.shop.traded!=='boolean')return false;
+    let last=0;
+    for(const e of s.log){
+      if(!e||!integer(e.turn,last+1,s.turn)||!integer(e.round,0,s.round)||!integer(e.spins,0,6)||
+        !integer(e.total,1,1e6)||!frames(e.frames)||typeof e.badge!=='boolean'||
+        !Array.isArray(e.charms)||e.charms.length>18||!e.charms.every(isCharmId)||new Set(e.charms).size!==e.charms.length)return false;
+      if(deep){
+        const result=score({...e,route:s.route},e.frames.at(-1).board);
+        if(e.total!==result.total||e.badge&&(!s.badges.includes(e.round)||!goal({...e,route:s.route},result).done))return false;
+      }
+      last=e.turn;
+    }
+    return true;
+  }
+  function valid(s,deep=false) {
     if(!s||s.version!==VERSION||typeof s.seed!=='string'||s.seed.length<1||s.seed.length>40||!integer(s.rng,1,4294967295)||!integer(s.round,0,11)||!['ready','select','shop','won','lost'].includes(s.phase))return false;
     if(!integer(s.ink,0,1e9)||!integer(s.earned,0,1e9)||!integer(s.total,0,1e9)||!integer(s.turn,0,84)||!integer(s.spins,0,7)||!integer(s.rerolls,0,2))return false;
     // This chapter's ink cannot be spent until its quota is sealed.
@@ -160,6 +295,8 @@
     if(s.phase==='won'&&s.ink<s.earned-QUOTAS[s.round])return false;
     if(!Array.isArray(s.pool)||s.pool.length<6||s.pool.length>40||s.pool.some(id=>!isSymbolId(id)))return false;
     if(!Array.isArray(s.charms)||s.charms.length>18||new Set(s.charms).size!==s.charms.length||s.charms.some(id=>!isCharmId(id)))return false;
+    if(!validNotes(s,deep)||s.turn+s.spins>84||s.phase==='select'&&(s.turn===0||s.spins>=limits(s).spins))return false;
+    if(s.phase==='shop'&&s.round===QUOTAS.length-1)return false;
     if(s.spins>limits(s).spins||s.rerolls>limits(s).rerolls)return false;
     if(!Array.isArray(s.board)||![0,9].includes(s.board.length)||s.board.some(id=>!isSymbolId(id)))return false;
     if(!Array.isArray(s.locked)||s.locked.length!==s.board.length||s.locked.some(v=>typeof v!=='boolean')||s.locked.filter(Boolean).length>limits(s).locks)return false;
@@ -176,15 +313,22 @@
     }else if(s.shop!==null)return false;
     if(s.last!==null) {
       if(!s.last||!integer(s.last.turn,1,s.turn)||!integer(s.last.total,0,1e6)||!Array.isArray(s.last.resolved)||s.last.resolved.length!==9||s.last.resolved.some(id=>!isSymbolId(id))||!Array.isArray(s.last.events)||s.last.events.length>60)return false;
-      if(s.last.events.some(e=>!e||!integer(e.stage,0,6)||!['copy','base','link','spiral','group','row','charm','echo'].includes(e.kind)||!integer(e.amount,0,1e6)||(e.id!==undefined&&!isSymbolId(e.id)&&!isCharmId(e.id))||(e.cell!==undefined&&!integer(e.cell,0,8))||(e.row!==undefined&&!integer(e.row,0,2))||(e.count!==undefined&&!integer(e.count,3,9))))return false;
+      if(s.last.events.some(e=>!e||!integer(e.stage,0,6)||!['copy','base','link','spiral','group','row','charm','echo','pattern'].includes(e.kind)||(e.kind==='pattern'&&(!Array.isArray(e.cells)||e.cells.length>3||!e.cells.every(i=>integer(i,0,8))))||!integer(e.amount,0,1e6)||(e.id!==undefined&&!isSymbolId(e.id)&&!isCharmId(e.id))||(e.cell!==undefined&&!integer(e.cell,0,8))||(e.row!==undefined&&!integer(e.row,0,2))||(e.count!==undefined&&!integer(e.count,3,9))))return false;
+      if(s.last.events.some(e=>e.kind==='row'?e.row===undefined:e.id===undefined))return false;
       if(s.last.events.reduce((a,e)=>a+e.amount,0)!==s.last.total)return false;
     }
     return true;
   }
   function serialize(s) {if(!valid(s))throw new Error('invalid state');const data=JSON.stringify(s);return JSON.stringify({version:VERSION,data,checksum:hash(data)});}
   function restore(text) {
-    try {if(typeof text!=='string'||text.length>100000)return null;const pack=JSON.parse(text);if(pack.version!==VERSION||typeof pack.data!=='string'||hash(pack.data)!==pack.checksum)return null;const s=JSON.parse(pack.data);return valid(s)?s:null;}catch{return null;}
+    try {if(typeof text!=='string'||text.length>250000)return null;const pack=JSON.parse(text);if(pack.version!==VERSION||typeof pack.data!=='string'||hash(pack.data)!==pack.checksum)return null;const s=JSON.parse(pack.data);
+      if(s.route===undefined) {
+        if(['frames','log','badges','swaps'].some(key=>Object.hasOwn(s,key)))return null;
+        Object.assign(s,extra());
+        if(s.phase==='select')s.frames.push(frame(s,'resume'));
+      }
+      return valid(s,true)?s:null;}catch{return null;}
   }
-  function weights(s) {const out={};s.pool.forEach(id=>out[id]=(out[id]||0)+(has(s,'magnet')&&BY_ID[id].family==='nature'?2:1));return out;}
-  return Object.freeze({VERSION,QUOTAS,SYMBOLS,CHARMS,BY_ID,START_POOL,newGame,evaluate,reduce,limits,price,removePrice,weights,serialize,restore,valid,hash});
+  function weightsFor(s) {const out={};s.pool.forEach(id=>out[id]=(out[id]||0)+(has(s,'magnet')&&BY_ID[id].family==='nature'?2:1));return out;}
+  return Object.freeze({VERSION,QUOTAS,SYMBOLS,CHARMS,BY_ID,START_POOL,newGame,evaluate,reduce,limits,price,removePrice,weights:weightsFor,score,goal,ROUTES,forecast,chance,serialize,restore,valid,hash});
 });

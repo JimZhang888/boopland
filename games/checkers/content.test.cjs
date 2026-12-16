@@ -24,11 +24,21 @@ test('static entry uses existing relative files, shared i18n and analytics exact
   const sources = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]);
   for (const source of sources) {
     assert.ok(!/^(?:https?:|\/)/.test(source), source);
-    assert.ok(fs.existsSync(path.join(__dirname, source)), source);
+    assert.ok(fs.existsSync(path.join(__dirname, source.split(/[?#]/)[0])), source);
   }
   assert.equal(sources.filter(s => s === '../../i18n.js').length, 1);
   assert.equal(sources.filter(s => s === '../../analytics.js').length, 1);
   assert.ok(sources.indexOf('../../i18n.js') < sources.indexOf('game.js'));
   assert.ok(html.includes('data-i18n="common.back"'));
   assert.ok(!/<select[^>]+(?:lang|language)/.test(html));
+});
+
+test('loader tracks all blocking scripts and suggested descriptions cover the lobby locales', () => {
+  const scripts = [...html.matchAll(/<script\b[^>]+>/g)].map(match=>match[0]);
+  assert(scripts[0].includes('game-loader.js'));
+  assert.equal(Number(scripts[0].match(/data-scripts="(\d+)"/)[1]), scripts.slice(1).filter(tag=>!tag.includes('analytics.js')).length);
+  const entry = require('./upgrade-entry.json');
+  for (const locale of Object.keys(messages)) {
+    assert((locale==='zh-CN' ? entry : entry.locales[locale]).description.length>10);
+  }
 });

@@ -95,9 +95,60 @@ talk('imperial-soft','teacher','courtyard','empress','gui-wait');
 talk('gui-wait','gui','courtyard','','phoenix');
 talk('phoenix','narrator','courtyard','');
 nodes.push({id:'ending',kind:'ending',scene:'palace',actor:''});
+// Volume II. The first volume ending remains a real checkpoint for v1 saves.
+const boundary=nodes.length;
+gate('paper',[{when:['route','qinglan'],next:'fan'}],'nuts');
+talk('fan','shen','courtyard','wan','backprint');
+talk('nuts','lu','courtyard','qinglan','backprint');
+talk('backprint','xu','courtyard','wan');
+talk('cost','lu','courtyard','xu');
+choice('trace',[option('ink',{path:'letter'},'letter-open'),option('rice',{path:'stall'},'stall-open'),option('knot',{path:'boat'},'boat-open')]);
+const paths=[
+ ['letter','yinxing','qinglan','qiusi'],
+ ['stall','gui','wan','sishi'],
+ ['boat','afu','xu','songmeng']
+];
+for(const [id,who,other,source] of paths){
+ talk(id+'-open',who,'courtyard',other);
+ talk(id+'-ask',id==='letter'?'shen':id==='stall'?'lu':'xu','courtyard',who);
+ poem(id+'-verse',id,'courtyard',id+'-test');
+ gate(id+'-test',[{when:['fit',id],next:id+'-yes'}],id+'-wait');
+ talk(id+'-yes',who,'courtyard',other,id+'-proof');
+ talk(id+'-wait',who,'courtyard',other,id+'-proof');
+ nodes.push({id:id+'-proof',kind:'proof',source,who,actor:other,scene:'courtyard',next:id+'-key'});
+ talk(id+'-key',who,'courtyard',other,'fold');
+}
+talk('fold','xu','courtyard','wan');
+talk('sign','yinxing','courtyard','qinglan');
+talk('room','shen','courtyard','wan');
+choice('season',[option('roof',{},'rain-plan'),option('post',{},'snow-plan')],'courtyard','qinglan');
+for(const id of ['rain','snow']){
+ talk(id+'-plan',id==='rain'?'shen':'lu','courtyard','xu');
+ poem(id+'-verse',id,'courtyard',id+'-test');
+ gate(id+'-test',[{when:['fit',id],next:id+'-yes'}],id+'-wait');
+ talk(id+'-yes',id==='rain'?'gui':'afu','courtyard','wan','visitor');
+ talk(id+'-wait','xu','courtyard','wan','visitor');
+}
+talk('visitor','teacher','courtyard','empress');
+gate('remembered',[{when:['trusted'],next:'invite'}],'doubt');
+talk('invite','empress','courtyard','teacher','press');
+talk('doubt','empress','courtyard','teacher','press');
+choice('press',[option('commons',{},'public-test'),option('quiet',{},'private-test'),option('court',{},'royal-test')],'courtyard','wan');
+gate('public-test',[{when:['both'],next:'public-path'}],'small');
+gate('royal-test',[{when:['charter'],next:'decree'}],'trial');
+for(const [mode,ids] of [['public-path',['school','kitchen','landing']],['private-test',['reply','ledger','homeward']]]){
+ gate(mode,[{when:['path','letter'],next:ids[0]},{when:['path','stall'],next:ids[1]}],ids[2]);
+}
+const finales={school:'shen',kitchen:'gui',landing:'afu',reply:'yinxing',ledger:'lu',homeward:'xu',small:'master',decree:'empress',trial:'teacher'};
+for(const [id,who] of Object.entries(finales)){
+ const scene=['trial','decree'].includes(id)?'palace':'courtyard';
+ talk(id,who,scene,'',id+'-end');
+ nodes.push({id:id+'-end',kind:'ending',finale:id,scene,actor:''});
+}
+for(const n of nodes.slice(boundary))n.volume=2;
 nodes.forEach((n,i)=>{if(!n.next&&n.kind!=='gate'&&n.kind!=='ending')n.next=nodes[i+1]?.id;});
 const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
-const story={nodes,byId,start:'awakening'};
+const story={nodes,byId,start:'awakening',finales};
 if(typeof module!=='undefined'&&module.exports)module.exports=story;
 root.DaqianStory=story;
 })(globalThis);

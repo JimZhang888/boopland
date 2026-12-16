@@ -7,7 +7,7 @@
   color:var(--ink); background:#efeee3;
 }
 * {box-sizing:border-box}
-body {margin:0;background-color:#efeee3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23796840' opacity='.055' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E"),linear-gradient(90deg,#848e7610 1px,transparent 1px),linear-gradient(#848e7610 1px,transparent 1px);background-size:160px 160px,22px 22px,22px 22px}
+html body {margin:0;background-image:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 33% 14%,#fffaf0,transparent 78%)}
 button,a {font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button {cursor:pointer}
 button:focus-visible,a:focus-visible,.note:focus-visible {outline:3px solid #a96f42;outline-offset:2px}
@@ -32,12 +32,12 @@ svg {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke
 h1,h2,p {margin:0}
 h1 {display:flex;align-items:center;gap:8px;font:600 clamp(22px,2.4vw,31px)/1.12 var(--serif);letter-spacing:.015em;text-align:center}
 h1 svg {width:38px;height:38px;flex:none;stroke-width:1.25}
-.workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,310px);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:clamp(18px,4vw,57px);padding:clamp(12px,2.5vh,26px) clamp(2px,3.2vw,40px) 0;min-height:0}
+.workspace {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,322px);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:clamp(18px,4vw,57px);padding:clamp(12px,2.5vh,26px) clamp(2px,3.2vw,40px) 0;min-height:0}
 .stage {position:relative;min-width:0;min-height:0;display:grid;place-items:center;container-type:size}
-.cabinet {position:relative;width:min(100cqw,81.48148cqh);aspect-ratio:440/540;isolation:isolate;filter:drop-shadow(2px 4px 2px #4547332b)}
+.cabinet {position:relative;width:min(100cqw,81.48148cqh);aspect-ratio:440/540;isolation:isolate;}
 .paper-art,#mechanics {position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
 #mechanics {stroke:none;fill:none;touch-action:none}
-.dashboard {display:flex;flex-direction:column;align-self:center;gap:clamp(18px,4vh,38px);min-width:0}
+.dashboard {display:flex;flex-direction:column;align-self:center;gap:clamp(12px,2.3vh,30px);min-width:0}
 .ticket {position:relative;isolation:isolate;background:#fcf8eb;border:1.4px solid #667263;border-radius:3px 7px 4px 5px;box-shadow:2px 3px 0 #a2a89055;padding:18px 21px 0}
 .ticket::before {content:"";position:absolute;z-index:-1;inset:4px;border:1px solid #b5b9a57f;border-radius:1px 3px 3px 2px;pointer-events:none}
 .ticket-head {display:flex;align-items:center;justify-content:space-between;padding:0 0 12px;border-bottom:1px solid #a9b39d}
@@ -79,12 +79,6 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
 .buttons .spring:disabled {background:#d6dbcd;color:#606e61;border-color:#9aa28f}
 .spring:disabled kbd {color:inherit;border-color:#a8ae9e}
 .overlay {position:absolute;inset:0;display:grid;place-items:center;background:#e7e5d757;z-index:2}
-.note {width:min(calc(100% - 12px),340px);max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain;background:#fcf8ea;border:1.5px solid #667368;outline:3px double #b6baa5;outline-offset:-6px;box-shadow:3px 5px 0 #3f513946;padding:22px;text-align:center;border-radius:4px 7px 3px 4px}
-.note-star {width:36px;height:36px;stroke-width:1.4;margin-bottom:4px}
-.note p {white-space:pre-line;font-size:15px;line-height:1.5;margin:12px 0;text-align:start}
-#final-score {display:block;margin:6px auto 18px;font-size:44px}
-.over-note p {text-align:center;margin-bottom:3px}
-.note-button {margin:10px auto 0;padding:10px 24px;background:#d7e1cd}
 @media (max-width:900px) and (orientation:portrait) {
   .shell {padding:0 max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));padding-top:env(safe-area-inset-top)}
   .topbar {min-height:46px;gap:5px}.topbar a,.help {gap:4px;font-size:12px}.topbar a {max-width:100%;font-size:0;width:44px;justify-content:center}.help {width:44px;justify-content:center}.help span {display:none}
@@ -111,7 +105,7 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
   .objective-head {gap:5px}#letters {gap:3px;margin:0}#letters i {width:20px;height:22px;font-size:14px}
   .status-line {min-height:28px;margin:0 -11px;padding:5px 9px;font-size:12px}
   .buttons {gap:5px}.buttons button {min-height:44px;padding:4px;font-size:12px;gap:4px}
-  .note {padding:14px}.note-star {display:none}.note p {font-size:13px;margin:7px 0}
+
 }
 @media (hover:none) and (min-width:701px) { .buttons kbd {display:none}.bat svg {display:block}.spring svg {margin:0} }
 @media (max-width:350px) { .buttons button svg {display:none}.buttons button {font-size:12px} }
@@ -132,11 +126,11 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
   border-color: var(--pencil-edge);
   box-shadow: var(--paper-shadow);
 }
-.cabinet { border-color: #5f6153; box-shadow: 1px 4px 0 #70483038; }
+.cabinet { border-color: #5f6153; border-radius:12px; box-shadow: 1px 4px 4px #70483032; }
 .letter.active { background-color: #efbd61; color: #443b2c; }
 .score-row { border-color: #c6ab7d; }
 .ball-part { color: #815025; }
-#hardware { filter: drop-shadow(0 1px 0 #5e442537); }
+
 @media (max-width:420px) and (orientation:portrait) {
   .topbar h1 { min-width:0; max-width:100%; font-size:clamp(16px,5vw,20px); }
   .topbar h1 span { min-width:0; overflow-wrap:anywhere; }
@@ -153,3 +147,162 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
 #left:not(.active) { background:#d7ece6; border-color:#508d88; }
 #right:not(.active) { background:#ffdeca; border-color:#c6815d; }
 #mechanics #marble { filter:drop-shadow(0 1px 1px #413b34aa); }
+/* Field journal and score strip */
+.ticket-head,#mission,#close {background:none;border:0;color:inherit;text-align:start}
+.ticket-head {width:100%;padding:0 0 9px;border-bottom:1px solid #c8b697;gap:10px;line-height:1.2}
+#scout {width:64px;height:56px;flex:none;transform:rotate(-6deg)}
+.ticket-head span {flex:1;min-width:0;overflow-wrap:anywhere;font:600 21px/1.22 var(--serif);color:#4b543f}
+.ticket-head small {display:block;font:600 13px/1.55 "Segoe UI",sans-serif;color:#805331}
+.ticket-head em {font:28px Georgia,serif;color:#806d51}
+#best {font-size:13px;color:#845830}
+.ball-part {flex-wrap:wrap}
+.ball-part .label {margin-inline-start:auto}
+#mission {display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-height:46px;font-size:14px;padding:5px 0;border-top:1px dashed #c0ae8e}
+#mission-name {font-weight:600}
+#stamps {color:#a85b26;font:18px Georgia,serif;white-space:nowrap}
+#chain {font:bold 16px Georgia,serif;color:#8a4a22;white-space:nowrap;margin-left:auto}
+#mission:hover,.ticket-head:hover b {color:#98552c}
+.status-line {background:#e7ecdd;min-height:54px}
+.bat.active,#left.active,#right.active {background:#49665e;color:white}
+.bat.active kbd {color:inherit}
+button#spring.ready-shot {color:#394b43;background:#f8db8e}
+#spring.replaying {background:#865c42}
+.buttons button {overflow-wrap:anywhere}
+.fill {background:#6b917c}
+#spring.guided::after {content:"";position:absolute;inset:0 40% 0 45%;border-inline:1px dashed #ffdd87;background:#ffdb7133;z-index:-1}
+#mechanics .gain.bank {font-size:18px;fill:#975124}
+#mechanics .gain.warp {fill:#2e7475}
+#mechanics .gain.rescue {fill:#883d37}
+#hardware {stroke-linecap:round}
+#marble,#extra-1,#extra-2 {pointer-events:none}
+#eyes {transform-origin:30px 25px}
+@media (max-height:760px) and (orientation:landscape) {
+ .shell {padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ .topbar {min-height:50px}
+ .ticket {padding-top:9px}
+ .score-row {padding:8px 0;gap:8px}
+ #score {font-size:40px}
+ .objective {padding:6px 0;display:flex;align-items:center;justify-content:space-between}
+ #letters {margin:0;gap:4px}
+ #letters i {width:26px;height:26px;font-size:16px}
+ .section-head {display:none}
+ .ticket-head {padding-bottom:4px}
+ .status-line {min-height:44px}
+}
+@media (max-width:900px) and (orientation:portrait), (max-height:600px) and (orientation:landscape) {
+ .topbar {grid-template-columns:44px minmax(0,1fr) auto;gap:0}
+ .topbar a,.help {justify-content:center;width:44px;gap:0;font-size:0}
+ .help span {display:none}
+ h1 {justify-self:center}
+ .tools {gap:0}
+ .ticket {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:4px 10px;gap:0 4px}
+ .score-row {display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:0}
+ .score-part {display:block}
+ .score-part .label,.ball-part .label,#best,.objective {display:none}
+ .ball-line {font-size:13px}
+ #score {font-size:23px;line-height:1}
+ .ticket-head {display:flex;border:none;min-height:44px;padding:0;gap:4px}
+ .ticket-head span {font-size:16px}
+ .ticket-head small {font-size:12px;line-height:1.15}
+ #scout {width:43px;height:40px}
+ #mission,.status-line {grid-column:1/-1;min-height:30px;margin:0;font-size:12px;line-height:1.2;padding:3px 0;background:none}
+ .status-line {gap:5px;min-height:24px}
+ #stamps {font-size:15px}
+ #chain {font-size:14px}
+ .buttons button {font-size:12px;gap:3px}
+ #mission-name {overflow-wrap:anywhere}
+ #spring span {min-width:0}
+ .buttons kbd,.buttons button svg {display:none}
+ .buttons .spring {padding-inline:3px}
+}
+@media (min-width:360px) and (orientation:portrait) {
+ .ticket {padding:6px 12px}
+ #mission {min-height:40px;font-size:14px}
+ #score {font-size:28px}
+ .status-line {min-height:29px;font-size:13px}
+ .buttons button {min-height:56px;font-size:13px}
+ .ticket-head span {font-size:18px}
+}
+@media (min-width:500px) and (max-width:900px) and (orientation:portrait) {
+ #best {display:block}
+ #scout {width:56px;height:49px}
+ .buttons button svg {display:block}
+ .buttons button {font-size:16px;gap:8px}
+ .ticket-head {justify-self:start;max-width:320px}
+}
+@media (max-height:600px) and (orientation:landscape) {
+ .topbar {min-height:44px}
+ .workspace {padding:4px 0 0;grid-template-columns:minmax(0,1fr) minmax(275px,44%);gap:6px}
+ .dashboard {gap:6px}
+ #scout {width:34px}
+ .ticket-head span {font-size:14px}
+ .ticket-head em {font-size:20px}
+ #score {font-size:22px}
+ .buttons button {min-height:46px}
+ .status-line {min-height:35px}
+ #mission {min-height:36px}
+ .ball-part {display:block}
+ .objective {display:none}
+}
+@media (max-height:350px) and (orientation:landscape) {
+ .shell {padding-bottom:max(2px,env(safe-area-inset-bottom))}
+ #mission {min-height:30px}
+ .buttons button {min-height:44px}
+}
+@media (max-width:360px) and (orientation:portrait) {
+ h1 svg {display:none}
+ #scout {width:32px}
+ .ticket-head span {font-size:14px}
+ .buttons button {padding-inline:2px}
+}
+@media (max-width:900px) and (min-height:601px) and (orientation:landscape) {
+ .topbar a,.help {font-size:0;gap:0}
+ .topbar {min-height:54px}
+ .workspace {padding:8px 0;gap:12px}
+}
+/* Only the notebook body scrolls, leaving the lobby and resume controls free. */
+.overlay {background:#54463045;padding:5px;grid-template-rows:minmax(0,1fr)}
+.note {width:min(100%,420px);min-height:0;max-height:100%;display:flex;flex-direction:column;padding:10px 18px;border:1px solid #766856;border-radius:8px 11px 6px 9px;outline:3px double #c5b496;outline-offset:-6px}
+.note-head,.note-actions,.record-row,.task-row {display:flex;align-items:center;gap:8px}
+.note-star {width:32px;height:32px}
+.note-head {border-bottom:1px solid #cebb9b}
+.note h2 {flex:1}
+#close {width:44px;height:44px;font-size:24px;text-align:center}
+#sheet {min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 3px}
+#note-text {white-space:pre-line;font-size:14px;line-height:1.5;padding:6px 0}
+#final-score {display:block;text-align:center;color:#3f655b;font-size:40px}
+.note-actions {padding:7px 0 3px;border-top:1px solid #cebb9b}
+.note-actions button,.record-row {background:#f8eed8;border:1px solid #b9a684;border-radius:5px 7px 4px;min-height:44px;font-size:14px;padding:6px 9px;line-height:1.2;font-weight:600;flex:1}
+.note-actions .note-button {background:#4a675d;color:#fffbee;border-color:#4f6159}
+.record-row {margin:3px 0;width:100%;justify-content:space-between;text-align:start}
+.record-row.chosen {background:#dceadd;border-color:#61877b}
+.record-row b {color:#995829;white-space:nowrap}
+.record-row small {font-size:12px;color:#655641}
+.task-row {min-height:42px;justify-content:space-between;border-bottom:1px dashed #cabda1;font-size:14px}
+.task-row b {white-space:nowrap;color:#985832}
+.note-actions button:hover,.record-row:hover {box-shadow:inset 0 0 0 2px #b48d54}
+#rows h3 {font:600 17px var(--serif);margin:9px 0 5px}
+@media (max-height:520px) {
+ .note {width:min(100%,520px);padding:5px 14px}
+ .note-head h2 {font-size:18px}
+ #sheet {padding-block:3px}
+ #note-text,.task-row {font-size:13px;line-height:1.25}
+ .task-row {min-height:32px}
+ #final-score {font-size:25px}
+ .note-actions {padding:4px 0}
+}
+
+@media (max-width:650px) and (max-height:600px) and (orientation:landscape) {
+ #scout {display:none}
+ .ticket-head span {font-size:15px}
+}
+@media (max-width:360px) and (orientation:portrait) {
+ #score {font-size:21px}
+ .ticket-head em {font-size:19px}
+}
+#spring:disabled kbd,#spring:disabled svg {display:none}
+#spring .fill {pointer-events:none}
+#mission {border-radius:0}
+#mission:focus-visible {outline-offset:0}
+.note :is(.task-row,h3,.record-row,p) {overflow-wrap:anywhere}
+#sheet p {font-size:14px;line-height:1.45}

@@ -1,0 +1,26 @@
+{
+  "description": "单指驾驶纸飞船，击碎陨石、连收蓝晶，改装后挑战十二波战役、每日航程或无尽巡航。",
+  "locales": {
+    "en": {
+      "description": "Fly a paper glider with one finger. Split rocks, chain crystals and refit for 12 waves, daily routes or endless patrols."
+    },
+    "ja": {
+      "description": "指一本で紙の宇宙船を操ろう。岩を砕いて結晶を集め、機体を改造して全12波、毎日の航路、無限巡航へ。"
+    },
+    "ko": {
+      "description": "한 손으로 종이 우주선을 조종해 바위를 깨고 결정을 모으세요. 기체를 개조해 12웨이브, 오늘의 항로와 무한 순찰에 도전하세요."
+    },
+    "fr": {
+      "description": "Pilotez d’un doigt, brisez les roches et récoltez les cristaux. Améliorez votre planeur pour 12 vagues, un vol quotidien ou une patrouille infinie."
+    },
+    "de": {
+      "description": "Fliege mit einem Finger, zerlege Felsen und sammle Kristalle. Rüste deinen Papierflieger für 12 Wellen, Tagesflüge oder endlose Patrouillen auf."
+    },
+    "es": {
+      "description": "Pilota con un dedo, rompe rocas y recoge cristales. Mejora tu nave de papel para 12 oleadas, la ruta diaria o la patrulla sin fin."
+    },
+    "pt-BR": {
+      "description": "Pilote com um dedo, quebre rochas e colete cristais. Melhore a nave de papel para 12 ondas, a rota diária ou a patrulha sem fim."
+    }
+  }
+}

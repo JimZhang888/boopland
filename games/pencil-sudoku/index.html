@@ -25,6 +25,11 @@
     <symbol id="i-erase" viewBox="0 0 24 24"><path d="m3.1 12.7 9.8-10q1-.9 2.2.1l6 5.8q1 1.1-.2 2.4l-9.7 9.7-3.2.1L3 15.5q-1.5-1.3.1-2.8ZM6.9 9l7.9 7.6M9 21h12"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.1 4.9 2.5 11l5.9 4.7m-5.6-4.6c7.2-1.5 16.7-3.1 17.8 3.6.6 3.2-2.3 5.8-6.1 5.9"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M8 17c0-3-4-4-3-9a7.1 7 0 0 1 14 0c1 5-3 6-3 9Zm1 2.6h6M11 22h2M12 17v-6l-2-2m2 2 2-2"/></symbol>
+    <symbol id="i-smart" viewBox="0 0 24 24"><path d="M3 4h9m8 8v9H3V4m5 1v16M3 15h17m-2-14q0 5-5 5 5 1 5 6 1-5 5-6-4 0-5-5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h3v16H6zm9 0h3v16h-3z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-day" viewBox="0 0 24 24"><path d="M3 5h18l-.3 16L3 20.6zM7 2v6m10-6v6M3 10h18m-13 5 3 3 5-5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5Zm3-.5V7a4 4 0 0 1 8 0v3.5M12 15v2"/></symbol>
   </svg>
@@ -35,16 +40,47 @@
     </nav>
     <header class="mast">
       <div class="identity">
-        <svg class="brand" viewBox="0 0 58 57" fill="none" aria-hidden="true">
-          <path d="m7 9 36-3.5 4 38.8-36.5 3.4Z" fill="#b8c6a7" stroke="#556349" stroke-width="2"/>
-          <path d="m4 5 37-3 3.3 38.7-36.8 3.1Z" fill="#e1e8d3" stroke="#51604b" stroke-width="2"/>
-          <path d="m16.5 4 3 38m9-39 3.2 38M5.2 18l36.9-3M6.4 30.5l36.6-3.2" stroke="#73826b" stroke-width="1.6"/>
-          <path d="m19 47 3-10.4L46.8 8.9q1.1-1.2 2.8.1l4 3.4q1.4 1.3.2 2.7L29.3 43.6Z" fill="#dac49b" stroke="#586049" stroke-width="1.9" stroke-linejoin="round"/>
-          <path d="m24.2 37.4 4.2 3.8m-6.7 1.6 3 2m18.7-31.4 6 5.3m-24 18.4 19.7-22" stroke="#6e7059" stroke-width="1.3"/>
+        <svg class="brand" viewBox="0 0 120 101" aria-hidden="true">
+          <defs>
+            <linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#fff2cf"/><stop offset=".78" stop-color="#e2b882"/><stop offset="1" stop-color="#d2a373"/></linearGradient>
+            <linearGradient id="lead" x2="0" y2="1"><stop stop-color="#ffe593"/><stop offset=".6" stop-color="#ffc451"/><stop offset="1" stop-color="#e99236"/></linearGradient>
+          </defs>
+          <g stroke="#715233" stroke-width="2.2">
+            <path d="M60 85C19 101-2 76 11 64q7-6 9 0t-6 6" fill="none" stroke-width="4" stroke="#c78a6a"/>
+            <ellipse cx="60" cy="91" rx="49" ry="6" fill="#ac7948" stroke="none" opacity=".18"/>
+            <path d="M27 76Q15 43 38 39L68 45q23 15 11 41-50 12-52-10Z" fill="#849b76"/>
+            <path d="M33 58q15 19 45 8l3 9q-31 14-51-9" fill="#dbe3b3" stroke-width="1.3"/>
+            <g class="look">
+              <path fill="url(#fur)" d="M30 35C8 34 9 8 26 6q18-3 21 13 10-5 20-2Q81-6 94 8q14 17-6 27c5 9 18 8 14 19-4 12-52 21-69 5Q21 51 30 35Z"/>
+              <path fill="#e8a58a" stroke="#ac7956" stroke-width="1.3" d="M32 28Q17 28 22 16q8-11 17 4m36-2q8-14 15-3 4 10-7 13"/>
+              <path d="M48 18q-5-8-9-6 8 0 14 5-1-9 8-11-6 4-3 9" fill="#e8bc80" stroke-width="1.7"/>
+              <path d="M36 53Q55 71 99 54q-10 11-37 11-20 0-26-12" fill="#fff0d4" stroke="none"/>
+              <ellipse cx="53" cy="50" rx="9" ry="5" fill="#df8467" opacity=".6" stroke="none"/>
+              <g class="blink" fill="#493525" stroke="none">
+                <ellipse cx="62" cy="39" rx="4.2" ry="5.3"/><ellipse cx="84" cy="36" rx="3.4" ry="4.5"/>
+                <circle cx="63" cy="37" r="1.5" fill="#fff"/><circle cx="85" cy="34" r="1.4" fill="#fff"/>
+              </g>
+              <path d="M86 44q6-4 10 0-4 9-10 0Z" fill="#88523d"/>
+              <path d="M90 48q-3 8-10 3m-7-4-22-2m22 6-19 6m43-9 17-4m-16 8 16 2M35 41l-4 3m8 1-4 3m6 3-3 2m24-28 6 2" stroke-width="1.2"/>
+            </g>
+            <g class="scribble" transform="rotate(13 66 80)">
+              <path d="m9 74 76-1 27 9-27 8-76 1q-9-8 0-17" fill="#f8dca3"/>
+              <path d="M16 74h70q-5 3 0 6-5 2 0 6-6 1 0 4H16Z" fill="url(#lead)"/>
+              <path d="m101 79 11 3-11 3Z" fill="#574131"/>
+              <path d="M9 74h12v17H9q-9-7 0-17" fill="#ea9371"/>
+              <path d="M19 74h10v17H19Z" fill="#c2b394"/>
+              <path d="M22 76v13m4-14v14m5-10 51-1m-51 7 52-1" stroke-width="1" opacity=".65"/>
+              <path d="M33 69q0 13 10 12t6-12m15 0q-2 10 7 11 9 0 9-10" fill="#f6ceb0"/>
+              <path d="M40 76v4m5-4v4m25-5-1 4m6-4-1 4" stroke-width="1.3"/>
+            </g>
+          </g>
         </svg>
         <h1 data-i18n="pencil-sudoku.title">铅笔数独</h1>
       </div>
-      <button id="album-button" class="book-button"><svg aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="pencil-sudoku.album">题本</span></button>
+      <div class="links">
+        <button id="day-button" class="book-button" data-i18n-title="pencil-sudoku.daily"><svg aria-hidden="true"><use href="#i-day"/></svg><span data-i18n="pencil-sudoku.daily">每日题</span></button>
+        <button id="album-button" class="book-button" data-i18n-title="pencil-sudoku.album"><svg aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="pencil-sudoku.album">题本</span></button>
+      </div>
     </header>
     <article class="notebook">
       <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -52,6 +88,7 @@
       <div class="stats">
         <div><span><svg aria-hidden="true"><use href="#i-time"/></svg><span data-i18n="pencil-sudoku.time">用时</span></span><b id="clock">00:00</b></div>
         <div><span><svg aria-hidden="true"><use href="#i-best"/></svg><span data-i18n="pencil-sudoku.best">本题最佳</span></span><b id="best">—</b></div>
+        <button id="pause" class="icon-button" data-i18n-title="pencil-sudoku.pause" data-i18n-label="pencil-sudoku.pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
       </div>
       <div class="board-wrap"><div id="board" role="group"></div></div>
       <div class="progress"><div class="track" aria-hidden="true"><i id="fill"></i></div><span id="progress-label"></span></div>
@@ -61,14 +98,22 @@
           <button id="notes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pencil"/></svg><span data-i18n="pencil-sudoku.notes">笔记</span></button>
           <button id="erase"><svg aria-hidden="true"><use href="#i-erase"/></svg><span data-i18n="pencil-sudoku.erase">擦除</span></button>
           <button id="undo"><svg aria-hidden="true"><use href="#i-undo"/></svg><span data-i18n="pencil-sudoku.undo">撤销</span></button>
+          <button id="smart"><svg aria-hidden="true"><use href="#i-smart"/></svg><span data-i18n="pencil-sudoku.smart">补候选</span></button>
+          <button id="check"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pencil-sudoku.check">检查</span></button>
+          <button id="hint"><svg aria-hidden="true"><use href="#i-hint"/></svg><span data-i18n="pencil-sudoku.hint">提示</span></button>
         </div>
         <p id="status" role="status"></p>
+        <div class="study">
+          <button id="lesson" data-i18n="pencil-sudoku.learn">技巧课</button>
+          <button id="mistakes" data-i18n="pencil-sudoku.errors">错题</button>
+          <button id="replay" data-i18n="pencil-sudoku.replay">回放</button>
+        </div>
         <img src="pencil.webp" class="stationery" alt="" draggable="false">
       </section>
     </article>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title">
-    <header class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="icon-button" data-i18n-label="pencil-sudoku.close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <header class="dialog-head"><h2 id="dialog-title"></h2><a class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg aria-hidden="true"><use href="#i-back"/></svg></a><button id="close" class="icon-button" data-i18n-label="pencil-sudoku.close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
     <div id="dialog-body"></div>
   </dialog>
 </body>

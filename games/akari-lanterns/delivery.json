@@ -3,9 +3,12 @@
   "slug": "akari-lanterns",
   "tests": {
     "command": "node --test games/akari-lanterns/engine.test.js",
-    "passed": 49,
+    "passed": 171,
     "failed": 0
   },
   "browserVerified": true,
-  "knownIssues": []
+  "knownIssues": [
+    "Smallest landscape cells are below 44 CSS pixels. See UPGRADE.md for test boundaries."
+  ],
+  "evidence": "UPGRADE.md"
 }

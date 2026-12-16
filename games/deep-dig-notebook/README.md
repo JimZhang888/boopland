@@ -1,6 +1,8 @@
 # 地底手记 / Underfoot Notebook
 
-原生 HTML、CSS、Canvas 与普通 JavaScript 的单机侧视挖掘游戏。直接打开 `index.html` 即可，不需要构建、联网、后端或安装运行依赖。仅使用本目录资源，以及项目统一的 `../../i18n.js`、`../../analytics.js`。尚未登记公共清单，集成人可使用 `catalog-entry.json`。
+> 本文的基础规则与历史测试对应经典矿井。种子远征、双遗物效果、路线回放、存档升级与本轮验收请读 [UPGRADE.md](UPGRADE.md)。
+
+原生 HTML、CSS、Canvas 与普通 JavaScript 的单机侧视挖掘游戏。直接打开 `index.html` 即可，不需要构建、联网、后端或安装运行依赖。使用本目录资源、共享纸纹与统一语言、加载、统计脚本。大厅登记以根目录 `gamelist.js` 为准，本次简介见 `upgrade-entry.json`。
 
 ## 操作
 
@@ -52,7 +54,7 @@
 
 机制参考用户指定的 [A Game About Digging A Hole 官方页面](https://store.steampowered.com/app/3244220/) 所代表的主动挖掘、带回资源、升级工具循环。本作采用原创「地下温室遗物手记」故事、四层地貌、网格侧视关卡、自动绳索网络、十二项目标与救援规则；没有使用参考作品的品牌、人物或素材。
 
-与项目摆钩采矿不同，玩家必须逐格凿出连通路线，不依靠摆动时机抓取独立矿物；与下落跳台不同，玩家主动拓展空间，能自由攀回全部已挖路径，主要决策是本趟负重、电量和采掘目标。全部插画为本目录原创 SVG / Canvas 路径绘制。`cover.svg` 是 660×400 的纸纹地层剖面，包含营地绞盘、绳梯、矿脉、矿工、手记和种子时钟。
+与项目摆钩采矿不同，玩家必须逐格凿出连通路线，不依靠摆动时机抓取独立矿物；与下落跳台不同，玩家主动拓展空间，能自由攀回全部已挖路径，主要决策是本趟负重、电量和采掘目标。实机结合本作 WebP 手绘素材和 Canvas 路径绘制。`cover.svg` 是 660×400 的纸纹地层剖面，包含营地绞盘、绳梯、矿脉、矿工、手记和种子时钟。
 
 ## 存档与可靠性
 
@@ -70,9 +72,9 @@ node games/deep-dig-notebook/solver.cjs
 node --test games/deep-dig-notebook/engine.test.cjs games/deep-dig-notebook/browser.test.cjs
 ```
 
-浏览器测试使用环境中已经提供的 Playwright 和 Google Chrome，不安装依赖。默认路径写在 `browser.test.cjs`，也支持 `PLAYWRIGHT_PATH` 与 `CHROME_PATH` 环境变量。截图写入系统临时目录 `boopland-deep-dig-browser`，不放入游戏目录。
+浏览器测试使用环境中已经提供的 Playwright 和 Google Chrome，不安装依赖。默认路径写在 `browser.test.cjs`，也支持 `PLAYWRIGHT_PATH` 与 `CHROME_PATH` 环境变量。截图写入工作区 `.qa/upgrade88/deep-dig-notebook`，不放入游戏目录。
 
-交付时实际结果：**21 项通过，0 项失败**（15 项规则/经济/存档/语言测试 + 6 项浏览器测试）。
+初版历史交付时实际结果为 **21 项通过，0 项失败**（15 项规则/经济/存档/语言测试 + 6 项浏览器测试）。
 
 实际验证范围：
 

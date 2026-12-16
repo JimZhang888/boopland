@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f1e4">
   <title data-i18n="rabbitMerge.pageTitle">合成小兔 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="style.css">
   <script defer src="../../i18n.js"></script>
   <script defer src="translations.js"></script>
+  <script defer src="routes.js"></script>
   <script defer src="engine.js"></script>
+  <script defer src="journal.js"></script>
   <script defer src="art.js"></script>
   <script defer src="game.js"></script>
   <div class="shell">
@@ -39,7 +41,7 @@
       <section class="intro">
         <h1 data-i18n="rabbitMerge.name">合成小兔</h1>
         <p class="intro-copy" data-i18n="rabbitMerge.description">把小兔放进菜园，让两只一样的小兔碰一碰，合成更大一只。</p>
-        <div class="illustration" aria-hidden="true"><img src="cover-play.webp" alt=""></div>
+        <div class="illustration" aria-hidden="true"><img src="cover-art-v2.webp" alt=""></div>
       </section>
 
       <section class="arena">
@@ -54,12 +56,17 @@
             </div>
             <p data-i18n="rabbitMerge.firstMove">两只一样的小兔，碰一碰就长大</p>
           </div>
+          <span id="chain" hidden></span>
           <p id="status" class="stage-status" role="status" hidden></p>
         </div>
-        <button type="button" class="drop primary" id="drop">
+        <div class="actions">
+          <button type="button" id="left" data-i18n-label="rabbitMerge.left">‹</button>
+          <button type="button" class="drop primary" id="drop">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13m0 0-5-5m5 5 5-5M5 21h14"/></svg>
           <span data-i18n="rabbitMerge.drop">投放小兔</span>
-        </button>
+          </button>
+          <button type="button" id="right" data-i18n-label="rabbitMerge.right">›</button>
+        </div>
       </section>
 
       <section class="stats paper" aria-label="" data-i18n-label="rabbitMerge.scoreboard">
@@ -70,8 +77,12 @@
         <div><h2 data-i18n="rabbitMerge.next">下一只</h2><p id="next-level"></p></div>
         <canvas width="68" height="68" id="next-rabbit" aria-hidden="true"></canvas>
       </section>
+      <button type="button" class="ticket paper" id="modes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-3 10H6zM6 10q6-14 12 0M9 14l.5 3m5.5-3-.5 3"/></svg>
+        <span><b id="mode-name"></b><span id="goal"></span></span><i>›</i>
+      </button>
       <section class="growth paper">
-        <h2 data-i18n="rabbitMerge.growth">成长图鉴</h2>
+        <button type="button" id="album"><span data-i18n="rabbitMerge.growth">成长图鉴</span> <b id="seen"></b> ›</button>
         <ol id="growth-list"></ol>
       </section>
       <p class="controls-note" id="controls-note">
@@ -82,16 +93,26 @@
   </div>
 
   <dialog id="panel" aria-labelledby="panel-title">
-    <h2 id="panel-title"></h2>
+    <header class="dialog-title"><h2 id="panel-title"></h2><button id="dismiss" data-i18n-label="rabbitMerge.close">×</button></header>
+    <div class="pages">
+    <div id="content"></div>
     <div id="help-copy" hidden>
       <p data-i18n="rabbitMerge.helpDrop">在菜园内点按，或拖动小兔到想放的位置再松手。键盘可用方向键和空格。</p>
       <p data-i18n="rabbitMerge.helpMerge">同级小兔碰到一起就会长大。连续合成有倍率奖励，最高 5 倍。两只十级月亮兔合成后会离开，腾出篮子空间。</p>
       <p data-i18n="rabbitMerge.helpLimit">小兔持续超过满篮线 2 秒，本局结束。刚投下的小兔有短暂宽限。</p>
+      <p data-i18n="rabbitMerge.aimHelp"></p>
+      <p data-i18n="rabbitMerge.rules"></p>
+      <p data-i18n="rabbitMerge.detail"></p>
     </div>
     <p id="panel-summary" hidden></p>
+    <p id="memory" hidden data-i18n="rabbitMerge.memory"></p>
+    </div>
     <div class="panel-buttons">
       <button type="button" class="primary" id="panel-action"></button>
       <button type="button" id="restart" data-i18n="rabbitMerge.restart" hidden>重新开始</button>
+      <button id="advance" data-i18n="rabbitMerge.advance" hidden></button>
+      <button id="review" data-i18n="rabbitMerge.review" hidden></button>
+      <button id="switch" data-i18n="rabbitMerge.modes" hidden></button>
       <a href="../../games.html" data-i18n="common.back">返回大厅</a>
     </div>
   </dialog>

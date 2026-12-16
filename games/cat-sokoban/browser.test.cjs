@@ -20,10 +20,11 @@ async function main() {
     socket = new WebSocket('ws://127.0.0.1:' + port + ws);
     await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
     c = new CDP(socket);
-    const target = await c.call('Target.createTarget', { url: 'about:blank' });
+    const target = (await c.call('Target.getTargets')).targetInfos.find(t => t.type === 'page');
     c.session = (await c.call('Target.attachToTarget', { targetId: target.targetId, flatten: true })).sessionId;
     for (const name of ['Page', 'Runtime', 'Network']) await c.call(name + '.enable');
     const url = pathToFileURL(path.join(__dirname, 'index.html')).href;
+    const start = Date.now();
     const result = { browser: (await c.call('Browser.getVersion')).product, checks: [], levels: [], layouts: [], errors: [] };
     const save = () => c.val(key => JSON.parse(localStorage.getItem(key)), KEY);
     const shot = async name => { await sleep(180); const s = await c.call('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(output, name + '.png'), Buffer.from(s.data, 'base64')); };
@@ -45,7 +46,7 @@ async function main() {
     });
     await layout('desktop first room'); await shot('desktop');
     if (process.argv.includes('--cover')) {
-      await c.nav(pathToFileURL(path.join(__dirname, 'cover-lobby.webp')).href);
+      await c.nav(pathToFileURL(path.join(__dirname, 'cover-featured.webp')).href);
       await c.call('Emulation.setDeviceMetricsOverride', { width: 660, height: 400, deviceScaleFactor: 1, mobile: false });
       await shot('cover'); console.log('Cover preview written'); return;
     }
@@ -54,14 +55,14 @@ async function main() {
       await choose(index); const solution = solve(maps[index].rows);
       if (index === 20) { await c.click('#hint'); await shot('hint'); await c.key('ArrowDown', 'ArrowDown'); assert.equal((await save()).replay, ''); await c.click('#close-dialog'); }
       for (const letter of solution.route) { const key = { U: 'ArrowUp', R: 'ArrowRight', D: 'ArrowDown', L: 'ArrowLeft' }[letter]; await c.key(key, key); }
-      await sleep(560); const saved = await save(), state = E.replay(E.parse(maps[index].rows), saved.replay);
+      for (let n=0;n<100 && !(await c.val('document.querySelector("#dialog").open'));n++) await sleep(25); const saved = await save(), state = E.replay(E.parse(maps[index].rows), saved.replay);
       assert.equal(state.won, true, 'Real keyboard completion ' + index); assert.equal(await c.val('document.querySelector("#dialog").open'), true);
       assert.equal(saved.records[maps[index].id].bestPushes, maps[index].par);
       result.levels.push({ level: index + 1, moves: state.moves, pushes: state.pushes, gateOpen: state.gateOpen });
-      if (index === 23) { await shot('completed'); assert.equal(Object.keys(saved.records).length, 24); }
+      if (index === maps.length - 1) { await shot('completed'); assert.equal(Object.keys(saved.records).length, maps.length); }
       await c.click('#close-dialog'); await c.key('z', 'KeyZ'); assert.equal(await c.val('document.querySelector("#board").dataset.won'), 'false');
     }
-    result.checks.push('All 24 levels completed with actual keyboard events, best-push medals, completion dialog and undo after winning');
+    result.checks.push('All 72 levels completed with actual keyboard events, best-push medals, completion dialog and undo after winning');
     await choose(18); await c.tap('[data-direction="left"]'); await c.tap('[data-direction="down"]'); await c.tap('[data-direction="right"]');
     assert.equal(await c.val('document.querySelector("#board").dataset.open'), 'true');
     await shot('gate-open');
@@ -90,14 +91,14 @@ async function main() {
     for (const language of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']) {
       await c.nav(url + '?lang=' + language);
       for (const [w, h] of [[320,568],[568,320]]) { await c.size(w,h); await layout(language); }
-      const untranslated = await c.val(() => { const I = window.BooplandI18n; return Array.from({ length: 24 }, (_, i) => ['level', 'hint'].map(k => k + (i + 1))).flat().filter(k => I.t('catSokoban.' + k).includes('catSokoban.')); });
+      const untranslated = await c.val(() => { const I = window.BooplandI18n; return Array.from({ length: 72 }, (_, i) => ['level', 'hint'].map(k => k + (i + 1))).flat().filter(k => I.t('catSokoban.' + k).includes('catSokoban.')); });
       assert.deepEqual(untranslated, []); await c.click('#hint'); assert.ok((await c.val('document.querySelector(".hint-note").textContent')).length > 5); await c.click('#close-dialog');
     }
     result.checks.push('Nine viewport sizes and all eight languages in small portrait and short landscape; hints remain localized');
     await c.size(1280,800); await c.nav(url + '?lang=zh-CN'); await choose(20); await shot('bell-room');
     await c.click('#levels'); await shot('chapters'); await c.click('#close-dialog');
     await choose(12); await shot('moon-room');
-    await c.nav(pathToFileURL(path.join(__dirname, 'cover-lobby.webp')).href);
+    await c.nav(pathToFileURL(path.join(__dirname, 'cover-featured.webp')).href);
     await c.call('Emulation.setDeviceMetricsOverride', { width: 660, height: 400, deviceScaleFactor: 1, mobile: false }); await shot('cover');
     const site = path.resolve(__dirname, '../..');
     server = http.createServer((req,res) => {
@@ -115,7 +116,7 @@ async function main() {
     assert.ok((await c.val('location.href')).includes('/preview/games.html?lang=zh-CN'));
     await c.val('document.fonts.ready');
     const entry = await c.val('window.GAME_LIST.filter(g=>g.path.includes("/cat-sokoban/"))');
-    assert.equal(entry.length, 1); assert.ok(entry[0].description.includes('24'));
+    assert.equal(entry.length, 1); assert.match(entry[0].description,/24|72/); assert.equal(entry[0].cover, './games/cat-sokoban/cover-featured.webp');
     await c.click('#search');
     await c.call('Input.insertText', { text: entry[0].title });
     const links = await c.val(() => [...document.querySelectorAll('a[href]')].filter(a=>a.href.includes('/cat-sokoban/')).map(a=>a.getAttribute('href')));
@@ -133,14 +134,23 @@ async function main() {
     await c.nav(url + '?lang=zh-CN'); await c.key('ArrowRight','ArrowRight'); assert.equal(await c.val('document.querySelector("#moves").textContent'), '1');
     await c.call('Page.removeScriptToEvaluateOnNewDocument', { identifier: blocked.identifier });
     result.checks.push('Corrupt saves, v1 save migration, and play with blocked storage');
+    result.elapsedSeconds = (Date.now()-start)/1000;
     result.errors = c.errors(); assert.deepEqual(result.errors, []);
     fs.writeFileSync(path.join(output, 'browser-results.json'), JSON.stringify(result, null, 2));
     console.log(JSON.stringify({ browser: result.browser, levels: result.levels.length, layouts: result.layouts.length, checks: result.checks, errors: result.errors }, null, 2));
   } finally {
     if (server) server.close();
-    try { if (c) await c.call('Browser.close'); } catch {} if (socket) socket.close(); child.kill(); await sleep(300);
+    try { if (c) await c.call('Browser.close'); } catch {} if (socket) socket.close();
+    for(let i=0; i<60 && child.exitCode == null && !child.signalCode; i++) await sleep(50);
+    if(child.exitCode == null && !child.signalCode) child.kill();
+    await sleep(400);
     const resolved = path.resolve(profile);
-    if (resolved.startsWith(path.resolve(output) + path.sep) && path.basename(resolved).startsWith('profile-')) fs.rmSync(resolved, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+    if (path.dirname(resolved) === path.resolve(output) && path.basename(resolved).startsWith('profile-')) {
+      for (let i=1; i<=12; i++) {
+        try { await fs.promises.rm(resolved,{recursive:true,force:true}); break; }
+        catch (error) { if (i===12) throw error; await sleep(180*i); }
+      }
+    }
   }
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });

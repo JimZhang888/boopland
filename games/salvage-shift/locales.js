@@ -747,11 +747,54 @@ Recomeçar esta noite?
 A carga e a meta desta noite serão reiniciadas. As noites anteriores e as melhorias ficam. O mapa será o mesmo.
 Continuar jogando`
   };
+  const additions = `classic|经典五夜|Five nights|定番の五夜|클래식 5일|Cinq nuits|Fünf Nächte|Cinco noches|Cinco noites
+board|夜班委托|Night jobs|夜の依頼|야간 의뢰|Missions|Aufträge|Encargos|Missões
+daily|每日班|Daily shift|本日の便|오늘의 근무|Du jour|Tagestour|Turno diario|Turno diário
+job0|分拣长廊|Sorting hall|仕分け廊下|분류 회랑|Hall de tri|Sortierhalle|Sala de reparto|Sala de triagem
+job1|水洗车间|Wash house|洗い場|세탁 작업장|Laverie|Waschhaus|Lavandería|Lavanderia
+job2|玻璃中庭|Glass court|ガラスの中庭|유리 안뜰|Cour de verre|Glashof|Patio de cristal|Pátio de vidro
+job3|邮袋夹层|Mail gallery|郵便回廊|우편 회랑|Galerie postale|Postgalerie|Galería postal|Galeria postal
+job4|潮汐内库|Tidal vault|潮の内倉|조수 창고|Réserve des marées|Gezeitenlager|Depósito de mareas|Depósito das marés
+home|回港|Dock|港へ|부두|Quai|Kai|Muelle|Doca
+plan|配车|Route|配車|경로|Trajet|Route|Ruta|Rota
+planner|配车路线|Plan a run|配車ルート|운반 경로|Préparer le trajet|Fahrt planen|Planificar la ruta|Planejar a rota
+go|按路线走|Follow route|出発|출발|En route|Losfahren|En marcha|Partir
+short|近路|Shortest|最短|최단|Court|Kurz|Corta|Curta
+quiet|避险|Cautious|安全優先|위험 회피|Prudent|Vorsicht|Prudente|Cautelosa
+routeHint|按顺序选货，沿途自动装车。回港后手动卸货。点地面可中断。|Pick in order for automatic loading. Unload at the dock. Tap the floor to interrupt.|順に選ぶと自動で積載。港で荷下ろし。床をタップすると中断。|순서대로 고르면 자동으로 실어요. 부두에서 납품하세요. 바닥을 누르면 중단돼요.|Choisissez dans l’ordre pour charger en route. Livrez au quai. Touchez le sol pour interrompre.|In Reihenfolge wählen zum automatischen Laden. Am Kai abladen. Bodentipp bricht ab.|Elige en orden para cargar en ruta. Entrega en el muelle. Toca el suelo para cancelar.|Escolha em ordem para carregar no caminho. Entregue na doca. Toque no chão para interromper.
+estimate|{steps} 格 · 风险 {risk} 格|{steps} tiles · {risk} risky|{steps} マス・注意 {risk}|{steps}칸 · 위험 {risk}칸|{steps} cases · {risk} à risque|{steps} Felder · {risk} riskant|{steps} casillas · {risk} de riesgo|{steps} casas · {risk} de risco
+wrap|护套|Wrap|保護|보호|Housse|Hülle|Funda|Capa
+wrapHint|选一件加护套。占 1 kg，碰撞损耗少 85%。|Wrap one item. Costs 1 kg, cuts wear by 85%.|一つを保護。1 kg を使い損耗を85%軽減。|화물 하나에 보호 덮개를 씌워요. 1 kg 사용, 손상 85% 감소.|Protégez un objet. 1 kg pour 85 % de dégâts en moins.|Ein Stück schützen. 1 kg Platz für 85 % weniger Schaden.|Protege una pieza. Ocupa 1 kg y reduce el daño un 85 %.|Proteja uma peça. Ocupa 1 kg e reduz o dano em 85%.
+wheels|防滑轮|Grip wheels|滑り止め車輪|미끄럼 방지 바퀴|Roues antidérapantes|Haftreifen|Ruedas adherentes|Rodas aderentes
+wheelsDesc|更快跟车，湿地刹得稳。|A tighter tow and better grip on wet floors.|追従が速まり、濡れた床でも止まりやすい。|수레가 빠르게 따라오고 젖은 바닥에서 덜 미끄러져요.|Traction plus ferme et meilleur freinage sur sol humide.|Strafferer Zug und mehr Halt bei Nässe.|Mejor arrastre y frenado en suelos mojados.|Tração e frenagem melhores em piso molhado.
+task0|零警告|No warnings|注意ゼロ|경고 없이|Aucune alerte|Keine Warnung|Sin avisos|Sem avisos
+task1|零货损|No value lost|損失ゼロ|손실 없이|Aucune perte|Kein Verlust|Sin pérdidas|Sem perdas
+task2|单趟交付 ≥ 7 kg|Deliver 7 kg in one run|一度に 7 kg 以上納品|한 번에 7 kg 이상 납품|Livrer 7 kg en un trajet|7 kg auf einmal liefern|Entrega 7 kg en un viaje|Entregue 7 kg em uma viagem
+task3|{time} 内撤离|Depart by {time}|{time} 以内に帰還|{time} 안에 철수|Partir en {time} max.|Bis {time} abreisen|Sal antes de {time}|Saia em até {time}
+task4|不使用静音波|No Hush|静音波なし|고요파 없이|Sans onde de silence|Ohne Ruheimpuls|Sin pulso de silencio|Sem pulso de silêncio
+rare|金标交付 ≥ 98%|Gold tags ≥ 98%|金札納品 ≥ 98%|금색 표식 납품 ≥ 98%|Étiquettes or ≥ 98 %|Goldmarken ≥ 98 %|Etiquetas de oro ≥ 98 %|Etiquetas de ouro ≥ 98%
+brief|达标就能撤离。两件金标和特别任务各得一星。|Meet quota to depart. Both gold tags and the side job earn one star each.|ノルマで帰還可。金札2点と特別依頼で各星一つ。|할당량을 채우면 철수 가능. 금색 표식 두 개와 특별 임무에 별 하나씩.|Atteignez le quota pour partir. Les deux étiquettes et la mission rapportent chacune une étoile.|Zum Abreisen Ziel erreichen. Je ein Stern für beide Goldmarken und den Auftrag.|Cumple la cuota para salir. Una estrella por las dos etiquetas y otra por la misión.|Cumpra a meta para sair. Uma estrela pelas duas etiquetas e outra pela missão.
+gear|选一件随车装备|Pick one upgrade|装備を一つ選ぶ|장비 하나 선택|Un équipement au choix|Ausrüstung wählen|Elige una mejora|Escolha uma melhoria
+terrain|绿毡消音减速。黄道加速有声。裂板超过 6 kg 会响，快行还会损货。|Green felt slows and quiets. Gold lanes are fast and loud. Cracked boards rattle above 6 kg and damage fast loads.|緑の布は減速・消音。黄色は速くて騒がしい。割れ板は6 kg 超で鳴り、高速だと傷む。|초록 천은 감속과 소음 억제, 노란 길은 가속과 소음. 갈라진 판은 6 kg 초과 시 소리가 나고 빠르면 화물이 손상돼요.|Feutre vert lent et silencieux. Piste jaune rapide et bruyante. Planches fendues bruyantes au-delà de 6 kg, dégâts à grande vitesse.|Grüner Filz bremst und dämpft. Gelbe Bahn schnell und laut. Rissige Bretter klappern über 6 kg und schaden bei Tempo.|Fieltro verde lento y silencioso. Vía dorada rápida y ruidosa. Tablas rotas suenan sobre 6 kg y dañan a alta velocidad.|Feltro verde lento e silencioso. Pista dourada rápida e barulhenta. Tábuas rachadas fazem ruído acima de 6 kg e causam dano em alta velocidade.
+returnReady|到港了，点卸货。|At the dock. Tap Unload.|港に到着。荷下ろしを。|부두 도착. 납품하세요.|Au quai. Touchez Livrer.|Am Kai. Jetzt abladen.|En el muelle. Pulsa Entregar.|Na doca. Toque em Entregar.
+recap|交付手账|Trip log|納品記録|납품 기록|Carnet de bord|Fahrtenbuch|Registro de viajes|Diário de viagens
+trips|{count} 趟 · {steps} 格 · 货损 {loss}|{count} trips · {steps} tiles · loss {loss}|{count} 往復・{steps} マス・損失 {loss}|{count}회 · {steps}칸 · 손실 {loss}|{count} trajets · {steps} cases · perte {loss}|{count} Fahrten · {steps} Felder · Verlust {loss}|{count} viajes · {steps} casillas · pérdida {loss}|{count} viagens · {steps} casas · perda {loss}
+jobDone|委托已交付|Job complete|依頼完了|의뢰 완료|Mission accomplie|Auftrag erledigt|Encargo cumplido|Missão concluída
+best|最佳|Best|最高|최고|Record|Rekord|Récord|Recorde
+intro|点地面去找旧物，靠近后装车。也可用「配车」一次选几件，规划往返。|Tap the floor and load nearby objects. Or open Route to plan a round trip with several stops.|床をタップして近くの品を積もう。「配車」で複数の品を選び往復もできる。|바닥을 눌러 가까운 물건을 실어요. 경로에서 여러 물건을 골라 왕복할 수도 있어요.|Touchez le sol et chargez les objets proches. Trajet permet de planifier plusieurs arrêts et le retour.|Boden antippen und nahe Dinge einladen. Unter Route mehrere Stopps mit Rückfahrt planen.|Toca el suelo y carga objetos cercanos. En Ruta puedes planear varias paradas y la vuelta.|Toque no chão e carregue objetos próximos. Em Rota, planeje várias paradas e a volta.
+finish|回绿垫卸货，达到配额再撤离。管理员靠近时用静音波。|Unload on the green mat. Depart at quota. Use Hush near caretakers.|緑の港で荷下ろし。ノルマで帰還。管理人が近づいたら静音波。|초록 매트에서 납품 후 할당량을 채우면 철수하세요. 관리인이 다가오면 고요파를 써요.|Livrez sur le tapis vert. Partez au quota. Utilisez Silence près des gardiens.|Auf der grünen Matte abladen. Bei Zielerfüllung abreisen. Nahe Wächter mit Ruheimpuls beruhigen.|Entrega en la alfombra verde. Sal al cumplir la cuota. Usa Silencio cerca de los cuidadores.|Entregue no tapete verde. Saia ao atingir a meta. Use Silêncio perto dos zeladores.
+blocked|这里过不去，点空地。|Blocked. Tap an open tile.|通れません。床をタップ。|막혔어요. 빈칸을 누르세요.|Bloqué. Touchez une case libre.|Blockiert. Freies Feld antippen.|Bloqueado. Toca suelo libre.|Bloqueado. Toque em um espaço livre.
+danger|管理员靠近！|Caretaker nearby!|管理人が接近！|관리인 접근!|Gardien proche !|Wächter nah!|¡Cuidador cerca!|Zelador por perto!
+cancelRun|停止路线|End route|配車中止|경로 중단|Annuler le trajet|Route abbrechen|Cancelar ruta|Cancelar rota
+slots|每仓单独存档 · 每日班按本地日期刷新|Separate saves · Daily shift resets at local midnight|倉庫ごとに保存・毎日現地0時に更新|창고별 저장 · 현지 자정에 갱신|Sauvegardes séparées · Mission renouvelée à minuit local|Getrennte Spielstände · Tagestour ab Mitternacht Ortszeit|Guardado por almacén · Turno nuevo a medianoche local|Cada galpão tem seu jogo salvo · Novo turno à meia-noite local
+progress|继续|Continue|続き|계속|Suite|Weiter|Seguir|Seguir`.split('\n').map(line=>line.split('|'));
+  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
   const dictionaries = {};
   for (const [lang, text] of Object.entries(lines)) {
     const values = text.split('\n');
     if (values.length !== keys.length) throw new Error('Translation length: ' + lang + ' ' + values.length + '/' + keys.length);
     dictionaries[lang] = Object.fromEntries(keys.map((key, i) => [key, values[i]]));
+    for(const row of additions) dictionaries[lang][row[0]]=row[languages.indexOf(lang)+1];
   }
   if (typeof module === 'object' && module.exports) module.exports = dictionaries;
   else { root.SalvageLocales = dictionaries; root.BooplandI18n.register('salvage', dictionaries); }

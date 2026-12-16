@@ -14,9 +14,9 @@ const E=require('./engine.js');
 const candidates=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/google-chrome','/usr/bin/chromium'].filter(Boolean);
 const executable=candidates.find(file=>fs.existsSync(file));
 if(!executable)throw new Error('No Chrome/Edge found. Browser verification was not run.');
-const profile=path.resolve(__dirname,'.browser-test-profile');
-const artifacts=path.join(__dirname,'browser-artifacts');
+const artifacts=process.env.AKARI_OUT||path.join(__dirname,'browser-artifacts');
 fs.mkdirSync(artifacts,{recursive:true});
+const profile=fs.mkdtempSync(path.resolve(artifacts,'.browser-test-profile-'));
 const proc=spawn(executable,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-networking','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const log=[];let passed=0,ws,sessionId,sequence=0,server;const pending=new Map(),errors=[],resourceFailures=[],requests=[];
@@ -35,7 +35,7 @@ async function main(){
     else if(data.method==='Network.loadingFailed'&&!data.params.canceled)resourceFailures.push(data.params.errorText);
     else if(data.method==='Network.requestWillBeSent')requests.push(data.params.request.url);
   });
-  const target=await command('Target.createTarget',{url:'about:blank'},false);
+  const target=(await command('Target.getTargets',{},false)).targetInfos.find(t=>t.type==='page');
   sessionId=(await command('Target.attachToTarget',{targetId:target.targetId,flatten:true},false)).sessionId;
   await command('Page.enable');await command('Runtime.enable');await command('Network.enable');
   await viewport(1280,720);
@@ -87,7 +87,7 @@ async function main(){
     assert.equal(await evaluate("document.querySelector('#undo').disabled"),true);
   });
   await check('a hint makes one undoable move',async()=>{
-    await click('#hint');assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),1);
+    await click('#hint');assert.ok(await evaluate("!document.querySelector('#study').hidden"));await click('#apply');assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),1);
     assert.equal(await evaluate("document.querySelectorAll('.cell.hinted').length"),1);
     await click('#undo');assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),0);
   });
@@ -99,7 +99,7 @@ async function main(){
     await screenshot('help-dialog.png');await key('Escape','Escape',27);
     await navigate(url);assert.equal(await evaluate("document.querySelector('#elapsed').textContent"),before);await restart();
   });
-  await check('all 24 puzzles can be won through actual pointer input',async()=>{
+  await check('all 60 puzzles can be won through actual pointer input',async()=>{
     for(let i=0;i<definitions.length;i++){
       if(i>0){await click('#next');assert.equal(await evaluate("document.querySelectorAll('.cell').length"),definitions[i].rows.length**2);}
       for(const index of definitions[i].solution)await click(`[data-index="${index}"]`);
@@ -108,13 +108,13 @@ async function main(){
       assert.equal(saved.completed.length,i+1);
     }
     assert.equal(await evaluate("document.querySelector('#win-title').textContent"),dictionaries['zh-CN'].allWinTitle);
-    await screenshot('complete-24.png');await click('#review');
+    await screenshot('complete-60.png');await click('#review');
   });
   await check('finished puzzle remains solved on reload; undo and restart preserve journey record',async()=>{
-    await navigate(url);assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),definitions[23].solution.length);
-    await click('#undo');assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),definitions[23].solution.length-1);
+    await navigate(url);assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),definitions[59].solution.length);
+    await click('#undo');assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),definitions[59].solution.length-1);
     await restart();assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),0);
-    assert.equal((await evaluate("JSON.parse(localStorage.getItem('boopland-akari-lanterns-v1'))")).completed.length,24);
+    assert.equal((await evaluate("JSON.parse(localStorage.getItem('boopland-akari-lanterns-v1'))")).completed.length,60);
   });
   await check('eight languages localize title, dynamic UI, help, cells and lobby URL',async()=>{
     for(const language of Object.keys(dictionaries)){
@@ -149,8 +149,8 @@ async function main(){
   });
   await check('touch input places a lamp and note at phone size',async()=>{
     await viewport(390,844);await delay(100);await command('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-    const index=definitions[23].solution[0];await tap(`[data-index="${index}"]`);assert.ok(await hasClass(index,'lamp'));
-    await tap('#mode-note');const other=definitions[23].solution[1];await tap(`[data-index="${other}"]`);assert.ok(await hasClass(other,'note'));
+    const index=definitions[59].solution[0];await tap(`[data-index="${index}"]`);assert.ok(await hasClass(index,'lamp'));
+    await tap('#mode-note');const other=definitions[59].solution[1];await tap(`[data-index="${other}"]`);assert.ok(await hasClass(other,'note'));
     await command('Emulation.setTouchEmulationEnabled',{enabled:false});
     await evaluate("BooplandI18n.setLanguage('zh-CN',false)");await screenshot('active-puzzle-phone.png');
   });
@@ -166,7 +166,7 @@ async function main(){
     const source="Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('Blocked','SecurityError')}});";
     const injected=await command('Page.addScriptToEvaluateOnNewDocument',{source});await navigate(url);
     assert.equal(await evaluate("document.querySelector('#storage-notice').hidden"),false);
-    await click(`[data-index="${lamp}"]`);assert.ok(await hasClass(lamp,'lamp'));await click('#hint');await restart();
+    await click(`[data-index="${lamp}"]`);assert.ok(await hasClass(lamp,'lamp'));await click('#hint');await click('#apply');await restart();
     assert.equal(await evaluate("document.querySelectorAll('.cell.lamp').length"),0);
     await command('Page.removeScriptToEvaluateOnNewDocument',{identifier:injected.identifier});
   });
@@ -211,15 +211,16 @@ async function key(key,code,windowsVirtualKeyCode=0){await command('Input.dispat
 async function hasClass(index,className){return evaluate(`document.querySelector('[data-index="${index}"]').classList.contains(${JSON.stringify(className)})`);}
 async function restart(){await click('#restart');await click('#confirm-restart');}
 async function screenshot(name){const result=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(artifacts,name),Buffer.from(result.data,'base64'));}
-async function layoutInfo(){return evaluate(`(()=>{const names=['.back','.topbar h1','#help','#board','#levels','#feedback','#mode-lamp','#mode-note','#undo','#hint','#check','#restart','#progress-label'];return {scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,board:document.querySelector('#board').getBoundingClientRect().width,rects:names.map(name=>{const r=document.querySelector(name).getBoundingClientRect();return {name,x:r.x,y:r.y,right:r.right,bottom:r.bottom};})};})()`);}
+async function layoutInfo(){return evaluate(`(()=>{const names=['.back','.topbar h1','#help','#board','#levels','#feedback','#mode-lamp','#mode-note','#undo','#hint','#check','#restart','#progress-label','#trial','#replay','#daily','#pause','#mode-ray'];return {scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,board:document.querySelector('#board').getBoundingClientRect().width,rects:names.map(name=>{const r=document.querySelector(name).getBoundingClientRect();return {name,x:r.x,y:r.y,right:r.right,bottom:r.bottom};})};})()`);}
 async function check(name,fn){await fn();passed++;log.push({name,passed:true});console.log('PASS '+name);}
 main().catch(error=>{console.error(error);fs.writeFileSync(path.join(artifacts,'failure.txt'),String(error.stack));process.exitCode=1;}).finally(async()=>{
   if(ws?.readyState===WebSocket.OPEN){try{await command('Browser.close',{},false);}catch{}ws.close();}
   else proc.kill();
   if(server)server.close();
   for(let i=0;i<40&&proc.exitCode===null;i++)await delay(100);
+  await delay(650);
   // Verify the sole deletion target is this game's isolated temporary profile.
-  if(path.dirname(profile)===path.resolve(__dirname)&&path.basename(profile)==='.browser-test-profile'){
+  if(path.dirname(profile)===path.resolve(artifacts)&&/^\.browser-test-profile-[a-zA-Z0-9]{6}$/.test(path.basename(profile))){
     try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:10,retryDelay:100});}catch(error){console.error('Temporary profile cleanup:',error.message);}
   }
 });

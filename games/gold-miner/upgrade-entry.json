@@ -1,0 +1,26 @@
+{
+  "description": "看准摆向出钩，踩准绿区提速。重温经典六关，或去四层矿脉里寻齐十种藏品。",
+  "locales": {
+    "en": {
+      "description": "Time your hook and boost in green. Revisit six classic mines or find ten collectibles across four strata."
+    },
+    "ja": {
+      "description": "狙って下ろし、緑で加速。懐かしい6鉱区や4つの地層で10種類の宝探し。"
+    },
+    "ko": {
+      "description": "방향을 보고 초록 구간에서 가속해요. 클래식 6단계와 네 지층에서 수집품 열 가지를 찾아요."
+    },
+    "fr": {
+      "description": "Lancez le crochet et accélérez dans le vert. Explorez six mines classiques ou cherchez dix objets dans quatre strates."
+    },
+    "de": {
+      "description": "Wirf den Haken aus und gib im grünen Bereich Schub. Spiele sechs klassische Minen oder sammle zehn Fundstücke in vier Schichten."
+    },
+    "es": {
+      "description": "Lanza el gancho y acelera en verde. Vuelve a seis minas clásicas o busca diez objetos en cuatro estratos."
+    },
+    "pt-BR": {
+      "description": "Lance o gancho e acelere no verde. Volte às seis minas clássicas ou busque dez itens em quatro camadas."
+    }
+  }
+}

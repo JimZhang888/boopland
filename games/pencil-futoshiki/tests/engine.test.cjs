@@ -44,12 +44,21 @@ function independentSolve(p, initial = p.givens, limit = 2) {
 const blank = n => ({ id: 'fixture', size: n, givens: Array(n * n).fill(0), inequalities: [] });
 const latin = n => Array.from({ length: n * n }, (_, i) => (Math.floor(i / n) + i % n) % n + 1);
 
-test('24 distinct puzzles form four six-page books with all requested sizes', () => {
-  assert.equal(puzzles.length, 24); assert.equal(new Set(puzzles.map(p => p.id)).size, 24);
-  assert.equal(new Set(puzzles.map(p => JSON.stringify([p.givens,p.inequalities]))).size, 24);
+test('72 puzzles in twelve books with 28 separate daily seeds', () => {
+  assert.equal(puzzles.length, 72); assert.equal(new Set(puzzles.map(p => p.id)).size, 72);
+  assert.equal(new Set(puzzles.map(p => JSON.stringify([p.givens,p.inequalities]))).size, 72);
+  assert.equal(puzzles.dailyDeck.length,28);
+  const all=puzzles.concat(puzzles.dailyDeck);
+  assert.equal(new Set(all.map(p=>JSON.stringify([p.givens,p.inequalities]))).size,100);
+  for(let book=5;book<=12;book++) {
+    const group=puzzles.filter(p=>p.book===book);
+    assert.deepEqual(group.map(p=>p.size),Array(6).fill(book===5?4:book<=8?5:6));
+    const remaining=group.map(p=>E.domains(p,p.givens).filter(mask=>mask&(mask-1)).length);
+    assert.deepEqual(remaining,[...remaining].sort((a,b)=>a-b));
+  }
   for (let book = 1; book <= 4; book++) assert.deepEqual(puzzles.filter(p => p.book === book).map(p => p.size), [4,4,5,5,6,6]);
 });
-for (const p of puzzles) test(`${p.id}: independently prove exactly one legal solution`, () => {
+for (const p of puzzles.concat(puzzles.dailyDeck)) test(`${p.id}: independently prove exactly one legal solution`, () => {
   assert.ok(E.validPuzzle(p));
   const solutions = independentSolve(p); assert.equal(solutions.length, 1);
   assert.deepEqual(E.solve(p), solutions);
@@ -151,7 +160,7 @@ test('undo history is bounded at 160 real edits and survives restoration', () =>
   for(let move=0;move<160;move++)s=E.undo(p,s);
   assert.equal(s.history.length,0);assert.equal(s.values[i],2);assert.equal(E.undo(p,s),s);
 });
-test('seeded 720-action state machine preserves locks, round trips and undo symmetry', () => {
+test('seeded 2160-action state machine preserves locks, round trips and undo symmetry', () => {
   let seed=0x120030; const rand=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n;};
   for(const p of puzzles){ let s=E.createState(p);for(let turn=0;turn<30;turn++){
     const source=s, before=structuredClone(s), mode=rand(5), i=rand(p.size*p.size),v=rand(p.size+1);
@@ -162,10 +171,10 @@ test('seeded 720-action state machine preserves locks, round trips and undo symm
     if(s.history.length>before.history.length){const undone=E.undo(p,s);assert.deepEqual(undone.values,before.values);assert.deepEqual(undone.notes,before.notes);}
   }}
 });
-test('seeded independent cross-check of 120 partial-board solution counts', () => {
+test('seeded independent cross-check of 288 partial-board solution counts', () => {
   let seed=91127;const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296;};
-  for(let run=0;run<120;run++){
-    const p=puzzles[run%24],board=p.givens.slice();
+  for(let run=0;run<288;run++){
+    const p=puzzles[run%puzzles.length],board=p.givens.slice();
     for(let k=0;k<4;k++){const i=Math.floor(random()*board.length);if(!p.givens[i])board[i]=Math.floor(random()*(p.size+1));}
     assert.equal(E.solve(p,board).length,independentSolve(p,board).length,`${p.id} trial ${run}`);
   }
@@ -182,6 +191,75 @@ test('entrypoint stays static and includes shared language/analytics once', () =
   assert.equal((html.match(/src="\.\.\/\.\.\/i18n.js"/g)||[]).length,1);
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);
   assert.ok(html.includes('href="../../games.html"')); assert.ok(!html.includes('type="module"'));
-  for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,'..',match[1])),match[1]);
+  for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,'..',match[1].split('?')[0])),match[1]);
   assert.ok(!fs.readFileSync(path.join(__dirname,'../game.js'),'utf8').includes('fetch('));
+});
+
+test('all 448 distinct calendar variants have independent unique solutions',()=>{
+  const seen=new Set();
+  for(let day=0;day<448;day++){
+    const p=E.daily(puzzles.dailyDeck,day);
+    assert.ok(E.validPuzzle(p));
+    seen.add(JSON.stringify([p.givens,p.inequalities.slice().sort((a,b)=>a.a-b.a||a.b-b.b)]));
+    const sols=independentSolve(p);
+    assert.equal(sols.length,1);
+    assert.deepEqual(E.solve(p),sols);
+    assert.deepEqual(E.daily(puzzles.dailyDeck,day+448),{...p,day:day+448,id:'day-'+(day+448)});
+  }
+  assert.equal(seen.size,448);
+});
+test('all hints progress to completion and chain exclusions preserve the solution',()=>{
+  const kinds=new Set();
+  for(const p of puzzles.concat(puzzles.dailyDeck)){
+    let s=E.createState(p);
+    const solution=independentSolve(p)[0];
+    while(!E.isComplete(p,s.values)) {
+      const step=E.suggest(p,s); kinds.add(step.kind);
+      assert.equal(solution[step.index],step.value);
+      assert.ok(step.left.includes(step.value));
+      for (let i=0;i<p.givens.length;i++) if(!s.values[i]){
+        const d=E.explain(p,s.values,i);
+        assert.deepEqual(d.near,E.candidates(p,s.values,i));
+        assert.ok(d.left.includes(solution[i]));
+        d.chain.forEach((j,k)=>{if(k)assert.ok(solution[j]>solution[d.chain[k-1]])});
+      }
+      const next=E.hint(p,s).state;
+      assert.equal(next.hints,s.hints+1);
+      assert.equal(next.values.filter(Boolean).length,s.values.filter(Boolean).length+1);
+      s=next;
+    }
+    assert.deepEqual(s.values,solution);
+  }
+  assert.deepEqual([...kinds].sort(),['branch','chain','onlycolumn','onlyrow','single']);
+});
+test('focused notes and rollback are single reversible edits',()=>{
+  const p=puzzles[0],a=E.createState(p),i=a.values.indexOf(0);
+  const b=E.writeNotes(p,a,i,[2,3]),c=E.enter(p,b,i,4),d=E.rewind(p,c,b);
+  assert.equal(d.notes[i],6); assert.equal(d.values[i],0);
+  assert.deepEqual(E.undo(p,d).values,c.values);
+  assert.equal(E.rewind(p,c,{values:[],notes:[]}),c);
+});
+
+test('trial traces use only forced singles and end at independently impossible forks',()=>{
+  let checked=0;
+  for (const p of puzzles.concat(puzzles.dailyDeck)){
+    let s=E.createState(p);
+    while(!E.isComplete(p,s.values)){
+      const x=E.suggest(p,s);
+      if(x.kind==='branch')for(const v of x.left)if(v!==x.value){
+        const result=E.refute(p,s.values,x.index,v);
+        assert.ok(result,p.id);
+        const b=s.values.slice();
+        for(const [k,[i,n]] of result.path.entries()){
+          if(k)assert.deepEqual(E.explain(p,b,i).left,[n]);
+          b[i]=n;
+        }
+        assert.deepEqual(E.explain(p,b,result.index).left,result.options);
+        assert.equal(independentSolve(p,b).length,0);
+        checked++;
+      }
+      s=E.hint(p,s).state;
+    }
+  }
+  assert.ok(checked>100);
 });

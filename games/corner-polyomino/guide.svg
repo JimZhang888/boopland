@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 74" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="block"><rect width="19" height="19" rx="3.7" fill="currentColor" stroke="#57583e"/><path d="M3 11Q2 3 6 3L15 3" stroke="#fffce5" opacity=".7"/></g>
+ </defs>
+ <g color="#abc776" transform="translate(4,6)">
+  <use href="#block"/><use href="#block" x="20"/><use href="#block" x="20" y="20"/>
+  <use href="#block" x="40" y="40"/><use href="#block" x="60" y="40"/>
+  <circle cx="40" cy="40" r="4" fill="#c96330" stroke="white"/>
+  <path d="M51 32l4-3m-7-2 1-5M31 48l-4 4" stroke="#c7823c" stroke-width="2"/>
+  <use href="#block" x="119" y="10"/><use href="#block" x="139" y="10"/><use href="#block" x="139" y="30"/>
+  <use href="#block" x="159" y="30"/><use href="#block" x="159" y="50"/>
+  <path d="M159 30v19M184 14l13 14m0-15-13 16" stroke="#b5533c" stroke-width="4"/>
+  <use href="#block" x="232" y="30"/><use href="#block" x="252" y="30"/>
+  <g color="#88b5c0"><use href="#block" x="252" y="10"/><use href="#block" x="272" y="10"/></g>
+  <path d="M67 14q4 1 6 7l12-16M292 36l7 8 13-19" stroke="#487442" stroke-width="4"/>
+ </g>
+</svg>

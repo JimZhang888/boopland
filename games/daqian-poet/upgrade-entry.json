@@ -1,0 +1,12 @@
+{
+  "description": "携唐宋诗词赴中秋宴，和知己追查招生帖上消失的一个字。重走九种结局，来四时诗会校字、排诗、辨题。",
+  "locales": {
+    "en": { "description": "Bring Chinese verse to a moonlit feast. Trace a missing word to nine endings, then fix misprints and reorder lines in the poetry circle." },
+    "ja": { "description": "唐宋の詩で月の宴へ。仲間と消えた一字を追い、九つの結末をたどろう。四季詩会では誤字探しや句の並べ替えも。" },
+    "ko": { "description": "당송 시로 보름달 연회에 나서세요. 벗과 사라진 한 글자를 찾아 아홉 결말을 만나고 시회에서 오자와 시구 순서를 바로잡아 보세요." },
+    "fr": { "description": "Du banquet de la lune au mystère d’un mot disparu, découvrez neuf fins. Au cercle de poésie chinoise, corrigez et classez les vers." },
+    "de": { "description": "Chinesische Verse beim Mondfest, ein fehlendes Zeichen und neun Ausgänge. Finde im Dichterkreis Druckfehler und ordne Verse." },
+    "es": { "description": "Recita poesía china en el banquete lunar. Sigue la pista de una palabra perdida hasta nueve finales y corrige versos en el círculo poético." },
+    "pt-BR": { "description": "Leve versos chineses ao banquete da lua. Investigue uma palavra perdida, descubra nove finais e ponha versos em ordem no sarau." }
+  }
+}

@@ -15,6 +15,7 @@
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
       <h1 data-i18n="checkers.name">纸上西洋跳棋</h1>
       <div class="top-actions">
+        <button id="flip" class="icon" data-i18n-label="checkers.flip" data-i18n-title="checkers.flip">⇅</button>
         <button id="help" class="icon" data-i18n-label="checkers.help" data-i18n-title="checkers.help">?</button>
         <button id="menu" class="icon" data-i18n-label="checkers.menu" data-i18n-title="checkers.menu"><span aria-hidden="true">☰</span></button>
       </div>
@@ -23,6 +24,7 @@
       <div class="board-host" id="board-host">
         <div class="board-frame" id="board-frame">
           <div class="board" id="board" role="grid" data-i18n-label="checkers.boardLabel" aria-rowcount="8" aria-colcount="8"></div>
+          <svg id="route" viewBox="0 0 800 800" aria-hidden="true"></svg>
           <div class="file-labels" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
           <div class="rank-labels" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
         </div>
@@ -35,9 +37,10 @@
           <p class="difficulty-note" id="level-note"></p>
         </div>
         <div class="players">
-          <div class="player"><span class="mini-piece black" aria-hidden="true"></span><span data-i18n="checkers.you">你 · 黑方</span><strong id="black-count">12</strong></div>
-          <div class="player"><span class="mini-piece red" aria-hidden="true"></span><span data-i18n="checkers.ai">AI · 红方</span><strong id="red-count">12</strong></div>
+          <div class="player"><span class="mini-piece black" aria-hidden="true"></span><span id="black-name">你 · 黑方</span><strong id="black-count">12</strong></div>
+          <div class="player"><span class="mini-piece red" aria-hidden="true"></span><span id="red-name">AI · 红方</span><strong id="red-count">12</strong></div>
         </div>
+        <div id="memo" hidden></div>
         <div class="turn-card" id="turn-card">
           <p id="turn-title" class="turn-title" role="status" aria-live="polite" aria-atomic="true"></p>
           <p id="turn-detail" class="turn-detail" aria-live="polite" aria-atomic="true"></p>
@@ -51,8 +54,21 @@
         <div class="actions">
           <button id="undo"><span aria-hidden="true">↶</span><span data-i18n="checkers.undo">悔棋</span></button>
           <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="checkers.hint">提示</span></button>
+          <button id="review"><span aria-hidden="true">☷</span><span data-i18n="checkers.review"></span></button>
           <button id="restart"><span aria-hidden="true">↻</span><span data-i18n="checkers.restart">重开</span></button>
         </div>
+        <section id="replay" hidden>
+          <div class="pager">
+            <button id="coach" data-i18n="checkers.hint"></button>
+            <button id="previous" data-i18n-label="checkers.previous">‹</button>
+            <input type="range" min="0" id="scrub" data-i18n-label="checkers.review">
+            <button id="forward" data-i18n-label="checkers.forward">›</button>
+          </div>
+          <div class="review-actions">
+            <button id="try" data-i18n="checkers.rewind"></button>
+            <button id="resume" class="primary" data-i18n="checkers.resume"></button>
+          </div>
+        </section>
         <p id="save-note" class="save-note"></p>
       </aside>
     </section>
@@ -62,14 +78,45 @@
     <div class="dialog-paper">
       <div class="dialog-top"><a class="setup-back" href="../../games.html" data-i18n="common.back">返回大厅</a><button class="icon dialog-close" id="setup-close" data-i18n-label="checkers.close">×</button></div>
       <div class="setup-scroll">
-      <div class="intro-sketch" aria-hidden="true"><span class="sketch-line"></span><span class="sketch-disc black"></span><span class="sketch-disc red"></span><span class="sketch-arrow">↗</span></div>
+      <svg class="leap" viewBox="0 0 272 104" aria-hidden="true" fill="none" stroke="#796042" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(8 14) skewX(-20) scale(1 .48)">
+          <path d="M30 110h54V56h55V2h56v55h-55v55H85v54H30Z" fill="#bdc598" stroke-width="2"/>
+          <path d="M85 164h55v-53h55V56m-56-54H83v54H29v55" stroke="#b29e73"/>
+          <path d="M33 115l9-4m-9 14 23-13m-20 20 30-18m80-89 34-20m-37 13 21-14m-19 28 44-27" opacity=".45"/>
+        </g>
+        <ellipse cx="41" cy="87" rx="24" ry="5" fill="#593a2640" stroke="none"/>
+        <image href="ebony.webp" x="17" y="43" width="50" height="50"/>
+        <image href="clay.webp" x="83" y="24" width="49" height="49"/>
+        <path d="M44 38Q83 -13 143 21" stroke-width="2.5" stroke-dasharray="5 6"/>
+        <path d="m139 11 7 12-15 2" stroke-width="2.4"/>
+        <ellipse cx="163" cy="28" rx="20" ry="10" stroke-dasharray="4 4" stroke-width="2"/>
+        <g class="gold" stroke-width="2" transform="rotate(11 219 56)">
+          <path d="m196 39 18 13 8-24 11 22 17-14-6 37q-19-4-42 1Z" fill="#edbe65"/>
+          <path d="M203 67q21-4 40-2M205 78q18-3 36-1"/>
+          <path d="m221 48-5 9 6 5 5-6Z" fill="#fbf0c4" stroke-width="1.2"/>
+          <path d="m204 53 2 9m4-6 1 5m20-5 2 5m5-6-2 6" stroke-width="1" opacity=".55"/>
+          <g fill="#ffdf89"><circle cx="196" cy="39" r="3"/><circle cx="222" cy="28" r="3"/><circle cx="250" cy="36" r="3"/></g>
+          <path d="m195 27-7-8m19 4-1-8m38 8 4-8m7 13 9-5" stroke="#b88439"/>
+        </g>
+      </svg>
       <h2 id="setup-title" data-i18n="checkers.setupTitle">下一步，写在纸上</h2>
-      <p data-i18n="checkers.setupIntro">你执黑先行，与红方 AI 对弈。用三页棋局，记下一次小小的进步。</p>
-      <div class="settings">
-        <label><span data-i18n="checkers.mode">对弈方式</span><select id="mode"><option value="series" data-i18n="checkers.series">三局手记赛</option><option value="single" data-i18n="checkers.single">自由单局</option></select></label>
+      <p id="intro" data-i18n="checkers.setupIntro">你执黑先行，与红方 AI 对弈。用三页棋局，记下一次小小的进步。</p>
+      <div class="tabs">
+          <button id="matches" data-i18n="checkers.matches"></button>
+          <button id="lessons" data-i18n="checkers.lesson"></button>
+          <button id="daily" data-i18n="checkers.daily"></button>
+        </div>
+        <div id="match-settings">
+        <div class="settings">
+        <label><span data-i18n="checkers.mode">对弈方式</span><select id="mode"><option value="series" data-i18n="checkers.series">三局手记赛</option><option value="single" data-i18n="checkers.single">自由单局</option><option value="local" data-i18n="checkers.local"></option><option value="cup" data-i18n="checkers.cup"></option></select></label>
         <label><span data-i18n="checkers.difficulty">起始难度</span><select id="difficulty"><option value="easy" data-i18n="checkers.easy">练习</option><option value="medium" data-i18n="checkers.medium" selected>棋友</option><option value="hard" data-i18n="checkers.hard">高手</option></select></label>
       </div>
-      <p class="small" data-i18n="checkers.modeNote">手记赛每局升一档，最高为高手；胜 1 分、和 ½ 分。三局约 15–35 分钟，可随时离开后续玩。</p>
+      <p class="small" id="mode-note">手记赛每局升一档，最高为高手；胜 1 分、和 ½ 分。三局约 15–35 分钟，可随时离开后续玩。</p>
+      </div>
+      <div id="study-settings" hidden>
+        <div id="lesson-grid"></div>
+        <p id="lesson-info"></p>
+      </div>
       <p id="replace-note" class="small"></p>
       <button id="setup-help" class="text-button" data-i18n="checkers.help">规则与操作</button>
       </div>
@@ -89,19 +136,22 @@
         <li data-i18n="checkers.ruleCapture">有吃必吃：跳过相邻敌子，落到其后空格。能继续跳吃就必须用同一子继续；可选任意分支，不要求吃最多。</li>
         <li data-i18n="checkers.ruleCrown">普通子抵达对方底线就升王，本回合立即结束。即使新王能向后吃子，也须等下一回合。</li>
         <li data-i18n="checkers.ruleDraw">连续 80 个半回合（双方各 40 步）没有吃子且没有普通子移动，或同一局面、同一行棋方出现 3 次，自动和棋。</li>
+        <li data-i18n="checkers.cupNote"></li>
+        <li data-i18n="checkers.studyNote"></li>
         <li data-i18n="checkers.ruleSeries">手记赛共三局，难度逐局提高至高手。胜得 1 分，和得 ½ 分；无论输赢都能进入下一局，最终汇总成绩。</li>
       </ol>
       <h3 data-i18n="checkers.controlsTitle">在纸上落子</h3>
       <p data-i18n="checkers.controlsText">点击棋子，再点圆点落点；多跳时逐格选择。键盘方向键定位，Enter 或空格选择，Esc 取消未走子的选择。悔棋撤回你的一步及 AI 的回复；连跳途中则撤回本次连跳。</p>
+      <p data-i18n="checkers.reviewNote"></p>
       <p class="small" data-i18n="checkers.saveText">每次操作自动保存在此浏览器。续玩会保留连跳进度；重开只重置当前局。存储不可用时仍可玩，但关闭页面后无法续玩。</p>
     </div>
   </dialog>
 
   <dialog id="restart-dialog" aria-labelledby="restart-title">
     <div class="dialog-paper">
-      <h2 id="restart-title" data-i18n="checkers.restartTitle">翻回这一页的开头？</h2>
-      <p data-i18n="checkers.restartText">当前局将重新摆棋，之前各局的成绩会保留。</p>
-      <div class="dialog-buttons"><button id="restart-cancel" data-i18n="checkers.cancel">取消</button><button id="restart-confirm" class="primary" data-i18n="checkers.confirmRestart">重开本局</button></div>
+      <h2 id="restart-title">翻回这一页的开头？</h2>
+      <p id="restart-copy">当前局将重新摆棋，之前各局的成绩会保留。</p>
+      <div class="dialog-buttons"><button id="restart-cancel" data-i18n="checkers.cancel">取消</button><button id="restart-confirm" class="primary">重开本局</button></div>
     </div>
   </dialog>
   <script src="../../i18n.js"></script>

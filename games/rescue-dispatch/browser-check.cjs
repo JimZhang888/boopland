@@ -1,13 +1,14 @@
 'use strict';
-// Uses the preinstalled browser runtime; writes screenshots only to the OS temp directory.
-const { chromium } = require('C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+// Local Chrome, one page at a time, private evidence directory.
+const { chromium } = require('D:/boopland/.qa/p4art/node_modules/playwright-core');
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const fs = require('node:fs');
-const os = require('node:os');
+
 const base = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const output = fs.mkdtempSync(path.join(os.tmpdir(), 'rescue-dispatch-qa-'));
+const output = 'D:/boopland/.qa/upgrade88/rescue-dispatch/legacy';
+fs.mkdirSync(output, {recursive:true});
 const browserErrors = [], requestErrors = [];
 let checked = 0;
 async function visibleInside(page, selector) {
@@ -26,7 +27,7 @@ async function layout(page, overlay) {
   }), 'dispatch paper content must not overlap footer');
 }
 async function run() {
-  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args:['--mute-audio'] });
   try {
     for (const lang of ['zh-CN', 'de']) for (const [width, height] of [[320, 568], [568, 320], [1280, 720], [768, 1024]]) {
       const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 800 });

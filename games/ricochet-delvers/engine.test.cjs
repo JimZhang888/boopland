@@ -182,3 +182,95 @@ for (const seed of [726031, 42, 1337]) test('legal automated campaign clears all
   for (const [phase, raw] of Object.entries(run.checkpoints)) assert.ok(E.restore(raw), 'valid checkpoint: ' + phase);
   assert.ok(E.restore(E.serialize(run.state))); t.diagnostic('Actual simulation: ' + run.seconds + ' combat seconds, ' + run.state.stats.kills + ' defeats. Decision time is not simulated.');
 });
+
+test('a tap during cooldown is buffered once across frames and pause', () => {
+  const s=arena();
+  E.advance(s,.12,{tap:true,aimX:315,aimY:124});
+  assert.equal(s.stats.shots,1);
+  E.advance(s,.01,{tap:true,aimX:87,aimY:111});
+  E.pause(s,true);
+  const before=E.serialize(s);
+  E.advance(s,.25);assert.equal(E.serialize(s),before);
+  E.pause(s,false);E.advance(s,.25);E.advance(s,.25);
+  assert.equal(s.stats.shots,2);assert.equal(s.buffer,0);
+});
+
+test('each pad has the predicted contact and one stamp per aimed main orb', () => {
+  const kinds=new Set();
+  for(const seed of [1,2,3]){
+    const s=E.createGame(seed);
+    s.wave=2;s.stats.waves=1;E.startWave(s);
+    s.spawnClock=76;s.autoFire=false;
+    const [p,other]=E.pins(s);kinds.add(p.kind);
+    s.hero.x=p.x;s.aim={x:p.x,y:p.y};
+    const before=E.serialize(s),ray=E.preview(s);
+    assert.equal(E.serialize(s),before);
+    assert.equal(ray[1].kind,p.kind);
+    E.step(s,{tap:true});
+    const b=s.balls[0];
+    for(let i=0;i<110&&!s.marks;i++)E.step(s);
+    assert.equal(s.marks,1);assert.equal(s.journal.score,10);
+    assert.ok(b.bank);
+    assert.equal(b.x,p.kind==='gate'?other.x:p.x);
+    assert.ok(Math.abs(b.y-(p.kind==='gate'?other.y:ray[1].y))<3.65);
+    assert.equal(b.vy>0,p.kind==='bell');
+    for(let i=0;i<6;i++)E.step(s);
+    assert.equal(s.marks,1);assert.ok(E.restore(E.serialize(s)));
+  }
+  assert.equal(kinds.size,3);
+});
+
+test('a gold hit scores once even on lethal overkill and a second contact attempt',()=>{
+  const s=arena(),e=target(s,80,200,14),b=orb(s,'frost',1,25,200,-435,0);
+  for(let i=0;i<24;i++){s.tick++;E.moveBall(s,b);}
+  E.impact(s,b,e);
+  assert.equal(s.journal.score,45);assert.equal(s.journal.banks,1);
+  assert.equal(s.stats.kills,1);assert.equal(s.stats.damage,14);
+});
+
+test('building pairs change bounce, split and horn outcomes independently',()=>{
+  for(const pair of [['tower','garden'],['tower','workshop'],['garden','workshop']]){
+    const s=arena();
+    for(const k of pair)s.base[k]=1;
+    const b=orb(s,'thorn'),e=target(s,300,230);
+    b.bank=true;E.impact(s,b,e);
+    assert.equal(e.freeze,pair.includes('workshop')?0:54);
+    assert.equal(s.balls.length,pair.includes('garden')?1:2);
+    s.castle=100;s.bolts=Array(9).fill({});E.pulse(s);
+    assert.equal(s.castle,pair.includes('tower')?100:108);
+    assert.equal(E.links(s.base).length,1);
+  }
+});
+
+test('daily journeys are deterministic, separate from campaign and end after four bosses',()=>{
+  const play=()=>{
+    const s=E.createDaily(20261216);E.startWave(s);s.assist=true;
+    for(let i=0;i<25000&&s.phase!=='victory'&&s.phase!=='defeat';i++){
+      if(s.phase==='battle') E.step(s);
+      else {if(s.phase==='forge')assert.ok(E.setRoute(s,1));decide(s);}
+    }
+    assert.equal(s.phase,'victory');assert.equal(s.stats.bosses,4);assert.equal(s.stats.waves,4);
+    assert.equal(E.endless(s),false);assert.ok(E.restore(E.serialize(s)));
+    return E.serialize(s);
+  };
+  assert.equal(play(),play());assert.notEqual(E.createDaily(20261216).seed,E.createDaily(20261217).seed);
+});
+
+test('v1 journal migration initializes only absent new fields and rejects malformed journals',()=>{
+  const s=E.createGame(11);E.startWave(s);
+  for(let i=0;i<90;i++)E.step(s);
+  const original=structuredClone(s);
+  for(const key of ['day','route','assist','buffer','marks','startFront','startPulses','journal'])delete s[key];
+  assert.deepEqual(E.restore(E.serialize(s)),original);
+  original.journal.rows=[{}];assert.equal(E.restore(E.serialize(original)),null);
+});
+
+test('campaign victory extends into a saveable endless journey without repeating rewards',()=>{
+  const s=simulate(42).state;
+  assert.ok(E.endless(s));assert.equal(s.wave,21);assert.equal(E.endless(s),false);
+  for(let n=0;n<12000&&s.stats.waves<21;n++){
+    if(s.phase==='battle') E.step(s,pilot(s));else decide(s);
+  }
+  assert.equal(s.stats.waves,21);assert.equal(s.journal.rows.length,20);
+  assert.equal(s.journal.rows[0].wave,2);assert.ok(E.restore(E.serialize(s)));
+});

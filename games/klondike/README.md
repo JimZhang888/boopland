@@ -1,5 +1,7 @@
 # 纸间接龙 / Paper Klondike
 
+> 2026-12-16 更新的玩法、证书、分支存档、八语界面与复验结果见 [UPGRADE.md](./UPGRADE.md)。下文、delivery.json 和 verification/ 留作 2026-12-13 版本记录。新版大厅简介见 [upgrade-entry.json](./upgrade-entry.json)。
+
 本游戏位于 `games/klondike/`，入口 `index.html`。纯静态 HTML、CSS、原生 JavaScript，不需要构建、服务器、网络、CDN 或本地数据 fetch。双击入口可直接游玩，也支持普通静态服务器及子目录部署。
 
 ## 玩法与内容

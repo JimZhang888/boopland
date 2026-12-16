@@ -1,4 +1,5 @@
-BooplandI18n.register('rabbitMerge', {
+(() => {
+const catalog = {
   'zh-CN': {
     name: '合成小兔', pageTitle: '合成小兔 · Boopland',
     description: '把小兔放进菜园，让两只一样的小兔碰一碰，合成更大一只。',
@@ -72,7 +73,7 @@ BooplandI18n.register('rabbitMerge', {
   de: {
     name: 'Hasen-Mix', pageTitle: 'Hasen-Mix · Boopland',
     description: 'Lass Häschen in den Gemüsegarten fallen. Treffen zwei gleiche aufeinander, wachsen sie zusammen.',
-    scoreboard: 'Punktestand', score: 'Punkte', best: 'Rekord', next: 'Als Nächstes', growth: 'Wachstumsübersicht',
+    scoreboard: 'Punktestand', score: 'Punkte', best: 'Rekord', next: 'Danach', growth: 'Wachstumsübersicht',
     level: 'Stufe {level}', unseen: 'Stufe {level} noch nicht erreicht', field: 'Spielfeld im Garten', limit: 'Fülllinie',
     firstMove: 'Zwei gleiche Häschen werden zu einem größeren', drop: 'Häschen fallen lassen',
     mouse: 'Mit Maus oder Pfeiltasten zielen. Klick oder Leertaste zum Loslassen.', touch: 'Zum Zielen ziehen und dann loslassen.',
@@ -111,4 +112,70 @@ BooplandI18n.register('rabbitMerge', {
     warning: 'Quase cheio · faltam {seconds} s', blocked: 'Este espaço está ocupado. Tente outro.', moon: 'Os coelhos lunares abriram espaço!',
     over: 'A cesta está cheia!', result: '{score} pontos · nível máximo {level} · maior sequência {chain}', restart: 'Recomeçar', again: 'Jogar de novo'
   }
-});
+};
+const keys = 'left right modes free quests daily b0 b1 b2 b3 choose start replace advance review won spent finished remaining step chain streak make L R dailyHelp rules detail aimHelp memory names counts reviewHelp newGoal wait prize'.split(' ');
+const rows = {
+  'zh-CN': [
+    '向左微调|向右微调|换篮与挑战|自由投放|合成订单|每日同序|经典藤篮|双窝篮|抱抱篮|台阶篮',
+    '试试订单与每日局|开始|开始将替换当前这局。|下一关|逐投复盘|订单完成！|投放次数用完了|今日成绩|剩 {n} 投|第 {n} 投',
+    '同兔连升 {n} 级|连续 {n} 投有合成|合出 {n} 级|左侧合出 {n} 级|右侧合出 {n} 级',
+    '每天同一篮、同一串 30 只。比比谁的连锁得分高。|依次完成订单，左右看相碰的中点。布垫会把兔子引向两侧或中间。|连升指同一只兔每次在 1.65 秒内再次合成。连续投放要求每投后、下一投前都有合成。最后一投等 4 秒结算。|圆圈预示首次接触，＋表示同级。移出篮框松手取消，两侧按钮微调。1.65 秒内再次合成可叠加倍率。',
+    '无法存档，本次进度仅在当前页面保留。|糯米 蜜糖 肉桂 灰蓝 三叶草 花斑 薰衣草 雏菊 可可 月亮|遇见 {n} 次|最近 40 投内的投前画面和下一投前的合成结果。|订单完成|等待落稳|最少 {n} 投'
+  ],
+  en: [
+    'Nudge left|Nudge right|Baskets & challenges|Free play|Orders|Daily|Classic|Twin nests|Cradle|Steps',
+    'Try orders or the daily|Start|Starting replaces this round.|Next order|Review|Delivery complete!|Out of drops|Daily result|{n} left|Drop {n}',
+    'Grow one bunny {n} times|Merge on {n} drops in a row|Make level {n}|Make level {n} on the left|Make level {n} on the right',
+    'Same basket and 30 bunnies in the same order all day. Chain merges for a high score.|Fill orders in sequence. The midpoint of each pair determines the side. Cushions redirect bunnies.|For growth, merge the same bunny again within 1.65 s each time. For a streak, merge between each drop and the next. The final drop gets 4 s.|The circle predicts first contact. + marks a match. Release outside to cancel. Use the arrows to adjust. Merge again within 1.65 s to multiply points.',
+    'Storage unavailable. Progress lasts only on this page.|Rice Honey Cinnamon Mist Clover Freckles Lavender Daisy Cocoa Moon|Seen {n} times|Up to 40 shots, with the view before each drop and merges until the next.|Order filled|Settling…|Best in {n} drops'
+  ],
+  ja: [
+    '少し左へ|少し右へ|かごと挑戦|フリー|注文|今日の挑戦|定番のかご|双子の巣|ゆりかご|階段',
+    '注文や今日の挑戦へ|開始|始めると今のプレイは終了します。|次の注文|振り返り|注文達成！|残り回数ゼロ|今日の結果|あと{n}回|{n}投目',
+    '同じ子を{n}回成長|{n}投連続で合体|レベル{n}を作る|左でレベル{n}を作る|右でレベル{n}を作る',
+    '同じ日はかごも30匹の順番も同じ。連鎖で高得点を目指そう。|注文は順番に。左右は2匹の中点で決まります。クッションで進む方向が変わります。|連続成長は同じ子が毎回1.65秒以内に再合体。連続投下では次を落とす前に毎回合体が必要です。最後の判定は4秒後。|丸は最初に当たる位置、＋は同レベル。枠外で離すとキャンセル。矢印で微調整。1.65秒以内の再合体で倍率アップ。',
+    '保存できません。このページを離れると記録は消えます。|もち はちみつ シナモン かすみ クローバー ぶち ラベンダー デイジー ココア 月|出会い {n}回|直近40投まで。落とす直前の様子と次の投下までの合体を表示。|達成！|判定中…|最少{n}投'
+  ],
+  ko: [
+    '왼쪽으로 조금|오른쪽으로 조금|바구니와 도전|자유 모드|주문|오늘의 도전|기본 바구니|쌍둥이 둥지|요람|계단',
+    '주문과 오늘의 도전|시작|시작하면 현재 판이 종료돼요.|다음 주문|다시 보기|주문 완료!|기회를 다 썼어요|오늘의 결과|{n}회 남음|{n}번째',
+    '한 마리 {n}번 성장|{n}회 연속 합치기|{n}단계 만들기|왼쪽에서 {n}단계 만들기|오른쪽에서 {n}단계 만들기',
+    '하루 동안 같은 바구니에 30마리가 같은 순서로 나와요. 연쇄로 높은 점수를 노리세요.|순서대로 주문을 완성하세요. 두 마리의 중간 지점으로 좌우를 정해요. 쿠션에 닿으면 방향이 바뀌어요.|연속 성장은 같은 토끼가 매번 1.65초 안에 다시 합쳐져야 해요. 연속 투하는 매번 다음 토끼를 놓기 전에 합쳐야 해요. 마지막에는 4초 기다려요.|원은 처음 닿는 위치, ＋는 같은 단계예요. 밖에서 놓으면 취소해요. 화살표로 조정하고 1.65초 안에 다시 합쳐 배율을 높여요.',
+    '저장할 수 없어요. 페이지를 나가면 기록이 사라져요.|찰떡 꿀 시나몬 안개 클로버 얼룩 라벤더 데이지 코코아 달|{n}번 만남|최근 40회까지 놓기 전 모습과 다음에 놓기 전까지의 합치기를 보여 줘요.|주문 성공|기다려요…|최소 {n}회'
+  ],
+  fr: [
+    'Un peu à gauche|Un peu à droite|Paniers et défis|Libre|Commandes|Défi du jour|Classique|Deux nids|Berceau|Marches',
+    'Commandes et défi du jour|Jouer|Jouer remplacera la partie en cours.|Suite|Revoir|Livraison réussie !|Plus de lapins|Résultat du jour|Reste : {n}|Lancer {n}',
+    'Faire grandir un lapin {n} fois|Fusion sur {n} lancers de suite|Former le niveau {n}|Niveau {n} à gauche|Niveau {n} à droite',
+    'Même panier et même ordre des 30 lapins toute la journée. Visez le record !|Suivez les commandes dans l’ordre. Le milieu de la paire détermine le côté. Les coussins dévient les lapins.|Croissance : le même lapin doit fusionner à nouveau sous 1,65 s à chaque fois. Série : une fusion entre chaque lancer et le suivant. Dernier lancer : 4 s.|Le cercle indique le premier contact, le + une paire possible. Relâchez hors du cadre pour annuler. Ajustez avec les flèches. Fusionnez sous 1,65 s pour multiplier les points.',
+    'Sauvegarde indisponible. La progression dure le temps de cette page.|Riz Miel Cannelle Brume Trèfle Tacheté Lavande Pâquerette Cacao Lune|Rencontres : {n}|Les 40 derniers lancers au plus, avec la vue avant chaque lancer et les fusions avant le suivant.|Commande livrée|En attente…|Record : {n} lancers'
+  ],
+  de: [
+    'Etwas nach links|Etwas nach rechts|Körbe und Aufgaben|Freies Spiel|Aufträge|Tagesrunde|Klassisch|Doppelnest|Wiege|Stufen',
+    'Aufträge und Tagesrunde|Start|Der Start ersetzt die laufende Runde.|Weiter|Rückblick|Auftrag erfüllt!|Keine Würfe übrig|Tagesergebnis|Noch {n}|Wurf {n}',
+    'Ein Häschen {n} Mal steigern|{n} Würfe in Folge mit Fusion|Stufe {n} bilden|Links Stufe {n} bilden|Rechts Stufe {n} bilden',
+    'Heute sind Korb und Reihenfolge der 30 Häschen immer gleich. Schaffst du den Rekord?|Erfülle die Aufträge der Reihe nach. Die Mitte des Paars bestimmt die Seite. Kissen lenken die Häschen um.|Wachstum erfordert jeweils die nächste Fusion desselben Häschens in 1,65 s. Für Serien muss vor jedem weiteren Wurf eine Fusion gelingen. Nach dem letzten Wurf bleiben 4 s.|Der Kreis zeigt den ersten Kontakt, + ein passendes Paar. Zum Abbrechen außerhalb loslassen. Pfeile zur Feinsteuerung. Fusionen binnen 1,65 s erhöhen den Multiplikator.',
+    'Speichern nicht möglich. Der Fortschritt bleibt nur auf dieser Seite.|Reis Honig Zimt Nebel Klee Flecki Lavendel Margerite Kakao Mond|Begegnungen: {n}|Bis zu 40 Würfe mit Ansicht vor dem Wurf und Fusionen bis zum nächsten.|Auftrag erfüllt|Warten…|Rekord: {n} Würfe'
+  ],
+  es: [
+    'Ajustar a la izquierda|Ajustar a la derecha|Cestas y retos|Libre|Pedidos|Reto diario|Clásica|Dos nidos|Cuna|Escalones',
+    'Pedidos y reto diario|Jugar|Al empezar se pierde la partida actual.|Siguiente|Repasar|¡Pedido listo!|Sin lanzamientos|Resultado diario|Quedan {n}|Tiro {n}',
+    'Haz crecer al mismo {n} veces|Fusiona en {n} tiros seguidos|Crea el nivel {n}|Nivel {n} a la izquierda|Nivel {n} a la derecha',
+    'La misma cesta y el mismo orden de 30 conejitos todo el día. ¡Busca el récord!|Sigue los pedidos en orden. El punto medio de la pareja determina el lado. Los cojines desvían a los conejitos.|Para crecer, el mismo conejo debe volver a unirse en 1,65 s cada vez. Para una racha, une entre cada tiro y el siguiente. El último tiene 4 s.|El círculo marca el primer contacto y + una pareja. Suelta fuera para cancelar. Ajusta con las flechas. Une de nuevo en 1,65 s para multiplicar los puntos.',
+    'No se puede guardar. El progreso solo dura en esta página.|Arroz Miel Canela Niebla Trébol Pecas Lavanda Margarita Cacao Luna|Encuentros: {n}|Hasta 40 tiros, con la vista previa a cada tiro y las fusiones hasta el siguiente.|Pedido listo|Esperando…|Récord: {n} tiros'
+  ],
+  'pt-BR': [
+    'Ajustar para a esquerda|Ajustar para a direita|Cestas e desafios|Livre|Pedidos|Desafio diário|Clássica|Dois ninhos|Berço|Degraus',
+    'Pedidos e desafio diário|Jogar|Começar substitui a partida atual.|Próximo|Rever|Pedido completo!|Acabaram os coelhos|Resultado diário|Restam {n}|Jogada {n}',
+    'Faça o mesmo crescer {n} vezes|Junte em {n} jogadas seguidas|Crie o nível {n}|Nível {n} à esquerda|Nível {n} à direita',
+    'A mesma cesta e 30 coelhos na mesma ordem o dia inteiro. Tente bater o recorde!|Siga a ordem dos pedidos. O ponto médio do par define o lado. As almofadas desviam os coelhos.|Para crescer, o mesmo coelho precisa se juntar de novo em até 1,65 s a cada vez. Na sequência, junte entre cada jogada e a próxima. A última tem 4 s.|O círculo mostra o primeiro contato e + indica um par. Solte fora para cancelar. Ajuste com as setas. Junte de novo em até 1,65 s para multiplicar os pontos.',
+    'Não foi possível salvar. O progresso só dura nesta página.|Arroz Mel Canela Névoa Trevo Pintas Lavanda Margarida Cacau Lua|Encontros: {n}|Até 40 jogadas, com a vista antes de cada uma e as fusões até a próxima.|Pedido pronto|Aguarde…|Recorde: {n} jogadas'
+  ]
+};
+for (const [locale, parts] of Object.entries(rows)) {
+  const values = parts.join('|').split('|');
+  if (keys.length !== values.length) throw new Error(locale);
+  keys.forEach((key,i) => catalog[locale][key] = values[i]);
+}
+BooplandI18n.register('rabbitMerge',catalog);
+})();

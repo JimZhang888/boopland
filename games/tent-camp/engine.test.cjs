@@ -11,7 +11,7 @@ const normalized = solutions => solutions.map(a => a.slice().sort((x, y) => x - 
 
 // Independent oracle: assign one location per TREE, not row patterns per board.
 // No engine predicates, matching code, or stored solutions are used here.
-function oracle(p, marks = Array(p.size ** 2).fill(0), limit = 10000) {
+function oracle(p, marks = Array(p.size ** 2).fill(0), limit = 10000, hits = []) {
   const n = p.size, occupiedTrees = new Set(p.trees), layouts = new Map();
   const candidates = p.trees.map(tree => Array.from({ length: n * n }, (_, i) => i).filter(i => {
     const dr = Math.abs(Math.floor(tree / n) - Math.floor(i / n)), dc = Math.abs(tree % n - i % n);
@@ -25,7 +25,7 @@ function oracle(p, marks = Array(p.size ** 2).fill(0), limit = 10000) {
     if (layouts.size >= limit) return;
     if (assigned.size === p.trees.length) {
       if (rows.some((v, i) => v !== p.rows[i]) || cols.some((v, i) => v !== p.cols[i]) || marks.some((v, i) => v === 1 && !placed.includes(i))) return;
-      const layout = placed.slice().sort((a, b) => a - b); layouts.set(layout.join(','), layout); return;
+      const layout = placed.slice().sort((a, b) => a - b); layouts.set(layout.join(','), layout); hits.push(layout); return;
     }
     let next = -1, available = null;
     for (let t = 0; t < p.trees.length; t++) {
@@ -42,9 +42,9 @@ function oracle(p, marks = Array(p.size ** 2).fill(0), limit = 10000) {
 }
 
 test('every supplied level has a valid schema and a unique identity', () => {
-  assert.equal(levels.length, 24); assert.equal(new Set(levels.map(p => p.id)).size, 24);
+  assert.equal(levels.length, 60); assert.equal(new Set(levels.map(p => p.id)).size, 60);
   for (const p of levels) assert.equal(E.assertPuzzle(p), true);
-  assert.deepEqual(levels.map(p => p.size), [5, 6, 7, 8].flatMap(n => Array(6).fill(n)));
+  assert.deepEqual(levels.map(p => p.size), [5, 6, 7, 8, 7, 7, 8, 8, 8, 8].flatMap(n => Array(6).fill(n)));
 });
 for (const [i, puzzle] of levels.entries()) {
   test('independent tree-assignment solver proves level ' + (i + 1) + ' has exactly one layout', () => {
@@ -137,7 +137,7 @@ test('seeded edits to known solutions agree with an independent full-board valid
   let seed = 9714;
   const rand = n => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return Math.floor(seed / 4294967296 * n); };
   for (let trial = 0; trial < 300; trial++) {
-    const p = levels[trial % 24], cells = cellsFor(p, p.solution);
+    const p = levels[trial % levels.length], cells = cellsFor(p, p.solution);
     for (let edit = 0; edit < trial % 5; edit++) { const i = rand(cells.length); if (!p.trees.includes(i)) cells[i] = rand(3); }
     const wanted = cells.flatMap((v, i) => v === 1 ? [i] : []);
     const independent = wanted.length === p.trees.length && oracle(p, cells, 1).some(solution => normalized([solution])[0] === normalized([wanted])[0]);
@@ -163,7 +163,7 @@ test('undo on empty history is safe and a restart clears marks, history, time an
   let state = E.hint(p, { ...clean, elapsed: 42 }).state; assert.equal(state.hints, 1);
   state = E.createState(p); assert.deepEqual(state, clean);
 });
-test('hints repair incorrect grass, are undoable, and eventually win all 24 puzzles', () => {
+test('hints repair incorrect grass, are undoable, and eventually win all 60 puzzles', () => {
   const p = levels[0], wrong = E.mark(p, E.createState(p), p.solution[0], E.GRASS), corrected = E.hint(p, wrong);
   assert.equal(corrected.kind, 'repair'); assert.equal(corrected.state.cells[p.solution[0]], E.TENT);
   assert.deepEqual(E.undo(p, corrected.state).cells, wrong.cells);
@@ -217,4 +217,70 @@ test('all eight dictionaries have every key and the same placeholder contracts',
   }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const match of html.matchAll(/data-i18n(?:-label)?="camp\.([^"]+)"/g)) assert.ok(base[match[1]], match[1]);
+});
+test('daily cycle and campaign: independent enumeration counts matches separately from layouts',()=>{
+  const seen=new Set(), counts={}, multiple=[];
+  for(let i=-levels.length;i<1024;i++){
+    const p=i<0?levels[levels.length+i]:E.daily(levels.bank,new Date(2026,11,16+i));
+    const key=JSON.stringify([p.trees.slice().sort((a,b)=>a-b),p.rows,p.cols]);
+    assert.ok(!seen.has(key),p.id); seen.add(key);
+    const hits=[], result=oracle(p,undefined,2,hits);
+    assert.deepEqual(result,[p.solution],p.id);
+    assert.deepEqual(E.solve(p).solutions,result,p.id);
+    const cells=cellsFor(p,p.solution);
+    const matches=E.pairings(p,cells);
+    assert.equal(matches.length,hits.length);
+    assert.equal(E.inspect(p,cells).ambiguous,hits.length>1);
+    for(const pairs of matches){
+      assert.equal(new Set(pairs.map(x=>x.tent)).size,p.solution.length);
+      assert.equal(new Set(pairs.map(x=>x.tree)).size,p.trees.length);
+    }
+    if(i<0&&hits.length>1)multiple.push([p.id,hits.length]);
+    if(i>=0)counts[hits.length]=(counts[hits.length]||0)+1;
+  }
+  console.log('Multiple campaign pairings',JSON.stringify(multiple),'daily pair frequencies',counts);
+  assert.ok(multiple.length>=6);
+});
+test('local candidate filters preserve the true matching and staged deductions on every prefix',()=>{
+  const strategies={};
+  for(const p of [...levels,...levels.bank]){
+    let st=E.createState(p);
+    while(!st.won){
+      const info=E.inspect(p,st.cells);
+      for(const tree of p.trees)assert.ok(info.options[tree].some(i=>p.solution.includes(i)));
+      for(const i of p.solution)assert.equal(info.blocked[i],'');
+      const tip=E.advice(p,st);
+      strategies[tip.reason]=(strategies[tip.reason]||0)+1;
+      assert.ok(p.solution.includes(tip.index)&&!st.cells[tip.index]);
+      assert.ok(tip.region.includes(tip.index));
+      if(tip.proof){
+        const trial=st.cells.slice();trial[tip.index]=E.GRASS;
+        for(const step of tip.proof.steps){
+          const partial=E.inspect(p,trial);
+          if(step.line)assert.ok(E.lineFit(partial.lines.find(l=>l.axis===step.line.axis&&l.k===step.line.k)).forced.includes(step.index));
+          else assert.deepEqual(partial.options[step.tree],[step.index]);
+          trial[step.index]=E.TENT;
+        }
+        if(tip.proof.line)assert.equal(E.lineFit(tip.proof.line).count,0);
+        else assert.equal(E.inspect(p,trial).options[tip.proof.tree].length,0);
+      }
+      st=E.mark(p,st,tip.index,tip.value,true);
+    }
+    assert.equal(E.advice(p,st),null);
+  }
+  console.log('Deductions',strategies);
+});
+test('journal replays grass strokes, undo, branches and safe restoration of legacy snapshots',()=>{
+  const p=levels[0];
+  let st=E.meadow(p,E.createState(p),[0,1,2,10,99]);
+  assert.equal(st.moves,1);assert.equal(st.cells[10],0);
+  const stroke=E.trail(st)[1];
+  st=E.undo(p,st);assert.equal(E.trail(st)[2][0],'u');
+  st=E.revisit(p,st,stroke);assert.equal(st.cells[1],2);
+  assert.equal(E.trail(st).at(-1)[0],'r');
+  assert.deepEqual(E.restoreState(p,st),st);
+  const legacy={...st};delete legacy.trail;
+  assert.deepEqual(E.trail(E.restoreState(p,legacy)),['m'+'0'.repeat(25),'m'+stroke.slice(1)]);
+  assert.deepEqual(E.restoreState(p,{...legacy,trail:['bad']}),legacy);
+  assert.equal(E.advice(p,E.mark(p,legacy,p.solution[0],2)).reason,'repair');
 });

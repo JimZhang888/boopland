@@ -18,7 +18,7 @@ const executable = process.env.BOOPLAND_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe'
 ].find(p => fs.existsSync(p));
 const root = path.resolve(__dirname, '../..');
-const output = path.join(__dirname, 'verification');
+const output = process.env.PATROL_OUTPUT || path.join(__dirname, 'verification');
 const SAVE = 'boopland-asteroid-patrol-v1';
 const report = { browser: 'Chromium headless', scenarios: [], viewports: [], errors: [], screenshots: [] };
 const sizes = [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
@@ -71,6 +71,7 @@ async function fixture(page, data, url) {
     report.browser=await browser.version();
     const context=await browser.newContext({viewport:{width:1280,height:720},hasTouch:true});
     const page=await context.newPage();
+    page.on('response',r=>{if(r.status()>=400)report.errors.push(r.url())});
     page.on('pageerror',error=>report.errors.push(String(error)));
     const failures=[];page.on('requestfailed',r=>failures.push(r.url()));
     await page.goto(file); await page.locator('[data-action="campaign"]').click();
@@ -107,7 +108,7 @@ async function fixture(page, data, url) {
     assert.equal(await page.locator('#panel-title').textContent(),messages['zh-CN'].pauseTitle);
     report.scenarios.push('help pauses and resumes; focus loss pauses safely');
 
-    await page.goto(url);await page.locator('[data-action="endless"]').click();
+    await page.goto(url);await page.locator('[data-action="endless"]').click();await page.locator('[data-action="startOver"]').click();
     const shieldBox=await page.locator('[data-control="shield"]').boundingBox();
     await page.mouse.move(shieldBox.x+shieldBox.width/2,shieldBox.y+shieldBox.height/2);await page.mouse.down();
     await page.waitForTimeout(100);await page.mouse.up();
@@ -143,6 +144,8 @@ async function fixture(page, data, url) {
         const staticBindings=await page.locator('[data-i18n]').evaluateAll(nodes=>nodes.filter(n=>n.textContent.includes('asteroidPatrol.')).map(n=>n.outerHTML));
         assert.deepEqual(staticBindings,[]);
         await page.locator('[data-action="campaign"]').click();
+        if(await page.locator('[data-action="startOver"]').count())await page.locator('[data-action="startOver"]').click();
+        assert.ok(await page.locator('#overlay').isHidden());
         await layout(page,`${locale} ${width}×${height} flight`);
         if(locale==='zh-CN'){
           if([320,390,568,768,1280].includes(width))await snapshot(page,`flight-${width}x${height}.png`);
@@ -158,6 +161,7 @@ async function fixture(page, data, url) {
     await snapshot(page,'help-320x568.png');await page.locator('[data-action="backGame"]').click();
 
     await page.setViewportSize({width:390,height:844});await page.goto(url);await page.locator('[data-action="campaign"]').click();
+    if(await page.locator('[data-action="startOver"]').count())await page.locator('[data-action="startOver"]').click();
     const session=await context.newCDPSession(page);
     const thrust=await page.locator('[data-control="thrust"]').boundingBox(),fire=await page.locator('[data-control="fire"]').boundingBox();
     const touches=[{x:thrust.x+thrust.width/2,y:thrust.y+thrust.height/2,id:1},{x:fire.x+fire.width/2,y:fire.y+fire.height/2,id:2}];
@@ -179,6 +183,7 @@ async function fixture(page, data, url) {
     assert.equal(await page.locator('[data-action="continueSave"]').count(),0);await page.locator('[data-action="campaign"]').click();
     assert.ok(await page.locator('#overlay').isHidden());report.scenarios.push('corrupt local save falls back to playable new flight');
 
+    await context.close();
     const blocked=await browser.newContext({viewport:{width:360,height:640}});
     await blocked.addInitScript(()=>{
       for(const name of ['getItem','setItem','removeItem'])Object.defineProperty(Storage.prototype,name,{value(){throw new DOMException('Blocked','SecurityError');}});

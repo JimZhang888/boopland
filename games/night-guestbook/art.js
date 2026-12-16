@@ -11,9 +11,19 @@
     const mark = motif ? '<image href="' + motif + '.webp" x="9" y="8" width="26" height="28"/>' : seals[kind] || seals.reed;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="22" cy="22" r="20" stroke-dasharray="2 2"/><circle cx="22" cy="22" r="17.5" opacity=".45"/>${mark}</svg>`;}
   function bed(occupied){return `<svg viewBox="0 0 46 28" fill="none" stroke="#66725f" stroke-linecap="round"><path d="M3 23V9m40 14V10M4 19h39M9 12h32v7H9Z" fill="${occupied?'#aab99c':'#eeeadd'}"/><path d="M5 11h12v7H5z" fill="#fffdf1"/><path d="m20 13 18 1m-17 3 16-1" stroke-width=".7"/></svg>`;}
+  const portrait = g=>4*g.style.hair+g.style.hat;
+  // Visitors bring the tools of their trade in the same hand as the satchel.
+  const tools={
+    woodworker:'<path d="m29 294 8-21 37 9-3 16-30 2Z" fill="#af8053"/><path d="m33 285 21-13 18 12-14 10Z" fill="#c79464"/><path d="M44 279l15 11m-9-14 15 11M36 293l30-6" stroke="#805c44"/>',
+    baker:'<path d="M34 298q-2-39 9-36t6 31q5-30 18-26t-6 31Z" fill="#e8b86d"/><path d="m37 271 6 4m-8 3 7 5m16-10 5 4m-8 1 6 5" stroke="#985a37" stroke-width="2"/>',
+    gardener:'<path d="M51 300q3-24-19-30 0 20 19 20 3-24 17-27 3 17-13 24 17-8 19-4-2 12-20 10" fill="#7d965a"/><path d="m37 279 12 10m9-10 5-6" stroke="#f6edb3"/>',
+    lamplighter:'<path d="M42 292v-17q9-8 19 0v17Z" fill="#ecd892"/><path d="M40 277h23l-10-9ZM46 292l-1-14m12 13v-14" fill="#7d6442"/><circle cx="52" cy="285" r="4" fill="#fff4ae" stroke="none"/>',
+    scribe:'<path d="M36 292l-3-20 28-5 7 24Z" fill="#7a938d"/><path d="M48 293q8-22 28-36-3 21-21 25Z" fill="#fff6df"/><path d="m50 289 19-24m-7 7 1-5m-3 8 7-1"/>',
+    weaver:'<path d="M33 290q0-26 25-19 15 4 11 23Z" fill="#cf826b"/><path d="M36 289q3-16 24-15m-22 18q5-13 24-14m-19 13q5-8 20-10m-7-11 12 17" stroke="#fff2bf"/><path d="M50 288l-15-24m16 22 18-28" stroke-width="2"/>'
+  };
   function person(g){
     const coat = ['#618f86','#d79a56','#7690ac','#c6765d','#98a35e'][g.style.coat];
-    const portrait = 4 * g.style.hair + g.style.hat;
+    const face = portrait(g);
     const traces = {
       mud:'<path d="m94 317 9-4 9 3 8-1 4 6-7 4-17-1-8 2Z" fill="#998b70"/><path d="m150 320 7-5 14 4 4 5-13 4-14-3Z" fill="#998b70"/>',
       chalk:'<path d="m96 319 21 1m-15 4 9-2m42-3 19 3m-11 3 8-2" stroke="#f7f3da" stroke-width="4"/>',
@@ -32,11 +42,11 @@
         <rect width="270" height="348" fill="#718889"/>
         <rect width="270" height="348" fill="url(#linen)" opacity=".16"/>
         <path d="M20 310Q130 304 250 309V350H20Z" fill="#b4ab91"/>
-        <path d="M24 32h223v310H24Z" fill="url(#rain)" opacity=".55"/>
+        <path class="rain" d="M24 -12h223v355H24Z" fill="url(#rain)" opacity=".55"/>
       </g>
       <path d="m16 347 237-1 8 12H10Z" fill="#bf824c" stroke-width="1.6"/><path d="m23 350 223 1m-197 4 153-1" stroke="#a9997f"/><path d="M16 344V31Q133-3 254 31v315M23 340V36Q130 8 246 37v303" stroke="#714c37" stroke-width="3"/>
       <path d="M218 37v37" stroke="#675132" stroke-width="3"/>
-      <circle cx="218" cy="99" r="64" fill="url(#warm)" stroke="none"/>
+      <circle class="glow" cx="218" cy="99" r="64" fill="url(#warm)" stroke="none"/>
       <image href="glow.webp" x="198" y="66" width="40" height="64"/>
       <ellipse cx="133" cy="336" rx="69" ry="7" fill="#718a8224" stroke="none"/>
       <path d="m104 260-1 54 19 6 10-52m9-2 4 51 19-1-4-58" fill="#475f63" stroke-width="1.7"/>
@@ -52,12 +62,19 @@
       <path d="M98 238l3 14 19 2 2-15m20 0 3 15 18-2 2-15M92 272q42 11 80-1" stroke-dasharray="2 3" opacity=".62"/>
       <path d="m87 251 87 3 3 20q-45 12-89 1Z" fill="url(#hatch)" stroke="none"/>
       <path d="M114 143v20q17 11 31-2v-18Z" fill="#d7bf9f"/>
-      <image href="guest${portrait}.webp" x="76" y="56" width="108" height="105" preserveAspectRatio="xMidYMax meet"/>
+      <image class="head" href="guest${face}.webp" x="76" y="56" width="108" height="105" preserveAspectRatio="xMidYMax meet"/>
       <path d="m60 245-4 9q-1 9 9 9l10-13m111-9 4 11q8 6 13-4l-5-10" fill="#dfc5a8"/>
       <path d="M57 262q-4-14-14-3l-7 31m0-1-10 39h50l-19-42Z" fill="#b8aa8d" stroke-width="1.5"/><path d="m35 294 27 0m-18 5-6 23m15-23 10 24m-38 8h50" stroke="#8e8872"/>
+      ${tools[g.role]}
+      <path d="M26 288q21 5 46 0l6 37q-18 7-55 0Z" fill="#b99062" stroke-width="1.6"/>
+      <path d="M28 292q23 5 42-1l3 30q-19 5-45 0Z" fill="url(#hatch)" stroke-dasharray="3 2"/>
+      <path d="M46 292v10q4 6 8 0v-9" fill="#775333"/><circle cx="50" cy="301" r="1.5" fill="#efd28c"/>
+      <g class="hand">
       <path d="m173 226 33-10 14 40-34 10Z" fill="#f5eedb" stroke-width="1.3"/><path d="m182 231 15-5m-13 11 19-6m-15 12 10-3" stroke="#b5bba8"/>
       <path d="M210 228q-9-3-11 3t8 4q-1 12 9 12l-2-7 3-3Z" fill="#f2cdac"/>
       <path d="m188 261 7 4 26-8m-18-19 8 9" stroke="#a39577" opacity=".56" stroke-width=".8"/>
+      ${g.lead?'<path d="M174 226l20 10 12-19m-21 47 5-29" stroke="#a88762"/><circle cx="194" cy="236" r="5" fill="#b45235"/><path d="M192 234l4 4m-4 0 4-4" stroke="#f5d497"/>':''}
+      </g>
       <path d="M42 43v287m194-282v282" stroke="#e7eadb" opacity=".5"/>
     </svg>` + ledger(g);
   }
@@ -86,5 +103,41 @@
       </g>
     </svg>`;
   }
-  root.NightGuestbookArt = {seal,bed,person};
+  // Ten folios, laid out like the two rows of the keeper's folding chart.
+  // The drawing is revealed by the player's decisions, one sheet at a time.
+  function chart(reports) {
+    let folds='';
+    for(let i=0;i<10;i++) {
+      const entry=reports[i], x=10+(i%5)*98, y=9+Math.floor(i/5)*74;
+      folds+='<g transform="translate('+x+' '+y+')">';
+      if(!entry?.page){
+        folds+='<path d="M1 0h97v74H0Z" stroke="none" fill="'+(entry?'#e1d0b2':'#ecdfc5')+'"/>';
+        if(entry)folds+='<path d="M36 25l26 26m-25 0 22-28" stroke="#b97153" stroke-width="2.3"/>';
+        else folds+='<text x="49" y="44" font-family="Georgia" font-size="22" text-anchor="middle" stroke="none" fill="#8c795e">'+(i+1)+'</text>';
+      }
+      folds+='<path d="M0 0h98v74H0Z" stroke="#956f53" opacity=".6" stroke-dasharray="2 4"/></g>';
+    }
+    return `<svg viewBox="0 0 510 167" class="chart" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#715743" stroke-width="1.4" aria-hidden="true">
+      <path d="M6 7Q230 10 503 6L505 161 7 159Z" fill="#d1ab73" opacity=".5"/>
+      <path d="M8 6L501 5 503 158 7 159Z" fill="#f9ecc8"/>
+      <path d="M9 48Q64 7 120 58T237 52C302-5 346 40 307 71S279 146 344 109 422 36 499 96L500 126Q448 78 397 106C289 179 229 147 260 86Q277 57 248 77 178 131 100 80 59 50 10 79" fill="#a7c7b8" stroke="#588779" stroke-width="1.8"/>
+      <path d="M14 55Q63 17 119 66T234 64M266 93Q235 157 339 127M356 120q77-68 140-14M120 88q45 22 76 11M239 51q50-40 80-14" stroke="#fffde9" stroke-width="2.3"/>
+      <path d="M50 62Q93 104 133 123T243 112M214 45Q178 12 144 27M345 43q32 0 50 21" stroke="#9e714c" stroke-dasharray="3 4" stroke-width="2"/>
+      <g transform="translate(149 65) rotate(9)">
+        <path d="M-27 3Q0 8 29 0L17 14Q-6 18-20 12Z" fill="#a56943"/>
+        <path d="M0 4V-31M-22-2 0-29-2-2Z" fill="#fff9df"/>
+        <path d="M3-25L21-4 4-4Z" fill="#cc7955"/><path d="M-17 21h33m-18 4h11" stroke="#fff"/>
+      </g>
+      <g transform="translate(420 51)"><path d="M-18-7h32v28h-32Z" fill="#fff6d9"/>
+       <path d="M-25-6-5-26 20-7Z" fill="#c57759"/><path d="M-4 21V5H5V21M-14 1h6v7h-6Zm24 0h3v6h-3" fill="#efbf63"/>
+       <path d="m-29 21 66 1m-28 4h16m-55-9 8 4m-7-10 6 9"/>
+      </g>
+      <path d="m36 121 12-25 11 24-24 1m13-3v15m14-5 10-19 11 19Zm9-4v13M348 60l12-27 13 27Zm13-3v16" fill="#95ac75"/>
+      <path d="M383 137h47M390 141h33m36-98 18-17-6 22-20 15Z" fill="#bf8361"/>
+      <circle cx="464" cy="44" r="16" stroke="#a5805f"/>
+      <path d="m464 21v46m-23-23h46M25 27l8-6 2 10 5-4M216 136l7-9 9 9" opacity=".65"/>
+      ${folds}
+    </svg>`;
+  }
+  root.NightGuestbookArt = {seal,bed,person,portrait,chart};
 })(window);

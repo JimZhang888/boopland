@@ -138,5 +138,185 @@
     "ticks": 299,
     "digs": 4,
     "rescues": 0
+  },
+  {
+    "level": 21,
+    "trace": "L.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.L.L.U.U.L.L.L.L.L.L.R.R.R.R.R.R.U.U.R.R.R.L.L.L.L.L.L.Z...L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.Z...U.U.U.U.L.L.R.R.R.UR.R.R.R.X...R.R.R.R.R.R.R.R.U.U.U.U.R.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.U.U",
+    "ticks": 264,
+    "digs": 3,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 64
+  },
+  {
+    "level": 22,
+    "trace": "R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.U.U.U.U.U.R.L.L.L.L.L.L.L.L.L.L.Z...L.L.L.L.L.L.L.L.L.L.R.R.U.U.R.R.R.R.R.R.L.L.L.L.L.L.U.U.R.R.R.R.R.R.R.R.R.UR.D.D.ZD.ZZZD.DDDDL.UUUR.U.U.U.U.R.R.R.R.R.R.R.R.L.L.L.L.L.U.U.U.R.R.R.L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.R.R.R.R.R.R.R.R.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.U.U",
+    "ticks": 301,
+    "digs": 1,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 56
+  },
+  {
+    "level": 23,
+    "trace": "L.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.L.X...L.U.U.U.R.R.RRZ...L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.U.U.U.U.L.L.L.L.R.R.R.R.R.R.UL.UUUL.ZZZL.UUL.Z...X...R.R.R.R.R.R.R.R.R.L.U.U.R.R.R.R.R.L.L.UR.UUD.L.L.L.L.U.U.U.U.L.L.R.R.R.R.R.R.R.L.L.Z...L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.R.D.D.D.L.R.U.U.U.U.R.R.R.UUL.UUUL.UUL.ZZZL.UUUL.Z...X...R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.U.U.U",
+    "ticks": 370,
+    "digs": 7,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 14
+  },
+  {
+    "level": 24,
+    "trace": "L.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.L.Z...X...L.L.U.U.U.U.R.R.R.R.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.R.R.U.U.U.U.U.R.L.L.L.L.L.L.R.R.R.L.UUL.R.D....R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.U.U.L.L.L.L.L.L.L.R.R.R.R.R.R.R.U.U.U.L.L.L.R.U.U.U.L.L.L.R.R.R.R.R.R.L.L.L.ZL.R.ZZZR.UUR.Z...X...L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.D.D.D.DDU.ZZZR.R.R.D....R.R.R.U.U.U.U.U.R.R.R.U.U.U.U.U",
+    "ticks": 386,
+    "digs": 4,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 66
+  },
+  {
+    "level": 25,
+    "trace": "L.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.L.U.U.U.L.L.L.L.L.L.L.D..L.L.L.L.L.L.U.L.L.L.L.L.R.R.R.R.R.U.U.R.R.L.L.L.L.L.U.U.U.L.R.R.X...R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.L.L.L.U.U.U.L.Z...L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.U.U.U.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.L.L.L.L.UUUUR.R.R.D.D.L.L.D.D.R.L.DDZ...DDL.L.L.L.L.L.L.L.L.L.U.U.U.L.L.L.L.U.U.U.R.U.U",
+    "ticks": 342,
+    "digs": 3,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 45
+  },
+  {
+    "level": 26,
+    "trace": "L.R.R.R.R...R...R...R...R...R.R.R.R.R.R.R.R.R.R.R.R.L.L.L.L.L.L.U.U.L.L.L.L.L.L.L.L.R.R.R.R.L.R.R.R.UUR.UUR.ZZU.U.U.L.R.L.L.X...R.R.R.R.R.R.R.R.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.U.U.U.L.R.R...UUUL.ZZZZZL.R.L.UUL.DX...R.R.R...R...R...L...L...L.L.L.L.L.R.UUL.UX...R.R.L.R.DL.R.DL.R.DL.R.DL.R.R.R.R...R...R...R.R.R.R.R.R.R.R.L.U.U.U.U.R.R.R.R.L.L.L.L.L.L.L.L...L...L...L...L.L.L.L.L.L.L.L.R.R.R.R.R.R.R.R...R...R...R...R.R.R.R.R.R.U.U",
+    "ticks": 435,
+    "digs": 3,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 43
+  },
+  {
+    "level": 27,
+    "trace": "R.R.R.R.R.R.R.R.R.R.R.R...R...R...R...R...R.R.U.U.U.U.L.L.L.L...L...UUUUUUUR...R.DDDDL...UR.R.UUR.Z...R.ZZZD.LLLD.ZZZD.L.L...L...L...L...L...L.L.L.L.L.L.L.L.L.U.U.U.U.L.L.L.L.R.U.U.U.R.R.R.R.UR.U.ZZR.R.R.R.R.R.R.R.R.R.R.R.R.R.L.U.U.U.U.R.L.L.L.L.Z...L.X...L.L.L.L.L.L.L.L.L.D.D.L.L.L.L.L.L.R.R.UUUL.UUL.R.D.R.R.R.R.R.U.U.U.U.L...R.R.R.R.D...R.R.R.R.R.R.R.R.L.L.L.L.DDDDR.UR.L.L.U.U.U.U.L.L.L.L.L.L.L.L...L...L...L.L.U.U.U",
+    "ticks": 421,
+    "digs": 3,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 39
+  },
+  {
+    "level": 28,
+    "trace": "L.R.R.R.R.R.R...R...L...L.L.R.L.L.U.ZD.DDL.L.X...R.R.U.U.U.R.R.R.R.R.R.L.L.L.U.U.U.U.U.R.R.L.L.L...L...L...L...L...L.R...U.U.U.U.R.R.R.R.R.R.R.R.R.ZR.R.R.UX...R.R.D.D.R..L.L.L.D..R.R..D.D.R.R.L.L.U.U.U.R.R.R.R.R.L.L.U.U.U.U.U.L.L.L.U.U.U.U.ZZZZZZZZD.LD.U.LD.ZZD.R.R.L.UUUR.UZ...L.L.U.U.U.U.R...R...R...R...R.L...L...L...L...L.D.D.L..L.D..L.L.L.L.L.L.D.L.L.Z...L.L.L.L.R.R.R.R.R.U.U.U.U.U.R.R.R.R.U.U.U.U.R.U.U",
+    "ticks": 409,
+    "digs": 4,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 63
+  },
+  {
+    "level": 29,
+    "trace": "L.R.R.R.R.R.R.R.R.R...R...R...R...R...R.R.R.R.R.R.R.L.L.L.U.U.L.L.L.L.L.L.L.R.R.R.R.R.R.R.U.U.R.R.DZ...L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.U.U.U.R.R.R.R.R.R.R.UR.R.R.R.U.ZR.R...R...R...R.R.L.R.L.D.LLD.ZZD.DL.R.L.R.U.U.U.L...L...L...L...L.U.U.U.R.R.R.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.R.R.U.U.U.L.L.L.L.R.R.R.R.R.R...UUUUUUUUUZ...UUUUUUL.U.L.ZZU.R.R...R...R...R...L...L...L...L.L.D.D.L.L.L.L.L.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.U.U.U.U",
+    "ticks": 442,
+    "digs": 2,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 49
+  },
+  {
+    "level": 30,
+    "trace": "L.R.R.U.U.U.L.R.R.R.R.U.U.U.L.L.R.R.R.UL.ZR.L.L.UL.UX...R.R.R.R.R.R.R.R.D..R.R.R.R.R.R.R.R.R.L.D.D.L.L.L...L...L...L...L...L...L.L.L.L.R.UX...R.Z...R.U.U.U.R.R.X...R.R.R.R.R.U.U.U.R.R.U.U.U.U.R.L.L...L...L...L...U.U.U.R.R.R.R.L.L.UZ...L.L.L.L.L.L...L...L...L...L...L...L.L.D.D.R.R.R.D.D.R.R.R.R.R.R.R.R.R.R.R.R.R.RL.U.U.U.U.L...L...L...L...U.U.U.L.L.L.UUUUUR.Z...X...L.L...L...L...L...L...L...L.L.L.L.U",
+    "ticks": 402,
+    "digs": 7,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 30
+  },
+  {
+    "level": 31,
+    "trace": "R.R.R.R.R.RRRRRRR.R.R.R.R.R.R.L.L.L.U.U.U.U.R.R.L.L.L.L.L.R.UL.R.R.UR.ZZZR.UUUR.UZ...L.L.L.L.L.L.L.L.L.L.L.L.L...L...L...L.L.U.U.U.U.L.R.R.R.R.R.R.R.R.R.UR.R.R.R.R.X...R.R.R.L.L.L.U.U.U.U.LLLLLZ...L.L.L.L.L.D.D.R.R.R.R.R.R.L.L.L.L.L.L.U.U.L.L.L.L.R.Z...R.R.R.R.R.R.R.RRRRRR.RRR.R.L.LLL.LLLLLL.L.L.L.L.D.D.D.D.U.U.U.U.R.X...R.R.R.RRRRRR.RRR.R.R.R.U.U",
+    "ticks": 349,
+    "digs": 5,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 43
+  },
+  {
+    "level": 32,
+    "trace": "L.R.R.R.RRRRRRR.R.R.R.R.R.R.R.R.R.R.L.U.U.U.L.L.L.X...L.L.L.L.L.L.L.UR.UUR.UUUUUUR.UUR.R.R.Z...L.L.L.L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.R.U.U.U.U.L...L...L...R...R...R.R.X...R.R.R.R.R.R.R.R.R.R.R.R.R.L.L.U.U.L.L.L.L.L.L.L.L.L.U.U.D.D.ZZR.UUUL.U.U.U.L.L.L.L.L.L.L.L.L.R.R.R.R.R.R.R.R.R.R.L.R.RRULL.RL.L.ZU.ZZR.RRRRRRRR.D.D.D.D.D.L.L.D.D.R..R.R.R.L.L.L.L.U.ZZD.DDDDL.UUUR.U.U.U.U.L.L.L.L.L.L.L.U.U.U.U.U.U.U",
+    "ticks": 400,
+    "digs": 3,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 28
+  },
+  {
+    "level": 33,
+    "trace": "L.R.R.R.R.R.R.R.R.R.R.R.R...R...R...R...R...R...R.R.R.L.L.U.U.U.U.U.R.R.L.L.L.L.L.L.L.L.UUUUUUX...R.Z...L.L.L.L.L.D.L.L.L.L.L.L.L.U.U.RRRU.U.U.U.LL.L.R.RR.RRRRR.R.R.R.R.R.R.R.R.R.R.U.U.U.R.L.L.L.X...L.L.L.UL.L.L.R.R.D..D...R.R.R.L.U.U.U.U.L.R.ZZZR.UUUR.UZ...L.L.L.L.L.L.L.L.U.U.LLLU.R.R.Z...L.L.L...L...L...L...L.L.U.U",
+    "ticks": 318,
+    "digs": 5,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 3
+  },
+  {
+    "level": 34,
+    "trace": "L.R.R.R.R.R.RRRRRRRR.R.R.R.R.R.L.L.L.U.R.R.R.R.R.L.L.L.L.L.U.U.L.L.R.R.R.R.R.R.R.L.L.L.Z...L.L.L.L.L.L.L.L.L.L.L.L.L.L.L.U.U.U.R.R.R.R.R.R.R.R.R.R.R.R...R...R...L...L...L.U.U.U.L.L.R.R.R.R.R.R.R.R.L.L.DDL.L.Z...L.L.L.L.L.L.L.L.L.L.L.LLLU.U.U.RRRRRRR.R.R.R.UUL.UUL.UUUUL.D.LLLLLLD.ZZZU.LD.D.DDL.UUUUR.U.U.U.R.R.R.R.R.R.D..L.D.D.ZZL.L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.R.R.R.R.R.R.R.R.U.U.U.R.R.R.R.U.U.U.U.U",
+    "ticks": 400,
+    "digs": 2,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 44
+  },
+  {
+    "level": 35,
+    "trace": "L.R.R.R.R.R.R.R.R.R.RRRRRRR.R.U.U.U.U.R.L.L.Z...L.L.L.L.L.L.L.L.L.L.L...L...L.L...L...R...R.ZZZD.LLLLLLD.D.D.U.U.D.ZZZD.DDR.L.X...U.ZZZZD.DDL.UUR.Z...U.U.U.U.R...R...UR.U.D.U.ZZU.U.U.L.Z...L.L.R.R.R.R.R.R.R.D.L.L.R.R.R.R.R.R.U.U.RRRR.U.U.U.R.R.L.L.L...L...L...L...L...L.L.L.UUUX...UUUR.U.R.ZD.U.L.L.L.L.L.L.L.R.R.R.D..R.R.R.R.R.R.D.D.R..R.R.D.D.R..R.L.L.L.LLLLLLL.U.U.U.U.L.L.L.U.U.U.U.L.L.L.L.U.U.U.U.U.U",
+    "ticks": 405,
+    "digs": 5,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 54
+  },
+  {
+    "level": 36,
+    "trace": "L.R.R.R...R...R...R...R...R...R.R.R.R.R.R.R.R.R.R.R.U.U.U.R.L.L.L.L.R.L.DLR.U.L.LLL.L.L.L.L.L.L.L.L.L.R.R.U.U.R.R.R.R.R.R.L.L.L.L.L.L.U.U.LLLRRR.R.R.R.L.X...R.R.R.R.R.R.R.R.R.R.R.U.U.U.R.R.L.L.L...L...L...L...L.L.L.Z...X...L.L.L.L.L.L.L.L.L.L.L.R.R.R.R.U.U.U.L.L.L.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.R.L.L.L.L.D.D.D.L.L.L.L.L.L.L.L.D..D.D.L..L.X...L.L.L.R.R.R.R.R.U.U.U.U.R.R.R.R.U.U.U.R.R.R.R.U.U.U.U",
+    "ticks": 396,
+    "digs": 4,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 46
+  },
+  {
+    "level": 37,
+    "trace": "L.R.R.R.R.R.R.R.R.R.R.RRRRRRRR.R.R.L.L.U.U.U.U.U.L...L...L...UL.L.L.L.L.L.R.L.L.UL.UUL.UUR.D....L.L.L.U.U.U.U.U.L.L.L.R.U.U.U.L.L.R.R.R.R.R.R.R.R.R.R.RRRR.LULUUULL.RDU.ZZR.RR.R.R.R.R.R.R.L.L.L.U.U.U.U.R.R.L.L.L.L.L.L.L.L.D.D.L.L.L.L.L.L.L.L.UR.R.U.U.L.L.L.R.X...R.R.D.D.R.R.R.R.R.UR.R..RR.D.D.R.R...R...R.R.L.L...L...L...L.DDDDL.UL.UX...Z...L.L.L.L.L.L.L.L.L.L.U.U.U.R.R.R.U.U.U.U.U.U",
+    "ticks": 384,
+    "digs": 3,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 9
+  },
+  {
+    "level": 38,
+    "trace": "L.R.R.R.R.R.R.R.R.Z...R...R...R...R...R...R...R...R.R.R.R.R.L.L.L.U.U.U.R.R.U.U.U.R.L.L...UUUR.D.LLLLD.L.L.L.L.L.L.U.U.U.L.L.L.U.U.L.R.U.D.ZZD.ZZD.DL.R.DX...L.R.DDDR.L.U.U.U.U.R.R.R.R.R.R.R.R.U.U.U.ZZZL.R.U.UL.LLLLLLLLL.L.L.L.L.L.L.D.D.L.UUUR.R.D.D.R.R.R.D.D..UL.LLLL.U.RL.RRRUR.X...DDDR.UUL.U.U.U.L.L.L.L.L.R.R.R.U.U.U.U.RRRRR.X...R.R.R.R.R.R.R.R.R.R.U.D.DDL.R.L.UR.U.U.U.U",
+    "ticks": 374,
+    "digs": 4,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 23
+  },
+  {
+    "level": 39,
+    "trace": "R.R.R.RRRRRR.R.R.R.R.R.R.R.R.R.R.L.U.U.U.U.L.L.L.L...R.L...L...L...L.L.L.D.L.L.L.L.L.L..L.Z...X...U.U.U.U.R.X...R.L.L.L.L.L.R.U.U.U.RRRRRR.R.X...R.R.R.R.R.R.R.R.R.R.R.R.L.L.U.U.U.U.L.L.R.R.R.R.L.L.L.L.L.L.L.L.L.R.Z...L.L.L.L.L.L.L.L.L...L...L...L.R...Z...R...R...R.D.D.D.L.LL.D.LD.R.R.D.D.L..L.L.R.X...R.R.U.U.ZZZZZD.ZZZD.DDL.R.U.U.U.U.R.R.R.R.Z...U.U.U.R.X...R.R.U.U.U.U.U.U.U",
+    "ticks": 377,
+    "digs": 9,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 14
+  },
+  {
+    "level": 40,
+    "trace": "L.R.R.R.R.RRRRRRR.R.R.R.L.L.L.U.R.L.U.U.L.R.R.R.R.R.R.R...R.R...R.L...L.D.U.L...L.U.U.LD.L.UUL.L.L.R.L.UL.ZZZL.UUUL.UX...R.R.R.R.R.R.R.U.ZD.DDDR...UUL.U.U.U.R.R.R.Z...L.Z...X...L.L.LLL.L.L.L.L.L.L.L.L...L...L...L...L.D.D.R.L.U.U.U.L.R.R...R...R...R...U.U.U.L.L.R.R.R.R.R.R.R...R...R...R.R.R.R.R.U.U.U.L.L.L.R.R.R.R.R.R.L.L.L.L.L.L.R.R.UR.ZZZR.UUUR.UZ...L.L.L.L.L.L.L.L.L.LLL.L.L.L.L.L.L.L.R.R.R.R.D..R.R.D..R.R.D.R..R.R.D.D.R.D.R.R.R.R.R.R.R.R.L.L.U.U.U.L...L.U.ZZD.DDR...UUUL.U.U.U.LLUL.U.U.U.L...L...L...U.U.U.U.U",
+    "ticks": 515,
+    "digs": 5,
+    "rescues": 0,
+    "blue": true,
+    "remaining": 30
   }
 ]

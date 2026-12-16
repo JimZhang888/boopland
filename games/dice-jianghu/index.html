@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="jianghu.title">骰隐江湖</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="4" data-load-images=".scene image"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -15,9 +15,11 @@
   <header class="topbar">
     <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
     <h1><span class="seal" aria-hidden="true">⚄</span><span data-i18n="jianghu.title">骰隐江湖</span></h1>
-    <button id="help" class="icon-button" data-i18n-label="jianghu.help">?</button>
+    <div class="tools"><button id="pause" class="icon-button" data-i18n-label="jianghu.pause">Ⅱ</button>
+    <button id="help" class="icon-button" data-i18n-label="jianghu.help">?</button></div>
   </header>
-  <div class="journey-bar"><span id="chapter"></span><div id="journey" class="journey" aria-hidden="true"></div><span id="round"></span></div>
+  <div class="journey-bar"><span id="chapter"></span><button id="atlas"><span data-i18n="jianghu.map">行路图</span><span id="journey" class="journey" aria-hidden="true"></span> ›</button>
+    <button id="school"></button><span id="round"></span></div>
   <div class="play-layout">
     <section class="duel-paper" data-i18n-label="jianghu.duel">
       <div class="fighter-stats">
@@ -28,13 +30,17 @@
       <div class="landscape">
         <div class="scene-label"><span id="place"></span><small data-i18n="jianghu.subtitle">一掷有数，进退由心。</small></div>
         <svg class="scene" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><radialGradient id="sun"><stop stop-color="#fff2c4"/><stop offset=".92" stop-color="#fad995"/><stop offset="1" stop-color="#edbd7244"/></radialGradient></defs>
+          <g opacity=".75"><circle cx="301" cy="154" r="82" fill="url(#sun)"/><path d="M228 120 Q256 53 330 77 M373 195Q352 237 306 237" fill="none" stroke="#c79554" stroke-width="2" opacity=".55"/></g>
+          <path d="M70 290Q279 285 558 291M129 294Q293 291 452 295" fill="none" stroke="#ab8255" stroke-width="2" opacity=".44"/>
           <ellipse cx="206" cy="290" rx="61" ry="9" fill="#cdd2be" opacity=".5"/><ellipse cx="432" cy="290" rx="52" ry="8" fill="#cdd2be" opacity=".5"/>
           <image id="hero-art" href="hero.webp" x="111" y="23" width="169" height="270" preserveAspectRatio="xMidYMax meet"/>
           <image id="enemy-art" href="guest.webp" x="335" y="23" width="177" height="270" preserveAspectRatio="xMidYMax meet"/>
+          <g id="spark" fill="none" stroke-linecap="round" stroke-width="5" stroke="#cc8a40"><path d="M286 139l-12-21m28 15 4-27m13 35 18-17M291 184l-17 14m33-7 6 20m12-36 21 6"/></g>
         </svg>
         <div id="battle-flash" class="battle-flash" aria-hidden="true"></div>
       </div>
-      <div class="intent-strip"><span class="intent-mark" aria-hidden="true">↗</span><div><small data-i18n="jianghu.intent">对手下一招</small><strong id="intent"></strong></div></div>
+      <button class="intent-strip" id="outlook"><span class="intent-mark" aria-hidden="true">↗</span><span><strong id="intent"></strong><small id="condition"></small></span><span aria-hidden="true">›</span></button>
       <div class="dice-area"><div class="dice-heading"><strong data-i18n="jianghu.dice">掌中四骰</strong><span id="dice-hint"></span></div><div id="dice-pool" class="dice-pool" role="group" data-i18n-label="jianghu.dice"></div><button id="roll" class="roll-button"></button></div>
     </section>
     <section class="manual-paper" data-i18n-label="jianghu.manual">
@@ -46,9 +52,9 @@
       <div class="battle-note" id="battle-note" aria-live="polite"></div>
     </section>
   </div>
-  <footer class="footer"><span id="best"></span><span class="footer-note" data-i18n="jianghu.autosave">随手落骰，随时续局</span><button id="restart" data-i18n="jianghu.restart">重新闯荡</button></footer>
+  <footer class="footer"><span id="best"></span><button id="trials" data-i18n="jianghu.trials">试炼</button><button id="review" data-i18n="jianghu.review">复盘</button><span class="footer-note" id="save-status"></span><button id="restart" data-i18n="jianghu.restart">重新闯荡</button></footer>
 </main>
-<dialog id="modal"><div class="dialog-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="close-modal" data-i18n-label="jianghu.close">×</button></div><div id="modal-content"></div></dialog>
+<dialog id="modal" aria-labelledby="dialog-title"><div class="dialog-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="close-modal" data-i18n-label="jianghu.close">×</button></div><div id="modal-content"></div></dialog>
 <script src="../../i18n.js"></script><script src="translations.js"></script><script src="engine.js"></script><script src="game.js"></script>
 </body>
 </html>

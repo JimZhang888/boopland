@@ -1,0 +1,12 @@
+{
+  "description": "横竖划两格，每种骨牌恰好用一次。翻组合册解开 60 道唯一解谜题，挑战每日题，回看关键推理。",
+  "locales": {
+    "en": { "description": "Join neighbors and use each domino once. Solve 60 unique-solution grids, try a daily puzzle and replay the deductions." },
+    "ja": { "description": "縦横の2マスをつなぎ、各組を1回ずつ。答えが一つの全60問と日替り問題に挑み、解き方を振り返ろう。" },
+    "ko": { "description": "가로세로 이웃 두 칸을 이어 각 조합을 한 번씩 쓰세요. 정답이 하나인 60문제와 매일의 퍼즐을 풀고 풀이를 돌아보세요." },
+    "fr": { "description": "Reliez deux cases voisines et utilisez chaque domino une fois. 60 grilles à solution unique, un défi par jour et des solutions pas à pas." },
+    "de": { "description": "Verbinde Nachbarfelder und nutze jedes Paar einmal. 60 eindeutig lösbare Rätsel, ein Tagesrätsel und Lösungen Schritt für Schritt." },
+    "es": { "description": "Une casillas vecinas y usa cada ficha una vez. Resuelve 60 tableros de solución única y un reto diario. Repasa cada paso." },
+    "pt-BR": { "description": "Una casas vizinhas e use cada peça uma vez. São 60 grades com solução única e um desafio diário. Reveja a lógica passo a passo." }
+  }
+}

@@ -298,3 +298,90 @@ test('eight dictionaries have every key, every placeholder and every static UI b
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g) || []).length, 1);
   assert.ok(html.includes('src="../../i18n.js"'));
 });
+
+const L = require('./lessons');
+test('classic v1 migration, malformed maps, non-string pieces and lesson data',()=>{
+  const old = JSON.parse(S.serialize(S.play(S.create(),initialMoves[0])));
+  delete old.map;
+  assert.equal(S.restore(JSON.stringify(old)).game.map,0);
+  for(const map of [null,{},-1,4,'2']) assert.equal(S.restore(JSON.stringify({...old,map})),null);
+  for(const piece of [['I1'],{},null]) assert.equal(E.validateMove(E.newGame(),{...initialMoves[0],piece}).ok,false);
+  const bad=L.empty();bad.best[0]=initialMoves;bad.lines[0]=[initialMoves[1]];bad.current=12;
+  for(const text of ['{}','bad','a'.repeat(100000),JSON.stringify(bad)]) assert.deepEqual(L.restore(text),L.empty());
+});
+
+test('map symmetry, independent legality, space union, pass, replay and undo on 4 boards × 3 levels × 2 starters',()=>{
+  const results=[];
+  for(let map=0;map<4;map++) for(const level of ['easy','normal','hard']) for(let first=0;first<=1;first++){
+    const random=E.rng(193+first);let game=E.newGame({map,first});
+    assert.deepEqual(game.board,game.board.slice().reverse());
+    assert.equal(game.board.filter(v=>v===-2).length,[0,12,20,24][map]);
+    while(game.status!=='over'){
+      if([0,10,18].includes(game.history.length)){
+        for(const p of [0,1]){
+          const oracle=bruteMoves(game,p), stats=E.space(game,p);
+          assert.deepEqual(stats.list.map(moveKey).sort(),oracle);
+          const cells=new Set();
+          for(const key of oracle){
+            const [id,o,x,y]=key.split('/');
+            for(const [a,b] of E.BY_ID[id].variants[o]) cells.add((b+Number(y))*14+a+Number(x));
+          }
+          assert.deepEqual(stats.cells,cells);
+          assert.ok(stats.corners.every(([x,y])=>cells.has(y*14+x)));
+        }
+      }
+      const m=E.chooseMove(game,level,random);
+      assert.ok(independentlyLegal(game,m,game.turn));
+      if(game.used[game.turn].length) assert.ok(E.contacts(game,m,game.turn).links.length);
+      game=E.applyMove(game,m);
+      for(const p of game.skipped) assert.equal(bruteMoves({...game,status:'playing'},p).length,0);
+    }
+    assert.equal(game.passes,2);
+    assert.deepEqual(E.replay(game.history,{map,first}),game);
+    if(!first){
+      let session=S.create({map});
+      for(const m of game.history) session=S.play(session,m);
+      assert.deepEqual(S.restore(S.serialize(session)),session);
+      assert.equal(S.nextRound(session).game.map,map);
+      assert.equal(S.undo(session).game.map,map);
+    }
+    results.push([map,level,first,game.history.length,...E.score(game).remaining]);
+  }
+  console.log(JSON.stringify({results}));
+});
+
+test('all lesson goals equal the maximum area in a separate full-board recursive search',()=>{
+  const book=L.empty(), report=[];
+  for(const [i,lesson] of L.lessons.entries()){
+    const initial=L.start(i), {game}=initial;
+    assert.equal(game.turn,0);
+    assert.equal(bruteMoves(game,1).length,0);
+    // Placing more green can only remove squares from blue.
+    let nodes=0;
+    function best(g){
+      nodes++;
+      let max=0;
+      for(const key of bruteMoves(g,0)){
+        const [id,o,x,y]=key.split('/'), board=g.board.slice();
+        for(const [a,b] of E.BY_ID[id].variants[o]) board[(b+Number(y))*14+a+Number(x)]=0;
+        max=Math.max(max,E.BY_ID[id].size+best({board,status:'playing',used:[[...g.used[0],id],g.used[1]]}));
+      }
+      return max;
+    }
+    assert.equal(best(game),lesson.target);
+    assert.equal(E.solve(game,1),null);
+    let s=initial;
+    while(s.game.status!=='over'){
+      const move=E.solve(s.game).line[0];
+      assert.ok(independentlyLegal(s.game,move,0));
+      const next=S.play(s,move);
+      assert.deepEqual(S.undo(next),s);
+      s=next;
+    }
+    assert.equal(L.gain(i,s.game),lesson.target);
+    book.best[i]=book.lines[i]=L.progress(i,s.game);
+    report.push({n:i+1,goal:lesson.target,nodes,solution:book.best[i].map(moveKey)});
+  }
+  assert.deepEqual(L.restore(JSON.stringify(book)),book);
+  console.log(JSON.stringify({report}));
+});

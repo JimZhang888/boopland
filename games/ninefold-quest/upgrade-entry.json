@@ -1,0 +1,26 @@
+{
+  "description": "读懂成对的雾中线索，带着灯火和遗物穿过五层秘境，寻找三种结局。",
+  "locales": {
+    "en": {
+      "description": "Read paired clues in the mist. Carry light and relics through five floors to find three endings."
+    },
+    "ja": {
+      "description": "霧の印を読み、灯火と遺物を携えて五つの階を進み、三つの結末を探そう。"
+    },
+    "ko": {
+      "description": "안개 속 짝 단서를 읽고 등불과 유물을 챙겨 다섯 층에서 세 가지 결말을 찾아요."
+    },
+    "fr": {
+      "description": "Déchiffrez les paires dans la brume et emportez lampe et reliques sur cinq étages pour découvrir trois fins."
+    },
+    "de": {
+      "description": "Deute die Zeichenpaare im Nebel. Nimm Licht und Relikte durch fünf Ebenen mit und finde drei Enden."
+    },
+    "es": {
+      "description": "Descifra las pistas por parejas y lleva luz y reliquias por cinco pisos para descubrir tres finales."
+    },
+    "pt-BR": {
+      "description": "Decifre as pistas em pares e leve luz e relíquias por cinco andares para descobrir três finais."
+    }
+  }
+}

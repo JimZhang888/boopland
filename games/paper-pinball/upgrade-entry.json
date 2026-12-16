@@ -1,0 +1,26 @@
+{
+  "description": "拨动铅笔挡板，接住三颗流星，穿越潮汐之门，点亮 LUNA 赚双倍分。",
+  "locales": {
+    "en": {
+      "description": "Flip three meteors, warp through tide gates and light LUNA for double points."
+    },
+    "ja": {
+      "description": "3球の流星を打ち返し、潮のゲートを抜けよう。LUNAをそろえると得点2倍。"
+    },
+    "ko": {
+      "description": "유성 세 개를 받아치고 파도 관문을 통과하세요. LUNA를 밝히면 점수가 두 배예요."
+    },
+    "fr": {
+      "description": "Renvoyez trois météores, franchissez les portes marines et allumez LUNA pour doubler vos points."
+    },
+    "de": {
+      "description": "Spiele drei Meteore, nutze Gezeitentore und erleuchte LUNA für doppelte Punkte."
+    },
+    "es": {
+      "description": "Devuelve tres meteoros, cruza portales de marea y enciende LUNA para duplicar puntos."
+    },
+    "pt-BR": {
+      "description": "Rebata três meteoros, atravesse portais da maré e acenda LUNA para dobrar os pontos."
+    }
+  }
+}

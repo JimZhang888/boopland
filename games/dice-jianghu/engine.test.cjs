@@ -95,10 +95,86 @@ test('all languages cover every static/dynamic key and interpolation; lobby link
   }
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const m of html.matchAll(/data-i18n(?:-label)?="jianghu\.([^"]+)"/g)) assert.ok(dict.en[m[1]],m[1]);
-  for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname,m[1])),m[1]);
+  for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/)[0])),m[1]);
   const js=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
   for(const m of js.matchAll(/\bt\('([a-zA-Z]+)'[,)]/g)) assert.ok(dict.en[m[1]],m[1]);
   const context={window:{}}; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(g=>g.path.includes('dice-jianghu'));
   assert.equal(entries.length,1); assert.equal(Object.keys(entries[0].locales).length,7);
+});
+
+test('schools respond to cross-lane pairs, carry, full guard and overheal',()=>{
+  const school=(key,values,lanes,hp=38)=>({...E.start(14,key),phase:'plan',hp,dice:values.map((value,i)=>({value,lane:E.LANES[lanes[i]]}))});
+  const wind=school('wind',[3,4,6,5],[0,0,1,2]);
+  assert.equal(E.preview(wind).attack,11);assert.equal(E.preview(wind).charge,6);
+  E.resolve(wind);E.roll(wind);assert.equal(E.preview(wind).attack,6);
+  wind.dice.forEach(d=>d.lane='guard');E.resolve(wind);assert.equal(wind.charge,0);
+  const tide=school('tide',[6,1,2,5],[0,1,1,2]);
+  assert.deepEqual(E.preview(tide).combos,['redirect','tide']);assert.equal(E.preview(tide).riposte,9);
+  tide.round=15;assert.equal(E.preview(tide).riposte,0);
+  const bloom=school('spring',[3,4,6,6],[0,2,1,2]);
+  assert.equal(E.preview(bloom).guard,11);assert.equal(E.preview(bloom).attack,8);
+  bloom.hp=10;assert.equal(E.preview(bloom).guard,6);
+  E.assign(bloom,0,'heal');assert.deepEqual(E.preview(bloom).combos,[]);
+});
+test('trials do not shift the next four dice after rerolling',()=>{
+  const a=E.start(42,'wind',1), b=E.start(2,'wind',1);
+  assert.deepEqual(a,b);
+  E.roll(a);E.roll(b);E.reroll(a,1);
+  for(const s of [a,b]){
+    for(let i=0;i<4;i++) E.assign(s,i,'guard');
+    E.resolve(s);E.roll(s);
+  }
+  assert.deepEqual(a.dice,b.dice);
+  assert.equal(E.start(2,'classic',1),null);
+});
+test('ten road effects, route conditions, exact replay and tamper rejection',()=>{
+  const s=E.start(2,'tide');
+  const check=x=>assert.deepEqual(E.restore(JSON.stringify(x)),x);
+  while(s.phase==='ready'){
+    E.roll(s);E.reroll(s,1);
+    s.dice.forEach((_,i)=>E.assign(s,i,'attack'));
+    check(s);
+    E.resolve(s);check(s);
+    if(s.phase==='reward'){
+      assert.ok(E.upgrade(s,'heart'));check(s);
+      assert.equal(E.travel(s,2),false);
+      assert.ok(E.travel(s,0));check(s);
+      assert.equal(E.travel(s,0),false);
+    }
+  }
+  assert.ok(s.path.length);assert.equal(E.replay(s,0).dice.length,4);
+  assert.equal(E.restore(JSON.stringify({...s,hp:s.hp+1})),null);
+  s.history[0].changes.push(3);assert.equal(E.restore(JSON.stringify(s)),null);
+  for(let stage=1;stage<=5;stage++) for(const road of [0,1]){
+    const x=E.start(94,'tide');x.stage=stage-1;x.phase='route';x.path[stage-1]={kind:'blade'};x.hp=20;
+    E.travel(x,road);assert.equal(E.event(x),'event'+stage+road);
+    assert.equal(x.hp,({event11:26,event50:15,event51:32})[E.event(x)]||20);
+    E.roll(x);const value=x.dice[0].value;
+    assert.equal(x.rerolls,stage===2&&road===1?2:1);
+    const before=E.intent(x);
+    x.dice=[6,1,3,5].map((v,i)=>({value:v,lane:['attack','guard','heal','guard'][i]}));
+    const p=E.preview(x);
+    assert.ok(p.unlocked);assert.equal(before.guard-p.foe.guard,road?0:5);assert.equal(before.attack-p.foe.attack,road?5:0);
+    assert.equal(p.guard,12+(({event20:1,event31:3,event40:4})[E.event(x)]||0));
+    assert.equal(p.attack,6+(['event30','event50'].includes(E.event(x))?5:0));
+    E.assign(x,1,'attack');E.assign(x,2,'attack');
+    assert.equal(E.preview(x).attack,10+(['event41','event50'].includes(E.event(x))?5:0));
+    E.assign(x,0,null);x.dice[0].value=value;E.reroll(x,0);
+    if(stage===1&&!road)assert.equal(x.dice[0].value,7-value);
+    if(stage===2&&road)assert.ok(E.reroll(x,0));
+    assert.equal(E.reroll(x,0),false);
+  }
+});
+test('legacy saves cover active, reward and post-upgrade phases',()=>{
+  const s=E.create(2);
+  E.roll(s);E.assign(s,0,'heal');E.reroll(s,1);
+  const migrated=E.migrate(E.restore(JSON.stringify(s)));
+  assert.deepEqual(E.restore(JSON.stringify(migrated)),migrated);
+  assert.deepEqual(migrated.dice,s.dice);
+  s.enemyHp=1;s.dice.forEach((_,i)=>E.assign(s,i,'attack'));E.resolve(s);
+  const reward=E.migrate(s);assert.equal(reward.phase,'reward');assert.ok(E.upgrade(reward,'heart'));
+  assert.deepEqual(E.restore(JSON.stringify(reward)),reward);
+  E.upgrade(s,'heart');E.roll(s);E.roll(reward);
+  assert.deepEqual(s.dice,reward.dice);assert.deepEqual(E.restore(JSON.stringify(reward)),reward);
 });

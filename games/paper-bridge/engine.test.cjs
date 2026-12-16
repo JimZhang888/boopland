@@ -71,7 +71,7 @@ test('a weak third-chapter bridge passes two loads then fails the twelve-tonne t
 });
 
 test('the thirtieth bridge needs all four loads; a missing brace fails only on the last load', () => {
-  assert.equal(E.LEVELS.length, 30);
+  assert.equal(E.LEVELS.length, 54);
   const level = E.LEVELS[29], design = E.example(level);
   const sim = E.createSimulation(level, design);
   while (sim.completed < 3 && sim.status === 'running') E.advance(sim, E.DT);
@@ -88,7 +88,7 @@ test('the thirtieth bridge needs all four loads; a missing brace fails only on t
 });
 
 test('wind applies lateral force, reverses direction and remains deterministic', () => {
-  const level = E.LEVELS.at(-1), design = E.example(level);
+  const level = E.LEVELS[29], design = E.example(level);
   const windy = E.createSimulation(level, design), calm = E.createSimulation({ ...level, wind: 0 }, design);
   for (let i = 0; i < 360; i++) { E.advance(windy, E.DT); E.advance(calm, E.DT); }
   assert.ok(windy.nodes.some((n,i) => Math.abs(n.x - calm.nodes[i].x) > .01));
@@ -338,4 +338,66 @@ test('lobby entry is unique, localized and points at existing static resources',
   assert.match(html, /href="\.\.\/\.\.\/games\.html"/);
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g) || []).length, 1);
   assert.ok(!/type="module"|https?:\/\//.test(html));
+});
+
+
+test('all 24 calendar variations have reversible, legal, intact three-star crossings', () => {
+  const seen = new Set();
+  for (let n=1;n<=24;n++) {
+    const day='2026-12-'+String(n).padStart(2,'0'), l=E.daily(day);
+    assert.deepEqual(E.daily(day),l);
+    seen.add(l.index);
+    const d=E.guide(l);
+    assert.deepEqual(E.sanitizeDesign(l,d),d);
+    const sim=run(l,d);
+    assert.equal(E.stars(l,d,sim),3);
+    assert.equal(sim.completed,l.loads.length);
+    assert.equal(sim.peaks.length,l.loads.length);
+    assert.ok(sim.maxStress<1);
+  }
+  assert.equal(seen.size,24);
+});
+test('a cut-out rejects a through member with two outside endpoints and atomic overdraws',()=>{
+  const l=E.freeLevel(E.LEVELS[35]), e=edge('rope',l.left,160,l.left+160,160);
+  assert.equal(E.obstructed(l,e.a,e.a),false);
+  assert.equal(E.obstructed(l,e.b,e.b),false);
+  assert.equal(E.validate(l,[],e),'blocked');
+  assert.equal(E.planConnection(l,[],edge('wood',l.left,160,l.right,160)).error,'blocked');
+  assert.deepEqual(E.sanitizeDesign(l,[e]),[]);
+});
+test('repair converges from conflicting pieces and maintains a legal bridge at every step',()=>{
+  for(const l of E.LEVELS){
+    const d=E.guide(l);
+    let a=[{...d[0],type:'wood'}];
+    if(!l.limits.wood)a=d.slice(1,3);
+    for(let step=0;step<60;step++){
+      const hint=E.repair(l,a);
+      if(!hint)break;
+      if(hint.remove)a=a.filter(e=>e!==hint.edge);
+      else {assert.equal(E.validate(l,a,hint.edge),null);a.push(hint.edge);}
+    }
+    assert.equal(E.repair(l,a),null);
+    assert.equal(E.stars(l,a,run(l,a)),3);
+  }
+});
+test('a broken member keeps its first detection and the diagnostic is separate from later peaks',()=>{
+  const l=E.LEVELS[0], d=E.guide(l).slice(0,4), s=E.createSimulation(l,d);
+  while(s.status==='running'&&!s.firstBreak)E.advance(s,E.DT);
+  assert.ok(s.edges[s.firstBreak.index].broken);
+  const marker=JSON.stringify(s.firstBreak);
+  while(s.status==='running')E.advance(s,E.DT);
+  assert.equal(JSON.stringify(s.firstBreak),marker);
+  assert.equal(s.critical.stress,s.maxStress);
+  assert.equal(s.status,'lost');
+});
+test('static freight, asymmetric axles and crosswind have independent effects in the final route',()=>{
+  const l=E.LEVELS[53], d=E.guide(l);
+  const full=run(l,d);
+  for(const modification of [{share:.5},{freight:[]},{wind:0}]) {
+    const variant=run({...l,...modification},d);
+    assert.ok(variant.edges.some((e,i)=>Math.abs(e.peak-full.edges[i].peak)>.01));
+  }
+  assert.equal(full.freight.length,3);
+  assert.equal(full.peaks.length,4);
+  assert.equal(full.firstBreak,null);
 });

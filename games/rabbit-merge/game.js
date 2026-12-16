@@ -4,13 +4,37 @@
   const engine = RabbitMerge, art = RabbitArt, i18n = BooplandI18n;
   const t = (key, values) => i18n.t(`rabbitMerge.${key}`, values);
   const get = id => document.getElementById(id);
+  const routes = RabbitRoutes, journal = RabbitJournal;
   const game = engine.createGame();
+  const content = get('content');
+  let history = [], selection = game.route, from = '', cursor = 0, species = 0, memory = false;
+  function readJSON(key) {
+    try { return JSON.parse(read(key)); } catch { return null; }
+  }
+  const stats = journal.profile(readJSON('journal'), Number(read('best')));
+  const recovered = journal.restore(readJSON('run'));
+  function checkpoint() {
+    if (!game.drops || game.mode === 'over') save('run', 'null');
+    else save('run', JSON.stringify(journal.snapshot(game, history)));
+  }
+  function personalBest(route) {
+    return (route.id === 'daily' ? stats.daily[route.day] : stats.best[route.id]) || 0;
+  }
+  function record() {
+    const { id, day } = game.route;
+    if (game.score > personalBest(game.route)) {
+      if (id === 'daily') stats.daily[day] = game.score;
+      else stats.best[id] = game.score;
+      if (id === 'free0') save('best', game.score);
+    }
+    if (game.end === 'won') stats.clears[id] = Math.min(game.drops, stats.clears[id] || Infinity);
+    save('journal', JSON.stringify(stats));
+  }
   const field = get('field'), ctx = field.getContext('2d');
   const stage = get('stage'), score = get('score'), bestScore = get('best');
   const dropButton = get('drop'), soundButton = get('sound'), next = get('next-rabbit');
   const recipe = get('recipe'), status = get('status');
   const panel = get('panel'), action = get('panel-action'), restart = get('restart');
-  const reached = new Set();
   const growth = Array.from({ length: engine.RADII.length }, (_, level) => {
     const item = document.createElement('li');
     const icon = document.createElement('canvas');
@@ -30,14 +54,14 @@
   let view = '', message = null, sparks = [], audio;
 
   function read(key) {
-    try { return localStorage.getItem(`boopland-rabbit-merge-${key}`); } catch { return null; }
+    try { return localStorage.getItem(`boopland-rabbit-merge-${key}`); } catch { memory = true; return null; }
   }
 
   function save(key, value) {
-    try { localStorage.setItem(`boopland-rabbit-merge-${key}`, String(value)); } catch { /* The current run stays playable. */ }
+    try { localStorage.setItem(`boopland-rabbit-merge-${key}`, String(value)); } catch { memory = true; }
   }
 
-  let best = Math.max(0, Number(read('best')) || 0);
+
   let sound = read('sound') === 'on';
   soundButton.setAttribute('aria-pressed', String(sound));
 
@@ -62,15 +86,29 @@
     oscillator.stop(time + .18);
   }
 
+  function goalText(goal) {
+    if (!goal) return '';
+    return t(({ L:'L', R:'R', any:'make', C:'chain', S:'streak' })[goal.type], { n:goal.value });
+  }
+  const shortDate = day => String(day).slice(4,6) + '/' + String(day).slice(6);
+  function modeName(route) {
+    if (route.id === 'daily') return t('daily') + ' · ' + shortDate(route.day);
+    return route.orders.length ? t('quests') + ' ' + (route.index+1) : t('b'+route.basket);
+  }
   function refreshScore() {
-    if (game.score > best) {
-      best = game.score;
-      save('best', best);
-    }
+    const { route } = game;
+    get('mode-name').textContent = (route.id === 'daily' ? t('daily') : modeName(route)) + (route.deck.length ? ' · ' +
+      t('remaining',{ n:route.deck.length-game.drops }) : '');
+    const goal = route.orders[game.done];
+    get('modes').style.setProperty('--progress', (route.orders.length ? game.done/route.orders.length : route.deck.length ? game.drops/route.deck.length : 0)*100 + '%');
+    get('goal').textContent = goal ? (game.done+1)+'/'+route.orders.length+' · '+goalText(goal)+
+      (goal.type === 'S' ? ' ('+(game.streak)+'/'+goal.value+')' : '') :
+      route.id === 'daily' ? shortDate(route.day) + ' · ' + t('b'+route.basket) : route.orders.length ? '✓' : t('choose');
+    get('seen').textContent = stats.counts.filter(Boolean).length + '/10';
     score.textContent = numberFormat.format(game.score);
-    bestScore.textContent = numberFormat.format(best);
+    bestScore.textContent = numberFormat.format(personalBest(route));
     growth.forEach((item, level) => {
-      const seen = reached.has(level);
+      const seen = stats.counts[level] > 0;
       item.toggleAttribute('data-seen', seen);
       if (game.drops > 0 && level === game.highest) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
@@ -79,8 +117,9 @@
   }
 
   function refreshPreview() {
-    art.preview(next, game.next);
-    get('next-level').textContent = t('level', { level: game.next + 1 });
+    next.hidden = game.route.deck.length > 0 && game.drops + 1 >= game.route.deck.length;
+    if (!next.hidden) art.preview(next, game.next);
+    get('next-level').textContent = next.hidden ? '—' : t('level', { level: game.next + 1 });
   }
 
   function draw() {
@@ -103,29 +142,41 @@
   function refreshStatus() {
     const warning = game.mode === 'playing' && game.danger > 0;
     const text = warning ? t('warning', { seconds: Math.max(1, Math.ceil(engine.DANGER_TIME - game.danger)) }) :
-      message && message.until > game.time ? t(message.key) : '';
+      message && message.until > game.time ? t(message.key) : game.finalAt && game.mode === 'playing' ?
+        t('wait') + ' ' + Math.ceil(game.finalAt - game.time) : '';
+    const chain = get('chain');
+    const left = 1 - (game.time-game.lastMerge)/1.65;
+    chain.hidden = left <= 0 || game.mode !== 'playing';
+    if (!chain.hidden) {
+      chain.style.setProperty('--time', left * 100 + '%');
+      const multiplier = '×' + Math.min(5,game.combo);
+      if (chain.textContent !== multiplier) chain.textContent = multiplier;
+    }
     stage.toggleAttribute('data-danger', warning);
-    dropButton.toggleAttribute('data-cooldown', game.cooldown > 0);
+    dropButton.toggleAttribute('data-cooldown', game.cooldown > 0 || !!game.finalAt);
+    const disabled = String(game.cooldown > 0 || !!game.finalAt);
+    if (dropButton.getAttribute('aria-disabled') !== disabled) dropButton.setAttribute('aria-disabled',disabled);
     if (status.textContent !== text) status.textContent = text;
     status.hidden = !text;
   }
 
   function events() {
-    for (const event of engine.drainEvents(game)) {
+    const batch = engine.drainEvents(game);
+    for (const event of batch) {
       switch (event.type) {
         case 'drop':
           tone('drop');
           recipe.hidden = true;
-          reached.add(event.level);
-          refreshScore();
+          stats.counts[event.level]++;
           refreshPreview();
           break;
         case 'merge':
           tone('merge', event.level);
           sparks.push({ ...event, time: game.time });
           if (event.royal) message = { key: 'moon', until: game.time + 2 };
-          reached.add(event.level);
-          refreshScore();
+          if (!event.royal) stats.counts[event.level]++;
+          history.at(-1).results.push([event.level,event.points,event.cascade,event.order || 0]);
+          if (event.order) message = { key:'newGoal', until:game.time + .85 };
           break;
         case 'blocked':
           message = { key: 'blocked', until: game.time + 1.6 };
@@ -134,6 +185,10 @@
           openPanel('over');
           break;
       }
+    }
+    if (batch.length) {
+      record(); checkpoint();
+      refreshScore();
     }
   }
 
@@ -155,9 +210,10 @@
   }
 
   function drop() {
-    if (panel.open || game.mode !== 'playing') return;
+    if (panel.open || game.mode !== 'playing' || game.finalAt || game.cooldown > 0) return;
     unlockSound();
-    engine.drop(game, aim);
+    const rabbit = engine.drop(game, aim);
+    if (rabbit) journal.logDrop(game,history,rabbit);
     aim = engine.aimX(game, aim);
     events();
     refreshStatus();
@@ -176,70 +232,242 @@
     pointerId = null;
   }
 
+  function element(tag, text, parent = content) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function portrait(level, parent, size = 112) {
+    const tile = element('canvas', undefined, parent);
+    tile.width = tile.height = size;
+    tile.setAttribute('aria-hidden','true');
+    art.preview(tile,level);
+  }
+  function drawMenu() {
+    if (game.drops && game.mode !== 'over') element('p',t('replace')).className = 'replace';
+    const tabs = element('div');
+    tabs.className = 'tabs';
+    const category = selection.id === 'daily' ? 'daily' : selection.orders.length ? 'quests' : 'free';
+    function choose(id, focusId) {
+      selection = routes.route(id);
+      refreshPanel();
+      get(focusId).focus({ preventScroll:true });
+    }
+    for (const [type,id] of [['free','free0'],['quests','q0'],['daily','daily']]) {
+      const tab = element('button',t(type),tabs);
+      tab.id = 'tab-' + type;
+      tab.setAttribute('aria-pressed',String(type===category));
+      tab.onclick = () => choose(id,tab.id);
+    }
+    const options = element('div');
+    options.className = 'options ' + category;
+    if (category !== 'daily') {
+      for (let i=0; i<(category==='free'?4:routes.count); i++) {
+        const id = (category==='free'?'free':'q') + i;
+        const button = element('button',category==='free'?t('b'+i):String(i+1)+(stats.clears[id]?' ✓':''),options);
+        button.id = id;
+        button.setAttribute('aria-pressed',String(id===selection.id));
+        button.onclick = () => choose(id,id);
+      }
+    }
+    const card = element('div');
+    card.className = 'sample';
+    const tiny = element('canvas',undefined,card);
+    tiny.width = 220; tiny.height = 290;
+    const c = tiny.getContext('2d');
+    c.scale(.5,.5);
+    art.paint(c,{route:selection,rabbits:[]},220,[],true);
+    const info = element('div',undefined,card);
+    element('b', t('b'+selection.basket) + ' · '+ t('best') + ' ' + numberFormat.format(personalBest(selection)),info);
+    if (category === 'daily') element('p',modeName(selection)+' · '+t('dailyHelp'),info);
+    if (category === 'quests') {
+      const steps = element('ol',undefined,info);
+      selection.orders.forEach(order => element('li',goalText(order),steps));
+      element('b',t('remaining',{n:selection.deck.length}) + (stats.clears[selection.id] ?
+        ' · '+t('prize',{n:stats.clears[selection.id]}) : ''),info);
+    }
+    if (category === 'free') element('p',t('helpLimit'),info);
+    if (selection.deck.length) {
+      const strip = element('div');
+      strip.className = 'queue';
+      selection.deck.forEach(n => element('span',String(n+1),strip));
+    }
+    if (category === 'quests') {
+      element('p',t('rules'));
+      element('p',t('detail'));
+    }
+  }
+  function drawAlbum() {
+    const details = element('div');
+    details.className = 'species';
+    const list = element('div');
+    list.className = 'album-grid';
+    const names = t('names').split(' ');
+    function inspect(level) {
+      species = level;
+      details.replaceChildren();
+      Array.from(list.children).forEach((el,i) => el.setAttribute('aria-pressed',String(i === level)));
+      const title = element('b',names[level]+' · '+t('level',{level:level+1}),details);
+      const recipe = element('div',undefined,details);
+      const source = Math.max(0,level-1);
+      portrait(source,recipe);
+      element('span','+',recipe);
+      portrait(source,recipe);
+      element('span','→',recipe);
+      portrait(source+1,recipe);
+      element('span','+'+10*2**(source+1),recipe);
+      title.title = t('counts',{n:stats.counts[level]});
+    }
+    stats.counts.forEach((n,level) => {
+      const item = element('button',undefined,list);
+      item.onclick = () => inspect(level);
+      item.className = n ? 'found' : 'unknown';
+      portrait(level,item,144);
+      element('b',(level+1)+' · '+names[level],item);
+      element('small',t('counts',{n:numberFormat.format(n)}),item);
+    });
+    inspect(species);
+    element('p',t('helpMerge'));
+  }
+  function drawReview() {
+    const wrap = element('div');
+    wrap.className = 'review-view';
+    const canvas = element('canvas',undefined,wrap);
+    canvas.width = 440; canvas.height = 580;
+    const info = element('div',undefined,wrap);
+    const stepName = element('b','',info);
+    const result = element('div','',info);
+    const controls = element('div');
+    controls.className = 'scrub';
+    const prev = element('button','‹',controls);
+    const slider = element('input',undefined,controls);
+    const after = element('button','›',controls);
+    slider.type = 'range'; slider.min = '0'; slider.max = history.length - 1;
+    slider.setAttribute('aria-label',t('review'));
+    prev.setAttribute('aria-label',t('left')); after.setAttribute('aria-label',t('right'));
+    function seek(i) {
+      cursor = Math.max(0,Math.min(history.length-1,i));
+      prev.disabled = cursor === 0;
+      after.disabled = cursor === history.length-1;
+      slider.value = cursor;
+      const step = history[cursor];
+      const context = canvas.getContext('2d');
+      context.clearRect(0,0,440,580);
+      art.paint(context,journal.scene(game.route,step),step.x,[],true);
+      stepName.textContent = t('step',{n:step.n})+' / '+game.drops;
+      result.replaceChildren();
+      element('p',t('score')+' '+numberFormat.format(step.score),result);
+      for (const [level,points,cascade,order] of step.results) {
+        const row = element('div',undefined,result);
+        portrait(level,row);
+        element('span','+'+points+(cascade>1 ? ' ↗'+cascade : '')+(order?' ✓':''),row);
+      }
+      if (!step.results.length) element('p','+0',result);
+    }
+    prev.onclick = () => seek(cursor-1);
+    after.onclick = () => seek(cursor+1);
+    slider.oninput = () => seek(Number(slider.value));
+    seek(cursor);
+    element('p',t('reviewHelp'));
+  }
   function refreshPanel() {
     if (!view) return;
-    const over = view === 'over', help = view === 'help';
-    get('panel-title').textContent = t(view === 'pause' ? 'paused' : view);
+    const over = view === 'over', help = view === 'help', pause = view === 'pause';
+    panel.dataset.view = view;
+    get('panel-title').textContent = t(over ? game.end : ({pause:'paused',album:'growth'})[view] || view);
     get('help-copy').hidden = !help;
     get('panel-summary').hidden = !over;
-    if (over) get('panel-summary').textContent = t('result', {
-      score: numberFormat.format(game.score), level: game.highest + 1, chain: game.bestCombo
-    });
-    action.textContent = t(over ? 'again' : help && !game.drops ? 'close' : 'resume');
-    restart.hidden = view !== 'pause' || !game.drops;
+    get('memory').hidden = !memory;
+    get('dismiss').hidden = over;
+    get('advance').hidden = !(over && game.end==='won' && game.route.index < routes.count-1);
+    get('review').hidden = !(over || pause) || !history.length;
+    get('switch').hidden = !over && !pause;
+    content.replaceChildren();
+    if (over || pause) {
+      const banner = element('div');
+      banner.className = 'result-card';
+      portrait(game.highest,banner,224);
+      const text = element('div',undefined,banner);
+      element('b',modeName(game.route),text);
+      element('p',t('step',{n:game.drops})+' · '+t('score')+' '+numberFormat.format(game.score),text);
+      if (game.route.orders.length) {
+        for (const [i,goal] of game.route.orders.entries()) element('div',(i<game.done?'✓ ':'○ ')+goalText(goal),text);
+      }
+      if (over) {
+        get('panel-summary').textContent = t('result', {
+          score:numberFormat.format(game.score), level:game.highest+1, chain:game.bestCombo
+        });
+      }
+    } else if (view === 'modes') drawMenu();
+    else if (view === 'album') drawAlbum();
+    else if (view === 'review') drawReview();
+    action.textContent = t(over ? 'again' : view === 'modes' ? 'start' : pause || (!from && game.drops) ? 'resume' : 'close');
+    restart.hidden = !pause || !game.drops;
   }
 
   function openPanel(kind) {
-    if (panel.open) return;
     clearPointer();
     engine.pause(game);
     cancelAnimationFrame(pendingFrame);
     lastFrame = pendingFrame = 0;
     message = null;
+    from = panel.open ? view : '';
     view = kind;
+    if (view === 'modes') selection = routes.route(game.route.id);
+    if (view === 'review') cursor = history.length-1;
     refreshPanel();
-    panel.showModal();
-    action.focus();
+    if (!panel.open) panel.showModal();
+    panel.querySelector('.pages').scrollTop = 0;
+    (view === 'modes' ? get('dismiss') : action).focus({preventScroll:true});
     refreshStatus();
     draw();
+    checkpoint();
   }
-
-  function closePanel(reset = false) {
-    if (!panel.open) return;
+  function back() {
+    if (from) {
+      view = from; from = '';
+      refreshPanel();
+      action.focus();
+    } else if (view !== 'over') closePanel();
+  }
+  function closePanel(route) {
     panel.close();
-    view = '';
-    if (reset) newGame();
+    view = from = '';
+    if (route) newGame(route);
     else engine.resume(game);
     lastFrame = 0;
     refreshStatus();
     draw();
+    field.focus({preventScroll:true});
     schedule();
   }
-
-  function newGame() {
-    engine.start(game);
+  function newGame(route) {
+    engine.start(game, route);
     aim = engine.WIDTH / 2;
     message = null;
-    sparks = [];
-    reached.clear();
-    recipe.hidden = false;
+    sparks = []; history = [];
+    recipe.hidden = !!route.deck.length;
     refreshScore();
     refreshPreview();
+    checkpoint();
   }
 
   field.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || panel.open) return;
+    if (!event.isPrimary || event.button !== 0 || panel.open || pointerId !== null) return;
     pointerId = event.pointerId;
     field.setPointerCapture(pointerId);
     aimAt(event);
   });
   field.addEventListener('pointermove', event => {
-    if (event.pointerId === pointerId || (pointerId === null && event.pointerType === 'mouse')) aimAt(event);
+    if (!panel.open && (event.pointerId === pointerId || (pointerId === null && event.pointerType === 'mouse'))) aimAt(event);
   });
   field.addEventListener('pointerup', event => {
     if (event.pointerId !== pointerId) return;
-    aimAt(event);
+    const b = field.getBoundingClientRect();
     clearPointer();
+    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) return;
+    aimAt(event);
     drop();
   });
   for (const type of ['pointercancel', 'lostpointercapture']) field.addEventListener(type, event => {
@@ -248,11 +476,25 @@
   dropButton.addEventListener('click', drop);
   get('help').addEventListener('click', () => openPanel('help'));
   get('pause').addEventListener('click', () => openPanel('pause'));
-  action.addEventListener('click', () => closePanel(view === 'over'));
-  restart.addEventListener('click', () => closePanel(true));
+  action.addEventListener('click', () => {
+    if (view === 'modes') closePanel(selection);
+    else if (view === 'over') closePanel(game.route);
+    else back();
+  });
+  restart.addEventListener('click', () => closePanel(game.route));
+  get('advance').onclick = () => closePanel(routes.route('q'+(game.route.index+1)));
+  get('dismiss').onclick = back;
+  get('album').onclick = () => { species = game.highest; openPanel('album'); };
+  growth.forEach((item,level) => item.onclick = () => { species = level; openPanel('album'); });
+  get('modes').onclick = get('switch').onclick = () => openPanel('modes');
+  get('review').onclick = () => openPanel('review');
+  for (const dir of [-1,1]) get(dir < 0 ? 'left' : 'right').onclick = () => {
+    aim = engine.aimX(game, aim + 9 * dir);
+    draw();
+  };
   panel.addEventListener('cancel', event => {
     event.preventDefault();
-    if (view !== 'over') closePanel();
+    back();
   });
   soundButton.addEventListener('click', () => {
     sound = !sound;
@@ -268,11 +510,11 @@
     if (event.key === 'Escape') {
       event.preventDefault();
       if (event.repeat || view === 'over') return;
-      if (panel.open) closePanel(); else openPanel('pause');
+      if (panel.open) back(); else openPanel('pause');
       return;
     }
     if (/^p$/i.test(event.key) && !event.repeat && view !== 'over') {
-      if (panel.open) closePanel(); else openPanel('pause');
+      if (panel.open) back(); else openPanel('pause');
       return;
     }
     if (panel.open) return;
@@ -287,7 +529,10 @@
     }
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && game.drops && game.mode === 'playing') openPanel('pause');
+    if (document.hidden && game.mode === 'playing') {
+      clearPointer();
+      if (game.drops) openPanel('pause');
+    }
   });
   window.addEventListener('boopland:languagechange', () => {
     numberFormat = new Intl.NumberFormat(i18n.language);
@@ -297,10 +542,19 @@
   function redrawArt() {
     icons.forEach(icon => art.preview(icon, Number(icon.dataset.rabbit)));
     refreshPreview();
+    if (panel.open) refreshPanel();
     draw();
   }
 
-  newGame();
+  window.addEventListener('pagehide', checkpoint);
+  if (recovered) {
+    Object.assign(game, recovered.game);
+    history = recovered.history;
+    recipe.hidden = true;
+    refreshScore();
+    openPanel('pause');
+  } else newGame(game.route);
+  if (art.atlas.decode) window.BooplandLoader?.waitFor(art.atlas.decode().catch(() => {}));
   if (!CSS.supports('width', '1cqh')) {
     new ResizeObserver(([entry]) => {
       stage.style.setProperty('--arena-height', entry.contentRect.height + 'px');

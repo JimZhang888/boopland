@@ -23,11 +23,11 @@ test('all static scripts, stylesheet and illustrations are local and exist', () 
   assert.ok(refs.includes('../../i18n.js')); assert.ok(refs.includes('../../analytics.js'));
   assert.equal(refs.filter(r => r.endsWith('analytics.js')).length, 1);
   assert.ok(refs.includes('../../games.html'));
-  for (const ref of refs) { assert.ok(!/^https?:|^\//.test(ref)); assert.ok(fs.existsSync(path.join(__dirname, ref)), ref); }
+  for (const ref of refs) { assert.ok(!/^https?:|^\//.test(ref)); assert.ok(fs.existsSync(path.join(__dirname, ref.split('?')[0])), ref); }
   const map = fs.readFileSync(path.join(__dirname, 'neighborhood.svg'), 'utf8');
   assert.ok(map.includes('viewBox="0 0 660 400"'));
   assert.ok(!map.includes('<image'), 'The map draws without image requests');
-  const cover = fs.readFileSync(path.join(__dirname, 'cover-boop.webp'));
+  const cover = fs.readFileSync(path.join(__dirname, 'cover-art-v2.webp'));
   assert.equal(cover.toString('ascii', 0, 4), 'RIFF');
   assert.equal(cover.toString('ascii', 8, 12), 'WEBP');
 });
@@ -36,10 +36,24 @@ test('catalog entry uses the assigned paths and all seven non-Chinese localizati
   assert.equal(entry.title, dictionaries['zh-CN'].title);
   assert.equal(entry.category, '策略');
   assert.equal(entry.path, './games/rescue-dispatch/index.html');
-  assert.equal(entry.cover, './games/rescue-dispatch/cover-boop.webp');
+  assert.equal(entry.cover, './games/rescue-dispatch/cover-art-v2.webp');
+  assert.equal(entry.color, "#feefd7");
   assert.match(entry.color, /^#[a-fA-F0-9]{6}$/);
   for (const lang of Object.keys(dictionaries).filter(lang => lang !== 'zh-CN')) {
     assert.equal(entry.locales[lang].title, dictionaries[lang].title);
     assert.ok(entry.locales[lang].description.length > 20);
+  }
+});
+test('loader count, feature words and upgrade entry match the local catalog',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+  const external=[...html.matchAll(/<script[^>]* src="([^"]+)"/g)].map(m=>m[1]).filter(p=>!/analytics|game-loader/.test(p));
+  assert.equal(+html.match(/data-scripts="(\d+)"/)[1],external.length);
+  const entry=require('./upgrade-entry.json'), catalog=require('./catalog-entry.json');
+  assert.equal(entry.description,catalog.description);
+  const E=require('./engine.js');
+  const keys=[...E.ROLES,...E.SHIFTS,...E.PROJECTS,...E.PROJECTS.flatMap(k=>[k+'0',k+'1',k+'2']),'pledge','handoff','record'];
+  for(const [lang,words] of Object.entries(dictionaries)){
+    keys.forEach(k=>assert.ok(words[k],lang+'.'+k));
+    if(lang!=='zh-CN')assert.equal(entry.locales[lang].description,catalog.locales[lang].description);
   }
 });

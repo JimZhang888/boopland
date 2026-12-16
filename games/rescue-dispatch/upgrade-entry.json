@@ -1,0 +1,26 @@
+{
+  "description": "搭配志愿小队，预估返程、排班育才，完成八日接力后续办两周街区计划，另有每日挑战。",
+  "locales": {
+    "en": {
+      "description": "Plan shifts, train volunteers and compare return times. Finish the eight-day relay, then run two more weeks or try a daily challenge."
+    },
+    "ja": {
+      "description": "班を組み、帰還を予測して隊員を育成。8日間のリレー後はさらに2週間の街づくり。日替わり挑戦も。"
+    },
+    "ko": {
+      "description": "복귀 시간을 예측하고 근무표를 짜며 대원을 키워요. 8일간의 릴레이 뒤 2주간의 마을 계획과 일일 도전에 나서세요."
+    },
+    "fr": {
+      "description": "Planifiez les retours et formez vos bénévoles. Après huit jours de relais, organisez deux semaines de projets ou tentez le défi quotidien."
+    },
+    "de": {
+      "description": "Plane Schichten und Rückwege, bilde Helfer aus und gestalte nach acht Tagen Staffel zwei Projektwochen. Dazu gibt es jeden Tag eine neue Aufgabe."
+    },
+    "es": {
+      "description": "Organiza turnos, calcula regresos y forma al equipo. Tras ocho días de relevo, dirige dos semanas de proyectos o prueba el reto diario."
+    },
+    "pt-BR": {
+      "description": "Planeje turnos e retornos e treine a equipe. Após oito dias de revezamento, organize duas semanas de projetos ou tente o desafio diário."
+    }
+  }
+}

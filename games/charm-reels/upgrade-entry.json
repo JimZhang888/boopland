@@ -1,0 +1,26 @@
+{
+  "description": "保留、换位，沿横排、纵列或相邻格织出连锁。收集支线星印，复盘同种子的十二段挑战。",
+  "locales": {
+    "en": {
+      "description": "Hold and swap symbols to link rows, columns or neighbors. Collect stars and replay all twelve chapters with the same seed."
+    },
+    "ja": {
+      "description": "紙符を固定・交換し、横列・縦列・隣接で連動。星を集め、同じシードで全12章に再挑戦。"
+    },
+    "ko": {
+      "description": "부적을 고정하고 바꿔 가로·세로·이웃 칸을 연결하세요. 별을 모으고 같은 시드로 12장에 다시 도전하세요."
+    },
+    "fr": {
+      "description": "Gardez et échangez les symboles pour relier lignes, colonnes ou voisins. Gagnez des étoiles et rejouez les douze chapitres avec la même graine."
+    },
+    "de": {
+      "description": "Halte und tausche Zeichen für Reihen, Spalten oder Nachbarpaare. Sammle Sterne und spiele zwölf Kapitel mit demselben Seed erneut."
+    },
+    "es": {
+      "description": "Reserva e intercambia símbolos para conectar filas, columnas o vecinos. Gana estrellas y repite los doce capítulos con la misma semilla."
+    },
+    "pt-BR": {
+      "description": "Guarde e troque símbolos para ligar linhas, colunas ou vizinhos. Ganhe estrelas e repita os doze capítulos com a mesma semente."
+    }
+  }
+}

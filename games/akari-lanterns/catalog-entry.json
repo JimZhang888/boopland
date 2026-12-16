@@ -1,38 +1,38 @@
 {
   "title": "灯影方格",
-  "description": "把纸灯放进方格，照亮每一片夜色。24 道原创灯光谜题，慢慢推敲，随时续玩。",
+  "description": "沿横竖光路放纸灯，绕过隔墙照亮每一格。60 关和每日一题，可试填、逐步推理与复盘。",
   "path": "./games/akari-lanterns/index.html",
   "category": "益智",
-  "color": "#fcf2df",
+  "color": "#fcf0db",
   "locales": {
     "en": {
       "title": "Lantern Squares",
-      "description": "Place paper lanterns and light every square. Explore 24 original light puzzles, with notes, hints and saved progress."
+      "description": "Light every square around the walls. Try ideas, follow deductions and replay moves in 60 puzzles plus a daily challenge."
     },
     "ja": {
       "title": "灯りのマス目",
-      "description": "紙の灯りを置いて、すべての白マスを照らそう。全24問のオリジナルパズル。メモとヒントを使って、いつでも続きから。"
+      "description": "壁を避けて縦横の光ですべてのマスを照らそう。全60問と日替り問題。仮置き、段階ヒント、手順の再生も。"
     },
     "ko": {
       "title": "등불 격자",
-      "description": "종이 등불을 놓아 모든 흰 칸을 밝혀요. 24개의 창작 퍼즐을 메모와 힌트로 풀고, 언제든 이어 하세요."
+      "description": "벽을 피해 가로세로 빛으로 모든 칸을 밝혀요. 60문제와 오늘의 문제에 가정, 단계별 힌트와 복기를 지원해요."
     },
     "fr": {
       "title": "Cases lumineuses",
-      "description": "Posez des lanternes de papier pour éclairer chaque case. 24 grilles originales, avec notes, indices et sauvegarde."
+      "description": "Éclairez chaque case entre les murs. 60 grilles et un défi quotidien avec essais, indices pas à pas et relecture."
     },
     "de": {
       "title": "Laternenraster",
-      "description": "Setze Papierlaternen und erhelle jedes Feld. 24 eigene Lichträtsel mit Notizen, Tipps und gespeichertem Fortschritt."
+      "description": "Erhelle alle Felder zwischen den Mauern. 60 Rätsel und ein Tagesrätsel mit Probezügen, Tipps und Rückblick."
     },
     "es": {
       "title": "Cuadrícula de faroles",
-      "description": "Coloca faroles de papel e ilumina cada casilla. 24 puzles originales con notas, pistas y progreso guardado."
+      "description": "Ilumina cada casilla entre muros. 60 niveles y un reto diario con pruebas, pistas paso a paso y repaso de jugadas."
     },
     "pt-BR": {
       "title": "Grade de lanternas",
-      "description": "Coloque lanternas de papel e ilumine cada casa. 24 desafios originais com notas, dicas e progresso salvo."
+      "description": "Ilumine cada casa entre muros. 60 fases e um desafio diário com testes, dicas passo a passo e revisão de jogadas."
     }
   },
-  "cover": "./games/akari-lanterns/cover-play.webp"
+  "cover": "./games/akari-lanterns/cover-art-v2.webp"
 }

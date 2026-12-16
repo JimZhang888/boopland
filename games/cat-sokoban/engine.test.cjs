@@ -20,6 +20,7 @@ function solve(rows, limit = 200000) {
     if ('$*'.includes(ch)) initialBoxes.push(cell);
     if ('@+'.includes(ch)) initialPlayer = cell;
   }));
+  const tiles = rows.join("");
   const offsets = [{ d: -width, s: 'U' }, { d: 1, s: 'R' }, { d: width, s: 'D' }, { d: -1, s: 'L' }];
   const safe = new Set(goals), reverse = [...goals];
   for (let i = 0; i < reverse.length; i++) for (const { d } of offsets) {
@@ -43,7 +44,14 @@ function solve(rows, limit = 200000) {
     if (seen.has(key)) continue;
     seen.add(key);
     for (const box of node.boxes) for (const { d, s } of offsets) {
-      const next = box + d;
+      let next = box + d;
+      function free(p) {
+        const arrow = '^>v<'.indexOf(tiles[p]);
+        return floor.has(p) && !tunnels.has(p) && (arrow < 0 || offsets[arrow].d === d)
+          && (node.opened || !gates.has(p)) && !node.boxes.includes(p);
+      }
+      if (!free(next)) continue;
+      while (tiles[next] === '~' && free(next + d)) next += d;
       if (!paths.has(box - d) || !safe.has(next) || (!node.opened && gates.has(next)) || node.boxes.includes(next)) continue;
       queue.push({ boxes: node.boxes.map(cell => cell === box ? next : cell), player: box, route: node.route + paths.get(box - d) + s, pushes: node.pushes + 1, opened: node.opened || bells.has(next) });
     }
@@ -192,7 +200,7 @@ test('bells latch gates only for crates; undo and replay restore the latch', () 
 });
 
 test('advanced bell puzzles require the mechanism or reward it with fewer pushes', () => {
-  for (let index = 18; index < maps.length; index++) {
+  for (let index = 18; index < 24; index++) {
     const noBell = solve(maps[index].rows.map(row => row.replaceAll('!', ' ')));
     assert.ok(!noBell || noBell.pushes > maps[index].par, 'Bell must matter in level ' + (index + 1));
   }
@@ -206,12 +214,64 @@ test('secret passage is essential and the settled crate must move in level 21', 
   assert.equal(borrowed, true); assert.equal(state.won, true);
 });
 
+test('an ice push can stop behind another crate, ring a bell, and rewind', () => {
+  const board = E.parse(['##########','#@$~~$ ..#','##########']);
+  const s=E.create(board);
+  assert.ok(E.move(s,'right').pushed);
+  assert.deepEqual(s.boxes,[14,15]); assert.equal(s.pushes,1);
+  assert.equal(E.move(s,'right').pushed,false);
+  while(E.undo(s)) {}
+  assert.deepEqual(s,E.create(board));
+  const bell = E.create(E.parse(['##########','#@$~~!= .#','##########']));
+  assert.ok(E.move(bell,'right').opened);
+  assert.ok(E.undo(bell));assert.equal(bell.gateOpen,false);
+});
+
+test('arrows restrict only crate entry, including a slide', () => {
+  const blocked=E.create(E.parse(['########','#@$< . #','########']));
+  assert.equal(E.move(blocked,'right').moved,false);
+  const slide=E.create(E.parse(['########','#@$~< .#','########']));
+  E.move(slide,'right');assert.deepEqual(slide.boxes,[11]);
+  const walk=E.create(E.parse(['########','#@< $. #','########']));
+  assert.equal(E.move(walk,'right').moved,true);
+  const turn=E.create(E.parse(['#######','#  .  #','#@$>  #','#     #','#######']));
+  for(const d of ['right','down','right','up']) E.move(turn,d);
+  assert(turn.won);
+});
+
+test('warning predicts a deadlock before pushing and leaves the board unchanged', () => {
+  const s=E.replay(E.parse(maps[0].rows),'URD');
+  assert.deepEqual(E.risks(s),[{direction:'down',to:38}]);
+  assert.equal(E.serialize(s),'URD');
+  E.move(s,'down'); assert(E.deadlocked(s)); assert(E.solve(s).dead);
+  E.undo(s); assert(E.solve(s).route);
+  assert.equal(E.solve(s,0).limit,true);
+});
+
+test('each distinct daily layout has an independently proven optimum', () => {
+  const layouts=new Set(maps.map(m=>m.rows.join('/')));
+  for (let i=0;i<365;i++) {
+    const m=maps.daily(i), key=m.rows.join('/');
+    assert(!layouts.has(key)); layouts.add(key);
+    const answer=solve(m.rows);
+    assert.equal(answer.pushes,m.par);
+    const level=E.parse(m.rows);
+    assert.equal(E.solve(E.create(level)).pushes,m.par);
+    assert(E.replay(level,answer.route).won);
+    assert.deepEqual(maps.daily(i+365).rows,m.rows);
+  }
+});
+
 for (const [index, map] of maps.entries()) test(`level ${index + 1}: ${map.id} is solvable and undoable`, () => {
   const solution = solve(map.rows);
   assert.ok(solution, 'Every shipped level must have a proven solution.');
   const level = E.parse(map.rows), state = E.create(level);
   const directions = { U: 'up', R: 'right', D: 'down', L: 'left' };
+  const hint = E.solve(state);
+  assert.equal(hint.pushes,solution.pushes);
+  assert.ok(E.replay(level,hint.route).won);
   for (const letter of solution.route) {
+    assert.ok(!E.risks(state).some(r => r.direction === directions[letter]));
     assert.equal(E.move(state, directions[letter]).moved, true);
     assert.equal(E.deadlocked(state), false, 'A solvable route must not trigger a false deadlock.');
   }

@@ -13,13 +13,15 @@
   <main class="game-shell">
     <header class="topbar">
       <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
-      <div class="brand"><span class="edition" aria-hidden="true">KAKURO / 09</span><h1 data-i18n="pencilKakuro.title">铅笔数和</h1></div>
+      <div class="brand"><span class="edition" aria-hidden="true">KAKURO</span><h1 data-i18n="pencilKakuro.title">铅笔数和</h1></div>
+      <button id="daily" data-i18n-label="pencilKakuro.daily" data-i18n-title="pencilKakuro.daily"><span id="today"></span><span data-i18n="pencilKakuro.daily"></span></button>
       <button id="help" class="icon-button" data-i18n-label="pencilKakuro.help" data-i18n-title="pencilKakuro.help">?</button>
       <button id="menu" class="icon-button" data-i18n-label="pencilKakuro.menu" data-i18n-title="pencilKakuro.menu">···</button>
     </header>
     <div class="meta">
       <button id="library" class="puzzle-button"><span id="puzzle-label"></span><span aria-hidden="true">⌄</span></button>
       <span id="route-progress" class="route-label" hidden></span>
+      <button id="flow" aria-pressed="false"></button>
       <span id="progress" class="progress"></span>
       <time id="clock">00:00</time>
       <button id="pause" class="pause-button" data-i18n-label="pencilKakuro.pause" data-i18n-title="pencilKakuro.pause"><span aria-hidden="true">Ⅱ</span></button>
@@ -29,8 +31,8 @@
         <div class="board-paper"><div id="board" class="board" role="group" data-i18n-label="pencilKakuro.boardLabel"></div></div>
       </section>
       <aside class="tools">
-        <div class="margin-doodle" aria-hidden="true"><img src="ruler.webp" alt=""><span data-i18n="pencilKakuro.margin">一格一格，把线索连起来。</span></div>
-        <div class="run-inspector"><div id="across-info" class="run-info"></div><div id="down-info" class="run-info"></div></div>
+        <div class="margin-doodle" aria-hidden="true"><div id="buddy"></div><img src="ruler.webp" alt=""><span data-i18n="pencilKakuro.margin">一格一格，把线索连起来。</span></div>
+        <div class="run-inspector"><button id="across-info" class="run-info"></button><button id="down-info" class="run-info"></button><button id="filter" data-i18n="pencilKakuro.filter"></button></div>
         <div id="keypad" class="keypad" role="group" data-i18n-label="pencilKakuro.keypadLabel"></div>
         <div class="toolbar">
           <button id="notes" aria-pressed="false"><span aria-hidden="true">✎</span><span data-i18n="pencilKakuro.notes">笔记</span></button>
@@ -49,6 +51,33 @@
     <div id="dialog-actions" class="dialog-actions"></div>
     <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
   </dialog>
+  <template id="mascot">
+    <svg viewBox="0 0 146 108" class="mascot" fill="none" stroke="#705336" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path fill="#9a642d" opacity=".17" stroke="none" d="M12 99Q74 90 137 99Q123 110 12 99"/>
+      <path fill="#eab76e" d="M48 74Q29 71 23 55Q17 41 26 42C41 41 27 59 49 56"/>
+      <path fill="#f6cd87" d="M39 88Q28 69 44 55Q31 48 40 25L43 8Q46 2 63 17Q78 13 91 18Q108 3 110 10L112 32Q118 51 100 62Q110 75 99 93Q64 100 39 88Z"/>
+      <path fill="#ee9984" stroke-width="1" d="M47 22L48 13L56 19M98 21L106 15L106 26"/>
+      <path fill="#fff1d6" stroke="none" d="M52 50Q61 31 74 44Q88 33 98 48Q106 55 92 64Q101 78 91 92L53 90Q45 79 57 61Z"/>
+      <path stroke="#c08444" stroke-width="3" d="M69 18l1 7m6-8-1 11m7-10-1 6M39 35l6 3m-7 3 5 2m68-8-5 3m6 3-5 2"/>
+      <g class="eyes" fill="#563f2b"><ellipse cx="57" cy="40" rx="2" ry="3"/><ellipse cx="91" cy="40" rx="2" ry="3"/></g>
+      <path class="smile" d="M52 41q4-7 10-1m24 0q6-6 10 1"/>
+      <path d="M71 45l3 2 3-2zm3 2q-1 6-6 4m6-4q1 6 6 4"/>
+      <path stroke="#dd7b60" opacity=".56" stroke-width="4" d="M49 48l7 1m38 0 6-1"/>
+      <path stroke-width="1" d="M34 42l11 2m-10 7 10-2m60-5 11-3m-11 7 10 3"/>
+      <path fill="#83a16c" d="M47 59Q72 71 101 59L97 69Q75 80 48 67Z"/>
+      <g class="pencil" transform="rotate(-15 84 84)">
+        <path fill="#f4bf54" d="M17 77H123V90H17Z"/>
+        <path stroke="#fff0a4" stroke-width="3" d="M22 81H121"/>
+        <path fill="#ffe3ad" d="M17 77L1 84 17 90Q23 89 19 84Q24 78 17 77Z"/>
+        <path fill="#634e37" d="M8 82L2 84 8 86Z"/>
+        <path fill="#ea8979" d="M121 77H134Q141 83 135 90H121Z"/>
+        <path fill="#ede7c9" d="M115 77V90H123V77Z"/><path stroke-width="1" d="M118 78V89"/>
+      </g>
+      <path fill="#fff0ce" d="M43 85Q47 74 58 78C69 84 56 101 46 97Q39 95 43 85ZM88 75Q93 64 103 69C112 74 104 85 98 86Q86 88 88 75Z"/>
+      <path stroke-width="1" d="M47 96l1-5m4 5 1-5m40-6 1-5m5 4 1-5"/>
+      <path class="spark" stroke="#b77a22" d="M119 14q10-1 10-11 0 10 9 11-9 1-9 10-1-9-10-10Z"/>
+    </svg>
+  </template>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>

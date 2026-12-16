@@ -5,7 +5,7 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
-const root=__dirname, shots=path.join(root,'verification');
+const root=__dirname, shots=process.env.LADDER_QA || path.join(root,'verification');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 class CDP {
   constructor(ws){this.ws=ws;this.id=0;this.pending=new Map();this.events=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=this.pending.get(m.id);this.pending.delete(m.id);if(m.error)p.reject(new Error(JSON.stringify(m.error)));else p.resolve(m.result);}else this.events.push(m);});}
@@ -14,7 +14,7 @@ class CDP {
 }
 async function main(){
   await fs.mkdir(shots,{recursive:true});
-  const profile=await fs.mkdtemp(path.join(root,'.chrome-test-'));
+  const profile=await fs.mkdtemp(path.join(shots,'.chrome-test-'));
   const browser=spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
   let cdp;
   try {
@@ -49,11 +49,23 @@ async function main(){
     const witnesses=require('./verification/solutions.json'), E=require('./engine'),levels=require('./levels');
     const actionKeys={L:['ArrowLeft','ArrowLeft'],R:['ArrowRight','ArrowRight'],U:['ArrowUp','ArrowUp'],D:['ArrowDown','ArrowDown'],Z:['z','KeyZ'],X:['x','KeyX']};
     await click('[data-command="retry"]');let held=null;
-    for(let polls=0;polls<4500;polls++){
-      const run=await get();if(run.state.status==='won')break;assert.equal(run.state.status,'running','real keyboard replay must survive');
-      const needed=actionKeys[witnesses[0].trace[run.state.tick]]||null;
-      if(needed?.[0]!==held?.[0]){if(held)await cdp.call('Input.dispatchKeyEvent',{type:'keyUp',key:held[0],code:held[1]});if(needed)await cdp.call('Input.dispatchKeyEvent',{type:'keyDown',key:needed[0],code:needed[1]});held=needed;}
-      await sleep(10);
+    // Turn at actual waypoints. A delayed CDP packet should not permanently
+    // desynchronise all subsequent inputs from the live, unmodified clock.
+    const started=Date.now();
+    for(const leg of 'L1 R21 L3 U11 L1 R21 L17 U7 R21 L1 R3 U3 L1 R21 L11 U1'.split(' ')){
+      const axis='LR'.includes(leg[0])?'x':'y',goal=Number(leg.slice(1));
+      for(;;){
+        const run=await get();if(run.state.status==='won')break;
+        assert.equal(run.state.status,'running','real keyboard replay must survive');
+        assert.ok(Date.now()-started<45000,'keyboard timeout on '+leg);
+        const current=run.state.player[axis];if(current===goal)break;
+        const needed=actionKeys[axis==='x'?(goal>current?'R':'L'):(goal>current?'D':'U')];
+        if(needed[0]!==held?.[0]){
+          if(held)await cdp.call('Input.dispatchKeyEvent',{type:'keyUp',key:held[0],code:held[1]});
+          await cdp.call('Input.dispatchKeyEvent',{type:'keyDown',key:needed[0],code:needed[1]});held=needed;
+        }
+        await sleep(10);
+      }
     }
     if(held)await cdp.call('Input.dispatchKeyEvent',{type:'keyUp',key:held[0],code:held[1]});
     assert.equal((await get()).modal,'won');assert.deepEqual((await get()).completed,[1]);await click('[data-command="next"]');assert.equal((await get()).state.level,2);await click('#pause');
@@ -88,7 +100,7 @@ async function main(){
     let lost=E.step(E.createState(levels[0]),'left');for(let i=0;i<1000&&lost.status==='running';i++)lost=E.step(lost,'wait');assert.equal(lost.status,'lost');await loadSaved(lost);await click('[data-command="continueJourney"]');assert.equal((await get()).modal,'lost');await click('[data-command="rescue"]');s=await get();assert.equal(s.state.gold.length,lost.gold.length);assert.equal(s.state.rescues,1);assert.ok(s.state.player.shield>0);await click('#pause');
     const lastWitness=witnesses.find(w=>w.level===20),decode={L:'left',R:'right',U:'up',D:'down','.':'wait',Z:'digLeft',X:'digRight'};
     let nearWin=E.createState(levels[19]);for(const code of lastWitness.trace.slice(0,-1))nearWin=E.step(nearWin,decode[code]);await loadSaved(nearWin,Array.from({length:19},(_,i)=>i+1));await click('[data-command="continueJourney"]');
-    const finalKey=actionKeys[lastWitness.trace.at(-1)];if(finalKey)await key(...finalKey,180);else await sleep(180);assert.equal((await get()).modal,'complete');assert.equal((await get()).completed.length,20);
+    const finalKey=actionKeys[lastWitness.trace.at(-1)];if(finalKey)await key(...finalKey,180);else await sleep(180);assert.equal((await get()).modal,'won');assert.equal((await get()).completed.length,20);
     await click('[data-command="retry"]');assert.equal((await get()).state.level,20);assert.equal((await get()).state.gold.length,16);await click('#pause');
     await cdp.call('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});await click('[data-command="resume"]');await sleep(70);const lastShot=await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(shots,'level-20.png'),Buffer.from(lastShot.data,'base64'));await click('#pause');
     // Corrupted and unavailable storage must not prevent a new game.
@@ -96,14 +108,14 @@ async function main(){
     await cdp.call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{get(){throw new Error("test storage blocked")}})'});
     await load();assert.equal((await get()).canSave,false);await click('[data-command="start"]');await key('ArrowRight','ArrowRight',250);assert.ok((await get()).state.player.x>2,'storage unavailable still plays');
     const errors=cdp.events.filter(e=>e.method==='Runtime.exceptionThrown');assert.deepEqual(errors,[],'no browser exceptions');
-    const report={passed:true,mode:'isolated headless Chrome via CDP',entry:'file://',viewports:results,languages,checks:['real keyboard movement','treasure pickup','pause clock freeze','restart single animation loop','reload resume','hint dialog','real touch hold','real keyboard dig, fall into pit, climb and move to safety','complete level 1 via real keyboard events','next level unlock','all eight languages and return-link language','death and loot-preserving continue UI from engine snapshot','level 20 campaign completion UI from engine snapshot','corrupt save fallback','blocked storage fallback'],consoleErrors:errors.length};
+    const report={passed:true,mode:'isolated headless Chrome via CDP',entry:'file://',viewports:results,languages,checks:['real keyboard movement','treasure pickup','pause clock freeze','restart single animation loop','reload resume','hint dialog','real touch hold','real keyboard dig, fall into pit, climb and move to safety','complete level 1 via real keyboard events','next level unlock','all eight languages and return-link language','death and loot-preserving continue UI from engine snapshot','level 20 completion UI from engine snapshot','corrupt save fallback','blocked storage fallback'],consoleErrors:errors.length};
     await fs.writeFile(path.join(shots,'browser-results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
   } finally {
     if(cdp){try{await cdp.call('Browser.close');}catch{}cdp.ws.close();}
     // Only this process and its own freshly-created profile are cleaned up.
     if(browser.exitCode===null)await Promise.race([new Promise(r=>browser.once('exit',r)),sleep(3000)]);
     if(browser.exitCode===null)browser.kill();
-    const full=path.resolve(profile);if(full.startsWith(path.resolve(root)+path.sep)&&path.basename(full).startsWith('.chrome-test-'))await fs.rm(full,{recursive:true,force:true,maxRetries:5,retryDelay:200}).catch(()=>{});
+    const full=path.resolve(profile);if(full.startsWith(path.resolve(shots)+path.sep)&&path.basename(full).startsWith('.chrome-test-'))await fs.rm(full,{recursive:true,force:true,maxRetries:5,retryDelay:200}).catch(()=>{});
   }
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

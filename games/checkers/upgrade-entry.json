@@ -1,0 +1,26 @@
+{
+  "description": "连跳升王，解每日残局。挑战三档电脑或双人换色杯赛，逐手复盘。",
+  "locales": {
+    "en": {
+      "description": "Chain jumps and crown kings. Solve daily endings, play three AI levels or swap colors in a local cup. Review each move."
+    },
+    "ja": {
+      "description": "連続取りでキングへ。今日の終盤問題、3段階のAI、色を交替する二人杯と棋譜再生。"
+    },
+    "ko": {
+      "description": "연속 잡기로 킹이 되세요. 오늘의 끝내기, 세 단계 AI와 색을 바꾸는 2인 대회, 한 수씩 복기를 즐기세요."
+    },
+    "fr": {
+      "description": "Enchaînez les prises. Finale du jour, trois niveaux d’IA, coupe à deux en alternant les couleurs et revue des coups."
+    },
+    "de": {
+      "description": "Springe zur Dame. Löse Tagesrätsel, spiele gegen drei KI-Stufen oder zu zweit mit Farbwechsel und prüfe jeden Zug."
+    },
+    "es": {
+      "description": "Encadena saltos y corona. Final diario, tres niveles de IA, copa a dos con cambio de color y repaso jugada a jugada."
+    },
+    "pt-BR": {
+      "description": "Emende saltos e faça damas. Final diário, três níveis de IA, copa a dois com troca de cores e revisão lance a lance."
+    }
+  }
+}

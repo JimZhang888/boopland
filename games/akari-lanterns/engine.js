@@ -99,16 +99,25 @@
     return {...fresh,cells:value.cells.slice(),history,moves:safeInt(value.moves)?value.moves:0,
       hints:safeInt(value.hints)?value.hints:0,seconds:safeInt(value.seconds,31536000)?value.seconds:0};
   }
+  function restoreSession(level,value){
+    const s=restoreState(level,value);
+    if(value?.trial && value.id===level.id && validCells(level,value.cells) &&
+        value.trial.id===level.id && validCells(level,value.trial.cells) &&
+        safeInt(value.trial.moves) && value.trial.moves<=s.moves){
+      s.trial=restoreState(level,value.trial);
+    }
+    return s;
+  }
   function restoreProgress(levels, raw) {
     let data;
     try { data=typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { data=null; }
     const sessions=levels.map(level => createState(level));
     const base={version:1,current:0,completed:[],sessions};
     if (!data || data.version !== 1) return base;
-    if (Array.isArray(data.sessions)) levels.forEach((level,i) => { sessions[i]=restoreState(level,data.sessions[i]); });
+    if (Array.isArray(data.sessions)) levels.forEach((level,i) => { sessions[i]=restoreSession(level,data.sessions[i]); });
     base.current=Number.isInteger(data.current) && data.current>=0 && data.current<levels.length ? data.current : 0;
     base.completed=Array.isArray(data.completed) ? [...new Set(data.completed.filter(id => levels.some(level => level.id === id)))] : [];
     return base;
   }
-  return Object.freeze({EMPTY,LAMP,NOTE,parse,analyze,validCells,validateSolution,createState,setCell,toggle,undo,restart,hint,restoreState,restoreProgress});
+  return Object.freeze({EMPTY,LAMP,NOTE,parse,analyze,validCells,validateSolution,createState,setCell,toggle,undo,restart,hint,restoreState,restoreSession,restoreProgress});
 });

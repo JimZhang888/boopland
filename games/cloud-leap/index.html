@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="cloudLeap.pageTitle">云间来信 · 跳一跳 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/illustrated-play.css">
-  <link rel="stylesheet" href="style.css?v=20261213-3">
+  <link rel="stylesheet" href="style.css?v=20261216-1">
   <main class="app">
     <header class="header">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
@@ -29,25 +29,28 @@
         <button id="restart" class="icon-button restart" data-i18n-label="cloudLeap.restart" data-i18n-title="cloudLeap.restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 7M4 3v6h6"/></svg></button>
       </div>
       <canvas id="game" tabindex="0" data-i18n-label="cloudLeap.canvas" data-i18n="cloudLeap.canvas">跳一跳游戏区：按住空格或触摸蓄力，松开跳跃。</canvas>
-      <div class="scene-caption" data-i18n="cloudLeap.scene">雾隐之森</div>
+      <div id="weather" hidden></div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
-      <div class="first-hint" id="first-hint" data-i18n="cloudLeap.firstHint">蹲得越低，跳得越远</div>
-      <div class="game-bottom"><span aria-hidden="true">✧</span><span data-i18n="cloudLeap.note">每一个小小的勇敢，都有风接住。</span><span aria-hidden="true">✧</span></div>
-      <div class="overlay" id="overlay" hidden>
+      <div class="first-hint" id="first-hint">蹲得越低，跳得越远</div>
+      <div id="post-status" class="game-bottom"></div>
+      </section>
+    <div class="overlay" id="overlay" hidden>
         <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           <div class="modal-flower" aria-hidden="true">✿</div><div class="eyebrow" id="modal-eyebrow"></div><h2 id="modal-title"></h2><div id="modal-content"></div><button class="primary" id="modal-action"></button><p class="modal-foot" id="modal-foot"></p>
         </section>
       </div>
-    </section>
     <section class="controls" data-i18n-label="cloudLeap.controls">
-      <p class="instruction" data-i18n="cloudLeap.inputHint">鼠标 / 触屏 / 空格</p>
-      <div class="jump-control"><button id="jump" class="jump-button"><span aria-hidden="true">↟</span><span id="jump-label">按住蓄力 · 松开起跳</span></button></div>
-      <p class="instruction" data-i18n="cloudLeap.bonusHint">落在花心，收获额外分数</p>
+      <button id="book" class="paper"><svg viewBox="0 0 40 32" fill="none" stroke="#82593c" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path fill="#fff3cf" d="M3 7L35 3L38 25L6 29Z"/><path d="M4 7L21 17L35 4M6 29L18 16M38 25L23 15"/><circle cx="21" cy="17" r="4" fill="#de8158"/></svg><span data-i18n="cloudLeap.book">邮路簿</span></button>
+      <div class="jump-control" id="jump-wrap"><button id="jump" class="jump-button"><span aria-hidden="true">↟</span><span id="jump-label">按住蓄力 · 松开起跳</span></button></div>
+      <div id="review-controls" hidden><button id="prev" class="paper" data-i18n-label="cloudLeap.prev">‹</button><button id="train" class="primary" data-i18n="cloudLeap.train">练这一跳</button><button id="next" class="paper" data-i18n-label="cloudLeap.next">›</button></div>
+      <p class="instruction" id="tip"></p>
     </section>
   </main>
   <script src="../../i18n.js"></script>
-  <script src="translations.js?v=20261212-2"></script>
+  <script src="translations.js?v=20261216-1"></script>
   <script src="physics.js"></script>
-  <script src="game.js?v=20261213-3"></script>
+  <script src="routes.js?v=20261216-1"></script>
+  <script src="post-art.js?v=20261216-1"></script>
+  <script src="game.js?v=20261216-1"></script>
 </body>
 </html>

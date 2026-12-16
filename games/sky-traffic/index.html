@@ -19,6 +19,7 @@
     <header class="topbar">
       <a class="icon back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↶</a>
       <div class="brand"><h1 data-i18n="sky.title">Cloud Harbour</h1><span id="shift-name"></span></div>
+      <button class="icon" id="menu" data-i18n-label="sky.menu">☷</button>
       <button class="icon" id="pause" data-i18n-label="sky.pause">Ⅱ</button>
       <button class="icon tempo" id="tempo" data-i18n-label="sky.tempo">1×</button>
       <button class="icon" id="help" data-i18n-label="sky.help">?</button>
@@ -31,13 +32,22 @@
     <section class="workspace">
       <div class="map-wrap" id="map-wrap">
         <canvas id="map" tabindex="0" data-i18n-label="sky.mapLabel"></canvas>
+        <div class="chart-note"><img src="pip.svg" alt=""><div><b id="chart-title"></b><span id="tip"></span></div></div>
         <div id="pause-tag" class="pause-tag" data-i18n="sky.paused"></div>
-        <div class="map-key"><span class="key-line"></span><span data-i18n="sky.planned"></span><span class="key-line old"></span><span data-i18n="sky.previous"></span><span class="key-line flown"></span><span data-i18n="sky.trail"></span></div>
+        <div class="map-key"><i id="elapsed"></i><span class="key-line"></span><span data-i18n="sky.planned"></span><span class="key-line old"></span><span data-i18n="sky.previous"></span><span class="key-line flown"></span><span data-i18n="sky.trail"></span></div>
       </div>
-      <aside class="flight-board"><h2 data-i18n="sky.flightBoard"></h2><div id="flights"></div><div class="board-note" data-i18n="sky.boardNote"></div></aside>
+      <aside class="flight-board"><h2 data-i18n="sky.flightBoard"></h2><div id="flights"></div><div class="board-note"><img src="pip.svg" alt=""><span id="advice"></span></div></aside>
     </section>
     <footer class="console">
       <div class="selection"><strong id="selected"></strong><span id="detail"></span></div>
+      <div id="timeline" hidden>
+        <output id="ahead"></output><input type="range" id="scrub" data-i18n-label="sky.forecast" min="0" value="0">
+      </div>
+      <div class="tools">
+        <button id="undo" data-i18n-label="sky.undo">↶</button>
+        <button id="forecast" aria-pressed="false" data-i18n="sky.forecast"></button>
+        <button id="jump" data-i18n="sky.jump"></button>
+      </div>
       <div class="commands">
         <button id="runway-a" class="runway-button" data-i18n-label="sky.landA">↘ A</button>
         <button id="runway-b" class="runway-button" data-i18n-label="sky.landB">↘ B</button>
@@ -52,7 +62,7 @@
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
       <header class="dialog-head"><span class="eyebrow" id="dialog-eyebrow"></span><h2 id="dialog-title"></h2></header>
       <div class="dialog-body" id="dialog-body"></div>
-      <footer class="dialog-actions"><a class="icon" href="../../games.html" data-i18n-label="common.back">↶</a><button id="secondary"></button><button class="primary" id="primary"></button></footer>
+      <footer class="dialog-actions"><a class="icon" href="../../games.html" data-i18n-label="common.back">↶</a><button id="other" hidden></button><button id="secondary"></button><button class="primary" id="primary"></button></footer>
     </section>
   </div>
 </body>

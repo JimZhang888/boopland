@@ -1,5 +1,7 @@
 (function () {
   'use strict';
+  // The shared loader owns retry if a prerequisite fails to download.
+  if (!window.SkyTraffic || !window.BooplandI18n || !window.SkyLocales) return;
   const airport = Object.create(null);
   if (typeof Image === 'function') {
     for (const key of 'windsock tower airfield'.split(' ')) {
@@ -16,49 +18,170 @@
   const SAVE_KEY = 'boopland-sky-traffic-v1';
   let state, restored = false, storageNote = '', selected = null, editing = null, modal = '', previousPause = true;
   let preview = [], pointer = null, scale = 1, dirty = true, notice = '', noticeUntil = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = $('map'), ctx = canvas.getContext('2d');
+  const SIDE = SAVE_KEY+'-sortie', BOOK = SAVE_KEY+'-book';
+  let main, side, forecast, oldTap, returnTo, undo = [], track = [], review = [], labels = [];
+  const records = {};
+  function today() {
+    const d = new Date();
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  }
+  function read(key) {
+    const raw = localStorage.getItem(key);
+    const journal = raw && E.deserialize(raw);
+    if (raw && (!journal || !!journal.sortie !== (key === SIDE))) { storageNote = 'saveBroken'; return null; }
+    return journal;
+  }
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    state = raw ? E.deserialize(raw) : null;
+    main = read(SAVE_KEY);
+    side = read(SIDE);
+    state = localStorage.getItem(BOOK+'-active') === SIDE && side || main;
     restored = !!state;
-    if (raw && !state) storageNote = 'saveBroken';
-  } catch { storageNote = 'saveUnavailable'; }
-  if (!state) state = E.newCampaign(Date.now() >>> 0);
+    const data = JSON.parse(localStorage.getItem(BOOK) || '{}');
+    for (const [key,value] of Object.entries(data || {})) {
+      if (/^(theme[012]|daily\d{1,8})$/.test(key) && Number.isInteger(value) && value > 0 && value < 1000) records[key] = value;
+    }
+  } catch (e) { storageNote = e instanceof SyntaxError ? 'saveBroken' : 'saveUnavailable'; }
+  main ||= E.newCampaign(Date.now() >>> 0);
+  state ||= main;
+  const recordKey = t => t.mode + t.index;
+  const shiftName = s => !s.sortie ? t('shift'+s.shift) : s.sortie.mode === 'practice' ?
+    t('practice') + ' · ' + t('shift'+s.shift) :
+    (s.sortie.mode === 'daily' ? t('daily') + ' · ' : '') + t('theme'+s.sortie.theme);
+  const goalLine = s => E.score(s)?.goals.map(([k,done]) => (done ? '✓ ' : '○ ')+t(k)).join('  ·  ');
   const time = n => Math.floor(Math.max(0, n) / 60).toString().padStart(2, '0') + ':' + Math.floor(Math.max(0, n) % 60).toString().padStart(2, '0');
   const chosen = () => E.aircraft(state, selected);
   function save() {
-    try { localStorage.setItem(SAVE_KEY, E.serialize(state)); }
-    catch { storageNote = 'saveUnavailable'; }
+    if (state.sortie) side = state; else main = state;
+    try {
+      const key = state.sortie ? SIDE : SAVE_KEY;
+      localStorage.setItem(key, E.serialize(state));
+      localStorage.setItem(BOOK+'-active',key);
+    } catch { storageNote = 'saveUnavailable'; }
   }
-  function message(key) { notice = key; noticeUntil = performance.now() + 4200; }
-  function select(id) { selected = id; editing = null; dirty = true; updateUI(); }
+  function saveBest() {
+    const score = E.score(state);
+    if (!score || state.status !== 'won') return;
+    const key = recordKey(state.sortie);
+    records[key] = Math.max(score.total, records[key] || 0);
+    for (const k of Object.keys(records)) if (k.startsWith('daily') && +k.slice(5) < today() - 30) delete records[k];
+    try { localStorage.setItem(BOOK,JSON.stringify(records)); } catch { storageNote = 'saveUnavailable'; }
+  }
+  function message(key) { notice = key; noticeUntil = performance.now() + 3200; }
+  function select(id) {
+    notice = '';
+    selected = id;
+    const p = chosen();
+    editing = p?.route.length && p.route.every(q => q.role === 'manual') ? id : null;
+    dirty = true; updateUI();
+  }
   function commit() { dirty = true; save(); updateUI(); }
+  function remember() {
+    notice = '';
+    if (state.paused) {
+      undo.push({journal:E.serialize(state), selected, editing});
+      if (undo.length > 24) undo.shift();
+    }
+  }
+  function project() {
+    forecast = E.simulate(state,true);
+    $('scrub').max = forecast.frames.length - 1;
+    $('scrub').value = forecast.issue?.frame ?? forecast.frames.length - 1;
+  }
+  function changed() {
+    if (forecast) project();
+    commit();
+  }
+  function resetTools() {
+    undo = []; forecast = null; pointer = oldTap = null; preview = []; notice = '';
+  }
   function togglePause() {
     if (modal || state.status !== 'playing') return;
+    if (state.paused) resetTools();
     state.paused = !state.paused; commit();
   }
   function commandRunway(id) {
     const p = chosen(); if (!p) return;
-    if (p.phase === 'queued') { if (!E.takeoff(state, p.id)) message('takeoffBlocked'); }
-    else if (p.kind === 'arrival') {
+    remember();
+    if (p.phase === 'queued') {
+      if (!E.takeoff(state, p.id)) { if (state.paused) undo.pop(); message('takeoffBlocked'); }
+    } else if (p.kind === 'arrival') {
       E.assignLanding(state, p.id, id, editing === p.id ? p.route.filter(q => q.role === 'manual') : []);
       editing = null;
     }
-    commit();
+    changed();
   }
-  $('pause').addEventListener('click', togglePause);
-  $('tempo').addEventListener('click', () => { state.rate = state.rate === 1 ? 2 : state.rate === 2 ? 4 : 1; commit(); });
-  $('help').addEventListener('click', () => { if (!modal) { previousPause = state.paused; state.paused = true; showDialog('help'); commit(); } });
-  $('runway-a').addEventListener('click', () => commandRunway('A'));
-  $('runway-b').addEventListener('click', () => commandRunway('B'));
-  for (const key of ['hold', 'clear']) $(key).addEventListener('click', () => { if (selected) { E.hold(state, selected); editing = null; commit(); } });
-  $('speed').addEventListener('click', () => { const p = chosen(); if (p) { E.setSpeed(state, p.id, (p.speedMode + 1) % 3); commit(); } });
+  function capture(s) {
+    if (track.length && s.time - track.at(-1).time < .16 && s.status === 'playing') return;
+    track.push(E.sample(s));
+    if (track.length > 64) track.shift();
+    if (s.status === 'lost' || s.warningActive) review = track.slice();
+  }
+  function finish() {
+    resetTools(); saveBest(); save(); showDialog('result');
+  }
+  $('scrub').oninput = () => { dirty = true; updateUI(); };
+  $('forecast').onclick = () => {
+    state.paused = true;
+    if (forecast) forecast = null; else project();
+    commit();
+  };
+  $('jump').onclick = () => {
+    resetTools();
+    capture(state);
+    const before = state.time, roster = state.planes.map(p => p.id);
+    const event = E.simulate(state,false,capture);
+    const completed = roster.filter(id=>!E.aircraft(state,id));
+    if (event.issue) message(event.issue.reason === 'close' ? 'near' : event.issue.reason);
+    else message({key:'jumped',n:Math.round(state.time - before),ids:completed.length ? '✓ '+completed.join(' + ')+' · ' : ''});
+    if (state.status !== 'playing') finish();
+    else commit();
+  };
+  $('undo').onclick = () => {
+    const old = undo.pop();
+    if (!old) return;
+    state = E.deserialize(old.journal);
+    selected = old.selected; editing = old.editing; notice = '';
+    changed();
+  };
+  $('pause').onclick = togglePause;
+  $('tempo').onclick = () => { state.rate = state.rate === 1 ? 2 : state.rate === 2 ? 4 : 1; commit(); };
+  function openPanel(name) {
+    if (!modal) {
+      previousPause = state.paused; state.paused = true; returnTo = '';
+      showDialog(name); commit();
+    }
+  }
+  $('menu').onclick = () => openPanel('menu');
+  $('help').onclick = () => openPanel('help');
+  $('runway-a').onclick = () => commandRunway('A');
+  $('runway-b').onclick = () => commandRunway('B');
+  for (const key of ['hold', 'clear']) $(key).onclick = () => {
+    if (selected) { remember(); E.hold(state, selected); editing = null; changed(); }
+  };
+  function changeSpeed(n) {
+    if (chosen()?.phase !== 'airborne') return;
+    remember(); E.setSpeed(state,selected,n); changed();
+  }
+  $('speed').onclick = () => changeSpeed((chosen().speedMode + 1) % 3);
   function statusOf(p) { return p.phase === 'airborne' && p.holding ? 'holding' : p.phase; }
   function updateUI() {
     document.title = t('title') + ' · Boopland';
-    $('shift-name').textContent = t('shift' + state.shift);
-    $('duty').textContent = t('duty', { n: state.shift + 1 });
-    $('progress').textContent = state.handled + ' / ' + E.SHIFTS[state.shift].count;
+    $('shift-name').textContent = shiftName(state);
+    $('duty').textContent = state.sortie ? time(state.time) : t('duty', { n: state.shift + 1 });
+    $('progress').textContent = state.handled + ' / ' + E.quota(state);
+    $('menu').title = t('menu');
+    $('undo').title = t('undo');
+    $('undo').disabled = !undo.length || !state.paused;
+    $('forecast').textContent = t(forecast ? 'backPlan' : 'forecast');
+    $('forecast').setAttribute('aria-pressed',String(!!forecast));
+    $('timeline').hidden = !forecast;
+    document.querySelector('.selection').hidden = !!forecast;
+    if (forecast) $('ahead').textContent = '+'+(forecast.frames[+$('scrub').value].time-state.time).toFixed(1)+'s';
+    $('chart-title').textContent = shiftName(state);
+    $('tip').textContent = $('advice').textContent = goalLine(state) || (state.shift===0 && !state.handled ? t('first') : t('boardNote'));
+    $('elapsed').textContent = time(state.time)+' · '+t('near')+' '+state.nearMisses;
     $('wave').textContent = t('wave', { n: state.wave });
     $('wind').textContent = t('wind', { arrow: state.wind.x < 0 ? '←' : '→', speed: Math.hypot(state.wind.x, state.wind.y).toFixed(1) });
     $('pause').textContent = state.paused ? '▶' : 'Ⅱ';
@@ -110,12 +233,21 @@
     $('speed').textContent = t(['slow', 'cruise', 'fast'][p ? p.speedMode : 0]);
     $('speed').title = t('speedLabel');
     $('hold').title = t('hold'); $('clear').title = t('clear');
-    let line = p ? t('routeHint') : t('selectHint'), alert = false;
-    if (storageNote === 'saveUnavailable') line = t(storageNote);
+    let line = goalLine(state) || (state.shift === 0 && state.wave === 1 && !state.handled ? t('first') : t('selectHint')), alert = false;
+    if (p) line = queued ? t('queuedHint',{exit:p.exit}) : p.route.length && editing !== selected ?
+      t('flyHint') : E.rings(state).length && state.sortie.stamps !== 3 && p.kind === 'arrival' ? t('ringHint') : t('routeHint');
     if (p && p.note === 'busy') line = t('busyNote');
     if (p && p.note === 'alignment') line = t('alignmentNote');
-    if (notice && performance.now() < noticeUntil) line = t(notice);
     if (state.warnings.length) { line = t('warning', state.warnings[0]); alert = true; }
+    if (forecast) {
+      const event = forecast.issue;
+      alert = !!event;
+      line = event ? '⚠ +' + (event.time-state.time).toFixed(1) + 's · ' + [...new Set(event.ids)].join(' × ') + ' · ' + t(event.reason === 'close' ? 'near' : event.reason)
+        : '✓ ' + t('predictOK',{n:forecast.handled}) + (E.rings(state).length ? ' · ✉ ' + [0,1,1,2][forecast.stamps] + '/2' : '');
+    }
+    if (notice && performance.now() < noticeUntil && !alert) {
+      line = notice.key ? t(notice.key,notice) : t(notice);
+    }
     $('message').textContent = line;
     $('message').classList.toggle('alert', alert);
   }
@@ -138,74 +270,193 @@
   }
   function closeDialog(resume = false) {
     modal = ''; $('overlay').hidden = true;
+    document.querySelector('.shell').inert = false;
     if (state.status === 'playing') state.paused = !resume;
+    if (resume) resetTools();
     canvas.focus({ preventScroll: true }); commit();
   }
-  function beginShift(retry = false) {
+  function beginShift(retry = false, pause = false) {
     if (retry) E.restart(state);
-    selected = null; editing = null; closeDialog(true);
+    selected = editing = null; track = []; review = []; resetTools();
+    capture(state);
+    closeDialog(!pause);
+  }
+  function switchTo(journal) {
+    save(); state = journal; restored = state.time > 0; state.paused = true;
+    selected = editing = null; track = []; review = []; resetTools(); save();
+    showDialog(state.status === 'playing' ? 'intro' : 'result');
+  }
+  function menu(body) {
+    const list = element('div','','missions');
+    function entry(name,detail,id,action) {
+      const btn = element('button');
+      btn.id = id;
+      btn.append(element('b',name),element('span',detail));
+      btn.onclick = action; list.append(btn);
+    }
+    entry(t('campaign'),shiftName(main)+' · '+main.handled+'/'+E.quota(main),'campaign',()=>switchTo(main));
+    if (side && side !== state) entry(t('continue'),shiftName(side),'resume-side',()=>switchTo(side));
+    function challenge(mode,index) {
+      const s = E.newSortie(mode,index);
+      const best = records[recordKey(s.sortie)];
+      const date = mode === 'daily' ? ' · ' + new Date(index * 86400000).toISOString().slice(5,10) : '';
+      entry(shiftName(s) + date + (best ? '  ★ '+best : ''), goalLine(s), mode === 'daily' ? mode : mode+index, () => switchTo(s));
+    }
+    challenge('daily',today());
+    for(let i=0;i<3;i++) challenge('theme',i);
+    body.append(element('p',t('short'),'small'),list,element('h3',t('practice')));
+    const row = element('div','','practice');
+    for(let i=0;i<6;i++) {
+      const b = element('button',(i+1)+' · '+t('shift'+i));
+      b.id = 'practice'+i;
+      b.onclick = () => switchTo(E.newSortie('practice',i));
+      row.append(b);
+    }
+    body.append(row);
+  }
+  function replay(body) {
+    const chart = element('canvas','','review-chart'), pen = chart.getContext('2d');
+    const ruler = element('input'), clock = element('output');
+    ruler.type = 'range'; ruler.id = 'replay'; ruler.setAttribute('aria-label',t('review'));
+    ruler.min = 0; ruler.max = review.length-1; ruler.value = ruler.max;
+    chart.width=900; chart.height=700;
+    body.append(chart,clock,ruler,element('p',t('replayTip'),'small'));
+    function paint() {
+      const data = review[+ruler.value], end = review.at(-1);
+      const ids = state.incident?.ids || end.planes.map(p=>p.id);
+      clock.textContent = (data.time-end.time).toFixed(1)+'s · '+ids.join(' / ');
+      pen.fillStyle='#d8e8dd'; pen.fillRect(0,0,900,700);
+      pen.lineWidth=1; pen.strokeStyle='#33706124';
+      for(let n=0;n<900;n+=50) {
+        pen.beginPath(); pen.moveTo(n,0); pen.lineTo(n,700); pen.moveTo(0,n); pen.lineTo(900,n); pen.stroke();
+      }
+      for (const q of state.runways) {
+        if(airport.airfield.naturalWidth) pen.drawImage(airport.airfield,445,q.y-64,305,129);
+      }
+      for (const q of end.planes.filter(a=>ids.includes(a.id))) {
+        pen.strokeStyle='#a74238';pen.lineWidth=4;pen.beginPath();pen.arc(q.x,q.y,28,0,Math.PI*2);pen.stroke();
+      }
+      for (const r of state.runways) {pen.fillStyle='#94a59a';pen.fillRect(510,r.y-14,166,28);}
+      for (const z of state.zones) {
+        pen.beginPath();pen.arc(z.x,z.y,z.r,0,Math.PI*2);pen.fillStyle='#d99e88';pen.fill();
+      }
+      for (const [i,p] of data.planes.entries()) {
+        const color = ['#a34e2b','#326384','#795981','#536832'][i];
+        pen.save();pen.globalAlpha=ids.includes(p.id)?1:.35;
+        pen.beginPath();pen.strokeStyle=color;pen.lineWidth=6;pen.lineCap='round';
+        for (const f of review.slice(0,+ruler.value+1)) {
+          const q=f.planes.find(a=>a.id===p.id); if(q) pen.lineTo(q.x,q.y);
+        }
+        pen.stroke();pen.fillStyle=color;pen.beginPath();pen.arc(p.x,p.y,14,0,Math.PI*2);pen.fill();
+        if (biplaneArt.naturalWidth && data !== end) {
+          pen.save();pen.translate(p.x,p.y);pen.rotate(p.heading+Math.PI/2);
+          pen.drawImage(biplaneArt,-31,-29,62,58);pen.restore();
+        }
+        pen.font='bold 34px Segoe UI';pen.textAlign='center';
+        pen.strokeStyle='#fffbec';pen.lineWidth=7;
+        pen.strokeText(p.id,Math.max(48,Math.min(852,p.x)),Math.max(40,Math.min(686,p.y+(i%2?58:-30))));
+        pen.fillText(p.id,Math.max(48,Math.min(852,p.x)),Math.max(40,Math.min(686,p.y+(i%2?58:-30))));
+        pen.restore();
+      }
+    }
+    ruler.oninput=paint; paint();
   }
   function showDialog(mode) {
-    modal = mode; $('overlay').hidden = false;
+    modal = mode; $('overlay').hidden = false; $('overlay').dataset.mode = mode;
+    document.querySelector('.shell').inert = true;
     const body = $('dialog-body'); body.replaceChildren(); body.scrollTop = 0;
-    const primary = $('primary'), secondary = $('secondary'); secondary.hidden = true;
-    primary.onclick = null; secondary.onclick = null;
-    $('dialog-eyebrow').textContent = t('duty', { n: state.shift + 1 }) + ' · ' + t('shift' + state.shift);
-    if (mode === 'intro' || mode === 'help') {
-      $('dialog-title').textContent = t(mode === 'intro' ? 'introTitle' : 'help');
-      const cover = element('img', '', 'intro-art'); cover.src = './biplane.webp'; cover.alt = ''; body.append(cover);
-      if (mode === 'intro') body.append(element('p', t('introLead')));
-      if (storageNote || restored && mode === 'intro') body.append(element('p', t(storageNote || 'saveRestored'), 'save-note'));
-      body.append(element('p', t('brief' + state.shift), 'brief')); addRules(body);
-      if (mode === 'help') {
+    const primary = $('primary'), secondary = $('secondary'), other = $('other');
+    other.hidden = secondary.hidden = true;
+    primary.onclick = secondary.onclick = other.onclick = null;
+    $('dialog-eyebrow').textContent = state.sortie ? t('title') : t('duty', { n: state.shift + 1 }) + ' · ' + t('shift' + state.shift);
+    const title = $('dialog-title');
+    const button = (el,key,fn) => {el.textContent=t(key); el.onclick=fn; el.hidden=false;};
+    const goMenu = () => {returnTo = mode; showDialog('menu');};
+    if (mode === 'menu') {
+      title.textContent = t('menu'); menu(body);
+      button(primary,'cancel',()=>returnTo ? showDialog(returnTo) : closeDialog(!previousPause));
+    } else if (mode === 'intro' || mode === 'help') {
+      const intro = mode === 'intro';
+      title.textContent = intro ? state.sortie ? shiftName(state) : t('introTitle') : t('help');
+      if (storageNote || restored && intro) body.append(element('p', t(storageNote || 'saveRestored'), 'save-note'));
+      const hero = element('div','','hero'), cover = element('img','','intro-art');
+      cover.src = intro ? './cover-art-v2.webp' : './pip.svg'; cover.alt = '';
+      const facts = element('div');
+      facts.append(element('strong',goalLine(state) || (state.sortie ? t('shift'+state.shift) : t('brief'+state.shift))));
+      const first = state.shift === 0 && state.wave === 1 && !state.handled;
+      facts.append(element('p',E.rings(state).length ? t('ringHint') : first ? t('first') : t('routeHint')));
+      hero.append(cover,facts);body.append(hero);
+      if (intro) {
+        if (!state.sortie) stamps(body);
+        if (E.score(state)) body.append(element('p',t('points',{n:[105,135,210][state.sortie.theme]}),'small'));
+        else body.append(element('p',state.sortie ? t('boardNote') : t('introLead'),'small'));
+        const how = element('details'); how.append(element('summary',t('help')),element('p',t('how'))); addRules(how); body.append(how);
+        button(secondary,'menu',goMenu);
+      } else {
+        body.append(element('p',t('how'),'brief'));
+        body.append(element('p',t('points',{n:[105,135,210][state.sortie?.theme] || '105 / 135 / 210'})));
+        addRules(body);
         const restart = element('button', t('restart'), 'restart-action'); restart.id = 'restart';
         restart.onclick = () => showDialog('restart'); body.append(restart);
       }
-      primary.textContent = t(mode === 'intro' ? restored ? 'continue' : 'start' : 'close');
-      primary.onclick = () => {
+      button(primary, intro ? restored ? 'continue' : 'start' : 'close', () => {
         if (state.status !== 'playing') { showDialog('result'); return; }
-        closeDialog(mode === 'intro' || !previousPause);
-      };
+        if (intro) { capture(state); closeDialog(!state.sortie); }
+        else closeDialog(!previousPause);
+      });
     } else if (mode === 'restart') {
-      $('dialog-title').textContent = t('restartTitle'); body.append(element('p', t('restartBody')));
-      primary.textContent = t('restart'); primary.onclick = () => beginShift(true);
-      secondary.hidden = false; secondary.textContent = t('cancel'); secondary.onclick = () => showDialog('help');
+      title.textContent = t('restartTitle'); body.append(element('p', t('restartBody')));
+      button(primary,'restart',()=>beginShift(true,!!state.sortie));
+      button(secondary,'cancel',()=>showDialog('help'));
+    } else if (mode === 'review') {
+      title.textContent=t('review');replay(body);
+      button(primary,'backResult',()=>showDialog('result'));
+      button(secondary,'retry',()=>beginShift(true,!!state.sortie));
     } else {
       const won = state.status === 'won', lost = state.status === 'lost';
-      $('dialog-title').textContent = t(lost ? 'lost' : won ? 'won' : 'shiftComplete');
-      stamps(body);
+      title.textContent = t(lost ? 'lost' : won && !state.sortie ? 'won' : 'shiftComplete');
+      if (!state.sortie) stamps(body);
+      else body.append(element('strong',shiftName(state)));
+      const pip = element('img','','result-pip');pip.src='pip.svg';pip.alt='';body.append(pip);
       if (lost) {
         const key = { collision: 'lossCollision', zone: 'lossZone', boundary: 'lossBoundary', fuel: 'lossFuel' }[state.incident.reason];
-        body.append(element('p', t(key, { ids: state.incident.ids.join(' + ') }), 'brief'));
+        body.append(element('p', time(state.time)+' · '+t(key, { ids: state.incident.ids.join(' + ') }), 'brief'));
         body.append(element('p', t('boardNote')));
-        primary.textContent = t('retry'); primary.onclick = () => beginShift(true);
-        secondary.hidden = false; secondary.textContent = t('help'); secondary.onclick = () => showDialog('help');
+        button(primary,'retry',()=>beginShift(true,!!state.sortie));
+        button(secondary,'menu',goMenu);
+        const help = element('button',t('help'));help.onclick=()=>showDialog('help');body.append(help);
       } else {
-        const result = state.results[state.shift];
+        const result = state.results.at(-1);
         body.append(element('div', '★'.repeat(result.stars) + '☆'.repeat(3 - result.stars), 'result-number'));
         const count = won ? state.results.reduce((n, r) => n + r.handled, 0) : state.handled;
         const near = won ? state.results.reduce((n, r) => n + r.nearMisses, 0) : state.nearMisses;
         body.append(element('p', t('result', { n: count, near, time: time(won ? state.totalTime : state.time) })));
+        const score = E.score(state);
+        if (score) {
+          body.append(element('strong',t('score')+' '+score.total+' · '+ t('best')+' '+records[recordKey(state.sortie)]));
+          body.append(element('p',goalLine(state)+' · '+[count*100,score.bonus,score.safety,score.pace].join(' + '),'brief'));
+        }
         if (!won) body.append(element('p', t('brief' + (state.shift + 1)), 'brief'));
-        primary.textContent = t(won ? 'newCampaign' : 'next');
-        primary.onclick = () => {
-          if (won) { state = E.newCampaign(Date.now() >>> 0); restored = false; selected = null; showDialog('intro'); commit(); }
+        if (state.sortie) button(primary,'menu',goMenu);
+        else button(primary, won ? 'newCampaign' : 'next', () => {
+          if (won) switchTo(E.newCampaign(Date.now() >>> 0));
           else { E.advance(state); beginShift(); }
-        };
-        secondary.hidden = false; secondary.textContent = t('retry'); secondary.onclick = () => beginShift(true);
+        });
+        button(secondary,'retry',()=>beginShift(true,!!state.sortie));
       }
+      if (review.length>1) button(other,'review',()=>showDialog('review'));
     }
     primary.focus({ preventScroll: true }); dirty = true; updateUI();
   }
   function resize() {
     const r = $('map-wrap').getBoundingClientRect();
-    // Reserve a strip when the chart margin cannot hold the translated key.
-    const key = document.querySelector('.map-key');
-    const below = (r.width - r.height * E.W / E.H) / 2 < key.offsetWidth + 12;
-    const inset = below ? key.offsetHeight + 10 : 0;
+    const inset = 0;
     canvas.style.marginBottom = inset + 'px';
     scale = Math.max(.05, Math.min((r.width - 4) / E.W, (r.height - 4 - inset) / E.H));
     const width = E.W * scale, height = E.H * scale, dpr = Math.min(devicePixelRatio || 1, 2);
+    $('map-wrap').classList.toggle('tall',r.height-height>190 && r.width>=350);
+    $('map-wrap').classList.toggle('margin',r.height-height>65);
+    $('map-wrap').classList.toggle('flush',r.height-height<55 && r.width-width<260);
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     ctx.setTransform(canvas.width / E.W, 0, 0, canvas.height / E.H, 0, 0); dirty = true;
@@ -217,7 +468,7 @@
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]);
   }
   function label(text, x, y, color = '#50675b', size = 11, align = 'center') {
-    ctx.font = `500 ${Math.max(size, size / scale)}px Segoe UI, Microsoft YaHei, sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillStyle = color;
+    ctx.font = `600 ${Math.max(size, size / scale)}px Segoe UI, Microsoft YaHei, sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillStyle = color;
     ctx.fillText(text, x, y);
   }
   function circle(x, y, r, fill, stroke, width = 1) {
@@ -225,7 +476,8 @@
   }
   function draw() {
     ctx.clearRect(0, 0, E.W, E.H);
-    ctx.fillStyle = '#d3e5d9';
+    ctx.fillStyle = ['#d2e8df','#dae6e8','#cbe5e2','#d5e1e9','#e3e8d6','#e6deda'][state.shift];
+    ctx.lineJoin = ctx.lineCap = 'round';
     ctx.fillRect(0, 0, E.W, E.H);
     for (let x = 50; x < E.W; x += 50) line([{x,y:0},{x,y:E.H}], '#44766827', .65);
     for (let y = 50; y < E.H; y += 50) line([{x:0,y},{x:E.W,y}], '#44766827', .65);
@@ -274,6 +526,12 @@
         circle(app.fix.x, y, 5, '#f5f3df', '#8d9f7d', 1);
       }
     }
+    for (const [i,z] of E.rings(state).entries()) {
+      const done = state.sortie.stamps & (1<<i);
+      circle(z.x,z.y,z.r,done?'#eef2cd':'#fff0bc',done?'#588961':'#a15928',2/scale);
+      ctx.setLineDash([4,5]);circle(z.x,z.y,z.r-7,null,'#b98445',1/scale);ctx.setLineDash([]);
+      label(done?'✓':'✉',z.x,z.y,done?'#497b50':'#8b4824',15);
+    }
     const p = chosen();
     for (const exit of E.EXITS) {
       const active = p && p.kind === 'departure' && p.exit === exit.id;
@@ -287,11 +545,32 @@
       if (a.id === selected) line(a.originalRoute, '#9b9b86bb', Math.max(1.4, 1 / scale), [5, 7]);
       if (a.route.length) {
         const route = [{ x: a.x, y: a.y }, ...a.route];
-        line(route, a.id === selected ? '#984427' : '#385e57dd', Math.max(1.6, (a.id === selected ? 1.6 : .9) / scale), a.id === selected ? [5 / scale, 3 / scale] : [2 / scale, 5 / scale]);
+        if(a.id===selected) line(route,'#fff9e5cb',4.8/scale);
+        line(route, a.id === selected ? '#b54e25' : '#325e57dd', (a.id === selected ? 2.6 : 1.65) / scale, a.id === selected ? [] : [4 / scale, 4 / scale]);
         if (a.id === selected) a.route.forEach((q, i) => {
           circle(q.x, q.y, Math.max(4, 3 / scale), '#fffdee', '#5b806d', 1.3);
           if (q.role === 'manual') label(String(i + 1), q.x, q.y - 13 / scale, '#52765f', 9);
         });
+      }
+    }
+    if (forecast) {
+      const end = +$('scrub').value, frames = forecast.frames.slice(0,end+1);
+      for (const a of state.planes) {
+        if (a.phase === 'queued') continue;
+        const pts = frames.map(f=>f.planes.find(q=>q.id===a.id)).filter(Boolean);
+        const risk = forecast.issue?.ids.includes(a.id), color = risk ? '#ac3653' : '#175887';
+        if (a.holding && !risk && a.id !== selected) continue;
+        line(pts,color,2/scale,[4/scale,3/scale]);
+        const ghost = pts.at(-1);
+        if(ghost) {
+          circle(ghost.x,ghost.y,8/scale,'#fffcf1',color,1.8/scale);
+          label(pts.length<frames.length?'✓':a.id.slice(1),ghost.x,ghost.y,color,10);
+        }
+      }
+      const event = forecast.issue, point = event && forecast.frames[event.frame].planes.find(p=>p.id===event.ids[0]);
+      if(point) {
+        circle(point.x,point.y,14/scale,'#d1413222','#a52f36',2/scale);
+        label('!',point.x,point.y,'#912032',18);
       }
     }
     if (preview.length) line(preview, '#aa7c4f', 2 / scale, [5, 3]);
@@ -300,29 +579,65 @@
       line([a, b], '#b56c52', 1.8 / scale, [4, 4]); label('!', (a.x + b.x) / 2, (a.y + b.y) / 2, '#a5513f', 14);
     }
     const dangerous = new Set(state.warnings.flatMap(w => [w.a, w.b]));
-    for (const a of state.planes) {
-      const isSelected = a.id === selected, size = Math.max(1, 0.65 / scale), r = Math.max(20, 14 / scale);
-      if (isSelected) circle(a.x, a.y, r + 6, '#eef4d955', '#64805f', 1.4 / scale);
+    labels = [];
+    const sorted = state.planes.slice().sort((a,b) => Number(a.id===selected)-Number(b.id===selected));
+    for (const a of sorted) {
+      const isSelected = a.id === selected, size = Math.max(1.18, 0.76 / scale), r = Math.max(20, 14 / scale);
+      if (a.phase === 'queued') circle(a.x,a.y,r+3,'#fff1cfbd','#9c774d',1.2/scale);
+      if (isSelected) circle(a.x, a.y, r + 6, '#fff7c8ab', '#9c5329', 2 / scale);
       if (dangerous.has(a.id)) circle(a.x, a.y, r + 2, null, '#b06751', 1.6 / scale);
-      ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.heading + Math.PI / 2); ctx.scale(size, size);
-      if (biplaneArt?.naturalWidth && !a.urgent && a.phase !== 'queued' && a.type !== 'heron') {
+      ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.phase==='queued' ? Math.PI/2*E.SHIFTS[state.shift].dir : a.heading + Math.PI / 2); ctx.scale(size, size);
+      if (biplaneArt?.naturalWidth && !a.urgent && a.type !== 'heron') {
         ctx.drawImage(biplaneArt, -20, -19, 40, 38);
+        if (!state.paused && !reduced && a.phase!=='queued') {
+          ctx.translate(0,-17);ctx.rotate(state.time*29);
+          line([{x:-8,y:0},{x:8,y:0}],'#67452c99',1.6);
+        }
       } else {
-        ctx.beginPath(); ctx.moveTo(0, -18); ctx.bezierCurveTo(4, -16, 3, -8, 4, -4); ctx.lineTo(18, 5); ctx.lineTo(18, 8); ctx.lineTo(3, 4); ctx.lineTo(3, 14); ctx.lineTo(8, 18); ctx.lineTo(0, 15); ctx.lineTo(-8, 18); ctx.lineTo(-3, 14); ctx.lineTo(-3, 4); ctx.lineTo(-18, 8); ctx.lineTo(-18, 5); ctx.lineTo(-4, -4); ctx.bezierCurveTo(-3, -8, -4, -16, 0, -18); ctx.closePath();
-        ctx.fillStyle = a.phase === 'queued' ? '#e7d4b4' : a.urgent ? '#ead3b5' : a.type === 'heron' ? '#cddbd8' : '#fffae7'; ctx.fill(); ctx.strokeStyle = '#476366'; ctx.lineWidth = 1.6; ctx.stroke();
+        const paint = a.urgent ? '#dc8054' : '#76a7b0';
+        ctx.strokeStyle='#434e4e';ctx.fillStyle=paint;ctx.lineWidth=1.25;
         ctx.beginPath();
-        ctx.moveTo(0,-17); ctx.lineTo(3,-4); ctx.lineTo(17,7); ctx.lineTo(3,4); ctx.lineTo(2,14);
-        ctx.closePath(); ctx.fillStyle = '#8da69b61'; ctx.fill();
-        line([{x:0,y:-11},{x:0,y:12}], '#738f88', .6);
-        line([{x:-12,y:5},{x:-8,y:2},{x:-5,y:1}], '#94a89a', .8);
-        line([{x:-11,y:7},{x:-7,y:4}], '#94a89a', .65);
+        ctx.moveTo(-2,-7);
+        ctx.bezierCurveTo(-7,-5,-19,-2,-19,1);
+        ctx.lineTo(-18,5);ctx.lineTo(-2,3);ctx.lineTo(-2,11);
+        ctx.quadraticCurveTo(-11,15,-8,17);ctx.lineTo(0,16);ctx.lineTo(8,17);
+        ctx.quadraticCurveTo(11,15,2,11);ctx.lineTo(2,3);ctx.lineTo(18,5);
+        ctx.quadraticCurveTo(22,-1,13,-3);ctx.lineTo(2,-7);ctx.closePath();
+        ctx.fill();ctx.stroke();
+        for (const side of [-1,1]) {
+          const x=side*12;
+          line([{x,y:-2},{x:x+side*1.5,y:3}],'#ffe9bb',2);
+          line([{x:x-side*4,y:-4},{x:x-side*3,y:1}],'#faf5d8',1);
+        }
+        ctx.fillStyle='#fff4d8';ctx.strokeStyle='#4b544f';ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(0,-19);ctx.bezierCurveTo(-7,-17,-3,7,0,17);
+        ctx.bezierCurveTo(3,7,7,-16,0,-19);ctx.fill();ctx.stroke();
+        circle(0,-10,2.7,'#456174','#5c5c49');
+        line([{x:0,y:4},{x:0,y:14}],paint,2);
+        line([{x:-5,y:-18},{x:5,y:-18}],'#725e41',1.4);
       }
       ctx.restore();
-      const textY = a.y < 65 ? a.y + 23 / scale : a.y - 22 / scale;
-      const textX = Math.max(28 / scale, Math.min(E.W - 28 / scale, a.x));
-      ctx.font = `${11 / scale}px Segoe UI`; const width = ctx.measureText(a.id).width + 8 / scale;
-      ctx.fillStyle = isSelected ? '#fff2ca' : '#f4f3e4cc'; ctx.fillRect(textX - width / 2, textY - 7 / scale, width, 14 / scale);
-      label(a.id + (a.urgent ? '!' : ''), textX, textY, dangerous.has(a.id) ? '#a45343' : '#425e59', 11);
+    }
+    // Lay out the selected label first. Prefer a clear gap from other labels
+    // and aircraft, with a short leader for the displaced tags.
+    for(const a of sorted.reverse()) {
+      const isSelected = a.id===selected;
+      const width=(a.urgent?44:38)/scale, h=18/scale;
+      const offsets = [[0,-30],[0,30],[39,0],[-39,0],[36,-26],[-36,26],[36,26],[-36,-26],[0,-51],[0,51]];
+      const options = offsets.map(([x,y])=>({
+        x: Math.max(width/2+2,Math.min(898-width/2,a.x+x/scale)),
+        y: Math.max(h/2+2,Math.min(698-h/2,a.y+y/scale)),id:a.id,width,h
+      }));
+      const tag = options.find(q => !labels.some(b=>Math.abs(q.x-b.x)<(width+b.width)/2+2 && Math.abs(q.y-b.y)<h+2)
+        && !sorted.some(b=>Math.abs(q.x-b.x)*scale<34 && Math.abs(q.y-b.y)*scale<24)
+        && !E.rings(state).some(b=>E.distance(q,b)<b.r+14/scale)) || options[0];
+      labels.push(tag);
+      const ink = dangerous.has(a.id)?'#9c3631':isSelected?'#874020':'#30574e';
+      const offset = Math.min(.8,15/scale/(E.distance(a,tag)||1));
+      line([{x:a.x+(tag.x-a.x)*offset,y:a.y+(tag.y-a.y)*offset},tag],ink,1/scale);
+      ctx.fillStyle = isSelected ? '#ffe6ac' : '#fffdf1';ctx.strokeStyle=ink;ctx.lineWidth=1/scale;
+      ctx.beginPath();ctx.roundRect(tag.x-width/2,tag.y-h/2,width,h,5/scale);ctx.fill();ctx.stroke();
+      label(a.id + (a.urgent ? '!' : ''),tag.x,tag.y,ink,12);
     }
     dirty = false;
   }
@@ -330,12 +645,19 @@
     const r = canvas.getBoundingClientRect(); return { x: (event.clientX - r.left) / r.width * E.W, y: (event.clientY - r.top) / r.height * E.H };
   }
   function hitPlane(point) {
-    const radius = Math.max(25, 21 / scale);
-    return [...state.planes].sort((a, b) => E.distance(a, point) - E.distance(b, point)).find(p => E.distance(p, point) <= radius);
+    const tag = labels.find(q=>Math.abs(q.x-point.x)<=q.width/2 && Math.abs(q.y-point.y)<=q.h/2);
+    const hits = state.planes.filter(p=>E.distance(p,point)*scale<=24).sort((a,b)=>E.distance(a,point)-E.distance(b,point));
+    if (tag) return E.aircraft(state,tag.id);
+    if (hits.length>1 && oldTap && performance.now()-oldTap.ms<1500 && E.distance(oldTap,point)*scale<13) {
+      const i = hits.findIndex(p=>p.id===selected);
+      if (i>=0) hits.unshift(hits.splice((i+1)%hits.length,1)[0]);
+    }
+    oldTap = {...point,ms:performance.now()};
+    return hits[0];
   }
-  function hitRunway(point) { return state.runways.find(r => point.x > 495 && point.x < 695 && Math.abs(point.y - r.y) < Math.max(24, 15 / scale)); }
+  function hitRunway(point) { return state.runways.find(r => point.x > 495 && point.x < 695 && Math.abs(point.y - r.y) < Math.max(24, 22 / scale)); }
   canvas.addEventListener('pointerdown', event => {
-    if (modal || state.status !== 'playing') return;
+    if (modal || state.status !== 'playing' || pointer || event.button !== 0) return;
     const point = world(event), hit = hitPlane(point); if (hit) select(hit.id);
     pointer = { id: event.pointerId, start: point, hit: hit && hit.id, dragged: false, points: chosen() ? [{ x: chosen().x, y: chosen().y }] : [] };
     canvas.setPointerCapture(event.pointerId);
@@ -357,22 +679,26 @@
   }
   canvas.addEventListener('pointerup', event => {
     if (!pointer || pointer.id !== event.pointerId) return;
-    const point = world(event), p = chosen(), r = hitRunway(point);
+    let point = world(event);
+    const p = chosen(), r = hitRunway(point);
+    if (!pointer.dragged && p?.kind==='arrival') point=E.rings(state).find(q=>E.distance(q,point)*scale<=Math.max(22,q.r*scale)) || point;
     if (p && p.phase === 'airborne') {
       if (pointer.dragged) {
-        pointer.points.push(point); const points = simplify(pointer.points).slice(1);
+        remember();
+        pointer.points.push(point); const points = simplify(pointer.points).slice(1,71);
         if (r && p.kind === 'arrival') { E.assignLanding(state, p.id, r.id, points.slice(0, -1)); editing = null; }
         else { E.setRoute(state, p.id, points); editing = p.id; }
       } else if (!pointer.hit) {
         if (r && p.kind === 'arrival') commandRunway(r.id);
-        else { const old = editing === p.id ? p.route.filter(q => q.role === 'manual') : []; E.setRoute(state, p.id, [...old, point].slice(-70)); editing = p.id; }
+        else { remember(); const old = editing === p.id ? p.route.filter(q => q.role === 'manual') : []; E.setRoute(state, p.id, [...old, point].slice(-70)); editing = p.id; }
       }
     }
-    pointer = null; preview = []; commit();
+    pointer = null; preview = []; changed();
   });
   canvas.addEventListener('pointercancel', () => { pointer = null; preview = []; dirty = true; });
   document.addEventListener('keydown', event => {
     if (modal) {
+      if(event.key==='Escape' && ['menu','review'].includes(modal)) { $('primary').click(); return; }
       if (event.key === 'Tab') {
         const focusables = [...document.querySelectorAll('.dialog button,.dialog a')].filter(el => !el.hidden && !el.disabled && el.getClientRects().length);
         const first = focusables[0], last = focusables.at(-1);
@@ -382,22 +708,26 @@
       if (event.key === 'Escape' && modal === 'help') $('primary').click();
       return;
     }
-    if (event.code === 'Space') { event.preventDefault(); togglePause(); }
-    if (['1', '2', '3'].includes(event.key) && selected) { E.setSpeed(state, selected, Number(event.key) - 1); commit(); }
+    if(event.repeat) return;
+    if(event.key.toLowerCase()==='z'&&!event.ctrlKey&&!event.metaKey) $('undo').click();
+    if(event.key.toLowerCase()==='p') $('forecast').click();
+    if(event.key.toLowerCase()==='a' || event.key.toLowerCase()==='b') $('runway-'+event.key.toLowerCase()).click();
+    if (event.code === 'Space' && !event.target.closest('input')) { event.preventDefault(); togglePause(); }
+    if (['1', '2', '3'].includes(event.key) && selected) changeSpeed(Number(event.key) - 1);
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { state.paused = true; save(); dirty = true; updateUI(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { previousPause = true; pointer = null; preview = []; state.paused = true; save(); dirty = true; updateUI(); } });
   window.addEventListener('pagehide', () => { state.paused = true; save(); });
   window.addEventListener('boopland:languagechange', () => { I.apply(); resize(); updateUI(); if (modal) showDialog(modal); dirty = true; });
   let last = performance.now(), lastUI = 0, lastSave = 0;
   function frame(now) {
     const dt = Math.min(Math.max((now - last) / 1000, 0), .12); last = now;
     if (!document.hidden && !modal && !state.paused && state.status === 'playing') {
-      E.step(state, dt * state.rate); dirty = true;
-      if (state.status !== 'playing') { save(); showDialog('result'); }
+      E.step(state, dt * state.rate); capture(state); dirty = true;
+      if (state.status !== 'playing') finish();
     }
     if (dirty) draw();
-    if (now - lastUI > 150) { updateUI(); lastUI = now; }
-    if (now - lastSave > 1500) { save(); lastSave = now; }
+    if (!modal && now - lastUI > 180) { updateUI(); lastUI = now; }
+    if (!modal && !state.paused && now - lastSave > 1500) { save(); lastSave = now; }
     requestAnimationFrame(frame);
   }
   // A read-only snapshot supports diagnostics without a hidden win or level-skip path.

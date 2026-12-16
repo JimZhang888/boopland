@@ -128,7 +128,7 @@ test('browser and Node expose the same pure engine',()=>{
   assert.equal(JSON.stringify(context.RollingBlock.roll({x:0,y:0,o:'U'},'left')),JSON.stringify({x:-2,y:0,o:'X'}));
 });
 
-for(const l of levels)test(`level ${String(l.id).padStart(2,'0')}: independent BFS proves optimal ${l.par}-move solution`,()=>{
+for(const l of levels.concat(levels.daily))test(`level ${String(l.id).padStart(2,'0')}: independent BFS proves optimal ${l.par}-move solution`,()=>{
   assert.equal(l.rows.every(r=>r.length===l.rows[0].length),true);assert.equal(new Set(l.rows.join('')).size>0,true);
   assert.equal(E.tile(l,...l.start),'#');assert.equal(E.tile(l,...l.goal),'#');
   const independent=O.solve(l);assert.ok(independent);assert.equal(independent.length,l.par);assert.equal(E.solve(l).length,l.par);
@@ -138,16 +138,19 @@ for(const l of levels)test(`level ${String(l.id).padStart(2,'0')}: independent B
     if(previous.mask!==e.mask)for(const sw of l.switches)if(E.activeSwitches(l,e).includes(sw))switchMasks.add(sw.mask);
   }
   assert.equal(s.status,'won');assert.equal(s.moves,l.par);
-  if(l.chapter>=1)assert.ok(thin,'the solution actually uses fragile floor');
-  if(l.chapter>=2){assert.ok(bridges.has('a'));assert.equal(O.solve({...l,switches:[]}),null,'a switch is essential');}
-  if(l.chapter>=4)assert.ok(bridges.has('b'));
+  if(l.chapter>=1 && l.chapter<=5)assert.ok(thin,'the solution actually uses fragile floor');
+  if(l.chapter>=2 && l.chapter<=5 || l.chapter>=6 && l.switches.length){assert.ok(bridges.has('a'));assert.equal(O.solve({...l,switches:[]}),null,'a switch is essential');}
+  if(l.chapter>=4 && l.chapter<=5)assert.ok(bridges.has('b'));
   if(l.chapter===5)assert.ok(switchMasks.has(3),'coupled switch is used');
-  const wonRun=l.solution.reduce((r,d)=>E.move(l,r,d),E.createRun(l));assert.deepEqual(E.restore(levels,E.pack(wonRun)),wonRun);
+  if(l.tide)assert.equal(O.solve({...l,rows:l.rows.map(r=>r.replace(/[12]/g,'.'))}),null);
+  if(l.portals)assert.equal(O.solve({...l,portals:null}),null);
+  if(l.gems)assert.ok(O.solve({...l,gems:[]}).length<=l.par-4);
+  const wonRun=l.solution.reduce((r,d)=>E.move(l,r,d),E.createRun(l));assert.deepEqual(E.restore([l],E.pack(wonRun)),wonRun);
 });
-test('24 distinct puzzles form six chapters of four',()=>{
-  assert.equal(levels.length,24);assert.equal(new Set(levels.map(l=>l.rows.join('/')+l.start+l.goal)).size,24);
-  assert.deepEqual(levels.map(l=>l.id),Array.from({length:24},(_,i)=>i+1));
-  for(let c=0;c<6;c++)assert.equal(levels.filter(l=>l.chapter===c).length,4);
+test('48 distinct puzzles form twelve chapters of four',()=>{
+  assert.equal(levels.length,48);assert.equal(new Set(levels.map(l=>l.rows.join('/')+l.start+l.goal)).size,48);
+  assert.deepEqual(levels.map(l=>l.id),Array.from({length:48},(_,i)=>i+1));
+  for(let c=0;c<12;c++)assert.equal(levels.filter(l=>l.chapter===c).length,4);
 });
 test('seeded differential walk: 12,000 transitions on 120 random worlds match the rigid-box oracle',()=>{
   let seed=0x5eed16;const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296;};
@@ -169,4 +172,50 @@ test('all static translation bindings resolve and local scripts exist',()=>{
   for(const [,key] of html.matchAll(/data-i18n(?:-label|-title|-placeholder)?="rolling-block\.([^"]+)"/g))assert.ok(M.en[key],key);
   for(const [,src] of html.matchAll(/(?:src|href)="([^"?#]+\.(?:js|css))"/g))assert.ok(fs.existsSync(path.join(__dirname,'..',src)),src);
   assert.equal((html.match(/\.\.\/\.\.\/analytics.js/g)||[]).length,1);assert.ok(html.includes('../../i18n.js'));
+});
+
+test('daily deck and notebook have no duplicate terrain',()=>{
+  assert.equal(levels.daily.length,60);
+  const all=levels.concat(levels.daily);
+  assert.equal(new Set(all.map(l=>l.rows.join('/'))).size,all.length);
+  assert.equal(new Set(all.map(l=>l.id)).size,all.length);
+});
+test('rings require upright contact, are bidirectional and never trigger twice',()=>{
+  const l={...base(),portals:[[3,4],[6,5]]};
+  assert.equal(E.step(l,state(2,4),'right').x,3);
+  const out=E.step(l,state(1,4,'X'),'right');
+  assert.deepEqual([out.x,out.y,out.moves],[6,5,1]);
+  const back=E.step(l,E.step(l,out,'left'),'right');
+  assert.deepEqual([back.x,back.y,back.moves],[3,4,3]);
+});
+test('tide uses arrival parity and undo rewinds its phase',()=>{
+  const l={...base(),rows:['#112#'],tide:true,start:[0,0]};
+  const a=E.move(l,E.createRun(l),'right');
+  const b=E.move(l,a,'right');
+  assert.equal(a.state.mask,4);assert.equal(b.state.mask,0);
+  assert.equal(b.state.status,'playing');assert.deepEqual(E.undo(b),a);
+  assert.equal(E.move({...l,rows:['#122#']},E.createRun(l),'right').state.reason,'tideFall');
+});
+test('either end collects, standing on a locked goal leaves a playable state',()=>{
+  const l={...base(),gems:[[5,4],[6,4]],goal:[7,4]};
+  const start=E.createRun(l),r=E.move(l,start,'right');
+  assert.equal(E.gems(l,r.state.mask).length,0);
+  assert.deepEqual(E.undo(r),start);
+  assert.equal(E.move(l,r,'right').state.status,'won');
+  assert.equal(E.step(l,state(5,4,'X'),'right').status,'playing');
+});
+test('route fields are accepted only for an actual win of the recorded length',()=>{
+  const l=levels[0],store=memory();
+  for(const route of [l.solution,['left'],Array(l.par).fill('right')]){
+    S.writeSave(store,E.createRun(l),{1:{moves:l.par,stars:3,route}});
+    const b=S.loadSave(store,levels).best[1];
+    assert.equal(b.moves,l.par);
+    assert.deepEqual(b.route,route===l.solution?route:undefined);
+  }
+});
+test('a dead end has no false hint and becomes solvable after undo',()=>{
+  const l=levels[23];
+  const r='uurruldl'.split('').reduce((s,c)=>E.move(l,s,E.DIRECTIONS.find(d=>d[0]===c)),E.createRun(l));
+  assert.equal(r.state.status,'playing');assert.equal(E.solve(l,r.state),null);
+  assert.ok(E.solve(l,E.undo(r).state));
 });

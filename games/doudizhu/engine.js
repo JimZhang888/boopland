@@ -150,11 +150,6 @@
     } else state.turn = (player + 1) % 3;
     return true;
   }
-  function suggestBid(hand, highBid) {
-    const strength = groups(hand).reduce((sum, [r, ids]) => sum + (ids.length === 4 ? 4 : ids.length === 3 ? 1 : 0) + (r === 17 ? 3.2 : r === 16 ? 2 : r === 15 ? ids.length * 1.4 : 0), 0);
-    const target = strength >= 9 ? 3 : strength >= 6 ? 2 : strength >= 3.5 ? 1 : 0;
-    return target > highBid ? target : 0;
-  }
   function orderedMoves(hand, previous = null, urgent = false) {
     const original = new Map(groups(hand));
     const weight = move => {
@@ -172,18 +167,6 @@
     };
     return moves(hand, previous).sort((a, b) => weight(a) - weight(b) || a.main - b.main);
   }
-  // The policy uses its own cards, public roles, played cards and hand counts only.
-  function chooseMove(state, player = state.turn) {
-    if (state.phase !== 'playing' || player !== state.turn) return null;
-    const hand = state.hands[player];
-    const opponents = state.hands.map((cards, i) => ({ i, count: cards.length })).filter(({ i }) => i !== player && (player === state.landlord || i === state.landlord));
-    const urgent = opponents.some(({ count }) => count <= 2);
-    const available = orderedMoves(hand, state.trick, urgent);
-    if (!available.length) return [];
-    if (available[0].cards.length === hand.length) return available[0].cards;
-    if (state.trick && player !== state.landlord && state.trick.player !== state.landlord) return [];
-    return available[0].cards;
-  }
   function restore(saved) {
     if (!saved || saved.version !== 1 || !Number.isInteger(saved.seed) || !Number.isInteger(saved.first) || !Array.isArray(saved.history) || saved.history.length > 500) return null;
     try {
@@ -194,7 +177,142 @@
       return state;
     } catch { return null; }
   }
-  const api = Object.freeze({ rank, sort, groups, classify, beats, moves, newGame, bid, play, suggestBid, orderedMoves, chooseMove, restore });
+  // This is the only boundary between a closed table and a playing policy.
+  function view(state, player = state.turn) {
+    return {
+      player, landlord: state.landlord, hand: state.hands[player].slice(),
+      counts: state.hands.map(h => h.length), played: state.played.slice(),
+      trick: state.trick && { ...state.trick, cards: state.trick.cards.slice() }
+    };
+  }
+
+  // A suit-independent exact cover. Pin one remaining rank in each subproblem.
+  // Taking a card can never introduce a rank pattern absent from the full hand.
+  const code = cards => cards.reduce((sum, id) => sum + 5 ** (rank(id) - 3), 0);
+  function partition(hand, options) {
+    const counts = Array(18).fill(0), lists = counts.map(() => []);
+    hand.forEach(id => counts[rank(id)]++);
+    const patterns = options.map(m => ({
+      value:code(m.cards), needs:groups(m.cards).map(([r, ids]) => [r, ids.length]), size:m.size
+    })).sort((a,b) => b.size - a.size);
+    for (const p of patterns) for (const [r] of p.needs) lists[r].push(p);
+    const order = groups(hand).map(([r]) => r).sort((a,b) => lists[a].length - lists[b].length);
+    const memo = new Map([[0, 0]]);
+    function search(key) {
+      if (memo.has(key)) return memo.get(key);
+      const pivot = order.find(r => counts[r]);
+      let best = 21;
+      outer: for (const p of lists[pivot]) {
+        for (const [r,n] of p.needs) if (counts[r] < n) continue outer;
+        for (const [r,n] of p.needs) counts[r] -= n;
+        best = Math.min(best, 1 + search(key - p.value));
+        for (const [r,n] of p.needs) counts[r] += n;
+        if (best === 1) break;
+      }
+      memo.set(key, best);
+      return best;
+    }
+    const key = code(hand);
+    return (removed = []) => {
+      for (const id of removed) counts[rank(id)]--;
+      const n = search(key - code(removed));
+      for (const id of removed) counts[rank(id)]++;
+      return n;
+    };
+  }
+
+  function bidReport(hand, highBid, level = 1) {
+    const turns = partition(hand, moves(hand))();
+    let power = 0, high = 0, bombs = 0;
+    for (const [r, ids] of groups(hand)) {
+      if (ids.length === 4) bombs++;
+      if (r >= 15) high += ids.length;
+      power += (r === 17 ? 3.2 : r === 16 ? 2 : r === 15 ? 1.35 : r === 14 ? .45 : 0) * ids.length;
+    }
+    if (hand.includes(52) && hand.includes(53)) bombs++;
+    power += bombs * 3 + (7 - turns) * (level === 0 ? .25 : .8);
+    const target = power >= 8.5 ? 3 : power >= 6 ? 2 : power >= 4 ? 1 : 0;
+    return { high, bombs, turns, value: target > highBid ? target : 0 };
+  }
+  const suggestBid = (hand, highBid, level) => bidReport(hand, highBid, level).value;
+
+  // Returns all legal rank choices and a recommended action (including pass).
+  function plan({ player, landlord, hand, counts, played, trick }, level = 1) {
+    const mate = player === landlord ? -1 : 3 - player - landlord;
+    const next = (player + 1) % 3;
+    const threats = counts.filter((_, i) => i !== player && i !== mate);
+    const danger = Math.min(...threats);
+    const cover = trick?.player === mate;
+    const all = moves(hand);
+    const legal = all.filter(m => beats(m, trick));
+    const result = (move, reason) => ({ move:move?.cards || [], reason, legal });
+    if (!legal.length) return result(null, 'noResponse');
+    const win = legal.find(m => m.size === hand.length);
+    if (win) { legal.splice(legal.indexOf(win),1); legal.unshift(win); return result(win,'finish'); }
+    const own = new Map(groups(hand));
+    const left = level === 2 ? partition(hand, all) : null;
+    const unseen = Array.from({ length:18 }, (_,r) => r >= 16 ? 1 : 4);
+    for (const id of [...hand, ...played]) unseen[rank(id)]--;
+    const canStop = cover && next === landlord && danger === trick.size && danger <= 2 && trick.main < (counts[mate] === 1 ? 13 : 14);
+    // Sitting immediately before the landlord, deny cheap singles. The other
+    // farmer can run low cards through a partner or save a costly overtake.
+    const guard = mate >= 0 && next === landlord;
+    const support = mate >= 0 && counts[mate] < hand.length;
+    const feed = mate === next && counts[mate] <= 2 && !trick;
+    const strong = m => m.type === 'bomb' || m.type === 'rocket';
+    function weight(m) {
+      let cost = -m.size * 3 + m.main;
+      if (level === 0) return cost + (strong(m) ? 34 : 0);
+      if (left) cost += 19 * left(m.cards);
+      if (strong(m)) cost += danger > 2 ? 42 : 9;
+      for (const [r, ids] of groups(m.cards)) {
+        const n = own.get(r).length;
+        if (n === 4 && ids.length < 4) cost += 44;
+        else if (n > ids.length) cost += 5 * (n - ids.length);
+        if (r >= 15) cost += ids.length * 4;
+        if (r >= 16 && own.has(16) && own.has(17) && m.type !== 'rocket') cost += 23;
+        if (r < m.main - m.chain + 1 || r > m.main) cost += r * .7;
+      }
+      if (guard && trick && m.size <= 2 && m.type !== 'rocket') {
+        // A high stop is worth more when the other farmer is closer to going out.
+        cost -= Math.min(m.main, 14) * 4;
+        if (m.main >= 13) cost -= 12;
+      }
+      if (guard && !trick && m.size <= 2 && m.main < 11 && (danger <= 5 || support)) cost += 16;
+      if (mate >= 0 && !guard && !trick && !strong(m) && m.size <= 2 && m.main <= 9 && counts[mate] <= 5) cost -= 22;
+      if (feed && m.size === counts[mate] && !strong(m) && m.main <= 11) cost -= 120;
+      else if (danger <= 2 && m.size <= 2 && threats.includes(m.size) && !strong(m)) {
+        cost += (!trick ? 60 : 0) - m.main * 5;
+        if (trick && m.main >= 14) cost -= 36;
+      }
+      // High level cashes a publicly unbeatable control if the rest goes out in one.
+      if (left && left(m.cards) === 1 && (m.type === 'rocket' ||
+          (m.size <= 3 && !unseen.slice(m.main+1).some(n => n >= m.size) &&
+           !unseen.includes(4,3) && !(unseen[16] && unseen[17])))) cost -= 160;
+      return cost;
+    }
+    const costs = new Map(legal.map(m => [m, weight(m)]));
+    legal.sort((a,b) => costs.get(a) - costs.get(b) || a.main - b.main);
+    const best = legal[0];
+    if (cover) {
+      const stop = canStop && best.main >= 13 && !strong(best);
+      const take = guard && trick.main <= 10 && best.main >= 12 && !strong(best)
+        && counts[mate] > 2 && (hand.length <= counts[mate] || danger <= 5);
+      if (!level || !(stop || take)) return result(null,'yield');
+    }
+    if (level && trick && support && !guard && danger > 4 && counts[mate] <= 6 &&
+        (best.main >= 15 || strong(best))) return result(null,'yield');
+    if (trick && level && danger > (mate >= 0 ? 5 : 2) && strong(best) && (left ? left(best.cards) > 1 : hand.length > 6)) return result(null,'reserve');
+    if (feed && level && best.size === counts[mate] && !strong(best) && best.main <= 11) return result(best,'feed');
+    if (level && danger <= 2) return result(best,'block');
+    return result(best, best.size >= 5 ? 'combine' : 'saveHigh');
+  }
+  function chooseMove(state, player = state.turn, level = 1) {
+    if (state.phase !== 'playing' || player !== state.turn) return null;
+    return plan(view(state, player),level).move;
+  }
+
+  const api = Object.freeze({ rank, sort, groups, classify, beats, moves, newGame, bid, play, suggestBid, bidReport, orderedMoves, view, plan, chooseMove, restore });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Doudizhu = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

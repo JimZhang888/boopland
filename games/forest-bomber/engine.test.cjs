@@ -108,7 +108,7 @@ test('all eight dictionaries cover every key and all static bindings',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/data-i18n(?:-label|-content)?="forest\.([^"]+)"/g))assert.ok(messages.en[match[1]],match[1]);
 });
 test('entry has valid local resources, shared i18n, analytics and a unique translated lobby card',()=>{
-  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/(?:src|href)="(\.[^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1])),match[1]);
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/(?:src|href)="(\.[^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split('?')[0])),match[1]);
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);assert.ok(html.indexOf('../../i18n.js')<html.indexOf('./game.js'));
   const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);const cards=context.window.GAME_LIST.filter(g=>g.path==='./games/forest-bomber/index.html');assert.equal(cards.length,1);assert.equal(Object.keys(cards[0].locales).length,7);assert.ok(fs.existsSync(path.resolve(__dirname,'../../',cards[0].cover)));
 });

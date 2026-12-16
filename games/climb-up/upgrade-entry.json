@@ -1,0 +1,12 @@
+{
+  "description": "滑选连牌，和两位牌友争上游。练十二道残局，打三局积分赛，换座重走关键一手。",
+  "locales": {
+    "en": { "description": "Swipe to build runs and finish first. Try 12 endgames, a three-deal cup and replays from any seat." },
+    "ja": { "description": "なぞって連番を作り、先に上がろう。12問の終盤練習、全3局の大会、席を替えての再挑戦も。" },
+    "ko": { "description": "밀어서 연속 패를 만들고 먼저 손을 비워요. 끝내기 12문제와 세 판 대회에 도전하고 자리를 바꿔 복기하세요." },
+    "fr": { "description": "Glissez pour former des suites et finir en tête. Essayez 12 fins de partie, une coupe en trois manches et changez de place pour rejouer." },
+    "de": { "description": "Wische für Folgen und lege zuerst alle Karten ab. Übe 12 Endspiele, spiele drei Pokalrunden oder wechsle beim Nachspielen den Platz." },
+    "es": { "description": "Desliza para formar escaleras y termina primero. Prueba 12 finales, una copa de tres rondas y repite desde otro asiento." },
+    "pt-BR": { "description": "Deslize para montar sequências e termine primeiro. Treine 12 finais, dispute uma copa de três rodadas e rejogue de outro lugar." }
+  }
+}

@@ -52,8 +52,9 @@ function fly(seed) {
 }
 if(require.main===module) {
   const results=[2201,2202,2203,2204].map(fly);
-  fs.mkdirSync(path.join(__dirname,'verification'),{recursive:true});
-  fs.writeFileSync(path.join(__dirname,'verification','pilot-report.json'),JSON.stringify(results,null,2)+'\n');
+  const out=process.env.PATROL_OUTPUT || path.join(__dirname,'verification');
+  fs.mkdirSync(out,{recursive:true});
+  fs.writeFileSync(path.join(out,'pilot-report.json'),JSON.stringify(results,null,2)+'\n');
   console.log(JSON.stringify(results,null,2));
 }
 module.exports={fly};

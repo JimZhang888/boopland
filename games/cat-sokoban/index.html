@@ -9,26 +9,28 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=push-1">
+  <link rel="stylesheet" href="./style.css?v=winter-2">
   <link rel="stylesheet" href="../../assets/game-paper.css">
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
       <h1><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#paw-art"/></svg><span data-i18n="name">猫咪推箱子</span></h1>
-      <button id="help" class="icon-button" type="button" data-i18n-label="help" aria-label="玩法说明">?</button>
+      <div class="top-tools">
+        <button id="pause" class="icon-button" type="button" data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></button>
+        <button id="help" class="icon-button" type="button" data-i18n-label="help" aria-label="玩法说明">?</button></div>
     </header>
 
     <main class="desk">
       <section class="play-sheet paper-panel" aria-labelledby="level-name">
         <header class="board-heading">
           <div class="level-heading"><span id="chapter" class="eyebrow"></span><h2 id="level-name"></h2></div>
-          <div class="board-tools"><button id="hint" class="levels-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 2H9zM12 1V0M3 5 1 3m20 2 2-2"/></svg><span data-i18n="hint">灵感</span></button><button id="levels" class="levels-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span data-i18n="chooseLevel">选关</span></button></div>
+          <div class="board-tools"><button id="review" class="levels-button" type="button" data-i18n-title="review" data-i18n-label="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6.3M4 6v6h6m2-5v6l4 2"/></svg><span data-i18n="review">回看</span></button><button id="hint" class="levels-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 2H9zM12 1V0M3 5 1 3m20 2 2-2"/></svg><span data-i18n="hint">灵感</span></button><button id="levels" class="levels-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span data-i18n="chooseLevel">选关</span></button></div>
         </header>
         <div id="board-wrap" class="board-wrap">
           <svg id="board" class="board" tabindex="0" role="img" aria-describedby="board-instructions" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
-        <div class="board-caption"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite" aria-atomic="true"></p></div>
+        <div class="board-caption"><span id="offline" hidden data-i18n="offline"></span><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite" aria-atomic="true"></p></div>
       </section>
 
       <aside class="notebook" aria-label="游戏状态" data-i18n-label="gameStatus">
@@ -70,10 +72,10 @@
   </dialog>
   <noscript>请开启 JavaScript 以游玩。 / Please enable JavaScript to play.</noscript>
   <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
-  <script src="./engine.js"></script>
-  <script src="./levels.js"></script>
-  <script src="./art.js?v=paper-play-20261212"></script>
-  <script src="./game.js"></script>
+  <script src="./translations.js?v=winter-2"></script>
+  <script src="./engine.js?v=winter-2"></script>
+  <script src="./levels.js?v=winter-2"></script>
+  <script src="./art.js?v=winter-2"></script>
+  <script src="./game.js?v=winter-2"></script>
 </body>
 </html>

@@ -42,6 +42,79 @@ for (let chapter = 0; chapter < 4; chapter++) {
     levels.push(accepted);
   }
 }
-const code = '(function(root){\n  \'use strict\';\n  const levels = ' + JSON.stringify(levels, null, 2) + ';\n  if (typeof module === \'object\' && module.exports) module.exports = levels;\n  else root.TentCampLevels = levels;\n})(typeof globalThis !== \'undefined\' ? globalThis : this);\n';
+
+// Reject isomorphic copies, including rotations and mirror images.
+const signatures=new Set();
+function signature(p){
+  const n=p.size;
+  return Array.from({length:8},(_,k)=>{
+    const transform=i=>{
+      let a=Math.floor(i/n),b=i%n;
+      if(k&1) [a,b]=[b,a];
+      return (k&2?n-1-a:a)*n+(k&4?n-1-b:b);
+    };
+    return n+':'+[p.trees,p.solution].map(xs=>xs.map(transform).sort((a,b)=>a-b).join(',')).join('/');
+  }).sort()[0];
+}
+for(const p of levels) signatures.add(signature(p));
+function make(size,count,ring){
+  const n=size, tents=[], trees=[];
+  if(ring){
+    const corner=Math.floor(random()*(n-2))*n+Math.floor(random()*(n-2));
+    tents.push(corner,corner+2,corner+2*n,corner+2*n+2);
+    trees.push(corner+1,corner+n,corner+n+2,corner+2*n+1);
+  }
+  for(const i of shuffle(Array.from({length:n*n},(_,i)=>i))){
+    if(!tents.some(j=>E.touching(j,i,n)||i===j)) tents.push(i);
+    if(tents.length===count)break;
+  }
+  if(tents.length!==count)return;
+  for(const tent of shuffle(tents.slice(trees.length))){
+    const choice=shuffle(E.neighbors(tent,n).filter(i=>!trees.includes(i)))[0];
+    if(choice===undefined)return;
+    trees.push(choice);
+  }
+  const rows=Array(n).fill(0),cols=rows.slice();
+  tents.forEach(i=>{rows[Math.floor(i/n)]++;cols[i%n]++});
+  return {size,trees:trees.sort((a,b)=>a-b),rows,cols,solution:tents.sort((a,b)=>a-b)};
+}
+const bank=[];
+for(let i=24;i<188;i++){
+  const chapter=Math.floor(i/6),daily=i>=60,ring=chapter===7||daily&&i%11===0;
+  const n=daily?[6,7,8,7,8,8,7][i%7]:[7,7,8,8,8,8][chapter-4];
+  const count=daily?{6:7,7:9,8:11}[n]:[8,9,10,11,10,11][chapter-4]+Number(i%6>3&&chapter!==6);
+  let accepted;
+  for(let attempt=0;attempt<40000&&!accepted;attempt++){
+    const p=make(n,count,ring);
+    if(!p)continue;
+    p.id=(daily?'pool-':'camp-')+(i+1); p.chapter=daily?-1:chapter;
+    const zeros=[...p.rows,...p.cols].filter(v=>!v).length;
+    if(zeros>(chapter===6?0:daily?4:3)) continue;
+    if(chapter===5&&p.solution.filter(t=>p.trees.filter(j=>E.adjacent(t,j,n)).length>1).length<4) continue;
+    const result=E.solve(p);
+    if(result.solutions.length!==1)continue;
+    if(!daily){
+      const info=E.inspect(p,E.createState(p).cells);
+      if(chapter===4&&!info.lines.some(l=>l.need>1&&l.candidates.length>l.need&&E.lineFit(l).forced.length))continue;
+      if(chapter>=8){
+        // Look for a genuine bottleneck after all single-tree and strip deductions.
+        let st=E.createState(p), first=-1;
+        while(!st.won){
+          const tip=E.advice(p,st);
+          if(tip.reason==='branch'){first=st.moves;break}
+          st=E.mark(p,st,tip.index,tip.value);
+        }
+        if(first<0||chapter===9&&first>2)continue;
+      }
+    }
+    const key=signature(p);
+    if(signatures.has(key))continue;
+    signatures.add(key);accepted=p;
+  }
+  if(!accepted)throw Error('Cannot generate '+i);
+  (daily?bank:levels).push(accepted);
+  if(!daily)console.log(i+1,accepted.rows,accepted.cols);
+}
+const code = "(function(root){\n  'use strict';\n  const levels = " + JSON.stringify(levels,null,2) + ";\n  const bank = [\n"+bank.map(p=>'    '+JSON.stringify(p)).join(',\n')+"\n  ];\n  if (typeof module === 'object' && module.exports) { module.exports = levels; Object.defineProperty(levels,'bank',{value:bank}); }\n  else {root.TentCampLevels = levels; root.TentCampBank = bank;}\n})(typeof globalThis !== 'undefined' ? globalThis : this);\n";
 fs.writeFileSync(path.join(__dirname, 'levels.js'), code);
-console.log('Generated', levels.length, 'unique puzzles with seed 0x14ca7e.');
+console.log('Generated', levels.length, 'puzzles and',bank.length,'daily bases with seed 0x14ca7e.');

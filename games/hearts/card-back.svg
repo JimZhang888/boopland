@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 102" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="weave" width="13" height="18" patternUnits="userSpaceOnUse"><path d="M0 0L6 9 13 0M0 18L6 9 13 18" stroke="#f9e0ae" stroke-width=".6" opacity=".6"/><circle cx="6" cy="9" r="1" fill="#fbe7ae"/></pattern></defs>
+<path d="M7 1Q2 1 1 7L1.6 96Q2 101 8 101L64 100Q71 100 71 94L70 7Q70 1 64 1Z" fill="#fff3d4" stroke="#865c43"/>
+<rect x="5" y="5" width="62" height="92" rx="4" fill="#66877e" stroke="#70553d"/>
+<rect x="8" y="8" width="56" height="86" rx="2" fill="url(#weave)" stroke="#fce2ad"/>
+<path d="M17 50Q25 29 36 20Q53 37 56 51Q51 68 36 82Q22 68 17 50Z" fill="#fce9ba" stroke="#74543c"/>
+<path d="M20 50Q26 35 36 25Q50 40 53 51Q48 66 36 77Q24 63 20 50Z" fill="#527269" stroke="#a78b5a"/>
+<path d="M39 34C23 37 20 59 37 64Q44 65 49 58C37 62 29 45 39 34Z" stroke="#83593a" fill="#ffdc87"/>
+<path d="M44 41Q43 48 38 48Q43 48 44 54Q45 48 50 48Q45 48 44 41" fill="#fff5d3"/>
+<path d="M29 45l3-6m-4 12 3-5m-2 9 2-4m1 7 1-3" stroke="#bc7e46" stroke-width=".8"/>
+<path d="M13 14l3 6 3-6m34 74 3-6 3 6" stroke="#ffdd96"/>
+</svg>

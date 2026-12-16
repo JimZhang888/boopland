@@ -109,5 +109,138 @@
       return fresh;
     } catch { return fresh; }
   }
-  return Object.freeze({ build, analyze, createSession, change, connect, undo, hint, restoreSession, restoreProgress });
+  // Low-link DFS on either the inked map or all routes still physically possible.
+  function network(p, mask) {
+    const first = [], low = [], group = [], cuts = [], groups = [];
+    let tick = 0;
+    function visit(a, parent, g) {
+      first[a] = low[a] = ++tick;
+      group[a] = g;
+      groups[g].push(a);
+      for (const id of p.incident[a]) {
+        if (id === parent || !mask[id]) continue;
+        const e = p.edges[id], b = e.a + e.b - a;
+        if (!first[b]) {
+          visit(b, id, g);
+          low[a] = Math.min(low[a], low[b]);
+          if (low[b] > first[a]) cuts.push(id);
+        } else low[a] = Math.min(low[a], first[b]);
+      }
+    }
+    for (const {id} of p.islands) if (!first[id]) {
+      groups.push([]);
+      visit(id, -1, groups.length - 1);
+    }
+    return {group, groups, cuts};
+  }
+
+  function survey(p, values) {
+    const analysis = analyze(p, values);
+    const left = p.islands.map(n => n.need - analysis.degrees[n.id]);
+    const capacity = p.edges.map(({a,b,id}) => p.cross[id].some(i => values[i]) ? 0 :
+      Math.min(left[a], left[b], 2-values[id]));
+    const ink = network(p, values), possible = network(p, values.map((v,i)=>v+capacity[i]));
+    const exits = ink.groups.map(()=>[]);
+    for (const {a,b,id} of p.edges) if (capacity[id] && ink.group[a] !== ink.group[b]) {
+      exits[ink.group[a]].push(id);
+      exits[ink.group[b]].push(id);
+    }
+    const shortage = p.islands.findIndex(({id}) => left[id] > p.incident[id].reduce((sum,i)=>sum+capacity[i],0));
+    const stranded = possible.groups.length > 1 ? possible.groups.reduce((a,b)=>a.length<=b.length?a:b) : [];
+    const forced = stranded.length ? [] : possible.cuts.filter(id=>!values[id]);
+    return {analysis, left, capacity, ink, exits, shortage, stranded, forced};
+  }
+
+  // Branch on the island with fewest remaining choices. Bounds only tighten.
+  // A stopped search is never evidence of uniqueness.
+  function inspect(p, lower = p.edges.map(()=>0), upper = p.edges.map(()=>2), budget = 12000) {
+    let visits = 0, stopped = false;
+    const solutions = [];
+    function walk(lo, hi) {
+      if (solutions.length >= 2 || stopped) return;
+      if (++visits > budget) { stopped = true; return; }
+      let dirty = true;
+      while (dirty) {
+        dirty = false;
+        for (const {id} of p.edges) {
+          if (lo[id] > hi[id]) return;
+          if (lo[id]) for (const j of p.cross[id]) {
+            if (lo[j]) return;
+            if (hi[j]) { hi[j]=0; dirty=true; }
+          }
+        }
+        for (const {id,need} of p.islands) {
+          const list = p.incident[id];
+          let sumLo = 0, sumHi = 0;
+          for (const j of list) { sumLo+=lo[j]; sumHi+=hi[j]; }
+          if (sumLo>need || sumHi<need) return;
+          for (const j of list) {
+            const a = Math.max(lo[j], need-sumHi+hi[j]);
+            const b = Math.min(hi[j], need-sumLo+lo[j]);
+            if (a>b) return;
+            if (a!==lo[j] || b!==hi[j]) { dirty=true; lo[j]=a; hi[j]=b; }
+          }
+        }
+        const graph = network(p,hi);
+        if (graph.groups.length>1) return;
+        for (const j of graph.cuts) if (!lo[j]) { lo[j]=1; dirty=true; }
+      }
+      let best = Infinity, choice = -1;
+      for (const list of p.incident) {
+        const open = list.filter(i=>lo[i]!==hi[i]);
+        if (open.length && open.length<best) {
+          best = open.length;
+          choice = open.reduce((a,b)=>p.cross[a].length>p.cross[b].length?a:b);
+        }
+      }
+      if (choice<0) {
+        if (analyze(p,lo).won) solutions.push(lo);
+        return;
+      }
+      for (let v=lo[choice];v<=hi[choice];v++) {
+        const a = lo.slice(), b = hi.slice();
+        a[choice]=b[choice]=v;
+        walk(a,b);
+      }
+    }
+    walk(lower.slice(),upper.slice());
+    return {solutions,visits,stopped};
+  }
+
+  function teach(p, values, solution) {
+    const info = survey(p, values);
+    const wrong = values.findIndex((v,i)=>v>solution[i]);
+    if (wrong>=0) {
+      const blocked = p.cross[wrong].find(j=>solution[j]);
+      return {id:wrong, target:solution[wrong], rule:blocked===undefined?'excess':'block', blocked};
+    }
+    if (info.analysis.won) return null;
+    const cut = info.forced.find(id=>info.exits[info.ink.group[p.edges[id].a]].length>1 &&
+      info.exits[info.ink.group[p.edges[id].b]].length>1);
+    if (cut!==undefined) return {id:cut, target:1, rule:'cut'};
+    for (const {id} of p.islands) {
+      const list = p.incident[id];
+      const max = list.reduce((n,e)=>n+info.capacity[e],0);
+      for (const e of list) {
+        const others = max-info.capacity[e];
+        const min = info.left[id]-others;
+        if (min>0) return {id:e, target:values[e]+min, rule:'capacity', island:id, left:info.left[id], others};
+      }
+    }
+    if (info.forced.length) return {id:info.forced[0],target:1,rule:'cut'};
+    // A counterfactual addition that seals a group forces a different exit.
+    for (const {id,a,b} of p.edges) if (info.capacity[id] && values[id]===solution[id]) {
+      const trial = values.slice(); trial[id]++;
+      const dead = survey(p,trial);
+      if (!dead.stranded.length && dead.shortage<0) continue;
+      for (const n of [a,b]) {
+        const room = p.incident[n].reduce((sum,j)=>sum+info.capacity[j],0)-info.capacity[id];
+        const route = p.incident[n].find(j=>j!==id && info.left[n] > room-info.capacity[j]);
+        if (route!==undefined) return {id:route, target:values[route]+1, rule:dead.stranded.length?'seal':'lack', blocked:id, island:dead.shortage};
+      }
+    }
+    const id = values.findIndex((v,i)=>v<solution[i]);
+    return {id, target:values[id]+1, rule:'trial'};
+  }
+  return Object.freeze({ network, survey, inspect, teach, build, analyze, createSession, change, connect, undo, hint, restoreSession, restoreProgress });
 });

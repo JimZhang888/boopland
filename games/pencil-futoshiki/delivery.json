@@ -3,9 +3,10 @@
   "slug": "pencil-futoshiki",
   "tests": {
     "command": "node --test tests/engine.test.cjs",
-    "passed": 44,
+    "passed": 124,
     "failed": 0
   },
   "browserVerified": true,
-  "knownIssues": []
+  "knownIssues": [],
+  "report": "UPGRADE.md"
 }

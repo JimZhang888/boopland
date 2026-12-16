@@ -1,0 +1,26 @@
+{
+  "description": "夹子翻色，争夺四角。挑战四档电脑和巡回赛，或与好友同屏对弈，在棋课与复盘中试走妙手。",
+  "locales": {
+    "en": {
+      "description": "Trap discs and claim corners. Face four CPU levels, play a friend or tour four boards. Try new lines in lessons and replays."
+    },
+    "ja": {
+      "description": "石を挟んで角を取ろう。4段階の相手や二人対戦、ツアーに挑戦。練習と棋譜で別の手も試せます。"
+    },
+    "ko": {
+      "description": "돌을 뒤집고 귀를 잡으세요. 4단계 컴퓨터, 두 명 대전과 투어를 즐기고 연습과 복기로 다른 수를 시험해 보세요."
+    },
+    "fr": {
+      "description": "Retournez les pions et prenez les coins. Quatre niveaux, duo et circuit. Testez des variantes en cours et en révision."
+    },
+    "de": {
+      "description": "Drehe Steine und sichere Ecken. Spiele auf vier Stufen, zu zweit oder auf Tour. Teste Varianten in Kurs und Analyse."
+    },
+    "es": {
+      "description": "Voltea fichas y gana esquinas. Juega en cuatro niveles, en pareja o de gira. Prueba variantes en clases y al repasar."
+    },
+    "pt-BR": {
+      "description": "Vire peças e dispute os cantos. Jogue em quatro níveis, em dupla ou no circuito. Teste variantes nas aulas e nas revisões."
+    }
+  }
+}

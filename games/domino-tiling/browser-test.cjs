@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
 const levels = require('./levels.js');
 const messages = require('./translations.js');
 const E = require('./engine.js');
-const out = path.join(__dirname, 'verification');
+const out = process.env.DOMINO_REPORT || path.join(__dirname, 'verification');
 fs.mkdirSync(out, { recursive:true });
 const profile = fs.mkdtempSync(path.join(out, 'chrome-profile-'));
 const chrome = process.env.CHROME_PATH || ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'].find(p => fs.existsSync(p));
@@ -50,7 +50,7 @@ async function main() {
   });
   cdp = new CDP(endpoint);
   report.browser = (await cdp.send('Browser.getVersion')).product;
-  const target = await cdp.send('Target.createTarget', { url:'about:blank' });
+  const target = (await cdp.send('Target.getTargets')).targetInfos.find(t=>t.type==='page');
   session = (await cdp.send('Target.attachToTarget', { targetId:target.targetId, flatten:true })).sessionId;
   const send = (method, params) => cdp.send(method, params, session);
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
@@ -79,9 +79,15 @@ async function main() {
   const archive = () => evaluate("JSON.parse(localStorage.getItem('boopland-domino-tiling-v1'))");
   async function state() { const a = await archive(); return a.states[levels[a.current].id]; }
   async function pair(a, b) { await click(`[data-cell="${a}"]`); await click(`[data-cell="${b}"]`); }
+  async function giveHint() {
+    await click('#hint');
+    if (await evaluate("document.querySelector('#hint').dataset.phase==='1'")) {
+      await click('#hint'); await click('#hint');
+    }
+  }
   async function reset() { await click('#restart'); await click('#confirm-restart'); }
-  async function choose(n) { await click('#choose-level'); await click(`[data-level="${n}"]`); }
-  async function viewport(width, height) { await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor:1, mobile:false }); await delay(35); }
+  async function choose(n) { await click('#choose-level'); await click(`[data-level="${n}"]`); assert.equal((await archive()).current,n); }
+  async function viewport(width, height) { await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor:1, mobile:false }); await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))'); }
   async function screenshot(name) {
     const shot = await send('Page.captureScreenshot', { format:'png', captureBeyondViewport:false });
     fs.writeFileSync(path.join(out, name), Buffer.from(shot.data, 'base64')); report.screenshots.push(name);
@@ -96,7 +102,7 @@ async function main() {
   const first = levels[0].solution[0];
   await pair(...first); assert.equal((await state()).joins.length, 1);
   await click('#undo'); assert.equal((await state()).joins.length, 0);
-  await click('#hint'); assert.equal((await state()).joins.length, 1); assert.equal((await state()).hints, 1);
+  await giveHint(); assert.equal((await state()).joins.length, 1); assert.equal((await state()).hints, 1);
   await click('#undo'); assert.equal((await state()).joins.length, 0); assert.equal((await state()).hints, 1);
   log('mouse pairing, undo, hint and hint cost');
 
@@ -104,7 +110,7 @@ async function main() {
   assert.equal((await state()).walls.length, 1); assert.equal(await evaluate("document.querySelectorAll('.wall-mark').length"), 1);
   assert.match(await evaluate(`document.querySelector('[data-cell="${first[0]}"]').getAttribute('aria-label')`), /边界/);
   await click('#check'); assert.equal(await evaluate("document.querySelector('#status').textContent"), messages['zh-CN'].contradiction);
-  await click('#hint'); assert.equal((await state()).joins.length, 0);
+  await giveHint(); assert.equal((await state()).joins.length, 0);
   await click('#undo'); assert.equal((await state()).walls.length, 0);
   await click('#mode-join');
   log('boundary contradiction, check failure, refused hint and recovery');
@@ -149,7 +155,7 @@ async function main() {
   const afterReload = await state();
   for (const k of ['joins', 'walls', 'history', 'hints']) assert.deepEqual(afterReload[k], beforeReload[k]);
   await click('#undo'); assert.equal((await state()).walls.length, 0);
-  await choose(2); await click('#hint'); await choose(0); assert.deepEqual((await state()).joins, [first]);
+  await choose(2); await giveHint(); await choose(0); assert.deepEqual((await state()).joins, [first]);
   log('reload/resume, restored undo history and separate page saves');
 
   await reset();
@@ -162,11 +168,11 @@ async function main() {
   assert.equal((await archive()).current, 1);
   log('victory, three stars, undo from victory and next page');
 
-  for (const n of [4, 23]) {
+  for (const n of [4, 23, levels.length-1]) {
     await choose(n); await reset();
     for (const e of levels[n].solution) await pair(...e);
     assert.equal(await evaluate("document.querySelector('#win-dialog').open"), true);
-    if (n === 23) { await click('#next'); assert.equal(await evaluate("document.querySelector('#levels-dialog').open"), true); await key('Escape'); }
+    if (n === levels.length-1) { await click('#next'); assert.equal(await evaluate("document.querySelector('#levels-dialog').open"), true); await key('Escape'); }
     else await click('#win-dialog .close-dialog');
   }
   log('hardest board completion and final-page boundary');
@@ -201,7 +207,7 @@ async function main() {
   assert.equal(await evaluate("document.querySelector('#help-dialog').open"), true);
   assert.equal(await evaluate("(()=>{const d=document.querySelector('#help-dialog'),r=d.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight && d.scrollHeight>d.clientHeight})()"), true);
   await click('#help-dialog .primary'); assert.equal(await evaluate("document.querySelector('#help-dialog').open"), false);
-  await click('#choose-level'); assert.equal(await evaluate("document.querySelectorAll('.level-choice').length"), 24);
+  await click('#choose-level'); assert.equal(await evaluate("document.querySelectorAll('.level-choice').length"), 60);
   await key('Escape');
   log('small-screen dialogs scroll internally, reach their final button, and close with Escape');
 
@@ -222,15 +228,16 @@ async function main() {
   await viewport(390,844);
   const blocker = await send('Page.addScriptToEvaluateOnNewDocument', { source:"Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}});" });
   await navigate(`${origin}/games/domino-tiling/index.html?lang=fr`);
-  await click('#hint'); assert.equal(await evaluate("document.querySelectorAll('.tile').length"), 1);
+  await giveHint(); assert.equal(await evaluate("document.querySelectorAll('.tile').length"), 1);
   await click('#choose-level'); assert.equal(await evaluate("document.querySelector('#save-status').textContent"), messages.fr.storageOff);
   await key('Escape'); await send('Page.removeScriptToEvaluateOnNewDocument', { identifier:blocker.identifier });
   log('HTTP static serving and blocked localStorage still allow hints and play');
 
   await navigate(`${origin}/games/domino-tiling/index.html?lang=ko`);
-  await evaluate("localStorage.setItem('boopland-domino-tiling-v1','{broken')");
+  const corrupt = await send('Page.addScriptToEvaluateOnNewDocument', {source:"localStorage.setItem('boopland-domino-tiling-v1','{broken')"});
   await navigate(`${origin}/games/domino-tiling/index.html?lang=ko&corrupt=1`);
-  assert.equal((await state()).joins.length, 0); await click('#hint'); assert.equal((await state()).joins.length, 1);
+  await send("Page.removeScriptToEvaluateOnNewDocument",{identifier:corrupt.identifier});
+  assert.equal((await state()).joins.length, 0); await giveHint(); assert.equal((await state()).joins.length, 1);
   log('corrupt save recovers to a playable fresh page');
 
   report.consoleErrors = cdp.events.filter(e => e.sessionId === session && (e.method === 'Runtime.exceptionThrown' || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error' && !/favicon/.test(e.params.entry.url || ''))));

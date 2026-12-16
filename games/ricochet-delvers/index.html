@@ -9,7 +9,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=journey1">
   <div class="shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n="common.back"></a>
@@ -38,11 +38,12 @@
       <h3 id="deck-heading"></h3>
       <div id="side-orbs"></div>
       <div id="base-summary" class="base-summary"></div>
-      <p class="small" data-i18n="ricochet.autoHint"></p>
+      <p class="small" id="live-note"></p>
     </aside>
     <div class="deck-strip" id="deck-strip"></div>
     <footer class="controls">
       <div id="stick" class="stick" role="group" data-i18n-label="ricochet.moveLabel"><span id="stick-knob" class="stick-knob"></span></div>
+      <button id="assist" class="aim-button"></button>
       <button id="fire-toggle" class="fire-button"></button>
       <button id="horn" class="horn-button"><span id="horn-label"></span></button>
       <button id="bag" class="bag-button"><span data-i18n="ricochet.arsenal"></span></button>
@@ -57,9 +58,9 @@
   </div>
   <div id="toast" class="toast" role="status" hidden></div>
   <script src="../../i18n.js"></script>
-  <script src="./strings.js"></script>
-  <script src="./engine.js"></script>
-  <script src="./art.js"></script>
-  <script src="./app.js"></script>
+  <script src="./strings.js?v=journey1"></script>
+  <script src="./engine.js?v=journey1"></script>
+  <script src="./art.js?v=journey1"></script>
+  <script src="./app.js?v=journey1"></script>
 </body>
 </html>

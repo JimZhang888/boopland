@@ -1,0 +1,26 @@
+{
+  "description": "和三档铅笔对手争夺五分，推演打吃概率，挑战 12 道残局，逐局复盘。",
+  "locales": {
+    "en": {
+      "description": "Race Pencil to five on three difficulty levels. Check hit odds, solve 12 puzzles and replay each game."
+    },
+    "ja": {
+      "description": "3段階のえんぴつと5点先取の対局。ヒット確率を調べ、12問の練習と棋譜の振り返りを楽しもう。"
+    },
+    "ko": {
+      "description": "세 난이도의 연필과 5점 승부를 펼쳐요. 잡기 확률을 확인하고 12개 문제에 도전한 뒤 대국을 복기하세요."
+    },
+    "fr": {
+      "description": "Visez cinq points face à Crayon sur trois niveaux. Estimez les frappes, relevez 12 défis et revoyez vos parties."
+    },
+    "de": {
+      "description": "Spiele bis fünf gegen Bleistift in drei Stufen. Prüfe Schlagchancen, löse 12 Aufgaben und sieh dir Partien erneut an."
+    },
+    "es": {
+      "description": "Juega a cinco puntos contra Lápiz en tres niveles. Consulta las probabilidades de captura, resuelve 12 retos y repasa tus partidas."
+    },
+    "pt-BR": {
+      "description": "Dispute cinco pontos contra Lápis em três níveis. Veja as chances de captura, resolva 12 desafios e reveja as partidas."
+    }
+  }
+}

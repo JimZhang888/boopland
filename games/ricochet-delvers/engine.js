@@ -53,17 +53,87 @@
       enemies: [], balls: [], bolts: [], effects: [], nextId: 1,
       spawned: 0, quota: 0, spawnClock: 0, bossSpawned: false, bossKilled: false,
       offers: [], stats: { kills: 0, shots: 0, bounces: 0, damage: 0, bosses: 0, fusions: 0, evolved: 0, breaches: 0, waves: 0 },
-      lastReward: null
+      lastReward: null, day:0, route:0, assist:false, buffer:0, marks:0, startFront:0, startPulses:0, journal:logbook()
     };
   }
-  const chapter = s => Math.floor((s.wave - 1) / 5);
+  const chapter = s => s.day ? s.wave - 1 : Math.floor((s.wave - 1) / 5) % 4;
+  const bossWave = s => !!s.day || s.wave % 5 === 0;
+  const quota = s => s.day ? 11 + 3*s.wave : Math.min(117,45 + s.wave*3 + chapter(s)*4);
+  const combos = [
+    ['tower','garden','roots'], ['tower','workshop','twins'], ['garden','workshop','dew']
+  ];
+  const links = base => combos.filter(([a,b]) => base[a] && base[b]).map(pair => pair[2]);
+  function logbook() {
+    return { hits:0, banks:0, best:0, marks:0, pulses:0, passes:0, front:0, ink:0, direct:0, score:0, rows:[] };
+  }
+  function createDaily(day) {
+    const s = createGame(Math.imul(day,2654435761));
+    s.day = day;
+    giveOrb(s,BASE_TYPES[3+s.seed%5],2);
+    return s;
+  }
+  function endless(s) {
+    if (s.phase!=='victory' || s.day) return false;
+    s.wave++; s.phase='forge'; s.route=0;
+    return true;
+  }
+  function setRoute(s,route) {
+    if (s.phase!=='forge' || !integer(route,0,1)) return false;
+    s.route=route; return true;
+  }
+  // Rotating pairs stay in the gaps between lanes. Restoring a wave needs no separate geometry.
+  function terrain(s, route=s.route) {
+    if (s.wave===1 && !s.day) return 'court';
+    return ['bell','ice','gate'][(s.seed%3+s.wave+route)%3];
+  }
+  function pins(s,route=s.route) {
+    const kind=terrain(s,route);
+    if (kind==='court') return [];
+    const n=(s.seed+s.wave)%3, x=91+n*83, y=176+n*42;
+    return [{kind,x,y},{kind,x:600-x,y:434-y}];
+  }
+  function challenge(s) {
+    return s.route ? s.journal.front===s.startFront && s.journal.pulses===s.startPulses : s.marks>=3;
+  }
+  function report(s,clear) {
+    const j=s.journal;
+    const passed=clear && terrain(s)!=='court' && challenge(s);
+    let prize='';
+    if (passed) {
+      j.passes++; j.score+=s.route?400:200;
+      if (s.route && totalEssence(s)<32) {
+        prize=s.inventory.filter(o=>s.equipped.includes(o.type)).sort((a,b)=>a.mass-b.mass)[0].type;
+        giveOrb(s,prize);
+      } else s.castle=Math.min(s.maxCastle,s.castle+15);
+    }
+    if(clear) j.score+=500;
+    j.rows.push({wave:s.wave,side:s.route,kind:terrain(s),passed,prize,hp:Math.ceil(s.castle),score:j.score,
+      ticks:s.waveTick,orbs:[...s.equipped],clear});
+    if(j.rows.length>20) j.rows.shift();
+  }
+  function hurt(s,kind,n,x,y) {
+    s.journal[kind]+=n; s.castle-=n;
+    effect(s,'loss',x,y,n,'#aa4325');
+  }
+  function guide(s) {
+    let best=-Infinity, foe;
+    for(const e of s.enemies) {
+      const urgency=e.y+e.speed*4+(e.kind==='archer'?38:0);
+      if(urgency>best){best=urgency;foe=e;}
+    }
+    if(!foe) return;
+    const time=distance(s.hero,foe)/435;
+    s.aim.x=foe.x;
+    s.aim.y=Math.min(s.hero.y-30,foe.y+foe.speed*Math.max(0,time-foe.freeze/HZ));
+  }
   const level = orb => Math.min(3, orb.mass);
   const totalEssence = s => s.inventory.reduce((n, orb) => n + orb.mass, 0);
   function startWave(s) {
     if (!['ready', 'forge'].includes(s.phase)) return false;
     if (!s.equipped.length) return false;
     s.phase = 'battle'; s.paused = false; s.waveTick = 0;
-    s.spawned = 0; s.quota = 45 + s.wave * 3 + chapter(s) * 4;
+    s.spawned = 0; s.quota = quota(s);
+    s.buffer=0; s.startFront=s.journal.front; s.startPulses=s.journal.pulses; s.marks=0;
     s.spawnClock = 1; s.bossSpawned = false; s.bossKilled = false;
     s.enemies = []; s.balls = []; s.bolts = []; s.effects = [];
     s.shotClock = 0; s.pulseClock = Math.min(s.pulseClock, 240);
@@ -114,7 +184,7 @@
     if (offer.kind === 'orb') giveOrb(s, offer.type);
     else s.castle = Math.min(s.maxCastle, s.castle + offer.amount);
     s.lastReward = { ...offer }; s.offers = [];
-    s.phase = s.wave % 5 === 0 ? 'base' : 'forge';
+    s.phase = bossWave(s) && s.wave<20 ? 'base' : 'forge';
     if (s.phase === 'forge') s.wave++; return true;
   }
   function chooseBase(s, kind) {
@@ -128,13 +198,15 @@
   function makeEnemy(s, boss = false, options = {}) {
     const c = chapter(s), roll = random(s);
     const kind = boss ? 'boss' : roll < .18 ? 'runner' : roll < .36 ? 'guard' : roll < .53 && s.wave > 2 ? 'archer' : 'grub';
-    const hp = boss ? 510 + c * 430 : (21 + s.wave * 1.9 + c * 5) * (kind === 'guard' ? 1.85 : kind === 'runner' ? .72 : 1);
+    const pressure=Math.min(3.5,1+Math.max(0,s.wave-20)*.035);
+    const hp = boss ? (s.day ? 115+c*90 : s.wave>20 ? 1600*pressure : 510 + c * 430) : (s.day ? 19+c*5 : (21 + Math.min(20,s.wave) * 1.9 + c * 5)*pressure) * (kind === 'guard' ? 1.85 : kind === 'runner' ? .72 : 1);
     const e = {
       id: s.nextId++, kind, x: boss ? 300 : 49 + (s.spawned % 7) * 83 + (random(s) - .5) * 18,
       y: boss ? 58 : 24, radius: boss ? 34 + c * 2 : kind === 'guard' ? 16 : 12,
       hp, maxHp: hp, speed: boss ? 3.2 : (10.4 + c * 1.7 + (s.wave % 5) * .45) * (kind === 'runner' ? 1.65 : 1),
       freeze: 0, poison: 0, poisonPower: 0, healMark: false, attackClock: 150,
       castClock: boss ? 480 : 740 + Math.floor(random(s) * 400), age: 0, summons: 0, wobble: random(s) * Math.PI * 2,
+      ...(!boss && s.route && s.spawned%10>=7 ? {kind:'runner',speed:32+3*c,radius:12,hp:hp*.94,maxHp:hp*.94} : {}),
       ...options
     };
     s.enemies.push(e); return e;
@@ -160,7 +232,7 @@
     const dealt = Math.min(e.hp, amount); e.hp -= dealt; s.stats.damage += dealt;
     if (heal) e.healMark = true;
     if (e.hp <= 0) {
-      s.stats.kills++;
+      s.stats.kills++; s.journal.score+=e.kind==='boss'?300:30;
       if (e.kind === 'boss') { s.stats.bosses++; s.bossKilled = true; }
       if (e.healMark) s.castle = Math.min(s.maxCastle, s.castle + 1.25);
       effect(s, 'leaf', e.x, e.y, e.radius, '#a9b999');
@@ -171,16 +243,38 @@
       life: child ? 210 : 530, bounces: 0, hits: [], split: child, child };
     s.balls.push(b); return b;
   }
+  function heading(s) {
+    const dx=s.aim.x-s.hero.x, dy=Math.min(-12,s.aim.y-(s.hero.y-15));
+    const speed=435/Math.hypot(dx,dy);
+    return {x:s.hero.x,y:s.hero.y-15,vx:dx*speed,vy:dy*speed};
+  }
   function fire(s) {
-    const type = s.equipped[s.cycle++ % s.equipped.length], orb = s.inventory.find(o => o.type === type);
-    let dx = s.aim.x - s.hero.x, dy = Math.min(-35, s.aim.y - s.hero.y);
-    const length = Math.hypot(dx, dy), speed = 435;
-    launch(s, type, orb.mass, s.hero.x, s.hero.y - 15, dx / length * speed, dy / length * speed);
-    s.stats.shots++; s.shotClock = Math.round(41 / (1 + .16 * s.base.workshop));
+    const type=s.equipped[s.cycle++ % s.equipped.length], orb=s.inventory.find(o=>o.type===type);
+    const {x,y,vx,vy}=heading(s);
+    const shot=launch(s,type,orb.mass,x,y,vx,vy);
+    const focus=pins(s).find(p=>distance(p,s.aim)<36);
+    if(focus) shot.focus=focus.x;
+    s.stats.shots++; s.shotClock=Math.round(41/(1+.16*s.base.workshop));
+    s.buffer=0;
   }
   function impact(s, b, e) {
+    if(e.hp<=0) return;
     const type = TYPES[b.type], evolved = b.mass >= 3;
-    const power = (9 + b.mass * 3.5) * (1 + .18 * s.base.tower) * (b.child ? .46 : 1);
+    const power = (9 + b.mass * 3.5) * (1 + .18 * s.base.tower) * (b.child ? .46 : 1) * (b.bank ? 1.35 : 1);
+    const j=s.journal;
+    j.hits++; b.chain=(b.chain||0)+1;
+    j.best=Math.max(j.best,b.chain);
+    if (b.bank) j.banks++;
+    j.score+=10+(b.bank?5:0)+Math.min(5,b.chain-1)*5;
+    effect(s,'hit',e.x,e.y,b.chain,b.bank?'#a76520':type.color);
+    if (b.bank && s.base.tower && s.base.garden) {
+      e.freeze=Math.max(e.freeze,54);
+      effect(s,'ring',e.x,e.y,28,'#5a9c8b');
+    }
+    if (!b.child && b.chain===1 && s.base.tower && s.base.workshop && s.balls.length<89) {
+      const twin=launch(s,b.type,b.mass,b.x,b.y,-b.vx*.9-b.vy*.436,-b.vy*.9+b.vx*.436,true);
+      twin.hits.push({id:e.id,until:s.tick+60});
+    }
     const armor = e.kind === 'guard' && !type.pierce && !type.freeze ? .72 : 1;
     damage(s, e, power * armor, !!type.heal);
     if (type.freeze) e.freeze = Math.max(e.freeze, (evolved ? 220 : 140) * (e.kind === 'boss' ? .45 : 1));
@@ -213,39 +307,95 @@
       }
     }
   }
-  function moveBall(s, b) {
-    b.life--; if (b.life <= 0) return;
-    const x0 = b.x, y0 = b.y;
-    let x1 = b.x + b.vx * STEP, y1 = b.y + b.vy * STEP;
-    if (x1 < 18 + b.radius) { x1 = 2 * (18 + b.radius) - x1; b.vx = Math.abs(b.vx); b.bounces++; s.stats.bounces++; }
-    if (x1 > WIDTH - 18 - b.radius) { x1 = 2 * (WIDTH - 18 - b.radius) - x1; b.vx = -Math.abs(b.vx); b.bounces++; s.stats.bounces++; }
-    if (y1 < 16 + b.radius) { y1 = 2 * (16 + b.radius) - y1; b.vy = Math.abs(b.vy); b.bounces++; s.stats.bounces++; }
-    if (y1 > HEIGHT + 10 || b.bounces > 20) { b.life = 0; return; }
-    b.x = x1; b.y = y1;
-    b.hits = b.hits.filter(h => h.until > s.tick);
-    const hits = [];
-    for (const e of s.enemies) {
-      if (e.hp <= 0 || b.hits.some(h => h.id === e.id)) continue;
-      const t = sweepCircle(x0, y0, x1, y1, e.x, e.y, e.radius + b.radius);
-      if (t !== null) hits.push({ e, t });
-    }
-    hits.sort((a, c) => a.t - c.t);
-    for (const hit of hits) {
-      const e = hit.e;
-      if (e.hp <= 0) continue;
-      b.hits.push({ id: e.id, until: s.tick + (TYPES[b.type].pierce ? 900 : 34) });
-      impact(s, b, e);
-      if (!TYPES[b.type].pierce) {
-        const hx = x0 + (x1 - x0) * hit.t, hy = y0 + (y1 - y0) * hit.t;
-        let nx = hx - e.x, ny = hy - e.y, length = Math.hypot(nx, ny);
-        if (length < .001) { nx = -b.vx; ny = -b.vy; length = Math.hypot(nx, ny); }
-        nx /= length; ny /= length;
-        const dot = b.vx * nx + b.vy * ny;
-        if (dot < 0) { b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; }
-        b.x = e.x + nx * (e.radius + b.radius + .4); b.y = e.y + ny * (e.radius + b.radius + .4);
-        b.bounces++; s.stats.bounces++; break;
+  // Share the exact same swept segments for the pencil preview and the live orb.
+  // The preview freezes moving actors and never touches the RNG or simulation.
+  function travel(s,b,seconds,trace) {
+    let left=seconds;
+    const pinList=pins(s);
+    for(let pass=0;pass<12 && left>1e-9;pass++) {
+      const dx=b.vx*left, dy=b.vy*left, r=b.radius;
+      let t=1, kind='', obj=null;
+      function consider(q,k,o) {
+        if(q!==null && q>=0 && q<=t){t=q;kind=k;obj=o;}
       }
+      if(dx) consider(((dx<0?18+r:582-r)-b.x)/dx,'side');
+      if(dy<0) consider((16+r-b.y)/dy,'top');
+      if(dy>0) consider((490-b.y)/dy,'bottom');
+      for(const p of pinList) {
+        if (b.lock && b.lock===p.x) {
+          if(distance(b,p)<r+19) continue;
+          b.lock=0;
+        }
+        consider(sweepCircle(b.x,b.y,b.x+dx,b.y+dy,p.x,p.y,16+r),p.kind,p);
+      }
+      for (const e of s.enemies) {
+        if(e.hp<=0 || b.hits.some(h=>h.id===e.id)) continue;
+        consider(sweepCircle(b.x,b.y,b.x+dx,b.y+dy,e.x,e.y,e.radius+r),'foe',e);
+      }
+      b.x+=dx*t; b.y+=dy*t; left*=1-t;
+      if(trace) trace.push({x:b.x,y:b.y,kind,bank:b.bank});
+      if(!kind) return;
+      if(kind==='bottom'){b.life=0;return;}
+      if(kind==='foe') {
+        if(trace) return;
+        const pierce=TYPES[b.type].pierce, {x,y,radius}=obj;
+        b.hits.push({id:obj.id,until:s.tick+(pierce?900:34)});
+        impact(s,b,obj);
+        if(pierce) continue;
+        // Tide moves the creature, never the surface of the current reflection.
+        obj={x,y,radius};
+      } else {
+        b.bank=true;
+        if (!trace) effect(s,'ring',b.x,b.y,15,'#cb904e');
+        if(obj) {
+          if(!trace && !b.stamped && !b.child && b.focus===obj.x) {
+            b.stamped=true; s.marks++; s.journal.marks++;
+            if(s.marks<=3) s.journal.score+=10;
+            effect(s,'stamp',obj.x,obj.y,1,'#98713b');
+          }
+          b.lock=obj.x;
+          if(kind==='gate') {
+            const exit=pinList.find(p=>p!==obj);
+            b.x=exit.x;b.y=exit.y;b.lock=exit.x;
+            if(trace) trace.push({x:b.x,y:b.y,kind:'jump',bank:true});
+            continue;
+          }
+          if(kind==='ice') {
+            if(!trace){
+              effect(s,'ring',obj.x,obj.y,92,'#4585a2');
+              for(const e of s.enemies) if(distance(obj,e)<92+e.radius) e.freeze=Math.max(e.freeze,95);
+            }
+            continue;
+          }
+        }
+      }
+      if(kind==='side') b.vx=-b.vx;
+      else if(kind==='top') b.vy=-b.vy;
+      else {
+        let nx=b.x-obj.x,ny=b.y-obj.y,len=Math.hypot(nx,ny);
+        if(len<.001){nx=-b.vx;ny=-b.vy;len=Math.hypot(nx,ny)||1;}
+        nx/=len;ny/=len;
+        const dot=b.vx*nx+b.vy*ny;
+        if(dot<0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;}
+        b.x=clamp(obj.x+nx*((obj.radius||16)+r+.01),18+r,582-r);
+        b.y=Math.max(16+r,obj.y+ny*((obj.radius||16)+r+.01));
+      }
+      b.bounces++;
+      if(!trace) s.stats.bounces++;
+      if(b.bounces>20){b.life=0;return;}
+      if(trace && b.bounces>=2) return;
     }
+  }
+  function preview(s) {
+    const ray={...heading(s),hits:[],radius:6,bounces:0,bank:false};
+    const trace=[{x:ray.x,y:ray.y}];
+    travel(s,ray,1.64,trace);
+    return trace;
+  }
+  function moveBall(s,b) {
+    if(--b.life<=0) return;
+    b.hits=b.hits.filter(h=>h.until>s.tick);
+    travel(s,b,STEP,null);
   }
   function bolt(s, e, dx, dy, speed = 105) {
     const len = Math.hypot(dx, dy) || 1;
@@ -253,7 +403,8 @@
   }
   function pulse(s) {
     if (s.phase !== 'battle' || s.paused || s.pulseClock > 0) return false;
-    s.pulseClock = 1680;
+    s.pulseClock = 1680; s.journal.pulses++;
+    if(s.base.garden && s.base.workshop) s.castle=Math.min(s.maxCastle,s.castle+Math.min(8,2+s.bolts.length));
     for (const e of s.enemies) {
       e.y = Math.max(e.radius + 10, e.y - (e.kind === 'boss' ? 12 : 48));
       e.freeze = Math.max(e.freeze, 100);
@@ -272,13 +423,17 @@
     s.hero.y = clamp(s.hero.y + my / norm * 225 * STEP, 394, 454);
     s.hero.invulnerable = Math.max(0, s.hero.invulnerable - 1);
     if (finite(input.aimX) && finite(input.aimY)) { s.aim.x = clamp(input.aimX, 0, WIDTH); s.aim.y = clamp(input.aimY, 0, s.hero.y - 30); }
-    s.shotClock--; s.pulseClock = Math.max(0, s.pulseClock - 1);
+    if(s.assist && !input.fire && !input.tap && !s.buffer) guide(s);
+    if(input.tap) s.buffer=42;
+    s.shotClock=Math.max(0,s.shotClock-1); s.pulseClock = Math.max(0, s.pulseClock - 1);
     if (input.pulse) pulse(s);
-    if ((input.fire || s.autoFire) && s.shotClock <= 0 && s.balls.length < 90) fire(s);
+    if ((input.fire || s.autoFire || s.buffer) && s.shotClock <= 0 && s.balls.length < 90) fire(s);
+    if(s.buffer) s.buffer--;
     if (s.spawned < s.quota && --s.spawnClock <= 0) {
-      makeEnemy(s); s.spawned++; s.spawnClock = 76 - chapter(s) * 3;
+      makeEnemy(s); s.spawned++; s.spawnClock = s.day ? 52 : Math.max(44,76-chapter(s)*3-Math.floor(Math.max(0,s.wave-20)/2));
+      if(s.route && [8,9].includes(s.spawned%10)) s.spawnClock=18;
     }
-    if (s.wave % 5 === 0 && s.spawned >= s.quota && !s.bossSpawned) { makeEnemy(s, true); s.bossSpawned = true; }
+    if (bossWave(s) && s.spawned >= s.quota && !s.bossSpawned) { makeEnemy(s, true); s.bossSpawned = true; }
     for (const e of [...s.enemies]) {
       if (e.hp <= 0) continue;
       e.age++;
@@ -292,7 +447,7 @@
         if (--e.castClock <= 0) {
           e.castClock = 540 - c * 40;
           if (c === 0 || c === 3) {
-            if (e.summons < 14 + c * 4) {
+            if (e.summons < (s.day?4:14 + c * 4)) {
               for (const offset of [-48, 48]) { makeEnemy(s, false, { x: clamp(e.x + offset, 40, 560), y: e.y + 18 }); e.summons++; }
             }
           }
@@ -308,7 +463,7 @@
       }
       if (e.y >= 399 - e.radius * .2 - .01 && --e.attackClock <= 0) {
         const hit = e.kind === 'boss' ? 15 : e.kind === 'guard' ? 7 : 4;
-        s.castle -= hit; s.stats.breaches++; e.attackClock = 180;
+        hurt(s,'front',hit,e.x,431); s.stats.breaches++; e.attackClock = 180;
         effect(s, 'ring', e.x, 431, 20, '#ba8b7a');
       }
     }
@@ -317,18 +472,20 @@
     for (const b of s.bolts) {
       b.x += b.vx * STEP; b.y += b.vy * STEP; b.life--;
       if (s.hero.invulnerable <= 0 && distance(b, s.hero) < 14) {
-        s.castle -= 5; s.hero.invulnerable = 110; b.life = 0; effect(s, 'ring', s.hero.x, s.hero.y, 25, '#bd8e81');
-      } else if (b.y >= 460) { s.castle -= 1; b.life = 0; }
+        hurt(s,'direct',5,s.hero.x,s.hero.y); s.hero.invulnerable = 110; b.life = 0; effect(s, 'ring', s.hero.x, s.hero.y, 25, '#bd8e81');
+      } else if (b.y >= 460) { hurt(s,'ink',1,b.x,456); b.life = 0; }
     }
     s.bolts = s.bolts.filter(b => b.life > 0 && b.x > -20 && b.x < 620);
     s.enemies = s.enemies.filter(e => e.hp > 0);
     for (const fx of s.effects) fx.life--;
     s.effects = s.effects.filter(fx => fx.life > 0);
-    if (s.castle <= 0) { s.castle = 0; s.phase = 'defeat'; s.balls = []; s.bolts = []; return; }
-    if (s.spawned === s.quota && !s.enemies.length && (s.wave % 5 !== 0 || s.bossKilled)) {
+    if (s.castle <= 0) { s.castle = 0; s.phase = 'defeat'; report(s,false); s.balls = []; s.bolts = []; return; }
+    if (s.spawned === s.quota && !s.enemies.length && (!bossWave(s) || s.bossKilled)) {
       s.stats.waves++; s.balls = []; s.bolts = [];
       s.castle = Math.min(s.maxCastle, s.castle + 10 + s.base.garden * 4);
-      if (s.wave === 20) s.phase = 'victory';
+      report(s,true);
+      if (s.wave === (s.day?4:20)) s.phase = 'victory';
+      else if (s.wave>20 && totalEssence(s)>=32) { s.phase='forge'; s.wave++; }
       else { s.phase = 'reward'; offerRewards(s); }
     }
   }
@@ -337,7 +494,7 @@
     s.remainder += Math.min(seconds, .25);
     let count = 0;
     while (s.remainder + 1e-10 >= STEP && s.phase === 'battle' && !s.paused) {
-      s.remainder = Math.max(0, s.remainder - STEP); step(s, input); count++;
+      s.remainder = Math.max(0, s.remainder - STEP); step(s, input); count++; if(input.tap) input={...input,tap:false};
     }
     if (s.phase !== 'battle') s.remainder = 0;
     return count;
@@ -345,8 +502,8 @@
   function validate(s) {
     if (!s || typeof s !== 'object' || s.version !== VERSION) return false;
     if (!['ready', 'battle', 'reward', 'base', 'forge', 'victory', 'defeat'].includes(s.phase) || typeof s.paused !== 'boolean') return false;
-    if (!integer(s.seed, 1, 4294967295) || !integer(s.rng, 1, 4294967295) || !integer(s.tick, 0, 100000000) || !integer(s.wave, 1, 20)) return false;
-    for (const k of ['waveTick', 'shotClock', 'pulseClock', 'cycle', 'nextId', 'spawned', 'quota', 'spawnClock']) if (!integer(s[k], k === 'shotClock' ? -100000000 : 0, 100000000)) return false;
+    if (!integer(s.seed, 1, 4294967295) || !integer(s.rng, 1, 4294967295) || !integer(s.tick, 0, Number.MAX_SAFE_INTEGER) || !integer(s.wave, 1, s.day ? 4 : Number.MAX_SAFE_INTEGER)) return false;
+    for (const k of ['waveTick', 'shotClock', 'pulseClock', 'cycle', 'nextId', 'spawned', 'quota', 'spawnClock']) if (!integer(s[k], k === 'shotClock' ? -100000000 : 0, Number.MAX_SAFE_INTEGER)) return false;
     if (!finite(s.remainder) || s.remainder < 0 || s.remainder > .251 || !finite(s.castle) || !finite(s.maxCastle) || s.maxCastle < 180 || s.maxCastle > 285 || s.castle < 0 || s.castle > s.maxCastle) return false;
     if (!s.hero || !finite(s.hero.x) || !finite(s.hero.y) || s.hero.x < 30 || s.hero.x > 570 || s.hero.y < 394 || s.hero.y > 454 || !integer(s.hero.invulnerable, 0, 1000)) return false;
     if (!s.aim || !finite(s.aim.x) || !finite(s.aim.y) || s.aim.x < 0 || s.aim.x > WIDTH || s.aim.y < 0 || s.aim.y > HEIGHT || typeof s.autoFire !== 'boolean' || typeof s.bossSpawned !== 'boolean' || typeof s.bossKilled !== 'boolean') return false;
@@ -355,9 +512,9 @@
     if (!Array.isArray(s.equipped) || !s.equipped.length || s.equipped.length > 4 || new Set(s.equipped).size !== s.equipped.length || s.equipped.some(t => !s.inventory.some(o => o.type === t))) return false;
     if (!s.base || ['tower', 'garden', 'workshop'].some(k => !integer(s.base[k], 0, 3)) || Object.values(s.base).reduce((a, b) => a + b, 0) > 3) return false;
     if (s.maxCastle !== 180 + s.base.garden * 35) return false;
-    if (!s.stats || Object.keys(createGame(1).stats).some(k => !finite(s.stats[k]) || s.stats[k] < 0 || s.stats[k] > 1e9)) return false;
+    if (!s.stats || Object.keys(createGame(1).stats).some(k => !finite(s.stats[k]) || s.stats[k] < 0 || s.stats[k] > Number.MAX_SAFE_INTEGER)) return false;
     for (const k of ['kills', 'shots', 'bounces', 'bosses', 'fusions', 'evolved', 'breaches', 'waves']) if (!Number.isInteger(s.stats[k])) return false;
-    if (s.stats.waves > 20 || s.stats.bosses > 4) return false;
+    if (s.stats.bosses > (s.day ? s.wave : Math.floor(s.wave/5))) return false;
     const completed = ['reward', 'base', 'victory'].includes(s.phase) ? s.wave : s.wave - 1;
     if (s.stats.waves !== completed) return false;
     if (!Array.isArray(s.enemies) || s.enemies.length > 180 || !Array.isArray(s.balls) || s.balls.length > 100 || !Array.isArray(s.bolts) || s.bolts.length > 120 || !Array.isArray(s.effects) || s.effects.length > 100 || !Array.isArray(s.offers) || s.offers.length > 3) return false;
@@ -372,16 +529,36 @@
       if (!positional(b) || !isType(b.type) || !integer(b.id, 1, s.nextId) || !integer(b.mass, 1, 100) || !integer(b.life, 1, 530) || !finite(b.vx) || !finite(b.vy) || Math.abs(b.vx) > 1000 || Math.abs(b.vy) > 1000 || !integer(b.bounces, 0, 21) || ![4, 6].includes(b.radius) || typeof b.split !== 'boolean' || typeof b.child !== 'boolean' || !Array.isArray(b.hits) || b.hits.length > 180 || b.hits.some(h => !integer(h.id, 1, s.nextId) || !integer(h.until, 0, s.tick + 900))) return false;
     }
     for (const b of s.bolts) if (!positional(b) || !finite(b.vx) || !finite(b.vy) || Math.abs(b.vx) > 300 || Math.abs(b.vy) > 300 || !integer(b.life, 1, 700)) return false;
-    for (const fx of s.effects) if (!positional(fx) || !['ring', 'leaf', 'line', 'pulse'].includes(fx.kind) || !finite(fx.radius) || fx.radius < 0 || fx.radius > 500 || !integer(fx.life, 1, 32) || !finite(fx.x2) || !finite(fx.y2) || !/^#[0-9a-f]{6}$/i.test(fx.color)) return false;
+    for (const fx of s.effects) if (!positional(fx) || !['ring', 'leaf', 'line', 'pulse','stamp','hit','loss'].includes(fx.kind) || !finite(fx.radius) || fx.radius < 0 || fx.radius > 500 || !integer(fx.life, 1, 32) || !finite(fx.x2) || !finite(fx.y2) || !/^#[0-9a-f]{6}$/i.test(fx.color)) return false;
     for (const offer of s.offers) if (!offer || !['orb', 'repair'].includes(offer.kind) || (offer.kind === 'orb' && !isType(offer.type)) || (offer.kind === 'repair' && offer.amount !== 45)) return false;
     const ids = [...s.enemies, ...s.balls, ...s.bolts].map(o => o.id);
     if (new Set(ids).size !== ids.length) return false;
     if (s.phase === 'reward' && s.offers.length !== 3) return false;
     if (s.phase !== 'reward' && s.offers.length) return false;
-    if (s.phase === 'base' && (![5, 10, 15].includes(s.wave) || s.stats.waves !== s.wave)) return false;
-    if (s.phase === 'victory' && (s.wave !== 20 || s.stats.waves !== 20 || s.stats.bosses !== 4 || s.enemies.length)) return false;
-    if (s.phase === 'battle' && (s.quota !== 45 + s.wave * 3 + chapter(s) * 4 || s.spawned > s.quota)) return false;
-    if (s.phase !== 'defeat' && s.castle <= 0) return false;
+    if (s.phase === 'base' && (!(s.day?s.wave<4:[5, 10, 15].includes(s.wave)) || s.stats.waves !== s.wave)) return false;
+    if (s.phase === 'victory' && (s.wave !== (s.day?4:20) || s.stats.waves !== s.wave || s.stats.bosses !== 4 || s.enemies.length)) return false;
+    if (s.phase === 'battle' && (s.quota !== quota(s) || s.spawned > s.quota || s.spawnClock>76 || s.shotClock>41 || s.pulseClock>1680)) return false;
+    if ((s.phase==='defeat') !== (s.castle===0)) return false;
+    if (s.phase==='ready' && s.wave!==1 || s.phase==='reward' && s.wave===(s.day?4:20)) return false;
+    const built=s.base.tower+s.base.garden+s.base.workshop;
+    const chaptersWon=s.day ? completed : Math.floor(completed/5);
+    if(built!==Math.min(3,chaptersWon-(bossWave(s) && ['reward','base'].includes(s.phase)?1:0))) return false;
+    if(s.stats.bosses!==chaptersWon+Number(['battle','defeat'].includes(s.phase) && s.bossKilled)) return false;
+    if(s.phase==='battle') {
+      if(s.bossSpawned!==(bossWave(s)&&s.spawned===s.quota) || (s.bossKilled&&!s.bossSpawned)) return false;
+      if(s.enemies.filter(e=>e.kind==='boss').length!==Number(s.bossSpawned&&!s.bossKilled)) return false;
+    }
+    if(typeof s.assist!=='boolean'|| !integer(s.buffer,0,42)|| !integer(s.route,0,1) || !integer(s.marks,0,s.tick) ||
+       !integer(s.day,0,99991231) || s.day && (s.day<20000101 || s.seed!==(Math.imul(s.day,2654435761)>>>0))) return false;
+    for(const k of Object.keys(logbook())) if(k!=='rows' && !integer(s.journal?.[k],0,Number.MAX_SAFE_INTEGER)) return false;
+    if(!integer(s.startPulses,0,s.journal.pulses) || !integer(s.startFront,0,s.journal.front) || !Array.isArray(s.journal.rows)||s.journal.rows.length>20) return false;
+    for(const row of s.journal.rows) if(!row || !integer(row.wave,1,s.wave) || !integer(row.side,0,1) ||
+      !['court','gate','ice','bell'].includes(row.kind) || typeof row.passed!=='boolean' || typeof row.clear!=='boolean' ||
+      (row.prize!==''&&!isType(row.prize)) || !integer(row.hp,0,s.maxCastle) || !integer(row.score,0,s.journal.score) ||
+      !integer(row.ticks,0,s.tick)|| !Array.isArray(row.orbs)||row.orbs.length>4||!row.orbs.every(isType)) return false;
+    for (const b of s.balls) if ((b.focus!==undefined&&!integer(b.focus,0,600)) || (b.lock!==undefined&&!integer(b.lock,0,600)) ||
+      (b.bank!==undefined&&typeof b.bank!=='boolean') || (b.stamped!==undefined&&typeof b.stamped!=='boolean') ||
+      (b.chain!==undefined&&!integer(b.chain,0,200))) return false;
     return true;
   }
   function serialize(s) { return JSON.stringify({ format: 'ricochet-keep', version: VERSION, state: s }); }
@@ -389,11 +566,14 @@
     try {
       if (typeof raw !== 'string' || raw.length > 500000) return null;
       const data = JSON.parse(raw);
+      if(data.state && !('journal' in data.state) && !('day' in data.state)) {
+        Object.assign(data.state,{day:0,route:0,assist:false,buffer:0,marks:0,startFront:0, startPulses:0,journal:logbook()});
+      }
       if (data.format !== 'ricochet-keep' || data.version !== VERSION || !validate(data.state)) return null;
       return data.state;
     } catch { return null; }
   }
   return { VERSION, HZ, STEP, WIDTH, HEIGHT, BASE_TYPES, TYPES, RECIPES, createGame, chapter, level,
     totalEssence, startWave, equip, fuse, chooseReward, chooseBase, pause, pulse, step, advance, serialize, restore, validate,
-    sweepCircle, makeEnemy, launch, impact, moveBall };
+    createDaily,endless,setRoute,challenge,links,terrain,pins,preview,sweepCircle, makeEnemy, launch, impact, moveBall };
 });

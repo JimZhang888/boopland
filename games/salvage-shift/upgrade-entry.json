@@ -1,0 +1,26 @@
+{
+  "description": "推车跑完经典五夜，或接下每日委托。规划取货路线，给金标珍物套上护套，避开巡逻准时回港。",
+  "locales": {
+    "en": {
+      "description": "Work five nights or take the daily shift. Plan a cart route, wrap fragile finds and dodge patrols on the way back."
+    },
+    "ja": {
+      "description": "定番の五夜や今日の便に出発。手押し車の道順を決め、金札の品を包み、巡回を避けて港へ。"
+    },
+    "ko": {
+      "description": "다섯 밤이나 오늘의 의뢰에 도전하세요. 수레 경로를 짜고 귀중품을 보호해 순찰을 피해 돌아오세요."
+    },
+    "fr": {
+      "description": "Cinq nuits ou la mission du jour. Tracez votre trajet, protégez les trésors et évitez les patrouilles au retour."
+    },
+    "de": {
+      "description": "Fünf Nächte oder eine Tagestour. Plane die Route, schütze deine Schätze und umgehe die Patrouillen auf dem Rückweg."
+    },
+    "es": {
+      "description": "Juega cinco noches o el turno diario. Traza una ruta, protege las piezas frágiles y evita las patrullas de vuelta al muelle."
+    },
+    "pt-BR": {
+      "description": "Jogue cinco noites ou o turno diário. Planeje a rota, proteja as peças frágeis e evite as patrulhas na volta à doca."
+    }
+  }
+}

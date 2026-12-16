@@ -1,0 +1,26 @@
+{
+  "description": "拖动手牌凑顺子，比较弃牌再敲牌。挑战百分快局与松果杯，逐手复盘学会防下扣。",
+  "locales": {
+    "en": {
+      "description": "Arrange runs, compare discards and knock. Race to 100, play the Acorn Cup and replay each turn."
+    },
+    "ja": {
+      "description": "手札を並べ、捨て札を比べてノック。100点戦とどんぐり杯に挑み、一手ずつ振り返ろう。"
+    },
+    "ko": {
+      "description": "패를 정리하고 버릴 카드를 비교해 노크하세요. 100점 대결과 도토리 컵에 도전하고 한 수씩 복기해요."
+    },
+    "fr": {
+      "description": "Formez vos suites, comparez les défausses et frappez. Visez 100 points, jouez la coupe et revoyez chaque tour."
+    },
+    "de": {
+      "description": "Bilde Folgen, vergleiche Ablagen und klopfe. Spiele bis 100 oder im Eichelcup und sieh jeden Zug noch mal an."
+    },
+    "es": {
+      "description": "Forma escaleras, compara descartes y cierra. Juega a 100 o disputa la Copa Bellota y repasa cada turno."
+    },
+    "pt-BR": {
+      "description": "Monte sequências, compare descartes e bata. Jogue até 100 ou dispute a Copa Bolota e reveja cada turno."
+    }
+  }
+}

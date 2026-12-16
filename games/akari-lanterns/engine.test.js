@@ -165,12 +165,12 @@ test('independent solver matches exhaustive enumeration of 80 tiny random puzzle
     assert.deepEqual(found.solutions.map(s=>s.join(',')).sort(),expected.sort(),`tiny case ${trial}`);
   }
 });
-test('catalogue contains 24 distinct originals in four chapters',()=>{
-  assert.equal(levels.length,24);assert.equal(new Set(levels.map(l=>l.rows.join(''))).size,24);
-  assert.equal(new Set(levels.map(l=>l.id)).size,24);
-  for(let chapter=0;chapter<4;chapter++)assert.equal(levels.filter(l=>l.chapter===chapter).length,6);
+test('catalogue contains 60 distinct originals in ten chapters',()=>{
+  assert.equal(levels.length,60);assert.equal(new Set(levels.map(l=>l.rows.join(''))).size,60);
+  assert.equal(new Set(levels.map(l=>l.id)).size,60);
+  for(let chapter=0;chapter<10;chapter++)assert.equal(levels.filter(l=>l.chapter===chapter).length,6);
 });
-for(const [i,definition]of levels.entries())test(`puzzle ${String(i+1).padStart(2,'0')} has exactly one independently verified solution`,()=>{
+for(const [i,definition]of [...levels,...levels.daily].entries())test(`puzzle ${String(i+1).padStart(2,'0')} has exactly one independently verified solution`,()=>{
   const l=E.parse(definition.rows,definition.id),result=solve(definition.rows,{limit:2});
   assert.equal(result.aborted,false);assert.equal(result.solutions.length,1);
   assert.deepEqual(result.solutions[0].slice().sort((a,b)=>a-b),definition.solution.slice().sort((a,b)=>a-b));
@@ -194,6 +194,43 @@ test('static localization bindings, offline scripts and required shared scripts 
   for(const m of html.matchAll(/data-i18n(?:-label)?="akari\.([^"]+)"/g))assert.ok(dictionaries.en[m[1]],m[1]);
   const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(scripts.filter(p=>p==='../../i18n.js').length,1);assert.equal(scripts.filter(p=>p==='../../analytics.js').length,1);
-  for(const src of scripts){assert.ok(!/^https?:/.test(src));assert.ok(fs.existsSync(path.resolve(__dirname,src)),src);}
+  for(const src of scripts){assert.ok(!/^https?:/.test(src));assert.ok(fs.existsSync(path.resolve(__dirname,src.split('?')[0])),src);}
   assert.ok(!/fetch\s*\(|type="module"/.test(html));
+});
+
+const L=require('./logic');
+test('All 144 puzzles are distinct. Full proof paths are legal and reversible',()=>{
+  const all=[...levels,...levels.daily];
+  assert.equal(new Set(all.map(l=>l.rows.join(''))).size,144);
+  const counts={};
+  for(const d of all){
+    const l=E.parse(d.rows,d.id);let s=E.createState(l);
+    for(let n=0;n<d.solution.length;n++){
+      const p=L.proof(l,s,d.solution);
+      assert.ok(d.solution.includes(p.index)&&!s.cells[p.index]);
+      for(const frame of p.frames){
+        assert.ok(E.validCells(l,frame.cells));
+        counts[frame.key]=(counts[frame.key]||0)+1;
+      }
+      const next=L.apply(l,s,p);
+      assert.deepEqual(E.undo(next).cells,s.cells);
+      s=next;
+    }
+    assert.equal(L.proof(l,s,d.solution),null);
+    assert.equal(E.analyze(l,s.cells).solved,true);
+    for(const i of l.white){
+      const blank=E.createState(l),ray=L.inspect(l,blank.cells,i);
+      assert.deepEqual(ray.group,l.rays[i]);
+      if(d.solution.includes(i))continue;
+      const bad=E.toggle(l,blank,i),p=L.proof(l,bad,d.solution);
+      assert.equal(p.value,E.EMPTY);assert.equal(p.index,i);
+      assert.deepEqual(L.apply(l,bad,p).cells,blank.cells);
+    }
+  }
+  console.log('Proof frames',counts);
+});
+test('Daily rotation and date change across year boundary',()=>{
+  const set=new Set();
+  for(let i=0;i<84;i++)set.add(L.dailyIndex(L.dayKey(new Date(2026,11,i+1)),84));
+  assert.equal(set.size,84);
 });

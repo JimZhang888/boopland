@@ -1,0 +1,26 @@
+{
+  "description": "洗净、拼合、补色、压印，接下顾客委托，收集 27 件旧物的故事。",
+  "locales": {
+    "en": {
+      "description": "Clean, fit pieces, repaint and emboss 27 keepsakes for customers. Collect their stories."
+    },
+    "ja": {
+      "description": "洗浄、組み立て、色直し、型押し。依頼を受けて27点の古道具の物語を集めよう。"
+    },
+    "ko": {
+      "description": "손님을 위해 닦고 조립하고 색을 칠하고 도장을 찍어 27개의 이야기를 모아요."
+    },
+    "fr": {
+      "description": "Nettoyez, assemblez, recolorez et marquez 27 objets sur commande. Gardez leurs histoires."
+    },
+    "de": {
+      "description": "Reinige, flicke, bemale und präge 27 Schätze im Auftrag deiner Kunden. Sammle ihre Geschichten."
+    },
+    "es": {
+      "description": "Limpia, encaja piezas, pinta y estampa 27 objetos por encargo. Colecciona sus historias."
+    },
+    "pt-BR": {
+      "description": "Limpe, encaixe, pinte e carimbe 27 objetos por encomenda. Colecione suas histórias."
+    }
+  }
+}

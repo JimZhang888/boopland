@@ -112,17 +112,18 @@ test('bottom-floor traps stay inside the board, can be escaped and serialize cor
 
 const witnesses=require('./verification/solutions.json');
 const decode={L:'left',R:'right',U:'up',D:'down','.':'wait',Z:'digLeft',X:'digRight'};
-test('the witness file covers all twenty levels exactly once',()=>{assert.deepEqual(witnesses.map(w=>w.level),levels.map(l=>l.id));});
+test('the witness file covers all forty levels exactly once',()=>{assert.deepEqual(witnesses.map(w=>w.level),levels.map(l=>l.id));});
 for(const witness of witnesses)test('level '+witness.level+': real guards enabled, witness wins without death or rescue',()=>{
   let s=E.createState(levels[witness.level-1]);
   for(const code of witness.trace){assert.ok(decode[code]);s=E.step(s,decode[code]);assert.notEqual(s.status,'lost');}
   assert.equal(s.status,'won');assert.equal(s.gold.length,0);assert.equal(s.tick,witness.ticks);assert.equal(s.digs,witness.digs);assert.equal(s.rescues,0);
+  if(s.level.plate){assert.ok(s.blue);assert.ok(s.gate>0);assert.equal(s.gate,witness.remaining);}
 });
 
 // Independent navigation oracle. It does not call engine movement/pathfinding.
 // Its graph includes forced falling and deliberate bar drops, with original masonry.
 function oracle(level, start) {
-  const at=(x,y)=>level.map[y]?.[x] || '#', block=c=>c==='#'||c==='B';
+  const at=(x,y)=>level.map[y]?.[x] || '#', block=c=>'#BMF'.includes(c);
   const queue=[{...start,path:[]}], found=new Map([[start.x+','+start.y,[]]]);
   for(let i=0;i<queue.length;i++) {
     const p=queue[i], tile=at(p.x,p.y), falls=tile!=='H'&&tile!=='-'&&!block(at(p.x,p.y+1));
@@ -138,16 +139,16 @@ function oracle(level, start) {
   return found;
 }
 for(const level of levels) test('level '+level.id+': every treasure and exit are mutually reachable; oracle trace wins', () => {
-  const targets=[level.start,...level.gold,level.exit];
+  const targets=[level.start,...level.gold,...(level.plate?[level.blue,level.plate]:[]),level.exit];
   for(const from of targets) {
     const reachable=oracle(level,from);
     for(const target of targets) assert.ok(reachable.has(target.x+','+target.y),'unreachable '+JSON.stringify({from,target}));
   }
   let s=E.createState({...level,guards:[]});
-  for(const target of [...level.gold,level.exit]) {
+  for(const target of [...level.gold,...(level.plate?[level.blue,level.plate]:[]),level.exit]) {
     const path=oracle(level,s.player).get(target.x+','+target.y);
     for(const a of path) {
-      if(E.mode(s,s.player)!=='fall') while(s.player.cooldown) s=E.step(s);
+      if(E.mode(s,s.player)!=='fall') while(s.player.cooldown>1) s=E.step(s);
       s=E.step(s,a);
     }
     assert.deepEqual([s.player.x,s.player.y],[target.x,target.y]);
@@ -173,3 +174,47 @@ test('seeded random play is deterministic, preserves invariants, and never leaks
   }
 });
 module.exports={oracle};
+
+test('timed exit: pressure holds, leaving starts countdown, zero closes before movement',()=>{
+  const l=fixture(['#######','#.....#','#######'],{plate:{x:1,y:1},windowTicks:4,exit:{x:3,y:1},gold:[],blue:{x:5,y:1}});
+  const s=steps(E.createState(l),10);assert.equal(s.gate,4);
+  const out=E.step(s,'right');assert.equal(out.gate,3);
+  assert.equal(steps(out,2,'right').status,'won');
+  assert.equal(E.hint(out).target,l.exit);
+  assert.equal(E.hint({...out,gate:1}).target,l.plate);
+  const late=E.step(steps(out,2),'right');assert.equal(late.gate,0);assert.equal(late.status,'running');
+  assert.equal(E.hint(late).target,l.plate);
+  assert.equal(steps(late,4,'left').gate,4);
+});
+test('blue crystal extends a live timer only once, survives rescue, and is optional',()=>{
+  const l=fixture(['#######','#.....#','#######'],{plate:{x:1,y:1},windowTicks:20,blue:{x:2,y:1}});
+  let s=E.step(E.step(E.createState(l)),'right');
+  assert.ok(s.blue);assert.equal(s.gate,44);s=E.step(s);assert.equal(s.gate,43);
+  assert.equal(steps(s,2,'left').gate,45);
+  const rescued=E.rescue({...s,status:'lost'});assert.ok(rescued.blue);assert.equal(rescued.gate,0);
+});
+test('clay slows, green arrows accelerate, neither can be dug',()=>{
+  const l=fixture(['#######','#.....#','#BMFBB#','#######']);
+  const s=E.createState(l);assert.equal(E.step(s,'digRight').digs,0);
+  const clay=E.step(s,'right');assert.equal(clay.player.cooldown,4);
+  assert.equal(steps(clay,3,'right').player.x,2);const fast=steps(clay,4,'right');assert.equal(fast.player.cooldown,1);
+  assert.equal(E.step(fast,'right').player.x,4);
+});
+test('patrol turns at its endpoint and widens its chase radius during countdown',()=>{
+  let s=E.createState(levels[20]);const g=s.guards[0];Object.assign(g,s.level.patrols[0],{cooldown:0});
+  const next=E.step(s);assert.equal(next.guards[0].returning,true);assert.ok(next.guards[0].x>g.x);
+  s.player={...s.player,x:9,y:7};assert.equal(E.hunting(s,g,0),false);s.gate=5;assert.equal(E.hunting(s,g,0),true);
+});
+test('scripted demos match witnesses and every real-clock checkpoint can reload',()=>{
+  const sandbox={window:{}};
+  require('node:vm').runInNewContext(require('node:fs').readFileSync(require.resolve('./routes.js'),'utf8'),sandbox);
+  for(const w of witnesses){
+    const trace=sandbox.window.LadderRoutes[w.level-1];assert.equal(trace,w.trace);
+    let s=E.createState(levels[w.level-1]);
+    for(const c of trace){
+      s=E.step(s,decode[c]);const saved=E.snapshot(s),loaded=E.restore(saved,levels);
+      assert.ok(loaded,'restore level '+w.level+' at '+s.tick);assert.deepEqual(E.snapshot(loaded),saved);s=loaded;
+    }
+    assert.equal(s.status,'won');
+  }
+});

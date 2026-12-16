@@ -24,12 +24,12 @@ test('static translated text and all local entry resources exist without modules
   for (const match of html.matchAll(/data-i18n(?:-label|-title)?="klondike\.([^"]+)"/g)) assert.ok(messages.en[match[1]], match[1]);
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     assert.ok(!/^https?:|^\//.test(match[1]), match[1]);
-    assert.ok(fs.existsSync(path.resolve(__dirname, match[1])), match[1]);
+    assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split('?')[0])), match[1]);
   }
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g) || []).length, 1);
   assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js"/g) || []).length, 1);
   assert.ok(html.includes('data-i18n="common.back"'));
-  for (const name of ['engine.js', 'game.js', 'translations.js']) {
+  for (const name of ['engine.js', 'game.js', 'translations.js', 'strategy.js', 'deals.js']) {
     const js = fs.readFileSync(path.join(__dirname, name), 'utf8');
     assert.equal(/\bfetch\s*\(|\bimport\s*\(/.test(js), false, name);
   }
@@ -48,4 +48,15 @@ test('catalog record uses the assigned path, category and seven complete locale 
     assert.equal(entry.title, messages[language].title);
     assert.ok(entry.description.length > 10);
   }
+});
+
+test('upgrade copy covers every locale and the loader counts each blocking dependency', () => {
+  const upgrade = JSON.parse(fs.readFileSync(path.join(__dirname, 'upgrade-entry.json'), 'utf8'));
+  assert.ok(upgrade.description.length>10);
+  assert.deepEqual(Object.keys(upgrade.locales).sort(),Object.keys(messages).filter(l=>l!=='zh-CN').sort());
+  for(const entry of Object.values(upgrade.locales)) assert.ok(entry.description.length>10);
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+  const scripts=Array.from(html.matchAll(/<script[^>]*src="([^"]+)"/g),m=>m[1]);
+  assert.ok(scripts[0].includes('game-loader.js'));
+  assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]),scripts.filter(src=>!/analytics|game-loader/.test(src)).length);
 });

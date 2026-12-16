@@ -43,6 +43,104 @@
     { left: 120, right: 840, budget: 4930, limits: { road: 9, wood: 26, rope: 8 }, mass: 18, loads: [10, 13, 16, 18], speed: 68, wind: 72, anchors: [[480, 120]], style: 'hybrid', height: 80 },
     { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 20, loads: [10, 14, 17, 20], speed: 70, wind: 76, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 }
   ];
+
+  // New routes are composed from independently anchored bays. In each bay
+  // a hatched cut-out removes part of the working grid, including through-lines.
+  // A/V: timber above/below. S/L/R: central or offset hanging fan. P: rock
+  // shoes. X: twin suspension. H: alternating compression and suspension.
+  const routes = [
+    // bays, trials, crosswind, hanging freight [deck joint, tonnes], front axle share
+    ['P4', [4,7], 12, [], .5],
+    ['S5', [4,8], 18, [], .5],
+    ['A3 V3', [5,8], 24, [], .5],
+    ['P3 S4', [6,10], 26, [], .5],
+    ['V4 A3', [6,9], 30, [], .5],
+    ['H6', [6,10,12], 35, [], .5],
+    ['L4', [5,8], 20, [[1,3]], .5],
+    ['P5', [5,9], 27, [[3,4]], .5],
+    ['S3 V3', [5,9], 30, [[2,3],[4,2]], .5],
+    ['X7', [6,10], 38, [[3,3],[5,3]], .5],
+    ['A3 P4', [6,9,11], 40, [[2,2],[5,3]], .5],
+    ['H4 R4', [7,10,12], 44, [[1,3],[6,2]], .5],
+    ['R5', [6,10], 26, [], .72],
+    ['V3 S3', [6,10], 32, [], .24],
+    ['H7', [6,11], 44, [], .78],
+    ['L4 A4', [6,9,11], 46, [], .3],
+    ['P3 V3 P3', [7,10,12], 50, [], .72],
+    ['X8', [7,10,11], 52, [], .22],
+    ['S3 H4', [6,11], 36, [[1,3],[5,2]], .7],
+    ['P4 A4', [6,9,11], 42, [[2,4],[6,2]], .26],
+    ['V3 R5', [6,9,11], 52, [[1,2],[6,4]], .76],
+    ['H4 H5', [7,11,14], 60, [[2,3],[5,3],[8,3]], .25],
+    ['L3 P3 R3', [8,12,15], 64, [[1,3],[4,4],[8,3]], .7],
+    ['A3 H3 V3', [7,9,11,13], 70, [[2,2],[4,4],[7,2]], .32]
+  ];
+  function route([spec, loads, wind, freight, share], district) {
+    const bays = spec.split(' '), road = bays.reduce((n,b)=>n+Number(b[1]),0);
+    const left = 480-road*40, right = 960-left;
+    const anchors = [], zones = [], braces = [];
+    let x=left;
+    for(const bay of bays) {
+      const kind=bay[0], n=Number(bay[1]), end=x+n*80, mid=(x+end)/2;
+      if(x!==left) anchors.push([x,DECK]);
+      const clear=(a,b,high)=>zones.push({x:a+9, w:b-a-18, y:high?64:346, h:high?220:110});
+      const brace=(ax,ay,bx,by,type='wood')=>braces.push({type,a:{x:ax,y:ay},b:{x:bx,y:by}});
+      if(kind==='A'||kind==='V'){
+        const y=kind==='A'?240:400;
+        clear(x,end,y>DECK);
+        for(let j=x;j<end;j+=80){
+          brace(j,DECK,j+40,y); brace(j+40,y,j+80,DECK);
+          if(j+80<end) brace(j+40,y,j+120,y);
+        }
+      } else {
+        if(kind!=='H') clear(x,end,kind==='P');
+        for(let j=1;j<n;j++){
+          const deck=x+80*j, low=kind==='P'||(kind==='H'&&j%2===1);
+          const ax=kind==='P'?Math.min(x+Math.ceil(j/2)*160-40,end-80):
+            kind==='H'?deck:kind==='X'?(deck<=mid?x+120:end-120):
+            mid+(kind==='L'?-80:kind==='R'?80:0);
+          const ay=low?400:kind==='H'?200:160;
+          if(!anchors.some(a=>a[0]===ax&&a[1]===ay)) anchors.push([ax,ay]);
+          brace(ax,ay,deck,DECK,low?'wood':'rope');
+          if(kind==='H')clear(deck-40,deck+40,low);
+        }
+      }
+      x=end;
+    }
+    const counts = { road, wood:0, rope:0 };
+    let price=road*120;
+    for(const e of braces){counts[e.type]++;price+=cost(e);}
+    if(counts.wood)counts.wood+=2;
+    if(counts.rope)counts.rope++;
+    return {left,right,anchors,zones,braces,limits:counts,budget:Math.ceil(price/8.4)*10,
+      mass:loads.at(-1),loads,wind,speed:72,style:'route',district,share,
+      freight:freight.map(([i,weight])=>({x:left+80*i,weight}))};
+  }
+  function daily(day) {
+    // Each date uses an independently saved reverse route, with a different
+    // wind and weight distribution. Use calendar days, independent of DST.
+    const seed=Math.floor(Date.parse(day+'T00:00:00Z')/86400000);
+    const index=((seed*7)%24+24)%24, source=LEVELS[30+index];
+    const mirror=p=>({x:960-p.x,y:p.y});
+    return {...source, day, index:30+index, wind:source.wind+7,
+      share:source.share===.5 ? .65 : 1-source.share,
+      anchors:source.anchors.map(([x,y])=>[960-x,y]),
+      zones:source.zones.map(z=>({...z,x:960-z.x-z.w})),
+      freight:source.freight.map(f=>({...f,x:960-f.x})),
+      braces:source.braces.map(e=>({...e,a:mirror(e.a),b:mirror(e.b)}))};
+  }
+  function obstructed(level,a,b) {
+    return level.zones?.some(z=>{
+      let lo=0, hi=1;
+      for(const axis of ['x','y']){
+        const start=z[axis], end=start+(axis==='x'?z.w:z.h), d=b[axis]-a[axis];
+        if(!d){ if(a[axis]<start||a[axis]>end)return false; continue; }
+        const p=(start-a[axis])/d,q=(end-a[axis])/d;
+        lo=Math.max(lo,Math.min(p,q));hi=Math.min(hi,Math.max(p,q));
+      }
+      return lo<=hi;
+    })||false;
+  }
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const same = (a, b) => a.x === b.x && a.y === b.y;
   const snap = p => ({ x: Math.round(p.x / GRID) * GRID, y: Math.round(p.y / GRID) * GRID });
@@ -59,9 +157,10 @@
     edges.forEach(edge => { counts[edge.type]++; spent += cost(edge); });
     return { spent, counts };
   }
+  routes.forEach((data,i)=>LEVELS.push(route(data,Math.floor(i/6))));
   function validate(level, edges, edge) {
     if (!edge || !edge.a || !edge.b) return 'invalid';
-    const material = Object.hasOwn(MATERIALS, edge.type) ? MATERIALS[edge.type] : null;
+    const material = typeof edge.type==='string' && Object.hasOwn(MATERIALS, edge.type) ? MATERIALS[edge.type] : null;
     if (!material || ![edge.a.x, edge.a.y, edge.b.x, edge.b.y].every(Number.isFinite)) return 'invalid';
     const length = distance(edge.a, edge.b);
     if (length < 16) return 'short';
@@ -69,6 +168,7 @@
     for (const p of [edge.a, edge.b]) {
       if (!allowedPoint(level, p)) return 'bounds';
     }
+    if (obstructed(level,edge.a,edge.b)) return 'blocked';
     if (edge.type === 'road' && Math.abs(edge.a.y - edge.b.y) > Math.abs(edge.a.x - edge.b.x) * 0.55) return 'slope';
     if (edges.some(e => (same(e.a, edge.a) && same(e.b, edge.b)) || (same(e.a, edge.b) && same(e.b, edge.a)))) return 'duplicate';
     // Collinear overlap would create invisible double-strength members.
@@ -89,7 +189,7 @@
   // A gesture is one edit, even when it needs several standard-length members.
   // Intermediate joints snap to the same discrete grid as the pointer preview.
   function planConnection(level, edges, edge) {
-    if (!edge || !Object.hasOwn(MATERIALS, edge.type) || !edge.a || !edge.b) return { error: 'invalid', pieces: [] };
+    if (!edge || typeof edge.type!=='string' || !Object.hasOwn(MATERIALS, edge.type) || !edge.a || !edge.b) return { error: 'invalid', pieces: [] };
     if (!allowedPoint(level, edge.a) || !allowedPoint(level, edge.b)) return { error: 'bounds', pieces: [] };
     const initial = validate(level, edges, edge);
     if (initial !== 'long') return { error: initial, pieces: initial ? [] : [{ type: edge.type, a: { ...edge.a }, b: { ...edge.b } }] };
@@ -141,6 +241,7 @@
     const edges = [], add = (type, x1, y1, x2, y2) => edges.push({ type, a: { x: x1, y: y1 }, b: { x: x2, y: y2 } });
     const n = (level.right - level.left) / 80;
     for (let i = 0; i < n; i++) add('road', level.left + i * 80, DECK, level.left + (i + 1) * 80, DECK);
+    if (level.braces) return edges.concat(level.braces.map(e=>({type:e.type,a:{...e.a},b:{...e.b}})));
     if (level.style !== 'cable') {
       for (let i = 0; i < n; i++) {
         const x = level.left + i * 80, y = DECK + level.height;
@@ -163,6 +264,21 @@
       add('rope', ...tower, x, DECK);
     }
     return edges;
+  }
+  function guide(level) {
+    const target=example(level);
+    if(level.left===280 && level.style==='hybrid' && level.mass===6) target.pop();
+    return target;
+  }
+  function repair(level,design) {
+    const target=guide(level);
+    const matches=(e,f)=> e.type===f.type && ((same(e.a,f.a)&&same(e.b,f.b))||(same(e.a,f.b)&&same(e.b,f.a)));
+    const extra=design.filter(e=>!target.some(f=>matches(e,f)));
+    const missing=target.filter(e=>!design.some(f=>matches(e,f)));
+    if(!missing.length&&!extra.length)return null;
+    const remove=extra.length>0 && (!missing.length||validate(level,design,missing[0])!==null);
+    const edge=remove?extra.at(-1):missing[0];
+    return {edge,remove,count:missing.length+extra.length};
   }
   function connected(level, edges) {
     const start = `${level.left},${DECK}`, goal = `${level.right},${DECK}`, graph = new Map();
@@ -193,8 +309,15 @@
       nodes[a].mass += mass; nodes[b].mass += mass;
       return { a, b, type: e.type, length, lambda: 0, stress: 0, peak: 0, damage: 0, broken: false };
     });
-    return { level, nodes, edges, time: 0, waveTime: 0, wave: 0, completed: 0, loads: testLoads(level).slice(), progress: 0, wind: 0,
-      accumulator: 0, status: 'running', reason: null, broken: 0, maxStress: 0, paused: false, car: newCar(level), particles: [] };
+    // Attach freight to a material coordinate, even on a ramp. A sagging
+    // road must not shed its payload by moving outside a collision tolerance.
+    const freight=(level.freight||[]).map(f=>{
+      const edge=edges.find(e=>e.type==='road'&&(nodes[e.a].x-f.x)*(nodes[e.b].x-f.x)<=0);
+      const t=edge?(f.x-nodes[edge.a].x)/(nodes[edge.b].x-nodes[edge.a].x):0;
+      return {...f,edge,t};
+    });
+    return { level, nodes, edges, freight, time: 0, waveTime: 0, wave: 0, completed: 0, loads: testLoads(level).slice(), progress: 0, wind: 0,
+      firstBreak:null, critical:null, peaks:[], accumulator: 0, status: 'running', reason: null, broken: 0, maxStress: 0, paused: false, car: newCar(level), particles: [] };
   }
   function surface(sim, x, nearY) {
     const { level, nodes } = sim;
@@ -218,10 +341,17 @@
     sim.waveTime += dt;
     sim.wind = windAt(level, sim.time);
     nodes.forEach(n => { n.load = 0; });
-    for (const hit of car.contacts) {
+    for (const {edge,t,weight} of sim.freight) {
+      if(edge&&!edge.broken){
+        nodes[edge.a].load+=weight*(1-t);
+        nodes[edge.b].load+=weight*t;
+      }
+    }
+    for (const [index,hit] of car.contacts.entries()) {
+      const fraction=index===1?(level.share??.5):1-(level.share??.5);
       if (hit?.edge && !hit.edge.broken) {
-        nodes[hit.edge.a].load += sim.loads[sim.wave] * 0.5 * (1 - hit.t);
-        nodes[hit.edge.b].load += sim.loads[sim.wave] * 0.5 * hit.t;
+        nodes[hit.edge.a].load += sim.loads[sim.wave] * fraction * (1 - hit.t);
+        nodes[hit.edge.b].load += sim.loads[sim.wave] * fraction * hit.t;
       }
     }
     nodes.forEach(n => {
@@ -261,9 +391,16 @@
       const ratio = force / MATERIALS[e.type].strength;
       e.stress += (ratio - e.stress) * 0.08;
       e.peak = Math.max(e.peak, e.stress);
-      sim.maxStress = Math.max(sim.maxStress, e.stress);
+      sim.peaks[sim.wave]=Math.max(sim.peaks[sim.wave]||0,e.stress);
+      if(e.stress>sim.maxStress){
+        sim.maxStress=e.stress;
+        sim.critical={index:edges.indexOf(e),wave:sim.wave,x:car.x,stress:e.stress};
+      }
       e.damage = ratio > 1 ? e.damage + dt * (ratio - 0.85) : Math.max(0, e.damage - dt * 0.5);
-      if (e.damage > 0.13 || distance(nodes[e.a], nodes[e.b]) > e.length * 1.22) { e.broken = true; sim.broken++; }
+      if (e.damage > 0.13 || distance(nodes[e.a], nodes[e.b]) > e.length * 1.22) {
+        e.broken = true; sim.broken++; e.brokeAt=sim.time;
+        if(!sim.firstBreak)sim.firstBreak={index:edges.indexOf(e),wave:sim.wave,x:car.x,stress:e.stress};
+      }
     }
     if (sim.waveTime > 0.65) car.x += level.speed * dt * (car.air > 0.2 ? 0.6 : 1);
     const left = surface(sim, car.x - 20, car.y + 13), right = surface(sim, car.x + 20, car.y + 13);
@@ -309,5 +446,5 @@
     }
     return result;
   }
-  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, LEVELS, snap, freeLevel, testLoads, windAt, anchors, allowedPoint, cost, usage, validate, planConnection, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
+  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, guide, repair, daily, obstructed, LEVELS, snap, freeLevel, testLoads, windAt, anchors, allowedPoint, cost, usage, validate, planConnection, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
 });

@@ -24,7 +24,7 @@ test('all eight languages provide every message and matching dynamic placeholder
 test('static, accessible and direct dynamic bindings exist in the dictionaries',()=>{
   for(const m of html.matchAll(/data-i18n(?:-label|-title)?="ink\.([^"]+)"/g)) assert.ok(translations.en[m[1]],m[1]);
   for(const m of js.matchAll(/\bt\('([^']+)'(?:,|\))/g)) assert.ok(translations.en[m[1]],m[1]);
-  for(let level=1;level<=12;level++) for(const lang of langs) assert.ok(translations[lang]['page'+level]);
+  for(let level=1;level<=30;level++) for(const lang of langs) assert.ok(translations[lang]['page'+level]);
 });
 test('catalogue has the requested identity and all seven localized records',()=>{
   assert.equal(catalogue.title,'圈地小画家'); assert.equal(catalogue.category,'动作');
@@ -37,7 +37,7 @@ test('catalogue has the requested identity and all seven localized records',()=>
 test('the static entry uses available relative files and exactly one shared language/analytics script',()=>{
   for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const ref=match[1]; assert.ok(!/^(https?:|\/)/.test(ref),'external or absolute '+ref);
-    assert.ok(fs.existsSync(path.resolve(__dirname,ref)),ref);
+    assert.ok(fs.existsSync(path.resolve(__dirname,ref.split("?")[0])),ref);
   }
   assert.equal((html.match(/src="\.\.\/\.\.\/i18n.js"/g)||[]).length,1);
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);

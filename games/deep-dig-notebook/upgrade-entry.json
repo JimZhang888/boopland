@@ -1,0 +1,12 @@
+{
+  "description": "挖通四层经典矿井，或带上手记挑战随机远征。沿绳回访矿脉，集齐温室遗物和勘测章。",
+  "locales": {
+    "en": { "description": "Dig through four classic layers or try a seeded expedition. Retrace your rope routes to collect greenhouse relics and survey seals." },
+    "ja": { "description": "定番の4層鉱山やシードで変わる遠征に挑戦。ロープを伝って鉱脈を再び訪れ、温室の遺物と測量印を集めよう。" },
+    "ko": { "description": "네 층의 클래식 광산을 파거나 시드 탐사에 도전하세요. 로프를 타고 광맥으로 돌아가 온실 유물과 측량 도장을 모으세요." },
+    "fr": { "description": "Creusez quatre couches classiques ou partez en expédition aléatoire. Revenez par les cordes pour réunir les reliques de la serre et les sceaux de relevé." },
+    "de": { "description": "Erkunde vier klassische Schichten oder eine zufällige Mine. Kehre am Seil zu den Adern zurück und sammle Gewächshausrelikte und Messsiegel." },
+    "es": { "description": "Excava cuatro capas clásicas o prueba una expedición con semilla. Vuelve por las cuerdas para reunir reliquias del invernadero y sellos de sondeo." },
+    "pt-BR": { "description": "Escave quatro camadas clássicas ou explore uma mina gerada por semente. Volte pelas cordas e reúna relíquias da estufa e selos de pesquisa." }
+  }
+}

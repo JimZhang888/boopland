@@ -1,38 +1,38 @@
 {
   "title": "圈地小画家",
-  "description": "绕开游走墨团，画线圈出纸上花园。挑战十二页渐进画册，随时暂停续画。",
+  "description": "绕开墨团圈出花园，连圈加分或定住墨团。挑战 30 页画册和每日页，回看精彩路线。",
   "path": "./games/ink-territory/index.html",
   "category": "动作",
-  "color": "#dce5d8",
+  "color": "#fdedd2",
   "locales": {
     "en": {
       "title": "Little Land Painter",
-      "description": "Draw around roaming ink blots to claim a paper garden. Twelve progressive pages, with pause and resume."
+      "description": "Chain cuts for bonus points or freeze the blots. Paint 30 pages, try the daily challenge and replay your routes."
     },
     "ja": {
       "title": "小さな陣取り画家",
-      "description": "動くインクをよけて線を閉じ、紙の庭に色を塗ろう。全12ページ、いつでも中断と再開。"
+      "description": "インクをよけ、連続で囲むか動きを止めよう。全30ページと日替わりの挑戦、リプレイも。"
     },
     "ko": {
       "title": "꼬마 땅따먹기 화가",
-      "description": "움직이는 잉크를 피해 선을 닫고 종이 정원을 색칠하세요. 12페이지에 도전하고 언제든 이어 할 수 있어요."
+      "description": "잉크를 피해 연속으로 땅을 얻거나 잉크를 멈춰요. 30쪽과 매일의 도전, 다시보기까지!"
     },
     "fr": {
       "title": "Petit peintre de territoires",
-      "description": "Contournez les taches d’encre pour colorier un jardin de papier. Douze pages progressives, avec pause et reprise."
+      "description": "Évitez les taches, enchaînez les tracés ou figez-les. 30 pages, défi du jour et relecture des parcours."
     },
     "de": {
       "title": "Kleiner Flächenmaler",
-      "description": "Ziehe Linien um wandernde Tintenkleckse und male einen Papiergarten aus. Zwölf Seiten, jederzeit pausierbar."
+      "description": "Weiche Klecksen aus, sammle Serien oder friere sie ein. 30 Seiten, Tagesaufgabe und Wiederholungen."
     },
     "es": {
       "title": "Pequeño pintor de territorios",
-      "description": "Rodea las manchas de tinta y conquista un jardín de papel. Doce páginas progresivas para pausar y continuar."
+      "description": "Esquiva manchas y encadena trazos o congélalas. Pinta 30 páginas, prueba el reto diario y repasa tus rutas."
     },
     "pt-BR": {
       "title": "Pequeno pintor de territórios",
-      "description": "Contorne manchas de tinta e pinte um jardim de papel. Doze páginas progressivas para pausar e continuar."
+      "description": "Desvie das manchas e faça sequências ou congele-as. Pinte 30 páginas, tente o desafio diário e reveja seus trajetos."
     }
   },
-  "cover": "./games/ink-territory/cover-boop.webp"
+  "cover": "./games/ink-territory/cover-art-v2.webp"
 }

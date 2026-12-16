@@ -6,6 +6,11 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const VERSION = 1, PITCHES = 20, ROWS = 14, SPACING = 68, ROPE = 220;
+  const LINES = ['fern','switch','glacier','daily'];
+  const KITS = ['chalk','boots','folio'];
+  const length = s => s.line === 'daily' ? 1 : PITCHES;
+  const terrain = s => s.line === 'daily' ? LINES[1 + random(s.seed) % 2] : s.line || 'fern';
+  const indexOf = s => s.line === 'daily' ? random(random(s.seed)) % PITCHES : s.pitch;
   const PACKS = Object.freeze({
     light: { food: 2, tea: 1, pitons: 3 },
     balanced: { food: 4, tea: 3, pitons: 5 },
@@ -18,7 +23,9 @@
     breeze: { cost: 1, drain: .08, reach: 3 },
     rain: { cost: 2.5, drain: .2, reach: 4 },
     wind: { cost: 2, drain: .28, reach: 12 },
-    snow: { cost: 3, drain: .3, reach: 7 }
+    snow: { cost: 3, drain: .3, reach: 7 },
+    gust: { cost: 1, drain: .24, reach: 9 },
+    frost: { cost: 2, drain: .26, reach: 5 }
   });
   const CYCLES = [
     ['clear', 'breeze', 'rain', 'clear'],
@@ -30,8 +37,8 @@
   const copy = x => JSON.parse(JSON.stringify(x));
   function random(n) { n ^= n << 13; n ^= n >>> 17; n ^= n << 5; return n >>> 0 || 1; }
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  const region = s => Math.floor(s.pitch / 5);
-  function makePitch(seed, index) {
+  const region = s => Math.floor(indexOf(s) / 5);
+  function makePitch(seed, index, line = 'fern') {
     let n = ((seed >>> 0) ^ Math.imul(index + 1, 2654435761)) >>> 0 || 1;
     const rand = () => { n = random(n); return n / 4294967296; };
     const stage = Math.floor(index / 5), hands = [], feet = [];
@@ -50,19 +57,55 @@
           sheltered: !!reward && row !== 9, reward });
       }
     }
+    // The two other faces use shelves on opposite sides of a cleft.
+    // A 128-unit jump exceeds every reach. The middle shelf is a real
+    // traverse, with a choice of approaching it directly or via a rest.
+    if (line !== 'fern') {
+      const ice = line === 'glacier';
+      const plans = ice ? [[2,8],[5,10],[2,5,10],[2,8,11],[2,5,8,11]]
+                        : [[3],[6],[3,10],[3,6,10],[3,6,10,12]];
+      const cuts = plans[(index % 5 + stage) % 5];
+      let side = (index + (seed & 1)) % 2 ? 1 : -1;
+      const at = (prefix,row) => hands.find(h => h.id === prefix + row);
+      for (let row=0;row<=ROWS;row++) {
+        const h=at('h',row), b=at('b',row);
+        const bridge=cuts.includes(row);
+        const offset=bridge || cuts.includes(row-1) ? 64 : 34 + Math.round(rand()*30);
+        h.x=230 + side*offset;
+        if (ice && row && row < ROWS && h.kind !== 'ledge') h.kind = row % 2 ? 'crimp' : 'jug';
+        if (b) {
+          b.x = bridge ? 230 : h.x + (cuts.includes(row-1) ? side : -side)*58;
+          if (bridge) { b.kind='ledge'; b.sheltered=true; b.bridge=true; }
+          if (ice && row % 3 === 1) b.kind='jug';
+        }
+        if (bridge) side *= -1;
+      }
+    }
     for (const h of hands) {
+      if (line === 'glacier' && h.row) h.bonus = (index + h.row + (h.id[0]==='b'?1:0)) % 2 ? 'L' : 'R';
       feet.push({ id: 'f' + h.id + 'L', x: h.x - 30, y: h.y - 76, kind: 'wide', hand: h.id });
       feet.push({ id: 'f' + h.id + 'R', x: h.x + 30, y: h.y - 70,
-        kind: stage > 1 && h.kind !== 'ledge' ? 'edge' : 'wide', hand: h.id });
+        kind: (stage > 1 || line !== 'fern') && h.kind !== 'ledge' ? 'edge' : 'wide', hand: h.id });
     }
     return { index, stage, height: ROWS * SPACING, hands, feet };
   }
-  const map = s => makePitch(s.seed, s.pitch);
+  // The renderer and the rules ask for the same geometry several times per frame.
+  let cached, cacheLine, cacheSeed, cachePitch;
+  function map(s) {
+    if (s.seed!==cacheSeed || s.pitch!==cachePitch || s.line!==cacheLine) {
+      cacheSeed=s.seed; cachePitch=s.pitch; cacheLine=s.line;
+      cached = makePitch(s.seed, indexOf(s), terrain(s));
+      for (const points of [cached.hands,cached.feet]) { points.forEach(Object.freeze); Object.freeze(points); }
+      Object.freeze(cached);
+    }
+    return cached;
+  }
   const hand = (s, id = s.hold) => map(s).hands.find(h => h.id === id);
   const foot = (s, id = s.foot) => map(s).feet.find(f => f.id === id);
-  function newGame(seed = 17423) {
+  function newGame(seed = 17423, line = 'fern') {
     seed = Number.isInteger(seed) ? seed >>> 0 || 1 : 17423;
-    return { version: VERSION, seed, rng: random(seed), pitch: 0, phase: 'camp', paused: false,
+    return { version: VERSION, line: LINES.includes(line) ? line : 'fern', kit: 'chalk',
+      seed, rng: random(seed), pitch: 0, phase: 'camp', paused: false,
       hold: 'h0', foot: 'fh0L', pending: null, stamina: 100, health: 100,
       inventory: copy(PACKS.balanced), warmth: 0, anchor: null,
       elapsed: 0, weatherClock: 0, moves: 0, falls: 0, catches: 0, rests: 0, rescues: 0,
@@ -70,11 +113,12 @@
       last: 'ready' };
   }
   function weather(s, future = 0) {
-    const cycle = CYCLES[region(s)];
-    const offset = s.pitch % 5;
+    const cycle = terrain(s) === 'switch' ? ['gust','clear','wind','gust','rain'] :
+      terrain(s) === 'glacier' ? ['frost','snow','breeze','frost','clear'] : CYCLES[region(s)];
+    const offset = indexOf(s) % 5;
     const slot = Math.floor((s.weatherClock + future) / 55);
     const id = cycle[(slot + offset) % cycle.length];
-    return { id, ...WEATHER[id], remaining: 55 - (s.weatherClock + future) % 55 };
+    return { id, ...WEATHER[id], direction: (slot+offset)%2 ? -1 : 1, remaining: 55 - (s.weatherClock + future) % 55 };
   }
   const weight = s => +(3 + s.inventory.food * .65 + s.inventory.tea * .5 + s.inventory.pitons * .4).toFixed(2);
   const reach = s => Math.max(83, 126 - weight(s) * .9 - region(s) * 1.2 - weather(s).reach - (100 - s.health) * .08);
@@ -95,16 +139,23 @@
   }
   const gripCost = (s, id) => {
     const target = hand(s, id); if (!target) return Infinity;
+    const w=weather(s), dx=target.x-hand(s).x;
+    const headwind=w.id==='gust' && dx*w.direction < -30;
+    const ice=w.id==='frost' && !target.sheltered;
     return Math.ceil(2.5 + distance(hand(s), target) / 32 + weight(s) * .17 + region(s) * .3 +
-      weather(s).cost * warmthFactor(s) + (target.kind === 'crimp' ? 3 : target.kind === 'loose' ? 2 : 0));
+      (w.cost+(headwind?5:ice?3:0))*warmthFactor(s) +
+      (target.kind==='crimp' && s.kit!=='chalk' ? 3 : target.kind==='loose' ? 2 : 0));
   };
   const stepCost = (s, id) => {
     const target = foot(s, id); if (!target) return Infinity;
-    return Math.ceil(2 + distance(foot(s), target) / 43 + weight(s) * .12 +
-      weather(s).cost * .35 * warmthFactor(s) + (target.kind === 'edge' ? 2 : 0));
+    const bonus=hand(s,s.pending || target.hand)?.bonus;
+    return Math.max(1,Math.ceil(2 + distance(foot(s), target) / 43 + weight(s) * .12 +
+      weather(s).cost * .35 * warmthFactor(s) + (target.kind === 'edge' ? s.kit==='boots' ? -1 : 2 : 0)) -
+      (bonus && id.endsWith(bonus) ? 4 : 0));
   };
   function risk(s, id) {
     if (hand(s, id)?.kind !== 'loose') return 0;
+    if (s.kit==='folio' && protectedByRope({...s,pending:id})) return 0;
     return .22 + (['rain', 'snow'].includes(weather(s).id) ? .1 : 0) + (weight(s) > 10 ? .08 : 0);
   }
   function targets(s) {
@@ -158,7 +209,7 @@
       s.last = 'found_' + h.reward;
     }
     if (h.id === 'h' + ROWS) {
-      s.phase = s.pitch === PITCHES - 1 ? 'won' : 'pitchEnd';
+      s.phase = s.pitch === length(s) - 1 ? 'won' : 'pitchEnd';
       s.last = s.phase === 'won' ? 'summit' : 'pitchDone';
     }
     return true;
@@ -204,8 +255,9 @@
     }
     return true;
   }
-  function leaveCamp(s, pack = 'balanced') {
-    if (s.phase !== 'camp' || !validPack(pack)) return false;
+  function leaveCamp(s, pack = 'balanced', kit = s.kit) {
+    if (s.phase !== 'camp' || !validPack(pack) || !KITS.includes(kit)) return false;
+    s.kit = kit;
     s.inventory = copy(PACKS[pack]); s.health = 100; s.stamina = 100; s.warmth = 0;
     s.checkpoint = { pitch: s.pitch, pack, collected: [...s.collected], weatherClock: s.weatherClock };
     s.phase = 'climbing'; s.paused = false; s.last = 'ready'; return true;
@@ -231,6 +283,36 @@
     return true;
   }
   function pause(s, value = true) { s.paused = !!value; return s.paused; }
+  // Shortest safe ascent under the current forecast. The hint is recomputed
+  // after every choice, including a sideways or returning move.
+  function guide(s) {
+    const m=map(s), start={...s,paused:false}, queue=[{at:start,path:[]}], seen=new Set();
+    if (s.phase!=='climbing') return [];
+    for (let i=0;i<queue.length;i++) {
+      const {at,path}=queue[i], key=at.hold+':'+at.foot;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (at.hold==='h'+ROWS) return path;
+      const from=hand(at), oldFoot=foot(at), range=reach(at), limit=footReach(at);
+      const options=at.pending ? [hand(at,at.pending)] :
+        m.hands.filter(h=>h!==from && h.y>=from.y-94 && distance(from,h)<=range && !risk(at,h.id)).sort((a,b)=>
+          b.row-a.row || Number(!!b.bridge)-Number(!!a.bridge) ||
+          Number(a.id[0]==='b')-Number(b.id[0]==='b'));
+      for (const h of options) {
+        const held={...at,pending:h.id};
+        const feet=m.feet.filter(f=>h.y-f.y>=48 && h.y-f.y<=100 && Math.abs(h.x-f.x)<=76 &&
+          distance(oldFoot,f)<=(at.pending?limit:116-weight(at)*.65));
+        const natural=feet.filter(f=>f.hand===h.id);
+        const choices=(natural.length?natural:feet).sort((a,b)=>stepCost(held,a.id)-stepCost(held,b.id));
+        for (const f of choices) {
+          const cost=(at.pending?0:gripCost(at,h.id))+stepCost(held,f.id);
+          queue.push({at:{...at,hold:h.id,foot:f.id,pending:null},
+            path:[...path,{hold:h.id,foot:f.id,cost}]});
+        }
+      }
+    }
+    return [];
+  }
   function notes(s) { return s.collected.filter(key => key.endsWith(':b9')).length; }
   function serialize(s) { return JSON.stringify({ version: VERSION, state: s }); }
   function load(raw) {
@@ -238,6 +320,10 @@
       if (typeof raw !== 'string' || raw.length > 50000) return null;
       const data = JSON.parse(raw), s = data.state;
       if (data.version !== VERSION || !s || s.version !== VERSION) return null;
+      if (!Object.hasOwn(s,'line') && !Object.hasOwn(s,'kit')) {
+        s.line = 'fern'; s.kit = 'chalk';
+      }
+      if (!LINES.includes(s.line) || !KITS.includes(s.kit) || (s.line==='daily' && s.pitch!==0)) return null;
       const integer = (n, a, b) => Number.isInteger(n) && n >= a && n <= b;
       const number = (n, a, b) => Number.isFinite(n) && n >= a && n <= b;
       if (!integer(s.seed, 1, 4294967295) || !integer(s.rng, 1, 4294967295) || !integer(s.pitch, 0, 19)) return null;
@@ -254,7 +340,7 @@
       const validCollected = (keys, maxPitch) => Array.isArray(keys) && keys.length <= 80 && new Set(keys).size === keys.length && keys.every(key => {
         if (typeof key !== 'string' || !/^\d{1,2}:b[2589]$/.test(key)) return false;
         const [p, id] = key.split(':');
-        return +p <= maxPitch && makePitch(s.seed, +p).hands.some(x => x.id === id && x.reward);
+        return String(+p)===p && +p <= maxPitch && map({...s,pitch:+p}).hands.some(x => x.id === id && x.reward);
       });
       if (!validCollected(s.collected, s.pitch)) return null;
       const cp = s.checkpoint;
@@ -263,10 +349,11 @@
           !number(cp.weatherClock, 0, s.weatherClock) || cp.collected.some(x => !s.collected.includes(x))) return null;
       if (s.phase === 'climbing' && (!s.health || !s.stamina)) return null;
       if (s.phase === 'camp' && (s.pitch % 5 || s.hold !== 'h0' || s.pending)) return null;
-      if (s.phase === 'pitchEnd' && (s.hold !== 'h' + ROWS || s.pitch === 19 || s.pending)) return null;
-      if (s.phase === 'won' && (s.pitch !== 19 || s.hold !== 'h' + ROWS || s.pending)) return null;
+      if (s.phase === 'climbing' && s.hold === 'h'+ROWS) return null;
+      if (s.phase === 'pitchEnd' && (s.hold !== 'h' + ROWS || s.pitch === length(s)-1 || s.pending)) return null;
+      if (s.phase === 'won' && (s.pitch !== length(s)-1 || s.hold !== 'h' + ROWS || s.pending)) return null;
       if (s.phase !== 'climbing' && s.pending) return null;
-      const clean = newGame(s.seed);
+      const clean = newGame(s.seed,s.line); clean.kit = s.kit;
       for (const k of ['rng', 'pitch', 'phase', 'paused', 'hold', 'foot', 'pending', 'stamina', 'health', 'warmth', 'elapsed', 'weatherClock', 'moves', 'falls', 'catches', 'rests', 'rescues']) clean[k] = s[k];
       clean.inventory = { food: s.inventory.food, tea: s.inventory.tea, pitons: s.inventory.pitons };
       clean.anchor = s.anchor ? { hold: s.anchor.hold, foot: s.anchor.foot } : null;
@@ -275,7 +362,8 @@
     } catch { return null; }
   }
   return Object.freeze({ VERSION, PITCHES, ROWS, SPACING, ROPE, PACKS, WEATHER, makePitch, newGame, map,
+    LINES:Object.freeze(LINES), KITS:Object.freeze(KITS), length, terrain, indexOf,
     hand, foot, region, weight, reach, footReach, weather, isSafe, canGrip, canStep, gripCost, stepCost,
     risk, targets, protectedByRope, grip, step, cancel, rest, piton, consume, tick, leaveCamp, nextPitch,
-    rescue, pause, notes, serialize, load, distance });
+    rescue, pause, notes, serialize, load, distance, guide });
 });

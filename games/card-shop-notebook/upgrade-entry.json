@@ -1,0 +1,26 @@
+{
+  "description": "经营街角小店14天，进货定价、办展换卡，结识六位熟客。续开到第28天，集齐48种卡。",
+  "locales": {
+    "en": {
+      "description": "Run a card shop for 14 days. Set prices, host shows and trade with six regulars. Stay open to day 28 to collect all 48 cards."
+    },
+    "ja": {
+      "description": "14日間のカード店経営。仕入れと値付け、展示や交換で常連6人と仲良くなろう。28日目まで続けて全48種を集めよう。"
+    },
+    "ko": {
+      "description": "14일 동안 카드를 들여와 가격을 정하고 전시와 교환으로 단골 6명과 친해지세요. 28일까지 이어서 48종을 모아 보세요."
+    },
+    "fr": {
+      "description": "Gérez la boutique pendant 14 jours. Fixez vos prix, exposez vos cartes et échangez avec six habitués. Prolongez jusqu’au jour 28 pour réunir les 48 cartes."
+    },
+    "de": {
+      "description": "Führe 14 Tage den Kartenladen. Lege Preise fest, zeige Karten und tausche mit sechs Stammgästen. Sammle bis Tag 28 alle 48 Karten."
+    },
+    "es": {
+      "description": "Lleva la tienda 14 días. Fija precios, organiza exposiciones e intercambia cartas con seis habituales. Sigue hasta el día 28 para reunir las 48 cartas."
+    },
+    "pt-BR": {
+      "description": "Cuide da loja por 14 dias. Defina preços, monte exposições e troque cartas com seis clientes fiéis. Continue até o dia 28 para reunir as 48 cartas."
+    }
+  }
+}

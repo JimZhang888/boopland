@@ -88,7 +88,8 @@ test('invalid transactions are atomic and cannot mint stock, money or cards', ()
 });
 
 test('prices monotonically reduce demand; preferences, budget and display affect demand', () => {
-  const s=E.create(888); act(s,'start');
+  // Use a Tide regular so the off-set offer at 10 stays below the 98% cap.
+  const s=E.create(889); act(s,'start');
   const g=E.currentGuest(s); let last=1;
   for(let p=1;p<=E.SETS[g.set].price*4;p++) { const chance=E.demand(s,g.set,p); assert(chance<=last); last=chance; }
   assert.equal(E.demand(s,g.set,g.budget+1),0);
@@ -218,3 +219,63 @@ test('random legal and rejected actions preserve every accounting invariant', ()
 });
 
 module.exports = { campaign };
+
+test('same counter, three choices: price, favorite animal or a swap', () => {
+  const s=E.create(6,'club');
+  for(let i=0;i<5;i++)act(s,'open',{set:0});
+  assert(s.cards[0] && E.duplicateValue(s)>0);
+  const take=s.cards.findIndex((n,i)=>!n && i<24 && !E.CARDS[i].rarity);
+  const card=s.cards.findIndex(n=>n>1);
+  act(s,'wish',{card:take});act(s,'start');
+  const a=E.load(E.save(s)), b=E.load(E.save(s));
+  const g=E.currentGuest(s);
+  assert(g.regular && g.face===0 && g.set===0);
+  act(s,'price',{set:g.set,price:g.budget+1});
+  assert.equal(act(s,'serve',{set:0}).sold,0);
+  assert.equal(s.bonds[0],0);
+  act(a,'showcase',{card:0});
+  assert(act(a,'serve',{set:0}).sold>0);
+  assert.equal(a.bonds[0],1);assert.equal(a.ink,2);
+  const cash=b.cash,stock=[...b.stock];
+  assert.equal(E.offer(b),take);
+  act(b,'swap',{card,take});
+  assert.equal(b.bonds[0],2);assert.equal(b.cards[take],1);assert.equal(b.wish,-1);
+  assert.deepEqual(b.stock,stock);assert.equal(b.cash,cash);
+  assert(!E.act(b,'swap',{card,take}).ok);
+});
+test('show locks its card, directs requests, awards once and preserves cash reconciliation',()=>{
+  const s=E.create(915);
+  const cards=act(s,'open',{set:1}).cards;
+  act(s,'showcase',{card:cards[0]});act(s,'plan',{plan:2});
+  const snap=E.save(s);
+  assert(!E.act(s,'plan',{plan:1}).ok);assert(!E.act(s,'showcase',{card:cards[1]}).ok);
+  assert.equal(E.save(s),snap);
+  for(let round=0;round<3;round++){
+    act(s,'start');assert.deepEqual(s.queue.slice(1,3).map(g=>g.set),[1,1]);
+    while(s.phase==='trade'){
+      const set=E.currentGuest(s).set;
+      if(!s.stock[set])act(s,'buy',{set,count:6});
+      if(!s.shelf[set])act(s,'fill',{set});
+      act(s,'serve',{set});
+    }
+  }
+  const ink=s.ink;
+  act(s,'close');assert.equal(s.daily.stamp,1);assert.equal(s.ink,ink+12);
+  assert.equal(s.cash,240-12+s.daily.revenue-s.daily.stockSpend-s.history[0].fee);
+  assert(!E.act(s,'close').ok);
+  const bad=E.load(E.save(s));bad.history[0].stamp=0;
+  assert.equal(E.valid(bad),false);
+  act(s,'next');act(s,'showcase',{card:cards[1]});
+});
+test('continuation retains stock and album, cannot bank past-week progress twice',()=>{
+  const s=campaign(123,'album',true);
+  const prior=JSON.stringify([s.cards,s.bonds,s.ledger,s.stock,s.cash]);
+  act(s,'extend');
+  assert.equal(s.day,15);assert.equal(E.finalDay(s),28);
+  assert.equal(JSON.stringify([s.cards,s.bonds,s.ledger,s.stock,s.cash]),prior);
+  assert(!E.act(s,'extend').ok);
+  while(s.phase!=='ended'){skipDay(s);if(s.phase==='summary')act(s,'next')}
+  assert.equal(s.day,28);assert.equal(s.outcome,'goals');
+  assert.equal(E.week(s,0).won,false);assert.equal(E.week(s,1).won,false);
+  assert(!E.act(s,'extend').ok);
+});

@@ -1,38 +1,38 @@
 {
   "title": "不等号谜题",
-  "description": "填好每行每列，顺着不等号找出唯一答案。四册纸上手记，24 道渐进谜题。",
+  "description": "顺着不等号逐格缩小候选。72 道唯一解谜题，另有日题、分步提示和错步复盘。",
   "path": "./games/pencil-futoshiki/index.html",
   "category": "益智",
-  "color": "#dce5d8",
+  "color": "#fdeeda",
   "locales": {
     "en": {
       "title": "Futoshiki",
-      "description": "Fill every row and column while following the inequalities. Four paper notebooks, 24 progressive puzzles."
+      "description": "Follow the signs to narrow down each cell. Solve 72 unique-solution puzzles, play daily challenges and review mistakes with step-by-step hints."
     },
     "ja": {
       "title": "不等号パズル",
-      "description": "行と列に数字を入れ、不等号から唯一の答えを見つけよう。4冊のノートに24問のパズル。"
+      "description": "不等号をたどって候補を絞ろう。答えが一つに決まる72問と日替わり問題。段階ヒントと振り返り付き。"
     },
     "ko": {
       "title": "부등호 퍼즐",
-      "description": "행과 열을 채우고 부등호를 따라 유일한 답을 찾으세요. 네 권의 종이 노트에 담긴 24개 퍼즐."
+      "description": "부등호를 따라 후보를 좁혀 보세요. 정답이 하나인 72문제와 일일 문제, 단계별 힌트와 실수 복습을 담았어요."
     },
     "fr": {
       "title": "Futoshiki",
-      "description": "Remplissez chaque ligne et colonne en respectant les inégalités. Quatre carnets de papier, 24 défis progressifs."
+      "description": "Suivez les signes pour éliminer les candidats. 72 grilles à solution unique, des défis quotidiens, des indices progressifs et vos erreurs à revoir."
     },
     "de": {
       "title": "Futoshiki",
-      "description": "Fülle jede Zeile und Spalte und beachte die Ungleichungen. Vier Papierhefte mit 24 zunehmend kniffligen Rätseln."
+      "description": "Grenze mit den Zeichen die Zahlen ein. 72 eindeutig lösbare Rätsel, tägliche Aufgaben, schrittweise Tipps und ein Blick zurück auf Fehler."
     },
     "es": {
       "title": "Futoshiki",
-      "description": "Completa filas y columnas siguiendo las desigualdades. Cuatro cuadernos de papel y 24 retos progresivos."
+      "description": "Sigue los signos para descartar candidatos. 72 retos de solución única, un desafío diario, pistas por pasos y repaso de errores."
     },
     "pt-BR": {
       "title": "Futoshiki",
-      "description": "Preencha linhas e colunas respeitando as desigualdades. Quatro cadernos de papel com 24 desafios progressivos."
+      "description": "Use os sinais para eliminar candidatos. São 72 desafios de solução única, além do desafio diário, dicas por etapas e revisão dos erros."
     }
   },
-  "cover": "./games/pencil-futoshiki/cover-boop.webp"
+  "cover": "./games/pencil-futoshiki/cover-art-v2.webp"
 }

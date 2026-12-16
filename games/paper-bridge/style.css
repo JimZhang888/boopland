@@ -45,7 +45,7 @@ dialog{max-width:min(520px,calc(100vw - 28px));width:520px;max-height:calc(100dv
   .edit-actions .edit-button{width:auto;min-width:0;padding:5px;font-size:11px}
   .edit-actions .edit-button svg{display:none}
   .shape-actions{grid-column:1;grid-row:3;justify-self:start}
-  .toolkit:has(.running-controls:not([hidden])) .shape-actions{visibility:hidden}
+  .toolkit:has(.running-controls:not([hidden])) .shape-actions{display:none}
   .shape-actions .edit-button{width:44px;padding:7px}
   .shape-actions .edit-button>span{display:none}
   .build-mode{font-size:10px;max-width:100px}
@@ -64,7 +64,7 @@ dialog{max-width:min(520px,calc(100vw - 28px));width:520px;max-height:calc(100dv
   .hint-button{min-height:36px}
 }
 
-/* The river illustration sits behind the canvas and never participates in hit testing. */
+/* Postal notebook colours and materials. */
 :root {
   --paper: #efece1;
   --sheet: #fffaf0;
@@ -80,24 +80,7 @@ dialog{max-width:min(520px,calc(100vw - 28px));width:520px;max-height:calc(100dv
                     linear-gradient(90deg, #8b9b7d12 1px, transparent 1px);
   container-type: size;
 }
-.stage::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset-inline: 0;
-  top: 50%;
-  height: min(100%, 75cqw);
-  transform: translateY(-50%);
-  background: linear-gradient(90deg, #fff8eb0d, #fff8eb38 50%, #fff8eb0d),
-              url("meadow.webp") center 52% / cover;
-}
-@container (max-aspect-ratio: 4/3) {
-  .stage::before {
-    mask-image: linear-gradient(transparent, #000 13%, #000 86%, transparent);
-  }
-}
-.identity svg {
+ .identity svg {
   color: #526344;
   background: #e2e3cd;
   padding: 4px;
@@ -172,4 +155,240 @@ dialog::backdrop { background: #42453655; }
 @media (max-height: 500px) {
   .handbook-cover { display: none; }
   .result-art::before { width: 43px; height: 29px; }
+}
+/* 54-page postal notebook */
+.pages,.pages button,.coach,.coach button,.plan-actions,.chapter-jump {display:flex;align-items:center;gap:6px}
+.pages {justify-self:end;white-space:nowrap}
+.pages button,.coach button {min-width:44px;min-height:44px;justify-content:center;padding:0 7px;border:0;border-radius:8px;font-size:12px}
+.pages [aria-pressed=true],.coach [aria-pressed=true]{background:#e5ecd7}
+.stage {display:grid;grid-template-rows:auto minmax(0,1fr);background-color:#fffaed;background-image:url("../../assets/game-grain.svg")}
+.stage canvas {grid-row:2;min-height:0;min-width:0}
+.coach {grid-row:1;justify-content:center;align-self:center;margin-top:4px}
+.coach button {border:1px dashed #c7b796;background:#fff9ee;color:#765238}
+.coach #apply {background:#e4ead8;border-style:solid;border-color:#bbc5ab;color:#415939;font-weight:600}
+.toast {top:auto;bottom:6px;width:max-content;max-width:95%;padding:7px 11px}
+.test-hud {grid-row:1;position:static;min-height:40px;margin:6px 9px 2px}
+.edit-actions {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.edit-actions .edit-button {flex-direction:column;gap:2px;font-size:11px;padding:5px 1px;overflow-wrap:anywhere}
+.material-info,.budget-block p,.mission,.project-meta,.statusbar,.material small {font-size:12px}
+.material b{font-size:14px}
+.build-mode{font-size:12px}
+.toolkit{gap:10px;padding:15px}
+.budget-heading {flex-wrap:nowrap}
+.budget-block p{line-height:1.4}
+.material {min-height:56px}
+.toolkit .test-controls {margin-top:auto}
+.sketch-note{margin:auto 0}
+.test-controls .primary {font-size:16px}
+.test-controls:has(.running-controls:not([hidden])) .primary {font-size:12px;min-width:0;overflow-wrap:anywhere;gap:3px}
+#speed {font-size:13px}
+.dialog-head{position:sticky;z-index:3;top:-22px;background:#fff9ec;border-bottom:1px dashed var(--line);min-height:46px}
+.dialog-back{font-size:22px;text-decoration:none;min-width:38px;line-height:44px}
+.dialog-head .close-button{margin:0 0 0 auto}
+dialog {max-height:calc(100dvh - 42px);overscroll-behavior:contain}
+dialog button {overflow-wrap:anywhere}
+.dialog-actions button,.dialog-actions button.primary {flex:1 0 85px;width:auto;padding:7px;font:14px var(--sans)}
+.dialog-actions{gap:6px}
+.level-card small,.level-card .level-mission{color:#586047}
+.chapter-jump {flex-wrap:wrap;gap:4px}
+.chapter-jump button,.daily-card,.plan-actions button,.report button {padding:6px;border:1px solid #b7bfa5;min-height:44px;min-width:44px;border-radius:6px;background:#edf0df}
+.daily-card {width:100%;margin-top:10px}
+.chapter-heading{scroll-margin-top:55px}
+.plan {display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,42%);gap:10px;align-items:center;padding:12px 0;border-top:1px dashed #cfbea4}
+.miniature,.empty-plan {display:block;width:100%;background:#e7ede5;border-radius:5px;aspect-ratio:780/258;background-image:linear-gradient(#54849110 1px,transparent 1px),linear-gradient(90deg,#54849110 1px,transparent 1px);background-size:14px 14px}
+.empty-plan {display:grid;place-items:center;color:#647c69;font-size:22px}
+.plan-detail {display:grid;gap:4px}
+.plan-actions{flex-wrap:wrap}
+.plan-actions button{flex:auto;font-size:12px}
+.report {display:grid;gap:8px;text-align:center}
+.report .miniature {max-width:330px;margin:auto}
+.report b{font-size:12px;color:#8b533b}
+.peaks {display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.peaks span {padding:3px 6px 7px;background:linear-gradient(#8c9c68 0 0) left bottom/var(--fill) 3px no-repeat #f6efdb;font-size:11px}
+.peaks .hot {background-image:linear-gradient(#c87358 0 0)}
+.best-line{text-align:center;margin:4px}
+dialog[data-mode=result] .result-message{margin:5px 0;line-height:1.45}
+dialog[data-mode=result] .result-art{margin:2px;font-size:31px}
+dialog[data-mode=result] h2{font-size:23px;margin:6px}
+dialog[data-mode=result] .result-stat{padding:5px 0;margin:7px 0}
+@media(min-width:761px) and (max-height:875px){
+ .sketch-note svg{display:none}
+ .sketch-note p{font-size:13px}
+ .toolkit{gap:8px;padding:11px}
+ .material-info,.budget-block p{font-size:11px}
+ .budget-block {padding-top:4px}
+ .material{min-height:51px;padding:6px 10px}
+ .game-shell{gap:9px;padding-block:9px}
+ .page-footer{display:none}
+}
+@media(min-width:761px) and (max-height:715px){.sketch-note,.tool-heading{display:none}}
+@media(min-width:761px) and (max-height:640px){.material-info,.budget-block p{display:none}}
+@media(max-width:1000px){
+ .pages button>span:last-child{display:none}
+ .pages{gap:1px}
+ .topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:4px}
+ .identity{justify-self:center}
+ .pages button{padding:2px}
+ .toolkit {padding:8px}
+ .material b{font-size:12px}
+ .toolkit .primary {font-size:14px}
+ .budget-heading strong{font-size:17px}
+ .build-mode {font-size:11px}
+ .material-info,.budget-block p,.mission,.statusbar,.material small{font-size:11px}
+ .project-meta{font-size:10px}
+ .level-copy strong{font-size:15px}
+}
+@media(max-width:760px) and (min-height:501px){
+ .game-shell{padding-inline:max(7px,env(safe-area-inset-left)) max(7px,env(safe-area-inset-right));gap:7px}
+ .toolkit{gap:6px;grid-template-columns:minmax(0,1fr) 151px}
+ .test-controls{width:100%}
+ .edit-actions{min-width:0}
+ .edit-actions .edit-button{font-size:10px}
+ .edit-actions #redo svg{display:block}
+ .edit-actions #redo span{display:none}
+ .budget-heading{flex-wrap:wrap;gap:2px}
+ .build-mode{max-width:100%;padding:2px 3px;font-size:10px}
+ .budget-block p{font-size:10px}
+ .material{gap:3px;padding:5px 3px;min-height:48px}
+ .material svg{width:21px}
+ .material b{font-size:11px;overflow-wrap:anywhere}
+ .material small{font-size:9px}
+ .material .stock{font-size:16px}
+ .toolkit .test-controls .primary{gap:3px;padding:5px;font:14px var(--sans)}
+ .test-controls:has(.running-controls:not([hidden])){grid-column:1/-1}
+ .topbar h1{font-size:18px;letter-spacing:0}
+ .identity svg{display:none}
+ .projectbar{padding:5px 9px}
+ .statusbar{padding:4px 8px;min-height:40px}
+}
+@media(max-width:450px){
+ .topbar h1{font-size:16px}
+ .identity{justify-self:start}
+ .level-copy strong{font-size:14px}
+ .project-meta{display:none}
+ .mission{font-size:10px}
+ .chevron{margin:0}
+ .coach button{font-size:11px;gap:2px;padding:0 4px}
+ dialog{padding:12px}
+ .dialog-head{top:-13px}
+ .plan{grid-template-columns:1fr 1.2fr;gap:6px}
+ .level-card{padding:8px}
+ .chapter-jump button{flex:1}
+}
+@media(max-width:370px) and (min-height:501px){
+ .game-shell{padding-block:3px;gap:3px}
+ .topbar h1{font-size:14px}
+ .pages button{min-width:40px}
+ .toolkit{padding:5px;gap:4px}
+ .material b{font-size:10px}
+ .material small{display:none}
+ .budget-block p{display:none}
+ .budget-heading strong{font-size:14px}
+ .budget-heading{gap:0}
+ .build-mode{min-height:37px}
+ .statusbar{font-size:10px;min-height:34px}
+ .projectbar{gap:0;padding:3px 7px}
+ .coach{margin:1px 0}
+ .level-button{min-height:38px}
+}
+@media(max-height:500px){
+ .game-shell{padding:2px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:2px}
+ .topbar{min-height:38px}
+ .pages button,.back{min-height:38px}
+ .toolkit {gap:4px;padding:5px}
+ .material b{font-size:10px;overflow-wrap:anywhere}
+ .material svg{width:24px}
+ .edit-actions .edit-button{font-size:10px}
+ .edit-actions #redo svg{display:block}
+ .edit-actions #redo span{display:none}
+ .budget-block {padding-top:0}
+ .budget-heading {gap:2px}
+ .budget-heading strong{font-size:15px}
+ .build-mode{font-size:10px}
+ .budget-track{margin-top:3px}
+ .coach {margin-top:0}
+ .coach button {min-height:32px;font-size:11px}
+ .test-hud {min-height:30px;margin:2px 5px}
+ .mission,.statusbar{font-size:10px}
+ .projectbar {padding:1px 7px;gap:0}
+ .dialog-head{top:-13px}
+ .toolkit .test-controls:has(.running-controls:not([hidden])) .primary{font-size:11px}
+ .running-controls .edit-button{min-width:42px}
+ .pages button>span:last-child{display:none}
+}
+@media(max-height:340px){
+ .level-copy small,.project-meta{display:none}
+ .statusbar{font-size:10px;padding:2px 7px;min-height:29px}
+ .level-button {min-height:32px}
+ .toolkit {gap:3px}
+ .materials .material {min-height:48px;gap:0;padding:2px}
+ .shape-actions .edit-button,.edit-actions .edit-button {min-height:40px}
+ .build-mode{min-height:33px}
+}
+@media(max-width:540px) and (max-height:500px){
+ .game-shell{min-height:460px}
+ .notebook{grid-template-columns:minmax(0,1fr) 154px}
+}
+
+/* Keep the result controls in reach while the notebook scrolls. */
+:root:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)){--hand:Georgia,"Segoe UI",serif}
+.dialog-head{z-index:4}
+.dialog-actions{position:sticky;z-index:2;bottom:-25px;background:#fff9ec;padding:6px 0 10px;border-top:1px dashed var(--line)}
+dialog[data-mode=result] .dialog-actions {margin-top:8px}
+dialog[data-mode=result] .dialog-actions .secondary{background:#f5f0e0}
+dialog[data-mode=result] .report b {line-height:1.5}
+dialog button:focus-visible{outline-offset:-2px}
+.stage canvas:focus-visible{outline-offset:-2px}
+@media(max-width:450px){
+ .dialog-actions{bottom:-12px}
+ .dialog-actions button,.dialog-actions button.primary{flex:1 0 65px;font-size:12px;padding:5px 2px}
+ dialog h2{font-size:22px;letter-spacing:0}
+}
+@media(max-height:500px){
+ dialog{max-height:calc(100dvh - 14px);padding-block:6px 8px}
+ .dialog-head{top:-6px;min-height:40px;margin:0 0 4px}
+ .dialog-actions{bottom:-8px}
+ dialog[data-mode=result]{width:min(780px,98vw);max-width:98vw}
+ dialog[data-mode=result] #dialog-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:10px;align-items:center}
+ dialog[data-mode=result] #dialog-content>*{grid-column:1}
+ dialog[data-mode=result] #dialog-content .report{grid-column:2;grid-row:1/8;gap:5px}
+ dialog[data-mode=result] #dialog-content .dialog-actions {grid-column:1/-1;margin:4px 0 0;padding:4px 0}
+ dialog[data-mode=result] .report .miniature{max-width:198px}
+ dialog[data-mode=result] .report button{font-size:12px}
+ dialog[data-mode=result] .report b{font-size:11px}
+ dialog[data-mode=result] h2{font-size:17px;margin:2px}
+ dialog[data-mode=result] .result-art{font-size:20px}
+ dialog[data-mode=result] .result-stat{font-size:11px;margin:2px 0;padding:2px 0}
+ dialog[data-mode=result] .result-stat b{font-size:14px}
+ dialog[data-mode=result] #dialog-content p{font-size:11px;line-height:1.32;margin:3px 0}
+ .peaks span{font-size:10px;padding-inline:2px}
+}
+@media(max-width:370px){
+ .edit-actions{grid-template-columns:1fr 40px 1fr}
+}
+@media(max-width:760px) and (min-height:501px){
+ .toolkit:has(.running-controls:not([hidden])) .shape-actions{display:none}
+}
+@media(min-height:501px) and (max-height:620px) and (max-width:760px){
+ .toolkit{padding:5px}
+ .budget-block p{display:none}
+ .coach button{min-height:38px}
+}
+/* Give the grid the full tablet width when the screen is taller than wide. */
+@media (min-width:761px) and (max-width:900px) and (min-height:900px) and (orientation:portrait){
+  .game-shell{grid-template-rows:auto minmax(0,1fr)}
+  .page-footer,.tool-heading,.material-info,.sketch-note{display:none}
+  .notebook{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .toolkit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding:12px}
+  .materials{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .budget-block{border:0;padding:0;grid-column:1;grid-row:2/4;align-self:center}
+  .edit-actions{grid-column:2;grid-row:2}
+  .shape-actions{grid-column:2;grid-row:3}
+  .test-controls{grid-column:3;grid-row:2/4;align-self:center;flex-wrap:wrap}
+  .toolkit .test-controls{margin:auto 0}
+  .toolkit .running-controls{width:100%}
+  .running-controls button{flex:auto}
+  .test-controls .primary{min-height:54px}
+  .pages button>span:last-child{display:inline}
+  .pages button{padding-inline:6px}
 }

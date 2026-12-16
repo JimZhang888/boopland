@@ -8,13 +8,14 @@ const http = require('node:http');
 const { pathToFileURL } = require('node:url');
 const E = require('./engine.js');
 const messages = require('./translations.js');
-const temporary = path.join(__dirname, '.browser-tmp');
+const output = process.env.KLONDIKE_QA || path.join(__dirname, 'verification');
+const temporary = path.join(output, '.browser-tmp');
 process.env.TEMP = temporary;
 process.env.TMP = temporary;
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const SAVE = 'boopland-klondike-v1';
 const fileURL = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const output = path.join(__dirname, 'verification');
+
 let browser;
 const records = [];
 before(async () => {
@@ -102,6 +103,8 @@ test('double-click foundation move, legal hint and keyboard navigation work', as
   const { page, done } = await open({ session: start });
   await page.locator(`button[data-card="${id(0, 1)}"]`).dblclick({ position: { x: 7, y: 5 } });
   assert.deepEqual((await saved(page)).game.present.foundations[0], [id(0, 1)]);
+  await page.keyboard.press('h');
+  assert.ok(await page.locator('.hinted').count() >= 1);
   await page.keyboard.press('h');
   assert.ok(await page.locator('.hinted').count() >= 2);
   await page.keyboard.press('Escape');
@@ -274,7 +277,7 @@ test('nine viewports × eight languages fit the viewport and keep board controls
       await page.evaluate(lang => window.BooplandI18n.setLanguage(lang), lang);
       await page.waitForTimeout(35);
       const layout = await page.evaluate(() => {
-        const out = [...document.querySelectorAll('.board button,.pile-label,.controls button,.back,#help,.scorebar,h1')].filter(el => {
+        const out = [...document.querySelectorAll('.board button,.pile-label,.controls button,.ribbon button,.back,#help,.scorebar,h1')].filter(el => {
           const r = el.getBoundingClientRect();
           return r.left < -.5 || r.top < -.5 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5 ||
             (el.matches('.pile-label') && el.scrollWidth > el.clientWidth + 1);

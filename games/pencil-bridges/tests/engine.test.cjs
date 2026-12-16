@@ -125,7 +125,7 @@ test('corrupt saves, versions, histories, elapsed values and indices are contain
   const puzzles = levels.map(E.build);
   for (const raw of ['{broken', null, { version: 9, runs: [] }]) {
     const result = E.restoreProgress(puzzles, raw);
-    assert.equal(result.current, 0); assert.equal(result.runs.length, 24); assert.equal(result.completed.length, 0);
+    assert.equal(result.current, 0); assert.equal(result.runs.length, 84); assert.equal(result.completed.length, 0);
   }
   const progress = E.restoreProgress(puzzles, { version: 1, current: 999, completed: [0, 0, -1, 90, '1'], runs: [fresh], introSeen: true });
   assert.equal(progress.current, 0); assert.deepEqual(progress.completed, [0]); assert.equal(progress.introSeen, true);
@@ -152,7 +152,7 @@ test('independent exhaustive rule oracle agrees on 2,187 board assignments', () 
   }
   assert.equal(checked, 2187);
 });
-test('seed 0x5eed1234: 2,400 random edits agree with independent geometry and degree rules', () => {
+test('seed 0x5eed1234: 8,400 random edits agree with independent geometry and degree rules', () => {
   let seed = 0x5eed1234;
   const random = max => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed % max; };
   for (const definition of levels) {
@@ -193,8 +193,8 @@ test('hint repairs wrong bridges first and always reaches a valid victory', () =
   }
   assert.ok(repairs > 10);
 });
-test('all 24 published puzzles are independently solvable and unique', async t => {
-  assert.equal(levels.length, 24); assert.equal(new Set(levels.map(l => l.id)).size, 24);
+test('all 84 published puzzles are independently solvable and unique', async t => {
+  assert.equal(levels.length, 84); assert.equal(new Set(levels.map(l => l.id)).size, 84);
   for (const [i, def] of levels.entries()) await t.test(`chart ${i + 1}: ${def.islands.length} islands, exactly one solution`, () => {
     const independent = solve(def.islands, 2), p = E.build(def);
     assert.equal(independent.solutions.length, 1);
@@ -217,4 +217,56 @@ test('eight complete dictionaries preserve every interpolation and static bindin
   for (const match of html.matchAll(/data-i18n(?:-label|-title)?="pencil-bridges\.([\w]+)"/g)) assert.ok(locales.en[match[1]], match[1]);
   assert.match(html, /src="\.\.\/\.\.\/i18n\.js"/);
   assert.match(html, /src="\.\.\/\.\.\/analytics\.js"/);
+});
+
+test('84 charts and 42 daily puzzles: two independent searches, exact teaching steps, low-link check', () => {
+  assert.equal(levels.daily.length,42);
+  const all=levels.concat(levels.daily), coverage={};
+  assert.equal(new Set(all.map(l=>JSON.stringify(l.islands))).size,126);
+  for (const def of all) {
+    const independent=solve(def.islands,2), p=E.build(def), checked=E.inspect(p);
+    assert.deepEqual(independent.solutions,[def.solution]);
+    assert.equal(checked.stopped,false);
+    assert.deepEqual(checked.solutions,independent.solutions);
+    const v=p.edges.map(()=>0);
+    for (let step=0;!E.analyze(p,v).won;step++) {
+      assert.ok(step<p.edges.length*2);
+      const info=E.survey(p,v), clue=E.teach(p,v,def.solution);
+      assert.deepEqual(info.stranded,[]); assert.equal(info.shortage,-1);
+      assert.ok(info.forced.every(j=>def.solution[j]>0));
+      assert.ok(clue.target>v[clue.id] && clue.target<=def.solution[clue.id]);
+      coverage[clue.rule]=(coverage[clue.rule]||0)+1;
+      if (clue.rule==='seal' || clue.rule==='lack') {
+        const probe=v.slice(); probe[clue.blocked]++;
+        const counter=E.survey(p,probe);
+        assert.ok(clue.rule==='seal'?counter.stranded.length:counter.shortage>=0);
+      }
+      v[clue.id]=clue.target;
+    }
+    const full=E.network(p,v);
+    p.edges.forEach(({id})=>{
+      const trial=v.slice(); trial[id]=0;
+      assert.equal(full.cuts.includes(id),E.analyze(p,trial).components>1);
+    });
+  }
+  for (const k of ['capacity','cut','seal','trial']) assert.ok(coverage[k]);
+  console.log('teaching decisions',coverage);
+});
+
+test('editor classifies none, several, one, incomplete search and 500 small random maps',()=>{
+  const square=[[0,0,2],[2,0,2],[0,2,2],[2,2,2]];
+  assert.equal(E.inspect(puzzle(square)).solutions.length,1);
+  assert.equal(E.inspect(puzzle(square.map(([x,y])=>[x,y,3]))).solutions.length,2);
+  assert.equal(E.inspect(puzzle([[0,0,1],[2,0,2]])).solutions.length,0);
+  assert.equal(E.inspect(puzzle(square),undefined,undefined,0).stopped,true);
+  let seed=49037;
+  for(let k=0;k<500;k++){
+    const arr=Array.from({length:9},(_,i)=>{
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      return [i%3,Math.floor(i/3),1+((seed>>>8)%4)];
+    });
+    const check=E.inspect(puzzle(arr)), other=solve(arr,2);
+    assert.equal(check.stopped,false);assert.equal(check.solutions.length,other.solutions.length);
+    if(other.solutions.length===1) assert.deepEqual(check.solutions,other.solutions);
+  }
 });

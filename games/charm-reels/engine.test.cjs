@@ -159,3 +159,60 @@ test('an unmodified starter bag eventually fails: later quotas require real cons
  while(!['lost','won'].includes(s.phase)&&guard++<500){if(s.phase==='ready')s=E.reduce(s,{type:s.spins>0?'spin':'close'});else if(s.phase==='select')s=E.reduce(s,{type:'settle'});else s=E.reduce(s,{type:'next'});}
  assert.equal(s.phase,'lost');assert.ok(s.round>=1&&s.round<11);
 });
+test('independent hold estimates respect actual weights, never read RNG or change the board',()=>{
+ const s=E.reduce(E.newGame('PAPER-012'),{type:'spin'}),before=clone(s);
+ assert.equal(E.chance(s,'dew',5),1-.75**5);assert.equal(E.chance(s,'moon',9),0);
+ const hint=E.forecast(s);
+ assert.deepEqual(hint,E.forecast({...s,rng:456}));
+ assert.equal(hint.base,75);assert.equal(hint.proposal.mean,83);
+ assert.ok(hint.proposal.held.filter(Boolean).length<=4);assert.deepEqual(s,before);
+});
+test('three routes score rows, columns and shared edges after mirrors, duet requires both pairs',()=>{
+ const check=(route,b,n)=>{
+   const r=E.evaluate(b,[],{route});
+   assert.equal(r.events.filter(x=>x.kind==='pattern').reduce((a,e)=>a+e.amount,0),n);
+   return E.goal({route,round:9},r).done;
+ };
+ const field=['seed','dew','dew','sun','flower','mirror','bell','leaf','stone'];
+ assert(check('bloom',field,24));
+ assert(check('dusk',['moon','moon','leaf','star','mushroom','mirror','moon','dew','seed'],24));
+ assert(check('loom',['key','lantern','key','stone','stone','stone','bell','thread','bell'],24));
+ assert(!check('loom',Array.from({length:9},(_,i)=>i%2?'bell':'thread'),72));
+ assert(!check('dusk',Array(9).fill('moon'),0));
+});
+test('swaps move holds without consuming RNG and a chapter goal is awarded once',()=>{
+ let s=E.reduce(E.newGame('PAPER-012','loom'),{type:'spin'});
+ s=E.reduce(s,{type:'lock',index:0});
+ for(const b of [0,-1,6,9,'8'])assert.equal(E.reduce(s,{type:'swap',a:0,b}),s);
+ const m=E.reduce(s,{type:'swap',a:0,b:8});assert.equal(m.rng,s.rng);assert(m.locked[8]&&!m.locked[0]);
+ assert.equal(E.score(m).total-E.score(s).total,10);assert.equal(m.swaps,0);
+ assert.equal(E.reduce(m,{type:'swap',a:0,b:8}),m);
+ s=E.reduce(m,{type:'settle'});assert.equal(s.swaps,1);assert.deepEqual(s.badges,[0]);
+ assert.deepEqual(s.log[0].frames.at(-1).held,[8]);assert.equal(s.log[0].total,85);
+ s=E.reduce(E.reduce({...s,pool:Array(6).fill('seed')},{type:'spin'}),{type:'settle'});
+ assert.equal(s.swaps,1);assert.deepEqual(s.badges,[0]);assert.equal(s.log[1].badge,false);
+});
+test('targeted workshop trade is bounded and cannot reset on refresh',()=>{
+ let s=E.newGame('TEST-SHOP','bloom');
+ while(s.spins)s=E.reduce(E.reduce(s,{type:'spin'}),{type:'settle'});
+ s={...E.reduce(s,{type:'close'}),ink:52};
+ const a={type:'trade',from:'seed',to:'sun'};
+ for(const bad of [{...a,to:'moon'},{...a,from:'crane'},{...a,to:'seed'}])assert.equal(E.reduce(s,bad),s);
+ const poor={...s,ink:27};assert.equal(E.reduce(poor,a),poor);
+ const traded=E.reduce(s,a);assert.equal(traded.ink,24);assert.equal(traded.pool.length,s.pool.length);assert.equal(s.rng,traded.rng);
+ s=E.reduce(E.reduce(traded,{type:'refresh'}),{type:'refresh'});
+ assert.equal(s.ink,0);s={...s,ink:99};assert.equal(E.reduce(s,a),s);
+ assert.deepEqual(E.restore(E.serialize(s)),s);
+});
+test('extended notes reject malformed data, replay verifies scores, old v1 selection migrates',()=>{
+ const fresh=E.newGame('V1'),selected=E.reduce(fresh,{type:'spin'}),settled=E.reduce(selected,{type:'settle'});
+ const legacy=clone(selected);for(const k of ['route','frames','swaps','badges','log'])delete legacy[k];
+ const migrated=E.restore(checkedEnvelope(legacy));assert.equal(migrated.route,'classic');assert.deepEqual(migrated.board,legacy.board);assert.equal(migrated.rng,legacy.rng);
+ assert.equal(E.restore(checkedEnvelope({...selected,route:undefined})),null);
+ assert.equal(E.valid({...selected,charms:null}),false);
+ const won=play('PAPER-012');
+ rejectsSave({...won,phase:'shop',shop:{symbols:[],charms:[],removals:0,refreshes:0}});
+ for(const change of [s=>s.route='__proto__',s=>s.frames=[null],s=>s.swaps=3,s=>s.badges=[1],s=>s.log[0].frames[0].held=[1,1],s=>s.log[0].frames[0].board[1]=['seed'],s=>s.log[0].total++]) {
+   const bad=clone(settled);change(bad);assert.equal(E.restore(checkedEnvelope(bad)),null);
+ }
+});

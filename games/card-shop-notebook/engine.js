@@ -5,7 +5,7 @@
   else root.CardShop = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  const VERSION = 1;
+  const VERSION = 2;
   const SETS = Object.freeze([
     { id: 0, cost: 6, price: 13, unlock: 1, color: '#b7c7ac' },
     { id: 1, cost: 8, price: 17, unlock: 1, color: '#afc7cd' },
@@ -33,17 +33,76 @@
   function trend(s, day = s.day) { const count = day < 4 ? 2 : day < 7 ? 3 : 4; return hash(s.seed + day * 7919) % count; }
   function market(s) { return (s.day - 1) % 7; }
   function cost(s, set) { return SETS[set].cost + (market(s) === 2 ? 1 : market(s) === 5 ? -1 : 0); }
-  function newDaily() { return { revenue: 0, sold: 0, missed: 0, opened: 0 }; }
+  const guests = [0,1,2,3,4,5];
+  const accountKeys = ['stockSpend','upgradeSpend','returnIncome','duplicateIncome','aidIncome','repaid','eventSpend','eventIncome'];
+  function club() {
+    return { long: false, bonds: guests.map(() => 0), wish: -1, migrated: 0 };
+  }
+  function journal() {
+    return { plan: 0, exhibit: -1, fair: 0, shown: 0, swaps: 0, hearts: 0, margin: 0, stamp: 0,
+      ...Object.fromEntries(accountKeys.map(k => [k,0])) };
+  }
+  const finalDay = s => s.long ? 28 : 14;
+  const host = (s, shift = s.shift) => ((s.day-1)*3 + shift + s.seed%6)%6;
+  const canPlan = s => s.phase === 'prep' && !s.shift && !s.daily.plan;
+  const eventReady = d => [false, d.fair >= 8, d.shown >= 5, d.swaps > 0 && d.hearts >= 4][d.plan];
+  function week(s, index) {
+    const first = index ? 22 : 15;
+    const list = s.history.filter(r => r.day >= first && r.day < first + 7);
+    if (active(s) && s.day >= first && s.day < first+7) list.push(s.daily);
+    const total = key => sum(list.map(r => r[key]));
+    const stamps = list.filter(r => r.stamp || eventReady(r));
+    const tasks = index ? [['margin',total('margin'),1400],['hearts',total('hearts'),18],['stamps',stamps.length,6]]
+      : [['sold',total('sold'),100],['hearts',total('hearts'),16],['variety',new Set(stamps.map(r => r.plan)).size,3]];
+    return { tasks, won: tasks.filter(([,n,target]) => n >= target).length >= 2 };
+  }
+  function offer(s) {
+    const g = currentGuest(s);
+    if (!g?.regular || s.daily.swaps) return -1;
+    if (s.wish >= 0 && unlocked(s,CARDS[s.wish].set)) return s.wish;
+    const pool = CARDS.filter(c => unlocked(s,c.set) && !s.cards[c.id]);
+    const same = pool.filter(c => c.set === g.set);
+    // A completed album can still help a visitor at a swap meet.
+    if (!pool.length && s.daily.plan === 3) return g.set*12 + 7 + g.face%3;
+    const picks = same.length ? same : pool;
+    return picks[hash(s.seed + s.day*17 + s.shift) % picks.length]?.id ?? -1;
+  }
+  function swapCost(s, give, take = offer(s)) {
+    if (give === take || take < 0 || !integer(give,0,47) || s.cards[give]<2) return Infinity;
+    const rank = id => [0,2,6,12][CARDS[id].rarity];
+    return Math.max(0,rank(take)-rank(give) - (s.daily.plan === 3 ? 2 : 0));
+  }
+  function post(s, key, amount) {
+    s.ledger[key] += amount;
+    s.daily[key] += amount;
+  }
+  function bond(s,g,n) {
+    s.bonds[g.face] += n;
+    s.daily.hearts += n;
+  }
+  function advance(s) {
+    s.guest++;
+    if (s.guest === s.queue.length) { s.shift++; s.phase = s.shift === 3 ? 'closing' : 'prep'; s.queue = []; s.guest = 0; }
+  }
+  function migrate(s) {
+    if (!s || s.version !== 1 || !s.ledger || !Array.isArray(s.history) || !s.daily || !['shop','album'].includes(s.goal) || s.day > 14) return null;
+    Object.assign(s, club(), {version: VERSION, migrated:s.day});
+    Object.assign(s.ledger,{eventSpend:0,eventIncome:0});
+    Object.assign(s.daily, journal());
+    for (const row of s.history) Object.assign(row, journal());
+    return s;
+  }
+  function newDaily() { return { ...journal(), revenue: 0, sold: 0, missed: 0, opened: 0 }; }
   function create(seed = 20261201, goal = 'shop') {
     seed = (Number(seed) >>> 0) || 1;
     return {
-      version: VERSION, seed, rng: seed, goal: goal === 'album' ? 'album' : 'shop', day: 1,
+      version: VERSION, ...club(), seed, rng: seed, goal: ['album','club'].includes(goal) ? goal : 'shop', day: 1,
       shift: 0, phase: 'prep', cash: 240, debt: 0, reputation: 55,
       stock: INITIAL_STOCK.slice(), shelf: [6, 6, 0, 0], prices: SETS.map(x => x.price),
       cards: Array(48).fill(0), ink: 0, showcase: -1,
       upgrades: { shelves: 0, table: 0, display: 0 }, rescues: 0,
       queue: [], guest: 0, daily: newDaily(), history: [], lastPack: [], outcome: null,
-      ledger: { bought: zero(), sold: zero(), opened: zero(), returned: zero(),
+      ledger: { eventIncome:0, eventSpend:0, bought: zero(), sold: zero(), opened: zero(), returned: zero(),
         saleIncome: 0, duplicateIncome: 0, returnIncome: 0, aidIncome: 0,
         stockSpend: 0, upgradeSpend: 0, fees: 0, repaid: 0,
         crafted: 0, duplicatesSold: 0, duplicatesRecycled: 0, inkGained: 0, inkSpent: 0 }
@@ -62,13 +121,18 @@
   function objectives(s) {
     const business = netWorth(s) >= 850 && sum(s.ledger.sold) >= 160;
     const collection = unique(s) >= 36 && SETS.every(x => setUnique(s, x.id) >= 7) && netWorth(s) >= 180;
-    return { business, collection, won: s.goal === 'shop' ? business : collection, wealth: netWorth(s), sold: sum(s.ledger.sold), unique: unique(s) };
+    const stamps = s.history.filter(r=>r.stamp).length + Number(active(s) && eventReady(s.daily));
+    const variety = new Set(s.history.filter(r=>r.stamp).map(r=>r.plan).concat(active(s)&&eventReady(s.daily)?[s.daily.plan]:[])).size;
+    const friends = s.bonds.filter(n=>n>=5).length;
+    const community = stamps >= 7 && variety >= 2 && friends === 6 && netWorth(s) >= 500;
+    const master = s.long && week(s,0).won && week(s,1).won && unique(s) === 48 && netWorth(s) >= 850;
+    return { business, collection, community, friends, stamps, variety, master, won: s.long ? master : s.goal === 'shop' ? business : s.goal === 'club' ? community : collection, wealth: netWorth(s), sold: sum(s.ledger.sold), unique: unique(s) };
   }
-  function upgradeCost(s, key) { return UPGRADE_COSTS[key]?.[s.upgrades[key]] ?? null; }
+  function upgradeCost(s, key) { return Object.hasOwn(UPGRADE_COSTS,key) ? UPGRADE_COSTS[key][s.upgrades[key]] ?? null : null; }
   function craftCost(s, card) { return Math.max(2, [4, 8, 14, 24][CARDS[card].rarity] - s.upgrades.display); }
   function duplicateValue(s) { return s.cards.reduce((n, count, id) => n + Math.max(0, count - 1) * [1, 2, 4, 8][CARDS[id].rarity], 0); }
   function canRescue(s) { return active(s) && s.rescues < 2 && s.cash < 30 && totalStock(s) < 4; }
-  function rescue(s, amount = 100) { s.cash += amount; s.debt += amount; s.ledger.aidIncome += amount; s.rescues++; s.reputation = Math.max(0, s.reputation - 8); }
+  function rescue(s, amount = 100) { s.cash += amount; s.debt += amount; post(s,'aidIncome',amount); s.rescues++; s.reputation = Math.max(0, s.reputation - 8); }
   function drawCard(s, set, slot) {
     const roll = random(s);
     let motif;
@@ -79,7 +143,32 @@
   }
   function act(s, type, arg = {}) {
     const fail = error => ({ ok: false, error });
+    if (!arg || typeof arg !== 'object') return fail('invalid');
     const set = arg.set;
+    if (type === 'plan') {
+      if (!canPlan(s) || !integer(arg.plan,1,3)) return fail('phase');
+      if (arg.plan === 2 && s.showcase < 0) return fail('stock');
+      if (s.cash < 12) return fail('cash');
+      s.daily.plan = arg.plan;
+      if (arg.plan === 2) s.daily.exhibit = s.showcase;
+      s.cash -= 12; post(s,'eventSpend',12);
+      return {ok:true};
+    }
+    if (type === 'wish') {
+      if (!active(s) || !integer(arg.card,0,47) || s.cards[arg.card]) return fail('invalid');
+      s.wish = s.wish === arg.card ? -1 : arg.card;
+      return {ok:true};
+    }
+    if (type === 'swap') {
+      const take = offer(s), give = arg.card, amount = swapCost(s,give,take);
+      if (!Number.isFinite(amount) || take !== arg.take) return fail('invalid');
+      if (s.ink < amount) return fail('ink');
+      s.cards[give]--; s.cards[take]++;
+      if (s.wish === take) s.wish = -1;
+      s.ink -= amount; s.ledger.inkSpent += amount;
+      s.daily.swaps++; bond(s,currentGuest(s),2); advance(s);
+      return {ok:true, give,take,amount};
+    }
     if (type === 'buy') {
       if (!active(s)) return fail('phase');
       if (!unlocked(s, set)) return fail('locked');
@@ -87,7 +176,7 @@
       const price = cost(s, set) * arg.count;
       if (s.cash < price) return fail('cash');
       if (totalStock(s) + arg.count > 200) return fail('storage');
-      s.cash -= price; s.ledger.stockSpend += price; s.stock[set] += arg.count; s.ledger.bought[set] += arg.count;
+      s.cash -= price; post(s,'stockSpend',price); s.stock[set] += arg.count; s.ledger.bought[set] += arg.count;
       return { ok: true, count: arg.count, amount: price };
     }
     if (type === 'fill') {
@@ -108,7 +197,7 @@
       if (s.stock[set] < arg.count) return fail('stock');
       const amount = Math.floor(SETS[set].cost / 2) * arg.count;
       s.stock[set] -= arg.count; s.shelf[set] = Math.min(s.shelf[set], s.stock[set]); s.ledger.returned[set] += arg.count;
-      s.cash += amount; s.ledger.returnIncome += amount; return { ok: true, amount };
+      s.cash += amount; post(s,'returnIncome',amount); return { ok: true, amount };
     }
     if (type === 'open') {
       if (!active(s)) return fail('phase');
@@ -117,6 +206,7 @@
       s.stock[set]--; s.shelf[set] = Math.min(s.shelf[set], s.stock[set]); s.ledger.opened[set]++; s.daily.opened++;
       const cards = [0, 1, 2].map(slot => drawCard(s, set, slot));
       const fresh = cards.map(id => { const first = s.cards[id] === 0; s.cards[id]++; return first; });
+      if (cards.includes(s.wish)) s.wish = -1;
       s.lastPack = cards; return { ok: true, cards, fresh };
     }
     if (type === 'duplicates') {
@@ -126,7 +216,7 @@
       if (!value) return fail('duplicates');
       let count = 0;
       s.cards = s.cards.map(n => { count += Math.max(0, n - 1); return Math.min(n, 1); });
-      if (arg.mode === 'sell') { s.cash += value; s.ledger.duplicateIncome += value; s.ledger.duplicatesSold += count; }
+      if (arg.mode === 'sell') { s.cash += value; post(s,'duplicateIncome',value); s.ledger.duplicatesSold += count; }
       else { s.ink += value; s.ledger.inkGained += value; s.ledger.duplicatesRecycled += count; }
       return { ok: true, amount: value, count };
     }
@@ -136,11 +226,12 @@
       if (s.cards[arg.card]) return fail('owned');
       const amount = craftCost(s, arg.card);
       if (s.ink < amount) return fail('ink');
-      s.ink -= amount; s.ledger.inkSpent += amount; s.cards[arg.card]++; s.ledger.crafted++; return { ok: true, card: arg.card, amount };
+      s.ink -= amount; s.ledger.inkSpent += amount; s.cards[arg.card]++; s.ledger.crafted++; if (s.wish === arg.card) s.wish = -1; return { ok: true, card: arg.card, amount };
     }
     if (type === 'showcase') {
       if (!active(s)) return fail('phase');
       if (!integer(arg.card, 0, 47) || !s.cards[arg.card]) return fail('stock');
+      if (s.daily.plan === 2) return fail('phase');
       s.showcase = arg.card; return { ok: true };
     }
     if (type === 'upgrade') {
@@ -148,7 +239,7 @@
       const amount = upgradeCost(s, arg.key);
       if (amount === null) return fail('max');
       if (s.cash < amount) return fail('cash');
-      s.cash -= amount; s.ledger.upgradeSpend += amount; s.upgrades[arg.key]++; return { ok: true, amount };
+      s.cash -= amount; post(s,'upgradeSpend',amount); s.upgrades[arg.key]++; return { ok: true, amount };
     }
     if (type === 'rescue') {
       if (!canRescue(s)) return fail('rescue');
@@ -158,17 +249,21 @@
       if (!active(s)) return fail('phase');
       const amount = Math.min(s.debt, s.cash);
       if (!amount) return fail('debt');
-      s.cash -= amount; s.debt -= amount; s.ledger.repaid += amount; return { ok: true, amount };
+      s.cash -= amount; s.debt -= amount; post(s,'repaid',amount); return { ok: true, amount };
     }
     if (type === 'start') {
       if (s.phase !== 'prep' || s.shift >= 3) return fail('phase');
       const count = 4 + s.upgrades.table + (market(s) === 6 ? 1 : 0);
       const available = SETS.filter(x => unlocked(s, x.id));
       s.queue = Array.from({ length: count }, (_, id) => {
-        const preferred = random(s) < 0.60 ? trend(s) : available[Math.floor(random(s) * available.length)].id;
-        const kind = Math.floor(random(s) * 3);
-        return { id, set: preferred, kind, budget: Math.round(SETS[preferred].price * [1.0, 1.35, 1.8][kind]),
-          sensitivity: [1.45, 1.05, 0.7][kind], quantity: random(s) < 0.3 ? 2 : 1, face: Math.floor(random(s) * 6) };
+        let preferred = random(s) < 0.60 ? trend(s) : available[Math.floor(random(s) * available.length)].id;
+        const regular = id === 0, face = regular ? host(s) : Math.floor(random(s) * 6);
+        const kind = regular ? face % 3 : Math.floor(random(s) * 3);
+        if (regular) preferred = available[face % available.length].id;
+        else if (s.daily.plan === 2 && id <= 2) preferred = CARDS[s.daily.exhibit].set;
+        const tip = regular ? Math.min(5, s.bonds[face]) : 0;
+        return { id, regular, set: preferred, kind, budget: tip + Math.round(SETS[preferred].price * [1.0, 1.35, 1.8][kind]),
+          sensitivity: [1.45, 1.05, 0.7][kind], quantity: random(s) < 0.3 ? 2 : 1, face };
       });
       s.guest = 0; s.phase = 'trade'; return { ok: true };
     }
@@ -182,14 +277,31 @@
         sold = Math.min(s.shelf[set], guest.quantity, Math.floor(guest.budget / s.prices[set]));
         amount = sold * s.prices[set]; s.stock[set] -= sold; s.shelf[set] -= sold;
         s.cash += amount; s.ledger.saleIncome += amount; s.ledger.sold[set] += sold; s.daily.revenue += amount; s.daily.sold += sold;
+        s.daily.margin += sold * (s.prices[set] - SETS[set].cost);
+        if (guest.set === set && s.prices[set] <= SETS[set].price) {
+          s.daily.fair += sold;
+          if (guest.regular) {
+            bond(s,guest,1);
+            if (s.showcase >= 0 && s.showcase%6 === guest.face) {
+              s.ink += 2;
+              s.ledger.inkGained += 2;
+            }
+          }
+        }
+        if (s.daily.exhibit >= 0 && CARDS[s.daily.exhibit].set === set) s.daily.shown += sold;
         s.reputation = Math.min(100, s.reputation + 1);
       } else { s.daily.missed++; s.reputation = Math.max(0, s.reputation - 1); }
-      s.guest++;
-      if (s.guest === s.queue.length) { s.shift++; s.phase = s.shift === 3 ? 'closing' : 'prep'; s.queue = []; s.guest = 0; }
+      advance(s);
       return { ok: true, sold, amount, probability, set };
     }
     if (type === 'close') {
       if (s.phase !== 'closing' || s.history.some(r => r.day === s.day)) return fail('phase');
+      if (eventReady(s.daily)) {
+        const amount = [0,42,12,8][s.daily.plan];
+        s.daily.stamp = 1;
+        if (s.daily.plan === 1) { s.cash += amount; post(s,'eventIncome',amount); }
+        else { s.ink += amount; s.ledger.inkGained += amount; }
+      }
       const rent = fee(s);
       let aid = 0;
       if (s.cash < rent && s.rescues < 2) { aid = rent - s.cash + 60; rescue(s, aid); }
@@ -197,19 +309,24 @@
       s.cash -= paid; s.ledger.fees += paid;
       s.history.push({ day: s.day, ...s.daily, fee: paid, due: rent, aid, cash: s.cash, unique: unique(s) });
       if (paid < rent) { s.phase = 'ended'; s.outcome = 'bankrupt'; }
-      else if (s.day === 14) { s.phase = 'ended'; s.outcome = objectives(s).won ? 'win' : 'goals'; }
+      else if (s.day === finalDay(s)) { s.phase = 'ended'; s.outcome = objectives(s).won ? 'win' : 'goals'; }
       else s.phase = 'summary';
       return { ok: true, report: s.history[s.history.length - 1] };
     }
+    if (type === 'extend') {
+      if (s.phase !== 'ended' || s.day !== finalDay(s) || s.long || s.outcome === 'bankrupt') return fail('phase');
+      s.long = true; s.phase = 'summary'; s.outcome = null;
+      return act(s,'next');
+    }
     if (type === 'next') {
-      if (s.phase !== 'summary' || s.day >= 14) return fail('phase');
+      if (s.phase !== 'summary' || s.day >= finalDay(s)) return fail('phase');
       s.day++; s.shift = 0; s.phase = 'prep'; s.daily = newDaily(); s.lastPack = []; return { ok: true };
     }
     return fail('invalid');
   }
   function valid(s) {
     if (!s || typeof s !== 'object' || s.version !== VERSION || !integer(s.seed, 1, 4294967295) || !integer(s.rng, 1, 4294967295)) return false;
-    if (!['shop', 'album'].includes(s.goal) || !integer(s.day, 1, 14) || !integer(s.shift, 0, 3) || !['prep', 'trade', 'closing', 'summary', 'ended'].includes(s.phase)) return false;
+    if (!['shop', 'album','club'].includes(s.goal) || typeof s.long !== 'boolean' || !integer(s.day, s.long ? 15 : 1, finalDay(s)) || !integer(s.shift, 0, 3) || !['prep', 'trade', 'closing', 'summary', 'ended'].includes(s.phase)) return false;
     if (!integer(s.cash, 0) || !integer(s.debt, 0) || !integer(s.ink, 0) || !integer(s.reputation, 0, 100) || !integer(s.rescues, 0, 2)) return false;
     const arr = (a, length, max = 1000000) => Array.isArray(a) && a.length === length && a.every(v => integer(v, 0, max));
     if (!arr(s.stock, 4, 200) || totalStock(s) > 200 || !arr(s.shelf, 4, 18) || !arr(s.prices, 4, 100) || !arr(s.cards, 48, 10000)) return false;
@@ -218,30 +335,51 @@
     if (!s.shelf.every((n, i) => n <= s.stock[i] && n <= capacity(s)) || !s.prices.every((n, i) => n >= 1 && n <= SETS[i].price * 4)) return false;
     const l = s.ledger;
     if (!l || !['bought', 'sold', 'opened', 'returned'].every(k => arr(l[k], 4))) return false;
-    const moneyKeys = ['saleIncome', 'duplicateIncome', 'returnIncome', 'aidIncome', 'stockSpend', 'upgradeSpend', 'fees', 'repaid', 'crafted', 'duplicatesSold', 'duplicatesRecycled', 'inkGained', 'inkSpent'];
+    const moneyKeys = ['eventSpend','eventIncome','saleIncome', 'duplicateIncome', 'returnIncome', 'aidIncome', 'stockSpend', 'upgradeSpend', 'fees', 'repaid', 'crafted', 'duplicatesSold', 'duplicatesRecycled', 'inkGained', 'inkSpent'];
     if (!moneyKeys.every(k => integer(l[k], 0))) return false;
     if (!s.stock.every((n, i) => n === INITIAL_STOCK[i] + l.bought[i] - l.sold[i] - l.opened[i] - l.returned[i])) return false;
-    if (s.cash !== 240 + l.saleIncome + l.duplicateIncome + l.returnIncome + l.aidIncome - l.stockSpend - l.upgradeSpend - l.fees - l.repaid) return false;
+    if (s.cash !== 240 + l.eventIncome - l.eventSpend + l.saleIncome + l.duplicateIncome + l.returnIncome + l.aidIncome - l.stockSpend - l.upgradeSpend - l.fees - l.repaid) return false;
     if (s.debt !== l.aidIncome - l.repaid || s.ink !== l.inkGained - l.inkSpent || sum(s.cards) !== sum(l.opened) * 3 + l.crafted - l.duplicatesSold - l.duplicatesRecycled) return false;
     if (!s.daily || !['revenue', 'sold', 'missed', 'opened'].every(k => integer(s.daily[k], 0))) return false;
-    if (!Array.isArray(s.history) || s.history.length > 14 || !s.history.every((r, i) => r.day === i + 1 && ['day', 'revenue', 'sold', 'missed', 'opened', 'fee', 'due', 'aid', 'cash', 'unique'].every(k => integer(r[k], 0)))) return false;
+    if (!Array.isArray(s.history) || s.history.length > finalDay(s) || !s.history.every((r, i) => r && r.day === i + 1 && ['day', 'revenue', 'sold', 'missed', 'opened', 'fee', 'due', 'aid', 'cash', 'unique'].every(k => integer(r[k], 0)))) return false;
     if (s.history.length !== s.day - (['summary', 'ended'].includes(s.phase) ? 0 : 1)) return false;
     if (s.ledger.fees !== sum(s.history.map(r => r.fee))) return false;
+    if (!integer(s.migrated,0,Math.min(s.day,14)) || !arr(s.bonds,6,84) || !integer(s.wish,-1,47) || s.cards[s.wish]) return false;
+    const days = active(s) ? [...s.history,s.daily] : s.history;
+    if (!active(s) && Object.keys(newDaily()).some(k=>s.daily[k]!==days.at(-1)[k])) return false;
+    if (!active(s) && s.cash !== days.at(-1).cash) return false;
+    if (s.phase === 'summary' && s.day === finalDay(s)) return false;
+    if ((s.outcome === 'bankrupt') !== s.history.some(r=>r.fee < r.due)) return false;
+    if (s.daily.exhibit >= 0 && s.daily.exhibit !== s.showcase) return false;
+    for (let i=0;i<days.length;i++) {
+      const d=days[i], closed=i<s.history.length;
+      if (![...accountKeys,'hearts','fair','shown','swaps','stamp'].every(k=>integer(d[k],0)) || !integer(d.margin,-10000,10000)) return false;
+      if (!integer(d.plan,0,3) || !integer(d.exhibit,-1,47) || (d.plan===2)!==(d.exhibit>=0) || (d.exhibit>=0&&!s.cards[d.exhibit])) return false;
+      if (d.swaps>1 || d.hearts>3+d.swaps || d.fair>d.sold || d.shown>d.sold || d.stamp!==Number(closed && eventReady(d))) return false;
+      if (d.eventSpend!==(d.plan?12:0) || d.eventIncome!==(d.plan===1 && d.stamp?42:0)) return false;
+      if (i>=s.migrated) {
+        const start = i ? days[i-1].cash : 240;
+        if (start+d.revenue+d.eventIncome+d.duplicateIncome+d.returnIncome+d.aidIncome-d.stockSpend-d.eventSpend-d.upgradeSpend-d.repaid-(closed?d.fee:0)!==(closed?d.cash:s.cash)) return false;
+      }
+    }
+    const total = k => sum(days.map(d=>d[k]));
+    if (total('hearts')!==sum(s.bonds) || total('revenue')!==l.saleIncome || total('opened')!==sum(l.opened) || total('sold')!==sum(l.sold)) return false;
+    if (accountKeys.some(k=>s.migrated ? total(k)>l[k] : total(k)!==l[k])) return false;
     if (!Array.isArray(s.lastPack) || ![0, 3].includes(s.lastPack.length) || !s.lastPack.every(id => integer(id, 0, 47) && s.cards[id] > 0)) return false;
     if (!Array.isArray(s.queue) || !integer(s.guest, 0, 7) || s.queue.length > 7) return false;
-    if (!s.queue.every((g, i) => g.id === i && integer(g.set, 0, 3) && unlocked(s, g.set) && integer(g.kind, 0, 2) && integer(g.budget, 1, 100) && [1.45, 1.05, 0.7].includes(g.sensitivity) && integer(g.quantity, 1, 2) && integer(g.face, 0, 5))) return false;
+    if (!s.queue.every((g, i) => g && (g.regular === undefined || g.regular === (i === 0)) && g.id === i && integer(g.set, 0, 3) && unlocked(s, g.set) && integer(g.kind, 0, 2) && integer(g.budget, 1, 100) && [1.45, 1.05, 0.7].includes(g.sensitivity) && integer(g.quantity, 1, 2) && integer(g.face, 0, 5))) return false;
     if (s.phase === 'trade' ? (s.queue.length < 4 || s.guest >= s.queue.length || s.shift >= 3) : (s.queue.length !== 0 || s.guest !== 0)) return false;
     if (s.phase === 'prep' && s.shift >= 3) return false;
     if (['closing', 'summary', 'ended'].includes(s.phase) && s.shift !== 3) return false;
     if (s.phase === 'ended' ? !['win', 'goals', 'bankrupt'].includes(s.outcome) : s.outcome !== null) return false;
-    if (s.outcome === 'win' && (s.day !== 14 || !objectives(s).won)) return false;
-    if (s.outcome === 'goals' && (s.day !== 14 || objectives(s).won)) return false;
+    if (s.outcome === 'win' && (s.day !== finalDay(s) || !objectives(s).won)) return false;
+    if (s.outcome === 'goals' && (s.day !== finalDay(s) || objectives(s).won)) return false;
     return true;
   }
   function checksum(text) { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return (h >>> 0).toString(16); }
   function save(s) { if (!valid(s)) throw new Error('Invalid game state'); const payload = JSON.stringify(s); return JSON.stringify({ version: VERSION, payload, checksum: checksum(payload) }); }
   function load(text) {
-    try { if (typeof text !== 'string' || text.length > 200000) return null; const data = JSON.parse(text); if (data.version !== VERSION || typeof data.payload !== 'string' || data.checksum !== checksum(data.payload)) return null; const s = JSON.parse(data.payload); return valid(s) ? s : null; } catch { return null; }
+    try { if (typeof text !== 'string' || text.length > 200000) return null; const data = JSON.parse(text); if (![1,VERSION].includes(data.version) || typeof data.payload !== 'string' || data.checksum !== checksum(data.payload)) return null; const s = JSON.parse(data.payload); if (s?.version !== data.version) return null; if (data.version===1 && !migrate(s)) return null; return valid(s) ? s : null; } catch { return null; }
   }
-  return Object.freeze({ VERSION, SETS, CARDS, UPGRADE_COSTS, create, act, valid, save, load, trend, market, cost, capacity, fee, unlocked, currentGuest, demand, unique, setUnique, netWorth, totalStock, objectives, upgradeCost, craftCost, duplicateValue, canRescue });
+  return Object.freeze({ VERSION, SETS, CARDS, UPGRADE_COSTS, create, act, valid, save, load, trend, market, cost, capacity, fee, unlocked, currentGuest, demand, unique, setUnique, netWorth, totalStock, objectives, upgradeCost, craftCost, duplicateValue, canRescue, host, canPlan, eventReady, offer, swapCost, week, finalDay });
 });

@@ -1,5 +1,11 @@
 # 翻滚石块 · Rolling Block
 
+2026-12-16 更新。现有 48 关主线与 60 张独立日题，新增传送环、潮桥、晶石、姿态预览、重做、暂停和路线回放。新版说明、测试入口与结果见 [UPGRADE.md](./UPGRADE.md)，待合并文案见 [upgrade-entry.json](./upgrade-entry.json)。
+
+## 以下为 2026-12-01 原版交付记录
+
+本目录旧版 qa 截图、catalog-entry.json 和 delivery.json 仅供历史对照。
+
 第 16/30 款新增小游戏，分类：解谜。入口为 `index.html`。纯静态原生 HTML/CSS/JavaScript，直接双击即可游玩，也可使用普通静态服务器。不需要构建、安装包、CDN 或本地数据 fetch。
 
 ## 玩法与内容

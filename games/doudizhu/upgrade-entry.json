@@ -1,0 +1,12 @@
+{
+  "description": "和小麦、阿栗打三盘赛，换座复盘，再试试十二道明牌残局。",
+  "locales": {
+    "en": { "description": "Play a three-round cup, replay a turn from any seat and solve 12 open-hand endgames." },
+    "ja": { "description": "三局戦で腕試し。席を替えて一手をやり直し、全員の札が見える詰め問題12問に挑戦。" },
+    "ko": { "description": "세 판 승부를 펼치고 자리를 바꿔 복기한 뒤, 모든 패가 보이는 끝내기 12문제에 도전하세요." },
+    "fr": { "description": "Disputez trois manches, rejouez depuis une autre place et résolvez 12 fins de partie à découvert." },
+    "de": { "description": "Spiele drei Runden, übernimm beim Rückblick einen anderen Platz und löse 12 offene Endspiele." },
+    "es": { "description": "Juega una copa de tres rondas, repite jugadas desde otro asiento y resuelve 12 finales a cartas vistas." },
+    "pt-BR": { "description": "Dispute três rodadas, refaça jogadas de outro lugar e resolva 12 finais com as mãos abertas." }
+  }
+}

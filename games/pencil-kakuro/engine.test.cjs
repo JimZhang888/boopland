@@ -14,11 +14,14 @@ const empty = p => Array(p.width * p.height).fill(0);
 let seed = 0x1234beef;
 function rand() { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }
 
-test('catalogue contains 24 distinct clue sets, eight per difficulty', () => {
-  assert.equal(records.length, 24);
-  assert.equal(new Set(records.map(p => p.id)).size, 24);
-  assert.equal(new Set(puzzles.map(p => JSON.stringify(p.runs.map(r => [r.cells, r.sum])))).size, 24);
-  for (const level of ['easy', 'medium', 'hard']) assert.equal(puzzles.filter(p => p.difficulty === level).length, 8);
+test('catalogue contains 90 book puzzles and 42 daily puzzles, all distinct', () => {
+  assert.equal(records.length, 132);
+  assert.equal(new Set(records.map(p => p.id)).size, 132);
+  assert.equal(new Set(puzzles.map(p => JSON.stringify(p.runs.map(r => [r.cells, r.sum])))).size, 132);
+  for (const level of ['easy', 'medium', 'hard']) {
+    assert.equal(puzzles.filter(p => p.difficulty === level && !p.id.startsWith('day-')).length,30);
+    assert.equal(puzzles.filter(p => p.difficulty === level && p.id.startsWith('day-')).length,14);
+  }
 });
 for (const record of records) test(record.id + ': independently unique, with valid sums and no repetitions', () => {
   const p = E.buildPuzzle(record), independentPuzzle = independent.parse(record);
@@ -145,7 +148,7 @@ test('seeded partial solutions keep the correct digit as a candidate; hints neve
     assert.equal(E.solve(p, next.values, 2).solutions.length, 1);
   }
 });
-test('repeated hints finish all 24 puzzles and remain reversible', () => {
+test('repeated hints finish all 132 puzzles and remain reversible', () => {
   for (const p of puzzles) {
     let s = E.newGame(p), count = 0;
     while (s.status === 'playing' && count++ < p.white.length + 1) s = E.applyHint(p, s, E.getHint(p, s));
@@ -203,8 +206,112 @@ test('entry point uses local scripts, all paths resolve, and static translations
   const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(x => x[1]);
   assert.equal(scripts.filter(s => s === '../../analytics.js').length, 1);
   assert.ok(scripts.indexOf('../../i18n.js') < scripts.indexOf('game.js'));
-  for (const file of scripts.concat('style.css')) assert.ok(fs.existsSync(path.resolve(__dirname, file)));
+  for (const file of scripts.concat('style.css')) assert.ok(fs.existsSync(path.resolve(__dirname, file.split('?')[0])));
   for (const [, key] of html.matchAll(/data-i18n(?:-label|-title)?="pencilKakuro\.([^"]+)"/g)) assert.ok(M.en[key], key);
   assert.ok(html.includes('href="../../games.html"'));
   assert.equal(/\bfetch\s*\(|https?:\/\//.test(fs.readFileSync(path.join(__dirname, 'puzzles.js'), 'utf8')), false);
+});
+
+test('the second edition uses 108 new connected shapes without recycling a mask',()=>{
+  const shapes=new Set();
+  for (const [n,p] of puzzles.entries()){
+    const shape=JSON.stringify([p.width,p.height,p.white]);
+    if(n>=24) assert.ok(!shapes.has(shape),p.id);
+    shapes.add(shape);
+    const seen=new Set([p.white[0]]);
+    for(const i of seen)for(const id of p.memberships[i])for(const j of p.runs[id].cells)seen.add(j);
+    assert.equal(seen.size,p.white.length);
+  }
+  assert.equal(shapes.size,116);
+});
+test('positional filters agree with independent ordered assignment enumeration',()=>{
+  // The verifier builds tuples digit by digit, never using combinations or support.
+  let sets=0;
+  for (const p of puzzles) {
+    const values=empty(p);
+    const {info,domains}=E.local(p,values);
+    for(const run of p.runs) {
+      const r=info[run.id];
+      for(const [include,exclude] of [[0,0],[1,0],[0,256],[2,4]]){
+        const answers=new Set(),allowed=r.empty.map(()=>0);
+        function assign(index,used,left,row) {
+          if(index===r.empty.length) {
+            if (left || (used&include)!==include) return;
+            answers.add(used);row.forEach((d,j)=>allowed[j]|=d);return;
+          }
+          for(let d=1;d<=9&&d<=left;d++) {
+            const mask=2**(d-1);
+            if((used|exclude)&mask || !(domains[r.empty[index]]&mask))continue;
+            assign(index+1,used|mask,left-d,[...row,mask]);
+          }
+        }
+        assign(0,0,r.remaining,[]);
+        const supported=E.support(r,domains,include,exclude);
+        assert.deepEqual(new Set(supported.sets),answers,p.id);
+        assert.deepEqual(supported.allowed,allowed,p.id);sets++;
+      }
+    }
+  }
+  console.log('Filter cases',sets);
+});
+test('proofs and hint paths derive the solution with no answer lookups on blank cells',()=>{
+  const counts={single:0,chain:0,trial:0}, levels={};
+  for(const p of puzzles){
+    let s=E.newGame(p);
+    while(s.status==='playing'){
+      const guarded={...p,solution:new Proxy(p.solution,{get(arr,k){
+        if(p.white.includes(+k) && !s.values[k])throw Error('read unknown answer');
+        return arr[k];
+      }})};
+      const hint=E.getHint(guarded,s);counts[hint.kind]++;
+      const level=p.id.startsWith('day-')?'daily':p.difficulty;
+      levels[level]??={single:0,chain:0,trial:0}; levels[level][hint.kind]++;
+      if(hint.kind==='chain') assert.equal(hint.trace.at(-1).to,E.bit(hint.value));
+      for(const t of hint.trials) {
+        const guess=s.values.slice(); guess[hint.cell]=t.digit;
+        const result=E.solve({...p,solution:null},guess);
+        assert.equal(result.exhausted,false); assert.equal(result.solutions.length,0);
+      }
+      assert.equal(hint.value,p.solution[hint.cell]);
+      s=E.applyHint(p,s,hint);
+    }
+  }
+  console.log('Proof counts',JSON.stringify({counts,levels}));
+  assert.ok(counts.single && counts.chain && counts.trial);
+});
+test('checkpoints restore digits, notes and selection, preserve costs, support undo and immutable writes',()=>{
+  const p=puzzles[0], [i,j]=p.white;
+  let s=E.writeMask(p,E.newGame(p),i,12);
+  s.noteMode=true;const mark=E.checkpoint(s);
+  s=E.setValue(p,s,j,9);s.elapsed=45;s.hintsUsed=2;s.noteMode=false;
+  const restored=E.rewind(p,s,mark);
+  assert.equal(restored.values[j],0);assert.equal(restored.notes[i],12);
+  assert.equal(restored.hintsUsed,2);assert.equal(restored.elapsed,45);
+  assert.equal(restored.selected,i);assert.equal(restored.noteMode,true);
+  assert.deepEqual(E.undo(p,restored).values,s.values);
+  assert.equal(E.writeMask(p,s,j,15),s);
+  for(const m of [-1,512,7.2,'3']) assert.equal(E.writeMask(p,s,i,m),s);
+});
+test('flow cycles in both orders, skipping filled cells, and daily dates cover the full deck',()=>{
+  for (const p of puzzles){
+    for (const mode of ['across','down']){
+      const s=E.newGame(p),seen=new Set();
+      for(let n=0;n<p.white.length;n++){
+        assert.ok(!seen.has(s.selected));seen.add(s.selected);
+        s.values[s.selected]=p.solution[s.selected];
+        s.selected=E.nextCell(p,s,mode);
+      }
+      assert.equal(E.isComplete(p,s.values),true);
+    }
+  }
+  const deck=records.filter(r=>r.id.startsWith('day-'));
+  const seen=new Set();
+  for(let k=0;k<42;k++){
+    const id=E.dailyId(new Date(2026,11,16+k));
+    const puzzle=E.dailyPuzzle(id,deck);
+    seen.add(puzzle.solution.join(''));
+    assert.deepEqual(puzzle.solution,E.dailyPuzzle(E.dailyId(new Date(2026,11,16+k,23,59)),deck).solution);
+  }
+  assert.equal(seen.size,42);
+  for (const id of ['daily-x',null,'daily-99999999',{}])assert.equal(E.dailyPuzzle(id,deck),null);
 });

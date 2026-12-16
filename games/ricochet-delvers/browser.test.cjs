@@ -5,12 +5,12 @@ const path = require('node:path');
 const fs = require('node:fs');
 const http = require('node:http');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'D:/boopland/.qa/p4art/node_modules/playwright-core');
 const E = require('./engine.js');
 const { simulate } = require('./simulation.cjs');
 const strings = require('./strings.js');
 const entry = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const folder = path.join(__dirname, '.verification');
+const folder = process.env.QA_DIR || 'D:/boopland/.qa/upgrade88/ricochet-delvers';
 const captures = process.env.SCREENSHOTS === '1';
 const checkpoints = simulate(726031, { capture: true }).checkpoints;
 async function screenshot(page, name) { if (captures) { fs.mkdirSync(folder, { recursive: true }); await page.screenshot({ path: path.join(folder, name + '.png') }); } }

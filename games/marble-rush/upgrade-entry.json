@@ -1,0 +1,12 @@
+{
+  "description": "拖动瞄准，松手连发。借风轮和传送门击碎珍珠，冲刺每日盘，回看精彩连锁。",
+  "locales": {
+    "en": { "description": "Aim and release. Bounce through spinners and gates, crack pearls, chase the daily score and replay your chains." },
+    "ja": { "description": "狙って離して連射！風車とワープで真珠を割ろう。日替わりの台と連鎖リプレイも。" },
+    "ko": { "description": "조준하고 놓으면 구슬이 쏟아져요! 바람개비와 포털로 진주를 깨고 오늘의 판에 도전해요. 연쇄 장면도 다시 볼 수 있어요." },
+    "fr": { "description": "Visez et relâchez ! Brisez les perles grâce aux moulins et portails, tentez le défi du jour et revoyez vos enchaînements." },
+    "de": { "description": "Zielen und loslassen! Nutze Räder und Tore, knacke Perlen, spiele die Tagesrunde und sieh dir deine Ketten noch mal an." },
+    "es": { "description": "Apunta y suelta. Rompe perlas con molinos y portales, prueba la mesa del día y revive tus cadenas." },
+    "pt-BR": { "description": "Mire e solte. Use moinhos e portais para quebrar pérolas, encare a mesa do dia e reveja as reações em cadeia." }
+  }
+}

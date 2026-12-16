@@ -1,0 +1,26 @@
+{
+  "description": "借铜铃反弹，穿折页门奇袭，融合魔法球守住四章小堡，再挑战每日四首领。",
+  "locales": {
+    "en": {
+      "description": "Bank orbs off bells, slip through portals and fuse magic to defend four chapters. Face four daily bosses."
+    },
+    "ja": {
+      "description": "鈴と折り門で魔球を操り、融合で紙の砦を守ろう。全4章と毎日のボス4連戦。"
+    },
+    "ko": {
+      "description": "방울과 접이문을 활용하고 마법 구슬을 융합해 4장의 성을 지켜요. 매일 보스 넷에 도전하세요."
+    },
+    "fr": {
+      "description": "Faites rebondir vos orbes sur les cloches, traversez les portails et fusionnez-les. Quatre chapitres et quatre boss par jour."
+    },
+    "de": {
+      "description": "Nutze Glocken und Falttore, vereine Zauberkugeln und verteidige die Burg in vier Kapiteln. Täglich warten vier Bosse."
+    },
+    "es": {
+      "description": "Haz rebotar esferas en campanas, cruza portales y fusiónalas para defender el fortín. Cuatro capítulos y cuatro jefes diarios."
+    },
+    "pt-BR": {
+      "description": "Rebata esferas nos sinos, use os portais e faça fusões para defender o forte. Quatro capítulos e quatro chefes por dia."
+    }
+  }
+}

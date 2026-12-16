@@ -61,6 +61,72 @@
     }
     return cache.get(n);
   }
+  const opposite = { top: 'bottom', left: 'right', right: 'left', bottom: 'top' };
+  const indexed = new Map();
+  // Lines always run near to far, including observations from bottom or right.
+  function domain(level, board, side, index) {
+    const n = level.size, values = lineAt(board,n,side,index);
+    const a = level.clues[side][index], b = level.clues[opposite[side]][index];
+    const key = [n,a,b].join('/');
+    if (!indexed.has(key)) indexed.set(key, permutations(n).filter(p =>
+      (!a || visible(p) === a) && (!b || visible([...p].reverse()) === b)));
+    return indexed.get(key).filter(p => p.every((v,i) => !values[i] || values[i]===v));
+  }
+  function trace(line) {
+    let max = 0, count = 0;
+    return line.map(value => {
+      const blockedBy = max;
+      if (value > max) { count++; max = value; }
+      return { value, blockedBy, seen: value > blockedBy, count };
+    });
+  }
+  const distinct = (rows,pos) => [...new Set(rows.map(r=>r[pos]))].sort();
+  // Ignore the editable target to also explain replacements. Pencil marks are hypotheses.
+  function inspect(level,board,cell) {
+    const n=level.size, r=Math.floor(cell/n), c=cell%n, copy=board.slice();
+    copy[cell]=level.givens[cell];
+    const row=domain(level,copy,'left',r), col=domain(level,copy,'top',c);
+    const across=distinct(row,c), down=distinct(col,r);
+    return {row,col,across,down,common:across.filter(v=>down.includes(v))};
+  }
+  // Feed candidate sets from one axis into the other. Record the first empty
+  // line, or fall back to exhaustive search when arc consistency is insufficient.
+  function trial(level,board,cell,value) {
+    const n=level.size, copy=board.slice(); copy[cell]=value;
+    const axes=['left','top'].map(side=>Array.from({length:n},(_,i)=>domain(level,copy,side,i)));
+    let changed=true;
+    for(let round=0;changed;round++) {
+      changed=false;
+      for(let axis=0;axis<2;axis++) for(let i=0;i<n;i++) {
+        const prev=axes[axis][i];
+        const allowed=axes[1-axis].map(rows=>rows.reduce((m,p)=>m | 1<<p[i],0));
+        const next=prev.filter(p=>p.every((v,j)=>allowed[j] & 1<<v));
+        if(!next.length) return {axis,index:i,round};
+        if(next.length!==prev.length) { changed=true; axes[axis][i]=next; }
+      }
+    }
+    return solve(level,1,copy).length ? null : {axis:-1};
+  }
+  function dayKey(date=new Date()) {
+    return [date.getFullYear(),date.getMonth()+1,date.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+  }
+  function dailyLevel(pool,date=new Date()) {
+    const day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
+    const p=pool[((day%pool.length)+pool.length)%pool.length], n=p.size;
+    const transform=(Math.floor(day/pool.length)%8+8)%8;
+    function orient(input,size) {
+      let a=input.slice();
+      if(transform>=4) a=a.map((_,i)=>a[i-i%size+size-1-i%size]);
+      for(let turn=0;turn<transform%4;turn++) a=a.map((_,i)=>a[(size-1-i%size)*size+Math.floor(i/size)]);
+      return a;
+    }
+    const m=n+2, border=Array(m*m).fill(0);
+    const at=(side,i)=>({top:i+1,bottom:m*(m-1)+i+1,left:m*(i+1),right:m*(i+2)-1})[side];
+    SIDES.forEach(s=>p.clues[s].forEach((v,i)=>border[at(s,i)]=v));
+    const rotated=orient(border,m);
+    return {...p,id:'day-'+dayKey(date),givens:orient(p.givens,n),solution:orient(p.solution,n),
+      clues:Object.fromEntries(SIDES.map(s=>[s,p.clues[s].map((_,i)=>rotated[at(s,i)])]))};
+  }
   // Row/column permutation domains, arc consistency, then smallest-domain search.
   // Stops at the requested number of solutions; no solution is trusted from data.
   function solve(level, limit = 2, board = level?.givens) {
@@ -122,6 +188,13 @@
     if (action.type === 'tick') return state.status === 'won' || !Number.isFinite(action.seconds) || action.seconds <= 0 ? state : { ...state, elapsed: Math.min(31536000, state.elapsed + Math.min(2, action.seconds)) };
     if (action.type === 'check') return { ...state, status: analyze(level, state.board).complete ? 'won' : analyze(level, state.board).valid ? 'playing' : 'needs-work' };
     if (state.status === 'won') return state;
+    if (action.type === 'pencil') {
+      if (level.givens[cell] || state.board[cell]) return state;
+      const mask = inspect(level,state.board,cell).common.reduce((m,v)=>m | 1<<v,0);
+      if (!mask || mask===state.notes[cell]) return state;
+      const notes = state.notes.slice(); notes[cell]=mask;
+      return {...state,notes,history:[...state.history.slice(-159),snapshot(state)]};
+    }
     let index = cell, value = action.value;
     if (action.type === 'hint') {
       if (!validBoard(level.solution, n) || !analyze(level, level.solution).complete) return state;
@@ -146,7 +219,7 @@
   function restoreSession(level, raw) {
     const fresh = createSession(level), n = level.size, allBits = (1 << (n + 1)) - 2;
     const validSnapshot = s => s && validBoard(s.board, n) && level.givens.every((v, i) => !v || s.board[i] === v) &&
-      Array.isArray(s.notes) && s.notes.length === n * n && s.notes.every((v, i) => Number.isInteger(v) && v >= 0 && (v & ~allBits) === 0 && (!s.board[i] || v === 0)) &&
+      Array.isArray(s.notes) && s.notes.length === n * n && s.notes.every((v, i) => Number.isInteger(v) && v >= 0 && v <= allBits && (v & ~allBits) === 0 && (!s.board[i] || v === 0)) &&
       Number.isSafeInteger(s.hints) && s.hints >= 0 && s.hints <= 1000000;
     if (!raw || raw.levelId !== level.id || !validSnapshot(raw)) return fresh;
     return { ...fresh, ...snapshot(raw), selected: Number.isInteger(raw.selected) && raw.selected >= 0 && raw.selected < n * n ? raw.selected : fresh.selected,
@@ -163,5 +236,5 @@
     return { version: 1, current: valid && levels.some(l => l.id === data.current) ? data.current : levels[0].id, sessions,
       completed: valid && Array.isArray(data.completed) ? [...new Set(data.completed.filter(id => levels.some(l => l.id === id)))] : [] };
   }
-  return Object.freeze({ SIDES, visible, lineAt, makeClues, validLevel, analyze, solve, createSession, reduceSession, restoreSession, restoreArchive });
+  return Object.freeze({ SIDES, opposite, trace, domain, inspect, trial, dayKey, dailyLevel, visible, lineAt, makeClues, validLevel, analyze, solve, createSession, reduceSession, restoreSession, restoreArchive });
 });

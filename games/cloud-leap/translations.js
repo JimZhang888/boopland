@@ -67,6 +67,76 @@
       'O vento guardou seu novo recorde','A brisa vai trazer você de volta','Pontos da viagem · {steps} ilhas cruzadas','Melhor viagem: {best} pontos','Respire e volte a explorar além das nuvens.','Mais uma viagem','Cada novo começo faz parte da aventura.'
     ]
   };
+  const postKeys='book|classic|tour|tourRules|round|badges|letter0|letter1|letter2|letter3|letter4|letter5|note0|note1|note2|note3|note4|note5|reply0|reply1|reply2|reply3|reply4|reply5|send|replace|delivered|champ|review|train|prev|next|trace|short|long|between|bull|safe|aim|fork|windRules|cloudRules|tail|head|calm|gust|lock|spring|rain|shelter|stampWin|local'.split('|');
+  const letters={
+    'zh-CN': [
+      '邮路簿|经典漫游|邮路巡回赛|每站二选一，连送三封。连击跨站保留，失足从首站重来。|第 {n} 站 · 选一封信|✓ 送达　✿ 花心达标　✉ 集齐远岛邮戳',
+      '给阿婆的种子|屋顶风筝|雨里的灯|小小气象员|归航的白帆|最后一盏星',
+      '阿婆，花籽藏在信封折角里。明年替我留一朵吧。|弟弟，屋顶的风筝断了尾巴。我把红丝带寄给你。|守灯人，雨要来了。请把灯芯再挑高一点。|小雨，今天的云很重。你的玻璃瓶接了多少雨？|船长，看见云缝里的白光了吗？那是我在挥手。|妈妈，别等到天亮。点上窗边的星灯，我就找得到家。',
+      '阿婆回信「第一朵已经夹在你的书里了。」|弟弟回信「抬头！红尾巴正在给你画圈。」|灯塔回信「雾再厚，船也认得这点暖黄。」|小雨回信「半瓶雨水，还有半瓶的云。」|船长回信「收到了。白帆转向，今晚靠岸。」|妈妈回信「灯亮着，汤还热，门没有锁。」',
+      '带信出发|替换进度并出发|信已送达|三站完赛|影子回看|练这一跳|上一跳|下一跳|虚线是原轨迹，训练不计分。|跳短了，再蹲低一点|跳远了，早一点松手|落在两云之间了|正中花心|稳稳落岛',
+      '信封下的影子到花心时松手|近伞避下阵风，远岛盖戳 +3|按下锁风。顺风多飞，逆风少飞。变风时可等风向转好。|从橙色弹云跳得更远，从蓝色雨云跳得更近。|顺风|逆风|无风|变风|等风转向，按下锁风|弹云 ↑|雨云 ↓|伞下|邮戳到手 +{points}|存储不可用，仅本次有效'
+    ],
+    en: [
+      'Mail routes|Classic|Postal tour|Pick one of two letters at each stop. Keep your streak across three deliveries. A fall restarts the tour.|Stop {n} · Pick a letter|✓ Delivered　✿ Flower goal　✉ All far stamps',
+      'Seeds for Gran|Rooftop kite|Rain light|Rain catcher|White sails|Last starlight',
+      'Gran, there are seeds in the fold. Save me a flower next spring.|Little brother, I sent a red ribbon to mend the tail of your kite.|Keeper, rain is coming. Please turn up the light.|How heavy are clouds today? How much rain is in your jar?|Captain, see that flash between the clouds? That’s me waving.|Mum, leave the star lamp in the window. I’ll find my way.',
+      'Gran wrote back. “The first bloom is tucked inside your book.”|“Look up! My kite is drawing red circles for you.”|“Even in fog the boats know that warm yellow glow.”|“Half a jar of rain and half a jar of cloud.”|“Signal received. We dock tonight.”|“Light on, soup warm, door unlocked.”',
+      'Take this letter|Replace progress and go|Delivered|Tour complete|Shadow replay|Practise jump|Previous jump|Next jump|Dashes show the old path. Practice is unranked.|Too short. Hold longer.|Too far. Release sooner.|Between the clouds|On the flower|Safe landing',
+      'Release when the letter’s shadow reaches the flower|Near umbrella blocks the next wind. Far stamp +3.|Press to lock the wind. A tailwind carries you farther, a headwind cuts range. Wait for gusts to turn.|Jump farther from orange spring clouds and shorter from blue rain clouds.|Tailwind|Headwind|Calm|Gusts|Wait for the wind, press to lock|Spring ↑|Rain ↓|Shelter|Stamp collected +{points}|Storage unavailable. This session only.'
+    ],
+    ja: [
+      '郵便帳|自由な旅|配達ツアー|各駅で二通から一通を選び、三通続けて届けます。連続記録は引き継ぎ、落ちると最初の駅から。|第{n}駅 · 手紙を選ぶ|✓ 配達　✿ 花の目標　✉ 遠い島の全切手',
+      '祖母へ種を|屋根の凧|雨の灯台|雨の観測|白い帆|星の明かり',
+      'おばあちゃん、折り目に種を入れたよ。春に一輪とっておいてね。|弟へ。凧のしっぽを直す赤いリボンを送るよ。|灯台守さん、雨が来ます。明かりを強めてください。|雲が重そうだね。瓶にどれだけ雨がたまった？|船長、雲の間で光ったのは私の合図です。|母さん、窓辺に星のランプを。迷わず帰れるから。',
+      '「最初の花はあなたの本に挟んだよ」|「上を見て！ 赤いしっぽが輪を描いてる」|「霧の中でも船にはこの黄色い光が分かるよ」|「半分は雨、半分は雲だよ」|「合図を確認。今夜入港します」|「灯りをつけたよ。温かいスープもあるよ」',
+      '届けに行く|進行を上書きして出発|配達完了|三駅を完走|影の再生|この跳躍を練習|前の跳躍|次の跳躍|点線は前の軌道。練習は記録されません。|短すぎます。長めに押そう|飛びすぎ。早めに離そう|雲の間に落ちました|花の真ん中|着地成功',
+      '封筒の影が花に重なったら離そう|近い傘は次の風を防ぎ、遠い島の切手は +3|押すと風が固定。追い風で遠くへ、向かい風で近くへ。風向きが変わるのを待てます。|橙のばね雲からは遠くへ、青い雨雲からは近くへ跳びます。|追い風|向かい風|無風|変風|風を待って押すと固定|ばね雲 ↑|雨雲 ↓|傘の下|切手獲得 +{points}|保存不可。今回のみ有効です。'
+    ],
+    ko: [
+      '우편 수첩|자유 여행|배달 순회전|각 역에서 두 통 중 하나를 골라 세 통을 연달아 배달하세요. 연속 기록은 이어지며 떨어지면 첫 역부터 다시 시작해요.|{n}번째 역 · 편지 선택|✓ 배달　✿ 꽃 목표　✉ 먼 섬 우표 전부',
+      '할머니의 씨앗|지붕 위 연|빗속 등대|꼬마 기상관|하얀 돛|별빛 등불',
+      '할머니, 봉투 귀퉁이에 씨앗을 넣었어요. 꽃 한 송이 남겨 주세요.|동생아, 연 꼬리를 고칠 빨간 리본을 보낸다.|등대지기님, 비가 와요. 불을 좀 더 밝혀 주세요.|구름이 무거워 보여. 병에 비가 얼마나 모였니?|선장님, 구름 사이로 보이는 빛은 제가 보내는 신호예요.|엄마, 창가에 별빛 등을 켜 주세요. 그걸 보고 돌아갈게요.',
+      '“첫 꽃은 네 책 속에 끼워 뒀단다.”|“위를 봐! 빨간 꼬리가 원을 그려!”|“안개 속에서도 배는 이 노란빛을 알아봐요.”|“반은 비, 반은 구름이야.”|“신호 확인. 오늘 밤 입항합니다.”|“불 켜 뒀어. 따뜻한 국도 기다린단다.”',
+      '배달 시작|진행 상황을 덮어쓰고 출발|배달 완료|세 역 완주|그림자 보기|이 점프 연습|이전 점프|다음 점프|점선은 이전 경로예요. 연습은 기록에 포함되지 않아요.|짧아요. 더 길게 누르세요|멀어요. 일찍 놓으세요|구름 사이로 떨어졌어요|꽃 한가운데|안전한 착지',
+      '편지 그림자가 꽃에 닿으면 놓으세요|가까운 우산은 다음 바람 차단, 먼 섬 우표 +3|누르면 바람이 고정돼요. 뒷바람은 멀리, 맞바람은 가깝게 보내요. 바람이 바뀔 때까지 기다려 보세요.|주황색 탄력 구름에서는 더 멀리, 푸른 비구름에서는 더 짧게 뛰어요.|뒷바람|맞바람|고요|돌풍|바람을 기다렸다 눌러 고정|탄력 ↑|비 ↓|우산|우표 획득 +{points}|저장 불가. 이번에만 유지돼요.'
+    ],
+
+    fr: [
+      'Courrier|Libre|Tournée|Choisissez une lettre sur deux à chaque étape. Enchaînez trois livraisons en gardant la série. Une chute relance la tournée.|Étape {n} · Choix du courrier|✓ Livraison　✿ Objectif fleurs　✉ Tous les timbres lointains',
+      'Pour Mamie|Cerf-volant|Le phare|Le pluviomètre|Voile blanche|L’étoile',
+      'Mamie, les graines sont dans le pli. Garde-moi une fleur au printemps.|Petit frère, voici un ruban rouge pour ton cerf-volant.|Gardien, la pluie arrive. Augmentez la lumière du phare.|Quel gros nuage ! Le bocal a recueilli combien de pluie ?|Capitaine, cet éclat entre les nuages est mon salut.|Maman, mets la lampe étoilée à la fenêtre. Je rentrerai grâce à elle.',
+      '« La première fleur est dans ton livre. »|« Regarde ! Le ruban rouge fait des ronds dans le ciel. »|« Même dans le brouillard, les bateaux voient ce jaune chaud. »|« Moitié pluie et moitié nuage ! »|« Signal reçu. On arrive ce soir. »|« Lampe allumée, soupe chaude, porte ouverte. »',
+      'Livrer|Remplacer la partie et partir|Lettre livrée|Tournée finie|Revoir l’ombre|S’entraîner|Saut précédent|Saut suivant|Pointillés = ancien saut. Entraînement hors classement.|Trop court. Tenez plus longtemps.|Trop loin. Lâchez plus tôt.|Entre deux nuages|En plein cœur|Bien atterri',
+      'Lâchez quand l’ombre de la lettre touche la fleur|Parapluie proche pour couper le prochain vent. Timbre lointain +3.|Appuyez pour fixer le vent. De dos il porte, de face il freine. Attendez une rafale favorable.|Depuis un nuage orange, sautez plus loin. Depuis un nuage de pluie bleu, moins loin.|De dos|De face|Calme|Rafales|Attendez le vent et appuyez pour le fixer|Rebond ↑|Pluie ↓|Abri|Timbre +{points}|Stockage indisponible. Session en cours uniquement.'
+    ],
+    de: [
+      'Postbuch|Freier Flug|Posttour|Wähle je Halt einen von zwei Briefen. Liefere drei Briefe in Serie. Die Serie bleibt erhalten, bei einem Sturz beginnt die Tour von vorn.|Halt {n} · Brief wählen|✓ Zugestellt　✿ Blumenziel　✉ Alle Fernmarken',
+      'Omas Samen|Der Drachen|Leuchtturm|Regenmesser|Weiße Segel|Sternenlicht',
+      'Oma, in der Falte sind Samen. Heb mir eine Blume auf.|Kleiner Bruder, ein rotes Band für deinen Drachen!|Leuchtturmwärter, der Regen kommt. Bitte mehr Licht!|Die Wolken sind schwer. Wie viel Regen ist im Glas?|Kapitän, siehst du das Licht zwischen den Wolken? Ich winke dir.|Mama, stell die Sternlampe ans Fenster. Dann finde ich heim.',
+      '„Die erste Blüte liegt in deinem Buch.“|„Schau hoch! Das rote Band malt Kreise.“|„Selbst im Nebel erkennen die Boote das warme Gelb.“|„Halb Regen, halb Wolke.“|„Signal empfangen. Heute Abend legen wir an.“|„Licht an, Suppe warm, Tür offen.“',
+      'Brief mitnehmen|Fortschritt ersetzen und starten|Zugestellt|Tour geschafft|Schattenflug|Sprung üben|Voriger Sprung|Nächster Sprung|Gestrichelt ist die alte Flugbahn. Übung ohne Wertung.|Zu kurz. Länger halten.|Zu weit. Früher loslassen.|Zwischen den Wolken|Blütenmitte|Sicher gelandet',
+      'Loslassen, wenn der Briefschatten die Blume erreicht|Naher Schirm schützt vor dem nächsten Wind. Ferne Marke +3.|Drücken fixiert den Wind. Rückenwind trägt, Gegenwind bremst. Warte auf günstige Böen.|Orange Federwolken tragen dich weiter, blaue Regenwolken bremsen dich beim Absprung.|Rückenwind|Gegenwind|Windstill|Böen|Wind abwarten und durch Drücken fixieren|Feder ↑|Regen ↓|Schutz|Briefmarke +{points}|Speicher gesperrt. Nur für diese Sitzung.'
+    ],
+    es: [
+      'Correo|Libre|Circuito postal|Elige una de dos cartas en cada parada. Conserva la racha durante tres entregas. Si caes, vuelves al inicio del circuito.|Parada {n} · Elige carta|✓ Entrega　✿ Meta floral　✉ Todos los sellos lejanos',
+      'Para la abuela|La cometa|El faro|Pluviómetro|Vela blanca|La estrella',
+      'Abuela, hay semillas en el pliegue. Guárdame una flor en primavera.|Hermanito, te mando una cinta roja para la cola de tu cometa.|Farero, se acerca la lluvia. Sube la luz, por favor.|Pesan las nubes. ¿Cuánta lluvia hay en tu frasco?|Capitán, ¿ves la luz entre las nubes? Soy yo saludando.|Mamá, deja la estrella en la ventana para que pueda volver.',
+      '«La primera flor está en tu libro».|«¡Mira arriba! La cinta roja dibuja círculos».|«Hasta con niebla ven ese amarillo cálido».|«Mitad lluvia y mitad nube».|«Señal recibida. Atracamos esta noche».|«Luz encendida, sopa caliente, puerta abierta».',
+      'Llevar carta|Reemplazar progreso y salir|Carta entregada|Circuito completo|Ver sombra|Practicar|Salto anterior|Salto siguiente|Los trazos muestran el salto anterior. Practicar no puntúa.|Muy corto. Mantén más tiempo.|Muy lejos. Suelta antes.|Entre las nubes|Centro de la flor|Aterrizaje seguro',
+      'Suelta cuando la sombra de la carta alcance la flor|El paraguas cercano bloquea el próximo viento. Sello lejano +3.|Pulsa para fijar el viento. A favor te lleva más lejos, en contra te frena. Espera una buena ráfaga.|Desde nubes naranjas saltas más lejos y desde las azules de lluvia, menos.|A favor|En contra|Calma|Ráfagas|Espera y pulsa para fijar el viento|Rebote ↑|Lluvia ↓|Refugio|Sello +{points}|Sin almacenamiento. Solo en esta sesión.'
+    ],
+    'pt-BR': [
+      'Correio|Livre|Circuito postal|Escolha uma de duas cartas por parada. Mantenha a sequência por três entregas. Se cair, o circuito recomeça.|Parada {n} · Escolha uma carta|✓ Entrega　✿ Meta floral　✉ Todos os selos distantes',
+      'Para a vovó|A pipa|Farol na chuva|Pluviômetro|Vela branca|A estrela',
+      'Vovó, as sementes estão na dobra. Guarde uma flor para mim.|Maninho, mandei uma fita vermelha para a rabiola da pipa.|Faroleiro, vem chuva por aí. Aumente a luz, por favor.|As nuvens estão pesadas. Quanta chuva tem no seu pote?|Capitão, viu o brilho entre as nuvens? Sou eu dando tchau.|Mãe, ponha a estrela na janela para eu achar o caminho.',
+      '“A primeira flor está no seu livro.”|“Olhe para cima! A fita faz círculos vermelhos.”|“Mesmo na neblina os barcos veem esse amarelo quente.”|“Metade chuva e metade nuvem.”|“Sinal recebido. Chegamos hoje à noite.”|“Luz acesa, sopa quente, porta aberta.”',
+      'Levar carta|Substituir progresso e partir|Carta entregue|Circuito completo|Ver sombra|Treinar pulo|Pulo anterior|Próximo pulo|O tracejado mostra o salto anterior. O treino não vale pontos.|Curto demais. Segure mais.|Longe demais. Solte antes.|Entre as nuvens|Centro da flor|Pouso seguro',
+      'Solte quando a sombra da carta tocar a flor|O guarda-chuva perto bloqueia o próximo vento. Selo distante +3.|Pressione para fixar o vento. A favor leva mais longe, contra reduz o alcance. Espere uma boa rajada.|Pule mais longe das nuvens laranja e mais perto das nuvens azuis de chuva.|A favor|Contra|Calma|Rajadas|Espere e pressione para fixar o vento|Mola ↑|Chuva ↓|Abrigo|Selo +{points}|Sem armazenamento. Vale só nesta sessão.'
+    ]
+  };
+  keys.push(...postKeys);
+  for(const locale of Object.keys(rows)) rows[locale].push(...letters[locale].join('|').split('|'));
   const messages = {};
   for (const [language, values] of Object.entries(rows)) {
     if (values.length !== keys.length) throw new Error(`Cloud Leap translation mismatch: ${language}`);

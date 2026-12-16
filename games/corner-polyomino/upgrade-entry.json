@@ -1,0 +1,26 @@
+{
+  "description": "让 21 块拼板只在角上相遇。挑战四张棋盘、三档铅笔 AI 和 12 道残局，逐手回看得失。",
+  "locales": {
+    "en": {
+      "description": "Join 21 pieces at the corners. Try four boards, three AI levels and 12 endgames, then review each move."
+    },
+    "ja": {
+      "description": "21個のピースを角でつなごう。4つの盤面と3段階の鉛筆AI、12問の詰め問題に挑戦し、一手ずつ振り返れます。"
+    },
+    "ko": {
+      "description": "21개 조각을 모서리로 이어요. 보드 4종과 3단계 연필 AI, 끝내기 12문제에 도전하고 한 수씩 복기하세요."
+    },
+    "fr": {
+      "description": "Reliez 21 pièces par les coins. Explorez 4 plateaux, 3 niveaux d’IA et 12 fins de partie, puis revoyez chaque coup."
+    },
+    "de": {
+      "description": "Verbinde 21 Teile an den Ecken. Spiele auf 4 Brettern gegen 3 KI-Stufen, löse 12 Endspiele und prüfe jeden Zug."
+    },
+    "es": {
+      "description": "Une 21 piezas por las esquinas. Prueba 4 tableros, 3 niveles de IA y 12 finales. Repasa cada jugada."
+    },
+    "pt-BR": {
+      "description": "Una 21 peças pelos cantos. Experimente 4 tabuleiros, 3 níveis de IA e 12 finais. Reveja cada jogada."
+    }
+  }
+}

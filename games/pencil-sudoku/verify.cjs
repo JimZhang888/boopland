@@ -98,3 +98,85 @@ function verify() {
 }
 if (require.main === module) verify();
 module.exports = { solve };
+// Independent MRV search above checks the exact-cover implementation too.
+function library() {
+  const S=require('./sudoku.js');
+  const codes=new Set(), totals={}, proofs={};
+  const rows=[...puzzles,...S.days.map((_,i)=>S.daily(i))];
+  for(const [kind,examples] of Object.entries(S.drills)) {
+    examples.forEach((code,i)=>rows.push({id:kind+'-'+i,kind,givens:Array.from(code,Number),size:Math.sqrt(code.length)}));
+  }
+  function verifyMove(m,answer,mask) {
+    for(const i of m.targets) {
+      assert(mask[i]&m.bit);
+      if (m.put) assert.equal(answer[i],m.put);
+      else assert(!(1<<answer[i]&m.bit));
+    }
+  }
+  for(const p of rows){
+    const code=p.givens.join('');
+    assert(!codes.has(code),p.id);
+    codes.add(code);
+    const solutions=solve(p.givens);
+    assert.equal(solutions.length,1,p.id);
+    assert.deepEqual(S.solve(p.givens),solutions,p.id);
+    const g=newGame(p),answer=solutions[0],log={};
+    if (p.kind) {
+      const mask=S.candidates(g);
+      const m=S.step(g,mask,p.kind);
+      assert.equal(m.kind,p.kind);
+      verifyMove(m,answer,mask);
+    }
+    const notes=S.candidates(g);
+    assert(S.writeNotes(g,notes));
+    assert.deepEqual(g.notes,notes);
+    const first=g.values.indexOf(0);
+    edit(g,first,answer[first]);
+    assert.deepEqual(g.notes,S.candidates(g));
+    edit(g,first,0);
+    assert.deepEqual(g.notes,notes);
+    undo(g);
+    assert.deepEqual(g.notes,S.candidates(g));
+    undo(g);
+    undo(g);assert(g.notes.every(v=>!v));
+    while(g.values.includes(0)){
+      const moves=S.explain(g,answer);
+      assert(moves.length);
+      for (const m of moves) {
+        log[m.kind]=(log[m.kind]||0)+1;
+        totals[m.kind]=(totals[m.kind]||0)+1;
+        verifyMove(m,answer,m.before);
+        if(m.put)assert(edit(g,m.targets[0],m.put));
+        else{
+          assert(m.after.every((b,i)=>g.values[i]||b&(1<<answer[i])));
+          assert(m.after.some((b,i)=>b!==m.before[i]));
+          S.writeNotes(g,m.after);
+        }
+      }
+    }
+    assert(inspect(g).solved);
+    assert.deepEqual(g.values,answer);
+    while(g.history.length)undo(g);
+    assert.deepEqual(g.values,p.givens);
+    assert(g.notes.every(v=>!v));
+    if (p.group==='expert')assert(log.pair||log.wing);
+    if (p.group==='easy')assert.equal(Object.keys(log).length,1);
+    if (log.trial)assert.equal(p.id,'hard-2');
+    proofs[p.id]=log;
+  }
+  for(let d=0;d<S.days.length*9;d++) {
+    const p=S.daily(d);
+    const solutions=solve(p.givens);
+    assert.equal(solutions.length,1);
+    assert.deepEqual(S.solve(p.givens),solutions);
+    assert.deepEqual(S.daily(d+S.days.length*9).givens,p.givens);
+  }
+  for(const n of [4,9]){
+    const blank=Array(n*n).fill(0);
+    assert.equal(S.solve(blank).length,2);
+    blank[0]=blank[1]=1;
+    assert.equal(S.solve(blank).length,0);
+  }
+  console.log(JSON.stringify({distinct:codes.size,dailyCycle:S.days.length*9,totals,proofs},null,2));
+}
+if(require.main===module) library();

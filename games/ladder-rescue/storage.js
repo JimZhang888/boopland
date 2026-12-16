@@ -5,7 +5,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (E) {
   'use strict';
   const KEY = 'boopland-ladder-rescue-v1';
-  const blank = () => ({ version: 1, completed: [], best: {}, run: null });
+  const blank = () => ({ version: 1, completed: [], crystals: [], best: {}, run: null });
   function read(storage, levels) {
     try {
       const raw = storage.getItem(KEY); if (!raw) return blank();
@@ -14,12 +14,14 @@
       const best = {};
       for (const [k, v] of Object.entries(p.best)) if (levels.some(l => String(l.id) === k) && Number.isInteger(v) && v > 0 && v <= 10000000) best[k] = v;
       const run = E.restore(p.run, levels);
-      return { version: 1, completed: [...p.completed], best, run: run && run.level.id <= p.completed.length + 1 ? run : null };
+      const crystals = Array.isArray(p.crystals) ? p.completed.filter(id=>id>20 && p.crystals.includes(id)) : [];
+      const valid = run && run.level.id <= p.completed.length + (run.status==='won'?0:1);
+      return {version:1, completed:[...p.completed], crystals, best, run:valid?run:null};
     } catch { return blank(); }
   }
   function write(storage, progress, state) {
     try {
-      storage.setItem(KEY, JSON.stringify({ version: 1, completed: progress.completed, best: progress.best, run: E.snapshot(state) }));
+      storage.setItem(KEY, JSON.stringify({ version: 1, completed: progress.completed, crystals:progress.crystals, best: progress.best, run: state ? E.snapshot(state) : null }));
       return true;
     } catch { return false; }
   }

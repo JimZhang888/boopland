@@ -3,9 +3,10 @@
   "slug": "ink-territory",
   "tests": {
     "command": "node --test games/ink-territory/engine.test.cjs games/ink-territory/content.test.cjs",
-    "passed": 28,
+    "passed": 33,
     "failed": 0
   },
   "browserVerified": true,
-  "knownIssues": []
+  "verification": "UPGRADE.md",
+  "knownIssues": ["Browser verification uses desktop Chrome with touch emulation. Full campaign completion was verified in the engine."]
 }

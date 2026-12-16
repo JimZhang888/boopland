@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f3eb">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <title data-i18n="backgammon.title">Paper Backgammon</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -15,6 +15,11 @@
     <header class="header">
       <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
       <h1 data-i18n="backgammon.title">Paper Backgammon</h1>
+      <nav class="notebook">
+        <button id="practice"></button>
+        <button id="level"></button>
+        <button id="review" data-i18n="backgammon.review"></button>
+      </nav>
       <div class="header-actions">
         <button id="help" class="icon" data-i18n-label="backgammon.rules" data-i18n-title="backgammon.rules">?</button>
         <button id="restart" class="icon" data-i18n-label="backgammon.restart" data-i18n-title="backgammon.restart">↻</button>
@@ -32,13 +37,36 @@
           <div class="bar-rail"><span class="rail-line"></span><button id="bar-ai" class="bar-button ai" tabindex="-1"></button><span class="bar-caption" data-i18n="backgammon.bar">Bar</span><button id="bar-you" class="bar-button me"></button></div>
           <div class="board-seam" aria-hidden="true"></div>
         </div>
-        <div class="board-footer"><button id="off-you" class="off-button me"></button><span class="sketch-arrow" aria-hidden="true">↶</span><div id="off-ai" class="off-button ai"></div></div>
+        <div class="board-footer"><button id="off-you" class="off-button me"></button><button id="analysis" data-i18n="backgammon.analysis"></button><div id="off-ai" class="off-button ai"></div></div>
       </section>
       <aside class="turn-panel" data-i18n-label="backgammon.turnPanel">
-        <div class="turn-heading"><strong id="turn-name"></strong><button id="pause" class="pause-button" data-i18n-label="backgammon.pause" data-i18n-title="backgammon.pause">Ⅱ</button></div>
-        <div id="dice" class="dice" role="group" data-i18n-label="backgammon.diceLabel"></div>
+        <div class="turn-heading"><svg id="pencil" aria-hidden="true" viewBox="0 0 94 86">
+            <ellipse cx="46" cy="78" rx="36" ry="4" fill="#8e674b" opacity=".14"/>
+            <g stroke="#674e37" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+              <path d="M39 46Q23 51 20 62M66 43Q86 38 77 27" fill="none"/>
+              <g id="nib">
+                <path fill="#dc9b78" d="M38 19L37 12Q37 4 43 4L63 6Q69 6 68 12L66 23Z"/>
+                <path fill="#83b7b3" d="M37 19L67 22 62 60 43 78 31 56Z"/>
+                <path fill="#49888e" stroke="none" d="M58 22L65 23 61 59 55 57Z"/>
+                <path fill="#f9db9f" d="M38 15L68 18 66 26 35 23Z"/>
+                <path fill="#ffe2b5" d="M31 56Q34 50 39 56Q46 51 53 58Q59 54 62 60L43 78Z"/>
+                <path fill="#534735" d="M38 69Q45 65 51 70L43 78Z"/>
+                <path stroke="#ffedb5" d="M39 29L37 39M42 8H51M40 18L59 20"/>
+                <path fill="none" d="M46 44q3 4 6 0"/>
+                <g fill="#523c2f" id="eyes"><ellipse cx="42" cy="37" rx="1.5" ry="2.7"/><ellipse cx="56" cy="38" rx="1.5" ry="2.7"/></g>
+                <path stroke="#ffc49f" stroke-width="3.5" d="M37 43h3M56 45h3"/>
+              </g>
+              <path fill="#fff3d7" d="M73 30q-6-4-3-7l4 1q-3-8 1-8l3 5q5-3 5 4l-2 5q-4 4-8 0"/>
+              <image href="./teal.webp" x="4" y="53" width="28" height="28"/>
+              <path fill="#fff3d7" d="M16 58q-4-5 2-7 7-1 7 5l-1 5q-4 1-4-3-1 4-4 0"/>
+              <path fill="none" stroke="#bb732c" stroke-width="2.4" d="M9 47L4 44M14 43L12 36"/>
+            </g>
+          </svg><strong id="turn-name"></strong><button id="pause" class="pause-button" data-i18n-label="backgammon.pause" data-i18n-title="backgammon.pause">Ⅱ</button></div>
+        <div class="roll-line"><span id="steps"></span><div id="dice" class="dice" role="group" data-i18n-label="backgammon.diceLabel"></div></div>
+        <p id="goal" hidden></p>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <div id="move-tray" class="move-tray" role="group" data-i18n-label="backgammon.moveChoices"></div>
+        <div id="lesson"></div>
         <div class="actions"><button id="primary" class="primary"></button><button id="undo" class="secondary" data-i18n="backgammon.undo">Undo</button><button id="hint" class="secondary" data-i18n="backgammon.hint">Hint</button></div>
         <p id="last-action" class="last-action" aria-live="polite"></p>
         <p id="save-note" class="save-note"></p>
@@ -46,13 +74,14 @@
     </div>
   </main>
   <dialog id="modal" aria-labelledby="dialog-title">
-    <div class="dialog-top"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon" data-i18n-label="backgammon.close">×</button></div>
+    <div class="dialog-top"><a class="back" href="../../games.html" data-i18n="common.back"></a><h2 id="dialog-title"></h2><button id="dialog-close" class="icon" data-i18n-label="backgammon.close">×</button></div>
     <div id="dialog-body" class="dialog-body"></div>
     <div id="dialog-actions" class="dialog-actions"></div>
   </dialog>
   <script src="../../i18n.js"></script>
   <script src="./translations.js"></script>
   <script src="./engine.js"></script>
+  <script src="./study.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

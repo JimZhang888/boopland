@@ -1,5 +1,6 @@
 /* All game text shares the lobby's language setting; no network required. */
-BooplandI18n.register('marbleRush', {
+(() => {
+const messages={
   'zh-CN': {
     pageTitle:'弹珠派对 · Boopland',name:'弹珠派对',score:'得分',best:'最佳',wave:'波次',balls:'弹珠',combo:'连击',energy:'连击能量',fury:'穿透齐射',recall:'收球',start:'开始弹！ ↗',restart:'重新开始',pause:'暂停',resume:'继续弹！ ↗',help:'玩法说明',mute:'关闭音效',unmute:'打开音效',speedLabel:'切换一倍 / 两倍速度',canvas:'弹珠打砖块。拖动瞄准后松手发射，或按左右方向键瞄准、空格发射。P 暂停，F 开启穿透。',
     margin:'把烦恼，\n弹个粉碎。',sideTip:'找个好角度。\n剩下的，交给反弹。',sideFoot:'一点技巧，很多快乐。',recipe:'快乐配方',bomb:'连锁炸弹',bombNote:'一块破，周围一起破。',extra:'加点弹珠',extraNote:'越打越多，越弹越爽。',furyNote:'能量满格，一路击穿。',keyboard:'← → 瞄准 · 空格发射\nP 暂停 · F 穿透',foot:'今天的快乐，可以再反弹一下。',
@@ -40,4 +41,57 @@ BooplandI18n.register('marbleRush', {
     margin:'Faça as preocupações\nsaírem quicando.',sideTip:'Ache o ângulo certo.\nDeixe o resto com as bolinhas.',sideFoot:'Um pouco de jeito, muita alegria.',recipe:'RECEITA DE ALEGRIA',bomb:'Reação em cadeia',bombNote:'Uma estoura, as outras seguem.',extra:'Mais bolinhas',extraNote:'Mais bolinhas, mais diversão.',furyNote:'Energia cheia: atravesse tudo.',keyboard:'← → Mirar · Espaço Atirar\nP Pausar · F Rajada perfurante',foot:'A alegria ainda tem mais um pulo.',
     kicker:'UM DISPARO, ALEGRIA EM CADEIA',intro:'Mire e solte. Trinta bolinhas para quebrar suas preocupações em pedacinhos.',aimHelp:'Arraste para mirar e solte para atirar. Ou use as setas + Espaço.',bombHelp:'Quebre bombas para explodir em cadeia. Pegue +5 para ganhar bolinhas.',furyHelp:'Carregue a rajada perfurante. Não deixe os blocos chegarem à linha!',ready:'Ache um ângulo. Vamos quicar.',firing:'As bolinhas estão voando…',settle:'Boa! Vem mais uma onda.',paused:'Uma pequena pausa.',pauseText:'Suas bolinhas esperam. Volte quando quiser.',over:'Foi uma festa!',overText:'Os blocos chegaram à linha. Que tal outro ângulo?',overKicker:'RESPIRE. VOLTE A QUICAR.',result:'Onda {wave} · Melhor combo {combo}',next:'Onda {wave}',plus:'+5 bolinhas',full:'Energia cheia! Prepare a rajada perfurante',armed:'Rajada pronta · Mire e atire',power:'Rajada perfurante!',clear:'Tudo limpo! +500',danger:'LIMITE',aim:'Arraste para mirar · Solte para atirar',returning:'{n} bolinhas voando',chain:'Combo de {n}!',furyTip:'Com energia cheia, a próxima rajada atravessa os blocos',record:'Novo recorde!',helpTitle:'Um pequeno guia de alegria'
   }
-});
+};
+// Column order follows the shared catalogue.
+const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const rows={
+ briefgate:'两扇门之间同向传送|Gates keep direction|同じ向きでワープ|같은 방향으로 이동|Portails sans déviation|Tore behalten Richtung|Portales sin desvío|Portais sem desvio',
+ briefspring:'风轮反弹 · 下击翻倍|Spinner · next hit ×2|風車で次の一撃 ×2|바람개비 · 다음 타격 ×2|Moulin · prochain coup ×2|Rad · nächster Treffer ×2|Molino · próximo golpe ×2|Moinho · próximo golpe ×2',
+ briefbombHelp:'击碎太阳砖 · 连锁爆破|Break suns for chains|太陽で連鎖|태양으로 연쇄|Soleils en chaîne|Sonnen lösen Ketten aus|Soles en cadena|Sóis em cadeia',
+ briefpearl:'击碎贝壳里的珍珠|Break the pearls|真珠を割ろう|진주를 깨세요|Brisez les perles|Perlen knacken|Rompe las perlas|Quebre as pérolas',
+ briefrelay:'箭头砖 · 整行或整列|Arrows · row or column|矢印で縦横に連鎖|화살표 · 행 또는 열|Flèches · ligne ou colonne|Pfeile · Reihe oder Spalte|Flechas · fila o columna|Setas · linha ou coluna',
+ brieffixed:'守住底线，冲刺目标分|Score and guard the line|目標点と防衛|득점하고 선 지키기|Score et défense|Punkte und Linie sichern|Suma y defiende la línea|Pontue e defenda a linha',
+ briefhint:'首颗落点决定下轮起点|First back sets next start|最初の着地から次を発射|첫 착지점에서 다시 시작|Départ au premier retour|Erste Rückkehr setzt Start|La primera marca la salida|A primeira marca a saída',
+ briefprecision:'用 − / + 微调方向|Fine-tune with − / +|− / + で微調整|− / + 미세 조정|Ajustez avec − / +|Mit − / + justieren|Ajusta con − / +|Ajuste com − / +',
+ tables:'换桌|Tables|台選択|테이블|Tables|Tische|Mesas|Mesas',
+ classic:'经典无尽|Endless|エンドレス|무한|Infini|Endlos|Sin fin|Infinito',
+ goals:'珍珠关|Pearls|真珠集め|진주|Perles|Perlen|Perlas|Pérolas',
+ race:'得分赛|Score race|スコア戦|점수전|Défi score|Punktejagd|Por puntos|Por pontos',
+ daily:'每日盘|Daily|今日の台|오늘의 판|Du jour|Tagesrunde|Del día|Do dia',
+ launch:'发球|Launch|発射|발사|Lancer|Start|Lanzar|Lançar',
+ left:'向左微调|Nudge left|左に微調整|왼쪽 미세 조정|Ajuster à gauche|Fein nach links|Ajustar a la izquierda|Ajustar à esquerda',
+ right:'向右微调|Nudge right|右に微調整|오른쪽 미세 조정|Ajuster à droite|Fein nach rechts|Ajustar a la derecha|Ajustar à direita',
+ review:'回看|Replay|リプレイ|다시 보기|Revoir|Rückblick|Repetición|Rever',
+ close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+ play:'播放|Play|再生|재생|Lecture|Abspielen|Reproducir|Reproduzir',
+ nextLevel:'下一关|Next level|次の面|다음 단계|Niveau suivant|Weiter|Siguiente|Próxima',
+ won:'挑战成功！|Challenge cleared!|クリア！|성공!|Défi réussi !|Geschafft!|¡Lo lograste!|Você conseguiu!',
+ spent:'回合用完了|Out of turns|残り回数なし|기회 소진|Plus de tours|Keine Züge mehr|Sin turnos|Fim dos turnos',
+ short:'差一点！|Just short!|あと少し！|아쉬워요!|Presque !|Knapp vorbei!|¡Casi!|Quase!',
+ line:'砖块碰到底线了|Bricks reached the line|ブロックが下の線に到達|벽돌이 선에 닿았어요|Ligne atteinte|Linie erreicht|Llegaron al límite|Blocos no limite',
+ safe:'守住底线|Guard the line|下の線を守ろう|선을 지켜요|Protégez la ligne|Linie halten|Defiende la línea|Defenda a linha',
+ target:'击碎珍珠砖|Break the pearl tiles|真珠を割ろう|진주 블록 깨기|Brisez les perles|Perlen brechen|Rompe las perlas|Quebre as pérolas',
+ turns:'{n} 轮|{n} turns|{n} 回|{n}회|{n} tours|{n} Runden|{n} turnos|{n} turnos',
+ cancel:'松手取消|Release to cancel|離してキャンセル|놓으면 취소|Relâchez pour annuler|Loslassen zum Abbrechen|Suelta para cancelar|Solte para cancelar',
+ hint:'首颗落点决定下轮起点。|First marble back sets your next start.|最初に戻った位置から次を発射。|먼저 돌아온 구슬의 위치에서 다시 시작해요.|La première bille de retour fixe le prochain départ.|Die erste Murmel unten bestimmt den nächsten Startpunkt.|La primera en volver marca el próximo inicio.|A primeira a voltar marca a próxima saída.',
+ dangerHint:'先打最下面的砖！|Clear the lowest tiles first!|一番下のブロックを狙おう！|맨 아래부터 깨세요!|Visez les blocs du bas !|Untere Steine zuerst!|¡Rompe los de abajo!|Comece pelos de baixo!',
+ relay:'击碎箭头，沿整行或整列连锁。|Break arrows to hit their row or column.|矢印を割ると縦か横の列に連鎖。|화살표를 깨면 가로나 세로로 연쇄가 일어나요.|Les flèches touchent toute la ligne ou colonne.|Pfeile treffen eine Reihe oder Spalte.|Las flechas afectan a toda la fila o columna.|As setas atingem a linha ou coluna inteira.',
+ spring:'撞上风轮后，下次碰砖伤害翻倍。|Bounce off a spinner to double the next hit.|風車で跳ねると次の一撃が2倍。|바람개비에 튕기면 다음 타격이 2배예요.|Le moulin double le prochain impact.|Das Rad verdoppelt den nächsten Treffer.|El molino duplica el siguiente impacto.|O moinho dobra o próximo impacto.',
+ gate:'从另一扇门的中心同向飞出。|Exit through the other gate in the same direction.|もう一方の門から同じ方向に出る。|맞은편 문에서 같은 방향으로 나와요.|Sortez par l’autre portail sans changer de direction.|Das zweite Tor behält die Flugrichtung bei.|Sales por el otro portal en la misma dirección.|Saia pelo outro portal na mesma direção.',
+ pearl:'限轮击碎所有珍珠砖，砖块不会下移。|Break every pearl within the turn limit. Tiles stay put.|回数内に真珠を全部割ろう。台は固定。|정해진 횟수 안에 진주를 모두 깨세요. 블록은 고정돼요.|Brisez les perles en un nombre limité de tours. Les blocs restent fixes.|Alle Perlen in wenigen Runden knacken. Die Steine bleiben stehen.|Rompe todas las perlas antes de agotar los turnos. Los bloques no bajan.|Quebre todas as pérolas antes do fim dos turnos. Os blocos não descem.',
+ more:'连锁每深一层多 25 分。收球会放弃余球。|Each link adds 25 points. Recall forfeits unused marbles.|連鎖ごとに25点加算。回収すると残り玉は終了。|연쇄마다 25점 추가. 회수하면 남은 구슬을 포기해요.|Chaque maillon ajoute 25 points. Le rappel annule les billes restantes.|Jede Kettenstufe bringt 25 Punkte mehr. Rückruf beendet die Salve.|Cada eslabón suma 25 puntos. Recoger cancela las canicas restantes.|Cada elo soma 25 pontos. Recolher cancela as bolinhas restantes.',
+ precision:'用 − / + 微调。拖到底部取消。|Use − / + to fine-tune. Drag to the bottom to cancel.|− / + で微調整。下端でキャンセル。|− / + 미세 조정. 아래로 끌면 취소.|Ajustez avec − / +. Glissez en bas pour annuler.|Mit − / + justieren. Zum Abbrechen nach unten ziehen.|Ajusta con − / +. Arrastra abajo para cancelar.|Ajuste com − / +. Arraste até embaixo para cancelar.',
+ speedLabel:'切换速度|Change speed|速度変更|속도 변경|Changer la vitesse|Tempo wechseln|Cambiar velocidad|Mudar velocidade',
+ local:'本次进度仅保存在内存中|Session only · saving unavailable|保存不可・今回のみ有効|저장 불가 · 이번 세션만 유지|Sauvegarde indisponible|Speichern nicht möglich|No se puede guardar|Não foi possível salvar',
+ saved:'可续玩|In progress|続きあり|진행 중|En cours|Im Spiel|En curso|Em curso',
+ recordLink:'最长连锁|Longest chain|最大連鎖|최장 연쇄|Chaîne max.|Längste Kette|Mayor cadena|Maior sequência',
+ fixed:'限轮达标，并守住底线。落入机关的砖消失。|Reach the score and guard the line. Tiles landing on devices vanish.|目標点と防衛を両立。仕掛けに落ちたブロックは消える。|목표 점수와 선을 지켜요. 장치에 닿는 블록은 사라져요.|Atteignez le score et tenez la ligne. Les blocs sur un mécanisme disparaissent.|Punkteziel erreichen und Linie halten. Steine auf Mechanismen verschwinden.|Suma los puntos y protege la línea. Los bloques que caen sobre mecanismos desaparecen.|Bata a meta e proteja a linha. Blocos sobre mecanismos desaparecem.',
+ retry:'再试一次|Try again|再挑戦|다시 도전|Réessayer|Noch mal|Reintentar|Tentar de novo',
+ choose:'选关|Levels|面選択|단계 선택|Niveaux|Stufen|Niveles|Fases'
+};
+for(const [key,line] of Object.entries(rows)){
+ const values=line.split('|');
+ languages.forEach((lang,i)=>messages[lang][key]=values[i]);
+}
+BooplandI18n.register('marbleRush',messages);
+})();

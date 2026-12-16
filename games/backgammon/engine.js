@@ -215,11 +215,14 @@
     if (!over && (Math.max(...m.score) >= 5 || m.result !== null)) return false;
     if (m.phase !== 'moving' && m.turn !== null) return false;
     if (m.lastRoll !== null && (!m.lastRoll || !Array.isArray(m.lastRoll.dice) || m.lastRoll.dice.length !== 2 || !m.lastRoll.dice.every(validDie) || typeof m.lastRoll.opening !== 'boolean')) return false;
+    // A ninth game can only start at 4–4. Otherwise a corrupt save
+    // could start a tenth game that the restore path cannot accept.
+    if (!over && m.round - 1 > m.score[0] + m.score[1]) return false;
     if (m.phase === 'opening') return m.player === null && samePosition(m.position, initialPosition()) && (m.lastRoll === null || (m.lastRoll.opening && m.lastRoll.dice[0] === m.lastRoll.dice[1]));
     if (m.player !== 0 && m.player !== 1) return false;
     if (over) {
       const r = resultFor(m.position, m.player);
-      return !!r && JSON.stringify(r) === JSON.stringify(m.result) && m.score[m.player] >= r.points && m.score[1 - m.player] < 5 && ((m.phase === 'matchOver') === (m.score[m.player] >= 5));
+      return !!r && m.round-1 <= m.score[0]+m.score[1]-r.points && JSON.stringify(r) === JSON.stringify(m.result) && m.score[m.player] >= r.points && m.score[1 - m.player] < 5 && ((m.phase === 'matchOver') === (m.score[m.player] >= 5));
     }
     if (m.phase === 'roll') return m.position.off.every(n => n < 15);
     const t = m.turn;
@@ -239,7 +242,7 @@
       return validateMatch(m) ? clone(m) : null;
     } catch { return null; }
   }
-  return Object.freeze({ initialPosition, validPosition, allHome, singleMoves, applyMove, expandDice, legalTurns,
+  return Object.freeze({ initialPosition, validPosition, allHome, singleMoves, applyMove, applyKnownMove:applyUnchecked, expandDice, legalTurns,
     createMatch, roll, play, undo, confirm, nextRound, availableMoves, canConfirm, resultFor, pipCount,
     evaluate, chooseTurn, validateMatch, restore, sameMove });
 });

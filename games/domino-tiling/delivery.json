@@ -3,9 +3,12 @@
   "slug": "domino-tiling",
   "tests": {
     "command": "node --test games/domino-tiling/engine.test.cjs",
-    "passed": 17,
+    "passed": 22,
     "failed": 0
   },
   "browserVerified": true,
-  "knownIssues": []
+  "knownIssues": [
+    "Short-screen inventory controls can be 26 CSS px tall. Physical devices not tested."
+  ],
+  "upgrade": "UPGRADE.md"
 }

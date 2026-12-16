@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const E=window.AkariEngine, I=window.BooplandI18n;
+  const L=window.AkariLogic,E=window.AkariEngine, I=window.BooplandI18n;
   const t=(key,values)=>I.t('akari.'+key,values);
   const $=id=>document.getElementById(id);
   const definitions=window.AkariLevels;
@@ -9,11 +9,26 @@
   let stored=null,storageAvailable=true;
   try {stored=localStorage.getItem(saveKey);} catch {storageAvailable=false;}
   const progress=E.restoreProgress(levels,stored);
+  const today=L.dayKey(), pool=window.AkariDaily;
+  const dailyDef=pool[L.dailyIndex(today,pool.length)];
+  const dailyLevel=E.parse(dailyDef.rows,today);
+  let ext;
+  try{ext=JSON.parse(stored);}catch{}
+  progress.daily=E.restoreSession(dailyLevel,ext?.version===1?ext.daily:null);
+  progress.dailyMode=ext?.version===1&&ext.dailyMode===true&&ext.daily?.id===today;
+  progress.dates=Array.isArray(ext?.dates)&&ext.version===1?[...new Set(ext.dates.filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)))]:[];
+  ext=stored=null;
+  const RAY=3;
+  let study=null,inspect=null,lastLight=null;
   let mode=E.LAMP,focusIndex=0,hintedIndex=null;
-  let message=progress.sessions[progress.current].moves>0 ? {key:'resumed',values:{n:progress.current+1}} : null;
+  let message=!progress.dailyMode&&state().moves>0 ? {key:'resumed',values:{n:progress.current+1}} : null;
   const board=$('board');
-  function level(){return levels[progress.current];}
-  function state(){return progress.sessions[progress.current];}
+  function level(){return progress.dailyMode?dailyLevel:levels[progress.current];}
+  function state(){return progress.dailyMode?progress.daily:progress.sessions[progress.current];}
+  function setState(s){if(progress.dailyMode)progress.daily=s;else progress.sessions[progress.current]=s;}
+  function definition(){return progress.dailyMode?dailyDef:definitions[progress.current];}
+  function frame(){return study?.frames[study.pos];}
+  function resetView(){study=message=hintedIndex=inspect=lastLight=null;}
   function analysis(){return E.analyze(level(),state().cells);}
   function formatTime(seconds){return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
   function save(){
@@ -69,10 +84,10 @@
     board.querySelectorAll('.cell').forEach(cell=>{cell.tabIndex=Number(cell.dataset.index)===index?0:-1;});
     if(focus)board.querySelector(`[data-index="${index}"]`)?.focus({preventScroll:true});
   }
-  function renderBoard(a){
+  function renderBoard(a,cells){
     const l=level(),s=state(),conflicts=new Set(a.conflicts),clues=new Map(a.clues.map(item=>[item.index,item]));
     board.querySelectorAll('.cell').forEach(cell=>{
-      const index=Number(cell.dataset.index),kind=l.cells[index],value=s.cells[index];
+      const index=Number(cell.dataset.index),kind=l.cells[index],value=cells[index];
       let words=[];const classes=['cell'];
       if(kind==='.'){
         if(a.lit[index])classes.push('lit');
@@ -90,6 +105,18 @@
           words=[t('cellClue',{n:clue.target,count:clue.count})];
         }else words=[t('cellWall')];
       }
+      const f=frame()||inspect;
+      if(f?.group?.includes(index))classes.push('scope');
+      if(f?.index===index)classes.push('source');
+      if(f?.at?.includes(index))classes.push('deduced');
+      if(f?.warning?.includes(index))classes.push('warning');
+      if(!study&&s.trial&&s.trial.cells[index]!==value)classes.push('tentative');
+      const from=f?.index??lastLight;
+      if(index!==from&&l.rays[from]?.includes(index)&&(!study||study.replay&&cells[from]===E.LAMP)&&value===E.EMPTY){
+        const vertical=from%l.w===index%l.w;
+        classes.push('arrow',vertical?(index>from?'south':'north'):(index>from?'east':'west'));
+      }
+      if(hintedIndex===index||f?.at?.includes(index)||f?.index===index)words.push(t('focus'));
       cell.className=classes.join(' ');
       cell.setAttribute('aria-label',t('cell',{r:Math.floor(index/l.w)+1,c:index%l.w+1,state:words.join(', ')}));
       cell.tabIndex=index===focusIndex?0:-1;
@@ -100,72 +127,182 @@
   }
   function renderLevels(){
     const list=$('level-list');list.replaceChildren();
-    for(let chapter=0;chapter<4;chapter++){
-      const heading=document.createElement('h3');heading.className='level-chapter';heading.textContent=t('chapter'+chapter);list.append(heading);
+    for(let chapter=0;chapter<10;chapter++){
+      const heading=document.createElement('h3');heading.className='level-chapter';heading.textContent=t('chapter'+chapter);
+      const count=document.createElement('small');
+      count.textContent=levels.slice(chapter*6,chapter*6+6).filter(item=>progress.completed.includes(item.id)).length+'/6';
+      heading.append(count);list.append(heading);
+      const note=document.createElement('p');note.className='level-advice';
+      note.textContent=t('chapterNote'+chapter);list.append(note);
       const group=document.createElement('div');group.className='level-grid';
       for(let n=chapter*6;n<chapter*6+6;n++){
         const button=document.createElement('button'),done=progress.completed.includes(levels[n].id);
-        button.className='level-tile'+(done?' done':'')+(n===progress.current?' current':'');
+        button.className='level-tile'+(done?' done':'')+(!progress.dailyMode&&n===progress.current?' current':'');
         button.textContent=String(n+1).padStart(2,'0');button.dataset.level=n;
         button.setAttribute('aria-label',t('levelChoice',{n:n+1,size:levels[n].w,status:t(done?'doneTag':'openTag')}));
-        if(n===progress.current)button.setAttribute('aria-current','true');group.append(button);
+        if(!progress.dailyMode&&n===progress.current)button.setAttribute('aria-current','true');group.append(button);
       }
       list.append(group);
     }
   }
   function renderWin(){
-    const all=progress.completed.length===levels.length,s=state();
+    const day=progress.dailyMode,all=!day&&progress.completed.length===levels.length,s=state();
     $('win-dialog').classList.toggle('complete',all);
-    $('win-title').textContent=t(all?'allWinTitle':'winTitle');$('win-copy').textContent=t(all?'allWinBody':'winBody');
+    $('win-title').textContent=t(all?'allWinTitle':'winTitle');
+    $('win-copy').textContent=day?today+' · '+t('dailyCount',{n:progress.dates.length}):t(all?'allWinBody':'winBody');
     $('win-stats').textContent=t('winStats',{moves:s.moves,hints:s.hints,time:formatTime(s.seconds)});
-    $('next').textContent=t(all?'chooseLevel':'next');
+    $('win-replay').disabled=!s.history.length;
+    $('next').textContent=t(day?'story':all?'chooseLevel':'next');
+  }
+  function describe(a){
+    const s=state(),f=frame();
+    if(study)return {text:(study.replay?t('replay'):t('hint'))+' '+(study.pos+1)+'/'+study.frames.length+' · '+t(f.key,f.key==='played'?{...f.values,kind:t(f.values.kind)}:f.values),type:f.dead?'error':''};
+    if(inspect)return {...inspect,type:inspect.warning?.length?'error':''};
+    if(s.trial&&a.solved)return {key:'trialSolved',type:'good'};
+    if(a.solved)return {key:'solved',type:'good'};
+    if(message?.type==='error')return message;
+    if(a.conflicts.length)return {key:'conflict',values:{n:a.conflicts.length},type:'error'};
+    if(a.clues.some(c=>c.over))return {key:'over',values:{n:a.clues.find(c=>c.over).target},type:'error'};
+    if(s.trial&&(!message||message.key==='resumed'))return {key:'trialCopy'};
+    if(message)return message;
+    if(mode===RAY)return {key:'rayReady'};
+    if(mode===E.NOTE)return {key:'noteReady'};
+    if(!progress.dailyMode&&progress.current===0&&s.moves<3)return {key:'learn'+s.moves};
+    return {key:!s.moves&&definition().chapter>=4?'chapterNote'+definition().chapter:'ready'};
   }
   function render(){
-    const l=level(),s=state(),a=analysis();
+    const l=level(),s=state(),cells=frame()?.cells||s.cells,a=E.analyze(l,cells),day=progress.dailyMode;
     document.title=t('pageTitle');
-    $('level-label').textContent=t('level',{n:progress.current+1});$('levels').setAttribute('aria-label',t('levels')+' · '+t('level',{n:progress.current+1}));
-    const chapter=definitions[progress.current].chapter;
-    document.body.style.setProperty('--scene',chapter);
-    $('chapter-label').textContent=t('chapter'+chapter);
+    const label=day?today:t('level',{n:progress.current+1});
+    $('level-label').textContent=label;
+    $('levels').setAttribute('aria-label',t('levels')+' · '+label);
+    $('daily').textContent=day?t('story'):t('daily')+(progress.dates.includes(today)?' ✓':'');
+    const chapter=definition().chapter;
+    document.body.style.setProperty('--scene',chapter%4);
+    $('chapter-label').textContent=t(day?'daily':'chapter'+chapter);
     $('chapter-note').textContent=t('chapterNote'+chapter);
     $('light-fill').style.width=(a.litCount/a.whiteCount*100)+'%';
-    $('light-count').textContent=t('lightCount',{lit:a.litCount,total:a.whiteCount});$('move-count').textContent=t('moves',{n:s.moves});
-    $('progress-label').textContent=t('progress',{n:progress.completed.length});$('progress-fill').style.width=(progress.completed.length/levels.length*100)+'%';
-    $('undo').disabled=!s.history.length;$('hint').disabled=a.solved;
-    for(const [id,value] of [['mode-lamp',E.LAMP],['mode-note',E.NOTE]]){
+    $('light-count').textContent=t('lightCount',{lit:a.litCount,total:a.whiteCount});
+    $('move-count').textContent=t('moves',{n:frame()?.moves??s.moves});
+    $('progress-label').textContent=day?t('dailyCount',{n:progress.dates.length}):t('progress',{n:progress.completed.length});
+    $('progress-fill').style.width=((day?progress.dates.includes(today)?1:0:progress.completed.length/levels.length)*100)+'%';
+    $('undo').disabled=!s.history.length||!!s.trial&&s.moves<=s.trial.moves;
+    $('replay').disabled=!s.history.length;
+    $('trial').disabled=a.solved&&!s.trial;
+    $('trial').classList.toggle('active',!!s.trial);
+    $('trial-label').textContent=t(s.trial?'decide':'trial');
+    $('trial-copy').textContent=t(a.solved?'trialSolved':'trialCopy');
+    $('hint').disabled=a.solved;
+    $('check').querySelector('span').textContent=t(a.solved?'results':'check');
+    $('pause-stats').textContent=label+' · '+formatTime(s.seconds);
+    for(const [id,value] of [['mode-lamp',E.LAMP],['mode-note',E.NOTE],['mode-ray',RAY]]){
       $(id).classList.toggle('selected',mode===value);$(id).setAttribute('aria-pressed',String(mode===value));
     }
-    let feedback=message;
-    if(a.solved)feedback={key:'solved',type:'good'};
-    else if(!feedback && a.conflicts.length)feedback={key:'conflict',values:{n:a.conflicts.length},type:'error'};
-    else if(!feedback && a.clues.some(c=>c.over))feedback={key:'over',values:{n:a.clues.find(c=>c.over).target},type:'error'};
-    else if(!feedback)feedback={key:mode===E.NOTE?'noteReady':'ready'};
-    $('feedback').textContent=t(feedback.key,feedback.values);$('feedback').className='feedback '+(feedback.type||'');
+    $('study').hidden=!study;
+    board.classList.toggle('studying',!!study);
+    if(study){
+      $('prev-step').disabled=study.pos===0;
+      $('next-step').disabled=study.pos===study.frames.length-1;
+      $('step').max=study.frames.length-1;$('step').value=study.pos;
+      $('apply').textContent=t(study.replay?'close':study.pos<study.frames.length-1?'conclusion':'apply');
+      $('leave-study').textContent=t(study.replay?'fromStart':'cancel');
+    }
+    const feedback=describe(a);
+    $('feedback').textContent=feedback.text||t(feedback.key,feedback.values);
+    $('feedback').className='feedback '+(feedback.type||'');
     $('storage-notice').hidden=storageAvailable;
-    renderBoard(a);renderClock();renderLevels();renderWin();
+    renderBoard(a,cells);renderClock();renderWin();
   }
-  function finishIfSolved(wasSolved){
-    if(!analysis().solved||wasSolved)return;
-    if(!progress.completed.includes(level().id))progress.completed.push(level().id);
+  function finish(){
+    if(!analysis().solved){save();render();return;}
+    if(state().trial){save();render();showDialog('trial-dialog');return;}
+    if(progress.dailyMode){
+      if(!progress.dates.includes(today))progress.dates.push(today);
+    }else if(!progress.completed.includes(level().id))progress.completed.push(level().id);
     save();render();showDialog('win-dialog');
   }
-  function act(index,selectedMode=mode){
-    if(analysis().solved)return;
-    const next=E.toggle(level(),state(),index,selectedMode);
+  function move(next,index,hint=false){
     if(next===state())return;
-    progress.sessions[progress.current]=next;hintedIndex=null;message=null;setFocus(index,false);
-    save();render();illuminate(index);finishIfSolved(false);
+    setState(next);resetView();setFocus(index,false);
+    if(next.cells[index]===E.LAMP)lastLight=index;
+    if(hint){
+      hintedIndex=index;mode=E.LAMP;
+      message={key:lastLight===null?'hintRemove':'hintPlace',values:{r:Math.floor(index/level().w)+1,c:index%level().w+1}};
+    }
+    finish();illuminate(index);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      $('swallow').animate?.([{transform:'translateY(0)'},{transform:'translateY(-5px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:360});
+    }
+  }
+  function act(index,selectedMode=mode){
+    if(study)return;
+    setFocus(index,false);
+    if(!level().rays[index]||selectedMode===RAY||analysis().solved){
+      if(inspect?.index!==index){
+        resetView();inspect=L.inspect(level(),state().cells,index);render();return;
+      }
+      resetView();
+      if(!level().rays[index]||analysis().solved){render();return;}
+      selectedMode=E.LAMP;
+    }
+    move(E.toggle(level(),state(),index,selectedMode),index);
   }
   function undo(){
+    if(study||$('undo').disabled)return;
     const next=E.undo(state());if(next===state())return;
-    progress.sessions[progress.current]=next;hintedIndex=null;message={key:'undone'};save();render();
+    setState(next);resetView();message={key:'undone'};save();render();
   }
-  function switchLevel(index){
+  function switchLevel(index,day=false){
     if(!Number.isInteger(index)||!levels[index])return;
-    save();progress.current=index;hintedIndex=null;mode=E.LAMP;
-    message=state().moves>0?{key:'resumed',values:{n:index+1}}:null;
-    buildBoard();save();render();
+    progress.current=index;progress.dailyMode=day;resetView();mode=E.LAMP;
+    if(!day&&state().moves>0)message={key:'resumed',values:{n:index+1}};
+    buildBoard();save();render();setFocus(level().white[0]);
   }
+  function startStudy(proof){
+    if(!proof)return;
+    resetView();study={...proof,pos:0};render();$('step').focus();
+  }
+  function replay(){
+    const snapshots=[...state().history,state()];
+    const frames=snapshots.map(({cells,moves},n)=>{
+      const i=n?cells.findIndex((x,j)=>x!==snapshots[n-1].cells[j]):-1;
+      if(i<0)return {cells,moves,key:'moves',values:{n:moves}};
+      const key=['cellEmpty','cellLamp','cellNote'][cells[i]];
+      return {cells,moves,index:i,at:[i],key:'played',values:{r:Math.floor(i/level().w)+1,c:i%level().w+1,kind:key}};
+    });
+    startStudy({frames,replay:true});
+  }
+  function seek(pos){study.pos=Math.max(0,Math.min(pos,study.frames.length-1));render();}
+  function leaveStudy(){resetView();render();setFocus(focusIndex);}
+  $('step').oninput=()=>seek(Number($('step').value));
+  $('prev-step').onclick=()=>seek(study.pos-1);
+  $('next-step').onclick=()=>seek(study.pos+1);
+  $('leave-study').onclick=()=>study.replay?seek(0):leaveStudy();
+  $('apply').onclick=()=>{
+    if(study.replay){leaveStudy();return;}
+    if(study.pos<study.frames.length-1){seek(study.frames.length-1);return;}
+    const {index}=study;
+    move(L.apply(level(),state(),study),index,true);
+    if(!document.querySelector('dialog[open]'))setFocus(index);
+  };
+  $('hint').onclick=()=>startStudy(L.proof(level(),state(),definition().solution));
+  $('replay').onclick=replay;
+  $('win-replay').onclick=()=>{$('win-dialog').close();replay();};
+  $('pause').onclick=()=>{render();showDialog('pause-dialog');};
+  $('daily').onclick=()=>switchLevel(progress.current,!progress.dailyMode);
+  $('trial').onclick=()=>{
+    if(state().trial){showDialog('trial-dialog');return;}
+    setState({...state(),trial:state()});resetView();message={key:'trialCopy'};save();render();
+  };
+  $('keep').onclick=()=>{
+    $('trial-dialog').close();delete state().trial;resetView();finish();
+  };
+  $('discard').onclick=()=>{
+    $('trial-dialog').close();
+    const {trial,seconds,hints}=state();
+    setState({...trial,seconds,hints});resetView();save();render();
+  };
+
   board.addEventListener('click',event=>{
     const cell=event.target.closest('.cell');if(cell)act(Number(cell.dataset.index));
   });
@@ -185,37 +322,34 @@
     else if(key===' '||key==='enter'){event.preventDefault();if(!event.repeat)act(focusIndex);return;}
     else if(key==='n'||key==='l'){event.preventDefault();if(!event.repeat)act(focusIndex,key==='n'?E.NOTE:E.LAMP);return;}
     else if(key==='delete'||key==='backspace'){
-      event.preventDefault();if(analysis().solved)return;
+      event.preventDefault();if(study||analysis().solved)return;
       const nextState=E.setCell(l,state(),focusIndex,E.EMPTY);
-      if(nextState!==state()){progress.sessions[progress.current]=nextState;message=null;hintedIndex=null;save();render();}return;
+      move(nextState,focusIndex);return;
     }else return;
     event.preventDefault();setFocus(next);
   });
   document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&study&&!document.querySelector('dialog[open]'))leaveStudy();
     if(event.key.toLowerCase()==='z'&&!event.altKey&&!event.metaKey&&!document.querySelector('dialog[open]')){event.preventDefault();if(!event.repeat)undo();}
   });
-  $('mode-lamp').addEventListener('click',()=>{mode=E.LAMP;render();});
-  $('mode-note').addEventListener('click',()=>{mode=E.NOTE;render();});
-  $('undo').addEventListener('click',undo);
-  $('hint').addEventListener('click',()=>{
-    const result=E.hint(level(),state(),definitions[progress.current].solution);
-    if(result.index===null)return;
-    progress.sessions[progress.current]=result.state;hintedIndex=result.index;
-    message={key:result.kind==='place'?'hintPlace':'hintRemove',values:{r:Math.floor(result.index/level().w)+1,c:result.index%level().w+1}};
-    save();render();illuminate(result.index);finishIfSolved(false);
-  });
+  for(const [id,m] of [['mode-lamp',E.LAMP],['mode-note',E.NOTE],['mode-ray',RAY]])$(id).onclick=()=>{mode=m;resetView();render();};
+  $('undo').onclick=undo;
   $('check').addEventListener('click',()=>{
     const a=analysis();
-    if(a.solved){renderWin();showDialog('win-dialog');return;}
+    resetView();if(a.solved){finish();return;}
+    const blocked=a.clues.find(c=>level().neighbors[c.index].filter(i=>level().rays[i]&&!a.lit[i]).length<c.target-c.count);
     if(a.conflicts.length)message={key:'conflict',values:{n:a.conflicts.length},type:'error'};
     else if(a.clues.some(c=>c.over))message={key:'over',values:{n:a.clues.find(c=>c.over).target},type:'error'};
+    else if(blocked){
+      inspect={key:'deadWall',index:blocked.index,warning:[blocked.index],values:{n:blocked.target},group:level().neighbors[blocked.index].filter(i=>level().rays[i])};
+    }
     else if(a.dark.length)message={key:'dark',values:{n:a.dark.length},type:'error'};
     else message={key:'clues',values:{n:a.clues.filter(c=>!c.exact).length},type:'error'};
     render();
   });
   $('restart').addEventListener('click',()=>showDialog('restart-dialog'));
   $('confirm-restart').addEventListener('click',()=>{
-    closeDialog($('restart-dialog'));progress.sessions[progress.current]=E.restart(level());hintedIndex=null;message={key:'restarted'};
+    closeDialog($('restart-dialog'));setState(E.restart(level()));resetView();mode=E.LAMP;message={key:'restarted'};
     save();render();setFocus(level().white[0]);
   });
   $('help').addEventListener('click',()=>showDialog('help-dialog'));
@@ -228,6 +362,7 @@
   $('review').addEventListener('click',()=>{closeDialog($('win-dialog'));setFocus(focusIndex);});
   $('next').addEventListener('click',()=>{
     closeDialog($('win-dialog'));
+    if(progress.dailyMode){switchLevel(progress.current);return;}
     if(progress.completed.length===levels.length){renderLevels();showDialog('levels-dialog');return;}
     let next=(progress.current+1)%levels.length;
     for(let tries=0;tries<levels.length && progress.completed.includes(levels[next].id);tries++)next=(next+1)%levels.length;
@@ -235,12 +370,14 @@
   });
   document.addEventListener('visibilitychange',save);
   window.addEventListener('pagehide',save);
-  window.addEventListener('boopland:languagechange',()=>{render();fitBoard();});
+  window.addEventListener('boopland:languagechange',()=>{render();if($('levels-dialog').open)renderLevels();fitBoard();});
   window.addEventListener('resize',fitBoard);
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitBoard).observe($('board-space'));
   setInterval(()=>{
-    if(document.hidden||document.querySelector('dialog[open]')||!state().moves||analysis().solved)return;
+    if(study||document.hidden||document.querySelector('dialog[open]')||!state().moves||analysis().solved)return;
     state().seconds++;renderClock();if(state().seconds%5===0)save();
   },1000);
+  const tiles=new Image();tiles.src='art/tiles.webp';
+  if(tiles.decode)window.BooplandLoader?.waitFor(tiles.decode());
   buildBoard();render();save();
 })();

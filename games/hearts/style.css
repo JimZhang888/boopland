@@ -107,3 +107,240 @@
 .table .seat { background-color:#fffbf1ef; box-shadow:1px 2px 3px #89492733; }
 .hand .card.penalty:not(.selected) { background-color:#ffe7d3; border-color:#bc785c; }
 .hand .card.selected { outline:2px solid #a65730; outline-offset:1px; }
+
+/* Moon club · the moving cards and score slips share a warm paper surface. */
+:root { --muted:#686353; --green:#466854; --line:#d6cbb4; --red:#a34b3d; }
+html body,body dialog,body .dialog-sheet {background-image:url("../../assets/game-grain.svg")}
+html body {background-color:#f7efdf}
+.table {background: url("../../assets/game-grain.svg"),radial-gradient(ellipse at 49% 43%,#fcefdc,#f5e0cf)}
+.table-outline {inset:6px;border:1px dashed #b9956b68;border-radius:9px}
+.hand-area {background:url("../../assets/game-grain.svg"),#f0e3c9;padding-inline:8px}
+#club,#plan {font-weight:600;font-size:13px;padding:5px 12px;background:#fff3d1;border-color:#c8a675;color:#704825}
+#club:before {content:'☾';font: bold 20px Georgia;vertical-align:-1px;margin-right:6px}
+#plan {margin-left:auto;min-height:38px;background:#eef1e1;border-color:#b6bfa3;color:#415b43}
+.hearts-state {margin-left:0}
+.table .seat {border:1px solid #d3b492;border-radius:45% 45% 15% 17% / 20% 20% 9% 9%;background:url("../../assets/game-grain.svg"),#fffbf1}
+.table .seat.active,.table .seat.takes {border-color:#93682f;background-color:#ffedbe}
+.table .seat.active .avatar {animation:nod .85s alternate infinite ease-in-out}
+.table .seat.takes .avatar {animation:bob .34s ease-out}
+.seat .avatar {width:clamp(42px,15cqh,84px);height:auto}
+.seat-left {left:4%}
+.seat-right {right:4%}
+.bubble {position:absolute;top:-5px;right:-9px;padding:3px 6px;border-radius:50%;background:#477056;color:white;font-size:12px;font-weight:bold;transform:rotate(7deg)}
+.takes .bubble {background:#934733}
+@keyframes nod {to{transform:rotate(9deg) translateY(-2px)}}
+@keyframes bob {45%{transform:rotate(-10deg) scale(1.15)}}
+.table-note {top:57%;transform:translateY(-40%)}
+.table-note p {max-width:390px;margin:5px auto;color:#75472e}
+.table-caption {color:#604634}
+.table-caption span:first-child {color:#a23d32}
+#pass-fan {display:flex;justify-content:center;align-items:flex-end;margin:0 auto 14px;--card-w:clamp(44px,15cqh,80px);--card-h:calc(var(--card-w)*1.415)}
+#pass-fan:empty {display:none}
+#pass-fan > * {width:var(--card-w);height:var(--card-h);filter:drop-shadow(1px 3px 1px #81543030);animation:arrive .2s ease-out}
+.back-card {background:url('./card-back.svg') center/contain no-repeat}
+#pass-fan > :first-child {transform:rotate(-14deg) translateY(3px);margin-right:-4%}
+#pass-fan > :nth-child(2) {transform:translateY(-8px)}
+#pass-fan > :last-child {transform:rotate(13deg) translateY(3px);margin-left:-4%}
+#pass-fan .corner {font-size:15px;left:4px;top:4px}
+#pass-fan .corner span+span {font-size:14px}
+#pass-fan .pip {font-size:calc(var(--card-w)*.51);left:58%;top:56%}
+.hand .card.received:not(.selected) {border-bottom:4px solid #a7392c}
+.hand .card:disabled {opacity:.64}
+.card.penalty .pip:after {display:none}
+.card .pip {left:54%;top:54%}
+.played .bottom-corner {display:none}
+.played-label {color:#674830;font-weight:600}
+.played.winner .card {background-color:#ffefb8;box-shadow:1px 4px 5px #91654c55}
+.played.winner .card:after {content:'✓';position:absolute;right:-7px;top:-6px;width:21px;height:21px;color:white;background:var(--green);border-radius:50%;text-align:center;line-height:21px}
+#status {color:#54442f;font-weight:500}
+body button:not(.card)[aria-pressed=true] {background:#456953;color:#fffef7;border-color:#34523d}
+body button:not(.card)[aria-pressed=true]:hover {background:#37543f}
+body .dialog-sheet {color:#53432f}
+.dialog-content {overscroll-behavior:contain}
+.dialog-actions {gap:6px}
+.dialog-actions button {padding:5px 12px;font-size:14px;margin:0}
+.dialog-actions .primary-button {min-width:100px}
+.pair,.picker,.strip,.ribbon,.choices,.result-art {display:flex;align-items:center;justify-content:center;gap:6px}
+.pair {margin:10px 0}
+.pair button {flex:1}
+.dialog-content .goal {display:block;padding:9px 12px;margin:8px 0 12px;text-align:center;color:#444b33;background:#e8eddc;border-radius:9px 6px;border-bottom:1px solid #bfb196;line-height:1.45;font-weight:600}
+.dialog-content .aside,.score-small {display:block;margin:8px 0;color:#685440;line-height:1.55;font-size:13px}
+.analysis-line {border-bottom:1px dashed #d3bda3;padding:6px 0}
+.speed {display:block;margin:8px auto;width:100%}
+.ribbon {margin-bottom:12px}
+.ribbon .avatar,.result-art .avatar {width:60px;height:auto}
+.ribbon .avatar:nth-child(2) {margin-bottom:12px}
+.ribbon .avatar:first-child {transform:rotate(-12deg)}
+.ribbon .avatar:last-child {transform:rotate(12deg)}
+.club-menu {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.club-menu button {min-height:54px;line-height:1.45}
+.club-menu .season, .stamp {background:#ffefbd;color:#754723;border-color:#b78d59}
+.club-menu .lessons, .done .stamp {background:#e4eddc;color:#305b46;border-color:#94a184}
+.chapter {display:grid;grid-template-columns:36px 1fr auto;width:100%;align-items:center;gap:8px;text-align:left;padding:9px 8px;margin:6px 0;line-height:1.35}
+.stamp {display:grid;place-items:center;border-width:1px;border-style:solid;border-radius:50% 48%;width:32px;height:32px;transform:rotate(-8deg);font:bold 18px Georgia,serif}
+.chapter small {font-size:12px;color:#604935}
+.choices {margin:6px auto 12px}
+.choice {padding:0;border:0}
+.choice .card,.compact .card {--card-w:58px;--card-h:79px}
+.choice .bottom-corner,.compact .bottom-corner {display:none}
+.choice .pip,.compact .pip {left:61%;top:59%;font-size:30px}
+.choice.pick,.choice:focus-visible,.choice:hover:enabled,.took .card {outline:2px solid var(--green);outline-offset:2px}
+.open-hands>div {display:flex;justify-content:space-between;border-bottom:1px dashed #d3bda3;padding:2px 6px}
+.lead-line {text-align:center;font-weight:bold;color:#8c4b2a}
+.picker,.strip {flex-wrap:wrap;gap:5px;margin:6px 0}
+.picker button {padding:0;width:31px;min-height:36px}
+.picker .cost {background:#ffe0bd;border-color:#c18658}
+.strip button {min-height:40px;min-width:44px}
+.last-card.took>span {font-weight:bold;color:#365639}
+.last-card .bottom-corner {display:none}
+.last-card .pip {left:58%;top:59%}
+.result-art b {font-size:42px;transform:rotate(10deg)}
+.result-art {margin-bottom:8px}
+.dialog-header h2 {font-size:21px}
+.score-table button {min-height:40px}
+@container (max-height:500px) {
+  .seat-top {top:7px;flex-direction:row;justify-content:center;max-width:68%;gap:6px;padding:3px 8px;border-radius:35px 19px 22px 29px}
+  .seat-top .avatar {width:clamp(24px,10cqh,48px)}
+  .table-note {top:52%}
+}
+@container (max-height:330px) {
+  .seat .avatar {width:36px}
+  .seat-top .avatar {width:26px}
+  #pass-fan .bottom-corner {display:none}
+  .table-note strong {font-size:18px}
+  .table-note p {font-size:12px;line-height:1.35}
+}
+@container (max-width:580px) {
+  .seat-left {left:5px}
+  .seat-right {right:5px}
+  .seat .avatar {width:36px}
+  .seat-top .avatar {width:32px}
+  .table-note {left:24%;right:24%}
+  .table-note strong {font-size:16px}
+  .table-note p {font-size:12px}
+  #pass-fan {--card-w:clamp(40px,12cqw,61px)}
+  .bubble {right:-4px;font-size:10px}
+  #pass-fan .bottom-corner {display:none}
+}
+@container (max-width:450px) {
+  .seat {top:7px;transform:none;padding:4px;gap:1px}
+  .seat-top {left:50%;transform:translateX(-50%);flex-direction:column;border-radius:12px}
+  .seat .avatar {width:clamp(25px,11cqh,45px);display:block}
+  .table-note {top:62%;left:5%;right:5%;transform:translateY(-40%)}
+  .played {top:64%;--card-w:clamp(45px,18cqh,62px);--card-h:clamp(64px,25cqh,88px)}
+}
+@container (max-height:250px) {
+  .seat-top {top:4px}
+  .seat-top .avatar {width:22px}
+  .table-note {top:59%;left:22%;right:22%}
+  .table-note p {display:none}
+  #pass-fan {--card-w:39px;margin-bottom:8px}
+  #pass-fan .corner {font-size:13px}
+  .played {top:auto}
+}
+@container (max-height:250px) and (max-width:420px) {
+  .table-note {top:auto;bottom:8px;left:1%;right:1%;transform:none}
+  .seat {top:4px;min-width:60px}
+  .seat .avatar {width:24px}
+  .seat .card-count {display:none}
+  .seat .seat-score b {font-size:14px}
+  .seat .seat-score {font-size:10px}
+}
+@container (max-height:172px) {
+  #pass-fan {display:none}
+  .table-note strong {font-size:15px}
+  .table-note {bottom:16px}
+}
+@media(max-width:920px) {
+  .hand .card .bottom-corner {display:none}
+  .hand .card .pip {font-size:27px;left:58%;top:65%}
+  .hand-area {padding-inline:3px}
+}
+@media(max-width:700px) {
+  #club {padding:2px 7px}
+  #club:before {display:none}
+  .scorebar {gap:4px;font-size:11px}
+  .round-mark {flex-direction:column;gap:0;align-items:flex-start;line-height:1.4}
+  #plan {font-size:11px;padding:3px 6px}
+  #scores {padding-inline:4px}
+  .tools button {padding-inline:6px;flex:1;min-width:0;font-size:11px}
+  #primary {flex:1.65}
+  .hand .card .pip {font-size:clamp(18px,6vw,27px);top:72%}
+  .hand .card .corner {top:4px;left:4px;font-size:16px}
+  .dialog-actions button {padding:3px 6px;min-width:0;font-size:12px;flex:1}
+  .dialog-header h2 {font-size:18px}
+  .picker button {width:29px;min-height:34px}
+  .score-table th,.score-table td {padding:6px 2px;font-size:12px}
+  .dialog-content .aside {font-size:12px}
+  .last-card .pip {font-size:26px}
+  .chapter {padding:7px 4px;gap:5px}
+  .choice .card,.compact .card {--card-w:51px;--card-h:74px}
+}
+@media(max-width:370px) {
+  .game-shell {padding-inline:6px}
+  .topbar h1 {font-size:16px;letter-spacing:0}
+  .topbar h1 svg {width:20px}
+  .tool-button {overflow-wrap:anywhere}
+  .scorebar {font-size:10px}
+  .hearts-state {font-size:10px}
+  .tools button {padding-inline:3px}
+  .hand .card .corner {font-size:15px}
+  .dialog-sheet {padding-inline:9px}
+  .chapter {font-size:12px}
+}
+@media(max-height:480px) and (min-width:480px) {
+  .round-mark {flex-direction:row;gap:8px}
+  #plan {min-height:32px}
+  .tools button {font-size:12px;flex:0 0 40px;min-height:40px}
+  #primary {flex:0 0 44px}
+  .hand .card .corner {font-size:14px}
+  .dialog-header h2 {font-size:18px}
+  .dialog-actions button {font-size:12px}
+  .dialog-content .goal {margin:3px 0;padding:5px 8px}
+  .ribbon,.result-art {display:none}
+  .choice .card,.compact .card,.last-card .card {--card-w:44px;--card-h:58px}
+  .choice .pip,.last-card .pip {font-size:20px}
+  .choices,.last-cards {margin:3px;padding:2px}
+  .dialog-content .aside {margin:3px 0;font-size:12px}
+  .hand-heading {line-height:1.15}
+  .you-seat {flex-shrink:0}
+  #hand-note {max-width:none}
+}
+
+
+.result-art .card {--card-w:52px;--card-h:74px;transform:rotate(-8deg)}
+.result-art .card .bottom-corner {display:none}
+.result-art .card .pip {font-size:27px;left:60%;top:60%}
+.result-art .card .corner,.result-art .card .corner span {font-size:15px}
+.seat-fan {display:none;pointer-events:none}
+@container (min-width:640px) and (min-height:255px) {
+  .seat:not(.seat-top) .seat-fan {display:flex;position:absolute;top:48%;transform:translateY(-50%)}
+  .seat-left .seat-fan {left:calc(100% + 18px)}
+  .seat-right .seat-fan {right:calc(100% + 18px)}
+  .seat-fan i {width:clamp(26px,4cqw,43px);aspect-ratio:72/102;margin-inline:-7px;filter:drop-shadow(1px 2px 1px #7d543431)}
+  .seat-fan i:first-child {transform:rotate(-11deg) translateY(4px)}
+  .seat-fan i:last-child {transform:rotate(11deg) translateY(4px)}
+  .seat.active .seat-fan i:last-child {transform:rotate(16deg) translateY(-5px)}
+}
+@container (max-height:145px) and (min-width:370px) {
+  .seat-top {flex-direction:row;gap:4px;border-radius:13px;top:2px;padding:1px 5px}
+  .seat-top .avatar {width:20px}
+  .seat-top .seat-score b {font-size:13px}
+  .played {--card-h:60px;--card-w:44px;bottom:6px}
+  .table-note {top:auto;bottom:22px}
+}
+
+
+@container (min-height:501px) {
+  .seat-top {top:12px;flex-direction:row;max-width:75%;gap:10px;border-radius:50px 32px 40px 30px;padding:6px 14px}
+  .seat-top .avatar {width:56px}
+  .table-note {top:51%}
+  .seat .seat-score {font-size:14px}
+}
+
+
+.played.leads:before {content:'1';position:absolute;z-index:2;top:-5px;left:-6px;width:17px;height:17px;line-height:17px;border-radius:50%;background:#855333;color:#fffaf0;font-size:11px;text-align:center}
+@media (max-height:620px) {
+  .dialog-sheet .chapter {margin:4px 0;padding-block:5px}
+  .dialog-sheet .stamp {width:28px;height:28px}
+}

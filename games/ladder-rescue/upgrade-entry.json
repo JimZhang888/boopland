@@ -1,0 +1,26 @@
+{
+  "locales": {
+    "en": {
+      "description": "Climb, dig and dodge guards in 40 ruins. Detour for blue crystals to keep timed exits open longer."
+    },
+    "ja": {
+      "description": "40の遺跡ではしごを登り、穴を掘って番人をかわそう。青い結晶で出口の時間を延長！"
+    },
+    "ko": {
+      "description": "40개 유적에서 사다리를 타고 구덩이를 파며 경비병을 피하세요. 파란 수정은 출구 시간을 늘려요."
+    },
+    "fr": {
+      "description": "Grimpez et creusez pour semer les gardes dans 40 ruines. Les cristaux bleus prolongent l’ouverture des portes."
+    },
+    "de": {
+      "description": "Klettere und grabe in 40 Ruinen, um Wachen zu entkommen. Blaue Kristalle halten die Ausgänge länger offen."
+    },
+    "es": {
+      "description": "Trepa y cava para esquivar guardias en 40 ruinas. Los cristales azules mantienen la salida abierta más tiempo."
+    },
+    "pt-BR": {
+      "description": "Suba escadas e cave para despistar guardas em 40 ruínas. Cristais azuis mantêm as saídas abertas por mais tempo."
+    }
+  },
+  "description": "攀梯挖洞，绕过守卫。闯过四十座遗迹，绕路取蓝晶，为限时出口多争几秒。"
+}

@@ -43,3 +43,74 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
   width:1.35em;height:1.15em;vertical-align:middle;margin-right:.4em;
 }
 #dialog-body .level-grid .done {background-color:#e2efd4}
+/* Field journal. The play area and controls share the same paper. */
+.game-shell{width:min(100%,1080px)}
+.game-shell .stage{background:url("../../assets/game-grain.svg"),#fbf2e1;border-radius:12px 9px}
+.stage canvas{background:url("../../assets/game-grain.svg"),#fff7e6;box-shadow:0 2px 6px #6a4a2929}
+.hud{padding:6px 10px;border:1px solid #c5b698;border-radius:8px 6px}
+.hud i{display:inline-block;background:url(jewel.webp) center/contain no-repeat;width:1.45em;color:transparent}
+#dial,.counter{color:#266879;font-weight:600}
+#dial.urgent,#status.alert{color:#9a3c22}
+#status.alert{background:#fbe5c9}
+.dpad button.pressed:enabled,.dig-pad button.pressed:enabled{background:#d6e5c3;box-shadow:inset 1px 3px 3px #46491630}
+.icon-button{border-color:#bdaf90;color:#535f44;background:url("../../assets/game-grain.svg"),#fffaf0}
+.dialog{background-color:#fffaee;overflow-wrap:anywhere}
+.dialog:before{height:0}
+.dialog[data-kind=welcome] h2,.dialog[data-kind=won] h2,.dialog[data-kind=lost] h2,.dialog[data-kind=complete] h2{position:relative;padding-right:68px;min-height:38px}
+.dialog:is([data-kind=welcome],[data-kind=won],[data-kind=lost],[data-kind=complete]) h2:after{content:'';position:absolute;right:6px;bottom:-14px;background:url(ranger.webp) center/contain no-repeat;width:60px;height:80px}
+.dialog[data-kind=lost] h2:after{background-image:url(keeper.webp);height:64px}
+.dialog:is([data-kind=won],[data-kind=complete]) h2:after{background-image:url(jewel.webp);height:62px}
+.dialog[data-kind=welcome] h2{font-size:32px}
+.dialog:lang(zh) h2{font-family:var(--paper-title)}
+.dialog h2{margin-bottom:10px}
+#dialog-body>button{margin:3px;padding:6px 13px;background-color:#fbefdb;font-size:13px;border-color:#c0a886}
+#dialog-body>button:hover{background-color:#f3dfbd}
+.level-grid{gap:6px}
+.level-grid button{padding:1px}
+.level-grid small{font-size:10px;display:block}
+.level-grid .crystal:before{content:"◆";color:#277386;position:absolute;left:2px;top:2px;font-size:10px}
+.film .controls>:not(#playback){display:none}
+#playback:not([hidden]){grid-column:1/-1;display:flex;gap:6px;justify-content:center;align-items:center;width:100%}
+#playback button{padding:6px 12px;font-size:14px}
+#playback #take{background:#5d754e;color:white}
+#speed{min-width:54px}
+@media(max-width:600px){
+  .dialog-actions{gap:5px;margin-top:10px}
+  .dialog-actions button{padding:6px 9px}
+  .dialog[data-kind=welcome] h2{font-size:24px}
+  .dialog:is([data-kind=welcome],[data-kind=won],[data-kind=lost],[data-kind=complete]) h2:after{height:62px}
+  .hud{padding:5px 3px;font-size:11px}
+  .stage{grid-template-rows:minmax(0,1fr) 36px}
+  .status{white-space:normal;line-height:16px;display:grid;align-content:center}
+  .film .controls{grid-template-columns:minmax(0,1fr)}
+  #playback button{font-size:12px;padding:4px 7px}
+}
+@media(min-width:500px) and (max-height:500px){
+  .overlay{inset:51px 0 0;padding:6px}
+  .stage{grid-template-rows:minmax(0,1fr) 30px}
+  .status{white-space:normal;line-height:14px;display:grid;align-content:center}
+  .dialog{padding:8px 15px 6px}
+  .dialog h2,.dialog[data-kind=welcome] h2{font-size:20px;min-height:0!important;margin:4px 0}
+  .dialog h2:after{display:none}
+  .dialog-actions{gap:5px;margin-top:6px}
+  .dialog-actions button{padding:3px 8px;font-size:12px;min-height:40px}
+  .dialog-back{padding-top:5px}
+  .dialog p{font-size:12px;margin:5px 0}
+  .dialog .goal{padding:5px 9px}
+  #playback:not([hidden]){flex-direction:column}
+  .hud{padding:3px 7px}
+}
+@media(min-height:700px) and (max-width:600px){
+  .dpad{grid-template-columns:repeat(3,49px);grid-template-rows:repeat(2,54px)}
+  .dig-pad button{width:67px;height:74px}
+  .controls{padding-bottom:10px}
+}
+@media(min-height:700px) and (max-width:345px){
+  .dpad{grid-template-columns:repeat(3,44px)}
+  .dig-pad button{width:60px}
+}
+
+@media (max-width:480px) {
+  .heading h1:not(:lang(zh)){white-space:normal;font-size:15px;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
+  .heading h1:not(:lang(zh)) + span{display:none}
+}

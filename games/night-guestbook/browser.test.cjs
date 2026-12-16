@@ -9,12 +9,12 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const locales=require('./locales.js');
 const {malformedSaves,legacySave,legacyExpected}=require('./save-fixtures.cjs');
-const screenshots=fs.mkdtempSync(path.join(os.tmpdir(),'night-guestbook-browser-'));
+const screenshots=process.env.QA_SCREENSHOTS||fs.mkdtempSync(path.join(os.tmpdir(),'night-guestbook-browser-'));
 const baseUrl=pathToFileURL(path.join(__dirname,'index.html')).href;
 let browser;
 test.before(async()=>{browser=await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});console.log('Screenshots: '+screenshots);});
 test.after(async()=>{await browser?.close();});
-async function pageFor(viewport={width:1280,height:720},lang='zh-CN',extra={},savedRaw){
+async function pageFor(viewport={width:1280,height:720},lang='zh-CN',extra={},savedRaw,seed=11){
   const context=await browser.newContext({viewport,locale:lang,reducedMotion:'reduce',hasTouch:viewport.width<800,...extra});
   if(savedRaw!==undefined)await context.addInitScript(raw=>{
     // Inject once, before the first load. Reload must use the game's new save.
@@ -27,7 +27,7 @@ async function pageFor(viewport={width:1280,height:720},lang='zh-CN',extra={},sa
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   page.on('requestfailed',r=>errors.push(r.url()+': '+r.failure()?.errorText));
   const remote=[];page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:'))remote.push(r.url());});
-  await page.goto(baseUrl+`?lang=${lang}&seed=11`);await page.waitForFunction(()=>!!window.NightGuestbookUI);
+  await page.goto(baseUrl+`?lang=${lang}&seed=${seed}`);await page.waitForFunction(()=>!!window.NightGuestbookUI);
   return {context,page,errors,remote};
 }
 async function visibleWithin(page,selector){
@@ -84,6 +84,13 @@ test('real UI public-clue solver plays all ten nights and resumes during night f
         await page.locator('#guest-'+i).click();
         let g=await page.evaluate(i=>NightGuestbook.publicGuest(NightGuestbookUI.snapshot(),i),i);
         if(g.seal!==g.expected.seal||g.trace!==g.expected.trace)continue;
+        if(g.relay){
+          await page.locator('#relay').click();
+          const values=await page.locator('.sources b').allTextContents(), {rule,claim}=g.relay;
+          const expected=rule==='sum'?String(+values[0]+ +values[1]):rule==='gap'?String(Math.abs(values[0]-values[1])):values[0];
+          await page.locator('#modal-primary').click();
+          if((locales['zh-CN'][claim]||claim)!==expected)continue;
+        }
         await page.locator(g.kind==='neighbor'?'#ask':'#register').click();
         g=await page.evaluate(i=>NightGuestbook.publicGuest(NightGuestbookUI.snapshot(),i),i);
         if(g.kind==='neighbor'?g.word===g.expected.word:g.ticket===g.serial)real.push({index:i,role:g.role});
@@ -97,7 +104,7 @@ test('real UI public-clue solver plays all ten nights and resumes during night f
       await visibleWithin(page,'#advance');await page.locator('#advance').click();await layout(page,true);
       assert.equal(await page.locator('.report-row').count(),5);
       await page.locator('.report-row summary').first().click();
-      assert.equal(await page.locator('.report-row').first().locator('li').count(),3);
+      assert.equal(await page.locator('.report-row').first().locator('li').count(),await page.locator('.report-row').first().locator('.sources').count()?4:3);
       if(night<10){await page.locator('#modal-primary').click();await page.locator('#modal-primary').click();}
     }
     const final=await page.evaluate(()=>NightGuestbookUI.snapshot());assert.equal(final.ending,'beacon');assert.equal(final.saved,30);assert.equal(final.reports.length,10);
@@ -126,12 +133,9 @@ test('all eight languages cover titles, dynamic evidence, guides and language ch
 });
 
 test('resource plan, oil, full beds, closure and restart are bound to real UI state',async()=>{
-  const {context,page,errors}=await pageFor({width:568,height:320},'de');
+  const {context,page,errors}=await pageFor({width:568,height:320},'de',{},undefined,39);
   try{
-    await page.goto(baseUrl+'?lang=de&seed=39');
-    // The initial page already wrote a save; remove it in the incoming document.
-    await page.addInitScript(()=>localStorage.removeItem('boopland-night-guestbook-v1'));
-    await page.reload();await page.locator('#modal-primary').click();
+    await page.locator('#modal-primary').click();
     let first=true;
     for(let n=0;n<10;n++){
       await page.locator('input[value="cots"]').check();await page.locator('#modal-primary').click();
@@ -189,7 +193,7 @@ test('all four original checksummed malformed-ID saves reset safely and then sav
       const guest=await page.evaluate(()=>NightGuestbook.publicGuest(NightGuestbookUI.snapshot(),0));
       assert.equal(typeof guest.word,'string');assert.deepEqual(guest.checked,['ask']);
       assert.equal(await page.evaluate(()=>NightGuestbookUI.snapshot().checks),6);
-      assert.ok((await page.locator('#evidence').textContent()).includes(locales['zh-CN'].answer.replace('{value}',locales['zh-CN'][guest.word])));
+      assert.ok((await page.locator('#evidence').textContent()).includes(guest.kind==='neighbor'?locales['zh-CN'][guest.word]:locales['zh-CN'].answer.replace('{value}',locales['zh-CN'][guest.word])));
       const before=await page.evaluate(()=>NightGuestbookUI.snapshot());
       await page.reload();assert.equal(await page.locator('#dialog-title').textContent(),locales['zh-CN'].resumeTitle);
       await page.locator('#modal-primary').click();assert.deepEqual(await page.evaluate(()=>NightGuestbookUI.snapshot()),before);

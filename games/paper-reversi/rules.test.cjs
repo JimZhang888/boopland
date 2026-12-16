@@ -104,3 +104,110 @@ test('twenty seeded complete games advance one empty square per move and termina
     assert.equal(resolveTurn(state.board, WHITE).turn, 0);
   }
 });
+
+const R = require('./rules');
+const B = require('./book');
+
+// Deliberately independent move generation and exhaustive search. Fixed
+// perspective, no alpha-beta, no reuse of production flips or pass handling.
+function reference(b, p) {
+  const children = new Map();
+  for(let i=0;i<64;i++){
+    if(b[i]) continue;
+    const next=b.slice();
+    for(let y=-1;y<=1;y++) for(let x=-1;x<=1;x++){
+      if(!x&&!y) continue;
+      let row=Math.floor(i/8)+y, col=i%8+x, stack=[];
+      while(row>=0 && col>=0 && row<8 && col<8){
+        const n=8*row+col;
+        if(b[n]===-p) stack.push(n);
+        else {
+          if(b[n]===p&&stack.length) {
+            next[i]=p;
+            for(const f of stack)next[f]=p;
+          }
+          break;
+        }
+        row+=y;col+=x;
+      }
+    }
+    if(next[i])children.set(i,next);
+  }
+  return children;
+}
+function brute(board,side,p,pass=false){
+  const next=reference(board,side);
+  if(!next.size)return pass?board.reduce((s,v)=>s+v*p,0):brute(board,-side,p,true);
+  const values=Array.from(next.values(),child=>brute(child,-side,p));
+  return side===p?Math.max(...values):Math.min(...values);
+}
+test('all lesson and tour starts reconstruct from legal lines, both colours match the reference',()=>{
+  let positions=0;
+  for(const opt of [...B.lessons,...B.tour]){
+    const path=Array.from(opt.line.matchAll(/([A-H])([1-8])/g),m=>'ABCDEFGH'.indexOf(m[1])+8*(Number(m[2])-1));
+    const states=B.replay(opening(),path);
+    for(const state of states) {
+      positions++;
+      const ref=reference(state.board,state.turn);
+      assert.deepEqual(state.moves.map(m=>m.square),[...ref.keys()]);
+      for(const [square,b] of ref) assert.deepEqual(play(state,square).board,b);
+    }
+    assert.deepEqual(states.at(-1),opt.start);
+  }
+  console.log({positions});
+});
+test('twelve lessons, unique goals, exhaustive margins and opponent replies',()=>{
+  B.lessons.forEach((opt,i)=>{
+    const s=opt.start;
+    const list=R.analyze(s);
+    const solutions=list.filter(m=>opt.goal?opt.goal(m):m.value>=opt.target);
+    assert.equal(solutions.length,1);
+    assert.equal(B.coord(solutions[0].square),['E6','F5','A1','F5','G6','C8','C5','G5','A3','H1','A6','C8'][i]);
+    if(opt.goal) {
+      for(const m of list) assert.equal(B.finished(opt,[s,play(s,m.square)]),m===solutions[0]);
+    }else{
+      const ref=reference(s.board,s.turn);
+      for(const m of list)assert.equal(m.value,brute(ref.get(m.square),-s.turn,s.turn));
+      const states=[s];
+      while(states.at(-1).turn)states.push(play(states.at(-1),chooseMove(states.at(-1),'expert',()=>0)));
+      assert.equal(B.finished(opt,states),true);
+      assert.equal(R.margin(states.at(-1).board,s.turn),solutions[0].value);
+    }
+  });
+});
+test('last ten exact at tour finale, both signs, pass chains and no board mutation',()=>{
+  let s=B.tour.at(-1).start;
+  while(R.empties(s.board)>10)s=play(s,chooseMove(s,'expert',()=>0));
+  const before=s.board.slice(), ref=reference(before,s.turn);
+  for(const m of R.exactMoves(s)){
+    assert.equal(m.value,brute(ref.get(m.square),-s.turn,s.turn));
+  }
+  assert.deepEqual(s.board,before);
+  assert.throws(()=>R.exactMoves(opening()),RangeError);
+});
+test('tour can be finished, replay leaves main line intact and error scan finds exact loss',()=>{
+  for(const opt of B.tour){
+    const states=[opt.start];
+    while(states.at(-1).turn){
+      const s=states.at(-1);
+      states.push(play(s,chooseMove(s,s.turn===opt.side?'expert':opt.level,()=>0)));
+    }
+    assert.ok(R.margin(states.at(-1).board,opt.side)>=0);
+  }
+  const start=B.lessons[10].start;
+  const line=[63],states=B.replay(start,line);
+  const wrong=R.mistakes(states,line,-1)[0];
+  assert.equal(wrong.loss,10);
+  assert.equal(wrong.best.square,40);
+  assert.equal(B.replay(start,[40])[1].board[63],0);
+  assert.equal(states[1].board[63],-1);
+});
+test('connection of saved lines, rejection of forged moves, invalid versions and corrupt progress',()=>{
+  const old=B.restore(null);
+  assert.deepEqual(B.restore({v:33,lines:{solo:[19]}}),old);
+  const data=B.restore({v:1,mode:'tour',stage:3,level:'wrong',lines:{solo:[19,18],local:[0],tour1:'abc',lesson0:[44,27]},awards:{tour1:64,lesson2:-4,lesson3:1}});
+  assert.deepEqual(data.lines,{solo:[19,18]});
+  assert.equal(data.stage,0);
+  assert.equal(data.level,'easy');
+  assert.deepEqual(data.awards,{lesson3:1});
+});

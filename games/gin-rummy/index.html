@@ -12,51 +12,82 @@
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/pencil-suits.css">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
   <div class="game-shell">
     <header class="topbar">
       <a class="back-link" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back"></span></a>
       <h1><span class="title-art" aria-hidden="true">♧</span><span data-i18n="name">金拉米</span><small>GIN RUMMY</small></h1>
-      <div class="header-tools"><button id="new-game" class="icon-button" data-i18n-label="newGame" data-i18n-title="newGame">↻</button><button id="help" class="icon-button" data-i18n-label="help" data-i18n-title="help">?</button></div>
+      <div class="header-tools"><button id="club" class="soft-button" data-i18n="club"></button><button id="pause" class="icon-button" data-i18n-label="pause" data-i18n-title="pause">Ⅱ</button><button id="new-game" class="icon-button" data-i18n-label="newGame" data-i18n-title="newGame">↻</button><button id="help" class="icon-button" data-i18n-label="help" data-i18n-title="help">?</button></div>
     </header>
     <main class="notebook" data-i18n-label="gameArea">
       <div class="scorebar">
         <div class="score-player"><span data-i18n="you"></span><strong id="your-score">0</strong></div>
-        <div class="round-info"><strong id="round"></strong><span data-i18n="target"></span></div>
+        <div class="round-info"><strong id="round"></strong><span id="target"></span></div>
         <div class="score-player opponent-score"><strong id="opponent-score">0</strong><span data-i18n="opponent"></span></div>
       </div>
       <section class="opponent-area" data-i18n-label="opponentHand">
-        <div class="opponent-label"><span class="seat-dot"></span><span data-i18n="opponent"></span><span id="opponent-state"></span></div>
+        <div id="portrait" aria-hidden="true"><svg viewBox="0 0 152 119" width="100%" height="100%" fill="none" stroke="#754b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="fur" x2=".35" y2="1"><stop stop-color="#f4c181"/><stop offset=".7" stop-color="#d98552"/><stop offset="1" stop-color="#bf663e"/></linearGradient>
+    <linearGradient id="bib" x2=".2" y2="1"><stop stop-color="#fff3d5"/><stop offset="1" stop-color="#f7d6a0"/></linearGradient>
+  </defs>
+  <ellipse cx="78" cy="109" rx="63" ry="5" stroke="none" fill="#9d6741" opacity=".18"/>
+  <path fill="url(#fur)" d="M87 95Q112 80 101 62C88 42 96 16 124 21L120 17Q143 19 145 40L149 34C155 83 142 115 93 107Z"/>
+  <path fill="#fee7b7" stroke="none" d="M123 23Q141 25 144 48L148 41Q149 87 126 93Q143 70 126 46L132 50Q130 31 113 29Z"/>
+  <path d="M130 88q10-12 6-26m-2 26q9-12 10-26m-44-23q5-13 16-11m-13 12 5-5" stroke-width="1"/>
+  <path d="M21 107Q25 66 70 67Q109 66 119 107Z" fill="#899574"/>
+  <path d="M85 83q13 10 11 22m13-7-6 6m10-4-5 5m-80-3 4 2" stroke-width="1"/>
+  <g class="head">
+    <path d="M28 46Q17 31 26 10l2 6Q40 10 52 34M79 27Q86 4 102 6l-3 3Q109 15 96 43" fill="url(#fur)"/>
+    <path d="M31 38Q22 31 29 20Q37 20 44 33m42-5q6-16 12-13t-4 20" fill="#e69981" stroke-width="1"/>
+    <path d="M25 51Q28 32 51 26l-4-4 15 2-4-6 13 6Q99 25 104 49l5 1-3 4c14 26-17 36-40 35C34 92 10 79 21 57l-4-4Z" fill="url(#fur)"/>
+    <path d="M28 57Q45 55 49 68Q56 58 64 66Q86 42 103 58C115 68 102 85 66 87Q12 90 23 60Z" fill="url(#bib)" stroke="none"/>
+    <path d="M30 47l4-6m0 4 3-5m45-5 6 4m-4 0 3 3m-16-12 3 3M38 79l-4-2m9 4-2-2" stroke-width=".95"/>
+    <g fill="#e79078" opacity=".61" stroke="none"><ellipse cx="35" cy="65" rx="8" ry="4"/><ellipse cx="88" cy="64" rx="9" ry="4"/></g>
+    <path d="m32 66 2-3m2 4 2-3m47 2 3-4m2 4 2-3" stroke="#b7674c" stroke-width=".8"/>
+    <g class="eyes" fill="#423429" stroke="none"><ellipse cx="42" cy="56" rx="4" ry="5.2"/><ellipse cx="78" cy="54" rx="4.5" ry="5.6"/><g fill="white"><circle cx="43" cy="54" r="1.4"/><circle cx="79" cy="52" r="1.6"/></g></g>
+    <path d="M52 61q5-4 10-1-4 8-10 1Z" fill="#674333"/><path d="M51 68q2 3 6-2 3 4 7 0M38 46l5-2m29-1q4-3 7 0"/>
+    <path d="M15 62l11 2m-15 5 15-1m69-5 14-4m-13 8 17-1" stroke-width=".95"/>
+    <g class="specs" stroke="#574e3d" stroke-width="2"><circle cx="42" cy="56" r="12"/><circle cx="78" cy="54" r="12"/><path d="M54 54q4-4 12-1m24-1 11-5"/></g>
+  </g>
+  <g class="paw">
+    <g fill="#fff6d9"><path d="m51 105-11-29 22-7 10 30Z"/><path d="M64 103 61 71l21-2 4 30Z"/><path d="m73 101 9-31 23 6-10 30Z"/></g>
+    <path d="m52 101-9-24 17-5 9 24Z" fill="#bb7151"/><path d="M66 99 64 74l16-2 3 24Z" fill="#abb390"/><path d="m77 99 7-25 18 4-8 24Z" fill="#829678"/>
+    <path d="m84 86 6-5 4 8-7 5Z" fill="#fff1b5" stroke-width="1"/>
+    <path d="M36 100Q33 89 43 88t14 14Q52 114 36 100ZM107 100q2-16-11-12t-9 15q9 8 20-3Z" fill="url(#fur)"/>
+    <path d="m53 94-4 2m6 2-5 1m42-5-3-1m1 5-3-1" stroke-width="1.1"/>
+  </g>
+</svg></div><div class="opponent-label"><span id="level"></span><span id="opponent-state"></span></div>
         <div id="opponent-hand" class="opponent-hand" aria-hidden="true"></div>
       </section>
       <section class="table-area" data-i18n-label="table">
-        <aside class="memo meld-memo"><span class="tape" aria-hidden="true"></span><span class="eyebrow" data-i18n="littleNote"></span><div class="example" aria-hidden="true"><i>3♧</i><i>4♧</i><i>5♧</i></div><span data-i18n="runLabel"></span><div class="example" aria-hidden="true"><i>7♠</i><i class="red">7♥</i><i>7♣</i></div><span data-i18n="setLabel"></span></aside>
+        <aside class="memo meld-memo" id="memo"><span class="tape" aria-hidden="true"></span><span class="eyebrow" data-i18n="littleNote"></span><div class="example" aria-hidden="true"><i>3♧</i><i>4♧</i><i>5♧</i></div><span data-i18n="runLabel"></span><div class="example" aria-hidden="true"><i>7♠</i><i class="red">7♥</i><i>7♣</i></div><span data-i18n="setLabel"></span></aside>
         <div class="piles-area">
           <div class="table-ring" aria-hidden="true"></div>
           <div class="pile-column"><button id="stock" class="pile stock" data-i18n-label="drawStock"><span class="card-back"><span>♧</span></span></button><strong data-i18n="stock"></strong><span id="stock-count" class="pile-note"></span></div>
           <div class="between-piles" aria-hidden="true">↝</div>
           <div class="pile-column"><button id="discard-pile" class="pile discard-pile" data-i18n-label="takeDiscard"></button><strong data-i18n="discardPile"></strong><span id="discard-note" class="pile-note"></span></div>
         </div>
-        <aside class="memo log-memo"><span class="eyebrow" data-i18n="tableNotes"></span><svg class="pencil-art" viewBox="0 0 120 42" aria-hidden="true"><path d="m18 29 72-18 4 14-72 17-9-4Z"/><path d="m18 29 4 13m-9-4 7-2m6-3 62-15m-4-5 4 13M9 9q22-8 39 0t33 0"/></svg><p id="last-event"></p><span class="quiet" id="turn-count"></span></aside>
+        <aside class="memo log-memo"><span class="eyebrow" data-i18n="tableNotes"></span><svg class="pencil-art" viewBox="0 0 120 42" aria-hidden="true"><path d="m18 29 72-18 4 14-72 17-9-4Z"/><path d="m18 29 4 13m-9-4 7-2m6-3 62-15m-4-5 4 13M9 9q22-8 39 0t33 0"/></svg><p id="last-event"></p><div id="seen"></div><span class="quiet" id="turn-count"></span></aside>
       </section>
       <section class="hand-area" data-i18n-label="yourHand">
-        <div class="hand-heading"><div><strong data-i18n="yourHand"></strong><span class="meld-key" data-i18n="meldKey"></span></div><div class="deadwood-badge"><span id="deadwood-label" data-i18n="deadwood"></span><strong id="deadwood">0</strong></div></div>
+        <div class="hand-heading"><div><strong data-i18n="yourHand"></strong><span id="hand-guide" class="meld-key"></span></div><div class="deadwood-badge"><span id="deadwood-label" data-i18n="deadwood"></span><strong id="deadwood">0</strong></div></div>
         <div id="hand" class="hand"></div>
       </section>
       <div class="status-line"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite"></p></div>
       <nav class="actions" data-i18n-label="actions">
-        <div class="secondary-actions"><button id="sort" class="soft-button" data-i18n="sort"></button><button id="hint" class="soft-button" data-i18n="hint"></button></div>
+        <div class="secondary-actions"><button id="sort" class="soft-button" data-i18n="sort"></button><button id="study" class="soft-button" data-i18n="study"></button><button id="hint" class="soft-button" data-i18n="hint"></button></div>
         <div class="primary-actions"><button id="primary" class="primary-button"></button><button id="knock" class="knock-button" data-i18n="knock" disabled></button></div>
       </nav>
     </main>
-    <footer class="page-foot"><span aria-hidden="true">· ♧ ·</span><span data-i18n="footer"></span><span aria-hidden="true">· ♧ ·</span></footer>
+    <footer class="page-foot"><span aria-hidden="true">· ♧ ·</span><span id="footer"></span><span aria-hidden="true">· ♧ ·</span></footer>
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-sheet"><header class="dialog-header"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></header><div id="dialog-content"></div><div id="dialog-actions"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back"></a></div>
   </dialog>
   <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
-  <script src="./engine.js"></script>
-  <script src="./game.js"></script>
+  <script src="./translations.js?v=4"></script>
+  <script src="./engine.js?v=4"></script>
+  <script src="./game.js?v=4"></script>
 </body>
 </html>

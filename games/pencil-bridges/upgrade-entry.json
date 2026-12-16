@@ -1,0 +1,12 @@
+{
+  "description": "拖出单双桥，把群岛连成一片。84 张航图、每日一题，还能自制谜题检验唯一解。",
+  "locales": {
+    "en": { "description": "Draw single and double bridges across 84 charts, try a daily puzzle or test your own for a unique solution." },
+    "ja": { "description": "橋を1本、2本と引いて島をつなごう。全84問と日替わり問題に加え、自作問題の唯一解も検証できます。" },
+    "ko": { "description": "다리를 한두 개씩 놓아 섬들을 이으세요. 지도 84개와 오늘의 문제를 풀고 직접 만든 문제의 답이 하나인지 확인해 보세요." },
+    "fr": { "description": "Reliez les îles par des ponts simples ou doubles. Explorez 84 cartes, relevez le défi du jour et vérifiez que vos créations ont une solution unique." },
+    "de": { "description": "Verbinde Inseln mit einfachen und doppelten Brücken. Löse 84 Karten und Tagesrätsel oder prüfe eigene Rätsel auf Eindeutigkeit." },
+    "es": { "description": "Une islas con puentes simples y dobles. Resuelve 84 mapas y el reto diario o comprueba si tu diseño tiene una única solución." },
+    "pt-BR": { "description": "Ligue ilhas com pontes simples e duplas. Resolva 84 mapas e o desafio diário ou confira se sua criação tem solução única." }
+  }
+}

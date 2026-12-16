@@ -1,0 +1,26 @@
+{
+  "description": "绕开墨团圈出花园，连圈加分或定住墨团。挑战 30 页画册和每日页，回看精彩路线。",
+  "locales": {
+    "en": {
+      "description": "Chain cuts for bonus points or freeze the blots. Paint 30 pages, try the daily challenge and replay your routes."
+    },
+    "ja": {
+      "description": "インクをよけ、連続で囲むか動きを止めよう。全30ページと日替わりの挑戦、リプレイも。"
+    },
+    "ko": {
+      "description": "잉크를 피해 연속으로 땅을 얻거나 잉크를 멈춰요. 30쪽과 매일의 도전, 다시보기까지!"
+    },
+    "fr": {
+      "description": "Évitez les taches, enchaînez les tracés ou figez-les. 30 pages, défi du jour et relecture des parcours."
+    },
+    "de": {
+      "description": "Weiche Klecksen aus, sammle Serien oder friere sie ein. 30 Seiten, Tagesaufgabe und Wiederholungen."
+    },
+    "es": {
+      "description": "Esquiva manchas y encadena trazos o congélalas. Pinta 30 páginas, prueba el reto diario y repasa tus rutas."
+    },
+    "pt-BR": {
+      "description": "Desvie das manchas e faça sequências ou congele-as. Pinte 30 páginas, tente o desafio diário e reveja seus trajetos."
+    }
+  }
+}

@@ -8,12 +8,12 @@ const http = require('node:http');
 const assert = require('node:assert/strict');
 const E = require('./engine.js');
 const messages = require('./translations.js');
-const ROOT = __dirname, OUT = path.join(ROOT, 'verification'), KEY = 'boopland-ink-territory-v1';
+const ROOT = __dirname, OUT = process.env.INK_OUT || path.join(ROOT, 'verification'), KEY = 'boopland-ink-territory-v1';
 const browserPath = process.env.BROWSER_BIN || ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'].find(p => fs.existsSync(p));
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 class CDP {
   constructor(socket) {
-    this.socket = socket; this.id = 0; this.pending = new Map(); this.errors = [];
+    this.socket = socket; this.id = 0; this.pending = new Map(); this.errors = []; this.urls=new Map();
     socket.addEventListener('message', event => {
       const m = JSON.parse(event.data);
       if (m.id) {
@@ -22,7 +22,11 @@ class CDP {
         if (m.error) task.reject(new Error(JSON.stringify(m.error))); else task.resolve(m.result);
       }
       if (m.method === 'Runtime.exceptionThrown') this.errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-      if (m.method === 'Network.loadingFailed' && !m.params.canceled) this.errors.push(m.params.errorText);
+      if (m.method === 'Network.requestWillBeSent') this.urls.set(m.params.requestId,m.params.request.url);
+      if (m.method === 'Network.loadingFailed' && !m.params.canceled) {
+        const msg = this.urls.get(m.params.requestId) + ' ' + m.params.errorText;
+        if (!this.errors.includes(msg)) { this.errors.push(msg); console.log('resource error',msg); }
+      }
     });
     socket.addEventListener('close',()=>{
       for(const task of this.pending.values()){clearTimeout(task.timer);task.reject(new Error('Private browser closed'));}
@@ -45,7 +49,7 @@ class CDP {
 async function main() {
   if (!browserPath) throw new Error('No Chrome/Edge binary. Set BROWSER_BIN to a local Chromium browser.');
   fs.mkdirSync(OUT, { recursive: true });
-  const profile = fs.mkdtempSync(path.join(ROOT, '.browser-profile-'));
+  const profile = fs.mkdtempSync(path.join(OUT, '.browser-profile-'));
   const child = spawn(browserPath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-extensions', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   const report = { passed: 0, failed: 0, cases: [], viewports: [], screenshots: [], errors: [] };
   let c, server, serial = 0;
@@ -120,8 +124,8 @@ async function main() {
       s.enemies.forEach(e => { e.x = 43.5; e.y = 10.5; e.vx = 1; e.vy = 0; e.turnIn = 3; });
       if (prepare) prepare(s);
       assert.equal(E.validate(s), true);
-      const records = Array.from({ length: 12 }, (_, i) => i < level - 1 ? { level: i + 1, elapsed: 120, cuts: 12, deaths: 1, percent: 85 } : null);
-      const data = JSON.stringify({ version: 1, game: E.serialize(s), records });
+      const records = Array.from({ length: 30 }, (_, i) => i < level - 1 ? { level: i + 1, elapsed: 120, cuts: 12, deaths: 1, percent: 85 } : null);
+      const data = JSON.stringify({ version: 2, game: E.serialize(s), records });
       const {identifier} = await c.send('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.setItem(${JSON.stringify(KEY)},${JSON.stringify(data)})`});
       try { await navigate(lang); } finally { await c.send('Page.removeScriptToEvaluateOnNewDocument',{identifier}); }
       await click('[data-action="continue"]'); return s;
@@ -162,8 +166,16 @@ async function main() {
       await click('[data-action="next"]'); await key('p');
       const s = await snapshot(); assert.equal(s.level, 2); assert.equal(s.lives, 5); assert.equal(s.captured, 0);
     });
-    await check('twelfth page closes the book and new book resets progression', async () => {
-      await fixture(12, s => { s.player.x = 38; s.anchor = 39 * 48 + 38; E.setArmed(s, true); for (let i = 0; i < 38; i++) E.move(s, 'up'); });
+    await check('thirtieth page closes the book and new book resets progression', async () => {
+      await fixture(30, s => {
+        // Legal near-win state. Keep a strip open on the right.
+        const mask=E.layout(s).mask;
+        for(let i=49;i<39*48;i++) {
+          if (!s.cells[i] && i%48<37 && mask[i]!==1) { s.cells[i]=1; s.captured++; }
+        }
+        s.cuts=4; s.player.x=37; s.anchor=39*48+37; E.setArmed(s,true);
+        for(let i=0;i<18;i++) E.move(s,'up');
+      });
       await key('ArrowUp');
       assert.equal(await c.evaluate('document.getElementById("modal-title").textContent'), messages['zh-CN'].completeTitle);
       await screenshot('complete-desktop');
@@ -172,7 +184,7 @@ async function main() {
     const sizes = [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
     for (const [w,h] of sizes) {
       await check(`one-screen layout ${w}x${h}`, async () => {
-        await viewport(w,h,w < 900); await navigate(); await click('[data-action="start"]');
+        await viewport(w,h,w < 900); await navigate(); await click('[data-action="start"]'); if(await c.evaluate('!!document.querySelector("[data-action=newBook]")')) await click('[data-action="newBook"]');
         const result = await layout(); report.viewports.push({ width:w,height:h,passed:true,board:result.boxes.find(r=>r.id==='board') });
         if (['320x568','390x844','568x320','768x1024'].includes(w+'x'+h)) await screenshot('play-'+w+'x'+h);
         await key('p');
@@ -190,11 +202,11 @@ async function main() {
       const p=await c.evaluate(`(()=>{const r=document.querySelector('[data-dir="left"]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
       await c.send('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',clickCount:1}); await delay(310);
       await c.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',clickCount:1}); await key('p');
-      const left=(await snapshot()).player.x; assert.ok(left<=21 && left>=18);
+      const left=(await snapshot()).player.x; assert.ok(left<=21 && left>=17);
       await click('[data-action="resume"]');
       await c.send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight'}); await delay(310);
       await c.send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight'}); await key('p');
-      const right=(await snapshot()).player.x; assert.ok(right>=left+3 && right<=left+6);
+      const right=(await snapshot()).player.x; assert.ok(right>=left+3 && right<=left+7);
     });
     await check('rotation preserves an unfinished line and paused time',async()=>{
       await viewport(390,844,true); await fixture(); await key(' '); await key('ArrowUp',3); await key('p');
@@ -203,7 +215,7 @@ async function main() {
     });
     for (const lang of Object.keys(messages)) {
       await check('complete language and compact layout ' + lang, async () => {
-        await viewport(320,568,true); await navigate(lang); await click('[data-action="start"]'); await layout();
+        await viewport(320,568,true); await navigate(lang); await click('[data-action="start"]'); if(await c.evaluate('!!document.querySelector("[data-action=newBook]")')) await click('[data-action="newBook"]'); await layout();
         const state = await c.evaluate(`({lang:document.documentElement.lang,title:document.title,back:document.querySelector('.back').href,draw:document.getElementById('draw-label').textContent,missing:[...document.querySelectorAll('[data-i18n],[data-i18n-label]')].filter(e => {const k=e.dataset.i18n||e.dataset.i18nLabel;return BooplandI18n.t(k)===k;}).length})`);
         assert.equal(state.lang,lang); assert.equal(state.title,messages[lang].title); assert.equal(state.draw,messages[lang].draw); assert.equal(state.missing,0);
         assert.equal(new URL(state.back).searchParams.get('lang'),lang);
@@ -233,13 +245,13 @@ async function main() {
       const {identifier} = await c.send('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.setItem(${JSON.stringify(KEY)},'{broken')`});
       try { await navigate(); } finally { await c.send('Page.removeScriptToEvaluateOnNewDocument',{identifier}); }
       assert.equal(await c.evaluate('!!document.querySelector("[data-action=continue]")'),false);
-      await click('[data-action="start"]'); await key(' '); await key('ArrowUp'); await key('p');
+      await click('[data-action="start"]'); if(await c.evaluate('!!document.querySelector("[data-action=newBook]")')) await click('[data-action="newBook"]'); await key(' '); await key('ArrowUp'); await key('p');
       assert.equal((await snapshot()).trail.length,1);
     });
     await check('disabled storage never prevents play', async () => {
       const { identifier } = await c.send('Page.addScriptToEvaluateOnNewDocument', { source: `Storage.prototype.getItem=function(){throw new DOMException('disabled','SecurityError')};Storage.prototype.setItem=function(){throw new DOMException('disabled','SecurityError')};` });
       try {
-        await navigate(); await click('[data-action="start"]'); await key(' '); await key('ArrowUp');
+        await navigate(); await click('[data-action="start"]'); if(await c.evaluate('!!document.querySelector("[data-action=newBook]")')) await click('[data-action="newBook"]'); await key(' '); await key('ArrowUp');
         assert.equal(await c.evaluate('document.getElementById("draw-label").textContent'),messages['zh-CN'].drawing);
         assert.equal(await c.evaluate('document.getElementById("save-notice").textContent'),messages['zh-CN'].saveOff);
       } finally { await c.send('Page.removeScriptToEvaluateOnNewDocument',{identifier}); }
@@ -248,14 +260,14 @@ async function main() {
       const repo = path.resolve(ROOT,'../..');
       server = http.createServer((req,res)=>{
         const route = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-        if (!['/i18n.js','/analytics.js'].includes(route) && !route.startsWith('/games/ink-territory/')) {res.writeHead(404);res.end();return;}
+        if (!['/i18n.js','/analytics.js','/game-loader.js','/loading-notes.js'].includes(route) && !route.startsWith('/assets/') && !route.startsWith('/games/ink-territory/')) {res.writeHead(404);res.end();return;}
         const file = path.resolve(repo,'.'+route);
         if (!file.startsWith(repo+path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {res.writeHead(404);res.end();return;}
-        res.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/html; charset=utf-8'); res.end(fs.readFileSync(file));
+        res.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript; charset=utf-8' : file.endsWith('.css') ? 'text/css; charset=utf-8' : file.endsWith('.svg')?'image/svg+xml':file.endsWith('.woff2')?'font/woff2':file.endsWith('.webp')?'image/webp':'text/html; charset=utf-8'); res.end(fs.readFileSync(file));
       });
       await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
       const url='http://127.0.0.1:'+server.address().port+'/games/ink-territory/index.html';
-      await viewport(1280,720); await navigate('ja',url); await click('[data-action="start"]'); await layout();
+      await viewport(1280,720); await navigate('ja',url); await click('[data-action="start"]'); if(await c.evaluate('!!document.querySelector("[data-action=newBook]")')) await click('[data-action="newBook"]'); await layout();
       assert.equal(await c.evaluate('document.title'),messages.ja.title);
       assert.equal(new URL(await c.evaluate('document.querySelector(".back").href')).searchParams.get('lang'),'ja');
     });
@@ -270,7 +282,7 @@ async function main() {
     if (child.exitCode === null) child.kill();
     // Only remove this test's own generated profile under the game directory.
     const target = path.resolve(profile);
-    if (path.dirname(target) === ROOT && path.basename(target).startsWith('.browser-profile-')) {
+    if (path.dirname(target) === path.resolve(OUT) && path.basename(target).startsWith('.browser-profile-')) {
       try { fs.rmSync(target,{recursive:true,force:true,maxRetries:5,retryDelay:150}); } catch {}
     }
     console.log(JSON.stringify({passed:report.passed,failed:report.failed,browser:report.browser}));

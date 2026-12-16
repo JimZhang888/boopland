@@ -217,6 +217,81 @@ test('restart with the same seed resets all progression and preserves the route'
   assert.equal(fresh.stamina, 100); assert.deepEqual(E.map(fresh), E.makePitch(951, 0));
 });
 
+test('classic v1 saves retain an unfinished grip and rope, new IDs are strictly typed', () => {
+  const s=started(701,'stocked');
+  assert.ok(E.piton(s));assert.ok(E.grip(s,'h1'));
+  const old=structuredClone(s);
+  delete old.kit;delete old.line;
+  const restored=E.load(E.serialize(old));
+  assert.equal(restored.line,'fern');assert.equal(restored.kit,'chalk');
+  assert.deepEqual(restored.anchor,s.anchor);
+  assert.equal(restored.pending,'h1');
+  assert.deepEqual(restored.inventory,s.inventory);
+  for(const bad of [[],['boots'],null,{},'__proto__','']){
+    assert.equal(E.load(E.serialize({...s,kit:bad})),null);
+    assert.equal(E.load(E.serialize({...s,line:bad})),null);
+    const fresh=E.newGame(57,'glacier');
+    const before=E.serialize(fresh);assert.equal(E.leaveCamp(fresh,'light',bad),false);
+    assert.equal(E.serialize(fresh),before);
+  }
+});
+
+test('gear, weather and paired footholds change the cost of the same move',()=>{
+  const s=E.newGame(713,'glacier');
+  E.leaveCamp(s,'balanced','boots');
+  assert.equal(E.weather(s).id,'frost');
+  const grip=E.gripCost(s,'h1'),step=E.stepCost(s,'fh1R');
+  const chalk={...s,kit:'chalk'};
+  assert.equal(E.gripCost(chalk,'h1'),grip-3);
+  assert.equal(E.stepCost(chalk,'fh1R'),step+3);
+  const warmed={...s,warmth:50};
+  assert.ok(E.gripCost(warmed,'h1')<grip);
+  const h=E.hand(s,'h1');
+  assert.equal(h.bonus,'L');
+  assert.ok(E.stepCost(s,'fh1L')<E.stepCost(s,'fh1R'));
+  const folio=started(71);folio.kit='folio';
+  for(let i=1;i<=9;i++){restFull(folio);climb(folio,'h'+i);}
+  assert.ok(E.risk(folio,'b9')>0);
+  assert.ok(E.piton(folio));assert.equal(E.risk(folio,'b9'),0);
+  climb(folio,'b9');assert.equal(E.notes(folio),1);
+});
+
+test('the additional faces have distinct traverses and complete via real choices after saves',()=>{
+  const shapes=new Set();
+  for(const line of E.LINES){
+    let s=E.newGame(20261216,line);
+    let total=0;
+    do{
+      if(s.phase==='camp')assert.ok(E.leaveCamp(s,'balanced','chalk'));
+      const m=E.map(s);
+      if(line!=='daily')shapes.add(JSON.stringify(m.hands.map(h=>[h.x,h.y,h.kind])));
+      if(line!=='fern'){
+        const shelf=m.hands.find(h=>h.bridge);
+        assert.ok(shelf);
+        assert.ok(E.distance(E.hand(s,'h'+shelf.row),E.hand(s,'h'+(shelf.row+1)))>126);
+      }
+      const plan=E.guide(s);
+      assert.ok(plan.length>=14);
+      const before=s.moves;
+      while(s.phase==='climbing'){
+        assert.ok(s.moves-before<25);
+        restFull(s);
+        if(s.stamina<35 && s.inventory.food)E.consume(s,'food');
+        const move=E.guide(s)[0];
+        assert.ok(move);
+        assert.ok(E.grip(s,move.hold));
+        s=E.load(E.serialize(s));assert.ok(s);
+        assert.ok(E.step(s,move.foot));
+        assert.notEqual(s.phase,'fallen');
+      }
+      total++;
+    }while(E.nextPitch(s));
+    assert.equal(total,E.length(s));
+    assert.equal(E.load(E.serialize(s)).phase,'won');
+  }
+  assert.equal(shapes.size,60);
+});
+
 test('camp pack IDs reject coercible values and inherited keys before changing state', () => {
   const coercible = { [Symbol.toPrimitive]() { throw new Error('Pack IDs must not be coerced'); } };
   const badIds = ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf', '', 'missing',

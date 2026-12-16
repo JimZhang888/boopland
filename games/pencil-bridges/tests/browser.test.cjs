@@ -11,9 +11,9 @@ const chrome = [process.env.CHROME_PATH, 'C:\\Program Files\\Google\\Chrome\\App
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const key = 'boopland-pencil-bridges-v1';
 
-test('isolated headless Chrome: local file, real inputs, save boundaries and responsive layouts', { timeout: 150000, skip: !chrome || typeof WebSocket !== 'function' }, async t => {
+test('isolated headless Chrome: local file, real inputs, save boundaries and responsive layouts', { timeout: 400000, skip: !chrome || typeof WebSocket !== 'function' }, async t => {
   const profile = path.join(root, 'tests', `.chrome-profile-${process.pid}`);
-  const artifacts = path.join(root, 'tests', 'artifacts'); fs.mkdirSync(artifacts, { recursive: true });
+  const artifacts = process.env.BRIDGES_ARTIFACTS || path.join(root, 'tests', 'artifacts'); fs.mkdirSync(artifacts, { recursive: true });
   const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   let socket, cdp, evaluate;
   const errors = [], requests = [], report = { browser: '', viewports: [], languages: ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'], inputChecks: [], screenshots: [] };
@@ -144,21 +144,21 @@ test('isolated headless Chrome: local file, real inputs, save boundaries and res
       await chooseLevel(0);
       report.inputChecks.push('crossing rejected with translated feedback');
     });
-    await t.test('all 24 charts can finish through the actual hint and next controls', async () => {
-      for (let i = 0; i < 24; i++) {
-        const count = await evaluate(`(() => { let count = 0; while (!document.querySelector('#win-dialog').open && count < 50) { document.querySelector('#hint-button').click(); count++; } return count; })()`);
-        assert.ok(count < 50, `chart ${i + 1} finishes`);
+    await t.test('all 84 charts can finish through the actual hint and next controls', async () => {
+      for (let i = 0; i < 84; i++) {
+        const count = await evaluate(`(() => { let count = 0; while (!document.querySelector('#win-dialog').open && count < 220) { document.querySelector('#hint-button').click(); count++; } return count; })()`);
+        assert.ok(count < 220, `chart ${i + 1} finishes`);
         assert.equal((await saved()).current, i);
-        if (i < 23) await click('#next-button', true);
+        if (i < 83) await click('#next-button', true);
       }
-      assert.equal((await saved()).completed.length, 24);
+      assert.equal((await saved()).completed.length, 84);
       assert.equal(await evaluate('document.querySelector("#next-button").hidden'), true);
-      assert.equal(await evaluate('document.querySelector("#win-title").textContent'), '二十四片海，都相连了');
+      assert.equal(await evaluate('document.querySelector("#win-title").textContent'), '八十四片海，都相连了');
       await click('#win-dialog .close-dialog', true);
       await click('#undo-button', true);
       assert.equal(await evaluate('document.querySelector("#hint-button").disabled'), false);
-      assert.equal((await saved()).completed.length, 24);
-      report.inputChecks.push('24 wins, next progression, final completion, undo after win');
+      assert.equal((await saved()).completed.length, 84);
+      report.inputChecks.push('84 wins, next progression, final completion, undo after win');
     });
     await t.test('language changes preserve the chart and localize accessible names and back link', async () => {
       const before = await currentValues();
@@ -212,17 +212,17 @@ test('isolated headless Chrome: local file, real inputs, save boundaries and res
       await click('[data-node="0"]'); await click('[data-node="1"]');
       assert.equal(await evaluate('document.querySelectorAll("[data-edge]").length'), 1);
       await click('#undo-button'); assert.equal(await evaluate('document.querySelectorAll("[data-edge]").length'), 0);
-      await click('#hint-button'); assert.equal(await evaluate('document.querySelectorAll("[data-edge]").length'), 1);
+      await click('#hint-button'); await click('#hint-button'); await click('#hint-button'); assert.equal(await evaluate('document.querySelectorAll("[data-edge]").length'), 1);
       await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: blocked.identifier });
       report.inputChecks.push('corrupt save recovery, blocked localStorage');
     });
     await t.test('plain static HTTP hosting under a subdirectory keeps assets and language links working', async () => {
       const repo = path.resolve(root, '../..');
-      const allowed = new Set(['i18n.js', 'analytics.js', ...['index.html','style.css','game.js','engine.js','levels.js','locales.js'].map(f=>'games/pencil-bridges/'+f)]);
+      const allowed = new Set(['i18n.js', 'analytics.js', 'game-loader.js', 'loading-notes.js','assets/fonts/huiwen-loading.woff2', 'assets/illustrated-play.css','assets/game-paper.css','assets/game-grain.svg','assets/fonts/huiwen-lobby-titles.woff2', ...['grass.webp','sand.webp','index.html','style.css','game.js','engine.js','levels.js','locales.js'].map(f=>'games/pencil-bridges/'+f)]);
       const server = http.createServer((req, res) => {
         const route = new URL(req.url, 'http://localhost').pathname.replace(/^\/sandbox\//, '');
         if (!allowed.has(route)) { res.writeHead(404); res.end(); return; }
-        const type = route.endsWith('.html') ? 'text/html' : route.endsWith('.css') ? 'text/css' : 'text/javascript';
+        const type = route.endsWith('.webp') ? 'image/webp' : route.endsWith('.woff2') ? 'font/woff2' : route.endsWith('.svg') ? 'image/svg+xml' : route.endsWith('.html') ? 'text/html' : route.endsWith('.css') ? 'text/css' : 'text/javascript';
         res.writeHead(200, { 'Content-Type': type + '; charset=utf-8' }); res.end(fs.readFileSync(path.join(repo, route)));
       });
       await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));

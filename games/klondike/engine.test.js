@@ -300,3 +300,79 @@ test('80 deterministic random walks × 140 turns agree with an independent rule 
     }
   }
 });
+
+const G = require('./strategy');
+const library = require('./deals');
+test('802 distinct seed certificates win via individual legal moves, including each daily slot', () => {
+  const seeds = new Set();
+  let plies = 0;
+  for (const draw of [1,3]) {
+    assert.equal(library[draw].length,401);
+    const dates = new Set();
+    for(let i=0;i<365;i++) {
+      const day = new Date(Date.UTC(2026,11,16+i)).toISOString().slice(0,10);
+      dates.add(G.dailyIndex(day,365));
+    }
+    assert.equal(dates.size,365);
+    for (const [seed, proof] of library[draw]) {
+      assert.ok(!seeds.has(seed));
+      seeds.add(seed);
+      const route=G.verify(seed,draw,proof);
+      let s=E.create(seed,draw);
+      for(const token of proof.match(/\.|[a-zA-Z][0-7]/g)) {
+        const a=route.get(G.key(s));
+        assert.ok(a);
+        assert.equal(G.encode(s,a),token);
+        if (a.type==='move') assert.ok(referenceLegal(s,a.from,a.to));
+        else assert.ok(a.type==='draw' && s.stock.length+s.waste.length>0);
+        const n=referenceApply(s,a);
+        assert.deepEqual(E.apply(s,a),n);
+        assert.deepEqual(cards(n),Array.from({length:52},(_,i)=>i));
+        s=n;
+        plies++;
+      }
+      assert.equal(s.status,'won');
+      assert.deepEqual(s.foundations.map(p=>p.length),[13,13,13,13]);
+    }
+  }
+  console.log('Proof plies checked:',plies);
+  assert.throws(()=>G.verify(1217,1,library[1][0][1].slice(2)));
+  assert.throws(()=>G.verify(1217,1,library[1][0][1]+'!'));
+});
+test('stock scans, off-path solutions, and safe sweeps respect draw-three and conserve all cards',()=>{
+  const dead=E.create(286,3);
+  assert.ok(G.inspect(dead).stuck);
+  assert.ok(E.apply(dead,{type:'draw'}));
+  const off=E.apply(E.create(1217),{type:'draw'});
+  const route=G.solve(off,450,null,165,true);
+  assert.ok(route);
+  let n=off;
+  for (const a of route.values()) n=E.apply(n,a);
+  assert.ok(E.isWon(n));
+  let finishes=0, partial=0;
+  for(const draw of [1,3]) {
+    for(const [seed,proof] of library[draw].slice(0,36)) {
+      let s=E.create(seed,draw);
+      for(const a of G.verify(seed,draw,proof).values()) {
+        const plan=G.sweep(s);
+        let next=s;
+        for(const step of plan) {
+          next=E.apply(next,step);
+          assert.ok(next&&E.validate(next));
+        }
+        if(plan.length) {
+          if(E.isWon(next)) finishes++;
+          else {
+            assert.deepEqual(next.stock,s.stock);
+            assert.deepEqual(next.waste,s.waste);
+            partial++;
+          }
+        }
+        if(E.canCollect(s)) assert.ok(E.isWon(next));
+        s=E.apply(s,a);
+      }
+    }
+  }
+  assert.ok(finishes>0&&partial>0);
+  console.log({finishes,partial});
+});

@@ -1,0 +1,12 @@
+{
+  "description": "用 1–9 填出横纵数和，在 90 道题和每日题里筛组合、找交点，回看每一步推理。",
+  "locales": {
+    "en": { "description": "Fill crossing sums with 1–9. Filter combinations and retrace the logic in 90 puzzles and a daily challenge." },
+    "ja": { "description": "1〜9で縦横の合計を合わせよう。全90問と今日の問題で、組み合わせを絞り、解き方を振り返れます。" },
+    "ko": { "description": "1~9로 가로세로 합을 맞춰 보세요. 90문제와 오늘의 문제에서 조합을 좁히고 풀이를 복기해요." },
+    "fr": { "description": "Croisez les sommes avec les chiffres de 1 à 9. Filtrez les combinaisons et revoyez le raisonnement sur 90 grilles et le défi du jour." },
+    "de": { "description": "Bilde mit 1–9 die passenden Summen. Filtere Kombinationen und prüfe den Lösungsweg in 90 Rätseln und der Tagesaufgabe." },
+    "es": { "description": "Cruza sumas con las cifras del 1 al 9. Filtra combinaciones y repasa la lógica en 90 puzles y el reto diario." },
+    "pt-BR": { "description": "Cruze somas com os números de 1 a 9. Filtre combinações e reveja o raciocínio em 90 desafios e no problema do dia." }
+  }
+}

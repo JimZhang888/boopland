@@ -4,39 +4,54 @@
   const t = (key, values) => I.t(`paperBridge.${key}`, values);
   const canvas = $('game'), scene = window.PaperBridgeScene.create(canvas, t), dialog = $('dialog');
   const storageKey = 'boopland-paper-bridge-v1';
-  const histories = { free: E.LEVELS.map(() => []), challenge: E.LEVELS.map(() => []) };
-  let saveData = { level: 0, designs: {}, freeDesigns: {}, stars: {}, best: {}, cleared: {}, mode: 'free' }, storageAvailable = true;
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && typeof saved === 'object') {
-      saveData.level = Number.isInteger(saved.level) && E.LEVELS[saved.level] ? saved.level : 0;
-      saveData.mode = saved.mode === 'challenge' ? 'challenge' : 'free';
-      E.LEVELS.forEach((level, i) => {
-        saveData.designs[i] = E.sanitizeDesign(level, saved.designs?.[i]);
-        saveData.freeDesigns[i] = E.sanitizeDesign(E.freeLevel(level), saved.freeDesigns?.[i]);
-        for (const mode of ['free', 'challenge']) {
-          const rules = mode === 'free' ? E.freeLevel(level) : level;
-          const history = saved.history?.[mode]?.[i];
-          if (Array.isArray(history)) {
-            histories[mode][i] = history.slice(-20).flatMap(snapshot => {
-              const valid = E.sanitizeDesign(rules, snapshot);
-              return Array.isArray(snapshot) && snapshot.length === valid.length ? [valid] : [];
+  const today = () => {
+    const date = new Date();
+    return [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+  };
+  const dailyIndex=E.LEVELS.length;
+  const levels=[...E.LEVELS,E.daily(today())];
+  const pages=()=>({free:levels.map(()=>[]),challenge:levels.map(()=>[])});
+  const histories=pages(), futures=pages(), books=pages();
+  const saveData = { level:0, designs:{}, freeDesigns:{}, stars:{}, best:{}, cleared:{}, mode:'free', day:levels[dailyIndex].day, books, history:histories, redo:futures };
+  let storageAvailable=true, recovered=false, saved;
+  try { saved=localStorage.getItem(storageKey); } catch { storageAvailable=false; }
+  try { saved=JSON.parse(saved); } catch { saved=null; recovered=true; }
+  if(saved && typeof saved==='object') {
+    saveData.level=Number.isInteger(saved.level)&&levels[saved.level]?saved.level:0;
+    saveData.mode=saved.mode==='challenge'?'challenge':'free';
+    levels.forEach((rules,i)=>{
+      if(rules.day && rules.day!==saved.day)return;
+      for(const mode of ['free','challenge']){
+        const policy=mode==='free'?E.freeLevel(rules):rules;
+        const key=mode==='free'?'freeDesigns':'designs';
+        const existing=saveData[key][i]=E.sanitizeDesign(policy,saved[key]?.[i]);
+        if(saved[key]?.[i]?.length && !existing.length) recovered=true;
+        for(const [field,store] of [['history',histories],['redo',futures]]) {
+          const list=saved[field]?.[mode]?.[i];
+          if(Array.isArray(list)) {
+            store[mode][i]=list.slice(-20).flatMap(snapshot=>{
+              const valid=E.sanitizeDesign(policy,snapshot);
+              return Array.isArray(snapshot)&&valid.length===snapshot.length?[valid]:[];
             });
-          } else {
-            const existing = mode === 'free' ? saveData.freeDesigns[i] : saveData.designs[i];
-            if (existing.length) histories[mode][i] = [existing.slice(0, -1)];
-          }
+          } else if(field==='history'&&existing.length)store[mode][i]=[existing.slice(0,-1)];
         }
-        saveData.stars[i] = Number.isInteger(saved.stars?.[i]) ? Math.max(0, Math.min(3, saved.stars[i])) : 0;
-        saveData.cleared[i] = saved.cleared?.[i] === true;
-        if (Number.isFinite(saved.best?.[i]) && saved.best[i] >= 0) saveData.best[i] = saved.best[i];
-      });
-    }
-  } catch { storageAvailable = false; }
+        for(let slot=0;slot<3;slot++){
+          const plan=E.sanitizeDesign(policy,saved.books?.[mode]?.[i]?.[slot]);
+          if(plan.length && (slot<2||E.connected(policy,plan)))books[mode][i][slot]=plan;
+        }
+      }
+      saveData.cleared[i]=saved.cleared?.[i]===true;
+      const stars=saved.stars?.[i], best=saved.best?.[i];
+      saveData.stars[i]=Number.isInteger(stars)&&stars>=1&&stars<=3?stars:0;
+      if(Number.isInteger(best)&&best>=(rules.right-rules.left)*1.5&&best<=rules.budget)saveData.best[i]=best;
+    });
+  }
+  saved=null;
+  let coaching=false, hint=null, diagnosis=null, search=null;
   const clone = value => JSON.parse(JSON.stringify(value));
   let buildMode = saveData.mode;
   const designStore = () => buildMode === 'free' ? saveData.freeDesigns : saveData.designs;
-  const activeLevel = index => buildMode === 'free' ? E.freeLevel(E.LEVELS[index]) : E.LEVELS[index];
+  const activeLevel = index => buildMode === 'free' ? E.freeLevel(levels[index]) : levels[index];
   let levelIndex = saveData.level, level = activeLevel(levelIndex), design = clone(designStore()[levelIndex] || []);
   let tool = 'road', selected = null, cursor = null, hoverEdge = -1, movePreview = null;
   let simulation = null, speed = 1, press = null, toastTimer = null, toastMessage = null, dialogMode = null;
@@ -47,10 +62,18 @@
 
   function persist() {
     saveData.level = levelIndex; designStore()[levelIndex] = clone(design); saveData.mode = buildMode; saveData.history = histories;
-    try { localStorage.setItem(storageKey, JSON.stringify(saveData)); }
-    catch { storageAvailable = false; }
+    try { localStorage.setItem(storageKey, JSON.stringify(saveData)); storageAvailable=true; }
+    catch {
+      // In a full store retain current work, plans and scores ahead of history.
+      try {
+        const trim=store=>Object.fromEntries(Object.entries(store).map(([mode,list])=>[mode,list.map((arr,i)=>arr.slice(i===levelIndex?-20:-2))]));
+        localStorage.setItem(storageKey,JSON.stringify({...saveData, history:trim(histories),redo:trim(futures)}));
+      } catch { if(storageAvailable)toast('noStorage'); storageAvailable=false; }
+    }
   }
   function remember() {
+    diagnosis=null;
+    futures[buildMode][levelIndex]=[];
     histories[buildMode][levelIndex].push(clone(design));
     if (histories[buildMode][levelIndex].length > 20) histories[buildMode][levelIndex].shift();
   }
@@ -61,17 +84,53 @@
   }
   function setInstruction() {
     $('instruction').textContent = t(simulation ? 'testHint' : tool === 'move' ? selected ? 'moveEnd' : 'moveHint' : tool === 'erase' ? 'eraseHint' : selected ? 'drawEnd' : 'drawStart');
+    if(!simulation&&!selected&&tool==='road'&&!design.length)$('instruction').textContent=t('firstStroke');
+    if(!simulation&&!selected&&design.length&&tool==='road'&&level.zones)$('instruction').textContent=t('rules'+level.district);
+    if(!simulation&&!selected&&coaching&&hint)$('instruction').textContent=hintText();
+    $('redo').disabled=!futures[buildMode][levelIndex].length;
     $('undo').disabled = !selected && !histories[buildMode][levelIndex].length;
     $('clear').disabled = !design.length && !selected && !simulation;
   }
+  const book=()=>books[buildMode][levelIndex];
+  const nameOf=()=>t('level'+(level.index??levelIndex));
+  function hintText() {
+    return t(hint.remove?'takeOut':'putIn',{material:t(hint.edge.type),cost:E.cost(hint.edge),count:hint.count});
+  }
+  function refreshGuide(){
+    hint=coaching&&!simulation?E.repair(level,design):null;
+    $('coach').hidden=!!simulation;
+    $('guide').setAttribute('aria-pressed',String(coaching));
+    $('guide').querySelector('span').textContent=t(coaching?'endGuide':'guide');
+    $('apply').hidden=!hint;
+    if(hint)$('apply').textContent=t('apply')+' · '+hint.count;
+    if(coaching&&!hint&&!simulation){coaching=false;$('guide').setAttribute('aria-pressed','false');$('guide').querySelector('span').textContent=t('guide');toast('ready');}
+  }
+  function toggleGuide(){
+    cancelPointer();selected=null;cursor=null;movePreview=null;coaching=!coaching;
+    if(coaching){tool='road';$('toast').hidden=true;toastMessage=null;}
+    sync();
+  }
+  function applyStep(){
+    if(!hint||simulation)return;
+    const {edge,remove}=hint;
+    if(!remove&&E.validate(level,design,edge))return;
+    cancelPointer();selected=null;cursor=null;movePreview=null;hoverEdge=-1;
+    remember(); design=remove?design.filter(e=>e!==edge):design.concat(edge);
+    persist();sync();
+  }
   function sync() {
+    refreshGuide();
+    $('daily').setAttribute('aria-pressed',String(!!level.day));
+    $('daily').disabled=!!simulation;
+    $('plans').disabled=!!simulation;
     const used = E.usage(design), testing = !!simulation;
     document.title = t('pageTitle');
-    $('level-number').textContent = String(levelIndex + 1).padStart(2, '0');
-    $('chapter').textContent = t('chapter', { n: levelIndex + 1, total: E.LEVELS.length });
-    $('level-name').textContent = t(`level${levelIndex}`);
-    $('load-label').textContent = t('load', { value: E.testLoads(level).join(' → ') });
-    $('mission').textContent = mission(level);
+    $('level-number').textContent = level.day?'☼':String(levelIndex + 1).padStart(2, '0');
+    $('chapter').textContent = level.day?level.day:t('chapter', { n: levelIndex + 1, total: E.LEVELS.length });
+    $('level-name').textContent = nameOf();
+    $('load-label').textContent = level.share ? loadInfo(level) : t('load', { value: E.testLoads(level).join(' → ') });
+    $('mission').textContent = mission(level) + (level.share?' · '+loadInfo(level):'');
+    $('load-label').hidden=!!level.share;
     $('mode').textContent = t(testing ? simulation.status === 'running' ? 'testing' : 'finished' : level.sandbox ? 'freeBuild' : 'challenge');
     $('spent').textContent = used.spent.toLocaleString(I.language);
     $('budget-total').textContent = level.sandbox ? '' : ` / ${level.budget.toLocaleString(I.language)}`;
@@ -81,7 +140,7 @@
     document.querySelector('.budget-track').hidden = !!level.sandbox;
     $('budget-fill').style.width = `${used.spent / level.budget * 100}%`;
     $('budget-fill').style.background = used.spent > level.budget * .85 ? '#b39b67' : '#8c9b76';
-    $('budget-note').textContent = level.sandbox ? t('freeBudget') : t('budgetNote', { value: (level.budget - used.spent).toLocaleString(I.language) });
+    $('budget-note').textContent = level.sandbox ? t('freeBudget') : t('budgetNote', { value: (level.budget - used.spent).toLocaleString(I.language) })+' · ★ ≤ '+Math.floor(level.budget*.85);
     document.querySelectorAll('[data-tool]').forEach(button => {
       const material = button.dataset.tool, remaining = level.limits[material] - used.counts[material];
       button.classList.toggle('selected', tool === material); button.setAttribute('aria-pressed', String(tool === material));
@@ -90,7 +149,7 @@
       button.classList.toggle('empty', remaining === 0);
     });
     $('material-info').textContent = t(tool === 'move' ? 'moveHint' : tool === 'erase' ? 'eraseHint' : `${tool}Info`);
-    $('level-tip').textContent = t(levelIndex < 6 ? `tip${levelIndex}` : level.style === 'cable' ? 'tipWind' : level.style === 'hybrid' ? 'tipHeavy' : 'tipRepeat');
+    $('level-tip').textContent = level.zones?t('rules'+level.district):t(levelIndex < 6 ? `tip${levelIndex}` : level.style === 'cable' ? 'tipWind' : level.style === 'hybrid' ? 'tipHeavy' : 'tipRepeat');
     $('erase').disabled = testing;
     $('erase').setAttribute('aria-pressed', String(tool === 'erase'));
     $('move').disabled = testing; $('move').setAttribute('aria-pressed', String(tool === 'move'));
@@ -111,6 +170,10 @@
     $('stress-value').textContent = t('stress', { value: Math.round(simulation.maxStress * 100) });
     $('stress-value').style.color = simulation.maxStress > .85 ? '#a36751' : '';
   }
+  function loadInfo(rules) {
+    return [rules.freight.length?t('cargo')+' +'+rules.freight.reduce((n,f)=>n+f.weight,0)+' t':'',
+      rules.share!==.5?t('axles')+' '+Math.round((1-rules.share)*100)+'/'+Math.round(rules.share*100)+'%':''].filter(Boolean).join(' · ')||t('blockedShort');
+  }
   function mission(rules) {
     return t('mission', { span: (rules.right - rules.left) / E.GRID, rounds: E.testLoads(rules).length, mass: Math.max(...E.testLoads(rules)), wind: t(!rules.wind ? 'windCalm' : rules.wind < 30 ? 'windBreeze' : 'windGust') });
   }
@@ -124,12 +187,17 @@
     const world = scene.toWorld(event.clientX, event.clientY);
     const point = E.snap(world);
     const candidates = E.anchors(level).concat(design.flatMap(e => [e.a, e.b]));
-    let nearest = null, best = Math.min(18, 10 / scene.scale);
+    let nearest = null, best = Math.min(26, Math.max(16,(event.pointerType==='touch'?16:12)/scene.scale));
+    // Give fixed pins a larger target from outside the drawing area while
+    // keeping every adjacent grid position individually selectable.
+    if(!allowedPoint(point))best=Math.min(44,20/scene.scale);
     for (const candidate of candidates) {
       const distance = E.distance(world, candidate);
       if (distance < best) { best = distance; nearest = candidate; }
     }
-    return nearest ? { x: nearest.x, y: nearest.y } : point;
+    if(nearest)return {x:nearest.x,y:nearest.y};
+    if(cursor&&press&&E.distance(cursor,world)<23)return {...cursor};
+    return point;
   }
   function distanceToEdge(p, e) {
     const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
@@ -165,8 +233,13 @@
     if (E.distance(a, b) < 1) { selected = null; setInstruction(); return; }
     const edge = { type: tool, a: { ...a }, b: { ...b } };
     const planned = E.planConnection(level, design, edge);
-    if (planned.error) { reportError(planned.error); return; }
+    if (planned.error) { reportError(planned.error); selected=null;setInstruction();return; }
     remember(); design.push(...planned.pieces); selected = null; persist(); sync();
+    if(coaching)return;
+    if(level.zones&&tool==='road'&&E.connected(level,design)){$('instruction').textContent=t('rules'+level.district);return;}
+    if(tool==='road'&&E.connected(level,design)&&design.every(e=>e.type==='road')){
+      $('instruction').textContent=t(level.limits.wood===0?'tip2':'braceNow');return;
+    }
     $('instruction').textContent = t(planned.pieces.length > 1 ? 'membersAdded' : 'memberAdded', { material: t(tool), count: planned.pieces.length, cost: E.usage(planned.pieces).spent });
   }
   function selectPoint(p) {
@@ -176,6 +249,7 @@
       else { selected = movablePoint(p); setInstruction(); }
       return;
     }
+    if (E.obstructed(level,p,p)) { toast('blocked');return; }
     if (!allowedPoint(p)) { toast('bounds'); return; }
     if (selected) join(selected, p);
     else { selected = p; setInstruction(); }
@@ -184,10 +258,21 @@
     if (selected || press) { cancelPointer(); selected = null; movePreview = null; sync(); return; }
     if (!histories[buildMode][levelIndex].length) return;
     if (simulation) returnToBuild();
+    diagnosis=null; futures[buildMode][levelIndex].push(clone(design));
     design = histories[buildMode][levelIndex].pop(); cursor = null; hoverEdge = -1; persist(); sync();
     toast('undone');
   }
+  function redo(){
+    if(!futures[buildMode][levelIndex].length)return;
+    if(simulation)returnToBuild();
+    cancelPointer();selected=null;movePreview=null;diagnosis=null;
+    histories[buildMode][levelIndex].push(clone(design));
+    if(histories[buildMode][levelIndex].length>20)histories[buildMode][levelIndex].shift();
+    design=futures[buildMode][levelIndex].pop();cursor=null;hoverEdge=-1;
+    persist();sync();toast('redone');
+  }
   function restart() {
+    coaching=false;diagnosis=null;
     cancelPointer();
     if (design.length) remember();
     simulation = null; resultShown = false; selected = null; cursor = null; movePreview = null; hoverEdge = -1; speed = 1; tool = 'road';
@@ -197,9 +282,10 @@
     if (simulation) { returnToBuild(); return; }
     if (!E.connected(level, design)) { toast('checkRoad'); return; }
     selected = null; movePreview = null; cursor = null; hoverEdge = -1; press = null; speed = 1; resultShown = false;
-    persist(); simulation = E.createSimulation(level, design); lastTime = 0; sync();
+    coaching=false;diagnosis=null;$('toast').hidden=true;toastMessage=null; persist(); simulation = E.createSimulation(level, design); lastTime = 0; sync();
   }
   function returnToBuild() {
+    diagnosis=simulation?.firstBreak?.index??null;
     simulation = null; resultShown = false; selected = null; cursor = null; speed = 1;
     closeDialog(); sync();
   }
@@ -208,14 +294,28 @@
     simulation.paused = force === undefined ? !simulation.paused : force;
     lastTime = 0; sync();
   }
-  function loadLevel(index) {
-    persist(); levelIndex = index; level = activeLevel(index); design = clone(designStore()[index] || []);
+  function enterDaily(){
+    if(simulation)return;
+    const day=today();
+    if(day!==levels[dailyIndex].day){
+      persist();levels[dailyIndex]=E.daily(day);saveData.day=day;
+      for(const store of [histories,futures,books]) for(const mode of ['free','challenge'])store[mode][dailyIndex]=[];
+      for(const store of ['designs','freeDesigns','stars','best','cleared'])delete saveData[store][dailyIndex];
+      if(levelIndex===dailyIndex)design=[];
+    }
+    persist();buildMode='challenge';
+    loadLevel(dailyIndex,false);
+    toast('dailyNote');
+  }
+  function loadLevel(index,save=true) {
+    coaching=false;diagnosis=null;cancelPointer();
+    if(save)persist(); levelIndex = index; level = activeLevel(index); design = clone(designStore()[index] || []);
     simulation = null; resultShown = false; selected = null; movePreview = null; cursor = null; hoverEdge = -1; tool = 'road'; press = null;
     closeDialog(); $('toast').hidden = true; toastMessage = null; persist(); sync();
   }
   function switchBuildMode() {
     if (simulation) return;
-    persist(); buildMode = buildMode === 'free' ? 'challenge' : 'free';
+    coaching=false;diagnosis=null; persist(); buildMode = buildMode === 'free' ? 'challenge' : 'free';
     level = activeLevel(levelIndex); design = clone(designStore()[levelIndex] || []);
     cancelPointer(); selected = null; movePreview = null; cursor = null; hoverEdge = -1; tool = 'road';
     persist(); sync(); toast(level.sandbox ? 'freeModeNote' : 'challengeModeNote');
@@ -254,13 +354,133 @@
   }
   function title(content, className) { const h = create('h2', className, content); h.id = 'dialog-title'; return h; }
   function openDialog(mode) {
-    dialogMode = mode;
+    cancelPointer(); search=null; dialogMode = mode; dialog.dataset.mode=mode;
     if (simulation?.status === 'running') pause(true);
-    renderDialog(); if (!dialog.open) dialog.showModal();
+    renderDialog(); if (!dialog.open) dialog.showModal(); dialog.scrollTop=0;
   }
-  function closeDialog() { if (dialog.open) dialog.close(); dialogMode = null; }
+  function closeDialog() { search=null; if (dialog.open) dialog.close(); dialogMode = null; }
+  // A miniature always uses undeformed coordinates so that a failed joint
+  // can be located again in the editor, even if its pieces have fallen away.
+  function miniature(edges,focus=-1,sim=null) {
+    const sheet=create('canvas','miniature');
+    sheet.width=780;sheet.height=258;
+    const c=sheet.getContext('2d'), k=Math.min(710/(level.right-level.left),.94);
+    const ys=edges.flatMap(e=>[e.a.y,e.b.y]).concat(E.DECK);
+    const sy=Math.min(k,210/(Math.max(...ys)-Math.min(...ys)||1));
+    c.translate(390-k*480,129-sy*(Math.max(...ys)+Math.min(...ys))/2);
+    c.lineCap='round';
+    for(const [i,e] of edges.entries()){
+      const stress=sim?.edges[i].peak;
+      c.strokeStyle=sim?(stress>.83?'#bf6550':stress>.56?'#d3a348':'#68855a'):e.type==='road'?'#97632c':e.type==='wood'?'#bc905b':'#567d82';
+      c.lineWidth=e.type==='road'?8:4;
+      c.beginPath();c.moveTo(k*e.a.x,sy*e.a.y);c.lineTo(k*e.b.x,sy*e.b.y);c.stroke();
+    }
+    for(const a of E.anchors(level)){
+      c.beginPath();c.arc(k*a.x,sy*a.y,8,0,Math.PI*2);c.fillStyle='#f8da96';c.fill();c.lineWidth=3;c.strokeStyle='#67533e';c.stroke();
+    }
+    if(edges[focus]){
+      const {a,b}=edges[focus];
+      c.beginPath();c.arc(k*(a.x+b.x)/2,sy*(a.y+b.y)/2,20,0,Math.PI*2);
+      c.fillStyle='#d8734125';c.fill();c.strokeStyle='#af442c';c.lineWidth=4;c.stroke();
+    }
+    return sheet;
+  }
+  function restore(edges) {
+    remember();design=clone(edges);
+    coaching=false;selected=null;cursor=null;movePreview=null;hoverEdge=-1;tool='road';
+    closeDialog();persist();sync();
+  }
+  function renderPlans(content){
+    content.append(title(t('plans')+' · '+nameOf()),create('p','',t(storageAvailable?'planNote':'noStorage')));
+    const list=create('section','album');
+    ['A','B',t('bestPlan')].forEach((label,i)=>{
+      const item=create('div','plan');
+      const edges=book()[i], val=edges?E.usage(edges).spent:0, diff=E.usage(design).spent-val;
+      const info=create('div','plan-detail');
+      info.append(create('strong','',label),create('span','',edges?t('spent')+' '+val+'  ('+(diff>0?'−':diff<0?'+':'')+Math.abs(diff)+')':'—'));
+      const row=create('div','plan-actions');
+      if(i<2){
+        const save=action(t(edges?'replace':'savePlan'),()=>{
+          if(edges && save.dataset.confirm!=='yes'){save.dataset.confirm='yes';save.textContent=t('confirmPlan');return;}
+          book()[i]=clone(design);persist();renderDialog();
+        });
+        save.disabled=!design.length;row.append(save);
+      }
+      if(edges)row.append(action(t('restore'),()=>restore(edges)));
+      info.append(row);item.append(edges?miniature(edges):create('div','empty-plan','✎'),info);list.append(item);
+    });
+    content.append(list);
+    const other=level.sandbox?saveData.designs[levelIndex]:saveData.freeDesigns[levelIndex];
+    if(other?.length){
+      const valid=E.sanitizeDesign(level,other);
+      const transfer=action(t('copyOther'),()=>restore(valid));
+      transfer.disabled=!valid.length;transfer.className='daily-card';content.append(transfer);
+      if(!valid.length)content.append(create('p','',t('cannotFit')));
+    }
+  }
+  function report(content,won){
+    const sim=simulation, mark=sim.firstBreak||sim.critical;
+    if(!mark)return;
+    const edge=design[mark.index], mass=sim.loads[mark.wave];
+    const report=create('div','report');
+    report.append(miniature(design,mark.index,sim));
+    const values={material:t(edge.type),mass,span:((edge.a.x+edge.b.x-2*level.left)/80).toFixed(1),stress:Math.round(mark.stress*100)};
+    report.append(create('b','',t(sim.firstBreak?'fracture':'peakAt',values)));
+    const peaks=create('div','peaks');
+    sim.peaks.forEach((peak,i)=>{
+      const label=create('span','',sim.loads[i]+' t · '+Math.round(peak*100)+'%');
+      label.style.setProperty('--fill',Math.min(peak*100,100)+'%');
+      if(peak>.83)label.className='hot';
+      peaks.append(label);
+    });
+    report.append(peaks);content.append(report);
+    if(!won){
+      const key=level.zones?'rules'+level.district:level.style==='cable'?'tip2':edge.type==='wood'?'tip1':edge.type==='rope'?'tipHeavy':'braceNow';
+      content.append(create('p','',t(key)));
+      return;
+    }
+    const best=level.sandbox?E.usage(book()[2]).spent:saveData.best[levelIndex];
+    content.append(create('p','best-line',t('bestCost',{value:best})+(level.sandbox?'':' · ★ ≤ '+Math.floor(level.budget*.85))));
+    if(design.some(e=>e.type!=='road')){
+      const economy=action(t('trim'),()=>economize(report,economy));
+      economy.className='economy'; report.append(economy);
+    }
+  }
+  // Compare a few low-utilisation members under the full original sequence.
+  // Yield after short physics slices so the notebook stays interactive.
+  function economize(report,button) {
+    const candidates=simulation.edges.map((e,i)=>({i,e})).filter(o=>o.e.type!=='road')
+      .sort((a,b)=>a.e.peak-b.e.peak).slice(0,4);
+    const run=search={};
+    button.disabled=true;button.textContent=t('checking');
+    let trial, bridge, index=0;
+    function batch(){
+      if(search!==run||!button.isConnected||!dialog.open)return;
+      const start=performance.now();
+      do {
+        if(!trial){
+          if(index===candidates.length){button.textContent=t('noTrim');return;}
+          const cut=candidates[index++].i;
+          bridge=design.filter((_,i)=>i!==cut);trial=E.createSimulation(level,bridge);
+        }
+        E.advance(trial,.1);
+        if(trial.status!=='running'){
+          if(trial.status==='won'&&trial.broken<=simulation.broken){
+            const saved=E.usage(design).spent-E.usage(bridge).spent;
+            report.querySelector('canvas').replaceWith(miniature(design,candidates[index-1].i));
+            button.replaceWith(action(t('useTrim',{cost:saved}),()=>{returnToBuild();restore(bridge);toast('ready');}));
+            return;
+          }
+          trial=null;
+        }
+      } while(performance.now()-start<8);
+      requestAnimationFrame(batch);
+    }
+    requestAnimationFrame(batch);
+  }
   function renderDialog() {
     const content = $('dialog-content'); content.replaceChildren();
+    if(dialogMode==='plans'){renderPlans(content);return;}
     if (dialogMode === 'help') {
       content.append(title(t('helpTitle')));
       const illustration = create('img', 'handbook-cover');
@@ -273,11 +493,16 @@
         copy.append(create('b','',t(`help${name}`)),document.createTextNode(t(`help${name}Text`)));
         row.append(create('span','',`0${i+1}`),copy);steps.append(row);
       });
-      content.append(steps,create('p','',t('campaignHelp',{total:E.LEVELS.length,chapters:Math.ceil(E.LEVELS.length/6),stars:E.LEVELS.length*3})),create('p','help-foot',t('helpKeys')),create('p','star-rules',t(level.sandbox?'freeModeNote':'starRules')));
+      content.append(steps,create('p','',t('features')),create('p','',t('guideNote')),create('p','',t('campaignHelp',{total:E.LEVELS.length,chapters:Math.ceil(E.LEVELS.length/6),stars:E.LEVELS.length*3})),create('p','help-foot',t('helpKeys')),create('p','star-rules',t(level.sandbox?'freeModeNote':'starRules')));
       const actions=create('div','dialog-actions');actions.append(action(t('gotIt'),closeDialog,true));content.append(actions);
     } else if (dialogMode === 'levels') {
       const cleared = E.LEVELS.filter((_, i) => level.sandbox ? saveData.cleared[i] : saveData.stars[i] > 0).length;
-      content.append(title(t('levels')),create('p','campaign-summary',t('campaignProgress',{value:cleared,total:E.LEVELS.length})),create('p','',level.sandbox?t('freeModeNote'):t('totalStars',{value:Object.values(saveData.stars).reduce((a,b)=>a+b,0),total:E.LEVELS.length*3})));
+      content.append(title(t('levels')),create('p','campaign-summary',t('campaignProgress',{value:cleared,total:E.LEVELS.length})),create('p','',level.sandbox?t('freeModeNote'):t('totalStars',{value:E.LEVELS.reduce((n,_,i)=>n+(saveData.stars[i]||0),0),total:E.LEVELS.length*3})));
+      const jumps=create('div','chapter-jump');
+      for(let i=0;i<levels.length-1;i+=6)jumps.append(action(String(i+1),()=>content.querySelectorAll('.chapter-heading')[i/6].scrollIntoView({block:'start'})));
+      content.append(jumps);
+      const daily=action(t('daily')+' · '+today()+'  '+(saveData.day===today()?'★'.repeat(saveData.stars[dailyIndex]||0):''),()=>{if(simulation)returnToBuild();enterDaily();});
+      daily.className='daily-card';content.append(daily);
       let grid;
       E.LEVELS.forEach((rules,i)=>{
         if(i%6===0) {
@@ -294,17 +519,22 @@
     } else if (dialogMode === 'result' && simulation) {
       const won=simulation.status==='won', stars=E.stars(level,design,simulation);
       content.append(create('div',`result-art${won?'':' result-fail'}`,won?level.sandbox?'✓':'★'.repeat(stars)+'☆'.repeat(3-stars):'⌁'),title(t(won?'won':'lost'),'result-title'));
-      const allCleared=E.LEVELS.every((_,i)=>level.sandbox?saveData.cleared[i]:saveData.stars[i]>0);
-      content.append(create('p','result-message',t(won?allCleared?'allDone':level.sandbox?'freeWon':'wonText':simulation.reason,{total:E.LEVELS.length})));
+      const allCleared=!level.day&&E.LEVELS.every((_,i)=>level.sandbox?saveData.cleared[i]:saveData.stars[i]>0);
+      const message=won&&allCleared&&!level.sandbox
+        ? t('campaignProgress',{value:E.LEVELS.length,total:E.LEVELS.length})+' · '+t('totalStars',{value:E.LEVELS.reduce((n,_,i)=>n+(saveData.stars[i]||0),0),total:E.LEVELS.length*3})
+        : t(won?allCleared?'allDone':level.sandbox?'freeWon':'wonText':simulation.reason,{total:E.LEVELS.length});
+      content.append(create('p','result-message',message));
       content.append(create('p','result-message',t('roundsComplete',{value:simulation.completed,total:simulation.loads.length})));
       const stats=create('div','result-stat');
       for(const [label,value] of [['spent',E.usage(design).spent],['breakCount',simulation.broken]]) {
         const stat=create('span');stat.append(document.createTextNode(`${t(label)}  `),create('b','',String(value)));stats.append(stat);
       }
+      report(content,won);
       content.append(stats,create('p','star-rules',t(level.sandbox?'freeModeNote':'starRules')));
       const actions=create('div','dialog-actions');
-      actions.append(action(t(won?'improve':'edit'),returnToBuild,!won));
+      actions.append(action(t(won?'improve':'edit'),returnToBuild));
       actions.append(action(t('restart'),restart));
+      if(!won)actions.append(action(t('guide'),()=>{returnToBuild();toggleGuide();},true));
       if(won) actions.append(action(t(levelIndex<E.LEVELS.length-1?'next':'levels'),()=>levelIndex<E.LEVELS.length-1?loadLevel(levelIndex+1):openDialog('levels'),true));
       content.append(actions);
     }
@@ -312,6 +542,7 @@
   function complete() {
     if(resultShown||!simulation)return;resultShown=true;
     if(simulation.status==='won') {
+      if(!book()[2]||E.usage(design).spent<E.usage(book()[2]).spent)book()[2]=clone(design);
       if(level.sandbox)saveData.cleared[levelIndex]=true;
       else {
         saveData.stars[levelIndex]=Math.max(saveData.stars[levelIndex]||0,E.stars(level,design,simulation));
@@ -322,13 +553,13 @@
     sync();openDialog('result');
   }
   canvas.addEventListener('pointerdown',event=>{
-    if(event.button!==0||simulation||press)return;
+    if(event.button!==0||simulation||press||!event.isPrimary)return;
     event.preventDefault();canvas.focus({preventScroll:true});keyboard=false;
-    cursor=pointAt(event);press={id:event.pointerId,p:{...cursor},x:event.clientX,y:event.clientY,dragged:false,hadSelection:!!selected};
+    cursor=pointAt(event);press={touch:event.pointerType==='touch',id:event.pointerId,p:{...cursor},x:event.clientX,y:event.clientY,dragged:false,hadSelection:!!selected};
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove',event=>{
-    if(simulation)return;
+    if(simulation||(press&&press.id!==event.pointerId)||!event.isPrimary)return;
     cursor=pointAt(event);keyboard=false;
     if(tool==='erase')hoverEdge=edgeAt(scene.toWorld(event.clientX,event.clientY));
     if(press&&press.id===event.pointerId&&Math.hypot(event.clientX-press.x,event.clientY-press.y)>7){
@@ -339,7 +570,7 @@
       }
     }
     previewMove();
-    setInstruction();
+    if(selected||press)setInstruction();
   });
   canvas.addEventListener('pointerup',event=>{
     if(!press||press.id!==event.pointerId)return;
@@ -360,22 +591,26 @@
   document.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>chooseTool(button.dataset.tool)));
   $('erase').addEventListener('click',()=>chooseTool(tool==='erase'?'road':'erase'));
   $('move').addEventListener('click',()=>chooseTool(tool==='move'?'road':'move'));
-  bindRecovery($('undo'),undo);
+  bindRecovery($('undo'),undo);bindRecovery($('redo'),redo);
+  $('guide').addEventListener('click',toggleGuide);
+  $('apply').addEventListener('click',applyStep);
+  $('plans').addEventListener('click',()=>openDialog('plans'));
+  $('daily').addEventListener('click',enterDaily);
   bindRecovery($('clear'),restart);
   $('build-mode').addEventListener('click',switchBuildMode);
   $('test').addEventListener('click',startTest);
   $('pause').addEventListener('click',()=>pause());$('resume').addEventListener('click',()=>pause(false));
-  $('speed').addEventListener('click',()=>{speed=speed===1?2:1;sync();});
+  $('speed').addEventListener('click',()=>{speed=speed===16?1:speed*2;sync();});
   $('levels').addEventListener('click',()=>openDialog('levels'));
   $('help').addEventListener('click',()=>openDialog('help'));
   $('close-dialog').addEventListener('click',closeDialog);
-  dialog.addEventListener('close',()=>{dialogMode=null;});
+  dialog.addEventListener('close',()=>{if(!dialog.open){dialogMode=null;search=null;}});
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();}});
   window.addEventListener('keydown',event=>{
     if(dialog.open||event.altKey||event.repeat)return;
     const interactive=event.target.closest('button,a,input,select,textarea');
     if(event.key==='Escape') {event.preventDefault();if(selected||press){cancelPointer();selected=null;movePreview=null;setInstruction();}else if(simulation)pause();return;}
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();undo();return;}
+    if((event.ctrlKey||event.metaKey)&&['y','z'].includes(event.key.toLowerCase())){event.preventDefault();if(event.shiftKey||event.key.toLowerCase()==='y')redo();else undo();return;}
     if(event.ctrlKey||event.metaKey)return;
     if(event.code==='Space'&&!interactive){event.preventDefault();if(simulation?.status==='running')pause();else if(simulation)returnToBuild();else startTest();return;}
     if(simulation)return;
@@ -406,12 +641,12 @@
   function frame(now){
     const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
     if(simulation?.status==='running'&&!simulation.paused){
-      E.advance(simulation,dt*speed);uiTime+=dt;
+      for(let i=0;i<speed&&simulation.status==='running';i++)E.advance(simulation,dt);uiTime+=dt;
       if(uiTime>.08){updateTestHud();uiTime=0;}
       if(simulation.status!=='running')complete();
     }
-    scene.draw({level,design:movePreview?.design||design,simulation,selected,cursor,tool,hoverEdge,moveError:movePreview?.error,time:now/1000,reduced,keyboard});
+    scene.draw({level,hint,diagnosis,touch:press?.touch,design:movePreview?.design||design,simulation,selected,cursor,tool,hoverEdge,moveError:movePreview?.error,time:now/1000,reduced,keyboard});
     animation=document.hidden?0:requestAnimationFrame(frame);
   }
-  sync();animation=requestAnimationFrame(frame);
+  sync();if(!storageAvailable||recovered)toast(storageAvailable?'recovered':'noStorage');animation=requestAnimationFrame(frame);
 })();

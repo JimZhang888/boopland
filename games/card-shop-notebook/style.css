@@ -93,3 +93,156 @@
 .modal-body .goal-option.selected {background:#e3f0d7}
 
 .summary-grid .summary-item {background:linear-gradient(#fff8e7ed,#faf0daed),url(counter.webp) center/cover;border-bottom:1px dashed #b69a77}
+
+/* Shop notebook, second edition */
+html body, body .modal, body button.primary:enabled:not(.paused) {background-image:url("../../assets/game-grain.svg")}
+.game-shell,.modal-wrap {padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.topbar h1 {font-size:clamp(16px,2.3vw,26px)}
+#club,.receipt,.intro,.program,.goal-option strong,.trade-cards,.offers button {display:flex;align-items:center;gap:10px}
+#club {padding:1px 10px 1px 4px;white-space:nowrap;background-color:#fff3d9;border-color:#bf9673}
+#club.ready {background-color:#deebcf;border-color:#69834c}
+#club svg {width:36px;height:36px}
+.intro {margin-bottom:12px;gap:20px}
+.intro h3 {font-size:1.5em;margin-bottom:4px}
+.modal-body .welcome-banner {width:36%;margin:0;border:none;mix-blend-mode:multiply}
+.goal-options {grid-template-columns:1fr;gap:8px}
+.goal-option {display:grid;grid-template-columns:32% 1fr;align-items:center;padding:8px 12px;border-color:#cbbda4}
+.goal-option strong svg {width:44px;height:44px;flex-shrink:0}
+.goal-option span {font-size:.9rem}
+.goal-option.selected {border-color:var(--green)}
+.goal-option.selected strong:after {content:"✓"}
+.modal-body h3 {overflow-wrap:anywhere}
+.modal-wrap {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.modal,.program>div,.modal-footer>* {min-width:0;overflow-wrap:anywhere}
+.program {padding:10px 0;border-block:1px dashed var(--pencil-edge);margin-bottom:12px}
+.program>div {flex:1;line-height:1.45}
+.program strong {display:block}
+.program svg,.receipt svg {flex:none;width:66px;height:66px}
+.program button {max-width:26%}
+.receipt {padding-block:4px 12px}
+.receipt strong {font-size:1.45rem}
+.receipt svg {animation:print .3s ease-out both}
+.faces,.offers {display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.faces>div {display:grid;text-align:center;border-radius:5px;background:#f6eedf;padding:5px 0;line-height:1.5}
+.faces img,.trade-cards img {width:100%;mix-blend-mode:multiply}
+.faces .here {background:#e3ecd1;outline:1px dashed #94885f}
+.faces span {color:#954431}
+.offers {grid-template-columns:1fr 1fr}
+.offers button {text-align:left;padding:4px;font-size:.85rem;overflow-wrap:anywhere;min-width:0}
+.offers button svg {width:52px;flex:none}
+.trade-cards {margin-bottom:15px}
+.trade-cards img {max-width:25%}
+.trade-cards svg {width:21%;flex:none;transform:rotate(-4deg)}
+.summary-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.shelf-choices .set-icon {border:none;width:30px;height:40px;background:transparent!important;transform:rotate(-5deg)}
+.set-icon:after {content:none}
+.shelf-choice {min-height:0;gap:1px;padding:4px 1px}
+.shelf-choice.selected {background-color:#fff7d4}
+.shelf-choice .set-name {white-space:normal;line-height:1.1;overflow-wrap:anywhere}
+.shelf-choice.locked .set-icon {filter:grayscale(.7);opacity:.7}
+.shop-scene {--shelf-space:115px}
+.shop-scene .scene-illustration {background:#f9eed7}
+.shop-scene .scene-illustration>svg {display:block}
+.shop-scene .trend-note,.shop-scene .guest-note {border-radius:4px 10px 5px 8px;background-color:#fffcf1}
+.shop-scene .guest-note {border-radius:16px 16px 16px 2px;line-height:1.25}
+.price-row .price-value {padding:1px;background-color:#faf1df;border:1px dashed #c6a17a;line-height:1.1;min-width:0;font-size:1rem}
+.price-row .price-value:hover {background:#f4e6ce}
+.product-actions button {background:#eff2e3}
+.chance {font-weight:600}
+.exchange {color:#863d26;border-color:#b68660;background:#fff1d4}
+.sale-stamp {position:absolute;left:49%;bottom:var(--shelf-space);transform:translate(-50%,-10%);padding:3px 12px;background:#fff5d8;font-size:1.15rem;white-space:nowrap;border:2px double #ac5738;border-radius:14px 4px;color:#914327;font-weight:700;animation:fly 1.45s ease-out both}
+.arrive .visitor {animation:arrive .35s ease-out}
+.pack-cards>div {animation:turn .36s ease-out both}
+.pack-cards>div:nth-child(2) {animation-delay:.07s}
+.pack-cards>div:nth-child(3) {animation-delay:.14s}
+@keyframes turn {from{transform:perspective(400px) rotateY(90deg) translateY(12px);opacity:0}}
+@keyframes arrive {from{transform:translate(12px,6px);opacity:.6}}
+@keyframes print {from{transform:rotate(20deg) scale(1.5);opacity:.4}}
+@keyframes fly {0%{transform:translate(-50%,0) scale(.85)}70%{opacity:1}100%{transform:translate(-50%,-95%);opacity:0}}
+@media(min-width:901px) and (min-height:700px) {
+  .game-shell {padding-inline:24px}
+  .notebook {grid-template-rows:52px minmax(0,1fr)}
+  .notebook .tabs {background:#f7efdd}
+  .panel-content {padding:clamp(14px,2.3vh,26px)}
+  .product {height:100%;display:flex;flex-direction:column;justify-content:space-evenly}
+  .product-heading {gap:24px;margin:0}
+  .product-heading h3 {font-size:1.65rem}
+  .product-heading p {font-size:1.04rem}
+  .product-art {width:clamp(70px,11vh,115px)}
+  .product-actions button,.actionbar button,.tabs button {font-size:1rem}
+  .chance,.secondary-row,.inventory-row,.price-row {margin:3px 0}
+  .product-actions button,.price-row button {min-height:50px}
+  .shelf-choice {display:grid;grid-template-columns:34% 1fr;grid-template-rows:auto auto;align-content:center;min-height:85px;padding:5px;font-size:.9rem}
+  .shelf-choice .set-icon {grid-row:1/3;width:100%;height:auto}
+  .shelf-choice .set-icon svg {max-height:68px}
+  .stat {flex-direction:row;align-items:center;gap:14px;justify-content:flex-start}
+  .stat strong,.stat.daystat strong {font-size:1.38rem;white-space:nowrap}
+  .stat span {font-size:.95rem}
+  .phase-label small {font-size:.9rem}
+}
+@media(max-width:750px),(max-height:500px) {
+  .shop-scene {--shelf-space:68px}
+  .topbar {gap:5px}
+  .topbar .back {max-width:26%}
+  .topbar h1 {font-size:.95rem}
+  #club {gap:3px;font-size:.76rem;padding:2px 6px}
+  #club svg {width:26px;height:26px}
+  .intro {gap:8px;line-height:1.35}
+  .intro h3 {font-size:1.12em}
+  .intro p {font-size:.81rem}
+  .goal-option {display:flex;align-items:stretch;padding:5px 8px;gap:2px}
+  .goal-option strong {font-size:.86rem}
+  .goal-option strong svg {width:25px;height:25px}
+  .goal-option span {font-size:.76rem}
+  .program {font-size:.8rem;gap:6px}
+  .program button {font-size:.76rem;padding:4px}
+  .program svg {width:36px;height:36px}
+  .faces {grid-template-columns:repeat(3,1fr)}
+  .receipt svg {width:48px;height:48px}
+  .receipt strong {font-size:1.1rem}
+  .offers button {flex-direction:column;gap:3px;text-align:center;font-size:.75rem}
+  .offers button svg {width:48px}
+  .shop-scene .guest-note {max-width:38%;font-size:.72rem}
+  .shop-scene .guest-note strong {font-size:.74rem;margin-bottom:1px}
+  .shop-scene .guest-note .budget {font-size:.72rem}
+  .sale-stamp {font-size:.8rem;padding:2px 6px}
+  .shelf-choices .set-icon {width:19px;height:27px}
+  .shelf-choice {min-height:50px}
+  .shelf-choice .set-name {font-size:.69rem}
+  .actionbar {gap:4px}
+  .actionbar .skip,.actionbar .exchange {padding:3px 6px;font-size:.76rem;max-width:22%}
+  .actionbar:has(.skip) .main-action {min-width:0;max-width:33%;padding-inline:6px}
+  .phase-label strong {overflow-wrap:anywhere}
+  .price-row .price-value span {font-size:.66rem}
+}
+@media(max-width:380px),(max-height:450px) {
+  .shop-scene {--shelf-space:57px}
+  .shelf-choice {min-height:45px}
+  .shop-scene .guest-note {font-size:.66rem;top:3px;padding:3px}
+  .shop-scene .guest-note .budget,.shop-scene .guest-note strong {font-size:.66rem}
+  .actionbar .phase-label {font-size:.7rem}
+  .summary-grid {gap:4px}
+  .summary-item {padding:5px;overflow-wrap:anywhere}
+}
+@media(max-width:440px) {
+  .topbar h1 {display:none}
+  .topbar .back {margin-right:auto;max-width:30%}
+  .stat.daystat strong,.stat strong {white-space:nowrap}
+  .tabs button {overflow-wrap:anywhere;font-size:.75rem}
+}
+@media(max-height:450px) and (min-width:500px) {
+  .price-row .price-value {min-height:40px}
+  .shop-scene .guest-note {max-width:36%}
+  .play-area {grid-template-rows:minmax(0,1fr)}
+  #club {min-height:34px}
+  .shelf-choice .set-name {font-size:.66rem}
+  .intro {display:none}
+  .goal-option {display:grid;grid-template-columns:33% 1fr}
+  .goal-options {margin:3px 0;gap:5px}
+  .modal-body>p {margin-bottom:5px}
+}
+
+.pet-line {font-size:.82em;color:#8b5035;margin-top:2px}
+.faces small {font-size:.75rem;overflow-wrap:anywhere}
+@media(max-width:750px),(max-height:520px){.pet-line{display:none}}
+@media(max-width:380px){.topbar:has(#club b) .back{max-width:24%}#club:has(b){gap:2px;font-size:.7rem;max-width:46%;white-space:normal}#club:has(b) svg{width:20px;flex:none}}

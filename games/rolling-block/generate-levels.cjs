@@ -1,7 +1,5 @@
 /* Reproducible offline authoring tool. No runtime generation and no network. */
 'use strict';
-const fs = require('node:fs');
-const path = require('node:path');
 const E = require('./engine.js');
 let seed = 0x16b10c;
 function rnd() { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }
@@ -104,5 +102,4 @@ for (let index = 0; index < 24; index++) {
   if (!found) throw new Error(`Unable to make level ${index + 1}`);
   levels.push(found); console.log(`Level ${found.id}: ${found.par} moves, ${found.switches.length} switches`);
 }
-const output = '/* Generated with seed 0x16b10c by generate-levels.cjs; audited by an independent solver. */\n(function(root){\n  const levels = ' + JSON.stringify(levels, null, 2) + ';\n  if (typeof module === "object" && module.exports) module.exports = levels;\n  else root.RollingBlockLevels = levels;\n})(typeof globalThis !== "undefined" ? globalThis : this);\n';
-fs.writeFileSync(path.join(__dirname, 'levels.js'), output);
+require('./compose.cjs')(levels);

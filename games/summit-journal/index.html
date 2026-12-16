@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title>Summit Journal</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images=".dialog-cover"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -14,6 +14,7 @@
   <script defer src="../../i18n.js"></script>
   <script defer src="./locales.js"></script>
   <script defer src="./engine.js"></script>
+  <script defer src="./journal.js"></script>
   <script defer src="./game.js"></script>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="mountain" viewBox="0 0 32 32"><path d="m2 27 10-18 5 8 6-13 8 23zM8 16l4 2 3-4m4-2 4 3 3-4M22 5V1l6 2-6 2"/></symbol>
@@ -48,11 +49,12 @@
         <div class="stage-heading"><div><strong id="regionName"></strong><span id="routeNumber"></span></div><div class="weather-box"><span id="weatherName"></span><small id="weatherNext"></small></div></div>
         <div class="stage-status"><span id="ropeStatus"></span><span id="warmthStatus"></span></div>
         <p id="notice" role="status" aria-live="polite"></p>
-        <div class="climb-guide"><div><strong id="modeLabel"></strong><small id="stanceLabel"></small></div><button id="cancelButton" data-i18n="summit.cancel" hidden></button></div>
+        <div class="climb-guide"><div><strong id="modeLabel"></strong><small id="stanceLabel"></small></div><button id="hintButton" data-i18n="summit.hint"></button><button id="cancelButton" data-i18n="summit.cancel" hidden></button></div>
       </section>
       <aside class="notebook">
         <div class="notebook-title"><svg aria-hidden="true"><use href="#note"/></svg><h2 data-i18n="summit.journal"></h2></div>
         <div class="sketch-window"><img src="./cover-art-v2.webp" alt=""/></div>
+        <button id="openBook" data-i18n="summit.atlas"></button>
         <div id="routeMap" class="route-map"></div>
         <p id="notesCount"></p><p class="aside-copy" data-i18n="summit.notesInfo"></p>
         <div class="legend"><p data-i18n="summit.legend"></p><p data-i18n="summit.costHint"></p></div>
@@ -67,7 +69,7 @@
     </footer>
   </main>
   <dialog id="dialog" aria-labelledby="dialogTitle">
-    <div class="dialog-shell"><header><div><span class="dialog-kicker" data-i18n="summit.journey"></span><h2 id="dialogTitle"></h2></div><button id="dialogClose" class="icon-button" data-i18n-label="summit.close">×</button></header><div class="dialog-body" id="dialogBody"></div><footer id="dialogFooter"></footer></div>
+    <div class="dialog-shell"><header><div><span class="dialog-kicker"></span><h2 id="dialogTitle"></h2></div><button id="dialogClose" class="icon-button" data-i18n-label="summit.close">×</button></header><div class="dialog-body" id="dialogBody"></div><footer id="dialogFooter"></footer></div>
   </dialog>
 </body>
 </html>

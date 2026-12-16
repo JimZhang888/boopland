@@ -30,7 +30,7 @@
       name:'Kalah',title:'Kalah · Boopland',kicker:'A little garden of strategy',help:'How to play',menu:'Match menu',you:'You',computer:'Computer',
       boardLabel:'Kalah board, six pits on each side',pitLabel:'{owner}, pit {number}, {count} seeds',storeLabel:'{owner}, store, {count} seeds',
       turnYou:'Your turn to sow',turnAI:'Computer is thinking…',turnOver:'Round complete',movePrompt:'Choose a green pit on your side to sow its seeds.',moveCounter:'Move {count}',
-      moved:'{owner} sowed {count} seeds.',extra:'{owner} reached their store. Another turn!',captured:'{owner} captured {count} seeds!',swept:'Remaining seeds collected: you {you}, computer {ai}.',
+      moved:'{owner} sowed {count} seeds.',extra:'{owner} · Last seed in the store. Another turn!',captured:'{owner} captured {count} seeds!',swept:'Remaining seeds collected: you {you}, computer {ai}.',
       roundLabel:'Round {round}/{total}',pointsLabel:'points',modeLabel:'Format',modeSeries:'Three-round match',modeSingle:'Single practice round',difficulty:'Computer level',easy:'Learner',normal:'Gardener',hard:'Expert',
       easyHint:'Learner: picks legal pits at random, ideal for learning the rules.',normalHint:'Gardener: looks 3 moves ahead for captures and repeat turns.',hardHint:'Expert: searches up to 7 moves ahead. Make every seed count.',
       start:'Start sowing',newMatch:'New match',resume:'Continue',undo:'Undo',hint:'Hint',result:'Results',close:'Close',viewBoard:'View board',
@@ -105,7 +105,7 @@
       name:'Kalah',title:'Kalah · Boopland',kicker:'Un petit jardin de stratégie',help:'Règles',menu:'Menu du match',you:'Vous',computer:'Ordinateur',
       boardLabel:'Plateau de Kalah, six cases de chaque côté',pitLabel:'{owner}, case {number}, {count} graines',storeLabel:'{owner}, réserve, {count} graines',
       turnYou:'À vous de semer',turnAI:'L’ordinateur réfléchit…',turnOver:'Manche terminée',movePrompt:'Choisissez une case verte de votre côté pour semer.',moveCounter:'Coup {count}',
-      moved:'{owner} a semé {count} graines.',extra:'{owner} atteint sa réserve et rejoue !',captured:'{owner} capture {count} graines !',swept:'Graines restantes : vous {you}, ordinateur {ai}.',
+      moved:'{owner} · {count} graines semées.',extra:'{owner} · Graine dans la réserve, nouveau tour !',captured:'{owner} · {count} graines capturées !',swept:'Graines restantes : vous {you}, ordinateur {ai}.',
       roundLabel:'Manche {round}/{total}',pointsLabel:'points',modeLabel:'Format',modeSeries:'Match de 3 manches',modeSingle:'Manche d’entraînement',difficulty:'Niveau adverse',easy:'Apprenti',normal:'Jardinier',hard:'Expert',
       easyHint:'Apprenti : choisit au hasard parmi les coups autorisés. Pour apprendre.',normalHint:'Jardinier : anticipe 3 coups pour capturer et rejouer.',hardHint:'Expert : explore jusqu’à 7 coups. Chaque graine compte.',
       start:'Commencer',newMatch:'Nouveau match',resume:'Reprendre',undo:'Annuler',hint:'Indice',result:'Résultats',close:'Fermer',viewBoard:'Voir le plateau',
@@ -130,7 +130,7 @@
       name:'Kalah',title:'Kalah · Boopland',kicker:'Ein kleiner Garten voller Strategie',help:'Spielregeln',menu:'Partiemenü',you:'Du',computer:'Computer',
       boardLabel:'Kalah-Spielbrett mit sechs Mulden auf jeder Seite',pitLabel:'{owner}, Mulde {number}, {count} Samen',storeLabel:'{owner}, Speicher, {count} Samen',
       turnYou:'Du bist am Zug',turnAI:'Der Computer überlegt…',turnOver:'Runde beendet',movePrompt:'Wähle eine grüne Mulde auf deiner Seite zum Säen.',moveCounter:'Zug {count}',
-      moved:'{owner} verteilt {count} Samen.',extra:'{owner} erreicht den eigenen Speicher und ist erneut dran!',captured:'{owner} fängt {count} Samen!',swept:'Restsamen gesammelt: du {you}, Computer {ai}.',
+      moved:'{owner} · {count} Samen verteilt.',extra:'{owner} · Extrazug durch Landung im Speicher!',captured:'{owner} · {count} Samen gefangen!',swept:'Restsamen gesammelt: du {you}, Computer {ai}.',
       roundLabel:'Runde {round}/{total}',pointsLabel:'Punkte',modeLabel:'Spielform',modeSeries:'Partie mit 3 Runden',modeSingle:'Einzelne Übungsrunde',difficulty:'Computerstärke',easy:'Anfänger',normal:'Gärtner',hard:'Experte',
       easyHint:'Anfänger: wählt zufällig einen gültigen Zug. Gut zum Kennenlernen.',normalHint:'Gärtner: schaut 3 Züge voraus und sucht Fang- und Zusatzzüge.',hardHint:'Experte: sucht bis zu 7 Züge voraus. Jeder Samen zählt.',
       start:'Aussaat beginnen',newMatch:'Neue Partie',resume:'Fortsetzen',undo:'Zurück',hint:'Tipp',result:'Ergebnis',close:'Schließen',viewBoard:'Brett ansehen',
@@ -155,7 +155,7 @@
       name:'Kalah',title:'Kalah · Boopland',kicker:'Un pequeño jardín de estrategia',help:'Cómo jugar',menu:'Menú de partida',you:'Tú',computer:'Ordenador',
       boardLabel:'Tablero de Kalah con seis hoyos por lado',pitLabel:'{owner}, hoyo {number}, {count} semillas',storeLabel:'{owner}, almacén, {count} semillas',
       turnYou:'Te toca sembrar',turnAI:'El ordenador está pensando…',turnOver:'Ronda terminada',movePrompt:'Elige un hoyo verde de tu lado para sembrar.',moveCounter:'Jugada {count}',
-      moved:'{owner} sembró {count} semillas.',extra:'¡{owner} llega a su almacén y juega otra vez!',captured:'¡{owner} captura {count} semillas!',swept:'Semillas restantes: tú {you}, ordenador {ai}.',
+      moved:'{owner} · {count} semillas sembradas.',extra:'{owner} · ¡Última semilla en el almacén, turno extra!',captured:'{owner} · ¡{count} semillas capturadas!',swept:'Semillas restantes: tú {you}, ordenador {ai}.',
       roundLabel:'Ronda {round}/{total}',pointsLabel:'puntos',modeLabel:'Formato',modeSeries:'Partida de 3 rondas',modeSingle:'Ronda de práctica',difficulty:'Nivel del ordenador',easy:'Aprendiz',normal:'Jardinero',hard:'Experto',
       easyHint:'Aprendiz: elige al azar entre los hoyos válidos. Ideal para aprender.',normalHint:'Jardinero: calcula 3 jugadas para capturar y repetir turno.',hardHint:'Experto: analiza hasta 7 jugadas. Cada semilla cuenta.',
       start:'Empezar a sembrar',newMatch:'Nueva partida',resume:'Continuar',undo:'Deshacer',hint:'Pista',result:'Resultados',close:'Cerrar',viewBoard:'Ver tablero',
@@ -202,6 +202,46 @@
       hintText:'Tente a cova {number}: {reason}',hintExtra:'ela dá um turno extra',hintCapture:'ela captura {count} sementes',hintGain:'ela acrescenta {count} sementes ao seu depósito',hintPosition:'ela prepara suas próximas jogadas',hintEnd:'esta jogada termina a rodada',undone:'Voltou ao ponto anterior à sua última escolha.',restarted:'Esta rodada foi reiniciada.'
     }
   };
+  const additions = {
+    master: ["棋师","Master","名人","명인","Maître","Meister","Maestro","Mestre"],
+    masterHint: ["棋师最多算 10 手。坑中合计剩 8 颗或更少时，精算至终局。","Up to 10 moves ahead. With 8 seeds or fewer in the pits, plays to the exact best score.","最大10手先まで読み、穴の種が残り8個以下なら終局まで最善手を計算。","최대 10수까지 읽고 구덩이에 남은 씨앗이 8개 이하면 끝까지 계산해요.","Jusqu’à 10 coups d’avance. À 8 graines ou moins dans les cases, calcule le meilleur score final.","Bis zu 10 Züge voraus. Bei höchstens 8 Samen in den Mulden wird bis zum Ende gerechnet.","Calcula hasta 10 jugadas. Con 8 semillas o menos en los hoyos, calcula hasta el final.","Prevê até 10 jogadas. Com até 8 sementes nas covas, calcula até o fim."],
+    preview: ["预看","Preview","予測","미리 보기","Aperçu","Vorschau","Prever","Prévia"],
+    review: ["复盘","Replay","棋譜","복기","Revoir","Rückblick","Repasar","Rever"],
+    previous: ["上一手","Previous move","前の手","이전 수","Coup précédent","Voriger Zug","Anterior","Anterior"],
+    forward: ["下一手","Next move","次の手","다음 수","Coup suivant","Nächster Zug","Siguiente","Próxima"],
+    compare: ["对比","Compare","比較","비교","Comparer","Vergleich","Comparar","Comparar"],
+    previewHelp: ["开启预看后，先点坑看路线，再点同一坑落子。数字标出落籽顺序，红圈标出捕获对象。复盘里可对比实战和建议，余籽 ≤8 时显示精算终分。","With Preview on, tap a pit twice to play. Numbers show the path, a red ring marks a capture. Compare a recorded move with advice in Replay. At ≤8 loose seeds see exact final scores.","予測中は同じ穴を2回押して確定。数字は順番、赤い輪は捕獲先。棋譜で実戦と推奨手を比較。残り8個以下で最終得点を計算。","미리 보기에서 같은 구덩이를 두 번 눌러 두세요. 숫자는 순서, 빨간 원은 잡을 곳이에요. 복기에서 추천 수와 비교하고 남은 씨앗이 8개 이하면 최종 점수를 확인해요.","En aperçu, touchez deux fois la même case. Les numéros indiquent l’ordre, le cercle rouge la capture. Comparez votre coup au conseil en replay. À 8 graines restantes ou moins, le score final est calculé.","In der Vorschau zweimal dieselbe Mulde antippen. Zahlen zeigen die Reihenfolge, der rote Ring den Fang. Im Rückblick mit dem Tipp vergleichen. Ab 8 oder weniger freien Samen mit genauer Endwertung.","En vista previa, toca dos veces el mismo hoyo. Los números indican el orden y el círculo rojo la captura. Compara la jugada con el consejo al repasar. Con 8 semillas sueltas o menos se calcula el marcador final.","Na prévia, toque duas vezes na mesma cova. Os números indicam a ordem e o círculo vermelho indica a captura. Compare sua jogada com a dica na revisão. Com até 8 sementes soltas, veja o placar final."],
+    tap: ["再点同一坑播种","Tap again to sow","もう一度押して確定","다시 눌러 뿌리기","Retouchez pour semer","Erneut antippen","Toca de nuevo","Toque de novo"],
+    trail: ["选坑看路线，再点一次播种","Tap to preview, again to sow","穴を押して予測、もう一度で確定","눌러서 확인하고 다시 눌러 뿌려요","Touchez pour voir, puis pour semer","Antippen zur Vorschau, erneut zum Säen","Toca para ver y otra vez para sembrar","Toque para ver e de novo para semear"],
+    lessons: ["专项残局","Endgames","詰め問題","끝내기","Fins de partie","Endspiele","Finales","Finais"],
+    daily: ["每日一题","Daily puzzle","今日の一題","오늘의 문제","Défi du jour","Tagesrätsel","Reto diario","Desafio diário"],
+    season: ["双人赛季","Local season","ふたり対戦","둘이서","Duo local","Zu zweit","Dos jugadores","Dupla local"],
+    pairs: ["同屏 · 六局","2P · 6 rounds","全6局","6판","6 manches","6 Runden","6 rondas","6 rodadas"],
+    seasonHelp: ["两人共用设备。A 从 1 号向 6 号播，B 也按各自编号走。三种开局各赛两局，交换先手。胜 2 分，平各 1 分。共六局，比总积分。","Share a device. A and B each sow from 1 toward 6 on their side. Play three layouts twice, swapping first move. Win 2 points, draw 1 each. Most points after six rounds wins.","同じ端末でAとBが自分の1番から6番の方向へ。3種類の配置を先手交代で2局ずつ。勝ち2点、引き分け各1点。6局の合計で勝負。","한 기기에서 A와 B가 각자 1번에서 6번 방향으로 둬요. 세 배치마다 선수를 바꿔 두 판씩 해요. 승리 2점, 무승부 각 1점. 여섯 판의 총점으로 겨뤄요.","À deux sur un écran. Chacun sème de 1 vers 6 de son côté. Trois dispositions, deux manches chacune en alternant le départ. Victoire 2 points, nul 1 chacun. Total sur six manches.","Ein Gerät für zwei. Beide säen auf ihrer Seite von 1 nach 6. Drei Aufstellungen je zweimal mit wechselndem Start. Sieg 2 Punkte, Remis je 1. Die Summe aus sechs Runden zählt.","En un dispositivo, cada cual siembra de 1 a 6 en su lado. Tres tableros, dos rondas por tablero alternando el inicio. Victoria 2 puntos, empate 1 cada uno. Gana el mayor total tras seis rondas.","No mesmo aparelho, cada lado semeia de 1 a 6. Três tabuleiros, duas rodadas cada, alternando quem começa. Vitória 2 pontos, empate 1 para cada. Vale a soma das seis rodadas."],
+    studyHelp: ["对阵棋师，达到目标仓数。✓ 达标，★ 全程不看提示、不悔棋。每日题按本地日期更换。","Reach the target against the Master. ✓ Solved · ★ No hints or undo. Daily puzzle changes at local midnight.","名人相手に目標の種数へ。✓ 達成、★ ヒントと待ったなし。日替わりは現地の午前0時に更新。","명인을 상대로 목표를 달성하세요. ✓ 성공 · ★ 힌트와 무르기 없이 성공. 매일 현지 자정에 새 문제.","Atteignez l’objectif contre le maître. ✓ Réussi · ★ Sans indice ni annulation. Nouveau défi à minuit local.","Erreiche das Ziel gegen den Meister. ✓ Gelöst · ★ Ohne Tipp und Zurück. Neues Rätsel um Mitternacht vor Ort.","Alcanza la meta contra el maestro. ✓ Resuelto · ★ Sin pistas ni deshacer. El reto cambia a medianoche local.","Atinja a meta contra o mestre. ✓ Resolvido · ★ Sem dicas nem desfazer. Novo desafio à meia-noite local."],
+    goal: ["目标 {n} 颗","Goal {n}","目標 {n}個","목표 {n}개","But {n}","Ziel {n}","Meta {n}","Meta {n}"],
+    met: ["收获达标！","Target reached!","目標達成！","목표 달성!","Objectif atteint !","Ziel erreicht!","¡Meta lograda!","Meta atingida!"],
+    miss: ["还差 {n} 颗","{n} short of goal","あと{n}個","{n}개 부족","Il manque {n}","Noch {n} bis zum Ziel","Faltan {n}","Faltam {n}"],
+    retry: ["再试一次","Retry","再挑戦","재도전","Réessayer","Nochmal","Reintentar","Tentar de novo"],
+    advance: ["下一题","Next puzzle","次の問題","다음 문제","Défi suivant","Weiter","Siguiente","Próximo"],
+    winner: ["{side} 胜","{side} wins","{side} の勝ち","{side} 승리","Victoire de {side}","{side} gewinnt","Gana {side}","Vitória de {side}"],
+    turn: ["轮到 {side}","{side} to sow","{side} の手番","{side} 차례","Au tour de {side}","{side} ist dran","Turno de {side}","Vez de {side}"],
+    again: ["连走","Extra turn","もう一手","한 번 더","Rejouer","Extrazug","Turno extra","Turno extra"],
+    take: ["捕获","Capture","捕獲","잡기","Capture","Fang","Captura","Captura"],
+    chain: ["连走接捕获","Chain & capture","連続手と捕獲","연속 잡기","Enchaînements","Kombination","Combinación","Combinação"],
+    tempo: ["争先与让先","Timing","手番の駆け引き","수 싸움","Tempo","Zugfolge","Ritmo","Ritmo"],
+    guide0: ["让最后一颗恰好入仓，就能再走。","Land the last seed in your store to play again.","最後の種を自分の倉に入れて、もう一手。","마지막 씨앗을 내 창고에 넣고 한 번 더 두세요.","Terminez dans votre réserve pour rejouer.","Für einen Extrazug im eigenen Speicher landen.","Termina en tu almacén para repetir turno.","Termine no seu depósito para jogar de novo."],
+    guide1: ["落在己方空坑，把对面非空坑一起收走。","Finish in an empty pit facing seeds to capture both.","向かいに種がある自分の空き穴で止めて捕獲。","맞은편에 씨앗이 있는 내 빈 구덩이에서 끝내세요.","Finissez dans une case vide face à des graines pour les capturer.","In leerer Mulde gegenüber von Samen landen und fangen.","Acaba en un hoyo vacío frente a semillas para capturar.","Termine em uma cova vazia diante de sementes para capturar."],
+    guide2: ["先连走腾出空坑，再回填捕获。","Earn another turn, then fill an empty pit to capture.","連続手で穴を空け、そこにまいて捕獲。","한 번 더 두고 빈 구덩이를 채워 잡으세요.","Rejouez et remplissez une case vide pour capturer.","Extrazug holen, dann in leerer Mulde fangen.","Repite turno y llena un hoyo vacío para capturar.","Ganhe outro turno e use a cova vazia para capturar."],
+    guide3: ["想想哪一侧先空，余籽会归谁。","Which side empties first? Who keeps the rest?","先に空になるのはどちら？残りの種は誰のもの？","어느 쪽이 먼저 비고 누가 나머지를 얻을까요?","Quel côté se vide en premier ? Qui garde le reste ?","Welche Seite leert sich zuerst? Wer bekommt den Rest?","¿Qué lado se vacía primero? ¿Quién recoge el resto?","Qual lado esvazia primeiro? Quem recolhe o resto?"],
+    sweep: ["清盘","Sweep","回収","회수","Collecte","Abräumen","Recogida","Coleta"],
+    exact: ["精算终分","Exact finish","最終点","최종 점수","Score final","Endstand","Final exacto","Final exato"],
+    played: ["实战","Played","実戦","실전","Joué","Gespielt","Jugada","Jogada"],
+    replace: ["将替换当前比赛，已获得的残局记录保留。","Replace the current match? Puzzle marks stay.","現在の対局を置き換えます。問題の達成記録は残ります。","현재 대국을 바꿔요. 문제 기록은 유지돼요.","Remplacer le match actuel ? Les défis réussis restent.","Aktuelle Partie ersetzen? Die Rätselerfolge bleiben.","¿Reemplazar la partida? Se conservan los logros.","Substituir a partida? As conquistas ficam salvas."]
+  };
+  ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].forEach((lang,index) => {
+    for (const [key,translations] of Object.entries(additions)) messages[lang][key] = translations[index];
+  });
   if (typeof module === 'object' && module.exports) module.exports = messages;
-  else root.BooplandI18n.register('mancala', messages);
+  else root.BooplandI18n?.register('mancala', messages);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

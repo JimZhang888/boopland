@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const E = window.NightGuestbook, A = window.NightGuestbookArt, I = window.BooplandI18n;
+  if (!E || !A || !I || !window.NightGuestbookLocales) return; // The shared loader owns retry.
   const SAVE_KEY = 'boopland-night-guestbook-v1';
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`night-guestbook.${key}`, values);
@@ -22,7 +23,8 @@
   try { raw = localStorage.getItem(SAVE_KEY); } catch { storageWorking = false; }
   const restored = raw ? E.deserialize(raw) : null;
   let state = restored || E.create(initialSeed), modal = null, pendingPlan = 'balanced', noticeKey = raw && !restored ? 'saveCorrupt' : 'decisionNote';
-  let errorNotice = false, lastFocus = null;
+  let errorNotice = false, lastFocus = null, retry, retryMarks, retryAnswer, seedInput;
+  const modern=()=>state.version===2;
   function save() {
     try { localStorage.setItem(SAVE_KEY, E.serialize(state)); storageWorking = true; } catch { storageWorking = false; }
   }
@@ -34,6 +36,7 @@
   function translatedValue(value) { return /^\d+$/.test(value) ? value : t(value); }
   function guestName(g) { return `${t('name'+g.name)} · ${String(g.number).padStart(2,'0')}`; }
   function render() {
+    const active=document.activeElement?.id;
     document.title = t('title');
     $('night-number').textContent = t('night',{n:state.night});
     $('phase-status').textContent = t({prepare:'statusReady',receiving:'statusReceiving',review:'statusReview',ended:'statusEnded'}[state.phase]);
@@ -46,32 +49,73 @@
       const visible = E.publicGuest(state, i);
       const b = button('', () => { if(commit({type:'select',index:i})) $('evidence').scrollTop = 0; });
       b.id = `guest-${i}`; b.dataset.index = i; b.setAttribute('aria-current',String(state.selected === i));
-      b.setAttribute('aria-label',`${t('guest',{n:g.number})}, ${t(g.role)}, ${visible.decision ? t(visible.decision === 'admit' ? 'decidedAdmit':'decidedLeave') : t('chooseGuest')}`);
-      b.append(node('span',String(i+1).padStart(2,'0'),{class:'q-number'}));
+      b.setAttribute('aria-label',`${guestName(g)}, ${g.lead?'✉ ':''}${t('guest',{n:g.number})}, ${t(g.role)}, ${visible.decision ? t(visible.decision === 'admit' ? 'decidedAdmit':'decidedLeave') : t('chooseGuest')}`);
+      b.append(node('img',null,{class:'q-portrait',alt:'',src:'guest'+A.portrait(g)+'.webp'}));
+      if(g.lead)b.append(node('span','✉',{class:'courier'}));
+      if(visible.marks.length)b.append(node('span','≠'+visible.marks.length,{class:'q-mark'}));
+      b.title=guestName(g)+' · '+t(g.role)+' · '+t(giftKeys[g.role]);
       const detail = node('span',null,{class:'q-detail'});
       detail.append(node('span',t('name'+g.name),{class:'q-name'}),node('span',t(g.role),{class:'q-role'})); b.append(detail);
       if (visible.decision) b.append(node('span',visible.decision==='admit'?'✓':'↗',{class:'q-result','aria-hidden':'true'}));
       b.disabled = !['prepare','receiving'].includes(state.phase); $('queue').append(b);
     });
     const g = E.publicGuest(state,state.selected);
-    $('scene').innerHTML = A.person(g);
+    const sceneKey=state.version+'-'+state.seed+'-'+g.id;
+    if($('scene').dataset.guest!==sceneKey) {
+      $('scene').innerHTML=A.person(g);
+      $('scene').dataset.guest=sceneKey;
+    }
+    $('scene').classList.toggle('stamped',!!g.decision);
+    $('scene').dataset.stamp=g.decision?t(g.decision==='admit'?'decidedAdmit':'decidedLeave'):'';
+    $('scene').classList.toggle('sent',g.decision==='leave');
     $('scene-caption').textContent = t('offer',{gift:t(giftKeys[g.role])});
     $('bed-drawing').innerHTML = Array.from({length:state.beds || 3},(_,i)=>A.bed(i<state.used)).join('');
     $('guest-name').textContent = guestName(g);
     $('guest-type').textContent = `${t(g.kind)} · ${t(g.role)}`;
     $('guest-stamp').innerHTML = A.seal(g.seal);
-    const scroll = $('evidence').scrollTop;
+    const scroll=$('evidence').scrollTop;
+    const playing=state.phase==='receiving', done=!!g.decision;
+    const method=g.kind==='neighbor'?'ask':'register';
     $('evidence').replaceChildren();
-    const identity = node('div',null,{class:'identity-line'});
-    identity.append(node('span',`${t('routeLabel')} · ${t(E.ROUTES[g.route])}`),node('span',g.ticket,{class:'ticket-number',title:t('serialLabel')}));
+    $('letter').hidden=!g.lead;
+    $('letter').textContent='✉ '+(g.lead?t('letter'+state.night):'');
+    $('letter').dataset.courier='✉ '+guestName(g)+' ↗';
+    $('letter').title=t('journal');
+    const identity=node('div',null,{class:'identity-line'});
+    const link=button(t(E.ROUTES[g.route])+' ↗',()=>openModal('guide'),'reference-link','route-book');
+    link.title=t('reference');
+    identity.append(link,node('span',t('compare')),node('span',g.ticket,{class:'ticket-number',title:t('serialLabel')}));
     $('evidence').append(identity);
-    clue('sealLabel',t(g.seal),t('standard',{value:t(g.expected.seal)}));
-    clue('traceLabel',t(g.trace),t('standard',{value:t(g.expected.trace)}));
-    if (g.kind === 'neighbor' || g.word !== null) clue('wordLabel',g.word === null ? t('unread') : t('answer',{value:t(g.word)}),t('standard',{value:t(g.expected.word)}),true,g.word !== null);
-    if (g.kind === 'traveler' || g.serial !== null) clue('serialLabel',g.serial === null ? t('unread') : t('registerAnswer',{value:g.serial}),`${t('serialLabel')} · ${g.ticket}`,true,g.serial !== null);
-    $('evidence').append(button(t('reference')+' ↗',()=>openModal('guide'),'reference-link'));
-    $('evidence').scrollTop = scroll;
-    const playing = state.phase === 'receiving', done = !!g.decision;
+    function clue(key,actual,expected) {
+      const marked=g.marks.includes(key);
+      const line=button('',()=>toggleMark(key),'clue','clue-'+key);
+      line.disabled=!playing||done||!actual||state.version===1;
+      line.setAttribute('aria-pressed',marked);
+      line.title=!actual?t('unread'):t(marked?'unmark':'mark');
+      line.append(node('span',t(key+'Label'),{class:'label'}),
+        node('strong',key==='serial'?g.ticket:actual||'···',{class:actual?'':'not-yet'}),node('span',key==='serial'&&!actual?'···':expected,{class:'standard'}));
+      if(state.version===2)line.append(node('i',marked?'≠':actual?'○':'–',{'aria-hidden':true}));
+      if(['word','serial'].includes(key))line.classList.add('paid',actual?'checked':'unread');
+      $('evidence').append(line);
+    }
+    clue('seal',t(g.seal),t(g.expected.seal));
+    clue('trace',t(g.trace),t(g.expected.trace));
+    if(method==='ask')clue('word',g.word?t(g.word):null,t(g.expected.word));
+    else clue('serial',g.serial?g.ticket:null,g.serial||g.ticket);
+    if(g.relay) {
+      const r=g.relay;
+      const link=button('',()=>openModal('compare'),'clue relay','relay');
+      link.setAttribute('aria-haspopup','dialog');
+      link.append(node('span',t('relayLabel')+' ↗',{class:'label'}),node('strong',translatedValue(r.claim)),
+        node('span',sourceIds(r),{class:'standard'}),node('i',g.marks.includes('relay')?'≠':'↗'));
+      link.classList.toggle('marked',g.marks.includes('relay'));
+      $('evidence').append(link);
+    }
+    if((method==='ask'&&g.serial)||(method==='register'&&g.word)) {
+      const extra=method==='ask'?t('registerAnswer',{value:g.serial}):t('answer',{value:t(g.word)});
+      $('evidence').append(node('p',t('extra')+' · '+extra,{class:'extra'}));
+    }
+    $('evidence').scrollTop=scroll;
     for (const method of ['ask','register']) {
       $(method).disabled = !playing || done || g.checked.includes(method) || state.checks < E.COSTS[method];
       $(method).classList.toggle('recommended',(g.kind==='neighbor' ? 'ask':'register') === method);
@@ -82,26 +126,145 @@
     $('admit').textContent = t(g.decision === 'admit' ? 'decidedAdmit' : 'admit');
     $('leave').textContent = t(g.decision === 'leave' ? 'decidedLeave' : 'leave');
     $('oil').disabled = !playing || state.borrowed || state.warmth <= 2;
+    $('oil').textContent=t('oilShort');
+    $('oil').setAttribute('aria-label',t('oilNote'));
     $('oil').title = t('oilNote');
+    $('ask').title=$('register').title='';
+    $(method==='ask'?'register':'ask').title=t('extra');
     const allDecided = Object.keys(state.decisions).length === 5;
     const showAdvance = !playing || allDecided;
     for (const id of ['admit','leave','oil']) $(id).hidden = showAdvance;
     $('advance').hidden = !showAdvance;
     $('advance').textContent = t(state.phase === 'prepare' ? 'start' : playing ? 'settle' : 'openBook');
-    $('notice').textContent = errorNotice || noticeKey === 'saveCorrupt' ? t(noticeKey) : t('remaining',{n:5-Object.keys(state.decisions).length})+' · '+t('checksHint');
+    $('notice').textContent = errorNotice || noticeKey === 'saveCorrupt' ? t(noticeKey) : t('remaining',{n:5-Object.keys(state.decisions).length})+' · '+(done ? t('chooseGuest') : modern() && g.checked.includes(method) ? t('shortcut') : t('checksHint'));
+    if(playing&&!done&&!errorNotice&&state.checks<E.COSTS[method]&&!g.checked.includes(method))$('notice').textContent=t('budgetError');
+    if(playing&&!done&&state.used>=state.beds)$('notice').textContent=t('bedsError');
     $('notice').className = errorNotice ? 'error' : '';
     $('save-state').textContent = t(storageWorking?'saved':'saveUnavailable');
     if (!storageWorking) $('notice').textContent = t('saveUnavailable');
+    if(active && $(active) && !modal && !$(active).disabled)$(active).focus({preventScroll:true});
   }
-  function clue(label, value, reference, paid=false, checked=false) {
-    const div = node('div',null,{class:`clue${paid?' paid':''}${checked?' checked':''}`});
-    div.append(node('span',t(label),{class:'label'}),node('strong',value,{class:paid&&!checked?'not-yet':''}),node('small',reference));
-    $('evidence').append(div);
+  function toggleMark(key) {
+    commit({type:'mark',index:state.selected,key});
+    if(modal==='compare')closeModal();
+    $(key==='relay'?'relay':'clue-'+key)?.focus({preventScroll:true});
   }
-  function closeModal() { $('dialog').close(); modal = null; if(lastFocus?.isConnected) lastFocus.focus({preventScroll:true}); }
+  function sourceIds(r) {return '#'+r.a+(r.b?(r.rule==='sum'?' + ':' ↔ ')+'#'+r.b:'');}
+  const fieldName = r=>t((r.rule==='ticket'?'serial':r.rule)+'Label');
+  function addSources(r) {
+    if(!r)return;
+    const box=node('div',null,{class:'sources'});
+    box.append(node('strong',fieldName(r)+' · '+sourceIds(r)));
+    [r.a,r.b].filter(Boolean).forEach(num=>{
+      const n=Math.ceil(num/5);
+      const entry=state.reports[n-1].records[(num-1)%5];
+      const row=node('div'), icon=node('span',null,{class:'mini-seal','aria-hidden':'true'});
+      icon.innerHTML=A.seal(entry.seal);
+      row.append(icon,node('span',t('night',{n})+' · '+guestName(entry)),node('b',translatedValue(entry[r.b?'ticket':r.rule])));
+      box.append(row);
+    });
+    $('dialog-body').append(box);
+  }
+  const pageCount=()=>t('pageCount',{n:state.pages,m:state.exact});
+  function leadLine(n,lead,report) {
+    const box=node('div',null,{class:'letter-line'});
+    const img=node('img',null,{src:'./guest'+A.portrait(lead)+'.webp',alt:''});
+    const note=node('div');
+    note.append(node('b','✉ '+guestName(lead)),node('div',t('letter'+n)));
+    if(report)note.append(node('strong',report.page?'✓ '+t('pageWon'):'× '+t('pageLost'),{class:report.page?'human':'echo'}));
+    box.append(img,note);
+    $('dialog-body').append(box);
+  }
+  function seedButton() {
+    const b=button(t('challenge')+' ↗',()=>{seedInput=String(state.seed);openModal('challenge');},'text-button','seed-button');
+    $('dialog-body').append(b);
+  }
+  function addChart() {
+    const sheet=node('div',null,{class:'atlas-sheet'});
+    sheet.innerHTML=A.chart(state.reports);
+    $('dialog-body').append(sheet);
+  }
+  function renderJournal() {
+    $('dialog-title').textContent=t('journal');
+    paragraph('seedLabel',{seed:state.seed},'seed');
+    if(state.version===2) {
+      $('dialog-body').append(node('b',pageCount()));
+      addChart();paragraph('goal');
+      const lead=state.guests.find(g=>g.lead);
+      leadLine(state.night,lead,state.reports[state.night-1]);
+      paragraph('pageRule');
+    }
+    const misses=state.reports.flatMap(r=>r.records.filter(item=>isMiss(item)));
+    $('dialog-body').append(node('h3',t('misses')+' · '+misses.length));
+    if(!misses.length)paragraph('empty');
+    const buttons=node('div',null,{class:'drills'});
+    for(const rec of misses)buttons.append(button(guestName(rec),()=>{
+      retry=rec; retryMarks=[]; retryAnswer=null; openModal('retry');
+    },'retry-button'));
+    $('dialog-body').append(buttons);
+    [...state.reports].reverse().forEach(report=>{
+      const sheet=node('details',null,{class:'history'});
+      sheet.append(node('summary',t('night',{n:report.night})+' · '+t('reportTotals',report)));
+      $('dialog-body').append(sheet);
+      if(state.version===2) {
+        leadLine(report.night,E.makeNight(state.seed,report.night).find(g=>g.lead),report);
+        sheet.append($('dialog-body').lastChild);
+      }
+      report.records.forEach(record=>sheet.append(recordRow(record)));
+    });
+    modalButton('backDesk',closeModal,true,'modal-primary');
+  }
+  function isMiss(record) {
+    return (!record.human && record.decision==='admit') || (state.version===2 && !record.exact);
+  }
+  function renderPractice() {
+    $('dialog-title').textContent=t('misses')+' · '+guestName(retry);
+    paragraph('retryRule');
+    addSources(retry.relay);
+    retry.facts.forEach(f=>{
+      const row=button('',()=>{
+        if(retryMarks.includes(f.key))retryMarks=retryMarks.filter(k=>k!==f.key);else retryMarks.push(f.key);
+        retryAnswer=null;renderModal();$('retry-'+f.key).focus({preventScroll:true});
+      },'clue','retry-'+f.key);
+      row.setAttribute('aria-pressed',retryMarks.includes(f.key));
+      row.append(node('span',t(f.key+'Label'),{class:'label'}),node('strong',translatedValue(f.actual)),
+        node('span',f.key==='relay'?sourceIds(retry.relay):translatedValue(f.expected),{class:'standard'}),
+        node('i',retryMarks.includes(f.key)?'≠':'○'));
+      $('dialog-body').append(row);
+    });
+    if(retryAnswer!==null){
+      const pass=retry.human===retryAnswer&&retry.facts.every(f=>retryMarks.includes(f.key)===!f.matches);
+      const result=node('div',pass?'✓ '+t('match'):'× '+t('incorrect'),{role:'status',id:'practice-result',class:pass?'human':'echo'});
+      $('dialog-body').append(result);
+      if(pass){const row=recordRow(retry); row.open=true;$('dialog-body').append(row);}
+      result.scrollIntoView({block:'nearest'});
+      if(pass){modalButton('journal',()=>openModal('journal'),true,'modal-primary');return;}
+    }
+    for(const val of [true,false])modalButton(val?'human':'echo',()=>{retryAnswer=val;renderModal();},val,val?'modal-primary':'retry-echo');
+  }
+  function recordRow(record) {
+    const details=node('details',null,{class:'report-row'}), summary=node('summary');
+    const status=record.human?'human':'echo';
+    summary.append(node('strong',(isMiss(record)?'✎ ':'')+(record.lead?'✉ ':'')+guestName(record)+' · '),
+      node('span',t(status),{class:status}),node('span',' · '+t(record.role)+' · '+t(record.decision==='admit'?'admitted':'sentAway')));
+    const list=node('ul');
+    if(record.relay) {
+      addSources(record.relay);details.append($('dialog-body').lastChild);
+    }
+    record.facts.forEach(f=>{
+      const marked=record.marks.includes(f.key);
+      const li=node('li',(f.matches?'✓ ':'≠ ')+t(f.key+'Label')+' · '+translatedValue(f.actual)+' / '+translatedValue(f.expected)+' · '+t(f.matches?'match':'mismatch'),{class:f.matches?'':'bad'});
+      if(state.version===2)li.append(node('small',t('yours')+' '+(marked?'≠':'○')+
+        (E.COSTS[f.method]&&!record.checked.includes(f.method)?' · '+t('unread'):'')));
+      list.append(li);
+    });
+    details.prepend(summary); details.append(list);
+    return details;
+  }
+  function closeModal() { $('dialog').close(); modal = null; if(lastFocus?.isConnected) lastFocus.focus({preventScroll:true});else if(lastFocus?.id)$(lastFocus.id)?.focus({preventScroll:true}); }
   function openModal(kind) {
     if (!$('dialog').open) lastFocus = document.activeElement;
-    modal = kind; renderModal();
+    modal = kind; $('dialog').dataset.kind=kind; renderModal();
     if (!$('dialog').open) $('dialog').showModal();
     $('dialog-body').scrollTop = 0;
     $('dialog-close').focus({preventScroll:true});
@@ -121,7 +284,8 @@
   }
   function addRules() {
     const list = node('ol',null,{class:'rule-list'});
-    for(let i=1;i<=6;i++) list.append(node('li',t('rule'+i))); $('dialog-body').append(list);
+    for(let i=1;i<=6;i++) list.append(node('li',t(i===3&&!modern()?'classic':'rule'+i))); $('dialog-body').append(list);
+    if(modern()){paragraph('exactRule');paragraph('relayRule');paragraph('pageRule');paragraph('goal');}
     paragraph('resourceRule'); paragraph('oilNote');
     $('dialog-body').append(node('h3',t('giftTitle')));
     const gifts=node('div',null,{class:'gift-grid'});
@@ -130,7 +294,11 @@
   }
   function addPlans() {
     const preview=node('div',null,{class:'porch-preview'});
-    state.guests.forEach(g=>preview.append(node('span',`${t('name'+g.name)} · ${t(g.role)}`)));
+    state.guests.forEach(g=>{
+      const label=node('span',(g.lead?'✉ ':'')+t('name'+g.name)+' · '+t(g.role));
+      label.prepend(node('img',null,{src:'guest'+A.portrait(g)+'.webp',alt:''}));
+      preview.append(label);
+    });
     $('dialog-body').append(preview);
     const plans=node('div',null,{class:'plans'});
     Object.entries(E.PLANS).forEach(([key, plan])=>{
@@ -146,31 +314,74 @@
     const summary=node('div',null,{class:'report-summary'});
     summary.append(node('p',t('reportTotals',report)),node('p',t('reportWarmth',{before:report.before.warmth,after:report.after.warmth,gifts:report.gifts,cost:report.cost})),node('p',t('reportTrust',{before:report.before.trust,after:report.after.trust})),node('p',t('reportCarry',{n:report.carry})));
     $('dialog-body').append(summary); paragraph('reviewHint');
-    report.records.forEach(record=>{
-      const details=node('details',null,{class:'report-row'}), summary=node('summary');
-      summary.append(node('strong',guestName(record)+' · '),node('span',t(record.human?'human':'echo'),{class:record.human?'human':'echo'}),node('span',' · '+t(record.role)+' · '+t(record.decision==='admit'?'admitted':'sentAway')));
-      const list=node('ul');
-      record.facts.forEach(fact=>{
-        const li=node('li',`${fact.matches?'✓':'≠'} ${t(fact.key+'Label')}: ${translatedValue(fact.actual)} · ${t(fact.matches?'match':'mismatch')}`,{class:fact.matches?'':'bad'});
-        li.append(node('small',t('standard',{value:translatedValue(fact.expected)}))); list.append(li);
-      });
-      details.append(summary,list); $('dialog-body').append(details);
-    });
+    if(modern()) {
+      const status=node('div',(report.page?'✓ '+t('pageWon'):'× '+t('pageLost'))+' · '+pageCount(),{class:'page-status'});
+      $('dialog-body').prepend(status);
+      paragraph('exactRule');
+    }
+    report.records.forEach(record=>$('dialog-body').append(recordRow(record)));
+    $('dialog-body').append(button(t('journal')+' ↗',()=>openModal('journal'),'text-button','review-journal'));
   }
   function startNight() { closeModal(); if(commit({type:'start',plan:pendingPlan})) $('guest-0').focus({preventScroll:true}); }
-  function restart(same) {
-    closeModal(); state=E.create(same?state.seed:freshSeed()); pendingPlan='balanced';noticeKey='decisionNote';errorNotice=false;save();render();openModal('prepare');
+  function restart(same,seed) {
+    closeModal(); state=E.create(seed??(same?state.seed:freshSeed()),same?state.version:E.VERSION); pendingPlan='balanced';noticeKey='decisionNote';errorNotice=false;save();render();openModal('prepare');
   }
   function renderModal() {
     $('dialog-body').replaceChildren(); $('dialog-footer').replaceChildren();
     $('dialog-kicker').textContent=t('subtitle');
-    if(modal==='intro') {
-      $('dialog-title').textContent=t('title'); paragraph('intro'); paragraph('story1',{},'story');
-      paragraph('planStats',{...E.PLANS.balanced}); addRules(); addReference();
+    if(modal==='pause') {
+      $('dialog-title').textContent=t('pause');paragraph('resumeText',{n:state.night,saved:state.saved});paragraph('seedLabel',{seed:state.seed});
+      if(modern())$('dialog-body').append(node('strong',pageCount()));
+      paragraph(storageWorking?'saved':'saveUnavailable');
+      modalButton('continue',closeModal,true,'modal-primary');
+    } else if(modal==='challenge') {
+      $('dialog-title').textContent=t('challenge');paragraph('goal');paragraph('challengeText');
+      const input=node('input',null,{inputmode:'numeric',id:'seed-input','aria-label':t('challenge'),autocomplete:'off',value:seedInput});
+      $('dialog-body').append(input);
+      modalButton('start',()=>restart(false,Number(seedInput)),true,'modal-primary');
+      const sync=()=>{
+        seedInput=input.value;
+        const invalid=!/^\d{1,10}$/.test(seedInput)||Number(seedInput)>0xffffffff;
+        $('modal-primary').disabled=invalid;input.setAttribute('aria-invalid',String(invalid));
+      };
+      input.addEventListener('input',sync);sync();
+      modalButton('cancel',closeModal);
+    } else if(modal==='journal') renderJournal();
+    else if(modal==='retry') renderPractice();
+    else if(modal==='compare') {
+      const g=E.publicGuest(state,state.selected),r=g.relay;
+      $('dialog-title').textContent=guestName(g)+' · '+t('relayLabel');
+      const b=node('div',fieldName(r)+' · '+translatedValue(r.claim),{class:'story'});
+      $('dialog-body').append(b);addSources(r);
+      if(r.b){
+        const helper=g.kind==='neighbor'?'register':'ask';
+        if(g.checked.includes(helper)){
+          const get=num=>state.reports[Math.ceil(num/5)-1].records[(num-1)%5];
+          const a=get(r.a),b=get(r.b);
+          const expr=r.rule==='sum'?a.ticket+' + '+b.ticket:Math.max(a.ticket,b.ticket)+' − '+Math.min(a.ticket,b.ticket);
+          $('dialog-body').append(node('strong',expr+' = '+E.relayValue(r.rule,a,b),{id:'calculation'}));
+        }else if(!g.decision && state.phase==='receiving'){
+          const help=button(t(helper)+' · '+fieldName(r)+' = ?',()=>{
+            if(commit({type:'inspect',index:state.selected,method:helper}))renderModal();
+          },'text-button','calculate');
+          help.disabled=state.checks<E.COSTS[helper];
+          $('dialog-body').append(help);
+        }
+      }
+      paragraph('relayRule');
+      if(!g.decision && state.phase==='receiving')modalButton(g.marks.includes('relay')?'unmark':'mark',()=>toggleMark('relay'),true,'relay-mark');
+      modalButton('backDesk',closeModal,false,'modal-primary');
+    } else if(modal==='intro') {
+      $('dialog-title').textContent=t('title');
+      if(!storageWorking||noticeKey==='saveCorrupt')paragraph(storageWorking?'saveCorrupt':'saveUnavailable',{},'echo');
+      const cover=node('img',null,{src:'cover-art-v2.webp',alt:'',class:'intro-cover'});
+      $('dialog-body').append(cover);
+      paragraph('intro');paragraph('rule1');paragraph('rule2');paragraph('rule3');paragraph('pageRule',{},'story');seedButton();
       modalButton('start',()=>{closeModal();openModal('prepare');},true,'modal-primary');
     } else if(modal==='resume') {
       $('dialog-title').textContent=t('resumeTitle'); paragraph('resumeText',{n:state.night,saved:state.saved});
       paragraph('seedLabel',{seed:state.seed},'seed');
+      if(!modern())paragraph('classic');
       modalButton('continue',()=>{closeModal();if(state.phase==='prepare')openModal('prepare');else if(['review','ended'].includes(state.phase))openModal('report');},true,'modal-primary');
       modalButton('restart',()=>openModal('restart'));
     } else if(modal==='guide') {
@@ -178,17 +389,25 @@
       modalButton('close',closeModal,true,'modal-primary');
     } else if(modal==='prepare') {
       $('dialog-title').textContent=t('prepareTitle',{n:state.night});
-      paragraph('story'+state.night,{},'story'); paragraph(state.night%3===0?'coldNight':'mildNight',{},'weather');
+      if(modern()){
+        leadLine(state.night,state.guests.find(g=>g.lead));
+        if(state.night>1)paragraph(state.reports.at(-1).page?'pageWon':'pageLost',{},'previous');
+      } else paragraph('story'+state.night,{},'story');
+      paragraph(state.night%3===0?'coldNight':'mildNight',{},'weather');
+      if(modern()&&state.night===2)paragraph('relayRule');
       paragraph('prepareText'); addPlans();
+      if(state.night===1){paragraph('decisionNote');paragraph('rule5');}
+      if(modern())paragraph('story'+state.night);
       modalButton('start',startNight,true,'modal-primary');
     } else if(modal==='restart') {
-      $('dialog-title').textContent=t('restartTitle'); paragraph('restartText'); paragraph('seedLabel',{seed:state.seed},'seed');
+      $('dialog-title').textContent=t('restartTitle'); paragraph('restartText'); paragraph('seedLabel',{seed:state.seed},'seed');seedButton();
       modalButton('sameRoute',()=>restart(true),true,'modal-primary');modalButton('newRoute',()=>restart(false));modalButton('cancel',closeModal);
     } else if(modal==='report') {
       if(state.ending) {
         const key=state.ending[0].toUpperCase()+state.ending.slice(1);
         $('dialog-title').textContent=t('ending'+key);
-        const img=node('img',null,{src:'./cover-art-v2.webp',alt:'',class:'ending-illustration'});$('dialog-body').append(img);
+        if(modern())addChart();
+        else $('dialog-body').append(node('img',null,{src:'./cover-art-v2.webp',alt:'',class:'ending-illustration'}));
         paragraph(state.ending+'Text'); paragraph('endingStats',{n:state.reports.length,saved:state.saved,mistakes:state.mistakes});
         addReport();paragraph('seedLabel',{seed:state.seed},'seed');
         modalButton('sameRoute',()=>restart(true),true,'modal-primary');modalButton('newRoute',()=>restart(false));
@@ -201,6 +420,12 @@
     const back=node('a','↶',{href:I.withLanguage('../../games.html'),'aria-label':I.t('common.back'),title:I.t('common.back')});
     $('dialog-footer').append(back);
   }
+  $('pause').addEventListener('click',()=>openModal('pause'));
+  $('letter').addEventListener('click',()=>openModal('journal'));
+  $('journal').addEventListener('click',()=>openModal('journal'));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !modal && state.phase==='receiving'){event.preventDefault();openModal('pause');}
+  });
   $('help').addEventListener('click',()=>openModal('guide'));
   $('restart').addEventListener('click',()=>openModal('restart'));
   $('dialog-close').addEventListener('click',closeModal);

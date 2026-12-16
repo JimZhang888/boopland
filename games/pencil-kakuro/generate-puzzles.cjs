@@ -68,4 +68,4 @@ for (const [difficulty, shapes] of Object.entries(masks)) {
   }
   if (accepted !== 8) throw new Error('Could not author enough ' + difficulty + ' puzzles');
 }
-fs.writeFileSync(path.join(__dirname, 'puzzles.js'), '/* 24 deterministic, solver-verified Kakuro puzzles. Seed: 0x6a09e667. */\n(function(root) {\n  const puzzles = ' + JSON.stringify(result, null, 2) + ';\n  if (typeof module === "object" && module.exports) module.exports = puzzles;\n  else root.PencilKakuroPuzzles = puzzles;\n})(typeof globalThis !== "undefined" ? globalThis : this);\n');
+fs.writeFileSync(path.join(__dirname, 'puzzles.js'), '/* 90 book pages + 42 daily puzzles. See generate-puzzles.cjs. */\n(function(root) {\n  const puzzles = ' + JSON.stringify(require('./extend-book.cjs')(result), null, 2) + ';\n  if (typeof module === "object" && module.exports) module.exports = puzzles;\n  else root.PencilKakuroPuzzles = puzzles;\n})(typeof globalThis !== "undefined" ? globalThis : this);\n');

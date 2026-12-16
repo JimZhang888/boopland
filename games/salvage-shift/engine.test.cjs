@@ -152,3 +152,52 @@ for (const seed of [7, 31, 20261201]) test(`complete five-night rule simulation,
 });
 
 module.exports = { travel, solveCampaign };
+
+test('dispatch routes, protected slot and trip log survive a mid-run save', () => {
+  for(let n=0;n<5;n++) {
+    const s=E.dispatch(n);
+    E.start(s);
+    assert.ok(E.go(s,[1,0],true,0));
+    const restored=E.restore(E.serialize(s));
+    assert.deepEqual(restored.stops,[1,0,-1]);
+    assert.equal(restored.reserve,0);
+    E.start(restored);
+    while(restored.status==='active'&&restored.stops.length) E.tick(restored,{},1/30);
+    assert.equal(restored.status,'active');
+    assert.ok(E.atDock(restored));
+    assert.equal(restored.shield,0);
+    assert.deepEqual(E.cargo(restored).map(i=>i.id),[1,0]);
+    assert.equal(E.weight(restored),s.items[0].weight+s.items[1].weight+1);
+    assert.ok(E.interact(restored));
+    assert.equal(restored.shield,-1);
+    assert.deepEqual(restored.trips[0].ids,[1,0]);
+    assert.ok(E.restore(E.serialize(restored)));
+  }
+});
+
+test('route planner prices hazardous tiles, refuses overload and yields to manual input',()=>{
+  const s=E.dispatch(0);E.start(s);
+  const ids=[0,1,5,2,4];
+  const fast=E.plan(s,ids,false), safe=E.plan(s,ids,true);
+  assert.ok(fast.risk>safe.risk);
+  assert.equal(fast.w,11);
+  assert.equal(E.go(s,ids,true,0),false);
+  assert.equal(E.go(s,[1,1],true),false);
+  assert.equal(E.go(s,[0,1],true,0),true);
+  E.tick(s,{x:1});
+  assert.deepEqual(s.stops,[]);assert.equal(s.reserve,-1);
+});
+
+test('drop uses actual loading order, protection follows one cargo only',()=>{
+  const s=E.dispatch(0);E.start(s);
+  for(const id of [1,0]){
+    const i=s.items[id];
+    s.cart.x=s.player.x=i.x;s.cart.y=s.player.y=i.y;
+    assert.ok(E.interact(s,id));
+  }
+  assert.ok(E.protect(s,0));
+  E.hitCargo(s,160);
+  assert.ok(s.items[0].condition>98&&s.items[1].condition<98);
+  assert.ok(E.drop(s));assert.equal(s.items[0].status,'loose');assert.equal(s.shield,-1);
+  assert.equal(s.items[1].status,'loaded');
+});

@@ -68,6 +68,84 @@ const paintedTrim=[
   '<path d="M156 185l139-96 139 94" stroke="#a95d37" stroke-width="5"/><path d="M184 209v91m218-92-1 95M236 171l55-43" stroke="#f5e4a6" stroke-width="3"/><path d="M245 296q-17-1-30-29m130 28q23 1 34-28" stroke="#5f7b56"/><path d="M281 215q12-13 23 4-10 13-23-4Z" fill="#ce7643"/>'
 ];
 const colors=['#61ada7','#d9d4b9','#d6b497','#dbccb1','#bec9b1','#cfbf9d','#d7c5a8','#c6c7b0','#d6ceb3'];
+// New shelf. Each silhouette doubles as its cleaning stencil.
+const cream='#ffebbf',ink='#605246',sea='#579999',rust='#d67454',blue='#7e9fb2',gold='#ebb965',sage='#8ba47b',pink='#e7a186',dark='#47595a';
+const line=(d,c=ink,w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const fill=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const oval=(x,y,r,c,h=r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${c}"/>`;
+const box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const gleam=(x,y)=>line(`M${x} ${y}l13-12m-4 18 12-11`,'#fff8d5',4);
+const eyes=(x,y,d)=>[-1,1].map(k=>oval(x+d*k,y,6,dark,9)+oval(x+d*k-2,y-4,2,'white')+oval(x+(d+14)*k,y+20,12,pink,6)).join('')+line(`M${x-10} ${y+12}q10 13 20 0`,ink,3);
+const stud=(x,y)=>oval(x,y,6,gold)+line(`M${x-2} ${y+2}l4-4`);
+const flower=(x,y)=>`<g transform="translate(${x} ${y})">${repeat(5,i=>`<g transform="rotate(${i*72})">${oval(0,-14,9,cream,12)}</g>`)}${oval(0,0,8,gold)}</g>`;
+function add(mask,paper,art,scuffs){
+ shapes.push(mask);colors.push(paper);details.push(art);
+ paintedTrim.push(line(mask,'#77431b33',14)+line(mask,'#fff5ca80',7));
+ surfaceMarks.push(scuffs);
+}
+add('M119 154Q117 130 146 128H210L238 90H349L376 128H457Q478 129 478 156V305Q478 329 454 331H146Q118 330 119 306Z M153 126V109H196V126Z',sea,
+ box(126,151,345,156,19,'#506b69')+box(141,168,318,116,10,'#bd7b4d')+box(251,99,84,33,6,dark)+box(260,105,64,20,4,blue)+box(385,140,65,33,8,cream)+
+ repeat(5,i=>line('M'+(395+i*11)+' 145v22','#bd935e'))+oval(295,226,94,cream)+oval(295,226,84,dark)+oval(295,226,70,sea)+oval(295,226,59,dark)+oval(295,226,44,'#384857')+oval(278,207,17,'#9bc2c0')+gleam(306,248)+stud(154,145)+oval(163,199,11,rust)+stud(446,264),
+ 'M146 261h40m-36 6h23m215-20h41m-229-95h38');
+// Clock with raised ears and a visible winding dial.
+add('M172 131L172 64Q179 49 199 63L249 92Q300 77 349 92L404 57Q424 53 424 78L422 138Q478 241 407 301L431 339H364L350 323Q292 341 250 324L237 339H172L194 302Q125 238 172 131Z',gold,
+ fill('M188 125L185 75L231 102ZM371 103L410 76L403 126Z',pink)+oval(299,214,130,cream,113)+oval(299,214,112,'#fff6dc',98)+
+ repeat(12,i=>`<g transform="rotate(${i*30} 299 214)">${line('M299 128v'+(i%3?6:13),rust,4)}</g>`)+eyes(299,223,48)+line('M247 176L299 214L363 167',dark,7)+oval(299,214,10,rust)+line('M174 223l-27-7m27 17-23 2m270-18 27-9m-24 22 27 1'),
+ 'M222 308l10-12m-6 17 9-10M315 96l21 2');
+add('M146 348V166Q143 95 234 90H368Q449 95 453 167V348Z',rust,
+ fill('M168 346V169Q171 108 230 109H360Q420 115 421 170V346Z','#e99369')+box(187,141,217,40,9,dark)+box(179,125,233,28,8,rust)+line('M194 135h202',cream,4)+
+ box(188,198,214,125,10,rust)+fill('M220 221H365V304H220Z',cream)+line('M220 222L292 275L365 222M220 304L273 261M365 304L313 261')+oval(292,269,13,rust)+stud(200,211)+stud(389,311)+line('M158 179v122M432 173v145','#9f4c38',4),
+ 'M177 192l32-1m146-82 27 4m-204 220h29');
+add('M119 139Q119 118 146 119H231V102Q232 74 258 74H342Q369 74 369 102V119H451Q479 119 480 148V308Q479 336 452 336H142Q118 332 119 312Z M252 119H347V103Q347 96 336 96H263Q252 97 252 103Z', '#ae714d',
+ box(132,133,333,188,17,'#da9959')+line('M128 184H471M127 191H470',ink)+[191,385].map(x=>box(x,121,30,212,5,'#90563f')+box(x-6,171,42,42,6,gold)+box(x,178,30,26,3,'#99583f')+stud(x+15,192)+stud(x+15,304)).join('')+
+ fill('M242 234L334 209L357 281L265 306Z',cream)+fill('M262 282L286 241L307 257L317 243L341 272Z',sea)+oval(322,229,8,rust)+box(272,151,56,52,7,gold)+oval(300,177,7,dark)+line('M300 180v11',dark,5),
+ 'M140 149h31m59 147 19-6m176-67h33m-31 7h24');
+add('M158 117L168 62L236 99Q299 74 360 99L430 59L439 117Q476 172 439 238L454 302L392 296Q363 353 300 342Q219 355 194 296L139 308L153 232Q123 164 158 117Z',blue,
+ oval(298,248,104,'#f6d5a3',88)+fill('M175 97L225 119Q142 127 175 229ZM421 95L369 117Q447 126 416 234Z',sea)+
+ [228,365].map(x=>oval(x,173,69,cream)+oval(x,174,51,'#fff6d8')+oval(x,173,32,dark)+oval(x-9,161,10,cream)).join('')+fill('M278 205L316 205L297 232Z',gold)+repeat(3,i=>line('M'+(236+i*10)+' '+(240+i*24)+'q12 18 26 1t26 0t26 0t26 0','#c47f49',3))+line('M158 255l4 19 14-18M428 253l-8 22-11-20',cream,4),
+ 'M165 193l10 14m243-4 12-17m-70 100 13-16');
+add('M142 306V205Q145 171 178 171H211L199 124Q177 77 246 72Q291 63 317 82Q385 47 409 100L385 172H412Q451 173 454 207V306Q453 323 431 323H420V342H376V323H219V342H174V323H160Q142 322 142 306Z',sea,
+ fill('M221 187L210 128C174 62 294 71 312 98C357 60 428 88 390 133L377 187Z',gold)+fill('M238 175L228 124Q208 77 310 115Q394 72 372 131L363 177Z',cream)+eyes(303,128,36)+box(154,176,288,141,32,'#88bcb0')+line('M185 193h215',dark,6)+box(177,214,187,79,32,sea)+flower(270,252)+oval(404,273,22,cream)+line('M405 270l9-11M404 222v23',dark,5)+gleam(176,218),
+ 'M214 309h71m45-2h40m-97-100h35');
+// Butterfly
+add('M298 168Q196 44 107 105Q89 196 180 232Q115 317 217 342Q266 355 298 284Q356 384 431 320Q475 279 421 232Q508 176 481 99Q386 59 298 168Z',rust,
+ [0,1].map(i=>`<g transform="translate(${i*596} 0) scale(${i?-1:1} 1)">`+fill('M283 213Q223 114 125 119Q118 221 283 228Z',gold)+fill('M279 249Q173 216 178 294Q224 365 279 249Z',sea)+oval(190,163,28,cream,22)+oval(189,163,13,sea)+oval(220,281,18,gold)+line('M281 227L135 127M281 246L205 318M271 186L257 146',ink)+line('M143 193q23 23 55 24M171 260l-6 23',cream,5)+'</g>').join('')+oval(298,232,18,dark,71)+oval(298,169,22,gold)+line('M292 150q-11-37-30-30m42 31q14-37 32-27')+line('M298 300q34 40 4 58t25 28',rust),
+ 'M176 114l19 5m196 1 24-6M230 310l14-12');
+add('M173 290C70 126 243 34 337 66Q516 111 425 290L450 335Q306 369 146 335Z',blue,
+ oval(300,190,137,'#acd2d3',122)+oval(329,127,32,cream)+fill('M172 225Q235 199 290 232T427 226L414 296H190Z','#fff4d5')+box(244,185,109,79,4,rust)+fill('M218 190L295 129L378 190Z','#f6ecce')+box(260,202,23,28,2,gold)+box(305,205,28,58,7,'#9d664d')+
+ repeat(10,i=>oval(192+(i*83)%212,120+(i*61)%136,4,cream))+line('M190 176Q203 116 265 95M180 199l3-12','#f9f9dc',7)+fill('M174 280Q307 307 421 280L447 334Q300 361 149 334Z','#b3774e')+line('M178 296Q307 319 417 296M170 325Q302 351 429 325',gold,4)+oval(300,320,38,gold,14),
+ 'M362 102l24 19M221 319l28 3m117-4 33-6');
+add('M148 201C148 28 448 28 448 201V260C444 376 150 376 148 260Z',sea,
+ oval(298,197,151,'#8bb8a8',124)+oval(298,197,133,cream,110)+oval(298,197,119,'#e9ad92',98)+line('M152 226Q294 370 444 226',ink,3)+[271,326].map(x=>oval(x,154,17,cream,44)+oval(x,151,7,pink,27)).join('')+oval(299,220,67,cream,53)+eyes(299,211,27)+flower(214,177)+flower(385,218)+line('M273 328h50',gold,5),
+ 'M178 234l20 19m165 48 35-16M249 96l21-7');
+add('M158 336V198L107 195L293 62L364 111V86H405V139L485 196H441V336Z',cream,
+ fill('M120 192L294 66L474 192H439L295 104L161 192Z',rust)+line('M156 179L295 86L440 179',gold,5)+box(259,212,78,119,35,sea)+stud(315,277)+oval(299,160,24,blue)+line('M299 138v44M275 160h48',cream,4)+[182,361].map(x=>box(x,199,54,65,6,blue)+line('M'+(x+27)+' 200v62m-24-31h48',cream,4)+box(x-6,261,67,10,2,rust)).join('')+line('M161 311h96m81 0h99','#ba744e',6),
+ 'M172 286h19m-6 9h23m163-119 18 11');
+add('M99 277V158Q99 110 144 110H415Q463 111 463 165V226L487 237V303H430Q414 372 355 334L342 304H236Q205 387 154 327L147 304H98Z',gold,
+ box(111,139,338,99,21,cream)+repeat(5,i=>box(123+i*64,149,54,77,8,blue)+gleam(131+i*64,175))+line('M105 250h346M109 290h368',rust,6)+[191,385].map(x=>oval(x,304,41,dark)+oval(x,304,23,cream)+stud(x,304)).join('')+box(266,253,58,34,4,sea)+oval(459,270,11,cream)+line('M163 125h233',cream,4),
+ 'M111 265h26m-26 8h37m197 0h16');
+add('M294 118L280 80L304 69L313 106Q359 38 418 76Q398 121 337 117C494 65 469 358 344 341L298 331C165 409 62 78 259 112Z',rust,
+ fill('M311 111Q346 56 412 78Q383 116 311 111Z',sage)+line('M315 108l78-25')+oval(293,224,122,cream,105)+oval(293,224,104,'#f4d094',88)+repeat(12,i=>`<g transform="rotate(${i*30} 293 224)">${line('M293 147v11',ink,3)}</g>`)+line('M292 222l43-48',rust,8)+oval(293,224,24,sea)+stud(293,224)+line('M167 194q2-41 43-57',cream,6),
+ 'M391 286l16-19m-5 23 16-27M189 279l14 19');
+add('M121 161H175Q210 56 296 57Q395 54 421 161H477L438 334H160Z M207 161H390Q362 83 296 84Q235 82 207 161Z',gold,
+ box(124,162,349,35,9,'#b47949')+repeat(6,i=>line('M'+(143+i*3)+' '+(211+i*21)+'h'+(316-i*7),'#a76f43',5))+repeat(11,i=>line('M'+(158+i*28)+' 201l'+(5-i)*4+' 128','#f7d597',8))+fill('M151 167H279L224 266Z',rust)+line('M172 170L234 249M206 169L247 227M184 204H254M197 224H244',cream,4)+box(277,175,44,73,9,'#ae6541')+stud(299,227)+flower(388,239)+line('M198 155Q220 79 292 71',cream,4),
+ 'M232 121l16-14m99 7 13 11M315 312h57');
+add('M212 119V73Q296 44 387 73V119Q436 151 437 255Q442 345 388 350H204Q145 340 159 233Q160 146 212 119Z',dark,
+ box(213,69,172,60,14,sea)+repeat(10,i=>line('M'+(225+i*16)+' 81v30','#436968'))+oval(299,244,109,cream,96)+[253,344].map(x=>oval(x,183,59,cream)).join('')+eyes(299,173,50)+fill('M277 195Q300 174 320 195L298 209Z',gold)+fill('M178 215Q299 252 419 214L430 252Q308 286 166 251Z',rust)+line('M189 240q118 35 220 1',gold,5)+flower(366,254),
+ 'M201 277l12 23m188-34-7 19M248 114h29');
+add('M194 143V70H400V143H450V228L486 315H110L148 228V143Z',sea,
+ box(201,72,193,104,3,cream)+repeat(4,i=>line('M224 '+(96+i*12)+'h'+(110+i*8),'#956d50'))+box(125,143,350,22,9,dark)+box(157,171,284,59,8,'#8ec4ac')+oval(299,198,42,gold,20)+line('M175 233h250',dark,4)+repeat(2,j=>repeat(10,i=>oval(172+i*27-j*7,250+j*25,11,cream,10)))+box(221,291,153,15,6,dark)+stud(183,199)+stud(409,199),
+ 'M343 210l31-4m-15 11 25-5M166 300h31');
+add('M150 172Q157 140 193 137H262L257 78H329V98H282L290 136H404Q442 138 449 170V289Q438 332 392 334H209Q149 326 150 279Z',rust,
+ line('M118 92L479 60',dark,4)+oval(273,79,17,dark)+oval(317,76,16,dark)+box(161,146,277,97,20,cream)+repeat(3,i=>box(173+i*86,155,79,78,10,blue)+gleam(183+i*86,180))+line('M157 256H441M169 292H428',gold,5)+oval(301,278,45,cream,27)+fill('M267 290L290 263L301 278L313 258L337 290Z',sea)+line('M200 316h198',cream,5),
+ 'M191 267h34m-28 10h39m131-5h38');
+add('M95 191C106 67 491 71 495 191Q468 333 382 337H209Q125 329 95 191Z',blue,
+ oval(295,190,200,cream,97)+oval(295,189,183,sea,79)+oval(295,204,161,'#a7d0be',58)+fill('M189 190Q250 119 342 186L397 145L385 194L400 228L340 203Q253 275 189 190Z',rust)+oval(228,184,7,dark)+line('M253 163q29 25 0 66M275 166q29 27 0 62M301 176q27 20 0 46',cream,6)+oval(172,171,8,cream)+oval(191,150,5,cream)+line('M149 281Q290 349 444 283',cream,4),
+ 'M169 292l34 13m-19-3 23 11m172-13 42-13');
+add('M159 303V183Q158 151 185 125C126 54 249 33 254 99Q299 87 345 98C391 28 472 88 413 134Q446 156 440 302Q438 345 390 343H213Q164 343 159 303Z','#ca8755',
+ [213,383].map(x=>oval(x,102,28,pink)).join('')+box(171,104,258,228,71,'#dda061')+box(187,223,225,105,25,sea)+line('M195 248H405',cream,4)+box(255,226,26,49,6,'#965539')+stud(268,263)+oval(300,190,56,cream,36)+eyes(300,163,61)+oval(299,182,16,dark,10)+line('M299 193v7m0 0q-12 17-22 0m22 0q13 17 24 0',ink,3)+flower(357,277)+line('M185 199q-2-79 89-82',cream,4),
+ 'M202 274v22m8-14 1 20m166-169 15 16');
 function svg(id){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440"><defs><linearGradient id="wash" x2="24%" y2="100%"><stop stop-color="#ffedc0" stop-opacity=".36"/><stop offset=".48" stop-color="#fff8c9" stop-opacity=".03"/><stop offset="1" stop-color="#a75e25" stop-opacity=".17"/></linearGradient><pattern id="brushgrain" width="78" height="53" patternUnits="userSpaceOnUse"><path d="M0 18q19-9 48-5t30 3M8 21q31-6 58-2M29 8q12-5 20-1t-16 2ZM0 41q38 9 78-3M11 47q17 6 49-1" stroke="#76461c" fill="none" stroke-width="1.1" opacity=".16"/></pattern><clipPath id="object"><path d="${shapes[id]}"/></clipPath><pattern id="grain" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M1 8 L4 6 M8 2 L10 1" stroke="#6e604e" stroke-width=".8" opacity=".19"/></pattern></defs><g stroke="#6b583e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[id]}" fill="${colors[id]}"/>${details[id]}<g clip-path="url(#object)"><g fill="none" stroke="#835131" stroke-width="1.6">${paintedTrim[id]}</g><path d="${surfaceMarks[id]}" fill="none" stroke="#786951" stroke-width="1.2" opacity=".62"/><path d="${shapes[id]}" fill="url(#wash)"/><path d="${shapes[id]}" fill="url(#grain)"/><path d="${shapes[id]}" fill="url(#brushgrain)"/></g><path d="${shapes[id]}" fill="none" stroke-width="2"/><path d="${shapes[id]}" fill="none" stroke-width=".7" transform="translate(2 -1)" opacity=".4"/>${id===0?wheel(185)+wheel(330):''}</g></svg>`;}
 const api={shapes,svg,uri:id=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id))};if(typeof module!=='undefined')module.exports=api;else root.RenewalArt=api;
 })(typeof window==='undefined'?globalThis:window);

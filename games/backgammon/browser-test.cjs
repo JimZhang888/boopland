@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
 const E = require('./engine.js');
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const root = path.resolve(__dirname, '../..');
-const artifacts = path.join(__dirname, 'artifacts');
+const artifacts = path.resolve(process.env.BACKGAMMON_QA || path.join(__dirname, 'artifacts'));
 const profile = path.join(artifacts, 'browser-profile');
 const executable = process.env.BACKGAMMON_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const results = [], errors = [];
@@ -95,7 +95,7 @@ function ending(player, score = [4, 0]) {
   const portFile = path.join(profile, 'DevToolsActivePort');
   await waitFor(() => fs.existsSync(portFile), 'private Chrome port');
   const port = fs.readFileSync(portFile, 'utf8').split(/\r?\n/)[0];
-  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+  const [target] = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
   cdp = new CDP(socket); await cdp.call('Page.enable'); await cdp.call('Runtime.enable');
@@ -248,7 +248,7 @@ function ending(player, score = [4, 0]) {
   if (cdp) { try { await cdp.call('Browser.close'); } catch {} }
   if (child && child.exitCode === null) { await delay(250); if (child.exitCode === null) child.kill(); }
   // Only this test's explicitly known private profile is eligible for cleanup.
-  if (path.resolve(profile) === path.join(path.resolve(__dirname), 'artifacts', 'browser-profile')) {
+  if (path.resolve(profile) === path.join(artifacts, 'browser-profile')) {
     try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
   }
   console.log(`Browser checks: ${report.passed} passed, ${report.failed} failed`);

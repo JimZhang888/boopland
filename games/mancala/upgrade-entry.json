@@ -1,0 +1,12 @@
+{
+  "description": "逐颗播种，连走捕获。挑战棋师和每日残局，或与朋友同屏赛六局。",
+  "locales": {
+    "en": { "description": "Chain turns and captures. Take on the Master, solve a daily endgame or play six rounds with a friend." },
+    "ja": { "description": "連続手と捕獲で種を集めよう。名人戦、日替わりの詰め問題、ふたりで遊ぶ全6局の対戦も。" },
+    "ko": { "description": "추가 차례와 잡기로 씨앗을 모으세요. 명인 대결과 매일 바뀌는 끝내기, 친구와 함께하는 여섯 판도 즐겨 보세요." },
+    "fr": { "description": "Enchaînez les coups et les captures. Défiez le maître, résolvez la fin de partie du jour ou jouez six manches à deux." },
+    "de": { "description": "Kombiniere Extrazüge und Fänge. Fordere den Meister heraus, löse das Tagesrätsel oder spiele sechs Runden zu zweit." },
+    "es": { "description": "Encadena turnos y capturas. Desafía al maestro, resuelve el final diario o juega seis rondas en pareja." },
+    "pt-BR": { "description": "Combine turnos extras e capturas. Desafie o mestre, resolva o final do dia ou jogue seis rodadas com um amigo." }
+  }
+}

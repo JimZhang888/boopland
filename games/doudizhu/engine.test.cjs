@@ -122,7 +122,102 @@ test('eight complete dictionaries, matching variables, bindings and lobby regist
   for(const [lang,dict] of Object.entries(messages)) { assert.deepEqual(Object.keys(dict).sort(),keys,lang); for(const key of keys) assert.deepEqual(vars(dict[key]),vars(messages.en[key]),`${lang}.${key}`); }
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const [,key] of html.matchAll(/data-i18n(?:-label|-title|-content)?="([^"]+)"/g)) if(!key.startsWith('common.')) assert.ok(keys.includes(key),key);
-  for(const [,file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) if(!file.startsWith('#')) assert.ok(fs.existsSync(path.resolve(__dirname,file)),file);
+  for(const [,file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) if(!file.startsWith('#')) assert.ok(fs.existsSync(path.resolve(__dirname,file.split(/[?#]/)[0])),file);
   const context={window:{}}; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/doudizhu/index.html'); assert.equal(entries.length,1); assert.equal(entries[0].category,'棋牌'); assert.equal(Object.keys(entries[0].locales).length,7);
+});
+
+const S = require('./study.js');
+test('every lesson is legal, has a forced win and a losing alternative', () => {
+  const expected=['K','44','3','A','876543','4333','yx','543333','665544','9988777666','','2'];
+  const ranks=h=>h.map(id=>'3456789TJQKA2xy'[E.rank(id)-3]).join('');
+  for (const [i,l] of S.lessons.entries()) {
+    const s=S.setup(l), solve=S.solver(), all=[...s.hands.flat(),...s.played];
+    assert.equal(new Set(all).size,all.length);
+    if (s.trick) assert.ok(E.classify(s.trick.cards));
+    const root=solve(s);
+    assert.equal(root.landlord,s.landlord===0);
+    assert.equal(ranks(root.options[0].cards),expected[i]);
+    assert.ok(root.options.some(o=>!o.wins));
+    // Walk every legal reply to the recommended strategy.
+    function prove(node) {
+      if (node.phase==='finished') return assert.ok(node.scores[0]>0);
+      const choices=solve(node).options;
+      const team=(node.turn===node.landlord)===(node.landlord===0);
+      for(const o of team ? [choices[0]] : choices) {
+        const child=structuredClone(node);
+        assert.ok(E.play(child,child.turn,o.cards)); prove(child);
+      }
+    }
+    prove(s);
+  }
+  assert.throws(()=>S.solver()(E.newGame(45)));
+});
+test('closed policies cannot inspect any hidden card, seed or bottom',()=>{
+  for(let seed=1;seed<=75;seed++) {
+    const s=E.newGame(seed*7717,0);
+    E.bid(s,0,3); E.play(s,0,[s.hands[0].at(-1)]);
+    const proxy=new Proxy(s,{get(o,k){
+      if(k==='hands') return o.hands.map((h,i)=>i===s.turn?h:new Proxy(h,{get(t,k){assert.equal(k,'length');return t.length;}}));
+      assert.ok(['phase','turn','landlord','played','trick'].includes(k),k);return o[k];
+    }});
+    for(let level=0;level<3;level++) {
+      const decision=E.chooseMove(proxy,1,level);
+      [s.hands[0][0],s.hands[2][0]]=[s.hands[2][0],s.hands[0][0]];
+      assert.deepEqual(E.chooseMove(s,1,level),decision);
+    }
+  }
+});
+test('seat rotation replays every bid and play to exactly the same final outcome',()=>{
+  for(let i=0;i<8;i++){
+    const s=E.newGame(931+i); E.bid(s,s.turn,3);
+    while(s.phase==='playing')assert.ok(E.play(s,s.turn,E.chooseMove(s)));
+    const order=p=>(p+1)%3;
+    for(let j=0;j<s.history.length;j++){
+      const a=S.branch(s,j), actor=s.history[j].player;
+      assert.equal(a.turn,0);
+      for(const step of s.history.slice(j)){
+        const p=(step.player+3-actor)%3;
+        assert.ok(step.kind==='bid'?E.bid(a,p,step.value):E.play(a,p,step.cards));
+      }
+      assert.deepEqual(a.scores,[s.scores[actor],s.scores[order(actor)],s.scores[order(order(actor))]]);
+    }
+  }
+});
+test('cover calculation and team tactics depend on structure and seating',()=>{
+  for(const [h,n] of [['3 3 3 4 4 4 5 6',1],['3 3 3 4 4 4 5 6 7 8 9 10',2],['3 4 6 7 A 2',6]])assert.equal(E.bidReport(cards(h),0).turns,n);
+  const feed=E.view(S.setup(S.lessons[2]));
+  assert.equal(E.plan(feed,1).reason,'feed');
+  const block=E.view(S.setup(S.lessons[3]));
+  assert.equal(E.plan(block,2).reason,'block');
+  assert.equal(E.rank(E.plan(block,2).move[0]),14);
+  const safe=E.view(S.setup([1,'7A','8','Q','K']));
+  assert.equal(E.plan(safe,1).reason,'yield');
+});
+test('long airplane wings, joker duplicates, four with pairs and exact scoring',()=>{
+  const hand=cards('3 3 3 4 4 4 5 5 5 6 6 6 7 7 8 8 9 9 10 10');
+  assert.equal(E.classify(hand).type,'airplanePair');
+  assert.ok(E.moves(hand).some(m=>m.size===20));
+  assert.equal(E.classify([53,53]),null);
+  const s=E.newGame(0,0);E.bid(s,0,3);
+  s.hands=[cards('3 3 3 3 SJ BJ'),cards('4 4 4 4 5'),cards('A')];
+  for(const [i,h] of [[0,'3 3 3 3'],[1,'4 4 4 4'],[2,''],[0,'SJ BJ']])assert.ok(E.play(s,i,h?cards(h):[]));
+  assert.equal(s.bombs,3);assert.deepEqual(s.scores,[48,-24,-24]);
+  const four=E.newGame(0,0); E.bid(four,0,3);four.hands[0]=cards('5 5 5 5 6 6 7 7');
+  E.play(four,0,four.hands[0]);assert.equal(four.bombs,0);assert.deepEqual(four.scores,[12,-6,-6]);
+});
+
+test('loader accounting, lesson copy, registration snippet and static assets',()=>{
+  const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+  const html=read('index.html');
+  assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]),[...html.matchAll(/<script[^>]*src="([^"]+)"/g)].filter(([,src])=>!/(analytics|game-loader)\.js/.test(src)).length);
+  assert.equal((html.match(/analytics\.js/g)||[]).length,1);
+  for(const [,url] of read('style.css').matchAll(/url\("([^"]+)"\)/g)) assert.ok(fs.existsSync(path.resolve(__dirname,url)),url);
+  const registration=JSON.parse(read('upgrade-entry.json'));
+  vm.runInNewContext(read('translations.js'),{BooplandI18n:{register:(_,langs)=>{
+    for(const [lang,d] of Object.entries(langs)) {
+      assert.ok((lang==='zh-CN'?registration:registration.locales[lang]).description);
+      for(let i=0;i<S.lessons.length;i++)assert.ok(d['puzzle'+i]&&d['why'+i],lang+i);
+    }
+  }}});
 });

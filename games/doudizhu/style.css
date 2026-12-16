@@ -7,11 +7,10 @@
   --red: #bc4935;
   --green: #3b5f48;
   --ochre: #8b582b;
-  --grain: url("../../assets/game-grain.svg");
   --script: KaiTi, STKaiti, "Kaiti SC", Georgia, serif;
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
-  background: var(--paper) var(--grain);
+  background: var(--paper) url("../../assets/game-grain.svg");
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -42,7 +41,7 @@ a svg, button svg {
   flex: none;
 }
 button {
-  background: var(--cream) var(--grain);
+  background: var(--cream) url("../../assets/game-grain.svg");
   border: 1px solid #927451;
   border-radius: 14px 12px 15px 13px;
   padding: 6px 20px;
@@ -126,7 +125,7 @@ button:not(.card):enabled:active { transform: translateY(1px); box-shadow: inset
   border-radius: 10% 9% 9% 10% / 16% 15% 16% 15%;
   border: 1px solid #99784f;
   padding: calc(var(--rail) + var(--inset));
-  background: var(--grain), repeating-linear-gradient(176deg,#f5dcab 0 3px,#efd29e 4px,#f4d9aa 6px,#fae3b9 9px);
+  background: url("../../assets/game-grain.svg"), repeating-linear-gradient(176deg,#f5dcab 0 3px,#efd29e 4px,#f4d9aa 6px,#fae3b9 9px);
   box-shadow: inset 0 2px #fff2cc, 0 3px #b29165, 0 7px 11px #7a5d3824;
 }
 .table::before, .table::after {
@@ -139,7 +138,7 @@ button:not(.card):enabled:active { transform: translateY(1px); box-shadow: inset
 }
 .table::before {
   border: 1px solid #6c795b;
-  background: var(--grain), url("./paper.svg"), radial-gradient(ellipse at 50% 42%, #dcebd3, #b8d0b1 83%);
+  background: url("../../assets/game-grain.svg"), url("./paper.svg"), radial-gradient(ellipse at 50% 42%, #dcebd3, #b8d0b1 83%);
   box-shadow: inset 0 2px 6px #48613842, 0 1px 1px #fffae7;
 }
 .table::after { inset: calc(var(--rail) + 8px); border: 1.5px dashed #fffce2c9 }
@@ -240,7 +239,7 @@ button:not(.card):enabled:active { transform: translateY(1px); box-shadow: inset
 .opponent .profile {
   position: relative;
   margin-top: -16px;
-  background: var(--cream) var(--grain);
+  background: var(--cream) url("../../assets/game-grain.svg");
   border-radius: 22px 19px 22px 20px;
   border: 1px solid #ac9870;
   padding: 6px 16px;
@@ -276,7 +275,7 @@ button:not(.card):enabled:active { transform: translateY(1px); box-shadow: inset
   text-align: center;
   font: bold 16px/1.3 var(--script);
   color: #61482e;
-  background: #fff9e6 var(--grain);
+  background: #fff9e6 url("../../assets/game-grain.svg");
   padding: .45em .85em;
   border-radius: 15px 14px 15px 3px;
   border: 1px solid #b59a6c;
@@ -465,7 +464,7 @@ dialog {
   border: 1px solid #aa956f;
   border-radius: 22px 19px 20px 17px;
   color: var(--ink);
-  background: var(--cream) var(--grain);
+  background: var(--cream) url("../../assets/game-grain.svg");
   box-shadow: 0 4px #cbb58c, 0 12px 36px #28352733;
 }
 dialog::backdrop { background: #25362270 }
@@ -683,4 +682,157 @@ dialog::backdrop { background: #25362270 }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
+}
+
+/* The score book and the open-hand table */
+.navigation, .modes, .choices, .rail, .stamp { display:flex; align-items:center; justify-content:center; gap:10px }
+.navigation { justify-self:start }
+#book, .modes button { font-size:15px; padding:5px 15px; border-radius:21px 25px 20px 25px }
+#book { background-color:#fff4d8; font-variant-numeric:tabular-nums }
+#book svg { width:22px; height:22px; stroke:#816644; stroke-width:1.55 }
+#total.long { font-size:12px; max-width:7ch; overflow-wrap:anywhere }
+.welcome { gap:clamp(8px,1.7dvh,20px) }
+.illustration { width:min(95cqw,83cqh,710px) }
+.modes { flex-wrap:wrap; gap:6px }
+.modes button { background-color:#f6f6df; color:var(--green); border-color:#8e9e71; box-shadow:inset 0 -2px #c4cea7 }
+#bid-note, #study-name {
+  color:#704927;
+  font:600 clamp(15px,2.2dvh,21px)/1.45 var(--script);
+  text-wrap:balance;
+  text-align:center;
+  padding:.65em 1.4em;
+  background: url("./card-table.svg") center / 100% 100% no-repeat;
+}
+#study-name { grid-column:2; grid-row:1; align-self:center; justify-self:center; font-size:clamp(18px,3dvh,30px) }
+.study .arena { grid-template-rows:35% 1fr }
+.study .player-action,.study .card-count { display:none }
+.study .score-strip>span:not(:last-child) { display:none }
+.study .score-strip>span:last-child { border:none }
+.sandbox #book { border-color:#994a32; background-color:#ffdfba }
+.face-up { font: bold clamp(18px,3.3dvh,32px) Georgia,serif; color:#673d26; letter-spacing:.1em; background:var(--cream) url("../../assets/game-grain.svg"); border:1px solid #af9166; padding:4px 10px; border-radius:7px 5px; box-shadow:1px 2px #907d5433 }
+.partner .role::before {content:"♥"; color:#984734 }
+.urgent { color:#9e3720 }
+#pass.recommended, [data-bid].recommended { outline:2px dashed #865934; outline-offset:2px; background-color:#ffecb6; color:#4d4426; box-shadow:inset 0 -2px #dcc58f }
+.hand .card { touch-action:none; -webkit-touch-callout:none; transition:transform 100ms ease-out, box-shadow 100ms }
+.hand { user-select:none; -webkit-user-select:none }
+.joker .card-rank::before { content:"☆"; font-size:1.2em }
+.joker.red .card-rank::before { content:"★" }
+.stamp { min-height:74px; padding:6px; background:url("./card-table.svg") center/100% 100% no-repeat; margin:0 auto 8px; max-width:320px }
+.stamp img { height:64px; max-width:32%; object-fit:contain }
+.stamp strong { font: bold 28px var(--script); color:#834824 }
+.ledger { display:grid; grid-template-columns:2fr repeat(4,1fr); text-align:right; gap:2px; font-variant-numeric:tabular-nums }
+.ledger strong { text-align:left }
+.ledger b { color:#873f22 }
+.choices { margin:10px 2px; gap:6px }
+.choices button { flex:1; padding:4px; font-size:14px }
+.rail { padding:4px 2px }
+.rail button { width:44px; font:600 23px/1 Georgia; padding:0 }
+.rail input { min-width:0; flex:1; accent-color:var(--green); height:36px }
+.holding { padding:5px 10px; border-top:1px dashed #c1b38b }
+.holding strong { display:block; font-size:13px }
+.holding span { font:600 18px/1.3 Georgia; letter-spacing:.035em; word-spacing:3px }
+.holding.acting { background:#e7edd5; border-radius:9px }
+.lesson-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:4px }
+.lesson-grid button { text-align:left; padding:8px; justify-content:flex-start; line-height:1.2; font-size:14px }
+.lesson-grid button b { font: bold 19px Georgia; color:#985331; padding:3px 5px; border-right:1px dashed #c6ae83 }
+.lesson-grid button.done { background-color:#e8efd8 }
+.dialog-copy>button { margin:4px 4px 8px; padding:6px 12px }
+.dialog-actions button { flex:1; padding-inline:6px; line-height:1.2; overflow-wrap:anywhere }
+.dialog-copy { scrollbar-width:thin; scrollbar-color:#b5aa83 transparent }
+.dialog-sheet, .dialog-actions, .dialog-copy { min-width:0 }
+.dialog-sheet header { gap:4px }
+#close-dialog { flex:none }
+@media (prefers-reduced-motion:no-preference) {
+  .active .avatar { transform-origin:50% 95%; animation:nod .72s ease-in-out }
+  .right.active .avatar { animation-direction:reverse }
+  .avatar { transition:filter .2s }
+  .player-action:not(:empty), .stamp { animation:stamp .27s ease-out }
+  .friend { animation:peek .5s ease-out; transform-origin:50% 93% }
+  .friend.cat { animation-delay:90ms }
+  .trick-cards:not([hidden]) .card { animation:land .23s ease-out }
+  @keyframes land { from {opacity:.4; translate:0 -9px; rotate:-5deg} }
+  @keyframes stamp { from {opacity:0; transform:scale(.9) rotate(-4deg)} }
+  @keyframes nod { 35% { transform:rotate(5deg) translateY(-4%) } 65% { transform:rotate(-2deg) } }
+  @keyframes peek { from { opacity:.25; transform:rotate(-6deg) translateY(20%) } }
+}
+@media(max-width:960px) {
+  .navigation { gap:4px }
+  .back span { display:none }
+  #book { padding:4px 9px; font-size:13px }
+  #bid-note { font-size:14px }
+}
+@media(max-width:639px) {
+  .navigation { gap:0 }
+  #book { font-size:12px; padding:0 5px; gap:2px }
+  #book svg { width:18px; height:18px }
+  .score-strip>span { padding-inline:1.6vw }
+  .score-strip>span span { max-width:15vw; overflow-wrap:anywhere; text-align:center }
+  .modes button { padding:5px 10px; font-size:14px }
+  .illustration { width:min(106cqw,81cqh) }
+  .welcome { gap:2.6dvh }
+  .welcome p { font-size:15px }
+  .lesson-grid { gap:6px }
+  .lesson-grid button { padding:5px; font-size:13px; overflow-wrap:anywhere }
+  .lesson-grid button b { padding:1px 3px; font-size:16px }
+  .dialog-actions { gap:6px }
+  .dialog-actions button { font-size:13px }
+  .choices button { font-size:13px }
+  #summary { padding-inline:12px }
+  #bid-note { font-size:13px; padding:10px 15px }
+  .study .arena {grid-template-rows:1fr 1fr}
+  #study-name { font-size:15px; overflow-wrap:anywhere }
+  .face-up { font-size:17px; padding:3px 6px }
+}
+@media(max-width:359px) {
+  .header-actions { gap:0 }
+  .header-actions button { width:39px; background:none; border:none; box-shadow:none }
+  .score-strip>span { padding-inline:4px }
+  .score-strip>span span { font-size:10px }
+  #book { padding-inline:4px }
+  .navigation a { min-width:36px }
+  .modes button { padding-inline:8px; font-size:13px }
+  .dialog-sheet { padding-inline:10px }
+  .dialog-actions button { padding-inline:3px; font-size:12px }
+}
+@media(min-width:640px) and (min-height:850px) and (max-aspect-ratio:9/10) {
+  .study .arena { grid-template-rows:55% 45% }
+}
+@media(min-width:500px) and (max-height:530px) {
+  .welcome { gap:2dvh 0 }
+  .illustration { grid-row:1/5; width:min(100%,137cqh) }
+  .modes button { min-height:40px; padding:3px 12px; font-size:13px }
+  #bid-note { font-size:12px; padding:9px 18px; line-height:1.25 }
+  #study-name { font-size:14px; padding:5px 16px }
+  .study .arena {grid-template-rows:26% 1fr}
+  .study .avatar { height:39cqh }
+  .face-up { font-size:15px; padding:1px 8px }
+  .dialog-sheet header { padding-bottom:1px }
+  .dialog-actions { padding-top:3px }
+  .dialog-copy { padding-block:4px }
+}
+@media(prefers-reduced-motion:reduce) { .hand .card {transition:none} }
+
+
+.portrait { position:relative; max-width:100%; display:flex; justify-content:center; flex-shrink:1; min-height:0 }
+.portrait .avatar { object-fit:contain; max-width:100% }
+.mood { position:absolute; top:0; left:86%; width:26%; transform:rotate(9deg); pointer-events:none }
+.right .mood { left:auto; right:86%; transform:scaleX(-1) rotate(9deg) }
+.mood g { display:none }
+[data-mood=thinking] .thinking,[data-mood=played] .played,[data-mood=last] .last { display:block }
+@media (prefers-reduced-motion:no-preference) {
+  .mood g { animation:stamp .26s ease-out; transform-origin:50% 100% }
+}
+.sample { display:grid; grid-template-columns:36% 64%; align-items:center; padding:5px 0; border-top:1px dashed #c1b38b; font-size:14px; overflow-wrap:anywhere }
+.sample .trick-cards { height:54px; --w:min(37px,20cqw) }
+@media (max-width:639px) {
+  .sample { font-size:12px }
+  .mood { width:24% }
+  .portrait { max-width:94% }
+}
+@media (max-height:530px) and (min-width:500px) {
+  dialog[data-kind="replay"] .dialog-sheet { grid-template-columns:minmax(0,1fr) 30%; grid-template-rows:auto 1fr auto; column-gap:12px }
+  dialog[data-kind="replay"] header { grid-column:1/-1 }
+  dialog[data-kind="replay"] .dialog-copy { grid-row:2/4 }
+  dialog[data-kind="replay"] .dialog-actions { flex-direction:column }
+  dialog[data-kind="replay"] .dialog-actions button { width:100% }
 }

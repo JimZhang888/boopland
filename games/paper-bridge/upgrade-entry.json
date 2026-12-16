@@ -1,0 +1,12 @@
+{
+  "description": "画木桥，系吊索，让邮车满载过桥。挑战 54 关和每日邮路，存下最省钱的蓝图。",
+  "locales": {
+    "en": { "description": "Brace a timber bridge for the mail van. Try 54 crossings and a daily route, and save your cheapest plans." },
+    "ja": { "description": "木とロープで橋を架け、郵便車を渡そう。全54面と日替わりの配達路で、最も安く渡れた図面を保存。" },
+    "ko": { "description": "나무와 밧줄로 다리를 놓아 우편차를 건네세요. 54개 스테이지와 오늘의 길에서 최저 비용 설계도를 남겨 보세요." },
+    "fr": { "description": "Bois, cordes et fourgon postal. Relevez 54 défis et celui du jour, puis gardez vos plans les plus économiques." },
+    "de": { "description": "Baue mit Holz und Seilen für den Postwagen. Meistere 54 Brücken und die Tagesroute und sichere deine günstigsten Pläne." },
+    "es": { "description": "Tiende un puente de madera y cuerdas para el correo. Supera 54 cruces y la ruta diaria y guarda tus planos más económicos." },
+    "pt-BR": { "description": "Construa pontes de madeira e corda para o furgão postal. Encare 54 travessias e a rota diária e salve seus projetos mais baratos." }
+  }
+}

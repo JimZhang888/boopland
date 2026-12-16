@@ -100,5 +100,167 @@ es:[
 'As velas vieram de um avental velho. O barco nunca passou da bacia do jardim, mas voltou com uma tarde inteira de vento.',
 'A casinha ficava numa árvore baixa. O primeiro visitante da primavera não se mudou para lá, mas deixou uma pena macia na entrada.']};
 const dictionaries={};for(const [lang,row]of Object.entries(rows)){const values=row.split('|');if(values.length!==keys.length)throw Error('Translation columns: '+lang+' '+values.length+'/'+keys.length);const d=Object.fromEntries(keys.map((k,i)=>[k,values[i]]));names[lang].forEach((name,i)=>{d['item'+i]=name;d['story'+i]=stories[lang][i];});dictionaries[lang]=d;}
+const extra={
+ 'zh-CN':`旅行相机|胶卷最后一格，留给每次都在镜头背后的爸爸。那天大家一起按下了快门。
+猫耳挂钟|每天四点半，猫耳朵下就多一只小板凳。有人正等着烤箱里的饼干。
+巷口邮筒|寄给明年的信回来了。信封上的小手印，已经比收信人的手小了一圈。
+贴纸行李箱|搬家那天，妹妹说只带最重要的东西。打开箱子，里面是一床给小狗的毯子。
+陶瓷夜枭|书店打烊后，只有它还睁着眼睛。小读者把没读完的书摊在它面前。
+晨光烤面包机|第一片总会烤得深一些。哥哥拿来做成熊耳朵，摆在妹妹的早餐盘里。
+蝴蝶风筝|线轴上还绕着一根红毛线。那是外婆接上的，让蝴蝶再飞高一点。
+雪屋玻璃球|南方的小朋友第一次看雪，是在这个球里。她把雪摇到了屋顶，给小屋盖被子。
+白兔针线盒|盒底还藏着一颗歪歪的纽扣。那是我第一次给布兔子缝上的眼睛。
+饼干小屋|每到冬天，妈妈就在陶屋里藏一张纸条。循着上面的脚印能找到姜饼。
+放学巴士|后排的红座位永远空着。弟弟说，玩具熊放学晚，要给它留个位置。
+苹果计时器|一颗苹果的时间，够爷爷削一条长长的果皮。孙女拿它在盘子里摆了一朵花。
+格布野餐篮|那天突然下雨，草地没去成。打开篮子，他们在餐桌底下野餐，雨一直敲着窗。
+企鹅保温壶|滑冰场边，三双小手轮流捧着它。最后一杯可可，留给了教大家站稳的姐姐。
+薄荷打字机|空格键上有两道指印。兄妹一人写一句，合写了全家第一份报纸。
+山谷缆车|爷爷在两张椅子间拉了线。红色车厢每天运送一颗糖，来回都是满载。
+锦鲤搪瓷盆|小时候我总担心倒水会把鱼倒掉。现在轮到女儿伸出两只小手，捧住盆里的鱼。
+小熊书包|最后一只口袋里找到一张地图。从家到学校只有三条街，沿路却画了七只猫。`,
+ en:`Travel camera|We saved the last frame for Dad, always behind the lens. That day we pressed the shutter together.
+Cat clock|At half past four a stool appears below those ears. Someone is waiting for the biscuits to bake.
+Corner mailbox|A letter to next year came back. The handprint on the envelope was smaller than the hand that opened it.
+Sticker suitcase|On moving day my sister packed only the essentials. Inside was one blanket for the dog.
+Night owl|After closing time only the owl kept its eyes open. A reader left an unfinished book open for it.
+Morning toaster|The first slice always came out dark. My brother cut it into bear ears for my breakfast.
+Butterfly kite|A strand of red wool still winds round the reel. Grandma tied it on so the butterfly could fly higher.
+Snow globe|Her first snow fell inside this globe. She shook a blanket of it onto the little roof.
+Rabbit sewing tin|A crooked button hides at the bottom. It was the very first eye I sewed on my stuffed rabbit.
+Biscuit cottage|Each winter Mum hid a note in the clay house. Follow the tiny footprints to find the gingerbread.
+After-school bus|My brother saved the last red seat. Teddy always got out of school late.
+Apple timer|One turn gave Grandpa time to peel a long apple curl. His granddaughter made it into a flower.
+Picnic basket|The rain ruled out the meadow. They unpacked lunch under the table while drops tapped the window.
+Penguin flask|Three pairs of hands took turns warming up by the rink. The last cocoa went to our skating teacher.
+Mint typewriter|Two fingerprints on the space bar. We wrote one sentence each for our first family newspaper.
+Valley cable car|Grandpa strung a line between two chairs. A sweet travelled each way in the little red cabin.
+Koi basin|I used to worry the fish would pour out. Now my daughter cups her hands around it.
+Bear backpack|A map in the last pocket showed the way to school. Three streets and seven cats.`,
+ ja:`旅のカメラ|最後の一枚はいつも撮る側の父に。あの日は一緒にシャッターを押した。
+猫の時計|四時半になると猫の下に踏み台が出る。クッキーが焼けるのを待っているのだ。
+角のポスト|来年の自分への手紙が届いた。封筒の手形は今の手より一回り小さい。
+旅かばん|引っ越しの日、妹が大事なものだけ詰めた。中には犬の毛布が一枚。
+夜のフクロウ|閉店後も目を開けている。本屋の子は読みかけの本を開いて置いた。
+朝のトースター|一枚目はいつも焦げた。兄が切って朝ごはんにクマの耳を添えてくれた。
+蝶のたこ|糸巻きには赤い毛糸。もっと高く飛べるよう祖母が結んでくれた。
+雪の小屋|初めての雪はこの球の中。少女は振って屋根に白い布団をかけた。
+ウサギの裁縫箱|底にゆがんだボタン。初めてぬいぐるみに縫った目だった。
+お菓子の家|冬になると母が陶器の家に手紙を隠した。足跡を追うとお菓子がある。
+帰りのバス|弟は後ろの赤い席を空けていた。クマの下校はいつも遅い。
+リンゴタイマー|一周する間に祖父がむいた長い皮。孫が皿の上で花にした。
+ピクニックかご|雨で草原には行けず、窓を打つ雨音を聞きながら机の下で食べた。
+ペンギンの水筒|リンクの横で三人が順に手を温めた。最後のココアは先生に。
+ミント色のタイプライター|スペースキーに二人の指の跡。一文ずつ家族新聞を書いた。
+谷のロープウェイ|祖父が椅子の間に糸を張った。赤い車両は往復ともあめ玉を一つ運ぶ。
+コイの洗面器|水と一緒に魚が流れそうで心配だった。今は娘が両手で守っている。
+クマのリュック|最後のポケットから通学路の地図。道は三本、猫は七匹。`,
+ ko:`여행 카메라|마지막 한 장은 늘 사진을 찍어 주는 아빠 몫. 그날은 다 함께 셔터를 눌렀어요.
+고양이 시계|네 시 반이면 고양이 아래 발판이 생겨요. 누군가 쿠키가 익기를 기다려요.
+골목 우체통|내년의 나에게 쓴 편지가 왔어요. 봉투 위 손도장은 지금보다 작았죠.
+여행 가방|이삿날 동생은 소중한 것만 챙겼대요. 강아지 담요 한 장이 들어 있었어요.
+밤 올빼미|서점 문을 닫아도 눈을 뜨고 있어요. 아이는 읽던 책을 펼쳐 두었어요.
+아침 토스터|늘 첫 장은 진하게 구워져요. 오빠가 잘라서 아침 접시에 곰 귀를 만들었어요.
+나비 연|얼레에 빨간 털실이 남았어요. 더 높이 날라고 할머니가 이어 주셨대요.
+눈 내리는 집|첫눈을 유리구슬 속에서 봤어요. 흔들어 지붕에 눈 이불을 덮어 줬어요.
+토끼 반짇고리|바닥에 삐뚤어진 단추가 있어요. 제가 처음 토끼 인형에 달아 준 눈이에요.
+과자 집|겨울이면 엄마가 쪽지를 숨겼어요. 발자국을 따라가면 생강 과자가 나왔죠.
+하굣길 버스|아우가 빨간 뒷자리를 비워 놨어요. 곰 인형은 항상 늦게 끝나니까요.
+사과 타이머|한 바퀴 도는 동안 할아버지가 깎은 긴 사과 껍질로 손녀가 꽃을 만들었어요.
+소풍 바구니|비가 와서 풀밭 대신 식탁 아래서 소풍을 했어요. 빗방울이 창을 두드렸죠.
+펭귄 보온병|빙판 옆에서 셋이 번갈아 손을 녹였어요. 마지막 코코아는 선생님께 드렸죠.
+민트 타자기|스페이스바에 두 사람의 지문. 한 문장씩 첫 가족 신문을 썼어요.
+골짜기 케이블카|할아버지가 의자 사이에 줄을 맸어요. 빨간 차가 양쪽으로 사탕 한 알씩 날랐죠.
+잉어 대야|물을 버리면 물고기도 떠내려갈까 걱정했어요. 이젠 딸이 두 손으로 감싸요.
+곰돌이 가방|마지막 주머니에서 학교 지도를 찾았어요. 길은 세 개, 고양이는 일곱 마리.`,
+ fr:`Appareil photo|La dernière pose était pour Papa, toujours derrière l’objectif. Ensemble, on a appuyé sur le bouton.
+Pendule chat|À quatre heures et demie, un tabouret apparaît sous le chat. Quelqu’un attend les biscuits.
+Boîte aux lettres|Ma lettre pour l’année suivante est revenue. Ma main a grandi depuis son empreinte sur l’enveloppe.
+Valise de voyage|Ma sœur n’a emporté que l’essentiel pour le déménagement. Une couverture pour le chien.
+Hibou de nuit|Seul le hibou veille dans la librairie fermée. Un enfant lui laisse son livre ouvert.
+Grille-pain du matin|Mon frère découpait la première tartine, toujours trop grillée, en oreilles d’ours pour mon petit déjeuner.
+Cerf-volant papillon|Du fil rouge sur la bobine. Mamie l’a noué pour que le papillon vole plus haut.
+Boule à neige|Sa première neige est tombée dans cette boule. En la secouant, elle en a couvert le toit.
+Boîte à couture|Un bouton tordu se cache au fond. Le premier œil que j’ai cousu à mon lapin.
+Maison en biscuit|Chaque hiver, maman cachait un mot dans la maison. Suivre les pas pour trouver le pain d’épice.
+Bus de l’école|Mon frère réservait le siège rouge du fond. Nounours finissait toujours tard.
+Minuteur pomme|En un tour, Papi épluchait une pomme en spirale. Sa petite-fille en faisait une fleur.
+Panier de pique-nique|Il pleuvait sur la prairie. On a déballé le repas sous la table au son de la pluie.
+Thermos pingouin|Trois paires de mains se réchauffaient près de la glace. Le dernier chocolat était pour la prof.
+Machine à écrire|Deux empreintes sur la barre d’espace. Une phrase chacun pour notre premier journal familial.
+Téléphérique|Papi a tendu un fil entre deux chaises. La cabine rouge transporte un bonbon à chaque trajet.
+Cuvette à carpe|J’avais peur que le poisson parte avec l’eau. Ma fille le protège à son tour entre ses mains.
+Cartable ourson|Au fond de la poche, un plan du chemin de l’école. Trois rues et sept chats.`,
+ de:`Reisekamera|Das letzte Bild war für Papa, der sonst hinter der Kamera stand. Wir drückten gemeinsam ab.
+Katzenuhr|Um halb fünf steht ein Hocker unter der Katze. Jemand wartet auf die Kekse im Ofen.
+Briefkasten|Mein Brief ans nächste Jahr kam an. Der Handabdruck darauf war kleiner als meine Hand.
+Reisekoffer|Für den Umzug packte meine Schwester nur das Wichtigste ein. Eine Decke für den Hund.
+Nachteule|Nach Ladenschluss wacht nur die Eule. Ein Kind ließ ihr sein Buch aufgeschlagen liegen.
+Frühstückstoaster|Die erste Scheibe wurde immer dunkel. Mein Bruder schnitt mir Bärenohren daraus.
+Falterdrachen|Rote Wolle auf der Spule. Oma knüpfte sie an, damit der Falter höher fliegen konnte.
+Schneekugel|Ihren ersten Schnee sah sie in dieser Kugel. Sie schüttelte eine weiße Decke aufs Dach.
+Nähdose mit Hase|Unten lag ein schiefer Knopf. Das erste Auge, das ich meinem Stoffhasen annähte.
+Kekshäuschen|Im Winter versteckte Mama einen Zettel im Haus. Kleine Spuren führten zum Lebkuchen.
+Schulbus|Mein Bruder hielt den roten Platz hinten frei. Teddy hatte immer länger Schule.
+Apfelwecker|Eine Runde reichte Opa für eine lange Apfelschale. Seine Enkelin legte eine Blume daraus.
+Picknickkorb|Es regnete auf der Wiese. Wir picknickten unter dem Tisch und lauschten den Tropfen.
+Pinguinkanne|Drei Paar Hände wärmten sich am Eisrand. Der letzte Kakao war für die Lehrerin.
+Schreibmaschine|Zwei Fingerabdrücke auf der Leertaste. Jeder schrieb einen Satz für unsere erste Familienzeitung.
+Talseilbahn|Opa spannte einen Faden zwischen zwei Stühlen. Die rote Gondel fuhr in beide Richtungen mit einem Bonbon.
+Karpfenschüssel|Ich fürchtete, der Fisch würde mit dem Wasser verschwinden. Jetzt hält meine Tochter die Hände um ihn.
+Bärenrucksack|Im letzten Fach steckte ein Plan des Schulwegs. Drei Straßen und sieben Katzen.`,
+ es:`Cámara de viaje|Guardamos la última foto para papá, siempre detrás de la cámara. Pulsamos juntos el botón.
+Reloj de gato|A las cuatro y media aparece un taburete bajo el gato. Alguien espera las galletas.
+Buzón de la esquina|Llegó mi carta para el año siguiente. Mi mano ya era mayor que la huella del sobre.
+Maleta viajera|Para la mudanza mi hermana guardó solo lo esencial. Una manta para el perro.
+Búho nocturno|Solo el búho vela cuando cierra la librería. Un niño le dejó su libro abierto.
+Tostadora|La primera tostada siempre salía oscura. Mi hermano hacía orejas de oso con ella.
+Cometa mariposa|Queda lana roja en el carrete. La abuela la ató para que la mariposa volara más alto.
+Bola de nieve|Vio la nieve por primera vez dentro de la bola. La agitó para abrigar el tejado.
+Costurero de conejo|En el fondo hay un botón torcido. El primer ojo que cosí a mi conejo de peluche.
+Casa de galleta|Cada invierno mamá escondía una nota en la casita. Las huellas llevaban al pan de jengibre.
+Autobús escolar|Mi hermano reservaba el asiento rojo de atrás. El osito siempre salía tarde.
+Temporizador|En una vuelta el abuelo sacaba una larga piel de manzana. Su nieta formaba una flor con ella.
+Cesta de pícnic|Llovía sobre el prado. Comimos bajo la mesa al son de las gotas en la ventana.
+Termo pingüino|Tres pares de manos se calentaron junto a la pista. El último chocolate fue para la profe.
+Máquina de escribir|Dos huellas en la barra espaciadora. Una frase cada uno para nuestro primer periódico familiar.
+Teleférico|El abuelo tendió un hilo entre dos sillas. La cabina roja llevaba un caramelo en cada viaje.
+Palangana de carpa|Temía que se fuera el pez con el agua. Ahora mi hija lo protege entre sus manos.
+Mochila de oso|En el último bolsillo había un mapa del camino a clase. Tres calles y siete gatos.`,
+ 'pt-BR':`Câmera de viagem|Guardamos a última foto para o papai, sempre atrás da câmera. Apertamos juntos o botão.
+Relógio de gato|Às quatro e meia aparece um banquinho sob o gato. Alguém espera os biscoitos assarem.
+Caixa de correio|Chegou minha carta para o ano seguinte. Minha mão já era maior que a marca no envelope.
+Mala de viagem|Minha irmã só levou o essencial na mudança. Um cobertor para o cachorro.
+Coruja da noite|Só a coruja fica acordada quando a livraria fecha. Uma criança deixou seu livro aberto para ela.
+Torradeira|A primeira fatia sempre saía escura. Meu irmão fazia orelhas de urso com ela.
+Pipa borboleta|Ainda tem lã vermelha no carretel. Vovó amarrou para a borboleta voar mais alto.
+Globo de neve|Ela viu neve pela primeira vez dentro do globo. Sacudiu até cobrir o telhado.
+Caixa de costura|Um botão torto no fundo. O primeiro olho que costurei no meu coelho de pelúcia.
+Casa de biscoito|Todo inverno mamãe escondia um bilhete na casinha. As pegadas levavam ao pão de mel.
+Ônibus escolar|Meu irmão guardava o banco vermelho do fundo. O ursinho sempre saía tarde da escola.
+Temporizador|Em uma volta vovô tirava uma longa casca de maçã. A neta fazia uma flor com ela.
+Cesta de piquenique|Choveu no gramado. Abrimos a cesta embaixo da mesa ao som da chuva na janela.
+Garrafa de pinguim|Três pares de mãos se aqueceram junto à pista. O último chocolate foi para a professora.
+Máquina de escrever|Duas digitais na barra de espaço. Uma frase de cada um no primeiro jornal da família.
+Teleférico|Vovô esticou um fio entre duas cadeiras. A cabine vermelha levava uma bala em cada viagem.
+Bacia de carpa|Eu temia que o peixe fosse embora com a água. Agora minha filha o protege com as mãos.
+Mochila de urso|No último bolso havia um mapa do caminho da escola. Três ruas e sete gatos.`};
+const labels='intro|allDone|description|wash|J|P|S|JHint|PHint|SHint|day|days|album|before|after|mismatch|early|late|fit|ready|guide|order|dayHelp|delivery|dayDone|best|restartDay|dayPrompt|request|guest0|guest1|guest2|mark0|mark1|mark2|select|again|resume|finish|cleaned|nextHint|guideOn'.split('|');
+const copy={
+'zh-CN':`先洗净旧物，再按图修补。每件小物都藏着一段回忆。|27 件旧物都回家了。翻翻故事册，或挑战全印章！|洗净、拼合、补色、压印，接下顾客委托，收集 27 件旧物的故事。|清洗|拼合|补色|压印|把右侧碎片拖到相同缺口，也可先选碎片再点缺口。|按符号选色，来回涂满对应的褪色处。|选顾客要的印章，按住圆靶，指针进框时松手。|工作日 {n}|工作日|故事册|修复前|修复后|不相配，再看一眼图样|太轻了，多按一会儿|太重了，早点松手|正好！|松手！|提示|第 {n} 单 / 3|每天三件，不限时。按客人要求压印，每件修补零失误得一颗星。|已交付|今日收工|最佳|重玩这天|这一天的三件要重新修复，保留最佳星数。|请印上{mark}|团团|米粒|小栗|星星|爱心|叶子|选择|再来一次|继续|查看结果|洗净 {n}%|接下来|按图样对齐，亮圈是目标`,
+en:`Wash, then follow the marks to mend each treasure and uncover its story.|All 27 are home. Read the album or collect every stamp!|Clean, fit pieces, repaint and emboss 27 keepsakes for customers. Collect their stories.|Wash|Fit|Paint|Emboss|Drag a piece from the right to its gap, or select one and tap the gap.|Match the symbols. Rub paint over the faded patches.|Choose the requested stamp. Hold the target and release inside the band.|Day {n}|Workdays|Storybook|Before|After|Check the pattern again|Too light. Hold longer|Too hard. Release sooner|Perfect fit!|Release!|Hint|Order {n} / 3|Three jobs, no timer. Emboss the requested mark. Earn a star for each error-free repair.|Delivered|Day complete|Best|Replay day|Redo all three repairs. Your best stars are kept.|Please stamp a {mark}|Pip|Mimi|Hazel|star|heart|leaf|Select|Try again|Resume|Results|Washed {n}%|Next|Follow the marks to the bright ring`,
+ja:`洗って、印に合わせて修理。ひとつずつ思い出を見つけよう。|27点すべて完成。物語を読んだりスタンプを集めよう！|洗浄、組み立て、色直し、型押し。依頼を受けて27点の古道具の物語を集めよう。|洗浄|組み立て|色直し|型押し|右の破片を同じ形の穴へ。選んで穴をタップしてもOK。|記号に合わせて色を選び、薄い部分をこすろう。|指定の印を選び、的を長押し。枠に入ったら離そう。|{n}日目|営業日|物語帳|修理前|修理後|模様を確認しよう|もう少し長く押そう|早めに離そう|ぴったり！|離そう！|ヒント|依頼 {n} / 3|1日3件、時間制限なし。指定の印を押そう。ミスなしの修理ごとに星ひとつ。|お渡し済み|本日終了|最高|再挑戦|3件やり直します。最高記録は残ります。|{mark}の印をお願い|ポポ|ミミ|クリ|星|ハート|葉|選ぶ|もう一度|続ける|結果|洗浄 {n}%|次|光る輪に合わせよう`,
+ko:`깨끗이 닦고 표시를 따라 고쳐요. 물건마다 추억이 숨어 있어요.|27개 모두 완성! 이야기를 읽거나 도장을 모아 보세요.|손님을 위해 닦고 조립하고 색을 칠하고 도장을 찍어 27개의 이야기를 모아요.|청소|조립|색칠|도장|오른쪽 조각을 맞는 구멍으로 끌거나 선택한 후 구멍을 눌러요.|기호에 맞는 색을 골라 바랜 곳을 문질러요.|부탁한 도장을 골라 원을 길게 눌러요. 칸에 들어오면 떼요.|{n}일 차|영업일|이야기책|수리 전|수리 후|무늬를 다시 봐요|더 길게 눌러요|더 빨리 떼요|딱 맞아요!|떼세요!|힌트|의뢰 {n} / 3|하루 세 건, 시간제한 없이 원하는 도장을 찍어요. 실수 없이 고칠 때마다 별 하나.|전달 완료|영업 종료|최고|다시 도전|세 건을 다시 수리해요. 최고 기록은 유지돼요.|{mark} 도장 부탁해요|콩이|미미|밤이|별|하트|나뭇잎|선택|다시 하기|계속|결과|청소 {n}%|다음|밝은 원에 맞춰요`,
+fr:`Nettoyez, puis suivez les marques pour réparer et découvrir chaque souvenir.|Les 27 objets sont prêts. Relisez les histoires ou gagnez tous les tampons !|Nettoyez, assemblez, recolorez et marquez 27 objets sur commande. Gardez leurs histoires.|Laver|Assembler|Peindre|Marquer|Glissez un morceau de droite dans son creux ou touchez les deux à la suite.|Associez les signes et frottez les zones pâles avec la bonne couleur.|Choisissez le motif demandé. Maintenez la cible et relâchez dans la bande.|Jour {n}|Journées|Album|Avant|Après|Vérifiez le motif|Appuyez plus longtemps|Relâchez plus tôt|Parfait !|Relâchez !|Indice|Commande {n} / 3|Trois objets sans chrono. Respectez le motif demandé. Une étoile par réparation sans erreur.|Livré|Journée finie|Record|Rejouer|Refaire les trois réparations en gardant le record.|Motif souhaité · {mark}|Pip|Mimi|Noisette|étoile|cœur|feuille|Choisir|Rejouer|Reprendre|Résultat|Lavé à {n} %|Puis|Visez le cercle lumineux`,
+de:`Reinige und repariere die Schätze nach den Markierungen. Entdecke ihre Geschichten.|Alle 27 sind fertig. Lies die Geschichten oder sammle alle Stempel!|Reinige, flicke, bemale und präge 27 Schätze im Auftrag deiner Kunden. Sammle ihre Geschichten.|Putzen|Einsetzen|Malen|Prägen|Ziehe das Teil von rechts in die Lücke oder tippe beide nacheinander an.|Wähle nach Symbol und reibe die Farbe auf die blassen Stellen.|Wähle das Wunschmotiv. Halte das Ziel gedrückt und lass im Feld los.|Tag {n}|Arbeitstage|Lesebuch|Vorher|Nachher|Prüfe das Muster|Länger drücken|Früher loslassen|Passt!|Loslassen!|Tipp|Auftrag {n} / 3|Drei Aufträge ohne Zeitdruck. Präge das Wunschmotiv. Ein Stern pro fehlerfreier Reparatur.|Übergeben|Feierabend|Rekord|Tag neu|Alle drei Aufträge wiederholen. Der Rekord bleibt.|Wunschmotiv · {mark}|Pip|Mimi|Hasel|Stern|Herz|Blatt|Wählen|Noch mal|Weiter|Ergebnis|Sauber {n} %|Dann|Der helle Ring zeigt das Ziel`,
+es:`Limpia y repara cada tesoro siguiendo las marcas para descubrir su historia.|¡Los 27 están listos! Lee las historias o reúne los sellos.|Limpia, encaja piezas, pinta y estampa 27 objetos por encargo. Colecciona sus historias.|Lavar|Encajar|Pintar|Sellar|Arrastra la pieza de la derecha a su hueco o toca ambos en orden.|Elige por símbolo y frota la pintura sobre las zonas claras.|Elige el sello pedido. Mantén pulsado el blanco y suelta en la franja.|Día {n}|Jornadas|Álbum|Antes|Después|Revisa el dibujo|Mantén más tiempo|Suelta antes|¡Perfecto!|¡Suelta!|Pista|Pedido {n} / 3|Tres pedidos sin reloj. Estampa el motivo pedido. Una estrella por reparación sin errores.|Entregado|Fin del día|Récord|Repetir día|Repite los tres pedidos. Se guarda tu récord.|Quiero este sello · {mark}|Pipo|Mimi|Nuez|estrella|corazón|hoja|Elegir|Otra vez|Seguir|Resultado|Limpio {n}%|Después|Apunta al círculo brillante`,
+'pt-BR':`Limpe e siga as marcas para consertar cada tesouro e descobrir sua história.|Os 27 estão prontos! Leia as histórias ou reúna os selos.|Limpe, encaixe, pinte e carimbe 27 objetos por encomenda. Colecione suas histórias.|Lavar|Encaixar|Pintar|Carimbar|Arraste a peça da direita até o espaço ou toque nos dois em ordem.|Escolha pelo símbolo e esfregue a tinta nas áreas claras.|Escolha o carimbo pedido. Segure o alvo e solte dentro da faixa.|Dia {n}|Expediente|Álbum|Antes|Depois|Confira o desenho|Segure mais tempo|Solte mais cedo|Perfeito!|Solte!|Dica|Pedido {n} / 3|Três pedidos sem relógio. Use a estampa pedida. Uma estrela por conserto sem erros.|Entregue|Fim do dia|Recorde|Repetir dia|Refaça os três pedidos. Seu recorde fica salvo.|Quero esta estampa · {mark}|Pipo|Mimi|Avelã|estrela|coração|folha|Escolher|De novo|Continuar|Resultado|Limpo {n}%|Depois|Mire o círculo iluminado`};
+for(const [lang,d] of Object.entries(dictionaries)){
+ const values=copy[lang].split('|');
+ if(values.length!==labels.length)throw Error(lang+' '+values.length);
+ labels.forEach((key,i)=>d[key]=values[i]);
+ extra[lang].split('\n').forEach((row,i)=>{[d['item'+(i+9)],d['story'+(i+9)]]=row.split('|');});
+ d.collection=d.collection.replaceAll('/9','/27');d.itemNo=d.itemNo.replace('09','27');
+}
 if(typeof module!=='undefined')module.exports=dictionaries;else{root.RenewalTexts=dictionaries;root.BooplandI18n.register('renewal',dictionaries);}
 })(typeof window==='undefined'?globalThis:window);

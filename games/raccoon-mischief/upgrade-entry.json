@@ -1,0 +1,12 @@
+{
+  "description": "在五个街区偷换招牌、套印紫爪印、用纸船给邻居送包裹，写满30件恶作剧手记。",
+  "locales": {
+    "en": { "description": "Swap signs, print purple paw marks and ship parcels by paper boat. Discover 30 pranks across five neighbourhoods." },
+    "ja": { "description": "看板を入れ替え、紫の足跡を刷り、紙の船で荷物を届けよう。五つの街で30のいたずらを手帳に記そう。" },
+    "ko": { "description": "간판을 바꾸고 보라색 발자국을 찍고 종이배로 소포를 보내세요. 다섯 동네에서 장난 30가지를 수첩에 채워요." },
+    "fr": { "description": "Échangez les enseignes, imprimez des pattes violettes et livrez des colis en bateau de papier. 30 farces dans cinq quartiers." },
+    "de": { "description": "Tausche Schilder, drucke lila Pfoten und verschicke Pakete per Papierboot. Entdecke 30 Streiche in fünf Vierteln." },
+    "es": { "description": "Cambia letreros, imprime huellas moradas y reparte paquetes en barco de papel. Descubre 30 bromas en cinco barrios." },
+    "pt-BR": { "description": "Troque placas, imprima pegadas roxas e envie pacotes em um barco de papel. Descubra 30 travessuras em cinco bairros." }
+  }
+}

@@ -1,8 +1,49 @@
-// Development-only, no dependency needed. Isolated Chromium profile and ephemeral HTTP port.
-const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{spawn}=require('node:child_process');
+// Development only. One Chrome, one page and a loopback port assigned by the OS.
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium}=require('D:/boopland/.qa/p4art/node_modules/playwright-core');
+const dir='D:/boopland/.qa/upgrade88/raccoon-mischief';
+fs.mkdirSync(dir,{recursive:true});process.chdir(dir);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function launch(){const dir=__dirname,base=path.resolve(dir,'../..');fs.mkdirSync(path.join(dir,'evidence'),{recursive:true});const server=http.createServer((req,res)=>{let f=path.resolve(base,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!f.startsWith(base+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'})[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});await new Promise(r=>server.listen(0,'127.0.0.1',r));let profile=fs.mkdtempSync(path.join(dir,'evidence','browser-profile-'));const proc=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--no-sandbox','--disable-gpu','--disable-crash-reporter','--disable-breakpad','--remote-debugging-pipe','--user-data-dir='+profile,'--no-first-run','--disable-extensions','about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe','pipe','pipe']});let id=0,session=null,buf='',pending=new Map(),events=[];process.once('SIGINT',()=>{proc.kill();server.closeAllConnections();server.close();process.exit(130)});proc.stdio[4].on('data',b=>{buf+=b;let end;while((end=buf.indexOf('\0'))>=0){let m=JSON.parse(buf.slice(0,end));buf=buf.slice(end+1);if(m.id){let cb=pending.get(m.id);if(cb){pending.delete(m.id);m.error?cb.reject(Error(m.error.message)):cb.resolve(m.result)}}else events.push(m)}});
-const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});proc.stdio[3].write(JSON.stringify({id:n,method,params,...(session?{sessionId:session}:{})})+'\0')});let {targetId}=await call('Target.createTarget',{url:'about:blank'});session=(await call('Target.attachToTarget',{targetId,flatten:true})).sessionId;for(let k of ['Page','Runtime','Network'])await call(k+'.enable');const val=async(expr)=>{let r=await call('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};const root='http://127.0.0.1:'+server.address().port;
-return {call,val,events,root,profile,wait,async nav(url){events.length=0;await call('Page.navigate',{url});await wait(350);await val('document.fonts.ready.then(()=>true)')},async size(w,h,touch=false){await call('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:touch});await call('Emulation.setTouchEmulationEnabled',{enabled:touch,maxTouchPoints:5});await wait(120)},async click(x,y){await call('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});await wait(80)},async tap(x,y){await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(80)},async clickEl(sel){const r=await val(`(()=>{let r=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);await this.click(r.x,r.y)},async shot(name){const r=await call('Page.captureScreenshot',{format:'png'});const file=path.join(dir,'evidence',name+'.png');fs.writeFileSync(file,Buffer.from(r.data,'base64'));return file},async worldClick(x,y){let pos=await val(`(()=>{const r=document.querySelector('canvas').getBoundingClientRect(),c=raccoonScreen();return {x:r.x+(${x}-c.x)*c.scale,y:r.y+(${y}-c.y)*c.scale}})()`);await this.click(pos.x,pos.y)},async key(key,type='keyDown'){await call('Input.dispatchKeyEvent',{type,key,code:key===' '?'Space':key.length===1?'Key'+key.toUpperCase():key})},async close(){proc.kill();server.closeAllConnections();server.close();await wait(250);try{fs.rmSync(profile,{recursive:true,force:true})}catch{}}};}
-module.exports={launch,wait};
-
+async function launch(){
+ const base=path.resolve(__dirname,'../..');
+ const server=http.createServer((req,res)=>{
+  const f=path.resolve(base,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if(!f.startsWith(base+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
+  res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'})[path.extname(f)]||'application/octet-stream');
+  fs.createReadStream(f).pipe(res)
+ });
+ const browser=await chromium.launch({headless:true,ignoreDefaultArgs:['--disable-background-timer-throttling','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding'],executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-gpu','--mute-audio']});
+ const page=await browser.newPage();
+ const cdp=await page.context().newCDPSession(page);
+ const events=[],errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+ for(const e of ['Runtime.exceptionThrown','Runtime.consoleAPICalled'])cdp.on(e,params=>events.push({method:e,params}));
+ const call=(method,params={})=>cdp.send(method,params);
+ await call('Page.enable');await call('Runtime.enable');
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const val=expr=>page.evaluate(expr);
+ const root='http://127.0.0.1:'+server.address().port;
+ return {page,errors,call,val,events,root,wait,
+ async nav(url){events.length=0;await page.goto(url);await page.evaluate(()=>document.fonts.ready.then(()=>true));await wait(140)},
+ async size(w,h,touch=false){
+  await page.setViewportSize({width:w,height:h});
+  await call('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:touch});
+  await call('Emulation.setTouchEmulationEnabled',{enabled:touch,maxTouchPoints:5});await wait(90)
+ },
+ async click(x,y){await page.mouse.click(x,y);await wait(65)},
+ async tap(x,y){
+  await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+  await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(70)
+ },
+ async clickEl(sel){await page.locator(sel).first().click({timeout:5000});await wait(65)},
+ async shot(name){return page.screenshot({path:path.join(dir,name+'.png')})},
+ async worldClick(x,y){
+  const pos=await val(`(()=>{const r=document.querySelector('canvas').getBoundingClientRect(),c=raccoonScreen();return {x:r.x+(${x}-c.x)*c.scale,y:r.y+(${y}-c.y)*c.scale}})()`);
+  await this.click(pos.x,pos.y)
+ },
+ async key(key,type='keyDown'){await call('Input.dispatchKeyEvent',{type,key,code:key===' '?'Space':key.length===1?'Key'+key.toUpperCase():key})},
+ async close(){await browser.close();server.closeAllConnections();server.close()}
+ };
+}
+module.exports={launch,wait,dir};

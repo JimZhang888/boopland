@@ -14,6 +14,12 @@ function investigate(state) {
   for(let i=0;i<5;i++) {
     let g=E.publicGuest(state,i);
     if(g.seal!==g.expected.seal || g.trace!==g.expected.trace) continue;
+    if(g.relay) {
+      const {a,b,rule,claim}=g.relay;
+      const record=i=>state.reports[Math.ceil(i/5)-1].records[(i-1)%5];
+      const value=b ? String(rule==='gap'?Math.abs(record(a).ticket-record(b).ticket):+record(a).ticket+ +record(b).ticket) : record(a)[rule];
+      if(value!==claim)continue;
+    }
     const method=g.kind==='neighbor'?'ask':'register';
     if(state.checks<E.COSTS[method]) act(state,{type:'oil'});
     act(state,{type:'inspect',index:i,method});
@@ -39,12 +45,12 @@ function play(seed,limit=3,plan='balanced',onNight) {
   return state;
 }
 
-test('seeded roster: ten nights, fifty distinct visitors, all clue faults agree with identity',()=>{
+test('legacy seeded roster: ten nights, fifty distinct visitors, all clue faults agree with identity',()=>{
   for(const seed of [0,1,11,12345,0xffffffff]) {
     const ids=new Set(), combinations=new Set(), outfits=new Set();
     for(let night=1;night<=10;night++) {
-      const roster=E.makeNight(seed,night);
-      assert.deepEqual(roster,E.makeNight(seed,night));
+      const roster=E.makeNight(seed,night,1);
+      assert.deepEqual(roster,E.makeNight(seed,night,1));
       assert.equal(roster.length,5);
       assert.equal(roster.filter(g=>g.kind==='traveler').length,2);
       assert.equal(roster.filter(g=>g.human).length,night%2===0?4:3);
@@ -124,7 +130,7 @@ test('independent public-evidence solver completes 100 ten-night campaigns',()=>
   for(let seed=0;seed<100;seed++) {
     const s=play(seed);
     assert.equal(s.phase,'ended',`seed ${seed}`);assert.equal(s.night,10,`seed ${seed}`);
-    assert.equal(s.ending,'beacon',`seed ${seed}: ${s.ending}, warmth ${s.warmth}`);
+    assert.equal(s.ending,s.pages===10?'home':'beacon',`seed ${seed}: ${s.ending}, warmth ${s.warmth}`);
     assert.equal(s.saved,30);assert.equal(s.mistakes,0);assert.ok(s.warmth>0);assert.ok(s.trust>0);
   }
 });
@@ -157,7 +163,7 @@ test('saves replay the actual commands at every phase and mid-investigation',()=
 
 test('truncated, tampered, oversized and incompatible saves safely return null',()=>{
   const valid=E.serialize(E.create(12));
-  for(const bad of ['',null,'null','[]','{}','not json',valid.slice(0,-3),valid.replace('"seed":12','"seed":13'),valid.replace('"v":1','"v":2'),'x'.repeat(200001)]) assert.equal(E.deserialize(bad),null);
+  for(const bad of ['',null,'null','[]','{}','not json',valid.slice(0,-3),valid.replace('"seed":12','"seed":13'),valid.replace('"v":2','"v":3'),'x'.repeat(200001)]) assert.equal(E.deserialize(bad),null);
   const checksum=text=>{let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return (h>>>0).toString(16);};
   for(const log of [[{type:'settle'}],[{type:'start',plan:'balanced'},{type:'start',plan:'balanced'}],[{type:'select',index:-1}],Array(2001).fill({type:'oil'})]) {
     const data={v:1,seed:1,log};assert.equal(E.deserialize(JSON.stringify({...data,check:checksum(JSON.stringify(data))})),null);
@@ -257,3 +263,86 @@ test('all eight dictionaries contain the same complete set of translated keys',(
 });
 
 module.exports={investigate,play};
+
+
+function perfect(seed,limit=3) {
+  const state=E.create(seed);
+  let zero=0,one=0,two=0,allClear=0;
+  const variants=new Set(),names=new Set(),outfits=new Set();
+  const ink=[];
+  for(let n=1;n<=10;n++) {
+    if(n>1)act(state,{type:'next'});
+    act(state,{type:'start',plan:'balanced'});
+    const real=[], answers=[];
+    for(let i=0;i<5;i++){
+      let g=E.publicGuest(state,i);
+      const method=g.kind==='neighbor'?'ask':'register';
+      act(state,{type:'inspect',index:i,method});
+      g=E.publicGuest(state,i);
+      assert.ok(!('fault' in g || 'human' in g));
+      const flags=[];
+      if(g.seal!==g.expected.seal)flags.push('seal');
+      if(g.trace!==g.expected.trace)flags.push('trace');
+      if(method==='ask'?g.word!==g.expected.word:g.ticket!==g.serial)flags.push(method==='ask'?'word':'serial');
+      if(g.relay){
+        const {rule,a,b,claim}=g.relay;
+        variants.add(rule);
+        assert.ok(a<=5*(n-1)&&(!b||b<=5*(n-1)&&a!==b));
+        const x=ink[a-1],y=ink[b-1];
+        const value=!b?x[rule]:String(rule==='sum'?+x.ticket+ +y.ticket:Math.abs(x.ticket-y.ticket));
+        if(claim!==value)flags.push('relay');
+      }
+      assert.ok(flags.length<=2);
+      if(!flags.length){zero++;real.push({index:i,lead:g.lead,role:g.role});}
+      else if(flags.length===1)one++;else two++;
+      for(const key of flags)act(state,{type:'mark',index:i,key});
+      answers.push(flags);
+      ink.push(g);names.add(g.name);outfits.add([g.style.coat,g.style.hair,g.style.hat].join('/'));
+    }
+    if(real.length===5)allClear++;
+    const score=g=>10*Number(g.lead)+({woodworker:3,baker:2,gardener:1}[g.role]||0);
+    const chosen=real.sort((a,b)=>score(b)-score(a)).slice(0,limit).map(g=>g.index);
+    for(let i=0;i<5;i++)act(state,{type:'decide',index:i,choice:chosen.includes(i)?'admit':'leave'});
+    act(state,{type:'settle'});
+    assert.equal(state.pages,n);assert.equal(state.exact,n*5);
+    state.reports.at(-1).records.forEach((rec,i)=>{
+      // Enumerate the entire answer space instead of trusting a single suggested solution.
+      let matches=0;
+      for(let mask=0;mask<2**rec.facts.length;mask++) {
+        if(rec.facts.every((f,j)=>!!(mask & 1<<j)===(f.actual!==f.expected)))matches++;
+      }
+      assert.equal(matches,1);
+      assert.deepEqual(rec.facts.filter(f=>!f.matches).map(f=>f.key),answers[i]);
+      assert.equal(rec.human,answers[i].length===0);
+    });
+    if(state.ending==='closed')break;
+  }
+  assert.equal(state.ending,limit===3?'atlas':'home','seed '+seed);
+  assert.equal(state.mistakes,0);assert.equal(state.saved,10*limit);
+  assert.equal(names.size,50);assert.equal(outfits.size,50);assert.equal(variants.size,5);
+  return {zero,one,two,allClear,state};
+}
+test('50 files per seed independently solved, unique contradictions and both letter endings',()=>{
+  const totals={zero:0,one:0,two:0,allClear:0};
+  for(const seed of [...Array.from({length:500},(_,i)=>i),0xffffffff]){
+    const campaign=perfect(seed);
+    for(const k of Object.keys(totals))totals[k]+=campaign[k];
+    if(seed%25===0)assert.deepEqual(E.deserialize(E.serialize(campaign.state)),campaign.state);
+  }
+  console.log('public files',totals);
+  for(const value of Object.values(totals))assert.ok(value>0);
+  perfect(11,2);
+});
+test('pencil and selection churn stay replayable, illegal marks cost nothing',()=>{
+  const s=E.create(11);act(s,{type:'start',plan:'balanced'});
+  for(const key of ['serial','word','relay',['seal'],'toString',null])assert.equal(E.act(s,{type:'mark',key,index:0}).ok,false);
+  for(let i=0;i<5001;i++){
+    act(s,{type:'select',index:i%5});
+    act(s,{type:'mark',index:i%5,key:'trace'});
+  }
+  assert.ok(s.log.length<=7);
+  assert.deepEqual(s,E.deserialize(E.serialize(s)));
+  assert.equal(s.checks,7);
+  act(s,{type:'decide',index:0,choice:'leave'});
+  assert.equal(E.act(s,{type:'mark',index:0,key:'seal'}).error,'decided');
+});

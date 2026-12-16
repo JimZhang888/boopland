@@ -10,9 +10,9 @@ const levels = require('../levels.js');
 const root = path.resolve(__dirname, '..'), repo = path.resolve(root, '../..');
 const executable = process.env.GARDEN_BROWSER || ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(p => fs.existsSync(p));
 if (!executable) throw new Error('Set GARDEN_BROWSER to an installed Chromium or Edge executable.');
-const output = path.join(root, 'verification'); fs.mkdirSync(output, { recursive: true });
-const profile = fs.mkdtempSync(path.join(root, '.browser-profile-'));
-const browser = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+const output = process.env.GARDEN_OUTPUT || path.join(root, 'verification'); fs.mkdirSync(output, { recursive: true });
+const profile = fs.mkdtempSync(path.join(output, '.browser-profile-'));
+const browser = spawn(executable, ['--headless=new','--mute-audio', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
 const pending = new Map(), errors = [], failures = [], checks = [], viewportResults = [];
 let ws, sessionId, serial = 0, server, closed = false;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -42,7 +42,7 @@ async function ready() {
 async function navigate(url) { await send('Page.navigate', { url }); await ready(); }
 async function reload() { await send('Page.reload', { ignoreCache: true }); await pause(80); await ready(); }
 async function coords(selector) {
-  const point = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) throw Error('Missing element'); const r = el.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height,disabled:el.disabled}; })()`);
+  const point = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) throw Error('Missing element'); el.scrollIntoView({block:'nearest'}); const r = el.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height,disabled:el.disabled}; })()`);
   assert.ok(point.w > 0 && point.h > 0 && !point.disabled, `clickable: ${selector}`); return point;
 }
 async function click(selector, touch = false) {
@@ -77,7 +77,7 @@ async function screenshot(name) { const result = await send('Page.captureScreens
       else if (message.method === 'Network.loadingFailed') failures.push(message.params.errorText);
     });
     const version = await send('Browser.getVersion', {}, null);
-    const target = await send('Target.createTarget', { url: 'about:blank' }, null);
+    const target = (await send('Target.getTargets', {}, null)).targetInfos.find(t=>t.type==='page');
     sessionId = (await send('Target.attachToTarget', { targetId: target.targetId, flatten: true }, null)).sessionId;
     await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
     await viewport(1280, 720);
@@ -92,7 +92,7 @@ async function screenshot(name) { const result = await send('Page.captureScreens
     check('number entry replaces pencil notes', (await state()).board[empty] === p.solution[empty] && (await state()).notes[empty] === 0);
     await key('z', 2);
     check('Ctrl+Z restores pencil notes', (await state()).board[empty] === 0 && (await state()).notes[empty] === 10);
-    await click('#hint');
+    await click('#hint'); await click('#hint-fill');
     check('hint reveals one correct height', (await state()).hints === 1 && (await state()).board[empty] === p.solution[empty]);
     await reload();
     check('reload resumes entries, hints and undo history', (await state()).hints === 1 && (await state()).history.length > 0);
@@ -156,7 +156,7 @@ async function screenshot(name) { const result = await send('Page.captureScreens
     check('corrupt save recovers to a playable first puzzle', (await archive()).current === '4-1' && (await state()).history.length === 0);
     const deny = await send('Page.addScriptToEvaluateOnNewDocument', { source: 'Object.defineProperty(window, "localStorage", { get() { throw new DOMException("Storage blocked", "SecurityError"); } });' });
     await reload(); check('blocked storage is handled with a translated notice', await evaluate('document.getElementById("status").textContent === BooplandI18n.t("garden.storageOff")'));
-    await click('#hint'); check('blocked storage still allows hints and game input', await evaluate('document.querySelectorAll(".cell:not(.fixed)").length === 12 && [...document.querySelectorAll(".cell:not(.fixed)")].some(el => el.textContent.trim())'));
+    await click('#hint'); await click('#hint-fill'); check('blocked storage still allows hints and game input', await evaluate('document.querySelectorAll(".cell:not(.fixed)").length === 12 && [...document.querySelectorAll(".cell:not(.fixed)")].some(el => el.textContent.trim())'));
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: deny.identifier });
     server = http.createServer((req, res) => {
       const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -180,7 +180,7 @@ async function screenshot(name) { const result = await send('Page.captureScreens
     if (!closed) browser.kill();
     // Delete only the verified, uniquely created test profile inside this game.
     const resolved = path.resolve(profile);
-    if (resolved.startsWith(root + path.sep) && path.basename(resolved).startsWith('.browser-profile-')) {
+    if (resolved.startsWith(path.resolve(output) + path.sep) && path.basename(resolved).startsWith('.browser-profile-')) {
       try { fs.rmSync(resolved, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 }); } catch { console.error('Temporary profile remains:', resolved); }
     }
   }

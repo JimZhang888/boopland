@@ -284,3 +284,92 @@ test('all eight locales have complete keys, matching variables and no empty stri
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g) || []).length, 1);
   assert.equal((html.match(/src="\.\.\/\.\.\/i18n\.js"/g) || []).length, 1);
 });
+
+test('all 16 studies and all 365 daily puzzles have a unique best opening and exact attainable goal', () => {
+  const seen = new Set(), cache = new Map();
+  function minimax(state) {
+    if (state.over) return state.board[6];
+    const key = state.turn+':'+state.board.join(',');
+    if (cache.has(key)) return cache.get(key);
+    const children = [];
+    for (let n=0;n<6;n++) {
+      const pit = n+state.turn*7;
+      if (state.board[pit]) children.push(minimax(oracle(state,pit)));
+    }
+    const score = state.turn ? Math.min(...children) : Math.max(...children);
+    cache.set(key,score);
+    return score;
+  }
+  for (const [mode,count] of [['study',16],['daily',365]]) {
+    for (let i=0;i<count;i++) {
+      let m = E.challenge(mode,i);
+      const layout = m.game.board.filter((_,j)=>j%7!==6).join(',');
+      assert.ok(!seen.has(layout)); seen.add(layout);
+      assert.equal(m.target,minimax(m.game)); assert.ok(m.target>=25);
+      const best = E.endgame(m.game);
+      assert.ok(best[0].score>best[1].score && best.at(-1).score<=24);
+      while (!m.game.over) {
+        const s = m.game;
+        const moves = E.endgame(s);
+        for (const {pit,score} of moves) {
+          const n = minimax(oracle(s,pit));
+          assert.equal(score,s.turn?48-n:n);
+        }
+        const pit = E.chooseMove(s,'master');
+        assert.equal(pit,moves[0].pit);
+        m = E.play(m,pit).match;
+        assert.deepEqual(m.game,oracle(s,pit));
+        assert.deepEqual(E.restore(JSON.stringify(m)),m);
+      }
+      assert.equal(m.game.board[6],m.target);
+      assert.equal(m.game.board[6]+m.game.board[13],48);
+      assert.deepEqual(E.replay(m).at(-1).state,m.game);
+      assert.deepEqual(E.restartRound(m),E.challenge(mode,i));
+    }
+  }
+  assert.equal(seen.size,381);
+  assert.deepEqual(E.challenge('daily',365).game,E.challenge('daily',0).game);
+  assert.equal(E.endgame(E.createGame()),null);
+});
+test('paired openings and human undo on both sides of six-round local season',()=>{
+  let m = E.createMatch('season'), first;
+  for (let i=0;i<6;i++) {
+    assert.equal(m.game.turn,i%2);
+    if (i%2===0) first=m.game.board; else assert.deepEqual(first,m.game.board);
+    assert.equal(E.side(m.game.board,0),24);
+    assert.equal(E.side(m.game.board,1),24);
+    assert.deepEqual(E.undo(E.play(m,E.legalMoves(m.game)[0]).match).game,m.game);
+    m=finishRandom(m,171+i);
+    assert.deepEqual(E.restore(JSON.stringify(m)),m);
+    assert.equal(E.standings(m).points.reduce((a,b)=>a+b),2*(i+1));
+    assert.equal(E.complete(m),i===5);
+    if(i<5) m=E.nextRound(m);
+  }
+});
+test('original v1 saves with pending AI migrate with replay from first available move',()=>{
+  let m=E.play(E.createMatch(),0).match;
+  delete m.record;
+  const restored=E.restore(JSON.stringify(m));
+  assert.deepEqual(restored,m);
+  const n=E.play(restored,7).match;
+  assert.deepEqual(E.replay(n)[0].state,m.game);
+  assert.deepEqual(E.undo(n).game,E.createGame());
+  assert.deepEqual(E.restore(JSON.stringify(n)),n);
+  for(const corrupt of [a=>a.record.pits.push(99),a=>a.target=0,a=>a.game.turn=1,a=>a.index=-1,a=>a.history=[]]) {
+    const a=E.play(E.challenge('study',0),5).match;
+    corrupt(a); assert.equal(E.restore(JSON.stringify(a)),null);
+  }
+});
+
+
+test('reject empty or inconsistent replay metadata, including new mode tampering',()=>{
+  const m=E.createMatch();
+  m.record={start:E.createGame(),pits:[]};
+  assert.equal(E.restore(JSON.stringify(m)),null);
+  const season=E.createMatch('season');
+  season.game.board[0]--;season.game.board[1]++;
+  assert.equal(E.restore(JSON.stringify(season)),null);
+  const puzzle=E.challenge('study',4);
+  puzzle.history=[puzzle.game];puzzle.game=E.sow(puzzle.game,1).state;
+  assert.equal(E.restore(JSON.stringify(puzzle)),null);
+});

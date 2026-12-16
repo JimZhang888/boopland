@@ -118,10 +118,10 @@ test('incorrect boundaries and duplicate dominoes are recoverable contradictions
   assert.equal(E.act(tiny, duplicated, { type:'hint' }).reason, 'contradiction');
   assert.deepEqual(E.restore(tiny, E.saveString(duplicated)).joins, duplicated.joins);
 });
-test('24 distinct levels have correct inventory, an independently verified unique solution, and a playable win', () => {
-  assert.equal(levels.length, 24); assert.equal(new Set(levels.map(p => p.id)).size, 24);
-  assert.equal(new Set(levels.map(p => p.grid.join(','))).size, 24);
-  for (const max of [2, 3, 4]) assert.equal(levels.filter(p => p.max === max).length, 8);
+test('60 distinct levels have correct inventory, an independently verified unique solution, and a playable win', () => {
+  assert.equal(levels.length, 60); assert.equal(new Set(levels.map(p => p.id)).size, 60);
+  assert.equal(new Set(levels.map(p => p.grid.join(','))).size, 60);
+  for (const max of [2, 3, 4]) assert.equal(levels.filter(p => p.max === max).length, [8,11,41][max-2]);
   for (const p of levels) {
     assert.equal(E.validPuzzle(p), true);
     for (let value = 0; value <= p.max; value++) assert.equal(p.grid.filter(n => n === value).length, p.max + 2);
@@ -147,7 +147,7 @@ test('seed 0xc0ffee: exact-cover solver agrees with independent search on 120 sh
     for (const solution of result.solutions) assert.equal(E.analyze(p, solution).complete, true, p.id);
   }
 });
-test('seed 0x182430: 2400 random actions preserve geometry, disjoint coverage and save/undo fidelity', () => {
+test('seed 0x182430: 6000 random actions preserve geometry, disjoint coverage and save/undo fidelity', () => {
   const random = seeded(0x182430);
   for (const p of levels) {
     let state = E.createState(p);
@@ -207,7 +207,7 @@ test('archive safely recovers corruption and preserves separate level progress',
   archive.stars[p.id] = 3;
   let serialized; const persistence = S.create({ getItem:() => serialized, setItem:(_key, value) => { serialized = value; } }, levels);
   assert.equal(persistence.save(archive), true); assert.deepEqual(persistence.load(), archive);
-  const malformed = { ...archive, current:40, stars:{ [p.id]:99 }, states:{ [p.id]:{ wrong:true } } };
+  const malformed = { ...archive, current:70, stars:{ [p.id]:99 }, states:{ [p.id]:{ wrong:true } } };
   const repaired = S.parse(malformed, levels); assert.equal(repaired.current, 0); assert.deepEqual(repaired.stars, {});
   assert.deepEqual(repaired.states[p.id], E.createState(p));
 });
@@ -222,4 +222,84 @@ test('all eight translations have complete keys and matching replacement tokens'
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const match of html.matchAll(/data-i18n(?:-label|-title)?="domino\.([^"]+)"/g)) assert.ok(messages.en[match[1]], match[1]);
   assert.match(html, /\.\.\/\.\.\/i18n\.js/); assert.match(html, /\.\.\/\.\.\/analytics\.js/);
+});
+
+test('first 24 positions, IDs, order and stored answers match the legacy release', () => {
+  const digest=require('node:crypto').createHash('sha256').update(JSON.stringify(levels.slice(0,24))).digest('hex');
+  assert.equal(digest,'1651f2da54d2a46dd2069316efd645b9a4c591130b0d2580204da827423b9071');
+});
+test('all 48 daily bases and 366 local dates have one independent solution',()=>{
+  assert.equal(levels.daily.length,48);
+  const recent=[];
+  for (let i=0;i<366;i++) {
+    const p=E.daily(levels.daily,new Date(2026,0,i+1,0,1));
+    assert.deepEqual(p,E.daily(levels.daily,new Date(2026,0,i+1,23,59)));
+    assert.ok(!recent.includes(p.grid.join('')));
+    recent.push(p.grid.join('')); if(recent.length>=48) recent.shift();
+    const sols=independentSolutions(p);
+    assert.equal(sols.length,1);
+    assert.deepEqual(canonical(p.solution),canonical(sols[0]));
+  }
+});
+test('notebook, fork witnesses and reviews agree with independent solutions for the whole pool',()=>{
+  const types={};
+  for(const p of [...levels,...levels.daily]){
+    const proof=E.walkthrough(p);
+    assert.equal(proof.length,p.solution.length);
+    const answer=independentSolutions(p);
+    assert.equal(answer.length,1);
+    assert.deepEqual(canonical(answer[0]),canonical(proof.at(-1).joins));
+    let joins=[];
+    for(const step of proof){
+      const n=E.notebook(p,{joins});
+      types[step.reason]=(types[step.reason]||0)+1;
+      if(step.reason==='onlyPair') assert.deepEqual(n.pairs[step.pair],[step.edge]);
+      if(step.reason==='onlyCell') assert.deepEqual(n.cells[step.cell],[step.edge]);
+      if(step.other){
+        const bad=[...joins,step.other];
+        assert.equal(independentSolutions(p,bad).length,0);
+        const m=E.notebook(p,{joins:bad});
+        if(step.reason==='noPair') assert.ok(m.missing.includes(step.pair) && !m.pairs[step.pair].length);
+        if(step.reason==='noCell') assert.ok(m.uncovered.includes(step.cell) && !m.cells[step.cell].length);
+      }
+      joins=step.joins;
+    }
+  }
+  console.log('Proof steps:',types);
+  for(const type of ['onlyPair','onlyCell','branch','noPair','noCell']) assert.ok(types[type]);
+});
+test('trial and paid reveal survive saves, rolling back preserves cost and is undoable',()=>{
+  const p=levels[0];
+  let state=E.act(p,E.createState(p),{type:'trial'}).state;
+  const revealed=E.act(p,state,{type:'reveal'}).state;
+  assert.equal(revealed.hints,1);assert.deepEqual(revealed.joins,[]);
+  state=E.act(p,revealed,{type:'join',a:0,b:4}).state;
+  assert.deepEqual(E.restore(p,E.saveString(state)),state);
+  const restored=E.act(p,state,{type:'rollback'}).state;
+  assert.deepEqual(restored.joins,[]);assert.equal(restored.hints,1);
+  assert.deepEqual(E.act(p,restored,{type:'undo'}).state.joins,state.joins);
+  assert.ok(!E.restore(p,{...state,trial:{joins:[[0,10]],walls:[]}}).trial);
+  assert.equal(E.deduction(p,{joins:[[0,1]],walls:[]}).reason,'badTile');
+  assert.equal(E.deduction(p,{joins:[],walls:[[0,4]]}).reason,'badWall');
+});
+
+
+test('every deep branch in the published walkthroughs has a checkable chain of forced moves',()=>{
+  let proofs=0,steps=0;
+  for (const p of [...levels,...levels.daily]) for(const step of E.walkthrough(p)){
+    if(step.reason!=='branch')continue;
+    proofs++;
+    const frames=step.frames;
+    assert.deepEqual(frames[0].joins,[...step.joins.slice(0,-1),step.other]);
+    for(let i=1;i<frames.length-1;i++){
+      const n=E.notebook(p,frames[i-1]), frame=frames[i];
+      assert.deepEqual(frame.reason==='onlyCell'?n.cells[frame.cell]:n.pairs[frame.pair],[frame.edge]);
+      assert.deepEqual(frame.joins,[...frames[i-1].joins,frame.edge]);steps++;
+    }
+    const last=frames.at(-1), n=E.notebook(p,last);
+    assert.ok(last.reason==='noCell'? n.uncovered.includes(last.cell)&&!n.cells[last.cell].length :
+      n.missing.includes(last.pair)&&!n.pairs[last.pair].length);
+  }
+  console.log({proofs,steps});
+  assert.ok(proofs>0 && steps>=proofs);
 });

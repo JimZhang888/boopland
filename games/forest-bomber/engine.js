@@ -42,6 +42,28 @@
     // A first reachable supply makes the upgrade loop discoverable in every forest.
     state.tiles[1][4] = CRATE; state.hidden[key(4, 1)] = 'capacity';
     state.tiles[4][1] = CRATE; state.hidden[key(1, 4)] = 'range';
+    if (options.duel) {
+      // Mirrored spring islands. No hidden information or stat bonus for the rival.
+      state.duel=true;
+      state.remaining=60;
+      const rival=1+seed%3;
+      state.actors.forEach(a=>{
+        a.alive=a.id===0||a.id===rival;
+        a.x=a.fromX=a.id===0?2:10;a.y=a.fromY=5;
+        a.speed=5.5;a.hp=1;a.capacity=2;a.range=3;
+      });
+      state.hidden={};
+      const half=[
+        ['     .o','  ..#..',' ..+.+.',' ...#o.'],
+        ['   .o. ',' ..#...',' ..+.#.',' ...o.+'],
+        ['    o..','  ..#.+',' ..+...',' ...#o.']
+      ][rival-1];
+      state.tiles=state.tiles.map((row,y)=>row.map((_,x)=>{
+        const symbol=half[3-Math.abs(y-5)]?.[6-Math.abs(x-6)];
+        if(symbol==='o')state.items.push({x,y,type:'shield',readyAt:0});
+        return symbol==='+'?CRATE:'.o'.includes(symbol)?FLOOR:WALL;
+      }));
+    }
     if (options.player) {
       const p = state.actors[0], old = options.player;
       p.hp = Math.min(3, old.hp + 1); p.capacity = old.capacity; p.range = old.range; p.speed = old.speed; p.shield = old.shield;
@@ -51,7 +73,7 @@
   function start(state) { if (state.mode === 'ready' || state.mode === 'paused') state.mode = 'running'; }
   function pause(state) { if (state.mode === 'running') state.mode = 'paused'; }
   function next(state) {
-    if (state.mode !== 'won' || state.stage >= ROUNDS) return null;
+    if (state.duel || state.mode !== 'won' || state.stage >= ROUNDS) return null;
     return create({ seed: state.seed, stage: state.stage + 1, score: state.score, player: state.actors[0] });
   }
   function emit(state, type, data = {}) { state.events.push({ type, time: state.time, ...data }); }
@@ -131,23 +153,29 @@
       }
     }
   }
-  // Resolve earliest ignition through the complete bomb graph, including chains.
+
+  // Walk the same resolver in temporal order. A newly opened lane only affects
+  // later waves. Planning never mutates the board or consumes the random stream.
   function hazards(state, extra) {
-    const bombs = extra ? [...state.bombs, extra] : state.bombs;
-    const prediction = { ...state, bombs };
-    const times = bombs.map(b => b.explodeAt);
-    const cells = bombs.map(b => blastCells(prediction, b));
-    for (let pass = 0; pass < bombs.length; pass++) {
-      let changed = false;
-      bombs.forEach((b, i) => cells[i].forEach(cell => bombs.forEach((other, j) => {
-        if (other.x === cell.x && other.y === cell.y && times[j] > times[i]) { times[j] = times[i]; changed = true; }
-      })));
-      if (!changed) break;
+    const danger=new Map(), times=new Map();
+    danger.times=times;
+    function add(f,from){
+      const k=key(f.x,f.y);
+      if(!danger.has(k))danger.set(k,[]);
+      danger.get(k).push([from,f.until]);
     }
-    const danger = new Map();
-    function add(x, y, from, until) { const k = key(x, y); if (!danger.has(k)) danger.set(k, []); danger.get(k).push([from, until]); }
-    state.flames.forEach(f => add(f.x, f.y, state.time, f.until));
-    cells.forEach((list, i) => list.forEach(c => add(c.x, c.y, times[i], times[i] + FLAME)));
+    state.flames.forEach(f=>add(f,state.time));
+    if(!extra&&!state.bombs.length)return danger;
+    const sim={...state,tiles:state.tiles.map(r=>r.slice()),hidden:{},items:[],events:[],
+      bombs:extra?[...state.bombs,extra]:state.bombs,flames:[]};
+    while(sim.bombs.length){
+      const before=sim.bombs;
+      sim.time=Math.min(...before.map(b=>state.flames.some(f=>f.x===b.x&&f.y===b.y)?state.time:b.explodeAt));
+      detonate(sim,before.filter(b=>b.explodeAt<=sim.time||state.flames.some(f=>f.x===b.x&&f.y===b.y)));
+      for(const b of before)if(!sim.bombs.includes(b))times.set(b.id,sim.time);
+      sim.flames.forEach(f=>add(f,sim.time));
+      sim.flames=[];
+    }
     return danger;
   }
   function unsafe(danger, x, y, from, until) { return (danger.get(key(x, y)) || []).some(([a, b]) => a <= until && b >= from); }
@@ -168,7 +196,8 @@
   }
   function think(state, a) {
     if (a.moveLeft > 0 || state.time < a.thinkAt) return;
-    a.thinkAt = state.time + 0.055;
+    // Distinct deliberation intervals. Rivals react only to visible play.
+    a.thinkAt = state.time + [0,.17,.21,.24][a.id];
     const danger = hazards(state);
     if (unsafe(danger, a.x, a.y, state.time, state.time + FUSE + FLAME)) {
       const route = escapePath(state, a, danger);
@@ -192,7 +221,12 @@
         const crate = DIRS.some(d => state.tiles[node.y + d.y]?.[node.x + d.x] === CRATE);
         const player = state.actors[0];
         const proximity = Math.abs(player.x - node.x) + Math.abs(player.y - node.y);
-        const value = (pickup ? 16 : 0) + (crate ? 6 : 0) - node.path.length * 0.65 - proximity * 0.18 + state.rng() * 1.6;
+        const contact = state.actors.some(other=>other.alive&&a.id!==other.id&&
+          Math.abs(other.x-node.x)+Math.abs(other.y-node.y)===1);
+        const value = (pickup ? (a.id===2?20:11) : 0) + (crate ? (a.id===3?8:5) : 0)
+          + (contact && state.time>=a.plantAt-.5 ? (a.id===1?9:6) : 0)
+          - node.path.length*.63 - proximity*(state.duel ? .85 : .23) + state.rng()*.9
+          - (node.x===a.fromX&&node.y===a.fromY?1.3:0);
         if (value > bestValue) { bestValue = value; best = node.path; }
       }
       if (node.path.length >= 8) continue;
@@ -247,7 +281,7 @@
         state.mode = 'lost'; emit(state, 'lost', { reason: state.remaining <= 0 ? 'timeout' : 'hearts' });
       } else if (state.actors.slice(1).every(a => !a.alive)) {
         state.score += 500 + Math.ceil(state.remaining) * 5;
-        state.mode = state.stage === ROUNDS ? 'complete' : 'won'; emit(state, 'won', { final: state.mode === 'complete' });
+        state.mode = state.duel || state.stage === ROUNDS ? 'complete' : 'won'; emit(state, 'won', { final: state.mode === 'complete' });
       }
     }
   }

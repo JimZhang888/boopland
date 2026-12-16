@@ -147,13 +147,13 @@ test('rounding below the target never wins prematurely', () => {
   cutVertical(s, 9); assert.equal(s.captured, 90); assert.equal(s.total, 130);
   assert.equal(s.status, 'playing'); assert.ok(E.ratio(s) < 0.70);
 });
-test('all twelve pages have valid goals and the final page has no thirteenth', () => {
-  for (let level = 1; level <= 12; level++) {
+test('all thirty pages have valid goals and the last one ends the book', () => {
+  for (let level = 1; level <= 30; level++) {
     const s = fixture({ width: 12, level, enemyX: 9.5 });
     assert.ok(s.target >= 70 && s.target <= 80);
     cutVertical(s, 8); assert.equal(s.status, 'won');
     assert.equal(E.validate(s), true);
-    if (level === 12) assert.equal(E.next(s), null);
+    if (level === 30) assert.equal(E.next(s), null);
     else assert.equal(E.next(s).level, level + 1);
   }
 });
@@ -200,9 +200,9 @@ test('seeded cuts agree with an independent union-find solver (400 boards)', () 
     assert.equal(s.captured, inner); assert.equal(E.validate(s), true);
   }
 });
-test('seeded mixed movement preserves invariants and deterministic replay (12,000 steps)', () => {
+test('seeded mixed movement preserves invariants and deterministic replay (30,000 steps)', () => {
   const rand = prng(61301), dirs = Object.keys(E.DIRECTIONS);
-  for (let level = 1; level <= 12; level++) {
+  for (let level = 1; level <= 30; level++) {
     let s = E.create({ level, seed: level * 777 });
     for (let i = 0; i < 1000; i++) {
       if (s.status === 'hit') E.resume(s);
@@ -243,4 +243,69 @@ test('invalid frame deltas and repeated resume cannot mutate the game', () => {
   const s = E.create({seed:1901}), before = E.serialize(s);
   for (const dt of [-1,NaN,Infinity,0.251,'0.1',null]) E.advance(s,dt);
   assert.equal(E.resume(s),false); assert.equal(E.serialize(s),before);
+});
+
+test('all 30 sheets have connected blank paper, reachable flowers and separated spawns', () => {
+  for (let level=1;level<=30;level++) {
+    const s=E.create({level,seed:20261216+level});
+    const {mask,buds}=E.layout(s);
+    const open=new Set([s.cells.indexOf(0)]);
+    for (const i of open) for (const d of [1,-1,s.width,-s.width]) {
+      if (s.cells[i+d]===0) open.add(i+d);
+    }
+    assert.equal(open.size,s.total);
+    assert.ok(buds.length>=2 && buds.every(i=>open.has(i)));
+    for (let i=0;i<mask.length;i++) if (mask[i]===1||mask[i]===2) assert.equal(s.cells[i],1);
+    for (const blot of s.enemies) {
+      assert.ok(Math.hypot(blot.x-24.5,blot.y-39.5)>11);
+      for (const other of s.enemies) if (other!==blot) assert.ok(Math.hypot(blot.x-other.x,blot.y-other.y)>4);
+    }
+    assert.equal(E.validate(s),true);
+  }
+});
+test('tape blocks a line, a green strip closes it, neither counts towards area',()=>{
+  let s=E.create({level:2});
+  at(s,24,39); E.setArmed(s,true);
+  s.enemies.forEach(e=>{e.x=4.5;e.y=7.5;});
+  line(s,'up',21);
+  const before=E.serialize(s);
+  assert.equal(E.move(s,'up').type,'tape');
+  assert.equal(E.serialize(s),before);
+  assert.equal(s.total,1748-36);
+  s=E.create({level:4});
+  at(s,6,39); E.setArmed(s,true);
+  s.enemies.forEach(e=>{e.x=30.5;e.y=4.5;});
+  assert.equal(line(s,'up',19).type,'capture');
+  assert.equal(s.captured,6*18);
+  assert.equal(E.validate(s),true);
+});
+test('wet and wax surfaces affect motion, a freeze leaves the enemy position unchanged',()=>{
+  const s=E.create({level:19});
+  s.enemies.forEach((e,i)=>Object.assign(e,{x:[7.5,34.5,18.5,18.5][i],y:20.5,vx:1,vy:0,turnIn:2}));
+  const [a,b,c]=s.enemies;
+  E.advance(s,.2);
+  assert.ok(a.x-7.5<c.x-18.5 && b.x-34.5>c.x-18.5);
+  s.chain=s.peak=2;
+  assert.equal(E.chill(s),true);
+  assert.equal(s.frost,4);
+  assert.equal(E.chill(s),false);
+  const snapshot=JSON.stringify(s.enemies);
+  E.advance(s,.25);assert.equal(snapshot,JSON.stringify(s.enemies));
+});
+test('flowers and chains reward distinct decisions with identical claims',()=>{
+  const s=E.create({seed:375}); E.setArmed(s,true);
+  line(s,'up',8);line(s,'left',24);
+  assert.equal(s.chain,1);assert.equal(s.frost,4);assert.equal(E.flowers(s),1);
+  const spent=E.restore(E.serialize(s));assert.ok(E.chill(spent));
+  for(const state of [s,spent]) {
+    E.setArmed(state,true);line(state,'up',3);line(state,'right',47);
+  }
+  assert.equal(s.captured,spent.captured);assert.ok(E.points(s)>E.points(spent));
+  assert.equal(spent.frost-s.frost,3);
+});
+test('daily restart is deterministic, invalid bonus and broken tape saves are rejected',()=>{
+  const s=E.create(E.daily('2026-12-16'));
+  assert.deepEqual(E.restart(s),s);
+  s.frost=15;assert.equal(E.restore(E.serialize(s)),null);
+  s.frost=0;s.cells[E.layout(s).mask.indexOf(1)]=0;assert.equal(E.restore(E.serialize(s)),null);
 });

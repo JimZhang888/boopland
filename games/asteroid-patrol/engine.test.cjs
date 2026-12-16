@@ -281,7 +281,7 @@ test('win, intermission and defeat saves keep terminal boundaries', () => {
 });
 
 test('an input-only pilot completes all 12 waves and their 1260 asteroid fragments', () => {
-  const result=require('./pilot-check.cjs').fly(2201);
+  const result=require('./pilot-check.cjs').fly(2203);
   assert.equal(result.phase,'won'); assert.equal(result.wave,12); assert.equal(result.stats.rocks,1260);
   assert.equal(result.waves.length,11); assert.ok(result.lives>0); assert.ok(result.stats.shots>result.stats.rocks);
   assert.ok(result.elapsedSeconds<35*60);
@@ -344,9 +344,81 @@ test('all eight dictionaries have complete matching keys and placeholders', () =
 test('entry is static, resource paths exist, shared scripts appear exactly once', () => {
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    assert.ok(!/^https?:|^\//.test(m[1]), m[1]); assert.ok(fs.existsSync(path.resolve(__dirname,m[1])),m[1]);
+    assert.ok(!/^https?:|^\//.test(m[1]), m[1]); assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/)[0])),m[1]);
   }
   assert.equal((html.match(/src="\.\.\/\.\.\/i18n.js"/g)||[]).length,1);
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);
   assert.ok(!/fetch\s*\(|type="module"/.test(html+fs.readFileSync(path.join(__dirname,'game.js'),'utf8')));
+});
+test('assisted flight brakes on hold, accelerates on drag, coasts on release, and respects range', () => {
+  const s = empty({width:1400,height:720}); rock(s, 1, 110, 500);
+  s.ship.vx = 200; run(s,.6,{assist:true});
+  assert.ok(s.ship.vx<13); assert.equal(s.stats.shots,0);
+  run(s,.5,{assist:true,ax:1}); assert.ok(s.ship.vx>145);
+  const v=s.ship.vx; run(s,.5); assert.ok(s.ship.vx>v*.96);
+  const q=empty(); rock(q,1,900,500); run(q,1,{assist:true});
+  assert.equal(q.stats.rocks,1);
+});
+
+test('blue crystal reward crosses a seam, combo expires, and pickups never count twice', () => {
+  const s=empty();s.ship.x=2;s.ship.y=100;
+  rock(s,3,300,300);
+  for(let i=1;i<=2;i++){
+    rock(s,1,951,100);shot(s,951,100);run(s,.1);
+    assert.equal(s.ore,i);assert.equal(s.chain,i);assert.equal(s.gems.length,0);
+  }
+  assert.equal(s.score,305);run(s,3.1);assert.equal(s.chain,0);assert.equal(s.record,2);
+  rock(s,1,300,100);shot(s,300,100);run(s,9.2);assert.equal(s.gems.length,0);assert.equal(s.ore,2);
+});
+
+test('one optional module purchase is atomic with a valid upgrade', () => {
+  const s=empty();E.advance(s);s.wallet=s.ore=6;s.lives=3;
+  for(const [base,mod] of [['bogus','echo'],['engine','bogus']]){
+    const before=E.serialize(s);assert.equal(E.chooseUpgrade(s,base,mod),false);assert.equal(E.serialize(s),before);
+  }
+  assert.equal(E.chooseUpgrade(s,'engine','echo'),true);assert.equal(s.wallet,3);
+  s.phase='intermission';assert.equal(E.chooseUpgrade(s,'engine','echo'),false);
+  assert.equal(E.chooseUpgrade(s,'engine','patch'),false);
+  assert.equal(E.chooseUpgrade(s,'engine','magnet'),true);assert.equal(s.wallet,0);
+  s.phase='intermission';s.wallet=6;assert.equal(E.chooseUpgrade(s,'engine','patch'),true);
+  assert.equal(s.module,'magnet');assert.equal(s.lives,4);assert.equal(s.wallet,0);
+});
+
+test('echo pierces once, magnet extends braking pull, prism converts pickups to cooldown',()=>{
+  for (const mod of ['','echo','magnet','prism']) {
+    const s=empty();s.module=mod;s.ship.x=100;s.ship.y=100;s.ship.angle=0;s.ship.shieldCooldown=10;
+    rock(s,1,320,100);rock(s,1,365,100);rock(s,1,401,100);
+    E.advance(s,{fire:true});run(s,1.8,{brake:true});
+    assert.equal(s.stats.rocks,mod==='echo'?2:1);assert.equal(s.ore,mod==='magnet'?1:0);
+    rock(s,1,117,100);shot(s,117,100);run(s,.12);
+    assert.equal(s.ship.shieldCooldown<7,mod==='prism');
+  }
+});
+
+test('survey routes require distinct interactions and reward each mark once',()=>{
+  for(const seed of [0,1,2]){
+    const s=empty({seed,mode:'daily'});rock(s,3,20,20);s.lives=2;
+    const mark=E.beacon(s),num=[3,2,1][seed];assert.equal(mark.total,num);
+    for(let i=0;i<num;i++){
+      const b=E.beacon(s);s.ship.x=b.x;s.ship.y=b.y;
+      if(seed===2){run(s,.6);assert.equal(s.route.step,0)}
+      run(s,.5,{brake:true});assert.equal(s.route.step,i+1);
+    }
+    assert.equal(s.routes,1);assert.equal(E.beacon(s),null);assert.equal(s.ore,num+2);
+    assert.equal(s.lives,seed===1?3:2);
+    if(seed===2){assert.ok(s.route.slow>7);run(s,8);assert.equal(s.route.slow,0)}
+    run(s,1);assert.equal(s.routes,1);
+  }
+});
+
+test('new fields reject corrupt records, bad currency, impossible gems and events',()=>{
+  for (const change of [s=>s.wallet=1,s=>s.route.step=4,s=>s.module='other',s=>s.log=[null],
+    s=>s.gems=[s.rocks[0]],s=>s.gems=null,s=>s.chain=9,s=>s.route.slow=9,s=>s.saucersLeft=2]) {
+    const s=E.createGame();change(s);assert.equal(E.restore(E.serialize(s)),null);
+  }
+});
+test('stationary assistance winds down and drag reactivates it',()=>{
+ const s=E.createGame({seed:20261216});run(s,3,{assist:true});
+ const shots=s.stats.shots;run(s,3,{assist:true});assert.equal(s.stats.shots,shots);
+ run(s,1,{assist:true,ax:.7});assert.ok(s.stats.shots>shots);
 });

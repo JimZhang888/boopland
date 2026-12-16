@@ -71,7 +71,7 @@
           !Array.isArray(s.history) || s.history.length > 200 ||
           !s.history.every(h => h && validMarks(p, h.joins, h.walls)) ||
           !['moves', 'hints', 'seconds'].every(k => integer(s[k]) && s[k] <= 31536000)) return fresh;
-      return { ...fresh, joins: cloneEdges(s.joins), walls: cloneEdges(s.walls),
+      return { ...fresh, ...(s.trial && validMarks(p,s.trial.joins,s.trial.walls) ? {trial:{joins:cloneEdges(s.trial.joins),walls:cloneEdges(s.trial.walls)}} : {}), joins: cloneEdges(s.joins), walls: cloneEdges(s.walls),
         history: s.history.map(h => ({ joins: cloneEdges(h.joins), walls: cloneEdges(h.walls) })),
         moves: s.moves, hints: s.hints, seconds: s.seconds };
     } catch { return fresh; }
@@ -90,12 +90,21 @@
       return { state: { ...state, joins: cloneEdges(prev.joins), walls: cloneEdges(prev.walls), history: state.history.slice(0, -1), moves: state.moves + 1 }, changed: true, reason: 'undo' };
     }
     if (analyze(p, state.joins).complete) return { state, changed: false, reason: 'complete' };
-    if (action.type === 'hint') {
-      const result = solve(p, { joins: state.joins, walls: state.walls, limit: 1 });
-      if (!result.solutions.length) return { state, changed: false, reason: result.exhausted ? 'limit' : 'contradiction' };
-      const keys = new Set(state.joins.map(e => edgeKey(...e)));
-      const next = result.solutions[0].find(e => !keys.has(edgeKey(...e)));
-      if (!next) return { state, changed: false, reason: 'complete' };
+    if (action.type === 'trial') {
+      return {state:{...state,trial:{joins:cloneEdges(state.joins),walls:cloneEdges(state.walls)}},changed:true};
+    }
+    if (action.type === 'commit' || action.type === 'rollback') {
+      if (!state.trial) return {state, changed:false, reason:'nothing'};
+      const {trial,...base} = state;
+      return {state:action.type === 'rollback' ? changed(base,trial.joins,trial.walls) : base,changed:true};
+    }
+    if (action.type === 'hint' || action.type === 'reveal') {
+      const note = deduction(p,state);
+      if (note?.conflict) return {state,changed:false,reason:'contradiction'};
+      if (!note?.edge) return {state,changed:false,reason:'limit'};
+      const next = note.edge;
+      if (action.type === 'reveal') return {state:{...state,hints:state.hints+1},changed:true,edge:next};
+
       return { state: changed(state, [...cloneEdges(state.joins), next.slice()], cloneEdges(state.walls), true), changed: true, reason: 'hint', edge: next };
     }
     if (!['join', 'wall'].includes(action.type) || !adjacent(p, action.a, action.b)) return { state, changed: false, reason: 'adjacent' };
@@ -158,5 +167,114 @@
     search();
     return { solutions, nodes, exhausted };
   }
-  return Object.freeze({ pairKey, allPairs, validPuzzle, adjacent, edgeKey, analyze, createState, restore, saveString, act, solve });
+  const kind = (p, [a,b]) => pairKey(p.grid[a], p.grid[b]);
+  // Local possibilities, deliberately before lookahead. A unique position is
+  // conditional on the player's pencil marks, not a claim of solvability.
+  function notebook(p, {joins = [], walls = []} = {}) {
+    const report = analyze(p, joins);
+    const blocked = new Set(walls.map(e => edgeKey(...e)));
+    const pairs = Object.fromEntries(allPairs(p.max).map(k => [k, []]));
+    const cells = p.grid.map(() => []);
+    for (const a of report.uncovered) for (const b of [a + 1, a + p.cols]) {
+      if (!adjacent(p,a,b) || report.cover[b] || blocked.has(edgeKey(a,b))) continue;
+      const e = [a,b], key = kind(p,e);
+      if (report.counts[key]) continue;
+      pairs[key].push(e); cells[a].push(e); cells[b].push(e);
+    }
+    return { ...report, cells, pairs };
+  }
+  function deadEnd(n) {
+    const pair = n.missing.find(k => !n.pairs[k].length);
+    if (pair) return { reason:'noPair', pair };
+    const cell = n.uncovered.find(k => !n.cells[k].length);
+    return cell == null ? null : { reason:'noCell', cell };
+  }
+  // Simulate the rejected edge, taking only forced moves until either a
+  // concrete contradiction or a second fork. Keep each frame for the reader.
+  function refute(p, state, other) {
+    let joins = [...state.joins,other];
+    const frames = [{joins,edge:other,reason:'assume'}];
+    while(joins.length<=p.grid.length/2) {
+      const n=notebook(p,{joins,walls:state.walls});
+      const witness=deadEnd(n);
+      if(witness) {
+        frames.push({joins,...witness});
+        return frames;
+      }
+      const cell=n.uncovered.find(i=>n.cells[i].length===1);
+      const pair=n.missing.find(k=>n.pairs[k].length===1);
+      if(cell==null && !pair) return null;
+      const edge=cell!=null ? n.cells[cell][0] : n.pairs[pair][0];
+      joins=[...joins,edge];
+      frames.push({joins,edge,cell,pair,reason:cell!=null?'onlyCell':'onlyPair'});
+    }
+    return null;
+  }
+  function deduction(p, state) {
+    const n = notebook(p,state);
+    if (n.complete) return null;
+    const feasible = solve(p,{...state,limit:1});
+    if (!feasible.solutions.length) {
+      if (feasible.exhausted) return {reason:'limit'};
+      const answer = solve(p,{limit:1}).solutions[0];
+      if (!answer) return {reason:'contradiction'};
+      const right = new Set(answer.map(e => edgeKey(...e)));
+      const bad = state.joins.find(e => !right.has(edgeKey(...e)));
+      return { reason:bad ? 'badTile' : 'badWall', conflict:true,
+        edge:bad || state.walls.find(e => right.has(edgeKey(...e))) };
+    }
+    const forced = n.missing.find(k => n.pairs[k].length === 1);
+    if (forced) return {reason:'onlyPair', edge:n.pairs[forced][0], pair:forced};
+    const cell = n.uncovered.find(i => n.cells[i].length === 1);
+    if (cell != null) return {reason:'onlyCell', cell, edge:n.cells[cell][0]};
+    // Every alternative of a two-way fork must fail on a unique board.
+    // Prefer a one-move proof with an observable witness over deep search.
+    const solution = new Set(feasible.solutions[0].map(e => edgeKey(...e)));
+    let fallback, shortest;
+    const forks = [...n.missing.map(k => n.pairs[k]), ...n.uncovered.map(i => n.cells[i])];
+    for (const options of forks) {
+      if (options.length !== 2) continue;
+      const good = options.find(e => solution.has(edgeKey(...e)));
+      const other = options.find(e => e !== good);
+      const after = notebook(p,{joins:[...state.joins,other], walls:state.walls});
+      const witness = deadEnd(after);
+      const result = {reason:'branch', edge:good, other, ...witness};
+      if (witness) return result;
+      fallback ||= result;
+      const frames=refute(p,state,other);
+      if (frames && (!shortest || frames.length<shortest.frames.length)) shortest={...result,frames};
+    }
+    if (fallback) return shortest || fallback;
+    return {reason:'search', edge:feasible.solutions[0][state.joins.length]};
+  }
+  function walkthrough(p) {
+    let state = createState(p);
+    const steps = [];
+    while (!analyze(p,state.joins).complete) {
+      const note = deduction(p,state);
+      if (!note?.edge || note.conflict) return [];
+      const [a,b] = note.edge;
+      state = act(p,state,{type:'join',a,b}).state;
+      steps.push({...note, joins:state.joins});
+    }
+    return steps;
+  }
+  function daily(pool, date = new Date()) {
+    // Use local civil dates. UTC arithmetic avoids daylight-saving shifts.
+    const day = Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000);
+    const id = 'day-' + new Date(day*86400000).toISOString().slice(0,10);
+    let seed = Math.imul(day, 2654435761) >>> 0;
+    const draw = n => Math.floor(((seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 4294967296) * n);
+    const p = pool[((day % pool.length) + pool.length) % pool.length];
+    const labels = Array.from({length:p.max+1},(_,i)=>i);
+    for (let i=p.max;i>0;i--) {
+      const j = draw(i+1); [labels[i],labels[j]] = [labels[j],labels[i]];
+    }
+    const flipX = draw(2), flipY = draw(2);
+    const map = k => (flipY ? p.rows-1-Math.floor(k/p.cols) : Math.floor(k/p.cols))*p.cols +
+      (flipX ? p.cols-1-k%p.cols : k%p.cols);
+    return {...p,id,grid:p.grid.map((_,k)=>labels[p.grid[map(k)]]),
+      solution:p.solution.map(e=>edge(...e.map(map)))};
+  }
+  return Object.freeze({ notebook, deduction, walkthrough, daily, kind, pairKey, allPairs, validPuzzle, adjacent, edgeKey, analyze, createState, restore, saveString, act, solve });
 });

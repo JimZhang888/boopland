@@ -286,3 +286,75 @@ test('six shifts complete through public commands for ten independent seeds', ()
 test('a full campaign still completes after repeated save/restore mid-flight', () => {
   const { saves } = flyCampaign(20261201, true); assert.ok(saves > 20);
 });
+
+test('forecast is non-mutating, respects turning and matches the actual jump incident', () => {
+  const s = E.newSortie('practice', 0);
+  E.setRoute(s, 'C01', [{x:400, y:610}]);
+  E.setRoute(s, 'C02', [{x:400, y:60}]);
+  const before = E.serialize(s), forecast = E.simulate(s, true);
+  assert.equal(E.serialize(s), before);
+  assert.equal(forecast.issue.reason, 'collision');
+  const alternative = E.deserialize(before);
+  E.hold(alternative, 'C02');
+  assert.equal(E.simulate(alternative,true).issue, null);
+  E.simulate(s,false);
+  assert.equal(s.status,'lost');
+  assert.equal(forecast.issue.time, s.time);
+  assert.deepEqual(E.sample(s),forecast.frames.at(-1));
+  assert.ok(E.deserialize(E.serialize(s)));
+});
+
+test('every short flight clears both applicable goals with no close calls and valid saves', () => {
+  for (const [mode,count] of [['theme',3],['practice',6],['daily',24]]) for (let index=0; index<count; index++) {
+    let s = E.newSortie(mode,index);
+    const initial = E.serialize(s);
+    const {theme} = s.sortie;
+    const order = s.planes.slice().sort((a,b)=>rank(a)-rank(b)).map(p=>p.id);
+    function rank(p) { return p.kind==='departure' ? theme===1?-10:10 : p.hold*E.SHIFTS[s.shift].dir; }
+    for (let i=0;i<order.length;i++) {
+      const p = E.aircraft(s,order[i]);
+      if (p.kind==='departure') {
+        if (E.runway(s,p.runway).cooldown>0) E.simulate(s,false);
+        assert.ok(E.takeoff(s,p.id));
+      } else {
+        const ring = E.rings(s)[p.hold];
+        assert.ok(E.assignLanding(s,p.id,s.runways[(theme===1?i:p.hold)%s.runways.length].id,ring?[ring]:[]));
+      }
+      if (theme===0 && !i) {
+        s.paused=false;
+        const delay=mode==='theme'?15:[12,12,14,15,16,17,17,19][index/3];
+        for(let j=0;j<delay;j++) E.step(s,1);
+        s.paused=true;
+      } else {
+        E.simulate(s,false);
+        if(theme===0 && s.status==='playing') E.simulate(s,false);
+      }
+      const loaded=E.deserialize(E.serialize(s)); assert.ok(loaded,mode+index);
+      assert.deepEqual(loaded,s); s=loaded;
+    }
+    assert.equal(s.status,'won',mode+index); assert.equal(s.results[0].stars,3);
+    assert.equal(s.handled, E.quota(s));
+    const score = E.score(s);
+    if(mode==='practice') assert.equal(score,null);
+    else {
+      assert.equal(score.bonus,240);assert.equal(score.safety,90);
+      assert.equal(score.total,s.handled*100+330+Math.max(0,[105,135,210][theme]-Math.ceil(s.time)));
+    }
+    E.restart(s); assert.equal(E.serialize(s),initial);
+  }
+});
+
+test('sortie gate, award and journal boundaries', () => {
+  const s = E.newSortie('theme',0);
+  for (const bad of [{theme:['0']},{mode:'bad'},{index:5},{lanes:3},{first:'departure'},{stamps:4}]) {
+    const d=JSON.parse(E.serialize(s));Object.assign(d.sortie,bad);
+    assert.equal(E.deserialize(E.serialize(d)),null);
+  }
+  for (const [near,points] of [[0,90],[1,60],[2,30],[3,0],[9,0]]) {
+    s.nearMisses=near;assert.equal(E.score(s).safety,points);
+  }
+  s.handled=2;
+  for (const [time,expected] of [[85,120],[85.001,0],[105,0]]) {
+    s.time=time; assert.equal(E.score(s).bonus,expected);
+  }
+});

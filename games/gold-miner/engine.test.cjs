@@ -50,7 +50,7 @@ test('heavy cargo returns slower; permanent power upgrades increase its speed', 
   advance(small, 1.2); advance(rock, 1.2); advance(upgraded, 1.2);
   assert.equal(small.score, 100); assert.equal(rock.score, 0); assert.ok(upgraded.hook.length < rock.hook.length);
 });
-test('dynamite needs cargo, spends exactly one charge, and forfeits its value', () => {
+test('release needs cargo, spends exactly one charge, and forfeits its value', () => {
   const game = isolated('rock'); assert.equal(game.bomb(), false); game.fire(); advance(game, .5);
   assert.equal(game.bomb(), true); assert.equal(game.bombs, 1); assert.equal(game.bomb(), false);
   advance(game, 2); assert.equal(game.score, 0); assert.equal(game.hook.cargo, null);
@@ -86,7 +86,7 @@ test('retry restores the starting snapshot including purchased time, without dup
   assert.equal(game.wallet, 200); assert.equal(game.total, 650); assert.equal(game.bombs, 3); assert.equal(game.power, 2); assert.equal(game.remaining, 70); assert.equal(game.score, 0); assert.equal(JSON.stringify(game.items), initial);
   assert.equal(game.retry(), false);
 });
-test('collecting or blasting the last object ends an exhausted mine immediately', () => {
+test('collecting or releasing the last object ends an exhausted mine immediately', () => {
   for (const blast of [false, true]) {
     const game = isolated('rock'); game.items.pop(); game.fire(); advance(game, .5);
     if (blast) game.bomb(); else advance(game, 5);
@@ -140,5 +140,82 @@ test('lobby registers one translated entry, and every local HTML resource exists
   const entries = context.window.GAME_LIST.filter(entry => entry.path.includes('/gold-miner/'));
   assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length, 7);
   for (const reference of [entries[0].path, entries[0].cover]) assert.ok(fs.existsSync(path.resolve(root, reference)));
-  for (const match of fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1])), match[1]);
+  for (const match of fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split(/[?#]/)[0])), match[1]);
+});
+const { ROUTE, position, routeItems } = require('./engine.js');
+const { restore, snapshot, journal } = require('./journal.js');
+test('24 intentional layouts keep clear lanes even while moving', () => {
+  assert.equal(new Set(ROUTE.map(c=>c.map)).size,24);
+  const seen = new Set();
+  for (const [level,config] of ROUTE.entries()) {
+    const items = routeItems(level);
+    assert.equal(config.map.length,28);
+    assert.ok(items.reduce((sum,i)=>sum+i.value,0)>config.target);
+    for (const [n,i] of items.entries()) {
+      seen.add(i.kind);
+      assert.ok(i.cx-i.motion>i.radius && i.cx+i.motion+i.radius<WIDTH);
+      assert.ok(i.cy-i.rise-i.radius>185 && i.cy+i.rise+i.radius<HEIGHT);
+      assert.ok(Math.abs(Math.atan2(Math.abs(i.cx-450)+i.motion,i.cy-126-i.rise))<LIMIT);
+      for (const other of items.slice(n+1)) {
+        const dx=Math.max(0,Math.abs(i.cx-other.cx)-i.motion-other.motion);
+        const dy=Math.max(0,Math.abs(i.cy-other.cy)-i.rise-other.rise);
+        assert.ok(Math.hypot(dx,dy)>i.radius+other.radius,level+' collision');
+      }
+    }
+  }
+  assert.deepEqual([...seen].sort(),Object.keys(ORES).sort());
+});
+test('precise tap accelerates; a premature tap uses the window; pause preserves motion',()=>{
+  for (const early of [false,true]){
+    const g = new Game(1,'route'); g.start(); advance(g,.64); g.fire(); advance(g,.42);
+    assert.equal(g.hook.cargo.kind,'large');
+    if(!early)advance(g,.63);
+    const x=g.items.find(i=>i.motion).x;
+    g.paused=true; advance(g,1); assert.equal(x,g.items.find(i=>i.motion).x); assert.equal(g.canBoost,false);
+    g.paused=false; assert.equal(g.boost(),!early); assert.equal(g.canBoost,false);
+    const restored=restore(JSON.parse(JSON.stringify(snapshot(g))),'route');
+    assert.ok(restored.paused); restored.paused=false; advance(restored,.83); advance(g,.83);
+    assert.equal(restored.score,g.score);assert.equal(g.score,early?0:500);
+  }
+});
+test('practice is untimed; amber, heavy clay and gem chains have distinct effects',()=>{
+  const p=new Game(15,'practice',23);p.start();advance(p,70);assert.equal(p.phase,'playing');assert.equal(p.remaining,52);
+  const g=new Game(1,'route',6);g.start();
+  g.hook.angle=Math.atan2(-232,127); g.fire();advance(g,3);
+  assert.equal(g.last.value,220); assert.ok(Math.abs(g.remaining-44)<.001);
+  const clay=new Game(1,'route',12);clay.start();
+  clay.hook.cargo=clay.items.find(i=>i.kind==='jade');clay.hook.length=400;clay.hook.span=400;
+  assert.equal(clay.speed,115*.52);clay.hook.length=250;assert.equal(clay.speed,115);
+  const pair=new Game(1,'route',18); pair.start();
+  for (const x of [-232,232]){
+    pair.hook.angle=Math.atan2(x,127);pair.fire();advance(pair,3);
+  }
+  assert.equal(pair.score,1100);assert.equal(pair.taskProgress,1);
+});
+test('workshop tools are mutually exclusive; retry restores lease, time and original layout',()=>{
+  for (const kind of ['power','lens','time']){
+    const g=new Game(1,'route');g.start();advance(g,.64);g.fire();advance(g,3);
+    g.hook.angle=0;g.fire();advance(g,4);assert.equal(g.phase,'shop');
+    assert.equal(g.buy(kind),true);
+    for(const k of ['power','lens','time'])assert.equal(g.buy(k),false);
+    const saved=restore(JSON.parse(JSON.stringify(snapshot(g))),'route');assert.ok(saved.next());
+    const initial=saved.remaining;assert.equal(initial,kind==='time'?58:48);
+    advance(saved,65);assert.ok(saved.retry());assert.equal(saved.remaining,initial);assert.equal(saved.tool,kind);
+    assert.deepEqual(saved.items,routeItems(1));
+  }
+});
+test('journal discards unsafe snapshots and keeps unrelated fields',()=>{
+  for(const raw of [null,'{','false','[]','"bad"'])assert.equal(journal(raw).route,null);
+  const g=new Game(1,'route');g.start();g.fire();advance(g,.08);
+  for(const patch of [{level:-1},{elapsed:-1},{power:7},{hook:null},{shots:[null]},{remaining:9},{wallet:1e100}]){
+    const data=journal(JSON.stringify({route:{...snapshot(g),...patch},stars:[3,4],album:{amber:5,rock:-1,extra:4}}));
+    assert.equal(data.route,null); assert.equal(data.album.amber,5);assert.equal(data.album.rock,undefined);
+    assert.equal(data.stars[0],3);assert.equal(data.stars[1],0);
+  }
+});
+test('script count, all languages and upgrade copy match the loader and lobby contract',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+  assert.equal(+html.match(/data-scripts="(\d+)"/)[1],[...html.matchAll(/<script src=/g)].length-1);
+  const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'upgrade-entry.json'),'utf8'));
+  for (const l of ['en','ja','ko','fr','de','es','pt-BR'])assert.ok(entry.locales[l].description.length>15);
 });

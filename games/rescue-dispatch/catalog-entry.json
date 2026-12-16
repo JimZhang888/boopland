@@ -1,38 +1,38 @@
 {
   "title": "街区调度局",
-  "description": "在手绘街区中组建志愿小队，搭配技能、安排出勤与休息，经营八天并完成最终协同救援。",
+  "description": "搭配志愿小队，预估返程、排班育才，完成八日接力后续办两周街区计划，另有每日挑战。",
   "path": "./games/rescue-dispatch/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/rescue-dispatch/cover-boop.webp",
+  "color": "#feefd7",
+  "cover": "./games/rescue-dispatch/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "Block Dispatch",
-      "description": "Build a volunteer team in a hand-drawn neighborhood, balance skills and rest, and lead an eight-day rescue campaign."
+      "description": "Plan shifts, train volunteers and compare return times. Finish the eight-day relay, then run two more weeks or try a daily challenge."
     },
     "ja": {
       "title": "まちの救援局",
-      "description": "手描きの街でボランティア隊を結成。技能、出動、休息を組み合わせ、8日間の最終連携救援を目指そう。"
+      "description": "班を組み、帰還を予測して隊員を育成。8日間のリレー後はさらに2週間の街づくり。日替わり挑戦も。"
     },
     "ko": {
       "title": "우리 동네 구조국",
-      "description": "손으로 그린 마을에서 자원봉사팀을 꾸리고 능력과 휴식을 조율해 8일간의 협동 구조를 완수하세요."
+      "description": "복귀 시간을 예측하고 근무표를 짜며 대원을 키워요. 8일간의 릴레이 뒤 2주간의 마을 계획과 일일 도전에 나서세요."
     },
     "fr": {
       "title": "Le Bureau du quartier",
-      "description": "Formez une équipe de volontaires, combinez talents et repos et menez huit jours de secours dans un quartier dessiné à la main."
+      "description": "Planifiez les retours et formez vos bénévoles. Après huit jours de relais, organisez deux semaines de projets ou tentez le défi quotidien."
     },
     "de": {
       "title": "Die Nachbarschaftszentrale",
-      "description": "Stelle ein Helferteam zusammen, kombiniere Talente und Ruhepausen und leite acht Tage lang Einsätze im handgezeichneten Viertel."
+      "description": "Plane Schichten und Rückwege, bilde Helfer aus und gestalte nach acht Tagen Staffel zwei Projektwochen. Dazu gibt es jeden Tag eine neue Aufgabe."
     },
     "es": {
       "title": "La central del barrio",
-      "description": "Forma un equipo de voluntarios, combina habilidades y descanso y dirige ocho días de rescates en un barrio dibujado a mano."
+      "description": "Organiza turnos, calcula regresos y forma al equipo. Tras ocho días de relevo, dirige dos semanas de proyectos o prueba el reto diario."
     },
     "pt-BR": {
       "title": "Central do bairro",
-      "description": "Forme uma equipe de voluntários, combine habilidades e descanso e comande oito dias de resgates em um bairro desenhado à mão."
+      "description": "Planeje turnos e retornos e treine a equipe. Após oito dias de revezamento, organize duas semanas de projetos ou tente o desafio diário."
     }
   }
 }

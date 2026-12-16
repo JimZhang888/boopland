@@ -21,24 +21,150 @@
     try { return crypto.getRandomValues(new Uint32Array(1))[0]; }
     catch { return Math.floor(Math.random() * 4294967296); }
   }
+  const S = window.HeartsStrategy, P = window.HeartsPractice;
+  const bookKey = 'boopland-hearts-club-v1';
+  if (!E || !I || !S || !P) return; // The shared loader handles failed script downloads.
+  let assisted = false, book, quest = -1, level = 1, moon = false, reviewRound, reviewIndex, compare, lesson = 0, moves = [], suggested;
+  const activeQuest = () => P.season[quest];
+  const label = card => symbols[E.suit(card)] + rankText(card);
+  const levelName = n => t('level' + n);
+  const countWins = () => state.completed.filter(t => !t.winner).length;
+  const moonAlive = () => state.roundPoints.slice(1).every(n => !n);
   function persist() {
-    try { localStorage.setItem(saveKey, JSON.stringify({ version: 1, seed: state.seed, actions, selected })); }
-    catch { storageFailed = true; }
+    const snapshot = { version: 1, seed: state.seed, actions, selected, level, moon, assisted };
+    if (activeQuest()) book.hands[quest] = snapshot;
+    else book.classic = snapshot;
+    book.current = quest;
+    try {
+      if (!activeQuest()) localStorage.setItem(saveKey,JSON.stringify(snapshot));
+      const {classic, ...progress} = book;
+      localStorage.setItem(bookKey, JSON.stringify(progress));
+    } catch { storageFailed = true; }
+  }
+  function read(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw && raw.length <= 1800000) return JSON.parse(raw);
+    } catch { /* Bad data and private browsing have an in-memory fallback. */ }
+    return null;
+  }
+  function openHand(id, fresh = false, difficulty = 1) {
+    clearTimeout(timer);
+    quest = id;
+    const spec = activeQuest();
+    const save = spec ? book.hands[id] : book.classic;
+    notice = null;
+    if (!fresh && save) {
+      try {
+        if (spec && (save.seed !== spec.seed || save.actions.length > 66 || save.actions.some(a => a.type === 'next'))) throw Error();
+        state = E.restore(save, spec?.offset);
+        level = spec?.level ?? ([0,1,2].includes(save.level) ? save.level : 1);
+        actions = save.actions;
+        assisted = save.assisted !== false;
+        moon = save.moon === true && moonAlive();
+        const allowed = state.phase === 'pass' ? state.hands[0] : E.legalCards(state,0);
+        selected = Array.isArray(save.selected) ? [...new Set(save.selected)].filter(c => allowed.includes(c)).slice(0,state.phase === 'pass' ? 3 : 1) : [];
+        notice = state.phase === 'collect' ? null : {key:'saved'};
+        return;
+      } catch { /* Start only this slot again. */ }
+    }
+    level = spec?.level ?? difficulty;
+    state = E.restore({version:1,seed:spec?.seed ?? seed(),actions:[]},spec?.offset);
+    actions = []; selected = []; moon = id === 5; assisted = false;
   }
   function load() {
-    try {
-      const raw = localStorage.getItem(saveKey);
-      if (raw && raw.length <= 1800000) {
-        const saved = JSON.parse(raw);
-        state = E.restore(saved);
-        actions = saved.actions;
-        selected = Array.isArray(saved.selected) ? [...new Set(saved.selected)].filter(c => state.phase === 'pass' ? state.hands[0].includes(c) : E.legalCards(state, 0).includes(c)).slice(0, state.phase === 'pass' ? 3 : 1) : [];
-        notice = { key: 'saved' };
-        return;
-      }
-    } catch { /* Invalid or unavailable saves never prevent a fresh game. */ }
-    state = E.create(seed());
+    const data = read(bookKey);
+    const validIds = (values, list) => Array.isArray(values) ? [...new Set(values.filter(i => Number.isInteger(i) && list[i]))] : [];
+    book = {
+      classic:read(saveKey),
+      hands:Array.isArray(data?.hands) ? data.hands.slice(0,P.season.length) : [],
+      gold:validIds(data?.gold,P.season), seals:validIds(data?.seals,P.season), learned:validIds(data?.learned,P.lessons),
+      quick:data?.quick === true
+    };
+    openHand(Number.isInteger(data?.current) && P.season[data.current] ? data.current : -1);
     persist();
+  }
+  function switchHand(id,fresh = false, difficulty = 1) {
+    persist();
+    openHand(id,fresh,difficulty);
+    persist(); render();
+    if (state.result) showDialog('result');
+    else closeDialog();
+  }
+  function passReason() {
+    const report = S.passInfo(state.hands[0],selected);
+    if (moon) return t('controls',{n:report.high});
+    if (report.danger && report.guards < 3) return t('danger',{n:report.guards});
+    if (report.empty.length) return t('void',{s:report.empty.map(s => symbols[s]).join(' ')});
+    if (selected.includes('S12')) return t('queenOut');
+    return t('guards',{n:report.guards});
+  }
+  function alertMoon() {
+    const lead = state.roundPoints.findIndex(n => n >= 13 && n < 26);
+    if (lead < 0 || state.roundPoints.filter(Boolean).length !== 1) return '';
+    return t(lead ? 'threat' : 'chance',{player:names(lead),n:state.roundPoints[lead]});
+  }
+  function renderNote() {
+    const pass = state.phase === 'pass', fan = $('pass-fan');
+    fan.replaceChildren();
+    if (pass) {
+      for (let i=0; i<3; i++) {
+        fan.append(selected[i] ? cardElement(selected[i]) : node('i','back-card'));
+      }
+    }
+    $('table-note').hidden = !!state.trick.length;
+    $('table-note').classList.toggle('passing',pass);
+    $('note-title').textContent = pass ? t('passTitle') : state.result ? t('results') : alertMoon() || t('readyTitle');
+    $('note-copy').textContent = pass ? selected.length ? t('selectPass',{target:passTarget(),n:selected.length}) : t('passCopy',{target:passTarget()}) : activeQuest() ? goal(quest) : t('readyCopy');
+  }
+  const goal = i => t('goal'+i,{player:names(1)});
+  function avatar(p) {
+    const img = node('img','avatar');
+    img.src = './' + avatars[p] + '.webp'; img.alt = '';
+    return img;
+  }
+  function coach() {
+    return S.advise(state,0,moon && moonAlive());
+  }
+  function passMenu(content) {
+    const pass = state.phase === 'pass';
+    content.append(node('p','goal',activeQuest() ? goal(quest) : t('scoreNote')));
+    const group = node('div','pair');
+    for (const chase of [false,true]) {
+      const b = button(t(chase ? 'shoot' : 'duck'), () => {
+        moon = chase; notice = null; persist(); render(); renderDialog();
+      });
+      b.disabled = chase && !moonAlive();
+      b.setAttribute('aria-pressed',String(chase === moon));
+      group.append(b);
+    }
+    content.append(group,node('p','aside', t(!moonAlive() ? 'split' : moon ? 'moonIdea' : 'avoidIdea')));
+    if (pass) {
+      const plan = S.planPass(state.hands[0],moon);
+      const report = S.passInfo(state.hands[0], selected.length ? selected : plan);
+      content.append(node('strong','',t('hint') + '  ' + plan.map(label).join('  ')));
+      if (selected.length) content.append(node('div','',t('chosen')+'  '+selected.map(label).join('  ')));
+      const lines = [t(report.danger ? 'danger' : 'guards',{n:report.guards}), t('controls',{n:report.high})];
+      if (report.empty.length) lines.push(t('void',{s:report.empty.map(s=>symbols[s]).join(' ')}));
+      if ((selected.length ? selected : plan).includes('S12')) lines.push(t('queenOut'));
+      for (const line of lines) content.append(node('div','analysis-line',line));
+      content.append(node('small','aside',t('beforeSwap')));
+    } else {
+      if (alertMoon()) content.append(node('strong','',alertMoon()));
+      if (state.turn === 0 && state.phase === 'play') {
+        const tip = coach();
+        content.append(node('p','goal',label(tip.card)+' · '+t(tip.why)));
+      }
+      const {voids,live} = S.readTable(state.completed,state.trick);
+      content.append(node('strong','',t('left')));
+      for (const group of live) {
+        const i = live.indexOf(group);
+        content.append(node('div','analysis-line',symbols[E.SUITS[i]]+'   '+ (group.map(rankText).join('  ') || '—')));
+      }
+      content.append(node('div','aside',t('voids')+' · '+voids.map((v,i)=>names(i)+' '+(v.map(s=>symbols[s]).join('')||'—')).join('  ')));
+    }
+    dialogButton('resume',closeDialog);
+    if (!$('hint').disabled) dialogButton('hint',()=>{ closeDialog(); hint(true); },true);
   }
 
   function cardElement(card, interactive = false) {
@@ -85,10 +211,14 @@
   }
   const passTarget = () => t({ 1: 'passLeft', 3: 'passRight', 2: 'passAcross', 0: 'passNone' }[state.passOffset]);
   function statusText() {
-    if (notice) return t(notice.key, notice.card ? { card: cardName(notice.card) } : {});
-    if (state.phase === 'pass') return t('selectPass', { target: passTarget(), n: selected.length });
+    if (notice?.key === 'hintPlay') return label(notice.card) + ' · ' + t(notice.why);
+    if (notice?.key === 'saved' && selected.length) return t('saved')+' · '+selected.map(label).join(' ');
+    if (notice && notice.key !== 'hintPass') return t(notice.key, notice.card ? { card: cardName(notice.card) } : {});
+    if (state.phase === 'pass' && selected.length) return selected.map(label).join('  ') + '  ·  ' + passReason();
+    if (state.phase === 'pass') return activeQuest() ? goal(quest) : t('scoreNote');
+
     if (state.phase === 'collect') return t('wonTrick', { player: names(E.trickWinner(state.trick)), points: state.trick.reduce((sum, p) => sum + E.points(p.card), 0) });
-    if (state.phase === 'roundEnd' || state.phase === 'matchEnd') return t('scoreNote');
+    if (state.phase === 'roundEnd' || state.phase === 'matchEnd') return activeQuest()?goal(quest):t('scoreNote');
     if (state.turn !== 0) return t('thinking', { player: names(state.turn) });
     if (selected.length) return t('selectedPlay', { card: cardName(selected[0]) });
     if (!state.trick.length) return !state.completed.length ? t('firstLead') : t(state.broken || state.hands[0].every(c => E.suit(c) === 'H') ? 'openLead' : 'lead');
@@ -102,10 +232,11 @@
       seat.replaceChildren();
       seat.classList.toggle('active', state.phase === 'play' && state.turn === p || state.phase === 'pass' && p === 0);
       if (p) {
-        const badge = node('img', 'avatar');
-        badge.src = './' + avatars[p] + '.webp';
-        badge.alt = '';
-        seat.append(badge);
+        seat.append(avatar(p));
+        const taken = state.phase === 'collect' && E.trickWinner(state.trick) === p;
+        seat.classList.toggle('takes',taken);
+        if (taken) seat.append(node('span','bubble','+' + state.trick.reduce((n,x)=>n+E.points(x.card),0)));
+        else if (state.phase === 'pass' && state.passOffset === p) seat.append(node('span','bubble','↓ 3'));
       }
       seat.append(node(p ? 'span' : 'strong', 'seat-name', names(p)));
       const score = node('span', 'seat-score');
@@ -115,29 +246,45 @@
       score.append(node('em', '', '+' + pending));
       score.setAttribute('aria-label', t('total') + ' ' + state.totals[p] + ', ' + t('roundScore') + ' ' + state.roundPoints[p]);
       seat.append(score);
-      if (p) seat.append(node('span', 'card-count', t('cards', { n: state.hands[p].length })));
+      if (p) {
+        seat.append(node('span','card-count',t('cards',{n:state.hands[p].length})));
+        if (state.hands[p].length) {
+          const backs=node('div','seat-fan');
+          backs.setAttribute('aria-hidden','true');
+          for(let i=0;i<Math.min(3,state.hands[p].length);i++) backs.append(node('i','back-card'));
+          seat.append(backs);
+        }
+      }
     }
   }
   function render() {
     const focused = document.activeElement?.dataset?.card;
-    $('round-label').textContent = t('round', { n: state.round });
+    $('round-label').textContent = activeQuest() ? '☾ '+(quest+1)+'/6' : t('round',{n:state.round});
     $('trick-label').textContent = t('trick', { n: Math.min(13, state.completed.length + 1) });
     $('hearts-state').textContent = t(state.broken ? 'heartsOpen' : 'heartsLocked');
     renderSeats();
     $('hand').replaceChildren(...state.hands[0].map(card => cardElement(card, true)));
-    $('hand-note').textContent = state.phase === 'pass' ? t('selectPass', { target: passTarget(), n: selected.length }) : t(state.received.length ? 'received' : 'handNote');
+    $('hand-note').textContent = activeQuest() && state.phase !== 'pass' ? goal(quest) : state.phase === 'pass' ? t('selectPass', { target: passTarget(), n: selected.length }) : t(state.received.length ? 'received' : 'handNote');
     const trick = $('trick-cards');
+    // Keep already dealt cards still while the player changes their choice.
+    const previous = [...trick.children].map(el => el.dataset.key);
     trick.replaceChildren();
     for (const play of state.trick) {
       const played = node('div', 'played played-' + play.player + (state.phase === 'collect' && E.trickWinner(state.trick) === play.player ? ' winner' : ''));
+      played.dataset.key = play.player+'-'+play.card;
+      if (previous.includes(played.dataset.key)) played.style.animation = 'none';
+      if (play===state.trick[0]) played.classList.add('leads');
       played.append(cardElement(play.card), node('span', 'played-label', names(play.player)));
       trick.append(played);
     }
-    $('table-note').hidden = !!state.trick.length;
-    $('note-title').textContent = t(state.phase === 'pass' ? 'passTitle' : 'readyTitle');
-    $('note-copy').textContent = t(state.phase === 'pass' ? 'passCopy' : 'readyCopy', { target: passTarget() });
+    renderNote();
+    $('plan').textContent = (moon?'☾ ':'♧ ') + t(moon?'shoot':'duck');
+    $('club').title = t('club') + ' · ' + levelName(level);
+    $('new-game').removeAttribute('data-i18n');
+    $('new-game').textContent = t(activeQuest()?'season':'newGame');
+    $('footer-note').removeAttribute('data-i18n');
     $('status').textContent = statusText();
-    $('footer-note').textContent = t(storageFailed ? 'noStorage' : 'footer');
+    $('footer-note').textContent = storageFailed ? t('noStorage') : levelName(level) + '  ·  ' + (activeQuest() ? goal(quest) : t('footer'));
     $('hint').disabled = !(state.phase === 'pass' || state.phase === 'play' && state.turn === 0);
     $('last-trick').disabled = !state.completed.length;
     const primary = $('primary');
@@ -145,7 +292,8 @@
     if (state.phase === 'pass') {
       primary.textContent = t('confirmPass', { n: selected.length });
       primary.disabled = selected.length !== 3;
-    } else if (state.phase === 'roundEnd') primary.textContent = t('nextRound');
+    } else if (state.result && activeQuest()) primary.textContent = t('results');
+    else if (state.phase === 'roundEnd') primary.textContent = t('nextRound');
     else if (state.phase === 'matchEnd') primary.textContent = t('results');
     else {
       primary.textContent = t(state.phase === 'play' && state.turn === 0 ? 'play' : 'waiting');
@@ -156,6 +304,11 @@
   function commit(action) {
     E.apply(state, action);
     actions.push(action);
+    if (state.result && activeQuest()?.test(state)) {
+      if (!book.seals.includes(quest)) book.seals.push(quest);
+      if (!assisted && !book.gold.includes(quest)) book.gold.push(quest);
+    }
+    if (!moonAlive() || action.type==='next') moon=false;
     selected = [];
     notice = null;
     persist();
@@ -167,27 +320,30 @@
     clearTimeout(timer);
     timer = null;
     if (document.hidden || dialogKind) return;
-    if (state.phase === 'collect') timer = setTimeout(() => commit({ type: 'collect' }), 1450);
+    if (state.phase === 'collect') timer = setTimeout(() => commit({ type: 'collect' }), book.quick ? 380 : 1450);
     else if (state.phase === 'play' && state.turn !== 0) timer = setTimeout(() => {
-      commit({ type: 'play', player: state.turn, card: E.choosePlay(state) });
-    }, 650);
+      commit({ type: 'play', player: state.turn, card: S.bot(state,level) });
+    }, book.quick ? 135 : 650);
   }
   function primary() {
     if (dialogKind) return;
-    if (state.phase === 'pass' && selected.length === 3) commit({ type: 'pass', cards: selected.slice() });
+    if (state.phase === 'pass' && selected.length === 3) commit(S.action(state,selected.slice(),level));
     else if (state.phase === 'play' && state.turn === 0 && selected.length === 1) commit({ type: 'play', player: 0, card: selected[0] });
+    else if (state.result && activeQuest()) showDialog('result');
     else if (state.phase === 'roundEnd') commit({ type: 'next' });
     else if (state.phase === 'matchEnd') showDialog('result');
   }
-  function hint() {
-    if (dialogKind) return;
+  function hint(fromMenu) {
+    if (dialogKind && fromMenu !== true) return;
     if (state.phase === 'pass') {
-      selected = E.choosePass(state.hands[0]);
+      selected = S.planPass(state.hands[0],moon);
       notice = { key: 'hintPass' };
     } else if (state.phase === 'play' && state.turn === 0) {
-      selected = [E.choosePlay(state, 0)];
-      notice = { key: 'hintPlay', card: selected[0] };
+      const tip = coach();
+      selected = [tip.card];
+      notice = { key: 'hintPlay', card: selected[0], why:tip.why };
     } else return;
+    if (activeQuest()) assisted = true;
     persist();
     render();
   }
@@ -204,7 +360,13 @@
     const rounds = history ? state.history : state.result ? [state.result] : [];
     for (const round of rounds) {
       const tr = node('tr');
-      tr.append(node('th', '', String(round.round)));
+      const cell = node('th');
+      if (history) {
+        const b = button('↺ '+round.round,()=>review(round.round));
+        b.setAttribute('aria-label', t('review')+' '+round.round);
+        cell.append(b);
+      } else cell.textContent = String(round.round);
+      tr.append(cell);
       round.delta.forEach((points, p) => tr.append(node('td', p === 0 ? 'me' : '', '+' + points)));
       body.append(tr);
     }
@@ -220,8 +382,154 @@
     button.addEventListener('click', callback);
     $('dialog-actions').append(button);
   }
-  function closeDialog() { $('dialog').close(); }
+  function closeDialog() {
+    $('dialog').close();
+    dialogKind = null;
+    schedule();
+  }
+  function button(text,action,cl = '') {
+    const b = node('button',cl,text);
+    b.addEventListener('click',action);
+    return b;
+  }
+  function speedButton() {
+    const b = button('»  ' + t('quick'), () => {
+      book.quick = !book.quick; persist(); b.setAttribute('aria-pressed', String(book.quick));
+    },'speed');
+    b.setAttribute('aria-pressed',String(book.quick));
+    return b;
+  }
+  function club(content) {
+    const ribbon = node('div','ribbon');
+    for (let i=1; i<=3; i++) ribbon.append(avatar(i));
+    content.append(ribbon);
+    const nav = node('div','club-menu');
+    nav.append(button('☾   '+t('season')+'    '+book.seals.length+'/6',()=>showDialog('season'),'season'),
+      button('♧   '+t('lessons')+'    '+book.learned.length+'/4',()=>showDialog('lessons'),'lessons'),
+      button(t('classic')+'  ·  '+levelName([0,1,2].includes(book.classic?.level)?book.classic.level:1),()=>switchHand(-1),'classic'),
+      button(t('newGame') + '  /  ' + t('level'),()=>showDialog('new'),'new-level'));
+    content.append(nav,speedButton(),node('p','aside',t('fair')));
+    dialogButton('resume',closeDialog,true);
+  }
+  function menu(content, isLesson) {
+    const list = isLesson ? P.lessons : P.season;
+    const earned = isLesson ? book.learned : book.seals;
+    content.append(node('p','goal',earned.length+'/'+list.length+'  ·  '+t(earned.length === list.length ? 'complete' : isLesson ? 'training' : 'seasonNote')));
+    if (!isLesson) content.append(node('p','aside','★ '+book.gold.length+'/6  ·  '+t('gold')));
+    list.forEach((item,i)=>{
+      const b = button('',()=> {
+        if (isLesson) { lesson = i; moves = []; suggested = null; showDialog('lesson'); }
+        else switchHand(i);
+      },'chapter');
+      const done = earned.includes(i);
+      if (done) b.classList.add('done');
+      const star = !isLesson && book.gold.includes(i);
+      b.append(node('b','stamp',star ? '★' : done ? '✓' : String(i+1)),node('span','',isLesson ? t('lesson'+i) : goal(i)));
+      b.append(node('small','',isLesson ? (13-item.start)+' × 4' : levelName(item.level)+'  '+['—','←','↑','→'][item.offset]));
+      content.append(b);
+    });
+    dialogButton('club',()=>showDialog('club'));
+    dialogButton('resume',closeDialog,true);
+  }
+  function rowView(row, compact = false) {
+    const cards = node('div','last-cards'+(compact ? ' compact' : ''));
+    for (const p of row.plays) {
+      const wrap = node('div','last-card'+(p.player===row.winner?' took':''));
+      wrap.append(node('span','',(p.player===row.winner?'✓ ':'') + names(p.player)),cardElement(p.card));
+      cards.append(wrap);
+    }
+    return cards;
+  }
+  const takeaway = row => t('wonTrick',{player:names(row.winner),points:row.points});
+  function training(content) {
+    const s = P.puzzle(lesson,moves);
+    const spec = P.lessons[lesson], finished = !!s.result, success = finished && spec.test(s);
+    const progress = moves.length + '/' + (13 - spec.start);
+    const previous = moves.length ? s.completed.at(-1) : null;
+    const solution = finished ? null : P.solve(lesson,s);
+    const feedback = finished ? t(success?'cleared':'miss') + '  ·  '+names(0)+' +'+s.result.delta[0] :
+      suggested ? t('hint')+'  '+label(suggested) : !solution ? t('noWay') : t('aim'+lesson);
+    content.append(node('strong','goal',progress + '  ·  ' + feedback));
+    if (previous) {
+      content.append(node('div','aside',previous.plays.map(p=>label(p.card)).join('  ')+'  ·  '+takeaway(previous)));
+    }
+    if (finished) {
+      if (success && !book.learned.includes(lesson)) {book.learned.push(lesson);persist();}
+      content.append(rowView(previous,true), node('p','',t('why'+lesson)));
+      if (s.result.moon >= 0) content.append(node('p','',t('moon',{player:names(s.result.moon)})));
+    } else {
+      if (s.trick.length) content.append(node('div','lead-line',s.trick.map(p => names(p.player)+' '+label(p.card)).join('   →   ')));
+      else content.append(node('div','lead-line',t('openLead')));
+      const choices = node('div','choices');
+      for (const card of s.hands[0]) {
+        const b = cardElement(card);
+        const option = button('',()=>{moves.push(card);suggested=null;renderDialog();},'choice');
+        option.dataset.move=card;
+        option.disabled = !E.legalCards(s).includes(card);
+        option.append(b);
+        if (suggested === card) option.classList.add('pick');
+        choices.append(option);
+      }
+      content.append(choices);
+      const grid = node('div','open-hands');
+      for (const [p,h] of s.hands.entries()) {
+        const row = node('div','');
+        row.append(node('b','',names(p)+' +'+s.roundPoints[p]),node('span','',p ? h.map(label).join('  ') : t('yourHand')));
+        grid.append(row);
+      }
+      content.append(grid);
+      if (suggested || !solution) content.append(node('p','aside',t('why'+lesson)));
+    }
+    dialogButton('lessons',()=>showDialog('lessons'));
+    if (moves.length) dialogButton('undo',()=>{ moves.pop();suggested=null;renderDialog(); });
+    if (!finished && solution) dialogButton('hint',()=>{suggested=solution[0];renderDialog();},true);
+    else dialogButton('retry',()=>{moves=[];suggested=null;renderDialog();},!success);
+    if (success && lesson < 3) dialogButton('next',()=>{lesson++;moves=[];suggested=null;renderDialog();},true);
+  }
+  function review(round = state.round) {
+    reviewRound = round;
+    reviewIndex = (round===state.round?state.completed:state.history[round-1].tricks).length-1;
+    compare = null; showDialog('last');
+  }
+  function showReview(content) {
+    const now = reviewRound === state.round;
+    const tricks = now ? state.completed : state.history[reviewRound-1].tricks;
+    const row = tricks[reviewIndex];
+    const picker = node('div','picker');
+    for (const [i,r] of tricks.entries()) {
+      const b = button(String(i+1),()=>{reviewIndex=i;compare=null;renderDialog();}, r.points?'cost':'');
+      b.setAttribute('aria-pressed',String(i===reviewIndex));
+      b.title = takeaway(r);
+      picker.append(b);
+    }
+    content.append(picker);
+    const mine = row.plays.find(p => !p.player).card;
+    const current = compare || mine;
+    const plays = row.plays.map(p => p.player ? p : {player:0,card:current});
+    const winner = E.trickWinner(plays);
+    const points = plays.reduce((n,p)=>n+E.points(p.card),0);
+    const won = plays.find(p=>p.player===winner).card;
+    content.append(rowView({plays,winner}),node('strong','goal', (compare?t('trial')+'  ·  ':'') +label(plays[0].card)+' → '+label(won)+'  ·  '+takeaway({winner,points})));
+    const penalties = plays.filter(p=>E.points(p.card)).map(p=>label(p.card)+' +'+E.points(p.card));
+    content.append(node('p','aside',t('ledWins') + (penalties.length?'   '+penalties.join('  '):'')));
+    const hand = now ? state.hands[0].concat(state.trick.filter(p=>!p.player).map(p=>p.card)) : [];
+    const options = P.alternatives(tricks,reviewIndex,hand);
+    if (options.length>1) {
+      content.append(node('small','',t('compare')));
+      const strip = node('div','strip');
+      for (const {card} of options) {
+        const b = button((mine===card?'✓ ':'')+label(card),()=>{ compare=mine===card?null:card;renderDialog(); });
+        b.setAttribute('aria-pressed',String(card===current));
+        strip.append(b);
+      }
+      content.append(strip);
+    } else content.append(node('small','',t(options.length?'forced':'leadChange')));
+    dialogButton('scores',()=>showDialog('scores'));
+    dialogButton(state.result?'results':'resume',state.result?()=>showDialog('result'):closeDialog,true);
+  }
+
   function renderDialog() {
+    $('dialog').dataset.kind = dialogKind;
     const content = $('dialog-content');
     content.replaceChildren();
     $('dialog-actions').replaceChildren();
@@ -236,49 +544,86 @@
       const list = node('ol');
       for (let i = 1; i <= 6; i++) list.append(node('li', '', t('rule' + i)));
       content.append(list);
+      content.append(node('p','aside',t('fair')));
+      dialogButton('lessons',()=>showDialog('lessons'));
       dialogButton('resume', closeDialog, true);
     } else if (dialogKind === 'pause') {
       title = t('paused');
-      content.append(node('div', 'result-art', '♧'), node('p', 'result-copy', t('pauseCopy')));
+      content.append(node('p','result-copy',t('pauseCopy')),speedButton());
+      if (storageFailed) content.append(node('p','',t('noStorage')));
+      if (activeQuest()) content.append(node('p','goal',goal(quest)),button(t('retry'),()=>showDialog('retry')));
       dialogButton('resume', closeDialog, true);
     } else if (dialogKind === 'new') {
       title = t('newTitle');
-      content.append(node('p', '', t('newCopy')));
+      content.append(node('p','',t('newCopy')),node('strong','',t('level')));
+      const group = node('div','pair');
+      let choice = [0,1,2].includes(book.classic?.level) ? book.classic.level : 1;
+      const detail = node('p','goal',t('style'+choice));
+      for (let i=0;i<3;i++) {
+        const b=button(levelName(i),()=>{
+          choice=i;detail.textContent=t('style'+i);
+          [...group.children].forEach((option,j)=>option.setAttribute('aria-pressed',String(i===j)));
+        });
+        b.setAttribute('aria-pressed',String(i===choice));
+        group.append(b);
+      }
+      content.append(group,detail,node('small','aside',t('fair')));
       dialogButton('cancel', closeDialog);
-      dialogButton('start', () => { closeDialog(); startNew(); }, true);
+      dialogButton('start', () => switchHand(-1,true,choice), true);
     } else if (dialogKind === 'scores') {
       title = t('scores');
-      content.append(node('p', 'score-small', t('scoreNote')), scoreTable(true));
-      if (!state.history.length) content.append(node('p', '', t('emptyScores')));
+      content.append(node('p','score-small',activeQuest()?goal(quest):t('scoreNote')), scoreTable(true));
+      if (!state.history.length && !activeQuest()) content.append(node('p','',t('emptyScores')));
+      if (state.completed.length) dialogButton('review',()=>review());
       dialogButton('resume', closeDialog, true);
     } else if (dialogKind === 'last') {
-      title = t('lastTrick');
-      const last = state.completed.at(-1);
-      if (!last) content.append(node('p', '', t('noLast')));
-      else {
-        content.append(node('p', '', t('lastResult', { player: names(last.winner), points: last.points })));
-        const cards = node('div', 'last-cards');
-        last.plays.forEach(play => {
-          const wrap = node('div', 'last-card');
-          wrap.append(node('span', '', names(play.player)), cardElement(play.card)); cards.append(wrap);
-        });
-        content.append(cards);
-      }
-      dialogButton('resume', closeDialog, true);
+      title = t('review') + ' · ' + t('round',{n:reviewRound}) + ' · ' + t('trick',{n:reviewIndex+1});
+      showReview(content);
+    } else if (dialogKind === 'club') {
+      title = t('club');
+      club(content);
+    } else if (dialogKind === 'plan') {
+      title = t('plan');
+      passMenu(content);
+    } else if (dialogKind === 'season' || dialogKind === 'lessons') {
+      title = t(dialogKind);
+      menu(content,dialogKind === 'lessons');
+    } else if (dialogKind === 'lesson') {
+      title = t('lesson'+lesson);
+      training(content);
+    } else if (dialogKind === 'retry') {
+      title = t('retry');
+      content.append(node('p','goal',goal(quest)));
+      dialogButton('cancel',closeDialog);
+      dialogButton('retry',()=>switchHand(quest,true),true);
     } else if (dialogKind === 'result') {
       const end = state.phase === 'matchEnd';
       title = end ? t('matchEnd') : t('roundEnd', { n: state.round });
       let copy = t('normalEnd');
       if (end) copy = state.winners.length > 1 ? t('tie', { players: state.winners.map(names).join(' · ') }) : state.winners[0] === 0 ? t('win') : t('winner', { player: names(state.winners[0]) });
-      content.append(node('div', 'result-art', state.result.moon >= 0 ? '☾' : '♡'), node('p', 'result-copy', copy));
-      if (state.result.moon >= 0) content.append(node('p', '', t('moon', { player: names(state.result.moon) })));
-      content.append(scoreTable(), node('p', 'score-small', t('scoreNote')));
-      dialogButton(end ? 'start' : 'nextRound', () => {
-        closeDialog();
-        if (end) startNew(); else commit({ type: 'next' });
-      }, true);
+      const success = activeQuest()?.test(state);
+      if (activeQuest()) { title = (success && !assisted ? '★ ' : '')+t(success?'cleared':'miss'); copy = goal(quest); }
+      const art = node('div','result-art');
+      const star = state.result.moon >= 0 ? state.result.moon : state.totals.indexOf(Math.min(...state.totals));
+      if (star && !activeQuest()) art.append(avatar(star));
+      else art.append(cardElement(state.result.moon >= 0 ? 'S12':'H7'));
+      art.append(node('b','',state.result.moon >= 0 ? '☾' : success ? '✓' : '♡'));
+      content.append(art,node('p','result-copy',copy));
+      if (state.result.moon >= 0) content.append(node('p','',t('moon',{player:names(state.result.moon)})));
+      const q = state.completed.find(r=>r.plays.some(p=>p.card==='S12'));
+      content.append(node('p','goal', '♠Q  →  '+names(q.winner)+'   ·   '+t('wonCount',{n:countWins()})),scoreTable());
+      if (!activeQuest()) content.append(node('p','score-small',t('scoreNote')));
+      dialogButton('review',()=>review());
+      if (activeQuest()) {
+        dialogButton('retry',()=>switchHand(quest,true),!success);
+        dialogButton('season',()=>showDialog('season'),success);
+      } else dialogButton(end?'start':'nextRound',()=> {
+        if (end) switchHand(-1,true,level);
+        else { closeDialog();commit({type:'next'}); }
+      },true);
     }
     $('dialog-title').textContent = title;
+    content.scrollTop = 0;
   }
   function showDialog(kind) {
     dialogKind = kind;
@@ -287,20 +632,22 @@
     if (!$('dialog').open) $('dialog').showModal();
     $('close-dialog').focus({ preventScroll: true });
   }
-  function startNew() {
-    clearTimeout(timer);
-    state = E.create(seed()); actions = []; selected = []; notice = null;
-    persist(); render(); schedule();
-  }
+  $('plan').addEventListener('click',()=>{
+    if (activeQuest() && !state.result) { assisted=true;persist(); }
+    showDialog('plan');
+  });
+  $('club').addEventListener('click',()=>showDialog('club'));
   $('primary').addEventListener('click', primary);
   $('hint').addEventListener('click', hint);
   $('help').addEventListener('click', () => showDialog('help'));
   $('pause').addEventListener('click', () => showDialog('pause'));
   $('scores').addEventListener('click', () => showDialog('scores'));
-  $('last-trick').addEventListener('click', () => showDialog('last'));
-  $('new-game').addEventListener('click', () => showDialog('new'));
+  $('last-trick').addEventListener('click', () => review());
+  $('new-game').addEventListener('click', () => showDialog(activeQuest()?'season':'new'));
   $('close-dialog').addEventListener('click', closeDialog);
-  $('dialog').addEventListener('close', () => { dialogKind = null; schedule(); });
+  $('dialog').addEventListener('close', () => {
+    if (!$('dialog').open && dialogKind) { dialogKind = null; schedule(); }
+  });
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('pagehide', () => { clearTimeout(timer); persist(); });
   window.addEventListener('pageshow', schedule);
@@ -320,7 +667,7 @@
       event.preventDefault();
       const index = cards.indexOf(document.activeElement);
       const change = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
-      const next = index < 0 ? 0 : (index + change + cards.length * 2) % cards.length;
+      const next = index < 0 ? 0 : (index + change % cards.length + cards.length) % cards.length;
       cards[next].focus({ preventScroll: true });
     }
   });

@@ -9,7 +9,7 @@ const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const E = require('./engine.js');
 const root = path.resolve(__dirname, '../..');
-const qa = path.join(__dirname, 'qa');
+const qa = process.env.MANCALA_QA || path.join(__dirname, 'qa');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const executable = process.env.MANCALA_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -119,11 +119,11 @@ async function screenshot(name) {
   fs.writeFileSync(path.join(qa, name + '.png'), Buffer.from(r.data, 'base64'));
 }
 const fileURL = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const report = { date: '2026-12-01', browser: '', viewportChecks: [], interactions: [], errors: [] };
+const report = { date: '2026-12-16', browser: '', viewportChecks: [], interactions: [], errors: [] };
 let server;
 async function run() {
   report.browser = (await call('Browser.getVersion', {}, true)).product;
-  const target = await call('Target.createTarget', { url: 'about:blank' }, true);
+  const target = (await call('Target.getTargets', {}, true)).targetInfos.find(t=>t.type==='page');
   sessionId = (await call('Target.attachToTarget', { targetId: target.targetId, flatten: true }, true)).sessionId;
   for (const domain of ['Page', 'Runtime', 'Network']) await call(domain + '.enable');
   await size(390, 844); await navigate(fileURL + '?lang=zh-CN');
@@ -148,6 +148,7 @@ async function run() {
   }
   report.interactions.push('72 viewport/locale combinations: no page scrolling, offscreen or occluded core controls; all lobby links retain language');
   await evaluate("BooplandI18n.setLanguage('zh-CN')"); await size(390, 844);
+  await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await key('3', 'Digit3', 51);
   assert.equal(await evaluate("JSON.parse(localStorage.getItem('boopland-mancala-v1')).game.turn"), 0);
   assert.equal(await evaluate("document.querySelector('#count-6').textContent"), '1');
@@ -190,7 +191,6 @@ async function run() {
 
   // Play an entire three-round match by real clicks, with reduced-motion response timing.
   await loadSave(null, 'en');
-  await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await evaluate("document.querySelector('#level').value = 'easy'"); await click('#start');
   await evaluate("Math.random = Mancala.seededRandom(724)");
   let turns = 0;
@@ -236,7 +236,7 @@ async function run() {
     const url = new URL(req.url, 'http://localhost');
     const target = path.resolve(root, '.' + decodeURIComponent(url.pathname));
     if (!target.startsWith(root + path.sep) || !fs.existsSync(target) || !fs.statSync(target).isFile()) { res.writeHead(404); res.end(); return; }
-    res.setHeader('Content-Type', {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'}[path.extname(target)] || 'application/octet-stream');
+    res.setHeader('Content-Type', {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'}[path.extname(target)] || ({'.svg':'image/svg+xml','.webp':'image/webp'}[path.extname(target)] || 'application/octet-stream'));
     fs.createReadStream(target).pipe(res);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));

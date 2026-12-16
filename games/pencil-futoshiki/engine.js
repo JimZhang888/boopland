@@ -158,21 +158,122 @@
     const previous = s.history[s.history.length - 1];
     return { ...s, values: previous.values.slice(), notes: previous.notes.slice(), history: s.history.slice(0, -1) };
   }
-  function hint(p, s, preferred = -1) {
-    const solution = solve(p, p.givens, 1)[0];
-    if (!solution || isComplete(p, s.values)) return { state: s, kind: 'none', index: -1, value: 0 };
-    const wrong = s.values.findIndex((v, i) => v && v !== solution[i]);
-    let index = wrong, kind = 'repair';
-    if (index < 0) {
-      const singles = s.values.map((v, i) => v ? -1 : candidates(p, s.values, i).length === 1 ? i : -1).filter(i => i >= 0);
-      index = singles.includes(preferred) ? preferred : singles[0];
-      kind = 'single';
-      if (index === undefined) { index = integer(preferred, 0, s.values.length - 1) && !s.values[preferred] ? preferred : s.values.indexOf(0); kind = 'reveal'; }
+  // A path is stored in increasing order, including vertical turns. A distant
+  // filled square can tighten a bound even if its immediate neighbour is empty.
+  function explain(p, values, index) {
+    const n = p.size, b = values.slice();
+    b[index] = 0;
+    const all = numbers((1 << n) - 1,n);
+    const row = all.filter(v => !b.slice(index-index%n,index-index%n+n).includes(v));
+    const col = row.filter(v => !b.some((x,i) => x === v && i%n === index%n));
+    const near = candidates(p,b,index);
+    const edges = p.inequalities.map(e => e.op === '<' ? [e.a,e.b] : [e.b,e.a]);
+    function reach(i, dir, path) {
+      let best = {bound:b[i] || (dir ? n : 1), path};
+      for (const edge of edges) {
+        const next = edge[dir];
+        if (edge[1-dir] !== i || path.includes(next)) continue;
+        const item = reach(next,dir,[...path,next]);
+        const bound = item.bound + (dir ? -1 : 1);
+        if ((dir ? bound < best.bound : bound > best.bound) ||
+            (bound === best.bound && item.path.length > best.path.length)) best = {bound,path:item.path};
+      }
+      return best;
     }
-    const values = s.values.slice(), notes = s.notes.slice();
-    values[index] = solution[index]; notes[index] = 0;
-    return { state: commit(s, values, notes, { hints: s.hints + 1 }), kind, index, value: solution[index] };
+    const low = reach(index,0,[index]), high = reach(index,1,[index]);
+    const chain = [...low.path.reverse(),...high.path.slice(1)];
+    const left = near.filter(x => x >= low.bound && x <= high.bound);
+    return {index, all, row, col, near, chain, min:low.bound, max:high.bound, left};
   }
+
+  const solutions = new WeakMap();
+  function answer(p) {
+    if (!solutions.has(p)) solutions.set(p,solve(p,p.givens,1)[0]);
+    return solutions.get(p);
+  }
+  function suggest(p, s, preferred = -1) {
+    const solution = answer(p), b = s.values, n = p.size;
+    if (!solution || isComplete(p,b)) return null;
+    const wrong = b.findIndex((v,i) => v && v !== solution[i]);
+    if (wrong >= 0) {
+      const i = b[preferred] && b[preferred] !== solution[preferred] ? preferred : wrong;
+      const issue = conflicts(p,b).find(c => c.cells.includes(i));
+      return {kind:'repair',index:i,value:solution[i],focus:issue?.cells || [i],cause:issue?.type || 'deadend'};
+    }
+    const info = b.map((v,i) => v ? null : explain(p,b,i));
+    const pool = info.filter(Boolean).sort((a,b) => (b.index === preferred) - (a.index === preferred));
+    const pack = (step,kind,focus=[]) => ({...step,kind,focus,index:step.index,value:solution[step.index]});
+    const only = pool.find(x => x.left.length === 1);
+    if (only) return pack(only,only.near.length === 1 ? 'single' : 'chain',only.chain);
+    for (const x of pool) for (const axis of ['row','column']) {
+      const i=x.index, line = Array.from({length:n},(_,k) => axis === 'row' ? i-i%n+k : i%n+n*k);
+      for (const v of x.left) if (line.every(j => j === i || !info[j]?.left.includes(v))) return pack(x,'only'+axis,line);
+    }
+    // Puzzle uniqueness is checked offline. All other surviving candidates
+    // here fail a full search. Prefer a binary fork with a short contradiction.
+    pool.sort((x,y) => x.left.length-y.left.length);
+    return pack(pool[0],'branch',pool[0].chain);
+  }
+  function hint(p,s,preferred=-1) {
+    const step = suggest(p,s,preferred);
+    if (!step) return { state:s,kind:'none',index:-1,value:0 };
+    const {index,value,kind}=step;
+    const next=enter(p,s,index,value);
+    return {state:{...next,hints:Math.min(1000000,s.hints+1)},kind,index,value};
+  }
+  // Follow forced singles from an assumed number. If propagation stalls, show
+  // the smallest remaining fork and verify every branch before ruling it out.
+  function refute(p,values,index,value) {
+    const b=values.slice(), path=[[index,value]];
+    b[index]=value;
+    while(b.includes(0)){
+      const options=b.flatMap((x,i)=>x?[]:[explain(p,b,i)]).sort((x,y)=>x.left.length-y.left.length);
+      const first=options[0];
+      if(first.left.length!==1) {
+        const impossible=first.left.every(v=>{
+          const branch=b.slice();
+          branch[first.index]=v;
+          return !solve(p,branch,1).length;
+        });
+        return impossible ? {path,index:first.index,options:first.left} : null;
+      }
+      b[first.index]=first.left[0];
+      path.push([first.index,first.left[0]]);
+    }
+    return null;
+  }
+  function writeNotes(p,s,index,list) {
+    if (!integer(index,0,s.values.length-1) || s.values[index]) return s;
+    const notes=s.notes.slice();
+    notes[index]=list.reduce((m,x)=>m|bit(x),0);
+    return commit(s,s.values.slice(),notes);
+  }
+  function rewind(p,s,frame) {
+    const checked=restore(p,{...s,values:frame.values,notes:frame.notes,history:[]});
+    return checked ? commit(s,checked.values,checked.notes) : s;
+  }
+
+  // Day is a local calendar ordinal (UTC arithmetic avoids DST drift).
+  function daily(deck,day) {
+    const source=deck[(day % deck.length + deck.length)%deck.length], n=source.size;
+    const variant=Math.floor(day/deck.length)&15;
+    function map(i) {
+      let r=Math.floor(i/n), c=i%n;
+      if (variant&1) [r,c]=[c,r];
+      return (variant&2 ? n-1-r : r)*n + (variant&4 ? n-1-c : c);
+    }
+    const givens=[];
+    source.givens.forEach((x,i)=>{ givens[map(i)]=x && variant&8 ? n+1-x : x; });
+    const inequalities=source.inequalities.map(e=>{
+      const a=map(e.a), b=map(e.b);
+      let less=e.op==='<';
+      if(a>b) less=!less;
+      if(variant&8) less=!less;
+      return {a:Math.min(a,b),b:Math.max(a,b),op:less?'<':'>'};
+    });
+    return {id:'day-'+day,day,size:n,givens,inequalities};
+  }
+
   function check(p, s) {
     const issues = conflicts(p, s.values);
     if (issues.length) return { status: 'conflict', issues };
@@ -188,5 +289,5 @@
       return { version: VERSION, puzzleId: p.id, ...snapshot(s), history: s.history.map(snapshot), hints: s.hints, elapsedMs: s.elapsedMs };
     } catch { return null; }
   }
-  return Object.freeze({ VERSION, HISTORY_LIMIT, bit, numbers, validPuzzle, conflicts, candidates, solve, isComplete, createState, enter, fillNotes, undo, hint, check, serialize, restore });
+  return Object.freeze({ VERSION, HISTORY_LIMIT, bit, numbers, domains, explain, suggest, refute, writeNotes, rewind, daily, validPuzzle, conflicts, candidates, solve, isComplete, createState, enter, fillNotes, undo, hint, check, serialize, restore });
 });

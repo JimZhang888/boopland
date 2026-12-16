@@ -2,10 +2,13 @@
   "status": "complete",
   "slug": "pencil-bridges",
   "tests": {
-    "command": "node --test tests/*.test.cjs",
-    "passed": 57,
-    "failed": 0
+    "command": "node --test tests/engine.test.cjs && node --test tests/browser.test.cjs",
+    "passed": 119,
+    "failed": 0,
+    "details": "UPGRADE.md"
   },
   "browserVerified": true,
-  "knownIssues": []
+  "knownIssues": [
+    "Short landscape screens have smaller island targets. No physical phone validation."
+  ]
 }

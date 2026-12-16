@@ -14,7 +14,7 @@
     if (x < 0 || y < 0 || y >= s.level.map.length || x >= s.level.map[0].length) return '#';
     return !ignoreHoles && holeAt(s, x, y) ? '.' : s.level.map[y][x];
   }
-  const solid = ch => ch === '#' || ch === 'B';
+  const solid = ch => ch === '#' || ch === 'B' || ch === 'M' || ch === 'F';
   const open = (s, x, y, ignoreHoles = false) => !solid(tile(s, x, y, ignoreHoles));
   function supported(s, p, ignoreHoles = false) {
     return solid(tile(s, p.x, p.y + 1, ignoreHoles)) ||
@@ -47,7 +47,7 @@
       level, tick: 0, status: 'running', reason: '', gold: level.gold.map(p => key(p.x, p.y)), holes: [],
       player: { ...level.start, cooldown: 0, shield: 0, climbGrace: 0 },
       guards: level.guards.map((p, i) => ({ ...p, home: { ...p }, cooldown: level.grace + i * 4, trapped: 0, immune: 0, respawn: 0 })),
-      digs: 0, rescues: 0, event: ''
+      gate: 0, blue: false, digs: 0, rescues: 0, event: ''
     };
   }
   function copy(s) {
@@ -69,16 +69,45 @@
     }
     return null;
   }
-  function guardAction(s, g) {
+  // Guards plan against the immutable map. Cache only that static first step.
+  const turns = new WeakMap();
+  function firstTurn(s,g,target) {
+    if (!Object.isFrozen(s.level.map)) return route(s,g,target,true)?.[0];
+    if (!turns.has(s.level)) turns.set(s.level,new Map());
+    const memo=turns.get(s.level), id=(g.x+g.y*23)*400+target.x+target.y*23;
+    if (!memo.has(id)) memo.set(id,route(s,g,target,true)?.[0]);
+    return memo.get(id);
+  }
+  function hunting(s, g, i) {
+    const d = Math.abs(g.x - s.player.x) + Math.abs(g.y - s.player.y);
+    return !s.level.patrols?.[i] || d <= (s.gate ? 7 : 4);
+  }
+  function guardAction(s, g, i) {
+    if (!hunting(s,g,i)) {
+      const end = s.level.patrols[i];
+      if (same(g,end)) g.returning = true;
+      if (same(g,g.home)) g.returning = false;
+      return firstTurn(s,g,g.returning ? g.home : end) || 'wait';
+    }
     // Guards plan on the original masonry, so a freshly dug pit can fool them.
-    const path = route(s, g, s.player, true);
-    if (path && path.length) return path[0];
+    const turn = firstTurn(s,g,s.player);
+    if (turn) return turn;
     if (g.y === s.player.y) return g.x < s.player.x ? 'right' : 'left';
     return 'wait';
   }
+  const gateDuration = s => (s.level.windowTicks || 0) + (s.blue ? 25 : 0);
+  const unlocked = s => !s.gold.length && (!s.level.plate || s.gate > 0);
   function collect(s) {
+    if (s.level.blue && !s.blue && same(s.player,s.level.blue)) {
+      s.blue = true; s.event = 'blue';
+      if (s.gate) s.gate += 25;
+    }
+    if (s.level.plate && same(s.player,s.level.plate)) {
+      if (!s.gate) s.event = 'switch';
+      s.gate = gateDuration(s);
+    }
     const at = key(s.player.x, s.player.y), i = s.gold.indexOf(at);
-    if (i >= 0) { s.gold.splice(i, 1); s.event = s.gold.length ? 'gold' : 'exitOpen'; }
+    if (i >= 0) { s.gold.splice(i, 1); s.event = s.gold.length ? 'gold' : unlocked(s) ? 'exitOpen' : 'needPlate'; }
   }
   function danger(s) {
     return s.guards.some(g => !g.trapped && !g.respawn && same(g, s.player));
@@ -94,6 +123,7 @@
     if (state.status !== 'running') return state;
     const s = copy(state), action = ACTIONS.includes(input) ? input : 'wait';
     s.tick++;
+    if (s.gate && --s.gate === 0) s.event = 'timeout';
     if (s.player.shield > 0) s.player.shield--;
     if (s.player.climbGrace > 0) s.player.climbGrace--;
     for (const h of s.holes) h.left--;
@@ -111,12 +141,14 @@
     if (mode(s, s.player) === 'fall') Object.assign(s.player, destination(s, s.player, 'wait'));
     else if (s.player.cooldown === 0) {
       if (action === 'digLeft' || action === 'digRight') {
-        if (dig(s, action === 'digLeft' ? -1 : 1)) s.player.cooldown = 4;
+        if (dig(s, action === 'digLeft' ? -1 : 1)) s.player.cooldown = 4; else s.event = 'blocked';
       } else {
         const p = destination(s, s.player, action);
         if (!same(p, s.player)) {
           const climbingOut = mode(s, s.player) === 'hole' && action === 'up';
-          Object.assign(s.player, p); s.player.cooldown = PLAYER_PERIOD;
+          const floor = tile(s,p.x,p.y+1);
+          Object.assign(s.player, p);
+          s.player.cooldown = floor === 'M' ? 4 : floor === 'F' ? 1 : PLAYER_PERIOD;
           if (climbingOut) s.player.climbGrace = 4;
         }
       }
@@ -140,36 +172,50 @@
         let n = old;
         if (mode(s, g) === 'fall' && !(g.immune && holeAt(s, g.x, g.y + 1))) n = destination(s, g, 'wait');
         else if (g.cooldown === 0) {
-          n = g.immune && holeAt(s, g.x, g.y + 1) ? { x: g.x + (s.player.x >= g.x ? 1 : -1), y: g.y } : destination(s, g, guardAction(s, g));
+          n = g.immune && holeAt(s, g.x, g.y + 1) ? { x: g.x + (s.player.x >= g.x ? 1 : -1), y: g.y } : destination(s, g, guardAction(s, g, i));
           if (!open(s, n.x, n.y)) n = old;
-          g.cooldown = s.level.guardPeriod + (i % 2);
+          const floor = tile(s,n.x,n.y+1);
+          g.cooldown = s.level.guardPeriod + (i % 2) + (floor==='M'?2:floor==='F'?-1:0);
         }
         Object.assign(g, n);
         if (holeAt(s, g.x, g.y) && !g.immune) { g.trapped = TRAP_TICKS; s.event = 'trapped'; }
       }
       if (!s.player.shield && !g.trapped && !g.respawn && (same(g, s.player) || (same(old, s.player) && same(g, previous)))) lose(s, 'caught');
     }
-    if (s.status === 'running' && s.gold.length === 0 && same(s.player, s.level.exit)) { s.status = 'won'; s.event = 'won'; }
+    if (s.status === 'running' && unlocked(s) && same(s.player, s.level.exit)) { s.status = 'won'; s.event = 'won'; }
     return s;
   }
   const restart = s => createState(s.level);
   function rescue(s) {
     if (s.status !== 'lost') return s;
     const n = createState(s.level);
-    n.gold = [...s.gold]; n.tick = s.tick; n.digs = s.digs; n.rescues = s.rescues + 1; n.player.shield = 35; n.event = 'rescued';
+    n.blue=s.blue; n.gold = [...s.gold]; n.tick = s.tick; n.digs = s.digs; n.rescues = s.rescues + 1; n.player.shield = 35; n.event = 'rescued';
     return n;
   }
   function hint(s) {
-    const targets = s.gold.length ? s.gold.map(k => { const [x, y] = k.split(',').map(Number); return { x, y }; }) : [s.level.exit];
+    const targets = s.gold.length ? s.gold.map(k => { const [x, y] = k.split(',').map(Number); return { x, y }; }) : [unlocked(s) ? s.level.exit : s.level.plate];
     let best = null;
     for (const t of targets) {
       const p = route(s, s.player, t);
       if (p && (!best || p.length < best.path.length)) best = { target: t, path: p };
     }
+    // Forecast the suggested exit route at the current cooldown, including mud,
+    // fast boards and refill. A late route is redirected to the dial.
+    if (best && !s.gold.length && s.level.plate && s.gate) {
+      let probe = {...s, guards:[]};
+      for(const action of best.path){
+        while(probe.status==='running' && probe.player.cooldown>1 && mode(probe,probe.player)!=='fall')probe=step(probe);
+        probe=step(probe,action);
+      }
+      if(probe.status!=='won'){
+        const path=route(s,s.player,s.level.plate);
+        if(path)return {target:s.level.plate,path};
+      }
+    }
     return best;
   }
   function snapshot(s) {
-    return JSON.parse(JSON.stringify({ version: 1, level: s.level.id, tick: s.tick, status: s.status, reason: s.reason, gold: s.gold, holes: s.holes, player: s.player, guards: s.guards, digs: s.digs, rescues: s.rescues }));
+    return JSON.parse(JSON.stringify({ version: 1, level: s.level.id, tick: s.tick, status: s.status, reason: s.reason, gold: s.gold, gate: s.gate, blue: s.blue, holes: s.holes, player: s.player, guards: s.guards, digs: s.digs, rescues: s.rescues }));
   }
   function restore(data, levels) {
     try {
@@ -182,7 +228,13 @@
       if (!Array.isArray(data.holes) || data.holes.length > 24 || new Set(data.holes.map(h => h && key(h.x, h.y))).size !== data.holes.length) return null;
       if (data.holes.some(h => !point(h) || level.map[h.y][h.x] !== 'B' || !integer(h.left, HOLE_TICKS) || h.left === 0)) return null;
       s.holes = data.holes.map(h => ({ x: h.x, y: h.y, left: h.left }));
+      if (data.blue !== undefined && typeof data.blue !== 'boolean') return null;
+      s.blue = data.blue || false;
+      if (s.blue && !level.blue || data.gate !== undefined && !integer(data.gate,gateDuration(s))) return null;
+      s.gate = data.gate || 0;
+      if ((data.status==='lost') !== !!data.reason) return null;
       const buried = data.status === 'lost' && data.reason === 'buried' && point(data.player) && level.map[data.player.y][data.player.x] === 'B';
+      if (data.reason==='buried' && !buried) return null;
       if (!point(data.player) || (!open(s, data.player.x, data.player.y) && !buried) || !integer(data.player.cooldown, 4) || !integer(data.player.shield, 35) || (data.player.climbGrace !== undefined && !integer(data.player.climbGrace,4))) return null;
       if (!Array.isArray(data.guards) || data.guards.length !== level.guards.length) return null;
       for (let i = 0; i < data.guards.length; i++) {
@@ -191,12 +243,13 @@
         if (g.trapped && !holeAt(s, g.x, g.y)) return null;
       }
       s.player = { x: data.player.x, y: data.player.y, cooldown: data.player.cooldown, shield: data.player.shield, climbGrace: data.player.climbGrace || 0 };
-      s.guards = data.guards.map((g, i) => ({ x: g.x, y: g.y, cooldown: g.cooldown, trapped: g.trapped, immune: g.immune, respawn: g.respawn, home: { ...level.guards[i] } }));
+      s.guards = data.guards.map((g, i) => ({ x: g.x, y: g.y, cooldown: g.cooldown, trapped: g.trapped, immune: g.immune, respawn: g.respawn, ...(g.returning!==undefined ? {returning: g.returning===true} : {}), home: { ...level.guards[i] } }));
       s.tick = data.tick; s.digs = data.digs; s.rescues = data.rescues; s.gold = [...data.gold]; s.status = data.status; s.reason = data.reason;
-      if (s.status === 'won' && (s.gold.length || !same(s.player, level.exit))) return null;
-      if (s.status === 'running' && !s.player.shield && danger(s)) return null;
+      if (s.status === 'won' && (!unlocked(s) || !same(s.player, level.exit))) return null;
+      if (s.reason === 'caught' && (!danger(s) || s.player.shield)) return null;
+      if (s.status !== 'lost' && !s.player.shield && danger(s)) return null;
       return s;
     } catch { return null; }
   }
-  return Object.freeze({ TICK_MS, HOLE_TICKS, TRAP_TICKS, PLAYER_PERIOD, ACTIONS, createState, step, restart, rescue, tile, solid, mode, destination, route, hint, snapshot, restore });
+  return Object.freeze({ gateDuration, unlocked, hunting, TICK_MS, HOLE_TICKS, TRAP_TICKS, PLAYER_PERIOD, ACTIONS, createState, step, restart, rescue, tile, solid, mode, destination, route, hint, snapshot, restore });
 });

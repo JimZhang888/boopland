@@ -276,3 +276,49 @@ test('replay restores pending capture and terminal games, undo reopens a result'
   assert.ok(partials > 5);
   assert.ok(endings > 5);
 });
+
+test('exercise deck is distinct, legal, resumable and winnable against the defending solver', () => {
+  const seen = new Set();
+  for (let n = 0; n < E.lessonCount + E.deckSize; n++) {
+    let s = E.createSession(n < E.lessonCount ? { mode: 'lesson', lesson: n } : { mode: 'daily', day: n - E.lessonCount });
+    const key = s.game.board.join();
+    assert(!seen.has(key)); seen.add(key);
+    while (!E.resultOf(s)) {
+      const pick = E.studyMove(s);
+      assert(pick);
+      assert(referenceMoves(s.game).some(m => m.path.join() === pick.path.join()));
+      for (let length = 2; length <= pick.path.length; length++) {
+        s = E.playPath(s, pick.path.slice(0, length));
+        assert.deepEqual(E.restore(E.serialize(s)), s);
+      }
+    }
+    assert.equal(E.resultOf(s).winner, 1);
+    assert(s.game.ply <= E.limit(s) * 2 - 1);
+    assert.deepEqual(E.restartRound(s).game, E.opening(s));
+  }
+  assert.equal(seen.size, 72);
+});
+
+test('lesson four: both jumps are legal, only one can finish in two black moves', () => {
+  const s = E.createSession({ mode:'lesson', lesson:3 });
+  assert.deepEqual(paths(s.game), ['e5-c7','e7-c5']);
+  let wrong = E.playPath(s,route('e5','c7'));
+  wrong = E.playPath(wrong,E.studyMove(wrong).path);
+  assert.deepEqual(E.resultOf(wrong),{winner:-1,reason:'limit'});
+  assert.throws(()=>E.playPath(wrong,E.legalMoves(wrong.game)[0].path));
+  assert.deepEqual(E.undo(wrong),s);
+  assert.deepEqual(E.studyMove(s).path,route('e7','c5'));
+});
+
+test('local games undo exactly one move, cup scores follow seats after color swaps', () => {
+  const s = E.createSession({mode:'local'});
+  const first = E.playPath(s,route('a3','b4'));
+  assert.deepEqual(E.undo(E.playPath(first,route('b6','a5'))), first);
+  const cup = E.createSession({mode:'cup'});
+  const next = E.nextRound({...cup,game:board({c3:1},-1)});
+  assert.deepEqual(next.results,[1]);
+  assert.equal(E.seat(next,E.RED),1);
+  const third = E.nextRound({...next,game:board({c3:-1},1)});
+  assert.deepEqual(third.results,[1,1]); assert.equal(E.seat(third,E.BLACK),1);
+  assert.deepEqual(E.restore(E.serialize(third)),third);
+});

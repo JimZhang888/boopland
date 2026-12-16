@@ -1,17 +1,38 @@
 {
   "title": "捣蛋浣熊",
-  "description": "在早市、花园和洗衣巷搬动小物件，逗逗会寻找、追赶和归位的邻居，写满18件恶作剧手记。",
+  "description": "在五个街区偷换招牌、套印紫爪印、用纸船给邻居送包裹，写满30件恶作剧手记。",
   "path": "./games/raccoon-mischief/index.html",
   "category": "解谜",
-  "color": "#fcf2df",
-  "cover": "./games/raccoon-mischief/cover-play.webp",
+  "color": "#feefd9",
+  "cover": "./games/raccoon-mischief/cover-art-v2.webp",
   "locales": {
-    "en": { "title": "Raccoon Mischief", "description": "Move little objects around a market, garden and laundry lane. Tease neighbours who search, chase and tidy up, and fill a notebook with 18 pranks." },
-    "ja": { "title": "いたずらアライグマ", "description": "朝市、庭、洗濯小路で物を動かそう。探したり追いかけたり片づけたりする住民と、18のいたずらを楽しもう。" },
-    "ko": { "title": "장난꾸러기 라쿤", "description": "시장, 정원, 빨래 골목에서 물건을 옮겨 보세요. 찾고 쫓고 정리하는 이웃들과 18가지 장난 수첩을 채워요." },
-    "fr": { "title": "Raton fripon", "description": "Déplacez des objets au marché, au jardin et dans la ruelle du linge. Taquinez des voisins qui cherchent, poursuivent et rangent, avec 18 farces à découvrir." },
-    "de": { "title": "Frecher Waschbär", "description": "Verrücke Dinge auf dem Markt, im Garten und in der Wäschegasse. Necke suchende, verfolgende und aufräumende Nachbarn mit 18 kleinen Streichen." },
-    "es": { "title": "Mapache travieso", "description": "Mueve objetos por el mercado, el jardín y la calle de la colada. Bromea con vecinos que buscan, persiguen y ordenan en 18 travesuras." },
-    "pt-BR": { "title": "Guaxinim travesso", "description": "Mova objetos pela feira, pelo jardim e pelo beco da lavanderia. Apronte com vizinhos que procuram, perseguem e arrumam em 18 travessuras." }
+    "en": {
+      "title": "Raccoon Mischief",
+      "description": "Swap signs, print purple paw marks and ship parcels by paper boat. Discover 30 pranks across five neighbourhoods."
+    },
+    "ja": {
+      "title": "いたずらアライグマ",
+      "description": "看板を入れ替え、紫の足跡を刷り、紙の船で荷物を届けよう。五つの街で30のいたずらを手帳に記そう。"
+    },
+    "ko": {
+      "title": "장난꾸러기 라쿤",
+      "description": "간판을 바꾸고 보라색 발자국을 찍고 종이배로 소포를 보내세요. 다섯 동네에서 장난 30가지를 수첩에 채워요."
+    },
+    "fr": {
+      "title": "Raton fripon",
+      "description": "Échangez les enseignes, imprimez des pattes violettes et livrez des colis en bateau de papier. 30 farces dans cinq quartiers."
+    },
+    "de": {
+      "title": "Frecher Waschbär",
+      "description": "Tausche Schilder, drucke lila Pfoten und verschicke Pakete per Papierboot. Entdecke 30 Streiche in fünf Vierteln."
+    },
+    "es": {
+      "title": "Mapache travieso",
+      "description": "Cambia letreros, imprime huellas moradas y reparte paquetes en barco de papel. Descubre 30 bromas en cinco barrios."
+    },
+    "pt-BR": {
+      "title": "Guaxinim travesso",
+      "description": "Troque placas, imprima pegadas roxas e envie pacotes em um barco de papel. Descubra 30 travessuras em cinco bairros."
+    }
   }
 }

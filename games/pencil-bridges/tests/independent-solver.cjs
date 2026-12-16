@@ -15,7 +15,7 @@ function solve(islands, limit = 2) {
     if (a[1] !== b[1]) { [a, b, c, d] = [c, d, a, b]; }
     if (a[1] === b[1] && c[0] === d[0] && c[0] > Math.min(a[0], b[0]) && c[0] < Math.max(a[0], b[0]) && a[1] > Math.min(c[1], d[1]) && a[1] < Math.max(c[1], d[1])) { crosses[e].push(f); crosses[f].push(e); }
   }
-  const solutions = []; let branches = 0;
+  const solutions = []; let branches = 0, cuts = 0;
   function search(domains) {
     if (solutions.length >= limit) return;
     branches++;
@@ -46,7 +46,7 @@ function solve(islands, limit = 2) {
           if (!seen.has(b)) { seen.add(b); todo.push(b); }
         }
       }
-      if (seen.size !== islands.length) return;
+      if (seen.size !== islands.length) { cuts++; return; }
     }
     let choice = -1, score = -1;
     for (let e = 0; e < pairs.length; e++) if (domains[e].length > 1) {
@@ -57,6 +57,6 @@ function solve(islands, limit = 2) {
     for (const v of domains[choice]) { const next = domains.map(d => d.slice()); next[choice] = [v]; search(next); if (solutions.length >= limit) break; }
   }
   search(pairs.map(() => [0, 1, 2]));
-  return { solutions, pairs, branches };
+  return { solutions, pairs, branches, cuts };
 }
 module.exports = { solve };

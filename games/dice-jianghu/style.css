@@ -82,3 +82,242 @@ body { background: var(--paper) url('../../assets/game-grain.svg'); }
 }
 .die .pip { box-shadow:inset 1px 1px 1px #49291e6e,0 1px 0 #fffcf3; }
 .die.selected:not(.empty) { outline:2px solid #527541; outline-offset:1px; }
+
+/* Travel journal and animated ink marks */
+.tools, #atlas, #school, .schools button, .paths button, .ending, .pager { display:flex; align-items:center; justify-content:center; gap:8px }
+.tools .icon-button{font:18px Georgia; border:0}
+#atlas,#school {padding:0 12px;font-size:13px}
+#atlas{flex:1;background:transparent;border:none;gap:22px}
+#school{background:#edf0dd;color:#405d3b;border-color:#bcc7a3}
+.glyph {width:34px;height:34px;flex-shrink:0;vertical-align:middle}
+.glyph.wind,.glyph.attack{color:#a85a35}
+.glyph.tide,.glyph.guard{color:#4b7374}
+.glyph.spring,.glyph.heal{color:#567347}
+#school .glyph{width:27px}
+#school.lit,.intent-strip.lit,.schools [aria-pressed=true],.trials [aria-pressed=true] {border-color:#758955;background:#e6efd7;box-shadow:inset 3px 0 #758955}
+.intent-strip{background:none;text-align:left;border-inline:none;border-radius:0;padding:6px}
+.intent-strip>span:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;flex:1}
+.intent-strip>span:last-child {font:20px Georgia}
+#condition{font-size:12px}
+#hero-hp.danger,.warn{color:#a52e1f;font-weight:bold}
+.finish{color:#326237;font-weight:bold}
+.scene-label{max-height:88%;pointer-events:none}
+.scene-label:lang(zh)>span,.scene-label:lang(ja)>span{border:1px solid #af905355;border-radius:3px}
+.scene-label:not(:lang(zh),:lang(ja)){writing-mode:horizontal-tb}
+.scene-label:not(:lang(zh),:lang(ja))>span{font-size:13px;letter-spacing:0;writing-mode:horizontal-tb}
+.scene-label:not(:lang(zh),:lang(ja)) small{display:none}
+.duel-paper .landscape {margin:6px 0}
+#hero-art,#enemy-art{transform-box:fill-box;transform-origin:bottom center;transition:transform .22s}
+.scene.linked #hero-art{transform:rotate(3deg) translateX(6px)}
+.scene[data-stance=intentHeavy] #enemy-art{transform:rotate(-5deg) translateX(-8px)}
+.scene[data-stance=intentGuard] #enemy-art{transform:rotate(3deg) translateX(9px)}
+#spark{opacity:0;transform-origin:300px 158px}
+.linked #spark{opacity:.9;animation:bloom .28s ease-out}
+.hit #spark{animation:bloom .45s ease-out}
+@keyframes bloom{0%{transform:scale(.45);opacity:.4}55%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:.85}}
+.hit .battle-flash{animation:float .5s both}
+@keyframes float{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-25px)}}
+.lane.ready{cursor:pointer}
+.lane.ready:hover,.lane.ready:focus-within,.reward:hover,.paths [data-road]:hover{border-color:#718a5d;background:#faf0d1}
+.lane-target:disabled{opacity:.9}
+.lane-icon{width:auto}
+.lane-dice .die{animation:place .18s ease-out}
+@keyframes place{from{transform:translateY(-4px)}}
+.footer-note{font-family:inherit;font-size:12px;letter-spacing:0}
+.footer button{font-size:13px;color:#3d5735}
+.footer #trials,.footer #review{border:1px solid #babc9f;background:#fffbf0;padding-inline:16px}
+dialog{width:min(536px,calc(100vw - 20px));padding:0 20px 20px}
+.dialog-nav{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px dashed var(--line);margin-bottom:12px}
+#modal-content{gap:12px}
+#modal-content h2{font-size:24px;letter-spacing:.5px}
+#modal-content p{line-height:1.5;color:#5e594c}
+#modal-content button:not(.primary):hover{border-color:#738657}
+.schools,.trials,.paths,.hypothesis{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.schools,.hypothesis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.schools button,.hypothesis button,.paths [data-road]{flex-direction:column;gap:4px;padding:8px 4px;overflow-wrap:anywhere}
+.hypothesis button{font-size:12px}
+.hypothesis b{font:24px Georgia;display:block;padding:6px;margin:0 auto 6px;background:url(ivory.webp) center /contain no-repeat}
+.route-art{display:block;width:100%;max-height:84px}
+.paths [data-road]{background:#fcf2df;padding:12px}
+.paths [data-road="1"]{background:#eef2e5}
+.paths small,.reward small{display:block;line-height:1.45;font-size:13px;color:#595742;margin-top:6px}
+.paths small:last-child{border-top:1px dashed #c8b99f;padding-top:6px}
+.summary{display:grid;gap:5px;background:#f3eddd;padding:12px;border-radius:7px;line-height:1.45}
+.summary + .hypothesis + .summary{background:#eaf1df}
+.pager button{flex:1}
+.pager button:nth-child(2){flex:2}
+.ending img{height:108px}
+.ending{background:url(../../assets/game-grain.svg),#fbefd4;padding:10px;border-radius:7px;text-align:center}
+#modal-content button{touch-action:manipulation}
+@media(min-width:701px) and (min-height:501px){
+  .game-shell{gap:clamp(6px,1.2vh,16px)}
+  .lane-target strong{font-size:clamp(14px,1.45vw,18px)}
+  .lane-target small{font-size:12px}
+  .combo-hint,.harmony{font-size:clamp(11px,1vw,13px)}
+  .manual-paper{padding-block:clamp(8px,1.6vh,20px)}
+  .battle-note{font-size:12px;min-height:20px;line-height:1.4}
+  .dice-heading>span{font-size:12px}
+  .manual-heading>span{font-size:12px}
+  .footer{justify-content:center;gap:5%}
+}
+@media(max-width:940px) and (min-width:701px){
+  .play-layout{gap:10px}
+  .manual-paper,.duel-paper{padding-inline:10px}
+  .manual-heading h2{font-size:20px}
+  .lane{padding-inline:5px}
+  .lane:has(.die:nth-child(3)) .lane-icon,.lane:has(.die:nth-child(3)) .lane-target small,.scene-label small{display:none}
+  .lane-target{gap:4px}
+  .lane-dice{gap:2px}
+  .lane-total{font-size:19px}
+  .dice-pool{gap:10px}
+  .scene-label{top:0;left:0}
+  .scene-label>span{font-size:15px}
+}
+@media(max-width:700px),(max-height:500px){
+  .tools{gap:0}
+  .topbar{gap:4px}
+  .back>span:last-child,.journey,.footer-note,.scene-label small{display:none}
+  .back{justify-content:center;min-width:44px}
+  .topbar h1{font-size:17px;letter-spacing:0;gap:4px}
+  .topbar .seal{font-size:20px}
+  .journey-bar{gap:4px;font-size:10px}
+  #atlas,#school{font-size:11px;gap:3px;padding:0 3px;min-height:34px}
+  #school .glyph{height:20px;width:20px}
+  .lane-icon .glyph{width:23px;height:23px}
+  .footer{gap:3px;font-size:10px}
+  .footer button,.footer #review,.footer #trials{font-size:11px;padding:0 5px}
+  #condition{font-size:10px}
+  .intent-strip{gap:4px}
+  .intent-strip>span:nth-child(2){gap:1px 6px}
+  .dice-heading>span{font-size:11px;text-align:right}
+  .dice-heading strong{display:none}
+  .dice-heading{justify-content:center}
+  .lane:has(.die:nth-child(4)) .lane-icon{display:none}
+  .lane-target strong{font-size:12px}
+  .lane-total{font-size:18px}
+  .duel-paper .landscape{margin-block:2px}
+  .scene-label>span{font-size:14px}
+  .scene-label:not(:lang(zh),:lang(ja)){top:0}
+}
+@media(max-width:380px){
+  .lane-dice{gap:1px}
+  .topbar h1 .seal,.intent-strip .intent-mark,#school .glyph{display:none}
+  .lane:has(.die:nth-child(4)) .lane-target strong{font-size:11px}
+  #school{font-size:10px}
+  #modal-content h2{font-size:19px}
+  .schools button,.trials button,.paths button,.hypothesis button{font-size:11px}
+  .paths [data-road]{padding:5px}
+}
+@media(max-width:480px),(max-height:560px){
+  dialog{padding:0 10px 10px;max-height:calc(100dvh - 10px)}
+  .dialog-nav{margin-bottom:5px}
+  #modal-content{gap:7px;font-size:13px}
+  #modal-content h2{font-size:19px}
+  #modal-content p,.paths small,.reward small,.summary{font-size:12px}
+  .reward,.summary{padding:6px;min-height:0}
+  .ending img{height:76px}
+  .pager{font-size:12px}
+}
+@media(max-height:500px) and (min-width:501px){
+  .game-shell{grid-template-rows:44px minmax(0,1fr);gap:3px;padding:3px 6px}
+  .topbar{justify-content:flex-start}
+  .topbar .tools{position:absolute;right:5px;top:3px}
+  .topbar h1,.footer #best,.journey-bar #chapter{display:none}
+  .journey-bar{position:absolute;left:53px;top:4px;max-width:45%;height:42px}
+  .footer{right:95px;top:3px}
+  .footer button,.footer #review,.footer #trials{font-size:10px;padding:2px;max-width:66px;overflow-wrap:anywhere}
+  #atlas,#school{font-size:10px;padding:0 2px}
+  .play-layout{gap:5px}
+  .manual-paper{padding:3px 5px}
+  .duel-paper{padding:5px}
+  .intent-strip{min-height:33px}
+  .roll-button{width:54px}
+  .dice-area{align-items:center}
+  .forecast{min-height:18px}
+  .battle-note{display:none}
+  .lane-dice{gap:1px;max-width:180px}
+  .lane-target strong{font-size:11px}
+  .harmony{font-size:10px}
+  .route-art{max-height:44px}
+  .paths [data-road]{padding:5px}
+  .paths [data-road] svg,.ending img{display:none}
+  #modal-content{gap:4px}
+  .ending,.result-stats{padding:3px}
+  .reward{padding:4px;min-height:45px}
+  .reward small{margin:0}
+}
+@media(max-height:360px) and (min-width:501px){
+  .manual-paper{gap:2px}
+  .intent-mark,#school .glyph{display:none}
+  .lane-target{min-height:42px}
+  .lane-dice .die{width:42px;height:42px;min-height:42px}
+  .harmony{padding:1px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+.unrolled{display:flex;align-items:center;justify-content:center;color:#97734a;font:italic 23px Georgia}
+.unrolled:nth-child(2){transform:rotate(5deg)}
+.unrolled:nth-child(3){transform:rotate(-6deg)}
+.unrolled:hover{transform:translateY(-3px)}
+.reward-head,.planner{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.reward-head button{font-size:12px}
+.planner button{flex:1}
+.planner [aria-pressed=true]{background:#597354;color:white}
+.notes>div{padding:9px;background:#fbefdd;border-radius:8px}
+.notes>div+div{background:#eaf0df}
+.landscape{align-items:center}
+@media(max-width:700px){
+  .unrolled{font-size:18px}
+  .lane-empty{height:38px}
+  .lane-target,.lane-dice .die{min-height:42px}
+}
+@media(max-width:700px) and (max-height:670px) and (orientation:portrait){
+  .lane{min-height:54px;grid-template-rows:38px auto}
+  .lane-dice .die{height:38px;min-height:38px;width:40px}
+  .lane-target{min-height:38px}
+  .lane-empty{height:34px}
+  .game-shell{gap:3px}
+  .intent-strip{min-height:38px}
+}
+@media(min-height:701px) and (max-width:700px){
+  .footer #review,.footer #trials{min-width:56px}
+  .duel-paper{grid-template-rows:auto minmax(0,1fr) auto auto}
+  .landscape{min-height:0}
+  .scene{max-height:260px}
+}
+@media(max-height:500px) and (min-width:501px){
+  .game-shell .footer button{min-width:44px}
+  #modal[data-view="setup"] .glyph{display:none}
+}
+
+
+.lane-total em{font:600 13px "Segoe UI",sans-serif;vertical-align:middle;margin-left:4px;color:#43652e}
+.lane-total{white-space:nowrap}
+@media(max-width:940px){
+  .lane-total em{font-size:10px;margin-left:2px}
+  .lane:has(.die:nth-child(3)) .lane-icon{display:none}
+}
+@media(max-height:500px) and (min-width:501px),(max-width:700px) and (max-height:670px){
+  #outlook::after{content:attr(data-break);font-size:10px;white-space:nowrap;color:#74532e}
+  #outlook>span:last-child{display:none}
+}
+@media(max-height:500px) and (min-width:501px){
+  #modal[data-view=setup] #modal-content{grid-template-columns:1fr 1fr;align-items:center;gap:5px 10px}
+  [data-view=setup] .schools{grid-column:1/-1;grid-row:1}
+  [data-view=setup] .trials{grid-column:2;grid-row:2/5}
+  [data-view=setup] .trials button{font-size:11px}
+  [data-view=setup] #modal-content h2{display:none}
+  [data-view=setup] #modal-content p{font-size:11px;line-height:1.25}
+  [data-view=setup] #modal-content .primary{grid-column:1/-1}
+  [data-view=setup] #modal-content .warn{font-weight:500}
+  [data-view=setup] .schools button{min-height:37px}
+  [data-view=setup] .trials button{padding:3px}
+}
+@media(max-width:500px){
+  [data-view=setup] .primary{position:sticky;bottom:0}
+}
+
+.encounter{width:58px;height:54px;transition:transform .2s}
+[data-road]:hover .encounter{transform:rotate(-5deg) translateY(-3px)}
+@media(max-width:380px){.encounter{width:44px;height:41px}}

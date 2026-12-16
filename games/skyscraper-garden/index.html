@@ -26,11 +26,15 @@
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
       <h1 data-i18n="garden.name">楼影花园</h1>
-      <button id="help" class="help" data-i18n-label="garden.help">?</button>
+      <nav>
+        <button id="daily" data-i18n="garden.daily"></button>
+        <button id="pause" class="help" data-i18n-label="garden.pause">Ⅱ</button>
+        <button id="help" class="help" data-i18n-label="garden.help">?</button>
+      </nav>
     </header>
     <div class="chapterbar">
       <button id="levels" class="chapter-button"><span id="chapter-name"></span><span class="small-arrow" aria-hidden="true">⌄</span></button>
-      <div class="stats"><span id="progress"></span><span class="separator" aria-hidden="true">·</span><span id="timer">00:00</span></div>
+      <div class="stats"><span id="offline" hidden>⚠</span><span id="progress"></span><span class="separator" aria-hidden="true">·</span><span id="timer">00:00</span></div>
     </div>
     <section class="workspace">
       <div class="board-area" id="board-area">
@@ -39,11 +43,15 @@
         </div>
       </div>
       <aside class="tools">
-        <div class="garden-note">
-          <div class="skyline" aria-hidden="true"></div>
-          <p class="eyebrow" data-i18n="garden.tagline">一格高楼，一园光影</p>
-          <p id="rule-short"></p>
-        </div>
+        <section class="look">
+          <div class="view-controls">
+            <button id="reverse" data-i18n-label="garden.reverse">⇄</button>
+            <button id="replay"></button>
+            <button id="analyze" data-i18n="garden.analyze"></button>
+          </div>
+          <div id="panorama" class="panorama"></div>
+        </section>
+        <p id="rule-short"></p>
         <div class="input-heading"><span id="input-mode"></span><span id="selection"></span></div>
         <div id="keypad" class="keypad" role="group" data-i18n-label="garden.entryLabel"></div>
         <div class="actions">

@@ -139,7 +139,7 @@
     return { version: 1, puzzleId: p.id, values: Array(p.width * p.height).fill(0), notes: Array(p.width * p.height).fill(0),
       history: [], selected: p.white[0], noteMode: false, elapsed: 0, hintsUsed: 0, status: 'playing' };
   }
-  const snapshot = state => ({ values: state.values.slice(), notes: state.notes.slice(), hintsUsed: state.hintsUsed });
+  const snapshot = state => ({ selected:state.selected, values: state.values.slice(), notes: state.notes.slice(), hintsUsed: state.hintsUsed });
   function changed(p, state, values, notes, extra = {}) {
     return { ...state, values, notes, history: [...state.history.slice(-199), snapshot(state)], ...extra,
       status: isComplete(p, values) ? 'solved' : 'playing' };
@@ -158,7 +158,11 @@
   function writeCandidates(p, state, cell) {
     if (state.status !== 'playing' || !p.white.includes(cell) || state.values[cell]) return state;
     const mask = candidates(p, state.values, cell).reduce((m, d) => m | bit(d), 0);
-    if (state.notes[cell] === mask) return state;
+    return writeMask(p,state,cell,mask);
+  }
+  function writeMask(p,state,cell,mask) {
+    if (state.status !== 'playing' || !p.white.includes(cell) || state.values[cell] ||
+        !Number.isInteger(mask) || mask<0 || mask>ALL || state.notes[cell] === mask) return state;
     const notes = state.notes.slice(); notes[cell] = mask;
     return changed(p, state, state.values.slice(), notes);
   }
@@ -172,21 +176,122 @@
     return { ...state, values: p.solution.slice(), notes: Array(state.notes.length).fill(0), history: [], status: 'revealed' };
   }
 
+  // Match an unordered sum set to actual squares. Only visit each suffix once.
+  function support(info, domains, include = 0, exclude = 0) {
+    const allowed = info.empty.map(() => 0), sets = [];
+    for (const combo of info.combos) {
+      if ((combo & include) !== include || combo & exclude) continue;
+      const memo = new Map();
+      function fits(pos, mask) {
+        if (!mask) return true;
+        if (memo.has(mask)) return memo.get(mask);
+        let ok = false;
+        for (let choice = mask & domains[info.empty[pos]]; choice; choice &= choice - 1) {
+          const b = choice & -choice;
+          if (fits(pos + 1, mask ^ b)) { allowed[pos] |= b; ok = true; }
+        }
+        memo.set(mask, ok);
+        return ok;
+      }
+      if (fits(0, combo)) sets.push(combo);
+    }
+    return { allowed, sets };
+  }
+  function local(p, values) {
+    const info = p.runs.map(run => runInfo(run, values));
+    const domains = values.map((v,i) => v ? bit(v) : p.memberships[i].reduce((m,id) => m & info[id].mask, ALL));
+    return { info, domains };
+  }
+  // Repeat positional filtering until a digit is forced or a run loses all placements.
+  function propagate(p, info, input, stopAtSingle) {
+    const domains = input.slice(), trace = [];
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const run of p.runs) {
+        const r = info[run.id];
+        const { allowed, sets } = support(r, domains);
+        if (!sets.length) return { fail: run.id, trace };
+        for (const [j, cell] of r.empty.entries()) {
+          const from = domains[cell], to = allowed[j];
+          if (from === to) continue;
+          trace.push({ id: run.id, cell, from, to, sets, before: r.empty.map(i => domains[i]) });
+          changed = true; domains[cell] = to;
+          if (stopAtSingle && !(to & (to - 1))) return { cell, trace, domains };
+        }
+      }
+    }
+    return { domains, trace };
+  }
   function getHint(p, state, selected = state.selected) {
     if (state.status !== 'playing') return null;
     const wrong = p.white.filter(i => state.values[i] && state.values[i] !== p.solution[i]);
-    let cell, kind;
-    if (wrong.length) { cell = wrong.includes(selected) ? selected : wrong[0]; kind = 'correction'; }
-    else {
-      const blanks = p.white.filter(i => !state.values[i]);
-      if (!blanks.length) return null;
-      const single = blanks.find(i => candidates(p, state.values, i).length === 1);
-      cell = single ?? (blanks.includes(selected) ? selected : blanks[0]);
-      kind = single !== undefined ? 'single' : 'reveal';
+    const blanks = p.white.filter(i => !state.values[i]);
+    if (!wrong.length && !blanks.length) return null;
+    let cell, kind, trace = [], trials = [], value;
+    const values = state.values.slice();
+    if (wrong.length) {
+      cell = wrong.includes(selected) ? selected : wrong[0]; kind = 'correction';
+      values[cell] = 0; value = p.solution[cell];
+    } else {
+      const {info, domains} = local(p, values);
+      const order = blanks.sort((a,b) => Number(b === selected) - Number(a === selected));
+      cell = order.find(i => !(domains[i] & (domains[i]-1)));
+      if (cell !== undefined) { kind = 'single'; value = digits(domains[cell])[0]; }
+      else {
+        const chain = propagate(p, info, domains, true);
+        trace = chain.trace;
+        if (chain.cell !== undefined) {
+          cell = chain.cell; kind = 'chain'; value = digits(chain.domains[cell])[0];
+        } else {
+          // Contradiction proof on the smallest remaining domain, without consulting the answer.
+          order.sort((a,b) => digits(chain.domains[a]).length - digits(chain.domains[b]).length);
+          cell = order[0]; kind = 'trial';
+          for (const d of digits(chain.domains[cell])) {
+            const assumed = chain.domains.slice(); assumed[cell] = bit(d);
+            const test = propagate(p, info, assumed, false);
+            if (test.fail !== undefined) trials.push({ digit:d, fail:test.fail, trace:test.trace });
+            else {
+              const v = values.slice(); v[cell] = d;
+              const search = solve(p,v,1);
+              if (search.exhausted) return null;
+              if (!search.solutions.length) trials.push({ digit:d, nodes:search.nodes });
+              else value = d;
+            }
+          }
+        }
+      }
     }
-    const values = state.values.slice(); values[cell] = 0;
-    const runCandidates = p.memberships[cell].map(id => ({ id, digits: digits(runInfo(p.runs[id], values).mask) }));
-    return { cell, kind, value: p.solution[cell], candidates: candidates(p, values, cell), runs: runCandidates };
+    const runs = p.memberships[cell].map(id => ({ id, digits: digits(runInfo(p.runs[id], values).mask) }));
+    return { cell, kind, value, candidates: candidates(p, values, cell), runs, trace, trials };
+  }
+
+  function nextCell(p, state, mode) {
+    if (!mode || state.status !== 'playing') return state.selected;
+    const list = mode === 'down' ? p.white.slice().sort((a,b)=>a%p.width-b%p.width || a-b) : p.white;
+    const start = list.indexOf(state.selected);
+    for (let n=1;n<list.length;n++) {
+      const i = list[(start+n)%list.length];
+      if (!state.values[i]) return i;
+    }
+    return state.selected;
+  }
+  function checkpoint(state) {
+    return { ...snapshot(state), selected: state.selected, noteMode: state.noteMode };
+  }
+  function rewind(p,state,mark) {
+    if (state.status !== 'playing' || !mark) return state;
+    return changed(p,state,mark.values.slice(),mark.notes.slice(),{ selected:mark.selected, noteMode:mark.noteMode });
+  }
+  function dailyId(date) {
+    const serial = Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
+    return 'daily-' + serial;
+  }
+  function dailyPuzzle(id,deck) {
+    if (typeof id !== 'string' || !/^daily-\d{1,6}$/.test(id)) return null;
+    const day = Number(id.slice(6));
+    const source = deck[day % deck.length];
+    return buildPuzzle({...source,id});
   }
   function applyHint(p, state, hint) {
     if (!hint || state.status !== 'playing' || !p.white.includes(hint.cell) || hint.value !== p.solution[hint.cell]) return state;
@@ -204,12 +309,12 @@
       if (!goodNotes(data.notes, data.values) || !goodCount(data.hintsUsed) || !Number.isFinite(data.elapsed) || data.elapsed < 0 || data.elapsed > 2592000 ||
         !['playing', 'solved', 'revealed'].includes(data.status)) return null;
       if (data.status === 'revealed' && !p.white.every(i => data.values[i] === p.solution[i])) return null;
-      const history = Array.isArray(data.history) ? data.history.slice(-200).filter(item => item && validValues(p, item.values) && goodNotes(item.notes, item.values) && goodCount(item.hintsUsed)).map(snapshot) : [];
+      const history = Array.isArray(data.history) ? data.history.slice(-200).filter(item => item && validValues(p, item.values) && goodNotes(item.notes, item.values) && goodCount(item.hintsUsed)).map(item=>({...snapshot(item),selected:p.white.includes(item.selected)?item.selected:p.white[0]})) : [];
       return { ...newGame(p), values: data.values.slice(), notes: data.notes.slice(), history: data.status === 'revealed' ? [] : history,
         selected: p.white.includes(data.selected) ? data.selected : p.white[0], noteMode: data.noteMode === true,
         elapsed: data.elapsed, hintsUsed: data.hintsUsed, status: data.status === 'revealed' ? 'revealed' : isComplete(p, data.values) ? 'solved' : 'playing' };
     } catch { return null; }
   }
   return Object.freeze({ ALL, bit, digits, combinations, topology, buildPuzzle, validValues, runInfo, candidates, conflicts, isComplete, solve,
-    newGame, setValue, toggleNote, writeCandidates, undo, surrender, getHint, applyHint, restore });
+    local, support, nextCell, checkpoint, rewind, dailyId, dailyPuzzle, newGame, setValue, toggleNote, writeCandidates, writeMask, undo, surrender, getHint, applyHint, restore });
 });

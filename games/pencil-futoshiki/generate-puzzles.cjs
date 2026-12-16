@@ -29,6 +29,80 @@ for (let book = 0; book < 4; book++) for (let page = 0; page < 6; page++) {
   puzzle.inequalities.sort((a, b) => a.a - b.a || a.b - b.b);
   puzzles.push(puzzle);
 }
-const output = `// 24 seeded, uniqueness-checked puzzles. Regenerate: node generate-puzzles.cjs\n(function(root) {\n  'use strict';\n  const puzzles = ${JSON.stringify(puzzles, null, 2)};\n  if (typeof module === 'object' && module.exports) module.exports = puzzles;\n  else root.FutoshikiPuzzles = puzzles;\n})(typeof globalThis !== 'undefined' ? globalThis : this);\n`;
-fs.writeFileSync(path.join(__dirname, 'puzzles.js'), output, 'utf8');
-console.log(puzzles.map(p => `${p.id}: ${p.size}×${p.size}, ${p.givens.filter(Boolean).length} givens, ${p.inequalities.length} inequalities`).join('\n'));
+
+// Mix Latin square families by randomized legal row construction.
+// Reject non-unique reductions. Rank by residual work after three levels of deduction.
+function craft(n, seed, extra) {
+  const rand = rng(seed), digits = Array.from({length:n},(_,i)=>i+1);
+  const grid = [];
+  function complete(i) {
+    if (i === n*n) return true;
+    for(const v of shuffle(digits,rand)) {
+      if (grid.some((x,k)=>x===v && (k%n===i%n || Math.floor(k/n)===Math.floor(i/n)))) continue;
+      grid.push(v);
+      if (complete(i+1)) return true;
+      grid.pop();
+    }
+    return false;
+  }
+  complete(0);
+  const edges = [];
+  grid.forEach((v,a)=>{
+    for(const b of [a+1,a+n]) if(b<n*n && (b===a+n || b%n))
+      edges.push({a,b,op:v<grid[b]?'<':'>'});
+  });
+  const p = {id:'draft',size:n,seed,givens:grid.slice(),inequalities:edges};
+  for (const i of shuffle(grid.map((_,i)=>i),rand)) {
+    if(p.givens.filter(Boolean).length <= extra) break;
+    p.givens[i]=0;
+    if(E.solve(p).length !== 1) p.givens[i]=grid[i];
+  }
+  for(const e of shuffle(edges,rand)){
+    const old=p.inequalities;
+    p.inequalities=old.filter(other=>other!==e);
+    if(E.solve(p).length!==1) p.inequalities=old;
+  }
+  const walk=i=>1+Math.max(0,...p.inequalities.filter(e=> (e.op==='<'?e.a:e.b)===i).map(e=>walk(e.op==='<'?e.b:e.a)));
+  const chain=Math.max(...grid.map((_,i)=>walk(i)));
+  const b=p.givens.slice();
+  let rounds=0;
+  while(true){
+    const found=b.map((v,i)=>!v && E.candidates(p,b,i).length===1);
+    if(!found.some(Boolean)) break;
+    found.forEach((f,i)=>{if(f)b[i]=grid[i]}); rounds++;
+  }
+  const left=b.filter(v=>!v).length;
+  const open=E.domains(p,p.givens).filter(m=>m&(m-1)).length;
+  return {p,chain,rounds,left,open,score:open*1000+left*10+rounds};
+}
+const daily=[];
+for (const n of [4,5,6]) {
+  const pool=[];
+  for(let k=0;k<96;k++) pool.push(craft(n,907000+n*10000+k*59,Math.max(0, n+2-Math.floor(k/10))));
+  pool.sort((a,b)=>a.score-b.score);
+  const take=(list,at)=>pool.splice(pool.indexOf(list[at]),1)[0];
+  const dailyCount=n===4?8:10;
+  for(let k=0;k<dailyCount;k++)daily.push(take(pool,2+Math.floor(k*pool.length/dailyCount)).p);
+  const count=n===4?6:n===5?18:24;
+  for(let k=0;k<count;k++) {
+    const chains=pool.filter(x=>x.chain>=3);
+    const group=n===4 && chains.length ? chains : pool;
+    const chosen=take(group,Math.max(0,Math.floor((group.length-1)*k/(count-1))));
+    const {p,chain,left,open,rounds}=chosen;
+    puzzles.push({...p,id:'futo-'+(puzzles.length+1),book:1+Math.floor(puzzles.length/6),page:1+puzzles.length%6});
+    console.log(puzzles.length,n,{chain,left,open,rounds});
+  }
+}
+// Interleave week sizes. These seeds are independent of the notebooks.
+const dailyDeck=Array.from({length:28},(_,i)=>({...daily[(i*9)%28],id:'seed-'+i}));
+const pack=xs=>'[\n  '+xs.map(x=>JSON.stringify(x)).join(',\n  ')+'\n]';
+const output = `// Seeded puzzles. Regenerate with node generate-puzzles.cjs
+(function(root) {
+  'use strict';
+  const puzzles = ${pack(puzzles)};
+  Object.defineProperty(puzzles,'dailyDeck',{value:${pack(dailyDeck)}});
+  if (typeof module === 'object' && module.exports) module.exports = puzzles;
+  else root.FutoshikiPuzzles = puzzles;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+`;
+fs.writeFileSync(path.join(__dirname,'puzzles.js'),output,'utf8');

@@ -260,3 +260,87 @@ test('three seeded full matches survive mid-turn restores and finish at five poi
     assert.ok(m.score[1 - m.result.winner] < 5); assert.ok(m.round <= 9);
   }
 });
+
+const S=require('./study.js');
+test('12 tactical studies have legal solutions, independent enumeration and reversible moves',()=>{
+  for(let i=0;i<S.count;i++){
+    const m=S.puzzle(i), paths=E.legalTurns(m.position,0,m.turn.dice);
+    assert.ok(E.validateMatch(m));assert.deepEqual(sigs(paths),sigs(oracle(m.position,0,m.turn.dice)));
+    const solutions=paths.filter(path=>S.solved(i,S.after(m.position,0,path)));
+    assert.ok(solutions.length,'study '+i);
+    for(const path of solutions){
+      let b=m;
+      for(const move of path){const before=b;b=E.play(b,move);assert.deepEqual(E.undo(b),before);}
+      assert.ok(E.canConfirm(b));
+    }
+  }
+});
+test('hit, pass, bear-off and finish grids agree with exhaustive individual-checker oracle',()=>{
+  const random=rng(0x7151);
+  let board=E.initialPosition(),n=0;
+  const positions=Array.from({length:S.count},(_,i)=>S.puzzle(i).position);
+  for(let i=0;i<45;i++){
+    const p=i%2, dice=E.expandDice(1+Math.floor(random()*6),1+Math.floor(random()*6));
+    const lines=E.legalTurns(board,p,dice);positions.push(board);
+    board=S.after(board,p,lines[Math.floor(random()*lines.length)]);
+    if(board.off[p]===15)board=E.initialPosition();
+  }
+  for(const pos of positions){
+    for(const p of [0,1]){
+      const grid=S.odds(pos,p),mirror=S.odds(reverse(pos),1-p);
+      assert.deepEqual(grid,mirror);
+      for(let a=1;a<=6;a++)for(let b=a;b<=6;b++){
+        const dice=E.expandDice(a,b);
+        const lines=oracle(pos,p,dice);
+        assert.deepEqual(sigs(lines),sigs(E.legalTurns(pos,p,dice)));
+        assert.deepEqual(sigs(lines),sigs(E.legalTurns(pos,p,[...dice].reverse())));
+        let bits=lines[0].length?0:8;
+        for(const path of lines){
+          const end=S.after(pos,p,path);
+          if(end.bar[1-p]>pos.bar[1-p])bits|=1;
+          if(end.off[p]>pos.off[p])bits|=2;
+          if(end.off[p]===15)bits|=4;
+        }
+        assert.equal(grid.grid[(a-1)*6+b-1],bits);assert.equal(grid.grid[(b-1)*6+a-1],bits);n++;
+      }
+      for(const [i,k] of ['hit','bear','win','pass'].entries())assert.equal(grid[k],grid.grid.filter(x=>x&(1<<i)).length);
+    }
+  }
+  assert.equal(n,2394);
+});
+test('three levels use only legal paths without consulting a random source',()=>{
+  const random=rng(6157),pick=()=>1+Math.floor(random()*6),stats=[];
+  for(let level=0;level<3;level++){
+    for(let game=0;game<3;game++){
+      let b=E.initialPosition(),p=game%2,won=false;
+      for(let turn=0;turn<600;turn++){
+        const dice=E.expandDice(pick(),pick()), paths=E.legalTurns(b,p,dice);
+        const line=S.plan(b,p,paths,p===0?level:1);
+        assert.ok(sigs(paths).includes(sig(line)));b=S.after(b,p,line);
+        assert.ok(E.validPosition(b));
+        if(b.off[p]===15){won=true;stats.push([level,p,turn+1]);break;}
+        p=1-p;
+      }
+      assert.ok(won);
+    }
+  }
+  console.log('level,winner,turns',JSON.stringify(stats));
+});
+test('all opening pairs are symmetric and the higher die is compulsory on a single playable step',()=>{
+  const tally=[0,0,0];
+  for(let a=1;a<=6;a++)for(let b=1;b<=6;b++){
+    const m=E.roll(E.createMatch(),a,b);tally[m.player??2]++;
+    if(a!==b){
+      const {position}=S.puzzle(4);
+      assert.deepEqual(E.legalTurns(position,0,[a,b]),[[{from:0,to:'off',die:Math.max(a,b)}]]);
+    }
+  }
+  assert.deepEqual(tally,[15,15,6]);
+});
+
+test('a forged ninth round cannot continue into a tenth after restoration',()=>{
+  const m=S.puzzle(4);
+  const end=E.confirm(E.play(m,E.availableMoves(m)[0]));
+  assert.equal(E.restore(JSON.stringify({...end,round:9})),null);
+  assert.equal(E.restore(JSON.stringify({...E.createMatch(),round:9})),null);
+});

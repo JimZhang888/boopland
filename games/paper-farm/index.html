@@ -12,28 +12,28 @@
 </head>
 <body>
   <link rel="stylesheet" href="./style.css">
-  <div class="grain" aria-hidden="true"></div>
+
   <div class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
-      <h1><span class="title-icon" id="title-icon" aria-hidden="true"></span><span data-i18n="name">纸上农场</span><small>PAPER FARM</small></h1>
-      <div class="top-actions"><button id="pause" class="icon-button" data-i18n-label="pause">Ⅱ</button><button id="help" class="icon-button" data-i18n-label="help">?</button></div>
+      <h1><span class="title-icon" id="title-icon" aria-hidden="true"></span><span data-i18n="name">纸上农场</span></h1>
+      <div class="top-actions"><button id="mode"></button><button id="pause" class="icon-button" data-i18n-label="pause">Ⅱ</button><button id="help" class="icon-button" data-i18n-label="help">?</button></div>
     </header>
     <section class="farm-summary" data-i18n-label="summary">
-      <div class="farm-level"><span class="sun" aria-hidden="true">☼</span><div><strong id="level-label"></strong><span class="level-note" id="level-note"></span></div></div>
-      <div class="summary-right"><span class="save-status" id="save-label"></span><span class="coin-balance"><i aria-hidden="true">◎</i><strong id="coins">100</strong><span data-i18n="coins">金币</span></span></div>
+      <div class="farm-level"><div><strong id="level-label"></strong><span class="level-note" id="level-note"></span></div></div>
+      <button id="calendar"></button><div class="summary-right"><span class="save-status" id="save-label"></span><button class="coin-balance" id="balance"><i aria-hidden="true">◎</i><strong id="coins">100</strong><span data-i18n="coins">金币</span></button></div>
     </section>
     <main class="workspace">
       <section class="farm-sheet" data-i18n-label="farm">
-        <div class="scene-heading"><span><i class="status-dot"></i><span data-i18n="weather">晴 · 适合种一点希望</span></span><span class="scene-number">FIELD NOTES / 01</span></div>
+        <div class="scene-heading"><button id="forecast"></button><button id="visits"></button><button id="night"></button></div>
         <div class="farm-scene" id="farm-scene">
           <div id="plots" class="plots" role="group" data-i18n-label="plots"></div>
           <button class="building coop" data-tab="animals"><span id="coop-art" aria-hidden="true"></span><span class="building-label" data-i18n="animals">小牧场</span><span class="building-dot" id="animal-dot" hidden></span></button>
           <button class="building workshop" data-tab="workshop"><span id="workshop-art" aria-hidden="true"></span><span class="building-label" data-i18n="workshop">加工坊</span><span class="building-dot" id="machine-dot" hidden></span></button>
-          <span class="scene-caption" data-i18n="sceneCaption">把日子，种成喜欢的样子。</span>
+
           <div class="pause-curtain" id="pause-curtain" hidden><span data-i18n="paused">农场正在小憩</span><button id="resume" class="primary" data-i18n="resume">继续照料</button></div>
         </div>
-        <div class="scene-bottom"><span id="hint"></span><button class="text-button" id="harvest-all" data-i18n="harvestAll">收获成熟作物</button></div>
+        <div class="scene-bottom"><span id="hint"></span><button class="text-button" id="water-all" data-i18n="waterAll"></button><button class="text-button" id="harvest-all" data-i18n="harvestAll">收获成熟作物</button></div>
       </section>
       <aside class="ledger" data-i18n-label="ledger">
         <nav class="tabs" id="tabs" data-i18n-label="tabs">
@@ -44,14 +44,14 @@
         </nav>
         <div class="panel" id="panel"></div>
         <section class="order-card" id="order-card" data-i18n-label="order">
-          <div class="order-heading"><span data-i18n="order">邻里的小订单</span><span id="order-count"></span></div>
+          <button id="order-heading"><span id="portrait"></span><span><span id="order-count"></span><strong id="order-who"></strong></span></button>
           <div class="order-details"><div id="order-needs"></div><button id="deliver" class="primary"></button></div>
         </section>
       </aside>
     </main>
-    <footer class="footer"><span id="message" role="status" aria-live="polite"></span><span class="footer-mark">GROW A LITTLE, LIVE A LITTLE.</span></footer>
+    <footer class="footer"><span id="message" role="status" aria-live="polite"></span><button id="report" data-i18n="report"></button></footer>
   </div>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span>PAPER FARM / FIELD GUIDE</span><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a></dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions"></div></dialog>
   <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./art.js"></script><script src="./game.js"></script>
 </body>
 </html>

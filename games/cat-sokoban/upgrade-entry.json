@@ -1,0 +1,12 @@
+{
+  "description": "陪小猫推箱过冰道、压铃开门。72 间小屋，还有每日仓库和自编题。",
+  "locales": {
+    "en": { "description": "Slide crates over ice and ring bells in 72 rooms. Try the daily depot or build your own puzzle." },
+    "ja": { "description": "ねこと箱を押して鈴で扉を開こう。72の部屋と毎日のパズル、部屋づくりも。" },
+    "ko": { "description": "고양이와 얼음 위로 상자를 밀고 방울로 문을 열어요. 방 72개와 오늘의 창고, 방 만들기까지!" },
+    "fr": { "description": "Faites glisser les cartons et sonner les cloches dans 72 pièces. Explorez le dépôt du jour ou créez votre énigme." },
+    "de": { "description": "Schiebe Kisten übers Eis und läute Glocken in 72 Räumen. Löse das Tagesrätsel oder baue eigene Räume." },
+    "es": { "description": "Desliza cajas y toca campanas en 72 habitaciones. Prueba el almacén diario o crea tu propio reto." },
+    "pt-BR": { "description": "Deslize caixas no gelo e toque sinos em 72 quartos. Visite o depósito diário ou crie seu desafio." }
+  }
+}

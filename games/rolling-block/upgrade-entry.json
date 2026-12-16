@@ -1,0 +1,12 @@
+{
+  "description": "翻过潮桥，借双环传送，集齐晶石后直立落穴。48 关与每日一题等你解。",
+  "locales": {
+    "en": { "description": "Time the tides, warp through rings and gather gems. Land upright in the hole across 48 levels and a daily puzzle." },
+    "ja": { "description": "潮の橋を渡り、輪で移動して宝石を集めよう。丸穴に立って入る全48ステージと日替わり問題。" },
+    "ko": { "description": "밀물 다리를 건너고 고리로 이동해 보석을 모으세요. 구멍에 돌을 세우는 48단계와 오늘의 퍼즐에 도전하세요." },
+    "fr": { "description": "Traversez les ponts à marée, empruntez les anneaux et récoltez les gemmes. Entrez debout dans le trou en 48 niveaux et un défi quotidien." },
+    "de": { "description": "Nutze Gezeiten und Ringe, sammle Juwelen und lande aufrecht im Loch. 48 Level und ein Tagesrätsel warten." },
+    "es": { "description": "Cruza puentes de marea, viaja entre aros y reúne las joyas. Entra de pie en el agujero en 48 niveles y un reto diario." },
+    "pt-BR": { "description": "Cruze pontes de maré, viaje pelos anéis e junte joias. Caia em pé no buraco em 48 fases e um desafio diário." }
+  }
+}

@@ -3,14 +3,14 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const http = require('node:http');
-const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'D:/boopland/.qa/p4art/node_modules/playwright-core');
 const { dictionaries } = require('./locales.js');
 const E = require('./engine.js');
 const BASE = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const shots = fs.mkdtempSync(path.join(os.tmpdir(), 'summit-journal-qa-'));
+const shots = process.env.SUMMIT_QA || 'D:/boopland/.qa/upgrade88/summit-journal/regression';
+fs.mkdirSync(shots,{recursive:true});
 let browser;
 before(async () => {
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
@@ -116,9 +116,8 @@ test('saved grip, language, camp and supplies survive reload; corrupt saves safe
   const loaded = await state(page); assert.equal(loaded.pending, 'h1'); assert.deepEqual(loaded.anchor, previous.anchor);
   assert.deepEqual(loaded.inventory, previous.inventory); assert.equal(loaded.seed, previous.seed);
   await page.locator('[data-target="fh1L"]').click(); assert.equal((await state(page)).hold, 'h1');
-  await page.evaluate(() => { localStorage.setItem(SummitJournal.storageKey, '{"version":1,"state":{"phase":"won"}}'); });
-  // Stop pagehide from overwriting the deliberately corrupted disk fixture by navigating in a fresh context page.
-  const second = await context.newPage(); await second.goto(BASE + '?lang=de');
+  await page.addInitScript(()=>localStorage.setItem('boopland-summit-journal-v1','{"version":1,"state":{"phase":"won"}}'));
+  const second = page; await second.reload();
   await second.locator('[data-action="start"]').waitFor();
   assert.ok((await second.locator('#dialogBody').innerText()).includes(dictionaries.de.saveBad));
   assert.equal((await state(second)).moves, 0); assert.equal((await state(second)).phase, 'camp');
@@ -228,7 +227,7 @@ test('real engine defeat and rope catch fixtures bind correctly to browser recov
   E.grip(s, 'h1'); E.step(s, 'fh1L'); while (s.phase === 'climbing') E.tick(s, 1);
   assert.equal(s.phase, 'fallen');
   await page.evaluate(raw => localStorage.setItem(SummitJournal.storageKey, raw), E.serialize(s));
-  const other = await context.newPage(); await other.goto(BASE + '?lang=zh-CN');
+  const other = page; await other.reload();
   await other.locator('[data-action="saved"]').click(); assert.equal((await state(other)).phase, 'fallen');
   await other.locator('[data-action="rescue"]').click(); assert.equal((await state(other)).phase, 'camp');
   await other.locator('[data-action="start"]').click(); assert.equal((await state(other)).hold, 'h0');

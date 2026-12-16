@@ -1,0 +1,12 @@
+{
+  "description": "按住蓄力，松手跳向花心。和小夏借风送信，选近云避风或去远岛盖戳，挑战三站邮路巡回赛。",
+  "locales": {
+    "en": { "description": "Hold, then release to leap. Carry letters on the wind, take shelter or collect far stamps on a three-stop tour." },
+    "ja": { "description": "長押しして離すと花へジャンプ。風に乗って手紙を届けよう。近くの傘か遠い島の切手を選び、三駅を巡ろう。" },
+    "ko": { "description": "길게 눌렀다 놓아 꽃으로 뛰세요. 가까운 우산과 먼 섬의 우표 사이에서 길을 골라 세 역에 편지를 배달해요." },
+    "fr": { "description": "Maintenez puis relâchez pour sauter. Livrez le courrier en trois étapes, entre parapluies proches et timbres lointains." },
+    "de": { "description": "Halten und loslassen zum Springen. Bring Briefe zu drei Stationen und wähle zwischen Windschutz und fernen Briefmarken." },
+    "es": { "description": "Mantén y suelta para saltar. Reparte cartas en tres paradas y elige entre el refugio cercano o el sello lejano." },
+    "pt-BR": { "description": "Segure e solte para pular. Entregue cartas em três paradas e escolha entre o abrigo próximo e o selo distante." }
+  }
+}

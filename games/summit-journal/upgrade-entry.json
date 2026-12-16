@@ -1,0 +1,26 @@
+{
+  "description": "选手脚支点，配好行囊，沿三条峰线挑战六十路段，收集拓片，回看自己的登顶路线。",
+  "locales": {
+    "en": {
+      "description": "Choose holds and gear for 60 pitches on three trails. Collect sketches and replay your climbs."
+    },
+    "ja": {
+      "description": "装備と手足の支点を選び、3つの道の全60区間に挑もう。スケッチを集めて自分の登りを再生。"
+    },
+    "ko": {
+      "description": "장비와 손발 디딜 곳을 골라 세 코스의 60구간에 도전하세요. 스케치를 모으고 내 등반을 다시 볼 수 있어요."
+    },
+    "fr": {
+      "description": "Choisissez prises et matériel sur 60 longueurs et trois voies. Collectionnez les croquis et revivez vos ascensions."
+    },
+    "de": {
+      "description": "Wähle Griffe, Tritte und Ausrüstung für 60 Seillängen auf drei Routen. Sammle Skizzen und schau dir deine Aufstiege an."
+    },
+    "es": {
+      "description": "Elige presas, apoyos y equipo para 60 largos en tres rutas. Reúne bocetos y revive tus ascensos."
+    },
+    "pt-BR": {
+      "description": "Escolha agarras, apoios e equipamento para 60 trechos em três rotas. Colecione esboços e reveja suas escaladas."
+    }
+  }
+}

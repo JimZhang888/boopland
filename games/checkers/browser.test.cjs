@@ -14,7 +14,7 @@ const chrome = [process.env.CHECKERS_CHROME, 'C:/Program Files/Google/Chrome/App
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const saveKey = 'boopland-checkers-v1';
 const entry = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const qa = path.join(__dirname, 'qa');
+const qa = process.env.CHECKERS_QA || path.join(__dirname, 'qa');
 const report = { browser: chrome, checks: [], viewports: [], languages: [], pageErrors: [], resourceErrors: [] };
 
 test('isolated headless browser acceptance', { skip: !chrome, timeout: 180000 }, async t => {
@@ -107,7 +107,7 @@ test('isolated headless browser acceptance', { skip: !chrome, timeout: 180000 },
       } else if (message.method === 'Runtime.exceptionThrown') report.pageErrors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
       else if (message.method === 'Network.loadingFailed' && !message.params.canceled) report.resourceErrors.push(message.params.errorText);
     });
-    const target = await send('Target.createTarget', { url: 'about:blank' }, true);
+    const target = (await send('Target.getTargets', {}, true)).targetInfos.find(t => t.type === 'page');
     sessionId = (await send('Target.attachToTarget', { targetId: target.targetId, flatten: true }, true)).sessionId;
     await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
     report.version = (await send('Browser.getVersion', {}, true)).product;

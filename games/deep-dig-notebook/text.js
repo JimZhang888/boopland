@@ -96,5 +96,48 @@ for(const [lang,values] of Object.entries(rows)) {
   if(values.length!==keys.length) throw new Error('Translation length: '+lang+' '+values.length+'/'+keys.length);
   messages[lang]={...Object.fromEntries(keys.map((key,i)=>[key,values[i]])),gearLocked:gearLocks[lang]};
 }
+// Column order follows the eight languages in rows.
+const extras=`hitsTotal|共 {n} 击|{n} hits|{n}撃|{n}타|{n} coups|{n} Schläge|{n} golpes|{n} golpes
+legacyInfo|旧档只从升级后统计凿击。首次地下足迹按最短绳道补绘。|Legacy save. Hits count from migration. The initial trail uses the shortest rope route.|旧データの打数は移行後のみ。最初の足跡は最短経路で補完。|이전 기록은 이전 후 타수만 집계해요. 첫 경로는 최단 로프길로 복원해요.|Ancienne partie. Coups comptés depuis la migration. Tracé initial par le plus court chemin.|Alter Spielstand. Schläge ab Übernahme. Die erste Spur zeigt den kürzesten Seilweg.|Partida anterior. Los golpes se cuentan desde la actualización. La ruta inicial es la más corta.|Partida antiga. Golpes contados desde a atualização. O trajeto inicial usa a rota mais curta.
+classic|经典矿井|Classic|クラシック|클래식|Classique|Klassisch|Clásica|Clássica
+trip|种子远征|Expedition|遠征|탐사|Expédition|Expedition|Expedición|Expedição
+routes|路线|Routes|経路|경로|Trajets|Routen|Rutas|Rotas
+review|挑战复盘|Trip review|探索記録|탐사 기록|Bilan|Rückblick|Resumen|Resumo
+roll|随机|Shuffle|ランダム|무작위|Au hasard|Zufall|Al azar|Sortear
+replace|开始新矿井将覆盖当前进度。|Starting a new mine replaces your current save.|新しい鉱山を始めると今の記録が上書きされます。|새 광산을 시작하면 현재 기록을 덮어씁니다.|Une nouvelle mine remplacera la sauvegarde actuelle.|Eine neue Mine ersetzt deinen Spielstand.|La nueva mina sustituirá tu partida.|A nova mina substituirá seu progresso.
+range|输入 0 至 4294967295 的整数|Enter a whole number from 0 to 4294967295|0～4294967295 の整数を入力|0~4294967295 사이의 정수 입력|Nombre entier de 0 à 4294967295|Ganze Zahl von 0 bis 4294967295|Número entero de 0 a 4294967295|Número inteiro de 0 a 4294967295
+survey|勘测|Survey|測量|측량|Relevé|Messung|Sondeo|Pesquisa
+rule|远征另需四枚勘测章。每层同趟依次走过 A、B 再安全返营。中断后可沿旧路重试。绕过黑岩。|Expeditions also need four seals. Visit A then B in one trip per layer and return safely. Retry via open tunnels. Go around basalt.|遠征には測量印も4つ必要。各層で一度の探索中にA、Bの順に通り無事に帰還。坑道で再挑戦できます。黒い岩は迂回。|탐사에는 도장 4개도 필요해요. 각 층에서 한 번에 A와 B를 순서대로 지나 무사히 귀환하세요. 기존 통로로 재도전하고 검은 바위는 피하세요.|Il faut aussi quatre sceaux. Dans chaque couche, passez par A puis B et rentrez sans secours en une sortie. Réessayez par les tunnels. Contournez le basalte.|Hol auch vier Siegel. Besuche pro Schicht A und dann B auf einer Tour und kehre ohne Rettung zurück. Nutze beim nächsten Versuch die Tunnel. Umgehe Basalt.|Consigue también cuatro sellos. En cada capa pasa por A y luego B en una salida y vuelve sin rescate. Reintenta por los túneles. Rodea el basalto.|Obtenha também quatro selos. Em cada camada, passe por A e depois B na mesma viagem e volte sem resgate. Tente de novo pelos túneis. Contorne o basalto.
+ground0|细根一击通|Roots open in one hit|根は一撃|잔뿌리는 한 번에|Racines en un coup|Wurzeln mit einem Schlag|Raíces de un golpe|Raízes em um golpe
+ground1|白垩使同层邻块只需一击|Chalk softens adjacent blocks in this layer to one hit|白亜で同じ層の隣接岩が一撃で掘れる|백악은 같은 층의 인접 칸을 한 번에 파게 해요|La craie réduit les blocs voisins de la couche à un coup|Kreide senkt Nachbarblöcke dieser Schicht auf einen Schlag|La tiza deja a un golpe los bloques vecinos de esta capa|O giz deixa os vizinhos da camada a um golpe
+ground2|蓝泉回电 8|Springs restore 8 power|青い泉で電力＋8|샘물 전력 +8|Sources +8 énergie|Quellen +8 Energie|Manantial +8 de energía|Fonte +8 de energia
+ground3|蜜珀重 3，值 195。旗点无矿|Honey amber weighs 3 and sells for 195. Flags hold no cargo.|蜜琥珀は重さ3、価値195。旗には鉱物なし|꿀 호박은 무게 3, 값 195. 깃발에는 광물 없음|Ambre miel de poids 3, valeur 195. Aucun minerai aux fanions.|Honigbernstein wiegt 3, Wert 195. Kein Erz an Fahnen.|El ámbar miel pesa 3 y vale 195. Banderas sin mineral.|Âmbar-mel pesa 3 e vale 195. Bandeiras sem minério.
+pair|遗物套装|Relic sets|遺物セット|유물 세트|Duos de reliques|Reliktpaare|Conjuntos de reliquias|Conjuntos de relíquias
+bonus0|铜叶与水轮 · 采大晶簇回电 4|Leaf + wheel · large crystals restore 4 power|葉＋水車 · 大結晶で電力＋4|잎과 물레방아 · 큰 결정 전력 +4|Feuille + roue · grands cristaux +4 énergie|Blatt + Rad · große Kristalle +4 Energie|Hoja y rueda · cristal grande +4 de energía|Folha e roda · cristal grande +4 de energia
+bonus1|水轮与罗盘 · 每击岩石多削 3 点|Wheel + compass · 3 extra strength against stone|水車＋羅針盤 · 岩への威力＋3|물레방아와 나침반 · 암석 위력 +3|Roue + boussole · force +3 sur pierre|Rad + Kompass · +3 Stärke gegen Stein|Rueda y brújula · fuerza +3 en roca|Roda e bússola · força +3 contra rocha
+fractured|白垩松动了 {count} 格|Chalk softened {count} blocks|白亜で{count}マス軟化|백악으로 {count}칸 약화|Blocs fragilisés par la craie · {count}|Kreide lockert {count} Blöcke|La tiza ablandó {count} bloques|O giz amoleceu {count} blocos
+follow|沿绳下井|Descend|再降下|내려가기|Descendre|Abstieg|Bajar|Descer
+followed|沿旧绳抵达 {depth} 米|Back at {depth} m via the ropes|ロープで{depth}mへ|로프로 {depth}m 도착|Retour à {depth} m par la corde|Am Seil zu {depth} m|De vuelta a {depth} m|De volta a {depth} m
+safe|再敲 {margin} 次仍可返程 · 可售 {sale} · 救援损失 {loss}|{margin} safe hits · Sale {sale} · Rescue cost {loss}|あと{margin}撃で帰還可 · 売値{sale} · 救助損失{loss}|안전 {margin}회 · 판매 {sale} · 구조 손실 {loss}|{margin} coups sûrs · Vente {sale} · Perte si secours {loss}|{margin} sichere Schläge · Verkauf {sale} · Rettungsverlust {loss}|{margin} golpes seguros · Venta {sale} · Pérdida en rescate {loss}|{margin} golpes seguros · Venda {sale} · Perda no resgate {loss}
+lift|绳程 {steps} 格 · 0 电|Lift {steps} tiles · 0 power|帰路{steps}マス · 電力0|귀환 {steps}칸 · 전력 0|Retour {steps} cases · 0 énergie|Rückweg {steps} Felder · 0 Energie|Vuelta {steps} casillas · 0 energía|Volta {steps} casas · 0 energia
+danger|先用电芯或返程！|Use a cell or lift now!|予備電池か帰還を！|전지 사용 또는 귀환!|Pile ou retour immédiat !|Jetzt Zelle nutzen oder hoch!|¡Usa la pila o vuelve ya!|Use a pilha ou volte já!
+homeNow|安全返营盖章|Return safely for a seal|帰還で押印|무사 귀환 시 도장|Rentrez pour le sceau|Sicher heim fürs Siegel|Regresa por el sello|Volte pelo selo
+guide|长按方向键凿通一格。邻格数字为所需电量。返营后可沿绳回到上次落脚处。|Hold a direction to dig one tile. Numbers show power needed. Descend from camp to your last stop.|方向長押しで1マス掘削。数字は必要電力。帰還後は前の地点へ再降下できます。|방향을 길게 눌러 한 칸을 파세요. 숫자는 필요 전력입니다. 캠프에서 마지막 지점으로 내려갈 수 있어요.|Maintenez une flèche pour creuser une case. Les chiffres indiquent le coût. Du camp, redescendez au dernier arrêt.|Halte eine Richtung zum Graben eines Feldes. Zahlen zeigen die Kosten. Steige vom Lager zum letzten Halt ab.|Mantén una flecha para cavar una casilla. Los números indican el coste. Baja del campamento a tu última parada.|Segure uma seta para cavar uma casa. Números indicam o custo. Desça do acampamento à última parada.
+indexKey|白线为坑道，红线为足迹，金点为遗物。拖动滑块回看最近 512 步。|White tunnels, red trail, gold relics. Scrub the last 512 steps.|白は坑道、赤は軌跡、金は遺物。直近512歩をスライダーで確認。|흰색 통로, 빨간색 발자취, 금색 유물. 최근 512걸음을 슬라이더로 확인하세요.|Tunnels blancs, trajet rouge, reliques dorées. Curseur sur les 512 derniers pas.|Weiße Tunnel, rote Spur, goldene Relikte. Regler für die letzten 512 Schritte.|Túneles blancos, ruta roja y reliquias doradas. Revisa los últimos 512 pasos.|Túneis brancos, trilha vermelha e relíquias douradas. Reveja os últimos 512 passos.
+record|第 {n} 趟 · 消耗 {used} 电 · 售款 {sale}|Trip {n} · {used} power spent · Sale {sale}|第{n}回 · 消費{used} · 売値{sale}|{n}회 · 전력 {used} 소모 · 판매 {sale}|Sortie {n} · Dépense {used} · Vente {sale}|Tour {n} · Verbrauch {used} · Verkauf {sale}|Viaje {n} · Consumo {used} · Venta {sale}|Viagem {n} · Gasto {used} · Venda {sale}
+badges|无救援 / 至多 18 趟 / 至多 360 击|No rescues / ≤18 trips / ≤360 hits|救助なし / 18回以内 / 360撃以内|구조 없음 / 18회 이하 / 360타 이하|Sans secours / ≤18 sorties / ≤360 coups|Keine Rettung / ≤18 Touren / ≤360 Schläge|Sin rescates / ≤18 salidas / ≤360 golpes|Sem resgate / ≤18 viagens / ≤360 golpes
+compare|上次同图 · {trips} 趟 · {used} 击 · {rescues} 次救援|Last clear · {trips} trips · {used} hits · {rescues} rescues|前回の同マップ · {trips}回 · {used}撃 · 救助{rescues}回|이전 완주 · {trips}회 · {used}타 · 구조 {rescues}회|Dernière réussite · {trips} sorties · {used} coups · {rescues} secours|Letzter Erfolg · {trips} Touren · {used} Schläge · {rescues} Rettungen|Última victoria · {trips} viajes · {used} golpes · {rescues} rescates|Última vitória · {trips} viagens · {used} golpes · {rescues} resgates
+summary|{trips} 趟 · {used} 击 · 救援 {rescues} 次|{trips} trips · {used} hits · {rescues} rescues|探索{trips}回 · {used}撃 · 救助{rescues}回|{trips}회 · {used}타 · 구조 {rescues}회|{trips} sorties · {used} coups · {rescues} secours|{trips} Touren · {used} Schläge · {rescues} Rettungen|{trips} viajes · {used} golpes · {rescues} rescates|{trips} viagens · {used} golpes · {rescues} resgates
+land|营地自动出售、充电。熄灯前返程！|Camp sells and recharges. Return before dark!|帰還で自動売却・充電。消灯前に戻ろう！|캠프에서 자동 판매와 충전. 소등 전 귀환!|Vente et recharge au camp. Rentrez avant la panne !|Verkauf und Ladung im Lager. Vor der Panne zurück!|Venta y recarga en el campamento. ¡Vuelve con luz!|Venda e recarga no acampamento. Volte com luz!
+cost|出售|Sale|売却|판매|Vente|Verkauf|Venta|Venda
+loss|救援损失|Rescue loss|救助損失|구조 손실|Perte si secours|Rettungsverlust|Pérdida en rescate|Perda no resgate`;
+for(const row of extras.split('\n')){
+  const [key,...values]=row.split('|');
+  if(values.length!==8)throw Error('Translation length: '+key);
+  Object.keys(rows).forEach((lang,i)=>messages[lang][key]=values[i]);
+}
+messages['pt-BR'].shop='Base';
+messages.es.shop='Base';
+messages.de.cell='Zelle';
 if(typeof module==='object'&&module.exports)module.exports=messages;else root.DeepDigMessages=messages;
 })(typeof globalThis!=='undefined'?globalThis:this);

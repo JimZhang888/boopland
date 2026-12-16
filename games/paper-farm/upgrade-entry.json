@@ -1,0 +1,26 @@
+{
+  "description": "看天气轮作，养鸡养牛，排好工坊的活。赶四季节庆，或试试八日经营考验。",
+  "locales": {
+    "en": {
+      "description": "Rotate crops, raise animals and plan batches for seasonal fairs. Try the eight-day challenge."
+    },
+    "ja": {
+      "description": "天気を見て輪作し、家畜を育てて加工を予約。四季のお祭りや8日間の挑戦を楽しもう。"
+    },
+    "ko": {
+      "description": "날씨에 맞춰 돌려짓고 가축을 키워요. 가공을 예약하고 계절 축제와 8일 도전에 참여하세요."
+    },
+    "fr": {
+      "description": "Alternez les cultures, élevez vos animaux et préparez les fêtes de saison. Tentez le défi de huit jours."
+    },
+    "de": {
+      "description": "Wechsle die Saat, halte Tiere und plane für die Saisonfeste. Wage die Acht-Tage-Challenge."
+    },
+    "es": {
+      "description": "Rota cultivos, cría animales y prepara las ferias de temporada. Prueba el reto de ocho días."
+    },
+    "pt-BR": {
+      "description": "Alterne cultivos, crie animais e prepare as festas de cada estação. Encare o desafio de oito dias."
+    }
+  }
+}

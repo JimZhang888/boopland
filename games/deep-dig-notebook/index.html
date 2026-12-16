@@ -28,6 +28,8 @@
     <section class="stage" id="stage">
       <canvas id="mine" tabindex="0" data-i18n-label="deep-dig.mapLabel"></canvas>
       <div class="map-stamp" id="map-stamp"></div>
+      <div id="forecast"></div>
+      <div id="task"></div>
       <div id="notice" class="notice" role="status" aria-live="polite"></div>
     </section>
     <footer class="controls">
@@ -39,7 +41,8 @@
         <span class="pad-mark" aria-hidden="true">✦</span>
       </div>
       <div class="actions">
-        <button id="return" class="primary"><span aria-hidden="true">⇡</span><span data-i18n="deep-dig.surface"></span></button>
+        <button id="return" class="primary"><span aria-hidden="true">⇡</span><span id="lift-name"></span></button>
+        <button id="route"><span aria-hidden="true">⌁</span><span data-i18n="deep-dig.routes"></span></button>
         <button id="cell"><span aria-hidden="true">▰</span><span data-i18n="deep-dig.cell"></span><b id="cell-count"></b></button>
         <button id="camp"><span aria-hidden="true">⌂</span><span data-i18n="deep-dig.shop"></span></button>
       </div>

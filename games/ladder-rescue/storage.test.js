@@ -8,7 +8,7 @@ test('blocked storage keeps a playable blank campaign and never throws',()=>{
 test('malformed progress and run recover independently without trusting corrupt data',()=>{
   for(const raw of ['oops','null','[]','{}',JSON.stringify({version:1,completed:[20],best:{}})])assert.deepEqual(S.read({getItem:()=>raw},levels),S.blank());
   const good={version:1,completed:[1,2],best:{1:212,2:-10,999:5},run:{version:999}};
-  assert.deepEqual(S.read({getItem:()=>JSON.stringify(good)},levels),{version:1,completed:[1,2],best:{1:212},run:null});
+  assert.deepEqual(S.read({getItem:()=>JSON.stringify(good)},levels),{version:1,completed:[1,2],best:{1:212},crystals:[],run:null});
 });
 test('saved game round-trips a live trap and continues deterministically',()=>{
   let s=E.createState(levels[0]);s.player={x:10,y:11,cooldown:0,shield:0};s=E.step(s,'digLeft');assert.equal(s.holes.length,1);

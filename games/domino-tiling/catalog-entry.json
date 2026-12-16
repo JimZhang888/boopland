@@ -1,38 +1,38 @@
 {
   "title": "多米诺数阵",
-  "description": "把数字矩阵圈成骨牌，每种点数组合恰好一次。24 个唯一解关卡，写满一册铅笔推理。",
+  "description": "横竖划两格，每种骨牌恰好用一次。翻组合册解开 60 道唯一解谜题，挑战每日题，回看关键推理。",
   "path": "./games/domino-tiling/index.html",
   "category": "益智",
-  "color": "#dce5d8",
+  "color": "#fdeccd",
   "locales": {
     "en": {
       "title": "Domino Notebook",
-      "description": "Divide a number grid into dominoes, using every combination exactly once. Explore 24 uniquely solvable pencil puzzles."
+      "description": "Join neighbors and use each domino once. Solve 60 unique-solution grids, try a daily puzzle and replay the deductions."
     },
     "ja": {
       "title": "ドミノ数のノート",
-      "description": "数字のマスをドミノに分け、すべての組み合わせを一度ずつ使おう。答えが一つに決まる24問の鉛筆パズル。"
+      "description": "縦横の2マスをつなぎ、各組を1回ずつ。答えが一つの全60問と日替り問題に挑み、解き方を振り返ろう。"
     },
     "ko": {
       "title": "도미노 숫자 노트",
-      "description": "숫자 격자를 도미노로 나누고 각 조합을 한 번씩 사용하세요. 정답이 하나인 24개의 연필 퍼즐을 즐겨 보세요."
+      "description": "가로세로 이웃 두 칸을 이어 각 조합을 한 번씩 쓰세요. 정답이 하나인 60문제와 매일의 퍼즐을 풀고 풀이를 돌아보세요."
     },
     "fr": {
       "title": "Carnet de dominos",
-      "description": "Partagez la grille en dominos et utilisez chaque combinaison une seule fois. Découvrez 24 énigmes au crayon à solution unique."
+      "description": "Reliez deux cases voisines et utilisez chaque domino une fois. 60 grilles à solution unique, un défi par jour et des solutions pas à pas."
     },
     "de": {
       "title": "Domino-Zahlenfeld",
-      "description": "Teile das Zahlenfeld in Dominos und nutze jede Kombination genau einmal. Entdecke 24 Bleistifträtsel mit eindeutiger Lösung."
+      "description": "Verbinde Nachbarfelder und nutze jedes Paar einmal. 60 eindeutig lösbare Rätsel, ein Tagesrätsel und Lösungen Schritt für Schritt."
     },
     "es": {
       "title": "Cuaderno de dominós",
-      "description": "Divide la cuadrícula en dominós y usa cada combinación una sola vez. Explora 24 puzles a lápiz con solución única."
+      "description": "Une casillas vecinas y usa cada ficha una vez. Resuelve 60 tableros de solución única y un reto diario. Repasa cada paso."
     },
     "pt-BR": {
       "title": "Caderno de dominós",
-      "description": "Divida a grade em dominós e use cada combinação uma única vez. Explore 24 desafios a lápis com solução única."
+      "description": "Una casas vizinhas e use cada peça uma vez. São 60 grades com solução única e um desafio diário. Reveja a lógica passo a passo."
     }
   },
-  "cover": "./games/domino-tiling/cover-boop.webp"
+  "cover": "./games/domino-tiling/cover-art-v2.webp"
 }

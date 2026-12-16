@@ -1,0 +1,26 @@
+{
+  "description": "一棵树，一顶帐篷。圈出候选，沿行列线索解开 60 片林地，每天还有新营地。",
+  "locales": {
+    "en": {
+      "description": "Pair tents with trees in 60 clearings and a daily puzzle. Tap a clue to explore your options."
+    },
+    "ja": {
+      "description": "木とテントを一つずつペアに。数字で候補を絞って、60の広場と日替わりの問題に挑戦。"
+    },
+    "ko": {
+      "description": "나무마다 텐트를 하나씩. 숫자로 후보를 좁히며 공터 60곳과 오늘의 퍼즐을 풀어 보세요."
+    },
+    "fr": {
+      "description": "Une tente par arbre. Explorez les cases possibles dans 60 clairières et un défi quotidien."
+    },
+    "de": {
+      "description": "Ein Zelt pro Baum. Prüfe mögliche Plätze auf 60 Lichtungen und im Tagesrätsel."
+    },
+    "es": {
+      "description": "Una tienda por árbol. Sigue los números en 60 claros y en el reto diario."
+    },
+    "pt-BR": {
+      "description": "Uma barraca por árvore. Siga as pistas em 60 clareiras e no desafio diário."
+    }
+  }
+}

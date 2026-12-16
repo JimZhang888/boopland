@@ -45,7 +45,7 @@ function app(width = 1100, height = 534, dpr = 1, withArt = false) {
   const env={document,devicePixelRatio:dpr,performance:{now:()=>now},matchMedia:()=>({matches:true}),HTMLElement:Element,
     ResizeObserver:class{observe(){}},requestAnimationFrame(fn){nextFrame=fn;},
     localStorage:{getItem(){return null;},setItem(){}},addEventListener(name,fn){events[name]=fn;},
-    BooplandI18n:{t:key=>key},CloudLeapPhysics:physics};
+    BooplandI18n:{t:key=>key},CloudLeapPhysics:physics,CloudPost:require('./routes.js')};
   if(withArt) {
     env.Image=class {naturalWidth=188;naturalHeight=300;};
     env.Path2D=class {};

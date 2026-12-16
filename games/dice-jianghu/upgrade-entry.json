@@ -1,0 +1,26 @@
+{
+  "description": "四骰闯六关。选流派、走岔路，借小点数打出连招，再用同局试炼挑战自己。",
+  "locales": {
+    "en": {
+      "description": "Four dice, six duels. Pick a school and a path, turn low rolls into combos and replay seeded trials."
+    },
+    "ja": {
+      "description": "四つの骰子で六つの決闘へ。流派と道を選び、小さな目で技をつないで同じ出目の試練に挑もう。"
+    },
+    "ko": {
+      "description": "주사위 네 개로 여섯 대결에 도전하세요. 문파와 길을 고르고 작은 눈으로 연계기를 펼쳐 같은 시련에 다시 도전해요."
+    },
+    "fr": {
+      "description": "Quatre dés, six duels. Choisissez votre école et votre voie, enchaînez les petits dés et rejouez les mêmes défis."
+    },
+    "de": {
+      "description": "Vier Würfel, sechs Duelle. Wähle Schule und Weg, kombiniere kleine Würfe und wiederhole Prüfungen mit denselben Würfen."
+    },
+    "es": {
+      "description": "Cuatro dados, seis duelos. Elige escuela y ruta, combina tiradas bajas y repite retos con la misma semilla."
+    },
+    "pt-BR": {
+      "description": "Quatro dados, seis duelos. Escolha escola e caminho, combine valores baixos e repita desafios com a mesma semente."
+    }
+  }
+}

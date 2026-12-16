@@ -2,15 +2,15 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const os=require('node:os');
+
 const fs=require('node:fs/promises');
 const {pathToFileURL}=require('node:url');
-const {chromium}=require(process.env.PLAYWRIGHT_PATH||'C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'D:/boopland/.qa/p4art/node_modules/playwright-core');
 const E=require('./engine.js');
 const {play}=require('./simulate.cjs');
 const CHROME=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const BASE=pathToFileURL(path.join(__dirname,'index.html')).href;
-const OUTPUT=path.join(os.tmpdir(),'boopland-charm-reels-checks');
+const OUTPUT=process.env.CHARM_QA||path.resolve(__dirname,'../../../.qa/upgrade88/charm-reels/regression');
 const SAVE='boopland-charm-reels-v1';
 async function setup(browser,size,lang='en',init){
  const context=await browser.newContext({viewport:size,deviceScaleFactor:1,locale:lang==='zh-CN'?'zh-CN':lang,hasTouch:size.width<800,reducedMotion:'reduce'});

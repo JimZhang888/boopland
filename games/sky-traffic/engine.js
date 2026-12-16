@@ -55,6 +55,41 @@
     initializeShift(s);
     return s;
   }
+  // Short sorties are separate journals. Their initial roster is always the first
+  // wave of a real shift, so practice uses the same physics and runway rules.
+  const THEMES = [0, 2, 5];
+  function newSortie(mode, index) {
+    const daily = mode === 'daily';
+    if (!['daily', 'theme', 'practice'].includes(mode) || !Number.isInteger(index) ||
+        index < 0 || index > (daily ? 99999999 : mode === 'practice' ? 5 : 2)) throw RangeError('sortie');
+    const variant = daily ? index % 24 : index;
+    const theme = mode === 'practice' ? -1 : variant % 3;
+    const s = newCampaign(420 + variant * 137);
+    s.shift = theme === -1 ? index : THEMES[theme];
+    s.sortie = {mode, index, theme, stamps: 0, lanes: 0, first: ''};
+    initializeShift(s);
+    return s;
+  }
+  function quota(s) { return s.sortie ? SHIFTS[s.shift].wave : SHIFTS[s.shift].count; }
+  function rings(s) {
+    const t = s.sortie;
+    if (!t || t.theme === -1 || t.theme === 1) return [];
+    const dx = t.mode === 'daily' ? (Math.floor(t.index % 24 / 3) - 3) * 13 : 0;
+    return [{x: 330 + dx, y: 118, r: 44}, {x: 330 - dx, y: 558, r: 44}];
+  }
+  function score(s) {
+    const t = s.sortie;
+    if (!t || t.theme < 0) return null;
+    const goals = [];
+    if (t.theme !== 1) goals.push(['mail', t.stamps === 3]);
+    if (t.theme !== 0) goals.push(['split', t.lanes === 3]);
+    if (t.theme === 1) goals.push(['express', t.first === 'departure']);
+    if (t.theme === 0) goals.push(['swiftMail', s.handled === quota(s) && s.time <= 85]);
+    const bonus = goals.filter(g => g[1]).length * 120;
+    const safety = Math.max(0, 90 - s.nearMisses * 30);
+    const pace = Math.max(0, [105, 135, 210][t.theme] - Math.ceil(s.time));
+    return {goals, bonus, safety, pace, total: s.handled * 100 + bonus + safety + pace};
+  }
   function initializeShift(s) {
     const cfg = SHIFTS[s.shift];
     s.rng = ((s.seed ^ Math.imul(s.shift + 1, 2654435761)) >>> 0) || 1;
@@ -63,7 +98,12 @@
     s.zones = copy(cfg.zones); s.wind = { x: -cfg.dir * cfg.wind, y: cfg.cross };
     s.runways = [{ id: 'A', y: 240, owner: null, cooldown: 0 }];
     if (cfg.runways === 2) s.runways.push({ id: 'B', y: 460, owner: null, cooldown: 0 });
+    if (s.sortie) Object.assign(s.sortie, {stamps: 0, lanes: 0, first: ''});
     releaseWave(s);
+    if (s.sortie?.mode === 'daily') {
+      const outbound = s.planes.find(p => p.kind === 'departure');
+      if (outbound) outbound.exit = EXITS[Math.floor(s.sortie.index / 3) % 4].id;
+    }
   }
   function releaseWave(s) {
     const cfg = SHIFTS[s.shift];
@@ -258,11 +298,21 @@
       }
       if (!a.trail.length || distance(a, a.trail.at(-1)) > 7) { a.trail.push({ x: a.x, y: a.y }); if (a.trail.length > 65) a.trail.shift(); }
     }
+    if (s.sortie && s.sortie.stamps !== 3) {
+      rings(s).forEach((z, i) => {
+        if (flying.some(p => p.kind === 'arrival' && segmentDistance(previous.get(p.id), p, z) <= z.r))
+          s.sortie.stamps |= (1 << i);
+      });
+    }
     // Commit a landing/handoff only after the entire swept frame is safe.
     // A collision at the runway end must never count as a successful flight.
     for (const p of s.planes) if (completed.has(p.id)) {
       const r = runway(s, p.runway);
       if (r && r.owner === p.id) { r.owner = null; r.cooldown = 5; }
+      if (s.sortie) {
+        if (!s.handled) s.sortie.first = p.kind;
+        if (p.kind === 'arrival') s.sortie.lanes |= p.runway === 'A' ? 1 : 2;
+      }
       p.reserved = false; p.phase = 'done'; s.handled++;
     }
     s.planes = s.planes.filter(p => p.phase !== 'done');
@@ -271,9 +321,9 @@
     if (close && !s.warningActive) s.nearMisses++;
     s.warningActive = close;
     if (!s.planes.length) {
-      if (s.handled >= SHIFTS[s.shift].count) {
-        s.results[s.shift] = { time: s.time, handled: s.handled, nearMisses: s.nearMisses, stars: s.nearMisses === 0 ? 3 : s.nearMisses < 3 ? 2 : 1 };
-        s.status = s.shift === 5 ? 'won' : 'shiftComplete'; s.paused = true;
+      if (s.handled >= quota(s)) {
+        s.results[s.sortie ? 0 : s.shift] = { time: s.time, handled: s.handled, nearMisses: s.nearMisses, stars: s.nearMisses === 0 ? 3 : s.nearMisses < 3 ? 2 : 1 };
+        s.status = s.sortie || s.shift === 5 ? 'won' : 'shiftComplete'; s.paused = true;
       } else { s.waveWait += dt; if (s.waveWait >= 1.5) releaseWave(s); }
     }
   }
@@ -283,11 +333,40 @@
     while (left > 1e-9 && s.status === 'playing') { const d = Math.min(STEP, left); tick(s, d); left -= d; }
     return s;
   }
+  // A pencil preview and an actual jump both tick the same engine. Only the
+  // actual jump receives the live journal. Sampling never changes the step.
+  function sample(s) {
+    return { time: s.time, planes: s.planes.map(({id, x, y, heading, phase}) => ({id, x, y, heading, phase})) };
+  }
+  function simulate(s, preview, observe) {
+    const run = preview ? copy(s) : s;
+    const frames = [sample(run)], flights = run.planes.slice(), handled = run.handled;
+    const wave = run.wave, near = run.nearMisses, notes = flights.map(p => p.note);
+    const waiting = flights.every(p => p.holding || p.phase === 'queued');
+    const cooling = run.runways.filter(r => r.cooldown > 0);
+    const horizon = preview ? 60 : waiting ? 9 : 90;
+    let issue = null;
+    run.paused = false;
+    for (let i = 1; i <= horizon * 5 && run.status === 'playing'; i++) {
+      step(run, .2);
+      if (preview) frames.push(sample(run));
+      else if (observe) observe(run);
+      const go = flights.find((p,j) => p.note !== notes[j] && ['busy','alignment'].includes(p.note));
+      const event = run.incident || (go && {reason: go.note, ids:[go.id]}) ||
+        (run.nearMisses > near && {reason:'close', ids:run.warnings.flatMap(w => [w.a,w.b])});
+      if (event && (!issue || run.incident)) issue = {...event, time:run.time, frame:frames.length - 1};
+      if (run.wave !== wave || (preview && !run.planes.length)) break;
+      if (!preview && (go || (run.handled > handled && run.planes.length) ||
+          (waiting && cooling.some(r => r.cooldown === 0)))) break;
+    }
+    run.paused = true;
+    return {frames, issue, handled: run.handled - handled, end: run.time, stamps:run.sortie?.stamps};
+  }
   function advance(s) {
     if (s.status !== 'shiftComplete' || s.shift >= 5) return false;
     s.shift++; initializeShift(s); return true;
   }
-  function restart(s) { s.results = s.results.slice(0, s.shift); s.totalTime = s.results.reduce((n, r) => n + r.time, 0); initializeShift(s); return s; }
+  function restart(s) { s.results = s.results.slice(0, s.sortie ? 0 : s.shift); s.totalTime = s.results.reduce((n, r) => n + r.time, 0); initializeShift(s); return s; }
   function serialize(s) { return JSON.stringify(s); }
   function deserialize(raw) {
     try {
@@ -299,13 +378,22 @@
       const textId = (value, allowed) => typeof value === 'string' && allowed.includes(value);
       if (!s || s.version !== VERSION || !integer(s.seed, 1, 4294967295) || !integer(s.rng, 1, 4294967295) || !integer(s.shift, 0, 5)) return null;
       const cfg = SHIFTS[s.shift];
+      if ('sortie' in s) {
+        const t = s.sortie, source = newSortie(t.mode, t.index);
+        if (source.shift !== s.shift || source.seed !== s.seed || t.theme !== source.sortie.theme ||
+            !integer(t.lanes,0,cfg.runways === 1 ? 1 : 3) || !integer(t.stamps,0,rings(s).length ? 3 : 0) ||
+            !textId(t.first,s.handled ? ['arrival','departure'] : ['']) || s.wave !== 1 || s.status === 'shiftComplete') return null;
+      }
       if (!textId(s.status, ['playing', 'shiftComplete', 'won', 'lost']) || typeof s.paused !== 'boolean' || ![1, 2, 4].includes(s.rate)) return null;
       for (const key of ['time', 'totalTime', 'waveWait']) if (!finite(s[key], 0, 1e7)) return null;
       for (const key of ['handled', 'released', 'serial']) if (!integer(s[key], 0, cfg.count)) return null;
       if (s.serial !== s.released || s.handled > s.released || !integer(s.wave, 1, Math.ceil(cfg.count / cfg.wave)) || !integer(s.nearMisses, 0, 1e6) || typeof s.warningActive !== 'boolean') return null;
       if (!Array.isArray(s.planes) || s.planes.length > cfg.wave || s.handled + s.planes.length !== s.released || !Array.isArray(s.runways) || s.runways.length !== cfg.runways || !Array.isArray(s.results) || s.results.length > 6) return null;
       if (JSON.stringify(s.zones) !== JSON.stringify(cfg.zones) || !s.wind || s.wind.x !== -cfg.dir * cfg.wind || s.wind.y !== cfg.cross) return null;
-      if ((s.status === 'won' && s.shift !== 5) || (['won', 'shiftComplete'].includes(s.status) && (s.handled !== cfg.count || s.planes.length))) return null;
+      const finished = ['won','shiftComplete'].includes(s.status);
+      if ((s.status === 'won' && !s.sortie && s.shift !== 5) || (s.status === 'shiftComplete' && s.shift === 5) ||
+          s.released !== Math.min(s.wave * cfg.wave, quota(s)) || finished !== (s.handled === quota(s)) ||
+          (finished && s.planes.length) || (!s.planes.length && !finished && s.waveWait > 1.5)) return null;
       const ids = new Set();
       const flightRef = value => typeof value === 'string' && ids.has(value);
       const point = p => p && finite(p.x, -100, W + 100) && finite(p.y, -100, H + 100);
@@ -325,15 +413,15 @@
         if (r.owner !== null) { const p = aircraft(s, r.owner); if (!p.reserved || p.runway !== r.id || p.phase === 'queued') return null; }
       }
       for (const p of s.planes) if (p.reserved !== s.runways.some(r => r.owner === p.id)) return null;
-      if (s.results.some((r, i) => !r || !finite(r.time, 0, 1e7) || r.handled !== SHIFTS[i].count || !integer(r.nearMisses, 0, 1e6) || !integer(r.stars, 1, 3))) return null;
-      if (s.results.length !== s.shift + (['shiftComplete', 'won'].includes(s.status) ? 1 : 0)) return null;
-      if (s.status === 'lost' && (!s.incident || !textId(s.incident.reason, ['fuel', 'zone', 'boundary', 'collision']) || !Array.isArray(s.incident.ids) || !s.incident.ids.every(flightRef))) return null;
+      if (s.results.some((r, i) => !r || !finite(r.time, 0, 1e7) || r.handled !== (s.sortie ? quota(s) : SHIFTS[i].count) || !integer(r.nearMisses, 0, 1e6) || r.stars !== (r.nearMisses === 0 ? 3 : r.nearMisses < 3 ? 2 : 1))) return null;
+      if (s.results.length !== (s.sortie ? 0 : s.shift) + (['shiftComplete', 'won'].includes(s.status) ? 1 : 0)) return null;
+      if (s.status === 'lost' && (!s.incident || !textId(s.incident.reason, ['fuel', 'zone', 'boundary', 'collision']) || !Array.isArray(s.incident.ids) || s.incident.ids.length !== (s.incident.reason === 'collision' ? 2 : 1) || !s.incident.ids.every(flightRef))) return null;
       if (s.status !== 'lost' && s.incident !== null) return null;
       if (!Array.isArray(s.warnings) || !s.warnings.every(w => w && flightRef(w.a) && flightRef(w.b))) return null;
       s.warnings = predict(s); s.paused = true;
       return s;
     } catch { return null; }
   }
-  return Object.freeze({ VERSION, W, H, TYPES, SHIFTS, HOLDS, EXITS, newCampaign, step, advance, restart, aircraft, runway, approach,
+  return Object.freeze({ VERSION, W, H, TYPES, SHIFTS, HOLDS, EXITS, newCampaign, newSortie, quota, rings, score, simulate, sample, step, advance, restart, aircraft, runway, approach,
     setRoute, assignLanding, takeoff, hold, setSpeed, navigate, predict, serialize, deserialize, angle, distance, segmentDistance, sweptDistance });
 });

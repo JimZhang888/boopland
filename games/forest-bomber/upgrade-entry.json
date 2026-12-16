@@ -1,0 +1,26 @@
+{
+  "description": "种下果实，让波纹唤醒花苞、铺出浮叶桥。解开十二座花岛，或和森林伙伴来场限时对决。",
+  "locales": {
+    "en": {
+      "description": "Plant fruit to wake buds and grow lily bridges. Solve twelve islands or face the forest friends in timed rounds."
+    },
+    "ja": {
+      "description": "木の実の波紋で花を咲かせ、葉の橋を架けよう。12の島の謎解きと森の仲間との時間制対戦。"
+    },
+    "ko": {
+      "description": "열매의 파동으로 꽃을 피우고 잎사귀 다리를 만들어요. 섬 12곳의 퍼즐과 숲속 친구들과의 시간제 대결에 도전하세요."
+    },
+    "fr": {
+      "description": "Faites fleurir les bourgeons et créez des ponts de nénuphars. Résolvez les énigmes de douze îles ou défiez les animaux de la forêt."
+    },
+    "de": {
+      "description": "Lass mit Fruchtwellen Knospen blühen und Blattbrücken wachsen. Löse zwölf Inselrätsel oder tritt gegen die Waldtiere an."
+    },
+    "es": {
+      "description": "Haz florecer capullos y crea puentes de hojas con las ondas de las frutas. Resuelve doce islas o reta a los animales del bosque."
+    },
+    "pt-BR": {
+      "description": "Use ondas de frutas para abrir botões de flores e criar pontes de folhas. Resolva doze ilhas ou desafie a turma da floresta."
+    }
+  }
+}

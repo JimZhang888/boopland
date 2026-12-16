@@ -27,7 +27,12 @@
   </section>
   <section class="stage" id="stage">
     <canvas id="world" tabindex="0" data-i18n-label="salvage.canvasLabel"></canvas>
-    <div class="map-caption"><span id="location-label"></span><button id="map" data-i18n="salvage.map">Map</button></div>
+    <div class="map-caption">
+      <button id="plan" data-i18n="salvage.plan">Route</button>
+      <span id="location-label"></span>
+      <button id="home" data-i18n="salvage.home">Dock</button>
+      <button id="map" data-i18n="salvage.map">Map</button>
+    </div>
     <div class="notice" id="notice" role="status"></div>
     <div class="item-card" id="item-card"></div>
   </section>
@@ -50,7 +55,7 @@
 </main>
 <div class="modal-layer" id="modal-layer">
   <section class="paper-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-heading"><span class="stamp">☾</span><div><p class="eyebrow" id="modal-eyebrow"></p><h1 id="modal-title"></h1></div></div>
+    <div class="modal-heading"><img class="stamp" alt="" src="salvage-wagon.webp"><div><p class="eyebrow" id="modal-eyebrow"></p><h1 id="modal-title"></h1></div></div>
     <div class="modal-content" id="modal-content"></div>
     <div class="modal-actions" id="modal-actions"></div>
   </section>

@@ -14,26 +14,55 @@
     <header class="topbar">
       <a class="icon-button back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">←</span></a>
       <h1 data-i18n="domino.title">Domino Notebook</h1>
+      <button id="pause" class="icon-button" data-i18n-label="domino.pause" data-i18n-title="domino.pause"><span aria-hidden="true">Ⅱ</span><time id="elapsed"></time></button>
       <button id="restart" class="icon-button" data-i18n-label="domino.restart" data-i18n-title="domino.restart"><span aria-hidden="true">↻</span></button>
       <button id="help" class="icon-button" data-i18n-label="domino.help" data-i18n-title="domino.help"><span aria-hidden="true">?</span></button>
     </header>
     <section class="progress-row" aria-label="Progress" data-i18n-label="domino.progressLabel">
       <button id="choose-level" class="level-button" aria-haspopup="dialog"></button>
       <span id="journey-progress"></span>
+      <button id="daily" class="level-button" aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><g stroke="#77523c" stroke-linecap="round" stroke-width="1.6"><rect x="3" y="6" width="22" height="19" rx="4" fill="#fff6d9"/><path d="M3 11V8Q4 5 7 5H22Q25 5 25 11Z" fill="#e09365"/><path d="M9 3V8M19 3V8"/><path d="M9 17L13 20 19 14" fill="none" stroke="#5b7352"/></g></svg><span data-i18n="domino.daily"></span></button>
     </section>
     <section id="stage" class="stage" data-i18n-label="domino.boardLabel" aria-label="Number grid">
       <div id="board" class="board" role="group" aria-describedby="status">
         <div id="tile-layer" class="tile-layer" aria-hidden="true"></div>
         <div id="cells" class="cells"></div>
+        <div id="suggestions" aria-hidden="true"></div>
+        <div id="preview" aria-hidden="true"></div>
         <div id="wall-layer" class="wall-layer" aria-hidden="true"></div>
       </div>
     </section>
     <aside class="ledger" aria-labelledby="ledger-title">
-      <div class="ledger-heading"><h2 id="ledger-title" data-i18n="domino.ledger">Domino collection</h2><span id="pair-count"></span></div>
-      <div id="inventory" class="inventory" role="list"></div>
+      <div class="ledger-heading"><h2 id="ledger-title" data-i18n="domino.ledger">Domino collection</h2><span id="pair-count"></span><button id="trial" data-i18n="domino.trial"></button></div>
+      <div id="inventory" class="inventory" role="group" aria-labelledby="ledger-title"></div>
       <p class="ledger-note" data-i18n="domino.ledgerNote">Each combination, exactly once.</p>
     </aside>
-    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div class="status"><svg class="pencil" viewBox="0 0 90 94" aria-hidden="true" fill="none" stroke="#72513b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="wood"><stop stop-color="#dda255"/><stop offset=".35" stop-color="#ffe1a2"/><stop offset="1" stop-color="#d98b44"/></linearGradient>
+          <linearGradient id="cap"><stop stop-color="#c87757"/><stop offset=".44" stop-color="#f6aa88"/><stop offset="1" stop-color="#d37456"/></linearGradient>
+        </defs>
+        <ellipse cx="35" cy="85" rx="28" ry="3.5" fill="#9b6c4030" stroke="none"/>
+        <path d="M8 84q9-4 22 0t31-3" stroke="#b17743" stroke-width="2.3"/>
+        <g class="bob" transform="rotate(18 39 62)">
+          <path d="M27 26V14Q27 5 35 5Q43 4 52 5Q60 6 60 15L59 28Z" fill="url(#cap)"/>
+          <path d="M31 15Q30 8 40 9M44 9h2" stroke="#ffe9c9" stroke-width="2.6"/>
+          <path d="M27 24L26 65 42 87 59 65 60 24Z" fill="#ffe8bd"/>
+          <path d="M27 23L26 65Q30 58 34 65Q42 57 51 65Q55 59 59 65L60 24Z" fill="url(#wood)"/>
+          <path d="M34 64L35 28M51 64L52 28" stroke="#be7833" stroke-width="1"/>
+          <path d="M31 31L30 41M38 31H48M38 57L38 60" stroke="#fff0b7" stroke-width="2"/>
+          <path d="M37 80L42 87 48 79Q43 76 37 80" fill="#4b5245"/>
+          <path d="M28 18Q44 16 60 19Q63 19 61 29Q43 27 26 28Q24 27 26 18Z" fill="#c6c8aa"/>
+          <path d="M27 20Q43 19 59 21M26 24Q41 22 60 25" stroke="#fff4d1"/>
+          <path d="M27 27Q43 25 60 28M49 19L48 26M52 20L51 26" stroke="#837654" stroke-width=".8"/>
+          <g stroke="none" fill="#d16f4c" opacity=".6"><ellipse cx="31" cy="51" rx="4" ry="2.5"/><ellipse cx="54" cy="51" rx="4" ry="2.5"/></g>
+          <g class="eyes" fill="#494434"><ellipse cx="35" cy="44" rx="1.6" ry="3"/><ellipse cx="50" cy="44" rx="1.6" ry="3"/></g>
+          <path class="smile" d="M39 50q3 5 7 0" stroke-width="2"/>
+          <path d="M26 49Q19 53 15 49M59 47Q67 52 69 43"/>
+          <path d="M17 49C13 53 9 47 9 44Q10 42 12 44Q8 39 11 38Q13 37 16 42Q21 40 17 49M67 45Q63 35 69 37Q73 29 75 32Q78 33 74 38Q78 35 79 39Q78 45 67 45" fill="#fff7df"/>
+        </g>
+        <g stroke="#ba7936" stroke-width="2"><path d="M8 23L14 27M19 14L22 21M80 15L85 11"/></g>
+      </svg><p id="status" role="status" aria-live="polite"></p></div>
     <nav class="tools" data-i18n-label="domino.toolsLabel" aria-label="Drawing tools">
       <button id="mode-join" class="tool active" aria-pressed="true" data-i18n-label="domino.joinMode" data-i18n-title="domino.joinMode"><svg class="domino-icon" viewBox="0 0 32 28" aria-hidden="true">
         <g transform="rotate(-12 16 14)" stroke="#596743" stroke-linejoin="round">
@@ -54,15 +83,34 @@
       <button id="check" class="tool" data-i18n-label="domino.check" data-i18n-title="domino.check"><span aria-hidden="true">✓</span><span class="tool-label" data-i18n="domino.check">Check</span></button>
     </nav>
   </main>
+  <dialog id="pause-dialog" aria-labelledby="pause-title">
+    <div class="dialog-heading"><h2 id="pause-title" data-i18n="domino.pause"></h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <div class="rest"></div><button class="primary close-dialog" data-i18n="domino.resume"></button>
+  </dialog>
+  <dialog id="calendar-dialog" aria-labelledby="calendar-title">
+    <div class="dialog-heading"><h2 id="calendar-title" data-i18n="domino.calendar"></h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <div id="dates"></div>
+  </dialog>
+  <dialog id="trial-dialog" aria-labelledby="trial-title">
+    <div class="dialog-heading"><h2 id="trial-title" data-i18n="domino.trial"></h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <p data-i18n="domino.trialBody"></p>
+    <div class="dialog-actions"><button id="commit" class="secondary" data-i18n="domino.commit"></button><button id="rollback" class="primary" data-i18n="domino.rollback"></button></div>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <div class="dialog-heading"><h2 id="review-title" data-i18n="domino.review"></h2><button id="proof" hidden></button><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <div id="review-grid" class="board" aria-hidden="true"></div>
+    <p id="explanation" aria-live="polite"></p>
+    <div class="scrub"><button id="prev-step" class="icon-button" data-i18n-label="domino.previous">←</button><input type="range" min="1" id="step" data-i18n-label="domino.review"><output for="step" id="step-count"></output><button id="next-step" class="icon-button" data-i18n-label="domino.forward">→</button></div>
+  </dialog>
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-heading"><h2 id="help-title" data-i18n="domino.helpTitle">A little pencil puzzle</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
     <div class="rule-example" aria-hidden="true"><span>0</span><span>1</span><b> = </b><span>1</span><span>0</span></div>
     <ol class="rules"><li data-i18n="domino.rule1"></li><li data-i18n="domino.rule2"></li><li data-i18n="domino.rule3"></li><li data-i18n="domino.rule4"></li><li data-i18n="domino.rule5"></li></ol>
-    <p data-i18n="domino.keyboard"></p><p class="soft-note" data-i18n="domino.sessionNote"></p><p class="soft-note" data-i18n="domino.starsNote"></p>
+    <p data-i18n="domino.bookRule"></p><p data-i18n="domino.keyboard"></p><p class="soft-note" data-i18n="domino.sessionNote"></p><p class="soft-note" data-i18n="domino.starsNote"></p>
     <button class="primary close-dialog" data-i18n="domino.play">Let's draw</button>
   </dialog>
   <dialog id="levels-dialog" aria-labelledby="levels-title">
-    <div class="dialog-heading"><h2 id="levels-title" data-i18n="domino.levelsTitle">24 pages to explore</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <div class="dialog-heading"><h2 id="levels-title" data-i18n="domino.levelsTitle">60 pages to explore</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
     <p data-i18n="domino.sessionNote"></p><div id="level-list"></div>
     <p id="save-status" class="soft-note"></p>
   </dialog>
@@ -72,8 +120,8 @@
   </dialog>
   <dialog id="win-dialog" aria-labelledby="win-title">
     <div class="dialog-heading"><h2 id="win-title" data-i18n="domino.winTitle">Every domino found!</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
-    <div id="win-stars" class="win-stars" aria-hidden="true"></div><p id="win-details"></p><p id="win-journey"></p>
-    <div class="dialog-actions"><button id="replay" class="secondary" data-i18n="domino.replay">Play again</button><button id="next" class="primary" data-i18n="domino.next">Next page</button></div>
+    <div class="rest"></div><div id="win-stars" class="win-stars" aria-hidden="true"></div><p id="win-details"></p><p id="win-journey"></p>
+    <div class="dialog-actions"><button id="review" class="secondary" data-i18n="domino.review"></button><button id="replay" class="secondary" data-i18n="domino.replay">Play again</button><button id="next" class="primary" data-i18n="domino.next">Next page</button></div>
   </dialog>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>

@@ -10,7 +10,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=paper-play-20261212">
+  <link rel="stylesheet" href="style.css?v=post-54-3">
   <link rel="stylesheet" href="../../assets/game-paper.css">
   <svg class="svg-defs" aria-hidden="true"><defs>
     <symbol id="i-road" viewBox="0 0 40 36" stroke="#705d46" stroke-width="1.25">
@@ -39,7 +39,11 @@
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
       <div class="identity"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M2 24h38M5 24 15 7l12 17L36 9v15M15 7h21M5 24l10-2 12 2"/><circle cx="15" cy="7" r="2"/><circle cx="27" cy="24" r="2"/></svg><h1 data-i18n="paperBridge.name">纸桥工程师</h1></div>
+      <nav class="pages">
+      <button id="daily" data-i18n-label="paperBridge.daily" data-i18n-title="paperBridge.daily"><svg viewBox="0 0 24 24"><path fill="#fff9e6" d="M3 5h18v16H3z"/><path d="M3 9h18M7 3v4m10-4v4"/><path stroke="#975636" d="m7 15 3 2 6-5"/></svg><span data-i18n="paperBridge.daily">每日关</span></button>
+      <button id="plans" data-i18n-label="paperBridge.plans" data-i18n-title="paperBridge.plans"><svg viewBox="0 0 24 24"><path fill="#dde9e7" d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2Z"/><path d="M9 3v16M15 5v16M4 15l4-6 5 6 6-7" /></svg><span data-i18n="paperBridge.plans">蓝图</span></button>
       <button id="help" class="help-button" data-i18n-label="paperBridge.help"><span aria-hidden="true">?</span><span data-i18n="paperBridge.help">建桥手册</span></button>
+      </nav>
     </header>
     <section class="notebook paper-panel" data-i18n-label="paperBridge.workbench" aria-label="建桥工作台">
       <div class="construction">
@@ -50,6 +54,10 @@
         </div>
         <div id="stage" class="stage">
           <canvas id="game" tabindex="0" role="application" data-i18n-label="paperBridge.canvas" data-i18n="paperBridge.canvas">点选离散网格连接桥梁，长线自动分段，再放小车过桥。</canvas>
+          <div class="coach" id="coach">
+            <button id="guide" data-i18n-label="paperBridge.guide"><svg viewBox="0 0 24 24"><path fill="#f0b595" d="m2 21 2-6L16 3l5 5L9 20Z"/><path d="m4 15 5 5M14 5l5 5M2 21l2-1"/></svg><span></span></button>
+            <button id="apply" hidden></button>
+          </div>
           <div id="toast" class="toast" role="status" hidden></div>
           <div id="test-hud" class="test-hud" hidden><span id="test-caption"></span><div class="progress-track"><i id="car-progress"></i></div><span id="stress-value"></span></div>
           <div id="paused-banner" class="paused-banner" hidden><span data-i18n="paperBridge.paused">已暂停</span><button id="resume" data-i18n="paperBridge.resume">继续试车</button></div>
@@ -67,6 +75,7 @@
         <div class="budget-block"><div class="budget-heading"><button id="build-mode" class="build-mode">自由搭建 ⇄</button><span><strong id="spent">0</strong><span id="budget-total"></span></span></div><div class="budget-track"><i id="budget-fill"></i><span title="85%"></span></div><p id="budget-note"></p></div>
         <div class="edit-actions">
           <button id="undo" class="edit-button" data-i18n-label="paperBridge.undo" data-i18n-title="paperBridge.undo"><svg><use href="#i-undo"/></svg><span data-i18n="paperBridge.undo">撤销</span></button>
+          <button id="redo" class="edit-button" data-i18n-label="paperBridge.redo" data-i18n-title="paperBridge.redo"><svg style="transform:scaleX(-1)"><use href="#i-undo"/></svg><span data-i18n="paperBridge.redo">重做</span></button>
           <button id="clear" class="edit-button" data-i18n-label="paperBridge.restart" data-i18n-title="paperBridge.restart"><svg><use href="#i-trash"/></svg><span data-i18n="paperBridge.restart">重新开始</span></button>
         </div>
         <div class="sketch-note"><svg viewBox="0 0 180 64" aria-hidden="true"><path d="m12 48 37-35 42 35 38-34 39 34M12 48h156M49 13l80 1M13 51l154-1M52 19l32 26"/><circle cx="49" cy="13" r="3"/><circle cx="91" cy="48" r="3"/><path d="m140 16 13-7m-4 5 4-5-6-1"/></svg><p id="level-tip"></p></div>
@@ -79,11 +88,11 @@
     </section>
     <footer class="page-footer"><span data-i18n="paperBridge.shortcuts">点两下连线 · 右键取消 · 空格试车</span></footer>
   </main>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="dialog-kicker" data-i18n="paperBridge.notebook">工程师的笔记本</span><button id="close-dialog" class="close-button" data-i18n-label="paperBridge.close">×</button></div><div id="dialog-content"></div></dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><a class="dialog-back" href="../../games.html" data-i18n-label="common.back">↶</a><span class="dialog-kicker" data-i18n="paperBridge.notebook">工程师的笔记本</span><button id="close-dialog" class="close-button" data-i18n-label="paperBridge.close">×</button></div><div id="dialog-content"></div></dialog>
   <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
-  <script src="engine.js"></script>
-  <script src="scene.js?v=paper-play-20261212"></script>
-  <script src="game.js?v=paper-play-20261212"></script>
+  <script src="translations.js?v=post-54-3"></script>
+  <script src="engine.js?v=post-54-3"></script>
+  <script src="scene.js?v=post-54-3"></script>
+  <script src="game.js?v=post-54-3"></script>
 </body>
 </html>

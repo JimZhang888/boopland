@@ -1,5 +1,7 @@
 # 角隅拼棋
 
+> 2026-12-16 版本的功能、操作与复验记录见 [UPGRADE.md](UPGRADE.md)。下文和 delivery.json 为原版交付记录。
+
 纯静态、原生 HTML/CSS/JavaScript 的双人角接拼板棋。玩家对战本地 AI，入口为 `index.html`。直接双击可玩，无联网素材、CDN、构建、安装或本地数据 fetch。只读引用项目公共 `../../i18n.js` 与 `../../analytics.js`。
 
 ## 规则与内容

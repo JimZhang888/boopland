@@ -14,16 +14,18 @@ function step(level,state,direction) {
   if(state.status!=='playing'||!directions.includes(direction))return state;
   const before=box(state),after=landing(before,direction),occupied=cells(after);
   let mask=state.mask,reason=null;
+  if(level.tide)mask += (mask&4)?-4:4;
   function supported(m) {
     return occupied.every(([x,y])=>{
       const c=level.rows[y]?.[x];
       if(!c||c==='.'||c===' ')return false;
+      if(c==='1'||c==='2')return Number(c)%2 === (state.moves+1)%2;
       if(c==='a')return m%2===1;
       if(c==='b')return Math.floor(m/2)%2===1;
       return true;
     });
   }
-  if(!supported(mask))reason='edge';
+  if(!supported(mask))reason=occupied.some(([x,y])=>level.rows[y]?.[x]===String(1+((state.moves+1)%2)))?'tideFall':'edge';
   else if(after.h===2&&level.rows[after.y][after.x]==='~')reason='fragile';
   else {
     const beforeCells=cells(before),toggles=[0,0];
@@ -35,7 +37,19 @@ function step(level,state,direction) {
     for(let i=0;i<2;i++)if(toggles[i]%2)mask+=(Math.floor(mask/(2**i))%2?-1:1)*2**i;
     if(!supported(mask))reason='bridge';
   }
-  const status=reason?'failed':after.h===2&&after.x===level.goal[0]&&after.y===level.goal[1]?'won':'playing';
+  if(!reason && after.h===2 && level.portals) {
+    const [a,b]=level.portals;
+    const on=p=>after.x===p[0]&&after.y===p[1];
+    if(on(a)) [after.x,after.y]=b;
+    else if(on(b)) [after.x,after.y]=a;
+  }
+  let locked=false;
+  for(const [i,p] of (level.gems||[]).entries()){
+    const bit=2**(3+i);
+    if(!reason && cells(after).some(([x,y])=>p[0]===x&&p[1]===y) && !(mask&bit))mask+=bit;
+    if(!(mask&bit))locked=true;
+  }
+  const status=reason?'failed':!locked&&after.h===2&&after.x===level.goal[0]&&after.y===level.goal[1]?'won':'playing';
   return {x:after.x,y:after.y,o:after.h===2?'U':after.w===2?'X':'Y',mask,moves:state.moves+1,status,reason};
 }
 function initial(l){return{x:l.start[0],y:l.start[1],o:'U',mask:l.initialMask||0,moves:0,status:'playing',reason:null};}

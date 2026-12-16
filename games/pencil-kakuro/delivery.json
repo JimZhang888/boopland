@@ -3,9 +3,11 @@
   "slug": "pencil-kakuro",
   "tests": {
     "command": "node --test games/pencil-kakuro/engine.test.cjs",
-    "passed": 46,
+    "passed": 159,
     "failed": 0
   },
   "browserVerified": true,
-  "knownIssues": []
+  "knownIssues": [
+    "See UPGRADE.md for coverage, limitations and local evidence."
+  ]
 }

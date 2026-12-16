@@ -2,13 +2,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require('C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require('D:/boopland/.qa/p4art/node_modules/playwright-core');
 const E = require('./engine.js');
 const URL = pathToFileURL(path.join(__dirname, 'index.html')).href;
-const OUT = path.join(os.tmpdir(), 'sky-traffic-verification');
+const OUT = 'D:/boopland/.qa/upgrade88/sky-traffic/legacy';
 const EXE = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const KEY = 'boopland-sky-traffic-v1';
 fs.mkdirSync(OUT, { recursive: true });

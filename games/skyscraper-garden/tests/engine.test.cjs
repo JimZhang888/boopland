@@ -28,6 +28,17 @@ function independentSolve(puzzle, max = 2) {
     (!puzzle.clues.left[r] || seen(row) === puzzle.clues.left[r]) &&
     (!puzzle.clues.right[r] || seen(row.slice().reverse()) === puzzle.clues.right[r]) &&
     row.every((value, c) => !puzzle.givens[r * n + c] || puzzle.givens[r * n + c] === value)));
+  // Cache valid column prefixes to prune sparse one-sided puzzles.
+  const prefixes = Array.from({length:n},(_,c)=>{
+    const result = new Set();
+    for(const p of permutationCache.get(n)){
+      if(puzzle.clues.top[c] && seen(p)!==puzzle.clues.top[c]) continue;
+      if(puzzle.clues.bottom[c] && seen(p.slice().reverse())!==puzzle.clues.bottom[c]) continue;
+      if(p.some((v,r)=>puzzle.givens[r*n+c] && puzzle.givens[r*n+c]!==v)) continue;
+      for(let k=1;k<=n;k++) result.add(p.slice(0,k).join(''));
+    }
+    return result;
+  });
   const masks = Array(n).fill(0), columns = Array.from({ length: n }, () => []), rows = [], answers = [];
   function visit(r) {
     if (r === n) {
@@ -38,6 +49,7 @@ function independentSolve(puzzle, max = 2) {
       if (row.some((value, c) => masks[c] & (1 << value))) continue;
       if (row.some((value, c) => {
         const prefix = [...columns[c], value], clue = puzzle.clues.top[c];
+        if (!prefixes[c].has(prefix.join(''))) return true;
         if (!clue) return false;
         const visible = seen(prefix), tallest = Math.max(...prefix);
         return visible > clue || visible + n - tallest < clue;
@@ -93,13 +105,13 @@ test('solver detects impossible and deliberately ambiguous puzzles', () => {
   p.clues = Object.fromEntries(E.SIDES.map(s => [s, [0, 0, 0, 0]]));
   assert.equal(E.solve(p).length, 2); assert.equal(independentSolve(p).length, 2);
 });
-test('catalogue has three sizes with eight distinct, nontrivial puzzles each', () => {
-  assert.equal(levels.length, 24); assert.equal(new Set(levels.map(l => l.id)).size, 24);
-  assert.equal(new Set(levels.map(l => l.solution.join(','))).size, 24);
-  for (const size of [4, 5, 6]) assert.equal(levels.filter(l => l.size === size).length, 8);
+test('catalogue has three sizes with 24 distinct, nontrivial puzzles each', () => {
+  assert.equal(levels.length, 72); assert.equal(new Set(levels.map(l => l.id)).size, 72);
+  assert.equal(new Set(levels.map(l => l.solution.join(','))).size, 72);
+  for (const size of [4, 5, 6]) assert.equal(levels.filter(l => l.size === size).length, 24);
   levels.forEach(l => { assert.ok(E.validLevel(l)); assert.ok(l.givens.filter(Boolean).length <= 4); assert.equal(E.analyze(l, l.givens).complete, false); });
 });
-for (const level of levels) test(`level ${level.id}: both solvers independently prove one exact solution`, () => {
+for (const level of [...levels,...levels.daily]) test(`level ${level.id}: both solvers independently prove one exact solution`, () => {
   assert.equal(E.analyze(level, level.solution).complete, true);
   assert.deepEqual(E.solve(level, 2), [level.solution]);
   assert.deepEqual(independentSolve(level, 2), [level.solution]);
@@ -212,4 +224,59 @@ test('all eight translations have identical keys, placeholders and nonempty valu
       assert.deepEqual((dict[key].match(/\{\w+\}/g) || []).sort(), (reference[key].match(/\{\w+\}/g) || []).sort(), `${lang}.${key}`);
     }
   }
+});
+
+test('96 daily seeds × 8 orientations are unique, legal, and disjoint from the campaign',()=>{
+  const used=new Set(levels.map(l=>l.solution.join('')));
+  assert.equal(levels.daily.length,96);
+  for(let i=0;i<768;i++){
+    const date=new Date(2026,11,16+i,12);
+    const p=E.dailyLevel(levels.daily,date);
+    assert.equal(p.id,'day-'+E.dayKey(date));
+    assert.equal(used.has(p.solution.join('')),false);
+    used.add(p.solution.join(''));
+    assert.deepEqual(independentSolve(p),[p.solution],p.id);
+    assert.deepEqual(E.solve(p),[p.solution],p.id);
+  }
+});
+test('new lessons have the promised restrictions',()=>{
+  for(const l of levels.slice(24,48)) for(const s of ['left','top'])
+    l.clues[s].forEach((v,i)=>assert.notEqual(!!v,!!l.clues[E.opposite[s]][i]));
+  for(const l of levels.slice(48)) for(const v of Object.values(l.clues).flat())
+    assert.ok(!v || (v>1 && v<l.size));
+});
+test('candidate intersection never rules out a valid solution. Pencil copy is reversible',()=>{
+  for(const p of levels) {
+    let state=E.createSession(p);
+    for(const [index,value] of p.solution.entries()){
+      state=E.reduceSession(p,state,{type:'select',index});
+      const d=E.inspect(p,state.board,index);
+      assert.ok(d.common.includes(value));
+      if(p.givens[index]) continue;
+      const noted=E.reduceSession(p,state,{type:'pencil'});
+      assert.deepEqual(noted.notes[index],d.common.reduce((m,v)=>m|1<<v,0));
+      assert.deepEqual(E.reduceSession(p,noted,{type:'undo'}),state);
+      state=E.reduceSession(p,state,{type:'input',value});
+    }
+    assert.equal(state.status,'won');
+  }
+});
+test('trial by contradiction eliminates exactly the alternatives on empty and partial boards',()=>{
+  for(const p of levels){
+    const i=p.givens.indexOf(0);
+    for(let v=1;v<=p.size;v++) {
+      const result=E.trial(p,p.givens,i,v);
+      assert.equal(result===null,v===p.solution[i]);
+    }
+    const almost=p.solution.slice();almost[i]=0;
+    assert.equal(E.trial(p,almost,i,p.solution[i]),null);
+  }
+});
+test('live preview ignores gaps and distinguishes blocked floors from visible roofs',()=>{
+  assert.deepEqual(E.trace([2,0,3,1,4]).map(t=>[t.seen,t.blockedBy,t.count]),[[true,0,1],[false,2,1],[true,2,2],[false,3,2],[true,3,3]]);
+});
+test('huge invalid pencil masks cannot wrap to a valid bitset',()=>{
+  const l=levels[0],s=E.createSession(l);
+  s.notes[0]=4294967298;
+  assert.deepEqual(E.restoreSession(l,s),E.createSession(l));
 });

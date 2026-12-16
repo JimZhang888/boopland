@@ -1,5 +1,7 @@
 # 纸间双陆棋
 
+> 2026-12-16 升级说明见 [UPGRADE.md](./UPGRADE.md)。以下保留初版规则和历史交付记录。新版本增加三档对手、推演、12 道残局和逐局复盘，最新测试与建议大厅文案分别见升级记录和 [upgrade-entry.json](./upgrade-entry.json)。
+
 经典 Backgammon 单人对 AI，24 点、双方各 15 子、先到 5 分的多局比赛。纯静态原生 HTML/CSS/JS，可直接打开 `index.html`，也可使用任意静态服务器。不需要构建、安装依赖、联网资源或本地 fetch。
 
 所有实现、测试及交付记录都在 `games/backgammon/`。大厅建议记录是 `catalog-entry.json`，由主会话统一登记；本任务未修改大厅、公共脚本、其他游戏或 Git 状态，未提交、发布或创建工作树。

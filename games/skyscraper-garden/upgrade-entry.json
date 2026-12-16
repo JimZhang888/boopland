@@ -1,0 +1,12 @@
+{
+  "description": "从四面看高楼，试排楼高、推理遮挡，解开 72 座花园和每日一题。",
+  "locales": {
+    "en": { "description": "Look from each edge and test tower heights in 72 skyline puzzles and a daily garden." },
+    "ja": { "description": "四方からビルの見え方を確かめ、高さを推理。72 の庭と毎日の一問に挑戦。" },
+    "ko": { "description": "사방에서 보이는 빌딩 수로 높이를 추리해요. 정원 72개와 오늘의 문제에 도전하세요." },
+    "fr": { "description": "Testez les hauteurs et comptez les tours visibles dans 72 jardins et le défi du jour." },
+    "de": { "description": "Prüfe die Sicht von allen Seiten und bestimme die Turmhöhen in 72 Gärten und im Tagesrätsel." },
+    "es": { "description": "Prueba alturas y cuenta las torres visibles en 72 jardines y el reto diario." },
+    "pt-BR": { "description": "Teste alturas e conte as torres visíveis em 72 jardins e no desafio diário." }
+  }
+}

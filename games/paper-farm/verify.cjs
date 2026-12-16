@@ -98,6 +98,120 @@ test('lobby registration, local assets, no build or remote dependencies', () => 
   const records=context.window.GAME_LIST.filter(g=>g.path==='./games/paper-farm/index.html'); assert.equal(records.length,1); assert.equal(Object.keys(records[0].locales).length,7);
   assert.ok(fs.existsSync(path.join(root,records[0].cover)));
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-  for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(m[1].startsWith('.')); assert.ok(fs.existsSync(path.resolve(__dirname,m[1])),m[1]); }
+  for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(m[1].startsWith('.')); assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/)[0])),m[1]); }
   assert.ok(!html.includes('type="module"'));
+});
+
+
+test('v1 migration keeps a growing crop, working hen, waiting flour and settled capital',()=>{
+  const s=E.create();
+  s.delivered=2; s.coins=200; s.inventory.wheat=7;
+  E.act(s,'plant',0,'carrot'); E.act(s,'water',0);
+  for(const k of ['chicken','mill']) { E.act(s,'buy',k); E.act(s,'produce',k); }
+  E.tick(s,12);
+  const old=JSON.parse(JSON.stringify(s)); old.version=1;
+  for (const k of ['trial','day','today','history','hearts','tier','ribbons','labor','finished']) delete old[k];
+  for(const p of old.plots){delete p.count;delete p.rich;delete p.last;}
+  for(const u of Object.values(old.animals))delete u.count;
+  for(const u of Object.values(old.machines)){delete u.queue;delete u.ready;}
+  const next=E.restore(old);
+  assert.equal(next.day,1);assert.equal(next.coins,old.coins);assert.equal(next.plots[0].left,s.plots[0].left);
+  assert.equal(next.plots[0].count,3);
+  E.act(next,'collect','mill'); E.tick(next,9); E.act(next,'harvest',0); E.act(next,'collect','chicken');
+  assert.deepEqual([next.inventory.flour,next.inventory.egg,next.inventory.carrot],[1,2,3]);
+  assert.deepEqual(E.restore(next),next);
+});
+test('rotation, repeat planting, fallow soil, seasonal yield and weather are fixed at placement',()=>{
+  const s=E.create();s.delivered=4;
+  E.act(s,'plant',0,'wheat'); E.tick(s,16); E.act(s,'harvest',0);
+  assert.equal(E.planting(s,s.plots[0],'wheat').count,2);
+  assert.equal(E.planting(s,s.plots[0],'carrot').count,5);
+  E.act(s,'sleep'); E.act(s,'plant',0,'wheat');
+  assert.equal(s.plots[0].count,4);assert.equal(s.plots[0].watered,true);
+  assert.equal(E.act(s,'water',0),'invalid'); E.act(s,'sleep');
+  assert.equal(E.batch(s,'mill').left,6);assert.equal(E.batch(s,'chicken').left,15);
+  E.act(s,'sleep'); E.act(s,'plant',1,'berry'); E.act(s,'sleep');
+  assert.equal(s.plots[1].count,4); assert.equal(E.planting(s,s.plots[2],'berry').count,5);
+  assert.equal(E.batch(s,'cow').left,42);
+  while (s.day<13) E.act(s,'sleep');
+  assert.equal(E.batch(s,'cow').count,3);
+  assert.equal(E.planting(s,s.plots[2],'berry').left,40);
+  assert.equal(s.plots[0].count,4);
+});
+test('queue reserves materials, refunds only waiting work, carries excess seconds and pays once',()=>{
+  const s=E.create(true);s.delivered=2;s.inventory.wheat=8;
+  E.act(s,'buy','mill');E.act(s,'produce','mill');
+  E.act(s,'queue','mill');E.act(s,'queue','mill');
+  assert.equal(s.inventory.wheat,2);assert.equal(E.act(s,'queue','mill'),'invalid');
+  assert.equal(E.act(s,'cancelBatch','mill'),'refunded');assert.equal(s.inventory.wheat,4);assert.equal(s.labor,3);
+  E.act(s,'queue','mill'); E.tick(s,15);
+  assert.equal(s.machines.mill.left,9);assert.equal(E.ready(s.machines.mill),1);
+  assert.deepEqual(E.restore(s),s);
+  E.act(s,'collect','mill');assert.equal(s.inventory.flour,1);
+  assert.equal(E.act(s,'collect','mill'),'invalid'); E.tick(s,21);
+  assert.equal(E.ready(s.machines.mill),2); E.act(s,'collect','mill');
+  assert.equal(s.inventory.flour,3);assert.equal(s.made,3);assert.equal(E.act(s,'collect','mill'),'invalid');
+});
+test('daily request exclusivity, lasting favors, gated fair, rolling history and net reconciliation',()=>{
+  const s=E.create();s.inventory.wheat=32;s.inventory.egg=9;s.inventory.flour=10;s.inventory.carrot=5;
+  assert.equal(E.act(s,'fair'),'invalid');
+  assert.equal(E.act(s,'guest',0),'delivered');assert.equal(E.act(s,'guest',1),'invalid');
+  E.act(s,'sleep'); E.act(s,'sleep');assert.equal(E.act(s,'guest',0),'friend');
+  assert.equal(E.price(s,'wheat'),6);E.act(s,'sleep');E.act(s,'sell','wheat');
+  assert.equal(E.act(s,'fair'),'festivalDone');assert.equal(E.act(s,'fair'),'invalid');
+  assert.equal(s.coins,100+[...s.history,s.today].reduce((v,b)=>v+E.net(b),0));
+  for(let i=0;i<160;i++) {E.act(s,'sleep');assert.ok(E.restore(s));}
+  assert.equal(s.history.length,16);
+});
+test('trial labor cannot be bypassed by waiting; expired trial cannot mutate',()=>{
+  const s=E.create(true);
+  for(let i=0;i<E.LABOR;i++){E.act(s,'plant',0,'wheat');E.tick(s,60);E.act(s,'harvest',0);}
+  const copy=JSON.stringify(s);assert.equal(E.act(s,'plant',0,'wheat'),'tired');assert.equal(JSON.stringify(s),copy);
+  for(let i=1;i<8;i++)E.act(s,'sleep');
+  assert.equal(s.labor,E.LABOR);assert.equal(E.act(s,'sleep'),'lost');
+  assert.equal(E.act(s,'sell','wheat'),'invalid');assert.deepEqual(E.restore(s),s);
+});
+test('defensive v2 restore and asset script count',()=>{
+  for(const f of [s=>s.plots[0].last='toString',s=>s.hearts[1]=-1,s=>s.ribbons[3]=1,
+    s=>s.today.seeds=Infinity,s=>s.history=[{}],s=>s.machines.oven.ready=1,
+    s=>s.machines.mill.queue.push({day:1,left:12}),s=>s.labor=6,s=>s.trial=1,s=>s.day=0,
+    s=>s.plots[0].count=9,s=>s.animals.chicken.count=2,s=>s.finished=true]){
+    const s=E.create();f(s);assert.equal(E.restore(s),null);
+  }
+  const s=E.create();
+  for(const id of ['constructor','toString','__proto__']) {
+    assert.equal(E.act(s,'sell',id),'invalid');assert.equal(E.act(s,'plant',0,id),'invalid');assert.equal(E.act(s,'buy',id),'invalid');
+  }
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+  assert.equal(+html.match(/data-scripts="(\d+)"/)[1],[...html.matchAll(/<script [^>]*src="([^"]+)"/g)].filter(m=>!m[1].includes('analytics.js')&&!m[1].includes('game-loader.js')).length);
+});
+
+test('eight-day challenge has a legal solution from the starting farm with no waiting exploit',()=>{
+  let s=E.create(true);
+  const doWork=(action,id,crop)=>{
+    const r=E.act(s,action,id,crop);
+    assert.ok(!['invalid','ingredients','money','locked','tired'].includes(r),[s.day,action,id,r].join(' '));
+    return r;
+  };
+  const sow=(...ids)=>ids.forEach((k,i)=>doWork('plant',i,k));
+  const collect=id=>doWork('collect',id);
+  const start=id=>doWork('produce',id);
+  const dawn=()=>{
+    doWork('sleep');
+    s=E.restore(JSON.stringify(s));
+    assert.ok(s);
+    s.plots.forEach((p,i)=>{if(p.crop)doWork('harvest',i)});
+  };
+  sow('wheat','wheat','wheat');doWork('buy','chicken');start('chicken');
+  dawn();collect('chicken');doWork('deliver');doWork('deliver');
+  doWork('buy','mill');start('mill');start('chicken');sow('carrot','carrot','wheat');
+  dawn();collect('chicken');collect('mill');doWork('deliver');doWork('guest',0);start('mill');sow('carrot','wheat','wheat');
+  dawn();collect('mill');doWork('fair');start('mill');doWork('queue','mill');sow('wheat','carrot','wheat');
+  dawn();collect('mill');doWork('deliver');doWork('buy','cow');sow('berry','berry','berry');
+  dawn();doWork('guest',0);sow('wheat','wheat','wheat');start('chicken');start('cow');
+  dawn();collect('chicken');collect('cow');doWork('guest',0);sow('berry','berry','berry');start('cow');
+  dawn();collect('cow');doWork('fair');
+  for(const id in E.PRICES)if(s.inventory[id])doWork('sellAll',id);
+  assert.equal(s.coins,1008);assert.equal(doWork('sleep'),'won');assert.ok(E.win(E.restore(s)));
+  assert.equal(E.act(s,'sleep'),'invalid');
 });

@@ -87,3 +87,193 @@ dialog[open]{display:flex;flex-direction:column}
 .rule-sketch i:nth-of-type(2) {background-image:url(green.webp)}
 .rule-sketch i:nth-of-type(3) {background-image:url(gold.webp)}
 .rule-sketch i:last-of-type {height:1.65em;background-size:auto 48%;background-color:#eceaba}
+
+/* Seed notebook */
+
+body dialog {width:min(544px,calc(100% - 18px));padding:18px 22px;max-height:calc(100dvh - 18px);color:#4a4234}
+.dialog-scroll{background:transparent;box-shadow:none;padding:0 3px}
+dialog p{margin:9px 0}
+.dialog-actions{margin-top:10px;gap:7px}
+.dialog-actions>*{overflow-wrap:anywhere}
+.dialog-actions button{padding:6px 8px;font-size:14px;line-height:1.18}
+.dialog-actions>a{padding:4px}
+.dialog-head{border-bottom:1px dashed #b49b7888;padding-bottom:4px}
+.dialog-head h2{font-family:var(--paper-title);color:#61462c;font-size:28px}
+.dialog-head .icon-button{background:none}
+.welcome{display:flex;align-items:center;gap:16px;margin:7px auto}
+.welcome img{width:31%;transform:rotate(-4deg);filter:drop-shadow(1px 3px 0 #9a674228)}
+.welcome p{font-size:14px;line-height:1.48}
+.welcome .eyebrow{font-size:16px;font-family:var(--paper-title);font-weight:600;letter-spacing:0;text-transform:none}
+.library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 15px}
+.library button{padding:8px 4px;background:url("../../assets/game-grain.svg"),#e6ecd9;border-color:#b5bda8;display:grid;gap:4px;place-items:center}
+.library button:nth-child(2){background-color:#ffe9c1;border-color:#dbbb86}
+.library button:last-child{background-color:#f8ddd0;border-color:#ceab9c}
+.library button:hover{box-shadow:0 2px 0 #91725380;transform:translateY(-1px)}
+.library button:before{content:"";width:25px;height:28px;background:url(green.webp) center/contain no-repeat;transform:rotate(-31deg);filter:drop-shadow(1px 2px 1px #69401f55)}
+.library button:nth-child(2):before{background-image:url(gold.webp);transform:rotate(14deg)}
+.library button:last-child:before{width:40px;background:url(red.webp) 10% 40%/55% auto no-repeat,url(gold.webp) 96% 95%/49% auto no-repeat;transform:rotate(6deg)}
+.library b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.library small{font-size:12px;color:#5b523f}
+.settings{margin:8px 0 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.settings label{min-width:0}
+.settings select{border-color:#bca689;font-size:14px}
+.save-note{margin-bottom:2px}
+#chapters section{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px 2px}
+#chapters strong{grid-column:1/-1;color:#765135}
+#chapters button{padding:5px;color:#465d3b;background:url("../../assets/game-grain.svg"),#edf1db}
+#chapters button:hover{border-color:#567044;background-color:#dce8be}
+#goal{color:#84472d;font-size:14px}
+.trophy{display:block;width:110px;margin:8px auto 0}
+.result-score{margin:1px 0 4px;color:#715034}
+.result-score strong{font-size:40px}
+#result-caption,#series-verdict{text-align:center}
+#result-dialog .dialog-actions>button{min-width:0}
+#result-dialog .dialog-actions>a{flex:.8;text-align:center}
+#result-dialog .dialog-actions{flex-wrap:nowrap}
+#confirm-dialog a{font-size:12px}
+#confirm-dialog h2{flex:1}
+#confirm-dialog a{max-width:38%}
+.game-shell{max-width:1200px}
+.topbar,.controls,.score-strip{background:none}
+h1{font-size:31px}
+.keeper{width:64px;align-self:end;filter:drop-shadow(0 2px 0 #b581422b);transform-origin:50% 90%}
+.turn-note.ai .keeper{transform:scaleX(-1) rotate(-6deg)}
+.turn-note:not(.ai) .keeper{animation:nod .58s ease-out}
+@keyframes nod{35%{transform:rotate(-7deg) translateY(-4px)}70%{transform:rotate(4deg)}}
+#turn-dot{display:none}
+.review-bar{display:flex;align-items:center;gap:8px}
+.review-bar button{min-width:44px}
+#timeline{flex:1;min-width:0;height:44px}
+#prev,#forward{font-size:27px;line-height:1;padding:4px}
+.controls button,.review-bar button{font-weight:550}
+button[aria-pressed=true]{background-color:#e6edd3!important;box-shadow:inset 0 0 0 2px #647d4e;color:#36572e}
+.feedback{background:transparent;color:#69432b;text-wrap:balance}
+.board .pit-number{font-size:12px;font-weight:600}
+.board .store>span{font-weight:600}
+.board .pit:disabled .pit-count{opacity:.9}
+.board .hotseat .computer:enabled,.board.hotseat .computer:enabled{
+  border:2px solid #4a6945;cursor:pointer;
+  background:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 50% 70%,#f4efc5 17%,#e3dea5 72%,#baa573)
+}
+.board .pit.source{box-shadow:inset 1px 4px 7px #754e2480,0 0 0 3px #35542f}
+.board :is(.pit,.store).victim{outline:3px dashed #a5381f;outline-offset:-3px}
+.board :is(.pit,.store).destination{box-shadow:inset 0 0 0 3px #a7482a,0 1px 0 #fff3d5}
+.board .landing{animation:pulse .33s ease-out;background-color:#f6df96}
+@keyframes pulse{0%{box-shadow:inset 0 0 0 5px #fcf4af,0 0 0 2px #874121;transform:scale(.95)}65%{transform:scale(1.025)}}
+.route{position:absolute;inset:0;width:100%;height:100%;z-index:5;overflow:visible;pointer-events:none}
+.route path{fill:none;stroke-linecap:round}
+.thread{stroke:#fff5d5bd;stroke-width:5}
+.stitch{stroke:#395334;stroke-width:2.4;stroke-dasharray:4 6}
+.route circle{stroke:#fff7d8;stroke-width:1.3}
+.route text{font:bold 11px 'Segoe UI',sans-serif;fill:white}
+.flying,.gain{pointer-events:none;position:absolute;z-index:6}
+.flying{left:0;top:0;width:clamp(18px,3vmin,32px);aspect-ratio:.8;background:center/contain no-repeat;filter:drop-shadow(0 5px 3px #63370e66)}
+.gain{color:#435c2c;font-size:19px;font-weight:bold;top:30%;left:64%;text-shadow:0 0 4px #fff;animation:rise .7s ease-out both}
+@keyframes rise{to{transform:translateY(-23px);opacity:0}}
+@media(max-width:700px) and (min-height:520px){
+ .keeper{width:46px}
+ .board .pit-number{font-size:11px}
+ .controls,.review-bar{gap:6px}
+ .controls>button,.review-bar>button{flex:1;min-width:0;padding:4px 2px;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+ .review-bar>button{flex:0 1 auto;min-width:39px;padding-inline:6px}
+ .controls p{display:none}
+ .controls p.warning{display:block;max-width:19%;line-height:1.1}
+ h1{font-size:23px}
+ .board .store .seed{width:clamp(7px,23cqmin,15px);height:clamp(9px,28cqmin,19px)}
+}
+@media(max-width:440px){
+ body dialog{padding:12px}
+ .dialog-head h2{font-size:22px}
+ .welcome{gap:9px}.welcome img{width:25%}.welcome p{font-size:12px}
+ .welcome .eyebrow{font-size:14px}
+ .library{gap:5px;margin:7px 0}
+ .library b,.settings select{font-size:12px}
+ .library small,.settings label{font-size:11px}
+ .library button{padding:6px 2px}
+ .dialog-actions{gap:5px;margin-top:7px}
+ .dialog-actions button,.dialog-actions>a{font-size:12px;padding:5px}
+ .result-score{gap:9px}
+ .result-score strong{font-size:31px}
+ .trophy{width:86px}
+ .settings{gap:6px}
+ .settings select{padding:4px}
+ .small-note{font-size:12px}
+}
+@media(max-height:660px){
+ .keeper{width:32px}
+ .turn-note{gap:5px}
+ .feedback{line-height:1.2;font-size:11px}
+ .board .pit-number{font-size:10px}
+}
+@media(max-height:519px){
+ body dialog{padding:10px 16px}
+ .dialog-actions{margin-top:6px}
+ .dialog-head h2{font-size:21px}
+ .dialog-actions button,.review-bar button{font-size:12px}
+ .welcome img{width:19%}
+ .welcome p{font-size:12px;margin:4px 0}
+ .dialog-actions button{padding:3px}
+ .controls>button{min-width:58px}
+ .review-bar button{padding-inline:7px}
+ .controls p{max-width:22%}
+ .keeper{width:26px}
+ .trophy{display:none}
+}
+@media(min-width:701px) and (min-height:850px){
+ .game-shell{max-height:900px;margin-block:max(0px,calc((100dvh - 900px)/2));gap:16px}
+ .board{height:clamp(300px,43vw,475px)}
+}
+@media(prefers-reduced-motion:reduce){.keeper{animation:none!important}}
+
+
+/* Keep the score and name clear when a store fills. */
+.board .pit.human:disabled {background:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 50% 70%,#fff0c9,#ebc884 85%,#bb875d)}
+.board .store>span,.board .store strong {text-shadow:0 0 3px #ffe6b4,1px 0 3px #ffe6b4,-1px 0 3px #ffe6b4}
+.board .store>span{position:absolute;top:50%;transform:translateY(calc(-100% - 30px));writing-mode:horizontal-tb;max-width:94%;text-align:center;overflow-wrap:anywhere}
+.board .store .seed {top:calc(50% + (var(--across) - 50%)*1.42);left:var(--along)}
+.board .store strong{line-height:1}
+@media(max-height:519px){
+ .board .store>span{transform:translateY(calc(-100% - 15px));font-size:9px}
+ .board .store .seed {top:calc(50% + (var(--across) - 50%)*1.6)}
+ .welcome{display:none}
+ .library{margin:7px 0}
+ .library button{grid-template-columns:25px 1fr;padding:5px}
+ .library button:before{grid-row:1/3;max-width:26px;height:21px}
+ .library b{font-size:12px}
+ .library small{font-size:11px}
+ .settings label{gap:2px}
+}
+@media(max-width:700px) and (min-height:520px){
+ .board .store>span{top:50%;right:56%;max-width:26%;transform:translateY(-50%);line-height:1.05}
+ .board .store .seed {left:calc(50% + (var(--across) - 50%)*1.47);top:var(--along)}
+ .board .store .seed:nth-child(odd) {left:calc(50% + (var(--across) - 50%)*1.68)}
+}
+@media(min-height:520px) and (max-height:660px) and (max-width:700px){
+ .library button:before{width:19px;height:20px}
+ .library button:last-child:before{width:29px}
+ .welcome{margin:0}
+ .welcome p{margin:5px 0}
+}
+@media(min-height:520px) and (min-width:701px) and (max-width:960px){
+ .board .store > span{font-size:10px;transform:translateY(calc(-100% - 18px))}
+}
+.dialog-head:focus{outline:none}
+
+
+.review-bar{min-width:0}
+#timeline{width:0;min-width:35px}
+@media(max-width:700px) and (min-height:520px){
+ .review-bar{gap:4px}
+ .board .store>span{right:57%;max-width:22%;font-size:10px}
+ .board .store .seed {left:calc(50% + (var(--across) - 50%)*1.47);top:var(--along)}
+ .board .store .seed:nth-child(odd){left:calc(50% + (var(--across) - 50%)*1.62)}
+}
+
+
+@media(min-width:701px),(max-height:519px){
+ .board .pit-number{bottom:5%;right:50%;transform:translateX(50%)}
+}
+@media(max-height:360px){
+ .board .pit-number{font-size:9px;bottom:1%}
+ .board .pit .pit-count{font-size:21px}
+}

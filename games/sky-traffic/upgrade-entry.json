@@ -1,0 +1,12 @@
+{
+  "description": "画航线、调速度，预演交会再放行。守好六班 78 架航班，也能挑战双岛快线和每日邮航。",
+  "locales": {
+    "en": { "description": "Draw routes, adjust speed and preview crossings. Guide 78 flights across six shifts, or try the island express and daily challenge." },
+    "ja": { "description": "経路と速度を決め、交差を予測。全6勤務で78便を導こう。二島急行や日替わりの挑戦も楽しめます。" },
+    "ko": { "description": "경로를 그리고 속도를 조절해 교차 지점을 미리 보세요. 여섯 번의 근무에서 78편을 안내하거나 쌍섬 특급과 일일 도전에 나서세요." },
+    "fr": { "description": "Tracez les routes, réglez la vitesse et anticipez les croisements. Guidez 78 vols en six services ou tentez l’express des îles et le défi du jour." },
+    "de": { "description": "Plane Routen, regle das Tempo und sieh Kreuzungen voraus. Leite 78 Flüge in sechs Schichten oder probiere Inselexpress und Tagesflug." },
+    "es": { "description": "Traza rutas, ajusta la velocidad y prevé cruces. Guía 78 vuelos en seis turnos o prueba el expreso isleño y el reto diario." },
+    "pt-BR": { "description": "Trace rotas, ajuste a velocidade e antecipe cruzamentos. Guie 78 voos em seis turnos ou experimente o expresso das ilhas e o desafio diário." }
+  }
+}

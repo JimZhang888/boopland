@@ -1,0 +1,26 @@
+{
+  "description": "守十夜，翻旧页核对五十位雨客的证词。标出矛盾、分配床位，拼回渡口的地图。",
+  "locales": {
+    "en": {
+      "description": "Check fifty visitors against old entries over ten nights. Mark conflicts, assign beds and piece together a ferry map."
+    },
+    "ja": {
+      "description": "十夜に訪れる五十人の証言を過去の帳面と照合。矛盾に印をつけ、寝床を分けて渡し場の地図を復元しよう。"
+    },
+    "ko": {
+      "description": "열 밤 동안 손님 쉰 명의 증언을 지난 기록과 대조하고 모순을 표시하세요. 침대를 나누고 나루 지도를 복원해 보세요."
+    },
+    "fr": {
+      "description": "En dix nuits, comparez cinquante témoignages aux archives. Marquez les écarts, répartissez les lits et reconstituez le plan du bac."
+    },
+    "de": {
+      "description": "Prüfe in zehn Nächten fünfzig Gäste anhand alter Einträge. Markiere Widersprüche, verteile Betten und ergänze die Fährkarte."
+    },
+    "es": {
+      "description": "Contrasta cincuenta testimonios con el registro en diez noches. Marca contradicciones, reparte camas y reconstruye el mapa del embarcadero."
+    },
+    "pt-BR": {
+      "description": "Confira cinquenta relatos no livro em dez noites. Marque contradições, distribua camas e reconstrua o mapa do cais."
+    }
+  }
+}

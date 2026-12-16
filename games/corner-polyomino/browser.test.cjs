@@ -10,7 +10,7 @@ const E = require('./engine');
 const S = require('./session');
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const root = __dirname, profile = path.resolve(root, `.browser-profile-${process.pid}`);
-const artifacts = path.join(root, 'test-artifacts');
+const artifacts = process.env.CORNER_ARTIFACTS || path.join(root, 'test-artifacts');
 const gameURL = pathToFileURL(path.join(root, 'index.html')).href;
 const storageKey = 'boopland-corner-polyomino-v1';
 let child, socket, serial = 0, checked = 0;
@@ -34,8 +34,9 @@ async function waitFor(expression, timeout = 5000) {
   throw new Error(`Wait failed: ${expression}`);
 }
 async function navigate(language = 'zh-CN') {
+  const previous = await evaluate('performance.timeOrigin');
   await rpc('Page.navigate', { url: `${gameURL}?lang=${language}` });
-  await waitFor(`document.readyState==='complete' && !!window.CornerEngine && document.querySelectorAll('.piece').length===21`);
+  await waitFor(`performance.timeOrigin!==${previous} && document.documentElement?.lang===${JSON.stringify(language)} && document.readyState==='complete' && !!window.CornerEngine && document.querySelectorAll('.piece').length===21`);
   await delay(80);
 }
 async function loadSave(text, language = 'zh-CN') {
@@ -112,7 +113,7 @@ async function main() {
   await click('#undo'); await waitFor(`${savedExpression}.moves.length===0`);
   check('undo restores the whole human decision including the AI reply');
   await evaluate(`document.querySelector('[data-piece="I1"]').click();document.getElementById('place').click();document.getElementById('undo').click()`);
-  await delay(200); assert.equal((await saved()).moves.length, 0);
+  await delay(520); assert.equal((await saved()).moves.length, 0);
   check('immediate undo cancels the pending AI callback without a stale move');
   await click('[data-piece="F5"]');
   const before = await evaluate(`document.getElementById('orientation').textContent`);
@@ -165,7 +166,7 @@ async function main() {
       const state = await evaluate(`(()=>{const d=${savedExpression},s=CornerSession.restore(JSON.stringify(d));return {over:s.game.status==='over',turn:s.game.turn}})()`);
       if (state.over) break;
       if (state.turn === 0) { await click('#hint'); await click('#place'); }
-      await delay(125);
+      await delay(185);
       if (attempts === 99) throw new Error('UI game failed to terminate');
     }
     await waitFor(`document.getElementById('result-dialog').open`);
@@ -175,7 +176,21 @@ async function main() {
     else { assert.ok(S.complete(session)); assert.ok(await evaluate(`document.getElementById('next').hidden`)); }
   }
   check('three whole rounds through real hint/place controls, AI turns, results and alternating starters');
-  await click('#review'); await click('#undo');
+  const finalMatch = await saved();
+  await click('#analyse');
+  for (const index of [0, 1, 2]) {
+    await evaluate(`(()=>{const select=document.querySelector('#which');select.value=${index};select.dispatchEvent(new Event('change'));})()`);
+    await click('#rewind'); await click('#forward');
+    const first = (finalMatch.finished[index] || finalMatch.moves)[0];
+    const left = await evaluate("[document.getElementById('you-left').textContent,document.getElementById('ai-left').textContent]");
+    assert.equal(+left[first.player], 89-E.BY_ID[first.piece].size);
+    assert.equal(+left[1-first.player], 89);
+    await click('#last');
+  }
+  await screenshot('series-review.png');
+  await click('#live'); assert.deepEqual(await saved(), finalMatch);
+  check('review each round from its own starting position, leaving live save unchanged');
+  await click('#results'); await click('#review'); await click('#undo');
   assert.equal(S.restore(JSON.stringify(await saved())).game.status, 'playing');
   check('terminal review and undo reopen the last human turn');
   // Replayed legal games exercise both result branches without fabricating board state.

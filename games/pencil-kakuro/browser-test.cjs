@@ -10,7 +10,7 @@ const E = require('./engine.js');
 const records = require('./puzzles.js');
 const messages = require('./translations.js');
 const STORE = 'boopland-pencil-kakuro-v1';
-const out = path.join(__dirname, 'test-results'); fs.mkdirSync(out, { recursive: true });
+const out = process.env.PENCIL_KAKURO_OUT || path.join(__dirname, 'test-results'); fs.mkdirSync(out, { recursive: true });
 const file = pathToFileURL(path.join(__dirname, 'index.html')).href;
 const results = { checks: [], viewports: [], screenshots: [], errors: [] };
 function passed(name) { results.checks.push(name); console.log('PASS', name); }
@@ -31,7 +31,7 @@ async function main() {
   let server;
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
-    const page = await context.newPage();
+    let page = await context.newPage();
     page.on('pageerror', error => results.errors.push(error.message));
     page.on('requestfailed', request => results.errors.push(request.url() + ' ' + request.failure().errorText));
     async function go(lang = 'zh-CN') { await page.goto(file + '?lang=' + lang); await page.locator('.white').first().waitFor(); }
@@ -43,7 +43,7 @@ async function main() {
       await page.locator('[data-puzzle="' + id + '"]').click(); await close();
     }
     async function layout(label) {
-      await page.waitForTimeout(65);
+      await page.waitForTimeout(105);
       const m = await page.evaluate(measure);
       assert.deepEqual(m.page, m.viewport, label + ' no page scrolling');
       assert.deepEqual(m.outside, [], label + ' visible controls');
@@ -157,6 +157,7 @@ async function main() {
     assert.equal(await page.title(), messages.fr.pageTitle);
     passed('Live language change preserves play');
     // Storage denial affects both the common language module and the game.
+    await context.close();
     const deniedContext = await browser.newContext({viewport:{width:320,height:568}});
     await deniedContext.addInitScript(() => { Object.defineProperty(Storage.prototype, 'getItem', { value() { throw new DOMException('Denied', 'SecurityError'); } }); Object.defineProperty(Storage.prototype, 'setItem', { value() { throw new DOMException('Denied', 'SecurityError'); } }); });
     const denied = await deniedContext.newPage(); denied.on('pageerror', e => results.errors.push(e.message));
@@ -180,6 +181,9 @@ async function main() {
       res.setHeader('Content-Type', ({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'})[path.extname(target)] || 'application/octet-stream'); fs.createReadStream(target).pipe(res);
     });
     await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+    page = await browser.newPage();
+    page.on('pageerror', error => results.errors.push(error.message));
+    page.on('requestfailed', request => results.errors.push(request.url() + ' ' + request.failure().errorText));
     await page.goto('http://127.0.0.1:' + server.address().port + '/games/pencil-kakuro/index.html?lang=es');
     await page.locator('#dialog-primary').click(); await page.locator('.white').first().click(); await page.keyboard.press('1');
     assert.equal(await page.locator('.white').first().innerText(), '1'); assert.ok((await page.locator('.back').getAttribute('href')).endsWith('games.html?lang=es'));

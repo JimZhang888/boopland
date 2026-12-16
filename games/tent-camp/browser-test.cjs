@@ -6,8 +6,9 @@ const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const chromePath = process.env.TENT_CAMP_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const profile = path.resolve(__dirname, '.browser-profile-' + process.pid);
-const artifacts = path.join(__dirname, 'verification');
+const artifacts = process.env.TENT_CAMP_QA || path.resolve(__dirname, '../../../.qa/upgrade88/tent-camp');
+const profile = path.resolve(artifacts, '.browser-profile-' + process.pid);
+
 const gameURL = pathToFileURL(path.join(__dirname, 'index.html')).href;
 const saveKey = 'boopland-tent-camp-v1';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -51,6 +52,7 @@ async function run() {
     await settle();
   };
   const click = async (selector, touch = false, right = false) => {
+    if(selector.includes("data-level")){await evaluate('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"center"})');await settle();}
     const rect = await evaluate('(()=>{const e=document.querySelector(' + JSON.stringify(selector) + ');if(!e)throw Error("Missing selector");const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height,disabled:!!e.disabled};})()');
     assert.ok(rect.w > 0 && rect.h > 0 && !rect.disabled, 'Target is available: ' + selector);
     if (touch) { await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: rect.x, y: rect.y, id: 1 }] }); await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
@@ -93,7 +95,7 @@ async function run() {
     await fresh(); const p = await evaluate('TentCampLevels[0]'), i = p.solution[0];
     await click('#tool-grass'); await click('[data-index="' + i + '"]'); await click('#check-button');
     assert.match(await evaluate('document.querySelector("#message").textContent'), /cannot lead/);
-    await click('#hint-button'); assert.equal((await read()).sessions[p.id].cells[i], 1);
+    for(let stage=0;stage<3;stage++)await click('#hint-button'); assert.equal((await read()).sessions[p.id].cells[i], 1);
     assert.equal(await evaluate('document.querySelectorAll(".cell.hinted").length'), 1);
     await click('#undo-button'); assert.equal((await read()).sessions[p.id].cells[i], 2);
   });
@@ -164,7 +166,7 @@ async function run() {
     assert.ok(await evaluate('document.querySelector("#dialog-content .dialog-scroll").scrollHeight > document.querySelector("#dialog-content .dialog-scroll").clientHeight'));
     await screenshot('rules-landscape'); await press('Escape', 'Escape', 27); assert.equal(await evaluate('document.querySelector("dialog").open'), false);
     await click('#levels-button'); await evaluate('document.querySelector("#dialog-content .dialog-scroll").scrollTop=10000'); await settle();
-    await click('[data-level="23"]'); assert.equal(await evaluate('document.querySelector("dialog").open'), false);
+    await click('[data-level="59"]'); assert.equal(await evaluate('document.querySelector("dialog").open'), false);
   });
   await scenario('live language updates preserve marks and modal text', async () => {
     await viewport(1280,720); await fresh(); const p = await evaluate('TentCampLevels[0]'); await click('[data-index="' + p.solution[0] + '"]');
@@ -173,15 +175,15 @@ async function run() {
     assert.equal(await evaluate('document.querySelector("#dialog-title").textContent'), 'Vier Regeln im Wald');
     await closeModal();
   });
-  await scenario('all 24 puzzles are won through real clicks and the final notebook completion is reachable', async () => {
+  await scenario('all 60 puzzles are won through real clicks and the final notebook completion is reachable', async () => {
     await fresh(); const puzzles = await evaluate('TentCampLevels');
     for (let index = 0; index < puzzles.length; index++) {
       const p = puzzles[index];
       for (const i of p.solution) await click('[data-index="' + i + '"]');
       const campaign = await read(); assert.equal(campaign.sessions[p.id].won, true); assert.equal(Object.keys(campaign.completed).length, index + 1);
-      if (index < 23) await click('#dialog-content .dialog-actions button:last-child');
+      if (index < puzzles.length-1) await click('#dialog-content .dialog-actions button:last-child');
     }
-    assert.equal(await evaluate('document.querySelector("#dialog-title").textContent'), 'All 24 clearings are aglow.');
+    assert.equal(await evaluate('document.querySelector("#dialog-title").textContent'), 'All 60 clearings are aglow.');
     await screenshot('campaign-complete'); await closeModal();
     for (const lang of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']) {
       await evaluate('BooplandI18n.setLanguage(' + JSON.stringify(lang) + ',false)');
@@ -192,19 +194,19 @@ async function run() {
         if(lang === 'de' && width === 320) await screenshot('victory-german-phone');
       }
     }
-    await viewport(1280,720); await click('#next-button'); assert.equal(await evaluate('document.querySelectorAll(".level-choice.done").length'),24); await closeModal();
+    await viewport(1280,720); await click('#next-button'); assert.equal(await evaluate('document.querySelectorAll(".level-choice.done").length'),60); await closeModal();
   });
   await scenario('corrupt stored JSON is discarded and game remains playable', async () => {
     const script = await send('Page.addScriptToEvaluateOnNewDocument', { source: 'localStorage.setItem(' + JSON.stringify(saveKey) + ',"{broken");' });
     await navigate(); await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: script.identifier }); await closeModal();
     assert.equal(await evaluate('document.querySelectorAll(".cell").length'), 25);
-    await click('#hint-button'); assert.equal(Number(await evaluate('document.querySelector("#moves").textContent')), 1);
+    for(let stage=0;stage<3;stage++)await click('#hint-button'); assert.equal(Number(await evaluate('document.querySelector("#moves").textContent')), 1);
   });
   await scenario('blocked storage still supports playing, hints, undo and language links', async () => {
     const script = await send('Page.addScriptToEvaluateOnNewDocument', { source: 'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("blocked","SecurityError")}});' });
     await navigate('ja'); await closeModal();
     assert.equal(await evaluate('document.querySelector("#save-note").textContent'), 'この訪問中のみ記録');
-    await click('#hint-button'); assert.equal(await evaluate('document.querySelector("#moves").textContent'), '1');
+    for(let stage=0;stage<3;stage++)await click('#hint-button'); assert.equal(await evaluate('document.querySelector("#moves").textContent'), '1');
     await click('#undo-button'); assert.equal(await evaluate('document.querySelector("#moves").textContent'), '0');
     assert.ok(await evaluate('document.querySelector(".back-link").href.endsWith("lang=ja")'));
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: script.identifier });
@@ -219,7 +221,7 @@ run().catch(error => { console.error(error); process.exitCode = 1; }).finally(as
   if (send && socket?.readyState === 1) { try { await send('Browser.close'); } catch {} socket.close(); }
   if (browser && browser.exitCode === null) await Promise.race([new Promise(resolve => browser.once('exit', resolve)), sleep(3000)]);
   // Only the exact task-owned profile is eligible for recursive cleanup.
-  if (path.dirname(profile) === path.resolve(__dirname) && path.basename(profile) === '.browser-profile-' + process.pid) {
+  if (path.dirname(profile) === path.resolve(artifacts) && path.basename(profile) === '.browser-profile-' + process.pid) {
     try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* An OS lock may delay cleanup; no other directory is touched. */ }
   }
 });

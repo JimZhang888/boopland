@@ -5,11 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pencil-bridges.title">Island Bridges</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images="#board image"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <link rel="stylesheet" href="style.css">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pilot" viewBox="0 0 150 106">
+      <g stroke-linecap="round" stroke-linejoin="round" stroke="#625644" stroke-width="1.7">
+        <path d="M16 94Q71 85 140 94Q108 101 16 94" stroke="none" fill="#cfb487" opacity=".3"/>
+        <path d="M66 77L61 90L50 93Q54 96 67 94L70 91L66 90M85 78L88 89L79 94Q91 96 97 92L94 89L89 89" fill="#dfa451"/>
+        <path d="M46 59L17 48L26 62L13 62L48 77" fill="#82989a"/>
+        <path d="M37 53C59 41 54 13 86 14C108 14 114 32 106 48C125 83 82 95 56 82Q32 74 32 59Z" fill="#fffcf1"/>
+        <path d="M42 72Q62 87 92 80Q67 94 42 72" fill="#ddd8c8" stroke="none"/>
+        <path d="M55 43Q75 54 104 46L108 53Q78 63 51 49L39 49L23 38L37 39L35 31L55 43" fill="#c97352"/>
+        <path d="M53 43Q49 46 52 50M67 50L66 55M72 51L71 56" fill="none" stroke="#ffdeb1"/>
+        <path d="M58 25Q69 21 92 16L84 6Q63 3 54 14Z" fill="#54817f"/>
+        <path d="M59 21Q85 10 103 17Q103 22 85 23L60 27Z" fill="#8db0a6"/>
+        <path d="M64 14L75 11M67 17L76 14" stroke="#faebc4"/>
+        <path d="M110 32L129 39L109 44Q103 39 110 32Z" fill="#edb951"/>
+        <path d="M109 39L122 39" fill="none" stroke-width="1"/>
+        <path d="M81 40L88 38" stroke-width="6" stroke="#e79b80" opacity=".62"/>
+        <circle cx="96" cy="32" r="3" fill="#443b31" stroke="none" class="eye"/>
+        <g class="wing">
+          <path d="M43 59L104 77L116 87L100 86L40 68Z" fill="#efc16f"/>
+          <path d="M101 86L104 77L116 87Z" fill="#ffe2b2"/>
+          <path d="M109 86L110 82L116 87Z" fill="#514836"/>
+          <path d="M41 58L51 61L48 70L38 68Z" fill="#d87c63"/>
+          <path d="M52 65L99 80" stroke="#b18643"/>
+          <path d="M43 50C21 68 57 81 72 67Q77 61 58 54" fill="#a1b7b6"/>
+          <path d="M49 58Q52 63 67 65M46 63L56 68" fill="none" stroke="#e7eee5"/>
+        </g>
+        <path d="M112 94L131 93L120 90" stroke-width="1.1" fill="none"/>
+      </g>
+    </symbol>
+  </svg>
   <main class="game-shell">
     <header class="topbar">
       <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↖</span><span class="back-label" data-i18n="common.back">Back to the lobby</span></a>
@@ -21,21 +51,36 @@
     </header>
     <div class="desk">
       <section class="map-card" data-i18n-label="pencil-bridges.board">
-        <div class="map-meta"><span id="level-number" class="level-number"></span><span id="chapter-name"></span><span id="island-count" class="island-count"></span></div>
+        <div class="map-meta"><span id="level-number" class="level-number"></span><span id="chapter-name"></span><span id="island-count" class="island-count"></span><button id="pause-button" data-i18n-label="pencil-bridges.pause" data-i18n-title="pencil-bridges.pause"><span id="clock">0:00</span> Ⅱ</button></div>
         <div id="board-wrap" class="board-wrap">
           <svg id="board" role="group" data-i18n-label="pencil-bridges.board" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
         <div class="map-caption"><span data-i18n="pencil-bridges.caption">One archipelago, every island connected.</span><span aria-hidden="true">~ ~ ~</span></div>
       </section>
       <aside class="tools" data-i18n-label="pencil-bridges.tools">
-        <div class="journey"><span class="eyebrow" data-i18n="pencil-bridges.eyebrow">A pencil voyage</span><h2 id="journey-title"></h2><p id="lesson"></p><div class="journey-rule" aria-hidden="true">○ ═ ○ ─ ○</div></div>
-        <div class="readout"><span id="completed-count"></span><span id="clock">0:00</span></div>
+        <div class="journey"><svg class="pilot" aria-hidden="true"><use href="#pilot"/></svg><span class="eyebrow" data-i18n="pencil-bridges.eyebrow">A pencil voyage</span><h2 id="journey-title"></h2><p id="lesson"></p></div>
+        <div class="readout"><span id="completed-count"></span><span id="groups"></span></div>
         <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div id="replay" hidden>
+          <input id="scrub" type="range" min="0" data-i18n-label="pencil-bridges.review">
+          <div class="play-controls">
+            <button id="prev" data-i18n-label="pencil-bridges.prev">‹</button>
+            <button id="play" data-i18n-label="pencil-bridges.play">▶</button>
+            <button id="forward" data-i18n-label="pencil-bridges.forward">›</button>
+            <button id="exit" data-i18n="pencil-bridges.close"></button>
+          </div>
+        </div>
         <div class="actions">
           <button id="undo-button" data-i18n-title="pencil-bridges.undoKey"><span class="button-icon" aria-hidden="true">↶</span><span data-i18n="pencil-bridges.undo">Undo</span></button>
-          <button id="hint-button" data-i18n-title="pencil-bridges.hintKey"><span class="button-icon" aria-hidden="true">✦</span><span data-i18n="pencil-bridges.hint">Hint</span></button>
+          <button id="hint-button" data-i18n-title="pencil-bridges.hintKey"><span class="button-icon" aria-hidden="true">✦</span><span id="hint-label">Hint</span></button>
           <button id="erase-button" aria-pressed="false" data-i18n-title="pencil-bridges.eraseKey"><span class="button-icon" aria-hidden="true">⌫</span><span data-i18n="pencil-bridges.erase">Erase</span></button>
           <button id="restart-button"><span class="button-icon" aria-hidden="true">↺</span><span data-i18n="pencil-bridges.restart">Restart</span></button>
+        </div>
+        <div class="extras">
+          <button id="analyze-button" aria-pressed="false" data-i18n="pencil-bridges.analyze"></button>
+          <button id="review-button" data-i18n="pencil-bridges.review"></button>
+          <button id="daily-button" data-i18n="pencil-bridges.daily"></button>
+          <button id="design-button" data-i18n="pencil-bridges.design"></button>
         </div>
         <p class="keyboard-note" data-i18n="pencil-bridges.keyShort">Arrows · Enter to join · Z to undo</p>
         <p id="save-note" class="save-note"></p>
@@ -45,9 +90,9 @@
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-heading"><div><span class="eyebrow" data-i18n="pencil-bridges.eyebrow">A pencil voyage</span><h2 id="help-title" data-i18n="pencil-bridges.helpTitle">A bridge for every number</h2></div><button class="close-dialog icon-button" data-i18n-label="pencil-bridges.close">×</button></div>
     <div class="intro-copy" tabindex="0" aria-labelledby="help-title">
-    <div class="rule-illustration" aria-hidden="true"><span>2</span><i></i><span>3</span><b></b><span>1</span></div>
+    <svg class="pilot" aria-hidden="true"><use href="#pilot"/></svg><div class="rule-illustration" aria-hidden="true"><span>2</span><i></i><span>3</span><b></b><span>1</span></div>
     <ol class="rules"><li data-i18n="pencil-bridges.rule1"></li><li data-i18n="pencil-bridges.rule2"></li><li data-i18n="pencil-bridges.rule3"></li><li data-i18n="pencil-bridges.rule4"></li></ol>
-    <p data-i18n="pencil-bridges.controls"></p><p class="muted" data-i18n="pencil-bridges.keyboard"></p>
+    <p data-i18n="pencil-bridges.controls"></p><p data-i18n="pencil-bridges.tips"></p><p class="muted" data-i18n="pencil-bridges.keyboard"></p>
     <p class="goal-note" data-i18n="pencil-bridges.duration"></p>
     </div>
     <div class="intro-actions"><a class="dialog-back" href="../../games.html" data-i18n="common.back">Back to the lobby</a><button id="start-button" class="primary wide" data-i18n="pencil-bridges.start">Set sail</button></div>
@@ -55,7 +100,7 @@
   <dialog id="levels-dialog" aria-labelledby="levels-title">
     <div class="dialog-heading"><h2 id="levels-title" data-i18n="pencil-bridges.levels">Island charts</h2><button class="close-dialog icon-button" data-i18n-label="pencil-bridges.close">×</button></div>
     <p class="muted" data-i18n="pencil-bridges.levelsNote"></p>
-    <div id="level-list"></div>
+    <div class="dialog-buttons"><button id="today" data-i18n="pencil-bridges.daily"></button><button id="design" data-i18n="pencil-bridges.design"></button></div><div id="level-list"></div>
   </dialog>
   <dialog id="restart-dialog" aria-labelledby="restart-title">
     <div class="dialog-heading"><h2 id="restart-title" data-i18n="pencil-bridges.restartTitle"></h2><button class="close-dialog icon-button" data-i18n-label="pencil-bridges.close">×</button></div>
@@ -64,8 +109,27 @@
   </dialog>
   <dialog id="win-dialog" aria-labelledby="win-title">
     <div class="dialog-heading"><span class="eyebrow" data-i18n="pencil-bridges.chartComplete"></span><button class="close-dialog icon-button" data-i18n-label="pencil-bridges.close">×</button></div>
-    <div class="win-stamp" aria-hidden="true">✓</div><h2 id="win-title"></h2><p id="win-description"></p><p id="win-stats" class="goal-note"></p>
-    <div class="dialog-buttons"><button id="win-levels" data-i18n="pencil-bridges.levels"></button><button id="next-button" class="primary" data-i18n="pencil-bridges.next"></button></div>
+    <svg class="pilot" aria-hidden="true"><use href="#pilot"/></svg><h2 id="win-title"></h2><p id="win-description"></p><p id="win-stats" class="goal-note"></p>
+    <div class="dialog-buttons"><button id="win-review" data-i18n="pencil-bridges.review"></button><button id="win-levels" data-i18n="pencil-bridges.levels"></button><button id="next-button" class="primary" data-i18n="pencil-bridges.next"></button></div>
+  </dialog>
+  <dialog id="pause-dialog" aria-labelledby="pause-title">
+    <h2 id="pause-title" data-i18n="pencil-bridges.pause"></h2>
+    <svg class="pilot" aria-hidden="true"><use href="#pilot"/></svg>
+    <p id="pause-stats"></p>
+    <div class="dialog-buttons"><a href="../../games.html" data-i18n="common.back"></a><button class="primary close-dialog" data-i18n="pencil-bridges.cancel"></button></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <div class="dialog-heading"><h2 id="edit-title" data-i18n="pencil-bridges.design"></h2><button class="close-dialog icon-button" data-i18n-label="pencil-bridges.close">×</button></div>
+    <p data-i18n="pencil-bridges.editHelp"></p>
+    <div id="draft"></div>
+    <div id="palette"></div>
+    <p role="status" id="verdict"></p>
+    <div class="dialog-buttons">
+      <button id="edit-undo" data-i18n="pencil-bridges.undo"></button>
+      <button id="clear" data-i18n="pencil-bridges.clear"></button>
+      <button id="check" class="primary" data-i18n="pencil-bridges.check"></button>
+      <button id="try" class="primary" data-i18n="pencil-bridges.try" hidden></button>
+    </div>
   </dialog>
   <script src="../../i18n.js"></script>
   <script src="locales.js"></script>

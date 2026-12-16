@@ -15,6 +15,8 @@
   <header class="topbar">
     <a class="icon-button back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↶</a>
     <div class="masthead"><h1 data-i18n="night-guestbook.title"></h1><span data-i18n="night-guestbook.subtitle"></span></div>
+    <button id="journal" class="icon-button" data-i18n-label="night-guestbook.journal" data-i18n-title="night-guestbook.journal"><svg width="25" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4" aria-hidden="true"><path d="M2 4Q9 3 13 6Q18 3 24 4V22Q18 20 13 23Q7 20 2 22Z" fill="#f4dfb9"/><path d="M13 6V22M5 9l5 1m-5 3 6 1m5-4 6-1m-5 5 4-1"/><path fill="#c27957" d="M16 4L20 3V12L18 10L16 12Z"/></svg></button>
+    <button id="pause" class="icon-button" data-i18n-label="night-guestbook.pause" data-i18n-title="night-guestbook.pause">Ⅱ</button>
     <button id="help" class="icon-button" data-i18n-label="night-guestbook.help" data-i18n-title="night-guestbook.help">?</button>
     <button id="restart" class="icon-button" data-i18n-label="night-guestbook.restart" data-i18n-title="night-guestbook.restart">↻</button>
   </header>
@@ -31,18 +33,19 @@
       <section class="scene-panel">
         <div class="scene-pin" aria-hidden="true"></div>
         <div id="scene" class="scene" aria-hidden="true"></div>
+        <button type="button" id="letter"></button>
         <div id="scene-caption" class="scene-caption"></div>
         <div id="bed-drawing" class="bed-drawing" aria-hidden="true"></div>
       </section>
       <section class="dossier" aria-labelledby="guest-name">
         <div class="dossier-heading"><div><h2 id="guest-name"></h2><p id="guest-type"></p></div><span id="guest-stamp" class="guest-stamp" aria-hidden="true"></span></div>
-        <div id="evidence" class="evidence" tabindex="0" data-i18n-label="night-guestbook.reference"></div>
-        <div class="check-tools"><button id="ask" data-i18n="night-guestbook.ask"></button><button id="register" data-i18n="night-guestbook.register"></button></div>
+        <div id="evidence" class="evidence" aria-live="polite" tabindex="0" data-i18n-label="night-guestbook.reference"></div>
+        <div class="check-tools"><button id="ask"></button><button id="register"></button></div>
       </section>
     </div>
   </main>
   <footer class="bottom-bar">
-    <div id="actions" class="actions"><button id="leave" class="secondary" data-i18n="night-guestbook.leave"></button><button id="admit" class="primary" data-i18n="night-guestbook.admit"></button><button id="oil" class="oil" data-i18n="night-guestbook.oil"></button><button id="advance" class="primary" hidden></button></div>
+    <div id="actions" class="actions"><button id="leave" class="secondary"></button><button id="admit" class="primary"></button><button id="oil" class="oil"></button><button id="advance" class="primary" hidden></button></div>
     <div class="footnote"><span id="notice" role="status"></span><span id="save-state"></span></div>
   </footer>
 </div>

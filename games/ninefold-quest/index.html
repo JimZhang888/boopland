@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f5f3eb">
   <link rel="icon" type="image/svg+xml" href="cover.svg">
   <title data-i18n="nine.title">九宫格探险·迷雾篇</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="4" data-load-images=".svg-library image"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="art-forest" viewBox="0 0 80 80"><image href="./compass.webp" width="80" height="80"/></symbol>
     <symbol id="art-fog" viewBox="0 0 80 80"><image href="fog.webp" x="4" y="4" width="72" height="72"/></symbol>
@@ -23,16 +23,26 @@
     <symbol id="art-event" viewBox="0 0 80 80"><image href="event.webp" x="4" y="4" width="72" height="72"/></symbol>
     <symbol id="art-merchant" viewBox="0 0 80 80"><image href="merchant.webp" x="4" y="4" width="72" height="72"/></symbol>
     <symbol id="art-potion" viewBox="0 0 80 80"><path class="wash" d="M24 43h32l9 12q3 17-25 16T16 55Z"/><path d="M31 12h18v9H31Zm2 10v12L16 55q-7 17 24 17t25-17L47 34V22M25 44q15 5 30 0M40 51v12m-6-6h12"/></symbol>
-    <symbol id="art-sword" viewBox="0 0 80 80"><path class="wash" d="m30 47 23-32 14-5-2 16-26 30Z"/><path d="m30 47 23-32 14-5-2 16-26 30-9-9ZM60 19 35 51M22 42l23 21M29 54 15 69m-5-5 12 11"/></symbol>
+    <symbol id="art-sword" viewBox="0 0 80 80"><path fill="#dfa758" d="M38 6Q34 24 10 39Q34 43 37 73Q45 49 69 40Q41 32 38 6Z"/><path d="M58 6v19M49 15h19M12 52v16M4 60h16"/></symbol>
     <symbol id="art-shield" viewBox="0 0 80 80"><path class="wash" d="m17 20 23-10 24 11-3 29q-6 17-21 23-19-11-23-26Z"/><path d="m17 20 23-10 24 11-3 29q-6 17-21 23-19-11-23-26V20Zm7 6 16-8 17 8-2 20q-4 15-15 20-14-9-16-22ZM40 25v29m-10-18h21"/></symbol>
     <symbol id="art-heart" viewBox="0 0 80 80"><path class="wash" d="M40 65 13 38C-1 15 26 5 40 24 53 5 81 15 67 38Z"/><path d="M40 65 13 38C-1 15 26 5 40 24 53 5 81 15 67 38L40 65ZM15 29q-1-10 10-10m31 28-9 9"/></symbol>
     <symbol id="art-coin" viewBox="0 0 80 80"><ellipse class="wash" cx="40" cy="40" rx="26" ry="28"/><path d="M66 40c-1 37-53 38-53 0s54-37 53 0ZM58 40c-1 27-37 26-37 0s38-26 37 0ZM40 24v31m7-27H36q-10 9 6 13t-7 12"/></symbol>
     <symbol id="art-flag" viewBox="0 0 80 80"><path class="wash" d="m24 15 36 2-8 13 10 13-37-2Z"/><path d="m23 12 2 57m-1-54 36 2-8 13 10 13-37-2M11 72q27-7 54 0M31 24l10 8 9-9"/></symbol>
+
+    <symbol id="art-lamp" viewBox="0 0 80 80">
+      <g stroke="#805939" stroke-width="3.2">
+        <path fill="none" d="M31 19Q24 2 40 3T49 19"/>
+        <path fill="#ffe3a3" d="M20 27Q15 45 22 62L58 63Q64 47 60 27Z"/>
+        <path fill="#d78945" d="M19 29Q14 24 23 21L33 15L48 15L62 23Q66 30 58 29ZM22 61H58L63 72L16 71Z"/>
+        <path fill="#e6a239" d="M40 59Q25 57 40 35Q56 54 40 59Z" stroke-width="2"/>
+      </g>
+    </symbol>
   </defs></svg>
   <main class="game-shell">
     <header class="topbar">
       <a class="back-link" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
-      <div class="brand"><span class="tiny-grid" aria-hidden="true">▦</span><h1 data-i18n="nine.name">九宫格探险</h1></div>
+      <div class="brand"><h1 data-i18n="nine.name">九宫格探险</h1></div>
+      <button class="icon-button" id="pause" data-i18n-label="nine.pause">Ⅱ</button>
       <button class="icon-button" id="help" data-i18n-label="nine.help">?</button>
     </header>
     <section class="stats" data-i18n-label="nine.stats">
@@ -40,6 +50,7 @@
       <div class="stat"><svg class="mini-art"><use href="#art-sword"/></svg><strong id="attack-value">4</strong><span data-i18n="nine.attack">攻击</span></div>
       <div class="stat"><svg class="mini-art"><use href="#art-shield"/></svg><strong id="armor-value">1</strong><span data-i18n="nine.armor">护甲</span></div>
       <div class="stat"><svg class="mini-art"><use href="#art-coin"/></svg><strong id="gold-value">0</strong><span data-i18n="nine.gold">金币</span></div>
+      <div class="stat" id="lamp"><svg class="mini-art"><use href="#art-lamp"/></svg><strong id="light"></strong><span data-i18n="nine.light"></span></div>
     </section>
     <div class="game-content">
       <section class="map-area">
@@ -47,11 +58,11 @@
         <div class="board-space"><div id="board" class="board" role="group" data-i18n-label="nine.board"></div></div>
         <div class="map-caption"><span id="exploration"></span><div class="journey" id="journey" aria-hidden="true"></div><span id="floor-label"></span></div>
       </section>
-      <aside class="field-notes"><div class="notes-heading"><span data-i18n="nine.notes">探险手记</span><span aria-hidden="true">✧</span></div><div id="event-panel"></div><div class="recent-note" id="recent-note" role="status" aria-live="polite"></div></aside>
+      <aside class="field-notes"><div class="notes-heading"><span data-i18n="nine.notes">探险手记</span><span id="gear"></span></div><div id="event-panel"></div><div class="recent-note" id="recent-note" role="status" aria-live="polite"></div></aside>
     </div>
-    <footer class="toolbar"><button class="potion-button" id="potion"><svg class="mini-art"><use href="#art-potion"/></svg><span id="potion-label"></span></button><span id="best" class="best"></span><button class="restart-button" id="restart" data-i18n-label="nine.restart"><span aria-hidden="true">↻</span><span data-i18n="nine.restart">重新出发</span></button></footer>
+    <footer class="toolbar"><button class="potion-button" id="potion"><svg class="mini-art"><use href="#art-potion"/></svg><span id="potion-label"></span></button><button id="journal" class="tool" data-i18n="nine.journal"></button><span id="best" class="best"></span><button class="restart-button" id="restart" data-i18n-label="nine.restart"><span aria-hidden="true">↻</span><span data-i18n="nine.setup"></span></button></footer>
   </main>
-  <dialog id="modal"><form method="dialog"><button class="close-dialog" value="close" data-i18n-label="nine.close">×</button></form><div id="modal-content"></div></dialog>
-  <script src="../../i18n.js"></script><script src="translations.js"></script><script src="engine.js"></script><script src="game.js"></script>
+  <dialog id="modal" aria-labelledby="dialog-title"><form method="dialog"><button class="close-dialog" value="close" data-i18n-label="nine.close">×</button></form><div id="modal-content"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back"></a></dialog>
+  <script src="../../i18n.js"></script><script src="translations.js?v=2"></script><script src="engine.js?v=2"></script><script src="game.js?v=2"></script>
 </body>
 </html>
