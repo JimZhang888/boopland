@@ -15,9 +15,10 @@
     [155, 190, 125, 175, 110, 165], [175, 120, 185, 140, 190, 115, 165],
     [150, 105, 185, 130, 180, 120, 170], [175, 120, 190, 130, 175, 110, 185, 145]
   ];
-  const LEVELS = routes.map((heights, index) => {
+  const LEVELS = routes.map((heights,index)=>buildRoute(heights,index));
+  function buildRoute(heights, index, gaps) {
     const gap = index < 4 ? 300 : index < 8 ? 315 : 325;
-    const anchors = heights.map((y, i) => ({ id: i, x: 280 + i * gap, y }));
+    const anchors = heights.map((y, i) => ({ id: i, x: 280 + (gaps ? gaps.slice(0,i).reduce((a,b)=>a+b,0) : i * gap), y }));
     const finish = anchors.at(-1).x + 295;
     const pads = [{ x: 10, y: 485, w: 175, bounce: false }, { x: finish - 55, y: 485, w: 235, bounce: false }];
     // Catch platforms make the early lessons forgiving without removing the swing.
@@ -31,7 +32,28 @@
     const picks = [0, Math.floor(anchors.length / 2), anchors.length - 1];
     const stars = picks.map((n, i) => ({ id: i, x: anchors[n].x + 40, y: anchors[n].y + 300 }));
     return { id: index, anchors, pads, hazards, stars, finish, width: finish + 220, chapter: Math.floor(index / 4) };
-  });
+  }
+  function expertCourse() {
+    // Short transitions invite skipping a ring, wide ones demand a late release.
+    const courses = [
+      [[145,195,115,180,155],[255,345,260,305]],
+      [[180,135,210,150,120],[340,255,300,345]],
+      [[140,200,185,125,175,145],[270,340,320,245,355]],
+      [[170,105,180,120,190,160],[320,260,355,280,335]],
+      [[125,190,150,120,190,165],[245,345,260,340,325]],
+      [[180,115,145,175,120,185,150],[330,330,245,345,280,340]],
+      [[150,185,135,195,140,110,175],[355,230,345,290,335,275]],
+      [[170,120,180,110,185,130,155],[310,350,260,340,245,345]],
+      [[155,195,115,160,175,115,145],[270,350,300,345,270,350]],
+      [[135,175,120,185,105,170,155,135],[350,245,350,250,330,280,350]],
+      [[175,115,185,155,120,160,180,135],[240,350,260,335,350,230,355]],
+      [[145,185,110,170,135,185,115,170,130],[340,250,350,310,335,275,350,305]]
+    ];
+    courses.forEach(([heights,gaps],i)=>{LEVELS[i]=buildRoute(heights,i,gaps);});
+    LEVELS[4].stars[0].y = 460;
+    LEVELS[9].stars[0].y = 460;
+    LEVELS[10].stars[1].y = 475;
+  }
 
   function create(level = 0) {
     const index = clamp(Math.floor(Number(level) || 0), 0, LEVELS.length - 1);
@@ -147,5 +169,5 @@
     progress.stars[s.level] = Math.max(progress.stars[s.level], s.collected.length);
     progress.times[s.level] = Math.min(progress.times[s.level] || Infinity, s.time);
   }
-  return { HEIGHT, STEP, REACH, RADIUS, LEVELS, create, start, candidate, hold, stopInput, pause, resume, step, hazardPosition, readProgress, record };
+  return { expertCourse, HEIGHT, STEP, REACH, RADIUS, LEVELS, create, start, candidate, hold, stopInput, pause, resume, step, hazardPosition, readProgress, record };
 });

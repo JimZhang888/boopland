@@ -1,0 +1,18 @@
+button.trial-help { position: relative; overflow: visible; }
+.trial-mark {
+  pointer-events: none; position: absolute; z-index: 1; right: -2px; bottom: -2px;
+  display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%;
+  font: bold 11px/1 system-ui; color: #624624; background: #ffdc89;
+  box-shadow: 0 0 0 1px #fffcf3;
+}
+.trial-mark.active { color: white; background: #357763; }
+section.trial-card {
+  box-sizing: border-box; margin: 8px auto; padding: 8px 10px; width: 100%;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  border: 1px dashed #ae9162; border-radius: 10px; background: #fff5db;
+  font: 14px/1.45 system-ui,sans-serif; color: #554634; text-align: left;
+  white-space: normal; overflow-wrap: anywhere;
+}
+section.trial-card > span { flex: 1 1 175px; font-size: 13px; }
+section.trial-card > a { padding: 6px 9px; background: #35685c; color: white; border-radius: 7px; font-weight: 600; text-decoration: none; }
+section.trial-card > a:focus-visible { outline: 3px solid #8c4e21; outline-offset: 2px; }

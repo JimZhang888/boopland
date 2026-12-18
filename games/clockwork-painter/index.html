@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="clockwork-painter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="clockwork-painter.title">发条小画家</title>
+<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="studio.css">
+<main>
+<header>
+ <a href="../../games.html" id="home" data-i18n-label="common.back"><span aria-hidden="true">←</span><small data-i18n="common.back">返回大厅</small></a>
+ <h1 data-i18n="clockwork-painter.title">发条小画家</h1>
+ <nav><button id="levels"></button><button id="gallery"></button><button id="help"></button></nav>
+</header>
+<section id="paper">
+ <div class="caption"><button id="stage"></button><span id="meter"></span><button id="tip"></button></div>
+ <div id="drawing">
+  <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+ </div>
+ <div id="status" role="status"></div>
+</section>
+<section id="desk">
+ <div class="caption" id="bar"><span id="counter"></span><button id="undo"></button><button id="clear"></button><button id="erase"></button></div>
+ <div id="tape"></div>
+ <div id="tools"></div>
+ <div id="player">
+  <button id="reset"></button><button id="step"></button><button id="speed"></button><button id="play"></button>
+ </div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="head"><div id="top"><h2 id="head"></h2><button id="close">×</button></div><div id="body"></div></dialog>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+ <g id="bot" stroke="#714f39" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-17-3l-4 16h14l3-11 7 1 2 10h14l-3-17" fill="#6e9081"/>
+  <path d="M-15-18l-3 20 34 1-1-23" fill="#93cabc"/>
+  <path d="M-15-17l-16 12 11 1 8-7 17 2 11-8Z" fill="#e57856"/>
+  <g transform="rotate(6 0 -30)">
+   <path d="M-4-45v-8C-23-46-18-75-1-60 16-75 24-48 4-53v8" fill="#efb04d"/>
+   <path d="M-10-58h1m16 0h2" stroke="#fff6d9" stroke-width="4"/>
+   <path d="M-29-31Q-29-47-18-46L15-48Q29-48 28-34V-22Q28-12 15-12L-19-11Q-30-12-29-31" fill="#fac365"/>
+   <rect x="-20" y="-41" rx="8" width="43" height="25" fill="#fff1cd" stroke-width="1.8"/>
+   <path d="M-9-30v2m23-3v2" stroke-width="5"/>
+   <path d="M0-26q3 4 7 0M-29-31v7" fill="none"/>
+   <path d="M-14-24h3m27-1h2" stroke="#efab88" stroke-width="3"/>
+  </g>
+  <path d="M16-13l10 4 3-6" fill="none" stroke-width="6"/>
+  <path d="M25 5l-1-11 10-24 8 3-10 25Z" fill="currentColor"/>
+  <path d="M26 3l1-7 5 2zm1-21q9-1 7 6l-8 2-4-3Z" fill="#ffdb91"/>
+ </g>
+</defs>
+</svg>
+<script src="../../i18n.js"></script>
+<script src="locale.js"></script>
+<script src="engine.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;padding:max(5px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));font:16px/1.33 system-ui,sans-serif;color:#384941}
+main{width:min(100%,530px);height:100%;max-height:940px;display:grid;grid-template:'top' auto 'map' minmax(0,1fr) 'actions' auto/100%;gap:10px;min-height:0}
+header,.head,#bar,#clues,#slots,#roster{display:flex;gap:6px;align-items:center;justify-content:space-between}
+header{grid-area:top}
+h1,h2{font:600 clamp(19px,4.9vw,25px)/1.08 var(--paper-title);margin:0}
+h1{flex:1;text-align:left}
+a,button{color:inherit;background-color:#fffaf0;border:1px solid #c6bea8;border-radius:14px 12px 15px 13px;min-width:44px;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:5px;font-family:inherit;font-size:15px;line-height:1.2;font-weight:600;cursor:pointer;padding:4px;box-shadow:0 2px #94653416;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{margin-left:-4px}a,#help{box-shadow:none;background:none;border:none;font-size:24px}
+button:disabled{opacity:.48;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #a76040;outline-offset:-2px}
+header svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#levels{padding:5px 10px;font:600 14px system-ui;color:#426054}
+#meadow{grid-area:map;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;container-type:size}
+#board{width:100%;max-width:100cqh;aspect-ratio:1;position:relative;border-radius:6% 4% 5% 4%;background:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 48% 45%,#fcfff9,#dfedf0 88%);box-shadow:inset 0 0 0 1.2px #86a6a5,0 5px 10px #6b79681f;isolation:isolate}
+#board>svg{width:100%;height:100%;position:absolute}
+#board button{position:absolute;aspect-ratio:1;width:14.25%;min-width:0;min-height:0;transform:translate(-50%,-50%);border:0;box-shadow:none;border-radius:50%;background:none;padding:0}
+#board .cross::after{content:'';display:block;position:absolute;inset:14%;border-radius:50%;border:1px solid #88a5a5;background:#fcf8ec;z-index:-1;box-shadow:0 2px #7e806f33}
+#board .cross.current::after{border:2px solid #b66e30;background:#fff0bb;outline:3px solid #fdd87155}
+#board .cross{font:700 clamp(12px,3cqh,19px) system-ui;color:#3d5d61}
+#board .animal svg{width:97%;height:97%}
+#board .animal.selected{opacity:.53}
+#board .animal.clued{background:#fff2c8}
+#board.playing button{opacity:.18}
+.actor{position:absolute;width:14%;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 2px #58452335)}
+.actor svg{display:block;width:100%}
+#paper{grid-area:actions;display:grid;gap:10px;min-height:0;align-content:center}
+#clues{gap:1px;background:#fffcf4;border:1px solid #cbbd9e;border-radius:14px;box-shadow:0 2px #71573815}
+#clues button{border:0;box-shadow:none;background:none;color:#527169;font-size:26px;align-self:stretch}
+#clues #evidence{flex:1;min-width:0;display:grid;gap:3px;font-size:15px;line-height:1.24;color:#314c48;min-height:70px;padding:5px 0;overflow-wrap:anywhere}
+#tag{font-size:12px;color:#895936;letter-spacing:.4px}
+#note{color:#4c5849;text-align:center;font-size:14px;line-height:1.25;min-height:2.5em;display:grid;place-items:center;overflow-wrap:anywhere}
+#note.bad{color:#a7442f}
+#slots,#roster{justify-content:center;gap:5px}
+#slots button,#roster button{position:relative;min-width:0;flex:1;max-width:84px;height:clamp(48px,8vh,69px);padding:1px}
+#slots button{background:#fcfaf1aa;border:1.5px dashed #a7aca2;color:#76674f;font:500 17px Georgia,serif;box-shadow:none}
+#slots button.full{background:#eef4e3;border:1px solid #95a280;touch-action:none;user-select:none;cursor:grab}
+#slots button.moving{opacity:.55;cursor:grabbing}
+#slots button.drop{background:#ffecb7;outline:2px solid #b77422}
+#slots button:first-child:not(.full),#slots .emptyNext{background:#fff0d3;border-color:#bf8858}
+#slots svg,#roster svg{width:100%;height:100%;pointer-events:none}
+#slots .sup{position:absolute;top:-3px;left:-3px;background:#587263;color:#fff;border-radius:50%;font:600 11px/17px system-ui;width:17px}
+#roster .used{opacity:.36;box-shadow:none}
+#roster .mark{box-shadow:inset 0 0 0 2px #bf733f}
+#bar button{padding:5px 9px;min-height:46px}
+#bar #undo,#bar #reset{font-size:24px}
+#check{flex:2}#hint{flex:1}
+dialog{width:min(430px,95vw);padding:0;border-width:1px;border-radius:16px;color:inherit;max-height:94dvh}
+.sheet{padding:13px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(94dvh - 2px);gap:9px}
+.head{padding-left:6px}#close{font-size:25px}
+#details{overflow:auto;overscroll-behavior:contain;line-height:1.5;padding:3px}
+#details p{margin:4px 0 12px}
+#details button{margin:2px 0;width:100%;padding:6px}
+#details .grid{display:grid;gap:5px;grid-template-columns:repeat(6,1fr);margin:8px 0}
+#details .grid button{display:grid;min-width:0;gap:0;font-size:15px;margin:0;padding:4px 0}
+.grid small{font-size:10px;color:#a3682e}
+#details .current{background:#e5eddb;border-color:#728962}
+#details .contradiction{background:#ffefe8;color:#8b4026;border-color:#b56a45}
+.ribbon{text-align:center;font-size:35px;color:#b56a25}
+@media(max-height:690px){main,#paper{gap:5px}#note{font-size:13px}#slots button,#roster button{height:45px}#clues #evidence{font-size:13px;min-height:57px}#bar button{min-height:44px}}
+@media(max-width:370px){header{gap:2px}#levels{padding:4px;font-size:12px}h1{font-size:17px}#bar{gap:4px}#bar button{padding:4px;font-size:13px}#slots,#roster{gap:3px}}
+@media(orientation:landscape) and (max-height:650px),(min-width:875px){
+ main{width:min(100%,1100px);max-height:780px;grid-template:'top top' auto 'map actions' minmax(0,1fr)/minmax(0,1.25fr) minmax(285px,1fr);column-gap:clamp(8px,2vw,28px)}
+ #paper{align-self:center;gap:clamp(7px,2.3vh,22px)}
+ #slots button,#roster button{height:clamp(44px,10vh,76px)}
+}
+@media(orientation:landscape) and (max-height:395px){
+ main,#paper{gap:3px} #paper{align-self:center}#bar{gap:4px}#bar button{padding:2px 4px;font-size:13px}
+ #clues #evidence{font-size:12px;min-height:49px;padding:2px 0;gap:1px}
+ #note{font-size:12px}#tag{font-size:11px}
+}

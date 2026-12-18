@@ -1,11 +1,22 @@
 (() => {
   'use strict';
+  PaperTrial.mount(document.getElementById('help-content'),'pool');
   GamePace.mount(document.getElementById('help-content'));
   const E=PaperBilliards,$=id=>document.getElementById(id),t=(key,values)=>BooplandI18n.t('billiards.'+key,values);
-  const scene=new BilliardsScene.Scene($('game')),saveKey='boopland-paper-billiards-v1';
+  const scene=new BilliardsScene.Scene($('game')),saveKey='boopland-paper-billiards-v1' + PaperTrial.suffix;
   scene.resize();
   function rack(mode) {
     const game=E.create(mode);
+    if(PaperTrial.active && mode==='solo'){
+      // Keep ball numbers for the tray. One target per lane, clear of the cushions.
+      const rng=PaperTrial.random();
+      for(const b of game.balls.slice(1)){
+        b.active=b.n<=6;
+        if(!b.active)continue;
+        b.x=375+((b.n-1)%3)*180+rng()*115;
+        b.y=(b.n<=3?135:330)+rng()*135;
+      }
+    }
     // Place the numbered faces upright for the player before the opening break.
     if(scene.rotated) for(const b of game.balls) b.orientation=[Math.SQRT1_2,0,0,-Math.SQRT1_2];
     return game;
@@ -50,7 +61,9 @@
   function setTip(side=0,high=0) { tip=E.limitTip(side,high);showTip();dirty=true; }
   function sync() {
     setText('pots',state.potted.length);setText('shots',state.shots);setText('best',best??'—');
-    setText('mode-caption',state.mode==='solo'?t('soloCaption'):t('versusCaption',{player:state.player+1,group:groupName()}));
+    const drill=PaperTrial.active && state.mode==='solo';
+    $('pots').nextElementSibling.textContent=drill?'/6':'/15';
+    setText('mode-caption',state.mode==='solo'?(drill?'★ 6':t('soloCaption')):t('versusCaption',{player:state.player+1,group:groupName()}));
     const reason=state.reason==='aim'?'aimState':state.reason;
     const values={count:state.lastPots.length,player:state.player+1,group:groupName()};
     if(state.phase!=='over')setStatus(t(paused?'paused':reason,values));
@@ -71,9 +84,9 @@
     $('sound-mark').setAttribute('d',sound?'M16 8q5 4 0 8m3-12q8 8 0 16':'m16 9 5 6m0-6-5 6');
     document.querySelector('.back').title=BooplandI18n.t('common.back');
     const tray=$('ball-tray');if(!tray.children.length) for(let n=1;n<=15;n++){const el=document.createElement('span');el.className='mini-ball'+(n>8?' stripe':'');el.style.setProperty('--ball',BilliardsScene.COLORS[n]);el.dataset.number=n;const label=document.createElement('span');label.textContent=n;el.append(label);tray.append(el);}
-    for(const el of tray.children) {const n=Number(el.dataset.number);el.classList.toggle('out',state.potted.includes(n));el.style.outline=state.mode==='versus'&&state.groups[state.player]&&E.group(n)===state.groups[state.player]&&!state.potted.includes(n)?'1px solid #a48a52':'none';el.style.outlineOffset='2px';}
+    for(const el of tray.children) {const n=Number(el.dataset.number);el.classList.toggle('out',state.potted.includes(n)||(drill&&n>6));el.style.outline=state.mode==='versus'&&state.groups[state.player]&&E.group(n)===state.groups[state.player]&&!state.potted.includes(n)?'1px solid #a48a52':'none';el.style.outlineOffset='2px';}
     if(state.phase==='over'&&!handledResult) {
-      handledResult=true;newRecord=state.mode==='solo'&&(best===null||state.shots<best);
+      handledResult=true;if(drill)PaperTrial.win();newRecord=state.mode==='solo'&&(best===null||state.shots<best);
       if(newRecord) {best=state.shots;saveFailed=!save();setText('best',best);}
     }
     const overlay=paused||state.phase==='over';$('overlay').hidden=!overlay;

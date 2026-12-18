@@ -74,3 +74,30 @@ test('lobby entry is unique and every local page resource exists', () => {
   for(const [,url]of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(url.startsWith('./')||url.startsWith('../'))assert.ok(fs.existsSync(path.resolve(__dirname,url.split(/[?#]/, 1)[0])),url);}
 });
 module.exports={solutions,play};
+
+// Use a temporary course so the original course remains intact in the other tests.
+test('expert course can be cleared through player input', () => {
+  const backup = E.LEVELS.slice();
+  try {
+    E.expertCourse();
+    const solutions = [
+      [[0, 0]],
+      [[0, 0], [0.46, 1]],
+      [[0, 1], [0.44, 0]],
+      [[0.69, 0]],
+      [[0, 0], [0.42, 1]],
+      [[0, 2], [0, 1], [0.46, 0]],
+      [[0, 0], [2.55, "pop"]],
+      [[0, 0], [1.68, "pop"]],
+      [[0, 0], [0.49, 1]],
+      [[0, 0], [0.47, 1], [3.2, "pop"]],
+      [[0.7, 0]],
+      [[0, 2], [0, 0], [0.51, 1]]
+    ];
+    assert.equal(solutions.length, E.LEVELS.length);
+    solutions.forEach((inputs,i) => {
+      try { const state=play(i, inputs); assert.equal(state.status, 'won'); assert.equal(E.score(state),3); }
+      catch (e) { throw new Error('Stage '+(i+1)+': '+e.message); }
+    });
+  } finally { E.LEVELS.splice(0, E.LEVELS.length, ...backup); }
+});

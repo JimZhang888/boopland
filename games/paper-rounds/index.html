@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="zh-CN" data-i18n-scope="paperRounds">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>纸弹对决</title>
-<script src="../../game-loader.js?v=1" data-scripts="4"></script><script defer src="../../analytics.js"></script></head>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script><script defer src="../../analytics.js"></script>  <link rel="stylesheet" href="../../assets/paper-trial.css">
+</head>
 <body>
 <link rel="stylesheet" href="style.css">
 <main class="shell">
-  <header class="topbar"><a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a><span class="brand" data-i18n="paperRounds.title">纸弹对决</span><button id="help" data-i18n="paperRounds.help">玩法</button><button id="pause" data-i18n="paperRounds.pause">暂停</button></header>
+  <header class="topbar"><a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a><span class="brand" data-i18n="paperRounds.title">纸弹对决</span><button id="help"><span data-i18n="paperRounds.help">玩法</span></button><button id="pause" data-i18n="paperRounds.pause">暂停</button></header>
   <section class="matchbar"><button id="journey"><span id="mode-label"></span> <span id="level-label"></span></button><span id="turn-label"></span><button id="restart" data-i18n="paperRounds.restart">重开</button></section>
   <section class="table">
     <div class="duel">
@@ -28,5 +29,6 @@
   </section>
 </main>
 <dialog id="modal" aria-labelledby="modal-title"><div class="dialog-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="close" data-i18n="paperRounds.close">关闭</button></div><div class="dialog-head"><h1 id="modal-title"></h1></div><div id="modal-body"></div><div id="modal-actions"></div></dialog>
-<script src="../../i18n.js"></script><script src="locales.js"></script><script src="engine.js"></script><script src="app.js"></script>
+<script src="../../i18n.js"></script><script src="locales.js"></script><script src="engine.js"></script><script data-mode="extra" src="../../assets/paper-trial.js"></script>
+  <script src="app.js"></script>
 </body></html>

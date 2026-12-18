@@ -1,9 +1,11 @@
 (() => {
   'use strict';
+  PaperTrial.mount(document.getElementById('help-content'),'hook');
   GamePace.mount(document.getElementById('help-content'));
   const E = PaperHook, I = BooplandI18n, $ = id => document.getElementById(id);
+  if (PaperTrial.active) E.expertCourse();
   const t = (key, values) => I.t('paperHook.' + key, values);
-  const storageKey = 'boopland-paper-hook-v1';
+  const storageKey = 'boopland-paper-hook-v1' + PaperTrial.suffix;
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Play normally when storage is unavailable. */ } };
   let progress = E.readProgress(read(storageKey));

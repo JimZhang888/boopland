@@ -1,0 +1,38 @@
+{
+  "title": "发条小画家",
+  "description": "给发条机器人排指令，沿虚线画出小兔和花朵。试试镜像和双机接力，用更短的程序完成 80 幅画。",
+  "category": "益智",
+  "path": "./games/clockwork-painter/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/clockwork-painter/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Clockwork Painter",
+      "description": "Program a wind-up robot to draw bunnies and flowers. Mirror strokes and switch robots to solve 80 puzzles in fewer commands."
+    },
+    "ja": {
+      "title": "ぜんまい画家",
+      "description": "ぜんまいロボに命令してウサギや花を描こう。鏡映や交代を使い、80枚の絵を短い手順で完成。"
+    },
+    "ko": {
+      "title": "태엽 화가",
+      "description": "태엽 로봇에게 명령을 내려 토끼와 꽃을 그려요. 대칭과 교대로 80점의 그림을 짧은 명령으로 완성하세요."
+    },
+    "fr": {
+      "title": "Peintre à ressort",
+      "description": "Programme un robot à ressort pour tracer lapins et fleurs. Alterne les robots et joue avec le miroir dans 80 défis."
+    },
+    "de": {
+      "title": "Aufziehmaler",
+      "description": "Lass einen Aufziehroboter Hasen und Blumen malen. Nutze Spiegelungen und Roboterwechsel für kurze Lösungen in 80 Rätseln."
+    },
+    "es": {
+      "title": "Pintor de cuerda",
+      "description": "Programa un robot de cuerda para dibujar conejos y flores. Usa reflejos y relevos para resolver 80 retos con menos órdenes."
+    },
+    "pt-BR": {
+      "title": "Pintor de corda",
+      "description": "Programe um robô de corda para desenhar coelhos e flores. Use reflexos e trocas de robô em 80 desafios."
+    }
+  }
+}

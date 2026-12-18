@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+<defs>
+ <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".104 .14" numOctaves="3" result="p"/>
+  <feDisplacementMap in="SourceGraphic" in2="p" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch"/>
+ <feColorMatrix type="saturate" values="0"/></filter>
+ <linearGradient id="sun" x2=".28" y2="1">
+  <stop stop-color="#ffe7a0"/><stop offset=".55" stop-color="#fac363"/><stop offset="1" stop-color="#e09b44"/>
+ </linearGradient>
+ <linearGradient id="teal" x2=".3" y2="1">
+  <stop stop-color="#b4d7bf"/><stop offset=".6" stop-color="#88bcab"/><stop offset="1" stop-color="#60968c"/>
+ </linearGradient>
+ <linearGradient id="face" x2=".22" y2="1">
+  <stop stop-color="#fee1ac"/><stop offset=".32" stop-color="#ffefce"/><stop offset="1" stop-color="#fff6dc"/>
+ </linearGradient>
+ <pattern id="dot" width="36" height="36" x="4" y="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" fill="#c3af8a"/></pattern>
+</defs>
+<rect width="640" height="420" fill="#fff5e2"/>
+<g stroke-linejoin="round" stroke-linecap="round" filter="url(#pencil)">
+ <path d="M309 118H566V366H309Z" fill="url(#dot)" opacity=".6"/>
+ <path d="M103 331q25-21 167-16t37 17q-148 19-204-1" fill="#bf9064" opacity=".18"/>
+ <path d="M137 330q50 6 75-4m36 4 50-6m-188 7 68-2" stroke="#b18154" opacity=".35" fill="none" stroke-width="3"/>
+ <!-- Wax pencil path and guide on a 36 unit dot grid -->
+ <g fill="none" stroke="#ca5145">
+  <path d="M332 274V202H368V166H404V202H440" stroke-width="8" stroke-dasharray="8 12" opacity=".6"/>
+  <path d="M332 274H368V310H404V346H440V310H476V274H512V202H476V166H440V202" stroke-width="11"/>
+  <path d="M334 272L371 274V308L404 309V344L439 345V307L475 309V273L511 271V202H475V165L442 167V200" stroke="#ee8062" stroke-width="6"/>
+  <path d="M365 315L385 314M436 318V343M482 277L509 278M507 205V261M448 163H470" stroke-width="1.4" opacity=".8"/>
+ </g>
+ <g stroke="#805b42" stroke-width="2.4" fill="url(#sun)">
+  <!-- brass limbs, turned out boots -->
+  <path d="M226 267L254 307L272 297L246 255Z" fill="#b08a65"/>
+  <path d="M245 283q-5 6 2 13l24-11-8-12z"/>
+  <path d="M244 322l3-20q14-19 28-8l14 10q10 8 2 16-26 8-47 2" fill="url(#teal)"/>
+  <path d="M245 316q25 3 48-4l1 9q-25 9-50 4z" fill="#917961"/>
+  <path d="M170 259l-3 49 19 4 9-51" fill="#be9c73"/>
+  <path d="M163 286l28 6 1 8-31-7z"/>
+  <path d="M144 326q-2-24 24-28 20-2 24 11l3 15q-22 9-51 2" fill="url(#teal)"/>
+  <path d="M144 320q26 5 50-2l1 9q-30 9-51 0Z" fill="#917961"/>
+  <path d="M148 315q4-10 18-11m106-4 9 5" stroke="#ecf4d8" fill="none" stroke-width="4"/>
+  <path d="M162 216q6-17 31-19l41-10 27 67q4 15-14 20l-62 9q-24 1-25-13Z" fill="url(#teal)"/>
+  <path d="M187 221q11 22 10 53M166 260l7 11m-5-16 12 18m-5-18 11 16" stroke-width="1.5" opacity=".5" fill="none"/>
+  <path d="M201 239l44-9 5 29-42 8z" fill="#ffe9b9"/>
+  <path d="M211 244l30-5m-25 18-5-8m12 6-6-8m13 7-6-8" fill="none" stroke="#bd864a"/>
+  <!-- mitten and painter's kerchief -->
+  <path d="M165 221q-13 3-26 17l-18 18 13 13 39-29" fill="#b69670"/>
+  <path d="M147 226l16 18-8 8-17-17Z"/>
+  <path d="M126 249q-19 1-21 20l5 11q8 4 11-6-2-12 8-9l4 6q9 2 9-6-2-11-16-16"/>
+  <path d="M156 186l-29 42 30-7-6 15q20-3 30-30Z" fill="#e77e5b"/>
+  <path d="M156 196q14 32 68 22l33-16-8-25Z" fill="#d97454"/>
+  <path d="M172 206q34 12 54 1" stroke="#ffbf86" fill="none"/>
+  <!-- winding key -->
+  <g transform="rotate(11 201 157)">
+   <path d="M182 104l1-29q-31 13-32-13c-1-21 24-27 38-9 7-21 36-15 38 5 2 18-14 24-29 16v30Z"/>
+   <path d="M178 61c-8-13-23 2-12 9 8 5 14-4 12-9m23-3c1-11 17-10 15 2-1 10-17 9-15-2" fill="#fcf2df"/>
+   <path d="M157 56q7-14 22-6m21-2q9-7 17 0" stroke="#ffeab1" fill="none"/>
+   <path d="M166 94l2-10h38l1 15Z" fill="#bf8e5f"/>
+   <!-- enameled head -->
+   <path d="M111 130q1-33 34-37l96-4q35-1 42 31l3 43q1 33-32 38l-106 5q-35 1-38-35z"/>
+   <path d="M168 95q-25 6-24 36l3 42q3 26 22 30" fill="none" opacity=".42"/>
+   <path d="M116 133Q117 104 145 101L245 95" stroke="#fff0b0" stroke-width="5" fill="none"/>
+   <path d="M161 135q-1-24 21-26l66-4q22 0 23 21l2 32q0 23-21 25l-67 4q-22 1-23-19Z" fill="url(#face)"/>
+   <path d="M165 137q0-19 20-22l62-5q18-1 21 13" stroke="#d2a368" stroke-width="3" fill="none"/>
+   <g fill="#5b4135" stroke-width="1.4">
+    <ellipse cx="200" cy="149" rx="6.5" ry="9"/><ellipse cx="250" cy="145" rx="6" ry="9"/>
+    <path d="M219 157q8 9 15-2" fill="none" stroke-width="3.4"/>
+   </g>
+   <path d="M199 145h1m49-4h1" stroke="#fff4d8" stroke-width="3.5"/>
+   <path d="M181 165l11-2m61-4 8-1" stroke="#eea282" stroke-width="8" opacity=".8"/>
+   <path d="M122 142l-12-1q-22 4-17 24 3 18 22 16l12-1Z" fill="#b69268"/>
+   <ellipse cx="122" cy="161" rx="15" ry="20"/><ellipse cx="121" cy="161" rx="6" ry="8" fill="#c18a52"/>
+   <path d="M119 163l4-5m9 29 6 8m0-10 8 11m-4-15 10 14" stroke-width="1.5"/>
+  </g>
+  <!-- working arm -->
+  <path d="M249 211l26-16 30 1 12-21 14 8-15 30-52 8Z" fill="#b59777"/>
+  <path d="M268 194l4 26 12-3-3-25Z"/>
+  <circle cx="309" cy="204" r="13"/><circle cx="309" cy="204" r="5" fill="#c9985e"/>
+  <path d="M314 173q10-20 32-10l10 10-19 21-16-4Z"/>
+  <g transform="translate(332 274) rotate(14)">
+   <path d="M0 0l-14-44V-164q12-9 27 0v125Z" fill="#f6c98e"/>
+   <path d="M-14-45V-164q12-9 27 0v125q-3-11-8-3-6-11-13-2z" fill="#e26d53"/>
+   <path d="M-9-156l1 108" stroke="#ffb289" stroke-width="6"/><path d="M6-148V-49" stroke="#be4b3f" stroke-width="5"/>
+   <path d="M-5-14q5-6 10-1L0 0Z" fill="#cb463c"/>
+   <path d="M-15-145v-10q13-6 29 0v10Q1-151-15-145" fill="#ffe4ae"/>
+  </g>
+  <path d="M323 172q20-9 32 1 6 8-3 13-25 2-17 12-10 1-15-8" />
+  <path d="M329 175q15-4 21 0" stroke="#fff2b7" stroke-width="3" fill="none"/>
+ </g>
+ <path d="M306 268l-13-4m20 18-13 5m24 5-3 12" stroke="#db994a" stroke-width="4" fill="none"/>
+</g>
+<rect width="640" height="420" filter="url(#grain)" opacity=".09" style="mix-blend-mode:multiply"/>
+</svg>

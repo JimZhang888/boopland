@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="southbound">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="southbound.title">候鸟南飞</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="flock.css">
+<svg id="colors" width="0" height="0" aria-hidden="true"></svg>
+<main>
+<header class="topbar">
+<a id="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"></a>
+<h1 data-i18n="southbound.title"></h1>
+<button id="log" data-i18n-label="southbound.log" data-i18n-title="southbound.log"></button>
+<button id="guide" data-i18n-label="southbound.guide" data-i18n-title="southbound.guide"></button>
+</header>
+<section id="field">
+<div id="breeze"></div>
+<div id="formation"></div>
+</section>
+<aside>
+<div id="progress"><div id="status"></div><div id="track"></div></div>
+<div id="skies"></div>
+<div id="hints" role="status"></div>
+<div id="actions">
+<button id="meal"></button>
+<button id="up"></button>
+<button id="aid"></button>
+</div>
+<button id="go" class="primary"></button>
+</aside>
+</main>
+<dialog aria-labelledby="heading">
+<div id="bar"><h2 id="heading"></h2><button id="close" data-i18n-label="southbound.close"></button></div>
+<div id="page"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="flight.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

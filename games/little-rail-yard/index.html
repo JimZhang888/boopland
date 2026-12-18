@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="little-rail-yard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">小小编组站</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="game.css">
+<svg id="art" width="0" height="0" aria-hidden="true" style="position:absolute"></svg>
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M11 4L3 12 11 20M3 12H21"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<button id="help" data-i18n-label="help" data-i18n-title="help">?</button>
+</header>
+<section id="ticket">
+<div class="row"><button id="levels"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span id="index"></span></button>
+<div id="stats"></div></div>
+<div id="order"></div>
+</section>
+<div id="station"><svg xmlns="http://www.w3.org/2000/svg" id="yard" data-i18n-label="title"></svg><div id="targets"></div></div>
+<div id="controls">
+<div id="guide" role="status"></div>
+<div class="dispatch"><div id="actions"></div><button id="go" class="primary" data-i18n="go"></button></div>
+<footer>
+<button id="undo"><svg viewBox="0 0 24 24"><path d="M9 4L3 10 9 16M4 10Q22 5 21 20"/></svg><span data-i18n="undo"></span></button>
+<button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17C9 14 5 14 5 8A7 7 0 0 1 19 8C19 14 15 14 15 17ZM10 21H14"/></svg><span data-i18n="hint"></span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4V10H9M4 9A9 9 0 1 1 5 18"/></svg><span data-i18n="reset"></span></button>
+<button id="replay"><svg viewBox="0 0 24 24"><path d="M4 4V20M9 4L21 12 9 20Z"/></svg><span data-i18n="replay"></span></button>
+</footer>
+</div>
+</main>
+<dialog aria-labelledby="sheetTitle"><div id="sheet"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="locales.js"></script>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

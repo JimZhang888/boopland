@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="bonsai">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="bonsai.title">一树四季</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="garden.css">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-back" viewBox="0 0 28 28"><path d="M25 14 Q14 13 4 14 M12 5L3 14 12 23"/></symbol>
+  <symbol id="i-book" viewBox="0 0 28 28">
+    <path fill="#f4dfb5" d="M5 4L23 3Q25 3 25 6L24 23 5 24Z"/><path d="M7 5L7 23 M3 9L8 9M3 14L8 14M3 19L8 19 M12 19L18 12"/>
+    <path fill="#849956" d="M13 16Q10 10 21 8Q21 18 13 16Z"/>
+  </symbol>
+  <symbol id="i-undo" viewBox="0 0 28 28"><path d="M4 5L4 14L13 13M5 13C10 0 29 7 23 19Q20 25 12 23"/></symbol>
+  <symbol id="i-light" viewBox="0 0 28 28">
+    <path fill="#f6c369" d="M7 14C7 5 21 4 21 14C21 24 6 23 7 14Z"/><path d="M14 1V4 M14 24V27 M1 14H4 M24 14H27 M4 4L7 7 M21 21L24 24 M4 24L7 21 M21 7L24 4"/>
+    <path stroke="#fff9d8" d="M10 13Q10 11 13 10"/>
+  </symbol>
+  <symbol id="i-cut" viewBox="0 0 28 28">
+    <path fill="#d5dcd3" d="M10 19L23 2Q23 9 12 19ZM18 19L5 2Q5 9 16 19Z"/>
+    <path d="M11 19C7 16 1 20 5 25C10 29 14 22 11 19ZM17 19C21 16 27 20 23 25C18 29 14 22 17 19Z" fill="#e9a58a"/>
+    <circle fill="#ffcf69" cx="14" cy="13" r="1.7"/>
+  </symbol>
+  <symbol id="i-wire" viewBox="0 0 28 28">
+    <path d="M6 25Q23 19 14 11L8 3Q12 10 11 13Q12 19 6 25Z" fill="#b88a64"/>
+    <path d="M8 21Q5 17 14 19Q20 20 18 16Q17 14 10 15Q6 10 15 11Q21 7 11 8Q5 8 6 6" stroke="#b96a35" stroke-width="2.4"/>
+    <path fill="#97b96a" d="M12 6Q15 -1 22 2Q19 8 12 6Z"/>
+  </symbol>
+  <symbol id="i-grow" viewBox="0 0 28 28"><path d="M14 25Q14 13 16 10"/><path fill="#bfd692" d="M14 19Q12 8 2 11Q2 21 14 19ZM15 13Q12 2 26 2Q26 14 15 13Z"/><path d="M15 13L20 8M14 19L8 15"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 28 28"><path fill="#93bcb1" d="M3 11Q4 23 10 23H19Q25 21 25 11Z"/><path fill="#c1ded0" d="M2 8Q14 5 26 8V12Q14 16 2 12Z"/><path d="M6 9Q13 11 22 9 M10 20Q14 21 18 20"/></symbol>
+  <symbol id="i-save" viewBox="0 0 28 28"><path fill="#f4efe3" d="M3 7H9L11 4H17L19 7H25V23H3Z"/><circle cx="14" cy="15" r="5" fill="#acd6cd"/><path d="M20 10H22"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 28 28"><path d="M4 5L4 12L11 12 M5 10C11 -2 29 5 24 18Q20 29 7 22"/><path fill="#c1d3ac" d="M12 10V19L19 14Z"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 28 28"><path fill="#ffedc4" d="M6 4L23 3L22 21L5 23Z"/><path d="M9 9L20 8M9 13L18 12"/><circle cx="20" cy="20" r="4" fill="#db8b65"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 28 28"><path d="M10 6L18 14 10 22"/></symbol>
+</svg>
+<main>
+<header>
+  <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="bonsai.title"></h1>
+  <button id="help" data-i18n-label="bonsai.help" data-i18n-title="bonsai.help">?</button>
+  <button id="album" data-i18n-label="bonsai.album" data-i18n-title="bonsai.album"><svg><use href="#i-book"/></svg><span data-i18n="bonsai.album"></span></button>
+</header>
+<div id="status">
+  <button id="species"><span></span><small>⌄</small></button>
+  <strong id="date"></strong>
+  <button id="pot" data-i18n-label="bonsai.pot" data-i18n-title="bonsai.pot"><svg><use href="#i-pot"/></svg></button>
+  <button id="replay" data-i18n-label="bonsai.replay" data-i18n-title="bonsai.replay"><svg><use href="#i-replay"/></svg></button>
+  <button id="save" data-i18n-label="bonsai.save" data-i18n-title="bonsai.save"><svg><use href="#i-save"/></svg><span data-i18n="bonsai.save"></span></button>
+</div>
+<section id="stage">
+  <canvas id="tree" tabindex="0" data-i18n-label="bonsai.helpTree"></canvas>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <output id="toast" aria-live="polite" hidden></output>
+</section>
+<div id="desk">
+  <button id="task"><svg><use href="#i-paper"/></svg><span id="brief"></span><svg><use href="#i-arrow"/></svg></button>
+  <div id="controls"></div>
+  <div id="toolbar">
+    <button id="light"><svg><use href="#i-light"/></svg><span data-i18n="bonsai.light"></span></button>
+    <button id="cut"><svg><use href="#i-cut"/></svg><span data-i18n="bonsai.cut"></span></button>
+    <button id="wire"><svg><use href="#i-wire"/></svg><span data-i18n="bonsai.wire"></span></button>
+    <button id="undo"><svg><use href="#i-undo"/></svg><span data-i18n="bonsai.undo"></span></button>
+    <button id="grow" class="primary"><svg><use href="#i-grow"/></svg><span data-i18n="bonsai.grow"></span></button>
+  </div>
+</div>
+</main>
+<dialog aria-labelledby="headline">
+<div class="heading"><h2 id="headline"></h2><button id="close" data-i18n-label="bonsai.close">×</button></div>
+<section id="pages"></section>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="tree.js"></script>
+<script src="ink.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

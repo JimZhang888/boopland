@@ -1,0 +1,17 @@
+{
+  "title": "扎染小院",
+  "description": "折好布，扎上绳，滴几滴染料。解开看花纹，临摹 36 张样稿，或自由创作自己的方巾。",
+  "category": "休闲",
+  "path": "./games/tie-dye-yard/index.html",
+  "color": "#f8efdd",
+  "cover": "./games/tie-dye-yard/cover.svg",
+  "locales": {
+    "en": {"title":"Tie-Dye Yard","description":"Fold, tie and dye a square of cloth. Unwrap 36 patterns or make a scarf of your own."},
+    "ja": {"title":"絞り染めの庭","description":"布を折り、糸を結んで染めよう。36枚の見本に挑戦したり、自由にハンカチを作ったり。"},
+    "ko": {"title":"홀치기 염색 공방","description":"천을 접고 묶어 물들여요. 36가지 견본을 따라 하거나 나만의 손수건을 만들어 보세요."},
+    "fr": {"title":"Atelier tie-dye","description":"Pliez, nouez et teignez le tissu. Reproduisez 36 modèles ou créez votre propre foulard."},
+    "de": {"title":"Batikwerkstatt","description":"Falte, binde und färbe den Stoff. Probiere 36 Muster aus oder gestalte dein eigenes Tuch."},
+    "es": {"title":"Taller de teñido","description":"Dobla, ata y tiñe la tela. Reproduce 36 modelos o diseña tu propio pañuelo."},
+    "pt-BR": {"title":"Ateliê de tingir","description":"Dobre, amarre e tinja o tecido. Reproduza 36 modelos ou crie seu próprio lenço."}
+  }
+}

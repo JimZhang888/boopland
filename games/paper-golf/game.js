@@ -1,8 +1,10 @@
 (() => {
   'use strict';
+  PaperTrial.mount(document.getElementById('help-content'),'golf');
   GamePace.mount(document.getElementById('help-content'));
   const E=PaperGolf,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('paperGolf.'+key,values);
-  const storageKey='boopland-paper-golf-v1';let raw=null,persistent=true;
+  if (PaperTrial.active) E.expertCourse();
+  const storageKey='boopland-paper-golf-v1' + PaperTrial.suffix;let raw=null,persistent=true;
   try{raw=JSON.parse(localStorage.getItem(storageKey)||'null');}catch{persistent=false;}
   let save=E.cleanSave(raw),game=new E.Game(save.current),aim={angle:game.level.aim[0],power:game.level.aim[1]};
   const canvas=$('game'),scene=new PaperGolfScene(canvas,$('stage'));

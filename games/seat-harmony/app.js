@@ -1,8 +1,10 @@
 (() => {
   'use strict';
-  const E=window.SeatHarmony, levels=window.SeatHarmonyLevels, art=window.SeatHarmonyArt, I=window.BooplandI18n;
+  const E=window.SeatHarmony, levels=PaperTrial.active
+    ? window.SeatHarmonyLevels.map(l=>E.remix(l,PaperTrial.seed(l.id),PaperTrial.random(l.id)))
+    : window.SeatHarmonyLevels, art=window.SeatHarmonyArt, I=window.BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,values)=>I.t('seat-harmony.'+key,values), name=i=>t('p'+i);
-  const key='boopland-seat-harmony-v1';
+  const key='boopland-seat-harmony-v1' + PaperTrial.suffix;
   document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',art.icon(el.dataset.icon)));
   let raw=null, storageAvailable=true;
   try { raw=localStorage.getItem(key); } catch (_) { storageAvailable=false; }
@@ -125,7 +127,7 @@
   function performMove(person,to){
     if(E.move(level(),state(),person,to)){
       focused=person;selected=null;clearHint();
-      const won=E.markWin(progress,levels);persist();render();
+      const won=E.markWin(progress,levels);if(won)PaperTrial.win();persist();render();
       if(to!==null) $('seats').children[to].classList.add('arrived');
       if(won)showWin();
     }
@@ -148,6 +150,7 @@
       $('modal-actions').append(button(t('start'),closeDialog,'primary'));
       return;
     }
+    PaperTrial.mount($('modal-body'),'seats');
     const diagram=node('div',undefined,'guide-art');
     diagram.dataset.scene=String(level().scene);
     diagram.innerHTML=art.portrait(2)+'<span>→</span><span class="example-seat">'+art.portrait(2)+'<span class="status-dot">✓</span></span>';

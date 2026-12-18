@@ -170,6 +170,12 @@
     document.title=t('title');
     updateDescriptions();
   }
+  document.querySelector('[data-review]').onclick=()=>PaperReview.open({
+    cols:9, states:session.states, moves:session.moves, coord, name:pieceName,
+    side:turn=>t(turn==='r'?'red':'black'),
+    legal:s=>E.status(s).over?[]:E.legalMoves(s), apply:E.play,
+    mark:p=>p?'<span class="piece '+(p[0]==='r'?'red':'black')+'">'+glyphs[p]+'</span>':''
+  });
   function renderHistory(){
     const last=session.moves.at(-1);
     $('last-move').hidden=!last;

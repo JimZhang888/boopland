@@ -1,0 +1,17 @@
+{
+  "title": "巷口棒球社",
+  "description": "圈合拢时挥棒，放过坏球。挑战六位投手，冲全垒打，或靠安打和抢垒得分。",
+  "category": "动作",
+  "path": "./games/alley-baseball/index.html",
+  "color": "#f9efdc",
+  "cover": "./games/alley-baseball/cover.svg",
+  "locales": {
+    "en": {"title": "Alley Baseball", "description": "Swing as the rings meet. Face six pitchers, clear the fence or risk an extra base to score."},
+    "ja": {"title": "路地裏野球部", "description": "輪が重なったらスイング！6人の投手に挑み、本塁打や積極的な走塁で得点しよう。"},
+    "ko": {"title": "골목 야구단", "description": "원이 겹칠 때 스윙하세요. 여섯 투수를 상대로 홈런을 노리거나 과감한 주루로 득점하세요."},
+    "fr": {"title": "Baseball de quartier", "description": "Frappez quand les cercles se rejoignent. Affrontez six lanceurs et visez le circuit ou une base de plus."},
+    "de": {"title": "Hofbaseball", "description": "Schlag zu, wenn die Ringe sich decken. Spiele gegen sechs Werfer und versuche einen Homerun oder eine weitere Base."},
+    "es": {"title": "Béisbol de barrio", "description": "Batea al coincidir los aros. Enfréntate a seis lanzadores y busca el jonrón o arriesga una base más."},
+    "pt-BR": {"title": "Beisebol de rua", "description": "Rebata quando os anéis se juntarem. Enfrente seis arremessadores e tente um home run ou arrisque uma base extra."}
+  }
+}

@@ -664,3 +664,6 @@ dialog[data-kind="reference"] { width: min(660px, 96vw, 100dvh - 150px) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
+
+#moves.over-par {color:#a24d2b}
+#moves.daily-par {font-size:clamp(14px,3.7vmin,21px);white-space:nowrap}

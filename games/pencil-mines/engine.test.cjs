@@ -163,3 +163,16 @@ test('entry assets are local, lobby entry is unique, and all card translations e
   assert.ok(fs.existsSync(path.resolve(__dirname, '../..', entries[0].cover)));
   assert.equal(Object.keys(entries[0].locales).length, 7);
 });
+
+test('daily openings at all sizes are logically solvable, deterministic and unspoiled', () => {
+  for (const level of Object.keys(LEVELS)) for (let i=0;i<12;i++) {
+    const g = new Game(level), copy = new Game(level);
+    const seed = i || 12345;
+    assert.ok(g.logicalStart(seeded(seed)));
+    assert.ok(copy.logicalStart(seeded(seed)));
+    assert.deepEqual(g.cells,copy.cells);
+    assert.equal(g.flags,0);
+    assert.equal(g.status,'playing');
+    assert.ok(g.solveByLogic());
+  }
+});

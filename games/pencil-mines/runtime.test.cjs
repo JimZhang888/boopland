@@ -66,7 +66,7 @@ function harness(blockStorage = false) {
   let seed = 14;
   const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
   const context = vm.createContext({
-    document: doc, window: win, PencilMines: { Game: class extends Game { constructor() { super('easy', random); } } },
+    document: doc, window: win, PaperTrial: {active:false,suffix:"",mount(){},win(){}}, PencilMines: { Game: class extends Game { constructor() { super('easy', random); } } },
     performance: { now: () => now },
     setTimeout: (fn, ms) => schedule(fn, ms), clearTimeout: id => timers.delete(id),
     setInterval: (fn, ms) => schedule(fn, ms, true), clearInterval: id => timers.delete(id),

@@ -98,3 +98,21 @@ test('a line slide counts individual moves, rejects diagonals and can stop at th
     assert.equal(state.moves, 2*(size-1));
   }
 });
+
+test('daily move target can be reached by reversing the legal shuffle', () => {
+  for(const size of [3,4,5]) for(let seed=1;seed<=15;seed++) {
+    const random=seeded(seed), draws=[];
+    const game=E.create(size,()=>{ const r=random(); draws.push(r);return r; });
+    let blank=size*size-1, previous=-1;
+    const path=[];
+    for(const r of draws) {
+      const choices=E.neighbors(blank,size).filter(i=>i!==previous);
+      path.push(blank);
+      previous=blank;
+      blank=choices[Math.floor(r*choices.length)];
+    }
+    if(game.par>path.length)path.push(blank);
+    for(const i of path.reverse()) {if(game.won)break;assert.ok(E.move(game,i));}
+    assert.ok(game.won && game.moves<=game.par);
+  }
+});

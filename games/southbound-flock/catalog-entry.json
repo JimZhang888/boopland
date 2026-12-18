@@ -1,0 +1,17 @@
+{
+  "title": "候鸟南飞",
+  "description": "轮换领飞，借气流穿过风雨。沿途选好栖地，护送小雁一起飞到越冬地。",
+  "category": "策略",
+  "path": "./games/southbound-flock/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/southbound-flock/cover.svg",
+  "locales": {
+    "en": {"title":"Southbound Flock","description":"Trade the lead, ride the wind and pick a place to rest. Bring the gosling and the whole flock safely south."},
+    "ja": {"title":"渡り鳥の旅","description":"先頭を交代して気流に乗り、休憩地を選ぼう。ひなを守りながら、全員で冬の湖へ。"},
+    "ko": {"title":"남쪽으로 가는 기러기","description":"선두를 바꿔 기류를 타고 쉴 곳을 골라요. 아기 기러기와 함께 모두 무사히 겨울을 보낼 곳으로 날아가세요."},
+    "fr": {"title":"Cap au sud","description":"Relayez-vous en tête, planez et choisissez vos escales. Guidez les oies et leur petit jusqu’au lac pour l’hiver."},
+    "de": {"title":"Zug nach Süden","description":"Wechsle die Spitze, nutze Aufwinde und wähle Rastplätze. Bring das Küken und den ganzen Schwarm sicher zum Wintersee."},
+    "es": {"title":"Rumbo al sur","description":"Alterna el liderazgo, aprovecha el viento y elige dónde descansar. Guía al pequeño y a toda la bandada hacia el sur."},
+    "pt-BR": {"title":"Rumo ao sul","description":"Alterne a liderança, aproveite o vento e escolha onde descansar. Leve o filhote e todo o bando em segurança até o sul."}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title":"六面勇者",
+  "description":"看穿怪物的下一招，留下好骰，重掷其余。战后亲手换上新骰面，挑战九站远征。",
+  "category":"策略",
+  "path":"./games/six-face-hero/index.html",
+  "color":"#fcf2df",
+  "cover":"./games/six-face-hero/cover.svg",
+  "locales":{
+    "en":{"title":"Six-Faced Hero","description":"Read your foe, hold dice and reroll the rest. Fit new faces between battles on a nine-stop expedition."},
+    "ja":{"title":"六面の勇者","description":"敵の次の手を読み、出目を残して振り直そう。戦いの後はサイコロの面を付け替えて、全9戦を勝ち抜こう。"},
+    "ko":{"title":"여섯 면의 용사","description":"적의 다음 수를 읽고 원하는 주사위만 남겨 다시 굴리세요. 전투 후 주사위 면을 바꿔 9번의 전투에서 승리하세요."},
+    "fr":{"title":"Héros à six faces","description":"Anticipez le coup adverse, gardez vos dés et relancez les autres. Changez leurs faces pour gagner neuf combats."},
+    "de":{"title":"Würfelheld","description":"Lies den nächsten Zug des Gegners und würfle gezielt nach. Tausche Würfelseiten aus und meistere neun Kämpfe."},
+    "es":{"title":"Héroe de seis caras","description":"Anticipa al rival, guarda dados y vuelve a tirar el resto. Cambia sus caras para superar nueve combates."},
+    "pt-BR":{"title":"Herói de seis faces","description":"Preveja o golpe inimigo, guarde dados e role os demais. Troque as faces para vencer nove batalhas."}
+  }
+}

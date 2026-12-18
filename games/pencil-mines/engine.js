@@ -32,6 +32,44 @@
     valid(index) { return Number.isInteger(index) && index >= 0 && index < this.cells.length; }
     get finished() { return this.status === 'won' || this.status === 'lost'; }
     get totalSafe() { return this.cells.length - this.mines; }
+    // Generate against a shadow board. Only visible numbers justify deductions.
+    logicalStart(random) {
+      const center = (this.size / 2) * (this.size + 1);
+      const trial = new Game(this.level, random);
+      for (let attempt = 0; attempt < 256; attempt++) {
+        trial.reset();
+        trial.reveal(center);
+        if (trial.finished) continue;
+        const opening = trial.cells.map(cell => ({ ...cell }));
+        const count = trial.opened;
+        if (!trial.solveByLogic()) continue;
+        this.reset();
+        this.cells = opening;
+        this.opened = count;
+        this.status = 'playing';
+        return true;
+      }
+      return false;
+    }
+    solveByLogic() {
+      let changed;
+      do {
+        changed = false;
+        for (let i = 0; i < this.cells.length && !this.finished; i++) {
+          const cell = this.cells[i];
+          if (!cell.open || !cell.adjacent) continue;
+          const near = this.neighbors(i);
+          const missing = cell.adjacent - near.filter(j => this.cells[j].flag).length;
+          const closed = near.filter(j => !this.cells[j].flag && !this.cells[j].open);
+          if (!closed.length) continue;
+          if (missing === 0) this.uncover(closed);
+          else if (missing === closed.length) closed.forEach(j => this.toggleFlag(j));
+          else continue;
+          changed = true;
+        }
+      } while (changed && !this.finished);
+      return this.status === 'won';
+    }
     plant(first) {
       // The first tile and its complete neighborhood are always safe.
       const protectedCells = new Set([first, ...this.neighbors(first)]);

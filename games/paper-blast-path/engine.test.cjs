@@ -110,3 +110,19 @@ test('malformed, oversized and semantically corrupt saves safely start fresh',()
   corrupt(d=>d.room=999);corrupt(d=>d.seed=-1);corrupt(d=>d.visited=[0,23]);corrupt(d=>d.visited=[0,0]);corrupt(d=>d.checkpoint.x=Infinity);corrupt(d=>d.checkpoint.room=1);corrupt(d=>d.rooms[0].seals=['fake']);corrupt(d=>d.rooms[0].seals=['s0','s0']);corrupt(d=>d.rooms[0].cleared=true);corrupt(d=>d.rooms[1].stamp=true);corrupt(d=>d.won=true);corrupt(d=>d.frames=-1);corrupt(d=>d.deaths='NaN');
   for(const raw of bad){const l=E.load(raw);assert.equal(l.recovered,true);assert.equal(l.state.room,0);assert.equal(l.state.won,false);assert.equal(E.stats(l.state).seals,0);}
 });
+
+test('expert rooms require the stamp, grant one air placement and can all be cleared',()=>{
+  try {
+    E.ROOMS.forEach(r=>{r.expert=true;});
+    const leap=E.create();
+    runUntil(leap,{},()=>leap.player.grounded);
+    E.step(leap,{place:true}); E.step(leap,{blast:true});
+    runUntil(leap,{},()=>!leap.cooldown);
+    assert.ok(!leap.player.grounded && E.place(leap));
+    assert.ok(!E.canPlace(leap));
+    const s=E.create();
+    for(let i=0;i<24;i++)solveRoom(s,true);
+    assert.ok(s.won && E.stats(s).stamps===24);
+    assert.equal(E.load(E.save(s)).recovered,false);
+  } finally { E.ROOMS.forEach(r=>{delete r.expert;}); }
+});

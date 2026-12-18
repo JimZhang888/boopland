@@ -3,7 +3,19 @@
   'use strict';
   const E=window.SiegeEngine,I=window.BooplandI18n,$=id=>document.getElementById(id),t=(k,v)=>I.t('siege.'+k,v),sideName=side=>t(side==='p'?'player':side==='a'?'enemy':'neutral');
   let backend;try{backend=localStorage;}catch{backend={getItem(){throw Error('unavailable');},setItem(){throw Error('unavailable');}};}
-  const save=SiegeStorage.create(backend);let progress=save.read(),state=progress.state||E.create(0),selected=null,inspected=null,focusCell=27,aiTimer=null,fast=false,dialogKind=null,pendingAttack=null,finishedKey=null;
+  if (PaperTrial.active) {
+    // Preserve the road network, starts and capture sites.
+    for (const map of E.LEVELS) {
+      const roll = PaperTrial.random(map.id);
+      map.rows = map.rows.map((row, y) => [...row].map((tile, x) => {
+        if (!'.hf'.includes(tile) || x < 2 || x > 6 ||
+            map.sites.some(p => p.x === x && p.y === y)) return tile;
+        const r = roll();
+        return r < .16 ? 'f' : r < .30 ? 'h' : '.';
+      }).join(''));
+    }
+  }
+  const save=SiegeStorage.create(backend, PaperTrial.suffix);let progress=save.read(),state=progress.state||E.create(0),selected=null,inspected=null,focusCell=27,aiTimer=null,fast=false,dialogKind=null,pendingAttack=null,finishedKey=null;
   const terrainNames={'.':'grass',f:'forest',h:'hill','~':'water','=':'bridge','#':'rock'};
 
   const A=window.SiegeArt, dialog=$('dialog'), board=$('board');
@@ -110,6 +122,7 @@
   }
   function help(){
     const content=show('help',t('rulesTitle')),wrap=make('div',undefined,'rules');
+    PaperTrial.mount(content,'terrain');
     const table=make('table',undefined,'help-table'),head=make('tr');
     ['',t('move'),t('range'),t('ammo'),t('attackPower')].forEach(s=>head.append(make('th',s)));
     table.append(head);
@@ -275,7 +288,7 @@
   }
   function commit(action){
     const result=E.apply(state,action);if(!result.ok)return false;state=result.state;
-    if(state.status==='won'){progress.unlocked=Math.max(progress.unlocked,Math.min(12,state.levelId+2));progress.medals[state.levelId]=Math.max(progress.medals[state.levelId],E.medal(state));}
+    if(state.status==='won'){PaperTrial.win();progress.unlocked=Math.max(progress.unlocked,Math.min(12,state.levelId+2));progress.medals[state.levelId]=Math.max(progress.medals[state.levelId],E.medal(state));}
     persist();render();
     if(state.status!=='active'){pauseAI();const key=state.levelId+state.status;if(finishedKey!==key){finishedKey=key;resultDialogSoon();}}else scheduleAI();return true;
   }

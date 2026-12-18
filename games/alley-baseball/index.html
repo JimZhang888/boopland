@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="alley.title">巷口棒球社</title>
+<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script defer src="../../analytics.js"></script>
+<link rel="icon" href="cover.svg">
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="sand.css">
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 4 2 12 10 20 M2 12Q11 11 22 12"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="alley.title"></h1>
+<button id="help" data-i18n-label="alley.help" data-i18n-title="alley.help">?</button>
+<button id="pause" data-i18n-label="alley.pause" data-i18n-title="alley.pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19 M16 5V19"/></svg></button>
+</header>
+<section id="scores">
+ <div class="points"><small id="round"></small><strong id="runs"></strong></div>
+ <div class="counts">
+ <div><small data-i18n="alley.balls"></small><b id="balls"></b></div>
+ <div><small data-i18n="alley.strikes"></small><b id="strikes"></b></div>
+ <div><small data-i18n="alley.outs"></small><b id="outs"></b></div>
+ </div>
+ <svg id="bases" viewBox="-32 -32 64 64" role="img"><path d="M0 -20L20 0 0 20 -20 0Z" fill="none" stroke="#ab9570" stroke-width="2"/>
+ <path d="M-6 16H6V22L0 26 -6 22Z" fill="#fffdf5" stroke="#886a54"/>
+ <g transform="rotate(45)" stroke="#806647" stroke-width="1.5"><rect id="base1" x="7" y="-21" width="14" height="14" rx="2"/><rect id="base2" x="-21" y="-21" width="14" height="14" rx="2"/><rect id="base3" x="-21" y="7" width="14" height="14" rx="2"/></g></svg>
+</section>
+<div id="field">
+ <svg id="pitch" viewBox="0 0 400 428" role="button" tabindex="0" data-i18n-label="alley.aim" stroke-linecap="round" stroke-linejoin="round" fill="none"></svg>
+</div>
+<aside>
+ <div id="readout"><b id="result"></b><span id="number"></span></div>
+ <div id="message" role="status"></div>
+ <div id="actions"></div>
+ <nav><button id="levels" data-i18n="alley.clubs"></button><button id="practice" data-i18n="alley.practice"></button><button id="records" data-i18n="alley.records"></button></nav>
+</aside>
+</main>
+<dialog aria-labelledby="caption">
+ <header><h2 id="caption"></h2><button id="close" data-i18n-label="alley.close">×</button></header>
+ <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="diamond.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

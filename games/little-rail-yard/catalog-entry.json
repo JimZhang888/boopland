@@ -1,0 +1,38 @@
+{
+  "title": "小小编组站",
+  "description": "倒车挂上彩色车厢，借空轨调换顺序。把列车送到旗子下，挑战 72 关和每日调车单。",
+  "category": "益智",
+  "path": "./games/little-rail-yard/index.html",
+  "color": "#f9f0de",
+  "cover": "./games/little-rail-yard/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Little Rail Yard",
+      "description": "Back up to collect wagons, use spare tracks to sort them and deliver each order to its flag. Try 72 puzzles and a daily run."
+    },
+    "ja": {
+      "title": "小さな操車場",
+      "description": "貨車をつなぎ、空き線で並べ替えて旗の場所に届けよう。全72問と毎日の入れ替えに挑戦。"
+    },
+    "ko": {
+      "title": "작은 조차장",
+      "description": "후진해서 화차를 연결하고 빈 선로에서 순서를 바꿔 깃발까지 옮기세요. 72개 문제와 일일 도전이 있어요."
+    },
+    "fr": {
+      "title": "Le petit triage",
+      "description": "Attelez les wagons et garez-les dans le bon ordre au drapeau. 72 défis et une mission par jour."
+    },
+    "de": {
+      "title": "Kleiner Rangierhof",
+      "description": "Rangiere die Wagen über freie Gleise in der richtigen Reihenfolge zur Fahne. 72 Rätsel und eine Tagesaufgabe."
+    },
+    "es": {
+      "title": "Patio de trenes",
+      "description": "Engancha vagones, cambia el orden en las vías libres y llévalos hasta la bandera. 72 retos y un desafío diario."
+    },
+    "pt-BR": {
+      "title": "Pátio de trens",
+      "description": "Engate vagões, use as linhas livres para mudar a ordem e leve-os até a bandeira. 72 fases e um desafio diário."
+    }
+  }
+}

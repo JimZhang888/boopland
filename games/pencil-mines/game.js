@@ -13,7 +13,7 @@
 
   function readBest() {
     try {
-      const raw = localStorage.getItem('boopland-pencil-mines-best-v1-' + game.level);
+      const raw = localStorage.getItem('boopland-pencil-mines-best-v1-' + PaperTrial.suffix + game.level);
       const value = Number(raw);
       return raw !== null && Number.isFinite(value) && value >= 0 ? value : null;
     } catch { return null; }
@@ -129,10 +129,11 @@
   function finish() {
     syncClock();
     if (game.status === 'won') {
+      PaperTrial.win();
       const best = readBest();
       newBest = best === null || elapsed < best;
       if (newBest) {
-        try { localStorage.setItem('boopland-pencil-mines-best-v1-' + game.level, String(Math.round(elapsed))); }
+        try { localStorage.setItem('boopland-pencil-mines-best-v1-' + PaperTrial.suffix + game.level, String(Math.round(elapsed))); }
         catch { /* Storage is optional; the finished game remains playable. */ }
       }
     }
@@ -166,6 +167,14 @@
     // Stop the previous timer before clearing the elapsed value.
     game.reset(level);
     syncClock();
+    if (PaperTrial.active) {
+      // Prechecked reserve streams keep generation bounded on a slow device.
+      if (!game.logicalStart(PaperTrial.random(level))) {
+        let x = 12345;
+        game.logicalStart(() => ((x = (Math.imul(x,1664525)+1013904223) >>> 0) / 4294967296));
+      }
+      syncClock();
+    }
     elapsed = 0;
     hint = null;
     newBest = false;
@@ -274,7 +283,7 @@
   $('flag-mode').addEventListener('click', () => setMode('flag'));
   $('pause').addEventListener('click', () => setPaused(!paused));
   $('resume').addEventListener('click', () => setPaused(false));
-  $('help').addEventListener('click', () => openDialog($('help-dialog')));
+  $('help').addEventListener('click', () => { PaperTrial.mount($('trial-slot'), 'logic'); openDialog($('help-dialog')); });
   $('close-help').addEventListener('click', () => $('help-dialog').close());
   $('help-done').addEventListener('click', () => $('help-dialog').close());
   $('restart').addEventListener('click', () => requestReset());
@@ -293,7 +302,7 @@
   });
   window.addEventListener('pagehide', () => { setPaused(true, false); cancelInput(); });
   window.addEventListener('boopland:languagechange', () => { render(); requestAnimationFrame(resizeBoard); });
-  window.addEventListener('storage', event => { if (event.key?.startsWith('boopland-pencil-mines-best-v1-')) render(); });
+  window.addEventListener('storage', event => { if (event.key?.startsWith('boopland-pencil-mines-best-v1-' + PaperTrial.suffix)) render(); });
   new ResizeObserver(resizeBoard).observe($('board-space'));
   window.addEventListener('resize', resizeBoard);
   reset();

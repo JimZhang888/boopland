@@ -102,3 +102,16 @@ test('eight language dictionaries have complete keys, placeholders and no Chines
     if(!['zh-CN','ja'].includes(locale))assert.ok(!/[\u3400-\u9fff]/u.test(Object.values(d).join('')));
   }
 });
+
+test('every daily seating has a valid solution and works with the original hint solver',()=>{
+  for (const source of levels) {
+    let seed=20261219+source.id;
+    const puzzle=E.remix(source,seed,()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    assert.notDeepEqual(puzzle.people,source.people);
+    const [answer]=E.solve(puzzle,{limit:1});
+    assert.ok(answer);
+    const state=E.createState(puzzle);
+    answer.forEach((seat,i)=>assert.ok(E.move(puzzle,state,i,seat)));
+    assert.ok(E.evaluate(puzzle,state).won);
+  }
+});

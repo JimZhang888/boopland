@@ -156,3 +156,12 @@ test('a suggested connection prefers a selected tile and leaves another move', (
   assert.ok(E.findPair(board, 2, 3));
   assert.equal(E.suggest(Array(6).fill(null), 2, 3), null);
 });
+
+test('gravity packs toward the bottom and preserves visible order in both orientations', () => {
+  const board = [1,2,null,3,4,null];
+  E.drop(board,3,2);
+  assert.deepEqual(board,[null,null,1,2,4,3]);
+  const rotated = [1,null,2,null,3,4];
+  E.drop(rotated,2,3,true);
+  assert.deepEqual(rotated,[null,1,null,2,3,4]);
+});

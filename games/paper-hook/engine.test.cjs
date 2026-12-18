@@ -125,3 +125,30 @@ test('lobby entry is unique and all local game resources exist', () => {
   for (const [, url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, url.split(/[?#]/, 1)[0])), url);
   assert.equal((html.match(/analytics\.js/g) || []).length, 1);
 });
+
+// Use a temporary course so the original course remains intact in the other tests.
+test('expert course can be cleared through player input', () => {
+  const backup = E.LEVELS.slice();
+  try {
+    E.expertCourse();
+    const solutions = [
+      [191, 137, 124, 163, 185],
+      [122, 162, 172, 169, 174],
+      [137, 189, 152, 129, 174, 77],
+      [110, 92, 73, 152, 118, 95],
+      [167, 174, 89, 157, 114, 86],
+      [108, 194, 92, 177, 99, 183, 158],
+      [188, 184, 128, 158, 170, 122, 108],
+      [70, 116, 85, 144, 148, 179, 160],
+      [188, 150, 169, 183, 149, 168, 137],
+      [112, 116, 93, 102, 170, 190, 93, 137],
+      [110, 73, 159, 159, 100, 150, 151, 78],
+      [101, 94, 113, 137, 185, 173, 137, 144, 193]
+    ];
+    assert.equal(solutions.length, E.LEVELS.length);
+    solutions.forEach((inputs,i) => {
+      try { const state=fly(i, inputs); assert.equal(state.status, 'won'); assert.equal(state.collected.length,3); }
+      catch (e) { throw new Error('Stage '+(i+1)+': '+e.message); }
+    });
+  } finally { E.LEVELS.splice(0, E.LEVELS.length, ...backup); }
+});

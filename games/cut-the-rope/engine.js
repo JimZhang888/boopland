@@ -36,6 +36,23 @@
   function obstacleAt(obstacle, time) {
     return { ...obstacle, x: obstacle.x + (obstacle.amplitude ? Math.sin(time * Math.PI * 2 / obstacle.period) * obstacle.amplitude : 0) };
   }
+  function expertCourse() {
+    const puzzles = [
+      {"candy":[188,135],"anchors":[[188,48]],"wind":155,"goal":[270,469],"stars":[[206,203],[215,245],[243,357]],"hint":"cut","hazards":[{"x":320,"y":325,"w":90,"h":22,"amplitude":0,"period":2.4}]},
+      {"candy":[240,218],"anchors":[[100,55],[385,80]],"wind":100,"goal":[431,467],"stars":[[265,240],[320,284],[380,370]],"hint":"right","hazards":[{"x":155,"y":310,"w":96,"h":22,"amplitude":36,"period":2.5}]},
+      {"candy":[350,190],"anchors":[[205,60],[480,65]],"goal":[207,467],"stars":[[328,211],[282,262],[239,359]],"hint":"left","hazards":[{"x":333,"y":358,"w":80,"h":22,"amplitude":28,"period":2.6}]},
+      {"candy":[125,130],"anchors":[[275,55]],"wind":65,"goal":[468,467],"stars":[[160,177],[263,234],[376,336]],"hint":"swing","hazards":[{"x":180,"y":335,"w":84,"h":22,"amplitude":50,"period":2.7}]},
+      {"candy":[265,160],"anchors":[[125,55],[405,50]],"goal":[410,470],"stars":[[302,212],[335,244],[377,350]],"hint":"spikes","hazards":[{"x":210,"y":320,"w":82,"h":22,"amplitude":27,"period":2.8},{"x":450,"y":250,"w":70,"h":22,"amplitude":0,"period":2.8}]},
+      {"candy":[325,195],"anchors":[[170,95],[475,65],[325,40]],"wind":54,"goal":[200,465],"stars":[[306,220],[263,270],[225,363]],"hint":"three","hazards":[{"x":310,"y":345,"w":80,"h":22,"amplitude":22,"period":2.9}]},
+      {"candy":[265,430],"anchors":[[265,505]],"goal":[265,346],"stars":[[265,302],[265,230],[265,157]],"hint":"bubble","bubble":true,"hazards":[{"x":125,"y":238,"w":68,"h":22,"amplitude":36,"period":3.0},{"x":330,"y":269,"w":100,"h":22,"amplitude":32,"period":3.0}]},
+      {"candy":[180,408],"anchors":[[180,495]],"wind":112,"goal":[442,346],"stars":[[196,365],[247,290],[319,226]],"hint":"breeze","bubble":true,"hazards":[{"x":281,"y":361,"w":60,"h":22,"amplitude":28,"period":3.1}]},
+      {"candy":[225,162],"anchors":[[92,50],[365,48]],"wind":45,"goal":[423,467],"stars":[[269,207],[312,242],[373,347]],"hint":"moving","hazards":[{"x":177,"y":307,"w":83,"h":22,"amplitude":46,"period":3.2},{"x":434,"y":224,"w":70,"h":22,"amplitude":18,"period":3.2}]},
+      {"candy":[238,414],"anchors":[[110,500],[345,500]],"goal":[403,346],"stars":[[291,344],[347,214],[377,95]],"hint":"float","bubble":true,"hazards":[{"x":151,"y":253,"w":82,"h":22,"amplitude":45,"period":3.3},{"x":425,"y":290,"w":70,"h":22,"amplitude":0,"period":3.3}]},
+      {"candy":[462,180],"anchors":[[300,90]],"wind":72,"goal":[235,466],"stars":[[437,215],[364,266],[288,354]],"hint":"timing","hazards":[{"x":373,"y":360,"w":79,"h":22,"amplitude":37,"period":3.4},{"x":155,"y":265,"w":96,"h":22,"amplitude":14,"period":3.4}]},
+      {"candy":[240,184],"anchors":[[125,70],[383,55],[240,39]],"wind":55,"goal":[447,469],"stars":[[281,224],[329,257],[394,354]],"hint":"final","hazards":[{"x":195,"y":316,"w":88,"h":22,"amplitude":38,"period":3.5},{"x":452,"y":290,"w":72,"h":22,"amplitude":28,"period":3.5}]}
+    ];
+    LEVELS.splice(0, LEVELS.length, ...puzzles);
+  }
   function create(index = 0) {
     index = clamp(Number.isInteger(index) ? index : 0, 0, LEVELS.length - 1);
     const level = LEVELS[index];
@@ -124,5 +141,5 @@
     while (unlocked < LEVELS.length - 1 && best[unlocked] >= 0) unlocked++;
     return { best, current: clamp(Number.isInteger(record.current) ? record.current : 0, 0, unlocked), unlocked, sound: record.sound === true };
   }
-  return { WIDTH, HEIGHT, STEP, RADIUS, LEVELS, create, cut, swipe, pop, advance, score, cleanSave, obstacleAt, distanceToSegment };
+  return { WIDTH, HEIGHT, STEP, RADIUS, LEVELS, expertCourse, create, cut, swipe, pop, advance, score, cleanSave, obstacleAt, distanceToSegment };
 });

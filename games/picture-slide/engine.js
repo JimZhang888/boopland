@@ -30,7 +30,7 @@
 
   function create(size = 3, random = Math.random) {
     const tiles = solved(size);
-    let blank = tiles.length - 1, previous = -1;
+    let blank = tiles.length - 1, previous = -1, par = 0;
     // Walk from the solution: every shuffle is reachable, on odd AND even grids.
     // A minimum Manhattan distance avoids accidentally generating a nearly solved game.
     const steps = { 3: 28, 4: 100, 5: 200 }[size], minimum = { 3: 8, 4: 22, 5: 42 }[size];
@@ -39,14 +39,15 @@
       const sample = random();
       const index = options[Math.min(options.length - 1, Math.max(0, Math.floor((Number.isFinite(sample) ? sample : 0) * options.length)))];
       [tiles[blank], tiles[index]] = [tiles[index], tiles[blank]];
-      previous = blank; blank = index;
+      previous = blank; blank = index; par++;
     }
     if (isSolved(tiles)) {
       const index = neighbors(blank, size)[0];
       [tiles[blank], tiles[index]] = [tiles[index], tiles[blank]];
-      blank = index;
+      blank = index; par++;
     }
-    return { size, tiles, blank, initial: tiles.slice(), history: [], moves: 0, won: false };
+    // Reversing this walk is always a solution within par.
+    return { size, tiles, blank, par, initial: tiles.slice(), history: [], moves: 0, won: false };
   }
 
   function move(state, index) {

@@ -1,0 +1,17 @@
+{
+  "title": "陀螺大赛",
+  "description": "划动发射陀螺，借斜坡回旋，在碰撞前冲刺迎击。挑战八位对手，夺下奖杯。",
+  "category": "动作",
+  "path": "./games/spinning-tops/index.html",
+  "color": "#fbf2df",
+  "cover": "./games/spinning-tops/cover.webp",
+  "locales": {
+    "en": {"title":"Spinning Tops","description":"Swipe to launch, ride the slopes and dash just before impact. Outspin eight rivals to win the cup."},
+    "ja": {"title":"こま大会","description":"スワイプでこまを発射。坂を使って回り込み、ぶつかる直前に突進。8人を倒して優勝しよう。"},
+    "ko": {"title":"팽이 대회","description":"밀어서 팽이를 발사하고 경사를 타세요. 충돌 직전에 돌진해서 상대 8명을 꺾고 우승하세요."},
+    "fr": {"title":"Duel de toupies","description":"Lancez votre toupie, jouez avec les pentes et foncez juste avant le choc. Battez huit rivaux pour la coupe."},
+    "de": {"title":"Kreiselduell","description":"Starte mit einem Wisch, nutze das Gefälle und sprinte kurz vor dem Treffer. Besiege acht Gegner für den Pokal."},
+    "es": {"title":"Duelo de peonzas","description":"Desliza para lanzar, aprovecha las pendientes y embiste justo antes del choque. Vence a ocho rivales y gana la copa."},
+    "pt-BR": {"title":"Duelo de piões","description":"Deslize para lançar, use as rampas e avance antes da colisão. Derrote oito rivais e conquiste a copa."}
+  }
+}

@@ -22,7 +22,7 @@ function segmentBox(x,y,dx,dy,b,pad=0){
 class Engine{
  constructor(level,index=0){this.level=level;this.index=index;this.reset();}
  reset(){
-  this.p={x:this.level.p[0],y:this.level.p[1],angle:-.6,r:12,held:'pencil',ammo:3,cool:0,guard:0,guardCool:0};
+  this.p={x:this.level.p[0],y:this.level.p[1],angle:-.6,r:12,held:'pencil',ammo:this.level.counter?1:3,cool:0,guard:0,guardCool:0};
   this.enemies=this.level.enemies.map((e,i)=>({...e,id:i,r:17,alive:true,phase:'rest',timer:.5+e.delay,angle:0,dash:0}));
   this.items=clone(this.level.items);this.bullets=[];this.effects=[];this.tickCount=0;this.budget=0;this.acc=0;
   this.status='play';this.reason='';this.shots=0;this.reflected=0;this.throws=0;this.nearMiss=0;this.log=[];this.frames=[];this.record();
@@ -33,6 +33,10 @@ class Engine{
  move(o,dx,dy){const x=o.x,y=o.y;if(this.canStand(o.x+dx,o.y,o.r))o.x+=dx;if(this.canStand(o.x,o.y+dy,o.r))o.y+=dy;return Math.hypot(o.x-x,o.y-y)>1e-7;}
  nearestItem(){return this.items.filter(o=>dist(this.p,o)<=48&&this.clearLine(this.p,o)).sort((a,b)=>dist(this.p,a)-dist(this.p,b))[0];}
  projectile(x,y,a,speed,team,kind='ink'){this.bullets.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,team,kind,r:kind==='throw'?7:4,bounces:0,life:7});}
+ parry(){
+  this.reflected++;
+  if(this.level.counter && this.p.held==='pencil')this.p.ammo=Math.min(3,this.p.ammo+1);
+ }
  act(action){
   if(this.status!=='play')return 'inactive';
   const p=this.p,a=p.angle;
@@ -66,7 +70,7 @@ class Engine{
    if(!e.alive)continue;e.timer-=DT;
    if(e.phase==='dash'){
     if(!this.move(e,Math.cos(e.angle)*275*DT,Math.sin(e.angle)*275*DT))e.timer=0;
-    if(dist(p,e)<p.r+e.r){if(p.guard>0){this.kill(e);this.reflected++;}else this.fail('scissorHit',e.x,e.y);}
+    if(dist(p,e)<p.r+e.r){if(p.guard>0){this.kill(e);this.parry();}else this.fail('scissorHit',e.x,e.y);}
     if(e.timer<=0){e.phase='rest';e.timer=1.1;}
    }else if(e.phase==='aim'){
     if(e.timer<=0){
@@ -93,7 +97,7 @@ class Engine{
     }
     b.x+=dx*best;b.y+=dy*best;remain*=1-best;
     if(!hit)break;
-    if(hit.guard){b.team='friend';b.vx=Math.cos(p.angle)*460;b.vy=Math.sin(p.angle)*460;b.x+=Math.cos(p.angle)*2;b.y+=Math.sin(p.angle)*2;this.reflected++;this.effects.push({x:b.x,y:b.y,t:.3,kind:'reflect'});}
+    if(hit.guard){b.team='friend';b.vx=Math.cos(p.angle)*460;b.vy=Math.sin(p.angle)*460;b.x+=Math.cos(p.angle)*2;b.y+=Math.sin(p.angle)*2;this.parry();this.effects.push({x:b.x,y:b.y,t:.3,kind:'reflect'});}
     else if(hit.wall?.kind==='mirror'&&b.bounces<3){b.bounces++;if(hit.nx)b.vx=-b.vx;if(hit.ny)b.vy=-b.vy;b.x+=hit.nx*.1;b.y+=hit.ny*.1;this.effects.push({x:b.x,y:b.y,t:.2,kind:'reflect'});}
     else{b.life=0;if(hit.enemy)this.kill(hit.enemy);if(hit.player)this.fail('inkHit',b.x,b.y);if(hit.wall)this.effects.push({x:b.x,y:b.y,t:.18,kind:'dust'});}
    }

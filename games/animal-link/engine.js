@@ -132,5 +132,16 @@
     return arrange(board, rows, cols, random);
   }
 
-  return Object.freeze({ route, findPair, suggest, arrange, create });
+  function drop(board, rows, cols, transpose = false) {
+    const at = (y, x) => transpose ? x * rows + y : y * cols + x;
+    for (let col = 0; col < cols; col++) {
+      let next = rows - 1;
+      for (let y = rows - 1; y >= 0; y--) {
+        const tile = board[at(y, col)];
+        if (tile != null) board[at(next--, col)] = tile;
+      }
+      while (next >= 0) board[at(next--, col)] = null;
+    }
+  }
+  return Object.freeze({ drop, route, findPair, suggest, arrange, create });
 });

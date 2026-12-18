@@ -1,0 +1,32 @@
+button[data-review] { font: inherit; font-weight: 600; color:#285e53; background:#e5efdf; border:1px solid #78988d; border-radius:10px; min-height:34px; padding:5px 12px; }
+dialog.review-sheet {
+  box-sizing:border-box; padding:12px; border:1px solid #8f7863; border-radius:14px;
+  margin:auto; background:#fffaf0; color:#45372d; width:min(96vw,490px);
+  max-height:96dvh; overflow:auto; font:15px/1.35 system-ui,sans-serif;
+}
+dialog.review-sheet::backdrop { background:#38291780; }
+.review-sheet .review-head,.review-controls { display:flex; gap:8px; justify-content:space-between; align-items:center; }
+.review-sheet button { box-sizing:border-box; padding:3px 9px; border:1px solid #967751; border-radius:8px; background:#fff6dd; color:#45372d; min-height:32px; font:inherit; }
+.review-sheet button:disabled {opacity:.45}
+.review-sheet .review-grid { display:grid; margin:8px auto; width:min(100%,calc(80dvh - 132px)); grid-template-columns:repeat(8,1fr); border:1px solid #af9572; }
+.review-sheet .review-grid.river { grid-template-columns:repeat(9,1fr); }
+.review-sheet .review-grid button {display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;width:100%; height:auto; aspect-ratio:1; min-width:0; min-height:0; padding:0; margin:0; position:relative; border:0; border-radius:0; background:#fff2d5; box-shadow:none; }
+.review-sheet .review-grid button.shade {background:#ceb38d}
+.review-sheet .review-grid.river button {background:#f3dcb3;border:1px solid #c7ab83}
+.review-sheet .river button:nth-child(n+37):nth-child(-n+45){border-bottom:4px solid #87a9ac}
+.review-sheet .review-grid button.route {background:#ffda72}
+.review-sheet .review-grid button.chosen {background:#a3ccb5}
+.review-sheet .review-grid button.option:after {content:'';position:absolute;inset:12%;border:3px solid #147f67;border-radius:50%;background:#16806316}
+.review-grid .piece {display:block;position:static;transform:none;width:89%;height:89%;font-size:clamp(13px,4vmin,22px);line-height:1}
+.review-grid span.piece {box-sizing:border-box; padding:0; display:grid;place-items:center;border-radius:50%;border:1px solid currentColor;background:#fff5dc;color:#2c4941}
+.review-grid span.piece.red {color:#a5372f}
+.review-grid svg.piece {stroke:#392e26;stroke-width:2;fill:#fff9e5}
+.review-grid svg.piece.black {fill:#38564c}
+.review-sheet input {width:100%;accent-color:#427361;min-height:27px;padding:0}
+.review-controls button { min-width:42px; }
+.review-sheet output,.review-sheet small {text-align:center;display:block;margin-top:5px}
+@media (max-height:485px) and (orientation:landscape) {
+ dialog.review-sheet[open] {width:min(97vw,680px); display:grid; grid-template-columns:1fr minmax(170px,40%); column-gap:12px; align-items:center}
+ .review-sheet .review-grid {grid-column:1;grid-row:1/3;width:min(100%,calc(82dvh - 24px));margin:0 auto}
+ .review-head,.review-foot {grid-column:2}
+}

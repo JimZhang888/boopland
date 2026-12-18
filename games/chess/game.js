@@ -88,6 +88,17 @@
     const titleKey={help:'help',new:'newTitle',promotion:'promote',resign:'resignTitle',result:match.round===3?'matchOver':'result'}[dialogKind];
     $('modal-title').textContent=t(titleKey||'help');
     if(dialogKind==='help'){
+      const review=el('button');
+      review.dataset.review='';
+      review.onclick=()=>PaperReview.open({
+        cols:8,flip:flipped,
+        states:[...match.game.history.map(row=>row.state),match.game.state],
+        moves:match.game.history.map(row=>row.move), coord:E.square,
+        name:p=>p?t(p.toLowerCase()):t('empty'),side:turn=>t(turn==='w'?'white':'black'),
+        legal:E.legalMoves,apply:E.apply,mark:p=>p?pieceSvg(p):''
+      });
+      content.append(review);
+      PaperReview.label();
       for(const key of ['helpIntro','riskGuide','helpPieces','helpSpecial','helpDraw','helpInput','helpMatch','helpTips'])paragraph(key,key==='helpTips'?'rules-note':undefined);
       const actions=el('div',undefined,'dialog-actions');actions.append(button('continue',()=>closeDialog(),'primary'));content.append(actions);
     }else if(dialogKind==='new'){

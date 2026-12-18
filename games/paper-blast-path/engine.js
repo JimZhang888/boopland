@@ -71,7 +71,7 @@
     if (!ready(s)) all.push(rect(866, 430, 22, 90, 'gate', 'gate'));
     return all;
   }
-  function ready(s) { const r=ROOMS[s.room], p=s.rooms[s.room]; return r.seals.every(x=>p.seals.includes(x.id)) && r.switches.every(x=>p.switches.includes(x.id)); }
+  function ready(s) { const r=ROOMS[s.room], p=s.rooms[s.room]; return (!r.expert||p.stamp) && r.seals.every(x=>p.seals.includes(x.id)) && r.switches.every(x=>p.switches.includes(x.id)); }
   function rayRect(ax, ay, bx, by, b) {
     let t0 = 0, t1 = 1;
     for (const [origin,delta,lo,hi] of [[ax,bx-ax,b.x+.2,b.x+b.w-.2],[ay,by-ay,b.y+.2,b.y+b.h-.2]]) {
@@ -115,11 +115,15 @@
     }
     s.blasts++;s.events.push('blast');
   }
+  function canPlace(s) {
+    return s.player.grounded || (ROOMS[s.room].expert && !s.player.airUsed);
+  }
   function place(s) {
-    if(!s.player.grounded||s.bomb||s.cooldown>0)return false;
+    if(!canPlace(s)||s.bomb||s.cooldown>0)return false;
     const p=s.player, type=s.type;
     const x=p.x-(type==='gust'?27*p.facing:0), y=p.y+R-6;
     if(solids(s).some(b=>x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h))return false;
+    if(!p.grounded)p.airUsed=true;
     s.bomb={x,y,type,facing:p.facing};s.cooldown=.18;s.events.push('place');return true;
   }
   function detonate(s) { if(!s.bomb)return false;const b=s.bomb;s.bomb=null;explode(s,b);return true; }
@@ -166,6 +170,7 @@
     if(input.place)place(s);
     if(input.blast)detonate(s);
     p.vy=clamp(p.vy+G*dt,-900,900);move(s,dt);
+    if(p.grounded && p.airUsed)p.airUsed=false;
     if(p.y>H+60){respawn(s);return s;}
     const room=ROOMS[s.room], prog=s.rooms[s.room];
     for(const seal of room.seals)if(!prog.seals.includes(seal.id)&&Math.hypot(p.x-seal.x,p.y-seal.y)<R+16){prog.seals.push(seal.id);s.events.push('seal');}
@@ -192,7 +197,7 @@
       for(let i=0;i<n;i++) {
         const r=d.rooms[i], def=ROOMS[i];if(!r||typeof r.stamp!=='boolean'||typeof r.cleared!=='boolean')throw Error();
         for(const key of keys){const list=key==='broken'?def.barriers:def[key];if(!Array.isArray(r[key])||r[key].length>list.length||new Set(r[key]).size!==r[key].length||!r[key].every(id=>list.some(x=>x.id===id)))throw Error();}
-        if(r.cleared&&(!def.seals.every(x=>r.seals.includes(x.id))||!def.switches.every(x=>r.switches.includes(x.id))))throw Error();
+        if(r.cleared&&((def.expert&&!r.stamp)||!def.seals.every(x=>r.seals.includes(x.id))||!def.switches.every(x=>r.switches.includes(x.id))))throw Error();
         if(!d.visited.includes(i)&&(r.stamp||r.cleared||keys.some(k=>r[k].length)))throw Error();
         s.rooms[i]={seals:[...r.seals],broken:[...r.broken],switches:[...r.switches],pods:[...r.pods],stamp:r.stamp,cleared:r.cleared};
       }
@@ -205,5 +210,5 @@
     }catch{return {state:create(),recovered:true};}
   }
   function seeded(seed) { let x=seed>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;}; }
-  return {W,H,R,G,DT,TYPES,ROOMS,create,step,solids,ready,unlocked,place,detonate,explode,respawn,resetRoom,enter,stats,save,load,rayRect,visible,affected,seeded};
+  return {W,H,R,G,DT,TYPES,ROOMS,create,step,solids,ready,unlocked,canPlace,place,detonate,explode,respawn,resetRoom,enter,stats,save,load,rayRect,visible,affected,seeded};
 });

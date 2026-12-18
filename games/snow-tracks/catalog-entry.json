@@ -1,0 +1,38 @@
+{
+  "title": "雪地寻踪",
+  "description": "雪地里谁先出发？翻看交叠的脚印和目击记录，排出小动物的出发顺序。挑战 72 案与每日足迹。",
+  "path": "./games/snow-tracks/index.html",
+  "category": "解谜",
+  "color": "#f9f0dd",
+  "cover": "./games/snow-tracks/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Snow Tracks",
+      "description": "Study overlapping tracks and witness clues to deduce who left first. Solve 72 cases and a daily trail."
+    },
+    "ja": {
+      "title": "雪の足あと",
+      "description": "雪に重なる足あとを読んで、動物たちの出発順を推理。72の事件と毎日の謎に挑もう。"
+    },
+    "ko": {
+      "title": "눈밭의 발자국",
+      "description": "겹친 발자국과 목격담으로 동물들이 출발한 순서를 맞혀요. 72개 사건과 오늘의 발자국에 도전하세요."
+    },
+    "fr": {
+      "title": "Pistes de neige",
+      "description": "Comparez les traces et les témoignages pour retrouver l’ordre de départ. 72 enquêtes et une piste quotidienne."
+    },
+    "de": {
+      "title": "Schneespuren",
+      "description": "Lies die Spuren im Schnee und bestimme die Startfolge der Tiere. 72 Fälle und eine tägliche Spur."
+    },
+    "es": {
+      "title": "Huellas de nieve",
+      "description": "Combina huellas y testimonios para deducir el orden de salida. Resuelve 72 casos y un reto diario."
+    },
+    "pt-BR": {
+      "title": "Rastros na neve",
+      "description": "Descubra a ordem de partida pelas pegadas e pelos relatos. Resolva 72 casos e um desafio diário."
+    }
+  }
+}

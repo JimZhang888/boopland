@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tie-dye-yard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">扎染小院</title>
+<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="yard.css">
+<main>
+<header>
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-icon="back"></a>
+  <h1 data-i18n="title"></h1>
+  <button id="book" data-icon="book" data-i18n-label="book" data-i18n-title="book"></button>
+  <button id="help" data-icon="help" data-i18n-label="help" data-i18n-title="help"></button>
+</header>
+<div id="desk">
+<section class="brief">
+  <nav><button id="orders"></button><button id="daily" data-i18n="daily"></button><button id="free" data-i18n="free"></button></nav>
+  <div id="note">
+    <button id="sample" data-i18n-label="sample" data-i18n-title="sample"><canvas id="goal"></canvas></button>
+    <div><strong id="need"></strong><div id="status" role="status"></div></div>
+    <button id="hint" data-icon="hint" data-i18n-label="hint" data-i18n-title="hint"></button>
+  </div>
+</section>
+<section id="stage">
+  <div id="mat"><div id="cloth">
+    <canvas id="paint"></canvas>
+    <canvas id="marks" tabindex="0" role="application" data-i18n-label="field"></canvas>
+  </div></div>
+  <div class="bar edit">
+    <button id="undo" data-icon="undo" data-i18n-label="undo" data-i18n-title="undo"></button>
+    <button id="redo" data-icon="redo" data-i18n-label="redo" data-i18n-title="redo"></button>
+    <button id="clear" data-icon="clear" data-i18n-label="clear" data-i18n-title="clear"></button>
+    <button id="erase" data-icon="erase" data-i18n-label="erase" data-i18n-title="erase"></button>
+    <button id="grid" data-icon="grid" data-i18n-label="grid" data-i18n-title="grid"></button>
+  </div>
+</section>
+<section id="panel">
+  <div class="edit"><div id="tools"></div><div id="choices"></div></div>
+  <button id="open" class="primary edit" data-i18n="open"></button>
+  <div id="finish">
+    <div id="ribbon"></div>
+    <div class="pair">
+      <button id="save"><i data-icon="heart"></i><span></span></button>
+      <button id="png"><i data-icon="download"></i>PNG</button>
+    </div>
+    <div class="pair"><button id="edit" data-i18n="edit"></button><button id="next" class="primary"></button></div>
+  </div>
+</section>
+</div>
+</main>
+<dialog aria-labelledby="heading">
+  <header><h2 id="heading"></h2><button id="close" data-i18n-label="close" data-icon="close"></button></header>
+  <article></article>
+</dialog>
+<output role="status" hidden></output>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="dye.js"></script>
+<script src="yard.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="200">
+<filter id="p"><feTurbulence baseFrequency=".017 .29" numOctaves="4" stitchTiles="stitch" type="fractalNoise"/></filter>
+<path filter="url(#p)" opacity=".19" d="M0 0h530v200H0z"/>
+<g fill="none" stroke="#a9815e" stroke-width=".9" opacity=".19">
+<path d="M0 5Q150 6 310 4T530 5M0 102Q200 99 310 102T530 102M0 79C215 79 202 60 320 71S481 79 530 79M35 15Q130 17 166 14M353 21q99-2 168 2M6 147c98-5 178-3 246 1M64 122q73 1 147-3m33 70q140-9 217-7M97 66c127-1 119-8 176-8M265 97q112 2 195-3"/>
+<path d="M238 79q100-15 75 0t-75 0m12 1q55-9 56-2t-56 2M60 179q65-5 94-1t52 0m77-58q90 8 205 0" opacity=".6"/>
+</g></svg>

@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf4e7">
   <title data-i18n="xiangqi.title">纸上象棋</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
+  <link rel="stylesheet" href="../../assets/paper-review.css">
 </head>
 <body>
   <link rel="stylesheet" href="style.css">
@@ -62,6 +63,7 @@
   </main>
   <dialog id="history" aria-labelledby="history-title">
     <div class="dialog-heading"><h2 id="history-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h2m4 0h9M5 12h2m4 0h8M5 18h2m4 0h9"/></svg><span data-i18n="xiangqi.history">棋谱</span></h2><button class="close" data-close="history" data-i18n-label="xiangqi.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button type="button" data-review></button>
     <p id="captured"></p>
     <p id="last-move"></p>
     <ol id="move-list"></ol>
@@ -108,6 +110,7 @@
   <script src="translations.js"></script>
   <script src="engine.js"></script>
   <script src="session.js"></script>
+  <script src="../../assets/paper-review.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

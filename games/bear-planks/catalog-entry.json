@@ -1,0 +1,38 @@
+{
+  "title": "小熊借木过河",
+  "description": "走过木板，再收起来搭到前方。巧用浮桩和转桥，挑战百关最少搬运。",
+  "category": "益智",
+  "path": "./games/bear-planks/index.html",
+  "color": "#fbf0db",
+  "cover": "./games/bear-planks/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Bear Builds a Bridge",
+      "description": "Pick up the plank behind you and span the next gap. Ride floating posts and swing bridges in 100 puzzles."
+    },
+    "ja": {
+      "title": "こぐまの板渡り",
+      "description": "渡った板を拾って次の橋に。浮き杭や回転橋を使い、100問で最少の架け替えに挑戦。"
+    },
+    "ko": {
+      "title": "아기 곰의 다리 놓기",
+      "description": "건너온 널빤지를 들어 앞에 놓아요. 떠다니는 말뚝과 회전 다리를 이용해 100개의 퍼즐을 풀어 보세요."
+    },
+    "fr": {
+      "title": "Ourson passe la rivière",
+      "description": "Récupérez la planche derrière vous pour franchir le prochain écart. Pieux flottants et ponts pivotants vous attendent dans 100 énigmes."
+    },
+    "de": {
+      "title": "Bärchen baut Brücken",
+      "description": "Nimm das Brett hinter dir mit und überbrücke die nächste Lücke. Entdecke schwimmende Pfähle und Drehbrücken in 100 Rätseln."
+    },
+    "es": {
+      "title": "Osito cruza el río",
+      "description": "Recoge la tabla que acabas de cruzar y colócala delante. Aprovecha postes flotantes y puentes giratorios en 100 retos."
+    },
+    "pt-BR": {
+      "title": "O ursinho e o rio",
+      "description": "Pegue a tábua que acabou de cruzar e coloque-a à frente. Use postes flutuantes e pontes giratórias em 100 desafios."
+    }
+  }
+}

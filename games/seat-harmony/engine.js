@@ -135,6 +135,32 @@
     state.hints++;
     return result;
   }
+  // Derive the wishes from a valid seating, then discard that seating.
+  // The original solver still finds hints and accepts alternate arrangements.
+  function remix(source, seed, random) {
+    const level = clone(source);
+    level.seed = seed;
+    const seats = level.seats.map((_,i) => i);
+    for (let i = seats.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [seats[i],seats[j]] = [seats[j],seats[i]];
+    }
+    const assigned = seats.slice(0,level.people.length);
+    const pick = list => list[Math.floor(random()*list.length)];
+    level.people.forEach((person,i) => {
+      const at = level.seats[assigned[i]];
+      const fits = rule => evaluateRule(level,assigned,i,rule).ok;
+      const local = ['front','back','window','aisle','quiet','fresh'].map(type => ({type})).filter(fits);
+      const table = {type:'table',table:at.table};
+      const rules = [local.length ? pick(local) : table];
+      if (level.stage >= 3 && rules[0].type !== 'table' && random() < .6) rules.push(table);
+      const target = (i + 1 + Math.floor(random()*(assigned.length-1))) % assigned.length;
+      const relations = ['neighbor','apart','near','far','together','separate'].map(type => ({type,target})).filter(fits);
+      rules.push(pick(relations));
+      person.rules = rules;
+    });
+    return level;
+  }
   function newProgress(levels) {
     return { version: VERSION, current: 0, stars: levels.map(() => 0), introSeen: false, state: createState(levels[0]) };
   }
@@ -172,5 +198,5 @@
       return { progress: clean, recovered: false };
     } catch (_) { return { progress: newProgress(levels), recovered: true }; }
   }
-  return { VERSION, distance, createState, validPlacements, hazards, evaluateRule, evaluate, move, undo, restart, stars, solve, hint, newProgress, markWin, unlocked, openLevel, save, restore };
+  return { VERSION, remix, distance, createState, validPlacements, hazards, evaluateRule, evaluate, move, undo, restart, stars, solve, hint, newProgress, markWin, unlocked, openLevel, save, restore };
 });

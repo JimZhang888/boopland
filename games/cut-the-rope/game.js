@@ -1,8 +1,10 @@
 (function () {
   'use strict';
+  PaperTrial.mount(document.getElementById('help-content'),'rope');
   GamePace.mount(document.getElementById('help-content'));
   const E = window.RopeGarden, i18n = window.BooplandI18n, $ = id => document.getElementById(id);
-  const t = (key, values) => i18n.t('ropeGarden.' + key, values), storageKey = 'boopland-cut-the-rope-v1';
+  if (PaperTrial.active) E.expertCourse();
+  const t = (key, values) => i18n.t('ropeGarden.' + key, values), storageKey = 'boopland-cut-the-rope-v1' + PaperTrial.suffix;
   let record, storageOK = true;
   try { record = E.cleanSave(JSON.parse(localStorage.getItem(storageKey) || 'null')); } catch { record = E.cleanSave(null); storageOK = false; }
   let state = E.create(record.current), started = false, manuallyPaused = false, pointer = null;

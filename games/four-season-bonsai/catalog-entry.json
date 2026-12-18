@@ -1,0 +1,38 @@
+{
+  "title": "一树四季",
+  "description": "剪一枝，牵一弯，让新芽追着光长。养出自己的四季盆景，回放它从幼苗长成的每一步。",
+  "category": "休闲",
+  "path": "./games/four-season-bonsai/index.html",
+  "color": "#f8eedd",
+  "cover": "./games/four-season-bonsai/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Bonsai Seasons",
+      "description": "Prune, wire and guide new shoots toward the light. Grow a bonsai through the seasons and replay every turn."
+    },
+    "ja": {
+      "title": "一樹の四季",
+      "description": "枝を剪定し、針金で曲げ、光で新芽を導こう。四季を巡る盆栽の成長を苗から振り返れます。"
+    },
+    "ko": {
+      "title": "나무의 사계",
+      "description": "가지를 다듬고 철사로 굽혀 새순을 빛으로 이끌어요. 사계절을 담은 분재의 성장 과정을 다시 보세요."
+    },
+    "fr": {
+      "title": "Bonsaï au fil des saisons",
+      "description": "Taillez, ligaturez et guidez les pousses vers la lumière. Revivez la croissance de votre bonsaï au fil des saisons."
+    },
+    "de": {
+      "title": "Vier Jahreszeiten",
+      "description": "Beschneide und forme deinen Bonsai. Lenke die Triebe zum Licht und erlebe sein Wachstum im Zeitraffer."
+    },
+    "es": {
+      "title": "Bonsái en cuatro estaciones",
+      "description": "Poda y dobla las ramas, guía los brotes hacia la luz y revive el crecimiento de tu bonsái estación tras estación."
+    },
+    "pt-BR": {
+      "title": "Bonsai das estações",
+      "description": "Pode, curve os galhos e guie os brotos em direção à luz. Reveja seu bonsai crescer ao longo das estações."
+    }
+  }
+}

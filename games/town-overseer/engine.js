@@ -7,13 +7,14 @@
   const ENEMY = {scout:{hp:8,speed:.040,damage:2,armor:0},runner:{hp:7,speed:.070,damage:2,armor:0},brute:{hp:19,speed:.026,damage:3,armor:.3},ram:{hp:30,speed:.020,damage:5,armor:.15}};
   const UPGRADES = ['wide','harvest','craft','veteran','walls','supply'];
   function random(s){s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296;}
-  function create(scene=0,seed=Date.now()) {
+  function create(scene=0,seed=Date.now(),daily=false) {
     const cfg=SCENARIOS[scene]||SCENARIOS[0];
     const layout=['farm','farm','park','saw','saw','farm','workshop','workshop','saw','park','park','camp','camp','tower','tower','repair','park','repair','park','park'];
     const s={version:1,scene,seed:seed>>>0,rng:seed>>>0,phase:'ready',wave:1,time:0,clock:32,spawnClock:0,spawned:0,kills:0,nextId:1,wall:cfg.wall,maxWall:cfg.wall,resources:{food:8,wood:8,tools:2,guards:2},gaze:{x:0,y:0,w:2,h:2},tiles:layout.map(type=>({type,progress:0})),enemies:[],upgrades:{wide:0,harvest:0,craft:0,veteran:0,walls:0,supply:0},offers:[],swaps:2,events:[],ledger:{made:{food:0,wood:0,tools:0,guards:0},spent:{food:0,wood:0,tools:0,guards:0}},initial:{food:8,wood:8,tools:2,guards:2},guardWear:0,completed:0};
     if(scene===1) [s.tiles[0],s.tiles[14]]=[s.tiles[14],s.tiles[0]];
     if(scene===2) [s.tiles[1],s.tiles[16]]=[s.tiles[16],s.tiles[1]];
-    if(scene===3) for(let i=s.tiles.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[s.tiles[i],s.tiles[j]]=[s.tiles[j],s.tiles[i]];}
+    if(daily) s.swaps=4;
+    if(scene===3||daily) for(let i=s.tiles.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[s.tiles[i],s.tiles[j]]=[s.tiles[j],s.tiles[i]];}
     return s;
   }
   function active(s,i){const x=i%5,y=Math.floor(i/5),g=s.gaze;return x>=g.x&&x<g.x+g.w&&y>=g.y&&y<g.y+g.h;}
@@ -58,7 +59,7 @@
   function serialize(s){return JSON.stringify(s);}
   function restore(raw){try{const s=JSON.parse(raw);if(!s||s.version!==1||!Number.isInteger(s.scene)||s.scene<0||s.scene>3)return null;
     const num=(v,a,b)=>typeof v==='number'&&Number.isFinite(v)&&v>=a&&v<=b;
-    if(!['ready','running','paused','reward','won','lost'].includes(s.phase)||!num(s.wave,1,SCENARIOS[s.scene].waves)||!Number.isInteger(s.wave)||!num(s.wall,0,100)||!num(s.maxWall,1,100)||s.wall>s.maxWall||!num(s.time,0,1e7)||!num(s.clock,0,32)||!num(s.spawnClock,-1,10)||!num(s.spawned,0,totalEnemies(s))||!num(s.kills,0,1000)||!num(s.nextId,1,1000)||!num(s.rng,0,4294967295)||!num(s.seed,0,4294967295)||!num(s.guardWear,0,10)||!num(s.completed,0,6)||!num(s.swaps,0,2))return null;
+    if(!['ready','running','paused','reward','won','lost'].includes(s.phase)||!num(s.wave,1,SCENARIOS[s.scene].waves)||!Number.isInteger(s.wave)||!num(s.wall,0,100)||!num(s.maxWall,1,100)||s.wall>s.maxWall||!num(s.time,0,1e7)||!num(s.clock,0,32)||!num(s.spawnClock,-1,10)||!num(s.spawned,0,totalEnemies(s))||!num(s.kills,0,1000)||!num(s.nextId,1,1000)||!num(s.rng,0,4294967295)||!num(s.seed,0,4294967295)||!num(s.guardWear,0,10)||!num(s.completed,0,6)||!num(s.swaps,0,4))return null;
     if(!s.gaze||![2,3].includes(s.gaze.w)||s.gaze.h!==2||!Number.isInteger(s.gaze.x)||!Number.isInteger(s.gaze.y)||!num(s.gaze.x,0,5-s.gaze.w)||!num(s.gaze.y,0,2))return null;
     if(!Array.isArray(s.tiles)||s.tiles.length!==20||s.tiles.some(t=>!t||!TYPES.includes(t.type)||!num(t.progress,0,5)))return null;
     if(!Array.isArray(s.enemies)||s.enemies.length>30||s.enemies.some(e=>!e||!ENEMY[e.type]||!num(e.id,1,1000)||!num(e.hp,0,100)||!num(e.maxHp,1,100)||!num(e.pos,0,1)||!num(e.attack,-.25,2)))return null;

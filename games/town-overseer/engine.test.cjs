@@ -13,3 +13,13 @@ test('random challenges vary, remain legally winnable across seeds, and use ever
 test('fixed gaze fails; defeat stops production and combat',()=>{const s=E.create(0,123);E.start(s);tick(s,3000);assert.equal(s.phase,'lost');assert.equal(s.wall,0);const saved=E.serialize(s);tick(s,100);assert.equal(E.serialize(s),saved);conservation(s);});
 test('every upgrade branch is attainable and performs its stated change',()=>{const offerStates={};for(let seed=1;seed<60&&Object.keys(offerStates).length<6;seed++){const s=E.create(0,seed);for(let i=0;i<300&&s.phase!=='reward';i++)bot.advance(s);for(const key of s.offers)offerStates[key]=E.serialize(s);}assert.equal(Object.keys(offerStates).length,6);for(const key of E.UPGRADES){const s=E.restore(offerStates[key]);const before=JSON.parse(E.serialize(s));assert.ok(E.choose(s,key));assert.equal(s.upgrades[key],1);assert.equal(s.phase,'ready');assert.equal(s.wave,2);assert.equal(E.choose(s,key),false);if(key==='wide')assert.equal(s.gaze.w,3);if(key==='walls')assert.equal(s.maxWall,before.maxWall+10);if(key==='supply')assert.equal(s.resources.food,before.resources.food+12);conservation(s);}});
 test('bad saves are rejected; legitimate state is preserved without elapsed offline time',()=>{for(const raw of ['{','null','{}','[]','42','"text"'])assert.equal(E.restore(raw),null);const good=E.create(2,42);for(const edit of [s=>s.resources.food=-1,s=>s.resources.wood=999,s=>s.tiles.pop(),s=>s.gaze.x=99,s=>s.phase='alien',s=>s.enemies=[{}],s=>delete s.ledger,s=>s.upgrades.wide=22,s=>s.clock=1e99,s=>s.tiles[0].progress=null]){const s=JSON.parse(E.serialize(good));edit(s);assert.equal(E.restore(E.serialize(s)),null);}const s=bot.run(2).state;assert.deepEqual(E.restore(E.serialize(s)),s);});
+
+test('daily layouts are replayable and four swaps survive loading',()=>{
+  for(let i=0;i<4;i++){
+    const s=E.create(i,20261219,true);
+    assert.deepEqual(s.tiles,E.create(i,20261219,true).tiles);
+    assert.equal(E.restore(E.serialize(s)).swaps,4);
+    for(let n=0;n<4;n++)assert.ok(E.swap(s,n,n+1));
+    assert.ok(!E.swap(s,4,5));
+  }
+});

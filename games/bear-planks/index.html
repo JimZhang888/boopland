@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="bear.title">小熊借木过河</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<link rel="icon" type="image/webp" href="cover.webp">
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="river.css">
+<main>
+<header>
+  <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12 10 19M3 12Q15 11 21 12"/></svg><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="bear.title"></h1>
+  <button id="help" data-i18n-label="bear.help" data-i18n-title="bear.help">?</button>
+</header>
+<section id="layout">
+  <div id="stage"><svg xmlns="http://www.w3.org/2000/svg" id="river" role="group" data-i18n-label="bear.goal"></svg></div>
+  <div id="panel">
+    <div id="stats">
+      <button id="map" data-i18n-title="bear.levels"><svg viewBox="0 0 24 24"><path d="M2 3h8v7H2ZM14 3h7v7h-7ZM2 14h8v7H2ZM14 14h7v7h-7Z"/></svg><span id="number"></span></button>
+      <div><small data-i18n="bear.moves"></small><b id="count"></b></div>
+      <div><small data-i18n="bear.par"></small><b id="par"></b></div>
+      <div><small data-i18n="bear.best"></small><b id="best"></b></div>
+    </div>
+    <div id="status" role="status"><span id="msg"></span></div>
+    <div id="controls">
+      <button id="undo" data-i18n-title="bear.undo" data-i18n-label="bear.undo"><svg viewBox="0 0 24 24"><path d="M9 4 3 10 9 16M4 10Q9 9 14 10C24 10 22 21 14 20L10 20"/></svg><span data-i18n="bear.undo"></span></button>
+      <button id="hint" data-i18n-title="bear.hint" data-i18n-label="bear.hint"><svg viewBox="0 0 24 24"><path d="M9 17C9 13 5 13 5 8A7 7 0 0 1 19 8C19 13 15 14 15 17ZM10 21h4M12 17V11L10 9M12 11 14 9"/></svg><span data-i18n="bear.hint"></span></button>
+      <button id="reset" data-i18n-title="bear.reset" data-i18n-label="bear.reset"><svg viewBox="0 0 24 24"><path d="M3 4v6l6-1M3 10A9 9 0 1 1 6 19"/></svg><span data-i18n="bear.reset"></span></button>
+      <button id="replay" data-i18n-title="bear.replay" data-i18n-label="bear.replay"><svg viewBox="0 0 24 24"><path d="M6 5v14m5-14v14l10-7Z"/></svg><span data-i18n="bear.replay"></span></button>
+    </div>
+    <div id="extras"><button id="daily"></button><button id="editor"></button></div>
+    <div id="tools" hidden></div>
+    <div id="playback" hidden></div>
+  </div>
+</section>
+</main>
+<dialog id="sheet" aria-labelledby="caption">
+  <div class="heading"><h2 id="caption"></h2><button id="close" data-i18n-label="bear.close">×</button></div>
+  <div id="body"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="river.js"></script>
+<script src="levels.js"></script>
+<script src="ink.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

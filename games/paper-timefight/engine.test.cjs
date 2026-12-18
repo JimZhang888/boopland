@@ -17,3 +17,12 @@ test('recorded input restores full state and every replay snapshot exactly',()=>
 test('corrupt saves are rejected, not executed or trusted',()=>{for(const data of [null,{v:1,index:40,log:[]},{v:1,index:0,log:[['a','cheat',0]]},{v:1,index:0,log:[['s',999999,0,0,0]]},{v:1,index:0,log:[['s',2,5,0,0]]}])assert.throws(()=>Engine.restore(levels,data));});
 test('all 18 authored rooms have legal player, enemy and item spawns',()=>{assert.equal(levels.length,18);for(const l of levels){const e=new Engine(l);assert.ok(e.canStand(e.p.x,e.p.y,e.p.r),l.name);for(const z of e.enemies)assert.ok(e.canStand(z.x,z.y,z.r),l.name);for(const z of e.items)assert.ok(e.canStand(z.x,z.y,8),l.name);}});
 test('swept helpers handle tangency, zero motion and segment bounds',()=>{assert.equal(segmentCircle(0,0,0,0,{x:4,y:0},1),Infinity);assert.equal(segmentCircle(0,0,10,0,{x:5,y:1},1),.5);assert.equal(segmentBox(0,0,0,10,{x:2,y:2,w:1,h:1}),null);});
+
+test('counter challenge starts low and rewards a real parry without exceeding capacity',()=>{
+  const e=new Engine({...bare(),counter:true});
+  assert.equal(e.p.ammo,1);
+  e.act('guard');
+  for(let i=0;i<3;i++)e.projectile(110,240,Math.PI,205,'enemy');
+  e.tick();assert.equal(e.reflected,3);assert.equal(e.p.ammo,3);
+  assert.equal(new Engine(bare()).p.ammo,3);
+});

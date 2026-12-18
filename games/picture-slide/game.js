@@ -2,7 +2,7 @@
   'use strict';
   const E = window.PictureSlide, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('pictureSlide.' + key, values);
-  const board = $('board'), dialog = $('dialog'), storageKey = 'boopland-picture-slide-v1';
+  const board = $('board'), dialog = $('dialog'), storageKey = 'boopland-picture-slide-v1' + PaperTrial.suffix;
   const levels = document.querySelectorAll('input[name="size"]');
   const pictures = { cottage: './assets/cottage-boop.webp', coast: './assets/coast-boop.webp', garden: './assets/garden-boop.webp' };
   let records = {}, showNumbers = true, size = 3;
@@ -20,7 +20,8 @@
     }
   } catch { /* The game also works with unavailable or malformed browser storage. */ }
 
-  let state = E.create(size), imageId = 'cottage', imageUrl = pictures.cottage;
+  const deal = n => E.create(n, PaperTrial.active ? PaperTrial.random(n) : Math.random);
+  let state = deal(size), imageId = 'cottage', imageUrl = pictures.cottage;
   let elapsed = 0, runningSince = null, started = false, statusKey = 'ready';
   let dialogKind = '', pendingAction = null, tileNodes = [], blankNode;
   let winTimer = null, pointer = null, suppressClickUntil = 0, uploadVersion = 0, newBest = false;
@@ -92,7 +93,9 @@
     board.dataset.won = String(state.won);
     board.classList.toggle('hide-numbers', !showNumbers);
     board.setAttribute('aria-label', t('boardLabel', { size: state.size, row: Math.floor(state.blank / state.size) + 1, col: state.blank % state.size + 1 }));
-    $('moves').textContent = state.moves;
+    $('moves').textContent = PaperTrial.active ? state.moves+'/'+state.par : state.moves;
+    $('moves').classList.toggle('daily-par', PaperTrial.active);
+    $('moves').classList.toggle('over-par', PaperTrial.active && state.moves>state.par);
     $('placed').textContent = placed + ' / ' + (state.tiles.length - 1);
     $('status').textContent = t(state.won ? 'solved' : statusKey);
     $('undo').disabled = state.won || state.history.length === 0;
@@ -115,7 +118,7 @@
     if (!E.slideLine(state, index)) { statusKey = 'blocked'; render(); return false; }
     started = true; statusKey = 'playing'; startClock();
     if (state.won) {
-      stopClock(); rememberWin(); clearTimeout(winTimer);
+      stopClock(); if(state.moves<=state.par) PaperTrial.win(); rememberWin(); clearTimeout(winTimer);
       winTimer = setTimeout(() => { if (state.won && !dialog.open) openDialog('win'); }, 420);
     }
     render(); return true;
@@ -125,7 +128,7 @@
     statusKey = 'undone'; render();
   }
   function resetClock() { runningSince = null; elapsed = 0; started = false; newBest = false; statusKey = 'ready'; clearTimeout(winTimer); pointer = null; }
-  function newGame(nextSize = state.size) { resetClock(); state = E.create(nextSize); buildBoard(); save(); }
+  function newGame(nextSize = state.size) { resetClock(); state = deal(nextSize); buildBoard(); save(); }
   function restart() { resetClock(); E.restart(state); render(); }
   function confirmAction(action) {
     if (started && !state.won) { pendingAction = action; openDialog('confirm'); }
@@ -153,6 +156,7 @@
     const heading = element('h2', '', t(titleKeys[dialogKind])); heading.id = 'dialog-title'; content.append(heading);
     const actions = element('div', 'dialog-actions');
     if (dialogKind === 'help') {
+      PaperTrial.mount(content, 'slide');
       // Show the final slide into the gap using the current picture and grid.
       const example = element('div', 'slide-example');
       example.setAttribute('aria-hidden', 'true');
@@ -177,7 +181,9 @@
       [['moves', state.moves], ['time', formatTime(elapsed)]].forEach(([key, value]) => {
         const stat = element('div'); stat.append(element('span', '', t(key)), element('strong', '', value)); stats.append(stat);
       });
-      content.append(stats); actions.append(dialogButton('admire', 'close'), dialogButton('again', 'again', true));
+      content.append(stats);
+      if (PaperTrial.active) content.append(element('p','', (state.moves<=state.par?'★ ':'')+PaperTrial.t('target')+' '+state.par+' · '+t('moves')+' '+state.moves));
+      actions.append(dialogButton('admire', 'close'), dialogButton('again', 'again', true));
     } else if (dialogKind === 'uploadError') {
       content.append(element('p', '', t('uploadErrorCopy'))); actions.append(dialogButton('gotIt', 'close', true));
     }

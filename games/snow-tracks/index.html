@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="tracks.title">雪地寻踪</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+<link rel="icon" type="image/svg+xml" href="cover.svg">
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="tracks.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
+    <h1 data-i18n="tracks.title"></h1>
+    <button id="levels" data-i18n-title="tracks.cases"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b id="number"></b></button>
+    <button id="help" data-i18n-label="tracks.help">?</button>
+  </header>
+  <section id="meadow">
+    <div id="board"></div>
+  </section>
+  <section id="paper">
+    <div id="clues">
+      <button id="previous" data-i18n-label="tracks.prev">‹</button>
+      <button id="evidence"><small id="tag"></small><span id="statement"></span></button>
+      <button id="following" data-i18n-label="tracks.follow">›</button>
+    </div>
+    <div id="note" role="status"></div>
+    <div id="slots"></div>
+    <div id="roster"></div>
+    <div id="bar">
+      <button id="undo" data-i18n-label="tracks.undo" data-i18n-title="tracks.undo">↶</button>
+      <button id="reset" data-i18n-label="tracks.reset" data-i18n-title="tracks.reset">↺</button>
+      <button id="hint" data-i18n="tracks.hint"></button>
+      <button id="check" class="primary"></button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="sheet">
+    <div class="head"><h2 id="heading"></h2><button id="close" data-i18n-label="tracks.close">×</button></div>
+    <div id="details"></div>
+    <button id="done" class="primary"></button>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="tracks.js"></script>
+<script src="sketch.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

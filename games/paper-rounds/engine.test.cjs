@@ -80,3 +80,19 @@ test('all eight dictionaries, local asset paths and integration catalog are comp
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/, 1)[0])),'Missing local file: '+m[1]);
   const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));assert.equal(entry.category,'策略');assert.equal(Object.keys(entry.locales).length,7);assert.equal(entry.compositeScore,undefined);assert.ok(fs.existsSync(path.resolve(__dirname,'../..',entry.cover)));
 });
+
+test('expert mode allows exactly two tools per shot even after reloading',()=>{
+  const random=rng(321);
+  let s=E.create(1,'campaign',random,true);
+  assert.ok(E.act(s,0,{type:'peek'},random));
+  const second=s.ahead[0];
+  s=E.restore(s);
+  assert.ok(E.act(s,0,{type:'skip'},random));
+  assert.equal(s.known[0],second);
+  assert.ok(!E.act(s,0,{type:'rotate'},random));
+  assert.ok(E.act(s,0,{type:'fire',target:1},random));
+  assert.equal(s.spent,0);
+  assert.ok(E.act(s,1,{type:'rotate'},random));
+  assert.ok(E.act(s,1,{type:'peek'},random));
+  assert.equal(E.restore({...s,spent:3}),null);
+});

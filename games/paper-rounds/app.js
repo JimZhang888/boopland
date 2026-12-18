@@ -1,11 +1,11 @@
 /* A local paper table. The hidden queue stays inside the engine state. */
 (()=>{'use strict';
 const E=PaperRounds,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('paperRounds.'+key,values);
-const KEY='boopland-paper-rounds-v1',names=['robin','turtle','fox'];
+const KEY='boopland-paper-rounds-v1' + PaperTrial.suffix,names=['robin','turtle','fox'];
 let state,progress={cleared:0,best:0},paused=true,timer=null,modalKind='',storageOk=true,recovered=false,hadSave=false;
 try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);if(saved.version!==1||!Number.isInteger(saved.cleared)||saved.cleared<0||saved.cleared>9||!Number.isInteger(saved.best)||saved.best<0||saved.best>99999)throw Error('Invalid progress');progress={cleared:saved.cleared,best:saved.best};state=E.restore(saved.current);if(!state)throw Error('Invalid match');hadSave=true;}}
 catch{recovered=true;}
-if(!state)state=E.create();
+if(!state)state=E.create(1,"campaign",Math.random,PaperTrial.active);
 function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,...progress,current:state}));storageOk=true;}catch{storageOk=false;}}
 function opponent(){return t(names[E.config(state.level,state.mode).style]);}
 function who(actor){return actor===0?t('you'):opponent();}
@@ -68,7 +68,7 @@ function render(){
   const keep = $('self').querySelector('small'), hit = $('other').querySelector('small');
   keep.textContent = enabled ? percent(1-v.probability)+' · '+t('keepChance') : t('selfHint');
   hit.textContent = enabled ? percent(v.probability)+' · '+t('confetti') : t('otherHint');
-  $('self').disabled=$('other').disabled=!enabled;$('tool-note').textContent=t(v.used?'toolUsed':'toolReady');
+  $('self').disabled=$('other').disabled=!enabled;$('tool-note').textContent=state.combo ? '◇ '+(2-state.spent)+'/2' : t(v.used?'toolUsed':'toolReady');
 }
 function stopTimer(){clearTimeout(timer);timer=null;}
 function schedule(){stopTimer();if(paused||state.status!=='playing'||state.actor!==1)return;timer=setTimeout(()=>{if(!paused&&!document.hidden&&state.actor===1){const decision=E.choose(E.view(state,1));if(E.act(state,1,decision)){afterAction(decision);}}},1050);}
@@ -78,7 +78,7 @@ function player(action){if(paused||state.actor!==0)return;if(E.act(state,0,actio
 function node(tag,text,className){const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;return el;}
 function paragraph(key,values,className){$('modal-body').append(node('p',t(key,values),className));}
 function action(label,fn,primary=false,id){const b=node('button',t(label),primary?'primary':'');if(id)b.id=id;b.addEventListener('click',fn);$('modal-actions').append(b);return b;}
-function start(level,mode){state=E.create(level,mode);save();hideModal();}
+function start(level,mode){state=E.create(level,mode,Math.random,PaperTrial.active);save();hideModal();}
 function hideModal(){if($('modal').open)$('modal').close();modalKind='';paused=false;render();schedule();}
 function openModal(kind){stopTimer();paused=true;modalKind=kind;render();drawModal();if(!$('modal').open)$('modal').showModal();$('modal-body').scrollTop=0;}
 function drawModal(){
@@ -86,7 +86,7 @@ function drawModal(){
   const titles={welcome:'welcome',help:'rulesTitle',pause:'paused',restart:'restartTitle',menu:'menu',history:'historyTitle',result:state.status==='won'?(state.mode==='campaign'&&state.level===9?'complete':'win'):'loss'};
   $('modal-title').textContent=t(titles[kind]);
   if(kind==='welcome'){$('modal-body').append(node('div','', 'intro-art'));paragraph('intro');paragraph('guide1');paragraph('guide2');paragraph(!storageOk?'saveFail':recovered?'recovered':'saveOk',{},!storageOk||recovered?'notice':'');action(hadSave?'resume':'start',()=>state.status==='playing'?hideModal():openModal('result'),true,'begin');action('menu',()=>openModal('menu'));}
-  if(kind==='help'){for(let i=1;i<=7;i++)paragraph('guide'+i);for(let i=0;i<3;i++){$('modal-body').append(node('h2',t(names[i])));paragraph(names[i]+'Desc');}action('resume',hideModal,true,'resume');}
+  if(kind==='help'){PaperTrial.mount($('modal-body'),'combo');for(let i=1;i<=7;i++)if(i!==5||!state.combo)paragraph('guide'+i);for(let i=0;i<3;i++){$('modal-body').append(node('h2',t(names[i])));paragraph(names[i]+'Desc');}action('resume',hideModal,true,'resume');}
   if(kind==='pause'){paragraph('pauseText');paragraph(!storageOk?'saveFail':'saveOk');action('resume',hideModal,true,'resume');action('menu',()=>openModal('menu'));}
   if(kind==='restart'){paragraph('restartText');action('restart',()=>start(state.level,state.mode),true,'confirm-restart');action('cancel',hideModal);}
   if(kind==='menu'){

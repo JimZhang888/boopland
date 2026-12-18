@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#f5f3eb">
   <meta name="description" content="在方格纸上寻找线索，插一面小旗，解开一页铅笔扫雷。" data-i18n-content="pencilMines.description">
   <title data-i18n="pencilMines.pageTitle">铅笔扫雷 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
+  <link rel="stylesheet" href="../../assets/paper-trial.css">
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/game-paper.css">
@@ -147,6 +148,7 @@
     <button class="icon-button dialog-close" id="close-help" data-i18n-label="pencilMines.close">×</button>
     <svg class="icon" aria-hidden="true"><use href="#icon-pencil"/></svg>
     <h2 id="help-title" data-i18n="pencilMines.helpTitle">一页扫雷小抄</h2>
+    <div id="trial-slot"></div>
     <ol class="rules">
       <li data-i18n="pencilMines.ruleGoal"></li>
       <li data-i18n="pencilMines.ruleNumber"></li>
@@ -182,6 +184,7 @@
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
+  <script src="../../assets/paper-trial.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

@@ -18,6 +18,21 @@
     { par: 4, tee: 100, hole: 880, terrain: [[0,405],[600,405],[780,320],[1000,320]], sand: [[290,385]], pads: [[470,575]], movers: [{x:690,y:205,w:18,h:125,amplitude:92,period:3.8,phase:1}], aim: [30,52] },
     { par: 5, tee: 90, hole: 900, terrain: [[0,400],[350,400],[500,440],[620,440],[790,330],[1000,330]], sand: [[390,490]], pads: [[520,610]], switch: {x:290,y:388,r:23}, gate: {x:765,y:100,w:22,h:247}, movers: [{x:665,y:210,w:18,h:115,amplitude:70,period:4.2,phase:.5}], aim: [10,31] }
   ];
+  function expertCourse() {
+    // Preserve each hole's theme so that the same artwork and tips still apply.
+    const course = [
+      {par:3,tee:105,hole:880,terrain:[[0,398],[195,398],[330,330],[420,330],[570,410],[730,355],[1000,355]],sand:[],pads:[],aim:[40,60]},
+      {par:3,tee:110,hole:885,terrain:[[0,312],[210,312],[355,422],[620,422],[755,376],[1000,376]],sand:[[340,430],[555,625]],pads:[],aim:[36,64]},
+      {par:3,tee:90,hole:890,terrain:[[0,417],[190,417],[335,285],[490,285],[645,412],[795,332],[1000,332]],sand:[],pads:[],aim:[46,70]},
+      {par:4,tee:95,hole:870,terrain:[[0,385],[300,385],[435,448],[585,448],[720,275],[1000,275]],sand:[[310,370]],pads:[[440,560]],aim:[21,52]},
+      {par:4,tee:105,hole:855,terrain:[[0,405],[280,405],[395,345],[550,345],[710,395],[1000,395]],sand:[[640,745]],pads:[],movers:[{x:465,y:161,w:24,h:126,amplitude:85,period:3.2,phase:1}],aim:[34,63]},
+      {par:4,tee:90,hole:895,terrain:[[0,356],[420,356],[580,420],[1000,420]],sand:[[610,705]],pads:[],switch:{x:325,y:344,r:22},gate:{x:715,y:178,w:19,h:242},aim:[8,43]},
+      {par:4,tee:105,hole:895,terrain:[[0,398],[245,398],[375,306],[500,306],[640,448],[735,448],[825,375],[1000,375]],sand:[[395,495],[635,730]],pads:[],aim:[47,65]},
+      {par:4,tee:95,hole:860,terrain:[[0,350],[195,350],[340,421],[570,421],[710,290],[1000,290]],sand:[[335,405]],pads:[[440,560]],movers:[{x:638,y:170,w:18,h:120,amplitude:80,period:3.3,phase:0}],aim:[26,55]},
+      {par:5,tee:90,hole:890,terrain:[[0,390],[355,390],[470,448],[600,448],[775,290],[1000,290]],sand:[[350,445]],pads:[[485,590]],switch:{x:320,y:378,r:22},gate:{x:765,y:90,w:25,h:209},movers:[{x:645,y:183,w:18,h:125,amplitude:85,period:3.5,phase:1}],aim:[10,41]}
+    ];
+    LEVELS.splice(0,LEVELS.length,...course);
+  }
   function groundAt(level, x) {
     const points = level.terrain;
     for (let i = 0; i < points.length - 1; i++) {
@@ -130,5 +145,5 @@
     const current=clamp(Number.isInteger(source.current)?source.current:0,0,unlocked-1);
     return {best,current,unlocked};
   }
-  return {WIDTH,HEIGHT,RADIUS,GRAVITY,SPEED,STEP,LEVELS,Game,groundAt,onSand,moverAt,circleRect,cleanSave,clamp};
+  return {expertCourse,WIDTH,HEIGHT,RADIUS,GRAVITY,SPEED,STEP,LEVELS,Game,groundAt,onSand,moverAt,circleRect,cleanSave,clamp};
 });

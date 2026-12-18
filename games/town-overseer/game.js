@@ -1,9 +1,10 @@
 (() => {
 'use strict';
-const E=TownEngine, I=BooplandI18n, $=id=>document.getElementById(id), t=(key,values)=>I.t('town.'+key,values), SAVE='boopland-town-overseer-v1', META='boopland-town-overseer-records-v1';
+const E=TownEngine, I=BooplandI18n, $=id=>document.getElementById(id), t=(key,values)=>I.t('town.'+key,values), SAVE='boopland-town-overseer-v1' + PaperTrial.suffix, META='boopland-town-overseer-records-v1' + PaperTrial.suffix;
 let state, records=[],notice='',modal='',arranging=false,selected=-1,inspect=0,last=0,acc=0,saveClock=0,previousFocus;
 try {const raw=localStorage.getItem(SAVE);state=raw?E.restore(raw):null;if(raw&&!state)notice='badSave';const metaRaw=localStorage.getItem(META);try{const meta=JSON.parse(metaRaw||'[]');if(Array.isArray(meta))records=meta.filter(n=>Number.isInteger(n)&&n>=0&&n<=3);}catch{notice='badSave';}}catch{notice='noStorage';}
-const hasSave=!!state;if(!state)state=E.create();if(state.phase==='running')E.pause(state);
+const build = scene => PaperTrial.active ? E.create(scene, PaperTrial.seed(scene), true) : E.create(scene);
+const hasSave=!!state;if(!state)state=build(0);if(state.phase==='running')E.pause(state);
 const tiles=[];for(let i=0;i<20;i++){const b=document.createElement('button');b.className='tile';b.dataset.index=i;b.innerHTML='<img alt="" draggable="false"><span class="tile-name"></span><span class="bonus" aria-hidden="true"></span><span class="blocked" aria-hidden="true"></span><span class="progress"></span>';$('board').append(b);tiles.push(b);}const gaze=document.createElement('div');gaze.id='gaze';$('board').append(gaze);
 function save(){try{localStorage.setItem(SAVE,E.serialize(state));localStorage.setItem(META,JSON.stringify(records));}catch{notice='noStorage';}}
 function phaseLabel(){return state.phase==='running'?'runHint':state.phase==='reward'?'rewardHint':state.phase==='ready'?'readyHint':state.phase==='paused'?'paused':state.phase;}
@@ -30,7 +31,7 @@ function openDialog(kind){previousFocus=document.activeElement;modal=kind;$('ove
  if(kind==='menu'){
    paragraph('intro');const list=el('div','','scene-list');for(let i=0;i<4;i++){const b=btn('',()=>newGame(i));b.className='scene-card';b.append(el('strong',t('scene'+i)),el('span',t('desc'+i)));if(records.includes(i))b.append(el('em','✓ '+t('cleared')));b.dataset.scene=i;list.append(b);}$('dialog-body').append(list);if(notice)paragraph(notice);if(hasSave||state.time>0)$('dialog-actions').append(btn(t('continue'),()=>{closeDialog();showPhase();},true));
  }else if(kind==='help'){
-   GamePace.mount($('dialog-body'));paragraph('watchGuide');paragraph('chainText');const grid=el('div','','guide-grid');for(const type of E.TYPES.filter(x=>x!=='park'))grid.append(el('p',t(type)+' — '+t(type+'Info')));$('dialog-body').append(grid);paragraph('adjacency');paragraph('enemyGuide');paragraph('saveGuide');paragraph('controls');$('dialog-actions').append(btn(t('close'),()=>{closeDialog();if(state.phase==='paused')openDialog('paused');},true));
+   PaperTrial.mount($('dialog-body'),'town');GamePace.mount($('dialog-body'));paragraph('watchGuide');paragraph('chainText');const grid=el('div','','guide-grid');for(const type of E.TYPES.filter(x=>x!=='park'))grid.append(el('p',t(type)+' — '+t(type+'Info')));$('dialog-body').append(grid);paragraph('adjacency');paragraph('enemyGuide');paragraph('saveGuide');paragraph('controls');$('dialog-actions').append(btn(t('close'),()=>{closeDialog();if(state.phase==='paused')openDialog('paused');},true));
  }else if(kind==='paused'){
    GamePace.mount($('dialog-body'));paragraph('pausedText');if(notice)paragraph(notice);$('dialog-actions').append(btn(t('resume'),()=>{closeDialog();E.resume(state);last=performance.now();save();render();},true),btn(t('menu'),()=>openDialog('menu')));
  }else if(kind==='reward'){
@@ -43,7 +44,7 @@ function openDialog(kind){previousFocus=document.activeElement;modal=kind;$('ove
  render();requestAnimationFrame(()=>($('dialog-actions').querySelector('button')||$('dialog-body').querySelector('button')||$('close')).focus());
 }
 function showPhase(){if(state.phase==='reward')openDialog('reward');else if(['won','lost'].includes(state.phase))openDialog('result');else if(state.phase==='paused')openDialog('paused');}
-function newGame(scene){state=E.create(scene);notice=notice==='noStorage'?notice:'';arranging=false;selected=-1;inspect=0;closeDialog();save();render();}
+function newGame(scene){state=build(scene);notice=notice==='noStorage'?notice:'';arranging=false;selected=-1;inspect=0;closeDialog();save();render();}
 function pause(){if(E.pause(state)){save();openDialog('paused');}}
 function action(){if(state.phase==='running')pause();else if(state.phase==='paused'){E.resume(state);closeDialog();last=performance.now();save();render();}else if(state.phase==='ready'){arranging=false;selected=-1;E.start(state);last=performance.now();save();render();}else if(state.phase==='reward')openDialog('reward');else openDialog('menu');}
 $('action').onclick=action;$('pause').onclick=action;
@@ -64,7 +65,7 @@ document.addEventListener('keydown',e=>{
 function backgroundPause(){if(E.pause(state)){save();openDialog('paused');}last=0;acc=0;}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();});window.addEventListener('blur',backgroundPause);window.addEventListener('pagehide',()=>{E.pause(state);save();});
 window.addEventListener('boopland:languagechange',()=>{render();if(modal)openDialog(modal);});
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(state.phase==='running'&&!modal){acc+=elapsed * GamePace.rate;while(acc>=.1&&state.phase==='running'){E.step(state,.1);acc-=.1;}saveClock+=elapsed;render();if(saveClock>=1){saveClock=0;save();}if(state.phase!=='running'){if(state.phase==='won'&&!records.includes(state.scene))records.push(state.scene);save();showPhase();}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(state.phase==='running'&&!modal){acc+=elapsed * GamePace.rate;while(acc>=.1&&state.phase==='running'){E.step(state,.1);acc-=.1;}saveClock+=elapsed;render();if(saveClock>=1){saveClock=0;save();}if(state.phase!=='running'){if(state.phase==='won')PaperTrial.win();if(state.phase==='won'&&!records.includes(state.scene))records.push(state.scene);save();showPhase();}}requestAnimationFrame(frame);}
 window.TownGame=Object.freeze({snapshot:()=>JSON.parse(E.serialize(state)),records:()=>[...records]});
 render();resize();if(hasSave)showPhase();else openDialog('menu');requestAnimationFrame(frame);
 })();

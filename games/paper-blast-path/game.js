@@ -1,10 +1,11 @@
 (() => {
   'use strict';
   const E=window.PaperBlast, I=window.BooplandI18n, $=id=>document.getElementById(id), t=(k,v)=>I.t('paperBlast.'+k,v);
-  const canvas=$('scene'),SAVE='boopland-paper-blast-path-v1';
+  const canvas=$('scene'),SAVE='boopland-paper-blast-path-v1' + PaperTrial.suffix;
   const paint=window.createPaperBlastArt(canvas,$('sketch'),draw);
   let raw=null,storageWorks=true;
   try{raw=localStorage.getItem(SAVE);}catch{storageWorks=false;}
+  if (PaperTrial.active) E.ROOMS.forEach(room=>{room.expert=true;});
   const loaded=raw?E.load(raw):{state:E.create(),recovered:false};
   let state=loaded.state,hasSave=!!raw&&!loaded.recovered,started=false,modal='intro',last=0,acc=0,saveAt=0;
   let pending={},held=new Set(),noticeKey=loaded.recovered?'recovered':!storageWorks?'storageOff':'readyBomb',noticeUntil=0,drawTime=0,focusBefore=null;
@@ -38,7 +39,7 @@
       $('dialogTitle').textContent=t('title');
       const hero=node('div',undefined,'hero'),img=node('img');
       img.src='cover-play.webp';img.alt='';img.className='intro-cover';
-      hero.append(header,img,node('p',t('intro'),'intro-copy'));
+      hero.append(header,img,node('p',PaperTrial.active?PaperTrial.t('jump'):t('intro'),'intro-copy'));
       body.append(hero);
       const how=node('div',undefined,'howto');
       ['how1','how2','how3'].forEach((k,i)=>{
@@ -61,9 +62,10 @@
       $('dialogTitle').textContent=t('restartTitle');paragraph(body,'restartText','intro-copy');
       setPrimary('restartConfirm',()=>{state=E.create(state.seed);hasSave=false;saveAt=0;noticeKey='readyBomb';noticeUntil=0;save();resume();});setSecondary('cancel',()=>setModal(started?'pause':'intro'));
     } else if(kind==='help'){
+      PaperTrial.mount(body,'jump');
       GamePace.mount(body);
       $('dialogTitle').textContent=t('help');['pop','gust','echo'].forEach(type=>guide(body,type));
-      const list=node('ul',undefined,'rules-list');for(let i=1;i<=5;i++)list.append(node('li',t('rule'+i)));body.append(list);paragraph(body,'shortkeys');paragraph(body,'returnHint');setPrimary(started?'resume':'close',()=>started?resume():setModal('intro'));
+      const list=node('ul',undefined,'rules-list');for(let i=1;i<=5;i++)if(!PaperTrial.active||(i!==1&&i!==5))list.append(node('li',t('rule'+i)));body.append(list);paragraph(body,'shortkeys');paragraph(body,'returnHint');setPrimary(started?'resume':'close',()=>started?resume():setModal('intro'));
     } else if(kind==='map'){
       $('dialogTitle').textContent=t('map');paragraph(body,'mapText');
       for(let c=0;c<4;c++){
@@ -97,7 +99,7 @@
     started=true;modal=null;$('overlay').hidden=true;state.active=true;acc=0;last=0;clearInput();
     (focusBefore&&focusBefore.isConnected?focusBefore:canvas).focus({preventScroll:true});updateHud();
   }
-  function command(name){if(modal||state.won)return;if(name==='place'&&(!state.player.grounded||state.bomb)){notify(state.bomb?'bombPlaced':'needGround');return;}if(name==='blast'&&!state.bomb){notify('noBomb');return;}pending[name]=true;}
+  function command(name){if(modal||state.won)return;if(name==='place'&&(!E.canPlace(state)||state.bomb)){notify(state.bomb?'bombPlaced':'needGround');return;}if(name==='blast'&&!state.bomb){notify('noBomb');return;}pending[name]=true;}
   function changeType(type){if(modal||!E.unlocked(state).includes(type))return;pending.type=type;state.type=type;updateHud();}
   function cycle(){const options=E.unlocked(state);changeType(options[(options.indexOf(state.type)+1)%options.length]);}
   $('helpButton').onclick=()=>setModal('help');$('mapButton').onclick=()=>setModal('map');$('pauseButton').onclick=()=>modal?resume():setModal('pause');
@@ -130,7 +132,7 @@
   let lastHud='';
   function updateHud(){
     const p=state.rooms[state.room],stats=E.stats(state);
-    const key=[I.language,state.room,state.type,state.bomb?.type,state.player.grounded,
+    const key=[I.language,state.room,state.type,state.bomb?.type,state.player.grounded,state.player.airUsed,
       p.seals.length,p.switches.length,stats.stamps,noticeKey,
       noticeUntil && state.frames>noticeUntil,stats.cleared].join('|');
     if(lastHud===key)return;
@@ -147,7 +149,7 @@
     const expired = noticeUntil && state.frames > noticeUntil;
     const alreadyPopped = noticeKey === 'bombPlaced' && !state.bomb;
     $('noticeText').textContent=t(expired || alreadyPopped ? (state.bomb?'bombPlaced':'readyBomb') : noticeKey);
-    $('placeButton').disabled=!!state.bomb||!state.player.grounded; $('blastButton').disabled=!state.bomb;$('blastButton').classList.toggle('armed',!!state.bomb);
+    $('placeButton').disabled=!!state.bomb||!E.canPlace(state); $('blastButton').disabled=!state.bomb;$('blastButton').classList.toggle('armed',!!state.bomb);
     document.querySelectorAll('[data-type]').forEach(b=>{b.disabled=!options.includes(b.dataset.type);b.setAttribute('aria-pressed',String(state.type===b.dataset.type));b.title=t(b.dataset.type+'Desc');});
   }
   function handleEvents(events,oldRoom){

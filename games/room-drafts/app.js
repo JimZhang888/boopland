@@ -2,11 +2,17 @@
   'use strict';
   const E=window.ManorEngine, I=window.BooplandI18n, $=id=>document.getElementById(id);
   const t=(k,v)=>I.t('manor.'+k,v), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const RUN='boopland-room-drafts-run-v1', NOTES='boopland-room-drafts-notes-v1';
+  const RUN='boopland-room-drafts-run-v1' + PaperTrial.suffix, NOTES='boopland-room-drafts-notes-v1' + PaperTrial.suffix;
   let saved=null,notebook=[],saveBlocked=false,recovered=false;
   try{saved=localStorage.getItem(RUN);notebook=E.restoreNotes(localStorage.getItem(NOTES));}catch{saveBlocked=true;}
   let state=E.restore(saved),modalType=null,lastMessage='',puzzleMessage='',lastFocus=null,selectedDraft=0;
   const resumed=!!state;
+  function dailyRun(chapter,notes,attempt) {
+    const run = E.newGame(PaperTrial.seed(chapter), notes, chapter, attempt);
+    run.steps = 40;
+    return run;
+  }
+  if(!state && PaperTrial.active) state=dailyRun(0,notebook,1);
   if(!state){recovered=!!saved;const seed=Number(new URL(location.href).searchParams.get('seed'))>>>0;state=E.newGame(seed||crypto.getRandomValues(new Uint32Array(1))[0],notebook);}
   else state.notes=[...new Set([...state.notes,...notebook])];
   const {roomSvg, glyph, picture, plan, gate, opening}=window.ManorArt;
@@ -71,6 +77,12 @@
   function dispatch(a){
     const out=E.action(state,a);
     if(!out.ok){lastMessage=t(out.error in window.ManorLocales.en?out.error:'genericError');if(modalType==='puzzle'){puzzleMessage=lastMessage;show('puzzle');}render();return out;}
+    if (PaperTrial.active && ['restart','next'].includes(out.event)) {
+      const run = out.state;
+      out.state = dailyRun(run.chapter,run.notes,run.attempt);
+      out.state.hints = run.hints;
+    }
+    if (['chapter','won'].includes(out.event)) PaperTrial.win();
     state=out.state;save();
     if(['note','solved','lost'].includes(out.event))lastMessage=t(out.event==='note'?'noteFound':out.event);
     else if(!['rotate','hint','edit'].includes(out.event))lastMessage='';
@@ -181,12 +193,24 @@
     }else if(type==='ending'){
       const won=state.status==='won',lost=state.status==='lost';title=t(won?'won':lost?'lost':'chapterClear');
       body=`<div class="ending-art">${lost?picture('journal'):won?'<img class="landscape" src="art/manor.webp" alt="">':picture('exit')}</div><p>${esc(t(won?'winBody':lost?'lostBody':'chapterBody'))}</p><p class="seed-line">${esc(t('seedLabel',{n:state.seed}))}</p>`;
+      if (PaperTrial.active && !lost) {
+        const key=RUN+'-moves-'+state.chapter;
+        let best=state.moves;
+        try {
+          const prior=Number(localStorage.getItem(key));
+          if (Number.isSafeInteger(prior) && prior>0) best=Math.min(prior,best);
+          localStorage.setItem(key,String(best));
+        } catch { /* The result remains visible without storage. */ }
+        body+='<p class="seed-line">'+esc(t('steps'))+' '+state.moves+' · '+esc(PaperTrial.t('best'))+' '+best+'</p>';
+      }
       actionLabel=t(won?'newTrip':lost?'retry':'next');onAction=()=>dispatch(won?{type:'restart',all:true}:lost?{type:'restart'}:{type:'next'});
     }
     const welcome=type==='intro'||type==='chapterIntro';
     $('modal-close').textContent=t(welcome?'help':'close');
     $('modal-close').onclick=welcome?()=>show('guide'):close;
-    $('modal-title').textContent=title;$('modal-body').innerHTML=body;$('modal-action').hidden=!actionLabel;$('modal-action').textContent=actionLabel;$('modal-action').onclick=onAction;
+    $('modal-title').textContent=title;$('modal-body').innerHTML=body;
+    if(type==='help'||type==='guide') PaperTrial.mount($('modal-body'),'manor');
+    $('modal-action').hidden=!actionLabel;$('modal-action').textContent=actionLabel;$('modal-action').onclick=onAction;
     $('modal').dataset.view=type;$('modal-action').disabled=!!conflict;
     $('modal-action').title=conflict||actionLabel;
     if(type==='draft'){

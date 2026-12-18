@@ -3,7 +3,7 @@
   const E = window.SpiderEngine, I = window.BooplandI18n;
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`spider.${key}`, values);
-  const storageKey = 'boopland-spider-solitaire-v1';
+  const storageKey = 'boopland-spider-solitaire-v1' + PaperTrial.suffix;
   const ranks = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   let restored;
   try { restored = E.restore(JSON.parse(localStorage.getItem(storageKey))); } catch { /* Storage is optional. */ }
@@ -15,6 +15,7 @@
   let dialogMode = '', dialogColumn = -1, pendingDifficulty = state.difficulty, returnFocus = null;
 
   function freshSeed() {
+    if (PaperTrial.active) return PaperTrial.seed();
     try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0; }
   }
 
@@ -194,6 +195,21 @@
 
   function clearSelection() { selected = null; hintTarget = -1; decorateSelection(); }
 
+  // Compare completed suits first, then the number of moves to reach that point.
+  function dailyRecord() {
+    const key = storageKey + '-best-' + state.difficulty;
+    let best = null;
+    try { best = JSON.parse(localStorage.getItem(key)); } catch {}
+    if (!Number.isInteger(best?.sets) || best.sets<1 || best.sets>8 ||
+        !Number.isInteger(best.moves) || best.moves<1) best = null;
+    const sets = state.completed.length;
+    if (sets && (!best || sets>best.sets || (sets===best.sets && state.moves<best.moves))) {
+      best = {sets, moves:state.moves};
+      try { localStorage.setItem(key, JSON.stringify(best)); } catch {}
+    }
+    return best;
+  }
+
   function perform(action) {
     accountTime();
     const next = E.apply(state, action);
@@ -201,13 +217,14 @@
     const before = state;
     history.push(state); actions.push(action); state = next; started = true;
     selected = null; hintTarget = -1; hintIndex = 0;
+    if (PaperTrial.active && state.completed.length > before.completed.length) dailyRecord();
     if (state.completed.length > before.completed.length) message('collectedMessage', { n: state.completed.length });
     else if (action.type === 'move') message('moved', { from: action.from + 1, to: action.to + 1 });
     else message('dealt');
     save(); render();
     const columns = action.type === 'move' ? [action.from, action.to] : Array.from({ length: 10 }, (_, i) => i);
     columns.forEach(index => { const pile = $('tableau').children[index].querySelector('.pile'); pile.scrollTop = pile.scrollHeight; });
-    if (E.won(state)) openDialog('win');
+    if (E.won(state)) { PaperTrial.win(); openDialog('win'); }
     return true;
   }
 
@@ -270,6 +287,10 @@
   function renderDialog() {
     $('dialog-copy').replaceChildren(); $('dialog-options').replaceChildren(); $('dialog-actions').replaceChildren();
     const paragraph = (key, values) => $('dialog-copy').append(makeElement('p', '', t(key, values)));
+    if (PaperTrial.active && ['new','pause','win'].includes(dialogMode)) {
+      const best = dailyRecord();
+      if (best) $('dialog-copy').append(makeElement('p','',PaperTrial.t('best')+' · '+best.sets+'/8 · '+t('moves')+' '+best.moves));
+    }
     const art = $('dialog-art');
     art.className = 'dialog-art ' + dialogMode;
     art.replaceChildren();
@@ -277,6 +298,7 @@
     const title = { help: 'help', new: 'newTitle', pause: 'pauseTitle', win: 'winTitle', inspect: 'inspect' }[dialogMode];
     $('dialog-title').textContent = t(title, { n: dialogColumn + 1 });
     if (dialogMode === 'help') {
+      PaperTrial.mount($('dialog-copy'), 'cards');
       const sample = ranks.slice(1, 4).reverse().map(rank => makeElement('span', 'run-card', rank + E.SUITS[0]));
       $('dialog-art').replaceChildren(...sample);
       const list = makeElement('ol');

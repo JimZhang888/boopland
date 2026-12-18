@@ -69,3 +69,27 @@ test('all eight languages have matching text keys and placeholders',()=>{
 test('lobby registration is unique and all entry resources are local and present',()=>{
   const root=path.resolve(__dirname,'../..'),window={};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),{window});const entries=window.GAME_LIST.filter(x=>x.path==='./games/paper-golf/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);assert.ok(fs.existsSync(path.join(root,entries[0].cover)));const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){assert.ok(!/^https?:|^\//.test(match[1]));assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split(/[?#]/, 1)[0])),match[1]);}assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g)||[]).length,1);
 });
+
+// Use a temporary course so the original course remains intact in the other tests.
+test('expert course can be cleared through player input', () => {
+  const backup = E.LEVELS.slice();
+  try {
+    E.expertCourse();
+    const solutions = [
+      [[48, 63]],
+      [[51, 21], [43, 18], [7, 56]],
+      [[25, 92]],
+      [[25, 26], [11, 48]],
+      [[31, 19], [38, 85], [27, 78]],
+      [[0, 39], [26, 21], [36, 27]],
+      [[46, 29], [47, 64], [10, 82]],
+      [[50, 87]],
+      [[0, 83], [54, 30], [41, 34]]
+    ];
+    assert.equal(solutions.length, E.LEVELS.length);
+    solutions.forEach((inputs,i) => {
+      try { const g=new E.Game(i);for (const shot of inputs) {assert.ok(g.strike(...shot));settle(g);} assert.equal(g.state,'won');assert.ok(g.shots <= g.level.par); }
+      catch (e) { throw new Error('Stage '+(i+1)+': '+e.message); }
+    });
+  } finally { E.LEVELS.splice(0, E.LEVELS.length, ...backup); }
+});

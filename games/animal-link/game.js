@@ -4,8 +4,8 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`animalLink.${key}`, values);
   const modes = { easy: { rows: 6, cols: 6, types: 6 }, normal: { rows: 8, cols: 6, types: 8 }, hard: { rows: 8, cols: 8, types: 8 } };
-  const read = (key, fallback) => { try { return localStorage.getItem(`boopland-animal-link-${key}`) ?? fallback; } catch { return fallback; } };
-  const save = (key, value) => { try { localStorage.setItem(`boopland-animal-link-${key}`, String(value)); } catch { /* Storage is optional. */ } };
+  const read = (key, fallback) => { try { return localStorage.getItem(`boopland-animal-link-${key}${PaperTrial.suffix}`) ?? fallback; } catch { return fallback; } };
+  const save = (key, value) => { try { localStorage.setItem(`boopland-animal-link-${key}${PaperTrial.suffix}`, String(value)); } catch { /* Storage is optional. */ } };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const formatTime = ms => { const seconds = Math.floor(ms / 1000); return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; };
   let mode = Object.hasOwn(modes, read('mode', 'easy')) ? read('mode', 'easy') : 'easy';
@@ -141,9 +141,10 @@
       if (current !== generation) return;
       tick(); board[a] = null; board[b] = null; matched++; busy = false;
       [a, b].forEach(i => $('board').children[i].classList.remove('clearing'));
+      if (PaperTrial.active) E.drop(board, ...viewSize(), transposed);
       clearLine(); render();
       if (matched === rows * cols / 2) {
-        ended = true; isNewBest = !getBest() || elapsed < getBest();
+        PaperTrial.win(); ended = true; isNewBest = !getBest() || elapsed < getBest();
         if (isNewBest) save(bestKey(), Math.max(1, Math.round(elapsed)));
         setStatus('finished'); tone('win'); updateStats(); showDialog('win');
       } else {
@@ -157,16 +158,18 @@
     if (!automatic && (busy || ended || dialogMode)) return;
     if (!automatic) { startClock(); assists++; }
     clearHint(); selected = null;
-    board = E.arrange(board, rows, cols).board;
+    board = E.arrange(board, rows, cols, dealRandom).board;
     render(); setStatus(automatic ? 'autoShuffle' : 'shuffled'); updateStats();
   }
+  let dealRandom;
   function newRound(nextPage = 1, nextMode = mode, nextTheme = theme.id) {
     generation++; clearTimeout(effectTimer); clearHint();
     mode = nextMode; theme = themes.find(item => item.id === nextTheme) || themes[0];
     ({ rows, cols } = modes[mode]); page = nextPage; matched = 0; assists = 0; selected = null; focused = 0;
     elapsed = 0; lastTick = performance.now(); started = false; ended = false; busy = false; isNewBest = false; statusKey = 'ready';
     const palette = theme.icons.slice(0, modes[mode].types).map(icon => icon.id);
-    board = E.create(rows, cols, palette).board;
+    dealRandom = PaperTrial.active ? PaperTrial.random(mode + page) : Math.random;
+    board = E.create(rows, cols, palette, dealRandom).board;
     $('difficulty').value = mode; $('theme').value = theme.id;
     save('mode', mode); save('theme', theme.id);
     render(true); localize(); resize();
@@ -177,6 +180,8 @@
       ? document.querySelector('.rule-note .sample').outerHTML
       : '<div class="portrait fox"></div>' + (key === 'win' ? '<div class="portrait chick"></div>' : '');
     $('rules').hidden = key !== 'help';
+    $('trial-slot').hidden = key !== 'help';
+    if (key === 'help') PaperTrial.mount($('trial-slot'), 'fall');
     $('dialog-secondary').hidden = !['restart', 'change'].includes(key);
     $('dialog-secondary').textContent = t('cancel');
     if (key === 'help') {

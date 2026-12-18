@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),T=(key,v)=>BooplandI18n.t('paperTime.'+key,v),{Engine}=PaperFight,levels=PaperLevels;
-const key='boopland-paper-timefight-v1';
+const $=id=>document.getElementById(id),T=(key,v)=>BooplandI18n.t('paperTime.'+key,v),{Engine}=PaperFight,levels=PaperTrial.active?PaperLevels.map(level=>({...level,counter:true})):PaperLevels;
+const key='boopland-paper-timefight-v1' + PaperTrial.suffix;
 let progress={v:1,unlocked:0,records:{},current:null},storage=true,recovered=false;
 try{const raw=localStorage.getItem(key);if(raw){const x=JSON.parse(raw);if(x.v!==1||!Number.isInteger(x.unlocked)||x.unlocked<0||x.unlocked>17||typeof x.records!=='object'||!x.records||Array.isArray(x.records))throw Error('save');for(const [i,r]of Object.entries(x.records)){if(!/^\d+$/.test(i)||+i>17||!r||!Number.isFinite(r.time)||r.time<0||!Number.isInteger(r.badges)||r.badges<1||r.badges>3)throw Error('record');}progress=x;}}catch{recovered=true;}
 let engine=new Engine(levels[0]),index=0,mode='home',paused=false,modalKind='home',prevModal='home',lastTime=0,saveAt=0,feedbackUntil=0,aimPoint=null,replayTime=0,returnKind='result',lastFocus=null;
@@ -34,7 +34,7 @@ function show(kind){
    }box.append(grid);
   }buttons.append(button('close',()=>mode==='play'?show('pause'):show('home')));box.append(buttons);
  }else if(kind==='help'){
-  box.append(heading('help'));GamePace.mount(box);const ul=document.createElement('ul');ul.className='rules';for(const k of ['goal','ruleMove','ruleAction','ruleTouch','ruleEnemies','ruleObjects','ruleKeyboard']){const li=document.createElement('li');li.textContent=T(k);ul.append(li);}box.append(ul);buttons.append(button('close',()=>prevModal==='none'?hide():show(prevModal),true));box.append(buttons);
+  box.append(heading('help'));PaperTrial.mount(box,'counter');GamePace.mount(box);const ul=document.createElement('ul');ul.className='rules';for(const k of ['goal','ruleMove','ruleAction','ruleTouch','ruleEnemies','ruleObjects','ruleKeyboard']){const li=document.createElement('li');li.textContent=T(k);ul.append(li);}box.append(ul);buttons.append(button('close',()=>prevModal==='none'?hide():show(prevModal),true));box.append(buttons);
  }else if(kind==='pause'){
   GamePace.mount(box);box.append(heading('pause'),p('pausedText'),p(storage?'saved':'saveOff','mini'));buttons.append(button('resume',()=>hide(),true),button('restartRoom',()=>start(index)),button('levels',()=>show('levels')),button('help',()=>{prevModal='pause';show('help');}));box.append(buttons);
  }else if(kind==='result'){
