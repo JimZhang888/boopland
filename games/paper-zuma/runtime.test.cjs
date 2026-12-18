@@ -33,7 +33,7 @@ function harness(blockStorage = false, best = 0) {
   }};
   const window = Object.assign(eventTarget(),{BooplandI18n:I,PaperZuma:{...E,Game:class extends E.Game{constructor(){super(()=>.32);model=this;}}},devicePixelRatio:2,matchMedia:()=>({matches:false,addEventListener:noop})});
   const storage = new Map([['boopland-paper-zuma-best', String(best)]]);
-  const context=vm.createContext({window,document,console,Math,
+  const context=vm.createContext({window,document,console,Math,GamePace:{rate:1,mount:noop},
     Image: class { complete = true; naturalWidth = 330; naturalHeight = 219; },
     localStorage:{
       getItem:key=>{if(blockStorage)throw new Error('Storage denied');return storage.get(key)||null;},

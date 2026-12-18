@@ -407,3 +407,5 @@ details[open] summary {margin-bottom:8px;border-bottom:1px dashed var(--line)}
 @media (prefers-reduced-motion:reduce) {
   *,#day-fill {transition:none}
 }
+
+.stack.can-stack:not(.drop-target) { outline: 2px dashed #52753e; outline-offset: -4px; background-color: #e7efd4; }

@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#fff6e6">
   <meta name="description" content="转动小青蛙，消除彩珠，在纸上的小花园里玩一局祖玛。" data-i18n-content="paperZuma.description">
   <title data-i18n="paperZuma.pageTitle">纸间祖玛 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
+  <link rel="stylesheet" href="../../assets/game-pace.css">
   <link rel="stylesheet" href="style.css">
   <main id="shell" data-phase="ready">
     <header class="topbar">
@@ -83,6 +84,7 @@
   <dialog id="help-dialog" aria-labelledby="help-title">
     <button class="icon-button close-help" id="close-help" data-i18n-label="paperZuma.close">×</button>
     <h2 id="help-title" data-i18n="paperZuma.helpTitle">小青蛙的游玩指南</h2>
+    <div id="pace-slot"></div>
     <canvas id="example" width="720" height="144" aria-hidden="true"></canvas>
     <p data-i18n="paperZuma.ruleAim">鼠标移动瞄准、点击发射；触屏按住拖动瞄准、松手发射。也可用左右方向键转向、Enter 发射。</p>
     <p data-i18n="paperZuma.ruleMatch">凑齐至少三颗相邻同色彩珠即可消除。断开的珠串会回吸，接上的同色还能再次消除，连锁倍数越高，加分越多。</p>
@@ -97,6 +99,7 @@
   <script src="translations.js"></script>
   <script src="engine.js"></script>
   <script src="art.js"></script>
+  <script src="../../assets/game-pace.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

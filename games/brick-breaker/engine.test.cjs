@@ -198,3 +198,11 @@ test('identical seeds and inputs yield identical drops and simulation',()=>{
   for(let frame=0;frame<2000;frame++) { const x=360+Math.sin(frame*.01)*200; for(const s of [a,b]) { E.setPaddle(s,x); if(s.status==='ready')E.launch(s); E.advance(s,1/120); } }
   assert.deepEqual(a,b);
 });
+
+test('pace scales simulation time without moving the frame clock', () => {
+  const slow=sandbox(), normal=sandbox();
+  E.tick(slow,100); E.tick(normal,100);
+  E.tick(slow,140,0.5); E.tick(normal,120);
+  assert.deepEqual(slow.balls,normal.balls);
+  assert.equal(slow.lastTime,140);
+});

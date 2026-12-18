@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="lake.title">镜湖双兔</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<link rel="icon" type="image/webp" href="cover.webp"><script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="lake.css">
+<main id="game">
+<header>
+<a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12 11 19 M4 12Q16 11 21 12"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="lake.title"></h1>
+<button id="help" data-i18n-label="lake.help" data-i18n-title="lake.help">?</button>
+</header>
+<section id="lake">
+<div id="stage"><svg id="board" role="img" data-i18n-label="lake.swipe" viewBox="-4 -6 608 859" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="panel">
+<div id="row"><button id="levels" data-i18n-title="lake.levels"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span id="badge"></span></button><span id="stats"></span></div>
+<div id="message" role="status"></div>
+<div id="pad">
+<button id="undo" data-i18n-title="lake.undo" data-i18n-label="lake.undo"><svg viewBox="0 0 24 24"><path d="M8 4 3 9 8 14 M3 9H15C23 9 23 20 15 20H9"/></svg></button>
+<button class="dir" data-d="0" data-i18n-label="lake.up"></button>
+<button id="hint" data-i18n-title="lake.hint" data-i18n-label="lake.hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 4-4 5-4 9ZM10 21h4M12 17v-6l-2-2m2 2 2-2"/></svg></button>
+<button class="dir" data-d="3" data-i18n-label="lake.left"></button>
+<button class="dir" data-d="2" data-i18n-label="lake.down"></button>
+<button class="dir" data-d="1" data-i18n-label="lake.right"></button>
+</div>
+<div id="bar"><button id="today"></button><button id="edit" data-i18n="lake.edit"></button><button id="reset" data-i18n="lake.reset"></button></div>
+<div id="tools" hidden></div>
+</div>
+</section>
+</main>
+<dialog id="sheet" aria-labelledby="caption"><div id="sheetTop"><h2 id="caption"></h2><button id="close" data-i18n-label="lake.close">×</button></div><div id="inside"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="lake.js"></script>
+<script src="ink.js"></script>
+<script src="play.js"></script>
+</body></html>
+

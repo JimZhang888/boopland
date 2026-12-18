@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="honeybee">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="honeybee.title">蜜蜂花园</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="garden.css">
+<svg id="art" width="0" height="0" aria-hidden="true"></svg>
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11H5M11 4L4 11L11 18"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="honeybee.title"></h1>
+<button id="guide" data-i18n-label="honeybee.guide">?</button>
+</header>
+<section id="field">
+ <svg id="map" viewBox="0 0 360 360" role="group" data-i18n-label="honeybee.title">
+ <g id="lines"></g><g id="plants"></g>
+ <g id="home" transform="translate(180 170)"><use href="#hive"/></g><g id="flies"></g><g id="effects"></g>
+ </svg>
+</section>
+<aside>
+ <section class="strip">
+ <div id="calendar"></div>
+ <button id="shop"></button>
+ </section>
+ <div id="goal"></div>
+ <div id="plan">
+ <section class="toolbar"><div id="team"></div><button id="job"></button></section>
+ <div id="tip" aria-live="polite"></div>
+ <div class="controls"><button id="book"></button><button id="undo" data-i18n-label="honeybee.undo" data-i18n-title="honeybee.undo">↶</button>
+ <button id="go" class="main"></button></div>
+ </div>
+ <div id="flying" hidden>
+ <div id="live"></div><progress max="12" value="0"></progress>
+ <div class="controls"><button id="pause" data-i18n="honeybee.pause"></button><button id="fast">×2</button><button id="finish" class="main" data-i18n="honeybee.finish"></button></div>
+ </div>
+</aside>
+</main>
+<dialog><header><h2></h2><button id="close" data-i18n-label="honeybee.close">×</button></header><div id="page"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="garden.js"></script>
+<script src="illustrations.js"></script>
+<script src="game.js"></script>
+</body></html>

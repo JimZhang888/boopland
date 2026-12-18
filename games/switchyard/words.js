@@ -68,5 +68,7 @@
     ]
   };
   for(const lang in text)text[lang]=Object.fromEntries(keys.map((k,i)=>[k,text[lang][i]]));
+  const mix={'zh-CN':'本班换序',en:'Remix shift',ja:'順番を変える',ko:'순서 섞기',fr:'Mélanger',de:'Neu mischen',es:'Mezclar', 'pt-BR':'Misturar'};
+  for(const lang in text)text[lang].mix=mix[lang];
   BooplandI18n.register('switchyard',text);
 }

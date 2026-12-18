@@ -107,7 +107,8 @@
     const room=E.BY_ID[card.type],mask=E.rotate(card.mask,card.rotation);
     const fits=E.canPlace(state,state.pending.to,mask,card.type);
     const problem=!fits?'badDoors':state.keys<room.cost?'needKeys':'';
-    return {room,mask,fits,problem};
+    const turns=[0,1,2,3].find(n=>E.canPlace(state,state.pending.to,E.rotate(mask,n),card.type));
+    return {room,mask,fits,problem,turns};
   }
   // A small section of the plan gives the rotation a fixed frame of reference.
   function placementPreview({room,mask,fits}){
@@ -151,13 +152,13 @@
         <div class="balance">${picture('boots')}${state.steps} ${picture('brass')}${state.keys}</div>
         <p class="draft-copy"><span class="draft-copy-full">${esc(t('draftIntro'))}</span><span class="draft-copy-short">${esc(t('draftShort'))}</span></p>
         <p id="conflict" role="status">${esc(conflict)}</p>
-        </div></div><div class="drafts">${cards.map(({room:r,mask,problem},i)=>{
+        </div></div><div class="drafts">${cards.map(({room:r,mask,problem,turns},i)=>{
         const feedback=t(problem||'doorsFit');
         return `<article class="draft-card ${selectedDraft===i?'selected':''}" data-card="${i}"><h3><button data-select="${i}" aria-pressed="${selectedDraft===i}">${esc(roomName(r.id))}</button></h3><svg viewBox="0 0 100 100" aria-label="${esc(roomName(r.id))}">${roomSvg(r.id,mask)}</svg>
           <p class="card-label" title="${esc(t('cost',{n:r.cost}))}">${picture('brass')}<span class="cost-text">${esc(t('cost',{n:r.cost}))}</span><span class="cost-short" aria-hidden="true">${r.cost?'−'+r.cost:0}</span></p>
           <p class="card-reward" title="${esc(t('reward',{s:r.steps,k:r.keys}))}" aria-label="${esc(t('reward',{s:r.steps,k:r.keys}))}">${picture('boots')}+${r.steps} ${picture('brass')}+${r.keys}</p>
           <p class="fit ${problem?'bad':''}" title="${esc(feedback)}">${glyph(problem?'cross':'check')}<span class="fit-text">${esc(feedback)}</span></p>
-          <button data-rotate="${i}">${glyph('rotate')}${esc(t('rotate'))}</button></article>`;
+          <button data-rotate="${i}">${glyph('rotate')}${esc(t('rotate'))}${turns?' ×'+turns:''}</button></article>`;
       }).join('')}</div>`;
       actionLabel=t('choose');onAction=()=>dispatch({type:'choose',index:selectedDraft});
     }else if(type==='notebook'){

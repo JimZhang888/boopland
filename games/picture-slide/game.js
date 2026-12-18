@@ -76,13 +76,12 @@
   }
   function render() {
     let placed = 0;
-    const movable = E.neighbors(state.blank, state.size);
     state.tiles.forEach((value, index) => {
       if (!value) return;
-      const tile = tileNodes[value - 1], canMove = !state.won && movable.includes(index);
+      const tile = tileNodes[value - 1], canMove = !state.won && !!E.lineStep(state, index);
       position(tile, index); tile.dataset.index = index;
       tile.classList.toggle('movable', canMove);
-      if (canMove) tile.dataset.direction = Math.abs(state.blank-index) === 1
+      if (canMove) tile.dataset.direction = Math.abs(E.lineStep(state, index)) === 1
         ? (index < state.blank ? 'right' : 'left') : (index < state.blank ? 'down' : 'up');
       tile.setAttribute('aria-disabled', String(!canMove));
       tile.tabIndex = canMove ? 0 : -1;
@@ -113,7 +112,7 @@
   }
   function slide(index) {
     if (dialog.open || document.hidden || state.won) return false;
-    if (!E.move(state, index)) { statusKey = 'blocked'; render(); return false; }
+    if (!E.slideLine(state, index)) { statusKey = 'blocked'; render(); return false; }
     started = true; statusKey = 'playing'; startClock();
     if (state.won) {
       stopClock(); rememberWin(); clearTimeout(winTimer);
@@ -221,7 +220,8 @@
     suppressClickUntil = performance.now() + 350;
     const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
     const index = E.directionalIndex(state, direction);
-    if (!gesture.value || state.tiles[index] === gesture.value) slide(index);
+    const from = gesture.value ? state.tiles.indexOf(gesture.value) : index;
+    if (index !== -1 && E.lineStep(state, from) === index - state.blank) slide(from);
     else { statusKey = 'blocked'; render(); }
   });
   board.addEventListener('pointercancel', () => { pointer = null; });

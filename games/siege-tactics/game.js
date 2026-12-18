@@ -172,13 +172,18 @@
       const occupant=E.at(state,x,y),site=E.siteAt(state,x,y);
       const movable=moves.some(m=>m.x===x&&m.y===y);
       const target=playable&&u&&occupant&&E.canFire(state,u,occupant);
+      // Preview the inspected enemy's firing lanes without changing turns.
+      const threatened=playable && u?.side==='a' && occupant?.side!=='a' &&
+        E.canFire({...state,turn:'a'}, {...u,acted:false,moved:false}, {x,y,side:'p'});
+      tile.title=threatened?t('rangePreview'):'';
       const active=occupant?occupant.id===selected:!u&&inspected?.x===x&&inspected.y===y;
       tile.className='tile '+terrainNames[code]+(active?' selected':'')+(movable?' reachable':'')+(target?' target':'');
+      tile.classList.toggle('in-range',!!threatened);
       tile.dataset.x=x;tile.dataset.y=y;
       tile.tabIndex=index===focusCell?0:-1;
       const unit=occupant?t('unitLabel',{side:sideName(occupant.side),type:t(occupant.type),hp:occupant.hp,ammo:occupant.ammo,ready:occupant.acted?t('wait'):t('ready',{n:1})}):t('empty');
       const label=t('tileLabel',{col:x+1,row:y+1,terrain:t(terrainNames[code]),site:site?sideName(site.owner)+' '+t(site.hq?'hq':'site'):'',unit});
-      tile.setAttribute('aria-label',label+(movable?' · '+t('move'):target?' · '+t('attack'):''));
+      tile.setAttribute('aria-label',label+(threatened?' · '+t('rangePreview'):'')+(movable?' · '+t('move'):target?' · '+t('attack'):''));
       tile.setAttribute('aria-pressed',String(!!active));
       const terrain=A.terrain(code,x,y);
       if(terrain)tile.append(illustration(terrain,'terrain-art'));
@@ -211,7 +216,7 @@
         stat.prepend(illustration(A.icon(icon),'metric'),make('span',t(key),'metric-name'));
         stats.append(stat);
       }
-      hint=u.side==='a'?'enemyHint':u.acted?'spentHint':u.moved?(u.type==='a'?'artilleryHint':'afterMove'):'moveHint';
+      hint=u.side==='a'&&u.ammo>0?'rangePreview':u.side==='a'?'enemyHint':u.acted?'spentHint':u.moved?(u.type==='a'?'artilleryHint':'afterMove'):'moveHint';
     }else if(inspected){
       const {x,y}=inspected,code=E.terrain(state,x,y),site=E.siteAt(state,x,y);
       title=site?sideName(site.owner)+' · '+t(site.hq?'hq':'site'):t(terrainNames[code]);

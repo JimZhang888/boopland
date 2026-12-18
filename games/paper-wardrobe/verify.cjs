@@ -154,7 +154,7 @@ for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
   for(const task of E.tasks)assert.ok(c.messages[lang]['task_'+task.id]&&c.messages[lang]['task_'+task.id+'Desc']);
 }
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-for(const m of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,m[1])),m[1]);
+for(const m of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/, 1)[0])),m[1]);
 for(const m of html.matchAll(/data-i18n(?:-label)?="wardrobe\.([^"#]+)"/g))assert.ok(keys.includes(m[1]),m[1]);
 assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);
 assert.ok(!/type="module"|https?:\/\//.test(html));

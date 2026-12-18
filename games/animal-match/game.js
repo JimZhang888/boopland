@@ -256,9 +256,13 @@
     if (busy || ended) return;
     clearHints(); selected = null; render();
     const options = E.moves(board); if (!options.length) { mix(true); return; }
-    const pair = options[Math.floor(Math.random() * options.length)];
+    // Compare only guaranteed clears. Refills are random and never sampled here.
+    const ranked = options.map(pair => ({
+      pair, count: E.matches(E.swapped(board, ...pair)).length
+    })).sort((a, b) => b.count - a.count);
+    const { pair, count } = ranked[0];
     pair.forEach(index => nodes.get(board[index].id).classList.add('hinted'));
-    setStatus('hintStatus'); hintTimer = setTimeout(clearHints, 4500);
+    setStatus('hintStatus', { points: format(E.points(count, 1)) }); hintTimer = setTimeout(clearHints, 4500);
   });
   $('shuffle').addEventListener('click', () => mix());
   $('restart').addEventListener('click', () => showDialog('restart'));

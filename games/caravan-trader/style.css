@@ -15,3 +15,12 @@
 /* Keep the journey actions visible while the introduction and modes scroll. */
 .modal-body:has(.mode-options)>:not(.modal-buttons){flex-shrink:0}
 .modal-body:has(.mode-options)>.modal-buttons{position:sticky;bottom:0;z-index:1;flex-shrink:0;background:var(--card);box-shadow:0 -10px 0 var(--card),0 10px 0 var(--card)}
+
+.atlas-table .best-buy, .atlas-table .best-sell { font-weight: 700; text-decoration: underline 2px; text-underline-offset: 3px; }
+.atlas-table .best-buy { color: #365b32; }
+.atlas-table .best-sell { color: #954428; }
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .trade-actions button { padding-inline: 3px; min-width: 0; }
+  .trade-box { min-width: 0; }
+}

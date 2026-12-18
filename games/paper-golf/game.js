@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  GamePace.mount(document.getElementById('help-content'));
   const E=PaperGolf,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('paperGolf.'+key,values);
   const storageKey='boopland-paper-golf-v1';let raw=null,persistent=true;
   try{raw=JSON.parse(localStorage.getItem(storageKey)||'null');}catch{persistent=false;}
@@ -60,7 +61,7 @@
     }updateUI();
   }
   function draw(dt=0){scene.draw(game,aim,!!drag,dt);}
-  function frame(now){raf=0;const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;if(!paused&&!$('dialog').open&&!document.hidden){game.advance(dt);processEvents();draw(dt);}if(!paused&&!$('dialog').open&&!document.hidden&&(game.state!=='won'||scene.particles.length))raf=requestAnimationFrame(frame);}
+  function frame(now){raf=0;const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;if(!paused&&!$('dialog').open&&!document.hidden){game.advance(game.state === 'moving' ? dt * GamePace.rate : dt);processEvents();draw(dt);}if(!paused&&!$('dialog').open&&!document.hidden&&(game.state!=='won'||scene.particles.length))raf=requestAnimationFrame(frame);}
   function startLoop(){if(!raf&&!paused&&!document.hidden&&!$('dialog').open){lastTime=performance.now();raf=requestAnimationFrame(frame);}}
   function stopLoop(){cancelAnimationFrame(raf);raf=0;draw();}
   function cancelDrag(message=true){if(!drag)return;const old=drag;drag=null;aim=old.initial;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(old.id))canvas.releasePointerCapture(old.id);if(message)setHint('cancelled');updateUI();draw();}

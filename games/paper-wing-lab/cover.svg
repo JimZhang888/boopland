@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="426" viewBox="0 0 640 426">
+<defs>
+ <linearGradient id="paper" x1=".2" y1="0" x2=".5" y2=".9"><stop stop-color="#fff4d9"/><stop offset="1" stop-color="#edc889"/></linearGradient>
+ <linearGradient id="mint" x1=".3" y1=".2" x2=".7" y2=".7"><stop stop-color="#daf0da"/><stop offset="1" stop-color="#88b9aa"/></linearGradient>
+ <linearGradient id="orange" x2=".5" y2=".5"><stop stop-color="#ffc77f"/><stop offset="1" stop-color="#dc8352"/></linearGradient>
+ <linearGradient id="white" x2=".3" y2="1"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#fbe2b3"/></linearGradient>
+ <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="dust"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+ <path id="ring" d="M425 66 C332 68 325 345 421 345 C514 344 520 66 425 66Z"/>
+ <path id="arc" d="M421 345 C514 344 520 66 425 66"/>
+ <g id="rim" fill="none" stroke-width="21" stroke-linejoin="round">
+  <use href="#ring" stroke="#925c42" stroke-width="25"/>
+  <use href="#ring" stroke="url(#orange)"/>
+  <use href="#ring" stroke="url(#white)" stroke-dasharray="34 49"/>
+  <use href="#ring" transform="translate(4 -4)" stroke="#fffbe3" stroke-opacity=".7" stroke-width="3"/>
+  <use href="#ring" transform="translate(-7 2)" stroke="#a75b32" stroke-opacity=".34" stroke-width="5"/>
+ </g>
+ <clipPath id="front"><path d="M411 40 L555 40 L555 365 L418 365Z"/></clipPath>
+</defs>
+<rect width="640" height="426" fill="#fcf2df"/>
+<g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="411" cy="358" rx="63" ry="8" fill="#99613c" opacity=".19" filter="url(#blur)"/>
+ <path d="M134 352 C231 337 162 264 129 300 C103 329 186 366 263 252" stroke="#ae8e60" stroke-width="3" stroke-dasharray="9 10" fill="none"/>
+ <use href="#rim"/>
+ <g stroke="#6a5943" stroke-width="2.4">
+  <path d="M169 160L534 135 306 247 212 226Z" fill="url(#mint)"/>
+  <path d="M169 160L212 226 236 218 195 158Z" fill="#e79062"/>
+  <path d="M203 158L245 217" fill="none" stroke="#f9e5bb" stroke-width="6"/>
+  <path d="M217 223L535 135 264 285Z" fill="#5f968c"/>
+  <path d="M236 224L534 135 256 292Z" fill="url(#paper)"/>
+  <path d="M248 228L534 135 265 291Z" fill="#c3915d"/>
+  <path d="M260 230L535 135 314 239 266 293Z" fill="#93ac96"/>
+  <path d="M255 227Q393 178 535 135 L325 317 Q289 270 255 227Z" fill="url(#mint)"/>
+  <path d="M255 227L279 218 343 301 325 317Z" fill="#eb9868"/>
+  <path d="M288 216L351 293" stroke="#fff4d2" stroke-width="7"/>
+  <path d="M298 213L358 287" stroke="#51877a" fill="none" stroke-width="2"/>
+  <path d="M217 223L534 135 255 227 266 293 256 296Z" fill="url(#white)"/>
+  <path d="M256 225L532 136 240 225 255 285" stroke="#fbf1c7" stroke-width="2" fill="none"/>
+  <path d="M217 223L172 164 526 136M323 312L260 228 526 137" fill="none" stroke="#fffbe3" stroke-width="3" opacity=".72"/>
+  <path d="M248 161L377 150 M267 160L316 207 M303 219L366 280M314 223L354 261M232 213L321 188M318 307L468 180" stroke="#6a5943" opacity=".42" fill="none" stroke-dasharray="5 6" stroke-width="1.6"/>
+  <path d="M214 167L233 191M221 165L242 190M253 214L289 204M270 202L294 195M301 223L319 245M307 223L322 241M352 283L379 260M363 268L397 242M274 249L287 267" fill="none" opacity=".36" stroke-width="1.5"/>
+  <path d="M343 232L354 215 361 221 372 219 363 231 366 244 355 239 341 248 347 235Z" fill="#f9dd87" stroke-width="1.5"/>
+  <path d="M219 229L205 230M227 239L191 245M238 248L186 257M242 256L219 263" fill="none" stroke="#b48960" stroke-width="2.5"/>
+ </g>
+ <use href="#rim" clip-path="url(#front)"/>
+ <path d="M507 93L524 66 M525 101L548 83M534 114L556 109" stroke="#d89b49" stroke-width="5"/>
+</g>
+<rect width="640" height="426" filter="url(#dust)" opacity=".08" style="mix-blend-mode:soft-light"/>
+</svg>

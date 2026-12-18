@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="400" viewBox="0 0 640 400">
+<defs>
+ <linearGradient id="sail" x1="0" y1="1" x2="1" y2="0">
+   <stop stop-color="#ec9861"/><stop offset=".24" stop-color="#d76539"/><stop offset=".64" stop-color="#f59d5e"/><stop offset="1" stop-color="#f9c881"/>
+ </linearGradient>
+ <linearGradient id="paper" x1="0" y1=".8" x2="1" y2=".25">
+   <stop stop-color="#e9c69e"/><stop offset=".32" stop-color="#fff4df"/><stop offset=".8" stop-color="#fffdf3"/><stop offset="1" stop-color="#f7ebcc"/>
+ </linearGradient>
+ <radialGradient id="sea">
+  <stop stop-color="#7ab7b3" stop-opacity=".92"/><stop offset=".66" stop-color="#9fcac0" stop-opacity=".81"/><stop offset="1" stop-color="#dae6cd" stop-opacity=".05"/>
+ </radialGradient>
+ <filter id="grain" x="-2%" y="-2%" width="104%" height="104%">
+   <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+   <feColorMatrix type="saturate" values="0"/>
+ </filter>
+ <filter id="pencil" x="-8%" y="-8%" width="116%" height="116%">
+   <feTurbulence type="fractalNoise" baseFrequency=".1" numOctaves="2" result="noise"/>
+   <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <g id="buoy" stroke="#866141" stroke-width="2.1">
+   <ellipse rx="43" ry="9" fill="#639f9f" opacity=".53" stroke="none"/>
+   <ellipse rx="36" ry="7" fill="none" stroke="#fff8e4" stroke-width="3.6"/>
+   <path d="M-22 0 -16 -28 Q-12 -38 0 -37 Q12 -37 16 -28 L23 0 Q0 9 -22 0Z" fill="currentColor"/>
+   <path d="M-18 -20 Q0 -14 18 -20 L20 -11 Q0 -5 -20 -11Z" fill="url(#paper)" stroke-width="1"/>
+   <path d="M-12 -29 L-17 -6 M-17 -2 L-14 0" fill="none" stroke="#854c32" opacity=".4" stroke-width="3"/>
+   <path d="M9 -31 L13 -23 M16 -7 L16 -4" fill="none" stroke="#ffebbb" stroke-width="3"/>
+   <path d="M0 -37 V-78" fill="none" stroke-width="3.5"/>
+   <path d="M0 -76 Q-20 -82 -37 -69 Q-21 -69 0 -58Z" fill="currentColor"/>
+   <circle cy="-78" r="3" fill="#efbc74"/>
+ </g>
+</defs>
+<rect width="640" height="400" fill="#fcf2df"/>
+<g stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">
+ <ellipse cx="324" cy="266" rx="308" ry="106" fill="url(#sea)" transform="rotate(-8 324 266)"/>
+ <g stroke="#6eacac" stroke-width="2.5" fill="none">
+  <path d="M87 271 Q96 275 110 269 M88 278 L98 278 M157 335 Q180 339 192 329 M279 340 L295 339 M418 312 Q445 314 468 302 M488 270 Q512 273 530 262 M499 280 L512 278 M414 198 L428 194 M448 197 L476 191 M110 232 L126 233 M286 359 L310 352"/>
+ </g>
+ <g fill="none" stroke="#8dafa1" stroke-width="2">
+   <path d="M104 148 Q127 136 195 129 Q214 124 208 114 Q200 104 192 115 M119 155 Q153 145 192 144 M126 127 L166 120 M448 87 Q481 79 494 84 M435 98 L464 94"/>
+ </g>
+ <g transform="translate(476 169) scale(.85)" color="#57ad90"><use xlink:href="#buoy"/></g>
+ <path d="M462 184 L360 292" stroke="#508c88" stroke-dasharray="7 10" stroke-width="3"/>
+ <path d="M121 315 Q163 283 220 267 Q298 255 398 219 L424 215 Q360 249 307 272 Q210 312 121 315Z" fill="#538f8c" opacity=".4"/>
+ <path d="M65 324 Q199 269 221 257 Q172 274 124 298 L160 295 L98 333 L195 308 L180 321 L300 284 Q226 299 164 295Z" fill="#fff8df"/>
+ <g transform="rotate(-9 284 218)" stroke="#885336" stroke-width="2.9">
+   <path d="M300 60 L300 246" stroke="#895e3b" stroke-width="7"/>
+   <path d="M301 63 Q272 51 237 70 Q277 70 301 86Z" fill="url(#sail)"/>
+   <path d="M298 77 C276 112 213 126 182 211 Q224 187 298 214Z" fill="url(#sail)"/>
+   <path d="M297 99 Q236 154 215 189 Q260 171 298 188Z" fill="url(#paper)" stroke-width="1.7"/>
+   <path d="M292 87 Q254 122 228 145 M198 190 Q232 109 296 89 M191 200 Q234 180 289 201" fill="none" stroke="#ffd2a3" stroke-width="1.9" stroke-dasharray="4 5"/>
+   <path d="M306 90 Q316 164 397 227 Q355 219 308 207 Q330 154 306 90Z" fill="url(#paper)" stroke="#986842"/>
+   <path d="M334 162 Q366 206 394 225 L370 219Z" fill="#e9ceaa" stroke="#b2875a" stroke-width="1.3"/>
+   <path d="M294 110 Q259 141 250 157 L277 144Z" fill="#f3935a" stroke="#c97b4e" stroke-width="1.3"/>
+   <path d="M301 54 L301 226" fill="none" stroke="#e6b171" stroke-width="2.5"/>
+   <path d="M137 214 L277 240 L435 221 L337 278 L213 279Z" fill="#e8b178"/>
+   <path d="M137 214 L281 257 L281 284 L213 279Z" fill="url(#paper)"/>
+   <path d="M435 221 L281 257 L281 284 L337 278Z" fill="url(#paper)"/>
+   <path d="M234 242 L298 198 L364 237 L281 259Z" fill="#fff2d1" stroke-width="2"/>
+   <path d="M298 198 L281 259 L364 237Z" fill="#ecc59a" stroke-width="1.5"/>
+   <path d="M137 214 L281 259 L435 221 L339 284 L216 283Z" fill="url(#sail)"/>
+   <path d="M137 214 L281 259 L216 283Z" fill="#f6ba78"/>
+   <path d="M165 232 L281 269 L409 237" fill="none" stroke="#ffe3ac" stroke-width="5"/>
+   <path d="M220 278 L281 259 L340 282" fill="none" stroke-width="1.6" stroke="#a46643"/>
+   <g stroke="#ac5934" stroke-width="1.4"><path d="M221 277 L213 267 M228 275 L220 264 M232 273 L226 266 M349 269 L345 263 M354 266 L351 262"/></g>
+ </g>
+ <g fill="none" stroke="#fffae9" stroke-width="4">
+  <path d="M95 319 Q144 303 207 292 Q228 295 240 287 Q276 300 315 280 Q343 287 380 249 Q394 250 408 225 M118 337 L176 318 M208 319 L242 307 M364 280 L376 274 M405 251 L418 242"/>
+  <path d="M434 224 L449 215 M437 235 L446 232"/>
+ </g>
+ <g transform="translate(395 328) scale(1.06)" color="#df7551"><use xlink:href="#buoy"/></g>
+ <path d="M377 334 Q390 343 421 335 M148 259 Q177 243 189 249 M134 265 L148 268" fill="none" stroke="#7ea39a" stroke-width="2.6"/>
+</g>
+<mask id="dust"><ellipse cx="320" cy="210" rx="310" ry="186" fill="url(#sea)"/></mask>
+<rect width="640" height="400" mask="url(#dust)" filter="url(#grain)" opacity=".22" style="mix-blend-mode:multiply"/>
+</svg>

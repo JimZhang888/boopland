@@ -22,6 +22,7 @@ function read(){
    if(!r||!valid(r.targets,count)||r.targets.length!==goal(i)||!valid(r.hits,count)||
     !r.hits.every(x=>r.targets.includes(x))||!valid(r.swap,count)||!r.swap.every(x=>r.targets.includes(x)))continue;
    if(!r.targets.includes(r.hint)||r.hits.includes(r.hint))r.hint=null;
+   if (!valid(r.recent,count)) r.recent=r.targets.slice();
    state.rounds[i]=r;
   }
  }catch{}
@@ -34,10 +35,14 @@ function shuffle(a){
 function startRound(i,old){
  const first=[[1,5,7],[0,4,7],[0,1,3,6],[1,3,5,7],[0,2,3,4],[1,2,4,5]];
  const ids=spots.map((_,j)=>j);
- // Include every unused spot before revisiting familiar ones.
- const targets=old?[...shuffle(ids.filter(id=>!old.targets.includes(id))),...shuffle(old.targets.slice())].slice(0,goal(i)):
+ // Each picture has a bounded history. Use unseen differences before
+ // returning to the least recent ones.
+ const history=old?.recent||old?.targets||[];
+ const targets=old?[...shuffle(ids.filter(id=>!history.includes(id))),...history].slice(0,goal(i)):
   first[i]||shuffle(ids).slice(0,goal(i));
- return {targets,hits:[],swap:!old&&i===0?[]:targets.filter(()=>Math.random()<.5),hint:null,clean:true,best:old?.best||0};
+ const recent=[...history.filter(id=>!targets.includes(id)),...shuffle(targets.slice())];
+ const swap=!old&&i===0?[]:targets.filter(id=>old?.targets.includes(id)?!old.swap.includes(id):Math.random()<.5);
+ return {targets,recent,hits:[],swap,hint:null,clean:true,best:old?.best||0};
 }
 const src=body=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Sketch.svg(body));
 function load(i,remix=false){

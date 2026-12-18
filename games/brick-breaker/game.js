@@ -1,6 +1,7 @@
 /* Presentation and inputs. Simulation is entirely in engine.js. */
 (() => {
   'use strict';
+  GamePace.mount(document.getElementById('help-content'));
   const E = window.PencilBreaker, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t('brickBreaker.' + key, values), storeKey = 'boopland-brick-breaker-v1';
   const canvas = $('board'), ctx = canvas.getContext('2d'), stage = $('stage');
@@ -340,7 +341,7 @@
     if (!document.hidden && !screen) {
       const direction = hold || (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
       if (direction) E.setPaddle(state, state.paddle.x + direction * 670 * dt);
-      E.tick(state, now); processEvents();
+      E.tick(state, now, GamePace.rate); processEvents();
       particles.forEach(v => { v.x += v.vx * dt; v.y += v.vy * dt; v.life -= dt * 2.8; }); particles = particles.filter(v => v.life > 0);
     }
     if (!$('toast').hidden && now > toastUntil) $('toast').hidden = true;

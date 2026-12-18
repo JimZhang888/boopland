@@ -741,3 +741,5 @@ dialog[open][data-kind="campaigns"] { display: flex; flex-direction: column; }
   .dialog-actions button { min-height: 40px; }
   .result-stamp { margin-bottom: 6px; font-size: 18px; }
 }
+
+.tile.in-range { outline: 2px dashed #aa512b; outline-offset: -4px; background-color: #efc7af; }

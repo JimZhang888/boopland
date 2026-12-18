@@ -1,0 +1,17 @@
+{
+  "title": "花火接力",
+  "description": "选准时机，轻点一处，让花火接力绽放。挑战36关，再亲手编排一场烟花秀。",
+  "category": "益智",
+  "path": "./games/firework-relay/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/firework-relay/cover-play.webp",
+  "locales": {
+    "en": {"title":"Firework Relay","description":"Time one tap to start a chain of fireworks. Light up 36 skies, then design your own show."},
+    "ja": {"title":"花火リレー","description":"タイミングを見て一度だけタップ。花火をつないで36の夜空を彩り、自分だけの花火大会を開こう。"},
+    "ko": {"title":"불꽃 릴레이","description":"때를 맞춰 한 번 톡 눌러 불꽃을 이어 보세요. 36개 스테이지에 도전하고 나만의 불꽃놀이를 꾸며 봐요."},
+    "fr": {"title":"Feux en chaîne","description":"Touche le ciel au bon moment pour déclencher une cascade de feux. Relève 36 défis et compose ton spectacle."},
+    "de": {"title":"Funkenstaffel","description":"Tippe im richtigen Moment und löse eine Kettenreaktion aus. Meistere 36 Level und gestalte dein eigenes Feuerwerk."},
+    "es": {"title":"Relevo de luces","description":"Toca el cielo en el momento justo para encadenar fuegos artificiales. Supera 36 niveles y crea tu propio espectáculo."},
+    "pt-BR": {"title":"Fogos em cadeia","description":"Toque na hora certa para acender os fogos em sequência. Vença 36 fases e crie seu próprio espetáculo."}
+  }
+}

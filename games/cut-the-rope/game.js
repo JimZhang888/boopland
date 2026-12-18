@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  GamePace.mount(document.getElementById('help-content'));
   const E = window.RopeGarden, i18n = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => i18n.t('ropeGarden.' + key, values), storageKey = 'boopland-cut-the-rope-v1';
   let record, storageOK = true;
@@ -205,7 +206,7 @@
   function animate(now) {
     frame = 0; if (document.hidden) return;
     const dt = lastTime ? Math.min(.05, (now - lastTime) / 1000) : 0; lastTime = now;
-    if (started && !state.paused && !dialog.open) { E.advance(state, dt); consumeEvents(); }
+    if (started && !state.paused && !dialog.open) { E.advance(state, dt * GamePace.rate); consumeEvents(); }
     if (!state.paused) clock += dt;
     scene.draw(state, state.paused ? 0 : dt, started, clock);
     frame = requestAnimationFrame(animate);

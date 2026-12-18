@@ -12,3 +12,13 @@ test('zero money and empty stock always recover, including after forage was exha
 test('save reconstruction preserves queued paths and rejects corrupt financial / recipe / action data',()=>{const s=C.fresh();make(s,0);add(s,1,.75);C.act(s,{type:'stir',n:5});C.act(s,{type:'water'});const loaded=C.validate(JSON.stringify(s));assert.deepEqual(loaded,s);for(const raw of ['{bad','null','[]',JSON.stringify({...s,coins:-1}),JSON.stringify({...s,found:[0,0]}),JSON.stringify({...s,batch:{...s.batch,log:[{type:'herb',id:9,g:1}]}}),JSON.stringify({...s,recipes:{0:{...s.recipes[0],grade:2}}})])assert.equal(C.validate(raw),null);const tampered=C.clone(s);tampered.batch.x=900;assert.equal(C.validate(JSON.stringify(tampered)).batch.x,s.batch.x);});
 test('eight complete message sets have consistent placeholder names and original content',()=>{const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'],keys=Object.keys(dict.en).sort();for(const lang of langs){assert.deepEqual(Object.keys(dict[lang]).sort(),keys);for(const key of keys){assert.ok(dict[lang][key].trim().length>0);assert.deepEqual([...dict[lang][key].matchAll(/\{(\w+)\}/g)].map(x=>x[1]).sort(),[...dict.en[key].matchAll(/\{(\w+)\}/g)].map(x=>x[1]).sort());}}});
 module.exports={routes};
+
+test('queued path warning agrees with the actual stir outcome',()=>{
+  for(const first of C.HERBS) for(const second of C.HERBS){
+    const s=C.fresh();
+    add(s,first.id);add(s,second.id);
+    const danger=s.batch.queue.some(C.unsafe);
+    stir(s);
+    assert.equal(s.batch.failed,danger);
+  }
+});

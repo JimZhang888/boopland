@@ -122,7 +122,7 @@
     stack.job={recipe:r.id,remaining:r.time,total:r.time,repeat:false};
   }
   function locate(s,cardId) { return s.stacks.find(x=>x.cards.some(c=>c.id===cardId)); }
-  function move(s,cardId,targetId=null) {
+  function previewMove(s,cardId,targetId=null) {
     if(s.status!=='playing') return {ok:false,error:'finished'};
     const source=locate(s,cardId), target=s.stacks.find(x=>x.id===targetId);
     if(!source) return {ok:false,error:'missing'};
@@ -132,6 +132,12 @@
     if(targetId!==null&&!target) return {ok:false,error:'missing'};
     if(target?.job&&!(target.job.recipe==='combat'&&TYPES[card.type].group==='person'&&combatFit([...target.cards,card]))) return {ok:false,error:'busy'};
     if(target&&!canCombine([...target.cards,card])) return {ok:false,error:'invalid'};
+    return {ok:true,source,target,card};
+  }
+  function move(s,cardId,targetId=null) {
+    const preview=previewMove(s,cardId,targetId);
+    if(!preview.ok) return preview;
+    const {source,target,card}=preview;
     source.cards.splice(source.cards.indexOf(card),1);
     if(target) { target.cards.push(card);if(!target.job)startJob(s,target); }
     else s.stacks.push({id:s.nextStack++,cards:[card],job:null});
@@ -324,5 +330,5 @@
     try {if(typeof raw!=='string'||raw.length>4000000)throw Error();const s=JSON.parse(raw);if(!validate(s))throw Error();s.paused=true;return {ok:true,state:s};}
     catch {return {ok:false,state:create(seed)};}
   }
-  return Object.freeze({DAY,VERSION,TYPES,RECIPES,RECIPE,create,move,cancel,repeat,tick,pause,speed,free,snapshot,restore,validate,people,enemies,count,capacity,needFood,availableFood,candidates,locate,quest});
+  return Object.freeze({DAY,VERSION,TYPES,RECIPES,RECIPE,create,previewMove,move,cancel,repeat,tick,pause,speed,free,snapshot,restore,validate,people,enemies,count,capacity,needFood,availableFood,candidates,locate,quest});
 });

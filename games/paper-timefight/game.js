@@ -34,9 +34,9 @@ function show(kind){
    }box.append(grid);
   }buttons.append(button('close',()=>mode==='play'?show('pause'):show('home')));box.append(buttons);
  }else if(kind==='help'){
-  box.append(heading('help'));const ul=document.createElement('ul');ul.className='rules';for(const k of ['goal','ruleMove','ruleAction','ruleTouch','ruleEnemies','ruleObjects','ruleKeyboard']){const li=document.createElement('li');li.textContent=T(k);ul.append(li);}box.append(ul);buttons.append(button('close',()=>prevModal==='none'?hide():show(prevModal),true));box.append(buttons);
+  box.append(heading('help'));GamePace.mount(box);const ul=document.createElement('ul');ul.className='rules';for(const k of ['goal','ruleMove','ruleAction','ruleTouch','ruleEnemies','ruleObjects','ruleKeyboard']){const li=document.createElement('li');li.textContent=T(k);ul.append(li);}box.append(ul);buttons.append(button('close',()=>prevModal==='none'?hide():show(prevModal),true));box.append(buttons);
  }else if(kind==='pause'){
-  box.append(heading('pause'),p('pausedText'),p(storage?'saved':'saveOff','mini'));buttons.append(button('resume',()=>hide(),true),button('restartRoom',()=>start(index)),button('levels',()=>show('levels')),button('help',()=>{prevModal='pause';show('help');}));box.append(buttons);
+  GamePace.mount(box);box.append(heading('pause'),p('pausedText'),p(storage?'saved':'saveOff','mini'));buttons.append(button('resume',()=>hide(),true),button('restartRoom',()=>start(index)),button('levels',()=>show('levels')),button('help',()=>{prevModal='pause';show('help');}));box.append(buttons);
  }else if(kind==='result'){
   const won=engine.status==='won',chapterEnd=(index+1)%6===0;
   box.append(p('chapter'+(Math.floor(index/6)+1),'eyebrow'),heading(won?(index===17?'allDone':chapterEnd?'chapterDone':'won'):'dead'));
@@ -97,7 +97,7 @@ $('game').addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{
  if(e.code==='Escape'){e.preventDefault();if(modalKind==='pause')hide();else if(modalKind==='help')prevModal==='none'?hide():show(prevModal);else pause();return;}
  if(e.code==='Tab'&&modalKind!=='none'){
-  const nodes=[...$('modal').querySelectorAll('button:not(:disabled),a')];const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}return;
+  const nodes=[...$('modal').querySelectorAll('button:not(:disabled),a,.game-pace select')];const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}return;
  }
  if(e.code==='KeyR'&&(active()||mode==='result'||mode==='ending')){e.preventDefault();start(index);return;}
  if(!active())return;
@@ -116,7 +116,7 @@ function frame(now){
  if(active()){
   let mx=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+stick.x,my=(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0)+stick.y;
   if(aimPoint)engine.p.angle=Math.atan2(aimPoint.y-engine.p.y,aimPoint.x-engine.p.x);
-  engine.advance(dt,{mx,my,wait:keys.has('ShiftLeft')||keys.has('ShiftRight')||waitPointer!==null});
+  engine.advance(dt * GamePace.rate,{mx,my,wait:keys.has('ShiftLeft')||keys.has('ShiftRight')||waitPointer!==null});
   if(engine.status!=='play')finish();
   if(now-saveAt>2500){writeSave();saveAt=now;}
  }
@@ -128,7 +128,7 @@ function frame(now){
  }
  renderer.draw(state,levels[index],index,mode!=='replay');updateHUD();if(feedbackUntil&&now>feedbackUntil){$('feedback').textContent='';feedbackUntil=0;}requestAnimationFrame(frame);
 }
-document.addEventListener('boopland:languagechange',()=>{document.title=T('title');if(modalKind!=='none')show(modalKind);updateHUD();});
+window.addEventListener('boopland:languagechange',()=>{document.title=T('title');if(modalKind!=='none')show(modalKind);updateHUD();});
 document.title=T('title');show('home');resize();requestAnimationFrame(frame);
 // Read-only inspection for verification. No unlock, teleport, damage or victory hooks.
 window.PaperTimeInspect=()=>({mode,modal:modalKind,index,state:engine.snapshot(),time:engine.time,budget:engine.budget,stats:{shots:engine.shots,reflected:engine.reflected,throws:engine.throws},log:engine.export(),frames:engine.frames.length,progress:JSON.parse(JSON.stringify(progress)),storage});

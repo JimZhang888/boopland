@@ -68,9 +68,18 @@
       const destination = b.intents.some(i => { const e = E.unitById(state, i.id); return e.hp > 0 && !e.stun && !e.root && i.dest.x === x && i.dest.y === y && (e.x !== x || e.y !== y); });
       const reachable = mode === 'move' && u && u.ap > 0 && !unit && E.pathTo(b, u, x, y, u.speed);
       const targetable = mode === 'skill' && u && chosenSkill && !E.canUse(state, u.id, chosenSkill, x, y);
+      let impact = '';
+      if (targetable && unit && E.SKILLS[chosenSkill].type === 'hit') {
+        // Use the battle rules on a copy so cover, armor, shields, pushes
+        // and terrain damage are all reflected in the target's HP preview.
+        const trial = E.clone(state);
+        E.useSkill(trial, u.id, chosenSkill, x, y);
+        const remaining = E.unitById(trial, unit.id)?.hp ?? 0;
+        impact = '−' + (unit.hp - remaining);
+      }
       const danger = threats.reduce((n, i) => n + i.power, 0);
-      const label = [t('tile', { x: x + 1, y: y + 1 }), terrainName(kind), unit ? name(unit) + ' ' + t('hp') + ' ' + unit.hp + '/' + unit.maxHp : '', danger ? t('intent', { n: danger }) : '', destination ? t('enemyMove') : ''].filter(Boolean).join(' · ');
-      cells += `<button class="cell ${unit?.team || ''} ${unit?.id === selected ? 'selected' : ''} ${reachable ? 'reachable' : ''} ${targetable ? 'targetable' : ''} ${danger ? 'danger' : ''}" data-x="${x}" data-y="${y}" data-terrain="${kind}" aria-label="${esc(label)}" title="${esc(label)}">${A.terrain(kind)}${destination ? '<span class="destination" aria-hidden="true"></span>' : ''}${unit ? A.svg(unit.job || unit.kind) + `<span class="unit-id">${unit.id > 0 ? unit.id : unit.stun ? '×' : unit.root ? '⌘' : ''}</span><span class="hp-track"><i style="width:${unit.hp / unit.maxHp * 100}%"></i></span>` : ''}${danger ? `<span class="intent-damage">!${danger}</span>` : ''}</button>`;
+      const label = [t('tile', { x: x + 1, y: y + 1 }), terrainName(kind), unit ? name(unit) + ' ' + t('hp') + ' ' + unit.hp + '/' + unit.maxHp : '', danger ? t('intent', { n: danger }) : '', destination ? t('enemyMove') : '', impact ? t('hp')+' '+impact : ''].filter(Boolean).join(' · ');
+      cells += `<button class="cell ${unit?.team || ''} ${unit?.id === selected ? 'selected' : ''} ${reachable ? 'reachable' : ''} ${targetable ? 'targetable' : ''} ${danger ? 'danger' : ''}" data-x="${x}" data-y="${y}" data-terrain="${kind}" aria-label="${esc(label)}" title="${esc(label)}">${A.terrain(kind)}${impact ? `<span class="impact">${impact}</span>` : ''}${destination ? '<span class="destination" aria-hidden="true"></span>' : ''}${unit ? A.svg(unit.job || unit.kind) + `<span class="unit-id">${unit.id > 0 ? unit.id : unit.stun ? '×' : unit.root ? '⌘' : ''}</span><span class="hp-track"><i style="width:${unit.hp / unit.maxHp * 100}%"></i></span>` : ''}${danger ? `<span class="intent-damage">!${danger}</span>` : ''}</button>`;
     }
     const skills = u.skills.map(k => `<option value="${k}" ${chosenSkill === k && mode === 'skill' ? 'selected' : ''}>${esc(t('skill_' + k))} · ${E.SKILLS[k].cost} ${t('ap')}</option>`).join('');
     $('stage').innerHTML = `

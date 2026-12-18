@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="lastPass.title">最后一传</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="game.css">
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 28 28"><path d="M11 5 3 14l8 8M4 14l20-1"/></svg></a>
+<h1 data-i18n="lastPass.title">最后一传</h1>
+<button id="help" data-i18n-label="lastPass.help" data-i18n-title="lastPass.help">?</button>
+<button id="select" data-i18n-label="lastPass.levels" data-i18n-title="lastPass.levels"><svg viewBox="0 0 28 28"><path d="M3 3h8v8H3zM17 3h8v8h-8zM3 17h8v8H3zM17 17h8v8h-8z"/></svg></button>
+<button id="cup" data-i18n-label="lastPass.cup" data-i18n-title="lastPass.cup"><svg viewBox="0 0 30 30"><path fill="#f3ca79" d="M9 5H3q0 10 9 10M21 5h6q0 10-9 10M7 3h16q0 15-8 16Q7 18 7 3zM15 19v6M9 26h12"/></svg></button>
+</header>
+<div class="field"><canvas id="pitch" width="800" height="960" data-i18n-label="lastPass.help1"></canvas></div>
+<aside>
+<div id="score"><b id="round"></b><span id="best"></span><span id="team"></span></div>
+<div id="mission"></div>
+<div id="hint" role="status" aria-live="polite"></div>
+<nav>
+<button id="reset" data-i18n-title="lastPass.retry" data-i18n-label="lastPass.retry"><svg viewBox="0 0 30 30"><path d="M5 13a10 10 0 1 1 1 7M4 5v9l9-1"/></svg></button>
+<button id="undo" data-i18n-title="lastPass.undo" data-i18n-label="lastPass.undo"><svg viewBox="0 0 30 30"><path d="M12 6L4 13l8 7M5 13h12Q26 13 26 24"/></svg></button>
+<button id="action"></button>
+<button id="extra"></button>
+</nav>
+</aside>
+</main>
+<dialog aria-labelledby="heading">
+<div class="titlebar"><h2 id="heading"></h2><button id="close" data-i18n-label="lastPass.close">×</button></div>
+<div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

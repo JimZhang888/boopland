@@ -233,6 +233,6 @@ test('all eight translations cover the same keys and placeholders',()=>{
 test('single lobby registration and all local entry resources exist',()=>{
   const root=path.resolve(__dirname,'../..'),context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(x=>x.path==='./games/paper-billiards/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);
-  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const [,url]of html.matchAll(/(?:src|href)="([^\"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,url)),url);
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const [,url]of html.matchAll(/(?:src|href)="([^\"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,url.split(/[?#]/, 1)[0])),url);
   assert.ok(!/<script[^>]+type="module"/.test(html));assert.equal((html.match(/analytics\.js/g)||[]).length,1);
 });

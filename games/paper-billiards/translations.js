@@ -66,7 +66,7 @@ BooplandI18n.register('billiards', {
   },
   de: {
     tipHint:"Punkt antippen, ziehen oder mit Pfeiltasten verschieben. Diagonal lassen sich Effets kombinieren.",
-    tip:"Treffpunkt",
+    tip:"Effet",
     tipTitle:"Treffpunkt am Spielball",
     follow:"Nachlauf",
     draw:"Rücklauf",

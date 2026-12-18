@@ -406,3 +406,5 @@ dialog[data-kind=beauty] #dialog-content{padding:10px 12px 18px}
 @media(max-height:420px),(max-width:350px){
   #beauty span{display:none}
 }
+
+.item-card .used.gain { color: #335527; background: #e3efce; font-weight: 700; font-variant-numeric: tabular-nums; }

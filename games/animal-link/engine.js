@@ -63,6 +63,26 @@
     return null;
   }
 
+  // Prefer a connection from the player's selection. Avoid leaving a forced
+  // shuffle when another pair can keep the board playable.
+  function suggest(board, rows, cols, selected) {
+    const indices = board.map((_, i) => i).filter(i => board[i] != null);
+    if (indices.includes(selected)) indices.unshift(...indices.splice(indices.indexOf(selected), 1));
+    let fallback = null;
+    for (let i = 0; i < indices.length; i++) {
+      const a = indices[i];
+      for (const b of indices.slice(i + 1)) {
+        const path = route(board, rows, cols, a, b);
+        if (!path) continue;
+        const rest = board.slice();
+        rest[a] = rest[b] = null;
+        if (indices.length === 2 || findPair(rest, rows, cols)) return { a, b, path };
+        fallback ??= { a, b, path };
+      }
+    }
+    return fallback;
+  }
+
   // Construct a complete removal order before assigning icons. This guarantees
   // solvability, including after shuffling boards with irregular empty spaces.
   function arrange(board, rows, cols, random = Math.random) {
@@ -112,5 +132,5 @@
     return arrange(board, rows, cols, random);
   }
 
-  return Object.freeze({ route, findPair, arrange, create });
+  return Object.freeze({ route, findPair, suggest, arrange, create });
 });

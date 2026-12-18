@@ -63,6 +63,11 @@ function render(){
   });
   $('event').textContent=eventText(state.event);$('next').textContent=state.status!=='playing'?t(state.status==='won'?'win':'loss'):state.event.key==='fired'?t(state.event.values.kept?'keep':'switch'):t('choose');
   for(const k of E.TOOLS){$(k+'-count').textContent='×'+v.items[k];$(k).disabled=!enabled||v.used||!v.items[k]||k==='peek'&&v.known!==null||k==='rotate'&&v.live+v.blank<2;}
+  // Derive both choices exclusively from the current player's information.
+  const percent = p => Math.round(100 * p) + '%';
+  const keep = $('self').querySelector('small'), hit = $('other').querySelector('small');
+  keep.textContent = enabled ? percent(1-v.probability)+' · '+t('keepChance') : t('selfHint');
+  hit.textContent = enabled ? percent(v.probability)+' · '+t('confetti') : t('otherHint');
   $('self').disabled=$('other').disabled=!enabled;$('tool-note').textContent=t(v.used?'toolUsed':'toolReady');
 }
 function stopTimer(){clearTimeout(timer);timer=null;}

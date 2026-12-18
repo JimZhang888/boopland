@@ -19,7 +19,8 @@ function price(day,id){return HERBS[id].cost-((day-1)%6===id?1:0);}
 function orders(s){return (DAYS[(s.day-1)%8]).map((id,i)=>({id,slot:i,grade:s.day>=5?2:1,reward:NODES[id].value+12+(s.day>=5?6:0)}));}
 function path(id,grind,start={x:0,y:0}){const h=HERBS[id],len=Math.hypot(...h.v),p=[];for(let i=1;i<=20;i++){const t=i/20,b=Math.sin(t*Math.PI*(id<4?2:1))*h.bend*grind;p.push({x:start.x+(h.v[0]*t-h.v[1]/len*b)*grind,y:start.y+(h.v[1]*t+h.v[0]/len*b)*grind});}return p;}
 function reveal(s,p){NODES.forEach(n=>{if(distance(n,p)<2.2&&!s.seen.includes(n.id))s.seen.push(n.id);});}
-function travel(s,p){const b=s.batch;b.x=p.x;b.y=p.y;b.trail.push({x:p.x,y:p.y});if(b.trail.length>1200)b.trail.shift();reveal(s,p);if(Math.abs(p.x)>9.5||Math.abs(p.y)>9.5||HAZARDS.some(h=>distance(h,p)<h.r)){b.failed=true;b.queue=[];return false;}return true;}
+function unsafe(p){return Math.abs(p.x)>9.5||Math.abs(p.y)>9.5||HAZARDS.some(h=>distance(h,p)<h.r);}
+function travel(s,p){const b=s.batch;b.x=p.x;b.y=p.y;b.trail.push({x:p.x,y:p.y});if(b.trail.length>1200)b.trail.shift();reveal(s,p);if(unsafe(p)){b.failed=true;b.queue=[];return false;}return true;}
 function result(s){if(s.batch.failed)return null;const n=NODES.find(n=>distance(n,s.batch)<=.66);if(!n)return null;const d=distance(n,s.batch);return {id:n.id,grade:d<.17?3:d<.39?2:1,distance:d};}
 function act(s,a,record=true){
  const b=s.batch;if(b.failed)return {ok:false,key:'failedFirst'};if(b.log.length>=160)return {ok:false,key:'tooLong'};
@@ -69,6 +70,6 @@ function validate(raw){
   const clean=clone(x);clean.batch=sim.batch;clean.batch.cost=x.batch.cost;clean.won=false;checkWin(clean);return clean;
  }catch{return null;}
 }
-const api={HERBS,NODES,HAZARDS,DAYS,clone,fresh,blank,path,price,orders,result,act,brew,discard,replay,sell,fulfill,forage,nextDay,buy,validate};
+const api={HERBS,NODES,HAZARDS,DAYS,clone,fresh,blank,path,unsafe,price,orders,result,act,brew,discard,replay,sell,fulfill,forage,nextDay,buy,validate};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.AlchemyCore=api;
 })(typeof window==='object'?window:globalThis);

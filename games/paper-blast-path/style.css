@@ -349,3 +349,7 @@ h1:after { transform:scaleX(-1) }
   * { transition:none!important }
   button:enabled:hover,button.pressed { transform:none }
 }
+
+@media (max-width: 500px) {
+  .topbar h1:lang(ja) { white-space: normal; text-wrap: balance; font-size: 15px; }
+}

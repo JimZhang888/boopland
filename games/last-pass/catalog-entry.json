@@ -1,0 +1,38 @@
+{
+  "title": "最后一传",
+  "description": "拖动小猫引开防守，送出直塞，再划一道弧线破门。挑战 24 个残局，带队捧起绿茵杯。",
+  "category": "动作",
+  "path": "./games/last-pass/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/last-pass/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "The Last Pass",
+      "description": "Draw a run, slip a pass past the foxes and curl a shot into the net. Master 24 set pieces and win the Meadow Cup."
+    },
+    "ja": {
+      "title": "最後のパス",
+      "description": "猫を走らせてキツネをかわし、スルーパスからカーブシュート！24の課題に挑んで草原杯を手にしよう。"
+    },
+    "ko": {
+      "title": "마지막 패스",
+      "description": "고양이를 움직여 여우를 따돌리고 패스를 받아 감아 차세요. 24개 과제에 도전하고 초원 컵을 들어 올리세요."
+    },
+    "fr": {
+      "title": "Passe décisive",
+      "description": "Attire les renards, lance un chat en profondeur et enroule ta frappe. Relève 24 défis et gagne la Coupe des prés."
+    },
+    "de": {
+      "title": "Letzter Pass",
+      "description": "Locke die Füchse weg, spiele steil und schieße mit Effet. Löse 24 Aufgaben und hol den Wiesenpokal."
+    },
+    "es": {
+      "title": "Último pase",
+      "description": "Atrae a los zorros, pasa al hueco y tira con efecto. Supera 24 desafíos y gana la Copa del Prado."
+    },
+    "pt-BR": {
+      "title": "Último passe",
+      "description": "Atraia as raposas, lance o gato e chute com efeito. Encare 24 desafios e levante a Copa do Prado."
+    }
+  }
+}

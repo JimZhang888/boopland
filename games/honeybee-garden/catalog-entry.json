@@ -1,0 +1,17 @@
+{
+  "title": "蜜蜂花园",
+  "description": "划出采蜜路线，让小蜜蜂把花粉带到下一朵。酿满蜜罐，或培育十三种花，赢得花园金奖。",
+  "category": "策略",
+  "path": "./games/honeybee-garden/index.html",
+  "color": "#f9efdc",
+  "cover": "./games/honeybee-garden/cover-play.webp",
+  "locales": {
+    "en": {"title":"Honeybee Garden","description":"Draw flight paths from bloom to bloom. Fill honey jars or grow all 13 flowers to win the Golden Garden award."},
+    "ja": {"title":"ミツバチの庭","description":"花から花へと道を描き、ミツバチに花粉を運んでもらおう。蜜を集めるか全13種の花を育てて庭園金賞を目指そう。"},
+    "ko": {"title":"꿀벌 정원","description":"꽃 사이를 이어 벌들이 꽃가루를 나르게 해요. 꿀단지를 채우거나 꽃 13종을 모아 정원 금상을 받으세요."},
+    "fr": {"title":"Jardin des abeilles","description":"Tracez des chemins de fleur en fleur. Remplissez les pots de miel ou cultivez 13 fleurs pour gagner le Jardin d’or."},
+    "de": {"title":"Bienengarten","description":"Zeichne Flugrouten von Blüte zu Blüte. Fülle Honiggläser oder züchte alle 13 Blumen für den Goldgarten."},
+    "es": {"title":"Jardín de abejas","description":"Traza rutas de flor en flor. Llena tarros de miel o cultiva las 13 flores para ganar el Jardín de Oro."},
+    "pt-BR": {"title":"Jardim das abelhas","description":"Trace rotas de flor em flor. Encha potes de mel ou cultive as 13 flores para ganhar o Jardim de Ouro."}
+  }
+}

@@ -32,8 +32,18 @@ const shifts = [
   ['RBGYR','YRBGRBYRGBRYGR',11,136,[212,219,255,209]],
 ];
 
-function buildYard(index) {
-  const [platforms,order,initial,speed,gap] = shifts[index];
+function mixedOrder(index, previous, random = Math.random) {
+  const queue = [...shifts[index][1]];
+  for (let i = queue.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [queue[i], queue[j]] = [queue[j], queue[i]];
+  }
+  if (queue.join('') === previous) queue.push(queue.shift());
+  return queue.join('');
+}
+
+function buildYard(index, order = shifts[index][1]) {
+  const [platforms,,initial,speed,gap] = shifts[index];
   const junctions=[], tracks=[], stops=[];
   // Stable coordinates and arc lengths keep all decision times unchanged on resize.
   function link(parent,end,side){
@@ -107,7 +117,7 @@ function buildYard(index) {
     if(id) distance-=Array.isArray(gap)?gap[(id-1)%gap.length]:gap;
     return {id,symbol,road:[entry],distance,done:false};
   });
-  return {index,season:Math.floor(index/6),initial,state:initial,stops,tracks,junctions,trains,
+  return {index,order,season:Math.floor(index/6),initial,state:initial,stops,tracks,junctions,trains,
     origin,speed,par:Math.min(...costs.values()),taps:0,good:0,bad:0,need:Math.ceil(order.length*.7)};
 }
 

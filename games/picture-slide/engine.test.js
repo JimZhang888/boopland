@@ -82,3 +82,19 @@ test('invalid sizes and invalid move indices cannot corrupt state', () => {
   for (const index of [undefined, null, NaN, 2.5, '1', Infinity]) assert.equal(E.move(state, index), false);
   assert.equal(JSON.stringify(state), original);
 });
+
+test('a line slide counts individual moves, rejects diagonals and can stop at the solution', () => {
+  for (const size of E.SIZES) {
+    const state = {size, tiles:E.solved(size), moves:0, history:[], blank:size*size-1, won:false};
+    const last = state.blank;
+    assert.equal(E.slideLine(state, 0), false);
+    assert.equal(E.slideLine(state, size-1), true);
+    assert.equal(state.moves, size-1);
+    assert.equal(state.blank, size-1);
+    assert.ok(E.undo(state));
+    assert.equal(state.blank, 2*size-1);
+    assert.ok(E.slideLine(state,last));
+    assert.equal(state.won, true);
+    assert.equal(state.moves, 2*(size-1));
+  }
+});

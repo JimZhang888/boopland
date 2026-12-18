@@ -117,14 +117,21 @@
   function render() {
     const s=state(), legal=E.legalMoves(s), result=E.status(s,legal), last=session.moves.at(-1);
     const destinations=new Set(selected<0?[]:legal.filter(m=>m.from===selected).map(m=>m.to));
+    const exposed = new Set();
+    if (!result.over) for (const to of destinations) {
+      const next = E.play(s, { from: selected, to });
+      if (E.legalMoves(next).some(reply => reply.to === to)) exposed.add(to);
+    }
     const checked=result.reason==='check'||result.reason==='mate';
     const checkedKing=checked?s.board.indexOf(s.turn+'K'):-1;
     cells.forEach((cell,n)=>{
       const p=s.board[n];
       cell.className='cell'+(p?' occupied':'')+(selected===n?' selected':'')+(destinations.has(n)?' legal'+(p?' capture':''):'')+(last&&(n===last.from||n===last.to)?' last':'')+(checkedKing===n?' in-check':'')+(hintSquare===n?' hint-cell':'');
+      cell.classList.toggle('at-risk', exposed.has(n));
+      cell.title = exposed.has(n) ? t('risk') : '';
       cell.tabIndex=cursor===n?0:-1;
       cell.setAttribute('aria-selected',String(selected===n));
-      cell.setAttribute('aria-label',t('square',{coord:coord(n),piece:pieceName(p)})+(destinations.has(n)?', '+t('legalTarget'):''));
+      cell.setAttribute('aria-label',t('square',{coord:coord(n),piece:pieceName(p)})+(destinations.has(n)?', '+t('legalTarget'):'')+(exposed.has(n)?', '+t('risk'):''));
       if(cell.dataset.piece!==(p||'')) {
         cell.dataset.piece=p||'';cell.replaceChildren();
         if(p){const token=document.createElement('span');token.className='piece '+(p[0]==='r'?'red':'black');token.setAttribute('aria-hidden','true');token.textContent=glyphs[p];const tiny=document.createElement('small');tiny.textContent=letters[p[1]];token.appendChild(tiny);cell.appendChild(token);}

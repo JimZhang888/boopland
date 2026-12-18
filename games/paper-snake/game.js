@@ -13,7 +13,7 @@
   let frame = 0, previousTime = 0, size = 0, bestAtStart = 0, burst = null, pointer = null;
   try {
     const saved = JSON.parse(localStorage.getItem(bestKey));
-    for (const mode of ['slow', 'normal', 'fast']) {
+    for (const mode of ['slow', 'normal', 'fast', 'rush']) {
       best[mode] = Number.isInteger(saved?.[mode]) && saved[mode] >= 0 && saved[mode] <= 3970 ? saved[mode] : 0;
     }
   } catch { /* A private or file:// session can still play with in-memory records. */ }
@@ -78,7 +78,7 @@
     $('result').hidden = !['over', 'won'].includes(game.status);
     $('start-hint').hidden = game.status !== 'ready';
     if (overlay.hidden) return;
-    let title = 'ready', description = 'intro', action = 'start';
+    let title = 'ready', description = selectedSpeed === 'rush' ? 'rushIntro' : 'intro', action = 'start';
     if (game.status === 'paused') { title = 'paused'; description = 'pausedDesc'; action = 'resume'; }
     if (game.status === 'over') { title = 'over'; description = game.reason; action = 'again'; }
     if (game.status === 'won') { title = 'won'; description = 'wonDesc'; action = 'again'; }

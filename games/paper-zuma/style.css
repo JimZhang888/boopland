@@ -347,3 +347,5 @@ dialog .primary { display: block; margin: 18px auto 0; min-width: 135px }
   *, *::before, *::after { transition: none !important }
   dialog::backdrop { backdrop-filter: none }
 }
+
+#help-title { margin-inline: 30px; text-wrap: balance; }

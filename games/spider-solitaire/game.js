@@ -179,7 +179,9 @@
 
   function decorateSelection() {
     $('tableau').querySelectorAll('.column').forEach((column, col) => {
-      column.classList.toggle('target', !!selected && E.canMove(state, selected.from, selected.start, col));
+      const legal = !!selected && E.canMove(state, selected.from, selected.start, col);
+      column.classList.toggle('target', legal);
+      column.classList.toggle('same-suit', legal && state.columns[col].at(-1)?.suit === state.columns[selected.from][selected.start].suit);
       column.classList.toggle('hint-target', hintTarget === col);
       column.querySelectorAll('.card').forEach(card => {
         const active = !!selected && selected.from === col && Number(card.dataset.index) >= selected.start;
@@ -241,6 +243,11 @@
     if ($('dialog').open || E.won(state)) return;
     const options = E.hints(state);
     if (!options.length) { clearSelection(); message(E.canDeal(state) ? 'hintDeal' : 'noMoves'); return; }
+    // The first hint respects a manually selected run. Further taps cycle
+    // through the whole tableau, continuing after the suggested move.
+    if (selected && hintTarget < 0) {
+      hintIndex = Math.max(0, options.findIndex(m => m.from === selected.from && m.start === selected.start));
+    }
     const option = options[hintIndex++ % options.length];
     selected = { from: option.from, start: option.start }; hintTarget = option.to;
     message('hintMessage', { from: option.from + 1, to: option.to + 1 }); decorateSelection();

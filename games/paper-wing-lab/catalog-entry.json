@@ -1,0 +1,17 @@
+{
+  "title": "纸翼试飞场",
+  "description": "折一架纸飞机，夹上回形针。试试同一阵风里，哪对翅膀飞得更远？",
+  "category": "休闲",
+  "path": "./games/paper-wing-lab/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/paper-wing-lab/cover.svg",
+  "locales": {
+    "en": {"title":"Paper Wing Lab","description":"Fold a glider, add a paper clip and send it through the hoops. Compare two flights in the same wind."},
+    "ja": {"title":"紙飛行機の実験場","description":"翼を折り、クリップを付けて輪をくぐろう。同じ風で飛び方を比べてみてね。"},
+    "ko": {"title":"종이비행기 실험실","description":"날개를 접고 클립을 달아 고리를 통과해 보세요. 같은 바람에서 두 비행을 비교해요."},
+    "fr": {"title":"Avions en papier","description":"Plie les ailes, ajoute un trombone et vise les cerceaux. Compare les vols dans le même vent."},
+    "de": {"title":"Papierflieger-Labor","description":"Falte die Flügel, steck eine Büroklammer an und flieg durch die Ringe. Vergleiche Flüge bei gleichem Wind."},
+    "es": {"title":"Alas de papel","description":"Dobla las alas, añade un clip y apunta a los aros. Compara tus vuelos con el mismo viento."},
+    "pt-BR": {"title":"Asas de papel","description":"Dobre as asas, prenda um clipe e mire nos aros. Compare os voos com o mesmo vento."}
+  }
+}

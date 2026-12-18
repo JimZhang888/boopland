@@ -217,13 +217,13 @@
     s.powers = s.powers.filter(p => !p.used && p.y < s.height + 16);
     s.best = Math.max(s.best, s.score);
   }
-  function tick(s, now) {
+  function tick(s, now, rate = 1) {
     if (!Number.isFinite(now)) return;
     if (s.status !== 'playing') { s.lastTime = null; return; }
     if (s.lastTime === null) { s.lastTime = now; return; }
     const delta = now - s.lastTime; s.lastTime = now;
     if (delta < 0 || delta > 250) return; // Explicit clock reset on suspension.
-    advance(s, Math.min(delta / 1000, 0.05));
+    advance(s, Math.min(delta / 1000, 0.05) * rate);
   }
   function nextLevel(s) {
     if (s.status !== 'cleared') return false;

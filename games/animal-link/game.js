@@ -254,8 +254,9 @@
   });
   $('hint').addEventListener('click', () => {
     if (busy || ended || dialogMode) return;
-    startClock(); clearHint(); selected = null; assists++;
-    let pair = E.findPair(board, rows, cols);
+    startClock(); clearHint(); assists++;
+    let pair = E.suggest(board, rows, cols, selected);
+    selected = null;
     if (!pair) { shuffle(true); pair = E.findPair(board, rows, cols); }
     if (!pair) return;
     render(); [pair.a, pair.b].forEach(index => $('board').children[index].classList.add('hinted'));

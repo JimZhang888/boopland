@@ -1,0 +1,52 @@
+(()=>{
+'use strict';
+const strings={
+title:'最后一传|The Last Pass|最後のパス|마지막 패스|Passe décisive|Letzter Pass|Último pase|Último passe',
+help:'踢球指南|How to play|遊び方|경기 방법|Règles|Spielhilfe|Cómo jugar|Como jogar',
+levels:'残局挑战|Set pieces|課題|도전|Défis|Aufgaben|Desafíos|Desafios',
+cup:'绿茵杯|Meadow Cup|草原杯|초원 컵|Coupe des prés|Wiesenpokal|Copa del Prado|Copa do Prado',
+team:'球队|Squad|チーム|팀|Équipe|Team|Equipo|Equipe',
+close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+undo:'撤回上一步|Undo last move|一手戻す|한 수 취소|Annuler le coup|Rückgängig|Deshacer|Desfazer',
+retry:'重踢|Retry|やり直す|다시|Rejouer|Neustart|Reintentar|Repetir',
+next:'下一场|Next|次へ|다음|Suite|Weiter|Siguiente|Avançar',
+resume:'继续|Resume|再開|계속|Reprendre|Weiter|Seguir|Continuar',
+start:'开赛|Kick off|開始|시작|Jouer|Anstoß|Empezar|Iniciar',
+goal:'好球！|Goal!|ゴール！|골!|But !|Tor!|¡Gol!|Gol!',
+block:'被拦截了，试着让队友拉开防线|Intercepted. Send a runner to draw the defence.|カットされた！味方を走らせて守備を引こう|가로채기! 동료를 달리게 해 수비를 유인하세요|Intercepté ! Attire la défense avec un appel.|Abgefangen! Locke die Abwehr mit einem Lauf weg.|¡Corte! Atrae la defensa con un desmarque.|Interceptada! Atraia a defesa com uma corrida.',
+wide:'打偏了，瞄准门柱内侧|Wide! Aim inside the posts.|枠の中を狙おう|빗나갔어요. 골대 안쪽을 노리세요|À côté ! Vise entre les poteaux.|Vorbei! Ziele zwischen die Pfosten.|¡Fuera! Apunta entre los postes.|Para fora! Mire entre as traves.',
+save:'门将扑出了球，试试远角|Saved! Try the far corner.|キーパーが止めた！逆隅を狙おう|선방! 반대쪽 구석을 노리세요|Arrêt ! Vise le côté opposé.|Gehalten! Versuch das lange Eck.|¡Parada! Busca el palo opuesto.|Defendeu! Tente o canto oposto.',
+replay:'慢放|Replay|リプレイ|다시 보기|Ralenti|Zeitlupe|Repetición|Replay',
+skip:'跳过|Skip|スキップ|건너뛰기|Passer|Überspringen|Saltar|Pular',
+shoot:'从带球小猫划向球门两角|Swipe from the ball to a corner of the goal.|ボールからゴールの隅へスワイプ|공에서 골대 구석으로 그으세요|Glisse du ballon vers un coin du but.|Vom Ball in die Torecke wischen.|Desliza del balón a una esquina de la portería.|Deslize da bola até um canto do gol.',
+pass:'点绿衣队友传球，虚线以上才能射门|Tap a teammate to pass. Shoot above the dashed line.|味方をタップしてパス。破線を越えたらシュート|동료를 눌러 패스. 점선 위에서 슛하세요|Touche un allié. Tire au-delà des pointillés.|Mitspieler antippen. Oberhalb der Linie schießen.|Toca a un compañero. Tira por encima de la línea.|Toque num colega. Chute acima do tracejado.',
+run:'拖动无球队友跑位，再点他传球|Drag a teammate to run, then tap to pass.|味方をドラッグして走らせ、タップでパス|동료를 끌어 이동한 뒤 눌러 패스하세요|Trace un appel puis touche ton coéquipier.|Laufweg ziehen, dann zum Pass antippen.|Arrastra a un compañero y tócalo para pasar.|Arraste um colega e toque nele para passar.',
+ready:'点队友或路线终点传球|Tap a teammate or a run endpoint to pass.|味方か走路の終点をタップ|동료나 경로 끝을 눌러 패스|Touche un allié ou la fin du tracé.|Mitspieler oder Laufziel antippen.|Toca al compañero o el final de la ruta.|Toque no colega ou no fim da rota.',
+limit:'四次传球未进射程|Out of range after four passes.|4回のパスで射程外|4번 패스 후에도 사거리 밖이에요|Hors de portée après 4 passes.|Nach 4 Pässen zu weit weg.|Fuera de alcance tras 4 pases.|Fora de alcance após 4 passes.',
+lob:'挑传|Lob|浮き球|로빙|Lob|Heber|Globo|Cavadinha',
+plain:'贴地|Ground|ゴロ|땅볼|Au sol|Flach|Raso|Rasteiro',
+corner:'打门角|Corner shot|隅を狙う|구석 슛|Dans un coin|Torecke|Al rincón|No canto',
+assist:'助攻|Assist|アシスト|도움|Passe|Vorlage|Asistencia|Assistência',
+curve:'弧线射门|Curl shot|カーブ|감아차기|Tir courbé|Effet|Con efecto|Com curva',
+loft:'挑传|Lob pass|浮き球|로빙 패스|Passe lobée|Lupfer|Pase alto|Passe alto',
+lead:'前插接球|Through ball|飛び出し|침투 패스|En profondeur|Steilpass|Al hueco|Em profundidade',
+wall:'二过一|One-two|ワンツー|이대일|Une-deux|Doppelpass|Pared|Tabela',
+passes:'传球|Passes|パス|패스|Passes|Pässe|Pases|Passes',
+saved:'最佳进球|Best goal|ベストゴール|최고의 골|Meilleur but|Bestes Tor|Mejor gol|Melhor gol',
+win:'捧杯啦！|Cup won!|優勝！|우승!|Coupe gagnée !|Pokalsieg!|¡Campeones!|Campeões!',
+lost:'杯赛结束|Cup over|大会終了|컵 종료|Fin du tournoi|Pokal vorbei|Fin de copa|Fim da copa',
+cupInfo:'四场全胜捧杯。每轮杯赛共两次失手机会，无法撤回。|Win four matches. Two retries per cup, no undo.|4連勝で優勝。大会中の再挑戦は2回まで。取り消し不可。|4승으로 우승. 컵당 재시도 2회, 취소 불가.|Gagne 4 matchs. Deux nouveaux essais par coupe, sans annulation.|Gewinne 4 Spiele. Zwei neue Versuche pro Pokal, kein Zurück.|Gana 4 partidos. Dos reintentos por copa, sin deshacer.|Vença 4 jogos. Duas novas tentativas por copa, sem desfazer.',
+help1:'点绿衣小猫传球。拖动无球队友可画跑位引开狐狸，再点队友或终点送直塞。|Tap a green cat to pass. Drag a teammate to lure foxes away, then tap the cat or destination for a through ball.|緑の猫をタップしてパス。味方をドラッグしてキツネを誘い、味方か終点をタップしてスルーパス。|초록 고양이를 눌러 패스해요. 동료를 끌어 여우를 유인하고 동료나 도착점을 눌러 침투 패스하세요.|Touche un chat vert pour passer. Trace une course pour attirer les renards. Touche le chat ou la cible pour jouer en profondeur.|Grüne Katze antippen zum Passen. Einen Laufweg ziehen, um Füchse wegzulocken. Für den Steilpass Katze oder Ziel antippen.|Toca un gato verde para pasar. Arrástralo para atraer a los zorros. Toca el gato o su destino para pasar al hueco.|Toque no gato verde para passar. Arraste um colega para atrair as raposas. Toque nele ou no destino para lançar.',
+help2:'每次进攻最多传四次，只有一次挑传可越过中途拦截。过虚线后从球划到门角，绕着画可踢弧线。|Up to four passes, one lob over defenders. Cross the dashed line and swipe from the ball to the goal. Draw a bow for spin.|パスは4回、守備を越す浮き球は1回まで。破線を越えたらボールからゴールへ。弧を描いて曲げよう。|패스 최대 4회, 수비를 넘는 로빙은 한 번. 점선을 넘으면 공에서 골대로 곡선을 그려 감아 차요.|Quatre passes dont un lob pour franchir la défense. Après les pointillés, glisse du ballon au but. Trace un arc pour donner de l’effet.|Bis zu vier Pässe, davon ein Heber über die Abwehr. Über der Linie vom Ball zum Tor wischen. Ein Bogen erzeugt Effet.|Cuatro pases, uno por alto para superar defensas. Tras la línea, desliza del balón a la portería. Dibuja un arco para darle efecto.|Quatro passes, um por cima da defesa. Após o tracejado, deslize da bola ao gol. Desenhe um arco para dar efeito.',
+help3:'进球得一星，传球不超目标再得一星，完成指定技巧得第三星。前插要向前跑一名球员的身长，二过一要立即回传。|Earn stars for scoring, meeting the pass target and the special skill. Run a body length forward for a through ball. Pass straight back for a one-two.|得点・パス目標・技で星を獲得。前へ40走って受けよう。ワンツーは即座に返す。|득점, 패스 목표, 기술로 별을 얻어요. 앞으로 40을 달려 받고, 이대일은 바로 돌려주세요.|Une étoile par but, objectif de passes et geste spécial. Avance de 40 pour la profondeur. Remise immédiate pour un une-deux.|Sterne für Tor, Passziel und Technik. Für einen Steilpass 40 nach vorne laufen. Beim Doppelpass sofort zurückspielen.|Estrellas por gol, límite de pases y técnica. Avanza 40 para el pase al hueco. Devuelve al instante para la pared.|Estrelas por gol, meta de passes e técnica. Avance 40 para o lançamento. Devolva na hora para a tabela.',
+preview:'预演|Preview|予行|미리 보기|Essai|Vorschau|Ensayo|Ensaio',
+fire:'出球|Play|実行|실행|Jouer|Spielen|Jugar|Jogar',
+revise:'改招|Revise|変更|수정|Modifier|Ändern|Cambiar|Alterar',
+trial:'预演中，试着传球或射门|Preview on. Try a pass or a shot.|予行中。パスかシュートを試そう|미리 보기. 패스나 슛을 해보세요|Essai. Tente une passe ou un tir.|Vorschau. Probiere Pass oder Schuss.|Ensayo. Prueba a pasar o tirar.|Ensaio. Teste um passe ou chute.',
+receive:'接球成功|Received|パス成功|패스 성공|Passe réussie|Angekommen|Pase completo|Passe certo',
+growth:'累计 3、9、16 个不同残局进球，提升跑位距离与球速。|Score in 3, 9 and 16 distinct challenges for longer runs and faster kicks.|3・9・16種類の課題で得点すると移動距離と球速が上がる。|서로 다른 과제 3, 9, 16개에서 득점하면 이동 거리와 공 속도가 올라요.|Marque dans 3, 9 et 16 défis différents pour courir plus loin et frapper plus fort.|Tore in 3, 9 und 16 Aufgaben verlängern Läufe und erhöhen das Balltempo.|Marca en 3, 9 y 16 retos distintos para correr más lejos y patear más fuerte.|Marque em 3, 9 e 16 desafios diferentes para correr mais e chutar mais forte.'
+};
+const dictionary={};
+BooplandI18n.languages.forEach(({code},i)=>{dictionary[code]=Object.fromEntries(Object.entries(strings).map(([k,v])=>[k,v.split('|')[i]]))});
+BooplandI18n.register('lastPass',dictionary);
+})();

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="regatta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="regatta.title">借风帆船赛</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="logbook.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">‹</span><small data-i18n="common.back"></small></a>
+    <h1 data-i18n="regatta.title"></h1>
+    <button id="help" data-i18n-label="regatta.help">?</button>
+    <button id="pause" data-i18n-label="regatta.pause">Ⅱ</button>
+    <button id="restart" data-i18n-label="regatta.retry">↻</button>
+  </header>
+  <section id="log">
+    <div class="routes"><button id="courses"></button><button id="cup"></button></div>
+    <div id="stats">
+      <div><small data-i18n="regatta.rank"></small><b id="rank"></b></div>
+      <div><small data-i18n="regatta.gate"></small><b id="gate"></b></div>
+      <div><small data-i18n="regatta.time"></small><b id="time"></b></div>
+      <div><small data-i18n="regatta.best"></small><b id="best"></b></div>
+    </div>
+    <div id="instruments">
+      <canvas width="200" height="200" id="compass" data-i18n-label="regatta.wind"></canvas>
+      <div><small data-i18n="regatta.wind"></small><b id="speed"></b></div>
+      <button id="ghost"></button>
+    </div>
+  </section>
+  <section id="chart" class="paper-panel">
+    <canvas id="water" data-i18n-label="regatta.how"></canvas>
+    <div id="note" aria-live="polite"></div>
+  </section>
+  <section id="helm">
+    <p id="tip"></p>
+    <div id="controls">
+      <button id="port" data-i18n-label="regatta.port">↖</button>
+      <button id="tack" class="primary"></button>
+      <button id="starboard" data-i18n-label="regatta.starboard">↗</button>
+    </div>
+  </section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div id="content"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="locales.js"></script>
+<script src="sea.js"></script>
+<script src="art.js"></script>
+<script src="race.js"></script>
+</body></html>

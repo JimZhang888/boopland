@@ -279,8 +279,24 @@
       const tbody = node('tbody');
       E.CITIES.forEach((_, c) => {
         const tr = node('tr', c === state.city ? 'here' : ''), th = node('th', '', city(c)); th.scope = 'row'; tr.append(th);
-        E.GOODS.forEach((_, g) => { const p = E.price(state, c, g); p.sell = E.price(state, c, g, state.markets[c].stock[g] + 1).sell; const td = node('td', E.FACTORS[c][g] < .9 ? 'cheap' : '', p.buy + ' / ' + p.sell); td.setAttribute('aria-label', city(c) + ' · ' + good(g) + ' · ' + t('prices', p)); tr.append(td); }); tbody.append(tr);
-      }); table.append(tbody); wrap.append(table); body.append(wrap); addParagraph(body, 'atlasLegend'); addParagraph(body, 'ruleTrade');
+        E.GOODS.forEach((_, g) => tr.append(node('td', E.FACTORS[c][g] < .9 ? 'cheap' : '')));
+        tbody.append(tr);
+      });
+      // Compare executable one-unit quotes, excluding empty/full markets.
+      E.GOODS.forEach((_, g) => {
+        const buys = E.CITIES.map((_, c) => E.quote(state, g, 1, 'buy', c));
+        const sales = E.CITIES.map((_, c) => E.quote(state, g, 1, 'sell', c));
+        const low = Math.min(...buys.filter(Number.isFinite));
+        const high = Math.max(...sales.filter(Number.isFinite));
+        for (let c = 0; c < E.CITIES.length; c++) {
+          const cell = tbody.rows[c].cells[g + 1];
+          const buy = node('span', buys[c] === low ? 'best-buy' : '', buys[c] ?? '—');
+          const sell = node('span', sales[c] === high ? 'best-sell' : '', sales[c] ?? '—');
+          cell.append(buy, ' / ', sell);
+          cell.setAttribute('aria-label', city(c)+' · '+good(g)+' · '+t('prices',{buy:buy.textContent,sell:sell.textContent}));
+        }
+      });
+      table.append(tbody); wrap.append(table); body.append(wrap); addParagraph(body, 'atlasLegend'); addParagraph(body, 'ruleTrade');
     } else if (modal === 'goal') {
       $('dialog-title').textContent = t(state.mode);
       if (state.mode === 'free') { addParagraph(body, 'freeDesc'); addParagraph(body, 'totalWealth', { money: number(E.wealth(state)) }); }

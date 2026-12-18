@@ -1,0 +1,38 @@
+{
+  "title": "回旋镖果园",
+  "description": "划出弧线采果，再拖动小狐狸，让回旋镖回程再摘一排！",
+  "category": "动作",
+  "path": "./games/boomerang-orchard/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/boomerang-orchard/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Boomerang Orchard",
+      "description": "Curve a throw through the fruit, then move the fox to pick another row on the way back!"
+    },
+    "ja": {
+      "title": "ブーメラン果樹園",
+      "description": "弧を描いて実を集め、キツネを動かして帰りにもう一列！"
+    },
+    "ko": {
+      "title": "부메랑 과수원",
+      "description": "곡선을 그려 열매를 따고 여우를 옮겨 돌아올 때 한 줄 더 모아요!"
+    },
+    "fr": {
+      "title": "Verger boomerang",
+      "description": "Lancez en courbe, puis déplacez le renard pour cueillir une autre rangée au retour !"
+    },
+    "de": {
+      "title": "Bumerang-Garten",
+      "description": "Wirf im Bogen und verschiebe den Fuchs, um auf dem Rückweg eine zweite Reihe zu ernten!"
+    },
+    "es": {
+      "title": "Huerto bumerán",
+      "description": "Lanza en curva y mueve al zorro para recoger otra fila de fruta a la vuelta."
+    },
+    "pt-BR": {
+      "title": "Pomar de bumerangues",
+      "description": "Lance em curva e mova a raposa para colher mais uma fileira na volta!"
+    }
+  }
+}

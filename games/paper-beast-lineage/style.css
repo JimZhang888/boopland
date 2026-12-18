@@ -513,3 +513,5 @@ dialog[data-kind="intro"] { width: min(780px,calc(100vw - 32px),116dvh); backgro
 @media (prefers-reduced-motion:reduce) {
   * { transition: none !important; scroll-behavior: auto !important }
 }
+
+.cell .impact { position: absolute; z-index: 4; inset: auto 1px 12% auto; background: #fff6db; color: #94361e; border: 1px solid #b57150; border-radius: 4px; font: bold clamp(11px,1.8vmin,15px)/1.1 system-ui; padding: 1px 2px; pointer-events: none; }

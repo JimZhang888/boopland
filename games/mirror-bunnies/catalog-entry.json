@@ -1,0 +1,38 @@
+{
+  "title": "镜湖双兔",
+  "description": "划一下，带镜湖两岸的小兔一起回家。借石头错开脚步，滑过冰面，挑战百关和自制谜题。",
+  "category": "益智",
+  "path": "./games/mirror-bunnies/index.html",
+  "color": "#fcf1de",
+  "cover": "./games/mirror-bunnies/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Mirror Lake Bunnies",
+      "description": "Swipe to guide two bunnies home. Use rocks to break their symmetry, slide on ice and try 100 puzzles or make your own."
+    },
+    "ja": {
+      "title": "鏡の湖のうさぎ",
+      "description": "スワイプで湖の両岸のうさぎを家に帰そう。岩と氷を使う100問に挑戦したり、自分で問題を作ったり。"
+    },
+    "ko": {
+      "title": "거울 호수의 토끼",
+      "description": "손가락으로 밀어 호수 양쪽 토끼를 집으로 보내세요. 바위와 얼음을 이용해 100문제를 풀고 직접 만들어 보세요."
+    },
+    "fr": {
+      "title": "Les lapins du lac",
+      "description": "Glissez pour ramener deux lapins chez eux. Jouez avec les rochers et la glace dans 100 défis ou créez les vôtres."
+    },
+    "de": {
+      "title": "Hasen am Spiegelsee",
+      "description": "Wische und bring beide Häschen heim. Nutze Felsen und Eis in 100 Rätseln oder baue eigene."
+    },
+    "es": {
+      "title": "Conejos del lago",
+      "description": "Desliza para llevar a los dos conejos a casa. Usa rocas y hielo en 100 retos o crea los tuyos."
+    },
+    "pt-BR": {
+      "title": "Coelhos do lago",
+      "description": "Deslize para guiar os coelhos até suas casas. Use pedras e gelo em 100 desafios ou crie os seus."
+    }
+  }
+}

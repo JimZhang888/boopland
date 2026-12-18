@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  GamePace.mount(document.getElementById('help-content'));
   const E = PaperHook, I = BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t('paperHook.' + key, values);
   const storageKey = 'boopland-paper-hook-v1';
@@ -216,7 +217,7 @@
     if (document.hidden) return;
     const dt = lastFrame ? Math.min((now - lastFrame) / 1000, .05) : 0; lastFrame = now;
     if (state.status === 'playing') {
-      accumulator += dt;
+      accumulator += dt * GamePace.rate;
       while (accumulator >= E.STEP && state.status === 'playing') { E.step(state); accumulator -= E.STEP; }
     } else accumulator = 0;
     for (const event of state.events.splice(0)) {

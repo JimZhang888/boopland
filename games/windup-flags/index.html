@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="windup.title">发条夺旗赛</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<a href="../../games.html" data-i18n="common.back">返回大厅</a>
+<h1 data-i18n="windup.title">发条夺旗赛</h1>
+<button id="help" data-i18n-label="windup.help">?</button>
+</header>
+<article>
+<section id="stage">
+<svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 710 710" tabindex="0" role="application" data-i18n-label="windup.board">
+<defs id="defs"></defs><g id="field"></g><g id="routes"></g><g id="dolls"></g><g id="marks"></g>
+</svg>
+</section>
+<aside>
+<div class="row menu"><button id="cup"></button><button id="squad" data-i18n="windup.team"></button><button id="reset" data-i18n-label="windup.reset" data-i18n-title="windup.reset">↻</button></div>
+<div class="row bar"><strong id="round"></strong><span id="priority"></span><span id="spring"></span></div>
+<div class="row pieces"><button id="p0"></button><button id="p1"></button><button id="p2"></button></div>
+<div id="tip" role="status" aria-live="polite"></div>
+<div id="actions" class="row"><button id="replay"></button><button id="undo"></button><button id="go" class="primary"></button></div>
+</aside>
+</article>
+</main>
+<dialog><div class="row head"><h2></h2><button id="close" data-i18n-label="windup.close">×</button></div><div id="page"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -34,7 +34,16 @@ function draw(){
  const b=state.batch;
  line(b.trail,{stroke:'#587f55','stroke-width':.09});
  if(b.queue.length)line([{x:b.x,y:b.y},...b.queue],{stroke:'#306949','stroke-width':.11,'stroke-dasharray':'.17 .13'});
- if(!b.failed){const from=b.queue.length?b.queue[b.queue.length-1]:b;line([from,...C.path(selected,grind,from)],{stroke:'#a7512a','stroke-width':.095,opacity:.86});}
+ if(!b.failed){
+   const from=b.queue.at(-1)||b, route=C.path(selected,grind,from);
+   const danger=b.queue.find(C.unsafe)||route.find(C.unsafe);
+   line([from,...route],{stroke:'#a7512a','stroke-width':.095,opacity:.86});
+   if(danger){
+     const x=Math.max(-9.2,Math.min(9.2,danger.x)),y=Math.max(-9.2,Math.min(9.2,danger.y));
+     root.append(svg('circle',{cx:x,cy:y,r:.45,fill:'#fff8e7',stroke:'#a4442f','stroke-width':.08}));
+     root.append(svg('path',{d:`M${x-.21} ${y-.21}l.42 .42m0-.42l-.42 .42`,stroke:'#a4442f','stroke-width':.12}));
+   }
+ }
  // Give the numbered seals room at overview scale. Zoom keeps the authored map coordinates.
  const compact=span===20 && Math.min(root.clientWidth,root.clientHeight)<335;
  const radius=compact?1.02:.72;

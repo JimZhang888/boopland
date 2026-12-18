@@ -1,0 +1,38 @@
+{
+  "category": "策略",
+  "path": "./games/forest-fire-crew/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/forest-fire-crew/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Forest Fire Crew",
+      "description": "Read the wind, send a fire engine or call in a water drop to protect homes and deer."
+    },
+    "ja": {
+      "title": "森の消防隊",
+      "description": "風を読んで消防車と飛行機で散水し、民家や子鹿を守ろう。"
+    },
+    "ko": {
+      "title": "숲속 소방대",
+      "description": "바람을 읽고 소방차와 비행기로 물을 뿌려 집과 사슴을 구하세요."
+    },
+    "fr": {
+      "title": "Pompiers des bois",
+      "description": "Lis le vent et envoie camion ou avion protéger les maisons et les faons."
+    },
+    "de": {
+      "title": "Waldfeuerwehr",
+      "description": "Beobachte den Wind und schütze Häuser und Rehe mit Löschzug und Flugzeug."
+    },
+    "es": {
+      "title": "Brigada forestal",
+      "description": "Lee el viento y envía un camión o un avión para proteger las casas y los ciervos."
+    },
+    "pt-BR": {
+      "title": "Brigada da mata",
+      "description": "Observe o vento e envie o caminhão ou o avião para proteger as casas e os cervos."
+    }
+  },
+  "title": "山林消防队",
+  "description": "顺着风向预判火势，派消防车和飞机洒水，守住村舍和小鹿。"
+}

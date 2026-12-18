@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const DIRECTIONS = Object.freeze({ up: { x: 0, y: -1 }, right: { x: 1, y: 0 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 } });
-  const SPEEDS = Object.freeze({ slow: 200, normal: 140, fast: 95 });
+  const SPEEDS = Object.freeze({ slow: 200, normal: 140, fast: 95, rush: 180 });
   class PaperSnake {
     constructor(random = Math.random, size = 20) {
       this.random = random;
@@ -76,9 +76,10 @@
     advance(delta) {
       if (this.status !== 'playing' || !Number.isFinite(delta) || delta <= 0) return [];
       // Discard long stalls instead of racing through several unseen moves.
-      this.elapsed += Math.min(delta, SPEEDS[this.speed]);
-      if (this.elapsed < SPEEDS[this.speed]) return [];
-      this.elapsed -= SPEEDS[this.speed];
+      const interval = this.speed === 'rush' ? Math.max(75, SPEEDS.rush - this.score / 2) : SPEEDS[this.speed];
+      this.elapsed += Math.min(delta, interval);
+      if (this.elapsed < interval) return [];
+      this.elapsed -= interval;
       return [this.step()];
     }
   }

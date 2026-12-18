@@ -152,7 +152,7 @@ test('entry assets are local, lobby entry is unique, and all card translations e
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const [, target] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
     assert.ok(!target.startsWith('/') && !target.includes('://'), target);
-    assert.ok(fs.existsSync(path.resolve(__dirname, target)), target);
+    assert.ok(fs.existsSync(path.resolve(__dirname, target.split(/[?#]/, 1)[0])), target);
   }
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics\.js"/g) || []).length, 1);
   const context = { window: {} };

@@ -9,7 +9,7 @@
   let mode = 'reveal', paused = false, elapsed = 0, clockStart = null, clockInterval = null;
   let cellButtons = [], focusIndex = 0, pendingLevel = 'easy', newBest = false;
   let touch = null, holdTimer = null, suppressedClick = null;
-  let hint = null;
+  let hint = null, clue = -1;
 
   function readBest() {
     try {
@@ -72,11 +72,14 @@
   function render() {
     board.classList.toggle('is-ended', game.finished);
     board.classList.toggle('is-won', game.status === 'won');
+    const around = hint === 'chordHint' ? game.neighbors(clue) : [];
     game.cells.forEach((cell, index) => {
       const button = cellButtons[index];
       const mineVisible = game.status === 'lost' && cell.mine;
       const wrongFlag = game.status === 'lost' && cell.flag && !cell.mine;
       button.className = 'cell' + (cell.open ? ' is-open' : '') + (cell.flag ? ' is-flagged' : '') + (mineVisible ? ' is-mine' : '') + (wrongFlag ? ' is-wrong' : '') + (index === game.exploded ? ' is-exploded' : '');
+      if (around.includes(index) && !cell.open) button.classList.add('inspected');
+      if (around.length && index === clue) button.classList.add('clue');
       button.dataset.number = cell.open && !cell.mine ? cell.adjacent : '';
       let content = '';
       if (mineVisible) content = icon('mine');
@@ -95,7 +98,8 @@
     $('progress').setAttribute('aria-label', t('opened', { opened: game.opened, total: game.totalSafe }));
     $('progress-fill').style.width = (game.opened / game.totalSafe * 100) + '%';
     const status = hint || (paused ? 'paused' : game.finished ? game.status : mode === 'flag' ? 'flagging' : game.status === 'ready' ? 'ready' : 'playing');
-    $('status').textContent = t(status);
+    const count = around.filter(i => game.cells[i].flag).length;
+    $('status').textContent = around.length ? t(status, { count, total: game.cells[clue].adjacent }) : t(status);
     $('pause').disabled = game.status !== 'playing';
     $('pause').setAttribute('aria-pressed', String(paused));
     $('pause').title = t('pause');
@@ -146,7 +150,7 @@
       if (limited) hint = 'allFlags';
     } else if (game.cells[index].open) {
       changed = game.chord(index);
-      if (!changed && game.cells[index].adjacent) hint = 'chordHint';
+      if (!changed && game.cells[index].adjacent) { clue = index; hint = 'chordHint'; }
     } else changed = game.reveal(index);
     syncClock();
     if (game.finished) { finish(); return; }

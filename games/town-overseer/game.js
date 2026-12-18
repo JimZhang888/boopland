@@ -30,9 +30,9 @@ function openDialog(kind){previousFocus=document.activeElement;modal=kind;$('ove
  if(kind==='menu'){
    paragraph('intro');const list=el('div','','scene-list');for(let i=0;i<4;i++){const b=btn('',()=>newGame(i));b.className='scene-card';b.append(el('strong',t('scene'+i)),el('span',t('desc'+i)));if(records.includes(i))b.append(el('em','✓ '+t('cleared')));b.dataset.scene=i;list.append(b);}$('dialog-body').append(list);if(notice)paragraph(notice);if(hasSave||state.time>0)$('dialog-actions').append(btn(t('continue'),()=>{closeDialog();showPhase();},true));
  }else if(kind==='help'){
-   paragraph('watchGuide');paragraph('chainText');const grid=el('div','','guide-grid');for(const type of E.TYPES.filter(x=>x!=='park'))grid.append(el('p',t(type)+' — '+t(type+'Info')));$('dialog-body').append(grid);paragraph('adjacency');paragraph('enemyGuide');paragraph('saveGuide');paragraph('controls');$('dialog-actions').append(btn(t('close'),()=>{closeDialog();if(state.phase==='paused')openDialog('paused');},true));
+   GamePace.mount($('dialog-body'));paragraph('watchGuide');paragraph('chainText');const grid=el('div','','guide-grid');for(const type of E.TYPES.filter(x=>x!=='park'))grid.append(el('p',t(type)+' — '+t(type+'Info')));$('dialog-body').append(grid);paragraph('adjacency');paragraph('enemyGuide');paragraph('saveGuide');paragraph('controls');$('dialog-actions').append(btn(t('close'),()=>{closeDialog();if(state.phase==='paused')openDialog('paused');},true));
  }else if(kind==='paused'){
-   paragraph('pausedText');if(notice)paragraph(notice);$('dialog-actions').append(btn(t('resume'),()=>{closeDialog();E.resume(state);last=performance.now();save();render();},true),btn(t('menu'),()=>openDialog('menu')));
+   GamePace.mount($('dialog-body'));paragraph('pausedText');if(notice)paragraph(notice);$('dialog-actions').append(btn(t('resume'),()=>{closeDialog();E.resume(state);last=performance.now();save();render();},true),btn(t('menu'),()=>openDialog('menu')));
  }else if(kind==='reward'){
    paragraph('chooseText');const choices=el('div','','upgrade-list');for(const key of state.offers){const b=btn('',()=>{E.choose(state,key);arranging=false;selected=-1;closeDialog();save();render();});b.dataset.upgrade=key;b.append(el('strong',t(key)),el('span',t(key+'Info')));choices.append(b);}$('dialog-body').append(choices);
  }else if(kind==='result'){
@@ -58,13 +58,13 @@ window.addEventListener('pointerup',()=>{dragging=false;save();});window.addEven
 // Keyboard-activated native tile buttons have no pointerdown.
 $('board').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.tile');if(b)selectTile(Number(b.dataset.index));}});
 document.addEventListener('keydown',e=>{
- if(modal){if(e.key==='Escape'&&!$('close').hidden){e.preventDefault();$('close').click();}if(e.key==='Tab'){const list=[...document.querySelectorAll('.dialog button:not([hidden]):not(:disabled)')];const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}return;}
+ if(modal){if(e.key==='Escape'&&!$('close').hidden){e.preventDefault();$('close').click();}if(e.key==='Tab'){const list=[...document.querySelectorAll('.dialog button:not([hidden]):not(:disabled),.game-pace select')];const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}return;}
  const map={ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1]};if(map[e.key]){e.preventDefault();const [x,y]=map[e.key];E.focus(state,state.gaze.x+x,state.gaze.y+y);render();save();}else if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();action();}else if(e.key.toLowerCase()==='p'){e.preventDefault();if(['running','paused'].includes(state.phase))action();}
 });
 function backgroundPause(){if(E.pause(state)){save();openDialog('paused');}last=0;acc=0;}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)backgroundPause();});window.addEventListener('blur',backgroundPause);window.addEventListener('pagehide',()=>{E.pause(state);save();});
 window.addEventListener('boopland:languagechange',()=>{render();if(modal)openDialog(modal);});
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(state.phase==='running'&&!modal){acc+=elapsed;while(acc>=.1&&state.phase==='running'){E.step(state,.1);acc-=.1;}saveClock+=elapsed;render();if(saveClock>=1){saveClock=0;save();}if(state.phase!=='running'){if(state.phase==='won'&&!records.includes(state.scene))records.push(state.scene);save();showPhase();}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(state.phase==='running'&&!modal){acc+=elapsed * GamePace.rate;while(acc>=.1&&state.phase==='running'){E.step(state,.1);acc-=.1;}saveClock+=elapsed;render();if(saveClock>=1){saveClock=0;save();}if(state.phase!=='running'){if(state.phase==='won'&&!records.includes(state.scene))records.push(state.scene);save();showPhase();}}requestAnimationFrame(frame);}
 window.TownGame=Object.freeze({snapshot:()=>JSON.parse(E.serialize(state)),records:()=>[...records]});
 render();resize();if(hasSave)showPhase();else openDialog('menu');requestAnimationFrame(frame);
 })();

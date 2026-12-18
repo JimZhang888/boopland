@@ -526,3 +526,9 @@ button:enabled:not(.cell):active { transform: translateY(1px) }
   *, *::before, *::after { animation: none !important; transition: none !important }
   .cell, .cell::before, button:enabled { transform: none !important }
 }
+
+.cell.inspected { outline: 2px dashed #966022; outline-offset: -3px; }
+.cell.clue { box-shadow: inset 0 0 0 2px #5b7352; }
+
+#announcement { position: fixed; inset: 0 auto auto 0; }
+h1::after { inset-inline: 0; }

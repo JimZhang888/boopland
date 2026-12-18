@@ -138,10 +138,21 @@ test('eight complete translations, extensible themes, static resources and one l
   }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const [, key] of html.matchAll(/data-i18n(?:-label|-content)?="([^"]+)"/g)) if (!key.startsWith('common.')) assert.ok(catalogue.en[key], key);
-  for (const [, resource] of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource)), resource);
+  for (const [, resource] of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/, 1)[0])), resource);
   assert.equal((html.match(/analytics\.js/g) || []).length, 1);
   const lobby = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), lobby);
   const entries = lobby.window.GAME_LIST.filter(item => item.path === './games/animal-link/index.html');
   assert.equal(entries.length, 1); assert.equal(entries[0].category, '益智'); assert.equal(Object.keys(entries[0].locales).length, 7);
   assert.ok(fs.existsSync(path.resolve(__dirname, '../..', entries[0].cover)));
+});
+
+test('a suggested connection prefers a selected tile and leaves another move', () => {
+  const board = ['a', 'a', 'b', 'b', 'c', 'c'];
+  const pair = E.suggest(board, 2, 3, 5);
+  assert.deepEqual([pair.a, pair.b], [5, 4]);
+  assert.deepEqual(pair.path, E.route(board, 2, 3, 5, 4));
+  assert.deepEqual(board, ['a', 'a', 'b', 'b', 'c', 'c']);
+  board[4] = board[5] = null;
+  assert.ok(E.findPair(board, 2, 3));
+  assert.equal(E.suggest(Array(6).fill(null), 2, 3), null);
 });

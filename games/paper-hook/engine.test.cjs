@@ -122,6 +122,6 @@ test('lobby entry is unique and all local game resources exist', () => {
   assert.equal(entries.length, 1); assert.equal(entries[0].category, '动作'); assert.equal(Object.keys(entries[0].locales).length, 7);
   assert.ok(fs.existsSync(path.resolve(root, entries[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  for (const [, url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, url)), url);
+  for (const [, url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, url.split(/[?#]/, 1)[0])), url);
   assert.equal((html.match(/analytics\.js/g) || []).length, 1);
 });

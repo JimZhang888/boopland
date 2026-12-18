@@ -11,7 +11,7 @@ button,a{touch-action:manipulation}h1{min-width:0;white-space:nowrap;overflow:hi
 .herb.selected { outline: 2px solid #56774d; outline-offset: -3px; }
 
 /* Play surface */
-.map-panel { background-image: linear-gradient(#fff8e672, #fff8e672), url("../../assets/paper-play/botany.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.map-panel { background-image: url("../../assets/game-grain.svg"); }
 .bench { background-image: linear-gradient(#fff6e5d0, #fff6e5d0), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .herb:not(.selected) { background:#fff8e9; border-color:#ccb38c; }
 
@@ -38,3 +38,23 @@ dialog[data-view="intro"] #dialog-body::before,dialog[data-view="help"] #dialog-
 .instruction { border-color:#c69d59 }
 .goal { color:#465733; background:#e7edcf }
 @media(min-width:800px) and (min-height:660px){.herb svg { width:50px; height:50px }}
+
+@media (max-width: 600px) {
+  header h1 { white-space: normal; text-wrap: balance; font-size: clamp(15px, 4.5vw, 18px); line-height: 1.13; }
+  header, header.topbar { gap: 5px; }
+  header .back, header.topbar #back { max-width: 22vw; flex-shrink: 0; }
+  header.topbar #back span:last-child { white-space: normal; font-size: 11px; }
+}
+
+.dialog-head .dialog-back {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  font: 24px/1 system-ui, sans-serif;
+  color: #496143;
+  text-decoration: none;
+  border-radius: 9px;
+}
+.dialog-head .dialog-back:is(:hover,:focus-visible) { background-color: #e7eed8; }
+.dialog-head h2 { text-align: center; overflow-wrap: anywhere; }

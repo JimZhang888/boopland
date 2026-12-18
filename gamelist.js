@@ -6315,6 +6315,207 @@ window.GAME_LIST = [
       "pt-BR": { title: "Padaria da Raposa", description: "Sove, recheie e asse pãezinhos em forma de bichos para os clientes da floresta." }
     }
   },
+  // 新游第五辑 · 2026-12-19
+  {
+    title: "回旋镖果园",
+    description: "划出弧线采果，再拖动小狐狸，让回旋镖回程再摘一排！",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/boomerang-orchard/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/boomerang-orchard/cover-play.webp",
+    compositeScore: 94.3,
+    order: 247,
+    locales: {
+      en: { title: "Boomerang Orchard", description: "Curve a throw through the fruit, then move the fox to pick another row on the way back!" },
+      ja: { title: "ブーメラン果樹園", description: "弧を描いて実を集め、キツネを動かして帰りにもう一列！" },
+      ko: { title: "부메랑 과수원", description: "곡선을 그려 열매를 따고 여우를 옮겨 돌아올 때 한 줄 더 모아요!" },
+      fr: { title: "Verger boomerang", description: "Lancez en courbe, puis déplacez le renard pour cueillir une autre rangée au retour !" },
+      de: { title: "Bumerang-Garten", description: "Wirf im Bogen und verschiebe den Fuchs, um auf dem Rückweg eine zweite Reihe zu ernten!" },
+      es: { title: "Huerto bumerán", description: "Lanza en curva y mueve al zorro para recoger otra fila de fruta a la vuelta." },
+      "pt-BR": { title: "Pomar de bumerangues", description: "Lance em curva e mova a raposa para colher mais uma fileira na volta!" }
+    }
+  },
+  {
+    title: "一勺糖画",
+    description: "沿着虚线浇糖，插根竹签，试试能不能把整只蝴蝶揭起来。也能自己画，开个小糖摊。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/sugar-painting/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/sugar-painting/cover-play.webp",
+    compositeScore: 93.8,
+    order: 248,
+    locales: {
+      en: { title: "Sugar Sketches", description: "Trace a butterfly in warm syrup and lift it on a stick. Draw your own sweets and run a sugar stall." },
+      ja: { title: "ひとさじの飴細工", description: "とろりとした飴で蝶を描き、串で持ち上げよう。自由に描いて自分のお店も開けるよ。" },
+      ko: { title: "한 스푼 설탕 그림", description: "녹인 설탕으로 나비를 그리고 꼬치로 들어 올려요. 나만의 설탕 그림 가게도 열어 보세요." },
+      fr: { title: "Dessins en sucre", description: "Dessine un papillon au sirop, soulève-le avec une pique et vends tes créations au stand." },
+      de: { title: "Zuckerbilder", description: "Male einen Schmetterling mit Sirup und hebe ihn am Stiel an. Entwirf eigene Motive und leite deinen Stand." },
+      es: { title: "Dibujos de azúcar", description: "Dibuja una mariposa con caramelo y levántala con un palito. Crea tus propios dulces y abre tu puesto." },
+      "pt-BR": { title: "Arte em açúcar", description: "Desenhe uma borboleta com calda e levante-a com um palito. Crie seus próprios doces e abra uma barraquinha." }
+    }
+  },
+  {
+    title: "镜湖双兔",
+    description: "划一下，带镜湖两岸的小兔一起回家。借石头错开脚步，滑过冰面，挑战百关和自制谜题。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/mirror-bunnies/index.html",
+    category: "益智",
+    color: "#fcf1de",
+    cover: "./games/mirror-bunnies/cover.webp",
+    compositeScore: 95,
+    order: 249,
+    locales: {
+      en: { title: "Mirror Lake Bunnies", description: "Swipe to guide two bunnies home. Use rocks to break their symmetry, slide on ice and try 100 puzzles or make your own." },
+      ja: { title: "鏡の湖のうさぎ", description: "スワイプで湖の両岸のうさぎを家に帰そう。岩と氷を使う100問に挑戦したり、自分で問題を作ったり。" },
+      ko: { title: "거울 호수의 토끼", description: "손가락으로 밀어 호수 양쪽 토끼를 집으로 보내세요. 바위와 얼음을 이용해 100문제를 풀고 직접 만들어 보세요." },
+      fr: { title: "Les lapins du lac", description: "Glissez pour ramener deux lapins chez eux. Jouez avec les rochers et la glace dans 100 défis ou créez les vôtres." },
+      de: { title: "Hasen am Spiegelsee", description: "Wische und bring beide Häschen heim. Nutze Felsen und Eis in 100 Rätseln oder baue eigene." },
+      es: { title: "Conejos del lago", description: "Desliza para llevar a los dos conejos a casa. Usa rocas y hielo en 100 retos o crea los tuyos." },
+      "pt-BR": { title: "Coelhos do lago", description: "Deslize para guiar os coelhos até suas casas. Use pedras e gelo em 100 desafios ou crie os seus." }
+    }
+  },
+  {
+    title: "蜜蜂花园",
+    description: "划出采蜜路线，让小蜜蜂把花粉带到下一朵。酿满蜜罐，或培育十三种花，赢得花园金奖。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/honeybee-garden/index.html",
+    category: "策略",
+    color: "#f9efdc",
+    cover: "./games/honeybee-garden/cover-play.webp",
+    compositeScore: 94.3,
+    order: 250,
+    locales: {
+      en: { title: "Honeybee Garden", description: "Draw flight paths from bloom to bloom. Fill honey jars or grow all 13 flowers to win the Golden Garden award." },
+      ja: { title: "ミツバチの庭", description: "花から花へと道を描き、ミツバチに花粉を運んでもらおう。蜜を集めるか全13種の花を育てて庭園金賞を目指そう。" },
+      ko: { title: "꿀벌 정원", description: "꽃 사이를 이어 벌들이 꽃가루를 나르게 해요. 꿀단지를 채우거나 꽃 13종을 모아 정원 금상을 받으세요." },
+      fr: { title: "Jardin des abeilles", description: "Tracez des chemins de fleur en fleur. Remplissez les pots de miel ou cultivez 13 fleurs pour gagner le Jardin d’or." },
+      de: { title: "Bienengarten", description: "Zeichne Flugrouten von Blüte zu Blüte. Fülle Honiggläser oder züchte alle 13 Blumen für den Goldgarten." },
+      es: { title: "Jardín de abejas", description: "Traza rutas de flor en flor. Llena tarros de miel o cultiva las 13 flores para ganar el Jardín de Oro." },
+      "pt-BR": { title: "Jardim das abelhas", description: "Trace rotas de flor em flor. Encha potes de mel ou cultive as 13 flores para ganhar o Jardim de Ouro." }
+    }
+  },
+  {
+    title: "最后一传",
+    description: "拖动小猫引开防守，送出直塞，再划一道弧线破门。挑战 24 个残局，带队捧起绿茵杯。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/last-pass/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/last-pass/cover-play.webp",
+    compositeScore: 93,
+    order: 251,
+    locales: {
+      en: { title: "The Last Pass", description: "Draw a run, slip a pass past the foxes and curl a shot into the net. Master 24 set pieces and win the Meadow Cup." },
+      ja: { title: "最後のパス", description: "猫を走らせてキツネをかわし、スルーパスからカーブシュート！24の課題に挑んで草原杯を手にしよう。" },
+      ko: { title: "마지막 패스", description: "고양이를 움직여 여우를 따돌리고 패스를 받아 감아 차세요. 24개 과제에 도전하고 초원 컵을 들어 올리세요." },
+      fr: { title: "Passe décisive", description: "Attire les renards, lance un chat en profondeur et enroule ta frappe. Relève 24 défis et gagne la Coupe des prés." },
+      de: { title: "Letzter Pass", description: "Locke die Füchse weg, spiele steil und schieße mit Effet. Löse 24 Aufgaben und hol den Wiesenpokal." },
+      es: { title: "Último pase", description: "Atrae a los zorros, pasa al hueco y tira con efecto. Supera 24 desafíos y gana la Copa del Prado." },
+      "pt-BR": { title: "Último passe", description: "Atraia as raposas, lance o gato e chute com efeito. Encare 24 desafios e levante a Copa do Prado." }
+    }
+  },
+  {
+    title: "花火接力",
+    description: "选准时机，轻点一处，让花火接力绽放。挑战36关，再亲手编排一场烟花秀。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/firework-relay/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/firework-relay/cover-play.webp",
+    compositeScore: 94.3,
+    order: 252,
+    locales: {
+      en: { title: "Firework Relay", description: "Time one tap to start a chain of fireworks. Light up 36 skies, then design your own show." },
+      ja: { title: "花火リレー", description: "タイミングを見て一度だけタップ。花火をつないで36の夜空を彩り、自分だけの花火大会を開こう。" },
+      ko: { title: "불꽃 릴레이", description: "때를 맞춰 한 번 톡 눌러 불꽃을 이어 보세요. 36개 스테이지에 도전하고 나만의 불꽃놀이를 꾸며 봐요." },
+      fr: { title: "Feux en chaîne", description: "Touche le ciel au bon moment pour déclencher une cascade de feux. Relève 36 défis et compose ton spectacle." },
+      de: { title: "Funkenstaffel", description: "Tippe im richtigen Moment und löse eine Kettenreaktion aus. Meistere 36 Level und gestalte dein eigenes Feuerwerk." },
+      es: { title: "Relevo de luces", description: "Toca el cielo en el momento justo para encadenar fuegos artificiales. Supera 36 niveles y crea tu propio espectáculo." },
+      "pt-BR": { title: "Fogos em cadeia", description: "Toque na hora certa para acender os fogos em sequência. Vença 36 fases e crie seu próprio espetáculo." }
+    }
+  },
+  {
+    title: "借风帆船赛",
+    description: "驾驶纸帆船，借风带换舷过标。在十二场巡回赛中追上自己的最佳航迹。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/windward-regatta/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/windward-regatta/cover.svg",
+    compositeScore: 93,
+    order: 253,
+    locales: {
+      en: { title: "Windward Regatta", description: "Steer a paper boat through the gates. Tack into the wind and race your best run on twelve courses." },
+      ja: { title: "風まかせヨットレース", description: "紙のヨットで風をつかみ、ブイの間を通ろう。全12コースで自己ベストに挑戦。" },
+      ko: { title: "바람 돛단배 경주", description: "종이배로 바람을 타고 부표 사이를 통과하세요. 12개 코스에서 최고 기록에 도전해 보세요." },
+      fr: { title: "Régate au vent", description: "Vire entre les bouées à bord de ton bateau en papier et bats ton record sur douze parcours." },
+      de: { title: "Regatta im Wind", description: "Steuere dein Papierboot durch die Tore und schlage auf zwölf Strecken deine Bestzeit." },
+      es: { title: "Regata al viento", description: "Guía tu barco de papel entre las boyas y supera tu mejor marca en doce recorridos." },
+      "pt-BR": { title: "Regata ao vento", description: "Veleje entre as boias com seu barco de papel e supere sua melhor marca em doze percursos." }
+    }
+  },
+  {
+    title: "纸翼试飞场",
+    description: "折一架纸飞机，夹上回形针。试试同一阵风里，哪对翅膀飞得更远？",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/paper-wing-lab/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/paper-wing-lab/cover.svg",
+    compositeScore: 94.3,
+    order: 254,
+    locales: {
+      en: { title: "Paper Wing Lab", description: "Fold a glider, add a paper clip and send it through the hoops. Compare two flights in the same wind." },
+      ja: { title: "紙飛行機の実験場", description: "翼を折り、クリップを付けて輪をくぐろう。同じ風で飛び方を比べてみてね。" },
+      ko: { title: "종이비행기 실험실", description: "날개를 접고 클립을 달아 고리를 통과해 보세요. 같은 바람에서 두 비행을 비교해요." },
+      fr: { title: "Avions en papier", description: "Plie les ailes, ajoute un trombone et vise les cerceaux. Compare les vols dans le même vent." },
+      de: { title: "Papierflieger-Labor", description: "Falte die Flügel, steck eine Büroklammer an und flieg durch die Ringe. Vergleiche Flüge bei gleichem Wind." },
+      es: { title: "Alas de papel", description: "Dobla las alas, añade un clip y apunta a los aros. Compara tus vuelos con el mismo viento." },
+      "pt-BR": { title: "Asas de papel", description: "Dobre as asas, prenda um clipe e mire nos aros. Compare os voos com o mesmo vento." }
+    }
+  },
+  {
+    title: "山林消防队",
+    description: "顺着风向预判火势，派消防车和飞机洒水，守住村舍和小鹿。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/forest-fire-crew/index.html",
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/forest-fire-crew/cover.svg",
+    compositeScore: 93,
+    order: 255,
+    locales: {
+      en: { title: "Forest Fire Crew", description: "Read the wind, send a fire engine or call in a water drop to protect homes and deer." },
+      ja: { title: "森の消防隊", description: "風を読んで消防車と飛行機で散水し、民家や子鹿を守ろう。" },
+      ko: { title: "숲속 소방대", description: "바람을 읽고 소방차와 비행기로 물을 뿌려 집과 사슴을 구하세요." },
+      fr: { title: "Pompiers des bois", description: "Lis le vent et envoie camion ou avion protéger les maisons et les faons." },
+      de: { title: "Waldfeuerwehr", description: "Beobachte den Wind und schütze Häuser und Rehe mit Löschzug und Flugzeug." },
+      es: { title: "Brigada forestal", description: "Lee el viento y envía un camión o un avión para proteger las casas y los ciervos." },
+      "pt-BR": { title: "Brigada da mata", description: "Observe o vento e envie o caminhão ou o avião para proteger as casas e os cervos." }
+    }
+  },
+  {
+    title: "发条夺旗赛",
+    description: "把五圈发条分给三只玩具，预判对手路线，抢下中央的旗，护送它回到蓝线。",
+    searchAliases: ["新游第五辑", "第五辑新作", "Boopland Vol. 5"],
+    path: "./games/windup-flags/index.html",
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/windup-flags/cover.svg",
+    compositeScore: 94.3,
+    order: 256,
+    locales: {
+      en: { title: "Windup Flags", description: "Give three toys five winds. Read your rivals’ routes, snatch the flag and race back to the blue line." },
+      ja: { title: "ぜんまい旗取り", description: "3体にぜんまいを5巻き分けよう。相手の道を読んで旗を奪い、青い陣地へ。" },
+      ko: { title: "태엽 깃발전", description: "세 장난감에 태엽 다섯 번을 나눠 주세요. 상대 경로를 읽고 깃발을 빼앗아 파란 선으로 돌아오세요." },
+      fr: { title: "Jouets en piste", description: "Répartis cinq tours de clé entre trois jouets. Anticipe tes adversaires et ramène le drapeau au camp bleu." },
+      de: { title: "Aufzieh-Rallye", description: "Verteile fünf Drehungen auf drei Figuren. Lies die gegnerischen Züge und hole die Flagge zur blauen Linie." },
+      es: { title: "Banderas a cuerda", description: "Reparte cinco vueltas entre tres juguetes. Anticipa al rival y lleva la bandera a la línea azul." },
+      "pt-BR": { title: "Brinquedos a corda", description: "Divida cinco voltas entre três brinquedos. Preveja as rotas rivais e traga a bandeira até a linha azul." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

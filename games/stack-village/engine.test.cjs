@@ -215,3 +215,14 @@ test('all eight locales have complete, non-placeholder dictionaries and catalog 
   const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));assert.equal(entry.category,'策略');assert.equal(Object.keys(entry.locales).length,7);assert.equal(entry.path,'./games/stack-village/index.html');
 });
 
+test('previewing every destination is read-only and agrees with committing a move',()=>{
+  const s=E.create(9102), before=JSON.stringify(s);
+  for(const source of s.stacks) for(const target of s.stacks) {
+    const card=source.cards.at(-1);
+    const preview=E.previewMove(s,card.id,target.id);
+    const result=E.move(JSON.parse(before),card.id,target.id);
+    assert.equal(preview.ok,result.ok);
+    assert.equal(preview.error,result.error);
+  }
+  assert.equal(JSON.stringify(s),before);
+});

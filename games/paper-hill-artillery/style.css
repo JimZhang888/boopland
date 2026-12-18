@@ -81,3 +81,15 @@
 .matchbar { background:#fff8ea; border-bottom:1px dashed #c4ab81; }
 #dialog { background:#fff9eb url("../../assets/game-grain.svg"); border:1px solid #b69b6f; }
 .dialog-head { border-bottom:1px dashed #b69b6f; }
+
+@media (max-width: 600px) {
+  header h1 { white-space: normal; text-wrap: balance; font-size: clamp(15px, 4.5vw, 18px); line-height: 1.13; }
+  header, header.topbar { gap: 5px; }
+  header .back, header.topbar #back { max-width: 22vw; flex-shrink: 0; }
+  header.topbar #back span:last-child { white-space: normal; font-size: 11px; }
+}
+
+@media (max-width: 410px) {
+  header.topbar #back { width: 44px; justify-content: center; }
+  header.topbar #back span:last-child { display: none; }
+}

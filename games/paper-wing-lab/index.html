@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="paper-wing-lab">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="paper-wing-lab.title">纸翼试飞场</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+ <header>
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+    <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 11 13 2l11 9M6 9v12h5v-7h5v7h5V9"/></svg>
+    <span data-i18n="common.back"></span>
+  </a>
+  <h1 data-i18n="title"></h1>
+  <button id="log" data-i18n-label="hangar" data-i18n-title="hangar">
+   <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 6h9l2-3h10v17H2Z M2 8h21 M10 13h5"/></svg>
+  </button>
+  <button id="help" data-i18n-label="help" data-i18n-title="help">?</button>
+ </header>
+ <section class="field">
+  <button id="task"><span id="code"></span><strong id="goal"></strong><span id="rank"></span><i>⌄</i></button>
+  <div id="info"><span id="weather"></span><button id="ghost"></button></div>
+  <div id="stage"><canvas id="chart" data-i18n-label="swipe"></canvas></div>
+  <div id="readouts"><span id="distance"></span><span id="time"></span><span id="altitude"></span></div>
+  <div id="status"><strong id="tip" role="status"></strong><button id="hint" data-i18n="hint"></button></div>
+ </section>
+ <section id="controls">
+  <div id="ranges"></div>
+  <div id="bar">
+   <button id="edit"><canvas id="mini" width="180" height="112"></canvas><span data-i18n="fold"></span></button>
+   <button id="launch" class="primary"></button>
+   <button id="next" hidden data-i18n="next"></button>
+  </div>
+ </section>
+</main>
+<dialog aria-labelledby="heading"><div id="panel">
+ <div class="headline"><h2 id="heading"></h2><button id="close" data-i18n-label="close">×</button></div>
+ <div id="sheet"></div>
+ <button id="done" class="primary"></button>
+</div></dialog>
+<script src="../../i18n.js"></script>
+<script src="translations.js"></script>
+<script src="flight.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

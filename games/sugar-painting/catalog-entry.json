@@ -1,0 +1,38 @@
+{
+  "title": "一勺糖画",
+  "description": "沿着虚线浇糖，插根竹签，试试能不能把整只蝴蝶揭起来。也能自己画，开个小糖摊。",
+  "category": "休闲",
+  "path": "./games/sugar-painting/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/sugar-painting/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Sugar Sketches",
+      "description": "Trace a butterfly in warm syrup and lift it on a stick. Draw your own sweets and run a sugar stall."
+    },
+    "ja": {
+      "title": "ひとさじの飴細工",
+      "description": "とろりとした飴で蝶を描き、串で持ち上げよう。自由に描いて自分のお店も開けるよ。"
+    },
+    "ko": {
+      "title": "한 스푼 설탕 그림",
+      "description": "녹인 설탕으로 나비를 그리고 꼬치로 들어 올려요. 나만의 설탕 그림 가게도 열어 보세요."
+    },
+    "fr": {
+      "title": "Dessins en sucre",
+      "description": "Dessine un papillon au sirop, soulève-le avec une pique et vends tes créations au stand."
+    },
+    "de": {
+      "title": "Zuckerbilder",
+      "description": "Male einen Schmetterling mit Sirup und hebe ihn am Stiel an. Entwirf eigene Motive und leite deinen Stand."
+    },
+    "es": {
+      "title": "Dibujos de azúcar",
+      "description": "Dibuja una mariposa con caramelo y levántala con un palito. Crea tus propios dulces y abre tu puesto."
+    },
+    "pt-BR": {
+      "title": "Arte em açúcar",
+      "description": "Desenhe uma borboleta com calda e levante-a com um palito. Crie seus próprios doces e abra uma barraquinha."
+    }
+  }
+}

@@ -66,6 +66,7 @@
       return;
     }
     dialog(t('help'), body => {
+      GamePace.mount(body);
       const cover = node('img', null, 'cover aim-example');
       cover.src = './study.webp'; cover.alt = '';
       const ul = node('ol');
@@ -75,7 +76,7 @@
   }
   function pauseMenu() {
     if (!started) return;
-    save(); dialog(t('paused'), body => { body.append(node('p', t('continueText'))); statNodes(body); body.append(node('p', t('seedLabel', { seed: state.seed }))); }, [
+    save(); dialog(t('paused'), body => { GamePace.mount(body); body.append(node('p', t('continueText'))); statNodes(body); body.append(node('p', t('seedLabel', { seed: state.seed }))); }, [
       { text: t('resume'), fn: closeDialog, primary: true }, { text: t('restart'), fn: restartConfirm }
     ], 'pause');
   }
@@ -255,7 +256,7 @@
     if (!overlay.hidden) {
       if (e.key === 'Escape' && !started && dialogKind === 'help') { introduction(true); return; }
       if (e.key === 'Escape' && started && dialogKind !== 'intro') { e.preventDefault(); closeDialog(); }
-      if (e.key === 'Tab') { const items = [...overlay.querySelectorAll('button:not(:disabled),a')]; const first = items[0], last = items.at(-1); if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+      if (e.key === 'Tab') { const items = [...overlay.querySelectorAll('button:not(:disabled),a,.game-pace select')]; const first = items[0], last = items.at(-1); if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
       return;
     }
     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') { e.preventDefault(); pauseMenu(); return; }
@@ -446,7 +447,7 @@
   function frame(now) {
     const dt = lastTime ? Math.min(.06, (now - lastTime) / 1000) : 0; lastTime = now;
     if (started && overlay.hidden && !document.hidden) {
-      const oldPhase = state.phase; E.advance(state, dt); saveClock += dt;
+      const oldPhase = state.phase; E.advance(state, oldPhase === 'shot' ? dt * GamePace.rate : dt); saveClock += dt;
       if (oldPhase !== state.phase) {
         if (oldPhase === 'shot') selected = 0;
         save(); render();

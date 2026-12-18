@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  GamePace.mount(document.getElementById('pace-slot'));
   const E = window.PaperZuma, I = window.BooplandI18n;
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t('paperZuma.' + key, values);
@@ -174,7 +175,7 @@
     if(game.phase==='playing'){
       if(keys.has('ArrowLeft')||keys.has('KeyA'))angle-=2.5*dt;
       if(keys.has('ArrowRight')||keys.has('KeyD'))angle+=2.5*dt;
-      game.update(dt);
+      game.update(dt * GamePace.rate);
     }
     handleEvents();recoil=Math.max(0,recoil-dt*8);
     for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.life-=dt;if(e.life<=0){effects.splice(i,1);continue;}

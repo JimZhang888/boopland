@@ -59,3 +59,17 @@ test('restart clears score, queued input and terminal states', () => {
   assert.equal(game.status,'ready');assert.equal(game.score,0);assert.equal(game.snake.length,3);assert.deepEqual(game.queue,[]);
   game.start('invalid');assert.equal(game.speed,'normal');assert.equal(game.status,'playing');
 });
+
+test('rush accelerates on apples, caps its speed, and resets between runs', () => {
+  const game=new PaperSnake(()=>0);
+  game.start('rush');
+  game.food={x:11,y:10};
+  assert.deepEqual(game.advance(180),['eat']);
+  assert.deepEqual(game.advance(174),[]);
+  assert.deepEqual(game.advance(1),['move']);
+  game.score=500;
+  assert.deepEqual(game.advance(74),[]);
+  assert.deepEqual(game.advance(1),['move']);
+  game.start();
+  assert.deepEqual(game.advance(175),[]);
+});

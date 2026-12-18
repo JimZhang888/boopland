@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="firework">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="firework.title">花火接力</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="night.css">
+<div id="page">
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h18"/></svg></a>
+    <h1 data-i18n="firework.title">花火接力</h1>
+    <button id="help" data-i18n-label="firework.help" data-i18n-title="firework.help">?</button>
+    <button id="pause" data-i18n-label="firework.pause" data-i18n-title="firework.pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+  </header>
+  <div class="stats">
+    <button id="levels"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b id="level"></b></button>
+    <span class="meter"><span id="pips"></span><b id="counter"></b></span>
+    <span class="badge" id="record"></span>
+  </div>
+  <main id="field">
+    <div id="sky"><canvas id="board" tabindex="0" data-i18n-label="firework.aim" width="720" height="840"></canvas></div>
+  </main>
+  <footer>
+    <div id="instruction" aria-live="polite"></div>
+    <div id="tools" hidden></div>
+    <div id="buttons"></div>
+  </footer>
+</div>
+<dialog id="sheet" aria-labelledby="caption">
+  <div class="heading"><h2 id="caption"></h2><button id="close" data-i18n-label="firework.close">×</button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./relay.js"></script>
+<script src="./brush.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

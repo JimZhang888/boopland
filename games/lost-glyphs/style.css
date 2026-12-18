@@ -580,3 +580,5 @@ nav .active .icon { filter:drop-shadow(0 0 2px #fff1ba) }
   #modal[data-kind=hint] #modalBody::before,#modal[data-kind=help] #modalBody::before { content:""; float:right; width:clamp(72px,13vw,108px); aspect-ratio:1; margin-left:9px; background:url(art/lens.webp) center/contain no-repeat }
   #modal[data-kind=help] #modalBody::before { background-image:url(art/dictionary.webp) }
 }
+
+.wordrow.duplicate select { border: 2px dashed #a0472b; background-color: #ffeddb; }

@@ -1,0 +1,38 @@
+{
+  "title": "发条夺旗赛",
+  "description": "把五圈发条分给三只玩具，预判对手路线，抢下中央的旗，护送它回到蓝线。",
+  "category": "策略",
+  "path": "./games/windup-flags/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/windup-flags/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Windup Flags",
+      "description": "Give three toys five winds. Read your rivals’ routes, snatch the flag and race back to the blue line."
+    },
+    "ja": {
+      "title": "ぜんまい旗取り",
+      "description": "3体にぜんまいを5巻き分けよう。相手の道を読んで旗を奪い、青い陣地へ。"
+    },
+    "ko": {
+      "title": "태엽 깃발전",
+      "description": "세 장난감에 태엽 다섯 번을 나눠 주세요. 상대 경로를 읽고 깃발을 빼앗아 파란 선으로 돌아오세요."
+    },
+    "fr": {
+      "title": "Jouets en piste",
+      "description": "Répartis cinq tours de clé entre trois jouets. Anticipe tes adversaires et ramène le drapeau au camp bleu."
+    },
+    "de": {
+      "title": "Aufzieh-Rallye",
+      "description": "Verteile fünf Drehungen auf drei Figuren. Lies die gegnerischen Züge und hole die Flagge zur blauen Linie."
+    },
+    "es": {
+      "title": "Banderas a cuerda",
+      "description": "Reparte cinco vueltas entre tres juguetes. Anticipa al rival y lleva la bandera a la línea azul."
+    },
+    "pt-BR": {
+      "title": "Brinquedos a corda",
+      "description": "Divida cinco voltas entre três brinquedos. Preveja as rotas rivais e traga a bandeira até a linha azul."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "title": "借风帆船赛",
+  "description": "驾驶纸帆船，借风带换舷过标。在十二场巡回赛中追上自己的最佳航迹。",
+  "category": "动作",
+  "path": "./games/windward-regatta/index.html",
+  "cover": "./games/windward-regatta/cover.svg",
+  "color": "#fcf2df",
+  "locales": {
+    "en": {
+      "title": "Windward Regatta",
+      "description": "Steer a paper boat through the gates. Tack into the wind and race your best run on twelve courses."
+    },
+    "ja": {
+      "title": "風まかせヨットレース",
+      "description": "紙のヨットで風をつかみ、ブイの間を通ろう。全12コースで自己ベストに挑戦。"
+    },
+    "ko": {
+      "title": "바람 돛단배 경주",
+      "description": "종이배로 바람을 타고 부표 사이를 통과하세요. 12개 코스에서 최고 기록에 도전해 보세요."
+    },
+    "fr": {
+      "title": "Régate au vent",
+      "description": "Vire entre les bouées à bord de ton bateau en papier et bats ton record sur douze parcours."
+    },
+    "de": {
+      "title": "Regatta im Wind",
+      "description": "Steuere dein Papierboot durch die Tore und schlage auf zwölf Strecken deine Bestzeit."
+    },
+    "es": {
+      "title": "Regata al viento",
+      "description": "Guía tu barco de papel entre las boyas y supera tu mejor marca en doce recorridos."
+    },
+    "pt-BR": {
+      "title": "Regata ao vento",
+      "description": "Veleje entre as boias com seu barco de papel e supere sua melhor marca em doze percursos."
+    }
+  }
+}

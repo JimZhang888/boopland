@@ -95,7 +95,8 @@
     const caption=job && job.recipe!=='combat'
       ? `<span>${escape(R(job.recipe))}</span>${escape(T('workProgress',{name:'',n:Math.ceil(job.remaining)}))}`
       : escape(meta);
-    return `<button class="stack ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" data-group="${group}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}">
+    const available=selected!==null && E.previewMove(state,selected,st.id).ok;
+    return `<button class="stack ${available?'can-stack':''} ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" data-group="${group}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}">
       ${st.cards.length>1?`<span class="stack-quantity">×${st.cards.length}</span>`:''}
       <span class="card-scene ${companion?'has-base':''}">${scene}</span>
       <span class="card-name">${escape(C(c.type))}</span>

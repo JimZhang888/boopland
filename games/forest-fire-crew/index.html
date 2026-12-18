@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="forest-fire-crew">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">山林消防队</title>
+<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="park.css">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="needle" x2=".3" y2="1">
+<stop stop-color="#c8cf90"/><stop offset="1" stop-color="#80a078"/></linearGradient>
+<linearGradient id="fir" x2=".5" y2="1"><stop stop-color="#acc58d"/><stop offset="1" stop-color="#6e9070"/></linearGradient>
+<linearGradient id="ember" x2=".2" y2="1"><stop stop-color="#ffaa51"/><stop offset="1" stop-color="#db5536"/></linearGradient>
+<linearGradient id="red" x2=".2" y2="1"><stop stop-color="#f7a465"/><stop offset=".52" stop-color="#ec7753"/><stop offset="1" stop-color="#c8513c"/></linearGradient>
+<linearGradient id="chestnut" x2=".4" y2="1"><stop stop-color="#ffe2a5"/><stop offset="1" stop-color="#cb8653"/></linearGradient>
+<linearGradient id="sea" x2=".2" y2="1"><stop stop-color="#e1f7f3"/><stop offset="1" stop-color="#82b9c0"/></linearGradient>
+<g id="shade"><ellipse cx="49" cy="86" rx="36" ry="7" fill="#78683b" opacity=".15" stroke="none"/></g>
+<g id="tree" stroke="#60704d" stroke-width="2.15">
+<use href="#shade"/><path fill="#b28c62" stroke="#846749" d="M46 59l-1 29q5 3 12 0l-3-31"/>
+<path fill="url(#fir)" d="M49 15Q38 46 14 71Q6 79 25 78L22 81Q37 83 49 77Q63 85 82 80L78 77Q93 79 83 69Q66 50 49 15Z"/>
+<path fill="url(#needle)" d="M48 17Q36 40 22 53Q14 62 31 60L28 64Q40 63 49 58Q60 65 74 63L69 59Q89 65 75 52Q60 36 48 17Z"/>
+<path fill="url(#fir)" d="M48 6Q46 6 40 19L25 39Q20 46 40 41L38 45Q45 44 52 39Q58 44 75 43Q61 28 55 13Q52 6 48 6Z"/>
+<path d="M37 34l7-10M34 54l4-5M26 71l7-6M46 72l3-5" fill="none" stroke="#e4e5ab" stroke-width="3"/>
+<path d="M64 69l3 4M55 49l3 4M55 29l3 4" stroke="#607751" fill="none"/>
+</g>
+<g id="oak" stroke="#71784a" stroke-width="2.3">
+<use href="#shade"/><path d="M46 60l-1 28h11l-3-30" fill="#b58355"/>
+<path fill="url(#needle)" d="M29 71C5 68 7 46 18 40Q16 23 32 23Q46-2 65 17Q83 18 81 37C103 50 82 82 63 74Q45 85 29 71Z"/>
+<path fill="none" d="M22 47q4-6 9-5M43 31q4-9 12-6M33 58q7 5 11-2M57 49q12 6 15-6M58 66l6-3" opacity=".65"/>
+<path fill="none" d="M25 33q2-5 9-5M44 21q6-5 10-3M20 55l3 5" stroke="#e8e8ad" stroke-width="4"/>
+</g>
+<g id="grass" fill="#acb976"><path d="M26 65q-6-9-14-13q9-2 14 5l3-15q5 6 0 21q6-9 13-7l-8 8ZM66 41l-8-10q5-1 9 4q1-10 8-13l-4 16Z"/></g>
+<g id="water" stroke="white" stroke-width="3.5" fill="none">
+<path d="M16 33q8 6 17 1t17 0t17 0M36 57q8 6 17 1t17 0t17 0M13 74h14"/>
+</g>
+<g id="rock" stroke="#77766a" stroke-width="2">
+<use href="#shade"/><path fill="#c2beb1" d="M11 73L24 39L54 22L74 42L86 77Q32 86 11 73Z"/>
+<path fill="#e0dace" d="M11 73L24 39L54 22L74 42L48 48L36 68Z"/>
+<path d="M48 48L25 39M37 69l7 10M56 62l6-8m-1 12l8-9" fill="none"/></g>
+<g id="home" stroke="#7e5337" stroke-width="2.6"><use href="#shade"/>
+<path fill="#fad991" d="M17 45v38q33 3 65-1V45L50 17Z"/>
+<path fill="#cea078" d="M64 35V13h10v27"/>
+<path fill="url(#red)" d="M6 47L45 10q5-5 10 1L95 47L83 53L49 25L16 55Z"/>
+<path d="M16 44L49 15L81 43" fill="none" stroke="#ffd295" stroke-width="3"/>
+<path fill="#925e48" d="M39 84V62q12-14 22 0V84Z"/>
+<circle cx="49" cy="42" r="6" fill="#fff9dd"/>
+<path fill="#fff8d2" d="M22 60h10v11H22ZM68 60h10v11H68Z"/></g>
+<g id="deer" stroke="#815035" stroke-width="2.2"><use href="#shade"/>
+<path d="M32 42Q3 44 4 13Q33 9 38 31M66 42Q98 45 95 12Q70 11 60 31" fill="url(#chestnut)"/>
+<path d="M29 37Q13 34 12 21Q23 21 29 37M68 37Q86 34 88 21Q75 21 68 37" fill="#f8b194" stroke="none"/>
+<path d="M21 54C20 16 74 9 80 52Q97 85 51 86Q6 84 21 54Z" fill="url(#chestnut)"/>
+<ellipse cx="50" cy="70" rx="22" ry="14" fill="#fff1cc" stroke="none"/>
+<g fill="#503522" stroke="none"><ellipse cx="34" cy="55" rx="4" ry="6"/><ellipse cx="66" cy="55" rx="4" ry="6"/><path d="M43 63Q50 59 57 63Q50 76 43 63Z"/></g>
+<path d="M50 68v4m-6 1q3 3 6-1q3 3 6 1" fill="none" stroke-width="1.6"/>
+<path stroke="#fff6db" stroke-width="5" d="M42 40l1 2M51 32v2M58 40l-1 2"/>
+<path stroke="#ffb181" stroke-width="5" d="M25 65h4m41 0h4"/></g>
+<g id="fire" stroke="#b04627" stroke-width="2.4">
+<path fill="url(#ember)" d="M44 92Q0 84 16 39Q18 50 28 49Q23 28 52 5Q48 22 62 29Q65 22 71 19Q67 39 75 46L84 35Q101 94 44 92Z"/>
+<path fill="#ffcf60" stroke="none" d="M30 61Q44 57 46 33Q65 51 62 64L73 56C87 99 17 103 30 61Z"/>
+<path fill="#fff1b2" stroke="none" d="M49 60Q72 84 51 88Q31 84 49 60"/>
+<path d="M37 38l7-12M24 74l-3-8" stroke="#ffc879" fill="none" stroke-width="4"/></g>
+<g id="drop" stroke="#35758a" stroke-width="3"><path d="M50 5Q26 38 19 57C7 105 98 104 80 54Q73 35 50 5Z" fill="url(#sea)"/><path d="M30 63q0-7 6-14" fill="none" stroke="white" stroke-width="6"/></g>
+<g id="line" stroke="#6e5439" stroke-width="2.8">
+<path d="M13 67h74l-4 19H15Z" fill="#cd995e"/><path d="M21 78l6-6m13 6 6-6m13 6 6-6m13 6 3-3"/>
+<path d="M45 49L75 10l8 7-30 38" fill="#f2bf77"/>
+<path d="M64 9q13-7 24 8l-7 7-15-10Z" fill="#d07446"/>
+<path d="M18 60L38 36L68 58Q54 78 18 60Z" fill="#9fada5"/><path d="M51 45L41 55" stroke-width="4"/></g>
+<g id="plane" stroke="#665239" stroke-width="2.2">
+<path fill="#7da8aa" d="M45 42L18 14l12-3 38 20ZM31 56L11 40l-5 6 9 24"/>
+<path d="M15 64L71 29Q89 21 95 32Q101 45 70 55L17 74Z" fill="#f6c46e"/>
+<path d="M37 52l7 38 12-4 8-42Z" fill="#83b6b9"/>
+<path d="M61 35L71 29Q80 24 87 26L74 38Z" fill="#4c7c85"/>
+<path d="M88 14L99 51" stroke-width="4"/></g>
+<g id="rescue"><use href="#deer"/><path d="M66 74Q55 54 76 56L81 61Q92 46 99 61Q105 74 81 91Z" fill="#c75940" stroke="#fff3d9" stroke-width="3"/></g>
+<g id="truck" stroke="#784832" stroke-width="1.5">
+<ellipse cx="50" cy="84" rx="48" ry="5" fill="#845c3b" opacity=".16" stroke="none"/>
+<path d="M21 38V31L63 19l2 5-40 13" fill="#70989c"/><path d="M59 18l9-3 2 10-9 2Z" fill="#e4b662"/>
+<path d="M9 37H51Q58 37 57 43V73H5V43Q5 37 9 37Z" fill="url(#red)"/>
+<path d="M7 44H54V66H7Z" fill="#f8b370"/><path d="M10 48h41M10 55h41M10 62h41" opacity=".6"/>
+<path d="M17 42h26v28H17Z" fill="#f4e7bf"/><use href="#drop" transform="translate(17 43) scale(.26)"/>
+<path d="M56 74V37Q56 31 64 31H81Q86 31 89 39L96 57V75Z" fill="url(#red)"/>
+<path d="M61 38H80Q83 38 85 44L89 54H61Z" fill="url(#sea)"/>
+<path d="M66 50l5-9m2 9 5-9" stroke="#fff5dc" stroke-width="2.4"/>
+<path d="M63 61h6M57 68Q72 70 89 67" stroke="#ffe9a1" stroke-width="2.7"/>
+<path d="M64 31V26Q64 22 70 22Q76 22 76 26V31" fill="#e36345"/>
+<path d="M67 27v-2" stroke="#ffdc97" stroke-width="2"/>
+<path d="M5 71H97V77H3V72Z" fill="#9eb5aa"/>
+<circle cx="93" cy="63" r="4" fill="#fff1b1"/>
+<g id="wheel"><circle cx="23" cy="74" r="11" fill="#615546" stroke="#513928"/><circle cx="23" cy="74" r="6" fill="#f4d298"/><circle cx="23" cy="74" r="2" fill="#b48861"/>
+<path d="M16 70l3-3" stroke="#ada187" fill="none"/></g>
+<use href="#wheel" x="52"/></g>
+</defs>
+</svg>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">‹</span><small data-i18n="common.back">返回大厅</small></a>
+    <h1 data-i18n="title">山林消防队</h1>
+    <button id="levels" data-i18n-label="level" data-i18n-title="level"></button>
+    <button id="help" data-i18n-label="help" data-i18n-title="help">?</button>
+  </header>
+  <div id="layout">
+    <div id="readout">
+      <section id="brief" data-i18n="mission"></section>
+      <section id="weather"></section>
+      <section id="totals"></section>
+    </div>
+    <div id="field"><div id="board" role="group" data-i18n-label="title"></div></div>
+    <div id="commands">
+      <div id="legend"><span><i>!</i> <span data-i18n="danger"></span></span><span id="record"></span></div>
+      <div id="note" role="status" aria-live="polite"></div>
+      <div id="tools">
+        <button data-tool="truck"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#truck"/></svg><span data-i18n="truck"></span><b></b></button>
+        <button data-tool="line"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#line"/></svg><span data-i18n="line"></span><b></b></button>
+        <button data-tool="rescue"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#rescue"/></svg><span data-i18n="rescue"></span><b></b></button>
+        <button data-tool="plane"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#plane"/></svg><span data-i18n="plane"></span><b></b></button>
+      </div>
+      <footer>
+        <button id="undo" data-i18n-label="undo" data-i18n-title="undo"><span>↶</span><small data-i18n="undo"></small></button>
+        <button id="retry" data-i18n-label="retry" data-i18n-title="retry"><span>⟳</span><small data-i18n="retry"></small></button>
+        <button id="hint" data-i18n="hint"></button>
+        <button id="end" data-i18n="end"></button>
+      </footer>
+    </div>
+  </div>
+</main>
+<dialog aria-labelledby="subject">
+  <div class="heading"><h2 id="subject"></h2><button id="close" data-i18n-label="close">×</button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="forest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

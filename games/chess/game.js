@@ -45,11 +45,20 @@
   function orient(){board.replaceChildren(...[...buttons.entries()].sort((a,b)=>flipped?b[0]-a[0]:a[0]-b[0]).map(x=>x[1]));drawCoordinates();}
   function render(){
     const s=match.game.state,status=match.status(),legal=!status.over&&s.turn===match.human?match.game.moves():[],dest=new Set(legal.filter(m=>m.from===selected).map(m=>m.to)),last=match.game.history.at(-1)?.move;
+    const exposed = new Set();
+    for (const move of legal) {
+      if (move.from !== selected) continue;
+      const next = E.apply(s, move);
+      if (E.legalMoves(next).some(reply => reply.to === move.to ||
+          (reply.ep && reply.to + (next.turn === 'w' ? 8 : -8) === move.to))) exposed.add(move.to);
+    }
     for(const [i,b] of buttons){
       const p=s.board[i],checked=p?.toLowerCase()==='k'&&E.color(p)===s.turn&&status.check;
       b.className=['square',((i>>3)+(i&7))%2?'dark':'',p?'occupied':'',selected===i?'selected':'',dest.has(i)?'legal':'',last&&(last.from===i||last.to===i)?'last':'',checked?'check':''].filter(Boolean).join(' ');
+      b.classList.toggle('at-risk', exposed.has(i));
+      b.title = exposed.has(i) ? t('risk') : '';
       b.innerHTML=p?pieceSvg(p):'';b.tabIndex=i===focusSquare?0:-1;
-      b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label',t('squareLabel',{square:E.square(i),color:p?t(E.color(p)==='w'?'white':'black'):'',piece:p?t(p.toLowerCase()):t('empty'),extra:(selected===i?t('selected'):'')+(dest.has(i)?t('target'):'')}));
+      b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label',t('squareLabel',{square:E.square(i),color:p?t(E.color(p)==='w'?'white':'black'):'',piece:p?t(p.toLowerCase()):t('empty'),extra:(selected===i?t('selected'):'')+(dest.has(i)?t('target'):'')+(exposed.has(i)?' · '+t('risk'):'')}));
     }
     $('side-info').textContent=t('sideInfo',{color:t(match.human==='w'?'white':'black'),level:t(match.level)});
     document.querySelector('.notebook').classList.toggle('finished',status.over);
@@ -79,7 +88,7 @@
     const titleKey={help:'help',new:'newTitle',promotion:'promote',resign:'resignTitle',result:match.round===3?'matchOver':'result'}[dialogKind];
     $('modal-title').textContent=t(titleKey||'help');
     if(dialogKind==='help'){
-      for(const key of ['helpIntro','helpPieces','helpSpecial','helpDraw','helpInput','helpMatch','helpTips'])paragraph(key,key==='helpTips'?'rules-note':undefined);
+      for(const key of ['helpIntro','riskGuide','helpPieces','helpSpecial','helpDraw','helpInput','helpMatch','helpTips'])paragraph(key,key==='helpTips'?'rules-note':undefined);
       const actions=el('div',undefined,'dialog-actions');actions.append(button('continue',()=>closeDialog(),'primary'));content.append(actions);
     }else if(dialogKind==='new'){
       paragraph('newBody');const fields=el('div',undefined,'settings');

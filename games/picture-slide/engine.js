@@ -59,6 +59,21 @@
     return true;
   }
 
+  function lineStep({ blank, size, tiles }, index) {
+    if (!Number.isInteger(index) || index < 0 || index >= tiles.length || index === blank) return 0;
+    if (index % size === blank % size) return Math.sign(index - blank) * size;
+    if (Math.floor(index / size) === Math.floor(blank / size)) return Math.sign(index - blank);
+    return 0;
+  }
+
+  function slideLine(state, index) {
+    const step = lineStep(state, index);
+    if (!step || state.won) return false;
+    // Count and record each piece separately. Stop at a solution mid-slide.
+    while (state.blank !== index && !state.won) move(state, state.blank + step);
+    return true;
+  }
+
   function undo(state) {
     if (!state.history.length || state.won) return false;
     const index = state.history.pop();
@@ -84,5 +99,5 @@
     return neighbors(blank, size).includes(index) ? index : -1;
   }
 
-  return Object.freeze({ SIZES, solved, neighbors, isSolved, distance, create, move, undo, restart, directionalIndex });
+  return Object.freeze({ SIZES, solved, neighbors, isSolved, distance, create, move, lineStep, slideLine, undo, restart, directionalIndex });
 });

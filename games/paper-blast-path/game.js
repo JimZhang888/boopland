@@ -53,6 +53,7 @@
       setPrimary(hasSave?'continue':'start',resume);
       if(hasSave)setSecondary('new',()=>setModal('restart'));
     } else if(kind==='pause'){
+      GamePace.mount(body);
       $('dialogTitle').textContent=t('paused');paragraph(body,'pausedText','intro-copy');paragraph(body,'shortkeys');
       const status=node('p',t('journey',{n:E.stats(state).cleared})+' · '+t('stamps',{n:E.stats(state).stamps}),'saved-note');body.append(status);
       if(!storageWorks)paragraph(body,'storageOff','warning');setPrimary('resume',resume);setSecondary('new',()=>setModal('restart'));save();
@@ -60,6 +61,7 @@
       $('dialogTitle').textContent=t('restartTitle');paragraph(body,'restartText','intro-copy');
       setPrimary('restartConfirm',()=>{state=E.create(state.seed);hasSave=false;saveAt=0;noticeKey='readyBomb';noticeUntil=0;save();resume();});setSecondary('cancel',()=>setModal(started?'pause':'intro'));
     } else if(kind==='help'){
+      GamePace.mount(body);
       $('dialogTitle').textContent=t('help');['pop','gust','echo'].forEach(type=>guide(body,type));
       const list=node('ul',undefined,'rules-list');for(let i=1;i<=5;i++)list.append(node('li',t('rule'+i)));body.append(list);paragraph(body,'shortkeys');paragraph(body,'returnHint');setPrimary(started?'resume':'close',()=>started?resume():setModal('intro'));
     } else if(kind==='map'){
@@ -109,7 +111,7 @@
     button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
   }
   window.addEventListener('keydown',e=>{
-    if(e.key==='Tab'&&modal){const nodes=[...$('overlay').querySelectorAll('button:not(:disabled):not([hidden]),a[href]')].filter(n=>n.getClientRects().length);if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}return;}
+    if(e.key==='Tab'&&modal){const nodes=[...$('overlay').querySelectorAll('button:not(:disabled):not([hidden]),a[href],.game-pace select')].filter(n=>n.getClientRects().length);if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}return;}
     if(e.code==='Escape'){e.preventDefault();if(e.repeat)return;modal?(started?resume():setModal('intro')):setModal('pause');return;}
     if(modal)return;
     const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
@@ -160,7 +162,7 @@
   function draw(){paint(state,drawTime);}
   function frame(now){
     if(!last)last=now;const elapsed=Math.min(.05,(now-last)/1000);last=now;
-    if(state.active&&!modal&&!state.won){acc+=elapsed;let steps=0;while(acc>=E.DT&&steps<7){const before=state.room;const input={move:(held.has('right')?1:0)-(held.has('left')?1:0),...pending};pending={};E.step(state,input);acc-=E.DT;steps++;if(state.events.length)handleEvents([...state.events],before);if(modal)break;}if(state.frames-saveAt>240){saveAt=state.frames;save();}
+    if(state.active&&!modal&&!state.won){acc+=elapsed * GamePace.rate;let steps=0;while(acc>=E.DT&&steps<7){const before=state.room;const input={move:(held.has('right')?1:0)-(held.has('left')?1:0),...pending};pending={};E.step(state,input);acc-=E.DT;steps++;if(state.events.length)handleEvents([...state.events],before);if(modal)break;}if(state.frames-saveAt>240){saveAt=state.frames;save();}
       if(steps) updateHud();}
     if(!document.hidden&&!modal){drawTime=now;draw();}requestAnimationFrame(frame);
   }

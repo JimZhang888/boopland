@@ -92,9 +92,9 @@ function resize(){
   document.querySelector('main').style.setProperty('--head',$('stage').offsetTop+'px');
   view.resize(yard);draw();
 }
-function loadShift(index){
+function loadShift(index,order){
   cancelAnimationFrame(frame);
-  yard=buildYard(index);
+  yard=buildYard(index,order);
   now=errorUntil=0;finishTime=Infinity;mode='ready';coasting=returnToPause=false;
   $('points').replaceChildren(...yard.junctions.map(node=>{
     const button=elem('button');
@@ -190,7 +190,7 @@ function show(name){
     btn.setAttribute('aria-label',t(key));btn.title=t(key);
     btn.onclick=action;actions.append(btn);
   };
-  const reset=()=>loadShift(yard.index);
+  const reset=()=>loadShift(yard.index,yard.order);
   const list=()=>show('shifts');
   const stat=()=>{
     const line=elem('div',null,'summary');
@@ -205,6 +205,7 @@ function show(name){
       if(!b.disabled)b.append(stars(score));
       b.onclick=()=>loadShift(i);grid.append(b);
     });
+    if(scores[yard.index])add('mix',null,()=>loadShift(yard.index,mixedOrder(yard.index,yard.order)));
     body.append(elem('strong','★ '+scores.reduce((a,b)=>a+b,0)+' / '+scores.length*3),grid);
   }else if(name==='help'){
     const pic=elem('canvas');
@@ -234,6 +235,7 @@ function show(name){
     body.append(elem('p',note));
     add('shifts','grid',list,end&&n>0,true);
     add(n?'retry':'again','retry',reset,!n||end);
+    if(scores[yard.index])add('mix',null,()=>loadShift(yard.index,mixedOrder(yard.index,yard.order)));
     if(n&&!end)add('next','next',()=>loadShift(yard.index+1),true);
   }
   $('heading').textContent=t(title);
@@ -242,7 +244,7 @@ function show(name){
 }
 $('levels').onclick=()=>show('shifts');
 $('help').onclick=()=>show('help');
-$('reset').onclick=()=>mode==='run'?show('pause'):loadShift(yard.index);
+$('reset').onclick=()=>mode==='run'?show('pause'):loadShift(yard.index,yard.order);
 $('close').onclick=dismiss;
 $('go').onclick=depart;
 $('speed').onclick=()=>{

@@ -1,0 +1,95 @@
+*{box-sizing:border-box}
+body{margin:0;color:#354949;font:16px "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{height:100vh;height:100dvh;max-width:970px;margin:auto;padding:max(6px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));display:grid;gap:9px;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"nav" "log" "sea" "helm"}
+main>*{min-width:0}
+button,a{font:inherit;color:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer;border:1px solid #b6b6a5;border-radius:15px 12px 14px 10px / 12px 13px 10px 14px;background:url("../../assets/game-grain.svg"),#fffaf0;box-shadow:0 2px 0 #51433018;touch-action:manipulation;user-select:none;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #b24922}
+button:hover,a:hover{background-color:#edece0}
+button:active{transform:translateY(1px);box-shadow:none}
+button:disabled{opacity:.55;cursor:default}
+header{grid-area:nav;display:flex;align-items:center;gap:4px}
+header h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(17px,5vw,28px);text-align:center;margin:0;line-height:1.1;flex:1;color:#414837}
+header button,header a{background:none;box-shadow:none;border:0;font-size:21px}
+header a span{font-size:32px;line-height:.85;margin-top:-4px}
+header a small{font-size:14px;margin-left:6px}
+#log{grid-area:log;display:flex;flex-direction:column;gap:8px}
+.routes,#stats,#instruments,#controls,.choices{display:flex;align-items:center;gap:8px}
+.routes button{flex:1;font-size:15px;padding:2px 5px;color:#3d645e}
+#cup{color:#885b2e;gap:6px}
+#cup::before{content:"";display:inline-block;flex:0 0 20px;height:21px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23efba65' stroke='%237d5b3e' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M6 5H2Q2 12 9 12M18 5H22Q22 12 15 12' fill='none'/%3E%3Cpath d='M5 3H19Q19 14 13 15V19L18 20V22H6V20L11 19V15Q5 14 5 3Z'/%3E%3Cpath d='M8 5L9 10' stroke='%23fff6dc'/%3E%3C/svg%3E")}
+#note.under{top:auto;bottom:4px}
+#cup.on,#ghost.on{background-color:#f3e6c5;border-color:#b18f5e}
+#stats{justify-content:space-around;text-align:center;gap:3px}
+#stats>div{flex:1;display:grid;gap:1px;min-width:0}
+small{font-size:12px;line-height:1.15}
+#stats small,#instruments small{color:#67736e}
+b{font-size:18px;font-weight:600}
+#rank{color:#a44e2b}
+#chart{grid-area:sea;position:relative;min-height:0;border:1px solid #9aaea7;border-radius:23px 17px 24px 15px / 18px 24px 17px 23px;overflow:hidden;background-color:#cce4e2;isolation:isolate}
+#chart::after{content:"";position:absolute;inset:0;background:url("../../assets/game-grain.svg");opacity:.72;pointer-events:none}
+#water{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#note{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fffbebeF;border:1px solid #a7b6a9;border-radius:20px;padding:5px 14px;line-height:1.25;max-width:96%;width:max-content;text-align:center;font-size:14px;font-weight:600;pointer-events:none}
+#note:empty{display:none}
+#instruments{gap:7px}
+#instruments>div{display:grid}
+#ghost{font-size:14px;margin-left:auto;max-width:47%;padding:3px 9px}
+#compass{width:50px;height:50px}
+#helm{grid-area:helm;display:grid;gap:5px}
+#tip{font-size:14px;line-height:1.2;margin:0;min-height:2.4em;text-align:center;display:flex;align-items:center;justify-content:center;color:#37554b}
+#controls button{font-size:23px;min-height:48px;flex:1;touch-action:none;-webkit-touch-callout:none}
+#controls #tack{font-size:16px;flex:1.6}
+dialog{color:inherit;max-height:94vh;max-height:94dvh;max-width:95vw;width:395px;overscroll-behavior:contain;padding:18px;border:1px solid;border-radius:18px 13px}
+h2{font:600 24px var(--paper-title);text-align:center;margin:4px 0 12px;color:#365c57}
+dialog p{line-height:1.5;margin:12px 0}
+dialog button{flex:1;font-size:15px;padding:7px}
+.choices{margin-top:10px}
+.routes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#content[data-view=help],#content[data-view=courses]{max-height:calc(94vh - 38px);max-height:calc(94dvh - 38px);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#content[data-view=courses]{grid-template-rows:auto minmax(0,1fr) auto auto}
+.directions,.routes-grid{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:3px}
+.directions p:first-child{margin-top:0}
+.directions p:last-child{margin-bottom:0}
+.routes-grid button{flex-direction:column;gap:2px}
+.routes-grid b{font-size:19px}
+.routes-grid small{font-size:13px;font-weight:500}
+.routes-grid button.selected{border-color:#516b56;background-color:#e7eddf}
+.medal{font-size:16px;color:#a96b2e}
+.results{display:flex;justify-content:space-evenly;text-align:center;gap:6px}
+.results div{display:grid;gap:3px}
+.results b{font-size:24px}
+.results small{font-size:14px}
+#content canvas{display:block;width:100%;height:auto;margin:12px 0 6px}
+.summary{text-align:center;font-size:15px}
+@media(max-width:599px){header a small{display:none}header{gap:0}header button{padding:0}main{max-width:500px;gap:6px}#log{gap:5px}}
+@media(max-height:660px) and (orientation:portrait){main{gap:4px}#compass{width:42px;height:42px}#log{gap:4px}#stats b,#speed{font-size:16px}#tip{font-size:13px}#controls button{min-height:44px}#note{font-size:12px;top:6px;padding:3px 8px}}
+@media(min-width:720px) and (orientation:landscape),(min-width:850px){
+ main{grid-template-columns:minmax(0,1fr) minmax(290px,34%);grid-template-rows: auto 1fr auto;grid-template-areas:"nav nav" "sea log" "sea helm";gap:12px 23px;max-width:min(98vw,113vh,1100px)}
+ #log{justify-content:space-evenly}
+ #stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;background:url("../../assets/game-grain.svg"),#fffdf4aa;padding:18px 3px;border-radius:13px;border:1px solid #d2cebc}
+ #stats b{font-size:25px}
+ #stats small,#instruments small{font-size:14px}
+ #instruments{flex-wrap:wrap;justify-content:center;gap:10px}
+ #instruments>div{gap:5px}
+ #speed{font-size:24px}
+ #ghost{min-width:70%;margin:0}
+ #compass{width:88px;height:88px}
+ #tip{font-size:16px}
+ #helm{padding-bottom:10%;gap:15px}
+}
+@media (max-height:580px) and (orientation:landscape){
+ main{max-width:min(100%,180vh);grid-template-columns:minmax(0,1fr) 44%;grid-template-rows:44px 1fr auto;grid-template-areas:"nav nav" "sea log" "sea helm";gap:5px 10px;padding-top:1px}
+ header h1{font-size:19px}
+ #log{justify-content:space-around;gap:4px}
+ #log #stats{display:flex;padding:0;border:0;background:none;gap:2px}
+ #stats b,#speed{font-size:16px}
+ #instruments,#stats small,#instruments small,#ghost,#tip,.routes button{font-size:12px}
+ #instruments{flex-wrap:nowrap;gap:4px}
+ #ghost{min-width:44px;max-width:47%;margin-left:auto}
+ #compass{width:44px;height:44px}
+ #helm{padding:0;gap:3px}
+ #controls button{min-height:44px}
+ #controls #tack{font-size:14px}
+ #note{font-size:12px;top:6px;padding:3px 7px}
+}
+@media(orientation:portrait) and (min-width:600px){main{max-width:635px}#log{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"routes routes" "stats compass"}#instruments{grid-area:compass}#stats{grid-area:stats}.routes{grid-area:routes}}
+@media(max-width:355px){header h1{font-size:16px}#stats b{font-size:15px}#log button{font-size:13px}}

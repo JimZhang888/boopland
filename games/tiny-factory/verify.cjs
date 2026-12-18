@@ -102,7 +102,7 @@ test('Lobby entry is unique, localized and all local resources exist', () => {
   assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length, 7);
   assert.ok(fs.existsSync(path.resolve(root, entries[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  for (const [, resource] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource)), resource);
+  for (const [, resource] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/, 1)[0])), resource);
   assert.ok(!html.includes('type="module"')); assert.ok(!html.includes('https://'));
 });
 console.log(`Verified ${checks} factory checks.`);

@@ -15,7 +15,7 @@
   function persist(){write(SAVE,E.serialize(state));}
   function message(entry){if(!entry)return '';const aliases={level:'levelLog',guard:'guardLog',bomb:'bombLog',sweep:'sweepLog',rest:'restLog',forge:'forgeLog'};const v={...entry.values};if(v.enemy)v.name=t(v.enemy);if(v.item)v.name=t(v.item,{n:v.value});return t(aliases[entry.key]||entry.key,v);}
   function visibleEnemies(){const vis=E.visible(state);return state.enemies.filter(e=>vis[E.index(e.x,e.y)]).sort((a,b)=>E.distance(a,state.player)-E.distance(b,state.player));}
-  function selectedEnemy(){const list=visibleEnemies();return list.find(e=>e.id===aim)||list[0]||null;}
+  function selectedEnemy(list=visibleEnemies()){return list.find(e=>e.id===aim)||list[0]||null;}
   function announce(text){$('live').textContent=text;}
   function act(action){
     if(!started||dialog.open)return;
@@ -40,7 +40,7 @@
     setText('level','level',{n:p.level});setText('turn','turns',{n:state.turn});setText('position','position',{x:p.x+1,y:p.y+1});
     $('potion-count').textContent=p.potions+'/'+st.maxPotions+' · H';$('bomb-count').textContent=p.bombs+'/'+st.maxBombs+' · B';setText('gear','gearText',{weapon:p.weapon*2,armor:p.armor,forge:p.forge});setText('experience','xp',{n:p.xp,next:12+p.level*6});
     const journal=$('journal');journal.replaceChildren();for(const entry of state.log.slice(-6)){const li=document.createElement('li');li.textContent=message(entry);journal.append(li);}
-    const near=selectedEnemy();$('nearby').textContent=near?t('enemyReadout',{name:t(near.type),hp:near.hp,intent:t(near.intent?'dangerNow':'approaching')}):t('noThreat');
+    const visible=visibleEnemies(), near=selectedEnemy(visible);$('nearby').textContent=near?t('enemyReadout',{name:t(near.type),hp:near.hp,intent:t(near.intent?'dangerNow':'approaching')}):t('noThreat');
     const pos=E.index(p.x,p.y),onCamp=pos===state.map.camp,onStairs=pos===state.map.exit;
     setText('interact-label',onCamp?'camp':onStairs?'descendPrompt':'hoverPrompt');
     updateMark($('interact'),onStairs?'stairs':'camp');
@@ -50,7 +50,11 @@
     $('potion').disabled=!started||state.status!=='playing'||!p.potions||p.hp===st.maxHP;
     $('bomb').disabled=!started||state.status!=='playing'||!p.bombs||!near||E.distance(p,near)>4;
     $('sweep').disabled=!started||state.status!=='playing'||p.focus<2||!state.enemies.some(e=>E.distance(e,p)===1);
-    $('bomb').setAttribute('aria-label',t('bomb')+' · '+p.bombs+(near?' · '+t('target')+': '+t(near.type):''));
+    const splash = near && !$('bomb').disabled ? visible.filter(e=>E.distance(e,near)<=1).length : 0;
+    const sweep = !$('sweep').disabled ? visible.filter(e=>E.distance(e,p)===1).length : 0;
+    $('sweep').querySelector('small').textContent = sweep > 1 ? '2 ◆ · ×'+sweep : '2 ◆ · X';
+    if (splash > 1) $('bomb-count').textContent = p.bombs+'/'+st.maxBombs+' · ×'+splash;
+    $('bomb').setAttribute('aria-label',t('bomb')+' · '+p.bombs+(near?' · '+t('target')+': '+t(near.type):'')+(splash>1?' ×'+splash:''));
     $('potion').setAttribute('aria-label',t('potion')+' · '+p.potions+' · +'+st.heal);
     setText('view-label',overview?'mapBack':'map');
     $('overview').setAttribute('aria-pressed',String(overview));

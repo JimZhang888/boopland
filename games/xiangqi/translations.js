@@ -3,6 +3,8 @@
   'use strict';
   const messages = {
     'zh-CN': {
+      riskGuide: "红色虚线框表示走到这里后，对方下一步可以吃掉这枚棋子。",
+      risk: "此处可能被吃",
       title:'纸上象棋',history:'棋谱',board:'象棋棋盘，红方在下',river:'楚 河     汉 界',
       turnRed:'轮到你落子',thinking:'电脑正在思考…',checkRed:'被将军了！请应将',checkBlack:'将军！电脑应将中',won:'你赢了这盘棋',lost:'电脑赢了这盘棋',draw:'这一局，握手言和',
       mate:'将死：将帅受将且无合法应着。',stalemate:'困毙：无合法着的一方判负。',repetition:'同一局面出现三次，本局和棋。',perpetual:'连续单方长将，长将方判负。',quiet:'连续 120 步未吃子、未走兵卒，和棋。',
@@ -21,6 +23,8 @@
       square:'{coord}，{piece}',empty:'空位',legalTarget:'合法落点',red:'红方',black:'黑方',pieceK:'将帅',pieceA:'士仕',pieceE:'象相',pieceH:'马',pieceR:'车',pieceC:'炮',pieceP:'兵卒'
     },
     en: {
+      riskGuide: "A red dashed outline means your piece can be captured on the next move.",
+      risk: "Can be captured here",
       title:'Paper Xiangqi',history:'Moves',board:'Xiangqi board, Red at the bottom',river:'R I V E R',
       turnRed:'Your move',thinking:'Computer is thinking…',checkRed:'You are in check!',checkBlack:'Check! Computer to reply',won:'You won this game',lost:'The computer won',draw:'A peaceful draw',
       mate:'Checkmate: the general has no escape.',stalemate:'Stalemate: the side with no legal move loses.',repetition:'The position occurred three times. Draw.',perpetual:'One-sided perpetual check: the checking side loses.',quiet:'120 plies without a capture or pawn move. Draw.',
@@ -39,6 +43,8 @@
       square:'{coord}, {piece}',empty:'empty',legalTarget:'legal destination',red:'Red',black:'Black',pieceK:'general',pieceA:'advisor',pieceE:'elephant',pieceH:'horse',pieceR:'rook',pieceC:'cannon',pieceP:'pawn'
     },
     ja: {
+      riskGuide: "赤い破線のマスに動くと、次の手で相手に取られる可能性があります。",
+      risk: "ここで取られる可能性あり",
       title:'紙のシャンチー',history:'棋譜',board:'シャンチー盤、下側が赤',river:'河 界',
       turnRed:'あなたの番です',thinking:'コンピューターが思考中…',checkRed:'王手です！応じてください',checkBlack:'王手！相手が応手を思考中',won:'あなたの勝ちです',lost:'コンピューターの勝ち',draw:'この対局は引き分け',
       mate:'詰み：将帥に逃げ道がありません。',stalemate:'合法手がない側の負けです。',repetition:'同じ局面が3回現れたため引き分けです。',perpetual:'一方だけの連続王手は、王手した側の負けです。',quiet:'捕獲も兵卒の移動もない120手で引き分けです。',
@@ -57,6 +63,8 @@
       square:'{coord}、{piece}',empty:'空き',legalTarget:'合法な移動先',red:'赤',black:'黒',pieceK:'将帥',pieceA:'士仕',pieceE:'象相',pieceH:'馬',pieceR:'車',pieceC:'炮',pieceP:'兵卒'
     },
     ko: {
+      riskGuide: "빨간 점선 칸으로 이동하면 다음 수에 잡힐 수 있어요.",
+      risk: "잡힐 수 있는 자리",
       title:'종이 샹치',history:'기보',board:'샹치판, 아래쪽이 홍',river:'강 경 계',
       turnRed:'내 차례입니다',thinking:'컴퓨터가 생각 중…',checkRed:'장군입니다! 막아 주세요',checkBlack:'장군! 컴퓨터가 응수 중',won:'이번 대국에서 이겼어요',lost:'컴퓨터가 이겼어요',draw:'이번 대국은 무승부',
       mate:'외통: 장수가 피할 수 없습니다.',stalemate:'둘 수 있는 수가 없는 쪽이 패배합니다.',repetition:'같은 국면이 세 번 나와 무승부입니다.',perpetual:'한쪽만 계속 장군하면 그쪽이 패배합니다.',quiet:'포획이나 병졸 이동 없이 120수가 지나 무승부입니다.',
@@ -75,6 +83,8 @@
       square:'{coord}, {piece}',empty:'빈자리',legalTarget:'이동 가능',red:'홍',black:'흑',pieceK:'장수',pieceA:'사',pieceE:'상',pieceH:'마',pieceR:'차',pieceC:'포',pieceP:'병졸'
     },
     fr: {
+      riskGuide: "Un cadre rouge en pointillés indique que votre pièce pourra être prise au prochain coup.",
+      risk: "Prise possible ici",
       title:'Xiangqi sur papier',history:'Coups',board:'Plateau de xiangqi, rouges en bas',river:'R I V I È R E',
       turnRed:'À vous de jouer',thinking:'L’ordinateur réfléchit…',checkRed:'Votre général est en échec !',checkBlack:'Échec ! L’ordinateur répond',won:'Vous avez gagné',lost:'L’ordinateur a gagné',draw:'Une partie nulle',
       mate:'Mat : le général ne peut plus échapper.',stalemate:'Pat : le camp sans coup légal perd.',repetition:'La position apparaît trois fois : partie nulle.',perpetual:'Échec perpétuel unilatéral : le camp qui le donne perd.',quiet:'120 demi-coups sans prise ni mouvement de pion : nulle.',
@@ -93,6 +103,8 @@
       square:'{coord}, {piece}',empty:'vide',legalTarget:'destination légale',red:'Rouge',black:'Noir',pieceK:'général',pieceA:'conseiller',pieceE:'éléphant',pieceH:'cheval',pieceR:'chariot',pieceC:'canon',pieceP:'pion'
     },
     de: {
+      riskGuide: "Bei rot gestrichelten Feldern kann deine Figur im nächsten Zug geschlagen werden.",
+      risk: "Hier schlagbar",
       title:'Papier-Xiangqi',history:'Züge',board:'Xiangqi-Brett, Rot unten',river:'F L U S S',
       turnRed:'Du bist am Zug',thinking:'Der Computer überlegt…',checkRed:'Dein General steht im Schach!',checkBlack:'Schach! Der Computer antwortet',won:'Du hast gewonnen',lost:'Der Computer hat gewonnen',draw:'Ein friedliches Remis',
       mate:'Matt: Der General kann nicht entkommen.',stalemate:'Patt: Die Seite ohne legalen Zug verliert.',repetition:'Die Stellung trat dreimal auf. Remis.',perpetual:'Einseitiges Dauerschach: Die schachgebende Seite verliert.',quiet:'120 Halbzüge ohne Schlag- oder Bauernzug. Remis.',
@@ -111,6 +123,8 @@
       square:'{coord}, {piece}',empty:'leer',legalTarget:'legales Ziel',red:'Rot',black:'Schwarz',pieceK:'General',pieceA:'Berater',pieceE:'Elefant',pieceH:'Pferd',pieceR:'Wagen',pieceC:'Kanone',pieceP:'Bauer'
     },
     es: {
+      riskGuide: "Un borde rojo discontinuo indica que tu pieza puede ser capturada en la próxima jugada.",
+      risk: "Puede ser capturada aquí",
       title:'Xiangqi de papel',history:'Jugadas',board:'Tablero de xiangqi, rojas abajo',river:'R Í O',
       turnRed:'Te toca jugar',thinking:'La computadora está pensando…',checkRed:'¡Tu general está en jaque!',checkBlack:'¡Jaque! La computadora responde',won:'Ganaste esta partida',lost:'Ganó la computadora',draw:'La partida termina en tablas',
       mate:'Mate: el general no tiene escapatoria.',stalemate:'Ahogado: pierde el bando sin jugadas legales.',repetition:'La posición apareció tres veces. Tablas.',perpetual:'Jaque perpetuo unilateral: pierde quien lo da.',quiet:'120 medias jugadas sin capturas ni mover peones. Tablas.',
@@ -129,6 +143,8 @@
       square:'{coord}, {piece}',empty:'vacío',legalTarget:'destino legal',red:'Rojo',black:'Negro',pieceK:'general',pieceA:'consejero',pieceE:'elefante',pieceH:'caballo',pieceR:'carro',pieceC:'cañón',pieceP:'peón'
     },
     'pt-BR': {
+      riskGuide: "A borda vermelha tracejada indica que sua peça pode ser capturada na próxima jogada.",
+      risk: "Pode sofrer captura aqui",
       title:'Xiangqi de papel',history:'Lances',board:'Tabuleiro de xiangqi, vermelhas embaixo',river:'R I O',
       turnRed:'Sua vez de jogar',thinking:'O computador está pensando…',checkRed:'Seu general está em xeque!',checkBlack:'Xeque! O computador vai responder',won:'Você venceu esta partida',lost:'O computador venceu',draw:'A partida terminou empatada',
       mate:'Mate: o general não tem saída.',stalemate:'Afogamento: o lado sem jogada legal perde.',repetition:'A posição apareceu três vezes. Empate.',perpetual:'Xeque perpétuo unilateral: quem dá os xeques perde.',quiet:'120 meios-lances sem captura nem movimento de peão. Empate.',

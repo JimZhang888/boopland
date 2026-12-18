@@ -71,6 +71,6 @@ test('lobby entry is unique and every local page resource exists', () => {
   const root=path.resolve(__dirname,'../..'),context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/cut-the-rope/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-  for(const [,url]of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(url.startsWith('./')||url.startsWith('../'))assert.ok(fs.existsSync(path.resolve(__dirname,url)),url);}
+  for(const [,url]of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(url.startsWith('./')||url.startsWith('../'))assert.ok(fs.existsSync(path.resolve(__dirname,url.split(/[?#]/, 1)[0])),url);}
 });
 module.exports={solutions,play};

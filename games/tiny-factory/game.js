@@ -117,14 +117,28 @@
   function choose(value){if(value!=='erase'&&!E.unlocked(value,state.level))return;tool=value;say(value==='erase'?'eraseText':'selectText');refreshTools();}
   function rotate(){if(tool==='erase')return;dir=(dir+1)%4;refreshTools();say('rotated');}
   function checkpoint(){undo.push(E.clone(state.board));if(undo.length>35)undo.shift();}
-  function undoBuild(){if(!undo.length)return;state.board=undo.pop();state.slots.fill(null);save();refresh();}
+  function undoBuild(){
+    if(!undo.length || drag)return;
+    const previous=undo.pop();
+    // Production keeps moving between edits. Never rewind delivered parts
+    // or discard work in progress on an unrelated stretch of conveyor.
+    previous.forEach((tile,i)=>{
+      if(JSON.stringify(tile)!==JSON.stringify(state.board[i]))state.slots[i]=null;
+    });
+    state.board=previous;
+    save();refresh();
+  }
   function build(p,chosenDir=dir,chosenTool=tool){return E.place(state,p.x,p.y,chosenTool,chosenDir,color);}
   function begin(event){
     if(drag||event.button!==0&&event.button!==2)return;if($('dialog').open)return;
     const p=renderer.cellAt(event.clientX,event.clientY);if(!p)return;
     event.preventDefault();$('board').focus({preventScroll:true});$('board').setPointerCapture(event.pointerId);
     checkpoint();const selected=event.button===2?'erase':tool;
-    drag={last:p,tool:selected,changed:false,pointer:event.pointerId};hover=p;cursor=p;drag.changed=build(p,dir,selected);refresh();
+    drag={last:p,tool:selected,changed:false,pointer:event.pointerId};hover=p;cursor=p;const startTile=state.board[E.at(p.x,p.y)];
+    // Starting a belt stroke on a processor should preserve it just as
+    // dragging across it does. Erase explicitly to replace a processor.
+    drag.changed=!(selected==='belt'&&startTile&&startTile.type!=='belt')&&build(p,dir,selected);
+    refresh();
   }
   function move(event){
     const p=renderer.cellAt(event.clientX,event.clientY);hover=p;if(p)cursor=p;if(!drag||!p||event.pointerId!==drag.pointer)return;

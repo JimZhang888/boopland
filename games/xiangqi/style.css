@@ -514,3 +514,8 @@ dialog > p { margin: 12px 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.cell.legal.at-risk {
+  outline: 2px dashed #a24127;
+  outline-offset: -3px;
+}

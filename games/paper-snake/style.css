@@ -513,3 +513,15 @@ dialog .primary { display: block; margin: 22px auto 0; }
 @media (prefers-reduced-motion: reduce) {
   button { transition: none; }
 }
+
+/* Four paces share two rows beside the direction pad on narrow pages. */
+@media (orientation: portrait) and (max-width: 600px), (max-width: 555px) and (min-height: 520px) {
+  .speed-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .speed-options button { display: grid; gap: 3px; min-height: 56px; font-size: 12px; }
+  .speed-options svg { width: 22px; height: 13px; }
+}
+@media (orientation: landscape) and (max-width: 920px) {
+  .speed-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  .speed-options button { min-height: 44px; font-size: 12px; }
+  .speed-options svg, #speed-hint { display: none; }
+}

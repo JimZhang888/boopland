@@ -209,6 +209,18 @@
     if(selected!==null && state().placements[selected]!==seat)performMove(selected,seat);
     else if(person>=0)select(person);
   });
+  function previewSeat(target) {
+    const result = E.evaluate(level(), state());
+    let text = t('happy', { n: result.happy, total: level().people.length });
+    if (target && drag) {
+      const preview = { placements: state().placements.slice(), history: [], moves: 0 };
+      if (E.move(level(), preview, drag.person, Number(target.dataset.seat))) {
+        const delta = E.evaluate(level(), preview).happy - result.happy;
+        if (delta) text += ' (' + (delta > 0 ? '+' : '') + delta + ')';
+      }
+    }
+    $('happy-count').textContent = text;
+  }
   function startPointer(event){
     if(event.button!==0 || $('modal').open)return;
     let person=-1;
@@ -228,6 +240,7 @@
       event.preventDefault();$('drag-ghost').style.left=event.clientX+'px';$('drag-ghost').style.top=event.clientY+'px';
       document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));
       const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-seat]');if(target)target.classList.add('drop-hover');
+      if (drag.target !== target) { drag.target = target; previewSeat(target); }
     }
   },{passive:false});
   document.addEventListener('pointerup',event=>{
@@ -238,9 +251,9 @@
       if(target)performMove(drag.person,Number(target.dataset.seat));
       else {const r=$('roster').getBoundingClientRect();if(event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom)performMove(drag.person,null);}
     }
-    drag=null;$('drag-ghost').hidden=true;document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));
+    drag=null;previewSeat(null);$('drag-ghost').hidden=true;document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));
   });
-  document.addEventListener('pointercancel',()=>{drag=null;$('drag-ghost').hidden=true;document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));});
+  document.addEventListener('pointercancel',()=>{drag=null;previewSeat(null);$('drag-ghost').hidden=true;document.querySelectorAll('.drop-hover').forEach(e=>e.classList.remove('drop-hover'));});
   $('undo').addEventListener('click',()=>{if(E.undo(state())){selected=null;clearHint();persist();render();}});
   $('hint').addEventListener('click',()=>{
     if(E.evaluate(level(),state()).won){advance();return;}

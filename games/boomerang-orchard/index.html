@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="orchard">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="orchard.title">回旋镖果园</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css"><link rel="stylesheet" href="style.css">
+<header class="topbar">
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h17"/></svg></a>
+<h1 data-i18n="orchard.title"></h1>
+<button id="help" data-i18n-label="orchard.help" data-i18n-title="orchard.help">?</button>
+<button id="pause" data-i18n-label="orchard.pause" data-i18n-title="orchard.pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+</header>
+<main>
+<section class="score">
+<button id="map" data-i18n-title="orchard.levels"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b id="level"></b></button>
+<span><small data-i18n="orchard.fruit"></small><b id="fruit"></b></span>
+<span><small data-i18n="orchard.throws"></small><b id="throws"></b></span>
+<span><small data-i18n="orchard.score"></small><b id="points"></b></span>
+</section>
+<div id="frame"><canvas id="board" width="480" height="568" data-i18n-label="orchard.aim"></canvas></div>
+<footer>
+<div id="details"></div><div id="hint" role="status"></div>
+<div class="actions">
+<button id="gear"><canvas id="icon" width="80" height="60"></canvas><span id="gearname"></span> <span class="cycle">⇄</span></button>
+<button id="guide" data-i18n-label="orchard.guide" data-i18n-title="orchard.guide"><svg viewBox="0 0 24 24"><path d="M9 17Q9 15 7 13a7 7 0 1 1 10 0q-2 2-2 4ZM10 21h4M12 17v-5l3-3m-3 3L9 9"/></svg></button>
+<button id="retry" data-i18n-label="orchard.retry" data-i18n-title="orchard.retry"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+</div>
+</footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading"><div id="panel"></div></dialog>
+<script src="../../i18n.js"></script><script src="words.js"></script><script src="engine.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body>
+</html>

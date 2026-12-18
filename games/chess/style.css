@@ -64,3 +64,21 @@ dialog[open]{display:flex;flex-direction:column}
   .record { grid-column: 3; height: 86px; }
   .result-actions { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); }
 }
+
+.square.legal.at-risk {
+  outline: 2px dashed #a24127;
+  outline-offset: -3px;
+}
+
+.dialog-head .dialog-back {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  font: 24px/1 system-ui, sans-serif;
+  color: #496143;
+  text-decoration: none;
+  border-radius: 9px;
+}
+.dialog-head .dialog-back:is(:hover,:focus-visible) { background-color: #e7eed8; }
+.dialog-head h2 { text-align: center; overflow-wrap: anywhere; }

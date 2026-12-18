@@ -76,7 +76,7 @@
         <i class="mark">${A.icon(locked?'lock':'check')}</i><small class="used" hidden></small></button>`;
     }).join('');
     $('closet-scroll').scrollTop=scroll;
-    if(inSeries()&&category==='bottom')$('items').querySelectorAll('[data-item]').forEach(button=>markUsed(button,E.byId[button.dataset.item]));
+    updateItemBadges();
   }
   function browse(id,itemId){
     category=id;
@@ -120,20 +120,30 @@
     $('redo').disabled=!future.length;
     document.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.mode===(inSeries()?'challenge':state.mode)));
     $('skin-picker').innerHTML=A.skinColors.map((color,i)=>`<button style="--skin:${color}" data-skin="${i}" aria-label="${escape(t('skinTone',{number:i+1}))}" aria-pressed="${outfit.skin===i}"></button>`).join('');
+    updateItemBadges();
+  }
+  function updateItemBadges(){
+    const outfit=state.outfit, base=state.mode==='free'?null:preview().score;
     $('items').querySelectorAll('[data-item]').forEach(button=>{
       button.classList.remove('found');
       const item=E.byId[button.dataset.item];
       button.setAttribute('aria-pressed',outfit[item.slot]===item.id);
-      markUsed(button,item);
+      markItem(button,item,base);
     });
   }
-  function markUsed(button,item){
-    if(item.slot!=='bottom')return;
-    const used=inSeries()&&plan().ids.some(id=>id!==state.task&&state.series.looks[id]?.bottom===item.id);
+  function markItem(button,item,base){
+    const used=item.slot==='bottom'&&inSeries()&&plan().ids.some(id=>id!==state.task&&state.series.looks[id]?.bottom===item.id);
     const badge=button.querySelector('.used');
     badge.hidden=!used;
     badge.textContent=used?t('used'):'';
-    button.setAttribute('aria-label',button.title+(used?' · '+t('seriesUsed'):''));
+    // Compare the actual outfit after equipping, including the pieces a
+    // dress replaces. Don't recommend an invalid daily combination.
+    const trial=state.mode!=='free' && state.outfit[item.slot]!==item.id && E.equip(state.outfit,item.id,state);
+    const score=trial && (inSeries()?E.seriesResult(state.series,trial,currentTask()):E.evaluate(trial,currentTask()));
+    const gain=score&&!score.issue ? score.score-base : 0;
+    badge.classList.toggle('gain',gain>0);
+    if(gain>0){badge.hidden=false;badge.textContent='+'+gain;}
+    button.setAttribute('aria-label',button.title+(used?' · '+t('seriesUsed'):gain>0?' · +'+gain:''));
   }
   function wear(id,drop=false){
     const next=E.equip(state.outfit,id,state);

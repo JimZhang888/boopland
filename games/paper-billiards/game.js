@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  GamePace.mount(document.getElementById('help-content'));
   const E=PaperBilliards,$=id=>document.getElementById(id),t=(key,values)=>BooplandI18n.t('billiards.'+key,values);
   const scene=new BilliardsScene.Scene($('game')),saveKey='boopland-paper-billiards-v1';
   scene.resize();
@@ -213,7 +214,7 @@
     frameId=0;const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
     if(!paused&&!$('dialog').open) {
       if(state.phase==='moving') {
-        accumulator+=dt;
+        accumulator+=dt * GamePace.rate;
         while(accumulator>=E.STEP&&state.phase==='moving'){E.tick(state);accumulator-=E.STEP;}
         dirty=true;
       }else accumulator=0;
