@@ -32,8 +32,19 @@ const D=require('./dye');
      assert.deepEqual(bad,[],label+' '+JSON.stringify(bad));
    };
    await p.goto(url+'?lang=zh-CN');
+   const live=()=>p.locator('#live').evaluate(c=>c.toDataURL());
+   const white=await live();
+   assert(await p.locator('#finger').isVisible());
+   assert.equal(await p.locator('#tools button').count(),0);
    await tap('#marks');assert.deepEqual((await cloth()).ties,D.recipe(0).ties);
-   await tap('[data-color="2"]');await tap('#open');assert.equal((await state()).best[0],0);
+   const trial=await live();assert.notEqual(white,trial);
+   assert.equal((await cloth()).base,-1);
+   await tap('#mine');assert.equal(await p.locator('.compare canvas').count(),2);await tap('#close');
+   await tap('[data-color="2"]');assert.notEqual(await live(),trial);
+   assert(await p.locator('#open').isHidden());
+   await tap('[data-color="0"]');assert.equal(await live(),trial);
+   await tap('#undo');assert.equal((await cloth()).base,2);
+   await tap('#hint');await tap('#open');assert.equal((await state()).best[0],0);
    await tap('#next');await tap('[data-color="0"]');await tap('#open');assert.equal((await state()).best[0],100);
    await tap('#save');await p.reload();assert(await p.locator('#finish').isVisible());
    await tap('#book');await tap('.gallery button');await tap('article .pair button:first-child');
@@ -54,6 +65,10 @@ const D=require('./dye');
    for(let i=1;i<36;i++){
      const [width,height]=phone[(i-1)%9],s=D.recipe(i);await p.setViewportSize({width,height});await p.waitForTimeout(55);
      await check('start '+i);
+     if(i<=2){
+       assert(await p.locator('#finger').isVisible());
+       await click('#hint'); // Solve manually as well as exercising the guided introduction.
+     }
      if(s.fold){await click('[data-tool=fold]');await click('[data-fold="'+s.fold+'"]')}
      await click('[data-tool=tie]');
      for(const q of s.ties){await click('[data-size="'+D.radii.tie.indexOf(q.r)+'"]');await place(q)}
@@ -71,6 +86,7 @@ const D=require('./dye');
    }
    console.log('continuous play ms',Date.now()-start);
    await click('#edit');await click('#hint');await click('#clear');
+   assert(await p.locator('[data-fold="5"].suggest').isVisible());await click('#hint');
    for(const l of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
      await p.evaluate(l=>BooplandI18n.setLanguage(l),l);
      assert((await p.locator('a').getAttribute('href')).includes('lang='+l));
@@ -81,6 +97,34 @@ const D=require('./dye');
        await click('#help');assert(await p.locator('article p').count()===3);await click('#close');
      }
    }
-   console.log('all locales; elapsed ms',Date.now()-since,'errors',errors);assert.deepEqual(errors,[]);
+   await p.setViewportSize({width:390,height:844});
+   await tap('#free');await tap('[data-tool=fold]');
+   const progress=()=>p.locator('#progress').evaluate(el=>el.valueAsNumber);
+   const pictures=new Set();
+   for(let i=0;i<7;i++){
+     await tap('[data-fold="'+i+'"]');
+     assert.equal(await p.locator('#progress').isVisible(),i!==6);
+     if(i!==6)assert.equal(await progress(),100);
+     pictures.add(await p.locator('#paint').evaluate(c=>c.toDataURL()));
+   }
+   assert.equal(pictures.size,7);
+   await tap('[data-fold="3"]');
+   const design=await cloth();
+   await p.focus('#marks');await p.keyboard.press('ArrowLeft');assert.equal(await progress(),95);
+   const r=await p.locator('#marks').boundingBox();
+   await p.mouse.move(r.x+r.width*.8,r.y+r.height*.5);await p.mouse.down();
+   await p.mouse.move(r.x+r.width*.5,r.y+r.height*.5,{steps:4});await p.mouse.up();
+   assert(Math.abs(await progress()-50)<2);
+   await tap('#replay');
+   await p.waitForFunction(()=>document.querySelector('#progress').valueAsNumber<95);
+   await p.waitForFunction(()=>document.querySelector('#progress').valueAsNumber===100);
+   assert.deepEqual(await cloth(),design);
+   await p.emulateMedia({reducedMotion:'no-preference'});
+   await tap('[data-fold="5"]');
+   await p.waitForFunction(()=>document.querySelector('#progress').valueAsNumber>5);
+   assert(await progress()<100);
+   await tap('[data-tool=tie]');await place({x:.2,y:.2},true);
+   assert((await cloth()).ties.some(q=>Math.abs(q.x-.2)<.01&&Math.abs(q.y-.2)<.01));
+   console.log('all locales, folds, scrubbing, replay and interruption; elapsed ms',Date.now()-since,'errors',errors);assert.deepEqual(errors,[]);
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

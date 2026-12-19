@@ -95,7 +95,7 @@
     const at=R.windowAt(s);
     const message=ready?!s.mode?'feed':s.server?'receive':'serve':
       incoming?out?'leave':s.cool?s.msg:can?hold?'release':'now':'wait':s.msg||'wait';
-    const flag=[s.phase,s.score,s.count,message,!!hold].join('|');
+    const flag=[s.phase,s.score,s.count,message,!!hold,!!s.flight?.swung].join('|');
     if(flag!==stamp){
       stamp=flag;
       const point=s.phase==='point';
@@ -105,10 +105,10 @@
       let task=!s.mode?t('target',{shot:t(types[R.drill(s)[0]])}):'';
       set($('#status'),point?(s.mode?t('rally',{n:s.count}):t('record',bank)):ready&&!s.mode?task:t(message));
       $('#status').classList.toggle('live',!!can);
-      set($('#hint'),!s.mode?ready?t('feed'):task:ready&&!s.hits?t('auto'):t('aim'));
+      set($('#hint'),!s.mode?ready?t('feed'):task:ready&&!s.hits?t('auto'):s.last===1&&s.streak>=2?t('pushBack'):t('aim'));
       if(point||ready)scoreboard();
       shots.forEach((btn,i)=>{
-        btn.disabled=point||finished()||ready&&!s.server&&i===2;
+        btn.disabled=point||finished()||ready&&!s.server&&i===2||!!(s.mode&&incoming&&s.flight.swung);
         btn.classList.toggle('pick',!!(!s.mode&&!point&&i===R.drill(s)[0]));
       });
     }

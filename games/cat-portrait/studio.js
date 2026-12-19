@@ -12,8 +12,8 @@ const Studio = (() => {
   // w = wand, b = bell, f = fish. + needs another 1.5s, ! loses interest fast.
   // Two letters share a bubble. Either prop wins and replaces that cat's cue.
   const jobs = [
-    'w w','b b','f f f','w b','b f w','w f b w',
-    'b+ w','f w+ b','w+ f b+','f+ b w','f+ b+ w f','w b+ f w b+',
+    'w w','b b','f f f','w b','b f w','w! f b w!',
+    'b+ w','f w+ b!','w+ f b+','f+ b w!','f+ b+ w! f+','w! b+ f! w! b+',
     'b! f w','w! b f+','f! w+ b b','b+ f! w! b+','f+ w b! w f+','w+ b! f! w+ b!',
     'wf b w','wb wf f+ w','wf+ f+ b! wb!','bf+ w! f+ wb!','f! wb+ f! bf! wb+','wf! b! w! bf! f+'
   ].map((row, level) => {

@@ -234,7 +234,29 @@
     return list;
   }
 
-  const api = Object.freeze({ landing, solve, risks, DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable, walkPath,
+  const pattern = /^[# .@$*+o!=~^>v<]{25}$/;
+  function custom(text) {
+    if (typeof text !== 'string' || !pattern.test(text) || !/[.$]/.test(text) ||
+        (text.match(/[$*]/g)||[]).length > 3 || text.includes('!') !== text.includes('=')) return null;
+    const rows = ['#######', ...text.match(/.{5}/g).map(s => '#' + s + '#'), '#######'];
+    let level;
+    try { level = parse(rows); } catch { return null; }
+    if (level.boxes.every(b => level.goals.has(b))) return null;
+    const answer = solve(create(level), 30000);
+    return { id: 'made-' + text, chapter: 13, rows, par: answer.pushes, error: answer.limit ? 'tooHard' : 'noRoute', text };
+  }
+  function importRoom(code) {
+    const match=typeof code==='string' && /^CAT1-([A-Za-z0-9+/]{34}==)(?:-([ULRD]{1,20000}))?$/.exec(code.trim());
+    if(!match)return {error:'invalid'};
+    const text=atob(match[1]);
+    if(btoa(text)!==match[1])return {error:'invalid'};
+    const room=custom(text);
+    if(!room?.par)return {error:room?.error||'invalid'};
+    const route=match[2],result=route&&replay(parse(room.rows),route);
+    if(route&&(!result.won||api.serialize(result)!==route))return {error:'invalid'};
+    return {room,rival:result?{id:room.id,pushes:result.pushes}:null};
+  }
+  const api = Object.freeze({ pattern, custom, importRoom, landing, solve, risks, DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable, walkPath,
     serialize: state => state.history.map(step => LETTERS[step.direction]).join(''),
     placed: state => state.boxes.filter(position => state.level.goals.has(position)).length
   });

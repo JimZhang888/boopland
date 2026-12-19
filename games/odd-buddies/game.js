@@ -63,10 +63,17 @@
     }
     let odd=rand(count)
     if(odd===last)odd=(odd+1+rand(count-1))%count
-    return {a,key,common:{...base,[key]:x},different:{...base,[key]:y},odd,count}
+    // In the last two pages a second recurring style shares the same
+    // feature. Exactly one style appears once, even after a reload.
+    let group=[];
+    if(!timed&&page>=10&&index>=3){
+      const pool=Array.from({length:count},(_,i)=>i).filter(i=>i!==odd);
+      while(group.length<7)group.push(pool.splice(rand(pool.length),1)[0]);
+    }
+    return {a,key,group,common:{...base,[key]:x},different:{...base,[key]:y},odd,count}
   }
   const storeKey='boopland.odd-buddies.v1'
-  const blank=()=>({page:0,index:0,stars:Array(12).fill(0),perfect:true,best:0,chain:0,question:null})
+  const blank=()=>({page:0,index:0,stars:Array(12).fill(0),perfect:true,best:0,chain:0,first:0,question:null})
   let memoryOnly=false
   function load(){
     try{
@@ -82,6 +89,7 @@
           ![x,y].includes(q.common?.[key])||![x,y].includes(q.different?.[key])||
           q.common[key]===q.different[key])s.question=null
       }
+      if(!Number.isSafeInteger(s.first)||s.first<0)s.first=0
       return s
     }catch{return blank()}
   }
@@ -102,9 +110,12 @@
     let text
     if(message==='right'){
       text='✓ '+t(q.key)
-      if(timed&&run.streak>1)text+=' · '+t('streak',{n:run.streak})
+      const streak=timed?run.streak:state.first
+      if(streak>1)text+=' · '+t('streak',{n:streak})
       if(timed&&run.streak%5===0)text+='  '+t('plus')
     }else if(message==='hint')text=(clue===2?t('look')+' · ':'')+t(q.key)
+    else if(message==='ask'&&!timed&&q?.group?.length)text=t('unique')
+    else if(message==='ask'&&!timed&&state.first>1)text='★ '+t('streak',{n:state.first})
     else if(message==='ask'&&timed&&run.streak)text=t('streak',{n:run.streak})
     else text=t(message)
     $('#prompt').textContent=text
@@ -170,10 +181,16 @@
     }
     const restore=board.contains(document.activeElement)&&board.matches(":focus-within")&&document.activeElement.matches(":focus-visible")
     images=[q.common,q.different].map(s=>Sketch.paint(q.a,s))
+    const group=new Set(Array.isArray(q.group)?q.group:[])
+    if(group.size!==7||group.has(q.odd)||[...group].some(i=>!Number.isInteger(i)||i<0||i>=q.count))group.clear()
+    if(group.size){
+      const third=[0,1,2,3].find(v=>v!==q.common[q.key]&&v!==q.different[q.key])
+      images.push(Sketch.paint(q.a,{...q.common,[q.key]:third}))
+    }
     tiles=Array.from({length:q.count},(_,i)=>{
       const b=document.createElement('button'),canvas=document.createElement('canvas')
       canvas.width=canvas.height=images[0].width
-      canvas.getContext('2d').drawImage(images[Number(i===q.odd)],0,0)
+      canvas.getContext('2d').drawImage(images[group.has(i)?2:Number(i===q.odd)],0,0)
       b.className='tile'
       b.append(canvas)
       b.addEventListener('click',()=>choose(i))
@@ -215,7 +232,7 @@
         prompt('lost',850)
         updateClock()
       }else{
-        state.perfect=false;save()
+        state.perfect=false;state.first=0;q.assisted=true;save()
         prompt('miss',900)
       }
       return
@@ -230,6 +247,7 @@
       paintTime()
       $('#run b').textContent=run.score
     }else{
+      state.first=q.assisted?0:state.first+1
       $('#prints .now').setAttribute('class','done')
       state.question=null
       if(state.index===5){
@@ -250,7 +268,7 @@
   }
   $('#hint').onclick=()=>{
     if(phase!=='play'||timed)return
-    state.perfect=false;save()
+    state.perfect=false;state.first=0;q.assisted=true;save()
     clue=Math.min(2,clue+1)
     prompt('hint')
     if(clue===2)reveal()
@@ -438,6 +456,7 @@
         pic.append(sticker(result.page,result.perfect))
         const p=document.createElement('strong')
         p.textContent='✓ 6 / 6'
+        if(state.first>1)line('streak',state.first)
         if(result.perfect)p.insertAdjacentHTML('beforeend',' '+icon('spark'))
         else line('perfect')
         desc.prepend(p)

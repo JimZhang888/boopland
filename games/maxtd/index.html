@@ -13,12 +13,12 @@
 <body>
   <link rel="stylesheet" href="../../assets/game-paper.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="h5.css">
+  <link rel="stylesheet" href="h5.css?v=25cb9af95ffc">
   <script src="../../i18n.js" defer></script>
-  <script src="engine.js" defer></script>
+  <script src="engine.js?v=92eaf8d5ba98" defer></script>
   <script src="art.js" defer></script>
   <script src="i18n.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=4a4b4603c9b6" defer></script>
   <div class="app-shell">
     <header class="masthead">
       <a id="back-link" href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back">返回大厅</span></a>
@@ -68,6 +68,8 @@
     <div class="dialog-head"><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
     <button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button></div>
     <div class="plan-art" data-drawing="wall"></div><span class="tiny-label" data-i18n="maxtd.tools"></span><h2 data-i18n="maxtd.planningTitle"></h2>
+    <label class="planning-option"><input id="tactical" type="checkbox"><span id="tactical-title"></span></label>
+    <p id="formation-note"></p>
     <p id="planning-intel"></p>
     <label class="planning-option"><input id="planning-mode" type="checkbox"><span data-i18n="maxtd.planningToggle"></span></label>
     <p data-i18n="maxtd.planningDescription"></p>

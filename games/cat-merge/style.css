@@ -32,3 +32,12 @@ h1{min-width:0;white-space:normal;text-align:center}h1>span{overflow-wrap:anywhe
 @media(max-height:740px){.kitten-portrait{max-width:176px}.left-margin h2{margin-top:12px}.left-margin p{margin:9px 0}.pencil-line{margin:15px 0 10px}}
 @media(max-height:480px){.welcome-cat{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+#paws:not([hidden]){display:flex;gap:4px}
+#paws button{background:#e4ecd8;color:#375044;font-size:22px;min-width:44px;min-height:44px;border:1px solid #96a385;border-radius:12px}
+#paws button:disabled{opacity:.48}
+.controls:has(#paws:not([hidden])){gap:4px}
+.controls:has(#paws:not([hidden])) .drop-button{min-width:62px;padding:5px}
+#end-clip{position:absolute;top:5px;right:5px;z-index:4;min-height:40px;padding:5px 10px}
+#paw-start,#replay,#repeat{display:block;margin:4px auto 0;font-size:14px;min-height:38px;color:#3d654e}
+#paw-start[hidden],#replay[hidden],#repeat[hidden],#end-clip[hidden]{display:none}

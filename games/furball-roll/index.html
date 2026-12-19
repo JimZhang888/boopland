@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="furball-roll">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf5e8" />
+    <title data-i18n="title">猫毛滚滚</title>
+    <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+    <script defer src="../../analytics.js"></script>
+    <link rel="preload" href="../../assets/joy-play/sprites.webp" as="image" />
+    <link rel="icon" href="cover.webp" />
+  </head>
+  <body>
+    <link rel="stylesheet" href="../../assets/joy-play/play.css?v=9b959c0b15c7" />
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back"
+        ><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12h16" /></svg
+        ><span data-i18n="common.back"></span
+      ></a>
+      <h1 data-i18n="title">猫毛滚滚</h1>
+      <nav>
+        <button id="sound">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 4 5 9H2v6h3l6 5Z" />
+            <path id="wave" />
+          </svg>
+        </button>
+        <button id="help" data-i18n-label="help" data-i18n-title="help">?</button>
+        <button id="pause" data-i18n-label="pause" data-i18n-title="pause">
+          <svg viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14M16 5v14" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <aside id="stats">
+        <canvas id="badge" width="360" height="250" aria-hidden="true"></canvas>
+        <div id="total"><small data-i18n="score"></small><b id="score">0</b></div>
+        <div id="record"><small data-i18n="best"></small><b id="best">0</b></div>
+        <div id="stock"><small data-i18n="stock"></small><b id="left"></b></div>
+        <div id="meter">
+          <div id="track"></div>
+          <div id="stars"></div>
+        </div>
+      </aside>
+      <section id="stage">
+        <canvas id="play" width="840" height="1080" data-i18n-label="hint" tabindex="0"></canvas>
+      </section>
+      <aside id="tips">
+        <h2 data-i18n="help"></h2>
+        <strong data-i18n="hint"></strong>
+        <p data-i18n="rules"></p>
+        <div id="levels"></div>
+      </aside>
+      <footer>
+        <button id="book" data-i18n-label="book" data-i18n-title="book">
+          <svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" /></svg
+          ><span id="round"></span>
+        </button>
+        <span id="hint" data-i18n="hint"></span>
+        <button id="restart" data-i18n-label="retry" data-i18n-title="retry">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg>
+        </button>
+      </footer>
+    </main>
+    <div id="overlay" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="message" id="sheet">
+        <canvas id="stamp" width="360" height="250" aria-hidden="true"></canvas>
+        <h2 id="message"></h2>
+        <div id="detail"></div>
+        <div id="actions"></div>
+      </section>
+    </div>
+    <script src="../../i18n.js"></script>
+    <script src="../../assets/joy-play/play.js?v=70e9ea54efa4"></script>
+    <script src="words.js?v=b65488d2f446"></script>
+    <script src="game.js?v=dc17c4898d10"></script>
+  </body>
+</html>

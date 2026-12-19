@@ -232,3 +232,15 @@ dialog::backdrop { background: #48493a66; }
   .tile.removing { opacity: 0; }
   .particle, .floating-score { display: none; }
 }
+
+#picnic{min-height:30px;max-width:73%;line-height:1.15;background:#fff6dc;border-color:#b58b57;color:#754428}
+#picnic.ready{background:#4d7059;color:white}
+#board .tile[data-cover] .animal{box-shadow:inset 0 0 0 2px #bb7339;background:#f7d59399}
+#board .tile[data-cover="ice"] .animal{box-shadow:inset 0 0 0 2px #5796ae;background:#a0ddea88}
+#board .tile[data-cover="crate"] .animal{border:3px double #90542f;background:#eeb17480}
+#board .tile[data-layer]::before,#board .tile[data-power]::after{position:absolute;z-index:2;font:bold clamp(10px,2vmin,16px)/1.1 Georgia,serif;border-radius:50%;padding:1px 3px;pointer-events:none}
+#board .tile[data-layer]::before{content:attr(data-layer);left:0;top:0;color:#fff;background:#426b7f}
+#board .tile[data-power]::after{content:attr(data-power);right:0;bottom:1px;border:1px solid #fff9e8;color:#fff;background:#9a4339}
+#board .tile[data-power="★"] .animal{background:conic-gradient(#ed9993,#f7d891,#a0cb93,#8bbecf,#d1a2d7,#ed9993)}
+#chapter-picks:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px auto}
+#chapter-picks button{padding:6px;min-height:44px;border:1px solid #c6b89c;border-radius:7px;background:#fff5da;color:#65442e}

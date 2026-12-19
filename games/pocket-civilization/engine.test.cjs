@@ -380,7 +380,7 @@ test('all eight localizations contain the same 239 keys and interpolation variab
 
 test('static entry references local existing scripts/styles and only this game assets',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-  for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){assert(!/^https?:/.test(match[1]));assert(fs.existsSync(path.resolve(__dirname,match[1])));}
+  for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){assert(!/^https?:/.test(match[1]));assert(fs.existsSync(path.resolve(__dirname,match[1].split(/[?#]/)[0])));}
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);
   assert.equal((html.match(/src="\.\.\/\.\.\/i18n.js"/g)||[]).length,1);
   for(const match of html.matchAll(/data-i18n(?:-label|-title)?="pocketCiv\.([^"]+)"/g))assert(locales.en[match[1]],match[1]);

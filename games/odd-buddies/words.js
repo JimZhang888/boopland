@@ -35,6 +35,7 @@
     clear:'找齐啦！|All found!|全部見つけた！|다 찾았어요!|Tous trouvés !|Alle gefunden!|¡Todos encontrados!|Achou todos!',
     over:'时间到！|Time’s up!|時間切れ！|시간 끝!|Temps écoulé !|Zeit vorbei!|¡Tiempo!|Tempo esgotado!',
     record:'新纪录！|New record!|新記録！|신기록!|Nouveau record !|Neuer Rekord!|¡Nuevo récord!|Novo recorde!',
+    unique:'找出只出现一次的细节|Find the detail that appears only once|一つだけの特徴を探そう|한 번만 나오는 특징을 찾아요|Trouve le détail unique|Finde das einmalige Detail|Busca el detalle que no se repite|Ache o detalhe que só aparece uma vez',
     streak:'{n} 连胜|{n} in a row|{n} 連続|{n}연속|Série de {n}|{n} in Folge|Racha de {n}|{n} em sequência',
     top:'最高连胜 {n}|Best streak {n}|最高 {n} 連続|최고 {n}연속|Meilleure série {n}|Beste Serie {n}|Mejor racha {n}|Melhor sequência {n}',
     best:'最佳 {n}|Best {n}|ベスト {n}|최고 {n}|Record {n}|Rekord {n}|Récord {n}|Recorde {n}',

@@ -1,5 +1,17 @@
 (() => {
   'use strict';
+  const extraText = {
+    trip: ["旅行衣箱","Travel trunk","旅のトランク","여행 가방","Valise de voyage","Reisekoffer","Maleta de viaje","Mala de viagem"],
+    pack: ["点单品取出，再从列表补齐 8 件。带鞋和连衣裙或上下装。出发后只能重复搭配箱内衣物。","Tap to remove, then pack 8 items including shoes and a dress or separates. Reuse only these pieces on the road.","タップで外し、靴とワンピースか上下を含む8点を選択。旅行中はこの8点を着回します。","눌러 빼고 신발과 원피스 또는 상하의를 포함해 8개를 담으세요. 여행 중에는 이 옷만 입습니다.","Retirez au toucher. Prenez 8 pièces dont chaussures et robe ou haut et bas. Réutilisez-les en voyage.","Antippen zum Entfernen. Packe 8 Teile mit Schuhen und Kleid oder Ober- und Unterteil. Nur diese sind unterwegs verfügbar.","Toca para quitar. Lleva 8 prendas con zapatos y vestido o conjunto. Reutiliza solo esas prendas.","Toque para tirar. Leve 8 peças com sapatos e vestido ou conjunto. Use apenas essas peças na viagem."],
+    depart: ["出发","Depart","出発","출발","Partir","Los","Salir","Partir"],
+    repack: ["重新装箱","Repack","詰め直す","다시 싸기","Refaire","Neu packen","Rehacer","Refazer"],
+    confirm: ["重新装箱会清空本次三套搭配，保留最高分。继续吗？","Clear these three looks and keep your best score?","最高点を残して3コーデを消しますか？","최고점을 남기고 세 코디를 지울까요?","Effacer les trois tenues en gardant le record ?","Drei Looks löschen und Bestwert behalten?","¿Borrar los tres conjuntos y guardar el récord?","Apagar os três looks e manter o recorde?"],
+    print: ["三联明信片","Triptych","三連ポストカード","세 장 엽서","Carte triptyque","Dreierkarte","Tríptico","Tríptico"]
+  };
+  BooplandI18n.register('paper-wardrobePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('paper-wardrobePlus.' + key, args);
+
   const E=window.PaperWardrobe,A=window.WardrobeArt,I=window.BooplandI18n;
   const $=id=>document.getElementById(id),t=(key,values)=>I.t('wardrobe.'+key,values),name=id=>t('item_'+id),taskName=id=>t('task_'+id);
   const storageKey='boopland-paper-wardrobe-v1';
@@ -205,13 +217,80 @@
       <p class="series-total">${done?'✓ '+escape(t('seriesDone'))+' · ':''}${total} / 300</p>
       <small>${escape(t('seriesHelp'))}</small>`,{type:'series',day:series.day});
   }
+  const tripKey=storageKey+'-trip';
+  let trip,stop=0,tripURL;
+  try{trip=E.suitcase(state,JSON.parse(localStorage.getItem(tripKey)));}
+  catch{trip=E.suitcase(state);}
+  function saveTrip(){
+    try{localStorage.setItem(tripKey,JSON.stringify(trip));}catch{storageOK=false;}
+  }
+  function showTrip(){
+    const {ids,started,looks,best}=trip, task=E.tripTasks[stop];
+    const pieces=ids.map(id=>{
+      const worn=started && looks[stop][E.byId[id].slot]===id;
+      const separates=['top','bottom'].map(slot=>ids.some(i=>E.byId[i].slot===slot));
+      const blocked=started && ['top','bottom'].includes(E.byId[id].slot) && !separates.every(Boolean);
+      return `<button data-pack="${id}" aria-pressed="${worn}" ${blocked?'disabled':''}>${A.thumbnail(E.byId[id])}<span>${started?(worn?'✓ ':''):'− '}${escape(name(id))}</span></button>`;
+    }).join('');
+    const scores=E.tripTasks.map((t,i)=>started?E.evaluate(looks[i],t).score:0);
+    const route=E.tripTasks.map((t,i)=>`<button data-stop="${i}" aria-pressed="${i===stop}">${escape(taskName(t.id))}${started?' · '+scores[i]:''}</button>`).join('');
+    const options=E.travelItems(state).filter(i=>!ids.includes(i.id)).map(i=>`<option value="${i.id}">${escape(name(i.id))}</option>`).join('');
+    const grid=`<div class="trip-grid">${pieces}</div>`;
+    let main;
+    if(!started){
+      main=`<p>${escape(plus('pack'))}</p><div class="trip-controls">
+        <select id="pack-item" aria-label="${escape(plus('trip'))}" ${ids.length===8?'disabled':''}><option value="">+ ${ids.length} / 8</option>${options}</select>
+        <button class="primary" data-depart ${E.canPack(ids)?'':'disabled'}>${escape(plus('depart'))} →</button></div>${grid}`;
+    } else {
+      const total=scores.reduce((s,n)=>s+n,0);
+      const result=E.evaluate(looks[stop],task);
+      const rows=result.rows.map(r=>`<span>${escape(t(r.key))} ${r.points}/${r.max}</span>`).join(' · ');
+      main=`<div class="trip-fitting"><div>${A.render(looks[stop])}</div><div><div class="trip-scores">${rows}</div>${grid}</div></div>
+        <div class="trip-controls"><button data-repack>${escape(plus('repack'))}</button>
+        <button class="primary" data-print-trip ${exportPending?'disabled':''}>${escape(plus('print'))} · ${total}/300</button></div>`;
+    }
+    openModal(plus('trip')+' · ★ '+best,`<div class="trip-stops">${route}</div><p>${escape(t('task_'+task.id+'Desc'))}</p>${main}`,{type:'trip'});
+    const select=$('pack-item');
+    if(select)select.onchange=()=>{
+      if(select.value && ids.length<8){ids.push(select.value);saveTrip();showTrip();}
+    };
+  }
+  async function printTrip(){
+    if(exportPending)return;
+    const lang=I.language;
+    const looks=trip.looks.map(o=>({...o}));
+    exportPending=true;
+    $('dialog-content').querySelector('[data-print-trip]').disabled=true;
+    try{
+      const canvas=document.createElement('canvas');canvas.width=2340;canvas.height=1080;
+      const ctx=canvas.getContext('2d');
+      let total=0;
+      for(const [i,task] of E.tripTasks.entries()){
+        const score=E.evaluate(looks[i],task).score;
+        total+=score;
+        const svg=A.render(looks[i],{postcard:true,title:plus('trip'),caption:taskName(task.id),date:score+' / 100'});
+        const src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+        try{
+          const img=new Image();img.src=src;await img.decode();ctx.drawImage(img,i*780,0,780,1080);
+        } finally{URL.revokeObjectURL(src);}
+      }
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob)throw Error('PNG');
+      if(modal?.type!=='trip'||lang!==I.language)return;
+      trip.best=Math.max(trip.best,total);saveTrip();
+      if(tripURL)URL.revokeObjectURL(tripURL);
+      tripURL=URL.createObjectURL(blob);
+      openModal(plus('print')+' · '+total+'/300',`<img class="trip-print" alt="${escape(plus('print'))}" src="${tripURL}"><div class="trip-controls"><button data-trip>← ${escape(plus('trip'))}</button><a class="primary export-link" download="paper-wardrobe-trip.png" href="${tripURL}">↓ ${escape(t('download'))}</a></div>`,{type:'tripPrint'});
+    }catch{status('exportError');}
+    finally{exportPending=false;if(modal?.type==='trip')showTrip();}
+  }
   function showTasks(mode){
     const list=E.tasks.filter(task=>task.type===mode);
     const cards=list.map(task=>`<button class="task-card" data-task="${task.id}">
       ${A.thumbnail(E.byId[task.background])}<span><b>${escape(taskName(task.id))}</b>
       <small>${escape(t('task_'+task.id+'Desc'))}</small><small>${escape(t('reward',{name:name(task.reward)}))}</small></span>
       <strong>${state.scores[task.id]>=75?'✓ ':''}${state.scores[task.id]??'↗'}</strong></button>`).join('');
-    openModal(t(mode==='order'?'chooseOrder':'chooseTitle'),`${mode==='challenge'?seriesCard():''}<p>${escape(t('taskHint'))}</p><div class="task-list">${cards}</div>`,{type:'tasks',mode});
+    openModal(t(mode==='order'?'chooseOrder':'chooseTitle'),`${mode==='challenge'?`<button class="primary trip-start" data-trip>${escape(plus('trip'))} · 8 ↗</button>`+seriesCard():''}<p>${escape(t('taskHint'))}</p><div class="task-list">${cards}</div>`,{type:'tasks',mode});
   }
   function saveOutfit(replaceIndex=null){
     const result=E.saveLook(state,replaceIndex);
@@ -386,6 +465,31 @@
   $('dialog').addEventListener('close',()=>{if(!$('dialog').open)modal=null;});
   $('dialog').addEventListener('click',event=>{if(event.target===$('dialog')){const rect=$('dialog').getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeModal();}});
   $('dialog-content').addEventListener('click',event=>{
+    if(event.target.closest('[data-trip]'))return showTrip();
+    if(modal?.type==='trip'){
+      if(exportPending)return;
+      const b=event.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-print-trip'))return printTrip();
+      if(b.dataset.stop!=null)stop=Number(b.dataset.stop);
+      else if(b.dataset.pack){
+        const id=b.dataset.pack,slot=E.byId[id].slot;
+        if(!trip.started)trip.ids=trip.ids.filter(i=>i!==id);
+        else{
+          const worn=trip.looks[stop];
+          const chosen=trip.ids.filter(i=>i!==id && worn[E.byId[i].slot]===i &&
+            !(E.byId[i].slot==='dress' && ['top','bottom'].includes(slot)));
+          if(worn[slot]!==id || ['shoes','top','bottom'].includes(slot))chosen.push(id);
+          trip.looks[stop]=E.tripLook(trip.ids,chosen,E.tripTasks[stop],worn);
+        }
+      }else if(b.hasAttribute('data-depart')){
+        stop=0;trip=E.suitcase(state,{...trip,started:true});
+      }else if(b.hasAttribute('data-repack')){
+        if(!confirm(plus('confirm')))return;
+        trip=E.suitcase(state,{...trip,started:false});
+      }
+      saveTrip();return showTrip();
+    }
     if(event.target.closest('[data-series]'))return showSeries();
     const round=event.target.closest('[data-round]');
     if(round){
@@ -433,6 +537,7 @@
       case 'zoom':showZoom();break;
       case 'help':showHelp();break;
       case 'album':showAlbum(modal.replacing);break;
+      case 'trip':case 'tripPrint':showTrip();break;
       case 'tasks':showTasks(modal.mode);break;
       case 'series':showSeries();break;
       case 'locked':showLocked(modal.id);break;

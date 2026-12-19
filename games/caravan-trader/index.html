@@ -10,13 +10,13 @@
 </head>
 <body>
   <link rel="stylesheet" href="./style.css?v=illustrated-markets">
-  <link rel="stylesheet" href="./atelier.css?v=cover-20261212">
+  <link rel="stylesheet" href="./atelier.css?v=22b6981bcb49">
   <link rel="stylesheet" href="../../assets/game-paper.css">
   <script src="../../i18n.js"></script>
-  <script defer src="./engine.js"></script>
+  <script defer src="./engine.js?v=36912f2d3e10"></script>
   <script defer src="./locales.js?v=towns-20261212"></script>
   <script defer src="./art.js?v=map-journal-20261212"></script>
-  <script defer src="./app.js?v=map-journal-20261212"></script>
+  <script defer src="./app.js?v=da2710583180"></script>
   <div class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
@@ -101,7 +101,7 @@
         </div>
       </section>
       <section id="caravan" class="pane caravan-pane" hidden>
-        <div class="service-nav"><button data-service="orders" aria-pressed="true" data-i18n="caravan.orders">委托订单</button><button data-service="upgrades" aria-pressed="false" data-i18n="caravan.upgrades">车队升级</button></div>
+        <div class="service-nav"><button id="relay" hidden></button><button data-service="orders" aria-pressed="true" data-i18n="caravan.orders">委托订单</button><button data-service="upgrades" aria-pressed="false" data-i18n="caravan.upgrades">车队升级</button></div>
         <div id="orders-list" class="service-list"></div>
         <div id="upgrades-list" class="service-list" hidden></div>
         <p id="service-hint" class="hint"></p>

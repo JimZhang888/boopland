@@ -392,3 +392,6 @@ dialog button:focus-visible{outline-offset:-2px}
   .pages button>span:last-child{display:inline}
   .pages button{padding-inline:6px}
 }
+
+.fix-list summary{cursor:pointer;min-height:44px;line-height:1.5;padding:12px}
+.fix-list button{min-height:44px;padding:6px;color:#465842;background:#f6eedc}

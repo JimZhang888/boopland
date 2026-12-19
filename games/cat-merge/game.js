@@ -1,10 +1,24 @@
 (() => {
   'use strict';
+  const extraText = {
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico"],
+    paw: ["猫爪挑战","Paw challenge","肉球チャレンジ","냥발 도전","Défi patte","Pfotenmodus","Reto patita","Desafio da pata"],
+    replay: ["最佳连锁回放","Best chain","連鎖再生","최고 연쇄","Revoir la série","Beste Kette","Ver cadena","Ver sequência"],
+    again: ["同序再试","Same drops","同じ順で再挑戦","같은 순서","Même ordre","Gleiche Folge","Mismo orden","Mesma ordem"],
+    charge: ["合到 5 级或一投两合充能","Lv.5 or double merge to charge","Lv.5か1投2合成で充電","5단계 또는 한 번에 두 합체","Niv. 5 ou double fusion","Stufe 5 oder Doppelfusion","Nivel 5 o fusión doble","Nível 5 ou fusão dupla"],
+    ready: ["瞄准箱中猫，按箭头轻推","Aim at a cat, tap ← →","猫を狙い矢印で押す","조준 후 화살표로 밀기","Visez puis ← →","Zielen, dann ← →","Apunta y pulsa ← →","Mire e toque ← →"]
+  };
+  BooplandI18n.register('cat-mergePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('cat-mergePlus.' + key, args);
+
   const E = window.CatMerge, A = window.CatMergeArt;
   const $ = id => document.getElementById(id), canvas = $('game'), ctx = canvas.getContext('2d');
   const t = (key, values) => BooplandI18n.t('catMerge.' + key, values);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const game = E.createGame(), keys = new Set(), growth = [];
+  let pawMode=false,seed=0,clip=null,frames=[],highlight=[],longest=0,until=0,lastSnap=-1;
+  const bestKey=()=>pawMode?'boopland-cat-merge-paw-best':'boopland-cat-merge-best';
   let best = readBest(), startBest = best, sound = read('boopland-cat-merge-sound') === 'on';
   let audio = null, aim = E.WIDTH / 2, pointer = null, raf = 0, last = 0, clock = 0;
   let particles = [], rings = [], labels = [], feedback = null, feedbackTime = 0;
@@ -12,7 +26,7 @@
 
   function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function write(key, value) { try { localStorage.setItem(key, String(value)); } catch { /* Play works without storage. */ } }
-  function readBest() { const n = Number(read('boopland-cat-merge-best')); return Number.isSafeInteger(n) && n >= 0 ? n : 0; }
+  function readBest() { const n = Number(read(bestKey())); return Number.isSafeInteger(n) && n >= 0 ? n : 0; }
   function setText(id, value) { const text = String(value); if ($(id).textContent !== text) $(id).textContent = text; }
 
   function unlockAudio() {
@@ -66,7 +80,7 @@
   function updateUI(force = false) {
     const mode = game.mode, cooling = game.cooldown > 0;
     const warning = game.danger > .08 ? Math.max(1, Math.ceil(E.DANGER_TIME - game.danger)) : 0;
-    const signature = [mode, game.score, best, game.highest, game.current, game.next, cooling, warning, sound, BooplandI18n.language].join('|');
+    const signature = [mode, game.charge, pawMode, !!highlight.length, !!clip, game.score, best, game.highest, game.current, game.next, cooling, warning, sound, BooplandI18n.language].join('|');
     if (!force && signature === uiSignature) return;
     uiSignature = signature;
     setText('score', game.score); setText('best', best);
@@ -78,7 +92,18 @@
       const label = t('levelLabel', { level: level + 1 });
       item.setAttribute('aria-label', label); item.title = label;
     });
-    $('overlay').hidden = mode === 'playing';
+    $('overlay').hidden = mode === 'playing'||!!clip;
+    $('end-clip').hidden=!clip;setText('end-clip',t('pause')+' ×');
+    $('replay').hidden=!highlight.length||mode==='playing';
+    $('repeat').hidden=mode!=='over';
+    $('paw-start').hidden=mode==='paused';
+    setText('repeat',plus('again'));setText('replay',plus('replay')+' ×'+longest);
+    setText('paw-start',pawMode?plus('classic'):plus('paw'));
+    $('paws').hidden=!pawMode||mode!=='playing';
+    for(const dir of ['left','right']){
+      const b=$('paw-'+dir);b.disabled=!game.charge;
+      b.setAttribute('aria-label',plus('paw')+' '+b.textContent);
+    }
     $('pause').disabled = !['playing', 'paused'].includes(mode);
     $('pause').setAttribute('aria-label', t(mode === 'paused' ? 'resume' : 'pause'));
     $('pause-mark').setAttribute('d', mode === 'paused' ? 'm8 5 11 7-11 7Z' : 'M8 5v14M16 5v14');
@@ -89,6 +114,7 @@
     $('drop').disabled = mode === 'playing' && cooling;
     const hint = mode === 'playing' ? warning ? 'danger' : cooling ? 'cooldown' : 'playingHint' : { ready: 'readyHint', paused: 'pausedHint', over: 'overHint' }[mode];
     setText('status', t(hint, { seconds: warning }));
+    if(pawMode&&mode==='playing'&&!warning)setText('status',game.charge?plus('ready'):plus('charge'));
     $('stage').classList.toggle('is-danger', warning > 0);
     setText('overlay-title', t({ ready: 'name', paused: 'paused', over: 'over', playing: 'name' }[mode]));
     setText('overlay-copy', t(mode === 'ready' ? 'intro' : mode === 'paused' ? 'pauseCopy' : game.score > startBest ? 'newBest' : 'overCopy'));
@@ -116,8 +142,23 @@
   }
   function flash(key, values = {}) { feedback = { key, values }; feedbackTime = 1.5; refreshFeedback(); }
 
-  function start() {
+  function snapshot() {
+    if(game.time-lastSnap<1/15)return;
+    lastSnap=game.time;
+    frames.push(game.cats.map(c=>[c.x,c.y,c.r,c.level,c.angle]));
+    if(frames.length>60)frames.shift();
+    if(game.bestCombo>longest){
+      longest=game.bestCombo;highlight=frames.slice();until=game.time+.7;
+    }else if(game.time<until)highlight.push(frames.at(-1));
+  }
+  function stopClip(){clip=null;updateUI(true);render();}
+  function start(repeat=false) {
+    if(repeat!==true)seed=Math.floor(Math.random()*4294967296);
+    let value=seed;
+    game.random=()=>((value=(Math.imul(value,1664525)+1013904223)>>>0)/4294967296);
+    clip=null;frames=[];highlight=[];longest=0;until=0;lastSnap=-1;
     unlockAudio(); best = Math.max(best, readBest()); startBest = best; E.start(game);
+    game.paws=pawMode;game.charge=0;game.unlockedPaw=false;game.dropMerges=0;
     aim = E.WIDTH / 2; pointer = null; keys.clear(); particles = []; rings = []; labels = [];
     feedback = null; feedbackTime = 0; updateUI(true); canvas.focus({ preventScroll: true }); wake();
   }
@@ -127,6 +168,7 @@
     audio?.suspend().catch(() => {}); updateUI(true); render();
   }
   function resume() {
+    if(clip){stopClip();return;}
     if ($('help-dialog').open || !E.resume(game)) return;
     unlockAudio(); updateUI(true); canvas.focus({ preventScroll: true }); wake();
   }
@@ -135,6 +177,7 @@
     unlockAudio(); E.drop(game, aim); aim = E.aimX(game, aim); handleEvents(); updateUI(); wake();
   }
   function act() {
+    if(clip){stopClip();return;}
     if ($('help-dialog').open) return;
     if (game.mode === 'ready' || game.mode === 'over') start();
     else if (game.mode === 'paused') resume();
@@ -157,7 +200,7 @@
             particles.push({ x: event.x, y: event.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 40, age: 0, color: A.colors[event.level] });
           }
         }
-        if (game.score > best) { best = game.score; write('boopland-cat-merge-best', best); }
+        if (game.score > best) { best = game.score; write(bestKey(), best); }
       }
       if (event.type === 'over') {
         keys.clear(); pointer = null; tone('over'); updateUI(true); $('overlay-action').focus({ preventScroll: true });
@@ -266,6 +309,11 @@
     ctx.setTransform(canvas.width / E.WIDTH,0,0,canvas.height / E.HEIGHT,0,0);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     backdrop();
+    if(clip){
+      const index=Math.min(highlight.length-1,Math.floor(clip.elapsed*12));
+      for(const point of highlight[index])A.cat(ctx,...point);
+      return;
+    }
     if (game.mode === 'ready') {
       [[4,219,499,.1],[2,91,516,-.12],[1,350,524,.15],[0,145,526,0],[3,302,471,-.2],[0,191,436,-.2],[1,118,464,.25]].forEach(([level,x,y,angle])=>A.cat(ctx,x,y,E.RADII[level],level,angle));
     } else {
@@ -277,6 +325,14 @@
       }
     }
     if (game.mode === 'playing' || game.mode === 'ready') drawAim();
+    if(game.charge&&game.mode==='playing'){
+      const c=E.pawTarget(game,aim);
+      if(c){
+        ctx.beginPath();ctx.ellipse(c.x,c.y,c.rx+4,c.ry+4,0,0,Math.PI*2);
+        ctx.strokeStyle='#567349';ctx.lineWidth=3;ctx.stroke();
+        ctx.fillStyle='#365635';ctx.font='bold 22px Georgia';ctx.textAlign='center';ctx.fillText('↔',c.x,c.y-c.ry-6);
+      }
+    }
     for (const ring of rings) {
       ctx.globalAlpha = Math.max(0,1-ring.age/.5)*.5; ctx.strokeStyle = '#b2c19b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(ring.x,ring.y,ring.radius*(.6+ring.age*1.8),0,Math.PI*2); ctx.stroke();
@@ -297,11 +353,16 @@
   function frame(now) {
     raf = 0;
     const dt = Math.min(.05, Math.max(0,(now-last)/1000)); last = now;
+    if(clip){
+      clip.elapsed+=dt;
+      if(clip.elapsed>=highlight.length/12+.3){stopClip();return;}
+      render();if(!document.hidden)raf=requestAnimationFrame(frame);return;
+    }
     if (game.mode === 'playing' || game.mode === 'ready') {
       clock += dt;
       if (game.mode === 'playing') {
         aim = E.aimX(game, aim + ((keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0)) * dt * 270);
-        E.advance(game,dt); handleEvents();
+        E.advance(game,dt);snapshot(); handleEvents();
         for (const p of particles) { p.age += dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vy += dt*150; }
         particles = particles.filter(p=>p.age<.7);
         rings.forEach(r=>r.age+=dt); rings = rings.filter(r=>r.age<.5);
@@ -331,10 +392,23 @@
     if (pointer !== event.pointerId) return;
     point(event); pointer = null;
     if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    // Touch has no hover. Keep the aim when touching the pile with a charged paw.
+    const rect = canvas.getBoundingClientRect();
+    if (game.charge && event.pointerType !== 'mouse' && event.clientY > rect.top + rect.height * .25) return;
     place();
   });
   canvas.addEventListener('pointercancel', () => { pointer = null; });
   canvas.addEventListener('lostpointercapture', () => { pointer = null; });
+  $('paw-start').onclick=()=>{pawMode=!pawMode;best=readBest();start();};
+  $('repeat').onclick=()=>start(true);
+  $('replay').onclick=()=>{clip={elapsed:0};updateUI(true);wake();};
+  $('end-clip').onclick=stopClip;
+  function push(direction){
+    if(!E.nudge(game,aim,direction)){setText('status',plus('ready'));return;}
+    pointer=null;updateUI(true);canvas.focus({preventScroll:true});wake();
+  }
+  $('paw-left').onclick=()=>push(-1);
+  $('paw-right').onclick=()=>push(1);
   $('drop').addEventListener('click',act); $('overlay-action').addEventListener('click',act); $('restart').addEventListener('click',start);
   $('pause').addEventListener('click',()=>game.mode==='paused'?resume():pause());
   $('sound').addEventListener('click',()=>{
@@ -346,6 +420,8 @@
   $('help-dialog').addEventListener('close',()=>$('help').focus({preventScroll:true}));
   document.addEventListener('keydown',event=>{
     if($('help-dialog').open||event.ctrlKey||event.altKey||event.metaKey||event.target.closest('input,select,textarea'))return;
+    if(clip){if(event.key==='Escape')stopClip();return;}
+    if(game.charge&&!event.repeat&&['KeyA','KeyD'].includes(event.code)){push(event.code==='KeyA'?-1:1);return;}
     if(event.code==='ArrowLeft'||event.code==='ArrowRight'){
       if(game.mode==='playing'&&!event.target.closest('button,a')){event.preventDefault();keys.add(event.code);}return;
     }
@@ -359,12 +435,12 @@
   document.addEventListener('keyup',event=>keys.delete(event.code));
   window.addEventListener('blur',pause);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){pause();audio?.suspend().catch(()=>{});cancelAnimationFrame(raf);raf=0;}
+    if(document.hidden){if(clip)stopClip();pause();audio?.suspend().catch(()=>{});cancelAnimationFrame(raf);raf=0;}
     else wake();
   });
   window.addEventListener('pagehide',()=>{pause();cancelAnimationFrame(raf);raf=0;audio?.suspend().catch(()=>{});});
   window.addEventListener('pageshow',wake);
-  window.addEventListener('storage',event=>{if(event.key==='boopland-cat-merge-best'||event.key===null){best=Math.max(best,readBest());updateUI(true);}});
+  window.addEventListener('storage',event=>{if(event.key===bestKey()||event.key===null){best=Math.max(best,readBest());updateUI(true);}});
   window.addEventListener('boopland:languagechange',()=>{updateUI(true);render();});
   new ResizeObserver(resize).observe($('stage'));
   window.BooplandLoader?.waitFor(A.ready);

@@ -284,3 +284,7 @@ dialog[data-mode="levels"] { width:min(580px,calc(100vw - 20px)) }
   .board-heading:before { display:block; flex-basis:62px; margin-right:3px }
   .level-heading {flex:1}
 }
+
+.room-share{border-top:1px dashed #b7ae90;padding:6px 0;min-width:0}
+.room-share input{display:block;width:100%;min-width:0;box-sizing:border-box;color:#404833;background:#fffaf0;border:1px solid #afa88c;border-radius:6px;font-size:16px;padding:10px;margin:5px 0}
+.room-share button{min-height:44px;overflow-wrap:anywhere}

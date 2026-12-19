@@ -1,5 +1,17 @@
 (function () {
   'use strict';
+  const extraText = {
+    tactic: ["⚑ 战术挑战","⚑ Tactical waves","⚑ 戦術モード","⚑ 전술 도전","⚑ Défi tactique","⚑ Taktikmodus","⚑ Desafío táctico","⚑ Desafio tático"],
+    rule: ["开战前可选。第 3 波起交替穿插和领队阵，每 5 波大甲虫领队且生命 +50%。","Choose before battle. From wave 3, alternating formations. Every fifth wave, big beetles lead with +50% HP.","開戦前に選択。第3波から混成と先頭を交互に。5波ごとに大型が先頭でHP+50%。","전투 전 선택. 3파부터 교차와 선봉 교대. 5파마다 대형이 체력 +50%로 앞장섭니다.","Avant le combat. Dès la vague 3, formations alternées. Toutes les 5 vagues, les gros mènent avec +50 % de PV.","Vor dem Start wählen. Ab Welle 3 wechselnde Reihen. Jede 5. Welle führen große Käfer mit +50 % LP.","Elige antes de empezar. Desde la ola 3 alternan formaciones. Cada 5 olas, los grandes van delante con +50 % de vida.","Escolha antes de começar. Formações alternadas desde a onda 3. A cada 5 ondas, os grandes lideram com +50% de vida."],
+    line: ["纵队","Column","縦隊","종대","Colonne","Kolonne","Columna","Coluna"],
+    mixed: ["大小穿插","Mixed ranks","混成","혼합","Mixte","Gemischt","Mixta","Mista"],
+    vanguard: ["大甲虫领队","Big first","大型先頭","대형 선봉","Gros devant","Große zuerst","Grandes delante","Grandes à frente"],
+    elite: ["精英领队","Elite front","精鋭先頭","정예 선봉","Élite","Elitefront","Élite","Elite"]
+  };
+  BooplandI18n.register('maxtdPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('maxtdPlus.' + key, args);
+
   const { Game, TYPES, RULES, COLS, ROWS, ENTRY, EXIT, gridLine } = window.PaperTD;
   const Art = window.PaperArt;
   const i18n = window.BooplandI18n;
@@ -124,7 +136,7 @@
     if (!game.wave || (runRecorded && final)) return;
     best = Math.max(best, game.cleared);
     const existing = records.findIndex(r => r.id === runId);
-    const entry = { id: runId, wave: game.cleared, kills: game.kills, reached: game.wave, date: new Date().toISOString(), final };
+    const entry = { id: runId, tactical:game.tactical, wave: game.cleared, kills: game.kills, reached: game.wave, date: new Date().toISOString(), final };
     if (existing >= 0) records[existing] = entry; else records.push(entry);
     records.sort((a, b) => b.wave - a.wave || b.kills - a.kills); records = records.slice(0, 8);
     if (final) runRecorded = true;
@@ -167,6 +179,13 @@
   }
   $('help-btn').addEventListener('click', () => openDialog('help-dialog'));
   $('tools-btn').addEventListener('click', () => { saveBattle(); openDialog('tools-dialog'); });
+  $('tactical').onchange=()=>{
+    if(!game.wave){
+      game.tactical=$('tactical').checked;
+      if(game.tactical)game.autoWaves=false;
+      undoHistory.length=0; saveBattle(); updateUI(true);
+    }
+  };
   $('planning-mode').addEventListener('change', e => { game.autoWaves = !e.target.checked; saveBattle(); updateUI(true); });
   $('records-btn').addEventListener('click', () => { renderRecords(); openDialog('records-dialog'); });
   $('new-game-btn').addEventListener('click', () => { $('records-dialog').close(); openDialog('restart-dialog'); });
@@ -177,7 +196,7 @@
     $('record-best').textContent = pad(best);
     $('records-list').innerHTML = records.length ? records.map((r, i) => {
       let date = ''; try { date = locale.date(r.date); } catch {}
-      return `<div class="record-row"><span class="record-rank">${pad(i + 1)}</span><span>${tr('recordKills', { count: r.kills })} <small>· ${escapeHTML(date)}${r.id === runId && !r.final ? ' · ' + tr('recordCurrent') : ''}</small></span><strong>${tr('recordWaves', { wave: r.wave })}</strong></div>`;
+      return `<div class="record-row"><span class="record-rank">${pad(i + 1)}</span><span>${r.tactical?'⚑ ':''}${tr('recordKills', { count: r.kills })} <small>· ${escapeHTML(date)}${r.id === runId && !r.final ? ' · ' + tr('recordCurrent') : ''}</small></span><strong>${tr('recordWaves', { wave: r.wave })}</strong></div>`;
     }).join('') : `<p class="empty-records">${tr('noRecords')}</p>`;
     document.querySelector('.record-local').textContent = tr(storageAvailable ? 'recordsLocal' : 'recordsTemporary');
   }
@@ -284,16 +303,22 @@
   function updateUI(force = false) {
     const signature = [game.money, game.wave, game.cleared, game.lives, game.status, game.enemies.length, game.queue.length, paused, selectedType, selectedId, game.revision, best].join('|');
     if (!force && signature === uiSignature) return; uiSignature = signature;
+    $('tactical').checked=game.tactical;
+    $('tactical').disabled=game.wave>0;
+    $('tactical-title').textContent=plus('tactic');
+    $('formation-note').textContent=plus('rule');
     $('planning-mode').checked = !game.autoWaves;
     $('planning-mode').disabled = game.status === 'over';
     $('tools-btn').classList.toggle('planning-active', !game.autoWaves);
     const next = game.waveInfo(game.wave + 1);
     $('planning-intel').textContent = `${tr('nextWave')} · ${tr('waveNumber', { wave: next.wave })} · ${tr('smallCount', { count: next.small })}${next.big ? ' + ' + tr('bigCount', { count: next.big }) : ''} · HP ×${next.multiplier.toFixed(2)}`;
+    if(game.tactical)$('planning-intel').textContent+=' · '+plus(game.formation(next.wave));
     $('money-value').textContent = game.money; $('wave-value').textContent = pad(game.wave); $('lives-value').textContent = game.lives; $('best-value').textContent = pad(best);
     $('wave-hp').textContent = 'HP ×' + game.waveInfo(game.wave).multiplier.toFixed(2);
 
     const status = $('status-pill');
     status.textContent = tr(game.status === 'over' ? 'ended' : game.status === 'prep' ? 'prep' : paused ? 'paused' : 'fighting');
+    if (game.tactical && game.status==='prep' && game.wave>=2) status.textContent=plus(game.formation(game.wave+1));
     status.className = 'status-pill' + (game.status === 'wave' ? ' fighting' : game.status === 'over' ? ' ended' : '');
     if (paused) { clearTimeout(bannerTimer); $('wave-banner').hidden = true; }
     const waveBtn = $('wave-btn'), waveLabel = $('wave-button-label');
@@ -304,6 +329,7 @@
     const previewHP = game.wave ? ` <span class="preview-divider">/</span> <bdi>HP ×${info.multiplier.toFixed(2)}</bdi>` : '';
     $('wave-preview-label').textContent = tr(game.status === 'over' ? 'report' : game.status === 'wave' ? 'waveInProgress' : 'nextWave', { wave: pad(game.wave) });
     $('wave-preview').innerHTML = game.status === 'over' ? tr('reportSummary', { wave: game.cleared, kills: game.kills }) : game.status === 'wave' ? `<span class="enemy-marker"></span> ${tr('onField', { count: game.enemies.length })} <span class="preview-divider">/</span> ${tr('toSpawn', { count: game.queue.length })}` : `<span class="enemy-marker"></span> ${tr('smallCount', { count: info.small })}${info.big ? ' + ' + tr('bigCount', { count: info.big }) : ''}${previewHP}`;
+    if(game.tactical&&game.status!=='over')$('wave-preview-label').textContent=plus(game.formation(info.wave));
     document.querySelector('.wave-progress').classList.toggle('visible', game.status === 'wave');
     $('wave-progress-fill').style.width = `${game.totalInWave ? (game.totalInWave - game.queue.length - game.enemies.length) / game.totalInWave * 100 : 0}%`;
     document.body.classList.toggle('low-lives', game.lives <= 5);
@@ -528,7 +554,7 @@
     for (const event of game.drainEvents()) {
       sound(event.type);
       if (event.type === 'wave' && !paused) {
-        $('wave-banner-text').textContent = tr('waveNumber', { wave: pad(event.wave) });
+        $('wave-banner-text').textContent = tr('waveNumber', { wave: pad(event.wave) })+(game.tactical?' · '+plus(game.formation(event.wave)):'');
         $('wave-banner').hidden = false;
         clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { $('wave-banner').hidden = true; }, 1600);
       }

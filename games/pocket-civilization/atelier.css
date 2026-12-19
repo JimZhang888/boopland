@@ -140,3 +140,9 @@ dialog:has(.production-summary){width:min(810px,calc(100vw - 24px))}
 @media(max-width:400px) and (min-height:501px){
   .resource-icon{display:block;width:14px;height:14px}
 }
+
+.site-plan{display:grid;gap:9px;margin-top:12px}
+.site-plan .button-row{display:flex;flex-wrap:wrap;gap:5px}
+.site-plan button,#site-picker{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.site-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,25%);align-items:center;gap:8px;padding:9px;background:#f6edda;border-radius:8px;font-size:14px}
+.site-plan small{display:block;line-height:1.5;color:#525d4f}

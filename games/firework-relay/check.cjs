@@ -25,9 +25,11 @@ const url=process.env.RELAY_URL||pathToFileURL(__dirname+'/index.html').href+'?l
     const cleared=[];
     for(let i=0;i<36;i++){
      act('hint');
+     if(!document.querySelector('#instruction').textContent.includes('圈内'))break;
+     act('hint');
      board.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
      for(let n=0;n<350&&document.querySelector('#buttons [data-action=slow]');n++)advanceTime();
-     if(document.querySelector('#record').textContent!=='★★★')break;
+     if(document.querySelector('#record').textContent!=='★☆☆')break;
      cleared.push(document.querySelector('#level').textContent);
      if(i!==35)act('next');
     }
@@ -37,7 +39,7 @@ const url=process.env.RELAY_URL||pathToFileURL(__dirname+'/index.html').href+'?l
   assert.equal(wins.length,36);await p.reload();await p.waitForSelector('#levels');
   assert.equal(await p.textContent('#level'),'36/36');
   await p.locator('#levels').tap();
-  assert((await p.textContent('#content strong')).includes('108 / 108'));
+  assert((await p.textContent('#content strong')).includes('36 / 108'));
   assert.deepEqual(errors,[]);return;
  }
  await p.goto(url);await p.waitForTimeout(250);
@@ -66,8 +68,10 @@ const url=process.env.RELAY_URL||pathToFileURL(__dirname+'/index.html').href+'?l
  assert((await p.textContent('#instruction')).includes('4'));
  await tap('#levels');await point(20,24);await p.waitForTimeout(1900);
  assert((await p.textContent('#instruction')).includes('还差'));
+ await tap('#buttons [data-action=hint]');
+ assert((await p.textContent('#instruction')).includes('圈内'));
  await tap('#buttons [data-action=hint]');await p.locator('#board').focus();await p.keyboard.press('Enter');
- await p.waitForSelector('[data-action=next]');assert.equal(await p.textContent('#record'),'★★★');
+ await p.waitForSelector('[data-action=next]');assert.equal(await p.textContent('#record'),'★☆☆');
  await tap('#buttons [data-action=next]');await tap('#levels');await tap('#content [data-action=day]');
  assert.equal(await p.textContent('#level'),'今日');
  await tap('#help');await shot('guide');await tap('#close');

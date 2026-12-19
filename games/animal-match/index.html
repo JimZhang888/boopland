@@ -10,7 +10,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=picnic-1">
+  <link rel="stylesheet" href="./style.css?v=b8997412f2b8">
   <link rel="stylesheet" href="../../assets/game-paper.css">
   <div class="paper-texture" aria-hidden="true"></div>
   <div class="game-shell">
@@ -32,7 +32,7 @@
         </div>
       </aside>
       <section class="board-column" data-i18n-label="gameArea">
-        <div class="board-heading"><span class="level-tag"><i aria-hidden="true"></i><span id="level">第 01 关</span></span><span data-i18n="boardNote">小动物的纸上聚会</span></div>
+        <div class="board-heading"><span class="level-tag"><i aria-hidden="true"></i><span id="level">第 01 关</span></span><button id="picnic" class="level-tag" type="button"></button></div>
         <div class="board-slot" id="board-slot"><div class="board-frame" id="board-frame"><div id="board" class="board" role="group" data-i18n-label="board"></div><div id="effects" class="effects" aria-hidden="true"></div></div></div>
         <div class="status-line"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite"></p></div>
         <div class="tools">
@@ -43,7 +43,7 @@
       </section>
     </main>
   </div>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-paper"><button id="dialog-close" class="icon-button dialog-close" data-i18n-label="close">×</button><div id="dialog-art" aria-hidden="true"></div><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="friend-list" id="friend-list" hidden></div><ol id="rules" hidden><li data-i18n="ruleSwap"></li><li data-i18n="ruleScore"></li><li data-i18n="ruleGoal"></li><li data-i18n="ruleTools"></li><li data-i18n="ruleKeys"></li></ol><div id="result-stars" class="result-stars" aria-hidden="true" hidden></div><div class="dialog-buttons"><button id="dialog-primary" class="primary-button"></button><button id="dialog-secondary" class="secondary-button" hidden></button></div><a href="../../games.html" class="dialog-back" data-i18n="common.back">返回大厅</a></div></dialog>
-  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./art.js"></script><script src="./game.js"></script>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-paper"><button id="dialog-close" class="icon-button dialog-close" data-i18n-label="close">×</button><div id="dialog-art" aria-hidden="true"></div><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="friend-list" id="friend-list" hidden></div><ol id="rules" hidden><li data-i18n="ruleSwap"></li><li data-i18n="ruleScore"></li><li id="mission-help"></li><li id="special-help"></li><li data-i18n="ruleTools"></li><li data-i18n="ruleKeys"></li></ol><div id="result-stars" class="result-stars" aria-hidden="true" hidden></div><div id="chapter-picks" hidden></div><div class="dialog-buttons"><button id="dialog-primary" class="primary-button"></button><button id="dialog-secondary" class="secondary-button" hidden></button></div><a href="../../games.html" class="dialog-back" data-i18n="common.back">返回大厅</a></div></dialog>
+  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js?v=b80cd35f52cb"></script><script src="./art.js"></script><script src="./game.js?v=c84a70f383aa"></script>
 </body>
 </html>

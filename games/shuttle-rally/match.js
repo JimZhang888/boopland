@@ -112,7 +112,8 @@ const Rally = (() => {
     f.distance=Math.abs(f.goal-p.x);
     f.reaction=lag+p.tired*.22; f.speed=speed;
     if(cpu){
-      const repeated=s.streak>1 && s.level>=2;
+      // Repeated drops let even a slow opponent anticipate the net.
+      const repeated=s.streak>1 && (s.level>=2 || f.type===1);
       f.aiTick=f.intercept+Math.round((random(s)-.28)*[26,19,12,7,0][s.level]);
       f.reaction*=repeated?.55:1;
     }
@@ -160,12 +161,15 @@ const Rally = (() => {
   function input(s,type,delta=0){
     if(!Number.isInteger(type)||type<0||type>2||!Number.isFinite(delta))return;
     if(s.phase==='ready')return serve(s,type,delta);
-    if(s.phase!=='play'||!s.flight.by||s.cool>0)return;
+    if(s.phase!=='play'||!s.flight.by||s.cool>0||s.queue)return;
+    // Commit to the swing on this return. A held shot only commits on release.
+    if(s.mode && s.flight.swung)return;
+    if(s.mode)s.flight.swung=true;
     if(contact(s))return hit(s,type,delta);
-    if(windowAt(s)>=-25 && windowAt(s)<3){
+    if(windowAt(s)>=(s.mode?-14:-25) && windowAt(s)<3){
       s.queue={type,delta};return;
     }
-    s.msg=windowAt(s)<0?'early':'late';s.cool=23;
+    s.msg=windowAt(s)<0?'early':'late';s.cool=s.mode?s.flight.points.length:23;
     s.players[0].swing={t:0,dx:1.4,dy:1.65,type};
   }
   function cpuReturn(s){
@@ -177,14 +181,18 @@ const Rally = (() => {
     let type=s.ball.y>=1.96&&random(s)<smash?2:random(s)<drop?1:0;
     const near=s.players[0].x<3.55;
     if(l===3 && random(s)<.7)type=near?(s.ball.y>2?2:0):(s.ball.y>2&&random(s)<.43?2:1);
-    if(l>=2 && s.last===1 && s.streak>1 && s.ball.y>1.82)type=2;
+    if(s.last===1 && s.streak>1 && s.ball.y>1.82)type=2;
     if(l===3&&s.streak>=2&&s.last===0&&s.players[0].x>3.9&&random(s)<.38)type=1;
     if(pressure>.7 || s.ball.y<.98)type=0;
-    let target=(type===0?6.08:type===1?1.05:near?6.15:3.85);
+    // With time to set up, a player expecting another drop can play
+    // into the open court. A stretched opponent still has to lift.
+    const counter=l>0&&s.last===1&&s.streak>=3&&pressure<.55&&s.ball.y>=.98&&random(s)<.25+l*.18;
+    if(counter)type=near?(s.ball.y>1.9?2:0):1;
+    let target=counter?(near?6.25:.8):(type===0?6.08:type===1?1.05:near?6.15:3.85);
     target+= (random(s)-.5)*(spread*3+.53);
-    if(risk>.66)target+=(risk-.66)*(1.14+random(s)*.78);
+    if(!counter&&risk>.66)target+=(risk-.66)*(1.14+random(s)*.78);
 
-    launch(s,1,type,clamp(target,.6,7.45),clamp(1-risk*.64,.24,1));
+    launch(s,1,type,clamp(target,.6,7.45),clamp(1-risk*(counter?.5:.64),.24,1));
     s.msg=['clear','drop','smash'][type];
   }
   function result(s,reason){
@@ -221,7 +229,8 @@ const Rally = (() => {
     if(f.tick===f.points.length-1)return result(s,fault?f.x>line?'out':f.x<=0?'net':'short':'in');
     for(let i=0;i<2;i++){
       const p=s.players[i],receiving=i!==f.by;
-      const goal=receiving?f.goal:i?clubs[s.level][2]-(s.last===1 && s.level>=2?Math.min(s.streak*.56,1.6):0):3.95;
+      const cover=s.last===1 ? Math.min(s.streak*.68,1.85) : 0;
+      const goal=receiving?f.goal:i?Math.max(1.8,clubs[s.level][2]-cover):3.95;
       const wait=receiving?f.reaction:f.type===2?.36:.20;
       const speed=receiving?f.speed:2.72;
       const desired=f.tick<wait*Hz?0:clamp((goal-p.x)*14,-speed,speed);

@@ -1,5 +1,21 @@
 (function () {
   'use strict';
+  const extraText = {
+    title: ["限时联运","Relay haul","リレー便","연계 운송","Relais","Anschlussfracht","Relevo","Frete em etapas"],
+    packed: ["送至{city} · 占{qty}格 · 限第{due}回合内","To {city} · {qty} slots · by turn {due}","{city}へ · {qty}枠 · {due}手まで","{city} · {qty}칸 · {due}턴까지","Vers {city} · {qty} places · avant la fin du tour {due}","Nach {city} · {qty} Plätze · bis Zug {due}","A {city} · {qty} espacios · hasta el turno {due}","Até {city} · {qty} vagas · até o turno {due}"],
+    rule: ["出发前决定。到站自动交货，逾期退货，无运费。赶路和打工各耗一回合。","Decide before leaving. Arrival pays automatically. Late freight returns unpaid. Travel or work costs one turn.","出発前に決定。到着で自動精算。期限切れは無報酬で返却。移動と仕事は各1手。","출발 전에 결정하세요. 도착 시 자동 지급, 지연 시 무보수 반납. 이동과 일은 각각 한 턴입니다.","Décidez avant le départ. Paiement à l’arrivée, retour sans prime en cas de retard. Trajet ou travail coûte un tour.","Vor Abfahrt wählen. Bei Ankunft bezahlt, bei Verspätung ohne Lohn zurück. Fahrt oder Arbeit kostet einen Zug.","Decide antes de salir. Cobras al llegar. Si caduca, la carga vuelve sin pago. Viajar o trabajar cuesta un turno.","Decida antes de sair. Receba na chegada. Atrasos devolvem a carga sem pagamento. Viajar ou trabalhar custa um turno."],
+    accept: ["接单装车","Load freight","積み込む","싣기","Charger","Aufladen","Cargar","Carregar"],
+    skip: ["就此结清","Cash out","ここで精算","정산","Terminer","Abschließen","Terminar","Encerrar"],
+    freight: ["抵达{city} · 运费 +{money}","{city} · Freight +{money}","{city} · 運賃 +{money}","{city} · 운임 +{money}","{city} · Fret +{money}","{city} · Fracht +{money}","{city} · Flete +{money}","{city} · Frete +{money}"],
+    missed: ["{city}联运逾期","{city} relay expired","{city}便期限切れ","{city} 배송 만료","Relais expiré · {city}","Fracht abgelaufen · {city}","Envío vencido · {city}","Frete expirado · {city}"],
+    space: ["余{n}格","{n} free","空き{n}","빈칸 {n}","{n} libres","{n} frei","{n} libres","{n} livres"],
+    estimate: ["预计净增","Est. net","純増予想","예상 순증","Net estimé","Netto ca.","Neto est.","Líquido est."],
+    prices: ["整车按两地现价估值之差，扣路费、加联运费。到站价格、仓容和途中事件会改变实际收益。","Cargo value difference at current bids, less travel plus freight. Prices, storage and events can change the result.","両地の時価差から旅費を引き運賃を加算。相場・倉庫・事件で変動。","현재 화물 시세 차이에서 여비를 빼고 운임을 더합니다. 시세, 창고, 사건에 따라 달라집니다.","Écart de valeur du stock aux prix actuels, moins le trajet, plus le fret. Prix, entrepôt et événements peuvent varier.","Aktuelle Preisdifferenz der Ladung abzüglich Fahrt plus Fracht. Preise, Lager und Ereignisse können den Ertrag ändern.","Diferencia de valor actual menos viaje más flete. Precios, almacén y sucesos pueden cambiar el resultado.","Diferença de valor atual menos viagem mais frete. Preços, armazém e eventos podem alterar o resultado."]
+  };
+  BooplandI18n.register('caravan-traderPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('caravan-traderPlus.' + key, args);
+
   const E = window.CaravanEngine, I = window.BooplandI18n, KEY = 'boopland-caravan-trader-v1';
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t('caravan.' + key, values);
@@ -34,7 +50,7 @@
       else if (k === 'mode' || k === 'upgrade') data[k] = t(data[k]);
       else if (typeof data[k] === 'number') data[k] = number(data[k]);
     }
-    return t('l_' + entry.key, data);
+    return ['packed','freight','missed'].includes(entry.key) ? plus(entry.key, data) : t('l_' + entry.key, data);
   }
   function renderMessage() {
     const text = messageLiteral || t(messageKey, messageValues);
@@ -137,13 +153,19 @@
     }
     A.drawRoute(E.CITIES[state.city], E.CITIES[destination]);
     $('route-cargo').textContent = t('cargoNote', { n: E.load(state), free: E.capacity(state) - E.load(state) });
+    const net = E.estimate(state, destination, style);
+    const label = plus('estimate') + ' ' + (net > 0 ? '+' : '') + number(net);
+    $('route-cargo').textContent += ' · ' + plus('prices');
+    $('route-cargo').title = plus('prices');
     $('route-visited').textContent = t(state.visited[destination] ? 'visited' : 'unvisited');
     $('route-styles').replaceChildren(...E.STYLES.map(key => {
       const b = button(t(key), () => { style = key; render(); }); b.dataset.style = key;
       b.setAttribute('aria-pressed', String(key === style)); return b;
     }));
     const r = E.route(state, destination, style);
-    $('route-info').textContent = t('routeInfo', { fee: number(r.fee), days: r.days });
+    $('route-info').replaceChildren(t('routeInfo', { fee: number(r.fee), days: r.days }),
+      node('strong','net-value',' '+label+' · '+plus('space',{n:E.capacity(state)-E.load(state)})));
+    $('route-info').title=$('route-cargo').textContent;
     $('risk').textContent = t('risk', { risk: r.risk });
     $('travel').disabled = isFinished() || state.status === 'lastMarket' || state.cash < r.fee;
     $('travel').textContent = t('travel') + ' · ' + number(r.fee);
@@ -177,6 +199,8 @@
       b.setAttribute('aria-label', t(key) + ' · ' + (cost ? t('upgrade') + ' ' + number(cost) : t('maxed')));
       card.append(A.symbol(key === 'wagon' ? 'caravan' : key), copy, b); return card;
     }));
+    $('relay').hidden = !state.relay || isFinished();
+    if (state.relay) $('relay').textContent = '📦 ' + city(state.relay.city) + ' · ' + (state.relay.due - state.turn);
     $('service-hint').textContent = t(service === 'orders' ? 'orderTip' : 'upgradeHint');
     $('work').disabled = isFinished() || state.status === 'lastMarket';
   }
@@ -209,6 +233,7 @@
     if (!started) return;
     const oldCity = state.city, result = E.act(state, action);
     if (!result.ok) { say(result.code === 'lastMarket' ? 'lastMarket' : 'error_' + result.code); return; }
+    const previous = state.relay;
     state = result.state;
     if (action.type === 'travel') {
       destination = oldCity; view = 'market';
@@ -217,6 +242,8 @@
     } else {
       messageLiteral = logText(state.log[0]);
     }
+    if (previous?.accepted && !state.relay?.accepted && ['travel','work'].includes(action.type) &&
+        ['missed','freight'].includes(state.log[1]?.key)) messageLiteral += ' · ' + logText(state.log[1]);
     if (state.status === 'lastMarket') { messageKey = 'lastMarket'; messageValues = {}; messageLiteral = ''; }
     save(); render();
     if (action.type === 'travel') feedback(t('arrived', { city: city(state.city) }), messageLiteral, true);
@@ -226,6 +253,7 @@
     }
     if (isFinished()) showModal('result');
     else if (action.type === 'continue') closeModal();
+    else if (state.relay && !state.relay.accepted && (!previous || previous.accepted)) showModal('relay');
   }
   function closeModal() { if (!started) return; modal = null; dialog.close(); }
   function showModal(kind) { modal = kind; renderModal(); if (!dialog.open) dialog.showModal(); }
@@ -267,7 +295,24 @@
       const wagon = A.symbol('caravan'); wagon.classList.add('modal-art'); body.append(wagon);
       for (const [heading, key] of [['market', 'ruleTrade'], ['map', 'ruleRoute'], ['caravan', 'ruleOrders'], ['wealth', 'goalRule'], ['save', 'ruleSave']]) { body.append(node('h3', '', t(heading))); addParagraph(body, key); if (key === 'ruleTrade') addParagraph(body, 'warehouseRule'); if (key === 'ruleOrders') addParagraph(body, 'orderHint'); }
       addParagraph(body, 'controls');
+    } else if (modal === 'relay') {
+      const r = state.relay;
+      $('dialog-title').textContent = plus('title') + ' · ' + r.leg + '/2';
+      const left = E.capacity(state) - E.load(state);
+      const actions = node('div', 'modal-buttons');
+      const go = button(r.accepted ? t('orderRoute') : plus('accept'), () => {
+        if (!r.accepted) dispatch({type:'relay'});
+        $('journey-feedback').hidden=true;
+        destination = r.city; closeModal(); showView('map');
+      }, 'primary');
+      go.disabled = !r.accepted && left < r.qty;
+      actions.append(go);
+      if (!r.accepted) actions.append(button(plus('skip'), () => { closeModal(); dispatch({type:'decline'}); }));
+      body.append(node('p','',plus('packed',{city:city(r.city),qty:r.qty,due:r.due}) + ' · +' + number(r.reward)),
+        node('p','',t('cargoNote',{n:E.load(state),free:left})),node('p','',plus('rule')), actions);
+      if (go.disabled) addParagraph(body,'error_capacity');
     } else if (modal === 'risk') {
+      body.append(node('p','', $('route-info').textContent),node('p','', $('route-cargo').textContent));
       const r = E.route(state, destination, style); $('dialog-title').textContent = city(destination) + ' · ' + t('risk', { risk: r.risk }); addParagraph(body, 'riskRule');
       for (const [key, translation, values] of [['bandits', 'riskBandits', { qty: r.theft, money: number(r.emptyTheft) }], ['storm', 'riskStorm', {}], ['toll', 'riskToll', { money: number(r.toll) }], ['find', 'riskFind', {}], ['gift', 'riskGift', {}], ['calm', 'riskCalm', {}]]) {
         const row = node('div', 'risk-row'); row.append(node('strong', '', r.probabilities[key] + '%'), node('p', '', t(translation, values))); body.append(row);
@@ -327,6 +372,7 @@
   $('help').addEventListener('click', () => showModal('help')); $('new').addEventListener('click', () => { selectedMode = state.mode; showModal('setup'); });
   $('goal').addEventListener('click', () => showModal('goal')); $('atlas').addEventListener('click', () => showModal('atlas')); $('risk').addEventListener('click', () => showModal('risk'));
   $('map-atlas').addEventListener('click', () => showModal('atlas'));
+  $('relay').onclick = () => showModal('relay');
   $('plan-route').addEventListener('click', () => showView('map'));
   $('less').addEventListener('click', () => { qty = Math.max(1, qty - 1); render(); }); $('more').addEventListener('click', () => { qty = Math.min(E.capacity(state), qty + 1); render(); });
   $('max-buy').addEventListener('click', () => { qty = Math.max(1, E.maxTrade(state, selectedGood, 'buy')); render(); }); $('max-sell').addEventListener('click', () => { qty = Math.max(1, E.maxTrade(state, selectedGood, 'sell')); render(); });

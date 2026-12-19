@@ -340,5 +340,38 @@
     state.album.unshift({id, date:new Date().toISOString(), outfit:{...state.outfit}, task:state.mode==='free'?null:state.task});
     return 'saved';
   }
-  window.PaperWardrobe = {items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook,localDay,seriesPlan,seriesResult,completeSeries,suggest,cycleChecks};
+  const tripTasks = ['rain','gallery','concert'].map(id=>tasks.find(task=>task.id===id));
+  const travelSlots = slots.filter(slot=>!['hair','sticker','background'].includes(slot));
+  function travelItems(state) {
+    return unlocked(state).filter(item=>travelSlots.includes(item.slot));
+  }
+  function canPack(ids) {
+    const has=slot=>ids.some(id=>byId[id]?.slot===slot);
+    return ids.length===8 && new Set(ids).size===8 && has('shoes') && (has('dress') || (has('top') && has('bottom')));
+  }
+  function tripLook(ids, chosen, task, base) {
+    if(!canPack(ids))return null;
+    const outfit={...base,background:task.background};
+    for(const slot of travelSlots)outfit[slot]=null;
+    const take=slot=>ids.find(id=>byId[id].slot===slot);
+    for(const id of chosen)if(ids.includes(id))outfit[byId[id].slot]=id;
+    if(!outfit.dress && !(take('top') && take('bottom')))outfit.dress=take('dress');
+    if(!outfit.shoes)outfit.shoes=take('shoes');
+    if(outfit.dress)outfit.top=outfit.bottom=null;
+    else {outfit.top ||= take('top');outfit.bottom ||= take('bottom');}
+    return outfit;
+  }
+  function suitcase(state,raw) {
+    const allowed=new Set(travelItems(state).map(item=>item.id));
+    const ids=Array.isArray(raw?.ids)?[...new Set(raw.ids.filter(id=>allowed.has(id)))].slice(0,8):
+      ['pinafore','rainBoots','clearUmbrella','teaDress','ankleBoots','sandCoat','nightDress','woolCoat'];
+    const started=!!raw?.started && canPack(ids);
+    const looks=tripTasks.map((task,i)=>{
+      const previous=raw?.looks?.[i];
+      return started?tripLook(ids,travelSlots.map(slot=>previous?.[slot]),task,state.outfit):null;
+    });
+    const best=Number.isInteger(raw?.best)&&raw.best>=0&&raw.best<=300?raw.best:0;
+    return {ids,started,looks,best};
+  }
+  window.PaperWardrobe = {tripTasks,travelItems,canPack,tripLook,suitcase,items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook,localDay,seriesPlan,seriesResult,completeSeries,suggest,cycleChecks};
 })();

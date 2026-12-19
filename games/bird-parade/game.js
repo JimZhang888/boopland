@@ -23,7 +23,7 @@
         if(b)a.path.push(b.id)
       }
     }
-    return {list,w:rows[0].length,h:rows.length,goal:flocks[level][1]}
+    return {list,w:rows[0].length,h:rows.length,goal:flocks[level][1],task:level>=30?Math.ceil(flocks[level][1]*.6):0}
   }
   const boards=flocks.map((_,i)=>flock(i));
   function read(){
@@ -138,7 +138,8 @@
     const firstMove=!history.length;
     const intro=firstMove&&[3,6,17,20].includes(level)?'preview':'clear';
     const key=(!remaining.size?'win':message)||(hint?'route':relay.length?'link':intro);
-    $('tip').textContent=t(key);
+    const offer=key==='clear'&&board.task&&longest<board.task;
+    $('tip').textContent=offer?t('task',{n:board.task}):(key==='task'?'✓ ':'')+t(key,{n:board.task});
     $('tip').classList.toggle('error',key==='blocked')
   }
   function label(b){
@@ -199,7 +200,9 @@
       const tag=$('combo').parentElement;
       tag.classList.remove('pop');void tag.offsetWidth;tag.classList.add('pop')
     }
-    say(combo===board.goal?'golden':'',combo===board.goal?1500:0);refresh();chirp('fly');
+    const milestone=combo===board.goal?'golden':combo===board.task?'task':'';
+    say(milestone,milestone?1500:0);
+    refresh();chirp('fly');
     if(!remaining.size){
       recordClear();
       finishAt=now+(reduced.matches?190:660)
@@ -417,7 +420,8 @@
     if(panel==='finish'){
       Orchard.vignette($('prize'),true,gold);
       $('result').textContent=t('best',{n:longest,goal:board.goal});
-      $('record').textContent=t('personal',{n:data.best[level]});
+      $('record').textContent=t('personal',{n:data.best[level]})+
+        (board.task?' · '+(longest>=board.task?'✓ ':'○ ')+t('task',{n:board.task}):'');
       $('next').textContent=t(last?'levels':'next');
       $('album').style.display=last?'none':'inline-flex'
     }
@@ -430,8 +434,9 @@
     for(let i=page*12;i<Math.min(page*12+12,boards.length);i++){
       const item=document.createElement('button'),a=boards[i];
       const best=data.best[i],gold=best>=a.goal;
-      item.textContent=i+1;
-      item.setAttribute('aria-label',t('level',{n:i+1})+(best?' · '+t('personal',{n:best}):''));
+      const task=a.task&&i<=data.open?(best>=a.task?'✓':'○'):'';
+      item.textContent=(i+1)+(task?' '+task:'');
+      item.setAttribute('aria-label',t('level',{n:i+1})+(best?' · '+t('personal',{n:best}):'')+(task?' · '+task+' '+t('task',{n:a.task}):''));
       item.title=item.getAttribute('aria-label');
       if(i===level)item.setAttribute('aria-current','step');
       if(i>data.open){

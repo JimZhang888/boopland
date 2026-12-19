@@ -121,9 +121,32 @@
     }
     return cache.get(level);
   }
-  function create(level = 0) {
-    const p = puzzle(level);
-    return { level, cells: [...p.initial], locks: p.initial.map(() => false), moves: 0, hints: 0, checks: 0, elapsedMs: 0, status: 'playing', history: [] };
+  // Gears share a turn but rotate in opposite directions. Start each pair
+  // at complementary offsets from a known complete circuit.
+  function gearPairs(level) {
+    const p = puzzle(level), pairs = [], used = new Set();
+    for (const [i, mask] of p.solution.entries()) {
+      if (used.has(i) || orientations(mask).length !== 4) continue;
+      const j = DIRECTIONS.map(d => neighbor(i,d,p.size)).find(k =>
+        k >= 0 && !used.has(k) && orientations(p.solution[k]).length === 4);
+      if (j === undefined) continue;
+      pairs.push([i,j]); used.add(i); used.add(j);
+      if (pairs.length >= p.size - 2) break;
+    }
+    return pairs;
+  }
+  function partner(state,i) {
+    return state.pairs?.find(pair => pair.includes(i))?.find(k => k !== i);
+  }
+  function create(level = 0, geared = false) {
+    const p = puzzle(level), cells = [...p.initial];
+    const pairs = geared ? gearPairs(level) : [];
+    pairs.forEach(([a,b],k) => {
+      const turns = 1 + (level + k) % 3;
+      cells[a] = rotate(p.solution[a],turns);
+      cells[b] = rotate(p.solution[b],-turns);
+    });
+    return { level, ...(geared ? {pairs} : {}), cells, locks: p.initial.map(() => false), moves: 0, hints: 0, checks: 0, elapsedMs: 0, status: 'playing', history: [] };
   }
   function nextLevel(level, completed = {}) {
     if (!Number.isInteger(level) || !LEVELS[level]) throw new RangeError('Unknown level');
@@ -153,7 +176,7 @@
   }
   function act(state, action) {
     if (!action || typeof action.type !== 'string') return state;
-    if (action.type === 'restart') return create(state.level);
+    if (action.type === 'restart') return create(state.level, !!state.pairs);
     if (action.type === 'undo') {
       if (!state.history.length) return state;
       const previous = state.history[state.history.length - 1];
@@ -168,12 +191,16 @@
       if (index < 0) return state;
       const cells = [...state.cells], locks = [...state.locks];
       cells[index] = puzzle(state.level).solution[index]; locks[index] = true;
+      const mate = partner(state,index);
+      if (mate !== undefined) { cells[mate] = puzzle(state.level).solution[mate]; locks[mate] = true; }
       return update(state, { cells, locks, moves: state.moves + 1, hints: state.hints + 1 });
     }
     const i = action.index;
     if (!Number.isInteger(i) || i < 0 || i >= state.cells.length) return state;
+    const mate = partner(state,i);
     if (action.type === 'lock') {
       const locks = [...state.locks]; locks[i] = !locks[i];
+      if (mate !== undefined) locks[mate] = locks[i];
       return update(state, { locks });
     }
     if (action.type === 'rotate' && !state.locks[i]) {
@@ -182,6 +209,7 @@
       const value = rotate(state.cells[i], turns);
       if (value === state.cells[i]) return state;
       const cells = [...state.cells]; cells[i] = value;
+      if (mate !== undefined) cells[mate] = rotate(cells[mate],-turns);
       return update(state, { cells, moves: state.moves + 1 });
     }
     return state;
@@ -202,7 +230,11 @@
     const p = puzzle(value.level);
     if (!validSnapshot(value, p) || !integer(value.checks) || !Number.isFinite(value.elapsedMs) || value.elapsedMs < 0 || value.elapsedMs > 604800000 ||
         !Array.isArray(value.history) || value.history.length > MAX_HISTORY || value.history.some(h => !validSnapshot(h, p))) return null;
-    const state = { level: value.level, ...snapshot(value), checks: value.checks, elapsedMs: value.elapsedMs,
+    const pairs = value.pairs ? gearPairs(value.level) : null;
+    if (pairs && [value,...value.history].some(s => pairs.some(([i,j]) =>
+      s.locks[i] !== s.locks[j] || ![0,1,2,3].some(n =>
+        rotate(p.solution[i],n) === s.cells[i] && rotate(p.solution[j],-n) === s.cells[j])))) return null;
+    const state = { level: value.level, ...(pairs ? {pairs} : {}), ...snapshot(value), checks: value.checks, elapsedMs: value.elapsedMs,
       history: value.history.map(snapshot), status: 'playing' };
     state.status = report(state).solved ? 'solved' : 'playing';
     return state;

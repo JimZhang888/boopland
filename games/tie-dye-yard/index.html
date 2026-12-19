@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="title">扎染小院</title>
-<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -20,26 +20,41 @@
 <section class="brief">
   <nav><button id="orders"></button><button id="daily" data-i18n="daily"></button><button id="free" data-i18n="free"></button></nav>
   <div id="note">
-    <button id="sample" data-i18n-label="sample" data-i18n-title="sample"><canvas id="goal"></canvas></button>
-    <div><strong id="need"></strong><div id="status" role="status"></div></div>
-    <button id="hint" data-icon="hint" data-i18n-label="hint" data-i18n-title="hint"></button>
+    <button id="sample" class="swatch" data-i18n-label="sample" data-i18n-title="sample"><canvas id="goal"></canvas><span data-i18n="target"></span></button>
+    <button id="mine" class="swatch"><canvas id="live"></canvas><span></span></button>
+    <div class="task"><strong id="need"></strong><div id="status" role="status"></div>
+      <button id="hint" data-icon="hint" data-i18n-title="hint"><span></span></button>
+    </div>
   </div>
 </section>
 <section id="stage">
   <div id="mat"><div id="cloth">
     <canvas id="paint"></canvas>
     <canvas id="marks" tabindex="0" role="application" data-i18n-label="field"></canvas>
+    <svg id="finger" viewBox="0 0 64 70" hidden aria-hidden="true" fill="none" stroke="#79533b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+      <path d="M31 55C24 51 17 51 8 42c-5-6 1-11 6-8l9 4L6 14C1 6 9 2 14 8l14 17c-2-6 4-10 9-5 1-5 7-6 11-1 2-4 7-3 10 2 8 13 0 19-1 26L41 60Z" fill="#f6cfaa"/>
+      <path d="M28 25l5 6m4-11 5 7m6-8 4 6M23 38q6 1 9 7"/>
+      <path d="M10 11l8 10m-7 17 8 5" stroke="#fff2d9" stroke-width="3"/>
+      <path d="m32 56 24-17 10 14-21 18Z" fill="#85abb8"/>
+      <path d="m36 59 22-16" stroke="#fff9db" stroke-dasharray="3 3"/>
+    </svg>
   </div></div>
   <div class="bar edit">
     <button id="undo" data-icon="undo" data-i18n-label="undo" data-i18n-title="undo"></button>
     <button id="redo" data-icon="redo" data-i18n-label="redo" data-i18n-title="redo"></button>
     <button id="clear" data-icon="clear" data-i18n-label="clear" data-i18n-title="clear"></button>
+    <button id="replay" data-icon="replay" data-i18n-label="replay" data-i18n-title="replay"></button>
+    <input id="progress" type="range" min="0" max="100" value="100" data-i18n-label="fold">
     <button id="erase" data-icon="erase" data-i18n-label="erase" data-i18n-title="erase"></button>
     <button id="grid" data-icon="grid" data-i18n-label="grid" data-i18n-title="grid"></button>
   </div>
 </section>
 <section id="panel">
-  <div class="edit"><div id="tools"></div><div id="choices"></div></div>
+  <div class="edit">
+    <div id="steps"></div>
+    <div id="coach" role="status"><strong></strong><span></span></div>
+    <div id="tools"></div><div id="choices"></div>
+  </div>
   <button id="open" class="primary edit" data-i18n="open"></button>
   <div id="finish">
     <div id="ribbon"></div>
@@ -60,6 +75,7 @@
 <script src="../../i18n.js"></script>
 <script src="words.js"></script>
 <script src="dye.js"></script>
+<script src="folding.js"></script>
 <script src="yard.js"></script>
 </body>
 </html>

@@ -96,7 +96,7 @@ function process(){
 function render(){
  // Keep the final customer's plate behind a closing slip, even after reload.
  w=p.closed?{...p.sales[p.sales.length-1],step:6,count:0}:p.work;
- o=B.order(p.sales.length-Number(p.closed));stage=w.step;
+ o=B.order(p.sales.length-Number(p.closed),p);stage=w.step;
  for(const el of document.querySelectorAll('button[data-icon],#purse')){
    const label=t(el.dataset.do);
    el.title=label;el.setAttribute('aria-label',label)
@@ -107,7 +107,7 @@ function render(){
  $('#guest').src='assets/'+B.guests[o.g]+'.webp';
  $('#guest').alt=t(B.guests[o.g]);
  const r=B.breads[o.r],f=B.flavors[o.f];
- $('#order').innerHTML=img(r,t(r))+'<div><strong>'+t(r)+'</strong><span>'+img(f)+t(f)+'</span><small>'+t(['light','dark','gold','gold'][o.g])+'</small></div>';
+ $('#order').innerHTML=img(r,t(r))+'<div><strong>'+t(r)+'</strong><span>'+img(f)+t(f)+'</span><small>'+t(o.heat>=75?'dark':o.heat<=51?'light':'gold')+'</small></div>';
  $('#note').dataset.step=stage;
  process();paint();wake()
 }
@@ -193,7 +193,7 @@ function sheet(s){
  }else if(s==='ledger'){
    const rows=[['sales',n],['gross',summary.gross],['tip',summary.tip],['cost',-summary.cost],['shop',-summary.decor],['net',coin(summary.net)]];
    body=pairs(rows)+'<div class="history">'+p.sales.map((sale,i)=>{
-     const ord=B.order(i),b=B.bill(ord,sale,p.bought[0]>=0&&p.bought[0]<=i);
+     const ord=B.order(i,p),b=B.bill(ord,sale,p.bought[0]>=0&&p.bought[0]<=i);
      return '<div><small>'+ord.day+' · '+ord.num+'</small>'+img(B.breads[ord.r])+img(B.flavors[sale.fill])+star(b.stars)+'<b>'+b.gross+' − '+b.cost+' = '+b.net+'</b></div>'
    }).reverse().join('')+'</div>';
    foot=btn('album',t('album'))+(p.closed?'':btn('shop',t('shop')));

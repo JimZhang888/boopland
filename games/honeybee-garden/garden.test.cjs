@@ -56,6 +56,22 @@ test('Honey path, buy an assistant and press without new flowers, keep a year re
   assert.equal(s.total,s.jars+11);
   console.log('honey route',s.win,s.total);
 });
+test('A fixed harvest earns honey but still needs three seasons, old awards survive',()=>{
+  const s=G.fresh();
+  s.bees[0].path=[0,1,2,3];
+  for(let d=1;d<=40;d++){
+    if(d===3){assert.ok(G.buy(s,'bee'));s.bees[1].path=[4,5,6,7]}
+    if(d===4)assert.ok(G.buy(s,'press'));
+    day(s);
+    if(d===13)assert.equal(s.total,80);
+  }
+  assert.ok(s.total>=G.target);
+  assert.ok(G.seals(s)<3);
+  assert.equal(s.win,0);
+  const old=G.load(JSON.stringify({...s,seals:undefined,win:13}));
+  assert.equal(old.win,13);
+  assert.equal(old.seals,0);
+});
 test('Upgrades, competition, season and weather',()=>{
   const s=G.fresh();s.jars=3;
   assert.equal(G.buy(s,'bee'),false);s.jars++;

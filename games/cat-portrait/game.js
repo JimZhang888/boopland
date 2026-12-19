@@ -106,7 +106,7 @@
       b.style.setProperty('--cool',cool*100+'%');b.disabled=cool>0;
     });
     $('#snap').classList.toggle('go',win);
-    let next=win?(gold===total?'perfect':'now'):!count?['start','slow','fast','dual'][Math.floor(level/6)]:
+    let next=win?(gold===total?'perfect':'now'):!count?(level<12&&run.job.cats.some(c=>c.fast)?'fast':['start','slow','fast','dual'][Math.floor(level/6)]):
       poses.some(p=>p.status==='idle'&&!run.cues[p.cat.i])?'match':
       poses.some(p=>p.status==='turn')?'wait':'reset';
     if(next!==tip){tip=next;put($('#hint'),t(next))}

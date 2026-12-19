@@ -27,18 +27,21 @@
   function decode(key,base,count){const p=[];for(let i=0;i<count;i++){p.push(key%base);key=Math.floor(key/base);}return p;}
   // The complete finite state space is bounded by 49^3. BFS gives an exact par,
   // and also finds a fresh shortest route from a player's current arrangement.
-  function search(level,start=level.start,target=level.goals) {
-    const b=prepare(level),count=start.length,size=b.base**count;
+  function search(level,start=level.start,target=level.goals,stamped=false) {
+    const b=prepare(level),count=start.length,plane=b.base**count;
+    // The second copy of the board is reached only by stopping A on the postmark.
+    const stamp=Number.isInteger(level.stamp)&&!stamped, size=plane*(stamp?2:1);
     const parent=new Int32Array(size);parent.fill(-1);
     const action=new Uint8Array(size),depth=new Int16Array(size),queue=new Int32Array(size);
-    const first=encode(start,b.base),last=target?encode(target,b.base):-1;
+    const first=encode(start,b.base),last=target?encode(target,b.base)+(stamp?plane:0):-1;
     let head=0,tail=1;queue[0]=first;parent[first]=first;
     while(head<tail){
       const key=queue[head++];if(key===last)break;
-      const p=decode(key,b.base,count);
+      const p=decode(key%plane,b.base,count);
       for(let who=0,m=1;who<count;who++,m*=b.base)for(let dir=0;dir<4;dir++){
         const end=slide(b,p,who,dir);if(end===p[who])continue;
-        const next=key+(end-p[who])*m;if(parent[next]!==-1)continue;
+        const collect=stamp&&key<plane&&who===0&&end===level.stamp;
+        const next=key+(end-p[who])*m+(collect?plane:0);if(parent[next]!==-1)continue;
         parent[next]=key;action[next]=who*4+dir;depth[next]=depth[key]+1;queue[tail++]=next;
       }
     }
@@ -70,6 +73,8 @@
   function fresh(id,level){return {id,positions:level.start.slice(),selected:0,moves:0,hints:0,history:[]};}
   function validateState(state,level){
     if(!state||!valid(level,state.positions)||!Number.isInteger(state.selected)||state.selected<0||state.selected>=level.start.length||!Number.isInteger(state.moves)||state.moves<0||state.moves>100000||!Number.isInteger(state.hints)||state.hints<0||state.hints>100000||!Array.isArray(state.history)||state.history.length>400||state.history.length>state.moves)return false;
+    if(state.stampBefore!==undefined && (typeof state.stampBefore!=='boolean' ||
+      state.stampBefore && (!Number.isInteger(level.stamp)||state.moves<=state.history.length)))return false;
     if(!state.history.every(p=>valid(level,p)))return false;
     const trail=[...state.history,state.positions];
     for(let i=1;i<trail.length;i++){
@@ -80,6 +85,10 @@
     if(state.history.length===state.moves&&state.moves>0&&!equal(state.history[0],level.start))return false;
     return true;
   }
-  const api={DIRS,prepare,slide,move,valid,equal,solved,search,generate,stars,fresh,validateState,encode,decode};
+  function stamped(level,state) {
+    return !Number.isInteger(level.stamp) || state.stampBefore === true ||
+      state.positions[0]===level.stamp || state.history.some(p=>p[0]===level.stamp);
+  }
+  const api={stamped,DIRS,prepare,slide,move,valid,equal,solved,search,generate,stars,fresh,validateState,encode,decode};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.GlidePost=api;
 })(typeof window==='object'?window:globalThis);

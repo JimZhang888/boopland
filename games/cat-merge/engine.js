@@ -32,6 +32,19 @@
       y, vx: 0, vy: 0, angle: 0, age: 0, mergeWait: .12, ...extra };
   }
 
+  function pawTarget(game,x) {
+    // Reach the topmost cat in the aiming column, never through another cat.
+    return game.cats.filter(c=>Math.abs(c.x-x)<=c.rx&&c.y>SPAWN_Y)
+      .sort((a,b)=>a.y-a.ry-(b.y-b.ry))[0];
+  }
+  function nudge(game,x,direction) {
+    if(!game.paws||!game.charge||game.mode!=='playing'||Math.abs(direction)!==1)return false;
+    const cat=pawTarget(game,x);
+    if(!cat)return false;
+    cat.vx+=direction*460/Math.pow(cat.mass,.25);
+    cat.vy-=125;game.charge=0;
+    return true;
+  }
   function randomLevel(game) {
     // Only the four smallest cats can be dropped. Bigger cats must be earned.
     const n = clamp(Number(game.random()) || 0, 0, .999999);
@@ -54,7 +67,7 @@
     }
     const cat = makeCat(game, game.current, target, SPAWN_Y, { vy: 45 });
     game.cats.push(cat);
-    game.drops++;
+    game.drops++; game.dropMerges=0;
     game.highest = Math.max(game.highest, game.current);
     game.current = game.next;
     game.next = randomLevel(game);
@@ -112,6 +125,11 @@
     game.lastMerge = game.time;
     game.bestCombo = Math.max(game.bestCombo, game.combo);
     game.merges++;
+    game.dropMerges=(game.dropMerges||0)+1;
+    if(game.paws && ((level>=4&&!game.unlockedPaw)||game.dropMerges===2)){
+      game.charge=1;
+      if(level>=4)game.unlockedPaw=true;
+    }
     game.highest = Math.max(game.highest, level);
     const points = (royal ? 4096 : 10 * 2 ** level) * Math.min(game.combo, 5);
     game.score += points;
@@ -197,5 +215,5 @@
   function drainEvents(game) { return game.events.splice(0); }
 
   return { WIDTH, HEIGHT, LEFT, RIGHT, FLOOR, DANGER, SPAWN_Y, RADII, DROP_DELAY,
-    DANGER_TIME, createGame, start, drop, aimX, makeCat, advance, pause, resume, drainEvents };
+    DANGER_TIME, nudge, pawTarget, createGame, start, drop, aimX, makeCat, advance, pause, resume, drainEvents };
 });

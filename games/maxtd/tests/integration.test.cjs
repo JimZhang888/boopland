@@ -38,7 +38,7 @@ test('HTML bindings resolve and static resources work at the nested file path', 
   }
   for (const [, resource] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     assert.ok(!/^(?:https?:|\/)/.test(resource), resource);
-    assert.ok(fs.existsSync(path.resolve(gameRoot, resource)), resource);
+    assert.ok(fs.existsSync(path.resolve(gameRoot, resource.split(/[?#]/)[0])), resource);
   }
   assert.ok(html.indexOf('../../i18n.js') < html.indexOf('src="i18n.js"'));
   assert.ok(!html.includes('data-language-select'));

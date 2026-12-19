@@ -66,7 +66,15 @@
     return s;
   }
   // Form a crooked chain across the page. Every card has a tested time and origin.
-  function make(index,seedNumber=index*2531+7163){
+  // Campaign layouts favor openings near the outer links. Explicit seeds
+  // still reproduce daily skies and recordings from the first edition.
+  const campaign=[
+    7163,9694,149490,627873,282666,724445,95557,43182,667981,
+    734569,380211,492554,431028,177331,97503,164091,157471,763968,
+    693291,64403,396370,398901,172657,669342,754232,97891,402405,
+    102953,114635,583867,732814,113077,426742,218800,248784,754620
+  ];
+  function make(index,seedNumber=campaign[index]??index*2531+7163){
     const rand=rng(seedNumber),chapter=Math.min(3,Math.floor(index/9));
     const n=6+Math.floor(index/3)%3+chapter*3, stride=3+Math.floor(chapter/2);
     const rx=rand()<.5,ry=rand()<.5,span=chapter<2?64:67;

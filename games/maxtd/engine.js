@@ -51,7 +51,7 @@
       this.money = RULES.startingFunds; this.lives = 20; this.wave = 0; this.cleared = 0; this.kills = 0;
       this.status = 'prep'; this.time = 0; this.buildings = []; this.enemies = []; this.shots = []; this.effects = []; this.events = [];
       this.queue = []; this.spawnTimer = 0; this.spawned = 0; this.totalInWave = 0; this.nextId = 1; this.revision = 0;
-      this.autoWaves = true;
+      this.autoWaves = true; this.tactical = false;
       if (starter) {
         for (const [type, x, y] of [['rifle', 5, 5], ['sniper', 12, 7], ['wall', 6, 3], ['wall', 6, 4], ['wall', 6, 5], ['wall', 12, 8]]) {
           this.buildings.push(this.makeBuilding(type, x, y));
@@ -60,7 +60,7 @@
       this.recalculate();
     }
     save() {
-      return JSON.parse(JSON.stringify({ version: 1, ...Object.fromEntries(SAVE_FIELDS.map(name => [name, this[name]])) }));
+      return JSON.parse(JSON.stringify({ version: 1, tactical:this.tactical, ...Object.fromEntries(SAVE_FIELDS.map(name => [name, this[name]])) }));
     }
     static restore(data) {
       // Treat browser storage as untrusted. Rebuild derived paths/buffs, never prototypes.
@@ -101,6 +101,7 @@
         if (data.status === 'prep') check(!data.enemies.length && !data.queue.length && !data.shots.length);
         const game = new Game({ starter: false });
         for (const name of SAVE_FIELDS) game[name] = JSON.parse(JSON.stringify(data[name]));
+        game.tactical=data.tactical===true;
         game.recalculate();
         check(Number.isFinite(game.field[key(ENTRY.x, ENTRY.y)]));
         check(game.enemies.every(e => Number.isFinite(game.field[key(e.toX, e.toY)])));
@@ -179,6 +180,10 @@
     nextCell(x, y, field = this.field) {
       return neighbors(x, y).filter(([nx, ny]) => field[key(nx, ny)] < field[key(x, y)]).sort((a, b) => field[key(...a)] - field[key(...b)])[0];
     }
+    formation(wave) {
+      if (!this.tactical || wave < 3) return 'line';
+      return wave % 5 === 0 ? 'elite' : wave % 2 ? 'mixed' : 'vanguard';
+    }
     waveInfo(wave = this.wave + 1) {
       const count = Math.min(76, 8 + wave * 2);
       const big = wave < 3 ? 0 : Math.min(Math.floor(count * 0.46), 1 + Math.floor((wave - 3) / 2));
@@ -190,11 +195,17 @@
       this.wave++; const info = this.waveInfo(this.wave);
       this.queue = [];
       for (let i = 0; i < info.count; i++) this.queue.push(i >= info.count - info.big ? 'big' : 'small');
+      const formation = this.formation(this.wave);
+      if (formation === 'vanguard' || formation === 'elite') this.queue.reverse();
+      if (formation === 'mixed') {
+        this.queue = Array(info.small).fill('small');
+        for (let k=0;k<info.big;k++) this.queue.splice(k*2+1,0,'big');
+      }
       this.totalInWave = info.count; this.spawned = 0; this.spawnTimer = 0.35; this.status = 'wave';
       this.events.push({ type: 'wave', wave: this.wave }); return true;
     }
     spawn(type) {
-      const big = type === 'big', info = this.waveInfo(this.wave), hp = big ? info.bigHp : info.smallHp;
+      const big = type === 'big', info = this.waveInfo(this.wave), hp = big ? info.bigHp * (this.formation(this.wave)==='elite'?1.5:1) : info.smallHp;
       const enemy = { id: this.nextId++, type, x: ENTRY.x + 0.5, y: ENTRY.y + 0.5, toX: ENTRY.x, toY: ENTRY.y, hp, maxHp: hp,
         speed: big ? RULES.bigEnemySpeed : RULES.smallEnemySpeed, slow: 0, slowTime: 0, hit: 0, phase: this.nextId * 2.7, reward: big ? 23 : 8 };
       this.enemies.push(enemy); this.spawned++; return enemy;

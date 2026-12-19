@@ -42,7 +42,7 @@
     return true;
   }
   function move(level, state, action) {
-    if (!action || won(level, state)) return null;
+    if (!action || (level.fixed && level.fixed === action.id) || won(level, state)) return null;
     const i = level.vehicles.findIndex(v => v.id === action.id);
     if (i < 0) return null;
     const v = level.vehicles[i], { dx, dy } = action;
@@ -66,6 +66,7 @@
     if (won(level, state)) return [];
     const cells = occupancy(level, state), result = [];
     level.vehicles.forEach((v, i) => {
+      if (v.id === level.fixed) return;
       for (const direction of [-1, 1]) {
         for (let to = state[i] + direction; to >= 0 && to <= SIZE - v.length; to += direction) {
           const edge = direction < 0 ? to : to + v.length - 1;

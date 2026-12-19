@@ -111,7 +111,7 @@
     else if(!path().length)html=t("tap");
     else if(path().length===1&&!s.win&&s.day===1)html=t("more");
     else {
-      html=t("predict")+drop()+forecast.nectar+" → "+jar()+"+"+forecast.jars;
+      html=(forecast.seal&&!(forecast.seal&s.seals)?"✿ +1 · ":"")+t("predict")+drop()+forecast.nectar+" → "+jar()+"+"+forecast.jars;
       for(const k of forecast.unlocked)html+=" +"+flower(k,28);
     }
     $("#tip").innerHTML=html;
@@ -123,7 +123,7 @@
     $("#shop").disabled=!!flight;
     $("#goal").innerHTML=s.win?
       "★ "+jar()+s.total+" · "+flower(12,22)+G.count(s)+"/13":
-      jar()+Math.min(s.total,G.target)+"/"+G.target+" "+t("or")+" "+flower(12,23)+G.count(s)+"/13";
+      jar()+Math.min(s.total,G.target)+"/"+G.target+" + ✿"+Math.min(3,G.seals(s))+"/3 "+t("or")+" "+flower(12,23)+G.count(s)+"/13";
     if(forecast.pair){
       const [a,b]=forecast.pair;
       $("#goal").insertAdjacentHTML("beforeend",'<button id="order" aria-label="'+t("order")+'">'+flower(a,26)+'→'+flower(b,26)+(forecast.bonus?"✓":"+1")+jar()+'</button>');
@@ -224,11 +224,12 @@
     const line=(art,copy,btn="")=>'<div class="row">'+art+'<div>'+copy+'</div>'+btn+'</div>';
     const jars=n=>jar()+' '+n;
     const record='<p>'+t("best")+' '+s.best+' · '+t("yearly")+' '+s.yearJars+' / ★ '+s.yearBest+'</p>';
+    const stamps='<p>✿ '+[0,1,2,3].map(i=>season(i)+(s.seals&(1<<i)?' ✓':' ○')).join(' · ')+'</p><p>'+t("seals")+'</p>';
     const wallet='<div class="shopline"><span>'+jars(s.jars)+'</span><span>'+drop()+' '+s.wax+'/'+G.rate(s)+'</span><span>'+flower(12)+' '+G.count(s)+'/13</span></div>';
     let html="";
     if(modal==="order"){
       const [a,b]=forecast.pair;
-      html='<div class="flowers"><span>'+flower(a,52)+name(a)+'</span> → <span>'+flower(b,52)+name(b)+'</span></div><p>'+t("request")+'</p>';
+      html='<div class="flowers"><span>'+flower(a,52)+name(a)+'</span> → <span>'+flower(b,52)+name(b)+'</span></div><p>'+t("request")+'</p>'+stamps;
       if(!flight)html+=full("book","data-openbook");
       html+=full("close","data-dismiss");
     }else if(modal==="book"){
@@ -245,10 +246,10 @@
       if(s.bees.length<3)html+=line(portrait(s.bees.length),'<b>'+t("team")+'</b><small>'+t(s.bees.length===1?"recruit":"rare")+'</small>',buy("bee",s.bees.length===1?4:10));
       else html+=line(portrait(2),t("rare"),"✓");
       html+=line(jar(),'<b>'+t("press")+'</b><small>'+drop()+' × '+(s.press?'5':'6 → 5')+' = '+jar()+' × 1</small>',s.press?'✓':buy("press",7));
-      html+='<p>'+t("win")+'</p><p>'+t("total")+' '+jars(s.total)+' '+(s.win?"★ "+t("day",{n:s.win}):"")+'</p>'+record;
+      html+='<p>'+t("win")+'</p>'+stamps+'<p>'+t("total")+' '+jars(s.total)+' '+(s.win?"★ "+t("day",{n:s.win}):"")+'</p>'+record;
       html+=full("close","data-dismiss");
     }else if(modal==="guide"){
-      html='<p><b>'+t("win")+'</b></p><p>'+t("how1")+'</p>'+
+      html='<p><b>'+t("win")+'</b></p>'+stamps+'<p>'+t("how1")+'</p>'+
        line(drop(),t("switch0",{n:3}))+line(flower(0),t("switch1"))+
        '<p>'+t("hints")+'</p><p>'+t("how2")+'</p><p>'+t("how3")+'</p>'+wallet+record+
        full("close","data-dismiss")+(flight?"":'<button class="full" data-reset>'+t("reset")+'</button>');
@@ -261,6 +262,7 @@
       for(const [id,n] of p.honey.entries())html+=line(portrait(id),t("job"+Number(s.bees[id].pollen)),drop()+' +'+n);
       if(p.pair)html+=line(flower(p.pair[0])+"→"+flower(p.pair[1]),t("order"),jar()+" +"+p.bonus);
       if(p.unlocked.length)html+='<div class="flowers"><b>'+t("new")+'</b>'+p.unlocked.map(k=>'<span>'+flower(k)+name(k)+'</span>').join("")+'</div>';
+      if(!s.win)html+=stamps;
       if(p.yearEnd)html+='<p class="prize">'+t("yearly")+' · '+p.yearTotal+' ★ '+s.yearBest+'</p>';
       html+='<p>'+t("total")+' '+s.total+'/'+G.target+' · '+t("book")+' '+G.count(s)+'/13</p>';
       html+='<p>'+t("tomorrow")+' · '+season(G.season(s))+' · '+weather(s)+'</p>'+full("next","data-dismiss");

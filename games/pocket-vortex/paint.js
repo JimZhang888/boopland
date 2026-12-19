@@ -248,6 +248,19 @@ const StreetArt = typeof City === "undefined" ? null : (() => {
     c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,width,height);
     const s=Math.min((width-10)/(g.right-g.left),(height-10)/(g.bottom-g.top));
     const x=p=>width/2+(p-(g.right+g.left)/2)*s,y=p=>height/2+(p-(g.top+g.bottom)/2)*s;
+    if(g.timed&&!preview){
+      c.save();
+      for(let i=0;i<4;i++){
+        const a=i%2?x(0):0,b=i<2?0:y(0);
+        const w=i%2?width-a:x(0),h=i<2?y(0):height-b;
+        const fraction=g.zones[i]/City.zoneGoal[g.id];
+        c.fillStyle=fraction===1?'#f8ce6699':'#48795f0c';
+        c.fillRect(a,b,w,h);
+        c.fillStyle='#38664f';c.fillRect(a+3,i<2?2:height-5,(w-6)*fraction,3);
+      }
+      c.setLineDash([3,3]);c.strokeStyle='#85674e';c.lineWidth=1;
+      c.beginPath();c.moveTo(x(0),0);c.lineTo(x(0),height);c.moveTo(0,y(0));c.lineTo(width,y(0));c.stroke();c.restore();
+    }
     c.fillStyle='#dbd3bd';
     for(const p of g.map.x)c.fillRect(x(p)-1,y(g.top),2,y(g.bottom)-y(g.top));
     for(const p of g.map.y)c.fillRect(x(g.left),y(p)-1,x(g.right)-x(g.left),2);

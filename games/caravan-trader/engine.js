@@ -33,7 +33,8 @@
   }
   const draw = (s, n) => Math.floor(random(s) * n);
   const capacity = s => 30 + s.upgrades.wagon * 15;
-  const load = s => s.cargo.reduce((a, b) => a + b, 0);
+  const goodsLoad = s => s.cargo.reduce((a, b) => a + b, 0);
+  const load = s => goodsLoad(s) + (s.relay?.accepted ? s.relay.qty : 0);
   const season = s => Math.floor((s.day - 1) / 16) % 4;
   function log(s, key, data = {}) {
     s.log.unshift({ key, data, turn: s.turn, day: s.day });
@@ -52,7 +53,7 @@
     const normalized = (Number(seed) >>> 0) || 1;
     const s = { version: VERSION, seed: normalized, rng: normalized, mode, status: 'active', turn: 0, day: 1,
       city: 0, cash: 1200, cargo: GOODS.map(() => 0), upgrades: { wagon: 0, guard: 0, scout: 0 },
-      visited: [true, false, false, false, false, false], delivered: 0, distance: 0,
+      visited: [true, false, false, false, false, false], delivered: 0, distance: 0, relay: null,
       markets: [], orders: [], nextOrder: 1, log: [], lastEvent: null, award: null };
     for (let c = 0; c < 6; c++) s.markets.push({ cash: 50000, stock: GOODS.map((_, g) => Math.round(47 - FACTORS[c][g] * 13) + draw(s, 12)), noise: GOODS.map(() => 94 + draw(s, 13)) });
     for (let i = 0; i < 3; i++) s.orders.push(newOrder(s, i));
@@ -108,7 +109,7 @@
     if (style === 'swift') { days = Math.max(1, days - 1); fee = Math.ceil(fee * 1.15); risk += 8; }
     risk = clamp(risk, 2, 36);
     return { to, style, distance, days, fee, risk, toll: Math.ceil(fee * .6) + 10,
-      theft: Math.ceil(load(s) * .15), emptyTheft: 25 + distance * 5,
+      theft: Math.ceil(goodsLoad(s) * .15), emptyTheft: 25 + distance * 5,
       probabilities: { bandits: risk, storm: 12, toll: 10, find: 10, gift: 8, calm: 60 - risk } };
   }
   function refresh(s, days) {
@@ -128,12 +129,38 @@
     }
     if (s.mode !== 'free' && s.turn >= 40) s.status = 'lastMarket';
   }
+  function offerRelay(s, leg) {
+    if (s.status !== 'active' || s.turn >= 1000000) return null;
+    const city = (s.city + 1 + ((s.seed + s.delivered + 2 * leg) % 5)) % 6;
+    const distance = route(s, city, 'normal').distance;
+    const due = Math.min(s.turn + 2, s.mode === 'free' ? 1000000 : 40);
+    return { city, leg, qty: 4 + 2 * leg, due, reward: 90 + leg * 115 + distance * 36, accepted: false };
+  }
+  function finishRelay(s) {
+    const r = s.relay;
+    if (!r) return;
+    if (!r.accepted) { s.relay = null; return; }
+    if (s.city === r.city) {
+      s.cash += r.reward;
+      log(s, 'freight', { city: r.city, money: r.reward });
+      s.relay = r.leg === 1 ? offerRelay(s, 2) : null;
+    } else if (s.turn >= r.due) {
+      log(s, 'missed', { city: r.city });
+      s.relay = null;
+    }
+  }
+  function estimate(s, to, style) {
+    const r = route(s, to, style);
+    if (!r) return null;
+    const freight = s.relay?.accepted && s.relay.city === to ? s.relay.reward : 0;
+    return wealth({ ...s, city: to }) - wealth(s) - r.fee + freight;
+  }
   function resolveEvent(s, r) {
     const roll = random(s) * 100;
     let event;
     if (roll < r.risk) {
       let lost = 0, money = 0;
-      const before = load(s);
+      const before = goodsLoad(s);
       if (before) {
         lost = Math.min(before, Math.ceil(before * .15));
         for (let i = 0; i < lost; i++) {
@@ -166,6 +193,17 @@
     if (['won', 'lost'].includes(state.status)) return reject(state, 'finished');
     const s = clone(state);
     const { type } = action;
+    if (type === 'relay' || type === 'decline') {
+      const r = s.relay;
+      if (!r || r.accepted || s.status !== 'active') return reject(state, 'invalid');
+      if (type === 'decline') s.relay = null;
+      else {
+        if (load(s) + r.qty > capacity(s)) return reject(state, 'capacity');
+        r.accepted = true;
+        log(s, 'packed', { city: r.city, qty: r.qty, due: r.due });
+      }
+      return { ok: true, state: s, code: type };
+    }
     if (type === 'buy' || type === 'sell') {
       const { good, qty } = action;
       if (!integer(good, 0, 5) || !integer(qty, 1, 120)) return reject(state, 'invalid');
@@ -201,6 +239,7 @@
       s.cargo[o.good] -= o.qty; s.cash += o.reward; s.delivered++;
       log(s, 'delivered', { city: o.city, good: o.good, qty: o.qty, money: o.reward });
       s.orders[index] = newOrder(s, index);
+      if (!s.relay && s.delivered >= 3) s.relay = offerRelay(s, 1);
       return { ok: true, state: s, code: 'delivered', detail: { city: o.city, good: o.good, qty: o.qty, money: o.reward } };
     }
     if (type === 'settle') {
@@ -219,11 +258,12 @@
       s.city = r.to; s.visited[s.city] = true;
       const event = resolveEvent(s, r);
       refresh(s, r.days + (event.key === 'storm' ? 1 : 0));
+      finishRelay(s);
       log(s, 'travel', { city: s.city, money: r.fee, days: r.days + (event.key === 'storm' ? 1 : 0) });
       return { ok: true, state: s, code: 'travel', detail: { ...r, event } };
     }
     s.turn++; s.day += 2; s.cash += 65; s.lastEvent = { key: 'work' };
-    refresh(s, 2); log(s, 'work', { money: 65, days: 2 });
+    refresh(s, 2); finishRelay(s); log(s, 'work', { money: 65, days: 2 });
     return { ok: true, state: s, code: 'work', detail: { money: 65, days: 2 } };
   }
   function validate(s) {
@@ -240,7 +280,12 @@
     if (!Array.isArray(s.markets) || s.markets.length !== 6 || s.markets.some(m => !m || !integer(m.cash, 0, 1e12) || !Array.isArray(m.stock) || m.stock.length !== 6 || m.stock.some(x => !integer(x, 0, 120)) || !Array.isArray(m.noise) || m.noise.length !== 6 || m.noise.some(x => !integer(x, 86, 114)))) return false;
     if (!Array.isArray(s.orders) || s.orders.length !== 3 || s.orders.some(o => !o || !integer(o.id, 1, s.nextOrder - 1) || !integer(o.city, 0, 5) || !integer(o.good, 0, 5) || !integer(o.qty, 6, 13) || !integer(o.reward, 1, 10000) || !integer(o.due, s.turn, s.turn + 13))) return false;
     if (new Set(s.orders.map(o => o.id)).size !== 3 || new Set(s.orders.map(o => o.city)).size !== 3) return false;
-    const logKeys = ['started', 'expired', 'event_bandits', 'event_storm', 'event_toll', 'event_find', 'event_gift', 'event_calm', 'continued', 'buy', 'sell', 'upgrade', 'delivered', 'won', 'lost', 'travel', 'work'];
+    const r = s.relay;
+    if (r != null && (s.delivered < 3 || !integer(r.city, 0, 5) || r.city === s.city ||
+        !integer(r.leg, 1, 2) || r.qty !== 4 + 2 * r.leg || typeof r.accepted !== 'boolean' ||
+        !integer(r.due, s.turn + 1, Math.min(s.turn + 2, s.mode === 'free' ? 1000000 : 40)) ||
+        !integer(r.reward, 241, 536))) return false;
+    const logKeys = ['packed', 'freight', 'missed', 'started', 'expired', 'event_bandits', 'event_storm', 'event_toll', 'event_find', 'event_gift', 'event_calm', 'continued', 'buy', 'sell', 'upgrade', 'delivered', 'won', 'lost', 'travel', 'work'];
     if (!Array.isArray(s.log) || s.log.length > 20 || s.log.some(x => !x || !logKeys.includes(x.key) || !integer(x.turn, 0, s.turn) || !integer(x.day, 1, s.day) || !x.data || typeof x.data !== 'object' || Object.values(x.data).some(v => !(typeof v === 'string' && v.length < 50) && !(Number.isFinite(v) && v >= 0 && v <= 1e12)))) return false;
     if (s.lastEvent !== null && (!s.lastEvent || !['bandits', 'storm', 'toll', 'find', 'gift', 'calm', 'work'].includes(s.lastEvent.key) || Object.entries(s.lastEvent).some(([k, v]) => k !== 'key' && !integer(v, 0, 1e6)))) return false;
     if (s.award !== null && (!s.award || !['charter', 'guild'].includes(s.award.mode) || !['won', 'lost'].includes(s.award.status) || !integer(s.award.wealth, 0, 1e12) || !integer(s.award.turn, 0, 40))) return false;
@@ -265,5 +310,5 @@
     } catch { return null; }
   }
   return Object.freeze({ VERSION, GOODS, BASE, CITIES, POINTS, FACTORS, MODES, UPGRADES, STYLES,
-    create, act, route, price, quote, maxTrade, load, capacity, season, wealth, goals, validate, serialize, deserialize });
+    create, act, route, estimate, price, quote, maxTrade, load, capacity, season, wealth, goals, validate, serialize, deserialize });
 });

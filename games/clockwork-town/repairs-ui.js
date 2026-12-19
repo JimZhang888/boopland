@@ -1,6 +1,15 @@
 /* Commissions use their own save slot; opening, retrying or leaving keeps the journey. */
 window.mountClockworkRepairs = function(getFlags) {
   'use strict';
+  const extraText = {
+    clock: ["水力钟 · 连环委托","Water clock","水時計の連作","물시계 수리","Horloge à eau","Wasseruhr","Reloj de agua","Relógio de água"],
+    outlet: ["A 罐的 {n} 格水挂在哪侧？选择后交换砝码，可以撤销重选。","Which side gets tank A’s {n} units? Swap weights or undo to reroute.","A の水 {n} をどちら側へ？重りを交換。戻して変更可能。","A의 물 {n}칸을 어느 쪽에 걸까요? 추를 바꾸거나 취소하세요.","Quel côté reçoit les {n} unités du bac A ? Échangez les poids ou annulez.","Auf welche Seite kommen {n} Einheiten aus A? Gewichte tauschen oder zurück.","¿Qué lado recibe las {n} unidades de A? Intercambia pesos o deshaz.","Qual lado recebe {n} unidades de A? Troque os pesos ou desfaça."],
+    load: ["{side}额外加 {n}。交换两枚砝码让两侧相等。","{side} +{n}. Swap weights to balance.","{side}に +{n}。重りを入れ替えて水平に。","{side} +{n}. 추를 바꿔 균형을 맞추세요.","{side} +{n}. Équilibrez les poids.","{side} +{n}. Gewichte zum Ausgleich tauschen.","{side} +{n}. Intercambia pesos para equilibrar.","{side} +{n}. Troque pesos para equilibrar."]
+  };
+  BooplandI18n.register('clockwork-townPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('clockwork-townPlus.' + key, args);
+
   const R=window.ClockworkRepairs,E=window.ClockworkTown,I=window.BooplandI18n;
   const t=(k,v)=>I.t('clockwork.'+k,v),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const key='boopland-clockwork-town-repairs-v1',letters='ABCDEF';
@@ -24,6 +33,60 @@ window.mountClockworkRepairs = function(getFlags) {
     const torque=R.torque(l,s.board),half=s.board.length/2;
     return `<p class="balance-readout" role="status">${esc(t('balanceReadout',torque))}</p><div class="repair-scales">${[0,1].map(side=>`<section><p>${esc(t(side?'repairSideRight':'repairSideLeft'))}</p><div class="repair-weights">${s.board.slice(side*half,(side+1)*half).map((v,j)=>{const i=side*half+j;return `<button type="button" data-move="${i}" aria-pressed="${s.choice===i}" ${done?'disabled':''} aria-label="${esc(t('weightLabel',{slot:letters[i],value:v,distance:Math.abs(l.arms[i])}))}"><small>${letters[i]} ×${Math.abs(l.arms[i])}</small><strong>${v}</strong></button>`;}).join('')}</div></section>`).join('')}</div>`;
   }
+  const clockKey=key+'-water-clock';
+  let clocks=[R.cascade(0),R.cascade(1)],routeIndex=0,choice=null,clockHint='',medals=[0,0];
+  try{
+    const data=JSON.parse(localStorage.getItem(clockKey));
+    clocks=clocks.map((c,i)=>R.cascade(i,data?.trails?.[i])||c);
+    medals=medals.map((_,i)=>Number.isInteger(data?.best?.[i])&&data.best[i]>0?data.best[i]:0);
+  }catch{}
+  function storeClocks(){
+    try { localStorage.setItem(clockKey,JSON.stringify({trails:clocks.map(c=>c.trail),best:medals})); }
+    catch { saved=false; }
+  }
+  function waterClock(){
+    const c=clocks[routeIndex],{stage,board,l}=c;
+    const tab=(i)=>'<button data-clock="'+i+'" aria-pressed="'+(routeIndex===i)+'">'+letters[i]+' · '+(medals[i]?'✓ '+medals[i]:'○')+'</button>';
+    let body='<div class="repair-actions">'+tab(0)+tab(1)+'</div><p class="repair-collection">'+
+      [t('repairPipe'),t('repairWater'),t('repairBalance')].map((v,i)=>(stage>[0,1,3][i]?'✓ ':'')+esc(v)).join(' → ')+'</p>';
+    if(stage===2){
+      body+='<p class="dialog-copy">'+esc(plus('outlet',{n:board[0]}))+'</p><div class="repair-actions">'+
+        button('feed-left','repairSideLeft')+button('feed-right','repairSideRight')+'</div>';
+    } else if(stage===4){
+      body+='<p class="repair-collection">✓ '+esc(t('repairMoves',{moves:c.steps,par:c.par}))+'</p>';
+    } else {
+      const note=stage===3?plus('load',{n:l.waterLeft||l.waterRight,side:t(c.side?'repairSideRight':'repairSideLeft')}):t(stage?'repairWaterRule':'repairPipeRule');
+      body+='<p class="dialog-copy">'+esc(note)+'</p><div class="repair-board">'+renderBoard({board,choice},l)+'</div>';
+    }
+    const feedback=clockHint?esc(t(['repairHintPipe','repairHintWater',null,'repairHintBalance'][stage],clockHint)):'';
+    return body+'<p class="repair-feedback" role="status">'+(feedback?c.steps+' · '+feedback:'')+'</p><div class="repair-actions">'+
+      button('undo','undo',!c.trail.length)+button('hint','repairHint',stage===2||stage===4)+
+      button('fresh-clock','repairRetry',!c.trail.length)+button('classic','repairBack')+'</div>';
+  }
+  function tickClock(b,action){
+    const c=clocks[routeIndex],{stage,board,l}=c;
+    let trail=c.trail.slice();
+    clockHint='';
+    if(b.dataset.clock!==undefined)routeIndex=Number(b.dataset.clock);
+    else if(action==='undo')trail.pop();
+    else if(action==='fresh-clock')trail=[];
+    else if(action==='hint'){
+      const m=R.route(l,board)?.[0];
+      if(m)clockHint=stage===0?{index:m[0]+1}:stage===1?{from:letters[l.edges[m[0]][0]],to:letters[l.edges[m[0]][1]]}:{from:letters[m[0]],to:letters[m[1]]};
+    }else if(stage===2)trail.push(action==='feed-left'?0:1);
+    else if(b.dataset.move!==undefined){
+      const i=Number(b.dataset.move);
+      if(stage===3&&choice===null){choice=i;render();return;}
+      trail.push(stage===3?[choice,i].sort((a,b)=>a-b):[i]);
+    }
+    choice=null;
+    const next=R.cascade(c.path,trail);
+    if(next){
+      clocks[c.path]=next;
+      if(next.stage===4)medals[c.path]=Math.min(medals[c.path]||Infinity,next.steps);
+    }
+    storeClocks();render();
+  }
   function render(){
     const active=document.activeElement,focusMove=active?.dataset.move,focusAction=active?.dataset.repairAction,focusTab=active?.dataset.repairTab;
     const s=book.current,l=s&&R.get(s.id);
@@ -32,9 +95,12 @@ window.mountClockworkRepairs = function(getFlags) {
     if(mode==='list') {
       const records=R.levels.map(level=>R.restoreRun(book.records[level.id])).filter(Boolean),stars=records.reduce((n,r)=>n+R.stars(r),0);
       html=`<p class="repair-intro">${esc(t('repairsIntro'))}</p><p class="repair-collection">${esc(t('repairCollection',{done:records.length,stars}))}</p><div class="repair-tabs" role="group" aria-label="${esc(t('repairs'))}">${['pipe','water','balance'].map(type=>`<button type="button" data-repair-tab="${type}" aria-pressed="${tab===type}">${esc(kind({type}))}</button>`).join('')}</div>`;
+      html+='<div class="mix-entry"><button id="water-clock" data-repair-action="cascade">⚙ '+esc(plus('clock'))+' · '+medals.filter(Boolean).length+'/2</button></div>';
       const list=R.levels.filter(level=>level.type===tab);
       html+=`<p class="repair-lock">${unlocked(list[0])?'':esc(t('repairLocked',{chapter:t({power:'stepPower',watered:'stepWater',bridgeOpen:'stepBridge'}[list[0].unlock])}))}</p><div class="repair-list">${list.map(level=>{const best=R.restoreRun(book.records[level.id]);return `<button type="button" data-level="${level.id}" aria-label="${esc(title(level))}" ${unlocked(level)?'':'disabled'}><span>${String(level.tier).padStart(2,'0')}</span><strong aria-hidden="true">${best?'★'.repeat(R.stars(best))+'☆'.repeat(3-R.stars(best)):'○ ○ ○'}</strong><small>${esc(best?t('repairBest',{moves:best.actions.length,stars:R.stars(best)}):t('repairNew'))}</small></button>`;}).join('')}</div>`;
       html+=`<div class="mix-entry">${button('mixes','mixes')}</div>`;
+    }else if(mode==='cascade'){
+      heading=plus('clock');html=waterClock();
     }else if(mode==='mixes'){
       heading=t('mixes');html=`<p class="dialog-copy">${esc(t('mixIntro'))}</p><div class="mix-list">${['pipe','water','balance'].map(type=>{const level=R.get(book.mixes[type]||R.mixedId(type)),run=book.runs[level.id];return `<button type="button" data-mix-type="${type}" ${unlocked(level)?'':'disabled'}><strong>${esc(title(level))}</strong><span>${esc(unlocked(level)?run?t('mixResume',{moves:run.actions.length}):t('mixStart'):t('repairLocked',{chapter:t({power:'stepPower',watered:'stepWater',bridgeOpen:'stepBridge'}[level.unlock])}))}</span></button>`;}).join('')}</div><div class="repair-actions">${button('classic','repairBack')}</div>`;
     }else if(mode==='confirm'){
@@ -59,6 +125,8 @@ window.mountClockworkRepairs = function(getFlags) {
     const s=book.current,l=s&&R.get(s.id),action=b.dataset.repairAction;
     if(action==='close'){dialog.close();return;}
     if(action==='mixes'||action==='classic'||action==='list'){mode=action==='mixes'||action==='list'&&l?.mixed?'mixes':'list';hint=null;render();return;}
+    if(action==='cascade'){choice=null;clockHint='';mode='cascade';render();return;}
+    if(mode==='cascade'){tickClock(b,action);return;}
     if(!s||!unlocked(l))return;
     if(action==='cancel')mode='play';
     if(action==='retry')mode='confirm';

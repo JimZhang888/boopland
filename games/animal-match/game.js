@@ -1,5 +1,18 @@
 (() => {
   'use strict';
+  const extraText = {
+    mat: ["翻野餐垫","Mats","マット","돗자리","Nappes","Decken","Manteles","Toalhas"],
+    ice: ["碎冰","Ice","氷","얼음","Glace","Eis","Hielo","Gelo"],
+    crate: ["开木箱","Crates","木箱","나무 상자","Caisses","Kisten","Cajas","Caixas"],
+    spare: ["留两步得三星","Save 2 moves for ★★★","2手残して★★★","2회 남기면 ★★★","Gardez 2 coups pour ★★★","2 Züge übrig für ★★★","Guarda 2 pasos para ★★★","Poupe 2 jogadas para ★★★"],
+    finish: ["结算","Finish","終了","결산","Finir","Ziel","Fin","Fim"],
+    missions: ["首关按分数评星。之后达标得一星，完成任务得两星，再留两步得三星。消除垫上动物、敲冰两次、消木箱或邻格，或收集指定动物。点下方关号重开。","Level 1 uses score. Then hit the score, finish the task and save two moves for ★★★. Clear mats, hit ice twice, clear crates or neighbors, or collect one species. Pick a level to restart.","初回は点数。以降は目標点・任務・残り2手で各★。敷物を消す、氷に2回、箱か隣を消す、動物を集める。番号で再開。","첫 판은 점수제. 이후 목표 점수, 임무, 2회 남기기마다 별 하나. 돗자리 제거, 얼음 두 번, 상자나 옆칸 제거, 동물 모으기. 번호로 재시작.","Niveau 1 au score. Puis score, mission et 2 coups restants pour ★★★. Visez nappes, glace deux fois, caisses ou voisins, ou un animal. Numéro pour recommencer.","Erst Punkte. Danach Ziel, Aufgabe und 2 Restzüge für ★★★. Decken treffen, Eis zweimal, Kisten oder Nachbarn, Tiere sammeln. Nummer startet neu.","Primero puntos. Luego meta, misión y 2 turnos libres para ★★★. Limpia manteles, hielo dos veces, cajas o vecinos, o reúne animales. El número reinicia.","Primeiro pontos. Depois meta, missão e 2 jogadas sobrando para ★★★. Acerte toalhas, gelo duas vezes, caixas ou vizinhos, ou colete animais. O número reinicia."],
+    specials: ["第 3 关起，四连留下 ↔ 或 ↕，再次消除清整线。T/L 形留下 ✹ 炸九格。五连留下彩虹 ★，交换消同类。","From level 3, match 4 for a line, T/L for a 3×3 blast. Match again to fire. Swap a five-match ★ to clear a species.","第3面から、4個で一列、T/Lで周囲を消す印。再度そろえて発動。5個の★は交換した種類を消します。","3단계부터 4개는 줄, T/L은 3×3. 다시 맞춰 발동. 5개 ★와 바꾼 동물은 모두 제거.","Dès le niveau 3, 4 en ligne, T/L pour 3×3. Réalignez pour activer. Échangez l’étoile de 5 pour effacer une espèce.","Ab Level 3, 4 für eine Linie, T/L für 3×3. Erneut kombinieren zum Auslösen. 5 gibt ★ zum Tauschen für eine Tierart.","Desde el nivel 3, 4 da línea, T/L área 3×3. Combina de nuevo. Con 5, cambia ★ para borrar una especie.","A partir da fase 3, 4 dá uma linha, T/L área 3×3. Combine de novo. Com 5, troque ★ para eliminar uma espécie."]
+  };
+  BooplandI18n.register('animal-matchPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('animal-matchPlus.' + key, args);
+
   const E = AnimalMatch, A = AnimalArt, I = BooplandI18n;
   const $ = id => document.getElementById(id);
   const animalKeys = ['fox', 'cat', 'rabbit', 'frog', 'chick', 'bear'];
@@ -9,6 +22,23 @@
   const read = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, String(value)); } catch { /* Play without persistence. */ } };
   let board = [], score = 0, remaining = 26, shuffles = 2, level = 1;
+  let mission=E.picnic(1), secured=0;
+  const badges={row:'↔',column:'↕',blast:'✹',rainbow:'★'};
+  const albumKey='boopland-picnic-stars';
+  const album=Array.from({length:16},(_,i)=>Math.min(3,Math.max(0,parseInt(read(albumKey,'')[i])||0)));
+  const target=()=>Math.min(10800,E.target(level));
+  const missionLabel=()=>level===1?t('boardNote'):(mission.type==='collect'?t(animalKeys[mission.animal]):plus(mission.type))+' · '+E.left(mission);
+  function earnedStars(){
+    if(level===1)return E.stars(score,target());
+    if(score<target())return 0;
+    return Math.max(secured,E.left(mission)?1:remaining>=2?3:2);
+  }
+  function remember(){
+    secured=earnedStars();
+    if(level<=album.length&&secured>album[level-1]){
+      album[level-1]=secured;save(albumKey,album.join(''));
+    }
+  }
   let selected = null, focused = 0, busy = false, ended = false, serial = 0, round = 0;
   let best = Math.max(0, Number(read('boopland-animal-match-best', 0)) || 0);
   let sound = read('boopland-animal-match-sound', 'false') === 'true';
@@ -30,10 +60,14 @@
     busy = value;
     $('board').setAttribute('aria-busy', String(value));
     $('hint').disabled = value || ended;
+    $('picnic').disabled=value;
     $('shuffle').disabled = value || ended || shuffles <= 0;
   }
   function updateStats() {
-    const goal = E.target(level), earned = E.stars(score, goal);
+    const goal=target(),earned=earnedStars();
+    $('picnic').textContent=(earned?'✓ '+plus('finish')+' · ':'')+missionLabel();
+    $('picnic').classList.toggle('ready',!!earned);
+    $('picnic').disabled=busy;
     $('score').textContent = format(score); $('best').textContent = format(best);
     $('moves').textContent = remaining; $('target').textContent = format(goal);
     $('level').textContent = t('level', { level: String(level).padStart(2, '0') });
@@ -44,6 +78,7 @@
     [...$('stars').children].forEach((star, i) => star.classList.toggle('earned', i < earned));
     const next = earned === 0 ? goal : earned === 1 ? Math.ceil(goal * 1.4) : Math.ceil(goal * 1.8);
     $('goal-note').textContent = earned === 3 ? t('allStars') : t(earned ? 'nextStar' : 'targetLeft', { points: format(next - score) });
+    if(level>1&&earned)$('goal-note').textContent=earned===3?t('allStars'):earned===2?plus('spare'):missionLabel();
     document.querySelector('.moves-card').classList.toggle('low', remaining <= 5);
     $('sound').setAttribute('aria-pressed', String(sound));
     $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
@@ -67,7 +102,12 @@
         if (newRows.has(tile.id)) { node.style.transition = 'none'; place(node, index, newRows.get(tile.id)); }
       }
       node.dataset.index = index;
+      const mark=mission.marks[index];
+      if(mark)node.dataset.cover=mission.type;else delete node.dataset.cover;
+      if(mark&&['ice','crate'].includes(mission.type))node.dataset.layer=mark;else delete node.dataset.layer;
+      if(tile.special)node.dataset.power=badges[tile.special];else delete node.dataset.power;
       node.setAttribute('aria-label', t('tile', { row: Math.floor(index / 8) + 1, col: index % 8 + 1, animal: t(animalKeys[tile.type]) }));
+      if(mark||tile.special)node.setAttribute('aria-label',node.getAttribute('aria-label')+' '+(mark?plus(mission.type)+' '+mark:'')+' '+(badges[tile.special]||''));
       node.setAttribute('aria-pressed', String(selected === index));
       node.tabIndex = index === focused ? 0 : -1;
       node.classList.toggle('selected', selected === index);
@@ -131,16 +171,24 @@
     }
     remaining--; updateStats();
     let chain = 0, total = 0, count = 0, found;
-    while ((found = E.matches(board)).length) {
+    for(;;){
+      const effect=E.wave(board,chain?[]:[a,b]);
+      found=effect.hits;
+      if(!found.length)break;
+      mission=E.advanceGoal(mission,board,found);
       chain++; count += found.length;
       const points = E.points(found.length, chain); total += points;
       found.forEach(index => nodes.get(board[index].id).classList.add('removing'));
       celebrate(found, points, chain); tone(chain);
-      score += points;
+      score += points;remember();
       if (score > best) { best = score; save('boopland-animal-match-best', best); }
       updateStats();
       await delay(290); if (currentRound !== round) return;
       found.forEach(index => { board[index] = null; });
+      if(level>=3&&effect.prize){
+        const {index,type,special}=effect.prize;
+        board[index]={...makeTile(type),special};
+      }
       const dropped = E.collapse(board, () => makeTile());
       board = dropped.board; render(dropped.entering);
       await delay(270); if (currentRound !== round) return;
@@ -174,6 +222,7 @@
     setBusy(false);
   }
   function newRound(nextLevel = level) {
+    mission=E.picnic(nextLevel);secured=0;
     round++; clearHints(); level = nextLevel; score = 0; remaining = 26; shuffles = 2;
     selected = null; focused = 0; ended = false; pointer = null;
     board = E.create().map(type => makeTile(type));
@@ -181,6 +230,19 @@
   }
   function renderDialog() {
     const mode = dialogMode;
+    $('mission-help').textContent=plus('missions');
+    $('special-help').textContent=plus('specials');
+    $('chapter-picks').hidden=mode!=='help';
+    $('chapter-picks').replaceChildren();
+    if(mode==='help'){
+      album.forEach((stars,i)=>{
+        const b=document.createElement('button'),m=E.picnic(i+1);
+        b.textContent=(i+1)+' '+(i===0?'✿':m.type==='collect'?t(animalKeys[m.animal]):plus(m.type))+' '+'★'.repeat(stars);
+        b.dataset.picnic=i+1;
+        b.onclick=()=>{ $('dialog').close();newRound(i+1); };
+        $('chapter-picks').append(b);
+      });
+    }
     $('dialog-art').innerHTML = mode === 'result' ? A.portrait(0) + A.portrait(2) + A.portrait(4) : A.portrait(mode === 'help' ? 3 : 5);
     $('friend-list').hidden = mode !== 'help';
     $('dialog-art').hidden = mode === 'help';
@@ -193,9 +255,10 @@
       $('dialog-title').textContent = t('restartTitle'); $('dialog-description').textContent = t('restartDesc');
       $('dialog-primary').textContent = t('restartConfirm'); $('dialog-secondary').textContent = t('continue');
     } else {
-      const stars = E.stars(score, E.target(level));
+      const stars = earnedStars();
       $('dialog-title').textContent = t(stars ? 'winTitle' : 'loseTitle');
-      $('dialog-description').textContent = t(stars ? 'winDesc' : 'loseDesc', { level, score: format(score), target: format(E.target(level)) });
+      $('dialog-description').textContent = t(stars ? 'winDesc' : 'loseDesc', { level, score: format(score), target: format(target()) });
+      if(level>1)$('dialog-description').textContent+=' · '+missionLabel();
       $('result-stars').innerHTML = Array.from({ length: 3 }, (_, i) => `<span class="${i < stars ? '' : 'empty'}">✦</span>`).join('');
       $('dialog-primary').textContent = t(stars ? 'next' : 'again');
       $('dialog-secondary').hidden = !stars; $('dialog-secondary').textContent = t('again');
@@ -257,22 +320,24 @@
     clearHints(); selected = null; render();
     const options = E.moves(board); if (!options.length) { mix(true); return; }
     // Compare only guaranteed clears. Refills are random and never sampled here.
-    const ranked = options.map(pair => ({
-      pair, count: E.matches(E.swapped(board, ...pair)).length
-    })).sort((a, b) => b.count - a.count);
-    const { pair, count } = ranked[0];
+    const { pair, count } = E.suggest(board,mission,level>=3);
     pair.forEach(index => nodes.get(board[index].id).classList.add('hinted'));
     setStatus('hintStatus', { points: format(E.points(count, 1)) }); hintTimer = setTimeout(clearHints, 4500);
   });
   $('shuffle').addEventListener('click', () => mix());
   $('restart').addEventListener('click', () => showDialog('restart'));
+  $('picnic').onclick=()=>{
+    if(busy)return;
+    if(!earnedStars()){showDialog('help');return;}
+    remember();showDialog('result');
+  };
   $('help').addEventListener('click', () => showDialog('help'));
   $('sound').addEventListener('click', () => { sound = !sound; save('boopland-animal-match-sound', sound); updateStats(); if (sound) tone(); else audio?.suspend().catch(() => {}); });
   $('dialog-close').addEventListener('click', closeDialog);
   $('dialog').addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
   $('dialog-primary').addEventListener('click', () => {
     if (dialogMode === 'help') { closeDialog(); return; }
-    const nextLevel = dialogMode === 'result' && E.stars(score, E.target(level)) ? level + 1 : level;
+    const nextLevel = dialogMode === 'result' && earnedStars() ? level + 1 : level;
     $('dialog').close(); newRound(nextLevel); $('hint').focus({ preventScroll: true });
   });
   $('dialog-secondary').addEventListener('click', () => {

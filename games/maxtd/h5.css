@@ -132,7 +132,7 @@ main {
   .roster { gap: 2px; }
 }
 @media (max-width: 620px) {
-  html:not(:lang(zh-CN)) .resource-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+  html:not(:lang(zh-CN)) .resource-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   html:not(:lang(zh-CN)) .unit-name { font-size: 11px; }
   html:not(:lang(zh-CN)) .note-actions button { font-size: 11px; max-width: 26vw; overflow-wrap: anywhere; }
   html:not(:lang(zh-CN)) .field-note p { font-size: 11px; overflow-wrap: anywhere; }
@@ -197,7 +197,7 @@ main {
 }
 @media (max-width: 620px), (max-height: 560px) {
   .wave-hp { display: block; margin: 0; font-size: 10px; white-space: nowrap; }
-  .wave-resource .resource-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+  .wave-resource .resource-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .long-name { display: none; }
   .short-name { display: inline; }
   .field-note small { display: block; }
@@ -249,4 +249,8 @@ main {
 }
 @media (max-width: 480px) {
   .note-actions :is(#note-info,#note-cancel) { padding: 0 9px; }
+}
+
+@media(max-width:400px){
+  .forecast .status-pill{max-width:98px;overflow-wrap:anywhere;line-height:1.05;font-size:11px}
 }

@@ -1,16 +1,29 @@
 (function () {
   'use strict';
+  const extraText = {
+    gear: ["齿轮联动","Geared pipes","連動ギア","연동 기어","Engrenages","Zahnräder","Engranajes","Engrenagens"],
+    rule: ["同字母的管件反向联动，一起锁定。两个模式进度分开。","Matching letters turn in opposite directions and lock together. Progress is separate.","同じ文字は逆回転し、一緒にロック。記録は別です。","같은 글자는 반대로 돌고 함께 잠깁니다. 진행은 별도 저장됩니다.","Les mêmes lettres tournent en sens inverse et se bloquent ensemble. Suivi séparé.","Gleiche Buchstaben drehen gegenläufig und rasten zusammen ein. Getrennte Spielstände.","Letras iguales giran al revés entre sí y se fijan juntas. Progreso separado.","Letras iguais giram em sentidos opostos e travam juntas. Progresso separado."],
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico"]
+  };
+  BooplandI18n.register('pipe-workshopPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('pipe-workshopPlus.' + key, args);
+
   const E = window.PipeWorkshop, I = window.BooplandI18n, Art = window.PipeWorkshopArt;
   const t = (key, values) => I.t('pipeWorkshop.' + key, { totalLevels: E.LEVELS.length, ...values });
   const $ = id => document.getElementById(id);
   // Use the same port masks and live gauges in the example and on the board.
   document.querySelector('.help-sketch').innerHTML = [2, 10, 8]
     .map((mask, i) => Art.tile(mask, i === 0, i === 2, false, '')).join('');
-  const STORE_KEY = 'boopland-pipe-workshop-v1';
+  const baseKey = 'boopland-pipe-workshop-v1', books = new Map();
+  let geared = false;
+  try { geared = localStorage.getItem(baseKey+'-mode') === 'gears'; } catch {}
+  const bookKey = () => baseKey + (geared ? '-gears' : '');
   const board = $('board'), stage = $('board-stage');
   let raw = null, storageAvailable = true, restored = null;
-  try { raw = localStorage.getItem(STORE_KEY); restored = E.decode(raw); } catch { storageAvailable = false; }
-  let state = restored ? restored.state : E.create(0);
+  try { raw = localStorage.getItem(bookKey()); restored = E.decode(raw);
+    if (!!restored?.state.pairs !== geared) restored = null; } catch { storageAvailable = false; }
+  let state = restored ? restored.state : E.create(0,geared);
   let completed = restored ? restored.completed : {};
   let selected = E.puzzle(state.level).source, lockMode = false, showErrors = false, highlighted = -1;
   let pendingHint = -1, reverseMode = false;
@@ -23,7 +36,7 @@
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   };
   function save() {
-    try { localStorage.setItem(STORE_KEY, E.encode(state, completed)); storageAvailable = true; }
+    try { localStorage.setItem(bookKey(), E.encode(state, completed)); storageAvailable = true; }
     catch { storageAvailable = false; }
     $('save-note').textContent = t(storageAvailable ? 'saved' : 'saveFailed');
     $('save-note').classList.toggle('unsaved', !storageAvailable);
@@ -65,6 +78,17 @@
       kind: t(isSource ? 'source' : isTerminal ? 'terminal' : 'pipe'), ports: directions,
       flow: t(report.reached[index] ? 'connected' : 'unconnected'), lock: t(state.locks[index] ? 'locked' : 'unlocked')
     }));
+    const pair = state.pairs?.findIndex(p => p.includes(index)) ?? -1;
+    if (pair >= 0) {
+      const tag = document.createElement('span');
+      tag.className = 'gear-label';
+      const mark = String.fromCharCode(65+pair);
+      tag.textContent = mark + (reverseMode ? '↺' : '↻');
+      button.append(tag);
+      button.dataset.gear = mark;
+      button.setAttribute('aria-label', button.getAttribute('aria-label')+' · '+plus('gear')+' '+mark);
+      button.setAttribute('aria-label', button.getAttribute('aria-label') + ' · ' + plus('gear') + ' ' + mark);
+    } else delete button.dataset.gear;
     button.setAttribute('aria-pressed', String(state.locks[index]));
   }
   function render() {
@@ -79,7 +103,8 @@
     board.style.setProperty('--size', p.size);
     board.classList.toggle('solved', state.status === 'solved');
     [...board.children].forEach((button, index) => drawTile(button, index, report, p));
-    $('level-caption').textContent = t('levelCaption', { n: state.level + 1 });
+    if (geared) previewPair(selected);
+    $('level-caption').textContent = (geared ? '⚙ ' : '') + t('levelCaption', { n: state.level + 1 });
     $('size-caption').textContent = t('sizeCaption', { size: p.size });
     $('chapter-caption').textContent = t('chapter' + E.LEVELS[state.level].chapter);
     $('connected-value').textContent = report.connected + '/' + report.total;
@@ -96,7 +121,7 @@
     $('lock-mode').setAttribute('aria-pressed', String(lockMode));
     const display = state.status === 'solved' ? { key: 'won' } : showErrors && ['turnStatus','undoStatus'].includes(message.key) ? { key: 'checkStatus' } : message;
     const values = { on: report.terminalsConnected, total: report.terminals, leaks: report.leaks.length, missing: report.total - report.connected, ...display.values };
-    $('status').textContent = t(display.key, values);
+    $('status').textContent = geared && display.key==='ready' ? plus('gear') : t(display.key, values);
     $('status').classList.toggle('warning', ['checkStatus','allConnected','tileLocked','saveFailed'].includes(display.key));
     $('save-note').textContent = t(storageAvailable ? 'saved' : 'saveFailed');
     document.title = t('pageTitle');
@@ -169,11 +194,12 @@
     }
   }
   function loadLevel(level) {
-    closeDialogs(); state = E.create(level); selected = E.puzzle(level).source;
+    closeDialogs(); state = E.create(level,geared); selected = E.puzzle(level).source;
     lockMode = false; showErrors = false; highlighted = -1; pendingHint = -1; message = { key: 'ready' };
     lastTick = performance.now(); render(); save();
   }
   function renderLevels() {
+    $('gear-mode').textContent = geared ? plus('classic') : '⚙ '+plus('gear')+' · 99';
     $('progress-caption').textContent = t('progress', { count: Object.keys(completed).length });
     $('chapter-select').replaceChildren();
     for (const chapter of E.CHAPTERS) {
@@ -201,6 +227,33 @@
       section.append(grid); $('level-list').append(section);
     }
   }
+  $('gear-mode').onclick = () => {
+    save(); books.set(geared,{state,completed}); geared = !geared;
+    let book = books.get(geared);
+    try {
+      localStorage.setItem(baseKey+'-mode',geared?'gears':'classic');
+      book ??= E.decode(localStorage.getItem(bookKey()));
+    } catch {}
+    if (!!book?.state.pairs !== geared) book = null;
+    completed = book?.completed || {};
+    state = book?.state || E.create(0,geared);
+    selected = E.puzzle(state.level).source;
+    pendingHint = highlighted = -1; showErrors = lockMode = reverseMode = false;
+    message = {key:'ready'}; closeDialogs(); render(); save();
+  };
+  function previewPair(index) {
+    index = Number(index);
+    for (const tile of board.children) {
+      const k = Number(tile.dataset.index);
+      const paired = tile.dataset.gear && tile.dataset.gear === board.children[index]?.dataset.gear;
+      tile.classList.toggle('gear-preview', !!paired);
+      if (tile.dataset.gear) tile.querySelector('.gear-label').textContent =
+        tile.dataset.gear + ((reverseMode !== !!(paired && k!==index)) ? '↺':'↻');
+    }
+  }
+  board.addEventListener('pointerover', e=>previewPair(e.target.closest('[data-index]')?.dataset.index));
+  board.addEventListener('pointerleave', ()=>previewPair(-1));
+  board.addEventListener('focusin',e=>previewPair(e.target.closest('[data-index]')?.dataset.index));
   function openLevels() {
     menuChapter = E.LEVELS[state.level].chapter;
     renderLevels(); openDialog('levels-dialog');

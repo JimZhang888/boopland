@@ -80,9 +80,10 @@ const City = (() => {
     return {map,objects,blocks,left,right,top,bottom};
   }
 
+  const zoneGoal=[12,14,16];
   function fresh(id,timed) {
     return {...build(id),id,timed,x:0,y:0,level:0,portion:0,r:radii[0],age:0,score:0,
-      chain:0,streak:0,chainTime:0,boost:0,count:0,clocks:0};
+      chain:0,streak:0,chainTime:0,boost:0,count:0,clocks:0,zones:[0,0,0,0]};
   }
 
   function eat(g,o) {
@@ -93,7 +94,13 @@ const City = (() => {
     g.chain++;
     g.streak=Math.max(g.streak,g.chain);
     g.chainTime=1.65;
-    const points=(o.i===3?30:[10,20,40,70,115,190,350][o.level])*(1+Math.min(3,Math.floor(g.chain/8)));
+    let bonus=0;
+    if(g.timed){
+      // Use the hole's position for every bite, including long-range pulls.
+      const z=Number(g.x>=0)+2*Number(g.y>=0),goal=zoneGoal[g.id];
+      if(g.zones[z]<goal&&++g.zones[z]===goal)bonus=500;
+    }
+    const points=bonus+(o.i===3?30:[10,20,40,70,115,190,350][o.level])*(1+Math.min(3,Math.floor(g.chain/8)));
     g.score+=points;
     if(g.level<6) {
       g.portion+=(o.i===3?1.4:Math.pow(.55,g.level-o.level))/bites[g.level];
@@ -105,7 +112,10 @@ const City = (() => {
   function advance(g,dx,dy,dt,onEat) {
     g.age+=dt;
     g.chainTime=Math.max(0,g.chainTime-dt);
-    if (!g.chainTime) g.chain=0;
+    if(!g.chainTime&&g.chain){
+      g.chain=0;
+      if(g.timed)for(let i=0;i<4;i++)if(g.zones[i]<zoneGoal[g.id])g.zones[i]=0;
+    }
     g.boost=Math.max(0,g.boost-dt);
     const speed=116+g.r*2.05;
     g.x=clamp(g.x+dx*dt*speed,g.left,g.right);
@@ -123,5 +133,5 @@ const City = (() => {
     if(g.timed?g.clocks===g.map.towers.length:g.count===g.objects.length) return 'win';
     if(g.timed&&g.age>=g.map.limit) return 'lost';
   }
-  return {fresh,districts,icons,clamp,advance,radii};
+  return {fresh,zoneGoal,districts,icons,clamp,advance,radii};
 })();

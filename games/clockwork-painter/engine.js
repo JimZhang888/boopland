@@ -1,190 +1,167 @@
-/* The editor, hint previews, level authoring and verification share one bounded VM. */
+/* A strip runs once per turn of the spring. Each sheet reads the very same strip. */
 (function (root) {
   'use strict';
-  const MAX = 120, BUDGET = 512;
-  const open = t => '23456789?M'.includes(t);
-  const cost = s => s.replaceAll(']', '').length;
-  const key = (x,y) => x+','+y;
-  const vec = [[1,0],[0,1],[-1,0],[0,-1]];
-  function pairs(src) {
-    const stack=[], links={};
-    if (typeof src !== 'string' || src.length > MAX || /[^FLRUDabcSM2-9?\]]/.test(src)) return null;
-    for (let i=0;i<src.length;i++) {
-      if (open(src[i])) stack.push(i);
-      if (src[i]===']') {
-        if (!stack.length) return null;
-        let j=stack.pop();
-        links[i]=j; links[j]=i;
-      }
+  const dx=[1,0,-1,0], dy=[0,1,0,-1], point=(x,y)=>x+','+y;
+  const edge=(x,y,u,v)=>[point(x,y),point(u,v)].sort().join('/');
+  // Targets are independent of the player's instruction language. Capitals are
+  // coral, lowercase is jade. A | breaks the pencil line at the two doorways.
+  // A semicolon starts the second pen's route. Reflections are drawn on the
+  // same page, but only the original pen activates mechanisms.
+  function sheet(path, {stars=[], gears=[], gate=null, facing=0,ice=[],pools=[],mirror=false,partner=null}={}) {
+    let x=0, y=0;
+    const target=new Map(), marks=new Set(stars.map(p=>point(...p)));
+    const turns=new Map(gears.map(([a,b,d=1])=>[point(a,b),d]));
+    const doors=new Map(), xs=[0], ys=[0];
+    const tiles=list=>new Set(list.map(p=>point(...p)));
+    function addEdge(x,y,u,v,ink){
+      const key=edge(x,y,u,v);
+      if(target.has(key)&&target.get(key).ink!==ink)throw Error('Ink conflict '+path);
+      target.set(key,{x,y,u,v,ink,key});
     }
-    return stack.length ? null : links;
-  }
-  const bot = (x=0,y=0,d=0,c='a') => ({x,y,d,c,down:true});
-  function simulate(level,src) {
-    const links=pairs(src), stack=[], {stars,target,box}=level;
-    let bots=level.start.map(b=>({...b})), active=0, pc=0, error='', ink=new Map(), trace=[];
-    const frame=(idx,stroke=null,pass=null)=>{
-      trace.push({idx,active,bots:bots.map(b=>({...b})),stroke,pass,
-        loop:stack.map(l=>l.n+'/'+l.total).join(' · ')});
-    };
-    frame(-1);
-    if (!links || (!level.duo && src.includes('S'))) error='syntax';
-    while (!error && pc<src.length) {
-      if (trace.length>BUDGET) { error='budget'; break; }
-      let idx=pc, t=src[pc++], b=bots[active], stroke=null, pass=null;
-      if(t===']') {
-        const l=stack.at(-1);
-        if (l && l.from===links[idx]) {
-          if (++l.n<=l.total) {
-            pc=l.from+1;
-            if (l.origin) {
-              active=l.active;
-              bots=l.origin;
-            }
-          }
-          else stack.pop();
-        }
-      } else if (t==='?') {
-        pass=stars.has(key(b.x,b.y));
-        if (!pass) pc=links[idx]+1;
-      } else if (t==='M') {
-        stack.push({from:idx,n:1,total:2,active,origin:bots.map(b=>({...b}))});
-      } else if (open(t)) stack.push({from:idx,n:1,total:Number(t)});
-      else if (t==='L'||t==='R') {
-        const reflected=stack.filter(l=>l.origin && l.n===2).length%2;
-        b.d=(b.d+((t==='L')!==!!reflected?3:1))%4;
+    for (const ch of path) {
+      if(ch===';'){
+        [x,y]=partner;
+      } else if (ch==='|') {
+        doors.set(point(x,y),gate);
+        doors.set(point(...gate),[x,y]);
+        [x,y]=gate;
+      } else {
+        const dir='ESWN'.indexOf(ch.toUpperCase());
+        if(dir<0)throw Error(path);
+        const u=x+dx[dir], v=y+dy[dir];
+        const ink=Number(ch===ch.toLowerCase());
+        addEdge(x,y,u,v,ink);
+        if(mirror)addEdge(-x,y,-u,v,ink);
+        x=u; y=v;
       }
-      else if (t==='U'||t==='D') b.down=t==='D';
-      else if (t==='S') active=1-active;
-      else if (t==='F') {
-        const [dx,dy]=vec[b.d], x=b.x+dx, y=b.y+dy;
-        if (box && (x<box[0] || y<box[1] || x>box[2] || y>box[3])) error='edge';
-        else {
-          if (b.down) {
-            let id=[key(b.x,b.y),key(x,y)].sort().join('/');
-            stroke={id,x:b.x,y:b.y,X:x,Y:y,c:b.c,idx,step:trace.length};
-            ink.set(id,stroke);
-          }
-          b.x=x;b.y=y;
-        }
-      } else b.c=t;
-      frame(idx,stroke,pass);
+      xs.push(x);ys.push(y);if(mirror)xs.push(-x);
     }
-    const wrong=[...ink.values()].filter(e=>target && target.get(e.id)?.c!==e.c);
-    const hits=ink.size-wrong.length;
-    const issue=wrong.sort((a,b)=>a.step-b.step)[0];
-    const reason=error || (issue ? (target.has(issue.id)?'color':'extra') :
-                    (target && hits<target.size?'missing':(!ink.size?'empty':'')));
-    return {trace,ink,hits,issue,reason,error,ok:!reason};
+    const box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];
+    return {target,marks,turns,doors,box,facing,ice:tiles(ice),pools:tiles(pools),mirror,partner};
   }
 
   const levels=[];
-  function design(src,{start=[bot()],marks=[],seed='',title=''}={}) {
-    const stars=new Set(marks.map(p=>key(...p)));
-    const level={start,stars,seed,src,duo:start.length===2,ref:cost(src),title};
-    const result=simulate(level,src);
-    if (!result.ok) throw Error(src+' '+result.reason);
-    const pts=result.trace.flatMap(f=>f.bots).concat(marks.map(([x,y])=>({x,y})));
-    const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
-    const axis=v=>{
-      let a=Math.min(...v), b=Math.max(...v);
-      const pad=1;
-      return [a-pad,b+pad];
-    };
-    const [left,right]=axis(xs),[top,bottom]=axis(ys);
-    return {...level,box:[left,top,right,bottom],target:result.ink};
+  function add(solution,repeats,boards,opts={}) {
+    levels.push({solution,repeats,boards,limit:solution.length,tools:'FLR',seed:'',initial:2,...opts});
   }
-  const add=(s,opt)=>levels.push(design(s,opt));
-  const series=list=>list.forEach(s=>add(s));
+  add('FFR',4,[sheet('EESSWWNN')],{initial:4,seed:'FF',art:'post'});
+  add('FLFR',3,[sheet('ENENEN')],{initial:2,limit:5});
+  add('FLF',3,[sheet('EENWWS',{gears:[[1,0],[2,0,-1]]})],{art:'car'});
+  add('FFRFL',3,[sheet('EES|EESEES',{gate:[-1,2]})],{limit:6});
+  add('FFCR',4,[sheet('EEssWWnn')],{tools:'FLRC',limit:5,art:'photo'});
+  add('Fr',7,[
+    sheet('EESSSWW',{stars:[[2,0],[2,3]]}),
+    sheet('ESSWWWW',{stars:[[1,0],[1,2]]}),
+    sheet('EEESWWW',{stars:[[3,0],[3,1]]})
+  ],{tools:'FLRlr',seed:'FR',initial:7,limit:3});
+  add('FrFL',5,[
+    sheet('ESESESEENN',{stars:[[1,0],[2,1],[3,2]]}),
+    sheet('EENENNWNWW',{stars:[[2,-1],[2,-3]]})
+  ],{tools:'FLRlr',limit:5});
+  add('FFFLFR',4,[sheet('EESESSWSWWNWNNEN',{gears:[[2,0],[3,3],[0,4],[-1,1]]})],{art:'spin'});
+  add('FCFL',3,[sheet('E|enNWw',{gate:[4,0]})],{tools:'FLRC',limit:5});
+  add('FFRF',8,[sheet('EESWWNNNESSWWWNEESSSWNNE',{gears:[[2,1],[1,-2],[-2,-1],[-1,2]]})],{art:'mill',limit:8});
+  add('FlFC',5,[
+    sheet('ENnnNWwwWS',{stars:[[1,0],[1,-4],[-3,-4]]}),
+    sheet('EEenNNnwWW',{stars:[[3,0],[3,-4]]}),
+    sheet('ENnwWWwsSS',{stars:[[1,0],[1,-2],[-3,-2]]})
+  ],{tools:'FLRlrC',limit:5});
+  add('FFrCFCL',4,[
+    sheet('EEsEEeNNnWWn',{stars:[[2,0],[3,-2]]}),
+    sheet('EEeNNeNWnWWw',{stars:[[3,-2],[3,-3]],gears:[[4,-3,-1]]}),
+    sheet('EEsE|EsEEeNNn',{stars:[[2,0],[1,3]],gate:[0,3]})
+  ],{tools:'FLRlrC',limit:8,art:'lights'});
 
-  // Quarter-turns. The first square is just one stroke short.
-  add('FRFRFRF',{seed:'FRFRFR'});
-  series(['FF','FRF','FLFF','FFRFRFF','FRFLF','FFLFRFF','FFRFFRFFRF','FFLFFLFFLFF','FFRFLFRFF']);
-  // Repeated steps, then repeated sections and nested squares.
-  add('5F]',{seed:'5]'});
-  series(['4FFR]','3FRFL]','2FFRFR]','3FFLFFR]','4FFRFLF]','2FFRFLFRFR]','4FFRFFLFR]','3FRFLFLFR]','4F2FR]L]']);
-  // Lifting the pencil lets the same route break into separate strokes.
-  add('FUFDF',{seed:'F'});
-  series(['3FUFD]','FFRUFDRFF','4FFUFDL]','2FRUFDFL]','3FFRUFLD]','4FFRUFDRFL]','2FFRUFDRFFLUFLD]','3FRFRFRFURUFD]','4FFLUFRDFR]']);
-  // Every color is also a shape. Later strokes overwrite earlier strokes.
-  add('FFbFF',{seed:'FF'});
-  series(['FRbFRcF','2aFFRbFFR]','3aFbFcF]','4aFRbFLcFR]','2aFFRbFLcFFRFR]',
-          '3aFFLbFURFDR]','4aFRbFRcFL]','4aFFRbFFLcFR]','3aFFRbFLcFLbFR]']);
-
-  // Only a star under the active robot enables a conditional.
-  add('6F?b]]',{marks:[[3,0]],seed:'6F?]]'});
-  add('7F?R]]',{marks:[[2,0],[2,3]]});
-  add('9F?L]]',{marks:[[2,0],[2,-3],[-1,-3]]});
-  add('8F?bFR]]',{marks:[[1,0],[2,2],[0,3]]});
-  add('7F?U]FD]',{marks:[[1,0],[5,0],[11,0]]});
-  add('9aF?bFR]F]',{marks:[[3,0],[4,4],[1,5]]});
-  add('8F?RcFLLFaR]]',{marks:[[1,0],[3,0],[4,0],[7,0]]});
-  add('4FF?b]FR]',{marks:[[2,3],[0,1],[3,2]]});
-  add('4aFF?LbFRFRFR]R]',{marks:[[2,0],[0,2]]});
-  add('4aFFF?LbFLLFFLLFR]R]',{marks:[[3,0],[3,3],[0,0]]});
-
-  // Reflect one half from the original pose. Both halves meet on the vertical axis.
-  function outline(title,half,c='a') {
-    let heading=3, src=(c==='a'?'':c)+'M';
-    for (const move of half) {
-      let next='rdlu'.indexOf(move);
-      src+=['','R','RR','L'][(next-heading+4)%4]+'F';
-      heading=next;
+  const atlas=typeof module!=='undefined'&&module.exports?require('./atlas.js'):root.PainterAtlas;
+  if(!atlas)return; // The loader offers a retry if the chapter file failed to load.
+  for(const [solution,repeats,tools,limit,boards,opts] of atlas){
+    add(solution,repeats,boards.map(([path,features])=>sheet(path,features)),{tools,limit,...opts});
+  }
+  const chapterSize=15;
+  function runSheet(board,code,n) {
+    let x=0,y=0,dir=board.facing,ink=0,issue='',active=0;
+    let other=board.partner&&{x:board.partner[0],y:board.partner[1],dir:board.partner[2],ink:1};
+    const drawn=new Set(), frames=[];
+    function frame(pos,round,stroke=null,event='',strokes=[]) {
+      frames.push({x,y,dir,ink,pos,round,stroke,event,issue,hits:drawn.size,active,other,strokes});
     }
-    src=src.replace(/F{4,9}/g,m=>m.length+'F]');
-    add(src+']',{title,start:[bot(0,0,3)],seed:title==='heart'?'MLF]':''});
+    frame(-1,0);
+    for(let round=1;round<=n&&!issue;round++){
+      for(let pos=0;pos<code.length;pos++){
+        const k=code[pos];
+        let stroke=null, event='';
+        const strokes=[];
+        if(k==='F'){
+          // One command may traverse several ice tiles, but still takes one slot.
+          do{
+            const u=x+dx[dir],v=y+dy[dir],key=edge(x,y,u,v);
+            const goal=board.target.get(key);
+            stroke={x,y,u,v,key,ink};
+            if(!goal) issue='stray';
+            else if(goal.ink!==ink) issue='tint';
+            if(issue)break;
+            strokes.push(stroke);drawn.add(key);
+            if(board.mirror){
+              const reflected=edge(-x,y,-u,v);
+              drawn.add(reflected);
+              strokes.push({x:-x,y,u:-u,v,key:reflected,ink});
+            }
+            x=u;y=v;
+            const here=point(x,y);
+            if(board.ice.has(here)){event='slide';continue;}
+            if(board.doors.has(here)){
+              [x,y]=board.doors.get(here);event='gate';
+            } else if(board.turns.has(here)){
+              dir=(dir+board.turns.get(here)+4)%4;event='gear';
+            } else if(board.pools.has(here)){
+              ink=1-ink;event='pool';
+            }
+            break;
+          }while(true);
+        } else if(k==='C') ink=1-ink;
+        else if(k==='S'){
+          const previous={x,y,dir,ink};
+          ({x,y,dir,ink}=other);other=previous;active=1-active;event='swap';
+        }
+        else {
+          const test=k==='l'||k==='r';
+          if(!test||board.marks.has(point(x,y))) {
+            dir=(dir+(k.toUpperCase()==='L'?3:1))%4;
+            if(test)event='star';
+          } else event='skip';
+        }
+        frame(pos,round,stroke,event,strokes);
+        if(issue)break;
+      }
+    }
+    if(!issue&&drawn.size<board.target.size)issue='short';
+    return {frames,issue,ok:!issue};
   }
-  outline('heart','lulldlddrdrdrdr');
-  outline('owl','lluldddddrdrr','c');
-  outline('cat','lulddlddrrr');
-  outline('bunny','luuulldddldddrdrrr','b');
-  outline('chick','ldldlddrdrdr','c');
-  outline('crab','lluldlulddrrdldrdrrr');
-  outline('butterfly','lullldddrdlddrrurur','b');
-  outline('turtle','lddlldlddrdlddrrurdr','b');
-  add('4aFLbFRFRFLaFR]',{title:'flower'});
-  add('4aFFLbFLFcFRFFRFFRF]',{title:'bloom'});
-
-  // Two independent heads share paper, each with its own ink, direction and pen.
-  function duo(s,x,y,d=2,opt={}) {
-    add(s,{start:[bot(),bot(x,y,d,'b')],...opt});
+  function valid(level,code,n){
+    return typeof code==='string'&&code.length<=level.limit&&[...code].every(c=>level.tools.includes(c))
+      &&Number.isInteger(n)&&n>=1&&n<=9;
   }
-  duo('FFSFF',2,1,2,{seed:'FF'});
-  duo('6FS]',6,1);
-  duo('2FFRS]',2,3);
-  duo('4FFRS]',4,2);
-  duo('4FRFLS]',5,2);
-  duo('4FFRFS]',3,3);
-  duo('3aFFSbFFRSL]',0,3);
-  duo('2FFUFDRSFFLUFDS]',5,3);
-  duo('4FFRSFFLS]',0,1,0);
-  duo('8F?R]S]',2,2,2,{marks:[[2,0],[0,2]]});
-  duo('8F?R]S]',4,3,2,{marks:[[2,0],[2,3]]});
-  duo('4FFRSFFRFLFS]',4,4);
-  duo('6F?cFL]S]',3,3,2,{marks:[[2,0],[1,3]]});
-  duo('4FFRUFDSFFLUFDS]',0,1,0);
-  duo('4aFFRScFLbFFRS]',3,3);
-  duo('8F?LcFLLFR]S]',0,3,0,{marks:[[1,0],[3,3],[2,0],[2,3],[4,0]]});
-  duo('4FFRFFLFRSFRFFLFRS]',5,4);
-  duo('4aFF?LbFRFRFR]RS]',3,3,2,{marks:[[2,0],[1,3],[0,2],[3,1]]});
-  duo('4aFLbFRFRFLaFRScFFRS]',-3,0);
-  duo('4aFLbFRFRFLaFRScFRS]',1,1,0,{title:'bloom'});
-
-  function daily(date) {
-    // A distinct patterned ribbon generated from local calendar day.
-    let n=Number(date.replaceAll('-',''))|0;
-    const rand=m=>{ n=(Math.imul(1664525,n)+1013904223)>>>0; return (n>>>8)%m; };
-    const len=6+rand(4), marks=[], d=rand(4), [dx,dy]=vec[d];
-    for(let i=1;i<=len;i++) if(rand(2)) marks.push([i*dx,i*dy]);
-    if(!marks.length) marks.push([2*dx,2*dy]);
-    const branch=['LbFRFRFR','RcFLLFaR','LbFFLLFFL','RbFFLLFcFL','LcFLLFFLLFR'][rand(5)];
-    return design(len+'aF?'+branch+']]',{marks,start:[bot(0,0,d)]});
+  function run(level,code,n){
+    if(!valid(level,code,n))throw Error('Invalid strip');
+    const sheets=level.boards.map(b=>runSheet(b,code,n));
+    return {sheets,ok:sheets.every(s=>s.ok),last:Math.max(...sheets.map(s=>s.frames.length))-1};
   }
-  function blank() {
-    return {start:[bot(-2,0),bot(2,0,2,'b')],box:[-6,-6,6,6],duo:true,
-      stars:new Set(['0,0','3,3','3,-3','-3,3','-3,-3']),seed:''};
+  // Only recommend a repair if it works on *every* sheet. Keep the answer hidden.
+  function repair(level,code,n){
+    for(let m=1;m<=9;m++){
+      if(m!==n&&run(level,code,m).ok)return {rounds:true,n:m};
+    }
+    const slots=[];
+    for(let i=0;i<code.length;i++){
+      for(const k of level.tools){
+        if(k===code[i])continue;
+        const next=code.slice(0,i)+k+code.slice(i+1);
+        if(run(level,next,n).ok){slots.push(i);break;}
+      }
+    }
+    return slots.length===1?{pos:slots[0]}:null;
   }
-  const api={levels,simulate,open,cost,pairs,MAX,BUDGET,daily,blank,vec};
-  if(typeof module!=='undefined' && module.exports) module.exports=api;
-  else root.Painter=api;
+  const api={levels,run,valid,repair,chapterSize,sheet};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else root.ClockworkBook=api;
 })(globalThis);

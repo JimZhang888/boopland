@@ -12,7 +12,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=0f04f2886fdb">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
@@ -45,7 +45,7 @@
         <div class="stage" id="stage">
           <canvas id="game" width="440" height="580" tabindex="0" data-i18n-label="catMerge.canvas" data-i18n="catMerge.canvas">移动瞄准，点击或松手投下小猫。</canvas>
           <div class="feedback" id="feedback" role="status" hidden></div>
-          <section class="overlay" id="overlay" aria-labelledby="overlay-title">
+          <button id="end-clip" class="primary" hidden></button><section class="overlay" id="overlay" aria-labelledby="overlay-title">
             <div class="overlay-card">
               <canvas id="welcome-cat" class="welcome-cat" width="240" height="240" aria-hidden="true"></canvas>
               <span class="eyebrow" id="overlay-kicker" data-i18n="catMerge.kicker">小猫碰一碰，快乐大一号</span>
@@ -53,6 +53,9 @@
               <p id="overlay-copy" data-i18n="catMerge.intro">投下一只小猫。让相同的猫咪靠在一起，看看能养到多大？</p>
               <div class="result" id="result" hidden><strong id="result-score">0</strong><span id="result-note"></span></div>
               <button class="primary" id="overlay-action"><span id="overlay-action-label" data-i18n="catMerge.start">开始养猫</span><span aria-hidden="true"> ↗</span></button>
+              <button class="text-button" id="paw-start"></button>
+              <button class="text-button" id="replay" hidden></button>
+              <button class="text-button" id="repeat" hidden></button>
               <button class="text-button" id="restart" hidden data-i18n="catMerge.restart">重新开始</button>
             </div>
           </section>
@@ -61,6 +64,7 @@
         <div class="growth-strip"><span data-i18n="catMerge.growth">成长记</span><div class="growth-cats" id="growth-cats" data-i18n-label="catMerge.growth"></div><span aria-hidden="true">♔</span></div>
         <footer class="controls">
           <p id="status" data-i18n="catMerge.readyHint">装一箱软乎乎的快乐。</p>
+          <div id="paws" hidden><button id="paw-left">←</button><button id="paw-right">→</button></div>
           <button class="primary drop-button" id="drop"><span aria-hidden="true">↓</span><span id="drop-label" data-i18n="catMerge.start">开始养猫</span></button>
         </footer>
       </section>
@@ -94,8 +98,8 @@
 
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
-  <script src="engine.js?v=2"></script>
+  <script src="engine.js?v=4242c8b05a89"></script>
   <script src="art.js?v=4"></script>
-  <script src="game.js?v=kraft-2"></script>
+  <script src="game.js?v=2a0d599a532b"></script>
 </body>
 </html>

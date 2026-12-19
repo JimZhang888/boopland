@@ -9,7 +9,7 @@
   const relaxed=matchMedia('(prefers-reduced-motion: reduce)');
   const animate=(el,frames,ms)=>{if(!relaxed.matches) el.animate(frames,{duration:ms,easing:'ease-out'});};
   const recipes=Paint.recipes, size=recipes.length, key='boopland.paint-recipes.v1';
-  const template=()=>({now:0,done:['','','',''],mix:['','','',''],best:['','','','']});
+  const template=()=>({now:0,guided:Array(4).fill(false),earned:Array(4).fill(false),done:['','','',''],mix:['','','',''],best:['','','','']});
   const fresh=()=>({book:0,free:false,sheet:0,dye:'',pages:recipes.map(template),art:Array.from({length:size+1},()=>[]),brush:false,width:1,recent:[]});
   const valid=x=>typeof x==='string'&&/^[0-4]{0,12}$/.test(x);
   function restore(){
@@ -20,6 +20,12 @@
       if(!data.art.every(a=>Array.isArray(a)&&a.every(v=>valid(v.col)&&(Array.isArray(v.points)||Number.isInteger(v.id)))))return fresh();
       if(!Array.isArray(data.recent)||!data.recent.every(valid))data.recent=[];
       if(![0,1,2].includes(data.width))data.width=1;
+      // Older albums did not track hints. Keep all stars already awarded.
+      data.pages.forEach((p,k)=>{
+        p.guided=p.mix.map((_,i)=>p.guided?.[i]===true);
+        p.earned=p.best.map((seq,i)=>Paint.match(seq,recipes[k][i])===100&&
+          (p.earned==null||p.earned[i]===true));
+      });
       return data;
     } catch {return fresh();}
   }
@@ -31,7 +37,7 @@
   const mix=()=>state.free?state.dye:page().mix[page().now];
   const score=()=>Paint.match(mix(),goal());
   const finished=()=>!state.free&&page().done.every(Boolean);
-  const stars=p=>p.best.filter((m,i)=>Paint.match(m,recipes[state.pages.indexOf(p)][i])===100).length;
+  const stars=p=>p.earned.filter(Boolean).length;
   const brushMode=()=>state.free && (state.brush||state.sheet===size);
   const widths=[3,9,22];
   let guiding=false, hits=[], drawing=null, toastTimer, panel='', failed=false;
@@ -108,7 +114,7 @@
           chip.classList.add('on');chip.dataset.free='';
           if(!col)chip.innerHTML='<span style="position:absolute">'+(i+1)+'</span>';
         }
-        if(done)chip.dataset.mark=Paint.match(done,recipes[state.book][i])===100?'★':'✓';
+        if(done)chip.dataset.mark=!page().guided[i]&&Paint.match(done,recipes[state.book][i])===100?'★':'✓';
         row.append(chip);
       });
     }
@@ -165,7 +171,11 @@
   function change(seq,b){
     if(seq.length>12) {toast(t('full'));pulse($('#undo'));return;}
     if(state.free)state.dye=seq;
-    else page().mix[page().now]=seq;
+    else {
+      const p=page();
+      p.mix[p.now]=seq;
+      if(!seq)p.guided[p.now]=false;
+    }
     if(!state.free)picture();
     desk();store();
     pulse($('#mix canvas'));
@@ -194,6 +204,8 @@
   function desk(){
     const seq=mix(), n=Paint.count(seq), s=score(),ready=s>=94;
     const guide=state.free||!guiding?'':Paint.guide(seq,goal());
+    if(guide&&!finished())page().guided[page().now]=true;
+    const practice=page().guided[page().now];
     $('#compare').classList.toggle('free',state.free);
     dab($('#mix canvas'),Paint.color(seq),true);
     if(!state.free) {
@@ -209,14 +221,15 @@
       b.classList.toggle('suggest',guide===String(i));
       label(b,txt+' × '+n[i]);
     });
-    $('#undo').disabled=$('#clear').disabled=!seq;
+    $('#undo').disabled=!seq;
+    $('#clear').disabled=!seq&&(state.free||guiding||!practice);
     $('#undo').classList.toggle('suggest',guide==='-');
     $('#hint').hidden=state.free;
     $('#advice').classList.toggle('creative',state.free);
     $('#hint').setAttribute('aria-pressed',guiding);
     $('#tip').textContent=state.free?(!seq?t('color'):t(brushMode()?'draw':'paint')+' · '+t('drops',{n:seq.length})):
-      s===100?'★ '+t('exact'):guide==='-'?t('less'):guide?t('add',{c:t(names[guide])}):
-      ready?'✓ '+t('ready'):seq.length===12?t('full'):state.book===0&&page().now===0?t('first'):t('start');
+      s===100?(practice?'✓ '+t('practice'):'★ '+t('exact')):guide==='-'?t('less'):guide?t('add',{c:t(names[guide])}):
+      practice&&!guiding?t('rinse'):ready?'✓ '+t('ready'):seq.length===12?t('full'):state.book===0&&page().now===0?t('first'):t('start');
     $('#apply').disabled=!state.free&&!ready;
     $('#apply span').textContent=t(state.free?'save':'apply');
     $('#apply use').setAttribute('href',state.free?'#i-export':'#i-pen');
@@ -262,6 +275,7 @@
   function apply(){
     if(state.free||finished()||score()<94)return;
     const p=page(),i=p.now;
+    if(score()===100&&!p.guided[i])p.earned[i]=true;
     if(score()>=Paint.match(p.best[i],goal()))p.best[i]=mix();
     sweep(i,mix());remember(mix());p.done[i]=mix();
     for(let j=1;j<4;j++){
@@ -273,10 +287,10 @@
   function result(){
     const p=page();
     const scores=p.done.map((seq,i)=>Paint.match(seq,recipes[state.book][i]));
-    const count=scores.filter(x=>x===100).length;
+    const count=scores.filter((s,i)=>s===100&&!p.guided[i]).length;
     $('#award').textContent='★'.repeat(count)+'☆'.repeat(4-count);
-    $('#congrats').textContent=t(state.pages.every(a=>a.best.every(Boolean))?'all':'done');
-    $('#ratings').replaceChildren(...scores.map((s,i)=>button(t('again')+' '+(i+1)+' · '+s+'%',()=>select(i),'<i style="background:'+Paint.color(p.done[i])+'"></i>'+s+'%')));
+    $('#congrats').textContent=t(count<4&&p.guided.some(Boolean)?'practice':state.pages.every(a=>a.best.every(Boolean))?'all':'done');
+    $('#ratings').replaceChildren(...scores.map((s,i)=>button(t('again')+' '+(i+1)+' · '+s+'%',()=>select(i),(s===100&&!p.guided[i]?'★ ':'✓ ')+'<i style="background:'+Paint.color(p.done[i])+'"></i>'+s+'%')));
     $('#next').textContent=t('next')+'  →';
     $('#save').innerHTML=download+t('save');
     $('#remix').innerHTML=pen+t('free');
@@ -297,11 +311,11 @@
   $('#mode').onclick=$('#remix').onclick=toggleMode;
   $('#undo').onclick=()=>change(mix().slice(0,-1));
   $('#clear').onclick=()=>change('');
-  $('#hint').onclick=()=>{guiding=!guiding;desk();};
+  $('#hint').onclick=()=>{guiding=!guiding;desk();store();};
   $('#apply').onclick=()=>state.free?exportArt():apply();
   $('#save').onclick=exportArt;
   $('#again').onclick=()=>{
-    state.pages[state.book]={...template(),best:page().best};refresh();
+    state.pages[state.book]={...template(),best:page().best,earned:page().earned};refresh();
   };
   $('#next').onclick=()=>{
     const start=state.book;
@@ -385,7 +399,7 @@
         const group=document.createElement('div');
         item.replaceWith(group);
         item.style.width='100%';
-        group.append(item,button(t('review'),()=>openPanel('review',id),t('review')+' ★'));
+        group.append(item,button(t('review'),()=>openPanel('review',id),t('review')+' ✓'));
       }
     }
   }

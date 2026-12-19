@@ -24,12 +24,23 @@
     }
     return {s,past};
   }
+  // The two old key rooms gained a prerequisite. Preserve the route and
+  // verify it by replay, opening the drain or cooling the floor before the key.
+  function upgrade(i,steps){
+    if(!Array.isArray(steps)||!steps.length)return steps;
+    if(i===12)return [3,...steps];
+    if(i===18)return [4,...steps.map(id=>id===4?5:id)];
+    return steps;
+  }
   function read(merge=false){
     try{
       const data=JSON.parse(localStorage.getItem(storage));
       if(!data)return;
       for(let i=0;i<total;i++){
         const r=data.records?.[i];
+        if(r&&data.layout!==2){
+          r.best=upgrade(i,r.best);r.star=upgrade(i,r.star);
+        }
         if(replay(Levels[i],r?.best)?.s.end!=='win')break;
         if(!records[i].best||records[i].best.length>r.best.length)records[i].best=r.best;
         const star=replay(Levels[i],r.star)?.s;
@@ -37,13 +48,14 @@
       }
       if(!merge&&Number.isInteger(data.index)&&data.index>=0&&data.index<total&&unlocked(data.index)){
         index=data.index;
-        if(replay(Levels[index],data.path))path=data.path;
+        const steps=data.layout===2?data.path:upgrade(index,data.path);
+        if(replay(Levels[index],steps))path=steps;
       }
     }catch{}
   }
   function unlocked(i){return i===0||!!records[i-1]?.best}
   function save(){
-    try{localStorage.setItem(storage,JSON.stringify({index,path,records}))}catch{}
+    try{localStorage.setItem(storage,JSON.stringify({layout:2,index,path,records}))}catch{}
   }
   function remember(){
     const r=records[index];

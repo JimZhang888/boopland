@@ -33,7 +33,7 @@
     if(state!=='play')return;
     const {id,timed,x,y,level,portion,age,score,chain,chainTime,streak,boost}=g;
     save(storeKey,{id,timed,x,y,level,portion,age,score,chain,chainTime,streak,boost,
-      objects:g.objects.map(o=>o.gone?null:o.v?[o.x,o.v]:1)},true);
+      zones:g.zones,objects:g.objects.map(o=>o.gone?null:o.v?[o.x,o.v]:1)},true);
   }
   function resumeSaved(){
     const d=read(storeKey,true);
@@ -56,6 +56,8 @@
     if(m.count===m.objects.length||m.timed&&m.clocks===m.map.towers.length||d.streak>m.count||d.chain>d.streak||
       !m.objects.some(o=>!o.gone&&o.level<=d.level))return;
     for(const prop of ['x','y','age','score','level','portion','chain','streak','chainTime','boost'])m[prop]=d[prop];
+    if(m.timed&&Array.isArray(d.zones)&&d.zones.length===4&&
+       d.zones.every(n=>index(n,City.zoneGoal[d.id]))&&d.zones.reduce((a,b)=>a+b,0)<=m.count)m.zones=d.zones;
     const r=City.radii;m.r=r[m.level]+(m.level<6?(r[m.level+1]-r[m.level])*m.portion:0);
     return m;
   }
@@ -67,10 +69,12 @@
   function milestones(id,timed,b) {
     const score=(timed?[18000,25000,32000]:[24000,39000,60000])[id];
     const extra=(timed?[24,27,29]:[65,100,145])[id];
-    return [
+    const goals=[
       [t('score')+' ≥ '+score, b?.score>=score],
       [timed?'≤ '+time(extra):t('combo',{n:extra}), timed?b?.age<=extra:b?.streak>=extra]
     ];
+    if(timed)goals.push([t('zones',{n:City.zoneGoal[id]}),b?.swept===true]);
+    return goals;
   }
   function star(parent,earned){
     const e=el(parent,'span',earned?'mark':'mark pending');
@@ -89,6 +93,7 @@
     if(!dirty)return;
     dirty=false;
     $('#ready').hidden=state!=='ready';
+    txt('#cue span',t('hint')+(g.timed?' · '+t('zones',{n:City.zoneGoal[g.id]}):''));
     $('#growth').hidden=state==='ready';
     $('#timerIcon').setAttribute('href',g.timed?'#timeIcon':'#leafIcon');
     $('#timed').setAttribute('aria-pressed',String(g.timed));
@@ -122,6 +127,7 @@
       const prev=Math.max(b?.score||0,existing?.score||0);
       record=g.score>prev;
       scores[k]={score:Math.max(prev,g.score),age:Math.min(g.age,b?.age??Infinity,existing?.age??Infinity),
+        swept:g.timed&&(g.zones.every(n=>n===City.zoneGoal[g.id])||b?.swept===true||existing?.swept===true),
         streak:Math.max(g.streak,b?.streak||0,existing?.streak||0)};
       savePrefs();
     }
@@ -154,6 +160,7 @@
       for(const [i,l] of [[0,'control'],[7,'grow'],[3,'power'],[15,g.timed?'hunt':'clean']]){
         const row=el(body,'div','rule');row.append(icon(i));el(row,'span','',t(l));
       }
+      if(g.timed)el(body,'div','note',t('zoneHelp',{n:City.zoneGoal[g.id]}));
       btn('ok',close,true);
     }else if(page==='maps'){
       for(let i=0;i<3;i++){
@@ -173,6 +180,7 @@
     }else if(page==='pause'){
       el(body,'div','note',t('map'+g.id)+' · '+t(g.timed?'timed':'relax')+' · '+goalText());
       metric('score',g.score);metric('chain',g.streak);
+      if(g.timed)el(body,'div','note',t('zones',{n:City.zoneGoal[g.id]})+' · '+g.zones.filter(v=>v===City.zoneGoal[g.id]).length+'/4');
       metric('best',best?.score||'—');
       btn('retry',()=>confirmReset(g.id,g.timed));
       btn('maps',()=>open('maps'));

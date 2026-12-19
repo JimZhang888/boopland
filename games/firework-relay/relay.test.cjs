@@ -13,6 +13,12 @@ test('36 reproducible cards with three attainable star thresholds and full chain
     assert(s.depth>=3);
   }
 });
+test('After the introduction the center alone cannot clear a card at all times',()=>{
+  for(let i=2;i<36;i++){
+    const b=R.make(i);
+    assert(Array.from({length:24},(_,n)=>n/3).some(t=>R.run(b.seeds,180,210,t).count<b.goal),i+1);
+  }
+});
 test('Fan direction, fuse, single-target tracking and a cold start',()=>{
   const seed=(x,k='ring')=>({x,y:200,ax:0,ay:0,phase:0,dir:0,kind:k});
   const shoot=k=>R.run([seed(160,k),seed(75),seed(250)],160,200,0);

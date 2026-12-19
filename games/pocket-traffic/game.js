@@ -1,9 +1,43 @@
 (function () {
   'use strict';
-  const E=window.PocketTraffic, levels=window.PocketTrafficLevels, Save=window.PocketTrafficSave, I=window.BooplandI18n;
+  const extraText = {
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico"],
+    workshop: ["维修限行","Repair zone","修理中の車","수리 구역","En réparation","Werkstatt","En reparación","Em manutenção"],
+    stuck: ["{id} 车维修中，不能移动","Car {id} is out of service","{id} は修理中で動かせません","{id} 차량 수리 중 · 이동 불가","Voiture {id} immobilisée","Auto {id} ist gesperrt","Vehículo {id} inmovilizado","Carro {id} imobilizado"],
+    note: ["带 × 的车不能动。两种模式独立存档。","Cars marked × stay put. Separate saves.","×の車は動かせません。進行は別々に保存。","× 차량은 고정됩니다. 모드별 저장.","Les voitures × sont fixes. Sauvegardes séparées.","Autos mit × stehen fest. Getrennte Spielstände.","Los coches con × no se mueven. Guardado independiente.","Carros com × não se movem. Progresso separado."]
+  };
+  BooplandI18n.register('pocket-trafficPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('pocket-trafficPlus.' + key, args);
+
+  const E=window.PocketTraffic, classic=window.PocketTrafficLevels, Save=window.PocketTrafficSave, I=window.BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,values)=>I.t(`pocketTraffic.${key}`,values);
   let storage; try { storage=window.localStorage; } catch { storage=null; }
-  const loaded=Save.read(storage,levels);
+  // Each workshop has a different shortest path and its own replay history.
+  const repairs = [[1,"B",8],[1,"F",8],[11,"H",15],[18,"A",15],[18,"K",15],[18,"D",15],[19,"E",18],[39,"E",25],[54,"E",26],[42,"A",27],[50,"A",28],[36,"E",29],[36,"K",29],[62,"E",31],[62,"J",32]].map(([index,fixed,optimal],i) => ({
+    vehicles:classic[index].vehicles, chapter:classic[index].chapter, id:'repair-'+i, fixed, optimal
+  }));
+  let levels=classic;
+  try { if(storage.getItem(Save.KEY+'-mode')==='repair') levels=repairs; } catch {}
+  const books=new Map();
+  function readBook(){
+    if(!books.has(levels)){
+      const book=levels===classic ? storage : {
+        getItem:key=>storage.getItem(key+'-repair'),
+        setItem:(key,data)=>storage.setItem(key+'-repair',data)
+      };
+      books.set(levels,{...Save.read(book,levels),book});
+    }
+    return books.get(levels);
+  }
+  function switchBook(){
+    persist(); closeDialog(); cancelHint(); drag=selected=previewTo=null;
+    levels=levels===classic?repairs:classic;
+    try {storage.setItem(Save.KEY+'-mode', levels===classic?'classic':'repair');} catch {}
+    progress=readBook().progress; levelFilter='all';
+    say('welcome'); buildCars(); persist(); resizeBoard(); render();
+  }
+  const loaded=readBook();
   let progress=loaded.progress, storageAvailable=loaded.available;
   let selected=null, previewTo=null, hintAction=null, searchToken=0, searching=false, drag=null, suppressClickUntil=0;
   let message={key:progress.recovered?'recovered':progress.session.trail.length?'resumed':'welcome',values:{}};
@@ -15,7 +49,7 @@
   const count=a=>Math.abs(a.dx||a.dy);
   const actionValues=a=>({name:carName(a.id),direction:t(direction(a)),count:count(a)});
   function say(key,values={}) { message={key,values}; $('status').textContent=t(key,values); }
-  function persist() { storageAvailable=Save.write(storage,progress,levels); $('save-status').textContent=t(storageAvailable?'saved':'saveOff'); }
+  function persist() { storageAvailable=Save.write(readBook().book,progress,levels); $('save-status').textContent=t(storageAvailable?'saved':'saveOff'); }
   function cancelHint() { searchToken++; searching=false; hintAction=null; }
   function selectedIndex() { return level().vehicles.findIndex(v=>v.id===selected); }
   function selectedAction() {
@@ -72,14 +106,15 @@
     const l=level(), s=session(), done=E.won(l,s.positions), i=selectedIndex(), v=l.vehicles[i];
     $('level-stat').textContent=`${String(progress.current+1).padStart(2,'0')} / ${levels.length}`;
     $('moves').textContent=s.trail.length; $('minimum').textContent=l.optimal; $('best').textContent=progress.records[l.id]??'—';
-    $('chapter').textContent=t(`chapter${l.chapter}`);
+    $('chapter').textContent=l.fixed?plus('stuck',{id:l.fixed}):t(`chapter${l.chapter}`);
     $('progress-note').textContent=t('progress',{done:Object.keys(progress.records).length,total:levels.length});
     l.vehicles.forEach((car,j)=>{
       const node=$(`car-${car.id}`), p=s.positions[j];
-      node.hidden=j===0&&done; node.disabled=done;
+      node.hidden=j===0&&done; node.disabled=done||car.id===l.fixed;
+      node.classList.toggle('repair-car',car.id===l.fixed);
       setGeometry(node,car,p);
       node.setAttribute('aria-pressed',String(car.id===selected));
-      node.setAttribute('aria-label',t('vehicleLabel',{name:carName(car.id),axis:t(car.axis==='h'?'horizontal':'vertical'),length:car.length,row:(car.axis==='h'?car.lane:p)+1,col:(car.axis==='v'?car.lane:p)+1}));
+      node.setAttribute('aria-label',car.id===l.fixed?plus('stuck',{id:car.id}):t('vehicleLabel',{name:carName(car.id),axis:t(car.axis==='h'?'horizontal':'vertical'),length:car.length,row:(car.axis==='h'?car.lane:p)+1,col:(car.axis==='v'?car.lane:p)+1}));
       const moving=drag?.id===car.id;
       node.classList.toggle('dragging',moving);
       const d=moving&&previewTo!==null?previewTo-p:0, cell=$('board').clientWidth/6;
@@ -105,7 +140,7 @@
     if(a&&previewTo!==6&&v)setGeometry($('ghost'),v,previewTo);
     const canExit=selected==='X'&&opts.includes(6)&&!done;
     $('exit').disabled=!canExit; $('exit').classList.toggle('preview',a&&previewTo===6);
-    $('status').textContent=t(message.key,message.values);
+    $('status').textContent=l.fixed&&['welcome','resumed','reset'].includes(message.key)?plus('stuck',{id:l.fixed}):t(message.key,message.values);
     $('save-status').textContent=t(storageAvailable?'saved':'saveOff');
     renderDestinations();
   }
@@ -272,7 +307,9 @@
       const confirm=button(t('restart'),()=>{closeDialog();restart();},'primary');
       confirm.id='confirm-restart';content.append(confirm);
     }else if(view==='levels'){
-      $('dialog-title').textContent=t('levels');
+      $('dialog-title').textContent=levels===classic?t('levels'):plus('workshop');
+      const mode=button(levels===classic?'⚒ '+plus('workshop')+' · 15':plus('classic'),switchBook,'primary');
+      mode.id='repair-mode'; content.append(mode,element('p',plus('note'),'repair-note'));
       content.append(element('p',`${t('progress',{done:Object.keys(progress.records).length,total:levels.length})} · ${t('starsTotal',{stars:totalStars(),max:levels.length*3})}`,'level-overview'));
       const filter=document.createElement('select');filter.id='level-filter';filter.setAttribute('aria-label',t('filterLabel'));
       for(const key of ['all','unplayed','improve']){const option=element('option',t('filter'+key));option.value=key;filter.append(option);}
@@ -289,7 +326,7 @@
           node.dataset.level=index;
           node.setAttribute('aria-label',t('levelLabel',{chapter:t(`chapter${chapter}`),level:index+1,optimal:l.optimal,status:best?t('completedBest',{best}):t('notCompleted')}));
           if(progress.current===index)node.setAttribute('aria-current','step');
-          node.append(element('b',String(index+1)),element('small',best?'★'.repeat(E.stars(best,l.optimal)):'·'));
+          node.append(element('b',String(index+1)+(l.fixed?' · '+l.fixed:'')),element('small',best?'★'.repeat(E.stars(best,l.optimal)):'·'));
           grid.append(node);
         });content.append(grid);
       }
@@ -314,7 +351,7 @@
     if(view==='route')analyzeRoute();
     render();fillDialog(view);
     if(!$('dialog').open)$('dialog').showModal();
-    if(view==='levels')requestAnimationFrame(()=>{
+    if(view==='levels'&&progress.current>8)requestAnimationFrame(()=>{
       if(dialogView==='levels')$('dialog-content').querySelector('.level-button.current')?.scrollIntoView({block:'nearest'});
     });
   }

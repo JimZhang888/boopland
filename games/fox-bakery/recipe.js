@@ -15,16 +15,21 @@ const Bakery = (() => {
     [[173,126,213,207],[240,109,240,211],[307,126,267,207]],
     [[165,160,315,160],[240,85,240,235]]
   ];
-  function order(n) {
+  function order(n,p) {
     let [r,f,g,s]=requests[n%12], season=Math.floor(n/12);
     if(season){g=(g+season)%4;f=(f+season)%3}
-    return {r,f,g,s:!!s,day:Math.floor(n/2)+1,num:n%2+1,
-      heat:[51,76,63,70][g],rise:[68,76,55,0][r],
+    // A saved ticket keeps the timing bands and stroke count it started with.
+    const classic=n<(p?.classicUntil||0);
+    const contrast=!classic&&n>=4;
+    // The first honey toast needs a high rise and a light crust.
+    if(contrast&&n%12===8)g=season%4;
+    return {r,f,g,classic,s:!!s,day:Math.floor(n/2)+1,num:n%2+1,
+      heat:(contrast?[42,82,60,81]:[51,76,63,70])[g],rise:(contrast?[73,81,42,0]:[68,76,55,0])[r],
       base:[16,18,23,17][r]+(s?8:0)};
   }
   const fresh = () => ({step:0,count:0,fill:-1,rise:0,heat:0});
-  const start = () => ({v:1,sales:[],bought:[-1,-1,-1],closed:false,failed:false,work:fresh()});
-  const count = (o,step) => [[3,3,4,2][o.r],[2,3,4,2][o.r],1,cuts[o.r].length][step]||1;
+  const start = () => ({v:1,classicUntil:0,sales:[],bought:[-1,-1,-1],closed:false,failed:false,work:fresh()});
+  const count = (o,step) => [(o.classic?[3,3,4,2]:[2,2,2,1])[o.r],(o.classic?[2,3,4,2]:[2,2,3,2])[o.r],1,cuts[o.r].length][step]||1;
   function path(o,w) {
     let a;
     if(w.step===0)a=[158,160,322,160];
@@ -52,7 +57,7 @@ const Bakery = (() => {
   function ledger(p,from=0,to=p.sales.length) {
     const b={gross:0,cost:0,decor:0,stars:0,tip:0,net:0};
     p.sales.slice(from,to).forEach((s,i)=>{
-      const row=bill(order(i+from),s,p.bought[0]>=0 && p.bought[0]<=i+from);
+      const row=bill(order(i+from,p),s,p.bought[0]>=0 && p.bought[0]<=i+from);
       for(const k of ['gross','cost','stars','tip'])b[k]+=row[k];
     });
     p.bought.forEach((at,i)=>{if(at>=from && at<to)b.decor+=prices[i]});
@@ -63,7 +68,7 @@ const Bakery = (() => {
   function album(p) {
     const a=Array(12).fill(0);
     p.sales.forEach((s,n)=>{
-      let o=order(n),i=o.r*3+s.fill;
+      let o=order(n,p),i=o.r*3+s.fill;
       a[i]=Math.max(a[i],bill(o,s,false).stars);
     });
     return a;
@@ -82,21 +87,23 @@ const Bakery = (() => {
   function restore(data) {
     const p=start();
     if(data?.v!==1||!Array.isArray(data.sales))return p;
+    const active=!data.closed&&(data.work?.step>0||data.work?.count>0);
+    p.classicUntil=int(data.classicUntil,0,data.sales.length+1)?data.classicUntil:data.sales.length+Number(active);
     for(let n=0;n<=data.sales.length;n++){
       prices.forEach((cost,i)=>{
         if(data.bought?.[i]===n && ledger(p).net>=cost)p.bought[i]=n;
       });
       if(n===data.sales.length)break;
       const row=data.sales[n];
-      if(!valid(order(n),{...row,step:6,count:0},p))return p;
+      if(!valid(order(n,p),{...row,step:6,count:0},p))return p;
       p.sales.push({fill:row.fill,heat:row.heat,rise:row.rise});
     }
     p.closed=data.closed===true&&p.sales.length>0&&p.sales.length%2===0;
-    if(!p.closed && valid(order(p.sales.length),data.work,p)){
+    if(!p.closed && valid(order(p.sales.length,p),data.work,p)){
       for(const k in p.work)p.work[k]=data.work[k];
       const w=p.work;
       p.failed=data.failed===true && (w.step===4||w.step===5) &&
-        !!miss(order(p.sales.length),p,w.step,w.step===4?w.rise:w.heat);
+        !!miss(order(p.sales.length,p),p,w.step,w.step===4?w.rise:w.heat);
     }
     return p;
   }

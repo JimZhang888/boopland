@@ -9,10 +9,11 @@ const Garden = (() => {
   function fresh() {
     return {day:1,beds:[0,1,2,3,0,1,2,3],bees:[{path:[],pollen:false}],press:false,
       wax:0,jars:0,total:0,genes:recipes.map((_,i)=>i<4?2:0),best:0,yearBest:0,yearJars:0,
-      win:0,record:0};
+      win:0,record:0,seals:0};
   }
   const season=s=>Math.floor((s.day-1)/5)%4;
   const sky=s=>weather[(s.day-1+Math.floor((s.day-1)/20)*3)%20];
+  const seals=s=>[1,2,4,8].filter(bit=>s.seals&bit).length;
   const count=s=>s.genes.filter(v=>v===2).length;
   const bloom=i=>i%4;
   const supply=s=>s.beds.map(i=>5+Math.floor(i/4)*2+((bloom(i)-season(s)+4)%4===2?-2:bloom(i)===season(s)?4:0)+(sky(s)===1?2:0));
@@ -80,13 +81,17 @@ const Garden = (() => {
     const bonus=pair&&events.some(e=>e.to!==8&&e.prev!==8&&s.beds[e.prev]===pair[0]&&s.beds[e.to]===pair[1])?1:0;
     const jars=Math.floor((s.wax+nectar)/rate(s))+bonus;
     const unlocked=genes.flatMap((v,i)=>v===2&&s.genes[i]<2?[i]:[]);
-    return {day:s.day,trips,events,stock,genes,honey,nectar,jars,unlocked,pair,bonus,rest:(s.wax+nectar)%rate(s),end:events.at(-1)?.t||0};
+    // A season can be earned by following an order or working three beds in bloom.
+    const seasonal=new Set(events.filter(e=>e.take>0&&bloom(s.beds[e.to])===season(s)).map(e=>e.to));
+    const seal=bonus||seasonal.size>=3 ? 1<<season(s) : 0;
+    return {seal,day:s.day,trips,events,stock,genes,honey,nectar,jars,unlocked,pair,bonus,rest:(s.wax+nectar)%rate(s),end:events.at(-1)?.t||0};
   }
   function settle(s,p) {
     if(s.day!==p.day||!p.end)return false;
     s.genes=p.genes.slice();s.wax=p.rest;s.jars+=p.jars;s.total+=p.jars;s.yearJars+=p.jars;
     s.best=Math.max(s.best,p.jars);
-    if(!s.win&&(s.total>=target||count(s)===recipes.length))s.win=s.day;
+    s.seals|=p.seal;
+    if(!s.win&&((s.total>=target&&seals(s)>=3)||count(s)===recipes.length))s.win=s.day;
     p.yearEnd=s.day%20===0;
     if(p.yearEnd){p.yearTotal=s.yearJars; s.yearBest=Math.max(s.yearBest,s.yearJars);s.yearJars=0;}
     s.day++;return true;
@@ -99,10 +104,11 @@ const Garden = (() => {
         !s.day||s.wax>5||typeof s.press!=='boolean'||s.genes.length!==13||!s.genes.every((g,i)=>ok(g,2)&&(i>=4||g===2))||
         s.beds.length!==8||!s.beds.every(b=>ok(b,12)&&s.genes[b]===2)||
         !ok(s.bees.length,3)||!s.bees.length||!s.bees.every(b=>typeof b.pollen==='boolean'&&b.path.length<=4&&b.path.every(i=>ok(i,7))&&new Set(b.path).size===b.path.length))return fresh();
+      if(!ok(s.seals,15))s.seals=0;
       return s;
     }catch{return fresh();}
   }
-  return {fresh,season,sky,bloom,count,supply,buy,price,rate,plan,settle,load,setBed,places,recipes,dayLength,target,order};
+  return {fresh,season,seals,sky,bloom,count,supply,buy,price,rate,plan,settle,load,setBed,places,recipes,dayLength,target,order};
 })();
 if(typeof module!=='undefined')module.exports=Garden;
 

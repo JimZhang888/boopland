@@ -1,6 +1,16 @@
 /* Presentation and persistence only; all decisions are validated by engine.js. */
 (() => {
   'use strict';
+  const extraText = {
+    plan: ["工人选址预览","Compare sites","候補地を比較","부지 비교","Comparer les sites","Standorte vergleichen","Comparar terrenos","Comparar terrenos"],
+    go: ["移动","Move","移動","이동","Aller","Gehen","Ir","Ir"],
+    none: ["本回合没有合适的可达地块。","No suitable tile in reach this turn.","今ターンは適地に届きません。","이번 턴에는 적합한 땅에 닿을 수 없습니다.","Aucun site accessible ce tour.","Kein geeigneter Ort erreichbar.","Sin casillas aptas al alcance.","Sem terreno adequado ao alcance."],
+    note: ["按现状估算改良后每回合净变化。移动只消耗行动力。","Estimated net change per turn. Moving only costs actions.","改良後の毎ターンの増減予測。移動は行動力のみ消費。","개선 후 턴당 순변화 예상치. 이동은 행동력만 소모합니다.","Variation nette estimée par tour. Le trajet coûte des actions.","Geschätzte Änderung je Runde. Gehen kostet nur Aktionen.","Cambio neto estimado por turno. Moverse solo gasta acciones.","Variação líquida estimada por turno. Mover só custa ações."]
+  };
+  BooplandI18n.register('pocket-civilizationPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('pocket-civilizationPlus.' + key, args);
+
   const E=window.PocketCiv, I=window.BooplandI18n, $=id=>document.getElementById(id);
   const t=(key,values)=>I.t('pocketCiv.'+key,values);
   const SAVE_KEY='boopland-pocket-civilization-v1';
@@ -272,6 +282,45 @@
     card.append(copy);
     return card;
   }
+  function drawPlan(u,id) {
+    const plan=el('section',undefined,'site-plan'),def=E.IMPROVEMENTS[id];
+    const p=state.players[0],tech=def.tech,rate=E.forecast(state,0).science;
+    const tabs=el('div',undefined,'button-row');
+    for(const key of Object.keys(E.IMPROVEMENTS)){
+      const option=button(t(key),()=>{modal.plan=key;renderDialog();$('preview-'+key).focus();},
+        key===id?'primary':'',false,'preview-'+key);
+      option.setAttribute('aria-pressed',key===id);tabs.append(option);
+    }
+    plan.append(el('strong',plus('plan')),tabs);
+    const known=p.tech.includes(tech);
+    if(!known){
+      const need=E.TECH[tech].requires.filter(k=>!p.tech.includes(k));
+      const caption=need.length?t('needTech',{tech:need.map(k=>t(k)).join(' + ')}):
+        t(tech)+' · '+estimate(E.TECH[tech].cost-p.science,rate);
+      plan.append(button(t('research')+' → '+caption,()=>openDialog('tech'),'site-research'));
+    }
+    plan.append(el('small',plus('note')+' · '+t('improvementCost',{cost:def.gold})));
+    const sites=E.worksites(state,u,id);
+    if(!sites.length) plan.append(el('small',plus('none')));
+    for(const site of sites) {
+      const {x,y}=E.xy(site.tile), delta=Object.entries(site.change).filter(([,v])=>v)
+        .map(([k,v])=>t(k)+' '+sign(v)).join(' · ')||'±0';
+      const row=el('div',undefined,'site-row');
+      const info=el('div');
+      info.append(el('b',(x+1)+','+(y+1)+' · '+t(state.tiles[site.tile].terrain)+' · '+delta),
+        el('small',t(site.worked?'worked':'unworked')));
+      if(site.reasons.length)info.append(el('small',site.reasons.map(r=>workReason(r,u,id)).join(' · ')));
+      const go=button(site.cost?plus('go')+' −'+site.cost:t(id),()=>{
+        if(site.cost){
+          if(commit({type:'move',unit:u.id,to:site.tile})){mapCenter=null;draw();openDialog('improve',u.id);}
+        } else if(commit({type:'improve',unit:u.id,improvement:id})){
+          closeDialog();toast(t('workDone',{improvement:t(id)}));
+        }
+      },'primary',!!state.result||(!site.cost&&!!site.reasons.length));
+      go.dataset.site=site.tile;row.append(info,go);plan.append(row);
+    }
+    return plan;
+  }
   function renderDialog() {
     if(!modal)return;
     const {kind,payload}=modal;body.replaceChildren();body.classList.toggle('intro-body',kind==='intro');$('dialog-close').hidden=!active&&kind==='intro';
@@ -362,6 +411,9 @@
     } else if(kind==='improve') {
       const u=state.units.find(v=>v.id===payload);if(!u){closeDialog();return;}
       body.append(paragraph('workHere',{terrain:t(state.tiles[u.tile].terrain),gold:state.players[u.owner].gold,moves:u.moves},'work-location'),paragraph('workGuide',null,'small-note'));
+      const picker=button(plus('plan'),()=>{modal.plan=modal.plan?null:'farm';renderDialog();},'primary',false,'site-picker');
+      picker.setAttribute('aria-expanded',String(!!modal.plan));body.append(picker);
+      if(modal.plan){body.append(drawPlan(u,modal.plan));return;}
       if(Object.values(E.IMPROVEMENTS).some(d=>!state.players[u.owner].tech.includes(d.tech)))body.append(button(t('workResearch'),()=>openDialog('tech'),'',!active||!!state.result,'work-research'));
       const grid=el('div',undefined,'option-grid');
       for(const [id,d] of Object.entries(E.IMPROVEMENTS)){

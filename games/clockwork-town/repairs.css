@@ -58,3 +58,9 @@
   dialog[data-mode=win] .dialog-copy{grid-column:2;margin:0;font-size:11px;line-height:1.5}
   dialog[data-mode=win] .dialog-actions{grid-column:2;margin:0}
 }
+
+#repairs-dialog[data-view=cascade] .repair-content{display:block;overflow:auto;max-height:63dvh}
+#repairs-dialog[data-view=cascade] .repair-actions{display:flex;gap:6px;flex-wrap:wrap}
+#repairs-dialog[data-view=cascade] .repair-actions button{flex:1;min-height:44px}
+#repairs-dialog[data-view=cascade] button[aria-pressed=true]{background:#526e5b;color:white}
+#repairs-dialog[data-view=cascade] .repair-board{max-width:460px;margin:auto}

@@ -99,7 +99,7 @@ main:after{content:"";position:absolute;inset:0;pointer-events:none;background:v
   .row small{display:inline;margin-left:10px}
   h2{font-size:19px}
 }
-.marks{display:flex;align-items:center;justify-content:space-evenly;gap:5px;font-size:14px;font-weight:600;grid-column:1/-1}
+.marks{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:5px;font-size:14px;font-weight:600;grid-column:1/-1}
 .mark{color:#64543e;display:flex;align-items:center;gap:3px;white-space:nowrap}
 .mark .sprite{width:23px;height:23px}
 .pending .sprite{filter:grayscale(1);opacity:.46}

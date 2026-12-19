@@ -1,5 +1,17 @@
 (() => {
   'use strict';
+  const extraText = {
+    copy: ["复制题码","Copy code","問題をコピー","코드 복사","Copier le code","Code kopieren","Copiar código","Copiar código"],
+    play: ["用题码挑战","Play a code","コードで挑戦","코드로 도전","Jouer un code","Code spielen","Jugar con código","Usar código"],
+    privacy: ["题码含地图和最佳路线。导入保留你的草稿。","Codes include the room and best route. Your draft stays safe.","マップと最良手順を共有。下書きは残ります。","맵과 최고 경로를 공유해요. 초안은 유지됩니다.","Salle et meilleur trajet inclus. Brouillon conservé.","Raum und bester Weg. Entwurf bleibt erhalten.","Incluye sala y mejor ruta. Se conserva el borrador.","Inclui sala e melhor rota. O rascunho é mantido."],
+    manual: ["已选中，请手动复制","Selected. Copy manually.","選択済み。コピーしてください","선택됨. 직접 복사하세요","Sélectionné. Copiez le code.","Markiert. Bitte kopieren.","Seleccionado. Copia el código.","Selecionado. Copie o código."],
+    copied: ["已复制题码","Code copied","コピーしました","코드 복사됨","Code copié","Code kopiert","Código copiado","Código copiado"],
+    versus: ["推数　你 {you} · 好友 {other}","Pushes · You {you} · Friend {other}","押した回数　自分 {you}・友達 {other}","밀기 · 나 {you} · 친구 {other}","Poussées · Vous {you} · Ami {other}","Schübe · Du {you} · Freund {other}","Empujes · Tú {you} · Amigo {other}","Empurrões · Você {you} · Amigo {other}"]
+  };
+  BooplandI18n.register('cat-sokobanPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('cat-sokobanPlus.' + key, args);
+
   const E = window.CatSokoban, source = window.CatSokobanLevels, maps = source.slice();
   const levels = maps.map(map => E.parse(map.rows));
   const i18n = window.BooplandI18n, t = (key, values) => i18n.t('catSokoban.' + key, values);
@@ -24,21 +36,13 @@
   };
   const dateName = day => new Date(day * 86400000).toISOString().slice(0,10);
   const roomName = () => story() ? t('level' + (current+1)) : map().day != null ? t('daily') : t('editor');
-  const pattern = /^[# .@$*+o!=~^>v<]{25}$/;
+  const pattern = E.pattern;
   const template = '     ' + '     ' + ' @$ .' + '     ' + '     ';
   let clue = null;
   let draft = template, brush = '#', draftUndo = [], editorMessage = '', guide = '', review, suspended, memoryOnly = false;
   const runs = {};
-  function custom(text) {
-    if (typeof text !== 'string' || !pattern.test(text) || !/[.$]/.test(text) ||
-        (text.match(/[$*]/g)||[]).length > 3 || text.includes('!') !== text.includes('=')) return null;
-    const rows = ['#######', ...text.match(/.{5}/g).map(s => '#' + s + '#'), '#######'];
-    let level;
-    try { level = E.parse(rows); } catch { return null; }
-    if (level.boxes.every(b => level.goals.has(b))) return null;
-    const answer = E.solve(E.create(level), 30000);
-    return { id: 'made-' + text, chapter: 13, rows, par: answer.pushes, error: answer.limit ? 'tooHard' : 'noRoute', text };
-  }
+  let rival=null, incoming='';
+  const custom=E.custom;
   function daily(day) { return { ...source.daily(day), day }; }
   function extra(m) {
     maps[total] = m;
@@ -63,7 +67,10 @@
       if (Number.isInteger(saved.day) && Math.abs(saved.day) < 1000000) extra(daily(saved.day));
       else {
         const m = custom(saved.custom);
-        if (m?.par) extra(m);
+        if (m?.par) {
+          extra(m);
+          if(Number.isInteger(saved.target)&&saved.target>=m.par&&saved.target<=20000) rival={id:m.id,pushes:saved.target};
+        }
       }
       if (!story()) known.push(map());
     }
@@ -86,7 +93,7 @@
   function saveProgress() {
     try {
       localStorage.setItem(storageKey, JSON.stringify({ version: 1, level: current, records, runs,
-        replay: E.serialize(state), draft, day:map().day, custom:map().text, suspended }));
+        replay: E.serialize(state), draft, day:map().day, custom:map().text, target:rival?.id===map().id?rival.pushes:null, suspended }));
       memoryOnly = false;
     } catch { memoryOnly = true; }
     $('offline').hidden = !memoryOnly;
@@ -192,6 +199,7 @@
     $('best').textContent = best ? t('bestValue',best) + ' · ' + t('pushes') + ' ' + best.bestPushes : '—';
     $('challenge').textContent = t('par', { count: maps[current].par });
     $('medals').textContent = '✿'.repeat(recordRank(current)) + '·'.repeat(3 - recordRank(current));
+    if(rival?.id===map().id)$('challenge').textContent+=' · ⚑ '+rival.pushes;
     $('challenge').parentElement.setAttribute('aria-label', t('medalLabel', { count: recordRank(current), par: maps[current].par }));
     const stampKey = [map().chapter,completed(),i18n.language].join(':');
     if ($('chapter-stamps').dataset.key !== stampKey) {
@@ -500,6 +508,36 @@
     const message=node('p','edit-note', t(editorMessage || 'editRule'));
     message.setAttribute('role','status');
     content.append(sheet,actions,message);
+    shareRoom(draft,true);
+  }
+  function shareRoom(text,allowImport) {
+    const row=node('div','room-share'),code=node('input'),tools=node('div','dialog-actions');
+    const copy=node('button','',plus('copy')),play=node('button','',plus('play'));
+    const note=node('p','edit-note',plus('privacy'));
+    note.setAttribute('role','status');
+    code.id='room-code';code.maxLength=20045;code.spellcheck=false;
+    code.setAttribute('aria-label',plus('play'));code.placeholder=plus('play');
+    code.value=allowImport?incoming:''; code.oninput=()=>{incoming=code.value;};
+    copy.id='copy-room';play.id='play-room';
+    copy.onclick=async()=>{
+      const room=custom(text);
+      if(!room?.par){note.textContent=t(room?.error||'invalid');return;}
+      // Codes carry the grid and an optional verifiable route, never a saved game.
+      const route=runs[room.id]||'';
+      code.value='CAT1-'+btoa(text)+(route?'-'+route:'');
+      incoming=code.value;code.focus();code.select();
+      note.textContent=plus('manual');
+      try{await navigator.clipboard.writeText(code.value);note.textContent=plus('copied');}catch{}
+    };
+    play.onclick=()=>{
+      const imported=E.importRoom(code.value);
+      if(!imported.room){note.textContent=t(imported.error);return;}
+      const {room}=imported;
+      rival=imported.rival;
+      incoming='';visit(room);
+    };
+    tools.append(copy);if(allowImport)tools.append(play);else code.readOnly=true;
+    row.append(tools,code,note);content.append(row);
   }
   function changeSquare(i) {
     let a=[...draft];
@@ -514,7 +552,7 @@
   }
   function testDraft() {
     const m=custom(draft);
-    if (m?.par) visit(m);
+    if (m?.par) {rival=null;visit(m);}
     else { editorMessage=m?.error || 'invalid'; renderDialog(); content.querySelector('.edit-note').scrollIntoView({block:'nearest'}); }
   }
 
@@ -592,6 +630,10 @@
       ['moves', 'pushes'].forEach(key => { const item = node('span'); item.append(node('strong', '', state[key]), document.createTextNode(t(key))); stats.append(item); });
       const par=map().par;
       content.append(stats,node('p','medal-copy',t('pushes')+'   ★★★ '+par+'   ·   ★★ ≤ '+(par+Math.max(3,Math.ceil(par/3)))));
+      if(map().text){
+        if(rival?.id===map().id)content.append(node('p','win-best',plus('versus',{you:state.pushes,other:rival.pushes})));
+        shareRoom(map().text,false);
+      }
       if (newBest) content.append(node('p', 'win-best', t('newBest')));
       if (story() && maps.filter(map => map.chapter === maps[current].chapter).every(map => records[map.id])) content.append(node('p', 'chapter-award', t('chapterAward', { name: t('chapter' + maps[current].chapter) })));
       const actions = node('div', 'dialog-actions');

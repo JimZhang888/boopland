@@ -29,7 +29,7 @@
     {start:[1,3,2,5,4,6],arms:[-4,-2,-1,1,2,4]},
     {start:[1,2,3,4,5,6],arms:[-3,-2,-1,1,3,4]}
   ].forEach((level,n)=>levels.push({...level,id:levels.length,type:'balance',tier:n+1,unlock:'bridgeOpen'}));
-  const torque=(l,b)=>({left:b.reduce((sum,v,i)=>sum+v*Math.max(0,-l.arms[i]),0),right:b.reduce((sum,v,i)=>sum+v*Math.max(0,l.arms[i]),0)});
+  const torque=(l,b)=>({left:(l.waterLeft||0)+b.reduce((sum,v,i)=>sum+v*Math.max(0,-l.arms[i]),0),right:(l.waterRight||0)+b.reduce((sum,v,i)=>sum+v*Math.max(0,l.arms[i]),0)});
   function solved(l,b) {
     if(l.type==='pipe')return E.connected(b);
     if(l.type==='water')return b.every((v,i)=>v===l.target[i]);
@@ -159,6 +159,32 @@
     book.mixes[type]=id;book.current=fresh(id);book.runs[id]=book.current;return id;
   }
   function serialize(book){return JSON.stringify({version:1,current:book.current?snapshot(book.current):null,runs:Object.fromEntries(Object.entries(book.runs||{}).map(([id,s])=>[id,snapshot(s)])),records:book.records,mixes:book.mixes});}
-  const api={levels,get,mixedId,nextMixed,torque,solved,moves,step,route,par,fresh,apply,undo,stars,snapshot,restoreRun,restore,record,serialize};
+  // A water clock is one reversible trail. The inlet fixes the pipe and
+  // tank layout. The chosen outlet hangs the final tank on the scale.
+  function cascade(path,trail=[]){
+    if(![0,1].includes(path)||!Array.isArray(trail)||trail.length>1024)return null;
+    const pipe=levels[4+path], source=levels[6+path];
+    // Rotate the second loop so tank A sends five units instead of two.
+    const rotateTank=values=>[values[1],values[2],values[0]];
+    const water=path?{...source,start:rotateTank(source.start),target:rotateTank(source.target)}:source;
+    let l=pipe,board=l.start.slice(),stage=0,par=0,side=null;
+    for(const action of trail){
+      if(stage===2){
+        if(![0,1].includes(action))return null;
+        side=action;
+        const fill=board[0];
+        l={...levels[12],waterLeft:side?0:fill,waterRight:side?fill:0};
+        board=l.start.slice();stage++;continue;
+      }
+      if(stage===4||!Array.isArray(action)||!moves(l,board).some(m=>m.length===action.length&&m.every((v,i)=>v===action[i])))return null;
+      board=step(l,board,action);
+      if(!solved(l,board))continue;
+      par+=route(l,l.start).length;
+      if(stage===0){l=water;board=l.start.slice();}
+      stage++;
+    }
+    return {path,trail,l,board,stage,par,side,steps:trail.length-(side===null?0:1)};
+  }
+  const api={cascade,levels,get,mixedId,nextMixed,torque,solved,moves,step,route,par,fresh,apply,undo,stars,snapshot,restoreRun,restore,record,serialize};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ClockworkRepairs=api;
 })(typeof window!=='undefined'?window:globalThis);

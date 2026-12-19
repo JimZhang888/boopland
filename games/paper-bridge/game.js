@@ -1,7 +1,16 @@
 (function () {
   'use strict';
+  const extraText = {
+    repair: ["危桥抢修","Bridge rescue","橋の応急修理","다리 긴급 수리","Dépannage","Brückenrettung","Reparaciones","Reparos"],
+    rule: ["仅可补一根{item}，换位置先撤销。","Add one {item}. Undo to reposition.","{item}を1本だけ追加。戻して再配置。","{item} 하나만 추가. 취소 후 재배치.","Ajoutez 1 {item}. Annulez pour déplacer.","Nur 1 × {item}. Zum Versetzen rückgängig machen.","Añade 1 {item}. Deshaz para mover.","Adicione 1 {item}. Desfaça para mover."],
+    heavy: ["极限试载","Load test","限界試験","한계 시험","Surcharge","Lasttest","Sobrecarga","Sobrecarga"]
+  };
+  BooplandI18n.register('paper-bridgePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
+    [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
+  const plus = (key, args) => BooplandI18n.t('paper-bridgePlus.' + key, args);
+
   const E = window.PaperBridge, I = window.BooplandI18n, $ = id => document.getElementById(id);
-  const t = (key, values) => I.t(`paperBridge.${key}`, values);
+  const t = (key, values) => key==='onePatch'?plus('rule',values):I.t(`paperBridge.${key}`, values);
   const canvas = $('game'), scene = window.PaperBridgeScene.create(canvas, t), dialog = $('dialog');
   const storageKey = 'boopland-paper-bridge-v1';
   const today = () => {
@@ -10,6 +19,20 @@
   };
   const dailyIndex=E.LEVELS.length;
   const levels=[...E.LEVELS,E.daily(today())];
+  // Keep the existing daily index and every original blueprint slot stable.
+  const repairIndex=levels.length;
+  const faults=[[0,4],[1,5],[5,6],[6,5],[7,6],[9,16],[10,7],[12,17],[13,8],[15,8],[17,34],[18,12],[20,9],[21,16],[22,8],[24,7],[25,8],[26,36],[27,7],[28,9],[29,9],[30,4],[31,5],[32,6],[33,7],[34,7],[35,6],[36,4],[37,5],[38,6],[39,7],[40,7],[41,8],[42,5],[43,6],[44,7],[45,8],[46,9],[47,8],[48,7],[49,8],[50,8],[51,9],[52,9],[53,9]];
+  for(const [index,missing] of faults){
+    const original=E.LEVELS[index], parts=E.example(original), patch=parts.splice(missing,1)[0];
+    levels.push({...original,index,parts,patch});
+  }
+  function validRepair(rules,edges){
+    if(!rules.parts)return true;
+    const n=rules.parts.length;
+    return edges.length>=n && edges.length<=n+1 &&
+      rules.parts.every((e,i)=>e.type===edges[i].type&&!E.distance(e.a,edges[i].a)&&!E.distance(e.b,edges[i].b)) &&
+      (!edges[n]||edges[n].type===rules.patch.type);
+  }
   const pages=()=>({free:levels.map(()=>[]),challenge:levels.map(()=>[])});
   const histories=pages(), futures=pages(), books=pages();
   const saveData = { level:0, designs:{}, freeDesigns:{}, stars:{}, best:{}, cleared:{}, mode:'free', day:levels[dailyIndex].day, books, history:histories, redo:futures };
@@ -22,18 +45,19 @@
     levels.forEach((rules,i)=>{
       if(rules.day && rules.day!==saved.day)return;
       for(const mode of ['free','challenge']){
-        const policy=mode==='free'?E.freeLevel(rules):rules;
+        const policy=!rules.parts&&mode==='free'?E.freeLevel(rules):rules;
         const key=mode==='free'?'freeDesigns':'designs';
         const existing=saveData[key][i]=E.sanitizeDesign(policy,saved[key]?.[i]);
         if(saved[key]?.[i]?.length && !existing.length) recovered=true;
+        if(!validRepair(rules,existing))delete saveData[key][i];
         for(const [field,store] of [['history',histories],['redo',futures]]) {
           const list=saved[field]?.[mode]?.[i];
           if(Array.isArray(list)) {
             store[mode][i]=list.slice(-20).flatMap(snapshot=>{
               const valid=E.sanitizeDesign(policy,snapshot);
-              return Array.isArray(snapshot)&&valid.length===snapshot.length?[valid]:[];
+              return Array.isArray(snapshot)&&validRepair(rules,valid)&&valid.length===snapshot.length?[valid]:[];
             });
-          } else if(field==='history'&&existing.length)store[mode][i]=[existing.slice(0,-1)];
+          } else if(field==='history'&&existing.length&&!rules.parts)store[mode][i]=[existing.slice(0,-1)];
         }
         for(let slot=0;slot<3;slot++){
           const plan=E.sanitizeDesign(policy,saved.books?.[mode]?.[i]?.[slot]);
@@ -51,9 +75,9 @@
   const clone = value => JSON.parse(JSON.stringify(value));
   let buildMode = saveData.mode;
   const designStore = () => buildMode === 'free' ? saveData.freeDesigns : saveData.designs;
-  const activeLevel = index => buildMode === 'free' ? E.freeLevel(levels[index]) : levels[index];
-  let levelIndex = saveData.level, level = activeLevel(levelIndex), design = clone(designStore()[levelIndex] || []);
-  let tool = 'road', selected = null, cursor = null, hoverEdge = -1, movePreview = null;
+  const activeLevel = index => levels[index].parts ? levels[index] : buildMode === 'free' ? E.freeLevel(levels[index]) : levels[index];
+  let levelIndex = saveData.level, level = activeLevel(levelIndex), design = clone(designStore()[levelIndex] || level.parts || []);
+  let tool = level.patch?.type || 'road', selected = null, cursor = null, hoverEdge = -1, movePreview = null;
   let simulation = null, speed = 1, press = null, toastTimer = null, toastMessage = null, dialogMode = null;
   let lastTime = 0, animation = 0, resultShown = false, uiTime = 0, keyboard = false;
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,6 +111,7 @@
     if(!simulation&&!selected&&tool==='road'&&!design.length)$('instruction').textContent=t('firstStroke');
     if(!simulation&&!selected&&design.length&&tool==='road'&&level.zones)$('instruction').textContent=t('rules'+level.district);
     if(!simulation&&!selected&&coaching&&hint)$('instruction').textContent=hintText();
+    if(level.parts&&!simulation&&!selected&&!coaching)$('instruction').textContent=plus('rule',{item:t(level.patch.type)});
     $('redo').disabled=!futures[buildMode][levelIndex].length;
     $('undo').disabled = !selected && !histories[buildMode][levelIndex].length;
     $('clear').disabled = !design.length && !selected && !simulation;
@@ -98,6 +123,12 @@
   }
   function refreshGuide(){
     hint=coaching&&!simulation?E.repair(level,design):null;
+    if(level.parts&&coaching&&!simulation){
+      const extra=design[level.parts.length];
+      hint=extra ? (extra.type===level.patch.type && ((!E.distance(extra.a,level.patch.a)&&!E.distance(extra.b,level.patch.b))||
+        (!E.distance(extra.b,level.patch.a)&&!E.distance(extra.a,level.patch.b)))?null:{remove:true,edge:extra,count:2}) :
+        {edge:level.patch,count:1};
+    }
     $('coach').hidden=!!simulation;
     $('guide').setAttribute('aria-pressed',String(coaching));
     $('guide').querySelector('span').textContent=t(coaching?'endGuide':'guide');
@@ -107,7 +138,7 @@
   }
   function toggleGuide(){
     cancelPointer();selected=null;cursor=null;movePreview=null;coaching=!coaching;
-    if(coaching){tool='road';$('toast').hidden=true;toastMessage=null;}
+    if(coaching){tool=level.patch?.type||'road';$('toast').hidden=true;toastMessage=null;}
     sync();
   }
   function applyStep(){
@@ -122,11 +153,11 @@
     refreshGuide();
     $('daily').setAttribute('aria-pressed',String(!!level.day));
     $('daily').disabled=!!simulation;
-    $('plans').disabled=!!simulation;
+    $('plans').disabled=!!simulation||!!level.parts;
     const used = E.usage(design), testing = !!simulation;
     document.title = t('pageTitle');
-    $('level-number').textContent = level.day?'☼':String(levelIndex + 1).padStart(2, '0');
-    $('chapter').textContent = level.day?level.day:t('chapter', { n: levelIndex + 1, total: E.LEVELS.length });
+    $('level-number').textContent = level.parts?'⚒':level.day?'☼':String(levelIndex + 1).padStart(2, '0');
+    $('chapter').textContent = level.parts?plus('repair')+' '+(levelIndex-repairIndex+1):level.day?level.day:t('chapter', { n: levelIndex + 1, total: E.LEVELS.length });
     $('level-name').textContent = nameOf();
     $('load-label').textContent = level.share ? loadInfo(level) : t('load', { value: E.testLoads(level).join(' → ') });
     $('mission').textContent = mission(level) + (level.share?' · '+loadInfo(level):'');
@@ -136,7 +167,11 @@
     $('budget-total').textContent = level.sandbox ? '' : ` / ${level.budget.toLocaleString(I.language)}`;
     $('build-mode').textContent = `${t(level.sandbox ? 'freeBuild' : 'challenge')} ⇄`;
     $('build-mode').setAttribute('aria-label', t(level.sandbox ? 'toChallenge' : 'toFree'));
-    $('build-mode').disabled = testing;
+    $('build-mode').disabled = testing||!!level.parts;
+    if(level.parts){
+      $('build-mode').textContent=plus('repair');
+      $('build-mode').setAttribute('aria-label',plus('repair'));
+    }
     document.querySelector('.budget-track').hidden = !!level.sandbox;
     $('budget-fill').style.width = `${used.spent / level.budget * 100}%`;
     $('budget-fill').style.background = used.spent > level.budget * .85 ? '#b39b67' : '#8c9b76';
@@ -144,15 +179,15 @@
     document.querySelectorAll('[data-tool]').forEach(button => {
       const material = button.dataset.tool, remaining = level.limits[material] - used.counts[material];
       button.classList.toggle('selected', tool === material); button.setAttribute('aria-pressed', String(tool === material));
-      button.disabled = testing; button.setAttribute('aria-label', t(level.sandbox ? 'unlimitedMaterial' : 'remaining', { material: t(material), count: remaining }));
-      $(`stock-${material}`).textContent = level.sandbox ? '∞' : remaining;
+      button.disabled = testing || !!level.parts && material!==level.patch.type; button.setAttribute('aria-label', t(level.sandbox ? 'unlimitedMaterial' : 'remaining', { material: t(material), count: remaining }));
+      $(`stock-${material}`).textContent = level.parts?Number(material===level.patch.type&&design.length===level.parts.length):level.sandbox ? '∞' : remaining;
       button.classList.toggle('empty', remaining === 0);
     });
     $('material-info').textContent = t(tool === 'move' ? 'moveHint' : tool === 'erase' ? 'eraseHint' : `${tool}Info`);
     $('level-tip').textContent = level.zones?t('rules'+level.district):t(levelIndex < 6 ? `tip${levelIndex}` : level.style === 'cable' ? 'tipWind' : level.style === 'hybrid' ? 'tipHeavy' : 'tipRepeat');
     $('erase').disabled = testing;
     $('erase').setAttribute('aria-pressed', String(tool === 'erase'));
-    $('move').disabled = testing; $('move').setAttribute('aria-pressed', String(tool === 'move'));
+    $('move').disabled = testing||!!level.parts; $('move').setAttribute('aria-pressed', String(tool === 'move'));
     $('test').querySelector('span').textContent = t(testing ? 'edit' : 'test');
     $('test').querySelector('use').setAttribute('href', testing ? '#i-pencil' : '#i-play');
     $('running-controls').hidden = !testing || simulation.status !== 'running';
@@ -178,6 +213,7 @@
     return t('mission', { span: (rules.right - rules.left) / E.GRID, rounds: E.testLoads(rules).length, mass: Math.max(...E.testLoads(rules)), wind: t(!rules.wind ? 'windCalm' : rules.wind < 30 ? 'windBreeze' : 'windGust') });
   }
   function chooseTool(next) {
+    if(level.parts&&next!=='erase'&&next!==level.patch.type)next=level.patch.type;
     if (simulation) return;
     if (next === 'rope' && level.limits.rope === 0) { toast('unavailable'); return; }
     cancelPointer(); tool = next; selected = null; movePreview = null; hoverEdge = -1; sync();
@@ -212,6 +248,7 @@
   function removeAt(world) {
     const index = edgeAt(world);
     if (index < 0) return;
+    if(level.parts&&index<level.parts.length){toast('fixed');return;}
     remember(); const refund = E.cost(design[index]); design.splice(index, 1);
     hoverEdge = -1; persist(); sync(); toast('memberRemoved', { cost: refund });
   }
@@ -234,6 +271,9 @@
     const edge = { type: tool, a: { ...a }, b: { ...b } };
     const planned = E.planConnection(level, design, edge);
     if (planned.error) { reportError(planned.error); selected=null;setInstruction();return; }
+    if(level.parts&&!validRepair(level,design.concat(planned.pieces))){
+      selected=null;setInstruction();toast('onePatch',{item:t(level.patch.type)});return;
+    }
     remember(); design.push(...planned.pieces); selected = null; persist(); sync();
     if(coaching)return;
     if(level.zones&&tool==='road'&&E.connected(level,design)){$('instruction').textContent=t('rules'+level.district);return;}
@@ -276,7 +316,7 @@
     cancelPointer();
     if (design.length) remember();
     simulation = null; resultShown = false; selected = null; cursor = null; movePreview = null; hoverEdge = -1; speed = 1; tool = 'road';
-    design = []; closeDialog(); persist(); sync(); toast('restarted');
+    design = clone(level.parts||[]); tool=level.patch?.type||'road'; closeDialog(); persist(); sync(); toast('restarted');
   }
   function startTest() {
     if (simulation) { returnToBuild(); return; }
@@ -309,14 +349,15 @@
   }
   function loadLevel(index,save=true) {
     coaching=false;diagnosis=null;cancelPointer();
-    if(save)persist(); levelIndex = index; level = activeLevel(index); design = clone(designStore()[index] || []);
-    simulation = null; resultShown = false; selected = null; movePreview = null; cursor = null; hoverEdge = -1; tool = 'road'; press = null;
+    if(save)persist(); levelIndex = index; level = activeLevel(index); design = clone(designStore()[index] || level.parts || []);
+    simulation = null; resultShown = false; selected = null; movePreview = null; cursor = null; hoverEdge = -1; tool = level.patch?.type||'road'; press = null;
     closeDialog(); $('toast').hidden = true; toastMessage = null; persist(); sync();
   }
   function switchBuildMode() {
+    if(level.parts)return;
     if (simulation) return;
     coaching=false;diagnosis=null; persist(); buildMode = buildMode === 'free' ? 'challenge' : 'free';
-    level = activeLevel(levelIndex); design = clone(designStore()[levelIndex] || []);
+    level = activeLevel(levelIndex); design = clone(designStore()[levelIndex] || level.parts || []);
     cancelPointer(); selected = null; movePreview = null; cursor = null; hoverEdge = -1; tool = 'road';
     persist(); sync(); toast(level.sandbox ? 'freeModeNote' : 'challengeModeNote');
   }
@@ -441,7 +482,7 @@
     }
     const best=level.sandbox?E.usage(book()[2]).spent:saveData.best[levelIndex];
     content.append(create('p','best-line',t('bestCost',{value:best})+(level.sandbox?'':' · ★ ≤ '+Math.floor(level.budget*.85))));
-    if(design.some(e=>e.type!=='road')){
+    if(!level.parts&&design.some(e=>e.type!=='road')){
       const economy=action(t('trim'),()=>economize(report,economy));
       economy.className='economy'; report.append(economy);
     }
@@ -499,8 +540,18 @@
       const cleared = E.LEVELS.filter((_, i) => level.sandbox ? saveData.cleared[i] : saveData.stars[i] > 0).length;
       content.append(title(t('levels')),create('p','campaign-summary',t('campaignProgress',{value:cleared,total:E.LEVELS.length})),create('p','',level.sandbox?t('freeModeNote'):t('totalStars',{value:E.LEVELS.reduce((n,_,i)=>n+(saveData.stars[i]||0),0),total:E.LEVELS.length*3})));
       const jumps=create('div','chapter-jump');
-      for(let i=0;i<levels.length-1;i+=6)jumps.append(action(String(i+1),()=>content.querySelectorAll('.chapter-heading')[i/6].scrollIntoView({block:'start'})));
+      for(let i=0;i<E.LEVELS.length;i+=6)jumps.append(action(String(i+1),()=>content.querySelectorAll('.chapter-heading')[i/6].scrollIntoView({block:'start'})));
       content.append(jumps);
+      const fixes=create('details','fix-list'),summary=create('summary','daily-card','⚒ '+plus('repair')+' · '+faults.filter((_,i)=>saveData.stars[repairIndex+i]).length+'/'+faults.length);
+      const options=create('div','level-grid');
+      faults.forEach(([n],k)=>{
+        const i=repairIndex+k, item=t(levels[i].patch.type);
+        const button=action((k+1)+' · '+t('level'+n)+' · '+item+' '+('★'.repeat(saveData.stars[i]||0)),()=>{
+          persist();buildMode='challenge';loadLevel(i,false);
+        });
+        button.dataset.repair=k; options.append(button);
+      });
+      fixes.append(summary,options); fixes.open=!!level.parts;content.append(fixes);
       const daily=action(t('daily')+' · '+today()+'  '+(saveData.day===today()?'★'.repeat(saveData.stars[dailyIndex]||0):''),()=>{if(simulation)returnToBuild();enterDaily();});
       daily.className='daily-card';content.append(daily);
       let grid;
@@ -519,7 +570,7 @@
     } else if (dialogMode === 'result' && simulation) {
       const won=simulation.status==='won', stars=E.stars(level,design,simulation);
       content.append(create('div',`result-art${won?'':' result-fail'}`,won?level.sandbox?'✓':'★'.repeat(stars)+'☆'.repeat(3-stars):'⌁'),title(t(won?'won':'lost'),'result-title'));
-      const allCleared=!level.day&&E.LEVELS.every((_,i)=>level.sandbox?saveData.cleared[i]:saveData.stars[i]>0);
+      const allCleared=!level.parts&&!level.day&&E.LEVELS.every((_,i)=>level.sandbox?saveData.cleared[i]:saveData.stars[i]>0);
       const message=won&&allCleared&&!level.sandbox
         ? t('campaignProgress',{value:E.LEVELS.length,total:E.LEVELS.length})+' · '+t('totalStars',{value:E.LEVELS.reduce((n,_,i)=>n+(saveData.stars[i]||0),0),total:E.LEVELS.length*3})
         : t(won?allCleared?'allDone':level.sandbox?'freeWon':'wonText':simulation.reason,{total:E.LEVELS.length});
@@ -535,13 +586,22 @@
       actions.append(action(t(won?'improve':'edit'),returnToBuild));
       actions.append(action(t('restart'),restart));
       if(!won)actions.append(action(t('guide'),()=>{returnToBuild();toggleGuide();},true));
-      if(won) actions.append(action(t(levelIndex<E.LEVELS.length-1?'next':'levels'),()=>levelIndex<E.LEVELS.length-1?loadLevel(levelIndex+1):openDialog('levels'),true));
+      if(won){
+        const more=action(plus('heavy')+' +1 t',()=>{
+          const peak=Math.max(...simulation.loads)+1;
+          returnToBuild();startTest();simulation.loads=[peak];simulation.overload=true;speed=4;sync();
+        });
+        actions.append(more);
+        if(simulation.overload)content.append(create('p','best-line',plus('heavy')+' · '+simulation.loads[0]+' t ✓'));
+      }
+      if(won&&level.parts&&levelIndex+1<levels.length)actions.append(action(t('next'),()=>loadLevel(levelIndex+1),true));
+      else if(won) actions.append(action(t(levelIndex<E.LEVELS.length-1?'next':'levels'),()=>levelIndex<E.LEVELS.length-1?loadLevel(levelIndex+1):openDialog('levels'),true));
       content.append(actions);
     }
   }
   function complete() {
     if(resultShown||!simulation)return;resultShown=true;
-    if(simulation.status==='won') {
+    if(simulation.status==='won'&&!simulation.overload) {
       if(!book()[2]||E.usage(design).spent<E.usage(book()[2]).spent)book()[2]=clone(design);
       if(level.sandbox)saveData.cleared[levelIndex]=true;
       else {
