@@ -63,15 +63,21 @@
     straightLob:[190,354,.265,43,296],collarWaves:[210,357,.264,43,300],pearlLob:[191,355,.265,43,296],
     sportPony:[175,420,.265,40,365],doubleBun:[207,384,.262,47,328],braidedUpdo:[184,429,.263,38,372]
   };
-  // Sleeve anchors measured from the fixed centre line and shoulder.
+  // Pin the knot at the hair tie on updos. Keep the temple free of existing pins.
+  // Coordinates are local to the head, before the shared head transform.
+  const bowTies={
+    cloudBun:[270,48,12],rosePony:[279,48,20],sportPony:[264,43,8],
+    doubleBun:[285,58,20],braidedUpdo:[278,46,20]
+  };
+  // Sleeve distance from the centre line and drop to the visible cuff edge.
   const cuffs={
-    oatKnit:[63,172],
-    sageCardigan:[70,172],
+    oatKnit:[63,176],
+    sageCardigan:[70,177],
     sailorShirt:[58,75],
-    blueStripe:[68,172],
+    blueStripe:[68,176],
     linenShirt:[57,72],
-    cocoaVest:[64,172],
-    lilacKnit:[64,172],
+    cocoaVest:[64,177],
+    lilacKnit:[64,176],
     fernBlouse:[58,74],
     pinafore:[56,82],
     teaDress:[56,73],
@@ -87,7 +93,7 @@
     peachCrop:[49,29],
     courtPolo:[55,62],
     yogaTee:[51,34],
-    trackZip:[82,183],
+    trackZip:[82,176],
     sailorSwim:[49,29],
     dotSwim:[49,29],
     surfSuit:[54,56],
@@ -97,12 +103,12 @@
     iceGown:[54,48],
     violetGown:[54,46],
     noirGown:[54,43],
-    sandCoat:[81,180],
-    forestJacket:[80,180],
-    woolCoat:[76,180],
-    blueBolero:[77,180],
-    rainCape:[80,180],
-    lilacCoat:[79,180]
+    sandCoat:[81,183],
+    forestJacket:[80,187],
+    woolCoat:[76,187],
+    blueBolero:[77,179],
+    rainCape:[80,188],
+    lilacCoat:[79,194]
   };
   function picture(id,x,y,w,h){
     return `<image href="${sprites[id][2]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
@@ -119,13 +125,10 @@
   function defs(p){
     return `<defs>
       <pattern id="${p}grain" width="27" height="21" patternUnits="userSpaceOnUse"><path d="m1 4 2 .2m11 6 1-1M6 16l2-.3" stroke="#747969" opacity=".09" stroke-width=".7"/></pattern>
-      <filter id="${p}cut" x="-10%" y="-6%" width="120%" height="112%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
-        <feColorMatrix values="0 0 0 0 1  0 0 0 0 .975  0 0 0 0 .9  0 0 0 16 -1.3" result="paper"/>
-        <feOffset dx="1.4" dy="2.4"/>
+      <filter id="${p}shadow" x="-10%" y="-6%" width="120%" height="112%" color-interpolation-filters="sRGB">
+        <feOffset in="SourceAlpha" dx="1.4" dy="2.4"/>
         <feGaussianBlur stdDeviation="1.8"/>
-        <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .13  0 0 0 0 .05  0 0 0 .34 0" result="shade"/>
-        <feMerge><feMergeNode in="shade"/><feMergeNode in="paper"/></feMerge>
+        <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .13  0 0 0 0 .05  0 0 0 .24 0"/>
       </filter>
       ${[[.91,.77,.68],[.72,.52,.43]].map((v,i)=>`<filter id="${p}tone${i+1}" color-interpolation-filters="sRGB"><feComponentTransfer>${v.map((n,k)=>`<feFunc${'RGB'[k]} type="linear" slope="${n}"/>`).join('')}</feComponentTransfer></filter>`).join('')}
     </defs>`;
@@ -211,47 +214,58 @@
     return clip(p+'torso',`M245 124H275V143L${260+width} 149L293 175V${lower}H227V175L${260-width} 149L245 143Z`,body);
   }
   function hat(id,style){
-    const y=portraits[style][3],high=style==='cloudBun'?12:0;
+    const y=portraits[style][3],high=({cloudBun:12,sportPony:10,braidedUpdo:8})[style]||0;
+    const side=style==='honeyBob'||style==='pearlLob'?-1:1;
+    const temple=260+side*27;
     if(fit[id]?.anchor==='hairline')return centre(id,y-18-high,113,80);
     switch(id){
       case 'crystalCrown':return centre(id,y-12,65,36);
       case 'daisyCrown':return centre(id,y-4,96,39);
       case 'strawHat':return centre(id,y-20-high,144,66);
-      case 'roseBow':return group(picture(id,277,y+4,42,39),'transform="rotate(18 300 80)"');
-      case 'leafClip':return picture(id,279,y+26,28,18);
-      case 'starClip':return picture(id,277,y+26,23,24);
+      case 'roseBow':{
+        const offset=style==='straightLob'?21:24;
+        const [x,ty,angle]=bowTies[style]||[260+side*offset,y+22,side*18];
+        return group(picture(id,-17,-9,34,33),`transform="translate(${x} ${ty}) rotate(${angle})"`);
+      }
+      case 'leafClip':return group(picture(id,-12,-7.5,24,15),`transform="translate(${temple} ${y+30}) scale(${side} 1)"`);
+      case 'starClip':return group(picture(id,-10,-7,20,20),`transform="translate(${temple} ${y+30}) scale(${side} 1)"`);
       default:return '';
     }
   }
   function collar(id,shirt){
-    if(fit[id]?.anchor==='throat'){
-      // Keep the pendant above the buttons and bow of a closed neckline.
-      return fit[shirt]?.neck==='closed'?centre(id,138,26,21):centre(id,142,33,27);
-    }
-    if(E.byId[id]?.kind==='neck')return centre(id,145,38,id==='daisyChain'?23:34);
     if(id==='softScarf')return centre(id,136,69,76);
-    if(id==='pearlCollar')return centre(id,146,45,32);
     if(id==='ribbonScarf')return centre(id,140,52,56);
-    return '';
+    // Keep pendants inside a buttoned collar and above any built-in bow.
+    const closed=fit[shirt]?.neck==='closed'||['courtPolo','sailorShirt','teaDress','linenShirt'].includes(shirt);
+    const height=id==='daisyChain'?19:id==='pearlCollar'?24:27;
+    return closed?centre(id,138,26,height*.78):centre(id,142,33,height);
   }
-  function crossbody(id){
+  function crossbody(id,garment){
     const [w,h]=sprites[id];
     const width=id==='canvasTote'?58:id==='bluePurse'?48:54;
-    const strap='M292 159Q260 219 211 297';
+    // Curve over the outside shoulder seam and end inside the bag handle.
+    const seam=({blueBolero:147,rainCape:147,lilacCoat:149,blueStripe:150,fernBlouse:151,
+      rubyGown:149,ivyGown:151,iceGown:151,violetGown:150,roseBlouse:155,sandCoat:157,
+      cocoaVest:158,pinafore:159,linenShirt:159,lilacKnit:160,blueDress:160,
+      courtPolo:160,surfSuit:161,noirGown:161})[garment]||
+      (E.byId[garment].kind==='tee'||cuffs[garment]?.[1]===29?150:154);
+    const strap=`M292 ${seam}q-1 5-5 13Q260 219 211 ${id==='canvasTote'?292:297}`;
     const leather={bookBag:'#b26b39',canvasTote:'#e1cdab',leafSatchel:'#798360',bluePurse:'#889baf'}[id];
     return group(line(strap,'stroke="#754928" stroke-width="7.8"')+line(strap,`stroke="${leather}" stroke-width="5.4"`)+
       line(strap,'stroke="#fff1ca" stroke-width=".7" stroke-dasharray="2 2" opacity=".75"')+
       group(rect(244,234,9,12,'none','rx="1" stroke="#6e4328" stroke-width="3"')+rect(244,234,9,12,'none','rx="1" stroke="#ebc584" stroke-width="1.5"'),'transform="rotate(36 249 240)"')+
-      group(picture(id,211-width/2,290,width,width*h/w),'transform="rotate(7 211 290)"'),'stroke-linecap="round"');
+      group(picture(id,211-width/2,290,width,width*h/w),'transform="rotate(7 211 290)"'));
   }
-  // The painted arm is mirrored at the centreline. Fit its wrist inside the cuff.
+  // The painted arm is mirrored at the centreline. Measure the band across
+  // the narrow forearm, separately from the grip used for books and umbrellas.
   function sleeves(p,garment,y){
     if(fit[garment]?.sleeve==='short'){
       const {wrist,wristY}=fit.fitArm;
       const left=group(registered('fitArm'),`id="${p}arm"`);
       return {
         art:left+`<use href="#${p}arm" transform="translate(520 0) scale(-1 1)"/>`,
-        wrist,wristY,hand:521-wrist,grip:wristY+15
+        band:{x:wrist+1.8,y:wristY-4,width:12.5,angle:19},
+        hand:521-wrist,grip:wristY+15
       };
     }
     const [distance,drop]=cuffs[garment];
@@ -261,7 +275,7 @@
     const shear=long ? .065 : (distance+35-82)/(315-48);
     const anchor=long?315:48;
     const tx=260-distance-(long?68:174)*sx-shear*anchor;
-    const ty=y+drop-anchor*sy;
+    const ty=(long?Math.max(pose.wrist,y+drop+5):y+drop)-anchor*sy;
     const bounds='M0 289H114L99 317V460H0Z';
     // Keep hands at the same scale even when the exposed upper arm is longer.
     const segment=picture('arm',0,0,210,460);
@@ -274,15 +288,41 @@
       `<defs><g id="${p}limb">${segment}</g></defs>`+
       place(shear,sy,tx,ty,upper)+
       place(.045,.345,wrist-68*sx-.045*315,wristY-315*.345,fingers);
+    // In the source arm the wrist narrows from (74,304) to (69,315).
+    // Project its centre and slope through the same shear as the skin.
+    const band=long?{x:wrist+.33,y:wristY,width:10.5,angle:16}:{
+      x:tx+sx*74+shear*304,y:ty+304*sy,width:10.5,
+      angle:Math.atan((sx*5/11-shear)/sy)*180/Math.PI
+    };
     return {
       art:`<g id="${p}arm">${arm}</g><use href="#${p}arm" transform="translate(520 0) scale(-1 1)"/>`,
-      wrist,wristY:wristY+(garment==='trackZip'?4:long?7:0),
-      hand:520-wrist+1,grip:wristY+15
+      band,hand:520-wrist+1,grip:wristY+15
     };
   }
+  function wristPiece(id,{x,y,width,angle},p){
+    const [w,h]=sprites[id];
+    if(E.byId[id].slot==='watch'){
+      // Straps run vertically in the artwork. Centre the dial and let the
+      // strap ends disappear around the sides of the opposite wrist.
+      const petal=fit[id]?.anchor==='rightWrist';
+      const size=width*.84,span=width/2+.65;
+      const watch=picture(id,-size/2,-size*h/w/2,size,size*h/w);
+      const across=group(watch,`transform="rotate(${petal?103:90})"`);
+      const band=clip(p+'strap',`M-${span} -8H${span}V8H-${span}Z`,across);
+      return group(band,`transform="translate(${520-x} ${y}) rotate(${-angle})"`);
+    }
+    const size=width+3;
+    const cuff=fit[id]?.anchor==='leftWrist';
+    const bracelet=picture(id,-size/2,-size*h/w/2,size,size*h/w);
+    // The gold cuff is already angled in the painting. Hide the far half
+    // of a loop bracelet where the wrist passes through it.
+    const front=cuff?bracelet:clip(p+'bangle',
+      `M-${size/2} -5Q0 1 ${size/2} -5V8H-${size/2}Z`,bracelet);
+    return group(front,`transform="translate(${x} ${y}) rotate(${angle-(cuff?15:0)})"`);
+  }
   function prop(id,x,y){
-    if(id==='smallBook')return group(picture(id,x-13,y-35,44,60),`transform="rotate(-13 ${x} ${y})"`);
-    if(id==='daisies')return group(picture(id,x-38,y-86,83,98),`transform="rotate(17 ${x} ${y})"`);
+    if(id==='smallBook')return group(picture(id,x-13,y-27,44,60),`transform="rotate(-13 ${x} ${y})"`);
+    if(id==='daisies')return group(picture(id,x-38,y-70,83,98),`transform="rotate(17 ${x} ${y})"`);
     if(!id)return '';
     // The canopy and handle are separated by an extendible shaft.
     const moon=id==='moonUmbrella';
@@ -381,41 +421,28 @@
       const [cw,ch]=sprites[coat];
       body+=layer(coat,group(centre(coat,pose.coat,cw,ch),`id="${p}coat"`));
     }
-    if(bag)body+=layer(bag,crossbody(bag));
+    if(bag)body+=layer(bag,crossbody(bag,coat||shirt));
     if(!umbrella)body+=heldArt;
     // Fingers and the wrist overlap the bag or prop but stay tucked in the cuff.
     const long=cuffs[coat||shirt]?.[1]>120;
     const handTop=long?pose.wrist-10:fit[shirt]?.sleeve?pose.waist:pose.collar+cuffs[shirt][1]+29;
     const hands=`<use href="#${p}arm"/><use href="#${p}arm" transform="translate(520 0) scale(-1 1)"/>`;
     body+=tint(clip(p+'hands',`M110 ${handTop}H410V400H110Z`,hands));
+    for(const id of [outfit.bracelet,outfit.watch]){
+      if(id)body+=layer(id,wristPiece(id,arms.band,p));
+    }
     if(long){
-      const ends=coat?'M140 276H200L196 340H140ZM320 276H380V340H324Z':'M140 276H216L212 340H140ZM304 276H380V340H308Z';
+      const ends=coat?'M140 276H200L196 340H140ZM320 235H380V340H324Z':'M140 276H216L212 340H140ZM304 235H380V340H308Z';
       body+=clip(p+'sleeve-ends',ends,`<use href="#${p}${coat?'coat':'shirt'}" pointer-events="none"/>`);
     }
     if(outfit.neck)body+=layer(outfit.neck,collar(outfit.neck,shirt));
-    const trackSleeves=jacket&&!coat;
-    const wristArt=(id,x,y,width)=>{
-      const [w,h]=sprites[id],height=width*h/w;
-      return picture(id,x-width/2,y-height/2,width,height);
-    };
-    if(fit[outfit.bracelet]?.anchor==='leftWrist'){
-      body+=layer(outfit.bracelet,wristArt(outfit.bracelet,arms.wrist,arms.wristY,20));
-    }else if(outfit.bracelet){
-      const cuff=picture(outfit.bracelet,arms.wrist-11,arms.wristY-5,22,13);
-      body+=layer(outfit.bracelet,trackSleeves?group(cuff,`transform="rotate(12 ${arms.wrist} ${arms.wristY})"`):cuff);
-    }
-    if(fit[outfit.watch]?.anchor==='rightWrist'){
-      body+=layer(outfit.watch,wristArt(outfit.watch,520-arms.wrist,arms.wristY,long?14:16));
-    }else if(outfit.watch){
-      const x=520-arms.wrist,y=arms.wristY;
-      const watch=trackSleeves?picture(outfit.watch,x-7,y-9,14,18):picture(outfit.watch,x-8,y-12,16,25);
-      body+=layer(outfit.watch,group(watch,`transform="rotate(${trackSleeves?-12:long?-6:-17} ${x} ${y})"`));
-    }
     let head=layer(outfit.hair,hair(outfit,p));
     if(outfit.glasses)head+=layer(outfit.glasses,fit[outfit.glasses]?.anchor==='eyes'?centre(outfit.glasses,88,69,26):centre(outfit.glasses,87,68,28));
     if(outfit.hat)head+=layer(outfit.hat,hat(outfit.hat,outfit.hair));
     body+=group(head,`transform="translate(260 134) scale(${pose.headScale}) translate(-260 -${pose.chin})"`);
-    return ellipse(260,603,74,8,'#70492b','opacity=".2"')+(umbrella?heldArt:'')+`<use href="#${p}figure" filter="url(#${p}cut)" pointer-events="none"/>`+group(body,`data-doll="" id="${p}figure"`);
+    // Filter only the shadow copy to keep the artwork sharp at phone sizes.
+    const shadow=`<use href="#${p}figure" filter="url(#${p}shadow)" pointer-events="none"/>`;
+    return ellipse(260,603,74,8,'#70492b','opacity=".2"')+(umbrella?heldArt:'')+shadow+group(body,`data-doll="" id="${p}figure"`);
   }
   function thumbnail(item){
     let content,box;

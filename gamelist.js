@@ -4,7 +4,7 @@
 // 可选：cover: "./games/游戏目录/cover.png"，作为卡片封面。
 // category 只选：休闲、益智、解谜、动作、策略、棋牌；分类译名由大厅统一提供。
 // compositeScore：综合评分（数字）；未指定固定排位的游戏按分数降序，同分保持清单顺序。
-// lobbyRank：用户指定的正整数展示位置；先按分数排普通条目，再插入固定位置。当前固定 1–13、26 和 27，分数及编号不变。
+// lobbyRank：用户指定的正整数展示位置；先按分数排普通条目，再插入固定位置。当前固定 1–24、26 和 27，分数及编号不变。
 // lobbyPlacement: "last"：按用户要求放在全部普通条目之后（包括未评分游戏），不改变历史评分。
 // 当前排序口径：v1 历史基础分 + 已有偏好扣分 + 30 款低文字、易上手游戏偏好加 3 分；九维 v2.2 仍待完成。
 // 基础分、扣分、加分与当前榜单分见 docs/game-ratings.md；compositeScore 已含全部调整，勿重复加减。
@@ -203,7 +203,6 @@ window.GAME_LIST = [
     title: "六角小田园",
     description: "拼接森林、河流与村庄，完成相邻组合的小心愿，让一块块地长成喜欢的风景。",
     path: "./games/hex-meadow/index.html",
-    lobbyRank: 14,
     compositeScore: 91.3,
     category: "策略",
     color: "#fef0d7",
@@ -546,6 +545,7 @@ window.GAME_LIST = [
     description: "拖动瞄准，松手连发。借风轮和传送门击碎珍珠，冲刺每日盘，回看精彩连锁。",
     searchAliases: ["精品再造", "再造四十五款", "Boopland Recrafted 45"],
     path: "./games/marble-rush/index.html",
+    lobbyRank: 22,
     compositeScore: 95,
     category: "休闲",
     color: "#feefd7",
@@ -682,6 +682,7 @@ window.GAME_LIST = [
     description: "点准绿线叠高楼，切边换金票，巧用胶带完成九张蓝图。",
     searchAliases: ["精品焕新", "焕新四十五款", "Boopland Renewed 45"],
     path: "./games/paper-stack/index.html",
+    lobbyRank: 20,
     order: 39,
     compositeScore: 95,
     category: "休闲",
@@ -5016,6 +5017,7 @@ window.GAME_LIST = [
     description: "划过相邻的同种莓果，围成一圈，就能收走整盘同款。",
     searchAliases: ["单指精选", "One-Touch Picks", "连线消除"],
     path: "./games/berry-loop/index.html",
+    lobbyRank: 21,
     category: "休闲",
     color: "#fdf0de",
     cover: "./games/berry-loop/cover-art-v2.webp",
@@ -5296,6 +5298,7 @@ window.GAME_LIST = [
     description: "向前一划，滚出一记弧线球。挑战林间残局，试试一球全倒。",
     searchAliases: ["单指新作", "One-Touch 17", "保龄球", "全中"],
     path: "./games/acorn-bowling/index.html",
+    lobbyRank: 16,
     category: "动作",
     color: "#fdf1dc",
     cover: "./games/acorn-bowling/cover-art-v2.webp",
@@ -5316,6 +5319,7 @@ window.GAME_LIST = [
     description: "拖动猫爪守住球门，借边墙反弹，把冰球送进对面的球门。",
     searchAliases: ["单指新作", "One-Touch 17", "空气曲棍球", "冰球"],
     path: "./games/ice-paws/index.html",
+    lobbyRank: 24,
     category: "动作",
     color: "#fdf2df",
     cover: "./games/ice-paws/cover-art-v2.webp",
@@ -5396,6 +5400,7 @@ window.GAME_LIST = [
     description: "先试试一刀平分，再按指定比例切出大小两块。小心别碰到糖星！",
     searchAliases: ["单指新作", "One-Touch 17", "平分", "一刀切"],
     path: "./games/cake-halves/index.html",
+    lobbyRank: 17,
     category: "休闲",
     color: "#fdf1de",
     cover: "./games/cake-halves/cover-art-v2.webp",
@@ -5436,6 +5441,7 @@ window.GAME_LIST = [
     description: "点一点收走相邻的同款绒球。看准落点，凑出更大一团再消。",
     searchAliases: ["单指新作", "One-Touch 17", "消除", "绒球"],
     path: "./games/puff-pops/index.html",
+    lobbyRank: 15,
     category: "益智",
     color: "#fdf1dc",
     cover: "./games/puff-pops/cover-art-v2.webp",
@@ -5496,6 +5502,7 @@ window.GAME_LIST = [
     description: "耳朵翘起来了，还是尾巴打了个卷？点出那只与众不同的小动物。",
     searchAliases: ["单指新作", "One-Touch 17", "找不同", "找异类"],
     path: "./games/odd-buddies/index.html",
+    lobbyRank: 19,
     category: "休闲",
     color: "#fcf2dc",
     cover: "./games/odd-buddies/cover-art-v2.webp",
@@ -5517,6 +5524,7 @@ window.GAME_LIST = [
     description: "拖动黑洞，从铅笔一路吞到钟楼。追着金星挑战限时连吞，或悠闲扫空三片街区。",
     searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
     path: "./games/pocket-vortex/index.html",
+    lobbyRank: 18,
     category: "动作",
     color: "#fbeacf",
     cover: "./games/pocket-vortex/cover-featured.webp",
@@ -5537,6 +5545,7 @@ window.GAME_LIST = [
     description: "一笔搭个小窝，挡住蜜蜂、滚石和水流。试试用更少的墨救下小狗。",
     searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
     path: "./games/puppy-shelter/index.html",
+    lobbyRank: 23,
     category: "解谜",
     color: "#fdf0d7",
     cover: "./games/puppy-shelter/cover-play.webp",
@@ -6722,6 +6731,7 @@ window.GAME_LIST = [
     description: "投下爪印币，推倒一排金币和玩偶。瓜子掉下来，还有两枚惊喜！",
     searchAliases: ["快乐五款", "新游第七辑", "Joy Five", "推金币"],
     path: "./games/hamster-pusher/index.html",
+    lobbyRank: 14,
     category: "休闲",
     color: "#fcf2df",
     cover: "./games/hamster-pusher/cover.webp",

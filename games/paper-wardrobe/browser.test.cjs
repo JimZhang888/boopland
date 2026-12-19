@@ -115,11 +115,56 @@ async function check(browser){
         if(upper<0||lower<0||((upper>lower)!==jacket))failures.push([item.id,bottom.id,'order']);
       }
     }
-    // A regular shirt must reach every waistband. Test the artwork without the
-    // paper border, which can mask a gap in the final rendered image.
     const canvas=document.createElement('canvas');
     canvas.width=180;canvas.height=132;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    // The first solid pixel at the crown should be black hair.
+    const look={...PaperWardrobe.defaultOutfit,hair:'himeBlack',hairColor:1,prop:null};
+    const svg=WardrobeArt.render(look,{stage:true});
+    ctx.drawImage(await image('data:image/svg+xml,'+encodeURIComponent(svg)),-170,0,520,640);
+    const crown=ctx.getImageData(90,0,1,70).data;
+    const edge=crown.findIndex((v,i)=>i%4===3&&v>127);
+    if(edge<0||crown[edge-3]>160)failures.push(['himeBlack','hair edge']);
+
+    // Check the composed transforms, including the scaled head and mirrored hands.
+    const sample=document.createElement('div');
+    sample.style.cssText='position:fixed;visibility:hidden;width:520px;height:640px';
+    document.body.append(sample);
+    const dress=parts=>{
+      sample.innerHTML=WardrobeArt.render({...PaperWardrobe.defaultOutfit,prop:null,bag:null,...parts},{stage:true});
+    };
+    const worn=id=>sample.querySelector(`[data-worn="${id}"] image`);
+    const point=(id,u,v)=>{
+      const el=worn(id),box=el.getBBox();
+      return new DOMPoint(box.x+u*box.width,box.y+v*box.height).matrixTransform(el.getCTM());
+    };
+    // Sample a strip under each knot or clasp so it cannot hang off the hair.
+    for(const {id} of PaperWardrobe.items.filter(i=>i.slot==='hair')){
+      for(const [hat,u,v] of [['roseBow',.5,.27],['leafClip',.4,.5],['starClip',.32,.33]]){
+        dress({hair:id,hat});
+        const hair=worn(id),box=hair.getBBox();
+        const pin=point(hat,u,v).matrixTransform(hair.getCTM().inverse());
+        ctx.clearRect(0,0,7,1);
+        ctx.drawImage(images.get(id),3.5+box.x-pin.x,.5+box.y-pin.y,box.width,box.height);
+        const strip=ctx.getImageData(0,0,7,1).data;
+        if(strip.some((a,i)=>i%4===3&&a<180))failures.push([id,hat,'off hair']);
+      }
+    }
+    // Known wrist centres on the 520 × 640 mannequin. Straps must cross the arm.
+    for(const [id,x,y] of [['moonTee',176,317],['mintCrop',180,315],['oatKnit',197,330],
+      ['trackZip',178,321],['woolCoat',184,333],['lilacCoat',181,340]]){
+      for(const [watch,bracelet] of [['petalWatch','goldCuff'],['sportWatch','jadeBangle'],
+        ['goldWatch','pearlBangle'],['leatherWatch','silkBand']]){
+        dress({[PaperWardrobe.byId[id].slot]:id,watch,bracelet});
+        const dial=point(watch,.5,.5),strap=point(watch,.5,.8),band=point(bracelet,.5,.5);
+        if(Math.hypot(dial.x-(520-x),dial.y-y)>2||Math.abs(strap.x-dial.x)<=Math.abs(strap.y-dial.y))
+          failures.push([id,watch,'strap']);
+        if(Math.hypot(band.x-x,band.y-y)>2)failures.push([id,bracelet,'bracelet']);
+      }
+    }
+    sample.remove();
+
+    // A regular shirt must reach every waistband.
     const draw=(piece,y)=>{
       const [w,h]=WardrobeWear[piece.id];
       ctx.drawImage(images.get(piece.id),90-w/2,y,w,h);
@@ -173,6 +218,7 @@ async function check(browser){
   await p.goto(home+'index.html');
   assert.equal(await lang(),'en');
   const link='a.game-card[href*="paper-wardrobe/"]';
+  const player=p.frameLocator('.game-player iframe:not([aria-hidden])');
   for(const language of langs){
     await click('#language-toggle');
     await click('[data-lang="'+language+'"]');
@@ -188,8 +234,8 @@ async function check(browser){
     await p.fill('#search',title);
     await click(link);
     await p.waitForURL('**/paper-wardrobe/index.html?lang=*');
-    assert.equal(await lang(),language);
-    await click('a.back');
+    assert.equal(await player.locator('html').getAttribute('lang'),language);
+    await player.locator('a.back').click();
     await p.waitForURL('**/games.html?lang=*');
     assert.equal(await lang(),language);
     await p.goto(home+'index.html');
@@ -205,7 +251,8 @@ async function check(browser){
   }
   await click(link);
   await p.waitForURL('**/paper-wardrobe/index.html?lang=*');
-  await p.tap('[data-item=roseBlouse]');
+  await player.locator('[data-item=roseBlouse]').tap();
+  await p.reload(); // A refresh opens the standalone game at the same URL.
   await p.tap('[data-category=dress]');
   await p.tap('[data-item=teaDress]');
   assert.equal((await read()).outfit.top,null);
