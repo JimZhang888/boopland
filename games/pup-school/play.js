@@ -1,0 +1,160 @@
+'use strict';
+(() => {
+  function task(x, y, r, k) {
+    at(x, y, r / 29, 0, () => {
+      if (k === 0) {
+        rect(-23, -8, 44, 25, pink);
+        dot(-13, -6, 10, sky);
+        line(-22, 10, 19, 10, paper);
+      }
+      if (k === 1) {
+        path('M-22 -7H22L14 16H-14Z', tan);
+        for (let j = -1; j <= 1; j++) line(j * 9, -5, j * 8, 13, oak);
+        arc(0, -4, 15, PI, tau, oak, 3);
+      }
+      if (k === 2) letter(0, 0, 22);
+      if (k === 3) {
+        dot(0, 0, 19, blue);
+        path('M-18 0Q0 17 16 -5', null, paper, 3);
+      }
+      if (k === 4) gift(0, 0, 19);
+      if (k === 5) fruit(0, 0, 19);
+    });
+  }
+  function dog(x, y, n) {
+    animal(x, y, 69, 'dog', n === 1 ? 0.3 : -0.08, 0.4);
+    if (n === 1) at(x, y + 18, 2.8, 0, () => task(0, 0, 29, 1));
+    else task(x, y - 1, 43, n);
+  }
+  function cue(j, x, y) {
+    token(x, y, 24, ['☀', '☂', '☾'][j], ['#f7d088', '#accee6', '#ccbce0'][j]);
+  }
+  const cur = () => (s.testing ? s.order[s.i] : s.i);
+  function teach(k) {
+    let m = s.mem[s.i];
+    mark();
+    if (m.length === s.goal[s.i].length) m.length = 0;
+    m.push(k);
+    s.praise = T;
+    flash(204, 192);
+    s.moves++;
+  }
+  function test() {
+    s.order = shuffle(seq(s.goal.length), R);
+    s.i = 0;
+    s.testing = true;
+    s.at = 0;
+    s.good = 0;
+    s.which = 0;
+  }
+  mount({
+    count: 12,
+    live: true,
+    init() {
+      s.goal = seq(min(3, 1 + floor(L / 3)), (_, j) => shuffle(seq(6), R).slice(0, min(3, 1 + (L % 3))));
+      s.mem = s.goal.map(() => []);
+      s.i = 0;
+      s.phase = 0;
+      s.moves = 0;
+      s.cost = s.goal.flat().length;
+      s.roll = seq(6);
+      s.errors = 0;
+    },
+    buttons: () =>
+      s.testing
+        ? []
+        : [
+            ['undo', t('undo'), historySteps.length ? '' : 'disabled'],
+            s.goal.length > 1 ? ['switch', '↔ ' + (s.i + 1)] : null,
+            ['run', t('run'), 'primary'],
+          ],
+    act(id) {
+      if (id === 'switch') s.i = (s.i + 1) % s.goal.length;
+      if (id === 'run') {
+        let i = s.mem.findIndex((m, j) => m.length < s.goal[j].length);
+        if (i >= 0) {
+          s.i = i;
+          tell('wrong');
+          return;
+        }
+        historySteps = [];
+        test();
+      }
+    },
+    down(x, y) {
+      if (!s.testing && y > 339) {
+        let i = floor((x - 9) / 134);
+        if (i >= 0 && i < 3) teach(s.roll[i]);
+      }
+    },
+    step(d) {
+      if (!s.testing) {
+        s.phase += d;
+        if (s.phase > 1.15) {
+          s.phase = 0;
+          s.roll.unshift(s.roll.pop());
+        }
+        return;
+      }
+      s.at += d;
+      if (s.at < 0.89) return;
+      s.at = 0;
+      let i = cur();
+      if (s.mem[i][s.which] === s.goal[i][s.which]) {
+        s.good++;
+        flash(202, 199);
+      } else {
+        s.errors++;
+        s.bad = i;
+        flash(200, 200, red);
+      }
+      if (++s.which === s.mem[i].length) {
+        s.which = 0;
+        if (++s.i === s.order.length) {
+          s.testing = false;
+          s.i = s.bad || 0;
+          if (s.good === s.cost) end(true, 3 - s.errors, '✓ ' + s.good + ' / ' + s.cost);
+          else tell('edit', s.good + ' / ' + s.cost);
+        }
+      }
+    },
+    hud: () => (s.testing ? '✓ ' + s.good + ' / ' + s.cost : '✿ ' + s.mem.flat().length + ' / ' + s.cost),
+    draw() {
+      let i = cur();
+      s.goal.forEach((row, j) => {
+        let x = 210 + (j - (s.goal.length - 1) / 2) * 139;
+        tile(x - 65, 10, 130, 91, i === j ? '#ffdda4' : paper, i === j ? red : oak);
+        cue(j, x, 33);
+        row.forEach((v, k) => task(x + (k - (row.length - 1) / 2) * 40, 77, 22, v));
+      });
+      shade(210, 265, 94);
+      dog(210, 204, s.testing ? s.mem[i][s.which] : T - s.praise < 0.7 ? s.mem[i].at(-1) : s.roll[0]);
+      for (let j = 0; j < s.goal[i].length; j++) {
+        let x = 210 + (j - (s.goal[i].length - 1) / 2) * 74;
+        tile(
+          x - 31,
+          276,
+          62,
+          54,
+          s.testing && s.which === j ? (s.mem[i][j] === s.goal[i][j] ? '#c5de91' : '#ffada1') : paper,
+        );
+        if (j < s.mem[i].length) task(x, 303, 28, s.mem[i][j]);
+        else txt('?', x, 303);
+      }
+      if (!s.testing) {
+        for (let j = 0; j < 3; j++) {
+          tile(15 + j * 134, 349, 122, 78, paper, oak);
+          task(76 + j * 134, 388, 39, s.roll[j]);
+          star(114 + j * 134, 366, 9);
+        }
+        line(20, 338, 20 + (380 * s.phase) / 1.15, 338, leaf, 4);
+      }
+    },
+    cover() {
+      dog(192, 218, 1);
+      task(310, 242, 52, 0);
+      star(287, 127, 20);
+      star(119, 156, 12);
+    },
+  });
+})();

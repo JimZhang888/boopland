@@ -7117,6 +7117,386 @@ window.GAME_LIST = [
       "pt-BR": { title: "Café em equipe", description: "Volte dez segundos e trabalhe com suas cópias de guaxinim para preparar e entregar o café da manhã." }
     }
   },
+  {
+    title: "绑好了再走！",
+    description: "把西瓜、冰箱和蛋糕绑上货车。两根带子，能扛过一路颠簸吗？",
+    path: "./games/buckle-up/index.html",
+    compositeScore: 91.8,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/buckle-up/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","281"],
+    locales: {
+      "en": { title: "Buckle Up!", description: "Join hooks with two belts. Secure every load before driving." },
+      "ja": { title: "荷物を結ぼう", description: "フックをベルト2本でつなぎ、荷物を固定して出発。" },
+      "ko": { title: "짐을 묶어요", description: "고리 사이에 끈 두 개를 걸고 모든 짐을 고정하세요." },
+      "fr": { title: "Bien arrimé !", description: "Reliez les crochets avec deux sangles et fixez chaque colis." },
+      "de": { title: "Festgezurrt", description: "Verbinde die Haken mit zwei Gurten. Sichere die Ladung." },
+      "es": { title: "¡Bien atado!", description: "Une los ganchos con dos correas y asegura la carga." },
+      "pt-BR": { title: "Tudo preso!", description: "Ligue os ganchos com duas cintas e prenda a carga." }
+    }
+  },
+  {
+    title: "借招小侠",
+    description: "点一下和敌人换位，借盾弹回飞箭，让蛮牛撞响金锣。",
+    path: "./games/swap-swords/index.html",
+    compositeScore: 93.8,
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/swap-swords/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","282"],
+    locales: {
+      "en": { title: "Borrowed Blades", description: "Swap with a piece. Hit the gong with an arrow or charge." },
+      "ja": { title: "借り技うさぎ", description: "駒と入れ替わり、矢か突進で銅鑼を鳴らそう。" },
+      "ko": { title: "기술 빌리기", description: "자리를 바꿔 화살이나 돌진으로 징을 울려요." },
+      "fr": { title: "Parade rusée", description: "Échangez deux places pour viser le gong." },
+      "de": { title: "Listige Klingen", description: "Tausche Plätze. Triff den Gong mit Pfeil oder Ansturm." },
+      "es": { title: "Golpe prestado", description: "Cambia de sitio para golpear el gong con flechas o embestidas." },
+      "pt-BR": { title: "Golpe emprestado", description: "Troque de lugar para acertar o gongo com flechas ou investidas." }
+    }
+  },
+  {
+    title: "小鸭一个都不能少",
+    description: "留一只小鸭撑桥，再让同伴到对岸换班。把最后一只也接回家！",
+    path: "./games/duck-crew/index.html",
+    compositeScore: 93.0,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/duck-crew/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","283"],
+    locales: {
+      "en": { title: "Every Duck Home", description: "Tap a flock then a neighbor. Leave a duck on the matching bridge number." },
+      "ja": { title: "みんなで渡ろう", description: "アヒルの岸と隣の岸をタップ。同じ番号に一羽残そう。" },
+      "ko": { title: "오리 가족", description: "오리가 있는 섬과 옆 섬을 눌러요. 같은 번호에 한 마리를 남겨요." },
+      "fr": { title: "Tous les canetons", description: "Touchez un groupe puis une île voisine. Laissez un canard sur le numéro du pont." },
+      "de": { title: "Alle Enten heim", description: "Tippe Enten und Nachbarinsel an. Lass eine Ente auf der Brückennummer." },
+      "es": { title: "Todos los patitos", description: "Toca un grupo y la isla vecina. Deja un pato en el número del puente." },
+      "pt-BR": { title: "Todos os patinhos", description: "Toque no grupo e na ilha vizinha. Deixe um pato no número da ponte." }
+    }
+  },
+  {
+    title: "夜市套大鹅",
+    description: "投出竹圈，预判大鹅的脚步。试试滚过挡板，一圈套俩！",
+    path: "./games/goose-rings/index.html",
+    compositeScore: 92.5,
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/goose-rings/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","284"],
+    locales: {
+      "en": { title: "Ring the Goose", description: "Drag a hoop to aim. Catch all starred prizes." },
+      "ja": { title: "ガチョウの輪投げ", description: "輪を引いて星付きの景品を囲もう。" },
+      "ko": { title: "거위 링 던지기", description: "고리를 끌어 별 상품을 모두 잡아요." },
+      "fr": { title: "Au jeu d’anneaux", description: "Glissez un anneau vers les lots étoilés." },
+      "de": { title: "Gänsewerfen", description: "Ziehe den Ring zu den Sternpreisen." },
+      "es": { title: "Aros y gansos", description: "Arrastra el aro hacia los premios con estrella." },
+      "pt-BR": { title: "Argolas e gansos", description: "Arraste o aro até os prêmios com estrela." }
+    }
+  },
+  {
+    title: "同舟共桨",
+    description: "两只水獭共划一条船，穿浮标、接小鸭。和朋友一人一桨，或独自掌舵。",
+    path: "./games/otter-oars/index.html",
+    compositeScore: 93.0,
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/otter-oars/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","285","双人同屏"],
+    locales: {
+      "en": { title: "Otter Oars", description: "Tap left and right paddles to steer through gates and rescue ducks." },
+      "ja": { title: "ラッコの舟", description: "左右のオールで門を抜け、アヒルを救おう。" },
+      "ko": { title: "수달의 노", description: "양쪽 노를 눌러 문을 통과하고 오리를 구해요." },
+      "fr": { title: "Loutres à la rame", description: "Touchez les rames pour franchir les portes et sauver les canards." },
+      "de": { title: "Otter im Boot", description: "Rudere durch die Tore und sammle Enten ein." },
+      "es": { title: "Nutrias al remo", description: "Toca los remos para cruzar puertas y rescatar patos." },
+      "pt-BR": { title: "Lontras a remo", description: "Toque nos remos para passar nas portas e salvar patos." }
+    }
+  },
+  {
+    title: "倒带侦探",
+    description: "倒回十秒钟的画面，追踪草莓和密信，拍下每次交接的瞬间。",
+    path: "./games/rewind-sleuth/index.html",
+    compositeScore: 90.5,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/rewind-sleuth/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","286"],
+    locales: {
+      "en": { title: "Rewind Sleuth", description: "Scrub time. Tap the pictured item during each handoff in order." },
+      "ja": { title: "巻き戻し探偵", description: "時間を動かし、上の品を受け渡す瞬間に順にタップ。" },
+      "ko": { title: "되감기 탐정", description: "시간을 끌어 위 물건을 넘기는 순간마다 순서대로 눌러요." },
+      "fr": { title: "Détective du temps", description: "Faites défiler le temps. Touchez l’objet indiqué à chaque passe, dans l’ordre." },
+      "de": { title: "Zeitdetektiv", description: "Spule zurück. Tippe den gezeigten Gegenstand bei jeder Übergabe der Reihe nach an." },
+      "es": { title: "Detective del tiempo", description: "Desliza el tiempo. Toca el objeto indicado en cada pase en orden." },
+      "pt-BR": { title: "Detetive do tempo", description: "Arraste o tempo. Toque no item indicado em cada passe na ordem." }
+    }
+  },
+  {
+    title: "本领交换所",
+    description: "把气球的轻和铁砧的重换一换，让每件东西都碰到自己的星星。",
+    path: "./games/trait-swap/index.html",
+    compositeScore: 92.5,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/trait-swap/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","287"],
+    locales: {
+      "en": { title: "Trade a Talent", description: "Swap two linked objects’ powers. Make each one reach its star." },
+      "ja": { title: "特技交換所", description: "点線でつながる物の特技を交換して各星へ。" },
+      "ko": { title: "능력 교환소", description: "점선으로 연결된 물건의 능력을 바꿔 별에 닿아요." },
+      "fr": { title: "Échange de talents", description: "Échangez les pouvoirs de deux objets reliés pour toucher chaque étoile." },
+      "de": { title: "Talente tauschen", description: "Tausche Kräfte verbundener Dinge. Erreiche jeden Stern." },
+      "es": { title: "Cambio de poderes", description: "Intercambia poderes entre objetos unidos para tocar cada estrella." },
+      "pt-BR": { title: "Troca de talentos", description: "Troque poderes entre objetos ligados para pegar cada estrela." }
+    }
+  },
+  {
+    title: "盒里还有盒",
+    description: "翻看木盒三面，循着刻痕转动铜环，拉开相互牵动的锁舌。",
+    path: "./games/nested-locks/index.html",
+    compositeScore: 90.0,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/nested-locks/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","288"],
+    locales: {
+      "en": { title: "Box Within", description: "Turn the box, align the brass rings and slide three bolts open." },
+      "ja": { title: "からくり小箱", description: "箱を回し、真鍮の輪を合わせて三つのかんぬきを開こう。" },
+      "ko": { title: "비밀 나무 상자", description: "상자를 돌리고 고리를 맞춰 빗장 세 개를 푸세요." },
+      "fr": { title: "Boîte secrète", description: "Tournez le coffret, alignez les disques et ouvrez les trois verrous." },
+      "de": { title: "Geheimkästchen", description: "Drehe die Schatulle, stelle Ringe ein und öffne drei Riegel." },
+      "es": { title: "Caja secreta", description: "Gira la caja, alinea los aros y abre tres pestillos." },
+      "pt-BR": { title: "Caixa secreta", description: "Gire a caixa, alinhe os aros e abra os três trincos." }
+    }
+  },
+  {
+    title: "一针两面",
+    description: "正面一针，背面一针，用一根线绣出两幅图。",
+    path: "./games/double-stitch/index.html",
+    compositeScore: 93.0,
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/double-stitch/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","289"],
+    locales: {
+      "en": { title: "Two-sided Stitch", description: "Tap adjacent holes. Alternate sides to sew all dashed lines." },
+      "ja": { title: "表と裏の刺繍", description: "隣の穴を押し、表と裏を交互に縫おう。" },
+      "ko": { title: "양면 자수", description: "옆 구멍을 눌러 앞뒤를 번갈아 모든 점선을 이어요." },
+      "fr": { title: "Broderie double", description: "Touchez les trous voisins en alternant les deux faces pointillées." },
+      "de": { title: "Wendestich", description: "Tippe benachbarte Löcher an und nähe abwechselnd beide Seiten." },
+      "es": { title: "Puntada doble", description: "Toca agujeros vecinos y alterna las caras hasta coser todas las líneas." },
+      "pt-BR": { title: "Ponto duplo", description: "Toque em furos vizinhos e alterne os lados até costurar todos os traços." }
+    }
+  },
+  {
+    title: "谁藏了栗子？",
+    description: "只用两次天平，找出九只仓鼠里藏着栗子的那一只。再来试试轻重未知的难题。",
+    path: "./games/nut-mystery/index.html",
+    compositeScore: 91.3,
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/nut-mystery/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","290"],
+    locales: {
+      "en": { title: "Hidden Chestnut", description: "Tap hamsters to cycle left, right or off. Find the secret snack." },
+      "ja": { title: "栗はどこ？", description: "ハムスターをタップして左・右・休みに切り替えよう。" },
+      "ko": { title: "숨긴 밤", description: "햄스터를 눌러 왼쪽, 오른쪽, 대기로 바꿔요." },
+      "fr": { title: "Marron caché", description: "Touchez les hamsters pour choisir gauche, droite ou repos." },
+      "de": { title: "Versteckte Nuss", description: "Tippe für links, rechts oder Pause. Wer versteckt die Nuss?" },
+      "es": { title: "Castaña oculta", description: "Toca cada hámster para elegir izquierda, derecha o descanso." },
+      "pt-BR": { title: "Castanha secreta", description: "Toque para escolher esquerda, direita ou descanso." }
+    }
+  },
+  {
+    title: "颠勺大师",
+    description: "手腕轻轻一抖，煎饺翻个面。看准落点，把金黄的一面朝上送进盘子。",
+    path: "./games/wok-flip/index.html",
+    compositeScore: 91.3,
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/wok-flip/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","291"],
+    locales: {
+      "en": { title: "Wok Flip", description: "Swipe up to brown the top, then toss onto the glowing plate." },
+      "ja": { title: "鍋ふり名人", description: "上に払って黄金色に返し、光る皿に投げよう。" },
+      "ko": { title: "웍 뒤집기", description: "위로 쓸어 노릇한 면을 만들고 빛나는 접시에 던져요." },
+      "fr": { title: "Coup de wok", description: "Balayez vers le haut pour dorer, puis visez l’assiette éclairée." },
+      "de": { title: "Wok-Wurf", description: "Wische nach oben und wirf die goldene Seite auf den leuchtenden Teller." },
+      "es": { title: "Salto de sartén", description: "Desliza hacia arriba y sirve el lado dorado en el plato iluminado." },
+      "pt-BR": { title: "Salto na panela", description: "Deslize para cima e sirva o lado dourado no prato iluminado." }
+    }
+  },
+  {
+    title: "泡泡占海湾",
+    description: "按住吹泡泡，松手变珍珠。避开刺鱼，给下一颗大泡泡留出地盘。",
+    path: "./games/pearl-bay/index.html",
+    compositeScore: 92.5,
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/pearl-bay/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","292"],
+    locales: {
+      "en": { title: "Pearl Bay", description: "Hold to blow bubbles. Release before a spiny fish pops them." },
+      "ja": { title: "真珠の入り江", description: "長押しで泡を作り、魚が当たる前に離そう。" },
+      "ko": { title: "진주 만", description: "길게 눌러 거품을 불고 가시 물고기가 닿기 전에 놓아요." },
+      "fr": { title: "Baie des perles", description: "Maintenez pour gonfler. Relâchez avant le poisson." },
+      "de": { title: "Perlenbucht", description: "Halte zum Aufblasen. Lass vor dem Stachelfisch los." },
+      "es": { title: "Bahía de perlas", description: "Mantén para inflar y suelta antes de que llegue el pez." },
+      "pt-BR": { title: "Baía das pérolas", description: "Segure para inflar e solte antes de o peixe chegar." }
+    }
+  },
+  {
+    title: "指尖滑板",
+    description: "在课桌上起跳、翻板、接板。越过橡皮，沿直尺滑到底。",
+    path: "./games/desk-skate/index.html",
+    compositeScore: 91.0,
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/desk-skate/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","293"],
+    locales: {
+      "en": { title: "Desk Skate", description: "Swipe up to jump. Tap to flip, then tap wheels down to catch." },
+      "ja": { title: "机上スケート", description: "上へ払ってジャンプ。タップで回し、車輪が下で再タップ。" },
+      "ko": { title: "책상 스케이트", description: "위로 쓸어 점프, 탭해서 돌리고 바퀴가 아래일 때 다시 탭해요." },
+      "fr": { title: "Skate de bureau", description: "Glissez vers le haut. Touchez pour tourner puis roues en bas pour saisir." },
+      "de": { title: "Tischskater", description: "Wische hoch. Tippe zum Drehen und fange mit Rädern nach unten." },
+      "es": { title: "Skate de mesa", description: "Desliza arriba. Toca para girar y vuelve a tocar con las ruedas abajo." },
+      "pt-BR": { title: "Skate de mesa", description: "Deslize para cima. Toque para girar e toque com as rodas para baixo." }
+    }
+  },
+  {
+    title: "饼干穿门战",
+    description: "拉开橡皮筋，把饼干弹过小门。和朋友同屏对弹，看谁先清空半场。",
+    path: "./games/cookie-gate/index.html",
+    compositeScore: 94.3,
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/cookie-gate/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","294","双人同屏"],
+    locales: {
+      "en": { title: "Cookie Gate", description: "Pull a cookie back and release through the gate. Empty your side first." },
+      "ja": { title: "クッキー対決", description: "自分のクッキーを引いて門の先へ。先に空にしよう。" },
+      "ko": { title: "쿠키 대결", description: "쿠키를 뒤로 당겨 문 너머로 쏘세요. 먼저 비우면 이겨요." },
+      "fr": { title: "Duel de biscuits", description: "Tirez puis lâchez les biscuits par la porte. Videz votre camp." },
+      "de": { title: "Keksduell", description: "Ziehe Kekse zurück und schieße sie durchs Tor. Leere deine Hälfte." },
+      "es": { title: "Duelo de galletas", description: "Tira y suelta las galletas por la puerta. Vacía tu mitad." },
+      "pt-BR": { title: "Duelo de biscoitos", description: "Puxe e solte os biscoitos pelo portão. Esvazie seu lado." }
+    }
+  },
+  {
+    title: "小狗学歪了",
+    description: "门铃一响，小狗怎么又钻进了篮子？选对动作发饼干，教它一套新本领。",
+    path: "./games/pup-school/index.html",
+    compositeScore: 90.8,
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/pup-school/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","295"],
+    locales: {
+      "en": { title: "Silly Puppy", description: "Reward action photos to match the wish above. Test your pup." },
+      "ja": { title: "おとぼけ子犬", description: "上のお手本に合わせ、下の写真をタップしてご褒美。テストしよう。" },
+      "ko": { title: "엉뚱한 강아지", description: "위 소원대로 아래 사진을 눌러 간식을 주고 시험해요." },
+      "fr": { title: "Toutou farceur", description: "Touchez les photos pour récompenser les gestes demandés. Testez-le." },
+      "de": { title: "Frecher Welpe", description: "Belohne passende Fotos für den Wunsch oben. Prüfe deinen Hund." },
+      "es": { title: "Cachorro travieso", description: "Premia las fotos que cumplen el deseo. Pon al perro a prueba." },
+      "pt-BR": { title: "Filhote travesso", description: "Premie as fotos do pedido acima e teste seu cão." }
+    }
+  },
+  {
+    title: "潮汐造岛师",
+    description: "从山上挖一块土填成浅滩。退潮让小兔过河，涨潮给小船让路。",
+    path: "./games/tide-sculpt/index.html",
+    compositeScore: 93.8,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/tide-sculpt/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","296"],
+    locales: {
+      "en": { title: "Tide Sculptor", description: "Move soil from high ground to deep water. Get both travelers to their flags." },
+      "ja": { title: "潮の島づくり", description: "高台の土を深い水へ運び、二人を旗へ。" },
+      "ko": { title: "밀물 섬 만들기", description: "높은 땅의 흙을 깊은 물로 옮겨 둘 다 깃발로 보내요." },
+      "fr": { title: "Sculpteur de marées", description: "Déplacez la terre des collines vers l’eau. Reliez les deux drapeaux." },
+      "de": { title: "Gezeiteninsel", description: "Bringe Erde vom Hügel ins tiefe Wasser. Erreiche beide Fahnen." },
+      "es": { title: "Isla de mareas", description: "Pasa tierra de las colinas al agua profunda. Llega a ambas banderas." },
+      "pt-BR": { title: "Ilha das marés", description: "Leve terra dos morros à água funda. Alcance as duas bandeiras." }
+    }
+  },
+  {
+    title: "磁力夺星",
+    description: "轮流摆放磁铁，合力改变七颗铁星的去向。挑战电脑或与朋友争夺第四颗星。",
+    path: "./games/star-magnets/index.html",
+    compositeScore: 93.0,
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/star-magnets/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","297","双人同屏"],
+    locales: {
+      "en": { title: "Magnet Stars", description: "Tap a socket to preview, again to place. Collect four stars." },
+      "ja": { title: "磁石と七つ星", description: "空きを押して予測、もう一度で磁石を置き、四つ集めよう。" },
+      "ko": { title: "자석 별 따기", description: "빈 곳을 눌러 미리 보고 다시 눌러 놓아요. 별 네 개를 모아요." },
+      "fr": { title: "Étoiles aimantées", description: "Touchez un trou pour prévoir, puis poser. Attirez quatre étoiles." },
+      "de": { title: "Magnetsterne", description: "Tippe einmal zur Vorschau, zweimal zum Legen. Sammle vier Sterne." },
+      "es": { title: "Imán de estrellas", description: "Toca una ranura para prever y otra vez para colocar. Gana cuatro estrellas." },
+      "pt-BR": { title: "Ímãs de estrelas", description: "Toque para prever e de novo para colocar. Capture quatro estrelas." }
+    }
+  },
+  {
+    title: "小怪兽替补队",
+    description: "小熊换位、刺猬补位，排好队伍打连招。招募新伙伴，挑战五场连胜。",
+    path: "./games/bench-beasts/index.html",
+    compositeScore: 94.3,
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/bench-beasts/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","298"],
+    locales: {
+      "en": { title: "Bench Beasts", description: "Tap two beasts to reorder your lower team. Then fight." },
+      "ja": { title: "交代モンスター", description: "下の仲間を二匹選んで入れ替え、出戦しよう。" },
+      "ko": { title: "교대 몬스터", description: "아래 두 동물을 눌러 교체하고 싸워요." },
+      "fr": { title: "La relève", description: "Touchez deux bêtes pour permuter votre équipe en bas. Combattez." },
+      "de": { title: "Ersatzmonster", description: "Tippe zwei Tiere zum Tauschen in deinem unteren Team an. Kämpfe." },
+      "es": { title: "Bestias de reserva", description: "Toca dos bestias de abajo para intercambiar antes de luchar." },
+      "pt-BR": { title: "Feras reservas", description: "Toque em duas feras abaixo para trocar antes da luta." }
+    }
+  },
+  {
+    title: "翻页动画社",
+    description: "摆一摆水獭的爪子，调一调每格时长。让它们击掌，或创作自己的循环短片。",
+    path: "./games/flipbook-club/index.html",
+    compositeScore: 93.5,
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/flipbook-club/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","299"],
+    locales: {
+      "en": { title: "Flipbook Club", description: "Pose the otters’ paws on each page. Play and high-five at the stars." },
+      "ja": { title: "パラパラ工房", description: "各ページでラッコの手を動かし、再生して星でタッチ。" },
+      "ko": { title: "플립북 교실", description: "각 장의 수달 발을 끌고 재생해 별에서 하이파이브해요." },
+      "fr": { title: "Club du folioscope", description: "Posez les pattes à chaque page. Lancez et tapez ensemble sur les étoiles." },
+      "de": { title: "Daumenkino", description: "Ziehe die Pfoten je Bild. Spiele ab und klatsche bei den Sternen ab." },
+      "es": { title: "Cine de bolsillo", description: "Mueve las patas en cada página y reproduce para chocar en las estrellas." },
+      "pt-BR": { title: "Clube de animação", description: "Mova as patas por quadro e toque para bater nas estrelas." }
+    }
+  },
+  {
+    title: "噗通大串门",
+    description: "转管道、合小猫、拦住滑行邮差。再用双球推倒骨牌放下纸桥，集齐十二枚纪念邮票。",
+    path: "./games/boop-parade/index.html",
+    compositeScore: 93.8,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/boop-parade/cover.webp",
+    searchAliases: ["噗通300","精选二十款","Boopland 300","300"],
+    locales: {
+      "en": { title: "Boopland Parade", description: "Tap arrows then go. Send both cats to the box above the mailbox." },
+      "ja": { title: "ボープの大冒険", description: "矢印を回して出発。二匹をポストの上の同じ箱へ。" },
+      "ko": { title: "부프 대모험", description: "화살표를 돌려 출발해요. 두 고양이를 우체통 위 한 상자로 보내요." },
+      "fr": { title: "Parade de Boopland", description: "Tournez les flèches. Envoyez les chats au-dessus de la boîte aux lettres." },
+      "de": { title: "Boopland-Parade", description: "Drehe Pfeile. Führe beide Katzen zur Kiste über dem Briefkasten." },
+      "es": { title: "Desfile de Boopland", description: "Gira las flechas. Lleva los gatos a la caja encima del buzón." },
+      "pt-BR": { title: "Desfile Boopland", description: "Gire as setas. Leve os gatos à caixa acima do correio." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

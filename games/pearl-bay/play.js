@@ -1,0 +1,114 @@
+'use strict';
+(() => {
+  function bubble(x, y, r, solid) {
+    dot(x, y, r, solid ? '#ffefd4' : '#f4ffff6a', solid ? oak : pine, 2);
+    arc(x, y, r * 0.8, 3.6, 4.7, '#ffffffd0', max(1, r * 0.09));
+    if (r > 18) {
+      gleam(x - r * 0.4, y - r * 0.4, r * 0.14);
+      arc(x, y, r * 0.89, 1, 2, solid ? '#f6bfa8' : '#89c9ca', r * 0.1);
+    }
+  }
+  function fish(x, y, a) {
+    at(x, y, 1, a, () => {
+      for (let j = 0; j < 8; j++) at(0, 0, 1, (j * PI) / 4, () => path('M-4 -11L0 -17L4 -11', oak));
+      dot(0, 0, 13, pink);
+      path('M-11 -2L-19 -6L-19 7L-11 3', pink);
+      dot(5, -3, 4, paper);
+      dot(6, -3, 2, ink);
+    });
+  }
+  const room = (x, y) =>
+    min(x - 12, 408 - x, y - 13, 409 - y, ...s.pearls.map((q) => hypot(x - q.x, y - q.y) - q.r));
+  const score = () => floor((s.pearls.reduce((a, b) => a + PI * b.r * b.r, 0) / 396 ** 2) * 100);
+  function stop(good) {
+    let p = s.active;
+    s.active = null;
+    if (good) {
+      s.pearls.push(p);
+      flash(p.x, p.y);
+    } else {
+      flash(p.x, p.y, red);
+      tell('miss', '', 0.65);
+    }
+    s.left--;
+    if (score() >= s.goal || !s.left) end(score() >= s.goal, s.left + 1, score() + '% / ' + s.goal + '%');
+  }
+  mount({
+    count: 15,
+    live: true,
+    init() {
+      s.pearls = [];
+      s.goal = 26 + L * 2;
+      s.left = 8;
+      s.fish = seq(1 + floor(L / 5), (i) => {
+        let a = R() * tau,
+          v = 63 + L * 4;
+        return { x: 100 + 100 * i, y: 75 + R() * 257, vx: cos(a) * v, vy: sin(a) * v };
+      });
+    },
+    hud: () => score() + '%  /  ' + s.goal + '%      ·      ◯ × ' + s.left,
+    down(x, y) {
+      if (room(x, y) > 6) s.active = { x, y, r: 4 };
+    },
+    up() {
+      if (s.active) stop(true);
+    },
+    cancel() {
+      s.active = null;
+    },
+    step(d) {
+      for (let f of s.fish) {
+        f.x += f.vx * d;
+        f.y += f.vy * d;
+        for (let pass = 0; pass < 3; pass++) {
+          for (let p of s.pearls) {
+            let x = f.x - p.x,
+              y = f.y - p.y,
+              r = hypot(x, y) || 0.01;
+            if (r < p.r + 16) {
+              x /= r;
+              y /= r;
+              let k = min(0, f.vx * x + f.vy * y);
+              f.x = p.x + (p.r + 16) * x;
+              f.y = p.y + (p.r + 16) * y;
+              f.vx -= 2 * k * x;
+              f.vy -= 2 * k * y;
+            }
+          }
+          for (let [k, v, a, b] of [
+            ['x', 'vx', 28, 392],
+            ['y', 'vy', 29, 393],
+          ])
+            if (f[k] < a || f[k] > b) {
+              f[v] = f[k] < a ? abs(f[v]) : -abs(f[v]);
+              f[k] = clamp(f[k], a, b);
+            }
+        }
+      }
+      let p = s.active;
+      if (p) {
+        p.r = min(105, room(p.x, p.y), p.r + 75 * d);
+        if (s.fish.some((f) => near(p.x, p.y, f.x, f.y, p.r + 16))) stop(false);
+      }
+    },
+    draw() {
+      rect(12, 13, 396, 396, '#c5e5df', '#76a5a5', 8, 3);
+      s.pearls.forEach((p) => bubble(p.x, p.y, p.r, true));
+      if (s.active) {
+        const { x, y, r } = s.active;
+        bubble(x, y, r, false);
+        if (r > 21)
+          txt('+' + floor(((PI * r * r) / 396 ** 2) * 100) + '%', x, y, clamp(r * 0.5, 13, 22), pine);
+      }
+      s.fish.forEach((f) => fish(f.x, f.y, atan2(f.vy, f.vx)));
+      rect(15, 421, 390, 10, tan, null);
+      rect(15, 421, 390 * min(score() / s.goal, 1), 10, pine, null);
+    },
+    cover() {
+      dot(210, 218, 178, sky, null, 0, 117);
+      bubble(162, 210, 90, true);
+      bubble(279, 282, 42, true);
+      at(300, 156, 2.36, PI, () => fish(0, 0, 0));
+    },
+  });
+})();

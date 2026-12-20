@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>同舟共桨 · Boopland</title>
+    <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+    <script defer src="../../analytics.js"></script>
+  </head>
+  <body>
+    <link rel="stylesheet" href="../../assets/folio/stage.css" />
+    <main>
+      <header>
+        <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">‹</a>
+        <h1 id="title"></h1>
+        <button id="level"></button><button id="reset" class="icon">↻</button
+        ><button id="help" class="icon">?</button>
+      </header>
+      <section>
+        <canvas width="840" height="880" aria-describedby="tip"></canvas>
+        <div id="notice" role="status" hidden></div>
+      </section>
+      <footer>
+        <div class="rail"><span id="hud"></span></div>
+        <p id="tip"></p>
+        <nav id="actions"></nav>
+      </footer>
+    </main>
+    <dialog id="modal"></dialog>
+    <script src="../../i18n.js"></script>
+    <script src="./words.js"></script>
+    <script src="../../assets/folio/ink.js"></script>
+    <script src="../../assets/folio/stage.js"></script>
+    <script src="./play.js"></script>
+  </body>
+</html>
