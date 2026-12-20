@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef0e6">
   <title data-i18n="title">联系我们 · Boopland</title>
-  <link rel="preload" href="./assets/fonts/huiwen-mincho-welcome.woff2?v=6d76883b7c42" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="./favicon.png" type="image/png" sizes="300x300">
+  <script>
+    // Local files load the font through CSS, as on the welcome page.
+    if (location.protocol !== 'file:') {
+      document.head.append(Object.assign(document.createElement('link'), {
+        rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous',
+        href: './assets/fonts/huiwen-mincho-welcome.woff2?v=6d76883b7c42'
+      }));
+    }
+  </script>
   <link rel="stylesheet" href="./assets/fonts/welcome-type.css">
   <style>
     * { box-sizing: border-box; }

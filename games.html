@@ -4,11 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
-  <meta name="description" data-i18n-content="description" content="收集一些轻轻的小快乐。找个喜欢的小游戏，让时间慢下来。">
-  <title data-i18n="title">噗通手札 · Boopland</title>
-  <link rel="icon" href="./assets/paper-plane.svg" type="image/svg+xml">
+  <meta name="description" data-i18n-content="description" content="按名称搜索或按分类浏览 200 多款在线小游戏。从休闲、益智、解谜、动作、策略和棋牌六类游戏中，挑一款马上开玩。">
+  <title>小游戏合集｜Boopland 噗通游戏大厅</title>
+  <link rel="icon" href="./favicon.png" type="image/png" sizes="300x300">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.boopland.com/games.html?lang=zh-CN">
+  <link rel="alternate" hreflang="en" href="https://www.boopland.com/games.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://www.boopland.com/games.html?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://www.boopland.com/games.html?lang=ko">
+  <link rel="alternate" hreflang="fr" href="https://www.boopland.com/games.html?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://www.boopland.com/games.html?lang=de">
+  <link rel="alternate" hreflang="es" href="https://www.boopland.com/games.html?lang=es">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.boopland.com/games.html?lang=pt-BR">
+  <link rel="alternate" hreflang="x-default" href="https://www.boopland.com/games.html">
   <script defer src="./i18n.js?v=20261213-history"></script>
-  <script defer src="./games-i18n.js?v=20261215-loading"></script>
+  <script defer src="./games-i18n.js?v=20261220-search"></script>
   <script defer src="./loading-notes.js?v=20261215"></script>
   <script defer fetchpriority="high" src="./gamelist.js?v=a1971b94a3a8"></script>
   <style>
@@ -165,7 +174,7 @@
     .page-numbers { gap: 2px; }
     .pagination-bottom .pagination-controls { gap: 16px; }
     .page-numbers .page-button {
-      position: relative; isolation: isolate; font: 17px Georgia, serif; color: #61513c;
+      position: relative; isolation: isolate; font: 17px Georgia, serif; color: #61513c; text-decoration: none;
     }
     .page-numbers .page-button::before {
       content: ""; position: absolute; inset: 3px; z-index: -1;
@@ -897,11 +906,24 @@
         return { nav, status, range, previous, next, numbers, select };
       });
 
-      function renderPagination(total) {
+      function pageUrl(href, page) {
+        const url = new URL(href);
+        if (page > 1) url.searchParams.set('page', page);
+        else url.searchParams.delete('page');
+        return url.href;
+      }
+
+      function renderPagination(total, filtered) {
         const start = (currentPage - 1) * pageSize + 1;
+        // Each page lists different games. Only the public, unfiltered list has language equivalents.
+        for (const link of document.querySelectorAll('link[hreflang]')) {
+          link.href = pageUrl(link.href, filtered ? 1 : currentPage);
+        }
+        const status = t('pageStatus', { page: currentPage, pages: totalPages });
+        document.title = currentPage > 1 ? t('title') + ' · ' + status : t('title');
         for (const pager of pagers) {
           pager.nav.hidden = totalPages <= 1;
-          pager.status.textContent = t('pageStatus', { page: currentPage, pages: totalPages });
+          pager.status.textContent = status;
           pager.range.textContent = t('pageRange', { start, end: Math.min(start + pageSize - 1, total), total });
           pager.previous.label.textContent = t('previousPage');
           pager.next.label.textContent = t('nextPage');
@@ -914,13 +936,18 @@
               ellipsis.setAttribute('aria-hidden', 'true');
               return ellipsis;
             }
-            const button = element('button', 'page-button', page);
-            button.type = 'button';
-            button.setAttribute('aria-label', t('goToPage', { page }));
-            button.setAttribute('aria-controls', grid.id);
-            if (page === currentPage) button.setAttribute('aria-current', 'page');
-            button.addEventListener('click', () => changePage(page));
-            return button;
+            const item = element(filtered ? 'button' : 'a', 'page-button', page);
+            if (filtered) item.type = 'button';
+            else item.href = pageUrl(i18n.withLanguage('./games.html'), page);
+            item.setAttribute('aria-label', t('goToPage', { page }));
+            item.setAttribute('aria-controls', grid.id);
+            if (page === currentPage) item.setAttribute('aria-current', 'page');
+            item.addEventListener('click', event => {
+              if (!filtered && (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+              event.preventDefault();
+              changePage(page);
+            });
+            return item;
           }));
           pager.select.replaceChildren(...Array.from({ length: totalPages }, (_, index) => {
             const option = element('option', '', (index + 1) + ' / ' + totalPages);
@@ -977,7 +1004,7 @@
           fontTimer = setTimeout(enableFonts, 5000);
           requestAnimationFrame(checkCovers);
         }
-        renderPagination(visible);
+        renderPagination(visible, filtered);
         saveView();
         count.textContent = filtered ? t('filteredCount', { visible, total: games.length }) : t(games.length === 1 ? 'countOne' : 'countMany', { count: games.length });
         note.hidden = pageItems.length !== 1;
@@ -1096,7 +1123,6 @@
         if (player.close) player.close();
         else player.removeAttribute('open');
         document.documentElement.classList.remove('playing');
-        document.title = t('title');
         restoreView();
         applyFilters();
         window.scrollTo({ top: scrollTop, behavior: 'instant' });
