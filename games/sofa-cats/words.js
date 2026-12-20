@@ -1,4 +1,8 @@
 const playWords = {
+  tight: '太挤啦，没挪动 · 保留伸懒腰|Too snug · Stretch refunded|ぎゅうぎゅう！伸びは使わずに済んだよ|너무 꽉 껴요 · 기지개 유지|Trop serré · Étirement conservé|Zu eng · Strecken bleibt bereit|Sin sitio · Conservas el estiramiento|Sem espaço · Ação preservada',
+  gap: "绿色虚线标出空隙，滑动可换位置|Green marks a gap · Slide to aim|緑の線が隙間・横に動かせるよ|초록 점선이 빈틈이에요 · 밀어서 조준|Espace en vert · Glissez pour viser|Grüne Lücke · Ziehen zum Zielen|Hueco en verde · Desliza para apuntar|Espaço em verde · Deslize para mirar",
+  push: "伸出小爪，推开旁边的猫！|Paws out! Nudge the others|前足を伸ばして隣の猫を押すよ|앞발을 뻗어 옆 고양이를 밀어요|Pattes tendues, poussez les voisins !|Pfoten raus, Nachbarn wegschieben!|¡Patitas fuera! Haz espacio|Patinhas à frente! Abra espaço",
+  ready: "伸懒腰能推开邻猫 · 同款凑三只|Stretch to make room · Match 3|伸びて隙間を作ろう・同じ猫を3匹|기지개로 자리 만들기 · 3마리 모으기|Étirez pour faire place · Par 3|Strecken schafft Platz · 3 gleiche|Estira para hacer sitio · Junta 3|Espreguice para abrir espaço · Junte 3",
   title:
     '胖猫挤沙发|Sofa Cats|ソファのぽっちゃり猫|소파 위 통통냥|Chats du canapé|Sofakatzen|Gatos de sofá|Gatos no sofá',
   desc: '松手放猫，三只同款挤成一只胖猫。谁能独占整张沙发？|Drop cats onto the cushions. Three alike snuggle into one giant fluffball!|指を離して猫を落とそう。同じ猫が3匹くっつくと、大きな猫に！|손을 떼서 고양이를 내려요. 같은 고양이 셋이 모이면 뚱냥이가 돼요!|Lâchez vos chats. Trois chats identiques se blottissent pour en former un plus gros !|Lass Katzen fallen. Drei gleiche kuscheln sich zu einer dickeren zusammen!|Suelta los gatos. ¡Tres iguales se acurrucan en un gato más gordito!|Solte os gatos. Três iguais se juntam e viram um gatão!',

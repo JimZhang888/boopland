@@ -4,6 +4,22 @@ const Lane = (() => {
   const rack = (n,x=0,z=398,dx=55,dz=48) => Array.from({length:n},(_,i)=>
     Array.from({length:i+1},(_,j)=>[x+(j-i/2)*dx,z+i*dz])).flat();
   const classic={pins:rack(4,0,382,74,59),blocks:[]};
+  // A perfect game visits both directions and all three strengths in each zone.
+  // Vary the starting point and traversal between games, never between attempts
+  // at the same rack. The old v1 saves start on course zero.
+  // Sign = direction. 1–3 are near the ball, 4–6 are near the pins.
+  const winds=[1,-5,2,-3,4,6,-2,5,-1,-4,3,-6];
+  function classicLane({rolls,course=0}){
+    const {frame,rows}=score(rolls);
+    // Only a cleared rack changes the wind during the tenth frame.
+    const fills=rows[9]?.marks.slice(0,2).filter(m=>m==='X'||m==='/').length||0;
+    const rack=frame-1+fills;
+    const step=[1,5,11,7][course%4]; // coprime to 12
+    const code=winds[(course*5+rack*step)%winds.length];
+    const early=Math.abs(code)<=3,start=early?100:196;
+    const force=Math.sign(code)*(1+(Math.abs(code)-1)%3);
+    return {...classic,wind:{early,start,end:start+100,force}};
+  }
   // Each course has a ball budget and a bonus star. Positive obstacle radii denote springs.
   const levels=[];
   function course(pins,star,blocks=[],balls=1) {levels.push({pins,star,blocks,balls})}
@@ -36,6 +52,11 @@ const Lane = (() => {
   // so the preview, low frame rate playback and actual pin counts always agree.
   function roll(level,left,aim,bend,power,preview=false) {
     const dt=1/150,speed=625+power*400;
+    // A lateral force changes heading across the band. Retain that heading
+    // on exit. At a given distance, drift scales with time of travel squared.
+    const {wind}=level;
+    // At the default speed of 965, each chevron adds 0.18 to the exit slope.
+    const deflection=wind?wind.force*.18*(965/speed)**2:0;
     const body=(x,z,r,m,id)=>({x,z,r,m,id,u:0,v:0,angle:0,spin:0,hit:false,out:false});
     const ball=body(0,0,32,4.8,-1);
     const pieces=[ball,...left.map(i=>body(...level.pins[i],19,1,i))];
@@ -52,7 +73,8 @@ const Lane = (() => {
       for(const p of pieces){
         if(p.out)continue;
         if(p===ball&&free){
-          const slope=(aim+4*bend*(1-2*p.z/470))/470;
+          let slope=(aim+4*bend*(1-2*p.z/470))/470;
+          if(wind)slope+=deflection*clamp((p.z-wind.start)/(wind.end-wind.start),0,1);
           p.v=speed/Math.hypot(1,slope);p.u=p.v*slope;
         }
         p.x+=p.u*dt;p.z+=p.v*dt;
@@ -140,6 +162,7 @@ const Lane = (() => {
     }
     return {rows,total,done,next,frame:rows.length,shot:rows.at(-1).marks.length+1};
   }
-  return {classic,levels,roll,score,clamp};
+  return {classic,classicLane,courseCount:winds.length,levels,roll,score,clamp};
 })();
+if(typeof module!=='undefined')module.exports=Lane;
 

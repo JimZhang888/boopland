@@ -99,9 +99,12 @@ const BedtimeArt = (() => {
   function body(c,i,t,warm) {
     const coat=coats[c.coat], [hi,base,stripe,edge,milk]=coat;
     const wave=t?Math.sin(t*2.25+i*1.9):0, roll=t?motion(t*.68,i)*(!warm?1:.16):0;
+    const side=c.side||0;
     at(c.x,c.y,c.a,c.s,c.s,()=>{
       shadow(0,96,79,91,.32);
       at(0,0,.043*roll*(i%2?-1:1),1+wave*.016,1+wave*.012,()=>{
+        const axis=Quilt.torso(c,1,0), length=Quilt.torso(c,0,1);
+        g.transform(axis.x,0,length.x,length.y,0,0);
         at(29,125,-.12*wave-.18*roll,c.pose===2?-1:1,1,()=>{
           const tail='M-7 0 C24 20 52 -6 35 -35 Q27 -48 31 -57';
           line(tail,edge,23);line(tail,base,19.5);
@@ -113,13 +116,14 @@ const BedtimeArt = (() => {
           for(const side of [-1,1]) at(0,0,0,side,1,()=>{
             draw('M-53 75Q-23 87 -49 87M-52 101Q-19 108 -50 113',stripe);
           });
+          g.translate(side*27,0);
           draw('M-23 25Q-20 45 -31 67L-27 65C-57 141 3 153 27 130Q43 111 28 65L32 69Q20 44 21 22',milk);
           line('M-10 99q2 1 4 5l1 -3 3 4 M13 89l3 -4','#d6ab87',1.1);
           shadow(0,37,46,27,.24);
         });
         for(const d of [-1,1]){
           toe(d*29,128+(d===1&&c.pose===1?-6:4),d*.26,true,coat,1.17);
-          if (warm)continue;
+          if (warm||Math.abs(side)>.4)continue;
           at(38*d,56,d*(c.pose===0?.29:c.pose===1?-.63:-.18),d,1,()=>{
             const h=c.pose===0?24:(d===1?12:-5);
             line('M0 1L-13 '+(h+8),edge,25);line('M0 1L-13 '+(h+8),hi,22);
@@ -129,14 +133,15 @@ const BedtimeArt = (() => {
       });
     });
   }
-  function head(c,i,t,warm,look) {
+  function head(c,i,t,warm,look,cue=0) {
     const [hi,base,stripe,edge,milk]=coats[c.coat];
     const wave=t?Math.sin(t*2.25+1.9*i):0;
     const blink=t && ((t*1.1+i*2.16)%4.2>4.02);
     const roll=t&&!warm?motion(t*.68,i):0;
     // Leave a small counter-tilt for kittens curled on a side pillow.
-    const tilt=c.a-.27*Math.sin(c.a)+(i%2?.09:-.12)+.15*roll;
-    at(c.x,c.y+wave*c.s*1.7,tilt,c.s,c.s,()=>{
+    const side=c.side||0;
+    const tilt=c.a-.27*Math.sin(c.a)+(i%2?.09:-.12)+.15*roll+side*1.05+cue*.17;
+    at(c.x,c.y+wave*c.s*1.7,tilt,c.s*(1-.08*Math.abs(side)),c.s,()=>{
       shadow(0,21,83,51,.39);
       shadow(1,36,65,23,.37);
       const outline='M-60 -11 Q-65 -35 -59 -56 Q-56 -66 -45 -61 Q-31 -55 -24 -44 Q-13 -47 -4 -46 L-8 -50 Q-1 -50 5 -46 L4 -50 Q10 -50 14 -45 L25 -43 Q32 -54 51 -60 Q59 -62 60 -53 Q64 -29 58 -10 Q64 0 62 6 L65 3 Q64 12 59 17 L63 17 Q60 24 53 26 L55 28 C38 50 -34 54 -53 29 L-58 30 Q-58 26 -54 24 Q-62 23 -64 15 L-59 17 Q-65 10 -65 6 L-62 8 Q-64 0 -60 -11Z';
@@ -156,6 +161,7 @@ const BedtimeArt = (() => {
           }
         });
         if(c.coat!==2)draw('M-24 -48Q-14 -20 -10 -27L-15 -51 M-6 -49Q-2 -22 3 -23Q7 -24 4 -48 M12 -48Q12 -23 17 -28L24 -46',stripe);
+        g.translate(side*11,0);
         if([1,4,5].includes(c.coat))draw('M-61 25Q-13 23 -7 -7Q0 -24 8 -5Q20 24 62 21L59 55L-59 54Z',milk);
         else draw('M-58 31 Q-21 32 -13 12 Q-8 7 0 10 Q10 6 16 14 Q29 31 55 29L32 56 L-42 51',milk);
         for(const side of [-1,1])at(side*36,15,0,1.38,.83,()=>{
@@ -169,6 +175,7 @@ const BedtimeArt = (() => {
         });
         line('M-13 -16l2 2M-17 -15l2 2M30 -15l1 -2','#fff6d87a',1.3);
       });
+      g.translate(side*11,0);
       for(const side of [-1,1])at(0,0,0,side,1,()=>{
         const dark=c.coat===4?'#281c27':'#583527';
         if (warm||blink) {
@@ -253,7 +260,7 @@ const BedtimeArt = (() => {
       }
       // A small mound around each torso falls off into a cool fold at the foot.
       lvl.cats.forEach((c,i)=>{
-        const p=local(c,0,87);
+        const p=Quilt.bodyPoint(c,0,87);
         at(p.x,p.y,c.a,c.s,c.s,()=>{
           const h=1+(t?Math.sin(t*2.25+i*1.9)*.02:0);
           at(0,0,0,.88*h,1.13*h,()=>{
@@ -311,44 +318,99 @@ const BedtimeArt = (() => {
       });
     }
   }
-  function mark(c,i,warm,t) {
+  function mark(c,i,warm,t,warning,awake,cold) {
     // Nap signs live over the pillow and never occlude the belly.
     const x=c.x+(c.x<310?-1:1)*53*c.s;
     const y=c.y-53*c.s+(t?3*Math.sin(t*2+i):0);
     at(clamp(x,59,578),Math.max(y,83),-.15,1,1,()=>{
-      if(warm){
+      if(warning||!warm){
+        const color=warning?'#bb7224':awake?'#ab5548':'#437ca1';
+        oval(0,0,24,24,warning?'#fff0b9':awake?'#ffe4d2':'#ebf7ff','#fffaf0',5);
+        if(!warning&&cold>0){
+          const arc=new Path2D();
+          arc.arc(0,0,23,-tau/4,tau*(clamp(cold,0,1)-.25));
+          paint(arc,null,color,4);
+        }
+        if(warning||awake){
+          line('M-2 -12L0 3',color,5);
+          oval(1,11,3.4,3.4,color);
+          if(warning)line('M21 -21L28 -32M28 -13L39 -18',color,3);
+        }else{
+          for(let j=0;j<3;j++)at(0,0,j*tau/6,1,1,()=>line('M0 -15V15M-5 -11L0 -6L5 -11M-5 11L0 6L5 11',color,2.7));
+        }
+      }else{
         for(let j=0;j<2;j++)at(j*14,-j*15,0,1-j*.24,1-j*.24,()=>{
           line('M-9 -5L5 -6L-7 7L8 6','#fff8e5',8);
           line('M-9 -5L5 -6L-7 7L8 6','#5f8375',3.8);
-        });
-      } else {
-        for(const x of [-8,2])at(x,0,.26,1,1,()=>{
-          line('M0 -11Q-6 -7 0 0T-2 12','#fffae7',8);
-          line('M0 -11Q-6 -7 0 0T-2 12','#6392ae',3.8);
         });
       }
     });
   }
   function arrow(p,to,t) {
     const angle=Math.atan2(to.y-p.y,to.x-p.x);
-    const d=clamp(Quilt.dist(p,to)-40,60,119);
+    const d=Quilt.dist(p,to);
     const bob=t?Math.sin(t*3)*5:0;
     at(p.x,p.y,angle,1,1,()=>{
       oval(0,0,22+bob,22+bob,'#fffad44c','#fffdf0',3);
-      at(bob,0,0,d/100,1,()=>{
-        const s='M28 0 Q62 -18 99 -2M84 -20L101 -1L77 6';
-        line(s,'#fffbee',14);line(s,'#c87032',7);
-      });
+      // Point all the way to the tested drop position. A short arrow used
+      // to leave the last hind paw outside when followed literally.
+      const path='M24 0Q'+(d*.55)+' -17 '+d+' 0m-13 -14 13 14 -18 7';
+      line(path,'#fffbee',13);line(path,'#c87032',6.5);
     });
   }
-  function render(ctx,lvl,sheet,stats,pins,t,grab=null,hint=null,photo=false,warmedAt=[]) {
+  // Forepaws stay on top of the hem. The tucked, overlapping paws and
+  // folded fabric remain visible after the cat has rolled onto its side.
+  function fold(c,p) {
+    const side=c.side||0;
+    if(Math.abs(side)<.05)return;
+    const [hi,base,,edge]=coats[c.coat];
+    at(p.x,p.y,c.a,c.s*side,c.s*Math.abs(side),()=>{
+      shadow(3,14,37,22,.36);
+      draw('M-25 6Q-6 30 39 6L19 19Q-7 33-25 6','#fff1ca','#ac8659',1.2);
+      line('M-9 -23Q20 -26 18 -1',edge,24);
+      line('M-9 -23Q20 -26 18 -1',base,20);
+      toe(17,0,-.4,false,coats[c.coat],1.07);
+      line('M-16 -26L-4 6',edge,26);
+      line('M-16 -26L-4 6',hi,22);
+      toe(-5,8,-.2,false,coats[c.coat],1.13);
+    });
+  }
+  // Kicks push up from below. Shade the two bulges inside the quilt
+  // contour; only genuinely uncovered feet can show their pads.
+  function stir(c,fx,rim,print){
+    const {kind,lift}=fx;
+    const [hi,base,low,edge,cream]=dyes[print];
+    clipped(contour(rim),()=>{
+      if(kind==='kick'||kind==='stretch'){
+        for(const d of [-1,1]){
+          const p=Quilt.bodyPoint(c,d*29,kind==='kick'?130:62);
+          at(p.x,p.y,c.a,d*c.s*lift,c.s*lift,()=>{
+            oval(0,0,39,39,wash(-5,-6,35,['#fffce5dc',hi+'aa',edge+'68',low+'00']));
+            line('M-15 -10Q-3 -26 13 -12M32 -15l8 -7M36 1l12 -1',cream,3);
+            line('M-14 14Q3 26 19 11',edge+'88',3);
+          });
+        }
+      }else{
+        const p=Quilt.bodyPoint(c,27*(c.side||1),68);
+        const angle=Math.atan2(fx.p.y-p.y,fx.p.x-p.x);
+        at(p.x,p.y,angle,c.s*lift,c.s*lift,()=>{
+          draw('M0 0Q53 4 123 31Q48 7 0 12',edge+'62');
+          draw('M0 0Q70 -4 125 29Q48 4 0 5',cream+'99');
+          draw('M0 16Q53 17 78 43Q42 22 0 25',base);
+          line('M0 22Q34 21 62 35',cream+'94',3);
+        });
+      }
+    });
+  }
+  function render(ctx,lvl,sheet,stats,pins,t,grab=null,hint=null,photo=false,warmedAt=[],fx={}) {
     g=ctx;g.lineCap='round';g.lineJoin='round';
     g.clearRect(0,0,640,740);
     bed();
-    for(const c of lvl.cats)cushion(c);
+    for(const c of lvl.pillows||lvl.cats)cushion(c);
     lvl.cats.forEach((c,i)=>body(c,i,t,stats[i].warm));
     const rim=Quilt.outline(sheet);
     cloth(lvl,sheet,rim,t,grab);
+    if(fx.lift)stir(lvl.cats[fx.i],fx,rim,lvl.print);
     for (const {k,i} of pins){
       const c=lvl.cats[i],p=sheet[k];
       at(p.x,p.y,c.a,c.s,c.s,()=>{
@@ -360,14 +422,29 @@ const BedtimeArt = (() => {
         });
       });
     }
-    lvl.cats.forEach((c,i)=>head(c,i,t,stats[i].warm,grab===null?null:sheet[grab]));
+    lvl.cats.forEach((c,i)=>{
+      const p=pins.find(pin=>pin.i===i);
+      if(c.side)fold(c,p?sheet[p.k]:Quilt.bodyPoint(c,34*Math.sign(c.side),55));
+      head(c,i,t,stats[i].warm||fx.sleepy,grab===null?null:sheet[grab],i===fx.i?fx.cue:0);
+      if(c.duck&&stats[i].warm) {
+        const [hi,base,,edge,cream]=dyes[lvl.print];
+        at(c.x,c.y,c.a,c.s,c.s,()=>{
+          at(0,49-13*c.duck,0,1,c.duck,()=>{
+            draw('M-51 7Q-13 -17 45 1Q51 9 47 21Q0 8 -50 22Z',shade(0,22,hi,base+'88',base+'00'));
+            const lip='M-51 7Q-13 -17 45 1';
+            line(lip,edge,12);line(lip,cream,9);line(lip,hi,4);
+          });
+        });
+      }
+    });
     for(const {k,i} of pins) {
       const c=lvl.cats[i],p=sheet[k];
+      if(Math.abs(c.side||0)>.68)continue;
       at(p.x,p.y,c.a,c.s,c.s,()=>{
         toe(0,0,-.13,false,coats[c.coat],1.16);
       });
     }
-    if(!photo)lvl.cats.forEach((c,i)=>mark(c,i,stats[i].warm,t));
+    if(!photo)lvl.cats.forEach((c,i)=>mark(c,i,stats[i].warm,t,i===fx.i,fx.awake,fx.cold));
     if (t) lvl.cats.forEach((c,i)=>{
       const age=t-warmedAt[i];
       if(!stats[i].warm || !(age<.9))return;
@@ -379,6 +456,11 @@ const BedtimeArt = (() => {
     });
     if(grab!==null) {
       const p=sheet[grab];oval(p.x,p.y,19,19,'#fff9d943','#fffde9',2.8);
+      if(fx.drop){
+        const {x,y}=fx.drop;
+        oval(x,y,16,16,'#fff7e899','#fff9ed',6);
+        oval(x,y,16,16,null,'#bc692e',3);
+      }
     } else if(hint) arrow(sheet[hint.k],hint.to,t);
   }
   return {render};

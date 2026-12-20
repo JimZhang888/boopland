@@ -19,6 +19,8 @@ main {
 .forecast { grid-area: intel; }
 .battle-controls { grid-area: controls; }
 .roster { grid-area: rack; margin: var(--gap) 0 0 var(--gap); min-height: 0; }
+#pause-restart[hidden] { display: none; }
+[data-phase="paused"] .brand-title [data-i18n] { flex: none; }
 @media (max-height: 810px), (max-width: 1210px) {
   .roster { padding: 12px; gap: 8px; }
   .scout-card { grid-template-rows: minmax(0,1fr) auto; grid-template-areas: "image image" "name cost"; padding: 4px 3px 6px; gap: 4px; }
@@ -34,6 +36,10 @@ main {
   .status-pill { font-size: 12px; padding: 4px 6px; }
   .bug { width: 34px; }
   .note-stats { font-size: 11px; }
+}
+@media (max-width: 1140px), (max-height: 710px) {
+  .masthead { gap: 10px; }
+  .masthead :is(button,a) { padding-inline: 5px; }
 }
 @media (max-width: 1050px), (max-height: 665px) {
   .header-actions button span, .route-button span[data-i18n], .bug, .note-art { display: none; }
@@ -75,6 +81,7 @@ main {
   .brand-mark { width: 37px; height: 40px; }
   .masthead :is(button,a) { padding: 0; }
   .header-actions { gap: 0; }
+  [data-phase="paused"] .header-actions { flex: none; }
   #back-link span, .resources small, .small-value, .roster h2, .unit-role, .unit-card kbd, .route-button span[data-i18n], .switch-dot { display: none; }
   .resource-label { font-size: 11px; }
   .resources > div { gap: 5px; }
@@ -114,6 +121,17 @@ main {
   .selection button, #wave-btn, .speed { font-size: 16px; padding: 0 9px; }
   .route-button span[data-i18n] { display: inline; }
 }
+@media (max-width: 500px) {
+  [data-phase="paused"] .brand-mark { display: none; }
+  html:not(:lang(zh-CN)) [data-phase="paused"] .brand-title { font-size: 4vw; }
+}
+@media (max-width: 359px) {
+  html[lang="zh-CN"] [data-phase="paused"] .masthead .brand-title { font-size: 15px; }
+  html:not(:lang(zh-CN)) [data-phase="paused"] .brand-mark { display: block; }
+  html:not(:lang(zh-CN)) [data-phase="paused"] .brand-title [data-i18n] {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+  }
+}
 @media (max-width: 380px) {
   .brand-mark { display: none; }
   .masthead :is(button,a) { min-width: 40px; }
@@ -142,7 +160,9 @@ main {
 
 /* Short landscape. Put counters in the masthead, keep the whole left column playable. */
 @media (max-height: 560px) and (min-aspect-ratio: 9/10) {
+  [data-phase="paused"] .app-shell { --header-actions: 224px; }
   .app-shell {
+    --header-actions: 180px;
     --pad: 6px; --gap: 7px; --rack: clamp(235px, 38vw, 370px);
     width: min(100%,calc(156dvh + 210px)); min-height: 308px;
     grid-template: 44px minmax(0,1fr) clamp(46px, 12dvh, 60px) / minmax(0,1fr) var(--rack);
@@ -150,7 +170,7 @@ main {
   }
   main, .masthead { display: contents; }
   .brand-title, .roster h2, .unit-role, .resource-label, .resources small, .small-value, #back-link span, .unit-card kbd, .switch-dot, .note-stats, .note-art, .note-actions .icon, .forecast { display: none; }
-  .resources { grid-area: header; margin: 0 180px 0 44px; justify-content: space-evenly; }
+  .resources { grid-area: header; margin: 0 var(--header-actions) 0 44px; justify-content: space-evenly; }
   .resources > div { gap: 4px; }
   .resources .icon { width: 22px; }
   .resource-value, .best-resource strong { font-size: 16px; }
@@ -223,11 +243,11 @@ main {
   .note-actions button { flex: 1; max-width: none; }
 }
 @media (max-height: 560px) and (min-width: 740px) {
-  .forecast { grid-area: header; display: flex; justify-self: end; margin-right: 180px; width: 154px; border: none; justify-content: center; font-size: 11px; text-align: center; }
+  .forecast { grid-area: header; display: flex; justify-self: end; margin-right: var(--header-actions); width: 154px; border: none; justify-content: center; font-size: 11px; text-align: center; }
   .forecast .status-pill, .forecast bdi { display: none; }
   .forecast .bug { display: block; width: 25px; height: 25px; }
   [data-phase="prep"] .forecast .preview-divider { display: none; }
-  .resources { margin-right: 336px; }
+  .resources { margin-right: calc(var(--header-actions) + 156px); }
   .note-art { display: block; width: 32px; height: 34px; }
 }
 @media (min-width: 621px) and (orientation: portrait) and (min-height: 561px) {

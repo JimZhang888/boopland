@@ -647,7 +647,36 @@ window.BearArt = (() => {
     c.fillRect(0, 0, 660, 900);
     end();
   }
-  function draw(canvas, world, p, z, pieces, flow, t) {
+  // Gestures are measured against the resting ellipse even while the pan tilts.
+  function guide(world, p, z, finger) {
+    if (p.water <= Prospect.lowWater) return;
+    const { inner, outer } = Prospect.band(z);
+    const r = (inner + outer) / 2;
+    const good = finger && Prospect.onTarget(p, z, finger.r);
+    at(330, world.cy, 0, 1, world.ry / 299);
+    const ring = oval(0, 0, 299 * r, 299 * r);
+    paint(ring, null, good ? '#a2ffb75c' : '#c3ffc535', 27);
+    c.setLineDash([13, 12]);
+    paint(ring, null, '#fffae6e0', 8);
+    paint(ring, null, good ? '#16744b' : '#42814d', 4.5);
+    c.setLineDash([]);
+    if (finger) {
+      const a = Math.atan2(finger.y, finger.x);
+      at(0, 0, a);
+      const distance = Math.min(299 * finger.r, 310);
+      if (!good) {
+        line('M' + distance + ' 0H' + 299 * r, '#fff7d3', 8);
+        line('M' + distance + ' 0H' + 299 * r, '#b45927', 4);
+      }
+      oval(299 * r, 0, 15, 15, good ? '#228453' : '#a6542c', '#fffde1', 4);
+      at(299 * r, 0, good ? -a : finger.r < inner ? 0 : pi);
+      line(good ? 'M-7 0l5 5 10-11' : 'M-3 -7l7 7-7 7', '#fffbe4', 4);
+      end();
+      end();
+    }
+    end();
+  }
+  function draw(canvas, world, p, z, pieces, flow, t, finger) {
     use(canvas.getContext('2d'));
     c.setTransform(canvas.width / 660, 0, 0, canvas.height / world.h, 0, 0);
     c.clearRect(0, 0, 660, world.h);
@@ -710,6 +739,7 @@ window.BearArt = (() => {
       end();
     }
     end();
+    if (!done) guide(world, p, z, finger);
     if (done) {
       for (let j = 0; j < 4; j++) {
         const sign = j < 2 ? -1 : 1;

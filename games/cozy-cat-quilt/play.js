@@ -1,10 +1,10 @@
 (() => {
   'use strict';
   // Keep the loader's retry screen in control if an earlier download failed.
-  if (!window.BooplandI18n || typeof Quilt==='undefined' || typeof BedtimeArt==='undefined' ||
+  if (!window.BooplandI18n || typeof NightWatch==='undefined' || typeof Quilt==='undefined' || typeof BedtimeArt==='undefined' ||
       BooplandI18n.t('cozy-cat-quilt.title')==='cozy-cat-quilt.title') return;
   const $=id=>document.getElementById(id);
-  const Q=Quilt, t=(key,values)=>BooplandI18n.t('cozy-cat-quilt.'+key,values);
+  const Q=Quilt,W=NightWatch, t=(key,values)=>BooplandI18n.t('cozy-cat-quilt.'+key,values);
   const bed=$('bed'), ctx=bed.getContext('2d'), modal=$('modal'), content=$('content');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland:cozy-cat-quilt:v1';
@@ -31,18 +31,37 @@
     return {photos:[],frontier:0};
   }
   const book=read();
+  // v1 photos stay readable. The optional watch is a checkpoint, independent
+  // of the album. Reconstruct the pose from the schedule, never from wall time.
+  let mode='guard',plan,clock,slide,portrait;
+  const warm=()=>stats.every(s=>s.warm);
+  const guarding=()=>!!clock&&!won;
+  const currentEvent=()=>plan.events.find(e=>clock.time>=e.at&&clock.time<e.stop);
+  const moving=()=>guarding()&&clock.time>=currentEvent()?.start;
+  const progress=e=>Q.clamp((clock.time-e.start)/(e.stop-e.start),0,1);
+  const result=()=>W.result(clock);
+  // Keep the last fully tucked pose for the print, even on a restless
+  // night. The score always covers the entire watch, including its end.
+  function remember(){
+    if(!clock||!warm()||moving()||gesture)return;
+    portrait={grid:pack(sheet),pose:plan.events.filter(e=>clock.time>=e.stop).length};
+  }
   function save(){
     try {
-      const current={id:level.id,grid:pack(sheet),pulls,won};
+      const current={id:level.id,grid:pack(gesture?.cancel||gesture?.start||sheet),pulls,won,mode};
+      if(clock){
+        current.watch=clock;
+        current.portrait=portrait;
+        if(slide)current.from=pack(slide.from);
+      }
       localStorage.setItem(key,JSON.stringify({v:1,current,photos:book.photos,frontier:book.frontier}));
       saved=true;
     } catch {saved=false;}
   }
   function check(){
-    const poly=Q.outline(sheet);
-    const previous=stats;
+    const poly=Q.outline(sheet),previous=stats;
     stats=level.cats.map(c=>Q.coverage(c,poly));
-    if(gesture) stats.forEach((s,i)=>{
+    if(gesture)stats.forEach((s,i)=>{
       if(s.warm&&!previous[i].warm)warmedAt[i]=seconds;
     });
     suggestion=null;
@@ -52,51 +71,139 @@
   function openNight(id,record) {
     abort();
     for(const animation of bed.getAnimations())animation.cancel();
-    level=Q.level(id);sheet=unpack(record?.grid)||level.rest;
+    level=Q.level(id);level.pillows=level.cats;
+    plan=W.plan(level);slide=portrait=null;
+    const grid=unpack(record?.grid);
+    sheet=grid||level.rest;
     pulls=valid(record?.pulls)?record.pulls:0;
-    check();won=!!record?.won&&stats.every(s=>s.warm);
+    clock=grid&&W.restore(record.watch,plan.end);
+    if(clock){
+      mode='guard';
+      const photo=record.portrait;
+      if(valid(photo?.pose)&&photo.pose<=plan.events.length&&unpack(photo.grid))portrait=photo;
+      for(const e of plan.events){
+        if(clock.time>=e.stop)level.cats=e.to;
+        else if(clock.time>=e.start){
+          level.cats=W.pose(e,reduced.matches?Number(progress(e)>=.5):progress(e));
+          const from=unpack(record.from);
+          if(from)slide={from,...W.tug(level,from,e)};
+        }
+      }
+    }
+    check();
+    if(clock&&!portrait)remember();
+    won=clock?clock.time>=plan.end:!!record?.won&&warm();
     undo=[];warmedAt=[];startedAt=seconds;
     save();label();paint();
   }
   function finish() {
+    remember();
     won=true;
+    slide=null;
     const id=level.id;
     book.frontier=Math.max(book.frontier,id+1);
     const prev=book.photos.find(p=>p.id===id);
-    const photo=prev?.starred ? prev : {id,pulls,grid:pack(sheet)};
+    const photo=prev?.starred ? prev : {id,pulls,...(portrait||{grid:pack(sheet)})};
+    if(clock&&!prev?.starred)photo.score=result();
     photo.best=Math.min(pulls,prev?.best??Infinity);
     book.photos=book.photos.filter(p=>p.id!==id).concat(photo).sort((a,b)=>a.id-b.id);
+    save();label();invalidate();
+    if(!reduced.matches)bed.animate([
+      {transform:'scale(1)',filter:'brightness(1)'},
+      {transform:'scale(.99)',filter:'brightness(1.16)',offset:.24},
+      {transform:'rotate(-1.6deg) scale(.93)',filter:'brightness(1)'}
+    ],{duration:490,easing:'ease-out'});
   }
-  function label() {
-    const n=level.cats.length, x=stats.filter(s=>s.warm).length;
-    document.querySelector('main').classList.toggle('won',won);
-    $('count').textContent=t('count',{x,n});
-    $('night').textContent=t('night',{n:level.id+1});
-    $('hint').removeAttribute('data-release');
-    $('goodnight').hidden=!won;
-    $('goodnight').textContent=t('done');
-    if (won) {
-      const kept=book.photos.some(p=>p.id===level.id && p.starred);
-      const message=!saved?'lost':kept?'retained':pulls===1?'photoOne':'photo';
-      $('hint').textContent=t(message,{x:pulls});
-    } else {
-      $('hint').textContent=t(!level.id&&!pulls?'start':grips.length?'paw':pulls>=3?'tip':'pull');
+  function say(id,text){
+    if($(id).textContent!==text)$(id).textContent=text;
+  }
+  function message(key,tone='',values={}){
+    say('hint',t(key,values));
+    $('hint').dataset.tone=tone;
+  }
+  function feedback(){
+    const n=stats.length,x=stats.filter(s=>s.warm).length;
+    say('count',won&&clock?t('exposed',{n:Math.round(clock.loss*10)/10}):t(clock?'warmCount':'count',{x,n}));
+    if(won)return;
+    if(!clock){
+      if(warm()&&gesture)message(mode==='guard'?'begin':'release','warm');
+      else if(!level.id&&!pulls)message('start');
+      else message(grips.length&&pulls?'paw':pulls>=3?'tip':'pull');
+      return;
     }
-    $('undo').hidden=won;
+    const event=currentEvent(),left=Math.ceil(plan.end-clock.time);
+    say('timer',t('timer',{n:left}));
+    $('elapsed').style.width=(clock.time/plan.end*100)+'%';
+    if(event&&(warm()||moving()||!clock.cold))message(event.kind,'alert');
+    else if(!warm()){
+      if(clock.cold>=W.wake)message('awake','alert');
+      else if(clock.cold>=W.grace)message('chilly','cold',{n:Math.ceil(W.wake-clock.cold)});
+      else message('fix','cold',{n:Math.ceil(W.grace-clock.cold)});
+    }else if(clock.time<plan.events[0].at)message('started','warm');
+    else if(clock.time<plan.events[1].at)message('goal','warm');
+    else message(left<=6?'soon':'quiet','warm');
+  }
+  function label(){
+    document.querySelector('main').classList.toggle('won',won);
+    say('night',t('night',{n:level.id+1}));
+    $('goodnight').hidden=!won;
+    $('score').hidden=!won||!clock;
+    $('modes').hidden=won||!!clock;
+    $('watch').hidden=!guarding();
+    if(!guarding())say('timer','');
+    if(!won)say('goodnight','');
+    if(!won||!clock)say('score','');
+    $('pause').hidden=!guarding();
+    $('undo').hidden=won||!!clock;
     $('undo').disabled=!undo.length;
     $('next').hidden=!won;
     $('next').firstElementChild.textContent=t(level.id+1>=Q.nights?'extra':'next');
+    say('guard',t('guard',{n:plan.end}));
+    for(const id of ['guard','easy'])$(id).setAttribute('aria-pressed',String(mode===id));
+    feedback();
+    if(won){
+      const kept=book.photos.some(p=>p.id===level.id&&p.starred);
+      if(clock){
+        const r=result(),stars=document.createElement('span');
+        stars.id='stars';
+        stars.textContent='★'.repeat(r.stars)+'☆'.repeat(3-r.stars);
+        $('goodnight').replaceChildren(stars,' '+t('sleep'+r.stars));
+        say('score',t('score',r));
+        const tip=r.stars===3?(kept?'favorite':'great'):r.wakes?'faster':'warmer';
+        message(saved?tip:'lost');
+      }else{
+        say('goodnight',t('done'));
+        message(!saved?'lost':kept?'retained':pulls===1?'photoOne':'photo','',{x:pulls});
+      }
+    }
   }
   function hint() {
-    if (gesture||won) return null;
-    if(!pulls&&!level.id)return {k:Q.N,to:Q.local(level.cats[1],53,20)};
-    if(seconds-startedAt<6&&!reduced.matches)return null;
+    if(gesture||won||warm()||moving())return null;
+    if(!pulls&&!level.id&&!clock)return {k:Q.N,to:{x:526,y:305}};
+    if(!guarding()&&seconds-startedAt<5&&!reduced.matches)return null;
     suggestion??=Q.suggest(level,sheet,stats,grips,radius())||false;
     return suggestion;
   }
   function paint(){
+    if(won&&portrait){
+      printFrame(ctx,level.id,portrait);
+      dirty=false;return;
+    }
     const pins=gesture?gesture.fixed:grips;
-    BedtimeArt.render(ctx,level,sheet,stats,pins,reduced.matches||won?0:seconds,gesture?.k,hint(),won,warmedAt);
+    const fx={};
+    if(gesture?.drop&&!warm())fx.drop=gesture.drop;
+    if(guarding()){
+      const event=currentEvent();
+      fx.cold=clock.cold/W.wake;fx.awake=clock.cold>=W.wake;fx.sleepy=!fx.awake;
+      if(event){
+        const u=progress(event);
+        fx.i=event.i;fx.kind=event.kind;
+        fx.cue=!u&&!reduced.matches?Math.sin((clock.time-event.at)*Math.PI*4):0;
+        fx.lift=u&&!reduced.matches?Math.sin(u*Math.PI):0;
+        fx.p=slide?sheet[slide.k]:Q.local(level.cats[event.i],0,60);
+      }
+    }
+    BedtimeArt.render(ctx,level,sheet,stats,pins,reduced.matches||won?0:seconds,gesture?.k,hint(),won,warmedAt,fx);
     dirty=false;
   }
   function fit(){
@@ -108,19 +215,73 @@
     ctx.setTransform(bed.width/640,0,0,bed.height/740,0,0);
     paint();
   }
+  // A stationary finger follows the moving cloth. A real drag catches it
+  // and takes over that fold, without stopping the cats or the night clock.
+  function commit(){
+    const g=gesture;
+    if(!g)return;
+    gesture=null;
+    if(bed.hasPointerCapture(g.id))bed.releasePointerCapture(g.id);
+    if(!g.moved)return;
+    slide=null;
+    if(!clock){
+      undo.push(g.start);
+      if(undo.length>80)undo.shift();
+    }
+    pulls++;startedAt=seconds;
+  }
+  function advance(dt){
+    const before=clock.time,after=Math.min(plan.end,before+dt);
+    const event=plan.events.find(e=>before<e.stop&&after>=e.start);
+    if(event){
+      if(before<event.start){
+        if(gesture?.moved){
+          pulls++;
+          gesture.moved=false;
+          gesture.p=gesture.last;
+          gesture.cancel=null;
+        }
+        if(gesture)gesture.drop=null;
+        slide={from:sheet,...W.tug(level,sheet,event)};
+      }
+      const u=Math.min(1,(after-event.start)/(event.stop-event.start));
+      const progress=reduced.matches?Number(u>=.5):u;
+      level.cats=W.pose(event,progress);
+      if(slide){
+        const grid=W.drape(slide.from,slide.to,progress);
+        if(gesture?.moved)gesture.cancel=grid;
+        else{
+          sheet=grid;
+          if(gesture)gesture.start=grid;
+        }
+      }
+      check();
+      if(u===1)slide=null;
+    }
+    W.tick(clock,after-before,warm(),!!event);
+    if(event&&after>=event.stop)remember();
+    if(after===plan.end){
+      commit();finish();
+    }else{
+      feedback();
+      if(Math.floor(before)!==Math.floor(after))save();
+    }
+  }
   function loop(now) {
     frame=0;
-    if(document.hidden||modal.open) return;
-    const elapsed=now-last;
-    if(dirty||elapsed>40) {
-      seconds+=Math.min(elapsed,80)/1000;last=now;
-      if(dirty||(!won&&!reduced.matches))paint();
+    if(document.hidden||modal.open)return;
+    const elapsed=last?now-last:0;
+    if(!last||dirty||elapsed>=33) {
+      const dt=Q.clamp(elapsed/1000,0,.2);
+      seconds+=dt;last=now;
+      if(guarding())advance(dt);
+      if(dirty||guarding()||(!won&&!reduced.matches))paint();
     }
-    if(!won&&!reduced.matches)frame=requestAnimationFrame(loop);
+    if(guarding()||(!won&&!reduced.matches))frame=requestAnimationFrame(loop);
   }
   function invalidate(){
     dirty=true;
-    if(!frame)frame=requestAnimationFrame(loop);
+    if(!frame&&!document.hidden&&!modal.open)frame=requestAnimationFrame(loop);
   }
   const radius=()=>Q.clamp(24*640/bed.clientWidth,36,63);
   function pointer(e) {
@@ -132,7 +293,9 @@
     const p=pointer(e);
     const grab=Q.grabAt(sheet,grips,p,radius());
     if(!grab)return;
-    gesture={id:e.pointerId,...grab,p,start:sheet,moved:false};
+    const guide=hint();
+    const drop=guide&&Q.dist(sheet[guide.k],p)<=radius()?guide.to:null;
+    gesture={id:e.pointerId,...grab,p,start:sheet,moved:false,drop};
     bed.setPointerCapture(e.pointerId);
     invalidate();
   });
@@ -144,41 +307,25 @@
     const dx=Q.clamp(q.x-p.x,34-start[k].x,606-start[k].x);
     const dy=Q.clamp(q.y-p.y,102-start[k].y,679-start[k].y);
     sheet=Q.drag(level,start,k,dx,dy,fixed.map(g=>g.k));
-    check();invalidate();
-    const x=stats.filter(s=>s.warm).length;
-    const value=t('count',{x,n:stats.length});
-    if($('count').textContent!==value) {
-      $('count').textContent=value;
-      if(x===stats.length)$('hint').dataset.release=t('release');
-      else $('hint').removeAttribute('data-release');
-    }
+    gesture.last=q;
+    check();feedback();invalidate();
   }
   bed.addEventListener('pointermove',move);
   bed.addEventListener('pointerup',e=>{
     if(e.pointerId!==gesture?.id)return;
     move(e);
-    const {start,moved}=gesture;
-    gesture=null;startedAt=seconds;
-    if(moved){
-      undo.push(start);
-      if(undo.length>80)undo.shift();
-      pulls++;
-      if(stats.every(s=>s.warm))finish();
-      save();
+    const moved=gesture.moved;
+    commit();
+    if(moved&&!clock&&warm()){
+      if(mode==='easy')return finish();
+      clock=W.fresh();undo=[];last=0;
     }
-    label();invalidate();
-    if(won&&!reduced.matches) {
-      bed.animate([
-        {transform:'scale(1)',filter:'brightness(1)'},
-        {transform:'scale(.99)',filter:'brightness(1.16)',offset:.24},
-        {transform:'rotate(-1.6deg) scale(.93)',filter:'brightness(1)'}
-      ],{duration:490,easing:'ease-out'});
-    }
+    remember();save();label();invalidate();
   });
   function abort(e) {
     if(!gesture||e?.pointerId!=null&&gesture.id!==e.pointerId)return;
-    const {start,id}=gesture;warmedAt=[];
-    gesture=null;sheet=start;
+    const {start,id,cancel}=gesture;warmedAt=[];
+    gesture=null;sheet=cancel||start;
     if(bed.hasPointerCapture(id))bed.releasePointerCapture(id);
     check();label();invalidate();
   }
@@ -189,6 +336,10 @@
     abort();if(won||!undo.length)return;
     sheet=undo.pop();pulls--;startedAt=seconds;
     check();label();save();invalidate();
+  };
+  for(const id of ['guard','easy'])$(id).onclick=()=>{
+    if(clock||won)return;
+    mode=id;save();label();
   };
   function start(id){openNight(id);invalidate();}
   $('reset').onclick=()=>start(level.id);
@@ -202,11 +353,19 @@
     const b=element('button',t(name),parent);
     b.className='wide';b.onclick=callback;return b;
   }
+  function printFrame(g,id,photo){
+    const l=Q.level(id),s=unpack(photo.grid);
+    if(photo.pose){
+      l.pillows=l.cats;
+      l.cats=W.plan(l).events[photo.pose-1]?.to||l.cats;
+    }
+    const poly=Q.outline(s),status=l.cats.map(c=>Q.coverage(c,poly));
+    BedtimeArt.render(g,l,s,status,Q.grips(l,s,status),0,null,null,true);
+  }
   function print(photo,scale) {
     const canvas=document.createElement('canvas'),g=canvas.getContext('2d');
     canvas.width=640*scale;canvas.height=740*scale;g.scale(scale,scale);
-    const l=Q.level(photo.id),s=unpack(photo.grid),status=l.cats.map(()=>({warm:true}));
-    BedtimeArt.render(g,l,s,status,Q.grips(l,s,status),0,null,null,true);
+    printFrame(g,photo.id,photo);
     return canvas;
   }
   function dialog(name,photo) {
@@ -214,16 +373,25 @@
     page={name,photo};
     $('heading').textContent=photo?t('night',{n:photo.id+1}):t(name);
     content.replaceChildren();
-    if(name==='help'){
-      ['how','pull','paw','guide'].forEach((key,i)=>{
+    last=0;
+    if(guarding())save();
+    if(name==='pause'||name==='help'){
+      if(name==='pause'){
+        element('p',t('timer',{n:Math.ceil(plan.end-clock.time)})+' · '+t('score',result()));
+        action('resume',()=>modal.close()).classList.add('resume');
+      }
+      ['how','pull','paw','rules','rating','relax'].forEach((key,i)=>{
         const p=element('p');p.className='rule';
         element('b',i+1,p);p.append(t(key));
       });
-      action('resume',()=>modal.close());
+      if(name==='help')action('resume',()=>modal.close());
+      else action('again',()=>{modal.close();start(level.id);});
     } else if(photo) {
       const poster=print(photo,1.5);
       poster.id='picture';content.append(poster);
-      element('p',t(photo.best===1?'bestOne':'best',{x:photo.best}));
+      if([1,2,3].includes(photo.score?.stars))element('p','★'.repeat(photo.score.stars)+' · '+t('score',photo.score));
+      const best=t(photo.best===1?'bestOne':'best',{x:photo.best});
+      element('p',photo.score?best+' · '+t('reference'):best);
       const buttons=element('div');buttons.id='actions';
       action('album',()=>dialog('album'),buttons);
       const heart=element('button',null,buttons);
@@ -248,6 +416,7 @@
           const b=element('button',null,grid);
           b.setAttribute('aria-label',t('watch')+' · '+t('night',{n:p.id+1}));
           b.append(print(p,.375));element('span',(p.starred?'♥ ':'')+t('night',{n:p.id+1}),b);
+          if([1,2,3].includes(p.score?.stars))element('span','★'.repeat(p.score.stars)+'☆'.repeat(3-p.score.stars),b).className='rating';
           b.onclick=()=>dialog('watch',p);
         }
         shown+=12;
@@ -261,10 +430,11 @@
     content.scrollTop=0;
     $('close').focus();
   }
+  $('pause').onclick=()=>dialog('pause');
   $('help').onclick=()=>dialog('help');
   $('album').onclick=()=>dialog('album');
   $('close').onclick=()=>modal.close();
-  modal.addEventListener('close',()=>{page=null;invalidate();});
+  modal.addEventListener('close',()=>{page=null;last=0;invalidate();});
   modal.onclick=e=>{
     const r=modal.getBoundingClientRect();
     if(e.target===modal&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))modal.close();
@@ -280,17 +450,29 @@
   }
   tc.putImageData(grain,0,0);
   document.documentElement.style.setProperty('--texture','url('+tile.toDataURL()+')');
+  if(book.current?.mode==='easy')mode='easy';
   openNight(valid(book.current?.id)?book.current.id:0,book.current);
   fit();invalidate();
+  if(guarding())dialog('pause');
   new ResizeObserver(()=>{abort();fit();}).observe($('stage'));
   window.addEventListener('boopland:languagechange',()=>{
     abort();label();if(modal.open&&page)dialog(page.name,page.photo);
   });
-  window.addEventListener('blur',abort);
-  window.addEventListener('pagehide',abort);
-  window.addEventListener('pageshow',invalidate);
+  function suspend(){
+    abort();last=0;
+    if(guarding()){
+      save();
+      if(!modal.open)dialog('pause');
+    }
+  }
+  window.addEventListener('blur',suspend);
+  window.addEventListener('pagehide',suspend);
+  window.addEventListener('pageshow',()=>{last=0;invalidate();});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)abort();else invalidate();
+    if(document.hidden)suspend();else {last=0;invalidate();}
+  });
+  window.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&guarding()&&!modal.open){e.preventDefault();dialog('pause');}
   });
   reduced.addEventListener('change',invalidate);
 })();

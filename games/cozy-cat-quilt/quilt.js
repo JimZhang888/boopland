@@ -189,12 +189,22 @@ const Quilt = (() => {
     }
     return winding!==0;
   }
+  // The same transform is used to draw the spine and hind feet and to
+  // sample the quilt. A curled kitten narrows and draws its feet together.
+  function torso(c,x,y) {
+    const side=c.side||0, reach=c.reach||0;
+    return {x:x*(1-.28*Math.abs(side))+side*y*.13, y:y*(1+reach/134)};
+  }
+  function bodyPoint(c,x,y) {
+    const p=torso(c,x,y);
+    return local(c,p.x,p.y);
+  }
   function coverage(cat,poly) {
     // Sample the chest, flanks and hind paws separately. Keep idle animation
     // out of the hit test, so a twitch cannot wake a sleeping kitten.
     let score=0, chest=0, paws=0, miss={x:0,y:0};
     for (const y of [57,76,98,116,134]) for (const x of [-33,-17,0,17,33]) {
-      const p=local(cat,x,y);
+      const p=bodyPoint(cat,x,y);
       if (contains(poly,p)) {
         score++;
         if (y<80) chest++;
@@ -208,7 +218,7 @@ const Quilt = (() => {
     const pins=[];
     lvl.cats.forEach((c,i)=>{
       if (!stats[i].warm || !c.hold) return;
-      const p=local(c,c.pose===1?-32:32,56);
+      const p=bodyPoint(c,c.side?34*Math.sign(c.side):c.pose===1?-32:32,56);
       const {k,d}=nearest(sheet,p,true);
       if (d<51*c.s && dist(c,sheet[k])>=56*c.s) pins.push({i,k,p:sheet[k]});
     });
@@ -250,6 +260,6 @@ const Quilt = (() => {
     }
     return best;
   }
-  return {suggest,grabAt,N,count,stride,nights:nights.length,level,drag,local,clamp,dist,nearest,point,outline,contains,coverage,grips};
+  return {torso,bodyPoint,crosses,suggest,grabAt,N,count,stride,nights:nights.length,level,drag,local,clamp,dist,nearest,point,outline,contains,coverage,grips};
 })();
 if (typeof module==='object' && module.exports) module.exports=Quilt;

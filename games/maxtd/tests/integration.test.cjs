@@ -40,7 +40,9 @@ test('HTML bindings resolve and static resources work at the nested file path', 
     assert.ok(!/^(?:https?:|\/)/.test(resource), resource);
     assert.ok(fs.existsSync(path.resolve(gameRoot, resource.split(/[?#]/)[0])), resource);
   }
-  assert.ok(html.indexOf('../../i18n.js') < html.indexOf('src="i18n.js"'));
+  const scripts = Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g), ([, src]) => src.split(/[?#]/)[0]);
+  assert.ok(scripts.includes('../../i18n.js'));
+  assert.ok(scripts.indexOf('../../i18n.js') < scripts.indexOf('i18n.js'));
   assert.ok(!html.includes('data-language-select'));
 });
 

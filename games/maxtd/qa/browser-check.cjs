@@ -7,6 +7,8 @@ async function restart(c){if(await c.val(()=>document.querySelector('#gameover-d
 browser(async c=>{
  report.browser=await c.call('Browser.getVersion');await c.size(1280,720);await c.nav(url+'?lang=zh-CN');
  const initial=await state(c);
+ const restartVisible=()=>c.val(()=>!!document.querySelector('#pause-restart').getClientRects().length);
+ assert.equal(await restartVisible(),false);
  await c.click('[data-type="wall"]');await drag(c,[2,1],[10,1]);
  assert.equal((await state(c)).buildings.length,initial.buildings.length+9);
  await c.click('#note-undo');assert.deepEqual(await state(c),initial);
@@ -19,8 +21,14 @@ browser(async c=>{
  await c.nav(url+'?lang=zh-CN&restore=plan');assert.deepEqual(await state(c),plan);assert.equal(await c.val(()=>document.querySelector('#note-undo').disabled),true);
  await c.click('#tools-btn');await c.click('#planning-mode');await screenshot(c,'planning-tools');await c.click('#tools-dialog [data-close]');
  await c.click('#wave-btn');
+ assert.equal(await restartVisible(),false);
  await waitFor(c,()=>__battle.shots.length>0);await c.click('#wave-btn');
  const paused=await state(c);assert.ok(paused.time>0);
+ assert.equal(await restartVisible(),true);
+ await c.click('#pause-restart');
+ assert.equal(await c.val(()=>document.activeElement.matches('#restart-dialog [data-i18n="maxtd.keepPlaying"]')),true);
+ await c.click('#restart-dialog .modal-buttons [data-close]');
+ assert.equal(await restartVisible(),true);assert.deepEqual(await state(c),paused);
  await c.click('[data-type="wall"]');await cell(c,2,0);await c.click('#note-undo');assert.deepEqual(await state(c),paused);
  await c.nav(url+'?lang=zh-CN&restore=battle');assert.deepEqual(await state(c),paused);await sleep(300);assert.deepEqual(await state(c),paused);
  assert.equal(await c.val(()=>document.querySelector('[data-speed="1"]').getAttribute('aria-pressed')),'true');
@@ -32,7 +40,10 @@ browser(async c=>{
  const saved=await c.val(()=>JSON.parse(localStorage.getItem('boopland-maxtd-battle-v1')).battle);assert.ok(saved.time>paused.time);assert.ok((await state(c)).time-saved.time<23);
  await c.click('#wave-btn');assert.equal(await c.val(()=>document.querySelector('#note-undo').disabled),true);
  report.checks.push('Continuous waves remain available; timed combat autosave advances; resuming clears economic undo history.');
- await restart(c);await c.size(390,844);await c.tap('[data-type="wall"]');await drag(c,[2,1],[10,1],true);
+ await c.size(390,844);await c.tap('#pause-restart');await c.tap('#confirm-restart');
+ assert.deepEqual(await state(c),initial);assert.equal(await restartVisible(),false);
+ report.checks.push('Pause-only restart defaults to keeping the game. Cancel preserves the paused state and touch confirmation starts a fresh game.');
+ await c.tap('[data-type="wall"]');await drag(c,[2,1],[10,1],true);
  assert.equal((await state(c)).buildings.length,15);await c.tap('#note-undo');assert.equal((await state(c)).buildings.length,6);
  await c.tap('[data-type="rifle"]');await cell(c,3,3,true);assert.equal((await state(c)).money,945);
  await screenshot(c,'touch-construction');report.checks.push('Touch drag fills all 9 cells; touch undo and troop placement work.');

@@ -111,6 +111,31 @@ const Grove=(()=>{
     for(let a=0;a<6;a++)oval(x+Math.cos(a*1.047)*r*.67,y+Math.sin(a*1.047)*r*.67,r*.62,r*.39,f,'#977e4f70',.6,a*1.047);
     oval(x,y,r*.43,r*.43,'#eaa84e','#a17946',.65)
   }
+  function windBand({start,end,force},point,clock){
+    const a=point(-179,start),b=point(179,end);
+    const strip=new Path2D();
+    strip.moveTo(a.x,a.y);strip.lineTo(point(179,start).x,a.y);
+    strip.lineTo(b.x,b.y);strip.lineTo(point(-179,end).x,b.y);strip.closePath();
+    paint(strip,grad(0,a.y,0,b.y,'#9cb58012','#92bda081','#9cb58012'),null);
+    // Keep the middle clear for the aiming dots. Read direction and strength
+    // from the chevrons even when reduced motion freezes the leaves.
+    for(const side of [-1,1]){
+      const p=point(side*110,(start+end)/2);
+      group(p.x,p.y,p.k,()=>{
+        c.scale(Math.sign(force),1);
+        path('M-54 1 Q-21 -4 6 0 M-37 9 Q-20 6 -8 8',null,'#fff9d3',3);
+        path('M-54 1 Q-21 -4 6 0 M-37 9 Q-20 6 -8 8',null,'#627d5e',1.5);
+        const phase=clock*2.4+side;
+        leaf(-21+7*Math.sin(phase),-4+3*Math.cos(phase),1.25+.25*Math.sin(phase),23,'#8faa59');
+        for(let i=0;i<Math.abs(force);i++){
+          group(11+i*14,0,1,()=>{
+            path('M0 -10 Q7 -5 11 0 L0 10',null,'#fff7d5',7);
+            path('M0 -10 Q7 -5 11 0 L0 10',null,'#466c55',4)
+          })
+        }
+      })
+    }
+  }
   function landscape(ctx,{w,h,s,point,top}){
     brush(ctx);seed=813;
     const u=Math.min(Math.max(w/600,.8),h/620,1.8),horizon=top+52*s;
@@ -217,5 +242,5 @@ const Grove=(()=>{
       }
     }
   }
-  return {brush,landscape,group,oval,path,star,sparkle,ball,nut,block,squirrel,leaf,flower};
+  return {brush,landscape,windBand,group,oval,path,star,sparkle,ball,nut,block,squirrel,leaf,flower};
 })();

@@ -265,8 +265,9 @@ function softPlay(factory) {
       hudKey = icon;
       withCanvas($('icon'), 40, 40, 3, () => game.icon(state));
     }
-    change('hint', state.end ? t('restart') : note ? t(note.key, note.values) : hint);
-    $('hint').style.color = note ? 'var(--ink)' : '';
+    const preview = move && game.preview?.(state, move);
+    change('hint', state.end ? t('restart') : preview || (note ? t(note.key, note.values) : hint));
+    $('hint').style.color = preview || note ? 'var(--ink)' : '';
     change('act', act);
     $('act').disabled = !!disabled || paused || !!state.end;
     canvas.style.cursor = state.end ? 'default' : 'pointer';

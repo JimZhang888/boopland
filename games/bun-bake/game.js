@@ -147,6 +147,17 @@ softPlay((ui) => {
       oval(((i * 129) % 310) - 156, ((i * 53) % 395) - 196, 1 + (i % 3) * 0.45, 1.1, '#ae7b4528');
   }
   const ready = (b) => b.h >= 3;
+  const hot = (b) => b.k < 5 && b.h >= 4;
+  const warms = (b, added) => b.k < 5 && (!added || Math.hypot(b.x - added.x, b.y - added.y) < 126 + b.r);
+  const price = (b) => 10 * 2 ** b.k * (b.k === 5 ? 3 : 1);
+  const batchValue = (group, auto = false) => {
+    const sum = group.reduce((n, b) => n + price(b), 0);
+    return auto ? sum / 2 : Math.round(sum * (1 + (group.length - 1) * 0.4));
+  };
+  function placement(s, x, y) {
+    const r = radii[s.cur] * 0.78;
+    return { x: clamp(x, 32 + r, 368 - r), y: clamp(y, 44 + r, 477 - r), r };
+  }
   const piece = (x, y, k, h = 0) => ({
     x,
     y,
@@ -175,24 +186,21 @@ softPlay((ui) => {
     };
   }
   function sell(s, group, auto = false) {
-    let total = 0;
+    const total = batchValue(group, auto);
     for (let b of group) {
-      total += 10 * 2 ** b.k * (b.k === 5 ? 3 : 1);
       s.out.push({ ...b, p: 0 });
       burst(b.x, b.y, '#f0b657', 13);
     }
     s.food = s.food.filter((b) => !group.includes(b));
-    total = auto ? total / 2 : Math.round(total * (1 + (group.length - 1) * 0.4));
     gain(total, group[0].x, group[0].y);
-    tell(auto ? 'jump' : 'batch', { n: group.length, v: total });
+    tell(auto ? (group.some(hot) ? 'jump' : 'full') : 'batch', { n: group.length, v: total });
     s.live = 0.001;
   }
   function heat(s, added) {
     s.combo = 0;
     s.live = 0.001;
     // Each placement heats a neighborhood. The button warms the entire tray.
-    for (let b of s.food)
-      if (b.k < 5 && (!added || Math.hypot(b.x - added.x, b.y - added.y) < 126 + b.r)) b.h++;
+    for (let b of s.food) if (warms(b, added)) b.h++;
     if (added) {
       s.food.push(added);
       s.turn++;
@@ -252,8 +260,8 @@ softPlay((ui) => {
         b.y = clamp(b.y, 44 + b.r, 477 - b.r);
       }
     if (s.live > 0.32) {
-      let hot = s.food.filter((b) => b.h >= 5);
-      if (hot.length) sell(s, hot, true);
+      let burnt = s.food.filter((b) => b.h >= 5);
+      if (burnt.length) sell(s, burnt, true);
       else if (s.food.length > 18) sell(s, [s.food[0]], true);
       else if (!s.out.length && s.live > 0.43) s.live = 0;
     }
@@ -270,24 +278,28 @@ softPlay((ui) => {
           local(x + i * 11, y - r + 3, 1, 0.2 * Math.sin(i + ui.time * 4), () =>
             path('M0 0q-6 -7 0 -13t0 -12', null, '#ba6c3d88', 1.7)
           );
-        star(x + r * 0.72, y - r * 0.73, 10 + Math.sin(ui.time * 4), h >= 4 ? '#ff8543' : '#ffda56');
+        if (!hot(b)) star(x + r * 0.72, y - r * 0.73, 11 + Math.sin(ui.time * 4), '#ffda56');
       } else
         for (let i = -1; i <= 1; i++)
-          oval(x + i * 8, y + r * 0.84, 3, 3, i + 1 < h ? '#fd9c42' : '#fff3d9', ink, 0.8);
+          oval(x + i * 10, y + r * 0.84, 4, 4, i + 1 < h ? '#ef8328' : '#fff3d9', ink, 1.2);
     }
     if (ui.aim && !s.live) {
       let { x, y } = ui.aim,
         b = target(s, x, y);
       if (b && ready(b)) oval(b.x, b.y, b.r + 4, b.r + 4, null, ink, 2);
       else {
-        let r = radii[s.cur] * 0.78;
-        x = clamp(x, 32 + r, 368 - r);
-        y = clamp(y, 44 + r, 477 - r);
+        const spot = placement(s, x, y);
         for (let c of s.food)
-          if (c.k !== 5 && Math.hypot(c.x - x, c.y - y) < 126 + c.r)
-            oval(c.x, c.y, c.r + 4, c.r + 4, '#ffb23011', '#be672c', 1.8);
-        fade(0.65, () => bread(x, y, s.cur, 0, r));
+          if (warms(c, spot))
+            oval(c.x, c.y, c.r + 4, c.r + 4, hot(c) ? '#eb462730' : '#ffb23011', hot(c) ? '#bb3928' : '#be672c', hot(c) ? 3.8 : 1.8);
+        fade(0.65, () => bread(spot.x, spot.y, s.cur, 0, spot.r));
       }
+    }
+    // Draw warnings last so a nearby pastry or a placement preview cannot hide them.
+    for (const b of s.food) if (hot(b)) {
+      let x = b.x + b.r * 0.65, y = b.y - b.r * 0.72;
+      oval(x, y, 14, 14, '#bb4025', '#fff7da', 2.5);
+      label('!', x, y, 21, '#fff9e0');
     }
     for (let b of s.out)
       fade((1 - b.p) * 2, () =>
@@ -309,8 +321,15 @@ softPlay((ui) => {
         sell(s, [b]);
         return;
       }
-      let r = radii[s.cur] * 0.78;
-      heat(s, piece(clamp(x, 32 + r, 368 - r), clamp(y, 44 + r, 477 - r), s.cur));
+      const spot = placement(s, x, y);
+      heat(s, piece(spot.x, spot.y, s.cur));
+    },
+    preview(s, { x, y }) {
+      if (s.live || x < 14 || x > 386 || y < 31 || y > 493) return '';
+      const b = target(s, x, y);
+      if (b && ready(b)) return t('single', { v: price(b) });
+      const spot = placement(s, x, y);
+      return s.food.some((c) => hot(c) && warms(c, spot)) ? t('risk') : t('near');
     },
     action(s) {
       if (s.live) return;
@@ -319,11 +338,11 @@ softPlay((ui) => {
       else heat(s);
     },
     hud(s) {
-      let n = s.food.filter(ready).length;
+      const group = s.food.filter(ready), n = group.length;
       return [
         t('next'),
         s.cur,
-        t(n ? 'gold' : 'hint'),
+        group.some(hot) ? t('urgent') : n ? t(n > 1 ? 'batchHint' : 'gold', { v: batchValue(group) }) : t('hint'),
         n ? t('serve', { n }) : t('heat'),
         !!s.live || !s.food.length
       ];

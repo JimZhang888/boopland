@@ -13,17 +13,18 @@
 <body>
   <link rel="stylesheet" href="../../assets/game-paper.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="h5.css?v=25cb9af95ffc">
+  <link rel="stylesheet" href="h5.css?v=175f1e064480">
   <script src="../../i18n.js" defer></script>
   <script src="engine.js?v=92eaf8d5ba98" defer></script>
-  <script src="art.js" defer></script>
-  <script src="i18n.js" defer></script>
-  <script src="app.js?v=4a4b4603c9b6" defer></script>
+  <script src="art.js?v=8eb21971de22" defer></script>
+  <script src="i18n.js?v=643c2b13d716" defer></script>
+  <script src="app.js?v=0c2772b24979" defer></script>
   <div class="app-shell">
     <header class="masthead">
       <a id="back-link" href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back">返回大厅</span></a>
       <h1 class="brand-title"><span class="brand-mark" aria-hidden="true"><i data-drawing="rifle"></i><i data-drawing="wall"></i></span><span data-i18n="maxtd.brand">纸上防线</span></h1>
       <nav class="header-actions" data-i18n-label="maxtd.menuAria">
+        <button id="pause-restart" data-icon="replay" data-i18n-title="maxtd.restart" data-i18n-label="maxtd.restart" aria-haspopup="dialog" aria-controls="restart-dialog" hidden><span data-i18n="maxtd.restart"></span></button>
         <button id="tools-btn" data-icon="tools" data-i18n-title="maxtd.tools" data-i18n-label="maxtd.tools"><span data-i18n="maxtd.tools"></span></button>
         <button id="help-btn" data-icon="book" data-i18n-title="maxtd.help" data-i18n-label="maxtd.help"><span data-i18n="maxtd.help"></span></button>
         <button id="records-btn" data-icon="trophy" data-i18n-title="maxtd.records" data-i18n-label="maxtd.records"><span data-i18n="maxtd.records"></span></button>
@@ -97,12 +98,18 @@
     <div class="dialog-head"><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
     <button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button></div><span class="tiny-label" data-i18n="maxtd.recordsEyebrow"></span><h2 data-i18n="maxtd.recordsTitle"></h2>
     <div class="record-hero"><span data-icon="trophy"></span><strong id="record-best">00</strong><span data-i18n="maxtd.bestCleared"></span></div><div id="records-list"></div><p class="record-local"></p>
-    <button id="new-game-btn" class="secondary-button full-width" data-icon="restart"><span data-i18n="maxtd.restart"></span></button>
+    <button id="new-game-btn" class="secondary-button full-width" data-icon="replay"><span data-i18n="maxtd.restart"></span></button>
   </dialog>
-  <dialog id="restart-dialog" class="modal restart-modal">
+  <dialog id="restart-dialog" class="modal restart-modal" aria-labelledby="restart-title" aria-describedby="restart-body">
     <div class="dialog-head"><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
-    <button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button></div><span class="tiny-label" data-i18n="maxtd.restartEyebrow"></span><h2 data-i18n="maxtd.restartTitle"></h2><p data-i18n="maxtd.restartBody"></p>
-    <div class="modal-buttons"><button class="secondary-button" data-close data-i18n="maxtd.keepPlaying"></button><button id="confirm-restart" class="primary-button"><span data-i18n="maxtd.restart"></span><span data-icon="restart"></span></button></div>
+    <button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button></div>
+    <span class="tiny-label" data-i18n="maxtd.restartEyebrow"></span>
+    <h2 id="restart-title" data-i18n="maxtd.restartTitle"></h2>
+    <p id="restart-body" data-i18n="maxtd.restartBody"></p>
+    <div class="modal-buttons">
+      <button class="primary-button" data-close autofocus data-i18n="maxtd.keepPlaying"></button>
+      <button id="confirm-restart" class="secondary-button" data-icon="replay"><span data-i18n="maxtd.restart"></span></button>
+    </div>
   </dialog>
   <dialog id="gameover-dialog" class="modal gameover-modal">
     <div class="dialog-head"><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>

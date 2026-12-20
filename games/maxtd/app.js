@@ -188,6 +188,7 @@
   };
   $('planning-mode').addEventListener('change', e => { game.autoWaves = !e.target.checked; saveBattle(); updateUI(true); });
   $('records-btn').addEventListener('click', () => { renderRecords(); openDialog('records-dialog'); });
+  $('pause-restart').addEventListener('click', () => openDialog('restart-dialog'));
   $('new-game-btn').addEventListener('click', () => { $('records-dialog').close(); openDialog('restart-dialog'); });
   $('confirm-restart').addEventListener('click', restart);
   $('play-again-btn').addEventListener('click', restart);
@@ -321,6 +322,7 @@
     if (game.tactical && game.status==='prep' && game.wave>=2) status.textContent=plus(game.formation(game.wave+1));
     status.className = 'status-pill' + (game.status === 'wave' ? ' fighting' : game.status === 'over' ? ' ended' : '');
     if (paused) { clearTimeout(bannerTimer); $('wave-banner').hidden = true; }
+    $('pause-restart').hidden = !paused;
     const waveBtn = $('wave-btn'), waveLabel = $('wave-button-label');
     waveLabel.textContent = tr(game.status === 'over' ? 'playAgain' : game.status === 'prep' ? 'startWave' : paused ? 'resume' : 'pauseBattle', { wave: game.wave + 1 });
     waveBtn.querySelector('span:first-child').innerHTML = Art.icon(game.status === 'wave' && !paused ? 'pause' : game.status === 'over' ? 'restart' : 'play');

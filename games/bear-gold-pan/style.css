@@ -151,6 +151,8 @@ main {
 }
 #pan {
   position: absolute;
+  max-width: 100%;
+  max-height: 100%;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -312,8 +314,36 @@ strong {
   border-color: #c68f48;
   box-shadow: 0 2px 0 #c68f48;
 }
+#quality,
+#grade {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: 12px 0 0;
+  color: #326044;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  background: #e4eedc;
+  border-radius: 9px 13px 10px 12px;
+  padding: 5px 10px;
+}
+#quality span,
+#grade span {
+  color: #854617;
+  font-weight: 600;
+}
+#grade {
+  margin: 0 0 10px;
+}
+#quality.master,
+#grade.master {
+  background: #f9e7b5;
+}
 .finds {
-  margin: 22px auto 0;
+  margin: 12px auto 0;
   justify-content: space-evenly;
   gap: 3px;
 }
@@ -620,6 +650,12 @@ dialog::backdrop {
   }
 }
 @media (max-height: 710px), (max-width: 359px) {
+  #quality,
+  #grade {
+    padding: 3px 6px;
+    margin: 5px 0;
+    font-size: 13px;
+  }
   .topline {
     padding: 0;
     gap: 4px;
@@ -661,6 +697,14 @@ dialog::backdrop {
   }
 }
 @media (max-height: 520px) {
+  #quality,
+  #grade {
+    font-size: 12px;
+    margin: 3px 0;
+    padding-block: 2px;
+  }
+  .topline { padding-bottom: 3px; }
+  #play .prompt { min-height: 39px; }
   #shell {
     padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
   }

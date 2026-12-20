@@ -85,7 +85,29 @@ softPlay((ui) => {
       star(0, -49, 6, '#fc8b62');
     }
   }
-  function cat(x, y, k, r, a = 0, s = 1, eyes = 0) {
+  function paws(k, reach) {
+    const [light, fur, stripe, edge] = coats[k];
+    oval(0, 11, 5 * reach, 8 * reach, '#833e34', ink, 1.6);
+    oval(0, 15, 3.4 * reach, 2.6 * reach, '#f6a294');
+    for (const side of [-1, 1]) {
+      local(0, 0, side, 0, () => {
+        const x = 20 + reach * 47, y = 36 - reach * 22;
+        const limb = 'M17 35 Q36 35 ' + x + ' ' + y;
+        path(limb, null, edge, 21);
+        path(limb, null, grad(11, 41, fur, light), 18);
+        local(x, y, 1, -0.5 * reach, () => {
+          oval(0, 0, 13, 14, light, edge, 1.7);
+          oval(0, 3, 6, 5, '#e99989');
+          for (let i = -1; i <= 1; i++) oval(6 * i, -7 + 2 * Math.abs(i), 2.4, 3, '#e99989');
+          if (reach > 0.45) {
+            line(16, -4, 25, -8, stripe, 2.7);
+            line(17, 3, 26, 5, stripe, 2.7);
+          }
+        });
+      }, 1);
+    }
+  }
+  function cat(x, y, k, r, a = 0, s = 1, eyes = 0, reach = 0) {
     local(
       x,
       y,
@@ -97,6 +119,7 @@ softPlay((ui) => {
         path('M29 30 Q60 29 50 ' + (-3 + tip), null, coats[k][1], 11);
         oval(51, -2 + tip, 5.7, 6, coats[k][2]);
         sprite('cat' + k + eyes, 0, 0, 106, 138, () => kitten(k, eyes), k === 4 ? 5 : 3);
+        if (reach > 0.05) paws(k, reach);
       },
       r / 45 / s
     );
@@ -154,6 +177,7 @@ softPlay((ui) => {
   }
   function stretch(s, b) {
     if (!b) return;
+    b.reach = 0.9;
     b.sq = 0.31;
     b.vy = -88;
     burst(b.x, b.y, '#fbad75');
@@ -163,8 +187,8 @@ softPlay((ui) => {
           dy = p.y - b.y,
           d = Math.hypot(dx, dy);
         let f = clamp(1 - d / 210, 0, 1);
-        p.vx += Math.sign(dx || 1) * 340 * f;
-        p.vy -= 245 * f;
+        p.vx += Math.sign(dx || 1) * 445 * f;
+        p.vy -= 280 * f;
         p.spin = dx * 0.025;
       }
   }
@@ -216,6 +240,7 @@ softPlay((ui) => {
     s.live += dt;
     for (let b of s.cats) {
       b.age += dt;
+      if (b.reach) b.reach = Math.max(0, b.reach - dt);
       b.sleep = Math.max(0, (b.sleep || 0) - dt);
       b.sq *= 0.87;
       b.vy += 1230 * dt;
@@ -277,13 +302,33 @@ softPlay((ui) => {
       s.live = 0;
       return;
     }
-    if (!s.victory && s.live > 0.46 && (s.live >= 1.9 || s.cats.every((b) => Math.hypot(b.vx, b.vy) < 31))) {
+    if (!s.victory && s.live > 0.46 && !s.cats.some((b) => b.reach) &&
+        (s.live >= 1.9 || s.cats.every((b) => Math.hypot(b.vx, b.vy) < 31))) {
       s.live = 0;
       for (let b of s.cats) {
         b.vx = b.vy = b.spin = b.sq = 0;
         b.a = clamp(b.a, -0.28, 0.28);
       }
       if (s.cats.some((b) => b.y - radius[b.k] < 108)) s.end = 'full';
+      if (s.beforeStretch) {
+        // A tightly packed pile can spring right back. Do not spend a charge for that.
+        const unchanged = s.beforeStretch.length === s.cats.length &&
+          s.cats.every((b, i) => Math.hypot(b.x - s.beforeStretch[i].x, b.y - s.beforeStretch[i].y) < 5);
+        s.beforeStretch = null;
+        if (unchanged) {
+          s.energy = 4;
+          tell('tight', {}, 2.4);
+          return;
+        }
+        // Use the real collision radii to suggest a landing for the next cat.
+        let gap = aim(s, 200);
+        for (let x = 60; x <= 340; x += 3) {
+          const landing = aim(s, x);
+          if (landing.y > gap.y) gap = landing;
+        }
+        s.gap = gap.x;
+        if (!s.combo) tell('gap', {}, 2.2);
+      }
     }
   }
   function aim(s, x) {
@@ -302,16 +347,22 @@ softPlay((ui) => {
       line(30, 108, 370, 108, '#c88169aa', 1.6, [6, 6]);
       for (let x of [23, 377]) oval(x, 108, 3, 3, '#c88169');
       if ((!s.live || (s.live >= 0.45 && !s.cats.some((b) => b.y - radius[b.k] < 108))) && !s.end) {
-        let { x, y } = aim(s, ui.aim?.x ?? 174),
+        let { x, y } = aim(s, ui.aim?.x ?? s.gap ?? 174),
           r = radius[s.cur];
-        line(x, 60 + r, x, y, '#b28a59', 2, [3, 8]);
-        oval(x, y, r, r, '#fff6cf4d', '#ad905d99');
+        const suggest = !!s.gap && !ui.aim;
+        line(x, 60 + r, x, y, suggest ? '#407658' : '#b28a59', 2, [3, 8]);
+        oval(x, y, r, r, suggest ? '#feffce81' : '#fff6cf4d', suggest ? '#407658' : '#ad905d99', suggest ? 2.6 : 1.4);
+        if (suggest) path('M' + (x - 8) + ' ' + (y - 3) + 'l8 8 8 -8', null, '#407658', 3.4);
         cat(x, 52 + Math.sin(ui.time * 2) * 2, s.cur, r, 0.06 * Math.sin(ui.time * 2), 0.97);
       }
     }
-    for (let b of s.cats) {
+    // Keep the outstretched paws visible in front of the cats being nudged.
+    const stretching = s.cats.find((b) => b.reach);
+    const order = stretching ? s.cats.filter((c) => c !== stretching).concat(stretching) : s.cats;
+    for (let b of order) {
       let r = radius[b.k],
         blink = Math.sin(ui.time * 2 + b.x) > 0.99;
+      const reach = b.reach ? (ui.reduced ? 0.85 : Math.min(1, (0.9 - b.reach) * 5, b.reach * 3.6)) : 0;
       if (b.y + r > floor - 9) oval(b.x, floor + 3, r, 6, '#52423338');
       cat(
         b.x,
@@ -319,10 +370,11 @@ softPlay((ui) => {
         b.k,
         r,
         b.a,
-        1 + b.sq + 0.012 * Math.sin(ui.time * 2 + b.x),
-        b.sleep || blink || s.victory ? 1 : b.vy > 140 ? 2 : 0
+        1 + b.sq + reach * 0.12 + 0.012 * Math.sin(ui.time * 2 + b.x),
+        reach || b.sleep || blink || s.victory ? 1 : b.vy > 140 ? 2 : 0,
+        reach
       );
-      if (b.sleep || s.victory) label('z', b.x + r * 0.62, b.y - r, 18, '#735139', true);
+      if (!reach && (b.sleep || s.victory)) label('z', b.x + r * 0.62, b.y - r, 18, '#735139', true);
     }
   }
   return {
@@ -335,6 +387,8 @@ softPlay((ui) => {
     tap(s, x) {
       if ((s.live && s.live < 0.45) || s.victory || s.cats.some((b) => b.y - radius[b.k] < 108)) return;
       s.cats.push(make(aim(s, x).x, 52, s.cur));
+      s.gap = null;
+      s.beforeStretch = null;
       s.live = 0.001;
       s.combo = 0;
       s.turn++;
@@ -347,16 +401,16 @@ softPlay((ui) => {
       if (s.live || s.energy < 4) return;
       s.energy = 0;
       s.combo = 0;
-      stretch(
-        s,
-        s.cats.reduce((a, b) => (a.y > b.y ? a : b))
-      );
+      s.beforeStretch = s.cats.map(({ x, y }) => ({ x, y }));
+      tell('push', {}, 1.2);
+      const leverage = (b) => b.y - Math.abs(b.x - 200) * 0.6;
+      stretch(s, s.cats.reduce((a, b) => leverage(a) > leverage(b) ? a : b));
       s.live = 0.001;
     },
     hud: (s) => [
       s.end ? String(s.turn) : t('next'),
       s.end ? 5 : s.next,
-      t('hint'),
+      t(s.energy === 4 && s.turn > 0 ? 'ready' : 'hint'),
       t('stretch') + ' ' + s.energy + '/4',
       !!s.live || s.energy < 4
     ],

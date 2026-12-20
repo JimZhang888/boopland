@@ -15,6 +15,7 @@ function play(i, seed = 83) {
     (factory) => {
       game = factory({
         rand,
+        t: (key) => key,
         clamp: (v, a, b) => Math.min(b, Math.max(a, v)),
         collect(k) {
           const prev = found;
@@ -196,6 +197,88 @@ test('near heat, simultaneous serving, automatic ejection and cake', () => {
   p.settle();
   assert.equal(s.food[0].k, 5);
   assert.equal(s.food.length, 1);
+});
+
+test('A wake stops the shaft, a bypass is rewarded once and collateral blasts leave sleeping moles alone', () => {
+  const hit = play(2), s = hit.state;
+  delete s.wakes; // Existing saves predate both counters.
+  assert.equal(hit.game.preview(s, { x: 40, y: 476 }), 'danger');
+  hit.tap(40, 476);
+  assert.equal(s.wakes, 1);
+  assert.equal(s.score, 2);
+  assert.equal(s.charge, 1);
+  assert.equal(s.depth, 1);
+  assert.equal(s.a[12], 0);
+  assert.equal(hit.found & (1 << 7), 0);
+  const safe = play(2), control = play(2);
+  delete safe.state.safe;
+  control.state.a[6] = 0;
+  for (const p of [safe, control]) {
+    p.state.a.fill(0, 24);
+    assert.equal(p.game.preview(p.state, { x: 168, y: 153 }), '');
+    p.tap(168, 153);
+    assert.equal(p.state.wakes, 0);
+  }
+  assert.equal(safe.state.safe, 1);
+  assert.equal(safe.state.score, control.state.score + 70);
+  assert(safe.found & (1 << 7));
+  safe.action();
+  assert.equal(safe.state.safe, 1);
+  const drill = play(2);
+  drill.state.a.fill(0);
+  drill.state.a[1] = 4;
+  drill.state.a[13] = 7;
+  assert.equal(drill.game.preview(drill.state, { x: 104, y: 86 }), 'danger');
+  drill.tap(104, 86);
+  assert.equal(drill.state.wakes, 1);
+  assert.equal(drill.state.depth, 2);
+  const bomb = play(2);
+  bomb.state.a[1] = 3;
+  bomb.tap(104, 86);
+  assert.equal(bomb.state.wakes, 0);
+});
+
+test('Stretch opens the pile, suggests a real landing and charges again on four drops', () => {
+  const p = play(0), s = p.state;
+  const x = s.cats[3].x;
+  p.game.action(s);
+  assert(s.cats.some((c) => c.reach > 0));
+  p.settle();
+  assert(s.cats[3].x > x);
+  assert(s.gap > 0 && s.gap < 400);
+  assert.equal(s.energy, 0);
+  p.tap(s.gap, 320);
+  assert.equal(s.gap, null);
+  for (const x of [110, 210, 290]) p.tap(x, 320);
+  assert.equal(s.energy, 4);
+});
+
+test('Stretching with no room left to move keeps the charge', () => {
+  const p = play(0), s = p.state;
+  s.cats = [s.cats[0], s.cats[3]];
+  s.cats[0].x = 70;
+  s.cats[1].x = 319;
+  p.action();
+  assert.equal(s.energy, 4);
+  assert.equal(s.beforeStretch, null);
+  assert.equal(s.score, 0);
+});
+
+test('Ready bread waits indefinitely. A nearby placement changes a full-price sale into a half-price pop', () => {
+  for (const takeOut of [true, false]) {
+    const p = play(4), s = p.state;
+    p.action();
+    assert.equal(p.game.hud(s)[2], 'gold');
+    assert.equal(p.settle(), 0);
+    p.tap(325, 96);
+    assert.equal(p.game.hud(s)[2], 'urgent');
+    assert.equal(p.game.preview(s, { x: 193, y: 91 }), 'risk');
+    assert.equal(p.game.preview(s, { x: 50, y: 435 }), 'near');
+    assert.equal(p.game.preview(s, { x: 270, y: 162 }), 'single');
+    if (takeOut) p.action();
+    else p.tap(193, 91);
+    assert.equal(s.score, takeOut ? 40 : 20);
+  }
 });
 
 test('a party cake is reachable with normal placements alone', () => {

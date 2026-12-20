@@ -104,7 +104,7 @@
     paint();
   }
   function paint() {
-    if (world.h) draw(canvas, world, p, state.zone, pieces, flow, clock);
+    if (world.h) draw(canvas, world, p, state.zone, pieces, flow, clock, finger);
   }
   function picture(id, width = 94) {
     const el = document.createElement('canvas');
@@ -128,17 +128,33 @@
     rough: 'M16 5v14m0 7v1'
   };
   function hint() {
-    if (p.water < 14) return 'dry';
+    if (p.water <= Prospect.lowWater) return 'dry';
+    if (finger) {
+      if (finger.r >= Prospect.band(state.zone).outer) return 'rough';
+      if (!Prospect.onTarget(p, state.zone, finger.r)) return 'wider';
+      return 'nice';
+    }
     if (flow.pour > 0.28) return 'full';
-    if (finger && finger.rough) return 'rough';
-    if (finger && finger.gentle && flow.spill > 0.19) return 'nice';
     if (p.loose >= 8) return 'tip';
     if (p.clean >= 72) return 'last';
     if ((state.zone === 1 || p.clean > 2) && p.loose < 3) return 'shake';
     return 'start';
   }
 
+  // Rounding up could show a reached goal while the actual award is one star lower.
+  function quality(done, force) {
+    const el = $(done ? '#grade' : '#quality');
+    const n = Math.floor(p.finesse);
+    if (!force && el.dataset.value === String(n)) return;
+    el.dataset.value = n;
+    const grade = Prospect.rating(p);
+    el.querySelector('b').textContent = t('quality', { n });
+    el.querySelector('span').textContent = grade === 3 ? t('master') :
+      t('target', { n: Prospect.goals[grade - 1], stars: '★'.repeat(grade + 1) });
+    el.classList.toggle('master', grade === 3);
+  }
   function meters(force = false) {
+    quality(false, force);
     const k = hint();
     if (k !== lastHint || force) {
       $('.prompt path').setAttribute('d', signs[k] || signs.start);
@@ -153,7 +169,7 @@
     $('.track i').style.width = p.clean + p.loose + '%';
     $('.track em').style.width = p.clean + '%';
     $('#fill').style.setProperty('--amount', p.water + '%');
-    $('#fill').classList.toggle('low', p.water < 14);
+    $('#fill').classList.toggle('low', p.water <= Prospect.lowWater);
     $('#fill').setAttribute('aria-label', t('fill') + ' ' + Math.ceil(p.water) + '%');
   }
   function displayFinds() {
@@ -188,6 +204,7 @@
       meters(true);
       displayFinds();
     } else {
+      quality(true, true);
       const earned = pieces.reduce((sum, f) => sum + f.gold, p.bonus);
       $('.prize small').textContent =
         stars(Prospect.rating(p)) + ' · ' + t(p.novel ? 'new' : p.best ? 'record' : 'found');
@@ -248,9 +265,7 @@
   function step(distance, arc, reversal, seconds) {
     const r = finger.r;
     const res = wash(state, pieces, distance, arc, r, reversal, seconds);
-    finger.gentle = res.gentle;
-    finger.rough = r > (state.zone === 4 ? 0.94 : 1.06);
-    flow.rough = finger.rough;
+    flow.rough = r >= Prospect.band(state.zone).outer;
     flow.energy = clamp(flow.energy + distance * 0.66);
     if (res.spill > 0) {
       flow.spill = clamp(flow.spill + res.spill * (r > 0.61 ? 0.25 : 0.032));
@@ -317,7 +332,10 @@
     flow.spill = 0;
     if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     if (dirty) save();
-    if (p.clean < 100) meters();
+    if (p.clean < 100) {
+      meters();
+      paint();
+    }
   }
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release;
   function animate(now) {

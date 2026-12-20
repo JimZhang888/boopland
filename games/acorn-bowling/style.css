@@ -4,7 +4,7 @@ main{position:relative;height:100vh;height:100dvh;min-height:300px;--pad:max(10p
 main:after{content:"";position:absolute;inset:0;background:url(../../assets/game-grain.svg);pointer-events:none;opacity:.8;z-index:2}
 main>canvas{position:absolute;width:100%;height:100%;inset:0}
 #field{touch-action:none;cursor:crosshair}
-#field:focus-visible{outline-offset:-4px}
+#field:focus-visible{outline:2px solid #376449;outline-offset:-4px}
 header,footer,#status,#cue,#message{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
 header,footer{pointer-events:none;justify-content:space-between;width:min(100% - 20px,900px);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);gap:4px}
 header{top:var(--pad)}
@@ -27,7 +27,7 @@ svg{width:23px;height:23px;stroke:currentColor;stroke-linejoin:round;stroke-line
 #points{color:#9e4826}
 
 #cue,#message{pointer-events:none;font-weight:700;line-height:1.2;text-align:center}
-#cue{bottom:calc(var(--foot) + 57px);width:max-content;max-width:96%;font-size:16px;color:#744725;text-shadow:0 1px 1px #fff6d7,0 -1px 2px #fff6d7}
+#cue{bottom:calc(var(--foot) + 57px);width:max-content;max-width:96%;text-wrap:balance;font-size:16px;color:#744725;text-shadow:0 1px 1px #fff6d7,0 -1px 2px #fff6d7}
 #message{top:50%;font:700 clamp(26px,5vw,48px) var(--paper-title);color:#a64122;text-shadow:0 3px #fff7d8,1px 0 3px #fff7d8,-2px -2px 2px #fff7d8;max-width:98%;white-space:normal}
 #message:not(:empty){animation:pop .35s ease-out}
 @keyframes pop{from{opacity:.2;transform:translateX(-50%) scale(.65) rotate(-8deg)}65%{transform:translateX(-50%) scale(1.1) rotate(4deg)}}
@@ -61,6 +61,7 @@ p{margin:.65em auto;font-weight:500}
  header button{padding:0 6px;font-size:13px}
  #curves button{min-width:39px}
  #status{font-size:13px;gap:7px}
+ #cue{font-size:13px}
  #objective{padding:0 7px}
  .grid{gap:3px}
  dialog.paper-panel{padding:14px 10px}
@@ -76,11 +77,16 @@ p{margin:.65em auto;font-weight:500}
  #status svg{display:none}
  #objective{border:0;padding:0}
  #curves{position:absolute;right:env(safe-area-inset-right);bottom:49px;flex-direction:row;flex-wrap:wrap;width:108px}
- #cue{bottom:var(--foot);max-width:48%;font-size:13px}
+ #cue{bottom:var(--foot);max-width:calc(100% - 128px);font-size:13px}
  #badge{width:120px}
  #heading{margin:0 24px 6px;font-size:22px}
  dialog.paper-panel{padding:12px}
  #actions{margin-top:8px}
+}
+@media(max-height:370px) and (min-aspect-ratio:13/10){
+ dialog:has(.table) #badge{display:none}
+ .table{margin:12px 0 6px}
+ .grid button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 

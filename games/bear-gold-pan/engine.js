@@ -64,7 +64,7 @@
       v: 1,
       zone: 0,
       visits: Array(5).fill(0),
-      pans: [],
+      pans: Array(thresholds.length).fill(null),
       grams: 0,
       stars: Array(18).fill(0),
       shelf: Array(18).fill(null),
@@ -126,8 +126,18 @@
     return s;
   }
 
+  const goals = [45, 80], lowWater = 14;
+  const bands = [
+    { slope: 0.52, rough: 1.02, inner: 0.62, outer: 1.0575 },
+    { slope: 0.46, rough: 0.90, inner: 0.56, outer: 0.9375 }
+  ];
+  const band = (z) => bands[z === 4 ? 1 : 0];
+  function onTarget(p, z, radius) {
+    const { inner, outer } = band(z);
+    return p.water > lowWater && radius > inner && radius < outer;
+  }
   function rating(p) {
-    return p.finesse >= 80 ? 3 : p.finesse >= 45 ? 2 : 1;
+    return p.finesse >= goals[1] ? 3 : p.finesse >= goals[0] ? 2 : 1;
   }
   function finish(s, p, pieces) {
     p.clean = 100;
@@ -155,17 +165,18 @@
     if (p.clean >= 100 || p.water <= 0) return result;
     const before = p.clean;
     const layer = before < 35 ? 0 : before < 72 ? 1 : 2;
-    const slope = clamp((radius - (z === 4 ? 0.46 : 0.52)) * 3.2);
+    const range = band(z);
+    const slope = clamp((radius - range.slope) * 3.2);
     const strength = layers[z][layer] * (0.64 + 0.36 * clamp(p.water / 30));
     const spin = Math.min(arc, distance * 3);
     const contact = 1 - 0.69 * clamp((radius - 0.72) * 3.5);
     const agitation =
       contact * (distance * 4.4 + spin * 1.85 + (reversal ? (z === 1 ? 10 : 4.6) : 0)) * strength;
     p.loose = Math.min(100 - p.clean, 38, p.loose + agitation);
-    const rough = clamp((radius - (z === 4 ? 0.9 : 1.02)) * 4);
+    const rough = clamp((radius - range.rough) * 4);
     const effort = 1.9 * distance + spin * 0.79 + slope * (distance * 3.2 + seconds * 27);
     result.spill = Math.min(p.loose, effort, p.water * 4);
-    result.gentle = slope > 0.32 && rough < 0.15 && p.water > 14;
+    result.gentle = onTarget(p, z, radius);
     if (result.gentle) p.finesse = Math.min(100, p.finesse + result.spill);
     p.clean += result.spill;
     p.loose -= result.spill;
@@ -181,7 +192,8 @@
     if (p.clean >= 99) finish(state, p, pieces);
     return result;
   }
-  const api = { random, thresholds, fresh, finds, initial, total, restore, unlocked, wash, clamp, rating };
+  const api = { random, thresholds, fresh, finds, initial, total, restore, unlocked, wash, clamp,
+    rating, goals, lowWater, band, onTarget };
   if (typeof module === 'object') module.exports = api;
   else root.Prospect = api;
 })(globalThis);

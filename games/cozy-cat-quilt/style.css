@@ -146,5 +146,43 @@ dialog::backdrop{background:#47362155}
   #actions{gap:7px}
   #actions .wide{font-size:14px;padding:9px 11px}
 }
-#hint[data-release]{position:relative;color:transparent}
-#hint[data-release]::after{content:attr(data-release);position:absolute;inset:0;color:var(--leaf);font-weight:600}
+/* Reserve the same space while dragging, including long translations. */
+.note{display:grid;gap:7px;justify-items:center;align-items:center}
+#hint{min-height:3em;display:grid;place-items:center;line-height:1.4}
+#hint[data-tone=warm]{color:var(--leaf);font-weight:600}
+#hint[data-tone=cold]{color:#386783;font-weight:600}
+#hint[data-tone=alert]{color:#9e502b;font-weight:600}
+#modes,#watch{display:flex;align-items:center;min-height:46px;font-weight:600;font-size:clamp(14px,3.8vw,16px)}
+#modes{border:1px solid var(--hair);border-radius:26px;background:#fcf7e9;padding:2px}
+#modes button{background:transparent;border:1px solid transparent;box-shadow:none;border-radius:25px;min-height:44px;padding:5px clamp(10px,3vw,20px)}
+#modes [aria-pressed=true]{background:#e1ebd8;border-color:#a8b89a;color:#3c624e}
+#watch{gap:10px;width:min(100%,370px);color:var(--leaf);font-variant-numeric:tabular-nums}
+.track{flex:1;height:9px;box-shadow:inset 0 1px 2px #814a261a;border:1px solid var(--hair);background:#eee1c8;border-radius:6px}
+#elapsed{display:block;height:100%;background:#749a80;border-radius:6px;position:relative}
+#elapsed::after{position:absolute;content:"";right:-6px;top:-3px;width:11px;height:11px;background:#fff2b8;border:1px solid #b58b47;border-radius:50%}
+#goodnight{margin:0}
+#score{font-weight:600;font-variant-numeric:tabular-nums;font-size:clamp(14px,3.7vw,17px)}
+#stars{color:#da8a29;letter-spacing:2px}
+.won #hint{min-height:0;font-size:14px}
+#pause{background:#fff1cf;border-color:#d7b476;color:#975e32}
+@media(max-height:680px), (min-aspect-ratio:6/5){
+  .note{gap:3px;padding:0}
+  #modes button{padding-inline:9px}
+  #modes,#watch{font-size:14px}
+  #hint{min-height:4.2em}
+}
+@media(min-aspect-ratio:6/5) and (max-height:530px){
+  main{row-gap:5px}
+  #goodnight{font-size:19px}
+  #score,.won #hint{font-size:13px}
+  #watch{min-height:32px}
+  #modes button{padding:3px 7px}
+  #hint{min-height:3.9em;font-size:14px;line-height:1.3}
+  footer{gap:8px}
+}
+@media(max-width:360px){
+  footer{gap:8px}
+  .wide{font-size:14px;padding-inline:12px}
+}
+#content button.resume{margin-bottom:16px}
+#photos .rating{color:#ae6817;letter-spacing:.08em}

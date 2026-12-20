@@ -1,7 +1,33 @@
 // node --test games/bear-gold-pan/engine.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { initial, restore, fresh, finds, wash, unlocked, total, random } = require('./engine.js');
+const { initial, restore, fresh, finds, wash, unlocked, total, random, band, rating, lowWater } = require('./engine.js');
+
+test('Green ring matches the angle bonus at every site, including low water and both star thresholds', () => {
+  for (let z = 0; z < 5; z++) {
+    const { inner, outer } = band(z);
+    for (const radius of [inner - 0.01, (inner + outer) / 2, outer + 0.01]) {
+      const s = initial();
+      s.zone = z;
+      const p = (s.pans[z] = fresh(s, z));
+      const pieces = finds(p);
+      const result = wash(s, pieces, 0.2, 0.25, radius, false, 0.05);
+      assert(result.spill > 0);
+      assert.equal(p.finesse, radius > inner && radius < outer ? result.spill : 0);
+      p.water = lowWater;
+      const before = p.finesse;
+      wash(s, pieces, 0.2, 0.25, radius, false, 0.05);
+      assert.equal(p.finesse, before);
+    }
+  }
+  for (const [finesse, stars] of [[0, 1], [44.99, 1], [45, 2], [79.99, 2], [80, 3], [100, 3]]) {
+    assert.equal(rating({ finesse }), stars);
+  }
+  const s = initial();
+  steps(s, 220, 0.2, 0.25, 0.8, false, 0.015);
+  assert.equal(s.pans[0].clean, 100);
+  assert.deepEqual(restore(JSON.parse(JSON.stringify(s))), s);
+});
 
 function steps(s, count, ...args) {
   const p = s.pans[s.zone],

@@ -28,7 +28,7 @@ softPlay((ui) => {
     ['#b7dce2', '#799db0', '#486080'],
     ['#eda271', '#b0594b', '#783943']
   ];
-  function treasure(k) {
+  function treasure(k, awake = false) {
     if (k === 1 || k === 8) {
       for (let i of [-1, 1, 0])
         local(i * 10, 7, i ? 0.65 : 1, i * 0.59, () => {
@@ -82,11 +82,15 @@ softPlay((ui) => {
       oval(0, 2, 20, 17, grad(-15, 19, '#a5836d', '#604c47'), ink, 2);
       oval(0, 9, 16, 9, '#fff0d4');
       for (let x of [-9, 9]) {
-        path('M' + (x - 4) + ' 0q4 5 8 0', null, '#412f28', 2);
+        if (awake) {
+          oval(x, -2, 4.5, 5.8, '#fff8dc', '#412f28', 1);
+          oval(x, -2, 2.5, 3, '#412f28');
+        } else path('M' + (x - 4) + ' 0q4 5 8 0', null, '#412f28', 2);
         oval(x, 16, 7, 4, '#ffe3c7', ink);
       }
       oval(0, 5, 6, 4, '#ee958a', ink);
-      label('z', 16, -16, 15, ink, true);
+      if (awake) oval(0, 12, 3, 3, '#733c31');
+      label(awake ? '!' : 'z', 16, -16, awake ? 23 : 17, awake ? '#be4825' : ink, true);
     }
   }
   function pick() {
@@ -116,16 +120,35 @@ softPlay((ui) => {
     let j = rand(5);
     if (n % 3 === 1) r[j] = r[j + 1] = 1;
     if (n % 5 === 0) r[rand(6)] = [2, 5, 6, 3][layer(n)];
+    // A burrow changes lanes every five metres. No permanent safe column.
+    if (n % 5 === 3) r[Math.floor(n / 5) % 6] = 7;
     if (n % 100 === 0) r.fill(8);
     return r;
   }
   function init() {
     let a = [0, 1, 1, 3, 0, 2, 7, 0, 4, 0, 1, 1, 0, 5, 0, 3, 0, 0, 1, 1, 6, 0, 0, 4];
     for (let j = 5; j <= 7; j++) a.push(...row(j));
-    return { score: 0, a, top: 1, depth: 0, charge: 0, waves: [], wait: 0, pop: [], slide: 0, chain: 0 };
+    // Keep the opening drill a reliable demonstration of a safe detour.
+    for (let i = 26; i < 42; i += 6) if (a[i] === 7) a[i] = 1;
+    return { score: 0, a, top: 1, depth: 0, charge: 0, waves: [], wait: 0, pop: [], slide: 0, chain: 0, safe: 0, wakes: 0 };
+  }
+  // Use the same shaft for the held preview and the actual dig, including drills.
+  function shaft(s, x, y) {
+    const cells = [];
+    if (x < 8 || x >= 392 || y < 53 || y > 509) return cells;
+    let drill = false;
+    for (let i = Math.floor((x - 8) / 64); i < 42; i += 6) {
+      if (s.a[i] < 0) continue;
+      if (!drill && cells.length && Y(i) > y + 32.5) break;
+      cells.push(i);
+      if (s.a[i] === 7) break;
+      if (s.a[i] === 4) drill = true;
+    }
+    return cells;
   }
   function start(s, waves, quake = false) {
     s.quake = quake;
+    s.woke = false;
     s.waves = waves;
     s.chain = 0;
     s.wait = 0.01;
@@ -137,7 +160,14 @@ softPlay((ui) => {
     }
     if (s.slide) {
       s.slide = Math.max(0, s.slide - dt * 4.8);
-      if (!s.slide) s.previous = [];
+      if (!s.slide) {
+        s.previous = [];
+        if (s.reached) {
+          s.reached = false;
+          s.celebration = 1.9;
+          for (let x of [90, 200, 310]) burst(x, 230, '#ffcf4c', 16);
+        }
+      }
       return;
     }
     s.wait -= dt;
@@ -147,6 +177,13 @@ softPlay((ui) => {
     if (!s.waves.length) {
       let shift = Math.max(0, s.depth - s.top - 1);
       if (shift) {
+        const saved = s.a.slice(0, shift * 6).filter((k) => k === 7).length;
+        if (saved) {
+          s.safe = (s.safe || 0) + saved;
+          ui.collect(7);
+          gain(saved * 70, 300, 100);
+          tell(s.woke ? 'mixed' : 'saved', { n: saved, v: 70 * saved }, 2.4);
+        }
         s.previous = s.a.slice(0, shift * 6);
         for (let j = 0; j < shift; j++) {
           s.a.splice(0, 6);
@@ -167,15 +204,23 @@ softPlay((ui) => {
       if (k < 0 || k == null) continue;
       s.hit ??= i;
       s.a[i] = -1;
+      if (k === 7) {
+        s.woke = true;
+        s.wakes = (s.wakes || 0) + 1;
+        s.pop.push({ i, k });
+        s.waves = [];
+        s.wait = 0.85;
+        tell('awake', {}, 2.6);
+        return;
+      }
       s.depth = Math.max(s.depth, s.top + Math.floor(i / 6));
       if (!s.quake || k) s.charge = Math.min(12, s.charge + 1);
       if (k === 8 && (s.core || 0) < s.top + Math.floor(i / 6)) {
         s.core = s.top + Math.floor(i / 6);
-        s.celebration = 1.15;
-        for (let x of [90, 200, 310]) burst(x, 230, '#ffcf4c', 16);
+        s.reached = true;
       }
       s.chain++;
-      let v = [2, 12, 85, 16, 22, 50, 65, 70, 180][k] + Math.min(15, s.chain - 1);
+      let v = [2, 12, 85, 16, 22, 50, 65, 0, 180][k] + Math.min(15, s.chain - 1);
       gain(v);
       burst(X(i), Y(i), k === 1 ? '#61d4cf' : '#edbb75', k ? 10 : 5);
       if (k) {
@@ -186,7 +231,8 @@ softPlay((ui) => {
           bonus = v;
         }
       }
-      if (k === 4) for (let j = i + 6; j < 42; j += 6) extra.add(j);
+      // Collateral effects never break into a burrow outside the selected route.
+      if (k === 4) for (let j = i + 6; j < 42 && s.a[j] !== 7; j += 6) extra.add(j);
       if (k === 1 || k === 3 || k === 6)
         for (let j = 0; j < 42; j++) {
           let dx = Math.abs((i % 6) - (j % 6)),
@@ -200,7 +246,8 @@ softPlay((ui) => {
         }
     }
     if (best) tell(treasures[best]);
-    let more = [...extra].filter((i) => s.a[i] >= 0);
+    let more = [...extra].filter((i) => s.a[i] >= 0 && s.a[i] !== 7);
+    s.waves = s.waves.filter((next) => next.some((j) => s.a[j] >= 0));
     if (more.length) s.waves.unshift(more);
     s.wait = s.waves.length ? 0.115 : best ? 0.38 : 0.23;
   }
@@ -209,8 +256,11 @@ softPlay((ui) => {
     let ly = layer(s.depth || 1);
     label(t(['soil', 'rock', 'ice', 'lava'][ly]), 68, 23, 17, strata[ly][2]);
     if (s.chain > 1) label('× ' + s.chain, 201, 23, 19);
-    for (let j = 0; j < 6; j++)
-      oval(287 + j * 17, 22, 5, 5, j < s.charge / 2 ? '#e9ad47' : '#e2d5bd', '#ab7c4f');
+    for (let i = 0; i < 2; i++) {
+      local(269 + i * 72, 24, 0.72, 0, () => treasure(7, i === 1));
+      label(String((i ? s.wakes : s.safe) || 0), 303 + i * 72, 23, 17, i ? '#a04626' : '#39736a');
+    }
+    const route = ui.aim && !active(s) ? shaft(s, ui.aim.x, ui.aim.y) : [];
     ui.pen.save();
     ui.pen.beginPath();
     ui.pen.roundRect(6, 49, 388, 465, 15);
@@ -236,7 +286,7 @@ softPlay((ui) => {
             1.7
           )
         );
-        if (i - before.length >= 24 && k !== 8) {
+        if (i - before.length >= 24 && k !== 8 && k !== 7) {
           let hue = ['', '#89f2dc', '#ffe26b', '#473841', '#f9b937', '#fff5ca', '#f8d893', '#d9b397'][k];
           path('M' + (x - 14) + ' ' + (y - 1) + 'l9 -10 9 5 8 -2 1 9 -10 9 -13 -4Z', strata[l][2]);
           local(x, y, 0.68, 0, () => sprite('loot' + k, 0, 0, 60, 60, () => treasure(k)));
@@ -245,30 +295,35 @@ softPlay((ui) => {
             path('M-20 6 L-11 3 L-7 8 L2 2 L8 5 L18 0', null, strata[l][2], 1.5);
             oval(-15, -7, 2, 2, hue);
           });
-          if (k === 7) label('z', x + 17, y - 11, 12, ink, true);
         } else
           local(x, y, 0.93 + 0.02 * Math.sin(i + ui.time * 2), k === 4 ? 0 : v * 0.07 - 0.1, () =>
             sprite('loot' + k, 0, 0, 60, 60, () => treasure(k))
           );
         if (k === 2 || k === 1 || k === 8) star(x - 19, y - 14, 3.7 + 2 * Math.sin(ui.time * 3 + i));
       }
-      if (ui.aim && Math.abs(x - ui.aim.x) <= 32 && y <= ui.aim.y + 32)
-        rect(x - 29, y - 29, 58, 58, 10, '#fff7ce38', '#fff4ab', 2.5);
+      if (route.includes(i)) {
+        rect(x - 29, y - 29, 58, 58, 10, k === 7 ? '#fb5b3433' : '#fff7ce38', k === 7 ? '#b3321d' : '#fff4ab', 3.5);
+        if (k === 7) label('!', x - 19, y - 16, 24, '#b3321d', true);
+      }
     }
     ui.pen.restore();
     if (s.hit != null && !s.pop.length) local(X(s.hit), Y(s.hit), 1, 0.27 - s.wait * 3, () => pick());
-    for (let { i, k } of s.pop) local(X(i), Y(i) - 14, 1.24, -0.16, () => treasure(k));
+    for (let { i, k } of s.pop) {
+      const jump = k === 7 && !ui.reduced ? 13 * Math.sin(Math.PI * s.wait / 0.85) : 0;
+      local(X(i), Y(i) - 14 - jump, k === 7 ? 1.58 : 1.24, -0.16, () => treasure(k, k === 7));
+    }
     if (s.celebration) {
       fade(s.celebration * 5, () => {
-        rect(50, 186, 300, 150, 28, '#fff3d9f5', '#ab6234', 2);
+        rect(40, 181, 320, 192, 28, '#fff3d9f5', '#ab6234', 2);
         local(200, 239, 1.7, 0, () => treasure(8));
         for (let x of [119, 281]) star(x, 236, 13);
         label(s.core + ' m', 200, 284, 18);
         label(t('core'), 200, 309, 20);
+        label(t('summary', { n: s.safe || 0, m: s.wakes || 0 }), 200, 343, 16, '#48694a');
       });
     }
   }
-  const active = (s) => s.wait > 0 || s.slide > 0 || s.waves.length > 0;
+  const active = (s) => s.wait > 0 || s.slide > 0 || s.celebration > 0 || s.waves.length > 0;
   return {
     height: 530,
     init,
@@ -277,21 +332,16 @@ softPlay((ui) => {
     active,
     valid: (s) => s.a?.length === 42 && Array.isArray(s.waves),
     tap(s, x, y) {
-      if (active(s) || x < 8 || x > 392 || y < 53 || y > 509) return;
-      let j = Math.floor((x - 8) / 64),
-        waves = [];
-      for (let i = j; i < 42 && Y(i) <= y + 32.5; i += 6) if (s.a[i] >= 0) waves.push([i]);
-      if (!waves.length) {
-        let i = s.a.findIndex((k, i) => k >= 0 && i % 6 === j);
-        if (i >= 0) waves.push([i]);
-      }
+      if (active(s)) return;
+      const waves = shaft(s, x, y).map((i) => [i]);
       if (waves.length) start(s, waves);
     },
     action(s) {
       if (s.charge === 12 && !active(s)) {
-        let i = Math.floor(s.a.findIndex((k) => k !== -1) / 6);
+        let i = Math.floor(s.a.findIndex((k) => k >= 0 && k !== 7) / 6);
+        if (i < 0) return;
         s.charge = 0;
-        start(s, [Array.from({ length: 12 }, (_, j) => i * 6 + j)], true);
+        start(s, [Array.from({ length: 12 }, (_, j) => i * 6 + j).filter((j) => s.a[j] !== 7)], true);
       }
     },
     hud: (s) => [
@@ -301,6 +351,7 @@ softPlay((ui) => {
       t('quake') + ' ' + s.charge + '/12',
       active(s) || s.charge < 12
     ],
+    preview: (s, aim) => !active(s) && shaft(s, aim.x, aim.y).some((i) => s.a[i] === 7) ? t('danger') : '',
     icon: () => local(20, 20, 0.73, 0, () => treasure(4)),
     ribbon: () => {
       for (let k = 1; k <= 8; k++)
