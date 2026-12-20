@@ -4,8 +4,8 @@
   "description": "在铅笔点上落下黑子，翻转两枚黑子之间的白子。选好难度，和电脑争一争棋盘四角。",
   "category": "棋牌",
   "path": "./games/paper-reversi/index.html",
-  "cover": "./games/paper-reversi/cover-boop.webp",
-  "color": "#ced8bd",
+  "cover": "./games/paper-reversi/cover-art-v2.webp",
+  "color": "#fdeed6",
   "locales": {
     "zh-CN": { "title": "纸间黑白棋", "description": "在铅笔点上落下黑子，翻转两枚黑子之间的白子。选好难度，和电脑争一争棋盘四角。" },
     "en": { "title": "Paper Reversi", "description": "Play black on a pencilled grid. Outflank white discs and fight for the corners against two levels of computer play." },

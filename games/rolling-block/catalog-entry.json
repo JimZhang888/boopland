@@ -3,7 +3,7 @@
   "description": "翻过纸上石桥，躺着过薄板，按下开关，在24道空间谜题中直立落穴。",
   "path": "./games/rolling-block/index.html",
   "category": "解谜",
-  "color": "#dce5d8",
+  "color": "#fcecd3",
   "locales": {
     "en": {
       "title": "Rolling Block",
@@ -34,5 +34,5 @@
       "description": "Role por pontes de papel e pisos frágeis, acione interruptores e entre em pé no buraco em 24 desafios."
     }
   },
-  "cover": "./games/rolling-block/cover-boop.webp"
+  "cover": "./games/rolling-block/cover-art-v2.webp"
 }

@@ -3,8 +3,8 @@
   "description": "在海岛上空画航线、调速度、安排起降，让 78 架航班安全穿过六个风向与禁飞区交织的班次。",
   "path": "./games/sky-traffic/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/sky-traffic/cover-boop.webp",
+  "color": "#fcf0d7",
+  "cover": "./games/sky-traffic/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Cloud Harbour", "description": "Draw routes, adjust speeds and share two island runways as 78 flights cross six shifts of changing winds and restricted skies." },
     "ja": { "title": "雲港管制室", "description": "海島の上空に経路を描き、速度と離着陸を調整。風と飛行禁止区域が変わる6つの勤務で78便を安全に誘導しよう。" },

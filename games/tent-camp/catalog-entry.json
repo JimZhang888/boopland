@@ -3,7 +3,7 @@
   "description": "一棵树，一顶帐篷。用行列线索走过 24 片林地，享受安静的逻辑露营。",
   "path": "./games/tent-camp/index.html",
   "category": "益智",
-  "color": "#dce5d8",
+  "color": "#fdeed8",
   "locales": {
     "en": {
       "title": "Woodland Tents",
@@ -34,5 +34,5 @@
       "description": "Uma árvore, uma barraca. Siga as pistas de linhas e colunas por 24 clareiras de lógica tranquila."
     }
   },
-  "cover": "./games/tent-camp/cover-boop.webp"
+  "cover": "./games/tent-camp/cover-art-v2.webp"
 }

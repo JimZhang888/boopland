@@ -3,8 +3,8 @@
   "description": "编排人物与场景，让友情、记忆和物品逐格传递，写完三章十八则有因有果的小镇故事。",
   "path": "./games/paper-storyteller/index.html",
   "category": "解谜",
-  "color": "#dce5d8",
-  "cover": "./games/paper-storyteller/cover-boop.webp",
+  "color": "#fbeeda",
+  "cover": "./games/paper-storyteller/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Paper Storyteller", "description": "Arrange people and settings as friendships, memories and objects carry through eighteen causal comic puzzles in three chapters." },
     "ja": { "title": "紙の物語作家", "description": "人物と場面を並べ、友情・記憶・持ち物を次のコマへ。3章18話の小さな町の物語を完成させよう。" },

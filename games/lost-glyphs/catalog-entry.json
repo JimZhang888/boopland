@@ -3,8 +3,8 @@
   "description": "读懂壁画与无声对话，破译24个原创符号，穿过三章花园并解开跨章终局。",
   "path": "./games/lost-glyphs/index.html",
   "category": "解谜",
-  "color": "#dce5d8",
-  "cover": "./games/lost-glyphs/cover-boop.webp",
+  "color": "#fdf0d9",
+  "cover": "./games/lost-glyphs/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Lost Glyph Notebook", "description": "Read murals and silent conversations, decipher 24 original symbols across three garden chapters, and solve a connected finale." },
     "ja": { "title": "失われた文字帳", "description": "壁画と静かな会話から24のオリジナル記号を解読。庭を巡る3章を進み、すべてを結ぶ最後の仕掛けを解こう。" },

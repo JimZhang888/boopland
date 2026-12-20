@@ -4,8 +4,8 @@
   "description": "选版、调墨，对准十字逐层落印，让荷花、飞鸟和江南窗景在纸上显现。",
   "category": "益智",
   "path": "./games/woodblock-print/index.html",
-  "cover": "./games/woodblock-print/cover-boop.webp",
-  "color": "#d9e2d5",
+  "cover": "./games/woodblock-print/cover-art-v2.webp",
+  "color": "#fef0d7",
   "locales": {
     "zh-CN": {"title": "木版套色", "description": "选版、调墨，对准十字逐层落印，让荷花、飞鸟和江南窗景在纸上显现。"},
     "en": {"title": "Woodblock Studio", "description": "Choose a block and ink, line up the crosses, and print lotus blossoms, birds and riverside windows one layer at a time."},

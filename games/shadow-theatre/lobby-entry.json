@@ -4,8 +4,8 @@
   "order": 68,
   "category": "解谜",
   "path": "./games/shadow-theatre/index.html",
-  "cover": "./games/shadow-theatre/cover-boop.webp",
-  "color": "#e8d7b7",
+  "cover": "./games/shadow-theatre/cover-art-v2.webp",
+  "color": "#fdedd2",
   "locales": {
     "zh-CN": {
       "title": "皮影戏班",

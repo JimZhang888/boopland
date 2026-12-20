@@ -126,5 +126,7 @@ test('eight complete dictionaries and the lobby entry cover every bound UI key',
   vm.runInNewContext(fs.readFileSync(`${__dirname}/../../gamelist.js`, 'utf8'), context);
   const games = context.window.GAME_LIST.filter(game => game.path === './games/gomoku/index.html');
   assert.equal(games.length, 1); assert.equal(Object.keys(games[0].locales).length, 7);
-  for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(`${__dirname}/${path}`), path);
+  for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    assert.ok(fs.existsSync(`${__dirname}/${path.split(/[?#]/, 1)[0]}`), path);
+  }
 });

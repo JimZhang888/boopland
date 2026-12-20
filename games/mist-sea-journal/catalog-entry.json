@@ -3,8 +3,8 @@
   "description": "驾驶小船探索四片纸绘海域，收纳十六种鱼，在雾起前决定返港时机。",
   "path": "./games/mist-sea-journal/index.html",
   "category": "策略",
-  "color": "#dce7e1",
-  "cover": "./games/mist-sea-journal/cover-boop.webp",
+  "color": "#fdf0d7",
+  "cover": "./games/mist-sea-journal/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "Mist Sea Journal",

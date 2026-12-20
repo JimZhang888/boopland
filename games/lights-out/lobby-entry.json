@@ -4,8 +4,8 @@
   "description": "街角只剩一块招牌亮着。轻点星灯，让最后一盏也变成弯月。",
   "category": "益智",
   "path": "./games/lights-out/index.html",
-  "cover": "./games/lights-out/cover-boop.webp",
-  "color": "#c9d2ca",
+  "cover": "./games/lights-out/cover-art-v2.webp",
+  "color": "#fdf2df",
   "locales": {
     "zh-CN": { "title": "熄灯之后", "description": "街角只剩一块招牌亮着。轻点星灯，让最后一盏也变成弯月。" },
     "en": { "title": "After Lights Out", "description": "One sign still glows above the rooftops. Tap its starry lamps until every star becomes a crescent." },

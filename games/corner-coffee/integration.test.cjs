@@ -25,7 +25,10 @@ test('all eight dictionaries cover the UI, engine feedback and matching placehol
 });
 test('all page resources are relative, exist, and language and analytics follow project conventions', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  for (const [, resource] of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(!/^https?:|^\//.test(resource)); assert.ok(fs.existsSync(path.resolve(__dirname, resource)), resource); }
+  for (const [, resource] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    assert.ok(!/^https?:|^\//.test(resource));
+    assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/, 1)[0])), resource);
+  }
   assert.equal((html.match(/\.\.\/\.\.\/analytics.js/g) || []).length, 1); assert.ok(html.indexOf('../../i18n.js') < html.indexOf('translations.js')); assert.ok(html.includes('href="../../games.html"'));
 });
 test('lobby registers exactly one localized game with a local cover and preserves all existing entries', () => {

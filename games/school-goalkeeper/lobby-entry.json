@@ -4,8 +4,8 @@
   "description": "放学后的十次点球。看支撑脚猜方向，看摆腿猜高低，踩准时机扑救。",
   "path": "./games/school-goalkeeper/index.html",
   "category": "动作",
-  "color": "#d9e3ce",
-  "cover": "./games/school-goalkeeper/cover-boop.webp",
+  "color": "#fcf0db",
+  "cover": "./games/school-goalkeeper/cover-art-v2.webp",
   "locales": {
     "zh-CN": {
       "title": "放学守门员",

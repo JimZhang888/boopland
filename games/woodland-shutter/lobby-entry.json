@@ -4,8 +4,8 @@
   "description": "循着枝叶和足迹移动取景框，用六张底片拍下六种林鸟的招牌动作。",
   "category": "休闲",
   "path": "./games/woodland-shutter/index.html",
-  "cover": "./games/woodland-shutter/cover-boop.webp",
-  "color": "#d6decb",
+  "cover": "./games/woodland-shutter/cover-art-v2.webp",
+  "color": "#fdf0d9",
   "locales": {
     "zh-CN": {
       "title": "林间快门",

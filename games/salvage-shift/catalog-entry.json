@@ -3,8 +3,8 @@
   "description": "轻推满载珍物的小车，穿过五座夜间旧仓；保住易碎价值，完成配额，升级工具平安归来。",
   "path": "./games/salvage-shift/index.html",
   "category": "动作",
-  "color": "#dce5d8",
-  "cover": "./games/salvage-shift/cover-boop.webp",
+  "color": "#fbedd8",
+  "cover": "./games/salvage-shift/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "Salvage Shift",

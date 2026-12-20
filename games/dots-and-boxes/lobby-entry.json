@@ -4,8 +4,8 @@
   "description": "和电脑轮流在点间画线。封上最后一条边，收下一格，再走一笔。",
   "category": "棋牌",
   "path": "./games/dots-and-boxes/index.html",
-  "cover": "./games/dots-and-boxes/cover-boop.webp",
-  "color": "#dce4d8",
+  "cover": "./games/dots-and-boxes/cover-art-v2.webp",
+  "color": "#fcf1de",
   "locales": {
     "zh-CN": { "title": "点格成方", "description": "和电脑轮流在点间画线。封上最后一条边，收下一格，再走一笔。" },
     "en": { "title": "Dots and Boxes", "description": "Take turns drawing lines with the computer. Close the fourth side to claim a box and draw again." },

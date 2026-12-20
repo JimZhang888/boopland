@@ -3,8 +3,8 @@
   "description": "用水枪、软刷和擦布焕新九件纸绘旧物，收集纹样与小故事。",
   "path": "./games/old-things-renewal/index.html",
   "category": "休闲",
-  "color": "#dce5d8",
-  "cover": "./games/old-things-renewal/cover-boop.webp",
+  "color": "#fdedd2",
+  "cover": "./games/old-things-renewal/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "Old Things, New Light",

@@ -3,7 +3,7 @@
   "description": "沿四面线索种下高楼，在 24 座光影花园里解开摩天楼数谜。",
   "category": "益智",
   "path": "./games/skyscraper-garden/index.html",
-  "color": "#dce5d8",
+  "color": "#fcf0dd",
   "locales": {
     "en": {
       "title": "Skyscraper Garden",
@@ -34,5 +34,5 @@
       "description": "Siga as pistas das bordas e cultive 24 jardins de quebra-cabeças de arranha-céus."
     }
   },
-  "cover": "./games/skyscraper-garden/cover-boop.webp"
+  "cover": "./games/skyscraper-garden/cover-art-v2.webp"
 }

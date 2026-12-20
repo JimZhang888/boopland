@@ -135,7 +135,9 @@ test('eight complete dictionaries, placeholders, local assets and unique lobby r
     keys.forEach(key=>assert.deepEqual((dict[key].match(/\{\w+\}/g)||[]).sort(),(dictionary.en[key].match(/\{\w+\}/g)||[]).sort(),`${locale}.${key}`));
   });
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-  for(const match of html.matchAll(/(?:src|href)="(\.[^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1])),match[1]);
+  for(const [,resource] of html.matchAll(/(?:src|href)="(\.[^"]+)"/g)){
+    assert.ok(fs.existsSync(path.resolve(__dirname,resource.split(/[?#]/,1)[0])),resource);
+  }
   for(const match of html.matchAll(/data-i18n(?:-label|-title|-content)?="([^"]+)"/g))if(!match[1].startsWith('common.'))assert.ok(dictionary.en[match[1]],match[1]);
   const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(game=>game.path.includes('/hex-meadow/'));

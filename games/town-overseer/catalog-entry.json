@@ -3,8 +3,8 @@
   "description": "移动视线框调度农田、工坊与防线，在三段守镇日记和随机挑战中守住小镇。",
   "path": "./games/town-overseer/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/town-overseer/cover-boop.webp",
+  "color": "#fef0d7",
+  "cover": "./games/town-overseer/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Town Overseer", "description": "Move your gaze between farms, workshops and defences. Protect a little town through three journals and a random challenge." },
     "ja": { "title": "小さな町の見守り役", "description": "視線を畑、工房、防衛へ配り、3つの見守り日記とランダムな試練で町を守ろう。" },

@@ -3,8 +3,8 @@
   "description": "看准间距，左右出招。和纸偶小侠走过三章街巷，破架、追身、打回纸风轮，点亮二十四段灯火。",
   "path": "./games/two-key-hero/index.html",
   "category": "动作",
-  "color": "#dce5d8",
-  "cover": "./games/two-key-hero/cover-boop.webp",
+  "color": "#fdefd9",
+  "cover": "./games/two-key-hero/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Two Key Hero", "description": "Two moves, a paper hero and a lantern-lit lane. Read the range, break guards and return paper wheels across three chapters and 24 stages." },
     "ja": { "title": "ふたつボタンの小侠", "description": "間合いを読んで左右に一撃。紙の小侠と三章二十四の路地へ。防御を崩し、飛び越えを追い、紙風車を打ち返そう。" },

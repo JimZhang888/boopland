@@ -3,7 +3,7 @@
   "description": "穿过铅笔迷宫，收集豆子、反追涂鸦，走完十二页冒险。",
   "path": "./games/maze-muncher/index.html",
   "category": "动作",
-  "color": "#fcf2df",
+  "color": "#fff2dd",
   "locales": {
     "en": {
       "title": "Bean Maze",
@@ -34,5 +34,5 @@
       "description": "Recolha feijões, vire o jogo contra os rabiscos e explore doze páginas de labirintos a lápis."
     }
   },
-  "cover": "./games/maze-muncher/cover-play.webp"
+  "cover": "./games/maze-muncher/cover-art-v2.webp"
 }

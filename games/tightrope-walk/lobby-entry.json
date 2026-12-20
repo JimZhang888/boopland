@@ -4,8 +4,8 @@
   "category": "动作",
   "order": 80,
   "path": "./games/tightrope-walk/index.html",
-  "cover": "./games/tightrope-walk/cover-boop.webp",
-  "color": "#dce5d8",
+  "cover": "./games/tightrope-walk/cover-art-v2.webp",
+  "color": "#fdf1dc",
   "locales": {
     "zh-CN": {
       "title": "一根钢丝",

@@ -4,8 +4,8 @@
   "category": "解谜",
   "order": 67,
   "path": "./games/gusu-hidden-objects/index.html",
-  "cover": "./games/gusu-hidden-objects/cover-boop.webp",
-  "color": "#d9dfcc",
+  "cover": "./games/gusu-hidden-objects/cover-art-v2.webp",
+  "color": "#fcecd4",
   "locales": {
     "zh-CN": {
       "title": "姑苏寻物记",

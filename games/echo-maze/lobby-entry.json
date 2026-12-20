@@ -4,8 +4,8 @@
   "category": "解谜",
   "order": 86,
   "path": "./games/echo-maze/index.html",
-  "cover": "./games/echo-maze/cover-boop.webp",
-  "color": "#d8c9a9",
+  "cover": "./games/echo-maze/cover-art-v2.webp",
+  "color": "#fdf2df",
   "locales": {
     "zh-CN": {
       "title": "回声迷宫",

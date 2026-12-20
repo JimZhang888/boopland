@@ -4,8 +4,8 @@
   "description": "用六枚彩色印章推理四位密码。读懂每次留下的线索，在八次内打开信封。",
   "path": "./games/color-code/index.html",
   "category": "益智",
-  "color": "#e4d9c3",
-  "cover": "./games/color-code/cover-boop.webp",
+  "color": "#fcefdd",
+  "cover": "./games/color-code/cover-art-v2.webp",
   "locales": {
     "zh-CN": {
       "title": "猜色密码",

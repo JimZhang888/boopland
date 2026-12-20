@@ -3,7 +3,7 @@
   "description": "驾驶惯性飞船穿越纸上星海，击碎分裂陨石、躲避飞碟，完成十二波战役或挑战无尽巡航。",
   "path": "./games/asteroid-patrol/index.html",
   "category": "动作",
-  "color": "#dce5d8",
+  "color": "#fdf1dc",
   "locales": {
     "en": {
       "title": "Stardust Patrol",
@@ -34,5 +34,5 @@
       "description": "Pilote uma nave com inércia por uma galáxia de papel. Quebre asteroides, desvie dos discos voadores e vença doze ondas ou patrulhe sem fim."
     }
   },
-  "cover": "./games/asteroid-patrol/cover-boop.webp"
+  "cover": "./games/asteroid-patrol/cover-art-v2.webp"
 }

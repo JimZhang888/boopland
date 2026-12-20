@@ -4,8 +4,8 @@
   "description": "在铅笔画的棋盘上，让青豆一颗跳过一颗。从四道小残局到经典十字盘，试着留下最后一颗。",
   "category": "益智",
   "path": "./games/peg-solitaire/index.html",
-  "cover": "./games/peg-solitaire/cover-boop.webp",
-  "color": "#dce4d0",
+  "cover": "./games/peg-solitaire/cover-art-v2.webp",
+  "color": "#fdeed2",
   "locales": {
     "zh-CN": { "title": "孤子跳棋", "description": "在铅笔画的棋盘上，让青豆一颗跳过一颗。从四道小残局到经典十字盘，试着留下最后一颗。" },
     "en": { "title": "Peg Solitaire", "description": "Hop one garden pea over another on a pencil-drawn board. Leave a single pea in four little endgames and the classic cross." },

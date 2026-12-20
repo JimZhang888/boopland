@@ -4,8 +4,8 @@
   "description": "在五层老楼里编排电梯停靠，用四个座位应对三班客流，赶在乘客失去耐心前把他们送到。",
   "category": "策略",
   "path": "./games/elevator-dispatch/index.html",
-  "cover": "./games/elevator-dispatch/cover-boop.webp",
-  "color": "#d9decb",
+  "cover": "./games/elevator-dispatch/cover-art-v3.webp",
+  "color": "#fcefdd",
   "locales": {
     "zh-CN": {
       "title": "电梯值班员",

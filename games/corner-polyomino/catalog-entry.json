@@ -3,7 +3,7 @@
   "description": "让拼板在角隅相遇：用 21 块棋子与三档铅笔 AI 争夺方格，写完三局策略手记。",
   "path": "./games/corner-polyomino/index.html",
   "category": "策略",
-  "color": "#dce5d8",
+  "color": "#fdedd0",
   "locales": {
     "en": {
       "title": "Corner Polyomino",
@@ -34,5 +34,5 @@
       "description": "Conecte 21 peças pelos cantos, enfrente três níveis de IA e complete um caderno de três rodadas."
     }
   },
-  "cover": "./games/corner-polyomino/cover-boop.webp"
+  "cover": "./games/corner-polyomino/cover-art-v2.webp"
 }

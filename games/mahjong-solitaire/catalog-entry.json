@@ -3,7 +3,7 @@
   "description": "从层层纸牌间寻找自由的对子，走过三套144张布局，慢慢解开叠放的时光。",
   "path": "./games/mahjong-solitaire/index.html",
   "category": "棋牌",
-  "color": "#dce5d8",
+  "color": "#fcf1de",
   "locales": {
     "en": {
       "title": "Paper Tile Pairs",
@@ -34,5 +34,5 @@
       "description": "Encontre pares livres entre camadas de papel. Três formatos de 144 peças, com dicas, desfazer e progresso salvo."
     }
   },
-  "cover": "./games/mahjong-solitaire/cover-boop.webp"
+  "cover": "./games/mahjong-solitaire/cover-art-v2.webp"
 }

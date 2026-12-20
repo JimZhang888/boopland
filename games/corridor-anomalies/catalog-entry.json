@@ -3,8 +3,8 @@
   "description": "穿过四座手绘回廊，记住寻常细节，辨认三十二种悄然变化。",
   "path": "./games/corridor-anomalies/index.html",
   "category": "解谜",
-  "color": "#dce5d8",
-  "cover": "./games/corridor-anomalies/cover-boop.webp",
+  "color": "#fdf1dc",
+  "cover": "./games/corridor-anomalies/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "The Odd Passage",

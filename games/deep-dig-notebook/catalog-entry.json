@@ -3,8 +3,8 @@
   "description": "亲手凿通四层矿井，规划电量与返程，出售矿物升级装备，带回温室遗落的四件珍物。",
   "path": "./games/deep-dig-notebook/index.html",
   "category": "休闲",
-  "color": "#d9c9a8",
-  "cover": "./games/deep-dig-notebook/cover-boop.webp",
+  "color": "#fdeed6",
+  "cover": "./games/deep-dig-notebook/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "Underfoot Notebook",

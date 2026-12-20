@@ -4,8 +4,8 @@
   "description": "从两分钟的四宫格起笔，记下可能的数字，再挑战三档难度的九宫格。",
   "category": "益智",
   "path": "./games/pencil-sudoku/index.html",
-  "cover": "./games/pencil-sudoku/cover-boop.webp",
-  "color": "#dce1d2",
+  "cover": "./games/pencil-sudoku/cover-art-v2.webp",
+  "color": "#fcf0d9",
   "locales": {
     "zh-CN": {
       "title": "铅笔数独",

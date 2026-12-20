@@ -1,0 +1,13 @@
+# 本机浏览器配置、测试日志和未完成的下载
+/.artifacts/hex-meadow-chrome/
+/tests.log
+/games/deep-lamp-keeper/evidence/chrome.log
+/games/paper-storyteller/evidence/browser-stderr.log
+/games/pocket-civilization/verification/downloads.htm
+*.crdownload
+
+# 历史批量验收脚本可重新生成的截图
+/.artifacts/rating-v2-2026-12/screens/**/*.png
+/.artifacts/rating-v2-2026-12/additional/**/*.png
+/.artifacts/rating-v2-2026-12/suite-output/**/*.png
+/.artifacts/top11-2026-12-09/existing-suites/**/*.png

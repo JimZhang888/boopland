@@ -4,8 +4,8 @@
   "description": "摇动五枚骰子，留下喜欢的点数。八轮里，每个组合只有一次落笔的机会。",
   "category": "棋牌",
   "path": "./games/five-dice-scorebook/index.html",
-  "cover": "./games/five-dice-scorebook/cover-boop.webp",
-  "color": "#c7d3c3",
+  "cover": "./games/five-dice-scorebook/cover-art-v2.webp",
+  "color": "#fdf1de",
   "locales": {
     "zh-CN": { "title": "五骰记分簿", "description": "摇动五枚骰子，留下喜欢的点数。八轮里，每个组合只有一次落笔的机会。" },
     "en": { "title": "Five Dice Scorebook", "description": "Roll five dice and hold your favorites. Over eight rounds, each line in your scorebook can be filled just once." },

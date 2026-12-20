@@ -3,7 +3,7 @@
   "description": "掷骰、打吃、回家与收子，在纸上和铅笔对手展开五分赛。",
   "path": "./games/backgammon/index.html",
   "category": "棋牌",
-  "color": "#dce5d8",
+  "color": "#fdedd4",
   "locales": {
     "en": {
       "title": "Paper Backgammon",
@@ -34,5 +34,5 @@
       "description": "Lance, capture, volte para casa e retire as peças contra Lápis em uma disputa até cinco."
     }
   },
-  "cover": "./games/backgammon/cover-boop.webp"
+  "cover": "./games/backgammon/cover-art-v2.webp"
 }

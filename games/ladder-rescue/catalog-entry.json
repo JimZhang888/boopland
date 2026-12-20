@@ -3,7 +3,7 @@
   "description": "攀梯渡杆，挖洞绕开守卫，在二十座纸上遗迹中收齐宝物、登上出口。",
   "path": "./games/ladder-rescue/index.html",
   "category": "动作",
-  "color": "#dce5d8",
+  "color": "#fdeed6",
   "locales": {
     "en": {
       "title": "Ladder & Loot",
@@ -34,5 +34,5 @@
       "description": "Suba, atravesse barras e cave armadilhas para evitar guardas. Reúna os tesouros de vinte ruínas de papel e alcance a saída."
     }
   },
-  "cover": "./games/ladder-rescue/cover-boop.webp"
+  "cover": "./games/ladder-rescue/cover-art-v2.webp"
 }

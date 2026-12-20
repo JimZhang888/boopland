@@ -3,7 +3,7 @@
   "description": "沿纸上小坑播下种子，巧用连走与捕获，挑战三档电脑和三局收获赛。",
   "path": "./games/mancala/index.html",
   "category": "棋牌",
-  "color": "#dce5d8",
+  "color": "#fcf0da",
   "locales": {
     "en": {
       "title": "Kalah",
@@ -34,5 +34,5 @@
       "description": "Semeie num tabuleiro de papel, combine capturas e turnos extras e desafie três níveis do computador em três rodadas."
     }
   },
-  "cover": "./games/mancala/cover-boop.webp"
+  "cover": "./games/mancala/cover-art-v2.webp"
 }

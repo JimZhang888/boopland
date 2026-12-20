@@ -3,8 +3,8 @@
   "description": "在三条手绘雪道上左右压刃，依次穿过旗门，挑战自己的最快用时。",
   "category": "动作",
   "path": "./games/slalom-sketch/index.html",
-  "cover": "./games/slalom-sketch/cover-boop.webp",
-  "color": "#dce5dc",
+  "cover": "./games/slalom-sketch/cover-art-v2.webp",
+  "color": "#fef3e2",
   "order": 76,
   "locales": {
     "zh-CN": {

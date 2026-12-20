@@ -4,8 +4,8 @@
   "category": "解谜",
   "order": 82,
   "path": "./games/mirror-lighthouse/index.html",
-  "cover": "./games/mirror-lighthouse/cover-boop.webp",
-  "color": "#ceddd8",
+  "cover": "./games/mirror-lighthouse/cover-art-v2.webp",
+  "color": "#fdeed8",
   "locales": {
     "zh-CN": {
       "title": "镜面灯塔",

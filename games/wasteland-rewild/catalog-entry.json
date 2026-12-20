@@ -3,8 +3,8 @@
   "description": "在八片荒原规划净化、供水与群落，迎回动物，最后回收设施，让生态独立生长。",
   "path": "./games/wasteland-rewild/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/wasteland-rewild/cover-boop.webp",
+  "color": "#feefd9",
+  "cover": "./games/wasteland-rewild/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Wasteland Rewild", "description": "Restore eight barren regions with clean soil, water and habitats. Welcome wildlife, recycle every machine and leave a self-sustaining ecosystem." },
     "ja": { "title": "荒野に芽吹く", "description": "8つの荒野で浄化と水、植物のつながりを計画。動物を迎え、設備を回収して自立した生態系を残そう。" },

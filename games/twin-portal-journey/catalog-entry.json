@@ -3,8 +3,8 @@
   "description": "在手绘纸页研究所展开两扇相通的门，借下落的速度飞越纸缝，带着木箱寄出十八页手记。",
   "path": "./games/twin-portal-journey/index.html",
   "category": "解谜",
-  "color": "#dce5d8",
-  "cover": "./games/twin-portal-journey/cover-boop.webp",
+  "color": "#fdeed6",
+  "cover": "./games/twin-portal-journey/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Twin Portal Journey", "description": "Connect two doors in a hand-drawn paper institute. Turn a fall into flight, carry crates, and deliver eighteen notebook pages." },
     "ja": { "title": "ふたつの扉の旅", "description": "手描きの紙の研究所でふたつの扉をつなごう。落下の速さで飛び、箱を運び、18ページの手記を届けよう。" },

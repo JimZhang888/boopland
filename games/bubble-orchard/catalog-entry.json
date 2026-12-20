@@ -3,7 +3,7 @@
   "description": "瞄准、反弹、三连采收，让悬空果泡成串落下。漫游四季 24 关，或挑战无尽果园。",
   "path": "./games/bubble-orchard/index.html",
   "category": "休闲",
-  "color": "#dce5d8",
+  "color": "#fdefd9",
   "locales": {
     "en": {
       "title": "Bubble Orchard",
@@ -34,5 +34,5 @@
       "description": "Mire, use ricochetes e junte três frutas para colher cachos. Explore 24 níveis das estações ou o pomar infinito."
     }
   },
-  "cover": "./games/bubble-orchard/harvest.webp"
+  "cover": "./games/bubble-orchard/cover-art-v2.webp"
 }

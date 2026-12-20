@@ -3,8 +3,8 @@
   "description": "与三位纸偶进行有限信息概率对决，用窥看、换序和跳过闯过九场巡游或挑战无尽连胜。",
   "path": "./games/paper-rounds/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/paper-rounds/cover-boop.webp",
+  "color": "#fdeed6",
+  "cover": "./games/paper-rounds/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "Paper Rounds",

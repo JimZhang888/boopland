@@ -3,8 +3,8 @@
   "description": "选好手脚支点，安排体力、补给和绳索保护，翻过四片山景，把云海写进手记。",
   "path": "./games/summit-journal/index.html",
   "category": "动作",
-  "color": "#cbd5be",
-  "cover": "./games/summit-journal/cover-boop.webp",
+  "color": "#fcf0d9",
+  "cover": "./games/summit-journal/cover-art-v2.webp",
   "locales": {
     "en": {
       "title": "Summit Journal",

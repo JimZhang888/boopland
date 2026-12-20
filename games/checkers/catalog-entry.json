@@ -3,7 +3,7 @@
   "description": "在铅笔棋盘上挑战三档 AI：强制跳吃、底线升王，用三局手记记下每一次进步。",
   "category": "棋牌",
   "path": "./games/checkers/index.html",
-  "color": "#dce5d8",
+  "color": "#fdefd9",
   "locales": {
     "en": {
       "title": "Paper Checkers",
@@ -34,5 +34,5 @@
       "description": "Enfrente três níveis de IA nas damas inglesas: capturas obrigatórias, coroação e três partidas num caderno desenhado a lápis."
     }
   },
-  "cover": "./games/checkers/cover-boop.webp"
+  "cover": "./games/checkers/cover-art-v2.webp"
 }

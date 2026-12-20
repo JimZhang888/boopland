@@ -3,8 +3,8 @@
   "description": "把木杆、轮轴、弹簧和绳索装成会动的纸木机器，亲自驾驶，送件、越沟、爬坡，再改一个地方。",
   "path": "./games/paper-machines/index.html",
   "category": "益智",
-  "color": "#dce5d8",
-  "cover": "./games/paper-machines/cover-boop.webp",
+  "color": "#fdf1dc",
+  "cover": "./games/paper-machines/cover-art-v2.webp",
   "locales": {
     "en": { "title": "Paper Machines", "description": "Build a paperwood machine with rods, wheels, springs and ropes. Drive, deliver, cross gaps, then change one thing and try again." },
     "ja": { "title": "紙の機械工房", "description": "棒、車輪、ばね、ロープで紙木の機械を組み立てよう。運転して配達し、溝や坂を越え、改良してもう一度。" },

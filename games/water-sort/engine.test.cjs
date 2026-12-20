@@ -172,7 +172,9 @@ test('eight languages cover the same keys and placeholders, including HTML bindi
 
 test('static entry resources, lobby registration and seven card translations are present', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  for (const [, relative] of html.matchAll(/(?:src|href)="(\.[^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, relative)), relative);
+  for (const [, relative] of html.matchAll(/(?:src|href)="(\.[^"]+)"/g)) {
+    assert.ok(fs.existsSync(path.resolve(__dirname, relative.split(/[?#]/, 1)[0])), relative);
+  }
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../../gamelist.js'), 'utf8'), context);
   const entries = context.window.GAME_LIST.filter(game => game.path === './games/water-sort/index.html');
