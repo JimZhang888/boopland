@@ -1,0 +1,190 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root { --paper-grain:url("../../assets/game-grain.svg"); --brown:#604532; --sage:#567755; --rust:#ae5e31; --blue:#456677; --hand:KaiTi,STKaiti,"Kaiti SC",Georgia,serif }
+body { margin:0; font-family:"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif; background:var(--paper-grain),radial-gradient(ellipse at 48% 42%,#fffdf4,#fbf4e5 74%,#f7eedb); color:var(--brown); user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent }
+button,a { color:inherit; font:inherit; cursor:pointer; background:none; text-decoration:none; border:0; min-width:44px; min-height:44px; padding:0 8px; display:inline-flex; align-items:center; justify-content:center; gap:7px; touch-action:manipulation; border-radius:16px; transition:background-color .16s,box-shadow .16s }
+button:disabled { cursor:default }
+button:focus-visible,a:focus-visible {outline:3px solid #dc914b;outline-offset:1px}
+svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; flex:none; pointer-events:none }
+main { height:100vh; height:100dvh; min-height:292px; display:grid; grid-template-rows:auto minmax(0,1fr); max-width:1180px; margin:auto; padding:max(9px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); position:relative }
+header,.tools,nav,.row,.score,#controls,#result,.bar,#actions {display:flex;align-items:center;justify-content:center}
+header {display:grid;grid-template-columns:1fr auto 1fr;min-height:52px; margin-bottom:clamp(4px,1.8vh,25px)}
+header a {justify-self:start; font-size:15px; color:#536849}
+.tools {justify-self:end;gap:1px;color:#536849}
+#sound[aria-pressed=true] #mute,#sound[aria-pressed=false] #waves {display:none}
+h1,h2 { font: bold clamp(23px,3.2vw,33px)/1.1 var(--hand); margin:0; text-align:center }
+h1:lang(zh-CN){letter-spacing:.07em}
+#game { min-height:0; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto auto; width:min(100%,1000px); margin:0 auto; padding-bottom:clamp(0px,2vh - 10px,30px); gap:clamp(6px,1.4vh,20px) }
+nav {gap:5px; margin:auto; align-self:start; border:1.4px solid #d7c6aa; padding:4px; border-radius:24px 20px 22px 19px; background:#f2e7d280; color:#75604d; max-width:100%}
+nav button {font-size:16px; font-weight:600; padding:0 clamp(12px,2.3vw,34px); flex:1 0 auto; border:1px solid transparent}
+nav button[aria-pressed=true] {background:#fffdf3; border-color:#c7ba9d; color:var(--sage);box-shadow:1px 2px 2px #9c774429}
+#hud {display:grid;grid-template-columns:1fr minmax(90px,auto) 1fr;align-items:center; margin:0 auto; width:min(100%,max(600px,103vh),920px)}
+.player {color:var(--rust); display:grid;justify-items:center}
+.player:last-child {color:var(--blue)}
+.row {gap:8px;line-height:1.1; min-height:44px; font: bold clamp(19px,2.35vw,26px) var(--hand)}
+.row span {font:600 14px/1.3 "Segoe UI","Microsoft Yahei",sans-serif; background:#f8dfbb; padding:3px 9px;border-radius:12px 8px 11px 9px; white-space:nowrap}
+.player:last-child .row span {background:#d6e7e8}
+#choose {padding:0 2px; gap:1px}
+#choose svg {width:18px;height:18px}
+#choose:disabled svg {display:none}
+.score {gap:5px; margin-top:1px}
+.score svg {width:34px;height:22px;stroke-width:1.6;transform:rotate(-6deg); color:#dda14d; stroke:#995829}
+.score svg.empty {color:#f2e7d2;stroke:#c6af8b}
+.score svg:nth-child(2) {transform:rotate(4deg)}
+.middle {display:grid;place-items:center;gap:4px}
+#clock {width:50px;height:50px;display:grid;place-items:center;font:bold 28px Georgia,serif;border-radius:50%;color:var(--sage); background:radial-gradient(circle,#fffaf0 58%, transparent 60%),conic-gradient(currentColor var(--time,100%),#e1d5bf 0)}
+#clock.low {color:#b35439}
+#goal {font-size:14px;color:#7d6752;text-align:center}
+#stage {position:relative;min-height:0;touch-action:none; -webkit-touch-callout:none}
+
+canvas {display:block;width:100%;height:100%}
+#cue {position:absolute;top:15%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);color:#9d4726; font:bold clamp(15px,2.6vw,28px)/1.2 var(--hand);padding:6px 14px; text-shadow:0 1px #fff; background:#fff9e9ed; border-radius:50% 37% 45% 36%;box-shadow:0 0 11px #f7e1b8c7;white-space:nowrap}
+#cue.go {background:#ffe198;color:#863d22;scale:1.08}
+#info {display:grid;align-content:center;justify-items:center; gap:5px; text-align:center; min-height:70px; padding:0 3px}
+#state {font:bold clamp(21px,3.1vw,29px)/1.2 var(--hand); color:#67442c}
+#hint {font-size:clamp(14px,1.6vw,17px); color:#74614e;line-height:1.4}
+#controls,#result { gap:clamp(10px,4vw,56px); width:min(100%,870px); margin:auto }
+.pad,#result button,#actions button {position:relative; border:1.8px solid #425c40; border-radius:25px 22px 26px 21px; background:var(--paper-grain),var(--sage);box-shadow:0 4px #385738, 0 6px 7px #52330d29; color:#fffdf5; min-height:clamp(63px,9vh,86px); width: min(440px,100%); padding:9px 12px; font-size:clamp(19px,2.6vw,25px); gap:14px; font-weight:600; touch-action:none; -webkit-touch-callout:none }
+.pad::after,#again::after {content:"";position:absolute;inset:5px;border:1.4px dashed #fffbde8c;border-radius:inherit}
+.pad svg {width:31px;height:31px;transform:rotate(-14deg)}
+.pad > * {pointer-events:none}
+kbd {min-width:32px;border:1px solid #fff8cf99; padding:4px 8px; border-radius:8px; background:#37251124; font:600 15px/1 "Segoe UI",sans-serif}
+.duo #p0 {background-color:#b96437; border-color:#9c5328;box-shadow:0 4px #91461f}
+#p1 {background-color:#547d8f; border-color:#395769;box-shadow:0 4px #395769}
+.pad.pressed:not(:disabled),#result button:active,#actions button:active {transform:translateY(3px);box-shadow:0 1px #4b483c!important;filter:brightness(.93)}
+.pad:disabled,.pad.stun {filter:saturate(.46);opacity:.77}
+#result {gap:14px}
+#result button {width:auto;padding:10px 28px}
+#overlay {position:absolute;inset:0;display:grid;place-items:center;top:var(--top); background:#faf3e7b8; z-index:2; padding:6px 12px max(10px,env(safe-area-inset-bottom));border-radius:16px;backdrop-filter:blur(3px)}
+#sheet {display:grid; grid-template-rows:auto minmax(0,1fr) auto; max-height:100%; min-height:0; width:min(490px,100%); background:var(--paper-grain),#fffbef;border:1.6px solid #c5ae88; border-radius:22px 17px 24px 20px;box-shadow:0 5px 0 #94714231, 0 9px 20px #77552a1a; padding:9px 18px 18px}
+.bar {justify-content:space-between}
+h2 {font-size:25px}
+#close {font-size:30px}
+#content {overflow:auto; overscroll-behavior:contain; line-height:1.55; padding:0 4px}
+#content p {margin:10px 0}
+#content strong {color:var(--sage)}
+#actions {gap:10px;margin-top:12px}
+#actions button {min-height:46px; font-size:17px; padding:6px 10px; touch-action:manipulation;border-radius:16px}
+#actions button+button,#switch {color:#645338!important; background-color:#f4e7ce!important; border-color:#c0a682!important;box-shadow:0 3px #bc9b71!important}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center}
+.grid button,.grid div {display:flex;flex-direction:column;position:relative;padding:5px;gap:0;align-items:center; font-weight:bold;font-size:14px}
+.grid button {border:1px solid #decaa8;background:#fcf1db82}
+.grid button[aria-pressed=true] {border-color:var(--sage); background:#e2ecd7}
+.grid canvas {width:min(90px,100%);height:auto}
+.grid .snack {width:min(78px,90%)}
+.grid small {font-size:12px;font-weight:400;line-height:1.25;overflow-wrap:anywhere}
+.grid i {position:absolute;right:6px;top:0;color:#5c8253}
+.locked canvas {filter:grayscale(.95);opacity:.48}
+@media(hover:hover) {
+  button:enabled:hover,a:hover {background-color:#a8844520}
+  .pad:enabled:hover,#again:hover,#actions button:hover {background-color:#63885f}
+}
+@media(pointer:coarse) {kbd {display:none}}
+@media(max-width:740px) {
+  main {padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  header {grid-template-columns:auto 1fr auto;min-height:44px}
+  header span {display:none}
+  h1 {font-size:21px}
+  .tools {gap:0}
+  nav button {font-size:14px;padding:0 10px}
+  #hud {grid-template-columns:1fr 82px 1fr}
+  .row {gap:4px}
+  .row span {font-size:13px}
+  .pad {gap:7px;font-size:18px}
+  #result button {font-size:17px;padding:9px 20px}
+}
+@media(max-width:550px) {
+  header {margin-bottom:4px}
+  h1 {font-size:clamp(16px,4.6vw,23px)}
+  #game {gap:clamp(5px,1.3vh,16px);padding-bottom:clamp(2px,2vh,18px)}
+  nav {width:100%;gap:2px; border-radius:20px}
+  nav button {flex:1;flex-direction:column; padding:4px 0;gap:1px; font-size:13px; line-height:1.24;min-width:0; overflow-wrap:anywhere}
+  nav svg {width:21px;height:21px}
+  .row {flex-direction:column;gap:0; font-size:19px; min-height:63px}
+  .row strong {display:grid;align-content:center;min-height:40px}
+  .row span {margin-top:-3px}
+  .score {gap:2px;margin-top:6px}
+  .score svg {width:27px;height:19px}
+  #clock {width:43px;height:43px;font-size:24px}
+  #goal {font-size:13px}
+  #stage {margin:0 -7px}
+  #info {min-height:88px;gap:7px}
+  #hint {max-width:340px}
+  .pad {font-size:20px;min-height:clamp(70px,10.5vh,98px)}
+  .duo .pad {font-size:17px; flex-direction:column;gap:3px;padding:9px}
+  .duo .pad svg {width:24px;height:24px}
+  .duo kbd {display:none}
+  #sheet {padding:6px 10px 12px}
+  #cue {font-size:20px;max-width:65%;text-align:center;white-space:normal;top:21%}
+}
+@media(max-height:650px) {
+  main {padding-top:max(3px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  header {min-height:44px;margin-bottom:1px}
+  #game {gap:4px;padding-bottom:3px}
+  #info {min-height:55px;gap:3px}
+  #state {font-size:19px}
+  #hint {font-size:13px}
+  #controls .pad,#result button {min-height:58px}
+  nav {padding:2px}
+}
+@media(max-height:500px) and (min-width:501px) {
+  header {margin:0}
+  h1 {font-size:20px}
+  header span {display:none}
+  #game {grid-template-rows: minmax(0,1fr) auto auto;gap:3px;position:relative; max-width:960px}
+  #stage {grid-row:1;margin:0 20%}
+  #hud {position:absolute;inset:0 0 auto; height:48%; width:100%;display:flex;justify-content:space-between;pointer-events:none}
+  #choose {pointer-events:auto}
+  .player {width:21%}
+  .row {font-size:17px;flex-direction:column;gap:0}
+  .row strong {min-height:40px; display:grid;align-content:center}
+  .row span {font-size:12px;margin-top:-5px}
+  .middle {position:absolute;left:50%;top:0;transform:translateX(-50%)}
+  #clock {width:35px;height:35px;font-size:17px}
+  .score {gap:2px}
+  .score svg {width:23px;height:17px}
+  #goal {display:none}
+  #state {font-size:18px}
+  #info {min-height:40px;gap:0}
+  #hint {line-height:1.25}
+  .pad svg {width:24px;height:24px}
+  #controls .pad,#result button {min-height:46px;border-radius:15px; font-size:16px;padding:7px 11px}
+
+}
+@media(prefers-reduced-motion:reduce){ * {transition:none!important} }
+
+@media(max-width:370px){
+  header {grid-template-columns:44px 1fr auto}
+  .tools {margin-right:-4px}
+  header h1 {font-size:15px;letter-spacing:0!important}
+  .tools button {padding:0;width:44px}
+  .tools svg {width:21px}
+}
+@media(min-width:551px) and (max-width:740px) and (min-height:501px) {
+  nav button {padding-inline:6px}
+}
+
+
+
+:root:not(:lang(zh)) { --hand:Georgia,"Segoe UI","Yu Gothic","Malgun Gothic",serif }
+@media(max-height:500px) and (min-width:501px) {
+  header {width:min(100%,960px);margin:auto; grid-template-columns:44px minmax(0,1fr) auto}
+  h1 {display:none}
+  .tools {grid-column:3}
+  nav {
+    position:absolute; display:flex; left:46px; right:183px; top:-44px;
+    width:auto; max-width:540px; border:0; padding:0; gap:2px; z-index:1; height:44px;
+  }
+  nav button {height:44px; min-width:0; flex:1; padding:0; gap:3px; font-size:13px}
+  nav svg {width:18px;height:18px}
+  #goal {display:block; font-size:12px; white-space:nowrap; background:#fff9ece0; border-radius:8px}
+  #cue {top:48%;font-size:14px;padding:3px 7px;max-width:45%;white-space:normal;text-align:center}
+}
+@media(max-height:500px) and (min-width:501px) and (max-width:644px) {
+  nav button {flex-direction:column;gap:0;font-size:12px}
+  #goal {font-size:11px}
+}
+@media(max-width:550px) and (min-height:501px){
+  .duo .pad {align-self:stretch}
+}
+

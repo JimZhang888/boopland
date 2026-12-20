@@ -8,7 +8,7 @@
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const date=new Date(),today=date.getFullYear()*10000+(date.getMonth()+1)*100+date.getDate();
  const validPoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=R.W&&p.y>=0&&p.y<=R.H;
- const shot=p=>validPoint(p)&&Number.isFinite(p.t)&&p.t>=0&&p.t<=10?{x:p.x,y:p.y,t:p.t,edition:p.edition===2?2:1,guided:p.guided===true}:null;
+ const shot=p=>validPoint(p)&&Number.isFinite(p.t)&&p.t>=0&&p.t<=10?{x:p.x,y:p.y,t:p.t,edition:[2,3].includes(p.edition)?p.edition:1,guided:p.guided===true}:null;
  const record=p=>({stars:Number.isInteger(p?.stars)?clamp(p.stars,0,3):0,depth:Number.isInteger(p?.depth)?clamp(p.depth,0,32):0,shot:shot(p?.shot)});
  const draft=p=>Array.isArray(p?.seeds)&&p.seeds.length<=32?{
    seeds:p.seeds.filter(q=>validPoint(q)&&R.kinds.includes(q.kind)&&Number.isFinite(q.dir)).map(q=>({kind:q.kind,x:q.x,y:q.y,dir:q.dir,ax:0,ay:0,phase:0})),shot:shot(p.shot)
@@ -80,10 +80,12 @@
    if(run){
      if(phase==='done'&&!show()&&!stars)return T('miss',{n:page.goal-run.count});
      const complete=phase==='done'&&run.count===sparks().length;
+     if(complete&&!show()&&page?.minDepth&&run.depth<page.minDepth)return '★★★ '+T('chain',{n:page.count,d:run.depth+'/'+page.minDepth});
      return (complete?T('all')+' ':'')+T('chain',{n:run.count,d:run.depth});
    }
    if(show())return phase==='edit'?T(data.draft.seeds.length>=32?'remove':'paint'):T('ready');
    if(hint)return T(hint===2?'here':'area');
+   if(page.minDepth&&!finger&&!cursor)return '★★★ '+T('chain',{n:page.count,d:'≥'+page.minDepth});
    if(finger||cursor)return T('focus');
    return data.index<9&&mode==='stage'?T('aim'):T(R.kinds[mode==='day'?3:Math.floor(data.index/9)]+'Tip');
  }
@@ -153,8 +155,8 @@
  }
  function fire(p,isReplay=false){
    if(!p||!sparks().length)return;
-   const guided=isReplay?p.guided:hint===2,edition=isReplay?p.edition:2;
-   if(isReplay&&mode==='stage')page=edition===2?R.make(data.index):R.make(data.index,data.index*2531+7163);
+   const guided=isReplay?p.guided:hint===2,edition=isReplay?p.edition:3;
+   if(isReplay&&mode==='stage')page=R.replayBoard(data.index,edition);
    close();cursor=null;finger=null;hint=0;notice='';phase='running';
    last={x:p.x,y:p.y,t:p.t,edition,guided};run=R.newRun(sparks(),p.x,p.y,p.t);
    replay=isReplay;speed=1;tick=p.t;elapsed=tail=0;
@@ -164,7 +166,7 @@
  function finish(){
    phase='done';
    if(!show()){
-     stars=Math.min(last.guided?1:3,R.stars(page,run.count));
+     stars=Math.min(last.guided?1:3,R.stars(page,run.count,run.depth));
      const old=current();
      if(!replay&&stars&&(stars>old.stars||stars===old.stars&&(!old.shot||run.depth>old.depth))){
        old.stars=stars;old.shot=last;old.depth=run.depth;

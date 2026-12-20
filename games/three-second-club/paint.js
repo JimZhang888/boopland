@@ -1,5 +1,6 @@
 'use strict';
 const Paint=(()=>{
+  if(typeof Club==='undefined')return null; // The shared loader offers a retry.
   const sheets=['duck','items','play'].map(name=>{let im=new Image();im.src=name+'.webp';return im});
   const loaded=Promise.all(sheets.map(i=>i.decode()));
   const {mix,clamp}=Club;

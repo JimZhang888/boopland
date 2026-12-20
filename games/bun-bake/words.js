@@ -1,0 +1,15 @@
+const playWords = {
+  title:
+    '面包出炉啦|Bun Bake|パンが焼けたよ|빵이 나왔어요|Pain tout chaud|Frisch gebacken|¡Pan al horno!|Pão quentinho',
+  desc: '烤盘里留点空位，等面团挤成大面包。趁金黄一起出炉！|Leave room for dough to rise and merge. Take out a golden batch together!|生地がふくらむ場所を残して、きつね色になったらまとめて取り出そう。|반죽이 부풀고 합쳐질 자리를 남겨요. 노릇해지면 한꺼번에 꺼내요!|Laissez les pâtons gonfler et fusionner. Sortez la fournée bien dorée !|Lass Platz für den Teig zum Aufgehen und Verschmelzen. Hol alles goldbraun heraus!|Deja espacio para que las masas crezcan y se unan. ¡Saca una tanda dorada!|Deixe espaço para as massas crescerem e se juntarem. Tire uma fornada dourada!',
+  hint: '点空位放面团 · 同款挤在一起会融合|Tap to place dough · Match pairs|空きに置いて同じパンをくっつける|빈 곳에 놓고 같은 빵을 붙여요|Posez la pâte et formez des paires|Teig setzen und Paare bilden|Coloca masa y junta parejas|Coloque a massa e forme pares',
+  help: '放一团会烘热附近，按加热则整盘膨胀。同款相碰合成，火候重算。金星亮起就能点它出炉，也可整批出炉赚加成。再热两次会弹出，得分减半。|Placement heats nearby dough. Heat warms the whole tray. Matching pairs merge and start cool. Tap a starred bun or take out a whole golden batch for a bonus. Two more heats and it pops out for half points.|置くと周りが、温めると全体がふくらむ。同じパンが合体すると温度はリセット。星がついたらタップで取り出そう。まとめるとボーナス。さらに2回で飛び出し点数は半分。|놓으면 주변이, 가열하면 모두 부풀어요. 같은 빵끼리 합쳐지면 온도가 초기화돼요. 별이 뜨면 누르거나 한꺼번에 꺼내 보너스를 받아요. 두 번 더 가열하면 튀어나와 점수가 절반이에요.|La pose chauffe les voisins, le bouton toute la plaque. Deux pains identiques fusionnent et refroidissent. Touchez un pain étoilé ou sortez la fournée pour un bonus. Deux chauffes de plus et il saute pour la moitié des points.|Setzen wärmt die Nachbarn, Heizen das ganze Blech. Gleiche Brote verschmelzen und kühlen ab. Tippe auf ein Brot mit Stern oder hole mehrere für einen Bonus heraus. Nach zweimal Heizen springen sie für halbe Punkte heraus.|Colocar calienta alrededor, el botón calienta toda la bandeja. Dos iguales se unen y se enfrían. Toca un pan con estrella o saca la tanda para ganar un extra. Con dos calentones más salta y vale la mitad.|Colocar aquece ao redor, o botão aquece a assadeira toda. Pães iguais se unem e esfriam. Toque num pão com estrela ou retire vários para ganhar bônus. Com mais dois aquecimentos ele pula e vale metade.',
+  heat: '加热|Heat|温める|가열|Chauffer|Heizen|Calentar|Aquecer',
+  serve: '出炉 ×{n}|Serve ×{n}|出す ×{n}|꺼내기 ×{n}|Sortir ×{n}|Raus ×{n}|Sacar ×{n}|Tirar ×{n}',
+  gold: '金星亮啦 · 一起出炉有加成|Gold stars · Serve together for a bonus|星のパンはまとめてボーナス|별이 뜨면 함께 꺼내 보너스!|Bonus pour une fournée étoilée|Sterne zusammen herausnehmen|Saca varias estrellas para un extra|Junte estrelas para ganhar bônus',
+  jump: '弹出啦 · 半价|Popped out · Half points|飛び出した！半分の点|튀었어요 · 절반 점수|Éjecté · Demi-score|Herausgehüpft · Halbe Punkte|¡Saltó! · Mitad de puntos|Pulou! · Metade dos pontos',
+  batch:
+    '香喷喷 ×{n} · +{v}|Fresh batch ×{n} · +{v}|焼きたて ×{n} · +{v}|갓 구운 빵 ×{n} · +{v}|Fournée ×{n} · +{v}|Frisch ×{n} · +{v}|Tanda ×{n} · +{v}|Fornada ×{n} · +{v}',
+  cake: '庆祝蛋糕！|Party cake!|お祝いケーキ！|축하 케이크!|Gâteau de fête !|Festtorte!|¡Pastel de fiesta!|Bolo de festa!',
+  next: '下个|Next|次|다음|Après|Danach|Sigue|Depois'
+};

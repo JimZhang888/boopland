@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cosmos">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="cosmos.title">口袋小宇宙</title>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="paper.css">
+  <main>
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 24 24"><path d="M20 12Q12 12 3 12M10 5L3 12L10 19"/></svg>
+        <span data-i18n="common.back">返回大厅</span>
+      </a>
+      <h1><svg viewBox="0 0 36 32"><circle cx="18" cy="16" r="10.5" fill="#ffcb79" stroke="#995b39"/>
+        <path d="M7.6 15C-7 29 28 18 33 10Q35 6 26 9M16 8L13 10" stroke="#75503e"/>
+        <path d="M29 20L27 27M24 23L32 24" stroke="#bd8142"/></svg><span data-i18n="cosmos.title">口袋小宇宙</span></h1>
+      <button id="guide" data-i18n-label="cosmos.guide" data-i18n-title="cosmos.guide">
+        <svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5L2 19Q8 17 12 20Q16 17 22 19L22 5Q17 3 12 6V20M6 9L8 9M6 12L8 12M16 9L18 9M16 12L18 12"/></svg>
+        <span data-i18n="cosmos.guide"></span>
+      </button>
+    </header>
+    <section id="sky">
+      <canvas id="space" tabindex="0" data-i18n-label="cosmos.play"></canvas>
+      <div class="hud">
+        <button id="mode" data-i18n-title="cosmos.modes">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M5 11C-8 26 36 6 17 7M18 2V6M16 4H20"/></svg>
+          <span></span><svg viewBox="0 0 20 20"><path d="M5 8L10 13L15 8"/></svg>
+        </button>
+        <button id="photo" data-i18n-label="cosmos.photo" data-i18n-title="cosmos.photo" hidden>
+          <svg viewBox="0 0 24 24"><path d="M5 7L8 7L10 4H14L16 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18V9Q2 7 5 7Z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <button id="speed">1×</button>
+        <button id="pause"><svg viewBox="0 0 24 24"><path d="M8 6L8 18M16 6L16 18" stroke-width="4"/></svg></button>
+      </div>
+      <div id="goal"></div>
+      <button id="result" hidden></button>
+      <div id="hint" aria-live="polite"></div>
+    </section>
+    <footer>
+      <button id="undo" data-i18n-title="cosmos.undo" data-i18n-label="cosmos.undo">
+        <svg viewBox="0 0 24 24"><path d="M3 10L9 4M3 10L9 15M4 10Q24 4 20 15Q19 19 11 20"/></svg>
+        <span data-i18n="cosmos.undo"></span>
+      </button>
+      <div role="group" id="palette" data-i18n-label="cosmos.pick"></div>
+      <button id="reset" data-i18n-label="cosmos.reset" data-i18n-title="cosmos.reset">
+        <svg viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 6 18M3 4L3 11L10 10"/></svg>
+        <span data-i18n="cosmos.reset"></span>
+      </button>
+    </footer>
+  </main>
+  <dialog aria-labelledby="caption">
+    <div class="sheet">
+      <div class="top"><h2 id="caption"></h2><button id="close" data-i18n-label="cosmos.close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="orbit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

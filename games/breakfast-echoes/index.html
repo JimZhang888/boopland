@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="echoes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="echoes.title">分身早餐车</title>
+<script src="../../game-loader.js?v=1" data-scripts="4" data-load-images="#atlas,#van"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./style.css">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12l17-.2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 4q4-1 7 1 4-2 10-1v15q-6-1-10 1-4-2-10-1V4zM12 6v13M5 8h4m6 0h4M5 12h3m7 0h3"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="m3 4 .5 6L10 9M4 9c5-11 19-6 17 5-1.5 8-13 10-16 2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4q0-2 2-1l13 8q2 1 0 2L7 21q-2 1-2-1Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m5 12 13-.1M12 6l6 6-6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 6L21 5" stroke-width="3"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 4 2 2 2 1 3L9 20l-6 1zM14 5l5 5M4 15l5 5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M12 6a8 8 0 1 1-.1 0M9 2h6m-3 4V3m0 7v4l3 2M18 7l2-2"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="m16 2 4 4-4 4m4-4H8q-5 0-5 6m5 10-4-4 4-4m-4 4h12q5 0 5-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+</defs></svg>
+<img id="atlas" src="./kitchen.webp" hidden alt="">
+<div id="shell">
+ <header>
+  <a href="../../games.html" class="back" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arrow"/></svg><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="echoes.title">分身早餐车</h1>
+  <button id="choose"><svg><use href="#book"/></svg><span data-i18n="echoes.menu"></span></button>
+  <button id="help" data-i18n-label="echoes.help">?</button>
+ </header>
+ <main>
+  <section id="stage" data-i18n-label="echoes.title">
+   <div id="board">
+    <img id="van" alt="" draggable="false" src="./van.svg">
+    <svg id="routes" viewBox="0 0 620 588" aria-hidden="true"></svg>
+    <div id="stations"></div>
+    <div id="team"></div>
+    <div id="pops"></div>
+   </div>
+  </section>
+  <div id="order">
+   <div id="ticket"><b id="number"></b><span id="goal"></span></div>
+   <div id="steps"></div>
+  </div>
+  <div id="note" aria-live="polite"><span id="who"></span><strong id="hint"></strong></div>
+  <section id="deck">
+   <div id="controls">
+    <button id="toggle"></button>
+    <div id="time"><span id="digits"></span><div id="progress"><i></i></div></div>
+    <button id="speed" data-i18n-label="echoes.speed">1×</button>
+   </div>
+   <div id="tracks"></div>
+  </section>
+  <div id="actions">
+   <button id="reset" data-i18n-label="echoes.reset" data-i18n-title="echoes.reset"><svg><use href="#redo"/></svg></button>
+   <button id="relay" class="primary"></button>
+  </div>
+ </main>
+</div>
+<dialog id="sheet" aria-labelledby="heading">
+ <div class="bar">
+  <a href="../../games.html" class="back" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arrow"/></svg></a>
+  <h2 id="heading"></h2>
+  <button id="closeSheet" data-i18n-label="echoes.close"><svg><use href="#close"/></svg></button>
+ </div>
+ <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./shift.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

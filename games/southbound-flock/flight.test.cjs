@@ -41,7 +41,9 @@ test('Fork grants once; advertised skies and bonuses agree with the following le
    let c=structuredClone(s),sky=F.forecast(seed,1,road);
    assert.ok(F.camp(c,road));assert.ok(!F.camp(c,road));assert.ok(F.valid(c));
    assert.equal(c.supply,2+F.roads[road].food);
-   assert.deepEqual(c.energy,s.energy.map((v,i)=>Math.min(v+F.roads[road].rest,F.max[i])));
+   const rest=road===1&&sky[0].sky==='head'?2:F.roads[road].rest;
+   assert.deepEqual(c.energy,s.energy.map((v,i)=>Math.min(v+rest,F.max[i])));
+   assert.equal(c.lift,road===2&&sky[0].sky==='pass'?Math.min(3,s.lift+2):s.lift);
    assert.deepEqual(F.sky(c),sky);
    assert.deepEqual(F.preview(c).weather,sky[0]);
   }
@@ -66,7 +68,7 @@ test('Same day, diverging routes, cap and badge checks',()=>{
   assert.deepEqual(daily,{...s,daily:true});
   assert.ok(!F.fly(daily)&&!F.recover(daily)&&!F.swap(daily,0,2));
  }
- const all=run(264,'high','craft').s;
+ const all=run(88,'high','craft').s;
  assert.ok(all.phase==='won'&&F.badges(all).every(Boolean));
 });
 test('Damaged saves and invalid routes',()=>{
@@ -88,7 +90,7 @@ test('Strategy samples; these are deterministic bots, not player win rates',()=>
    count.push(wins);
   }
   console.log(style,count);
-  assert.deepEqual(count,{fixed:[0,0,0],strong:[148,189,206],craft:[428,480,499]}[style]);
+  assert.deepEqual(count,{fixed:[0,0,0],strong:[78,179,153],craft:[432,473,486]}[style]);
  }
 });
 test('Catalogue and all dynamic messages have complete dictionaries',()=>{

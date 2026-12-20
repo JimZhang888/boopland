@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="psnap">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="psnap.title">错位摄影师</title>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./camera.css">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a3 3 0 1 1 4.6 2.4q-2 1.1-1.8 2.8M12 17v.1"/></symbol>
+ <symbol id="prints" viewBox="0 0 24 24"><path d="M5 16H2V3h14v2M7 7h15v14H7zM8 17l4-5 3.5 4 2-2 4 4"/><circle cx="18" cy="11" r="1"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-5l-2-2m2 2 2-2"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6.5h3.3l1.8-3h6l1.8 3H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/><path d="M19 9.5h.1"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.3 6M4 5v6h6"/></symbol>
+ <symbol id="frame" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20m-4-4 4 4 4-4M8 6l4-4 4 4M2 12h20M6 8l-4 4 4 4m12 0 4-4-4-4"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.2-5L9 8.5Z"/></symbol>
+ <symbol id="magic" viewBox="0 0 24 24"><path d="M9 5q.6 7 7 8-6.5.5-7 8-1-7.5-7-8 6-1 7-8ZM18 2q.4 4 4 5-3.6.3-4 5-.4-4.7-4-5 3.6-1 4-5Z"/></symbol>
+</svg>
+<main>
+ <header>
+  <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+  <h1>
+   <svg class="logo" viewBox="0 0 50 44" aria-hidden="true">
+    <path d="M8 14v-4h8v4" fill="#de845f"/><rect x="4" y="13" width="41" height="27" rx="5" fill="#faf0d9"/>
+    <path d="M4.4 20h40v14h-40Z" fill="#84a28a"/><path d="M21 13l2-5h10l2 5" fill="#f7efd7"/>
+    <circle cx="26" cy="26" r="10" fill="#fff7e7"/><circle cx="26" cy="26" r="6.7" fill="#526864"/>
+    <path d="M23 25q0-2 2-2" stroke="#fff"/><circle cx="10" cy="17" r="1" fill="#e88256"/>
+    <path d="m38 7 3-4m0 7 5-1" stroke="#cc8231" stroke-width="2.4"/>
+   </svg><span data-i18n="psnap.title">错位摄影师</span>
+  </h1>
+  <nav>
+   <button id="helpBtn" data-i18n-label="psnap.help" data-i18n-title="psnap.help"><svg><use href="#help"/></svg></button>
+   <button id="albumBtn" data-i18n-label="psnap.album"><svg><use href="#prints"/></svg><span data-i18n="psnap.album">相册</span><b id="count">0</b></button>
+  </nav>
+ </header>
+ <section id="studio">
+  <div class="viewport">
+   <div class="finder">
+    <canvas id="stage" tabindex="0" data-i18n-label="psnap.drag"></canvas>
+    <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="compass" hidden></div>
+   </div>
+  </div>
+  <div class="console">
+   <div class="brief">
+    <button id="prevBtn" data-i18n-label="psnap.prev"><svg><use href="#prev"/></svg></button>
+    <div class="goal">
+     <button id="swap"><span id="number"></span><span id="kind"></span><span id="won"></span></button>
+     <h2 id="task"></h2>
+    </div>
+    <button id="nextBtn" data-i18n-label="psnap.next"><svg><use href="#next"/></svg></button>
+   </div>
+   <div class="modes">
+    <button id="mission" data-i18n="psnap.main"></button>
+    <button id="secret"><svg><use href="#magic"/></svg><span data-i18n="psnap.secret"></span></button>
+    <button id="freeBtn" data-i18n="psnap.free"></button>
+   </div>
+   <div class="feedback">
+    <div class="notes"><p id="message" role="status"></p><div class="track"><div id="heat"></div></div></div>
+    <button id="hintBtn" data-i18n-label="psnap.hint" data-i18n-title="psnap.hint"><svg><use href="#bulb"/></svg></button>
+   </div>
+   <div class="focus">
+    <button id="minus" data-i18n-label="psnap.less">−</button>
+    <div class="dial">
+     <label for="zoom"><span data-i18n="psnap.focal"></span> <output id="f"></output></label>
+     <input type="range" id="zoom" min="26" max="76" value="49">
+    </div>
+    <button id="plus" data-i18n-label="psnap.more">+</button>
+   </div>
+   <div class="actions">
+    <button id="resetBtn"><svg><use href="#reset"/></svg><span data-i18n="psnap.reset"></span></button>
+    <button id="shoot" data-i18n-label="psnap.shoot" data-i18n-title="psnap.shoot"><svg><use href="#camera"/></svg></button>
+    <button id="frameBtn"><svg><use href="#frame"/></svg><span data-i18n="psnap.frame"></span></button>
+   </div>
+  </div>
+ </section>
+ <footer id="roll"></footer>
+</main>
+<dialog aria-labelledby="modalTitle">
+ <div class="bar"><h2 id="modalTitle"></h2><button id="closeBtn" data-i18n-label="psnap.close"><svg><use href="#close"/></svg></button></div>
+ <div id="inside"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./sprites.js"></script>
+<script src="./optics.js"></script>
+<script src="./paint.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

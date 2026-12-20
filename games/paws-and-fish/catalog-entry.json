@@ -1,0 +1,43 @@
+{
+  "title": "猫爪抢鱼干",
+  "description": "按住偷鱼，松手骗拍。和朋友同屏斗爪，或连挑九只猫咪。",
+  "category": "动作",
+  "path": "./games/paws-and-fish/index.html",
+  "cover": "./games/paws-and-fish/cover.webp",
+  "color": "#fbf0dd",
+  "locales": {
+    "en": {
+      "title": "Paws & Fish",
+      "description": "Hold to steal the fish, let go to dodge. Challenge a friend on one screen or face nine cats."
+    },
+    "ja": {
+      "title": "ねこのお魚争奪戦",
+      "description": "長押しで魚を狙い、離してねこパンチをかわそう。ひとつの画面で友達と対戦、または9匹に挑戦！"
+    },
+    "ko": {
+      "title": "고양이 생선 쟁탈전",
+      "description": "꾹 눌러 생선을 훔치고 손을 떼서 앞발을 피하세요. 한 화면에서 친구와 겨루거나 고양이 아홉 마리에게 도전하세요."
+    },
+    "fr": {
+      "title": "Duel de pattes",
+      "description": "Maintiens pour voler le poisson, lâche pour esquiver. Défie un ami sur le même écran ou affronte neuf chats."
+    },
+    "de": {
+      "title": "Pfoten am Fisch",
+      "description": "Halte gedrückt und lass zum Ausweichen los. Spielt zu zweit an einem Bildschirm oder tritt gegen neun Katzen an."
+    },
+    "es": {
+      "title": "Zarpas y peces",
+      "description": "Mantén pulsado para robar el pez y suelta para esquivar. Reta a un amigo en la misma pantalla o a nueve gatos."
+    },
+    "pt-BR": {
+      "title": "Patas e peixes",
+      "description": "Segure para roubar o peixe e solte para desviar. Desafie um amigo na mesma tela ou enfrente nove gatos."
+    }
+  },
+  "searchAliases": [
+    "噗通创意十作",
+    "双人同屏",
+    "Paws & Fish"
+  ]
+}

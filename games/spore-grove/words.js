@@ -1,0 +1,14 @@
+const playWords = {
+  title:
+    '蘑菇疯长|Spore Grove|きのこの森|버섯 숲|Folie fongique|Pilzwald|Bosque de setas|Bosque de cogumelos',
+  desc: '点一下种蘑菇，看孢子飞舞。让异色蘑菇相遇，收集奇妙新品种。|Plant a mushroom and watch spores fly. Cross colors to discover rare species.|きのこを植えて胞子を飛ばそう。違う色を掛け合わせて新種を発見！|버섯을 심고 다른 색 포자를 만나게 해 신종을 찾아요.|Plantez un champignon et croisez les couleurs pour découvrir des espèces rares.|Pflanze Pilze und kreuze Farben, um seltene Arten zu entdecken.|Planta setas y cruza esporas de colores para descubrir especies raras.|Plante cogumelos e cruze as cores para descobrir espécies raras.',
+  hint: '点空地种下 · 异色相遇会变种|Plant on bare soil · Mix colors|空き地に植えて色を混ぜよう|빈 땅에 심고 색을 섞어요|Plantez et croisez les couleurs|Freie Erde antippen · Farben kreuzen|Planta y mezcla colores|Plante e misture cores',
+  help: '按住预览孢子去向，松手种下。异色混出新种，新种再与其他颜色相遇会长出花冠。让两种花冠相遇，找到最后一朵。点蘑菇收获相连同种，满地时收获全场同种。|Hold to preview spores. Release to plant. Mix colors for hybrids. Cross a hybrid with another color for a crown. Mix two different crowns for the last species. Tap to pick a connected group, or all of its kind when full.|長押しで胞子の行き先を確認。離して植えよう。異色で新種、新種と別の色で王冠に。別々の王冠で最後の種に。タップで同種をまとめて収穫。満杯なら同種すべて。|길게 눌러 경로를 보고 놓아 심어요. 다른 색을 섞어 신종을, 다시 섞어 왕관을 만들어요. 다른 왕관 둘로 마지막 종을 찾아요. 누르면 연결된 같은 종을, 가득 차면 같은 종 모두를 수확해요.|Maintenez pour voir le trajet. Relâchez pour planter. Deux couleurs donnent un hybride, un nouveau croisement donne une couronne. Croisez deux couronnes différentes pour la dernière espèce. Touchez un groupe pour le cueillir, ou toute l’espèce si le sol est plein.|Halte für die Vorschau, lass zum Pflanzen los. Kreuze Farben für Hybriden, dann erneut für Kronen. Zwei verschiedene Kronen ergeben die letzte Art. Tippe zum Ernten einer Gruppe, bei vollem Beet der ganzen Art.|Mantén para ver las rutas y suelta para plantar. Mezcla colores para crear híbridos y vuelve a cruzarlos para obtener coronas. Combina dos coronas distintas para la última especie. Toca un grupo para recogerlo. Si está lleno, recoges toda la especie.|Segure para ver a rota e solte para plantar. Misture cores para criar híbridos e cruze de novo para obter coroas. Duas coroas diferentes dão a última espécie. Toque para colher um grupo ou toda a espécie se o terreno estiver cheio.',
+  change: '换一颗|Swap|種を替える|씨앗 교체|Changer|Wechseln|Cambiar|Trocar',
+  pick: '点蘑菇采收 · 同种一起摘|Tap a mushroom to harvest its kind|タップで同種を収穫|눌러서 같은 종을 수확해요|Touchez pour récolter une espèce|Antippen und eine Art ernten|Toca para cosechar una especie|Toque para colher uma espécie',
+  fresh:
+    '新品种！图鉴 {n}/10|New species! {n}/10|新種！ {n}/10|신종 발견! {n}/10|Découverte ! {n}/10|Neue Art! {n}/10|¡Nueva especie! {n}/10|Nova espécie! {n}/10',
+  harvest:
+    '一起摘了 {n} 朵|Picked {n} mushrooms|{n}本収穫|{n}개 수확|Récolte ×{n}|Ernte ×{n}|Cosecha ×{n}|Colheita ×{n}',
+  next: '种子|Seed|種|씨앗|Spore|Spore|Espora|Esporo'
+};

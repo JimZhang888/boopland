@@ -1,0 +1,38 @@
+{
+  "title": "小熊淘金记",
+  "description": "画圈松沙，轻轻倾斜淘金盘，看看最后一层沙下藏着什么。",
+  "category": "休闲",
+  "path": "./games/bear-gold-pan/index.html",
+  "color": "#fcefdb",
+  "cover": "./games/bear-gold-pan/cover-featured.webp",
+  "locales": {
+    "en": {
+      "title": "Bear’s Gold Pan",
+      "description": "Swirl the sand, tip the pan and see what lies beneath the last layer."
+    },
+    "ja": {
+      "title": "こぐまの砂金探し",
+      "description": "くるくる回して砂をほぐし、お皿をそっと傾けよう。最後の砂の下には何があるかな？"
+    },
+    "ko": {
+      "title": "아기 곰의 사금 찾기",
+      "description": "빙글빙글 돌려 모래를 풀고 접시를 살짝 기울여요. 마지막 모래 밑에는 무엇이 숨어 있을까요?"
+    },
+    "fr": {
+      "title": "Ourson cherche de l’or",
+      "description": "Fais tourner le sable et incline doucement la batée. Que cache la dernière couche ?"
+    },
+    "de": {
+      "title": "Bärchens Goldsuche",
+      "description": "Kreise mit der Pfanne und kippe sie vorsichtig. Was liegt unter dem letzten Rest Sand?"
+    },
+    "es": {
+      "title": "Osito busca oro",
+      "description": "Gira la batea e inclínala con cuidado. ¿Qué habrá bajo la última capa de arena?"
+    },
+    "pt-BR": {
+      "title": "Ursinho garimpeiro",
+      "description": "Gire a bateia e incline devagar. O que será que a última camada de areia esconde?"
+    }
+  }
+}

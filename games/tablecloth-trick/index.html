@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tablecloth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">抽桌布大师</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="M15.5 4.5Q12 8 8 12l7.5 7.4"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4.3 9.5A8.2 8.2 0 1 1 5 16M4 4l.1 6 5.7-1"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.4"/><rect x="14" y="4" width="6" height="6" rx="1.4"/><rect x="4" y="14" width="6" height="6" rx="1.4"/><rect x="14" y="14" width="6" height="6" rx="1.4"/></symbol>
+    <symbol id="slow" viewBox="0 0 24 24"><path d="M10 4a8 8 0 1 1 0 16M6 6l-.6.5M3.5 11v1M5 16l.6.7M11 9l5 3-5 3Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+  </defs>
+</svg>
+<main>
+<header>
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><path d="M10 5L3 12l7 7M4 12h17"/></svg><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="title"></h1>
+  <div>
+    <button id="help" data-i18n-label="help" data-i18n-title="help"><svg><circle cx="12" cy="12" r="9.4"/><path d="M9 9c.7-4.9 8.5-2.9 5 1.4L12 12v1.2M12 16.6v.1"/></svg></button>
+    <button id="reset" data-i18n-label="retry" data-i18n-title="retry"><svg><use href="#again"/></svg></button>
+  </div>
+</header>
+<section class="selection">
+  <button id="before" class="round" data-i18n-label="previous"><svg><use href="#prev"/></svg></button>
+  <button id="choose" data-i18n-title="menu" data-i18n-label="menu">
+    <span><svg><use href="#grid"/></svg><b id="number"></b><span id="medals"></span></span>
+    <strong id="name"></strong>
+  </button>
+  <button id="after" class="round" data-i18n-label="next"><svg class="mirror"><use href="#prev"/></svg></button>
+</section>
+<div id="stage"><canvas data-i18n-label="gesture"></canvas></div>
+<footer>
+  <div id="message" aria-live="polite">
+    <strong id="status"></strong>
+    <span id="goal"></span>
+  </div>
+  <div id="controls" hidden>
+    <button id="replay" class="paper"><svg><use href="#slow"/></svg><span data-i18n="slow"></span></button>
+    <button id="retry" class="paper"><svg><use href="#again"/></svg><span data-i18n="retry"></span></button>
+    <button id="next" class="green"><span data-i18n="next"></span><svg class="mirror"><use href="#prev"/></svg></button>
+  </div>
+  <div id="player" hidden>
+    <button id="play" class="round"><svg><use href="#pause"/></svg></button>
+    <input type="range" min="0" step="1" id="slider" data-i18n-label="slow">
+    <button id="done" class="paper" data-i18n="close"></button>
+  </div>
+</footer>
+</main>
+<dialog>
+<div class="top"><h2></h2><button id="close" data-i18n-label="close"><svg><use href="#cross"/></svg></button></div>
+<div class="content">
+  <div id="list"></div>
+  <div id="tips">
+    <p data-i18n="how1"></p><p data-i18n="how2"></p><p data-i18n="how3"></p>
+    <button id="ok" class="green" data-i18n="go"></button>
+  </div>
+</div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./physics.js"></script>
+<script src="./art.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

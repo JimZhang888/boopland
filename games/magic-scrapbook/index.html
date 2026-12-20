@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="magic-scrapbook">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">万能剪贴簿</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <button id="album" data-i18n-label="album" data-i18n-title="album"><i data-icon="album"></i><small id="count"></small></button>
+    <button id="help" data-icon="help" data-i18n-label="help" data-i18n-title="help"></button>
+  </header>
+  <div id="mission"><b id="page"></b><h2 id="goal"></h2></div>
+  <section id="stage"><div id="paper"><canvas id="board" width="840" height="920" data-i18n-label="board"></canvas></div></section>
+  <footer>
+    <div id="hint" role="status"></div>
+    <div class="tools" id="edit">
+      <button id="undo" data-icon="undo" data-i18n-label="undo" data-i18n-title="undo"></button>
+      <button id="reset" data-icon="reset" data-i18n-label="reset" data-i18n-title="reset"></button>
+      <button id="rotate" data-icon="rotate" data-i18n-label="rotate" data-i18n-title="rotate"></button>
+      <button id="less" data-icon="less" data-i18n-label="less" data-i18n-title="less"></button>
+      <button id="more" data-icon="more" data-i18n-label="more" data-i18n-title="more"></button>
+      <button id="suggest" data-icon="idea" data-i18n-label="idea" data-i18n-title="idea"></button>
+      <button id="palette" data-icon="add" data-i18n-label="add" data-i18n-title="add" hidden></button>
+      <button id="keep" data-icon="heart" data-i18n-label="keep" data-i18n-title="keep" hidden></button>
+    </div>
+    <div class="tools" id="success" hidden>
+      <button id="backstep" data-icon="undo" data-i18n-label="undo" data-i18n-title="undo"></button>
+      <button id="again"><i data-icon="reset"></i><span data-i18n="again"></span></button>
+      <button id="next"></button>
+    </div>
+  </footer>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="top"><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="close"></button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="rules.js"></script>
+<script src="scene.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

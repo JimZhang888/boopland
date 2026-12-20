@@ -120,6 +120,18 @@ class Simulation{
  }
  snapshot(){return{t:this.t,status:this.status,x:this.cab.position.x,y:this.cab.position.y,angle:this.cab.angle,broken:this.broken,cargo:this.cargo?copy(this.cargo.position):null,bodies:[...this.bodies.values()].map(b=>({id:b.gameId,x:b.position.x,y:b.position.y,a:b.angle,v:b.speed}))};}
 }
-const api={kinds,linkTypes,levels:levelData,cab,example,sockets,cost,anchors,connections,graph,validParts,Simulation,copy,dist,clamp};
+const missions=[
+ ['solo'],['cost',9],['time',8],['solo'],['time',8],['cost',18],
+ ['solo'],['cost',9],['time',8],['clean'],['cost',9],['time',21]
+];
+function medal(level,parts,run){
+ if(run.status!=='win'||!missions[level])return false;
+ const [kind,target]=missions[level];
+ if(kind==='time')return run.t<=target;
+ if(kind==='cost')return parts.reduce((sum,p)=>sum+cost(p),0)<=target;
+ if(kind==='clean')return run.broken===0;
+ return parts.filter(p=>p.type==='motor').length===1;
+}
+const api={missions,medal,kinds,linkTypes,levels:levelData,cab,example,sockets,cost,anchors,connections,graph,validParts,Simulation,copy,dist,clamp};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PaperMachine=api;
 })(typeof window!=='undefined'?window:globalThis);

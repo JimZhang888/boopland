@@ -1,5 +1,15 @@
 (() => {
   'use strict'
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
+  "zh-CN": {"zoom": "按住拖动放大"},
+  "en": {"zoom": "Hold and slide to zoom"},
+  "ja": {"zoom": "長押しして拡大"},
+  "ko": {"zoom": "길게 눌러 확대"},
+  "fr": {"zoom": "Maintenir pour agrandir"},
+  "de": {"zoom": "Gedrückt halten für Lupe"},
+  "es": {"zoom": "Mantén para ampliar"},
+  "pt-BR": {"zoom": "Segure para ampliar"}
+});
   const $=s=>document.querySelector(s)
   const t=(key,values)=>BooplandI18n.t('odd-buddies.'+key,values)
   const rand=n=>Math.floor(Math.random()*n)
@@ -70,7 +80,10 @@
       const pool=Array.from({length:count},(_,i)=>i).filter(i=>i!==odd);
       while(group.length<7)group.push(pool.splice(rand(pool.length),1)[0]);
     }
-    return {a,key,group,common:{...base,[key]:x},different:{...base,[key]:y},odd,count}
+    // On repeat visits, alternate two scarf colours independently of the
+    // answer. Both colours recur, so the face or paws still decide the round.
+    const scarves=!group.length&&repeat&&!timed&&page>=2&&['mouth','eyes','paw','ear'].includes(key);
+    return {a,key,group,scarves,common:{...base,[key]:x},different:{...base,[key]:y},odd,count}
   }
   const storeKey='boopland.odd-buddies.v1'
   const blank=()=>({page:0,index:0,stars:Array(12).fill(0),perfect:true,best:0,chain:0,first:0,question:null})
@@ -117,6 +130,7 @@
     else if(message==='ask'&&!timed&&q?.group?.length)text=t('unique')
     else if(message==='ask'&&!timed&&state.first>1)text='★ '+t('streak',{n:state.first})
     else if(message==='ask'&&timed&&run.streak)text=t('streak',{n:run.streak})
+    else if(message==='ask'&&!timed&&state.index===0)text=t(message)+' · '+BooplandI18n.t('oddLens.zoom')
     else text=t(message)
     $('#prompt').textContent=text
     $('#prompt').className=['lost','miss','over'].includes(message)?'error':''
@@ -165,7 +179,46 @@
     }
   }
   new ResizeObserver(layout).observe(field)
+  const lens=document.createElement('canvas')
+  lens.id='lens';lens.hidden=true;lens.width=lens.height=360
+  lens.setAttribute('aria-hidden','true')
+  document.body.append(lens)
+  let hold, suppress=false
+  function magnify(x,y){
+    const tile=document.elementFromPoint(x,y)?.closest('.tile')
+    if(!tile||!board.contains(tile))return
+    const ctx=lens.getContext('2d')
+    ctx.clearRect(0,0,360,360)
+    ctx.drawImage(tile.firstChild,31,31,298,298)
+    lens.hidden=false
+    const size=lens.offsetWidth
+    lens.style.left=Math.max(2,Math.min(innerWidth-size-2,x-size/2))+'px'
+    lens.style.top=(y>size+42?y-size-34:y+34)+'px'
+  }
+  function releaseLens(){
+    clearTimeout(hold?.timer);hold=null;lens.hidden=true
+  }
+  board.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button||modal||phase!=='play')return
+    releaseLens();suppress=false
+    hold={x:e.clientX,y:e.clientY,id:e.pointerId}
+    hold.timer=setTimeout(()=>{suppress=true;magnify(hold.x,hold.y)},260)
+  })
+  window.addEventListener('pointermove',e=>{
+    if(hold?.id!==e.pointerId)return
+    hold.x=e.clientX;hold.y=e.clientY
+    if(suppress)magnify(hold.x,hold.y)
+  })
+  for(const name of ['pointerup','pointercancel'])window.addEventListener(name,e=>{
+    if(e.pointerId===hold?.id)releaseLens()
+  })
+  window.addEventListener('blur',releaseLens)
+  board.addEventListener('click',e=>{
+    if(suppress&&e.detail){e.stopPropagation();suppress=false}
+  },true)
+  board.addEventListener('contextmenu',e=>e.preventDefault())
   function newBoard(){
+    releaseLens()
     clearTimeout(advanceTimer)
     phase='play';clue=0
     if(timed){
@@ -187,10 +240,13 @@
       const third=[0,1,2,3].find(v=>v!==q.common[q.key]&&v!==q.different[q.key])
       images.push(Sketch.paint(q.a,{...q.common,[q.key]:third}))
     }
+    const alternate=q.scarves&&!timed?[q.common,q.different].map(s=>
+      Sketch.paint(q.a,{...s,neck:s.neck===1?3:1})):null
     tiles=Array.from({length:q.count},(_,i)=>{
       const b=document.createElement('button'),canvas=document.createElement('canvas')
       canvas.width=canvas.height=images[0].width
-      canvas.getContext('2d').drawImage(images[group.has(i)?2:Number(i===q.odd)],0,0)
+      const face=Number(i===q.odd)
+      canvas.getContext('2d').drawImage(group.has(i)?images[2]:alternate&&i%2?alternate[face]:images[face],0,0)
       b.className='tile'
       b.append(canvas)
       b.addEventListener('click',()=>choose(i))
@@ -355,6 +411,7 @@
     if(!modal&&e.key==='Escape'&&timed){e.preventDefault();stopClock('pause')}
   })
   function open(kind){
+    releaseLens()
     modal=kind;focusBefore=document.activeElement
     fillModal()
     popup.showModal()

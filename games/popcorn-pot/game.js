@@ -59,6 +59,7 @@
       beams = [];
     let touch = null,
       swipe = null;
+    let precise = false;
     let combo = 0,
       rest = 0,
       aim = null,
@@ -154,9 +155,14 @@
       const drag = Math.hypot(x - swipe.x, y - swipe.y) > 10;
       touch.axis = drag ? Math.atan2(y - touch.y, x - touch.x) : swipe.axis;
     }
+    function targets(pepper) {
+      return grains.filter(o => o.butter && inBeam(pepper, o));
+    }
     function tap(x, y) {
       if (touch) {
         pointPepper(x, y);
+        // Only the initial shot can earn the precision bonus.
+        for (const butter of targets(touch)) butter.direct = true;
         x = touch.x;
         y = touch.y;
         touch = swipe = null;
@@ -169,6 +175,8 @@
       rest = 0;
       combo = 0;
       const start = nearest(x, y);
+      if (start.butter && Math.hypot(x - start.x, y - start.y) < 20) start.direct = true;
+      precise = grains.some(o => o.direct);
       light(start, cx - start.x, cy - start.y, 3, 0.1);
       for (const o of grains) if (Math.hypot(o.x - x, o.y - y) < 52) light(o, o.x - x, o.y - y, 2, 0.18);
       rings.push({ x, y, t: 0, r: 53 });
@@ -178,7 +186,8 @@
       combo++;
       game.feat = Math.max(game.feat, combo);
       beat = 0.22;
-      const value = o.butter ? 5 : combo % 5 === 0 ? 3 : 1;
+      const value = (o.butter ? 5 : combo % 5 === 0 ? 3 : 1)
+        + (o.direct ? 7 : 0) + (precise && combo % 15 === 0 ? 2 : 0);
       add(value, o.x, o.y, '#ffe164', combo < 5 || value > 1);
       const f = 205 + (combo % 11) * 39 + rnd() * 60;
       tone(f, 0.083, 0.06, f * 2.8);
@@ -338,6 +347,10 @@
           if (o.heat > 0) oval(o.x, o.y, 19, 19, '#ffdf64aa', '#fff8bf', 2);
           kernel(o, t);
         }
+        if (touch) for (const butter of targets(touch)) {
+          star(butter.x, butter.y - 24, 11, '#fffcd0');
+          J.label('+7', butter.x, butter.y, 16, ink);
+        }
         if (aim && Math.hypot(aim.x - cx, aim.y - cy) < pan + 32) {
           oval(aim.x, aim.y, 52, 52, '#fff3ba52', '#fffde2', 2.5);
         }
@@ -357,7 +370,7 @@
         J.label(jar.length + ' / ' + amount, 225, 28, 21);
         if (combo && (busy || rest > 0 || done)) {
           box(262, 457, 94, 42, 21, '#fff4cd', ink, 1.5);
-          J.label('× ' + combo, 309, 478, 25, '#a7452d');
+          J.label((precise ? '★ × ' : '× ') + combo, 309, 478, 25, '#a7452d');
         }
         sprite(15, 210, 474 + (beat > 0 ? Math.sin(beat * 28) * 4 : 0), 114);
         for (const p of flying) {

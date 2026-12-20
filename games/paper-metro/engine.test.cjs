@@ -18,7 +18,7 @@ test('calm mode survives crowding without deleting existing passengers',()=>{con
 test('weekly supplies freeze time and grant exactly the chosen resources',()=>{const g=quiet();for(let i=0;i<1202;i++)g.tick(.05);assert.equal(g.supply,true);const time=g.time;g.tick(1);assert.equal(g.time,time);assert.equal(g.chooseSupply('bad'),false);assert.equal(g.chooseSupply('line'),true);assert.equal(g.fleet,4);assert.equal(g.unlocked,4);assert.equal(g.chooseSupply('train'),false);g.supply=true;g.chooseSupply('carriage');assert.equal(g.capacity,8);assert.equal(g.fleet,5);g.supply=true;g.chooseSupply('train');assert.equal(g.fleet,7);});
 test('long simulations grow stations, preserve riders, and respect capacity',()=>{const g=new Metro({seed:12,calm:true});g.setRoute(0,[0,1,3,4,2]);for(let i=0;i<12000;i++){if(g.supply)g.chooseSupply('carriage');g.tick(.05);if(i%440===0){g.setRoute(0,g.stations.map(s=>s.id));if(g.freeTrains&&g.lines[0].trains.length<5)g.assignTrain(0,1);}assert.equal(passengerCount(g),g.totalSpawned);for(const l of g.lines)for(const tr of l.trains)assert.ok(tr.load.length<=g.capacity);}assert.equal(g.stations.length,18);assert.ok(g.score>150);assert.ok(g.capacity>=20);assert.ok(g.freeTrains>=0);});
 test('all eight dictionaries have complete keys and interpolation values',()=>{let catalog;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(scope,c)=>{assert.equal(scope,'metro');catalog=c;}}});assert.equal(Object.keys(catalog).length,8);for(const lang of Object.keys(catalog)){assert.deepEqual(Object.keys(catalog[lang]),Object.keys(catalog.en));for(const [key,text]of Object.entries(catalog[lang])){assert.ok(text.length>0);assert.deepEqual([...text.matchAll(/\{\w+\}/g)].map(x=>x[0]).sort(),[...catalog.en[key].matchAll(/\{\w+\}/g)].map(x=>x[0]).sort());}}});
-test('lobby entry is unique and all referenced local resources exist',()=>{const root=path.join(__dirname,'../..');const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/paper-metro/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);assert.ok(fs.existsSync(path.join(root,entries[0].cover)));for(const match of fs.readFileSync(path.join(__dirname,'index.html'),'utf8').matchAll(/(?:src|href)="(\.[^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1])),match[1]);});
+test('lobby entry is unique and all referenced local resources exist',()=>{const root=path.join(__dirname,'../..');const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/paper-metro/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);assert.ok(fs.existsSync(path.join(root,entries[0].cover)));for(const match of fs.readFileSync(path.join(__dirname,'index.html'),'utf8').matchAll(/(?:src|href)="(\.[^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split(/[?#]/)[0])),match[1]);});
 
 test('route changes during a stop deliver matching riders once and preserve riders continuing onward', () => {
   for (const change of ['remove', 'clear', 'redraw']) {
@@ -41,4 +41,17 @@ test('route changes during a stop deliver matching riders once and preserve ride
     assert.equal(game.score, 2);
     assert.equal(passengerCount(game), 2);
   }
+});
+
+test('a draft can connect stranded riders or remove a transfer without mutating the city',()=>{
+  const g=new Metro({seed:1});
+  g.setRoute(0,[0,1]);
+  g.stations[0].queue.push({id:11,type:'square'},{id:12,type:'triangle'});
+  const old=JSON.stringify(g);
+  assert.deepEqual(g.demand()[0],{station:0,gap:1,change:0,full:1});
+  assert.deepEqual(g.demand(1,[1,3])[0],{station:0,gap:0,change:1,full:1});
+  assert.deepEqual(g.demand(1,[0,3])[0],{station:0,gap:0,change:0,full:2});
+  assert.equal(JSON.stringify(g),old);
+  g.setRoute(1,[2,4]);g.setRoute(2,[1,4]);
+  assert.equal(g.demand(0,[0,3])[0].gap,1);
 });

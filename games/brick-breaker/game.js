@@ -1,6 +1,16 @@
 /* Presentation and inputs. Simulation is entirely in engine.js. */
 (() => {
   'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
+  "zh-CN": {"guide": "击碎箭头砖，沿箭头整排减一层"},
+  "en": {"guide": "Break arrows to strip one layer along the arrows"},
+  "ja": {"guide": "矢印ブロックで縦か横の一列にダメージ"},
+  "ko": {"guide": "화살표 벽돌로 한 줄을 한 겹씩 깨세요"},
+  "fr": {"guide": "Brisez la flèche pour toucher toute la ligne"},
+  "de": {"guide": "Pfeilstein trifft die ganze Reihe in Pfeilrichtung"},
+  "es": {"guide": "Rompe la flecha para dañar toda la línea"},
+  "pt-BR": {"guide": "Quebre a seta para atingir a linha inteira"}
+});
   GamePace.mount(document.getElementById('help-content'));
   const E = window.PencilBreaker, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t('brickBreaker.' + key, values), storeKey = 'boopland-brick-breaker-v1';
@@ -43,6 +53,7 @@
     $('pause').disabled = Boolean(screen) || !['ready', 'playing'].includes(state.status);
     $('launch').disabled = Boolean(screen) || state.status !== 'ready';
     $('left').disabled = $('right').disabled = Boolean(screen) || !['ready', 'playing'].includes(state.status);
+    $('serve-hint').textContent=state.level>=7?BooplandI18n.t('brickAxis.guide'):t('serveHint');
     $('serve-hint').hidden = Boolean(screen) || state.status !== 'ready';
     const badges = [];
     if (state.effects.wide > 0) badges.push(t('powerWide', { seconds: Math.ceil(state.effects.wide) }));
@@ -250,6 +261,18 @@
         c.moveTo(x+1.35, b.y+b.h*.33); c.lineTo(x-1.35, b.y+b.h*.68);
       }
       c.stroke();
+      if (b.axis) {
+        c.save();
+        c.translate(b.x+b.w*.22,b.y+b.h*.5);
+        if(b.axis==='column')c.rotate(Math.PI/2);
+        const u=Math.min(6,b.h*.32);
+        c.strokeStyle='#284b42';c.lineWidth=2.1;
+        c.beginPath();c.moveTo(-u,0);c.lineTo(u,0);
+        for(const dir of [-1,1]){
+          c.moveTo(dir*u*.36,-u*.65);c.lineTo(dir*u,0);c.lineTo(dir*u*.36,u*.65);
+        }
+        c.stroke();c.restore();
+      }
       if (b.hp < b.maxHp) {
         c.strokeStyle = '#77503b'; c.lineWidth = 1.6;
         c.beginPath(); c.moveTo(b.x+b.w*.77,b.y); c.lineTo(b.x+b.w*.7,b.y+b.h*.36);

@@ -1,5 +1,15 @@
 (function(){
 'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cargoFit", {
+  "zh-CN": {"find": "试摆", "links": "联动模块"},
+  "en": {"find": "Try fit", "links": "Linked modules"},
+  "ja": {"find": "仮置き", "links": "連携部品"},
+  "ko": {"find": "미리 놓기", "links": "연결 모듈"},
+  "fr": {"find": "Essayer", "links": "Modules liés"},
+  "de": {"find": "Vorschau", "links": "Verbundmodule"},
+  "es": {"find": "Probar", "links": "Módulos enlazados"},
+  "pt-BR": {"find": "Testar", "links": "Módulos ligados"}
+});
 const E=SkyEngine,D=SkyData,A=SkyArt,I=BooplandI18n,KEY='skybound-caravan-v1',root=document.getElementById('app'),modalRoot=document.getElementById('modal-root');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(k,v={})=>I.t('skybound.'+k,v), txt=(k,v)=>esc(t(k,v));
@@ -25,11 +35,17 @@ function cardFamily(c){return D.cards[c.id].module?D.modules[D.cards[c.id].modul
 function displayEffect(card){const temp=E.copy(state);if(!temp.battle)temp.battle={energy:3,attacks:0,wind:0,guard:0,weak:0,expose:0,evade:0,block:0,playedAttacks:0};return E.effects(temp,card);}
 function hpBar(n,max){return `<div class="hp-line"><div class="hp-track"><i class="hp-fill" style="width:${100*n/max}%"></i></div><span>${n} / ${max}</span></div>`;}
 function intentText(index){const s=state,f=E.foe(s,index),i=E.intent(s,index),key={attack:'intentAttack',breach:'intentBreach',block:'intentBlock',charge:'intentCharge',weak:'intentWeak'}[i.type];return txt(key,{n:['attack','breach'].includes(i.type)?Math.max(0,i.value-f.enemyWeak-(s.difficulty==='casual'?2:0)):i.value,hits:i.hits});}
+function afterTurn(index){
+ const next=E.copy(state);
+ if(!E.dispatch(next,{type:'play',index}).ok)return null;
+ return next.hp-E.incoming(next);
+}
 function battle(){
  const s=state,b=s.battle,f=E.foe(s),card=b.hand[selected],p=E.preview(s,selected),inc=E.incoming(s);
+ const after=card?afterTurn(selected):null;
  const targets=b.escort?`<div class="enemy-targets">${E.foes(s).map((n,i)=>button(`<span>${txt('e_'+n.enemy)} · ${n.hp}</span><small>${n.hp?intentText(i):txt('defeated')}</small>`,'target',`data-index="${i}" ${!n.hp?'disabled':''} aria-pressed="${b.target===i}"`,b.target===i?'selected':'')).join('')}</div>`:`<div class="intent">${intentText(0)}</div>`;
  const chips=(keys,obj)=>keys.filter(k=>obj[k]).map(k=>`<span class="status-chip">${txt(k==='armor'?'armor':k==='enemyBlock'?'block':k,{n:obj[k]})}</span>`).join('');
- return `<section class="screen battle-screen"><div class="battlefield ${b.escort?'has-fleet':''}">${A.landscape(s.act)}<span class="battle-meta">${txt('turn',{n:b.turn})}</span><div class="combatant player"><div class="combat-head"><div class="combat-name">${txt(s.ship)}</div>${hpBar(s.hp,s.maxHp)}</div>${A.ship(s.ship)}<div class="player-effects"><span class="status-chip">${txt('block',{n:b.block})}</span>${chips(['evade','reflect'],b)}</div></div><div class="combatant enemy"><div class="combat-head"><div class="combat-name">${txt('e_'+f.enemy)}</div>${hpBar(f.hp,f.maxHp)}${targets}</div>${A.ship(f.enemy)}<div class="enemy-effects">${chips(['armor','enemyBlock','burn','expose'],f)}</div></div></div><div class="hand-zone"><div class="hand-heading"><span class="energy-dots">${Array.from({length:Math.min(5,b.energy)},()=>'<i class="energy-dot"></i>').join('')} ${b.energy} ${txt('energy')}</span><span>${txt('turn',{n:b.turn})} · ${b.draw.length} / ${E.deck(s).length}</span></div><div class="cards">${b.hand.map((c,idx)=>{const v=E.preview(s,idx);return button(`<span class="cost">${v.cost}</span><span class="card-title">${txt('c_'+c.id)}</span><span class="card-art">${A.cardEmblem(c.id)}</span><span class="card-text">${esc(effectText(v,false).split(' · ').slice(0,2).join(' · '))}</span>`,'select',`data-index="${idx}" aria-pressed="${selected===idx}" aria-label="${txt('c_'+c.id)}: ${esc(effectText(v))}"`,'card '+cardFamily(c)+(selected===idx?' selected':''));}).join('')}</div></div><div class="action-bar"><div class="action-preview">${card?`<strong>${txt('c_'+card.id)}${p.damage?` · <span class="damage-preview">${txt('hitPreview',{n:p.damage})}</span>`:''}</strong> ${esc(effectText(p))}`:txt('selectCard')}<br><span class="${inc?'damage-preview':'muted'}">${txt('incoming',{n:inc})}</span>${b.last.length?` · <span class="feedback-line">${b.last.map(([k,n])=>txt(k,{n})).join(' · ')}</span>`:''}</div>${btn('play','play',!card||p.cost>b.energy?'disabled':'','primary')}${btn('endTurn','end')}</div></section>`;
+ return `<section class="screen battle-screen"><div class="battlefield ${b.escort?'has-fleet':''}">${A.landscape(s.act)}<span class="battle-meta">${txt('turn',{n:b.turn})}</span><div class="combatant player"><div class="combat-head"><div class="combat-name">${txt(s.ship)}</div>${hpBar(s.hp,s.maxHp)}</div>${A.ship(s.ship)}<div class="player-effects"><span class="status-chip">${txt('block',{n:b.block})}</span>${chips(['evade','reflect'],b)}</div></div><div class="combatant enemy"><div class="combat-head"><div class="combat-name">${txt('e_'+f.enemy)}</div>${hpBar(f.hp,f.maxHp)}${targets}</div>${A.ship(f.enemy)}<div class="enemy-effects">${chips(['armor','enemyBlock','burn','expose'],f)}</div></div></div><div class="hand-zone"><div class="hand-heading"><span class="energy-dots">${Array.from({length:Math.min(5,b.energy)},()=>'<i class="energy-dot"></i>').join('')} ${b.energy} ${txt('energy')}</span><span>${txt('turn',{n:b.turn})} · ${b.draw.length} / ${E.deck(s).length}</span></div><div class="cards">${b.hand.map((c,idx)=>{const v=E.preview(s,idx);return button(`<span class="cost">${v.cost}</span><span class="card-title">${txt('c_'+c.id)}</span><span class="card-art">${A.cardEmblem(c.id)}</span><span class="card-text">${esc(effectText(v,false).split(' · ').slice(0,2).join(' · '))}</span>`,'select',`data-index="${idx}" aria-pressed="${selected===idx}" aria-label="${txt('c_'+c.id)}: ${esc(effectText(v))}"`,'card '+cardFamily(c)+(selected===idx?' selected':''));}).join('')}</div></div><div class="action-bar"><div class="action-preview"><div class="forecast-line">${after==null?txt('incoming',{n:inc}):txt('endTurn')+' · ♥ '+Math.max(0,s.hp-inc)+' → '+Math.max(0,after)}</div>${card?`<strong>${txt('c_'+card.id)}${p.damage?` · <span class="damage-preview">${txt('hitPreview',{n:p.damage})}</span>`:''}</strong> ${esc(effectText(p))}`:txt('selectCard')}${b.last.length?` · <span class="feedback-line">${b.last.map(([k,n])=>txt(k,{n})).join(' · ')}</span>`:''}</div>${btn('play','play',!card||p.cost>b.energy?'disabled':'','primary')}${btn('endTurn','end')}</div></section>`;
 }
 function moduleOffer(id,index,port=false){const m=D.modules[id],sold=port&&state.port.offers[index].sold;return `<article class="module-offer">${A.moduleArt(id)}<h3>${button(txt('m_'+id),'inspect',`data-id="${id}"`,'quiet module-name')}</h3><span class="small">${txt(m.family)} · ${m.shape.length} ◇</span><div class="offer-cards">${m.cards.map(c=>txt('c_'+c)).join(' · ')}</div>${button(port?(sold?txt('sold'):txt('buy',{n:m.price})):txt('take'),port?'buy':'reward',`data-index="${index}" ${sold||port&&state.gold<m.price?'disabled':''}`,'primary')}</article>`;}
 function reward(){const r=state.reward;return `<section class="screen outcome-screen"><div class="outcome-head"><div class="outcome-title">${A.icon('port')}<h2>${txt('reward')}</h2></div><p class="outcome-subtitle small">${txt('rewardHint')}</p></div><div class="outcome-body"><div class="module-offers">${r.modules.map((id,i)=>moduleOffer(id,i)).join('')}</div><div class="reward-supplies">${btn('skipReward','reward','data-index="-1"')}${r.relic?`<span>${txt('r_'+r.relic)} · ${txt('r_'+r.relic+'_desc')}</span>`:''}</div></div></section>`;}
@@ -42,8 +58,28 @@ function act(a){clock();const before=state.phase,result=E.dispatch(state,a);if(!
 function openModal(type,data={}){clock();if(!modal)focusBefore=document.activeElement;root.inert=true;modal={type,...data};renderModal();modalRoot.querySelector('.modal-header button')?.focus();}
 function closeModal(){clock();modal=null;modalRoot.innerHTML='';root.inert=false;if(focusBefore?.isConnected)focusBefore.focus();else root.querySelector('[data-a="cargo"]')?.focus();}
 function moduleDetails(m){return `<h3>${txt('m_'+m.id)} · ${txt('level',{n:m.level})}</h3><div>${D.modules[m.id].cards.map(id=>`<b>${txt('c_'+id)}</b> (${D.cards[id].cost}) · ${esc(effectText(displayEffect({id,level:m.level,module:m.uid})))}`).join('<br>')}</div>`;}
-function cargoContent(){const s=state,locked=s.phase==='battle'||['won','lost'].includes(s.phase);let m=s.modules.find(m=>m.uid===cargoUid);if(!m){m=s.modules[0];cargoUid=m?.uid;rotation=m?.rot||0;}const grid=Array.from({length:24},(_,i)=>{const x=i%6,y=Math.floor(i/6),owner=s.modules.find(m=>m.placed&&E.cells(m).some(c=>c[0]===x&&c[1]===y)),good=s.goods.find(g=>g.x===x&&g.y===y);return button(owner?A.icon(owner.id):good?A.icon(good.id):'','cell',`data-x="${x}" data-y="${y}" aria-label="${x+1}, ${y+1}${owner?' · '+txt('m_'+owner.id):good?' · '+txt(good.id):''}"`,'cargo-cell '+(owner?D.modules[owner.id].family+(owner.uid===cargoUid?' selected-cell':''):good?'good':''));}).join('');
-return `<div class="cargo-layout"><div class="cargo-board-wrap"><div class="cargo-grid">${grid}</div><div class="cargo-controls">${btn('rotate','rotate',locked||!m?'disabled':'')}${btn('place','place',locked||!placement||!m||!E.legal(s,m.uid,placement.x,placement.y,rotation)?'disabled':'','primary')}${btn('stash','stash',locked||!m||!m.placed?'disabled':'')}${s.phase==='port'?btn('upgrade','upgrade',!m||m.level>=2||s.gold<24?'disabled':'')+button(txt('sell',{n:m?Math.floor(D.modules[m.id].price*.45):0}),'sellModule',!m?'disabled':''):''}</div><p class="small">${txt(locked?'lockedCargo':'cargoHint')}</p>${m?`<div class="cargo-details">${moduleDetails(m)}</div>`:''}</div><div><div class="inventory">${s.modules.map(n=>button(`${A.moduleArt(n.id)}<span>${txt('m_'+n.id)}<br><small class="small">${txt('level',{n:n.level})}</small></span><span class="small">${txt(n.placed?'installed':'stored')}</span>`,'module',`data-uid="${n.uid}" aria-pressed="${n.uid===cargoUid}"`,n.uid===cargoUid?'selected':'')).join('')}</div><p class="cargo-help">${txt('links')}</p><p class="cargo-help">${txt('upgradeHint')}</p>${button(txt('deck',{n:E.deck(s).length}),'deck')}</div></div>`;}
+function fitOptions(m){
+ const slots=[];
+ for(let y=0;y<4;y++)for(let x=0;x<6;x++){
+   if(!E.legal(state,m.uid,x,y,rotation))continue;
+   const next=E.copy(state);
+   const part=next.modules.find(n=>n.uid===m.uid);
+   Object.assign(part,{x,y,rot:rotation,placed:true});
+   const links=next.modules.filter(n=>n.placed).reduce((score,n)=>{
+     const a=D.modules[n.id].family;
+     const required={guard:'guard',fire:'wind',wind:'fire'}[a];
+     return score+Number(!!required&&E.neighbors(next,n).some(o=>D.modules[o.id].family===required));
+   },0);
+   slots.push({x,y,links,deck:E.deck(next).length});
+ }
+ return slots.sort((a,b)=>b.links-a.links);
+}
+function cargoContent(){const s=state,locked=s.phase==='battle'||['won','lost'].includes(s.phase);let m=s.modules.find(m=>m.uid===cargoUid);if(!m){m=s.modules[0];cargoUid=m?.uid;rotation=m?.rot||0;}
+const slots=m&&!locked?fitOptions(m):[];
+const preview=slots.find(({x,y})=>x===placement?.x&&y===placement?.y);
+const grid=Array.from({length:24},(_,i)=>{const x=i%6,y=Math.floor(i/6),owner=s.modules.find(m=>m.placed&&E.cells(m).some(c=>c[0]===x&&c[1]===y)),good=s.goods.find(g=>g.x===x&&g.y===y);return button(owner?A.icon(owner.id):good?A.icon(good.id):'','cell',`data-x="${x}" data-y="${y}" aria-label="${x+1}, ${y+1}${owner?' · '+txt('m_'+owner.id):good?' · '+txt(good.id):''}"`,'cargo-cell '+(owner?D.modules[owner.id].family+(owner.uid===cargoUid?' selected-cell':''):good?'good':''));}).join('');
+return `<div class="cargo-layout"><div class="cargo-board-wrap"><div class="cargo-grid">${grid}</div>${locked?'':`<div class="cargo-fit">${button(I.t('cargoFit.find')+' ×'+slots.length,'fit',slots.length?'':'disabled')}
+${preview?`<span>${I.t('cargoFit.links')} ×${preview.links} · ${txt('deck',{n:preview.deck})}</span>`:''}</div>`}<div class="cargo-controls">${btn('rotate','rotate',locked||!m?'disabled':'')}${btn('place','place',locked||!placement||!m||!E.legal(s,m.uid,placement.x,placement.y,rotation)?'disabled':'','primary')}${btn('stash','stash',locked||!m||!m.placed?'disabled':'')}${s.phase==='port'?btn('upgrade','upgrade',!m||m.level>=2||s.gold<24?'disabled':'')+button(txt('sell',{n:m?Math.floor(D.modules[m.id].price*.45):0}),'sellModule',!m?'disabled':''):''}</div><p class="small">${txt(locked?'lockedCargo':'cargoHint')}</p>${m?`<div class="cargo-details">${moduleDetails(m)}</div>`:''}</div><div><div class="inventory">${s.modules.map(n=>button(`${A.moduleArt(n.id)}<span>${txt('m_'+n.id)}<br><small class="small">${txt('level',{n:n.level})}</small></span><span class="small">${txt(n.placed?'installed':'stored')}</span>`,'module',`data-uid="${n.uid}" aria-pressed="${n.uid===cargoUid}"`,n.uid===cargoUid?'selected':'')).join('')}</div><p class="cargo-help">${txt('links')}</p><p class="cargo-help">${txt('upgradeHint')}</p>${button(txt('deck',{n:E.deck(s).length}),'deck')}</div></div>`;}
 function allCards(){return `<p class="small">${txt('deck',{n:E.deck(state).length})}</p><div class="deck-list">${E.deck(state).map(c=>`<div class="deck-item"><strong>${txt('c_'+c.id)} · ${D.cards[c.id].cost}</strong>${esc(effectText(displayEffect(c)))}</div>`).join('')}</div>`;}
 function journalContent(){const s=state;return `<div class="eyebrow">${esc(s.seed)} · ${txt(s.difficulty)} · ${txt('act',{n:s.act+1})}</div><p>${txt('stats',s.stats)} · ${txt('rescues',{n:s.stats.rescues||0})}<br>${txt('timePlayed',{n:(elapsed/60000).toFixed(1)})}</p><div class="relic-list">${s.relics.map(id=>`<div class="relic-item"><b>${txt('r_'+id)}</b>${txt('r_'+id+'_desc')}</div>`).join('')}</div><div class="journal-list">${s.visited.map(([a,r,l])=>`<div class="small">${txt('act',{n:a+1})} · ${r+1} · ${txt(s.routes[a][r][l].kind)}</div>`).join('')||txt('emptyJournal')}</div>`;}
 function renderModal(){if(!modal)return;root.inert=true;const active=modalRoot.contains(document.activeElement)?document.activeElement.closest('[data-a]'):null;const focusSelector=active?[...active.attributes].filter(a=>a.name.startsWith('data-')).map(a=>'['+a.name+'="'+CSS.escape(a.value)+'"]').join(''):null;const scroll=modalRoot.querySelector('.modal-body')?.scrollTop||0;let title=modal.type,body='',foot='',compact=true;
@@ -71,6 +107,15 @@ if(a==='confirmNew'){closeModal();showWelcome=true;startSeed='PAPER-'+Math.floor
 if(a==='select'){selected=index;const scroll=root.querySelector('.cards').scrollLeft;render();root.querySelector('.cards').scrollLeft=scroll;root.querySelector(`[data-a="select"][data-index="${index}"]`)?.focus({preventScroll:true});return;}
 if(a==='module'){cargoUid=uid;const m=state.modules.find(n=>n.uid===uid);rotation=m.rot;placement=null;renderModal();return;}
 if(a==='cell'){if(state.phase==='battle')return;placement={x:Number(el.dataset.x),y:Number(el.dataset.y)};renderModal();return;}
+if(a==='fit'){
+ const m=state.modules.find(n=>n.uid===cargoUid);
+ if(!m||state.phase==='battle')return;
+ const slots=fitOptions(m);
+ if(!slots.length)return;
+ const i=slots.findIndex(o=>o.x===placement?.x&&o.y===placement?.y);
+ const {x,y}=slots[(i+1)%slots.length];
+ placement={x,y};renderModal();return;
+}
 if(a==='rotate'){rotation=(rotation+1)%4;renderModal();return;}
 if(a==='place'){if(placement)act({type:'place',uid:cargoUid,...placement,rot:rotation});return;}
 if(['stash','upgrade','sellModule'].includes(a)){act({type:a,uid:cargoUid});placement=null;renderModal();return;}

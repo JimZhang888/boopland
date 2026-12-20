@@ -1,5 +1,15 @@
 (() => {
   'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
+  "zh-CN": {"gap": "未通", "change": "换乘", "full": "等车"},
+  "en": {"gap": "No path", "change": "Transfer", "full": "Waiting"},
+  "ja": {"gap": "未接続", "change": "乗換", "full": "乗車待ち"},
+  "ko": {"gap": "미연결", "change": "환승", "full": "대기"},
+  "fr": {"gap": "Sans trajet", "change": "Transfert", "full": "Attente"},
+  "de": {"gap": "Ohne Weg", "change": "Umstieg", "full": "Warten"},
+  "es": {"gap": "Sin ruta", "change": "Cambio", "full": "Espera"},
+  "pt-BR": {"gap": "Sem rota", "change": "Baldeação", "full": "Espera"}
+});
   const $=id=>document.getElementById(id), I=window.BooplandI18n;
   const t=(key,values)=>I.t('metro.'+key,values);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -138,7 +148,10 @@
     setText('score',game.score);setText('waiting',game.stations.reduce((n,s)=>n+s.queue.length,0));setText('best',best);
     setText('week',t('week',{n:game.week}));$('week-progress').style.width=((game.time%60)/60*100)+'%';
     setText('line-count',game.unlocked+' / 5');setText('selected-line',t('line',{name:letters[selected]}));
-    setText('route-count',t('stops',{n:draft?draft.length:line.route.length}));setText('train-count',line.trains.length);
+    const route=draft||line.route;
+    const cycle=2*route.slice(1).reduce((n,id,i)=>n+game.edgeTime(route[i],id),0);
+    setText('route-count',t('stops',{n:route.length})+(cycle?' · ↔ '+Math.round(cycle)+'s':''));
+    setText('train-count',line.trains.length);
     setText('fleet-note',t('fleet',{n:game.freeTrains}));setText('capacity',t('capacity',{n:game.capacity}));setText('mode-label',game.calm?t('calm'):'');
     $('remove-train').disabled=!started||!!draft||!line.trains.length||game.gameOver;
     $('add-train').disabled=!started||!!draft||line.route.length<2||game.freeTrains<=0||line.trains.length>=5||game.gameOver;
@@ -150,9 +163,20 @@
     document.querySelector('.workspace').style.setProperty('--route',line.color);
     $('status').classList.toggle('danger',!draft&&!game.calm&&game.stations.some(s=>s.pressure>3));
     for(const l of game.lines){const b=$('line-'+l.id);b.classList.toggle('selected',l.id===selected);b.classList.toggle('locked',l.id>=game.unlocked);b.disabled=l.id>=game.unlocked||!started||game.gameOver;b.setAttribute('aria-pressed',String(l.id===selected));b.setAttribute('aria-label',l.id>=game.unlocked?t('locked'):t('lineLabel',{name:letters[l.id],stops:l.route.length,trains:l.trains.length}));setText('line-trains-'+l.id,l.trains.length);}
-    if(draft)setText('status',t(draft.length?'draft':'planHelp',{n:draft.length}));
+    const report=game.demand();
+    const sum=(rows,k)=>rows.reduce((n,row)=>n+row[k],0);
+    const label=k=>I.t('metroPlan.'+k);
+    const worst=report.sort((a,b)=>game.stations[b.station].queue.length-game.stations[a.station].queue.length)[0];
+    const reason=row=>['gap','change','full'].filter(k=>row[k]).map(k=>label(k)+' '+row[k]).join(' · ');
+    if(draft?.length>=2){
+      const next=game.demand(selected,draft);
+      const preview=['gap','change'].map(k=>label(k)+' '+sum(report,k)+'→'+sum(next,k));
+      setText('status',preview.join(' · '));
+    }
+    else if(draft)setText('status',t(draft.length?'draft':'planHelp',{n:draft.length}));
     else{const danger=game.stations.filter(s=>s.pressure>3).sort((a,b)=>b.pressure-a.pressure)[0];
-      if(danger&&!game.calm)setText('status',t('danger',{n:danger.id+1,seconds:Math.ceil(18-danger.pressure)}));
+      if(danger&&!game.calm)setText('status',t('danger',{n:danger.id+1,seconds:Math.ceil(18-danger.pressure)})+' · '+reason(report.find(r=>r.station===danger.id)));
+      else if(worst&&game.stations[worst.station].queue.length>=3)setText('status','#'+(worst.station+1)+' · '+reason(worst));
       else if(message.until>performance.now())setText('status',t(message.key,message.values));
       else setText('status',t(line.route.length?'extend':'ready'));
     }

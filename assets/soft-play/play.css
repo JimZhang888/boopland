@@ -1,0 +1,363 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color: #614938;
+  font:
+    16px/1.4 'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  background: #fbf5e7 url(../game-grain.svg);
+  --ink: #624732;
+}
+body {
+  margin: 0;
+}
+main {
+  margin: auto;
+  max-width: 550px;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: clamp(4px, 1vh, 12px);
+  padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+header,
+section,
+footer,
+nav,
+a,
+button,
+figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+header {
+  border-bottom: 1px solid #92653640;
+  padding-bottom: 4px;
+  gap: 1px;
+}
+a,
+button {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 18px;
+  font: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  font-size: 14px;
+}
+a span {
+  display: none;
+}
+:lang(zh-CN) a span {
+  display: inline;
+}
+svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+button:active,
+a:active {
+  transform: translateY(2px);
+  background: #bb975322;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (hover: hover) {
+  button:hover,
+  a:hover {
+    background-color: #e7d0a657;
+  }
+}
+h1,
+h2,
+strong {
+  font:
+    bold 23px/1.1 KaiTi,
+    STKaiti,
+    'Georgia',
+    serif;
+  margin: 0;
+  color: var(--ink);
+}
+h1 {
+  flex: 1;
+  text-align: center;
+  font-size: clamp(17px, 5vw, 23px);
+  text-wrap: balance;
+}
+section {
+  justify-content: space-between;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 2%;
+}
+figure {
+  margin: 0;
+  gap: 5px;
+}
+figure svg {
+  color: var(--ink);
+  fill: var(--tint);
+  width: 21px;
+}
+b {
+  font:
+    bold clamp(16px, 5vw, 22px) Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+#meter {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: clamp(13px, 3.9vw, 17px);
+  display: flex;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+#meter canvas {
+  width: 34px;
+  height: 34px;
+}
+article {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+#play {
+  touch-action: none;
+  cursor: pointer;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-touch-callout: none;
+}
+footer {
+  justify-content: space-evenly;
+  gap: 10px;
+  min-height: 54px;
+}
+#hint {
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.primary,
+#act {
+  font-weight: 600;
+  background: var(--tint);
+  border: 1.4px solid var(--ink);
+  border-radius: 17px 21px 15px 24px / 22px 17px 24px 16px;
+  box-shadow: 0 3px 0 #83512030;
+  min-height: 46px;
+  color: #463324;
+  padding: 7px 16px;
+  line-height: 1.22;
+}
+#act {
+  flex: none;
+  max-width: 49%;
+  font-size: 15px;
+}
+#act:active,
+.primary:active {
+  box-shadow: none;
+}
+#sheet {
+  z-index: 2;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fcf7e597;
+  backdrop-filter: blur(3px);
+  border-radius: 22px;
+}
+[hidden] {
+  display: none !important;
+}
+aside {
+  background: #fff8e9 url(../game-grain.svg);
+  padding: 20px;
+  border: 1px solid #9769378a;
+  border-radius: 24px 18px 28px 17px;
+  box-shadow: 1px 4px 0 #905d351e;
+  max-width: min(96%, 400px);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: center;
+}
+p {
+  margin: 12px 0;
+  font-size: 15px;
+  text-align: left;
+}
+#guide {
+  width: 100%;
+  max-width: 330px;
+  display: block;
+  margin: 8px auto;
+}
+#info {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--ink);
+}
+nav {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+@media (max-height: 640px) {
+  main {
+    gap: 2px;
+  }
+  footer {
+    min-height: 48px;
+  }
+  #hint {
+    font-size: 14px;
+  }
+  header {
+    padding: 0;
+  }
+  aside {
+    padding: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  main {
+    max-width: 860px;
+    grid-template-columns: minmax(217px, 1fr) minmax(0, 1.65fr);
+    grid-template-rows: minmax(52px, auto) auto 1fr;
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  article {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 17px;
+    flex-basis: 100%;
+    order: -1;
+  }
+  footer {
+    flex-direction: column;
+    justify-content: center;
+  }
+  #act {
+    max-width: 100%;
+  }
+  section {
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 5px 10px;
+  }
+  b {
+    font-size: 16px;
+  }
+  #meter {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+  }
+  #hint {
+    font-size: 14px;
+  }
+  #sheet {
+    position: fixed;
+    left: 35%;
+  }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  main {
+    min-height: 305px;
+  }
+  #hint {
+    line-height: 1.25;
+  }
+}
+@media (min-height: 351px) and (max-width: 400px) {
+  main {
+    min-height: 410px;
+  }
+}
+
+#ribbon {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.89;
+}
+#sheet.result {
+  align-items: flex-start;
+  background: none;
+  backdrop-filter: none;
+}
+.result aside {
+  padding: 8px 16px;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 14px;
+  align-items: center;
+}
+.result h2 {
+  font-size: 17px;
+}
+.result #info {
+  font-size: 14px;
+}
+.result nav {
+  grid-column: 2;
+  grid-row: 1/3;
+  margin: 0;
+}
+.result #again {
+  background: var(--tint);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+.result #help,
+.result #guide {
+  display: none;
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  #sheet {
+    position: absolute;
+    inset: 0;
+  }
+}

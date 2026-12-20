@@ -1,0 +1,38 @@
+{
+  "title": "万能剪贴簿",
+  "description": "剪下香蕉给仓鼠当船，挪开云朵让花晒太阳。12 页谜题，试试一题多解。",
+  "category": "解谜",
+  "path": "./games/magic-scrapbook/index.html",
+  "color": "#fdf1dc",
+  "cover": "./games/magic-scrapbook/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Magic Scrapbook",
+      "description": "Turn a banana into a boat or move a cloud to let sunshine in. Find new ways to solve 12 cutout puzzles."
+    },
+    "ja": {
+      "title": "魔法の切り貼り帳",
+      "description": "バナナを切り抜いて小舟にしたり、雲を動かして花に光を届けたり。全12問、いろんな解き方を試そう。"
+    },
+    "ko": {
+      "title": "마법의 스크랩북",
+      "description": "바나나를 오려 배를 만들고 구름을 옮겨 꽃에 햇살을 비춰요. 12개 퍼즐을 여러 방법으로 풀어 보세요."
+    },
+    "fr": {
+      "title": "Découpages magiques",
+      "description": "Découpe une banane pour en faire un bateau ou déplace un nuage pour laisser passer le soleil. Trouve plusieurs solutions à 12 énigmes."
+    },
+    "de": {
+      "title": "Zauber-Klebebuch",
+      "description": "Mach aus einer Banane ein Boot oder schieb eine Wolke zur Seite. Entdecke mehrere Lösungen für 12 Rätsel."
+    },
+    "es": {
+      "title": "Álbum mágico",
+      "description": "Recorta un plátano para hacer un barco o mueve una nube para que pase el sol. Descubre varias soluciones en 12 puzles."
+    },
+    "pt-BR": {
+      "title": "Álbum mágico",
+      "description": "Recorte uma banana para fazer um barco ou mova uma nuvem para deixar o sol passar. Descubra várias soluções em 12 desafios."
+    }
+  }
+}

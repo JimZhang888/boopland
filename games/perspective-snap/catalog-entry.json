@@ -1,0 +1,45 @@
+{
+  "title": "错位摄影师",
+  "description": "移动镜头、调整焦距，让猫咪一口吞下太阳。在六个场景里拍齐十二张创意照。",
+  "category": "益智",
+  "path": "./games/perspective-snap/index.html",
+  "color": "#fef4e2",
+  "cover": "./games/perspective-snap/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Trick Shots",
+      "description": "Move the camera and zoom until a kitten bites the sun. Find all 12 shots across six scenes."
+    },
+    "ja": {
+      "title": "トリック写真館",
+      "description": "カメラを動かし、ズームを調整して、猫がお日さまをぱくり。6つの景色で12枚の写真を集めよう。"
+    },
+    "ko": {
+      "title": "착시 사진관",
+      "description": "카메라를 움직이고 줌을 조절해 고양이가 해를 한입에 먹는 순간을 담아 보세요. 여섯 장면에 사진 열두 장이 숨어 있어요."
+    },
+    "fr": {
+      "title": "Jeux de perspective",
+      "description": "Déplace la caméra et zoome pour que le chat croque le soleil. Trouve les 12 photos des six scènes."
+    },
+    "de": {
+      "title": "Trickfotografie",
+      "description": "Bewege die Kamera und zoome, bis die Katze in die Sonne beißt. Entdecke zwölf Motive in sechs Szenen."
+    },
+    "es": {
+      "title": "Fotos con truco",
+      "description": "Mueve la cámara y ajusta el zoom para que el gato muerda el sol. Descubre 12 fotos en seis escenas."
+    },
+    "pt-BR": {
+      "title": "Fotos com truque",
+      "description": "Mova a câmera e ajuste o zoom para o gatinho morder o sol. Descubra 12 fotos em seis cenas."
+    }
+  },
+  "searchAliases": [
+    "噗通创意十作",
+    "错位摄影",
+    "拍照",
+    "强制透视",
+    "Trick Shots"
+  ]
+}

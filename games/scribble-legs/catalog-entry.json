@@ -1,0 +1,38 @@
+{
+  "title": "画腿快跑",
+  "description": "给小怪兽画双腿！画圈滚、画钩爬，随时换腿跨沟，和自己的最佳影子赛跑。",
+  "category": "动作",
+  "path": "./games/scribble-legs/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/scribble-legs/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Scribble Legs",
+      "description": "Draw legs for a little monster. Roll on loops, climb with hooks and race the ghost of your best run."
+    },
+    "ja": {
+      "title": "描いてダッシュ",
+      "description": "小さなモンスターに脚を描こう。丸で転がり、かぎで登って、自己ベストの影と競走！"
+    },
+    "ko": {
+      "title": "그려서 달려!",
+      "description": "꼬마 몬스터의 다리를 그려 주세요. 원으로 구르고 갈고리로 올라 내 최고 기록의 그림자와 달려요."
+    },
+    "fr": {
+      "title": "Pattes en piste",
+      "description": "Dessine des pattes au petit monstre. Roule avec un cercle, grimpe avec un crochet et défie ton meilleur temps."
+    },
+    "de": {
+      "title": "Kritzelbeine",
+      "description": "Zeichne dem Monster Beine. Rolle auf Kreisen, klettere mit Haken und schlag deinen eigenen Geist."
+    },
+    "es": {
+      "title": "Patas a la carrera",
+      "description": "Dibuja patas para el monstruito. Rueda con círculos, trepa con ganchos y compite contra tu mejor carrera."
+    },
+    "pt-BR": {
+      "title": "Pernas de rabisco",
+      "description": "Desenhe pernas para o monstrinho. Role com círculos, suba com ganchos e corra contra o fantasma do seu recorde."
+    }
+  }
+}

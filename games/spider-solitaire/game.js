@@ -337,6 +337,12 @@
         const button = makeElement('button', `inspect-card${card.suit % 2 ? ' red' : ''}`, `${ranks[card.rank]} ${E.SUITS[card.suit]}`);
         button.setAttribute('aria-label', cardLabel(card, dialogColumn, index));
         button.disabled = !E.isRun(cards, index) || E.won(state);
+        if(!button.disabled){
+          const destinations=state.columns.flatMap((pile,to)=>E.canMove(state,dialogColumn,index,to)?[String(to+1).padStart(2,'0')]:[]);
+          const detail=makeElement('small','', '×'+(cards.length-index)+' → '+(destinations.join(' · ')||'—'));
+          button.append(detail);
+          button.setAttribute('aria-label',button.getAttribute('aria-label')+' '+detail.textContent);
+        }
         button.addEventListener('click', () => { const column = dialogColumn; closeDialog(); clearSelection(); choose(column, index); });
         list.append(button);
       });
@@ -354,7 +360,9 @@
     if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
   }
 
+  let inspectTimer;
   function cancelDrag() {
+    clearTimeout(inspectTimer);
     const previous = drag;
     drag = null;
     if (previous && $('tableau').hasPointerCapture(previous.id)) $('tableau').releasePointerCapture(previous.id);
@@ -375,16 +383,24 @@
     if (event.button !== 0 || !event.isPrimary || $('dialog').open || E.won(state)) return;
     const card = event.target.closest('button.card'); if (!card) return;
     const from = Number(card.closest('.column').dataset.column), start = Number(card.dataset.index);
+    // Keep a long press separate from the drag threshold and normal taps.
+    clearTimeout(inspectTimer);
+    inspectTimer=setTimeout(()=>{
+      inspectTimer=null;suppressClickUntil=performance.now()+700;
+      openDialog('inspect',from);
+      $('dialog-options').querySelectorAll('.inspect-card')[state.columns[from].slice(0,start).filter(c=>c.faceUp).length]?.scrollIntoView({block:'nearest'});
+    },380);
     if (!E.isRun(state.columns[from], start)) return;
     const rect = card.getBoundingClientRect();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: event.clientX - rect.left, dy: event.clientY - rect.top, from, start, width: rect.width, height: rect.height, active: false };
   });
 
   $('tableau').addEventListener('pointermove', event => {
-    if (!drag || event.pointerId !== drag.id) return;
+    if(!drag){clearTimeout(inspectTimer);return;}
+    if(event.pointerId!==drag.id)return;
     if (!drag.active && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 7) return;
     if (!drag.active) {
-      drag.active = true; started = true; selected = { from: drag.from, start: drag.start }; hintTarget = -1;
+      clearTimeout(inspectTimer);drag.active = true; started = true; selected = { from: drag.from, start: drag.start }; hintTarget = -1;
       $('tableau').setPointerCapture(drag.id); decorateSelection();
       const stack = makeElement('div', 'drag-stack'); stack.style.width = `${drag.width}px`; stack.style.setProperty('--card-height', `${drag.height}px`);
       const originals = $('tableau').children[drag.from].querySelectorAll('.card');
@@ -405,6 +421,7 @@
     $('tableau').querySelectorAll('.column').forEach(column => column.classList.toggle('drop-target', column === target && E.canMove(state, drag.from, drag.start, Number(column.dataset.column))));
   });
 
+  for(const name of ['pointerup','pointercancel','blur'])window.addEventListener(name,()=>clearTimeout(inspectTimer),true);
   $('tableau').addEventListener('pointerup', event => {
     if (!drag || drag.id !== event.pointerId) return;
     const finished = drag;

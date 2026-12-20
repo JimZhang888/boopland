@@ -21,10 +21,11 @@
   function hud(){document.title=t('title');$('#date').textContent=t('date',{year:E.year(state),season:t(['spring','summer','autumn','winter'][E.season(state)]),day:E.seasonDay(state)});const hh=String(Math.floor(state.time/60)).padStart(2,'0'),mm=String(state.time%60).padStart(2,'0');$('#clock').textContent=hh+':'+mm+' · '+t(E.weather(state));$('#weather-icon').textContent={sun:'☀',rain:'☂',wind:'≈',snow:'❄'}[E.weather(state)];$('#money').textContent=fmt(state.money);$('#energy-value').textContent=Math.round(state.energy)+'/'+E.maxEnergy(state);$('#energy-fill').style.width=Math.min(100,state.energy/E.maxEnergy(state)*100)+'%';$('#location').textContent=t(state.zone);$('#season-caption').textContent=t('seasonWarning',{n:22-E.seasonDay(state)});
     const progress=state.buildings.length+state.bundles.filter(Boolean).length;$('#goal-card').innerHTML=`<small>${t('restore')} · ${progress}/10</small><strong>${t(E.nextGoal(state))}</strong><div class="goal-progress"><i style="width:${progress*10}%"></i></div><p>${t('journal')}</p>`;
     const ripe=state.plots.filter(p=>p.crop&&p.growth>=E.byCrop[p.crop].days).length,wet=state.plots.filter((p,i)=>p.crop&&!E.isWatered(state,i)).length;$('#daily-card').innerHTML=`<h3>${t('today')}</h3><p><span>${t('ready')}</span><b>${ripe}</b></p><p><span>${t('dry')}</span><b>${wet}</b></p><p><span>${t('forecast')}</span><b>${t(E.weather(state,1))}</b></p>`;$('#daily-note').textContent=t('seasonWarning',{n:22-E.seasonDay(state)});$('#save-status').textContent=t(storageFailed?'saveFailed':'saved');
+    $('.toolbar').classList.toggle('first-day',firstPlot()>=0);
     $('#travel').innerHTML=['farm','village','forest','mine'].map((z,i)=>button('travel',`<span>${['⌂','♧','♠','◇'][i]}</span><b>${t(z)}</b>`,`data-zone="${z}" aria-pressed="${z===state.zone}"`,z===state.zone?'active':'')).join('');$('#travel').ariaLabel=t('farm');$('.menus').ariaLabel=t('journal');$('#hotspots').ariaLabel=t('worldLabel');
   }
   function render(){hud();hotspots();inspect();icons();renderer.render(performance.now());}
-  function hotspots(){let html='';if(state.zone==='farm')for(let i=0;i<48;i++){if(!E.plotOpen(state,i))continue;const p=state.plots[i];html+=`<button class="hotspot plot ${selected===i?'selected':''}" data-action="plot" data-index="${i}" aria-label="${esc((i+1)+' · '+(p.crop?t(p.crop):t('emptyPlot'))+' · '+plotAction(i))}"></button>`;}
+  function hotspots(){let html='';if(state.zone==='farm')for(let i=0;i<48;i++){if(!E.plotOpen(state,i))continue;const p=state.plots[i];html+=`<button class="hotspot plot ${selected===i?'selected':selected<0&&i===firstPlot()?'first-plot':''}" data-action="plot" data-index="${i}" aria-label="${esc((i+1)+' · '+(p.crop?t(p.crop):t('emptyPlot'))+' · '+plotAction(i))}"></button>`;}
     for(const [id,x,y,action] of (window.MossScene?.points(state)||MossArt.points[state.zone])){if(action==='forage'&&state.forage.used.includes(Number(id.slice(6))))continue;if(id==='wellPlace'&&!state.buildings.includes('well'))continue;const label={home:'sleep',barn:'livestock',workshop:'craft',water:'fishing',wellPlace:'waterAll',hall:'restore',market:'shop',board:'orders',cave:'enterMine',lift:'enterMine'}[id]||id;html+=`<button class="hotspot ${action==='forage'?'forage':'place'}" data-action="${action}" data-id="${id}" data-x="${x}" data-y="${y}" aria-label="${esc(action==='forage'?t('foraging')+' '+(Number(id.slice(6))+1):t(label))}">${action==='forage'?'':t(label)}</button>`;}
     $('#hotspots').innerHTML=html;placeHotspots();
   }
@@ -41,7 +42,21 @@
     });
   }
   function plotAction(i){const p=state.plots[i];return p.crop?(p.growth>=E.byCrop[p.crop].days?t('harvest'):E.isWatered(state,i)?t('wateredLabel'):t('water')):!p.tilled?t('till'):t('plant');}
-  function inspect(){const el=$('#inspect');if(selected<0||state.zone!=='farm'){el.hidden=true;return;}const p=state.plots[selected],c=E.byCrop[p.crop];el.hidden=false;el.innerHTML=`<div><strong>${c?t(c.id):t('emptyPlot')+' '+(selected+1)}</strong><small>${c?t('grow')+' '+Math.min(p.growth,c.days)+'/'+c.days+' · '+t(E.isWatered(state,selected)?'wateredLabel':'dry'):t(seed)+' ×'+(state.seeds[seed]||0)}</small></div><div style="display:flex;gap:5px">${!p.crop&&p.tilled?button('chooseSeed',t('seeds')):''}${button('work',plotAction(selected),`data-index="${selected}"`,'primary')}${p.tilled&&!p.fertilized&&E.qty(state,'compost')?button('fertilize','✦',`data-index="${selected}" aria-label="${t('fertilize')}"`):''}${button('unselect','×','aria-label="'+t('close')+'"','close-inspect')}</div>`;}
+  function firstPlot(){
+    if(state.day!==1||state.zone!=='farm'||!state.seeds[seed])return -1;
+    const beds=state.plots.slice(0,24);
+    if(beds.some((p,i)=>p.crop&&E.isWatered(state,i)))return -1;
+    const started=beds.findIndex(p=>p.tilled);
+    return started<0?0:started;
+  }
+  function inspect(){
+    const el=$('#inspect'),i=firstPlot();
+    if(i>=0&&selected<0){
+      el.hidden=false;
+      el.innerHTML='<div><strong>'+t(seed)+' · '+(i+1)+'</strong><small>'+[t('till'),t('plant'),E.isWatered(state,i)?'☂ ✓':t('water')].join(' → ')+'</small></div>'+button('beginPlot',plotAction(i),'','primary');
+      return;
+    }
+    if(selected<0||state.zone!=='farm'){el.hidden=true;return;}const p=state.plots[selected],c=E.byCrop[p.crop];el.hidden=false;el.innerHTML=`<div><strong>${c?t(c.id):t('emptyPlot')+' '+(selected+1)}</strong><small>${c?t('grow')+' '+Math.min(p.growth,c.days)+'/'+c.days+' · '+t(E.isWatered(state,selected)?'wateredLabel':'dry'):t(seed)+' ×'+(state.seeds[seed]||0)}</small></div><div style="display:flex;gap:5px">${!p.crop&&p.tilled?button('chooseSeed',t('seeds')):''}${button('work',plotAction(selected),`data-index="${selected}"`,'primary')}${p.tilled&&!p.fertilized&&E.qty(state,'compost')?button('fertilize','✦',`data-index="${selected}" aria-label="${t('fertilize')}"`):''}${button('unselect','×','aria-label="'+t('close')+'"','close-inspect')}</div>`;}
   function open(type,sub){if(!modal)previousFocus=document.activeElement;if(type==='journal'&&sub)tab=sub;if(type==='shop'&&sub)shopTab=sub;modal=type;message='';renderModal();}
   function close(){if(modal==='fish'&&state.fishing){act({type:'fishFinish',quality:0},{keep:false});fish=null;}modal=null;$('#modal-root').innerHTML='';$('.game-shell').inert=false;previousFocus?.isConnected&&previousFocus.focus();if(!previousFocus?.isConnected)$('#world').focus();}
   function tabs(keys,current,action){return `<div class="tabs">${keys.map(k=>button(action,t(k),`data-id="${k}" aria-pressed="${k===current}"`,current===k?'active':'')).join('')}</div>`;}
@@ -107,11 +122,16 @@
   function selectPlot(i){if(selected===i){act({type:'plot',index:i,crop:seed});return;}selected=i;const q=renderer.plotPoint(i);target={x:q.x+q.w/2,y:q.y+q.h+1};inspect();hotspots();}
   function travel(zone){if(act({type:'travel',zone},{keep:false}).ok){selected=-1;target=null;render();}}
   document.addEventListener('click',event=>{const el=event.target.closest('[data-action]');if(!el||el.disabled)return;const a=el.dataset.action,id=el.dataset.id,i=Number(el.dataset.index);
-    if(a==='start'){save();close();toast(recovered?t('saveRecovered'):t('welcomeTip'));if(state.fishing)resumeFish();return;}
+    if(a==='start'){save();close();if(recovered)toast(t('saveRecovered'));else if(firstPlot()<0)toast(t('welcomeTip'));if(state.fishing)resumeFish();return;}
     if(['help','settings','bag','shop','craft','journal','sleep','restart'].includes(a)){open(a);return;}
     if(a==='close'){close();return;}
     if(a==='travel'){travel(el.dataset.zone);return;}
     if(a==='plot'){selectPlot(i);return;}
+    if(a==='beginPlot'){
+      const index=firstPlot();
+      if(index>=0){selectPlot(index);act({type:'plot',index,crop:seed});}
+      return;
+    }
     if(a==='work'){act({type:'plot',index:i,crop:seed});return;}
     if(a==='fertilize'){act({type:'fertilize',index:i});return;}
     if(a==='unselect'){selected=-1;inspect();hotspots();return;}
@@ -162,7 +182,9 @@
     if(fish&&modal==='fish'&&$('#fish-cursor')){fish.position=fishPosition(now);$('#fish-cursor').style.left=fish.position+'%';}renderer.render(now);
   }
   document.addEventListener('visibilitychange',()=>{keys.clear();touchMove=null;if(document.hidden){save();if(fish)fish.paused=performance.now();audio?.suspend();}else if(fish?.paused){fish.start+=performance.now()-fish.paused;delete fish.paused;}});
-  window.addEventListener('pagehide',save);window.addEventListener('boopland:languagechange',()=>{render();if(modal)renderModal();});
+  window.addEventListener('pagehide',save);window.addEventListener('boopland:languagechange',()=>{
+    clearTimeout(toastTimer);$('#toast').classList.remove('show');$('#toast').textContent='';
+    message='';render();if(modal)renderModal();});
   // QA is read-only: input tests use the same visible buttons as players.
   window.MossApp=Object.freeze({snapshot:()=>JSON.parse(JSON.stringify(state)),storageKey:key,view:()=>({modal,tab,shopTab,seed,selected})});
   render();open('welcome');frame=requestAnimationFrame(tick);

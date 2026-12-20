@@ -1,0 +1,43 @@
+{
+  "title": "抽桌布大师",
+  "description": "一把抽走桌布，稳住杯盘和三层蛋糕。别吵醒猫，试试只带走果酱罐！",
+  "category": "动作",
+  "path": "./games/tablecloth-trick/index.html",
+  "color": "#fcf0dd",
+  "cover": "./games/tablecloth-trick/cover-featured.webp",
+  "locales": {
+    "en": {
+      "title": "Tablecloth Trick",
+      "description": "Whisk away the cloth. Keep the cups and cake upright, let the cat sleep and swipe just the jam jar!"
+    },
+    "ja": {
+      "title": "テーブルクロスの達人",
+      "description": "布をサッと引いて、カップと３段ケーキを守ろう。猫を起こさずジャムだけ落とせるかな？"
+    },
+    "ko": {
+      "title": "식탁보 마술사",
+      "description": "식탁보를 휙 당겨 잔과 3단 케이크를 지켜요. 고양이를 깨우지 않고 잼 병만 떨어뜨릴 수 있을까요?"
+    },
+    "fr": {
+      "title": "Le tour de nappe",
+      "description": "Tire la nappe sans renverser les tasses ni le gâteau. Peux-tu faire tomber juste le pot de confiture sans réveiller le chat ?"
+    },
+    "de": {
+      "title": "Tischtuchtrick",
+      "description": "Zieh das Tuch weg und rette Tassen und Torte. Fällt nur das Marmeladenglas, während die Katze weiterschläft?"
+    },
+    "es": {
+      "title": "El truco del mantel",
+      "description": "Retira el mantel sin volcar las tazas ni el pastel. ¿Puedes tirar solo la mermelada sin despertar al gato?"
+    },
+    "pt-BR": {
+      "title": "Truque da toalha",
+      "description": "Puxe a toalha sem derrubar as xícaras nem o bolo. Consegue derrubar só a geleia sem acordar o gato?"
+    }
+  },
+  "searchAliases": [
+    "噗通创意十作",
+    "桌布魔术",
+    "Tablecloth Trick"
+  ]
+}

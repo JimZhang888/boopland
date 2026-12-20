@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="scribble">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="scribble.title">画腿快跑</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
+  <symbol id="pencil" viewBox="0 0 32 32">
+    <path d="m3 29 2-8L23 3Q25 1 28 4T29 9L11 27Z" fill="#ffd899" stroke="#865837"/>
+    <path d="M5 21 21 5 27 11 11 27Z" stroke="#965737" fill="#ed8756"/>
+    <path d="m9 22 14-14" stroke="#ffbd85"/><path d="M3 29 4 25 7 28Z" fill="#654639" stroke="#654639"/>
+  </symbol>
+  <symbol id="foot" viewBox="0 0 24 24">
+    <path d="M5 5Q16 1 21 4Q20 10 11 12Q8 12 6 8M12 12Q10 17 4 16M13 7Q4 10 3 21"/>
+  </symbol>
+  <symbol id="watch" viewBox="0 0 24 24">
+    <circle cx="12" cy="14" r="8.5"/><path d="M10 2H14M12 2V5M18 7 20 5M12 14 15 10"/>
+  </symbol>
+  <symbol id="shadow" viewBox="0 0 24 24">
+    <path d="M4 20V11C4 0 20 0 20 11V20L16 17 12 20 8 17Z"/><path d="M10 10V12M15 10V12" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="rewind" viewBox="0 0 24 24">
+    <path d="M3 10V4M3 10H9 M4 9A8.6 8.6 0 1 1 5 17"/>
+  </symbol>
+  <symbol id="flag" viewBox="0 0 24 24">
+    <path d="M4 22 5 3" stroke="#946744" stroke-width="2.2"/>
+    <path d="M5 3Q9 1 14 4Q18 6 22 4L19 9 21 14Q18 16 13 13Q9 11 5 13Z" fill="#e97f53" stroke="#a95e38" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="gold" viewBox="0 0 26 26">
+    <path d="M11.5 3Q13 0 15 3L18 8L24 9Q26 10 24 13L20 17L21 23Q21 25 18 24L13 21L7 24Q4 25 5 22L6 17L2 13Q0 10 3 9L9 8Z" fill="#ffca58" stroke="#bc7738" stroke-width="1.45"/>
+    <path d="M7 12L11 11L13 7" stroke="#fff5ba" stroke-width="2.5"/>
+  </symbol>
+</svg>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><path d="M11 5 4 12 11 19M5 12Q12 11 21 12"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1><svg viewBox="0 0 24 24"><path d="M4 7Q10 6 21 7M1 12L17 12M9 17L16 17" stroke="#c77946"/></svg><span data-i18n="scribble.title">画腿快跑</span></h1>
+    <nav>
+      <button id="help" data-i18n-label="scribble.help" data-i18n-title="scribble.help"><svg><circle cx="12" cy="12" r="9.4"/><path d="M9 9Q9.5 6 12.5 6.6C17 7.3 15 11 13 12Q12 12.5 12 14M12 17H12.2"/></svg></button>
+      <button id="reset" data-i18n-label="scribble.restart" data-i18n-title="scribble.restart"><svg><use href="#rewind"/></svg></button>
+      <button id="pause" data-i18n-label="scribble.pause" data-i18n-title="scribble.pause"><svg><path d="M8 5V19M16 5V19" stroke-width="4"/></svg></button>
+    </nav>
+  </header>
+  <div id="modes" role="group" data-i18n-label="scribble.mode">
+    <button><svg><use href="#foot"/></svg><span data-i18n="scribble.free">自由试跑</span></button>
+    <button><svg><use href="#watch"/></svg><span data-i18n="scribble.timed">距离挑战</span></button>
+    <button><svg><use href="#shadow"/></svg><span data-i18n="scribble.race">影子竞速</span></button>
+  </div>
+  <section id="world">
+    <canvas id="scene" role="img" data-i18n-label="scribble.scene"></canvas>
+    <div class="stats">
+      <div><svg><use href="#flag"/></svg><b id="distance"></b></div>
+      <div><svg><use href="#gold"/></svg><b id="stars"></b><span id="chain"><i></i><i></i><i></i></span></div>
+      <div id="clock"></div>
+    </div>
+    <div id="tip" aria-live="polite"><b></b><span></span></div>
+    <p id="toast" aria-live="polite" hidden></p>
+  </section>
+  <section id="tools">
+    <div class="sheet">
+      <div id="cue"><svg><use href="#pencil"/></svg><span></span></div>
+      <button id="undo" data-i18n-label="scribble.undo" data-i18n-title="scribble.undo"><svg><path d="M4 11Q20 2 20 14Q20 19 13 19H10M4 5V12H11"/></svg></button>
+      <canvas id="pad" data-i18n-label="scribble.pad"></canvas>
+    </div>
+    <div id="samples">
+      <button><svg viewBox="0 0 60 48"><path d="M30 42 C7 42 5 7 29 6 C54 5 54 42 30 42Z"/></svg><span data-i18n="scribble.round">圆轮</span></button>
+      <button><svg viewBox="0 0 60 48"><path d="M30 5 Q19 24 8 41 Q30 40 52 41 L30 5"/></svg><span data-i18n="scribble.triangle">三角</span></button>
+      <button><svg viewBox="0 0 60 48"><path d="M16 43Q32 21 44 5"/></svg><span data-i18n="scribble.long">长腿</span></button>
+      <button><svg viewBox="0 0 60 48"><path d="M21 5 Q18 24 19 34C20 46 44 46 42 29"/></svg><span data-i18n="scribble.hook">弯钩</span></button>
+    </div>
+  </section>
+  <div id="shade" hidden>
+    <section role="dialog" aria-labelledby="caption" id="card">
+      <h2 id="caption"></h2>
+      <div id="details"></div>
+      <div id="actions"><button id="primary"></button><button id="secondary"></button></div>
+    </section>
+  </div>
+</main>
+<script src="../../i18n.js"></script>
+<script src="locale.js"></script>
+<script src="stride.js"></script>
+<script src="art.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

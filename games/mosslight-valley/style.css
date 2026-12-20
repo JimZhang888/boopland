@@ -138,3 +138,17 @@ button:focus-visible, a:focus-visible { outline-color: #bc7835; }
   .toolbar .menus button { padding-inline:2px; }
   :root:not(:lang(zh)) .toolbar button span { display:none; }
 }
+
+.hotspot.first-plot { outline:2px dashed #ffe794; background:#fff3ba40; }
+.toolbar.first-day button.active { box-shadow:inset 0 -3px #e9c66a }
+.toolbar nav button { min-width:0 }
+@media (max-width:600px) and (orientation:portrait) {
+  .toolbar nav#travel, .toolbar nav.menus { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px }
+  .toolbar nav button b { white-space:normal; overflow-wrap:anywhere; font-size:12px; line-height:1.14 }
+  .toolbar nav button span { display:none }
+  .toolbar nav.menus button { background:#f1eedf; padding-inline:2px }
+}
+
+@media(max-height:430px) and (orientation:landscape){
+  .hotspot[data-id=home]{display:none}
+}

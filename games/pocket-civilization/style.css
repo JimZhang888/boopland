@@ -45,3 +45,9 @@ button.primary{box-shadow:0 3px 0 #3f5637;letter-spacing:.02em}
 .game-shell{padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
 .selection-art{width:88px}
 .option.selected:disabled{opacity:1}
+
+.production-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px;margin-block:9px}
+.production-list button{display:grid;gap:3px;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:8px;height:auto}
+.production-list small{font-weight:400;font-size:12px}
+.production-list button:disabled{background:#e2ebdc;opacity:1}
+details summary{cursor:pointer;padding:9px;color:#49634a}

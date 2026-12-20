@@ -106,3 +106,14 @@ article canvas[data-art]{width:45px}
   article p{padding:10px 0}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+#skip{max-width:44%;padding:4px 7px;line-height:1.12;white-space:normal;overflow-wrap:anywhere;font-size:14px;min-height:40px;background:#fffbea}
+#notice[data-demo]:not([data-demo=""]){background:#f6e7bc;border-radius:18px}
+@media(prefers-reduced-motion:no-preference){
+  [data-demo=drag] #gesture{animation:slideHand 1.5s ease-in-out}
+  [data-demo=swipe] #gesture{animation:slideHand .7s ease-in 2}
+  [data-demo=hold] #gesture{animation:pressHand 1.6s}
+  [data-demo=tap] #gesture{animation:pressHand .75s 2}
+  [data-demo=rapid] #gesture{animation:pressHand .32s 5}
+  @keyframes pressHand{20%,76%{transform:scale(.72) translateY(6px)}}
+  @keyframes slideHand{10%{transform:translateX(-16px)}75%{transform:translateX(10px) scale(.82)}}
+}

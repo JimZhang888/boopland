@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="paws-and-fish">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="paws-and-fish.title">猫爪抢鱼干</title>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+  <link rel="icon" href="../../favicon.png">
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+ <symbol id="paw" viewBox="0 0 32 32" fill="currentColor" stroke="none"><ellipse cx="5" cy="13" rx="3.4" ry="4.8" transform="rotate(-21 5 13)"/><ellipse cx="12" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="27" cy="14" rx="3.3" ry="4.7" transform="rotate(19 27 14)"/><path d="M6 23Q16 5 26 23C31 33 21 28 16 28S1 33 6 23Z"/></symbol>
+ <symbol id="cat" viewBox="0 0 28 28"><path d="M4 11Q3 7 4 3L11 7Q14 6 18 7L24 3Q26 7 24 12C32 29 -3 29 4 11Z"/><path d="M9 14v1m10-1v1m-7 3q2 2 4 0"/></symbol>
+ <symbol id="pair" viewBox="0 0 28 28"><circle cx="10" cy="9" r="5"/><path d="M2 24C2 12 18 12 18 24ZM18 5C25 4 26 14 18 14M20 16Q26 16 26 23H22"/></symbol>
+ <symbol id="cup" viewBox="0 0 28 28"><path d="M7 4H21Q21 17 14 18Q7 17 7 4ZM7 7H2Q3 14 9 14M21 7H26Q25 14 19 14M14 18V24M8 25H20"/></symbol>
+ <symbol id="fire" viewBox="0 0 28 28"><path d="M7 11L9 14Q15 9 13 2Q21 6 20 14L23 10C31 31 -2 30 7 11Z"/><path d="M11 24Q10 20 15 16Q20 22 16 25"/></symbol>
+ <symbol id="fish" viewBox="0 0 32 20"><path d="M7 10Q19 -6 31 10Q19 26 7 10L1 16L2 10L1 4Z" fill="currentColor"/><path d="M21 4Q17 10 21 16M25 9v1" stroke="#fff2d5"/></symbol>
+ </defs>
+</svg>
+<main>
+ <header>
+   <a href="../../games.html" data-i18n-label="common.back"><svg viewBox="0 0 24 24"><path d="M10 5L3 12L10 19M3 12H22"/></svg><span data-i18n="common.back"></span></a>
+   <h1 data-i18n="paws-and-fish.title"></h1>
+   <div class="tools">
+     <button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path id="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path id="mute" d="M16 9L22 15M22 9L16 15"/></svg></button>
+     <button id="album" data-i18n-label="paws-and-fish.album" data-i18n-title="paws-and-fish.album"><svg viewBox="0 0 28 28"><path d="M14 7Q8 4 2 6V23Q10 21 14 24Q18 21 26 23V6Q20 4 14 7V24"/><use href="#paw" x="3" y="10" width="10" height="10"/><path d="M18 11h5M18 16h4"/></svg></button>
+     <button id="help" data-i18n-title="paws-and-fish.help" data-i18n-label="paws-and-fish.help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9C9 3 20 7 13 12L12 14M12 17v.3"/></svg></button>
+     <button id="pause" data-i18n-title="paws-and-fish.pause" data-i18n-label="paws-and-fish.pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19M16 5V19"/></svg></button>
+   </div>
+ </header>
+ <section id="game">
+   <nav>
+     <button data-mode="solo"><svg><use href="#cat"/></svg><span data-i18n="paws-and-fish.solo"></span></button>
+     <button data-mode="duo"><svg><use href="#pair"/></svg><span data-i18n="paws-and-fish.duo"></span></button>
+     <button data-mode="cup"><svg><use href="#cup"/></svg><span data-i18n="paws-and-fish.cup"></span></button>
+     <button data-mode="run"><svg><use href="#fire"/></svg><span data-i18n="paws-and-fish.run"></span></button>
+   </nav>
+   <div id="hud">
+    <div class="player"><div class="row"><strong id="left"></strong><span id="role0"></span></div><div id="score0" class="score"></div></div>
+    <div class="middle"><b id="clock"></b><small id="goal"></small></div>
+    <div class="player"><div class="row"><button id="choose"><strong id="right"></strong><svg viewBox="0 0 20 20"><path d="M4 7L10 13L16 7"/></svg></button><span id="role1"></span></div><div id="score1" class="score"></div></div>
+   </div>
+   <div id="stage"><canvas aria-hidden="true"></canvas><div id="cue" hidden></div></div>
+   <section id="info" role="status" aria-live="polite"><strong id="state"></strong><span id="hint"></span></section>
+   <div id="controls">
+     <button id="p0" class="pad"><svg><use href="#paw"/></svg><b></b><kbd></kbd></button>
+     <button id="p1" class="pad"><svg><use href="#paw"/></svg><b></b><kbd>L</kbd></button>
+   </div>
+   <div id="result" hidden><button id="again"></button><button id="switch" data-i18n="paws-and-fish.album"></button></div>
+ </section>
+ <section id="overlay" hidden>
+   <div id="sheet" role="dialog" aria-labelledby="heading">
+     <div class="bar"><h2 id="heading"></h2><button id="close" data-i18n-label="paws-and-fish.close">×</button></div>
+     <div id="content"></div>
+     <div id="actions"></div>
+   </div>
+ </section>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

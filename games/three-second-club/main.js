@@ -1,4 +1,14 @@
 'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("clubDemo", {
+  "zh-CN": {"skip": "跳过示范 ›"},
+  "en": {"skip": "Skip demo ›"},
+  "ja": {"skip": "見本をスキップ ›"},
+  "ko": {"skip": "시범 건너뛰기 ›"},
+  "fr": {"skip": "Passer la démo ›"},
+  "de": {"skip": "Demo überspringen ›"},
+  "es": {"skip": "Omitir demo ›"},
+  "pt-BR": {"skip": "Pular exemplo ›"}
+});
 const $=id=>document.getElementById(id);
 const text=(k,values)=>BooplandI18n.t('club.'+k,values);
 const saveKey='boopland:three-second-club:1';
@@ -16,7 +26,8 @@ function read(){
   catch(e){if(e.name!=='SyntaxError')$('offline').hidden=false}
   const number=v=>Number.isSafeInteger(v)&&v>=0&&v<10000000?v:0;
   const best=number(raw?.best);
-  data={best,chain:Math.min(best,number(raw?.chain)),speed:[0,2,4].includes(raw?.speed)?raw.speed:0,
+  const seen=Array.isArray(raw?.seen)?raw.seen:[];
+  data={seen:[...new Set(actions.filter((a,i)=>seen.includes(a)||raw?.stamps?.[i]>0))],best,chain:Math.min(best,number(raw?.chain)),speed:[0,2,4].includes(raw?.speed)?raw.speed:0,
     stamps:Club.icons.map((_,i)=>Array.isArray(raw?.stamps)&&[1,2].includes(raw.stamps[i])?raw.stamps[i]:0)};
 }
 function icon(id,cls=''){
@@ -109,6 +120,8 @@ function notice(){
 }
 function draw(){
   Paint.scene($('field'),state,reduced.matches&&state.outcome?300:after);
+  $('notice').dataset.demo=demo?actions[state.id]:'';
+  $('skip').hidden=!demo;
   const left=1-state.t;
   $('bar').style.transform='scaleX('+left+')';
   $('bar').style.backgroundColor=left<.25?'#c8644c':'#769469';
@@ -120,6 +133,14 @@ function start(id){
   run={score:0,chain:0,lives:3,index:0,deck:[],record:false};
   next(id);
 }
+let demo=0;
+function skipDemo(){
+  if(!demo)return;
+  demo=0;
+  data.seen.push(actions[state.id]);store();
+  stamp=performance.now();
+  draw();
+}
 function next(id){
   if(!practice){
     if(!run.deck.length||run.index%20===0)run.deck=Club.deck(run.deck.slice(-4));
@@ -127,6 +148,7 @@ function next(id){
   }
   state=Club.round(id,practice?data.speed:Math.min(4,Math.floor(run.index/5)));
   run.index++;run.bonus=false;gain=0;after=0;lead=320;
+  demo=data.seen.includes(actions[id])?0:1650;
   show('stage');stamp=performance.now();frame=requestAnimationFrame(loop);
 }
 function settle(){
@@ -153,6 +175,10 @@ function loop(now){
       return;
     }
   }else{
+    if(demo){
+      if(dt<demo){demo-=dt;frame=requestAnimationFrame(loop);return}
+      skipDemo();dt=0;
+    }
     if(lead>0){let part=Math.min(lead,dt);lead-=part;dt-=part}
     while(dt>0&&!state.outcome){
       const step=Math.min(10,dt);Club.update(state,step);dt-=step;
@@ -174,6 +200,7 @@ function input(e){
   const kind=e.type.slice(7);
   if(kind==='down'){
     if(pointer!==null||e.button!==0)return;
+    skipDemo();
     pointer=e.pointerId;$('field').setPointerCapture(pointer);lead=0;
   }
   if(e.pointerId!==pointer)return;
@@ -205,6 +232,7 @@ function buttonTouches(){
 }
 function init(){
   buttonTouches();
+  $('skip').onclick=skipDemo;
   read();
   document.querySelectorAll('[data-art]').forEach(cv=>{cv.width=cv.height=+cv.dataset.art===15?600:120;Paint.icon(cv,+cv.dataset.art)});
   Paint.hero($('hero'));
@@ -234,4 +262,4 @@ function init(){
   });
   show('home');document.querySelector('main').hidden=false;
 }
-window.BooplandLoader.waitFor(Paint.loaded.then(init));
+if(typeof Paint!=='undefined'&&Paint)window.BooplandLoader?.waitFor(Paint.loaded.then(init));

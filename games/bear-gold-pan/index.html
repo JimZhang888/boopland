@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="bear-gold-pan">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-i18n="bear-gold-pan.title">小熊淘金记</title>
+    <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+    <script defer src="../../analytics.js"></script>
+  </head>
+  <body>
+    <link rel="stylesheet" href="style.css" />
+    <div id="shell">
+      <header>
+        <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+          <svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12q8-1 18 0" /></svg
+          ><span data-i18n="common.back">返回大厅</span>
+        </a>
+        <h1 data-i18n="bear-gold-pan.title">小熊淘金记</h1>
+        <div class="actions">
+          <button id="sound">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9h3l6-5v16l-6-5H4Z" fill="#f0c585" />
+              <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+              <path class="off" d="m16 10 5 5m0-5-5 5" />
+            </svg>
+          </button>
+          <button id="help" data-i18n-label="bear-gold-pan.help" data-i18n-title="bear-gold-pan.help">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.6" />
+              <path d="M9 9q.4-3 3.6-2.8c4 .3 3 4 .9 5.2q-2 1-1.8 2.7m0 3.4v.2" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main>
+        <div id="stage">
+          <canvas id="pan" role="img" data-i18n-label="bear-gold-pan.aim"></canvas>
+          <span id="float"></span>
+        </div>
+        <aside>
+          <section class="topline">
+            <button id="map">
+              <canvas width="92" height="92"></canvas><b></b
+              ><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="stats">
+              <span id="gold"><canvas width="78" height="78"></canvas><strong></strong></span>
+              <button id="cabinet" data-i18n-title="bear-gold-pan.cabinet">
+                <canvas width="90" height="90"></canvas><span data-i18n="bear-gold-pan.cabinet"></span><b></b>
+              </button>
+            </div>
+          </section>
+          <section id="play">
+            <div class="prompt" role="status">
+              <svg viewBox="0 0 32 32"><path /></svg><b></b>
+            </div>
+            <div class="meters">
+              <div class="progress">
+                <div><b id="layer"></b><strong id="percent"></strong></div>
+                <div class="track"><i></i><em></em></div>
+              </div>
+              <button id="fill" data-i18n-title="bear-gold-pan.fill">
+                <canvas width="90" height="90"></canvas
+                ><span><b data-i18n="bear-gold-pan.fill"></b><i></i></span>
+              </button>
+            </div>
+            <div class="finds"></div>
+          </section>
+          <section id="reward" hidden>
+            <div class="prize">
+              <canvas width="134" height="134"></canvas>
+              <div>
+                <small></small>
+                <h2></h2>
+              </div>
+            </div>
+            <p></p>
+            <button class="primary" id="again" data-i18n="bear-gold-pan.next"></button>
+            <button id="unlock" hidden></button>
+          </section>
+        </aside>
+      </main>
+      <div id="offline" hidden data-i18n="bear-gold-pan.offline"></div>
+    </div>
+    <dialog aria-labelledby="heading">
+      <div class="paper">
+        <div class="bar">
+          <h2 id="heading"></h2>
+          <button id="close" data-i18n-label="bear-gold-pan.close">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div class="content"></div>
+        <div class="foot"></div>
+      </div>
+    </dialog>
+    <script src="../../i18n.js"></script>
+    <script src="words.js"></script>
+    <script src="engine.js"></script>
+    <script src="paint.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

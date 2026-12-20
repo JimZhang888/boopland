@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="lotus-splash">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf5e7" />
+    <title data-i18n="title">一滴就满</title>
+    <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+    <script defer src="../../analytics.js"></script>
+    <link rel="icon" href="../../favicon.png" />
+  </head>
+  <body style="--ink: #316c68; --tint: #b6e1cf">
+    <link rel="stylesheet" href="../../assets/soft-play/play.css" />
+    <main>
+      <header>
+        <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"
+          ><svg viewBox="0 0 24 24"><path d="M10 5L3 12l7 7M3 12Q12 11 21 12" /></svg
+          ><span data-i18n="common.back"></span
+        ></a>
+        <h1 data-i18n="title">一滴就满</h1>
+        <button id="restart" data-i18n-label="restart" data-i18n-title="restart">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6" /></svg>
+        </button>
+        <button id="pause" data-i18n-label="pause" data-i18n-title="pause">
+          <svg viewBox="0 0 24 24"><path d="M7 5v14M16 5v14" stroke-width="3.6" /></svg>
+        </button>
+      </header>
+      <section>
+        <figure data-i18n-title="score" data-i18n-label="score">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" /></svg
+          ><b id="score"></b>
+        </figure>
+        <div id="meter"><canvas id="icon"></canvas><span id="status"></span></div>
+        <figure data-i18n-title="best" data-i18n-label="best">
+          <svg viewBox="0 0 24 24"><path d="M4 18 2 6l6 4 4-7 4 7 6-4-2 12q-8-1-16 0ZM5 21h14" /></svg
+          ><b id="best"></b>
+        </figure>
+      </section>
+      <article>
+        <canvas id="play" data-i18n-label="help"></canvas>
+        <div id="sheet" hidden>
+          <aside role="dialog" aria-labelledby="heading">
+            <h2 id="heading"></h2>
+            <canvas id="guide"></canvas>
+            <div id="info"></div>
+            <p id="help"></p>
+            <nav>
+              <button id="again" data-i18n="restart"></button
+              ><button id="resume" class="primary" data-i18n="resume"></button>
+            </nav>
+          </aside>
+        </div>
+      </article>
+      <footer>
+        <div id="hint" role="status"></div>
+        <button id="act"></button>
+      </footer>
+    </main>
+    <script src="../../i18n.js"></script>
+    <script src="words.js"></script>
+    <script src="../../assets/soft-play/play.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

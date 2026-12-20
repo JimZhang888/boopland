@@ -1,5 +1,15 @@
 (() => {
 'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("eraserMix", {
+  "zh-CN": {"red": "找出红萝卜", "white": "找出白萝卜", "ring": "只擦响的那只铃", "sound": "找找声音线"},
+  "en": {"red": "Find the red radish", "white": "Find the white radish", "ring": "Erase only the ringing bell", "sound": "Look for sound marks"},
+  "ja": {"red": "赤いラディッシュを探そう", "white": "白い大根を探そう", "ring": "鳴っているベルだけ消す", "sound": "音の線を探そう"},
+  "ko": {"red": "빨간 무를 찾아요", "white": "흰 무를 찾아요", "ring": "울리는 종만 지워요", "sound": "소리 표시를 봐요"},
+  "fr": {"red": "Trouve le radis rouge", "white": "Trouve le radis blanc", "ring": "Efface juste la cloche qui sonne", "sound": "Repère les traits du son"},
+  "de": {"red": "Finde das rote Radieschen", "white": "Finde den weißen Rettich", "ring": "Nur die klingelnde Glocke wegradieren", "sound": "Achte auf Schalllinien"},
+  "es": {"red": "Busca el rábano rojo", "white": "Busca el rábano blanco", "ring": "Borra solo la campana que suena", "sound": "Busca las ondas de sonido"},
+  "pt-BR": {"red": "Ache o rabanete vermelho", "white": "Ache o rabanete branco", "ring": "Apague só o sino que toca", "sound": "Procure as ondas de som"}
+});
 const $=id=>document.getElementById(id), art=window.Sketch, lang=window.BooplandI18n;
 const drawing=$('drawing'), effect=$('effect'), base=document.createElement('canvas'), panel=$('panel');
 drawing.before(base);base.setAttribute('aria-hidden','true');
@@ -16,7 +26,11 @@ let trail=[],saved=[],active=null,best=Array(24).fill(0),visits=Array(24).fill(0
 let pieces=[],ways=[],hit=[],wear=0,distance=0,particles=[],raf=0,wonAt=0,choice=0,earned=false,used=false,restoring=false;
 const marks=new Uint8Array(N),safe=new Uint8Array(N),rubbed=new Uint8Array(N);
 const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max?x:0;
-const T=(key,args={})=>lang.t(key,{hour:v%2?9:3,...args});
+function T(key,args={}){
+ if(v>=6&&n===2&&key==='q2')return lang.t(v%2?'eraserMix.white':'eraserMix.red');
+ if(v>=6&&n===3&&['q3','h3'].includes(key))return lang.t(key==='q3'?'eraserMix.ring':'eraserMix.sound');
+ return lang.t(key,{hour:v%2?9:3,...args});
+}
 const icon='<svg aria-hidden="true"><use href="#award"/></svg>';
 const budget=4400;
 const pct=()=>Math.max(0,Math.round((1-wear/budget)*100));
@@ -27,7 +41,7 @@ function load(){
   if(!file||typeof file!=='object')return;
   best=best.map((_,i)=>num(file.best?.[i],2));
   visits=visits.map((_,i)=>num(file.visits?.[i],99999));
-  n=num(file.n,23);v=num(file.v,5);hint=num(file.hint,2);used=!!file.used||!!hint;
+  n=num(file.n,23);v=num(file.v,11);hint=num(file.hint,2);used=!!file.used||!!hint;
   const paths=file.paths;
   if(Array.isArray(paths)&&paths.length<=240&&paths.reduce((amount,p)=>amount+(p?.length||0),0)<48000&&paths.every(p=>Array.isArray(p)&&p.length>=2&&p.length<=12000&&!(p.length%2)&&p.every((z,i)=>Number.isInteger(z)&&z>=0&&z<=(i%2?H:W))))saved=paths
  }catch(error){if(!(error instanceof SyntaxError))storage=false}
@@ -167,7 +181,14 @@ function replay(){
  }
  judge()
 }
-function begin(index,paths=[],help=0,version=visits[index]%6){
+function remix(index){
+ if(!visits[index]||![2,3,20].includes(index))return visits[index]%6;
+ // Use new IDs so a saved stroke always replays against its original mask.
+ const options=Array.from({length:6},(_,i)=>6+i).filter(id=>index!==n||
+   (index===3?id%2!==v%2:id%3!==v%3));
+ return options[Math.floor(Math.random()*options.length)];
+}
+function begin(index,paths=[],help=0,version=remix(index)){
  n=index;v=version;trail=paths;hint=help;if(!restoring)used=false;active=null;cursor=null;pointer=null;keys=false;particles=[];
  replay();save()
 }
@@ -394,7 +415,7 @@ $('close').onclick=()=>panel.close();
 panel.onclose=animate;
 panel.onclick=ev=>{if(ev.target===panel){const r=panel.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)panel.close()}};
 $('undo').onclick=undo;
-$('reset').onclick=()=>{if(!active)begin(n,[],0,state==='won'?visits[n]%6:v)};
+$('reset').onclick=()=>{if(!active)begin(n,[],0,state==='won'?remix(n):v)};
 $('next').onclick=()=>n===23?show('album'):begin(n+1);
 $('hint').onclick=()=>{if(!active){used=true;hint=(hint+1)%3;update();animate();save()}};
 window.addEventListener('boopland:languagechange',update);

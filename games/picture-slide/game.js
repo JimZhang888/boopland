@@ -1,5 +1,15 @@
 (() => {
   'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
+  "zh-CN": {"best": "最短", "race": "三局挑战"},
+  "en": {"best": "Optimal", "race": "Three rounds"},
+  "ja": {"best": "最短", "race": "3局チャレンジ"},
+  "ko": {"best": "최단", "race": "3판 도전"},
+  "fr": {"best": "Minimum", "race": "Trois manches"},
+  "de": {"best": "Minimum", "race": "Drei Runden"},
+  "es": {"best": "Mínimo", "race": "Tres rondas"},
+  "pt-BR": {"best": "Mínimo", "race": "Três rodadas"}
+});
   const E = window.PictureSlide, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('pictureSlide.' + key, values);
   const board = $('board'), dialog = $('dialog'), storageKey = 'boopland-picture-slide-v1' + PaperTrial.suffix;
@@ -20,7 +30,23 @@
     }
   } catch { /* The game also works with unavailable or malformed browser storage. */ }
 
-  const deal = n => E.create(n, PaperTrial.active ? PaperTrial.random(n) : Math.random);
+  const raceText=k=>BooplandI18n.t('slideRace.'+k);
+  let race=null;
+  function deal(n){
+    const board=E.create(n,PaperTrial.active?PaperTrial.random(n):Math.random);
+    board.goal=n===3&&!PaperTrial.active?E.shortest(board.tiles):board.par;
+    return board;
+  }
+  function rating(){
+    const remaining=state.size===3?E.shortest(state.tiles):E.distance(state.tiles,state.size);
+    const projected=state.moves+remaining;
+    return projected<=state.goal?3:projected<=Math.ceil(state.goal*1.5)?2:1;
+  }
+  function raceRound(){
+    if(!race||race.round===3)race={round:0,stars:0};
+    race.round++;
+    resetClock();state=deal(3);buildBoard();save();
+  }
   let state = deal(size), imageId = 'cottage', imageUrl = pictures.cottage;
   let elapsed = 0, runningSince = null, started = false, statusKey = 'ready';
   let dialogKind = '', pendingAction = null, tileNodes = [], blankNode;
@@ -93,11 +119,15 @@
     board.dataset.won = String(state.won);
     board.classList.toggle('hide-numbers', !showNumbers);
     board.setAttribute('aria-label', t('boardLabel', { size: state.size, row: Math.floor(state.blank / state.size) + 1, col: state.blank % state.size + 1 }));
-    $('moves').textContent = PaperTrial.active ? state.moves+'/'+state.par : state.moves;
-    $('moves').classList.toggle('daily-par', PaperTrial.active);
-    $('moves').classList.toggle('over-par', PaperTrial.active && state.moves>state.par);
+    $('moves').textContent = state.moves+'/'+state.goal;
+    $('moves').classList.toggle('daily-par', true);
+    $('moves').classList.toggle('over-par', state.moves>state.goal);
     $('placed').textContent = placed + ' / ' + (state.tiles.length - 1);
     $('status').textContent = t(state.won ? 'solved' : statusKey);
+    const target=state.size===3&&!PaperTrial.active?raceText('best'):PaperTrial.t('target');
+    if(statusKey==='playing'||statusKey==='ready'){
+      $('status').textContent=(race?race.round+'/3 · ':'')+'★'.repeat(rating())+'☆'.repeat(3-rating())+' · '+target+' '+state.goal;
+    }
     $('undo').disabled = state.won || state.history.length === 0;
     $('restart').disabled = !started;
     $('pause').disabled = state.won;
@@ -118,7 +148,8 @@
     if (!E.slideLine(state, index)) { statusKey = 'blocked'; render(); return false; }
     started = true; statusKey = 'playing'; startClock();
     if (state.won) {
-      stopClock(); if(state.moves<=state.par) PaperTrial.win(); rememberWin(); clearTimeout(winTimer);
+      if(race)race.stars+=rating();
+      stopClock(); if(PaperTrial.active&&state.moves<=state.par) PaperTrial.win(); rememberWin(); clearTimeout(winTimer);
       winTimer = setTimeout(() => { if (state.won && !dialog.open) openDialog('win'); }, 420);
     }
     render(); return true;
@@ -128,8 +159,8 @@
     statusKey = 'undone'; render();
   }
   function resetClock() { runningSince = null; elapsed = 0; started = false; newBest = false; statusKey = 'ready'; clearTimeout(winTimer); pointer = null; }
-  function newGame(nextSize = state.size) { resetClock(); state = deal(nextSize); buildBoard(); save(); }
-  function restart() { resetClock(); E.restart(state); render(); }
+  function newGame(nextSize = state.size) { race=null;resetClock(); state = deal(nextSize); buildBoard(); save(); }
+  function restart() { if(race&&state.won)race.stars-=rating(); resetClock(); E.restart(state); render(); }
   function confirmAction(action) {
     if (started && !state.won) { pendingAction = action; openDialog('confirm'); }
     else action();
@@ -157,6 +188,15 @@
     const actions = element('div', 'dialog-actions');
     if (dialogKind === 'help') {
       PaperTrial.mount(content, 'slide');
+      if(!PaperTrial.active){
+        const challenge=element('button','',raceText('race')+' · 3 × 3');
+        challenge.onclick=()=>{
+          const begin=()=>{race=null;raceRound()};
+          if(started&&!state.won){pendingAction=begin;openDialog('confirm')}
+          else{closeDialog();begin()}
+        };
+        content.append(challenge);
+      }
       // Show the final slide into the gap using the current picture and grid.
       const example = element('div', 'slide-example');
       example.setAttribute('aria-hidden', 'true');
@@ -182,7 +222,8 @@
         const stat = element('div'); stat.append(element('span', '', t(key)), element('strong', '', value)); stats.append(stat);
       });
       content.append(stats);
-      if (PaperTrial.active) content.append(element('p','', (state.moves<=state.par?'★ ':'')+PaperTrial.t('target')+' '+state.par+' · '+t('moves')+' '+state.moves));
+      content.append(element('p','', '★'.repeat(rating())+'☆'.repeat(3-rating())+' · '+(state.size===3&&!PaperTrial.active?raceText('best'):PaperTrial.t('target'))+' '+state.goal+' · ★★ ≤ '+Math.ceil(1.5*state.goal)));
+      if(race)content.append(element('p','',raceText('race')+' '+race.round+'/3 · ★ '+race.stars+'/9'));
       actions.append(dialogButton('admire', 'close'), dialogButton('again', 'again', true));
     } else if (dialogKind === 'uploadError') {
       content.append(element('p', '', t('uploadErrorCopy'))); actions.append(dialogButton('gotIt', 'close', true));
@@ -202,7 +243,7 @@
     const action = event.target.closest('[data-action]')?.dataset.action;
     if (!action) return;
     if (action === 'confirm') { const run = pendingAction; pendingAction = null; closeDialog(); if (run) run(); }
-    else if (action === 'again') { closeDialog(); newGame(); }
+    else if (action === 'again') { closeDialog(); if(race)raceRound();else newGame(); }
     else closeDialog();
   });
 

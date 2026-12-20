@@ -270,3 +270,8 @@ mask:radial-gradient(circle,#000 45%,transparent 50%) 0 0/14px 14px}
   .fresh img{animation:land .38s ease-out}
   @keyframes land{0%{transform:scale(1.4) translateY(-12px);opacity:.1}70%{transform:scale(.93)}}
 }
+
+.lessons{display:flex;gap:3px;margin:10px 0}
+.lessons button{flex:1;padding:4px;min-width:0;min-height:40px}
+.lessons [aria-pressed=true]{background:#546e50;color:white}
+#dialog-body details summary{cursor:pointer;background:#efe6cc;padding:10px;border-radius:9px;font-weight:600}

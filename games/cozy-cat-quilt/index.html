@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cozy-cat-quilt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="cozy-cat-quilt.title">给猫盖被子</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="backIcon" viewBox="0 0 32 32"><path d="M14 7 4 16l10 9M5 16q10-1 22 0"/></symbol>
+    <symbol id="moon" viewBox="0 0 32 32"><path fill="#f9ce77" stroke="#b58044" d="M16 3A13 13 0 1 0 29 20Q10 25 16 3Z"/><path fill="#f9ce77" stroke="#ba8647" stroke-width="1.2" d="M24 3q1 5 5 6-4 0-5 6-1-5-5-6 4-1 5-6Z"/></symbol>
+    <symbol id="sleep" viewBox="0 0 32 32"><path d="M4 14 5 5l8 5q4-1 6 0l8-5 1 9c8 18-31 18-24 0Z" fill="#ffdc9f" stroke="#946245"/><path d="M8 17q2 3 4 0m8 0q2 3 4 0m-9 4 1 1 1-1"/></symbol>
+    <symbol id="helpIcon" viewBox="0 0 32 32"><path d="M9 11c.4-9 15-8 14 0-.5 5-7 5-7 10"/><circle cx="16" cy="26" r="1.7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="undoIcon" viewBox="0 0 32 32"><path d="M13 5 4 13l9 8M5 13q20-3 21 7 1 6-8 7"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 32 32"><path d="M6 12a11 11 0 1 1 0 9M5 5v8h8"/></symbol>
+    <symbol id="albumIcon" viewBox="0 0 32 32"><path d="m10 5 18 3-3 19-6-1"/><path d="m3 8 18-2 2 21-18 2ZM5 23l16-2M7 20l4-6 3 3 2-2 3 3"/><circle cx="15" cy="11" r="1"/></symbol>
+    <symbol id="cross" viewBox="0 0 32 32"><path d="m8 8 16 16M24 8 8 24"/></symbol>
+    <symbol id="arrow" viewBox="0 0 32 32"><path d="M18 7 28 16 18 25M27 16H5"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <a class="round" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#backIcon"/></svg></a>
+    <h1 data-i18n="cozy-cat-quilt.title"></h1>
+    <button id="help" class="round" data-i18n-label="cozy-cat-quilt.help" data-i18n-title="cozy-cat-quilt.help"><svg><use href="#helpIcon"/></svg></button>
+  </header>
+  <section class="status">
+    <div><svg><use href="#moon"/></svg><span id="night"></span></div>
+    <div aria-live="polite"><svg><use href="#sleep"/></svg><span id="count"></span></div>
+  </section>
+  <div id="stage">
+    <canvas id="bed" width="640" height="740" data-i18n-label="cozy-cat-quilt.how" aria-describedby="hint"></canvas>
+  </div>
+  <div class="note">
+    <h2 id="goodnight" hidden></h2>
+    <p id="hint" role="status"></p>
+  </div>
+  <footer>
+    <button class="round" id="undo" data-i18n-title="cozy-cat-quilt.undo" data-i18n-label="cozy-cat-quilt.undo"><svg><use href="#undoIcon"/></svg></button>
+    <button class="round" id="reset" data-i18n-title="cozy-cat-quilt.reset" data-i18n-label="cozy-cat-quilt.reset"><svg><use href="#resetIcon"/></svg></button>
+    <button class="wide" id="album" data-i18n-title="cozy-cat-quilt.album" data-i18n-label="cozy-cat-quilt.album"><svg><use href="#albumIcon"/></svg><span data-i18n="cozy-cat-quilt.album"></span></button>
+    <button class="wide" id="next" hidden><span></span><svg><use href="#arrow"/></svg></button>
+  </footer>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <div class="bar">
+    <h2 id="heading"></h2>
+    <button id="close" class="round" data-i18n-label="cozy-cat-quilt.close"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./quilt.js"></script>
+<script src="./art.js"></script>
+<script src="./play.js"></script>
+</body>
+</html>

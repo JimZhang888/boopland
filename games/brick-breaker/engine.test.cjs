@@ -206,3 +206,18 @@ test('pace scales simulation time without moving the frame clock', () => {
   assert.deepEqual(slow.balls,normal.balls);
   assert.equal(slow.lastTime,140);
 });
+
+test('a row arrow triggers a column arrow once, chipping armor but leaving unrelated bricks intact',()=>{
+  const s=sandbox(24);
+  s.bricks=[
+    {...brick(300,200),axis:'row',col:1},
+    {...brick(400,200),id:2,axis:'column',col:2},
+    {...brick(400,150,2),id:3,row:1,col:2},
+    {...brick(300,150),id:4,row:1,col:1}
+  ];
+  s.balls=[ball(s,340,231,0,-400)];
+  E.advance(s,.02);
+  assert.deepEqual(s.bricks.map(b=>b.hp),[0,0,1,1]);
+  assert.equal(s.destroyed,2);
+  assert.equal(s.hits,3);
+});

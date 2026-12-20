@@ -367,3 +367,10 @@ dialog{border:1px solid #bfc8b1;border-radius:19px 15px 20px 14px;background:var
   .table-center{gap:3vw}
   .inspect:not(:empty)+.stock{width:calc((100% - 6vw)/3)}
 }
+
+#hand{touch-action:none}
+#hand .card.following{outline:2px dashed #296842;background:#f8edd1}
+#hand .card.reading{outline:2px solid #895d2f;transform:translateY(-6px)}
+#hand-loupe{position:fixed;z-index:7;pointer-events:none;text-align:center;min-width:68px;padding:6px 9px;
+  background:#fff9e8;color:#493f30;border:1px solid #a59670;border-radius:10px;box-shadow:0 4px 9px #4f39273b}
+#hand-loupe svg{display:block;margin:0 auto 5px;height:min(23vh,146px);width:auto}

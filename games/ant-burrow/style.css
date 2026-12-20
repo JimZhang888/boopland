@@ -208,3 +208,10 @@ h2{font-size:22px}
   #check{font-size:12px}
   #mission{font-size:14px}
 }
+
+#winter{display:none}
+@media(max-width:720px),(max-height:520px){
+ #brood{gap:4px;justify-content:space-between;font-size:11px;padding-inline:4px;line-height:1.12}
+ #winter{display:block;color:#804923;font-weight:600}
+ #brood .bar{min-width:18px;max-width:80px}
+}

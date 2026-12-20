@@ -168,11 +168,11 @@ function show(type){
     ${Object.entries(F.costs).map(([name,c])=>`<div class="row">${icon(name)}<div>${t(name)}</div>${c.join(' / ')}</div>`).join('')}`;
   }else if(type==='fork'){
     html=`<div class="options">${F.choices(s).map(i=>{
-      const r=F.roads[i],next=F.forecast(s.seed,s.leg/3,i);
+      const r=F.stop(s,i),next=F.forecast(s.seed,s.leg/3,i);
       return `<button data-act="road${i}" aria-pressed="${pending==='road'+i}">
       ${Sketch.haven(i)}
       <strong>${t('road'+i)}</strong><span>+${r.km*3} km</span>
-      <span>${t('all')} +${r.rest}</span><span>${icon('seed')} ${s.supply} → ${s.supply+r.food}</span>
+      <span>${t('all')} +${r.rest} ${r.lift?icon("lift")+"+"+r.lift:""}</span><span>${icon('seed')} ${s.supply} → ${s.supply+r.food}</span>
       ${next.map(v=>`<small class="we">${weather(v)} ${t(v.sky)}</small>`).join('')}</button>`;
     }).join('')}</div>${btn('camp','stop',true)}`;
   }else if(type==='rescue'){

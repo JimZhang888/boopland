@@ -74,7 +74,10 @@
     693291,64403,396370,398901,172657,669342,754232,97891,402405,
     102953,114635,583867,732814,113077,426742,218800,248784,754620
   ];
-  function make(index,seedNumber=campaign[index]??index*2531+7163){
+  const revised={8:908119,18:918117,20:920125,21:921127,23:923121};
+  function make(index,seedNumber){
+    const stage=seedNumber===undefined;
+    seedNumber??=revised[index]??campaign[index]??index*2531+7163;
     const rand=rng(seedNumber),chapter=Math.min(3,Math.floor(index/9));
     const n=6+Math.floor(index/3)%3+chapter*3, stride=3+Math.floor(chapter/2);
     const rx=rand()<.5,ry=rand()<.5,span=chapter<2?64:67;
@@ -123,8 +126,18 @@
       }
       if(best.count===n&&best.depth>=3)break;
     }
+    // Leave a layer of tolerance for moving links. Daily skies retain their original rules.
+    if(stage && index>=2)best.minDepth=Math.max(3,best.depth-(index<9?1:Math.max(1,Math.floor(best.depth/4))));
     return best;
   }
-  function stars(board,count){return count<board.goal?0:count>=board.count?3:count>board.goal?2:1;}
-  return {W,H,step,period,radius,kinds,position,make,newRun,advance,run,stars};
+  function stars(board,count,depth){
+    if(count<board.goal)return 0;
+    if(count>=board.count && (!board.minDepth || depth>=board.minDepth))return 3;
+    return count>board.goal?2:1;
+  }
+  function replayBoard(index,edition){
+    if(edition===3)return make(index);
+    return make(index,edition===2?campaign[index]:index*2531+7163);
+  }
+  return {W,H,step,period,radius,replayBoard,kinds,position,make,newRun,advance,run,stars};
 });

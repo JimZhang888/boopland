@@ -321,6 +321,21 @@
     }
     return plan;
   }
+  function productionList(current) {
+    const list=el('div',undefined,'production-list');
+    for(const city of E.ownCities(state,0)){
+      const y=E.cityYield(state,city),id=city.project;
+      const item=button('',()=>{
+        selected=cursor=city.tile;selectedKind='city';aim=null;mapCenter=null;
+        render();openDialog('city',city.id);
+      },'',city.id===current);
+      const eta=id?estimate(E.projectDef(id).cost-(city.progress[id]||0),y.production):'';
+      item.append(el('strong',t('cityName',{owner:ownerName(0),n:city.name})+' · '+(id?t(id)+' '+eta:'—')),
+        el('small',t('cityRates',{food:sign(y.surplus),production:y.production,science:y.science})));
+      list.append(item);
+    }
+    return list;
+  }
   function renderDialog() {
     if(!modal)return;
     const {kind,payload}=modal;body.replaceChildren();body.classList.toggle('intro-body',kind==='intro');$('dialog-close').hidden=!active&&kind==='intro';
@@ -352,6 +367,18 @@
       const rows=tasks();
       if(rows.length&&!state.result){const list=el('div',undefined,'agenda-list');for(const row of rows)list.append(button(row.symbol+'  '+row.label+'  ↗',row.action,'',!active||busy));body.append(list);}
       else body.append(paragraph('agendaReady'));
+      body.append(productionList());
+      const roster=el('div',undefined,'production-list');
+      for(const u of E.ownUnits(state,0).sort((a,b)=>b.moves-a.moves)){
+        const row=button('',()=>{
+          closeDialog();selected=cursor=u.tile;selectedKind='unit';aim=null;mapCenter=null;
+          render();canvas.focus({preventScroll:true});announce(tileLabel(cursor));
+        });
+        row.append(el('strong',(u.moves?'⚑ ':'✓ ')+t(u.kind)+' · '+tileLabel(u.tile)),
+          el('small',t('unitStatus',{name:ownerName(0),hp:u.hp,max:E.UNITS[u.kind].hp,moves:u.moves})));
+        roster.append(row);
+      }
+      body.append(roster);
       body.append(el('h3',t('turnReport'),'section-label'));
       const entries=state.log.filter(e=>e.owner===0&&e.turn>=state.turn-1).slice(-5);
       if(entries.length){const list=el('ol',undefined,'chronicle');for(const entry of entries)list.append(el('li',t('logLine',{turn:entry.turn,message:logText(entry)})));body.append(list);}else body.append(paragraph('turnQuiet',null,'small-note'));
@@ -391,6 +418,15 @@
       const label=el('label',t('focus'),'field'),select=el('select');select.id='city-focus';
       for(const value of E.FOCUS){const o=el('option',t(value));o.value=value;o.selected=c.focus===value;select.append(o);}select.addEventListener('change',()=>{if(commit({type:'focus',city:c.id,focus:select.value}))renderDialog();});select.disabled=!!state.result;label.append(select);
       summary.append(stats,label);body.append(summary);
+      const cities=E.ownCities(state,0);
+      if(cities.length>1)body.append(productionList(c.id));
+      const compare=el('details'),title=el('summary',t('focus')+' · '+t(c.focus));
+      compare.append(title);
+      for(const focus of E.FOCUS){
+        const rates=E.cityYield(state,{...c,focus});
+        compare.append(el('p',t(focus)+' · '+t('cityRates',{food:sign(rates.surplus),production:rates.production,science:rates.science}),'small-note'));
+      }
+      body.append(compare);
       if(c.project&&E.projectDef(c.project)) {
         const d=E.projectDef(c.project),cost=Math.max(0,d.cost-(c.progress[c.project]||0))*3;
         const current=el('div',undefined,'production-current');
@@ -514,7 +550,7 @@
     render();
     document.querySelectorAll('canvas[data-art]').forEach(paintIllustration);
   });
-  window.addEventListener('boopland:languagechange',()=>{I.apply();render();if(modal)renderDialog();});
+  window.addEventListener('boopland:languagechange',()=>{I.apply();$('notice').hidden=true;render();announce(tileLabel(cursor));if(modal)renderDialog();});
   window.addEventListener('pagehide',()=>{if(active)save();});
   window.PocketCivGame=Object.freeze({snapshot:()=>E.clone(state),tilePoint(n){const r=canvas.getBoundingClientRect(),c=E.xy(n);return {x:r.left+geometry.x+(c.x+.5)*geometry.cell,y:r.top+geometry.y+(c.y+.5)*geometry.cell};}});
   I.apply();render();openDialog('intro');

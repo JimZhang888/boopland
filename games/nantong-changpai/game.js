@@ -1,5 +1,15 @@
 (function () {
   'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
+  "zh-CN": {"slide": "滑过手牌放大看，松手选中", "same": "同牌"},
+  "en": {"slide": "Slide to inspect, release to select", "same": "Matching"},
+  "ja": {"slide": "なぞって拡大、離して選択", "same": "同じ札"},
+  "ko": {"slide": "밀어서 확대, 놓아서 선택", "same": "같은 패"},
+  "fr": {"slide": "Glissez pour lire, relâchez pour choisir", "same": "Identiques"},
+  "de": {"slide": "Zum Lesen streichen, zum Wählen loslassen", "same": "Gleich"},
+  "es": {"slide": "Desliza para ver y suelta para elegir", "same": "Iguales"},
+  "pt-BR": {"slide": "Deslize para ver e solte para selecionar", "same": "Iguais"}
+});
   const E = window.NantongEngine, A = window.NantongArt, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('nantong.' + key, values);
   const esc = value => String(value).replace(/[&<>"']/g, x => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[x]));
@@ -84,9 +94,10 @@
   function cardButton(uid, options) {
     const card = E.type(uid), isSelected = selected === uid;
     const eligible = options.some(a=>a.card===card && ['dragon','angang','jiagang'].includes(a.kind));
+    const following=state.phase==='reaction'&&state.current===0&&E.type(state.reaction.tile)===card;
     const related = selected!=null && E.type(selected)===card;
     return '<button type="button" class="card suit'+Math.floor(card/9)+(isSelected?' selected':related?' twin':'')+
-      (state.lastDraw===uid?' new-card':'')+(eligible?' eligible':'')+'" data-uid="'+uid+'" aria-label="'+esc(label(card))+
+      (state.lastDraw===uid?' new-card':'')+(eligible?' eligible':'')+(following?' following':'')+'" data-uid="'+uid+'" aria-label="'+esc(label(card))+
       '" aria-pressed="'+isSelected+'">'+A.card(card)+(tags?'<span class="face-caption">'+short(card)+'</span>':'')+'</button>';
   }
   function setMarkup(id,html) {
@@ -140,6 +151,14 @@
         $('waits').textContent=(preview.result.info.self?t('self'):name(preview.result.info.from))+' · '+(preview.result.info.card==null?t('hu'):label(preview.result.info.card));
       }
     }
+    if(active&&state.phase==='reaction'&&c==null){
+      const face=E.type(state.reaction.tile);
+      const count=p.hand.filter(uid=>E.type(uid)===face).length;
+      $('selection').textContent=label(face)+' · '+I.t('cardRead.same')+' ×'+count;
+      $('waits').textContent=options.map(a=>t(a.kind)+({peng:' (2+1)',minggang:' (3+1)'}[a.kind]||'')).join(' · ');
+    }else if(active&&c==null&&statusKey==='yourTurn'&&!options.some(a=>a.kind==='hu')){
+      $('selection').textContent=I.t('cardRead.slide');
+    }
     $('waits').title=$('waits').textContent;
     $('sound').textContent=sound?'♪':'♩';
     $('sound').setAttribute('aria-label',t(sound?'soundOn':'soundOff')); $('sound').title=t(sound?'soundOn':'soundOff'); $('sound').setAttribute('aria-pressed',String(sound));
@@ -178,6 +197,7 @@
     if (document.hidden || $('modal').open || !started) return;
     cancelTimer(); unlockAudio();
     const capture=state.current===0 && action.kind==='discard'?E.view(state,0):null;
+    const self=state.current===0;
     if(!E.act(state,action)) {pump();return;}
     if(capture) {
       const {hand,melds,open,known,indicators}=capture;
@@ -187,7 +207,8 @@
       records.push(state.result.deltas); records=records.slice(-3);
       if(match) match.rows.push(state.result.deltas);
     }
-    selected=null; suggestion=false;
+    if(self||state.current===0||state.phase==='over')selected=null;
+    suggestion=false;
     clickSound(action.kind); save(); render();
     if(state.phase==='over') showResult(); else pump();
   }
@@ -446,7 +467,43 @@
     show('restart',heading('restart')+'<p>'+txt('restartText')+'</p>',restart);
     bindButtons([['restart',()=>{state=E.create(Date.now(),state.dealer,state.players.map(p=>p.score),state.round);fresh();},'primary'],['cancel',close]]);
   }
+  const loupe=makeLoupe();
+  function makeLoupe(){
+    const el=document.createElement('div');el.id='hand-loupe';el.hidden=true;
+    el.setAttribute('aria-hidden','true');document.body.append(el);return el;
+  }
+  let reading=null,ignoreClick=0;
+  function traceCard(e){
+    if(reading?.id!==e.pointerId)return;
+    const card=document.elementFromPoint(e.clientX,e.clientY)?.closest('#hand [data-uid]');
+    reading.uid=card?Number(card.dataset.uid):null;
+    loupe.hidden=!card;
+    for(const node of $('hand').children)node.classList.toggle('reading',node===card);
+    if(!card)return;
+    const face=E.type(reading.uid);
+    loupe.innerHTML=A.card(face)+'<strong>'+esc(label(face))+'</strong>';
+    loupe.style.left=Math.max(4,Math.min(innerWidth-loupe.offsetWidth-4,e.clientX-loupe.offsetWidth/2))+'px';
+    loupe.style.top=Math.max(3,e.clientY-loupe.offsetHeight-40)+'px';
+  }
+  $('hand').onpointerdown=e=>{
+    if(!e.isPrimary||e.button||!e.target.closest('[data-uid]'))return;
+    reading={id:e.pointerId};$('hand').setPointerCapture(e.pointerId);traceCard(e);
+  };
+  $('hand').onpointermove=traceCard;
+  function endRead(e){
+    if(reading?.id!==e.pointerId)return;
+    const {uid}=reading;reading=null;loupe.hidden=true;
+    $('hand').querySelector('.reading')?.classList.remove('reading');
+    if(e.type==='pointerup'){
+      ignoreClick=performance.now()+350;
+      if(uid!=null&&state.players[0].hand.includes(uid)){
+        selected=selected===uid?null:uid;suggestion=false;unlockAudio();render();
+      }
+    }
+  }
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])$('hand').addEventListener(event,endRead);
   $('hand').addEventListener('click',event=>{
+    if(event.detail&&performance.now()<ignoreClick)return;
     const card=event.target.closest('[data-uid]'); if(!card) return;
     const uid=Number(card.dataset.uid);
     selected=uid===selected?null:uid;

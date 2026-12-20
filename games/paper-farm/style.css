@@ -370,3 +370,5 @@ dialog h3 { font-size:15px; margin:15px 0 2px }
   .farm-scene { padding-block:2px }
   .plots { row-gap:3px }
 }
+
+.sow-batch{max-width:68%;min-height:32px;padding:3px 6px;line-height:1.1;border:1px dashed #75906b;border-radius:9px;background:#edf2de;color:#395338;font-weight:600;white-space:normal;font-size:13px}

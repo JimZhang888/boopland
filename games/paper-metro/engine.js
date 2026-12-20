@@ -36,6 +36,25 @@
       const s=this.stations[a], t=this.stations[b];
       return Math.hypot((s.x-t.x)*950,(s.y-t.y)*650)/115 + .65;
     }
+    // Count waiting passengers only. Test route changes against a separate
+    // distance cache, leaving the real trains, queues and edit history alone.
+    demand(id,route) {
+      const view=Object.create(this);
+      view.distances=new Map();
+      if(route){
+        view.lines=this.lines.map(l=>l.id!==id?l:{...l,route,
+          trains:l.trains.length||!this.freeTrains?l.trains:[{}]});
+      }
+      return this.stations.map(s=>{
+        let gap=0,change=0;
+        const nearby=view.lines.filter(l=>l.trains.length&&l.route.includes(s.id));
+        for(const p of s.queue){
+          if(!Number.isFinite(view.distanceTo(p.type)[s.id]))gap++;
+          else if(!nearby.some(l=>l.route.some(n=>this.stations[n].type===p.type)))change++;
+        }
+        return {station:s.id,gap,change,full:s.queue.length-gap-change};
+      });
+    }
     distanceTo(type) {
       if (this.distances.has(type)) return this.distances.get(type);
       const d=this.stations.map(s => s.type === type ? 0 : Infinity), done=new Set();

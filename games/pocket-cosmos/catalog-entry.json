@@ -1,0 +1,38 @@
+{
+  "title": "口袋小宇宙",
+  "description": "轻轻一拖，送行星绕着太阳转。看海洋和小镇长出来，用星轨画一朵花。",
+  "category": "休闲",
+  "path": "./games/pocket-cosmos/index.html",
+  "color": "#fdefd4",
+  "cover": "./games/pocket-cosmos/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Pocket Cosmos",
+      "description": "Drag to launch planets around a tiny sun. Watch seas and towns appear, then draw flowers with their orbits."
+    },
+    "ja": {
+      "title": "ポケット宇宙",
+      "description": "ドラッグで小さな太陽の周りに星を飛ばそう。海や街が生まれ、星の軌跡が花を描くよ。"
+    },
+    "ko": {
+      "title": "주머니 속 우주",
+      "description": "드래그해서 작은 태양 주위로 행성을 쏘세요. 바다와 마을이 생겨나고 별의 궤적이 꽃을 그려요."
+    },
+    "fr": {
+      "title": "Cosmos de poche",
+      "description": "Glisse pour lancer des planètes autour du soleil. Regarde naître mers et villes, puis dessine des fleurs avec les orbites."
+    },
+    "de": {
+      "title": "Taschenkosmos",
+      "description": "Schicke Planeten um eine kleine Sonne. Lass Meere und Städte entstehen und zeichne Blumen mit den Umlaufbahnen."
+    },
+    "es": {
+      "title": "Cosmos de bolsillo",
+      "description": "Arrastra para lanzar planetas alrededor del sol. Mira cómo nacen mares y ciudades y dibuja flores con las órbitas."
+    },
+    "pt-BR": {
+      "title": "Cosmos de bolso",
+      "description": "Arraste para lançar planetas em torno do sol. Veja mares e cidades surgirem e desenhe flores com as órbitas."
+    }
+  }
+}

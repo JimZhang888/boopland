@@ -229,13 +229,14 @@ const pages=[
   })
  },
  function harvest(){
-  const k=(1+variant)%3;
+  const k=(1+variant)%3, target=variant<6?1:variant%2?2:0;
+  const others=[0,1,2].filter(i=>i!==target);
   ground(377);e(309,208,47,48,white);head('bun',305,135,.87,.13-.21*t);
   d('M55 239Q91 215 151 235Q214 212 282 239Q363 207 449 232Q528 208 552 244L536 360Q298 394 62 362Z','#d4a27b');
   for(let i=0;i<3;i++){
    const x=147+i*151;
    e(x,260,65,14,'#956347',null);
-   if(i!==k||!t)tuber(i===k?1:i<k?0:2,x,231,.97);
+   if(i!==k||!t)tuber(i===k?target:variant<6?(i<k?0:2):others[(i-k+3)%3-1],x,231,.97);
    if(i===k&&t)continue;
    const dirt=()=>local(x,264,1,()=>{
     d('M-67 -6Q-17 -29 64 -9Q75 32 64 98Q-13 116 -67 94Z','#d4a27b',null);
@@ -244,7 +245,7 @@ const pages=[
    });
    if(i===k)cel(dirt);else dirt()
   }
-  if(t)tuber(1,147+151*k+(k===1?t*74:0),231-t*32,.97);
+  if(t)tuber(target,147+151*k+(k===1?t*74:0),231-t*32,.97);
   paw(255,231);paw(367,230);finish(406,83)
  },
  function alarm(){
@@ -255,12 +256,15 @@ const pages=[
    for(let i=0;i<12;i++)local(0,0,1,()=>line('M0 -84v10',ink,i%3?2:5),i*TAU/12);
    line('M-41 -29L0 0L48 -51',dark,7);dot(0,0,8,red)
   });
-  for(let i of [-1,1]){if(!t)local(204+i*141,89,i,()=>tick(0,0,1),.3,1);
-   cel(()=>local(204+i*85,161,1,()=>{
+  for(let i of [-1,1]){
+   const ringing=variant<6||i===(variant%2?1:-1);
+   if(!t&&ringing)local(204+i*141,89,i,()=>tick(0,0,1),.3,1);
+   const bell=()=>local(204+i*85,161,1,()=>{
     line('M0 0v21',ink,8);dot(0,-53,8);
     d('M-55 0Q-54 -51 0 -51Q53 -51 55 0Z',gold);b(-61,-8,122,14,5,honey);
     line('M-36 -24q8 -14 20 -15',cream,4)
-   },i*.59))
+   },i*.59);
+   if(ringing)cel(bell);else bell();
   }
   finish(506,120)
  },
@@ -520,7 +524,7 @@ const pages=[
   head('bear',475,336,.7,.14-.21*t);finish(534,278)
  },
  function strings(){
-  const k=variant%2?0:2;
+  const k=variant<6?(variant%2?0:2):[2,0,1][variant%3];
   ground(375);
   const cords=['M130 289C63 194 487 239 470 124','M300 289C426 238 176 185 301 124','M471 289C545 210 129 204 130 124'];
   for(let j=0;j<3;j++){

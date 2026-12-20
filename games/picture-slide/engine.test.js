@@ -116,3 +116,9 @@ test('daily move target can be reached by reversing the legal shuffle', () => {
     assert.ok(game.won && game.moves<=game.par);
   }
 });
+
+test('exact three-by-three goals include a 31-step position',()=>{
+  assert.equal(E.shortest(E.solved(3)),0);
+  assert.equal(E.shortest([1,2,3,4,5,6,7,0,8]),1);
+  assert.equal(E.shortest([8,6,7,2,5,4,3,0,1]),31);
+});

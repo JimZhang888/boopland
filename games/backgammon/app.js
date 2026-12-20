@@ -310,6 +310,8 @@
     }else return false;
     return true;
   }
+  const riskText=n=>t('risk')+' '+Math.round(n*100/36)+'%';
+  let expanded=false,lesson=0;
   function renderAnalysis(){
     const p=match.player, foe=match.turn?1-p:p, current=alternatives[candidate];
     headline(t('analysis')+' · '+playerName(foe));
@@ -318,23 +320,28 @@
       alternatives.forEach(({end,path},i)=>{
         const b=choice(body(),'',()=>{candidate=i;renderModal();},i===candidate);
         b.className='topic plan';element('strong',b,label(path));
-        element('span',b,end.off[p]===15?t('win'):t('risk')+' '+S.odds(end,foe).hit+'/36');
+        element('span',b,end.off[p]===15?t('win'):riskText(S.odds(end,foe).hit));
       });
       if(!p)modalButton('guide',()=>{closeModal();setGuide(current.path);focusChoice();},true);
     }
     if(current.end.off[p]===15){addParagraph(t('win'));return;}
     const o=S.odds(current.end,foe), tabs=element('div',body(),undefined,'metrics');
+    const panel=element('details',body());
+    element('summary',panel,riskText(o.hit)+' · '+o.hit+'/36');
+    panel.open=expanded;
+    panel.ontoggle=()=>{if(panel.isConnected)expanded=panel.open};
+    panel.append(tabs);
     for(const [name,bit] of [['hit',1],['bear',2],['win',4],['pass',8]]){
       const b=choice(tabs,t(name),()=>{metric=bit;renderModal();},metric===bit);
       element('strong',b,o[name]+'/36');
     }
-    const grid=element('div',body(),undefined,'chance-grid');
+    const grid=element('div',panel,undefined,'chance-grid');
     for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){
       const mark=i*j && o.grid[(i-1)*6+j-1]&metric;
       const cell=element('span',grid,i*j?mark?'✓':'·':i||j||'',mark?'possible':'');
       if(i*j)cell.title=i+' + '+j;
     }
-    addParagraph(t('oddsText'));
+    element('p',panel,t('oddsText'));
     modalButton('close',closeModal);
   }
   function outcome(row){
@@ -547,7 +554,7 @@
       if(hinted&&detail)element('span',note,detail);
     }else if(humanMoving&&!match.position.off.includes(15)){
       const risk=S.odds(match.position,1);
-      note.textContent=t('risk')+' '+risk.hit+'/36 · '+t('opponent')+' '+t('pass')+' '+risk.pass+'/36';
+      note.textContent=riskText(risk.hit)+' · '+risk.hit+'/36';
     }
     $('steps').textContent=match.turn?t('steps',{n:paths()[0].length})+' · '+match.turn.moves.length+'/'+paths()[0].length:'';
     $('level').textContent='✎ '+t('level'+level);
@@ -590,10 +597,18 @@
     if(renderStudy()) return;
     if (modalMode === 'help') {
       $('dialog-title').textContent = t('rules'); addParagraph(t('rulesLead'), 'rule-lead');
-      for (const section of ['Move', 'Dice', 'Hit', 'Off', 'Score', 'Control', 'Strategy']) {
-        const h = document.createElement('h3'); h.textContent = t('rule' + section + 'Title'); $('dialog-body').append(h); addParagraph(t('rule' + section));
+      const topics=['Move','Dice','Hit','Off','Score','Control','Strategy'];
+      const nav=element('div',body(),undefined,'lessons');
+      topics.forEach((key,i)=>choice(nav,String(i+1),()=>{lesson=i;renderModal()},lesson===i));
+      const section=topics[lesson];
+      element('h3',body(),t('rule'+section+'Title'));
+      addParagraph(t('rule'+section));
+      if(lesson===6)addParagraph(t('order')+' '+t('oddsText'));
+      if(lesson<4){
+        const puzzle=[0,3,1,5][lesson];
+        choice(body(),t('practice')+' · '+t('goal'+puzzle)+' ↗',()=>startPuzzle(puzzle));
       }
-      addParagraph(t('order')+' '+t('oddsText'));
+      if(lesson<6)modalButton('next',()=>{lesson++;renderModal()},true);
       modalButton('practice',()=>openModal('practice'));modalButton('close', closeModal, true);
     } else if (modalMode === 'restart') {
       $('dialog-title').textContent = t('restartTitle'); addParagraph(t('restartText'));

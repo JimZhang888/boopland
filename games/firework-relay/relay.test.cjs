@@ -6,11 +6,12 @@ test('36 reproducible cards with three attainable star thresholds and full chain
     const s=R.run(m.seeds,h.x,h.y,h.t);
     assert.equal(s.count,m.seeds.length);
     assert.equal(s.bursts.length,s.count+1);
-    assert.equal(R.stars(m,s.count),3);
+    assert.equal(R.stars(m,s.count,s.depth),3);
     assert.equal(R.stars(m,s.count-1),2);
     assert.equal(R.stars(m,m.goal),1);
     assert.equal(R.stars(m,m.goal-1),0);
     assert(s.depth>=3);
+    if(i>=2)assert.equal(R.stars(m,s.count,m.minDepth-1),2);
   }
 });
 test('After the introduction the center alone cannot clear a card at all times',()=>{

@@ -1,5 +1,15 @@
 (() => {
   'use strict';
+if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
+  "zh-CN": {"stock": "越冬差额", "burn": "预计消耗（当前蚁数，不计采集）", "rate": "育幼每秒上限"},
+  "en": {"stock": "Winter balance", "burn": "Upkeep at current size, no gathering", "rate": "Max brood/s"},
+  "ja": {"stock": "越冬の差額", "burn": "今の数での消費（採集なし）", "rate": "育児上限/秒"},
+  "ko": {"stock": "겨울 잔량", "burn": "현재 수 기준 소비, 채집 제외", "rate": "초당 최대 성장"},
+  "fr": {"stock": "Solde d’hiver", "burn": "Besoins actuels sans récolte", "rate": "Élevage max/s"},
+  "de": {"stock": "Winterbilanz", "burn": "Verbrauch ohne Ernte bei gleicher Größe", "rate": "Brut max/s"},
+  "es": {"stock": "Saldo invernal", "burn": "Consumo actual sin recolectar", "rate": "Cría máx/s"},
+  "pt-BR": {"stock": "Saldo de inverno", "burn": "Consumo atual sem coleta", "rate": "Criação máx/s"}
+});
   if(!window.BooplandI18n||typeof Colony==='undefined'||typeof Plate==='undefined')return;
   const C=Colony, P=Plate, I=BooplandI18n, t=I.t;
   const $=id=>document.getElementById(id), modal=document.querySelector('dialog');
@@ -95,6 +105,15 @@
     }
     return t(type)
   }
+  function budget(){
+    const sky=C.maps[s.level].sky;
+    const burn=sky.reduce((n,w,i)=>{
+      const seconds=Math.max(0,Math.min(C.dayLength,(i+1)*C.dayLength-s.time));
+      return n+seconds*C.eat({...s,time:i*C.dayLength});
+    },0);
+    const rate=s.ants.length>=C.limit(s)?0:s.nurses*(1+C.count(s,'nest')*.15)/11;
+    return {burn,rate:Math.round(rate*100),balance:Math.floor(s.food)-Math.ceil(burn)-C.targets(s)[s.track][1]};
+  }
   function hud(){
     const map=C.maps[s.level],d=C.day(s),sun=weather[C.weather(s)];
     const count=s.ants.length,limit=C.limit(s),max=C.storage(s),stock=Math.floor(s.food);
@@ -118,8 +137,10 @@
     set('gather',count-s.nurses);set('nurses',s.nurses);
     $('less').disabled=!s.nurses;$('more').disabled=s.nurses===count;
     $('hatch').style.width=100*s.brood+'%';
-    set('birth',ready?t('full'):t('egg',{n:C.family(s)})+' · '+Math.floor(100*s.brood)+'%');
-    label($('brood'),t('care')+' · '+$('birth').textContent);
+    const budgetNow=budget();
+    set('birth',ready?t('full'):t('egg',{n:C.family(s)})+' · '+Math.floor(100*s.brood)+'% · ≤'+budgetNow.rate+'%/s');
+    set('winter','−'+C.eat(s).toFixed(2)+'/s · ❄ '+(budgetNow.balance>=0?'+':'')+budgetNow.balance);
+    label($('brood'),t('care')+' · '+$('birth').textContent+' · '+BooplandI18n.t('antPlan.stock')+' '+budgetNow.balance);
     const [a,b]=C.targets(s)[s.track];
     const chips=s.stage===0?[['silo','0/1']]:s.stage===1?[['source',C.sources(s).length+'/2'],['ant',count+'/7']]:
       [['amber',C.bonus(s)+'/'+need()],['ant',count+'/'+a],['food',stock+'/'+b]];
@@ -135,7 +156,7 @@
     if(icon!==lastSymbol){P.badge($('symbol'),icon);lastSymbol=icon}
     set('hint',t(key,values));
     $('message').classList.toggle('alert',['low','hunger','poor','noSave'].includes(key));
-    set('status',!writable?t('noSave'):t('map'+s.level)+'  ·  '+(s.perk?t(s.perk):t('autoSave')));
+    set('status',!writable?t('noSave'):'−'+C.eat(s).toFixed(2)+'/s · '+BooplandI18n.t('antPlan.stock')+' '+(budgetNow.balance>=0?'+':'')+budgetNow.balance);
     $('status').classList.toggle('alert',!writable);
     set('speed',rate+'×');label($('speed'),t('speed')+' '+rate+'×');
     const stop=paused||!s.started;
@@ -229,6 +250,10 @@
     }
     if(type==='economy'){
       line('food',t('food')+'  '+Math.floor(s.food)+' / '+C.storage(s)+'  ·  −'+C.eat(s).toFixed(1)+'/s');
+      const {burn,balance,rate}=budget();
+      line('frost',BooplandI18n.t('antPlan.stock')+'  '+Math.floor(s.food)+' − '+Math.ceil(burn)+' − '+C.targets(s)[s.track][1]+' ≈ '+balance);
+      paragraph(BooplandI18n.t('antPlan.burn')+' · '+Math.ceil(burn));
+      line('nest',BooplandI18n.t('antPlan.rate')+' +'+rate+'% · '+t('forage')+' ×'+(s.ants.length-s.nurses));
       paragraph(t('foodInfo'));
       line('nest',t('careInfo',{n:C.family(s)}));
       line('source',t('scentInfo'));

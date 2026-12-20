@@ -1,0 +1,38 @@
+{
+  "title": "给猫盖被子",
+  "description": "拉起被角，盖住肚皮和小爪子。试试哄睡一床八只猫，收集它们的睡颜。",
+  "category": "休闲",
+  "path": "./games/cozy-cat-quilt/index.html",
+  "color": "#fdf1dc",
+  "cover": "./games/cozy-cat-quilt/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Tuck In the Cats",
+      "description": "Pull the quilt over tiny tummies and paws. Can you tuck in eight kittens and collect their bedtime photos?"
+    },
+    "ja": {
+      "title": "猫におふとん",
+      "description": "ふとんの端を引いて、おなかと足先をぽかぽかに。8匹そろって寝かしつけ、寝顔の写真を集めよう。"
+    },
+    "ko": {
+      "title": "냥이 이불 덮기",
+      "description": "이불을 당겨 배와 발을 포근하게 덮어 주세요. 한 침대에 모인 고양이 여덟 마리를 재우고 사진을 모아 보세요."
+    },
+    "fr": {
+      "title": "Bonne nuit, minous",
+      "description": "Tire la couette sur les ventres et les pattes. Endors huit chatons dans le même lit et collectionne leurs photos."
+    },
+    "de": {
+      "title": "Katzen zudecken",
+      "description": "Zieh die Decke über Bäuche und Pfoten. Bring acht Kätzchen in einem Bett zum Schlafen und sammle ihre Fotos."
+    },
+    "es": {
+      "title": "Arropa a los gatos",
+      "description": "Tira de la manta para tapar barrigas y patitas. Duerme a ocho gatitos en una cama y colecciona sus fotos."
+    },
+    "pt-BR": {
+      "title": "Cubra os gatinhos",
+      "description": "Puxe a coberta para aquecer barrigas e patinhas. Faça oito gatinhos dormirem na mesma cama e colecione as fotos."
+    }
+  }
+}

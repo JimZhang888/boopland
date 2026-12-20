@@ -28,6 +28,28 @@
       Math.abs(index % size - (tile - 1) % size), 0);
   }
 
+  // Two breadth-first waves meet at the shortest path, even on a hard 8-puzzle.
+  function shortest(tiles) {
+    if (tiles.length !== 9 || new Set(tiles).size !== 9 || !tiles.includes(0)) return null;
+    const start=tiles.join(''), goal=solved(3).join('');
+    if(start===goal)return 0;
+    const queues=[[start],[goal]],seen=[new Set([start]),new Set([goal])];
+    for(let depth=1;depth<=31;depth++){
+      const side=depth%2,next=[];
+      for(const key of queues[side]){
+        const at=key.indexOf('0');
+        for(const i of neighbors(at,3)){
+          const a=key.split('');
+          [a[i],a[at]]=[a[at],a[i]];
+          const k=a.join('');
+          if(seen[1-side].has(k))return depth;
+          if(!seen[side].has(k)){seen[side].add(k);next.push(k);}
+        }
+      }
+      queues[side]=next;
+    }
+    return null;
+  }
   function create(size = 3, random = Math.random) {
     const tiles = solved(size);
     let blank = tiles.length - 1, previous = -1, par = 0;
@@ -100,5 +122,5 @@
     return neighbors(blank, size).includes(index) ? index : -1;
   }
 
-  return Object.freeze({ SIZES, solved, neighbors, isSolved, distance, create, move, lineStep, slideLine, undo, restart, directionalIndex });
+  return Object.freeze({ SIZES, solved, neighbors, isSolved, distance, shortest, create, move, lineStep, slideLine, undo, restart, directionalIndex });
 });

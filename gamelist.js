@@ -6827,6 +6827,281 @@ window.GAME_LIST = [
       "pt-BR": { title: "Festa da pipoca", description: "Aqueça vários grãos e acerte a manteiga para estourar ainda mais pipoca." }
     }
   },
+  {
+    title: "胖猫挤沙发",
+    description: "松手放猫，三只同款挤成一只胖猫。谁能独占整张沙发？",
+    searchAliases: ["摸鱼五款", "新游第八辑", "Soft Five"],
+    path: "./games/sofa-cats/index.html",
+    category: "休闲",
+    color: "#faf2df",
+    cover: "./games/sofa-cats/cover.webp",
+    order: 272,
+    locales: {
+      en: { title: "Sofa Cats", description: "Drop cats onto the cushions. Three alike snuggle into one giant fluffball!" },
+      ja: { title: "ソファのぽっちゃり猫", description: "指を離して猫を落とそう。同じ猫が3匹くっつくと、大きな猫に！" },
+      ko: { title: "소파 위 통통냥", description: "손을 떼서 고양이를 내려요. 같은 고양이 셋이 모이면 뚱냥이가 돼요!" },
+      fr: { title: "Chats du canapé", description: "Lâchez vos chats. Trois chats identiques se blottissent pour en former un plus gros !" },
+      de: { title: "Sofakatzen", description: "Lass Katzen fallen. Drei gleiche kuscheln sich zu einer dickeren zusammen!" },
+      es: { title: "Gatos de sofá", description: "Suelta los gatos. ¡Tres iguales se acurrucan en un gato más gordito!" },
+      "pt-BR": { title: "Gatos no sofá", description: "Solte os gatos. Três iguais se juntam e viram um gatão!" }
+    }
+  },
+  {
+    title: "一滴就满",
+    description: "点满水珠，水花向四方跳开。让一整池荷花接连绽放！",
+    searchAliases: ["摸鱼五款", "新游第八辑", "Soft Five"],
+    path: "./games/lotus-splash/index.html",
+    category: "益智",
+    color: "#faf2df",
+    cover: "./games/lotus-splash/cover.webp",
+    order: 273,
+    locales: {
+      en: { title: "One More Drop", description: "Top up the dew. Splashes race in four directions to bloom a pond of lilies." },
+      ja: { title: "あと一滴", description: "水滴を満たして四方へ飛ばし、池いっぱいに花を咲かせよう。" },
+      ko: { title: "한 방울 더", description: "물방울을 채워 사방으로 튀기고 연못에 꽃을 피워요." },
+      fr: { title: "Une goutte de plus", description: "Faites déborder les gouttes dans quatre directions pour fleurir tout l’étang." },
+      de: { title: "Noch ein Tropfen", description: "Fülle Tropfen auf. Spritzer in vier Richtungen bringen den Teich zum Blühen." },
+      es: { title: "Una gota más", description: "Llena las gotas y salpica en cuatro direcciones para llenar el estanque de flores." },
+      "pt-BR": { title: "Mais uma gota", description: "Encha as gotas e espalhe respingos em quatro direções para florir a lagoa." }
+    }
+  },
+  {
+    title: "挖到地心去",
+    description: "顺着裂纹挖矿，炸开遗迹，别吵醒泥土里打盹的小家伙。",
+    searchAliases: ["摸鱼五款", "新游第八辑", "Soft Five"],
+    path: "./games/core-digger/index.html",
+    category: "休闲",
+    color: "#faf2df",
+    cover: "./games/core-digger/cover.webp",
+    order: 274,
+    locales: {
+      en: { title: "Dig to the Core", description: "Follow cracks to veins, buried ruins and tiny creatures sleeping in the soil." },
+      ja: { title: "地球の芯まで", description: "ひびをたどって鉱脈や遺跡、眠る小動物を見つけよう。" },
+      ko: { title: "지구 중심까지", description: "균열을 따라 광맥과 유적, 잠든 동물을 찾아요." },
+      fr: { title: "Jusqu’au centre", description: "Suivez les fissures vers des filons, des ruines et des animaux endormis." },
+      de: { title: "Zum Erdkern", description: "Folge Rissen zu Erzadern, Ruinen und kleinen schlafenden Tieren." },
+      es: { title: "Hasta el núcleo", description: "Sigue las grietas hasta vetas, ruinas y animales dormidos." },
+      "pt-BR": { title: "Até o núcleo", description: "Siga as rachaduras até veios, ruínas e bichinhos dormindo." }
+    }
+  },
+  {
+    title: "蘑菇疯长",
+    description: "点一下种蘑菇，看孢子飞舞。让异色蘑菇相遇，收集奇妙新品种。",
+    searchAliases: ["摸鱼五款", "新游第八辑", "Soft Five"],
+    path: "./games/spore-grove/index.html",
+    category: "休闲",
+    color: "#faf2df",
+    cover: "./games/spore-grove/cover.webp",
+    order: 275,
+    locales: {
+      en: { title: "Spore Grove", description: "Plant a mushroom and watch spores fly. Cross colors to discover rare species." },
+      ja: { title: "きのこの森", description: "きのこを植えて胞子を飛ばそう。違う色を掛け合わせて新種を発見！" },
+      ko: { title: "버섯 숲", description: "버섯을 심고 다른 색 포자를 만나게 해 신종을 찾아요." },
+      fr: { title: "Folie fongique", description: "Plantez un champignon et croisez les couleurs pour découvrir des espèces rares." },
+      de: { title: "Pilzwald", description: "Pflanze Pilze und kreuze Farben, um seltene Arten zu entdecken." },
+      es: { title: "Bosque de setas", description: "Planta setas y cruza esporas de colores para descubrir especies raras." },
+      "pt-BR": { title: "Bosque de cogumelos", description: "Plante cogumelos e cruze as cores para descobrir espécies raras." }
+    }
+  },
+  {
+    title: "面包出炉啦",
+    description: "烤盘里留点空位，等面团挤成大面包。趁金黄一起出炉！",
+    searchAliases: ["摸鱼五款", "新游第八辑", "Soft Five"],
+    path: "./games/bun-bake/index.html",
+    category: "休闲",
+    color: "#faf2df",
+    cover: "./games/bun-bake/cover.webp",
+    order: 276,
+    locales: {
+      en: { title: "Bun Bake", description: "Leave room for dough to rise and merge. Take out a golden batch together!" },
+      ja: { title: "パンが焼けたよ", description: "生地がふくらむ場所を残して、きつね色になったらまとめて取り出そう。" },
+      ko: { title: "빵이 나왔어요", description: "반죽이 부풀고 합쳐질 자리를 남겨요. 노릇해지면 한꺼번에 꺼내요!" },
+      fr: { title: "Pain tout chaud", description: "Laissez les pâtons gonfler et fusionner. Sortez la fournée bien dorée !" },
+      de: { title: "Frisch gebacken", description: "Lass Platz für den Teig zum Aufgehen und Verschmelzen. Hol alles goldbraun heraus!" },
+      es: { title: "¡Pan al horno!", description: "Deja espacio para que las masas crezcan y se unan. ¡Saca una tanda dorada!" },
+      "pt-BR": { title: "Pão quentinho", description: "Deixe espaço para as massas crescerem e se juntarem. Tire uma fornada dourada!" }
+    }
+  },
+  {
+    title: "给猫盖被子",
+    description: "拉起被角，盖住肚皮和小爪子。试试哄睡一床八只猫，收集它们的睡颜。",
+    category: "休闲",
+    path: "./games/cozy-cat-quilt/index.html",
+    cover: "./games/cozy-cat-quilt/cover.webp",
+    color: "#fdf1dc",
+    searchAliases: ["噗通创意十作"],
+    locales: {
+      en: { title: "Tuck In the Cats", description: "Pull the quilt over tiny tummies and paws. Can you tuck in eight kittens and collect their bedtime photos?" },
+      ja: { title: "猫におふとん", description: "ふとんの端を引いて、おなかと足先をぽかぽかに。8匹そろって寝かしつけ、寝顔の写真を集めよう。" },
+      ko: { title: "냥이 이불 덮기", description: "이불을 당겨 배와 발을 포근하게 덮어 주세요. 한 침대에 모인 고양이 여덟 마리를 재우고 사진을 모아 보세요." },
+      fr: { title: "Bonne nuit, minous", description: "Tire la couette sur les ventres et les pattes. Endors huit chatons dans le même lit et collectionne leurs photos." },
+      de: { title: "Katzen zudecken", description: "Zieh die Decke über Bäuche und Pfoten. Bring acht Kätzchen in einem Bett zum Schlafen und sammle ihre Fotos." },
+      es: { title: "Arropa a los gatos", description: "Tira de la manta para tapar barrigas y patitas. Duerme a ocho gatitos en una cama y colecciona sus fotos." },
+      "pt-BR": { title: "Cubra os gatinhos", description: "Puxe a coberta para aquecer barrigas e patinhas. Faça oito gatinhos dormirem na mesma cama e colecione as fotos." }
+    }
+  },
+  {
+    title: "抽桌布大师",
+    description: "一把抽走桌布，稳住杯盘和三层蛋糕。别吵醒猫，试试只带走果酱罐！",
+    category: "动作",
+    path: "./games/tablecloth-trick/index.html",
+    cover: "./games/tablecloth-trick/cover-featured.webp",
+    color: "#fcf0dd",
+    searchAliases: ["噗通创意十作","桌布魔术","Tablecloth Trick"],
+    locales: {
+      en: { title: "Tablecloth Trick", description: "Whisk away the cloth. Keep the cups and cake upright, let the cat sleep and swipe just the jam jar!" },
+      ja: { title: "テーブルクロスの達人", description: "布をサッと引いて、カップと３段ケーキを守ろう。猫を起こさずジャムだけ落とせるかな？" },
+      ko: { title: "식탁보 마술사", description: "식탁보를 휙 당겨 잔과 3단 케이크를 지켜요. 고양이를 깨우지 않고 잼 병만 떨어뜨릴 수 있을까요?" },
+      fr: { title: "Le tour de nappe", description: "Tire la nappe sans renverser les tasses ni le gâteau. Peux-tu faire tomber juste le pot de confiture sans réveiller le chat ?" },
+      de: { title: "Tischtuchtrick", description: "Zieh das Tuch weg und rette Tassen und Torte. Fällt nur das Marmeladenglas, während die Katze weiterschläft?" },
+      es: { title: "El truco del mantel", description: "Retira el mantel sin volcar las tazas ni el pastel. ¿Puedes tirar solo la mermelada sin despertar al gato?" },
+      "pt-BR": { title: "Truque da toalha", description: "Puxe a toalha sem derrubar as xícaras nem o bolo. Consegue derrubar só a geleia sem acordar o gato?" }
+    }
+  },
+  {
+    title: "画腿快跑",
+    description: "给小怪兽画双腿！画圈滚、画钩爬，随时换腿跨沟，和自己的最佳影子赛跑。",
+    category: "动作",
+    path: "./games/scribble-legs/index.html",
+    cover: "./games/scribble-legs/cover-play.webp",
+    color: "#fcf2df",
+    searchAliases: ["噗通创意十作"],
+    locales: {
+      en: { title: "Scribble Legs", description: "Draw legs for a little monster. Roll on loops, climb with hooks and race the ghost of your best run." },
+      ja: { title: "描いてダッシュ", description: "小さなモンスターに脚を描こう。丸で転がり、かぎで登って、自己ベストの影と競走！" },
+      ko: { title: "그려서 달려!", description: "꼬마 몬스터의 다리를 그려 주세요. 원으로 구르고 갈고리로 올라 내 최고 기록의 그림자와 달려요." },
+      fr: { title: "Pattes en piste", description: "Dessine des pattes au petit monstre. Roule avec un cercle, grimpe avec un crochet et défie ton meilleur temps." },
+      de: { title: "Kritzelbeine", description: "Zeichne dem Monster Beine. Rolle auf Kreisen, klettere mit Haken und schlag deinen eigenen Geist." },
+      es: { title: "Patas a la carrera", description: "Dibuja patas para el monstruito. Rueda con círculos, trepa con ganchos y compite contra tu mejor carrera." },
+      "pt-BR": { title: "Pernas de rabisco", description: "Desenhe pernas para o monstrinho. Role com círculos, suba com ganchos e corra contra o fantasma do seu recorde." }
+    }
+  },
+  {
+    title: "错位摄影师",
+    description: "移动镜头、调整焦距，让猫咪一口吞下太阳。在六个场景里拍齐十二张创意照。",
+    category: "益智",
+    path: "./games/perspective-snap/index.html",
+    cover: "./games/perspective-snap/cover.webp",
+    color: "#fef4e2",
+    searchAliases: ["噗通创意十作","错位摄影","拍照","强制透视","Trick Shots"],
+    locales: {
+      en: { title: "Trick Shots", description: "Move the camera and zoom until a kitten bites the sun. Find all 12 shots across six scenes." },
+      ja: { title: "トリック写真館", description: "カメラを動かし、ズームを調整して、猫がお日さまをぱくり。6つの景色で12枚の写真を集めよう。" },
+      ko: { title: "착시 사진관", description: "카메라를 움직이고 줌을 조절해 고양이가 해를 한입에 먹는 순간을 담아 보세요. 여섯 장면에 사진 열두 장이 숨어 있어요." },
+      fr: { title: "Jeux de perspective", description: "Déplace la caméra et zoome pour que le chat croque le soleil. Trouve les 12 photos des six scènes." },
+      de: { title: "Trickfotografie", description: "Bewege die Kamera und zoome, bis die Katze in die Sonne beißt. Entdecke zwölf Motive in sechs Szenen." },
+      es: { title: "Fotos con truco", description: "Mueve la cámara y ajusta el zoom para que el gato muerda el sol. Descubre 12 fotos en seis escenas." },
+      "pt-BR": { title: "Fotos com truque", description: "Mova a câmera e ajuste o zoom para o gatinho morder o sol. Descubra 12 fotos em seis cenas." }
+    }
+  },
+  {
+    title: "拆毛衣",
+    description: "点线头拆掉旧毛衣，凑齐同色毛线，给小橘织个窝。",
+    category: "休闲",
+    path: "./games/sweater-unravel/index.html",
+    cover: "./games/sweater-unravel/cover.webp",
+    color: "#fdedd0",
+    searchAliases: ["噗通创意十作","毛线","编织","猫窝","Sweater Unravel"],
+    locales: {
+      en: { title: "Sweater Unravel", description: "Pull loose threads and match yarn colors to knit a cozy bed for a tabby kitten." },
+      ja: { title: "セーターほどき", description: "糸の輪を引いてセーターをほどこう。同じ色の毛糸を集めて、子猫のベッドを編もう。" },
+      ko: { title: "스웨터 풀기", description: "실 끝을 당겨 스웨터를 풀고 같은 색 털실을 모아 아기 고양이 침대를 떠 보세요." },
+      fr: { title: "Maille à maille", description: "Défais le pull et associe les pelotes de même couleur pour tricoter un panier au chaton." },
+      de: { title: "Masche für Masche", description: "Zieh am Faden und sammle gleichfarbige Knäuel. Strick dem Kätzchen ein Körbchen." },
+      es: { title: "Deshaz el jersey", description: "Tira de los hilos y junta ovillos del mismo color para tejer una cama para el gatito." },
+      "pt-BR": { title: "Desfaça o suéter", description: "Puxe os fios e junte novelos da mesma cor para tricotar uma caminha para o gatinho." }
+    }
+  },
+  {
+    title: "小熊淘金记",
+    description: "画圈松沙，轻轻倾斜淘金盘，看看最后一层沙下藏着什么。",
+    category: "休闲",
+    path: "./games/bear-gold-pan/index.html",
+    cover: "./games/bear-gold-pan/cover-featured.webp",
+    color: "#fcefdb",
+    searchAliases: ["噗通创意十作"],
+    locales: {
+      en: { title: "Bear’s Gold Pan", description: "Swirl the sand, tip the pan and see what lies beneath the last layer." },
+      ja: { title: "こぐまの砂金探し", description: "くるくる回して砂をほぐし、お皿をそっと傾けよう。最後の砂の下には何があるかな？" },
+      ko: { title: "아기 곰의 사금 찾기", description: "빙글빙글 돌려 모래를 풀고 접시를 살짝 기울여요. 마지막 모래 밑에는 무엇이 숨어 있을까요?" },
+      fr: { title: "Ourson cherche de l’or", description: "Fais tourner le sable et incline doucement la batée. Que cache la dernière couche ?" },
+      de: { title: "Bärchens Goldsuche", description: "Kreise mit der Pfanne und kippe sie vorsichtig. Was liegt unter dem letzten Rest Sand?" },
+      es: { title: "Osito busca oro", description: "Gira la batea e inclínala con cuidado. ¿Qué habrá bajo la última capa de arena?" },
+      "pt-BR": { title: "Ursinho garimpeiro", description: "Gire a bateia e incline devagar. O que será que a última camada de areia esconde?" }
+    }
+  },
+  {
+    title: "口袋小宇宙",
+    description: "轻轻一拖，送行星绕着太阳转。看海洋和小镇长出来，用星轨画一朵花。",
+    category: "休闲",
+    path: "./games/pocket-cosmos/index.html",
+    cover: "./games/pocket-cosmos/cover.webp",
+    color: "#fdefd4",
+    searchAliases: ["噗通创意十作"],
+    locales: {
+      en: { title: "Pocket Cosmos", description: "Drag to launch planets around a tiny sun. Watch seas and towns appear, then draw flowers with their orbits." },
+      ja: { title: "ポケット宇宙", description: "ドラッグで小さな太陽の周りに星を飛ばそう。海や街が生まれ、星の軌跡が花を描くよ。" },
+      ko: { title: "주머니 속 우주", description: "드래그해서 작은 태양 주위로 행성을 쏘세요. 바다와 마을이 생겨나고 별의 궤적이 꽃을 그려요." },
+      fr: { title: "Cosmos de poche", description: "Glisse pour lancer des planètes autour du soleil. Regarde naître mers et villes, puis dessine des fleurs avec les orbites." },
+      de: { title: "Taschenkosmos", description: "Schicke Planeten um eine kleine Sonne. Lass Meere und Städte entstehen und zeichne Blumen mit den Umlaufbahnen." },
+      es: { title: "Cosmos de bolsillo", description: "Arrastra para lanzar planetas alrededor del sol. Mira cómo nacen mares y ciudades y dibuja flores con las órbitas." },
+      "pt-BR": { title: "Cosmos de bolso", description: "Arraste para lançar planetas em torno do sol. Veja mares e cidades surgirem e desenhe flores com as órbitas." }
+    }
+  },
+  {
+    title: "万能剪贴簿",
+    description: "剪下香蕉给仓鼠当船，挪开云朵让花晒太阳。12 页谜题，试试一题多解。",
+    category: "解谜",
+    path: "./games/magic-scrapbook/index.html",
+    cover: "./games/magic-scrapbook/cover-play.webp",
+    color: "#fdf1dc",
+    searchAliases: ["噗通创意十作"],
+    locales: {
+      en: { title: "Magic Scrapbook", description: "Turn a banana into a boat or move a cloud to let sunshine in. Find new ways to solve 12 cutout puzzles." },
+      ja: { title: "魔法の切り貼り帳", description: "バナナを切り抜いて小舟にしたり、雲を動かして花に光を届けたり。全12問、いろんな解き方を試そう。" },
+      ko: { title: "마법의 스크랩북", description: "바나나를 오려 배를 만들고 구름을 옮겨 꽃에 햇살을 비춰요. 12개 퍼즐을 여러 방법으로 풀어 보세요." },
+      fr: { title: "Découpages magiques", description: "Découpe une banane pour en faire un bateau ou déplace un nuage pour laisser passer le soleil. Trouve plusieurs solutions à 12 énigmes." },
+      de: { title: "Zauber-Klebebuch", description: "Mach aus einer Banane ein Boot oder schieb eine Wolke zur Seite. Entdecke mehrere Lösungen für 12 Rätsel." },
+      es: { title: "Álbum mágico", description: "Recorta un plátano para hacer un barco o mueve una nube para que pase el sol. Descubre varias soluciones en 12 puzles." },
+      "pt-BR": { title: "Álbum mágico", description: "Recorte uma banana para fazer um barco ou mova uma nuvem para deixar o sol passar. Descubra várias soluções em 12 desafios." }
+    }
+  },
+  {
+    title: "猫爪抢鱼干",
+    description: "按住偷鱼，松手骗拍。和朋友同屏斗爪，或连挑九只猫咪。",
+    category: "动作",
+    path: "./games/paws-and-fish/index.html",
+    cover: "./games/paws-and-fish/cover.webp",
+    color: "#fbf0dd",
+    searchAliases: ["噗通创意十作","双人同屏","Paws & Fish"],
+    locales: {
+      en: { title: "Paws & Fish", description: "Hold to steal the fish, let go to dodge. Challenge a friend on one screen or face nine cats." },
+      ja: { title: "ねこのお魚争奪戦", description: "長押しで魚を狙い、離してねこパンチをかわそう。ひとつの画面で友達と対戦、または9匹に挑戦！" },
+      ko: { title: "고양이 생선 쟁탈전", description: "꾹 눌러 생선을 훔치고 손을 떼서 앞발을 피하세요. 한 화면에서 친구와 겨루거나 고양이 아홉 마리에게 도전하세요." },
+      fr: { title: "Duel de pattes", description: "Maintiens pour voler le poisson, lâche pour esquiver. Défie un ami sur le même écran ou affronte neuf chats." },
+      de: { title: "Pfoten am Fisch", description: "Halte gedrückt und lass zum Ausweichen los. Spielt zu zweit an einem Bildschirm oder tritt gegen neun Katzen an." },
+      es: { title: "Zarpas y peces", description: "Mantén pulsado para robar el pez y suelta para esquivar. Reta a un amigo en la misma pantalla o a nueve gatos." },
+      "pt-BR": { title: "Patas e peixes", description: "Segure para roubar o peixe e solte para desviar. Desafie um amigo na mesma tela ou enfrente nove gatos." }
+    }
+  },
+  {
+    title: "分身早餐车",
+    description: "把十秒前的自己留在早餐车，和浣熊分身一起烤吐司、煎蛋、打包送餐。",
+    category: "策略",
+    path: "./games/breakfast-echoes/index.html",
+    cover: "./games/breakfast-echoes/cover.webp",
+    color: "#fdeed8",
+    searchAliases: ["噗通创意十作","创意十作","Breakfast Echoes","浣熊早餐"],
+    locales: {
+      en: { title: "Breakfast Echoes", description: "Replay ten seconds of cooking. Team up with your raccoon echoes to toast, fry, pack and serve breakfast." },
+      ja: { title: "分身モーニング", description: "10秒前の自分が助っ人に。アライグマの分身とトーストや目玉焼きを作って、朝ごはんを届けよう。" },
+      ko: { title: "분신 아침 식당", description: "10초 전의 내가 일손을 보태요. 라쿤 분신과 토스트를 굽고 달걀을 부쳐 아침을 배달하세요." },
+      fr: { title: "Brigade du matin", description: "Revivez dix secondes en cuisine. Avec vos doubles ratons laveurs, préparez et servez le petit déjeuner." },
+      de: { title: "Frühstück im Team", description: "Spule zehn Sekunden zurück. Bereite mit deinen Waschbär-Doppelgängern Toast und Spiegeleier zu und serviere das Frühstück." },
+      es: { title: "Desayuno en bucle", description: "Retrocede diez segundos. Con tus dobles mapaches, prepara tostadas y huevos y entrega el desayuno." },
+      "pt-BR": { title: "Café em equipe", description: "Volte dez segundos e trabalhe com suas cópias de guaxinim para preparar e entregar o café da manhã." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

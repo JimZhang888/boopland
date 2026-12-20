@@ -1,0 +1,39 @@
+{
+  "title": "分身早餐车",
+  "description": "把十秒前的自己留在早餐车，和浣熊分身一起烤吐司、煎蛋、打包送餐。",
+  "category": "策略",
+  "path": "./games/breakfast-echoes/index.html",
+  "cover": "./games/breakfast-echoes/cover.webp",
+  "color": "#fdeed8",
+  "searchAliases": ["噗通创意十作", "创意十作", "Breakfast Echoes", "浣熊早餐"],
+  "locales": {
+    "en": {
+      "title": "Breakfast Echoes",
+      "description": "Replay ten seconds of cooking. Team up with your raccoon echoes to toast, fry, pack and serve breakfast."
+    },
+    "ja": {
+      "title": "分身モーニング",
+      "description": "10秒前の自分が助っ人に。アライグマの分身とトーストや目玉焼きを作って、朝ごはんを届けよう。"
+    },
+    "ko": {
+      "title": "분신 아침 식당",
+      "description": "10초 전의 내가 일손을 보태요. 라쿤 분신과 토스트를 굽고 달걀을 부쳐 아침을 배달하세요."
+    },
+    "fr": {
+      "title": "Brigade du matin",
+      "description": "Revivez dix secondes en cuisine. Avec vos doubles ratons laveurs, préparez et servez le petit déjeuner."
+    },
+    "de": {
+      "title": "Frühstück im Team",
+      "description": "Spule zehn Sekunden zurück. Bereite mit deinen Waschbär-Doppelgängern Toast und Spiegeleier zu und serviere das Frühstück."
+    },
+    "es": {
+      "title": "Desayuno en bucle",
+      "description": "Retrocede diez segundos. Con tus dobles mapaches, prepara tostadas y huevos y entrega el desayuno."
+    },
+    "pt-BR": {
+      "title": "Café em equipe",
+      "description": "Volte dez segundos e trabalhe com suas cópias de guaxinim para preparar e entregar o café da manhã."
+    }
+  }
+}

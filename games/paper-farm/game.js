@@ -84,7 +84,15 @@
     $('harvest-all').disabled=limited()||!s.plots.some(p=>p.crop&&!p.left);
     $('water-all').disabled=limited()||!s.plots.some(p=>p.crop&&p.left&&!p.watered);
   }
+  function sowPlan(){
+    const cost=E.CROPS[seed].cost;
+    const cap=Math.min(s.trial?s.labor:Infinity,cost?Math.floor(s.coins/cost):Infinity);
+    const ids=s.plots.flatMap((p,i)=>p.open&&!p.crop?[i]:[]).slice(0,cap);
+    const yieldSum=ids.reduce((n,i)=>n+E.planting(s,s.plots[i],seed).count,0);
+    return {ids,cost:cost*ids.length,yieldSum};
+  }
   function cropPanel() {
+
     return `<h2>${t('cropsTitle')}</h2><div class="crop-list">${Object.entries(E.CROPS).map(([id,d])=>{
       const locked=E.level(s)<d.level, info=E.planting(s,{},id);
       return `<button class="item-card" data-seed="${id}" data-focus="seed-${id}" aria-pressed="${seed===id}" ${locked?'disabled':''}>
@@ -142,12 +150,29 @@
     $('night').textContent=finalDay()?t('settle'):'☾ '+t('sleep');
     $('night').disabled=limited();
     $('hint').textContent=t(paused?'paused':s.trial&&!s.labor?'tired':s.plots.some(p=>p.left&&!p.watered)?'hint3':!s.delivered?'hint1':s.delivered===1&&!s.inventory.egg?'hint2':'fieldHint');
+    if(!paused){
+      const ripe=s.plots.filter(p=>p.crop&&!p.left);
+      const missing=Object.entries(req.needs).find(([id,n])=>s.inventory[id]<n);
+      if(ripe.length)$('hint').textContent=t('harvest')+' ×'+ripe.length;
+      else if(!missing)$('hint').textContent=t('deliver',{n:req.coins});
+      else if(!s.plots.some(p=>p.left&&!p.watered)){
+        const [id,n]=missing;
+        const growing=s.plots.filter(p=>p.crop===id);
+        if(growing.length)$('hint').textContent=t(id)+' +'+growing.reduce((sum,p)=>sum+p.count,0)+' · '+duration(Math.max(...growing.map(p=>p.left)));
+        else if(E.CROPS[id]&&(!s.trial||s.labor))$('hint').textContent=t(id)+' '+s.inventory[id]+'/'+n+' → '+t('sow');
+      }
+    }
     $('pause').textContent=paused?'▷':'Ⅱ';
     $('pause').setAttribute('aria-label',t(paused?'resume':'pause'));
     $('pause').setAttribute('aria-pressed',String(paused));
     $('pause-curtain').hidden=!paused;
     document.body.classList.toggle('is-paused',paused||document.hidden||dlg.open);
     refreshPlots(); showMessage();
+    const batch=$('sow-batch'),plan=sowPlan();
+    batch.hidden=tab!=='crops'||plan.ids.length<2||!$('water-all').disabled||!$('harvest-all').disabled;
+    batch.disabled=limited();
+    if(!batch.hidden)batch.textContent=t('sow')+' ×'+plan.ids.length+' · '+plan.cost+' ◎ → '+t(seed)+' ×'+plan.yieldSum;
+    $('water-all').hidden=$('harvest-all').hidden=!batch.hidden;
     document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
     html($('panel'),tab==='crops'?cropPanel():tab==='market'?marketPanel():unitsPanel(tab==='animals'));
     $('panel').inert=limited();
@@ -359,6 +384,13 @@
     if (choice) { seed=choice; say('seedSelected',{cropId:seed}); refresh(); }
     else if (action==='sellAll') openDialog('sellAll',id);
     else perform(action,id);
+  };
+  $('sow-batch').onclick=()=>{
+    const {ids,cost}=sowPlan();
+    if(limited()||ids.length<2)return;
+    for(const i of ids)E.act(s,'plant',i,seed);
+    say(s.plots[ids[0]].watered?'rainSow':'planted',{},cost?{coins:-cost}:{});
+    save();refresh();
   };
   $('harvest-all').onclick=()=>batchPlots(true);
   $('water-all').onclick=()=>batchPlots(false);

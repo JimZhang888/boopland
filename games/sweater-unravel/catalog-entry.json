@@ -1,0 +1,45 @@
+{
+  "title": "拆毛衣",
+  "description": "点线头拆掉旧毛衣，凑齐同色毛线，给小橘织个窝。",
+  "category": "休闲",
+  "path": "./games/sweater-unravel/index.html",
+  "color": "#fdedd0",
+  "cover": "./games/sweater-unravel/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Sweater Unravel",
+      "description": "Pull loose threads and match yarn colors to knit a cozy bed for a tabby kitten."
+    },
+    "ja": {
+      "title": "セーターほどき",
+      "description": "糸の輪を引いてセーターをほどこう。同じ色の毛糸を集めて、子猫のベッドを編もう。"
+    },
+    "ko": {
+      "title": "스웨터 풀기",
+      "description": "실 끝을 당겨 스웨터를 풀고 같은 색 털실을 모아 아기 고양이 침대를 떠 보세요."
+    },
+    "fr": {
+      "title": "Maille à maille",
+      "description": "Défais le pull et associe les pelotes de même couleur pour tricoter un panier au chaton."
+    },
+    "de": {
+      "title": "Masche für Masche",
+      "description": "Zieh am Faden und sammle gleichfarbige Knäuel. Strick dem Kätzchen ein Körbchen."
+    },
+    "es": {
+      "title": "Deshaz el jersey",
+      "description": "Tira de los hilos y junta ovillos del mismo color para tejer una cama para el gatito."
+    },
+    "pt-BR": {
+      "title": "Desfaça o suéter",
+      "description": "Puxe os fios e junte novelos da mesma cor para tricotar uma caminha para o gatinho."
+    }
+  },
+  "searchAliases": [
+    "噗通创意十作",
+    "毛线",
+    "编织",
+    "猫窝",
+    "Sweater Unravel"
+  ]
+}

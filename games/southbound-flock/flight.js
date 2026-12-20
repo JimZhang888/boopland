@@ -104,11 +104,22 @@ const Flight = (() => {
     s.phase=s.leg===12?'won':s.leg%3===0?'fork':'plan';
     return true;
   }
+  // Exposed lake shores offer less shelter in a headwind. An open pass
+  // supplies an updraft, useful even to a flock already at full energy.
+  function stop(s,id){
+    const [first]=forecast(s.seed,s.leg/3,id);
+    const road=roads[id];
+    const rest=id===1&&first.sky==='head'?2:road.rest;
+    const lift=id===2&&first.sky==='pass'?Math.min(2,3-s.lift):0;
+    return {...road,rest,lift,energy:s.energy.map((n,i)=>Math.min(max[i],n+rest))};
+  }
   function camp(s,id) {
     if(s.phase!=='fork'||!choices(s).includes(id))return false;
+    const bonus=stop(s,id);
     s.roads.push(id);
-    s.supply+=roads[id].food;
-    s.energy=s.energy.map((n,i)=>Math.min(max[i],n+roads[id].rest));
+    s.supply+=bonus.food;
+    s.energy=bonus.energy;
+    s.lift+=bonus.lift;
     s.phase='plan';
     return true;
   }
@@ -132,6 +143,6 @@ const Flight = (() => {
     if(s.km!==s.leads.reduce((n,_,i)=>n+roads[s.roads[Math.floor(i/3)]].km,0))return false;
     return s.phase==='lost'?s.failed.length>0&&s.failed.join()===preview(s).failed.join():s.failed.length===0;
   }
-  return { max,costs,roads,forecast,choices,fresh,sky,preview,swap,feed,lift,recover,fly,camp,badges,valid };
+  return { max,costs,roads,forecast,choices,fresh,sky,preview,swap,feed,lift,recover,fly,stop,camp,badges,valid };
 })();
 if(typeof module==='object')module.exports=Flight;

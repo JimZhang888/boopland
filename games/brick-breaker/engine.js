@@ -27,7 +27,9 @@
       if (pattern === 3 && r % 2 === 1 && c % 3 === 1) continue;
       if (pattern === 4 && Math.abs(c - (cols - 1) / 2) + r * 0.55 > cols / 2) continue;
       const hp = 1 + (chapter >= 1 && (c + r + level) % 3 === 0 ? 1 : 0) + (chapter >= 3 && r < 2 ? 1 : 0) + (pattern === 5 && r === 0 ? 1 : 0);
-      bricks.push({ id: r * cols + c, x: margin + c * (bw + gap), y: sy + r * (bh + gy), w: bw, h: bh, hp, maxHp: hp, row: r });
+      const relay=chapter>0 && r===rows-2 && (c===2||c===cols-3);
+      const axis=relay?(chapter===1?'row':chapter===2?'column':c===2?'column':'row'):null;
+      bricks.push({ axis, col:c, id: r * cols + c, x: margin + c * (bw + gap), y: sy + r * (bh + gy), w: bw, h: bh, hp, maxHp: hp, row: r });
     }
     return bricks;
   }
@@ -110,6 +112,20 @@
       s.powers.push({ id: s.nextId++, type, x: brick.x + brick.w / 2, y: brick.y + brick.h / 2 });
     }
   }
+  function strike(s,brick){
+    if(!brick.hp)return;
+    brick.hp--;s.hits++;s.score+=10;
+    if(brick.hp)return;
+    s.score+=30*s.level;
+    drop(s,brick);
+    if(!brick.axis)return;
+    const key=brick.axis==='row'?'row':'col';
+    for(const other of s.bricks){
+      if(!other.hp||other[key]!==brick[key])continue;
+      s.events.push({type:'hit',x:other.x+other.w/2,y:other.y+other.h/2});
+      strike(s,other);
+    }
+  }
   function travel(s, b, dt) {
     let left = dt, guard = 0;
     while (left > EPS && guard++ < 100) {
@@ -146,9 +162,8 @@
         const normals = [];
         for (const c of contacts) {
           if (c.kind === 'brick' && c.object.hp > 0) {
-            c.object.hp--; s.hits++; s.score += 10;
+            strike(s,c.object);
             s.events.push({ type: 'hit', x: b.x, y: b.y });
-            if (c.object.hp === 0) { s.score += 30 * s.level; drop(s, c.object); }
           }
           if (!normals.some(n => Math.abs(n.nx - c.nx) < 0.001 && Math.abs(n.ny - c.ny) < 0.001)) normals.push(c);
         }
