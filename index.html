@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="description" data-i18n-content="description" content="在 Boopland 玩《口袋停车场》《合成小猫》和《猫咪推箱子》等休闲益智小游戏。用手机或电脑打开网页就能免费玩，无需安装。">
-  <title data-i18n="title">Boopland 噗通｜免费在线小游戏</title>
+  <meta name="description" data-i18n-content="description" content="Boopland（噗通游戏）是一个免费在线小游戏平台。想摸鱼几分钟？来一局《合成小猫》，或在《口袋停车场》挪车解谜。用手机或电脑打开网页就能玩，无需下载。">
+  <title data-i18n="title">噗通小游戏 Boopland｜免费在线休闲游戏</title>
   <link rel="icon" href="./favicon.png" type="image/png" sizes="300x300">
   <link rel="alternate" hreflang="zh-CN" href="https://www.boopland.com/?lang=zh-CN">
   <link rel="alternate" hreflang="en" href="https://www.boopland.com/?lang=en">
@@ -21,7 +21,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Boopland",
-      "alternateName": "噗通",
+      "alternateName": ["噗通小游戏", "噗通游戏", "噗通"],
       "url": "https://www.boopland.com/"
     }
   </script>
@@ -338,7 +338,7 @@
       const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
       const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ } } };
       const translations = {
-        'zh-CN': { name: '简体中文', contact: '联系我们', title: 'Boopland 噗通｜免费在线小游戏', description: '在 Boopland 玩《口袋停车场》《合成小猫》和《猫咪推箱子》等休闲益智小游戏。用手机或电脑打开网页就能免费玩，无需安装。', chooseLanguage: '用熟悉的语言，遇见小美好', languageLabel: '选择语言，当前为', heading1: '噗通', heading2: '是快乐落进心里的声音', enter: '进入游戏', pause: '让风歇一会', resume: '让微风继续', reduced: '已跟随系统减少动态', home: 'Boopland 首页', artTitle: '一封装着小快乐的信', artDescription: '展开的纸信封里，山丘与树木环抱蓝色溪流，纸船轻轻摇晃。橙色风筝随风飘动，两枚棋子停在河岸的方格上。', changed: '语言已切换为简体中文' },
+        'zh-CN': { name: '简体中文', contact: '联系我们', title: '噗通小游戏 Boopland｜免费在线休闲游戏', description: 'Boopland（噗通游戏）是一个免费在线小游戏平台。想摸鱼几分钟？来一局《合成小猫》，或在《口袋停车场》挪车解谜。用手机或电脑打开网页就能玩，无需下载。', chooseLanguage: '用熟悉的语言，遇见小美好', languageLabel: '选择语言，当前为', heading1: '噗通', heading2: '是快乐落进心里的声音', enter: '进入游戏', pause: '让风歇一会', resume: '让微风继续', reduced: '已跟随系统减少动态', home: 'Boopland 首页', artTitle: '一封装着小快乐的信', artDescription: '展开的纸信封里，山丘与树木环抱蓝色溪流，纸船轻轻摇晃。橙色风筝随风飘动，两枚棋子停在河岸的方格上。', changed: '语言已切换为简体中文' },
         en: { name: 'English', contact: 'Contact us', title: 'Boopland · Free Online Games', description: 'Play Pocket Traffic, Kitty Merge and Cat & Crates for free on Boopland. Discover casual games and puzzles you can play in your phone or desktop browser.', chooseLanguage: 'A little joy, in your language', languageLabel: 'Choose language. Current language:', heading1: 'A moment for', heading2: 'little wonders.', enter: 'Play games', pause: 'Pause the breeze', resume: 'Let the breeze in', reduced: 'Reduced motion · system setting', home: 'Boopland home', artTitle: 'A letter full of little joys', artDescription: 'An open paper envelope holds hills, trees, and a blue stream with a gently rocking paper boat. An orange kite drifts above two playing pieces on the riverbank.', changed: 'Language changed to English' },
         ja: { name: '日本語', contact: 'お問い合わせ', title: 'Boopland · 無料で遊べるブラウザゲーム', description: '「ポケット駐車場」や「ねこ合体」など、気軽に遊べるミニゲームがそろうBoopland。スマホやパソコンのブラウザで、インストールせずに楽しめます。', chooseLanguage: 'いつもの言葉で、小さな幸せを', languageLabel: '言語を選択。現在：', heading1: 'ひとときを、', heading2: '小さな幸せに。', enter: 'ゲームで遊ぶ', pause: '風をひとやすみ', resume: 'もう一度、そよ風を', reduced: 'システム設定で動きを抑制中', home: 'Boopland ホーム', artTitle: '小さな幸せを詰めた手紙', artDescription: '開いた紙の封筒の中に、丘と木々、青い小川と揺れる紙の舟。オレンジ色の凧が風に揺れ、川岸のマス目には二つの駒が並んでいます。', changed: '日本語に切り替えました' },
         ko: { name: '한국어', contact: '문의하기', title: 'Boopland · 무료 온라인 미니게임', description: 'Boopland에서 포켓 주차장, 고양이 합치기 등 다양한 퍼즐과 캐주얼 게임을 즐겨 보세요. 휴대폰이나 컴퓨터에서 설치 없이 바로 플레이할 수 있어요.', chooseLanguage: '익숙한 언어로 만나는 작은 기쁨', languageLabel: '언어 선택. 현재 언어:', heading1: '잠깐의 여유,', heading2: '작은 행복으로.', enter: '게임 시작', pause: '바람 잠시 멈추기', resume: '다시 산들바람', reduced: '시스템 설정에 따라 동작 줄임', home: 'Boopland 홈', artTitle: '작은 행복을 담은 편지', artDescription: '펼쳐진 종이 봉투 안에서 언덕과 나무가 푸른 시냇물을 감싸고 종이배가 살랑입니다. 주황색 연이 바람에 흔들리고 강가의 칸 위에 말 두 개가 놓여 있습니다.', changed: '한국어로 변경했어요' },
@@ -474,7 +474,7 @@
       // Warm the lobby cache only after the welcome artwork and fonts have finished.
       window.addEventListener('load', () => {
         if (!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
-        for (const href of ['./gamelist.js?v=a1971b94a3a8', './games-i18n.js?v=20261220-search']) {
+        for (const href of ['./gamelist.js?v=a1971b94a3a8', './games-i18n.js?v=20261220-zh-seo']) {
           const link = document.createElement('link');
           link.rel = 'prefetch';
           link.href = href;

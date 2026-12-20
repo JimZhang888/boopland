@@ -6,7 +6,7 @@ window.BooplandI18n.register('lobby', {
     home: '回到首页', filterCategory: '分类', allCategories: '全部分类',
     myHistory: '我的历史', lastPlayed: '上次游玩', noHistory: '还没有游玩记录。', historyHelp: '玩过的游戏会出现在这里，最近玩的排在最前面。',
     categoryCasual: '休闲', categoryPuzzle: '益智', categoryMystery: '解谜', categoryAction: '动作', categoryStrategy: '策略', categoryBoard: '棋牌',
-    title: '小游戏合集｜Boopland 噗通游戏大厅', description: '按名称搜索或按分类浏览 200 多款在线小游戏。从休闲、益智、解谜、动作、策略和棋牌六类游戏中，挑一款马上开玩。', name: '噗通手札',
+    title: '噗通游戏大厅｜摸鱼小游戏与益智解谜 · Boopland', description: '在噗通小游戏里挑一款喜欢的网页游戏。午休时玩《上班摸鱼》或《一个消消乐》，想动脑就试试推箱子和塔防。200 多款游戏都能免费在线玩。', name: '噗通手札',
     collection: '纸上的游乐园', search: '搜索小游戏', placeholder: '找一点喜欢的…', noteLabel: '页边小记', note1: '不必闯关，', note2: '也不必抵达哪里。', note3: '玩一小会儿，就很好。', noteSmall: 'a little pause, a little joy.',
     allGames: '看看全部小游戏 ↶', footnote: '快乐不用很大，刚好装进口袋就好。', footer: 'BOOPLAND · 慢慢玩，慢慢来', footerSmall: 'A small place for happy little things.',
     defaultDescription: '一个等你打开的小世界。', open: '打开小游戏：{title}', coverNote: 'a small world of your own', countOne: '{count} 个小世界', countMany: '{count} 个小世界', filteredCount: '{visible} / {total} 个小世界',
