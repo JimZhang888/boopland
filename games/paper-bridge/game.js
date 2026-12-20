@@ -21,17 +21,26 @@
   const levels=[...E.LEVELS,E.daily(today())];
   // Keep the existing daily index and every original blueprint slot stable.
   const repairIndex=levels.length;
-  const faults=[[0,4],[1,5],[5,6],[6,5],[7,6],[9,16],[10,7],[12,17],[13,8],[15,8],[17,34],[18,12],[20,9],[21,16],[22,8],[24,7],[25,8],[26,36],[27,7],[28,9],[29,9],[30,4],[31,5],[32,6],[33,7],[34,7],[35,6],[36,4],[37,5],[38,6],[39,7],[40,7],[41,8],[42,5],[43,6],[44,7],[45,8],[46,9],[47,8],[48,7],[49,8],[50,8],[51,9],[52,9],[53,9]];
-  for(const [index,missing] of faults){
-    const original=E.LEVELS[index], parts=E.example(original), patch=parts.splice(missing,1)[0];
-    levels.push({...original,index,parts,patch});
-  }
+  levels.push(...E.REPAIRS);
   function validRepair(rules,edges){
     if(!rules.parts)return true;
     const n=rules.parts.length;
     return edges.length>=n && edges.length<=n+1 &&
       rules.parts.every((e,i)=>e.type===edges[i].type&&!E.distance(e.a,edges[i].a)&&!E.distance(e.b,edges[i].b)) &&
       (!edges[n]||edges[n].type===rules.patch.type);
+  }
+  function readDesign(rules, savedEdges) {
+    const edges = E.sanitizeDesign(rules, savedEdges);
+    if (!rules.parts || rules.index !== 20 || !edges.length || validRepair(rules, edges)) return edges;
+    // The original rescue on route 21 relied on previous crossings for damage.
+    // Translate its old fixed frame and completed repair in saves and undo history.
+    const parts = E.example(rules), [patch] = parts.splice(9, 1);
+    if (!validRepair({ parts, patch }, edges)) return edges;
+    const extra = edges[parts.length];
+    if (!extra) return rules.parts.slice();
+    const fits = (a, b) => !E.distance(extra.a, a) && !E.distance(extra.b, b);
+    const replacement = fits(patch.a, patch.b) || fits(patch.b, patch.a) ? rules.patch : extra;
+    return E.sanitizeDesign(rules, rules.parts.concat(replacement));
   }
   const pages=()=>({free:levels.map(()=>[]),challenge:levels.map(()=>[])});
   const histories=pages(), futures=pages(), books=pages();
@@ -47,14 +56,14 @@
       for(const mode of ['free','challenge']){
         const policy=!rules.parts&&mode==='free'?E.freeLevel(rules):rules;
         const key=mode==='free'?'freeDesigns':'designs';
-        const existing=saveData[key][i]=E.sanitizeDesign(policy,saved[key]?.[i]);
+        const existing=saveData[key][i]=readDesign(policy,saved[key]?.[i]);
         if(saved[key]?.[i]?.length && !existing.length) recovered=true;
         if(!validRepair(rules,existing))delete saveData[key][i];
         for(const [field,store] of [['history',histories],['redo',futures]]) {
           const list=saved[field]?.[mode]?.[i];
           if(Array.isArray(list)) {
             store[mode][i]=list.slice(-20).flatMap(snapshot=>{
-              const valid=E.sanitizeDesign(policy,snapshot);
+              const valid=readDesign(policy,snapshot);
               return Array.isArray(snapshot)&&validRepair(rules,valid)&&valid.length===snapshot.length?[valid]:[];
             });
           } else if(field==='history'&&existing.length&&!rules.parts)store[mode][i]=[existing.slice(0,-1)];
@@ -159,9 +168,7 @@
     $('level-number').textContent = level.parts?'⚒':level.day?'☼':String(levelIndex + 1).padStart(2, '0');
     $('chapter').textContent = level.parts?plus('repair')+' '+(levelIndex-repairIndex+1):level.day?level.day:t('chapter', { n: levelIndex + 1, total: E.LEVELS.length });
     $('level-name').textContent = nameOf();
-    $('load-label').textContent = level.share ? loadInfo(level) : t('load', { value: E.testLoads(level).join(' → ') });
-    $('mission').textContent = mission(level) + (level.share?' · '+loadInfo(level):'');
-    $('load-label').hidden=!!level.share;
+    $('mission').textContent = mission(simulation?.level ?? level) + (level.share?' · '+loadInfo(level):'');
     $('mode').textContent = t(testing ? simulation.status === 'running' ? 'testing' : 'finished' : level.sandbox ? 'freeBuild' : 'challenge');
     $('spent').textContent = used.spent.toLocaleString(I.language);
     $('budget-total').textContent = level.sandbox ? '' : ` / ${level.budget.toLocaleString(I.language)}`;
@@ -184,7 +191,7 @@
       button.classList.toggle('empty', remaining === 0);
     });
     $('material-info').textContent = t(tool === 'move' ? 'moveHint' : tool === 'erase' ? 'eraseHint' : `${tool}Info`);
-    $('level-tip').textContent = level.zones?t('rules'+level.district):t(levelIndex < 6 ? `tip${levelIndex}` : level.style === 'cable' ? 'tipWind' : level.style === 'hybrid' ? 'tipHeavy' : 'tipRepeat');
+    $('level-tip').textContent = level.zones?t('rules'+level.district):t(levelIndex < 6 ? `tip${levelIndex}` : level.style === 'cable' ? 'tipWind' : level.style === 'hybrid' ? 'tipHeavy' : 'tipTruss');
     $('erase').disabled = testing;
     $('erase').setAttribute('aria-pressed', String(tool === 'erase'));
     $('move').disabled = testing||!!level.parts; $('move').setAttribute('aria-pressed', String(tool === 'move'));
@@ -200,7 +207,7 @@
   }
   function updateTestHud() {
     if (!simulation) return;
-    $('test-caption').textContent = simulation.paused ? t('paused') : simulation.status === 'running' ? t('testRound', { n: simulation.wave + 1, total: simulation.loads.length, mass: simulation.loads[simulation.wave] }) : t('finished');
+    $('test-caption').textContent = simulation.paused ? t('paused') : simulation.status === 'running' ? t('load', { value: simulation.level.mass }) : t('finished');
     $('car-progress').style.width = `${simulation.progress * 100}%`;
     $('stress-value').textContent = t('stress', { value: Math.round(simulation.maxStress * 100) });
     $('stress-value').style.color = simulation.maxStress > .85 ? '#a36751' : '';
@@ -210,7 +217,7 @@
       rules.share!==.5?t('axles')+' '+Math.round((1-rules.share)*100)+'/'+Math.round(rules.share*100)+'%':''].filter(Boolean).join(' · ')||t('blockedShort');
   }
   function mission(rules) {
-    return t('mission', { span: (rules.right - rules.left) / E.GRID, rounds: E.testLoads(rules).length, mass: Math.max(...E.testLoads(rules)), wind: t(!rules.wind ? 'windCalm' : rules.wind < 30 ? 'windBreeze' : 'windGust') });
+    return t('mission', { span: (rules.right - rules.left) / E.GRID, mass: rules.mass, wind: t(!rules.wind ? 'windCalm' : rules.wind < 30 ? 'windBreeze' : 'windGust') });
   }
   function chooseTool(next) {
     if(level.parts&&next!=='erase'&&next!==level.patch.type)next=level.patch.type;
@@ -320,11 +327,15 @@
     simulation = null; resultShown = false; selected = null; cursor = null; movePreview = null; hoverEdge = -1; speed = 1; tool = 'road';
     design = clone(level.parts||[]); tool=level.patch?.type||'road'; closeDialog(); persist(); sync(); toast('restarted');
   }
-  function startTest() {
+  function startTest(mass = level.mass) {
     if (simulation) { returnToBuild(); return; }
     if (!E.connected(level, design)) { toast('checkRoad'); return; }
     selected = null; movePreview = null; cursor = null; hoverEdge = -1; press = null; speed = 1; resultShown = false;
-    coaching=false;diagnosis=null;$('toast').hidden=true;toastMessage=null; persist(); simulation = E.createSimulation(level, design); lastTime = 0; sync();
+    coaching=false;diagnosis=null;$('toast').hidden=true;toastMessage=null; persist();
+    simulation = E.createSimulation({ ...level, mass }, design);
+    simulation.overload = mass > level.mass;
+    if (simulation.overload) speed = 4;
+    lastTime = 0; sync();
   }
   function returnToBuild() {
     diagnosis=simulation?.firstBreak?.index??null;
@@ -464,19 +475,13 @@
   function report(content,won){
     const sim=simulation, mark=sim.firstBreak||sim.critical;
     if(!mark)return;
-    const edge=design[mark.index], mass=sim.loads[mark.wave];
+    const edge=design[mark.index], mass=sim.level.mass;
     const report=create('div','report');
     report.append(miniature(design,mark.index,sim));
     const values={material:t(edge.type),mass,span:((edge.a.x+edge.b.x-2*level.left)/80).toFixed(1),stress:Math.round(mark.stress*100)};
     report.append(create('b','',t(sim.firstBreak?'fracture':'peakAt',values)));
-    const peaks=create('div','peaks');
-    sim.peaks.forEach((peak,i)=>{
-      const label=create('span','',sim.loads[i]+' t · '+Math.round(peak*100)+'%');
-      label.style.setProperty('--fill',Math.min(peak*100,100)+'%');
-      if(peak>.83)label.className='hot';
-      peaks.append(label);
-    });
-    report.append(peaks);content.append(report);
+    if (sim.firstBreak) report.append(create('span','',t('stress',{value:Math.round(sim.maxStress*100)})));
+    content.append(report);
     if(!won){
       const key=level.zones?'rules'+level.district:level.style==='cable'?'tip2':edge.type==='wood'?'tip1':edge.type==='rope'?'tipHeavy':'braceNow';
       content.append(create('p','',t(key)));
@@ -489,7 +494,7 @@
       economy.className='economy'; report.append(economy);
     }
   }
-  // Compare a few low-utilisation members under the full original sequence.
+  // Recheck candidate cuts under the same load, including an optional overload.
   // Yield after short physics slices so the notebook stays interactive.
   function economize(report,button) {
     const candidates=simulation.edges.map((e,i)=>({i,e})).filter(o=>o.e.type!=='road')
@@ -504,7 +509,7 @@
         if(!trial){
           if(index===candidates.length){button.textContent=t('noTrim');return;}
           const cut=candidates[index++].i;
-          bridge=design.filter((_,i)=>i!==cut);trial=E.createSimulation(level,bridge);
+          bridge=design.filter((_,i)=>i!==cut);trial=E.createSimulation(simulation.level,bridge);
         }
         E.advance(trial,.1);
         if(trial.status!=='running'){
@@ -544,9 +549,9 @@
       const jumps=create('div','chapter-jump');
       for(let i=0;i<E.LEVELS.length;i+=6)jumps.append(action(String(i+1),()=>content.querySelectorAll('.chapter-heading')[i/6].scrollIntoView({block:'start'})));
       content.append(jumps);
-      const fixes=create('details','fix-list'),summary=create('summary','daily-card','⚒ '+plus('repair')+' · '+faults.filter((_,i)=>saveData.stars[repairIndex+i]).length+'/'+faults.length);
+      const fixes=create('details','fix-list'),summary=create('summary','daily-card','⚒ '+plus('repair')+' · '+E.REPAIRS.filter((_,i)=>saveData.stars[repairIndex+i]).length+'/'+E.REPAIRS.length);
       const options=create('div','level-grid');
-      faults.forEach(([n],k)=>{
+      E.REPAIRS.forEach(({index:n},k)=>{
         const i=repairIndex+k, item=t(levels[i].patch.type);
         const button=action((k+1)+' · '+t('level'+n)+' · '+item+' '+('★'.repeat(saveData.stars[i]||0)),()=>{
           persist();buildMode='challenge';loadLevel(i,false);
@@ -577,7 +582,6 @@
         ? t('campaignProgress',{value:E.LEVELS.length,total:E.LEVELS.length})+' · '+t('totalStars',{value:E.LEVELS.reduce((n,_,i)=>n+(saveData.stars[i]||0),0),total:E.LEVELS.length*3})
         : t(won?allCleared?'allDone':level.sandbox?'freeWon':'wonText':simulation.reason,{total:E.LEVELS.length});
       content.append(create('p','result-message',message));
-      content.append(create('p','result-message',t('roundsComplete',{value:simulation.completed,total:simulation.loads.length})));
       const stats=create('div','result-stat');
       for(const [label,value] of [['spent',E.usage(design).spent],['breakCount',simulation.broken]]) {
         const stat=create('span');stat.append(document.createTextNode(`${t(label)}  `),create('b','',String(value)));stats.append(stat);
@@ -590,11 +594,11 @@
       if(!won)actions.append(action(t('guide'),()=>{returnToBuild();toggleGuide();},true));
       if(won){
         const more=action(plus('heavy')+' +1 t',()=>{
-          const peak=Math.max(...simulation.loads)+1;
-          returnToBuild();startTest();simulation.loads=[peak];simulation.overload=true;speed=4;sync();
+          const mass=simulation.level.mass+1;
+          returnToBuild();startTest(mass);
         });
         actions.append(more);
-        if(simulation.overload)content.append(create('p','best-line',plus('heavy')+' · '+simulation.loads[0]+' t ✓'));
+        if(simulation.overload)content.append(create('p','best-line',plus('heavy')+' · '+simulation.level.mass+' t ✓'));
       }
       if(won&&level.parts&&levelIndex+1<levels.length)actions.append(action(t('next'),()=>loadLevel(levelIndex+1),true));
       else if(won) actions.append(action(t(levelIndex<E.LEVELS.length-1?'next':'levels'),()=>levelIndex<E.LEVELS.length-1?loadLevel(levelIndex+1):openDialog('levels'),true));
@@ -660,7 +664,7 @@
   $('daily').addEventListener('click',enterDaily);
   bindRecovery($('clear'),restart);
   $('build-mode').addEventListener('click',switchBuildMode);
-  $('test').addEventListener('click',startTest);
+  $('test').addEventListener('click',()=>startTest());
   $('pause').addEventListener('click',()=>pause());$('resume').addEventListener('click',()=>pause(false));
   $('speed').addEventListener('click',()=>{speed=speed===16?1:speed*2;sync();});
   $('levels').addEventListener('click',()=>openDialog('levels'));

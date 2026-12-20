@@ -18,30 +18,30 @@
     { left: 240, right: 720, budget: 2450, limits: { road: 6, wood: 18, rope: 2 }, mass: 3.6, speed: 58, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
     { left: 280, right: 680, budget: 2450, limits: { road: 5, wood: 15, rope: 4 }, mass: 6, speed: 48, anchors: [[480, 120]], style: 'hybrid', height: 80 },
     { left: 240, right: 720, budget: 1750, limits: { road: 6, wood: 4, rope: 8 }, mass: 4.2, speed: 56, anchors: [[240, 160], [720, 160]], style: 'cable' },
-    { left: 280, right: 680, budget: 2000, limits: { road: 5, wood: 14, rope: 0 }, mass: 4.2, loads: [3, 4.2], speed: 58, anchors: [], style: 'truss', height: -80 },
-    { left: 240, right: 720, budget: 1670, limits: { road: 6, wood: 2, rope: 6 }, mass: 5, loads: [3.5, 5], speed: 60, wind: 12, anchors: [[240, 160], [720, 160]], style: 'cable' },
-    { left: 240, right: 720, budget: 3100, limits: { road: 6, wood: 17, rope: 5 }, mass: 7, loads: [4, 7], speed: 56, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 200, right: 760, budget: 2840, limits: { road: 7, wood: 20, rope: 0 }, mass: 4.5, loads: [3, 4.5], speed: 60, wind: 18, anchors: [[480, 240]], style: 'truss', height: -80 },
-    { left: 200, right: 760, budget: 1850, limits: { road: 7, wood: 2, rope: 6 }, mass: 5.5, loads: [4, 5.5], speed: 60, wind: 22, anchors: [[200, 160], [760, 160]], style: 'cable' },
-    { left: 240, right: 720, budget: 3100, limits: { road: 6, wood: 17, rope: 5 }, mass: 8, loads: [4, 6, 8], speed: 60, wind: 24, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 160, right: 800, budget: 3250, limits: { road: 8, wood: 23, rope: 0 }, mass: 5, loads: [3, 4, 5], speed: 64, wind: 28, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
-    { left: 160, right: 800, budget: 2400, limits: { road: 8, wood: 0, rope: 8 }, mass: 6, loads: [4, 5, 6], speed: 62, wind: 32, anchors: [[160, 160], [800, 160]], style: 'cable' },
-    { left: 200, right: 760, budget: 3700, limits: { road: 7, wood: 20, rope: 6 }, mass: 9, loads: [5, 7, 9], speed: 60, wind: 36, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 160, right: 800, budget: 2380, limits: { road: 8, wood: 0, rope: 8 }, mass: 7, loads: [5, 6, 7], speed: 64, wind: 40, anchors: [[160, 160], [800, 160]], style: 'cable' },
-    { left: 200, right: 760, budget: 3700, limits: { road: 7, wood: 20, rope: 6 }, mass: 10, loads: [6, 8, 10], speed: 62, wind: 44, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 160, right: 800, budget: 4300, limits: { road: 8, wood: 23, rope: 7 }, mass: 12, loads: [6, 9, 12], speed: 64, wind: 48, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 240, right: 720, budget: 2420, limits: { road: 6, wood: 17, rope: 0 }, mass: 13, loads: [7, 10, 13], speed: 62, wind: 50, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
-    { left: 160, right: 800, budget: 4200, limits: { road: 8, wood: 23, rope: 7 }, mass: 13, loads: [7, 10, 13], speed: 64, wind: 54, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 },
-    { left: 120, right: 840, budget: 4930, limits: { road: 9, wood: 26, rope: 8 }, mass: 13, loads: [8, 10, 13], speed: 66, wind: 56, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 200, right: 760, budget: 3720, limits: { road: 7, wood: 20, rope: 6 }, mass: 14, loads: [8, 11, 14], speed: 64, wind: 58, anchors: [[400, 120]], style: 'hybrid', height: 80 },
-    { left: 160, right: 800, budget: 2400, limits: { road: 8, wood: 0, rope: 8 }, mass: 9, loads: [6, 7, 8, 9], speed: 66, wind: 60, anchors: [[160, 160], [800, 160]], style: 'cable' },
-    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 14, loads: [8, 10, 12, 14], speed: 68, wind: 62, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 },
-    { left: 200, right: 760, budget: 2840, limits: { road: 7, wood: 20, rope: 0 }, mass: 14, loads: [8, 10, 12, 14], speed: 64, wind: 64, anchors: [[480, 240]], style: 'truss', height: -80 },
-    { left: 160, right: 800, budget: 4300, limits: { road: 8, wood: 23, rope: 7 }, mass: 16, loads: [9, 12, 14, 16], speed: 66, wind: 66, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 16, loads: [9, 12, 14, 16], speed: 68, wind: 68, anchors: [[320, 120], [640, 120]], style: 'hybrid', height: 80 },
-    { left: 200, right: 760, budget: 3720, limits: { road: 7, wood: 20, rope: 6 }, mass: 17, loads: [10, 13, 15, 17], speed: 66, wind: 70, anchors: [[560, 120]], style: 'hybrid', height: 80 },
-    { left: 120, right: 840, budget: 4930, limits: { road: 9, wood: 26, rope: 8 }, mass: 18, loads: [10, 13, 16, 18], speed: 68, wind: 72, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 20, loads: [10, 14, 17, 20], speed: 70, wind: 76, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 }
+    { left: 280, right: 680, budget: 2000, limits: { road: 5, wood: 14, rope: 0 }, mass: 4.2, speed: 58, anchors: [], style: 'truss', height: -80 },
+    { left: 240, right: 720, budget: 1670, limits: { road: 6, wood: 2, rope: 6 }, mass: 5, speed: 60, wind: 12, anchors: [[240, 160], [720, 160]], style: 'cable' },
+    { left: 240, right: 720, budget: 3100, limits: { road: 6, wood: 17, rope: 5 }, mass: 7, speed: 56, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 2840, limits: { road: 7, wood: 20, rope: 0 }, mass: 4.5, speed: 60, wind: 18, anchors: [[480, 240]], style: 'truss', height: -80 },
+    { left: 200, right: 760, budget: 1850, limits: { road: 7, wood: 2, rope: 6 }, mass: 5.5, speed: 60, wind: 22, anchors: [[200, 160], [760, 160]], style: 'cable' },
+    { left: 240, right: 720, budget: 3100, limits: { road: 6, wood: 17, rope: 5 }, mass: 8, speed: 60, wind: 24, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 3250, limits: { road: 8, wood: 23, rope: 0 }, mass: 5, speed: 64, wind: 28, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
+    { left: 160, right: 800, budget: 2400, limits: { road: 8, wood: 0, rope: 8 }, mass: 6, speed: 62, wind: 32, anchors: [[160, 160], [800, 160]], style: 'cable' },
+    { left: 200, right: 760, budget: 3700, limits: { road: 7, wood: 20, rope: 6 }, mass: 9, speed: 60, wind: 36, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 2380, limits: { road: 8, wood: 0, rope: 8 }, mass: 7, speed: 64, wind: 40, anchors: [[160, 160], [800, 160]], style: 'cable' },
+    { left: 200, right: 760, budget: 3700, limits: { road: 7, wood: 20, rope: 6 }, mass: 10, speed: 62, wind: 44, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 4300, limits: { road: 8, wood: 23, rope: 7 }, mass: 12, speed: 64, wind: 48, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 240, right: 720, budget: 2420, limits: { road: 6, wood: 17, rope: 0 }, mass: 13, speed: 62, wind: 50, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
+    { left: 160, right: 800, budget: 4200, limits: { road: 8, wood: 23, rope: 7 }, mass: 13, speed: 64, wind: 54, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4930, limits: { road: 9, wood: 26, rope: 8 }, mass: 13, speed: 66, wind: 56, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 3720, limits: { road: 7, wood: 20, rope: 6 }, mass: 14, speed: 64, wind: 58, anchors: [[400, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 2400, limits: { road: 8, wood: 0, rope: 8 }, mass: 9, speed: 66, wind: 60, anchors: [[160, 160], [800, 160]], style: 'cable' },
+    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 14, speed: 68, wind: 62, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 2840, limits: { road: 7, wood: 20, rope: 0 }, mass: 14, speed: 64, wind: 64, anchors: [[480, 240]], style: 'truss', height: -80 },
+    { left: 160, right: 800, budget: 4300, limits: { road: 8, wood: 23, rope: 7 }, mass: 16, speed: 66, wind: 66, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 16, speed: 68, wind: 68, anchors: [[320, 120], [640, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 3720, limits: { road: 7, wood: 20, rope: 6 }, mass: 17, speed: 66, wind: 70, anchors: [[560, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4930, limits: { road: 9, wood: 26, rope: 8 }, mass: 18, speed: 68, wind: 72, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 20, speed: 70, wind: 76, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 }
   ];
 
   // New routes are composed from independently anchored bays. In each bay
@@ -49,33 +49,33 @@
   // A/V: timber above/below. S/L/R: central or offset hanging fan. P: rock
   // shoes. X: twin suspension. H: alternating compression and suspension.
   const routes = [
-    // bays, trials, crosswind, hanging freight [deck joint, tonnes], front axle share
-    ['P4', [4,7], 12, [], .5],
-    ['S5', [4,8], 18, [], .5],
-    ['A3 V3', [5,8], 24, [], .5],
-    ['P3 S4', [6,10], 26, [], .5],
-    ['V4 A3', [6,9], 30, [], .5],
-    ['H6', [6,10,12], 35, [], .5],
-    ['L4', [5,8], 20, [[1,3]], .5],
-    ['P5', [5,9], 27, [[3,4]], .5],
-    ['S3 V3', [5,9], 30, [[2,3],[4,2]], .5],
-    ['X7', [6,10], 38, [[3,3],[5,3]], .5],
-    ['A3 P4', [6,9,11], 40, [[2,2],[5,3]], .5],
-    ['H4 R4', [7,10,12], 44, [[1,3],[6,2]], .5],
-    ['R5', [6,10], 26, [], .72],
-    ['V3 S3', [6,10], 32, [], .24],
-    ['H7', [6,11], 44, [], .78],
-    ['L4 A4', [6,9,11], 46, [], .3],
-    ['P3 V3 P3', [7,10,12], 50, [], .72],
-    ['X8', [7,10,11], 52, [], .22],
-    ['S3 H4', [6,11], 36, [[1,3],[5,2]], .7],
-    ['P4 A4', [6,9,11], 42, [[2,4],[6,2]], .26],
-    ['V3 R5', [6,9,11], 52, [[1,2],[6,4]], .76],
-    ['H4 H5', [7,11,14], 60, [[2,3],[5,3],[8,3]], .25],
-    ['L3 P3 R3', [8,12,15], 64, [[1,3],[4,4],[8,3]], .7],
-    ['A3 H3 V3', [7,9,11,13], 70, [[2,2],[4,4],[7,2]], .32]
+    // bays, vehicle tonnes, crosswind, hanging freight [deck joint, tonnes], front axle share
+    ['P4', 7, 12, [], .5],
+    ['S5', 8, 18, [], .5],
+    ['A3 V3', 8, 24, [], .5],
+    ['P3 S4', 10, 26, [], .5],
+    ['V4 A3', 9, 30, [], .5],
+    ['H6', 12, 35, [], .5],
+    ['L4', 8, 20, [[1,3]], .5],
+    ['P5', 9, 27, [[3,4]], .5],
+    ['S3 V3', 9, 30, [[2,3],[4,2]], .5],
+    ['X7', 10, 38, [[3,3],[5,3]], .5],
+    ['A3 P4', 11, 40, [[2,2],[5,3]], .5],
+    ['H4 R4', 12, 44, [[1,3],[6,2]], .5],
+    ['R5', 10, 26, [], .72],
+    ['V3 S3', 10, 32, [], .24],
+    ['H7', 11, 44, [], .78],
+    ['L4 A4', 11, 46, [], .3],
+    ['P3 V3 P3', 12, 50, [], .72],
+    ['X8', 11, 52, [], .22],
+    ['S3 H4', 11, 36, [[1,3],[5,2]], .7],
+    ['P4 A4', 11, 42, [[2,4],[6,2]], .26],
+    ['V3 R5', 11, 52, [[1,2],[6,4]], .76],
+    ['H4 H5', 14, 60, [[2,3],[5,3],[8,3]], .25],
+    ['L3 P3 R3', 15, 64, [[1,3],[4,4],[8,3]], .7],
+    ['A3 H3 V3', 13, 70, [[2,2],[4,4],[7,2]], .32]
   ];
-  function route([spec, loads, wind, freight, share], district) {
+  function route([spec, mass, wind, freight, share], district) {
     const bays = spec.split(' '), road = bays.reduce((n,b)=>n+Number(b[1]),0);
     const left = 480-road*40, right = 960-left;
     const anchors = [], zones = [], braces = [];
@@ -113,7 +113,7 @@
     if(counts.wood)counts.wood+=2;
     if(counts.rope)counts.rope++;
     return {left,right,anchors,zones,braces,limits:counts,budget:Math.ceil(price/8.4)*10,
-      mass:loads.at(-1),loads,wind,speed:72,style:'route',district,share,
+      mass,wind,speed:72,style:'route',district,share,
       freight:freight.map(([i,weight])=>({x:left+80*i,weight}))};
   }
   function daily(day) {
@@ -145,7 +145,8 @@
   const same = (a, b) => a.x === b.x && a.y === b.y;
   const snap = p => ({ x: Math.round(p.x / GRID) * GRID, y: Math.round(p.y / GRID) * GRID });
   const freeLevel = level => ({ ...level, sandbox: true, budget: Infinity, limits: { road: Infinity, wood: Infinity, rope: Infinity } });
-  const testLoads = level => level.loads || [level.mass];
+  // Keep the public load-list format for callers inspecting a route.
+  const testLoads = level => [level.mass];
   const windAt = (level, time) => (level.wind || 0) * (Math.sin(time * 1.7) * .65 + Math.sin(time * .61) * .35);
   const newCar = level => ({ x: level.left - 90, y: DECK - 13, vy: 0, angle: 0, air: 0, progress: 0, contacts: [] });
   const anchors = level => [{ x: level.left, y: DECK }, { x: level.right, y: DECK }, ...level.anchors.map(([x, y]) => ({ x, y }))];
@@ -345,6 +346,12 @@
     }
     return edges;
   }
+  // Each rescue must fail without its missing member, even with a fresh bridge.
+  const faults=[[0,4],[1,5],[5,6],[6,5],[7,6],[9,16],[10,7],[12,17],[13,8],[15,8],[17,34],[18,12],[20,16],[21,16],[22,8],[24,7],[25,8],[26,36],[27,7],[28,9],[29,9],[30,4],[31,5],[32,6],[33,7],[34,7],[35,6],[36,4],[37,5],[38,6],[39,7],[40,7],[41,8],[42,5],[43,6],[44,7],[45,8],[46,9],[47,8],[48,7],[49,8],[50,8],[51,9],[52,9],[53,9]];
+  const REPAIRS = faults.map(([index, missing]) => {
+    const original = LEVELS[index], parts = example(original), [patch] = parts.splice(missing, 1);
+    return { ...original, index, parts, patch };
+  });
   function guide(level) {
     const target=example(level);
     if(level.left===280 && level.style==='hybrid' && level.mass===6) target.pop();
@@ -396,8 +403,8 @@
       const t=edge?(f.x-nodes[edge.a].x)/(nodes[edge.b].x-nodes[edge.a].x):0;
       return {...f,edge,t};
     });
-    return { level, nodes, edges, freight, time: 0, waveTime: 0, wave: 0, completed: 0, loads: testLoads(level).slice(), progress: 0, wind: 0,
-      firstBreak:null, critical:null, peaks:[], accumulator: 0, status: 'running', reason: null, broken: 0, maxStress: 0, paused: false, car: newCar(level), particles: [] };
+    return { level, nodes, edges, freight, time: 0, completed: 0, loads: testLoads(level), progress: 0, wind: 0,
+      firstBreak:null, critical:null, accumulator: 0, status: 'running', reason: null, broken: 0, maxStress: 0, paused: false, car: newCar(level), particles: [] };
   }
   function surface(sim, x, nearY) {
     const { level, nodes } = sim;
@@ -418,7 +425,6 @@
     const { nodes, edges, car, level } = sim;
     const dt = DT, gravity = 260;
     sim.time += dt;
-    sim.waveTime += dt;
     sim.wind = windAt(level, sim.time);
     nodes.forEach(n => { n.load = 0; });
     for (const {edge,t,weight} of sim.freight) {
@@ -430,8 +436,8 @@
     for (const [index,hit] of car.contacts.entries()) {
       const fraction=index===1?(level.share??.5):1-(level.share??.5);
       if (hit?.edge && !hit.edge.broken) {
-        nodes[hit.edge.a].load += sim.loads[sim.wave] * fraction * (1 - hit.t);
-        nodes[hit.edge.b].load += sim.loads[sim.wave] * fraction * hit.t;
+        nodes[hit.edge.a].load += level.mass * fraction * (1 - hit.t);
+        nodes[hit.edge.b].load += level.mass * fraction * hit.t;
       }
     }
     nodes.forEach(n => {
@@ -471,18 +477,17 @@
       const ratio = force / MATERIALS[e.type].strength;
       e.stress += (ratio - e.stress) * 0.08;
       e.peak = Math.max(e.peak, e.stress);
-      sim.peaks[sim.wave]=Math.max(sim.peaks[sim.wave]||0,e.stress);
       if(e.stress>sim.maxStress){
         sim.maxStress=e.stress;
-        sim.critical={index:edges.indexOf(e),wave:sim.wave,x:car.x,stress:e.stress};
+        sim.critical={index:edges.indexOf(e),x:car.x,stress:e.stress};
       }
       e.damage = ratio > 1 ? e.damage + dt * (ratio - 0.85) : Math.max(0, e.damage - dt * 0.5);
       if (e.damage > 0.13 || distance(nodes[e.a], nodes[e.b]) > e.length * 1.22) {
         e.broken = true; sim.broken++; e.brokeAt=sim.time;
-        if(!sim.firstBreak)sim.firstBreak={index:edges.indexOf(e),wave:sim.wave,x:car.x,stress:e.stress};
+        if(!sim.firstBreak)sim.firstBreak={index:edges.indexOf(e),x:car.x,stress:e.stress};
       }
     }
-    if (sim.waveTime > 0.65) car.x += level.speed * dt * (car.air > 0.2 ? 0.6 : 1);
+    if (sim.time > 0.65) car.x += level.speed * dt * (car.air > 0.2 ? 0.6 : 1);
     const left = surface(sim, car.x - 20, car.y + 13), right = surface(sim, car.x + 20, car.y + 13);
     car.contacts = [left, right];
     if (left && right && Math.abs(left.y - right.y) < 32) {
@@ -494,17 +499,12 @@
       car.angle += dt * 0.7;
     }
     car.progress = Math.max(0, Math.min(1, (car.x - level.left) / (level.right - level.left)));
-    sim.progress = (sim.completed + car.progress) / sim.loads.length;
-    if (car.y > 485 || car.air > 0.7 || sim.waveTime > 24) {
+    sim.progress = car.progress;
+    if (car.y > 485 || car.air > 0.7 || sim.time > 24) {
       sim.status = 'lost'; sim.reason = sim.broken ? 'broken' : 'fall';
     } else if (car.x > level.right + 65 && car.air < 0.05) {
-      sim.completed++;
-      sim.progress = sim.completed / sim.loads.length;
-      if (sim.completed === sim.loads.length) sim.status = 'won';
-      else {
-        // The same bridge takes every load: deformation and broken members persist.
-        sim.wave++; sim.waveTime = 0; sim.car = newCar(level);
-      }
+      sim.completed = 1;
+      sim.status = 'won';
     }
   }
   function advance(sim, seconds) {
@@ -528,5 +528,5 @@
     }
     return result;
   }
-  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, guide, repair, daily, obstructed, LEVELS, snap, freeLevel, testLoads, windAt, anchors, allowedPoint, cost, usage, validate, planConnection, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
+  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, guide, repair, daily, obstructed, LEVELS, REPAIRS, snap, freeLevel, testLoads, windAt, anchors, allowedPoint, cost, usage, validate, planConnection, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
 });

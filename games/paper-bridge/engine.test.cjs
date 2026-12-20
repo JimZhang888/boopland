@@ -21,7 +21,7 @@ for (const [i, level] of E.LEVELS.entries()) {
     assert.equal(E.connected(level, design), true);
     const sim = run(level, design);
     assert.equal(sim.status, 'won'); assert.equal(sim.broken, 0);
-    assert.equal(sim.completed, E.testLoads(level).length);
+    assert.equal(sim.completed, 1);
     assert.equal(sim.progress, 1);
     assert.ok(sim.car.x > level.right + 60);
     assert.ok(sim.maxStress > 0.1 && sim.maxStress < 1);
@@ -38,53 +38,73 @@ test('a connected but unbraced deck collapses; connectivity alone cannot win', (
   assert.equal(sim.status, 'lost'); assert.ok(sim.broken > 0); assert.equal(E.stars(level, design, sim), 0);
 });
 
-test('each load must finish and the same damaged structure persists between trials', () => {
-  const level = E.LEVELS[17], sim = E.createSimulation(level, E.example(level));
-  const nodes = sim.nodes, edges = sim.edges;
-  while (sim.wave === 0 && sim.status === 'running') E.advance(sim, E.DT);
+test('every route starts with exactly its original heaviest vehicle', () => {
+  const tonnes = [
+    3, 3.3, 3, 3.6, 6, 4.2, 4.2, 5, 7, 4.5, 5.5, 8, 5, 6, 9, 7, 10, 12,
+    13, 13, 13, 14, 9, 14, 14, 16, 16, 17, 18, 20, 7, 8, 8, 10, 9, 12,
+    8, 9, 9, 10, 11, 12, 10, 10, 11, 11, 12, 11, 11, 11, 11, 14, 15, 13
+  ];
+  assert.deepEqual(E.LEVELS.map(l => l.mass), tonnes);
+  E.LEVELS.forEach((l, i) => assert.deepEqual(E.testLoads(l), [tonnes[i]]));
+});
+
+test('crossing 8: one five-tonne vehicle carries all the load and finishes the test', () => {
+  const level = E.LEVELS[7], design = E.example(level);
+  const sim = E.createSimulation(level, design), car = sim.car;
+  assert.deepEqual(sim.loads, [5]);
+  while (car.x < 480 && sim.status === 'running') E.advance(sim, E.DT);
   assert.equal(sim.status, 'running');
-  assert.equal(sim.completed, 1); assert.equal(sim.wave, 1);
-  assert.equal(sim.loads[sim.wave], 9);
-  assert.equal(sim.progress, 1 / 3);
-  assert.equal(sim.nodes, nodes); assert.equal(sim.edges, edges);
-  assert.ok(nodes.some(n => !n.fixed && Math.hypot(n.x - n.ox, n.y - n.oy) > .1));
-  assert.ok(edges.some(e => e.peak > .1));
-  assert.equal(E.stars(level, E.example(level), sim), 0);
+  assert.equal(sim.completed, 0);
+  assert.equal(E.stars(level, design, sim), 0);
+  assert.ok(Math.abs(sim.nodes.reduce((n, p) => n + p.load, 0) - 5) < 1e-8);
+  assert.ok(Math.abs(sim.progress - .5) < .01);
   sim.paused = true;
   const frozen = JSON.stringify(sim); E.advance(sim, .1);
   assert.equal(JSON.stringify(sim), frozen);
   sim.paused = false;
-  // A previously broken member must never be repaired by starting another run.
-  edges[edges.length - 1].broken = true; sim.broken = 1;
-  while (sim.wave === 1 && sim.status === 'running') E.advance(sim, E.DT);
-  assert.equal(sim.wave, 2);
-  assert.equal(edges[edges.length - 1].broken, true);
+  while (sim.status === 'running') E.advance(sim, E.DT);
+  assert.equal(sim.car, car);
+  assert.equal(sim.status, 'won');
+  assert.equal(sim.completed, 1);
+  assert.equal(sim.progress, 1);
+  assert.ok(sim.time < 12);
+  assert.equal(E.stars(level, design, sim), 3);
 });
 
-test('a weak third-chapter bridge passes two loads then fails the twelve-tonne trial', () => {
+test('a weak third-chapter bridge fails on the single twelve-tonne crossing', () => {
   const level = E.LEVELS[17];
   const design = E.example(level).filter(e => !(e.type === 'rope' && e.b.x === 480));
   const sim = run(level, design);
-  assert.equal(sim.status, 'lost'); assert.equal(sim.completed, 2);
-  assert.equal(sim.wave, 2); assert.ok(sim.broken > 0);
+  assert.equal(sim.status, 'lost'); assert.equal(sim.completed, 0);
+  assert.deepEqual(sim.loads, [12]); assert.ok(sim.broken > 0);
   assert.equal(E.stars(level, design, sim), 0);
 });
 
-test('the thirtieth bridge needs all four loads; a missing brace fails only on the last load', () => {
-  assert.equal(E.LEVELS.length, 54);
+test('the thirtieth bridge faces twenty tonnes immediately and needs the left brace', () => {
   const level = E.LEVELS[29], design = E.example(level);
-  const sim = E.createSimulation(level, design);
-  while (sim.completed < 3 && sim.status === 'running') E.advance(sim, E.DT);
-  assert.equal(sim.status, 'running'); assert.equal(sim.wave, 3);
-  assert.equal(sim.loads[sim.wave], 20); assert.equal(sim.progress, .75);
-  assert.equal(E.stars(level, design, sim), 0);
-  while (sim.status === 'running') E.advance(sim, E.DT);
-  assert.equal(sim.status, 'won'); assert.equal(sim.completed, 4);
+  const sim = run(level, design);
+  assert.deepEqual(sim.loads, [20]);
+  assert.equal(sim.status, 'won'); assert.equal(sim.completed, 1);
   assert.equal(E.stars(level, design, sim), 3);
   const weak = design.filter(e => !(e.type === 'wood' && e.a.x === 120 && e.b.x === 160));
   const failed = run(level, weak);
-  assert.equal(failed.completed, 3); assert.equal(failed.status, 'lost');
+  assert.equal(failed.completed, 0); assert.equal(failed.status, 'lost');
   assert.ok(failed.broken > 0); assert.equal(E.stars(level, weak, failed), 0);
+});
+
+test('rescue bridges need a patch and carry the full vehicle after the repair', () => {
+  assert.equal(E.REPAIRS.length, 45);
+  for (const level of E.REPAIRS) {
+    const id = 'route ' + (level.index + 1);
+    assert.equal(level.mass, E.LEVELS[level.index].mass, id);
+    assert.equal(run(level, level.parts).status, 'lost', id);
+    const plan = E.planConnection(level, level.parts, level.patch);
+    assert.equal(plan.error, null, id);
+    const sim = run(level, plan.design);
+    assert.equal(sim.status, 'won', id);
+    assert.equal(sim.broken, 0, id);
+    assert.equal(sim.completed, 1, id);
+  }
 });
 
 test('wind applies lateral force, reverses direction and remains deterministic', () => {
@@ -96,15 +116,15 @@ test('wind applies lateral force, reverses direction and remains deterministic',
   assert.ok(gusts.some(g => g > 0) && gusts.some(g => g < 0));
   assert.ok(gusts.every(g => Math.abs(g) <= level.wind));
   const results = [30,60,144].map(fps => run(level, design, 1 / fps));
-  assert.ok(results.every(s => s.status === 'won' && s.completed === E.testLoads(level).length && s.broken === 0));
+  assert.ok(results.every(s => s.status === 'won' && s.completed === 1 && s.broken === 0));
   assert.ok(Math.max(...results.map(s => s.time)) - Math.min(...results.map(s => s.time)) < E.DT * 1.1);
   assert.ok(Math.max(...results.map(s => s.maxStress)) - Math.min(...results.map(s => s.maxStress)) < 1e-8);
 });
 
 test('free construction keeps the full load and wind challenge without earning budget stars', () => {
   const level = E.freeLevel(E.LEVELS[17]), design = E.example(level), sim = run(level, design);
-  assert.equal(sim.status, 'won'); assert.equal(sim.completed, 3);
-  assert.equal(sim.loads[2], 12); assert.equal(level.wind, 48);
+  assert.equal(sim.status, 'won'); assert.equal(sim.completed, 1);
+  assert.deepEqual(sim.loads, [12]); assert.equal(level.wind, 48);
   assert.equal(E.stars(level, design, sim), 0);
 });
 test('every crossing has an achievable three-star design, including the heavy delivery', () => {
@@ -253,7 +273,7 @@ test('one bank-to-bank stroke creates a connected deck of discrete standard-leng
   }
 });
 
-test('crossing 7: one stroke picks up all five truss peaks in either direction and carries both loads', () => {
+test('crossing 7: one stroke picks up all five truss peaks in either direction and carries the 4.2-tonne van', () => {
   const level = E.LEVELS[6], guide = E.guide(level);
   const base = guide.filter(e => e.a.y !== 240 || e.b.y !== 240);
   for (const [start, end] of [[320, 640], [640, 320]]) {
@@ -264,7 +284,7 @@ test('crossing 7: one stroke picks up all five truss peaks in either direction a
     const bridge = base.concat(plan.pieces);
     assert.deepEqual(E.usage(bridge), E.usage(guide));
     const sim = run(level, bridge);
-    assert.equal(sim.completed, 2);
+    assert.equal(sim.completed, 1);
     assert.equal(sim.broken, 0);
     assert.equal(E.stars(level, bridge, sim), 3);
   }
@@ -307,7 +327,7 @@ test('retrace fixes the old crossing 7 without silently changing a save or addin
     assert.equal(plan.cost, 0);
     assert.equal(plan.pieces.length, design === old ? 4 : 6);
     const sim = run(level, plan.design);
-    assert.equal(sim.completed, 2);
+    assert.equal(sim.completed, 1);
     assert.equal(sim.broken, 0);
     assert.equal(JSON.stringify(design), saved);
     assert.equal(E.planConnection(level, plan.design, stroke).error, 'duplicate');
@@ -474,8 +494,8 @@ test('all 24 calendar variations have reversible, legal, intact three-star cross
     assert.deepEqual(E.sanitizeDesign(l,d),d);
     const sim=run(l,d);
     assert.equal(E.stars(l,d,sim),3);
-    assert.equal(sim.completed,l.loads.length);
-    assert.equal(sim.peaks.length,l.loads.length);
+    assert.equal(sim.completed,1);
+    assert.deepEqual(sim.loads, [E.LEVELS[l.index].mass]);
     assert.ok(sim.maxStress<1);
   }
   assert.equal(seen.size,24);
@@ -521,6 +541,6 @@ test('static freight, asymmetric axles and crosswind have independent effects in
     assert.ok(variant.edges.some((e,i)=>Math.abs(e.peak-full.edges[i].peak)>.01));
   }
   assert.equal(full.freight.length,3);
-  assert.equal(full.peaks.length,4);
+  assert.deepEqual(full.loads, [13]);
   assert.equal(full.firstBreak,null);
 });

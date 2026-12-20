@@ -325,8 +325,8 @@
         ctx.fillStyle='#fff6df';ctx.fillRect(x-w/2,y-size*.72,w,size*1.44);
         text(label,x,y,size,'#5c523e');
       }
-      if(simulation)car(simulation.car.x,simulation.car.y,simulation.car.angle,simulation.loads[simulation.wave]>=5,simulation.time);
-      else car(level.left-90,E.DECK-13,0,E.testLoads(level)[0]>=5,model.reduced?0:model.time);
+      if(simulation)car(simulation.car.x,simulation.car.y,simulation.car.angle,simulation.level.mass>=5,simulation.time);
+      else car(level.left-90,E.DECK-13,0,level.mass>=5,model.reduced?0:model.time);
       if(level.wind) {
         const gust=simulation?simulation.wind:E.windAt(level,model.reduced?1:model.time);
         const direction=gust<0?-1:1;
