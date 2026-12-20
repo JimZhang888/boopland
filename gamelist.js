@@ -6836,6 +6836,7 @@ window.GAME_LIST = [
     color: "#faf2df",
     cover: "./games/sofa-cats/cover.webp",
     order: 272,
+    compositeScore: 92.5,
     locales: {
       en: { title: "Sofa Cats", description: "Drop cats onto the cushions. Three alike snuggle into one giant fluffball!" },
       ja: { title: "ソファのぽっちゃり猫", description: "指を離して猫を落とそう。同じ猫が3匹くっつくと、大きな猫に！" },
@@ -6855,6 +6856,7 @@ window.GAME_LIST = [
     color: "#faf2df",
     cover: "./games/lotus-splash/cover.webp",
     order: 273,
+    compositeScore: 91.8,
     locales: {
       en: { title: "One More Drop", description: "Top up the dew. Splashes race in four directions to bloom a pond of lilies." },
       ja: { title: "あと一滴", description: "水滴を満たして四方へ飛ばし、池いっぱいに花を咲かせよう。" },
@@ -6874,6 +6876,7 @@ window.GAME_LIST = [
     color: "#faf2df",
     cover: "./games/core-digger/cover.webp",
     order: 274,
+    compositeScore: 90.8,
     locales: {
       en: { title: "Dig to the Core", description: "Follow cracks to veins, buried ruins and tiny creatures sleeping in the soil." },
       ja: { title: "地球の芯まで", description: "ひびをたどって鉱脈や遺跡、眠る小動物を見つけよう。" },
@@ -6893,6 +6896,7 @@ window.GAME_LIST = [
     color: "#faf2df",
     cover: "./games/spore-grove/cover.webp",
     order: 275,
+    compositeScore: 90.8,
     locales: {
       en: { title: "Spore Grove", description: "Plant a mushroom and watch spores fly. Cross colors to discover rare species." },
       ja: { title: "きのこの森", description: "きのこを植えて胞子を飛ばそう。違う色を掛け合わせて新種を発見！" },
@@ -6912,6 +6916,7 @@ window.GAME_LIST = [
     color: "#faf2df",
     cover: "./games/bun-bake/cover.webp",
     order: 276,
+    compositeScore: 92.5,
     locales: {
       en: { title: "Bun Bake", description: "Leave room for dough to rise and merge. Take out a golden batch together!" },
       ja: { title: "パンが焼けたよ", description: "生地がふくらむ場所を残して、きつね色になったらまとめて取り出そう。" },
@@ -6930,6 +6935,7 @@ window.GAME_LIST = [
     cover: "./games/cozy-cat-quilt/cover.webp",
     color: "#fdf1dc",
     searchAliases: ["噗通创意十作"],
+    compositeScore: 91.3,
     locales: {
       en: { title: "Tuck In the Cats", description: "Pull the quilt over tiny tummies and paws. Can you tuck in eight kittens and collect their bedtime photos?" },
       ja: { title: "猫におふとん", description: "ふとんの端を引いて、おなかと足先をぽかぽかに。8匹そろって寝かしつけ、寝顔の写真を集めよう。" },
@@ -6948,6 +6954,7 @@ window.GAME_LIST = [
     cover: "./games/tablecloth-trick/cover-featured.webp",
     color: "#fcf0dd",
     searchAliases: ["噗通创意十作","桌布魔术","Tablecloth Trick"],
+    compositeScore: 93.8,
     locales: {
       en: { title: "Tablecloth Trick", description: "Whisk away the cloth. Keep the cups and cake upright, let the cat sleep and swipe just the jam jar!" },
       ja: { title: "テーブルクロスの達人", description: "布をサッと引いて、カップと３段ケーキを守ろう。猫を起こさずジャムだけ落とせるかな？" },
@@ -6966,6 +6973,7 @@ window.GAME_LIST = [
     cover: "./games/scribble-legs/cover-play.webp",
     color: "#fcf2df",
     searchAliases: ["噗通创意十作"],
+    compositeScore: 94.3,
     locales: {
       en: { title: "Scribble Legs", description: "Draw legs for a little monster. Roll on loops, climb with hooks and race the ghost of your best run." },
       ja: { title: "描いてダッシュ", description: "小さなモンスターに脚を描こう。丸で転がり、かぎで登って、自己ベストの影と競走！" },
@@ -6984,6 +6992,7 @@ window.GAME_LIST = [
     cover: "./games/perspective-snap/cover.webp",
     color: "#fef4e2",
     searchAliases: ["噗通创意十作","错位摄影","拍照","强制透视","Trick Shots"],
+    compositeScore: 92.5,
     locales: {
       en: { title: "Trick Shots", description: "Move the camera and zoom until a kitten bites the sun. Find all 12 shots across six scenes." },
       ja: { title: "トリック写真館", description: "カメラを動かし、ズームを調整して、猫がお日さまをぱくり。6つの景色で12枚の写真を集めよう。" },
@@ -7002,6 +7011,7 @@ window.GAME_LIST = [
     cover: "./games/sweater-unravel/cover.webp",
     color: "#fdedd0",
     searchAliases: ["噗通创意十作","毛线","编织","猫窝","Sweater Unravel"],
+    compositeScore: 92.0,
     locales: {
       en: { title: "Sweater Unravel", description: "Pull loose threads and match yarn colors to knit a cozy bed for a tabby kitten." },
       ja: { title: "セーターほどき", description: "糸の輪を引いてセーターをほどこう。同じ色の毛糸を集めて、子猫のベッドを編もう。" },
@@ -7020,6 +7030,7 @@ window.GAME_LIST = [
     cover: "./games/bear-gold-pan/cover-featured.webp",
     color: "#fcefdb",
     searchAliases: ["噗通创意十作"],
+    compositeScore: 92.0,
     locales: {
       en: { title: "Bear’s Gold Pan", description: "Swirl the sand, tip the pan and see what lies beneath the last layer." },
       ja: { title: "こぐまの砂金探し", description: "くるくる回して砂をほぐし、お皿をそっと傾けよう。最後の砂の下には何があるかな？" },
@@ -7038,6 +7049,7 @@ window.GAME_LIST = [
     cover: "./games/pocket-cosmos/cover.webp",
     color: "#fdefd4",
     searchAliases: ["噗通创意十作"],
+    compositeScore: 95.0,
     locales: {
       en: { title: "Pocket Cosmos", description: "Drag to launch planets around a tiny sun. Watch seas and towns appear, then draw flowers with their orbits." },
       ja: { title: "ポケット宇宙", description: "ドラッグで小さな太陽の周りに星を飛ばそう。海や街が生まれ、星の軌跡が花を描くよ。" },
@@ -7056,6 +7068,7 @@ window.GAME_LIST = [
     cover: "./games/magic-scrapbook/cover-play.webp",
     color: "#fdf1dc",
     searchAliases: ["噗通创意十作"],
+    compositeScore: 93.0,
     locales: {
       en: { title: "Magic Scrapbook", description: "Turn a banana into a boat or move a cloud to let sunshine in. Find new ways to solve 12 cutout puzzles." },
       ja: { title: "魔法の切り貼り帳", description: "バナナを切り抜いて小舟にしたり、雲を動かして花に光を届けたり。全12問、いろんな解き方を試そう。" },
@@ -7074,6 +7087,7 @@ window.GAME_LIST = [
     cover: "./games/paws-and-fish/cover.webp",
     color: "#fbf0dd",
     searchAliases: ["噗通创意十作","双人同屏","Paws & Fish"],
+    compositeScore: 94.3,
     locales: {
       en: { title: "Paws & Fish", description: "Hold to steal the fish, let go to dodge. Challenge a friend on one screen or face nine cats." },
       ja: { title: "ねこのお魚争奪戦", description: "長押しで魚を狙い、離してねこパンチをかわそう。ひとつの画面で友達と対戦、または9匹に挑戦！" },
@@ -7092,6 +7106,7 @@ window.GAME_LIST = [
     cover: "./games/breakfast-echoes/cover.webp",
     color: "#fdeed8",
     searchAliases: ["噗通创意十作","创意十作","Breakfast Echoes","浣熊早餐"],
+    compositeScore: 94.3,
     locales: {
       en: { title: "Breakfast Echoes", description: "Replay ten seconds of cooking. Team up with your raccoon echoes to toast, fry, pack and serve breakfast." },
       ja: { title: "分身モーニング", description: "10秒前の自分が助っ人に。アライグマの分身とトーストや目玉焼きを作って、朝ごはんを届けよう。" },
