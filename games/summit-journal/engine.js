@@ -81,7 +81,18 @@
         if (bridge) side *= -1;
       }
     }
+    // Pick holds with a real two-row landing. Gaps in the ridge still need
+    // a traverse. Mark the inside boot if there's only one reachable side.
+    const starts = [[1,4,7,10,12],[1,3,6,9,12],[1,4,6,8,11],[1,3,5,8,11],[1,4,7,9,12]];
+    const pattern = starts[(index + seed % starts.length) % starts.length];
     for (const h of hands) {
+      const landing = hands.find(a => a.id === 'h' + (h.row + 2));
+      if (h.row && landing && Math.abs(h.x-landing.x)<=72 &&
+          (h.bridge || (h.id[0]==='h' ? pattern.includes(h.row) : !pattern.includes(h.row)))) {
+        h.launch = h.id==='h1' && !index && line==='fern' ? 'R' :
+          Math.abs(h.x-landing.x)>40 ? (landing.x<h.x?'L':'R') : rand()<.5?'L':'R';
+        h.landing = landing.id;
+      }
       if (line === 'glacier' && h.row) h.bonus = (index + h.row + (h.id[0]==='b'?1:0)) % 2 ? 'L' : 'R';
       feet.push({ id: 'f' + h.id + 'L', x: h.x - 30, y: h.y - 76, kind: 'wide', hand: h.id });
       feet.push({ id: 'f' + h.id + 'R', x: h.x + 30, y: h.y - 70,
@@ -109,7 +120,7 @@
       hold: 'h0', foot: 'fh0L', pending: null, stamina: 100, health: 100,
       inventory: copy(PACKS.balanced), warmth: 0, anchor: null,
       elapsed: 0, weatherClock: 0, moves: 0, falls: 0, catches: 0, rests: 0, rescues: 0,
-      collected: [], checkpoint: { pitch: 0, pack: 'balanced', collected: [], weatherClock: 0 },
+      rested: [], start: null, collected: [], checkpoint: { pitch: 0, pack: 'balanced', collected: [], weatherClock: 0 },
       last: 'ready' };
   }
   function weather(s, future = 0) {
@@ -126,16 +137,20 @@
   const isSafe = s => !s.pending && hand(s).kind === 'ledge';
   const active = s => s.phase === 'climbing' && !s.paused;
   const warmthFactor = s => s.warmth > 0 ? .35 : 1;
+  // The planted boot, not an extra button or a timer, unlocks the next reach.
+  const canLaunch = (h, f) => !!h?.launch && f?.hand === h.id && f.id.endsWith(h.launch);
+  const isLeap = (s, id) => hand(s).landing === id && canLaunch(hand(s), foot(s));
+  const par = s => 11 + Math.floor(map(s).hands.filter(h=>h.bridge).length/2);
   function canGrip(s, id) {
     if (!active(s) || s.pending) return false;
     const from = hand(s), to = hand(s, id);
-    return !!to && to.id !== from.id && to.y >= from.y - 94 && distance(from, to) <= reach(s) + 1e-8;
+    return !!to && to.id !== from.id && to.y >= from.y - 94 && (to.row-from.row===2 ? isLeap(s,id) : distance(from, to) <= reach(s) + 1e-8);
   }
   function canStep(s, id, targetId = s.pending) {
     if (!active(s) || !targetId) return false;
     const target = hand(s, targetId), next = foot(s, id), old = foot(s);
     return !!target && !!next && target.y - next.y >= 48 && target.y - next.y <= 100 &&
-      Math.abs(target.x - next.x) <= 76 && distance(old, next) <= footReach(s) + 1e-8;
+      Math.abs(target.x - next.x) <= 76 && distance(old, next) <= (isLeap(s,targetId) ? 163 : footReach(s) + 1e-8);
   }
   const gripCost = (s, id) => {
     const target = hand(s, id); if (!target) return Infinity;
@@ -148,8 +163,9 @@
   };
   const stepCost = (s, id) => {
     const target = foot(s, id); if (!target) return Infinity;
-    const bonus=hand(s,s.pending || target.hand)?.bonus;
-    return Math.max(1,Math.ceil(2 + distance(foot(s), target) / 43 + weight(s) * .12 +
+    const hold=hand(s,s.pending || target.hand), bonus=hold?.bonus;
+    const spring=canLaunch(hold,target) ? 2 : 0;
+    return Math.max(1,spring+Math.ceil(2 + distance(foot(s), target) / 43 + weight(s) * .12 +
       weather(s).cost * .35 * warmthFactor(s) + (target.kind === 'edge' ? s.kit==='boots' ? -1 : 2 : 0)) -
       (bonus && id.endsWith(bonus) ? 4 : 0));
   };
@@ -158,10 +174,24 @@
     if (s.kit==='folio' && protectedByRope({...s,pending:id})) return 0;
     return .22 + (['rain', 'snow'].includes(weather(s).id) ? .1 : 0) + (weight(s) > 10 ? .08 : 0);
   }
+  // Shared by the touch controls, previews and route finder. Prefer a
+  // natural pair, with a neighbouring support only if neither will reach.
+  function supports(s,id) {
+    const pair = ['L','R'].map(side=>foot(s,'f'+id+side)).filter(f=>f && canStep(s,f.id,id));
+    return pair.length ? pair : map(s).feet.filter(f=>canStep(s,f.id,id));
+  }
   function targets(s) {
     const m = map(s);
-    if (s.pending) return m.feet.filter(f => canStep(s, f.id)).map(f => ({ ...f, cost: stepCost(s, f.id) }));
-    return m.hands.filter(h => canGrip(s, h.id)).map(h => ({ ...h, cost: gripCost(s, h.id), risk: risk(s, h.id) }));
+    if (s.pending) return supports(s,s.pending).map(f => ({
+      ...f, cost: stepCost(s,f.id), launch: canLaunch(hand(s,s.pending),f)
+    }));
+    return m.hands.flatMap(h=>{
+      if(!canGrip(s,h.id)) return [];
+      const feet=supports(s,h.id);
+      if(!feet.length)return [];
+      const launch=feet.some(f=>canLaunch(h,f)) ? h.launch : null;
+      return [{...h, launch, cost:gripCost(s,h.id),leap:isLeap(s,h.id),risk:risk(s,h.id)}];
+    });
   }
   const protectedByRope = s => !!s.anchor && distance(hand(s, s.pending || s.hold), hand(s, s.anchor.hold)) <= ROPE;
   function fail(s, code = 'exhausted') {
@@ -186,7 +216,7 @@
   function grip(s, id) {
     if (!canGrip(s, id)) { s.last = s.pending ? 'chooseFoot' : 'outOfReach'; return false; }
     // A geometrically reachable grip is offered only if a foot can support it.
-    if (!map(s).feet.some(f => canStep(s, f.id, id))) { s.last = 'noFoot'; return false; }
+    if (!supports(s,id).length) { s.last = 'noFoot'; return false; }
     const cost = gripCost(s, id), chance = risk(s, id);
     s.pending = id;
     if (!spend(s, cost)) return true;
@@ -205,7 +235,8 @@
     s.last = h.kind === 'ledge' ? 'ledgeReached' : 'moved';
     if (h.reward && !s.collected.includes(key)) {
       s.collected.push(key);
-      if (h.reward !== 'note') s.inventory[h.reward] = Math.min(10, s.inventory[h.reward] + 1);
+      if (h.reward==='note') s.stamina=Math.min(100,s.stamina+24);
+      else s.inventory[h.reward] = Math.min(10, s.inventory[h.reward] + 1);
       s.last = 'found_' + h.reward;
     }
     if (h.id === 'h' + ROWS) {
@@ -218,12 +249,19 @@
     if (!active(s) || !s.pending) return false;
     s.pending = null; s.last = 'cancelled'; return true;
   }
+  // Visiting an old ledge or installing another piton never refills a rest.
+  function recovery(s) {
+    if (s.pending || s.rested.includes(s.hold)) return 0;
+    if (isSafe(s)) return hand(s).reward ? 36 : 28;
+    return s.anchor?.hold === s.hold ? 22 : 0;
+  }
   function rest(s) {
     if (!active(s) || s.pending) { s.last = 'finishStep'; return false; }
-    const tiedHere = s.anchor && s.anchor.hold === s.hold;
-    if (!isSafe(s) && !tiedHere) { s.last = 'needLedge'; return false; }
+    const gain = recovery(s);
+    if (!gain) { s.last = s.rested.includes(s.hold) ? 'spentRest' : 'needLedge'; return false; }
     if (s.stamina >= 100) { s.last = 'fullStamina'; return false; }
-    s.stamina = Math.min(100, s.stamina + (isSafe(s) ? 36 : 22));
+    s.rested.push(s.hold);
+    s.stamina = Math.min(100, s.stamina + gain);
     s.rests++; s.weatherClock += 12; s.last = 'rested'; return true;
   }
   function piton(s) {
@@ -255,22 +293,37 @@
     }
     return true;
   }
+  function rememberStart(s) {
+    s.rested=[];
+    s.start={inventory:copy(s.inventory), health:s.health, warmth:s.warmth, rng:s.rng,
+      weatherClock:s.weatherClock, moves:s.moves, falls:s.falls, rests:s.rests, catches:s.catches};
+  }
+  // Restore only this attempt, including weather and RNG. Repeating an
+  // identical move cannot reroll a fracture or duplicate supplies.
+  function retry(s) {
+    if(!s.start || !['climbing','fallen','won','pitchEnd'].includes(s.phase)) return false;
+    Object.assign(s,copy(s.start),{hold:'h0',foot:'fh0L',pending:null,anchor:null,
+      phase:'climbing',paused:false,stamina:100,rested:[],last:'ready'});
+    s.collected=s.collected.filter(key=>!key.startsWith(s.pitch+':'));
+    return true;
+  }
   function leaveCamp(s, pack = 'balanced', kit = s.kit) {
     if (s.phase !== 'camp' || !validPack(pack) || !KITS.includes(kit)) return false;
     s.kit = kit;
     s.inventory = copy(PACKS[pack]); s.health = 100; s.stamina = 100; s.warmth = 0;
     s.checkpoint = { pitch: s.pitch, pack, collected: [...s.collected], weatherClock: s.weatherClock };
-    s.phase = 'climbing'; s.paused = false; s.last = 'ready'; return true;
+    s.phase = 'climbing'; s.paused = false; s.last = 'ready'; rememberStart(s); return true;
   }
   function nextPitch(s) {
     if (s.phase !== 'pitchEnd') return false;
     s.pitch++; s.hold = 'h0'; s.foot = 'fh0L'; s.pending = null; s.anchor = null;
-    s.stamina = Math.min(100, s.stamina + 18); s.health = Math.min(100, s.health + 4);
+    s.stamina = 100; s.rested = []; s.start = null; s.health = Math.min(100, s.health + 4);
     s.phase = s.pitch % 5 === 0 ? 'camp' : 'climbing';
     if (s.phase === 'camp') {
       s.stamina = 100; s.health = 100; s.warmth = 0;
       s.checkpoint = { pitch: s.pitch, pack: s.checkpoint.pack, collected: [...s.collected], weatherClock: s.weatherClock };
     }
+    if(s.phase==='climbing') rememberStart(s);
     s.last = s.phase === 'camp' ? 'campReached' : 'ready'; return true;
   }
   function rescue(s) {
@@ -279,35 +332,38 @@
     s.pitch = cp.pitch; s.phase = 'camp'; s.paused = false;
     s.hold = 'h0'; s.foot = 'fh0L'; s.pending = null; s.anchor = null;
     s.stamina = 100; s.health = 100; s.warmth = 0; s.inventory = copy(PACKS[cp.pack]);
+    s.rested=[]; s.start=null;
     s.collected = cp.collected; s.weatherClock = cp.weatherClock; s.rescues++; s.last = 'rescued';
     return true;
   }
   function pause(s, value = true) { s.paused = !!value; return s.paused; }
-  // Shortest safe ascent under the current forecast. The hint is recomputed
-  // after every choice, including a sideways or returning move.
-  function guide(s) {
-    const m=map(s), start={...s,paused:false}, queue=[{at:start,path:[]}], seen=new Set();
-    if (s.phase!=='climbing') return [];
-    for (let i=0;i<queue.length;i++) {
-      const {at,path}=queue[i], key=at.hold+':'+at.foot;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      if (at.hold==='h'+ROWS) return path;
-      const from=hand(at), oldFoot=foot(at), range=reach(at), limit=footReach(at);
+  // Both forecasts use actual legal stances. All edge weights stay positive,
+  // so revisiting a cache cannot profit the search. Re-plan after each action.
+  function guide(s, supplies=false) {
+    if(s.phase!=='climbing') return [];
+    const todo=[{at:{...s,paused:false},path:[],cost:0}];
+    const best=new Map();
+    while(todo.length) {
+      todo.sort((a,b)=>b.cost-a.cost);
+      const {at,path,cost,key}=todo.pop();
+      if(at.hold==='h'+ROWS) return path;
+      if(cost>(best.get(key)??Infinity)) continue;
       const options=at.pending ? [hand(at,at.pending)] :
-        m.hands.filter(h=>h!==from && h.y>=from.y-94 && distance(from,h)<=range && !risk(at,h.id)).sort((a,b)=>
-          b.row-a.row || Number(!!b.bridge)-Number(!!a.bridge) ||
-          Number(a.id[0]==='b')-Number(b.id[0]==='b'));
+        map(at).hands.filter(h=>canGrip(at,h.id) && !risk(at,h.id));
       for (const h of options) {
         const held={...at,pending:h.id};
-        const feet=m.feet.filter(f=>h.y-f.y>=48 && h.y-f.y<=100 && Math.abs(h.x-f.x)<=76 &&
-          distance(oldFoot,f)<=(at.pending?limit:116-weight(at)*.65));
-        const natural=feet.filter(f=>f.hand===h.id);
-        const choices=(natural.length?natural:feet).sort((a,b)=>stepCost(held,a.id)-stepCost(held,b.id));
-        for (const f of choices) {
-          const cost=(at.pending?0:gripCost(at,h.id))+stepCost(held,f.id);
-          queue.push({at:{...at,hold:h.id,foot:f.id,pending:null},
-            path:[...path,{hold:h.id,foot:f.id,cost}]});
+        const grip=at.pending?0:gripCost(at,h.id);
+        const fresh=h.kind==='ledge' && !s.rested.includes(h.id);
+        const cache=h.reward && !s.collected.includes(s.pitch+':'+h.id);
+        for (const f of supports(at,h.id)) {
+          const effort=grip+stepCost(held,f.id);
+          const weight=supplies ? Math.max(1,effort-(fresh?7:0)-(cache?12:0)) : 1000+effort;
+          const total=cost+weight;
+          const dest=h.id+':'+f.id;
+          if(total>=(best.get(dest)??Infinity))continue;
+          best.set(dest,total);
+          todo.push({at:{...at,hold:h.id,foot:f.id,pending:null},cost:total,key:dest,
+            path:[...path,{hold:h.id,foot:f.id,cost:effort}]});
         }
       }
     }
@@ -335,7 +391,7 @@
       const m = map(s), h = id => m.hands.find(x => x.id === id), f = id => m.feet.find(x => x.id === id);
       const stance = (hi, fi) => h(hi) && f(fi) && h(hi).y - f(fi).y >= 48 && h(hi).y - f(fi).y <= 100 && Math.abs(h(hi).x - f(fi).x) <= 76;
       if (!stance(s.hold, s.foot)) return null;
-      if (s.pending !== null && (!h(s.pending) || s.pending === s.hold || distance(h(s.hold), h(s.pending)) > 126)) return null;
+      if (s.pending !== null && (!h(s.pending) || s.pending === s.hold || (distance(h(s.hold), h(s.pending)) > 126 && !isLeap(s,s.pending)))) return null;
       if (s.anchor !== null && (!s.anchor || !stance(s.anchor.hold, s.anchor.foot))) return null;
       const validCollected = (keys, maxPitch) => Array.isArray(keys) && keys.length <= 80 && new Set(keys).size === keys.length && keys.every(key => {
         if (typeof key !== 'string' || !/^\d{1,2}:b[2589]$/.test(key)) return false;
@@ -353,8 +409,22 @@
       if (s.phase === 'pitchEnd' && (s.hold !== 'h' + ROWS || s.pitch === length(s)-1 || s.pending)) return null;
       if (s.phase === 'won' && (s.pitch !== length(s)-1 || s.hold !== 'h' + ROWS || s.pending)) return null;
       if (s.phase !== 'climbing' && s.pending) return null;
+      const rested=Object.hasOwn(s,'rested') ? s.rested : [];
+      if (!Array.isArray(rested) || rested.length>m.hands.length ||
+          rested.some(id=>!h(id)) || new Set(rested).size!==rested.length) return null;
+      const start=s.start;
+      if(start!=null && (s.phase==='camp' || !start.inventory ||
+          !Object.keys(PACKS.balanced).every(k=>integer(start.inventory[k],0,10)) ||
+          !number(start.health,1,100) || !number(start.warmth,0,100) ||
+          !number(start.weatherClock,cp.weatherClock,s.weatherClock) || !integer(start.rng,1,4294967295) ||
+          !['moves','rests','catches','falls'].every(k=>integer(start[k],0,s[k])))) return null;
       const clean = newGame(s.seed,s.line); clean.kit = s.kit;
       for (const k of ['rng', 'pitch', 'phase', 'paused', 'hold', 'foot', 'pending', 'stamina', 'health', 'warmth', 'elapsed', 'weatherClock', 'moves', 'falls', 'catches', 'rests', 'rescues']) clean[k] = s[k];
+      clean.rested=[...rested];
+      if(start) {
+        clean.start={inventory:{food:start.inventory.food,tea:start.inventory.tea,pitons:start.inventory.pitons}};
+        for(const k of ['health','warmth','rng','weatherClock','moves','rests','catches','falls']) clean.start[k]=start[k];
+      }
       clean.inventory = { food: s.inventory.food, tea: s.inventory.tea, pitons: s.inventory.pitons };
       clean.anchor = s.anchor ? { hold: s.anchor.hold, foot: s.anchor.foot } : null;
       clean.collected = [...s.collected]; clean.checkpoint = copy(cp); clean.last = 'loaded';
@@ -364,6 +434,6 @@
   return Object.freeze({ VERSION, PITCHES, ROWS, SPACING, ROPE, PACKS, WEATHER, makePitch, newGame, map,
     LINES:Object.freeze(LINES), KITS:Object.freeze(KITS), length, terrain, indexOf,
     hand, foot, region, weight, reach, footReach, weather, isSafe, canGrip, canStep, gripCost, stepCost,
-    risk, targets, protectedByRope, grip, step, cancel, rest, piton, consume, tick, leaveCamp, nextPitch,
+    risk, targets, protectedByRope, recovery, retry, isLeap, par, supports, grip, step, cancel, rest, piton, consume, tick, leaveCamp, nextPitch,
     rescue, pause, notes, serialize, load, distance, guide });
 });

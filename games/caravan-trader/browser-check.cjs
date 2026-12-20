@@ -31,10 +31,10 @@ async function run() {
   }
   const evaluate = async expression => { const r = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.text + ': ' + r.exceptionDetails.exception?.description); return r.result.value; };
   const click = async (selector, touch = false) => {
-    const box = await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled)throw Error('Unavailable button: '+${JSON.stringify(selector)}); const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+    const box = await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled||!e.getClientRects().length)throw Error('Unavailable button: '+${JSON.stringify(selector)}); const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
     if (touch) { await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x, y: box.y }] }); await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
     else { await call('Input.dispatchMouseEvent', { type: 'mousePressed', x: box.x, y: box.y, button: 'left', clickCount: 1 }); await call('Input.dispatchMouseEvent', { type: 'mouseReleased', x: box.x, y: box.y, button: 'left', clickCount: 1 }); }
-    await delay(30);
+    await delay(38);
   };
   const navigate = async url => {
     await call('Page.navigate', { url });
@@ -59,28 +59,49 @@ async function run() {
     socket.addEventListener('message', event => {
       const message = JSON.parse(event.data);
       if (message.id && pending.has(message.id)) { const p = pending.get(message.id); pending.delete(message.id); if (message.error) p.reject(new Error(message.error.message)); else p.resolve(message.result); }
+      if(message.method==='Network.loadingFailed' && !message.params.canceled)errors.push(message.params.errorText+' '+message.params.type);
       if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
     });
     const target = await call('Target.createTarget', { url: 'about:blank' }, false); session = (await call('Target.attachToTarget', { targetId: target.targetId, flatten: true }, false)).sessionId;
-    await call('Page.enable'); await call('Runtime.enable'); const browserInfo=await call('Browser.getVersion',{},false);await resize(1280, 720); await navigate(base + '?lang=zh-CN');
+    await call('Network.enable'); await call('Page.enable'); await call('Runtime.enable'); const browserInfo=await call('Browser.getVersion',{},false);await resize(1280, 720); await navigate(base + '?lang=zh-CN');
     await evaluate('localStorage.clear()'); await navigate(base + '?lang=zh-CN');
-    assert.equal(await evaluate('document.getElementById("dialog").open'), true);
+    assert.equal(await evaluate('document.getElementById("dialog").open'), false);
     await evaluate('Promise.all(Array.from(document.images, image => image.decode())).then(() => true)');
     await screenshot('desktop-start');
-    await click('.modal-buttons .primary'); const first = await saveState(); assert.equal(first.turn, 0); assert.equal(first.cash, 1200); checks.push('New game via actual mouse input');
+    const open = await saveState();
+    assert.equal(open.mode,'charter');
+    await click('#buy');
+    assert.equal((await saveState()).cargo[2],20);
+    await click('#quick-go');
+    const landing = await saveState();
+    assert.equal(landing.city,1);
+    assert.equal(landing.turn,1);
+    assert.equal(await evaluate('Number(document.getElementById("quantity").textContent)'),landing.cargo[2]);
+    await click('#sell');
+    assert.equal((await saveState()).cargo[2],0);
+    checks.push('Direct entry, first purchase, departure, automatic arrival quantity and sale in three clicks');
+    await inject(E.act(E.create({seed:27}),{type:'buy',good:2,qty:20}).state);
+    assert.equal(await evaluate('document.querySelector("#quick-go.primary").hidden'),false);
+    await click('#quick-go');await click('#sell');
+    assert.equal((await saveState()).cash,1449);
+    assert.ok(await evaluate('document.getElementById("message").textContent.includes("249")'));
+    checks.push('Reload with a fresh purchase suggests travel and computes actual first-trip profit');
+    await click('#new');await click('[data-mode="guild"]');await click('.modal-buttons .primary');
+    assert.equal((await saveState()).mode,'guild');
+    await click('#new');await click('[data-mode="charter"]');await click('.modal-buttons .primary'); const first = await saveState(); assert.equal(first.turn, 0); assert.equal(first.cash, 1200); checks.push('New game via actual mouse input');
     assert.equal(await evaluate('document.querySelectorAll(".specialty-badge").length'),2);
     assert.equal(await evaluate('document.querySelectorAll(".good-prices strong").length'),12);
     await click('#plan-route'); assert.equal(await evaluate('document.getElementById("map").hidden'),false);
     const initialRoute=await evaluate('document.getElementById("route-line").getAttribute("d")');
     await click('[data-city="2"]');assert.notEqual(await evaluate('document.getElementById("route-line").getAttribute("d")'),initialRoute);
-    assert.equal(await evaluate('document.getElementById("destination-scene").getAttribute("src")'), './assets/landscapes/pine.webp');
+    assert.equal(await evaluate('document.querySelector(".map-city.selected img").getAttribute("src")'), './assets/journal/pine.webp');
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.map-city img'), img => img.getAttribute('src'))`),
       E.CITIES.map(name => './assets/journal/' + name + '.webp'));
     assert.deepEqual(await saveState(),first);await click('[data-view="market"]');
     checks.push('Specialties and separate buy/sell quotes; route shortcut and route line update without consuming a turn');
-    await click('[data-good="2"]'); await click('#buy'); const bought = await saveState(); assert.equal(bought.cargo[2], 5); assert.ok(bought.cash < first.cash);
+    await click('[data-good="2"]'); await click('#buy'); const bought = await saveState(); assert.equal(bought.cargo[2], 20); assert.ok(bought.cash < first.cash);
     assert.ok(await evaluate('parseFloat(document.getElementById("cargo-meter").style.width)>0'));
-    assert.equal(await evaluate('document.getElementById("journey-feedback").hidden'),false);
+    assert.ok(await evaluate('document.getElementById("quick-go").classList.contains("primary")'));
     await click('[data-view="map"]'); await click('[data-city="1"]'); await click('[data-style="careful"]'); await click('#risk'); assert.equal(await evaluate('document.querySelectorAll(".risk-row").length'), 6); await click('#dialog-back');
     await click('#travel'); const arrived = await saveState(); assert.equal(arrived.city, 1); assert.equal(arrived.turn, 1); await click('#max-sell'); await click('#sell'); assert.ok((await saveState()).cargo[2] < arrived.cargo[2]); checks.push('Buy, route selection, risk preview, travel and sell');
     await click('[data-view="caravan"]'); await click('[data-service="upgrades"]'); await click('[data-upgrade="guard"]'); assert.equal((await saveState()).upgrades.guard, 1); checks.push('Paid caravan upgrade');
@@ -151,13 +172,13 @@ async function run() {
               }
             }
           };
-          check(document.querySelector('.city-copy'), '#season, #city-name, #city-specialty');
+          check(document.querySelector('.city-copy'), '#season, #city-name');
           check(document.getElementById('trade-hint'), 'span');
           for (const card of document.querySelectorAll('.good')) {
             check(card, '.good-name, .good-prices, .good-stock, .specialty-badge');
           }
           const market = document.getElementById('market');
-          if (!inside(document.getElementById('sell').getBoundingClientRect(), market.getBoundingClientRect())) {
+          if (!inside(document.getElementById('buy').getBoundingClientRect(), market.getBoundingClientRect())) {
             issues.push('trade controls below the fold');
           }
           if (innerWidth === 393 && document.documentElement.lang === 'zh-CN' &&
@@ -177,7 +198,7 @@ async function run() {
         await click('#dialog-back', true);
         await click('[data-good="5"]', true);
         await click('#buy', true);
-        assert.equal((await saveState()).cargo[5], 5);
+        assert.ok((await saveState()).cargo[5] > 0);
         await call('Emulation.setTouchEmulationEnabled', { enabled: false });
       }
     }
@@ -189,9 +210,9 @@ async function run() {
     await call('Emulation.setTouchEmulationEnabled', { enabled: true });
     await click('[data-good="0"]', true);
     await evaluate('document.getElementById("buy").scrollIntoView({ block: "nearest" })');
-    assert.ok(await evaluate('document.getElementById("market").scrollTop > 0 && window.scrollY === 0'));
+    assert.ok(await evaluate('document.getElementById("buy").getBoundingClientRect().bottom<=innerHeight && window.scrollY === 0'));
     await click('#buy', true);
-    assert.equal((await saveState()).cargo[0], 5);
+    assert.ok((await saveState()).cargo[0] > 0);
     await call('Emulation.setTouchEmulationEnabled', { enabled: false });
     checks.push('Extra-short mobile viewport scrolls within the market and keeps touch trading available');
     await resize(1280,720);
@@ -199,20 +220,49 @@ async function run() {
       const scenic=E.create({seed:27});scenic.city=city;scenic.visited[city]=true;
       await inject(scenic);await delay(500);
       assert.equal(await evaluate(`(async () => {
-        const scene = document.getElementById('city-scene');
+        const scene = document.querySelector('#town-mark img');
         await scene.decode();
         return scene.getAttribute('src');
-      })()`), './assets/landscapes/' + E.CITIES[city] + '.webp');
-      assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#city-specialty img'), img => img.getAttribute('src'))`),
+      })()`), './assets/journal/' + E.CITIES[city] + '.webp');
+      assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.good:has(.specialty-badge) img'), img => img.getAttribute('src'))`),
         E.GOODS.filter((_, g) => E.FACTORS[city][g] < .9).map(good => './assets/' + good + '.webp'));
-      assert.ok((await evaluate('document.getElementById("city-story").textContent')).length>3);
+      assert.ok((await evaluate('document.getElementById("city-name").textContent')).length>0);
       await screenshot('art-city-'+E.CITIES[city]);
     }
-    const orderPreview=E.create({seed:27});await inject(orderPreview);await click('[data-view="caravan"]');
+    const orderPreview = E.create({seed:27});await inject(orderPreview);await click('[data-view="caravan"]');
     const remoteOrder=orderPreview.orders.find(order=>order.city!==orderPreview.city);
-    await click('[data-order="'+remoteOrder.id+'"] + .order-route');
+    await click('[data-prepare="'+remoteOrder.id+'"]');
+    assert.equal(await evaluate('Number(document.getElementById("quantity").textContent)'),remoteOrder.qty);
+    assert.equal(await evaluate('Number(document.querySelector(".good[aria-pressed=true]").dataset.good)'),remoteOrder.good);
+    assert.deepEqual(await saveState(), orderPreview);
+    await click('[data-view="caravan"]');
+    await click('[data-order-route="'+remoteOrder.id+'"]');
     assert.equal(await evaluate('document.getElementById("destination").textContent'),require('./locales.js').dictionaries['zh-CN'][E.CITIES[remoteOrder.city]]);
     assert.deepEqual(await saveState(),orderPreview);
+    const partial=E.create({seed:27});
+    partial.delivered=2;
+    partial.cargo[0]=3;
+    await inject(partial);
+    await click('[data-view="caravan"]');
+    await click('[data-prepare="1"]');
+    assert.equal(await evaluate('Number(document.getElementById("quantity").textContent)'),10);
+    await click('#buy');
+    assert.equal((await saveState()).cargo[0],13);
+    await click('#quick-go');
+    assert.equal((await saveState()).city,2);
+    await click('#quick-go');
+    assert.equal((await saveState()).delivered,3);
+    assert.equal(await evaluate('document.getElementById("dialog").dataset.kind'),'relay');
+    await click('.modal-buttons .primary');
+    const freight=await saveState();
+    assert.equal(freight.relay.accepted,true);
+    await click('#travel');
+    const paid=await saveState();
+    assert.equal(paid.city,freight.relay.city);
+    assert.equal(paid.relay.leg,2);
+    await click('#dialog-back');
+    checks.push('Buy only missing crates, travel and deliver in the market, load relay freight and receive the second offer');
+    await inject(orderPreview);
     await click('[data-view="caravan"]');await screenshot('desktop-orders');
     await click('[data-service="upgrades"]');await screenshot('desktop-upgrades');
     await click('#goal');assert.equal(await evaluate('document.querySelectorAll(".goal-row").length'),3);await screenshot('desktop-goals');await click('#dialog-back');
@@ -233,7 +283,7 @@ async function run() {
     await inject(end); await click('#goal'); await click('#dialog-body .primary'); assert.equal((await saveState()).status,'lost'); await screenshot('loss'); await click('#dialog-body .primary'); assert.equal((await saveState()).mode,'free'); await click('[data-view="caravan"]'); await click('#work'); assert.equal((await saveState()).turn,41); checks.push('Final settlement, loss and free continuation via UI');
     end.cash=14000;end.delivered=3;end.visited.fill(true);await inject(end);await click('#goal');await click('#dialog-body .primary');assert.equal((await saveState()).status,'won');await screenshot('win');await click('#dialog-body .modal-buttons button:nth-child(2)');assert.equal((await saveState()).turn,0);assert.equal((await saveState()).cash,1200);checks.push('Winning settlement and same-seed restart via UI');
     await evaluate(`localStorage.setItem(${JSON.stringify(KEY)},'{broken')`);await navigate(base+'?lang=fr');assert.equal(await evaluate('document.getElementById("dialog").open'),true);await click('.modal-buttons .primary');assert.equal((await saveState()).cash,1200);checks.push('Corrupt autosave recovers to playable start');
-    await call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("Blocked","SecurityError")}})'});await navigate(base+'?lang=de');await click('.modal-buttons .primary');await click('#buy');assert.ok((await evaluate('document.getElementById("selected-held").textContent')).includes('5'));assert.ok((await evaluate('document.getElementById("save-label").textContent')).includes('nicht verfügbar'));checks.push('Blocked localStorage still permits buying');
+    await call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("Blocked","SecurityError")}})'});await navigate(base+'?lang=de');await click('#buy');assert.ok((await evaluate('document.getElementById("selected-held").textContent')).includes('20'));assert.ok((await evaluate('document.getElementById("save-label").textContent')).includes('nicht verfügbar'));checks.push('Blocked localStorage still permits buying');
     assert.equal(errors.length,0,errors.join('\n'));
     const report = { browser:path.basename(executable), version:browserInfo.product, headless:true, protocol:'file://', viewports:sizes, languages:langs, checks, consoleErrors:errors, layoutFailures:failures, passed:failures.length===0 };
     fs.writeFileSync(path.join(OUT,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

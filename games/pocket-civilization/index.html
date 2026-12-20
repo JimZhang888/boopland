@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pocketCiv.pageTitle">袖珍文明 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="7"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="atelier.css?v=c2d4797789fe">
   <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="style.css?v=folio1">
+  <link rel="stylesheet" href="atelier.css?v=folio1">
   <main class="game-shell">
     <header class="topbar">
-      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
+      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">←</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
       <div class="brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
         <path fill="#f4e4b9" d="m3 12 10-4 13 4 10-4 1 25-11 4-13-4-10 4Z"/>
         <path fill="none" stroke="#b6a482" d="m13 9 .4 23m12-19 .6 23"/>
@@ -22,12 +22,7 @@
         <path fill="#b96e4f" d="M27 9c.2-6-10-8-12-2-1 4 2 7 5 11 3-3 6-6 7-9Z"/>
         <circle cx="21" cy="8" r="2" fill="#fff3d7" stroke="none"/>
       </svg><h1 data-i18n="pocketCiv.title">袖珍文明</h1></div>
-      <button id="policy" class="policy-button"></button>
-      <button id="help" class="icon-button" data-i18n-label="pocketCiv.help" data-i18n-title="pocketCiv.help">?</button>
-      <button id="menu" class="icon-button" data-i18n-label="pocketCiv.menu" data-i18n-title="pocketCiv.menu">☰</button>
-    </header>
-    <section class="hud" data-i18n-label="pocketCiv.empire">
-      <div class="stats">
+      <div class="stats" data-i18n-label="pocketCiv.empire">
         <strong id="round"></strong>
         <span id="gold">
           <svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#92774d" stroke-width="1.3" stroke-linejoin="round">
@@ -41,44 +36,58 @@
             <path d="M12 7v13M5 9q3 0 5 2m4 0q2-2 5-2m-14 4q3 0 5 2m4 0q2-2 5-2" fill="none"/>
           </svg><span class="resource-label" data-i18n="pocketCiv.science">科研</span><b class="resource-value"></b><small class="resource-rate"></small>
         </span>
-        <button id="empire" class="stat-button"></button>
+        <button id="empire" class="stat-button">
+          <svg viewBox="0 0 24 24" class="resource-icon" aria-hidden="true" fill="#fff2d6" stroke="#85674c" stroke-width="1.4" stroke-linejoin="round"><path d="M4 10h16v10H4z"/><path fill="#dc916b" d="M2 11q4-5 10-8 7 4 10 8l-3 1-7-5-7 5z"/><path d="M10 20v-4a2 2 0 1 1 4 0v4" fill="#bb875d"/></svg>
+          <span></span>
+        </button>
       </div>
-      <button id="research" class="research-strip"><span aria-hidden="true">✧</span><span id="research-name"></span><span class="meter" aria-hidden="true"><span id="research-fill"></span></span><span aria-hidden="true">↗</span></button>
-    </section>
+      <button id="help" class="icon-button" data-i18n-label="pocketCiv.help" data-i18n-title="pocketCiv.help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.3-2 2.4M12 16.6v.1"/></svg>
+      </button>
+      <button id="menu" class="icon-button" data-i18n-label="pocketCiv.menu" data-i18n-title="pocketCiv.menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.2 20 6M4 12h15.5M3.5 18l16.5-.3"/></svg>
+      </button>
+    </header>
     <section class="workspace">
       <div class="map-wrap paper-panel">
-        <div class="atlas-heading"><span><strong data-i18n="pocketCiv.atlas">岛屿手记</strong><small id="map-scenario"></small></span><span id="explored"></span></div>
-        <div class="tip-strip"><span aria-hidden="true">✎</span><p id="tip"></p></div>
+        <div class="atlas-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 21 .5-18q3.5-2 7 0t7 .1v10q-3 2-7-.2t-7 .1" fill="#a5bc87" stroke="#5a7458" stroke-width="1.5"/></svg>
+          <strong id="map-scenario"></strong>
+          <span id="explored"></span>
+          <button id="zoom" class="icon-button" aria-controls="map" aria-pressed="false" data-i18n-label="pocketCiv.zoom" data-i18n-title="pocketCiv.zoom">＋</button>
+        </div>
         <div class="map-stage" id="map-stage">
           <canvas id="map" tabindex="0" role="application" data-i18n-label="pocketCiv.mapLabel" aria-describedby="map-keys"></canvas>
-          <button id="zoom" class="icon-button zoom-button" aria-controls="map" aria-pressed="false" data-i18n-label="pocketCiv.zoom" data-i18n-title="pocketCiv.zoom">＋</button>
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
         </div>
+      </div>
+      <div class="strategy">
+        <button id="research" class="research-strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6dda1" stroke="#987339" stroke-linejoin="round" d="M11.5 2q1.5 8 9 10-7 1-9 10-1.5-8.5-9-10 8-2 9-10z"/><path d="M19 2v6m-3-3h6" fill="none" stroke="#987339"/></svg><span id="research-name"></span><span class="meter" aria-hidden="true"><span id="research-fill"></span></span></button>
+        <button id="policy" class="policy-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18Q1 6 21 3q0 19-17 15z" fill="#b4c997" stroke="#627c4c" stroke-width="1.4"/><path stroke="#627c4c" fill="none" stroke-width="1.4" d="M2 22Q7 14 16 9m-6 4 1-4m-3 7 7-1"/></svg><span></span></button>
       </div>
       <aside class="inspector paper-panel" data-i18n-label="pocketCiv.inspect">
         <div id="selection-art" class="selection-art" aria-hidden="true"></div>
         <div id="selection-head" class="selection-head"></div>
         <p id="selection-meta" class="selection-meta"></p>
         <p id="selection-info" class="selection-info"></p>
-        <div id="selection-actions" class="actions"></div>
         <p id="selection-hint" class="selection-hint"></p>
-        <div id="turn-agenda" class="turn-agenda"></div>
-        <div class="goal-note"><div id="goal-tracks"></div><p id="goal-note" class="sr-only"></p></div>
+        <div id="selection-actions" class="actions"></div>
       </aside>
+      <div id="guide" aria-live="polite"></div>
     </section>
     <footer class="controls">
-      <button id="undo" class="icon-button" data-i18n-label="pocketCiv.undo" data-i18n-title="pocketCiv.undo">↶</button>
-      <button id="next-unit" class="next-button"><span aria-hidden="true">♙</span><span data-i18n="pocketCiv.nextUnit">下个单位</span></button>
-      <button id="agenda" class="agenda-button"></button>
+      <button id="undo" class="icon-button" data-i18n-label="pocketCiv.undo" data-i18n-title="pocketCiv.undo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 6t-7 6" transform="translate(0 -1)"/></svg></button>
+      <button id="next-unit" class="next-button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21q0-7 7-7t7 7zM18 8l4 4-4 4"/></svg><span></span></button>
+      <button id="agenda" class="agenda-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 2 2 3-4M11 6h10M3 13l2 2 3-4m3 2h10M3 20h5m3 0h10"/></svg><span></span></button>
       <span id="save-status" class="save-status"></span>
-      <button id="end-turn" class="primary"><span data-i18n="pocketCiv.endTurn">结束回合</span><span aria-hidden="true"> →</span></button>
+      <button id="end-turn"><span data-i18n="pocketCiv.endTurn">结束回合</span><span aria-hidden="true"> →</span></button>
     </footer>
     <p id="map-keys" class="sr-only" data-i18n="pocketCiv.mapKeys"></p>
-    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
     <div id="screen-status" class="sr-only" role="status" aria-live="polite"></div>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <header class="dialog-head">
-      <a class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↶</a>
+      <a class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←<span class="back-text" data-i18n="common.back">返回大厅</span></a>
       <h2 id="dialog-title" tabindex="-1" autofocus></h2>
       <button id="dialog-close" class="icon-button" data-i18n-label="pocketCiv.close">×</button>
     </header>
@@ -88,8 +97,9 @@
   <script src="../../i18n.js"></script>
   <script src="locales.js"></script>
   <script src="locales-west.js"></script>
-  <script src="engine.js?v=c4c1dc33d874"></script>
-  <script src="art.js"></script>
-  <script src="game.js?v=65b30e6a72f8"></script>
+  <script src="engine.js?v=folio1"></script>
+  <script src="guide.js?v=folio1"></script>
+  <script src="art.js?v=folio1"></script>
+  <script src="game.js?v=folio1"></script>
 </body>
 </html>

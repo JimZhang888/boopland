@@ -190,14 +190,23 @@ test('actual visible controls complete all twenty pitches, camps, victory and re
   const { context, page, errors } = await open({ width: 1280, height: 720 }, 'zh-CN');
   await start(page); const seed = (await state(page)).seed; let camps = 1;
   for (let pitch = 0; pitch < 20; pitch++) {
-    for (let row = 1; row <= E.ROWS; row++) {
+    for (let i=0;i<22;i++) {
       let s = await state(page);
-      if ([0,3,6,10].includes(+s.hold.slice(1)) && s.hold[0] === 'h') {
-        while (s.stamina < 99.9) { await page.locator('#restButton').click(); s = await state(page); }
+      if(s.phase!=='climbing')break;
+      if(E.recovery(s) && s.stamina<98) await page.locator('#restButton').click();
+      s=await state(page);
+      if(s.stamina<34){
+        if(s.inventory.tea)await page.locator('#teaButton').click();
+        else if(s.inventory.food)await page.locator('#foodButton').click();
+        else {await page.locator('#pitonButton').click();await page.locator('#restButton').click();}
       }
-      if (s.stamina < 35 && s.inventory.food) await page.locator('#foodButton').click();
-      await move(page, 'h' + row);
-      assert.equal((await state(page)).moves, pitch * E.ROWS + row);
+      s=await state(page);
+      const g=E.guide(s)[0];
+      assert.ok(g);
+      await page.locator('[data-target="'+g.hold+'"]').click();
+      const foot=E.guide(await state(page))[0].foot;
+      await page.locator('[data-target="'+foot+'"]').click();
+      assert.equal((await state(page)).moves,s.moves+1);
     }
     if (pitch === 19) break;
     assert.equal((await state(page)).phase, 'pitchEnd');
@@ -211,7 +220,7 @@ test('actual visible controls complete all twenty pitches, camps, victory and re
       await page.screenshot({ path: path.join(shots, `region-${camps}.png`) });
     }
   }
-  const won = await state(page); assert.equal(won.phase, 'won'); assert.equal(won.moves, 280); assert.equal(camps, 4);
+  const won = await state(page); assert.equal(won.phase, 'won'); assert.ok(won.moves<260 && won.moves>=140); assert.equal(camps, 4);
   assert.equal(await page.locator('#dialogTitle').innerText(), dictionaries['zh-CN'].wonTitle);
   await page.screenshot({ path: path.join(shots, 'victory.png') });
   await page.locator('[data-action="restart"]').click(); await page.locator('[data-action="restart"]').click();
@@ -254,4 +263,48 @@ test('static HTTP in a subdirectory resolves scripts, styles, cover and language
     assert.equal(await page.locator('.dialog-cover').count(), 1);
     assert.deepEqual(errors, []);
   } finally { await context.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+
+test('touch: arrow boot, leap preview, descent switch, rest, reload and retry',async()=>{
+  const {page,context,errors}=await open({width:320,height:568});
+  try {
+    await start(page);
+    await page.locator('[data-target=h1]').tap();
+    await page.locator('.spring').tap();
+    assert.equal((await state(page)).foot,'fh1R');
+    await page.locator('#descent').tap();
+    assert.equal(await page.locator('[data-target=h0]').count(),1);
+    await page.locator('#descent').tap();
+    await page.locator('.leap').tap();await page.reload();
+    await page.locator('[data-action=saved]').tap();
+    assert.equal((await state(page)).pending,'h3');
+    await page.locator('.foot').first().tap();
+    await page.locator('#restButton').tap();
+    assert.equal(await page.locator('#restButton').isDisabled(),true);
+    await page.locator('#pauseButton').tap();await page.locator('[data-action=retryPitch]').tap();
+    assert.equal((await state(page)).moves,0);assert.deepEqual((await state(page)).rested,[]);
+    assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+});
+
+
+test('cache hints highlight available hand and boot; retry restores the entire attempt',async()=>{
+  const {page,context,errors}=await open({width:390,height:844},'zh-CN',{},E.serialize(startedAtShelf()));
+  function startedAtShelf(){const s=E.newGame(17423);E.leaveCamp(s);return s;}
+  try{
+    await page.locator('[data-action=saved]').tap();
+    await page.locator('#hintButton').tap();
+    await page.locator('[data-action=viaCache]').tap();
+    assert.ok((await page.locator('.route-forecast').innerText()).includes('3 处'));
+    await page.locator('[data-action=trace]').tap();
+    for(let i=0;i<4;i++)await page.locator('.marked').tap();
+    assert.equal((await state(page)).hold,'b2');
+    assert.equal((await state(page)).inventory.food,5);
+    await page.locator('#pauseButton').tap();
+    await page.locator('[data-action=retryPitch]').tap();
+    assert.equal((await state(page)).inventory.food,4);
+    assert.deepEqual((await state(page)).collected,[]);
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
 });

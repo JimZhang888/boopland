@@ -17,19 +17,27 @@ function climb(s, id) {
   assert.ok(feet.length, `support missing for ${s.pitch}:${id}`);
   assert.equal(E.step(s, feet[0].id), true); return feet[0].id;
 }
-function restFull(s) { while (s.stamina < 100 && E.isSafe(s)) assert.equal(E.rest(s), true); }
+function restOnce(s) {
+  if(s.stamina<100 && E.recovery(s)) assert.ok(E.rest(s));
+}
+function provision(s) {
+  restOnce(s);
+  if(s.stamina>33) return;
+  if(s.inventory.tea) E.consume(s,'tea');
+  else if(s.inventory.food) E.consume(s,'food');
+  else if(s.inventory.pitons){E.piton(s);restOnce(s);}
+}
 function finishPitch(s, timed = false) {
-  for (let row = 1; row <= E.ROWS; row++) {
-    restFull(s);
-    if (s.stamina < 35 && s.inventory.food) E.consume(s, 'food');
-    if (timed) for (let i = 0; i < 3; i++) E.tick(s, 1);
-    assert.ok(E.canGrip(s, 'h' + row), `main path gap ${s.seed}/${s.pitch}/${row}`);
-    assert.ok(E.grip(s, 'h' + row));
-    if (timed) for (let i = 0; i < 3; i++) E.tick(s, 1);
-    const target = E.targets(s).filter(f => f.hand === 'h' + row).sort((a, b) => a.cost - b.cost)[0];
-    assert.ok(target, `foot gap ${s.seed}/${s.pitch}/${row}`);
-    assert.ok(E.step(s, target.id));
-    assert.notEqual(s.phase, 'fallen');
+  for (let i=0; s.phase==='climbing';i++) {
+    assert.ok(i<22);
+    provision(s);
+    const move=E.guide(s)[0];
+    assert.ok(move,'guide '+s.pitch);
+    if (timed) for(let t=0;t<2;t++) E.tick(s,1);
+    assert.ok(E.grip(s,move.hold));
+    if (timed) for(let t=0;t<2;t++) E.tick(s,1);
+    assert.ok(E.step(s,move.foot));
+    assert.notEqual(s.phase,'fallen');
   }
 }
 
@@ -83,7 +91,7 @@ test('rest is instant on ledges, disallowed while hanging, and available at an a
   E.piton(s); assert.equal(E.rest(s), true); assert.ok(s.stamina > energy);
   climb(s, 'h2'); climb(s, 'h3');
   assert.equal(E.isSafe(s), true); const before = s.stamina;
-  E.rest(s); assert.equal(s.stamina, Math.min(100, before + 36));
+  E.rest(s); assert.equal(s.stamina, Math.min(100, before + 28));
 });
 
 test('time drains hanging stamina but ledges and pause freeze stamina safely', () => {
@@ -126,7 +134,7 @@ test('rope catches a fall within range and consumes its shock-loaded anchor', ()
 
 test('rope length is finite, and an old anchor cannot protect an entire wall', () => {
   const s = started(); E.piton(s);
-  climb(s, 'h1'); climb(s, 'h2'); climb(s, 'h3'); restFull(s); climb(s, 'h4');
+  climb(s, 'h1'); climb(s, 'h2'); climb(s, 'h3'); restOnce(s); climb(s, 'h4');
   assert.equal(E.protectedByRope(s), false);
   for (let i = 0; i < 600 && s.phase === 'climbing'; i++) E.tick(s, 1);
   assert.equal(s.phase, 'fallen'); assert.equal(s.catches, 0);
@@ -134,7 +142,7 @@ test('rope length is finite, and an old anchor cannot protect an entire wall', (
 
 test('side-route caches are collected exactly once, with a viable return route', () => {
   const s = started(); climb(s, 'h1'); climb(s, 'h2'); const stock = s.inventory.food;
-  climb(s, 'b2'); assert.equal(s.inventory.food, stock + 1); restFull(s);
+  climb(s, 'b2'); assert.equal(s.inventory.food, stock + 1); restOnce(s);
   climb(s, 'h2'); climb(s, 'b2'); assert.equal(s.inventory.food, stock + 1);
   climb(s, 'h3'); assert.equal(s.hold, 'h3');
 });
@@ -143,7 +151,7 @@ test('loose rock risk is seeded and survives a save/load without rerolling', () 
   let sawFall = false, sawSuccess = false;
   for (let seed = 1; seed <= 20; seed++) {
     const s = started(seed);
-    for (let row = 1; row <= 9; row++) { restFull(s); if (s.stamina < 35) E.consume(s, 'food'); climb(s, 'h' + row); }
+    for (let row = 1; row <= 9; row++) { restOnce(s); if (s.stamina < 35) E.consume(s, 'food'); climb(s, 'h' + row); }
     const loaded = E.load(E.serialize(s)); assert.ok(loaded);
     E.grip(s, 'b9'); E.grip(loaded, 'b9');
     assert.equal(s.phase, loaded.phase); assert.equal(s.rng, loaded.rng); assert.equal(s.stamina, loaded.stamina);
@@ -161,7 +169,7 @@ test('camp checkpoint advances only after all five pitches and restores that mou
   assert.deepEqual(s.inventory, E.PACKS.light); assert.equal(s.checkpoint.pack, 'light');
 });
 
-test('twenty seeded, timed expeditions complete through 4 camps and 280 genuine moves', () => {
+test('twenty timed expeditions finish all 4 camps with fewer moves than straight climbing', () => {
   for (let seed = 1; seed <= 20; seed++) {
     let s = started(seed * 7307);
     let camps = 1;
@@ -172,7 +180,7 @@ test('twenty seeded, timed expeditions complete through 4 camps and 280 genuine 
       if (s.phase === 'camp') { camps++; assert.ok(E.leaveCamp(s, 'balanced')); }
       s = E.load(E.serialize(s)); assert.ok(s, `save failed at pitch ${p}`);
     }
-    assert.equal(camps, 4); assert.equal(s.phase, 'won'); assert.equal(s.moves, 280);
+    assert.equal(camps, 4); assert.equal(s.phase, 'won'); assert.ok(s.moves<260 && s.moves>=140);
     assert.equal(s.falls, 0); assert.equal(E.grip(s, 'h9'), false); assert.equal(E.nextPitch(s), false);
     assert.equal(E.load(E.serialize(s)).phase, 'won');
   }
@@ -221,7 +229,7 @@ test('classic v1 saves retain an unfinished grip and rope, new IDs are strictly 
   const s=started(701,'stocked');
   assert.ok(E.piton(s));assert.ok(E.grip(s,'h1'));
   const old=structuredClone(s);
-  delete old.kit;delete old.line;
+  delete old.kit;delete old.line;delete old.rested;delete old.start;
   const restored=E.load(E.serialize(old));
   assert.equal(restored.line,'fern');assert.equal(restored.kit,'chalk');
   assert.deepEqual(restored.anchor,s.anchor);
@@ -250,7 +258,7 @@ test('gear, weather and paired footholds change the cost of the same move',()=>{
   assert.equal(h.bonus,'L');
   assert.ok(E.stepCost(s,'fh1L')<E.stepCost(s,'fh1R'));
   const folio=started(71);folio.kit='folio';
-  for(let i=1;i<=9;i++){restFull(folio);climb(folio,'h'+i);}
+  for(let i=1;i<=9;i++){restOnce(folio);climb(folio,'h'+i);}
   assert.ok(E.risk(folio,'b9')>0);
   assert.ok(E.piton(folio));assert.equal(E.risk(folio,'b9'),0);
   climb(folio,'b9');assert.equal(E.notes(folio),1);
@@ -271,12 +279,11 @@ test('the additional faces have distinct traverses and complete via real choices
         assert.ok(E.distance(E.hand(s,'h'+shelf.row),E.hand(s,'h'+(shelf.row+1)))>126);
       }
       const plan=E.guide(s);
-      assert.ok(plan.length>=14);
+      assert.ok(plan.length>=7 && plan.length<20);
       const before=s.moves;
       while(s.phase==='climbing'){
         assert.ok(s.moves-before<25);
-        restFull(s);
-        if(s.stamina<35 && s.inventory.food)E.consume(s,'food');
+        provision(s);
         const move=E.guide(s)[0];
         assert.ok(move);
         assert.ok(E.grip(s,move.hold));
@@ -354,4 +361,122 @@ test('all legitimate pack saves preserve rescue, camp selection, and continued c
     const continued = E.load(E.serialize(camp)); assert.ok(continued); climb(continued, 'h2');
     assert.equal(continued.moves, moves + 2); assert.equal(continued.checkpoint.pack, pack);
   }
+});
+
+
+test('the first boot changes the next reach and a pending leap survives reload',()=>{
+  for (const seed of [17423,20261220,123,456,888]) {
+    let s=started(seed);
+    assert.ok(E.grip(s,'h1'));
+    const normal=structuredClone(s);
+    assert.ok(E.step(normal,'fh1L'));
+    assert.equal(E.canGrip(normal,'h3'),false);
+    assert.ok(E.targets(s).some(f=>f.id==='fh1R'&&f.launch));
+    assert.ok(E.step(s,'fh1R'));
+    assert.ok(E.targets(s).some(h=>h.leap && h.id==='h3'));
+    assert.ok(E.grip(s,'h3'));
+    s=E.load(E.serialize(s));
+    assert.equal(s.pending,'h3');
+    assert.ok(E.step(s,E.targets(s)[0].id));assert.equal(s.moves,2);
+    assert.equal(s.hold,'h3');
+  }
+});
+test('rest cannot be farmed by reloading, traversing back or adding a piton',()=>{
+  let s=started();climb(s,'h1');climb(s,'h2');climb(s,'b2');
+  assert.equal(E.recovery(s),36);assert.ok(E.rest(s));
+  climb(s,'h2');climb(s,'b2');E.piton(s);s=E.load(E.serialize(s));
+  const before=s.stamina;
+  assert.equal(E.rest(s),false);assert.equal(s.stamina,before);
+  assert.equal(s.last,'spentRest');
+  assert.equal(E.load(E.serialize({...s,rested:['h777']})),null);
+  assert.equal(E.load(E.serialize({...s,rested:['h1','h1']})),null);
+  assert.equal(E.load(E.serialize({...s,start:{...s.start,inventory:{food:900}}})),null);
+});
+test('retry is pitch-local, preserves previous history and restores supplies and RNG',()=>{
+  const s=started();finishPitch(s);E.nextPitch(s);
+  const initial=structuredClone(s);
+  climb(s,'h1');climb(s,'h2');climb(s,'b2');E.rest(s);
+  E.consume(s,'tea');E.piton(s);climb(s,'h3');
+  const live=E.load(E.serialize(s));assert.ok(E.retry(live));
+  live.last=initial.last;
+  assert.deepEqual(live,initial);
+  finishPitch(live);
+  assert.ok(E.retry(live));assert.equal(live.pitch,1);
+  assert.deepEqual(live.inventory,initial.inventory);
+});
+test('repeated left foot and free rests alone no longer clear the mountain',()=>{
+  for(const seed of [17423,20261220,123,456,888]) {
+    const s=started(seed);
+    for(let i=0;i<20;i++){
+      if(s.phase==='camp')E.leaveCamp(s);
+      for(let j=1;j<=14&&s.phase==='climbing';j++){
+        restOnce(s);
+        E.tick(s,1);E.grip(s,'h'+j);E.tick(s,1);E.step(s,'fh'+j+'L');
+      }
+      if(!E.nextPitch(s))break;
+    }
+    assert.equal(s.phase,'fallen');
+    assert.ok(E.retry(s));assert.equal(s.phase,'climbing');
+  }
+});
+
+
+test('supply planner and short path are distinct and both can be climbed',()=>{
+  const fresh=started(17423);
+  const fast=E.guide(fresh), cache=E.guide(fresh,true);
+  assert.ok(fast.length<cache.length);
+  assert.deepEqual(cache.filter(m=>E.hand(fresh,m.hold).reward).map(m=>m.hold),['b2','b5','b8']);
+  for(const route of [fast,cache]) {
+    let s=structuredClone(fresh);
+    for(const m of route){
+      provision(s);
+      assert.ok(E.grip(s,m.hold));assert.ok(E.step(s,m.foot));
+    }
+    assert.equal(s.phase,'pitchEnd');
+    assert.ok(s.stamina>0);
+  }
+});
+test('a sketch restores stamina once, including across saves',()=>{
+  let s=started(71);s.kit='folio';
+  for(let i=1;i<=9;i++){provision(s);climb(s,'h'+i);}
+  assert.ok(E.piton(s));
+  assert.ok(E.grip(s,'b9'));
+  const f=E.targets(s)[0], before=s.stamina;
+  assert.ok(E.step(s,f.id));assert.equal(s.stamina,Math.min(100,before-f.cost+24));
+  s=E.load(E.serialize(s));climb(s,'h9');
+  const again=s.stamina;climb(s,'b9');
+  assert.ok(s.stamina<again);assert.equal(E.notes(s),1);
+});
+
+
+test('earned stamps combine over retries and the best replay remains playable',()=>{
+  const win={SummitEngine:E,localStorage:{getItem(){return null;},setItem(){}}};
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname,'journal.js'),'utf8'),{window:win});
+  const b=win.SummitBook,s=started(17423,'stocked');
+  s.kit='folio';
+  function run(quick){
+    const frames=[];b.record(s,frames,'ready');
+    function act(event,...args){
+      const ok=event==='food'||event==='tea'?E.consume(s,event):E[event](s,...args);
+      assert.ok(ok,event);b.record(s,frames,event);
+    }
+    function go(id,foot){
+      act('grip',id);
+      act('step',foot||E.targets(s)[0].id);
+    }
+    for(let i=0;s.phase==='climbing';i++){
+      assert.ok(i<20);
+      if(E.recovery(s)&&s.stamina<92)act('rest');
+      if(s.stamina<42)act('food');
+      if(quick){const g=E.guide(s)[0];go(g.hold,g.foot);}
+      else if(s.hold==='h9'&&!E.notes(s)){act('piton');go('b9');}
+      else go('h'+(E.hand(s).row+1));
+    }
+    assert.equal(s.phase,'pitchEnd'); b.finish(s,frames);
+  }
+  run(true);const best=b.page(s);
+  assert.deepEqual([...best.medals],[true,false,true,true]);
+  E.retry(s);run(false);
+  assert.deepEqual([...b.page(s).medals],[true,true,true,true]);
+  assert.deepEqual(b.page(s).frames,best.frames);
 });

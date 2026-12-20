@@ -202,3 +202,120 @@ test('original SVG cover renders without external assets or script errors',async
   const context=await browser.newContext({viewport:{width:660,height:400}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
   try{await page.goto(pathToFileURL(path.join(__dirname,'cover.svg')).href);assert.equal(await page.locator('svg').getAttribute('viewBox'),'0 0 660 400');await page.screenshot({path:path.join(OUT,'cover.png')});assert.deepEqual(errors,[]);}finally{await context.close();}
 });
+
+test('selection order, partial scoring, proof removal and keyboard sorting stay outside the saved run', async () => {
+  const {context,page,errors} = await setup([390,844],'zh-CN',E.serialize(E.newGame('PAPER')));
+  try {
+    await start(page);
+    const initial = await state(page);
+    const cards = E.cardsFor(initial, initial.hand);
+    const pair = cards.find(a => cards.some(b => b !== a && a.rank === b.rank));
+    const ids = pair ? cards.filter(c => c.rank === pair.rank).slice(0,2).map(c => c.id) : [cards[0].id];
+    ids.push(cards.find(c => c.rank !== (pair || cards[0]).rank).id);
+    await choose(page,ids);
+    const predicted = E.preview(initial,ids);
+    const proof = page.locator('#proofCards .filled');
+    assert.equal(await page.locator('#hand .scoring').count(),predicted.scoring.length);
+    assert.equal(await page.locator('#hand .unused').count(),1);
+    const order = await proof.allTextContents();
+    await page.locator('#sort').tap();
+    assert.deepEqual(await proof.allTextContents(),order);
+    await proof.first().tap();
+    assert.deepEqual(await proof.allTextContents(),order.slice(1));
+    await page.locator('#hint').tap();
+    assert.equal(await proof.count(),0);
+    for (const key of '123456') await page.keyboard.press(key);
+    assert.equal(await proof.count(),5);
+    await page.keyboard.press('Escape');
+    assert.equal(await proof.count(),0);
+    assert.deepEqual(await state(page),initial);
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
+});
+
+test('the journal filters the remaining deck, retains navigation and does not reveal draw order',async()=>{
+  const {context,page,errors} = await setup([360,640],'en');
+  try {
+    await page.locator('.guide-link').click();
+    await page.locator('#modalFooter button').first().click();
+    assert.equal(await page.locator('.rule').count(),12);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#overlay').getAttribute('data-kind'),'guide');
+    await page.keyboard.press('Escape');
+    await start(page);
+    const initial = await state(page);
+    await page.locator('#deck').tap();
+    await page.locator('[data-tab="draw"]').tap();
+    const ids = await page.locator('.pack [data-card]').evaluateAll(items => items.map(el => el.dataset.card));
+    const expected = E.cardsFor(initial,initial.draw).sort((a,b) => E.SUITS.indexOf(a.suit)-E.SUITS.indexOf(b.suit)||a.rank-b.rank);
+    assert.deepEqual(ids,expected.map(c=>c.id));
+    await page.locator('[data-tab="route"]').tap();
+    assert.equal(await page.locator('.itinerary').count(),8);
+    await page.evaluate(()=>BooplandI18n.setLanguage('ja'));
+    assert.equal(await page.locator('[data-tab="route"]').getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('Escape');
+    assert.deepEqual(await state(page),initial);
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
+});
+
+test('shop previews use a copy, edits to retained cards redraw, and closing the receipt returns to shop', async () => {
+  const raw = await fs.readFile(path.join(__dirname,'fixtures/shop-v1.json'),'utf8');
+  const {context,page,errors} = await setup([1280,720],'zh-CN',raw);
+  try {
+    await page.locator('#modalFooter .primary').click();
+    const initial = await state(page);
+    await page.locator('.receipt').click();
+    assert.ok(await page.locator('.trace-row').count() > 0);
+    await page.keyboard.press('Escape');
+    await page.locator('#workbench').click();
+    const id = initial.hand[0];
+    await page.locator('.deck-grid [data-card="' + id + '"]').click();
+    await page.locator('#editSelect').selectOption('rank');
+    assert.deepEqual(await state(page),initial);
+    const next = E.clone(initial);
+    assert.ok(E.editCard(next,id,'rank').ok);
+    await page.locator('#applyEdit').click();
+    assert.deepEqual(await state(page),next);
+    const rank = next.deck.find(c=>c.id===id).rank;
+    const shown = await page.locator('#hand [data-card="' + id + '"] .corner').textContent();
+    assert.equal(shown.slice(0,-1),({11:'J',12:'Q',13:'K',14:'A'})[rank] || String(rank));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#overlay').getAttribute('data-kind'),'shop');
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
+});
+
+test('final trial fits long localized scores and selected cards in portrait and landscape', async () => {
+  let late;
+  require('./simulation.cjs').simulate('PAPER',{checkpoint(s){
+    if (s.phase === 'play' && s.stage === 7 && s.round === 2) late = E.clone(s);
+  }});
+  const {context,page,errors} = await setup([320,568],'zh-CN',E.serialize(late));
+  try {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await start(page);
+    await choose(page,E.bestHand(late).ids);
+    for (const [width,height] of [[320,568],[360,640],[390,844],[412,732],[568,320],[844,390],[960,540],
+      [720,580],[768,1024],[1024,768],[1280,720],[1920,1080]]) {
+      await page.setViewportSize({width,height});
+      for (const locale of Object.keys(D)) {
+        const issues = await page.evaluate(lang=>{
+          BooplandI18n.setLanguage(lang);
+          const box = el => el.getBoundingClientRect();
+          const note = box(document.querySelector('.note')), errors = [];
+          for (const item of document.querySelectorAll('.scoreboard,.equation,#hand .playing-card,.actions button,#score,#target,#forecast,#mult,#details')) {
+            const r = box(item);
+            if (item.scrollWidth > item.clientWidth + 2 || r.x < 0 || r.y < 0 || r.right > innerWidth || r.bottom > innerHeight) errors.push(item.id || item.className);
+            if (item.matches('.playing-card') && r.top < note.bottom-1) errors.push('overlapping card');
+            if (item.id === 'details' && r.bottom > note.top+1) errors.push('overlapping score');
+          }
+          return errors;
+        },locale);
+        assert.deepEqual(issues,[],locale+' '+width+'x'+height);
+      }
+    }
+    assert.deepEqual(await state(page),late);
+    assert.deepEqual(errors,[]);
+  } finally {await context.close();}
+});

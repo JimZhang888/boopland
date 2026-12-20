@@ -5,78 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="caravan.title">商队远行</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css?v=illustrated-markets">
-  <link rel="stylesheet" href="./atelier.css?v=22b6981bcb49">
   <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="./style.css?v=road-1">
+  <link rel="stylesheet" href="./atelier.css?v=road-1">
   <script src="../../i18n.js"></script>
   <script defer src="./engine.js?v=36912f2d3e10"></script>
-  <script defer src="./locales.js?v=towns-20261212"></script>
+  <script defer src="./planner.js?v=road-1"></script>
+  <script defer src="./locales.js?v=road-1"></script>
   <script defer src="./art.js?v=map-journal-20261212"></script>
-  <script defer src="./app.js?v=da2710583180"></script>
+  <script defer src="./app.js?v=road-1"></script>
   <div class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
-      <div class="heading"><h1><span class="title-full" data-i18n="caravan.title">商队远行</span><span class="title-short" data-i18n="caravan.shortTitle">商队远行</span></h1><span data-i18n="caravan.subtitle">六城贸易手记</span></div>
-      <div class="header-actions"><button id="help" class="icon-button" data-i18n-label="caravan.help">?</button><button id="new" class="icon-button" data-i18n-label="caravan.newGame">↻</button></div>
+      <div class="identity">
+        <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 3 12l7 7M3 12q9-.5 18 0"/></svg>
+          <span data-i18n="common.back">返回大厅</span>
+        </a>
+        <h1 data-i18n="caravan.title">商队远行</h1>
+      </div>
+      <div class="header-actions">
+        <button id="help" class="icon-button" data-i18n-label="caravan.help" data-i18n-title="caravan.help">?</button>
+        <button id="new" data-i18n-label="caravan.newGame" data-i18n-title="caravan.newGame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5l-.3 6.4 6.2-.7"/></svg>
+          <span data-i18n="caravan.newGame">新旅程</span>
+        </button>
+      </div>
     </header>
-    <section class="stats" aria-label="" data-i18n-label="caravan.caravan">
-      <div class="stat"><span data-i18n="caravan.coins">钱币</span><strong id="coins">1,200</strong></div>
-      <div class="stat"><span data-i18n="caravan.cargo">货舱</span><strong id="cargo">0 / 30</strong></div>
-      <div class="stat"><span data-i18n="caravan.turn">已用回合</span><strong id="turn">0 / 40</strong></div>
-      <button id="goal" class="stat goal"><span data-i18n="caravan.wealth">商会目标</span><strong id="goal-value">↗</strong><div class="progress"><i id="progress"></i></div></button>
-    </section>
-    <nav class="tabs" aria-label="" data-i18n-label="caravan.caravan">
-      <button data-view="market" aria-pressed="true" data-i18n="caravan.market">集市</button>
-      <button data-view="map" aria-pressed="false" data-i18n="caravan.map">商路</button>
-      <button data-view="caravan" aria-pressed="false" data-i18n="caravan.caravan">商队</button>
-      <button data-view="ledger" aria-pressed="false" data-i18n="caravan.ledger">手记</button>
+    <nav class="tabs" data-i18n-label="caravan.caravan">
+      <button data-view="market" aria-pressed="true"></button>
+      <button data-view="map" aria-pressed="false"></button>
+      <button data-view="caravan" aria-pressed="false"></button>
+      <button data-view="ledger" aria-pressed="false"></button>
     </nav>
+    <section class="stats" data-i18n-label="caravan.caravan">
+      <div class="stat">
+        <svg viewBox="0 0 38 36" aria-hidden="true"><g fill="#eab862">
+          <path d="M4 18v8c1 6 23 5 24 0v-9M4 18c0-6 24-6 24 0S4 24 4 18Z"/>
+          <path d="M4 22c2 6 22 5 24 0M10 26v4m4-4v4m4-4v4"/>
+          <path d="M5 10v7c2 6 23 5 23 0v-7"/><ellipse cx="16.5" cy="10" rx="11.5" ry="4.5" fill="#ffe39c"/>
+          <circle cx="25" cy="21" r="10.7"/><circle cx="25" cy="21" r="8" fill="#ffdc87"/>
+          <path d="m22 19 5-1 .7 5-5 1Z" fill="#c68a45"/></g></svg>
+        <span data-i18n="caravan.coins">钱币</span><strong id="coins"></strong>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 38 36" aria-hidden="true"><path d="m4 10 16-6 14 6-16 7Z" fill="#f1d5a7"/><path d="m4 10 14 7 .2 16L4 25Z" fill="#dfb586"/><path d="m18 17 16-7-.5 16-15.3 7Z" fill="#ca9667"/><path d="m9 8 15 6v11l3-3 2 1V12L14 6Z" fill="#ffebbc"/><path d="m8 22 6 3m-6 0 4 2"/></svg>
+        <span data-i18n="caravan.cargo">货舱</span><strong id="cargo"></strong>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 38 36" aria-hidden="true"><path d="M10 5q-1 9 7 13-8 4-7 13h18q1-9-7-13 8-4 7-13Z" fill="#fff9e9"/><path d="M13 10q6 2 12 0l-6 7Zm-2 19 8-6 8 6" fill="#ebbb6e" stroke="none"/><path d="M19 18v3" stroke-dasharray="1 2"/><path d="M7 3h23v3L7 6Zm0 27h23v3H7Z" fill="#b68c63"/></svg>
+        <span data-i18n="caravan.turns">回合</span><strong id="turn"></strong>
+      </div>
+      <button id="goal" class="stat goal">
+        <svg viewBox="0 0 38 36" aria-hidden="true"><path d="m10 32 1-28" stroke-width="2"/><path d="M11 6q6-4 12 0t10 0l-5 7 4 7q-6 2-12-1t-10 0Z" fill="#dfa083"/><path d="m16 10 6 2" stroke="#f9e0b5" stroke-width="2"/><path d="M5 32h10"/></svg>
+        <span id="goal-label"></span><strong id="goal-value"></strong>
+        <span class="progress"><i id="progress"></i></span>
+        <svg class="chevron" viewBox="0 0 12 20" aria-hidden="true"><path d="m3 4 6 6-6 6"/></svg>
+      </button>
+    </section>
     <main class="stage paper-panel">
       <section id="market" class="pane market-pane">
-        <div class="city-postcard">
-          <img id="city-scene" class="city-scene" alt="">
+        <div class="market-shelf">
           <div class="city-copy">
-            <div class="city-heading">
-              <div class="city-date">
-                <svg viewBox="0 0 28 22" aria-hidden="true">
-                  <path d="M7 15a7 7 0 0 1 14 0" fill="#e8af61"/>
-                  <path d="M2 15q12-.6 24 0M6 19l15-.4M14 2v3M5 5l2 2M23 5l-2 2M1 10l2.5.8M27 10l-2.5.8"/>
-                </svg>
-                <span id="season"></span>
-              </div>
-              <h2 id="city-name"></h2>
-              <p id="city-story"></p>
-            </div>
-            <div class="specialty-note">
-              <span data-i18n="caravan.specialties">此地盛产</span>
-              <span id="city-specialty"></span>
-            </div>
+            <div id="town-mark"></div>
+            <h2 id="city-name"></h2>
+            <span id="season"></span>
             <button id="atlas" class="quiet" data-i18n-label="caravan.atlas">
-              <svg viewBox="0 0 26 24" aria-hidden="true">
-                <path d="M2 4q6-2 11 1 5-3 11-1l-.5 16q-6-2-10.5 1-5-3-11-1z" fill="#fff9e8"/>
-                <path d="M13 5v16M5 8l5 .5M5 12l5 .4M16 8.5l5-.5M16 12.5l5-.4"/>
-              </svg>
+              <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 4q6-2 11 1 5-3 11-1l-.5 16q-6-2-10.5 1-5-3-11-1z" fill="#fff9e8"/><path d="M13 5v16M5 8l5 .5M5 12l5 .4M16 8.5l5-.5M16 12.5l5-.4"/></svg>
               <span data-i18n="caravan.atlasShort">行情册</span>
             </button>
           </div>
+          <div id="goods" class="goods-grid"></div>
         </div>
-        <div id="goods" class="goods-grid"></div>
-        <section class="trade-box">
-          <div id="trade-art" class="trade-art" aria-hidden="true"></div>
-          <div class="trade-title"><h3 id="selected-good"></h3><span id="selected-held" class="muted"></span><span id="trade-city" class="short-city muted"></span></div>
-          <div class="quantity-line"><span class="quantity-label" data-i18n="caravan.quantity">数量</span><button id="less" data-i18n-label="caravan.less">−</button><output id="quantity" aria-live="polite">5</output><button id="more" data-i18n-label="caravan.more">+</button><button id="max-buy" class="quiet" data-i18n="caravan.maxBuy">买满</button><button id="max-sell" class="quiet" data-i18n="caravan.maxSell">全卖</button></div>
-          <div class="trade-actions"><button id="buy" class="primary"></button><button id="sell"></button></div>
-          <p id="trade-hint" class="hint"></p>
-          <button id="plan-route" class="route-link" data-i18n="caravan.planRoute">装好货，去下一城 →</button>
-        </section>
+        <aside class="ticket">
+          <section class="trade-box">
+            <div class="trade-head">
+              <div class="trade-title"><h3 id="selected-good"></h3><span id="selected-held"></span></div>
+              <div class="segmented">
+                <button data-side="buy" data-i18n="caravan.buy">买入</button>
+                <button data-side="sell" data-i18n="caravan.sell">卖出</button>
+              </div>
+            </div>
+            <div class="quantity-line">
+              <div class="stepper">
+                <button id="less" data-i18n-label="caravan.less">−</button>
+                <output id="quantity" aria-live="polite"></output>
+                <button id="more" data-i18n-label="caravan.more">+</button>
+              </div>
+              <button id="max-buy" data-i18n="caravan.maxBuy">买满</button>
+              <button id="max-sell" data-i18n="caravan.maxSell">全卖</button>
+            </div>
+            <button id="buy" class="trade-action"></button>
+            <button id="sell" class="trade-action" hidden></button>
+            <p id="trade-hint" class="hint"></p>
+          </section>
+          <section class="next-stop">
+            <button id="plan-route" data-i18n-title="caravan.map">
+              <span class="mini-road" aria-hidden="true">
+                <img src="./assets/journal/caravan.webp" alt="">
+                <svg viewBox="0 0 160 52" preserveAspectRatio="none"><path d="M2 45C39 3 60 65 100 23Q124 0 153 15"/></svg>
+                <span id="next-town"></span>
+              </span>
+              <span class="next-name"><strong id="next-title"></strong><span id="change-route" data-i18n="caravan.changeRoute">换路线</span></span>
+            </button>
+            <p class="hint" id="next-info"></p>
+            <button id="quick-go"></button>
+          </section>
+        </aside>
       </section>
       <section id="map" class="pane route-pane" hidden>
         <div class="map-drawing">
-          <img class="map-art" src="./assets/journal/terrain.webp" alt="">
           <svg id="route-overlay" class="route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <defs><path id="route-line"/></defs>
             <use href="#route-line" class="route-underlay"/>
@@ -88,16 +129,15 @@
         </div>
         <div class="route-controls">
           <div class="route-heading">
-            <img id="destination-scene" class="destination-scene" alt="">
-            <span class="eyebrow" data-i18n="caravan.destination">选择目的地</span><h2 id="destination"></h2><span id="route-visited" class="muted"></span>
+            <span class="eyebrow" data-i18n="caravan.destination">选择目的地</span>
+            <h2 id="destination"></h2><span id="route-visited" class="muted"></span>
           </div>
-          <div class="route-styles" id="route-styles"></div>
+          <div class="route-styles segmented" id="route-styles"></div>
           <p id="route-info"></p>
-          <p id="route-cargo" class="route-cargo hint"></p>
-          <button id="risk" class="quiet risk"></button>
-          <button id="map-atlas" class="quiet" data-i18n="caravan.atlas">六城行情</button>
+          <p id="route-cargo" class="hint"></p>
+          <div class="map-tools"><button id="risk" class="quiet"></button><button id="map-atlas" class="quiet" data-i18n="caravan.atlasShort">行情册</button></div>
           <button id="travel" class="primary"></button>
-          <p class="hint forecast" data-i18n="caravan.forecast">行情是当前报价；到达时库存、季节和价格会更新。</p>
+          <button id="route-return" class="quiet" data-i18n="caravan.toMarket">回集市配货</button>
         </div>
       </section>
       <section id="caravan" class="pane caravan-pane" hidden>
@@ -105,7 +145,7 @@
         <div id="orders-list" class="service-list"></div>
         <div id="upgrades-list" class="service-list" hidden></div>
         <p id="service-hint" class="hint"></p>
-        <div class="work-row"><button id="work" data-i18n="caravan.work">城里帮工 +65</button><span class="hint" data-i18n="caravan.workHint">用 1 回合、2 天赚 65 钱币；缺少路费时也能继续。</span></div>
+        <div class="work-row"><button id="work" data-i18n="caravan.work">城里帮工 +65</button><span class="hint" data-i18n="caravan.workCost">消耗 1 回合 · 2 天</span></div>
       </section>
       <section id="ledger" class="pane ledger-pane" hidden>
         <div class="pane-head"><h2 data-i18n="caravan.ledger">手记</h2><span id="seed" class="muted"></span></div>
@@ -117,7 +157,6 @@
     </main>
     <footer class="status-bar"><p id="message" role="status" aria-live="polite"></p><button id="save"><span class="save-dot" aria-hidden="true"></span><span id="save-label" data-i18n="caravan.saved">已自动保存</span></button></footer>
   </div>
-  <div id="journey-feedback" class="journey-feedback" role="status" aria-live="polite" hidden></div>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="modal-head"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-button" data-i18n-label="caravan.close">×</button></div><div id="dialog-body" class="modal-body"></div><div class="modal-footer"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="dialog-back" class="quiet" data-i18n="caravan.close">关闭</button></div></dialog>
 </body>
 </html>

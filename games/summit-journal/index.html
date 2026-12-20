@@ -47,22 +47,22 @@
         <canvas id="landscape" aria-hidden="true"></canvas>
         <div id="holds" class="holds"></div>
         <div class="stage-heading"><div><strong id="regionName"></strong><span id="routeNumber"></span></div><div class="weather-box"><span id="weatherName"></span><small id="weatherNext"></small></div></div>
-        <div class="stage-status"><span id="ropeStatus"></span><span id="warmthStatus"></span></div>
+        <div class="stage-status"><span id="pace"></span><span id="ropeStatus"></span><span id="warmthStatus"></span></div>
         <p id="notice" role="status" aria-live="polite"></p>
-        <div class="climb-guide"><div><strong id="modeLabel"></strong><small id="stanceLabel"></small></div><button id="hintButton" data-i18n="summit.hint"></button><button id="cancelButton" data-i18n="summit.cancel" hidden></button></div>
+        <div class="climb-guide"><div><strong id="modeLabel"></strong><small id="stanceLabel"></small></div><button id="descent" data-i18n-label="summit.descent" data-i18n-title="summit.descent" aria-pressed="false" hidden>↓</button><button id="hintButton" data-i18n="summit.hint"></button><button id="cancelButton" data-i18n="summit.cancel" hidden></button></div>
       </section>
       <aside class="notebook">
         <div class="notebook-title"><svg aria-hidden="true"><use href="#note"/></svg><h2 data-i18n="summit.journal"></h2></div>
-        <div class="sketch-window"><img src="./cover-art-v2.webp" alt=""/></div>
+        <div id="goals" class="goals"></div>
         <button id="openBook" data-i18n="summit.atlas"></button>
         <div id="routeMap" class="route-map"></div>
-        <p id="notesCount"></p><p class="aside-copy" data-i18n="summit.notesInfo"></p>
-        <div class="legend"><p data-i18n="summit.legend"></p><p data-i18n="summit.costHint"></p></div>
+        <p id="notesCount"></p>
+        <div class="legend"><p data-i18n="summit.leapTip"></p><p data-i18n="summit.legend"></p><p data-i18n="summit.costHint"></p></div>
         <p class="save-status" id="saveStatus"></p>
       </aside>
     </div>
     <footer class="toolbelt">
-      <button id="restButton" data-i18n-title="summit.restHint"><svg aria-hidden="true"><use href="#rest"/></svg><span data-i18n="summit.rest"></span><small data-i18n="summit.restHint"></small></button>
+      <button id="restButton" data-i18n-title="summit.restHint"><svg aria-hidden="true"><use href="#rest"/></svg><span><span data-i18n="summit.rest"></span> <b id="restCount"></b></span><small id="restInfo"></small></button>
       <button id="pitonButton" data-i18n-title="summit.pitonHint"><svg aria-hidden="true"><use href="#piton"/></svg><span><span data-i18n="summit.piton"></span> <b id="pitonCount"></b></span><small data-i18n="summit.pitonHint"></small></button>
       <button id="foodButton" data-i18n-title="summit.foodHint"><svg aria-hidden="true"><use href="#food"/></svg><span><span data-i18n="summit.food"></span> <b id="foodCount"></b></span><small data-i18n="summit.foodHint"></small></button>
       <button id="teaButton" data-i18n-title="summit.teaHint"><svg aria-hidden="true"><use href="#tea"/></svg><span><span data-i18n="summit.tea"></span> <b id="teaCount"></b></span><small data-i18n="summit.teaHint"></small></button>

@@ -1,537 +1,558 @@
-/* The six-city travel journal: artwork and decision controls share one viewport. */
-:root{--paper:#f2eddf;--card:#fffcf2;--ink:#423f34;--muted:#696756;--line:#d7cdb7;--green:#51694f;--sage:#e7ebda;--ochre:#98613c;--pencil:#a59b82;--book-edge:#c9bba1}
-body{background-image:radial-gradient(ellipse at 50% 0,#faf8ed 0,transparent 65%),repeating-linear-gradient(0deg,transparent 0,transparent 3px,#6e795705 4px),radial-gradient(#95846516 .6px,transparent .8px);background-size:auto,auto,6px 6px}
-button{border-color:#c3cbb9;border-radius:8px 10px 8px 11px;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
-button:hover:not(:disabled){border-color:#879b80;background:#edf0e4;box-shadow:0 3px 8px #48543c0c}
-.primary{background:var(--green);border-color:var(--green);box-shadow:0 2px 0 #394d4420}.primary:hover:not(:disabled){background:#425e49;color:#fffdf5}
-button:disabled{opacity:.5}.game-shell{max-width:1380px;padding-left:24px;padding-right:24px;gap:10px}
-.topbar{padding:1px 2px}.heading{display:flex;align-items:baseline;gap:16px}.heading h1{font-size:27px;font-weight:600;letter-spacing:4px}.heading>span{letter-spacing:2px}.back{gap:7px;text-decoration:none}.back:before{content:'‹';font:24px Georgia,serif}.header-actions button{background:transparent;border-color:transparent}
-.stats{gap:0;border:1px solid var(--line);background:#fffdf4b0;border-radius:10px 7px 12px 8px;overflow:hidden}.stat{min-height:62px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;padding:10px 24px}.stat:last-child{border-right:0}.stat>span{letter-spacing:.6px}.stat>strong{font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:500}.stat.goal{border:0;background:#e6eadb77}.goal>strong{font-size:20px}.progress{bottom:5px;left:24px;right:24px;height:2px}.cargo-meter{position:absolute;left:24px;right:24px;bottom:5px;height:2px;background:#e3e6d7}.cargo-meter i{display:block;background:#a2af90;height:100%;transition:width .25s}.stat.full .cargo-meter i{background:var(--ochre)}
-.tabs{max-width:690px;gap:14px}.tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px;font-size:14px;letter-spacing:1px}.tabs .journal-icon{width:23px;height:23px;flex-shrink:0}.tabs button[aria-pressed=true]{background:#e1e8d8;border-color:#bcc8b1}.tabs button[aria-pressed=true]:after{display:none}
-.stage{border-color:#c7cdbb;box-shadow:0 6px 20px #545b3d08,3px 3px 0 #fffdf5;border-radius:13px 8px 14px 8px}.stage:before{display:none}.pane{padding:16px;gap:14px}
-.market-pane{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:minmax(126px,.83fr) minmax(0,1fr);gap:16px}
-.city-postcard{position:relative;grid-column:1/-1;grid-row:1;min-height:0;border:1px solid #cbd1bc;border-radius:8px 12px 8px 11px;isolation:isolate;background:#edf0e2;overflow:hidden}
-.goods-grid{grid-column:1;grid-row:2;gap:10px}.good{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;justify-items:start;text-align:left;gap:5px 10px;padding:10px 12px;background:#faf9f0;border-color:#d6d9c7;min-height:0}.good[aria-pressed=true]{padding:9px 11px;border-color:#809874;background:#eaf0df;box-shadow:inset 0 0 0 3px #fffdf54d}.good[aria-pressed=true]:after{content:'✓';width:auto;height:auto;font:12px 'Segoe UI',sans-serif;top:5px;right:8px;border:0;transform:none;color:#58714e}.good .ware{grid-column:1;grid-row:1/4;width:52px;height:50px;stroke-width:1.25;overflow:visible}.good-name{grid-column:2;grid-row:1;font-size:15px;font-weight:600}.good-prices{grid-column:2;grid-row:2;display:flex;gap:14px;white-space:nowrap}.good-prices>span{display:flex;gap:5px;align-items:baseline}.good-prices small{font-size:10px;color:#707969}.good-prices strong{font:600 17px Georgia,serif;color:#485d47}.good-prices .price-sell strong{color:#8c7152}.good-stock{grid-column:1/-1;grid-row:3;justify-self:center;font-size:10px;padding-top:2px}.good.has-cargo .good-stock{color:#4f6e48;font-weight:600}.specialty-badge{position:absolute;left:8px;top:5px;font-size:9px;line-height:1.2;color:#6c7c4e;letter-spacing:.3px}.specialty-badge:before{content:'◇ ';font-size:10px}
-.trade-box{grid-column:2;grid-row:2;border-top:0;border-left:1px dashed #c9ceb8;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:9px;padding:0 0 0 18px;min-height:0;min-width:0}.trade-title{justify-content:space-between;align-items:baseline;gap:8px}.trade-title h3{font-family:'KaiTi','STKaiti',Georgia,serif;font-size:23px;font-weight:500}.trade-title .muted{font-size:10px}.trade-art{display:none}.quantity-line{gap:5px}.quantity-label{display:none}.quantity-line button{min-width:34px;min-height:42px;padding:5px}.quantity-line output{min-width:34px;font-size:23px;font-family:Georgia,serif}.quantity-line .quiet{font-size:11px}.trade-actions{height:auto;gap:8px;flex-shrink:0}.trade-actions button{min-height:52px;flex-direction:row;gap:8px;font-weight:500}.trade-actions button strong{font-weight:500;font-size:14px}.trade-actions button span{font:19px Georgia,serif}.trade-box .hint{font-size:10px;line-height:1.5;min-height:28px}.trade-warning{color:#956b40}.route-link{font-size:11px;min-height:32px;background:#f0eedf;border:1px solid #d6d5bd;color:#627354}.route-link:hover:not(:disabled){background:#e5ead9}.status-bar p{font-size:11px;color:#64725e}.status-bar>button{font-size:10px}.save-dot{width:5px;height:5px}
-.route-pane{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:24px}.route-controls{gap:12px;justify-content:center}.route-heading h2{font-family:'KaiTi','STKaiti',Georgia,serif;font-size:28px;font-weight:500;letter-spacing:2px}.route-heading .eyebrow{letter-spacing:1.5px}.route-heading .muted{font-size:11px}.route-styles button{font-size:12px}#route-info{font-size:13px}.route-cargo{padding-left:10px;border-left:2px solid #a8b798}.risk{border-color:#d0c7ac;background:#f4f0e5;color:#7a705a}.route-controls>.primary{min-height:46px;font-size:15px}.forecast{font-size:11px}.route-controls>#map-atlas{min-height:36px;font-size:12px}
-.service-card{background:#faf9f0;border-color:#d7dac8;padding:12px 16px;gap:18px;position:relative}.service-card>:is(.journal-icon,.ware){width:52px;height:52px;flex-shrink:0;color:#7c8f70}.service-card h3{font-family:'KaiTi','STKaiti',Georgia,serif;font-size:19px;font-weight:500}.service-card p{font-size:12px}.order-progress{height:3px;background:#e4e5d4;border-radius:3px;overflow:hidden}.order-progress i{display:block;background:#8caa77;height:100%;transition:width .2s}.service-card .order-progress{max-width:230px;margin-top:5px}.order-cargo{font-size:10px;color:#758363;display:block;margin-top:4px}.order-actions{display:flex;align-items:center;gap:8px}.service-card .order-route{background:transparent;border-color:transparent;min-width:62px;font-size:12px}.service-nav button{border-color:#d0d5c0}.service-nav button[aria-pressed=true]{border-color:#9bae8a;background:#e6ecdb}.log li{padding:12px 8px}.log li:first-child{background:#e9eddf88;border-radius:6px}.ledger-summary{background:#e9eddf;border:1px solid #d2dbc3}.ledger-pane{background:repeating-linear-gradient(0deg,transparent 0 31px,#b9c3aa0a 32px)}
-dialog{border-color:#a7b496;box-shadow:0 12px 80px #303d342b,5px 5px 0 #e6e3d3;background:#fffdf5}dialog::backdrop{background:#32463766;backdrop-filter:blur(5px)}.modal-head{border-bottom-style:solid}.modal-head h2{font-size:24px;font-weight:500;letter-spacing:1px}.setup-scene{height:148px;min-height:148px;border-radius:8px;border:1px solid #d8dbc8;overflow:hidden}.setup-scene svg{width:100%;height:100%;display:block}.mode-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mode-card{padding:14px 12px;position:relative;justify-content:flex-start;background:#faf9f0}.mode-card[aria-pressed=true]{padding:13px 11px;border-color:#879d75;background:#e8eddb}.mode-card strong{font-family:'KaiTi','STKaiti',Georgia,serif;font-size:18px;font-weight:500}.mode-card span{font-size:11px;line-height:1.8}.modal-buttons .primary{min-height:47px}.modal-body:has(.mode-options)>p:last-of-type{font-size:11px;color:#6f7e63}.goal-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.goal-row{background:#edf0e2;border:1px solid #d6dec8;padding:15px 12px;border-radius:8px;display:flex;flex-direction:column;gap:12px}.goal-row>span{font-size:12px}.goal-row>strong{font:20px Georgia,serif;white-space:nowrap}.goal-row .order-progress{width:100%}.journey-feedback{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);width:max-content;max-width:min(530px,calc(100vw - 36px));padding:14px 20px;display:flex;align-items:center;gap:14px;border:1px solid #a5b695;background:#fffdf4f5;box-shadow:0 8px 30px #3d503c20;border-radius:10px 6px 12px 7px;z-index:5;pointer-events:none;animation:arrival .24s ease-out}.journey-feedback>.journal-icon{width:34px;height:34px;flex-shrink:0;color:#71855f}.journey-feedback>div{display:flex;flex-direction:column;gap:5px}.journey-feedback strong{font-size:14px;font-weight:500;line-height:1.4}.journey-feedback span{font-size:11px;color:#6b775f;line-height:1.5}.journey-feedback span:empty{display:none}
-@keyframes arrival{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}@keyframes road-flow{to{stroke-dashoffset:-110}}
-@media(min-width:1000px) and (min-height:850px){.game-shell{padding-top:20px;padding-bottom:16px;gap:14px}.market-pane{grid-template-rows:minmax(180px,.9fr) minmax(0,1fr);grid-template-columns:minmax(0,1fr) 325px;padding:22px;gap:22px}.good{grid-template-columns:65px 1fr;padding:14px;gap:12px}.good[aria-pressed=true]{padding:13px}.good .ware{width:65px;height:64px}.good-name{font-size:18px}.good-prices strong{font-size:21px}.good-prices small{font-size:11px}.good-stock{font-size:12px}.specialty-badge{left:12px;top:10px;font-size:10px}.trade-art{display:flex;align-items:center;justify-content:space-between;color:#8b937b;font-size:10px}.trade-art .ware{width:66px;height:56px}.trade-box{gap:14px;padding-left:22px}.trade-title h3{font-size:27px}.trade-actions button{min-height:58px}.trade-box .hint{font-size:11px}.route-link{min-height:38px;font-size:12px}.route-controls{gap:17px}.service-card>:is(.journal-icon,.ware){width:75px;height:65px}}
-@media(min-width:701px) and (max-width:1000px) and (min-height:481px){.market-pane{grid-template-columns:minmax(0,1fr) 250px;gap:12px}.good{display:flex;align-items:center;gap:4px;padding:8px;text-align:center}.good[aria-pressed=true]{padding:7px}.good .ware{width:45px;height:40px}.good-name{font-size:14px}.good-prices{gap:8px}.good-stock{font-size:10px}.specialty-badge{font-size:8px;top:3px}.trade-box{padding-left:12px}.quantity-line button{min-width:29px}.stat{padding-left:14px;padding-right:14px}.stat>strong{font-size:20px}.goal>strong{font-size:16px}.heading>span{display:none}.route-pane{grid-template-columns:1.3fr 1fr;gap:14px}.service-card>:is(.journal-icon,.ware){width:40px}.order-actions{flex-direction:column;gap:1px}.order-actions button{min-height:36px}}
-@media(max-width:700px) and (min-height:481px){.game-shell{padding:8px 10px 6px;gap:6px}.heading{display:block}.heading h1{font-size:22px;letter-spacing:2px}.back{font-size:10px;max-width:25%}.topbar{gap:5px}.header-actions button{width:34px;min-height:38px}.stats{border-radius:8px}.stat{padding:7px 9px;min-height:58px;gap:3px}.stat>strong{font-size:21px}.stat.goal>strong{font-size:17px}.stat>span{font-size:9px;letter-spacing:0}.progress,.cargo-meter{left:9px;right:9px;bottom:3px}.tabs{gap:4px}.tabs button{font-size:12px;min-height:40px;gap:6px;letter-spacing:0}.tabs .journal-icon{width:19px;height:19px}.pane{padding:10px;gap:9px}.market-pane{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(75px,.48fr) minmax(0,1fr) auto;gap:9px}.city-postcard{grid-column:1;grid-row:1}.goods-grid{grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px}.good{grid-template-columns:39px minmax(0,1fr);padding:9px 7px 6px;gap:2px 6px;min-height:0}.good[aria-pressed=true]{padding:8px 6px 5px}.good .ware{width:39px;height:39px;grid-column:1;grid-row:1/3}.good-name{font-size:14px;grid-column:2;grid-row:1}.good-prices{grid-column:2;grid-row:2;gap:8px}.good-prices>span{gap:3px}.good-prices small{font-size:9px}.good-prices strong{font-size:15px}.good-stock{font-size:9px;grid-column:1/-1;grid-row:3;padding:0}.specialty-badge{font-size:8px;left:6px;top:3px}.specialty-badge:before{display:none}.good[aria-pressed=true]:after{font-size:10px;right:5px;top:2px}.trade-box{grid-column:1;grid-row:3;border-left:0;border-top:1px dashed #c9ceb8;padding:8px 0 0;gap:6px}.trade-title h3{font-size:18px}.trade-title .muted{font-size:10px}.quantity-line button{min-height:42px;min-width:40px}.quantity-line output{font-size:21px}.trade-actions button{min-height:46px;flex-direction:row}.trade-actions button span{font-size:18px}.trade-box .hint{font-size:10px;min-height:0;line-height:1.35}.route-link{min-height:30px;font-size:10px;padding:4px}.status-bar{min-height:24px;gap:6px}.status-bar p{font-size:10px}.status-bar>button{font-size:8px;max-width:25%}.route-pane{display:flex;gap:10px}.map-drawing{min-height:140px;flex:1}.route-controls{gap:7px;display:grid;grid-template-columns:1fr 1fr}.route-heading h2{font-size:22px}.route-heading{gap:8px}.route-heading .eyebrow,.route-heading .muted{font-size:10px}.route-cargo{display:none}.route-controls #route-info{font-size:11px}.route-controls>.primary{min-height:44px;font-size:14px}.route-controls>#map-atlas{min-height:40px;font-size:11px}.route-styles button{min-height:40px;font-size:11px}.forecast{font-size:10px}.service-card{padding:10px;gap:9px}.service-card>:is(.journal-icon,.ware){width:35px;height:35px}.service-card h3{font-family:inherit;font-size:13px;font-weight:600}.service-card p{font-size:10px}.order-actions{flex-direction:column;gap:3px;max-width:27%;flex-shrink:0}.order-actions button{max-width:none;min-width:58px;min-height:36px;padding:4px;font-size:11px}.service-card .order-route{min-width:58px;font-size:10px;min-height:28px}.order-cargo{font-size:9px}.service-card .order-progress{margin-top:3px}.service-card .level{font-size:10px}.work-row{gap:8px}.work-row button{min-height:40px}.caravan-pane>#service-hint{font-size:10px}.setup-scene{height:108px;min-height:108px}.mode-options{display:flex;gap:8px}.mode-card{padding:10px}.mode-card[aria-pressed=true]{padding:9px}.mode-card strong{font-size:17px}.mode-card span{font-size:11px;line-height:1.5}.goal-board{grid-template-columns:1fr;gap:8px}.goal-row{display:grid;grid-template-columns:1fr auto;padding:11px;gap:9px}.goal-row .order-progress{grid-column:1/-1}.goal-row>strong{font-size:18px}.journey-feedback{bottom:34px;padding:10px 14px;gap:9px}.journey-feedback strong{font-size:12px}.journey-feedback span{font-size:10px}.journey-feedback>.journal-icon{width:26px}.modal-head h2{font-size:21px}}
-@media(max-width:370px) and (min-height:481px){.game-shell{padding:6px 8px;gap:5px}.heading h1{font-size:18px;letter-spacing:1px}.header-actions button{width:29px;min-height:34px}.stat{padding:6px;min-height:51px}.stat>strong{font-size:18px}.stat.goal>strong{font-size:15px}.stat>span{font-size:9px}.tabs button{min-height:36px;font-size:11px;gap:4px}.tabs .journal-icon{width:16px;height:16px}.pane{padding:8px;gap:7px}.market-pane{grid-template-rows:62px minmax(0,1fr) auto;gap:7px}.goods-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px}.good{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 3px 6px;text-align:center}.good[aria-pressed=true]{padding:11px 2px 5px}.good .ware{display:none}.good-name{font-size:12px}.good-prices{gap:6px;flex-wrap:wrap;justify-content:center}.good-prices>span{gap:2px}.good-prices small{font-size:9px}.good-prices strong{font-size:14px}.good-stock{font-size:9px;line-height:1.3}.specialty-badge{font-size:7px;top:3px;left:4px;right:10px}.good[aria-pressed=true]:after{right:3px}.trade-title{display:none}.trade-box{padding-top:6px;gap:4px}.quantity-line button{min-height:38px}.trade-actions button{min-height:42px}.trade-box .hint{font-size:9px}.route-link{min-height:27px;font-size:9px}.map-drawing{min-height:125px}.route-heading h2{font-size:19px}.route-styles button{min-height:36px}.route-controls{gap:6px}.service-card{gap:5px;padding:7px}.service-card>:is(.journal-icon,.ware){display:none}.service-card h3{font-size:12px}.service-card p{font-size:9px}.order-cargo{font-size:8px}.order-actions button{min-height:32px;min-width:48px;font-size:10px}.service-card .order-route{min-height:24px;min-width:48px;font-size:9px}.status-bar p{font-size:9px}.status-bar>button{font-size:8px}.setup-scene{height:85px;min-height:85px}.modal-body:has(.mode-options){gap:10px}}
-@media(max-height:480px) and (min-width:480px){.game-shell{padding:5px 9px;gap:4px}.heading{display:block}.heading h1{font-size:18px;letter-spacing:2px}.back{font-size:10px}.stat{min-height:35px;padding:4px 10px}.stat>strong{font-size:17px}.stat.goal>strong{font-size:14px}.stat>span{font-size:9px;letter-spacing:0}.progress,.cargo-meter{bottom:2px;left:10px;right:10px}.tabs{gap:6px}.tabs button{min-height:30px;font-size:11px;gap:6px}.tabs .journal-icon{width:16px;height:16px}.pane{padding:8px;gap:8px}.market-pane{grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);grid-template-rows:minmax(0,1fr)}.city-postcard{display:none}.goods-grid{grid-column:1;grid-row:1;gap:5px}.good{display:flex;align-items:center;justify-content:center;gap:2px;text-align:center;padding:5px 3px;min-height:0}.good[aria-pressed=true]{padding:4px 2px}.good .ware{display:none}.good-name{font-size:12px}.good-prices{gap:7px;justify-content:center;flex-wrap:wrap}.good-prices small{font-size:9px}.good-prices strong{font-size:13px}.good-prices>span{gap:3px}.good-stock{font-size:8px;padding:0}.specialty-badge{display:none}.trade-box{grid-column:2;grid-row:1;padding-left:10px;gap:5px;justify-content:center}.trade-title{display:flex}.trade-title h3{font-size:16px}.trade-title .short-city{font-size:10px}.trade-box .hint{min-height:0;font-size:9px}.quantity-line button{min-width:27px;min-height:32px;font-size:10px}.quantity-line output{min-width:25px;font-size:18px}.quantity-line .quiet{font-size:9px}.trade-actions button{min-height:37px;gap:7px}.trade-actions button strong{font-size:11px}.trade-actions button span{font-size:15px}.route-link{display:none}.status-bar{min-height:24px}.status-bar p{font-size:9px}.status-bar>button{font-size:9px}.route-pane{grid-template-columns:1.25fr 1fr;gap:12px}.route-cargo{display:none}.route-controls{gap:5px}.route-heading h2{font-size:16px}.route-heading .eyebrow,.route-heading .muted{font-size:9px}.route-styles button{min-height:30px;font-size:10px}.route-controls>#map-atlas{min-height:32px;font-size:10px}.route-controls>#travel{min-height:32px;font-size:12px}.route-controls #route-info{font-size:10px}.service-card{padding:4px 7px;gap:6px;min-height:34px}.service-card>:is(.journal-icon,.ware){display:none}.service-card h3{font-family:inherit;font-size:10px;font-weight:600;margin:0}.service-card p{font-size:9px;line-height:1.15}.order-cargo,.service-card .order-progress,.order-route{display:none}.service-card .level{font-size:8px}.service-card button{min-height:30px;min-width:55px;font-size:10px}.order-actions{max-width:25%}.order-actions button{max-width:none}.setup-scene{display:none}.mode-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.mode-card{padding:8px}.mode-card[aria-pressed=true]{padding:7px}.mode-card strong{font-size:14px}.mode-card span{font-size:10px;line-height:1.4}.modal-head h2{font-size:18px}.modal-body p{font-size:12px}.goal-row{padding:10px}.goal-row>strong{font-size:17px}.journey-feedback{bottom:26px;padding:8px 13px}.journey-feedback strong{font-size:12px}.journey-feedback span{font-size:10px}.journey-feedback>.journal-icon{width:25px}}
-.setup-scene{background:#f7f3e7}body.page-hidden *{animation-play-state:paused!important}
-
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-@media(min-width:701px) and (min-height:481px) and (max-height:820px){.route-pane{grid-template-rows:minmax(0,1fr)}.route-controls{min-height:0;gap:8px}.route-heading{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:baseline}.route-heading .eyebrow{grid-column:1/-1}.route-heading h2{margin:0;font-size:25px}.route-controls .forecast{font-size:10px}.route-controls .risk{min-height:38px}.route-controls #map-atlas{min-height:34px}}
-@media(max-width:370px) and (min-height:481px){.trade-box .route-link{display:none}}
-@media(max-width:370px) and (min-height:481px){.good{padding:5px 3px;gap:1px}.good[aria-pressed=true]{padding:4px 2px}.specialty-badge{font-size:0;width:5px;height:5px;left:5px;top:5px;border:1px solid #7d8f62;transform:rotate(45deg)}.trade-box .hint{line-height:1.25}}
-@media(max-width:300px),(max-height:309px){.game-shell{height:auto;min-height:100dvh}.stage{min-height:400px}.market-pane{min-height:400px}.market-pane .goods-grid{min-height:130px}.route-pane .map-drawing{min-height:160px}}
-
-/* Paper leaves, cloth-bound tabs and illustrated market plates. */
-body {
-  background-color: var(--paper);
-  background-image: radial-gradient(#926d430c .65px, transparent .85px),
-    repeating-linear-gradient(5deg, transparent 0 5px, #fffaf314 6px, transparent 7px);
-  background-size: 5px 7px, auto;
+/* Six goods share one shelf. The right page holds just the active trade and trip. */
+.market-pane,.route-pane {
+  display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1.75fr) minmax(325px,1fr);
+  gap:var(--pad);
 }
-.heading h1, .trade-title h3, .route-heading h2 { color: #494234; }
-.heading > span { color: #75644e; }
-.stats { background: #faf6e9; border-color: var(--book-edge); }
-.stat.goal { background: #e9ecdd; }
-.stat > strong { font-variant-numeric: tabular-nums; }
-.stage, dialog {
-  border-color: var(--book-edge);
-  box-shadow: 1px 2px 0 #ede6d5, 2px 3px 0 #cbbfa8, 3px 5px 9px #59452a0d;
+.market-shelf { min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr); gap:var(--gap); min-width:0; }
+.city-copy { display:flex; align-items:center; gap:14px; }
+#town-mark img { width:clamp(66px,7.3vw,96px); height:clamp(54px,9vh,84px); }
+#city-name { font-size:clamp(21px,2vw,30px); }
+#city-name:lang(zh-CN) { font-size:clamp(29px,3vw,40px); letter-spacing:.05em; }
+#season { color:var(--muted); font-size:14px; }
+#atlas { margin-left:auto; flex:none; display:flex; align-items:center; justify-content:center; gap:7px; }
+#atlas svg { stroke-width:1.5; }
+.goods-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:var(--gap); }
+.good {
+  position:relative; min-height:0; min-width:0; padding: 8% 3% 7%;
+  display:grid; grid-template-rows:minmax(0,1fr) auto auto; justify-items:center; align-items:center;
+  gap:clamp(4px,1vh,11px); background: #faf5e8 var(--market-grain);
+  border:1px solid #e8ddc5; border-radius:15px 12px 14px 13px;
 }
-.tabs button[aria-pressed=true], .service-nav button[aria-pressed=true] {
-  color: #373f32;
-  background: #e0e6d3;
-  border-color: #9ca78c;
-  box-shadow: inset 0 -2px 0 #aebc9f;
-}
-.tabs button:not([aria-pressed=true]) { color: #695d4c; }
-.tabs button svg, .service-card > svg { color: #645b4a; }
-.primary { background: var(--green); color: #fffcf0; }
-/* A page from the travel journal. Size the panorama against its own frame
-   so a tall phone and a short desktop window keep the whole cart in view. */
-.city-postcard {
-  container: postcard / size;
-  background: url("../../assets/game-grain.svg"), #fff4e3;
-  border-color: #c9b99d;
-}
-.city-scene {
-  position: absolute;
-  inset: auto 0 0 auto;
-  z-index: -1;
-  width: min(82%, 306cqh);
-  height: auto;
-  mask-image: linear-gradient(to right, transparent, black 20%),
-              linear-gradient(to bottom, transparent, black 15%);
-  mask-composite: intersect;
-}
-.city-copy {
-  height: 100%;
-  width: 32%;
-  padding-left: clamp(10px, 3cqw, 42px);
-  display: grid;
-  justify-items: start;
-  align-content: center;
-  gap: clamp(4px, 4cqh, 16px);
-  color: #4b4837;
-  font-size: clamp(11px, 1.6cqw, 15px);
-}
-.city-heading { display: grid; gap: clamp(2px, 2cqh, 10px); }
-.city-date, .specialty-note, #city-specialty, .local-good, #atlas {
-  display: flex;
-  align-items: center;
-  gap: .45em;
-}
-.city-copy svg {
-  width: 1.45em;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.city-date { color: #8a502a; font-size: .92em; }
-.city-heading h2 {
-  font: 500 clamp(24px, 15cqh, 54px)/1.1 KaiTi, STKaiti, Georgia, serif;
-  letter-spacing: .12em;
-  color: #3f4837;
-}
-.city-heading h2:not(:lang(zh-CN)) {
-  font-size: clamp(16px, 10cqh, 34px);
-  letter-spacing: 0;
-  text-wrap: balance;
-}
-.city-heading p { color: #70634e; line-height: 1.45; }
-.specialty-note { flex-wrap: wrap; gap: .25em .85em; }
-.specialty-note > :first-child { color: #786349; font-size: .88em; }
-#city-specialty { gap: .9em; }
-.local-good { gap: .25em; white-space: nowrap; font-weight: 600; }
-.local-good .ware { width: 2em; height: 2em; }
-#atlas {
-  padding: .35em .95em;
-  min-height: 44px;
-  color: #485a3e;
-  border-color: #a4ac8f;
-  background: #edf0dc;
-  box-shadow: 0 2px 0 #8e83562a;
-  white-space: nowrap;
-}
-#atlas:hover { background: #dfe9ce; border-color: #849673; }
-
-/* Wide windows place the trade notes alongside the town name. */
-@container postcard (min-aspect-ratio: 9/2) and (min-width: 660px) {
-  .city-copy {
-    width: calc(100% - min(58%, 260cqh));
-    grid-template-columns: 45% 1fr;
-    align-items: center;
-    column-gap: 4cqw;
-  }
-  .city-heading {
-    grid-row: span 2;
-    width: 100%;
-    border-right: 1px dashed #bca88b;
-    padding-right: 1.6cqw;
-    gap: 4cqh;
-  }
-  .city-heading h2 { font-size: clamp(32px, 23cqh, 56px); }
-  .city-heading h2:not(:lang(zh-CN)) { font-size: clamp(20px, 14cqh, 34px); }
-  .specialty-note { flex-direction: column; align-items: start; }
-  .local-good .ware { width: 2.5em; height: 2.5em; }
-}
-@container postcard (max-height: 260px) and (aspect-ratio < 9/2), (max-width: 659px), (max-height: 170px) {
-  .city-copy { row-gap: 3cqh; }
-  .city-heading p { display: none; }
-}
-@container postcard (max-height: 160px) and (max-width: 659px) {
-  .city-copy { width: 40%; font-size: 11px; gap: 3px; }
-  .city-scene { width: min(81%, 306cqh); }
-  .specialty-note > :first-child { display: none; }
-  .city-date { font-size: 10px; }
-  .city-heading { gap: 2px; }
-  .city-heading h2 { font-size: 26px; }
-  .city-heading h2:not(:lang(zh-CN)) { font-size: 16px; }
-  #atlas { min-height: 34px; padding: 3px 9px; }
-}
-@container postcard (max-height: 116px) {
-  .city-copy {
-    width: 54%;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 2px 6px;
-  }
-  .city-heading h2 { font-size: 23px; }
-  .city-heading h2:not(:lang(zh-CN)) { font-size: 14px; }
-  .city-date svg, #atlas svg { display: none; }
-  #atlas { grid-area: 1 / 2; padding: 3px 6px; }
-  .specialty-note { grid-column: 1 / -1; }
-  .city-scene { width: min(56%, 306cqh); }
-}
-@container postcard (max-height: 94px) {
-  .specialty-note:not(:lang(zh-CN)) { display: none; }
-}
-@container postcard (max-height: 73px) {
-  .specialty-note { display: none; }
-}
-@container postcard (max-aspect-ratio: 5/2) and (min-height: 161px) {
-  .city-scene { width: 100%; }
-  .city-copy {
-    width: 100%;
-    align-content: start;
-    padding: 4cqh 3.5cqw;
-    row-gap: 2cqh;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    font-size: clamp(12px, 2.6cqw, 16px);
-  }
-  .city-heading { display: flex; align-items: center; gap: 1em; }
-  .city-heading h2 { order: -1; }
-  .city-heading p { display: none; }
-  .specialty-note { grid-row: 2; }
-  #atlas { grid-area: 1 / 2; }
-}
-.ware {
-  display: block;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-.good { background: #fcf9ef; border-color: #d8cfb9; }
-.good[aria-pressed=true] { background: #ecf0df; border-color: #7a8e6a; }
-.good-details { display: contents; }
-.good-prices { min-width: 0; max-width: 100%; flex-wrap: wrap; row-gap: 1px; }
-.good-prices small, .good-stock { color: #686451; }
-.good-prices .price-sell strong { color: #895b3e; }
-.specialty-badge { color: #715331; }
-.trade-box, .work-row { border-color: #ccbea4; }
-.route-link { color: #604b35; background: #f3ead6; border-color: #d6c6a8; }
-/* Place the six towns and the road separately so the artwork keeps its proportions. */
-.map-drawing {
-  container: atlas / size;
-  isolation: isolate;
-  border: 1px solid #c8b999;
-  border-radius: 9px;
-  overflow: hidden;
-  background: #fcf2df;
-}
-.route-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#route-line { vector-effect: non-scaling-stroke; }
-.route-overlay .route-underlay { fill: none; stroke: #fff9e9; stroke-width: 6; }
-.route-overlay .route-trail {
-  stroke: #bd6e36;
-  stroke-width: 3;
-  stroke-dasharray: 7 7;
-  fill: none;
-  stroke-linecap: round;
-  animation: road-flow 12s linear infinite;
-}
-#route-wagon {
-  position: absolute;
-  width: min(10cqw, 15cqh, 88px);
-  transform: translate(-50%, -50%);
-  filter: drop-shadow(0 2px 1px #84552636);
-  pointer-events: none;
-}
-#route-wagon.westbound { transform: translate(-50%, -50%) scaleX(-1); }
-.map-drawing .map-city, .map-drawing .map-city:hover {
-  width: max-content;
-  max-width: 29%;
-  padding: 0;
-  min-width: 44px;
-  min-height: 44px;
-  justify-content: center;
-  gap: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  color: #4d4032;
-  font-size: clamp(11px, 2cqw, 17px);
-}
-.map-drawing .map-city.selected:not(:focus-visible) { outline: none; }
-.map-city .journal-icon {
-  width: min(23cqw, 30cqh, 190px);
-  height: min(17cqw, 22cqh, 145px);
-  object-fit: contain;
-  object-position: bottom;
-  transition: transform .16s;
-}
-.map-city .town-label {
-  position: relative;
-  max-width: 100%;
-  min-width: 3.6em;
-  padding: .23em .65em;
-  border: 1px solid #b7a27e;
-  border-radius: 7px 5px 8px 5px;
-  background: #fffbee;
-  box-shadow: 0 2px 0 #8b6c4029;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.town-label:lang(zh-CN) { letter-spacing: .1em; font-weight: 600; }
-.map-city.current .town-label { color: #fffdf4; border-color: #465c40; background: #536d4d; }
-.map-city.selected .town-label {
-  color: #793e21;
-  background: #ffdfaa;
-  border-color: #b66e37;
-  outline: 1px dashed #b66e37;
-  outline-offset: 2px;
-}
-.map-city:focus-visible { outline: 2px solid #725432; outline-offset: 3px; }
-@media (hover: hover) {
-  .map-city:hover .journal-icon { transform: translateY(-3px); }
-  .map-city:hover .town-label { border-color: #755131; }
-}
-.map-caption {
-  left: 2.2%;
-  bottom: 3%;
-  color: #425939;
-  border: 1px solid #c9c7a8;
-  background: #fffcf0ed;
-  border-radius: 5px 7px 4px 7px;
-  padding: .35em .65em;
-  font-size: clamp(10px, 1.7cqw, 14px);
-}
-.map-caption::before {
-  content: "";
-  display: inline-block;
-  width: .6em;
-  height: .6em;
-  border-radius: 50%;
-  background: #536d4d;
-  margin-right: .45em;
-}
-@container atlas (max-width: 480px), (max-height: 245px) {
-  .map-drawing .map-city { font-size: 10px; }
-  .map-city .town-label { padding: 2px 4px; }
-  .map-caption { max-width: 31%; font-size: 9px; padding: 2px 4px; }
-  .route-overlay .route-underlay { stroke-width: 4; }
-  .route-overlay .route-trail { stroke-width: 2; stroke-dasharray: 4 5; }
-}
-@container atlas (max-width: 480px) and (min-height: 255px) {
-  .map-drawing .map-city:lang(zh-CN) { font-size: 12px; }
-}
-@container atlas (max-height: 290px) {
-  .map-caption { display: none; }
-  .map-city.current .town-label::before { content: "● "; color: #f7daa0; }
-}
-@container atlas (max-height: 205px) {
-  .map-drawing .map-city { font-size: 9px; }
-  .map-city .town-label { padding-block: 1px; }
-  #route-wagon { display: none; }
-}
-@container atlas (max-height: 168px) {
-  .map-city .journal-icon { height: 18cqh; }
-}
-.destination-scene { display: none; }
-.route-heading h2:not(:lang(zh-CN)) { letter-spacing: 0; }
-@media (min-width: 701px) and (min-height: 640px), (min-height: 760px) and (orientation: portrait) {
-  .route-controls { container-type: inline-size; }
-  .route-controls .route-heading {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-flow: column nowrap;
-    align-items: start;
-    justify-content: center;
-    gap: 3px;
-    border: 1px solid #c9b99d;
-    border-radius: 7px 10px 7px 9px;
-    overflow: hidden;
-    background: url("../../assets/game-grain.svg"), #fff4e3;
-    min-height: 100px;
-    height: clamp(100px, 27cqw, 172px);
-    padding: 4px 60% 4px 12px;
-  }
-  .route-heading .destination-scene {
-    display: block;
-    position: absolute;
-    z-index: -1;
-    bottom: 0;
-    right: 0;
-    width: 73%;
-    height: auto;
-    max-height: 100%;
-    object-fit: contain;
-    object-position: right bottom;
-    border: 0;
-    border-radius: 0;
-    mask-image: linear-gradient(to right, transparent, black 21%), linear-gradient(transparent, black 17%);
-    mask-composite: intersect;
-  }
-  .route-heading .eyebrow { letter-spacing: .04em; font-size: 11px; color: #855331; line-height: 1.25; }
-  .route-heading h2 { margin: 0; line-height: 1.1; color: #3f4837; }
-  .route-heading h2:not(:lang(zh-CN)) { font-size: clamp(15px, 1.6vw, 21px); }
-}
-.service-card { background: #fcf8ed; border-color: #d5c8af; }
-.ledger-summary { background: #eceddf; border-color: #c5cbb4; }
-.ledger-pane .log li:first-child { background: #efe8d7; }
-.ledger-pane .log li > span:first-child { color: #805d40; }
-dialog::backdrop { background: #44463864; backdrop-filter: blur(3px); }
-.setup-choices { display: flex; flex-direction: column; gap: 12px; }
-.setup-choices > p:last-child { font-size: 12px; line-height: 1.55; color: var(--muted); }
-.setup-scene {
-  margin: 0;
-  position: relative;
-  background: #fdefda;
-  border-color: var(--book-edge);
-}
-.setup-scene img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
-.setup-scene figcaption {
-  display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  color: #483e2e;
-}
-.setup-scene figcaption strong { font: 500 28px/1.2 KaiTi, STKaiti, Georgia, serif; }
-.setup-scene figcaption span { font-size: 12px; letter-spacing: .07em; color: #6c5e48; }
-.mode-card { border-color: #d9ccaf; background: #fcf8eb; }
-.mode-card[aria-pressed=true] { border-color: #7a8d69; background: #e9eddb; }
-.mode-card strong::before {
-  content: ""; display: inline-block; width: .52em; height: .52em; margin-inline-end: .48em;
-  border: 1px solid #9a8e73; border-radius: 50%; vertical-align: .08em;
-}
-.mode-card[aria-pressed=true] strong::before { background: var(--green); border-color: var(--green); }
-
-@media (min-width: 701px) and (min-height: 481px) {
-  dialog[data-kind="setup"] { width: min(920px, calc(100vw - 32px)); }
-  #dialog[data-kind="setup"] .modal-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
-    align-items: start;
-    gap: 14px 24px;
-  }
-  .setup-scene { grid-row: 1 / 3; height: 100%; min-height: 0; border-radius: 4px 7px 5px 3px; }
-  .setup-scene img { position: absolute; inset: 0; height: calc(100% - 76px); }
-  .setup-scene figcaption { position: absolute; inset: auto 0 0; height: 76px; padding: 8px 17px; border-top: 1px solid #bdad8e; }
-  .setup-choices, .modal-body:has(.setup-choices) > .modal-buttons { grid-column: 2; }
-  .setup-choices .mode-options { display: grid; grid-template-columns: 1fr; gap: 7px; }
-  .mode-card { padding: 9px 13px; gap: 3px; }
-  .mode-card[aria-pressed=true] { padding: 8px 12px; }
-  .mode-card span { font-size: 12px; line-height: 1.5; }
-}
-@media (min-width: 1001px) and (min-height: 600px) {
-  .good { grid-template-columns: clamp(54px, 5.9vw, 84px) minmax(0, 1fr); column-gap: 14px; }
-  .good .ware { width: 100%; height: auto; max-height: 84px; grid-row: 1 / 4; }
-  .good-stock { grid-column: 2; justify-self: start; }
-  .good-prices { gap: 10px; }
-}
-@media (max-width: 700px) and (min-height: 481px), (max-width: 479px) {
-  .game-shell {
-    --shell-gutter: 10px;
-    padding-top: max(6px, env(safe-area-inset-top));
-    padding-right: max(var(--shell-gutter), env(safe-area-inset-right));
-    padding-bottom: max(6px, env(safe-area-inset-bottom));
-    padding-left: max(var(--shell-gutter), env(safe-area-inset-left));
-  }
-  .market-pane {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(59px, .42fr) minmax(min-content, 1fr) max-content;
-    gap: 7px;
-    padding-block: 8px;
-    overflow-y: auto;
-  }
-  .goods-grid { grid-template-rows: repeat(3, minmax(min-content, 1fr)); gap: 6px; }
-  .good-name, .good-stock { overflow-wrap: anywhere; }
-  .trade-box { grid-area: 3 / 1; }
-}
-@media (min-width: 371px) and (max-width: 700px) and (min-height: 481px), (min-width: 371px) and (max-width: 479px) {
-  .good {
-    grid-template-columns: 32px minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    gap: 1px 5px;
-    min-height: 44px;
-    padding: 5px 6px;
-  }
-  .good[aria-pressed=true] { padding: 4px 5px; }
-  .good .ware { grid-area: 1 / 1; width: 25px; height: 21px; }
-  .good-name { padding-right: 10px; }
-  .good-prices { grid-area: 2 / 1 / 3 / -1; justify-self: center; justify-content: center; column-gap: 6px; }
-  :is(:lang(zh-CN), :lang(ja), :lang(ko)) .good .ware { grid-row: 1 / 3; width: 32px; height: 32px; }
-  :is(:lang(zh-CN), :lang(ja), :lang(ko)) .good-prices { grid-column: 2; justify-self: start; justify-content: start; }
-  .good-details {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: 1px 6px;
-    grid-area: 3 / 1 / 4 / -1;
-    justify-self: stretch;
-    text-align: center;
-    line-height: 1.2;
-  }
-  .specialty-badge { position: static; letter-spacing: 0; }
-}
-@media (max-width: 370px) and (min-height: 481px) {
-  .game-shell { --shell-gutter: 8px; }
-  .market-pane {
-    grid-template-rows: minmax(min-content, .25fr) minmax(min-content, 1fr) max-content;
-    padding-bottom: 4px;
-  }
-  .city-postcard { min-height: 59px; }
-  .goods-grid { grid-template-rows: repeat(2, minmax(min-content, 1fr)); gap: 5px; }
-  .good-stock { line-height: 1.2; }
-}
-@media (min-width: 371px) and (max-width: 700px) and (min-height: 481px) and (max-height: 680px) {
-  .trade-title, .trade-hint-full, .trade-box .route-link { display: none; }
-  .trade-hint-short { display: inline; }
-  .trade-box { gap: 5px; }
-}
-@media (min-width: 371px) and (max-width: 700px) and (min-height: 681px) and (max-height: 725px) {
-  .market-pane:is(:lang(es), :lang(pt-BR)) .trade-title { display: none; }
-}
-@media (min-width: 701px) and (min-height: 481px) and (max-height: 650px) {
-  .market-pane { grid-template-rows: minmax(126px, .72fr) minmax(0, 1fr); }
-}
-@media (max-width: 479px) and (max-height: 480px) {
-  .game-shell { grid-template-columns: minmax(0, 1fr); }
-  .stat { padding-inline: 8px; }
-  .tabs { gap: 4px; }
-  .tabs button { min-width: 0; gap: 4px; font-size: 11px; letter-spacing: 0; overflow-wrap: anywhere; }
-  .tabs .journal-icon { width: 16px; height: 16px; }
-  .specialty-badge { display: none; }
-  .goods-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(min-content, 1fr)); }
-  .good { grid-template-columns: minmax(0, 1fr); text-align: center; }
-  .good .ware { display: none; }
-  .good-name, .good-prices, :is(:lang(zh-CN), :lang(ja), :lang(ko)) .good-prices { grid-column: 1; justify-self: center; }
-  .good-name { padding: 0; }
-  .good-prices { justify-content: center; }
-  .trade-box { border-left: 0; border-top: 1px dashed var(--line); padding: 7px 0 0; gap: 5px; }
-  .trade-box .hint { min-height: 0; }
-}
-@media (max-width: 700px) and (min-height: 481px) {
-  .setup-scene { display: flex; height: clamp(85px, 20vh, 155px); min-height: 0; }
-  .setup-scene img { width: 63%; object-position: 49% 55%; }
-  .setup-scene figcaption { padding: 8px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .setup-scene figcaption strong { font-size: clamp(18px, 5.5vw, 26px); }
-  .setup-scene figcaption span { font-size: 10px; }
-  .setup-choices { gap: 9px; }
-}
-@media (max-height: 480px) and (min-width: 480px) {
-  .setup-choices { gap: 8px; }
-  .setup-choices > p:last-child { font-size: 10px; }
-  .good { display: grid; grid-template: auto auto auto / 22px minmax(0, 1fr); align-content: center; column-gap: 3px; }
-  .good .ware { display: block; grid-area: 1 / 1; justify-self: end; width: 20px; height: 20px; }
-  .good-name { grid-area: 1 / 2; justify-self: start; overflow-wrap: anywhere; }
-  .good-prices, .good-stock { grid-column: 1 / -1; justify-self: center; }
-}
-/* Take advantage of tall screens to show both the route and the upcoming market. */
-@media (max-width: 900px) and (min-height: 760px) and (orientation: portrait) {
-  .route-pane { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
-  .route-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .route-heading { grid-area: 1 / 1 / 2 / -1; }
-  .route-heading h2 { margin: 0; }
-  .route-styles { grid-area: 2 / 1 / 3 / -1; }
-  .route-controls #route-info { grid-area: 3 / 1; align-self: center; }
-  .route-controls .risk { grid-area: 3 / 2; }
-  .route-controls #map-atlas { grid-area: 4 / 1; }
-  .route-controls #travel { grid-area: 4 / 2; }
-  .route-controls .forecast { grid-area: 5 / 1 / 6 / -1; }
-  .route-controls .route-cargo { grid-column: 1 / -1; }
+.good:nth-child(even) { border-radius:12px 16px 13px 15px; }
+.good .ware { height:100%; min-height:0; width:78%; max-height:166px; mix-blend-mode:multiply; transition: transform .2s; }
+.good[aria-pressed=true] { border-color:#6c8758; box-shadow:inset 0 0 0 1px #6c8758; background-color:#eef2e1; }
+.good[aria-pressed=true]::after { content:"✓"; position:absolute; top:9px; right:9px; width:23px; height:23px; color:white; font-size:15px; font-weight:bold; line-height:22px; border-radius:50% 47% 51% 48%; background:var(--green); }
+.good-name { font-size:clamp(15px,1.45vw,20px); }
+.good-name:lang(zh-CN) { font: 600 clamp(19px,1.8vw,24px)/1.05 var(--script); }
+.good-prices { display:flex; justify-content:center; gap:clamp(8px,1vw,16px); }
+.good-prices>span { display:flex; align-items:baseline; gap:5px; }
+.good-prices small { font-size:13px; font-weight:400; }
+.good-prices strong { font: 600 clamp(16px,1.45vw,20px)/1 Georgia,serif; }
+.price-buy { color:var(--leaf); }
+.price-sell { color:var(--rust); }
+.specialty-badge { position:absolute; top:10px; left:8px; padding:3px 9px; color:#8c5020; font-size:12px; background:#f7e3b6; border-radius: 5px 9px 4px 8px; transform:rotate(-3deg); }
+.held { padding-left:5px; font:600 15px "Segoe UI",sans-serif; color:var(--leaf); }
+.ticket,.route-controls { border-left:1px dashed #cfc1a6; padding-left:var(--pad); min-width:0; display:flex; flex-direction:column; justify-content:space-evenly; gap:12px; }
+.trade-box,.next-stop { display:grid; gap:clamp(9px,1.7vh,18px); }
+.trade-head,.quantity-line,.stepper,.trade-action,.next-name { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.trade-title h3 { font:600 clamp(20px,2vw,28px)/1.2 var(--script); }
+#selected-held { font-size:14px; color:var(--muted); }
+.trade-head .segmented { flex:none; min-width:42%; }
+.quantity-line>button { width:33%; height:var(--control); padding:0 4px; color:var(--leaf); }
+.quantity-line { gap:12px; }
+.stepper { border:1px solid var(--line); background:#fffaf0; border-radius:11px; flex:1; height:var(--control); }
+.stepper button { background:transparent; height:100%; border:none; font-size:24px; min-height:0; width:27%; padding:0; }
+#quantity { font:600 24px/1 Georgia,serif; }
+.trade-action,#quick-go,#travel { min-height:var(--control); font-size:clamp(16px,1.3vw,18px); }
+.trade-action { padding-inline:7%; }
+.trade-action strong { font:600 21px Georgia,serif; }
+#trade-hint { min-height:1.4em; color:var(--leaf); }
+#trade-hint.trade-warning { color:var(--rust); }
+.next-stop { border-top:1px dashed #d6c9ad; padding-top:clamp(8px,1.7vh,18px); gap:clamp(5px,.9vh,10px); }
+#plan-route { display:grid; gap:8px; padding:0; background:none; border:none; color:var(--ink); }
+.mini-road { display:flex; width:94%; margin:auto; justify-content:center; align-items:center; height:clamp(78px,15vh,158px); }
+.mini-road img { width:38%; height:100%; }
+.mini-road svg { flex:1; min-width:0; height:40%; stroke-width:4; stroke-dasharray: 8 10; stroke:#d29251; margin-top:8%; }
+#next-town { display:block; width:33%; height:86%; }
+#next-town img { width:100%; }
+.next-name { justify-content:center; font-size:clamp(15px,1.4vw,19px); }
+#change-route { color:var(--leaf); font-size:14px; font-weight:500; padding-left:7px; white-space:nowrap; }
+#next-info { font-size:13px; }
+#quick-go:not(.primary) { color:var(--leaf); }
+@media (hover:hover) {
+  .good:enabled:hover { transform:translateY(-2px); border-color:#9b9f78; background-color:#f3efd9; }
+  .good:hover .ware { transform:rotate(-3deg) scale(1.04); }
+  #plan-route:enabled:hover #change-route { text-decoration:underline; }
 }
 
-.route-controls .net-value{display:block;color:var(--green);line-height:1.3;font-size:inherit;font-weight:650}
-#relay:not([hidden]){background:#fbedd2;border-color:#bd9564;overflow-wrap:anywhere;padding-inline:3px}
+/* The buildings and the selected road are the map's interactive landmarks. */
+.map-drawing { position:relative; min-width:0; min-height:0; container-type:size; }
+.route-overlay,#map-cities { position:absolute; inset:0; width:100%; height:100%; }
+.route-overlay use { fill:none; stroke-linecap:round; }
+#route-line { vector-effect:non-scaling-stroke; }
+.route-underlay { stroke:#f6e6be; stroke-width:9; }
+.route-trail { stroke:#be783e; stroke-width:3; stroke-dasharray:6 9; animation:trail 3s linear infinite; }
+@keyframes trail { to { stroke-dashoffset:-30; } }
+#route-wagon { position:absolute; width:17%; height:20%; transform:translate(-50%,-50%); pointer-events:none; }
+#route-wagon.westbound { transform:translate(-50%,-50%) scaleX(-1); }
+.map-city,.map-city:disabled {
+  position:absolute; background:transparent; border:0; padding:0; transform:translate(-50%,-50%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; width:30%; min-height:0;
+  gap:4px; color:var(--ink);
+}
+.map-city:enabled:active { transform:translate(-50%,-50%) scale(.97); }
+.map-city img { width:90%; height:clamp(30px,23cqh,165px); }
+.town-label { position:relative; padding:4px 10px; font-size:clamp(13px,1.2vw,18px); border-radius:8px; border:1px solid transparent; }
+.map-city.current .town-label { background: var(--green); color:var(--card); }
+.map-city.selected .town-label { background:#fae6ba; color:#844a22; border-color:#dba263; }
+.map-city.selected::before { content:""; position:absolute; inset:-6px 0; border:2px dashed #c88846; border-radius:40% 47% 48% 43%; }
+.map-caption { position:absolute; bottom:-8px; left:5px; font-size:13px; color:var(--leaf); }
+.route-heading { display:grid; gap:6px; text-align:center; }
+.route-styles button { min-height:40px; }
+.route-controls { text-align:center; }
+.net-value { display:block; margin-top:.4em; color:var(--leaf); font-size:19px; }
+.map-tools { gap:8px; justify-content:space-between; }
+.map-tools button { flex:auto; font-size:14px; }
+#route-return { border:none; }
+
+@media (max-width:1050px) {
+  :root { --gap:11px; --pad:17px; }
+  .back span { display:none; }
+  .back::after { display:none; }
+  .identity { gap:6px; }
+  .tabs button { font-size:14px; padding:4px 6px; }
+  .stat { gap:5px; font-size:13px; }
+  .stat strong { font-size:18px; }
+  .stat svg:not(.chevron) { height:27px; width:27px; }
+  .goods-grid { gap:10px; }
+  .good-prices { gap:8px; }
+  .good-prices small { font-size:12px; }
+  .good-prices>span { gap:3px; }
+  .good-name { font-size:14px; }
+  .city-copy { gap:10px; }
+  .good { padding-inline:2px; }
+  #selected-held { font-size:12px; }
+  .trade-head button { padding-inline:7px; }
+}
+@media (min-width:901px) and (max-width:1120px) {
+  .stat.goal .goal-total { display:none; }
+  .stat.goal .goal-percent { display:block; }
+  .good-prices:not(:lang(zh-CN),:lang(ja),:lang(ko)) { flex-direction:column; gap:4px; }
+  .good-prices>span { justify-content:space-between; gap:6px; }
+  .city-copy:not(:lang(zh-CN)) { display:grid; grid-template-columns:auto 1fr auto; gap:3px 8px; }
+  #town-mark,#atlas { grid-row:1/3; }
+  #atlas { grid-column:3; }
+  #season { grid-row:2; }
+}
+@media (min-width:901px) and (max-height:680px) {
+  :root { --pad:14px; --control:40px; --gap:9px; }
+  .stats,.tabs { min-height:46px; height:46px; }
+  .status-bar { min-height:32px; }
+  .ticket,.trade-box,.next-stop,.route-controls { gap:7px; }
+  .mini-road { height: min(11vh,90px); }
+  .next-stop { padding-top:6px; }
+  .service-card { padding:9px; gap:5px; }
+  .card-copy { gap:4px; }
+  .service-card img { height:22%; }
+}
+@media (max-width:900px) and (min-height:501px), (max-width:539px) {
+  :root { --gap:clamp(6px,1.25vh,12px); --pad:clamp(10px,2.7vw,20px); --control:clamp(40px,5.5vh,52px); }
+  body { font-size:14px; }
+  .game-shell { grid-template-columns:1fr auto; grid-template-rows:auto auto minmax(0,1fr) auto auto; padding-top:max(3px,env(safe-area-inset-top)); }
+  .identity { grid-area:1/1; }
+  .header-actions { grid-area:1/2; gap:4px; }
+  .tabs { grid-area:5/1/6/-1; height:clamp(48px,7.7vh,74px); justify-content:space-evenly; gap:3px; }
+  .tabs button { justify-content:center; flex-direction:column; padding:3px 0; gap:2px; font-size:13px; flex:1; height:100%; }
+  .tabs button img { width:36px; height:50%; }
+  .tabs [aria-pressed=true]::after { top:0; left:25%; width:50%; height:0; border-radius:40%; }
+  .pending::before { right:20%; }
+  h1 { font-size:18px; }
+  h1:lang(zh-CN) { font-size:24px; }
+  .stats { margin-top:1px; min-height:clamp(46px,6.9vh,64px); grid-template-columns:1fr 1fr 1fr 1.13fr; }
+  .stat,.stat.goal { display:grid; grid-template-columns:auto auto; align-items:center; gap:2px 4px; font-size:12px; }
+  .stat svg:not(.chevron) { width:18px; height:18px; }
+  .stat strong { grid-column:1/-1; text-align:center; font-size:16px; }
+  .goal-total, .stat.goal .chevron { display:none; }
+  .goal-percent { display:block; }
+  .progress,.cargo-meter { bottom:-3px; height:2px; }
+  .status-bar { font-size:12px; line-height:1.3; min-height:30px; padding-inline:2px; }
+  #save { min-width:26px; min-height:26px; justify-content:center; }
+  #save-label { display:none; }
+  .warning #save-label { display:block; max-width:95px; font-size:11px; }
+  .stage { border-radius:14px; }
+  .market-pane,.route-pane { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; gap:var(--gap); }
+  .market-shelf { min-height:0; }
+  .city-copy { gap:8px; }
+  #town-mark img { width:clamp(42px,13vw,72px); height:clamp(34px,5.6vh,65px); }
+  #city-name,#city-name:lang(zh-CN) { font-size:clamp(17px,4.2vw,25px); }
+  #city-name:lang(zh-CN) { font-size:24px; }
+  #season { font-size:12px; }
+  #atlas { font-size:13px; min-height:36px; padding:5px 8px; gap:5px; }
+  #atlas svg { width:17px; }
+  .goods-grid { gap:clamp(5px,1.5vw,12px); }
+  .good { padding:7px 1px; gap:5px; border-radius:10px; }
+  .good:nth-child(even) { border-radius:11px; }
+  .good-name,.good-name:lang(zh-CN) { font-size:clamp(14px,2.2vw,18px); }
+  .good-name:lang(zh-CN) { font-size:clamp(17px,2.3vw,21px); }
+  .held { font-size:12px; padding-left:3px; }
+  .good-prices { gap:6px; }
+  .good-prices small { font-size:11px; }
+  .good-prices strong { font-size:15px; }
+  .specialty-badge { font-size:11px; top:4px; left:3px; padding:2px 4px; }
+  .good[aria-pressed=true]::after { width:18px; height:18px; line-height:18px; font-size:12px; right:4px; top:4px; }
+  .ticket,.route-controls { border:none; padding:var(--gap) 0 0; border-top:1px dashed var(--paper-edge); gap:var(--gap); }
+  .trade-box { gap:var(--gap); grid-template-columns:1fr 1fr; }
+  .trade-head,.quantity-line,#trade-hint { grid-column:1/-1; }
+  .trade-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .trade-title h3 { font-size:20px; }
+  .trade-head .segmented { min-width:38%; }
+  .segmented button { min-height:33px; }
+  .trade-action { grid-column:1/-1; font-size:16px; }
+  .trade-action strong, #quantity { font-size:20px; }
+  .hint,#next-info { font-size:13px; }
+  .next-stop { grid-template-columns:minmax(0,1fr) auto; gap:3px 6px; padding-top:var(--gap); }
+  #plan-route { grid-column:1; display:flex; justify-content:space-between; align-items:center; width:100%; min-height:34px; }
+  .next-name { justify-content:space-between; gap:4px; width:100%; font-size:15px; }
+  .mini-road { width:30%; height:clamp(33px,5.7vh,66px); }
+  #next-info { grid-column:1/-1; text-align:left; }
+  #quick-go { grid-area:1/2; font-size:14px; min-width:110px; max-width:38vw; padding:5px 10px; }
+  #change-route { font-size:12px; }
+  .next-stop:has(#quick-go:not([hidden])) .mini-road { display:none; }
+  .route-heading { display:flex; align-items:center; justify-content:center; gap:12px; }
+  .route-heading h2 { font-size:21px; }
+  .route-styles button { min-height:37px; }
+  .route-controls { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .route-controls>* { grid-column:1/-1; }
+  .route-controls #travel { grid-column:1/-1; }
+  .net-value { display:inline; font-size:15px; }
+  #route-return { min-height:30px; }
+  .map-caption { bottom:0; left:0; font-size:12px; }
+  .town-label { padding:3px; font-size:13px; }
+  .service-list { grid-template-columns:1fr; grid-template-rows:repeat(3,minmax(0,1fr)); }
+  .service-card { flex-direction:row; text-align:left; gap:8px; padding:9px; }
+  .card-copy { flex:1; gap:4px; }
+  .service-card img { width:18%; height:88%; }
+  .service-card button { font-size:14px; padding:6px; min-width:72px; max-width:27%; }
+  .order-actions { flex-direction:column; gap:5px; }
+  .order-actions button { max-width:none; }
+  .order-progress { margin:0; }
+  .card-copy h3 { font-size:16px; }
+  .card-copy p,.level,.order-cargo { font-size:13px; }
+  .service-nav,.work-row,.ledger-tools { gap:6px; }
+  .service-nav button,.ledger-tools button { min-width:0; padding:5px 8px; flex:auto; }
+  .work-row { padding-top:8px; }
+  .work-row button { flex:none; }
+  .ledger-summary { font-size:13px; }
+  .log { padding:0; }
+  .log li { grid-template-columns:64px auto; gap:6px; }
+}
+@media (max-width:600px) {
+  #new span { display:none; }
+  .identity { gap:0; }
+  .good-prices:not(:lang(zh-CN),:lang(ja)) small { display:none; }
+  .good-prices:not(:lang(zh-CN),:lang(ja)) .price-sell::before { content:"/"; color:var(--muted); margin-right:3px; }
+  .good-name:not(:lang(zh-CN)) { font-size:13px; }
+  .good-name .held { font-size:11px; }
+  .city-copy:not(:lang(zh-CN)) { display:grid; grid-template-columns:auto 1fr auto; gap:1px 6px; }
+  #town-mark,#atlas { grid-row:1/3; }
+  #atlas { grid-column:3; }
+  #season { grid-row:2; }
+  .card-copy p,.level,.order-cargo { font-size:12px; line-height:1.3; }
+  .order-actions button { min-height:38px; }
+  dialog { width:96vw; }
+  .modal-head,.modal-footer,.modal-body { padding:10px 14px; }
+  .modal-head h2 { font-size:20px; }
+  [data-kind=setup] .modal-body { display:block; }
+  .setup-scene { display:none; }
+  .next-stop:has(#quick-go:not([hidden])) #change-route { display:none; }
+  .next-stop:has(#quick-go:not([hidden])) .next-name { color:var(--leaf); }
+  .next-name strong { text-align:left; }
+  .next-name:not(:lang(zh-CN)) { font-size:13px; }
+  .mini-road:not(:lang(zh-CN),:lang(ja)) { display:none; }
+  .service-card:not(:lang(zh-CN),:lang(ja)) img { width:12%; }
+  .service-card:not(:lang(zh-CN),:lang(ja)) h3 { font-size:14px; }
+}
+@media (max-width:900px) and (max-height:740px) {
+  :root { --control:40px; --gap:6px; --pad:9px; }
+  .game-shell { padding-top:max(1px,env(safe-area-inset-top)); }
+  .stat { font-size:12px; }
+  .stats { min-height:46px; }
+  .tabs { height:46px; }
+  .tabs button { flex-direction:row; gap:4px; }
+  .tabs button img { width:24px; }
+  .good { padding-block:4px; gap:3px; }
+  .ticket { gap:5px; }
+  .trade-box { gap:5px; }
+  .mini-road { height:32px; }
+  .hint,#next-info { font-size:12px; }
+  .trade-head { gap:4px; }
+  .trade-title { gap:3px; }
+  .segmented button { min-height:30px; }
+  .trade-title h3 { font-size:18px; }
+  .good-name:lang(zh-CN) { font-size:16px; }
+  .specialty-badge { font-size:10px; }
+  .good-prices strong { font-size:14px; }
+  .route-controls { gap:4px; }
+  .route-heading { font-size:12px; gap:5px; }
+  .map-tools button { min-height:36px; }
+  .order-actions { gap:3px; }
+}
+@media (max-width:900px) and (max-height:630px), (max-width:359px) {
+  .game-shell { padding-inline:max(6px, env(safe-area-inset-left)) max(6px,env(safe-area-inset-right)); }
+  .back,#help,#new { min-height:36px; min-width:36px; }
+  #help::before { inset:6px; }
+  .tabs button { font-size:12px; }
+  .tabs button img { display:none; }
+  .tabs { height:38px; }
+  .market-shelf { min-height:0; gap:4px; }
+  .good { padding-block:4px; gap:2px; }
+  .specialty-badge { top:3px; left:2px; padding:1px 3px; }
+  .good[aria-pressed=true]::after { width:15px; height:15px; line-height:15px; right:3px; top:3px; }
+  .good .ware { width:65%; }
+  .good-name:not(:lang(zh-CN)) { font-size:12px; }
+  .trade-title { display:block; }
+  .trade-title h3 { font-size:16px; }
+  #selected-held { font-size:11px; }
+  .next-stop,.ticket { padding-top:4px; }
+  .next-stop { gap:2px; }
+  .mini-road { display:none; }
+  .next-name { font-size:14px; }
+  #plan-route { min-height:24px; }
+  #next-info { font-size:11px; }
+  .stat.goal { padding:0; }
+  .stat.goal svg:not(.chevron) { display:none; }
+  #goal-label { grid-column:1/-1; text-align:center; }
+  .service-card { padding:5px; }
+  .service-card img { display:none; }
+  .service-card h3 { font-size:14px; }
+  .service-nav button { font-size:13px; }
+  .status-bar { min-height:23px; }
+  .work-row { padding-top:4px; }
+  .town-label { font-size:12px; }
+}
+@media (max-width:539px) and (max-height:545px) {
+  .market-pane,.caravan-pane,.route-pane { grid-template-rows:auto auto; }
+  .market-shelf { height:220px; }
+  .map-drawing { height:235px; }
+  .service-card { min-height:112px; }
+}
+
+/* Short landscape uses the full width and keeps both pages side by side. */
+@media (min-width:540px) and (max-height:500px) {
+  :root { --pad:8px; --gap:6px; --control:36px; }
+  body { font-size:13px; }
+  .game-shell { padding-block:max(1px,env(safe-area-inset-top)) max(2px,env(safe-area-inset-bottom)); grid-template-columns:auto minmax(0,1fr) auto; }
+  .topbar { display:contents; }
+  h1,.stat svg,.tabs button img,.mini-road,.status-bar #save-label,.service-card img,.map-caption,#route-wagon { display:none; }
+  .identity { grid-area:1/1; }
+  .header-actions { grid-area:1/3; gap:2px; }
+  .back,.icon-button,#new,.tabs button,.stat.goal { min-height:33px; min-width:34px; }
+  #help::before { inset:5px; }
+  #new span { display:none; }
+  .tabs { grid-area:1/2; height:36px; gap:5px; }
+  .tabs button { flex:none; padding:3px 9px; }
+  .tabs [aria-pressed=true]::after { top:auto; bottom:-3px; }
+  .stats { grid-area:2/1/3/-1; margin:0 0 3px; min-height:33px; }
+  .stat,.stat.goal { display:flex; gap:6px; font-size:12px; }
+  .stat strong { font-size:15px; }
+  .progress,.cargo-meter { bottom:0; }
+  .goal-total { display:none; }
+  .goal-percent { display:block; }
+  .status-bar,#save { min-height:19px; font-size:11px; line-height:1.2; padding:0 2px; }
+  .market-pane,.route-pane { grid-template-columns:minmax(0,1.6fr) minmax(235px,1fr); grid-template-rows:1fr; gap:8px; }
+  .market-shelf { min-height:0; gap:5px; }
+  .city-copy,.city-copy:not(:lang(zh-CN)) { display:flex; gap:6px; }
+  #town-mark img { width:39px; height:30px; }
+  #city-name,#city-name:lang(zh-CN) { font-size:18px; }
+  #season { font-size:11px; }
+  #atlas { min-height:30px; padding:2px 6px; font-size:12px; }
+  .goods-grid { gap:5px; }
+  .specialty-badge { left:3px; top:3px; padding:2px; font-size:10px; }
+  .good .ware { width:56%; }
+  .good[aria-pressed=true]::after { width:16px; height:16px; line-height:16px; font-size:11px; top:3px; right:3px; }
+  .good-name,.good-name:lang(zh-CN) { font-size:14px; line-height:1.05; }
+  .good-prices strong { font-size:14px; }
+  .good-prices:not(:lang(zh-CN),:lang(ja)) small { display:none; }
+  .good-prices:not(:lang(zh-CN),:lang(ja)) .price-sell::before { content:"/"; color:var(--muted); margin-right:3px; }
+  .good { padding:3px 1px; gap:2px; }
+  .ticket,.route-controls { display:flex; gap:4px; padding-left:8px; }
+  .trade-head,.trade-box,.next-stop { gap:4px; }
+  .trade-title { display:block; }
+  .trade-title h3 { font-size:16px; }
+  .quantity-line { gap:6px; }
+  .trade-head button,.quantity-line>button,.route-styles button { font-size:12px; min-height:30px; padding:3px; }
+  .quantity-line>button { width:38%; }
+  .segmented { padding:2px; }
+  .trade-head .segmented { min-width:42%; }
+  .trade-action,#quick-go,#travel { font-size:14px; padding:4px 8px; }
+  .trade-action strong,#quantity { font-size:17px; }
+  .hint,#selected-held,#next-info { font-size:11px; line-height:1.2; }
+  .next-stop { padding-top:4px; gap:2px; }
+  #plan-route { min-height:20px; }
+  .next-name { font-size:14px; }
+  #change-route { font-size:12px; padding:0; }
+  .route-heading { display:flex; justify-content:center; align-items:center; }
+  .route-heading h2 { font-size:16px; }
+  .route-heading .eyebrow { display:none; }
+  .map-city img { height:20cqh; }
+  .town-label { padding:2px; font-size:12px; }
+  .map-tools button,#route-return,.service-card button,.service-nav button,.work-row button,.ledger-tools button { font-size:12px; min-height:32px; padding:3px 6px; }
+  .net-value { font-size:14px; display:inline; }
+  .work-row { padding-top:4px; }
+  .service-nav,.work-row { gap:8px; }
+  .service-card { padding:4px; gap:4px; }
+  .service-card button { min-width:0; }
+  .card-copy { gap:3px; }
+  .card-copy h3 { font-size:14px; }
+  .order-cargo,.level,.card-copy p { font-size:12px; line-height:1.2; }
+  .order-actions { gap:4px; }
+  #service-hint,.import-hint { display:none; }
+  .caravan-pane,.ledger-pane { grid-template-rows:auto minmax(0,1fr) auto; gap:4px; }
+  .ledger-pane { grid-template-rows:auto auto minmax(0,1fr) auto; }
+  .ledger-summary { padding:4px; }
+  .modal-head,.modal-footer { padding:3px 12px; }
+  .modal-head h2 { font-size:18px; }
+}
+@media (min-width:540px) and (max-height:360px) {
+  :root { --pad:5px; --control:32px; }
+  .ticket,.next-stop,.trade-box,.route-controls { gap:2px; }
+  #season,#change-route { display:none; }
+  .next-name { font-size:12px; }
+  .market-pane,.route-pane { grid-template-rows:minmax(0,1fr); }
+  .ticket { min-height:0; }
+  .next-stop { padding-top:2px; }
+  #next-info { font-size:11px; }
+  .trade-title h3 { font-size:14px; }
+  .map-tools button,#route-return { min-height:29px; }
+  .order-progress { display:none; }
+}
+.page-hidden * { animation-play-state:paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  *,*::after,*::before { animation:none !important; transition:none !important; }
+}
+
+/* Long names retain their full text in the ticket and the route heading. */
+.travel-short { display:none; }
+.trade-head .segmented button { flex:1 0 auto; }
+:lang(de) .back span { display:none; }
+:lang(de) .back::after { display:none; }
+:lang(de) .identity { gap:4px; }
+h1:lang(de) { font-size:clamp(17px,1.95vw,24px); }
+@media (max-width:410px) {
+  .service-nav:has(#relay:not([hidden])) { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+  .service-nav #relay { grid-column:1/-1; min-height:26px; padding-block:3px; }
+  .service-nav:has(#relay:not([hidden])) button { min-height:32px; }
+  .service-card .order-actions button { font-size:12px; }
+  .service-card .order-progress { display:none; }
+  .service-card .card-copy { gap:2px; }
+}
+@media (max-width:380px) {
+  .next-name:not(:lang(zh-CN)) { font-size:12px; }
+  .next-stop:not(:lang(zh-CN)) #quick-go { font-size:12px; padding:3px 5px; }
+  .trade-action { padding-inline:5%; }
+  .good-name:lang(pt-BR) { font-size:12px; }
+  .city-copy:not(:lang(zh-CN),:lang(ja)) #city-name { font-size:15px; }
+  .trade-head:not(:lang(zh-CN),:lang(ja)) .trade-title { display:block; line-height:1.1; }
+}
+@media (min-width:540px) and (max-height:500px) {
+  .quantity-line>button:lang(de) { font-size:11px; line-height:1.08; padding:1px; }
+  .trade-head .trade-title { display:block; font-size:11px; line-height:1.1; }
+}
+@media (min-width:540px) and (max-height:620px) and (max-width:900px) {
+  .good-prices:not(:lang(zh-CN),:lang(ja)) small { display:none; }
+  .good-prices:not(:lang(zh-CN),:lang(ja)) .price-sell::before { content:"/"; color:var(--muted); margin-right:3px; }
+}
+:lang(de) .trade-head button { padding-inline:6px; }
+@media (max-width:900px) and (min-height:501px), (max-width:539px) {
+  .progress,.cargo-meter { bottom:-2px; }
+  .order-actions button { white-space:nowrap; }
+  .service-card>button { min-width:92px; }
+  .stat strong { font-size:15px; }
+  .stat.goal { padding-inline:0; }
+  .next-name:not(:lang(zh-CN),:lang(ja)) .from { display:none; }
+}
+@media (max-width:600px) and (max-height:740px) {
+  .game-shell { grid-template-rows: auto auto minmax(0,1fr) auto auto; }
+  .trade-head .segmented button { padding-inline:7px; }
+  .market-shelf { grid-template-rows:auto minmax(0,1fr); }
+  .goods-grid { gap:5px; }
+  .trade-title { display:flex; }
+  .trade-title:lang(de) { display:block; }
+  .route-heading .eyebrow,.map-caption,#route-wagon { display:none; }
+  .route-heading h2 { font-size:17px; }
+  .town-label { padding:2px 3px; }
+  .map-city { gap:2px; }
+  .map-city img { height:min(18cqh,50px); }
+  .map-city.selected::before { inset:-2px 0; }
+  .route-controls #route-return { display:none; }
+  .map-tools button { font-size:13px; padding-inline:5px; }
+  .service-card img { width:14%; }
+  #service-hint { display:none; }
+  .service-card { gap:5px; }
+  .service-card button { font-size:13px; }
+  .caravan-pane { grid-template-rows:auto minmax(0,1fr) auto; }
+  .card-copy { gap:3px; }
+}
+@media (max-width:539px) and (min-height:546px) and (max-height:630px) {
+  .back,#new,#help { height:34px; min-height:34px; padding:1px; }
+  .stats { margin:0 0 4px; }
+  .status-bar { min-height:20px; padding-top:0; }
+  #save { min-height:20px; }
+  .tabs { height:36px; }
+  .tabs button { min-height:34px; }
+  .identity h1:not(:lang(zh-CN)) { font-size:16px; }
+  .pane { padding:6px; }
+  .market-pane,.ticket { gap:4px; }
+  .good { padding-block:3px; gap:1px; }
+  .good-name { line-height:1; }
+  .good-prices strong { font-size:13px; }
+  .good-prices small { font-size:11px; }
+  .good .ware { min-height:18px; }
+  #town-mark img { height:31px; }
+  #city-name:lang(zh-CN) { font-size:21px; }
+  #city-name:not(:lang(zh-CN)) { font-size:15px; }
+  #season:not(:lang(zh-CN)) { display:none; }
+  #atlas { min-height:32px; }
+  .trade-head .segmented { padding:2px; }
+  .trade-title { gap:5px; }
+  .trade-box { gap:3px; }
+  .hint { line-height:1.22; }
+  #trade-hint { min-height:1.22em; }
+  .trade-action,.quantity-line>button,.stepper,#quick-go { min-height:37px; height:37px; }
+  #quick-go { font-size:12px; padding:2px 5px; max-width:42vw; height:auto; }
+  .order-actions button { min-height:34px; }
+  .order-progress { display:none; }
+  .order-actions { gap:4px; }
+  .service-card img { display:none; }
+  .card-copy p { font-size:12px; }
+  .service-card>button { font-size:12px; }
+  .service-nav button { min-height:35px; }
+  .route-controls { gap:4px; padding-top:4px; }
+  #route-info,.net-value { font-size:13px; }
+  .map-tools button,#travel { min-height:36px; }
+  .route-controls .route-styles button { min-height:30px; padding:3px; }
+  #travel { font-size:14px; }
+}
+@media (min-width:540px) and (max-height:630px) {
+  .map-caption { display:none; }
+  #route-return { display:none; }
+  .map-city img { height:19cqh; }
+  .route-heading .eyebrow { display:none; }
+  .route-heading h2 { font-size:17px; }
+  .travel-short { display:block; }
+  .travel-full { display:none; }
+  .town-label { padding:2px; }
+  .map-tools button { font-size:12px; }
+  #route-info, .net-value { font-size:13px; }
+}
+@media (min-width:540px) and (max-height:500px) {
+  .trade-head .segmented button { padding-inline:3px; }
+  .trade-head .segmented:lang(de) button { font-size:11px; }
+  #selected-held { line-height:1.1; }
+  .map-city,.map-city:disabled { gap:1px; }
+  .map-city img { height:min(17cqh,55px); }
+  .next-name:not(:lang(zh-CN)) .from { display:none; }
+  .map-tools button { padding-inline:4px; }
+}
+@media (min-width:540px) and (max-height:360px) {
+  .service-nav button { min-width:94px; }
+  .route-controls { gap:4px; }
+  #route-visited { display:none; }
+  .map-city.selected::before { inset:-3px; }
+  #trade-hint { min-height:1em; }
+}
+@media (min-width:540px) and (max-width:900px) and (min-height:501px) and (max-height:620px) {
+  .market-pane,.route-pane { grid-template-columns:minmax(0,1fr) minmax(230px,39%); grid-template-rows:1fr; }
+  .ticket,.route-controls { border-left:1px dashed var(--line); border-top:0; padding:0 0 0 8px; }
+  .route-controls { display:flex; }
+  .mini-road { display:none; }
+  .trade-title { display:block; }
+  .next-stop { display:grid; grid-template-columns:1fr; }
+  #quick-go { grid-area:3/1; max-width:none; }
+  .service-card,.card-copy { padding:4px; gap:2px; }
+  .card-copy h3 { font-size:14px; }
+  .order-actions { flex-direction:row; }
+  .service-card .order-actions button { min-width:55px; width:auto; min-height:36px; font-size:12px; }
+  .service-card img,#service-hint { display:none; }
+  .caravan-pane { grid-template-rows:auto minmax(0,1fr) auto; }
+}

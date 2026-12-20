@@ -60,17 +60,30 @@
     frames.push(mark(s,event));
     if(frames.length>256)frames.shift();
   }
-  const medals=f=>[true,f.some(a=>a[0]==='b9'),f[0][5]==='ready'&&!f.some(a=>a[5]==='caught')&&f.filter(a=>a[5]==='rest').length<=5];
+  const count=(frames,action)=>frames.filter(f=>f[5]===action).length;
+  // Best pages keep the three original stamps. A short ascent earns a fourth.
+  function medals(frames,s) {
+    const full=frames[0]?.[5]==='ready';
+    return [frames.at(-1)?.[0]==='h'+E.ROWS,frames.some(a=>a[0]==='b9'),
+      full && !count(frames,'caught') && count(frames,'rest')<=5,
+      full && count(frames,'step')<=E.par(s)];
+  }
   function page(s){
     const data=json(pageKey(s));
     if(!data||!Number.isInteger(data.seed)||data.seed<1||data.seed>4294967295||
       (s.line==='daily'&&data.seed!==s.seed)||!E.KITS.includes(data.kit)||
       !valid({...s,seed:data.seed},data.frames)||data.frames.at(-1)[0]!=='h'+E.ROWS)return null;
-    return {seed:data.seed,kit:data.kit,frames:data.frames,medals:medals(data.frames)};
+    const earned=medals(data.frames,{...s,seed:data.seed});
+    const mask=Number.isInteger(data.stamps) && data.stamps>=0 && data.stamps<16 ? data.stamps : 0;
+    return {seed:data.seed,kit:data.kit,frames:data.frames,medals:earned.map((v,i)=>v || !!(mask & (1<<i)))};
   }
   function finish(s,frames){
-    const previous=page(s), score=f=>medals(f).filter(Boolean).length*1000-f.length;
-    if(!previous||score(frames)>=score(previous.frames))write(pageKey(s),JSON.stringify({seed:s.seed,kit:s.kit,frames}));
+    const previous=page(s);
+    const score=f=>medals(f,s).filter(Boolean).length*100000-count(f,'step')*300-f.length;
+    // A slower sketch detour still counts, independently of the best replay.
+    const stamps=medals(frames,s).reduce((mask,won,i)=>mask | (won||previous?.medals[i] ? 1<<i : 0),0);
+    const best=!previous||score(frames)>=score(previous.frames) ? {seed:s.seed,kit:s.kit,frames} : previous;
+    write(pageKey(s),JSON.stringify({seed:best.seed,kit:best.kit,frames:best.frames,stamps}));
   }
-  root.SummitBook={slot,open,current,save,today,record,page,finish,medals,get durable(){return durable}};
+  root.SummitBook={slot,open,current,save,today,record,page,finish,medals,count,get durable(){return durable}};
 })(window);

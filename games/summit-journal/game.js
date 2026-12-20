@@ -17,7 +17,10 @@
   const randomSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0] || 1; } catch { return Date.now() >>> 0 || 1; } };
   let {state,saved,corrupt,frames}=book.open(book.current(),randomSeed());
   let selectedPack=state.checkpoint.pack, selectedKit=state.kit;
+  let bySupplies=false;
   let hint=[], replay=null, parentDialog='', atlasLine=state.line;
+  let springTime=-10;
+  let descending=false, jumpUntil=0, lastLeap=null;
   let started = false, dialogKind = '', returnDialog = '', noticeUntil = 0, noticeKey = '';
   let width = 1, height = 1, scale = 1, camera = 0, targetSignature = '';
   let lastFrame = 0, lastUI = 0, lastSave = 0, cachedPitch = null, cachedKey = '';
@@ -48,7 +51,7 @@
     targetSignature = ''; render(true); draw();
   }
   function screen(point) {
-    const anchorY = Math.max(96, Math.min(height - 115, height * .53));
+    const anchorY = height<315 ? height*.56 : Math.min(height-135,height*.58);
     return { x: width * .5 + (point.x - 230) * scale, y: anchorY - (point.y - camera) * scale };
   }
   function routeMap(container) {
@@ -71,19 +74,24 @@
   }
   function syncTargets() {
     let targets = started && !dialog.open ? E.targets(state) : [];
-    // A hand target must have a legal foot placement as well as a valid reach.
-    if (!state.pending) targets = targets.filter(h => getMap().feet.some(f => E.canStep(state, f.id, h.id)));
-    else {
-      // Present the two natural left/right supports without overlapping nearby chalk marks.
-      // On an unusual traverse, all legal alternatives remain available if this pair is out of reach.
-      const pair = targets.filter(f => f.hand === state.pending);
-      if (pair.length) targets = pair;
+    const row=E.hand(state).row;
+    const below=p=>p.row<row;
+    const canDescend=!state.pending && targets.some(below);
+    if (!canDescend) descending=false;
+    $('descent').hidden=!canDescend;
+
+    if(!state.pending) {
+      if(hint[0] && targets.some(p=>p.id===hint[0].hold)) descending=E.hand(state,hint[0].hold).row<row;
+      if(targets.length && targets.every(below)) descending=true;
+      targets=targets.filter(p=>below(p)===descending);
     }
+    $('descent').setAttribute('aria-pressed',descending);
     targets.sort((a, b) => b.y - a.y || a.x - b.x);
     targets=targets.slice(0,9);
     const next=hint[0]?.[state.pending?'foot':'hold'];
     const bonus=state.pending && E.hand(state,state.pending).bonus;
-    const signature = JSON.stringify([I.language,next,bonus,state.pending, targets.map(p => [p.id, p.cost, p.risk, state.stamina <= p.cost])]);
+    const signature = JSON.stringify([I.language,next,bonus,state.pending,descending,targets.map(p => [p.id, p.cost, p.risk, p.launch,p.leap,
+      !!p.reward && !state.collected.includes(state.pitch+':'+p.id), state.stamina <= p.cost])]);
     if (signature !== targetSignature) {
       targetSignature = signature; $('holds').replaceChildren();
       targets.forEach((p, i) => {
@@ -92,13 +100,26 @@
         button.classList.toggle('lower', p.y < E.hand(state).y);
         button.classList.toggle('marked',p.id===next);
         if (p.kind==='ledge') button.classList.add('shelf');
+        if(p.leap || p.launch) {
+          button.classList.add(p.leap?'leap':state.pending?'spring':'takeoff');
+          button.append(node('b',p.leap?'↑2':'↑','arrow'));
+        }
+        const prize=p.reward && !state.collected.includes(state.pitch+':'+p.id);
+        if(prize){
+          const icon=node('span',undefined,'prize');
+          const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+          const use=document.createElementNS(svg.namespaceURI,'use');
+          use.setAttribute('href','#'+(p.reward==='pitons'?'piton':p.reward));
+          svg.append(use);icon.append(svg);button.append(icon);
+        }
         if (bonus && p.id.endsWith(bonus)) button.append(node('b','◆','gem'));
         if (p.risk) button.dataset.risk=Math.round(p.risk*100)+'%';
         button.dataset.target = p.id; button.dataset.number = i + 1;
         button.dataset.mode = state.pending ? 'foot' : 'hand';
         const label = t(state.pending ? 'footLabel' : 'gripLabel', { n: i + 1, kind: t(p.kind), cost: p.cost }) +
           (p.risk ? '. ' + t('risk', { n: Math.round(p.risk * 100) }) : '') +
-          (p.reward ? '. ' + t(p.reward === 'note' ? 'journal' : p.reward === 'pitons' ? 'piton' : p.reward) : '');
+          (p.leap ? '. '+t('jumpNow') : p.launch ? '. '+t('leapTip') : '') +
+          (prize ? '. ' + t(p.reward === 'note' ? 'journal' : p.reward === 'pitons' ? 'piton' : p.reward) : '');
         button.setAttribute('aria-label', label); button.title = label;
         button.append(node('span', '−' + p.cost, 'hold-cost'));
         button.addEventListener('click', () => {
@@ -107,11 +128,27 @@
         $('holds').append(button);
       });
     }
+    const placed=[];
     for (const button of $('holds').children) {
-      const p = targets.find(p => p.id === button.dataset.target); if (!p) continue;
-      const q = position(p);
-      button.style.left = Math.max(27,Math.min(width-32,q.x)) + 'px';
-      button.style.top = Math.max(29,Math.min(height-30,q.y)) + 'px';
+      const p=targets.find(p=>p.id===button.dataset.target);
+      const q=position(p);
+      // Maintain readable gaps even when a two-row jump and a cache line up.
+      const top=height<315?32:width<620?100:38;
+      const bottom=height-(height<315?76:97);
+      q.y=Math.max(top,Math.min(bottom,q.y));
+      for(const prev of placed) {
+        if(Math.abs(q.y-prev.y)<53 && Math.abs(q.x-prev.x)<59) {
+          if(q.y+53<=bottom && Math.abs(q.y-prev.y)>31) q.y=prev.y+53;
+          else {
+            const side=q.x>prev.x ? 1 : -1;
+            let x=prev.x+side*61;
+            if(x<33||x>width-34)x=prev.x-side*61;
+            q.x=x;
+          }
+        }
+      }
+      placed.push(q);
+      button.style.left=q.x+'px';button.style.top=q.y+'px';
     }
   }
   function position(p){
@@ -122,9 +159,44 @@
       q.x+=sign*Math.max(8,61-scale*30);
       q.y+=Math.min(17,Math.max(0,height-125-q.y));
     }
-    q.x=Math.max(27,Math.min(width-32,q.x));
+    q.x=Math.max(36,Math.min(width-(height>=358?65:36),q.x));
     q.y=Math.max(29,Math.min(height-30,q.y));
     return q;
+  }
+  function stepCount(){
+    return state.start ? state.moves-state.start.moves : book.count(frames,'step');
+  }
+  function taskList(container, complete) {
+    const tasks=book.medals(frames,state), par=E.par(state);
+    const labels=[t('flagGoal'),t('noteGoal'),t('safeGoal'),t('paceGoal',{n:par})];
+    container.replaceChildren();
+    tasks.forEach((won,i)=>{
+      const met=won && (complete || i===1);
+      const missed=!met && (complete || i>=2 && !won);
+      const row=node('div',undefined,'task'+(met?' met':missed?' missed':''));
+      row.append(node('b',met?'✓':missed?'–':String(i+1)),node('span',labels[i]));
+      if(!complete && i===3) row.append(node('strong',stepCount()+'/'+par));
+      container.append(row);
+    });
+  }
+  function coach(){
+    const here=E.hand(state);
+    if (noticeUntil>performance.now() && noticeKey && noticeKey!=='ready') return t(noticeKey);
+    if (state.pending) {
+      const feet=E.targets(state);
+      if(feet.some(f=>f.launch))return t('leapTip');
+      if(E.hand(state,state.pending).bonus)return t('iceTip');
+      return t('plantTip');
+    }
+    if(descending) return t('descent');
+    if(state.stamina<31)return t(E.recovery(state)?'restNow':'low');
+    if(here.landing && E.isLeap(state,here.landing))return t('jumpNow');
+    if(here.row===0) return t(E.targets(state).some(p=>p.launch)?'startTip':'plantTip');
+    if(!state.collected.includes(state.pitch+':b9') && (here.row===8 || here.id==='h9'))
+      return t(E.risk(state,'b9')?'sketchTip':'noteGoal');
+    if(here.bridge)return t('traverseTip');
+    if(E.recovery(state))return t('restNow');
+    return t(E.isSafe(state)?'spentRest':'exposed');
   }
   function render(force = false) {
     if(reducedMotion){camera=E.hand(state).y;previousPitch=state.pitch;}
@@ -141,26 +213,46 @@
     setText('ropeStatus', t(state.anchor ? E.protectedByRope(state) ? 'protected' : 'ropeLong' : 'unprotected'));
     $('ropeStatus').className = E.protectedByRope(state) ? '' : 'unprotected';
     setText('warmthStatus', state.warmth > 0 ? t('warm', { n: Math.ceil(state.warmth) }) : '');
+    const par=E.par(state), count=stepCount();
+    setText('pace',t('pace',{n:count,max:par}));
+    $('pace').classList.toggle('over',count>par);
     setText('modeLabel', t(state.pending ? 'footMode' : 'handMode'));
-    setText('stanceLabel', width<740&&noticeUntil>performance.now()&&noticeKey!=='ready'?t(noticeKey):
-      t(E.isSafe(state) ? 'safe' : 'exposed') + ' · ' + t('reach', { n: Math.floor(E.reach(state)) }));
+    setText('stanceLabel',coach());
+    const gain=E.recovery(state);
+    setText('restInfo',t(state.rested.includes(state.hold)?'spentRest':'restHint'));
+    setText('restCount',gain && state.stamina<100?'+'+Math.min(gain,Math.ceil(100-state.stamina)):'');
     $('cancelButton').hidden = !state.pending;
     setText('pitonCount', state.inventory.pitons); setText('foodCount', state.inventory.food); setText('teaCount', state.inventory.tea);
     setText('notesCount', t('notesCount', { n:E.notes(state),max:E.length(state) })+' · '+t(state.kit));
     for (const id of ['restButton','pitonButton','foodButton','teaButton']) $(id).disabled = !started || state.phase !== 'climbing' || state.paused;
-    if (force) { routeMap($('routeMap')); setText('saveStatus', t(book.durable ? 'savedNotice' : 'saveOff')); }
+    const inactive=$('restButton').disabled;
+    $('restButton').disabled=inactive || !gain || state.stamina>=100;
+    $('restButton').classList.toggle('available',!$('restButton').disabled);
+    $('pitonButton').disabled=inactive || !!state.pending || !state.inventory.pitons || state.anchor?.hold===state.hold;
+    $('foodButton').disabled=inactive || !state.inventory.food || (state.stamina>=100 && state.health>=100);
+    $('teaButton').disabled=inactive || !state.inventory.tea;
+    if (force) { taskList($('goals'),false); routeMap($('routeMap')); setText('saveStatus', t(book.durable ? 'savedNotice' : 'saveOff')); }
     syncTargets();
   }
   function act(action, argument) {
     if (!started || dialog.open || state.paused) return;
+    const dest=state.pending;
+    const leap=action==='step' && !!dest && E.isLeap(state,dest);
+    const previous=E.hand(state);
     const oldPitch = state.pitch, changed = action === 'food' || action === 'tea' ? E.consume(state, action) : E[action](state, argument);
     if (changed) {
+      descending=false;
+      if(action==='grip' && state.pending && E.isLeap(state,state.pending))springTime=state.elapsed;
+      if(leap && state.hold===dest) {
+        lastLeap=[previous,E.hand(state)];jumpUntil=performance.now()+750;
+      }
       book.record(state,frames,state.phase==='fallen'||state.last==='caught'?state.last:action);
       if (['pitchEnd','won'].includes(state.phase)) book.finish(state,frames);
-      if(hint.length) hint=hint.length>1?E.guide(state):hint[0].hold===state.pending?E.guide(state).slice(0,1):[];
+      if(hint.length) hint=hint.length>1?E.guide(state,bySupplies):hint[0].hold===state.pending?E.guide(state,bySupplies).slice(0,1):[];
       persist();
     }
-    if (action !== 'grip' && action !== 'step' || ['caught','found_food','found_tea','found_pitons','found_note'].includes(state.last) || !changed) notify(state.last);
+    if (leap && state.hold===dest) notify('jumped');
+    else if (action !== 'grip' && action !== 'step' || ['caught','found_food','found_tea','found_pitons','found_note'].includes(state.last) || !changed) notify(state.last);
     else {noticeUntil=0;noticeKey='';$('notice').classList.remove('show');}
     render(changed || oldPitch !== state.pitch); phaseDialog();
   }
@@ -250,13 +342,14 @@
     E.leaveCamp(state,selectedPack,selectedKit); resetTrace();resumePlay();notify('ready');
   }
   function resetTrace(){
-    frames=[]; hint=[]; book.record(state,frames,'ready');
+    frames=[]; hint=[]; springTime=-10; descending=false; noticeUntil=0; jumpUntil=0;
+    $('notice').classList.remove('show'); book.record(state,frames,'ready');
   }
   function changeLine(line){
     if(started) persist();
     ({state,saved,corrupt,frames}=book.open(line,randomSeed()));
     selectedPack=state.checkpoint.pack;selectedKit=state.kit;
-    started=false;hint=[];camera=E.hand(state).y;visualHand=null;previousPitch=state.pitch;
+    started=false;hint=[];springTime=-10;bySupplies=false;noticeUntil=0;jumpUntil=0;descending=false;camera=E.hand(state).y;visualHand=null;previousPitch=state.pitch;
     showDialog('intro');
   }
   function linePicker(active,fn){
@@ -280,7 +373,7 @@
     });
   }
   function stamps(data){
-    return book.medals(data).map(x=>x?'✦':'·').join(' ');
+    return data.medals.map(x=>x?'✦':'·').join('');
   }
   // A foldout profile of the actual route, read from left (start) to right.
   function profile(s,data){
@@ -305,20 +398,22 @@
     const ref=atlasLine===state.line?state:book.open(atlasLine,1).state;
     body.append(linePicker(atlasLine,line=>{atlasLine=line;showDialog('map');}),
       node('p',t('separate')),node('p',t('stamps'),'stamp-key'));
+    let earned=0;
     const grid=node('div',undefined,'pages');
     for(let pitch=0;pitch<E.length(ref);pitch++){
       const s={...ref,pitch}, data=book.page(s);
+      if(data)earned+=data.medals.filter(Boolean).length;
       if(!(pitch%5))grid.append(node('strong',t('region'+E.region(s))));
       const cell=data?replayLink(s,data,'map'):node('button');
       cell.disabled=!data;
       cell.dataset.pitch=pitch;
-      cell.replaceChildren(node('strong',pitch+1),profile({...s,seed:data?.seed||s.seed},data),node('small',data?stamps(data.frames):'—'));
-      cell.setAttribute('aria-label',(pitch+1)+' · '+(data?t('replay')+' '+stamps(data.frames):'—'));
+      cell.replaceChildren(node('strong',pitch+1),profile({...s,seed:data?.seed||s.seed},data),node('small',data?stamps(data):'—'));
+      cell.setAttribute('aria-label',(pitch+1)+' · '+(data?t('replay')+' '+stamps(data):'—'));
       if(pitch===s.checkpoint.pitch && s.line!=='daily')cell.classList.add('camp-dot');
       if(pitch===ref.pitch)cell.classList.add('here');
       grid.append(cell);
     }
-    body.append(grid,node('p',t('notesCount',{n:E.notes(ref),max:E.length(ref)})),node('p',t('notesInfo')));
+    body.append(node('strong','✦  '+earned+' / '+(4*E.length(ref)),'earned'),grid,node('p',t('notesCount',{n:E.notes(ref),max:E.length(ref)})),node('p',t('notesInfo')));
     if(!book.durable)body.append(node('p',t('saveOff'),'error-note'));
   }
   // Render saved hand and foot choices against their own seed, without ticking
@@ -368,29 +463,55 @@
     update();
   }
   function hints(body){
-    const path=E.guide(state);
+    const routes=node('div',undefined,'lines');
+    for(const [key,mode] of [['fewMoves',false],['viaCache',true]]){
+      const choice=button(key,()=>{bySupplies=mode;showDialog('hint');});
+      choice.setAttribute('aria-pressed',mode===bySupplies);
+      routes.append(choice);
+    }
+    const goals=node('div',undefined,'goals result-goals');
+    taskList(goals,false);
+    body.append(routes);
+    const path=E.guide(state,bySupplies);
     let cost=0;
     for(const move of path){
       cost+=move.cost;
-      if(E.hand(state,move.hold).kind==='ledge')break;
+      if(E.hand(state,move.hold).kind==='ledge' && !state.rested.includes(move.hold))break;
     }
     const weak=cost+5>=state.stamina;
     const point=path.length?E.hand(state,path[0].hold):null;
-    const tip=weak?'low':state.pending?'chooseFoot':point?.bridge?'switchInfo':
+    const tip=weak?(E.recovery(state)?'restNow':'low'):state.pending?coach():point?.bridge?'traverseTip':
+      point && E.isLeap(state,point.id)?'jumpNow':
       E.isSafe(state)&&state.stamina<65?'restHint':E.terrain(state)+'Info';
     body.append(node('p',t(tip),'dialog-stats'),node('p',t(state.kit+'Info')));
     if(path.length){
-      body.append(node('p',t('budget',{n:cost})));
+      const supplies=path.filter(step=>E.hand(state,step.hold).reward && !state.collected.includes(state.pitch+':'+step.hold));
+      body.append(node('p',t('forecastRoute',{moves:path.length,n:supplies.length}),'route-forecast'),
+        node('p',t('budget',{n:cost})));
       const choices=node('div',undefined,'quick');
       choices.append(button('mark',()=>{hint=path.slice(0,1);resumePlay();}),
         button('trace',()=>{hint=path;resumePlay();}));
       body.append(choices);
     }else body.append(node('p',t(state.pending?'cancel':'pitonHint')));
+    body.append(goals);
   }
   function quickLinks(body){
     const links=node('div',undefined,'quick');
     links.append(button('atlas',openAtlas));
     if(frames.length>1)links.append(replayLink());
+    if(state.start && ['pause','fallen','pitchEnd','won'].includes(dialogKind)) {
+      const retry=button('retryPitch',()=>{
+        if(!E.retry(state))return;
+        camera=0; visualHand=null; resetTrace();resumePlay();
+      });
+      if(dialogKind==='fallen'){
+        const footer=$('dialogFooter');
+        footer.querySelector('.primary').classList.remove('primary');
+        retry.classList.add('primary');
+        footer.prepend(retry);
+        links.prepend(footer.querySelector('[data-action=restart]'));
+      }else links.prepend(retry);
+    }
     if(started)links.append(button('lines',()=>changeLine(state.line)));
     body.append(links);
   }
@@ -406,7 +527,9 @@
       setText('dialogTitle', t('title'));
       const banner=node('div',undefined,'intro-banner');
       const image=node('img',undefined,'dialog-cover');image.src='./cover-art-v2.webp';image.alt='';
-      banner.append(image,node('p',t('fernInfo')));body.append(banner,linePicker(state.line,changeLine));
+      const lesson=node('div',undefined,'lesson');
+      lesson.append(node('strong',t('flagGoal')),node('p',t('fernInfo')),node('p',t('leapTip')));
+      banner.append(image,lesson);body.append(banner,linePicker(state.line,changeLine));
       if (state.line==='daily')body.append(node('strong',state.seed+' · '+t('dailyInfo')));
       if (state.line!=='fern')body.append(node('p',t(E.terrain(state)+'Info'),'line-info'));
       if (corrupt) body.append(node('p', t('saveBad'), 'error-note'));
@@ -429,7 +552,9 @@
       footer.append(button('close', closeExtra, true));
       footer.append(button('lines',()=>changeLine(atlasLine)));
     } else if (kind === 'pause') {
-      setText('dialogTitle', t('pause')); appendCover();body.append(node('p', statsLine(), 'dialog-stats'), node('p', t(book.durable ? 'savedNotice' : 'saveOff')));quickLinks(body);
+      setText('dialogTitle', t('pause'));
+      const goals=node('div',undefined,'goals result-goals');
+      taskList(goals,false);body.append(goals);body.append(node('p', statsLine(), 'dialog-stats'), node('p', t(book.durable ? 'savedNotice' : 'saveOff')));quickLinks(body);
       footer.append(button('resume', resumePlay, true), button('restart', () => { returnDialog = 'pause'; showDialog('restart'); }));
     } else if (kind === 'restart') {
       setText('dialogTitle', t('restartTitle')); body.append(node('p', t('restartInfo'))); appendPacks();
@@ -439,17 +564,26 @@
       footer.append(button('start', () => { E.leaveCamp(state, selectedPack,selectedKit); resetTrace(); resumePlay(); notify('ready'); }, true));
     } else if (kind === 'pitchEnd') {
       setText('dialogTitle', t('pitchDone')); body.append(node('p', t('region' + E.region(state)) + ' · ' + t('route', { n: state.pitch % 5 + 1 })), node('p', t('nextInfo')));
-      const map = node('div', undefined, 'dialog-map'); routeMap(map); body.append(map);
+      body.append(node('p',statsLine(),'stamp-key'));
       footer.append(button('next', () => { E.nextPitch(state); resetTrace(); camera = 0; visualHand = null; resumePlay(); }, true));
     } else if (kind === 'won') {
       setText('dialogTitle', t('wonTitle')); appendCover(); body.append(node('p', t(state.line==='daily'?'summit':'wonBody')), node('p', statsLine(), 'dialog-stats'));
       footer.append(button('restart', () => { returnDialog = 'won'; showDialog('restart'); }, true));
     } else if (kind === 'fallen') {
-      setText('dialogTitle', t('lostTitle')); body.append(node('p', t(state.last === 'loaded' ? 'lostBody' : state.last)), node('p', t('lostBody')), node('p', statsLine(), 'dialog-stats'));
+      setText('dialogTitle', t('lostTitle'));
+      if(state.last!=='loaded') body.append(node('p',t(state.last)));
+      body.append(node('p', t('lostBody')), node('p', statsLine(), 'dialog-stats'));
       footer.append(button('rescue', () => { E.rescue(state);resetTrace(); camera = 0; visualHand = null; persist(); showDialog('camp'); render(true); }, true),
         button('restart', () => { returnDialog = 'fallen'; showDialog('restart'); }));
     }
-    if(['pitchEnd','won'].includes(kind))body.append(node('strong',stamps(frames),'stamps'),node('p',t('stamps'),'stamp-key'));
+    if(['pitchEnd','won'].includes(kind)) {
+      const sheet=node('div',undefined,'goals result-goals');
+      taskList(sheet,true);
+      const page=node('div',undefined,'pitch-record');
+      page.append(node('strong',t('pitchStats',{moves:stepCount(),rests:state.rested.length})),
+        profile(state,{frames}),sheet);
+      body.prepend(page);
+    }
     if(['pitchEnd','won','fallen','camp'].includes(kind))quickLinks(body);
     addBackLink();
     if (!dialog.open) dialog.showModal();
@@ -557,7 +691,7 @@
     }
   }
   function supplyIcon(h,p){
-    if(!h.reward||state.collected.includes(state.pitch+':'+h.id))return;
+    if(!h.reward||(!dialog.open && !state.pending && $('holds').querySelector('[data-target="'+h.id+'"]'))||state.collected.includes(state.pitch+':'+h.id))return;
     const sign=h.x>230?1:-1,x=p.x+sign*27,y=p.y-16;
     ctx.save();ctx.translate(x,y);ctx.scale(.85,.85);
     if(h.reward==='food'){path([[-7,-9],[5,-9],[8,9],[-8,9]],'#e0c799','#83785d',1.2);line([[-6,-5],[6,-4]],'#9c855d');line([[0,-5],[0,7]],'#9c855d');}
@@ -604,6 +738,25 @@
       if(h.id===state.hold||h.id===state.pending)circle(p.x,p.y,15*scale,null,h.id===state.pending?'#bc8853':'#6d8760',1.5);
       supplyIcon(h,p);
     }
+    if(!dialog.open && state.pending && E.hand(state,state.pending)?.landing &&
+        $('holds').querySelector('.spring')) {
+      const from=E.hand(state,state.pending),goal=E.hand(state,from.landing);
+      const a=screen(from), b=screen(goal);
+      if(b.y>20) {
+        ctx.setLineDash([4,5]);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(a.x+(from.launch==='R'?44:-44),b.y+20,b.x,b.y);
+        ctx.strokeStyle='#995520';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
+        circle(b.x,b.y,14,'#fae1aa','#aa5c26',1.6);
+        line([[b.x-5,b.y],[b.x,b.y-6],[b.x+5,b.y]],'#88421c',2);
+        line([[b.x,b.y-6],[b.x,b.y+7]],'#88421c',2);
+      }
+    }
+    if(!dialog.open && lastLeap && !reducedMotion && jumpUntil>performance.now()){
+      const [a,b]=lastLeap.map(screen);
+      ctx.save(); ctx.globalAlpha=Math.min(1,(jumpUntil-performance.now())/600);
+      ctx.setLineDash([5,6]);line([[a.x,a.y],[b.x,b.y]],'#bc601d',3);ctx.setLineDash([]);
+      circle(b.x,b.y,16+30*(1-ctx.globalAlpha),null,'#fff6c5',3);ctx.restore();
+    }
     if(!dialog.open&&hint.length){
       const points=[E.hand(state),...hint.map(step=>E.hand(state,step.hold))].map(h=>screen(h));
       ctx.setLineDash([6,5]);line(points.map(p=>[p.x,p.y]),'#32635d',2.6);ctx.setLineDash([]);
@@ -611,7 +764,7 @@
     }
     if(!dialog.open&&state.pending)for(const button of $('holds').children){
       const f=E.foot(state,button.dataset.target);if(!f)continue;
-      const a=screen(f), b=position(f);
+      const a=screen(f), b={x:parseFloat(button.style.left),y:parseFloat(button.style.top)};
       line([[a.x,a.y],[b.x,b.y]],'#435c3f',1.6);
       circle(a.x,a.y,4,'#ffefc3','#43623e',1.5);
     }
@@ -623,11 +776,37 @@
   function climber(){
     const h=E.hand(state),f=E.foot(state),target=E.hand(state,state.pending||state.hold);
     if(!visualHand)visualHand={x:h.x,y:h.y};
-    visualHand.x+=(h.x-visualHand.x)*(reducedMotion?1:.24);visualHand.y+=(h.y-visualHand.y)*(reducedMotion?1:.24);
-    const shift=state.pending?(target.y-h.y)*.44:0;
+    const launched=!!state.pending && E.isLeap(state,state.pending);
+    // A push-off releases the old contacts. Tuck the trailing leg and draw
+    // both hands to the new hold instead of stretching across the gap.
+    const elapsed=state.elapsed-springTime;
+    const t=reducedMotion||dialog.open ? 1 : Math.max(0,Math.min(1,elapsed/.32));
+    const lift=launched ? 1-(1-t)**2 : 0;
+    const at={x:h.x+(target.x-h.x)*lift,y:h.y+(target.y-h.y)*lift};
+    const blend=launched||reducedMotion||dialog.open?1:.32;
+    visualHand.x+=(at.x-visualHand.x)*blend;
+    visualHand.y+=(at.y-visualHand.y)*blend;
     const sway=reducedMotion||dialog.open?0:Math.sin(state.elapsed*2.8)*1.2;
-    const hip=screen({x:visualHand.x+(target.x-h.x)*.41+4,y:visualHand.y-55+shift+sway});
-    const left=screen({x:h.x-6,y:h.y}),right=screen(state.pending?target:{x:h.x+14,y:h.y+2}),feet=screen(f);
+    const toward=launched ? 0 : .56;
+    const hip=screen({x:visualHand.x+(target.x-h.x)*toward+4,
+      y:visualHand.y-55+(target.y-h.y)*toward+sway-(launched?Math.sin(Math.PI*t)*5:0)});
+    const liftOff=state.pending && !launched && target.y>h.y+40;
+    const left=screen({x:visualHand.x-6,y:visualHand.y});
+    const right=screen(launched?{x:at.x+9,y:at.y+4+Math.sin(Math.PI*t)*10}:
+      state.pending?target:{x:visualHand.x+14,y:visualHand.y+2});
+    const feet=screen(launched?{x:at.x+(f.x-h.x)*(1-lift)-13*lift,y:at.y-74-9*lift}:
+      {x:f.x+visualHand.x-h.x,y:f.y+visualHand.y-h.y});
+    if(liftOff) {
+      feet.x=hip.x+Math.max(-scale*20,Math.min(scale*20,feet.x-hip.x));
+      feet.y=hip.y+scale*35;
+    }
+    if(launched && t<1){
+      ctx.save();ctx.globalAlpha=Math.sin(Math.PI*t)*.8;
+      for(const dx of [-13,12]){
+        line([[feet.x+dx,feet.y+6],[feet.x+dx-3,feet.y+24]],'#fff2bd',2);
+      }
+      ctx.restore();
+    }
     if(state.anchor){const anchor=screen(E.hand(state,state.anchor.hold));
       ctx.beginPath();ctx.moveTo(anchor.x-10,anchor.y+3);ctx.quadraticCurveTo(Math.min(anchor.x,hip.x)-32,Math.max(anchor.y,hip.y)+38,hip.x,hip.y);
       ctx.strokeStyle=E.protectedByRope(state)?'#ac8057':'#aa7b6d';ctx.lineWidth=2.5;ctx.setLineDash(E.protectedByRope(state)?[]:[4,4]);ctx.stroke();ctx.setLineDash([]);
@@ -660,11 +839,11 @@
       paint('M-6 2L11 1 11 4 -6 5Z','#524b40');
       paint('M1 -4L4 -5M3 -2L6 -3',null,'#f8d69e');
     });
-    const free=joint(21,12);
+    const free=joint(launched?17:21,launched?8:12);
     cloth(joint(4,0),free,12,'#52677a',9); boot(free);
-    cloth(joint(-5,-2),feet,2,'#6f8995',10); boot(feet);
+    cloth(joint(-5,-2),feet,launched||liftOff?9:2,'#6f8995',10); boot(feet);
     cloth(joint(-4,-25),left,-17,'#c3663b',9);
-    cloth(joint(10,-24),right,14,orange,9);
+    cloth(joint(10,-24),right,liftOff?7:14,orange,9);
     detail(hip,paint=>{
       paint('M-13 0L-12 -20Q-12 -32 0 -33Q14 -33 15 -22L12 -11 13 -3 9 2Z',orange);
       paint('M-12 -11Q1 -7 13 -11L13 0Q1 5 -13 0Z','#c75f35',null);
@@ -727,9 +906,35 @@
       ctx.globalAlpha=1;
     }
   }
+  // A pitch in miniature. A flag stays in sight even far below the summit.
+  function altitude(){
+    if (height<358 || width<300 || dialog.open) return;
+    const x=width-21, base=height-90, span=base-99;
+    const y=row=>base-span*row/E.ROWS;
+    const now=y(Math.min(E.ROWS,Math.max(0,camera/E.SPACING)));
+    const m=getMap();
+    ctx.save();
+    ctx.beginPath();ctx.roundRect(x-12,y(14)-25,24,span+38,11);
+    ctx.fillStyle='#fffbecdd';ctx.fill();ctx.strokeStyle='#725d393d';ctx.lineWidth=1;ctx.stroke();
+    line([[x,y(14)],[x,base]],'#bbae93',2);
+    line([[x,now],[x,base]],'#578060',3);
+    for(const h of m.hands){
+      if(h.id[0]==='h' && h.kind==='ledge'){
+        line([[x-4,y(h.row)],[x+4,y(h.row)]],state.rested.includes(h.id)?'#bca88c':'#617356',2);
+      }
+      if(!h.reward || state.collected.includes(state.pitch+':'+h.id))continue;
+      const v=y(h.row);
+      if(h.reward==='note')path([[x,v-5],[x+5,v],[x,v+5],[x-5,v]],'#f2b84f','#845229');
+      else circle(x,v,3,'#fff9d9','#87704c',1.4);
+    }
+    line([[x,y(14)],[x,y(14)-17]],'#715439',1.5);
+    path([[x,y(14)-17],[x+9,y(14)-13],[x,y(14)-9]],'#dd683e','#974622');
+    circle(x,now,6,'#ea8848','#724229',1.5);circle(x,now,2,'#fff6d9',null);
+    ctx.restore();
+  }
   function draw(){
     if(!width||!height)return;
-    ctx.lineCap='round';ctx.lineJoin='round';background();drawHolds();climber();weatherDraw();
+    ctx.lineCap='round';ctx.lineJoin='round';background();drawHolds();climber();weatherDraw();altitude();
   }
   function frame(now){
     const dt=lastFrame?Math.min((now-lastFrame)/1000,.1):0;lastFrame=now;
@@ -740,7 +945,7 @@
     if(started&&!dialog.open){
       const beforeFalls=state.falls, w=E.weather(state);
       E.tick(state,dt);
-      if(hint.length && w.remaining<=dt)hint=E.guide(state).slice(0,hint.length>1?Infinity:1);
+      if(hint.length && w.remaining<=dt)hint=E.guide(state,bySupplies).slice(0,hint.length>1?Infinity:1);
       if(state.falls!==beforeFalls){hint=[];book.record(state,frames,state.last);persist();if(state.last==='caught')notify('caught');phaseDialog();}
     }
     const target=E.hand(state).y;
@@ -753,6 +958,9 @@
     if(started&&now-lastSave>2500){persist();lastSave=now;}
     requestAnimationFrame(frame);
   }
+  $('descent').addEventListener('click',()=>{
+    descending=!descending;hint=[];noticeUntil=0;render(true);
+  });
   $('restButton').addEventListener('click',()=>act('rest'));
   $('pitonButton').addEventListener('click',()=>act('piton'));
   $('foodButton').addEventListener('click',()=>act('food'));
