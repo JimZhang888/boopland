@@ -270,17 +270,19 @@
     if (E.distance(a, b) < 1) { selected = null; setInstruction(); return; }
     const edge = { type: tool, a: { ...a }, b: { ...b } };
     const planned = E.planConnection(level, design, edge);
-    if (planned.error) { reportError(planned.error); selected=null;setInstruction();return; }
-    if(level.parts&&!validRepair(level,design.concat(planned.pieces))){
-      selected=null;setInstruction();toast('onePatch',{item:t(level.patch.type)});return;
+    if (planned.error || !validRepair(level, planned.design)) {
+      selected = null; setInstruction();
+      if (planned.error && planned.error !== 'onePatch') reportError(planned.error);
+      else toast('onePatch', { item: t(level.patch.type) });
+      return;
     }
-    remember(); design.push(...planned.pieces); selected = null; persist(); sync();
+    remember(); design = planned.design; selected = null; persist(); sync();
     if(coaching)return;
     if(level.zones&&tool==='road'&&E.connected(level,design)){$('instruction').textContent=t('rules'+level.district);return;}
     if(tool==='road'&&E.connected(level,design)&&design.every(e=>e.type==='road')){
       $('instruction').textContent=t(level.limits.wood===0?'tip2':'braceNow');return;
     }
-    $('instruction').textContent = t(planned.pieces.length > 1 ? 'membersAdded' : 'memberAdded', { material: t(tool), count: planned.pieces.length, cost: E.usage(planned.pieces).spent });
+    $('instruction').textContent = t(planned.pieces.length > 1 ? 'membersAdded' : 'memberAdded', { material: t(tool), count: planned.pieces.length, cost: planned.cost });
   }
   function selectPoint(p) {
     if (tool === 'erase') { removeAt(p); return; }

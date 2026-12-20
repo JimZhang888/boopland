@@ -271,6 +271,8 @@
       const width=Math.max(1,bounds.width),height=Math.max(1,bounds.height);
       if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
       const {level,design,simulation,selected,cursor,tool}=model;
+      const drawing=!simulation&&selected&&cursor&&tool!=='erase'&&tool!=='move'&&E.distance(selected,cursor)>1;
+      const preview=drawing?E.planConnection(level,design,{a:selected,b:cursor,type:tool}):null;
       const narrow=width<940||height<470;
       const frame=narrow?{left:level.left-145,top:46,width:level.right-level.left+290,height:506}:{left:0,top:0,width:E.WIDTH,height:E.HEIGHT};
       const scale=Math.min(width/frame.width,height/frame.height);
@@ -292,8 +294,9 @@
           const x=level.left+30+(model.reduced?0:Math.sin(model.time*3)*5);
           line([[x-9,313],[x,320],[x-9,327]],'#a56543',3);
         }
-        design.forEach((e,i)=>member(e.a,e.b,e.type,{hover:i===model.hoverEdge&&tool==='erase'}));
-        const unique=new Map();design.forEach(e=>[e.a,e.b].forEach(p=>unique.set(`${p.x},${p.y}`,p)));
+        const existing=preview?.base ?? design;
+        existing.forEach((e,i)=>member(e.a,e.b,e.type,{hover:i===model.hoverEdge&&tool==='erase'}));
+        const unique=new Map();existing.forEach(e=>[e.a,e.b].forEach(p=>unique.set(`${p.x},${p.y}`,p)));
         unique.forEach(p=>circle(p.x,p.y,tool==='move'?7:4,'#fffaf0',tool==='move'?'#6d8d98':'#737d62',1.3));
       } else {
         simulation.edges.forEach(e=>member(simulation.nodes[e.a],simulation.nodes[e.b],e.type,{stress:e.stress,broken:e.broken,rest:e.length}));
@@ -342,15 +345,19 @@
         }
       }
       if(!simulation&&cursor) {
-        if(selected&&tool!=='erase'&&tool!=='move'&&E.distance(selected,cursor)>1) {
-          const e={a:selected,b:cursor,type:tool}, planned=E.planConnection(level,design,e), error=planned.error;
-          const pieces=error?[e]:planned.pieces;
+        if(preview) {
+          const {error}=preview;
+          const pieces=error?[{a:selected,b:cursor,type:tool}]:preview.pieces;
           for(const piece of pieces){
             line([[piece.a.x,piece.a.y],[piece.b.x,piece.b.y]],error?'#b77660':'#71835c',2.5,[5,4]);
-            if(!error)circle(piece.b.x,piece.b.y,4,'#eef2e3','#71835c',1.2);
+            if(!error){
+              const joined=!piece.autoEnd&&piece!==pieces.at(-1);
+              if(joined)circle(piece.b.x,piece.b.y,Math.max(7,4.5/scale),'#fffaf0','#527349',Math.max(1.4,1/scale));
+              circle(piece.b.x,piece.b.y,4,joined?'#527349':'#eef2e3','#71835c',1.2);
+            }
           }
           let mx=(selected.x+cursor.x)/2,my=(selected.y+cursor.y)/2-30/scale;
-          const label=translate(pieces.length>1?'previewSegments':'previewCost',{length:(pieces.reduce((sum,p)=>sum+E.distance(p.a,p.b),0)/40).toFixed(1),count:pieces.length,cost:E.usage(pieces).spent});
+          const label=translate(pieces.length>1?'previewSegments':'previewCost',{length:(pieces.reduce((sum,p)=>sum+E.distance(p.a,p.b),0)/40).toFixed(1),count:pieces.length,cost:preview.cost??E.usage(pieces).spent});
           const size=Math.max(13,11/scale);
           ctx.font=size+'px "Segoe UI", "Microsoft YaHei", sans-serif';
           const labelWidth=ctx.measureText(label).width+18;

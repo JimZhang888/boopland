@@ -253,6 +253,129 @@ test('one bank-to-bank stroke creates a connected deck of discrete standard-leng
   }
 });
 
+test('crossing 7: one stroke picks up all five truss peaks in either direction and carries both loads', () => {
+  const level = E.LEVELS[6], guide = E.guide(level);
+  const base = guide.filter(e => e.a.y !== 240 || e.b.y !== 240);
+  for (const [start, end] of [[320, 640], [640, 320]]) {
+    const plan = E.planConnection(level, base, edge('wood', start, 240, end, 240));
+    assert.equal(plan.error, null);
+    const peaks = [start, ...plan.pieces.map(e => e.b.x)];
+    assert.deepEqual(peaks, start < end ? [320,400,480,560,640] : [640,560,480,400,320]);
+    const bridge = base.concat(plan.pieces);
+    assert.deepEqual(E.usage(bridge), E.usage(guide));
+    const sim = run(level, bridge);
+    assert.equal(sim.completed, 2);
+    assert.equal(sim.broken, 0);
+    assert.equal(E.stars(level, bridge, sim), 3);
+  }
+});
+
+test('adding braces after the beam removes only unused automatic joints, even after saving', () => {
+  const level = E.LEVELS[6], guide = E.guide(level);
+  const deck = guide.filter(e => e.type === 'road');
+  const braces = guide.filter(e => e.type === 'wood' && e.a.y !== e.b.y);
+  for (const order of [braces, braces.slice().reverse(), braces.slice(4).concat(braces.slice(0,4))]) {
+    let design = E.planConnection(level, deck, edge('wood', 320, 240, 640, 240)).design;
+    for (const brace of order) {
+      const saved = JSON.stringify(design);
+      const plan = E.planConnection(level, design, brace);
+      assert.equal(plan.error, null);
+      assert.equal(JSON.stringify(design), saved);
+      assert.equal(plan.cost, E.usage(plan.design).spent - E.usage(design).spent);
+      design = E.sanitizeDesign(level, JSON.parse(JSON.stringify(plan.design)));
+    }
+    assert.equal(E.repair(level, design), null);
+    assert.equal(E.stars(level, design, run(level, design)), 3);
+  }
+  const manual = [edge('wood',320,240,440,240), edge('wood',440,240,520,240)];
+  const attached = E.planConnection(level, manual, edge('wood',400,240,360,320));
+  assert.deepEqual(attached.base.map(e => e.b.x), [400,440,520]);
+});
+
+test('retrace fixes the old crossing 7 without silently changing a save or adding a second beam', () => {
+  const level = E.freeLevel(E.LEVELS[6]);
+  const base = E.guide(level).filter(e => e.a.y !== 240 || e.b.y !== 240);
+  const old = base.concat(edge('wood',320,240,440,240), edge('wood',440,240,520,240), edge('wood',520,240,640,240));
+  const posts = [edge('wood',440,240,440,320),edge('wood',520,240,520,320)];
+  for (const design of [old, old.concat(posts)]) {
+    const saved = JSON.stringify(design);
+    assert.deepEqual(E.sanitizeDesign(level, design), design);
+    assert.equal(run(level, design).status, 'lost');
+    const stroke = edge('wood',640,240,320,240);
+    const plan = E.planConnection(level, design, stroke);
+    assert.equal(plan.error, null);
+    assert.equal(plan.cost, 0);
+    assert.equal(plan.pieces.length, design === old ? 4 : 6);
+    const sim = run(level, plan.design);
+    assert.equal(sim.completed, 2);
+    assert.equal(sim.broken, 0);
+    assert.equal(JSON.stringify(design), saved);
+    assert.equal(E.planConnection(level, plan.design, stroke).error, 'duplicate');
+    assert.ok(E.planConnection(level, design, { ...stroke, type: 'rope' }).error);
+    assert.ok(E.planConnection(level, design, edge('wood',280,240,640,240)).error);
+  }
+});
+
+test('short strokes share real joints and anchors but not nearby points or bare crossings', () => {
+  const level = E.freeLevel(E.LEVELS[6]);
+  const upright = edge('wood',400,200,400,280);
+  const beam = edge('wood',360,240,440,240);
+  const cross = E.planConnection(level, [upright], beam);
+  assert.deepEqual(cross.design, [upright, beam]);
+  assert.deepEqual(E.planConnection(level, [edge('wood',400,239,400,200)], beam).pieces, [beam]);
+  const tee = edge('wood',400,200,400,240);
+  for (const type of Object.keys(E.MATERIALS)) {
+    const plan = E.planConnection(level, [tee], { ...beam, type });
+    assert.deepEqual(plan.pieces, [edge(type,360,240,400,240), edge(type,400,240,440,240)]);
+  }
+  const tied = E.planConnection({ ...level, anchors: [[400,240]] }, [], edge('rope',320,160,480,320));
+  assert.deepEqual(tied.pieces, [edge('rope',320,160,400,240), edge('rope',400,240,480,320)]);
+  const move = E.moveNode(level, [beam,edge('wood',400,160,400,200)], {x:400,y:200}, {x:400,y:240});
+  assert.equal(move.design.flatMap(e=>[e.a,e.b]).filter(p=>p.x===400&&p.y===240).length, 3);
+});
+
+test('new joints enforce stock, rounded costs, minimum length and locked repairs atomically', () => {
+  const level = E.freeLevel(E.LEVELS[6]);
+  const brace = edge('wood',400,240,400,320);
+  const beam = edge('wood',360,240,440,240);
+  const limits = {...level.limits, wood:2};
+  for (const [existing, stroke] of [[brace,beam],[beam,brace]]) {
+    const saved = JSON.stringify(existing);
+    assert.deepEqual(E.planConnection({...level, limits}, [existing], stroke), {error:'stock',pieces:[]});
+    assert.equal(JSON.stringify(existing), saved);
+  }
+  const diagonal = edge('wood',360,200,440,280);
+  const plan = E.planConnection(level, [diagonal], brace);
+  assert.equal(plan.cost, E.usage(plan.design).spent - E.cost(diagonal));
+  assert.equal(E.planConnection({...level,budget:E.usage(plan.design).spent-1},[diagonal],brace).error,'budget');
+  assert.equal(E.planConnection(level, [beam], edge('wood',365,240,365,320)).error, 'short');
+  assert.equal(E.planConnection({...level,parts:[beam],patch:brace},[beam],brace).error,'onePatch');
+});
+
+test('all routes can be built with continuous decks and beams, before or after the braces', () => {
+  for (const level of E.LEVELS) {
+    const guide = E.guide(level);
+    const deck = edge('road', level.left, E.DECK, level.right, E.DECK);
+    const braces = guide.filter(e => e.type !== 'road' && e.a.y !== e.b.y);
+    const beams = [];
+    for (const e of guide.filter(e => e.type !== 'road' && e.a.y === e.b.y)) {
+      const last = beams.at(-1);
+      if (last && last.type === e.type && E.distance(last.b, e.a) === 0) last.b = e.b;
+      else beams.push({ ...e });
+    }
+    for (const order of [[deck, ...beams, ...braces], [deck, ...braces, ...beams], [...braces, ...beams, deck]]) {
+      let design = [];
+      for (const stroke of order) {
+        const plan = E.planConnection(level, design, stroke);
+        assert.equal(plan.error, null);
+        design = plan.design;
+      }
+      assert.deepEqual(E.usage(design), E.usage(guide));
+      assert.equal(E.repair(level, design), null);
+    }
+  }
+});
+
 test('all drawable grid pairs split safely without length errors for every material', () => {
   const level = E.freeLevel(E.LEVELS[5]), points = [];
   for (let x = level.left; x <= level.right; x += E.GRID) for (let y = 80; y <= 440; y += E.GRID) {

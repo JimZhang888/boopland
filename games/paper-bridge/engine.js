@@ -186,14 +186,31 @@
     if (used.spent + cost(edge) > level.budget) return 'budget';
     return null;
   }
-  // A gesture is one edit, even when it needs several standard-length members.
-  // Intermediate joints snap to the same discrete grid as the pointer preview.
-  function planConnection(level, edges, edge) {
-    if (!edge || typeof edge.type!=='string' || !Object.hasOwn(MATERIALS, edge.type) || !edge.a || !edge.b) return { error: 'invalid', pieces: [] };
-    if (!allowedPoint(level, edge.a) || !allowedPoint(level, edge.b)) return { error: 'bounds', pieces: [] };
-    const initial = validate(level, edges, edge);
-    if (initial !== 'long') return { error: initial, pieces: initial ? [] : [{ type: edge.type, a: { ...edge.a }, b: { ...edge.b } }] };
+  // Only a point on the open segment is a joint. A nearby point or a crossing
+  // between two member interiors must not bend or weld the stroke.
+  function insideSegment(a, b, p) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    return Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) < 1e-7 &&
+      (p.x - a.x) * (p.x - b.x) + (p.y - a.y) * (p.y - b.y) < 0;
+  }
+  function cutAt(edge, joints) {
+    const { a, b, type } = edge;
+    const cuts = joints.filter(p => insideSegment(a, b, p));
+    if (!cuts.length) return [edge];
+    cuts.sort((p, q) => distance(a, p) - distance(a, q));
+    const result = [];
+    let start = a;
+    for (const end of cuts) {
+      if (!same(start, end)) result.push({ type, a: start, b: end });
+      start = end;
+    }
+    result.push({ ...edge, a: start });
+    return result;
+  }
+  // Apply length limits only between required joints.
+  function divideSpan(level, edge) {
     const length = distance(edge.a, edge.b), max = MATERIALS[edge.type].max;
+    if (length <= max + .01) return [edge];
     let pieces = null;
     if (edge.type === 'road' && [edge.a, edge.b].every(p => p.x % GRID === 0 && p.y % GRID === 0) && Math.abs(edge.b.y - edge.a.y) <= Math.abs(edge.b.x - edge.a.x) * .5) {
       // A ramp needs two horizontal squares for each vertical square. Keep a
@@ -215,27 +232,90 @@
       const candidate = points.slice(1).map((b, i) => ({ type: edge.type, a: { ...points[i] }, b: { ...b } }));
       if (candidate.every(e => allowedPoint(level, e.a) && allowedPoint(level, e.b) && distance(e.a, e.b) >= 16 && distance(e.a, e.b) <= max + .01 && (e.type !== 'road' || Math.abs(e.a.y - e.b.y) <= Math.abs(e.a.x - e.b.x) * .55))) { pieces = candidate; break; }
     }
-    if (!pieces) return { error: edge.type === 'road' ? 'slope' : 'short', pieces: [] };
-    const accepted = edges.slice();
-    for (const piece of pieces) {
-      const error = validate(level, accepted, piece);
-      if (error) return { error, pieces: [] };
-      accepted.push(piece);
+    // Remember which joints exist solely because of a material length limit.
+    if (pieces) for (let i = 0; i < pieces.length - 1; i++) pieces[i].autoEnd = true;
+    return pieces;
+  }
+  // A brace can be built after its beam. Split the beam at the new endpoint,
+  // retiring only redundant automatic joints immediately beside the cut.
+  function attachEnds(edges, ends, protectedPoints) {
+    if (!edges.some(e => ends.some(p => insideSegment(e.a, e.b, p)))) return edges;
+    const joints = protectedPoints.concat(edges.flatMap(e => [e.a, e.b]));
+    const result = [];
+    for (const edge of edges) {
+      const parts = cutAt(edge, ends);
+      for (const part of parts) {
+        const prev = result.at(-1);
+        if (prev?.autoEnd && prev.type === part.type && same(prev.b, part.a) &&
+            ends.some(p => same(prev.a, p) || same(part.b, p)) &&
+            insideSegment(prev.a, part.b, prev.b) &&
+            distance(prev.a, part.b) <= MATERIALS[part.type].max + .01 &&
+            joints.filter(p => same(p, prev.b)).length === 2) {
+          result[result.length - 1] = { ...part, a: prev.a };
+        } else result.push(part);
+      }
     }
-    return { error: null, pieces };
+    return result;
+  }
+  // Older bridges can contain a continuous run that only looks connected.
+  // Allow a deliberate retrace to replace it only when it covers the entire
+  // stroke in the same material and there is an actual missing joint.
+  function beforeRetrace(level, edges, stroke) {
+    const { a, b, type } = stroke;
+    const onLine = p => same(p, a) || same(p, b) || insideSegment(a, b, p);
+    const run = edges.filter(e => e.type === type && onLine(e.a) && onLine(e.b));
+    if (!run.length || Math.abs(run.reduce((total, e) => total + distance(e.a, e.b), 0) - distance(a, b)) > 1e-7) return edges;
+    const rest = edges.filter(e => !run.includes(e));
+    const joints = anchors(level).concat(rest.flatMap(e => [e.a, e.b]));
+    return run.some(e => joints.some(p => insideSegment(e.a, e.b, p))) ? rest : edges;
+  }
+  // The preview and the editor use the same complete transaction. Never
+  // change the old bridge if a split would exceed stock, budget or capacity.
+  function planEdit(level, edges, strokes, ends) {
+    const fail = error => ({ error, pieces: [] });
+    const fixed = anchors(level);
+    const base = attachEnds(edges, ends, fixed.concat(strokes.flatMap(e => [e.a, e.b])));
+    if (level.parts && base !== edges) return fail('onePatch');
+    const joints = fixed.concat(base.flatMap(e => [e.a, e.b]), strokes.flatMap(e => [e.a, e.b]));
+    const pieces = [];
+    for (const stroke of strokes) {
+      if (!allowedPoint(level, stroke.a) || !allowedPoint(level, stroke.b)) return fail('bounds');
+      for (const span of cutAt(stroke, joints)) {
+        const parts = divideSpan(level, span);
+        if (!parts) return fail(stroke.type === 'road' ? 'slope' : 'short');
+        // Grid rounding on a ramp can also put a joint on the final path.
+        for (const part of parts) pieces.push(...(parts.length > 1 ? cutAt(part, joints) : [part]));
+      }
+    }
+    if (level.parts && (edges.length !== level.parts.length || pieces.length !== 1)) return fail('onePatch');
+    const design = base === edges ? edges.slice() : [];
+    for (const piece of base === edges ? pieces : base.concat(pieces)) {
+      const error = validate(level, design, piece);
+      if (error) return fail(error);
+      design.push(piece);
+    }
+    return { error: null, pieces, design, base };
+  }
+  function planConnection(level, edges, edge) {
+    if (!edge || typeof edge.type !== 'string' || !Object.hasOwn(MATERIALS, edge.type) || !edge.a || !edge.b) return { error: 'invalid', pieces: [] };
+    const stroke = { type: edge.type, a: { ...edge.a }, b: { ...edge.b } };
+    const input = level.parts ? edges : beforeRetrace(level, edges, stroke);
+    const plan = planEdit(level, input, [stroke], [stroke.a, stroke.b]);
+    if (!plan.error) plan.cost = plan.base === edges ? usage(plan.pieces).spent : usage(plan.design).spent - usage(edges).spent;
+    return plan;
   }
   // Move a whole joint atomically: all incident members remain connected.
   function moveNode(level, edges, from, to) {
     if (anchors(level).some(a => same(a, from))) return { error: 'fixed' };
     if (!edges.some(e => same(e.a, from) || same(e.b, from))) return { error: 'invalid' };
-    const moved = edges.map(e => ({ type: e.type, a: { ...(same(e.a, from) ? to : e.a) }, b: { ...(same(e.b, from) ? to : e.b) } }));
-    const accepted = [];
-    for (const e of moved) {
-      const planned = planConnection(level, accepted, e);
-      if (planned.error) return { error: planned.error };
-      accepted.push(...planned.pieces);
+    const fixed = [], moved = [];
+    for (const e of edges) {
+      if (same(e.a, from)) moved.push({ type: e.type, a: to, b: e.b });
+      else if (same(e.b, from)) moved.push({ type: e.type, a: e.a, b: to });
+      else fixed.push(e);
     }
-    return { design: accepted, error: null };
+    const { error, design } = planEdit(level, fixed, moved, [to]);
+    return error ? { error } : { design, error: null };
   }
   function example(level) {
     const edges = [], add = (type, x1, y1, x2, y2) => edges.push({ type, a: { x: x1, y: y1 }, b: { x: x2, y: y2 } });
@@ -442,7 +522,9 @@
     const result = [];
     for (const e of value) {
       if (!e || !e.a || !e.b || validate(level, result, e)) return [];
-      result.push({ type: e.type, a: { x: e.a.x, y: e.a.y }, b: { x: e.b.x, y: e.b.y } });
+      const member = { type: e.type, a: { x: e.a.x, y: e.a.y }, b: { x: e.b.x, y: e.b.y } };
+      if (e.autoEnd === true) member.autoEnd = true;
+      result.push(member);
     }
     return result;
   }
