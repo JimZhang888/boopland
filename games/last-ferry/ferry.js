@@ -123,7 +123,7 @@
   new ResizeObserver(frameMap).observe(map);
 
   const P=FerryPuzzles, book=FerryJournal;
-  let page=book.page(book.current), state=page.s;
+  let page=book.page(window.BooplandFeed?.pick(levels.length) ?? book.current), state=page.s;
   let moving=0, timer=0, due=0, remaining=0, panel='', alert='', clue=false;
   let path, recovery=0, paused=[];
   const level=()=>page.l;

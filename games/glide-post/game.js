@@ -27,13 +27,14 @@ function getLevel(id){
  return cache.get(id);
 }
 function save(){
- try{localStorage.setItem(KEY,JSON.stringify({version:1,state,records,seen,suspended}));}
+ try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({version:1,state,records,seen,suspended}));}
  catch{storageMessage='unavailable';$('storage-note').textContent=t(storageMessage);}
 }
 function restore(){
- state=E.fresh('c:0',L[0]);level=L[0];
+ const first = window.BooplandFeed?.pick(L.length) ?? 0;
+  level=L[first];state=E.fresh('c:'+first,level);
  try{
-  const raw=localStorage.getItem(KEY);if(!raw)return;
+  const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);if(!raw)return;
   const d=JSON.parse(raw);if(d.version!==1||typeof d.seen!=='boolean'||!d.state||typeof d.state.id!=='string'||!d.records||typeof d.records!=='object'||Array.isArray(d.records)||Object.keys(d.records).length>250)throw Error('Save');
   const saved=getLevel(d.state.id);if(!E.validateState(d.state,saved))throw Error('State');
   for(const [key,r] of Object.entries(d.records)){
@@ -232,5 +233,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=nu
 window.addEventListener('pagehide',save);
 const resize=()=>{const r=$('board').parentElement.getBoundingClientRect(),styles=getComputedStyle($('board').parentElement),w=r.width-parseFloat(styles.paddingLeft)-parseFloat(styles.paddingRight),h=r.height-parseFloat(styles.paddingTop)-parseFloat(styles.paddingBottom),size=Math.max(100,Math.floor(Math.min(w,h,610)));$('board').style.width=size+'px';$('board').style.height=size+'px';};
 new ResizeObserver(resize).observe($('board').parentElement);
-restore();buildBoard();say(state.id==='c:0'&&state.moves===0?'readyFirst':'ready');render();resize();save();if(!seen)openDialog('help');
+restore();buildBoard();say(state.id==='c:0'&&state.moves===0?'readyFirst':'ready');render();resize();save();if(!window.BooplandFeed && !seen)openDialog('help');
 })();

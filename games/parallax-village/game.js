@@ -18,12 +18,12 @@
     return states
   }
   function save(){
-    try{ localStorage.setItem(saveKey,JSON.stringify({level,best,route})) }
+    try{ (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({level,best,route})) }
     catch{ saved=false }
   }
   function load(){
     let data;
-    try {data=JSON.parse(localStorage.getItem(saveKey))}catch{}
+    try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey))}catch{}
     if(Array.isArray(data?.best)){
       for(let i=0;i<levels;i++){
         const path=data.best[i],b=Streets[i],r=restore(b,path);
@@ -32,7 +32,7 @@
       }
     }
     const valid=Number.isInteger(data?.level)&&data.level>=0&&data.level<levels&&data.level<=best.length;
-    openLevel(valid?data.level:Math.min(best.length,levels-1),valid?data.route:[])
+    openLevel(window.BooplandFeed?.pick(levels) ?? (valid?data.level:Math.min(best.length,levels-1)),valid?data.route:[])
   }
   function paint(){
     if(!ready)return;
@@ -201,7 +201,7 @@
     }else if(id==='map'){
       for(let i=0;i<levels;i++){
         const done=best[i],b=add('button',String(i+1),'level'+(done?.length===par[i]?' perfect':'')+(i===level?' now':''));
-        b.disabled=i>best.length;
+        b.disabled=!window.BooplandFeed && i>best.length;
         b.ariaLabel=t('level',{n:i+1})+(done?' · '+t('best',{n:done.length}):'');
         if(done){const v=document.createElement('span');v.textContent=done.length+' / '+par[i];b.append(v)}
         b.onclick=()=>i===level&&!G.won(board,s)&&solution?closePanel():openLevel(i)

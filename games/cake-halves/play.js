@@ -9,16 +9,16 @@
   const normalInt=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
   const count=n=>normalInt(n,0,999999)?n:0;
   let data={};
-  try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
+  try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{}
   const scores=Array.from({length:max},(_,i)=>normalInt(data.scores?.[i],0,120)?data.scores[i]:null);
   const unlocked=()=>{const i=scores.indexOf(null);return i<0?max-1:i};
-  let current=normalInt(data.current,0,unlocked())?data.current:unlocked();
+  let current=window.BooplandFeed?.pick(max) ?? (normalInt(data.current,0,unlocked())?data.current:unlocked());
   let random=data.random===true, record=count(data.record), sound=data.sound!==false;
   let run=data.run;
   if(!run || !normalInt(run.index,0,max-1) || !Number.isFinite(run.spin) ||
     ![25,30,35,40,50].includes(run.goal) || count(run.streak)!==run.streak)run=null;
   function save(){
-    try{localStorage.setItem(key,JSON.stringify({current,scores,random,run,record,sound}))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({current,scores,random,run,record,sound}))}catch{}
   }
   function order(streak,last){
     const pool=streak<2?12:streak<4?24:max;
@@ -284,7 +284,7 @@
       const item=document.createElement('button');
       item.append(String(i+1).padStart(2,'0'));
       item.setAttribute('aria-label',tr('level',i+1)+' · '+medal(scores[i])+'/3');
-      if(i>unlocked()){
+      if(!window.BooplandFeed && i>unlocked()){
         item.disabled=true;item.insertAdjacentHTML('beforeend',svg('lock'));
       }else{
         item.setAttribute('aria-current',i===current);

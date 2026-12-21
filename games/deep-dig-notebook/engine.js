@@ -140,7 +140,7 @@
     const x=id%WIDTH,y=Math.floor(id/WIDTH);
     return DIRS.map(([dx,dy])=>[x+dx,y+dy]).filter(([a,b])=>a>=0&&a<WIDTH&&b>=0&&b<HEIGHT&&s.hp[index(a,b)]===0).map(([a,b])=>index(a,b));
   }
-  function path(s,from=index(s.x,s.y),target=null) {
+  function path(s,from=index(s.x,s.y),target=null,stayBelow=false) {
     const queue=[from], prev=new Map([[from,null]]);
     for (let i=0;i<queue.length;i++) {
       const id=queue[i];
@@ -149,7 +149,11 @@
         while (at!==null) { found.push(at); at=prev.get(at); }
         return found.reverse();
       }
-      for(const n of openNeighbors(s,id)) if(!prev.has(n)) {prev.set(n,id);queue.push(n);}
+      for(const n of openNeighbors(s,id)) {
+        // Entering the camp banks the haul. Never use it as a shortcut between tunnels.
+        if(stayBelow && n<WIDTH)continue;
+        if(!prev.has(n)) {prev.set(n,id);queue.push(n);}
+      }
     }
     return null;
   }

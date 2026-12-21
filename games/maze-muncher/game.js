@@ -5,9 +5,10 @@
   const t = (key, values) => I.t('mazeMuncher.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d');
   const KEY = 'boopland-maze-muncher-v1';
-  let state = E.createGame(Date.now() >>> 0), storageOkay = true, savedOnce = false, badSave = false;
+  const firstLevel = 1 + (window.BooplandFeed?.pick(E.LEVELS) ?? 0);
+  let state = E.createGame(Date.now() >>> 0, firstLevel), storageOkay = true, savedOnce = false, badSave = false;
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(KEY);
     if (raw) {
       const restored = E.restore(raw);
       if (restored) { state = restored; savedOnce = true; }
@@ -15,6 +16,7 @@
     }
   } catch { storageOkay = false; }
   let routeShown = false, routeCells = [], routeStamp = '', currentDialog = '', previousDialog = '';
+  let pointer = null;
   let raf = 0, lastFrame = null, lastSave = 0, lastHud = 0, boardSize = 1, dpr = 1;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const art = window.MazeArt;
@@ -25,7 +27,7 @@
   const pageMarks = Array.from({ length: E.LEVELS }, () => document.createElement('i'));
   $('pages').append(...pageMarks);
   function save() {
-    try { localStorage.setItem(KEY, E.serialize(state)); savedOnce = true; storageOkay = true; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(KEY, E.serialize(state)); savedOnce = true; storageOkay = true; }
     catch { storageOkay = false; }
     updateHud();
   }
@@ -41,12 +43,12 @@
     $('beans').textContent = state.remaining;
     $('lives').textContent = state.lives;
     pageMarks.forEach((mark, i) => {
-      mark.className = i+1 === state.level ? 'current' : i < state.level ? 'read' : '';
+      mark.className = i+1 === state.level ? 'current' : i >= firstLevel - 1 && i < state.level ? 'read' : '';
     });
     $('score').textContent = state.score.toLocaleString(I.language);
     $('chapter').textContent = t('act' + Math.ceil(state.level / 4));
     $('caption').textContent = modeText();
-    $('save-state').textContent = !storageOkay ? t('sessionOnly') : savedOnce ? t('saved') : '';
+    $('save-state').textContent = window.BooplandFeed?.saveNote ?? (!storageOkay ? t('sessionOnly') : savedOnce ? t('saved') : '');
     $('power-strip').hidden = state.powerMs <= 0 || state.phase !== 'playing';
     $('power-text').textContent = t('powerText', { seconds: Math.ceil(state.powerMs / 1000) });
     $('power-meter').value = state.powerMs;
@@ -60,6 +62,7 @@
     document.querySelectorAll('[data-dir]').forEach(b => { b.disabled = state.phase !== 'playing'; });
     canvas.setAttribute('aria-label', t('canvasState', { level: state.level, beans: state.remaining,
       lives: state.lives, score: state.score, mode: modeText() }));
+    canvas.setAttribute('aria-description', t('canvas'));
   }
   function results() {
     const root = document.createElement('div'); root.className = 'result-row';
@@ -73,6 +76,7 @@
   function primary(key, action) { const b = $('primary'); b.textContent = t(key); b.onclick = action; }
   function extra(id, key, action) { const b = $(id); b.hidden = !key; b.textContent = key ? t(key) : ''; b.onclick = action || null; }
   function showDialog(kind, focus = true) {
+    pointer = null;
     if (currentDialog !== kind) document.querySelector('.paper-card').scrollTop = 0;
     currentDialog = kind;
     document.body.dataset.view = kind;
@@ -140,7 +144,7 @@
     previousDialog = currentDialog || phaseDialog(); showDialog('help');
   }
   function confirmRestart() { showDialog('confirm'); }
-  function newRun() { state = E.restart(state); routeStamp = ''; routeShown = false; $('route').setAttribute('aria-pressed', 'false'); resume(); }
+  function newRun() { state = window.BooplandFeed ? E.createGame(state.seed, state.level) : E.restart(state); routeStamp = ''; routeShown = false; $('route').setAttribute('aria-pressed', 'false'); resume(); }
   function routeToggle() {
     if (state.phase !== 'playing') return;
     routeShown = !routeShown; routeStamp = '';
@@ -199,19 +203,37 @@
       else togglePause();
     } else if(event.key==='h'||event.key==='H')routeToggle();
   });
-  let pointer=null;
-  canvas.addEventListener('pointerdown',event => {
-    if(state.phase!=='playing')return;
-    pointer={id:event.pointerId,x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);
+  canvas.addEventListener('pointerdown', event => {
+    if (state.phase !== 'playing' || !event.isPrimary || event.button !== 0 || pointer) return;
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, swiped: false };
+    canvas.setPointerCapture(event.pointerId);
   });
-  canvas.addEventListener('pointermove',event => {
-    if(!pointer||pointer.id!==event.pointerId)return;
-    const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<12)return;
-    turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
-    pointer.x=event.clientX;pointer.y=event.clientY;
+  function swipe(event) {
+    if (pointer?.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) return;
+    turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    pointer.swiped = true;
+    pointer.x = event.clientX; pointer.y = event.clientY;
+  }
+  canvas.addEventListener('pointermove', swipe);
+  canvas.addEventListener('pointerup', event => {
+    if (pointer?.id !== event.pointerId) return;
+    swipe(event);
+    const tap = pointer;
+    pointer = null;
+    if (tap.swiped || state.phase !== 'playing') return;
+    // Use the initial contact point so a little finger drift doesn't change corridors.
+    const rect = canvas.getBoundingClientRect();
+    const x = (tap.x - rect.left) * E.WIDTH / rect.width;
+    const y = (tap.y - rect.top) * E.HEIGHT / rect.height;
+    if (x < 0 || x >= E.WIDTH || y < 0 || y >= E.HEIGHT) return;
+    const target = E.nearestCell(state.map, { x: x - .5, y: y - .5 }, 0);
+    if (E.walkTo(state, target)) draw();
   });
-  const release=()=>{pointer=null;};canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
+  function release(event) { if (pointer?.id === event.pointerId) pointer = null; }
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('lostpointercapture', release);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   window.addEventListener('pagehide',()=>{if(state.phase==='playing')pause();else save();});
   window.addEventListener('pageshow',()=>{if(state.phase==='paused'&&!currentDialog)showDialog('pause');});

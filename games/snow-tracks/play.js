@@ -10,11 +10,11 @@
  const valid=(a,n)=>Array.isArray(a)&&a.length<=n&&new Set(a).size===a.length&&a.every(v=>Number.isInteger(v)&&v>=0&&v<n);
  function save(){
    if(calendar!==today()){calendar=today();dailyBest=0}
-   try{localStorage.setItem(key,JSON.stringify({caseNo,day,order,used,stars,history,completed,dailyBest,date:today()}))}catch{}
+   try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({caseNo,day,order,used,stars,history,completed,dailyBest,date:today()}))}catch{}
  }
  function load(){
    try{
-     const o=JSON.parse(localStorage.getItem(key));
+     const o=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
      if(o&&Number.isInteger(o.caseNo)&&o.caseNo>=0&&o.caseNo<T.total){
        if(Array.isArray(o.stars)&&o.stars.length===72&&o.stars.every(v=>Number.isInteger(v)&&v>=0&&v<=3))stars=o.stars;
        if(o.date===today()&&Number.isInteger(o.dailyBest)&&o.dailyBest>=0&&o.dailyBest<=3)dailyBest=o.dailyBest;
@@ -27,7 +27,7 @@
        }
      }
    }catch{}
-   if(!m)m=T.make(0);
+   if(!m){caseNo=window.BooplandFeed?.pick(T.total) ?? 0;m=T.make(caseNo);}
  }
  function switchTo(i,d=0){
    stop();close();caseNo=i;day=d;m=T.make(i,d);clue=used=0;assist=null;completed=false;

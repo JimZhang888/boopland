@@ -7,8 +7,9 @@
   const levels=definitions.map(item=>E.parse(item.rows,item.id));
   const saveKey='boopland-akari-lanterns-v1';
   let stored=null,storageAvailable=true;
-  try {stored=localStorage.getItem(saveKey);} catch {storageAvailable=false;}
+  try {stored=(window.BooplandFeed?.storage ?? localStorage).getItem(saveKey);} catch {storageAvailable=false;}
   const progress=E.restoreProgress(levels,stored);
+  if (window.BooplandFeed) progress.current = window.BooplandFeed.pick(levels.length);
   const today=L.dayKey(), pool=window.AkariDaily;
   const dailyDef=pool[L.dailyIndex(today,pool.length)];
   const dailyLevel=E.parse(dailyDef.rows,today);
@@ -32,7 +33,7 @@
   function analysis(){return E.analyze(level(),state().cells);}
   function formatTime(seconds){return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
   function save(){
-    try {localStorage.setItem(saveKey,JSON.stringify(progress));storageAvailable=true;}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify(progress));storageAvailable=true;}
     catch {storageAvailable=false;}
     $('storage-notice').hidden=storageAvailable;
   }

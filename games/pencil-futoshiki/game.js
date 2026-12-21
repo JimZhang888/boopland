@@ -12,7 +12,7 @@
   const total = () => puzzles.filter(q=>cleared[q.id]).length;
   let hintStep, detail=false, reviewAt=0, quiz=0, phase=0;
   let storageAvailable = true, saved = null, pencil = false, dialogKind = '', message = { key: 'ready', values: {} };
-  try { const raw = localStorage.getItem(SAVE_KEY); if (raw) saved = JSON.parse(raw); } catch { saved = null; }
+  try { const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(SAVE_KEY); if (raw) saved = JSON.parse(raw); } catch { saved = null; }
   if (saved && saved.version === 1 && saved.states && typeof saved.states === 'object') {
     for (const puzzle of puzzles.concat(dates())) {
       const restored = E.restore(puzzle, saved.states[puzzle.id]);
@@ -32,6 +32,7 @@
     pencil = saved.pencil === true;
   }
   let current = puzzles.findIndex(p => p.id === saved?.current && bank[p.id]);
+  if (window.BooplandFeed) current = window.BooplandFeed.pick(puzzles.length);
   let p = puzzles[current] || dates().find(q=>q.id===saved?.current && bank[q.id]) || puzzles[0];
   current=puzzles.indexOf(p);
   let state = bank[p.id] || E.createState(p);
@@ -44,7 +45,7 @@
   function save() {
     bank[p.id] = state;
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, current: p.id, states: bank, cleared, pencil, mistakes }));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(SAVE_KEY, JSON.stringify({ version: 1, current: p.id, states: bank, cleared, pencil, mistakes }));
       storageAvailable = true;
     } catch { storageAvailable = false; }
     refreshStorage();
@@ -498,7 +499,7 @@
   window.addEventListener('resize', fitBoard);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitBoard).observe($('board-zone'));
   buildBoard(); save(); render();
-  if (!resumed) openDialog('help');
+  if (!window.BooplandFeed && !resumed) openDialog('help');
   else if (completed()) { notify('winStatus'); render(); }
   setInterval(tick, 250);
 })();

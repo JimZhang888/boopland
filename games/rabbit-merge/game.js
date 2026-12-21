@@ -54,11 +54,11 @@
   let view = '', message = null, sparks = [], audio;
 
   function read(key) {
-    try { return localStorage.getItem(`boopland-rabbit-merge-${key}`); } catch { memory = true; return null; }
+    try { return (window.BooplandFeed?.storage ?? localStorage).getItem(`boopland-rabbit-merge-${key}`); } catch { memory = true; return null; }
   }
 
   function save(key, value) {
-    try { localStorage.setItem(`boopland-rabbit-merge-${key}`, String(value)); } catch { memory = true; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(`boopland-rabbit-merge-${key}`, String(value)); } catch { memory = true; }
   }
 
 
@@ -553,7 +553,7 @@
     recipe.hidden = true;
     refreshScore();
     openPanel('pause');
-  } else newGame(game.route);
+  } else newGame(window.BooplandFeed ? routes.route('q' + window.BooplandFeed.pick(routes.count)) : game.route);
   if (art.atlas.decode) window.BooplandLoader?.waitFor(art.atlas.decode().catch(() => {}));
   if (!CSS.supports('width', '1cqh')) {
     new ResizeObserver(([entry]) => {

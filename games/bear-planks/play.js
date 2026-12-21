@@ -13,14 +13,15 @@ const day=()=>{
 const stamp=()=>new Date(day()*86400000).toISOString().slice(0,10);
 let db={};
 try{
-  const data=JSON.parse(localStorage.getItem(storeKey));
+  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey));
   if(data?.sessions && data?.best && typeof data.sessions==='object' && typeof data.best==='object') db=data;
 }catch{}
 db.sessions??={};db.best??={};
 let b,s,mode,tag,log=[],editing=false,draft,edits=[],tool='posts',points=[],hint=null,note='',timer,winTimer;
 let page=0,modal='',movie=null,movieTimer,solution=null,targets=[],available=[],tutorial=false;
 let stageNumber=Number.isInteger(db.level)&&db.level>=0&&db.level<100?db.level:0;
-const pos=n=>landscape.matches?[68+100*(6-R.y(n)),90+100*R.x(n)]:[56+100*R.x(n),90+100*R.y(n)];
+if (window.BooplandFeed) stageNumber = window.BooplandFeed.pick(100);
+  const pos=n=>landscape.matches?[68+100*(6-R.y(n)),90+100*R.x(n)]:[56+100*R.x(n),90+100*R.y(n)];
 const dims=()=>landscape.matches?[754,552]:[512,752];
 const cost=()=>log.reduce((a,k)=>a+Number(k.startsWith('lay')),0);
 const mapId=()=>mode==='daily'?t('daily'):mode==='custom'?t('custom'):(stageNumber+1)+'/100';
@@ -30,7 +31,7 @@ const save=()=>{
   db.level=stageNumber;
   if(!editing && !movie) db.sessions[tag]=log.slice();
   if(editing) db.draft=draft;
-  try{localStorage.setItem(storeKey,JSON.stringify(db));}catch{}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(db));}catch{}
 };
 function message(key){
   note=key;clearTimeout(timer);status();

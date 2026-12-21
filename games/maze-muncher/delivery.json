@@ -3,7 +3,7 @@
   "slug": "maze-muncher",
   "tests": {
     "command": "node --test games/maze-muncher/engine.test.cjs",
-    "passed": 22,
+    "passed": 27,
     "failed": 0
   },
   "browserVerified": true,

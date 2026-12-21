@@ -7,14 +7,14 @@
   const t=(key,values)=>window.BooplandI18n.t('reverse.'+key,values);
   const key='boopland-reverse-command';
   let data, volatile=false, audioContext;
-  try { data=E.profile(localStorage.getItem(key)); }
+  try { data=E.profile((window.BooplandFeed?.storage ?? localStorage).getItem(key)); }
   catch { data=E.profile(null); volatile=true; }
   function save(){
-    try { localStorage.setItem(key,JSON.stringify(data)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data)); }
     catch { volatile=true; }
   }
 
-  let phase='ready', beforePause, mode='route', classic='direction', stage=data.stage;
+  let phase='ready', beforePause, mode='route', classic='direction', stage=window.BooplandFeed?.pick(E.STAGES.length) ?? data.stage;
   let seed=data.seed??Math.floor(Math.random()*10000);
   let game, lastResult, reason, newBest, previousBest, drillOrigin;
   let stamp=0, loop=0, delay=0, duration=0, lastCount=0;

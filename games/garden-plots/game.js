@@ -11,7 +11,7 @@
   }
   function read(){
     try{
-      const a=JSON.parse(localStorage.getItem(storeKey));
+      const a=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey));
       if(a && a.runs && typeof a.runs==='object' && a.stamps && typeof a.stamps==='object')return a;
     }catch{}
     return {last:1,stamps:{},runs:{}};
@@ -36,7 +36,7 @@
     save.runs[id]={ids:plots.map(r=>r.id),undo,hinted};
     if(won)save.stamps[id]=Math.max(save.stamps[id]||0,hinted?1:2);
     for(const k of Object.keys(save.runs))if(k.startsWith('d')&&k!==currentDaily()&&k!==id)delete save.runs[k];
-    try {localStorage.setItem(storeKey,JSON.stringify(save))}catch{}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(save))}catch{}
   }
   function restore(ids){
     const used=new Set(),list=[];
@@ -327,6 +327,7 @@
   art.demo($('#manual canvas'));
   art.icon($('footer canvas'),-1);
   art.icon($('#bloom'),-1);
+  if (window.BooplandFeed) save.last = window.BooplandFeed.pick(gardenLevels.length) + 1;
   start(normal(save.last)||save.last===currentDaily()?save.last:next()||1);
   new ResizeObserver(()=>{interrupt({});layout()}).observe(stage);
 })();

@@ -17,7 +17,7 @@
   const valid=(x,cap)=>typeof x==='number'&&x>=0&&x<=cap?x:0;
   function load(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(storeKey))}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey))}catch{}
     const a=data&&typeof data==='object'&&!Array.isArray(data)?data:{};
     const scores=course.map((_,i)=>Array.isArray(a.scores)?valid(a.scores[i],100):0);
     return {
@@ -31,7 +31,7 @@
   }
   const book=load();
   function save(){
-    try{localStorage.setItem(storeKey,JSON.stringify(book))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(book))}catch{}
   }
   let p,s,phase,record,frames,elapsed,clock=0,paused=false;
   let result=null,age=0,rounds=[],source=null,previous=performance.now();
@@ -371,5 +371,6 @@
     ctx.strokeStyle='#589896';
     ctx.stroke(new Path2D('M316 197 Q333 189 353 197 T393 197 T436 197 M339 207 Q359 200 380 207 T420 207'));
   }
+  if (window.BooplandFeed) book.index = window.BooplandFeed.pick(course.length);
   init();drawExamples();paint();requestAnimationFrame(loop);
 })();

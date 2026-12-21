@@ -37,7 +37,7 @@ const pct=()=>Math.max(0,Math.round((1-wear/budget)*100));
 
 function load(){
  try{
-  const file=JSON.parse(localStorage.getItem(storeKey)||'{}');
+  const file=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey)||'{}');
   if(!file||typeof file!=='object')return;
   best=best.map((_,i)=>num(file.best?.[i],2));
   visits=visits.map((_,i)=>num(file.visits?.[i],99999));
@@ -49,7 +49,7 @@ function load(){
 function save(){
  try{
   const paths=trail.length<=240?trail:[];
-  localStorage.setItem(storeKey,JSON.stringify({n,v,hint,used,best,visits,paths}))
+  (window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify({n,v,hint,used,best,visits,paths}))
  }catch{storage=false}
 }
 function layout(){
@@ -424,7 +424,7 @@ window.addEventListener('pagehide',pause);
 window.addEventListener('pageshow',animate);
 window.addEventListener('blur',()=>{if(active)end(true)});
 document.addEventListener('visibilitychange',()=>document.hidden?pause():animate());
-load();layout();texture();restoring=true;begin(n,saved,hint,v);restoring=false
+load();layout();texture();restoring=true;begin(window.BooplandFeed?.pick(best.length) ?? n,saved,hint,v);restoring=false
 })();
 
 

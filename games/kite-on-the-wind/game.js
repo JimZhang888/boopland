@@ -16,6 +16,7 @@
   const title=l=>l>0?t('stage',{n:l}):t(l?'endless':'classic');
   const controls=[$('reel'),$('feed')], footer=document.querySelector('footer');
   const keys=new Set(),pointers=new Map();
+  if (window.BooplandFeed) log.level = window.BooplandFeed.pick(F.routes.length) + 1;
   let mode='ready',previous='ready',s=F.launch(null,log.level,log.rig),unlocked=null;
   let frameId=0,bucket=0,last=0,refresh=0;
   const playing=()=>mode==='playing';
@@ -115,7 +116,7 @@
     }else if(mode==='routes'){
       const tiles=node(body,'div',undefined,'tiles');
       for(let i=1;i<=18;i++){
-        const best=book.get(i),locked=i>book.completed()+1;
+        const best=book.get(i),locked=!window.BooplandFeed && i>book.completed()+1;
         const b=button(tiles,i,()=>select(i),i===log.level?'chosen':'');
         b.disabled=locked;b.title=t('level'+i);
         b.setAttribute('aria-label',title(i)+' · '+b.title+(best?' '+stars(best.stars):''));

@@ -31,8 +31,8 @@
     }
     if(validIndex(value.level)||value.level===today()&&dates.includes(value.level))saved.level=value.level;
   }
-  try{restore(JSON.parse(localStorage.getItem(storageKey)));}catch{/* Malformed JSON or blocked storage. */}
-  let index=saved.level,game,run;
+  try{restore(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)));}catch{/* Malformed JSON or blocked storage. */}
+  let index=window.BooplandFeed?.pick(E.levels.length) ?? saved.level,game,run;
   function openCase(){
     if(!validIndex(index))saved.days[index]=true;
     game=new E.Game(levelAt(index),saved.drafts[index]);
@@ -47,7 +47,7 @@
   const itemName=id=>t('item_'+item(id).kind);
   function save(){
     saved.level=index;saved.drafts[index]=game.placements;saved.history[index]=game.history;saved.runs[index]=run;
-    try{localStorage.setItem(storageKey,JSON.stringify(saved));volatile=false;}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(saved));volatile=false;}
     catch{volatile=true;}
     $('pause').classList.toggle('volatile',volatile);
   }

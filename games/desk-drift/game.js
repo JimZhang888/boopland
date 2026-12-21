@@ -13,10 +13,10 @@
   const prefix='boopland-desk-drift-';
   const storeKey = (index,slide) => !index&&!slide ? STORAGE_KEY : prefix+index+(slide?'-slide':'-time')+'-v1';
   function load(key) {
-    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+    try { return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)); } catch { return null; }
   }
   function save(key,value) {
-    try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch { return false; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(value)); return true; } catch { return false; }
   }
   const records=E.tracks.map((_,i)=>[false,true].map(slide=>{
     const r=load(storeKey(i,slide));
@@ -26,7 +26,7 @@
   const progress=load(prefix+'cup-v1');
   let cup=Array.isArray(progress?.stars)&&progress.stars.length<6&&progress.stars.every(x=>[1,2,3].includes(x))?progress.stars:[];
   let high=Number.isInteger(progress?.high)&&progress.high>=6&&progress.high<=18?progress.high:0;
-  let event=cup.length?'cup':'time', selection=0, setup=0, slide=false, track=E.tracks[0], earned=0;
+  let event=cup.length?'cup':'time', selection=window.BooplandFeed?.pick(E.tracks.length) ?? 0, setup=0, slide=false, track=E.tracks[0], earned=0;
   let playback=0, playing=false, rate=1, summary=[], swipe=new Set(), origins=new Map();
   const sum=values=>values.reduce((a,b)=>a+b,0);
   const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);

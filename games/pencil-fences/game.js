@@ -14,7 +14,7 @@
   const dateLabel = day=>new Date(day*86400000).toISOString().slice(0,10);
   const maps=FenceMaps.length;
   const chapter=i=>Math.floor(i/6)+1;
-  let current=book.current, panel='', tool=1, suggestion=null, clearCheck=false, solved=false;
+  let current=window.BooplandFeed?.pick(maps) ?? book.current, panel='', tool=1, suggestion=null, clearCheck=false, solved=false;
   let since=null, newBest=false, trace=null, position=0;
   const drawing=fieldDrawing($('board'),{
     t,get,write,tap,start,tool:()=>tool,locked:()=>solved || dialog.open || trace,

@@ -9,11 +9,12 @@
   const pose=s=>t({U:'standing',X:'horizontal',Y:'vertical'}[s.o]);
   const icons={up:'↑',right:'→',down:'↓',left:'←'};
   let storage;
-  try { storage=localStorage; } catch { storage=null; }
+  try { storage=(window.BooplandFeed?.storage ?? localStorage); } catch { storage=null; }
   function slot(list,key) {
     return {...S.loadSave(storage,list,key),list,key,redo:[]};
   }
   const main=slot(levels);
+  if (window.BooplandFeed) main.run = E.createRun(levels[window.BooplandFeed.pick(levels.length)]);
   let session=main,daily=null,level,run;
   let notice=null,preview=null,pointer=null,hinted=null,animation=null,frame=0;
   let mode,opener,player=null,timer=null;
@@ -109,7 +110,7 @@
     $('result-detail').textContent=t('winDetail',{moves:run.state.moves,par:level.par,stars:'★'.repeat(stars())+'☆'.repeat(3-stars())});
     $('next').textContent=t(isDaily?'book':all||level.id===levels.length?'review':'next');
     $('tip').textContent=t('footer');
-    $('save-status').textContent=t(session.available?'saved':'noSave');
+    $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(session.available?'saved':'noSave');
     const description=t('description',{pose:pose(s),row:s.y+1,col:s.x+1,goalRow:level.goal[1]+1,goalCol:level.goal[0]+1,bridgeState:level.switches.length?(level.rows.some(r=>r.includes('b'))?t('bridgeDescription',bridges(s)):'A '+bridges(s).a):t('noBridges'),status:t({playing:'playing',failed:'failed',won:'complete'}[s.status])});
     canvas.setAttribute('aria-label',[description,...parts].join(' · '));
     $('board-description').textContent=description;

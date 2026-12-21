@@ -28,7 +28,7 @@ const dialog=document.querySelector('dialog'),modes=[...document.querySelectorAl
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const store='boopland.hoop-alley.v1';
 let save={};
-try {save=JSON.parse(localStorage.getItem(store))||{}}catch{}
+try {save=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store))||{}}catch{}
 const positive=n=>Number.isSafeInteger(n)&&n>=0?n:0;
 const data={
   stars:Array.from({length:12},(_,i)=>Math.min(3,positive(save.stars?.[i]))),
@@ -38,12 +38,12 @@ const data={
 function persist(){
   try {
     let saved;
-    try { saved=JSON.parse(localStorage.getItem(store)) }catch{}
+    try { saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store)) }catch{}
     // Another open court may have set a record since this tab was opened.
     if(saved)for(const k of ['stars','best']){
       data[k]=data[k].map((value,i)=>Math.max(value,Math.min(k==='stars'?3:Number.MAX_SAFE_INTEGER,positive(saved[k]?.[i]))))
     }
-    localStorage.setItem(store,JSON.stringify(data))
+    (window.BooplandFeed?.storage ?? localStorage).setItem(store,JSON.stringify(data))
   }catch{}
 }
 let audio;
@@ -74,7 +74,7 @@ const challenges=[
   ['pure',2,9,[.89,.64,.98],.36,.55,1.6],['run',5,10,[1,.71,.87,.68],.59,.93,2.36]
 ];
 const unlocked=()=>{let first=data.stars.indexOf(0);return first<0?11:first};
-let level=Math.min(data.level,unlocked()),mode=0,practice={scene:0,dist:1,move:false};
+let level=window.BooplandFeed?.pick(data.stars.length) ?? Math.min(data.level,unlocked()),mode=0,practice={scene:0,dist:1,move:false};
 let W,H,scale,ox,oy,ground,layout,frameTime=0,acc=0,clock=0,stamp=0,overlay='';
 let state,drag,shot,spawn,trail=[],particles=[],bounce=0,flash,readyTime=0;
 const STEP=1/180,R=30,G=2090;
@@ -478,7 +478,7 @@ function show(key){
       let p=document.createElement('p');p.textContent=T('s'+i);box.append(p);
       const grid=document.createElement('div');grid.className='grid';box.append(grid);
       for(let j=i*4;j<i*4+4;j++){
-        const btn=document.createElement('button');btn.className='stamp';btn.disabled=j>unlocked();
+        const btn=document.createElement('button');btn.className='stamp';btn.disabled=!window.BooplandFeed && j>unlocked();
         btn.innerHTML=btn.disabled?icon('lock'):String(j+1).padStart(2,'0')+stars(data.stars[j]);
         btn.title=(j+1)+' · '+T(challenges[j][0])+' × '+challenges[j][1]+' · '+T('best')+' '+data.best[j];
         btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-current',j===level);

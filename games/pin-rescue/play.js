@@ -34,7 +34,7 @@
   }
   function read(merge=false){
     try{
-      const data=JSON.parse(localStorage.getItem(storage));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage));
       if(!data)return;
       for(let i=0;i<total;i++){
         const r=data.records?.[i];
@@ -53,9 +53,9 @@
       }
     }catch{}
   }
-  function unlocked(i){return i===0||!!records[i-1]?.best}
+  function unlocked(i){return !!window.BooplandFeed || i===0||!!records[i-1]?.best}
   function save(){
-    try{localStorage.setItem(storage,JSON.stringify({layout:2,index,path,records}))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({layout:2,index,path,records}))}catch{}
   }
   function remember(){
     const r=records[index];
@@ -324,12 +324,12 @@
   document.addEventListener('visibilitychange',()=>{last=0;drag=null;wake()});
   // Every move is saved synchronously. A stale tab closing must not rewind play.
   window.addEventListener('pagehide',()=>{drag=null;last=0});
-  window.addEventListener('storage',e=>{
+  if (!window.BooplandFeed) window.addEventListener('storage',e=>{
     if(e.key===storage){read(true);if(mode==='map')modal('map')}
   });
   window.addEventListener('pageshow',e=>{last=0;if(e.persisted)read(true);wake()});
   reduced.addEventListener('change',()=>{render();wake()});
-  read();start(index,path);
+  read();start(window.BooplandFeed?.pick(total) ?? index,path);
   new ResizeObserver(resize).observe($('stage'));
   $('art').addEventListener('load',render);
 })();

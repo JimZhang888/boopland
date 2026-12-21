@@ -6,7 +6,8 @@
   if (PaperTrial.active) E.expertCourse();
   const t = (key, values) => i18n.t('ropeGarden.' + key, values), storageKey = 'boopland-cut-the-rope-v1' + PaperTrial.suffix;
   let record, storageOK = true;
-  try { record = E.cleanSave(JSON.parse(localStorage.getItem(storageKey) || 'null')); } catch { record = E.cleanSave(null); storageOK = false; }
+  try { record = E.cleanSave(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey) || 'null')); } catch { record = E.cleanSave(null); storageOK = false; }
+  if (window.BooplandFeed) record.current = window.BooplandFeed.pick(E.LEVELS.length);
   let state = E.create(record.current), started = false, manuallyPaused = false, pointer = null;
   let frame = 0, lastTime = 0, clock = 0, audioContext = null, dialogKind = '', activeSounds = [];
   const scene = new window.RopeGardenScene($('game')), dialog = $('dialog');
@@ -18,8 +19,8 @@
   const totalStars = () => record.best.reduce((sum, stars) => sum + Math.max(0, stars), 0);
   function save() {
     record.current = state.index;
-    try { localStorage.setItem(storageKey, JSON.stringify(record)); storageOK = true; } catch { storageOK = false; }
-    $('save-note').textContent = t(storageOK ? 'saved' : 'unsaved');
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(record)); storageOK = true; } catch { storageOK = false; }
+    $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(storageOK ? 'saved' : 'unsaved'));
   }
   function unlockSound() {
     if (!record.sound) return;
@@ -61,7 +62,7 @@
     $('best-stars').textContent = record.best[state.index] < 0 ? '—' : starText(record.best[state.index]);
     $('total-stars').textContent = totalStars() + ' / 36';
     $('sound').setAttribute('aria-label', t(record.sound ? 'soundOff' : 'soundOn')); $('sound').setAttribute('aria-pressed', String(record.sound)); $('mute').hidden = record.sound;
-    $('save-note').textContent = t(storageOK ? 'saved' : 'unsaved');
+    $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(storageOK ? 'saved' : 'unsaved'));
     const playKey = !started ? 'start' : manuallyPaused ? 'resume' : 'pause';
     $('play-label').textContent = t(playKey); $('play-icon').textContent = !started || manuallyPaused ? '▷' : 'Ⅱ';
     $('play').disabled = state.status !== 'playing';
@@ -101,7 +102,7 @@
     if (ended) { releasePointer(); $('result-main').focus({ preventScroll: true }); }
   }
   function load(index) {
-    if (index > record.unlocked || index < 0 || index >= E.LEVELS.length) return;
+    if ((!window.BooplandFeed && index > record.unlocked) || index < 0 || index >= E.LEVELS.length) return;
     releasePointer(); quiet(); state = E.create(index); scene.reset(); started = false; manuallyPaused = false; clock = 0; lastTime = 0;
     $('rope-buttons').replaceChildren(...state.ropes.map(rope => {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = String(rope.id + 1); button.dataset.rope = String(rope.id);
@@ -134,7 +135,7 @@
     const previous = document.activeElement?.dataset.level;
     $('level-grid').replaceChildren(...E.LEVELS.map((_, index) => {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'level-card'; button.dataset.level = String(index);
-      button.classList.toggle('current', state.index === index); button.disabled = index > record.unlocked;
+      button.classList.toggle('current', state.index === index); button.disabled = !window.BooplandFeed && index > record.unlocked;
       if (state.index === index) button.setAttribute('aria-current', 'step');
       button.setAttribute('aria-label', t('levelLabel', { n: index + 1, name: levelName(index), stars: Math.max(0, record.best[index]) }) + (button.disabled ? ', ' + t('locked') : ''));
       const number = document.createElement('b'), name = document.createElement('span'), stars = document.createElement('small');

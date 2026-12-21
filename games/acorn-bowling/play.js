@@ -9,11 +9,11 @@
  const fresh=i=>({left:ids(levels[i]),used:0,star:false});
  const newGame=(course=0)=>({left:ids(classic),rolls:[],course});
  const state={index:0,ten:false,medals:levels.map(()=>0),best:0,sound:true,challenge:fresh(0),game:newGame()};
- function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+ function save(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state))}catch{}}
  function integer(n,max){return Number.isInteger(n)&&n>=0&&n<=max}
  function validPins(data,l){return Array.isArray(data?.left)&&new Set(data.left).size===data.left.length&&data.left.every(i=>integer(i,l.pins.length-1))}
  try{
-   const r=JSON.parse(localStorage.getItem(key));
+   const r=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
    if(r){
      if(integer(r.best,300))state.best=r.best;
      if(Array.isArray(r.medals))state.medals=levels.map((_,i)=>integer(r.medals[i],2)?r.medals[i]:0);
@@ -35,7 +35,11 @@
    }
  }catch{}
  let lane=classicLane(state.game);
- const level=()=>state.ten?lane:levels[state.index];
+ if (window.BooplandFeed) {
+    state.index = window.BooplandFeed.pick(levels.length);
+    state.challenge = fresh(state.index);
+  }
+  const level=()=>state.ten?lane:levels[state.index];
  const data=()=>state.ten?state.game:state.challenge;
  const done=()=>state.ten?score(state.game.rolls).done:!data().left.length||data().used>=level().balls;
  let w,h,s,top,origin,depth,wide,raf,time=0,prev=0,flight=null,drag=null,bend=0,aim=0,power=.85,guide=null,panel='',message='',record=false,ghost=null;

@@ -5,9 +5,10 @@
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`pencil-bridges.${key}`, values);
   const svg = $('board'), ns = 'http://www.w3.org/2000/svg';
   let storageAvailable = true, raw = null, corrupted = false;
-  try { raw = localStorage.getItem(storageKey); if (raw) { const parsed = JSON.parse(raw); corrupted = parsed?.version !== 1 || !Array.isArray(parsed?.runs); } } catch { if (raw) corrupted = true; else storageAvailable = false; }
+  try { raw = (window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); if (raw) { const parsed = JSON.parse(raw); corrupted = parsed?.version !== 1 || !Array.isArray(parsed?.runs); } } catch { if (raw) corrupted = true; else storageAvailable = false; }
   const progress = E.restoreProgress(puzzles, raw);
   let selected = null, erasing = false, hintedEdge = null, pointer = null;
+  if (window.BooplandFeed) progress.current = window.BooplandFeed.pick(puzzles.length);
   let status = { key: corrupted ? 'recovered' : raw ? 'resumed' : 'ready', values: { level: progress.current + 1 }, type: '' };
   let lastTime = performance.now(), saveTicks = 0;
   const decoded = corrupted || !raw ? {} : JSON.parse(raw);
@@ -60,7 +61,7 @@
   function setStatus(key, values = {}, type = '') { status = { key, values, type }; renderStatus(); }
   function renderStatus() { $('status').textContent = t(status.key, status.values); $('status').className = `status ${status.type}`; }
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(progress)); storageAvailable = true; } catch { storageAvailable = false; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(progress)); storageAvailable = true; } catch { storageAvailable = false; }
     $('save-note').textContent = storageAvailable ? '' : t('savedNotAvailable');
   }
   function svgElement(name, attributes = {}, text) {
@@ -637,6 +638,6 @@
   if (!book()) setStatus('ready');
   if (session().moves) report(E.survey(puzzle(),session().values),book()?'resumed':'ready',{level:progress.current+1});
   render();
-  if (!progress.introSeen) openDialog('help-dialog');
+  if (!window.BooplandFeed && !progress.introSeen) openDialog('help-dialog');
   else if (E.analyze(puzzle(),session().values).won) showWin();
 })();

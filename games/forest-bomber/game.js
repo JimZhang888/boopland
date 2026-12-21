@@ -4,12 +4,13 @@
   const canvas=$('forest-canvas'), scene=new window.ForestScene.Scene(canvas);
   let state=E.create(), last=0, best=0, sound=false, audio=null, bombPending=false, bombUntil=0, toastUntil=0, toastKey='', toastValues={}, lastMode='', frame=0, rafId=0;
   const keys=new Map(), pointers=new Map();
-  try{best=Number(localStorage.getItem('boopland-forest-bomber-best'));if(!Number.isSafeInteger(best)||best<0)best=0;}catch{}
-  function saveBest(){if(state.score>best){best=state.score;try{localStorage.setItem('boopland-forest-bomber-best',String(best));}catch{}}}
-  function clearInput(){keys.clear();pointers.clear();bombPending=false;document.querySelectorAll('.pressed').forEach(el=>el.classList.remove('pressed'));}
+  try{best=Number((window.BooplandFeed?.storage ?? localStorage).getItem('boopland-forest-bomber-best'));if(!Number.isSafeInteger(best)||best<0)best=0;}catch{}
+  function saveBest(){if(state.score>best){best=state.score;try{(window.BooplandFeed?.storage ?? localStorage).setItem('boopland-forest-bomber-best',String(best));}catch{}}}
+  let walk=[],nextStep=0;
+  function clearInput(){walk=[];keys.clear();pointers.clear();bombPending=false;document.querySelectorAll('.pressed').forEach(el=>el.classList.remove('pressed'));}
   function direction(){const values=[...keys.values(),...pointers.values()];return values.length?values[values.length-1]:undefined;}
-  function steer(dir){if(trail){turn(dir);return;}if(state.mode==='running')E.move(state,state.actors[0],dir);}
-  function plant(){if(trail){turn(4);return;}if(state.mode!=='running')return;if(E.placeBomb(state)){bombPending=false;}else if(state.actors[0].moveLeft>0){bombPending=true;bombUntil=state.time+.6;}else{showToast('bombBusy');}}
+  function steer(dir){walk=[];if(trail){turn(dir);return;}if(state.mode==='running')E.move(state,state.actors[0],dir);}
+  function plant(){walk=[];if(trail){turn(4);return;}if(state.mode!=='running')return;if(E.placeBomb(state)){bombPending=false;}else if(state.actors[0].moveLeft>0){bombPending=true;bombUntil=state.time+.6;}else{showToast('bombBusy');}}
   function tone(kind){
     if(!sound||document.hidden)return;
     try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});
@@ -28,7 +29,7 @@
   let clue='',notice='',noticeUntil=0,ticks=0,dirty=true;
   function readBook(){
     try{
-      const v=JSON.parse(localStorage.getItem(storageKey));
+      const v=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
       if(!v||typeof v!=='object')return;
       T.maps.forEach((_,id)=>{
         if(T.play(id,v.best?.[id])?.at(-1).mode==='won')book.best[id]=v.best[id];
@@ -45,7 +46,7 @@
       if(!book.best[trail.id]||code.length<book.best[trail.id].length)book.best[trail.id]=code;
       book.id=nextIsland();book.path='';
     }
-    try{localStorage.setItem(storageKey,JSON.stringify(book));}catch{volatile=true;}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(book));}catch{volatile=true;}
   }
   function nextIsland(){
     for(let i=1;i<=T.maps.length;i++){
@@ -85,6 +86,7 @@
   }
   function suggest(){
     if(!trail||state.mode!=='running'||film)return;
+    walk=[];
     const a=T.hint(trail);
     clue=a<0?'tryUndo':a===4?(trail.left?'wait':'plant'):['up','right','down','left'][a];
     notice='';caption();
@@ -279,7 +281,7 @@
   $('undo').addEventListener('click',undo);
   $('retry-turn').addEventListener('click',undo);
   $('hint').addEventListener('click',suggest);
-  $('levels').addEventListener('click',()=>{$('island-dialog').showModal();});
+  $('levels').addEventListener('click',()=>{clearInput();$('island-dialog').showModal();});
   $('close-islands').addEventListener('click',()=>$('island-dialog').close());
   $('review').addEventListener('click',()=>watch());
   for(const id of ['best-play','watch-best'])$(id).addEventListener('click',()=>watch(true));
@@ -290,12 +292,46 @@
   });
   function exitFilm(){stopFilm();sync(true);resize();}
   $('stop').addEventListener('click',exitFilm);
+  function arenaPath(target){
+    const fox=state.actors[0];
+    const blocked=new Set(state.flames.map(f=>E.key(f.x,f.y)));
+    for(const a of state.actors)if(a.id&&a.alive)blocked.add(E.key(a.x,a.y));
+    return E.walkPath(E.WIDTH,E.HEIGHT,E.key(fox.x,fox.y),target,
+      (cell,x,y)=>!blocked.has(cell)&&E.walkable(state,x,y));
+  }
+  function walkStep(){
+    if(!walk.length||film||state.mode!=='running')return;
+    if(trail){
+      if(ticks<nextStep)return;
+      const before=trail;
+      turn(walk.shift().dir);
+      if(trail===before||trail.wave)walk=[];
+      nextStep=ticks+.20;
+    }else{
+      const fox=state.actors[0];
+      if(fox.moveLeft>0||bombPending)return;
+      // Bombs, fire and rivals may have moved since the last step.
+      walk=arenaPath(walk.at(-1).cell);
+      if(walk.length&&!E.move(state,fox,walk.shift().dir))walk=[];
+    }
+  }
   canvas.addEventListener('click',e=>{
-    if(!trail||state.mode!=='running'||film)return;
+    if(state.mode!=='running'||film||direction()!==undefined)return;
     const r=canvas.getBoundingClientRect();
-    const k=scene.cellAt?.(trail,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
-    const d=[0,1,2,3].find(d=>T.advance(trail,trail.fox,d)===k);
-    if(d!==undefined)turn(d);else if(k===trail.fox)turn(4);else message('blocked');
+    const u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
+    walk=[];
+    if(trail){
+      const k=scene.cellAt(trail,u,v);
+      if(k===trail.fox)return turn(4);
+      walk=E.walkPath(trail.width,trail.height,trail.fox,k,n=>T.walkable(trail,n)&&n!==trail.fruit);
+      if(!walk.length)return message('blocked');
+      // A lit fruit advances the countdown only once per tap.
+      if(trail.left)walk.length=1;
+      nextStep=ticks;
+    }else{
+      walk=arenaPath(E.key(Math.floor(u*E.WIDTH),Math.floor(v*E.HEIGHT)));
+    }
+    walkStep();
   });
 
   $('pause').addEventListener('click',()=>state.mode==='running'?setPaused():resume());
@@ -334,8 +370,8 @@
   const observer=new ResizeObserver(resize);observer.observe($('arena-space'));window.addEventListener('resize',resize);
   function draw(dt){
     const s=film?film[cursor]:trail||state;
-    if(trail)scene.drawTrail(s,dt,!!film);
-    else scene.draw(s,dt);
+    if(trail)scene.drawTrail(s,dt,!!film,walk);
+    else scene.draw(s,dt,walk);
     dirty=false;
   }
   function animate(now){
@@ -354,12 +390,14 @@
         }
       }
     }else if(trail){
+      walkStep();
       if(notice&&ticks>noticeUntil){notice='';caption();}
     }else if(state.mode==='running'){
       if(bombPending&&state.time>bombUntil)bombPending=false;
       const input={direction:direction(),bomb:bombPending};E.step(state,dt,input);if(input.bombConsumed)bombPending=false;
       const events=E.drainEvents(state);let exploded=false;
       for(const event of events){scene.effect(event);
+        if((event.type==='hit'||event.type==='shield')&&event.ownerId===0)walk=[];
         if(event.type==='explode'){if(!exploded)tone('explode');exploded=true;}
         if(event.type==='plant'&&event.ownerId===0)tone('plant');
         if(event.type==='pickup'){tone('pickup');showToast(`pickup${event.item[0].toUpperCase()+event.item.slice(1)}`);}
@@ -369,6 +407,7 @@
         if(event.type==='out'&&event.ownerId!==0)showToast('rivalOut',{name:t(`rival${event.ownerId}`)});
         if(event.type==='won')tone('won');
       }
+      walkStep();
       if(state.mode!=='running'||!history.length||state.time-history.at(-1).time>=.1||exploded)snapshot();
       if(state.mode!=='running'){clearInput();$('toast').hidden=true;sync(true);}
       if(state.time>toastUntil)$('toast').hidden=true;
@@ -378,5 +417,6 @@
     if(!document.hidden&&(dirty||(!film&&state.mode==='running')||scene.moving))draw(state.mode==='running'||film?dt:0);
     frame++;rafId=document.hidden?0:requestAnimationFrame(animate);
   }
+  if (window.BooplandFeed) choose(window.BooplandFeed.pick(T.maps.length));
   sync();resize();rafId=requestAnimationFrame(animate);
 })();

@@ -3,10 +3,11 @@
 const E=PaperRounds,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('paperRounds.'+key,values);
 const KEY='boopland-paper-rounds-v1' + PaperTrial.suffix,names=['robin','turtle','fox'];
 let state,progress={cleared:0,best:0},paused=true,timer=null,modalKind='',storageOk=true,recovered=false,hadSave=false;
-try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);if(saved.version!==1||!Number.isInteger(saved.cleared)||saved.cleared<0||saved.cleared>9||!Number.isInteger(saved.best)||saved.best<0||saved.best>99999)throw Error('Invalid progress');progress={cleared:saved.cleared,best:saved.best};state=E.restore(saved.current);if(!state)throw Error('Invalid match');hadSave=true;}}
+try{const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);if(raw){const saved=JSON.parse(raw);if(saved.version!==1||!Number.isInteger(saved.cleared)||saved.cleared<0||saved.cleared>9||!Number.isInteger(saved.best)||saved.best<0||saved.best>99999)throw Error('Invalid progress');progress={cleared:saved.cleared,best:saved.best};state=E.restore(saved.current);if(!state)throw Error('Invalid match');hadSave=true;}}
 catch{recovered=true;}
-if(!state)state=E.create(1,"campaign",Math.random,PaperTrial.active);
-function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,...progress,current:state}));storageOk=true;}catch{storageOk=false;}}
+const clearedHere = new Set();
+if(!state)state=E.create(1 + (window.BooplandFeed?.pick(9) ?? 0),"campaign",Math.random,PaperTrial.active);
+function save(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({version:1,...progress,current:state}));storageOk=true;}catch{storageOk=false;}}
 function opponent(){return t(names[E.config(state.level,state.mode).style]);}
 function who(actor){return actor===0?t('you'):opponent();}
 function eventText(e){const v=e.values;return t(e.key,{...v,who:who(v.actor),target:who(v.target),kind:t(v.round?'confetti':'blank')});}
@@ -72,11 +73,16 @@ function render(){
 }
 function stopTimer(){clearTimeout(timer);timer=null;}
 function schedule(){stopTimer();if(paused||state.status!=='playing'||state.actor!==1)return;timer=setTimeout(()=>{if(!paused&&!document.hidden&&state.actor===1){const decision=E.choose(E.view(state,1));if(E.act(state,1,decision)){afterAction(decision);}}},1050);}
-function award(){if(state.status==='won'){if(state.mode==='campaign')progress.cleared=Math.max(progress.cleared,state.level);else progress.best=Math.max(progress.best,state.level);}}
+function award(){
+  if(state.status!=='won')return;
+  if(state.mode!=='campaign')progress.best=Math.max(progress.best,state.level);
+  else if(window.BooplandFeed)progress.cleared=clearedHere.add(state.level).size;
+  else progress.cleared=Math.max(progress.cleared,state.level);
+}
 function afterAction(action){award();save();render();if(action.type==='fire'){$('player-card').closest('.table').classList.remove('burst');void $('player-card').offsetWidth;$('player-card').closest('.table').classList.add('burst');}if(state.status!=='playing'){openModal('result');}else schedule();}
 function player(action){if(paused||state.actor!==0)return;if(E.act(state,0,action))afterAction(action);}
 function node(tag,text,className){const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;return el;}
-function paragraph(key,values,className){$('modal-body').append(node('p',t(key,values),className));}
+function paragraph(key,values,className){$('modal-body').append(node('p',key==='saveOk' && window.BooplandFeed ? window.BooplandFeed.saveNote : t(key,values),className));}
 function action(label,fn,primary=false,id){const b=node('button',t(label),primary?'primary':'');if(id)b.id=id;b.addEventListener('click',fn);$('modal-actions').append(b);return b;}
 function start(level,mode){state=E.create(level,mode,Math.random,PaperTrial.active);save();hideModal();}
 function hideModal(){if($('modal').open)$('modal').close();modalKind='';paused=false;render();schedule();}
@@ -91,7 +97,16 @@ function drawModal(){
   if(kind==='restart'){paragraph('restartText');action('restart',()=>start(state.level,state.mode),true,'confirm-restart');action('cancel',hideModal);}
   if(kind==='menu'){
     paragraph('progress',{n:progress.cleared});paragraph('stageHint');const grid=node('div','', 'stage-grid');
-    for(let n=1;n<=9;n++){const b=node('button',t('level',{n}),n===state.level&&state.mode==='campaign'?'current':'');b.dataset.stage=n;b.append(node('small',t(n<=progress.cleared?'cleared':n<=progress.cleared+1?'available':'locked')));b.disabled=n>progress.cleared+1;b.onclick=()=>start(n,'campaign');grid.append(b);}$('modal-body').append(grid);
+    for(let n=1;n<=9;n++){
+      const b=node('button',t('level',{n}),n===state.level&&state.mode==='campaign'?'current':'');
+      const cleared=window.BooplandFeed ? clearedHere.has(n) : n<=progress.cleared;
+      b.disabled=!window.BooplandFeed && n>progress.cleared+1;
+      b.dataset.stage=n;
+      b.append(node('small',t(cleared?'cleared':b.disabled?'locked':'available')));
+      b.onclick=()=>start(n,'campaign');
+      grid.append(b);
+    }
+    $('modal-body').append(grid);
     paragraph('best',{n:progress.best});action('endless',()=>start(1,'endless'),true,'endless');action('resume',()=>state.status==='playing'?hideModal():openModal('result'));
   }
   if(kind==='history'){for(const e of state.log)$('modal-body').append(node('div',eventText(e),'log-row'));action('resume',hideModal,true);}

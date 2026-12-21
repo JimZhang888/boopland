@@ -7,7 +7,7 @@
   const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storageKey = 'boopland-one-page-detective-v1';
   let stored = null, storageOK = true;
-  try { stored = JSON.parse(localStorage.getItem(storageKey)); } catch { storageOK = false; }
+  try { stored = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); } catch { storageOK = false; }
   const randomSeed = () => Math.floor(Math.random()*4294967295);
   const validSeed = Number.isInteger(stored?.seed) && stored.seed>=0 && stored.seed<=4294967295;
   let seed = validSeed ? stored.seed : randomSeed();
@@ -16,6 +16,7 @@
   const random=12;
   DetectiveCases.deal(seed);
   let current = Number.isInteger(stored?.current) && stored.current >= 0 && stored.current < definitions.length ? stored.current : 0;
+  if (window.BooplandFeed) current = window.BooplandFeed.pick(random);
   const states = definitions.map((d,i) => E.restore(i===random && !validSeed ? null : stored?.cases?.[i], d));
   let message = null, dialogType = null, solveFeedback = '', returnFocus = null;
   const state = () => states[current];
@@ -29,7 +30,7 @@
   const pairText = s => s.witness === null ? t('pairEmpty') : s.evidence === null ? t('pairWitness',{name:story('n'+s.witness)}) : t('pairReady',{name:story('n'+s.witness),clue:story('e'+s.evidence)});
   const witnessOrder = [[0,1,2],[2,0,1],[1,2,0]];
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({version:2,current,cases:states,seed,draws,counted})); storageOK = true; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({version:2,current,cases:states,seed,draws,counted})); storageOK = true; }
     catch { storageOK = false; }
   }
   function status(key, values = {}, error = false) { message = {key,values,error}; renderStatus(); }
@@ -164,7 +165,7 @@
     } else if(dialogType==='replace'){
       body.innerHTML=`<p class="dialog-copy">${esc(t('replace'))}</p><div class="dialog-actions"><button data-action="close">${esc(t('cancel'))}</button><button data-action="deal" class="primary">${esc(t('newDeal'))}</button></div>`;
     } else if (dialogType === 'help') {
-      body.innerHTML = [1,2,3,4].map(i => `<div class="help-step"><b>0${i}</b><p>${esc(t('help'+i))}</p></div>`).join('') + `<div class="help-step"><b>✧</b><p>${esc(t('guide'))}</p></div><p class="mini-progress">${esc(t(storageOK ? 'saved' : 'storageOff'))}</p>`;
+      body.innerHTML = [1,2,3,4].map(i => `<div class="help-step"><b>0${i}</b><p>${esc(t('help'+i))}</p></div>`).join('') + `<div class="help-step"><b>✧</b><p>${esc(t('guide'))}</p></div><p class="mini-progress">${esc((window.BooplandFeed?.saveNote ?? t(storageOK ? 'saved' : 'storageOff')))}</p>`;
     } else if (dialogType === 'archive') {
       const card=id=>`<button class="archive-card" data-open-case="${id}" aria-current="${id===current}"><b>${String(id+1).padStart(2,'0')}</b>${emblem(id)}<span>${esc(story('title',id))}</span><small>${states[id].star?'★':states[id].solved?'✓':states[id].found.length?states[id].found.length+'/6':'→'}</small></button>`;
       body.innerHTML=`<div class="shuffle"><button data-open-case="12">✧ ${esc(t('random'))} · ${esc(story('title',12))} ${states[12].solved?'✓':''}</button><button data-action="change">↻ ${esc(t('newDeal'))}</button></div>

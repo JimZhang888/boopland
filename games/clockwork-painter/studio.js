@@ -11,7 +11,7 @@
   if(!t('loop').includes('{n}'))return; // Do not initialize before the local catalog has loaded.
   const storage='boopland-clockwork-book-v1';
   let store;
-  try{store=JSON.parse(localStorage.getItem(storage));}catch{}
+  try{store=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage));}catch{}
   if(!store||typeof store!=='object'||Array.isArray(store))store={};
   if(!Array.isArray(store.sheets))store.sheets=[];
   function good(l,s){
@@ -29,7 +29,7 @@
   function save(){
     records[id].draft={code,n};
     try{
-      localStorage.setItem(storage,JSON.stringify({id,sheets:records,speed,sound}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({id,sheets:records,speed,sound}));
       volatile=false;
     }catch{volatile=true;}
   }
@@ -453,5 +453,5 @@
     const rect=entry.contentRect;
     $('boards').classList.toggle('wide',rect.width>rect.height*1.68);
   }).observe($('boards'));
-  openLevel(Number.isInteger(store.id)&&levels[store.id]?store.id:0);
+  openLevel(window.BooplandFeed?.pick(levels.length) ?? (Number.isInteger(store.id)&&levels[store.id]?store.id:0));
 })();

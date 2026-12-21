@@ -6,6 +6,7 @@
   const t = (key, values) => I.t('paperZuma.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), space = $('board-space'), wrap = $('board-wrap');
   const game = new E.Game(), keys = new Set(), effects = [];
+  if (window.BooplandFeed) game.prepare(window.BooplandFeed.pick(E.LEVELS.length), 0);
   const art = window.PaperZumaArt(() => {
     background = null;
     artPending = true;
@@ -17,14 +18,14 @@
   let best = 0, soundEnabled = false, audio = null, lastPhase = '', cachedHud = '', lastAmmo = '';
   let background, pixelScale = 1, recoil = 0, artPending = false;
   try {
-    const stored = Number(localStorage.getItem('boopland-paper-zuma-best'));
+    const stored = Number((window.BooplandFeed?.storage ?? localStorage).getItem('boopland-paper-zuma-best'));
     best = Number.isFinite(stored) && stored > 0 ? Math.floor(stored) : 0;
-    soundEnabled = localStorage.getItem('boopland-paper-zuma-sound') === 'on';
+    soundEnabled = (window.BooplandFeed?.storage ?? localStorage).getItem('boopland-paper-zuma-sound') === 'on';
   } catch { /* The entire game remains playable without browser storage. */ }
   function save() {
     try {
-      localStorage.setItem('boopland-paper-zuma-best', String(best));
-      localStorage.setItem('boopland-paper-zuma-sound', soundEnabled ? 'on' : 'off');
+      (window.BooplandFeed?.storage ?? localStorage).setItem('boopland-paper-zuma-best', String(best));
+      (window.BooplandFeed?.storage ?? localStorage).setItem('boopland-paper-zuma-sound', soundEnabled ? 'on' : 'off');
     } catch { /* Private browsing and file URLs may restrict storage. */ }
   }
   function unlockAudio() {

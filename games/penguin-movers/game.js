@@ -41,25 +41,26 @@
   function save(){
     if(!ready)return;
     try{
-      const old=JSON.parse(localStorage.getItem(key)||'null');
+      const old=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'null');
       if(Array.isArray(old?.best))for(let i=0;i<rooms.length&&[1,2,3].includes(old.best[i]);i++)best[i]=Math.max(old.best[i],best[i]);
     }catch{}
     const won=state==='win';
     const data={index:won?Math.min(index+1,rooms.length-1):index,best,p:won?null:p,hist:won?[]:hist};
-    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{}
   }
   function restore(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(key))}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
     if(Array.isArray(data?.best))for(let i=0;i<rooms.length&&[1,2,3].includes(data.best[i]);i++)best[i]=data.best[i];
     if(Number.isInteger(data?.index)&&data.index>=0&&data.index<=unlocked())index=data.index;
+    if (window.BooplandFeed) index = window.BooplandFeed.pick(rooms.length);
     room=rooms[index];
     const restored=clean(data?.p);
     p=restored||pose(room.start);
     if(restored&&Array.isArray(data.hist))hist=data.hist.slice(-80).map(clean).filter(Boolean);
   }
   function load(i){
-    if(i<0||i>unlocked())return;
+    if(i<0||i>=rooms.length||(!window.BooplandFeed && i>unlocked()))return;
     index=i;room=rooms[i];p=pose(room.start);hist=[];hint=false;resetMotion();
     close();save();
   }
@@ -118,7 +119,7 @@
     if(which==='levels'){
       const grid=document.createElement('div');grid.id='jobs';
       best.forEach((n,i)=>{
-        const b=document.createElement('button');b.disabled=i>unlocked();
+        const b=document.createElement('button');b.disabled=!window.BooplandFeed && i>unlocked();
         b.innerHTML=b.disabled?icon('locked'):String(i+1)+'<div class="stars">'+stars(n)+'</div>';
         b.setAttribute('aria-label',t('choose',{n:i+1})+' · '+(b.disabled?t('locked'):n+'/3'));
         if(i===index)b.setAttribute('aria-current','true');

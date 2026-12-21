@@ -90,7 +90,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
   let memoryOnly=false
   function load(){
     try{
-      const s=JSON.parse(localStorage.getItem(storeKey))
+      const s=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey))
       if(!s||!Array.isArray(s.stars)||s.stars.length!==12||
          !s.stars.every(n=>[0,1,2].includes(n))||!pages[s.page]?.[s.index]||
          ![s.page,s.index,s.best,s.chain].every(n=>Number.isSafeInteger(n)&&n>=0))return blank()
@@ -107,8 +107,9 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     }catch{return blank()}
   }
   let state=load()
+  if (window.BooplandFeed) state.page = window.BooplandFeed.pick(state.stars.length)
   function save(){
-    try{localStorage.setItem(storeKey,JSON.stringify(state))}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(state))}
     catch{memoryOnly=true}
   }
   let q,images,tiles=[],cols=0,phase='play',timed=false,run,modal='',result,clue=0
@@ -310,7 +311,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
         const {page,perfect}=state
         const old=state.stars[page]
         state.stars[page]=Math.max(old,perfect?2:1)
-        const next=state.stars.indexOf(0)
+        const next=window.BooplandFeed ? -1 : state.stars.indexOf(0)
         changePage(next>=0?next:(page+1)%12)
         result={page,perfect,old,full:!old&&state.stars.every(Boolean)}
       }else state.index++
@@ -468,7 +469,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
             if(star===2)b.insertAdjacentHTML('beforeend',icon('spark'))
           }else b.textContent=i+1
           if(i===state.page)b.className='current'
-          b.disabled=!star&&i!==state.page&&i!==state.stars.indexOf(0)
+          b.disabled=!window.BooplandFeed && !star&&i!==state.page&&i!==state.stars.indexOf(0)
           b.onclick=()=>{
             if(i===state.page){resume();return}
             remember()

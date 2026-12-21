@@ -21,7 +21,7 @@
   const valid=(l,p)=>Array.isArray(p)&&p.length<=l.limit&&E.replay(l,p);
   function load() {
     try {
-      const data=JSON.parse(localStorage.getItem(key));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
       if (!data||!Array.isArray(data.records)) return;
       for (let i=0;i<levels.length;i++) {
         const rec=data.records[i];
@@ -35,7 +35,7 @@
     } catch {}
   }
   function save(){
-    try {localStorage.setItem(key,JSON.stringify({level,path,records}));} catch {}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({level,path,records}));} catch {}
   }
   function gold(i){return records[i]?.filter(x=>x>=0).length===levels[i].par;}
   function result(){
@@ -148,7 +148,7 @@
   function popup(name) {
     mode=name;stamp=0;
     const content=$('content'),actions=$('actions'),win=name==='win',over=win||name==='miss'||name==='empty';
-    $('heading').textContent=t(win&&records.length===levels.length&&level===levels.length-1?'all':name);
+    $('heading').textContent=t(win&&records.filter(Boolean).length===levels.length&&level===levels.length-1?'all':name);
     content.replaceChildren();actions.replaceChildren();
     $('close').hidden=over;
     function el(parent,tag,txt,cls) {
@@ -170,9 +170,9 @@
       record('medal',t('gold')+' · '+records.filter((_,i)=>gold(i)).length+'/'+levels.length);
       const grid=el(content,'div','');grid.id='grid';
       levels.forEach((_,i)=>{
-        const status=gold(i)?'gold':records[i]?'done':i>records.length?'locked':'';
+        const status=gold(i)?'gold':records[i]?'done':!window.BooplandFeed && i>records.length?'locked':'';
         const b=el(grid,'button',i+1,status);
-        b.disabled=i>records.length;
+        b.disabled=!window.BooplandFeed && i>records.length;
         if(i===level)b.setAttribute('aria-current','true');
         b.setAttribute('aria-label',t('level',i+1)+(status?' · '+t(status):''));
         b.onclick=()=>{if(i===level&&!state.end)close();else reset(i);};
@@ -227,7 +227,7 @@
   new ResizeObserver(resize).observe(document.querySelector('canvas'));
   window.addEventListener('resize',resize);
   const ready=art.ready.then(()=>{
-    load();loaded=true;reset(level,path);requestAnimationFrame(frame);
+    load();loaded=true;reset(window.BooplandFeed?.pick(levels.length) ?? level,path);requestAnimationFrame(frame);
   });
   window.BooplandLoader?.waitFor(ready);
 })();

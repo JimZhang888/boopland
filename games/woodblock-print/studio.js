@@ -14,8 +14,13 @@
   const moving=marks('<path d="M-6 0H6M0 -6V6" stroke-width="2.4"/><path d="M0 -6l6 6-6 6-6-6z" stroke-width="1"/>');
   const zoom=document.querySelector('.zoom');
   let storage;
-  try{storage=localStorage;}catch{}
+  try{storage=(window.BooplandFeed?.storage ?? localStorage);}catch{}
   const data=Press.read(storage);
+  if (window.BooplandFeed) {
+    const index = window.BooplandFeed.pick(works.length);
+    data.active = slot('copy', index);
+    data.books[data.active] = Press.fresh(index, 'copy');
+  }
   let b=data.books[data.active],drag=null,hold=null,view='',edit=null,pen=null,tool='cut',width=7,source=freeId,chosen=0;
   let lastPrint=-Infinity,noticeTimer,saveTimer,volatile=false,group=b.index===freeId?0:Math.floor(b.index/4);
   const free=()=>b.mode==='free',trial=()=>b.mode==='trial',work=()=>works[b.index],p=()=>draft(b);

@@ -13,16 +13,16 @@
  const defaultTeam=['duck','duck','crab'];
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const OK=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
- let best=Array(8).fill(0),s=start(),log=[],blue=home(s),red,focus=1,slot=1,history=[],busy=false,menu='',pending;
+ let best=Array(8).fill(0),s=start(window.BooplandFeed?.pick(best.length) ?? 0, defaultTeam),log=[],blue=home(s),red,focus=1,slot=1,history=[],busy=false,menu='',pending;
  let tip='',movie=0,extra='',cursor=null,editing,cacheFlag='',playing=null;
  const wins=()=>best.filter(Boolean).length;
  const unlocked=k=>sets.includes(k)&&wins()>=locks[sets.indexOf(k)];
  function save(){
-   try{localStorage.setItem(key,JSON.stringify({best,level:s.level,team:s.types.slice(0,3),log:log.map(r=>r.order),blue,focus}));}catch{}
+   try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,level:s.level,team:s.types.slice(0,3),log:log.map(r=>r.order),blue,focus}));}catch{}
  }
  function restore(){
    try{
-     const d=JSON.parse(localStorage.getItem(key));
+     const d=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
      if(!d||!Array.isArray(d.best)||d.best.length!==8||!d.best.every(n=>OK(n,8)))return;
      best=d.best;
      if(!OK(d.level,7)||!Array.isArray(d.team)||d.team.length!==3||!d.team.every(unlocked)||!Array.isArray(d.log)||d.log.length>8)return;

@@ -71,7 +71,21 @@
     $('save-status').textContent=t(storageOK?'saved':'saveOff');
     $('help').title=t('help');renderNotice();draw();
   }
-  function act(action){
+  let walk=[],walkTimer;
+  function stopWalk(){
+    clearTimeout(walkTimer);
+    if(walk.length){walk=[];draw();}
+  }
+  function walkStep(){
+    if(!walk.length||modalType||document.hidden||state.phase!=='playing')return stopWalk();
+    const n=walk.shift(),dx=n%E.WIDTH-state.x,dy=Math.floor(n/E.WIDTH)-state.y;
+    if(state.hp[n]!==0||Math.abs(dx)+Math.abs(dy)!==1)return stopWalk();
+    const result=act({type:'step',dx,dy},true);
+    if(!result?.ok)return stopWalk();
+    if(walk.length)walkTimer=setTimeout(walkStep,155);
+  }
+  function act(action,walking=false){
+    if(!walking)stopWalk();
     if(!started||modalType)return;
     const before=state.completed,prior=state.flags.join(),x=state.x,y=state.y;
     const r=E.perform(state,action);
@@ -321,6 +335,11 @@
       line([[bx+3,by+4],[bx+edge-3,by+edge*.63],[bx+edge-3,by+2],[bx+3,by+edge*.63],[bx+3,by+4]],'#846044',1.15);
     }
     if(state.phase==='playing')costMarks(point,tile);
+    if(walk.length){
+      const trail=[E.index(state.x,state.y),...walk].map(n=>point(n%E.WIDTH+.5,Math.floor(n/E.WIDTH)+.5));
+      ctx.setLineDash([tile*.09,tile*.15]);line(trail,'#286a5b',tile*.065);ctx.setLineDash([]);
+      ctx.beginPath();ctx.arc(...trail.at(-1),tile*.29,0,Math.PI*2);ctx.stroke();
+    }
     const [cx,cy]=point(state.x+.5,state.y+.5),r=tile*.33;
     const phase=pulse?Math.min(1,Math.max(0,(performance.now()-pulse.at)/250)):1;
     const swing=Math.sin(Math.PI*phase);
@@ -361,6 +380,7 @@
   }
   function node(tag,text,className){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;}
   function modal(kind,title){
+    stopWalk();
     if(!modalType)priorFocus=document.activeElement;journalResize.disconnect();stopHold();modalType=kind;$('modal-layer').dataset.kind=kind;$('modal-body').scrollTop=0;$('modal-layer').hidden=false;$('modal-title').textContent=t(title);$('modal-body').replaceChildren();$('modal-footer').replaceChildren();document.querySelector('.game-shell').inert=true;
   }
   function modalButton(key,handler,primary=true){const b=node('button',t(key),primary?'primary':'');b.addEventListener('click',handler);$('modal-footer').append(b);return b;}
@@ -605,7 +625,7 @@
     let suppress=false;
     b.addEventListener('pointerdown',event=>{
       if(!event.isPrimary||event.button!==0||modalType)return;
-      stopHold();suppress=false;holding=b;b.setPointerCapture(event.pointerId);
+      stopWalk();stopHold();suppress=false;holding=b;b.setPointerCapture(event.pointerId);
       const start=E.index(state.x,state.y),a=direction(b);
       const repeat=()=>{
         if(holding!==b||state.energy<=1)return;
@@ -621,7 +641,7 @@
       act(direction(b));
     });
   });
-  window.addEventListener('blur',stopHold);
+  window.addEventListener('blur',()=>{stopWalk();stopHold();});
   $('return').addEventListener('click',()=>act(state.y?{type:'return'}:{type:'follow',id:lastStop()}));
   $('route').addEventListener('click',openRoutes);
   $('cell').addEventListener('click',()=>act({type:'cell'}));
@@ -630,9 +650,20 @@
   $('restart').addEventListener('click',openRestart);
   canvas.addEventListener('pointerdown',event=>{
     if(modalType||event.button!==0||!event.isPrimary)return;
-    stopHold();
-    const b=canvas.getBoundingClientRect(),x=Math.floor((event.clientX-b.left)/camera.tile+camera.x),y=Math.floor((event.clientY-b.top)/camera.tile+camera.y);
-    act({type:'step',dx:x-state.x,dy:y-state.y});
+    stopWalk();stopHold();
+    const b=canvas.getBoundingClientRect();
+    const x=Math.floor((event.clientX-b.left)*camera.width/b.width/camera.tile+camera.x);
+    const y=Math.floor((event.clientY-b.top)*camera.height/b.height/camera.tile+camera.y);
+    const dx=x-state.x,dy=y-state.y;
+    if(!dx&&!dy)return;
+    if(Math.abs(dx)+Math.abs(dy)===1)return act({type:'step',dx,dy});
+    if(x<0||y<0||x>=E.WIDTH||y>=E.HEIGHT)return;
+    const target=E.index(x,y);
+    if(state.hp[target]!==0)return inform('adjacent');
+    const route=E.path(state,E.index(state.x,state.y),target,state.y>0&&y>0);
+    if(!route)return inform('noPath');
+    walk=route.slice(1);
+    walkStep();
   });
   document.addEventListener('keydown',event=>{
     if(modalType){

@@ -11,7 +11,7 @@ const FerryJournal = (() => {
   let available = true;
   function read(k) {
     try {
-      const v=JSON.parse(localStorage.getItem(k));
+      const v=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(k));
       return v && typeof v==='object' && !Array.isArray(v) ? v : {};
     } catch(e) {
       if (!(e instanceof SyntaxError)) available=false;
@@ -73,8 +73,8 @@ const FerryJournal = (() => {
       };
     }
     try {
-      localStorage.setItem(key,JSON.stringify(data));
-      if (Object.keys(records).length) localStorage.setItem(legacy,JSON.stringify(records));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));
+      if (Object.keys(records).length) (window.BooplandFeed?.storage ?? localStorage).setItem(legacy,JSON.stringify(records));
       available=true;
     } catch { available=false; }
   }

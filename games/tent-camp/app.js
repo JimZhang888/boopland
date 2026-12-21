@@ -2,10 +2,10 @@
   'use strict';
   const E = window.TentCampEngine, levels = window.TentCampLevels, I = window.BooplandI18n;
   if(!E || !levels || !window.TentCampBank || !I || !window.TentCampMessages)return; // A failed script is handled by the shared loader.
-  const $ = id => document.getElementById(id), t = (key, values) => I.t('camp.' + key, values);
+  const $ = id => document.getElementById(id), t = (key, values) => key === 'saved' && window.BooplandFeed ? window.BooplandFeed.saveNote : I.t('camp.' + key, values);
   const SAVE_KEY = 'boopland-tent-camp-v1';
   let storageWorks = true, rawSave = null;
-  try { rawSave = localStorage.getItem(SAVE_KEY); } catch { storageWorks = false; }
+  try { rawSave = (window.BooplandFeed?.storage ?? localStorage).getItem(SAVE_KEY); } catch { storageWorks = false; }
   let today = E.daily(window.TentCampBank,new Date());
   let campaign = E.restoreCampaign([...levels,today], rawSave);
   let lastLevel=0;
@@ -14,6 +14,7 @@
     lastLevel=Math.max(0,levels.findIndex(p=>p.id===old?.lastLevel));
     if (typeof old?.current==='string' && old.current.startsWith('day-') && old.current!==today.id) campaign.current=levels[lastLevel].id;
   } catch { /* Invalid JSON is already handled by restoreCampaign. */ }
+  if (window.BooplandFeed) campaign.current = levels[window.BooplandFeed.pick(levels.length)].id;
   let levelIndex = levels.findIndex(p => p.id === campaign.current);
   let puzzle = levels[levelIndex] || today, state = campaign.sessions[puzzle.id] || E.createState(puzzle);
   let mode = E.TENT, focused = 0, hinted = -1, messageKey = state.moves ? 'resumed' : 'start', messageValues = {}, messageTone = '', dialogKind = '', builtId = '';
@@ -39,7 +40,7 @@
     campaign = E.record(puzzle, campaign, state);
     if(levelIndex>=0)lastLevel=levelIndex;
     campaign.lastLevel=levels[lastLevel].id;
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(campaign)); storageWorks = true; } catch { storageWorks = false; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(SAVE_KEY, JSON.stringify(campaign)); storageWorks = true; } catch { storageWorks = false; }
     $('save-note').textContent = t(storageWorks ? 'saved' : 'memory');
   }
   function fitBoard() {
@@ -478,7 +479,7 @@
   }, 1000);
   if(state.won)victoryNote();
   persist(); render();
-  if (!rawSave || !Object.keys(campaign.sessions).some(id => campaign.sessions[id].moves || campaign.completed[id])) {
+  if (!window.BooplandFeed && (!rawSave || !Object.keys(campaign.sessions).some(id => campaign.sessions[id].moves || campaign.completed[id]))) {
     const welcome=()=>{
       if(document.getElementById('boopland-loader')&&!document.getElementById('boopland-loader').inert)return;
       if(!window.BooplandLoader)openDialog('welcome');

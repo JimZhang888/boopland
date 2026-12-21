@@ -21,9 +21,9 @@
   function hash(value) { let n=2166136261; for (const c of String(value)) { n ^= c.charCodeAt(0); n=Math.imul(n,16777619); } return n>>>0; }
   function maxHP(s) { return Math.round(ROLES[s.role].hp*DIFFICULTIES[s.difficulty].health)+(s.player.level-1)*5+(s.floor-1)*2; }
   function stats(s) { return { attack:ROLES[s.role].attack+s.player.level-1+s.player.weapon*2+s.player.forge, defense:ROLES[s.role].defense+s.player.armor, maxHP:maxHP(s), maxFocus:ROLES[s.role].focus, maxPotions:s.role==='alchemist'?7:5, maxBombs:s.role==='alchemist'?5:3, heal:32+s.floor*2+(s.role==='alchemist'?12:0), bomb:23+s.floor*3 }; }
-  function paths(map,start) {
+  function paths(map,start,seenOnly=false) {
     const dist=Array(W*H).fill(-1), prev=Array(W*H).fill(-1), queue=[start]; dist[start]=0;
-    for(let k=0;k<queue.length;k++) { const i=queue[k], p=xy(i); for(const [dx,dy] of DIRS) { const x=p.x+dx,y=p.y+dy,j=index(x,y); if(inside(x,y)&&map.tiles[j]===1&&dist[j]<0) { dist[j]=dist[i]+1; prev[j]=i; queue.push(j); } } }
+    for(let k=0;k<queue.length;k++) { const i=queue[k], p=xy(i); for(const [dx,dy] of DIRS) { const x=p.x+dx,y=p.y+dy,j=index(x,y); if(inside(x,y)&&map.tiles[j]===1&&(!seenOnly||map.seen[j])&&dist[j]<0) { dist[j]=dist[i]+1; prev[j]=i; queue.push(j); } } }
     return {dist,prev,queue};
   }
   function log(s,key,values={}) { s.log.push({key,values}); if(s.log.length>8)s.log.shift(); }

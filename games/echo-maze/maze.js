@@ -30,6 +30,25 @@ const EchoMaze = (() => {
     if(tile==='O') return {...g.portals.find(p=>p.x!==x || p.y!==y),via:{x,y}};
     return {x,y};
   }
+  // Only plan on the lit cells and the footprints that remain on the chart.
+  function walkPath(g,target,reach) {
+    const seen=new Set([id(g,g.player)]),queue=[{...g.player,path:[]}];
+    for(let i=0;i<queue.length;i++) {
+      const from=queue[i];
+      for(const dir of Object.keys(directions)) {
+        const next=neighbor(g,from,dir);
+        if(!next) continue;
+        const p=next.via||next,key=id(g,p);
+        if(seen.has(key)||(!g.visited.has(key)&&!sight(g,p.x,p.y,reach))) continue;
+        const path=from.path.concat({x:p.x,y:p.y,dir});
+        if(!distance(target,p)) return path;
+        seen.add(key);
+        // A portal is a valid destination, never a shortcut into the dark.
+        if(!next.via) queue.push({...p,path});
+      }
+    }
+    return [];
+  }
   function pickup(g,p) { return g.items.find(a=>a.v==='*' && !distance(a,p))?.bit || 0; }
   function range(g,p) {
     return g.items.reduce((mask,a)=>a.v==='+' && distance(a,p)<=radius ? mask|a.bit : mask,0);
@@ -127,5 +146,5 @@ const EchoMaze = (() => {
     if(Math.max(Math.abs(x-g.player.x),Math.abs(y-g.player.y))<=1) return 2;
     return g.pulse && distance({x,y},g.pulse)<=reach ? 1 : 0;
   }
-  return {maps,directions,start,move,emit,duration,radius,range,pending,mark,solve,sight,replay,neighbor,distance};
+  return {maps,directions,start,move,emit,duration,radius,range,pending,mark,solve,sight,replay,neighbor,distance,walkPath};
 })();

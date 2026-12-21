@@ -6,7 +6,7 @@ $('art').innerHTML=LineArt.defs;
 const key='little-rail-yard.v1';
 let data={best:{},runs:{},id:0};
 try{
-  const raw=JSON.parse(localStorage.getItem(key));
+  const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
   if(raw && raw.runs && raw.best && typeof raw.runs==='object' && typeof raw.best==='object')data=raw;
 }catch{}
 const day=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
@@ -16,7 +16,7 @@ const isDaily=()=>id>=72;
 const save=()=>{
   data.id=id;
   data.runs[id]=steps;
-  try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{}
 };
 function restore(i) {
   stopMotion();
@@ -332,5 +332,5 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('boopland:languagechange',()=>{render();if(dialog.open)sheet()});
 new ResizeObserver(build).observe($('station'));
-restore(data.id);
+restore(window.BooplandFeed?.pick(72) ?? data.id);
 })();

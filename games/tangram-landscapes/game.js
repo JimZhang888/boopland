@@ -67,7 +67,7 @@
   const freeScene={key:'free',tiles:[],outline:[],bounds:{l:0,t:0,w:6,h:6}};
   let volatile=false;
   function read(key){
-    try{return JSON.parse(localStorage.getItem(key))}
+    try{return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}
     catch(e){if(!(e instanceof SyntaxError))volatile=true;return null}
   }
   function valid(arr){
@@ -106,9 +106,9 @@
   function save(){
     storeDraft();
     try{
-      localStorage.setItem(book,JSON.stringify([...done]));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(book,JSON.stringify([...done]));
       const run=challenge()&&!ended&&!celebrating?{moves,pieces}:null;
-      localStorage.setItem(saveKey,JSON.stringify({drafts,best,archive,works,current,mode,run}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({drafts,best,archive,works,current,mode,run}));
     }catch{volatile=true}
     $('collection').classList.toggle('offline',volatile);
   }
@@ -709,5 +709,5 @@
   const resume=Number.isInteger(data.current)&&scenes[data.current]?data.current:0;
   const run=data.mode==='challenge'&&valid(data.run?.pieces)&&Number.isInteger(data.run.moves)&&data.run.moves>=0&&
     data.run.moves<9&&data.run.pieces.filter(p=>p.space==='target').length<=data.run.moves?data.run:null;
-  start(resume,run?'challenge':data.mode==='free'?'free':'normal',false,null,run);
+  start(window.BooplandFeed?.pick(scenes.length) ?? resume,run?'challenge':data.mode==='free'?'free':'normal',false,null,run);
 })();

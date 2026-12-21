@@ -50,6 +50,62 @@ test('the newest buffered input replaces the old one; wall contact cannot move t
   E.advance(s,1000);assert.deepEqual(E.position(s.player),{x:5,y:5});
   E.queueTurn(s,'toString');assert.notEqual(s.queued,'toString');
 });
+test('a destination replaces buffered turns, collects beans and stops in an open corridor',()=>{
+  const s=corridor();s.pellets[3*23+3]=1;s.pellets[2*23+5]=1;s.remaining=3;
+  E.queueTurn(s,'down');
+  assert.ok(E.walkTo(s,{x:5,y:2}));assert.equal(s.queued,null);
+  E.advance(s,2000);
+  assert.deepEqual(E.position(s.player),{x:5,y:2});assert.equal(s.player.to,null);
+  assert.equal(s.remaining,1);assert.equal(s.score,20);
+  E.queueTurn(s,'right');E.advance(s,400);
+  assert.deepEqual(E.position(s.player),{x:5,y:2},'blocked direction cannot restart old motion');
+  E.queueTurn(s,'down');E.advance(s,200);assert.equal(s.player.y,3);
+});
+test('changing destination between cells can reverse without jumping or taking an extra step',()=>{
+  const s=corridor();E.walkTo(s,{x:5,y:1});E.advance(s,360);
+  const before=E.position(s.player);
+  assert.ok(E.walkTo(s,{x:1,y:3}));assert.deepEqual(E.position(s.player),before);
+  assert.equal(s.player.dir,'left');E.advance(s,360);
+  assert.deepEqual(E.position(s.player),{x:1,y:3});assert.equal(s.player.to,null);
+  E.walkTo(s,{x:5,y:1});E.advance(s,240);E.queueTurn(s,'down');E.advance(s,1200);
+  assert.deepEqual(E.position(s.player),{x:5,y:5},'manual steering takes over mid-route');
+});
+test('tap routes use the tunnel, survive a paused save and stay stopped after reload',()=>{
+  const s=fresh();place(s.player,1,11);
+  assert.ok(E.walkTo(s,{x:21,y:11}));E.advance(s,300);
+  assert.equal(s.player.x,0);assert.deepEqual(s.player.to,{x:22,y:11});
+  E.pause(s);const raw=E.serialize(s);
+  assert.equal(E.walkTo(s,{x:1,y:1}),false);assert.equal(E.serialize(s),raw);
+  const resumed=E.restore(raw);E.start(resumed);E.advance(resumed,300);
+  assert.deepEqual(E.position(resumed.player),{x:21,y:11});assert.equal(resumed.player.to,null);
+  const stopped=E.restore(E.serialize(resumed));E.start(stopped);E.advance(stopped,500);
+  assert.deepEqual(E.position(stopped.player),{x:21,y:11});
+  assert.equal(E.restore(JSON.stringify({...JSON.parse(raw),destination:{x:0,y:0}})),null);
+});
+test('invalid or unreachable targets leave the current path intact, a hit clears it',()=>{
+  const s=corridor();s.map.grid[8]='# '+'#'.repeat(E.WIDTH-2);
+  E.walkTo(s,{x:5,y:1});const before=E.serialize(s);
+  for(const target of [null,{x:-1,y:3},{x:5,y:0},{x:1,y:8},{x:2.5,y:3}]){
+    assert.equal(E.walkTo(s,target),false);assert.equal(E.serialize(s),before);
+  }
+  const game=fresh();game.invincibleMs=0;E.walkTo(game,{x:1,y:1});
+  place(game.enemies[0],game.player.x,game.player.y);game.enemies[0].releaseMs=0;
+  assert.deepEqual(E.advance(game,20),['hit']);assert.equal(game.path,null);
+});
+test('actual tap movement takes the minimum number of steps across all twelve pages',()=>{
+  const s=fresh(20261201);
+  for(let level=1;level<=12;level++){
+    quiet(s);
+    for(const target of [{x:1,y:1},{x:22,y:11},{x:21,y:21},s.map.spawn]){
+      const reference=search(s.map,s.player,p=>p.x===target.x&&p.y===target.y);
+      assert.ok(E.walkTo(s,target));
+      const ticks=Math.ceil(reference.length*1000/E.playerSpeed(s)/E.STEP);
+      E.advance(s,(ticks-1)*E.STEP);assert.notDeepEqual(E.position(s.player),target);
+      E.advance(s,E.STEP);assert.deepEqual(E.position(s.player),target);assert.equal(s.player.to,null);
+    }
+    if(level<12){s.phase='clear';E.nextLevel(s);}
+  }
+});
 test('only the designated horizontal tunnel wraps; vertical and wall boundaries stay closed',()=>{
   const s=fresh();quiet(s);
   assert.deepEqual(E.nextCell(s.map,0,11,'left'),{x:22,y:11});

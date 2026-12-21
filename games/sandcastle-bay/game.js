@@ -29,7 +29,7 @@
   const integer=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
   function read(){
     let raw;
-    try{raw=localStorage.getItem(KEY)}catch{available=false}
+    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY)}catch{available=false}
     try{
       if(!raw||raw.length>1500000)return;
       const {data,hash}=JSON.parse(raw);
@@ -57,7 +57,7 @@
     if(f)slot.tick=f.t;
     try{
       const data=JSON.stringify(db);
-      localStorage.setItem(KEY,JSON.stringify({data,hash:checksum(data)}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({data,hash:checksum(data)}));
     }catch{available=false;notice=['nosave'];tip()}
   }
   function replay(){
@@ -304,6 +304,6 @@
     }
     last=now;requestAnimationFrame(animate);
   }
-  read();enter(db.id);
+  read();enter(window.BooplandFeed?.pick(db.best.length) ?? db.id);
   BayPaint.ready.then(()=>{ready=true;requestAnimationFrame(animate)}).catch(()=>{});
 })();

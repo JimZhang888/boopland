@@ -3,18 +3,20 @@
 const $=id=>document.getElementById(id),T=(key,v)=>BooplandI18n.t('paperTime.'+key,v),{Engine}=PaperFight,levels=PaperTrial.active?PaperLevels.map(level=>({...level,counter:true})):PaperLevels;
 const key='boopland-paper-timefight-v1' + PaperTrial.suffix;
 let progress={v:1,unlocked:0,records:{},current:null},storage=true,recovered=false;
-try{const raw=localStorage.getItem(key);if(raw){const x=JSON.parse(raw);if(x.v!==1||!Number.isInteger(x.unlocked)||x.unlocked<0||x.unlocked>17||typeof x.records!=='object'||!x.records||Array.isArray(x.records))throw Error('save');for(const [i,r]of Object.entries(x.records)){if(!/^\d+$/.test(i)||+i>17||!r||!Number.isFinite(r.time)||r.time<0||!Number.isInteger(r.badges)||r.badges<1||r.badges>3)throw Error('record');}progress=x;}}catch{recovered=true;}
-let engine=new Engine(levels[0]),index=0,mode='home',paused=false,modalKind='home',prevModal='home',lastTime=0,saveAt=0,feedbackUntil=0,aimPoint=null,replayTime=0,returnKind='result',lastFocus=null;
+try{const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key);if(raw){const x=JSON.parse(raw);if(x.v!==1||!Number.isInteger(x.unlocked)||x.unlocked<0||x.unlocked>17||typeof x.records!=='object'||!x.records||Array.isArray(x.records))throw Error('save');for(const [i,r]of Object.entries(x.records)){if(!/^\d+$/.test(i)||+i>17||!r||!Number.isFinite(r.time)||r.time<0||!Number.isInteger(r.badges)||r.badges<1||r.badges>3)throw Error('record');}progress=x;}}catch{recovered=true;}
+const first = window.BooplandFeed?.pick(levels.length) ?? 0;
+  if (window.BooplandFeed) progress.unlocked = first;
+  let engine=new Engine(levels[first], first),index=first,mode='home',paused=false,modalKind='home',prevModal='home',lastTime=0,saveAt=0,feedbackUntil=0,aimPoint=null,replayTime=0,returnKind='result',lastFocus=null;
 const keys=new Set(),stick={x:0,y:0,id:null},renderer=new PaperRenderer($('game'));
 let waitPointer=null,endingUntil=0;
 function cleanInput(){keys.clear();stick.x=stick.y=0;stick.id=null;waitPointer=null;$('knob').style.transform='';}
 function writeSave(include=true){
  if(include&&mode==='play'&&engine.status==='play')progress.current=engine.export();
- try{localStorage.setItem(key,JSON.stringify(progress));storage=true;}catch{storage=false;}
+ try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(progress));storage=true;}catch{storage=false;}
 }
 function feedback(k,duration=1800){$('feedback').textContent=T(k);feedbackUntil=performance.now()+duration;}
 function button(k,action,primary=false){const b=document.createElement('button');b.textContent=T(k);if(primary)b.className='primary';b.addEventListener('click',action);return b;}
-function p(k,cls=''){const e=document.createElement('p');e.textContent=T(k);e.className=cls;return e;}
+function p(k,cls=''){const e=document.createElement('p');e.textContent=k==='saved' && window.BooplandFeed ? window.BooplandFeed.saveNote : T(k);e.className=cls;return e;}
 function heading(k){const h=document.createElement('h2');h.id='modalTitle';h.textContent=T(k);return h;}
 function show(kind){
  cleanInput();modalKind=kind;lastFocus=document.activeElement;$('modalWrap').hidden=false;const box=$('modalContent');box.replaceChildren();

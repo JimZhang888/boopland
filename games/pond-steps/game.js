@@ -7,7 +7,7 @@
   const popup=$('popup'), ctx=$('game').getContext('2d');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const key='boopland.pond-steps.v1';
-  function read(){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
+  function read(){try{return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{return {}}}
   const saved=read();
   const marks=PONDS.map((_,i)=>[1,2].includes(saved.marks?.[i])?saved.marks[i]:0);
   const cleared=()=>marks.filter(Boolean).length;
@@ -23,7 +23,7 @@
     try{
       const other=read();
       marks.forEach((v,i)=>{if([1,2].includes(other.marks?.[i]))marks[i]=Math.max(v,other.marks[i])});
-      localStorage.setItem(key,JSON.stringify({level,marks,hat,sound,assisted:win?false:assisted,path:win?[]:history.map(step=>step.to)}))
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({level,marks,hat,sound,assisted:win?false:assisted,path:win?[]:history.map(step=>step.to)}))
     }catch{}
   }
   function tone(hz,end,length=.15,delay=0,volume=.05){
@@ -432,6 +432,7 @@
   document.documentElement.style.setProperty('--grain','url('+Art.paper().toDataURL()+')');
   $('audio').setAttribute('aria-pressed',String(sound));
   illustrations();
+  if (window.BooplandFeed) saved.level = window.BooplandFeed.pick(PONDS.length);
   start(Number.isInteger(saved.level)&&PONDS[saved.level]?saved.level:0,saved.path,saved.assisted===true);
   new ResizeObserver(()=>{resize();draw()}).observe($('stage'));
   frameId=requestAnimationFrame(tick)

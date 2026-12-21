@@ -444,14 +444,14 @@
   const escape = ['快按 ↑ 爬出，再横移！','Press ↑, then move sideways!','↑ で登り、すぐ横へ！','↑로 올라간 뒤 옆으로!','Montez avec ↑ puis filez de côté !','Mit ↑ raus, dann zur Seite!','Pulsa ↑ y sal de lado.','Aperte ↑ e saia de lado.'];
   Object.keys(messages).forEach((lang,i)=>messages[lang].escapeNow=escape[i]);
   const quick = [
-  "点按走一步，按住或滑动换向。靠近梯口按 ↑ ↓ 自动对齐。站稳后挖左下或右下的红砖。键盘用方向键和 Z / X。",
-  "Tap for one step. Hold or slide to turn. Use ↑ ↓ beside a ladder to line up. Dig diagonally into red bricks. Keyboard: arrows and Z / X.",
-  "タップで一歩。長押しやスライドで方向転換。はしごの横で ↑ ↓ を押すと自動で移動。斜め下の赤レンガを掘ろう。キーボードは矢印と Z / X。",
-  "탭하면 한 칸 이동해요. 길게 누르거나 밀어 방향을 바꿔요. 사다리 옆에서 ↑ ↓로 맞추고 대각선 아래 빨간 벽돌을 파세요. 키보드는 방향키와 Z / X.",
-  "Touchez pour avancer, maintenez ou glissez pour tourner. ↑ ↓ vous aligne près des échelles. Creusez les briques rouges en diagonale. Clavier : flèches et Z / X.",
-  "Tippen für einen Schritt, halten oder wischen zum Lenken. ↑ ↓ richtet dich an der Leiter aus. Grabe schräg in rote Ziegel. Tastatur: Pfeile und Z / X.",
-  "Toca para dar un paso. Mantén o desliza para girar. Usa ↑ ↓ junto a una escalera para alinearte. Cava en diagonal en ladrillos rojos. Teclado: flechas y Z / X.",
-  "Toque para dar um passo. Segure ou deslize para virar. Use ↑ ↓ junto à escada para se alinhar. Cave na diagonal nos tijolos vermelhos. Teclado: setas e Z / X."
+  "点目的地自动走，按方向键随时接管。靠近梯口按 ↑ ↓ 自动对齐。站稳后挖左下或右下的红砖。键盘用方向键和 Z / X。",
+  "Tap a destination to walk. Use arrows to take over. Use ↑ ↓ beside a ladder to line up. Dig diagonally into red bricks. Keyboard: arrows and Z / X.",
+  "行き先をタップで自動移動。矢印で手動に戻る。はしごの横で ↑ ↓ を押すと自動で移動。斜め下の赤レンガを掘ろう。キーボードは矢印と Z / X。",
+  "목적지를 누르면 이동해요. 방향키로 직접 조작해요. 사다리 옆에서 ↑ ↓로 맞추고 대각선 아래 빨간 벽돌을 파세요. 키보드는 방향키와 Z / X.",
+  "Touchez la destination. Une flèche vous rend la main. ↑ ↓ vous aligne près des échelles. Creusez les briques rouges en diagonale. Clavier : flèches et Z / X.",
+  "Tippe aufs Ziel. Mit den Pfeilen übernimmst du wieder. ↑ ↓ richtet dich an der Leiter aus. Grabe schräg in rote Ziegel. Tastatur: Pfeile und Z / X.",
+  "Toca el destino. Usa las flechas para tomar el control. Usa ↑ ↓ junto a una escalera para alinearte. Cava en diagonal en ladrillos rojos. Teclado: flechas y Z / X.",
+  "Toque no destino. Use as setas para assumir o controle. Use ↑ ↓ junto à escada para se alinhar. Cave na diagonal nos tijolos vermelhos. Teclado: setas e Z / X."
 ];
   Object.keys(messages).forEach((lang,i)=>messages[lang].quick=quick[i]);
   return messages;

@@ -7,12 +7,12 @@
   const total=Workshop.plans.length, storeKey='boopland-button-boards-v1';
   let data={n:0,sound:true,marks:[],runs:{}};
   try {
-    const v=JSON.parse(localStorage.getItem(storeKey));
+    const v=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey));
     if(Array.isArray(v?.marks)&&v?.runs&&typeof v.runs==='object'&&Number.isInteger(v.n)&&v.n>=0&&v.n<total) data=v;
   }catch{}
   function save(){
     data.runs[data.n]={steps,used};
-    try{localStorage.setItem(storeKey,JSON.stringify(data))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(data))}catch{}
   }
   let audio;
   function chime(notes,low=false){
@@ -446,7 +446,7 @@
     for(let i=chapter*8;i<chapter*8+8;i++){
       const rank=data.marks[i];
       const el=node('button','item'+(rank===2?' mark':'')+(data.n===i?' current':''),'',album);
-      el.disabled=!!i&&!data.marks[i-1];
+      el.disabled=!window.BooplandFeed && !!i&&!data.marks[i-1];
       el.append(portrait(i,92));
       node('em','',String(i+1),el);
       el.setAttribute('aria-label',t('level',{n:i+1})+(el.disabled?' '+t('locked'):rank?' '+t(rank===2?'gold':'done'):''));
@@ -513,5 +513,5 @@
   });
   new ResizeObserver(()=>render()).observe($('#stage'));
   window.addEventListener('resize',()=>render());
-  load(data.n)
+  load(window.BooplandFeed?.pick(total) ?? data.n)
 })();

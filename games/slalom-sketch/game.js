@@ -364,7 +364,7 @@
     if(mode==='ready'&&!panel)select(event);else sync();
   });
   window.addEventListener('boopland:languagechange',sync);
-  select('solo');resize();
+  select('solo',window.BooplandFeed?.pick(order.length));resize();
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
   window.addEventListener('resize',resize);
 })();

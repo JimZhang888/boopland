@@ -30,13 +30,13 @@
   function store() {
     try {
       const data = {current:puzzle.id,stage,difficulty,slots:Object.fromEntries(slots)};
-      localStorage.setItem(KEY, JSON.stringify(data));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(KEY, JSON.stringify(data));
       $('volatile').hidden = true;
     } catch { $('volatile').hidden = false; }
   }
   function load() {
     try {
-      const raw = JSON.parse(localStorage.getItem(KEY));
+      const raw = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(KEY));
       if (!raw?.slots || typeof raw.slots !== 'object') return;
       const day = S.today();
       for (const [key, saved] of Object.entries(raw.slots)) {
@@ -495,5 +495,5 @@
       if (!panel.open && lamps && (path().length || drafting())) show('pause');
     }
   });
-  openSign(load() || S.level(0));
+  openSign(load() || S.level(window.BooplandFeed?.pick(40) ?? 0));
 })();

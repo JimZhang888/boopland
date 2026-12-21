@@ -6,7 +6,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const sheet=$('sheet'), cards=[...document.querySelectorAll('.tickets i')];
   const book=EchoBook(), prefs=book.data;
-  let game=book.resume(prefs.level), solution, review, comparing=false, playing=0;
+  let game=book.resume(window.BooplandFeed?.pick(60) ?? prefs.level), solution, review, comparing=false, playing=0;
   let message='ready', lit=0, muted=prefs.muted, audioContext, voices=[];
   let bump, flight, pauseTime=null, view='', tab=0, lastKey=-Infinity, frame=0, timer=0;
   const points=['n','ne','e','se','s','sw','w','nw'];
@@ -124,7 +124,7 @@
     const still=muted || reduced.matches || prefs.aid;
     $('meter').style.width=!review && game.pulse?100*(1-age/M.duration)+'%':'0';
     chart.draw(review || game,review?0:age,still,review?null:bump,{
-      aid:prefs.aid,review:!!review,reveal:!!review && game.won,optimal:comparing,
+      walk,aid:prefs.aid,review:!!review,reveal:!!review && game.won,optimal:comparing,
       flight:!reduced.matches && !review && flight?{...flight,t:1-(flight.until-now)/155}:null
     });
     if(pauseTime!==null) return;
@@ -266,7 +266,7 @@
     setText($('proceed'),t(action));
   }
   function openSheet(kind,selection) {
-    stopPlay();view=kind;
+    stopWalk();stopPlay();view=kind;
     if(kind==='atlas') tab=selection??(typeof game.level==='string'?2:game.level>=60?1:0);
     updateSheet();if(!sheet.open) sheet.showModal();pauseIfNeeded();
     document.querySelector('.sheet-content').scrollTop=0;
@@ -279,7 +279,7 @@
     closeSheet();focusMap();
   }
   function restart(level,resume=false) {
-    stopPlay();review=solution=null;comparing=false;
+    stopWalk();stopPlay();review=solution=null;comparing=false;
     game=resume?book.resume(level):M.start(level);
     flight=bump=null;lastKey=-Infinity;message=resume?'ready':'again';
     silence();closeSheet();book.save(game);sync();paint();focusMap();
@@ -290,7 +290,19 @@
     if(ended()) openSheet(game.won?'win':'loss');
   }
   function blocked() {return sheet.open || document.hidden || review || ended();}
-  function move(dir) {
+  let walk=[],walkTimer;
+  function stopWalk() {
+    clearTimeout(walkTimer);
+    if(walk.length) {walk=[];paint();}
+  }
+  function walkStep() {
+    if(blocked()||!walk.length) return stopWalk();
+    const step=walk.shift();
+    move(step.dir,true);
+    if(walk.length&&!blocked()) walkTimer=setTimeout(walkStep,165);
+  }
+  function move(dir,walking=false) {
+    if(!walking) stopWalk();
     if(blocked()) return;
     const from=game.player,result=M.move(game,dir),now=performance.now();
     bump=flight=null;
@@ -305,6 +317,7 @@
     commit();
   }
   function ping() {
+    stopWalk();
     if(blocked()) return;
     const remaining=M.pending(game,'+').length;
     if(!M.emit(game,performance.now())) {
@@ -316,6 +329,7 @@
     playEcho();commit();
   }
   function mark() {
+    stopWalk();
     if(blocked()) return;
     M.mark(game);message=hasFlag(game)?'marked':'removed';commit();
   }
@@ -329,7 +343,7 @@
   }
   function enterReview() {
     if(review) return leaveReview();
-    review=game;comparing=false;closeSheet();pauseIfNeeded();
+    stopWalk();review=game;comparing=false;closeSheet();pauseIfNeeded();
     seek(game.log.length);$('slider').focus({preventScroll:true});
   }
   function leaveReview() {
@@ -379,7 +393,7 @@
   let pointer;
   $('map').onpointerdown=e=>{
     if(e.button || !e.isPrimary || blocked()) return;
-    pointer=e;$('map').setPointerCapture(e.pointerId);
+    stopWalk();pointer=e;$('map').setPointerCapture(e.pointerId);
   };
   $('map').onpointercancel=()=>pointer=null;
   $('map').onpointerup=e=>{
@@ -390,9 +404,13 @@
       move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
     } else {
       const box=$('map').getBoundingClientRect();
-      const x=Math.floor((e.clientX-box.left-chart.x)/chart.cell)-game.player.x;
-      const y=Math.floor((e.clientY-box.top-chart.y)/chart.cell)-game.player.y;
-      if(Math.abs(x)+Math.abs(y)===1) move(x?(x>0?'right':'left'):(y>0?'down':'up'));
+      const x=Math.floor(((e.clientX-box.left)*chart.w/box.width-chart.x)/chart.cell);
+      const y=Math.floor(((e.clientY-box.top)*chart.h/box.height-chart.y)/chart.cell);
+      const dx=x-game.player.x,dy=y-game.player.y;
+      if(Math.abs(dx)+Math.abs(dy)===1) return move(dx?(dx>0?'right':'left'):(dy>0?'down':'up'));
+      if(blocked()||(!dx&&!dy)) return;
+      walk=M.walkPath(game,{x,y},chart.reach);
+      walkStep();
     }
   };
   document.addEventListener('keydown',e=>{
@@ -414,10 +432,11 @@
     else if(!e.repeat && key==='m') mark();
   });
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) {stopPlay();pointer=null;}
+    if(document.hidden) {stopWalk();stopPlay();pointer=null;}
     pauseIfNeeded();if(review) sync();
   });
-  window.addEventListener('pagehide',()=>{stopPlay();silence();stopDrawing();});
+  window.addEventListener('blur',stopWalk);
+  window.addEventListener('pagehide',()=>{stopWalk();stopPlay();silence();stopDrawing();});
   window.addEventListener('pageshow',()=>{pauseIfNeeded();paint();});
   window.addEventListener('boopland:languagechange',()=>{sync();paint();});
   reduced.addEventListener('change',paint);

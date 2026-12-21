@@ -6,7 +6,7 @@
   const set=(id,str)=>{if($(id).textContent!==str)$(id).textContent=str};
   const fmt=n=>n==null?'—':n.toFixed(2);
   const key='windward-regatta-v1';
-  const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
+  const read=()=>{try{return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{return {}}};
   const db=read();
   const validIndex=n=>Number.isInteger(n)&&!!courses[n];
   if(!Array.isArray(db.times))db.times=[];
@@ -20,7 +20,7 @@
   function save(){
     db.index=c.id;db.cupReady=cup&&phase==='ready';
     db.session=(phase==='running'||phase==='paused')?{boat:b,cup}:null;
-    try{localStorage.setItem(key,JSON.stringify(db))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(db))}catch{}
   }
   function clear(){held=0;aimId=heldId=null;bank=0}
   function load(id,isCup=false,resume=null){
@@ -247,7 +247,7 @@
     }
     requestAnimationFrame(frame);
   }
-  const id=validIndex(db.index)?db.index:0;
+  const id=window.BooplandFeed?.pick(courses.length) ?? (validIndex(db.index)?db.index:0);
   const session=db.session, prior=session?.boat;
   if(prior&&Array.isArray(prior.trail)&&prior.trail.length&&Array.isArray(prior.splits)&&Number.isFinite(prior.y)&&courses[id].gates[prior.n]&&!prior.done){
     load(id,session.cup&&db.cup.length===id,prior);

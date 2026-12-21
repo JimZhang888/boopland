@@ -41,7 +41,7 @@
       Array.isArray(p.lines)&&p.lines.every(l=>[3,4,5].includes(l.tint)&&[3,7].includes(l.w)&&Array.isArray(l.pts)&&l.pts.every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)));
   }
   try{
-    const saved=JSON.parse(localStorage.getItem(key));
+    const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if(saved){
       if(saved.best)orders.forEach(({id})=>{if(Number.isInteger(saved.best[id]))data.best[id]=clamp(saved.best[id],0,100)});
       if(Array.isArray(saved.shelf))data.shelf=saved.shelf.filter(valid);
@@ -59,7 +59,7 @@
   }
   function save(){
     data.current=p.id;data.drafts[p.id]={p,phase:phase==='firing'?'glaze':phase};
-    try{localStorage.setItem(key,JSON.stringify(data))}catch{notice('lost')}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{notice('lost')}
   }
   const name=id=>t(id===-1?'free':'o'+id);
   const complete=()=>orders.filter(o=>stars(data.best[o.id])).length;
@@ -480,6 +480,6 @@
     if(document.hidden){release({});stop();save()}
     else{last=performance.now();run()}
   });
-  paper();load(data.current);
+  paper();load(window.BooplandFeed?.pick(orders.length) ?? data.current);
   new ResizeObserver(resize).observe(scene);run();
 })();

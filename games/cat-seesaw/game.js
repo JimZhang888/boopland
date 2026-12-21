@@ -25,12 +25,12 @@
   function store(){
     try {
       const current=s.phase==='aim'?{level,round,seed,bank,moves:s.moves}:null;
-      localStorage.setItem(key,JSON.stringify({best,found,records,current}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,found,records,current}));
     }catch{ memoryOnly=true }
   }
   function restore(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(key))}catch(e){memoryOnly=!(e instanceof SyntaxError)}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch(e){memoryOnly=!(e instanceof SyntaxError)}
     if (!data) return false;
     if(valid(data.best,1e9))best=data.best;
     if(valid(data.found,511))found=data.found;
@@ -315,7 +315,7 @@
   new ResizeObserver(()=>{cancel();art.resize();render()}).observe($('stage'));
   const init=art.ready.then(()=>{
     art.resize();loaded=true;
-    if(restore())setup();else newGame(-1);
+    if(restore())setup();else newGame(window.BooplandFeed?.pick(B.levels.length) ?? -1);
   });
   window.BooplandLoader?.waitFor(init);
 })();

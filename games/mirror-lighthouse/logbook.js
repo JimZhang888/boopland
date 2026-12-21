@@ -37,7 +37,7 @@ const LightLog = (() => {
   }
   slots[maps.length] = fresh();
   try {
-    const raw = localStorage.getItem(key);
+    const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(key);
     const data = raw?.length < 3000000 ? JSON.parse(raw) : null;
     if (Array.isArray(data?.slots)) {
       maps.forEach((map,i) => { slots[i] = restore(map,data.slots[i]); });
@@ -51,7 +51,7 @@ const LightLog = (() => {
   } catch (error) { writable = error instanceof SyntaxError; }
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify({current,last,slots,date}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify({current,last,slots,date}));
       writable = true;
     } catch { writable = false; }
   }

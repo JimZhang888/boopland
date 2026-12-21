@@ -3,7 +3,7 @@
   const E = CatStealth, $ = id => document.getElementById(id), t = (key, values) => BooplandI18n.t(`catStealth.${key}`, values);
   const canvas = $('board'), dialog = $('dialog'), storageKey = 'boopland-cat-stealth-v1';
   let save;
-  try { save = E.cleanSave(JSON.parse(localStorage.getItem(storageKey))); } catch { save = E.cleanSave(null); }
+  try { save = E.cleanSave(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey))); } catch { save = E.cleanSave(null); }
   let s = E.create(save.unlocked), aim = false, routes = true, sound = false, audio = null, frame = 0, last = 0;
   let dialogKind = 'ready', helpFrom = 'ready', messageKey = 'ready', messageUntil = 0, canSave = true;
   const keys = new Set(), pointers = new Map(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,7 +85,7 @@
       $('dialog-body').append(stats);
       const stars = document.createElement('p'); stars.className = 'star-rules'; stars.textContent = t('stars', { seconds: s.level.par }); $('dialog-body').append(stars);
       if (done) {
-        const saved = document.createElement('p'); saved.className = 'star-rules'; saved.textContent = t(canSave ? 'saved' : 'noSave'); $('dialog-body').append(saved);
+        const saved = document.createElement('p'); saved.className = 'star-rules'; saved.textContent = (window.BooplandFeed?.saveNote ?? t(canSave ? 'saved' : 'noSave')); $('dialog-body').append(saved);
         $('dialog-secondary').hidden = s.index === E.LEVELS.length - 1; setText('dialog-secondary', t('restart'));
       }
     }
@@ -115,7 +115,7 @@
     save.stars[s.index] = Math.max(save.stars[s.index], s.stars);
     save.times[s.index] = Math.min(save.times[s.index] || Infinity, s.time);
     save = E.cleanSave(save);
-    try { localStorage.setItem(storageKey, JSON.stringify(save)); canSave = true; } catch { canSave = false; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(save)); canSave = true; } catch { canSave = false; }
     chapters();
   }
   function events() {

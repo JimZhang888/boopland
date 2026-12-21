@@ -3,14 +3,14 @@
   const E = window.DominoEngine, levels = window.DominoLevels, i18n = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => i18n.t(`domino.${key}`, values);
   let storage;
-  try { storage = window.localStorage; } catch { storage = null; }
+  try { storage = (window.BooplandFeed?.storage ?? window.localStorage); } catch { storage = null; }
   function week() {
     const now = new Date();
     return Array.from({length:7},(_,i)=>E.daily(levels.daily,new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)));
   }
   const days = week();
   const persistence = DominoStorage.create(storage, levels, days), archive = persistence.load();
-  let index = archive.current, puzzle = days.find(p=>p.id===archive.day) || levels[index];
+  let index = window.BooplandFeed?.pick(levels.length) ?? archive.current, puzzle = days.find(p=>p.id===archive.day) || levels[index];
   let state = E.restore(puzzle, archive.states[puzzle.id]);
   const isDay = () => puzzle.id.startsWith('day-');
   let selected = null, cursor = 0, mode = 'join', hintEdge = [], pointerStart = null;
@@ -151,7 +151,7 @@
     $('choose-level').textContent = isDay()? t('last')+' ▾': t('levelButton', { n:index + 1, difficulty:t('difficulty'+puzzle.max) });
     $('journey-progress').textContent = isDay()? puzzle.id.slice(4) : t('journeyProgress', { n:puzzle.journey, done:journeyDone(puzzle.journey) });
     if (!persistence.available) $('journey-progress').textContent+=' !';
-    $('journey-progress').title = t(persistence.available ? 'saved' : 'storageOff');
+    $('journey-progress').title = (window.BooplandFeed?.saveNote ?? t(persistence.available ? 'saved' : 'storageOff'));
     $('elapsed').textContent = time();
     $('daily').setAttribute('aria-pressed',isDay());
     $('trial').setAttribute('aria-pressed',!!state.trial);
@@ -322,7 +322,7 @@
       });
       $('level-list').append(grid);
     }
-    $('save-status').textContent = t(persistence.available ? 'saved' : 'storageOff');
+    $('save-status').textContent = (window.BooplandFeed?.saveNote ?? t(persistence.available ? 'saved' : 'storageOff'));
   }
   function renderWin() {
     const stars = state.hints === 0 ? 3 : state.hints <= 2 ? 2 : 1;

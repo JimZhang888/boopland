@@ -5,13 +5,49 @@
   const entry = document.currentScript;
   // Only a same-origin game opened by the lobby has a live list to return to.
   const player = window.frameElement?.booplandPlayer;
+  const params = new URL(location.href).searchParams;
+  // Only independent games opt in. A feed page owns its saves for this visit,
+  // including actions taken after startup (retry, next, pagehide, etc.).
+  if (!player && params.get('random') === '1' && !params.has('trial') && entry.hasAttribute('data-random-start')) {
+    const saves = new Map();
+    const historyKey = 'boopland-feed-recent:' + new URL('.', location.href).pathname;
+    const saveNotes = {
+      'zh-CN': '进度仅本次有效', en: 'This session only', ja: '今回のみ保存', ko: '이번 플레이만 저장',
+      fr: 'Session en cours', de: 'Nur diese Sitzung', es: 'Solo esta sesión', 'pt-BR': 'Só nesta sessão'
+    };
+    let start;
+    window.BooplandFeed = Object.freeze({
+      get saveNote() { return saveNotes[window.BooplandI18n?.language] ?? saveNotes.en; },
+      storage: {
+        getItem(key) { return saves.get(key) ?? null; },
+        setItem(key, value) { saves.set(key, String(value)); },
+        removeItem(key) { saves.delete(key); }
+      },
+      // Return a zero-based index once per page, even if a game reinitializes.
+      pick(total) {
+        if (start !== undefined) return start;
+        const size = Math.max(1, Math.floor(total / 2));
+        const avoid = Math.min(5, size - 1);
+        let recent = [];
+        try {
+          const saved = JSON.parse(localStorage.getItem(historyKey));
+          if (Array.isArray(saved)) recent = saved.filter(i => Number.isInteger(i) && i >= 0 && i < size).slice(0, avoid);
+        } catch { /* Blocked or damaged storage still allows a random start. */ }
+        const choices = Array.from({ length: size }, (_, i) => i).filter(i => !recent.includes(i));
+        start = choices[Math.floor(Math.random() * choices.length)];
+        try { localStorage.setItem(historyKey, JSON.stringify([start, ...recent].slice(0, avoid))); }
+        catch { /* History is optional. */ }
+        return start;
+      }
+    });
+  }
   // A lobby that owns the loading screen keeps it until the game is playable.
   // Direct visits and older lobbies still use the standalone dialog below.
   const reportProgress = player?.reportProgress;
   const total = Number(entry.dataset.scripts) || Infinity;
   const root = document.documentElement;
   const lobby = new URL('games.html', entry.src);
-  const language = new URL(location.href).searchParams.get('lang');
+  const language = params.get('lang');
   // A direct entry can paint before the optional notes or i18n have downloaded.
   let note;
   const words = {

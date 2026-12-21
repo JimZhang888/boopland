@@ -14,7 +14,8 @@
   const score=a=>E.levels.map((_,i)=>Array.isArray(a)&&[1,2,3].includes(a[i])?a[i]:0);
   const recordKey=l=>l.date||(l.bonus?'b':'m')+l.id;
   let saved={}, writable=true;
-  try { saved=JSON.parse(localStorage.getItem(storage))||{}; } catch { saved={}; }
+  try { saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))||{}; } catch { saved={}; }
+  if (window.BooplandFeed) saved.level = window.BooplandFeed.pick(E.levels.length);
   let index=Number.isInteger(saved.level)&&E.levels[saved.level]?saved.level:0;
   const stars=score(saved.stars), extras=score(saved.extras);
   const dated=Object.fromEntries(Object.entries(saved.dated||{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&[1,2,3].includes(v)).slice(-366));
@@ -35,7 +36,7 @@
     const l=state.level;
     record().path=state.path;
     try {
-      localStorage.setItem(storage,JSON.stringify({ level:index,stars,extras,dated,records,bonus:!!l.bonus,date:l.date }));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({ level:index,stars,extras,dated,records,bonus:!!l.bonus,date:l.date }));
       writable=true;
     } catch { writable=false; }
   }

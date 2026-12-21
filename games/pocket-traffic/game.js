@@ -12,7 +12,7 @@
 
   const E=window.PocketTraffic, classic=window.PocketTrafficLevels, Save=window.PocketTrafficSave, I=window.BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,values)=>I.t(`pocketTraffic.${key}`,values);
-  let storage; try { storage=window.localStorage; } catch { storage=null; }
+  let storage; try { storage=(window.BooplandFeed?.storage ?? window.localStorage); } catch { storage=null; }
   // Each workshop has a different shortest path and its own replay history.
   const repairs = [[1,"B",8],[1,"F",8],[11,"H",15],[18,"A",15],[18,"K",15],[18,"D",15],[19,"E",18],[39,"E",25],[54,"E",26],[42,"A",27],[50,"A",28],[36,"E",29],[36,"K",29],[62,"E",31],[62,"J",32]].map(([index,fixed,optimal],i) => ({
     vehicles:classic[index].vehicles, chapter:classic[index].chapter, id:'repair-'+i, fixed, optimal
@@ -39,6 +39,10 @@
   }
   const loaded=readBook();
   let progress=loaded.progress, storageAvailable=loaded.available;
+  if (window.BooplandFeed) {
+    progress.current = window.BooplandFeed.pick(classic.length);
+    progress.session = E.newSession(classic[progress.current]);
+  }
   let selected=null, previewTo=null, hintAction=null, searchToken=0, searching=false, drag=null, suppressClickUntil=0;
   let message={key:progress.recovered?'recovered':progress.session.trail.length?'resumed':'welcome',values:{}};
   let dialogView=null;
@@ -49,7 +53,7 @@
   const count=a=>Math.abs(a.dx||a.dy);
   const actionValues=a=>({name:carName(a.id),direction:t(direction(a)),count:count(a)});
   function say(key,values={}) { message={key,values}; $('status').textContent=t(key,values); }
-  function persist() { storageAvailable=Save.write(readBook().book,progress,levels); $('save-status').textContent=t(storageAvailable?'saved':'saveOff'); }
+  function persist() { storageAvailable=Save.write(readBook().book,progress,levels); $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(storageAvailable?'saved':'saveOff'); }
   function cancelHint() { searchToken++; searching=false; hintAction=null; }
   function selectedIndex() { return level().vehicles.findIndex(v=>v.id===selected); }
   function selectedAction() {
@@ -141,7 +145,7 @@
     const canExit=selected==='X'&&opts.includes(6)&&!done;
     $('exit').disabled=!canExit; $('exit').classList.toggle('preview',a&&previewTo===6);
     $('status').textContent=l.fixed&&['welcome','resumed','reset'].includes(message.key)?plus('stuck',{id:l.fixed}):t(message.key,message.values);
-    $('save-status').textContent=t(storageAvailable?'saved':'saveOff');
+    $('save-status').textContent=window.BooplandFeed?.saveNote ?? t(storageAvailable?'saved':'saveOff');
     renderDestinations();
   }
   function select(id,keepHint=false,keepMessage=false) {

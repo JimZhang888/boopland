@@ -27,7 +27,7 @@
   const key='boopland.paper-wing-lab.v1';
   let data={id:0,design:start(),slots:[null,null,null],scores:Array(24).fill(0),records:Array(6).fill(0)},volatile=false;
   try{
-    const saved=JSON.parse(localStorage.getItem(key)||'{}');
+    const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'{}');
     if(int(saved?.id,0,29))data.id=saved.id;
     if(valid(saved?.design))data.design=saved.design;
     if(Array.isArray(saved?.slots))data.slots=data.slots.map((_,i)=>valid(saved.slots[i])?saved.slots[i]:null);
@@ -35,11 +35,12 @@
     if(Array.isArray(saved?.records))data.records=data.records.map((_,i)=>Number.isFinite(saved.records[i])?clamp(saved.records[i],0,999):0)
   }catch{volatile=true}
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(data));volatile=false}catch{volatile=true}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));volatile=false}catch{volatile=true}
   }
   let d=data.design,m,run,mark,phase='ready',elapsed=0,prev=0,raf=0,drag=null,last=null,ghost=-1,ref=null;
   let sheet='',draft=null,foldGesture=null,confirmation=-1,resumeLater=false;
   const flying=()=>phase==='flying'||phase==='paused';
+  if (window.BooplandFeed) data.id = window.BooplandFeed.pick(data.scores.length);
   const free=()=>data.id>=24;
   const mission=id=>id<24?Flight.mission(id):{...Flight.mission((id-24)*4),mode:'free',goal:0};
   const forecast=design=>Flight.fly(design,design.speed,design.angle,m.env);

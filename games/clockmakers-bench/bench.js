@@ -12,7 +12,7 @@
   const fresh=o=>({parts:initial(o),moves:0,helped:false,history:[]});
   let storage=true;
   function read(key) {
-    try {return JSON.parse(localStorage.getItem(key))} catch(e){if(!(e instanceof SyntaxError))storage=false;return null}
+    try {return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))} catch(e){if(!(e instanceof SyntaxError))storage=false;return null}
   }
   const saved=read(storageKey), draft=read(draftKey);
   function restore(o,i) {
@@ -43,8 +43,8 @@
   const secondary=()=>order().nodes.findIndex(n=>n.id===extra());
   function save(success=false){
     try {
-      if(success && index<N)localStorage.setItem(storageKey,JSON.stringify(jobs.slice(0,N).map(j=>j.solution||null)));
-      localStorage.setItem(draftKey,JSON.stringify({date:pool[N].date,last:index,jobs:jobs.map(({history,...data})=>data)}));
+      if(success && index<N)(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(jobs.slice(0,N).map(j=>j.solution||null)));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(draftKey,JSON.stringify({date:pool[N].date,last:index,jobs:jobs.map(({history,...data})=>data)}));
     } catch { storage=false }
   }
   const note=()=>index<6?t('note'+(index+1)):extra()?t(goal(extra())?'twin':'brake',{id:extra()}):t(index<12?'layers':'branch');
@@ -476,5 +476,5 @@
   };
   new ResizeObserver(resizeDrawing).observe($('drawing'));
   resizeDrawing();
-  loadOrder(last);
+  loadOrder(window.BooplandFeed?.pick(N) ?? last);
 })();

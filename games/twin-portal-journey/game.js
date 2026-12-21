@@ -1,11 +1,12 @@
 (function(){'use strict';
 const $=s=>document.querySelector(s),E=TwinEngine,levels=TwinLevels,t=(k,v)=>BooplandI18n.t('twin.'+k,v),KEY='twin-portal-journey-v1';
 let progress={version:1,unlocked:0,current:0,best:{},snapshot:null},storageOK=true;
-try{const p=JSON.parse(localStorage.getItem(KEY));if(p&&p.version===1&&Number.isInteger(p.unlocked)&&p.unlocked>=0&&p.unlocked<18&&Number.isInteger(p.current)&&p.current>=0&&p.current<=p.unlocked&&p.best&&typeof p.best==='object'&&!Array.isArray(p.best)&&Object.entries(p.best).every(([k,v])=>/^([0-9]|1[0-7])$/.test(k)&&v&&Number.isFinite(v.time)&&v.time>=0&&Number.isFinite(v.placements)&&v.placements>=0))progress=p;}catch{}
-let index=!progress.snapshot&&progress.best[progress.current]&&progress.current<17?Math.min(progress.unlocked,progress.current+1):progress.current,world=new E.World(levels[index]),selected=0,mode='intro',hintStep=0,showTrail=true,hover=null,aim={x:260,y:460},noticeUntil=0,noticeKey='',noticeArgs={},last=0,acc=0,frames=0,saveTicks=0,priorFocus=null;
+try{const p=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(KEY));if(p&&p.version===1&&Number.isInteger(p.unlocked)&&p.unlocked>=0&&p.unlocked<18&&Number.isInteger(p.current)&&p.current>=0&&p.current<=p.unlocked&&p.best&&typeof p.best==='object'&&!Array.isArray(p.best)&&Object.entries(p.best).every(([k,v])=>/^([0-9]|1[0-7])$/.test(k)&&v&&Number.isFinite(v.time)&&v.time>=0&&Number.isFinite(v.placements)&&v.placements>=0))progress=p;}catch{}
+if (window.BooplandFeed) progress.current = progress.unlocked = window.BooplandFeed.pick(levels.length);
+  let index=!progress.snapshot&&progress.best[progress.current]&&progress.current<17?Math.min(progress.unlocked,progress.current+1):progress.current,world=new E.World(levels[index]),selected=0,mode='intro',hintStep=0,showTrail=true,hover=null,aim={x:260,y:460},noticeUntil=0,noticeKey='',noticeArgs={},last=0,acc=0,frames=0,saveTicks=0,priorFocus=null;
 if(progress.snapshot&&!world.restore(progress.snapshot))progress.snapshot=null;
 const canvas=$('#canvas'),ctx=canvas.getContext('2d');let scale=1;
-function save(){progress.current=index;progress.snapshot=world.won?null:world.snapshot();try{localStorage.setItem(KEY,JSON.stringify(progress));storageOK=true;}catch{storageOK=false;}}
+function save(){progress.current=index;progress.snapshot=world.won?null:world.snapshot();try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(progress));storageOK=true;}catch{storageOK=false;}}
 function notice(key,args={}){noticeKey=key;noticeArgs=args;$('#notice').textContent=t(key,args);noticeUntil=performance.now()+3800;}
 function release(){world.input.left=world.input.right=false;}
 function header(){document.title=t('title')+' · Boopland';$('#chapter').textContent=t('chapter',{n:levels[index].chapter+1,name:t('chapterNames'+levels[index].chapter)});$('#roomTitle').textContent=String(index+1).padStart(2,'0')+' / '+t('names'+index);$('#objective').textContent=t(levels[index].plates.length?'goalBox':'goal');$('#stats').textContent=Math.floor(world.time)+'s · ○◇ '+world.placements;$('#tip').textContent=t(world.held>=0?'carryTip':'selectTip');}

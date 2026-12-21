@@ -17,13 +17,13 @@
     .map((mask, i) => Art.tile(mask, i === 0, i === 2, false, '')).join('');
   const baseKey = 'boopland-pipe-workshop-v1', books = new Map();
   let geared = false;
-  try { geared = localStorage.getItem(baseKey+'-mode') === 'gears'; } catch {}
+  try { geared = (window.BooplandFeed?.storage ?? localStorage).getItem(baseKey+'-mode') === 'gears'; } catch {}
   const bookKey = () => baseKey + (geared ? '-gears' : '');
   const board = $('board'), stage = $('board-stage');
   let raw = null, storageAvailable = true, restored = null;
-  try { raw = localStorage.getItem(bookKey()); restored = E.decode(raw);
+  try { raw = (window.BooplandFeed?.storage ?? localStorage).getItem(bookKey()); restored = E.decode(raw);
     if (!!restored?.state.pairs !== geared) restored = null; } catch { storageAvailable = false; }
-  let state = restored ? restored.state : E.create(0,geared);
+  let state = restored ? restored.state : E.create(window.BooplandFeed?.pick(E.LEVELS.length) ?? 0,geared);
   let completed = restored ? restored.completed : {};
   let selected = E.puzzle(state.level).source, lockMode = false, showErrors = false, highlighted = -1;
   let pendingHint = -1, reverseMode = false;
@@ -36,9 +36,9 @@
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   };
   function save() {
-    try { localStorage.setItem(bookKey(), E.encode(state, completed)); storageAvailable = true; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(bookKey(), E.encode(state, completed)); storageAvailable = true; }
     catch { storageAvailable = false; }
-    $('save-note').textContent = t(storageAvailable ? 'saved' : 'saveFailed');
+    $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(storageAvailable ? 'saved' : 'saveFailed'));
     $('save-note').classList.toggle('unsaved', !storageAvailable);
   }
   function accountTime() {
@@ -123,7 +123,7 @@
     const values = { on: report.terminalsConnected, total: report.terminals, leaks: report.leaks.length, missing: report.total - report.connected, ...display.values };
     $('status').textContent = geared && display.key==='ready' ? plus('gear') : t(display.key, values);
     $('status').classList.toggle('warning', ['checkStatus','allConnected','tileLocked','saveFailed'].includes(display.key));
-    $('save-note').textContent = t(storageAvailable ? 'saved' : 'saveFailed');
+    $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(storageAvailable ? 'saved' : 'saveFailed'));
     document.title = t('pageTitle');
     fitBoard();
   }
@@ -231,8 +231,8 @@
     save(); books.set(geared,{state,completed}); geared = !geared;
     let book = books.get(geared);
     try {
-      localStorage.setItem(baseKey+'-mode',geared?'gears':'classic');
-      book ??= E.decode(localStorage.getItem(bookKey()));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(baseKey+'-mode',geared?'gears':'classic');
+      book ??= E.decode((window.BooplandFeed?.storage ?? localStorage).getItem(bookKey()));
     } catch {}
     if (!!book?.state.pairs !== geared) book = null;
     completed = book?.completed || {};

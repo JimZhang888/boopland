@@ -188,12 +188,29 @@ window.MazeArt = (() => {
     c.beginPath(); c.arc(x,y,r,0,2*Math.PI); c.strokeStyle=color;
     c.lineWidth=width; c.setLineDash(dash); c.stroke(); c.setLineDash([]);
   }
-  function guide(c,cells) {
+  function guide(c,cells,player) {
+    const start = player ? E.position(player) : cells[0];
     c.beginPath();
-    cells.forEach(({x,y},i) => {
-      if (!i || Math.abs(cells[i-1].x-x)>1) c.moveTo(x+.5,y+.5);
-      else c.lineTo(x+.5,y+.5);
-    });
+    c.moveTo(start.x+.5,start.y+.5);
+    let previousX = start.x;
+    for (let i=1; i<cells.length; i++) {
+      const {x,y} = cells[i];
+      if (Math.abs(previousX-x)>E.WIDTH/2) {
+        const edge = x>previousX ? 0 : E.WIDTH;
+        c.lineTo(edge,y+.5);
+        c.moveTo(E.WIDTH-edge,y+.5);
+      }
+      c.lineTo(x+.5,y+.5);
+      previousX = x;
+    }
+    if (player) {
+      const end = cells[cells.length-1];
+      c.strokeStyle='#77c7aa80'; c.lineWidth=.46; c.stroke();
+      c.strokeStyle='#287869'; c.lineWidth=.1; c.stroke();
+      ring(c,end.x+.5,end.y+.5,.46,'#fffaf0',.21);
+      ring(c,end.x+.5,end.y+.5,.46,'#216e61',.13);
+      return;
+    }
     c.strokeStyle='#70c5d065'; c.lineWidth=.48; c.stroke();
     c.strokeStyle='#346d88'; c.lineWidth=.095; c.setLineDash([.15,.18]); c.stroke(); c.setLineDash([]);
   }
@@ -222,6 +239,7 @@ window.MazeArt = (() => {
     c.imageSmoothingQuality = "high";
     c.scale(unit,unit); c.lineCap = c.lineJoin = 'round';
     if (route) guide(c,route);
+    if (state.path?.length > 1) guide(c,state.path,state.player);
     collectibles(state,size);
     c.drawImage(beans,0,0,E.WIDTH,E.HEIGHT);
     const pulse = reduce ? 0 : Math.sin(state.totalMs/215);

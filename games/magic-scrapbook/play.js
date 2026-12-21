@@ -27,7 +27,7 @@
       &&p.z>=0&&p.z<100000&&Math.abs(p.a)<=360&&(p.z||JSON.stringify([p.x,p.y,p.a,p.s])===JSON.stringify([q.items[i]?.[1],q.items[i]?.[2],q.items[i]?.[3]||0,1])));
   }
   try{
-    const saved=JSON.parse(localStorage.getItem(key));
+    const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if(saved?.version===1){
       for(let i=0;i<=free;i++){
         const p=saved.pages?.[i];
@@ -39,7 +39,7 @@
   }catch{/* Private storage and older saves can safely start with a new page. */}
   function save(){
     pages[index]={ps:copy(ps),undo:undo.slice(-20)};
-    try{localStorage.setItem(key,JSON.stringify({version:1,index,pages,collection}))}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({version:1,index,pages,collection}))}
     catch{stored=false}
   }
   function signature(n,p,r){
@@ -346,5 +346,5 @@
     const keys={ArrowUp:p=>p.y-=step,ArrowDown:p=>p.y+=step,ArrowLeft:p=>p.x-=step,ArrowRight:p=>p.x+=step,r:p=>p.a+=15,'+':p=>p.s+=.12,'-':p=>p.s-=.12};
     if(Object.hasOwn(keys,e.key)){e.preventDefault();tweak(keys[e.key])}
   });
-  enter(index);
+  enter(window.BooplandFeed?.pick(free) ?? index);
 })();

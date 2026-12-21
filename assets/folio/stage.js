@@ -73,11 +73,11 @@ const t = (k) => locale.t(scope + '.' + k),
 let data = { grades: {}, level: 0 },
   stored = true;
 try {
-  Object.assign(data, JSON.parse(localStorage.getItem(key)) || {});
+  Object.assign(data, JSON.parse((globalThis.BooplandFeed?.storage ?? localStorage).getItem(key)) || {});
 } catch {}
 function save() {
   try {
-    localStorage.setItem(key, JSON.stringify(data));
+    (globalThis.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify(data));
     stored = true;
   } catch {
     stored = false;
@@ -390,7 +390,7 @@ function mount(game) {
     }
     draw();
   }).observe(cv);
-  reset(data.level);
+  reset(globalThis.BooplandFeed?.pick(G.count) ?? data.level);
   ui();
   draw();
   requestAnimationFrame(frame);

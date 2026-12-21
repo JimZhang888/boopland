@@ -112,7 +112,14 @@ body:not([data-view="playing"]) .game-shell { max-width: 1030px }
 .hud strong { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap }
 .hud > :nth-child(3) strong { color: #ad5442 }
 .stage { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; min-height: 0; min-width: 0; padding: 6px 0 }
-#board { display: block; touch-action: none; outline-offset: 0; border-radius: 9px }
+#board {
+  display: block;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 0;
+  border-radius: 9px;
+}
 #board:focus:not(:focus-visible) { outline: none }
 .caption, .power-strip { display: flex; align-items: center; gap: 8px }
 .caption { color: var(--muted); justify-content: space-between; min-height: 22px; line-height: 1.25; font-size: 13px }

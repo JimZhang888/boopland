@@ -303,8 +303,11 @@ function createLampArt(canvas, geometry) {
     ctx.clip();
     if(a.returning && a.route.length) {
       ctx.setLineDash([1,cell*.23]);
-      stroke(ctx,a.route.map(n=>[mx+(n%E.W+.5)*cell,sky+(Math.floor(n/E.W)-cam+.5)*cell]),'#ffdf88',cell*.08);
+      const trail=[a.y*E.W+a.x,...a.route].map(n=>[mx+(n%E.W+.5)*cell,sky+(Math.floor(n/E.W)-cam+.5)*cell]);
+      stroke(ctx,trail,'#ffdf88',cell*.08);
       ctx.setLineDash([]);
+      ctx.beginPath();ctx.arc(...trail.at(-1),cell*.29,0,Math.PI*2);
+      ctx.strokeStyle='#ffdf88';ctx.lineWidth=cell*.07;ctx.stroke();
     }
     if(a.dig) dig(a,time);
     const px=mx+(playerX+.5)*cell, py=sky+(playerY-cam+.5)*cell;

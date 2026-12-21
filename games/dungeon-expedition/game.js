@@ -17,7 +17,35 @@
   function visibleEnemies(){const vis=E.visible(state);return state.enemies.filter(e=>vis[E.index(e.x,e.y)]).sort((a,b)=>E.distance(a,state.player)-E.distance(b,state.player));}
   function selectedEnemy(list=visibleEnemies()){return list.find(e=>e.id===aim)||list[0]||null;}
   function announce(text){$('live').textContent=text;}
-  function act(action){
+  let walk=[],walkTimer;
+  function stopWalk(){
+    clearTimeout(walkTimer);
+    if(walk.length){walk=[];draw();}
+  }
+  function unsafe(){
+    return visibleEnemies().length>0||state.enemies.some(e=>e.intent?.tiles.includes(E.index(state.player.x,state.player.y)));
+  }
+  function walkStep(){
+    if(!walk.length||dialog.open||document.hidden||state.status!=='playing'||unsafe())return stopWalk();
+    const {x,y}=E.xy(walk.shift());
+    // Let the normal turn advance enemies and collect items before deciding to continue.
+    act({type:'move',dx:x-state.player.x,dy:y-state.player.y},true);
+    if(state.player.x!==x||state.player.y!==y||unsafe())return stopWalk();
+    if(walk.length)walkTimer=setTimeout(walkStep,220);
+  }
+  function walkTo(x,y){
+    const {map,player}=state;
+    if(x<0||y<0||x>=map.w||y>=map.h||unsafe())return;
+    const start=E.index(player.x,player.y),target=E.index(x,y);
+    if(!map.seen[target]||!map.tiles[target]||target===start)return;
+    const {prev}=E.paths(map,start,true);
+    if(prev[target]===-1)return;
+    for(let n=target;n!==start;n=prev[n])walk.push(n);
+    walk.reverse();
+    walkStep();
+  }
+  function act(action,walking=false){
+    if(!walking)stopWalk();
     if(!started||dialog.open)return;
     const oldStatus=state.status,result=E.step(state,action);
     if(!result.accepted){announce(t(result.reason));return;}
@@ -78,13 +106,13 @@
   }
   function draw(){
     cancelAnimationFrame(animationFrame);
-    view=mapRenderer.paint(state,overview,aim);
+    view=mapRenderer.paint(state,overview,aim,walk);
     animationFrame=view?.moving?requestAnimationFrame(draw):0;
   }
   function el(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
   function button(key,fn,primary=false){const b=el('button',t(key),primary?'primary':'');b.addEventListener('click',fn);return b;}
   function openDialog(title,kind,canClose=true){
-    dialogView=kind;
+    stopWalk();dialogView=kind;
     dialog.dataset.page=kind;
     dialog.dataset.canClose=String(canClose);
     dialog.classList.toggle('intro',kind==='setup'&&!started);
@@ -207,10 +235,11 @@
   }
   for(const b of document.querySelectorAll('[data-move]'))b.addEventListener('click',()=>{const[dx,dy]=b.dataset.move.split(',').map(Number);act({type:'move',dx,dy});});
   $('guard').addEventListener('click',()=>act({type:'guard'}));$('sweep').addEventListener('click',()=>act({type:'sweep'}));$('potion').addEventListener('click',()=>act({type:'potion'}));$('bomb').addEventListener('click',useBomb);$('interact').addEventListener('click',interact);
-  $('overview').addEventListener('click',()=>{overview=!overview;render();});$('help').addEventListener('click',showHelp);$('menu').addEventListener('click',()=>state.status!=='playing'&&started?showResult():showMenu());$('dialog-close').addEventListener('click',closeDialog);
+  $('overview').addEventListener('click',()=>{stopWalk();overview=!overview;render();});$('help').addEventListener('click',showHelp);$('menu').addEventListener('click',()=>state.status!=='playing'&&started?showResult():showMenu());$('dialog-close').addEventListener('click',closeDialog);
   dialog.addEventListener('cancel',e=>{if(dialog.dataset.canClose==='false')e.preventDefault();else dialogView=null;});
   board.addEventListener('pointerdown',event=>{
-    if(dialog.open||!started||!view)return;
+    if(dialog.open||!started||!view||!event.isPrimary||event.button!==0)return;
+    stopWalk();
     const r=board.getBoundingClientRect();
     const x=(event.clientX-r.left-view.ox)/view.cell;
     const y=(event.clientY-r.top-view.oy)/view.cell;
@@ -223,13 +252,15 @@
     }else{
       const dx=Math.floor(x)-state.player.x,dy=Math.floor(y)-state.player.y;
       if(Math.abs(dx)+Math.abs(dy)===1)act({type:'move',dx,dy});
+      else walkTo(Math.floor(x),Math.floor(y));
     }
     board.focus({preventScroll:true});
   });
-  document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,select,textarea'))return;const k=event.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowright:[1,0],d:[1,0],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0]};if(dirs[k]||['g',' ','h','b','x','e','m','?'].includes(k)){event.preventDefault();if(event.repeat)return;if(dirs[k]){const[dx,dy]=dirs[k];act({type:'move',dx,dy});}else if(k==='g'||k===' ')act({type:'guard'});else if(k==='h')act({type:'potion'});else if(k==='b')useBomb();else if(k==='x')act({type:'sweep'});else if(k==='e')interact();else if(k==='m'){overview=!overview;render();}else showHelp();}});
+  document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,select,textarea'))return;const k=event.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowright:[1,0],d:[1,0],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0]};if(dirs[k]||['g',' ','h','b','x','e','m','?'].includes(k)){event.preventDefault();if(event.repeat)return;if(dirs[k]){const[dx,dy]=dirs[k];act({type:'move',dx,dy});}else if(k==='g'||k===' ')act({type:'guard'});else if(k==='h')act({type:'potion'});else if(k==='b')useBomb();else if(k==='x')act({type:'sweep'});else if(k==='e')interact();else if(k==='m'){stopWalk();overview=!overview;render();}else showHelp();}});
   window.addEventListener('boopland:languagechange',()=>{const active=dialogView;render();announce(message(state.log.at(-1)));if(active)({setup:showSetup,menu:showMenu,help:showHelp,camp:showCamp,result:showResult})[active]();});
   new ResizeObserver(draw).observe(board.parentElement);
-  document.addEventListener('visibilitychange',draw);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWalk();draw();});
+  window.addEventListener('blur',stopWalk);
   window.addEventListener('pagehide',()=>{if(started)persist();});
   document.body.classList.toggle('opening',!started);
   art.load(draw);

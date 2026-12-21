@@ -13,7 +13,7 @@
   const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   let data={active:1,best:0,stars:Array(36).fill(0),runs:{}};
   try {
-    const raw=JSON.parse(localStorage.getItem(key));
+    const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if(raw && int(raw.active,36) && int(raw.best,1e9) && Array.isArray(raw.stars) && raw.stars.length===36 &&
        raw.stars.every(v=>int(v,3)) && raw.runs && typeof raw.runs==="object" && !Array.isArray(raw.runs)) data=raw;
   }catch{}
@@ -28,6 +28,7 @@
     }
     return s;
   }
+  if (window.BooplandFeed) data.active = window.BooplandFeed.pick(data.stars.length) + 1;
   let s=restore(data.active);
   function save() {
     data.active=s.level;
@@ -40,7 +41,7 @@
       }
       if(!s.level && s.score>data.best){s.record=true;data.best=s.score;}
     }
-    try{localStorage.setItem(key,JSON.stringify(data));}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));}catch{}
   }
   const stars=()=>Math.min(s.moves+1,3);
   let path=[],pointer=null,tipEnd=null,keyboard=-1,frame=0,nextHint=0,hint=[],idleTimer;
@@ -450,7 +451,7 @@
       }
       for(let i=page*12+1;i<=page*12+12;i++){
         const btn=node("button",i,i===s.level?"current":"");
-        btn.disabled=i>1&&!data.stars[i-2];
+        btn.disabled=!window.BooplandFeed && i>1&&!data.stars[i-2];
         btn.append(node("span","★".repeat(data.stars[i-1])));
         btn.onclick=()=>reset(i);
         grid.append(btn);

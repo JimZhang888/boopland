@@ -21,12 +21,13 @@
   const watching=()=>!!motion?.replay;
   function save(){
     try{
-      localStorage.setItem(saveKey,JSON.stringify({index,best,path:route()}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({index,best,path:route()}));
     }catch{ /* In private browsing the in-memory game still works. */ }
   }
   function restore(){
     let data;
-    try{ data=JSON.parse(localStorage.getItem(saveKey)) }catch{}
+    try{ data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey)) }catch{}
+    if (window.BooplandFeed) index = window.BooplandFeed.pick(L.length);
     if(Number.isInteger(data?.index) && L[data.index])index=data.index;
     if(Array.isArray(data?.best)){
       best=L.map((l,i)=>l.routes.includes(data.best[i])?data.best[i]:"");

@@ -6,7 +6,7 @@
   const sheet=$('sheet'), action=$('panel-action'), panel=$('panel'), scene=$('scene');
   let openingScores=[];
   const pad=n=>String(n+1).padStart(2,'0'), arrows=['←','◇','→'];
-  let s=W.start(R.current()),mode='ready',helpReturn,mapReturn,selected=s.stage;
+  let s=W.start(window.BooplandFeed?.pick(30) ?? R.current()),mode='ready',helpReturn,mapReturn,selected=s.stage;
   let last=null,bank=0,frame=0,fallStart=0,impulse={},checkpoint,trail=[],rescues=0;
   let total=0,points=0,decimal,finalRun=false;
   const row=i=>R.book.rows[i];
@@ -74,7 +74,7 @@
     $('stunt').classList.toggle('locked',!s.trick&&(s.cool>0||s.energy<30||s.distance<4||Math.abs(s.angle)>12||s.route.length-s.distance<s.route.speed*1.6));
     $('stunt').style.setProperty('--cool',100*(1-s.cool/1.6)+'%');
   }
-  function unlocked(i){return !i||row(i-1).medals||row(i).medals;}
+  function unlocked(i){return !!window.BooplandFeed || !i||row(i-1).medals||row(i).medals;}
   function goal(r,result){
     let i=0;
     const text=t('target',{accuracy:r.accuracy,n:r.goal,m:r.loads.length});

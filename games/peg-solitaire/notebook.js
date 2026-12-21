@@ -11,7 +11,7 @@ const PegBook = (() => {
   let available=true;
   function read(key){
     let raw;
-    try {raw=localStorage.getItem(key);} catch {available=false;}
+    try {raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key);} catch {available=false;}
     try {return JSON.parse(raw);} catch {return null;}
   }
   const old=read(OLD);
@@ -59,8 +59,8 @@ const PegBook = (() => {
   function persist(active){
     for(const id of Object.keys(pages))if(id.startsWith('D')&&+id.slice(1)<today()-366)delete pages[id];
     try {
-      localStorage.setItem(KEY,JSON.stringify({v:3,pages,active}));
-      localStorage.setItem(OLD,JSON.stringify([...solved].filter(i=>i<8)));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify({v:3,pages,active}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(OLD,JSON.stringify([...solved].filter(i=>i<8)));
     } catch {available=false;}
   }
   const active=saved?.v===3&&boardFor(saved.active)&&(!saved.active.startsWith('D')||saved.active==='D'+today())?saved.active:'L0';

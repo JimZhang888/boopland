@@ -6,9 +6,10 @@
   if (PaperTrial.active) E.expertCourse();
   const t = (key, values) => I.t('paperHook.' + key, values);
   const storageKey = 'boopland-paper-hook-v1' + PaperTrial.suffix;
-  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Play normally when storage is unavailable. */ } };
+  const read = key => { try { return (window.BooplandFeed?.storage ?? localStorage).getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, value); } catch { /* Play normally when storage is unavailable. */ } };
   let progress = E.readProgress(read(storageKey));
+  if (window.BooplandFeed) progress.unlocked = window.BooplandFeed.pick(E.LEVELS.length) + 1;
   let state = E.create(Math.min(progress.unlocked - 1, E.LEVELS.length - 1));
   const app = document.querySelector('.app');
   const scene = new PaperHookScene($('game'), $('stage'));

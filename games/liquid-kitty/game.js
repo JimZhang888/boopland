@@ -10,7 +10,7 @@
   let preview=null,result='',lastTime=0,raf=0,focusBefore=null;
   function restore(){
     try{
-      const data=JSON.parse(localStorage.getItem(storage));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage));
       if(!data||typeof data!=='object')return;
       if(Array.isArray(data.best))record=record.map((_,j)=>[1,2,3].includes(data.best[j])?data.best[j]:0);
       if(Array.isArray(data.routes))bestRoute.forEach((_,i)=>{
@@ -26,7 +26,7 @@
   }
   function persist(){
     try{
-      localStorage.setItem(storage,JSON.stringify({index,best:record,routes:bestRoute,path:route}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({index,best:record,routes:bestRoute,path:route}));
     }catch{$('memory').hidden=false}
   }
   function reset(n=index,path){
@@ -372,6 +372,6 @@
     if(document.hidden){cancelPointer();persist();if(!view&&!result&&route.length>1)open('pause')}
     else{lastTime=0;start()}
   });
-  const path=restore();reset(index,path);
+  const path=restore();reset(window.BooplandFeed?.pick(record.length) ?? index,path);
   new ResizeObserver(resize).observe(stage);
 })();

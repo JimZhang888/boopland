@@ -10,7 +10,7 @@ function getLevel(key){
 }
 function validSession(v,l){return v&&Number.isInteger(v.hints)&&v.hints>=0&&v.hints<=10000&&!!E.replay(E.prepare(l),v.actions);}
 try{
- const raw=localStorage.getItem(KEY);
+ const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);
  if(raw){const data=JSON.parse(raw);if(data?.version!==1||!getLevel(data.current)||!data.sessions||!data.records||Array.isArray(data.sessions)||Array.isArray(data.records))throw Error('save');
   for(const [k,v] of Object.entries(data.sessions)){const l=getLevel(k);if(!l||!validSession(v,l))throw Error('session');}
   for(const [k,v] of Object.entries(data.records)){const l=getLevel(k);if(!l||!validSession(v,l)||!E.won(E.prepare(l),E.replay(E.prepare(l),v.actions).s))throw Error('record');}
@@ -21,7 +21,7 @@ function persist(){
  save.current=id;save.sessions[id]={actions:session.actions.slice(),hints:session.hints};
  // Retain every campaign garden and the latest 84 daily dates.
  for(const collection of [save.sessions,save.records]){const d=Object.keys(collection).filter(k=>k.startsWith('d:')).sort();for(const k of d.slice(0,-84))delete collection[k];}
- try{localStorage.setItem(KEY,JSON.stringify(save));}catch{storageNote='storage';}
+ try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(save));}catch{storageNote='storage';}
  $('save-note').textContent=storageNote?t(storageNote):'';
 }
 function point(p){const c=544/level.n;return{x:68+(p%level.n+.5)*c,y:70+(Math.floor(p/level.n)+.5)*c};}
@@ -219,7 +219,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('boopland:languagechange',()=>{refresh();if(hinted)say('hintLine',{dir:t(dirKeys[hinted.dir]),n:hinted.remaining});else defaultStatus();if(dialogKind==='help')help();if(dialogKind==='journey')journey(book);if(dialogKind==='win')win();if(dialogKind==='restart')restart();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAnimation();const q=point(state.p);penguinAt(q.x,q.y);persist();}else if(E.won(board,state)&&!$('dialog').open)win();});
 document.querySelector('.vignette').innerHTML=A.vignette();
-load(save.current);if(session.actions.length&&!E.won(board,state))say('restored');if(E.won(board,state))winTimer=setTimeout(win,150);
+load(window.BooplandFeed ? 'c:' + window.BooplandFeed.pick(DATA.levels.length) : save.current);if(session.actions.length&&!E.won(board,state))say('restored');if(E.won(board,state))winTimer=setTimeout(win,150);
 // Read-only diagnostics: tests still use browser keyboard, pointer and touch input.
 Object.defineProperty(window,'SnowlightGame',{value:Object.freeze({snapshot:()=>JSON.parse(JSON.stringify({id,p:state.p,mask:state.mask,actions:session.actions,hints:session.hints,won:E.won(board,state),dialog:dialogKind,records:save.records}))})});
 })();

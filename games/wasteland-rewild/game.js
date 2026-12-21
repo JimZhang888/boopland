@@ -1,9 +1,9 @@
 (()=>{'use strict';
 const E=Rewild,$=id=>document.getElementById(id),t=(key,values)=>BooplandI18n.t('rewild.'+key,values),saveKey='wasteland-rewild-v1';
-let state=E.create(),history=[],completed=[],tool='purify',selected=-1,paused=false,notice='select',storageOK=true,modalKind='',first=true;
-try{const raw=localStorage.getItem(saveKey);if(raw){const data=JSON.parse(raw);if(data.version===1&&E.valid(data.state)&&Array.isArray(data.completed)&&data.completed.every(n=>Number.isInteger(n)&&n>=0&&n<8)){state=data.state;completed=[...new Set(data.completed)];history=Array.isArray(data.history)?data.history.filter(s=>E.valid(s)&&s.level===state.level).slice(-120):[];first=false;notice='restored';}}}catch(e){try{localStorage.getItem(saveKey);}catch{storageOK=false;}}
+let state=E.create(window.BooplandFeed?.pick(E.maps.length) ?? 0),history=[],completed=[],tool='purify',selected=-1,paused=false,notice='select',storageOK=true,modalKind='',first=true;
+try{const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(saveKey);if(raw){const data=JSON.parse(raw);if(data.version===1&&E.valid(data.state)&&Array.isArray(data.completed)&&data.completed.every(n=>Number.isInteger(n)&&n>=0&&n<8)){state=data.state;completed=[...new Set(data.completed)];history=Array.isArray(data.history)?data.history.filter(s=>E.valid(s)&&s.level===state.level).slice(-120):[];first=false;notice='restored';}}}catch(e){try{(window.BooplandFeed?.storage ?? localStorage).getItem(saveKey);}catch{storageOK=false;}}
 const toolsList=['purify','pump','grass','forest','wet','flower','recycle','leave'];
-function save(){try{localStorage.setItem(saveKey,JSON.stringify({version:1,state,history:history.slice(-120),completed}));storageOK=true;}catch{storageOK=false;}}
+function save(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({version:1,state,history:history.slice(-120),completed}));storageOK=true;}catch{storageOK=false;}}
 function push(next){history.push(E.clone(state));if(history.length>120)history.shift();state=next;save();}
 const sprites=['grass','forest','wet','flower','purify','pump','recycle','leave',
   'rabbit','deer','heron','bee','water','rock','pack','journal'];

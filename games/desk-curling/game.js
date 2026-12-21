@@ -37,7 +37,7 @@
   function read() {
     const clean=blank();
     try {
-      const data=JSON.parse(localStorage.getItem(key));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
       if (!data) return clean;
       if (slots.includes(data.slot)) clean.slot=data.slot;
       if (integer(data.cups,1e7)) clean.cups=data.cups;
@@ -61,7 +61,7 @@
   }
   const data=read();
   function save() {
-    try { localStorage.setItem(key,JSON.stringify(data)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data)); }
     catch { storageOK=false; }
   }
 
@@ -509,7 +509,7 @@
     entry('duo',t('pair'),el('i','','pair'));
     entry('cup',t('series')+' · '+(data.games.cup?.id+1||1)+'/3 · ★ '+data.cups,bird(2,true));
     for(const id of ['train','puzzle']) option('go-'+id,t(id),Object.keys(data[id]).length+' / '+books[id].length+' · '+t(id+'Info'),()=>show(id),el('i','',id));
-    sheet.append(el('small',t(storageOK?'saved':'volatile')));
+    sheet.append(el('small',(window.BooplandFeed?.saveNote ?? t(storageOK?'saved':'volatile'))));
   }
   function levels(id) {
     sheet.append(el('p',t(id+'Info')));
@@ -575,7 +575,7 @@
     else if(panel==='rules') help();
     else if(panel==='ledger') ledger();
     else if(panel==='reset') sheet.append(el('p',t(level?'retry':mode==='cup'?'resetCup':'resetQuestion')));
-    else sheet.append(bird(ai??0,true),el('p',modeTitle()+' · '+$('status').textContent),el('small',t(storageOK?'saved':'volatile')));
+    else sheet.append(bird(ai??0,true),el('p',modeTitle()+' · '+$('status').textContent),el('small',(window.BooplandFeed?.saveNote ?? t(storageOK?'saved':'volatile'))));
     sheet.scrollTop=0;
   }
   function show(id) {
@@ -615,5 +615,6 @@
     court.setAttribute('viewBox',portrait?'0 0 404 860':'0 0 860 404');
     world.setAttribute('transform',portrait?'translate(0 860) rotate(-90)':'');
   }).observe($('tabletop'));
-  load();
+  if (window.BooplandFeed) enter('puzzle',window.BooplandFeed.pick(books.puzzle.length));
+  else load();
 })();

@@ -14,17 +14,17 @@
    seeds:p.seeds.filter(q=>validPoint(q)&&R.kinds.includes(q.kind)&&Number.isFinite(q.dir)).map(q=>({kind:q.kind,x:q.x,y:q.y,dir:q.dir,ax:0,ay:0,phase:0})),shot:shot(p.shot)
  }:null;
  let raw={},storage=true;
- try{raw=JSON.parse(localStorage.getItem(key))||{};}catch{raw={};}
+ try{raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{};}catch{raw={};}
  const data={
    cards:Array.from({length:36},(_,i)=>record(raw.cards?.[i])),
    day:raw.day?.date===today?{date:today,...record(raw.day)}:{date:today,...record()},
    index:0,slots:Array.from({length:3},(_,i)=>draft(raw.slots?.[i])),
    draft:draft(raw.draft)||{seeds:[],shot:null}
  };
- const unlocked=()=>{const n=data.cards.findIndex(r=>!r.stars);return n<0?35:n;};
+ const unlocked=()=>{if(window.BooplandFeed) return data.cards.length-1;const n=data.cards.findIndex(r=>!r.stars);return n<0?35:n;};
  data.index=Number.isInteger(raw.index)?clamp(raw.index,0,unlocked()):0;
  function save(){
-   try{localStorage.setItem(key,JSON.stringify(data));storage=true;}
+   try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));storage=true;}
    catch{storage=false;}
  }
  const front=document.createElement('canvas');
@@ -365,7 +365,9 @@
    }
    requestAnimationFrame(loop);
  }
- mode='stage';restart();rebuild();
+ mode='stage';
+  if (window.BooplandFeed) data.index = window.BooplandFeed.pick(data.cards.length);
+  restart();rebuild();
  new ResizeObserver(rebuild).observe(canvas);
  requestAnimationFrame(loop);
 })();

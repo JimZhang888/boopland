@@ -7,8 +7,8 @@ const FlightLog=(()=>{
   const old='boopland-kite-precision-';
   const valid=(v,max=1e9)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
   let blocked=false;
-  function read(k){try{return localStorage.getItem(k);}catch{blocked=true;return null;}}
-  function write(k,value){try{localStorage.setItem(k,value);}catch{blocked=true;}}
+  function read(k){try{return (window.BooplandFeed?.storage ?? localStorage).getItem(k);}catch{blocked=true;return null;}}
+  function write(k,value){try{(window.BooplandFeed?.storage ?? localStorage).setItem(k,value);}catch{blocked=true;}}
   const empty=()=>({records:{},points:0,gates:0,chain:0,rig:0,level:1});
   function merge(log,data){
     for(const field of ['points','gates','chain'])if(valid(data?.[field]))log[field]=Math.max(log[field],data[field]);

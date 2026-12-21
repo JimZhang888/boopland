@@ -8,14 +8,14 @@ const Kitchen = (() => {
  const inRange=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
  const integer=(x,a,b)=>Number.isSafeInteger(x)&&inRange(x,a,b);
  const records=bowls.map(()=>({stars:0,time:0}));
- let s=create(0), available=true, view='', pending, last=0, debt=0, endTime=0;
+ let s=create(window.BooplandFeed?.pick(bowls.length) ?? 0), available=true, view='', pending, last=0, debt=0, endTime=0;
  let pointer=null, keys=new Set(),loaded=false;
  const time=n=>(Math.ceil(n*10/hz)/10).toLocaleString(BooplandI18n.language,{minimumFractionDigits:1})+' s';
  const count=n=>T('bowl',{n:n+1});
  const stat=n=>records[n].time?time(records[n].time):'—';
  function load(){
    let data;
-   try{data=localStorage.getItem(storage)}catch{available=false;return}
+   try{data=(window.BooplandFeed?.storage ?? localStorage).getItem(storage)}catch{available=false;return}
    try{
      const v=JSON.parse(data);
      if(!v||typeof v!=='object')return;
@@ -47,7 +47,7 @@ const Kitchen = (() => {
  function save(){
    const {level,practice,x,h,draw,ticks,knot,snags,clean,items,lock}=s;
    const active=s.status==='play'?{x,h,draw,ticks,knot,snags,clean,lock,items:items.map(({cx,pass})=>({cx,pass}))}:null;
-   try{localStorage.setItem(storage,JSON.stringify({level,practice,records,active}))}catch{available=false}
+   try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({level,practice,records,active}))}catch{available=false}
  }
  function release(){pointer=null;keys.clear();drop(s)}
  function hint(){

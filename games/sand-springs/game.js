@@ -13,7 +13,7 @@ let showing=false, active=null, tapped=false, cursor=null;
 let phase='dig', last=0, carry=0, winAt=0, clock=0, uiKey='', lastDig=0;
 function restore(){
   try{
-    const save=JSON.parse(localStorage.getItem(storageKey));
+    const save=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
     if(!Array.isArray(save?.stars))return;
     solved=solved.map((_,i)=>[1,2].includes(save.stars[i])?save.stars[i]:0);
     if(dunes[save.page]&&Number.isInteger(save.page)&&(!save.page||solved[save.page-1]))page=save.page;
@@ -21,10 +21,10 @@ function restore(){
 }
 function save(page){
   try{
-    const other=JSON.parse(localStorage.getItem(storageKey))?.stars;
+    const other=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey))?.stars;
     if(Array.isArray(other))solved=solved.map((n,i)=>[1,2].includes(other[i])?Math.max(other[i],n):n);
   }catch{}
-  try{localStorage.setItem(storageKey,JSON.stringify({stars:solved,page}));}catch{}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({stars:solved,page}));}catch{}
 }
 function fit(){
   const b=stage.getBoundingClientRect();
@@ -232,7 +232,7 @@ function show(kind){
       const b=document.createElement('button');
       b.textContent=i+1;
       if(i===page)b.setAttribute('aria-current','true');
-      b.disabled=!!i && !solved[i-1];
+      b.disabled=!window.BooplandFeed && !!i && !solved[i-1];
       if(win)b.className='played';
       if(win===2){
         const star=document.createElement('b');
@@ -311,6 +311,6 @@ window.addEventListener('boopland:languagechange',()=>{
   if(dialog.open)show(map.hidden?'help':'levels');
   sync();
 });
-restore();enter(page);fit();
+restore();enter(window.BooplandFeed?.pick(dunes.length) ?? page);fit();
 new ResizeObserver(fit).observe(stage);
 requestAnimationFrame(frame);

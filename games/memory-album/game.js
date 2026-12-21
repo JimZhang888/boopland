@@ -21,10 +21,10 @@
     let data;
     try {
       for (const n of E.sizes) {
-        const v = Number(localStorage.getItem(oldKey(n)));
+        const v = Number((window.BooplandFeed?.storage ?? localStorage).getItem(oldKey(n)));
         if (validScore(v,n*2) && !(v%2)) album.best['f'+n] = v;
       }
-      const raw = localStorage.getItem(saveKey);
+      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(saveKey);
       if (raw && raw.length < 100000) {
         try { data = JSON.parse(raw); } catch { return; }
       }
@@ -47,11 +47,11 @@
       const days = Object.keys(album.best).filter(k=>k.startsWith('d')).sort().reverse();
       for (const k of days.slice(60)) { delete album.best[k]; delete album.stars[k]; }
       const round = game.log.length<=4096 ? {key:game.key,log:game.log} : null;
-      localStorage.setItem(saveKey,JSON.stringify({version:2,...album,round}));
-      if (game.done && game.key[0]==='f') localStorage.setItem(oldKey(game.count),album.best[recordKey(game)]);
+      (window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify({version:2,...album,round}));
+      if (game.done && game.key[0]==='f') (window.BooplandFeed?.storage ?? localStorage).setItem(oldKey(game.count),album.best[recordKey(game)]);
     } catch { memoryOnly = true; }
   }
-  let game = load() || E.create(newFree(6));
+  let game = load() || E.create(window.BooplandFeed ? 'p' + window.BooplandFeed.pick(E.pages.length) : newFree(6));
   let showing = null, preview = false, timer, due, remaining, callback;
   let panel = '', nextKey, selected, step = 0;
   const busy = () => !!showing || preview;
@@ -167,7 +167,7 @@
   const starText = n => '★'.repeat(n)+'☆'.repeat(3-n);
   const chapter = i => tr('chapter'+Math.floor(i/3));
   const finished = () => game.done && !showing;
-  const openPage = i => i%3===0 || !!album.best['p'+(i-1)];
+  const openPage = i => !!window.BooplandFeed || i%3===0 || !!album.best['p'+(i-1)];
   const completePages = () => E.pages.filter((_,i)=>album.best['p'+i]).length;
   function message() {
     if (preview) return tr('expose')+' · 2.2 s · +4';

@@ -4,8 +4,8 @@ const canvas=$('field'),ctx=canvas.getContext('2d'),land=document.createElement(
 const SAVE='boopland-paper-hill-v1' + PaperTrial.suffix,PROGRESS='boopland-paper-hill-postcards-v1' + PaperTrial.suffix;
 let s=null,paused=true,screen='home',last=0,acc=0,lastSave=0,painted=-1,overview=false,view={x:0,y:0,scale:1,w:960,h:520},particles=[],floats=[],shake=0,toastUntil=0,held=0,heldAge=0,keys=new Set(),aiPlan=null,aiAge=0,completed=[],best={},storageOK=true,modalKind='',returnFocus=null,drag=false,progressSaved=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function read(key){try{return localStorage.getItem(key);}catch{storageOK=false;return null;}}
-function write(key,value){try{localStorage.setItem(key,value);return true;}catch{storageOK=false;storageNotice('storage');return false;}}
+function read(key){try{return (window.BooplandFeed?.storage ?? localStorage).getItem(key);}catch{storageOK=false;return null;}}
+function write(key,value){try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,value);return true;}catch{storageOK=false;storageNotice('storage');return false;}}
 function storageNotice(key){$('storageNote').hidden=false;$('storageNote').textContent=t(key);}
 try{const data=JSON.parse(read(PROGRESS)||'null');if(data&&Array.isArray(data.completed)&&data.completed.every(n=>Number.isInteger(n)&&n>=0&&n<12)){completed=[...new Set(data.completed)];if(data.best&&typeof data.best==='object')best=data.best;}}catch{storageNotice('recovered');}
 const old=read(SAVE);if(old){s=E.restore(old);if(!s)storageNotice('recovered');}if(!storageOK)storageNotice('storage');
@@ -20,7 +20,7 @@ function icon(i){const p=[
 E.WEAPONS.forEach((w,i)=>{const b=document.createElement('button');b.className='weapon';b.id='weapon'+i;b.innerHTML=icon(i)+'<span class="name"></span><span class="ammo"></span>';b.onclick=()=>{if(s&&s.team===0&&E.aim(s,s.angle,s.power,i)){if(s.ammo[0][i]===0)toast('noAmmo');update();}};$('weapons').append(b);});
 function home(){save();paused=true;screen='home';$('home').hidden=false;$('battle').hidden=true;$('pause').disabled=true;closeModal(false);homeUI();}
 function homeUI(){document.title=t('title')+' · Boopland';$('continue').hidden=!s||!!s.result;$('start').hidden=!!s&&!s.result;$('progress').textContent=t('postcards',{n:completed.length});$('missions').replaceChildren();for(let i=0;i<12;i++){
- const b=document.createElement('button');b.className='mission'+(completed.includes(i)?' done':'');b.disabled=i>0&&!completed.includes(i-1);b.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small><strong></strong>';b.querySelector('strong').textContent=t('mission'+i);b.setAttribute('aria-label',String(i+1)+'. '+t('mission'+i)+(b.disabled?' · '+t('locked'):''));b.onclick=()=>requestStart({mode:'campaign',mission:i});$('missions').append(b);
+ const b=document.createElement('button');b.className='mission'+(completed.includes(i)?' done':'');b.disabled=!window.BooplandFeed && i>0&&!completed.includes(i-1);b.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small><strong></strong>';b.querySelector('strong').textContent=t('mission'+i);b.setAttribute('aria-label',String(i+1)+'. '+t('mission'+i)+(b.disabled?' · '+t('locked'):''));b.onclick=()=>requestStart({mode:'campaign',mission:i});$('missions').append(b);
  }BooplandI18n.apply();}
 function requestStart(options){if(s&&!s.result){modal('replace','replaceBody',[['cancel',()=>home()],['begin',()=>start(options),'primary']]);return;}start(options);}
 function start(options){
@@ -161,7 +161,10 @@ function tick(){if(paused||!s||s.result)return;if(s.team===0&&E.canAct(s)){heldA
 function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!paused&&screen==='battle'&&s){acc+=s.phase==='flight'?elapsed * GamePace.rate:elapsed;let n=0;while(acc>=E.DT&&n++<14){tick();acc-=E.DT;}if(now-lastSave>2200)save();}else acc=0;if(now>toastUntil)$('toast').classList.remove('visible');draw();requestAnimationFrame(frame);}
 // Read-only telemetry supports reproducible QA; all player actions use the normal controls.
 window.PaperHillApp=Object.freeze({get state(){return s?structuredClone(s):null;},get paused(){return paused;},get view(){return {...view};},snapshot:()=>s?E.serialize(s):null});
-homeUI();home();requestAnimationFrame(frame);
+homeUI();
+  if (window.BooplandFeed) start({mode:'campaign',mission:window.BooplandFeed.pick(12)});
+  else home();
+  requestAnimationFrame(frame);
 })();
 
 

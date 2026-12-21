@@ -5,7 +5,7 @@
   const key='boopland:stretch-hand:1',count=P.levels.length;
   let saveData={},s,show=false,pointer=null,grip=false,grace=0,ready=false,page='',hold=false;
   let last=0,lastPaint=0,lastHint=-1,clear=false,turns=[],dirty=false,previous='';
-  try{saveData=JSON.parse(localStorage.getItem(key))||{}}catch{}
+  try{saveData=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}}catch{}
   const best=P.levels.map((l,i)=>{
     const a=saveData.best?.[i];
     return Array.isArray(a)&&Number.isInteger(a[0])&&a[0]>=1&&a[0]<=3&&Number.isInteger(a[1])&&
@@ -15,7 +15,7 @@
   function save(){
     if(!s)return;
     const path=s.mode==='draw'&&s.path.length<2000?s.path.slice(1):[];
-    try{localStorage.setItem(key,JSON.stringify({best,index:s.index,path}))}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,index:s.index,path}))}
     catch{$('#storage').hidden=false}
   }
   function start(index,keepHint=false,restore=null){
@@ -267,7 +267,7 @@
     if(page)panel(page);else update()
   });
   const init=Bakery.ready.then(()=>{
-    const i=saveData.index;
+    const i=window.BooplandFeed?.pick(count) ?? saveData.index;
     start(Number.isInteger(i)&&i>=0&&i<count?i:0,false,saveData.path);
     let orientation;
     const layout=()=>{

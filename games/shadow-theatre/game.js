@@ -35,7 +35,7 @@
   }
   function read(){
     let raw;
-    try{raw=localStorage.getItem(idKey);}catch{memoryOnly=true;return;}
+    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(idKey);}catch{memoryOnly=true;return;}
     try{
       const saved=JSON.parse(raw);
       if(!saved||typeof saved!=='object')return;
@@ -68,7 +68,7 @@
   function save(){
     db.drafts[key()]={frame:(edit?.before||actors).map(pack),moves,history:history.slice(-24),sel:selected,assisted};
     db.index=index;
-    try{localStorage.setItem(idKey,JSON.stringify(db));}catch{memoryOnly=true;}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(idKey,JSON.stringify(db));}catch{memoryOnly=true;}
   }
   // Two identical butterflies can exchange roles without changing the result.
   function assigned(team,targets){
@@ -555,7 +555,7 @@
       if(frame)cancelAnimationFrame(frame);frame=0;
     }else redraw();
   });
-  read();open(db.index);localize();
+  read();open(window.BooplandFeed?.pick(scenes.length) ?? db.index);localize();
   const observer=new ResizeObserver(()=>{
     illustrate();redraw();
   });

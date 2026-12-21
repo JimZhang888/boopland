@@ -297,6 +297,13 @@ html, body { margin: 0; width: 100%; }
 - 加载器按脚本执行和首局必要资源完成情况更新进度。棋盘必须用到的图片可在加载器标签加 `data-load-images="#board img"`，也支持 SVG 中的 `image`。其他必要的异步初始化可在主脚本执行期间调用 `window.BooplandLoader?.waitFor(promise)`。可选插图、后续关卡和音效不阻塞开局。等到可以操作后再开始计时。
 - 300 毫秒内启动完成时跳过加载界面，超过 15 秒提供重试。验收时检查慢网进度、加载失败后重试、加载中返回大厅及语言传递。
 
+### 信息流随机开局
+
+- 仅单独分发的游戏链接可追加 `random=1`，详见[信息流入口和游戏清单](./docs/feed-start.md)。大厅清单、游戏卡片、游玩记录和返回大厅链接均保留普通入口。
+- 关卡能独立开始的游戏，在 `game-loader.js?v=2` 脚本标签上加 `data-random-start`。有剧情、资源、道具或谜题前置条件的游戏保留原流程。
+- 初始化时用 `window.BooplandFeed?.pick(关卡总数) ?? 原起始下标` 取得从零开始的下标。只传入本模式的正式关卡数。随机进入某关时，不能把跳过的关卡记为已完成。重来和下一关仍由游戏自身处理。
+- 在原有存储异常处理内用 `window.BooplandFeed?.storage ?? localStorage` 读写游戏进度，包括切换模式、暂停和离开页面时的保存。随机局的保存提示可用 `window.BooplandFeed?.saveNote`。验收时先创建普通存档，再带参进入、游玩、刷新并返回普通入口，确认原进度不变。
+
 ### 访问统计
 
 - 全站使用根目录 `analytics.js` 接入 Vercel Web Analytics，保持纯静态，无需 npm 依赖或构建步骤。

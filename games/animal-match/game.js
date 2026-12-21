@@ -19,8 +19,8 @@
   const t = (key, values) => I.t(`animalMatch.${key}`, values);
   const format = value => value.toLocaleString(I.language);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const read = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
-  const save = (key, value) => { try { localStorage.setItem(key, String(value)); } catch { /* Play without persistence. */ } };
+  const read = (key, fallback) => { try { return (window.BooplandFeed?.storage ?? localStorage).getItem(key) ?? fallback; } catch { return fallback; } };
+  const save = (key, value) => { try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, String(value)); } catch { /* Play without persistence. */ } };
   let board = [], score = 0, remaining = 26, shuffles = 2, level = 1;
   let mission=E.picnic(1), secured=0;
   const badges={row:'↔',column:'↕',blast:'✹',rainbow:'★'};
@@ -348,5 +348,5 @@
   window.addEventListener('pagehide', () => { pointer = null; audio?.suspend().catch(() => {}); });
   window.addEventListener('boopland:languagechange', localize);
   new ResizeObserver(resize).observe($('board-slot'));
-  newRound(); localize(); resize();
+  newRound((window.BooplandFeed?.pick(album.length) ?? 0) + 1); localize(); resize();
 })();

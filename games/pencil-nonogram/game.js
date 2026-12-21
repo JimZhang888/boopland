@@ -17,7 +17,7 @@
   let canSave=true;
   function readSave(){
     let raw;
-    try{raw=JSON.parse(localStorage.getItem(storageKey));}catch{}
+    try{raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));}catch{}
     if(raw?.version!==1)raw={};
     const result={version:1,pages:{},album:{},sketches:{},lastSize:Studio.sizes.includes(raw.lastSize)?raw.lastSize:5};
     for(const n of Studio.sizes){
@@ -68,10 +68,10 @@
   function persist() {
     try {
       // Prefer the actual pictures to a large undo cache when storage is tight.
-      try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
+      try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(saved)); }
       catch (err) {
         if(err.name!=='QuotaExceededError')throw err;
-        localStorage.setItem(storageKey, JSON.stringify(saved,(key,v)=>key==='undo'||key==='redo'?undefined:v));
+        (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(saved,(key,v)=>key==='undo'||key==='redo'?undefined:v));
       }
       canSave=true;
     }
@@ -614,5 +614,5 @@
     resizeBoard();
   });
   new ResizeObserver(()=>{if(stroke)finishStroke(null,true);resizeBoard();}).observe($('board-space'));
-  loadPuzzle(select.get(saved.current));
+  loadPuzzle(window.BooplandFeed?.pick(P.length) ?? select.get(saved.current));
 })();

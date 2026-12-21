@@ -11,7 +11,7 @@
   const validDrawing=list=>Array.isArray(list)&&list.length<=90&&list.every(l=>Array.isArray(l)&&l.length&&l.length<=1301&&
     l.every(p=>validXY(p)&&Number.isFinite(p[2])&&p[2]>=5&&p[2]<=16));
   try {
-    const data=JSON.parse(localStorage.getItem(key));
+    const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if(data && Number.isInteger(data.id) && data.id>=-1 && data.id<models.length && data.drafts && data.best &&
       typeof data.drafts==='object' && typeof data.best==='object' && Object.values(data.drafts).every(validDrawing) &&
       Array.isArray(data.archive) && data.archive.every(item=>item&&validDrawing(item.lines)&&validXY(item.stick)&&Glaze.tones[item.tone]) &&
@@ -19,6 +19,7 @@
       for(const k of Object.keys(state))if(Object.hasOwn(data,k))state[k]=data[k];
     }
   } catch { unable=true; }
+  if (window.BooplandFeed) state.id = window.BooplandFeed.pick(models.length);
   const draftId=()=>state.id===-1?'free':(state.master?'m':'n')+state.id;
   const model=()=>models[state.id], name=id=>id<0?t('free'):t('r'+id);
   const calendar=()=>{
@@ -38,7 +39,7 @@
 
   function persist(){
     if(lines.length)state.drafts[draftId()]=lines;else delete state.drafts[draftId()];
-    try{localStorage.setItem(key,JSON.stringify(state));unable=false;}catch{unable=true;}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state));unable=false;}catch{unable=true;}
   }
   function degrees(score){return score>=96?3:score>=88?2:score?1:0;}
   function stars(score){const n=degrees(score);return '★'.repeat(n)+'☆'.repeat(3-n);}

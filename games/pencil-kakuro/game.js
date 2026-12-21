@@ -21,7 +21,7 @@
   const profile = { version: 1, activeId: puzzles[0].id, games: {}, completed: {}, route: null, marks: {}, flow: '' };
   let storageAvailable = true, wasResumed = false, corrupt = false;
   try {
-    const raw = localStorage.getItem(STORE);
+    const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(STORE);
     if (raw) {
       const data = JSON.parse(raw);
       if (!data || data.version !== 1 || !data.games || typeof data.games !== 'object' || Array.isArray(data.games)) throw new Error('Invalid save');
@@ -50,6 +50,7 @@
   } catch (error) { if (error instanceof SyntaxError || error.message === 'Invalid save') corrupt = true; else storageAvailable = false; }
   const mascot = () => $('mascot').content.firstElementChild.cloneNode(true);
   $('buddy').append(mascot());
+  if (window.BooplandFeed) profile.activeId = puzzles[window.BooplandFeed.pick(puzzles.length)].id;
   let p = byId.get(profile.activeId), state = profile.games[p.id] || E.newGame(p);
   let message = { key: corrupt ? 'corrupt' : wasResumed ? 'resumed' : 'welcome', values: {} };
   let checkedErrors = new Set(), modal = null, filterDifficulty = p.difficulty;
@@ -73,14 +74,14 @@
       delete profile.games[old]; delete profile.marks[old]; delete profile.completed[old];
     }
     if (!storageAvailable) return;
-    try { localStorage.setItem(STORE, JSON.stringify(profile)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(STORE, JSON.stringify(profile)); }
     catch {
       // If storage is tight, keep all grids and checkpoints; shorten older undo stacks on disk.
       try {
         const games = {};
         for (const [id, game] of Object.entries(profile.games))
           games[id] = game === state ? game : { ...game, history:game.history.slice(-20) };
-        localStorage.setItem(STORE, JSON.stringify({...profile,games}));
+        (window.BooplandFeed?.storage ?? localStorage).setItem(STORE, JSON.stringify({...profile,games}));
       } catch { storageAvailable = false; renderStatus(); }
     }
   }
@@ -709,6 +710,6 @@
     if ($('today').textContent !== stamp(today()).slice(-2)) render();
   }, 1000);
   buildBoard(); render(); save();
-  if (!wasResumed) showDialog('help');
+  if (!window.BooplandFeed && !wasResumed) showDialog('help');
   else if (state.status !== 'playing') showDialog('result');
 })();

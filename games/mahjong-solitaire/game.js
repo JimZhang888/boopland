@@ -8,7 +8,7 @@
   const SAVE_KEY = 'boopland-mahjong-solitaire-v1';
   const dialogs = [$('atlas'), $('menu-dialog'), $('help-dialog'), $('result-dialog')];
   let storage;
-  try { storage = window.localStorage; } catch { storage = null; }
+  try { storage = (window.BooplandFeed?.storage ?? window.localStorage); } catch { storage = null; }
   const loaded = E.readSave(storage, SAVE_KEY);
   let savedSession = loaded.session, session = null;
   let saveState = loaded.reason, selected = null, focused = null, hinted = [];
@@ -63,7 +63,7 @@
   }
   function announce(key, values = {}) { message = { key, values }; updateMessage(); }
   function updateSaveNote() {
-    $('save-note').textContent = t(saveState === 'unavailable' ? 'saveOff' : saveState === 'invalid' ? 'saveBad' : 'saveOk');
+    $('save-note').textContent = (window.BooplandFeed?.saveNote ?? t(saveState === 'unavailable' ? 'saveOff' : saveState === 'invalid' ? 'saveBad' : 'saveOk'));
   }
   function save() {
     if (!session) return;
@@ -620,5 +620,9 @@
     }
   }, 500);
 
-  setupMenu(); I.apply(); openMenu();
+  setupMenu(); I.apply();
+  if (window.BooplandFeed) {
+    $('mode').value = E.layoutIds[window.BooplandFeed.pick(E.layoutIds.length)];
+    begin();
+  } else openMenu();
 })();

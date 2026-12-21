@@ -7,7 +7,7 @@
   const key='boopland-dolphin-bay-v1';
   const num=n=>Number.isSafeInteger(n)&&n>0?n:0;
   let saved;
-  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+  try{saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
   const records=Array.from({length:18},(_,i)=>({
     stars:Math.min(3,num(saved?.records?.[i]?.stars)), best:num(saved?.records?.[i]?.best)
   }));
@@ -17,7 +17,7 @@
   };
   let best=num(saved?.best), muted=!!saved?.muted;
   function save(){
-    try{localStorage.setItem(key,JSON.stringify({records,best,muted}))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({records,best,muted}))}catch{}
   }
   let audio;
   function enableAudio(){
@@ -95,7 +95,7 @@
       $('chart').append(title,row);
       for(let i=k*6;i<6*k+6;i++){
         const b=button('',()=>start(i),null,row);
-        b.disabled=i>unlock();
+        b.disabled=!window.BooplandFeed && i>unlock();
         if(s.index===i)b.className='current';
         const n=records[i].stars;
         b.innerHTML=b.disabled?icon('lock'):(i+1)+'<div class="medal">'+stars(n,3)+'</div>';
@@ -453,7 +453,7 @@
     requestAnimationFrame(frame);
   }
   demo();
-  start(unlock());
+  start(window.BooplandFeed?.pick(records.length) ?? unlock());
   new ResizeObserver(resize).observe(canvas);
   requestAnimationFrame(frame);
 })();

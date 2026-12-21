@@ -2,7 +2,7 @@
 (()=>{
   'use strict';
   const E=window.SiegeEngine,I=window.BooplandI18n,$=id=>document.getElementById(id),t=(k,v)=>I.t('siege.'+k,v),sideName=side=>t(side==='p'?'player':side==='a'?'enemy':'neutral');
-  let backend;try{backend=localStorage;}catch{backend={getItem(){throw Error('unavailable');},setItem(){throw Error('unavailable');}};}
+  let backend;try{backend=(window.BooplandFeed?.storage ?? localStorage);}catch{backend={getItem(){throw Error('unavailable');},setItem(){throw Error('unavailable');}};}
   if (PaperTrial.active) {
     // Preserve the road network, starts and capture sites.
     for (const map of E.LEVELS) {
@@ -15,7 +15,7 @@
       }).join(''));
     }
   }
-  const save=SiegeStorage.create(backend, PaperTrial.suffix);let progress=save.read(),state=progress.state||E.create(0),selected=null,inspected=null,focusCell=27,aiTimer=null,fast=false,dialogKind=null,pendingAttack=null,finishedKey=null;
+  const save=SiegeStorage.create(backend, PaperTrial.suffix);let progress=save.read(),state=progress.state||E.create(window.BooplandFeed?.pick(E.LEVELS.length) ?? 0),selected=null,inspected=null,focusCell=27,aiTimer=null,fast=false,dialogKind=null,pendingAttack=null,finishedKey=null;
   const terrainNames={'.':'grass',f:'forest',h:'hill','~':'water','=':'bridge','#':'rock'};
 
   const A=window.SiegeArt, dialog=$('dialog'), board=$('board');
@@ -94,7 +94,7 @@
     E.LEVELS.forEach((l,n)=>{
       const b=make('button',undefined,'campaign-card'+(n===state.levelId?' current':''));
       b.dataset.level=n;
-      b.disabled=n>=progress.unlocked;
+      b.disabled=!window.BooplandFeed && n>=progress.unlocked;
       const stars='★'.repeat(progress.medals[n])+'☆'.repeat(3-progress.medals[n]);
       const status=b.disabled?t('locked'):t('medal',{stars:progress.medals[n]});
       b.setAttribute('aria-label',[t('campaignNumber',{n:n+1}),t('level'+n),status].join(' · '));
@@ -276,8 +276,8 @@
     $('endButton').disabled=state.status!=='active';
     $('endButton').firstElementChild.textContent=t(state.turn==='a'?'skip':'end');
     $('saveStatus').classList.toggle('unavailable',!save.available);
-    $('saveStatus').textContent=save.available?t('saved'):'!';
-    $('saveStatus').title=save.available?t('saved'):t('noStorage');
+    $('saveStatus').textContent=save.available?(window.BooplandFeed?.saveNote ?? t('saved')):'!';
+    $('saveStatus').title=save.available?(window.BooplandFeed?.saveNote ?? t('saved')):t('noStorage');
   }
 
   function choose(x,y){
@@ -304,5 +304,7 @@
 
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseAI();persist();}else scheduleAI();});
   window.addEventListener('boopland:languagechange',()=>{render();if(dialogKind==='help')help();else if(dialogKind==='campaigns')campaigns();else if(dialogKind==='objective')objective();else if(dialogKind==='restart')restart();else if(dialogKind==='attack'&&pendingAttack)attackConfirm(pendingAttack.id,pendingAttack.target);else if(dialogKind==='result')result();else if(dialogKind==='brief')brief(briefing.n,briefing.difficulty);});
-  render();campaigns();
+  render();
+  if (window.BooplandFeed) brief(state.levelId,chosenDifficulty);
+  else campaigns();
 })();

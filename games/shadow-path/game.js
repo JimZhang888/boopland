@@ -22,7 +22,7 @@
   }
   function restore(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(storage))}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))}catch{}
     if(!data||typeof data!=='object')return;
     if(Array.isArray(data.best)){
       for(const l of Trails){
@@ -38,7 +38,7 @@
     }else index=Math.min(total-1,best.length);
   }
   function save(){
-    try{localStorage.setItem(storage,JSON.stringify({best,index,path:history}));stored=true}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({best,index,path:history}));stored=true}
     catch{stored=false}
   }
   function size(){
@@ -231,7 +231,7 @@
       const grid=add('div');grid.id='levels';
       Trails.forEach((_,i)=>{
         const b=add('button',grid,String(i+1));
-        b.disabled=i>best.length;
+        b.disabled=!window.BooplandFeed && i>best.length;
         if(best[i])b.className=best[i].length===par[i]?'gold':'done';
         if(i===index)b.setAttribute('aria-current','true');
         b.setAttribute('aria-label',[T('map'),i+1,best[i]?T('record',{n:best[i].length}):'',b.className==='gold'?T('perfect'):''].join(' ').trim());
@@ -332,7 +332,7 @@
   window.addEventListener('resize',()=>{cancel();size()});
   new ResizeObserver(size).observe($('stage'));
   const loaded=$('sheet').decode().then(()=>{
-    restore();size();ready=true;setLevel(index,true);
+    restore();size();ready=true;setLevel(window.BooplandFeed?.pick(total) ?? index,true);
   });
   window.BooplandLoader?.waitFor(loaded);
 })();

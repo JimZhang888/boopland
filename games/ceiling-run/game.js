@@ -11,7 +11,7 @@
   const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
   function read(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(key));}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));}catch{}
     const safe=x=>Number.isSafeInteger(x)&&x>=0?x:0;
     return {at:clamp(safe(data?.at),0,23),audio:data?.audio!==false,best:safe(data?.best),
       stars:Array.from({length:24},(_,i)=>clamp(safe(data?.stars?.[i]),0,3))};
@@ -22,7 +22,7 @@
       const old=read();
       saved.stars=saved.stars.map((n,i)=>Math.max(n,old.stars[i]));
       saved.best=Math.max(saved.best,old.best);
-      localStorage.setItem(key,JSON.stringify(saved));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(saved));
     }catch{}
   }
   let sound;
@@ -39,7 +39,7 @@
     osc.connect(env);env.connect(sound.destination);osc.start(start);osc.stop(start+seconds);
   }
   let width,height,S,zoom,topY,base,px,scene,theme=-1,clock=0;
-  let level= saved.at, mode='normal', state='ready', modal='',run;
+  let level= window.BooplandFeed?.pick(24) ?? saved.at, mode='normal', state='ready', modal='',run;
   let parts=[],last=0,landing=0,stun=0,comboTime=0,reason='',newRecord=false;
   function drawIcons(){
     Ink.use($('logo').getContext('2d'));

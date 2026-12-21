@@ -179,6 +179,26 @@
     return danger;
   }
   function unsafe(danger, x, y, from, until) { return (danger.get(key(x, y)) || []).some(([a, b]) => a <= until && b >= from); }
+  // Both modes use the same four directions but different terrain and board sizes.
+  function walkPath(width, height, start, target, canEnter) {
+    if (start === target || target < 0 || target >= width*height) return [];
+    const queue = [start], prev = new Map([[start, null]]);
+    for (let i=0; i<queue.length; i++) {
+      const from=queue[i];
+      for (let dir=0; dir<DIRS.length; dir++) {
+        const x=from%width+DIRS[dir].x, y=Math.floor(from/width)+DIRS[dir].y, cell=y*width+x;
+        if (x<0 || x>=width || y<0 || y>=height || prev.has(cell) || !canEnter(cell,x,y)) continue;
+        prev.set(cell,{from,dir,cell});
+        if (cell===target) {
+          const path=[];
+          for (let p=prev.get(cell); p; p=prev.get(p.from)) path.push(p);
+          return path.reverse();
+        }
+        queue.push(cell);
+      }
+    }
+    return [];
+  }
   function escapePath(state, a, danger, extra) {
     const duration = 1 / a.speed, queue = [{ x: a.x, y: a.y, time: state.time, path: [] }], visited = new Set([key(a.x, a.y)]);
     while (queue.length) {
@@ -285,5 +305,5 @@
       }
     }
   }
-  return { WIDTH, HEIGHT, FLOOR, WALL, CRATE, FUSE, FLAME, ROUNDS, DIRS, create, start, pause, next, step, move, placeBomb, position, blastCells, hazards, escapePath, walkable, drainEvents, key };
+  return { WIDTH, HEIGHT, FLOOR, WALL, CRATE, FUSE, FLAME, ROUNDS, DIRS, create, start, pause, next, step, move, placeBomb, position, blastCells, hazards, escapePath, walkPath, walkable, drainEvents, key };
 });

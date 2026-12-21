@@ -13,7 +13,7 @@ let state={index:0,rounds:{}}, round, spots, zoom=false, center, pointer, cursor
 let paperWidth=480, paperHeight=360;
 function read(){
  try{
-  const data=JSON.parse(localStorage.getItem(key));
+  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
   if(!Number.isInteger(data?.index)||data.index<0||data.index>=size)return;
   state.index=data.index;
   for(let i=0;i<size;i++){
@@ -29,7 +29,7 @@ function read(){
   }
  }catch{}
 }
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function save(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state))}catch{}}
 function shuffle(a){
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a;
@@ -297,7 +297,7 @@ for(const scale of [48,16,4,1]){
  ctx.drawImage(noise,0,0,tile.width,tile.height);
 }
 tile.toBlob(blob=>{if(blob)document.documentElement.style.setProperty('--wash','url('+URL.createObjectURL(blob)+')')});
-read();load(state.index);
+read();load(window.BooplandFeed?.pick(size) ?? state.index);
 })();
 
 

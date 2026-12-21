@@ -11,7 +11,7 @@
   const dice = n => Math.floor(Math.random()*n);
   function read() {
     let d;
-    try { d=JSON.parse(localStorage.getItem(key)); } catch {}
+    try { d=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)); } catch {}
     const s={v:1,mode:'solo',best:0,cups:0,wins:0,food:0,sound:true,slots:{}};
     if (!d || d.v!==1) return s;
     if(modes.includes(d.mode)) s.mode=d.mode;
@@ -28,7 +28,7 @@
     return s;
   }
   function save() {
-    try { localStorage.setItem(key,JSON.stringify(book)); } catch {}
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book)); } catch {}
   }
   function fresh(mode,id=0,level=0) {
     if(mode==='cup') id=level;
@@ -356,7 +356,8 @@
     lastDraw=now;
     paint();
   }
-  start(book.mode);
+  if (window.BooplandFeed) start('solo',fresh('solo',window.BooplandFeed.pick(9)));
+  else start(book.mode);
   paint();
   requestAnimationFrame(loop);
 })();

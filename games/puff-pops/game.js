@@ -6,14 +6,14 @@
   const key='boopland.puff-pops.v1';
   document.documentElement.style.setProperty('--grain','url('+A.paper()+')');
   let data;
-  try { data=JSON.parse(localStorage.getItem(key)); } catch {}
+  try { data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)); } catch {}
   if (!Array.isArray(data?.best)||!Array.isArray(data?.plays)||!Number.isInteger(data.id)||data.id<0||data.id>48) {
     data={best:[],plays:[],id:0,sound:true};
   }
   function save(){
     if(!Array.isArray(data.finished))data.finished=[];
     data.finished[data.id]=finished;
-    try{localStorage.setItem(key,JSON.stringify(data));}catch{}}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));}catch{}}
   let board,options,score,largest,level,cols,rows,undoStack;
   let hover,press,hint,focus,transition,errorCell,effect,finished,mode,page;
   let joined, note, noteTimer, size, width, height, clock=performance.now(), frame;
@@ -465,5 +465,5 @@
   window.addEventListener('boopland:languagechange',()=>{hud();if(mode)renderPanel();});
   window.addEventListener('resize',resize);
   new ResizeObserver(resize).observe($('.stage'));
-  load(data.id);loop(now());
+  load(window.BooplandFeed?.pick(48) ?? data.id);loop(now());
 })();

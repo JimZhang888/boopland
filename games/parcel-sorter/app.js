@@ -17,9 +17,10 @@
   let tag = 'mix', date = dayKey(), record, promoted, drag, sound = false, audio, feedbackTimer;
   let prev, frameId, trackCount, width, size, hintId, ticketKey = '';
   function count(n) { return Number.isSafeInteger(n) && n >= 0 && n < 1e7 ? n : 0; }
+  if (window.BooplandFeed) { mode = 'route'; level = window.BooplandFeed.pick(LEVELS.length); }
   function read() {
     let data;
-    try { data = JSON.parse(localStorage.getItem(SAVE)); }
+    try { data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(SAVE)); }
     catch (error) { if (!(error instanceof SyntaxError)) temporary = true; }
     const list = (field, max) => LEVELS.map((_,i) => {
       const value = count(data?.[field]?.[i]);
@@ -57,7 +58,7 @@
       saved.scores[level] = n;
       promoted = rank() > before;
     }
-    try { localStorage.setItem(SAVE,JSON.stringify(saved)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(SAVE,JSON.stringify(saved)); }
     catch { temporary = true; }
   }
   function el(type, text='', cls='', parent) {

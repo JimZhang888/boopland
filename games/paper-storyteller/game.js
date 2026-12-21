@@ -3,9 +3,10 @@
 const E=StoryEngine,A=StoryArt,$=id=>document.getElementById(id),KEY='boopland-paper-storyteller-v1';
 const t=(k,v)=>BooplandI18n.t('paperStory.'+k,v),name=p=>p?t('name_'+p):t('none');
 let storageOK=true,save;
-try{save=E.sanitizeSave(JSON.parse(localStorage.getItem(KEY)));}catch{save=E.sanitizeSave(null);}
-let level=E.levels[save.level],board=save.boards[level.id]||Array(level.size).fill(null),selected=0,undo=[],modal='',previewIndex=0,timer=null,lastFocus=null,previewResult=null;
-function persist(){save.level=level.id;save.boards[level.id]=E.copy(board);try{localStorage.setItem(KEY,JSON.stringify(save));storageOK=true;}catch{storageOK=false;}$('save-status').textContent=t(storageOK?'saved':'storageOff');}
+try{save=E.sanitizeSave(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(KEY)));}catch{save=E.sanitizeSave(null);}
+if (window.BooplandFeed) save.level = window.BooplandFeed.pick(E.levels.length);
+  let level=E.levels[save.level],board=save.boards[level.id]||Array(level.size).fill(null),selected=0,undo=[],modal='',previewIndex=0,timer=null,lastFocus=null,previewResult=null;
+function persist(){save.level=level.id;save.boards[level.id]=E.copy(board);try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(save));storageOK=true;}catch{storageOK=false;}$('save-status').textContent=window.BooplandFeed?.saveNote ?? t(storageOK?'saved':'storageOff');}
 function nvalues(v={}){return Object.fromEntries(Object.entries(v).map(([k,p])=>[k,name(p)]));}
 function goalText(r){return t('goal_'+r.type,nvalues(r.a?{a:r.a,...r.b?{b:r.b}:{}}:{}));}
 function narration(result){return t('event_'+result.key,nvalues(result.values));}
@@ -31,7 +32,7 @@ function render(){
  $('rule').textContent=f?t('rule_'+f.scene):t('startTip');$('rule').setAttribute('aria-label',t('help')+': '+$('rule').textContent);
  $('live-event').textContent=narration(sim.frames[selected]);
  $('earlier').disabled=selected===0;$('later').disabled=selected===level.size-1;$('erase').disabled=!f;$('undo').disabled=!undo.length;
- $('progress').textContent=t('completed',{n:save.completed.length});$('save-status').textContent=t(storageOK?'saved':'storageOff');
+ $('progress').textContent=t('completed',{n:save.completed.length});$('save-status').textContent=window.BooplandFeed?.saveNote ?? t(storageOK?'saved':'storageOff');
 }
 function mutate(next){undo.push(E.copy(board));if(undo.length>80)undo.shift();board=next;persist();render();}
 function placeCurrent(){
@@ -47,7 +48,7 @@ $('earlier').onclick=()=>move(-1);$('later').onclick=()=>move(1);
 $('erase').onclick=()=>{const next=E.copy(board);next[selected]=null;mutate(next);};
 function undoMove(){if(!undo.length)return;board=undo.pop();persist();render();}
 $('undo').onclick=undoMove;
-$('reset').onclick=()=>{mutate(Array(level.size).fill(null));$('save-status').textContent=t('resetDone');};
+$('reset').onclick=()=>{mutate(Array(level.size).fill(null));$('save-status').textContent=window.BooplandFeed?.saveNote ?? t('resetDone');};
 function stop(){if(timer){clearInterval(timer);timer=null;}const play=$('play-toggle');if(play)play.textContent=t('play');}
 function close(){stop();$('sheet').close();modal='';if(lastFocus?.isConnected)lastFocus.focus();}
 function sheet(title,type){stop();if(!$('sheet').open)lastFocus=document.activeElement;modal=type;$('sheet-title').textContent=title;$('sheet-body').replaceChildren();if(!$('sheet').open)$('sheet').showModal();$('sheet-close').focus();return $('sheet-body');}

@@ -63,7 +63,7 @@ body dialog,body button.primary:enabled:not(.paused){background-image:url("../..
 .hud{background:#fff8e77a;border-bottom:1px dashed #bcaa87;margin-bottom:9px;border-radius:6px}
 .hud-stat>span,.pocket-hud span{font-size:12px}
 .arena-column .board{background-color:#fcf2df;background-image:url("../../assets/game-grain.svg");box-shadow:0 2px 0 1px #b1a17d4a}
-[data-trail=true] canvas{cursor:pointer;touch-action:manipulation}
+#forest-canvas{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .board-caption{min-height:34px;font-size:13px;line-height:1.45;justify-content:center;color:#565e44;padding:6px 0;gap:6px}
 .board-caption button{flex:0 0 auto;font-size:13px;padding-inline:8px}
 .status-dot{flex:none}

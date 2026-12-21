@@ -22,10 +22,10 @@
   function restore() {
     let data;
     try {
-      data = JSON.parse(localStorage.getItem(key));
+      data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     } catch {}
     const state = {
-      cam: camera(data?.cam) || fresh(0),
+      cam: camera(data?.cam) || fresh(window.BooplandFeed?.pick(6) ?? 0),
       mode: modes.includes(data?.mode) ? data.mode : 'main',
       best: {},
       extra: [],
@@ -73,7 +73,7 @@
     state.cam = cam;
     state.mode = mode;
     try {
-      localStorage.setItem(key, JSON.stringify(state));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify(state));
       dirty = false;
       volatile = false;
     } catch {

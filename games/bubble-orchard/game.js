@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id), t = (key, values) => I.t('bubble-orchard.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), overlay = $('overlay');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let local = null; try { local = window.localStorage; } catch { /* Play remains available. */ }
+  let local = null; try { local = (window.BooplandFeed?.storage ?? window.localStorage); } catch { /* Play remains available. */ }
   const store = S.open(local);
   let progress = store.data, storageIssue = store.issue, hasGame = !!progress.game;
   let state = progress.game || E.createGame(), angle = 0, flight = null, particles = [];
@@ -84,7 +84,7 @@
         body.append(node('p', t('seasonTitle', { season: t('season' + season), start: season * 6 + 1, end: season * 6 + 6 }), 'season-label'));
         const grid = node('div', null, 'levels');
         for (let level = season * 6 + 1; level <= season * 6 + 6; level++) {
-          const stars = progress.stars[level - 1], locked = level > S.unlocked(progress);
+          const stars = progress.stars[level - 1], locked = !window.BooplandFeed && level > S.unlocked(progress);
           const b = node('button', String(level), hasGame && state.mode === 'campaign' && state.level === level ? 'current' : '');
           b.append(node('span', locked ? '· · ·' : stars ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '○'));
           b.disabled = locked; b.setAttribute('aria-label', t(locked ? 'locked' : 'levelStars', { level, stars }));
@@ -287,5 +287,7 @@
   window.addEventListener('pagehide', save);
   window.addEventListener('boopland:languagechange', () => { update(); if (dialogType) showDialog(dialogType, true); if (toastKey) $('toast').textContent = t(toastKey, toastValues); });
   new ResizeObserver(resize).observe($('stage'));
-  resize(); update(); showDialog('home');
+  resize(); update();
+  if (window.BooplandFeed) start(E.createGame({ level: window.BooplandFeed.pick(progress.stars.length) + 1 }));
+  else showDialog('home');
 })();

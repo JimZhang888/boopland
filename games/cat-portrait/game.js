@@ -11,14 +11,14 @@
   let offline=false,damaged=false;
   function read(k,fallback) {
     let raw;
-    try{raw=localStorage.getItem(k)}catch{offline=true}
+    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(k)}catch{offline=true}
     if(raw!==null&&raw!==undefined){
       try{return JSON.parse(raw)}catch{damaged=true}
     }
     return fallback;
   }
   function store(k,value) {
-    try{localStorage.setItem(k,JSON.stringify(value));return true}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(k,JSON.stringify(value));return true}
     catch{offline=true;return false}
   }
   const data=read(key,{level:0,best:[]});
@@ -272,5 +272,5 @@
     else if(!dialog){cancelAnimationFrame(raf);then=0;raf=requestAnimationFrame(loop)}
   });
   addEventListener('boopland:languagechange',()=>{localize();if(dialog)show(dialog)});
-  begin(exists(data?.level)?data.level:0,false);
+  begin(window.BooplandFeed?.pick(24) ?? (exists(data?.level)?data.level:0),false);
 })();

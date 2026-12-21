@@ -62,6 +62,77 @@ async function useHint(target=page){
   await target.locator('#hint').click();
 }
 
+for(const protocol of ['file','http']){
+  test(`feed on ${protocol}: retry and next work without replacing an ordinary save`,async()=>{
+    const url=protocol==='file'?fileURL:baseURL;
+    const regularSave=()=>page.evaluate(()=>localStorage.getItem('boopland-pocket-traffic-v1'));
+    const levelText=()=>page.locator('#level-stat').textContent();
+    page.setDefaultTimeout(7000);
+    await fresh(page,url);
+    await page.locator('#open-levels').click();
+    await page.locator('[data-level="67"]').click();
+    await useHint();await moves(1);
+    const saved=await regularSave();
+    assert.equal(JSON.parse(saved).current,67);
+
+    await page.addInitScript(()=>{
+      if(new URL(location.href).searchParams.get('random')==='1') Math.random=()=>0.38;
+    });
+    await page.goto(url+'?lang=zh-CN&random=1');
+    await moves(0);
+    assert.equal(await levelText(),'19 / 99');
+    assert.equal(await page.locator('#save-status').textContent(),'进度仅本次有效');
+    assert.ok(!(await page.locator('.back').getAttribute('href')).includes('random='));
+    await page.locator('#open-levels').click();
+    assert.equal(await page.locator('.level-button.completed').count(),0);
+    await page.locator('#close-dialog').click();
+    await useHint();await moves(1);
+    await page.locator('#restart').click();await page.locator('#confirm-restart').click();
+    await moves(0);assert.equal(await levelText(),'19 / 99');
+    for(let n=1;n<=levels[18].optimal;n++){await useHint();await moves(n);}
+    await page.getByRole('button',{name:messages['zh-CN'].next,exact:true}).click();
+    await moves(0);assert.equal(await levelText(),'20 / 99');
+    const recent=[19];
+    for(let i=0;i<7;i++){
+      await page.reload();await moves(0);
+      const number=parseInt(await levelText(),10);
+      assert.ok(number>=1&&number<=49&&!recent.slice(-5).includes(number));
+      recent.push(number);
+      assert.equal(await regularSave(),saved);
+    }
+    await page.goto(url+'?lang=zh-CN&random=0');await moves(1);
+    assert.equal(await levelText(),'68 / 99');
+    assert.equal(await regularSave(),saved);
+    if(protocol==='http'){
+      await page.locator('.back').click();
+      await page.locator('#search').fill('口袋停车场');
+      const card=page.locator('a.game-card[href*="/pocket-traffic/"]').first();
+      assert.ok(!(await card.getAttribute('href')).includes('random='));
+      await card.click();
+      const frame=page.frameLocator('iframe');
+      await frame.locator('#car-X').waitFor();
+      assert.equal(await frame.locator('#level-stat').textContent(),'68 / 99');
+      assert.equal(await frame.locator('#moves').textContent(),'1');
+      await frame.locator('.back').click();
+      await page.locator('#search').waitFor();
+    }
+    assert.deepEqual(errors,[]);
+  });
+}
+test('feed without storage starts at most at level 49 and fits small screens',async()=>{
+  await page.addInitScript(()=>{
+    Math.random=()=>0.999999;
+    Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError');}});
+  });
+  await page.goto(fileURL+'?lang=zh-CN&random=1');await moves(0);
+  assert.equal(await page.locator('#level-stat').textContent(),'49 / 99');
+  for(const lang of Object.keys(messages)){
+    await page.evaluate(lang=>BooplandI18n.setLanguage(lang,false),lang);
+    assert.notEqual(await page.locator('#save-status').textContent(),messages[lang].saved);
+    for(const [w,h] of [[320,568],[568,320],[768,1024],[1280,720]])await fit(page,w,h);
+  }
+  assert.deepEqual(errors,[]);
+});
 test('file:// boots offline; blocked drag and wrong-axis key cannot move X',async()=>{
   await fresh();await fit(page,1280,720);
   await page.locator('#car-X').click();await page.keyboard.press('ArrowDown');await moves(0);

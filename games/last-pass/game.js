@@ -6,7 +6,7 @@ const ink=PitchInk(ctx), key='boopland-last-pass-v1', dialog=document.querySelec
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let db={best:{},cur:0,cups:0,season:0,cup:null,game:null};
 try{
-  const data=JSON.parse(localStorage.getItem(key));
+  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
   if(data?.best&&Number.isInteger(data.cur)&&L.boards[data.cur])db={...db,...data};
 }catch{}
 const cleared=()=>Object.keys(db.best).length;
@@ -18,7 +18,7 @@ let state,game,history=[],paths={},lob=false,drag=null,mode='',movie=null,notice
 function save(){
   db.game=game;
   if(game.cup&&db.cup&&!db.cup.done)db.cup.game=game;
-  try{localStorage.setItem(key,JSON.stringify(db))}catch{}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(db))}catch{}
 }
 function fresh(index,cup=false){
   return {index,cup,rank:rank(),mirror:cup&&(db.cup.leg+db.season)%2===1,moves:[]};
@@ -317,6 +317,6 @@ function draw(now){
   }
   ink.paint(state,{paths:projected},fx)
 }
-try{reset(db.game||fresh(db.cur))}catch{db.cup=null;reset(fresh(0))}
+try{reset(db.game||fresh(window.BooplandFeed?.pick(L.boards.length) ?? db.cur))}catch{db.cup=null;reset(fresh(0))}
 new ResizeObserver(fit).observe(canvas);fit();
 })();

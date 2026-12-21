@@ -7,14 +7,18 @@
   const key='boopland-seat-harmony-v1' + PaperTrial.suffix;
   document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',art.icon(el.dataset.icon)));
   let raw=null, storageAvailable=true;
-  try { raw=localStorage.getItem(key); } catch (_) { storageAvailable=false; }
+  try { raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key); } catch (_) { storageAvailable=false; }
   const restored=E.restore(raw,levels);
   let progress=restored.progress, selected=0, focused=0, hintTier=0, activeHint=null, dialogMode=null, drag=null, suppressClick=0, toastTimer;
+  if (window.BooplandFeed) {
+    progress.freeChoice = true;
+    E.openLevel(progress, levels, window.BooplandFeed.pick(levels.length));
+  }
   const level=()=>levels[progress.current], state=()=>progress.state;
   function node(tag, text, className) { const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(className)e.className=className; return e; }
   function button(text, handler, cls='') { const b=node('button',text,cls); b.addEventListener('click',handler);return b; }
   function persist(){
-    try { localStorage.setItem(key,E.save(progress)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,E.save(progress)); }
     catch(_){ if(storageAvailable) toast(t('saveUnavailable')); storageAvailable=false; }
   }
   function toast(message){ clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3800); }
@@ -270,7 +274,7 @@
   // Read-only diagnostics used by integration tests. All play still goes through UI actions.
   window.SeatHarmonyApp=Object.freeze({snapshot:()=>JSON.parse(E.save(progress))});
   render();
-  if(!progress.introSeen)showGuide(true);
+  if(!window.BooplandFeed && !progress.introSeen)showGuide(true);
   else if(E.evaluate(level(),state()).won)showWin();
   else if(restored.recovered)toast(t('saveRecovered'));
 })();

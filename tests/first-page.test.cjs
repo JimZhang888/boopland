@@ -179,20 +179,20 @@ test('offline warehouse codes reject invalid routes and preserve the minimum pus
 });
 
 test('45 damaged bridges fail the trial, yet one legal member restores each crossing',()=>{
-  const E=engine('paper-bridge'),faults=catalogue('paper-bridge','faults');
-  assert.equal(faults.length,45);
+  const E=engine('paper-bridge');
+  assert.equal(E.REPAIRS.length,45);
   function run(l,edges){
     const s=E.createSimulation(l,edges);
     for(let i=0;i<16000&&s.status==='running';i++)E.advance(s,1/60);
     return s.status;
   }
-  for(const [i,k] of faults){
-    const level=E.LEVELS[i],design=E.example(level),parts=design.filter((_,j)=>j!==k);
-    assert.notEqual(design[k].type,'road');
-    assert.equal(E.planConnection(level,parts,design[k]).pieces.length,1);
+  for(const {index:i,parts,patch} of E.REPAIRS){
+    const level=E.LEVELS[i];
+    assert.notEqual(patch.type,'road');
+    assert.equal(E.planConnection(level,parts,patch).pieces.length,1);
     assert.ok(E.connected(level,parts));
     assert.equal(run(level,parts),'lost','initial '+i);
-    assert.equal(run(level,design),'won','repaired '+i);
+    assert.equal(run(level,[...parts,patch]),'won','repaired '+i);
   }
 });
 

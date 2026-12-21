@@ -22,8 +22,17 @@ function inside(s,x,y){return x>=0&&x<W&&y>=0&&y<=SCENES[s.scene].depth&&(y!==0|
 function go(s,dir,dt){const d=dirs[dir];if(!d)return;s.face=dir;const x=s.x+d[0],y=s.y+d[1];if(!inside(s,x,y)){s.dig=null;return;}const idx=y*W+x,t=s.map[idx];if(t){const gain=t===3?2:t===2?1:t===4?3:0;if(weight(s)+gain>capacity(s)){s.dig=null;if(s.moveCD<=0){emit(s,'full');s.moveCD=.7;}return;}
 if(!s.dig||s.dig.idx!==idx)s.dig={idx,progress:0};s.dig.progress+=dt*(1+s.upgrades.drill*.8);if(s.dig.progress>=.65*hardness(s,x,y)){s.map[idx]=0;s.dig=null;s.cargo+=t===3?2:t===2?1:0;if(t===4){s.carrying=true;emit(s,'relicFound');}if(t===2||t===3)s.mined+=t===3?2:1;s.x=x;s.y=y;s.moveCD=delay(s);}return;}
 s.dig=null;if(s.moveCD>0)return;s.x=x;s.y=y;s.moveCD=delay(s);if(y===0){s.returning=false;s.route=[];unload(s);}}
-function pathHome(s){const from=s.y*W+s.x,q=[from],prev=new Map([[from,-1]]);let at=0;while(at<q.length){const n=q[at++];if(n===BASE)break;for(const d of Object.values(dirs)){const x=n%W+d[0],y=Math.floor(n/W)+d[1],i=y*W+x;if(inside(s,x,y)&&s.map[i]===0&&!prev.has(i)){prev.set(i,n);q.push(i);}}}if(!prev.has(BASE))return[];const path=[];for(let i=BASE;i!==from;i=prev.get(i))path.push(i);return path.reverse();}
-function returnHome(s){if(s.mode!=='playing'||surface(s))return false;s.route=pathHome(s);s.returning=s.route.length>0;s.dig=null;if(s.returning)emit(s,'returning');return s.returning;}
+function pathTo(s,target){const from=s.y*W+s.x,q=[from],prev=new Map([[from,-1]]);let at=0;while(at<q.length){const n=q[at++];if(n===target)break;for(const d of Object.values(dirs)){const x=n%W+d[0],y=Math.floor(n/W)+d[1],i=y*W+x;if(inside(s,x,y)&&s.map[i]===0&&!prev.has(i)){prev.set(i,n);q.push(i);}}}if(!prev.has(target))return[];const path=[];for(let i=target;i!==from;i=prev.get(i))path.push(i);return path.reverse();}
+function pathHome(s){return pathTo(s,BASE);}
+function walkTo(s,x,y){
+  if(s.mode!=='playing'||!inside(s,x,y))return false;
+  const target=y*W+x;
+  s.route=s.map[target]===0?pathTo(s,target):[];
+  s.returning=s.route.length>0;
+  s.dig=null;
+  return s.returning;
+}
+function returnHome(s){if(s.mode!=='playing'||surface(s))return false;walkTo(s,BASE,0);if(s.returning)emit(s,'returning');return s.returning;}
 function startWave(s){if(s.mode!=='playing'||s.phase!=='calm')return false;s.phase='raid';s.wave++;s.timer=0;s.raidTime=0;s.queue=[];const count=5+s.wave*2+s.scene;for(let i=0;i<count;i++)s.queue.push({at:i*1.7,type:(i+s.wave+s.scene)%3,side:(i+s.wave)%2});emit(s,'incoming');return true;}
 function spawn(s,item){const type=item.type,hp=[2,5,3][type]+Math.floor((s.wave-1)/3);s.enemies.push({id:s.nextId++,type,x:item.side?1020:-20,y:[65,158,102][type],hp,max:hp,side:item.side,attackCD:1.8});}
 function aim(s,angle){if(Number.isFinite(angle))s.angle=Math.max(-Math.PI+.035,Math.min(-.035,angle));}
@@ -31,7 +40,8 @@ function fire(s){if(s.mode!=='playing'||!surface(s)||s.shootCD>0)return false;co
 function removeDead(s){const old=s.enemies.length;s.enemies=s.enemies.filter(e=>e.hp>0);s.kills+=old-s.enemies.length;}
 function pulse(s){if(s.mode!=='playing'||!surface(s)||s.phase!=='raid'||s.bank<3)return false;s.bank-=3;s.pulse=1;for(const e of s.enemies)e.hp-=4;removeDead(s);emit(s,'pulseUsed');return true;}
 function tick(s,dt,input={}){if(s.mode!=='playing'||s.paused)return;dt=Math.min(.1,Math.max(0,dt));s.elapsed+=dt;s.moveCD=Math.max(0,s.moveCD-dt);s.shootCD=Math.max(0,s.shootCD-dt);s.pulse=Math.max(0,s.pulse-dt);if(s.beam){s.beam.left-=dt;if(s.beam.left<=0)s.beam=null;}
-if(input.dir){s.returning=false;s.route=[];if(surface(s)&&(input.dir==='left'||input.dir==='right'))aim(s,s.angle+(input.dir==='left'?-1:1)*dt*1.9);else go(s,input.dir,dt);}else if(s.returning&&s.route.length){const n=s.route[0],x=n%W,y=Math.floor(n/W);go(s,x>s.x?'right':x<s.x?'left':y>s.y?'down':'up',dt);if(s.x===x&&s.y===y)s.route.shift();}else if(input.fire&&!surface(s))go(s,s.face,dt);else s.dig=null;
+if(s.returning&&(input.dir||input.fire)){s.returning=false;s.route=[];}
+if(input.dir){if(surface(s)&&(input.dir==='left'||input.dir==='right'))aim(s,s.angle+(input.dir==='left'?-1:1)*dt*1.9);else go(s,input.dir,dt);}else if(s.returning&&s.route.length){const n=s.route[0],x=n%W,y=Math.floor(n/W);go(s,x>s.x?'right':x<s.x?'left':y>s.y?'down':'up',dt);if(s.x===x&&s.y===y){s.route.shift();s.returning=s.route.length>0;}}else if(input.fire&&!surface(s))go(s,s.face,dt);else s.dig=null;
 if(input.fire&&surface(s))fire(s);
 if(s.phase==='calm'){s.timer=Math.max(0,s.timer-dt);if(s.timer===0)startWave(s);}else{s.raidTime+=dt;while(s.queue.length&&s.queue[0].at<=s.raidTime)spawn(s,s.queue.shift());for(const e of s.enemies){const stop=e.type===2?215:65;if(Math.abs(e.x-500)>stop)e.x+=(e.side?-1:1)*[29,20,22][e.type]*dt*(1+s.scene*.08);else{e.attackCD-=dt;if(e.attackCD<=0){s.hp=Math.max(0,s.hp-[3,5,3][e.type]);e.attackCD=[1.5,2.2,1.7][e.type];}}}if(!s.enemies.length&&!s.queue.length){s.phase='calm';s.timer=SCENES[s.scene].interval;s.bank+=3;s.hp=Math.min(100,s.hp+5);emit(s,'waveClear',{n:s.wave});checkWin(s);}}
 if(s.hp<=0){s.mode='lost';s.returning=false;emit(s,'lost');}}
@@ -49,6 +59,6 @@ if(!Array.isArray(s.queue)||s.queue.length>1000||s.queue.some(q=>!q||!finite(q.a
 if(!Array.isArray(s.enemies)||s.enemies.length>1000||s.enemies.some(e=>!e||!integer(e.id,0,4294967295)||!integer(e.type,0,2)||!integer(e.side,0,1)||!finite(e.x,-30,1030)||!finite(e.y,0,180)||!finite(e.hp,.01,10000)||!finite(e.max,.01,10000)||!finite(e.attackCD,-.1,10)))return null;
 const relicCount=s.map.filter(t=>t===4).length;if(relicCount+(s.carrying?1:0)+(s.delivered?1:0)!==1||!pathHome(s).length&&!surface(s))return null;
 return snapshot(s);}catch{return null;}}
-return {W,BASE,VERSION,SCENES,dirs,create,makeMap,capacity,weight,delay,hardness,surface,inside,tick,returnHome,pathHome,startWave,aim,fire,pulse,buy,price,snapshot,restore};
+return {W,BASE,VERSION,SCENES,dirs,create,makeMap,capacity,weight,delay,hardness,surface,inside,tick,walkTo,returnHome,pathHome,startWave,aim,fire,pulse,buy,price,snapshot,restore};
 });
 

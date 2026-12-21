@@ -1,10 +1,14 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id),I=BooplandI18n,T=(key,values)=>I.t('hero.'+key,values),KEY='boopland-two-key-hero-v1',E=HeroEngine;
 let saved={version:1,unlocked:0,tutorial:false,difficulty:'flow',records:{},survival:{},active:null},storageOK=true,recovered=false;
-try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(v.version!==1||!Number.isInteger(v.unlocked)||v.unlocked<0||v.unlocked>23||!E.DIFF[v.difficulty])throw Error('save');saved={...saved,...v};if(!v.records||typeof v.records!=='object'||Array.isArray(v.records))saved.records={};for(const [k,r]of Object.entries(saved.records))if(!/^\d{1,2}-(calm|flow|sharp)$/.test(k)||!r||!Number.isFinite(r.score)||r.score<0||!Number.isInteger(r.stars)||r.stars<1||r.stars>3)delete saved.records[k];if(!v.survival||typeof v.survival!=='object')saved.survival={};if(saved.active){try{const restored=E.Run.restore(saved.active);if(restored.ended)saved.active=null;}catch{saved.active=null;recovered=true;}}}}catch(e){recovered=true;try{localStorage.getItem(KEY);}catch{storageOK=false;}}
-let run=null,playing=false,view='home',lastFrame=performance.now(),anchor=lastFrame,baseTime=0,lastSave=-99,finished=false,feedbackUntil=-1,helpReturn='home',resultManual=false;
+try{const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);if(raw){const v=JSON.parse(raw);if(v.version!==1||!Number.isInteger(v.unlocked)||v.unlocked<0||v.unlocked>23||!E.DIFF[v.difficulty])throw Error('save');saved={...saved,...v};if(!v.records||typeof v.records!=='object'||Array.isArray(v.records))saved.records={};for(const [k,r]of Object.entries(saved.records))if(!/^\d{1,2}-(calm|flow|sharp)$/.test(k)||!r||!Number.isFinite(r.score)||r.score<0||!Number.isInteger(r.stars)||r.stars<1||r.stars>3)delete saved.records[k];if(!v.survival||typeof v.survival!=='object')saved.survival={};if(saved.active){try{const restored=E.Run.restore(saved.active);if(restored.ended)saved.active=null;}catch{saved.active=null;recovered=true;}}}}catch(e){recovered=true;try{(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);}catch{storageOK=false;}}
+if (window.BooplandFeed) {
+    saved.unlocked = window.BooplandFeed.pick(24);
+    saved.tutorial = true;
+  }
+  let run=null,playing=false,view='home',lastFrame=performance.now(),anchor=lastFrame,baseTime=0,lastSave=-99,finished=false,feedbackUntil=-1,helpReturn='home',resultManual=false;
 const keysDown=new Set(),scene=new HeroScene($('scene')),panel=$('panel'),body=$('panel-body');
-function store(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{storageOK=false;}if(!storageOK){$('storage-note').hidden=false;$('storage-note').textContent=T('saveOff');}}
+function store(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(saved));}catch{storageOK=false;}if(!storageOK){$('storage-note').hidden=false;$('storage-note').textContent=T('saveOff');}}
 function checkpoint(){if(run&&!run.ended)saved.active=run.snapshot();store();}
 function put(id,text){if($(id).textContent!==String(text))$(id).textContent=text;}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}

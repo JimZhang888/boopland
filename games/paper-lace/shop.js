@@ -11,7 +11,7 @@ const valid=s=>s&&[4,6,8,10,12].includes(s.n)&&Art.colors[s.color]&&Array.isArra
 function load(){
   const init={id:0,best:{},drafts:{},album:[],guides:true};
   try{
-    const s=JSON.parse(localStorage.getItem(key));
+    const s=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if(s&&(s.id===-1||designs[s.id])&&s.album.every(valid)&&s.best&&Object.values(s.drafts).every(valid))return s;
   }catch{}
   return init;
@@ -24,7 +24,7 @@ function notify(k){
   noticeTimer=setTimeout(()=>$('toast').hidden=true,2100);
 }
 function store(){
-  try{localStorage.setItem(key,JSON.stringify(state));return true;}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state));return true;}
   catch{notify('storage');return false;}
 }
 const free=()=>id===-1, guided=()=>!free()&&state.guides;
@@ -379,5 +379,5 @@ window.addEventListener('keydown',e=>{
   }
 });
 window.addEventListener('boopland:languagechange',()=>{labels();if(panel.open)show(panelPage);$('toast').hidden=true;});
-Art.desk($('desk'));select(state.id);
+Art.desk($('desk'));select(window.BooplandFeed?.pick(designs.length) ?? state.id);
 })();

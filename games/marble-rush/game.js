@@ -17,8 +17,8 @@
   const t=(key,v)=>BooplandI18n.t('marbleRush.'+key,v);
   const root='boopland-marble-rush-',speeds=[1,2,4,.5];
   let volatile=false;
-  function read(k){try{return localStorage.getItem(root+k);}catch{volatile=true;return null;}}
-  function write(k,v){try{localStorage.setItem(root+k,v);}catch{volatile=true;}}
+  function read(k){try{return (window.BooplandFeed?.storage ?? localStorage).getItem(root+k);}catch{volatile=true;return null;}}
+  function write(k,v){try{(window.BooplandFeed?.storage ?? localStorage).setItem(root+k,v);}catch{volatile=true;}}
   function score(n){return Number.isSafeInteger(n)&&n>0&&n<=1e9?n:0;}
   function load(){
     const out={best:{classic:score(Number(read('best')))},won:{},slots:{},active:'classic',speed:1};
@@ -366,6 +366,7 @@
     }
     requestAnimationFrame(frame);
   }
+  if (window.BooplandFeed) book.active = "goals-" + window.BooplandFeed.pick(levels.length);
   const [mode,index]=book.active.split('-');
   switchTo(mode,mode==='goals'?Number(index):0);
   requestAnimationFrame(frame);

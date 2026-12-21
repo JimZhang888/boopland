@@ -33,12 +33,12 @@
   const settings=s=>({mode:s.mode,map:s.map,level:s.level,skill:s.skill});
 
   function save() {
-    try { localStorage.setItem(storageKey,JSON.stringify(state)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(state)); }
     catch { unavailable=true; }
   }
   // Rebuild every outcome from legal placements and ordered cell choices.
   function restore() {
-    const raw=localStorage.getItem(storageKey);
+    const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey);
     if (!raw || raw.length>16000) return false;
     const s=JSON.parse(raw);
     if (s.v!==1 || !bounded(s.map,boards.length) || !bounded(s.level,puzzles.length) ||
@@ -400,7 +400,7 @@
       }
       if (match && !ended() || pair() && state.player) copy+='\n'+t('replace');
     } else if (restart) copy=t('restartText');
-    else if (pause) copy=t(unavailable?'noSave':'saved')+'\n'+stats();
+    else if (pause) copy=(window.BooplandFeed?.saveNote ?? t(unavailable?'noSave':'saved'))+'\n'+stats();
     else copy=[t('guide'),t('puzzleGuide'),t('keys')].join('\n\n');
     put('dialog-copy',copy);
     put('close',t(pause?'resume':config||restart?'cancel':'close'));
@@ -495,5 +495,6 @@
   window.addEventListener('boopland:languagechange',()=>{render();if(dialog.open)localize();});
   let loaded=false;
   try { loaded=restore(); } catch { loaded=false; }
-  if (loaded) init(); else reset(base(),false);
+  if (window.BooplandFeed) reset({...base(),mode:2,level:window.BooplandFeed.pick(puzzles.length)},false);
+  else if (loaded) init(); else reset(base(),false);
 })();

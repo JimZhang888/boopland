@@ -203,7 +203,7 @@ window.JoyPlay = (() => {
   const key = 'boopland:' + slug + ':v1';
   let data = {};
   try {
-    data = JSON.parse(localStorage.getItem(key)) || {};
+    data = JSON.parse((globalThis.BooplandFeed?.storage ?? localStorage).getItem(key)) || {};
   } catch {}
   const records = Array.from({ length: 12 }, (_, i) =>
     Number.isSafeInteger(data.records?.[i]) ? Math.max(0, data.records[i]) : 0
@@ -224,7 +224,7 @@ window.JoyPlay = (() => {
   }
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify({ records, muted, level: classic, dailyRecord, inherited }));
+      (globalThis.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify({ records, muted, level: classic, dailyRecord, inherited }));
     } catch {}
   }
   // Bounded, local-only film strip. Reuse canvases and pin just the highest scoring burst.
@@ -612,7 +612,7 @@ window.JoyPlay = (() => {
     tip.dataset.i18n = 'trick';
     $('tips').insertBefore(tip, $('levels'));
     I.apply(tip);
-    start(Number.isInteger(data.level) && data.level >= 0 && data.level < 12 ? data.level : 0);
+    start(globalThis.BooplandFeed?.pick(12) ?? (Number.isInteger(data.level) && data.level >= 0 && data.level < 12 ? data.level : 0));
     refresh();
     window.addEventListener('boopland:languagechange', refresh);
     $('help').onclick = () => modal('help');

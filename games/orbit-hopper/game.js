@@ -10,15 +10,15 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const storage='boopland.orbit-hopper.v1'
   let save={}
-  try{save=JSON.parse(localStorage.getItem(storage))||{}}catch{}
+  try{save=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))||{}}catch{}
   const valid=(i,m)=>Number.isInteger(i)&&i>=0&&i<=m
   const best=routes.map((r,i)=>valid(save.best?.[i],r.length)?save.best[i]:-1)
   const unlocked=()=>{const i=best.indexOf(-1);return i<0?routes.length-1:i}
   let record=valid(save.record,1e8)?save.record:0, sound=save.sound!==false
-  let home=valid(save.home,unlocked())?save.home:unlocked()
+  let home=window.BooplandFeed?.pick(routes.length) ?? (valid(save.home,unlocked())?save.home:unlocked())
   let history=typeof save.history==='string'&&/^[01]*$/.test(save.history)&&save.history.length<routes[home].length?save.history:''
   function store(){
-    try{localStorage.setItem(storage,JSON.stringify({best,record,home,history,sound}))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify({best,record,home,history,sound}))}catch{}
   }
   let audio
   function enableAudio(){
@@ -357,7 +357,7 @@
       const grid=document.createElement('div');grid.id='levels'
       routes.forEach((r,i)=>{
         const cell=document.createElement('button')
-        set(cell,''+(i+1));cell.disabled=i>unlocked()
+        set(cell,''+(i+1));cell.disabled=!window.BooplandFeed && i>unlocked()
         if(level===i)cell.setAttribute('aria-current','true')
         if(best[i]>=0){
           cell.className='done'+(best[i]===r.length?' perfect':'')

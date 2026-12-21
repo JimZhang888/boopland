@@ -33,7 +33,7 @@ function elem(tag,content,cls){
 const saveKey='boopland.switchyard.v1';
 function read(){
   let value;
-  try{value=JSON.parse(localStorage.getItem(saveKey))}catch{}
+  try{value=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey))}catch{}
   return shifts.map((_,i)=>[1,2,3].includes(value?.[i])?value[i]:0);
 }
 let scores=read();
@@ -148,7 +148,7 @@ function finish(){
   mode='over';
   const recent=read();
   scores=scores.map((v,i)=>Math.max(v,recent[i],i===yard.index?result():0));
-  try{localStorage.setItem(saveKey,JSON.stringify(scores))}catch{}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify(scores))}catch{}
   draw();show('result');
 }
 function dismiss(){
@@ -201,7 +201,7 @@ function show(name){
     const grid=elem('div',null,'list');
     scores.forEach((score,i)=>{
       const b=elem('button',i+1,i===yard.index?'current':'');
-      b.disabled=i>unlocked();
+      b.disabled=!window.BooplandFeed && i>unlocked();
       if(!b.disabled)b.append(stars(score));
       b.onclick=()=>loadShift(i);grid.append(b);
     });
@@ -272,5 +272,5 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('boopland:languagechange',()=>{
   refresh();if(panel)show(panel);resize();
 });
-loadShift(unlocked());
+loadShift(window.BooplandFeed?.pick(scores.length) ?? unlocked());
 new ResizeObserver(resize).observe($('stage'));

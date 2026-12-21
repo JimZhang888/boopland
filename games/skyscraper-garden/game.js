@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`garden.${key}`, values);
   const storageKey = 'boopland-skyscraper-garden-v1';
   let raw = null, storageAvailable = true;
-  try { raw = localStorage.getItem(storageKey); } catch { storageAvailable = false; }
+  try { raw = (window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); } catch { storageAvailable = false; }
   let today = E.dailyLevel(levels.daily);
   const archive = E.restoreArchive(raw, [...levels,today]);
   const mainCount = () => archive.completed.filter(id => !id.startsWith('day-')).length;
@@ -16,6 +16,7 @@
     if (puzzle) previous = E.restoreSession(puzzle,last);
   } catch {}
   archive.previous = previous;
+  if (window.BooplandFeed) archive.current = levels[window.BooplandFeed.pick(levels.length)].id;
   let level = [...levels,today].find(l => l.id === archive.current), state = archive.sessions[level.id];
   let message = { key: state.history.length || state.elapsed ? 'resumed' : 'statusDefault', values: { size: level.size } };
   let showErrors = false, activeDialog = null, previousFocus = null;
@@ -25,7 +26,7 @@
     archive.current = level.id;
     archive.sessions[level.id] = state;
     $('offline').hidden = storageAvailable;
-    try { localStorage.setItem(storageKey, JSON.stringify(archive)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(archive)); }
     catch { if (storageAvailable) message = { key: 'storageOff' }; storageAvailable = false; $('offline').hidden=false; }
   }
   function setMessage(key, values = {}) { message = { key, values }; }

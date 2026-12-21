@@ -28,7 +28,7 @@ let storageOK=true,recovered=false;
 const book={version:2,current:0,mode:'free',seen:false,jobs:{},collected:Array(E.count).fill(false),stamps:Array(E.count).fill(false),lastMode:Array(E.count).fill('free'),best:Array(9).fill(-1)};
 function read(){
  let raw;
- try{raw=localStorage.getItem(KEY);}catch{storageOK=false;return;}
+ try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(KEY);}catch{storageOK=false;return;}
  if(!raw)return;
  try{
   if(raw.length>3500000)throw Error('size');
@@ -58,7 +58,8 @@ function read(){
 }
 read();
 function loadJob(id,mode){return E.restore(book.jobs[id+'-'+mode],clone(id,mode));}
-let state=loadJob(book.current,book.mode),template=clone(state.id,state.mode),base=E.total(template);
+if (window.BooplandFeed) book.current = window.BooplandFeed.pick(E.count);
+  let state=loadJob(book.current,book.mode),template=clone(state.id,state.mode),base=E.total(template);
 let tool=state.mode==='day'?E.customer(state.id):0,choice=0,paused=false,wasPaused=false,guide=false;
 let pointerId=null,active=false,drag=null,pressure=0,gesture='',downPoint=null,wrong=false;
 let cursor={x:300,y:215,visible:false},keys=new Set(),particles=[],dirty=false,lastSave=0,lastFrame=0,lastRender=0;
@@ -67,10 +68,10 @@ const phase=()=>E.phase(state);
 const sum=a=>a.filter(Boolean).length;
 function save(){
  book.current=state.id;book.mode=state.mode;book.jobs[state.id+'-'+state.mode]=E.pack(state);
- try{localStorage.setItem(KEY,JSON.stringify(book));storageOK=true;}catch{storageOK=false;}
+ try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(book));storageOK=true;}catch{storageOK=false;}
  dirty=false;lastSave=performance.now();status();
 }
-function status(){put('save-status',t(storageOK?(recovered?'recovered':'saved'):'noStorage'));}
+function status(){put('save-status',window.BooplandFeed?.saveNote ?? t(storageOK?(recovered?'recovered':'saved'):'noStorage'));}
 function put(id,value){if($(id).textContent!==value)$(id).textContent=value;}
 function time(seconds){const n=Math.max(0,Math.ceil(seconds));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function stopInput(){

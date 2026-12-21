@@ -18,7 +18,7 @@
   }
   function load(){
     let data;
-    try{ data=JSON.parse(localStorage.getItem(storageKey)) }catch{ return }
+    try{ data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)) }catch{ return }
     if(!data||typeof data!=='object')return;
     if(Number.isInteger(data.id)&&data.id>=0&&data.id<=free)id=data.id;
     const f=data.workshop;
@@ -37,7 +37,7 @@
   }
   function save(){
     try{
-      localStorage.setItem(storageKey,JSON.stringify({id,workshop,best,lastWork,last:raw}));stored=true
+      (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({id,workshop,best,lastWork,last:raw}));stored=true
     }catch{stored=false}
   }
   function reset(keep=false){
@@ -425,7 +425,7 @@
     }
     requestAnimationFrame(tick)
   }
-  load();paper();enter(id,raw);size();
+  load();paper();enter(window.BooplandFeed?.pick(free) ?? id,raw);size();
   new ResizeObserver(size).observe(field);
   addEventListener('resize',size);
   requestAnimationFrame(tick)

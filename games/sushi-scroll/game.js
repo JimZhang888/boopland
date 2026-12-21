@@ -44,7 +44,7 @@
   }
   function load(){
     try {
-      const raw=localStorage.getItem(key);
+      const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key);
       if(!raw)return;
       let v;
       try{v=JSON.parse(raw)}catch{return}
@@ -60,7 +60,7 @@
     const snapshot={};
     for(const [i,{phase,history,color,reverse,origin}] of Object.entries(drafts))
       snapshot[i]={phase,history,color,reverse,origin};
-    try{localStorage.setItem(key,JSON.stringify({current,cleared:[...cleared],album,drafts:snapshot}))}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({current,cleared:[...cleared],album,drafts:snapshot}))}
     catch{volatile=true}
     $('#warn').hidden=!volatile;
   }
@@ -462,7 +462,7 @@
   load();
   $('main').inert=true;
   const ready=A.ready.then(()=>{
-    loaded=true;$('main').inert=false;switchTo(current);
+    loaded=true;$('main').inert=false;switchTo(window.BooplandFeed?.pick(studio) ?? current);
   });
   window.BooplandLoader?.waitFor(ready);
 })();

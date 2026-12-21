@@ -7,16 +7,17 @@
   const { colors, bottleArt } = window.WaterArt;
   let saved;
   try {
-    saved = JSON.parse(localStorage.getItem(storageKey));
+    saved = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
   } catch { /* Private browsing and invalid saved data never prevent play. */ }
   const progress = E.restoreProgress(saved, levels);
   let { level, unlocked, best, history, board } = progress;
+  if (window.BooplandFeed) { level = window.BooplandFeed.pick(levels.length); unlocked = level + 1; board = E.clone(levels[level].board); }
   let selected = -1, busy = false, thinking = false, hintTarget = -1, showMarks = progress.marks, dialogMode = '';
   let statusKey = 'ready', statusValues = {}, isError = false, hintToken = 0, columns = 5;
   let plannedSolution = [];
 
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ version: 2, level, unlocked, best, history, marks: showMarks })); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({ version: 2, level, unlocked, best, history, marks: showMarks })); }
     catch { /* The current game remains playable without storage. */ }
   }
 

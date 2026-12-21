@@ -14,7 +14,7 @@
   const valid=x=>typeof x==='string'&&/^[0-4]{0,12}$/.test(x);
   function restore(){
     try {
-      const data=JSON.parse(localStorage.getItem(key));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
       if(!data || !recipes[data.book] || !Array.isArray(data.art[data.sheet]) || data.art.length!==size+1 || !valid(data.dye)) return fresh();
       if(data.pages.length!==size||!data.pages.every(p=>Number.isInteger(p.now)&&p.now>=0&&p.now<4&&[p.mix,p.best,p.done].every(a=>a.length===4&&a.every(valid))))return fresh();
       if(!data.art.every(a=>Array.isArray(a)&&a.every(v=>valid(v.col)&&(Array.isArray(v.points)||Number.isInteger(v.id)))))return fresh();
@@ -30,6 +30,7 @@
     } catch {return fresh();}
   }
   const state=restore();
+  if (window.BooplandFeed) state.book = window.BooplandFeed.pick(size);
   const page=()=>state.pages[state.book];
   const index=()=>state.free?state.sheet:state.book;
   const actions=()=>state.art[state.sheet];
@@ -47,7 +48,7 @@
     toastTimer=setTimeout(()=>$('#toast').textContent='',1700);
   }
   function store(){
-    try {localStorage.setItem(key,JSON.stringify(state));}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(state));}
     catch {if(!failed)toast(t('error'));failed=true;}
   }
   function surface(w,h) {

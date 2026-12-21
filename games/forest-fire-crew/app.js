@@ -38,17 +38,17 @@
   }
   const apply=(s,a,p)=>a==='end'?F.next(s):F.act(s,a,p);
   function save(){
-    try{localStorage.setItem(key,JSON.stringify({id:field.index,variation,path,scores,randomBest}));}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({id:field.index,variation,path,scores,randomBest}));}catch{}
   }
   function load(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(key));}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));}catch{}
     if(Array.isArray(data?.scores))scores.forEach((_,i)=>{
       const row=data.scores[i];
       if(Array.isArray(row)&&valid(row[0],4)&&valid(row[1],1500))scores[i]=row.slice(0,2);
     });
     if(valid(data?.randomBest,1500))randomBest=data.randomBest;
-    if(!valid(data?.id,24)||!valid(data?.variation,8)){field=F.mission(0);return;}
+    if(!valid(data?.id,24)||!valid(data?.variation,8)){field=F.mission(window.BooplandFeed?.pick(scores.length) ?? 0);return;}
     variation=data.variation;
     field=F.mission(data.id,variation);
     // Saved commands are replayed through the rules. Ignore any invalid tail.

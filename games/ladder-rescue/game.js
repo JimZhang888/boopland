@@ -4,9 +4,9 @@
   const $ = id => document.getElementById(id), t = (k, v) => I.t('ladder.' + k, v);
   const canvas = $('board'); let ctx = canvas.getContext('2d');
   const disabledStorage = { getItem() { throw new Error('unavailable'); }, setItem() { throw new Error('unavailable'); } };
-  let storage; try { storage = window.localStorage; } catch { storage = disabledStorage; }
+  let storage; try { storage = (window.BooplandFeed?.storage ?? window.localStorage); } catch { storage = disabledStorage; }
   const progress = Store.read(storage, levels);
-  let state = progress.run || E.createState(levels[Math.min(progress.completed.length,levels.length-1)]);
+  let state = progress.run || E.createState(levels[window.BooplandFeed?.pick(levels.length) ?? Math.min(progress.completed.length,levels.length-1)]);
   let modal = 'welcome', returnModal = 'pause', frameId = null, lastTime = 0, accumulator = 0, pixels = 20, dpr = 1;
   let canSave = true, hasJourney = !!progress.run, pendingAction = null, hintTrail = null, notice = { key: 'statusStart', until: 70 };
   const inputs = new Map(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,7 +28,27 @@
     canSave = Store.write(storage, progress, hasJourney ? main : null);
   }
   function setText(id,text){if($(id).textContent!==text)$(id).textContent=text;}
-  function clearInputs(){inputs.clear();pendingAction=null;document.querySelectorAll('[data-action]').forEach(b=>b.classList.remove('pressed'));}
+  let walk=null;
+  function planWalk(target){
+    const actions=E.route(state,state.player,target);
+    if(!actions?.length)return null;
+    let p=state.player;
+    const points=[[p.x+.5,p.y+.5]];
+    for(const a of actions){
+      p=E.destination(state,p,a);
+      points.push([p.x+.5,p.y+.5]);
+    }
+    return {target,points,action:actions[0]};
+  }
+  canvas.addEventListener('click',e=>{
+    if(modal||film||state.status!=='running'||inputs.size)return;
+    const r=canvas.getBoundingClientRect();
+    const target={x:Math.floor((e.clientX-r.left)*23/r.width),y:Math.floor((e.clientY-r.top)*17/r.height)};
+    pendingAction=null;
+    walk=planWalk(target);
+    draw();
+  });
+  function clearInputs(){walk=null;inputs.clear();pendingAction=null;document.querySelectorAll('[data-action]').forEach(b=>b.classList.remove('pressed'));}
   function stopLoop(){
     if(frameId!==null)cancelAnimationFrame(frameId);
     frameId=null;lastTime=0;accumulator=0;movement=1;clearInputs();
@@ -39,6 +59,7 @@
   }
   function press(id,action){
     if(modal||film)return;
+    walk=null;
     inputs.set(id,action);
     // A fresh tap survives cooldown and a short fall. The latest turn supersedes stale taps.
     pendingAction={action,until:state.tick+5,fresh:true,id};
@@ -53,6 +74,12 @@
     if(pendingAction?.until<state.tick)pendingAction=null;
     const p=state.player;
     if(p.cooldown>1||E.mode(state,p)==='fall')return 'wait';
+    if(walk){
+      const to=E.destination(state,p,walk.action);
+      if(!state.guards.some(g=>!g.trapped&&!g.respawn&&g.x===to.x&&g.y===to.y))return walk.action;
+      walk=null;
+      return 'wait';
+    }
     const a=pendingAction?.action||[...inputs.values()].at(-1)||'wait';
     if(pendingAction?.fresh&&(a==='up'||a==='down')&&E.destination(state,p,a).y===p.y){
       // One ordinary horizontal step, followed by one climb. Never bypass a guard or gap.
@@ -81,6 +108,8 @@
       tape.trace+=encode[action];
     }
     prior=state; state=E.step(state,action); movement=0;
+    // Falling, collapsing holes and trapped guards can change the legal route between ticks.
+    if(walk)walk=planWalk(walk.target);
     if(state.player.x!==prior.player.x)facing=Math.sign(state.player.x-prior.player.x);
     if(state.gold.length<prior.gold.length||state.blue!==prior.blue||state.digs!==prior.digs)
       spark={...((state.digs!==prior.digs)?state.holes.at(-1):state.player),tick:state.tick,color:state.event==='blue'?'#25888f':state.event==='dig'?'#ad6139':'#de8d16'};
@@ -92,7 +121,7 @@
     if(state.status==='won'){
       if(!practice){
         const id=state.level.id;
-        if(id===progress.completed.length+1)progress.completed.push(id);
+        if(window.BooplandFeed ? !progress.completed.includes(id) : id===progress.completed.length+1)progress.completed.push(id);
         if(state.blue&&!progress.crystals.includes(id))progress.crystals.push(id);
         progress.best[id]=Math.min(progress.best[id]||Infinity,state.tick);
       }
@@ -316,7 +345,10 @@
       line([[h.x+.06,h.y+.04],[h.x+.06,h.y+.95],[h.x+.94,h.y+.94],[h.x+.94,h.y+.04]],'#a28d72',.04);
       for(let k=0;k<4;k++){ctx.fillStyle=k<h.left/E.HOLE_TICKS*4?'#ad9b7a':'#e7dfcd';ctx.fillRect(h.x+.18+k*.17,h.y+.88,.12,.045);}
     }
-    if(hintTrail&&state.tick<hintTrail.until) {
+    if(walk){
+      ctx.setLineDash([.15,.18]);line(walk.points,'#306f62',.099);ctx.setLineDash([]);
+      circle(walk.target.x+.5,walk.target.y+.5,.54,null,'#306f62',.09);
+    }else if(hintTrail&&state.tick<hintTrail.until) {
       if(hintTrail.full){ctx.setLineDash([.15,.18]);line(hintTrail.points,'#306f62',.099);ctx.setLineDash([]);}
       const p=hintTrail.target;circle(p.x+.5,p.y+.5,.59,null,'#306f62',.088);
     }
@@ -417,7 +449,7 @@
       const grid=document.createElement('div');grid.className='level-grid';
       for(let i=(chapter-1)*5;i<chapter*5;i++){
         const l=levels[i],b=document.createElement('button'),done=progress.completed.includes(l.id);
-        b.textContent=l.id;b.dataset.level=l.id;b.disabled=!bookPractice&&l.id>progress.completed.length+1;
+        b.textContent=l.id;b.dataset.level=l.id;b.disabled=!window.BooplandFeed&&!bookPractice&&l.id>progress.completed.length+1;
         b.setAttribute('aria-label',t(b.disabled?'locked':'levelChoice',{n:l.id})+(done?' · '+t('cleared'):'')+(progress.crystals.includes(l.id)?' · '+t('gemGot'):''));
         if(done)b.classList.add('done');if(l.id===state.level.id)b.classList.add('current');
         if(progress.crystals.includes(l.id))b.classList.add('crystal');

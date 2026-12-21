@@ -9,18 +9,18 @@
   const total=()=>records.reduce((s,r)=>s+(r?r.stars:0),0);
   const timeText=v=>v.toFixed(2)+' s';
   let data={};
-  try {data=JSON.parse(localStorage.getItem(saveKey))||{};} catch {}
+  try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey))||{};} catch {}
   const records=boards.map((_,i)=>{
     const r=data.records?.[i];
     return validTime(r?.time)?{time:r.time,full:validTime(r.full),stars:cap(r.stars|0,3)}:null;
   });
   const unlocked=()=>{const i=records.indexOf(null);return i<0?boards.length-1:i;};
-  let index=cap(data.index|0,unlocked()), sound=data.sound!==false;
+  let index=window.BooplandFeed?.pick(boards.length) ?? cap(data.index|0,unlocked()), sound=data.sound!==false;
   let skin=cap(data.skin|0,5);
   if(total()<unlock[skin]) skin=0;
   function save(at=index) {
     data={records,index:at,sound,skin};
-    try {localStorage.setItem(saveKey,JSON.stringify(data));} catch {}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(saveKey,JSON.stringify(data));} catch {}
   }
   let audio;
   function enableAudio() {
@@ -302,7 +302,7 @@
         const grid=el('div','grid');
         records.forEach((r,i)=>{
           const b=btn(grid,String(i+1),()=>start(i),index===i?'current':'');
-          b.disabled=i>unlocked();
+          b.disabled=!window.BooplandFeed && i>unlocked();
           if(b.disabled)b.innerHTML='<svg><use href="#lock"/></svg>';
           else {
             const a=canvas(162,56);stars(a,r?.stars||0);b.append(a);

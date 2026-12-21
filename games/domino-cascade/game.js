@@ -48,16 +48,16 @@
     return sandbox&&result.filter(p=>p.k==='start').length!==1?fallback:result;
   }
   let saved;
-  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+  try{saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
   const data={
-    level:range(saved?.level,levels.length)?saved.level:0,
+    level:window.BooplandFeed?.pick(levels.length) ?? (range(saved?.level,levels.length)?saved.level:0),
     slot:range(saved?.slot,3)?saved.slot:-1,
     solved:levels.map((_,i)=>saved?.solved?.[i]===true),
     boards:levels.map((l,i)=>clean(saved?.boards?.[i],l)),
     designs:Array.from({length:3},(_,i)=>clean(saved?.designs?.[i],free))
   };
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(data))}catch{storage=false}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{storage=false}
   }
   let l,layout,dpr,sandbox,placed,selected,history,kind,notice='',hint,hover,pointer;
   let helpPage=0;

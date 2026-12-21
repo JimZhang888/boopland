@@ -16,17 +16,17 @@ const herder=(()=>{
    const {flock,dog,level,frames,practice,result}=field;
    const run=active&&!result?{frames,animals:[dog,...flock].map(({x,y,vx,vy,face,phase,home,fear})=>
     ({x,y,vx,vy,face,phase,home,fear}))}:null;
-   try{localStorage.setItem(key,JSON.stringify({best,practice,id:level.id,run}));}
+   try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,practice,id:level.id,run}));}
    catch{stored=false}
    $('#warning').hidden=stored;
  }
  function restore(){
    let data;
-   try{data=JSON.parse(localStorage.getItem(key))}catch{}
+   try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
    best=levels.map((l,i)=>{
      const v=data?.best?.[i];return Number.isInteger(v)&&v>0&&v<=l.limit*60?v:0;
    });
-   const f=new Field(valid(data?.id)?data.id:0,data?.practice===true);
+   const f=new Field(window.BooplandFeed?.pick(levels.length) ?? (valid(data?.id)?data.id:0),data?.practice===true);
    field=f;
    const r=data?.run;
    if(!Number.isSafeInteger(r?.frames)||r.frames<1||r.frames>1e9||(!f.practice&&r.frames>=f.level.limit*60)||

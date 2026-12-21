@@ -30,7 +30,7 @@
       marks:Array.from({length:n},(_,i)=>Number.isInteger(g.marks?.[i])?g.marks[i]&63:0)};
   }
   try {
-    const old = JSON.parse(localStorage.getItem(key));
+    const old = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if (ids.includes(old?.current)) data.current=old.current;
     data.numbers=old?.numbers===true;
     for(const id of ids) {
@@ -43,7 +43,7 @@
     }
   } catch { /* A malformed save has no effect on the shared history. */ }
   function store() {
-    try {localStorage.setItem(key,JSON.stringify(data));} catch {noSave=true;}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));} catch {noSave=true;}
   }
   const won = () => game.guesses.at(-1)===game.answer;
   const over = () => won() || game.guesses.length>=spec.limit;
@@ -438,5 +438,5 @@
     if(!over())$('draft').children[game.slot].focus({preventScroll:true});
   });
   window.addEventListener('boopland:languagechange',()=>{update();if(dialog.open)draw();});
-  start(data.current);
+  start(window.BooplandFeed ? 'p' + window.BooplandFeed.pick(E.count) : data.current);
 })();

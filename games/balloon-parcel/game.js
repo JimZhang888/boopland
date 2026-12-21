@@ -17,7 +17,7 @@ const key='boopland:balloon-parcel:1',dialog=$('dialog'), content=$('#content');
 let records=[],volatile=false;
 function read(){
   try{
-    const data=JSON.parse(localStorage.getItem(key)||'[]');
+    const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'[]');
     if(!Array.isArray(data))return [];
     const arr=[];
     for(const r of data.slice(0,24)){
@@ -38,7 +38,7 @@ function save(){
   const copy=records.slice();
   copy[s.l.index]={stars:s.stars,letter:s.letter};
   merge(copy);
-  try{localStorage.setItem(key,JSON.stringify(records));}catch{volatile=true;}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(records));}catch{volatile=true;}
 }
 let s,live=false,ready=false,mode='',prevMode='',timer=0,clock=0,acc=0,last=0,raf=0;
 function stats(){
@@ -138,7 +138,7 @@ function panel(name){
       const r=records[i];
       const title=node(b,'b',String(i+1));
       if(r?.letter)title.insertAdjacentHTML('beforeend',svg('mail'));
-      if(i>records.length){b.disabled=true;b.insertAdjacentHTML('beforeend',svg('lock'));}
+      if(!window.BooplandFeed && i>records.length){b.disabled=true;b.insertAdjacentHTML('beforeend',svg('lock'));}
       else{
         node(b,'small','★'.repeat(r?.stars||0)+'☆'.repeat(3-(r?.stars||0)));
         b.onclick=()=>choose(i);
@@ -236,7 +236,7 @@ window.addEventListener('pagehide',sleep);
 window.addEventListener('blur',sleep);
 matchMedia('(orientation: portrait)').addEventListener('change',sleep);
 new ResizeObserver(()=>{art.size();draw()}).observe($('#zone'));
-choose(Math.min(records.length,23));
+choose(window.BooplandFeed?.pick(A.routes.length) ?? Math.min(records.length,23));
 const started=art.ready.then(()=>{ready=true;art.size();draw();animate()});
 window.BooplandLoader?.waitFor(started);
 })();

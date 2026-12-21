@@ -67,13 +67,13 @@ function render(){
 let game,encore=0,record=0,records={},muted=false,sound,last=0,fx=[],label=null,headline='',lastGame=0;
 const storageKey='boopland-paper-circus-v1';
 try {
-  const data=JSON.parse(localStorage.getItem(storageKey));
+  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
   if(data?.records&&typeof data.records==='object')records=data.records;
   muted=!!data?.muted;
   if(Number.isSafeInteger(data?.record))record=data.record;
 }catch{}
 function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify({records,muted,record}))}catch{}
+  try{(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({records,muted,record}))}catch{}
 }
 function unlock(){
   if(muted)return;
@@ -323,8 +323,10 @@ function start(n,round=0){
   unlock();chime([392,523,659]);
   switchTo('play');
 }
-function openLevel(i){const pos=Show.order.indexOf(i);return pos<4||!!records[Show.order[pos-4]]}
+function openLevel(i){const pos=Show.order.indexOf(i);return !!window.BooplandFeed || pos<4||!!records[Show.order[pos-4]]}
+const feedLevel = window.BooplandFeed?.pick(Show.order.length);
 function nextLevel(){
+  if (feedLevel !== undefined && !Object.keys(records).length) return Show.order[feedLevel];
   for(const i of Show.order)if(!records[i]&&openLevel(i))return i;
   return 0;
 }

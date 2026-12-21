@@ -6,10 +6,11 @@
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   let save,canSave=true;
   try {
-    const raw=JSON.parse(localStorage.getItem(key));
+    const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     save=P.clean(raw);
-    if(!raw)save.classic=CatStealth.cleanSave(JSON.parse(localStorage.getItem('boopland-cat-stealth-v1'))).unlocked>0;
+    if(!raw)save.classic=CatStealth.cleanSave(JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem('boopland-cat-stealth-v1'))).unlocked>0;
   } catch {save=P.clean()}
+  if (window.BooplandFeed) save.index = save.unlocked = window.BooplandFeed.pick(rooms.length);
   let index=save.index, level=rooms[index], path=save.path, frames=P.replay(level,path);
   let aim=false, showRoutes=true, hint='', notice='', frame=0, kind='', recording=null, timer=0;
   const active=()=>recording?recording.frames[recording.pos]:frames.at(-1);
@@ -30,7 +31,7 @@
       save.unlocked=Math.max(save.unlocked,Math.min(index+1,rooms.length-1));
       save.index=Math.min(index+1,rooms.length-1);save.path='';
     }
-    try {localStorage.setItem(key,JSON.stringify(save));canSave=true}catch{canSave=false}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(save));canSave=true}catch{canSave=false}
   }
   function draw(t=1,from=null,action='') {
     if(!grid.width||$('rooms').hidden)return;
@@ -221,7 +222,7 @@
       para(won?index===23?t('allDone',{stars:total()}):t('wonNote'):t('miss'),'lead');
       if(won){
         para((s.yarn?'✓ ':'○ ')+t('wool')+'   ·   '+(s.turn<=level.par?'✓ ':'○ ')+t('steps')+' '+s.turn+'/'+level.par);
-        para(t(canSave?'saved':'noSave'));
+        para((window.BooplandFeed?.saveNote ?? t(canSave?'saved':'noSave')));
       }
       option(won?index===23?'levels':'next':'undo',()=>won?index===23?open('levels'):load(index+1):undo(),true);
       option('restart',()=>load(index));option('replay',()=>watch(path));

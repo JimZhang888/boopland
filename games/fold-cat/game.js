@@ -8,11 +8,11 @@
   const storage = 'boopland-fold-cat-', records = 'folds-v2', album = 'friends-v3', bookmark = 'bookmark-v3';
   let volatile = false;
   function read(key) {
-    try { return JSON.parse(localStorage.getItem(storage+key)); }
+    try { return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage+key)); }
     catch (e) { if (!(e instanceof SyntaxError)) volatile = true; return null; }
   }
   function save(key,value) {
-    try { localStorage.setItem(storage+key,JSON.stringify(value)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storage+key,JSON.stringify(value)); }
     catch { volatile = true; }
   }
   const par = pages.map(p => [false,true].map(goal=>P.solve(p,P.enter(p).at(-1),goal).length));
@@ -318,7 +318,7 @@
       pages.forEach((_,n)=>{
         const b=document.createElement('button');
         b.className='page-pick';
-        b.disabled=n>lastOpen();
+        b.disabled=!window.BooplandFeed && n>lastOpen();
         const linked=best[n]!=null, marks=(best[n]===par[n][0]?'★':'')+(found[n]===par[n][1]?'★':'');
         b.innerHTML=(found[n]?cats.stamp(n):'<span class="unknown">'+(b.disabled?'–':linked?'✓':'?')+'</span>')+'<span>'+(n+1)+marks+'</span>';
         b.title=tr('p'+(n+1))+' · '+tr('home')+' '+(best[n]||'–')+' / '+par[n][0]+' · '+tr('friend')+' '+(found[n]||'–')+' / '+par[n][1]+(found[n]?' · '+cats.names[n]:'');
@@ -395,5 +395,5 @@
   const saved=read(bookmark);
   if(saved && Number.isInteger(saved.index) && saved.index>=0 && saved.index<=lastOpen() &&
     Array.isArray(saved.moves) && saved.moves.length<=4096 && typeof saved.rescue==='boolean') start(saved.index,saved.moves,saved.rescue);
-  else start(lastOpen());
+  else start(window.BooplandFeed?.pick(pages.length) ?? lastOpen());
 })();

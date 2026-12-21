@@ -442,5 +442,5 @@
     if($('picker').open)picker();
     if($('journal').open)journal();
   });
-  load(book.active);
+  load(window.BooplandFeed ? 'L'+order[window.BooplandFeed.pick(order.length)] : book.active);
 })();

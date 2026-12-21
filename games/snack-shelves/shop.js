@@ -52,20 +52,20 @@
 
   const storageKey = 'boopland.snack-shelves.1';
   let data;
-  try { data = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+  try { data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); } catch {}
   if (!data || !Array.isArray(data.best) || !Number.isInteger(data.level) ||
       !Levels[data.level] || !Array.isArray(data.log)) data={level:0,best:[],log:[],sound:true};
   let state, history, par, route, picked, hint, pointer, page, modal, winTimer, messageTimer, preview, audio;
   const slot = index => board.querySelector('[data-pos="'+index+'"]');
   const done = () => state.packed===state.total;
-  const frontier = () => Math.min(data.best.findIndex(x=>!x)<0?data.best.length:data.best.findIndex(x=>!x),47);
+  const frontier = () => window.BooplandFeed ? Levels.length - 1 : Math.min(data.best.findIndex(x=>!x)<0?data.best.length:data.best.findIndex(x=>!x),47);
   const score = (n,target) => n<=target?3:n<=target+2?2:1;
   const pars = new Map();
   function target(i) {
     if (!pars.has(i)) pars.set(i,Sort.solve(Sort.start(Levels[i])).length);
     return pars.get(i);
   }
-  const save=()=>{ try {localStorage.setItem(storageKey,JSON.stringify(data));}catch{} };
+  const save=()=>{ try {(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(data));}catch{} };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function sound(notes) {
     if (!data.sound || document.hidden) return;
@@ -456,6 +456,6 @@
     if(e.key==='Escape'){clearPointer();picked=null;hint=null;mark();message();}
     if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo();}
   });
-  load(data.level,true);
+  load(window.BooplandFeed?.pick(Levels.length) ?? data.level,true);
   new ResizeObserver(()=>{clearPointer();resize();}).observe(stage);
 })();

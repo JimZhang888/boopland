@@ -33,7 +33,7 @@
   const countOK = n => Number.isSafeInteger(n) && n >= 0 && n < 1e8;
   function readProgress() {
     let data;
-    try { data = JSON.parse(localStorage.getItem(STORAGE)); }
+    try { data = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(STORAGE)); }
     catch (e) { storageOK = e.name === 'SyntaxError'; }
     if (!data || typeof data !== 'object') return;
     function accept(l,s) {
@@ -61,7 +61,7 @@
   function save() {
     drafts[level.id] = snapshot();
     try {
-      localStorage.setItem(STORAGE,JSON.stringify({ level:levelIndex, ...(drafts[levelIndex+1] || {}),
+      (window.BooplandFeed?.storage ?? localStorage).setItem(STORAGE,JSON.stringify({ level:levelIndex, ...(drafts[levelIndex+1] || {}),
         completed, drafts, solo, daily:inDaily, date:today.date, dailyBest }));
       storageOK = true;
     } catch { storageOK = false; }
@@ -577,5 +577,5 @@
   window.addEventListener('blur',cancelDrag);
   window.addEventListener('pagehide',suspend);
   new ResizeObserver(()=>{if(drag)cancelDrag();requestRender();}).observe($('board-space'));
-  readProgress();loadLevel(inDaily?-1:levelIndex,saved);
+  readProgress();loadLevel(window.BooplandFeed?.pick(E.levels.length) ?? (inDaily?-1:levelIndex),saved);
 })();

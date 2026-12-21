@@ -172,6 +172,7 @@
     return true;
   }
   function unlocked(progress) {
+    if (progress.freeChoice) return progress.stars.length - 1;
     const first = progress.stars.indexOf(0);
     return first < 0 ? progress.stars.length - 1 : first;
   }

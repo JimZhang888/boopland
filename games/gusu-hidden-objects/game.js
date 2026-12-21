@@ -43,11 +43,11 @@
     for(const k of ['found','wrong','opened'])run[k]=[...state[k]];
     journal.runs[page]=run;
     if(complete())journal.best[page]=Math.max(stamp(),journal.best[page]||0);
-    try{localStorage.setItem(key,JSON.stringify({...journal,page}));}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({...journal,page}));}catch{}
   }
   function restore(){
     try{
-      const raw=JSON.parse(localStorage.getItem(key));
+      const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
       if(raw&&typeof raw.runs==='object'&&raw.runs){
         page=goodPage(raw.page);
         for(let n=-3;n<=24;n++){
@@ -56,7 +56,7 @@
         }
         journal.free=integer(raw.free,0,1e9);
       }else{
-        const old=JSON.parse(localStorage.getItem('boopland-gusu-progress-v2'));
+        const old=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem('boopland-gusu-progress-v2'));
         if(Array.isArray(old?.found))journal.runs[0]=old;
       }
     }catch{}
@@ -513,7 +513,7 @@
   $('dismiss').onclick=closeSheet;
   new ResizeObserver(()=>{cancelGesture();frame()}).observe(viewport);
   window.addEventListener('boopland:languagechange',()=>{hideNotice();refresh()});
-  restore();enter(page);
+  restore();enter(window.BooplandFeed ? window.BooplandFeed.pick(24) + 1 : page);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();saveProgress()}});
   window.addEventListener('pagehide',saveProgress);
 })();

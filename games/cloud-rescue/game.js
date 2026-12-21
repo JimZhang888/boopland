@@ -6,7 +6,7 @@ const t=(key,n)=>BooplandI18n.t('cloud-rescue.'+key,{n})
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const key='boopland.cloud-rescue.v1'
 let data
-try{data=JSON.parse(localStorage.getItem(key))}catch{}
+try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
 const scores=levels.map(()=>null)
 if(data?.scores)mergeProgress(JSON.stringify(data))
 function unlocked(){
@@ -24,13 +24,13 @@ function mergeProgress(value){
     scores[i]={stars:Math.max(old?.stars||0,row.stars),best:Math.min(old?.best??Infinity,row.best)}
   })
 }
-window.addEventListener('storage',e=>{
+if (!window.BooplandFeed) window.addEventListener('storage',e=>{
   if(e.key===key){mergeProgress(e.newValue);if(panel==='levels')modal()}
 })
 function save(){
   try{
-    mergeProgress(localStorage.getItem(key))
-    localStorage.setItem(key,JSON.stringify({scores,sound,last:level.i}))
+    mergeProgress((window.BooplandFeed?.storage ?? localStorage).getItem(key))
+    (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({scores,sound,last:level.i}))
   }catch{}
 }
 function wake(){
@@ -120,7 +120,7 @@ function modal(){
     const grid=node('div',null,'grid')
     levels.forEach((l,i)=>{
       const el=node('button',i+1,i===level.i?'active':'',grid)
-      el.disabled=i>unlocked()
+      el.disabled=!window.BooplandFeed && i>unlocked()
       const count=scores[i]?.stars||0
       const mini=node('span','★'.repeat(count),'mini',el)
       node('span','★'.repeat(3-count),'dim',mini)
@@ -612,7 +612,7 @@ function frame(now){
   requestAnimationFrame(frame)
 }
 size()
-begin(Number.isInteger(data?.last)?clamp(data.last,0,unlocked()):unlocked())
+begin(window.BooplandFeed?.pick(levels.length) ?? (Number.isInteger(data?.last)?clamp(data.last,0,unlocked()):unlocked()))
 new ResizeObserver(()=>{size();render()}).observe(main)
 requestAnimationFrame(frame)
 })()

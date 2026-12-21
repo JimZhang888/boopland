@@ -4,7 +4,7 @@ const fs=require('node:fs'), path=require('node:path'), {spawn}=require('node:ch
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const http=require('node:http');
-const base=__dirname, output=path.join(base,'verification'), key='boopland-maze-muncher-v1';
+const base=__dirname, output=process.env.MAZE_OUTPUT||path.join(base,'verification'), key='boopland-maze-muncher-v1';
 const candidates=[process.env.MAZE_CHROME,'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe','C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe','/usr/bin/chromium','/usr/bin/google-chrome'].filter(Boolean);
 const executable=candidates.find(p=>fs.existsSync(p));
 if(!executable)throw Error('Set MAZE_CHROME to a Chromium executable. Browser tests were not run.');
@@ -24,6 +24,16 @@ async function loadFixture(raw){const script=await send('Page.addScriptToEvaluat
 async function click(selector){const p=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,disabled:e.disabled};})()`);assert.ok(!p.disabled,selector+' is enabled');await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:p.x,y:p.y});await send('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',clickCount:1});await sleep(35);}
 async function press(key){await send('Input.dispatchKeyEvent',{type:'keyDown',key});await send('Input.dispatchKeyEvent',{type:'keyUp',key});await sleep(25);}
 async function state(){return evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(key)}))`);}
+async function waitForLayout(){await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');}
+async function boardPoint(col,row){
+  const rect=await evaluate('document.getElementById("board").getBoundingClientRect().toJSON()');
+  return {x:rect.x+rect.width*(col+.5)/23,y:rect.y+rect.height*(row+.5)/23};
+}
+async function tapBoard(col,row,end='touchEnd'){
+  const point=await boardPoint(col,row);
+  await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,id:1}]});
+  await send('Input.dispatchTouchEvent',{type:end,touchPoints:[]});
+}
 async function layout(){return evaluate(`(()=>{const selectors=['.back','#help','#pause','#board','#route','[data-dir="left"]','[data-dir="right"]','.hud'];return {width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,rects:selectors.map(selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {selector,x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};}),title:document.title,lang:document.documentElement.lang,back:document.querySelector('.back').href,dialog:document.querySelector('.paper-card').getBoundingClientRect().toJSON()};})()`);}
 async function screenshot(name){const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(output,name+'.png'),Buffer.from(r.data,'base64'));}
 let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages:[],errors:[]};
@@ -69,7 +79,7 @@ let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages
     await evaluate('BooplandI18n.setLanguage("zh-CN",false)');
     for(const [name,width,height] of [['desktop',1280,720],['portrait',390,844],['landscape',568,320]]){
       await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<900});
-      await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+      await waitForLayout();
       await click('#primary');await sleep(80);
       check(await evaluate('document.body.dataset.view==="playing" && document.querySelector("#board").checkVisibility({visibilityProperty:true})'),name+' screenshot shows playable board');
       await screenshot(name);await press('p');
@@ -84,7 +94,32 @@ let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages
     await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+50,y,id:1}]});
     await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await press('p');after=await state();
     check(after.queued==='right'||after.player.dir==='right','real touch swipe queues a right turn');
+    check(!after.destination,'releasing a swipe does not set a destination');
+    const engine=require('./engine.js'),tapGame=engine.createGame(42);
+    tapGame.player.dir='down'; // Face a wall so the first tap starts at the spawn.
+    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
+    await loadFixture(engine.serialize(tapGame));await click('#primary');
+    await tapBoard(21,1);await sleep(100);await screenshot('tap-route');
+    await tapBoard(1,1,'touchCancel');await press('p');after=await state();
+    check(after.destination?.x===21&&after.destination.y===1,'high-DPI tap targets the star and canceled touch leaves it alone');
+    await click('#primary');
+    await tapBoard(13,18.35); // Just above the turn at (13,19), on its wall.
+    await until(()=>evaluate('Number(document.getElementById("beans").textContent)<='+ (tapGame.remaining-4)));
+    await sleep(350);await press('p');after=await state();
+    check(after.destination?.x===13&&after.destination.y===19,'wall tap retargets to the nearest passage');
+    check(after.player.x===13&&after.player.y===19&&!after.player.to&&after.score===40,'tap turns a corner, eats four beans and stops');
     await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+    await send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
+    await waitForLayout();
+    await click('#primary');
+    const point=await boardPoint(1,21);
+    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1});
+    await press('p');after=await state();
+    check(after.destination?.x===1&&after.destination.y===21,'mouse click targets a board cell after resize');
+    await click('#primary');await press('ArrowLeft');await press('p');
+    check(!(await state()).destination,'keyboard takes over from auto-walk');
+    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await waitForLayout();
     await click('#help');check(await evaluate('document.querySelectorAll(".instructions section").length===6'),'help shows all six rule sections');await screenshot('help');await click('#primary');
     check(await evaluate('document.getElementById("dialog-title").textContent.includes("书签")'),'help returns to paused game');
     await click('#help');await click('#help');check(await evaluate('!document.querySelector(".instructions")'),'help can close from the fixed top button without scrolling');

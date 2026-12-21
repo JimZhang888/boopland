@@ -48,7 +48,7 @@ let data={id:'0',order:0,drafts:{},best:{},gallery:[]};
 function good(d){return D.valid(d)&&[...d.ties,...d.drops].every(p=>D.inside(d.fold,p.x,p.y))}
 const known=k=>k==='free'||/^([0-9]|[12][0-9]|3[0-5]|d[1-9]\d{0,6})$/.test(k);
 try{
- const raw=JSON.parse(localStorage.getItem(key));
+ const raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
  if(raw&&typeof raw==='object'){
    if(typeof raw.id==='string'&&known(raw.id))data.id=raw.id;
    if(Number.isInteger(raw.order)&&raw.order>=0&&raw.order<36)data.order=raw.order;
@@ -68,7 +68,7 @@ function persist(){
  data.drafts[data.id]={d,snap,hints,revealed,tool,color,scale};
  const dates=Object.keys(data.drafts).filter(k=>k.startsWith('d')&&k!==data.id).sort((a,b)=>+b.slice(1)-a.slice(1));
  for(const k of dates.slice(14))delete data.drafts[k];
- try{localStorage.setItem(key,JSON.stringify(data))}catch{toast(t('fault'))}
+ try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{toast(t('fault'))}
 }
 function load(id){
  dialog.close();modal=null;
@@ -618,5 +618,5 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('boopland:languagechange',()=>{refresh();if(dialog.open&&modal)show(...modal)});
 window.addEventListener('pagehide',persist);
-load(data.id);new ResizeObserver(resize).observe($('#mat'));
+load(window.BooplandFeed ? String(window.BooplandFeed.pick(36)) : data.id);new ResizeObserver(resize).observe($('#mat'));
 })();

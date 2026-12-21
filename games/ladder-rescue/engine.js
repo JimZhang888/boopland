@@ -33,7 +33,10 @@
     const m = mode(s, p, ignoreHoles), next = { x: p.x, y: p.y };
     if (m === 'fall') { if (open(s, p.x, p.y + 1, ignoreHoles)) next.y++; return next; }
     if (m === 'hole') {
-      if (action === 'up' && open(s, p.x, p.y - 1, ignoreHoles)) next.y--;
+      if (action === 'up' && open(s, p.x, p.y - 1, ignoreHoles)) {
+        next.y--;
+        next.climbGrace = 4;
+      }
       return next;
     }
     if ((action === 'left' || action === 'right') && open(s, p.x + (action === 'left' ? -1 : 1), p.y, ignoreHoles)) next.x += action === 'left' ? -1 : 1;
@@ -54,7 +57,9 @@
     return { ...s, player: { climbGrace: 0, ...s.player }, guards: s.guards.map(g => ({ ...g, home: { ...g.home } })), holes: s.holes.map(h => ({ ...h })), gold: [...s.gold], event: '' };
   }
   function route(s, from, target, ignoreHoles = false) {
-    const queue = [{ x: from.x, y: from.y, parent: -1, action: '' }], seen = new Set([key(from.x, from.y)]);
+    // After climbing out, the player can step sideways on the lip that normally causes a fall.
+    const nodeKey = p => key(p.x,p.y) + (p.climbGrace ? '+' : '');
+    const queue = [{ x: from.x, y: from.y, climbGrace:from.climbGrace, parent: -1, action: '' }], seen = new Set([nodeKey(from)]);
     for (let i = 0; i < queue.length; i++) {
       const cur = queue[i];
       if (same(cur, target)) {
@@ -62,8 +67,9 @@
         while (queue[cursor].parent >= 0) { path.push(queue[cursor].action); cursor = queue[cursor].parent; }
         return path.reverse();
       }
-      for (const a of ['left', 'right', 'up', 'down', 'wait']) {
-        const n = destination(s, cur, a, ignoreHoles), k = key(n.x, n.y);
+      const actions = mode(s,cur,ignoreHoles)==='fall' ? ['wait'] : ['left','right','up','down'];
+      for (const a of actions) {
+        const n = destination(s, cur, a, ignoreHoles), k = nodeKey(n);
         if (!seen.has(k)) { seen.add(k); queue.push({ ...n, parent: i, action: a }); }
       }
     }
@@ -145,11 +151,9 @@
       } else {
         const p = destination(s, s.player, action);
         if (!same(p, s.player)) {
-          const climbingOut = mode(s, s.player) === 'hole' && action === 'up';
           const floor = tile(s,p.x,p.y+1);
           Object.assign(s.player, p);
           s.player.cooldown = floor === 'M' ? 4 : floor === 'F' ? 1 : PLAYER_PERIOD;
-          if (climbingOut) s.player.climbGrace = 4;
         }
       }
     }

@@ -17,9 +17,9 @@
   function read(){
     let data={},legacy=0;
     try {
-      const raw=localStorage.getItem(oldKey);
+      const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(oldKey);
       if(/^\d+$/.test(raw))legacy=number(Number(raw));
-      try { data=JSON.parse(localStorage.getItem(storeKey))||{}; } catch { /* discard broken JSON */ }
+      try { data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey))||{}; } catch { /* discard broken JSON */ }
     } catch {temporary=true}
     const classic=safe(data.classic);
     classic.score=Math.max(legacy,classic.score);
@@ -36,11 +36,11 @@
     r.streak=Math.max(act.longest,r.streak);
     r.stars=Math.max(act.stars,r.stars);
     try {
-      localStorage.setItem(storeKey,JSON.stringify(book));
-      if(book.classic.score) localStorage.setItem(oldKey,String(book.classic.score));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(storeKey,JSON.stringify(book));
+      if(book.classic.score) (window.BooplandFeed?.storage ?? localStorage).setItem(oldKey,String(book.classic.score));
     } catch {temporary=true}
   }
-  let mode='challenge', free='classic', index=Math.max(0,book.acts.findIndex(r=>!r.stars));
+  let mode='challenge', free='classic', index=window.BooplandFeed?.pick(Act.acts.length) ?? Math.max(0,book.acts.findIndex(r=>!r.stars));
   let state='ready', previous='', speed=0, act=null, tick=null, last=null;
   let layout,sprites=[],hands=[],toast='',toastUntil=0,feedback=[null,null];
   const record=()=>mode==='free'?book[free]:book.acts[index];

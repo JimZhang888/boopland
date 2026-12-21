@@ -11,7 +11,7 @@
   function load(key) {
     if (memory.has(key)) return memory.get(key);
     try {
-      const raw = localStorage.getItem(prefix + key);
+      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(prefix + key);
       if (raw !== null) return JSON.parse(raw);
     } catch { /* A private session can still use the current puzzle book. */ }
     return memory.get(key);
@@ -19,7 +19,7 @@
   function save(key, value) {
     const encoded = JSON.stringify(value);
     memory.set(key, JSON.parse(encoded));
-    try { localStorage.setItem(prefix + key, encoded); } catch { temporary = true; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(prefix + key, encoded); } catch { temporary = true; }
   }
 
   const today = () => {
@@ -47,7 +47,7 @@
     return validTime(value) ? value : null;
   };
   const validTime = v => Number.isFinite(v) && v >= 0 && v < 864000000;
-  const unlocked = () => puzzles.some(p => p.group === 'intro' && bestOf(p) !== null);
+  const unlocked = () => !!window.BooplandFeed || puzzles.some(p => p.group === 'intro' && bestOf(p) !== null);
   const format = ms => {
     const s = Math.floor(ms / 1000);
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
@@ -810,7 +810,7 @@
       selectCell(target, true);
     }
   });
-  const saved = resolve(load('current'));
+  const saved = window.BooplandFeed ? puzzles[window.BooplandFeed.pick(puzzles.length)] : resolve(load('current'));
   if (!openPuzzle(saved)) openPuzzle(puzzles[0]);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { stopClock(); keep(); } else resumeClock();

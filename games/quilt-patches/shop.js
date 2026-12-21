@@ -13,7 +13,7 @@
   function load(){
     const book={mode:0,best:0,orders:Array(24).fill(0),games:{}};
     try{
-      const data=JSON.parse(localStorage.getItem(key));
+      const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
       if(Number.isSafeInteger(data?.best)&&data.best>0)book.best=data.best;
       if(Array.isArray(data?.orders)&&data.orders.length===24&&data.orders.every(n=>Number.isInteger(n)&&n>=0))book.orders=data.orders;
       for(let i=0;i<=24;i++){
@@ -25,7 +25,7 @@
     return book;
   }
   const book=load();
-  const save=()=>{try{localStorage.setItem(key,JSON.stringify(book))}catch{}};
+  const save=()=>{try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book))}catch{}};
   let game,s,phase,selected=-1,target=null,drag=null,modal='',statusTimer,winTimer,raf,base;
   function canvas(a,w,h=w,ratio=Math.min(devicePixelRatio,2.5)){
     const ww=Math.round(w*ratio),hh=Math.round(h*ratio);
@@ -411,6 +411,6 @@
   $('#reset').onclick=()=>['limit','won','lost'].includes(phase)?open(s.level,true):show('restart');
   $('#revert').onclick=undo;$('#trade').onclick=swap;$('#tip').onclick=giveHint;
   window.addEventListener('boopland:languagechange',()=>{update();if(modal)show(modal)});
-  open(book.mode);
+  open(window.BooplandFeed ? window.BooplandFeed.pick(book.orders.length) + 1 : book.mode);
   new ResizeObserver(()=>{abort();stopEffect();build();tray();render()}).observe($('main'));
 })();

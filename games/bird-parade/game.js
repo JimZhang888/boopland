@@ -28,7 +28,7 @@
   const boards=flocks.map((_,i)=>flock(i));
   function read(){
     let raw;
-    try{raw=JSON.parse(localStorage.getItem(storage))}catch{}
+    try{raw=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storage))}catch{}
     const data={level:0,open:0,best:[],moves:{},sound:raw?.sound!==false};
     if(!raw)return data;
     for(let i=0;i<boards.length;i++){
@@ -45,10 +45,10 @@
   }
   const data=read();
   function save(){
-    try{localStorage.setItem(storage,JSON.stringify(data))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(storage,JSON.stringify(data))}catch{}
   }
   // A second tab may have unlocked more levels while this one was hidden.
-  window.addEventListener('storage',event=>{
+  if (!window.BooplandFeed) window.addEventListener('storage',event=>{
     if(event.key!==storage||!event.newValue)return;
     const other=read();
     other.best.forEach((v,i)=>data.best[i]=Math.max(v,data.best[i]||0));
@@ -481,5 +481,6 @@
     press=hover=null;dirty=true;
     if(document.hidden)audio?.suspend().catch(()=>{})
   });
+  if (window.BooplandFeed) data.level = data.open = window.BooplandFeed.pick(boards.length);
   soundIcon();enter(data.level);requestAnimationFrame(loop)
 })();

@@ -1,19 +1,20 @@
 (() => {
   'use strict';
   const E=SlingshotPost, I=BooplandI18n, $=id=>document.getElementById(id), t=(key,values)=>I.t('slingPost.'+key,values);
+  if (window.BooplandFeed) delete $('save-note').dataset.i18n;
   const storageKey='boopland-slingshot-post-v1';
   let stored=null, persistent=true;
-  try { stored=JSON.parse(localStorage.getItem(storageKey)||'null'); } catch { persistent=false; }
-  let save=E.cleanSave(stored), game=new E.Game(save.current);
+  try { stored=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)||'null'); } catch { persistent=false; }
+  let save=E.cleanSave(stored), game=new E.Game(window.BooplandFeed?.pick(E.LEVELS.length) ?? save.current);
   const canvas=$('game'), scene=new SlingshotScene(canvas,$('stage'));
   let aim={angle:game.level.aim[0],power:game.level.aim[1]}, drag=null, hint='ready', hintValues={}, paused=false;
   let raf=0,lastTime=0,overlayKey='',sound=false,audio=null,dialogKind='help';
 
   function persist() {
     save.current=game.index;
-    try { localStorage.setItem(storageKey,JSON.stringify(save)); persistent=true; } catch { persistent=false; }
-    $('save-note').textContent=t(persistent?'saved':'unsaved');
-    $('save-note').dataset.i18n=persistent?'saved':'unsaved';
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(save)); persistent=true; } catch { persistent=false; }
+    $('save-note').textContent=window.BooplandFeed?.saveNote ?? t(persistent?'saved':'unsaved');
+    if (!window.BooplandFeed) $('save-note').dataset.i18n=persistent?'saved':'unsaved';
   }
   function beep(kind) {
     if(!sound||!audio||audio.state!=='running'||document.hidden) return;
@@ -105,7 +106,7 @@
     $('review').setAttribute('aria-pressed',String(!!replay));
     $('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));
     $('sound').setAttribute('aria-pressed',String(sound));$('mute-mark').hidden=sound;
-    $('save-note').textContent=t(persistent?'saved':'unsaved');
+    $('save-note').textContent=window.BooplandFeed?.saveNote ?? t(persistent?'saved':'unsaved');
     syncAim();syncTimeline();showOverlay();
   }
   function processEvents() {
@@ -199,7 +200,7 @@
     syncAim();updateUI();scene.draw(game,aim,false,0);
   }
   function loadLevel(index,fromMap=false) {
-    if(index<0||index>=save.unlocked)return;
+    if(index<0||index>=E.LEVELS.length||(!window.BooplandFeed && index>=save.unlocked))return;
     cancelDrag(false);paused=false;replay=null;
     if(fromMap && official){game=official.game;official=null;}
     game.reset(index);readReceipt();
@@ -223,7 +224,7 @@
     $('route-grid').replaceChildren();
     E.LEVELS.forEach((level,index)=>{
       const button=document.createElement('button');button.type='button';button.className='route-stop'+(index===game.index?' current':'');
-      button.disabled=index>=save.unlocked;
+      button.disabled=!window.BooplandFeed && index>=save.unlocked;
       button.setAttribute('aria-label',t('stopLabel',{number:index+1,name:t('level'+(index+1)),stars:save.best[index]})+(button.disabled?' · '+t('lockedStop'):''));
       if(index===game.index)button.setAttribute('aria-current','step');
       const number=document.createElement('b'),name=document.createElement('span'),stars=document.createElement('small');

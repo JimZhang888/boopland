@@ -8,7 +8,7 @@
   const main=$('main'), note=$('#note'), veil=$('#veil'), article=$('article');
   const store='boopland.picnic-bus.v1';
   let data;
-  try {data=JSON.parse(localStorage.getItem(store))} catch {}
+  try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store))} catch {}
   if (!data || !Number.isInteger(data.idx) || !trips[data.idx] || !Array.isArray(data.records)) {
     data={idx:0,records:[],audio:true};
   }
@@ -25,7 +25,7 @@
   const first=()=>!idx&&!actions.length&&!records[0];
   function save(){
     drafts[idx]={actions:actions.slice(),assisted};
-    try {localStorage.setItem(store,JSON.stringify({idx,records,drafts,audio:data.audio}))}catch{}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(store,JSON.stringify({idx,records,drafts,audio:data.audio}))}catch{}
   }
 
   let audio;
@@ -335,7 +335,7 @@
   window.addEventListener('boopland:languagechange',()=>{
     label();targets();if(modal)open(modal);
   });
-  load(data.idx,true);
+  load(window.BooplandFeed?.pick(trips.length) ?? data.idx,true);
   new ResizeObserver(resize).observe($('#stage'));
   motion.addEventListener('change',request);
 })();

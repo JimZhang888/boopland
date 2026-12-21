@@ -53,15 +53,15 @@
 
   const key='boopland.lantern-echo.v1';
   let saved;
-  try {saved=JSON.parse(localStorage.getItem(key))} catch {}
+  try {saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))} catch {}
   const data={
     earned:songs.map((_,i)=>[1,2].includes(saved?.earned?.[i])?saved.earned[i]:0),
     best:Number.isSafeInteger(saved?.best)&&saved.best>0?saved.best:0,
     slow:saved?.slow===true,sound:saved?.sound!==false
   };
-  const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{}};
+  const save=()=>{try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))}catch{}};
   const resume=()=>data.earned.includes(0)?data.earned.indexOf(0):songs.length-1;
-  let level=resume(), endless=false, round=0, record=false, guided=false, used=false;
+  let level=window.BooplandFeed?.pick(songs.length) ?? resume(), endless=false, round=0, record=false, guided=false, used=false;
   let order=[], route=[], rests=[], lamps=[], points=[], home, size, chapter, pos=0, state, current=-1, panel;
   let audio;
   function wake(){
@@ -371,7 +371,7 @@
       const grid=content.querySelector('.grid');
       songs.forEach((_,i)=>{
         const b=document.createElement('button');
-        b.disabled=i>resume();
+        b.disabled=!window.BooplandFeed && i>resume();
         b.setAttribute('aria-current',i===level&&!endless);
         b.setAttribute('aria-label',t('level',{n:i+1})+(data.earned[i]?' · '+t(data.earned[i]===2?'clean':'passed'):''));
         b.innerHTML=(i+1)+(data.earned[i]===2?flower:'');

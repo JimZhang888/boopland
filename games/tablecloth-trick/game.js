@@ -11,7 +11,7 @@
   let s, mode='ready', drag, checkpoint, history=[], mark=0, replay=0, playing=false;
   let scale,cx,cy,dpr,last=0,carry=0,ambient=0,painted=0,hold=0;
   function read() {
-    try {return JSON.parse(localStorage.getItem(key)) || {}} catch {return {}}
+    try {return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)) || {}} catch {return {}}
   }
   const data=read();
   const validScore=n=>Number.isInteger(n)&&n>=0&&n<=100?n:0;
@@ -24,10 +24,10 @@
       left:round.left, pulls:round.pulls, hits:round.hits, x:round.x,y:round.y,a:round.a,
       dishes:round.dishes.map(({x,y,drift,peak,spin,fall})=>[x,y,drift,peak,spin,fall])
     }:null;
-    try { localStorage.setItem(key,JSON.stringify({id:s.id,best,pending})) } catch {}
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({id:s.id,best,pending})) } catch {}
   }
   function restore() {
-    const id=Number.isInteger(data.id)&&data.id>=0&&data.id<count?data.id:0;
+    const id=window.BooplandFeed?.pick(count) ?? (Number.isInteger(data.id)&&data.id>=0&&data.id<count?data.id:0);
     const m=data.pending, state=T.create(id);
     if(!m || ![m.left,m.pulls,m.hits].every(Number.isSafeInteger) || m.left<1 || m.left>state.left ||
       m.pulls<1 || m.hits<0 || ![m.x,m.y,m.a].every(v=>Number.isFinite(v)&&Math.abs(v)<850) ||

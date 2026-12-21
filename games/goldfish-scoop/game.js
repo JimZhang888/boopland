@@ -4,7 +4,7 @@ const Goldfish=(()=>{
   const canvas=$('#pond'),modal=$('dialog'),icon=Paint.icon;
   const key='boopland:goldfish-scoop:1',valid=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
   const data={counts:Array(12).fill(0),stars:Array(9).fill(0),items:[]};
-  let g=Scoop.make(),tank=null,food=null,drag=null,pointer=null,panel='',page=0,storage=true,started=false;
+  let g=Scoop.make(window.BooplandFeed?.pick(Scoop.orders.length)),tank=null,food=null,drag=null,pointer=null,panel='',page=0,storage=true,started=false;
   let last=0,accum=0,lastMessage='',savedSecond=-1;
   const num=()=>data.counts.filter(Boolean).length;
   const name=i=>t('fish').split(',')[i];
@@ -17,12 +17,12 @@ const Goldfish=(()=>{
   function save(){
     const {level,pool,haul,wet,wear,spare,start,time,result,notice}=g;
     try{
-      localStorage.setItem(key,JSON.stringify({...data,tank:!!tank,round:{level,pool,haul,wet,wear,spare,start,time,result,notice}}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({...data,tank:!!tank,round:{level,pool,haul,wet,wear,spare,start,time,result,notice}}));
     }catch{storage=false}
   }
   function read(){
     let v;
-    try{v=localStorage.getItem(key)}catch{storage=false}
+    try{v=(window.BooplandFeed?.storage ?? localStorage).getItem(key)}catch{storage=false}
     try{v=JSON.parse(v)}catch{return}
     if(!v||typeof v!=='object')return;
     data.counts=data.counts.map((_,i)=>valid(v.counts?.[i],1000000)?v.counts[i]:0);

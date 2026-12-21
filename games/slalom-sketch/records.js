@@ -4,10 +4,10 @@
   const prefix='boopland-slalom-sketch-',cache=new Map();
   let temporary=false;
   function read(key){
-    try{return localStorage.getItem(prefix+key);}catch{temporary=true;return null;}
+    try{return (window.BooplandFeed?.storage ?? localStorage).getItem(prefix+key);}catch{temporary=true;return null;}
   }
   function write(key,value){
-    try{localStorage.setItem(prefix+key,JSON.stringify(value));}catch{temporary=true;}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(prefix+key,JSON.stringify(value));}catch{temporary=true;}
   }
   function json(key){
     const raw=read(key);

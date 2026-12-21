@@ -233,6 +233,16 @@
     return {size,x:-size*.58,y:-size*.58,w:(s.width-1.16)*size,h:(s.height-1.16)*size};
   }
 
+  function drawWalk(c,width,start,walk){
+    if(!walk.length)return;
+    const center=k=>[(k%width+.5)*CELL,(Math.floor(k/width)+.5)*CELL];
+    c.save();c.lineWidth=3.6;c.strokeStyle='#235d54';
+    c.beginPath();c.moveTo(...center(start));
+    for(const p of walk)c.lineTo(...center(p.cell));
+    c.setLineDash([6,8]);c.stroke();c.setLineDash([]);
+    c.beginPath();c.arc(...center(walk.at(-1).cell),CELL*.42,0,2*Math.PI);c.stroke();
+    c.restore();
+  }
   class Scene {
     jump(from,to){
       this.previous=from;if(!from)this.face=1;
@@ -245,7 +255,7 @@
       if(col<0||col>=s.width||row<0||row>=s.height)return -1;
       return row*s.width+col;
     }
-    drawTrail(s,dt,film){
+    drawTrail(s,dt,film,walk=[]){
       const c=this.ctx,l=layout(s);
       this.age=Math.min(1,(this.age??1)+dt*2);
       this.tick=(this.tick||0)+(this.reduced?0:dt);
@@ -292,6 +302,7 @@
       if(s.wave&&(this.age<1||film)){
         for(const k of s.wave.hits)ripple(c,x(k),y(k),Math.min(.8,this.age));
       }
+      drawWalk(c,s.width,s.fox,walk);
       const f=s.fox,prev=this.age<1&&this.previous?this.previous.fox:f;
       const u=1-Math.pow(1-Math.min(1,this.age*3),2);
       const px=x(prev)+(x(f)-x(prev))*u,py=y(prev)+(y(f)-y(prev))*u;
@@ -334,7 +345,7 @@
     effect(event){if(this.reduced)return;const colors=event.type==='crate'?['#b79b6c','#dec799','#a8b68f']:['#c5a35b','#eed7a1','#a8b98d'];
       const count=event.type==='explode'?10:event.type==='crate'?6:0;
       for(let i=0;i<count;i++)this.particles.push({x:(event.x+.5)*CELL,y:(event.y+.5)*CELL,vx:Math.cos(i*2.4)*70,vy:Math.sin(i*2.4)*70-20,life:.5,max:.5,color:colors[i%colors.length]});}
-    draw(s,dt){
+    draw(s,dt,walk=[]){
       this.terrain(s);const c=this.ctx;c.setTransform(this.canvas.width/W,0,0,this.canvas.height/H,0,0);c.clearRect(0,0,W,H);c.lineJoin='round';c.lineCap='round';c.drawImage(this.base,0,0);
 
       const key=s.bombs.map(b=>b.id).join('/');
@@ -354,6 +365,7 @@
         if(!s.actors.some(a=>{const p=E.position(a);return a.alive&&Math.abs(p.x-b.x)+Math.abs(p.y-b.y)<.55;}))berry(c,0,0,Math.max(1,Math.ceil(left)),b.ownerId!==0);c.restore();
       }
       for(const f of s.flames)ripple(c,(f.x+.5)*CELL,(f.y+.5)*CELL,1-(f.until-s.time)/E.FLAME);
+      drawWalk(c,E.WIDTH,E.key(s.actors[0].x,s.actors[0].y),walk);
       for(const a of [...s.actors].sort((a,b)=>Number(!a.id)-Number(!b.id)||E.position(a).y-E.position(b).y)){
         if(!a.alive)continue;
         animal(c,a,s.time,this.reduced);

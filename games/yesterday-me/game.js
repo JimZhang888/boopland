@@ -11,7 +11,7 @@
   const progress = {level:0,completed:[],leaves:[],best:{},drafts:{}};
   let storageOK = true;
   try {
-    const raw=localStorage.getItem(storageKey);
+    const raw=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey);
     const saved=raw && raw.length<=1000000 && JSON.parse(raw);
     if (saved && typeof saved==='object') {
       if(valid(saved.level)) progress.level=saved.level;
@@ -24,6 +24,7 @@
     }
   } catch { /* Storage is optional. */ }
   function openPage(index) { return readTapes(index,progress.drafts[index]) || new Game(index); }
+  if (window.BooplandFeed) progress.level = window.BooplandFeed.pick(LEVELS.length);
   let game=openPage(progress.level), paused=false, modal='', lastPhase='', toastKey='', toastUntil=0;
   let held=game.phase==='running', improved=false, hintStage=0, preview=null, lastCheckpoint=0;
   let lastTime=0, accumulator=0, frameId=0, lastClock='', memorySignature='', pendingInput=0;
@@ -35,7 +36,7 @@
     if (game.phase==='won' || (!game.frame && !game.memories.length)) delete progress.drafts[i];
     else progress.drafts[i]=[...game.memories, ['fell','timeout'].includes(game.phase)?[]:game.track.slice()];
     lastCheckpoint=game.frame;
-    try { localStorage.setItem(storageKey,JSON.stringify(progress)); storageOK=true; } catch { storageOK=false; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(progress)); storageOK=true; } catch { storageOK=false; }
   }
   const seq=()=>[...(game.level.order||'')].join('→');
   function task() {

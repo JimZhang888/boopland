@@ -18,7 +18,7 @@
   const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max?n:0;
   function read(){
     let o;
-    try{o=JSON.parse(localStorage.getItem(key))}catch{}
+    try{o=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))}catch{}
     if(!o||o.v!==1)o={};
     const badges=[];
     for(let i=0;i<24;i++){
@@ -32,6 +32,8 @@
       level:int(o.level,Math.min(23,badges.length)),site:[-1,0,1,2].includes(o.site)?o.site:-1};
   }
   const save=read();
+  if (window.BooplandFeed) save.level = window.BooplandFeed.pick(levels.length);
+  const earned = () => save.badges.filter(Boolean).length;
   function write(){
     const other=read();
     other.badges.forEach((b,i)=>save.badges[i]=Math.max(save.badges[i]||0,b));
@@ -39,11 +41,11 @@
       save.best[i].d=Math.max(b.d,save.best[i].d);
       save.best[i].n=Math.max(b.n,save.best[i].n);
     });
-    try{localStorage.setItem(key,JSON.stringify(save))}catch{}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(save))}catch{}
   }
   let level, state, panel='', tip='', artReady=false, tick=0, raf=0, last=0;
   const playingFree=()=>save.site>=0;
-  const unlocked=i=>save.badges.length>=stones[i].unlock;
+  const unlocked=i=>earned()>=stones[i].unlock;
   const meters=d=>(Math.floor(d*10)/10).toFixed(1)+' m';
   const counts=(n,d)=>(n===1?t('once'):t('skips',{n}))+'  ·  '+meters(d);
   function reset(keep=false){
@@ -54,7 +56,7 @@
     Lake.resize(level);hud();redraw();
   }
   function switchTo(i,site=-1){
-    if(i>save.badges.length||i>=levels.length)return;
+    if((!window.BooplandFeed && i>save.badges.length)||i>=levels.length)return;
     save.level=i;save.site=site;
     write();close();reset();
   }
@@ -159,9 +161,9 @@
       const b=save.best[save.site],d=Math.floor(r.range*100);
       state.record=r.n>b.n||d>b.d;b.n=Math.max(r.n,b.n);b.d=Math.max(d,b.d);
     }else if(r.win){
-      const n=save.badges.length;
+      const n=earned();
       save.badges[save.level]=Math.max(save.badges[save.level]||0,r.gold?2:1);
-      if(save.badges.length>n)state.unlock=stones.find(s=>s.unlock===n+1)?.id;
+      if(earned()>n)state.unlock=stones.find(s=>s.unlock===n+1)?.id;
     }
     write();hud();
   }
@@ -233,13 +235,13 @@
       if(primary)b.className='primary';buttons.append(b);
     }
     if(type==='levels'){
-      $('heading').textContent+=' · '+save.badges.length+'/24';
+      $('heading').textContent+=' · '+earned()+'/24';
       for(let j=0;j<3;j++){
         const h=document.createElement('h3');h.innerHTML='<img alt="" src="assets/'+['lotus','leaf','boat'][j]+'.webp"> '+t('lake'+j);
         body.append(h);
         const row=document.createElement('div');row.className='row';
         for(let i=j*8;i<j*8+8;i++){
-          const b=document.createElement('button');b.disabled=i>save.badges.length;
+          const b=document.createElement('button');b.disabled=!window.BooplandFeed && i>save.badges.length;
           b.setAttribute('aria-current',!playingFree()&&save.level===i);
           b.innerHTML=b.disabled?icon('lock'):String(i+1)+(save.badges[i]?'<small>'+(save.badges[i]===2?'★':'✓')+'</small>':'');
           b.setAttribute('aria-label',t('lake'+j)+' '+(i+1));

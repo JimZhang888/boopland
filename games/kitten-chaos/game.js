@@ -9,7 +9,7 @@ const KittenGame = (() => {
   let ephemeral=false;
   function read(){
     let raw;
-    try{raw=localStorage.getItem(key)}catch{ephemeral=true}
+    try{raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key)}catch{ephemeral=true}
     let o;
     try{o=JSON.parse(raw)}catch{}
     return {level:valid(o?.level,0,count-1)?o.level:0,free:o?.free===true,
@@ -26,10 +26,10 @@ const KittenGame = (() => {
         const p=prior.records[i];
         if(p&&(!r||p.stars>r.stars||p.stars===r.stars&&p.ticks<r.ticks))save.records[i]=p;
       });
-      localStorage.setItem(key,JSON.stringify(save));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(save));
     }catch{ephemeral=true}
   }
-  let s=Paws.start(save.level,save.free), finger, aim, sheet='', under='', helpFrom='', message='', until=0;
+  let s=Paws.start(window.BooplandFeed?.pick(count) ?? save.level,save.free), finger, aim, sheet='', under='', helpFrom='', message='', until=0;
   let ready=false, prev=0, now=0, bank=0, lastHud='', lastPaint=-1, dirty=true;
   const number=i=>String(i+1).padStart(2,'0'), name=i=>t('names').split(',')[i];
   const rate=n=>[0,1,2].map(i=>icon('star',i<n)).join('');

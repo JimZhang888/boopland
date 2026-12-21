@@ -51,7 +51,7 @@
   }
   function readProgress() {
     let saved;
-    try { saved = JSON.parse(localStorage.getItem(storageKey)); }
+    try { saved = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); }
     catch (e) { memoryOnly = !(e instanceof SyntaxError); return ''; }
     if (saved?.version !== 1) return '';
     if (typeof saved.draft === 'string' && pattern.test(saved.draft)) draft = saved.draft;
@@ -92,7 +92,7 @@
 
   function saveProgress() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ version: 1, level: current, records, runs,
+      (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({ version: 1, level: current, records, runs,
         replay: E.serialize(state), draft, day:map().day, custom:map().text, target:rival?.id===map().id?rival.pushes:null, suspended }));
       memoryOnly = false;
     } catch { memoryOnly = true; }
@@ -747,6 +747,7 @@
   window.addEventListener('blur', () => { pointer = null; stopWalking(); });
   window.addEventListener('boopland:languagechange', () => { update(); if (dialog.open) renderDialog(); });
 
+  if (window.BooplandFeed) current = window.BooplandFeed.pick(total);
   const savedReplay = readProgress();
   state = E.replay(levels[current], savedReplay);
   statusKey = E.deadlocked(state) ? 'stuck' : 'ready';

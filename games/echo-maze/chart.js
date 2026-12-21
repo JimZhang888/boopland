@@ -222,6 +222,7 @@ class CaveChart {
     const {aid,review,reveal,optimal,flight}=options;
     const pulse=game.pulse;
     const reach=still?EchoMaze.radius:Math.min(1,Math.max(0,age)/620)*EchoMaze.radius;
+    this.reach=reach;
     const fade=still?1:Math.min(1,(EchoMaze.duration-age)/430);
     const {x,y}=game.player;
     const center=p=>[this.x+(p.x+.5)*k,this.y+(p.y+.5)*k];
@@ -249,6 +250,13 @@ class CaveChart {
       }
     }
     if(review) this.trace(game,optimal);
+    else if(options.walk?.length) {
+      g.save();g.strokeStyle='#9ff4d9';g.lineWidth=Math.max(1.5,k*.055);
+      g.beginPath();g.moveTo(...center(game.player));
+      for(const p of options.walk) g.lineTo(...center(p));
+      g.setLineDash([k*.12,k*.13]);g.stroke();g.setLineDash([]);
+      g.beginPath();g.arc(...center(options.walk.at(-1)),k*.38,0,Math.PI*2);g.stroke();g.restore();
+    }
     if(EchoMaze.pending(game,'+').length && !review) {
       g.save();g.strokeStyle='#c6efee';g.lineWidth=Math.max(1,k*.034);g.setLineDash([k*.14,k*.12]);
       g.beginPath();g.arc(...center(game.player),EchoMaze.radius*k,0,Math.PI*2);g.stroke();g.restore();

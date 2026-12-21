@@ -389,5 +389,5 @@
     if (byId('book').open) atlas();
   });
   drawMargins();
-  openChart(log.current);
+  openChart(window.BooplandFeed?.pick(maps.length) ?? log.current);
 })();

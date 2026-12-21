@@ -1,0 +1,330 @@
+# 信息流游戏入口
+
+信息流只需给单款游戏的网址加 `random=1`。大厅继续使用原链接。接入细节和实测结果见[本次改动说明](./feed-start-changes.md)。
+
+**新玩家也能直接随机开局。** 无需先进入大厅、创建存档或逐关解锁。例如，首次打开 [镜湖双兔](../games/mirror-bunnies/index.html?lang=zh-CN&random=1) 或 [小熊借木过河](../games/bear-planks/index.html?lang=zh-CN&random=1) 的随机链接，可直接进入第 1–50 关中的任意一关。若之前没有普通存档，之后从大厅打开仍从第 1 关开始。
+
+- 已有语言参数时，用 [口袋停车场 · 中文随机开局](../games/pocket-traffic/index.html?lang=zh-CN&random=1) 这样的地址，路径为 `games/pocket-traffic/index.html?lang=zh-CN&random=1`。
+- 没有其他参数时，用 `games/pocket-traffic/index.html?random=1`。
+- 普通入口示例为 [口袋停车场 · 正常续玩](../games/pocket-traffic/index.html?lang=zh-CN)。去掉参数或传 `random=0` 都保留原流程。
+
+## 分发规则
+
+1. 每次新加载支持的游戏时，从第 1 关到总关数除以 2 向下取整的关卡中抽取一关。99 关对应第 1–49 关。多模式游戏采用下表所列关卡数对应的题本、赛道、订单或挑战，排除每日题和无尽模式。已有 `trial` 参数的挑战入口沿用原逻辑。
+2. 同一浏览器的同一存储空间按游戏分别记录最近抽到的起始关，最多避开 5 个，候选不足时至少留 1 个可选。没有可用的本地存储时仍能随机，可能连续重复。记录不跨设备同步。
+3. 每次进入只抽一次。重来和下一关沿用游戏内操作。重新加载页面会重新抽取，恢复仍在内存中的页面会继续本局。若信息流复用同一个页面，换一轮展示时需重新加载游戏网址。
+4. 随机局的进度只在当前页面内有效，普通入口照常读写原存档。未接入的游戏即使带参数也沿用原流程，包含正常存档和续玩。需要按顺序解谜的《发条小镇》首次从第一关开始。
+
+## 已支持的 176 款
+
+点击游戏名可测试中文随机入口。按游戏目录名排序。范围按玩家看到的序号列出，关卡总数采用本次接入的模式。
+
+| 游戏 | 目录名 | 总数 | 起始范围 |
+| --- | --- | ---: | ---: |
+| [松果保龄球](../games/acorn-bowling/index.html?lang=zh-CN&random=1) | `acorn-bowling` | 24 | 1–12 |
+| [灯影方格](../games/akari-lanterns/index.html?lang=zh-CN&random=1) | `akari-lanterns` | 60 | 1–30 |
+| [巷口棒球社](../games/alley-baseball/index.html?lang=zh-CN&random=1) | `alley-baseball` | 6 | 1–3 |
+| [一个消消乐](../games/animal-match/index.html?lang=zh-CN&random=1) | `animal-match` | 16 | 1–8 |
+| [气球快递员](../games/balloon-parcel/index.html?lang=zh-CN&random=1) | `balloon-parcel` | 24 | 1–12 |
+| [小熊借木过河](../games/bear-planks/index.html?lang=zh-CN&random=1) | `bear-planks` | 100 | 1–50 |
+| [小怪兽替补队](../games/bench-beasts/index.html?lang=zh-CN&random=1) | `bench-beasts` | 6 | 1–3 |
+| [莓果圈圈](../games/berry-loop/index.html?lang=zh-CN&random=1) | `berry-loop` | 36 | 1–18 |
+| [小鸟让一让](../games/bird-parade/index.html?lang=zh-CN&random=1) | `bird-parade` | 60 | 1–30 |
+| [花溪连线](../games/blossom-flow/index.html?lang=zh-CN&random=1) | `blossom-flow` | 72 | 1–36 |
+| [回旋镖果园](../games/boomerang-orchard/index.html?lang=zh-CN&random=1) | `boomerang-orchard` | 48 | 1–24 |
+| [噗通大串门](../games/boop-parade/index.html?lang=zh-CN&random=1) | `boop-parade` | 12 | 1–6 |
+| [分身早餐车](../games/breakfast-echoes/index.html?lang=zh-CN&random=1) | `breakfast-echoes` | 12 | 1–6 |
+| [铅笔打砖块](../games/brick-breaker/index.html?lang=zh-CN&random=1) | `brick-breaker` | 24 | 1–12 |
+| [泡泡果园](../games/bubble-orchard/index.html?lang=zh-CN&random=1) | `bubble-orchard` | 24 | 1–12 |
+| [绑好了再走！](../games/buckle-up/index.html?lang=zh-CN&random=1) | `buckle-up` | 18 | 1–9 |
+| [纽扣拆拆屋](../games/button-boards/index.html?lang=zh-CN&random=1) | `button-boards` | 48 | 1–24 |
+| [蛋糕分一分](../games/cake-halves/index.html?lang=zh-CN&random=1) | `cake-halves` | 36 | 1–18 |
+| [水豚泡澡堂](../games/capybara-bath/index.html?lang=zh-CN&random=1) | `capybara-bath` | 12 | 1–6 |
+| [猫咪照相馆](../games/cat-portrait/index.html?lang=zh-CN&random=1) | `cat-portrait` | 24 | 1–12 |
+| [别让小猫掉下去](../games/cat-seesaw/index.html?lang=zh-CN&random=1) | `cat-seesaw` | 12 | 1–6 |
+| [猫咪推箱子](../games/cat-sokoban/index.html?lang=zh-CN&random=1) | `cat-sokoban` | 72 | 1–36 |
+| [猫咪潜行](../games/cat-stealth/index.html?lang=zh-CN&random=1) | `cat-stealth` | 24 | 1–12 |
+| [翻转小快递](../games/ceiling-run/index.html?lang=zh-CN&random=1) | `ceiling-run` | 24 | 1–12 |
+| [指尖陶坊](../games/clay-studio/index.html?lang=zh-CN&random=1) | `clay-studio` | 24 | 1–12 |
+| [机械钟表铺](../games/clockmakers-bench/index.html?lang=zh-CN&random=1) | `clockmakers-bench` | 30 | 1–15 |
+| [发条小画家](../games/clockwork-painter/index.html?lang=zh-CN&random=1) | `clockwork-painter` | 120 | 1–60 |
+| [云朵救援队](../games/cloud-rescue/index.html?lang=zh-CN&random=1) | `cloud-rescue` | 24 | 1–12 |
+| [猜色密码](../games/color-code/index.html?lang=zh-CN&random=1) | `color-code` | 20 | 1–10 |
+| [饼干穿门战](../games/cookie-gate/index.html?lang=zh-CN&random=1) | `cookie-gate` | 8 | 1–4 |
+| [割绳子](../games/cut-the-rope/index.html?lang=zh-CN&random=1) | `cut-the-rope` | 12 | 1–6 |
+| [课桌冰壶](../games/desk-curling/index.html?lang=zh-CN&random=1) | `desk-curling` | 12 | 1–6 |
+| [桌面漂移](../games/desk-drift/index.html?lang=zh-CN&random=1) | `desk-drift` | 6 | 1–3 |
+| [指尖滑板](../games/desk-skate/index.html?lang=zh-CN&random=1) | `desk-skate` | 10 | 1–5 |
+| [海豚逐浪](../games/dolphin-bay/index.html?lang=zh-CN&random=1) | `dolphin-bay` | 18 | 1–9 |
+| [多米诺大师](../games/domino-cascade/index.html?lang=zh-CN&random=1) | `domino-cascade` | 24 | 1–12 |
+| [多米诺数阵](../games/domino-tiling/index.html?lang=zh-CN&random=1) | `domino-tiling` | 60 | 1–30 |
+| [一针两面](../games/double-stitch/index.html?lang=zh-CN&random=1) | `double-stitch` | 24 | 1–12 |
+| [小鸭一个都不能少](../games/duck-crew/index.html?lang=zh-CN&random=1) | `duck-crew` | 18 | 1–9 |
+| [回声迷宫](../games/echo-maze/index.html?lang=zh-CN&random=1) | `echo-maze` | 60 | 1–30 |
+| [电梯值班员](../games/elevator-dispatch/index.html?lang=zh-CN&random=1) | `elevator-dispatch` | 15 | 1–7 |
+| [花火接力](../games/firework-relay/index.html?lang=zh-CN&random=1) | `firework-relay` | 36 | 1–18 |
+| [翻页动画社](../games/flipbook-club/index.html?lang=zh-CN&random=1) | `flipbook-club` | 9 | 1–4 |
+| [折页寻猫](../games/fold-cat/index.html?lang=zh-CN&random=1) | `fold-cat` | 24 | 1–12 |
+| [森林炸弹人](../games/forest-bomber/index.html?lang=zh-CN&random=1) | `forest-bomber` | 12 | 1–6 |
+| [山林消防队](../games/forest-fire-crew/index.html?lang=zh-CN&random=1) | `forest-fire-crew` | 24 | 1–12 |
+| [猫毛滚滚](../games/furball-roll/index.html?lang=zh-CN&random=1) | `furball-roll` | 12 | 1–6 |
+| [花庭华容](../games/garden-klotski/index.html?lang=zh-CN&random=1) | `garden-klotski` | 72 | 1–36 |
+| [圈块菜园](../games/garden-plots/index.html?lang=zh-CN&random=1) | `garden-plots` | 72 | 1–36 |
+| [滑行邮差](../games/glide-post/index.html?lang=zh-CN&random=1) | `glide-post` | 48 | 1–24 |
+| [夜市捞金鱼](../games/goldfish-scoop/index.html?lang=zh-CN&random=1) | `goldfish-scoop` | 9 | 1–4 |
+| [夜市套大鹅](../games/goose-rings/index.html?lang=zh-CN&random=1) | `goose-rings` | 12 | 1–6 |
+| [方格舰队](../games/grid-fleet/index.html?lang=zh-CN&random=1) | `grid-fleet` | 12 | 1–6 |
+| [姑苏寻物记](../games/gusu-hidden-objects/index.html?lang=zh-CN&random=1) | `gusu-hidden-objects` | 24 | 1–12 |
+| [仓鼠推币机](../games/hamster-pusher/index.html?lang=zh-CN&random=1) | `hamster-pusher` | 12 | 1–6 |
+| [一笔画滑道](../games/hamster-track/index.html?lang=zh-CN&random=1) | `hamster-track` | 24 | 1–12 |
+| [消失的橡皮擦](../games/hidden-eraser/index.html?lang=zh-CN&random=1) | `hidden-eraser` | 24 | 1–12 |
+| [巷口投篮](../games/hoop-alley/index.html?lang=zh-CN&random=1) | `hoop-alley` | 12 | 1–6 |
+| [染色花田](../games/ink-bloom/index.html?lang=zh-CN&random=1) | `ink-bloom` | 48 | 1–24 |
+| [圈地小画家](../games/ink-territory/index.html?lang=zh-CN&random=1) | `ink-territory` | 30 | 1–15 |
+| [追风纸鸢](../games/kite-on-the-wind/index.html?lang=zh-CN&random=1) | `kite-on-the-wind` | 18 | 1–9 |
+| [猫咪拆家](../games/kitten-chaos/index.html?lang=zh-CN&random=1) | `kitten-chaos` | 12 | 1–6 |
+| [梯间寻宝](../games/ladder-rescue/index.html?lang=zh-CN&random=1) | `ladder-rescue` | 40 | 1–20 |
+| [萤火回声](../games/lantern-echo/index.html?lang=zh-CN&random=1) | `lantern-echo` | 30 | 1–15 |
+| [最后一班渡船](../games/last-ferry/index.html?lang=zh-CN&random=1) | `last-ferry` | 30 | 1–15 |
+| [最后一传](../games/last-pass/index.html?lang=zh-CN&random=1) | `last-pass` | 24 | 1–12 |
+| [熄灯之后](../games/lights-out/index.html?lang=zh-CN&random=1) | `lights-out` | 40 | 1–20 |
+| [液体猫咪](../games/liquid-kitty/index.html?lang=zh-CN&random=1) | `liquid-kitty` | 18 | 1–9 |
+| [小小编组站](../games/little-rail-yard/index.html?lang=zh-CN&random=1) | `little-rail-yard` | 72 | 1–36 |
+| [万能剪贴簿](../games/magic-scrapbook/index.html?lang=zh-CN&random=1) | `magic-scrapbook` | 12 | 1–6 |
+| [磁铁总动员](../games/magnet-bots/index.html?lang=zh-CN&random=1) | `magnet-bots` | 30 | 1–15 |
+| [叠牌寻对](../games/mahjong-solitaire/index.html?lang=zh-CN&random=1) | `mahjong-solitaire` | 24 | 1–12 |
+| [滚珠木迷宫](../games/marble-maze/index.html?lang=zh-CN&random=1) | `marble-maze` | 30 | 1–15 |
+| [弹珠派对](../games/marble-rush/index.html?lang=zh-CN&random=1) | `marble-rush` | 12 | 1–6 |
+| [豆豆迷宫](../games/maze-muncher/index.html?lang=zh-CN&random=1) | `maze-muncher` | 12 | 1–6 |
+| [牧羊犬出动](../games/meadow-herder/index.html?lang=zh-CN&random=1) | `meadow-herder` | 12 | 1–6 |
+| [相册翻翻](../games/memory-album/index.html?lang=zh-CN&random=1) | `memory-album` | 12 | 1–6 |
+| [镜湖双兔](../games/mirror-bunnies/index.html?lang=zh-CN&random=1) | `mirror-bunnies` | 100 | 1–50 |
+| [镜面灯塔](../games/mirror-lighthouse/index.html?lang=zh-CN&random=1) | `mirror-lighthouse` | 42 | 1–21 |
+| [手摇八音盒](../games/music-box-roll/index.html?lang=zh-CN&random=1) | `music-box-roll` | 16 | 1–8 |
+| [盒里还有盒](../games/nested-locks/index.html?lang=zh-CN&random=1) | `nested-locks` | 12 | 1–6 |
+| [谁藏了栗子？](../games/nut-mystery/index.html?lang=zh-CN&random=1) | `nut-mystery` | 10 | 1–5 |
+| [谁不一样](../games/odd-buddies/index.html?lang=zh-CN&random=1) | `odd-buddies` | 12 | 1–6 |
+| [我是老司机](../games/old-driver/index.html?lang=zh-CN&random=1) | `old-driver` | 16 | 1–8 |
+| [旧物焕新所](../games/old-things-renewal/index.html?lang=zh-CN&random=1) | `old-things-renewal` | 27 | 1–13 |
+| [一根面条](../games/one-noodle/index.html?lang=zh-CN&random=1) | `one-noodle` | 18 | 1–9 |
+| [一页侦探](../games/one-page-detective/index.html?lang=zh-CN&random=1) | `one-page-detective` | 12 | 1–6 |
+| [一笔修路](../games/one-road/index.html?lang=zh-CN&random=1) | `one-road` | 36 | 1–18 |
+| [星球接力](../games/orbit-hopper/index.html?lang=zh-CN&random=1) | `orbit-hopper` | 30 | 1–15 |
+| [同舟共桨](../games/otter-oars/index.html?lang=zh-CN&random=1) | `otter-oars` | 12 | 1–6 |
+| [调色小画室](../games/paint-recipes/index.html?lang=zh-CN&random=1) | `paint-recipes` | 9 | 1–4 |
+| [纸桥工程师](../games/paper-bridge/index.html?lang=zh-CN&random=1) | `paper-bridge` | 54 | 1–27 |
+| [纸上马戏团](../games/paper-circus/index.html?lang=zh-CN&random=1) | `paper-circus` | 12 | 1–6 |
+| [火柴人跳水](../games/paper-diver/index.html?lang=zh-CN&random=1) | `paper-diver` | 12 | 1–6 |
+| [纸飞机](../games/paper-flight/index.html?lang=zh-CN&random=1) | `paper-flight` | 12 | 1–6 |
+| [纸上高尔夫](../games/paper-golf/index.html?lang=zh-CN&random=1) | `paper-golf` | 9 | 1–4 |
+| [纸丘炮战](../games/paper-hill-artillery/index.html?lang=zh-CN&random=1) | `paper-hill-artillery` | 12 | 1–6 |
+| [纸间飞钩](../games/paper-hook/index.html?lang=zh-CN&random=1) | `paper-hook` | 12 | 1–6 |
+| [纸偶杂耍](../games/paper-juggler/index.html?lang=zh-CN&random=1) | `paper-juggler` | 8 | 1–4 |
+| [小小剪纸铺](../games/paper-lace/index.html?lang=zh-CN&random=1) | `paper-lace` | 24 | 1–12 |
+| [纸械试验场](../games/paper-machines/index.html?lang=zh-CN&random=1) | `paper-machines` | 12 | 1–6 |
+| [纸弹对决](../games/paper-rounds/index.html?lang=zh-CN&random=1) | `paper-rounds` | 9 | 1–4 |
+| [纸页故事家](../games/paper-storyteller/index.html?lang=zh-CN&random=1) | `paper-storyteller` | 18 | 1–9 |
+| [时停纸战](../games/paper-timefight/index.html?lang=zh-CN&random=1) | `paper-timefight` | 18 | 1–9 |
+| [纸翼试飞场](../games/paper-wing-lab/index.html?lang=zh-CN&random=1) | `paper-wing-lab` | 24 | 1–12 |
+| [纸间祖玛](../games/paper-zuma/index.html?lang=zh-CN&random=1) | `paper-zuma` | 6 | 1–3 |
+| [透视小镇](../games/parallax-village/index.html?lang=zh-CN&random=1) | `parallax-village` | 18 | 1–9 |
+| [快递分拣局](../games/parcel-sorter/index.html?lang=zh-CN&random=1) | `parcel-sorter` | 6 | 1–3 |
+| [猫爪抢鱼干](../games/paws-and-fish/index.html?lang=zh-CN&random=1) | `paws-and-fish` | 9 | 1–4 |
+| [泡泡占海湾](../games/pearl-bay/index.html?lang=zh-CN&random=1) | `pearl-bay` | 15 | 1–7 |
+| [孤子跳棋](../games/peg-solitaire/index.html?lang=zh-CN&random=1) | `peg-solitaire` | 120 | 1–60 |
+| [小岛连桥](../games/pencil-bridges/index.html?lang=zh-CN&random=1) | `pencil-bridges` | 84 | 1–42 |
+| [一笔围栏](../games/pencil-fences/index.html?lang=zh-CN&random=1) | `pencil-fences` | 36 | 1–18 |
+| [不等号谜题](../games/pencil-futoshiki/index.html?lang=zh-CN&random=1) | `pencil-futoshiki` | 72 | 1–36 |
+| [铅笔数和](../games/pencil-kakuro/index.html?lang=zh-CN&random=1) | `pencil-kakuro` | 90 | 1–45 |
+| [铅笔数织](../games/pencil-nonogram/index.html?lang=zh-CN&random=1) | `pencil-nonogram` | 48 | 1–24 |
+| [铅笔数独](../games/pencil-sudoku/index.html?lang=zh-CN&random=1) | `pencil-sudoku` | 42 | 1–21 |
+| [企鹅搬家公司](../games/penguin-movers/index.html?lang=zh-CN&random=1) | `penguin-movers` | 24 | 1–12 |
+| [错位摄影师](../games/perspective-snap/index.html?lang=zh-CN&random=1) | `perspective-snap` | 6 | 1–3 |
+| [郊游小巴](../games/picnic-bus/index.html?lang=zh-CN&random=1) | `picnic-bus` | 48 | 1–24 |
+| [拔针救援](../games/pin-rescue/index.html?lang=zh-CN&random=1) | `pin-rescue` | 24 | 1–12 |
+| [管线工坊](../games/pipe-workshop/index.html?lang=zh-CN&random=1) | `pipe-workshop` | 99 | 1–49 |
+| [口袋停车场](../games/pocket-traffic/index.html?lang=zh-CN&random=1) | `pocket-traffic` | 99 | 1–49 |
+| [小蛙踏荷](../games/pond-steps/index.html?lang=zh-CN&random=1) | `pond-steps` | 72 | 1–36 |
+| [爆米花开锅](../games/popcorn-pot/index.html?lang=zh-CN&random=1) | `popcorn-pot` | 12 | 1–6 |
+| [绒球碰碰消](../games/puff-pops/index.html?lang=zh-CN&random=1) | `puff-pops` | 48 | 1–24 |
+| [小狗学歪了](../games/pup-school/index.html?lang=zh-CN&random=1) | `pup-school` | 12 | 1–6 |
+| [画线救小狗](../games/puppy-shelter/index.html?lang=zh-CN&random=1) | `puppy-shelter` | 24 | 1–12 |
+| [拼布小铺](../games/quilt-patches/index.html?lang=zh-CN&random=1) | `quilt-patches` | 24 | 1–12 |
+| [合成小兔](../games/rabbit-merge/index.html?lang=zh-CN&random=1) | `rabbit-merge` | 12 | 1–6 |
+| [雨滴旅行](../games/raindrop-trip/index.html?lang=zh-CN&random=1) | `raindrop-trip` | 18 | 1–9 |
+| [反着来](../games/reverse-command/index.html?lang=zh-CN&random=1) | `reverse-command` | 6 | 1–3 |
+| [倒带侦探](../games/rewind-sleuth/index.html?lang=zh-CN&random=1) | `rewind-sleuth` | 12 | 1–6 |
+| [翻滚石块](../games/rolling-block/index.html?lang=zh-CN&random=1) | `rolling-block` | 48 | 1–24 |
+| [沙画消除](../games/sand-ribbons/index.html?lang=zh-CN&random=1) | `sand-ribbons` | 12 | 1–6 |
+| [沙丘引泉](../games/sand-springs/index.html?lang=zh-CN&random=1) | `sand-springs` | 24 | 1–12 |
+| [沙滩城堡](../games/sandcastle-bay/index.html?lang=zh-CN&random=1) | `sandcastle-bay` | 24 | 1–12 |
+| [邻座小心愿](../games/seat-harmony/index.html?lang=zh-CN&random=1) | `seat-harmony` | 32 | 1–16 |
+| [影子捉迷藏](../games/shadow-path/index.html?lang=zh-CN&random=1) | `shadow-path` | 24 | 1–12 |
+| [皮影戏班](../games/shadow-theatre/index.html?lang=zh-CN&random=1) | `shadow-theatre` | 24 | 1–12 |
+| [方格战记](../games/siege-tactics/index.html?lang=zh-CN&random=1) | `siege-tactics` | 12 | 1–6 |
+| [打水漂](../games/skipping-stones/index.html?lang=zh-CN&random=1) | `skipping-stones` | 24 | 1–12 |
+| [楼影花园](../games/skyscraper-garden/index.html?lang=zh-CN&random=1) | `skyscraper-garden` | 72 | 1–36 |
+| [山道速降](../games/slalom-sketch/index.html?lang=zh-CN&random=1) | `slalom-sketch` | 12 | 1–6 |
+| [弹弓快递](../games/slingshot-post/index.html?lang=zh-CN&random=1) | `slingshot-post` | 24 | 1–12 |
+| [零食整理铺](../games/snack-shelves/index.html?lang=zh-CN&random=1) | `snack-shelves` | 48 | 1–24 |
+| [雪地寻踪](../games/snow-tracks/index.html?lang=zh-CN&random=1) | `snow-tracks` | 72 | 1–36 |
+| [雪庭寻光](../games/snowlight-slide/index.html?lang=zh-CN&random=1) | `snowlight-slide` | 72 | 1–36 |
+| [磁力夺星](../games/star-magnets/index.html?lang=zh-CN&random=1) | `star-magnets` | 10 | 1–5 |
+| [小偷长长手](../games/stretch-hand/index.html?lang=zh-CN&random=1) | `stretch-hand` | 24 | 1–12 |
+| [一勺糖画](../games/sugar-painting/index.html?lang=zh-CN&random=1) | `sugar-painting` | 12 | 1–6 |
+| [行李箱收纳师](../games/suitcase-story/index.html?lang=zh-CN&random=1) | `suitcase-story` | 30 | 1–15 |
+| [卷卷寿司](../games/sushi-scroll/index.html?lang=zh-CN&random=1) | `sushi-scroll` | 24 | 1–12 |
+| [寿司胖胖猫](../games/sushi-tumble/index.html?lang=zh-CN&random=1) | `sushi-tumble` | 12 | 1–6 |
+| [借招小侠](../games/swap-swords/index.html?lang=zh-CN&random=1) | `swap-swords` | 18 | 1–9 |
+| [小镇道岔](../games/switchyard/index.html?lang=zh-CN&random=1) | `switchyard` | 24 | 1–12 |
+| [抽桌布大师](../games/tablecloth-trick/index.html?lang=zh-CN&random=1) | `tablecloth-trick` | 12 | 1–6 |
+| [七巧山河](../games/tangram-landscapes/index.html?lang=zh-CN&random=1) | `tangram-landscapes` | 24 | 1–12 |
+| [林间帐篷](../games/tent-camp/index.html?lang=zh-CN&random=1) | `tent-camp` | 60 | 1–30 |
+| [潮汐造岛师](../games/tide-sculpt/index.html?lang=zh-CN&random=1) | `tide-sculpt` | 20 | 1–10 |
+| [扎染小院](../games/tie-dye-yard/index.html?lang=zh-CN&random=1) | `tie-dye-yard` | 36 | 1–18 |
+| [一根钢丝](../games/tightrope-walk/index.html?lang=zh-CN&random=1) | `tightrope-walk` | 30 | 1–15 |
+| [时间修理师](../games/time-mender/index.html?lang=zh-CN&random=1) | `time-mender` | 20 | 1–10 |
+| [本领交换所](../games/trait-swap/index.html?lang=zh-CN&random=1) | `trait-swap` | 16 | 1–8 |
+| [拆楼大师](../games/tumble-town/index.html?lang=zh-CN&random=1) | `tumble-town` | 30 | 1–15 |
+| [双门奇旅](../games/twin-portal-journey/index.html?lang=zh-CN&random=1) | `twin-portal-journey` | 18 | 1–9 |
+| [画里找不同](../games/twin-sketch/index.html?lang=zh-CN&random=1) | `twin-sketch` | 18 | 1–9 |
+| [双键小侠](../games/two-key-hero/index.html?lang=zh-CN&random=1) | `two-key-hero` | 24 | 1–12 |
+| [荒原复绿](../games/wasteland-rewild/index.html?lang=zh-CN&random=1) | `wasteland-rewild` | 8 | 1–4 |
+| [水彩分类](../games/water-sort/index.html?lang=zh-CN&random=1) | `water-sort` | 24 | 1–12 |
+| [发条夺旗赛](../games/windup-flags/index.html?lang=zh-CN&random=1) | `windup-flags` | 8 | 1–4 |
+| [借风帆船赛](../games/windward-regatta/index.html?lang=zh-CN&random=1) | `windward-regatta` | 12 | 1–6 |
+| [颠勺大师](../games/wok-flip/index.html?lang=zh-CN&random=1) | `wok-flip` | 12 | 1–6 |
+| [木版套色](../games/woodblock-print/index.html?lang=zh-CN&random=1) | `woodblock-print` | 24 | 1–12 |
+| [毛线解结](../games/yarn-untangle/index.html?lang=zh-CN&random=1) | `yarn-untangle` | 48 | 1–24 |
+| [昨天的我](../games/yesterday-me/index.html?lang=zh-CN&random=1) | `yesterday-me` | 24 | 1–12 |
+
+## 沿用普通入口的 124 款
+
+包括需要前序进度的游戏、持续经营或养成的游戏，以及没有独立编号关卡的对局、自由玩法等。信息流可统一传参，这些游戏会忽略 `random=1`。
+
+| 游戏 | 目录名 |
+| --- | --- |
+| 动物连连看 | `animal-link` |
+| 蚂蚁王国 | `ant-burrow` |
+| 星屑巡航 | `asteroid-patrol` |
+| 旧物拍卖会 | `attic-auction` |
+| 纸间双陆棋 | `backgammon` |
+| 背包远征 | `backpack-frontier` |
+| 小熊淘金记 | `bear-gold-pan` |
+| 纸上碰碰车 | `bumper-ring` |
+| 面包出炉啦 | `bun-bake` |
+| 商队远行 | `caravan-trader` |
+| 街角卡牌店 | `card-shop-notebook` |
+| 合成小猫 | `cat-merge` |
+| 猫咪温泉旅馆 | `cat-onsen` |
+| 符号奇匣 | `charm-reels` |
+| 纸上西洋跳棋 | `checkers` |
+| 纸上国际象棋 | `chess` |
+| 小鸡过马路 | `chicken-crossing` |
+| 争上游 | `climb-up` |
+| 发条小镇 | `clockwork-town` |
+| 云间来信 | `cloud-leap` |
+| 垂直极限 | `core-descent` |
+| 挖到地心去 | `core-digger` |
+| 街角咖啡店 | `corner-coffee` |
+| 角隅拼棋 | `corner-polyomino` |
+| 异样回廊 | `corridor-anomalies` |
+| 给猫盖被子 | `cozy-cat-quilt` |
+| 彩笔大作战 | `crayon-rush` |
+| 大乾诗圣 | `daqian-poet` |
+| 地底手记 | `deep-dig-notebook` |
+| 地底守灯人 | `deep-lamp-keeper` |
+| 骰隐江湖 | `dice-jianghu` |
+| 点格成方 | `dots-and-boxes` |
+| 斗地主 | `doudizhu` |
+| 纸城地牢 | `dungeon-expedition` |
+| 五骰记分簿 | `five-dice-scorebook` |
+| 一树四季 | `four-season-bonsai` |
+| 狐狸面包房 | `fox-bakery` |
+| 空当接龙 | `freecell` |
+| 金拉米 | `gin-rummy` |
+| 女神的衣橱 | `goddess-wardrobe` |
+| 黄金矿工 | `gold-miner` |
+| 五子棋 | `gomoku` |
+| 红心大战 | `hearts` |
+| 草药炼金铺 | `herbal-alchemy` |
+| 六角小田园 | `hex-meadow` |
+| 山间小旅馆 | `hillside-inn` |
+| 蜜蜂花园 | `honeybee-garden` |
+| 火锅争夺战 | `hotpot-party` |
+| 猫爪冰球 | `ice-paws` |
+| 墨牌工坊 | `ink-poker` |
+| 小猫抓娃娃 | `kitten-crane` |
+| 纸间接龙 | `klondike` |
+| 小鱼化鲲 | `little-kun` |
+| 失落文字簿 | `lost-glyphs` |
+| 一滴就满 | `lotus-splash` |
+| 播种棋 | `mancala` |
+| 纸上防线 | `maxtd` |
+| 深夜煎饼摊 | `midnight-pancake` |
+| 迷你割草 | `mini-mow` |
+| 雾海渔记 | `mist-sea-journal` |
+| 苔光山谷 | `mosslight-valley` |
+| 南通长牌 | `nantong-changpai` |
+| 夜访登记簿 | `night-guestbook` |
+| 九宫格探险 | `nine-grid` |
+| 九宫格探险 | `ninefold-quest` |
+| 上班摸鱼 | `office-slacker` |
+| 一键钓鱼 | `one-cast` |
+| 再翻一张 | `one-more-card` |
+| 纸兽家谱 | `paper-beast-lineage` |
+| 纸间节拍 | `paper-beat` |
+| 纸上台球 | `paper-billiards` |
+| 爆米花小径 | `paper-blast-path` |
+| 纸境造景师 | `paper-diorama` |
+| 纸上农场 | `paper-farm` |
+| 纸上地铁 | `paper-metro` |
+| 纸上弹珠台 | `paper-pinball` |
+| 纸间黑白棋 | `paper-reversi` |
+| 纸上贪吃蛇 | `paper-snake` |
+| 纸塔牌途 | `paper-spire` |
+| 叠叠高 | `paper-stack` |
+| 纸间衣橱 | `paper-wardrobe` |
+| 钉阵旅人 | `peg-expedition` |
+| 铅笔扫雷 | `pencil-mines` |
+| 纸间拼图 | `picture-slide` |
+| 口袋水族馆 | `pocket-aquarium` |
+| 袖珍文明 | `pocket-civilization` |
+| 口袋小宇宙 | `pocket-cosmos` |
+| 小小游乐园 | `pocket-funfair` |
+| 黑洞大吞噬 | `pocket-vortex` |
+| 九十九号邮局 | `post-office-99` |
+| 捣蛋浣熊 | `raccoon-mischief` |
+| 奇物鉴定室 | `relic-cabinet` |
+| 街区调度局 | `rescue-dispatch` |
+| 弹球小堡 | `ricochet-delvers` |
+| 移门庄园 | `room-drafts` |
+| 夜班回收队 | `salvage-shift` |
+| 放学守门员 | `school-goalkeeper` |
+| 画腿快跑 | `scribble-legs` |
+| 荒岛七日 | `seven-day-island` |
+| 指尖羽毛球 | `shuttle-rally` |
+| 六面勇者 | `six-face-hero` |
+| 云港指挥台 | `sky-traffic` |
+| 浮岛商旅 | `skybound-caravan` |
+| 铲雪小队 | `snow-plow` |
+| 胖猫挤沙发 | `sofa-cats` |
+| 候鸟南飞 | `southbound-flock` |
+| 蜘蛛纸牌 | `spider-solitaire` |
+| 陀螺大赛 | `spinning-tops` |
+| 蘑菇疯长 | `spore-grove` |
+| 卡片聚落 | `stack-village` |
+| 攀峰手记 | `summit-journal` |
+| 拆毛衣 | `sweater-unravel` |
+| 糖葫芦小摊 | `tanghulu-cart` |
+| 三招定胜负 | `three-move-duel` |
+| 三秒大挑战 | `three-second-club` |
+| 潮汐小馆 | `tidal-table` |
+| 赶海日记 | `tidepool-journal` |
+| 小小流水线 | `tiny-factory` |
+| 小镇监工 | `town-overseer` |
+| 纸间升级 | `tractor` |
+| 24 点 | `twenty-four` |
+| 晴雨花铺 | `weather-florist` |
+| 林间快门 | `woodland-shutter` |
+| 纸上象棋 | `xiangqi` |

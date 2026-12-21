@@ -79,21 +79,27 @@
     }
     return result;
   }
-  function shortestPath(map, from, target) {
-    const d = distances(map, target), path = [];
+  function pathCells(map, from, target, d = distances(map, target)) {
     let current = { x: from.x, y: from.y };
     if (!Number.isFinite(d[index(current.x, current.y)])) return null;
+    const cells = [current];
     while (!same(current, target)) {
       const found = neighbors(map, current).find(n => d[index(n.cell.x, n.cell.y)] < d[index(current.x, current.y)]);
       if (!found) return null;
-      path.push(found.dir); current = found.cell;
+      current = found.cell;
+      cells.push({ ...current, dir: found.dir });
     }
-    return path;
+    return cells;
+  }
+  function shortestPath(map, from, target) {
+    const cells = pathCells(map, from, target);
+    return cells && cells.slice(1).map(cell => cell.dir);
   }
   function actor(cell, dir) { return { x: cell.x, y: cell.y, dir, to: null, progress: 0 }; }
   function resetActors(state) {
     state.player = actor(state.map.spawn, 'left');
     state.queued = null;
+    state.path = null;
     state.invincibleMs = 2600;
     state.powerMs = 0; state.chain = 0;
     state.enemies = state.map.homes.map((home, id) => ({ ...actor(home, ORDER[id]), id,
@@ -107,16 +113,36 @@
     state.levelMs = 0; state.remainder = 0;
     resetActors(state);
   }
-  function createGame(seed = 20261201) {
+  function createGame(seed = 20261201, firstLevel = 1) {
     const state = { version: 1, seed: seed >>> 0, rng: seed >>> 0, phase: 'ready', score: 0,
       lives: 4, totalMs: 0, captures: 0, remainder: 0 };
-    installLevel(state, 1);
+    installLevel(state, firstLevel);
     return state;
   }
   function start(state) { if (state.phase === 'ready' || state.phase === 'paused') state.phase = 'playing'; }
   function pause(state) { if (state.phase === 'playing') { state.phase = 'paused'; state.remainder = 0; } }
   function queueTurn(state, dir) {
-    if (ORDER.includes(dir) && state.phase === 'playing') state.queued = dir;
+    if (!ORDER.includes(dir) || state.phase !== 'playing') return;
+    if (state.path?.length === 1 && !nextCell(state.map, state.player.x, state.player.y, dir)) return;
+    state.path = null;
+    state.queued = dir;
+  }
+  function setDestination(state, target) {
+    const { map, player } = state;
+    if (!target || !walkable(map, target.x, target.y)) return false;
+    const d = distances(map, target);
+    const back = d[index(player.x, player.y)] + player.progress;
+    if (!Number.isFinite(back)) return false;
+    // Between two centres, compare both ways out, including the fractional step.
+    if (player.to && back < d[index(player.to.x, player.to.y)] + (1 - player.progress)) reverse(player);
+    const cells = pathCells(map, player.to || player, target, d);
+    if (player.to) cells.unshift({ x: player.x, y: player.y });
+    state.queued = null;
+    state.path = cells;
+    return true;
+  }
+  function walkTo(state, target) {
+    return state.phase === 'playing' && setDestination(state, target);
   }
   function nextLevel(state) {
     if (state.phase !== 'clear' || state.level >= LEVELS) return false;
@@ -137,9 +163,9 @@
     if (dx < -WIDTH / 2) dx += WIDTH;
     return { x: (a.x + dx * a.progress + WIDTH) % WIDTH, y: a.y + (a.to.y - a.y) * a.progress };
   }
-  function nearestCell(map, target) {
+  function nearestCell(map, target, margin = 1) {
     let best = null, distance = Infinity;
-    for (let y = 1; y < HEIGHT - 1; y++) for (let x = 1; x < WIDTH - 1; x++) if (walkable(map, x, y)) {
+    for (let y = margin; y < HEIGHT - margin; y++) for (let x = margin; x < WIDTH - margin; x++) if (walkable(map, x, y)) {
       const d = Math.abs(x - target.x) + Math.abs(y - target.y);
       if (d < distance) { distance = d; best = { x, y }; }
     }
@@ -204,6 +230,7 @@
       events.push('power');
     }
     if (!state.remaining) {
+      state.path = null;
       state.score += state.lives * 100;
       state.phase = state.level === LEVELS ? 'won' : 'clear';
       events.push(state.phase);
@@ -240,7 +267,7 @@
         events.push('capture');
       } else if (state.invincibleMs <= 0) {
         state.lives--;
-        if (state.lives <= 0) { state.phase = 'lost'; events.push('lost'); }
+        if (state.lives <= 0) { state.path = null; state.phase = 'lost'; events.push('lost'); }
         else { resetActors(state); events.push('hit'); }
         return; // A contact cluster is one hit, never several lost lives.
       }
@@ -251,11 +278,16 @@
     state.powerMs = Math.max(0, state.powerMs - STEP);
     state.invincibleMs = Math.max(0, state.invincibleMs - STEP);
     moveActor(state, state.player, playerSpeed(state) * STEP / 1000, () => {
+      // The first cell is the current one. Keep it alone to wait at the destination.
+      if (state.path) return state.path[1]?.dir;
       if (state.queued && nextCell(state.map, state.player.x, state.player.y, state.queued)) {
         state.player.dir = state.queued; state.queued = null;
       }
       return state.player.dir;
-    }, () => collect(state, events));
+    }, () => {
+      if (state.path) state.path.shift();
+      collect(state, events);
+    });
     if (state.phase !== 'playing') return;
     for (const enemy of state.enemies) {
       if (enemy.releaseMs > 0) { enemy.releaseMs = Math.max(0, enemy.releaseMs - STEP); continue; }
@@ -287,13 +319,14 @@
       if (value === 2 && d[i] < best) { best = d[i]; target = { x: i % WIDTH, y: Math.floor(i / WIDTH) }; }
     });
     if (!target) target = { x: state.player.x < WIDTH / 2 ? 0 : WIDTH - 1, y: TUNNEL_Y };
-    const dirs = shortestPath(state.map, state.player, target) || [];
-    const cells = [{ x: state.player.x, y: state.player.y }];
-    for (const dir of dirs) cells.push(nextCell(state.map, cells[cells.length - 1].x, cells[cells.length - 1].y, dir));
-    return cells;
+    return pathCells(state.map, state.player, target);
   }
   function serialize(state) {
-    const { map, ...data } = state;
+    const { map, path, ...data } = state;
+    if (path) {
+      const { x, y } = path[path.length - 1];
+      data.destination = { x, y };
+    }
     return JSON.stringify(data);
   }
   function restore(raw) {
@@ -328,6 +361,8 @@
       const copyActor = a => ({ x: a.x, y: a.y, dir: a.dir, to: a.to ? { x: a.to.x, y: a.to.y } : null, progress: a.progress });
       for (const key of ['rng', 'phase', 'score', 'lives', 'totalMs', 'levelMs', 'captures', 'remaining', 'queued', 'powerMs', 'chain', 'invincibleMs']) state[key] = data[key];
       state.player = copyActor(data.player);
+      if (data.destination !== undefined && (state.queued || !['playing', 'paused'].includes(state.phase) ||
+        !setDestination(state, data.destination))) return null;
       state.enemies = data.enemies.map(a => ({ ...copyActor(a), id: a.id, mode: a.mode, releaseMs: a.releaseMs }));
       state.pellets = data.pellets.slice(); state.remainder = 0;
       if (state.phase === 'playing') state.phase = 'paused';
@@ -335,6 +370,6 @@
     } catch { return null; }
   }
   return Object.freeze({ WIDTH, HEIGHT, TUNNEL_Y, LEVELS, STEP, DIRS, index, buildLevel, walkable, nextCell,
-    neighbors, distances, shortestPath, createGame, start, pause, queueTurn, nextLevel, restart,
+    neighbors, distances, shortestPath, nearestCell, createGame, start, pause, queueTurn, walkTo, nextLevel, restart,
     playerSpeed, enemySpeed, position, enemyTarget, enemyDirection, advance, escapePath, serialize, restore });
 });

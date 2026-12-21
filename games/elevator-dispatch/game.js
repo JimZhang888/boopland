@@ -18,7 +18,7 @@
   const seatLabel=p=>p.to+symbol(p);
   const forecast=w=>w[1]+'→'+w.slice(2).join('·');
   const remaining=at=>'+'+Math.ceil(at-shift.now)+'s';
-  let shift=new Shift(), book={}, previous={}, sessions={}, volatile=false;
+  let shift=new Shift(window.BooplandFeed?.pick(count) ?? 0), book={}, previous={}, sessions={}, volatile=false;
   let mode='all', speed=1, auto=false, modal='', returnFocus, previousModal='';
   let draft=[],draftMode,planError='',flash=null;
   let requestId=0,lastFrame=null,lastPaint=-Infinity,lastSave=0;
@@ -26,7 +26,7 @@
 
   function load() {
     let saved;
-    try { saved=localStorage.getItem(storageKey); } catch { volatile=true; }
+    try { saved=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); } catch { volatile=true; }
     if(!saved) return;
     try {
       const data=JSON.parse(saved);
@@ -60,7 +60,7 @@
     }
     const days=Object.keys(book).filter(k=>k.length===10).sort();
     while(days.length>31) delete book[days.shift()];
-    try { localStorage.setItem(storageKey,JSON.stringify({v:1,current:here(),sessions:slots,book,speed,auto,mode})); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({v:1,current:here(),sessions:slots,book,speed,auto,mode})); }
     catch { volatile=true; }
   }
   function finish() {

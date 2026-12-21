@@ -10,16 +10,17 @@
   const badge=(n=3)=>[1,2,3].map(i=>'<svg aria-hidden="true" class="'+(n>=i?'on':'')+'"><use href="#star"/></svg>').join('');
   const number=n=>String(n).padStart(2,'0');
   function save(){
-    try{localStorage.setItem(store,JSON.stringify({level,best,path:end?'':move?.result?path.slice(0,-1):path}))}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(store,JSON.stringify({level,best,path:end?'':move?.result?path.slice(0,-1):path}))}
     catch{blocked=true}
   }
   function restore(){
     let data;
-    try{data=JSON.parse(localStorage.getItem(store))}catch{}
+    try{data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(store))}catch{}
     if(Array.isArray(data?.best))best=best.map((_,i)=>{
       const n=data.best[i];return Number.isSafeInteger(n)&&n>=Windows[i].par&&n<=9999?n:0;
     });
     if(Number.isInteger(data?.level)&&data.level>=0&&data.level<N)level=data.level;
+    if (window.BooplandFeed) level = window.BooplandFeed.pick(N);
     l=Windows[level];s=l.start;
     if(typeof data?.path==='string'&&/^[URDL]{1,9999}$/.test(data.path)){
       for(const d of data.path){

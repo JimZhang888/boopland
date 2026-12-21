@@ -7,10 +7,10 @@
   const key='boomerang-orchard.v1', models=['oak','moon','reed'];
   let save={stars:{},scores:{},level:1,best:0};
   try {
-    const previous=JSON.parse(localStorage.getItem(key));
+    const previous=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if(previous&&previous.stars&&previous.scores&&Number.isInteger(previous.level))save=previous;
   } catch {}
-  function persist(){try{localStorage.setItem(key,JSON.stringify(save))}catch{}}
+  function persist(){try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(save))}catch{}}
   let level,board,fox,goal,left,points,used,combo,aim,flight,pointer,message,ttl,pop,mode,wave,seed,guided,modal,over,stars,history;
   let newAlbum=false,settle=null,kind=0,clock=0,last=0;
   function all(){return board.fruit.every(p=>p.taken)}
@@ -306,6 +306,7 @@
   });
   addEventListener('boopland:languagechange',()=>{hud();if(modal)open(modal)});
   const pending=save.current;
+  if (window.BooplandFeed) save.level = window.BooplandFeed.pick(48) + 1;
   play(clamp(Number.isInteger(pending?.level)?pending.level:save.level,1,48),false,false,pending);
   new ResizeObserver(resize).observe($('frame'));resize();requestAnimationFrame(frame);
 })();

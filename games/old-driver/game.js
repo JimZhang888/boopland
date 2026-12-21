@@ -3,7 +3,7 @@
   const E = window.ParkingEngine, I = window.BooplandI18n;
   if(!E || !I)return; // The shared loader already owns startup failure and retry.
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`driver.${key}`, values);
-  const canvas = $('game'), ctx = canvas.getContext('2d'), game = new E.Game();
+  const canvas = $('game'), ctx = canvas.getContext('2d'), game = new E.Game(window.BooplandFeed?.pick(E.levels.length));
   const lot = document.createElement('canvas');
   let paintedLevel;
   const keys = new Set(), pointers = new Map();
@@ -25,7 +25,7 @@
   function readRecords(){
     const out={};
     try {
-      const saved=JSON.parse(localStorage.getItem(storageKey));
+      const saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey));
       for(const level of E.levels) level.lines.forEach((_,i)=>{
         const key=routeKey(level,i), r=saved?.[key];
         if(!r || !validNumber(r.score,1500) || !Number.isInteger(r.stars) || r.stars<1 || r.stars>3)return;
@@ -45,7 +45,7 @@
     while(count<8 && records[E.levels[count-1].id])count++;
     return count;
   }
-  const locked=i=>i<8 && i>=unlocked() && !records[E.levels[i].id];
+  const locked=i=>!window.BooplandFeed && i<8 && i>=unlocked() && !records[E.levels[i].id];
   function saveResult() {
     const key=currentKey(), r=game.result;
     if(!sessionOnly)records={...records,...readRecords()};
@@ -56,7 +56,7 @@
     records[key]={score:Math.max(old?.score||0,r.score),stars:Math.max(old?.stars||0,r.stars),
       fast:Math.min(old?.fast||Infinity,r.time),precision:Math.max(old?.precision||0,r.accuracy),
       trace:recordChanged || (!old?.trace&&old.score===r.score)?trace:old.trace};
-    try {localStorage.setItem(storageKey,JSON.stringify(records));} catch {sessionOnly=true;}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify(records));} catch {sessionOnly=true;}
   }
   function clearInput() {
     keys.clear(); pointers.clear(); lock=0; drag=0;

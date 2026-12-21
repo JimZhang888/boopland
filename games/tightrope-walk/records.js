@@ -7,9 +7,9 @@ const RopeRecords = (() => {
   function read() {
     try {
       let data;
-      try {data=JSON.parse(localStorage.getItem(key));}catch(e){if(!(e instanceof SyntaxError))throw e;}
+      try {data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));}catch(e){if(!(e instanceof SyntaxError))throw e;}
       book.rows.forEach((r,i)=>{
-        const prior=i<3?valid(Number(localStorage.getItem(old+i)),1000):0;
+        const prior=i<3?valid(Number((window.BooplandFeed?.storage ?? localStorage).getItem(old+i)),1000):0;
         const row=Array.isArray(data?.rows)?data.rows[i]:null;
         r.base=Math.max(r.base,prior,valid(row?.base,1000));
         r.best=Math.max(r.best,r.base,valid(row?.best,6000));
@@ -21,8 +21,8 @@ const RopeRecords = (() => {
   }
   function save(){
     try{
-      localStorage.setItem(key,JSON.stringify(book));
-      for(let i=0;i<3;i++) if(book.rows[i].base) localStorage.setItem(old+i,String(book.rows[i].base));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book));
+      for(let i=0;i<3;i++) if(book.rows[i].base) (window.BooplandFeed?.storage ?? localStorage).setItem(old+i,String(book.rows[i].base));
     }catch{temporary=true;}
   }
   function record(s,result){

@@ -46,7 +46,7 @@
   const histories=pages(), futures=pages(), books=pages();
   const saveData = { level:0, designs:{}, freeDesigns:{}, stars:{}, best:{}, cleared:{}, mode:'free', day:levels[dailyIndex].day, books, history:histories, redo:futures };
   let storageAvailable=true, recovered=false, saved;
-  try { saved=localStorage.getItem(storageKey); } catch { storageAvailable=false; }
+  try { saved=(window.BooplandFeed?.storage ?? localStorage).getItem(storageKey); } catch { storageAvailable=false; }
   try { saved=JSON.parse(saved); } catch { saved=null; recovered=true; }
   if(saved && typeof saved==='object') {
     saveData.level=Number.isInteger(saved.level)&&levels[saved.level]?saved.level:0;
@@ -85,7 +85,7 @@
   let buildMode = saveData.mode;
   const designStore = () => buildMode === 'free' ? saveData.freeDesigns : saveData.designs;
   const activeLevel = index => levels[index].parts ? levels[index] : buildMode === 'free' ? E.freeLevel(levels[index]) : levels[index];
-  let levelIndex = saveData.level, level = activeLevel(levelIndex), design = clone(designStore()[levelIndex] || level.parts || []);
+  let levelIndex = window.BooplandFeed?.pick(E.LEVELS.length) ?? saveData.level, level = activeLevel(levelIndex), design = clone(designStore()[levelIndex] || level.parts || []);
   let tool = level.patch?.type || 'road', selected = null, cursor = null, hoverEdge = -1, movePreview = null;
   let simulation = null, speed = 1, press = null, toastTimer = null, toastMessage = null, dialogMode = null;
   let lastTime = 0, animation = 0, resultShown = false, uiTime = 0, keyboard = false;
@@ -95,12 +95,12 @@
 
   function persist() {
     saveData.level = levelIndex; designStore()[levelIndex] = clone(design); saveData.mode = buildMode; saveData.history = histories;
-    try { localStorage.setItem(storageKey, JSON.stringify(saveData)); storageAvailable=true; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify(saveData)); storageAvailable=true; }
     catch {
       // In a full store retain current work, plans and scores ahead of history.
       try {
         const trim=store=>Object.fromEntries(Object.entries(store).map(([mode,list])=>[mode,list.map((arr,i)=>arr.slice(i===levelIndex?-20:-2))]));
-        localStorage.setItem(storageKey,JSON.stringify({...saveData, history:trim(histories),redo:trim(futures)}));
+        (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey,JSON.stringify({...saveData, history:trim(histories),redo:trim(futures)}));
       } catch { if(storageAvailable)toast('noStorage'); storageAvailable=false; }
     }
   }
@@ -573,7 +573,7 @@
         if(!level.sandbox&&saveData.best[i]!==undefined)button.append(create('small','',t('bestCost',{value:saveData.best[i]})));
         button.addEventListener('click',()=>loadLevel(i));grid.append(button);
       });
-      content.append(create('p','help-foot',t(storageAvailable?'saveNote':'noStorage')));
+      content.append(create('p','help-foot',(window.BooplandFeed?.saveNote ?? t(storageAvailable?'saveNote':'noStorage'))));
     } else if (dialogMode === 'result' && simulation) {
       const won=simulation.status==='won', stars=E.stars(level,design,simulation);
       content.append(create('div',`result-art${won?'':' result-fail'}`,won?level.sandbox?'✓':'★'.repeat(stars)+'☆'.repeat(3-stars):'⌁'),title(t(won?'won':'lost'),'result-title'));

@@ -323,7 +323,7 @@
     const motion = createMotion();
     const grain = makeGrain(ctx);
 
-    function paint(current, overview, aim) {
+    function paint(current, overview, aim, walk=[]) {
       const { width, height } = canvas.getBoundingClientRect();
       if (width < 1 || height < 1) return null;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -390,6 +390,22 @@
         }
       }
       ctx.globalAlpha = 1;
+      if (walk.length) {
+        ctx.save();
+        ctx.lineWidth = Math.max(1.4,cell*.065);
+        ctx.strokeStyle = '#20655c';
+        ctx.beginPath();
+        ctx.moveTo(left(hero.x+.5),top(hero.y+.5));
+        for (const n of walk) ctx.lineTo(left(n%map.w+.5),top(Math.floor(n/map.w)+.5));
+        ctx.setLineDash([cell*.12,cell*.13]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const n=walk.at(-1);
+        ctx.beginPath();
+        ctx.arc(left(n%map.w+.5),top(Math.floor(n/map.w)+.5),cell*.38,0,2*Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
       view.actors = [];
       for (const enemy of enemies) {
         const old = step?.actors.get(enemy.id);

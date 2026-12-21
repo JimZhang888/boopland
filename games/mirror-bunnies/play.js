@@ -7,7 +7,7 @@
   const keyName=tile=>tile==='#'?'wall':tile==='.'?'eraser':tile;
   const color=['#b45034','#286960'], reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let keep=true, saveData={};
-  try {saveData=JSON.parse(localStorage.getItem(key)||'{}')||{}} catch {}
+  try {saveData=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)||'{}')||{}} catch {}
   if(typeof saveData!=='object' || Array.isArray(saveData))saveData={};
   if(!saveData.best || typeof saveData.best!=='object')saveData.best={};
   if(!saveData.paths || typeof saveData.paths!=='object')saveData.paths={};
@@ -18,7 +18,7 @@
   let timer=0,playTimer=0,replaying=false;
   function persist(){
     if(!keep)return;
-    try{localStorage.setItem(key,JSON.stringify(saveData))}
+    try{(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(saveData))}
     catch{ keep=false; $('message').textContent=t('temp') }
   }
   function record() {
@@ -360,5 +360,5 @@
   window.addEventListener('boopland:languagechange',()=>{paint();if(sheet.open)openSheet(dialogType)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){action=null;aim(null)}});
   if(saveData.last===0&&saveData.day!==idFor(0))saveData.last=saveData.lastMain||1;
-  openLevel(saveData.last??1);
+  openLevel(window.BooplandFeed ? window.BooplandFeed.pick(100) + 1 : (saveData.last??1));
 })();

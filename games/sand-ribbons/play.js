@@ -24,7 +24,7 @@
     return {...s,a};
   }
   let saved={}, memoryOnly=false;
-  try { saved=JSON.parse(localStorage.getItem(key))||{}; } catch { /* A fresh tray is always playable. */ }
+  try { saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))||{}; } catch { /* A fresh tray is always playable. */ }
   const book={
     best:isInt(saved.best)?saved.best:0,
     stars:levels.map((l,i)=>isInt(saved.stars?.[i],l.limit)?saved.stars[i]:0),
@@ -35,7 +35,7 @@
     if(valid && Number(!!s.id)===i)book.slots[i]=s;
   }
   function write() {
-    try {localStorage.setItem(key,JSON.stringify(book));memoryOnly=false;} catch {memoryOnly=true;}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(book));memoryOnly=false;} catch {memoryOnly=true;}
   }
   let game,phase,preview,step,groups,depth,time,clock,lock,burst,particles,gesture,menu,previous,result;
   let raf=0,last=0,previewDirty=false;
@@ -365,7 +365,7 @@
   });
   Art.resize();
   const current=unpack(book.slots[book.current]) || unpack(book.slots[1-book.current]);
-  spawn(current||Sand.create(0,1+Math.floor(Math.random()*4294967294)));
+  spawn(current||Sand.create((window.BooplandFeed?.pick(levels.length) ?? -1) + 1,1+Math.floor(Math.random()*4294967294)));
   if(current?.started)openMenu('pause');
   new ResizeObserver(resize).observe(board);
   window.addEventListener('resize',resize);

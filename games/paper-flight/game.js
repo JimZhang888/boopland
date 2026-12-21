@@ -11,10 +11,11 @@
   const frameArt = ['airframe-player.webp','swallow.svg','crane.svg'];
   let panel=null,unlocked=0,temporary=false;
   const storage = {
-    get(key) { try { return localStorage.getItem(key); } catch { temporary=true; return null; } },
-    set(key, value) { try { localStorage.setItem(key, String(value)); } catch { temporary=true; } }
+    get(key) { try { return (window.BooplandFeed?.storage ?? localStorage).getItem(key); } catch { temporary=true; return null; } },
+    set(key, value) { try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, String(value)); } catch { temporary=true; } }
   };
   const log=readLog(storage.get(key),storage.get(oldKey));
+  if (window.BooplandFeed) log.selected = window.BooplandFeed.pick(missions.length);
   let best = log.best;
   flight.reset(log.selected,log.frame); flight.mode='ready';
   function persist() {
@@ -381,7 +382,7 @@
         const row=el(list,'div','','row');
         for(let j=0;j<3;j++) {
           const i=chapter*3+j, btn=el(row,'button');
-          btn.disabled=i>count; btn.setAttribute('aria-pressed',log.selected===i);
+          btn.disabled=!window.BooplandFeed && i>count; btn.setAttribute('aria-pressed',log.selected===i);
           el(btn,'b',number(i));
           el(btn,'span',btn.disabled?'—':marks(log.stars[i]),'marks');
           if(log.scores[i]) el(btn,'span',String(log.scores[i]));
@@ -504,7 +505,7 @@
   window.addEventListener('pagehide', () => { pause(); saveBest(); cancelAnimationFrame(frameId); if (audio) audio.suspend().catch(() => {}); });
   window.addEventListener('pageshow', () => { resize(); updateOverlay(); });
   window.addEventListener('boopland:languagechange', () => { updateOverlay(); render(); });
-  window.addEventListener('storage', event => { if (event.key === 'boopland-paper-flight-best') { const value = Number(event.newValue); if (Number.isSafeInteger(value) && value<=999999999 && value > best) { best = Math.floor(value); updateHUD(true); } } });
+  if (!window.BooplandFeed) window.addEventListener('storage', event => { if (event.key === 'boopland-paper-flight-best') { const value = Number(event.newValue); if (Number.isSafeInteger(value) && value<=999999999 && value > best) { best = Math.floor(value); updateHUD(true); } } });
   new ResizeObserver(resize).observe($('stage'));
   resize(); updateOverlay();
 })();

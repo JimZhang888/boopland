@@ -71,7 +71,7 @@
   // All history entries are scoped to this 6×6 paper. Validate saved moves by
   // replaying legal punches, including undo branches, before restoring a card.
   function read() {
-    try {return JSON.parse(localStorage.getItem(key)) || {}}
+    try {return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key)) || {}}
     catch {return {}}
   }
   const raw=read();
@@ -85,6 +85,10 @@
   const stack=list=>Array.isArray(list)&&list.length<=81&&list.length&&list.every(valid)?list:['0'];
   const sketch=stack(raw.sketch);
   let pos=Number.isInteger(raw.pos)&&valid(sketch[raw.pos])?raw.pos:sketch.length-1;
+  if (window.BooplandFeed) {
+    index = window.BooplandFeed.pick(levels.length);
+    mode = 'repair';
+  }
   let level=levels[index], run, selection=null, selected='draw', pointer=null, anchor=null;
   let hint=null, note='', focus=0, hover=null, paused=false;
   let modal=null, custom=null, compareTo=null;
@@ -125,7 +129,7 @@
   let shape=level.shapes[0];
   function save() {
     try {
-      localStorage.setItem(key,JSON.stringify({mode,custom:custom?{art:custom.art,name:custom.name,start:hex(level.start),run}:null,index,runs,stars,album,sketch,pos}));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({mode,custom:custom?{art:custom.art,name:custom.name,start:hex(level.start),run}:null,index,runs,stars,album,sketch,pos}));
       $('volatile').hidden=true;
     } catch { $('volatile').hidden=false; }
   }

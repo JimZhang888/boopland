@@ -9,7 +9,7 @@
   let best=Array(Trails.length).fill(null),index=0,furthest=0;
   const records=Array(Trails.length).fill(null);
   try {
-    const data=JSON.parse(localStorage.getItem(key));
+    const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
     if(Array.isArray(data?.best)) {
       data.best.slice(0,Trails.length).forEach((v,i)=>{
         if(i===furthest&&Number.isInteger(v)&&v>=12&&v<=Trails[i].cap) {
@@ -24,7 +24,7 @@
     }
   } catch { /* Continue in memory if browser storage is blocked or damaged. */ }
   function save(at=index) {
-    try {localStorage.setItem(key,JSON.stringify({best,at,routes:records}));} catch {}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({best,at,routes:records}));} catch {}
   }
   const state={level:Trails[index],pts:[],world:null,preview:null,cursor:null,block:''};
   let active=null,used=0,hint=0,speed=1,prevTime=0,carry=0,book='',message='',expires=0,newBest=false;
@@ -247,7 +247,8 @@
   window.addEventListener('boopland:languagechange',refresh);
   new ResizeObserver(()=>{Paper.resize();render()}).observe($('#stage'));
   const start=Paper.ready.then(()=>{
-    Paper.resize();reset();requestAnimationFrame(frame);
+    if (window.BooplandFeed) index = furthest = window.BooplandFeed.pick(Trails.length);
+  Paper.resize();reset();requestAnimationFrame(frame);
   });
   window.BooplandLoader?.waitFor(start);
 })();

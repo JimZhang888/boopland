@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#f5f3eb">
   <meta name="description" content="森林炸弹人：种下果实，唤醒花岛。" data-i18n-content="forest.description">
   <title>森林炸弹人 · Boopland</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6" data-load-images=".intro-illustration img"></script>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6" data-load-images=".intro-illustration img"></script>
   <link rel="icon" href="./cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=3eb324dee0fa">
   <main class="game-shell" id="shell">
     <header class="topbar">
       <a class="back" href="../../games.html"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
@@ -81,7 +81,7 @@
         </div>
       </section>
 
-      <aside class="trail-only guide-panel"><h2 data-i18n="forest.trail">花岛冒险</h2><div id="atlas"></div><p data-i18n="forest.guide">每种一颗果实，再走或等三步，波纹向四方各走两格。橙色格会被波纹扫过。点方向走一步，也可点相邻格。在目标步数内到家可得金叶。</p><button id="best-play" data-i18n="forest.bestPlay">最佳路线</button></aside>
+      <aside class="trail-only guide-panel"><h2 data-i18n="forest.trail">花岛冒险</h2><div id="atlas"></div><p data-i18n="forest.guide">每种一颗果实，再走或等三步，波纹向四方各走两格。橙色格会被波纹扫过。点目的地走最短路。果实倒计时中，每次只走一步。在目标步数内到家可得金叶。</p><button id="best-play" data-i18n="forest.bestPlay">最佳路线</button></aside>
       <aside class="backpack">
         <div class="section-heading"><span data-i18n="forest.backpack">林间小背包</span><span aria-hidden="true">✳</span></div>
         <p class="small-note" data-i18n="forest.pickupNote">木箱里，藏着一点好运。</p>
@@ -102,12 +102,12 @@
     <div class="help-heading"><h2 id="help-title" data-i18n="forest.help">森林手册</h2><button id="close-help" class="icon-button" type="button" data-i18n-label="forest.close">×</button></div>
     <section class="trail-help">
       <h3 data-i18n="forest.trail">花岛冒险</h3>
-      <p data-i18n="forest.trailGoal">开出所有花，再去小木屋。</p><p data-i18n="forest.guide">每种一颗果实，再走或等三步，波纹向四方各走两格。橙色格会被波纹扫过。点方向走一步，也可点相邻格。在目标步数内到家可得金叶。</p>
+      <p data-i18n="forest.trailGoal">开出所有花，再去小木屋。</p><p data-i18n="forest.guide">每种一颗果实，再走或等三步，波纹向四方各走两格。橙色格会被波纹扫过。点目的地走最短路。果实倒计时中，每次只走一步。在目标步数内到家可得金叶。</p>
       <div class="help-keys"><kbd>Z</kbd><span data-i18n="forest.undo">撤一步</span><kbd>H</kbd><span data-i18n="forest.hint">提示</span></div>
       <p data-i18n="forest.relay">蓝果会接力，向四周再传三格。</p><p data-i18n="forest.box">波纹遇箱就停，木箱消失后可以通过。</p><p data-i18n="forest.pond">波纹在水边停下，水面长出浮叶桥。</p><p data-i18n="forest.moon">紫花遇波纹会开，再碰一次会合拢。</p>
     </section><h3 data-i18n="forest.start">经典五林地</h3><p data-i18n="forest.duelGoal">一颗心，60 秒。避开波纹，赢过一位伙伴。</p><p data-i18n="forest.helpGoal">击败三位电脑对手，穿过五片林地。每关限时 150 秒；爱心耗尽或超时则冒险结束。过关恢复一颗爱心，保留道具。</p>
     <div class="help-keys"><kbd>WASD / ↑↓←→</kbd><span data-i18n="forest.move">移动</span><kbd data-i18n="forest.space">空格</kbd><span data-i18n="forest.plant">种果</span><kbd>P / Esc</kbd><span data-i18n="forest.pause">暂停</span></div>
-    <p data-i18n="forest.helpTouch">按住方向连续走，短按走一格。移动中种果会落在下一格。</p>
+    <p data-i18n="forest.helpTouch">点空地自动走，方向键随时接管。移动中种果会落在下一格。</p>
     <p data-i18n="forest.helpBomb">实时对战中果实在 2.4 秒后释放十字波纹，持续约 0.6 秒。岩石挡住波纹，每个方向只打开第一个木箱。</p>
     <p data-i18n="forest.helpSafety">离开后不能踩回果实。所有波纹都会扣心，受伤后短暂无敌。叶盾不叠加。</p>
     <p data-i18n="forest.helpItems">波纹散去后捡道具。对手也能捡，下一波会冲走道具。</p>
@@ -122,10 +122,10 @@
   </dialog>
   <dialog id="island-dialog"><div class="help-heading"><h2 data-i18n="forest.islands">选岛</h2><button id="close-islands" class="icon-button" data-i18n-label="forest.back">×</button></div><p id="progress"></p><div id="island-list"></div><button id="watch-best" data-i18n="forest.bestPlay">最佳路线</button></dialog>
   <script src="../../i18n.js"></script>
-  <script src="./translations.js"></script>
-  <script src="./engine.js"></script>
+  <script src="./translations.js?v=226ecd8ddb15"></script>
+  <script src="./engine.js?v=6ce9e8616011"></script>
   <script src="./trail.js"></script>
-  <script src="./scene.js"></script>
-  <script src="./game.js"></script>
+  <script src="./scene.js?v=70c978bf7efd"></script>
+  <script src="./game.js?v=0f457fff5026"></script>
 </body>
 </html>

@@ -4,9 +4,9 @@ function EchoBook() {
   const key='boopland-echo-maze-v2', checkpoint='boopland-echo-maze-next-level';
   let legacy=0, raw, writable=true;
   try {
-    const value=localStorage.getItem(checkpoint);
+    const value=(window.BooplandFeed?.storage ?? localStorage).getItem(checkpoint);
     if(/^(?:[1-9]|[1-5]\d)$/.test(value)) legacy=Number(value);
-    raw=localStorage.getItem(key);
+    raw=(window.BooplandFeed?.storage ?? localStorage).getItem(key);
   } catch { writable=false; }
   const today=echoDate();
   const valid=level=>Number.isInteger(level) && level>=0 && level<78 || level===today;
@@ -49,9 +49,9 @@ function EchoBook() {
     if(game.log && !game.won && !game.lost && game.log.length<=24000) data.runs[k]=game.log;
     else delete data.runs[k];
     try {
-      localStorage.setItem(key,JSON.stringify(data));
+      (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data));
       if(game.won && typeof k==='number' && k<60)
-        localStorage.setItem(checkpoint,String(data.completed%60));
+        (window.BooplandFeed?.storage ?? localStorage).setItem(checkpoint,String(data.completed%60));
     } catch { writable=false; }
   }
   function resume(level) { return decode(level,data.runs[level]) || EchoMaze.start(level); }

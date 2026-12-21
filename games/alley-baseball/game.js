@@ -130,14 +130,14 @@ $('pitch').innerHTML=`
 // Only save the inputs. Rebuild both the score and every replay through the same rules.
 const key='boopland:alley-baseball:1';
 let book={best:[0,0,0,0,0,0],hr:0,long:0,safe:0,practice:0,streak:0},stored=true;
-let s=B.start(),history=[],last=null,phase='ready',panel='',paused=false,clock=0,prev=0,raf=0;
+let s=B.start(window.BooplandFeed?.pick(6) ?? 0),history=[],last=null,phase='ready',panel='',paused=false,clock=0,prev=0,raf=0;
 let p=B.pitch(s),aim=null,replay=null,reviewFrom='',hitPhase='',inputLock=0;
 const practice=()=>s.mode==='practice', goal=()=>B.clubs[s.level][4];
 const won=()=>!practice()&&s.runs>=goal(), complete=()=>s.over||won();
 const valid=(v,cap=1e6)=>Number.isSafeInteger(v)&&v>=0&&v<=cap;
 function save(){
  try{
-  localStorage.setItem(key,JSON.stringify({book,level:s.level,mode:s.mode,seed:s.seed,
+  (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({book,level:s.level,mode:s.mode,seed:s.seed,
    inputs:history.map(e=>[e.swing,e.go])}));
  }catch{stored=false}
 }
@@ -153,7 +153,7 @@ function run(go){
 }
 function load(){
  try{
-  const data=JSON.parse(localStorage.getItem(key));
+  const data=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
   if(!data)return;
   const b=data.book;
   if(Array.isArray(b.best)&&b.best.length===6&&b.best.every(v=>valid(v,36))&&

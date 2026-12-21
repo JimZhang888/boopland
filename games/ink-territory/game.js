@@ -2,13 +2,14 @@
   'use strict';
   const E = window.InkTerritory, I = window.BooplandI18n;
   if (!E || !I || !window.InkTranslations) return; // The shared loader handles a failed dependency.
-  const $ = id => document.getElementById(id), t = (key, values) => I.t('ink.' + key, values);
+  const $ = id => document.getElementById(id), t = (key, values) => window.BooplandFeed && (key === 'saveOk' || key === 'bookNote') ? window.BooplandFeed.saveNote : I.t('ink.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), terrain = document.createElement('canvas');
   const modal = $('modal'), SAVE_KEY = 'boopland-ink-territory-v1', DAILY = SAVE_KEY+'-day', LIBRARY = SAVE_KEY+'-album';
   const STEP = 1 / 60, COUNT = E.TARGETS.length;
   const keyDirections = { ArrowUp:'up', ArrowRight:'right', ArrowDown:'down', ArrowLeft:'left', w:'up', d:'right', s:'down', a:'left' };
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  let game = E.create({ seed: Date.now() >>> 0 }), records = Array(COUNT).fill(null);
+  const firstPage = (window.BooplandFeed?.pick(COUNT) ?? 0) + 1;
+  let game = E.create({ seed: Date.now() >>> 0, level: firstPage }), records = Array(COUNT).fill(null);
   let started = false, paused = true, modalKind = 'welcome', helpReturn = 'welcome', confirmReturn = '';
   let saveMessage = 'saveOk', saved = null, daySave = null, terrainDirty = true, widthPx = 0, heightPx = 0;
   let raf = 0, lastTime = 0, accumulator = 0, moveTimer = 0, saveTimer = 0, lastClock = -1;
@@ -58,7 +59,7 @@
   }
   function readSave(key) {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(key);
       if (!raw) return null;
       if (raw.length > 450000) throw Error();
       const data = JSON.parse(raw), s = E.restore(data.game);
@@ -80,7 +81,7 @@
   }
   function readAlbum() {
     try {
-      const raw = localStorage.getItem(LIBRARY);
+      const raw = (window.BooplandFeed?.storage ?? localStorage).getItem(LIBRARY);
       if (!raw || raw.length>2100000) return;
       for (const [key,item] of Object.entries(JSON.parse(raw)).slice(0,37)) {
         if (!/^(?:[1-9]|[12]\d|30|\d{4}-\d{2}-\d{2})$/.test(key)) continue;
@@ -91,7 +92,7 @@
     } catch { /* The collection is independent of both active saves. */ }
   }
   function write(key,data) {
-    try { localStorage.setItem(key,JSON.stringify(data)); }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data)); }
     catch { saveMessage='saveOff'; }
     $('save-notice').textContent=t(saveMessage);
   }
@@ -140,7 +141,7 @@
   }
   function startNew() {
     records=Array(COUNT).fill(null);
-    activate(E.create({seed:(Date.now() ^ Math.floor(performance.now()*1000))>>>0}),'book');
+    activate(E.create({level:firstPage,seed:(Date.now() ^ Math.floor(performance.now()*1000))>>>0}),'book');
   }
   function loadSaved() {
     if (!saved) return startNew();

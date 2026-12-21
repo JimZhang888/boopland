@@ -6,7 +6,7 @@
   const key='boopland-ink-bloom-v1', count=bits=>bits.toString(2).replaceAll('0','').length;
   document.documentElement.style.setProperty('--paper','url('+Art.paper()+')');
   let saved;
-  try {saved=JSON.parse(localStorage.getItem(key))} catch {}
+  try {saved=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key))} catch {}
   let index=Number.isInteger(saved?.index)&&gardens[saved.index]?saved.index:0;
   let muted=saved?.muted===true, audio;
   const records=gardens.map((_,i)=>{
@@ -15,7 +15,7 @@
       path:typeof data?.path==='string'&&/^[0-4]{0,64}$/.test(data.path)?data.path:''};
   });
   function save() {
-    try {localStorage.setItem(key,JSON.stringify({index,muted,records}))}catch{}
+    try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify({index,muted,records}))}catch{}
   }
   const fields=new Map();
   function field(i) {
@@ -320,7 +320,7 @@
     update();guide(preview);
     if(dialog.open)renderPanel();
   });
-  begin(index);
+  begin(window.BooplandFeed?.pick(gardens.length) ?? index);
   if(!$('#petals').complete)$('#petals').addEventListener('load',()=>{
     paintStamps();
     painter.resize();

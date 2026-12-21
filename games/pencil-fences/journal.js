@@ -40,7 +40,7 @@ function fieldJournal() {
       const {grid,theme,marks,...stats} = f;
       fields[id] = {...stats, marks:pack(marks)};
     }
-    try { localStorage.setItem(key, JSON.stringify({current, fields})); available=true; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(key, JSON.stringify({current, fields})); available=true; }
     catch { available=false; }
   }
   function change(f, before) {
@@ -64,7 +64,7 @@ function fieldJournal() {
     else f.marks=unpack(base);
   }
   function read(storageKey) {
-    try { return JSON.parse(localStorage.getItem(storageKey)); }
+    try { return JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(storageKey)); }
     catch (e) { if (!(e instanceof SyntaxError)) available=false; return null; }
   }
   const saved = read(key);

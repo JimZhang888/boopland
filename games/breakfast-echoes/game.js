@@ -18,7 +18,7 @@
  function read() {
    const data={version:1,level:0,free:{items:'012',layout:0},speed:1,saves:{},best:{},record:0};
    try {
-     const d=JSON.parse(localStorage.getItem(key));
+     const d=JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(key));
      if(d?.version===1) {
        if(validLevel(d.level)) data.level=d.level;
        if([.5,1,2].includes(d.speed)) data.speed=d.speed;
@@ -45,7 +45,7 @@
    if(watching) return;
    s.tick=w.done?Math.max(w.tick,s.draft.at(-1)?.[0]??0):w.tick;
    data.saves[data.level]=s;
-   try {localStorage.setItem(key,JSON.stringify(data))} catch {}
+   try {(window.BooplandFeed?.storage ?? localStorage).setItem(key,JSON.stringify(data))} catch {}
  }
  function play(run) {
    playing=run;
@@ -494,7 +494,7 @@
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden) suspend()});
  window.addEventListener('pagehide',suspend);
- openOrder(data.level);
+ openOrder(window.BooplandFeed?.pick(B.menu.length) ?? data.level);
  requestAnimationFrame(frame);
 })();
 

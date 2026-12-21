@@ -16,15 +16,15 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
   const t = (key, values) => I.t('brickBreaker.' + key, values), storeKey = 'boopland-brick-breaker-v1';
   const canvas = $('board'), ctx = canvas.getContext('2d'), stage = $('stage');
   let saved = null, storageOK = true;
-  try { saved = E.restore(localStorage.getItem(storeKey)); } catch { storageOK = false; }
-  let state = saved || E.create({ seed: (Date.now() ^ 718391) >>> 0 });
+  try { saved = E.restore((window.BooplandFeed?.storage ?? localStorage).getItem(storeKey)); } catch { storageOK = false; }
+  let state = saved || E.create({ seed: (Date.now() ^ 718391) >>> 0, level: 1 + (window.BooplandFeed?.pick(E.LEVELS) ?? 0) });
   let screen = 'intro', priorScreen = null, restoreFocus = null, toastKey = null, toastValues = {}, toastUntil = 0;
   let keys = new Set(), hold = 0, dragging = false, previousFrame = null, particles = [], trails = new Map();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const color = ['#b6c879', '#81b9cd', '#efa571', '#cca1ba', '#e8c074', '#80bb9e', '#a6afd2'];
   const fmtTime = n => `${Math.floor(n / 60).toString().padStart(2, '0')}:${Math.floor(n % 60).toString().padStart(2, '0')}`;
   function persist() {
-    try { localStorage.setItem(storeKey, JSON.stringify(E.save(state))); } catch { storageOK = false; }
+    try { (window.BooplandFeed?.storage ?? localStorage).setItem(storeKey, JSON.stringify(E.save(state))); } catch { storageOK = false; }
   }
   function toast(key, values = {}) {
     toastKey = key; toastValues = values; toastUntil = performance.now() + 2300;
@@ -89,7 +89,9 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     $('card').dataset.screen = screen;
   }
   function restartRun() {
-    E.restart(state); saved = null; particles = []; trails.clear(); persist(); show(null);
+    if (window.BooplandFeed) state = E.create({ seed: state.seed, height: state.height, level: state.level });
+    else E.restart(state);
+    saved = null; particles = []; trails.clear(); persist(); show(null);
   }
   function beginRestart() {
     priorScreen = screen;
