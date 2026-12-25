@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="jelly-cling">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">果冻黏黏碰</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12q9-1 17 0"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><path d="M21.6 11.6c.4 13-19.1 13.2-19.3.5C2 0 21.2-1.4 21.6 11.6ZM9 9c.7-4 7-3.4 6 .8-.5 1.7-3 1.7-3 4M12 17v.2"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="m3 9 4-.2 5-5 .3 16.4-5.4-5.1-4-.1zM16 9q2.3 3 .1 6M19 5.5q5 6.5 0 13"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="m3 9 4-.2 5-5 .3 16.4-5.4-5.1-4-.1zM16 9l6 6m-.3-6L16 15"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3.3 10 3l-.1 6.7L3 10zM14 3l7 .4-.3 6.6-6.7-.4zM3 14.3l7-.3v7l-7-.2zM14 14l7 .2-.2 6.8-6.8-.3z"/></symbol>
+      <symbol id="i-up" viewBox="0 0 32 32"><path d="M16.5 27Q15.4 18 16 5.5M5 16.3 16 5l10.7 10.7" stroke-width="3.6"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 5M4 10c3-.5 8-.6 11-.4 7 .5 8 9-1 10H9.5"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6l6-.4M3.5 9A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 16.5C9 13 5.5 13 5.5 8.5c0-8.3 13-8.6 13-.2 0 4.3-3.2 4.5-3.3 7.8ZM9.3 19l5.3-.2M11 21.6h2M10 8.2l1.8 2.1 2.3-2.5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.1 6.8 1-4.8 5 .8 6.9-6-3-6 3L7 14.2 2 9.3 9 8Z" fill="#f8ce74"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5.4 5.4 13.2 13.2m.2-13.2L5 19"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5.5 6L20 6" stroke-width="3"/></symbol>
+    </defs>
+  </svg>
+  <main id="app">
+    <header>
+      <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg><use href="#i-back"/></svg><span data-i18n="common.back"></span>
+      </a>
+      <h1 data-i18n="title">果冻黏黏碰</h1>
+      <div>
+        <button id="sound" class="bare"><svg><use href="#i-volume"/></svg></button>
+        <button id="help" class="bare" data-i18n-title="help" data-i18n-label="help"><svg><use href="#i-help"/></svg></button>
+      </div>
+    </header>
+    <section id="play">
+      <section id="stats">
+        <button id="levels" data-i18n-title="levels"><svg><use href="#i-grid"/></svg><span id="level"></span></button>
+        <div><span data-i18n="moves"></span><b id="moves"></b></div>
+        <div><span data-i18n="target"></span><b id="target"></b></div>
+        <div><span data-i18n="best"></span><b id="best"></b></div>
+      </section>
+      <section id="stage">
+        <canvas id="board" role="img" tabindex="0" aria-describedby="goal msg"></canvas>
+      </section>
+      <section id="guide">
+        <canvas id="sample" width="640" height="150" aria-hidden="true"></canvas>
+        <div id="goal" data-i18n="goal"></div>
+      </section>
+      <section id="action">
+        <div id="msg" aria-live="polite"></div>
+        <div id="deck">
+          <section id="controls">
+            <div id="pad">
+              <button data-dir="3" data-i18n-label="left"><svg><use href="#i-up"/></svg></button>
+              <button data-dir="0" data-i18n-label="up"><svg><use href="#i-up"/></svg></button>
+              <button data-dir="2" data-i18n-label="down"><svg><use href="#i-up"/></svg></button>
+              <button data-dir="1" data-i18n-label="right"><svg><use href="#i-up"/></svg></button>
+            </div>
+            <div id="tools">
+              <button id="undo"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
+              <button id="reset"><svg><use href="#i-reset"/></svg><span data-i18n="reset"></span></button>
+              <button id="hint"><svg><use href="#i-hint"/></svg><span id="hintText"></span></button>
+            </div>
+          </section>
+          <section id="won" hidden>
+            <button id="next" class="accent"></button>
+            <div>
+              <button id="again"><svg><use href="#i-reset"/></svg><span data-i18n="again"></span></button>
+              <button id="replay"><svg><use href="#i-play"/></svg><span data-i18n="replay"></span></button>
+            </div>
+          </section>
+          <section id="watch" hidden>
+            <input type="range" min="0" value="0" id="seek" data-i18n-label="replay">
+            <div>
+              <button id="prev" data-i18n-label="prev"><svg><use href="#i-back"/></svg></button>
+              <button id="pause"><svg><use href="#i-stop"/></svg></button>
+              <button id="step" data-i18n-label="step"><svg style="transform:rotate(180deg)"><use href="#i-back"/></svg></button>
+              <button id="exit" data-i18n="exit"></button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="bar">
+      <h2 id="heading"></h2>
+      <button id="close" class="bare" data-i18n-label="close"><svg><use href="#i-cross"/></svg></button>
+    </div>
+    <div id="pages" class="scroll"></div>
+    <div id="rules" class="scroll">
+      <canvas id="demo" width="640" height="150" aria-hidden="true"></canvas>
+      <p data-i18n="rule1"></p><p data-i18n="rule2"></p>
+      <p data-i18n="rule3"></p><p data-i18n="rule4"></p>
+      <p data-i18n="keys"></p>
+      <button id="ok" class="accent" data-i18n="ok"></button>
+    </div>
+    <div class="foot">
+      <a href="../../games.html" data-i18n="common.back"></a>
+      <span id="saveNote"></span>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="strings.js"></script>
+  <script src="engine.js"></script>
+  <script src="levels.js"></script>
+  <script src="paint.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="burrows.name">狐狸换洞啦</title>
+  <script src="../../game-loader.js?v=2" data-scripts="4" data-random-start data-load-images="#map img.den,#mascot"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="paw" viewBox="0 0 24 24">
+      <g stroke="none" fill="currentColor"><ellipse cx="8.6" cy="5.3" rx="2.4" ry="3.4" transform="rotate(-12 9 5)"/><ellipse cx="15.3" cy="5.1" rx="2.4" ry="3.3" transform="rotate(14 15 5)"/><ellipse cx="3.4" cy="10.6" rx="2.1" ry="3.1" transform="rotate(-24 3 11)"/><ellipse cx="20.6" cy="10.4" rx="2.1" ry="3" transform="rotate(26 21 10)"/><path d="M4.8 17.3C5.3 15 7.4 14.3 8 13c1.2-2 2.1-3 4.1-3s3.3 1.2 4.3 3.2c1 1.7 3.8 3.1 2.8 6.1-1.4 4.2-5.5 1.6-7.3 1.6s-8.3 3-7.1-3.6Z"/></g>
+    </symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12q10-.5 17 0"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 7Q7 4 2 5l.3 14q5-1 9.7 1.3 4.1-2.2 9.7-1.3L22 5q-5.2-1-10 2v13M5 9l4 .9m-4 2.6 4 1m10-4.6-4 .9m4 2.6-4 1"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M4 3h6v7H3V4ZM14 3h7v7h-7zM4 14h6v7H3v-6ZM14 14h7v6l-1 1h-6z"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c-.3-4.4-4-4-3.3-9C6.8 1 17 1 18.3 8c.8 4.4-3.1 5-3.4 9Zm.5 3.2h5M11 22h2m-1-5v-6l-2-2m2 2 2-2M3 5 2 4m19 1 1-1M2 11H1m21 0h1"/></symbol>
+    <symbol id="rewind" viewBox="0 0 24 24"><path d="M8 4 2 10l6 5m-5-5.2c7 0 18-3 18 4.2 0 3.5-2 5.5-6.5 5.5h-4"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10c.9-7.5 10-9.7 15-4 6 7.5-2.7 19.7-12 13a8 8 0 0 1-2.5-3M3 4l.5 6.5L10 10"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><path d="m15 15 6.6 6.2"/><circle cx="10" cy="10" r="7.4"/><path d="M6.5 9q.5-2 2-2.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V4c6-4 8 3 15 0l-1 10c-6 2-8-4-14 0"/></symbol>
+  </defs>
+</svg>
+<main id="shell">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="burrows.name"></h1>
+    <button id="help" data-i18n-label="burrows.help"><svg><use href="#book"/></svg><span data-i18n="burrows.help"></span></button>
+  </header>
+  <section id="page">
+    <div class="status">
+      <button id="pick" aria-haspopup="dialog"><svg><use href="#grid"/></svg><span id="place"></span><span class="chev"></span></button>
+      <div class="possible"><svg><use href="#paw"/></svg><span id="count"></span></div>
+    </div>
+    <div class="quote">
+      <div id="portrait"><img id="mascot" draggable="false" alt="" src="scout.webp"></div>
+      <div id="bubble" aria-live="polite" aria-atomic="true"><strong id="headline"></strong><span id="message"></span></div>
+    </div>
+    <section id="board" data-i18n-label="burrows.board">
+      <div id="gate" hidden><svg viewBox="0 0 26 24"><path d="M5 3v18M21 3v18" stroke="#775332" stroke-width="4"/><path d="M2 7h22v9H2z" fill="#f7dfaf" stroke="#755d42"/><path d="M4 14 8 9m3 5 4-5m3 5 4-5" stroke="#b45432" stroke-width="3"/></svg><span id="gateLabel"></span><div id="cycle"></div></div>
+      <div id="map">
+        <svg id="trails" aria-hidden="true"></svg>
+        <div id="dens"></div>
+        <div id="track" aria-hidden="true"><img draggable="false" alt="" src="scout.webp"></div>
+      </div>
+    </section>
+    <div id="notebook">
+      <div class="loghead">
+        <span><svg><use href="#lens"/></svg><span id="logtitle" data-i18n="burrows.record"></span></span>
+        <strong id="budget"></strong>
+      </div>
+      <div id="trace"></div>
+    </div>
+    <div id="controls">
+      <button id="undo"><svg><use href="#rewind"/></svg><span data-i18n="burrows.undo"></span></button>
+      <button id="restart"><svg><use href="#reset"/></svg><span data-i18n="burrows.restart"></span></button>
+      <button id="hint"><svg><use href="#bulb"/></svg><span></span></button>
+      <button id="replay" hidden><svg><use href="#play"/></svg><span></span></button>
+      <button id="next" hidden><span></span><svg class="right"><use href="#back"/></svg></button>
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheetHead"><h2 id="sheetTitle"></h2><button id="close" data-i18n-label="burrows.close"><svg><use href="#cross"/></svg></button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="puzzles.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

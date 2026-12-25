@@ -7869,6 +7869,187 @@ window.GAME_LIST = [
       "pt-BR": { title: "Sabonete no gelo", description: "Cada mancha só para o sabonete uma vez. Limpe o piso e volte à saboneteira verde." }
     }
   },
+  // 噗通330 · 十款精选
+  {
+    title: "小猫借把伞",
+    description: "挪一挪伞，护住小猫，把雨滴沿着伞尖送进花盆，一滴不多，一滴不少。",
+    path: "./games/kitten-umbrella/index.html",
+    category: "解谜",
+    color: "#fdf2df",
+    cover: "./games/kitten-umbrella/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","321"],
+    locales: {
+      "en": { title: "Kitten Umbrellas", description: "Tilt the umbrellas to keep the kittens dry and give every flower just enough rain." },
+      "ja": { title: "子猫に傘を", description: "傘を動かして子猫を守り、花にぴったりの数の雨粒を届けよう。" },
+      "ko": { title: "고양이와 우산", description: "우산을 기울여 고양이를 지키고 꽃마다 필요한 만큼 빗물을 보내 주세요." },
+      "fr": { title: "Chatons sous la pluie", description: "Incline les parapluies pour abriter les chatons et donner à chaque fleur juste assez de pluie." },
+      "de": { title: "Kätzchen im Regen", description: "Kippe die Schirme, halte die Kätzchen trocken und gib jeder Blume genau genug Regen." },
+      "es": { title: "Gatitos bajo la lluvia", description: "Inclina los paraguas para proteger a los gatitos y dar a cada flor las gotas que necesita." },
+      "pt-BR": { title: "Gatinhos na chuva", description: "Incline os guarda-chuvas para proteger os gatinhos e dar a cada flor a quantidade certa de chuva." }
+    }
+  },
+  {
+    title: "抓石子儿",
+    description: "抛起白石，趁它在空中抓够彩石。等它落进绿带，稳稳接住！",
+    path: "./games/five-pebbles/index.html",
+    category: "动作",
+    color: "#fdf2df",
+    cover: "./games/five-pebbles/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","322"],
+    locales: {
+      "en": { title: "Pebble Toss", description: "Toss the white pebble, scoop up the right number of stones, then catch it on the way down." },
+      "ja": { title: "石拾い", description: "白い石を投げて、空中にある間に色石を拾おう。緑の帯に落ちてきたらキャッチ！" },
+      "ko": { title: "공기놀이", description: "흰 돌을 던지고 정해진 수만큼 색돌을 주워요. 흰 돌이 초록 띠로 떨어지면 받으세요!" },
+      "fr": { title: "Les osselets", description: "Lance le galet blanc, ramasse le bon nombre de galets colorés et rattrape le blanc au vol." },
+      "de": { title: "Steinchenspiel", description: "Wirf den weißen Stein hoch, sammle die richtige Zahl bunter Steine und fang den weißen wieder auf." },
+      "es": { title: "Piedritas", description: "Lanza la piedra blanca, recoge la cantidad indicada de piedras de color y atrapa la blanca al caer." },
+      "pt-BR": { title: "Cinco Marias", description: "Jogue a pedra branca para o alto, pegue a quantidade certa de pedras coloridas e apanhe a branca na descida." }
+    }
+  },
+  {
+    title: "狐狸换洞啦",
+    description: "每次查空，狐狸就跳到相邻的洞。算好查洞顺序，堵住所有逃跑路线！",
+    path: "./games/fox-burrows/index.html",
+    category: "解谜",
+    color: "#fdeed8",
+    cover: "./games/fox-burrows/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","323"],
+    locales: {
+      "en": { title: "Fox on the Move", description: "Each miss sends the fox to a neighboring burrow. Can you block every escape?" },
+      "ja": { title: "キツネの穴めぐり", description: "外すたびにキツネは隣の穴へ。調べる順番を考えて、逃げ道を全部ふさごう！" },
+      "ko": { title: "여우가 굴을 옮겨요", description: "놓칠 때마다 여우는 이웃 굴로 옮겨 가요. 굴을 살필 순서를 정해 모든 도주로를 막아 보세요!" },
+      "fr": { title: "Renard en cavale", description: "À chaque échec, le renard gagne un terrier voisin. Dans quel ordre les fouiller pour le coincer ?" },
+      "de": { title: "Fuchs auf der Flucht", description: "Bei jedem Fehlgriff huscht der Fuchs zum Nachbarbau. In welcher Reihenfolge sperrst du alle Fluchtwege?" },
+      "es": { title: "Zorro a la fuga", description: "Cada vez que fallas, el zorro salta a una madriguera vecina. Encuentra el orden que le cierre todas las salidas." },
+      "pt-BR": { title: "Raposa em fuga", description: "A cada erro, a raposa pula para uma toca vizinha. Descubra a ordem certa para fechar todas as saídas." }
+    }
+  },
+  {
+    title: "蚕宝啃树叶",
+    description: "咬断绿叶，让黄叶掉下来喂蚕宝，给瓢虫留条路。",
+    path: "./games/silkworm-leaf/index.html",
+    category: "益智",
+    color: "#fbf0dd",
+    cover: "./games/silkworm-leaf/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","324"],
+    locales: {
+      "en": { title: "Silkworm Snacks", description: "Nibble the green patches to drop the yellow ones. Keep the ladybugs on the leaf!" },
+      "ja": { title: "かいこのごはん", description: "緑をかじって黄色い葉を落とそう。てんとう虫は落とさないでね。" },
+      "ko": { title: "누에의 잎사귀", description: "초록 잎을 갉아 노란 잎을 떨어뜨려요. 무당벌레는 지켜 주세요!" },
+      "fr": { title: "Le ver à soie", description: "Croque le vert pour faire tomber le jaune sans faire tomber les coccinelles." },
+      "de": { title: "Seidenraupe", description: "Knabbere am Grün, bis Gelb fällt. Lass die Käfer auf dem Blatt!" },
+      "es": { title: "Gusanito de seda", description: "Muerde lo verde para que caiga lo amarillo sin que se caigan las mariquitas." },
+      "pt-BR": { title: "Bichinho-da-seda", description: "Morda o verde para derrubar o amarelo sem deixar as joaninhas caírem." }
+    }
+  },
+  {
+    title: "粉笔跳房子",
+    description: "投出沙包，单脚双脚跳过粉笔格，折返捡包，和同桌比比谁更快。",
+    path: "./games/chalk-hopscotch/index.html",
+    category: "动作",
+    color: "#fdf0de",
+    cover: "./games/chalk-hopscotch/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","325"],
+    locales: {
+      "en": { title: "Chalk Hopscotch", description: "Toss a beanbag, hop up the chalk squares and pick it up on the way back. Race a friend!" },
+      "ja": { title: "チョークけんけんぱ", description: "お手玉を投げ、けんけんぱで折り返そう。帰りに拾って友達とタイム勝負！" },
+      "ko": { title: "분필 사방치기", description: "모래주머니를 던지고 분필 칸을 뛰어가세요. 돌아오는 길에 주워서 친구와 기록을 겨뤄요!" },
+      "fr": { title: "Marelle à la craie", description: "Lance ton sac, saute de case en case et ramasse-le au retour. Défie un ami au chrono !" },
+      "de": { title: "Hüpfkästchen", description: "Wirf das Säckchen, hüpf die Kästchen ab und sammle es auf dem Rückweg ein. Wer ist schneller?" },
+      "es": { title: "Rayuela de tiza", description: "Lanza el saquito, salta por las casillas y recógelo al volver. ¡Compite con un amigo!" },
+      "pt-BR": { title: "Amarelinha de giz", description: "Jogue o saquinho, pule pelas casas e pegue o saquinho na volta. Quem chega primeiro?" }
+    }
+  },
+  {
+    title: "冰淇淋别倒！",
+    description: "拖动甜筒，让摇晃的塔顶接住冰淇淋。稳住一秒，添上樱桃！",
+    path: "./games/wobble-cone/index.html",
+    category: "动作",
+    color: "#fdf2df",
+    cover: "./games/wobble-cone/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","326"],
+    locales: {
+      "en": { title: "Wobble Cone!", description: "Slide the cone to catch scoops on the wobbling stack. Hold it steady for a cherry!" },
+      "ja": { title: "ぐらぐらアイス！", description: "コーンを動かして、揺れるアイスの上にもう一つ。1秒止めたらチェリーをのせよう！" },
+      "ko": { title: "아이스크림 지키기", description: "콘을 움직여 흔들리는 아이스크림 위로 한 스쿱씩 받아요. 1초간 균형을 잡으면 체리가 올라가요!" },
+      "fr": { title: "Cornet en équilibre", description: "Glisse le cornet sous les boules et garde l’équilibre une seconde pour la cerise !" },
+      "de": { title: "Wackeleis!", description: "Fang die Kugeln auf dem wackelnden Eisturm. Halte ihn für die Kirsche eine Sekunde still!" },
+      "es": { title: "¡Que no se caiga!", description: "Mueve el cono para atrapar las bolas de helado. ¡Mantén el equilibrio un segundo para poner la guinda!" },
+      "pt-BR": { title: "Segura o sorvete!", description: "Mova a casquinha para pegar as bolas de sorvete. Equilibre tudo por um segundo para ganhar a cereja!" }
+    }
+  },
+  {
+    title: "横竖抢松果",
+    description: "你横着拿一堆，松鼠就得从同一列拿。谁能把更多松果带回家？",
+    path: "./games/acorn-duel/index.html",
+    category: "策略",
+    color: "#fdf1de",
+    cover: "./games/acorn-duel/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","327"],
+    locales: {
+      "en": { title: "Acorn Duel", description: "Pick a pile in your row to set the squirrel’s column. Can you collect more acorns?" },
+      "ja": { title: "どんぐり争奪戦", description: "横から一山取ると、リスはその列から取るよ。どんぐりを多く集めた方が勝ち！" },
+      "ko": { title: "도토리 대결", description: "한 줄에서 한 더미를 고르면 다람쥐는 같은 세로줄에서 골라요. 도토리를 더 많이 모아 보세요." },
+      "fr": { title: "Duel d’écureuils", description: "Choisis un tas sur ta ligne pour imposer une colonne à l’écureuil. Qui ramassera le plus de glands ?" },
+      "de": { title: "Eichelduell", description: "Du wählst einen Haufen in deiner Reihe, das Hörnchen in derselben Spalte. Wer sammelt mehr Eicheln?" },
+      "es": { title: "Duelo de bellotas", description: "Elige un montón de tu fila. La ardilla tendrá que jugar en esa columna. ¿Quién reunirá más bellotas?" },
+      "pt-BR": { title: "Duelo de bolotas", description: "Escolha uma pilha na sua linha. O esquilo joga na mesma coluna. Quem vai juntar mais bolotas?" }
+    }
+  },
+  {
+    title: "猫鼠翻翻棋",
+    description: "猫直走扑鼠，鼠斜跳拿奶酪，每走一步就翻面。",
+    path: "./games/cat-mouse-flip/index.html",
+    category: "棋牌",
+    color: "#fef5e6",
+    cover: "./games/cat-mouse-flip/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","328"],
+    locales: {
+      "en": { title: "Cat & Mouse Flip", description: "Cats catch mice. Mice hop diagonally for cheese. Each move flips your piece." },
+      "ja": { title: "ねことねずみ将棋", description: "猫でねずみを取り、ねずみで斜めにチーズを狙おう。動くたびに駒が裏返るよ。" },
+      "ko": { title: "고양이와 쥐 뒤집기", description: "고양이는 쥐를 잡고 쥐는 대각선으로 치즈를 노려요. 움직일 때마다 말이 뒤집혀요." },
+      "fr": { title: "Chat et souris", description: "Le chat chasse les souris, la souris vise le fromage. À chaque coup, le pion se retourne." },
+      "de": { title: "Katz und Maus", description: "Katzen fangen Mäuse, Mäuse holen den Käse. Nach jedem Zug dreht sich der Stein um." },
+      "es": { title: "Gato y ratón", description: "El gato atrapa ratones y el ratón busca el queso. La ficha se da la vuelta con cada jugada." },
+      "pt-BR": { title: "Gato e rato", description: "O gato pega ratos e o rato busca o queijo. A peça vira a cada jogada." }
+    }
+  },
+  {
+    title: "果冻黏黏碰",
+    description: "滑一下，全体挪一格。借石头挡一挡，让同色果冻黏成一团。",
+    path: "./games/jelly-cling/index.html",
+    category: "益智",
+    color: "#fcf1de",
+    cover: "./games/jelly-cling/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","329"],
+    locales: {
+      "en": { title: "Jelly Pals", description: "Swipe to move all the jellies one square. Use rocks to bring each color together." },
+      "ja": { title: "ぺたぺたゼリー", description: "スワイプでみんな一マス移動。石を使って同じ色のゼリーをくっつけよう。" },
+      "ko": { title: "찰싹 젤리", description: "한 번 밀면 모두 한 칸씩 움직여요. 돌을 이용해 같은 색 젤리를 모아 보세요." },
+      "fr": { title: "Gelées complices", description: "Fais glisser toutes les gelées d’une case. Aide-toi des rochers pour réunir chaque couleur." },
+      "de": { title: "Geleefreunde", description: "Wische, um alle Gelees ein Feld zu bewegen. Nutze die Steine und verbinde gleiche Farben." },
+      "es": { title: "Gelatinas amigas", description: "Desliza todas las gelatinas una casilla. Usa las rocas para juntar las del mismo color." },
+      "pt-BR": { title: "Gelatinas amigas", description: "Deslize todas as gelatinas uma casa. Use as pedras para juntar as da mesma cor." }
+    }
+  },
+  {
+    title: "水上拓画铺",
+    description: "在水上滴墨，梳开层层色环，把喜欢的花纹印成书签。",
+    path: "./games/water-marbling/index.html",
+    category: "休闲",
+    color: "#fdefdb",
+    cover: "./games/water-marbling/cover.webp",
+    searchAliases: ["噗通330","新游第十一辑","Boopland 330","330"],
+    locales: {
+      "en": { title: "Marbling Studio", description: "Drop ink on water, comb the colours and print a marbled bookmark." },
+      "ja": { title: "水染め工房", description: "水に絵の具を落として模様を広げ、自分だけのしおりを作ろう。" },
+      "ko": { title: "마블링 공방", description: "물 위에 잉크를 떨어뜨리고 색을 빗어 나만의 책갈피를 만들어요." },
+      "fr": { title: "Atelier marbré", description: "Déposez l’encre sur l’eau, étirez les couleurs et créez un marque-page marbré." },
+      "de": { title: "Marmorieratelier", description: "Tropfe Tusche aufs Wasser, kämme die Farben und gestalte ein marmoriertes Lesezeichen." },
+      "es": { title: "Taller de jaspeado", description: "Deja caer tinta en el agua y peina los colores para crear un marcapáginas jaspeado." },
+      "pt-BR": { title: "Ateliê marmorizado", description: "Pingue tinta na água e penteie as cores para criar um marcador marmorizado." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

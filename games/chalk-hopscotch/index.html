@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="chalk-hopscotch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="chalk-hopscotch.title">粉笔跳房子</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="paper.css">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 28 24"><path d="M10 5 2.8 12 10 19M3 12Q14 11 25 12.5"/></symbol>
+  <symbol id="speaker" viewBox="0 0 28 28"><path d="M3 10 8 10Q11 7 15 5L15.3 23 8 18 3 18Z" fill="#cbd7bb"/><path d="M19 9Q24 14 19 19M22 5.5Q30 14 22.5 22"/></symbol>
+  <symbol id="quiet" viewBox="0 0 28 28"><path d="M3 10 8 10 15 5 15 23 8 18 3 18Z"/><path d="M19 11 26 18M19 18 26 11"/></symbol>
+  <symbol id="helpMark" viewBox="0 0 28 28"><path d="M15 2.7C1.5 1.6-2.7 23 12 25.1S30.6 4.4 14.7 2.6Z" fill="#fffbec"/><path d="M10.3 11C10 6.4 18 6 18 10.6 18 14 13.6 13.2 13.6 16.3M13.6 20h.2" stroke-width="2.6"/></symbol>
+  <symbol id="pauseMark" viewBox="0 0 28 28"><path d="M7 6 11 5.7 11 22 7 22ZM17 6 21 6 21.4 22 17 22Z" fill="#9cb394"/></symbol>
+  <symbol id="book" viewBox="0 0 40 40"><g transform="rotate(-8 20 20)" stroke-width="1.55"><path d="M7 5 33 6 33 35 7 35Z" fill="#fff9e3"/><path d="M6 5 31 5.2 31 32Q23 31 6 32Z" fill="#a9c6ac"/><path d="M11 6V31M4 10H8M4 17H8M4 24H8" stroke="#5f6858"/><path d="M15 12H26V20H15Z" fill="#fff4cf"/><path d="M18 16H23M23 32V38L26 36 28 38V32" fill="#db8861"/></g></symbol>
+  <symbol id="raceMark" viewBox="0 0 36 35"><path d="M6 29 11 5M11 6Q16 3 21 8T32 9L28 22Q22 23 18 19T8 18Z" fill="#edac83"/><path d="m13 10 4 .5-1 4-4-.5Zm4 5 4 2 1-4-4-2Zm5-2 4 2-1 4-4-2Z" stroke="none" fill="#fff5cf"/></symbol>
+  <symbol id="watch" viewBox="0 0 32 32"><path d="M12 3H19M16 3V6M25 9 28 6M26 5 29 8"/><path d="M16 6C1 6 1 28 15 29S32 6 16 6Z" fill="#fffbee"/><path d="M16 10 15.7 18 21 19"/></symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path d="M16 2.8 20.5 11 30 12.9 23 19.6 24.3 29 15.8 24.5 7 28.5 9 19 2 12 11.8 11Z" stroke-width="1.5"/><path d="M9 14 14 13 16 8" stroke="#fff8ca" stroke-width="1.7"/></symbol>
+  <symbol id="exit" viewBox="0 0 28 28"><path d="M7 7 21 21M6 21 21 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 10 12 15.5 18 9"/></symbol>
+</svg>
+<div class="shell">
+  <header>
+    <a class="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1 data-i18n="chalk-hopscotch.title">粉笔跳房子</h1>
+    <nav>
+      <button id="sound" class="icon"><svg><use href="#speaker"/></svg></button>
+      <button id="help" class="icon" data-i18n-label="chalk-hopscotch.guide" data-i18n-title="chalk-hopscotch.guide"><svg><use href="#helpMark"/></svg></button>
+      <button id="pause" class="icon" data-i18n-label="chalk-hopscotch.pause" data-i18n-title="chalk-hopscotch.pause"><svg><use href="#pauseMark"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div class="field" id="field">
+      <canvas id="board" role="img"></canvas>
+      <div id="hits"></div>
+    </div>
+    <div id="toolbar">
+      <button id="routes" data-i18n-title="chalk-hopscotch.routes">
+        <svg><use href="#book"/></svg><span id="routeName"></span><svg><use href="#chev"/></svg>
+      </button>
+      <button id="race"><svg><use href="#raceMark"/></svg><span></span></button>
+    </div>
+    <div class="stats">
+      <div class="time"><svg><use href="#watch"/></svg><span id="timer"></span></div>
+      <span id="progress"></span>
+      <div class="pb"><svg><use href="#star"/></svg><span id="best"></span></div>
+    </div>
+    <div class="desk">
+      <div class="cue" id="cue" role="status" aria-atomic="true">
+        <canvas id="token" width="320" height="268" aria-hidden="true"></canvas>
+        <div class="words">
+          <div id="eyebrow"></div>
+          <div id="prompt"></div>
+          <div id="preview"></div>
+        </div>
+      </div>
+      <div id="pad"></div>
+      <div id="note"></div>
+    </div>
+  </main>
+</div>
+<div id="layer" hidden>
+  <section id="dialog" class="paper-panel" role="dialog" aria-labelledby="dialogTitle">
+    <div class="bar"><h2 id="dialogTitle"></h2><button id="close" class="icon" data-i18n-label="chalk-hopscotch.close"><svg><use href="#exit"/></svg></button></div>
+    <div id="page"></div>
+  </section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="course.js"></script>
+<script src="chalk.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

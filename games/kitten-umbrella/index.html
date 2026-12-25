@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="kitten-umbrella">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="kitten-umbrella.title">小猫借把伞</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 28 24"><path d="M3 12Q13 11 25 12 M12 4Q8 9 3 12L12 20"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></symbol>
+      <symbol id="ask" viewBox="0 0 24 24"><path d="M8 8C8 2 19 3 15 10Q11 13 12 15M12 19v.3"/><circle cx="12" cy="12" r="11"/></symbol>
+      <symbol id="paw" viewBox="0 0 26 24">
+        <g stroke-width="1.4" fill="#f1bf81" stroke="#78553c"><path d="M5 17Q12 3 21 17Q24 25 13 21Q2 25 5 17Z"/>
+        <ellipse cx="9" cy="5" rx="2.5" ry="3.5"/><ellipse cx="17" cy="5" rx="2.5" ry="3.5"/><ellipse cx="3" cy="10" rx="2.2" ry="3"/><ellipse cx="23" cy="10" rx="2.2" ry="3"/></g>
+      </symbol>
+      <symbol id="bloom" viewBox="0 0 26 26"><g stroke-width="1.5" stroke="#855435"><path d="M9 7C7 0 20 0 17 7C25 3 27 14 20 14C28 21 16 26 13 20C9 27 0 20 6 15C-1 15 1 4 9 7Z" fill="#ffd372"/><circle cx="13" cy="13" r="4.4" fill="#dd8752"/></g></symbol>
+      <symbol id="cloud" viewBox="0 0 32 28"><path d="M7 17C-2 17 2 6 9 8C9 0 23 0 23 9C31 6 33 18 25 17Z"/><path d="M10 21L8 25 M17 21L15 26 M24 21L22 25"/></symbol>
+      <symbol id="turn" viewBox="0 0 32 28"><path d="M2 16C4 1 29 1 30 16Q26 13 23 16Q20 13 16 16Q12 13 9 16Q5 13 2 16Z" fill="var(--cloth,#f4af77)"/><path d="M9 16Q9 7 16 5Q23 8 23 16M16 16V23Q13 28 11 23M16 3V5"/></symbol>
+      <symbol id="rewind" viewBox="0 0 24 24"><path d="M9 3L3 9L9 15 M4 9Q20 6 20 15Q21 22 9 20"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 17 M4 4L4 11L11 10"/></symbol>
+      <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16Q8 13 6 11A7 7 0 1 1 18 11L15 16Z" fill="#ffe4a3"/><path d="M9 19H15M11 22H13 M10 9L12 11L15 8"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="kitten-umbrella.title"></h1>
+      <nav>
+        <button id="levels" data-i18n-title="kitten-umbrella.levels"><svg aria-hidden="true"><use href="#grid"/></svg><span id="number"></span></button>
+        <button id="help" data-i18n-label="kitten-umbrella.help" data-i18n-title="kitten-umbrella.help"><svg aria-hidden="true"><use href="#ask"/></svg></button>
+      </nav>
+    </header>
+    <section class="sheet">
+      <div class="meters">
+        <span><svg aria-hidden="true"><use href="#paw"/></svg><span data-i18n="kitten-umbrella.dry"></span><b id="dry"></b></span>
+        <b id="mode"></b>
+        <span><svg aria-hidden="true"><use href="#bloom"/></svg><span data-i18n="kitten-umbrella.full"></span><b id="full"></b></span>
+      </div>
+      <div class="paper"><canvas id="board" role="img"></canvas></div>
+    </section>
+    <section class="controls">
+      <div id="message" role="status" aria-live="polite"></div>
+      <div class="moves">
+        <button id="cycle" data-i18n-title="kitten-umbrella.switch"><svg aria-hidden="true"><use href="#turn"/></svg><b></b></button>
+        <button id="left" data-i18n-label="kitten-umbrella.left" data-i18n-title="kitten-umbrella.left"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="tilt"><svg aria-hidden="true"><use href="#turn"/></svg><span></span></button>
+        <button id="right" data-i18n-label="kitten-umbrella.right" data-i18n-title="kitten-umbrella.right"><svg class="flip" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="test"><svg aria-hidden="true"><use href="#cloud"/></svg><span></span></button>
+      </div>
+      <div class="tools">
+        <button id="undo" data-i18n-title="kitten-umbrella.undo"><svg aria-hidden="true"><use href="#rewind"/></svg><span data-i18n="kitten-umbrella.undo"></span></button>
+        <button id="restart" data-i18n-title="kitten-umbrella.restart"><svg aria-hidden="true"><use href="#reset"/></svg><span data-i18n="kitten-umbrella.restart"></span></button>
+        <button id="hint" data-i18n-title="kitten-umbrella.hint"><svg aria-hidden="true"><use href="#bulb"/></svg><span data-i18n="kitten-umbrella.hint"></span></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="heading">
+    <div class="dialogHead"><h2 id="heading"></h2><button id="close" data-i18n-label="kitten-umbrella.close"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <section id="book">
+      <div class="summary"><span id="progress"></span><small id="save"></small></div>
+      <div id="choices"></div>
+    </section>
+    <section id="instructions">
+      <p data-i18n="kitten-umbrella.goal"></p>
+      <p data-i18n="kitten-umbrella.touch"></p>
+      <p data-i18n="kitten-umbrella.flow"></p>
+      <p data-i18n="kitten-umbrella.split"></p>
+      <aside data-i18n="kitten-umbrella.keys"></aside>
+    </section>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="levels.js"></script>
+  <script src="rain.js"></script>
+  <script src="paint.js"></script>
+  <script src="stage.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
