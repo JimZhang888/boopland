@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="ink-recoil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf6e9">
+  <title data-i18n="title">章鱼倒着走</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start data-load-images="#atlas"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="ink.css">
+<img hidden id="atlas" src="atlas.webp" alt="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 32 32"><path d="M14 6Q9 11 4 16Q9 21 14 26M5 16Q16 15 28 16"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 32 32"><path d="M10 7L10 25M22 7L22 25" stroke-width="5"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 32 32"><path d="M5 14C6 4 20 0 26 10C33 23 17 34 8 24Q6 22 6 20M4 6L4 14L12 13"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 32 32"><path d="M13 5Q7 10 4 14Q8 18 13 22M5 14C23 11 30 16 26 23Q24 28 18 27"/></symbol>
+    <symbol id="i-map" viewBox="0 0 32 32"><path d="M4 4H13V13H4ZM19 4H28V13H19ZM4 19H13V28H4ZM19 19H28V28H19Z" fill="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 32 32"><path d="M12 22 Q12 20 9 16 C5 10 10 4 16 4 C24 4 27 12 21 18 Q19 20 19 22Z" fill="#ffda81"/><path d="M13 25H19M14 29H18M2 8L4 9M30 8L28 9M3 19L5 18M27 18L29 19M14 13L16 15L18 13M16 15V21" stroke-width="1.7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M13 28Q12 22 12.5 14L5 15Q3 15 5 12L14 3Q16 1 18 3L28 13Q29 15 27 15L20 14Q20 23 19.5 28Z" fill="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 32 32"><path d="M7 7L25 25M7 25L25 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 32 32"><path d="M12 6L22 16L12 26"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <a class="round" href="../../games.html" id="home" data-i18n-title="common.back" data-i18n-label="common.back"><svg><use href="#i-back"/></svg></a>
+    <h1 data-i18n="title"></h1>
+    <button class="round" id="reset" data-i18n-title="restart" data-i18n-label="restart"><svg><use href="#i-restart"/></svg></button>
+    <button class="round" id="pause" data-i18n-title="pause" data-i18n-label="pause"><svg><use href="#i-pause"/></svg></button>
+  </header>
+  <div class="stats" aria-live="polite">
+    <button id="choose" data-i18n-title="levels"><svg><use href="#i-map"/></svg><span id="level"></span></button>
+    <div class="counter violet"><i class="sprite drop"></i><span data-i18n="ink"></span><b id="ink"></b></div>
+    <div class="counter sea"><i class="sprite bubble"></i><span data-i18n="bubbles"></span><b id="remaining"></b></div>
+  </div>
+  <div id="stage"><canvas id="board" role="img"></canvas></div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <section id="controls">
+    <button id="undo" class="tool"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
+    <div id="pad" role="group" data-i18n-label="aim">
+      <button data-dir="0" data-i18n-label="up"><svg><use href="#i-arrow"/></svg></button>
+      <button data-dir="1" data-i18n-label="right"><svg><use href="#i-arrow"/></svg></button>
+      <button data-dir="2" data-i18n-label="down"><svg><use href="#i-arrow"/></svg></button>
+      <button data-dir="3" data-i18n-label="left"><svg><use href="#i-arrow"/></svg></button>
+      <i class="sprite drop"></i>
+    </div>
+    <button id="hint" class="tool"><svg><use href="#i-hint"/></svg><span data-i18n="hint"></span></button>
+  </section>
+  <footer id="tip" data-i18n="controls"></footer>
+</main>
+<dialog aria-labelledby="sheet-title"><div id="sheet"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="messages.js"></script>
+<script src="levels.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

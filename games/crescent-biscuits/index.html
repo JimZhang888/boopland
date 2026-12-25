@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="crescent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="crescent.title">月牙饼干铺</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="shop.css">
+<svg class="glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="back" viewBox="0 0 32 32"><path d="M25 16H5m10-10L5 16l10 10"/></symbol>
+ <symbol id="help" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5"/><path d="M11.5 12a4.7 4.7 0 0 1 9.4.1c0 4.1-5 3.6-5 7m0 4.2h.2"/></symbol>
+ <symbol id="menu" viewBox="0 0 32 32"><rect x="7" y="5" width="19" height="23" rx="3" fill="#f6dda2"/><path d="M4 10h5m-5 6h5m-5 6h5M14 12h8m-8 5h8m-8 5h5"/></symbol>
+ <symbol id="oven" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="23" rx="4" fill="#f7ddaa"/><rect x="6.5" y="13" width="19" height="10" rx="2" fill="#fff8df"/><path d="M8 8.7h5m6 0h.1m4 0h.1M8 27v2m16-2v2M10 20q2-7 6 0q3-8 6 0"/></symbol>
+ <symbol id="moon" viewBox="0 0 32 32"><path fill="#ffcc6a" stroke="#a26534" stroke-width="1.6" d="M17 3A13.2 13.2 0 1 0 29 21C12 28 6 10 17 3Z"/><path d="M24 3l1.3 4L29 9l-4.2 1-1.2 4L22 10l-4-1 4-2Z" fill="#ffc15c" stroke="#b37933" stroke-width="1.25"/><path d="M6 13q-1 4 1 7" stroke="#ffedb5"/></symbol>
+ <symbol id="hint" viewBox="0 0 32 32"><path fill="#ffe294" d="M12 22c0-4-5-4-5-10a9 9 0 1 1 18 0c0 6-5 6-5 10Z"/><path d="M13 26h6m-4 3h2M12 12q0-3 3-4"/></symbol>
+ <symbol id="undo" viewBox="0 0 32 32"><path d="M12 5L4 13l8 8m-7-8h12q11 0 10 9q-.6 6-8 6h-4"/></symbol>
+ <symbol id="restart" viewBox="0 0 32 32"><path d="M7 5v8h8M7 13a10.5 10.5 0 1 1-.2 8"/></symbol>
+ <symbol id="cut" viewBox="0 0 32 32"><ellipse cx="16" cy="18" rx="12" ry="6"/><path d="M4 18v4c0 8 24 8 24 0v-4M16 2v7m-4-4 4 4 4-4"/></symbol>
+ <symbol id="heart" viewBox="0 0 32 32"><path fill="#f4957c" d="M16 28C11 24 2 18 3 11q2-11 13-4q10-7 13 4q1 7-13 17Z"/></symbol>
+ <symbol id="check" viewBox="0 0 32 32"><path d="M5 17l7 7L27 8" stroke-width="4"/></symbol>
+ <symbol id="x" viewBox="0 0 32 32"><path d="M8 8l16 16m-16 0L24 8"/></symbol>
+ <symbol id="down" viewBox="0 0 32 32"><path d="M7 12l9 9 9-9"/></symbol>
+</svg>
+<div id="shop">
+<header>
+ <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+ <h1><svg><use href="#moon"/></svg><span data-i18n="crescent.title"></span></h1>
+ <button id="mode"></button>
+ <button id="info" data-i18n-label="crescent.help" data-i18n-title="crescent.help"><svg><use href="#help"/></svg></button>
+</header>
+<main>
+ <div id="order">
+  <div class="talk"><img id="baker" src="baker.svg" alt=""><div id="speech" role="status"></div></div>
+  <div class="ticket">
+   <div class="line">
+    <button id="book"></button>
+    <b id="count"></b>
+    <div id="stamps"></div>
+   </div>
+   <div id="rail"></div>
+  </div>
+ </div>
+ <div id="workspace">
+  <canvas id="board" tabindex="0" width="1200" height="1080" role="application" data-i18n-label="crescent.board"></canvas>
+ </div>
+ <div id="tools">
+  <div class="readout">
+   <div class="plate"><canvas id="sample" width="160" height="160"></canvas></div>
+   <div class="judge"><b id="status"></b><div id="gauge"><i></i></div></div>
+   <div id="stock"></div>
+  </div>
+  <div class="buttons">
+   <button id="revert" data-i18n-title="crescent.undo"><svg><use href="#undo"/></svg><span data-i18n="crescent.undo"></span></button>
+   <button id="assist"></button>
+   <button id="retry" data-i18n-title="crescent.retry"><svg><use href="#restart"/></svg><span data-i18n="crescent.retry"></span></button>
+   <button id="press" class="primary"><svg><use href="#cut"/></svg><span data-i18n="crescent.cut"></span></button>
+  </div>
+ </div>
+</main>
+</div>
+<dialog id="panel" aria-labelledby="heading">
+ <div class="panelBar">
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
+  <h2 id="heading"></h2>
+  <button id="dismiss" data-i18n-label="crescent.close"><svg><use href="#x"/></svg></button>
+ </div>
+ <section id="page"></section>
+ <div id="actions"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="dough.js"></script>
+<script src="recipes.js"></script>
+<script src="art.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

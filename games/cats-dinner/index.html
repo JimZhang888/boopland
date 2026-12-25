@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cats-dinner">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="cats-dinner.title">开罐啦！</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="dinner.css">
+  <svg id="paints" width="0" height="0" aria-hidden="true"></svg>
+  <main id="game">
+    <header>
+      <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i><span data-i18n="common.back"></span></a>
+      <button id="sound" class="circle"></button>
+      <button id="help" class="circle" data-i18n-label="cats-dinner.how" data-i18n-title="cats-dinner.how"><i data-icon="help"></i></button>
+    </header>
+    <div class="brand">
+      <svg viewBox="0 0 64 50" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g transform="translate(1 10) rotate(-16 29 16)" stroke="#4f6c60" stroke-width="2.1">
+          <path d="M5 18Q21-3 45 14L58 5Q54 17 59 26L45 21Q22 39 5 18" fill="#93c0ac"/>
+          <path d="M13 23Q23 21 35 24Q24 30 13 23" stroke="none" fill="#f8e5bb"/>
+          <path d="M20 8Q27 17 21 26m7-13q4 3 0 6m7-5q4 3 0 6" stroke="#4f7968"/>
+          <path d="m24 8 6-5 6 6" fill="#7aa78b"/>
+          <circle cx="15" cy="16.5" r="1.7" fill="#544631"/>
+          <path d="M11 25q24 15 39 3" stroke="#d9b475" stroke-dasharray="2 5"/>
+        </g>
+      </svg>
+      <h1 data-i18n="cats-dinner.title"></h1>
+      <svg viewBox="0 0 32 42" stroke="#d8804b" stroke-width="3.6" fill="none" stroke-linecap="round" aria-hidden="true"><path d="m4 14 5-10m3 18 13-9m-9 17 11-1"/></svg>
+    </div>
+    <div class="progress">
+      <button id="levels" data-i18n-title="cats-dinner.select"><i data-icon="menu"></i><span></span><svg viewBox="0 0 16 12" width="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 3 6 6 6-6"/></svg></button>
+      <div id="tally"><div id="catch"></div><strong></strong></div>
+    </div>
+    <section id="stage" data-i18n-label="cats-dinner.title">
+      <div id="mat">
+        <div id="board">
+          <div id="tiles"></div>
+          <svg id="lines" aria-hidden="true"></svg>
+          <div id="pieces"></div>
+        </div>
+      </div>
+    </section>
+    <div id="note" aria-live="polite" role="status">
+      <strong></strong><span></span>
+    </div>
+    <footer>
+      <button id="undo" data-i18n-title="cats-dinner.undo"><i data-icon="undo"></i><span data-i18n="cats-dinner.undo"></span></button>
+      <button id="tip" class="primary" data-i18n-title="cats-dinner.hint"><i data-icon="tip"></i><span data-i18n="cats-dinner.hint"></span></button>
+      <button id="reset" data-i18n-title="cats-dinner.reset"><i data-icon="reset"></i><span data-i18n="cats-dinner.reset"></span></button>
+    </footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="dialog-title"><div id="card"></div></dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="puzzle.js"></script>
+  <script src="levels.js"></script>
+  <script src="ink.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

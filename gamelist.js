@@ -7497,6 +7497,197 @@ window.GAME_LIST = [
       "pt-BR": { title: "Desfile Boopland", description: "Gire as setas. Leve os gatos à caixa acima do correio." }
     }
   },
+  // 噗通310 · 十款精选
+  {
+    title: "仓鼠鼓鼓腮",
+    description: "把果子分进左右腮，嘴边相同就成对入仓。试试一口连消四对！",
+    path: "./games/hamster-cheeks/index.html",
+    compositeScore: 93.8,
+    category: "益智",
+    color: "#fcf1de",
+    cover: "./games/hamster-cheeks/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","301"],
+    locales: {
+      "en": { title: "Hamster Cheeks", description: "Tuck fruit into either cheek. Match pairs by the mouth and clear four in a single chain!" },
+      "ja": { title: "ハムのほっぺ", description: "果物を左右のほっぺに振り分けよう。口元でペアを作って、一気に4連鎖！" },
+      "ko": { title: "햄스터 볼주머니", description: "과일을 양쪽 볼에 나눠 넣어요. 입가에 같은 과일을 맞춰 한 번에 네 쌍을 없애 보세요!" },
+      "fr": { title: "Joues de hamster", description: "Répartis les fruits entre les joues. Forme des paires près de la bouche et enchaîne quatre paires d’un coup !" },
+      "de": { title: "Hamsterbacken", description: "Verteile das Obst auf beide Backen. Gleiche Früchte am Mund bilden Paare. Schaffst du vier auf einmal?" },
+      "es": { title: "Mejillas de hámster", description: "Reparte las frutas entre las mejillas. Forma parejas junto a la boca y encadena cuatro de una vez." },
+      "pt-BR": { title: "Bochechas de hamster", description: "Divida as frutas entre as bochechas. Forme pares na boca e faça um combo de quatro pares!" }
+    }
+  },
+  {
+    title: "章鱼倒着走",
+    description: "一喷打破泡泡，小章鱼却往后滑两格。朝空处喷一发，正好退到墨果上！",
+    path: "./games/ink-recoil/index.html",
+    compositeScore: 93.8,
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/ink-recoil/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","302"],
+    locales: {
+      "en": { title: "Octo Recoil", description: "Pop a bubble and slide back two squares. A shot into empty space might land you on an ink fruit!" },
+      "ja": { title: "タコの逆走", description: "墨で泡を割ると、タコは反動で2マス後退。空撃ちを使って墨の実に着地しよう！" },
+      "ko": { title: "뒤로 가는 문어", description: "먹물로 거품을 터뜨리면 문어가 두 칸 뒤로 밀려요. 빈 곳에 쏴서 먹물 열매 위에 멈춰 보세요!" },
+      "fr": { title: "Poulpe à reculons", description: "Éclate une bulle et recule de deux cases. Un tir dans le vide peut te faire atterrir sur un fruit à encre !" },
+      "de": { title: "Krake rückwärts", description: "Lass eine Blase platzen und rutsche zwei Felder zurück. Ein Schuss ins Leere bringt dich zur Tintenfrucht!" },
+      "es": { title: "Pulpo en reversa", description: "Rompe una burbuja y retrocede dos casillas. ¡Un disparo al vacío puede llevarte a una fruta de tinta!" },
+      "pt-BR": { title: "Polvo de ré", description: "Estoure uma bolha e recue duas casas. Um tiro no vazio pode levar você até uma fruta de tinta!" }
+    }
+  },
+  {
+    title: "月牙饼干铺",
+    description: "用一只圆模叠着切，借旧洞烤出月牙和小星星。",
+    path: "./games/crescent-biscuits/index.html",
+    compositeScore: 93,
+    category: "解谜",
+    color: "#fcf1de",
+    cover: "./games/crescent-biscuits/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","303"],
+    locales: {
+      "en": { title: "Crescent Biscuits", description: "Overlap cuts with one round cutter to bake little moons and stars." },
+      "ja": { title: "三日月クッキー店", description: "丸い型を穴に重ねて、三日月や小さな星のクッキーを焼こう。" },
+      "ko": { title: "초승달 과자점", description: "둥근 틀 하나로 구멍에 겹쳐 찍어서 초승달과 작은 별을 구워요." },
+      "fr": { title: "Biscuits de lune", description: "Avec un seul moule rond, découpez des lunes et des étoiles en chevauchant les trous." },
+      "de": { title: "Mondbäckerei", description: "Stich mit einer runden Form überlappende Kreise aus und backe Monde und Sterne." },
+      "es": { title: "Galletas de luna", description: "Superpón los cortes de un solo molde redondo para hornear lunas y estrellas." },
+      "pt-BR": { title: "Biscoitos da Lua", description: "Sobreponha os cortes de uma única forma redonda para assar luas e estrelas." }
+    }
+  },
+  {
+    title: "雪球还给你",
+    description: "雪球进圈时点小熊或狐狸回击。破墙后，瞄准围巾抢两分，或打断双球保平安。",
+    path: "./games/snowball-return/index.html",
+    compositeScore: 94.3,
+    category: "动作",
+    color: "#fdf2df",
+    cover: "./games/snowball-return/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","304"],
+    locales: {
+      "en": { title: "Snowball Return", description: "Tap Bear or Fox as the ball enters the ring. Break a wall, then aim for a scarf for two points or stop a double." },
+      "ja": { title: "雪玉がえし", description: "雪玉が輪に入ったらクマかキツネをタップ。壁を壊してマフラーで2点を狙う？ それとも連投を止める？" },
+      "ko": { title: "눈덩이 반격", description: "눈덩이가 원에 들어오면 곰이나 여우를 눌러 반격하세요. 눈벽을 깨고 목도리를 맞혀 2점을 얻거나 연속 투구를 막아요." },
+      "fr": { title: "Retour de neige", description: "Touche Ours ou Renard quand la boule entre dans le cercle. Brise un mur, puis vise une écharpe pour 2 points ou bloque le double." },
+      "de": { title: "Schneeball zurück!", description: "Ball im Ring? Tippe auf Bär oder Fuchs. Durchbrich die Mauer, triff den Schal für zwei Punkte oder stoppe den Doppelwurf." },
+      "es": { title: "¡Ahí va la bola!", description: "Toca al oso o al zorro cuando la bola entre en el aro. Rompe el muro y apunta a la bufanda por dos puntos o frena el tiro doble." },
+      "pt-BR": { title: "Neve de volta", description: "Toque no urso ou na raposa quando a bola entrar no aro. Quebre o muro, acerte o cachecol para marcar dois pontos ou bloqueie a dupla." }
+    }
+  },
+  {
+    title: "小蜡烛走夜路",
+    description: "绕几步变矮过门，再捡蜡长高，点亮所有夜灯。",
+    path: "./games/candle-night/index.html",
+    compositeScore: 93.8,
+    category: "解谜",
+    color: "#fcf2de",
+    cover: "./games/candle-night/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","305"],
+    locales: {
+      "en": { title: "Candlelit Walk", description: "Shrink with each step. Fit under gates, collect wax and light every lamp." },
+      "ja": { title: "小さなろうそくの夜道", description: "一歩で縮むろうそく。低い門をくぐり、ろうを拾って全部ともそう。" },
+      "ko": { title: "꼬마 양초의 밤길", description: "걸을수록 작아져요. 낮은 문을 지나 밀랍을 줍고 모든 등을 켜세요." },
+      "fr": { title: "Bougie de nuit", description: "Chaque pas vous fait fondre. Passez les portes, ramassez la cire et allumez les lampes." },
+      "de": { title: "Kleine Nachtkerze", description: "Jeder Schritt macht dich kleiner. Passiere Tore, sammle Wachs und zünde alle Lampen an." },
+      "es": { title: "Velita nocturna", description: "Cada paso te encoge. Pasa bajo los arcos, recoge cera y enciende los faroles." },
+      "pt-BR": { title: "Velinha da noite", description: "Encolha a cada passo. Passe pelos arcos, pegue cera e acenda os lampiões." }
+    }
+  },
+  {
+    title: "翻面三明治",
+    description: "把整叠食材翻到邻格上，切开看看，每一层都和订单一样吗？",
+    path: "./games/sandwich-flip/index.html",
+    compositeScore: 93,
+    category: "解谜",
+    color: "#fdf2df",
+    cover: "./games/sandwich-flip/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","306"],
+    locales: {
+      "en": { title: "Sandwich Flip", description: "Flip whole stacks onto neighboring ingredients. Slice the sandwich to see if every layer matches the order." },
+      "ja": { title: "くるりんサンド", description: "食材をひと山ごと隣へひっくり返そう。切ってみると、注文どおりに重なっているかな？" },
+      "ko": { title: "샌드위치 뒤집기", description: "재료를 통째로 뒤집어 이웃 칸에 쌓으세요. 잘라 보면 주문한 순서와 같을까요?" },
+      "fr": { title: "Sandwich à la volée", description: "Retourne chaque pile sur une voisine. Coupe le sandwich pour vérifier chaque couche de la commande." },
+      "de": { title: "Sandwich-Wende", description: "Kippe ganze Stapel auf benachbarte Zutaten. Schneide das Sandwich auf und prüfe, ob die Reihenfolge stimmt." },
+      "es": { title: "Gira el sándwich", description: "Vuelca cada pila sobre la de al lado. Corta el sándwich y comprueba si cada capa coincide con el pedido." },
+      "pt-BR": { title: "Vira o sanduíche", description: "Vire uma pilha inteira sobre a vizinha. Corte o sanduíche para conferir se cada camada combina com o pedido." }
+    }
+  },
+  {
+    title: "屋顶留一瓦",
+    description: "每步横竖走一到三格，身后的瓦片随即掉落。给自己留条路，先把对方的小猫困住。",
+    path: "./games/rooftop-paws/index.html",
+    compositeScore: 94.3,
+    category: "策略",
+    color: "#fcf1de",
+    cover: "./games/rooftop-paws/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","307"],
+    locales: {
+      "en": { title: "Rooftop Paws", description: "Move one to three tiles in a straight line. The tiles behind you fall away. Trap the other cat before you run out of roof." },
+      "ja": { title: "屋根の上の一手", description: "縦か横に1～3マス進むと、通った瓦が落ちます。自分の道を残して相手の猫を囲もう。" },
+      "ko": { title: "지붕 위 한 수", description: "가로나 세로로 1~3칸 움직이면 지나온 기와가 떨어져요. 내 길을 남기고 상대 고양이를 가둬 보세요." },
+      "fr": { title: "Chats sur le toit", description: "Avancez de 1 à 3 cases en ligne droite. Les tuiles tombent derrière vous. Gardez une issue et bloquez l’autre chat." },
+      "de": { title: "Dachpfoten", description: "Zieh 1 bis 3 Felder geradeaus. Hinter dir fallen die Ziegel. Sperr die andere Katze ein und halte dir einen Weg frei." },
+      "es": { title: "Gatos en el tejado", description: "Avanza de 1 a 3 casillas en línea recta. Las tejas caen a tu paso. Deja una salida para ti y acorrala al otro gato." },
+      "pt-BR": { title: "Gatos no telhado", description: "Ande de 1 a 3 casas em linha reta. As telhas caem atrás de você. Garanta uma saída e encurrale o outro gato." }
+    }
+  },
+  {
+    title: "咔嚓搭桥",
+    description: "拍下跃起的鱼背，留下纸影当台阶，帮小兔一步步过河。",
+    path: "./games/shutter-bridge/index.html",
+    compositeScore: 93.8,
+    category: "解谜",
+    color: "#fcf1de",
+    cover: "./games/shutter-bridge/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","308"],
+    locales: {
+      "en": { title: "Snap a Bridge", description: "Photograph leaping fish to leave paper steps for Bunny to cross the river." },
+      "ja": { title: "パシャッと橋づくり", description: "跳ねる魚を撮影して、背中の高さに残る紙の足場でウサギを向こう岸へ。" },
+      "ko": { title: "찰칵 다리 놓기", description: "뛰어오른 물고기를 찍어 등 높이에 종이 발판을 놓고 토끼가 강을 건너도록 도와주세요." },
+      "fr": { title: "Un pont en photo", description: "Photographiez les poissons en plein saut pour créer un pont de papier et aider le lapin à traverser." },
+      "de": { title: "Klick zur Brücke", description: "Fotografiere springende Fische. Auf den Papierstufen hüpft der Hase ans andere Ufer." },
+      "es": { title: "Puente de fotos", description: "Fotografía a los peces que saltan para crear peldaños de papel y ayudar al conejo a cruzar el río." },
+      "pt-BR": { title: "Ponte de fotos", description: "Fotografe os peixes no ar e crie degraus de papel para o coelho atravessar o rio." }
+    }
+  },
+  {
+    title: "河豚过圈",
+    description: "按住让河豚鼓起上浮，提前松手，借着冲劲钻过窄环。",
+    path: "./games/puffer-hoops/index.html",
+    compositeScore: 93.8,
+    category: "动作",
+    color: "#fdf2df",
+    cover: "./games/puffer-hoops/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","309"],
+    locales: {
+      "en": { title: "Puffer Hoops", description: "Hold to puff up and rise. Let go early to glide through tight hoops." },
+      "ja": { title: "ふぐの輪くぐり", description: "長押しでふくらんで上昇。狭い輪の前で早めに離し、勢いでくぐろう。" },
+      "ko": { title: "복어 링 통과", description: "길게 눌러 부풀어 오르고, 좁은 링 앞에서 미리 놓아 미끄러지듯 통과하세요." },
+      "fr": { title: "Poisson-globe", description: "Maintenez pour gonfler et monter. Relâchez tôt pour glisser dans les anneaux étroits." },
+      "de": { title: "Kugelfisch", description: "Halte gedrückt, um aufzusteigen. Lass früh los, um durch enge Ringe zu gleiten." },
+      "es": { title: "Pez globo", description: "Mantén pulsado para inflarte y subir. Suelta antes para pasar por los aros estrechos." },
+      "pt-BR": { title: "Baiacu", description: "Segure para inflar e subir. Solte antes para deslizar pelos aros estreitos." }
+    }
+  },
+  {
+    title: "开罐啦！",
+    description: "点开罐头，让横竖恰好一只醒猫看见。吃饱的猫趴下了，谁的视线又被挡住了？",
+    path: "./games/cats-dinner/index.html",
+    compositeScore: 93.8,
+    category: "解谜",
+    color: "#fdf3e2",
+    cover: "./games/cats-dinner/cover.webp",
+    searchAliases: ["噗通310","新游第九辑","Boopland 310","310"],
+    locales: {
+      "en": { title: "Dinner Time!", description: "Open a tin that just one awake cat can see in its row or column. A full cat curls up and blocks the view." },
+      "ja": { title: "缶を開けよう！", description: "縦横に起きている猫が1匹だけ見える缶を開けよう。満腹の猫はそこで眠り、ほかの猫の視線を遮るよ。" },
+      "ko": { title: "캔을 따자!", description: "가로세로로 깨어 있는 고양이 한 마리만 볼 수 있는 캔을 열어요. 배부른 고양이는 그 자리에서 잠들어 시야를 가려요." },
+      "fr": { title: "À table !", description: "Ouvre une boîte qu’un seul chat éveillé voit dans sa ligne ou sa colonne. Une fois repu, il s’endort et bloque la vue." },
+      "de": { title: "Futterzeit!", description: "Öffne eine Dose, die nur eine wache Katze in ihrer Zeile oder Spalte sieht. Satt schläft sie dort ein und versperrt die Sicht." },
+      "es": { title: "¡A comer!", description: "Abre una lata que solo vea un gato despierto en su fila o columna. Cuando termina, se duerme allí y tapa la vista." },
+      "pt-BR": { title: "Hora do rango!", description: "Abra uma lata que só um gato acordado veja na linha ou na coluna. De barriga cheia, ele dorme ali e bloqueia a visão." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 200">
+ <defs>
+  <radialGradient id="fur" cx=".56" cy=".33" r=".69">
+   <stop stop-color="#fffdf3"/><stop offset=".69" stop-color="#fff4d9"/><stop offset=".9" stop-color="#f8dfbb"/><stop offset="1" stop-color="#ecc194"/>
+  </radialGradient>
+  <linearGradient id="ginger" x2=".8" y2=".94">
+   <stop stop-color="#f8ca84"/><stop offset=".62" stop-color="#e9a465"/><stop offset="1" stop-color="#c47d49"/>
+  </linearGradient>
+  <linearGradient id="ear" x2=".35" y2="1">
+   <stop stop-color="#e6957d"/><stop offset=".58" stop-color="#ffbea0"/><stop offset="1" stop-color="#ffdbb0"/>
+  </linearGradient>
+  <radialGradient id="pink">
+   <stop stop-color="#f18d76" stop-opacity=".85"/><stop offset=".72" stop-color="#fa9b77" stop-opacity=".46"/><stop offset="1" stop-color="#fa9b77" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="cloth" x2=".2" y2="1">
+   <stop stop-color="#adc799"/><stop offset=".58" stop-color="#85a584"/><stop offset="1" stop-color="#588374"/>
+  </linearGradient>
+  <linearGradient id="cap" x2=".15" y2="1">
+   <stop stop-color="#fffef7"/><stop offset=".7" stop-color="#fff8e7"/><stop offset="1" stop-color="#ecdbbb"/>
+  </linearGradient>
+  <filter id="tooth" x="-1%" y="-1%" width="102%" height="102%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" result="noise" seed="8"/>
+   <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.55" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+ <g stroke="#895735" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#tooth)">
+  <!-- long ears -->
+  <path fill="url(#ginger)" d="M71 108Q38 96 23 59C10 27 28 16 48 31Q69 45 85 93Z"/>
+  <path fill="#fff1d4" stroke="none" d="M33 73Q25 58 26 49Q29 39 42 48Q56 57 75 94Z"/>
+  <path fill="url(#ear)" stroke="#c57a53" stroke-width="1.4" d="M68 93C42 80 26 45 36 45Q49 45 74 90"/>
+  <path fill="none" stroke="#ffdda3" d="M26 34Q31 25 44 33M25 52l2 6m-2-8-1-5"/>
+  <path fill="url(#fur)" d="M133 90Q153 33 181 20C204 8 203 44 179 73L157 101Z"/>
+  <path fill="url(#ear)" stroke="#cf8c67" stroke-width="1.5" d="M148 85Q162 48 183 34Q197 25 182 52Q171 73 158 83"/>
+  <path fill="url(#fur)" d="M60 184Q60 147 87 148L155 153L168 185Z"/>
+  <path fill="url(#cloth)" d="M69 142Q109 165 165 143Q175 152 166 165Q118 188 67 160Q62 153 69 142Z"/>
+  <path fill="url(#cloth)" d="M90 160Q59 147 47 177L64 176L71 184Q88 180 90 160ZM93 160Q115 157 113 181L102 177L93 185Q82 173 93 160Z"/>
+  <path stroke="#497065" stroke-width="1.6" fill="none" d="M83 166L69 171M97 166L103 173M119 171Q142 170 156 162"/>
+  <path fill="url(#cloth)" d="M80 157Q86 149 97 157L99 167Q93 174 82 166Z"/>
+  <!-- cheeks and forehead -->
+  <path fill="url(#fur)" d="M57 109C61 77 88 61 122 62Q175 60 181 107L187 113L183 115Q199 137 170 153C141 167 74 163 55 141Q45 129 53 117L49 116Z"/>
+  <path fill="url(#ginger)" stroke="none" d="M58 110Q63 76 104 68Q119 83 105 90L107 93Q99 102 86 98Q73 98 68 109L67 105L52 117Z"/>
+  <path stroke="#b37747" stroke-width="1.25" fill="none" d="M98 85Q84 88 80 93M93 90L90 92M58 120L55 124M174 105L178 109M73 139l6 5m-3-6 4 3"/>
+  <ellipse cx="89" cy="130" rx="23" ry="15" fill="url(#pink)" stroke="none"/>
+  <ellipse cx="169" cy="126" rx="18" ry="14" fill="url(#pink)" stroke="none"/>
+  <path stroke="#df7859" stroke-width="1.5" d="M83 128l-2 5m8-6-3 6m8-5-2 4m74-8-2 4m8-4-2 4"/>
+  <g fill="#59382a" stroke="#59382a">
+   <ellipse cx="102" cy="115" rx="5.5" ry="7.6"/><ellipse cx="157" cy="112" rx="5" ry="7.3"/>
+   <path fill="#fff" stroke="none" d="M99 112a2 2 0 1 0 4 0a2 2 0 1 0-4 0M154 109a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
+   <path stroke-width="1.6" fill="#aa6050" d="M128 120Q134 117 136 120Q136 123 132 124Z"/>
+   <path fill="#f59883" d="M126 130Q134 134 139 129Q139 140 133 140Q128 140 126 130Z"/>
+   <path fill="none" d="M121 127Q125 134 132 126Q137 134 143 126M132 125V122"/>
+  </g>
+  <path fill="none" stroke-width="1.6" d="M61 123l-22-4m22 11-17 4m141-13 18-5m-18 12 19 2M96 101q3-4 9-3m48-3q5-1 8 3"/>
+  <!-- floured toque -->
+  <path fill="url(#cap)" d="M74 65C42 47 57 15 81 24C89 -3 131 -1 138 23C165 19 170 46 145 60L146 76Q106 72 80 89Z"/>
+  <path fill="url(#cap)" d="M74 64Q101 48 145 54L148 74Q114 71 80 89Z"/>
+  <path stroke="#c5ab8d" fill="none" stroke-width="1.5" d="M68 39Q60 50 77 58M82 24l-2 8m61-8 3 6M97 55l-6-14m7 5 3 8m22-3 2-13m17 12q13-3 12-14M81 82Q107 71 143 70"/>
+  <path fill="#ffc456" stroke="#b47639" stroke-width="1.6" d="M115 55Q108 67 125 65C119 78 102 71 104 61Q106 55 115 55Z"/>
+  <path fill="#ffc456" stroke="#c78645" stroke-width="1.3" d="M128 52l2 4 5 2-5 2-1 5-3-5-4-1 4-3Z"/>
+  <!-- paws -->
+  <path fill="url(#fur)" d="M52 190C30 186 45 155 65 161C85 163 89 189 73 191Q69 196 60 192Q54 193 52 190Z"/>
+  <path fill="url(#fur)" d="M157 189C144 178 162 155 181 161Q200 168 193 184Q191 190 181 190Q176 194 168 191Q162 194 157 189Z"/>
+  <path fill="none" stroke-width="1.7" d="M52 190q-5-4-1-10m10 13q-4-4-1-10m108 8q-4-3-1-10m14 9q4-4 2-10"/>
+ </g>
+</svg>

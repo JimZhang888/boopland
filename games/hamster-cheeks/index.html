@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="hamster-cheeks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf5e8">
+<title data-i18n="title">仓鼠鼓鼓腮</title>
+<script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-back" viewBox="0 0 32 32"><path d="M15 7 5 16l10 9M6 16h21"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 32 32"><path stroke-width="4.8" d="M11 8v16M21 8v16"/></symbol>
+  <symbol id="i-help" viewBox="0 0 32 32"><path d="M10 12C10 4 23 5 22 12q0 3-4 5-2 1-2 3M16 25v.1" stroke-width="3.1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 32 32"><path d="M5 5h8v8H5ZM19 5h8v8h-8ZM5 19h8v8H5ZM19 19h8v8h-8Z"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 36 32">
+    <g stroke="#8c5429" stroke-width="1.5">
+      <path d="M8 17Q8 2 17 3Q27 2 28 17" stroke-width="3"/>
+      <path d="M6 15Q3 11 8 8Q13 6 15 14L15 18" fill="#e56547"/>
+      <path d="M10 9q-6-2-5-6 6 1 5 6" fill="#99af55"/>
+      <path d="M11 15 18 5 24 17Z" fill="#ffca56"/>
+      <path d="M20 17Q19 8 27 9Q33 9 30 16Z" fill="#718bbc"/>
+      <path d="M4 15 8 27Q20 30 28 27L32 16Z" fill="#e6a357"/>
+      <path d="M8 21q9 2 20 0M12 17l1 10m5-10v10m6-10-1 10" stroke="#b07134"/>
+      <path d="M4 14Q17 15 32 14Q34 15 32 18Q17 19 4 18Q2 16 4 14Z" fill="#ffdf98"/>
+    </g>
+  </symbol>
+  <symbol id="i-undo" viewBox="0 0 32 32"><path d="M13 6 5 14l8 7M6 14Q29 10 26 21q-1 5-11 5"/></symbol>
+  <symbol id="i-hint" viewBox="0 0 32 32"><path fill="#ffe4a0" d="M12 22C12 18 6 17 7 11C7 1 25 1 25 11C25 17 20 18 20 22Z"/><path d="M13 26h6m-4 3h2M14 13l2 2 3-4"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 32 32"><path d="M6 6v8l8-1M6 13a11 11 0 1 1 1 9"/></symbol>
+  <symbol id="i-next" viewBox="0 0 32 32"><path d="M17 7l10 9-10 9M26 16H5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 32 32"><path d="M7 7l18 18M25 7 7 25"/></symbol>
+</svg>
+<div class="shell">
+  <header>
+    <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <div class="menu">
+      <button id="help" data-i18n-title="help" data-i18n-label="help"><svg><use href="#i-help"/></svg></button>
+      <button id="pause" data-i18n-title="pause" data-i18n-label="pause"><svg><use href="#i-pause"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="order">
+      <div class="stats">
+        <button id="choose" data-i18n-title="levels"><svg><use href="#i-grid"/></svg><span id="level"></span></button>
+        <span id="round"></span>
+        <span id="stash"><svg viewBox="0 0 36 32"><use href="#i-basket"/></svg><b id="total"></b></span>
+      </div>
+      <div class="tray">
+        <canvas id="queue" role="img" width="1280" height="216"></canvas>
+      </div>
+      <div class="goal"><span id="target"></span></div>
+    </section>
+    <div class="portrait">
+      <canvas id="hamster" role="img" width="1280" height="960"></canvas>
+      <div id="combo" aria-hidden="true"></div>
+    </div>
+    <div id="caption" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button id="L"><svg><use href="#i-back"/></svg><span data-i18n="left"></span><b></b></button>
+      <button id="R"><b></b><span data-i18n="right"></span><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div class="tools">
+      <button id="undo" data-i18n-title="undo"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
+      <button id="hint" data-i18n-title="hint"><svg><use href="#i-hint"/></svg><span data-i18n="hint"></span></button>
+      <button id="retry" data-i18n-title="retry"><svg><use href="#i-retry"/></svg><span data-i18n="retry"></span></button>
+    </div>
+  </main>
+</div>
+<dialog id="panel" aria-labelledby="heading">
+  <article>
+    <div class="topline">
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+      <button id="close" data-i18n-label="close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="paper">
+      <canvas id="badge" width="600" height="384" aria-hidden="true"></canvas>
+      <h2 id="heading"></h2>
+      <div id="content"></div>
+    </div>
+    <div id="options"></div>
+  </article>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="orchard.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

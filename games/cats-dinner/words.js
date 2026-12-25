@@ -1,0 +1,61 @@
+(() => {
+  'use strict';
+  const keys = [
+    'title','how','select','level','undo','hint','reset','soundOn','soundOff','close','back','next','again','more','less',
+    'goal','rule','inspect','see','sleep','empty','many','rollback','safe','eating','hinted','undoOk',
+    'stuck','stranded','blocked','win','complete','clean','fair','helped','better','count','progress',
+    'help1','help2','help3','help4','keys','medals','labels','tin','cat','nap','fed','prev'
+  ];
+  const rows = {
+    'zh-CN': [
+      '开罐啦！','怎么玩','选关','第 {n} 关','撤销','提示','重来','打开音效','关闭音效','关闭','继续','下一关','再玩一次','下一页','上一页',
+      '点开罐头，只让一只醒猫看见','只看横竖。猫挡视线，矮罐头不挡。','点猫看视线，点罐头开饭。','这只猫看得见 {n} 个罐头','睡着啦，还是会挡住视线','没有醒猫看见这罐','哎呀，{n} 只猫撞到一起啦！','罐头放回去了，换一罐试试。','只有一只猫看见','开饭啦！','先开圈起来的这一罐','退回到上一步了',
+      '还有猫饿着呢','有只猫再也看不到罐头了。撤销一步，给它留一罐吧。','剩下的罐头没法分完。退一步换个顺序吧。','全都吃饱啦！','60 关全通啦！','一气呵成，三条小鱼！','没用提示，收下两条小鱼！','在提示下喂饱了全家。','不用提示、不失误、不撤销，赢三条鱼。','喂饱了 {n} 只猫','已完成 {n} / {all} 关',
+      '点罐头。横竖看得见它的醒猫都会来。只能来一只！','点猫看视线。猫会挡住后面的猫，矮罐头不会。','吃饱的猫趴在罐头那一格，继续挡住视线。','没猫来或撞了头，就换一罐。喂饱全家就过关。','方向键选位，空格或 A 确认。Z / X 撤销，H / Y 提示，R / RB 重来。','通关得一条鱼，不用提示得两条，再零失误、零撤销得三条。','甲乙丙','开罐，{r} 行 {c} 列','查看猫的视线，{r} 行 {c} 列','睡猫，{r} 行 {c} 列','已喂饱 {n} / {all} 只','上一关'
+    ],
+    en: [
+      'Dinner Time!','How to play','Choose a level','Level {n}','Undo','Hint','Retry','Sound on','Mute','Close','Continue','Next level','Play again','Next page','Previous page',
+      'Tap a tin only one awake cat can see','Look along rows and columns. Cats block sight. Tins don’t.','Tap a cat to see its view. Tap a tin to open it.','Tins in sight · {n}','Asleep, but still blocking the view','No awake cat saw that tin','Bonk! {n} cats went for it!','The tin is back. Try another.','Just one cat sees it','Dinner’s served!','Try the circled tin first','Last move undone',
+      'Still hungry!','One cat can no longer reach any tin. Undo and save one for it.','The remaining tins won’t feed everyone. Undo and try another order.','Full tummies!','All levels cleared!','Perfect run! Three fish!','Two fish for solving it without hints!','Everyone ate with a little help.','Earn three fish with no hints, misses or undos.','Cats fed · {n}','Levels cleared · {n} / {all}',
+      'Tap a tin. Every awake cat that sees it along a row or column comes running. You need exactly one.','Tap a cat to see its view. Cats block sight, low tins don’t.','After dinner, the cat sleeps on the tin’s square and still blocks sight.','No takers or a head bump? Try another tin. Feed everyone to win.','Arrows to move, Space or A to choose. Z / X to undo, H / Y for a hint, R / RB to retry.','One fish for finishing, two without hints, three if you also avoid misses and undos.','ABC','Open tin, row {r}, column {c}','Show view, row {r}, column {c}','Sleeping cat, row {r}, column {c}','Fed {n} of {all}','Previous level'
+    ],
+    ja: [
+      '缶を開けよう！','遊び方','ステージ選択','ステージ {n}','戻す','ヒント','やり直す','音をオン','音をオフ','閉じる','続ける','次へ','もう一度','次のページ','前のページ',
+      '起きている猫が1匹だけ見える缶をタップ','縦横だけ。猫は視線を遮り、低い缶は遮りません。','猫をタップで視線を確認。缶をタップでごはん。','この猫から見える缶は {n} 個','眠っていても視線を遮ります','起きている猫には見えません','ごっつん！ {n} 匹来ちゃった！','缶を戻しました。別の缶で試してね。','1匹だけ見ています','ごはんだよ！','丸で囲んだ缶から開けよう','一手戻しました',
+      'まだお腹がぺこぺこ','もう缶が届かない猫がいます。一手戻して缶を残そう。','残りの缶では全員に行き渡りません。一手戻して順番を変えよう。','みんな満腹！','全ステージクリア！','完璧！ お魚3匹！','ヒントなしでお魚2匹！','ヒントを使って全員満腹。','ヒントもミスも手戻りもなしでお魚3匹。','満腹の猫 {n} 匹','クリア {n} / {all}',
+      '缶をタップ。縦横に缶が見える起きた猫が集まります。1匹だけなら成功！','猫をタップで視線を確認。猫は視線を遮り、低い缶は遮りません。','満腹の猫は缶があったマスで眠り、視線を遮り続けます。','誰も来ないときやぶつかったときは別の缶へ。全員満腹でクリア。','矢印で選択、スペースか A で決定。Z / X で戻す、H / Y でヒント、R / RB でやり直し。','クリアでお魚1匹、ヒントなしで2匹。さらにミスも手戻りもなければ3匹。','ABC','{r}行{c}列の缶を開ける','{r}行{c}列の猫の視線を見る','{r}行{c}列の眠る猫','満腹 {n} / {all} 匹','前のステージ'
+    ],
+    ko: [
+      '캔을 따자!','게임 방법','단계 선택','{n}단계','무르기','힌트','다시','소리 켜기','소리 끄기','닫기','계속','다음 단계','다시 하기','다음 쪽','이전 쪽',
+      '깨어 있는 한 마리만 보는 캔을 눌러요','가로세로만 봐요. 고양이는 시야를 가리지만 낮은 캔은 괜찮아요.','고양이를 눌러 시야를 보고 캔을 눌러 열어요.','이 고양이에게 보이는 캔 {n}개','잠들어도 시야를 가려요','깨어 있는 고양이가 아무도 못 봤어요','쿵! {n}마리가 부딪혔어요!','캔을 돌려놓았어요. 다른 캔을 눌러요.','한 마리만 봤어요','밥 먹자!','동그라미 친 캔부터 열어요','한 수 물렀어요',
+      '아직 배가 고파요','더는 캔을 볼 수 없는 고양이가 있어요. 한 수 물러서 캔을 남겨 주세요.','남은 캔을 모두 나눠 줄 수 없어요. 한 수 물러서 순서를 바꿔요.','모두 배불러요!','모든 단계 완료!','완벽해요! 물고기 세 마리!','힌트 없이 물고기 두 마리!','힌트로 모두 배불리 먹었어요.','힌트, 실수, 무르기 없이 물고기 세 마리를 얻어요.','배부른 고양이 {n}마리','완료 {n} / {all}',
+      '캔을 누르면 가로나 세로로 캔이 보이는 깨어 있는 고양이가 모두 달려와요. 딱 한 마리만 오면 돼요.','고양이를 누르면 시야가 보여요. 고양이는 시야를 가려도 낮은 캔은 가리지 않아요.','배부른 고양이는 캔이 있던 칸에서 자며 계속 시야를 가려요.','아무도 안 오거나 부딪히면 다른 캔을 열어요. 모두 먹으면 성공!','방향키로 이동, 스페이스 또는 A로 선택. Z / X 무르기, H / Y 힌트, R / RB 다시 하기.','완료하면 물고기 한 마리, 힌트 없이 두 마리, 실수와 무르기도 없으면 세 마리예요.','ABC','{r}행 {c}열 캔 열기','{r}행 {c}열 고양이 시야 보기','{r}행 {c}열 자는 고양이','배부른 고양이 {n} / {all}','이전 단계'
+    ],
+    fr: [
+      'À table !','Règles du jeu','Choisir un niveau','Niveau {n}','Annuler','Indice','Rejouer','Activer le son','Couper le son','Fermer','Continuer','Suite','Rejouer','Page suivante','Page précédente',
+      'Touche une boîte qu’un seul chat éveillé voit','En ligne ou en colonne, seuls les chats bloquent la vue.','Touche un chat pour voir son champ de vision ou une boîte pour l’ouvrir.','Boîtes en vue · {n}','Même endormi, il bloque la vue','Aucun chat éveillé ne l’a vue','Boum ! {n} chats se bousculent !','La boîte est revenue. Essaie une autre boîte.','Un seul chat la voit','À table !','Commence par la boîte entourée','Dernier coup annulé',
+      'Encore faim !','Un chat n’a plus accès aux boîtes. Annule ton coup et garde-lui une boîte.','Impossible de nourrir tout le monde. Annule et change l’ordre.','Tous rassasiés !','Tous les niveaux terminés !','Sans faute ! Trois poissons !','Deux poissons pour avoir joué sans indice !','Un petit indice et tout le monde a mangé.','Trois poissons sans indice, erreur ni annulation.','Chats nourris · {n}','Niveaux terminés · {n} / {all}',
+      'Touche une boîte. Les chats éveillés qui la voient dans leur ligne ou colonne accourent. Il en faut un seul !','Touche un chat pour voir son champ de vision. Les chats bloquent la vue, les boîtes sont trop basses.','Le chat dort ensuite à la place de la boîte et bloque toujours la vue.','Un choc ou personne en vue ? Essaie une autre boîte. Nourris tous les chats pour gagner.','Flèches pour bouger, Espace ou A pour choisir. Z / X pour annuler, H / Y pour un indice, R / RB pour rejouer.','Un poisson à la fin, deux sans indice, trois si tu évites aussi erreurs et annulations.','ABC','Ouvrir, ligne {r}, colonne {c}','Voir la vue du chat, ligne {r}, colonne {c}','Chat endormi, ligne {r}, colonne {c}','Chats nourris {n} sur {all}','Niveau précédent'
+    ],
+    de: [
+      'Futterzeit!','Spielregeln','Level wählen','Level {n}','Zurück','Tipp','Neustart','Ton an','Ton aus','Schließen','Weiter','Weiter','Nochmal','Nächste Seite','Vorige Seite',
+      'Tippe auf eine Dose, die nur eine wache Katze sieht','Nur waagerecht und senkrecht. Nur Katzen versperren die Sicht.','Tippe auf eine Katze für ihre Sicht oder auf eine Dose zum Öffnen.','Sichtbare Dosen · {n}','Auch schlafend versperrt sie die Sicht','Keine wache Katze sieht die Dose','Rumms! {n} Katzen stoßen zusammen!','Die Dose ist zurück. Versuch eine andere.','Nur eine Katze sieht sie','Futter ist da!','Öffne zuerst die markierte Dose','Zug zurückgenommen',
+      'Noch hungrig!','Eine Katze kommt an keine Dose mehr heran. Geh zurück und lass ihr eine übrig.','Das Futter reicht so nicht für alle. Geh zurück und ändere die Reihenfolge.','Alle satt!','Alle Level geschafft!','Perfekt! Drei Fische!','Zwei Fische fürs Lösen ohne Tipp!','Mit etwas Hilfe sind alle satt.','Drei Fische ohne Tipps, Fehler und Zurücknehmen.','Satte Katzen · {n}','Geschafft · {n} / {all}',
+      'Tippe auf eine Dose. Alle wachen Katzen, die sie in ihrer Zeile oder Spalte sehen, laufen los. Es darf nur eine sein!','Tippe auf eine Katze für ihre Sicht. Katzen versperren die Sicht, niedrige Dosen nicht.','Nach dem Fressen schläft die Katze auf dem Feld der Dose und versperrt weiter die Sicht.','Keine Katze oder ein Zusammenstoß? Versuch eine andere Dose. Mach alle satt!','Pfeile zum Bewegen, Leertaste oder A zum Auswählen. Z / X zurück, H / Y Tipp, R / RB Neustart.','Ein Fisch fürs Lösen, zwei ohne Tipp, drei ohne Tipp, Fehler und Zurücknehmen.','ABC','Dose öffnen, Zeile {r}, Spalte {c}','Sicht zeigen, Zeile {r}, Spalte {c}','Schlafende Katze, Zeile {r}, Spalte {c}','Satt {n} von {all}','Voriges Level'
+    ],
+    es: [
+      '¡A comer!','Cómo jugar','Elige nivel','Nivel {n}','Deshacer','Pista','Reiniciar','Activar sonido','Silenciar','Cerrar','Seguir','Siguiente','Repetir','Página siguiente','Página anterior',
+      'Toca una lata que solo vea un gato despierto','Solo en fila o columna. Los gatos tapan la vista y las latas no.','Toca un gato para ver su campo de visión o una lata para abrirla.','Latas a la vista · {n}','Aunque duerma, tapa la vista','Ningún gato despierto la ha visto','¡Pum! ¡Han chocado {n} gatos!','La lata ha vuelto. Prueba con otra.','Solo la ve un gato','¡A comer!','Prueba primero la lata marcada','Última jugada deshecha',
+      '¡Aún hay hambre!','Un gato ya no puede alcanzar ninguna lata. Deshaz la jugada y guárdale una.','Así no comerán todos. Deshaz la jugada y cambia el orden.','¡Todos llenos!','¡Completaste todos los niveles!','¡Perfecto! ¡Tres peces!','¡Dos peces por jugar sin pistas!','Con algo de ayuda, todos han comido.','Gana tres peces sin pistas, errores ni jugadas deshechas.','Gatos alimentados · {n}','Niveles superados · {n} / {all}',
+      'Toca una lata. Acudirán los gatos despiertos que la vean en su fila o columna. ¡Solo debe venir uno!','Toca un gato para ver su campo de visión. Los gatos tapan la vista y las latas bajas no.','Al comer, el gato se duerme en la casilla de la lata y sigue tapando la vista.','¿Nadie viene o han chocado? Prueba otra lata. Dales de comer a todos para ganar.','Flechas para moverte, espacio o A para elegir. Z / X para deshacer, H / Y para una pista, R / RB para reiniciar.','Un pez por terminar, dos sin pistas y tres si tampoco te equivocas ni deshaces jugadas.','ABC','Abrir lata, fila {r}, columna {c}','Ver alcance, fila {r}, columna {c}','Gato dormido, fila {r}, columna {c}','Han comido {n} de {all}','Nivel anterior'
+    ],
+    'pt-BR': [
+      'Hora do rango!','Como jogar','Escolha a fase','Fase {n}','Desfazer','Dica','Reiniciar','Ativar som','Silenciar','Fechar','Continuar','Próxima','Jogar de novo','Próxima página','Página anterior',
+      'Toque numa lata que só um gato acordado veja','Vale a linha ou a coluna. Só os gatos bloqueiam a visão.','Toque no gato para ver seu alcance ou na lata para abrir.','Latas à vista · {n}','Mesmo dormindo, ele bloqueia a visão','Nenhum gato acordado viu a lata','Tum! {n} gatos bateram de frente!','A lata voltou. Tente outra.','Só um gato está vendo','Hora de comer!','Abra primeiro a lata marcada','Jogada desfeita',
+      'Ainda tem gato com fome!','Um gato ficou sem acesso às latas. Desfaça a jogada e guarde uma para ele.','Assim vai faltar comida. Desfaça a jogada e mude a ordem.','Todos de barriga cheia!','Você venceu todas as fases!','Perfeito! Três peixes!','Dois peixes por jogar sem dicas!','Com uma ajudinha, todos comeram.','Ganhe três peixes sem dicas, erros ou jogadas desfeitas.','Gatos alimentados · {n}','Fases concluídas · {n} / {all}',
+      'Toque numa lata. Os gatos acordados que a veem na linha ou coluna virão correndo. Só pode vir um!','Toque no gato para ver seu alcance. Os gatos bloqueiam a visão, mas as latas são baixinhas.','Depois de comer, o gato dorme na casa da lata e continua bloqueando a visão.','Não veio ninguém ou houve uma trombada? Tente outra lata. Alimente todos para vencer.','Setas para mover, espaço ou A para escolher. Z / X para desfazer, H / Y para dica, R / RB para reiniciar.','Um peixe ao terminar, dois sem dicas e três se também não errar nem desfizer jogadas.','ABC','Abrir lata, linha {r}, coluna {c}','Ver alcance, linha {r}, coluna {c}','Gato dormindo, linha {r}, coluna {c}','Comeram {n} de {all}','Fase anterior'
+    ]
+  };
+  BooplandI18n.register('cats-dinner', Object.fromEntries(Object.entries(rows).map(([code, row]) =>
+    [code, Object.fromEntries(keys.map((key,i) => [key, row[i]]))])));
+})();

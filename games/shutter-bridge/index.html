@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="shutter-bridge">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">咔嚓搭桥</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12q11-.5 18 0"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 1.4 7"/></symbol>
+  <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.6.9-1.6 2.3M11.9 17h.1"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.8"/></symbol>
+  <symbol id="resume" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="step" viewBox="0 0 24 24"><path d="M4 5l11 7L4 19Z M19 5v14"/></symbol>
+  <symbol id="speed" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14 7 9 M3 14h1M12 5v1M20 14h1 M19 8l-1 1"/><circle cx="12" cy="14" r="1.5"/></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M9 3 3 9l6 6M4 9h10c9 0 9 11 0 11h-4"/></symbol>
+  <symbol id="light" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8Z M10 21h4M12 17v-6L10 9m2 2 2-2"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><path d="M3 4h18v17H3Z M4 16h16 M5 14l4-4 3 3 2-2 4 4"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="M3 3h7M3 21h7M6 3v18M6 9h2M6 15h2M14 8l4-5 4 5M18 3v18m-4-5 4 5 4-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14 M19 5 5 19"/></symbol>
+  <symbol id="snap" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4.5"/><path d="M18.5 9h.3"/></symbol>
+</svg>
+<main>
+  <header>
+    <a id="lobby" href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <div class="tools">
+      <button id="reset" data-i18n-label="restart" data-i18n-title="restart"><svg><use href="#replay"/></svg></button>
+      <button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#question"/></svg></button>
+    </div>
+  </header>
+  <div id="board">
+    <div class="levelbar">
+      <button id="levels" data-i18n-title="levels"><svg><use href="#grid"/></svg><span id="course"></span></button>
+      <b id="chapter"></b>
+    </div>
+    <section id="finder">
+      <div class="meters">
+        <span id="stock"><span id="film"></span><span id="left"></span></span>
+        <span><svg><use href="#ruler"/></svg><span data-i18n="height"></span></span>
+      </div>
+      <canvas id="scene" role="img" data-i18n-label="scene"></canvas>
+      <span id="mode"></span>
+      <div id="note" aria-live="polite"></div>
+    </section>
+  </div>
+  <section id="panel">
+    <div id="play">
+      <div id="transport">
+        <button id="slow"><svg><use href="#speed"/></svg><span data-i18n="slow"></span><kbd>S</kbd></button>
+        <button id="stop"><svg><use href="#pause"/></svg><span></span><kbd>P</kbd></button>
+        <button id="frame"><svg><use href="#step"/></svg><span data-i18n="frame"></span><kbd>→</kbd></button>
+      </div>
+      <div id="actions">
+        <button id="undo"><svg><use href="#rewind"/></svg><span data-i18n="undo"></span><kbd>Z</kbd></button>
+        <button id="shutter"><svg><use href="#snap"/></svg><span data-i18n="shoot"></span></button>
+        <button id="hint"><svg><use href="#light"/></svg><span data-i18n="hint"></span><kbd>H</kbd></button>
+      </div>
+    </div>
+    <div id="result" hidden aria-live="polite">
+      <div class="seal"><canvas width="112" height="128" id="reward"></canvas>
+        <div><h2 id="outcome"></h2><div id="score"></div></div>
+      </div>
+      <div class="choices">
+        <button id="again"><svg><use href="#replay"/></svg><span data-i18n="restart"></span></button>
+        <button id="next" class="primary"></button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="veil" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="heading" id="sheet">
+    <div class="sheetHead"><h2 id="heading"></h2><button id="dismiss" data-i18n-label="close"><svg><use href="#close"/></svg></button></div>
+    <div id="rules">
+      <canvas width="560" height="122" id="lesson"></canvas>
+      <p data-i18n="rule1"></p><p data-i18n="rule2"></p><p data-i18n="rule3"></p><p data-i18n="medal"></p>
+      <p class="controls" data-i18n="keys"></p><p class="controls" data-i18n="pad"></p>
+      <button class="primary" id="ok" data-i18n="close"></button>
+    </div>
+    <div id="album">
+      <div id="picker"></div>
+      <div id="progress"></div>
+      <p data-i18n="medal"></p>
+    </div>
+    <small id="feed"></small>
+  </div>
+</div>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./river.js"></script>
+<script src="./paint.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

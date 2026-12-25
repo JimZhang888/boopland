@@ -1,0 +1,67 @@
+// Each board has one low tin per cat. A route is the list of tins opened so far.
+window.DinnerPuzzle = (() => {
+  'use strict';
+  function start([side, cats, tins]) {
+    return { side, cats: cats.slice(), tins: tins.slice(), route: [] };
+  }
+
+  // Stop at the first cat on each ray, even when asleep. Food doesn't obstruct a ray.
+  function rays({side, cats, route}, at) {
+    const hits = [];
+    for (const [dx, dy] of [[0,-1],[1,0],[0,1],[-1,0]]) {
+      let x = at % side, y = Math.floor(at / side);
+      let pos = at, id = -1;
+      for (;;) {
+        x += dx; y += dy;
+        if (x < 0 || y < 0 || x >= side || y >= side) break;
+        pos = x + y * side;
+        id = cats.indexOf(pos);
+        if (id !== -1) break;
+      }
+      hits.push({dx, dy, pos, id, awake: id !== -1 && !route.includes(pos)});
+    }
+    return hits;
+  }
+  function watchers(board, tin) {
+    return rays(board, tin).filter(r => r.awake);
+  }
+  function open(board, tin) {
+    if (!board.tins.includes(tin)) return null;
+    const cats = board.cats.slice(), seen = watchers(board, tin);
+    if (seen.length !== 1) return null;
+    cats[seen[0].id] = tin;
+    return {
+      side: board.side, cats,
+      tins: board.tins.filter(p => p !== tin),
+      route: [...board.route, tin]
+    };
+  }
+  function replay(level, route) {
+    let board = start(level);
+    for (const tin of route) {
+      board = open(board, tin);
+      if (!board) return null;
+    }
+    return board;
+  }
+
+  // Cat identities do not affect legality. Distinct orders can reach one state.
+  function solve(board, cache = new Map()) {
+    if (!board.tins.length) return [];
+    const key = board.tins.join('.') + '/' + board.cats.filter(p => !board.route.includes(p)).join('.');
+    if (cache.has(key)) return cache.get(key);
+    for (const tin of board.tins) {
+      const next = open(board, tin);
+      if (!next) continue;
+      const path = solve(next, cache);
+      if (path) {
+        const result = [tin, ...path];
+        cache.set(key, result);
+        return result;
+      }
+    }
+    cache.set(key, null);
+    return null;
+  }
+  return {start, rays, watchers, open, replay, solve};
+})();

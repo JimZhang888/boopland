@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="snowball-return">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雪球还给你</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main id="app">
+  <header>
+    <a href="../../games.html" id="back" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 30 24" aria-hidden="true"><path d="M12 4 3 12l9 8M4 12Q16 11 27 12"/></svg>
+      <span data-i18n="common.back"></span>
+    </a>
+    <h1 data-i18n="snowball-return.title"></h1>
+    <nav>
+      <button id="help" data-i18n-label="snowball-return.help" data-i18n-title="snowball-return.help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12C22 26 2 25 2 12S22 -2 22 12ZM9 9C9 5 15 5 15 9C15 12 12 11 12 14M12 17v.3"/></svg>
+      </button>
+      <button id="pause" data-i18n-label="snowball-return.pause" data-i18n-title="snowball-return.pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M16 5v14" stroke-width="4"/></svg>
+      </button>
+    </nav>
+  </header>
+  <section id="court">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="tags" aria-hidden="true">
+      <span class="tag"><b></b><i></i></span>
+      <span class="tag"><b></b><i></i></span>
+    </div>
+    <strong id="call"></strong>
+    <strong id="burst"></strong>
+    <div id="ringText" aria-live="polite"></div>
+  </section>
+  <div id="scoreboard" aria-live="polite">
+    <div class="record"><span data-i18n="snowball-return.score"></span><strong id="score">0</strong><small>/ 6</small></div>
+    <button id="choose"><strong id="level"></strong><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M2 4l5 5 5 -5"/></svg></button>
+    <div class="record"><span data-i18n="snowball-return.miss"></span><strong id="miss">0</strong><small>/ 3</small></div>
+  </div>
+  <footer>
+    <div id="hint" role="status"></div>
+    <div class="targets">
+      <button class="target" id="bear"><canvas width="96" height="96" aria-hidden="true"></canvas><span data-i18n="snowball-return.bear"></span><kbd>←</kbd></button>
+      <button class="target" id="fox"><canvas width="96" height="96" aria-hidden="true"></canvas><span data-i18n="snowball-return.fox"></span><kbd>→</kbd></button>
+    </div>
+  </footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div id="sheet"></div>
+  <a id="panelBack" href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="locale.js"></script>
+<script src="duel.js"></script>
+<script src="art.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

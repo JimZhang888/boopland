@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="puffer-hoops">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="title">河豚过圈</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="paper.css">
+  <main>
+    <header>
+      <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 28 28"><path d="M12 5 3 14l9 9M4 14q10-1 21 0"/></svg>
+        <span data-i18n="common.back"></span>
+      </a>
+      <h1><canvas width="140" height="96" id="logo" aria-hidden="true"></canvas><span data-i18n="title"></span></h1>
+      <button id="help" data-i18n-title="help" data-i18n-label="help"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="M10 10a4 4 0 1 1 6 3c-2 1-2 2-2 3M14 20h.1"/></svg></button>
+      <button id="pause" data-i18n-title="pause" data-i18n-label="pause"><svg viewBox="0 0 28 28"><path d="M9 6v16M19 6v16" stroke-width="4"/></svg></button>
+    </header>
+    <section class="hud">
+      <button id="routes" data-i18n-title="routes">
+        <b id="idx"></b><span id="name"></span>
+        <svg viewBox="0 0 28 28"><path d="m6 10 8 8 8-8"/></svg>
+      </button>
+      <div id="progress" aria-hidden="true"></div>
+      <div class="stat" id="progressLabel">
+        <svg viewBox="0 0 28 28" class="ring"><ellipse cx="14" cy="14" rx="8.6" ry="11.3" transform="rotate(24 14 14)" stroke="#478878" stroke-width="4"/><path d="m7 8 3 1m8 9 3 1M10 23l1-3M17 7l1-3" stroke="#fff7db" stroke-width="2"/></svg>
+        <span id="count"></span>
+      </div>
+      <div class="stat" id="starLabel">
+        <canvas id="star" width="54" height="54" aria-hidden="true"></canvas><span id="stars"></span>
+      </div>
+    </section>
+    <section id="field">
+      <canvas id="sea" data-i18n-label="controls"></canvas>
+      <div id="cue" role="status"></div>
+      <div id="info"></div>
+    </section>
+    <footer>
+      <button id="slow" data-i18n-title="practice" aria-pressed="false">
+        <svg viewBox="0 0 40 30">
+          <path fill="#659d83" d="M11 19Q1 19 5 23q4 4 9-1m8-2q-6 6 1 6 5 0 5-6"/>
+          <path fill="#a4c7a0" d="m7 15-5 1q10 11 29 4c13-3 5-14 0-10-3 1-2 6-8 4Z"/>
+          <path fill="#609985" d="M5 17Q7 3 17 4q9 0 11 13-8 4-23 0Z"/>
+          <path d="m10 17 2-6-2-4m2 4 8-1 2-4m-2 4 3 7M34 13h.2"/>
+        </svg>
+        <span data-i18n="practice"></span>
+      </button>
+      <button id="hold" data-i18n-label="controls">
+        <span id="rise"><svg viewBox="0 0 28 28"><path d="M5 19 14 9l9 10"/></svg><span data-i18n="rise"></span></span>
+        <span id="sink"><svg viewBox="0 0 28 28"><path d="m5 9 9 10 9-10"/></svg><span data-i18n="sink"></span></span>
+        <span id="special"></span>
+      </button>
+    </footer>
+    <aside id="sheet" hidden>
+      <section id="dialog" role="dialog" aria-labelledby="heading">
+        <button id="close" data-i18n-label="close"><svg viewBox="0 0 28 28"><path d="M6 6 22 22 M22 6 6 22"/></svg></button>
+        <h2 id="heading"></h2>
+        <div id="details"></div>
+        <div id="actions"></div>
+      </section>
+    </aside>
+  </main>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="tide.js"></script>
+  <script src="ink.js"></script>
+  <script src="sea.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

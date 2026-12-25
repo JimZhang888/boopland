@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="rooftop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f6ed">
+  <title data-i18n="rooftop.title">屋顶留一瓦</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./roof.css">
+<main>
+  <header>
+    <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <i data-icon="left"></i><span data-i18n="common.back"></span>
+    </a>
+    <h1 data-i18n="rooftop.title"></h1>
+    <button id="help" class="icon" data-icon="help" data-i18n-label="rooftop.help" data-i18n-title="rooftop.help"></button>
+    <button id="pause" class="icon" data-icon="pause" data-i18n-label="rooftop.pause" data-i18n-title="rooftop.pause"></button>
+  </header>
+  <nav id="modes">
+    <button data-mode="ai"><i data-icon="bot"></i><span data-i18n="rooftop.ai"></span></button>
+    <button data-mode="duo"><i data-icon="duo"></i><span data-i18n="rooftop.duo"></span></button>
+    <button data-mode="puzzle"><i data-icon="book"></i><span data-i18n="rooftop.puzzle"></span></button>
+  </nav>
+  <section id="score">
+    <div class="side" id="side0"><img src="gingerhead.webp" alt=""><div><strong></strong><small></small></div></div>
+    <div class="match">
+      <strong id="step"></strong>
+      <button id="setup"><span></span><i data-icon="down"></i></button>
+    </div>
+    <div class="side" id="side1"><img src="bluehead.webp" alt=""><div><strong></strong><small></small></div></div>
+  </section>
+  <section id="stage">
+    <div id="board" tabindex="0" role="group" data-i18n-label="rooftop.board" aria-describedby="status"></div>
+  </section>
+  <div id="status" role="status" aria-live="polite">
+    <strong id="headline"></strong><span id="note"></span>
+  </div>
+  <footer>
+    <div id="actions" class="row">
+      <button id="undo"><i data-icon="undo"></i><span data-i18n="rooftop.undo"></span></button>
+      <button id="hint"><i data-icon="bulb"></i><span data-i18n="rooftop.hint"></span></button>
+      <button id="reset"><i data-icon="reset"></i><span data-i18n="rooftop.reset"></span></button>
+      <button id="review"><i data-icon="film"></i><span data-i18n="rooftop.review"></span></button>
+    </div>
+    <div id="film" class="row" hidden>
+      <button id="prev" data-icon="left" data-i18n-label="rooftop.prev"></button>
+      <button id="next" data-icon="right" data-i18n-label="rooftop.next"></button>
+      <button id="branch" class="primary" data-i18n="rooftop.branch"></button>
+      <button id="leave" data-i18n="rooftop.leave"></button>
+    </div>
+  </footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+  <div id="panel"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="languages.js"></script>
+<script src="engine.js"></script>
+<script src="puzzles.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
