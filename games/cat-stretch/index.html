@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="stretch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="stretch.title">猫咪伸懒腰</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="paper.css">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="left" viewBox="0 0 24 24"><path d="M13 5 5 12l8 7M5 12q8-.4 15 0"/></symbol>
+      <symbol id="helpIcon" viewBox="0 0 24 24"><path d="M21.6 12A9.7 9.5 0 1 1 12 2.5c6-.1 9.6 4.5 9.6 9.5ZM9 9a3.2 2.9 0 1 1 5.5 2q-2.5 1.7-2.5 3M12 17v.1"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><path d="M3 6q0-3 2-3h5v7H3ZM14 3h5q2 0 2 3v4h-7ZM3 14h7v7H6q-3 0-3-3ZM14 14h7v4q0 3-2 3h-5Z"/></symbol>
+      <symbol id="nap" viewBox="0 0 28 24"><path fill="#f5cd95" stroke="#986445" d="M3 10Q2 5 4 2l6 3q4-1 8 0l6-3q2 2 1 9c4 15-26 14-22-1Z"/><path d="M8 13q1.6 2 3 0m6 0q2 2 3 0m-7 3q1 1 2 0"/></symbol>
+      <symbol id="blank" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff6e2" stroke-dasharray="3 3" stroke="#94734f"/></symbol>
+      <symbol id="rewind" viewBox="0 0 24 24"><path d="m8 4-5 6 6 5M4 10c19-6 20 9 8 9"/></symbol>
+      <symbol id="retry" viewBox="0 0 24 24"><path d="M20 8q-2-5-8-5A9 9 0 1 0 21 14M21 3v6l-6-1"/></symbol>
+      <symbol id="bulb" viewBox="0 0 24 24"><path fill="#f8d585" d="M9 16c0-3-4-4-3.5-8.5C6 0 18 1 18.5 8c0 4-4 5-4 8Z"/><path d="M9 19h6m-4 2.5h2M12 16v-5m-2-2 2 2 2-2M2 6l1 1m19-1-1 1"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5q7 6 14 14m0-14Q12 13 5 19"/></symbol>
+      <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M5 18q0-2 3-5c2-5 7-4 8 0 6 5 3 9-2 7l-4 .1Q5 22 5 18"/><ellipse cx="4.3" cy="10.4" rx="2.3" ry="3" transform="rotate(-24 4 11)"/><ellipse cx="9.6" cy="6" rx="2.3" ry="3"/><ellipse cx="15.5" cy="6" rx="2.3" ry="3"/><ellipse cx="20.4" cy="11" rx="2.3" ry="3" transform="rotate(24 20 11)"/></g></symbol>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#left"/></svg><span data-i18n="common.back"></span></a>
+      <h1><svg><use href="#paw"/></svg><span data-i18n="stretch.title"></span></h1>
+      <button id="help" data-i18n-label="stretch.guide" data-i18n-title="stretch.guide"><svg><use href="#helpIcon"/></svg></button>
+    </header>
+    <div id="work">
+      <section id="play">
+        <div class="status">
+          <button id="picker" data-i18n-title="stretch.levels"><svg><use href="#grid"/></svg><b id="stage"></b><svg class="chevron"><path d="m3 5 5 5 5-5"/></svg></button>
+          <div id="cats"><svg viewBox="0 0 28 24"><use href="#nap"/></svg><span></span></div>
+          <div id="spaces"><svg><use href="#blank"/></svg><span></span></div>
+        </div>
+        <div id="board" role="group" data-i18n-label="stretch.title">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="controls"></div>
+        </div>
+        <div class="message" role="status"><span id="message"></span></div>
+        <nav>
+          <button id="undo"><svg><use href="#rewind"/></svg><span data-i18n="stretch.undo"></span></button>
+          <button id="restart"><svg><use href="#retry"/></svg><span data-i18n="stretch.restart"></span></button>
+          <button id="hint"><svg><use href="#bulb"/></svg><span data-i18n="stretch.hint"></span></button>
+          <button id="next" hidden><span></span><svg class="flip"><use href="#left"/></svg></button>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="paper">
+      <div class="dialogTitle">
+        <h2 id="heading"></h2>
+        <button id="close" data-i18n-label="stretch.close"><svg><use href="#cross"/></svg></button>
+      </div>
+      <div id="guide">
+        <canvas id="sample" width="720" height="205" aria-hidden="true"></canvas>
+        <p data-i18n="stretch.rule"></p>
+        <div class="note"><svg><use href="#left"/></svg><span data-i18n="stretch.dual"></span></div>
+        <div class="note"><i class="corner">↱</i><span data-i18n="stretch.turn"></span></div>
+        <div class="note"><i class="strip"></i><span data-i18n="stretch.bridge"></span></div>
+        <p data-i18n="stretch.keys" class="keys"></p>
+      </div>
+      <div id="levels">
+        <div class="chapter">
+          <button id="prev" data-i18n-label="stretch.prev"><svg><use href="#left"/></svg></button>
+          <b id="chapter"></b>
+          <button id="more" data-i18n-label="stretch.more"><svg class="flip"><use href="#left"/></svg></button>
+        </div>
+        <div id="numbers"></div>
+        <button id="daily"><svg><use href="#paw"/></svg><b data-i18n="stretch.daily"></b><span></span></button>
+        <div id="storage"></div>
+      </div>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="logic.js"></script>
+  <script src="levels.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

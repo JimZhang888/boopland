@@ -7688,6 +7688,187 @@ window.GAME_LIST = [
       "pt-BR": { title: "Hora do rango!", description: "Abra uma lata que só um gato acordado veja na linha ou na coluna. De barriga cheia, ele dorme ali e bloqueia a visão." }
     }
   },
+  // 噗通320 · 十款精选
+  {
+    title: "猫咪伸懒腰",
+    description: "点点小猫，顺着箭头伸懒腰。谁先伸、谁后伸，才能刚好铺满整张床？",
+    path: "./games/cat-stretch/index.html",
+    category: "益智",
+    color: "#fbf2df",
+    cover: "./games/cat-stretch/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","311"],
+    locales: {
+      "en": { title: "Kitty Stretch", description: "Tap each cat to stretch along its arrow. Who goes first so everyone fits snugly on the bed?" },
+      "ja": { title: "ねこのびのび", description: "猫をタップすると矢印の方へのび〜っ。どの順番ならベッドがぴったり埋まるかな？" },
+      "ko": { title: "고양이 기지개", description: "고양이를 톡 누르면 화살표를 따라 쭉 늘어나요. 어떤 순서로 눌러야 침대가 빈틈없이 찰까요?" },
+      "fr": { title: "Chats qui s’étirent", description: "Touchez les chats pour les étirer dans le sens des flèches. Dans quel ordre rempliront-ils tout le lit ?" },
+      "de": { title: "Katzenstrecken", description: "Tippe die Katzen an, damit sie sich in Pfeilrichtung strecken. In welcher Reihenfolge füllen sie das ganze Bett?" },
+      "es": { title: "Gatos de siesta", description: "Toca cada gato para que se estire siguiendo su flecha. ¿En qué orden ocuparán toda la cama?" },
+      "pt-BR": { title: "Gatos se espreguiçam", description: "Toque nos gatos para que se estiquem na direção das setas. Em que ordem eles vão ocupar a cama toda?" }
+    }
+  },
+  {
+    title: "地鼠借锤子",
+    description: "顶起核桃引来木锤，红圈一锁就钻进邻洞，张嘴接住弹出的果仁。",
+    path: "./games/mole-mallet/index.html",
+    category: "动作",
+    color: "#fdf2df",
+    cover: "./games/mole-mallet/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","312"],
+    locales: {
+      "en": { title: "Mole & Mallet", description: "Lift a walnut to lure the mallet. When the ring turns red, hop to the next hole and catch the kernel." },
+      "ja": { title: "モグラと木づち", description: "クルミを持ち上げて木づちを誘おう。輪が赤くなったら隣の穴へ移り、飛んでくる実をパクリ！" },
+      "ko": { title: "두더지와 망치", description: "호두를 머리에 이고 망치를 유인하세요. 빨간 원이 뜨면 옆 굴로 옮겨 날아오는 알맹이를 받아먹어요." },
+      "fr": { title: "Taupe et maillet", description: "Soulève une noix pour attirer le maillet. Au cercle rouge, file dans le trou voisin et attrape le cerneau au vol." },
+      "de": { title: "Maulwurf & Hammer", description: "Locke den Hammer mit einer Walnuss an. Wird der Ring rot, husche ins Nachbarloch und schnapp dir den Kern." },
+      "es": { title: "Topo y mazo", description: "Alza una nuez para atraer al mazo. Cuando el aro se ponga rojo, salta al hoyo vecino y atrapa la nuez al vuelo." },
+      "pt-BR": { title: "Toupeira e martelo", description: "Erga uma noz para atrair o martelo. Quando o aro ficar vermelho, pule para a toca ao lado e pegue a noz no ar." }
+    }
+  },
+  {
+    title: "糖豆挤挤消",
+    description: "从左塞糖，右边挤出的就是下一颗。算准落点，让糖豆连着消！",
+    path: "./games/candy-shove/index.html",
+    category: "益智",
+    color: "#fdf2df",
+    cover: "./games/candy-shove/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","313"],
+    locales: {
+      "en": { title: "Candy Shove", description: "Push a candy in from the left and catch the one on the right. Line up three and watch the next match fall into place." },
+      "ja": { title: "ぎゅっとゼリー", description: "左から１個、右から出たら次の一手。３つそろえて落下連鎖をねらおう！" },
+      "ko": { title: "젤리 밀기", description: "왼쪽에서 밀고 오른쪽으로 나온 젤리를 다음에 써요. 셋을 맞춰 연쇄를 노려요!" },
+      "fr": { title: "Bonbons en ligne", description: "Pousse un bonbon à gauche, puis joue celui qui sort à droite. Aligne trois bonbons et déclenche une cascade !" },
+      "de": { title: "Bonbonschub", description: "Schieb links ein Bonbon hinein und spiel danach das rechte. Bilde Dreierreihen und löse Ketten aus!" },
+      "es": { title: "Empuja dulces", description: "Mete un dulce por la izquierda y juega el que salga por la derecha. ¡Alinea tres y encadena jugadas!" },
+      "pt-BR": { title: "Empurra-doces", description: "Empurre um doce pela esquerda e jogue o que sair à direita. Alinhe três e faça combos!" }
+    }
+  },
+  {
+    title: "水豚弹上天",
+    description: "选个搭档跳上跷跷板，把水豚弹过彩杆。下一棒，轮到刚跳下来的它飞了！",
+    path: "./games/capy-launch/index.html",
+    category: "休闲",
+    color: "#fcf2dd",
+    cover: "./games/capy-launch/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","314"],
+    locales: {
+      "en": { title: "Capy Launch", description: "Pick a jumper to launch Capy over the bar. Whoever lands on the seesaw flies next!" },
+      "ja": { title: "カピバラジャンプ", description: "仲間を選んでシーソーでカピバラを飛ばし、バーを越えよう。次に飛ぶのは着地した子だよ！" },
+      "ko": { title: "카피바라 점프", description: "시소에 뛰어내릴 친구를 골라 카피바라를 봉 너머로 날려요. 이번에 뛰어내린 친구가 다음에 날아가요!" },
+      "fr": { title: "Capy en vol", description: "Choisis qui saute sur la bascule pour propulser Capy au-dessus de la barre. Au tour suivant, celui qui a sauté s’envole !" },
+      "de": { title: "Capy hebt ab", description: "Wer springt auf die Wippe und katapultiert Capy über die Latte? Wer gerade gelandet ist, fliegt als Nächstes!" },
+      "es": { title: "Capibara al vuelo", description: "Elige quién salta en el balancín para lanzar al capibara por encima de la barra. ¡Quien aterriza en la tabla vuela después!" },
+      "pt-BR": { title: "Voa, capivara!", description: "Escolha quem pula na gangorra para lançar a capivara por cima da barra. Quem acabou de pular é o próximo a voar!" }
+    }
+  },
+  {
+    title: "抽木搭桥",
+    description: "抽出塔里的木条铺向小旗，别让兔子脚下的塔歪了。",
+    path: "./games/timber-crossing/index.html",
+    category: "解谜",
+    color: "#fcf1de",
+    cover: "./games/timber-crossing/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","315"],
+    locales: {
+      "en": { title: "Timber Crossing", description: "Pull timbers from the tower to build a bridge. Keep the rabbit steady on top!" },
+      "ja": { title: "木抜き橋づくり", description: "塔から木を抜いて旗まで橋を架けよう。ウサギの足元を崩さないように！" },
+      "ko": { title: "나무 뽑아 다리 놓기", description: "탑에서 나무를 뽑아 깃발까지 다리를 놓아요. 토끼가 서 있는 탑의 균형을 지켜 주세요." },
+      "fr": { title: "Le pont du lapin", description: "Retire des poutres pour bâtir un pont vers le drapeau sans faire tomber la tour du lapin." },
+      "de": { title: "Hasenbrücke", description: "Zieh Balken aus dem Turm und bau eine Brücke zur Fahne. Halte den Turm unter dem Häschen im Gleichgewicht." },
+      "es": { title: "Puente de madera", description: "Saca vigas para construir un puente hasta la bandera sin derribar la torre del conejo." },
+      "pt-BR": { title: "Ponte do coelho", description: "Tire vigas da torre para montar uma ponte até a bandeira sem deixar o coelho cair." }
+    }
+  },
+  {
+    title: "老鹰抓小鸡",
+    description: "拖着白母鸡回身拦住三扑，或换当老鹰，沿着脚印预判队尾。",
+    path: "./games/eagle-chicks/index.html",
+    category: "动作",
+    color: "#fdf2df",
+    cover: "./games/eagle-chicks/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","316"],
+    locales: {
+      "en": { title: "Eagle & Chicks", description: "Turn the hen back to block three dives, or be the eagle and predict where the last chick will go." },
+      "ja": { title: "ワシとひよこ", description: "親鳥を動かして3回守ろう。ワシになったら足跡を見て最後尾の動きを先読み！" },
+      "ko": { title: "독수리와 병아리", description: "암탉을 끌어 세 번 막아 보세요. 독수리가 되면 발자국을 보고 마지막 병아리의 길을 예측해요." },
+      "fr": { title: "Aigle et poussins", description: "Ramenez la poule pour bloquer trois piqués, ou jouez l’aigle et anticipez la course du dernier poussin." },
+      "de": { title: "Adler und Küken", description: "Dreh mit der Henne um und wehre drei Angriffe ab. Als Adler musst du den Weg des letzten Kükens vorausahnen." },
+      "es": { title: "Águila y pollitos", description: "Haz que la gallina vuelva para bloquear tres picados o juega como águila y anticipa el rumbo del último pollito." },
+      "pt-BR": { title: "Águia e pintinhos", description: "Faça a galinha voltar para bloquear três ataques ou jogue como águia e preveja o caminho do último pintinho." }
+    }
+  },
+  {
+    title: "绕线开花",
+    description: "在木板上绕过 47 枚钉子，调针距、叠彩线。照着花样绕一圈，或收藏自己的小挂画。",
+    path: "./games/thread-bloom/index.html",
+    category: "休闲",
+    color: "#fdf2df",
+    cover: "./games/thread-bloom/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","317"],
+    locales: {
+      "en": { title: "Thread Bloom", description: "Wind thread around 47 pins. Change the spacing, layer colors and follow a pattern or save a flower of your own." },
+      "ja": { title: "糸の花", description: "47本の釘に糸をかけて花を咲かせよう。間隔を変えて色を重ね、お手本や自分だけの図案を楽しもう。" },
+      "ko": { title: "실꽃 공방", description: "핀 47개에 실을 감아 꽃을 피워요. 간격을 바꾸고 색을 겹쳐 무늬를 따라 만들거나 나만의 작품을 간직해요." },
+      "fr": { title: "Fleurs de fil", description: "Tendez un fil entre 47 clous. Variez le pas et les couleurs pour reproduire un motif ou créer votre propre fleur." },
+      "de": { title: "Fadenblüte", description: "Wickle bunte Fäden um 47 Nägel. Verändere den Abstand, folge einer Vorlage oder gestalte deine eigene Blüte." },
+      "es": { title: "Flores de hilo", description: "Rodea 47 clavos con hilo. Cambia el salto y combina colores para seguir un patrón o crear tu propia flor." },
+      "pt-BR": { title: "Flores de linha", description: "Passe o fio por 47 pinos. Ajuste o salto e sobreponha cores para seguir um modelo ou criar sua própria flor." }
+    }
+  },
+  {
+    title: "弹珠变身赛",
+    description: "按住变铁球撞开木门，松手变木球漂过水面。瞄准水底的金箭头，抄近路超车！",
+    path: "./games/marble-shift/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/marble-shift/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","318"],
+    locales: {
+      "en": { title: "Marble Shift", description: "Hold to smash gates as iron, release to float as wood. Dive for gold arrows to overtake your rival!" },
+      "ja": { title: "変身ビー玉レース", description: "長押しで鉄になって扉を壊し、離すと木になって浮かぶ。水底の金色の矢印で追い抜こう！" },
+      "ko": { title: "변신 구슬 레이스", description: "꾹 누르면 쇠구슬로 문을 깨고, 떼면 나무 구슬로 물에 떠요. 물속 금빛 화살표를 타고 앞질러요!" },
+      "fr": { title: "Billes en course", description: "Maintiens pour briser les portes avec une bille de fer. Relâche pour flotter en bois. Plonge vers les flèches dorées pour doubler ton rival !" },
+      "de": { title: "Kugelrennen", description: "Halte gedrückt, um als Eisenkugel Tore zu durchbrechen. Lass los, um auf dem Wasser zu rollen. Tauche zu den goldenen Pfeilen und überhole Grün!" },
+      "es": { title: "Carrera de canicas", description: "Mantén pulsado para romper puertas con la canica de hierro y suelta para flotar con la de madera. ¡Busca las flechas doradas bajo el agua!" },
+      "pt-BR": { title: "Corrida de bolinhas", description: "Segure para quebrar portões com a bolinha de ferro e solte para flutuar com a de madeira. Mergulhe atrás das setas douradas e ultrapasse o rival!" }
+    }
+  },
+  {
+    title: "纸片相扑",
+    description: "敲桌让纸人向前跳。等双脚站稳，趁对手摇晃把它顶出圈！",
+    path: "./games/paper-sumo/index.html",
+    category: "动作",
+    color: "#fcf2dc",
+    cover: "./games/paper-sumo/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","319"],
+    locales: {
+      "en": { title: "Paper Sumo", description: "Tap the table to hop. Find your footing, then push your rival out while they wobble!" },
+      "ja": { title: "紙ずもう", description: "台をたたくと紙の力士が跳ねる。両足で踏ん張り、相手がぐらついた隙に押し出そう！" },
+      "ko": { title: "종이 스모", description: "탁자를 두드려 종이 씨름꾼을 뛰게 하세요. 두 발로 버티다 상대가 흔들리면 원 밖으로 밀어내세요!" },
+      "fr": { title: "Sumo de papier", description: "Tape sur la table pour sauter. Reprends ton équilibre et pousse ton rival hors du cercle quand il vacille !" },
+      "de": { title: "Papier-Sumo", description: "Tippe auf den Tisch, um zu hüpfen. Steh fest und schieb deinen Gegner aus dem Ring, wenn er wankt!" },
+      "es": { title: "Sumo de papel", description: "Toca la mesa para saltar. Recupera el equilibrio y saca del círculo a tu rival cuando se tambalee." },
+      "pt-BR": { title: "Sumô de papel", description: "Bata na mesa para saltar. Firme os pés e empurre o rival para fora do círculo quando ele balançar!" }
+    }
+  },
+  {
+    title: "肥皂溜冰场",
+    description: "泥点能让肥皂刹车，却只能用一次。洗净瓷砖，滑回绿皂盒。",
+    path: "./games/soap-slide/index.html",
+    category: "解谜",
+    color: "#faf2df",
+    cover: "./games/soap-slide/cover.webp",
+    searchAliases: ["噗通320","新游第十辑","Boopland 320","320"],
+    locales: {
+      "en": { title: "Soap Slide", description: "Each muddy spot stops the soap just once. Wipe the tiles clean and glide back to the green dish." },
+      "ja": { title: "せっけんスケート", description: "泥の上で止まれるのは一度だけ。タイルをきれいにして、緑のケースに戻ろう。" },
+      "ko": { title: "비누 스케이트장", description: "얼룩은 딱 한 번만 비누를 멈춰 줘요. 타일을 깨끗이 닦고 초록색 비누 받침으로 돌아가세요." },
+      "fr": { title: "Savon en piste", description: "Chaque tache ne freine le savon qu’une fois. Nettoie le carrelage et rejoins le porte-savon vert." },
+      "de": { title: "Seifenflitzer", description: "Jeder Fleck bremst die Seife nur einmal. Wisch alle Fliesen sauber und rutsch zurück in die grüne Schale." },
+      "es": { title: "Jabón sobre hielo", description: "Cada mancha frena el jabón una sola vez. Limpia los azulejos y vuelve a la jabonera verde." },
+      "pt-BR": { title: "Sabonete no gelo", description: "Cada mancha só para o sabonete uma vez. Limpe o piso e volte à saboneteira verde." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="marble">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="marble.title">弹珠变身赛</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 28 28"><path d="M12 5 3 14l9 8M4 14Q19 9 24 20"/></svg><span data-i18n="common.back">返回大厅</span>
+    </a>
+    <h1 data-i18n="marble.title">弹珠变身赛</h1>
+    <nav>
+      <button id="choose" data-i18n-label="marble.tracks" data-i18n-title="marble.tracks">
+        <svg viewBox="0 0 28 28"><path d="M4 4h7v7H4zM17 4h7v7h-7zM4 17h7v7H4zM17 17h7v7h-7z"/></svg>
+      </button>
+      <button id="menu">
+        <svg id="question" viewBox="0 0 28 28"><path d="M4 14a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M11 11c0-5 9-4 6 1q-3 2-3 4 M14 20v-.35"/></svg>
+        <svg id="pause" viewBox="0 0 28 28"><path d="M8 5h3v18H8zM17 5h3v18h-3z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </header>
+  <section id="hud">
+    <div id="course"><strong id="number"></strong><span id="name"></span></div>
+    <canvas id="map" data-i18n-label="marble.map" role="img"></canvas>
+    <div id="clock"><b id="time">0.00</b><span id="split"></span></div>
+  </section>
+  <section id="play">
+    <div id="hint" aria-live="polite"><span id="mark"></span><span id="tip"></span></div>
+    <canvas id="stage" role="img" data-i18n-label="marble.goal"></canvas>
+    <div id="controls" role="group" data-i18n-label="marble.help">
+      <div class="key" id="heavy"><canvas width="188" height="130"></canvas><div><strong data-i18n="marble.hold"></strong><span data-i18n="marble.iron"></span></div></div>
+      <div class="key" id="light"><canvas width="188" height="130"></canvas><div><strong data-i18n="marble.release"></strong><span data-i18n="marble.wood"></span></div></div>
+    </div>
+    <button id="start"><span data-i18n="marble.start"></span><svg viewBox="0 0 28 28"><path d="m6 7 7 7-7 7m9-14 7 7-7 7"/></svg></button>
+    <div id="feedback" aria-live="polite"></div>
+  </section>
+</main>
+<div id="shade" hidden>
+  <section id="sheet" role="dialog" aria-labelledby="heading">
+    <div class="sheetHead"><h2 id="heading"></h2>
+      <button id="close" data-i18n-label="marble.close"><svg viewBox="0 0 28 28"><path d="m6 6 16 16M22 6 6 22"/></svg></button>
+    </div>
+    <section id="list" hidden></section>
+    <section id="manual" hidden>
+      <p data-i18n="marble.goal"></p><p data-i18n="marble.keys"></p><p data-i18n="marble.flow"></p><p data-i18n="marble.pb"></p>
+    </section>
+    <section id="result" hidden>
+      <div id="stars"></div>
+      <p id="reason"></p>
+      <div class="score"><span data-i18n="marble.you"></span><b id="yourTime"></b></div>
+      <div class="score"><span data-i18n="marble.cpu"></span><b id="cpuTime"></b></div>
+      <div class="score"><span data-i18n="marble.best"></span><b id="pbTime"></b></div>
+      <div class="score"><span data-i18n="marble.gold"></span><b id="goldTime"></b></div>
+    </section>
+    <small id="note"></small>
+    <footer id="actions">
+      <button id="again" data-i18n="marble.retry"></button>
+      <button id="go" class="primary"></button>
+    </footer>
+  </section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="race.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

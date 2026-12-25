@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="paper-sumo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf4e7">
+  <title data-i18n="paper-sumo.title">纸片相扑</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="hand" viewBox="0 0 40 40">
+    <path d="M19 31c-5 0-8-2-10-5L3 16c-1-3 2-5 4-3l5 5V6c0-4 5-4 5 0v8-4c0-4 5-4 5 0v5-3c0-3 5-3 5 0v5-2c0-3 5-3 5 0v8c0 5-3 8-7 8Z" transform="translate(2 34) scale(1 -1)"/>
+    <path d="M12 34q9 4 18 0 M9 30l-5 2 M30 29l6 2"/>
+  </symbol>
+  <symbol id="fan" viewBox="0 0 44 44">
+    <path d="m20 20 4 1-1 15-3 1Z" fill="#cda467"/>
+    <path d="M22 6C9-3 2 13 9 21Q4 33 22 29Q39 34 35 20C42 8 31 0 22 6Z" fill="#d77a59" stroke="#85533c"/>
+    <path d="M22 8C13 1 6 12 12 20Q8 29 22 27Q35 30 32 20C38 9 29 3 22 8Z" fill="#f7dfa9" stroke="#f7c480"/>
+    <circle cx="22" cy="17" r="6" fill="#bc543b" stroke="none"/>
+    <path d="M21 33q-6 6-9 4M22 33q1 8 11 7" stroke="#8e5240"/>
+  </symbol>
+  <symbol id="award" viewBox="0 0 30 30">
+    <path d="M8 17 4 27l7-2 3 4 3-10 M20 17l6 9-6-1-3 4-3-10" fill="currentColor"/>
+    <path d="M15 2q6-2 10 5t-1 11q-3 6-12 4T4 10Q5 3 15 2Z" fill="#fffae9"/>
+    <path d="M15 5 17 10 22 10 18 14 19 19 15 16 10 19 11 14 7 10 13 10Z" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>
+<div id="game">
+  <header>
+    <a href="../../games.html" id="back" data-i18n-label="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12q10-1 17 0"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1><svg><use href="#fan"/></svg><span data-i18n="title">纸片相扑</span></h1>
+    <div id="utilities">
+      <button class="icon" id="audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="wave" d="M16 8q4 4 0 8M19 5q6 7 0 14"/><path id="silent" d="m16 9 6 6M16 15l6-6"/></svg></button>
+      <button class="icon" id="help" data-i18n-label="help" data-i18n-title="help"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1-.1 0M9 8a3.2 3.2 0 1 1 5 3q-2 1-2 3M12 17v.5"/></svg></button>
+      <button class="icon" id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="3.5"/></svg></button>
+    </div>
+  </header>
+  <main id="match">
+    <div id="modes">
+      <button id="tour"><span id="tourText"></span><svg viewBox="0 0 16 10"><path d="m2 2 6 6 6-6"/></svg></button>
+      <button id="duo" data-i18n="duo"></button>
+    </div>
+    <div id="score">
+      <div class="side blue"><strong id="blueName"></strong><span class="marks" aria-hidden="true"><i></i><i></i></span></div>
+      <div id="round"></div>
+      <div class="side red"><strong id="redName"></strong><span class="marks" aria-hidden="true"><i></i><i></i></span></div>
+    </div>
+    <div class="surface" id="surface">
+      <canvas id="arena" data-i18n-label="goal"></canvas>
+      <div id="count"></div>
+    </div>
+    <div id="foot">
+      <div id="hint" role="status"></div>
+      <div id="pads">
+        <button class="pad blue" id="left">
+          <svg><use href="#hand"/></svg><span></span><kbd></kbd>
+        </button>
+        <button class="pad red" id="right">
+          <svg><use href="#hand"/></svg><span></span><kbd>J</kbd>
+        </button>
+      </div>
+      <div id="after" hidden>
+        <button id="again" class="plain" data-i18n="rematch"></button>
+        <button id="next" class="primary"></button>
+      </div>
+    </div>
+  </main>
+  <div id="shade" hidden>
+    <section id="modal" role="dialog" aria-labelledby="dialogTitle">
+      <button id="close" class="icon" data-i18n-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <h2 id="dialogTitle"></h2>
+      <div id="details"></div>
+      <div id="actions"></div>
+    </section>
+  </div>
+</div>
+<script src="../../i18n.js"></script>
+<script src="lang.js"></script>
+<script src="sumo.js"></script>
+<script src="ink.js"></script>
+<script src="stage.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="timber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="timber.title">抽木搭桥</title>
+<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M9 5 2 12l7 7M3 12q9 -1 18 0"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 8h4l6 -5v18l-6 -5H2ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="off" viewBox="0 0 24 24"><path d="M2 8h4l6 -5v18l-6 -5H2ZM16 9l6 6m0 -6l-6 6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3.2 3.2 0 1 1 5 2.6q-2 1-2 2.6M12 17.6v.15"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6l6 -1M5 9a8.5 8.5 0 1 1 -1 6"/></symbol>
+  <symbol id="reverse" viewBox="0 0 24 24"><path d="M9 4 2 11l7 6M3 11C13 7 21 11 21 20Q15 14 9 16"/></symbol>
+  <symbol id="glow" viewBox="0 0 24 24"><path d="M9 16C9 13 5 12 5 8a7 7 0 1 1 14 0c0 4 -4 5 -4 8ZM9 19h6m-5 3h4M10 9l2 2 2 -2"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v6l6 -1M4 9a9 9 0 1 1 0 7M11 9l5 3 -5 3z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M15 5l7 7 -7 7M2 12h19"/></symbol>
+  <symbol id="dismiss" viewBox="0 0 24 24"><path d="M5 5l14 14m0 -14L5 19"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="lead"><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a><h1 data-i18n="timber.title"></h1></div>
+    <button id="levels" data-i18n-label="timber.select" data-i18n-title="timber.select"><svg><use href="#grid"/></svg><span></span></button>
+    <div class="tail">
+      <button id="sound"><svg><use href="#speaker"/></svg></button>
+      <button id="help" data-i18n-label="timber.help" data-i18n-title="timber.help"><svg><use href="#book"/></svg></button>
+    </div>
+  </header>
+  <section id="stage">
+    <canvas id="game" aria-hidden="true"></canvas>
+    <div id="hits" role="group" data-i18n-label="timber.title"></div>
+  </section>
+  <footer>
+    <div id="call" role="status" aria-live="polite"></div>
+    <div id="controls">
+      <button id="undo" data-i18n-label="timber.undo" data-i18n-title="timber.undo"><svg><use href="#reverse"/></svg><span data-i18n="timber.undo"></span></button>
+      <button id="retry" data-i18n-label="timber.retry" data-i18n-title="timber.retry"><svg><use href="#again"/></svg><span data-i18n="timber.retry"></span></button>
+      <button id="tip" data-i18n-label="timber.tip" data-i18n-title="timber.tip"><svg><use href="#glow"/></svg><span data-i18n="timber.tip"></span></button>
+      <button id="watch" hidden data-i18n-label="timber.watch" data-i18n-title="timber.watch"><svg><use href="#replay"/></svg><span data-i18n="timber.watch"></span></button>
+      <button id="onward" class="strong" hidden><span></span><svg><use href="#next"/></svg></button>
+      <div id="moves"><canvas id="medal" width="86" height="86"></canvas><b></b></div>
+    </div>
+  </footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+  <div class="sheetHead"><h2 id="heading"></h2><button id="close" data-i18n-label="timber.close"><svg><use href="#dismiss"/></svg></button></div>
+  <section id="guide">
+    <ul id="instructions"></ul>
+    <p id="keys" data-i18n="timber.keys"></p>
+    <button id="resume" class="strong" data-i18n="timber.resume"></button>
+  </section>
+  <section id="library" hidden>
+    <div id="map"></div>
+    <p id="total"></p>
+  </section>
+  <a class="smallLink" href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="balance.js"></script>
+<script src="levels.js"></script>
+<script src="ink.js"></script>
+<script src="scene.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

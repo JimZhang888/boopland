@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="shove">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="shove.title">糖豆挤挤消</title>
+<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12Q15 11 3 12M11 4 3 12l8 8"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><path d="M8 8Q8.1 4.8 12 5q4 0 4 3.5c0 3-4 2.9-4 6M12 18v.6"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4L13 4q-.4 7 0 16l-6-5H3Z" fill="currentColor" fill-opacity=".16"/><path d="M17 8q3 4 0 8m3-11q5 6.5 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4L13 4q-.4 7 0 16l-6-5H3ZM17 10l5 5m0-5-5 5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 4q1-1 7-1v7H3ZM14 3l7 1v6h-7ZM3 14h7v7H3ZM14 14h7v6l-7 1Z"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M10 5 3 11l7 6M4 11c13-1 16 .5 17 8"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16C9 13 5 13 5 8a7 7 0 0 1 14 0c0 4-4 6-4 8z" fill="#ffdc86"/><path d="M9 19h6m-5 3h4m-2-7v-4L9 8m3 3 3-3"/></symbol>
+<symbol id="cycle" viewBox="0 0 24 24"><path d="M4 4v6l6-.4M4 10a8.8 8.8 0 1 1 2 8"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12q.2 12-6 12Q6 15 6 3Z" fill="#ffd57e"/><path d="M6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></symbol>
+</defs></svg>
+<main>
+  <header>
+    <a id="lobby" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+    <h1><canvas class="wrap" width="120" height="100" aria-hidden="true"></canvas><span data-i18n="shove.title"></span></h1>
+    <div class="tools">
+      <button id="audio"><svg><use href="#speaker"/></svg></button>
+      <button id="help" data-i18n-label="shove.help" data-i18n-title="shove.help"><svg><use href="#question"/></svg></button>
+    </div>
+  </header>
+  <section id="game">
+    <div id="stats">
+      <button id="levels" data-i18n-title="shove.levels"><svg><use href="#grid"/></svg><b></b><svg class="small"><use href="#down"/></svg></button>
+      <div id="best" hidden><span data-i18n="shove.best"></span><b></b></div>
+      <div id="goal"><span></span><b></b><em></em><i></i></div>
+      <div id="left"><span data-i18n="shove.moves"></span><b></b></div>
+    </div>
+    <div id="field">
+      <div id="stage">
+        <div id="rack">
+          <div><span data-i18n="shove.hand"></span><canvas width="120" height="120" id="held"></canvas></div>
+          <div id="preview" hidden><svg><use href="#back"/></svg><span data-i18n="shove.next"></span><canvas width="120" height="120" id="coming"></canvas></div>
+          <div id="reserve" hidden><span data-i18n="shove.bag"></span><canvas height="96" id="bag"></canvas></div>
+        </div>
+        <canvas id="board" aria-hidden="true"></canvas>
+        <div id="rows" role="group" data-i18n-label="shove.push"></div>
+      </div>
+    </div>
+    <div id="message" role="status"></div>
+    <nav>
+      <button id="undo" data-i18n-title="shove.undo"><svg><use href="#turn"/></svg><span data-i18n="shove.undo"></span></button>
+      <button id="hint" data-i18n-title="shove.hint"><svg><use href="#bulb"/></svg><span data-i18n="shove.hint"></span></button>
+      <button id="restart" data-i18n-title="shove.retry"><svg><use href="#cycle"/></svg><span data-i18n="shove.retry"></span></button>
+      <button id="mode"><svg><use href="#cup"/></svg><span></span></button>
+    </nav>
+  </section>
+</main>
+<dialog aria-labelledby="sheetTitle">
+  <div class="dialogTop"><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
+  <h2 id="sheetTitle"></h2><button id="dismiss" data-i18n-label="shove.close"><svg><use href="#close"/></svg></button></div>
+  <div id="sheet"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="strings.js"></script>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="board.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

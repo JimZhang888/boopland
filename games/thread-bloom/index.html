@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="thread-bloom">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">绕线开花</title>
+<script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<div id="page">
+  <header>
+    <div class="left">
+      <a id="back" href="../../games.html" data-icon="back" data-i18n-title="common.back" data-i18n-label="common.back"><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="title"></h1>
+    </div>
+    <nav>
+      <button id="free" data-i18n="free"></button>
+      <button id="study" data-i18n="study"></button>
+    </nav>
+    <div class="right">
+      <button id="album" data-icon="album" data-tip="album"><span data-i18n="album"></span></button>
+      <button id="help" data-icon="help" data-tip="help"></button>
+    </div>
+  </header>
+  <main>
+    <div id="art">
+      <div id="stage">
+        <canvas width="1000" height="1000" id="board" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="23" data-i18n-label="board"></canvas>
+      </div>
+      <div id="message" aria-live="polite"></div>
+    </div>
+    <section id="studio">
+      <div id="tools" class="row">
+        <button id="select"><canvas width="110" height="110"></canvas><span></span><i data-icon="chevron"></i></button>
+        <div class="right">
+          <button id="undo" data-icon="undo" data-tip="undo"></button>
+          <button id="reset" data-icon="reset" data-tip="reset"></button>
+          <button id="replay" data-icon="play" data-tip="replay"></button>
+        </div>
+      </div>
+      <div id="threads" class="row">
+        <div id="layers"></div>
+        <div id="arrange" class="right">
+          <button id="raise" data-icon="raise" data-tip="raise"></button>
+          <button id="cut" data-icon="cut" data-tip="cut"></button>
+        </div>
+        <button id="eye" data-icon="eye" data-tip="eye"></button>
+      </div>
+      <div id="palette" class="row"></div>
+      <div class="row" id="tune">
+        <label for="range"><span data-i18n="step"></span><strong id="distance"></strong></label>
+        <button id="less" data-icon="minus" data-tip="less"></button>
+        <input id="range" type="range" value="8" min="1" max="23" step="1" data-i18n-label="step">
+        <button id="more" data-icon="plus" data-tip="more"></button>
+      </div>
+      <div id="actions" class="row">
+        <button id="gauge"></button>
+        <button id="hint" data-icon="hint" data-tip="hint"></button>
+        <button id="collect" data-icon="keep" data-tip="save" hidden></button>
+        <button id="commit" class="primary"></button>
+        <button id="download" data-icon="download" data-tip="download"></button>
+      </div>
+      <div id="player" hidden>
+        <div class="row"><output id="clock"></output><input type="range" id="seek" min="0" value="0" data-i18n-label="seek"><button id="speed" data-tip="speed"></button></div>
+        <div class="row">
+          <button id="prev" data-icon="prev" data-tip="prev"></button>
+          <button id="play" class="primary"></button>
+          <button id="next" data-icon="next" data-tip="next"></button>
+          <button id="stop" data-icon="close" data-tip="close"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog aria-labelledby="heading" id="sheet">
+  <div id="sheetHead"><h2 id="heading"></h2><button id="close" data-tip="close" data-icon="close"></button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="loom.js"></script>
+<script src="ink.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

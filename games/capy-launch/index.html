@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="capyLaunch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf5e8">
+<title data-i18n="capyLaunch.title">水豚弹上天</title>
+<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 28 28"><path d="M24 13Q11 12 4 14M12 5l-9 9 10 8"/></symbol>
+  <symbol id="re" viewBox="0 0 28 28"><path d="M5 10a10 10 0 1 1 0 9M4 4l.6 7 7-1"/></symbol>
+  <symbol id="question" viewBox="0 0 28 28"><path d="M10 10c0-5 9-5 8 0-.3 3-4 3-4 6M14 20v.5"/><circle cx="14" cy="14" r="11"/></symbol>
+  <symbol id="halt" viewBox="0 0 28 28"><path d="M9 6v16M19 6v16" stroke-width="4.4"/></symbol>
+  <symbol id="steps" viewBox="0 0 28 28"><path d="M4 5l8-.3-.3 7H4zM16 5h8l-.3 7H16zM4 16h8v7H4zM16 16h8v7l-7.8.3z"/></symbol>
+  <symbol id="undoPath" viewBox="0 0 28 28"><path d="M10 4L3 11l7 6M4 11h11q10 0 9 8c-.5 5-5 5-9 5"/></symbol>
+  <symbol id="bulb" viewBox="0 0 28 28"><path fill="#f9dda0" d="M10 20C10 15 5 15 6 9A8 8 0 0 1 22 10C22 15 18 15 18 20Z"/><path d="M11 24l6-.3M14 19v-6l3-2m-3 2-3-2"/></symbol>
+  <symbol id="cross" viewBox="0 0 28 28"><path d="M6 6l16 16M22 6L6 22"/></symbol>
+  <symbol id="bounce" viewBox="0 0 32 28"><path d="M3 22Q5 8 16 6Q24 4 29 15M21 12l8 4 1-9"/><path d="M9 22Q10 16 13 14M2 26h12"/></symbol>
+</svg>
+<main id="game">
+  <header>
+    <a href="../../games.html" id="home" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1 data-i18n="capyLaunch.title">水豚弹上天</h1>
+    <nav>
+      <button id="reset" data-i18n-label="capyLaunch.restart" data-i18n-title="capyLaunch.restart"><svg><use href="#re"/></svg></button>
+      <button id="help" data-i18n-label="capyLaunch.help" data-i18n-title="capyLaunch.help"><svg><use href="#question"/></svg></button>
+      <button id="pause" data-i18n-label="capyLaunch.pause" data-i18n-title="capyLaunch.pause"><svg><use href="#halt"/></svg></button>
+    </nav>
+  </header>
+  <div id="strip">
+    <button id="book" data-i18n-title="capyLaunch.book"><svg><use href="#steps"/></svg><span></span></button>
+    <canvas id="trail" role="img"></canvas>
+    <div class="tools">
+      <button id="undo" data-i18n-label="capyLaunch.undo" data-i18n-title="capyLaunch.undo"><svg><use href="#undoPath"/></svg></button>
+      <button id="hint" data-i18n-label="capyLaunch.hint" data-i18n-title="capyLaunch.hint"><svg><use href="#bulb"/></svg></button>
+    </div>
+  </div>
+  <canvas id="scene" role="img"></canvas>
+  <div id="caption" role="status" aria-live="polite"></div>
+  <section id="controls" data-i18n-label="capyLaunch.crew">
+    <div id="crew"></div>
+    <div id="spots">
+      <button id="inner" data-i18n="capyLaunch.inner">内侧</button>
+      <button id="outer" data-i18n="capyLaunch.outer">板端</button>
+    </div>
+    <button id="launch" class="primary"><svg><use href="#bounce"/></svg><span data-i18n="capyLaunch.go">起跳</span></button>
+  </section>
+</main>
+<dialog aria-labelledby="heading" id="modal">
+  <section class="sheet">
+    <button id="close" data-i18n-label="capyLaunch.close"><svg><use href="#cross"/></svg></button>
+    <h2 id="heading"></h2>
+    <div id="pages"></div>
+    <div id="actions"></div>
+  </section>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="relay.js"></script>
+<script src="paint.js"></script>
+<script src="stage.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

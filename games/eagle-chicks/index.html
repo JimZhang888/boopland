@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="eagle-chicks">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="title">老鹰抓小鸡</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<main id="book">
+  <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+    <svg viewBox="0 0 24 24"><path d="M21 12Q12 11 3 12M10 5L3 12L10 19"/></svg>
+    <span data-i18n="common.back">返回大厅</span>
+  </a>
+  <h1 data-i18n="title">老鹰抓小鸡</h1>
+  <div id="tools">
+    <button id="help" data-i18n-label="help" data-i18n-title="help">
+      <svg viewBox="0 0 24 24"><path d="M21.5 11Q22 21 12 21.5Q2 21 2.5 12Q2.6 2.5 12 2.5Q20.5 2.4 21.5 11Z M9 9C9 4 18 6 14 11Q11.5 12 11.7 14M11.7 17H11.8"/></svg>
+    </button>
+    <button id="pause" data-i18n-label="pause" data-i18n-title="pause">
+      <svg viewBox="0 0 24 24"><path d="M7 5L7 19M17 5Q16.6 13 17 19" stroke-width="4.2"/></svg>
+    </button>
+  </div>
+  <aside id="status">
+    <button id="stage">
+      <svg viewBox="0 0 24 24"><path d="M3 3L10 3V10H3ZM14 3L21 3.4V10H14ZM3 14L10 14V21H3ZM14 14L21 14V21H14Z"/></svg>
+      <span></span>
+    </button>
+    <div id="tally" role="img"><canvas width="300" height="84"></canvas><b></b></div>
+    <div id="flock" role="img"><canvas width="114" height="94"></canvas><b></b></div>
+  </aside>
+  <div id="field">
+    <canvas id="page" data-i18n-label="board" tabindex="0"></canvas>
+  </div>
+  <div id="cue" role="status" aria-live="polite"></div>
+  <nav id="modes">
+    <button data-mode="hen"><canvas width="136" height="112"></canvas><span data-i18n="hen"></span></button>
+    <button data-mode="eagle"><canvas width="136" height="112"></canvas><span data-i18n="eagle"></span></button>
+    <button data-mode="drill"><canvas width="136" height="112"></canvas><span data-i18n="drill"></span></button>
+  </nav>
+  <div id="note"></div>
+  <div id="veil" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="heading">
+      <button id="close" data-i18n-title="close" data-i18n-label="close">
+        <svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg>
+      </button>
+      <h2 id="heading"></h2>
+      <div id="details"></div>
+      <div id="actions"></div>
+    </section>
+  </div>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="flight.js"></script>
+<script src="birds.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

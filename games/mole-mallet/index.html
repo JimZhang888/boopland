@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="mole-mallet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="mole-mallet.title">地鼠借锤子</title>
+<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="game.css">
+<div class="shell">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 26 22"><path d="M23 11Q13 10 3 11M11 3Q8 8 3 11Q8 14 11 19"/></svg>
+      <span data-i18n="common.back"></span>
+    </a>
+    <h1 data-i18n="mole-mallet.title"></h1>
+    <nav>
+      <button id="help" data-i18n-label="mole-mallet.help" data-i18n-title="mole-mallet.help">
+        <svg viewBox="0 0 28 28"><path d="M12 2C-1 4 -2 25 14 26C30 26 30 1 12 2ZM10 10C11 4 22 8 17 13Q13 15 14 17M14 21v.4"/></svg>
+      </button>
+      <button id="menu">
+        <svg id="sliders" viewBox="0 0 28 28"><path d="M2 8h5m6 0h13M2 20h13m6 0h5"/><circle cx="10" cy="8" r="3"/><circle cx="18" cy="20" r="3"/></svg>
+        <svg id="pause" viewBox="0 0 28 28" hidden><path fill="currentColor" d="M7 5L10 5L10 23L7 23ZM18 5H21L21 23H18Z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="strip">
+      <div id="modes" class="row choices">
+        <button data-mode="practice" data-i18n="mole-mallet.practice"></button>
+        <button data-mode="stages" data-i18n="mole-mallet.stages"></button>
+        <button data-mode="arcade" data-i18n="mole-mallet.arcade"></button>
+      </div>
+      <div id="settingsLine" class="row">
+        <button id="prev" data-i18n-label="mole-mallet.prev">‹</button>
+        <button id="pick"><span id="variant"></span><svg viewBox="0 0 20 20"><path d="M3 7l7 7 7 -7"/></svg></button>
+        <button id="next" data-i18n-label="mole-mallet.next">›</button>
+      </div>
+      <div id="caption" hidden></div>
+      <div id="hud" hidden>
+        <span><canvas width="100" height="100"></canvas><b></b></span>
+        <span><canvas width="100" height="100"></canvas><b></b></span>
+        <span><canvas width="100" height="100"></canvas><b></b></span>
+      </div>
+    </div>
+    <div id="scene">
+      <canvas id="board" aria-hidden="true"></canvas>
+      <div id="lanes">
+        <button data-hole="0" data-i18n-label="mole-mallet.left"><kbd>1</kbd></button>
+        <button data-hole="1" data-i18n-label="mole-mallet.center"><kbd>2</kbd></button>
+        <button data-hole="2" data-i18n-label="mole-mallet.right"><kbd>3</kbd></button>
+      </div>
+      <span id="count" hidden></span>
+    </div>
+    <footer>
+      <strong id="hint" role="status"></strong>
+      <div id="foot">
+        <button class="primary" id="play">
+          <svg viewBox="0 0 18 20"><path d="M4 3Q4 0 7 2L16 9Q18 10 15 12L6 18Q4 20 4 16Z" fill="currentColor"/></svg>
+          <span data-i18n="mole-mallet.start"></span>
+        </button>
+        <small id="note"></small>
+      </div>
+    </footer>
+  </main>
+  <div id="curtain" hidden>
+    <section role="dialog" aria-labelledby="heading" tabindex="-1">
+      <button id="close" data-i18n-label="mole-mallet.close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <h2 id="heading"></h2>
+      <div id="sheet"></div>
+    </section>
+  </div>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
