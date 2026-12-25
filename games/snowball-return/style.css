@@ -157,3 +157,86 @@ h1:not(:lang(zh-CN)),h2:not(:lang(zh-CN)) {font-family:Georgia,"Yu Mincho","Micr
   [data-kind=help] #sheet h2 {margin-bottom:0}
   [data-kind=pause] #sheet .actions {margin-bottom:2px}
 }
+
+/* The same horizontal scale is used for all shots. Its gold section matches
+   the central 38 percent of the catch window. */
+#tempo {display:grid;grid-template-columns: minmax(70px,1fr) minmax(0,1.95fr) minmax(70px,1fr);gap:11px;align-items:center;min-height:26px;width:min(100%,485px);margin:4px auto 0;font-size:clamp(13px,1.7vw,15px);color:var(--blue);line-height:1.1}
+#shot {text-align:right}
+.track {position:relative;display:block;height:11px;background:linear-gradient(to right,#ede7d6 25%,#9fc4a6 25% 40.5%,#f2bf61 40.5% 59.5%,#9fc4a6 59.5% 75%,#ede7d6 75%);box-shadow:inset 0 0 0 1px #73654d4d;border-radius:8px 6px 9px 7px}
+.track::before,.track::after {content:"";position:absolute;top:-2px;bottom:-2px;left:25%;width:1px;background:#466652a3}
+.track::after {left:75%}
+.track.locked {background:repeating-linear-gradient(125deg,#f3dccd 0 5px,#ddb7a5 5px 8px)}
+#needle {position:absolute;z-index:1;width:4px;height:19px;top:-4px;left:50%;margin-left:-2px;border-radius:3px;background:#3f4737;box-shadow:0 0 0 1px #fffcef}
+#needle::before {content:"";position:absolute;width:8px;height:8px;top:-2px;left:-2px;transform:rotate(45deg);border-radius:2px;background:inherit}
+#beat {font-weight:650;color:#865426}
+#beat[data-tone=on] {color:var(--accent)}
+#beat[data-tone=miss] {color:var(--rust)}
+#hint {min-height:2.9em;margin-bottom:clamp(3px,.6vh,8px)}
+#burst[data-kind=wall],#burst[data-kind=crack] {color:#436678;background:#f2f9f9;border-color:#bcd2d6}
+#burst[data-kind=interrupt],#burst[data-kind=drill] {color:#336652;background:#eef6e6;border-color:#bed5b2}
+.target>span {line-height:1.17}
+.target small:not(:empty) {display:block;font-weight:600;font-size:clamp(12px,1.4vw,15px);margin-top:3px}
+.target.chosen {outline:3px solid #b5763c;outline-offset:1px}
+#fox.chosen {outline-color:#457c68}
+.drill #choose {background:#ffe9bc82;color:#825223;border:1px solid #d1b27a}
+.drill #choose svg {transform:rotate(90deg)}
+.drill #miss {color:#98631d}
+#sheet button.practice {color:#744c23;border-color:#d6b57c;background:#fff2d6}
+#sheet>button.practice {width:100%;margin:9px auto 2px}
+#sheet .actions .primary {margin-top:0;width:auto;min-height:44px}
+#sheet .actions button {padding:3px 6px;font-size:14px;overflow-wrap:anywhere}
+#sheet .recap {margin:10px auto;padding:9px 6px 7px;border-radius:10px 13px 9px 11px;background:#f4f0dfbf;border:1px solid #e2dac4}
+.recap strong {font-size:14px;color:var(--accent)}
+.marks {display:flex;justify-content:center;gap:2px;margin-top:6px}
+.mark {flex:1;min-width:0;display:grid;justify-items:center;align-content:start;font-size:12px;line-height:1.1;color:#5d6257}
+.mark b {margin-bottom:4px;display:grid;place-items:center;color:#3d705f;font:bold 18px/1 Georgia,serif;background:#dce9db;border:1px solid #a8c2ac;border-radius:45% 50% 47% 52%;width:27px;height:27px}
+.mark[data-state=perfect] b {background:#ffedb4;color:#a4671e;border-color:#d9b668}
+.mark[data-state=lost] b {background:#f9d8c4;color:var(--rust);border-color:#dba187}
+.mark>span {overflow-wrap:anywhere}
+#sheet .recap small {margin:7px auto 0;color:var(--ink)}
+#sheet .recap .mark:not([data-state=lost])>span {display:none}
+#sheet .recap .mark[data-state=lost]>span {color:var(--rust)}
+#panel[data-kind=review] .recap .mark>span {display:block}
+#panel[data-kind=result] .recap:lang(zh-CN) .mark>span {display:block}
+#panel[data-kind=review] .marks {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+#panel[data-kind=review] .mark:nth-child(3),#panel[data-kind=review] .mark:nth-child(5) {border-left:1px dashed #b8bba1}
+#panel[data-kind=result] .recap {margin:7px auto}
+#panel[data-kind=result] #sheet .large {display:none}
+#panel[data-kind=result] #sheet canvas {height:clamp(74px,13vh,125px)}
+#panel[data-kind=result] #sheet .actions .practice {flex:1.15}
+@media(max-height:650px) {
+  #tempo {margin-top:2px;min-height:22px;font-size:12px}
+  #hint {font-size:13px;min-height:2.7em}
+  #sheet .recap {margin:5px auto;padding:4px 5px}
+  #sheet .actions,#sheet .primary {margin-top:7px}
+  #sheet .actions button {font-size:13px}
+  #sheet .recap small {font-size:12px;margin-top:4px}
+  #sheet .large {font-size:22px;margin:4px auto}
+}
+@media(max-height:520px) and (min-aspect-ratio:6/5) {
+  #tempo {grid-template-columns:1fr 1fr;gap:2px 8px;margin:0 auto 1px;font-size:12px}
+  .track {grid-area:1/1/2/3;width:87%;margin:6px auto 5px;height:9px}
+  #needle {height:17px}
+  #hint {line-height:1.25;min-height:2.6em;margin-bottom:5px}
+  #sheet .recap strong {font-size:12px}
+  #sheet .recap {padding:3px;margin:3px auto}
+  .marks {margin-top:2px}
+  .mark b {width:23px;height:23px;margin:0 auto 2px;font-size:16px}
+  #panel[data-kind=result] #sheet .large {display:block}
+  #panel[data-kind=review] .recap .mark>span {display:block}
+  #panel[data-kind=pause] #sheet {display:grid;grid-template-columns:1fr 1.15fr;gap:2px 12px;align-items:center}
+  #panel[data-kind=pause] #sheet h2,#panel[data-kind=pause] #sheet p,#panel[data-kind=pause] #sheet .recap {grid-column:1}
+  #panel[data-kind=pause] #sheet .primary {grid-area:1/2/3/3}
+  #panel[data-kind=pause] #sheet .actions {grid-area:3/2/5/3;margin:0}
+  #panel[data-kind=pause] #sheet .practice {grid-area:5/2/6/3}
+}
+@media(max-height:355px) and (min-aspect-ratio:6/5) {
+  #scoreboard {gap:0}
+  #tempo {gap:0 8px}
+  #hint {min-height:2.5em;font-size:12px}
+  .target {height:44px}
+  .target small:not(:empty) {margin-top:0}
+  .targets {gap:7px}
+  .drill .record {font-size:12px}
+  #sheet .recap .mark>span {display:none}
+}

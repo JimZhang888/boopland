@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const directions = 'URDL';
-  function board([height, map, par]) {
+  function board([height, map, par], detour = null) {
     const rows = map.split('/');
     const width = rows[0].length;
     const cells = [...rows.join('')];
@@ -21,8 +21,19 @@
         lamp: min ? 1 << lamps++ : 0
       };
     });
-    return { width, rows: rows.length, tiles, par, lamps, all: (1 << lamps) - 1,
+    const flag = detour && { pos: detour[1], last: detour[2] === 'last' };
+    return { width, rows: rows.length, tiles, flag, par: detour?.[3] ?? par, lamps, all: (1 << lamps) - 1,
       initial: { pos: start, h: height, taken: 0, lit: 0 } };
+  }
+
+  // A low flame can pass under a wick without lighting it. Only an
+  // actual new light can conflict with the requested order.
+  function outOfOrder(b, state, pos) {
+    if (!b.flag) return false;
+    const tile = b.tiles[pos];
+    if (!tile?.lamp || state.h - 1 < tile.min || (state.lit & tile.lamp)) return false;
+    return b.flag.last ? pos === b.flag.pos && (state.lit | tile.lamp) !== b.all
+      : !state.lit && pos !== b.flag.pos;
   }
 
   function step(b, state, dir) {
@@ -31,7 +42,7 @@
     if (pos == null || pos < 0) return null;
     const tile = b.tiles[pos];
     const h = state.h - 1;
-    if (tile.max && h > tile.max) return null;
+    if ((tile.max && h > tile.max) || outOfOrder(b,state,pos)) return null;
     // At zero the flame is already out, even on a wax tile.
     const gain = h && (tile.pickup & ~state.taken) ? 3 : 0;
     return { pos, h: h + gain, taken: state.taken | (gain ? tile.pickup : 0),
@@ -65,6 +76,6 @@
     }
   }
 
-  globalThis.CandleRoute = { directions, board, step, hint, key };
+  globalThis.CandleRoute = { directions, board, step, hint, key, outOfOrder };
 })();
 

@@ -27,6 +27,10 @@
       <path d="M4 14Q17 15 32 14Q34 15 32 18Q17 19 4 18Q2 16 4 14Z" fill="#ffdf98"/>
     </g>
   </symbol>
+  <symbol id="i-chain" viewBox="0 0 32 32">
+    <path d="M5 11C6 6 12 7 16 15S26 26 29 19C33 10 23 5 17 14L14 19C10 26 1 23 3 14" stroke="#995322" stroke-width="2.9"/>
+    <path d="M8 8Q6 3 11 2Q14 6 8 8" fill="#98af59" stroke="#5c763b" stroke-width="1.7"/>
+  </symbol>
   <symbol id="i-undo" viewBox="0 0 32 32"><path d="M13 6 5 14l8 7M6 14Q29 10 26 21q-1 5-11 5"/></symbol>
   <symbol id="i-hint" viewBox="0 0 32 32"><path fill="#ffe4a0" d="M12 22C12 18 6 17 7 11C7 1 25 1 25 11C25 17 20 18 20 22Z"/><path d="M13 26h6m-4 3h2M14 13l2 2 3-4"/></symbol>
   <symbol id="i-retry" viewBox="0 0 32 32"><path d="M6 6v8l8-1M6 13a11 11 0 1 1 1 9"/></symbol>
@@ -52,6 +56,7 @@
       <div class="tray">
         <canvas id="queue" role="img" width="1280" height="216"></canvas>
       </div>
+      <div id="chainTrack" hidden></div>
       <div class="goal"><span id="target"></span></div>
     </section>
     <div class="portrait">
@@ -67,6 +72,7 @@
       <button id="undo" data-i18n-title="undo"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
       <button id="hint" data-i18n-title="hint"><svg><use href="#i-hint"/></svg><span data-i18n="hint"></span></button>
       <button id="retry" data-i18n-title="retry"><svg><use href="#i-retry"/></svg><span data-i18n="retry"></span></button>
+      <button id="mode"><svg><use href="#i-chain"/></svg><span></span></button>
     </div>
   </main>
 </div>

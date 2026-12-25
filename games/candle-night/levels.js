@@ -67,3 +67,21 @@ window.CandleLevels = [
   [7, "+#+.##/.+F#B#/+3.#.+/.#4CSD/.+..2./#++.#+", 28],
   [6, "3+E.2+/B#.+#+/+C+.+./.#2#+./S.+C#B/.#.###", 27]
 ];
+
+// Optional flag routes reuse a main board. The marked lamp must light
+// first or last. Positions are row-major, starting at zero.
+window.CandleDetours = [
+  // Main level (1-based), lamp position, order, shortest route.
+  [9,  10, 'first', 15],
+  [11, 20, 'last',  15],
+  [12,  0, 'first', 16],
+  [19,  0, 'last',  18],
+  [23, 10, 'first', 19],
+  [28,  6, 'last',  20],
+  [37, 18, 'first', 21],
+  [40,  1, 'last',  24],
+  [45, 27, 'first', 24],
+  [47, 35, 'last',  25],
+  [42, 27, 'first', 26],
+  [60,  6, 'last',  31]
+];

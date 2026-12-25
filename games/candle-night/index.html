@@ -19,6 +19,7 @@
     <section class="status">
       <div class="strip">
         <button id="levels" class="bare" data-i18n-title="candle-night.levels"><i data-icon="grid"></i><span id="number"></span><i data-icon="down"></i></button>
+        <button id="switch" class="bare"></button>
         <div id="steps"><i data-icon="foot"></i><b id="moves"></b><span id="par"></span></div>
       </div>
       <div class="counters" role="status">
@@ -34,17 +35,18 @@
       </div>
     </div>
     <div id="guide">
-      <div class="legend">
+      <div id="legend" class="legend">
         <span><i data-icon="foot"></i>−1</span>
         <span><i id="smallWax"></i>+3</span>
         <span><i id="smallGate"></i><em data-i18n="candle-night.gate"></em></span>
         <span><i id="unlit"></i><em data-i18n="candle-night.lamp"></em></span>
       </div>
+      <div id="objective" hidden></div>
       <div id="note" role="status"></div>
     </div>
     <div class="actions">
       <button id="undo"><i data-icon="undo"></i><span data-i18n="candle-night.undo"></span></button>
-      <button id="hint"><i data-icon="hint"></i><span data-i18n="candle-night.hint"></span></button>
+      <button id="hint"><i data-icon="hint"></i><span></span></button>
       <button id="restart"><i data-icon="restart"></i><span data-i18n="candle-night.retry"></span></button>
     </div>
   </main>

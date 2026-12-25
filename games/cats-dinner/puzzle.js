@@ -63,5 +63,15 @@ window.DinnerPuzzle = (() => {
     cache.set(key, null);
     return null;
   }
-  return {start, rays, watchers, open, replay, solve};
+  // A locally legal move can strand another cat. Find the longest prefix
+  // that admits a full continuation, without mutating the player's route.
+  function recovery(level, route) {
+    for(let length=route.length;length>=0;length--) {
+      const board=replay(level,route.slice(0,length));
+      const solution=board && solve(board);
+      if(solution) return {board,solution,steps:route.length-length};
+    }
+    return null;
+  }
+  return {start, rays, watchers, open, replay, solve, recovery};
 })();

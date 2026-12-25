@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#ffcc5e" stroke="#975126" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <radialGradient id="fan" cx=".46" cy=".17" r=".95">
+   <stop stop-color="#fff2ac"/><stop offset=".62" stop-color="#ffbf4b"/><stop offset="1" stop-color="#e67b34"/>
+  </radialGradient>
+  <radialGradient id="pearl" cx=".32" cy=".21" r=".81">
+   <stop stop-color="#fff"/><stop offset=".68" stop-color="#fff4d1"/><stop offset="1" stop-color="#e8be8e"/>
+  </radialGradient>
+ </defs>
+ <ellipse cx="60" cy="101" rx="43" ry="7" stroke="none" fill="#765128" opacity=".18"/>
+ <path d="M40 73 Q18 89 28 99 Q39 104 56 97 Q77 106 93 98 Q101 88 82 76" fill="#e99241" stroke-width="3"/>
+ <path d="M53 97 Q31 89 12 63 Q5 52 15 42 Q11 29 30 25 Q33 12 48 17 Q60 4 73 17 Q90 12 93 28 Q107 29 106 43 Q117 50 109 64 Q95 85 69 97 Q62 102 53 97Z" fill="url(#fan)" stroke-width="3.8"/>
+ <path d="M15 42 Q25 64 49 87 M30 25 Q35 55 53 85 M48 17 Q47 47 57 83 M73 17 Q74 47 64 85 M93 28 Q86 56 68 86 M106 43 Q94 68 72 88" fill="none" stroke="#cf752a" stroke-width="3"/>
+ <path d="M21 39 Q23 47 32 58 M37 26 Q40 42 45 53 M55 22 L58 49 M67 22 L65 48 M86 27 Q81 44 77 54 M100 42 L91 55" fill="none" stroke="#fff4be" stroke-width="4.5"/>
+ <path d="M18 59 Q31 75 40 79 M102 62 L85 78 M33 93 L38 90 M87 94 L82 91" fill="none" stroke="#b7612d" stroke-width="2"/>
+ <circle cx="60" cy="84" r="13" fill="url(#pearl)" stroke-width="2.8"/>
+ <circle cx="56" cy="79" r="4" stroke="none" fill="white"/>
+</svg>

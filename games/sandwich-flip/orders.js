@@ -61,3 +61,14 @@ window.SandwichOrders = [
   [4,".OBHLHBOECUL","BOLHOUEHLCB"],
   [4,"BEOOB.ELTCOU","BCTEOUOLEOB"]
 ];
+
+// Main order number, new bottom-up slice. Each pair has disjoint winning
+// opening moves, even when all solutions to each recipe are considered.
+window.SandwichRemix = [
+  [6,'BTLCEB'], [13,'BTCELB'], [21,'BTCHLTB'], [23,'BTCELHCB'],
+  [25,'BHTUTLB'], [26,'BCEHLUCB'], [27,'BTEUCHEB'], [28,'BTLCEUCB'],
+  [31,'BETHCELB'], [32,'BCLHTCEUB'], [36,'BEUTECLHB'], [37,'BHCUELOB'],
+  [42,'BCUOLELEB'], [43,'BEUHOCTOB'], [47,'BHUTULCHEB'], [48,'BUOETHLCUB'],
+  [51,'BTHTOCLUCB'], [52,'BOEOLTCUHB'], [55,'BHTHCETULB'], [56,'BUOHOECULUB'],
+  [57,'BTUOTCTUELB'], [58,'BEUHEUCUTOB'], [59,'BHULHCOELOB'], [60,'BOLOCEUOETB']
+];

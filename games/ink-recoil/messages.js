@@ -3,6 +3,22 @@
   // Columns follow the shared site language selector.
   const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
   const strings={
+    classic:'经典关卡|Classic|通常|기본|Classique|Klassik|Clásico|Clássico',
+    challenge:'归航挑战|Shell challenge|貝がらチャレンジ|조개 도전|Défi coquillage|Muschelziel|Reto de la concha|Desafio da concha',
+    voyage:'归航 {n}|Bay {n}|帰港 {n}|귀항 {n}|Baie {n}|Bucht {n}|Bahía {n}|Baía {n}',
+    shell:'金贝|Golden shell|金の貝|황금 조개|Coquillage doré|Goldmuschel|Concha dorada|Concha dourada',
+    dockRule:'打破最后一个泡泡时，停在金贝上|Land on the gold shell on your last pop.|最後の泡を割る時に金の貝で止まろう|마지막 거품을 터뜨릴 때 황금 조개에 멈춰요|Finis sur le coquillage doré au tir qui éclate la dernière bulle.|Lande beim letzten Treffer auf der Goldmuschel.|Al romper la última burbuja, termina sobre la concha dorada.|Ao estourar a última bolha, pare na concha dourada.',
+    bay0:'金贝浅滩|Golden shallows|金色の浅瀬|황금 여울|Banc doré|Goldstrand|Bajío dorado|Banco dourado',
+    bay1:'珍珠海湾|Pearl cove|真珠の入り江|진주 만|Crique des perles|Perlenbucht|Cala de perlas|Enseada das pérolas',
+    home:'正好落在金贝上！|Right on the shell!|貝にぴったり！|조개에 안착했어요!|Pile sur le coquillage !|Genau auf der Muschel!|¡Justo en la concha!|Em cheio na concha!',
+    allHome:'全部归航！|All voyages complete!|全ての航海をクリア！|모든 항해 완료!|Toutes les traversées réussies !|Alle Fahrten geschafft!|¡Todas las travesías superadas!|Todas as viagens concluídas!',
+    miss:'错过金贝了|Missed the shell|貝に止まれなかった|조개를 놓쳤어요|Coquillage manqué|Muschel verfehlt|No llegaste a la concha|Você errou a concha',
+    undoLast:'撤销最后一发|Undo last shot|最後の一手を戻す|마지막 발사 취소|Annuler le dernier tir|Letzten Schuss zurück|Deshacer último tiro|Desfazer último tiro',
+    land:'将停在金贝上|On shell|貝に着地|귀항 성공|Sur la cible|Im Ziel|En la concha|Na concha',
+    off:'错过金贝|Off shell|貝の外|조개 밖|Hors cible|Ziel verfehlt|Fuera de la concha|Fora da concha',
+    pass:'越过墨果，不补墨|Past fruit, no refill|実を通過、補給なし|열매 통과, 보충 없음|Fruit dépassé, sans bonus|Frucht übersprungen, +0|Pasas la fruta, +0|Passou da fruta, +0',
+    stay:'原地不动|Stay put|移動なし|제자리|Sur place|Bleibt stehen|Sin moverte|Sem sair do lugar',
+    stuck:'当前无解 · 撤销 {n} 步可继续|No route left · Undo {n} to recover|解けないよ · {n}手戻そう|해결 불가 · {n}번 되돌려요|Impasse · Recule de {n} coups|Sackgasse · {n} zurück|Sin salida · Deshaz {n} movimientos|Sem saída · Volte {n} jogadas',
     title:'章鱼倒着走|Octo Recoil|タコの逆走|뒤로 가는 문어|Poulpe à reculons|Krake rückwärts|Pulpo en reversa|Polvo de ré',
     restart:'重来|Restart|やり直す|다시 시작|Rejouer|Neustart|Reiniciar|Reiniciar',
     pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa',

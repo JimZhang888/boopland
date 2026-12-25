@@ -243,5 +243,30 @@ const Patisserie=(()=>{
     ring(c,!m.empty&&m.piece.parts===1&&(m.hit||free));
     c.restore();
   }
-  return {board,live,ring,biscuit,paper,texture,canvas,flavors,trace};
+  // Draw in the same orientation as the mould. The order turns into place
+  // here, whereas the biscuit itself turns on its way to the customer's tray.
+  function loupe(c,m,order,sample,ok){
+    const s=c.canvas.width/2;
+    c.setTransform(s,0,0,s,s,s);
+    c.clearRect(-1,-1,2,2);
+    const ink=ok?'#2d644f':'#a34e2d';
+    oval(c,0,0,.985,.985,'#fffdf3');
+    arc(c,.97,0,TAU,ink,.034);
+    arc(c,.914,0,TAU,'#c6b590',.015);
+    oval(c,0,0,.85,.85,'#f0ebd8');
+    c.save();c.scale(.836,.836);
+    c.lineJoin='round';
+    arc(c,1,0,TAU,'#cbb590',.016);
+    if(!m.empty){
+      c.drawImage(sample,-1.114,-1.114,2.228,2.228);
+      trace(c,m.piece,m.piece.parts>1?'#bd472d':'#9e5f29',.023);
+    }
+    if(order){
+      c.rotate(-m.angle);
+      trace(c,order,'#fffef0',.049);
+      c.setLineDash([.107,.064]);trace(c,order,ink,.031);
+    }
+    c.restore();
+  }
+  return {board,live,loupe,ring,biscuit,paper,texture,canvas,flavors,trace};
 })();

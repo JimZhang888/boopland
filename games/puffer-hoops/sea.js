@@ -200,11 +200,38 @@ const Sea = (() => {
     }
     return el;
   }
+  // Time along the course, with the same vertical axis and hoop colours as
+  // the playfield. The small HUD version marks the next hoop in gold.
+  function profile(route,passed,hudWidth) {
+    const width=hudWidth||300;
+    const el=document.createElement('canvas');
+    el.width=width*3;el.height=hudWidth?96:252;
+    const g=el.getContext('2d');
+    g.scale(3,3);g.lineJoin=g.lineCap='round';
+    const {stroke,oval}=Ink.tools(g);
+    const x=p=>6+(width-12)*p.tick/route.at(-1).tick;
+    const y=p=>hudWidth?6+(p.y-100)*.096:8+(p.y-100)*.32;
+    const points=route.map(p=>[x(p),y(p)]);
+    stroke('M'+points.join(' L'),'#89a498',1.6);
+    if(passed>0)stroke('M'+points.slice(0,passed).join(' L'),'#337768',2);
+    route.forEach((p,i)=>{
+      const [u,v]=points[i];
+      if(hudWidth){
+        const r=width>200?3.3:2;
+        if(i===passed)oval(u,v,r+1.5,r+1.5,'#f5ad51','#976135',1.3);
+        else oval(u,v,r,r,i<passed?'#337768':p.narrow?'#c76642':'#86ae9d');
+      }else{
+        if(p.end)stroke('M'+u+' '+(v-8)+' v-5 h4','#b7792c',1.8);
+        oval(u,v,4,p.narrow?4.8:7,'#fff8e8',p.narrow?'#c65938':'#377e70',2.2);
+      }
+    });
+    return el;
+  }
   const logo=document.querySelector('#logo').getContext('2d');
   logo.imageSmoothingQuality='high';
   Ink.fish(logo,82,50,37,-.18,.36);
   Ink.star(document.querySelector('#star').getContext('2d'),27,27,22);
   new ResizeObserver(()=>{resize();canvas.dispatchEvent(new Event('resized'))}).observe(canvas);
   resize();
-  return {draw,picture};
+  return {draw,picture,profile};
 })();

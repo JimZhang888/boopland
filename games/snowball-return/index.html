@@ -41,10 +41,15 @@
     <div class="record"><span data-i18n="snowball-return.miss"></span><strong id="miss">0</strong><small>/ 3</small></div>
   </div>
   <footer>
+    <div id="tempo" aria-hidden="true">
+      <span id="shot"></span>
+      <span class="track"><i id="needle"></i></span>
+      <strong id="beat"></strong>
+    </div>
     <div id="hint" role="status"></div>
     <div class="targets">
-      <button class="target" id="bear"><canvas width="96" height="96" aria-hidden="true"></canvas><span data-i18n="snowball-return.bear"></span><kbd>←</kbd></button>
-      <button class="target" id="fox"><canvas width="96" height="96" aria-hidden="true"></canvas><span data-i18n="snowball-return.fox"></span><kbd>→</kbd></button>
+      <button class="target" id="bear"><canvas width="96" height="96" aria-hidden="true"></canvas><span><span data-i18n="snowball-return.bear"></span><small></small></span><kbd>←</kbd></button>
+      <button class="target" id="fox"><canvas width="96" height="96" aria-hidden="true"></canvas><span><span data-i18n="snowball-return.fox"></span><small></small></span><kbd>→</kbd></button>
     </div>
   </footer>
 </main>

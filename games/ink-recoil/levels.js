@@ -62,3 +62,20 @@ const InkLevels = [
   [7,13,".o.#o..",".....o.","..o.*.#","..#....","##*..*@","....o.o","..o.#.."],
   [8,14,"....#..",".....o#","..o....","o.o....","...*oo.",".##*.*o","...o..@"]
 ];
+
+// Shell voyages reuse the reefs, fruit and bubbles of a classic level.
+// Each adds a destination and an ink allowance. The shortest route changes.
+const InkVoyages = [
+  // Classic level (1-based), additional ink, shell cell (0-based), par.
+  [1,1,4,6], [4,1,19,7], [3,3,1,7], [5,3,9,8],
+  [7,3,14,8], [8,2,2,9], [11,2,7,10], [23,1,8,10],
+  [13,3,35,10], [17,1,23,10], [18,3,2,11], [25,4,8,11],
+  [43,2,30,11], [29,2,24,12], [31,1,29,12], [34,1,17,12],
+  [44,3,0,12], [45,1,15,12], [47,3,1,12], [38,2,13,13],
+  [49,2,5,13], [53,4,19,13], [57,1,41,14], [59,3,37,14]
+].map(([id, extra, dock, par]) => {
+  const [ink, , ...rows] = InkLevels[id-1], n=rows.length;
+  const y=Math.floor(dock/n), x=dock%n;
+  rows[y] = rows[y].slice(0,x)+'S'+rows[y].slice(x+1);
+  return [ink+extra, par, ...rows];
+});

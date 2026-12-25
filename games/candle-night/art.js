@@ -119,6 +119,8 @@
   const star = `<path fill="#ffcb5f" stroke="#ab6935" stroke-width="4" d="M45 12Q50 3 55 13L66 35L89 38Q99 39 92 47L74 63L78 86Q79 96 69 91L49 80L29 90Q20 95 22 85L25 62L8 45Q3 38 12 37L35 34Z"/><path stroke="#fff1a6" stroke-width="4" d="M18 43L40 40L49 20"/>`;
   const moon = `<path fill="#fbc871" stroke="#855538" stroke-width="3.2" d="M63 10C3 3-6 82 49 89Q80 93 93 57C49 82 26 25 63 10Z"/><path stroke="#ffe4a2" stroke-width="4" d="M37 21Q19 31 19 51"/>${spark(73,33,2.6,'#cf7540')}${spark(52,45,1.15,'#e3973c')}`;
   const icons = {
+    pennant:'<path d="M5 22L4 3" stroke="#684428"/><path d="M4 4Q9 1 14 4Q17 6 21 4L18 9L21 14Q16 16 12 14Q8 12 5 14Z" fill="#d96440" stroke="#943e25" stroke-width="1.4"/><path d="M8 6L8 10" stroke="#ffd692"/>',
+    rewind:'<path fill="#f4c16c" d="M21 4L11 12L21 20ZM11 4L2 12L11 20Z"/>',
     undo:'<path d="M10 4L3 10L10 16M4 10Q14 8 18 11Q22 14 20 20"/>',
     hint:'<path fill="#ffdb85" d="M8 16C8 13 5 12 5 8A7 7 0 0 1 19 8C19 12 16 13 16 16Z"/><path d="M9 19H15M11 22H13M12 15V11L10 9M12 11L14 9"/>',
     restart:'<path d="M4 3V10H11M4 9A9 9 0 1 1 5 18"/>',

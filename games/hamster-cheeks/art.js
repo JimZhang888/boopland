@@ -233,13 +233,12 @@ const Paint = (() => {
   const gap=[64,127,184,239,290];
   function hamster(ctx,view) {
     set(ctx);
-    const {cups,next,smile,blink=1,lean=0,chew=0,shift=0,burst=0,fly=0,moving,dir=1,cover=false}=view;
+    const {cups,next,smile,blink=1,lean=0,chew=0,shift=0,burst=0,settle=0,paired=false,fly=0,moving,dir=1,cover=false,preview=[]}=view;
     c.save();
     c.translate(320,0);
     bodyArt();
     for(const side of [-1,1]) {
       const cup=cups[side===-1?0:1], count=cup.length;
-      const settle=Math.max(0,(burst-.32)/.68);
       const n=count-(side===dir?shift:0)-settle;
       at(0,243,side*(1-(count-n)*27/(178+count*27)),1-(count-n)*.065,()=>{
         c.translate(0,-243);sideArt[count]();
@@ -250,6 +249,12 @@ const Paint = (() => {
       if(!cover)at(side*64,255,1,1,()=>{
         oval(0,0,38,38,count?'#fff3c1':'#fff9e4a9');
         if(!count)c.setLineDash([6,6]);
+        if(paired || (moving && side===dir)) {
+          c.save();c.globalAlpha=paired?1-burst:fly;
+          oval(0,0,40,40,'#ffec93','#ce8329',4);
+          star(0,-42,12,'#ed9e26');
+          c.restore();
+        }
         oval(0,0,38,38,null,count?'#a5642c':'#ba8961',2.45);
         c.setLineDash([]);
         path('M-8 54Q-10 54 -8 51L-1 44Q0 43 2 44L9 52Q9 54 6 54Z',count?'#a86835':'#caa06b');
@@ -259,7 +264,10 @@ const Paint = (() => {
         const i=j-(side===dir?shift:0)-(j?settle:0), base=Math.floor(i);
         const x=gap[base]+(gap[base+1]-gap[base])*(i-base);
         const factor=j===0?1-burst:1;
+        c.save();
+        if(j===0)c.globalAlpha=Math.min(1,(1-burst)*2.6);
         fruit(cup[count-1-j],side*x*factor,255+i*3-burst*17*(j===0), (i<1?62-9*i:53)*(.5+.5*factor),side*(i-.6)*.08);
+        c.restore();
       }
     }
     if(chew) {
@@ -273,12 +281,26 @@ const Paint = (() => {
     if(next)fruit(next,0,368,98*(1-.42*shift),-.08);
     for(const side of [-1,1]) {
       const off=next?10:0;
-      at(side*off,2+chew*5,side,1,armArt);
+      const reach=moving?Math.sin(fly*Math.PI)*(side===dir?1:.5):0;
+      at(side*off+dir*9*reach,2+chew*5-9*reach,side,1,armArt);
       if(!cover && next && !moving && cups[side===-1?0:1].length<4)at(0,Math.max(0,cups[side===-1?0:1].length-1)*14,side,1,()=>{
-        line('M172 372Q232 367 242 311M223 326L243 308L251 334','#ac7746',4.2);
+        const now=preview[side===-1?0:1];
+        line('M172 372Q232 367 242 311M223 326L243 308L251 334',now?'#537845':'#ac7746',4.2);
+        if(now)at(255,374,side,1,()=>{
+          oval(0,0,34,23,'#f6f3cc','#779155',2.5);
+          c.font='bold 32px Georgia,serif';c.textAlign='center';c.textBaseline='middle';
+          c.fillStyle='#496834';c.fillText('×'+now,0,1);
+        });
       });
     }
-    if(moving)fruit(moving,dir*(64*fly+24*Math.sin(Math.PI*fly)),368-113*fly,95-33*fly,dir*(1-fly)*.45);
+    if(moving){
+      for(let i=1;i<=3;i++){
+        const u=fly-i*.085;
+        if(u<=0)continue;
+        oval(dir*(64*u+42*Math.sin(Math.PI*u)),368-113*u,9-i*2,9-i*2,'#e5a148a8');
+      }
+      fruit(moving,dir*(64*fly+42*Math.sin(Math.PI*fly)),368-113*fly,95-33*fly,dir*Math.sin(Math.PI*fly)*.37);
+    }
     if(burst>0)for(let i=0;i<10;i++){
       const a=i*Math.PI/5;
       star((60+burst*51)*Math.cos(a),248+(48+burst*38)*Math.sin(a),Math.sin(burst*Math.PI)*(i%2?8:13),'#d99228');
@@ -309,5 +331,26 @@ const Paint = (() => {
       else fruit(sequence[i],x,46,size+(i===position?gap*.08:0),i%2?.07:-.07);
     }
   }
-  return { hamster, queue, set, fruit, star };
+  function harvest(ctx,keys){
+    set(ctx);
+    Array.from(keys).forEach((k,j)=>{
+      const x=j*146+73;
+      oval(x,45,67,39,'#fff6d7','#d5b278',2.5);
+      fruit(k,x-28,43,62,-.14);
+      fruit(k,x+28,43,62,.14);
+    });
+  }
+  function review(ctx,sequence,choices){
+    set(ctx);
+    const step=60;
+    const x0=(720-(sequence.length-1)*step)/2;
+    for(let i=0;i<sequence.length;i++){
+      const x=x0+i*step, left=choices[i]==='L';
+      fruit(sequence[i],x,34,56);
+      at(x,88,left?-1:1,1,()=>{
+        line('M-16 0H16M4 -12L17 0L4 12',left?'#97502a':'#396953',5);
+      });
+    }
+  }
+  return { hamster, queue, set, fruit, star, review, harvest };
 })();

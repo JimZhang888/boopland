@@ -35,10 +35,20 @@
   <section id="stage">
     <div id="board" tabindex="0" role="group" data-i18n-label="rooftop.board" aria-describedby="status"></div>
   </section>
-  <div id="status" role="status" aria-live="polite">
-    <strong id="headline"></strong><span id="note"></span>
+  <div id="status">
+    <div id="readout" role="status" aria-live="polite" aria-atomic="true">
+      <strong id="headline"></strong><span id="note"></span><span id="spoken"></span>
+    </div>
+    <button id="plan" class="paper"><i data-icon="eye"></i><span data-i18n="rooftop.plan"></span></button>
   </div>
   <footer>
+    <div id="aim" class="row" hidden>
+      <button id="cancelAim" data-icon="close" data-i18n-label="rooftop.cancel"></button>
+      <button data-distance="1">1</button>
+      <button data-distance="2">2</button>
+      <button data-distance="3">3</button>
+      <button id="commit" class="primary" data-i18n="rooftop.commit"></button>
+    </div>
     <div id="actions" class="row">
       <button id="undo"><i data-icon="undo"></i><span data-i18n="rooftop.undo"></span></button>
       <button id="hint"><i data-icon="bulb"></i><span data-i18n="rooftop.hint"></span></button>

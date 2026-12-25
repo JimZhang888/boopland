@@ -36,13 +36,14 @@
     <div id="chefArt"></div>
     <strong data-i18n="sandwich-flip.order"></strong>
     <button id="levels" data-i18n-label="sandwich-flip.orders" data-i18n-title="sandwich-flip.orders">
-     <svg class="icon" viewBox="0 0 24 24"><use href="#book"/></svg><b id="number"></b>
+     <svg class="icon" viewBox="0 0 24 24"><use href="#book"/></svg><b id="number"></b><span id="targetLabel"></span>
     </button>
    </div>
    <div class="recipe">
     <div id="rows"></div>
     <div class="vertical"><span data-i18n="sandwich-flip.top"></span><i></i><span data-i18n="sandwich-flip.bottom"></span></div>
    </div>
+   <div id="compare" aria-live="polite" aria-atomic="true" hidden></div>
  </section>
  <section class="stage">
    <div id="board" data-i18n-label="sandwich-flip.board" role="group"></div>

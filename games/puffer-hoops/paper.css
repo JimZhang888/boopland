@@ -109,6 +109,17 @@ main:has(#sheet:not([hidden])) #back {background:var(--paper)}
 .chart {flex-direction:column;gap:0;min-width:0;font-size:14px;overflow-wrap:anywhere}
 .chart b {font-size:13px;letter-spacing:2px;color:#b6632e}
 .chart[aria-current=true] {border-color:#448572;background:#e5ebd1}
+.racing #idx {background:#a65435}
+#progress {min-width:0}
+#progress canvas {width:100%;height:32px}
+.tideLink {width:100%;padding:4px 16px;background:#dceedd;border:1px solid #8cad96;color:#2d6557;font-weight:bold;justify-content:space-between;margin-top:8px}
+.tideLink span {font:600 16px Georgia,serif}
+.pages {display:flex;align-items:center;justify-content:center;gap:16px}
+.pages button {border:1px solid #afbea0;font:26px Georgia;color:#346956;background:#edf1dc}
+#raceNumber {font:600 20px Georgia}
+#raceGraph {background:#e6f1e7;border-radius:12px;margin-top:8px;padding:5px}
+#raceGraph canvas {margin:0 auto}
+#raceScore {font-weight:bold}
 @media(max-width:740px) {
   h1 {position:static;transform:none;font-size:clamp(19px,5.5vw,25px);margin-right:auto;letter-spacing:0}
   #back span {display:none}

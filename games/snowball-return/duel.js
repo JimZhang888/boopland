@@ -19,6 +19,7 @@
     [6, .74, 1.7,   .67, 1.02, 'fbflcc']
   ];
   const returnTime = .71;
+  const edgeSeconds = .22, precision = .19;
   function random(s) {
     s.seed = (Math.imul(1664525, s.seed) + 1013904223) >>> 0;
     return s.seed / 4294967296;
@@ -68,39 +69,73 @@
     const ball = s.balls[0];
     return !!ball && !s.result && !s.hit && s.time >= s.lock && s.time >= ball.open && s.time < ball.end;
   }
+  // This match lives in memory. Play three full doubles at the selected
+  // fixture's speed without using the match's seed, stars or three-miss limit.
+  function practice(level,seed) {
+    const s=make(level,seed);
+    s.drill=true;
+    s.ready=false;
+    s.wall=[0,0];
+    pitch(s,'pair',s.side);
+    return s;
+  }
+  function grade(p) {
+    return Math.abs(p-.5)<=precision ? 'perfect' : p<.5 ? 'ahead' : 'behind';
+  }
   function action(s, target) {
+    if (s.drill) return target===s.side ? 'pair' : target===0 ? 'bear' : 'fox';
     if (s.mode === 'bare') return target === s.side ? 'scarf' : 'interrupt';
     if (s.wall[target]===0) return 'single';
     return s.weak === target ? 'crack' : 'wall';
   }
   function strike(s, target) {
-    if (s.result || (target !== 0 && target !== 1)) return false;
+    if (target !== 0 && target !== 1) return false;
+    // A late input belongs to the ball that just passed the far rim. It
+    // cannot score, but one such tap must not spoil the next catch.
+    const e=s.event;
+    if (e?.kind==='miss' && s.time-e.at<=edgeSeconds && e.grade==='dropped' && s.history?.length) {
+      e.grade='late';
+      s.history[s.history.length-1].grade='late';
+      s.fumble=s.time;
+      s.lock=s.time+.1;
+      return false;
+    }
+    if (s.result) return false;
     if (!can(s)) {
-      // Debounce accidental double taps. Continued mashing keeps the hands shut.
       if (s.hit && s.time - s.hit.at < .32) return false;
-      s.lock = s.time + .55;
+      const b=s.balls[0];
+      if(!b) return false;
+      // Count empty swings on this pitch, including the windup. A fixed
+      // tapping rhythm cannot wait out a cooldown. Never lock the next ball.
+      const near=b.open-s.time<=edgeSeconds+1e-8;
+      b.attempt=b.attempt?'mash':'early';
+      s.lock=b.attempt==='mash'?b.end:Math.min(b.open+.07,s.time+(near?.1:.34));
       s.fumble = s.time;
       return false;
     }
     const ball = s.balls.shift();
     const p = (s.time-ball.open)/(ball.end-ball.open);
-    const precise = Math.abs(p-.5) <= .19;
+    const precise = grade(p)==='perfect';
     if (!s.ready) {
       s.caught++;
       if (precise) s.centre++;
       s.best = Math.max(s.best, ++s.streak);
     }
     const until = Math.min(s.time + returnTime, (s.balls[0]?.open ?? Infinity) - .04);
-    s.hit = {target, at:s.time, until, kind:action(s,target), p, precise:precise && !s.ready, first:s.ready};
+    s.hit = {target, at:s.time, until, kind:s.drill?'drill':action(s,target), p,
+      precise:precise && !s.ready, first:s.ready, count:ball.count};
     s.ready = false;
     return true;
   }
-  function settle(s) {
+  function settle(s,missed) {
     const h = s.hit;
     s.hit = null;
     const target = h?.target;
     const kind = h?.kind ?? 'miss';
-    s.event = {kind, target:target ?? s.side, at:s.time, precise:!!h?.precise};
+    const mark={count:h?.count??missed?.count??0, p:h?.p??null,
+      grade:h ? grade(h.p) : missed.attempt || 'dropped'};
+    s.event = {kind, target:target ?? s.side, at:s.time, precise:!!h?.precise, ...mark};
+    if(!h?.first) s.history=[...(s.history||[]).slice(-5),mark];
     if (!h) {
       s.streak = 0;
       s.misses++;
@@ -112,8 +147,13 @@
       s.score++;
     } else if (kind === 'single') {
       s.score++;
-    } else {
+    } else if (!s.drill) {
       s.wall[target] = Math.max(0, s.wall[target] - (kind === 'crack' ? 2 : 1));
+    }
+    if (s.drill) {
+      if (s.history.length===6) s.result='review';
+      else if (!s.balls.length) pitch(s,'pair',1-s.side);
+      return;
     }
     if (s.misses >= 3 || s.score >= 6) {
       s.result = s.misses === 3 ? 'lost' : 'won';
@@ -143,8 +183,7 @@
       const next = s.hit ? s.hit.until : s.balls[0].end;
       if (next > end) {s.time = end; break;}
       s.time = next;
-      if (!s.hit) s.balls.shift();
-      settle(s);
+      settle(s,s.hit ? null : s.balls.shift());
     }
   }
   function rating(s) {
@@ -154,7 +193,10 @@
     const finite = n => Number.isFinite(n) && n>=0 && n<1e6;
     const one = n => n === 0 || n === 1;
     const bounded = (n,max) => Number.isInteger(n) && n >= 0 && n <= max;
-    return !!s && bounded(s.level,fixtures.length-1) && one(s.side) &&
+    return !!s && !s.drill && bounded(s.level,fixtures.length-1) && one(s.side) &&
+      (s.history===undefined || (Array.isArray(s.history) && s.history.length<=6 &&
+        s.history.every(r=>r && (r.p===null || finite(r.p)&&r.p<=1) &&
+          ['perfect','ahead','behind','early','late','mash','dropped'].includes(r.grade)))) &&
       bounded(s.seed,4294967295) && bounded(s.offset,5) && bounded(s.turn,500) &&
       ['time','since','centre','caught','streak','best','interrupts','scarves','lock'].every(k=>finite(s[k])) &&
       Number.isFinite(s.fumble) && bounded(s.misses,3) && bounded(s.score,6) &&
@@ -166,5 +208,5 @@
       (!s.hit || (s.hit.until > s.time && finite(s.hit.until) && one(s.hit.target) && finite(s.hit.at))) &&
       !!(s.hit || s.result || s.balls.length) && (!s.ready || s.time===0);
   }
-  window.SnowMatch = Object.freeze({make, can, action, strike, tick, rating, valid, total:fixtures.length, returnTime});
+  window.SnowMatch = Object.freeze({make, practice, grade, can, action, strike, tick, rating, valid, total:fixtures.length, returnTime});
 })();

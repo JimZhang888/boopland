@@ -3,6 +3,7 @@ const InkLogic = (() => {
   'use strict';
   function board([ink, par, ...rows]) {
     const n = rows.length, tiles = rows.join(''), walls = [], bubbles = [], fruit = [];
+    const dock = tiles.indexOf('S');
     let start;
     for (let i = 0; i < tiles.length; i++) {
       const cell = tiles[i];
@@ -21,7 +22,7 @@ const InkLogic = (() => {
     }));
     const bits = list => Array.from(tiles, (_, i) => list.includes(i) ? 1 << list.indexOf(i) : 0);
     const initial = {p:start, ink, b:(1<<bubbles.length)-1, f:(1<<fruit.length)-1};
-    return {initial, n, par, walls, bubbles, fruit, ray, bubbleAt:bits(bubbles), fruitAt:bits(fruit)};
+    return {initial, n, par, dock, walls, bubbles, fruit, ray, bubbleAt:bits(bubbles), fruitAt:bits(fruit)};
   }
   function move(map, s, d) {
     const lines = map.ray[s.p];
@@ -36,21 +37,30 @@ const InkLogic = (() => {
       if (s.b & map.bubbleAt[recoil[k]]) break;
       p = recoil[k];
     }
+    const crossed = p === recoil[1] && (s.f & map.fruitAt[recoil[0]]) ? recoil[0] : -1;
     const eat = s.f & map.fruitAt[p];
     const next = {p, ink:s.ink - 1 + (eat ? 2 : 0), b:s.b & ~map.bubbleAt[hit], f:s.f & ~eat};
-    return {next, hit, eat, end:hit < 0 ? (line.at(-1) ?? s.p) : hit};
+    return {next, hit, eat, crossed, end:hit < 0 ? (line.at(-1) ?? s.p) : hit};
   }
   function count(mask) {
     let n = 0;
     while (mask) { n++; mask &= mask-1; }
     return n;
   }
+  // A missed dock ends the round immediately, even if there is ink for a blank shot.
+  function result(map,s) {
+    if (!s.b) return map.dock < 0 || s.p === map.dock ? 'win' : 'miss';
+    return s.ink ? '' : 'lost';
+  }
   // A position reached earlier has at least as much ink when the fruit mask is identical.
   function solve(map, s) {
     const queue = [{s, path:''}], seen = new Set();
     for (let j = 0; j < queue.length; j++) {
       const {s, path} = queue[j];
-      if (!s.b) return path;
+      if (!s.b) {
+        if (result(map,s)==='win') return path;
+        continue;
+      }
       if (!s.ink || s.ink + count(s.f)*2 < count(s.b)) continue;
       const key = ((s.f << map.bubbles.length) | s.b)*64 + s.p;
       if (seen.has(key)) continue;
@@ -62,5 +72,5 @@ const InkLogic = (() => {
     }
     return null;
   }
-  return {board, move, solve, count};
+  return {board, move, solve, count, result};
 })();

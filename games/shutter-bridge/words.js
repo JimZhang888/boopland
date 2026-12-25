@@ -51,6 +51,77 @@
       'Toque na cena ou no obturador. Cada peixe deixa um degrau de papel na altura do dorso e continua nadando.','O coelho só pisa no papel. Mantenha vãos curtos e desníveis de até uma marca da margem. O verde indica passos possíveis.','Dá para fotografar na pausa. O modo lento usa ¼ da velocidade. Avançar passa um quadro. Desfazer pausa a cena na última foto.','Atravesse sem dicas nem fotos desfeitas para ganhar uma cenoura de ouro.','Espaço para foto, P para pausa, S para câmera lenta, → para avançar, Z para desfazer, H para dica, R para reiniciar e L para fases.','Controle A para foto ou confirmar, B para desfazer ou voltar, X para câmera lenta, Y para avançar, Start para pausa, LB para ajuda e RB para dica. Use o direcional nos menus e pressione o analógico direito para reiniciar.'
     ]
   };
+  const extra='stars classic toggle aim more link miss detour starClear starWin swap ready high low far pickInfo starRule'.split(' ');
+  const starLines={
+    'zh-CN':[
+      '摘星','普通','切换普通与摘星模式 · C / RT','鱼背圆点进入星框时拍照，再连通两岸。','还有星框没拍到，试试慢放。','星台拍齐了，让小兔踩着星台过河。','没拍进星框。撤回，对准鱼背圆点。','走不到星台，撤回补桥。','摘到 {n} 颗星，小兔过河啦！','摘星成功！','换星位','可以过河',
+      '上坡太高（{x} 格），撤回再拍。','下坡太低（{x} 格），撤回再拍。','间距是步幅的 {x} 倍，撤回补桥。',
+      '每关有四种星位。再点当前关可换题。小圆点记录每种星位的成绩。',
+      '摘星时，把鱼背圆点拍进每个星框。星星落在纸影上，小兔必须踩到它们才能过河。按 C 或手柄 RT 切换模式，各自保留进度。'
+    ],
+    en:[
+      'Star hunt','Classic','Switch modes · C / RT','Snap a back dot inside each star box. Build a path through them.','A star box is empty. Try slow motion.','Now link the stars to both banks.','Missed a box. Undo and aim the dot.','Star off the path. Undo and reconnect it.','Bunny landed on all the stars ({n})!','Stars collected!','New targets','Ready to cross',
+      'Up {x} steps. Undo and try lower.','Down {x} steps. Undo and try higher.','Gap is {x} times the limit. Undo and fill it.',
+      'Four layouts per level. Tap the current level again to change targets. The dots track each layout.',
+      'In Star hunt, photograph a fish’s back dot inside each star box. Bunny must step on every starred print. C or RT switches modes. Each keeps its own progress.'
+    ],
+    ja:[
+      '星集め','通常','モード切替 · C / RT','魚の背の点が星の枠に入ったら撮影しよう。','まだ空の星枠があるよ。スローでねらおう。','星の足場と両岸をつなごう。','枠の外だよ。戻して背の点を合わせよう。','星まで届かないよ。戻してつなごう。','星を全部踏んだよ（{n}個）！','星集め成功！','星の配置を変える','渡れるよ',
+      '上りが{x}目盛。戻してもっと低く。','下りが{x}目盛。戻してもっと高く。','間隔が限界の{x}倍。戻して埋めよう。',
+      '各面に4種類の配置があります。今の面をもう一度選ぶと配置が変わります。丸は各配置の成績です。',
+      '星集めでは魚の背の点が星の枠に入ったら撮影します。星の付いた足場をすべて踏みましょう。CかRTでモードを切り替え、進み具合は別々に保存されます。'
+    ],
+    ko:[
+      '별 모으기','기본','모드 전환 · C / RT','물고기 등의 점이 별 칸에 들어오면 찍으세요.','빈 별 칸이 있어요. 느리게 찍어 보세요.','이제 별 발판을 양쪽 강둑에 이으세요.','칸을 빗나갔어요. 취소하고 점을 맞추세요.','별에 닿지 않아요. 취소하고 이으세요.','별 {n}개를 모두 밟았어요!','별 모으기 성공!','별 옮기기','건널 수 있어요',
+      '{x}칸 올라가요. 취소하고 낮춰 보세요.','{x}칸 내려가요. 취소하고 높여 보세요.','간격이 한계의 {x}배예요. 취소하고 메우세요.',
+      '단계마다 배치가 네 가지예요. 현재 단계를 다시 누르면 바뀌어요. 점은 배치별 기록이에요.',
+      '별 모으기에서는 등 위의 점이 별 칸에 들어올 때 찍고 별이 있는 발판을 모두 밟으세요. C나 RT로 모드를 바꿔도 각각 진행 상황이 저장돼요.'
+    ],
+    fr:[
+      'Étoiles','Classique','Changer de mode · C / RT','Visez chaque cadre étoilé avec le point du dos.','Cadre vide. Essayez le ralenti.','Reliez les étoiles aux deux rives.','Cadre manqué. Annulez et visez avec le point.','Étoile hors parcours. Annulez et reliez-la.','Toutes les étoiles ({n}) ont été touchées !','Étoiles gagnées !','Autres cibles','Passage libre',
+      'Montée de {x} crans. Annulez et visez plus bas.','Descente de {x} crans. Annulez et visez plus haut.','Écart de {x} fois la limite. Annulez et comblez-le.',
+      'Quatre parcours par niveau. Retouchez le niveau en cours pour changer de cibles. Les points indiquent vos résultats.',
+      'En mode Étoiles, photographiez le point du dos dans chaque cadre. Le lapin doit marcher sur toutes les marches étoilées. C ou RT change de mode. Les progrès sont sauvegardés séparément.'
+    ],
+    de:[
+      'Sternjagd','Klassik','Modus wechseln · C / RT','Triff jeden Sternrahmen mit dem Rückenpunkt.','Ein Rahmen ist leer. Nutze die Zeitlupe.','Verbinde die Sterne mit beiden Ufern.','Rahmen verfehlt. Zurück und neu zielen.','Stern abseits. Zurück und neu verbinden.','Alle Sterne betreten ({n})!','Sterne gesammelt!','Neue Ziele','Weg frei',
+      '{x} Stufen hoch. Zurück und tiefer zielen.','{x} Stufen runter. Zurück und höher zielen.','Lücke beim {x}-fachen Limit. Zurück und füllen.',
+      'Vier Varianten pro Level. Wähle das aktuelle Level erneut für neue Ziele. Punkte zeigen die Ergebnisse.',
+      'Bei der Sternjagd muss der Punkt auf dem Fischrücken beim Foto im Rahmen sein. Der Hase muss alle Sternstufen betreten. C oder RT wechselt den Modus. Fortschritte werden getrennt gespeichert.'
+    ],
+    es:[
+      'Estrellas','Clásico','Cambiar de modo · C / RT','Fotografía el punto del lomo dentro de cada marco.','Falta un marco. Prueba a cámara lenta.','Conecta las estrellas con las dos orillas.','Fuera del marco. Deshaz y apunta con el punto.','Estrella aislada. Deshaz y conéctala.','¡Pisaste todas las estrellas ({n})!','¡Estrellas ganadas!','Otros marcos','Puedes cruzar',
+      'Subida de {x} marcas. Deshaz y apunta más bajo.','Bajada de {x} marcas. Deshaz y apunta más alto.','Distancia de {x} veces el límite. Deshaz y acércate.',
+      'Cuatro variantes por nivel. Vuelve a tocar el nivel actual para cambiar los marcos. Los puntos indican el progreso.',
+      'En Estrellas, fotografía el punto del lomo dentro de cada marco. El conejo debe pisar todos los peldaños con estrella. Cambia de modo con C o RT. El progreso se guarda por separado.'
+    ],
+    'pt-BR':[
+      'Estrelas','Clássico','Trocar de modo · C / RT','Fotografe o ponto do dorso dentro de cada moldura.','Falta uma moldura. Tente o modo lento.','Ligue as estrelas às duas margens.','Fora da moldura. Desfaça e alinhe o ponto.','Estrela isolada. Desfaça e ligue o caminho.','Pisou em todas as estrelas ({n})!','Estrelas coletadas!','Novos alvos','Pode atravessar',
+      'Subida de {x} marcas. Desfaça e mire mais baixo.','Descida de {x} marcas. Desfaça e mire mais alto.','Distância de {x} vezes o limite. Desfaça e aproxime.',
+      'Quatro variantes por fase. Toque de novo na fase atual para trocar os alvos. Os pontos mostram seu progresso.',
+      'Em Estrelas, fotografe o ponto do dorso dentro de cada moldura. O coelho precisa pisar em todos os degraus com estrela. C ou RT troca de modo. Cada modo salva seu progresso.'
+    ]
+  };
+  const aligned={
+    'zh-CN':'星框对准了，可以拍照！',
+    en:'Star lined up. Take a shot!',
+    ja:'星の枠に入ったよ。撮影しよう！',
+    ko:'별 칸에 들어왔어요. 지금 찍으세요!',
+    fr:'Étoile en vue. Prenez la photo !',
+    de:'Stern im Rahmen. Jetzt fotografieren!',
+    es:'¡Estrella alineada! Haz la foto.',
+    'pt-BR':'Estrela alinhada. Tire a foto!'
+  };
+  const starMedal={
+    'zh-CN':'不用提示或撤回就能赢得金星。',
+    en:'Win a gold star without hints or undos.',
+    ja:'ヒントと「戻す」を使わずに渡ると金の星を獲得。',
+    ko:'힌트나 취소 없이 건너면 황금별을 받아요.',
+    fr:'Traversez sans indice ni annulation pour gagner une étoile en or.',
+    de:'Für einen Goldstern brauchst du den Weg ohne Tipp und ohne Zurück.',
+    es:'Cruza sin pistas ni deshacer fotos para ganar una estrella de oro.',
+    'pt-BR':'Atravesse sem dicas nem fotos desfeitas para ganhar uma estrela de ouro.'
+  };
   BooplandI18n.register('shutter-bridge',Object.fromEntries(Object.entries(lines).map(([lang,values])=>
-    [lang,Object.fromEntries(keys.map((key,i)=>[key,values[i]]))])));
+    [lang,Object.fromEntries([...keys.map((key,i)=>[key,values[i]]),...extra.map((key,i)=>[key,starLines[lang][i]]),['starMedal',starMedal[lang]],['aligned',aligned[lang]]])])));
 })();

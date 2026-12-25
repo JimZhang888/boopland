@@ -1,6 +1,21 @@
 (() => {
   if (!window.BooplandI18n)return;
   const rows = {
+    mode:['挑战','Mix','挑戦','도전','Défi','Mix','Reto','Desafio'],
+    mix:['连消挑战','Chain challenge','連鎖チャレンジ','연쇄 도전','Défi combos','Kettenjagd','Reto de combos','Desafio de combos'],
+    normal:['闯关','Levels','通常','단계','Niveaux','Level','Niveles','Fases'],
+    returnGame:['返回闯关','Back to levels','通常に戻る','단계로 돌아가기','Retour aux niveaux','Zurück zu den Leveln','Volver a los niveles','Voltar às fases'],
+    deal:['换一篮','New basket','新しいかご','새 바구니','Nouveau panier','Neuer Korb','Otra cesta','Outra cesta'],
+    same:['同题再玩','Same basket','同じかご','같은 바구니','Même panier','Gleicher Korb','Misma cesta','Mesma cesta'],
+    records:['最佳连消','Best chains','最高連鎖','최고 연쇄','Records','Rekorde','Récords','Recordes'],
+    chase:['试试 {n} 连消！先把两边的果子叠成同样顺序。','Aim for a chain of {n}. Stack fruits in matching order.','{n} 連鎖を狙おう。奥から同じ順に並べてね。','{n}연쇄에 도전해요. 양쪽을 같은 순서로 쌓아요.','Vise un combo de {n}. Empile les fruits dans le même ordre.','Ziel ist eine {n}er-Kette. Staple die Früchte in gleicher Reihenfolge.','Busca un combo de {n}. Apila las frutas en el mismo orden.','Busque um combo de {n}. Empilhe na mesma ordem.'],
+    resultHint:['放到{side}，这一口能消 {n} 对。','{side} clears {n} pairs in one bite.','{side}なら一度に {n} ペア消えるよ。','{side}에 넣으면 한 번에 {n}쌍이 사라져요.','{side} · {n} paires en un coup.','{side} · {n} Paare auf einmal.','{side} · {n} parejas de una vez.','{side} · {n} pares de uma vez.'],
+    instant:['箭头旁的数字是放到这边会消掉的对数。马上消不一定最划算。','The number by an arrow shows pairs cleared by that move. Waiting can pay off.','矢印の数字は今消せるペア数。すぐに消さずに待つのも手だよ。','화살표 옆 숫자는 지금 없앨 쌍의 수예요. 기다리면 더 많이 없앨 수도 있어요.','Le chiffre près de la flèche indique les paires éliminées par ce coup. Attendre peut être utile.','Die Zahl am Pfeil zeigt die Paare für diesen Zug. Manchmal lohnt sich Warten.','La cifra junto a la flecha indica los pares que eliminas al elegir ese lado. A veces conviene esperar.','O número na seta indica quantos pares essa jogada elimina. Às vezes vale a pena esperar.'],
+    mastered:['三串都到顶啦！','All three chains maxed!','全て最大連鎖！','세 세트 모두 최고 연쇄!','Trois combos parfaits !','Drei perfekte Ketten!','¡Tres combos máximos!','Três combos máximos!'],
+    recap:['连消复盘','Chain review','連鎖の記録','연쇄 기록','Bilan des combos','Kettenbilanz','Repaso de combos','Resumo dos combos'],
+    review:['箭头记录了你的最佳路线。点任意一串再挑战。','Arrows show your best moves. Tap a set to aim for its longest chain.','矢印は自己ベストの手順。選んで最大連鎖に挑戦！','화살표는 내 최고 기록이에요. 한 세트를 눌러 최대 연쇄에 도전하세요.','Les flèches montrent ton record. Touche une série pour viser son combo maximal.','Die Pfeile zeigen deine besten Züge. Wähle eine Reihe für die längste Kette.','Las flechas muestran tu récord. Toca una serie para lograr el combo máximo.','As setas mostram sua melhor sequência. Toque em uma série e busque o combo máximo.'],
+    mixHelp:['每篮三串，依次清空、二连、三连。每串都能再多消一对。收齐后可按自己的最佳路线复盘，单独重玩其中一串。','Clear three sets with chains of 1, 2 and 3. Each can go one higher. Review your best moves and retry any set.','3セットの目標は順に1・2・3連鎖。各セットでもう1連鎖できるよ。クリア後は手順を見て1セットずつ再挑戦。','각 세트 목표는 1, 2, 3연쇄예요. 한 쌍씩 더 연결할 수 있어요. 성공 후 내 최고 기록을 보고 다시 도전하세요.','Vise 1, 2 puis 3 paires en un coup. Chaque série permet une paire de plus. À la fin, revois tes coups et rejoue une série.','Schaffe Ketten mit 1, 2 und 3 Paaren. Pro Reihe geht ein Paar mehr. Danach kannst du deine Züge prüfen und jede Reihe wiederholen.','Encadena 1, 2 y 3 parejas por serie. Cada una permite una pareja más. Al final revisa tus movimientos y repite la que quieras.','Faça combos de 1, 2 e 3 pares. Cada série permite um par a mais. No final, veja suas jogadas e repita uma série.'],
+    retrySet:['再挑战','Try again','再挑戦','재도전','Réessayer','Erneut','Reintentar','Tentar de novo'],
     newSet:['上一串收齐啦！轮到第 {n} 串。','Set complete! On to set {n}.','そろったよ！次は {n} セット目。','성공! 이제 {n}번째 세트예요.','Série terminée ! Place à la série {n}.','Geschafft! Weiter mit Reihe {n}.','¡Serie completa! Sigue la serie {n}.','Conseguiu! Hora da série {n}.'],
     title:['仓鼠鼓鼓腮','Hamster Cheeks','ハムのほっぺ','햄스터 볼주머니','Joues de hamster','Hamsterbacken','Mejillas de hámster','Bochechas de hamster'],
     level:['第 {n} 关','Level {n}','ステージ {n}','{n}단계','Niveau {n}','Level {n}','Nivel {n}','Fase {n}'],

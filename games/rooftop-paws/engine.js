@@ -56,6 +56,34 @@ const Roof = (() => {
     return next;
   }
 
+  // A snapshot of both sets of legal destinations, before any reply.
+  function forecast(s, to) {
+    if (!moves(s).includes(to)) return null;
+    const next=play(s,to);
+    const sides=[0,1].map(k=>{
+      const before=moves(s,k), after=moves(next,k);
+      return {before,after,lost:before.filter(i=>!after.includes(i))};
+    });
+    return {next,sides,fallen:path(s,to)};
+  }
+
+  // Review only. A large roof is called a mistake only for a provably avoidable
+  // one-reply trap. Smaller positions are solved all the way to the end.
+  function turningPoint(positions, history, player, puzzle) {
+    const replyWins=q=>moves(q).some(i=>!moves(play(q,i)).length);
+    for (let i=player;i<history.length;i+=2) {
+      const s=positions[i], next=positions[i+1];
+      if (puzzle || s.count<=13) {
+        const values=solve(s), chosen=values.find(v=>v.to===history[i]);
+        if (values[0].score>0 && chosen.score<0)
+          return {index:i, replies:(100+chosen.score)/2};
+      } else if (replyWins(next) && moves(s).some(to=>!replyWins(play(s,to)))) {
+        return {index:i, replies:1};
+      }
+    }
+    return null;
+  }
+
   // Exact endgames. Choose the shortest forced win or hold out as long as possible.
   function solve(s) {
     const memo = new Map();
@@ -172,6 +200,6 @@ const Roof = (() => {
     }
     return selected;
   }
-  return {make,opening,moves,path,play,solve,choose};
+  return {make,opening,moves,path,play,forecast,turningPoint,solve,choose};
 })();
 if (typeof module !== 'undefined') module.exports = Roof;

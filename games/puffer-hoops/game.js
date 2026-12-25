@@ -5,17 +5,29 @@
   const $=s=>document.getElementById(s);
   const t=(key,values)=>BooplandI18n.t('puffer-hoops.'+key,values);
   const key='boopland-puffer-hoops-v1';
-  const {charts,hz}=Tide;
+  const {charts,tides,hz}=Tide;
   const number=n=>String(n+1).padStart(2,'0');
   let saved={},noStorage=false;
   try {
     const storage=window.BooplandFeed?.storage??localStorage;
     saved=JSON.parse(storage.getItem(key))||{};
   } catch { noStorage=true; }
-  let index=window.BooplandFeed?.pick(charts.length)??(Number.isInteger(saved.index)&&charts[saved.index]?saved.index:0);
-  let route=charts[index], s=Tide.start(), activeSlow=saved.slow===true;
-  let practiced=activeSlow||saved.practiced===true;
-  const best=charts.map((_,i)=>[1,2,3,-1].includes(saved.best?.[i])?saved.best[i]:0);
+  // Keep the v1 fields for the main campaign. Its exact position survives a
+  // trip to the tide races, even when that trip spans a page reload.
+  const slot=(data,routes)=>({
+    index:Number.isInteger(data?.index)&&routes[data.index]?data.index:0,
+    slow:data?.slow===true,practiced:data?.practiced===true,s:data?.s
+  });
+  const scores=(data,routes)=>routes.map((_,i)=>[1,2,3,-1].includes(data?.[i])?data[i]:0);
+  let main=slot(saved,charts),race=slot(saved.race,tides);
+  const mainBest=scores(saved.best,charts),raceBest=scores(saved.raceBest,tides);
+  main.index=window.BooplandFeed?.pick(charts.length)??main.index;
+  let racing=!window.BooplandFeed&&saved.racing===true&&!!race.s;
+  const initial=racing?race:main;
+  let index=initial.index,preview=race.index,best=racing?raceBest:mainBest;
+  let route=(racing?tides:charts)[index],s=Tide.start(),activeSlow=initial.slow;
+  let practiced=activeSlow||initial.practiced;
+  const routeName=()=>t(racing?'race':'r'+index);
   function valid(p) {
     if (!p||!['swim','ready','miss','win'].includes(p.phase)) return false;
     if(![p.tick,p.passed,p.checkpoint,p.bank,p.stars,p.misses].every(v=>Number.isSafeInteger(v)&&v>=0))return false;
@@ -29,11 +41,14 @@
     if(p.phase==='ready')return p.tick===0;
     return p.phase==='miss'?p.tick===route[p.passed].tick:p.tick<route[p.passed].tick;
   }
-  if(valid(saved.s)) s=saved.s;
+  if(valid(initial.s)) s=initial.s;
   function save() {
+    const state={index,slow:activeSlow,practiced,s};
+    if(racing)race=state;
+    else main=state;
     try {
       const store=window.BooplandFeed?.storage??localStorage;
-      store.setItem(key,JSON.stringify({index,slow:activeSlow,practiced,best,s}));
+      store.setItem(key,JSON.stringify({...main,best:mainBest,racing,race,raceBest}));
       noStorage=false;
     } catch { noStorage=true; }
   }
@@ -47,22 +62,28 @@
     return el;
   }
   function text(el,label) { if(el.textContent!==label) el.textContent=label; }
-  function hud() {
-    $('idx').textContent=number(index);
-    $('name').textContent=t('r'+index);
-    $('count').textContent=s.passed+' / '+route.length;
-    $('progressLabel').setAttribute('aria-label',t('hoops',{n:s.passed,m:route.length}));
-    $('stars').textContent=s.stars;
-    $('starLabel').setAttribute('aria-label',t('stars',{n:s.stars}));
+  function progress() {
     $('progress').replaceChildren();
+    const width=$('progress').clientWidth;
     let group;
-    route.forEach((g,i)=>{
+    if(racing&&width>=96)$('progress').append(Sea.profile(route,s.passed,width));
+    else route.forEach((g,i)=>{
       if(!i||route[i-1].end) {
         group=element('div');
         $('progress').append(group);
       }
       group.append(element('i',i<s.passed?'done':i===s.passed?'lit':''));
     });
+  }
+  function hud() {
+    $('idx').textContent=number(index);
+    $('name').textContent=routeName();
+    $('routes').classList.toggle('racing',racing);
+    $('count').textContent=s.passed+' / '+route.length;
+    $('progressLabel').setAttribute('aria-label',t('hoops',{n:s.passed,m:route.length}));
+    $('stars').textContent=s.stars;
+    $('starLabel').setAttribute('aria-label',t('stars',{n:s.stars}));
+    progress();
     $('slow').setAttribute('aria-pressed',String(activeSlow));
     $('hold').classList.toggle('retry',s.phase==='miss');
     text($('special'),s.phase==='miss'?t('retry'):'');
@@ -71,6 +92,7 @@
     const note=window.BooplandFeed?.saveNote||(noStorage?t('volatile'):'');
     let tip='';
     if(s.phase==='ready') tip=note||t('tip');
+    if(racing&&s.phase==='ready')tip=note||t(activeSlow?'practice':'target');
     if(s.phase==='swim'&&s.ghost) tip=t('ghost');
     if(s.phase==='miss') tip=t('retry');
     if(activeSlow&&s.phase==='swim'&&!s.ghost)tip=t('practice')+'  ×0.65';
@@ -85,7 +107,14 @@
     const g=route[s.passed];
     if(panel||!g) return cue('');
     if(s.phase==='ready')return cue('go');
-    if(s.phase==='miss')return cue(s.r>=g.gap?'large':s.y<g.y?'high':'low','miss');
+    if(s.phase==='miss')return cue(Tide.correction(s,g),'miss');
+    if(racing&&!activeSlow){
+      if(burst&&clock-burst.time<.63&&burst.flag)return cue('bank','go');
+      if(practiced)return cue('');
+      const possible=s.stars+route.length-s.passed;
+      if(s.misses||possible<15)return cue(possible>=10&&s.stars<10?'silver':'');
+      return cue('target');
+    }
     if(green)return cue(source?'release':'glide','go');
     const ahead=(g.tick-s.tick)/hz;
     // Give an early size warning without hiding the flight arc or asking
@@ -104,11 +133,24 @@
     source=null;
     $('hold').classList.remove('pressed','resting');
   }
-  function change(n) {
+  function change(n,toRace=racing,resume=false) {
     clearInput();
-    index=n; route=charts[index]; s=Tide.start(); practiced=activeSlow;
+    if(racing!==toRace){
+      save();
+      racing=toRace;
+      activeSlow=(racing?race:main).slow;
+      best=racing?raceBest:mainBest;
+    }
+    index=n; route=(racing?tides:charts)[index]; s=Tide.start(); practiced=activeSlow;
+    const stored=racing?race:main;
+    if(resume&&index===stored.index&&valid(stored.s)){
+      s=stored.s;
+      practiced=activeSlow||stored.practiced;
+    }
     burst=null; acc=0;
     hidePanel();hud();save();
+    if(s.phase==='swim')openPanel('pause');
+    if(s.phase==='win')openPanel('win');
   }
   function toggleSlow() {
     activeSlow=!activeSlow;
@@ -118,9 +160,14 @@
   }
   function press(id) {
     if(panel||source||s.phase==='win') return;
+    if(s.phase==='swim') {
+      sync(performance.now());
+      if(s.phase!=='swim')return;
+    }
     clearFocus();
     if(s.phase==='miss') {
       Tide.retry(s,route);
+      last=performance.now();
       burst=null;
       acc=0;
       hud(); save();
@@ -133,6 +180,7 @@
   }
   function release(id) {
     if(source!==id)return;
+    sync(performance.now());
     if(s.phase==='swim'&&!panel) {
       s.release={tick:s.tick,y:s.y};
       $('hold').classList.add('resting');
@@ -165,6 +213,18 @@
     if(score<0)return t('practice');
     return '★'.repeat(score)+'☆'.repeat(3-score);
   }
+  function chooseRace() {
+    preview=race.index;
+    openPanel('race');
+  }
+  function turnPage(direction) {
+    preview=(preview+direction+tides.length)%tides.length;
+    $('raceNumber').textContent=number(preview)+' / '+tides.length;
+    $('raceGraph').replaceChildren(Sea.profile(tides[preview],-1));
+    $('raceScore').textContent=t('record')+'  '+badge(raceBest[preview]);
+    const resume=preview===race.index&&['swim','miss'].includes(race.s?.phase);
+    $('actions').firstElementChild.textContent=t(resume?'resume':'startRace');
+  }
   function openPanel(name) {
     clearInput(); clearFocus(); panel=name;dirty=true;
     save();
@@ -181,21 +241,44 @@
       btn.onclick=fn;
       actions.append(btn);
     };
-    const summary=number(index)+'  '+t('r'+index)+'   ·   '+t('hoops',{n:s.passed,m:route.length});
+    const summary=number(index)+'  '+routeName()+'   ·   '+t('hoops',{n:s.passed,m:route.length});
     if(name==='routes'){
-      note(t('collection',{n:best.filter(v=>v>0).length,m:charts.length}));
+      note(t('collection',{n:mainBest.filter(v=>v>0).length,m:charts.length}));
+      const extra=element('button','tideLink',t('race'));
+      extra.append(element('span','',raceBest.filter(v=>v>0).length+' / '+tides.length+'  ›'));
+      extra.onclick=chooseRace;
+      extra.setAttribute('aria-current',String(racing));
+      details.append(extra);
       const grid=element('div','maps');
       charts.forEach((_,i)=>{
         const b=element('button','chart',number(i)+' '+t('r'+i));
-        b.setAttribute('aria-current',String(i===index));
-        b.append(element('b','',badge(best[i])));
-        b.onclick=()=>i===index?closePanel():change(i);
+        b.setAttribute('aria-current',String(!racing&&i===index));
+        b.append(element('b','',badge(mainBest[i])));
+        b.onclick=()=>!racing&&i===index?closePanel():change(i,false,racing);
         grid.append(b);
       });
       details.append(grid);
       add('close',closePanel);
+    }else if(name==='race'){
+      const row=element('div','pages');
+      const num=element('b');num.id='raceNumber';
+      const graph=element('div');graph.id='raceGraph';
+      const score=element('p','note');score.id='raceScore';
+      const arrow=delta=>{
+        const button=element('button','',delta<0?'‹':'›');
+        button.setAttribute('aria-label',t(delta<0?'prevRace':'nextRace'));
+        button.onclick=()=>turnPage(delta);
+        return button;
+      };
+      row.append(arrow(-1),num,arrow(1));
+      details.append(row,graph,score);
+      note(t('raceTip'));
+      add('startRace',()=>change(preview,true,race.s?.phase!=='win'));
+      add('routes',()=>openPanel('routes'));
+      turnPage(0);
     }else if(name==='help'){
       details.append(Sea.picture(false));
+      if(racing)note(t('raceTip'));
       for(const k of ['how','aim','score','keys'])details.append(element('p','',t(k)));
       add('close',closePanel);
     }else if(name==='pause'){
@@ -214,11 +297,16 @@
       note(t('stars',{n:s.stars})+'   ·   '+t('misses',{n:s.misses}));
       if(practiced) note(t('unranked'));
       else note(t('record')+'   '+badge(best[index]));
-      if(index<charts.length-1)add('next',()=>change(index+1));
+      if(racing) {
+        note(t('race')+'  '+raceBest.filter(v=>v>0).length+' / '+tides.length);
+        add('nextRace',()=>change((index+1)%tides.length));
+      }
+      else if(index<charts.length-1)add('next',()=>change(index+1));
       else add('routes',()=>openPanel('routes'));
       add('again',()=>change(index));
       if(practiced)add('regular',()=>{activeSlow=false;change(index)});
-      else if(index<charts.length-1)add('routes',()=>openPanel('routes'));
+      if(racing||index<charts.length-1&&!practiced)add('routes',()=>openPanel('routes'));
+      if(!racing&&index===charts.length-1)add('race',chooseRace);
     }
     $('dialog').scrollTop=0;
     cursor=name==='routes'?details.querySelector('[aria-current=true]'):actions.firstElementChild;
@@ -232,6 +320,7 @@
     last=performance.now();dirty=true;
   }
   function closePanel() {
+    if(panel==='race'){openPanel('routes');return}
     if(s.phase==='win') { if(panel!=='win')openPanel('win'); return; }
     if(s.phase==='swim'&&panel!=='pause')openPanel('pause');
     else hidePanel();
@@ -256,8 +345,10 @@
       el.setPointerCapture(e.pointerId);
       press('p'+e.pointerId);
     });
-    for(const type of ['pointerup','pointercancel','lostpointercapture']){
-      el.addEventListener(type,e=>release('p'+e.pointerId));
+    el.addEventListener('pointerup',e=>release('p'+e.pointerId));
+    for(const type of ['pointercancel','lostpointercapture']){
+      // A real pointerup also drops capture, but has already cleared source.
+      el.addEventListener(type,e=>{if(source==='p'+e.pointerId)suspend()});
     }
     el.oncontextmenu=e=>e.preventDefault();
   }
@@ -274,6 +365,11 @@
     cursor.scrollIntoView({block:'nearest',inline:'nearest'});
   }
   function navigate(dir) {
+    if(panel==='race'&&(dir==='left'||dir==='right')){
+      turnPage(dir==='left'?-1:1);
+      focus($('actions').firstElementChild);
+      return;
+    }
     if(!panel&&s.phase==='swim')openPanel('pause');
     const options=[...(panel?$('sheet'):document).querySelectorAll('a,button')].filter(el=>el.offsetWidth&&!el.inert);
     if(panel)options.push($('back'));
@@ -343,23 +439,27 @@
   window.addEventListener('blur',suspend);
   window.addEventListener('pagehide',suspend);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else last=performance.now()});
-  $('sea').addEventListener('resized',()=>{dirty=true});
+  $('sea').addEventListener('resized',()=>{dirty=true;if(racing)progress()});
   window.addEventListener('boopland:languagechange',()=>{
     lastCue=' ';hud();
     if(panel)openPanel(panel);
   });
+  // Settle the old input up to the edge, including short strokes between
+  // frames. A scheduled frame timestamp can predate an intervening event.
+  function sync(ms) {
+    if(ms<=last)return;
+    const dt=Math.min((ms-last)/1000,.1);
+    last=ms;
+    if(panel)return;
+    clock+=dt;
+    if(s.phase!=='swim')return;
+    acc+=dt*hz*(activeSlow?.65:1);
+    while(acc>=1&&s.phase==='swim'){acc-=1;advance()}
+  }
   function frame(ms) {
     if(!document.hidden) {
       pad();
-      const dt=Math.max(0,Math.min((ms-last)/1000,.1));
-      last=ms;
-      if(!panel) {
-        clock+=dt;
-        if(s.phase==='swim') {
-          acc+=dt*hz*(activeSlow?.65:1);
-          while(acc>=1&&s.phase==='swim'){acc-=1;advance()}
-        }
-      }
+      sync(ms);
       if(dirty||s.phase==='swim'&&!panel||!motion.matches&&!panel&&s.phase==='ready'){
         advise(Sea.draw(s,route,clock,!!source,burst));
         dirty=false;

@@ -94,6 +94,37 @@ const Tide = (() => {
     }));
   });
 
+  // Each four-hoop phrase is one checkpoint. Heights, widths and time
+  // intervals belong together. Only the lead-in is adjusted at a join.
+  const phrases = [
+    [[160,74],[109,41,1.75],[217,76,1.9],[270,40,1.65]],
+    [[223,72],[269,70,1.4],[138,40,2.05],[204,41,1.8]],
+    [[135,40],[225,78,1.9],[290,75,1.55],[147,40,2.15]],
+    [[246,41],[194,69,1.55],[113,39,1.85],[224,75,2.05]],
+    [[190,72],[117,40,1.75],[161,40,1.65],[298,74,2.1]],
+    [[118,73],[177,69,1.4],[245,40,1.7],[180,39,1.85]],
+    [[258,74],[142,40,1.95],[177,71,1.45],[283,40,2]],
+    [[146,39],[201,40,1.65],[128,69,1.55],[259,39,2.1]],
+    [[176,41],[253,70,1.65],[306,40,1.7],[141,69,2.2]],
+    [[287,70],[158,41,2.1],[211,39,1.8],[121,40,1.85]],
+    [[167,71],[287,39,2.05],[237,66,1.35],[121,39,1.95]],
+    [[229,40],[117,39,2.05],[177,70,1.45],[238,39,1.65]]
+  ];
+  // Six opening patterns × six responses. A number always reproduces the
+  // same route, including after refresh. Feed selection still uses charts.
+  const tides=Array.from({length:36},(_,n)=>{
+    const a=n%6,b=Math.floor(n/6);
+    const order=[a,6+(a+b)%6,(a+1+b%3)%6,6+(a+b+3+b%3)%6,(a+4+b%2)%6];
+    let tick=0,previous=278;
+    return order.flatMap((id,part)=>phrases[id].map(([y,gap,seconds],i)=>{
+      const lead=Math.abs(y-previous)>130?2.2:1.9;
+      const travel=seconds??(part?lead:2);
+      previous=y;
+      tick+=Math.round(hz*travel);
+      return {tick,y,gap,narrow:gap<full,end:i===3};
+    }));
+  });
+
   function start() {
     return {tick:0,y:278,v:0,r:28,passed:0,stars:0,checkpoint:0,bank:0,
       misses:0,release:null,ghost:null,phase:'ready'};
@@ -130,6 +161,13 @@ const Tide = (() => {
   // The hoop is a plane, viewed obliquely. Only the two inner lips at the
   // centre line count. Fins, spines, pennants and the foreground arc are soft.
   const fits = (s,g) => Math.abs(s.y-g.y)+s.r <= g.gap;
+  function correction(s,g) {
+    const offset=s.y-g.y;
+    // First check whether even a fully deflated fish would have missed.
+    if(offset>g.gap-small)return s.v<0?'liftSoon':'letGoLater';
+    if(offset<small-g.gap)return 'high';
+    return 'large';
+  }
   const bullseye = g => g.narrow ? 12 : 24;
   function step(s,route,held) {
     const g = route[s.passed];
@@ -174,5 +212,5 @@ const Tide = (() => {
     const d=Math.max(0,(g.tick-s.tick)/hz-.22);
     return s.y-168*d+(s.v+168)*.28*(1-Math.exp(-d/.28))>g.y-40;
   }
-  return {hz,small,full,roof,bed,charts,start,retry,move,step,fits,bullseye,rating,forecast,climb};
+  return {hz,small,full,roof,bed,charts,tides,start,retry,move,step,fits,bullseye,rating,forecast,climb,correction};
 })();

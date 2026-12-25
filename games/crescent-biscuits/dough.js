@@ -145,8 +145,13 @@ const Dough = (() => {
   // Each missing bite supplies a radial constraint around ANY existing hole.
   // A second bite suggests intersections of two such circles. The raw cursor
   // stays independent so the player can leave a snap in either direction.
-  function snap(raw,sheet,targets,threshold){
-    const p=clamp(raw), dMax=.19;
+  function snap(raw,sheet,targets,threshold,touchRadius=0){
+    const p=clamp(raw), initial=judge(p,sheet,targets,threshold);
+    // A finger has the same physical size even on a very small board.
+    // Only a promising multi-hole alignment may use the extra reach.
+    const precise=touchRadius>0 && !initial.empty && initial.score<.93 &&
+      targets.some(t=>t&&t.holes.length>=2);
+    const dMax=precise?Math.min(.28,Math.max(.19,8.35/touchRadius)):.19;
     const nearby=sheet.filter(q=>dist(p,q)<2+dMax);
     const list=[];
     function propose(q){
@@ -165,14 +170,57 @@ const Dough = (() => {
         }
       }
     }
-    let q=p, best=judge(p,sheet,targets,threshold).score;
+    let q=p, best=initial.score;
     list.sort((a,b)=>a.d-b.d);
     for(const candidate of list.slice(0,18)){
       const j=judge(candidate.q,sheet,targets,threshold);
+      if(candidate.d>=.19 && (j.score<.93 || j.piece.holes.length<2 ||
+        targets[j.index].holes.length<2))continue;
       const value=j.score-.08*candidate.d;
       if(j.hit && value>best+.002){q=candidate.q;best=value;}
     }
     return q;
   }
-  return {W,H,edge,TAU,dist,inside,near,clamp,crossings,shape,judge,snap,similarity};
+  // Bonus round. A full cut is legal outside every open disc of radius 2.
+  // A nonempty feasible region contains a corner or an exposed intersection
+  // of two exclusion edges (including the four straight sheet edges).
+  function clearRound(p,sheet){
+    return inside(p)&&sheet.every(h=>dist(h,p)>=2-EPS);
+  }
+  function roundEdges(sheet,visit){
+    const xs=[edge,W-edge],ys=[edge,H-edge];
+    for(const x of xs)for(const y of ys)if(visit({x,y}))return true;
+    for(const [i,h] of sheet.entries()){
+      for(const x of xs){
+        const dy=Math.sqrt(4-(x-h.x)**2);
+        if(Number.isFinite(dy)&&(visit({x,y:h.y+dy})||visit({x,y:h.y-dy})))return true;
+      }
+      for(const y of ys){
+        const dx=Math.sqrt(4-(y-h.y)**2);
+        if(Number.isFinite(dx)&&(visit({x:h.x+dx,y})||visit({x:h.x-dx,y})))return true;
+      }
+      for(let j=0;j<i;j++)if(crossings(h,sheet[j],2,2).some(visit))return true;
+    }
+    return false;
+  }
+  function hasRound(sheet){return roundEdges(sheet,p=>clearRound(p,sheet));}
+  // Only snap to a nearby tangent under the player's finger. The feasibility
+  // test above never supplies a location to the UI or places any biscuits.
+  function roundSnap(p,sheet,touchRadius){
+    if(clearRound(p,sheet))return p;
+    let best=p,r=touchRadius?Math.min(.28,Math.max(.16,8/touchRadius)):.16;
+    function test(q){
+      const d=dist(p,q);
+      if(d<r&&clearRound(q,sheet)){r=d;best=clamp(q);}
+    }
+    for(const h of sheet){
+      const d=dist(p,h);
+      if(d<2-r)return p;
+      if(d<2)test({x:h.x+2*(p.x-h.x)/d,y:h.y+2*(p.y-h.y)/d});
+    }
+    roundEdges(sheet,test);
+    return best;
+  }
+  return {W,H,edge,TAU,dist,inside,near,clamp,crossings,shape,judge,snap,similarity,
+    clearRound,hasRound,roundSnap};
 })();

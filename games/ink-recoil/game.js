@@ -3,44 +3,74 @@
   const $ = id => document.getElementById(id);
   const {board, move, solve, count} = InkLogic;
   const {t} = BooplandI18n;
-  const total = InkLevels.length, key = 'boopland-ink-recoil-v1';
+  const key = 'boopland-ink-recoil-v1';
   const dialog = document.querySelector('dialog'), sheet = $('sheet');
   const canvas = $('board'), ctx = canvas.getContext('2d'), atlas = $('atlas');
   const arrows = [...document.querySelectorAll('[data-dir]')];
   const marks = ['↑','→','↓','←'];
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
-  let storage, saved;
-  try {
-    storage = window.BooplandFeed?.storage ?? localStorage;
-    saved = JSON.parse(storage.getItem(key));
-  } catch { /* Playable with storage disabled. */ }
-  let lvl = window.BooplandFeed?.pick(total) ?? (Number.isInteger(saved?.lvl) && InkLevels[saved.lvl] ? saved.lvl : 0);
-  const best = InkLevels.map(([ink, par],i) => {
-    const n = saved?.best?.[i];
-    return Number.isInteger(n) && n>=par && n<=ink+8 ? n : 0;
-  });
-  const trails = InkLevels.map((_,i) => /^[0-3]{1,24}$/.test(String(saved?.trails?.[i])) ? String(saved.trails[i]) : '');
-  let map, states, s, path, sessionOnly = !storage, menu = '', previousMenu = '', chapter = 0;
+  let storage,sessionOnly=false;
+  try { storage=window.BooplandFeed?.storage ?? localStorage; }
+  catch { sessionOnly=true; }
+  function book(levels,id) {
+    let saved;
+    try { saved=JSON.parse(storage?.getItem(id) ?? 'null'); }
+    catch { /* Recover a damaged book without losing the other one. */ }
+    const lvl=Number.isInteger(saved?.lvl) && levels[saved.lvl] ? saved.lvl : 0;
+    const best=levels.map(([ink,par],i)=>{
+      const n=saved?.best?.[i];
+      return Number.isInteger(n) && n>=par && n<=ink+8 ? n : 0;
+    });
+    const trails=levels.map((_,i)=>/^[0-3]{1,24}$/.test(String(saved?.trails?.[i])) ? String(saved.trails[i]) : '');
+    return {id,levels,lvl,best,trails,active:saved?.active===true};
+  }
+  const classic=book(InkLevels,key), voyages=book(InkVoyages,key+'-shell');
+  classic.lvl=window.BooplandFeed?.pick(InkLevels.length) ?? classic.lvl;
+  let active=voyages.active && !window.BooplandFeed ? voyages : classic, shelf=active, lvl=active.lvl;
+  let map, states, s, path, menu = '', previousMenu = '', chapter = 0;
   let anim, frameId, press, hover, hint, warning = 0, ready = false, padUsed = false;
   const inkLeft = () => count(s.b);
-  const result = () => !s.b ? 'win' : !s.ink ? 'lost' : '';
-  function persist() {
-    trails[lvl] = path;
-    try { storage?.setItem(key, JSON.stringify({lvl,best,trails})); }
-    catch { sessionOnly = true; }
+  const result = () => InkLogic.result(map,s);
+  const titleFor = (book,i) => t(book===voyages?'voyage':'level',{n:i+1});
+  const wonCount = book => book.best.filter(Boolean).length;
+  const badgeCount = book => book.best.filter((n,i)=>n===book.levels[i][1]).length;
+  const routes=new WeakMap();
+  function routeFor(state) {
+    if(!routes.has(state))routes.set(state,solve(map,state));
+    return routes.get(state);
   }
-  function load(i,restart=false) {
+  function checkRoute() {
+    warning=0;
+    if(!result()) {
+      for(let i=states.length-1;i>=0 && routeFor(states[i])===null;i--)warning++;
+    }
+  }
+  function save(book) {
+    const {lvl,best,trails}=book;
+    const data={lvl,best,trails};
+    if(book===voyages)data.active=book===active;
+    try { storage?.setItem(book.id, JSON.stringify(data)); }
+    catch { sessionOnly=true; }
+  }
+  function persist() {
+    active.trails[lvl] = path;
+    save(active);
+  }
+  function load(i,restart=false,book=active) {
     clearAim();
-    lvl = i; map = board(InkLevels[lvl]);
+    const switched=book!==active;
+    active=book;
+    if(switched && active===classic)save(voyages);
+    lvl = active.lvl = i; map = board(active.levels[lvl]);
     s = map.initial; path = ''; states = [s];
     if (!restart) {
-      for(const dir of trails[lvl]) {
+      for(const dir of active.trails[lvl]) {
         if (result()) break;
         s = move(map,s,+dir).next; states.push(s); path+=dir;
       }
     }
-    anim = null;
-    dismiss(); persist(); update(); draw(performance.now());
+    anim = null; checkRoute();
+    dismiss(); persist();
     if (result()) show(result());
   }
   function clearAim() {
@@ -49,19 +79,13 @@
   function undo() {
     if (!path.length || anim) return;
     clearAim(); dismiss(); states.pop(); path = path.slice(0,-1); s = states.at(-1);
-    persist(); update();
+    checkRoute(); persist(); update();
   }
   function feedback() {
     if (menu || anim) return;
     clearAim();
-    for(let i=path.length;i>=0;i--) {
-      const route = solve(map, states[i]);
-      if (route) {
-        if (i === path.length) hint = +route[0];
-        else warning = path.length-i;
-        break;
-      }
-    }
+    checkRoute();
+    if (!warning) hint = +routeFor(s)[0];
     update();
   }
   function shoot(d) {
@@ -70,17 +94,17 @@
     const step = move(map,s,d);
     anim = {...step, from:s, dir:d, start:performance.now(), duration:reduce.matches?95:385};
     s = step.next; path+=d; states.push(s);
-    if (!s.b) best[lvl] = Math.min(best[lvl]||Infinity,path.length);
+    if (result()==='win') active.best[lvl] = Math.min(active.best[lvl]||Infinity,path.length);
     persist(); update(); draw(anim.start);
   }
   function settle() {
     if (!anim) return;
     anim = null;
-    update();
+    checkRoute(); update();
     if (result()) show(result());
   }
   function guide() {
-    if (lvl!==0 || result() || warning) return null;
+    if (active!==classic || lvl!==0 || result() || warning) return null;
     const route = '10130';
     return route.startsWith(path) ? +route[path.length] : null;
   }
@@ -93,11 +117,17 @@
   }
   const art = name => '<i aria-hidden="true" class="sprite '+name+'"></i>';
   function update() {
-    $('level').textContent=t('level',{n:lvl+1});
+    $('level').textContent=titleFor(active,lvl);
+    $('choose').classList.toggle('voyage',active===voyages);
     $('ink').textContent=s.ink;
     $('remaining').textContent=inkLeft();
     $('undo').disabled=!path.length;
     const d = aim(), suggested = hint ?? guide();
+    const forecast=d!=null && (press || hint!=null || hover!=null) ? move(map,s,d) : null;
+    document.querySelector('.stats').classList.toggle('aiming',!!forecast);
+    if(forecast)$('ink').textContent=s.ink+' → '+forecast.next.ink;
+    $('ink').className=forecast?.eat?'gain':forecast && !forecast.next.ink && InkLogic.result(map,forecast.next)!=='win'?'low':'';
+    $('undo').classList.toggle('needed',warning>0);
     arrows.forEach((el,i)=>{
       el.classList.toggle('aim',d===i && (press!=null||hover===i));
       el.classList.toggle('suggest',d===i && suggested===i);
@@ -106,12 +136,23 @@
     if (anim) {
       if (anim.eat) { icon='fruit'; note=t('refill'); style='good'; }
       else note=t(anim.hit>=0?'hit':'empty');
+    } else if (forecast) {
+      const {next,hit,eat,crossed}=forecast, steps=distance(next.p,s.p);
+      const outcome=InkLogic.result(map,next);
+      note=marks[d]+' '+t(hit<0?'empty':'hit')+' · '+(steps?t('slide',{n:steps}):t('stay'));
+      if (active===voyages && !next.b) {
+        note+=' · '+t(outcome==='win'?'land':'off');
+        style=outcome==='win'?'good':'bad';
+      } else if (crossed>=0 && !eat) {
+        note+=' · '+t('pass');
+      } else if(eat){
+        icon='fruit';note+=' · +2';style='good';
+      }
+      if (outcome==='lost' || (!steps && hit<0))style='bad';
     } else if (warning) {
-      note=t('rewind',{n:warning});style='bad';
-    } else if (d!=null && (press || hint!=null || hover!=null)) {
-      const {next, hit, eat} = move(map,s,d);
-      note=marks[d]+' '+t(hit<0?'empty':'hit')+' · '+t('slide',{n:distance(next.p,s.p)})+(eat?' · +2':'');
-      if(eat){icon='fruit';style='good'}
+      note=t('stuck',{n:warning});style='bad';
+    } else if (active===voyages) {
+      note=t('dockRule');icon='shell';
     } else if (guide()!=null) {
       note=t('teach'+path.length); icon=path.length<2?'fruit':'bubble';
     } else if (lvl===1 && !path) {
@@ -131,7 +172,8 @@
     canvas.setAttribute('aria-label', t('description',{n:map.n,p:xy(s.p),ink:s.ink})+' · '+
       [t('bubbles')+' '+map.bubbles.filter(i=>s.b & map.bubbleAt[i]).map(xy).join(' / '),
        t('fruit')+' '+map.fruit.filter(i=>s.f & map.fruitAt[i]).map(xy).join(' / '),
-       t('rocks')+' '+map.walls.map(xy).join(' / ')].join(' · '));
+       t('rocks')+' '+map.walls.map(xy).join(' / ')].join(' · ')+
+      (active===voyages?' · '+t('shell')+' '+xy(map.dock):''));
     draw(performance.now());
   }
 
@@ -194,15 +236,26 @@
   }
   const DX=[0,1,0,-1], DY=[-1,0,1,0];
   function preview(d) {
-    const {next,hit,end,eat}=move(map,s,d);
+    const {next,hit,end,eat,crossed}=move(map,s,d);
     const x=X(s.p),y=Y(s.p),dx=DX[d],dy=DY[d],a=X(next.p),b=Y(next.p);
     const dist = distance(s.p,end)+(hit<0?.47:-.31);
     const red='#cc5945', green='#237c62';
     if(hit>=0) dot(X(hit),Y(hit),.406,null,red,.035);
     if(next.p!==s.p) {
       rounded(ctx,a-.45,b-.45,.90,.90,.2,'#8de7ab26',green,.038);
-      stroke(x,y,a+dx*.32,b+dy*.32,.066,green,[.096,.105]);
-      if (!eat) dot(a,b,.108,'#e3fae5',green,.044);
+      if(crossed>=0) {
+        // Leave the crossed fruit intact. Only the framed landing cell counts.
+        const u=X(crossed),v=Y(crossed);
+        stroke(x,y,u+dx*.31,v+dy*.31,.061,green,[.09,.075]);
+        stroke(u-dx*.31,v-dy*.31,a+dx*.32,b+dy*.32,.061,green,[.09,.075]);
+        const signX=u+dy*.31,signY=v-dx*.31;
+        dot(signX,signY,.14,'#fff6e9','#b5623a',.027);
+        stroke(signX-.072,signY,signX+.072,signY,.043,'#a45235');
+      } else stroke(x,y,a+dx*.32,b+dy*.32,.066,green,[.096,.105]);
+      if (!eat && next.p!==map.dock) dot(a,b,.108,'#e3fae5',green,.044);
+    } else {
+      rounded(ctx,x-.466,y-.465,.932,.93,.2,null,hit>=0?green:'#bd623b',.041);
+      stroke(x-dx*.455-dy*.18,y-dy*.455+dx*.18,x-dx*.455+dy*.18,y-dy*.455-dx*.18,.08,'#ab593a');
     }
     // Stop the orange line on the first target or the inside edge of a reef.
     const tx=x+dx*dist, ty=y+dy*dist, ax=tx-dx*.17, ay=ty-dy*.17;
@@ -229,6 +282,14 @@
     g.resetTransform();g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(cache,0,0);
     g.setTransform(scale,0,0,scale,.13*scale,.13*scale);g.lineCap='round';
     const d=aim(), time=reduce.matches?0:now/1000;
+    if(map.dock>=0) {
+      const x=X(map.dock),y=Y(map.dock);
+      rounded(g,x-.47,y-.47,.94,.94,.16,'#ffedbd','#b67a36',.028);
+      g.setLineDash([.058,.055]);
+      rounded(g,x-.408,y-.408,.816,.816,.11,null,'#d4974a',.025);
+      g.setLineDash([]);
+      g.drawImage($('shell'),x-.394,y-.392,.788,.788);
+    }
     for(const i of map.walls) stamp(9,X(i),Y(i),.98,i%2?1:-1);
     for(const i of map.bubbles) {
       const popping=i===a?.hit;
@@ -242,7 +303,7 @@
     }
     if (d!=null) preview(d);
     let x=X(s.p),y=Y(s.p),tilt=0,flip=1,size=.97,stretch=1;
-    let face = !s.b?4:!s.ink?5:time%4.8>4.68?6:0;
+    let face = result()==='win'?4:result()?5:time%4.8>4.68?6:0;
     if(a && !reduce.matches){
       const from=a.from.p,dx=DX[a.dir],dy=DY[a.dir],u=X(from),v=Y(from);
       const back=Math.min(1,Math.max(0,(f-.07)/.83)),slide=1-(1-back)**2;
@@ -266,6 +327,10 @@
       }
     }
     stamp(face,x,y,size,flip,tilt,stretch);
+    if(s.p===map.dock && (!a || f>.7)) {
+      dot(x-.31,y-.297,.196,'#fff9dd','#c6843b',.024);
+      g.drawImage($('shell'),x-.49,y-.47,.36,.36);
+    }
     if(a?.eat && f>.57){
       g.font='bold .34px Georgia';g.textAlign='center';g.lineWidth=.075;
       const top=Y(s.p)>.6?y-.54:y+.55;
@@ -273,8 +338,6 @@
     }
   }
   // Dialog navigation stays usable by pointer, keyboard and a standard gamepad.
-  const badgeCount = () => best.filter((v,i)=>v===InkLevels[i][1]).length;
-  const wonCount = () => best.filter(Boolean).length;
   const icon = id => '<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>';
   const button = (id,key,cls='') => '<button id="'+id+'" class="'+cls+'">'+t(key)+'</button>';
   const pair = (a,b) => '<div class="pair">'+a+b+'</div>';
@@ -292,49 +355,61 @@
     press=null; hover=null;
     const before = keepFocus ? document.activeElement.id : null;
     if(!keepFocus && kind==='levels') {
-      chapter=Math.floor(lvl/12);
+      shelf=active;chapter=Math.floor(lvl/12);
       previousMenu=menu;
     }
     menu=kind; update();
     let html='', focus='resume';
     const again=button('again','restart');
+    const total=active.levels.length;
+    const swap='<button id="swap">'+(active===voyages?icon('map')+t('classic'):art('shell')+t('challenge'))+'</button>';
     const levels=button('levels','levels');
     if (kind==='pause'){
       const memo = window.BooplandFeed?.saveNote || t(sessionOnly?'temporary':'saved');
       html = close()+heading(t('pause'))+
-        '<p>'+t('level',{n:lvl+1})+' · '+t('goal',{n:map.par})+'</p>'+
+        '<p>'+titleFor(active,lvl)+' · '+t(active===voyages?'par':'goal',{n:map.par})+'</p>'+
+        (active===voyages?'<p>'+t('dockRule')+'</p>':'')+
         '<p class="muted">'+memo+'</p>'+
-        group(button('resume','resume','primary')+pair(button('help','help'),levels)+again+back());
+        group(button('resume','resume','primary')+pair(button('help','help'),levels)+pair(again,swap)+back());
     } else if(kind==='help'){
       focus='return';
+      const ruleArt=['bubble','jet','fruit',active===voyages?'shell':'star'];
       html = close()+heading(t('help'))+'<div class="rules">'+
-        ['bubble','jet','fruit','star'].map((artwork,i)=>'<p>'+art(artwork)+t('rule'+i)+'</p>').join('')+
+        ruleArt.map((artwork,i)=>'<p>'+art(artwork)+t(artwork==='shell'?'dockRule':'rule'+i)+'</p>').join('')+
         '</div><p class="muted">'+t('keys')+'</p><p class="muted">'+t('pad')+'</p>'+
         group(button('return','resume','primary'));
     } else if(kind==='levels'){
-      const start=chapter*12;
-      focus='stage'+(lvl>=start && lvl<start+12?lvl:start);
-      html=close()+heading(t('levels'))+'<div class="medals">'+
-        t('solved',{n:wonCount(),total})+' · '+art('star')+badgeCount()+' / '+total+'</div>'+
+      const start=chapter*12, number=shelf.levels.length;
+      const isVoyage=shelf===voyages;
+      focus='stage'+(shelf.lvl>=start && shelf.lvl<start+12?shelf.lvl:start);
+      html=close()+heading(t('levels'))+
+        '<div id="modes"><button id="classic" aria-pressed="'+(!isVoyage)+'">'+t('classic')+'</button>'+
+        '<button id="voyages" aria-pressed="'+isVoyage+'">'+art('shell')+t('challenge')+'</button></div>'+
+        '<div class="medals">'+t('solved',{n:wonCount(shelf),total:number})+' · '+art('star')+badgeCount(shelf)+' / '+number+'</div>'+
         '<div id="pages"><button id="prev" class="round" aria-label="'+t('prev')+'">'+icon('next')+
-        '</button><span>'+ t('chapter'+chapter)+'</span><button id="nextPage" class="round" aria-label="'+t('nextPage')+'">'+icon('next')+'</button></div><div id="grid">';
+        '</button><span>'+t((isVoyage?'bay':'chapter')+chapter)+'</span><button id="nextPage" class="round" aria-label="'+t('nextPage')+'">'+icon('next')+'</button></div><div id="grid">';
       for(let i=start;i<start+12;i++){
-        const perfect=best[i]===InkLevels[i][1];
-        const label=t('level',{n:i+1})+(best[i]?' · '+t('record',{n:best[i]}):'');
-        html+='<button id="stage'+i+'" class="'+(i===lvl?'current ':'')+(best[i]?'done':'')+'" aria-label="'+label+'" title="'+label+'">'+(i+1)+(perfect?art('star'):'')+'</button>';
+        const perfect=shelf.best[i]===shelf.levels[i][1];
+        const label=titleFor(shelf,i)+(shelf.best[i]?' · '+t('record',{n:shelf.best[i]}):'');
+        html+='<button id="stage'+i+'" class="'+(i===shelf.lvl?'current ':'')+(shelf.best[i]?'done':'')+'" aria-label="'+label+'" title="'+label+'">'+(i+1)+(perfect?art('star'):'')+'</button>';
       }
-      html+='</div><p class="muted">'+t('starNote')+'</p>';
+      html+='</div><p class="muted">'+t(isVoyage?'dockRule':'starNote')+'</p>';
     } else {
-      const win=kind==='win', perfect=path.length===map.par, all=wonCount()===total;
-      focus=win?'next':'again';
-      html='<div id="result">'+(win?art('star')+art('happy')+art('star'):art('sad'))+'</div>'+
-        heading(t(win ? all?'complete':perfect?'perfect':'win' : 'lost'))+
-        '<p>'+t('level',{n:lvl+1})+' · '+t(win?'shots':'remain',{n:win?path.length:inkLeft()})+'</p>';
+      const win=kind==='win', miss=kind==='miss', perfect=path.length===map.par, all=wonCount(active)===total;
+      const shell=active===voyages;
+      focus=win?'next':miss?'backOne':'again';
+      const caption=win ? (shell ? all?'allHome':'home' : all?'complete':perfect?'perfect':'win') : miss?'miss':'lost';
+      html='<div id="result">'+(win?art(shell?'shell':'star')+art('happy')+art('star'):art('sad'))+'</div>'+
+        heading(t(caption))+
+        '<p>'+titleFor(active,lvl)+' · '+t(win||miss?'shots':'remain',{n:win||miss?path.length:inkLeft()})+'</p>';
       if(win) {
-        html+='<p class="medals">'+art('star')+t('par',{n:map.par})+' · '+t('record',{n:best[lvl]})+'</p>';
-        if(all)html+='<p>'+t('solved',{n:total,total})+' · '+art('star')+badgeCount()+'/'+total+'</p>';
+        html+='<p class="medals">'+art('star')+t('par',{n:map.par})+' · '+t('record',{n:active.best[lvl]})+'</p>';
+        if(all || shell)html+='<p>'+t('solved',{n:wonCount(active),total})+' · '+art('star')+badgeCount(active)+'/'+total+'</p>';
         html+=group(button('next',lvl===total-1?'levels':'next','primary')+
-          (lvl===total-1?again:pair(again,levels))+back());
+          (lvl===total-1?pair(again,swap):pair(again,levels))+back());
+      } else if(miss) {
+        html+='<p class="voyage-rule">'+art('shell')+t('dockRule')+'</p>'+
+          group(button('backOne','undoLast','primary')+pair(again,levels)+back());
       } else {
         html+='<p class="muted">'+t('try')+'</p>'+
           group(button('again','restart','primary')+pair(button('backOne','undo'),levels)+back());
@@ -360,12 +435,13 @@
   function closeMenu() {
     if(menu==='levels' && previousMenu) show(previousMenu);
     else if(menu==='help') show('pause');
-    else if(menu==='lost') undo();
+    else if(menu==='lost' || menu==='miss') undo();
     else if(menu==='win') show('levels');
     else dismiss();
   }
   function changePage(delta) {
-    chapter=(chapter+delta+total/12)%(total/12);show('levels',true);
+    const pages=shelf.levels.length/12;
+    chapter=(chapter+delta+pages)%pages;show('levels',true);
   }
   dialog.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
   sheet.addEventListener('click',e=>{
@@ -373,23 +449,32 @@
     const id=el.id;
     if (id.startsWith('stage')) {
       const i=Number(id.slice(5));
-      if (i===lvl && !result()) dismiss(); else load(i,boardComplete(i));
+      if (active===shelf && i===lvl && !result()) dismiss(); else load(i,boardComplete(i,shelf),shelf);
       return;
     }
     switch(id) {
       case 'close':closeMenu();break;
+      case 'classic':case 'voyages':
+        shelf=id==='classic'?classic:voyages;
+        chapter=Math.floor(shelf.lvl/12);show('levels',true);
+        break;
+      case 'swap': {
+        const other=active===voyages?classic:voyages;
+        load(other.lvl,boardComplete(other.lvl,other),other);
+        break;
+      }
       case 'resume':case 'return':dismiss();break;
       case 'help':case 'levels':show(id);break;
       case 'again':load(lvl,true);break;
       case 'backOne':undo();break;
       case 'prev':changePage(-1);break;
       case 'nextPage':changePage(1);break;
-      case 'next':if(lvl===total-1) show('levels');else load(lvl+1,boardComplete(lvl+1));break;
+      case 'next':if(lvl===active.levels.length-1) show('levels');else load(lvl+1,boardComplete(lvl+1));break;
     }
   });
-  function boardComplete(i) {
-    const m=board(InkLevels[i]);let state=m.initial;
-    for(const d of trails[i]) {
+  function boardComplete(i,book=active) {
+    const m=board(book.levels[i]);let state=m.initial;
+    for(const d of book.trails[i]) {
       if(!state.b || !state.ink) break;
       state=move(m,state,+d).next;
     }
@@ -399,6 +484,12 @@
     const buttons=[...sheet.querySelectorAll('button,a')];
     const active=document.activeElement;
     let delta=d===0||d===3?-1:1;
+    if(menu==='levels' && d%2===0) {
+      if(active?.closest('#modes') && d===2) {select($('stage'+chapter*12));return}
+      if(active?.closest('#pages')) {
+        select(d===0?$(active.id==='prev'?'classic':'voyages'):$('stage'+chapter*12));return;
+      }
+    }
     if(menu==='levels' && active?.id.startsWith('stage') && d%2===0) {
       const relative=Number(active.id.slice(5))%12;
       if(d===0 && relative<4 || d===2 && relative>=8){
@@ -549,7 +640,11 @@
   });
   new ResizeObserver(resize).observe($('stage'));
   window.addEventListener('resize',resize);
-  const start = (atlas.decode ? atlas.decode() : new Promise(resolve=>atlas.complete?resolve():atlas.onload=resolve)).then(()=>{
+  function decoded(img) {
+    if(img.decode)return img.decode();
+    return new Promise(resolve=>img.complete?resolve():img.onload=resolve);
+  }
+  const start = Promise.all([decoded(atlas),decoded($('shell'))]).then(()=>{
     resize(); ready=true;load(lvl);resume();
   });
   window.BooplandLoader?.waitFor(start);

@@ -61,3 +61,15 @@ window.DinnerLevels = [
   [6,[23,18,22,15,9,5,3,24,10,16,30],[0,1,4,6,8,12,13,14,19,20,34]],
   [6,[16,19,17,26,1,22,10,0,31,11,32],[2,4,6,8,13,14,15,23,28,33,34]]
 ];
+
+// [one-based main level, original square, new square]. Only one tin moves.
+// Every pair has disjoint winning openings and reverses at least one fixed pair.
+window.DinnerPairs = [
+  [1,0,3], [5,10,6], [8,13,6], [10,3,9],
+  [12,9,2], [13,21,6], [16,1,19], [20,11,7],
+  [22,13,19], [23,12,16], [25,17,7], [29,7,19]
+].map(([number, from, to]) => {
+  const original = DinnerLevels[number-1];
+  const [side,cats,tins] = original;
+  return { from, to, original, changed: [side,cats,tins.map(p=>p===from ? to : p)] };
+});

@@ -5,6 +5,7 @@
   const court=document.getElementById('court'), tags=[...document.querySelectorAll('.tag')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const call=document.getElementById('call'), ringText=document.getElementById('ringText'), burst=document.getElementById('burst');
+  const needle=document.getElementById('needle'), beat=document.getElementById('beat'), shot=document.getElementById('shot');
   const t=(key,values)=>BooplandI18n.t('snowball-return.'+key,values);
   const tau=Math.PI*2;
   const clamp=x=>Math.min(1,Math.max(0,x));
@@ -90,6 +91,16 @@
     circle(x,y,r+2,-1.35,4.86,live?'#7fa86391':'#9dbaca80',Math.max(2,unit*4.6));
     circle(x,y,r,-1.68,4.65,edge,Math.max(2,unit*2.9));
     circle(x,y,r-5,-2.5,-.68,'#fffefa',2);
+    const b=s.balls[0];
+    if(b&&!s.ready) {
+      // The two blue strokes meet when the ball centre touches the rim.
+      // The green arc then runs out exactly at the far rim.
+      const lead=clamp(1-(b.open-s.time)/.7);
+      const remaining=clamp((b.end-s.time)/(b.end-b.open));
+      const span=Math.PI*lead*remaining;
+      if(span>.01) circle(x,y,r+5,Math.PI*.5-span,Math.PI*.5+span,
+        live?'#538359':'#4b849c',Math.max(2.7,unit*4.1));
+    }
     if(!live) {
       ctx.setLineDash([3*unit,8*unit]);
       circle(x,y,r*.41,0,tau,'#99b4b8',Math.max(1,1.65*unit));ctx.setLineDash([]);
@@ -156,6 +167,14 @@
     }
     ctx.restore();
     art.ball(ctx,x,y,radius,f*2+p*.8);
+    if (b.count) {
+      ctx.save();
+      ctx.font='bold '+Math.max(12,radius*1.07)+'px Georgia,serif';
+      ctx.fillStyle=b.count===1?'#3b626e':'#995126';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(String(b.count),x,y+1);
+      ctx.restore();
+    }
   }
   function returnBall(s) {
     const hit=s.hit, sign=hit.target?1:-1;
@@ -173,6 +192,27 @@
     art.ball(ctx,x,y,radius,-t*3);
   }
 
+  // A sliding tick predicts the rim. Keep the last contact on the strip
+  // during its return, but yield to the second ball before it arrives.
+  function timing(s,live) {
+    const b=s.balls[0],e=s.event;
+    const incoming=b&&(b.open-s.time<=.54 || b.attempt || (!s.hit && s.time>=b.from));
+    const recent=!incoming&&(s.hit || (e&&s.time-e.at<1.05?e:null));
+    const count=recent?recent.count:b?.count;
+    const outcome=recent?.grade||(recent?.p!=null?match.grade(recent.p):'');
+    const p=recent ? recent.p : b ? (s.time-b.open)/(b.end-b.open) : null;
+    const pos=p==null?(outcome==='early'?6:94):p<0?
+      25*clamp(1+(s.time-b.open)/.54):25+50*clamp(p);
+    const missed=recent?.kind==='miss';
+    needle.style.left=pos.toFixed(2)+'%';
+    needle.hidden=!!missed && outcome==='dropped';
+    setText(shot,count? t('ballNo',{n:count}):b&&!recent?t('shot'+b.type):t('timingTitle'));
+    setText(beat,b?.attempt==='mash'?t('mash'):s.ready?t('now'):live?(match.grade(p)==='perfect'?t('perfect'):t('now')):
+      outcome?t(outcome):s.time<s.lock?t('early'):'');
+    needle.parentElement.classList.toggle('locked',b?.attempt==='mash');
+    const tone=missed?'miss':outcome==='perfect'||live?'on':'';
+    if(beat.dataset.tone!==tone)beat.dataset.tone=tone;
+  }
   function paint(s,clock) {
     if(field.clientWidth!==w || field.clientHeight!==h) resize();
     ctx.clearRect(0,0,w,h);
@@ -193,21 +233,26 @@
     }
     const hasBurst=e&&age<.88;
     let pop='';
-    if(hasBurst) {
-      pop=e.kind==='miss'?t('dropped'):e.kind==='scarf'?'+2':e.kind==='single'?'+1':e.kind==='interrupt'?t('stopped'):s.mode==='bare'?t('broken'):e.kind==='crack'?'−2':'−1';
-      const x=e.kind==='miss'?cx:position(e.target);
+    if(hasBurst&&e.kind!=='miss') {
+      pop=e.kind==='scarf'?t('scarf'):e.kind==='single'?'+1':e.kind==='interrupt'?t('stopped'):
+        e.kind==='drill'?t(e.grade):s.mode==='bare'?t('broken'):t('damage',{n:e.kind==='crack'?2:1});
+      const x=position(e.target);
       burst.style.left=x+'px';
-      burst.style.top=(e.kind==='miss'?cy:ay+unit*(103-age*32))+'px';
+      burst.style.top=ay+unit*(94-age*25)+'px';
+      burst.dataset.kind=e.kind;
     }
     setText(burst,pop);
-    const label = (s.lock>s.time?t('early'):s.hit?.precise?t('perfect'):live?t('now'):'');
+    const label = live?t('now'):s.lock>s.time?'':
+      s.hit&&!s.hit.first?t(match.grade(s.hit.p)):e?.kind==='miss'&&age<.65?t(e.grade||'dropped'):'';
     setText(ringText,label);
-    if(ringText.dataset.ready!==(s.lock>s.time?'no':'yes')) ringText.dataset.ready=s.lock>s.time?'no':'yes';
+    const status=s.lock>s.time || (!live&&e?.kind==='miss'&&age<.65)?'no':'yes';
+    if(ringText.dataset.ready!==status) ringText.dataset.ready=status;
     let cue='';
     if(!s.ready&&b&&!s.hit&&!s.result&&s.time<b.from) {
       cue=s.mode==='pair'?t('pair'):s.mode==='bare'?'':t('shot'+b.type);
     }
     setText(call,cue);
+    timing(s,live);
   }
   function portrait(canvas,side) {
     const context=canvas.getContext('2d');

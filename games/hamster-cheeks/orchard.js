@@ -104,5 +104,91 @@ const Orchard = (() => {
       path = path.slice(0,-1);
     }
   }
-  return { levels, put, replay, status, hint };
+
+  // The three decks are unique up to renaming fruit. Each fruit string admits
+  // both a minimum-goal solution and a solution exactly one chain longer.
+  const decks = [
+    // 1 → 2
+    (
+      'BADACCAABD DBACBBABCD BADDAACABC BCADACDBDD DABCCBBADB CDADDBBDCA' + ' ' +
+      'CCBDCAADBC DACBCABBDB BADABBCCBD BDCCAACDBC ACBCDDADDB CDADCCBCBA' + ' ' +
+      'AACABDBADC BADCABBCDB ACDBABDCAA DBBCCBABDA DCCDDABADB BDACAACDBA' + ' ' +
+      'ACCDBCBDCA ADCBDDBDAC CDDADBDABC BBACDBDCBA CCBBCADACD DABCBADDCD' + ' ' +
+      'CADAADBACB CDABDBCBBA DCBDADABCD ABBDCDBBAC BDCDADCDAB BDDADDCABC' + ' ' +
+      'CBAADBAACD BDADBCDDCA CDDBABCADD BCDDCADABD CADBDBBACB CDCCBABCAD' + ' ' +
+      'ACDCBDDBAD ABCCBCDCAD DCBCDBBAAB CBDAADABCA ABDBCAACAD BADCCACCBD' + ' ' +
+      'DCBABCADCC CDADCABBAA ACDDBDDCAB AABDCCADBA CCABDBADCC BDADBCCBBA' + ' ' +
+      'ADBACAACBD BDADAACABC ABCDBBDACB'
+    ).split(' '),
+    // 2 → 3
+    (
+      'DCDBDBACDA BADCABDCDD CDADBADCBD ADBCBACBDB BBAABACCAB DCDADCBDBA' + ' ' +
+      'CDADBCDBDA ADCDBCACBC BDCBABBDAC ACAADBDCAB CBDACDABDD BBAACBBCBB' + ' ' +
+      'DADBCAABAC CBABBDACBD ADCBCADAAB CBBCBAACCB CDABCBBDBA DBCACDAABA' + ' ' +
+      'ADCDBCACCB BAACAACBAA BBCBACCABC CADBCACCDB DBCBADBBCA CDACBDACCB' + ' ' +
+      'BCADCABADA DABDCBBABC DAACABADCB DABADDCDBC CBDBCADABB CBDADCBADD' + ' ' +
+      'DBCBDCABBA DCBACBBDAB DBBCABDABC CABDCADBAA DADCBDCABD ADBDCADBDC' + ' ' +
+      'DBACDABACA DCDABDABCD ACDBAABCDA AACBBAACAA BBDACBACDB CBACDAABDA' + ' ' +
+      'CBDBABCABD CDCCBABCDA BAACAACAAB DABCADCDBD ACABADCDBA DADDBCDCAB' + ' ' +
+      'BABCADBCBD AACAABBCBB DACBCACCBD BCABBDBADC DAABCACDBA BBCBBCBAAB' + ' ' +
+      'ADCBBDBACB BBABDCBADC DACDBCACBC CBADCBCCDA CDDACBDBAD CCBCAACBCC' + ' ' +
+      'BCDABCBABD BCACDCCDBA DACABDCDDB BDACABCDCC'
+    ).split(' '),
+    // 3 → 4
+    (
+      'DABCCABADBBA CDACBADBABBA DBCABDCDCACD CBDDBCAABDDB AABDADACBCAA BDAADBCDADCA' + ' ' +
+      'DADACBBDDACA DDADBCBCDCAC DCDCBDAADCBC BAADCDBBDCDB CABABDCDBAAB CBCBADDBDBAD' + ' ' +
+      'AACDBBDCABBA BDDBCCDDCACA CBCDDBADDBAB BAABBCCAADBD BAABDDCADACD BBCCDBDBDADA' + ' ' +
+      'CADCBDACACBA BCDBABDBCBAB CBDDABCDCACD DCCABADDCCBD ACDACBADACBC DBCBDCCABCBA' + ' ' +
+      'CCDCACAADABB ACBCBADACCDA AADADADBBCDC BDBCDADACBDB BBADADCDDACA ADBCACBDABBA' + ' ' +
+      'BDACBADCACCA CCDBABADCBBC ACBDCBABCBDC CDDCBDADBADD BABADDCAABCB DCCDADBDBCAC' + ' ' +
+      'CABADBBACDBA CBBABCBADBBD BCAACDDCBAAC BBDACACBABDA ABCABBDCABDA ABCDCDBBACCB' + ' ' +
+      'ACCAADCDBCAB CDACCBACADBA DABACBADBCAB CDACCBCDCABC DCDBDABDBCAB CABADBCACADC' + ' ' +
+      'ADCAABDCABCC DDCDAABDBBCB DBABBCBDBACB DCADACDAABDB ADCBADACBDAD BDABDCAACDAD' + ' ' +
+      'DACDABDCDBAA DDBABCCAACCA AACDDBCAACBC DACABDBCDBBD ACABDBBCADBA BADDBCCAACCA' + ' ' +
+      'DBCBDCABBCAC BABACDCCAADC ADDBABABBCAC DCDBACDCBADC'
+    ).split(' '),
+  ];
+
+  function challenge(ids) {
+    return ids.map((id,i)=>({fruit:decks[i][id],target:i+1,cap:i+2,start:''}));
+  }
+
+  // Reflection preserves a solution. Fix the first input to L to compare
+  // the complete decision trees without needing to enumerate their mirrors.
+  function routes(row) {
+    const wins=[];
+    function search(s) {
+      const state=status(row,s);
+      if (state==='clear')wins.push(s.path);
+      if (state!=='play')return;
+      for (const dir of ['L','R']) {
+        const next=put(row,s,dir);
+        if (next)search(next);
+      }
+    }
+    search(replay(row,'L'));
+    return wins;
+  }
+
+  function deal(recent=[],random=Math.random) {
+    const prior=recent.length ? challenge(recent[0]) : null;
+    return decks.map((deck,i)=>{
+      const paths=prior ? routes(prior[i]) : [];
+      const available=deck.map((_,id)=>id).filter(id=>!recent.slice(0,5).some(t=>t[i]===id));
+      // Random sampling without replacement, with a bounded search. Even the
+      // least connected row has six compatible successors before exclusions.
+      while (available.length) {
+        const n=Math.floor(random()*available.length);
+        const id=available.splice(n,1)[0];
+        const candidate={fruit:deck[id],target:i+1,start:''};
+        if (!paths.some(path=>{
+          const state=replay(candidate,path);
+          return state && status(candidate,state)==='clear';
+        })) return id;
+      }
+      throw Error('No compatible fruit string');
+    });
+  }
+  return { levels, put, replay, status, hint, challenge, deal, routes, decks };
 })();

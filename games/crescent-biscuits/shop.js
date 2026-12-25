@@ -25,6 +25,16 @@
          g.cuts.every(c=>safePoint(c)&&A.flavors[c.f])&&(!g.aim||safePoint(g.aim))) &&
        Array.isArray(s.box)&&s.box.every(validPiece)&&s.best&&typeof s.best==='object'&&A.flavors[s.flavor])state=s;
   }catch{}
+  // Keep an unfinished tray when the player checks another order. Old saves
+  // without this optional map continue to use order, studio and best as before.
+  const drafts={};
+  for(const [i,d] of Object.entries(state.drafts||{})){
+    if(Recipes[i] && Array.isArray(d?.cuts) && d.cuts.length<=Recipes[i].budget &&
+       d.cuts.every(c=>safePoint(c)&&A.flavors[c.f]) && (!d.aim||safePoint(d.aim)))drafts[i]=d;
+  }
+  state.drafts=drafts;
+  if(!state.records||typeof state.records!=='object')state.records={};
+  const record=()=>Number(state.records[state.level])||0;
   state.level=window.BooplandFeed?.pick(Recipes.length)??state.level;
   function save(){
     try{storage.setItem(key,JSON.stringify(state));}catch{storage=null;}
@@ -32,8 +42,11 @@
   let run,recipe,targets,sheet,served,slots,match,cursor,raw,art,guide=null,helpKey='',message='',msgTimer;
   const board=$('board'),ctx=board.getContext('2d'),panel=$('panel');
   let screen='',detail=0,controlMode='pointer',pointer=null;
+  let drag=null,pinned=false,shiftLens=false,padLens=false,corner=null;
+  const fine=$('fine'),lens=$('loupe'),lensCtx=lens.getContext('2d');
   const left=()=>recipe.budget-run.cuts.length;
   const need=()=>targets.filter(Boolean).length;
+  const bonus=()=>!state.free&&run.extra===true;
   const good=()=>!match.empty&&match.piece.parts===1&&(state.free||match.hit);
   const flavor=()=>state.free?state.flavor:0;
   const stars=n=>[1,2,3].map(i=>icon('moon',i<=n?'':'faded')).join('');
@@ -55,6 +68,21 @@
         served.push(e);
       }
     }
+    if(!state.free){
+      if(need()||!Array.isArray(run.rounds)||run.rounds.length>16){
+        run.extra=false;run.rounds=[];
+      }
+      if(bonus()){
+        const ordered=sheet.length;
+        for(const p of run.rounds){
+          if(!safePoint(p)||!D.clearRound(p,sheet)){
+            sheet.length=ordered;run.rounds=[];run.extra=false;break;
+          }
+          sheet.push(p);
+        }
+        if(!D.hasRound(sheet)){run.extra=false;sheet.length=ordered;}
+      }
+    }
     cursor=raw=run.aim??(state.free?{x:2.7,y:3.6}:recipe.path[0]);
   }
   function score(){
@@ -63,7 +91,7 @@
     return 1+Number(efficient)+Number(precise&&!run.hinted);
   }
   function outcome(){
-    if(state.free)return '';
+    if(state.free||bonus())return '';
     if(!need())return 'win';
     if(left()<need())return 'lose';
     return '';
@@ -71,7 +99,8 @@
   function say(){
     let k=message || helpKey;
     if(!k) {
-      if(state.free)k=!sheet.length?'create':served.length?'collect':'whole';
+      if(bonus())k='extraGuide';
+      else if(state.free)k=!sheet.length?'create':served.length?'collect':'whole';
       else if(state.level>=4&&state.level<7&&!run.cuts.length)k='peek';
       else if(!run.cuts.length)k=state.level===0?'begin':!sheet.length?'start':state.level<4?'overlap':'turn';
       else if(state.level===0&&run.cuts.length===1)k='overlap';
@@ -105,28 +134,54 @@
       ctx.beginPath();ctx.arc(guide.x,guide.y,.105,0,D.TAU);ctx.fill();ctx.stroke();ctx.restore();
     }
   }
-  function aim(p,snap=false){
+  function updateLens(){
+    const open=!screen&&(pointer!==null||pinned||shiftLens||padLens);
+    lens.hidden=!open;
+    fine.setAttribute('aria-pressed',String(open));
+    const tip=T(open&&!state.free&&(match.index>=0||bonus())?'guideLine':'adjust');
+    const label=$('zoomLabel').lastElementChild;
+    if(label.textContent!==tip)label.textContent=tip;
+    if(!open){corner=null;return;}
+    const rect=board.getBoundingClientRect(),work=$('workspace').getBoundingClientRect();
+    const size=Math.min(232,rect.width*.425);
+    // Prefer the far corner. A little hysteresis keeps the lens still when
+    // a finger vibrates on a centre line.
+    const x=cursor.x/D.W,y=cursor.y/D.H;
+    const clear=corner&&Math.hypot(
+      x*rect.width-(corner.east?rect.width-size/2:size/2),
+      y*rect.height-(corner.south?rect.height-size/2:size/2)
+    )>size/2+rect.width*.146;
+    if(!clear)corner={east:x<.5,south:y<.5};
+    lens.style.width=size+'px';
+    lens.style.left=(rect.left-work.left+(corner.east?rect.width-size:0))+'px';
+    lens.style.top=(rect.top-work.top+(corner.south?rect.height-size:0))+'px';
+    A.loupe(lensCtx,match,bonus()?Recipes[0].goals[0]:targets[match.index],$('sample'),good());
+  }
+  function aim(p,snap=false,touchRadius=0){
     raw=D.clamp(p);
-    if(guide&&snap&&D.dist(raw,guide)<.18)cursor=guide;
-    else cursor=snap&&!state.free?D.snap(raw,sheet,targets,recipe.threshold):raw;
+    if(bonus())cursor=snap?D.roundSnap(raw,sheet,touchRadius):raw;
+    else if(guide&&snap&&D.dist(raw,guide)<.18)cursor=guide;
+    else cursor=snap&&!state.free?D.snap(raw,sheet,targets,recipe.threshold,touchRadius):raw;
     run.aim=cursor;
     match=D.judge(cursor,sheet,targets,recipe.threshold);
+    if(bonus())match.hit=D.clearRound(cursor,sheet);
     const sample=$('sample').getContext('2d');
     sample.clearRect(0,0,160,160);
     if(!match.empty)sample.drawImage(A.biscuit(match.piece,flavor(),160),0,0);
     const percent=(match.hit?Math.round:Math.floor)(match.score*100);
     const ok=good();
-    const label=match.empty?'empty':match.piece.parts!==1?'split':state.free?'whole':match.hit?'fits':'fit';
+    const label=match.empty?'empty':bonus()?(match.hit?'round':'bite'):match.piece.parts!==1?'split':state.free?'whole':match.hit?'fits':'fit';
     $('status').innerHTML=ok?icon('check'):'';
     $('status').append(T(label,{n:percent}));
-    $('gauge').hidden=state.free;
+    $('gauge').hidden=state.free||bonus();
     $('gauge').firstChild.style.width=percent+'%';
     document.querySelector('.readout').classList.toggle('off',!ok);
-    $('press').disabled=match.empty;
-    if(!state.free)Array.from($('rail').children).forEach((el,i)=>{
+    $('press').disabled=match.empty||pointer!==null||(bonus()&&!match.hit);
+    if(!state.free&&!bonus())Array.from($('rail').children).forEach((el,i)=>{
       el.classList.toggle('current',match.hit&&i===match.index);
+      el.classList.toggle('closest',!match.hit&&match.score>.25&&i===match.index);
     });
-    redraw();
+    redraw();updateLens();
   }
   function same(a,b){
     return a.f===b.f && a.holes.length===b.holes.length && a.holes.every((p,i)=>D.dist(p,b.holes[i])<.0001);
@@ -157,7 +212,17 @@
   }
   function rail(){
     const list=$('rail');list.replaceChildren();
-    if(state.free){
+    if(bonus()){
+      for(let i=0;i<Math.max(5,run.rounds.length);i++){
+        const tile=document.createElement('div');
+        tile.className='slot';
+        if(i<run.rounds.length){
+          tile.classList.add('baked');tile.append(A.biscuit(Recipes[0].goals[0]));
+        }else tile.classList.add('empty','roundSlot');
+        list.append(tile);
+      }
+      $('count').textContent='× '+run.rounds.length;
+    }else if(state.free){
       const last=served.slice(-5);
       for(let i=0;i<5;i++){
         const cell=document.createElement(last[i]?'button':'div');cell.className='slot';
@@ -181,16 +246,19 @@
     const free=state.free;
     buttonText('mode',free?'orders':'free',free?'menu':'oven');
     $('book').innerHTML=icon(free?'heart':'menu');
-    $('book').append(free?T('album'):T('order',{n:String(state.level+1).padStart(2,'0')}));
+    $('book').append(bonus()?T('bonus'):free?T('album'):T('order',{n:String(state.level+1).padStart(2,'0')}));
     $('book').insertAdjacentHTML('beforeend',icon('down'));
     $('book').title=T(free?'album':'orders');
     $('stamps').innerHTML=free?'':stars(state.best[state.level]||0);
     $('stamps').setAttribute('aria-label',free?'':T('best',{n:state.best[state.level]||0}));
-    buttonText('assist',free?'keep':'hint',free?'heart':'hint');
+    buttonText('assist',bonus()?'finish':free?'keep':'hint',bonus()?'check':free?'heart':'hint');
     $('assist').disabled=free&&!served.length;
-    $('revert').disabled=!run.cuts.length;
+    $('revert').disabled=bonus()?!run.rounds.length:!run.cuts.length;
     const stock=$('stock');stock.classList.toggle('flavors',free);stock.replaceChildren();
-    if(free){
+    if(bonus()){
+      stock.innerHTML='<span></span><b>'+record()+'</b>';
+      stock.firstChild.textContent=T('record');
+    }else if(free){
       A.flavors.forEach((f,i)=>{
         const b=document.createElement('button');
         b.className='swatch'+(i===state.flavor?' on':'');
@@ -220,32 +288,43 @@
     if(!screen)board.focus({preventScroll:true});
   }
   function clearGuide(){
-    guide=null;helpKey='';notice('');
+    pinned=false;guide=null;helpKey='';notice('');
   }
   function close(){
     screen='';panel.close();moveToBoard();
   }
+  function beginBonus(){
+    close();clearGuide();
+    run.extra=true;run.rounds=[];
+    refresh();
+  }
   function restart(){
+    if(bonus()){beginBonus();return;}
     close();clearGuide();
     if(state.free)state.studio=emptyBoard();else state.order=emptyBoard();
     refresh();
   }
   function choose(i){
     close();clearGuide();
-    if(i!==state.level || outcome())state.order=emptyBoard();
+    if(i!==state.level){
+      if(state.order.cuts.length&&!outcome())drafts[state.level]=state.order;
+      state.order=drafts[i]||emptyBoard();
+      delete drafts[i];
+    }else if(outcome())state.order=emptyBoard();
     state.free=false;state.level=i;refresh();
   }
   function changeMode(){
     close();clearGuide();state.free=!state.free;refresh();
   }
   function undo(){
-    if(!run.cuts.length)return;
+    const moves=bonus()?run.rounds:run.cuts;
+    if(!moves.length)return;
     close();clearGuide();
-    run.aim=run.cuts.pop();refresh();
+    run.aim=moves.pop();refresh();
   }
   function fly(m,p){
     if(motion.matches)return;
-    const tile=state.free?$('rail').children[Math.min(4,served.length-1)]:$('rail').children[m.index];
+    const tile=bonus()?$('rail').children[run.rounds.length-1]:state.free?$('rail').children[Math.min(4,served.length-1)]:$('rail').children[m.index];
     const ok=m.piece.parts===1&&(state.free||m.hit);
     const r=board.getBoundingClientRect(),d=r.width/4;
     const x=r.left+p.x*d/2-d/2,y=r.top+p.y*d/2-d/2;
@@ -265,11 +344,15 @@
     a.onfinish=a.oncancel=()=>c.remove();
   }
   function press(){
-    if(screen||match.empty)return;
+    if(screen||match.empty||pointer!==null||(bonus()&&!match.hit))return;
     const m=match,p={...cursor,f:flavor()};
     if(state.free&&run.cuts.length>=80){show('restart');return;}
     clearGuide();
-    run.cuts.push(p);run.aim={x:p.x,y:p.y};
+    if(bonus()){
+      run.rounds.push(p);
+      state.records[state.level]=Math.max(record(),run.rounds.length);
+    }else run.cuts.push(p);
+    run.aim={x:p.x,y:p.y};
     refresh();
     if(screen)return;
     fly(m,p);
@@ -284,6 +367,7 @@
   // A worked layout is a fallback. When players made their own holes, look
   // for a useful cut around those holes or at an intersection of constraints.
   function hint(){
+    if(bonus()){run.extra=false;clearGuide();refresh();return;}
     if(state.free){
       if(served.length)favorite(served.at(-1));
       return;
@@ -322,7 +406,7 @@
   $('book').onclick=()=>show(state.free?'album':'orders');
   function show(type){
     screen=type;
-    pointer=null;
+    pointer=null;drag=null;pinned=shiftLens=padLens=false;updateLens();
     const title=$('heading'),body=$('page'),actions=$('actions');
     const tag=(parent,name,cls,html='')=>{
       const e=document.createElement(name);e.className=cls;e.innerHTML=html;parent.append(e);return e;
@@ -361,8 +445,9 @@
       act('resume',close,true);
     }else if(type==='help'){
       tag(body,'div','platter').append(...[Recipes[0].goals[0],Recipes[0].goals[1],Recipes[4].goals[2],Recipes[24].goals[0]].map(v=>A.biscuit(v)));
-      for(const k of [state.free?'freeRules':'rules','drag','keys','pad'])line(T(k,{n:Math.round(recipe.threshold*100)}),'rules',k==='pad'?'small':'p');
-      if(!state.free){line(T('inspect'),'rules','small');line(T('par',{n:recipe.path.length})+' · '+T('medals'),'rules','small');}
+      if(bonus())line(T('extraRules'),'rules');
+      for(const k of [bonus()?'extraGuide':state.free?'freeRules':'rules','drag','detailHelp','keys','pad'])line(T(k,{n:Math.round(recipe.threshold*100)}),'rules',k==='pad'?'small':'p');
+      if(!state.free&&!bonus()){line(T('inspect'),'rules','small');line(T('par',{n:recipe.path.length})+' · '+T('medals'),'rules','small');}
       act('resume',close,true);
     }else if(type==='orders'){
       const count=Object.values(state.best).filter(Boolean).length;
@@ -371,6 +456,14 @@
       Recipes.forEach((r,i)=>{
         const b=tag(grid,'button','tile'+(state.level===i?' active':''),(i+1)+'<span>'+stars(state.best[i]||0)+'</span>');
         b.setAttribute('aria-label',T('order',{n:i+1})+' · '+T('best',{n:state.best[i]||0}));
+        const draft=drafts[i];
+        if(draft){
+          b.classList.add('draft');
+          b.lastChild.remove();
+          const progress=tag(b,'small','',draft.cuts.length+' / '+r.budget);
+          progress.title=T('pending',{n:draft.cuts.length});
+          b.setAttribute('aria-label',b.getAttribute('aria-label')+' · '+progress.title);
+        }
         b.onclick=()=>choose(i);
         if(state.level===i)focus=b;
       });
@@ -387,6 +480,14 @@
         tag(body,'div','bigStars',stars(score()));
         line(T('result',{n:state.level+1,p:Math.round(100*served.reduce((n,v)=>n+v.score,0)/served.length),m:run.cuts.length}));
         line(T('par',{n:recipe.path.length})+' · '+T('medals'),'','small');
+        if(D.hasRound(sheet)){
+          const extra=tag(body,'button','bonusDoor');
+          extra.innerHTML=icon('oven');
+          const label=tag(extra,'span','');
+          tag(label,'b','').textContent=T('bonus');
+          tag(label,'small','').textContent=record()?T('extraScore',{n:run.rounds.length,m:record()}):T('extraAsk');
+          extra.onclick=beginBonus;
+        }else line(T('noSpace'),'','small');
         act('retry',restart);
         act('orders',()=>show('orders'));
         act(last?'free':'next',last?changeMode:()=>choose(state.level+1),true);
@@ -396,7 +497,7 @@
         act('retry',restart);act('undo',undo,true);
       }
     }else if(type==='restart'){
-      line(T(state.free?'reroll':'reset'));
+      line(T(bonus()?'extraReset':state.free?'reroll':'reset'));
       act('resume',close);act('retry',restart,true);
     }else if(type==='album'){
       if(!state.box.length)line(T('noCookies'));
@@ -428,19 +529,47 @@
   panel.oncancel=e=>{e.preventDefault();if(!$('dismiss').hidden)$('dismiss').click();};
   function pointerAim(e){
     const rect=board.getBoundingClientRect();
-    aim({x:(e.clientX-rect.left)/rect.width*D.W,y:(e.clientY-rect.top)/rect.height*D.H},!e.altKey);
+    const radius=rect.width/D.W;
+    if(drag.fine){
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.moved&&Math.hypot(dx,dy)<3)return;
+      drag.moved=true;
+      // Five pixels on the saucer move the cutter one pixel. Start at the
+      // displayed (possibly snapped) location, never the raw fingertip.
+      aim({x:drag.from.x+dx/(5*radius),y:drag.from.y+dy/(5*radius)});
+    }else{
+      aim({x:(e.clientX-rect.left)/radius,y:(e.clientY-rect.top)/radius},
+        !e.altKey,e.pointerType==='touch'?radius:0);
+    }
   }
-  board.onpointerdown=e=>{
-    if(screen||pointer!==null||e.button!==0)return;
-    e.preventDefault();moveToBoard();pointer=e.pointerId;board.setPointerCapture(pointer);
-    pointerAim(e);
-  };
-  board.onpointermove=e=>{if(pointer===e.pointerId&&!screen)pointerAim(e);};
-  board.onpointerup=e=>{
-    if(pointer!==e.pointerId)return;
-    pointerAim(e);pointer=null;save();
-  };
-  board.onlostpointercapture=board.onpointercancel=()=>{pointer=null;};
+  function finishPointer(e){
+    if(pointer===null || (e&&pointer!==e.pointerId))return;
+    if(e?.type==='pointerup'){
+      pointerAim(e);
+      if(drag.fine)pinned=drag.moved||!pinned;
+    }
+    pointer=null;drag=null;updateLens();
+    $('press').disabled=match.empty||(bonus()&&!match.hit);save();
+  }
+  for(const control of [board,fine]){
+    control.onpointerdown=e=>{
+      if(screen||pointer!==null||e.button!==0)return;
+      e.preventDefault();
+      moveToBoard();pointer=e.pointerId;control.setPointerCapture(pointer);
+      drag={fine:control===fine,x:e.clientX,y:e.clientY,from:cursor,moved:false};
+      if(drag.fine){
+        $('press').disabled=true;updateLens();
+      }else pointerAim(e);
+    };
+    control.onpointermove=e=>{if(pointer===e.pointerId&&!screen)pointerAim(e);};
+    control.onpointerup=control.onlostpointercapture=control.onpointercancel=finishPointer;
+  }
+  fine.onclick=e=>{if(e.detail===0){pinned=!pinned;updateLens();}};
+  $('shop').addEventListener('click',e=>{
+    if(pointer!==null&&e.target.closest('button')){e.preventDefault();e.stopPropagation();}
+  },true);
+  window.addEventListener('blur',()=>{finishPointer();shiftLens=padLens=false;updateLens();});
+  new ResizeObserver(()=>{if(!lens.hidden)updateLens();}).observe(board);
   function select(b){
     document.querySelectorAll('.chosen').forEach(n=>n.classList.remove('chosen'));
     if(b){
@@ -458,14 +587,16 @@
     select(nodes[(index+shift+nodes.length)%nodes.length]);
   }
   function nudge(x,y,delta){
-    const p=raw;aim({x:p.x+x*delta,y:p.y+y*delta});
+    aim({x:cursor.x+x*delta,y:cursor.y+y*delta});
   }
   const dirs={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]};
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     const k=e.key.toLowerCase();
     controlMode='keys';
+    if(pointer!==null){if(k!=='tab')e.preventDefault();return;}
     if(k==='tab'){select(null);return;}
+    if(k==='shift'&&!screen&&!shiftLens){shiftLens=true;updateLens();}
     if(screen){
       if(k==='pagedown'||k==='pageup'){
         e.preventDefault();$('page').scrollBy(0,(k==='pagedown'?1:-1)*$('page').clientHeight*.8);
@@ -484,6 +615,15 @@
     const command={' ':press,enter:press,r:()=>show('restart'),z:undo,backspace:undo,h:hint,escape:()=>show('help'),m:()=>$('book').click(),f:changeMode}[k];
     if(command){e.preventDefault();if(!e.repeat)command();}
   });
+  // On an extra tray a valid tangent can be narrower than a key step.
+  // Resolve it only on release so holding a direction can pass through it.
+  function settleRound(){
+    if(!screen&&pointer===null&&bonus()&&!match.hit)aim(cursor,true);
+  }
+  document.addEventListener('keyup',e=>{
+    if(!e.shiftKey&&e.key.toLowerCase() in dirs)settleRound();
+    if(e.key==='Shift'){shiftLens=false;updateLens();}
+  });
   // Only navigation and continuous aiming repeat. Edge-detect every action,
   // even across a transition between board, confirmation and result.
   let prior=[],lastTime=0,lastDir='',repeatAt=0,frame=0;
@@ -492,9 +632,11 @@
     frame=requestAnimationFrame(poll);
     let pad;
     try{pad=Array.from(navigator.getGamepads?.()||[]).find(g=>g?.connected!==false&&g?.mapping==='standard');}catch{return;}
-    if(!pad){prior=[];lastDir='';return;}
+    if(!pad){if(padLens){padLens=false;updateLens();}prior=[];lastDir='';return;}
     const down=pad.buttons.map(b=>b.pressed||b.value>.52);
+    if(pointer!==null){prior=down;lastTime=now;return;}
     const hit=i=>down[i]&&!prior[i];
+    if(padLens!==!!down[4]){padLens=!!down[4];updateLens();}
     const dt=Math.min(42,now-lastTime||16);lastTime=now;
     const axis=n=>Math.abs(n)>.24?n:0;
     const x=down[14]?-1:down[15]?1:axis(pad.axes[0]);
@@ -507,11 +649,13 @@
       }
       if(hit(0))document.activeElement.click();
       else if(hit(1)&&!$('dismiss').hidden)$('dismiss').click();
+      else if(hit(2)&&screen==='win')panel.querySelector('.bonusDoor')?.click();
       else if(hit(3)&&['win','lose'].includes(screen))restart();
       else if(hit(9)&&!$('dismiss').hidden)$('dismiss').click();
       if(down[6]||down[7])$('page').scrollBy(0,(down[7]?1:-1)*dt*.34);
     }else{
       if(dir){moveToBoard();nudge(x,y,(down[4]?.00063:.0033)*dt);}
+      else if(lastDir&&!prior[4]&&!down[4])settleRound();
       if(hit(0))press();
       else if(hit(1))undo();
       else if(hit(2))hint();
@@ -519,7 +663,7 @@
       else if(hit(9))$('book').click();
       else if(hit(8))changeMode();
       else if(hit(5))show('help');
-      else if(!state.free&&(hit(6)||hit(7))){
+      else if(!state.free&&!bonus()&&(hit(6)||hit(7))){
         const indices=targets.map((t,i)=>t?i:-1).filter(i=>i>=0);
         const k=indices.indexOf(detail);
         detail=indices[(Math.max(0,k)+indices.length+(hit(6)?-1:1))%indices.length];

@@ -2,6 +2,17 @@
 'use strict';
 const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
 const strings = {
+main:['经典','Classic','基本','기본','Classique','Klassik','Clásico','Clássico'],
+remix:['同料换单','Remix','別注文','새 주문','Variante','Variante','Variante','Variação'],
+remixStart:['食材位置不变，订单换了。试试别的起手！','Same board, new order. Try a different first flip!','配置は同じで注文は別。最初の一手を変えよう！','재료는 제자리, 주문은 새롭게! 첫 수를 바꿔 보세요.','Même planche, autre commande. Change ton premier coup !','Gleiche Zutaten, neue Bestellung. Beginne anders!','Mismo tablero, otro pedido. ¡Cambia el primer giro!','Mesma tábua, outro pedido. Mude a primeira jogada!'],
+matched:['切面对上了 · {n} 层','All {n} layers match','全{n}層が一致','{n}층 모두 일치','{n} couches correctes','Alle {n} Schichten stimmen','{n} capas correctas','{n} camadas corretas'],
+before:['翻前','Before','返す前','전','Avant','Vorher','Antes','Antes'],
+after:['翻后','After','返した後','후','Après','Danach','Después','Depois'],
+target:['订单','Order','注文','주문','Bon','Ziel','Meta','Meta'],
+inspect:['按住邻格看切面，松开翻面，移回取消。','Hold a neighbor to preview. Release to flip or slide back to cancel.','隣を押して確認。離すと返し、戻せば取消。','이웃 칸을 눌러 확인하고 놓아 뒤집으세요. 돌아오면 취소돼요.','Maintiens la case voisine. Relâche pour retourner ou reviens pour annuler.','Nachbarfeld halten. Loslassen zum Wenden, zurück zum Abbrechen.','Mantén pulsada la casilla vecina. Suelta para girar o vuelve para cancelar.','Segure a casa vizinha. Solte para virar ou volte para cancelar.'],
+inspectPad:['方向键看切面，确认翻面，返回可取消。','Choose a direction to preview. Confirm to flip or go back to cancel.','方向キーで確認。決定で返し、戻ると取消。','방향키로 미리 보고 확인으로 뒤집거나 뒤로 가기로 취소하세요.','Choisis une direction, puis valide ou annule.','Richtung für Vorschau wählen, dann bestätigen oder zurück.','Elige una dirección y confirma o cancela.','Escolha a direção para conferir. Confirme ou volte para cancelar.'],
+join:['接缝 · {a}贴在{b}上','Join · {a} over {b}','境目 · {b}の上に{a}','경계 · {b} 위에 {a}','Contact · {a} sur {b}','Kontakt · {a} auf {b}','Unión · {a} sobre {b}','Junção · {a} sobre {b}'],
+cancelled:['已取消，食材没有移动。','Canceled. Nothing moved.','取消しました。食材はそのままです。','취소했어요. 재료는 그대로예요.','Annulé. Rien n’a bougé.','Abgebrochen. Nichts bewegt.','Se canceló el giro.','Cancelado. Nada mudou.'],
 title: ['翻面三明治','Sandwich Flip','くるりんサンド','샌드위치 뒤집기','Sandwich à la volée','Sandwich-Wende','Gira el sándwich','Vira o sanduíche'],
 B:['面包','Bread','パン','빵','Pain','Brot','Pan','Pão'],
 E:['煎蛋','Egg','目玉焼き','달걀','Œuf','Spiegelei','Huevo','Ovo'],
@@ -46,7 +57,7 @@ gold:['独立完成 · {n} 次翻面','No help · {n} flips','お見事 · {n} �
 done:['顺利出餐 · {n} 次翻面','Served · {n} flips','完成 · {n} 回','완성 · {n}회','Servi · {n} gestes','Serviert · {n} Züge','Servido · {n} giros','Servido · {n} viradas'],
 cleared:['全部订单完成！','All orders served!','全注文を達成！','모든 주문 완료!','Tout est servi !','Alle Bestellungen fertig!','¡Todos servidos!','Todos os pedidos prontos!'],
 count:['已出餐 {n} / {total}','Served {n} / {total}','完成 {n} / {total}','완료 {n} / {total}','Servis {n} / {total}','Fertig {n} / {total}','Listos {n} / {total}','Prontos {n} / {total}'],
-book:['食谱 {n} / 5','Menu {n} / 5','レシピ {n} / 5','메뉴 {n} / 5','Menu {n} / 5','Menü {n} / 5','Menú {n} / 5','Menu {n} / 5'],
+book:['食谱 {n} / {m}','Menu {n} / {m}','レシピ {n} / {m}','메뉴 {n} / {m}','Menu {n} / {m}','Menü {n} / {m}','Menú {n} / {m}','Menu {n} / {m}'],
 star:['不用提示和撤销，收集金星。','Use no hints or undos to earn a star.','ヒントや戻すを使わずに星を集めよう。','힌트나 무르기 없이 별을 모으세요.','Gagne une étoile sans indice ni annulation.','Ohne Tipp und Zurück gibt es einen Stern.','Gana una estrella sin pistas ni retrocesos.','Ganhe uma estrela sem dicas nem desfazer.'],
 how:['点一叠，再点上下左右紧挨着的食材，或直接滑过去。不能跨空格。','Tap a stack and then food one square up, down, left or right. You can also swipe. No gaps.','食材をタップし、上下左右の隣の食材をタップ。スワイプもできます。空きマスは飛ばせません。','한 묶음을 누르고 상하좌우 바로 옆 재료를 누르거나 그쪽으로 미세요. 빈칸은 건널 수 없어요.','Touche une pile puis la pile voisine, ou glisse vers elle. Ni diagonale ni saut.','Tippe einen Stapel an, dann die Zutat direkt daneben, oder wische dorthin. Nie diagonal oder über Lücken.','Toca una pila y la contigua o desliza de una a otra. Sin diagonales ni saltos.','Toque numa pilha e na vizinha ou deslize até ela. Sem diagonais nem saltos.'],
 why:['整叠翻转后盖在目标上。原来的顶层最先落下，贴住的两层不会分开。把所有食材叠成一份，切面从上到下要和订单一致。','The stack turns over onto its neighbor, top layer first. Layers that touch stay together. Make one sandwich matching the order from top to bottom.','ひと山ごと裏返すと一番上の層が先に着きます。重ねた層は離れません。全部をひとつに重ね、上から下まで注文どおりに。','묶음을 통째로 뒤집어 맨 위층부터 얹어요. 붙은 층은 떨어지지 않아요. 한 묶음으로 합쳐 위에서 아래까지 주문과 맞추세요.','La pile se retourne, dessus en premier. Les couches qui se touchent restent liées. Forme un seul sandwich dans l’ordre indiqué de haut en bas.','Der ganze Stapel kippt auf den Nachbarn, die oberste Schicht zuerst. Was sich berührt, bleibt zusammen. Staple alles in der bestellten Folge von oben nach unten.','La pila se voltea y la capa superior toca primero la otra pila. Las capas unidas no se separan. Forma un solo sándwich según el pedido, de arriba abajo.','A pilha vira inteira, com o topo tocando primeiro a vizinha. Camadas juntas não se separam. Faça um só sanduíche na ordem indicada, de cima para baixo.'],

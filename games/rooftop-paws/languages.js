@@ -4,6 +4,27 @@
   const codes=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
   const dict=Object.fromEntries(codes.map(code=>[code,{}]));
   const rows = `
+plan|试走|Plan|試す|미리보기|Essai|Testen|Probar|Testar
+practice|换步练习|Practice|別の手を練習|다른 수 연습|S’entraîner|Üben|Practicar|Praticar
+risk|漏看封路|Trap risk|封鎖の危険|봉쇄 위험|Piège|Falle|Riesgo|Risco
+cancel|取消试走|Cancel preview|試し手をやめる|미리보기 취소|Annuler l’essai|Vorschau beenden|Cancelar prueba|Cancelar teste
+commit|落脚|Move|決定|이동|Jouer|Ziehen|Jugar|Jogar
+original|原走法|Original|元の手|원래 수|Initial|Zuvor|Original|Original
+length|{n} 格|Tiles · {n}|{n} マス|{n}칸|Cases · {n}|Felder · {n}|Casillas · {n}|Casas · {n}
+choose|点爪印试走|Pick a paw|足あとを選択|발자국 선택|Choisissez une patte|Pfote wählen|Elige una huella|Escolha uma pata
+adjust|用数字调距离，点「落脚」才走棋|Set distance, then press Move.|数字で距離を選び、決定で移動。|거리를 고르고 이동을 누르세요.|Réglez la distance puis jouez.|Distanz wählen, dann ziehen.|Elige distancia y pulsa Jugar.|Escolha a distância e toque em Jogar.
+inspect|按住看退路，松开走棋|Hold to preview, release to move.|長押しで確認、離して移動。|길게 눌러 보고 떼면 이동해요.|Maintenez pour voir, relâchez pour jouer.|Halten prüft, Loslassen zieht.|Mantén para ver, suelta para jugar.|Segure para prever, solte para jogar.
+legend|● 橘猫　◆ 蓝猫　× 失去的落点|● Ginger · ◆ Blue · × Lost|● 茶トラ　◆ アオ　× 消える手|● 치즈　◆ 블루　× 막힌 곳|● Roux · ◆ Bleu · × Perdu|● Rot · ◆ Blau · × Entfällt|● Ámbar · ◆ Azul · × Perdida|● Mel · ◆ Azul · × Perdida
+counts|{name}落点从 {a} 个变为 {b} 个|{name} has {b} options, previously {a}.|{name}の移動先は{a}から{b}へ。|{name}의 선택지가 {a}개에서 {b}개로 바뀌어요.|{name} passe de {a} à {b} choix.|{name} hat jetzt {b} statt {a} Ziele.|{name} pasa de {a} a {b} opciones.|{name} passa de {a} para {b} opções.
+shut|{name}最后的 {n} 个落点被封住了|{name} lost all remaining moves ({n}).|{name}の残り{n}マスがふさがりました。|{name}의 마지막 선택지 {n}개가 막혔어요.|{name} a perdu ses dernières cases ({n}).|{name} hat alle letzten Ziele verloren ({n}).|{name} perdió sus últimas opciones ({n}).|{name} perdeu as últimas opções ({n}).
+selfTrap|{name}上一步没给自己留退路|{name} left no escape on the previous move.|{name}は前の手で退路を失いました。|{name}의 이전 수가 퇴로를 막았어요.|{name} s’est bloqué au coup précédent.|{name} hat sich zuvor selbst eingesperrt.|{name} se encerró en el turno anterior.|{name} ficou sem saída na jogada anterior.
+stranded|{name}走进死角，对手还可走 {n} 处|{name} got stuck. Rival options · {n}|{name}は行き止まり。相手は残り{n}マス。|{name}의 길은 막히고 상대는 {n}곳 가능해요.|{name} est bloqué. Autre chat · {n} choix|{name} sitzt fest. Gegner · {n} Ziele|{name} sin salida. Rival · {n} opciones|{name} sem saída. Rival · {n} opções
+punished|{move}，封死剩下的 {n} 个落点|{move} blocked all {n} remaining options.|{move}で残り{n}マスがふさがります。|{move}로 남은 {n}곳이 막혀요.|{move} bloque les choix restants ({n}).|{move} sperrt die letzten {n} Ziele.|{move} bloquea las últimas {n} opciones.|{move} fecha as {n} opções restantes.
+oneWay|{move} 后，{name}只能往 {dir} 走|After {move}, {name} can only go {dir}.|{move}の後、{name}は{dir}のみ。|{move} 후 {name}는 {dir}만 가능해요.|Après {move}, {name} ne peut aller que {dir}.|Nach {move} bleibt {name} nur {dir}.|Tras {move}, {name} solo puede ir {dir}.|Após {move}, {name} só pode ir {dir}.
+forcedTrap|{name}最多再走 {n} 次就能封路|{name} can trap you in {n} turns.|{name}はあと{n}回以内で封鎖できます。|{name}는 {n}번 안에 길을 막을 수 있어요.|{name} peut bloquer en {n} tours.|{name} kann in {n} Zügen sperren.|{name} puede bloquear en {n} turnos.|{name} pode bloquear em {n} turnos.
+reply|{move} 后，{name}还有 {n} 个落点|After {move}, {name} has {n} options.|{move}の後、{name}は残り{n}マス。|{move} 후 {name}는 {n}곳 가능해요.|Après {move}, {name} a {n} choix.|Nach {move} bleiben {name} noch {n} Ziele.|Tras {move}, {name} tiene {n} opciones.|Após {move}, {name} tem {n} opções.
+planning|点「试走」或按 C、手柄 LT，选爪印后用 1–3 调整距离，再确认。复盘里也能试走，确认后才改写后续棋步。|Choose Plan, C or LT. Pick a paw, adjust with 1–3 and confirm. In replay, only confirmation replaces later moves.|「試す」か C・LT で足あとを選び、1〜3で距離を調整します。棋譜でも決定するまでは元の手が残ります。|미리보기나 C, LT를 누르고 발자국을 고르세요. 1~3으로 거리를 바꿔요. 복기 중에도 확정해야 이후 수가 바뀌어요.|Essai, C ou LT pour choisir une patte. Réglez avec 1–3. En replay, seul un coup confirmé remplace la suite.|Testen, C oder LT drücken und Pfote wählen. Mit 1–3 anpassen. Erst das Bestätigen ersetzt die folgenden Züge im Verlauf.|Usa Probar, C o LT y elige una huella. Ajusta con 1–3. En el repaso solo se sustituye la continuación al confirmar.|Use Testar, C ou LT e escolha uma pata. Ajuste com 1–3. Ao rever, só a confirmação substitui os lances seguintes.
+marks|● 橘猫、◆ 蓝猫。标记表示落脚后、对手回应前双方能走到的瓦。打叉的落点会失去，头像旁是落点数的变化。|● Ginger, ◆ Blue. Marks show destinations just after landing, before a reply. Crosses show lost options. Counts beside the cats show the change.|● 茶トラ、◆ アオ。印は着地直後、相手が動く前の移動先です。×は失うマス、顔の横は移動先の数の変化です。|● 치즈, ◆ 블루. 상대가 응수하기 전의 이동 가능 칸이에요. ×는 사라질 곳, 얼굴 옆은 선택지 수의 변화예요.|● Roux, ◆ Bleu. Les marques indiquent les cases accessibles avant la réponse. Les croix montrent les pertes. Les nombres près des chats comparent les choix.|● Rot, ◆ Blau. Zeichen zeigen Ziele nach dem Zug, vor der Antwort. Kreuze markieren verlorene Ziele. Die Zahlen zeigen die Änderung.|● Ámbar, ◆ Azul. Las marcas muestran destinos tras mover y antes de la respuesta. Las cruces indican pérdidas. Los números comparan las opciones.|● Mel, ◆ Azul. As marcas mostram destinos após o lance e antes da resposta. Cruzes indicam perdas. Os números comparam as opções.
 title|屋顶留一瓦|Rooftop Paws|屋根の上の一手|지붕 위 한 수|Chats sur le toit|Dachpfoten|Gatos en el tejado|Gatos no telhado
 help|玩法|How to play|遊び方|게임 방법|Règles|Spielregeln|Cómo jugar|Como jogar
 pause|暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa
@@ -44,7 +65,7 @@ cut|这一步能封住对方的最后一个出口|This cuts off the last escape.
 danger|小心，落脚后自己就无路可走了|Careful! You’ll have no way out.|注意！自分の道がなくなります。|조심하세요. 내 길도 막혀요.|Attention, vous serez bloqué !|Vorsicht, dann sitzt du fest!|¡Cuidado! Te quedarás sin salida.|Cuidado! Você vai ficar sem saída.
 fall|{n} 片瓦会掉落，落脚的瓦会留下|Tiles lost · {n}. Your landing tile stays.|{n} 枚落ちて、着地した瓦は残ります。|기와 {n}장이 떨어지고 도착한 곳은 남아요.|Tuiles perdues · {n}. La dernière reste.|Fallende Ziegel · {n}. Das Ziel bleibt.|Caerán {n}. La teja de destino queda.|Telhas que caem · {n}. O destino fica.
 tap|点爪印，横竖走 1–3 格|Tap a paw · Move 1–3 tiles|足あとをタップ · 縦横に1〜3マス|발자국을 눌러 1~3칸 이동|Touchez une patte · 1 à 3 cases|Pfote antippen · 1–3 Felder|Toca una huella · 1–3 casillas|Toque na pata · 1 a 3 casas
-ground|走过的瓦会掉落，谁先无路可走谁输|Tiles fall behind you. Get trapped and you lose.|通った瓦は落ちます。動けない方が負け。|지나온 기와는 떨어져요. 먼저 갇히면 져요.|Les tuiles tombent derrière vous. Bloqué, c’est perdu.|Ziegel fallen hinter dir. Wer festsitzt, verliert.|Las tejas caen detrás. Sin salida, pierdes.|As telhas caem atrás de você. Quem ficar preso perde.
+ground|身后的瓦会掉，先被困住就输|Tiles fall behind you. Get trapped and you lose.|通った瓦は落ちます。動けない方が負け。|지나온 기와는 떨어져요. 먼저 갇히면 져요.|Les tuiles tombent derrière vous. Bloqué, c’est perdu.|Ziegel fallen hinter dir. Wer festsitzt, verliert.|Las tejas caen detrás. Sin salida, pierdes.|As telhas caem atrás de você. Quem ficar preso perde.
 riddle|一步到底，还是只走一格？|All the way down or just one tile?|端まで行く？ それとも一歩だけ？|끝까지 갈까요, 한 칸만 갈까요?|Tout en bas ou juste une case ?|Ganz nach unten oder nur ein Feld?|¿Hasta abajo o solo una casilla?|Até o fim ou só uma casa?
 step|第 {n} 手|Move {n}|{n} 手目|{n}수|Coup {n}|Zug {n}|Turno {n}|Lance {n}
 number|第 {n} 题|Puzzle {n}|第 {n} 問|문제 {n}|Défi {n}|Rätsel {n}|Reto {n}|Desafio {n}
@@ -89,5 +110,4 @@ behind|已经没有必胜走法，试试悔棋|No forced win left. Try undoing a
   }
   BooplandI18n.register('rooftop',dict);
 })();
-
 

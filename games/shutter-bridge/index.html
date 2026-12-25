@@ -22,6 +22,7 @@
   <symbol id="light" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8Z M10 21h4M12 17v-6L10 9m2 2 2-2"/></symbol>
   <symbol id="photo" viewBox="0 0 24 24"><path d="M3 4h18v17H3Z M4 16h16 M5 14l4-4 3 3 2-2 4 4"/><circle cx="16" cy="8" r="1"/></symbol>
   <symbol id="ruler" viewBox="0 0 24 24"><path d="M3 3h7M3 21h7M6 3v18M6 9h2M6 15h2M14 8l4-5 4 5M18 3v18m-4-5 4 5 4-5"/></symbol>
+  <symbol id="prize" viewBox="0 0 24 24"><path d="M12 2 15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#ffc74e" stroke="#9c6326" stroke-width="1.5"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14 M19 5 5 19"/></symbol>
   <symbol id="snap" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4.5"/><path d="M18.5 9h.3"/></symbol>
 </svg>
@@ -38,6 +39,7 @@
     <div class="levelbar">
       <button id="levels" data-i18n-title="levels"><svg><use href="#grid"/></svg><span id="course"></span></button>
       <b id="chapter"></b>
+      <button id="switch"><svg><use href="#prize"/></svg><span></span></button>
     </div>
     <section id="finder">
       <div class="meters">
@@ -78,14 +80,15 @@
     <div class="sheetHead"><h2 id="heading"></h2><button id="dismiss" data-i18n-label="close"><svg><use href="#close"/></svg></button></div>
     <div id="rules">
       <canvas width="560" height="122" id="lesson"></canvas>
-      <p data-i18n="rule1"></p><p data-i18n="rule2"></p><p data-i18n="rule3"></p><p data-i18n="medal"></p>
+      <p data-i18n="rule1"></p><p data-i18n="rule2"></p><p data-i18n="rule3"></p><p class="starRule" data-i18n="starRule"></p><p class="medal" data-i18n="medal"></p>
       <p class="controls" data-i18n="keys"></p><p class="controls" data-i18n="pad"></p>
       <button class="primary" id="ok" data-i18n="close"></button>
     </div>
     <div id="album">
+      <p id="pickInfo" data-i18n="pickInfo" hidden></p>
       <div id="picker"></div>
       <div id="progress"></div>
-      <p data-i18n="medal"></p>
+      <p class="medal" data-i18n="medal"></p>
     </div>
     <small id="feed"></small>
   </div>

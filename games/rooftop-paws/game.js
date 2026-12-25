@@ -19,6 +19,7 @@
   window.BooplandLoader?.waitFor(Promise.all(pictures));
 
   const shapes = {
+    eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z',
     left:'M11 5 4 12l7 7M4 12h16',
     right:'M13 5l7 7-7 7M20 12H4',
     down:'M5 9l7 7 7-7',
@@ -76,11 +77,17 @@
   let match = data.slots[data.mode], positions = buildHistory(match);
   let reviewing = false, cursor = match.history.length;
   let selected = null, suggested = false, press = null, error = false;
+  let aiming = false, forecast = null, mistake = null;
+  const arrows=['↑','→','↓','←'];
+  const rayIndex=(p,to)=>p.rays[p.cats[p.turn]].findIndex(ray=>ray.includes(to));
+  const notation=(p,to)=>arrows[rayIndex(p,to)]+R.path(p,to).length;
+  const symbol=k=>k?'◆':'●';
+  const distanceButtons=[...$('aim').querySelectorAll('[data-distance]')];
   let timeout, warning, moving = false, currentSheet = '', draft, padActive = false;
   const state = () => positions[cursor];
   const over = () => !R.moves(state()).length;
   const human = turn => match.mode==='duo' || match.human===turn;
-  const canPlay = () => !sheet.open && !reviewing && !moving && !over() && human(state().turn);
+  const canPlay = () => !sheet.open && (!reviewing || aiming) && !moving && !over() && human(state().turn);
   const portrait = i => t(skins[i]);
   function save() {
     try {
@@ -99,12 +106,56 @@
     el.style.top=(Math.floor(i/n)*100/n)+'%';
   }
   function clearHover() {
-    selected = press = null;
+    selected = press = forecast = null;
     suggested = error = false;
     clearTimeout(warning);
   }
+  function showRoutes() {
+    const p=state(), read=forecast && (reviewing || human(p.turn)) && !moving;
+    board.classList.toggle('reading',!!read);
+    board.querySelectorAll('.routes').forEach(el=>el.remove());
+    const spoken=[];
+    for (const k of [0,1]) {
+      const side=$('side'+k).querySelector('small');
+      side.classList.toggle('count',!!read);
+      if (!read) {
+        side.textContent=match.mode==='duo' ? t(k?'two':'one') : t(human(k)?'you':'bot');
+        continue;
+      }
+      const {before,after,lost}=forecast.sides[k];
+      side.textContent=symbol(k)+' '+before.length+'→'+after.length;
+      spoken.push(t('counts',{name:portrait(k),a:before.length,b:after.length}));
+      for (const i of [...after,...lost]) {
+        const removed=lost.includes(i);
+        if (removed && k===p.turn && i===selected) continue; // Landing paw already occupies this tile.
+        const cell=board.children[i];
+        let marks=cell.querySelector('.routes');
+        if (!marks) {
+          marks=document.createElement('span');
+          marks.className='routes';
+          marks.setAttribute('aria-hidden','true');
+          cell.append(marks);
+        }
+        const mark=document.createElement('i');
+        mark.className='route '+skins[k]+(removed?' lost':'');
+        marks.append(mark);
+      }
+    }
+    $('spoken').textContent=spoken.join(' · ');
+    const ray=selected===null ? [] : p.rays[p.cats[p.turn]][rayIndex(p,selected)];
+    if (aiming) {
+      const choices=R.moves(p);
+      distanceButtons.forEach((button,i)=>{
+        button.disabled=!choices.includes(ray[i]);
+        button.setAttribute('aria-pressed',String(ray[i]===selected));
+        button.setAttribute('aria-label',button.disabled ? t('length',{n:i+1}) : destination(ray[i]));
+      });
+      $('commit').disabled=selected===null;
+    }
+  }
   function preview(to, isHint=false) {
     selected = to; suggested = isHint; error = false;
+    forecast=to===null?null:R.forecast(state(),to);
     board.querySelectorAll('.preview,.target').forEach(c=>c.classList.remove('preview','target'));
     board.querySelectorAll('.fracture').forEach(c=>c.remove());
     if (to !== null) {
@@ -115,6 +166,7 @@
       }
       board.children[to].classList.add('target');
     }
+    showRoutes();
     message();
   }
   function invalid() {
@@ -162,24 +214,40 @@
       items.append(cat);
     });
     board.replaceChildren(items);
-    if (reviewing && cursor<match.history.length) preview(match.history[cursor]);
+    if (reviewing && !aiming && cursor<match.history.length) preview(match.history[cursor]);
     else if (selected!==null) preview(selected,suggested);
+    else showRoutes();
   }
   function destination(to) {
     const p=state();
     return t('direction',{way:t(['up','right','down','left'][p.rays[p.cats[p.turn]].findIndex(ray=>ray.includes(to))]),n:R.path(p,to).length});
   }
-  function missed(i) {
-    if (match.mode!=='puzzle' || i%2 || i>=match.history.length) return false;
-    const line=R.solve(positions[i]);
-    return line[0].score>0 && line.find(m=>m.to===match.history[i]).score<0;
+  function reviewNote(p) {
+    if (!forecast) return t('last');
+    const k=p.turn, own=forecast.sides[k], other=forecast.sides[1-k];
+    if (!other.after.length) return t('shut',{name:portrait(1-k),n:other.before.length});
+    if (!own.after.length) return t('stranded',{name:portrait(k),n:other.after.length});
+    const reply=match.history[cursor+1];
+    if (reply!==undefined) {
+      const q=positions[cursor+2], choices=R.moves(q);
+      const move=portrait(1-k)+' '+notation(forecast.next,reply);
+      if (!choices.length) return t('punished',{move,n:own.after.length});
+      if (cursor===mistake?.index && mistake.kind==='risk')
+        return t('forcedTrap',{name:portrait(1-k),n:1});
+      const dirs=[...new Set(choices.map(to=>arrows[rayIndex(q,to)]))].join('');
+      if (dirs.length===1) return t('oneWay',{move,name:portrait(k),dir:dirs});
+      if (cursor===mistake?.index && mistake.replies) return t('forcedTrap',{name:portrait(1-k),n:mistake.replies});
+      return t('reply',{move,name:portrait(k),n:choices.length});
+    }
+    return t('legend');
   }
   function message() {
     const p=state(), ended=over();
     let a,b;
-    if (reviewing) {
-      a=t(missed(cursor)?'missed':'review')+'  '+cursor+' / '+match.history.length;
-      b=selected!==null ? portrait(p.turn)+' · '+destination(selected) : t('last');
+    if (reviewing && !aiming) {
+      a=t(cursor===mistake?.index?mistake.kind:'review')+'  '+cursor+' / '+match.history.length;
+      if (selected!==null) a+='  ·  '+notation(p,selected);
+      b=reviewNote(p);
     } else if (ended) {
       a=t('winner',{name:portrait(1-p.turn)});
       b=t('trapped',{name:portrait(p.turn)});
@@ -188,14 +256,21 @@
     } else if (!human(p.turn)) {
       a=t('thinking',{name:portrait(p.turn)}); b=t('goal');
     } else if (selected!==null) {
-      const q=R.play(p,selected);
+      const q=forecast.next;
       a=(suggested ? t('hint')+' · ' : '')+destination(selected);
-      b=!R.moves(q).length ? t('cut') : !R.moves(q,p.turn).length ? t('danger') : t('fall',{n:p.count-q.count});
+      if (aiming && reviewing) a+='  ·  '+t('original')+' '+notation(p,match.history[cursor]);
+      b=!R.moves(q).length ? t('cut') : !R.moves(q,p.turn).length ? t('danger') : t('legend');
       if (suggested && match.mode==='puzzle' && R.moves(q).length) b=t(R.solve(p)[0].score>0?'forced':'behind');
+    } else if (aiming) {
+      a=t('choose');
+      b=t('adjust');
     } else {
       a=t('tap');
-      b=match.mode==='puzzle' && !match.index && !cursor ? t('riddle') : cursor ? t('goal') : t('ground');
+      b=match.mode==='puzzle' && !match.index && !cursor ? t('riddle') : cursor ? t('inspect') : t('ground');
     }
+    $('plan').hidden=ended || !human(p.turn) || (reviewing && cursor>=match.history.length) || (aiming&&!reviewing);
+    $('plan').querySelector('span').textContent=t(aiming?'original':'plan');
+    $('status').classList.toggle('scouting',aiming || reviewing || selected!==null);
     $('status').classList.toggle('cool',!!(ended?1-p.turn:p.turn));
     $('headline').textContent=a;
     $('note').textContent=b;
@@ -212,14 +287,15 @@
       const el=$('side'+k);
       el.classList.toggle('active',k===(ended?1-p.turn:p.turn));
       el.querySelector('strong').textContent=portrait(k);
-      el.querySelector('small').textContent=match.mode==='duo' ? t(k?'two':'one') : t(human(k)?'you':'bot');
     }
     $('step').textContent=t('step',{n:cursor+(ended?0:1)});
     const label=match.mode==='puzzle' ? t('number',{n:match.index+1}) : (match.mode==='ai'?t(levels[match.level])+' · ':'')+p.n+'×'+p.n;
     $('setup').querySelector('span').textContent=label;
     $('setup').setAttribute('aria-label',label+' · '+t(match.mode==='puzzle'?'puzzle':'settings'));
-    $('actions').hidden=reviewing;
-    $('film').hidden=!reviewing;
+    $('actions').hidden=reviewing || aiming;
+    $('film').hidden=!reviewing || aiming;
+    $('aim').hidden=!aiming;
+    $('aim').classList.toggle('cool',!!p.turn);
     $('undo').disabled=lastHuman()<0;
     $('hint').disabled=ended || !human(p.turn);
     $('review').disabled=!match.history.length;
@@ -236,7 +312,7 @@
   }
   function stop() {
     clearTimeout(timeout);
-    moving=false;
+    moving=aiming=false;
     clearHover();
   }
   function start(m,s) {
@@ -246,6 +322,7 @@
     data.mode=m;
     match=data.slots[m];
     positions=buildHistory(match);
+    mistake=null;
     reviewing=false;
     cursor=match.history.length;
     save();
@@ -295,6 +372,8 @@
     const duration=animate(p,to);
     clearHover();
     moving=true;
+    aiming=false;
+    showRoutes();
     positions.push(R.play(p,to));
     match.history.push(to);
     cursor++;
@@ -312,6 +391,36 @@
     if (suggested) return preview(null);
     preview(R.choose(state(),match.mode==='puzzle'?3:2),true);
   }
+  function plan(to=selected) {
+    if (moving || sheet.open || over() || !human(state().turn) ||
+        (reviewing && cursor>=match.history.length)) return;
+    clearHover();
+    aiming=true;
+    preview(to);
+    update();
+    board.focus({preventScroll:true});
+  }
+  function cancelPlan() {
+    aiming=false;
+    clearHover();
+    render();
+    board.focus({preventScroll:true});
+  }
+  function commit() {
+    if (!aiming || selected===null || !R.moves(state()).includes(selected)) return;
+    const to=selected;
+    if (reviewing) {
+      // Only confirmation replaces the old line. A preview never changes the save.
+      rewind(cursor);
+    }
+    play(to);
+    board.focus({preventScroll:true});
+  }
+  function distance(n) {
+    if (!aiming || selected===null) return;
+    const p=state(), to=p.rays[p.cats[p.turn]][rayIndex(p,selected)][n-1];
+    if (R.moves(p).includes(to)) preview(to);
+  }
   function rewind(i) {
     if (i<0 || i>=match.history.length || !human(positions[i].turn)) return;
     start(match.mode,{...match,history:match.history.slice(0,i)});
@@ -320,8 +429,25 @@
     stop();
     close(false);
     reviewing=true;
+    findMistake();
     cursor=Math.max(0,Math.min(match.history.length,i));
     render();
+  }
+  function findMistake() {
+    const final=positions.at(-1);
+    if (mistake || R.moves(final).length || !human(final.turn)) return;
+    mistake=R.turningPoint(positions,match.history,final.turn,match.mode==='puzzle');
+    if (mistake) {
+      mistake.kind=match.mode==='puzzle'||positions[mistake.index].count<=13?'missed':'risk';
+      return;
+    }
+    // No proven turning point. Revisit the last actual choice without judging it.
+    for (let i=positions.length-3;i>=0;i-=2) {
+      if (R.moves(positions[i]).length>1) {
+        mistake={index:i,kind:'practice'};
+        break;
+      }
+    }
   }
   function branchIndex() {
     // If the last two plies start with the CPU, keep its recorded response.
@@ -388,7 +514,7 @@
       const fig=add('div','rules-fig');
       fig.innerHTML='<div><img alt="" src="ginger.webp"></div><div>'+cracks+'</div><div>'+paw+'</div>';
       const body=add('div','helpText');
-      for (const k of ['rule','block','drop','press','objective']) add('p','',t(k),body);
+      for (const k of ['rule','block','drop','press','planning','marks','objective']) add('p','',t(k),body);
       add('p','hint',t('keys'));
       add('p','hint',t('pad'));
       primary=button('continue',()=>close(),'primary');
@@ -432,7 +558,11 @@
       heading.textContent=match.mode==='duo'?t('winner',{name:portrait(winner)}):t(won?(puzzle?'complete':'won'):'lost');
       const img=add('div','finale');
       img.innerHTML=icon('shine')+'<img alt="" src="'+skins[winner]+'happy.webp">'+icon('shine');
-      add('p','',t('trapped',{name:portrait(p.turn)}));
+      const last=positions[cursor-1], count=R.moves(last,p.turn).length;
+      const finish=add('div','finish');
+      add('b',skins[winner],portrait(winner)+' '+notation(last,match.history.at(-1)),finish);
+      add('strong',skins[p.turn],symbol(p.turn)+' '+portrait(p.turn)+' '+count+'→0',finish);
+      add('p','',count?t('shut',{name:portrait(p.turn),n:count}):t('selfTrap',{name:portrait(p.turn)}));
       const lost=positions[0].count-p.count;
       add('p','hint',t('summary',{n:cursor,m:lost})+(puzzle?' · '+t('solved',{n:data.solved.length,m:Endgames.length}):''));
       if (puzzle && !match.index) add('p','hint',t(won?'explain':'clue'));
@@ -444,9 +574,10 @@
       button('rewatch',review,'paper',row);
       if (puzzle && won) button('retry',restart,'paper',row);
       else button(puzzle?'puzzle':'settings',setup,'paper',row);
-      if (puzzle && !won) {
-        const mistake=match.history.findIndex((_,i)=>missed(i));
-        if (mistake>=0) button('critical',()=>film(mistake));
+      findMistake();
+      if (mistake) {
+        const label=mistake.kind==='practice'?'practice':'critical';
+        button('critical',()=>film(mistake.index),'paper critical',panel,t(label)+' · '+t('step',{n:mistake.index+1}));
       }
       lobby();
       const recap=add('div','recap');
@@ -484,6 +615,10 @@
   $('next').onclick=()=>film(cursor+1);
   $('branch').onclick=()=>rewind(branchIndex());
   $('leave').onclick=leave;
+  $('plan').onclick=()=>plan(aiming?match.history[cursor]:selected);
+  $('cancelAim').onclick=cancelPlan;
+  $('commit').onclick=commit;
+  distanceButtons.forEach(b=>b.onclick=()=>{distance(Number(b.dataset.distance));board.focus({preventScroll:true})});
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
 
   function square(e) {
@@ -491,11 +626,23 @@
     const x=Math.floor((e.clientX-box.left)*p.n/box.width),y=Math.floor((e.clientY-box.top)*p.n/box.height);
     if (x<0 || y<0 || x>=p.n || y>=p.n) return null;
     const i=y*p.n+x;
-    return R.moves(p).includes(i)?i:null;
+    if (!R.moves(p).includes(i)) return null;
+    // A small amount of finger drift across a shared edge should not add a step.
+    if (press!==null && e.type!=='pointerdown' && e.pointerType!=='mouse' && selected!==null && selected!==i) {
+      const dx=Math.abs((e.clientX-box.left)*p.n/box.width-selected%p.n-.5);
+      const dy=Math.abs((e.clientY-box.top)*p.n/box.height-Math.floor(selected/p.n)-.5);
+      if (dx<.65 && dy<.65) return selected;
+    }
+    return i;
   }
   board.addEventListener('contextmenu',e=>e.preventDefault());
   board.addEventListener('pointerdown',e=>{
-    if (!e.isPrimary || e.button!==0 || reviewing || moving) return;
+    if (!e.isPrimary || e.button!==0 || moving) return;
+    if (reviewing && !aiming) {
+      const to=square(e);
+      if (to===null) return;
+      plan(to);
+    }
     if (over()) return open('result');
     if (!canPlay()) return;
     e.preventDefault();
@@ -505,25 +652,30 @@
     preview(square(e));
   });
   board.addEventListener('pointermove',e=>{
-    if (!canPlay() || !e.isPrimary || (press===null && (e.pointerType!=='mouse'||suggested))) return;
+    if (!canPlay() || !e.isPrimary || (press===null && (e.pointerType!=='mouse'||suggested||aiming))) return;
     const to=square(e);
     if (to!==selected) preview(to);
   });
   board.addEventListener('pointerup',e=>{
     if (e.pointerId!==press || !canPlay()) return;
-    press=null;
     const to=square(e);
+    press=null;
     if (to===null) invalid();
+    else if (aiming) preview(to);
     else play(to);
   });
   board.addEventListener('lostpointercapture',e=>{
     if (e.pointerId===press) {press=null;preview(null)}
   });
   board.addEventListener('pointerleave',()=>{
-    if (canPlay() && press===null && !suggested) preview(null);
+    if (canPlay() && press===null && !suggested && !aiming) preview(null);
   });
   board.addEventListener('click',e=>{
-    if (!e.detail && canPlay() && e.target.classList.contains('move')) play(Number(e.target.dataset.i));
+    if (!e.detail && canPlay() && e.target.classList.contains('move')) {
+      const to=Number(e.target.dataset.i);
+      if (aiming) preview(to);
+      else play(to);
+    }
   });
   function selectDirection(d) {
     if (!canPlay()) return;
@@ -531,7 +683,7 @@
     const ray=rays[d].filter(i=>choices.includes(i));
     const opposite=rays[(d+2)%4];
     if (opposite.includes(selected)) return preview(opposite[opposite.indexOf(selected)-1]??null);
-    if (ray.length) preview(ray[(ray.indexOf(selected)+1)%ray.length]);
+    if (ray.length) preview(ray[Math.min(ray.indexOf(selected)+1,ray.length-1)]);
     else invalid();
   }
   function moveFocus(d) {
@@ -565,6 +717,15 @@
       else if (key==='r' && currentSheet==='reset') restart();
       return;
     }
+    if (key==='c') return aiming?cancelPlan():plan();
+    if (aiming && key!=='p') {
+      if (d>=0) selectDirection(d);
+      if (key==='Enter') commit();
+      if (key==='Escape') cancelPlan();
+      if (['1','2','3'].includes(key)) distance(Number(key));
+      if (reviewing && key==='h') plan(match.history[cursor]);
+      return;
+    }
     if (key==='Escape' || key==='p') {
       if (reviewing) leave();
       else if (selected!==null && human(state().turn) && key==='Escape') preview(null);
@@ -596,7 +757,7 @@
     panel.querySelector('.pad')?.classList.remove('pad');
     if (e.ctrlKey||e.altKey||e.metaKey) return;
     const key=e.key===' '? 'Enter' : e.key.length===1 ? e.key.toLowerCase() : e.key;
-    if (!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Enter','Escape','p','m','?','v','h','z','r'].includes(key)) return;
+    if (!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Enter','Escape','p','m','?','v','h','z','r','c','1','2','3'].includes(key)) return;
     if (key==='Enter' && e.target.closest('button,a') && !sheet.open) {
       if (e.repeat) e.preventDefault();
       return;
@@ -604,7 +765,7 @@
     e.preventDefault();
     if (!e.repeat) control(key);
   });
-  const padKeys={0:'Enter',1:'Escape',2:'z',3:'h',4:'v',5:'r',8:'m',9:'p',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
+  const padKeys={0:'Enter',1:'Escape',2:'z',3:'h',4:'v',5:'r',6:'c',8:'m',9:'p',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'};
   let held=new Set();
   function poll() {
     padActive=false;
@@ -616,8 +777,8 @@
     for (const k in padKeys) if (pad.buttons[k]?.pressed) keys.add(padKeys[k]);
     for (const [axis,a,b] of [[0,'ArrowLeft','ArrowRight'],[1,'ArrowUp','ArrowDown']]) {
       const v=pad.axes[axis]||0;
-      if (v<-(held.has(a)?.36:.62)) keys.add(a);
-      if (v>(held.has(b)?.36:.62)) keys.add(b);
+      if (v < -(held.has(a) ? .36 : .62)) keys.add(a);
+      if (v > (held.has(b) ? .36 : .62)) keys.add(b);
     }
     for (const key of keys) if (!held.has(key)) {
       control(key);

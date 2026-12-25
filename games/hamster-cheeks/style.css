@@ -98,6 +98,8 @@ canvas {display:block;width:100%;pointer-events:none}
   grid-area:caption;min-height:2.7em;display:grid;place-items:center; text-align:center;
   font-size:clamp(15px,3.8vw,18px); line-height:1.35; text-wrap:balance;color:#674a32;
 }
+#caption.harvest {display:flex;align-items:center;justify-content:center;gap:10px}
+#caption.harvest canvas {height:clamp(23px,4dvh,32px);width:auto;max-width:65%;object-fit:contain}
 #caption.notice {color:var(--moss);font-weight:700}
 #caption.warn {color:#a13b20;font-weight:700}
 .actions,.tools {width:97%;max-width:536px; margin:0 auto}
@@ -120,6 +122,65 @@ canvas {display:block;width:100%;pointer-events:none}
   min-width:25%;padding:0 5px;line-height:1.15;
 }
 .tools svg {width:23px}
+.tools #mode {color:#904c21;background:#f9e7be;border:1px solid #dfc18a}
+.mix .tools #mode {color:#486343;background:#edf2dd;border-color:#b6c09f}
+.tools button {min-width:0;flex:1}
+#chainTrack {display:flex;align-items:center;justify-content:space-evenly;gap:5px}
+#chainTrack span {
+  display:flex;align-items:center;justify-content:center;flex:1;gap:3px;padding:5px 2px;
+  font-size:clamp(13px,3.5vw,16px);font-weight:600;color:#7d654a;
+  background:#f1e4c959;border:1px solid #ead9bb;border-radius:14px 12px 13px 11px
+}
+#chainTrack .now {color:#7a431d;background:#ffe9b9;border-color:#b77c36}
+#chainTrack i {display:block;width:9px;height:13px;border:1.5px solid #b38a5e;transform:rotate(25deg);border-radius:75% 35% 65% 50%;background:#fffaf0}
+#chainTrack i:last-of-type {margin-right:5px}
+#chainTrack .ripe {background:#799b4e;border-color:#4f743b;box-shadow:inset 2px 1px #b0c570}
+@media(max-width:540px),(max-height:550px){
+  .tools button {flex-direction:column;gap:1px;font-size:14px;padding:0 2px}
+  #chainTrack span {padding:3px 2px}
+  #chainTrack i {width:7px;height:11px}
+}
+@media(max-width:359px),(max-height:405px) {
+  #chainTrack span {gap:2px;font-size:13px}
+  #chainTrack i:last-of-type {margin-right:2px}
+  .tools button {overflow-wrap:anywhere}
+}
+@media(max-height:365px) and (min-aspect-ratio:5/4){
+  #chainTrack i {width:6px;height:10px}
+  .tools button {font-size:13px}
+}
+.recaps {display:grid;gap:9px;margin:14px 0}
+.recaps button {
+  display:grid;grid-template-columns:48px minmax(0,1fr) 24px;
+  text-align:center;padding:8px 7px;color:#905124;font-size:16px;
+  background:#fff4d8;border:1px solid #caa371;border-radius:14px 12px 15px 12px;
+  min-height:60px;
+}
+.recaps button.maxed {background:#f4f5df;border-color:#bec996;color:#547346}
+.recaps button:hover {box-shadow:inset 0 0 0 1px #b38445}
+.recaps span {font-size:24px}
+@media(max-width:359px) {
+  .recaps button {grid-template-columns:39px minmax(0,1fr) 18px;gap:2px;padding:4px 2px;font-size:14px}
+}
+@media(max-height:490px) and (min-aspect-ratio:5/4){
+  .review #content {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+  .review #content small {grid-column:1/-1}
+  .review .recaps {margin:0;gap:4px}
+  .review .recaps button {min-height:46px;padding:1px 3px}
+  .review canvas {max-height:46px;object-fit:contain}
+  .tools button {padding:0}
+  .tools #retry {flex:1.34}
+  .tools #mode {flex:1.15}
+  .mix #order {gap:3px}
+  .mix #caption {min-height:2.5em}
+  .review #content {grid-template-columns:minmax(110px,30%) minmax(0,1fr);grid-template-rows:auto auto}
+  .review #content strong {align-self:end}
+  .review .recaps {grid-column:2;grid-row:1/3}
+  .review #content small {grid-column:1;grid-row:2;align-self:start;font-size:13px}
+  .review #paper {padding-block:4px}
+  .review canvas {max-height:40px}
+  .review #heading {font-size:18px;margin-bottom:3px}
+}
 @media(hover:hover){
   .tools button:hover:not(:disabled), .topline button:hover,#choose:hover,.menu button:hover::before,.secondary:hover,.map button:hover {background:#f8e6c7}
   a:hover {color:var(--honey);text-decoration:underline}
@@ -185,6 +246,7 @@ h2 {font-size:clamp(21px,5vw,27px);margin:0 0 14px}
 @media(max-width:359px) {
   .shell {padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
   #choose {padding:0 6px}
+  #badge {width:min(65%,28dvh)}
   .map {grid-template-columns:repeat(4,1fr)}
   .stats {font-size:14px;padding:0}
   .actions button {font-size:16px}
@@ -255,5 +317,9 @@ h2 {font-size:clamp(21px,5vw,27px);margin:0 0 14px}
   #content {font-size:15px;line-height:1.3}
   #content p {margin:5px auto}
   .map {grid-template-columns:repeat(9,1fr)}
+}
+@media(max-height:346px) and (min-aspect-ratio:5/4){
+  .review #heading {position:absolute;left:40%;right:5%;top:13px}
+  .review .topline a {max-width:38%;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){button,a {transition:none}}

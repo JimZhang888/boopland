@@ -1,9 +1,13 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const { board, directions, step, hint } = window.CandleRoute;
+  const { board, directions, step, hint, outOfOrder } = window.CandleRoute;
   const { svg, defs, star, moon, wax, gate, lantern, candle, icon, spark } = window.CandleArt;
   const levels = window.CandleLevels, chapters = levels.length / 12;
+  const detours = window.CandleDetours;
+  const makeBoard = (n, side) => side
+    ? board(levels[detours[n][0]-1],detours[n])
+    : board(levels[n]);
   const t = (key, values) => BooplandI18n.t('candle-night.' + key, values);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const sheet = $('sheet'), panel = $('content');
@@ -15,20 +19,26 @@
   } catch { /* The game also runs without storage. */ }
   const validLevel = i => Number.isInteger(i) && !!levels[i];
   let index = window.BooplandFeed?.pick(levels.length) ?? (validLevel(saved?.level) ? saved.level : 0);
-  const records = levels.map((level,i) => {
-    const r = saved?.records?.[i];
+  let branch = !window.BooplandFeed && Number.isInteger(saved?.branch) && detours[saved.branch] ? saved.branch : -1;
+  function loadRecord(r, par) {
     return {
       path: typeof r?.path === 'string' && r.path.length < 64 ? r.path : '',
       assisted: !!r?.assisted,
-      best: Number.isInteger(r?.best) && r.best >= level[2] && r.best < 64 ? r.best : 0,
-      star: !!r?.star && r?.best === level[2]
+      best: Number.isInteger(r?.best) && r.best >= par && r.best < 64 ? r.best : 0,
+      star: !!r?.star && r?.best === par
     };
-  });
+  }
+  const records = levels.map((level,i) => loadRecord(saved?.records?.[i],level[2]));
+  const bonus = detours.map((def,i) => loadRecord(saved?.bonus?.[i],def[3]));
+  const inDetour = () => branch >= 0;
+  const activeIndex = () => inDetour() ? branch : index;
+  const finalLevel = () => activeIndex() === (inDetour() ? detours : levels).length-1;
+  let advice = null;
   let puzzle, history, current, record, cells, chapter, face = 1;
   let dialog = '', finishTimer, note = '', values, warn, suggestion = -1;
   let unit = 0;
   function save() {
-    try { store?.setItem(saveKey, JSON.stringify({level:index,records})); }
+    try { store?.setItem(saveKey, JSON.stringify({level:index,records,branch,bonus})); }
     catch { /* Keep the in-memory records if persistence is blocked. */ }
   }
   document.body.insertAdjacentHTML('afterbegin', defs);
@@ -50,23 +60,49 @@
   const posStyle = p => '--x:' + (p % puzzle.width) + ';--y:' + Math.floor(p / puzzle.width);
   const chapterName = n => t('chapters').split('|')[n];
   const levelName = n => t('level',{n:n+1});
+  const activeTitle = () => inDetour()?t('trial',{n:branch+1}):levelName(index);
+  const orderKey = () => puzzle.flag.last ? 'flagLast' : 'flagFirst';
+  const ribbon = n => `<span class="ribbon" aria-hidden="true">${n}</span>`;
+  const flagNumber = () => puzzle.flag.last ? puzzle.lamps : 1;
+  function objective() {
+    const done = current.lit & puzzle.tiles[puzzle.flag.pos].lamp;
+    return `<span class="goal ${done?'met':''}">${ribbon(flagNumber())}${t(orderKey())}${done?'<i>'+icon('check')+'</i>':''}</span>`;
+  }
+  function recoverLabel() {
+    return t('recover',{n:advice.back});
+  }
   function msg(key='', args={}, bad=false) {
     note=key; values=args; warn=bad;
     updateText();
   }
   function updateText() {
     const n = record.path.length;
-    $('number').textContent = levelName(index);
-    $('levels').setAttribute('aria-label', t('levels')+' · '+levelName(index));
+    $('number').textContent = activeTitle();
+    $('levels').setAttribute('aria-label', t('levels')+' · '+activeTitle());
+    const swap = inDetour()?t('main'):t('detours');
+    $('switch').innerHTML = '<i>'+icon(inDetour()?'back':'pennant')+'</i><span>'+swap+'</span>';
+    $('switch').title = swap;
+    $('switch').setAttribute('aria-label',swap);
+    $('legend').hidden = inDetour();
+    $('objective').hidden = !inDetour();
+    if (inDetour()) $('objective').innerHTML = objective()+'<span class="source">'+levelName(detours[branch][0]-1)+'</span>';
     $('moves').textContent = t('steps',{n});
     $('par').textContent = t('par',{n:puzzle.par});
     $('height').textContent = current.h;
     $('count').textContent = counter(current.lit)+' / '+puzzle.lamps;
     $('count').setAttribute('aria-label',t('lights',{n:counter(current.lit),total:puzzle.lamps}));
-    $('note').classList.toggle('warn', !!warn);
-    const guiding = index===0 && ('URDRR'.startsWith(record.path) || 'UDRRR'.startsWith(record.path));
-    const regular = current.h===1 ? 'last' : guiding && n<5 ? ['intro','intro2','intro3','intro4','intro5'][n] : 'play';
-    $('note').textContent = t(note || regular, values);
+    const trapped = !!advice?.back && !atEnd();
+    $('hint').classList.toggle('recovery',trapped);
+    $('hint').querySelector('i').innerHTML = icon(trapped?'rewind':'hint');
+    $('hint').querySelector('span').textContent = trapped ? recoverLabel() : t('hint');
+    $('note').classList.toggle('warn', trapped || !!warn);
+    const guiding = !inDetour() && index===0 && ('URDRR'.startsWith(record.path) || 'UDRRR'.startsWith(record.path));
+    const orderPending = inDetour() && (puzzle.flag.last ? counter(current.lit)<puzzle.lamps-1 : !current.lit);
+    const regular = guiding && n<5 ? ['intro','intro2','intro3','intro4','intro5'][n] : orderPending ? 'flagRule' : 'play';
+    if (trapped && (!warn || note==='last' || note==='tooLow')) {
+      const event = current.h===1 ? 'last' : note==='lit'?'deadLight':note==='grew'?'deadWax':'rewind';
+      $('note').textContent = t(event,{n:advice.back,h:current.h});
+    } else $('note').textContent = t(note || regular, values);
   }
 
   function buildRoad() {
@@ -102,14 +138,18 @@
       const height=preview?.h ?? current.h-1;
       const bad=near && (!preview || !height || (!lit && tile.min>height));
       let label=type==='blank'?t('road'):type==='lamp'?t('need',{n:tile.min}):type==='gate'?t('limit',{n:tile.max}):t(type);
+      const marked=p===puzzle.flag?.pos;
+      if (marked) label+=' · '+t(orderKey());
       if (active) label=t('you',{n:current.h})+' · '+label;
-      if (near) label+=' · '+t('arrival',{n:height})+(bad?' · '+t(!preview?'blocked':!height?'out':'short'):'');
+      if (near) label+=' · '+t('arrival',{n:height})+(bad?' · '+t(!preview?(tile.max?'blocked':'wrongOrder'):!height?'out':'short'):'');
       el.setAttribute('aria-label',label);
       el.className='cell '+type+(near?' near':'')+(active?' active':'')+(bad?' warn':'')+(suggestion===p?' suggest':'');
       if (el.dataset.kind!==type) {
         el.dataset.kind=type;
         el.querySelector('.object')?.remove();
         el.querySelector('.tag')?.remove();
+        el.querySelector('.ribbon')?.remove();
+        if (marked) el.insertAdjacentHTML('beforeend',ribbon(flagNumber()));
         if (type!=='blank') {
           const art=hasWax?wax:tile.max?gate:lantern(lit);
           const tag=hasWax?'+3':tile.max?'≤'+tile.max:lit?'<i>'+icon('check')+'</i>':'≥'+tile.min;
@@ -128,10 +168,13 @@
       '<span'+(i>=current.h?' class="empty"':'')+'></span>').join('');
     updateText();
   }
-  function enter(i, fresh=false) {
+  function enter(i, fresh=false, side=false) {
     clearTimeout(finishTimer);
     dismiss();
-    index=i; puzzle=board(levels[i]); record=records[i];
+    branch=side?i:-1;
+    if (!side) index=i;
+    puzzle=makeBoard(i,side);
+    record=(side?bonus:records)[i];
     history=[puzzle.initial]; current=puzzle.initial;
     if (fresh) {record.path=''; record.assisted=false;}
     face=1;
@@ -146,10 +189,12 @@
       history.push(current=next);
     }
     suggestion=-1; note=''; warn=false;
+    advice=current.lit===puzzle.all ? null : hint(puzzle,history);
     $('fx').replaceChildren();
     buildRoad(); paint(); save();
     if (atEnd()) open(current.h?'won':'lost');
   }
+  function restart() { enter(activeIndex(),true,inDetour()); }
 
   function animate(el,frames,ms) {
     if (motion.matches || !el.animate) return;
@@ -183,11 +228,17 @@
     const tile=puzzle.tiles[dest];
     if (!next) {
       bump(cells[dest]);bump($('pawn'));
-      msg('tooTall',{h:prev.h-1,n:tile.max},true);
+      if (outOfOrder(puzzle,prev,dest)) {
+        bump(cells[puzzle.flag.pos].querySelector('.ribbon'));
+        msg('wrongOrder',{},true);
+      } else msg('tooTall',{h:prev.h-1,n:tile.max},true);
       return;
     }
     if (d%2) face=d===1?1:-1;
     suggestion=-1; history.push(current=next); record.path+=directions[d];
+    // A descendant of a dead end cannot regain a route without rewinding.
+    // Keep the nearest playable prefix even if the player keeps exploring.
+    advice = next.lit===puzzle.all ? null : advice?.back ? {back:advice.back+1} : hint(puzzle,history);
     if (next.lit===puzzle.all) {
       if (!record.best || record.path.length<record.best) record.best=record.path.length;
       if (!record.assisted && record.path.length===puzzle.par) record.star=true;
@@ -201,24 +252,31 @@
     else if (tile.max) msg('passed',{h:next.h,n:tile.max});
     if (atEnd()) finishTimer=setTimeout(()=>open(next.h?'won':'lost'),motion.matches?0:460);
   }
-  function undo() {
+  function undo(count=1) {
     if (history.length<2 || (dialog && dialog!=='lost')) return;
     clearTimeout(finishTimer);dismiss();
-    const old=history.pop();
+    const old=current;
+    history.length-=count;
     current=history[history.length-1];
-    record.path=record.path.slice(0,-1);
+    record.path=record.path.slice(0,-count);
+    const horizontal=record.path.match(/[LR](?=[UD]*$)/);
+    face=horizontal?.[0]==='L'?-1:1;
+    advice=hint(puzzle,history);
     suggestion=-1;note='';warn=false;
-    $('fx').replaceChildren();paint();save();hop(old.pos,current.pos);
+    $('fx').replaceChildren();paint();save();
+    if (count===1) hop(old.pos,current.pos);
+    else animate($('pawn').firstChild,[{scale:'.65',opacity:.3},{scale:'1.1'},{scale:'1',opacity:1}],260);
+    if (!advice?.back) msg('restored',{n:count,a:old.h,b:current.h,c:counter(old.lit),d:counter(current.lit)});
   }
   function suggest() {
     if (dialog || atEnd()) return;
-    const result=hint(puzzle,history);
+    const result=advice;
     if (!result) return;
+    if (result.back) return undo(result.back);
     record.assisted=true; save();
-    suggestion=result.back?-1:puzzle.tiles[current.pos].near[result.dir];
+    suggestion=puzzle.tiles[current.pos].near[result.dir];
     paint();
-    if (result.back) {bump($('undo'));msg('rewind',{n:result.back},true);}
-    else msg('follow',{n:step(puzzle,current,result.dir).h});
+    msg('follow',{n:step(puzzle,current,result.dir).h});
   }
 
   $('road').addEventListener('click', e=>{
@@ -248,10 +306,12 @@
     if (performance.now()<blockClickUntil) e.stopPropagation();
   },true);
 
-  $('restart').onclick=()=>enter(index,true);
-  $('undo').onclick=undo;
+  $('restart').onclick=restart;
+  $('undo').onclick=()=>undo();
   $('hint').onclick=suggest;
-  $('levels').onclick=()=>open('map');
+  const openMap=()=>open(inDetour()?'detours':'map');
+  $('levels').onclick=openMap;
+  $('switch').onclick=()=>inDetour()?enter(index):open('detours');
   $('help').onclick=()=>open('help');
   $('close').onclick=back;
   sheet.addEventListener('cancel',e=>{e.preventDefault(); back();});
@@ -262,13 +322,13 @@
   }
   function back() {
     if (dialog==='lost') undo();
-    else if (dialog==='won') index===levels.length-1?open('map'):advance();
+    else if (dialog==='won') advance();
     else if (atEnd()) open(current.h?'won':'lost');
     else dismiss();
   }
   function advance() {
-    const next=index+1;
-    if (next>=levels.length) open('map'); else enter(next,solved(next));
+    if (finalLevel()) return openMap();
+    select(activeIndex()+1,inDetour());
   }
   function button(id,label,primary=false) {
     return `<button data-do="${id}" class="${primary?'primary':''}">${t(label)}</button>`;
@@ -282,13 +342,13 @@
     focusDefault();
   }
   function focusDefault() {
-    const focus=panel.querySelector('.primary,.current')||panel.querySelector('[data-level]');
+    const focus=panel.querySelector('.primary,.current')||panel.querySelector('[data-level],[data-branch]');
     if (focus) focus.focus({preventScroll:true});
     sheet.scrollTop=0;
   }
   function renderSheet() {
     const won=dialog==='won';
-    $('heading').textContent=t(dialog);
+    $('heading').textContent=t(won && inDetour()?'trialWon':dialog);
     $('close').hidden=won||dialog==='lost';
     const feed=window.BooplandFeed ? '<p class="small">'+BooplandFeed.saveNote+'</p>':'';
     if (dialog==='map') {
@@ -301,21 +361,35 @@
           const n=chapter*12+j, r=records[n];
           return `<button data-level="${n}" class="${n===index?'current':''}" aria-label="${levelName(n)+(r.best?' · '+t('best',{n:r.best}):'')}" title="${t('par',{n:levels[n][2]})}">${n+1}${r.star?'<i>'+svg(star)+'</i>':r.best?'<i>'+icon('check')+'</i>':r.path?'·':''}</button>`;
         }).join('')}</div>
-        <p class="small">${t('medals',{n:medals,total:levels.length})} · ${t('challenge')}</p>${feed}`;
+        <p class="small">${t('medals',{n:medals,total:levels.length})} · ${t('challenge')}</p>
+        <button class="modeLink bare" data-do="detours"><i>${icon('pennant')}</i>${t('detours')} · ${bonus.filter(r=>r.best).length} / ${detours.length}</button>${feed}`;
+    } else if (dialog==='detours') {
+      panel.innerHTML=`
+        <p class="small">${t('variantRule')}</p>
+        <div id="list" class="variants">${detours.map(([source,pos,order,par],n)=>{
+          const r=bonus[n];
+          const name=levelName(source-1)+' · '+t(order==='first'?'flagFirst':'flagLast');
+          return `<button data-branch="${n}" class="${n===branch?'current':''}" aria-label="${t('trial',{n:n+1})} · ${name}" title="${name} · ${t('par',{n:par})}">
+            <b>${n+1}</b><small>${levelName(source-1)}</small>${r.star?'<i>'+svg(star)+'</i>':r.best?'<i>'+icon('check')+'</i>':r.path?'<i>·</i>':''}</button>`;
+        }).join('')}</div>
+        <div class="modeRow"><button class="modeLink bare" data-do="main"><i>${icon('back')}</i>${t('main')}</button>
+        <span>${t('medals',{n:bonus.filter(r=>r.star).length,total:detours.length})}</span></div>${feed}`;
     } else if (dialog==='help') {
       const rules=[['rules',candle(5)],['door',gate],['pickup',wax],['light',lantern(true)]];
       panel.innerHTML=rules.map(([k,art])=>`<p class="rule"><i>${svg(art)}</i>${t(k)}</p>`).join('')+
-        '<p class="small">'+t('controls')+'</p>'+feed+'<div class="row">'+button('retry','retry')+button('resume','resume',true)+'</div>';
+        (inDetour()?objective()+'<p class="small">'+t('flagRule')+'</p>':'')+
+        '<p class="small">'+t('rescueHelp')+'</p><p class="small">'+t('controls')+'</p>'+feed+'<div class="row">'+button('retry','retry')+button('resume','resume',true)+'</div>';
     } else {
       const medal=won && !record.assisted && record.path.length===puzzle.par;
       const msg=won?(medal?'earned':'challenge'):'empty';
       const scene=won ? svg(`<g transform="translate(92 2)">${lantern(true)}</g><g transform="translate(13 0)">${candle(current.h,'joy')}</g>${spark(23,20,1.3)}${spark(107,10)}`,'0 -8 200 110') : svg(candle(0));
       panel.innerHTML=`<div class="result">${scene}</div>
-        <p class="score">${levelName(index)} · ${t('steps',{n:record.path.length})}</p>
+        <p class="score">${activeTitle()} · ${t('steps',{n:record.path.length})}</p>
+        ${inDetour()?objective():''}
         <p>${won?t('par',{n:puzzle.par})+'　'+t('best',{n:record.best}):t('lights',{n:counter(current.lit),total:puzzle.lamps})}</p>
         <p class="record">${won?'<i>'+svg(star)+'</i>':''}${t(msg)}</p>
-        <div class="row">${button('retry','retry')}${won?button('advance',index===levels.length-1?'map':'next',true):button('undo','undo',true)}</div>
-        ${won && index===levels.length-1 ? '' : '<div class="row">'+button('map','levels')+'</div>'}`;
+        <div class="row">${button('retry','retry')}${won?button('advance',finalLevel()?'levels':'next',true):button('undo','undo')}</div>
+        ${won && finalLevel() ? '' : '<div class="row">'+button('map','levels')+(!won && advice?.back?'<button class="primary" data-do="recover">'+recoverLabel()+'</button>':'')+'</div>'}`;
     }
   }
   panel.addEventListener('click',e=>{
@@ -323,13 +397,17 @@
     if (!el) return;
     if (el.dataset.level!=null) {
       const n=+el.dataset.level;
-      enter(n, solved(n));
+      select(n,false);
       return;
     }
+    if (el.dataset.branch!=null) return select(+el.dataset.branch,true);
     switch (el.dataset.do) {
-      case 'retry': enter(index,true); break;
-      case 'advance': index===levels.length-1?open('map'):advance(); break;
-      case 'map': open('map');break;
+      case 'retry': restart(); break;
+      case 'advance': advance(); break;
+      case 'map': openMap();break;
+      case 'detours': open('detours');break;
+      case 'main': inDetour()?enter(index):open('map');break;
+      case 'recover': undo(advice.back);break;
       case 'undo': undo();break;
       case 'resume': dismiss();break;
       case 'prev':case 'nextPage':
@@ -337,11 +415,11 @@
         renderSheet();panel.querySelector('[data-do="'+el.dataset.do+'"]').focus();break;
     }
   });
-  function solved(n) {
-    const b=board(levels[n]);
+  function select(n,side) {
+    const b=makeBoard(n,side);
     let s=b.initial;
-    for (const c of records[n].path) s=s && step(b,s,directions.indexOf(c));
-    return s?.lit===b.all;
+    for (const c of (side?bonus:records)[n].path) s=s && step(b,s,directions.indexOf(c));
+    enter(n,s?.lit===b.all,side);
   }
   // Keyboard and standard pads share the same menu navigation.
   let padFocus=null;
@@ -370,20 +448,20 @@
     next.focus();next.scrollIntoView({block:'nearest'});
   }
   function action(cmd) {
-    if (cmd==='retry') {enter(index,true);return;}
+    if (cmd==='retry') {restart();return;}
     if (dialog) {
       if (typeof cmd==='number') menuDir(cmd);
       if (cmd==='back'||cmd==='help') back();
       if (cmd==='ok') (sheet.contains(document.activeElement) && document.activeElement!==sheet ? document.activeElement : panel.querySelector('.primary'))?.click();
       if (cmd==='undo' && dialog==='lost') undo();
-      if (cmd==='map' && dialog!=='map') open('map');
+      if (cmd==='map') dialog==='map'?open('detours'):dialog==='detours'?open('map'):openMap();
       if (dialog==='map' && (cmd==='prev'||cmd==='nextPage')) panel.querySelector('[data-do="'+cmd+'"]').click();
       return;
     }
     if (typeof cmd==='number') move(cmd);
     else if (cmd==='undo'||cmd==='back') undo();
     else if (cmd==='hint') suggest();
-    else if (cmd==='ok'||cmd==='map') open('map');
+    else if (cmd==='ok'||cmd==='map') openMap();
     else if (cmd==='help') open('help');
   }
   const keys={arrowup:0,w:0,arrowright:1,d:1,arrowdown:2,s:2,arrowleft:3,a:3,
@@ -431,7 +509,7 @@
     paint();
     if (dialog) {renderSheet(); focusDefault();}
   });
-  enter(index);
+  enter(activeIndex(),false,inDetour());
   startPad();
 })();
 

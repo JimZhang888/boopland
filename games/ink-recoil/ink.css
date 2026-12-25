@@ -190,3 +190,60 @@ dialog::backdrop { background:#283e3b5c }
   .rules .sprite { font-size:28px }
   #sheet .muted { font-size:12px }
 }
+
+/* Keep the incoming ink count visible even in the narrow layout. */
+#ink { white-space:nowrap }
+.stats.aiming #ink { font-size:clamp(19px,4vw,24px); font-variant-numeric:tabular-nums }
+.stats.aiming .counter span { display:none }
+.stats.aiming .counter { gap:3px }
+#ink.gain { color:#227557 }
+#ink.low { color:#a44830 }
+#undo.needed { background:#fff1de; color:#ab4a2f; box-shadow:inset 0 0 0 1px #d79670 }
+.sprite.shell { background:url(shell.svg) no-repeat center/contain }
+#choose:not(.voyage) .shell,#choose.voyage svg { display:none }
+#choose.voyage { border-color:#cc9763; color:#804624; background-color:#fff2d4; gap:3px }
+#choose .shell {font-size:1.6em}
+#choose.voyage {padding-inline:7px}
+#notice .shell {font-size:1.85em}
+#result .shell { font-size:.4em; position:absolute; left:calc(50% - 91px); top:18px; transform:rotate(-21deg) }
+#modes { display:grid; grid-template-columns:2fr 3fr; align-items:stretch; gap:5px; margin:14px auto 10px }
+#modes button { background:#f8f8ed; border:1px solid #c2c8ba; font-size:14px; font-weight:600; padding:3px 5px; line-height:1.24; gap:4px }
+#modes .shell,#swap .shell,.voyage-rule .shell { font-size:24px }
+#modes #classic[aria-pressed="true"] { background:#d7ebdb; border-color:#528071 }
+#modes #voyages[aria-pressed="true"] { background:#ffe6b6; border-color:#b6813a; color:#79452b }
+#swap { background:#fff1d4; color:#74411d; border-color:#d6aa68 }
+.voyage-rule { display:flex; gap:6px; justify-content:center; align-items:center }
+@media (min-width:510px) and (max-height:505px) {
+  dialog[data-page="levels"] { max-width:min(94vw,560px) }
+  [data-page="levels"] #sheet { display:grid; grid-template-columns:36% 1fr; gap:4px 15px; align-items:center; padding:12px 20px }
+  [data-page="levels"] #sheet-title { grid-column:1/-1 }
+  [data-page="levels"] #modes { display:flex; flex-direction:column; margin:3px 0; grid-area:2/1/4/2 }
+  [data-page="levels"] #pages { grid-area:2/2; min-width:0 }
+  [data-page="levels"] #grid { grid-area:3/2/5/3; margin:0 }
+  [data-page="levels"] #sheet .medals { grid-area:4/1; gap:3px; font-size:12px }
+  [data-page="levels"] #sheet .muted { grid-column:1/-1 }
+}
+@media (max-width:365px),(max-height:680px) {
+  .stats.aiming #ink { font-size:18px }
+  #modes button {font-size:13px}
+  .stats .counter { gap:2px }
+}
+
+.stats { container-type:inline-size }
+@container (min-width:355px) {
+  .stats.aiming .counter span { display:inline }
+}
+#undo.needed { width:calc(22% - 10px); margin-inline:5px; min-width:44px }
+#swap svg { width:18px; height:18px }
+@media (min-width:510px) and (max-height:410px) {
+  dialog:is([data-page="win"],[data-page="miss"],[data-page="lost"],[data-page="pause"]) { max-width:min(94vw,620px) }
+  :is([data-page="win"],[data-page="miss"],[data-page="lost"],[data-page="pause"]) #sheet {
+    display:grid; grid-template-columns:1fr 1fr; column-gap:10px;
+    align-items:center; padding:16px 12px;
+  }
+  :is([data-page="win"],[data-page="miss"],[data-page="lost"],[data-page="pause"]) #sheet-title { margin:4px }
+  :is([data-page="win"],[data-page="miss"],[data-page="lost"],[data-page="pause"]) .actions { grid-area:1/2/7/3; margin:0; gap:9px }
+  dialog[data-page="pause"] #sheet { grid-template-columns:41% 1fr; padding-right:52px }
+  [data-page="pause"] #sheet p { margin:2px auto; line-height:1.3 }
+  [data-page="pause"] .pair :is(button,a) { font-size:13px; padding:2px }
+}

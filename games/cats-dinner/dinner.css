@@ -72,7 +72,7 @@ h1:lang(zh) {letter-spacing:.055em; font-size:clamp(31px,5.6vh,50px);margin-righ
   container-type:size;
 }
 #mat {
-  position:relative; width:min(100cqw,100cqh); aspect-ratio:1;
+  position:relative; width:min(100cqw,100cqh);max-width:min(100cqw,100cqh); aspect-ratio:1;
   border-radius:6.5% 6% 6.2% 6%; background:#a5bc9c;
   box-shadow:0 3px 0 #889a7c,0 7px 13px #845a3021,inset 0 0 0 1.4px #6f8669, inset 0 0 18px #7f9d7a91;
 }
@@ -156,7 +156,7 @@ dialog {
 }
 dialog[open] {animation:appear .24s ease-out}
 dialog::backdrop {background:#413f2f50; backdrop-filter:blur(2px)}
-#card {display:grid; gap:14px; text-align:center; padding:25px 20px 18px}
+#card {display:grid; grid-template-columns:minmax(0,1fr); gap:14px; text-align:center; padding:25px 20px 18px}
 #card h2 {font:bold 26px/1.2 var(--title);padding-inline:29px;color:#524432}
 #card h2:lang(zh) {font-size:30px}
 #card p {text-wrap:balance}
@@ -265,6 +265,52 @@ dialog::backdrop {background:#413f2f50; backdrop-filter:blur(2px)}
   .rules {gap:4px}
   .rules svg {width:38px}
   #card small {font-size:12px}
+}
+/* The star identifies the one tin moved between the two meals. */
+#mode {min-height:44px; padding:0 10px; color:#805232; background:#fff1cb; border:1px solid #c99958; gap:4px; border-radius:18px 14px 17px 15px; white-space:nowrap}
+#mode:hover {background:#fce5ad}
+.pairs #mode {background:#edf1de; border-color:#9da785; color:#4a684a}
+.pairs #mode svg {display:none}
+.pairs h1:lang(zh) {margin-right:0}
+.pairs #mat {background:#dfb87d;box-shadow:0 3px #bd9057,0 7px 13px #845a3021,inset 0 0 0 1.4px #9b7349}
+.pairs #levels {color:#88522a}
+#paging[hidden] {display:none}
+button.toggle {color:#81502b; font-size:15px; margin:-5px auto; padding:0 16px; border-radius:20px; background:#f7ebce}
+.tin b,.sleep b,.count {pointer-events:none}
+.piece .star {background:#ffdc77; font-family:Georgia,serif; line-height:1; color:#8e521e; border-color:#ac6a2f; font-size:clamp(12px,calc(var(--mat)/var(--n)*.18),23px)}
+.former {position:absolute; inset:24%;border:2px dashed #d9b57c; color:#cb9f5b; border-radius:50%; align-items:center;justify-content:center;font-size:calc(var(--mat)/var(--n)*.28)}
+.count {position:absolute;z-index:1;left:3%;top:3%;display:grid;place-items:center;min-width:1.36em;height:1.36em;padding-inline:.18em;font:700 clamp(12px,calc(var(--mat)/var(--n)*.205),24px)/1 "Segoe UI",sans-serif;color:#fffefa;background:#42755c;border:1px solid #fff5d7;box-shadow:0 1px 2px #47362442;border-radius:1em}
+.bad .count {background:#b95439}
+.changed .count {animation:pop .44s ease-out}
+.recap {display:flex;gap:9px;justify-content:center;align-items:center;color:var(--leaf)}
+.mini {width:min(calc(50% - 22px),135px);min-width:0;aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--cols),1fr);border:1px solid #c8ab7f;gap:1px;background:#dfcfb4;border-radius:10px;overflow:hidden}
+.mini i {background:#fffbec;position:relative}
+.mini em {position:absolute;inset:6%;display:grid;place-items:center;background:#60856c;border-radius:50%;font:700 clamp(13px,3.6vw,17px)/1 "Segoe UI",sans-serif;color:white}
+.mini .gold {background:#f8cf67;color:#744825}
+@media(max-width:530px), (min-aspect-ratio:23/20) {
+  header .back:not(:lang(zh)) span {display:none}
+}
+@media(max-width:355px), (min-aspect-ratio:23/20) and (max-width:950px), (min-aspect-ratio:23/20) and (max-height:500px) {
+  header {gap:6px}
+  header .back span {display:none}
+  #mode {padding-inline:7px;font-size:14px}
+  .pairs #levels {font-size:14px}
+  #mode svg {width:17px}
+}
+@media (min-aspect-ratio:23/20) and (max-width:640px) {
+  #mode svg {display:none}
+  #mode {font-size:13px}
+  header {gap:4px}
+}
+@media(max-height:540px) {
+  .mini {width:min(27vh,96px)}
+  .mini em {font-size:12px}
+  #card:has(.recap) {gap:5px;padding-block:7px}
+  #card .toggle {position:absolute;top:5px;left:6px;font-size:12px;padding:0 6px;margin:0}
+  #card:has(.toggle) #dialog-title {padding-inline:78px;font-size:20px}
+}
+@media(max-width:355px) {
+  #card:has(.recap) #dialog-title {font-size:22px}
 }
 @keyframes blink {0%,39%,42%,93%,96%,100%{transform:scaleY(1)}40.5%,94.5%{transform:scaleY(.08)}}
 @keyframes prick {0%,12%,22%,100%{transform:rotate(0)}14%,18%{transform:rotate(-11deg)}16%{transform:rotate(4deg)}}
