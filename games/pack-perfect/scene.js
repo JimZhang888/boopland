@@ -95,6 +95,7 @@ const TravelScene=(()=>{
       }
       c.drawImage(r.finish(fast,focus<0?0:focus+2),0,0,W,H);
       if(this.flat&&h>1&&!lid&&focus<0&&placed.length&&!fall)this.heights(placed);
+      if(!this.flat&&L.pickup.length&&!lid&&!fall)this.pickupLabels(placed,focus);
       if(selected)this.guide(selected,shape,lift,cover);
       if(focus>=0){
         const p=placed.find(x=>x.id===focus);
@@ -111,6 +112,29 @@ const TravelScene=(()=>{
           const [x,y]=this.project(p.x+s.w*.5,p.y+s.d*.5,p.z+s.h*.75);
           this.chevron(x,y,'#285b42',-1);
         }
+      }
+    }
+    pickupLabels(placed,focus){
+      const c=this.ctx,k=this.unit,r=clamp(.14*k,7,12);
+      // Match the numbered tray card to the visible part of a packed item.
+      // Skip hidden surfaces, especially when two models share a silhouette.
+      for(const p of placed){
+        const a=this.L.items[p.id];
+        if(!a.rank||focus>=0&&focus!==p.id)continue;
+        const choices=[];
+        for(const [x,y,z] of a.shapes[p.r].cells){
+          const [u,v]=this.project(p.x+x+.5,p.y+y+.5,p.z+z+.64);
+          const fits=[[0,0],[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dy])=>
+            this.hit(u+r*dx,v+r*dy)===p.id+2);
+          if(fits)choices.push([u,v]);
+        }
+        if(!choices.length)continue;
+        const [u,v]=choices.sort((x,y)=>x[1]-y[1])[0];
+        c.save();c.fillStyle='#844569';c.lineWidth=1.5;c.strokeStyle='#fff7dc';
+        c.beginPath();c.arc(u,v,r,0,2*Math.PI);c.fill();c.stroke();
+        c.font='bold '+Math.round(1.35*r)+'px "Segoe UI",sans-serif';
+        c.fillStyle='white';c.textAlign='center';c.textBaseline='middle';
+        c.fillText(a.rank,u,v);c.restore();
       }
     }
     heights(placed){

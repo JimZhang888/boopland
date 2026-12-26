@@ -10,6 +10,33 @@
       names.forEach((key,j)=>messages[l][key]=values[j]);
     }
   }
+  group('blocks master regular badge pickup order suggest',
+    '积木塔|大师挑战|普通关|第 {n} 件取出|装好后须先按 {seq} 取出|挡住了先取的物品，换个位置|试试先放这件，自己选方向和位置',
+    'Block tower|Expert|Classic|Unpack #{n}|Pack so {seq} can come out first.|This blocks an earlier pickup.|Try this item next. Choose its angle and spot.',
+    '積み木|達人編|通常編|{n} 番目に取り出す|最初に {seq} の順に取り出そう|先に出す荷物がふさがれます|次はこの品。向きと場所を考えよう',
+    '블록 탑|고급|기본|{n}번째로 꺼내기|다른 짐보다 {seq} 순서로 먼저 꺼내요.|먼저 꺼낼 물건을 가려요.|이 물건의 방향과 자리를 찾아보세요.',
+    'Tour de cubes|Expert|Classique|À sortir en position {n}|Sortez {seq} avant le reste.|Un objet à sortir avant est bloqué.|Essayez cet objet. À vous de trouver sa place.',
+    'Bauklötze|Profi|Klassisch|Als Nr. {n} herausnehmen|Zuerst {seq} herausnehmen.|Ein früher benötigtes Teil wäre blockiert.|Versuche dieses Teil. Finde Lage und Platz.',
+    'Torre de cubos|Experto|Clásico|Sacar en posición {n}|Saca {seq} antes que el resto.|Bloqueas algo que debe salir antes.|Prueba con esto. Elige el giro y el lugar.',
+    'Torre de blocos|Mestre|Clássico|Retirar na posição {n}|Retire {seq} antes dos demais.|Isso bloqueia um item que sai antes.|Tente este item. Escolha a posição e o giro.');
+  group('masterHelp',
+    '大师挑战中，清单上的号码表示取出顺序。合盖后要能先取 1，再取 2，依此类推，全程不挪动无编号物品。提示只推荐下一件，朝向和落点由你决定。',
+    'In Expert trips, numbers mark the unpacking order. You must be able to lift out 1, then 2 and so on without moving any unnumbered item. Hints only suggest the next item.',
+    '達人編の番号は取り出す順番です。番号のない物を動かさずに、1、2 の順に上から取り出せるように詰めます。ヒントは次の品だけです。',
+    '고급에서는 번호가 꺼내는 순서예요. 번호 없는 짐을 옮기지 않고 1번부터 차례로 꺼낼 수 있게 담으세요. 힌트는 다음 물건만 알려 줘요.',
+    'En mode expert, prévoyez de sortir le 1, puis le 2 et ainsi de suite, sans déplacer les objets sans numéro. Un indice suggère seulement le prochain objet.',
+    'Im Profimodus musst du zuerst 1, dann 2 und so weiter herausheben können, ohne Teile ohne Nummer zu bewegen. Tipps nennen nur das nächste Teil.',
+    'En modo experto debes poder sacar el 1, luego el 2 y así sucesivamente sin mover nada sin número. La pista solo indica el siguiente objeto.',
+    'No modo mestre, arrume tudo para retirar o 1, depois o 2 e assim por diante sem mover os itens sem número. A dica indica apenas o próximo item.');
+  group('l16 l17 l18 l19 l20 l21 l22 l23',
+    '清晨出发|中转车站|山间驿站|木槌工坊|三层营地|高原来信|狭谷穿行|远征终章',
+    'Early start|In transit|Hill lodge|Twin tools|High camp|Highlands|The pass|Expedition',
+    '朝の出発|乗り継ぎ|山の宿|木づち工房|三段の野営|高原の便り|狭い峠|遠征の果て',
+    '아침 출발|환승역|산장|망치 공방|세 층 캠프|고원 편지|좁은 고개|마지막 원정',
+    'Départ tôt|Escale|Refuge|Outils|Camp haut|Plateau|Le col|Expédition',
+    'Frühstart|Umstieg|Berghütte|Werkzeug|Hochlager|Hochland|Engpass|Expedition',
+    'Madrugada|Escala|Refugio|Taller|Alturas|Meseta|El paso|Expedición',
+    'Partida cedo|Conexão|Abrigo|Oficina|Altitude|Planalto|Travessia|Expedição');
   group('title levels list view home undo reset hint help sound mute cancel canvas',
     '立体装箱大师|选择行程|装箱清单|俯视|复原视角|撤销|重来|提示|怎么玩|开启音效|关闭音效|取消|旅行箱。拖动空白处环视，点格子移动物品。',
     'Pack Perfect|Choose a trip|Packing list|Top view|Reset view|Undo|Restart|Hint|How to play|Turn sound on|Mute|Cancel|Suitcase. Drag empty space to look around. Tap a square to move.',

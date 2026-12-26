@@ -30,6 +30,7 @@ const Packing = (() => {
     roll:brick(3,1,1), pencils:brick(3,1,1), bag:brick(2,1,2), book:brick(2,2,1),
     lunch:brick(2,2,1), lamp:brick(1,1,2), boot:[[0,0,0],[0,1,0],[0,0,1]],
     pillow:brick(3,2,1).filter(([x,y])=>x!==1||!y),
+    blocks:[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],
     mallet:[[0,0,0],[1,0,0],[2,0,0],[1,1,0]]
   };
   const dims = cells => [0,1,2].map(i=>Math.max(...cells.map(c=>c[i]))+1);
@@ -44,7 +45,21 @@ const Packing = (() => {
       return {r,m,w,d,h,cells,foot,stamp:cells.map(c=>c.join('')).sort().join('-')};
     });
   }
-  // ^ must remain upright, ! needs a clear column above. Each puzzle fills its case exactly.
+  // ^ upright, ! fragile, 1–4 first items to unpack in that order.
+  // Only an earlier pickup may sit on a numbered item.
+  const firstMaster=16;
+  const priority=item=>item?.rank||Infinity;
+  function level([size,keys,preset=0],index){
+    const [w,d,h]=size.split('').map(Number);
+    const items=keys.split(' ').map((k,id)=>{
+      const key=k.replace(/[!^0-9]/g,'');
+      return {key,id,up:k.includes('^'),soft:k.includes('!'),rank:Number(k.match(/\d/)?.[0]||0),shapes:shapes[key]};
+    });
+    if(items.reduce((v,a)=>v+pieces[a.key].length,0)!==w*d*h) throw Error('Volume '+index);
+    const pickup=items.filter(a=>a.rank).sort((a,b)=>a.rank-b.rank);
+    if(pickup.some((a,i)=>a.rank!==i+1))throw Error('Order '+index);
+    return {w,d,h,items,index,preset,pickup};
+  }
   const levels = [
     ['421','book bear camera cake',2],
     ['421','roll flask camera bear'],
@@ -61,16 +76,16 @@ const Packing = (() => {
     ['432','bag mallet pillow roll boot lamp^ camera! cake^!'],
     ['333','flask^ bag boot mallet book lunch roll camera! bear'],
     ['423','boot boot mallet roll pillow flask^ camera! cake^! bear'],
-    ['333','mallet book lamp^ flask^ bag pillow pencils camera! cake^!']
-  ].map(([size,keys,preset=0],index)=>{
-    const [w,d,h]=size.split('').map(Number);
-    const items=keys.split(' ').map((k,id)=>{
-      const key=k.replace(/[!^]/g,'');
-      return {key,id,up:k.includes('^'),soft:k.includes('!'),shapes:shapes[key]};
-    });
-    if(items.reduce((v,a)=>v+pieces[a.key].length,0)!==w*d*h) throw Error('Volume '+index);
-    return {w,d,h,items,index,preset};
-  });
+    ['333','mallet book lamp^ flask^ bag pillow pencils camera! cake^!'],
+    ['332','blocks2 boot1 mallet lamp^ flask^ roll'],
+    ['432','blocks3 mallet2 lamp^ book pillow1 boot camera!'],
+    ['432','blocks blocks2 lamp^ flask^ book roll3 boot1 camera!'],
+    ['432','book lunch mallet2 mallet3 pillow1 roll'],
+    ['333','boot mallet2 pillow4 lamp^ flask^ lunch3 book1 pencils'],
+    ['333','blocks blocks4 book boot2 pillow1 mallet3 roll'],
+    ['423','blocks2 pillow1 pillow mallet4 roll3 pencils'],
+    ['433','blocks4 blocks3 mallet book^ lunch^ pillow1 pillow2 roll pencils']
+  ].map(level);
 
   function board(L,placed) {
     const map=Array(L.w*L.d*L.h).fill(-1);
@@ -96,6 +111,11 @@ const Packing = (() => {
         const col=x+u+(y+v)*L.w;
         return L.items[b.map[col+(b.top[col]-1)*L.w*L.d]]?.soft;
       })) error='crush';
+      else if(L.pickup.length&&foot.some(([u,v])=>{
+        const col=x+u+(y+v)*L.w;
+        const base=L.items[b.map[col+(b.top[col]-1)*L.w*L.d]];
+        return priority(base)<priority(item);
+      })) error='order';
       else if(z+h>L.h) error='high';
       else if(heights.some(a=>a!==z)) error='support';
       else if(item.soft && z+h<L.h) error='fragile';
@@ -139,7 +159,11 @@ const Packing = (() => {
         if((item.up&&m[8]!==1)||used.has(stamp)) continue;
         used.add(stamp);
         for(let z=0;z<=L.h-h;z++) for(let y=0;y<=L.d-d;y++) for(let x=0;x<=L.w-w;x++){
-          if(item.soft&&z+h!==L.h) continue;
+          if((item.soft||item.rank===1)&&z+h!==L.h) continue;
+          // Nothing can cover the first pickup, so every column it
+          // touches must reach the lid.
+          if(item.rank===1&&cells.some(([u,v,t])=>z+t<L.h-1&&
+            !cells.some(([i,j,k])=>i===u&&j===v&&k===t+1)))continue;
           const indices=cells.map(([u,v,t])=>x+u+L.w*(y+v+(z+t)*L.d));
           indices.push(volume+item.id);
           const row={p:{id:item.id,x,y,z,r},indices};
@@ -154,6 +178,18 @@ const Packing = (() => {
     const groups=catalogue(L), b=board(L,placed);
     const occupied=b.map.map(v=>v!==-1).concat(L.items.map(a=>placed.some(p=>p.id===a.id)));
     const selected=[];
+    const layer=L.w*L.d,owner=b.map.slice();
+    function conflicts(row){
+      if(row.indices.some(n=>occupied[n]))return true;
+      if(!L.pickup.length)return false;
+      const rank=priority(L.items[row.p.id]);
+      for(let j=0;j<row.indices.length-1;j++){
+        const i=row.indices[j],lo=owner[i-layer],hi=owner[i+layer];
+        if(lo>=0&&priority(L.items[lo])<rank)return true;
+        if(hi>=0&&priority(L.items[hi])>rank)return true;
+      }
+      return false;
+    }
     function assemble(){
       const left=selected.slice(), out=[];
       while(left.length){
@@ -174,7 +210,7 @@ const Packing = (() => {
         if(occupied[i]) continue;
         const rows=[];
         for(const row of groups[i]){
-          if(!row.indices.some(n=>occupied[n])) rows.push(row);
+          if(!conflicts(row))rows.push(row);
           if(best&&rows.length>=best.length) break;
         }
         if(!rows.length) return null;
@@ -182,11 +218,11 @@ const Packing = (() => {
       }
       if(!best) return assemble();
       for(const row of best){
-        for(const n of row.indices) occupied[n]=true;
+        for(const n of row.indices){occupied[n]=true;if(n<owner.length)owner[n]=row.p.id}
         selected.push(row.p);
         const path=find();
         if(path) return path;
-        for(const n of row.indices) occupied[n]=false;
+        for(const n of row.indices){occupied[n]=false;if(n<owner.length)owner[n]=-1}
         selected.pop();
         if(limit<0) break;
       }
@@ -194,6 +230,6 @@ const Packing = (() => {
     }
     return find();
   }
-  return {levels,rotations,unit,transform,mul,rotate,turn,drop,board,valid,blocked,solve,clean};
+  return {levels,firstMaster,rotations,unit,transform,mul,rotate,turn,drop,board,valid,blocked,solve,clean};
 })();
 if(typeof module!=='undefined') module.exports=Packing;

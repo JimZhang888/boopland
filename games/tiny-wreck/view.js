@@ -90,7 +90,7 @@
     const c=canvas.getContext('2d'),{path,oval,rect,wash,paint}=tools(c);
     let width=0,height=0,dpr=1,scale=1,ox=0,oy=0,eye,right,down,base=[],floorSize=0;
     let ghosts=[],dust=[],wave=[],shake=0,world,pan=null;
-    const camera={yaw:27,pitch:23,hover:-1,hint:-1,cover:null};
+    const camera={yaw:27,pitch:23,hover:-1,hint:-1,cover:null,overhead:false,selected:new Set()};
     const shadow=document.createElement('canvas'),shade=shadow.getContext('2d');
     function resize(w,h,ratio) {
       width=w;height=h;dpr=ratio;
@@ -102,8 +102,8 @@
     }
     function reset(w,keep=false) {
       base=w.blocks.filter(b=>!b.out).flatMap(vertices);
-      if(w.mat){
-        const [x,z,s,d]=w.mat;
+      const mats=w.mat?[w.mat]:w.blocks.filter(b=>b.pad).map(b=>b.pad);
+      for(const [x,z,s,d] of mats){
         for(const a of [-1,1])for(const b of [-1,1])base.push([x+a*s/2,0,z+b*d/2]);
       }
       floorSize=Math.max(2.8,Math.min(5.5,Math.max(...base.map(p=>Math.hypot(p[0],p[2])))+.74));
@@ -116,12 +116,12 @@
     }
     function project(p) {return [ox+dot(p,right)*scale,oy+dot(p,down)*scale]}
     function fit(w,delta) {
-      const a=camera.yaw*rad,e=camera.pitch*rad;
+      const a=camera.yaw*rad,e=(camera.overhead?90:camera.pitch)*rad;
       eye=[Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)];
       right=[Math.cos(a),0,-Math.sin(a)];down=cross(right,eye);
       const extent=[...base];
       for(const b of w.blocks)if(!b.out)extent.push(...vertices(b));
-      if(!camera.cover)for(const g of ghosts)extent.push(add([...g.b.p],g.dir,.8));
+      // Ejected ghosts fade past the stage; their disappearance must not move aim.
       const u=extent.map(p=>dot(p,right)),v=extent.map(p=>dot(p,down));
       const l=Math.min(...u),r=Math.max(...u),t=Math.min(...v),b=Math.max(...v);
       const k=Math.min(width/(r-l+1.75),height/(b-t+1.42),180);
@@ -143,6 +143,19 @@
       c.transform((q[0]-p[0])/img.width,(q[1]-p[1])/img.width,
         (r[0]-p[0])/img.height,(r[1]-p[1])/img.height,p[0],p[1]);
       c.drawImage(img,0,0);
+      c.restore();
+    }
+    const pigments=['#ad512c','#356581','#764e79','#547240'];
+    function badge(x,y,n,lit=false,valid=false,size=.27) {
+      const r=clamp(scale*size,9.5,17),col=valid?'#497449':pigments[(n-1)%4];
+      c.save();c.translate(x,y);
+      oval(.5,1.8,r+1,r+1,'#63462155');
+      oval(0,0,r,r,col,lit?'#fdb735':'#fff6dc',lit?3:1.7);
+      if(valid)path([[-r*.45,0],[-r*.1,r*.35],[r*.48,-r*.36]],'#fffcec',2.5);
+      else{
+        c.font='bold '+Math.round(r*1.32)+'px "Segoe UI",sans-serif';
+        c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff8e9';c.fillText(n,0,.5);
+      }
       c.restore();
     }
     function ground(w) {
@@ -180,11 +193,17 @@
         c.restore();
       }
       c.save();c.transform(x[0]-ox,x[1]-oy,z[0]-ox,z[1]-oy,ox,oy);
-      if(w.mat){
-        const [x,z,a,b]=w.mat;
+      const mats=w.mat?[{pad:w.mat}]:w.blocks.filter(b=>b.pad);
+      for(const target of mats){
+        const [x,z,a,b]=target.pad;
         rect(x-a/2+.03,z-b/2+.09,a,b,.2,'#67573241');
         rect(x-a/2,z-b/2,a,b,.2,null,'#55794a',.045);
         c.save();c.clip();c.drawImage(mip(surface('mat',a,b),a*scale*dpr,b*scale*dpr),x-a/2,z-b/2,a,b);c.restore();
+        if(target.mark){
+          const color=pigments[target.mark-1];
+          rect(x-a/2,z-b/2,a,b,.16,null,color,.053);
+          if(w.hit.includes(target.id))rect(x-a/2,z-b/2,a,b,.16,'#5e895950');
+        }
       }
       for(const b of w.blocks)if(b.kind==='vase') {
         oval(b.p[0],b.p[2],.77,.77,'#b3cfd843','#6394a899',.022);
@@ -298,6 +317,51 @@
       path([[r*.04,-r*.28],[r*.32,0],[r*.04,r*.28]],'#bd6126',3);
       c.restore();
     }
+    // The plan hides the walls, retaining each support's real footprint.
+    // Project in the same yaw so the player can identify it in both views.
+    function blueprint(w,blocks) {
+      c.save();
+      c.setLineDash([4,3]);
+      for(const b of blocks)if(['arch','stone','lime'].includes(b.kind)){
+        polygon(hull(vertices(b).map(project)));
+        paint('#9cb8af29','#6a8c87be',1.1);
+      }
+      c.setLineDash([]);
+      const solid=blocks.filter(b=>b.kind==='wood');
+      for(const b of blocks)if(b.kind==='vase'){
+        const [x,y]=project(b.p);
+        oval(x,y,.47*scale,.47*scale,'#fff5d8','#557c87',1.2);
+        jar(c,x,y+.48*scale,scale*.79);
+      }
+      for(const b of solid){
+        const active=camera.selected.has(b.id);
+        renderBlock(b,active||camera.hover===b.id||camera.hint===b.id);
+        const [x,y]=project(b.p);
+        const r=clamp(scale*.18,3,9);
+        if(active)badge(x,y,1,true,true);
+        else for(const s of [-1,1]){
+          const line=[[x+r*.32*s,y-r*.71],[x+r*s,y],[x+r*.32*s,y+r*.71]];
+          path(line,'#a2522d',r*.6);path(line,'#fff4ce',r*.36);
+        }
+      }
+      for(const b of blocks)if(b.mark&&!w.hit.includes(b.id)){
+        const [x,y]=project(b.p);
+        // Offset a tag which would otherwise cover a post on the floor below.
+        let px=x,py=y;
+        if(pick(x,y)>=0){
+          for(let i=0;i<12;i++){
+            const q=x+Math.sin(i*Math.PI/6)*scale*.86,h=y-Math.cos(i*Math.PI/6)*scale*.86;
+            if(pick(q,h)<0){px=q;py=h;break}
+          }
+          path([[x,y],[px,py]],'#8c4e37',1.6);
+        }
+        const r=clamp(scale*.36,12,21);
+        rect(px-r,py-r,2*r,2*r,4,'#e47e50','#a75c37',1.25);
+        badge(px,py,b.mark,w.ordered&&b.mark===w.hit.length+1,false,.235);
+      }
+      if(camera.hint>=0)ring(w.blocks[camera.hint]);
+      c.restore();
+    }
     function draw(w,delta=0) {
       world=w;
       c.clearRect(0,0,width,height);
@@ -306,8 +370,22 @@
       if(shake>0)c.translate(Math.sin(shake*2)*shake,Math.cos(shake*3)*shake*.68);
       ground(w);
       const blocks=order(w.blocks.filter(b=>!b.out),eye,right,down);
-      shadows(blocks);
-      for(const b of blocks)renderBlock(b,b.id===camera.hover||b.id===camera.hint);
+      if(!camera.overhead)shadows(blocks);
+      for(const b of blocks)if(b.pad){
+        const [x,z]=b.pad;
+        badge(...project([x,0,z]),b.mark,false,w.hit.includes(b.id),.29);
+      }
+      if(camera.overhead){blueprint(w,blocks);c.restore();return}
+      for(const b of blocks) {
+        const selected=camera.selected.has(b.id);
+        renderBlock(b,selected||b.id===camera.hover||b.id===camera.hint);
+        if(selected)badge(...project(b.p),1,true,true);
+        if(b.mark){
+          const [x,y]=project(b.p);
+          const hit=w.hit.includes(b.id);
+          badge(x+scale*b.r[0]*.81,y+scale*b.r[1]*.21,b.mark,w.ordered&&!hit&&b.mark===w.hit.length+1,hit);
+        }
+      }
       for(const g of ghosts){
         c.save();c.globalAlpha=camera.cover?1:clamp(2.9-2.9*g.age/g.life,0,1);
         const a=g.age/g.life, p=add([...g.b.p],g.dir,a);
@@ -345,7 +423,7 @@
     function pick(x,y) {
       const p=plus(mul(right,(x-ox)/scale),mul(down,(y-oy)/scale));
       let front=-Infinity,id=-1;
-      for(const b of world.blocks)if(!b.out){
+      for(const b of world.blocks)if(!b.out&&(!camera.overhead||b.kind==='wood')){
         const near=depth(b,p,eye);
         if(near>front){front=near;id=b.id}
       }
@@ -358,7 +436,7 @@
         ghosts.push({age:0,life:reduced?.15:.42,b,dir:add(mul(right,(reduced?.36:2.24)*dir),eye,.44),spin:-.58*dir});
       }
       if(!reduced&&kind==='thud'&&force>3.6)shake=Math.min(3.5,force*.51);
-      if(breaking||hit)wave.push({age:0,life:.62,p:[...p],color:hit?'#dfa238':'#5585a9'});
+      if(breaking||hit||kind==='fault')wave.push({age:0,life:.62,p:[...p],color:hit?'#dfa238':breaking?'#5585a9':'#bd4025'});
       if(reduced)return;
       const count=breaking?26:woody?17:hit?9:Math.min(9,force*1.4);
       for(let i=0;i<count;i++){

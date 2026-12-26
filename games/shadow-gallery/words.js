@@ -61,5 +61,35 @@
     'Arraste ou use as setas do teclado|Arraste para os lados para encaixar a sombra|Arraste em qualquer direção para seguir o contorno|Gire a peça para encaixar as duas sombras|Gire a peça e ajuste a luz para encaixar as duas sombras',
     'Quase lá · {dir}|Solte para colecionar|Encaixe {score}|Na coleção · {name}|Coleção solar completa!|Coleção lunar completa!|Escolha uma peça e encaixe a sombra para dar cor a ela.|Cada peça que você coleta ao sol libera um ângulo ao luar.|Concluído · {name}|Só nesta sessão',
     'Arraste para os lados para girar. A partir da peça 3, incline também para cima ou para baixo. Toque ou segure as setas para ajustar. As setas do teclado também funcionam.|Preencha o contorno com a sombra. A partir da peça 7, encaixe as duas sombras ao mesmo tempo. A partir da 9, ajuste também a luz.|Alcance {need}% em cada parede e solte. Toque na lâmpada para ativar ou desativar as dicas de direção contínuas.|Escolha uma peça da coleção. Cada acerto ao sol libera um desafio de maior precisão ao luar.');
+  function additions(code,rooms,names,guidance) {
+    const out=texts[code];
+    rooms.split('|').forEach((name,i)=>out['room'+i]=name);
+    names.split('|').forEach((name,i)=>out['work'+(i+12)]=name);
+    [out.rightWall,out.leftWall,out.opposed]=guidance.split('|');
+  }
+  additions('zh-CN','初遇|小小工坊|自然万物',
+    '风车磨坊|闪光相机|潜水艇|星环仪|折臂台灯|沙漏|直升机|留声机|悬索桥|洒水壶|小火箭|布谷钟|蘑菇伞|蜜蜂|小螃蟹|猫头鹰|神仙鱼|仙人掌|围巾企鹅|蝴蝶|顶球海豹|长颈龙|松鼠与橡果|小飞龙',
+    '先转准左影，再调灯对准右影|先转准右影，再调灯对准左影|两灯反向转动，调灯时留意两道影子');
+  additions('en','First light|Workshop|Nature',
+    'Windmill|Flash Camera|Submarine|Ringed Planet|Desk Lamp|Hourglass|Helicopter|Gramophone|Suspension Bridge|Watering Can|Rocket|Cuckoo Clock|Toadstools|Honeybee|Crab|Owl|Angelfish|Cactus|Cozy Penguin|Butterfly|Balancing Seal|Longneck|Squirrel & Acorn|Baby Dragon',
+    'Turn to match the left shadow, then adjust the lamp for the right|Turn to match the right shadow, then adjust the lamp for the left|The lamps tilt in opposite directions. Match both shadows.');
+  additions('ja','はじまり|小さな工房|自然の世界',
+    '風車小屋|カメラ|潜水艦|環のある星|卓上ランプ|砂時計|ヘリコプター|蓄音機|つり橋|じょうろ|ロケット|鳩時計|きのこの傘|ミツバチ|カニ|フクロウ|エンゼルフィッシュ|サボテン|ペンギン|チョウ|玉乗せアザラシ|首長竜|リスと木の実|小さな竜',
+    '左の影を合わせてから、光で右の影を調整しよう|右の影を合わせてから、光で左の影を調整しよう|光が逆向きに動くよ。両方の影を合わせよう');
+  additions('ko','첫 만남|작은 공방|자연',
+    '풍차|플래시 카메라|잠수함|고리 행성|책상 램프|모래시계|헬리콥터|축음기|현수교|물뿌리개|로켓|뻐꾸기시계|버섯|꿀벌|꼬마 게|부엉이|엔젤피시|선인장|목도리 펭귄|나비|공을 든 물범|긴목 공룡|다람쥐와 도토리|아기 용',
+    '왼쪽부터 맞춘 뒤 조명으로 오른쪽을 맞추세요|오른쪽부터 맞춘 뒤 조명으로 왼쪽을 맞추세요|두 조명이 반대로 움직여요. 양쪽을 맞추세요');
+  additions('fr','Découverte|Atelier|Nature',
+    'Moulin à vent|Appareil photo|Sous-marin|Planète à anneaux|Lampe de bureau|Sablier|Hélicoptère|Gramophone|Pont suspendu|Arrosoir|Fusée|Coucou|Champignons|Abeille|Crabe|Hibou|Scalaire|Cactus|Manchot|Papillon|Phoque jongleur|Dinosaure|Écureuil|Petit dragon',
+    'Alignez à gauche, puis réglez le spot pour la droite|Alignez à droite, puis réglez le spot pour la gauche|Les spots basculent en sens inverse. Alignez les deux ombres.');
+  additions('de','Auftakt|Werkstatt|Natur',
+    'Windmühle|Blitzkamera|U-Boot|Ringplanet|Tischlampe|Sanduhr|Hubschrauber|Grammophon|Hängebrücke|Gießkanne|Rakete|Kuckucksuhr|Fliegenpilze|Honigbiene|Krabbe|Eule|Skalar|Kaktus|Pinguin|Schmetterling|Robbe mit Ball|Langhals|Eichhörnchen|Drachenkind',
+    'Erst links ausrichten, dann das Licht für rechts einstellen|Erst rechts ausrichten, dann das Licht für links einstellen|Die Lampen kippen gegenläufig. Richte beide Schatten aus.');
+  additions('es','Inicio|Taller|Naturaleza',
+    'Molino|Cámara con flash|Submarino|Planeta anillado|Lámpara|Reloj de arena|Helicóptero|Gramófono|Puente colgante|Regadera|Cohete|Reloj de cuco|Setas|Abeja|Cangrejo|Búho|Pez ángel|Cactus|Pingüino|Mariposa|Foca con pelota|Dinosaurio|Ardilla y bellota|Dragón bebé',
+    'Encaja la sombra izquierda y ajusta la luz para la derecha|Encaja la sombra derecha y ajusta la luz para la izquierda|Las luces giran en sentidos opuestos. Encaja ambas sombras.');
+  additions('pt-BR','Início|Oficina|Natureza',
+    'Moinho|Câmera com flash|Submarino|Planeta com anéis|Luminária|Ampulheta|Helicóptero|Gramofone|Ponte suspensa|Regador|Foguete|Relógio cuco|Cogumelos|Abelha|Caranguejo|Coruja|Acará-bandeira|Cacto|Pinguim|Borboleta|Foca com bola|Dinossauro|Esquilo|Dragão bebê',
+    'Encaixe a sombra esquerda e ajuste a luz para a direita|Encaixe a sombra direita e ajuste a luz para a esquerda|As luzes giram em sentidos opostos. Alinhe as duas sombras.');
   BooplandI18n.register('shadow-gallery',texts);
 })();

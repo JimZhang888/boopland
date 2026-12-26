@@ -211,9 +211,12 @@ const Studio = (() => {
     return path;
   }
   const N=192;
+  function elevation(light,dial) {
+    return typeof light==='number'?dial:light.base+light.gain*dial;
+  }
   function project(mesh,angles,light) {
     const mask=new Uint8Array(N*N);
-    const lamp=basis(light,-angles[2]);
+    const lamp=basis(light.yaw??light,-elevation(light,angles[2]));
     raster(mesh,multiply(lamp,basis(angles[0],angles[1])),N,mask);
     return {mask,path:trace(mask,N)};
   }
@@ -222,6 +225,6 @@ const Studio = (() => {
     for(let i=0;i<a.length;i++){intersection+=a[i]&b[i];union+=a[i]|b[i];}
     return union?intersection/union:0;
   }
-  return {sculpture,render,project,N,overlap,clamp};
+  return {sculpture,render,project,elevation,N,overlap,clamp};
 })();
 

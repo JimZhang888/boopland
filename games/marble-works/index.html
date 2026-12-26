@@ -27,6 +27,8 @@
     <div id="viewbar">
       <button id="spin" data-ic="spin"></button><button id="view" data-ic="view"></button>
       <div class="spacer"></div>
+      <span id="par"></span>
+      <div class="spacer"></div>
       <button id="free" data-ic="free"><span></span></button>
     </div>
   </section>
@@ -37,13 +39,17 @@
         <strong id="toolname" data-i18n="marble.parts"></strong>
         <button id="rise" data-ic="rise"><b></b></button>
         <button id="more" data-ic="more"><b></b></button>
+        <button id="earlier" data-ic="minus"></button>
         <button id="clock" data-ic="clock"><span></span></button>
       </div>
       <div id="tray"></div>
     </div>
     <div id="transport" hidden>
       <div id="beat"></div>
-      <div id="meter"><div></div></div>
+      <div id="timeline">
+        <div id="ticks" aria-hidden="true"></div>
+        <input id="meter" type="range" min="0" step="0.01" value="0" data-i18n-label="marble.seek" data-i18n-title="marble.seek">
+      </div>
       <div class="row">
         <button id="pause"></button>
         <button id="speed"></button>
@@ -60,8 +66,8 @@
     <div class="row" id="bottom"><button id="edit" data-ic="edit" hidden></button><button id="run" class="primary"><span></span></button></div>
   </aside>
 </main>
-<dialog id="book">
-  <div class="row"><h2></h2><button id="close" data-ic="close"></button></div>
+<dialog id="book" aria-labelledby="bookTitle">
+  <div class="row"><h2 id="bookTitle"></h2><button id="close" data-ic="close"></button></div>
   <div id="pages"></div>
 </dialog>
 <canvas id="drag" width="200" height="184" hidden></canvas>

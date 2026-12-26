@@ -86,7 +86,7 @@ dialog::after {position:absolute;opacity:.25}
 #plates small,#plates svg {position:absolute;top:5px;font:italic 14px Georgia,serif}
 #plates small {left:7px;color:var(--ochre)}
 #plates svg {width:19px;color:var(--accent);right:7px}
-@media(max-width:736px) {
+@media(max-width:846px) {
   #caption {justify-content:space-between}
   #book {position:static;padding:0 6px}
   #book span,header a span {display:none}
@@ -158,3 +158,23 @@ dialog::after {position:absolute;opacity:.25}
 }
 button,a {-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){* {transition:none!important;animation:none!important}}
+
+#rooms {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px auto 8px}
+#rooms button {display:grid;align-content:center;gap:1px;padding:4px 1px;color:var(--ink);border-radius:8px;border-bottom:2px solid var(--rule);font:600 16px var(--face)}
+#rooms button[aria-pressed=true] {color:var(--accent);background:#9eaf852c;border-color:var(--accent)}
+#rooms small {font:14px Georgia,serif;letter-spacing:.05em}
+@media(max-width:500px){
+  #rooms button {font-size:14px}
+  #rooms small {font-size:12px}
+  #rooms {gap:4px}
+  .tabs button {font-size:13px;gap:4px}
+  #plates small {font-size:12px;left:4px}
+  #book {gap:4px}
+  #work {overflow-wrap:anywhere}
+}
+@media(max-height:560px) and (min-width:500px) {
+  #info:has(#collection:not([hidden])) {padding:6px 12px 10px}
+  #info:has(#collection:not([hidden])) .dialogHeader {top:-6px}
+  #collection .tabs,#rooms {margin:5px auto}
+  #albumTip {font-size:13px;margin-bottom:6px}
+}

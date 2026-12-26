@@ -45,6 +45,12 @@
   }catch{limited=true}
   let L,placed=[],b,hand=null,focus=-1,used=false,history=[],notes='',motion=null,gesture=null;
   let modal='',finished=0,frame=0,transition=0,won=false;
+  const master=()=>L.index>=P.firstMaster;
+  const previousTrip=(start,end)=>{
+    const n=saved.recent?.[Number(start>0)];
+    return Number.isInteger(n)&&n>=start&&n<end?n:start;
+  };
+  const recent=[previousTrip(0,P.firstMaster),previousTrip(P.firstMaster,P.levels.length)];
   const badges=P.levels.map((_,i)=>[1,2].includes(saved.badges?.[i])?saved.badges[i]:0);
   function readPage(lv,s){
     if(!s||!P.valid(lv,s.placed)) return null;
@@ -77,7 +83,7 @@
       const local=JSON.stringify([L.index,pages[L.index],won&&finished,sound]);
       if(local===lastLocal&&!limited)return;
       mergeOtherTabs(storage.getItem(storageKey));
-      const raw=JSON.stringify({current:L.index,pages,badges,sound});
+      const raw=JSON.stringify({current:L.index,pages,badges,sound,recent});
       storage.setItem(storageKey,raw);lastWrite=raw;lastLocal=local;limited=false;
     }catch{limited=true}
   }
@@ -140,6 +146,12 @@
       move(preference.x,preference.y,r,id);return;
     }
     const {w,d}=item.shapes[r],options=[];
+    // After the two teaching cases, a new item starts over the centre.
+    // Do not scan the remaining spaces and give away a legal placement.
+    if(L.index>=2){
+      move(Math.floor((L.w-w)/2),Math.floor((L.d-d)/2),r,id);
+      return;
+    }
     for(let y=0;y<=Math.max(L.d-d,0);y++)for(let x=0;x<=Math.max(L.w-w,0);x++)options.push(P.drop(L,b,id,r,x,y));
     hand=options.sort((u,v)=>Number(!!u.error)-Number(!!v.error)||u.z-v.z)[0];
   }
@@ -163,6 +175,10 @@
       const slot=document.createElement('button'),c=document.createElement('canvas');
       slot.className='slot';slot.dataset.id=item.id;slot.append(c);
       const mark=item.soft?'soft':item.up?'up':'';
+      if(item.rank){
+        const stamp=document.createElement('span');
+        stamp.className='pickup';stamp.textContent=item.rank;slot.append(stamp);
+      }
       if(mark)slot.insertAdjacentHTML('beforeend','<i class="flag">'+icon(mark)+'</i>');
       Atelier.thumb(c,item.key);tray.append(slot);
     }
@@ -173,17 +189,22 @@
     $('#levels span').textContent=t('l'+L.index);
     $('#levels').ariaLabel=t('levels')+' · '+(L.index+1)+' '+t('l'+L.index);
     $('#caseSize').textContent=size(L);
+    const mode=$('#mode'),expert=master(),labelMode=t(expert?'regular':'master');
+    mode.querySelector('i').innerHTML=icon(expert?'back':'star');
+    mode.querySelector('span').textContent=labelMode;
+    mode.title=mode.ariaLabel=labelMode;
+    $('#workspace').classList.toggle('expert',expert);
     $('#count strong').textContent=placed.length+' / '+L.items.length;
     for(const slot of $('#tray').children){
       const id=Number(slot.dataset.id),item=L.items[id],filled=!!byId(id);
       slot.classList.toggle('packed',filled);
       slot.classList.toggle('active',id===p?.id);
       slot.setAttribute('aria-pressed',id===p?.id);
-      slot.title=slot.ariaLabel=[t(item.key),flag(item)&&t(flag(item)),filled&&t('packed')].filter(Boolean).join(' · ');
+      slot.title=slot.ariaLabel=[t(item.key),item.rank&&t('badge',{n:item.rank}),flag(item)&&t(flag(item)),filled&&t('packed')].filter(Boolean).join(' · ');
       if(filled&&!slot.querySelector('.tick'))slot.insertAdjacentHTML('beforeend','<i class="tick">'+icon('check')+'</i>');
       if(!filled)slot.querySelector('.tick')?.remove();
     }
-    $('#selected b').textContent=item?t(item.key):t('ready');
+    $('#selected b').textContent=item?(item.rank?item.rank+' · ':'')+t(item.key):t('ready');
     $('#selected small').textContent=item?size(item.shapes[p.r]):placed.length+' / '+L.items.length;
     $('#selected span').textContent=item&&flag(item)?t(flag(item)):'';
     const action=focus>=0?'remove':full()?'close':'pack';
@@ -212,6 +233,7 @@
       if(focus>=0)message='removeTip';
       else if(full())message='closeTip';
       else if(L.index===0&&hand?.id===2&&hand.r===0&&placed.length===2)message='start';
+      else if(master())message='pickup';
       else if(L.items[hand.id].soft)message='fragile';
       else if(L.items[hand.id].up)message='upright';
       else message=L.h>1?'aim3':'aim';
@@ -224,14 +246,14 @@
       height=t('layer',{z:n+(shape.h===1?'':'–'+(p.z+shape.h))});
     }
     $('#height').textContent=height;
-    $('#message').textContent=t(message);
+    $('#message').textContent=t(message,{seq:L.pickup.map(a=>a.rank).join('→')});
   }
   function refresh(){hud();draw()}
   function openLevel(index,reset=false){
     clearTimeout(transition);won=false;finished=0;
     $('#confetti').replaceChildren();$('#desk main').inert=false;
     gesture=motion=null;
-    L=P.levels[index];scene.home();
+    L=P.levels[index];recent[Number(master())]=index;scene.home();
     const s=reset?null:pages[index];
     history=s?.history||[];used=s?.used||false;
     placed=s?.placed.slice()||[];
@@ -255,7 +277,7 @@
       remember();used=true;placed=placed.filter(q=>q!==p);
       b=P.board(L,placed);pick(p.id,p);tone('take');motion=null;
     }else if(hand){
-      if(hand.error)return fail();
+      if(hand.error){notes='';status();return fail()}
       remember();
       const p=P.clean(hand);
       placed.push(p);
@@ -301,7 +323,13 @@
     used=true;motion=null;
     const path=P.solve(L,placed);
     if(path?.length){
-      pick(path[0].id,path[0]);notes='tip';
+      if(master()){
+        // Recommend an item without disclosing any coordinates or rotations.
+        if(hand?.id!==path[0].id)pick(path[0].id);
+        notes='suggest';
+      }else{
+        pick(path[0].id,path[0]);notes='tip';
+      }
     }else{
       // Prefer a single removal that restores solvability. The newest
       // addition can always be lifted if several moves must be undone.
@@ -346,16 +374,20 @@
         btn.textContent=pad(i+1);btn.className=i===L.index?'current':'';
         const medal=badges[i];
         if(medal)btn.insertAdjacentHTML('beforeend','<i>'+icon(medal===2?'star':'check')+'</i>');
-        btn.title=btn.ariaLabel=(i+1)+' · '+t('l'+i)+(medal?' · '+t(medal===2?'gold':'won'):'');
+        const expert=i>=P.firstMaster;
+        if(expert)btn.classList.add('hard');
+        btn.title=btn.ariaLabel=(expert?t('master')+' · ':'')+(i+1)+' · '+t('l'+i)+(medal?' · '+t(medal===2?'gold':'won'):'');
         btn.onclick=()=>{dismiss();openLevel(i,badges[i]&&pages[i]?.placed.length===lv.items.length)};
         grid.append(btn);
       });
-      summary();row(t('challenge'));
+      summary();
+      row(t('master')+' · '+(P.firstMaster+1)+'–'+P.levels.length,'star');
+      row(t('challenge'));
     }else if(type==='retry'){
       row(t('confirm'));add('cancel');add('reset',()=>openLevel(L.index,true),true);
     }else if(type==='help'){
       ['pack','z','view','soft','grid'].forEach((mark,i)=>row(t('h'+(i+1)),mark));
-      row(t('challenge'),'star');add('continue',null,true);
+      row(t('masterHelp'),'list');row(t('challenge'),'star');add('continue',null,true);
     }else{
       body.innerHTML='<div class="award"><i>'+icon(finished===2?'star':'case')+'</i></div>';
       summary();if(finished!==2)row(t('challenge'));
@@ -386,6 +418,11 @@
   $('#undo').onclick=undo;
   $('#hint').onclick=hint;
   $('#levels').onclick=()=>show('levels');
+  $('#mode').onclick=()=>{
+    const i=recent[master()?0:1];
+    openLevel(i,!!badges[i]&&pages[i]?.placed.length===P.levels[i].items.length);
+    tone('tap');
+  };
   $('#help').onclick=()=>{if(!won)show('help')};
   $('#reset').onclick=()=>history.length||used?show('retry'):openLevel(L.index,true);
   $('#sound').onclick=()=>{sound=!sound;tone('tap');hud();save()};

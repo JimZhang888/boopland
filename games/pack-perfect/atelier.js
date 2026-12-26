@@ -6,6 +6,40 @@ const Atelier=(()=>{
     coral='db5940',rose='f08e72',sky='83bac3',pine='46877b',leaf='87a550',navy='3b5564',blue='6598b6';
   const front=turn('x',-Math.PI/2), across=turn('y',Math.PI/2);
   const models={
+    // Four joined wood blocks. The offsets are also the occupied cells
+    // relative to the centre of the 2 × 2 × 2 local bounding box.
+    blocks({box,drum,rod,group}){
+      const cubes=[
+        [-.5,-.5,-.5,'e3aa53'],[.5,-.5,-.5,'cb6249'],
+        [-.5,.5,-.5,'519982'],[-.5,-.5,.5,'6492b5']
+      ];
+      cubes.forEach(([x,y,z,col],idx)=>{
+        box(x,y,z,.967,.967,.967,col,.084);
+        const face=()=>{
+          box(0,0,0,.733,.733,.023,cream,.011);
+          box(0,0,.013,.663,.663,.012,col,.006);
+          if(idx===1){
+            for(let i=0;i<3;i++){
+              const p=i*2*Math.PI/3,q=(i+1)*2*Math.PI/3;
+              rod([Math.sin(p)*.224,-Math.cos(p)*.224,.028],[Math.sin(q)*.224,-Math.cos(q)*.224,.028],.028,cream);
+            }
+          }else if(idx===2){
+            drum(0,0,.024,.206,.026,cream);
+            drum(0,0,.041,.141,.015,col);
+          }else{
+            for(const sign of [-1,1]){
+              box(sign*.19,0,.027,.047,.424,.024,cream);
+              box(0,sign*.19,.027,.424,.047,.024,cream);
+            }
+          }
+        };
+        if(idx!==0){
+          group(x,y,z+.483,unit,face);
+          group(x,y+.483,z,front,face);
+          group(x+.483,y,z,across,face);
+        }
+      });
+    },
     camera({box,drum,oval,group}){
       box(0,-.117,-.03,1.86,.69,.82,'ba493c',.13);
       box(0,-.113,.25,1.89,.71,.24,cream,.085);
@@ -230,7 +264,9 @@ const Atelier=(()=>{
     ['d68a4a','e8b679','a55532','f5d597','e3bc84'],
     ['579488','9ac2a4','386960','daf0cb','b4cba8'],
     ['cf6650','efaa7e','9c4b3d','ffe3bb','e5bd97'],
-    ['5a86a6','90b6c3','425d78','e5e5c8','c2c8b8']
+    ['5a86a6','90b6c3','425d78','e5e5c8','c2c8b8'],
+    ['987095','c8a1ad','674865','ffe7ca','d8bdaa'],
+    ['336875','70a7aa','254655','f8dca7','d9bb87']
   ];
   // A low section on the camera side keeps the first layer reachable.
   function suitcase(L,sx,sy,closing=false) {

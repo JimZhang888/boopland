@@ -164,6 +164,8 @@ const Hall=(()=>{
       });
     }
     C.save();C.lineJoin='round';C.lineCap='round';
+    // Beams cross behind the turntable. The left-hand projector lights the right wall.
+    const angleFor=i=>Studio.elevation(p.lights[dual?1-i:i],pose[2]);
     const stacked=w/h<(dual?1.36:1.03);
     let a,b,u,screen,panels=[],lamps=[];
     if(cover) {
@@ -196,7 +198,7 @@ const Hall=(()=>{
       const q=new Path2D();
       if(stacked&&!cover){
         // The foreground spot illuminates the model, then opens across the rear screen.
-        const dy=b-u*(.39+pose[2]*.0025);
+        const dy=b-u*(.39+angleFor(i)*.0025);
         const side=i===0?1:-1;
         const middle=a+side*u*.09;
         q.moveTo(x,y-s*.16);q.lineTo(middle,dy-u*.24);q.lineTo(middle,dy+u*.17);q.lineTo(x,y+s*.16);q.closePath();
@@ -213,7 +215,7 @@ const Hall=(()=>{
     }
     panels.forEach(([x,y],i)=>panel(x,y,screen,i));
     for(const [i,[x,y,s]] of lamps.entries()){
-      const angle=Math.atan2(b-u*.43-y,Math.abs(x-a))-pose[2]*.007;
+      const angle=Math.atan2(b-u*.43-y,Math.abs(x-a))-angleFor(i)*.007;
       lamp(x,y,s,angle,i===1);
     }
     plinth(a,b,u);

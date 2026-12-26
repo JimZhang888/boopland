@@ -113,7 +113,14 @@
     b.v=mul(b.v,.998);b.o=mul(b.o,.995);
   }
   function world(plan) {
-    return {blocks:plan.blocks.map((p,i)=>box(i,...p)),mat:plan.mat,turn:0,tick:0,quiet:0,hit:[],broken:false,events:[]};
+    const blocks=plan.blocks.map((p,i)=>box(i,...p));
+    const clocks=blocks.filter(b=>b.kind==='clock');
+    if(plan.pads||plan.order)clocks.forEach((b,i)=>{
+      b.mark=plan.order?plan.order.indexOf(i+1)+1:i+1;
+      b.pad=plan.pads?.[i];
+    });
+    return {blocks,mat:plan.mat,ordered:!!plan.order,batch:!!plan.batch,quota:plan.moves,
+      turn:0,tick:0,quiet:0,hit:[],broken:false,fault:'',events:[]};
   }
   function pull(w,id) {
     const b=w.blocks[id];
@@ -121,6 +128,15 @@
     b.out=true;
     w.tick=w.quiet=w.lastImpact=0;w.turn++;
     w.events=[{kind:'wood',p:b.p,b,force:4}];
+    return true;
+  }
+  // A simultaneous cut is atomic. The solver never sees a partially removed group.
+  function cut(w,ids) {
+    if(!w.batch||w.turn||ids.length!==w.quota||new Set(ids).size!==ids.length||
+       ids.some(i=>!Number.isInteger(i)||w.blocks[i]?.kind!=='wood'||w.blocks[i].out))return false;
+    const events=[];
+    for(const i of ids){pull(w,i);events.push(...w.events)}
+    w.events=events;
     return true;
   }
   function step(w) {
@@ -148,9 +164,15 @@
           const p=vertex(b,i&1?b.r[0]:-b.r[0],i&2?b.r[1]:-b.r[1],i&4?b.r[2]:-b.r[2]);
           if(p[1]<=skin)contact(floor,b,Y,p,-p[1]);
         }
-        if(b.kind==='clock'&&!w.hit.includes(b.id)) {
-          const m=w.mat;
-          if(!m||(Math.abs(b.p[0]-m[0])<=m[2]/2&&Math.abs(b.p[2]-m[1])<=m[3]/2)) {
+        if(b.kind==='clock'&&!w.hit.includes(b.id)&&!w.fault) {
+          const m=b.pad||w.mat;
+          const inside=!m||(Math.abs(b.p[0]-m[0])<=m[2]/2&&Math.abs(b.p[2]-m[1])<=m[3]/2);
+          if(w.ordered&&w.hit.length+1!==b.mark)w.fault='orderFail';
+          else if(b.pad&&!inside)w.fault='padFail';
+          if(w.fault){
+            w.failed=b.mark;
+            w.events.push({kind:'fault',b,p:[...b.p]});
+          }else if(inside) {
             w.hit.push(b.id);w.events.push({kind:'hit',b,p:[...b.p]});
           }
         }
@@ -192,9 +214,10 @@
   }
   function result(w,plan) {
     if(w.broken)return 'broken';
+    if(w.fault)return w.fault;
     if(w.hit.length===plan.clocks)return 'won';
     if(w.turn>=plan.moves||!w.blocks.some(b=>!b.out&&b.kind==='wood'))return w.mat?'miss':'high';
     return '';
   }
-  globalThis.WreckPhysics={V,plus,sub,mul,dot,cross,norm,unit,add,clamp,vertex,radius,world,step,pull,result,dt};
+  globalThis.WreckPhysics={V,plus,sub,mul,dot,cross,norm,unit,add,clamp,vertex,radius,world,step,pull,cut,result,dt};
 })();

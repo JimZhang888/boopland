@@ -12,6 +12,7 @@ const Marble = (() => {
   function port(p,d){
     if(!p||p.k==='O')return -1;
     if('FX'.includes(p.k))return p.h;
+    if(p.k==='Y')return Number(d%2===p.d);
     if('RU'.includes(p.k))return p.d===d?p.h:-1;
     if(p.k==='L')return p.d===d||(p.d+1)%4===d?p.h:-1;
     if((p.d+d)%2)return -1;
@@ -39,7 +40,7 @@ const Marble = (() => {
   }
   const levels=[];
   function plan(w,n,tip,lines,spares='',delay=0,blocks=[],wrong={}){
-    const a=Array(w*n).fill(null),high=a.map(()=>0),guide=[],stock={};
+    const a=Array(w*n).fill(null),high=a.map(()=>0),guide=[],stock={},used=new Map();
     function fixed(i,p){a[i]={...p,f:true}}
     for(const i of blocks)fixed(i,tile('O'));
     lines.forEach(([x,z,h,path,special={},locks=[]],id)=>{
@@ -49,9 +50,15 @@ const Marble = (() => {
         let k=!t?(id?'U':'R'):t===path.length?'F':special[t]||(d===opp(prev)?'I':'L');
         if(k!=='-'){
           let r=k==='L'?(d===(prev+1)%4?prev:d):k==='H'&&h?prev:d;
-          const p=tile(k,r,k==='H'?0:h);
-          high[i]=p.h;
-          if(a[i]?.k!=='X'){
+          if(k==='Y'&&!h)r=(d+1)%4;
+          const p=tile(k,r,'HY'.includes(k)?0:h);
+          // A crossing shared by two routes uses just one part and one socket.
+          const prior=used.get(i);
+          if(i<0 || (!prior && a[i]) || (prior&&(!'XY'.includes(k)||prior.k!==k||prior.h!==p.h||prior.d!==p.d))){
+            throw Error('Invalid socket '+i+' in level '+(levels.length+1));
+          }
+          if(!prior){
+            used.set(i,p);high[i]=p.h;
             if(t===0||t===path.length||locks.includes(t))fixed(i,p);
             else{
               stock[k]=(stock[k]||0)+1;
@@ -87,21 +94,105 @@ const Marble = (() => {
   plan(7,5,'relay',[[0,0,1,'eeesseee',{1:'H',2:'B',4:'G',6:'X'},[2,4]],[4,0,0,'ssssww',{1:'B',2:'X',3:'G'},[1,3]]],'IL',1,[8,9,23,26]);
   plan(7,5,'relay',[[0,1,0,'eeeessee',{1:'H',3:'B',5:'G'},[3,5]],[0,3,1,'eeennnee',{2:'G',4:'J',5:'-',7:'B'},[2,7]]],'IL',2,[14,16]);
   plan(7,5,'relay',[[0,0,1,'eeessseee',{1:'H',2:'B',4:'J',5:'-',7:'X',8:'G'},[2,8]],[0,4,0,'eeeennnn',{1:'G',2:'B',5:'X',7:'B'},[1,7]]],'IL',3,[17,15,16,19]);
-  const free={w:6,n:5,a:Array(30).fill(null),high:Array(30).fill(0),stock:{I:30,L:30,H:30,J:30,X:30,B:30,G:30,R:1,U:1,F:2},guide:[],tip:'build',free:true};
+  // 21–25. The upper axis of an overpass (Y) can be turned.
+  plan(5,5,'bridge',[
+    [0,2,1,'eeee',{1:'B',2:'Y'},[1,3]],
+    [2,0,0,'ssss',{2:'Y',3:'G'},[1,3]]
+  ],'I',0,[6,8,16,18],{12:1});
+  plan(6,5,'bridge',[
+    [0,2,0,'eeeee',{2:'Y',3:'B'},[3]],
+    [2,0,0,'ssss',{1:'H',2:'Y',3:'G'},[3]]
+  ],'X',2,[9,19,21]);
+  plan(6,5,'returnTrip',[
+    [0,2,0,'eeeennwwssss',{2:'Y',3:'B',5:'H',7:'B',9:'G',10:'Y'},[3,7,9]]
+  ],'I',0,[9,21]);
+  plan(7,5,'bridge',[
+    [0,1,1,'eeeeee',{1:'B',2:'Y',4:'G',5:'Y'},[1,4]],
+    [2,0,0,'ssseeennn',{1:'Y',2:'B',5:'B',7:'G',8:'Y'},[2,5,7]]
+  ],'X',0,[3,17,18,32]);
+  plan(7,5,'bridge',[
+    [0,3,0,'eeeeeen',{1:'H',2:'Y',3:'J',4:'-',5:'G'},[5]],
+    [2,0,0,'ssssw',{2:'B',3:'Y'},[2]]
+  ],'IL',1,[8,15,18,25,32]);
+
+  // 26–30. Paired pressure plates (D) must be struck on the same beat.
+  plan(6,4,'sync',[
+    [0,0,0,'eeeees',{4:'D'},[2,4,5]],
+    [0,3,0,'eeeeen',{2:'D'},[2,4,5]]
+  ],'L',2,[8,9,14,15]);
+  plan(6,5,'sync',[
+    [0,1,0,'eeeesse',{1:'H',2:'B',3:'D'},[2,3]],
+    [0,4,0,'eeeee',{2:'D',4:'G'},[2,4]]
+  ],'L',1,[13,14,15]);
+  plan(7,5,'sync',[
+    [0,2,1,'eeeeee',{2:'B',3:'Y',5:'D'},[2,5]],
+    [3,0,0,'ssssww',{1:'G',2:'Y',3:'D',5:'B'},[1,3,5]]
+  ],'H',2,[9,11,22,23]);
+  plan(7,5,'sync',[
+    [0,0,0,'eeesseee',{1:'J',2:'-',4:'D',6:'B'},[4,6]],
+    [6,4,0,'wwwwwwn',{1:'D',2:'J',3:'-',5:'G'},[1,5]]
+  ],'I',3,[2,8,9,12,16,31]);
+  plan(7,5,'sync',[
+    [0,3,0,'eeenneee',{1:'B',2:'D',4:'H',6:'Y'},[1,2,6]],
+    [4,4,0,'nnnnee',{1:'D',2:'G',3:'Y',5:'B'},[1,2,5]]
+  ],'L',1,[8,9,15,26]);
+
+  // 31–35. Routes that double back across earlier segments.
+  plan(6,5,'returnTrip',[
+    [0,2,0,'eeeeesswwwnnnn',{2:'X',4:'B',6:'G',8:'B',11:'G',12:'X'},[4,6,8,11]]
+  ],'L',0,[7,9,22]);
+  plan(7,5,'returnTrip',[
+    [3,4,0,'nnnneesswwwwws',{2:'Y',3:'B',5:'H',7:'B',9:'G',10:'Y',12:'B'},[3,7,9,12]]
+  ],'I',0,[11,22,25,26]);
+  plan(7,5,'returnTrip',[
+    [0,1,1,'eeeeeessswwwwnnnn',{1:'B',2:'Y',3:'J',4:'-',5:'B',7:'G',8:'H',11:'B',12:'G',15:'B',16:'Y'},[1,5,7,11,12,15]]
+  ],'L',0,[11,15,18,24,26]);
+  plan(7,5,'returnTrip',[
+    [6,2,1,'wwwwwnneesssseennnn',{1:'Y',2:'B',3:'X',4:'G',6:'B',8:'G',10:'B',11:'X',12:'G',14:'H',16:'B',17:'Y',18:'G'},[2,4,6,8,10,12,16,18]]
+  ],'I',0,[9,11,23,25]);
+  plan(7,5,'returnTrip',[
+    [0,4,0,'eeeeeennwwwwnneesss',{2:'B',3:'J',4:'-',5:'G',7:'B',9:'G',10:'Y',11:'B',13:'H',15:'B',17:'G',18:'Y'},[5,7,9,11,15,17]]
+  ],'L',0,[10,22,26,32]);
+
+  // 36–40. Timed relays and crossings, with fewer fixed rails.
+  plan(7,5,'sync',[
+    [0,1,1,'eeeeee',{2:'Y',3:'D',4:'B',5:'Y'},[3,4]],
+    [2,0,0,'ssseeennn',{1:'Y',2:'D',4:'G',5:'B',7:'G',8:'Y'},[2,4,5,7]]
+  ],'L',1,[15,17,18,27]);
+  plan(7,5,'sync',[
+    [0,0,1,'eeessssee',{1:'H',2:'B',4:'G',5:'Y',6:'D',8:'B'},[2,4,6,8]],
+    [0,2,1,'eeeeeen',{1:'J',2:'-',3:'Y',4:'D',5:'H'},[4]]
+  ],'L',2,[8,9,16,26]);
+  plan(7,5,'sync',[
+    [0,2,0,'eeeeeess',{1:'H',2:'Y',3:'B',4:'G',5:'Y',7:'D'},[3,4,7]],
+    [2,4,0,'nnnneeessss',{1:'B',2:'Y',3:'D',5:'B',6:'G',8:'G',9:'Y'},[1,3,5,6,8]]
+  ],'IL',4,[10,11,24,25]);
+  plan(7,5,'sync',[
+    [0,4,0,'eennnneeee',{1:'B',3:'H',4:'Y',5:'D',8:'B',9:'G'},[1,5,8,9]],
+    [0,2,0,'eeeeeessww',{1:'D',2:'Y',3:'B',4:'G',5:'H',7:'G',9:'B'},[1,3,4,7,9]]
+  ],'IL',4,[8,24,25]);
+  plan(7,5,'sync',[
+    [0,1,1,'eeeeeesswwww',{1:'B',2:'Y',3:'J',4:'-',5:'B',7:'D',9:'Y',10:'B',11:'G'},[1,7,10,11]],
+    [2,0,0,'sseeessww',{1:'Y',3:'D',4:'G',6:'Y',8:'G'},[3,4,8]]
+  ],'I',4,[1,11,15,22]);
+  const free={w:6,n:5,a:Array(30).fill(null),high:Array(30).fill(0),stock:{I:30,L:30,H:30,J:30,X:30,Y:30,B:30,G:30,D:2,R:1,U:1,F:2},guide:[],tip:'build',free:true};
   free.a[0]=tile('R',0,1);free.a[1]=tile('H',2);free.a[29]=tile('F');
   levels.push(free);
 
   function run(b,a,delay){
-    const events=[],balls=[],bells=new Set();
+    const events=[],balls=[],bells=new Set(),pads=[];
+    a.forEach((p,i)=>{if(p?.k==='D')pads.push(i)});
+    let synced=false;
     let opened=-Infinity;
-    const result=(t,why,i)=>({events,balls,t,why,i});
+    const result=(t,why,i)=>({events,balls,t,why,i, synced});
     for(const k of ['R','U']){
       const i=a.findIndex(p=>p?.k===k);
       if(i!==-1)balls.push({k,at:i,start:k==='R'?0:delay,nodes:[],out:a[i].d});
     }
     if(!balls.length||balls.length!==a.filter(p=>p?.k==='F').length)return result(0,'pair',-1);
+    if(pads.length&&(pads.length!==2||balls.length!==2))return result(0,'needPair',pads[0]);
     if(!b.free && b.stock.B && a.filter(p=>p?.k==='B'&&!p.f).length<b.stock.B){
-      return result(0,'missed',b.guide.find(([i,p])=>p.k==='B'&&!a[i])?.[0]??-1);
+      return result(0,'fitBell',-1);
     }
     for(let t=0;t<=90;t++){
       for(const o of balls){
@@ -126,14 +217,23 @@ const Marble = (() => {
         if(p.k==='F')o.done=true;
       }
       const active=balls.filter(o=>t>=o.start && o.nodes[t-o.start] && !o.nodes[t-o.start].skip);
-      if(active.length===2&&active[0].at===active[1].at)return result(t-.18,'clash',active[0].at);
+      if(active.length===2&&active[0].at===active[1].at&&active[0].nodes.at(-1).h===active[1].nodes.at(-1).h){
+        return result(t-.18,'clash',active[0].at);
+      }
       for(const o of active){
         const i=o.at,k=a[i].k;
         if(k==='G'&&(opened===t||t-opened>3))return result(t-.23,'closed',i);
-        if(['B','J','F','G'].includes(k))events.push({k,t,i,ball:o.k});
+        if(['B','J','F','G','D'].includes(k))events.push({k,t,i,ball:o.k});
       }
+      if(active.length===2&&active.every(o=>a[o.at].k==='D'))synced=true;
       for(const o of active)if(a[o.at].k==='B'){bells.add(o.at);opened=t}
       if(balls.every(o=>o.done)){
+        if(pads.length&&!synced){
+          const hits=events.filter(e=>e.k==='D');
+          const red=hits.find(e=>e.ball==='R'),blue=hits.find(e=>e.ball==='U');
+          if(red&&blue)return {...result(t+.52,blue.t>red.t?'earlyRed':'earlyBlue',red.t>blue.t?red.i:blue.i),diff:Math.abs(blue.t-red.t)};
+          return result(t+.52,'noSync',pads.find(i=>!hits.some(e=>e.i===i))??pads[0]);
+        }
         const i=a.findIndex((p,i)=>p?.k==='B'&&!bells.has(i));
         return i<0?result(t+.52,null,-1):result(t+.52,'missed',i);
       }

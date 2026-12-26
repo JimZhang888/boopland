@@ -8,21 +8,33 @@
   const data={index:0,moon:false,day:0,night:0,sound:true,pose:null,finished:false};
   let unavailable=false;
   const store=()=>window.BooplandFeed?.storage??localStorage;
+  // Keep the original numeric stamps. Number bitwise operators would wrap exhibit 33 to 1.
+  const stamped=(value,i)=>Math.floor(value/2**i)%2===1;
+  function mergeStamps(saved){
+    if(!saved)return;
+    for(const field of ['day','night']){
+      const n=saved[field];
+      if(!Number.isSafeInteger(n)||n<0||n>=2**count)continue;
+      for(let i=0;i<count;i++){
+        if(stamped(n,i)&&!stamped(data[field],i)&&(field==='day'||stamped(data.day,i)))
+          data[field]+=2**i;
+      }
+    }
+  }
   function read(){
     try {
       const s=JSON.parse(store().getItem(key));
       if(!s||typeof s!=='object') return;
       if(Number.isInteger(s.index)&&s.index>=0&&s.index<count)data.index=s.index;
-      for(const field of ['day','night']) if(Number.isInteger(s[field])&&s[field]>=0&&s[field]<(1<<count))data[field]=s[field];
-      data.night&=data.day;
-      data.moon=!!(s.moon===true&&data.day&(1<<data.index));
+      mergeStamps(s);
+      data.moon=s.moon===true&&stamped(data.day,data.index);
       data.sound=s.sound!==false;
       data.finished=s.finished===true;
       if(Array.isArray(s.pose)&&s.pose.length===3&&s.pose.every(n=>Number.isFinite(n)&&Math.abs(n)<=180))data.pose=s.pose;
     }catch{unavailable=true;}
   }
   read();
-  const has=(i,moon=false)=>!!(data[moon?'night':'day']&(1<<i));
+  const has=(i,moon=false)=>stamped(data[moon?'night':'day'],i);
   const total=moon=>Array.from({length:count},(_,i)=>+has(i,moon)).reduce((a,b)=>a+b,0);
   const arrows=[...document.querySelectorAll('[data-dir]')];
   const bulb=$('#hint'),slider=$('#tilt'),dialog=$('#info');
@@ -37,11 +49,7 @@
       let other;
       try {other=JSON.parse(storage.getItem(key));}catch{other=null;}
       // Stamps are monotone even if two gallery tabs are open.
-      for(const field of ['day','night']){
-        const n=other?.[field];
-        if(Number.isInteger(n)&&n>=0&&n<(1<<count))data[field]|=n;
-      }
-      data.night&=data.day;
+      mergeStamps(other);
       storage.setItem(key,JSON.stringify(data));unavailable=false;
     } catch {unavailable=true;}
     const note=$('#note');
@@ -102,7 +110,7 @@
     $('#book').setAttribute('aria-label',T('book')+' '+T(p.moon?'moon':'day')+' '+amount);
     $('#sound use').setAttribute('href',data.sound?'#audio':'#quiet');
     $('#sound').setAttribute('aria-pressed',String(data.sound));
-    $('#threshold').textContent=T('how3',{need:Math.round(p.need*100)});
+    $('#threshold').textContent=(p.rule?T(p.rule)+' · ':'')+T('how3',{need:Math.round(p.need*100)});
     $('#note').textContent=window.BooplandFeed?.saveNote??T('temporary');
     $('#prev').disabled=$('#next').disabled=p.moon&&total(false)<2;
     if(win){
@@ -128,7 +136,7 @@
     const near=Math.min(...scores)>=p.need-.09;
     const previous=guide;
     guide=-1;
-    let message=T(p.axes===1?'one':p.axes===3?'beams':p.lights.length===2?'double':'two');
+    let message=T(p.rule||(p.axes===1?'one':p.axes===3?'beams':p.lights.length===2?'double':'two'));
     if(ready())message=T('aligned');
     else if(assist||near){
       const error=[wrap(p.goal[0]-pose[0]),p.goal[1]-pose[1],p.goal[2]-pose[2]];
@@ -180,7 +188,7 @@
     if(dirty)measure();
     if(!ready())return;
     stop();win=true;newly=!has(p.index,p.moon);
-    data[p.moon?'night':'day']|=1<<p.index;
+    if(newly)data[p.moon?'night':'day']+=2**p.index;
     // Seat a nearby solution exactly. A different valid silhouette keeps its own pose.
     const delta=[wrap(pose[0]-p.goal[0]),pose[1]-p.goal[1],pose[2]-p.goal[2]];
     const animate=!silent&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -204,7 +212,8 @@
   }
   function nudge(d){
     if(win||dialog.open||drag||(d>1&&p.axes===1))return;
-    const step=2;
+    // Narrow edges (ropes, antennae) need a 1° step after a free drag in moonlight.
+    const step=p.moon&&Math.min(...scores)>.8?1:2;
     if(d<2)pose[0]=wrap(pose[0]+(d?step:-step));
     else pose[1]=Studio.clamp(pose[1]+(d===3?step:-step),-78,78);
     moved();settle();
@@ -265,6 +274,12 @@
     data.sound=!data.sound;labels();save();
     if(data.sound)sound();else audio?.suspend().catch(()=>{});
   };
+  const roomSize=12;
+  let room=0;
+  const roomButtons=[...document.querySelectorAll('#rooms button')];
+  roomButtons.forEach((button,i)=>{
+    button.onclick=()=>{room=i;refreshDialog();dialog.scrollTop=0;sound('page');};
+  });
   function refreshDialog(){
     const help=!$('#manual').hidden;
     $('#heading').textContent=T(help?'help':'book');
@@ -275,8 +290,13 @@
       tab.querySelector('span').textContent=T(night?'moon':'day')+'  '+total(night)+' / '+count;
     }
     $('#albumTip').textContent=T(nightTab?'moonTip':'dayTip');
+    roomButtons.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===room));
+      button.querySelector('span').textContent=T('room'+i);
+    });
     const plates=$('#plates');plates.replaceChildren();
-    for(let i=0;i<count;i++){
+    const start=room*roomSize;
+    for(let i=start;i<Math.min(start+roomSize,count);i++){
       const done=has(i,nightTab),button=document.createElement('button');
       button.classList.toggle('acquired',done);
       button.classList.toggle('current',i===p.index&&nightTab===p.moon);
@@ -299,7 +319,7 @@
     }
   }
   function show(type){
-    stop();save();nightTab=p.moon;
+    stop();save();nightTab=p.moon;room=Math.floor(p.index/roomSize);
     $('#manual').hidden=type!=='help';$('#collection').hidden=type!=='book';
     refreshDialog();dialog.showModal();dialog.scrollTop=0;
   }

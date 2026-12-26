@@ -215,6 +215,42 @@ const Atelier=(()=>{
     for(let i=0;i<3;i++)line([bar(i/3),bar(i/3+.14)],u?'#58a177':'#cd543b',7.6);
     post(b);
   }
+  // Each crossing is two independent channels. The green stringers mark the upper one.
+  function deck(p){
+    const d=p.d;
+    rail({...p,h:1},d);
+    for(const v of [-27,27]){
+      const pt=u=>local(u,v,80,d);
+      line([pt(-48),pt(48)],'#345744',8);
+      line([pt(-48),pt(48)],'#5b9982',5);
+      line([pt(-46),pt(39)],'#bde2b2',1.2);
+      for(const u of [-37,37])bolt(...pt(u),3.4);
+    }
+  }
+  function bridge(p){
+    rail(p,1-p.d);
+    oval(0,-15*V,33,30*T,'#6b402b56');
+    for(const a of [-1,1])for(const b of [-1,1]){
+      const x=36*a,z=36*b;
+      cylinder(x,z,1,6,55,green);
+      cylinder(x,z,12,7,6,gold);
+    }
+    deck(p);
+  }
+  function pad(p,active){
+    const h=p.h*56,d=p.d;
+    const pt=(u,v,y=20)=>local(u,v,h+y,d);
+    for(const n of [-1,1]){
+      const [x,y]=pt(0,27*n,25);
+      oval(x,y,8,8*T,active?'#71b26d':'#926697','#583e50',1.2);
+      oval(x,y-1,4,4*T,active?'#e2f697':'#ffe5ee');
+    }
+    const corners=y=>[pt(-20,0,y),pt(0,-19,y),pt(20,0,y),pt(0,19,y)];
+    line(corners(16),'#68425a',2,'#69445a');
+    line(corners(active?17:21),active?jade:'#643e56',1.3,active?'#71a65e':'#ae70a6');
+    line([pt(-9,0),pt(0,-9),pt(9,0),pt(0,9),pt(-9,0)],'#fff5cd',3.2);
+    if(active){const [x,y]=pt(0,0,22);oval(x,y,6,6*T,'#fff8b2')}
+  }
   function bowl(p){
     const h=p.h*56,x=0,y=-h*V;
     c.save();c.translate(x,y);
@@ -255,7 +291,8 @@ const Atelier=(()=>{
     if(p.k==='O'){
       for(let i=0;i<=9;i+=3)top(0,0,i,71,71,14,i===9?'#b4b2a1':'#988876','#867866',1.2);
       for(const s of [-1,1])line([pos(-15,15*s,10),pos(15,-15*s,10)],'#827762',6);
-    }else if(p.k==='F')bowl(p);
+    }else if(p.k==='Y')bridge(p);
+    else if(p.k==='F')bowl(p);
     else if(p.k==='R'||p.k==='U'){
       cylinder(0,0,h,36,13,wood);
       rail(p,p.d,.5,1);
@@ -274,6 +311,7 @@ const Atelier=(()=>{
         top(0,0,h+24,43,65,0,'#ebb478');
         for(let i=0;i<4;i++)bolt(...local(27,27,h+24,i),4);
       }
+      if(p.k==='D')pad(p,act);
       if(p.k==='B')bell(p,act);
       if(p.k==='G')gate(p,act);
       if(p.k==='J')spring(p,act);
@@ -282,7 +320,7 @@ const Atelier=(()=>{
   function camera(angle,topView){return [angle*PI/2+(topView?0:.29),topView?1.408:.92]}
   function scene(canvas){
     const ctx=canvas.getContext('2d');
-    let W,Z,b,ratio,yaw,pitch,origin,unit,floor,points,texture,cache;
+    let W,Z,b,ratio,yaw,pitch,origin,unit,floor,points,byIndex,texture,cache,staticLayer,staticTracks;
     function setup(board,angle,topView,orbit=null){
       b=board;W=canvas.clientWidth;Z=canvas.clientHeight;
       if(W<1||Z<1)return;
@@ -295,21 +333,23 @@ const Atelier=(()=>{
       unit=Math.min((W-6)/(w+16),(Z-6)/(h+94*V+40));
       origin=[W*.5,Z*.5+unit*26*V];
       quality=unit*ratio;
-      floor=document.createElement('canvas');floor.width=canvas.width;floor.height=canvas.height;
+      staticLayer=staticTracks=null;
+      floor??=document.createElement('canvas');floor.width=canvas.width;floor.height=canvas.height;
       c=floor.getContext('2d');layout();base(b);
       texture=orbit?null:paper(W,Z,31);cache=new Map();
       points=Array.from({length:b.w*b.n},(_,i)=>{
         const x=(i%b.w-b.w/2+.5)*100,z=(Math.floor(i/b.w)-b.n/2+.5)*100;
         return {i,xy:pos(x,z),x,z};
-      }).sort((a,b)=>a.xy[1]-b.xy[1]);
+      });
+      byIndex=points.slice();points.sort((a,b)=>a.xy[1]-b.xy[1]);
     }
     function layout(){
       c.setTransform(unit*ratio,0,0,unit*ratio,origin[0]*ratio,origin[1]*ratio);
       c.lineCap='round';c.lineJoin='round';
     }
     function center(i,a){
-      const pt=points.find(p=>p.i===i);
-      const h=(a[i]?.k==='H'?28:(a[i]?.h??b.high[i])*56)+(a[i]?14:0);
+      const pt=byIndex[i];
+      const h=(a[i]?.k==='H'||a[i]?.k==='Y'?28:(a[i]?.h??b.high[i])*56)+(a[i]?14:0);
       return [origin[0]+unit*pt.xy[0],origin[1]+unit*(pt.xy[1]-h*V)];
     }
     function pick(x,y,a){
@@ -322,8 +362,7 @@ const Atelier=(()=>{
       }
       return id;
     }
-    function sprite(p,act=0){
-      if(act){part(p,act);return}
+    function sprite(p){
       const key=p.k+p.d+p.h+Number(p.f);
       const quality=Math.min(4,Math.max(1.4,unit*ratio));
       if(!cache.has(key)){
@@ -338,50 +377,83 @@ const Atelier=(()=>{
     function render({a,trial,time=0,hint,hover=-1,preview,error=-1,guide=-1,focus=-1,flash,delay=0}){
       if(!floor)return;
       c=ctx;view(yaw,pitch);
-      c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(floor,0,0);
-      layout();
+      c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);
       const events=trial?.events.filter(e=>e.t<=time)||[],rings=events.filter(e=>e.k==='B');
+      const sync=events.filter(e=>e.k==='D').some((e,j,hits)=>j&&hits[j-1].t===e.t);
       const since=time-(rings.at(-1)?.t??-10);
       const open=Math.max(0,Math.min(1,since*4,(3.6-since)*4));
-      for(const {i,xy} of points){
-        const p=a[i];
-        if(!p&&!b.high[i])continue;
-        const y=p?.h?10:4;
-        shadow(xy[0]-y*.55,xy[1]+y,p?.k==='O'?52:64,p?.k==='O'?38:54,p?.h ? .25 : .29);
+      // During playback the wooden base and rails do not move. Composite those
+      // once at display resolution and redraw only mechanisms and marbles.
+      const reuse=trial&&staticLayer&&a===staticTracks;
+      c.drawImage(reuse?staticLayer:floor,0,0);layout();
+      if(!reuse){
+        for(const {i,xy} of points){
+          const p=a[i];
+          if(!p&&!b.high[i])continue;
+          const y=p?.h?10:4;
+          shadow(xy[0]-y*.55,xy[1]+y,p?.k==='O'?52:64,p?.k==='O'?38:54,p?.h ? .25 : .29);
+        }
+        for(const {i,xy} of points){
+          c.save();c.translate(...xy);
+          const p=a[i],style=i===error?'error':i===hint?.i?'hint':i===guide?'guide':i===focus?'focus':i===hover?'hover':'';
+          if(!p)socket(b.high[i],trial?'':style);
+          if(p){
+            sprite(trial&&'GBJD'.includes(p.k)?{...p,k:'I'}:p);
+          }
+          const ghost=hint?.i===i?hint.p:i===hover?preview:null;
+          if(ghost){
+            if(p)top(0,0,22+p.h*56,88,88,12,'#fff6d8cc');
+            c.globalAlpha=hint?.i===i ? .8 : .55;sprite(ghost);c.globalAlpha=1;
+          }
+          if(!trial&&(style==='error'||style==='hint'||style==='focus'||(style==='hover'&&p))){
+            c.setLineDash([6,4]);
+            top(0,0,20+(p?.h??b.high[i])*56,91,91,15,null,i===error?'#bc4330':i===focus?'#336697':jade,2.8);c.setLineDash([]);
+          }
+          if(p&&!p.f&&!b.free&&!trial&&!ghost){
+            const q=pos(-34,-34,5+p.h*56);
+            oval(...q,9,9,jade,'#fff3d3',1);
+            c.beginPath();c.arc(...q,4,.1,PI*1.72);paint(null,'#fff3d3',1.25);
+            line([[q[0],q[1]-4],[q[0]+3,q[1]-3],[q[0]+2,q[1]-6]],'#fff3d3',1.05);
+          }
+          c.restore();
+        }
+        if(trial&&texture){
+          staticLayer??=document.createElement('canvas');
+          staticLayer.width=canvas.width;staticLayer.height=canvas.height;
+          staticLayer.getContext('2d').drawImage(canvas,0,0);
+          staticTracks=a;
+        }
       }
-      for(const {i,xy} of points){
+      if(trial)for(const {i,xy} of points){
+        const p=a[i];
+        if(!p||!'GBJD'.includes(p.k))continue;
+        const e=events.find(ev=>ev.i===i&&time-ev.t<1);
+        const age=e?time-e.t:0;
         c.save();c.translate(...xy);
-        const p=a[i],style=i===error?'error':i===hint?.i?'hint':i===guide?'guide':i===focus?'focus':i===hover?'hover':'';
-        if(!p)socket(b.high[i],style);
-        if(p){
-          const e=events.find(e=>e.i===i);
-          const act=p.k==='G'?open:e&&(p.k==='B'||p.k==='J')&&time-e.t<1?time-e.t:0;
-          sprite(p,act);
-        }
-        const ghost=hint?.i===i?hint.p:i===hover?preview:null;
-        if(ghost){
-          if(p)top(0,0,22+p.h*56,88,88,12,'#fff6d8cc');
-          c.globalAlpha=hint?.i===i ? .8 : .55;sprite(ghost);c.globalAlpha=1;
-        }
-        if(style==='error'||style==='hint'||style==='focus'||(style==='hover'&&p)){
-          c.setLineDash([6,4]);
-          top(0,0,20+(p?.h??b.high[i])*56,91,91,15,null,i===error?'#bc4330':i===focus?'#336697':jade,2.8);c.setLineDash([]);
-        }
-        if(p&&!p.f&&!b.free&&!trial&&!ghost){
-          const q=pos(-34,-34,5+p.h*56);
-          oval(...q,9,9,jade,'#fff3d3',1);
-          c.beginPath();c.arc(...q,4,.1,PI*1.72);paint(null,'#fff3d3',1.25);
-          line([[q[0],q[1]-4],[q[0]+3,q[1]-3],[q[0]+2,q[1]-6]],'#fff3d3',1.05);
-        }
+        if(p.k==='G')gate(p,open);
+        if(p.k==='B')bell(p,age);
+        if(p.k==='J')spring(p,age);
+        if(p.k==='D')pad(p,sync||!!e);
+        c.restore();
+      }
+      if(trial&&error>=0){
+        c.save();c.translate(...byIndex[error].xy);c.setLineDash([7,4]);
+        top(0,0,16+(a[error]?.h??b.high[error])*56,91,91,14,'#ce48351c','#bf402c',3);
         c.restore();
       }
       const balls=trial?trial.balls.map(o=>({...Marble.position(b,a,o,time),k:o.k,start:o.start})):
         points.filter(({i})=>a[i]&&'RU'.includes(a[i].k)).map(({i})=>({i,x:i%b.w,z:Math.floor(i/b.w),h:a[i].h,k:a[i].k,lift:0,start:a[i].k==='R'?0:delay}));
+      balls.sort((a,b)=>a.h+a.lift-b.h-b.lift);
+      // Marbles on the lower lane pass behind the bridge.
       for(const m of balls){
         const x=(m.x-b.w/2+.5)*100,z=(m.z-b.n/2+.5)*100,y=m.h*56;
         const [u,v]=pos(x,z,y+17),[bx,by]=pos(x,z,y+36+m.lift*100);
         shadow(u-1,v+3,29,21*T,m.lift>.1?.23:.54);
-        ball(bx,by,m.k,21.5,Math.max(0,time-m.start)*3.8);
+        const roll=Math.min(time-m.start,(trial?.balls.find(o=>o.k===m.k)?.nodes.length??1)-1);
+        ball(bx,by,m.k,21.5,Math.max(0,roll)*3.8);
+        if(a[m.i]?.k==='Y'&&!m.h&&!m.lift){
+          c.save();c.translate(...byIndex[m.i].xy);c.globalAlpha=.74;deck(a[m.i]);c.restore();
+        }
         if(m.k==='U'&&time<m.start){
           oval(bx+18,by-21,12,12,'#285c7b','#fff6d3',1.5);
           c.fillStyle='#fff9dc';c.font='bold 17px sans-serif';c.textAlign='center';c.fillText(Math.ceil(m.start-time),bx+18,by-15);
@@ -403,7 +475,7 @@ const Atelier=(()=>{
     return {setup,render,pick,center};
   }
   function icon(canvas,k,h=0){
-    c=canvas.getContext('2d');view(.31,.85);
+    c=canvas.getContext('2d');c.resetTransform();c.clearRect(0,0,canvas.width,canvas.height);view(.31,.85);
     const u=canvas.width/(k==='L'?145:132);
     c.setTransform(u,0,0,u,canvas.width/2,canvas.height*.58+h*24*u);
     c.lineCap='round';c.lineJoin='round';shadow(0,6,60,43);
@@ -413,6 +485,7 @@ const Atelier=(()=>{
     }else{
       if(k==='L')c.translate(-20,16);
       if(k==='H')c.translate(0,17);
+      if(k==='Y'){c.translate(0,18);c.scale(.8,.8)}
       if(k==='B'||k==='F')c.translate(0,9);
       part(Marble.tile(k,k==='H'?2:k==='L'?3:0,h));
       if('RU'.includes(k))ball(0,-(36+h*56)*V,k);

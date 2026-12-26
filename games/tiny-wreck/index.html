@@ -41,12 +41,14 @@
 <button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#info"/></svg></button></nav>
 </header>
 <section id="task">
-<button id="levels" data-i18n-label="levels" data-i18n-title="levels"><svg><use href="#grid"/></svg><b id="number"></b><span id="name"></span></button>
+<button id="levels" data-i18n-label="levels" data-i18n-title="levels"><svg><use href="#grid"/></svg><b id="number"></b><small id="total"></small><span id="name"></span></button>
 <div id="goal"><svg><use href="#clock"/></svg><span id="goalText"></span><strong id="count"></strong></div>
-<div id="limit"><svg><use href="#beam"/></svg><span data-i18n="pulls"></span><b id="amount"></b></div>
+<div id="limit"><svg><use href="#beam"/></svg><span id="budget"></span><b id="amount"></b></div>
 </section>
 <div id="stage">
 <canvas data-i18n-label="access" tabindex="0"></canvas>
+<button id="overhead" hidden><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Z" fill="#a0b497"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span></span></button>
+<button id="quick"><span data-i18n="jump"></span><svg><use href="#next"/></svg></button>
 <div id="safety"><svg><use href="#vase"/></svg><span></span></div>
 </div>
 <footer>
@@ -58,6 +60,7 @@
 </div>
 <button id="speed" data-i18n-title="speed" data-i18n-label="speed" aria-pressed="false">1×</button>
 <button id="light" data-i18n-title="hint" data-i18n-label="hint"><svg><use href="#hint"/></svg><span data-i18n="hint"></span></button>
+<button id="fire" class="primary" data-i18n-label="fire" data-i18n-title="fire" hidden><svg viewBox="0 0 24 24"><path d="m6 4 14 8-14 8Z" fill="#fff3ca"/></svg><span data-i18n="fire"></span></button>
 <button id="rewind" data-i18n-title="undo" data-i18n-label="undo"><svg><use href="#undo"/></svg><span data-i18n="undo"></span></button>
 <button id="again" data-i18n-title="retry" data-i18n-label="retry"><svg><use href="#retry"/></svg><span data-i18n="retry"></span></button>
 <button id="replay" data-i18n-title="replay" data-i18n-label="replay"><svg><use href="#play"/></svg><span data-i18n="replay"></span></button>
@@ -72,11 +75,16 @@
 <p><svg><use href="#beam"/></svg><span data-i18n="guide1"></span></p>
 <p><svg><use href="#clock"/></svg><span data-i18n="guide2"></span></p>
 <p><svg><use href="#vase"/></svg><span data-i18n="guide3"></span></p>
-<p><svg><use href="#medal"/></svg><span data-i18n="guide4"></span></p>
+<p><svg><use href="#medal"/></svg><span><span data-i18n="clean"></span> <span data-i18n="guide4"></span></span></p>
+<p><svg><use href="#grid"/></svg><span data-i18n="guide5"></span></p>
+<p><svg><use href="#play"/></svg><span data-i18n="guide6"></span></p>
+<p><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Z" fill="#a0b497"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span data-i18n="guide7"></span></p>
 <p id="keys" data-i18n="keys"></p>
 </div>
 <div id="book">
 <div id="summary"></div>
+<div id="tabs"></div>
+<div id="rule"></div>
 <div id="list"></div>
 <div id="note"></div>
 </div>

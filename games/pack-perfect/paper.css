@@ -219,3 +219,49 @@ dialog::backdrop{background:#493a2757}
  #body .award svg{width:52px;height:52px}
  #body .center{padding:3px 0}
 }
+
+/* The shortcut keeps the harder trips one tap away on a fresh visit. */
+#mode{margin-left:auto;white-space:nowrap;gap:5px;font-size:15px;color:#854b22;padding:0 12px}
+#mode::before{content:'';position:absolute;inset:5px 0;border-radius:9px 12px 9px 11px;border:1px solid #e1b879;background:#fff0cf;z-index:-1}
+#mode{position:relative;isolation:isolate;flex:none}
+#mode svg{width:19px;height:19px}
+#mode:hover::before{background:#ffe4af}
+.expert #mode{color:var(--green)}
+.expert #mode::before{border-color:#b6c5a8;background:var(--light)}
+.expert #levels b{color:#fff7d6;background:#885174;border-color:#724262}
+.slot .pickup{position:absolute;top:4px;left:4px;min-width:23px;height:23px;display:grid;place-items:center;background:#844569;color:white;border-radius:50%;font:bold 16px/1 Georgia,serif;box-shadow:0 0 0 1.5px #fffbec;pointer-events:none}
+#stages button.hard{color:#753856;background:#f6e9ec;border-color:#d8aabb}
+#stages button.hard.current{border:2px solid #8b4163;background:#f2d7df}
+#body:has(#stages) p{justify-content:center;padding:4px}
+#workspace{container-type:inline-size}
+@container (max-width:465px){
+ #mode{font-size:13px;padding:0 8px;gap:3px}
+ #mode svg{height:16px;width:16px}
+ .line{gap:5px}
+ #levels{font-size:16px;line-height:1.1;gap:5px;padding:0}
+ #levels i:first-child{display:none}
+ .size{gap:4px;font-size:13px;padding:0;letter-spacing:0}
+ .size svg{width:19px}
+}
+@container (max-width:355px){
+ #mode i,.size i{display:none}
+ #levels{font-size:15px;gap:3px}
+ #levels b{min-width:26px;font-size:14px}
+}
+@container (max-width:295px){
+ #levels span{display:none}
+}
+@media(max-width:760px),(max-height:500px){
+ .slot .pickup{min-width:16px;height:16px;font-size:12px;top:2px;left:2px}
+}
+@media(max-height:700px){
+ #stages button{min-height:44px}
+ #stages{gap:5px}
+ dialog:has(#stages) #sheet{padding:15px}
+ dialog:has(#stages) #body{margin:10px 0 0}
+}
+@media(orientation:landscape) and (max-height:370px){
+ dialog:has(#stages) #sheet{padding:9px 14px}
+ dialog:has(#stages) #body{margin:7px 0 0;font-size:13px}
+ #body:has(#stages) p{padding:1px}
+}

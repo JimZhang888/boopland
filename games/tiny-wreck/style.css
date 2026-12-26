@@ -152,3 +152,53 @@ h2{font-size:24px}
  h1:lang(en),h1:lang(fr),h1:lang(es),h1:lang(pt-BR),h1:lang(de),h2{font-family:Georgia,"Yu Mincho",var(--hand)}
 }
 
+#quick{position:absolute;left:4px;top:6px;font-weight:600;font-size:14px;color:#855028;padding:0 10px}
+#quick svg{width:17px;height:17px}
+#total{color:#7d775f;font:14px/1.3 "Segoe UI",sans-serif;margin-left:-7px}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
+#tabs button{display:flex;flex-direction:column;gap:1px;border:1px solid #cabf9f;background:#f6efdf;padding:5px 1px;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+#tabs button small{font-size:12px;opacity:.88}
+#tabs button[aria-pressed=true]{background:#526f57;border-color:#4b6350;color:#fffbec}
+#rule{text-align:center;margin:6px 0 12px;font-size:14px;font-weight:600;color:#814429}
+#fire{background-color:#ab512d;border-color:#9b4828}
+#fire:hover{background-color:#873e22}
+#fire:disabled{background:#e4d9c3;color:#655b46;opacity:1;border-color:#c9bca3}
+#fire:disabled svg path{fill:#bfb295}
+#limit.armed b{color:var(--green)}
+@media(max-width:720px){
+ #total{margin-left:-4px;font-size:12px}
+ #tabs button{font-size:13px}
+ #rule{font-size:13px}
+ #quick{font-size:13px;top:0;left:0}
+ #levels{padding:0 6px}
+}
+@media(max-width:420px){
+ #tabs{gap:3px}
+ #summary{margin:9px 0}
+ #tabs button{font-size:12px}
+ #list{grid-template-columns:repeat(6,1fr);gap:6px}
+ #list button{font-size:17px;height:auto;aspect-ratio:auto}
+ #sheet{padding:0 9px 12px}
+ #goal{font-size:13px}
+ #goal svg{display:none}
+}
+@media(max-width:345px){
+ #list{grid-template-columns:repeat(5,1fr)}
+ #total{display:none}
+ #levels{min-width:60px}
+}
+@media(max-height:500px) and (min-width:501px){
+ #total{display:none}
+ #quick{left:auto;right:0;font-size:12px;top:0}
+ #rule{font-size:13px;margin:4px 0 6px}
+ #tabs{margin-bottom:4px}
+ #tabs button{padding:2px}
+ #goal{font-size:13px}
+}
+
+#overhead{position:absolute;top:6px;left:4px;background:#fffbefa8;color:#526950;font-weight:600;font-size:14px}
+#overhead svg{width:21px;height:21px}
+#overhead[aria-pressed=true]{background:#e1ebd2;border:1px solid #99ae81}
+@media(max-width:480px){#overhead{top:0;left:0;font-size:13px}}
+@media(max-height:500px) and (min-width:501px){#overhead{top:0;left:auto;right:0;font-size:12px}}
+
