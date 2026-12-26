@@ -72,15 +72,20 @@
         const messageKey = node.getAttribute(binding);
         const text = t(messageKey);
         if (text === messageKey) continue; // A page may register its dictionary after this script.
-        if (attribute) node.setAttribute(attribute, text);
-        else node.textContent = text;
+        // Registration and pageshow can apply the same dictionary again.
+        // Preserve existing text nodes and avoid notifying observers on a no-op.
+        if (attribute) {
+          if (node.getAttribute(attribute) !== text) node.setAttribute(attribute, text);
+        } else if (node.firstElementChild || node.textContent !== text) {
+          node.textContent = text;
+        }
       }
     }
     container.querySelectorAll('a[href]').forEach(localizeLink);
   }
 
   function updatePage() {
-    document.documentElement.lang = language;
+    if (document.documentElement.lang !== language) document.documentElement.lang = language;
     // Explicit URL state carries the setting between local HTML files even when
     // the browser isolates file:// storage or the visitor blocks localStorage.
     try {
@@ -119,7 +124,7 @@
       for (const record of records) for (const node of record.addedNodes) {
         if (node.nodeType !== 1) continue;
         if (node.matches('a[href]')) localizeLink(node);
-        node.querySelectorAll('a[href]').forEach(localizeLink);
+        if (node.firstElementChild) node.querySelectorAll('a[href]').forEach(localizeLink);
       }
     }).observe(document.body, { childList: true, subtree: true });
   });

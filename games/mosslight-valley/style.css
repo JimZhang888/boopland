@@ -152,3 +152,5 @@ button:focus-visible, a:focus-visible { outline-color: #bc7835; }
 @media(max-height:430px) and (orientation:landscape){
   .hotspot[data-id=home]{display:none}
 }
+
+.modal-foot a { display:flex; align-items:center; justify-content:center; min-height:40px; margin-block:-9px; }

@@ -50,3 +50,5 @@
 .feedback { background:#f3ead7; color:#593c2c }
 @media(max-height:480px){.duel .device { height:100% } .device img { height:85% }}
 @media(min-height:680px){.backs i { width:34px; height:25px } .backs i.empty::after { line-height:22px }}
+
+.topbar .back, .dialog-nav a { display:flex; align-items:center; min-height:38px; }

@@ -269,3 +269,5 @@ button.clue[aria-pressed=true] i,button.clue.marked i{color:#99341e;font-weight:
 }
 #calculate{margin:0 0 12px;font-size:13px}
 #calculation{display:block;color:#3e5d44;padding:5px 10px 12px}
+
+.dialog-footer a { min-width:38px; }

@@ -262,3 +262,5 @@ select,input{width:100%;border:1px solid #baa981;border-radius:5px;padding:8px;b
  nav{display:grid;grid-template-columns:1fr auto 1fr}
  nav div{justify-content:end}.back{justify-self:start}
 }
+
+nav .back { min-width:36px; }

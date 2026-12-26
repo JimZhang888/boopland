@@ -41,3 +41,6 @@ dialog[data-page=help] #modalBody::before { content:""; float:right; margin:0 0 
   #seaName { top:calc((100cqh - 66.667cqw)/4); left:50%; transform:translate(-50%,-50%); font-size:clamp(13px,4cqw,20px); white-space:nowrap }
   #seaName::after { content:""; position:absolute; top:calc(50cqh + 33.333cqw); left:50%; transform:translate(-50%,-50%); width:min(21cqw,calc((100cqh - 66.667cqw)/3)); aspect-ratio:1; background:url(compass.svg) center/contain no-repeat; opacity:.82 }
 }
+
+header a, .modalBack { display:flex; align-items:center; min-height:36px; }
+.modalBack { justify-content:center; }

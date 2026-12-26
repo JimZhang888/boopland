@@ -276,3 +276,5 @@ details small{display:block;color:#66634c}
 .lens small{white-space:pre;color:#476235;font:700 16px "Segoe UI"}
 #daily.complete #today:after{top:-7px;right:-6px;font-size:11px}
 @media(max-width:380px){.mini b{font-family:Arial,sans-serif}.mini .across{top:4%;right:4%}.mini .down{left:4%;bottom:4%}}
+
+.dialog-back { display:flex; align-items:center; justify-content:center; min-height:36px; }

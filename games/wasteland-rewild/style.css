@@ -313,3 +313,16 @@ h2 { font-size: 25px }
 .maps button[aria-current=true] { border-color:#547449; background-color:#edf1d4; box-shadow:inset 0 0 0 1px #547449 }
 .maps button svg { width:clamp(32px,8vw,51px); height:auto; aspect-ratio:1; flex:none; stroke:none; border-radius:3px }
 @media(max-width:460px){.maps button { padding:3px; gap:4px; font-size:14px }}
+
+.dialog-head .dialog-back { order:-1; display:grid; place-items:center; flex:0 0 40px; min-height:44px; color:inherit; border-radius:10px; }
+.dialog-head .dialog-back:hover, .dialog-head .dialog-back:focus-visible { background:#79542a14; }
+.dialog-head > h2 { flex:1; min-width:0; overflow-wrap:anywhere; }
+
+#modal[open][data-kind="welcome"] { display:flex; flex-direction:column; padding-bottom:10px; }
+#modal[data-kind="welcome"] .dialog-head, #modal[data-kind="welcome"] #modalActions { flex:none; }
+#modal[data-kind="welcome"] #modalBody { overflow:auto; overscroll-behavior:contain; margin-block:4px; }
+#modal[data-kind="welcome"] #modalActions { margin:6px 0 0; }
+@media (max-height:450px) and (min-width:480px) {
+  #modal[data-kind="welcome"] .cover { float:left; width:32%; height:98px; margin-right:12px; }
+  #modal[data-kind="welcome"] #modalBody p { margin:3px 0; line-height:1.45; }
+}

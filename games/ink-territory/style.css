@@ -177,3 +177,5 @@ dialog{overflow:hidden}
 /* Resolve shared grain from each actual stylesheet even on file URLs. */
 html body{background:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 33% 14%,#fffaf0,transparent 78%) #f4ecdb}
 body :is(dialog,.modal-paper),body button.primary:enabled:not(.paused){background-image:url("../../assets/game-grain.svg")}
+
+.modal-paper .modal-back { display:flex; align-items:center; min-height:36px; }

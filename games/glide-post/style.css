@@ -234,7 +234,7 @@ dialog::backdrop { background: #484b3a54; backdrop-filter: blur(2px); }
 dialog[data-kind="help"] { width: min(790px, calc(100vw - 22px)); }
 dialog[data-kind="journey"] { width: min(580px, calc(100vw - 22px)); }
 .dialog-head { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; border-bottom: 1px dashed var(--line); margin: 0 19px; padding: 12px 0 10px; }
-.dialog-head h2 { flex: 1; font-size: clamp(19px,2vw,26px); }
+.dialog-head h2 { text-wrap:balance; flex: 1; font-size: clamp(19px,2vw,26px); }
 .dialog-head button { width: 44px; padding: 0; font: 23px/1 sans-serif; }
 #dialog-body { padding: 16px 21px 19px; overflow: auto; overscroll-behavior: contain; }
 .help-layout { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px; }
@@ -356,4 +356,10 @@ dialog[data-kind="help"] .dialog-actions { justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+dialog[data-kind="help"] .dialog-actions {
+  position:sticky; bottom:0; z-index:1; padding-top:8px;
+  background:var(--card) url("./paper.svg");
+  box-shadow:0 20px 0 var(--card);
 }

@@ -223,3 +223,7 @@ button.primary{background-color:#536f58;color:#fffbf1}
 @media(max-height:345px){
  .side-actions button,.side-actions button:first-child{min-height:40px}
 }
+
+.dialog-head .dialog-back { order:-1; display:grid; place-items:center; flex:0 0 40px; min-height:44px; color:inherit; border-radius:10px; }
+.dialog-head .dialog-back:hover, .dialog-head .dialog-back:focus-visible { background:#79542a14; }
+.dialog-head > h2 { flex:1; min-width:0; overflow-wrap:anywhere; }

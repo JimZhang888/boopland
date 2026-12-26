@@ -159,3 +159,13 @@ dialog[open] { display:flex; flex-direction:column; }
 #repair-mode{width:100%;min-height:44px;margin-bottom:6px}
 
 .repair-note{font-size:.88em;line-height:1.5;margin:6px 0;color:#65523a}
+
+.topbar .back { display:flex; align-items:center; min-height:38px; }
+.topbar .back svg { display:none; }
+@media (max-width:520px) {
+  .topbar .back { flex:0 0 44px; min-height:44px; justify-content:center; }
+  .topbar .back svg { display:block; }
+  .topbar .back span { display:none; }
+  .brand h1 { min-width:0; overflow-wrap:anywhere; }
+}
+@media (max-width:365px) { .brand:not(:lang(zh)) svg { display:none; } }

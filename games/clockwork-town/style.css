@@ -84,3 +84,7 @@ h1{min-width:0}h1>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap
   dialog:is([data-mode=lightDone],[data-mode=pump],[data-mode=waterDone],[data-mode=cabinet],[data-mode=bridgeDone],[data-mode=clockDrive]) .dialog-copy,dialog:is([data-mode=lightDone],[data-mode=pump],[data-mode=waterDone],[data-mode=cabinet],[data-mode=bridgeDone],[data-mode=clockDrive]) .dialog-actions{grid-column:2;margin:0}
   .chapter-map{margin:6px 0;gap:5px}.chapter-map button{min-height:44px;font-size:11px}
 }
+
+@media (max-width:400px) {
+  .topbar h1 > span:is(:lang(de),:lang(es),:lang(pt),:lang(fr),:lang(en)) { white-space:normal; font-size:13px; line-height:1.16; overflow-wrap:anywhere; }
+}

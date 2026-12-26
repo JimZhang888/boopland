@@ -3,6 +3,14 @@
 (() => {
   'use strict';
   const entry = document.currentScript;
+  // A held Enter key generates another native click on every repeat, even if
+  // the first click transferred focus to the dialog's return link.
+  window.addEventListener('keydown', event => {
+    if (event.repeat && event.key === 'Enter' &&
+        (event.target instanceof HTMLButtonElement || event.target instanceof HTMLAnchorElement)) {
+      event.preventDefault();
+    }
+  }, true);
   // Only a same-origin game opened by the lobby has a live list to return to.
   const player = window.frameElement?.booplandPlayer;
   const params = new URL(location.href).searchParams;

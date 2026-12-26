@@ -307,3 +307,5 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
 @media(max-width:360px),(max-height:370px){
   #reply,#reply:lang(zh-CN){font-size:12px}
 }
+
+.mast nav .back { min-width:36px; min-height:34px; }

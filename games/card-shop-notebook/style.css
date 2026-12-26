@@ -246,3 +246,5 @@ html body, body .modal, body button.primary:enabled:not(.paused) {background-ima
 .faces small {font-size:.75rem;overflow-wrap:anywhere}
 @media(max-width:750px),(max-height:520px){.pet-line{display:none}}
 @media(max-width:380px){.topbar:has(#club b) .back{max-width:24%}#club:has(b){gap:2px;font-size:.7rem;max-width:46%;white-space:normal}#club:has(b) svg{width:20px;flex:none}}
+
+.topbar .back, .modal-footer a { display:flex; align-items:center; min-height:40px; }

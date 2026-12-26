@@ -198,3 +198,5 @@
   .map-stamps .mode-badge { padding: 2px 0; border: none; white-space: normal; }
   #chapter-badge { display: none; }
 }
+
+.topbar .back { min-width:40px; justify-content:center; }

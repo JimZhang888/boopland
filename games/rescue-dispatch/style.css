@@ -356,3 +356,5 @@ body {font-variant-numeric:tabular-nums}
  .plan-row .rail{height:9px}
  .plan-row .rail::after{height:13px}
 }
+
+.topbar .back, .modal > footer a { display:flex; align-items:center; min-height:36px; }

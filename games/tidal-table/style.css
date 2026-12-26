@@ -60,3 +60,23 @@ dialog{width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 32px);border
  .open-button { justify-content:center; padding-inline:4px; }
  .open-button > span:last-child { display:none; }
 }
+
+.dialog-heading .dialog-back { order:-1; display:grid; place-items:center; flex:0 0 40px; min-height:44px; color:inherit; border-radius:10px; }
+.dialog-heading .dialog-back:hover, .dialog-heading .dialog-back:focus-visible { background:#79542a14; }
+.dialog-heading > div { flex:1; min-width:0; overflow-wrap:anywhere; }
+
+.topbar .back { min-height:40px; }
+#dialog[open]:has(.intro-steps) { display:flex; flex-direction:column; }
+#dialog:has(.intro-steps) #dialog-content { overflow:auto; overscroll-behavior:contain; }
+#dialog:has(.intro-steps) #dialog-actions { flex:none; margin-top:10px; }
+@media (max-height:450px) {
+  #dialog:has(.intro-steps) { padding:8px 16px 12px; }
+  #dialog:has(.intro-steps) .dialog-heading { padding:0 0 5px; margin-bottom:4px; align-items:center; }
+  #dialog:has(.intro-steps) .dialog-heading .icon-button { margin:0; }
+  #dialog:has(.intro-steps) .dialog-heading h2 { font-size:20px; margin:0; }
+  #dialog:has(.intro-steps) .eyebrow { display:none; }
+  #dialog:has(.intro-steps) #dialog-content p { margin:4px 0; font-size:13px; line-height:1.4; }
+  #dialog .intro-steps { margin:3px 0; }
+  #dialog .intro-steps > div { line-height:1.35; text-wrap:balance; }
+  #dialog .intro-steps svg { height:32px; margin-bottom:3px; }
+}

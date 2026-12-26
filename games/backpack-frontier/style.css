@@ -528,3 +528,5 @@ dialog::backdrop { background: #38423061; backdrop-filter: blur(5px) }
   *, *::before, *::after { transition: none !important; animation: none !important }
   .traveller.strike { transform: none }
 }
+
+.modal-shell .modal-back { display:flex; align-items:center; min-height:36px; padding-block:3px; }

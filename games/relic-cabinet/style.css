@@ -70,3 +70,5 @@ dialog{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding
 .tray button[aria-pressed="true"] { box-shadow:inset 0 -3px #975d2d; }
 .entry-title>svg { flex-shrink:0; }
 .welcome-art { background: url("../../assets/game-grain.svg"),#fbf0dc; border-color:#d3bb92; }
+
+#modal .modal-back { min-height:36px; }

@@ -74,3 +74,5 @@ dialog { background:#fff9eb url("../../assets/game-grain.svg"); border:1px solid
  #tools #palette button span{hyphens:auto}
  #tools #palette button svg{height:21px}
 }
+
+header > a { min-width:38px; justify-content:center; }

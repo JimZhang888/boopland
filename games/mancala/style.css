@@ -277,3 +277,5 @@ button[aria-pressed=true]{background-color:#e6edd3!important;box-shadow:inset 0 
  .board .pit-number{font-size:9px;bottom:1%}
  .board .pit .pit-count{font-size:21px}
 }
+
+.dialog-actions > a { display:flex; align-items:center; justify-content:center; min-height:38px; }
