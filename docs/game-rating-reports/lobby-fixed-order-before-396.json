@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-19",
+  "reason": "保留首页 12 款和第 13 位的纸上台球。第 14–24 位优先展示容易上手、适合反复玩的游戏。合成小兔和苔光山谷仍在第 26、27 位。",
+  "application": "普通条目按 compositeScore 降序，同分保持清单顺序，待评随后；再将 lobbyRank 为正整数的条目插入对应的完整大厅位置。相同排位按清单顺序连续放置，超出普通列表的位置放在普通列表末尾。lobbyPlacement:last 始终最后；所有分数和清单原始编号保持不变。先排序，再搜索、分类和分页。",
+  "games": [
+    {
+      "slug": "pocket-traffic",
+      "title": "口袋停车场",
+      "lobbyRank": 1
+    },
+    {
+      "slug": "pipe-workshop",
+      "title": "管线工坊",
+      "lobbyRank": 2
+    },
+    {
+      "slug": "glide-post",
+      "title": "滑行邮差",
+      "lobbyRank": 3
+    },
+    {
+      "slug": "cat-merge",
+      "title": "合成小猫",
+      "lobbyRank": 4
+    },
+    {
+      "slug": "pocket-civilization",
+      "title": "袖珍文明",
+      "lobbyRank": 5
+    },
+    {
+      "slug": "clockwork-town",
+      "title": "发条小镇",
+      "lobbyRank": 6
+    },
+    {
+      "slug": "maxtd",
+      "title": "纸上防线",
+      "lobbyRank": 7
+    },
+    {
+      "slug": "animal-match",
+      "title": "一个消消乐",
+      "lobbyRank": 8
+    },
+    {
+      "slug": "caravan-trader",
+      "title": "商队远行",
+      "lobbyRank": 9
+    },
+    {
+      "slug": "cat-sokoban",
+      "title": "猫咪推箱子",
+      "lobbyRank": 10
+    },
+    {
+      "slug": "paper-bridge",
+      "title": "纸桥工程师",
+      "lobbyRank": 11
+    },
+    {
+      "slug": "paper-wardrobe",
+      "title": "纸间衣橱",
+      "lobbyRank": 12
+    },
+    {
+      "slug": "paper-billiards",
+      "title": "纸上台球",
+      "lobbyRank": 13
+    },
+    {
+      "slug": "hamster-pusher",
+      "title": "仓鼠推币机",
+      "lobbyRank": 14
+    },
+    {
+      "slug": "puff-pops",
+      "title": "绒球碰碰消",
+      "lobbyRank": 15
+    },
+    {
+      "slug": "acorn-bowling",
+      "title": "松果保龄球",
+      "lobbyRank": 16
+    },
+    {
+      "slug": "cake-halves",
+      "title": "蛋糕分一分",
+      "lobbyRank": 17
+    },
+    {
+      "slug": "pocket-vortex",
+      "title": "黑洞大吞噬",
+      "lobbyRank": 18
+    },
+    {
+      "slug": "odd-buddies",
+      "title": "谁不一样",
+      "lobbyRank": 19
+    },
+    {
+      "slug": "paper-stack",
+      "title": "叠叠高",
+      "lobbyRank": 20
+    },
+    {
+      "slug": "berry-loop",
+      "title": "莓果圈圈",
+      "lobbyRank": 21
+    },
+    {
+      "slug": "marble-rush",
+      "title": "弹珠派对",
+      "lobbyRank": 22
+    },
+    {
+      "slug": "puppy-shelter",
+      "title": "画线救小狗",
+      "lobbyRank": 23
+    },
+    {
+      "slug": "ice-paws",
+      "title": "猫爪冰球",
+      "lobbyRank": 24
+    },
+    {
+      "slug": "rabbit-merge",
+      "title": "合成小兔",
+      "lobbyRank": 26
+    },
+    {
+      "slug": "mosslight-valley",
+      "title": "苔光山谷",
+      "lobbyRank": 27
+    }
+  ]
+}

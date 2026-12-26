@@ -32,12 +32,23 @@ global.window = { BooplandI18n: { register(scope, messages) {
 } } };
 require('./games-i18n.js');
 require('./gamelist.js');
+// Match the lobby before filtering. A change in scores can now change page one.
+const ordinary = window.GAME_LIST.filter(game => game.lobbyPlacement !== 'last');
+const pinned = g => Number.isSafeInteger(g.lobbyRank) && g.lobbyRank > 0;
+const score = g => Number.isFinite(g.compositeScore) ? g.compositeScore : -Infinity;
+const ranked = ordinary.filter(g => !pinned(g)).sort((a,b) => score(b) - score(a));
+let next = 0;
+for (const game of ordinary.filter(pinned).sort((a,b) => a.lobbyRank - b.lobbyRank)) {
+  const index = Math.max(next, Math.min(game.lobbyRank - 1, ranked.length));
+  ranked.splice(index, 0, game);
+  next = index + 1;
+}
+const firstPage = new Set(ranked.concat(window.GAME_LIST.filter(g => g.lobbyPlacement === 'last')).slice(0,12));
 for (const game of window.GAME_LIST) {
   const locales = Object.values(game.locales || {});
   const titles = [game.title, ...locales.map(words => words.title)];
   const zh = game.locales?.['zh-CN']?.title || game.title;
-  // The first page is pinned by lobbyRank, independently of registry order.
-  if (game.lobbyPlacement !== 'last' && game.lobbyRank >= 1 && game.lobbyRank <= 12) {
+  if (firstPage.has(game)) {
     first.push(zh);
     labels.push(...titles);
     introductions.push(game.description, ...locales.map(words => words.description));

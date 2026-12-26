@@ -95,7 +95,7 @@ Compact, tender, close grouping centered on generous warm cream paper, waist-up 
 
 缩短小窗口的人物区，横屏工具栏保留在同一屏内。实测在新页面选水果后关闭旧页，选取记录仍在。
 
-普通存档通过 [game-progress.js](../../assets/game-progress.js) 防止旧页面在后台或退出时写回过期快照。沿用原存档键和格式，随机开局仍使用临时存储。当前入口的启动脚本计数为 6。大厅已统一登记，评分待定。
+普通存档通过 [game-progress.js](../../assets/game-progress.js) 防止旧页面在后台或退出时写回过期快照。沿用原存档键和格式，随机开局仍使用临时存储。当前入口的启动脚本计数为 6。大厅已统一登记，见[本批评分](../../docs/game-rating-reports/collection-396.md)。
 
 Windows 无头 Chrome 另测中、德两种语言各 23 个视口的首屏与转屏、Esc 暂停与恢复、两个普通标签页先后关闭及 4 种损坏存档的启动与帮助。触控由浏览器模拟，未使用实体手机。
 

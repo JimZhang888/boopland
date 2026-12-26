@@ -65,7 +65,7 @@ Generate ONE landscape game sprite sheet with transparent background. EXACTLY TW
 
 修正 Esc 暂停立即关闭。预览招式时，Esc 优先退出预览。两页同时打开后，在新页面走棋并等待狐狸应对，关闭旧页后棋局保留。
 
-普通存档通过 [game-progress.js](../../assets/game-progress.js) 防止旧页面在后台或退出时写回过期快照。沿用原存档键和格式，随机开局仍使用临时存储。当前入口的启动脚本计数为 7。大厅已统一登记，评分待定。
+普通存档通过 [game-progress.js](../../assets/game-progress.js) 防止旧页面在后台或退出时写回过期快照。沿用原存档键和格式，随机开局仍使用临时存储。当前入口的启动脚本计数为 7。大厅已统一登记，见[本批评分](../../docs/game-rating-reports/collection-396.md)。
 
 Windows 无头 Chrome 另测中、德两种语言各 23 个视口的首屏与转屏、Esc 暂停与恢复、两个普通标签页先后关闭及 4 种损坏存档的启动与帮助。触控由浏览器模拟，未使用实体手机。
 

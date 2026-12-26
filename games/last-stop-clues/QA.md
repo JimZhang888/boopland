@@ -75,7 +75,7 @@ Windows，本地 Node.js 与 Playwright Core 1.66.0，独立无头 Google Chrome
 
 按住退格键只撤回一次，方向键仍可连续导航。新页选中 6 号站后退出旧页，站点选择保留。两套题再次核对 225 组合法走法。
 
-普通存档通过 [game-progress.js](../../assets/game-progress.js) 防止旧页面在后台或退出时写回过期快照。沿用原存档键和格式，随机开局仍使用临时存储。当前入口的启动脚本计数为 7。大厅已统一登记，评分待定。
+普通存档通过 [game-progress.js](../../assets/game-progress.js) 防止旧页面在后台或退出时写回过期快照。沿用原存档键和格式，随机开局仍使用临时存储。当前入口的启动脚本计数为 7。大厅已统一登记，见[本批评分](../../docs/game-rating-reports/collection-396.md)。
 
 Windows 无头 Chrome 另测中、德两种语言各 23 个视口的首屏与转屏、Esc 暂停与恢复、两个普通标签页先后关闭及 4 种损坏存档的启动与帮助。触控由浏览器模拟，未使用实体手机。
 
