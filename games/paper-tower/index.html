@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f6f1e5">
-  <title data-i18n="tower.title">纸塔工程师</title>
+  <title data-i18n="tower.title">摩登时代</title>
   <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
   <link rel="icon" href="foreman.svg">
   <script defer src="../../analytics.js"></script>
@@ -43,6 +43,13 @@
    <path fill="#c6d5d6" d="M5 19l16 6v5l-6-2v5l6 2v5L5 34v-5l6 2v-5l-6-2Z"/>
    <path d="m15 21 29-16m-24 17 19-10m-14 22 27-14" stroke="#f8f9e8" opacity=".8"/>
    <path d="m27 29 1-.5m7-4 1-.5m6-4 1-.5" stroke-width="2"/>
+  </symbol>
+  <symbol id="stone" viewBox="0 0 60 42" stroke="#665e57" stroke-width="1.3">
+   <path fill="#b1a799" d="m4 20 34-17 17 6v14L21 40 4 34Z"/>
+   <path fill="#e4ddcf" d="m4 20 34-17 17 6-34 18Z"/>
+   <path fill="#cdc4b7" d="m4 20 17 7v13L4 34Z"/>
+   <path d="m8 25 1-1m5 7 2 1m-6 1 1-1m13-2 1-1m1 6 2-2m8-9 1 1m7-5 2-2m2 6 1-1m-26-5 2-1m13-7 3 1m-9 5 1 1" stroke-width="2" opacity=".65"/>
+   <path stroke="#fff7ea" d="M6 20l15 6L53 9m-30 20 25-13"/>
   </symbol>
   <symbol id="rope" viewBox="0 0 60 42" stroke="#5b6446">
    <g fill="none" stroke-width="6" transform="rotate(-22 30 21)">
@@ -84,17 +91,18 @@
     <button data-tool="0"><svg><use href="#wood"/></svg><strong data-i18n="wood"></strong><small>4 / m</small></button>
     <button data-tool="1"><svg><use href="#iron"/></svg><strong data-i18n="steel"></strong><small>9 / m</small></button>
     <button data-tool="2"><svg><use href="#rope"/></svg><strong data-i18n="cable"></strong><small>2 / m</small></button>
+    <button data-tool="3"><svg><use href="#stone"/></svg><strong data-i18n="concrete"></strong><small>6 / m</small></button>
    </div>
    <div class="tools">
     <button id="undoBtn" data-i18n-title="undo" data-i18n-label="undo"><svg><use href="#undo"/></svg><span data-i18n="undo"></span></button>
     <button id="redoBtn" data-i18n-title="redo" data-i18n-label="redo"><svg style="transform:scaleX(-1)"><use href="#undo"/></svg><span data-i18n="redo"></span></button>
-    <button data-tool="3" data-i18n-title="erase" data-i18n-label="erase"><svg><use href="#rubber"/></svg><span data-i18n="erase"></span></button>
+    <button data-tool="4" data-i18n-title="erase" data-i18n-label="erase"><svg><use href="#rubber"/></svg><span data-i18n="erase"></span></button>
     <button id="clear" data-i18n-title="clear" data-i18n-label="clear"><svg><use href="#trash"/></svg><span data-i18n="clear"></span></button>
    </div>
    <button class="primary" id="start"><svg><use href="#play"/></svg><span data-i18n="test"></span></button>
   </section>
   <section id="run" hidden>
-   <div class="info"><h2 id="phase" role="status"></h2><b id="now"></b><div id="stress" class="track"><i></i></div><p id="summary"></p><div id="steps" aria-hidden="true"></div></div>
+   <div class="info"><h2 id="phase" role="status"></h2><b id="now"></b><div id="stress" class="track"><i></i></div><p id="summary"></p><p id="diagnosis" hidden></p><div id="steps" aria-hidden="true"></div></div>
    <div class="pair"><button id="pause"></button><button id="speed">1×</button><button id="extend" hidden data-i18n="more"></button><button id="next" hidden data-i18n="next"></button></div>
    <button id="build" class="primary" data-i18n="build"></button>
   </section>

@@ -138,7 +138,7 @@
   function beam(a,b,m,stress=null,broken=false,select=false) {
     const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
     if(d<1)return;
-    const w=clamp(S*(m===1 ? .226 : .19),3,16);
+    const w=clamp(S*(m===3 ? .27 : m===1 ? .226 : .19),3,17);
     c.save();c.translate(...a);c.rotate(Math.atan2(dy,dx));
     if(select)line(0,0,d,0,'#d44e3966',w+8);
     const shade=stress===null?null:heat(stress);
@@ -148,6 +148,14 @@
       line(0,1,d,1,'#53482b',w*.51);
       line(0,0,d,0,shade||'#9b9b58',w*.38);
       c.setLineDash([2,4]);line(0,-.4,d,-.4,'#fff3be',w*.15);c.setLineDash([]);
+    } else if(m===3){
+      rect(1,2-w/2,d,w,2,'#65584932');
+      rect(0,-w/2,d,w,1,shade||gradient(-w/2,w,'#e5ded3','#c2b9ab','#a2988b'),'#655e54',clamp(w*.13,.85,2));
+      line(2,-.32*w,d-2,-.32*w,'#fff9e595',w*.14);
+      for(let i=5;i<d-3;i+=7){
+        circle(i,w*.23*Math.sin(i*17),clamp(w*(.06+.029*Math.sin(i)),.45,1.6),'#5c574d99');
+        circle(i+2.4,w*.24*Math.cos(i),w*.056,'#faf3dea0');
+      }
     } else {
       const rim=m?'#435662':'#855535';
       rect(1,2-w/2,d,w,2,'#75513230');
@@ -166,12 +174,12 @@
     }
     c.restore();
   }
-  function weight(x,y,angle,span,offset,amount,travel) {
-    const k=clamp(S/52,.38,1.58),u=span/2+9*k;
+  function weight(x,y,angle,span,amount,travel) {
+    const k=clamp(S/52,.36,1.58),u=span/2;
     c.save();c.translate(x,y);c.rotate(angle);
     rect(-u,-13*k,2*u,10*k,2,'#6a8b82','#435f57',1.35);
     line(-u+2,-10*k,u-2,-10*k,'#b7ccb2',k*1.8);
-    c.translate(span*offset,-14*k-travel);c.scale(k,k);
+    c.translate(0,-14*k-travel);c.scale(k,k);
     c.save();c.scale(.99,.99);
     c.beginPath();c.arc(0,-38,13,0,tau);paint(null,'#8e432e',10);
     c.beginPath();c.arc(0,-38,13,0,tau);paint(null,'#da7950',6.6);
@@ -182,8 +190,31 @@
     path([[-29,-5],[-22,-31],[-18,-33],[2,-33]],null,'#ffd5a5',1.9,false);
     for(let i=0;i<5;i++)line(23+i*.8,-22+i*3,17+i*1.55,-16+i*3,'#a7473370',1.15);
     rect(-33,-6,66,6,2.2,'#ad5138','#81402c',1.5);
-    text(amount+' t',0,-18,amount.toString().length>3?14:18,'#fffbe1',true);
+    text(amount+' t',0,-18,amount.toString().length>=5?12:amount.toString().length>3?14:18,'#fffbe1',true);
     c.restore();
+  }
+  function loadedBeam(b,m) {
+    const a=[px(b.a.x),py(b.a.y)],z=[px(b.b.x),py(b.b.y)];
+    if(b.broken||!b.patch||!b.pressure||Math.abs(Tower.beamSag(b,.5))*S<.65)
+      return beam(a,z,m,b.stress,b.broken);
+    const pts=[];
+    for(let i=0;i<=24;i++){
+      const f=i/24;
+      pts.push([a[0]+(z[0]-a[0])*f,a[1]+(z[1]-a[1])*f-Tower.beamSag(b,f)*S]);
+    }
+    const w=clamp(S*(m===3 ? .27 : m===1 ? .226 : .19),3,17);
+    path(pts,null,'#585645',w,false);
+    path(pts,null,heat(b.stress),w*.76,false);
+    path(pts.map(([x,y])=>[x,y-w*.23]),null,'#fffbd580',w*.13,false);
+  }
+  function arrows(s){
+    const k=clamp(S/46,.53,1.25);
+    for(const p of s.contacts){
+      const h=8+29*p.share;
+      c.save();c.translate(px(p.x),py(p.y)+8*k);c.scale(k,k);
+      path([[-2,0],[2,0],[2,h-6],[6,h-6],[0,h+1],[-6,h-6],[-2,h-6]],'#ac4424','#fff8e7',1.25);
+      c.restore();
+    }
   }
   function pencil(x,y) {
     c.save();c.translate(x,y);c.rotate(-.89);const k=clamp(S/51,.45,1.6);c.scale(k,k);
@@ -218,7 +249,7 @@
     const sim=v.sim,live=sim && !sim.stop,rail=live?sim.rail:Tower.deck(v.edges);
     const pts=Tower.nodes(v.edges,v.L);
     if(live) {
-      for(const b of sim.bars)beam([px(b.a.x),py(b.a.y)],[px(b.b.x),py(b.b.y)],v.edges[b.i][4],b.stress,b.broken);
+      for(const b of sim.bars)loadedBeam(b,v.edges[b.i][4]);
       for(const p of sim.joints)if(!p.pin)joint(px(p.x),py(p.y));
     } else {
       v.edges.forEach(([x,y,X,Y,m],i)=>beam([px(x),py(y)],[px(X),py(Y)],m,null,false,i===v.erase));
@@ -226,24 +257,27 @@
     }
     for(const x of v.L.anchors)joint(px(x),Y,true);
     if(rail) {
-      const a=live?sim.left:{x:rail.l,y:rail.y},b=live?sim.right:{x:rail.r,y:rail.y};
+      const shoe=sim?sim.plate.shoe:Tower.footprint(rail,v.L.offset);
+      const a=live?sim.left:{x:shoe.lo,y:rail.y},b=live?sim.right:{x:shoe.hi,y:rail.y};
       const dy=a.y-b.y,dx=b.x-a.x;
       c.save();
       if(!sim && (v.from || (v.hover && v.hover[1]>rail.y && v.hover[0]>=rail.l && v.hover[0]<=rail.r)))c.globalAlpha=.26;
-      const value=sim?(sim.stop?sim.held:sim.goal):v.L.load;
-      weight(px((a.x+b.x)/2),py((a.y+b.y)/2),Math.atan2(dy,dx),Math.hypot(dx,dy)*S,v.L.offset,value,
-        live ? Math.max(0,1-sim.age*Tower.dt/.48)**2*.53*S:0);
+      const value=sim?(sim.stop?sim.held:v.L.free?sim.load.toFixed(1):sim.goal):v.L.free?0:v.L.load;
+      const fall=live&&sim.failed?.reason==='deckBreak'?Math.min(a.y,b.y,8*((sim.tick-sim.failed.tick)*Tower.dt)**2):0;
+      weight(px((a.x+b.x)/2),py((a.y+b.y)/2-fall),Math.atan2(dy,dx),Math.hypot(dx,dy)*S,value,
+        live && !v.L.free ? Math.max(0,1-sim.age*Tower.dt/.48)**2*.53*S:0);
       c.restore();
+      if(live&&!sim.failed&&sim.load>0)arrows(sim);
     }
     const ghost=v.guide;
-    if(ghost&&!sim&&!v.from&&v.tool!==3){
+    if(ghost&&!sim&&!v.from&&v.tool!==Tower.types.length){
       const [a,b,x,y]=ghost;
       c.setLineDash([S*.14,S*.12]);line(px(a),py(b),px(x),py(y),'#d46a37',clamp(S*.068,2,5));c.setLineDash([]);
       for(const [i,j] of [[a,b],[x,y]])circle(px(i),py(j),clamp(S*.205,7,17),'#ef8f2a19','#d2672f',1.75);
       const [i,j]=a>x?[a,b]:[x,y];
       if(px(i)+S*1.34<W&&py(j)>S*1.45)pencil(px(i)+3,py(j)-3);
     }
-    if(!sim && v.tool!==3) {
+    if(!sim && v.tool!==Tower.types.length) {
       if(v.from && v.hover) {
         const a=v.from,b=v.hover;
         c.save();c.globalAlpha=.69;
@@ -252,9 +286,10 @@
       for(const p of [v.from,v.hover]) if(p)circle(px(p[0]),py(p[1]),clamp(S*.2,6,15),'#5f986636',v.invalid?'#be5639':'#40775c',2);
     }
     if(sim?.stop || v.mark!=null) {
-      const i=sim?.failed?.bar?.i ?? v.mark;
-      if(i!=null && v.edges[i]) {
+      const marks=sim?.firstBreak?.bars.map(b=>b.i)??v.mark??[];
+      for(const i of marks) {
         const [x,y,a,b]=v.edges[i],h=px((x+a)/2),k=py((y+b)/2);
+        line(px(x),py(y),px(a),py(b),'#be3c28bb',clamp(S*.1,2.7,6));
         circle(h,k,clamp(S*.38,10,24),'#ffeee59c','#c04f32',2.6);
         const r=clamp(S*.15,4,11);
         line(h-r,k-r,h+r,k+r,'#c04f32',2.6);line(h+r,k-r,h-r,k+r,'#c04f32',2.6);

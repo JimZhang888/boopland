@@ -1,0 +1,224 @@
+Folio({ art: 'penguin seal', icon: 'penguin', h: 587, drag: true, max: true }, (F, l, index, data) => {
+  const {
+    c,
+    green,
+    rust,
+    paper,
+    line,
+    box,
+    circle,
+    poly,
+    stroke,
+    pic,
+    local,
+    dist,
+    clone,
+    burst,
+    stats,
+    tools,
+    say,
+    finish,
+    draw,
+    ended,
+    review,
+  } = F;
+  const R = Rules;
+
+  let s = data?.s || R.start(l),
+    history = data?.history || [],
+    on = false,
+    a,
+    b,
+    chip,
+    // Earlier saves kept positions but no explicit paused flag before the first cut.
+    notice =
+      history.length || s.animals.some(([x, y], i) => x !== l.animals[i][0] || y !== l.animals[i][1])
+        ? 'pause'
+        : '',
+    acc = 0;
+  const count = () => s.animals.filter((p) => !p[4]).length,
+    ratio = () => Math.round((1000 * R.area(s.ice)) / R.area(R.levels[index].poly)) / 10;
+  function cancel() {
+    a = b = null;
+  }
+  function toggle() {
+    on = !on;
+    cancel();
+    notice = on ? 'slice' : 'pause';
+  }
+  function up(p) {
+    if (!a || !on || ended()) return;
+    let r = R.cut(s, a, p);
+    cancel();
+    if (r.error) {
+      notice = r.error;
+      return;
+    }
+    history.push(clone(s));
+    s = r.state;
+    chip = { ...r, time: 0 };
+    notice = 'slice';
+    burst(...r.leave[0]);
+    if (!count() || !s.left) {
+      on = false;
+      finish(!count(), ratio(), null, null, count() ? 'few' : null);
+    }
+  }
+  function tick(dt) {
+    if (chip && (chip.time += dt) > 0.55) chip = null;
+    if (!on) return;
+    acc += dt * (a ? 0.27 : 1);
+    while (acc >= 1 / 120) {
+      R.tick(s, 1 / 120);
+      acc -= 1 / 120;
+    }
+  }
+  function animals(arr) {
+    for (let [x, y, v, u, k] of arr) {
+      circle(x, y, 22, k ? '#e4f6fd' : '#ffedce', k ? '#498296' : '#b07a47', 1.6);
+      pic(k ? 'penguin' : 'seal', x, y, 44, 43, 0.09 * Math.sin(x * 0.075 + y * 0.05), k ? v < 0 : v > 0);
+    }
+  }
+  function floe(points) {
+    poly(
+      points.map(([x, y]) => [x, y + 10]),
+      '#82b9c6',
+      '#518b9a',
+      3,
+    );
+    poly(points, '#edfaf9', '#619dac', 3);
+  }
+  function paint() {
+    box(5, 5, 590, 490, '#a8d4db', '#7fb8c8', 23);
+    for (let i = 0; i < 16; i++) {
+      let x = 34 + ((i * 113) % 496),
+        y = 50 + ((i * 97) % 404);
+      stroke(
+        [
+          [x, y],
+          [x + 19, y - 3],
+          [x + 32, y + 1],
+          [x + 45, y - 2],
+        ],
+        '#d3eef2',
+        3,
+      );
+    }
+    if (chip) {
+      let v = chip.time / 0.55;
+      c.save();
+      c.globalAlpha = 1 - v;
+      c.translate(...chip.normal.map((x) => x * v * 105));
+      floe(chip.piece);
+      animals(chip.leave);
+      c.restore();
+    }
+    floe(s.ice);
+    let preview;
+    for (const p of s.rings || []) {
+      local(...p, 0.4, () => {
+        circle(0, 0, R.ringRadius - 4, null, '#87513a', 11);
+        circle(0, 0, R.ringRadius - 4, null, '#fffbec', 8);
+        circle(0, 0, R.ringRadius - 4, null, '#d9593e', 8, [10, Math.PI * 7.5 - 10]);
+      });
+    }
+    if (a && b && dist(a, b) > 5) {
+      let r = R.cut(s, a, b),
+        u = a.map((x, i) => ((x - b[i]) * 950) / dist(a, b));
+      preview = r;
+      if (r.piece) poly(r.piece, '#f3c08d97');
+      let d = new Path2D();
+      s.ice.forEach(([x, y]) => d.lineTo(x, y));
+      d.closePath();
+      c.save();
+      c.clip(d);
+      stroke([a.map((x, i) => x + u[i]), b.map((x, i) => x - u[i])], r.error ? rust : green, 5, [12, 8]);
+      c.restore();
+      circle(...a, 8, green);
+      circle(...b, 9, r.error ? rust : green);
+    }
+    animals(s.animals);
+    for (let i = 0; i < l.cuts; i++)
+      local(57 + i * 46, 550, -0.25, () => {
+        box(-9, -24, 18, 48, i < s.left ? '#b2d6da' : '#ece6d3', i < s.left ? '#508399' : line, 5);
+        stroke(
+          [
+            [0, -16],
+            [0, 4],
+          ],
+          paper,
+          4,
+        );
+      });
+    box(208, 537, 338, 24, '#e4decb', line);
+    box(208, 537, (338 * ratio()) / 100, 24, '#79babb', null);
+    if (preview?.state) {
+      let kept = Math.round((1000 * R.area(preview.state.ice)) / R.area(l.poly)) / 10;
+      box(208, 537, (338 * kept) / 100, 24, green, null);
+      box(235, 516, 246, 60, paper, green, 18, 2);
+      F.text(kept + '%', 311, 546, 30, green, 112);
+      pic('seal', 392, 546, 47);
+      F.text('−' + preview.leave.length, 443, 546, 28, rust);
+    } else if (preview?.error) {
+      box(184, 513, 403, 67, paper, rust, 14);
+      F.text(F.t(preview.error), 386, 548, 24, rust, 382);
+    } else pic('penguin', 531, 542, 72);
+    if (s.rings?.length) {
+      for (let p of s.rings) {
+        const overlap = s.animals.some((q) => dist(p, q) < 42);
+        if (overlap || preview?.error === 'ring') {
+          circle(...p, R.ringRadius, null, paper, 6);
+          circle(...p, R.ringRadius, null, rust, 4, [10, 5]);
+        }
+      }
+    }
+  }
+  function ui() {
+    stats(['cuts', s.left], ['area', ratio() + '%'], ['seals', count()]);
+    say(
+      ended()
+        ? count()
+          ? 'few'
+          : 'won'
+        : s.rings?.length && (!notice || notice === 'slice')
+          ? 'ring'
+          : notice || 'intro',
+      ['short', 'split', 'touch', 'empty', 'ring'].includes(notice) ? 'warn' : '',
+    );
+    tools(
+      [
+        'undo',
+        () => {
+          review();
+          s = history.pop();
+          on = false;
+          chip = null;
+          cancel();
+          notice = 'pause';
+        },
+        '',
+        !history.length,
+      ],
+      !ended() && [on ? 'pause' : history.length || notice === 'pause' ? 'resume' : 'start', toggle, 'prime'],
+    );
+  }
+  return {
+    ui,
+    draw: paint,
+    down: (p) => {
+      if (on) a = b = p;
+    },
+    drag: (p) => {
+      if (a) b = p;
+    },
+    cancel,
+    up,
+    moving: () => on || !!chip,
+    tick,
+    pause: () => {
+      if (on) toggle();
+    },
+    save: () => ({ s, history }),
+    result: () => ratio() + '%',
+  };
+});

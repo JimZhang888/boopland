@@ -9190,23 +9190,227 @@ window.GAME_LIST = [
   // },
 ];
 
-// 纸塔工程师独立入口
+// 摩登时代独立入口
 window.GAME_LIST.push({
-  title: "纸塔工程师",
-  description: "用木梁、钢梁和拉索搭高塔。往塔顶一档档加重，看看哪根梁先变红。",
+  title: "摩登时代",
+  description: "用木梁、钢梁、拉索和混凝土搭高塔。逐步加重，看哪根杆件先断，测出最大稳载。",
   path: "./games/paper-tower/index.html",
   category: "益智",
   genres: ["建造规划", "物理机关"],
   color: "#fdf2df",
   cover: "./games/paper-tower/cover.webp",
-  searchAliases: ["建塔", "造塔", "高塔", "承重", "塔楼", "Tower Builder"],
+  searchAliases: ["纸塔工程师", "Paper Tower", "混凝土", "建塔", "造塔", "高塔", "承重", "塔楼", "Tower Builder"],
   locales: {
-    en: { title: "Paper Tower", description: "Build tall with wood, steel and cables. Load the top step by step and see which beam turns red first." },
-    ja: { title: "紙の塔づくり", description: "木材やスチール、ケーブルで高い塔を建てよう。頂上の重りを増やすと、最初に赤くなるのはどの梁かな？" },
-    ko: { title: "종이탑 기술자", description: "목재, 강철, 케이블로 높은 탑을 지어요. 꼭대기에 무게를 더하며 어느 부재가 먼저 빨개지는지 보세요." },
-    fr: { title: "Tour de papier", description: "Montez une tour de bois, d’acier et de câbles. Chargez le sommet par paliers et repérez la première poutre rouge." },
-    de: { title: "Papierturm", description: "Baue mit Holz, Stahl und Seilen in die Höhe. Erhöhe die Last auf der Spitze, bis der erste Träger rot wird." },
-    es: { title: "Torre de papel", description: "Construye una torre con madera, acero y cables. Aumenta el peso en la cima y observa qué viga se pone roja primero." },
-    "pt-BR": { title: "Torre de papel", description: "Erga uma torre com madeira, aço e cabos. Aumente o peso no topo e veja qual viga fica vermelha primeiro." }
+    en: { title: "Modern Times", description: "Build a tower with wood, steel, cables and concrete. Increase the load to find the first weak point and the maximum stable load." },
+    ja: { title: "モダン・タイムス", description: "木材、鋼材、ケーブル、コンクリートで塔を建てよう。重りを増やし、最初に壊れる部材と耐荷重を確かめよう。" },
+    ko: { title: "모던 타임스", description: "목재, 강철, 케이블과 콘크리트로 탑을 세워요. 무게를 늘리며 첫 파손 지점과 최대 하중을 확인하세요." },
+    fr: { title: "Les Temps modernes", description: "Érigez une tour en bois, acier, câbles et béton. Augmentez la charge pour repérer la première rupture et mesurer sa résistance." },
+    de: { title: "Moderne Zeiten", description: "Baue einen Turm mit Holz, Stahl, Seilen und Beton. Erhöhe die Last und finde die erste Schwachstelle und die maximale Traglast." },
+    es: { title: "Tiempos modernos", description: "Levanta una torre con madera, acero, cables y hormigón. Aumenta el peso para descubrir el primer fallo y la carga máxima estable." },
+    "pt-BR": { title: "Tempos Modernos", description: "Erga uma torre com madeira, aço, cabos e concreto. Aumente o peso para descobrir a primeira falha e a carga máxima estável." }
   }
 });
+
+// 噗通380 · 新游十作
+window.GAME_LIST.push(
+{
+  title: "铅笔拉力赛",
+  description: "点绿点穿过木栏，提前减速冲向格旗。",
+  path: "./games/pencil-rally/index.html",
+  compositeScore: 91.5,
+  category: "益智",
+  genres: ["驾驶竞速"],
+  cover: "./games/pencil-rally/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","371"],
+  locales: {
+    "en": {"title":"Pencil Rally","description":"Tap green dots. Brake early to slip through the gates."},
+    "ja": {"title":"えんぴつラリー","description":"緑の点を選び、早めに減速して柵を抜けよう。"},
+    "ko": {"title":"연필 랠리","description":"초록 점을 눌러 미리 감속하고 울타리를 통과해요."},
+    "fr": {"title":"Rallye crayon","description":"Vise les points verts et freine avant les portes."},
+    "de": {"title":"Bleistift-Rallye","description":"Wähle grüne Punkte und bremse vor den Toren."},
+    "es": {"title":"Rally a lápiz","description":"Toca los puntos verdes y frena antes de las vallas."},
+    "pt-BR": {"title":"Rali a lápis","description":"Toque nos pontos verdes e freie antes das cercas."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "吃谁变谁",
+  description: "点绿框吃掉动物，接着用它的走法清盘。",
+  path: "./games/mimic-feast/index.html",
+  compositeScore: 91.8,
+  category: "解谜",
+  genres: ["棋类对弈"],
+  cover: "./games/mimic-feast/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","372"],
+  locales: {
+    "en": {"title":"You Are What You Eat","description":"Eat a green target and inherit its move. Clear the board."},
+    "ja": {"title":"食べて変身","description":"緑枠の動物を食べて変身し、全部食べよう。"},
+    "ko": {"title":"먹고 변신","description":"초록 칸을 먹고 그 동물처럼 움직여 모두 먹어요."},
+    "fr": {"title":"Croque et change","description":"Mange une cible verte et adopte son mouvement. Vide le plateau."},
+    "de": {"title":"Fressen und wandeln","description":"Friss ein grünes Ziel und übernimm seinen Zug. Räume alles ab."},
+    "es": {"title":"Come y cambia","description":"Come un objetivo verde, copia su paso y vacía el tablero."},
+    "pt-BR": {"title":"Coma e vire","description":"Coma um alvo verde, copie seu movimento e limpe o tabuleiro."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "和魔王分牌",
+  description: "你先挑，魔王按箭头取牌。留一张到下轮。",
+  path: "./games/demon-deal/index.html",
+  compositeScore: 92.0,
+  category: "策略",
+  genres: ["回合战术"],
+  cover: "./games/demon-deal/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","373"],
+  locales: {
+    "en": {"title":"Deal with the King","description":"Pick first. The king takes the indicated side. One card stays."},
+    "ja": {"title":"魔王と山分け","description":"先に選ぼう。魔王は矢印側を取り、１枚が残る。"},
+    "ko": {"title":"마왕과 카드 나누기","description":"먼저 고르면 마왕은 화살표 쪽을 가져가고 한 장이 남아요."},
+    "fr": {"title":"Partage royal","description":"Choisis en premier. Le roi suit la flèche. Une carte reste."},
+    "de": {"title":"Karten für den König","description":"Wähle zuerst. Der König folgt dem Pfeil. Eine Karte bleibt."},
+    "es": {"title":"Trato con el rey","description":"Elige antes. El rey sigue la flecha. Queda una carta."},
+    "pt-BR": {"title":"Pacto com o rei","description":"Escolha antes. O rei segue a seta. Uma carta fica."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "满街都是我",
+  description: "拖圆点定半程位置，发车时旧车会同时重跑。",
+  path: "./games/echo-avenue/index.html",
+  compositeScore: 93.0,
+  category: "益智",
+  genres: ["连线铺路"],
+  cover: "./games/echo-avenue/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","374"],
+  locales: {
+    "en": {"title":"Rush Hour Echoes","description":"Drag the midpoint. All earlier cars replay when you launch."},
+    "ja": {"title":"街じゅう自分","description":"中間点を動かそう。前の車も同時に走ります。"},
+    "ko": {"title":"거리의 분신들","description":"중간점을 끌어요. 출발하면 이전 차들도 함께 달려요."},
+    "fr": {"title":"Mes voitures en boucle","description":"Déplace le point médian. Les autres voitures repartent aussi."},
+    "de": {"title":"Stadt der Echos","description":"Zieh den Halbzeitpunkt. Alle alten Autos fahren wieder mit."},
+    "es": {"title":"Tráfico de ecos","description":"Arrastra el punto medio. Los coches anteriores vuelven a salir."},
+    "pt-BR": {"title":"Trânsito de ecos","description":"Arraste o ponto do meio. Os carros anteriores saem juntos."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "潮滩探宝队",
+  description: "点沙格测最近贝壳的横竖步数，金圈才能挖。",
+  path: "./games/shell-survey/index.html",
+  compositeScore: 93.5,
+  category: "解谜",
+  genres: ["数字逻辑"],
+  cover: "./games/shell-survey/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","375"],
+  locales: {
+    "en": {"title":"Shell Survey","description":"Probe for the nearest shell in grid steps. Dig gold rings."},
+    "ja": {"title":"干潟の宝探し","description":"砂を調べて貝までの縦横の歩数を知り、金の輪を掘ろう。"},
+    "ko": {"title":"갯벌 탐험대","description":"모래를 눌러 가장 가까운 조개까지 가로세로 거리를 재고 금색 고리를 파요."},
+    "fr": {"title":"Trésors de marée","description":"Sonde la distance à la coquille la plus proche. Creuse les cercles dorés."},
+    "de": {"title":"Muschelsuche","description":"Miss die Schritte zur nächsten Muschel. Grabe bei Goldringen."},
+    "es": {"title":"Tesoros de marea","description":"Mide los pasos a la concha más cercana. Excava los aros dorados."},
+    "pt-BR": {"title":"Tesouros da maré","description":"Meça os passos até a concha mais próxima. Cave nos anéis dourados."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "生意一条街",
+  description: "点两店交换，串起客人需求，赚到目标营业额。",
+  path: "./games/chain-street/index.html",
+  compositeScore: 91.3,
+  category: "策略",
+  genres: ["模拟经营"],
+  cover: "./games/chain-street/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","376"],
+  locales: {
+    "en": {"title":"Chain Street","description":"Swap shops to chain customer needs and hit the target."},
+    "ja": {"title":"お店の連鎖","description":"店を入れ替え、需要をつないで売上目標へ。"},
+    "ko": {"title":"상점 거리","description":"가게 순서를 바꿔 손님의 수요를 잇고 목표를 달성해요."},
+    "fr": {"title":"Rue des boutiques","description":"Échange les boutiques pour enchaîner les achats et atteindre le but."},
+    "de": {"title":"Ladenstraße","description":"Tausche Läden, verbinde Wünsche und erreiche das Ziel."},
+    "es": {"title":"Calle comercial","description":"Cambia tiendas para encadenar compras y alcanzar la meta."},
+    "pt-BR": {"title":"Rua das lojas","description":"Troque lojas para encadear compras e atingir a meta."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "冰上分家",
+  description: "开始后划线送走海豹，把企鹅留在同一块冰上。",
+  path: "./games/floe-slice/index.html",
+  compositeScore: 90.5,
+  category: "动作",
+  genres: ["物理机关"],
+  cover: "./games/floe-slice/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","377"],
+  locales: {
+    "en": {"title":"Floe Split","description":"Start and slice off seals. Keep all penguins together."},
+    "ja": {"title":"流氷カット","description":"開始して氷を切り、アザラシを離そう。ペンギンは一緒に。"},
+    "ko": {"title":"얼음 나누기","description":"시작 후 선을 그어 물범을 보내고 펭귄은 함께 남겨요."},
+    "fr": {"title":"Banquise à couper","description":"Découpe la glace pour éloigner les phoques. Garde les manchots ensemble."},
+    "de": {"title":"Eisscholle teilen","description":"Schneide Robben ab und halte alle Pinguine zusammen."},
+    "es": {"title":"Hielo partido","description":"Corta el hielo para alejar focas y reunir a los pingüinos."},
+    "pt-BR": {"title":"Divisa no gelo","description":"Corte o gelo e afaste as focas sem separar os pinguins."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "斗牛小兔",
+  description: "点地面放兔子，把牛和铜铃串成线，再招手。",
+  path: "./games/bunny-rodeo/index.html",
+  compositeScore: 89.0,
+  category: "动作",
+  genres: ["反应挑战"],
+  cover: "./games/bunny-rodeo/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","378"],
+  locales: {
+    "en": {"title":"Bunny Rodeo","description":"Place the bunny to line up the bull and bells. Then wave."},
+    "ja": {"title":"うさぎと闘牛","description":"ウサギを置いて牛と鈴を一直線にし、手を振ろう。"},
+    "ko": {"title":"토끼와 황소","description":"토끼를 놓아 소와 방울을 잇고 손을 흔들어요."},
+    "fr": {"title":"Rodéo lapin","description":"Place le lapin dans l’axe du taureau et des cloches, puis fais signe."},
+    "de": {"title":"Hasenrodeo","description":"Richte den Hasen auf Stier und Glocken aus. Dann winke."},
+    "es": {"title":"Rodeo conejil","description":"Alinea al conejo con el toro y las campanas. Haz una seña."},
+    "pt-BR": {"title":"Coelho no rodeio","description":"Alinhe o coelho, o touro e os sinos. Acene."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "猫爪竞拍会",
+  description: "暗出爪牌争鱼，大点获胜，同点滚到下轮。",
+  path: "./games/paw-auction/index.html",
+  compositeScore: 90.0,
+  category: "棋牌",
+  genres: ["双人同屏"],
+  cover: "./games/paw-auction/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","379"],
+  locales: {
+    "en": {"title":"Paw Auction","description":"Bid a paw in secret. High wins the fish. Ties roll over."},
+    "ja": {"title":"ねこオークション","description":"肉球札を伏せて勝負。大きい方が魚を取り、同点は持ち越し。"},
+    "ko": {"title":"냥이 경매","description":"발 카드를 몰래 내요. 높은 쪽이 이기고 비기면 이월돼요."},
+    "fr": {"title":"Enchères félines","description":"Mise en secret. La plus forte patte gagne. Égalité, poissons reportés."},
+    "de": {"title":"Pfotenauktion","description":"Biete verdeckt. Höher gewinnt. Gleichstand lässt den Topf wachsen."},
+    "es": {"title":"Subasta gatuna","description":"Puja en secreto. La mayor gana. Los empates acumulan peces."},
+    "pt-BR": {"title":"Leilão felino","description":"Aposte em segredo. A maior leva os peixes. Empates acumulam."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "积木两面画",
+  description: "点格子搭积木，让每列和每行的最高点贴合虚线。",
+  path: "./games/twin-blocks/index.html",
+  compositeScore: 90.5,
+  category: "益智",
+  genres: ["建造规划"],
+  cover: "./games/twin-blocks/cover.webp",
+  searchAliases: ["噗通380","新游第十六辑","Boopland 380","380"],
+  locales: {
+    "en": {"title":"Twin Silhouettes","description":"Tap to build. Match the dashed heights in every column and row."},
+    "ja": {"title":"積み木の両面絵","description":"マスに積み、縦横の最高点を点線に合わせよう。"},
+    "ko": {"title":"두 얼굴 블록","description":"칸을 눌러 열과 행의 최고점을 점선에 맞춰요."},
+    "fr": {"title":"Deux silhouettes","description":"Empile pour aligner les hauteurs des lignes et colonnes sur les pointillés."},
+    "de": {"title":"Zwei Ansichten","description":"Stapele, bis die Höhen aller Reihen und Spalten die Striche treffen."},
+    "es": {"title":"Dos siluetas","description":"Apila para ajustar la altura de filas y columnas al trazo."},
+    "pt-BR": {"title":"Duas silhuetas","description":"Empilhe até a altura das linhas e colunas seguir o tracejado."}
+  },
+  color: "#fdf2df"
+}
+);

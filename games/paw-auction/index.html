@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="paw-auction">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title data-i18n="paw-auction.title">猫爪竞拍会</title>
+    <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+    <script defer src="../../analytics.js"></script>
+  </head>
+  <body>
+    <link rel="stylesheet" href="../../assets/folio/folio.css" />
+    <main>
+      <header>
+        <a href="../../games.html" data-i18n-label="common.back"
+          >←<span data-i18n="common.back">返回大厅</span></a
+        >
+        <h1 data-i18n="paw-auction.title">猫爪竞拍会</h1>
+        <div class="nav">
+          <button id="levels" data-i18n-label="paw-auction.levels"></button>
+          <button id="reset" data-i18n-label="paw-auction.reset" data-i18n-title="paw-auction.reset">
+            ↻
+          </button>
+          <button id="help" data-i18n-label="paw-auction.help">?</button>
+        </div>
+      </header>
+      <div id="stage"><canvas id="board" data-i18n-label="paw-auction.intro"></canvas></div>
+      <aside>
+        <div id="badge">
+          <img id="badgeArt" alt="" />
+          <p id="intro"></p>
+        </div>
+        <div class="score" id="score"></div>
+        <div id="note" role="status"></div>
+        <div class="tools" id="tools"></div>
+      </aside>
+    </main>
+    <dialog id="popup"></dialog>
+    <script src="../../i18n.js"></script>
+    <script src="../../assets/folio/folio.js"></script>
+    <script src="translations.js"></script>
+    <script src="rules.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

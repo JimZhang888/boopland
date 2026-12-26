@@ -3,7 +3,7 @@
   const T=Tower, scene=TowerScene, $=id=>document.getElementById(id), board=$('board');
   const t=(key,params)=>BooplandI18n.t('tower.'+key,params);
   const key='boopland-paper-tower-v1', last=T.levels.length-1;
-  const toolNames=['wood','steel','cable','erase'];
+  const toolNames=T.types.map(m=>m.name),eraser=T.types.length;
   const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
   const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
   const nullInput=()=>({from:null,hover:null,invalid:false,erase:-1,lens:null});
@@ -23,17 +23,32 @@
   function validDesign(edges){
     return Array.isArray(edges)&&edges.length<=T.limit&&edges.every(e=>T.valid(e,v.L))&&T.cost(edges)<=v.L.budget;
   }
+  function validLoad(w){
+    return Number.isFinite(w)&&w>0&&(v.L.free||w<=T.challengeLimit);
+  }
+  function savedPlan(plan){
+    return validLoad(plan?.w)&&validDesign(plan.edges)&&plan.h===T.deck(plan.edges)?.y*2?plan:null;
+  }
+  const award=(L,page)=>Math.max(0,...[page?.best,page?.legacy?.best]
+    .filter(Boolean).map(p=>T.stars(L,p.h,p.w)));
   function choose(i){
     cancelAnimationFrame(raf);
     idx=i;
     v.L=T.levels[i];
     const old=saved.pages[i]||{};
+    // Older measurements used endpoint loading. Preserve drawings and
+    // achievements, but compare new runs only with the same physics.
+    const archive=old.physics===2?old.legacy:old;
+    const current=old.physics===2?old:{};
     const history=a=>Array.isArray(a)?a.filter(validDesign).slice(-24):[];
     slot=saved.pages[i]={
+      physics:2,
+      legacy:{best:savedPlan(archive?.best),strongest:v.L.free?savedPlan(archive?.strongest):null},
       edges:validDesign(old.edges)?old.edges:v.L.start,
       undo:history(old.undo),redo:history(old.redo),
-      best:validDesign(old.best?.edges)&&Number.isFinite(old.best?.w)&&old.best.w>0&&old.best.w<=120&&old.best.h===T.deck(old.best.edges)?.y*2?old.best:null,
-      w:old.w>0&&old.w<=120?Number(old.w):0
+      best:savedPlan(current.best),
+      strongest:v.L.free?savedPlan(current.strongest):null,
+      w:validLoad(current.w)?current.w:0
     };
     Object.assign(v,nullInput(),{sim:null,tool:0,edges:slot.edges,mark:null});
     guiding=i===0 && JSON.stringify(v.edges)===JSON.stringify(v.L.start);
@@ -49,28 +64,35 @@
     v.guide=g;v.tool=g[4];
   }
   function message(k,values){
-    tip=k?{k,values}:null;
+    tip=k?{k,values:k==='full'?{max:T.limit}:values}:null;
     renderTip();
   }
   const score=(h,w)=>Math.round(h*w);
+  function firstFailure(sim){
+    const first=sim.firstBreak;
+    return t('first',{w:first.load.toFixed(1),n:first.bars.length})+' · '+t(first.reason);
+  }
   function renderTip(){
     const {sim,L,edges}=v;
     let msg;
     if(sim){
-      if(sim.stop){
+      if(sim.firstBreak&&(sim.stop||!paused)){
+        msg=firstFailure(sim);
+      }else if(sim.stop){
         const fail=sim.failed?.reason;
         msg=fail?t(fail):sim.h<L.h?t('short',{n:L.h}):t('bonus',{h:L.h+2,w:L.load*1.5});
-        if(!fail&&L.free)msg=t('max');
-      }else msg=t(paused?'paused':sim.failed?sim.failed.reason:'stress');
+        if(!fail&&!L.free&&sim.held===T.challengeLimit)msg=t('max');
+      }else msg=t(paused?'paused':sim.failed?sim.failed.reason:L.free?'continuous':'stress');
     }else if(tip)msg=t(tip.k,tip.values);
-    else if(v.tool===3)msg=t('rub');
+    else if(v.tool===eraser)msg=t('rub');
     else if(v.from)msg=t('second');
     else if(v.guide)msg=t('follow',{m:t(toolNames[v.tool])});
+    else if(v.tool===3)msg=t('concreteTip');
     else if(!edges.length)msg=t('begin');
     else if(!T.deck(edges))msg=t('noDeck');
     else if(v.tool===2)msg=t('ropeTip');
     else if(v.tool===1)msg=t('steelTip');
-    else if(L.free)msg=t('sandbox');
+    else if(L.free)msg=t('continuous');
     else msg=t(T.deck(edges).y*2>=L.h?'try':'grow');
     if($('tip').textContent!==msg)$('tip').textContent=msg;
   }
@@ -78,10 +100,11 @@
   function refresh(){
     const {L,sim,edges}=v;
     const h=sim?.h??(T.deck(edges)?.y||0)*2,w=sim?.held??slot.w;
-    const cost=T.cost(edges),best=slot.best;
+    const cost=T.cost(edges);
     setText('num',L.free?'∞':String(idx+1).padStart(2,'0'));
     setText('name',t('l'+idx));
-    setText('earned',L.free?'':stars(best?T.stars(L,best.h,best.w):0));
+    $('earned').classList.toggle('members',L.free);
+    setText('earned',L.free?t('members')+' '+edges.length+'/'+T.limit:stars(award(L,slot)));
     const weather=$('weather'),wind=L.wind;
     weather.firstChild.style.transform=wind<0?'scaleX(-1)':'';
     weather.lastChild.textContent=[wind?(wind<0?'← ':'→ ')+Math.round(Math.abs(wind)*20)+' m/s':t('calm'),L.offset?t(L.offset<0?'left':'right'):''].filter(Boolean).join(' · ');
@@ -172,24 +195,24 @@
     if(v.sim||drag||e.button!==0)return;
     keyboard=null;
     const p=near(e);
-    if(v.tool!==3&&!p)return;
+    if(v.tool!==eraser&&!p)return;
     board.setPointerCapture(e.pointerId);
     drag={id:e.pointerId,p,held:v.from};
     lens(e);
-    if(v.tool===3){v.erase=hit(e);scene.draw(v);}
+    if(v.tool===eraser){v.erase=hit(e);scene.draw(v);}
     else {v.from??=p;hover(p);}
   });
   board.addEventListener('pointermove',e=>{
     if(v.sim||drag&&drag.id!==e.pointerId)return;
     lens(e);
-    if(v.tool===3){v.erase=hit(e);scene.draw(v);}
+    if(v.tool===eraser){v.erase=hit(e);scene.draw(v);}
     else hover(near(e));
   });
   board.addEventListener('pointerup',e=>{
     if(!drag||e.pointerId!==drag.id)return;
     const {p,held}=drag,b=near(e);drag=null;
     v.lens=null;
-    if(v.tool===3){remove(hit(e));v.erase=-1;scene.draw(v);return;}
+    if(v.tool===eraser){remove(hit(e));v.erase=-1;scene.draw(v);return;}
     if(!b){resetPointer();refresh();}
     else if(!held&&same(b,p)){v.hover=null;refresh();}
     else connect(held||p,b);
@@ -201,7 +224,7 @@
     if(!drag&&!v.sim){v.hover=null;v.erase=-1;v.invalid=false;if(v.from)message(null);scene.draw(v);}
   });
   board.oncontextmenu=e=>{e.preventDefault();if(!v.sim)cancel();};
-  function record(){
+  function record(saveNow=true){
     const s=v.sim;
     slot.w=s.held;
     const prev=slot.best;
@@ -209,20 +232,28 @@
     if(s.held && (!prev || rank(s.h,s.held)>rank(prev.h,prev.w) ||
       (rank(s.h,s.held)===rank(prev.h,prev.w)&&T.cost(v.edges)<T.cost(prev.edges))))
       slot.best={h:s.h,w:s.held,edges:v.edges};
-    persist();
+    if(v.L.free && s.held>(slot.strongest?.w??0))
+      slot.strongest={h:s.h,w:s.held,edges:v.edges};
+    if(saveNow)persist();
   }
   function loadSteps(s){
-    // Show the last six steps. A failed step is never credited as held.
+    // Challenges show proof steps. In free build sample the confirmed load
+    // once a second and keep the current load separate from those samples.
+    const continuous=s.L.free;
     const target=s.failed?'broken':s.stop?'held':'active';
-    const stamp=[s.goal,s.held,target].join();
+    const current=continuous||s.failed?Number(s.load.toFixed(1)):s.goal;
+    const sample=continuous?Math.floor(s.tick*T.dt):s.held;
+    const stamp=[current,sample,target].join();
     if(s.chart===stamp)return;
     s.chart=stamp;
-    if(s.held && s.steps.at(-1)!==s.held)s.steps.push(s.held);
-    const series=(target==='held'?s.steps:s.steps.concat(s.goal)).slice(-6);
-    $('steps').replaceChildren(...series.map(n=>{
+    if(s.held && s.lastSample!==sample && s.steps.at(-1)!==s.held){
+      s.steps.push(s.held);s.lastSample=sample;
+    }
+    const series=(target==='held'?s.steps:s.steps.concat(current)).slice(continuous?-4:-6);
+    $('steps').replaceChildren(...series.map((n,i)=>{
       const bar=document.createElement('span'),label=document.createElement('em');
-      bar.className=n<=s.held?'held':target;
-      bar.style.height=(55*n/Math.max(s.L.load,s.goal))+'px';
+      bar.className=i===series.length-1?target:'held';
+      bar.style.height=(55*n/Math.max(s.L.load,current))+'px';
       label.textContent=n+' t';
       bar.append(label);return bar;
     }));
@@ -231,7 +262,7 @@
     const s=v.sim,done=!!s.stop;
     loadSteps(s);
     const earned=T.stars(v.L,s.h,s.held);
-    setText('w',s.held||'–');
+    setText('w',s.held||(done&&v.L.free?'0':'–'));
     $('w').classList.toggle('ok',s.held>=v.L.load);
     $('pause').hidden=$('speed').hidden=done;
     $('extend').hidden=s.stop!=='pass';
@@ -240,10 +271,20 @@
     setText('pause',t(paused?'resume':'pause'));
     setText('speed',speed+'×');
     $('stress').hidden=done;
+    const b=s.firstBreak?.bar;
+    $('diagnosis').hidden=!b;
+    if(b){
+      const [kind,value,limit]=b.mode==='bend'?['bending',b.moment*2,b.m.bend*2]:
+        b.mode==='shear'?['shearLabel',b.shear,b.m.shear]:
+        b.mode==='pull'?['tension',b.force,b.m.pull]:['compression',-b.force,b.compression];
+      setText('diagnosis',t(b.m.name)+' · '+t(kind)+' '+value.toFixed(1)+' / '+limit.toFixed(1)+(kind==='bending'?' t·m':' t'));
+    }
     if(done){
-      setText('phase',t(v.L.free?'result':earned?'pass':'retry'));
-      setText('now',v.L.free?s.h+' m × '+s.held+' t':stars(earned));
-      setText('summary',t('points',{n:score(s.h,s.held)})+' · '+t('record',{n:score(slot.best?.h||0,slot.best?.w||0)}));
+      setText('phase',t(v.L.free?'capacity':earned?'pass':'retry'));
+      setText('now',v.L.free?s.held.toFixed(1)+' t':stars(earned));
+      const points=t('points',{n:score(s.h,s.held)});
+      setText('summary',v.L.free?t('collapse',{w:s.failed.load.toFixed(1)})+' · '+points:
+        points+' · '+t('record',{n:score(slot.best?.h||0,slot.best?.w||0)}));
     }else{
       setText('phase',t(paused?'paused':s.failed?'limit':'testing'));
       setText('now',s.load.toFixed(1)+' t');
@@ -261,7 +302,12 @@
     prior=now;
     const w=s.held;
     while(remainder>=T.dt&&!s.stop){T.step(s);remainder-=T.dt;}
-    if(w!==s.held||s.stop)record();
+    if(w!==s.held||s.stop){
+      // Keep the in-memory record current without writing a large plan every frame.
+      const saveNow=!s.L.free || s.stop || s.tick-s.savedTick>=1/T.dt;
+      record(saveNow);
+      if(saveNow)s.savedTick=s.tick;
+    }
     if(s.stop){refresh();return;}
     stats();scene.draw(v);
     raf=requestAnimationFrame(frame);
@@ -274,12 +320,14 @@
   function pause(){
     if(!v.sim||v.sim.stop)return;
     if(paused)play();
-    else{cancelAnimationFrame(raf);paused=true;stats();}
+    else{cancelAnimationFrame(raf);paused=true;persist();stats();}
   }
   function build(){
     cancelAnimationFrame(raf);
-    v.mark=v.sim?.failed?.bar?.i??null;
-    const issue=v.sim?.failed?.reason;
+    persist();
+    const s=v.sim;
+    v.mark=s.firstBreak?.bars.map(b=>b.i)??null;
+    const issue=s.firstBreak?.reason||s.failed?.reason;
     v.sim=null;resetPointer();refresh();
     if(issue)message(issue);
   }
@@ -290,6 +338,7 @@
     v.mark=null;
     if(!v.sim){refresh();message('noDeck');return;}
     v.sim.steps=[];
+    v.sim.savedTick=0;
     play();
   }
   $('start').onclick=start;
@@ -319,10 +368,10 @@
     if(type==='levels'){
       const order=[last,...Array.from({length:last},(_,i)=>i)];
       for(const i of order){
-        const L=T.levels[i],best=saved.pages[i]?.best;
+        const L=T.levels[i];
         const b=button((L.free?'∞':String(i+1).padStart(2,'0'))+'  '+t('l'+i),()=>choose(i),
           L.free?t('sandbox'):L.h+' m  ·  '+L.load+' t  ·  '+t('cost')+' '+L.budget);
-        if(!L.free)element('span',stars(best?T.stars(L,best.h,best.w):0),b).className='stars';
+        if(!L.free)element('span',stars(award(L,saved.pages[i])),b).className='stars';
         if(i===idx)b.className='current';
       }
     }else if(type==='plans'){
@@ -330,11 +379,16 @@
       const load=(e,w=0)=>{if(v.sim)build();guiding=false;change(e);slot.w=w;persist();refresh();};
       button(t('restore'),()=>load(v.L.start),t('l'+idx));
       button(t('best'),()=>load(best.edges,best.w),best?best.h+' m × '+best.w+' t   ·   '+t('points',{n:score(best.h,best.w)}):t('none')).disabled=!best;
+      const heavy=slot.strongest;
+      if(heavy)button(t('strongest'),()=>load(heavy.edges,heavy.w),heavy.w.toFixed(1)+' t · '+heavy.h+' m');
+      for(const [k,p] of [['best',slot.legacy.best],['strongest',slot.legacy.strongest]]){
+        if(p)button(t('previous')+' · '+t(k),()=>load(p.edges),p.h+' m × '+p.w+' t');
+      }
       button(t(v.L.free?'levels':'l12'),()=>v.L.free?show('levels'):choose(last));
-      for(const wide of [false,true]){
-        button('40 m · '+t(wide?'wide':'slim'),()=>{
+      for(const [name,edges] of [['postExample',T.postExample()],['slim',T.example(false)],['wide',T.example(true)],['loadExample',T.loadExample()]]){
+        button(T.deck(edges).y*2+' m · '+t(name),()=>{
           if(!v.L.free)choose(last);
-          load(T.example(wide));
+          load(edges);
         },t('l12'));
       }
       element('small',window.BooplandFeed?.saveNote||t(slowSave?'temporary':'saved'));
@@ -342,6 +396,19 @@
       for(const k of ['how','force','rule','bonusRule','keys']){
         const p=element('p','');
         element('strong',t(k),p);element('span',t(k+'Text'),p);
+        if(k==='force'){
+          const table=element('table','');
+          const row=element('tr','',element('thead','',table));
+          for(const name of ['material','compression','tension','shearLabel','mass'])element('th',t(name),row);
+          const body=element('tbody','',table);
+          for(const m of T.types){
+            const tr=element('tr','',body);
+            element('th',t(m.name),tr);
+            for(const n of [m.push,m.pull,m.shear,Math.round(2000*m.weight)])element('td',n||'—',tr);
+          }
+          element('small',t('ratings'));
+          element('p',t('concreteTip'));
+        }
       }
     }
     element('a',BooplandI18n.t('common.back')).href=BooplandI18n.withLanguage('../../games.html');
@@ -366,7 +433,7 @@
     if(k===' '){e.preventDefault();if(!e.repeat)v.sim?pause():start();return;}
     if(k==='escape'){v.sim?pause():cancel();return;}
     if(v.sim)return;
-    if(['1','2','3','x'].includes(k)){select(k==='x'?3:Number(k)-1);board.focus();return;}
+    if(['1','2','3','4','x'].includes(k)){select(k==='x'?eraser:Number(k)-1);board.focus();return;}
     if(k.startsWith('arrow')||k==='enter'){
       e.preventDefault();board.focus();
       const p=keyboard||[0,0];
@@ -378,7 +445,7 @@
       }
       keyboard=[Math.max(-5,Math.min(5,x)),y];
       if(k==='enter'){
-        if(v.tool===3)remove(v.edges.findIndex(e=>same(e,keyboard)||same(e.slice(2),keyboard)));
+        if(v.tool===eraser)remove(v.edges.findIndex(e=>same(e,keyboard)||same(e.slice(2),keyboard)));
         else point(keyboard);
       }else hover(keyboard);
     }
