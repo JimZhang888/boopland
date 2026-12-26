@@ -1,0 +1,41 @@
+{
+  "title": "拐弯乒乓球",
+  "path": "./games/spin-pong/index.html",
+  "cover": "./games/spin-pong/cover.webp",
+  "color": "#fcf1de",
+  "description": "横划加点侧旋，让球落台后拐进空当。接住对手的快球，再来一记变线。",
+  "category": "动作",
+  "genres": [
+    "体育运动"
+  ],
+  "locales": {
+    "en": {
+      "title": "Spin Pong",
+      "description": "Swipe sideways to bend the ball after the bounce. Pull your rival wide, then switch sides."
+    },
+    "ja": {
+      "title": "カーブ卓球",
+      "description": "横に払って、バウンド後に曲がる球を打とう。相手が動いたら逆を狙って一本！"
+    },
+    "ko": {
+      "title": "커브 탁구",
+      "description": "옆으로 밀어 공이 튄 뒤 휘게 해 보세요. 상대가 움직이면 반대쪽 빈틈을 노려요."
+    },
+    "fr": {
+      "title": "Ping à effet",
+      "description": "Balayez de côté pour faire dévier la balle au rebond. Déplacez votre adversaire et jouez à contrepied."
+    },
+    "de": {
+      "title": "Drall-Pong",
+      "description": "Wische zur Seite, damit der Ball nach dem Aufprall abdreht. Lock deinen Gegner aus der Mitte und nutze die Lücke."
+    },
+    "es": {
+      "title": "Ping con efecto",
+      "description": "Desliza de lado para que la bola gire tras el bote. Mueve a tu rival y busca el hueco."
+    },
+    "pt-BR": {
+      "title": "Pingue-pongue",
+      "description": "Deslize para o lado para a bola fazer uma curva depois do quique. Tire o adversário do centro e mire no espaço livre."
+    }
+  }
+}

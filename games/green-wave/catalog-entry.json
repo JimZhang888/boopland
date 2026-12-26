@@ -1,0 +1,39 @@
+{
+  "title": "一路绿灯",
+  "path": "./games/green-wave/index.html",
+  "cover": "./games/green-wave/cover.webp",
+  "color": "#fdf0db",
+  "description": "点灯错开放行时间，让往返的小车和穿街的巴士一路不停。",
+  "category": "策略",
+  "genres": ["建造规划"],
+  "locales": {
+    "en": {
+      "title": "Green Wave",
+      "description": "Time the lights so cars in both directions and buses crossing the street never have to stop."
+    },
+    "ja": {
+      "title": "ずっと青信号",
+      "description": "信号のタイミングをずらして、行き帰りの車も横切るバスも止まらず通そう。"
+    },
+    "ko": {
+      "title": "초록불 행진",
+      "description": "신호를 조절해 양방향 자동차와 길을 가로지르는 버스가 멈추지 않고 지나가게 해 보세요."
+    },
+    "fr": {
+      "title": "Onde verte",
+      "description": "Règle les feux pour que les voitures dans les deux sens et les bus qui traversent passent sans s’arrêter."
+    },
+    "de": {
+      "title": "Grüne Welle",
+      "description": "Schalte die Ampeln so, dass Autos in beiden Richtungen und querende Busse ohne Halt durchkommen."
+    },
+    "es": {
+      "title": "Onda verde",
+      "description": "Ajusta los semáforos para que los coches de ida y vuelta y los buses que cruzan pasen sin parar."
+    },
+    "pt-BR": {
+      "title": "Onda verde",
+      "description": "Acerte os semáforos para os carros nos dois sentidos e os ônibus que cruzam a rua passarem sem parar."
+    }
+  }
+}

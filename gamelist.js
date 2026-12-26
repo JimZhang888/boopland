@@ -8977,6 +8977,208 @@ window.GAME_LIST = [
     }
   },
   // 慢慢做十作结束
+  // 噗通370 · 五星十作
+  {
+    title: "推着小屋走",
+    description: "帮小鼠绕过衣柜，顶着墙挪动整座小屋。门一对准红旗，就能走出去啦。",
+    path: "./games/walking-cottage/index.html",
+    compositeScore: 95,
+    category: "解谜",
+    genres: ["推箱滑块"],
+    color: "#fdf2df",
+    cover: "./games/walking-cottage/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","361"],
+    locales: {
+      "en": { title: "Push the Cottage", description: "Help the mouse push the walls to move the cottage. Line up the door with the flag and walk out." },
+      "ja": { title: "おうちを押そう", description: "ネズミと一緒に壁を押して、家ごとお引っ越し。ドアを赤い旗に合わせて外へ出よう。" },
+      "ko": { title: "오두막 밀기", description: "생쥐와 함께 벽을 밀어 오두막을 옮겨요. 빨간 깃발에 문을 맞추고 밖으로 나가세요." },
+      "fr": { title: "Pousse la maison", description: "Aide la souris à déplacer la maison en poussant les murs. Aligne la porte sur le drapeau et sors." },
+      "de": { title: "Schieb das Häuschen", description: "Hilf der Maus, das Haus von innen zu verschieben. Zeigt die Tür zur roten Fahne, geht’s hinaus." },
+      "es": { title: "Empuja la casita", description: "Ayuda al ratón a mover la casa empujando las paredes. Alinea la puerta con la bandera roja y sal." },
+      "pt-BR": { title: "Empurre a casinha", description: "Ajude o ratinho a mover a casa empurrando as paredes. Alinhe a porta com a bandeira vermelha e saia." }
+    }
+  },
+  {
+    title: "拼招小侠",
+    description: "格挡时发飞针，命中后补盾。看清木偶的拳路，把招式一半一半拼起来。",
+    path: "./games/stitch-hero/index.html",
+    compositeScore: 94.3,
+    category: "策略",
+    genres: ["卡牌构筑"],
+    color: "#fcf2de",
+    cover: "./games/stitch-hero/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","362"],
+    locales: {
+      "en": { title: "Stitch & Strike", description: "Read each puppet’s punches. Stitch triggers to moves so a block fires a needle and a hit mends your shield." },
+      "ja": { title: "つぎはぎ拳法", description: "防いだら飛び針、当たれば盾を修復。人形の拳を読んで、条件と技を縫い合わせよう。" },
+      "ko": { title: "한 땀 무사", description: "막으면 비침을 던지고, 적중하면 방패를 고쳐요. 목각 인형의 공격을 읽고 조건과 기술을 이어 보세요." },
+      "fr": { title: "Poing cousu", description: "Lis les coups du pantin et assemble tes ripostes. Une parade lance l’aiguille, une touche répare ton bouclier." },
+      "de": { title: "Stich für Stich", description: "Lies die Schläge der Holzpuppen und vernähe deine Konter. Beim Block fliegt die Nadel, beim Treffer flickst du den Schild." },
+      "es": { title: "Puño a punto", description: "Anticipa los golpes del muñeco y cose tus respuestas. Lanza una aguja al bloquear y repara el escudo al acertar." },
+      "pt-BR": { title: "Golpe a Ponto", description: "Leia os golpes do boneco e costure seus contra-ataques. Lance uma agulha ao bloquear e conserte o escudo ao acertar." }
+    }
+  },
+  {
+    title: "追风单车赛",
+    description: "跟进前车的绿色尾流，攒足体力，抢在最后一刻出列冲线。",
+    path: "./games/slipstream-sprint/index.html",
+    compositeScore: 93.8,
+    category: "动作",
+    genres: ["驾驶竞速"],
+    color: "#fef0d7",
+    cover: "./games/slipstream-sprint/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","363"],
+    locales: {
+      "en": { title: "Slipstream Sprint", description: "Save energy in a rival’s slipstream, then pull out and sprint for the line." },
+      "ja": { title: "風切りサイクル", description: "前の選手の後ろで風をよけ、力をためてゴール前で一気に追い抜こう。" },
+      "ko": { title: "바람을 가르는 자전거", description: "앞선 선수 뒤에서 바람을 피해 힘을 모으고 결승선 앞에서 단숨에 추월해요." },
+      "fr": { title: "Sprint dans le vent", description: "Restez dans la roue de vos rivaux pour garder des forces et les dépasser au sprint." },
+      "de": { title: "Windschatten-Sprint", description: "Spare Kraft im Windschatten und zieh im richtigen Moment zum Zielsprint vorbei." },
+      "es": { title: "Esprint al viento", description: "Ponte a rueda para ahorrar fuerzas y elige el momento de lanzar el esprint final." },
+      "pt-BR": { title: "Sprint ao Vento", description: "Pegue o vácuo dos rivais para poupar energia e arranque na hora certa para vencer." }
+    }
+  },
+  {
+    title: "怪兽试吃会",
+    description: "挑一块点心喂怪兽。看它舔嘴还是摇头，试出它的口味。",
+    path: "./games/monster-tasters/index.html",
+    compositeScore: 95,
+    category: "解谜",
+    genres: ["侦探推理"],
+    color: "#fdf3dd",
+    cover: "./games/monster-tasters/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","364"],
+    locales: {
+      "en": { title: "Monster Tasters", description: "Offer a treat and watch for a lip lick or a head shake. Can you work out each monster’s taste?" },
+      "ja": { title: "モンスターの試食会", description: "おやつをひと口。舌なめずりするか、首を振るかを見て、モンスターの好みを当てよう。" },
+      "ko": { title: "몬스터 시식회", description: "간식을 하나씩 건네세요. 입맛을 다시는지 고개를 젓는지 보고 몬스터의 취향을 알아맞혀요." },
+      "fr": { title: "Monstres gourmands", description: "Propose un gâteau. Le monstre se lèche les babines ou secoue la tête ? À toi de deviner ses goûts." },
+      "de": { title: "Naschmonster", description: "Gib dem Monster ein Stück Kuchen. Schleckt es sich die Lippen oder schüttelt es den Kopf? Finde heraus, was es mag." },
+      "es": { title: "Monstruos golosos", description: "Ofrece un pastel. ¿Se relame el monstruo o niega con la cabeza? Descubre qué le gusta." },
+      "pt-BR": { title: "Monstrinhos gulosos", description: "Ofereça um doce. O monstrinho lambe os lábios ou balança a cabeça? Descubra do que ele gosta." }
+    }
+  },
+  {
+    title: "借个伞影",
+    description: "趁伞影相接时跳过去，帮小鼠搭上快伞，抄近路拿奶酪。",
+    path: "./games/umbrella-hitch/index.html",
+    compositeScore: 93.8,
+    category: "动作",
+    genres: ["冒险探索"],
+    color: "#fcf2df",
+    cover: "./games/umbrella-hitch/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","365"],
+    locales: {
+      "en": { title: "Umbrella Hop", description: "Hop between touching shadows and catch a fast umbrella to whisk the little mouse to the cheese." },
+      "ja": { title: "かさの影を借りて", description: "傘の影がつながったら、ぴょんと乗り換え。急ぎ足の傘に乗って、子ネズミをチーズのもとへ。" },
+      "ko": { title: "우산 그림자 타기", description: "그림자가 맞닿는 순간 옆 우산으로 폴짝! 빠른 우산을 타고 아기 쥐와 함께 치즈를 찾으러 가요." },
+      "fr": { title: "D’ombre en ombre", description: "Quand les ombres se touchent, sautez de l’une à l’autre. Un parapluie express mènera la souris au fromage." },
+      "de": { title: "Schirmsprung", description: "Springe von Schatten zu Schatten, sobald sie sich berühren. Mit dem schnellen Schirm kommt die Maus direkt zum Käse." },
+      "es": { title: "De sombra en sombra", description: "Salta cuando se junten las sombras y sube al paraguas más rápido para llevar al ratoncito hasta el queso." },
+      "pt-BR": { title: "De sombra em sombra", description: "Pule quando as sombras se unirem e pegue carona no guarda-chuva mais rápido para levar o ratinho até o queijo." }
+    }
+  },
+  {
+    title: "两头都馋",
+    description: "红头吃苹果，蓝头吃蓝莓。嘴边这颗先别吃，给另一头让条路。",
+    path: "./games/twin-snack/index.html",
+    compositeScore: 95,
+    category: "解谜",
+    genres: ["推箱滑块"],
+    color: "#fbf0dc",
+    cover: "./games/twin-snack/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","366"],
+    locales: {
+      "en": { title: "Two Hungry Heads", description: "Red eats apples, Blue eats blueberries. Sometimes the best first bite can wait." },
+      "ja": { title: "ふたくちヘビ", description: "赤はりんご、青はブルーベリー。目の前のひとくちを我慢して道を空けよう。" },
+      "ko": { title: "두 머리의 간식", description: "빨강은 사과, 파랑은 블루베리. 눈앞의 한 입을 참고 길을 열어 보세요." },
+      "fr": { title: "Double faim", description: "Rouge croque les pommes, Bleue les myrtilles. Et si la première bouchée pouvait attendre ?" },
+      "de": { title: "Doppelhunger", description: "Rot mag Äpfel, Blau liebt Heidelbeeren. Manchmal muss der erste Bissen warten." },
+      "es": { title: "Hambre doble", description: "Roja come manzanas y Azul, arándanos. A veces conviene esperar antes de dar el primer bocado." },
+      "pt-BR": { title: "Fome em dobro", description: "Vermelha come maçãs e Azul, mirtilos. Às vezes vale a pena adiar a primeira mordida." }
+    }
+  },
+  {
+    title: "萤火弹弹队",
+    description: "小熊擦过萤火虫，借墙弹向刺猬。一杆能点亮几盏灯？",
+    path: "./games/glow-ricochet/index.html",
+    compositeScore: 95,
+    category: "动作",
+    genres: ["瞄准弹射"],
+    color: "#fdf2df",
+    cover: "./games/glow-ricochet/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","367"],
+    locales: {
+      "en": { title: "Firefly Bounce", description: "Catch a firefly’s glow and bounce into the hedgehog. Can you light every lantern in one shot?" },
+      "ja": { title: "ホタルはね隊", description: "ホタルの光を借りて、壁で跳ねたらハリネズミへ。一発で全部の提灯を灯せるかな？" },
+      "ko": { title: "반딧불 튕기기", description: "반딧불이에게 빛을 빌려 벽에 튕긴 뒤 고슴도치에게 전해요. 한 번에 모든 등불을 켤 수 있을까요?" },
+      "fr": { title: "Ricochet luciole", description: "Emprunte la lumière de la luciole et rebondis vers le hérisson. Allumeras-tu toutes les lanternes en un tir ?" },
+      "de": { title: "Leuchtflug", description: "Hol dir das Licht des Glühwürmchens und pralle von der Wand zum Igel. Schaffst du alle Laternen mit einem Schuss?" },
+      "es": { title: "Rebote de luz", description: "Toma la luz de la luciérnaga y rebota hacia el erizo. ¿Puedes encender todos los faroles de un tiro?" },
+      "pt-BR": { title: "Salto de Luz", description: "Pegue a luz do vaga-lume e quique na parede até o ouriço. Dá para acender todas as lanternas de uma vez?" }
+    }
+  },
+  {
+    title: "拐弯乒乓球",
+    description: "横划加点侧旋，让球落台后拐进空当。接住对手的快球，再来一记变线。",
+    path: "./games/spin-pong/index.html",
+    compositeScore: 94.3,
+    category: "动作",
+    genres: ["体育运动"],
+    color: "#fcf1de",
+    cover: "./games/spin-pong/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","368"],
+    locales: {
+      "en": { title: "Spin Pong", description: "Swipe sideways to bend the ball after the bounce. Pull your rival wide, then switch sides." },
+      "ja": { title: "カーブ卓球", description: "横に払って、バウンド後に曲がる球を打とう。相手が動いたら逆を狙って一本！" },
+      "ko": { title: "커브 탁구", description: "옆으로 밀어 공이 튄 뒤 휘게 해 보세요. 상대가 움직이면 반대쪽 빈틈을 노려요." },
+      "fr": { title: "Ping à effet", description: "Balayez de côté pour faire dévier la balle au rebond. Déplacez votre adversaire et jouez à contrepied." },
+      "de": { title: "Drall-Pong", description: "Wische zur Seite, damit der Ball nach dem Aufprall abdreht. Lock deinen Gegner aus der Mitte und nutze die Lücke." },
+      "es": { title: "Ping con efecto", description: "Desliza de lado para que la bola gire tras el bote. Mueve a tu rival y busca el hueco." },
+      "pt-BR": { title: "Pingue-pongue", description: "Deslize para o lado para a bola fazer uma curva depois do quique. Tire o adversário do centro e mire no espaço livre." }
+    }
+  },
+  {
+    title: "一路绿灯",
+    description: "点灯错开放行时间，让往返的小车和穿街的巴士一路不停。",
+    path: "./games/green-wave/index.html",
+    compositeScore: 93.8,
+    category: "策略",
+    genres: ["建造规划"],
+    color: "#fdf0db",
+    cover: "./games/green-wave/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","369"],
+    locales: {
+      "en": { title: "Green Wave", description: "Time the lights so cars in both directions and buses crossing the street never have to stop." },
+      "ja": { title: "ずっと青信号", description: "信号のタイミングをずらして、行き帰りの車も横切るバスも止まらず通そう。" },
+      "ko": { title: "초록불 행진", description: "신호를 조절해 양방향 자동차와 길을 가로지르는 버스가 멈추지 않고 지나가게 해 보세요." },
+      "fr": { title: "Onde verte", description: "Règle les feux pour que les voitures dans les deux sens et les bus qui traversent passent sans s’arrêter." },
+      "de": { title: "Grüne Welle", description: "Schalte die Ampeln so, dass Autos in beiden Richtungen und querende Busse ohne Halt durchkommen." },
+      "es": { title: "Onda verde", description: "Ajusta los semáforos para que los coches de ida y vuelta y los buses que cruzan pasen sin parar." },
+      "pt-BR": { title: "Onda verde", description: "Acerte os semáforos para os carros nos dois sentidos e os ônibus que cruzam a rua passarem sem parar." }
+    }
+  },
+  {
+    title: "拉我一把！",
+    description: "两只小熊轮流抓环，荡到旗子下。和朋友一人管一只，收紧绳子摘铃铛。",
+    path: "./games/tether-bears/index.html",
+    compositeScore: 94.3,
+    category: "动作",
+    genres: ["双人同屏"],
+    color: "#fdf4e2",
+    cover: "./games/tether-bears/cover.webp",
+    searchAliases: ["噗通370","新游第十五辑","五星十作","Boopland 370","370"],
+    locales: {
+      "en": { title: "Give Me a Paw!", description: "Swing two bears to the flag, one ring at a time. Share the screen with a friend and pull in the rope to collect bells." },
+      "ja": { title: "ひっぱって！", description: "くまが交代で輪をつかんで旗まで進むよ。友だちと一匹ずつ動かして、ロープを引いて鈴も取ろう。" },
+      "ko": { title: "당겨 줘!", description: "두 곰이 번갈아 고리를 잡고 깃발까지 가요. 친구와 한 마리씩 맡아 줄을 당겨 방울도 따 보세요." },
+      "fr": { title: "La patte, vite !", description: "Deux oursons s’élancent à tour de rôle vers le drapeau. Jouez à deux sur le même écran et tirez la corde pour attraper les cloches." },
+      "de": { title: "Gib mir die Tatze!", description: "Zwei Bären schwingen abwechselnd von Ring zu Ring. Spielt zu zweit an einem Bildschirm und zieht das Seil für die Glocken ein." },
+      "es": { title: "¡Dame la pata!", description: "Dos ositos se turnan para llegar a la bandera. Comparte la pantalla con un amigo y tira de la cuerda para recoger campanas." },
+      "pt-BR": { title: "Me dá a pata!", description: "Dois ursinhos se revezam nos aros até a bandeira. Jogue em dupla na mesma tela e puxe a corda para pegar os sinos." }
+    }
+  },
+  // 五星十作结束
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",
@@ -8987,3 +9189,24 @@ window.GAME_LIST = [
   //   color: "#eaded0"
   // },
 ];
+
+// 纸塔工程师独立入口
+window.GAME_LIST.push({
+  title: "纸塔工程师",
+  description: "用木梁、钢梁和拉索搭高塔。往塔顶一档档加重，看看哪根梁先变红。",
+  path: "./games/paper-tower/index.html",
+  category: "益智",
+  genres: ["建造规划", "物理机关"],
+  color: "#fdf2df",
+  cover: "./games/paper-tower/cover.webp",
+  searchAliases: ["建塔", "造塔", "高塔", "承重", "塔楼", "Tower Builder"],
+  locales: {
+    en: { title: "Paper Tower", description: "Build tall with wood, steel and cables. Load the top step by step and see which beam turns red first." },
+    ja: { title: "紙の塔づくり", description: "木材やスチール、ケーブルで高い塔を建てよう。頂上の重りを増やすと、最初に赤くなるのはどの梁かな？" },
+    ko: { title: "종이탑 기술자", description: "목재, 강철, 케이블로 높은 탑을 지어요. 꼭대기에 무게를 더하며 어느 부재가 먼저 빨개지는지 보세요." },
+    fr: { title: "Tour de papier", description: "Montez une tour de bois, d’acier et de câbles. Chargez le sommet par paliers et repérez la première poutre rouge." },
+    de: { title: "Papierturm", description: "Baue mit Holz, Stahl und Seilen in die Höhe. Erhöhe die Last auf der Spitze, bis der erste Träger rot wird." },
+    es: { title: "Torre de papel", description: "Construye una torre con madera, acero y cables. Aumenta el peso en la cima y observa qué viga se pone roja primero." },
+    "pt-BR": { title: "Torre de papel", description: "Erga uma torre com madeira, aço e cabos. Aumente o peso no topo e veja qual viga fica vermelha primeiro." }
+  }
+});

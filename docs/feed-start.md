@@ -15,7 +15,7 @@
 3. 每次进入只抽一次。重来和下一关沿用游戏内操作。重新加载页面会重新抽取，恢复仍在内存中的页面会继续本局。若信息流复用同一个页面，换一轮展示时需重新加载游戏网址。
 4. 随机局的进度只在当前页面内有效，普通入口照常读写原存档。未接入的游戏即使带参数也沿用原流程，包含正常存档和续玩。需要按顺序解谜的《发条小镇》首次从第一关开始。
 
-## 已支持的 236 款
+## 已支持的 246 款
 
 点击游戏名可测试中文随机入口。按游戏目录名排序。范围按玩家看到的序号列出，关卡总数采用本次接入的模式。
 
@@ -92,8 +92,10 @@
 | [圈块菜园](../games/garden-plots/index.html?lang=zh-CN&random=1) | `garden-plots` | 72 | 1–36 |
 | [玻璃风铃铺](../games/glass-chime/index.html?lang=zh-CN&random=1) | `glass-chime` | 8 | 1–4 |
 | [滑行邮差](../games/glide-post/index.html?lang=zh-CN&random=1) | `glide-post` | 48 | 1–24 |
+| [萤火弹弹队](../games/glow-ricochet/index.html?lang=zh-CN&random=1) | `glow-ricochet` | 24 | 1–12 |
 | [夜市捞金鱼](../games/goldfish-scoop/index.html?lang=zh-CN&random=1) | `goldfish-scoop` | 9 | 1–4 |
 | [夜市套大鹅](../games/goose-rings/index.html?lang=zh-CN&random=1) | `goose-rings` | 12 | 1–6 |
+| [一路绿灯](../games/green-wave/index.html?lang=zh-CN&random=1) | `green-wave` | 24 | 1–12 |
 | [方格舰队](../games/grid-fleet/index.html?lang=zh-CN&random=1) | `grid-fleet` | 12 | 1–6 |
 | [姑苏寻物记](../games/gusu-hidden-objects/index.html?lang=zh-CN&random=1) | `gusu-hidden-objects` | 24 | 1–12 |
 | [仓鼠鼓鼓腮](../games/hamster-cheeks/index.html?lang=zh-CN&random=1) | `hamster-cheeks` | 36 | 1–18 |
@@ -130,6 +132,7 @@
 | [镜湖双兔](../games/mirror-bunnies/index.html?lang=zh-CN&random=1) | `mirror-bunnies` | 100 | 1–50 |
 | [镜面灯塔](../games/mirror-lighthouse/index.html?lang=zh-CN&random=1) | `mirror-lighthouse` | 42 | 1–21 |
 | [地鼠借锤子](../games/mole-mallet/index.html?lang=zh-CN&random=1) | `mole-mallet` | 12 | 1–6 |
+| [怪兽试吃会](../games/monster-tasters/index.html?lang=zh-CN&random=1) | `monster-tasters` | 28 | 1–14 |
 | [山海镇妖关](../games/mountain-spirit-pass/index.html?lang=zh-CN&random=1) | `mountain-spirit-pass` | 10 | 1–5 |
 | [手摇八音盒](../games/music-box-roll/index.html?lang=zh-CN&random=1) | `music-box-roll` | 16 | 1–8 |
 | [盒里还有盒](../games/nested-locks/index.html?lang=zh-CN&random=1) | `nested-locks` | 12 | 1–6 |
@@ -161,6 +164,7 @@
 | [纸页故事家](../games/paper-storyteller/index.html?lang=zh-CN&random=1) | `paper-storyteller` | 18 | 1–9 |
 | [纸片相扑](../games/paper-sumo/index.html?lang=zh-CN&random=1) | `paper-sumo` | 8 | 1–4 |
 | [时停纸战](../games/paper-timefight/index.html?lang=zh-CN&random=1) | `paper-timefight` | 18 | 1–9 |
+| [纸塔工程师](../games/paper-tower/index.html?lang=zh-CN&random=1) | `paper-tower` | 12 | 1–6 |
 | [纸翼试飞场](../games/paper-wing-lab/index.html?lang=zh-CN&random=1) | `paper-wing-lab` | 24 | 1–12 |
 | [纸间祖玛](../games/paper-zuma/index.html?lang=zh-CN&random=1) | `paper-zuma` | 6 | 1–3 |
 | [透视小镇](../games/parallax-village/index.html?lang=zh-CN&random=1) | `parallax-village` | 18 | 1–9 |
@@ -215,11 +219,13 @@
 | [山道速降](../games/slalom-sketch/index.html?lang=zh-CN&random=1) | `slalom-sketch` | 12 | 1–6 |
 | [史莱姆揉揉乐](../games/slime-lab/index.html?lang=zh-CN&random=1) | `slime-lab` | 6 | 1–3 |
 | [弹弓快递](../games/slingshot-post/index.html?lang=zh-CN&random=1) | `slingshot-post` | 24 | 1–12 |
+| [追风单车赛](../games/slipstream-sprint/index.html?lang=zh-CN&random=1) | `slipstream-sprint` | 10 | 1–5 |
 | [零食整理铺](../games/snack-shelves/index.html?lang=zh-CN&random=1) | `snack-shelves` | 48 | 1–24 |
 | [雪地寻踪](../games/snow-tracks/index.html?lang=zh-CN&random=1) | `snow-tracks` | 72 | 1–36 |
 | [雪球还给你](../games/snowball-return/index.html?lang=zh-CN&random=1) | `snowball-return` | 12 | 1–6 |
 | [雪庭寻光](../games/snowlight-slide/index.html?lang=zh-CN&random=1) | `snowlight-slide` | 72 | 1–36 |
 | [肥皂溜冰场](../games/soap-slide/index.html?lang=zh-CN&random=1) | `soap-slide` | 72 | 1–36 |
+| [拐弯乒乓球](../games/spin-pong/index.html?lang=zh-CN&random=1) | `spin-pong` | 10 | 1–5 |
 | [磁力夺星](../games/star-magnets/index.html?lang=zh-CN&random=1) | `star-magnets` | 10 | 1–5 |
 | [小偷长长手](../games/stretch-hand/index.html?lang=zh-CN&random=1) | `stretch-hand` | 24 | 1–12 |
 | [一勺糖画](../games/sugar-painting/index.html?lang=zh-CN&random=1) | `sugar-painting` | 12 | 1–6 |
@@ -232,6 +238,7 @@
 | [抽桌布大师](../games/tablecloth-trick/index.html?lang=zh-CN&random=1) | `tablecloth-trick` | 12 | 1–6 |
 | [七巧山河](../games/tangram-landscapes/index.html?lang=zh-CN&random=1) | `tangram-landscapes` | 24 | 1–12 |
 | [林间帐篷](../games/tent-camp/index.html?lang=zh-CN&random=1) | `tent-camp` | 60 | 1–30 |
+| [拉我一把！](../games/tether-bears/index.html?lang=zh-CN&random=1) | `tether-bears` | 13 | 1–6 |
 | [绕线开花](../games/thread-bloom/index.html?lang=zh-CN&random=1) | `thread-bloom` | 48 | 1–24 |
 | [潮汐哨塔](../games/tidal-outposts/index.html?lang=zh-CN&random=1) | `tidal-outposts` | 12 | 1–6 |
 | [潮汐造岛师](../games/tide-sculpt/index.html?lang=zh-CN&random=1) | `tide-sculpt` | 20 | 1–10 |
@@ -244,7 +251,10 @@
 | [拆楼大师](../games/tumble-town/index.html?lang=zh-CN&random=1) | `tumble-town` | 30 | 1–15 |
 | [双门奇旅](../games/twin-portal-journey/index.html?lang=zh-CN&random=1) | `twin-portal-journey` | 18 | 1–9 |
 | [画里找不同](../games/twin-sketch/index.html?lang=zh-CN&random=1) | `twin-sketch` | 18 | 1–9 |
+| [两头都馋](../games/twin-snack/index.html?lang=zh-CN&random=1) | `twin-snack` | 36 | 1–18 |
 | [双键小侠](../games/two-key-hero/index.html?lang=zh-CN&random=1) | `two-key-hero` | 24 | 1–12 |
+| [借个伞影](../games/umbrella-hitch/index.html?lang=zh-CN&random=1) | `umbrella-hitch` | 12 | 1–6 |
+| [推着小屋走](../games/walking-cottage/index.html?lang=zh-CN&random=1) | `walking-cottage` | 24 | 1–12 |
 | [荒原复绿](../games/wasteland-rewild/index.html?lang=zh-CN&random=1) | `wasteland-rewild` | 8 | 1–4 |
 | [水上拓画铺](../games/water-marbling/index.html?lang=zh-CN&random=1) | `water-marbling` | 8 | 1–4 |
 | [水彩分类](../games/water-sort/index.html?lang=zh-CN&random=1) | `water-sort` | 24 | 1–12 |
@@ -258,7 +268,7 @@
 | [昨天的我](../games/yesterday-me/index.html?lang=zh-CN&random=1) | `yesterday-me` | 24 | 1–12 |
 | [昨日防线](../games/yesterday-watch/index.html?lang=zh-CN&random=1) | `yesterday-watch` | 12 | 1–6 |
 
-## 沿用普通入口的 124 款
+## 沿用普通入口的 125 款
 
 包括需要前序进度的游戏、持续经营或养成的游戏，以及没有独立编号关卡的对局、自由玩法等。信息流可统一传参，这些游戏会忽略 `random=1`。
 
@@ -374,6 +384,7 @@
 | 陀螺大赛 | `spinning-tops` |
 | 蘑菇疯长 | `spore-grove` |
 | 卡片聚落 | `stack-village` |
+| 拼招小侠 | `stitch-hero` |
 | 攀峰手记 | `summit-journal` |
 | 拆毛衣 | `sweater-unravel` |
 | 糖葫芦小摊 | `tanghulu-cart` |

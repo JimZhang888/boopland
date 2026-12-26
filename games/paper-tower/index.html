@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tower">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e5">
+  <title data-i18n="tower.title">纸塔工程师</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <link rel="icon" href="foreman.svg">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h9q8 0 8 7"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15M5 9l4 .5m-4 3 4 .5m6-3.5 4-.6m-4 4 4-.7"/></symbol>
+  <symbol id="plan" viewBox="0 0 24 24"><path d="m3 5 6-2 7 2 5-2v16l-5 2-7-2-6 2Zm6-2v16m7-14v16M5 14l2-4m4 2 3 3m4-2 1-3"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10q9 0 7 7-1 3-6 3"/></symbol>
+  <symbol id="rubber" viewBox="0 0 24 24"><path fill="#f3beab" d="m3 14 10-11q1-1 2 0l6 5q1 1 0 2L11 21H9l-6-5q-1-1 0-2Z"/><path fill="#fffbf0" d="m3 14 4-4 8 7-4 4H9l-6-5q-1-1 0-2Z"/><path d="M11 21h10"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 5V3h6v2m-9 2 1 13q4 2 10 0l1-13m-8 3v7m4-7v7"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path fill="#f8d780" d="M9 17q0-2-3-5C0 0 23-1 18 12q-3 3-3 5Zm1 4h4m-2-5v-5l-2-1m2 1 2-1"/></symbol>
+  <symbol id="height" viewBox="0 0 24 24"><path d="M6 20H2m0-16h4M4 5v14m5 1L15 3l6 17ZM12 13h6l-7 6m8-1-6-5"/></symbol>
+  <symbol id="weight" viewBox="0 0 24 24"><path d="M9 8a4 4 0 1 1 6 0M6 8h12l4 13H2Z"/><path d="M12 11v6m-2-2 2 2 2-2"/></symbol>
+  <symbol id="coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="7" ry="3"/><path d="M2 7v9q0 3 7 3m7-12v3M2 11q1 3 8 3"/><circle cx="16" cy="16" r="6"/><path d="M16 14v4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="wind" viewBox="0 0 36 30" stroke="#786347" stroke-width="1.35">
+   <path d="M6 27V4M2 27h9M6 6l8-3v16L6 7"/><circle cx="6" cy="4" r="2" fill="#e09a4d"/>
+   <path d="M14 3q13 1 20 6l-1 6q-12-1-19 4Z" fill="#e17e55"/><path d="M20 4v13l6-1V6Z" fill="#fff7df"/>
+  </symbol>
+  <symbol id="wood" viewBox="0 0 60 42" stroke="#8a5d34" stroke-width="1.35">
+   <path fill="#c6894c" d="m5 24 36-19 13 5v10L18 39 5 34Z"/><path fill="#f8d191" d="m5 24 36-19 13 5-36 20Z"/>
+   <path fill="#e6a95d" d="m18 30 36-20v10L18 39Z"/><path fill="#f3bc76" d="m5 24 13 6v9L5 34Z"/>
+   <path d="m11 24 12-6m-7 9 15-8 7-2 8-5M23 32l18-10m-4-1 12-7M9 33l-1-5 7 3v4l-4-2v-2" stroke-width=".9" opacity=".78"/>
+   <ellipse cx="34" cy="14" rx="4" ry="1.3" transform="rotate(-24 34 14)" opacity=".6"/>
+  </symbol>
+  <symbol id="iron" viewBox="0 0 60 42" stroke="#475e65" stroke-width="1.35">
+   <path fill="#839da9" d="M5 29 39 11l16 6v4L21 40 5 34Z"/>
+   <path fill="#567788" d="m13 20 34-16v15L14 34Z"/>
+   <path fill="#abc6ce" d="m5 19 34-18 16 6-34 19-16-6Z"/><path fill="#789baa" d="M21 25 55 7v4L21 30Z"/>
+   <path fill="#c6d5d6" d="M5 19l16 6v5l-6-2v5l6 2v5L5 34v-5l6 2v-5l-6-2Z"/>
+   <path d="m15 21 29-16m-24 17 19-10m-14 22 27-14" stroke="#f8f9e8" opacity=".8"/>
+   <path d="m27 29 1-.5m7-4 1-.5m6-4 1-.5" stroke-width="2"/>
+  </symbol>
+  <symbol id="rope" viewBox="0 0 60 42" stroke="#5b6446">
+   <g fill="none" stroke-width="6" transform="rotate(-22 30 21)">
+    <path id="coil" d="M49 35q-5-13-20-5T11 19Q11 5 30 6t21 13q0 14-18 14T11 20q0-10 19-10t16 12Q44 29 30 29T16 19q1-6 14-5t11 7q-1 5-11 4t-8-5q1-3 11-1"/>
+    <use href="#coil" stroke="#b7bc80" stroke-width="3.9"/><use href="#coil" stroke="#fff1b6" stroke-width="2.8" stroke-dasharray="1 5"/>
+   </g>
+   <path d="m12 20 11 5-3 7-11-5Z" fill="#c88951"/>
+  </symbol>
+ </defs>
+</svg>
+<main>
+ <header>
+  <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+  <h1><svg viewBox="0 0 41 39"><path stroke="#876443" fill="#f3cb80" stroke-width="3" d="M5 36 16 7h9l11 29H5l23-17H13l20 16"/><path stroke="#596e60" stroke-width="2" d="M17 8V1l11 3-11 4M2 36h37" fill="#c86847"/></svg><span data-i18n="title"></span></h1>
+  <nav>
+   <button id="plans" data-i18n-label="plans" data-i18n-title="plans"><svg><use href="#plan"/></svg><span data-i18n="plans"></span></button>
+   <button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#book"/></svg><span data-i18n="help"></span></button>
+  </nav>
+ </header>
+ <section class="pad">
+  <div class="top">
+   <button id="levels" data-i18n-label="levels"><b id="num"></b><strong id="name"></strong><svg><use href="#down"/></svg></button>
+   <span id="earned"></span>
+   <span id="weather"><svg><use href="#wind"/></svg><span></span></span>
+  </div>
+  <div class="space"><canvas id="board" tabindex="0" data-i18n-label="draw"></canvas></div>
+  <div class="note"><img src="foreman.svg" alt=""><span id="tip" role="status"></span><button id="hint"><svg><use href="#bulb"/></svg><span data-i18n="hint"></span></button></div>
+ </section>
+ <aside>
+  <section class="meters">
+   <div class="meter"><label><svg><use href="#height"/></svg><span data-i18n="height"></span></label><span><b id="h"></b><small id="hGoal"></small> m</span></div>
+   <div class="meter"><label><svg><use href="#weight"/></svg><span data-i18n="load"></span></label><span><b id="w"></b><small id="wGoal"></small> t</span></div>
+   <div class="meter"><label><svg><use href="#coins"/></svg><span data-i18n="cost"></span></label><span><b id="cost"></b><small id="budget"></small></span></div>
+   <div class="track"><i id="spent"></i></div>
+  </section>
+  <section id="edit">
+   <h2 data-i18n="material"></h2>
+   <div class="materials">
+    <button data-tool="0"><svg><use href="#wood"/></svg><strong data-i18n="wood"></strong><small>4 / m</small></button>
+    <button data-tool="1"><svg><use href="#iron"/></svg><strong data-i18n="steel"></strong><small>9 / m</small></button>
+    <button data-tool="2"><svg><use href="#rope"/></svg><strong data-i18n="cable"></strong><small>2 / m</small></button>
+   </div>
+   <div class="tools">
+    <button id="undoBtn" data-i18n-title="undo" data-i18n-label="undo"><svg><use href="#undo"/></svg><span data-i18n="undo"></span></button>
+    <button id="redoBtn" data-i18n-title="redo" data-i18n-label="redo"><svg style="transform:scaleX(-1)"><use href="#undo"/></svg><span data-i18n="redo"></span></button>
+    <button data-tool="3" data-i18n-title="erase" data-i18n-label="erase"><svg><use href="#rubber"/></svg><span data-i18n="erase"></span></button>
+    <button id="clear" data-i18n-title="clear" data-i18n-label="clear"><svg><use href="#trash"/></svg><span data-i18n="clear"></span></button>
+   </div>
+   <button class="primary" id="start"><svg><use href="#play"/></svg><span data-i18n="test"></span></button>
+  </section>
+  <section id="run" hidden>
+   <div class="info"><h2 id="phase" role="status"></h2><b id="now"></b><div id="stress" class="track"><i></i></div><p id="summary"></p><div id="steps" aria-hidden="true"></div></div>
+   <div class="pair"><button id="pause"></button><button id="speed">1×</button><button id="extend" hidden data-i18n="more"></button><button id="next" hidden data-i18n="next"></button></div>
+   <button id="build" class="primary" data-i18n="build"></button>
+  </section>
+ </aside>
+</main>
+<dialog id="modal">
+ <div class="bar"><h2></h2><button id="closeBtn" data-i18n-label="close"><svg><use href="#close"/></svg></button></div>
+ <section id="contents"></section>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="translations.js"></script>
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

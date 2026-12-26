@@ -1,0 +1,41 @@
+{
+  "title": "两头都馋",
+  "path": "./games/twin-snack/index.html",
+  "cover": "./games/twin-snack/cover.webp",
+  "color": "#fbf0dc",
+  "description": "红头吃苹果，蓝头吃蓝莓。嘴边这颗先别吃，给另一头让条路。",
+  "category": "解谜",
+  "genres": [
+    "推箱滑块"
+  ],
+  "locales": {
+    "en": {
+      "title": "Two Hungry Heads",
+      "description": "Red eats apples, Blue eats blueberries. Sometimes the best first bite can wait."
+    },
+    "ja": {
+      "title": "ふたくちヘビ",
+      "description": "赤はりんご、青はブルーベリー。目の前のひとくちを我慢して道を空けよう。"
+    },
+    "ko": {
+      "title": "두 머리의 간식",
+      "description": "빨강은 사과, 파랑은 블루베리. 눈앞의 한 입을 참고 길을 열어 보세요."
+    },
+    "fr": {
+      "title": "Double faim",
+      "description": "Rouge croque les pommes, Bleue les myrtilles. Et si la première bouchée pouvait attendre ?"
+    },
+    "de": {
+      "title": "Doppelhunger",
+      "description": "Rot mag Äpfel, Blau liebt Heidelbeeren. Manchmal muss der erste Bissen warten."
+    },
+    "es": {
+      "title": "Hambre doble",
+      "description": "Roja come manzanas y Azul, arándanos. A veces conviene esperar antes de dar el primer bocado."
+    },
+    "pt-BR": {
+      "title": "Fome em dobro",
+      "description": "Vermelha come maçãs e Azul, mirtilos. Às vezes vale a pena adiar a primeira mordida."
+    }
+  }
+}

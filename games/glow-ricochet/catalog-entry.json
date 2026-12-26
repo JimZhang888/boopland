@@ -1,0 +1,41 @@
+{
+  "title": "萤火弹弹队",
+  "path": "./games/glow-ricochet/index.html",
+  "cover": "./games/glow-ricochet/cover.webp",
+  "color": "#fdf2df",
+  "description": "小熊擦过萤火虫，借墙弹向刺猬。一杆能点亮几盏灯？",
+  "category": "动作",
+  "genres": [
+    "瞄准弹射"
+  ],
+  "locales": {
+    "en": {
+      "title": "Firefly Bounce",
+      "description": "Catch a firefly’s glow and bounce into the hedgehog. Can you light every lantern in one shot?"
+    },
+    "ja": {
+      "title": "ホタルはね隊",
+      "description": "ホタルの光を借りて、壁で跳ねたらハリネズミへ。一発で全部の提灯を灯せるかな？"
+    },
+    "ko": {
+      "title": "반딧불 튕기기",
+      "description": "반딧불이에게 빛을 빌려 벽에 튕긴 뒤 고슴도치에게 전해요. 한 번에 모든 등불을 켤 수 있을까요?"
+    },
+    "fr": {
+      "title": "Ricochet luciole",
+      "description": "Emprunte la lumière de la luciole et rebondis vers le hérisson. Allumeras-tu toutes les lanternes en un tir ?"
+    },
+    "de": {
+      "title": "Leuchtflug",
+      "description": "Hol dir das Licht des Glühwürmchens und pralle von der Wand zum Igel. Schaffst du alle Laternen mit einem Schuss?"
+    },
+    "es": {
+      "title": "Rebote de luz",
+      "description": "Toma la luz de la luciérnaga y rebota hacia el erizo. ¿Puedes encender todos los faroles de un tiro?"
+    },
+    "pt-BR": {
+      "title": "Salto de Luz",
+      "description": "Pegue a luz do vaga-lume e quique na parede até o ouriço. Dá para acender todas as lanternas de uma vez?"
+    }
+  }
+}

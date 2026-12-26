@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tether-bears">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">拉我一把！</title>
+<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M10 4 2 12l8 7M3 12q11 -1 19 1"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .5 7M4 4v6h6"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path d="M7 5 7 19M16 5v14" stroke-width="4.2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q4 10 6 20L20 12Z" fill="currentColor"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M21.8 12.7C21 25 2 25 2 12Q2 2.6 11.7 2Q22 2.3 21.8 12.7ZM8.7 9C10 5 16 6 15 10C14.4 12 11.7 12 11.7 14M11.8 17.5v.3"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><path d="M20.5 14C20.5 25 3 25 3 14Q3 5 12 5Q20 5 20.5 14ZM12 5V2M9 2h6M12 9v5l3 1M18 7l2-2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5 9 3 16 6 22 3 21 19 16 21 9 18 2 21ZM9 3v15M16 6v15"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4q5 -3 9 0q3 2 8 0l-3 4 3 5q-4 3-9 0-4-2-8 0" fill="#dc7357"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M11.8 1.5 Q13 1 16 8 Q27 9 18 15 Q21 26 12 19 Q2 26 6 15 Q-3 8 8 8Z" fill="currentColor" stroke="#956638" stroke-width="1.4"/></symbol>
+<symbol id="one" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.7"/><path d="M4 21Q4 12 12 13Q20 12 20 21Z"/></symbol>
+<symbol id="two" viewBox="0 0 24 24"><circle cx="7" cy="8" r="3.9"/><circle cx="17" cy="7" r="3.7"/><path d="M1 20Q1 13 7 13Q13 13 13 20ZM14 13Q22 10 23 19H15"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3Z M16 8Q19 12 16 16 M19 5Q24 12 19 19"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<main id="shell">
+  <header>
+    <a class="tool" id="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <nav>
+      <div class="mode">
+        <button id="solo" data-i18n-title="solo" data-i18n-label="solo"><svg><use href="#one"/></svg><span data-i18n="solo"></span></button>
+        <button id="duo" data-i18n-title="duo" data-i18n-label="duo"><svg><use href="#two"/></svg><span data-i18n="duo"></span></button>
+      </div>
+      <button id="info" class="tool" data-i18n-label="guide" data-i18n-title="guide"><svg><use href="#help"/></svg></button>
+      <button id="restart" class="tool" data-i18n-label="retry" data-i18n-title="retry"><svg><use href="#again"/></svg></button>
+      <button id="pause" class="tool" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#stop"/></svg></button>
+    </nav>
+  </header>
+  <section id="game">
+    <div class="status">
+      <button id="choose" data-i18n-title="routes"><svg><use href="#list"/></svg><b></b><span></span><i>⌄</i></button>
+      <div id="progress"><div id="knots"></div><svg><use href="#flag"/></svg><strong></strong></div>
+      <div class="clock"><svg><use href="#timer"/></svg><b id="time"></b></div>
+    </div>
+    <div id="field">
+      <canvas id="stage" data-i18n-label="guide1"></canvas>
+      <div id="praise" aria-live="polite"></div>
+    </div>
+    <div id="hint" role="status"></div>
+    <div class="pads">
+      <button id="red" class="pad" aria-keyshortcuts="A"><canvas width="168" height="168"></canvas><span></span><kbd>A</kbd></button>
+      <button id="blue" class="pad" aria-keyshortcuts="L"><canvas width="168" height="168"></canvas><span></span><kbd>L</kbd></button>
+    </div>
+  </section>
+  <div id="veil" hidden>
+    <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1">
+      <div class="sheet-head"><h2 id="heading"></h2><button id="dismiss" class="tool" data-i18n-label="resume"><svg><use href="#close"/></svg></button></div>
+      <div id="content"></div><div id="actions"></div>
+      <div id="foot"><a href="../../games.html" data-i18n="common.back"></a><button id="audio"></button></div>
+    </section>
+  </div>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="swing.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

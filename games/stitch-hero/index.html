@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="stitch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="stitch.title">拼招小侠</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+  <header>
+    <a id="home" href="../../games.html" data-i18n-label="common.back"><i id="backIcon"></i><span data-i18n="common.back">返回大厅</span></a>
+    <h1 data-i18n="stitch.title">拼招小侠</h1>
+    <button id="map" data-do="map"></button>
+    <button id="speed" data-do="speed" data-i18n-label="stitch.speed"></button>
+    <button id="help" data-do="help" data-i18n-label="stitch.help">?</button>
+  </header>
+  <main>
+    <section class="arena">
+      <div class="hud">
+        <div><strong data-i18n="stitch.hero"></strong><div id="shield"></div></div>
+        <div><strong id="foe"></strong><div id="hp"></div></div>
+      </div>
+      <div class="ring">
+        <div id="cat"></div>
+        <div id="puppet"></div>
+        <div id="action"></div>
+      </div>
+      <div class="forecast">
+        <div class="caption"><b data-i18n="stitch.intent"></b><span id="legend"></span></div>
+        <div id="beats"></div>
+      </div>
+    </section>
+    <section class="bench">
+      <div class="toolbar">
+        <b id="heading"></b>
+        <button id="mission" data-do="mission"></button>
+        <button id="undo" data-do="undo" data-i18n-label="stitch.undo"></button>
+      </div>
+      <div id="cards"></div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <div id="actions"></div>
+    </section>
+  </main>
+  <div id="veil" hidden>
+    <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></section>
+  </div>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="dojo.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

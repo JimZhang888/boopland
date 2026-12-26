@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="walking-cottage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6e9">
+<title data-i18n="title">推着小屋走</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+<link rel="icon" href="../../favicon.png" type="image/png">
+</head>
+<body>
+<link rel="stylesheet" href="game.css">
+<svg id="palette" width="0" height="0" aria-hidden="true"></svg>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" class="tool"><i data-icon="back"></i><span data-i18n="common.back">返回大厅</span></a>
+    <h1><i data-icon="house"></i><span data-i18n="title">推着小屋走</span></h1>
+    <div id="tools">
+      <button class="tool" id="restart" data-i18n-title="restart" data-i18n-label="restart"><i data-icon="restart"></i></button>
+      <button class="tool" id="help" data-i18n-title="help" data-i18n-label="help"><i data-icon="help"></i></button>
+    </div>
+  </header>
+  <section id="hud">
+    <button id="levels" data-i18n-title="levels"><i data-icon="grid"></i><strong id="num"></strong><span id="chapter"></span></button>
+    <div id="score">
+      <span><i data-icon="paw"></i><b id="count"></b></span>
+      <span id="target" data-i18n-title="starHelp"><i data-icon="star"></i><b id="par"></b></span>
+      <span id="best"></span>
+    </div>
+  </section>
+  <div id="stage">
+    <figure id="room">
+      <figcaption><span data-i18n="inside"></span></figcaption>
+      <svg id="inside" role="img" data-i18n-label="inside"><g></g><g></g></svg>
+    </figure>
+    <figure id="yard">
+      <figcaption><span data-i18n="outside"></span><span id="items"></span></figcaption>
+      <svg id="outside" role="img" data-i18n-label="outside"><g></g><g></g></svg>
+    </figure>
+  </div>
+  <div id="notice" role="status" aria-live="polite"><span id="message"></span></div>
+  <footer>
+    <button id="undo" class="action" aria-keyshortcuts="Z"><i data-icon="undo"></i><span data-i18n="undo"></span></button>
+    <div id="pad">
+      <button data-dir="0" data-i18n-label="up"><i data-icon="arrow"></i></button>
+      <button data-dir="3" data-i18n-label="left"><i data-icon="arrow"></i></button>
+      <button data-dir="2" data-i18n-label="down"><i data-icon="arrow"></i></button>
+      <button data-dir="1" data-i18n-label="right"><i data-icon="arrow"></i></button>
+    </div>
+    <button id="hint" class="action" aria-keyshortcuts="H"><i data-icon="hint"></i><span></span></button>
+  </footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+  <button id="close" class="tool" data-i18n-label="close"><i data-icon="close"></i></button>
+  <h2 id="heading"></h2>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="locales.js"></script>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

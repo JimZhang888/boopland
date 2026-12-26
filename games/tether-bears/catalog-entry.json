@@ -1,0 +1,18 @@
+{
+  "title": "拉我一把！",
+  "description": "两只小熊轮流抓环，荡到旗子下。和朋友一人管一只，收紧绳子摘铃铛。",
+  "path": "./games/tether-bears/index.html",
+  "category": "动作",
+  "genres": ["双人同屏"],
+  "color": "#fdf4e2",
+  "cover": "./games/tether-bears/cover.webp",
+  "locales": {
+    "en": { "title": "Give Me a Paw!", "description": "Swing two bears to the flag, one ring at a time. Share the screen with a friend and pull in the rope to collect bells." },
+    "ja": { "title": "ひっぱって！", "description": "くまが交代で輪をつかんで旗まで進むよ。友だちと一匹ずつ動かして、ロープを引いて鈴も取ろう。" },
+    "ko": { "title": "당겨 줘!", "description": "두 곰이 번갈아 고리를 잡고 깃발까지 가요. 친구와 한 마리씩 맡아 줄을 당겨 방울도 따 보세요." },
+    "fr": { "title": "La patte, vite !", "description": "Deux oursons s’élancent à tour de rôle vers le drapeau. Jouez à deux sur le même écran et tirez la corde pour attraper les cloches." },
+    "de": { "title": "Gib mir die Tatze!", "description": "Zwei Bären schwingen abwechselnd von Ring zu Ring. Spielt zu zweit an einem Bildschirm und zieht das Seil für die Glocken ein." },
+    "es": { "title": "¡Dame la pata!", "description": "Dos ositos se turnan para llegar a la bandera. Comparte la pantalla con un amigo y tira de la cuerda para recoger campanas." },
+    "pt-BR": { "title": "Me dá a pata!", "description": "Dois ursinhos se revezam nos aros até a bandeira. Jogue em dupla na mesma tela e puxe a corda para pegar os sinos." }
+  }
+}

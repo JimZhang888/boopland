@@ -1,0 +1,41 @@
+{
+  "title": "借个伞影",
+  "description": "趁伞影相接时跳过去，帮小鼠搭上快伞，抄近路拿奶酪。",
+  "path": "./games/umbrella-hitch/index.html",
+  "cover": "./games/umbrella-hitch/cover.webp",
+  "color": "#fcf2df",
+  "category": "动作",
+  "genres": [
+    "冒险探索"
+  ],
+  "locales": {
+    "en": {
+      "title": "Umbrella Hop",
+      "description": "Hop between touching shadows and catch a fast umbrella to whisk the little mouse to the cheese."
+    },
+    "ja": {
+      "title": "かさの影を借りて",
+      "description": "傘の影がつながったら、ぴょんと乗り換え。急ぎ足の傘に乗って、子ネズミをチーズのもとへ。"
+    },
+    "ko": {
+      "title": "우산 그림자 타기",
+      "description": "그림자가 맞닿는 순간 옆 우산으로 폴짝! 빠른 우산을 타고 아기 쥐와 함께 치즈를 찾으러 가요."
+    },
+    "fr": {
+      "title": "D’ombre en ombre",
+      "description": "Quand les ombres se touchent, sautez de l’une à l’autre. Un parapluie express mènera la souris au fromage."
+    },
+    "de": {
+      "title": "Schirmsprung",
+      "description": "Springe von Schatten zu Schatten, sobald sie sich berühren. Mit dem schnellen Schirm kommt die Maus direkt zum Käse."
+    },
+    "es": {
+      "title": "De sombra en sombra",
+      "description": "Salta cuando se junten las sombras y sube al paraguas más rápido para llevar al ratoncito hasta el queso."
+    },
+    "pt-BR": {
+      "title": "De sombra em sombra",
+      "description": "Pule quando as sombras se unirem e pegue carona no guarda-chuva mais rápido para levar o ratinho até o queijo."
+    }
+  }
+}

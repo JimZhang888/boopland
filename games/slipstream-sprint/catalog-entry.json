@@ -1,0 +1,39 @@
+{
+  "title": "追风单车赛",
+  "description": "跟进前车的绿色尾流，攒足体力，抢在最后一刻出列冲线。",
+  "path": "./games/slipstream-sprint/index.html",
+  "cover": "./games/slipstream-sprint/cover.webp",
+  "color": "#fef0d7",
+  "category": "动作",
+  "genres": ["驾驶竞速"],
+  "locales": {
+    "en": {
+      "title": "Slipstream Sprint",
+      "description": "Save energy in a rival’s slipstream, then pull out and sprint for the line."
+    },
+    "ja": {
+      "title": "風切りサイクル",
+      "description": "前の選手の後ろで風をよけ、力をためてゴール前で一気に追い抜こう。"
+    },
+    "ko": {
+      "title": "바람을 가르는 자전거",
+      "description": "앞선 선수 뒤에서 바람을 피해 힘을 모으고 결승선 앞에서 단숨에 추월해요."
+    },
+    "fr": {
+      "title": "Sprint dans le vent",
+      "description": "Restez dans la roue de vos rivaux pour garder des forces et les dépasser au sprint."
+    },
+    "de": {
+      "title": "Windschatten-Sprint",
+      "description": "Spare Kraft im Windschatten und zieh im richtigen Moment zum Zielsprint vorbei."
+    },
+    "es": {
+      "title": "Esprint al viento",
+      "description": "Ponte a rueda para ahorrar fuerzas y elige el momento de lanzar el esprint final."
+    },
+    "pt-BR": {
+      "title": "Sprint ao Vento",
+      "description": "Pegue o vácuo dos rivais para poupar energia e arranque na hora certa para vencer."
+    }
+  }
+}

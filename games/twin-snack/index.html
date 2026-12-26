@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="twin-snack">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="title">两头都馋</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 32 32"><path d="M13 6 3 16l10 10M4 16q13-1 24 0"/></symbol>
+    <symbol id="i-help" viewBox="0 0 32 32"><path d="M15 2.7C32 2 34 28 17 29S-3 4 15 2.7ZM11.6 11c0-5 10-5 9.1.8-.4 3.7-5.2 3-5 7"/><path d="M15.6 23v.3" stroke-width="3.7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 32 32"><path d="M4 4h9v9H4Zm15 0h9v9h-9ZM4 19h9v9H4Zm15 0h9v9h-9Z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 32 32"><path d="M13 4 4 12l9 8M5 12q21-3 22 7 1 9-13 8"/></symbol>
+    <symbol id="i-again" viewBox="0 0 32 32"><path d="M5 4v9h9M5 13C11-2 30 3 28 18S7 31 5 20"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 32 32"><path d="M12 22c-.5-5-5-4-5-11 0-10 18-11 18 0 0 6-5 8-5 11ZM12 26h8M14 29h4M16 22v-7l-3-3m3 3 3-3"/><path d="M3 6 1 5m28 1 2-1M4 17l-2 1m26-1 2 1" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M3 16 16 4l13 12M16 5l.2 23" stroke-width="3"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 32 32"><path d="M4 10Q14 9 28 10L22 4M28 10l-6 5" stroke="#bf6048"/><path d="M28 22Q15 23 4 22l6-5M4 22l6 6" stroke="#447295"/></symbol>
+    <symbol id="i-close" viewBox="0 0 32 32"><path d="m7 7 18 18M25 7 7 25"/></symbol>
+    <symbol id="i-check" viewBox="0 0 32 32"><path d="m4 17 8 9L28 6" stroke-width="3.3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 32 32"><path d="m9 5 17 11L9 27Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 32 32"><path d="M10 6v20M22 6v20" stroke-width="4"/></symbol>
+  </defs>
+</svg>
+<div class="shell">
+  <header>
+    <a class="back" href="../../games.html" data-i18n-label="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+    <h1><canvas data-art="logo"></canvas><span data-i18n="title">两头都馋</span></h1>
+    <button class="plain" id="help" data-i18n-label="help"><svg><use href="#i-help"/></svg><span data-i18n="help"></span></button>
+  </header>
+  <main>
+    <section class="stage">
+      <div class="stats">
+        <button id="levels" data-i18n-title="levels"><svg><use href="#i-grid"/></svg><span id="roomName"></span><i></i></button>
+        <div class="numbers"><span data-i18n="moves"></span><b id="steps">0</b>
+          <span class="gold"><canvas data-art="gold"></canvas><span data-i18n="target"></span></span><b id="par"></b>
+        </div>
+      </div>
+      <div class="slot">
+        <canvas id="board" tabindex="0" role="img" aria-describedby="line"></canvas>
+      </div>
+      <div class="notice" aria-live="polite">
+        <span id="line"></span>
+        <button id="recover" hidden><svg><use href="#i-undo"/></svg><span></span></button>
+      </div>
+    </section>
+    <aside>
+      <section id="controls">
+        <div id="ends">
+          <button id="red" class="end"><canvas data-art="red"></canvas><canvas data-art="apple"></canvas><b></b></button>
+          <button id="blue" class="end"><canvas data-art="blue"></canvas><canvas data-art="berry"></canvas><b></b></button>
+        </div>
+        <div id="pad">
+          <button class="dir" data-i18n-label="up"><svg><use href="#i-arrow"/></svg></button>
+          <button class="dir" data-i18n-label="left"><svg><use href="#i-arrow"/></svg></button>
+          <button id="swap" data-i18n-label="swap"><svg><use href="#i-swap"/></svg><span data-i18n="swap"></span></button>
+          <button class="dir" data-i18n-label="right"><svg><use href="#i-arrow"/></svg></button>
+          <button class="dir" data-i18n-label="down"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="actions">
+          <button id="undo"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
+          <button id="again"><svg><use href="#i-again"/></svg><span data-i18n="again"></span></button>
+          <button id="hint"><svg><use href="#i-hint"/></svg><span data-i18n="hint"></span></button>
+        </div>
+      </section>
+      <section id="result" hidden>
+        <canvas data-art="badge"></canvas>
+        <h2 id="congrats"></h2>
+        <p id="resultText"></p>
+        <button class="primary" id="next"><span></span><svg><use href="#i-back"/></svg></button>
+        <div class="pair">
+          <button id="retry"><svg><use href="#i-again"/></svg><span data-i18n="again"></span></button>
+          <button id="watch"><svg><use href="#i-play"/></svg><span data-i18n="watch"></span></button>
+        </div>
+      </section>
+      <section id="viewer" hidden>
+        <h2 data-i18n="watch"></h2>
+        <input type="range" min="0" max="1" step="1" id="timeline" data-i18n-label="moves">
+        <div class="pair">
+          <button id="pause"><svg><use href="#i-pause"/></svg><span></span></button>
+          <button id="exit"><svg><use href="#i-close"/></svg><span data-i18n="close"></span></button>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="topline"><h2 id="sheetTitle"></h2><button class="plain" id="close" data-i18n-label="close"><svg><use href="#i-close"/></svg></button></div>
+  <section id="how" hidden>
+    <div><canvas data-art="logo"></canvas><p data-i18n="rule1"></p></div>
+    <div><svg><use href="#i-swap"/></svg><p data-i18n="rule2"></p></div>
+    <div><canvas data-art="apple"></canvas><p data-i18n="rule3"></p></div>
+    <div><canvas data-art="gold"></canvas><p data-i18n="rule4"></p></div>
+    <p id="keys" data-i18n="keys"></p>
+    <button class="primary" id="ok" data-i18n="ok"></button>
+  </section>
+  <section id="book" hidden>
+    <div id="chapters"></div>
+    <div class="subline"><h3></h3><span></span></div>
+    <div id="previews"></div>
+    <div class="totals"><svg><use href="#i-check"/></svg><b></b><canvas data-art="gold"></canvas><b></b><span id="note"></span></div>
+  </section>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="rooms.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

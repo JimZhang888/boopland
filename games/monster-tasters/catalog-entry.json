@@ -1,0 +1,41 @@
+{
+  "title": "怪兽试吃会",
+  "description": "挑一块点心喂怪兽。看它舔嘴还是摇头，试出它的口味。",
+  "path": "./games/monster-tasters/index.html",
+  "cover": "./games/monster-tasters/cover.webp",
+  "color": "#fdf3dd",
+  "category": "解谜",
+  "genres": [
+    "侦探推理"
+  ],
+  "locales": {
+    "en": {
+      "title": "Monster Tasters",
+      "description": "Offer a treat and watch for a lip lick or a head shake. Can you work out each monster’s taste?"
+    },
+    "ja": {
+      "title": "モンスターの試食会",
+      "description": "おやつをひと口。舌なめずりするか、首を振るかを見て、モンスターの好みを当てよう。"
+    },
+    "ko": {
+      "title": "몬스터 시식회",
+      "description": "간식을 하나씩 건네세요. 입맛을 다시는지 고개를 젓는지 보고 몬스터의 취향을 알아맞혀요."
+    },
+    "fr": {
+      "title": "Monstres gourmands",
+      "description": "Propose un gâteau. Le monstre se lèche les babines ou secoue la tête ? À toi de deviner ses goûts."
+    },
+    "de": {
+      "title": "Naschmonster",
+      "description": "Gib dem Monster ein Stück Kuchen. Schleckt es sich die Lippen oder schüttelt es den Kopf? Finde heraus, was es mag."
+    },
+    "es": {
+      "title": "Monstruos golosos",
+      "description": "Ofrece un pastel. ¿Se relame el monstruo o niega con la cabeza? Descubre qué le gusta."
+    },
+    "pt-BR": {
+      "title": "Monstrinhos gulosos",
+      "description": "Ofereça um doce. O monstrinho lambe os lábios ou balança a cabeça? Descubra do que ele gosta."
+    }
+  }
+}

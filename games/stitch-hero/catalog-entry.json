@@ -1,0 +1,41 @@
+{
+  "title": "拼招小侠",
+  "description": "格挡时发飞针，命中后补盾。看清木偶的拳路，把招式一半一半拼起来。",
+  "path": "./games/stitch-hero/index.html",
+  "cover": "./games/stitch-hero/cover.webp",
+  "color": "#fcf2de",
+  "category": "策略",
+  "genres": [
+    "卡牌构筑"
+  ],
+  "locales": {
+    "en": {
+      "title": "Stitch & Strike",
+      "description": "Read each puppet’s punches. Stitch triggers to moves so a block fires a needle and a hit mends your shield."
+    },
+    "ja": {
+      "title": "つぎはぎ拳法",
+      "description": "防いだら飛び針、当たれば盾を修復。人形の拳を読んで、条件と技を縫い合わせよう。"
+    },
+    "ko": {
+      "title": "한 땀 무사",
+      "description": "막으면 비침을 던지고, 적중하면 방패를 고쳐요. 목각 인형의 공격을 읽고 조건과 기술을 이어 보세요."
+    },
+    "fr": {
+      "title": "Poing cousu",
+      "description": "Lis les coups du pantin et assemble tes ripostes. Une parade lance l’aiguille, une touche répare ton bouclier."
+    },
+    "de": {
+      "title": "Stich für Stich",
+      "description": "Lies die Schläge der Holzpuppen und vernähe deine Konter. Beim Block fliegt die Nadel, beim Treffer flickst du den Schild."
+    },
+    "es": {
+      "title": "Puño a punto",
+      "description": "Anticipa los golpes del muñeco y cose tus respuestas. Lanza una aguja al bloquear y repara el escudo al acertar."
+    },
+    "pt-BR": {
+      "title": "Golpe a Ponto",
+      "description": "Leia os golpes do boneco e costure seus contra-ataques. Lance uma agulha ao bloquear e conserte o escudo ao acertar."
+    }
+  }
+}

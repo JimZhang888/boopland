@@ -1,0 +1,41 @@
+{
+  "title": "推着小屋走",
+  "description": "帮小鼠绕过衣柜，顶着墙挪动整座小屋。门一对准红旗，就能走出去啦。",
+  "path": "./games/walking-cottage/index.html",
+  "category": "解谜",
+  "genres": [
+    "推箱滑块"
+  ],
+  "cover": "./games/walking-cottage/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "Push the Cottage",
+      "description": "Help the mouse push the walls to move the cottage. Line up the door with the flag and walk out."
+    },
+    "ja": {
+      "title": "おうちを押そう",
+      "description": "ネズミと一緒に壁を押して、家ごとお引っ越し。ドアを赤い旗に合わせて外へ出よう。"
+    },
+    "ko": {
+      "title": "오두막 밀기",
+      "description": "생쥐와 함께 벽을 밀어 오두막을 옮겨요. 빨간 깃발에 문을 맞추고 밖으로 나가세요."
+    },
+    "fr": {
+      "title": "Pousse la maison",
+      "description": "Aide la souris à déplacer la maison en poussant les murs. Aligne la porte sur le drapeau et sors."
+    },
+    "de": {
+      "title": "Schieb das Häuschen",
+      "description": "Hilf der Maus, das Haus von innen zu verschieben. Zeigt die Tür zur roten Fahne, geht’s hinaus."
+    },
+    "es": {
+      "title": "Empuja la casita",
+      "description": "Ayuda al ratón a mover la casa empujando las paredes. Alinea la puerta con la bandera roja y sal."
+    },
+    "pt-BR": {
+      "title": "Empurre a casinha",
+      "description": "Ajude o ratinho a mover a casa empurrando as paredes. Alinhe a porta com a bandeira vermelha e saia."
+    }
+  }
+}

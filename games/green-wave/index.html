@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="green-wave">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="green-wave.title">一路绿灯</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12Q10 11 4 12M11 5L4 12L11 19"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M3 12C3 -1 22 0 21 12S2 25 3 12ZM9 9C9 5 16 5 15 10Q15 11 12 13V14M12 17v.4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 8Q10 1 17 6Q24 13 17 19Q9 24 4 15M4 3V9L10 9"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9Q19 6 20 14Q21 20 10 19M9 4L4 9L10 14"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 16C9 13 5 12 6 7C8 1 17 2 18 8C18 13 15 13 15 16ZM10 19L14 19M11 21H13M12 16V10M10 9L12 11L14 9"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 5L9 3L16 6L21 4V19L15 21L9 18L3 20ZM9 3V18M15 6V21"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4Q7 3 18 11Q20 12 17 14L6 20Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="M5 5L14 12L5 19ZM18 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L5 21L7 14L2 9L9 8Z" fill="#f7c664" stroke="#a8732d"/></symbol>
+    <symbol id="i-bird" viewBox="0 0 112 93">
+      <g stroke="#705139" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">
+        <ellipse cx="53" cy="83" rx="43" ry="4" fill="#a1763820" stroke="none"/>
+        <path d="M46 71L45 81L51 82M64 72L64 81L70 81" fill="none" stroke-width="3"/>
+        <path d="M28 53Q8 44 4 50Q7 56 14 58Q4 60 7 64Q12 70 31 67Z" fill="#cd915f"/>
+        <path d="M24 39Q27 16 55 17Q84 18 85 39C90 70 72 79 49 77C24 75 15 67 24 39Z" fill="#edbb78"/>
+        <path d="M43 49Q50 32 64 36Q80 28 83 43Q91 76 57 76Q29 75 43 49" fill="#fff2d1" stroke="none"/>
+        <path d="M24 33Q40 24 70 29L79 19Q70 2 38 8Q13 6 19 18Z" fill="#7da08c"/>
+        <path d="M23 29Q50 11 79 20L94 25Q87 36 72 31Q51 23 25 34Z" fill="#486e60"/>
+        <path d="M26 22Q49 12 63 15" stroke="#f5d182" fill="none" stroke-width="3"/>
+        <path d="M56 9L63 8L68 15L64 21L57 19Z" fill="#ffdd82"/>
+        <g class="eyes" fill="#4c382c" stroke="none"><ellipse cx="55" cy="44" rx="3.3" ry="4.5"/><ellipse cx="77" cy="42" rx="2.8" ry="4.1"/>
+          <circle cx="56" cy="42" r="1.1" fill="white"/><circle cx="78" cy="40" r=".95" fill="white"/></g>
+        <path class="smile" d="M51 44Q55 37 59 44M74 42Q77 35 80 42" stroke-width="2.8" fill="none"/>
+        <ellipse cx="48" cy="51" rx="6" ry="3" fill="#efac86" stroke="none"/>
+        <path d="M62 48Q66 42 73 47Q68 55 62 48Z" fill="#e9a240"/>
+        <path d="M37 45C23 42 16 65 29 67Q34 68 34 62Q42 67 43 60Q48 60 46 54" fill="#ce895c"/>
+        <path d="M29 51l-2 4M35 52l-2 5M40 53l-1 2" stroke="#f9cf91"/>
+        <g class="baton"><path d="M84 70L98 31" stroke-width="4"/>
+          <path class="flag" d="M98 14Q120 21 106 40Q89 50 83 31Q80 18 98 14Z" fill="#70aa76"/>
+          <path class="flagOk" d="M91 29l6 5l7 -11" fill="none" stroke="#fff4cf" stroke-width="3.5"/>
+          <path class="flagNo" d="M93 23l10 10M93 33l10 -10" fill="none" stroke="#fff3cf" stroke-width="3.5"/>
+          <path d="M79 55Q78 51 85 50Q97 45 94 56Q92 65 80 66" fill="#e5ae68"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<main id="game">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="green-wave.title"></h1>
+    <div class="tools">
+      <button id="levels" data-i18n-label="green-wave.levels" data-i18n-title="green-wave.levels"><svg><use href="#i-map"/></svg></button>
+      <button id="help" data-i18n-label="green-wave.help" data-i18n-title="green-wave.help"><svg><use href="#i-help"/></svg></button>
+    </div>
+  </header>
+  <section id="street">
+    <div id="strip">
+      <button id="place"><b id="number"></b><span id="name"></span><i>⌄</i></button>
+      <div id="score"><svg><use href="#i-star"/></svg><span id="count"></span></div>
+      <button id="return"><img alt=""><span></span><svg><use href="#i-reset"/></svg></button>
+    </div>
+    <div id="map"><canvas id="road" aria-hidden="true"></canvas><div id="switches"></div></div>
+    <div id="coach"><svg class="bird" viewBox="0 0 112 93"><use href="#i-bird"/></svg><div id="message" role="status" aria-live="polite"></div></div>
+  </section>
+  <section id="panel">
+    <div id="guide">
+      <span id="beat"></span>
+      <span class="legend"><b>↔</b><span data-i18n="green-wave.road"></span></span>
+      <span class="legend bus"><b>↕</b><span data-i18n="green-wave.bus"></span></span>
+    </div>
+    <div id="schedule"></div>
+    <div id="actions">
+      <button id="reset" data-i18n-label="green-wave.reset" data-i18n-title="green-wave.reset"><svg><use href="#i-reset"/></svg></button>
+      <button id="undo" data-i18n-label="green-wave.undo" data-i18n-title="green-wave.undo"><svg><use href="#i-undo"/></svg></button>
+      <button id="hint" data-i18n-label="green-wave.hint" data-i18n-title="green-wave.hint"><svg><use href="#i-hint"/></svg></button>
+      <button id="speed" data-i18n-title="green-wave.speed" data-i18n-label="green-wave.speed"></button>
+      <button id="step" data-i18n-label="green-wave.step"><svg><use href="#i-step"/></svg><span data-i18n="green-wave.step"></span></button>
+      <button id="play"><svg><use href="#i-start"/></svg><span></span></button>
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+  <div id="sheetTop"><a href="../../games.html" data-i18n-label="common.back"><svg><use href="#i-back"/></svg></a>
+    <h2 id="heading"></h2><button id="close" data-i18n-label="green-wave.close"><svg><use href="#i-close"/></svg></button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="traffic.js"></script>
+<script src="street.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

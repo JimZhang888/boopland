@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="slipstream-sprint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="title">追风单车赛</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="ride.css">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 28 28"><path d="M24 14Q14 13 4 14L14 5M4 14L14 23"/></symbol>
+  <symbol id="reset" viewBox="0 0 28 28"><path d="M5 12a10 10 0 1 1 1 8M4 5l.5 8 8-1"/></symbol>
+  <symbol id="ask" viewBox="0 0 28 28"><path d="M25 14a11 11 0 1 1-11-11Q25 3 25 14ZM10 11Q10 7 15 8T16 14Q14 15 14 17M14 20v.4"/></symbol>
+  <symbol id="pause" viewBox="0 0 28 28"><path stroke-width="4" d="M9 6v16M19 6v16"/></symbol>
+  <symbol id="list" viewBox="0 0 28 28"><path d="M4 6h2m4 0h13M4 14h2m4 0h14M4 22h2m4 0h12"/></symbol>
+  <symbol id="play" viewBox="0 0 28 28"><path fill="currentColor" d="M7 4L23 14L7 24Z"/></symbol>
+  <symbol id="cup" viewBox="0 0 28 28"><path fill="#f1bd5d" stroke="#8a6038" d="M8 7H3q0 9 8 8M20 7h5q0 9-8 8M14 17v6m-6 1h12M7 4h14q0 14-7 14T7 4Z"/><path stroke="#fff3c1" d="M10 7l1 5"/></symbol>
+  <symbol id="flash" viewBox="0 0 28 28"><path d="M13 2L4 16H13L10 26L24 11L15 12L20 2Z" fill="#ffda77" stroke-width="1.7"/></symbol>
+  <symbol id="wind" viewBox="0 0 28 28"><path d="M2 10h12C20 10 17 1 12 5M3 14h19q6-1 2-6M7 18h9C22 19 18 27 14 23"/></symbol>
+  <symbol id="time" viewBox="0 0 28 28"><path d="M24 16a10 10 0 1 1-10-10q10 0 10 10M11 2h6M14 11v5l5 2"/></symbol>
+  <symbol id="finish" viewBox="0 0 28 28"><path d="M5 26L4 4q5-3 11-1t9 0l.5 13q-4 2-9 0t-11 1"/><path fill="currentColor" stroke="none" d="M5 4h5v6H5m5 0h5v5h-5m5-11 5 .8v6l-5-1m5 1h4v6h-4"/></symbol>
+  <symbol id="pack" viewBox="0 0 28 28"><path d="M3 24V13h7V6h8v10h7v8H3M14 10v8"/></symbol>
+</svg>
+<div id="paper">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#arr"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <nav>
+      <button id="again" data-i18n-label="retry" data-i18n-title="retry"><svg><use href="#reset"/></svg></button>
+      <button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#ask"/></svg></button>
+      <button id="stop" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#pause"/></svg></button>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="course">
+      <button id="pick" data-i18n-title="choose"><svg><use href="#list"/></svg><span id="trackName"></span></button>
+      <span class="conditions"><svg><use href="#wind"/></svg><span id="windText"></span></span>
+    </div>
+    <div class="metrics">
+      <span class="stat" data-i18n-label="position"><svg><use href="#pack"/></svg><b id="rank"></b><small id="field"></small></span>
+      <span class="stat" data-i18n-label="left"><svg><use href="#finish"/></svg><b id="dist"></b><small>m</small></span>
+      <span class="stat speed"><b id="speed"></b><small>km/h</small></span>
+      <span id="energy" role="meter" data-i18n-label="power" aria-valuemin="0" aria-valuemax="100"><svg><use href="#flash"/></svg><span id="bar"><i></i></span><b id="charge"></b><small>s</small></span>
+    </div>
+    <canvas id="route" aria-hidden="true"></canvas>
+    <canvas id="track" role="img" data-i18n-label="scene"></canvas>
+    <div class="coach"><span id="tag"></span><span id="tip"></span></div>
+    <div class="buttons" id="idle">
+      <button class="tile" id="tour"><svg><use href="#cup"/></svg><span data-i18n="tour"></span><span id="wins"></span></button>
+      <button class="tile main" id="go"><svg><use href="#play"/></svg><span data-i18n="go"></span></button>
+    </div>
+    <div class="buttons" id="riding" hidden>
+      <button class="tile dir" id="up" data-i18n-label="up"><svg><use href="#arr"/></svg></button>
+      <button class="tile dir" id="down" data-i18n-label="down"><svg><use href="#arr"/></svg></button>
+      <button class="tile push" id="boost"><svg><use href="#flash"/></svg><span data-i18n="sprint"></span></button>
+    </div>
+    <div id="pb"></div>
+  </main>
+  <section id="result" hidden>
+    <div class="cap" id="resultName"></div>
+    <h2 id="headline" role="status"></h2>
+    <div class="picture"><canvas id="photo" data-i18n-label="snapshot" role="img"></canvas></div>
+    <div class="comparison">
+      <strong id="gap"></strong>
+      <span><svg><use href="#time"/></svg><b id="clock"></b></span>
+      <span id="delta"></span>
+    </div>
+    <div id="advice"></div>
+    <div class="buttons">
+      <button class="tile" id="index" data-i18n-label="choose"><svg><use href="#list"/></svg></button>
+      <button class="tile" id="redo"><svg><use href="#reset"/></svg><span data-i18n="retry"></span></button>
+      <button class="tile main" id="next"><span data-i18n="next"></span><svg class="right"><use href="#arr"/></svg></button>
+    </div>
+  </section>
+  <div class="shade" id="shade" hidden>
+    <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="caption">
+      <h2 id="caption"></h2>
+      <div id="guide" hidden>
+        <p><svg><use href="#wind"/></svg><span data-i18n="ruleA"></span></p>
+        <p><svg><use href="#flash"/></svg><span data-i18n="ruleB"></span></p>
+        <p><svg><use href="#finish"/></svg><span data-i18n="ruleC"></span></p>
+        <p><svg><use href="#cup"/></svg><span data-i18n="ruleD"></span></p>
+        <small data-i18n="keys"></small>
+      </div>
+      <div id="menu" hidden></div>
+      <div id="paused" hidden>
+        <div id="split"></div>
+        <button class="tile" id="restart" data-i18n="retry"></button>
+        <button class="tile" id="change" data-i18n="choose"></button>
+      </div>
+      <button class="tile main" id="close"></button>
+    </section>
+  </div>
+</div>
+<script src="../../i18n.js"></script>
+<script src="locale.js"></script>
+<script src="race.js"></script>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
