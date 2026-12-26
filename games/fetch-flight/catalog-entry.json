@@ -1,0 +1,43 @@
+{
+  "title": "飞盘等我",
+  "description": "拖出穿星弧线，松手投盘。看准时机，让小狗跃起接住！",
+  "path": "./games/fetch-flight/index.html",
+  "category": "动作",
+  "genres": [
+    "瞄准弹射",
+    "体育运动",
+    "反应挑战"
+  ],
+  "cover": "./games/fetch-flight/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "Wait Up, Disc!",
+      "description": "Drag an arc through the stars. Release the disc and time your pup’s leap!"
+    },
+    "ja": {
+      "title": "フリスビー、待って！",
+      "description": "星を通る弧を描いて投げよう。タイミングよく子犬をジャンプさせてキャッチ！"
+    },
+    "ko": {
+      "title": "원반아, 기다려!",
+      "description": "별을 잇는 궤적을 그려 원반을 던지고, 강아지를 제때 점프시켜 받아요!"
+    },
+    "fr": {
+      "title": "Attends-moi !",
+      "description": "Trace une courbe à travers les étoiles, lance le disque et fais sauter le chiot au bon moment !"
+    },
+    "de": {
+      "title": "Warte, Scheibe!",
+      "description": "Wirf die Scheibe durch die Sterne und lass den Welpen im richtigen Moment springen!"
+    },
+    "es": {
+      "title": "¡Espera, disco!",
+      "description": "Traza un arco entre las estrellas, lanza el disco y haz saltar al cachorro a tiempo."
+    },
+    "pt-BR": {
+      "title": "Espera, disco!",
+      "description": "Trace uma curva pelas estrelas, lance o disco e faça o cãozinho pular na hora certa!"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "叠罗汉赛跑",
+  "description": "轮流给三只动物分步数，让橘猫搭上顺风车，在最前一摞的顶上夺冠。",
+  "path": "./games/piggyback-rally/index.html",
+  "category": "策略",
+  "genres": [
+    "回合战术"
+  ],
+  "cover": "./games/piggyback-rally/cover.webp",
+  "color": "#faf2df",
+  "locales": {
+    "en": {
+      "title": "Piggyback Rally",
+      "description": "Assign each move to a runner. Give Cat a lift to the top of the leading stack."
+    },
+    "ja": {
+      "title": "おんぶレース",
+      "description": "３匹に歩数を振り分けて、茶トラを仲間の背中に乗せよう。先頭の一番上なら優勝！"
+    },
+    "ko": {
+      "title": "업고 달리기",
+      "description": "세 동물에게 걸음 수를 나눠 줘요. 냥이가 친구 등에 올라타 선두 맨 위에서 우승하도록 도와주세요."
+    },
+    "fr": {
+      "title": "Course à dos d’ami",
+      "description": "Distribue les pas aux trois amis. Fais grimper Minou au sommet de la pile de tête."
+    },
+    "de": {
+      "title": "Huckepackrennen",
+      "description": "Verteile die Schritte auf drei Tiere. Lass Katze ganz vorn auf dem höchsten Platz mitreiten."
+    },
+    "es": {
+      "title": "Carrera a cuestas",
+      "description": "Reparte los pasos entre tres amigos. Lleva a Gato a lo alto de la pila que va primera."
+    },
+    "pt-BR": {
+      "title": "Corrida nas costas",
+      "description": "Divida os passos entre três amigos. Leve Gato de carona até o topo da pilha da frente."
+    }
+  }
+}

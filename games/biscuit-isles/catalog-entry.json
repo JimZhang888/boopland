@@ -1,0 +1,39 @@
+{
+  "title": "饼干岛争夺战",
+  "description": "白兔一跳，身后饼干就碎了。抢在狐狸前断桥，把巧克力留在自己的岛上。",
+  "path": "./games/biscuit-isles/index.html",
+  "category": "策略",
+  "genres": ["回合战术", "双人同屏"],
+  "cover": "./games/biscuit-isles/cover.webp",
+  "color": "#faf2df",
+  "locales": {
+    "en": {
+      "title": "Biscuit Isles",
+      "description": "Every hop breaks a biscuit. Cut off the fox and keep the chocolate on your island."
+    },
+    "ja": {
+      "title": "ビスケット島争奪戦",
+      "description": "白うさぎが跳ぶと後ろのビスケットが割れるよ。キツネより先に橋を落としてチョコを守ろう。"
+    },
+    "ko": {
+      "title": "비스킷 섬 쟁탈전",
+      "description": "토끼가 뛰면 뒤에 남은 비스킷이 깨져요. 여우보다 먼저 다리를 끊고 초콜릿을 지켜요."
+    },
+    "fr": {
+      "title": "Îles biscuits",
+      "description": "Chaque bond brise un biscuit. Coupe la route au renard pour garder le chocolat sur ton île."
+    },
+    "de": {
+      "title": "Keksinseln",
+      "description": "Bei jedem Hüpfer bricht ein Keks. Schneide dem Fuchs den Weg ab und behalte die Schokolade auf deiner Insel."
+    },
+    "es": {
+      "title": "Islas de galleta",
+      "description": "Cada salto rompe una galleta. Corta el paso al zorro y deja el chocolate en tu isla."
+    },
+    "pt-BR": {
+      "title": "Ilhas de biscoito",
+      "description": "Cada salto quebra um biscoito. Corte o caminho da raposa e fique com o chocolate na sua ilha."
+    }
+  }
+}

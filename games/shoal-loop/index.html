@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="shoal-loop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="shoal-loop.title">一网打尽</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-load-images="#meter img,.portrait" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="./paper.css">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="back"><path d="M21 12Q13 11 3 12L10 5M3 12L10 19"/></g>
+      <g id="grid"><path d="M3 3l7 .3V10H3ZM14 3h7v7l-7-.4ZM3 14l7 .2V21l-7-.3ZM14 14h7v7h-7.4Z"/></g>
+      <g id="again"><path d="M4 10a8.4 8.4 0 1 1 1.1 7M3.7 4l.1 6.1 6-1"/></g>
+      <g id="rewind"><path d="M3 9l6-6M3 9l6 5M3 9C15 7 22 9 20 16q-1 5-11 4"/></g>
+      <g id="volume"><path d="M3 9H7l6-5v16l-6-5H3Z M16 8q4 4 0 8 M19 5q6 7 0 14"/></g>
+      <g id="mute"><path d="M3 9H7l6-5v16l-6-5H3Z M17 9L22 15M22 9L17 15"/></g>
+      <g id="close"><path d="M5 5L19 19M5 19L19 5"/></g>
+    </defs>
+  </svg>
+  <main id="shell">
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 24 24"><use href="#back"/></svg><span data-i18n="common.back"></span>
+      </a>
+      <h1 data-i18n="shoal-loop.title"></h1>
+      <nav>
+        <button id="sound"><svg viewBox="0 0 24 24"><use href="#volume"/></svg></button>
+        <button id="help" data-i18n-label="shoal-loop.help" data-i18n-title="shoal-loop.help"><svg viewBox="0 0 24 24"><path d="M7 8C7 1 19 2 17 9c-.7 2.7-5.4 2-5.2 6.1M11.9 19.2l-.2.4" stroke-width="2.6"/></svg></button>
+        <button id="pause" data-i18n-label="shoal-loop.stop" data-i18n-title="shoal-loop.stop"><svg viewBox="0 0 24 24"><path d="M8 5l-.3 14M16 5l-.3 14" stroke-width="4"/></svg></button>
+      </nav>
+    </header>
+    <section id="play">
+      <div id="pool">
+        <canvas data-i18n-label="shoal-loop.guide" role="img"></canvas>
+      </div>
+      <section id="top">
+        <img class="portrait" alt="" src="fisher.webp">
+        <button id="map" data-i18n-title="shoal-loop.choose"><svg viewBox="0 0 24 24"><use href="#grid"/></svg><span></span></button>
+        <div id="objective">
+          <span id="goal"></span>
+          <div id="values"><span id="signal" aria-hidden="true"></span><strong id="now">0</strong><span id="target"></span></div>
+        </div>
+        <div id="extra">
+          <div id="weight"><img src="blue.webp" alt="">1<img src="gold.webp" alt="">2<img id="starFish" src="star.webp" alt=""><span id="triple">3</span></div>
+          <span id="chain"></span>
+        </div>
+      </section>
+      <div id="meter">
+        <img src="rope.webp" alt="">
+        <div><div class="numbers"><span data-i18n="shoal-loop.line"></span><b id="length"></b></div>
+        <div class="track"><div id="fill"></div></div></div>
+      </div>
+      <div id="tip" role="status" aria-live="polite"></div>
+      <div id="controls">
+        <button id="undo" data-i18n-title="shoal-loop.undo" data-i18n-label="shoal-loop.undo"><svg viewBox="0 0 24 24"><use href="#rewind"/></svg><span data-i18n="shoal-loop.undo"></span></button>
+        <button id="restart" data-i18n-title="shoal-loop.retry" data-i18n-label="shoal-loop.retry"><svg viewBox="0 0 24 24"><use href="#again"/></svg><span data-i18n="shoal-loop.retry"></span></button>
+      </div>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="bar">
+      <a href="../../games.html" data-i18n-title="common.back" data-i18n-label="common.back"><svg viewBox="0 0 24 24"><use href="#back"/></svg></a>
+      <h2 id="heading"></h2>
+      <button id="dismiss" data-i18n-label="shoal-loop.close"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    </div>
+    <section id="content"></section>
+    <footer></footer>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="../../assets/game-progress.js?v=1"></script>
+  <script src="words.js"></script>
+  <script src="sea.js"></script>
+  <script src="paint.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -9414,3 +9414,293 @@ window.GAME_LIST.push(
   color: "#fdf2df"
 }
 );
+
+// 噗通396 · 第十七辑
+window.GAME_LIST.push(
+{
+  title: "车尾变车头",
+  description: "接一只小鸡，多一节车厢，车尾变车头。算好最短路，接齐回黄站。",
+  path: "./games/switchback-train/index.html",
+  category: "解谜",
+  genres: ["推箱滑块"],
+  cover: "./games/switchback-train/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","382"],
+  locales: {
+    "en": {"title":"Switchback Train","description":"Each chick adds a car and puts the tail in front. Find the shortest way back to the yellow station."},
+    "ja": {"title":"しっぽが先頭","description":"ひよこを乗せると一両増えて最後尾が先頭に。全員で黄色い駅へ最短ルートを走ろう。"},
+    "ko": {"title":"꼬리가 기관차","description":"병아리를 태우면 열차가 길어지고 꼬리가 앞이 돼요. 모두 태워 최단 거리로 노란 역까지 가요."},
+    "fr": {"title":"Train réversible","description":"À chaque poussin, le train s’allonge et la queue passe en tête. Ramène tout le monde à la gare jaune au plus court."},
+    "de": {"title":"Kehrtwende","description":"Mit jedem Küken wächst der Zug und das Ende wird zur Spitze. Bring alle auf kürzestem Weg zum gelben Bahnhof."},
+    "es": {"title":"Tren reversible","description":"Con cada pollito, el tren crece y la cola pasa delante. Lleva a todos a la estación amarilla por la ruta más corta."},
+    "pt-BR": {"title":"Trem reversível","description":"A cada pintinho, o trem cresce e a cauda vira a frente. Leve todos à estação amarela pelo caminho mais curto."}
+  },
+  color: "#fcf2df"
+},
+{
+  title: "谁快谁再挑",
+  description: "和狐狸分水果，累计用时少的先挑。抢高分，还是留一手凑对？",
+  path: "./games/fruit-tempo/index.html",
+  category: "策略",
+  genres: ["回合战术","双人同屏"],
+  cover: "./games/fruit-tempo/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","383"],
+  locales: {
+    "en": {"title":"Quick Picks","description":"Share fruit with Fox. Less time spent gets the next pick. Grab points or save a pair?"},
+    "ja": {"title":"早いほうがもう一口","description":"キツネと果物選び。合計時間が短い方から選べるよ。高得点か、ペア狙いか？"},
+    "ko": {"title":"빠르면 한 입 더","description":"여우와 과일을 나눠요. 누적 시간이 짧으면 먼저 골라요. 점수를 챙길까요, 짝을 노릴까요?"},
+    "fr": {"title":"À toi de croquer","description":"Partage les fruits avec Renard. Le temps total le plus court joue. Des points ou une paire ?"},
+    "de": {"title":"Schnell geschnappt","description":"Teile Obst mit Fuchs. Wer weniger Zeit braucht, ist dran. Punkte sichern oder ein Paar bilden?"},
+    "es": {"title":"El más rápido repite","description":"Comparte fruta con Zorro. El menor tiempo total elige. ¿Puntos o una pareja?"},
+    "pt-BR": {"title":"Quem é rápido repete","description":"Divida frutas com a Raposa. O menor tempo total joga. Pontos ou um par?"}
+  },
+  color: "#fdf1dc"
+},
+{
+  title: "一网打尽",
+  description: "拖动网绳圈住鱼群，绕开红蟹，松手一网收齐。",
+  path: "./games/shoal-loop/index.html",
+  category: "动作",
+  genres: ["反应挑战"],
+  cover: "./games/shoal-loop/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","384"],
+  locales: {
+    "en": {"title":"Shoal Loop","description":"Loop the rope around a shoal, dodge the crabs and release to haul it in."},
+    "ja": {"title":"ひと網びより","description":"魚の群れを囲んで赤いカニをよけ、指を離して一気に捕まえよう。"},
+    "ko": {"title":"한 그물 가득","description":"물고기 떼를 둘러싸고 빨간 게를 피해 손을 떼면 한 그물 가득!"},
+    "fr": {"title":"Coup de filet","description":"Entoure les poissons, évite les crabes rouges et lâche pour fermer le filet."},
+    "de": {"title":"Ein Netz voll","description":"Umschließe den Schwarm, meide rote Krebse und lass los, um das Netz zuzuziehen."},
+    "es": {"title":"De un lance","description":"Rodea los peces, esquiva los cangrejos rojos y suelta para cerrar la red."},
+    "pt-BR": {"title":"Uma só rede","description":"Cerque os peixes, desvie dos caranguejos vermelhos e solte para fechar a rede."}
+  },
+  color: "#fdf1da"
+},
+{
+  title: "叠罗汉赛跑",
+  description: "轮流给三只动物分步数，让橘猫搭上顺风车，在最前一摞的顶上夺冠。",
+  path: "./games/piggyback-rally/index.html",
+  category: "策略",
+  genres: ["回合战术"],
+  cover: "./games/piggyback-rally/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","385"],
+  locales: {
+    "en": {"title":"Piggyback Rally","description":"Assign each move to a runner. Give Cat a lift to the top of the leading stack."},
+    "ja": {"title":"おんぶレース","description":"３匹に歩数を振り分けて、茶トラを仲間の背中に乗せよう。先頭の一番上なら優勝！"},
+    "ko": {"title":"업고 달리기","description":"세 동물에게 걸음 수를 나눠 줘요. 냥이가 친구 등에 올라타 선두 맨 위에서 우승하도록 도와주세요."},
+    "fr": {"title":"Course à dos d’ami","description":"Distribue les pas aux trois amis. Fais grimper Minou au sommet de la pile de tête."},
+    "de": {"title":"Huckepackrennen","description":"Verteile die Schritte auf drei Tiere. Lass Katze ganz vorn auf dem höchsten Platz mitreiten."},
+    "es": {"title":"Carrera a cuestas","description":"Reparte los pasos entre tres amigos. Lleva a Gato a lo alto de la pila que va primera."},
+    "pt-BR": {"title":"Corrida nas costas","description":"Divida os passos entre três amigos. Leve Gato de carona até o topo da pilha da frente."}
+  },
+  color: "#faf2df"
+},
+{
+  title: "这招送你了",
+  description: "白兔和狐狸抢渡对岸，每走一步，刚用过的招式就送给对手。",
+  path: "./games/gift-a-move/index.html",
+  category: "棋牌",
+  genres: ["棋类对弈","双人同屏"],
+  cover: "./games/gift-a-move/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","386"],
+  locales: {
+    "en": {"title":"This Move Is Yours","description":"Race to the far bank. Every move you play goes straight to your rival."},
+    "ja": {"title":"この技あげる","description":"白うさぎときつねが対岸を目指すよ。使った技の札はすぐ相手の手に。"},
+    "ko": {"title":"이 수는 네 거야","description":"토끼와 여우의 강 건너기 대결! 쓴 카드는 곧바로 상대에게 넘어가요."},
+    "fr": {"title":"À toi ce coup","description":"Lapin et Renard foncent vers l’autre rive. Chaque carte jouée passe à l’adversaire."},
+    "de": {"title":"Dein Zug, mein Zug","description":"Hase und Fuchs wollen ans andere Ufer. Jede gespielte Karte wechselt die Seite."},
+    "es": {"title":"Te regalo la jugada","description":"Conejo y Zorro corren a la otra orilla. Cada carta jugada pasa al rival."},
+    "pt-BR": {"title":"Essa jogada é sua","description":"Coelho e Raposa correm até a outra margem. Cada carta usada passa para o rival."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "踢走小炸弹",
+  description: "把炸弹踢到小怪身边，趁十字火花炸开前躲到安全格。",
+  path: "./games/fuse-kick/index.html",
+  category: "解谜",
+  genres: ["推箱滑块","物理机关"],
+  cover: "./games/fuse-kick/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","387"],
+  locales: {
+    "en": {"title":"Kick the Bomb","description":"Kick bombs next to the monsters and dodge the cross-shaped blasts."},
+    "ja": {"title":"爆弾キック","description":"爆弾をモンスターのそばへ蹴って、十字の爆風をかわそう。"},
+    "ko": {"title":"폭탄 킥","description":"몬스터 옆으로 폭탄을 차고 십자 폭발을 피해요."},
+    "fr": {"title":"Bombe en jeu","description":"Envoie les bombes près des monstres et évite les explosions en croix."},
+    "de": {"title":"Bombenkick","description":"Kick Bomben zu den Monstern und weiche den kreuzförmigen Explosionen aus."},
+    "es": {"title":"Patea la bomba","description":"Chuta las bombas hacia los monstruos y esquiva las explosiones en cruz."},
+    "pt-BR": {"title":"Chute a bomba","description":"Chute as bombas para perto dos monstros e escape das explosões em cruz."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "星星追着我",
+  description: "拖动白兔收亮星，星星沿前进方向飞出。快躲开反弹回来的红星！",
+  path: "./games/comet-tail/index.html",
+  category: "动作",
+  genres: ["跳跃闪避"],
+  cover: "./games/comet-tail/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","388"],
+  locales: {
+    "en": {"title":"Stars on My Tail","description":"Guide the rabbit to each bright star. It flies off in your direction and bounces back. Dodge it!"},
+    "ja": {"title":"追いかけ星","description":"白うさぎをドラッグして光る星を集めよう。進んだ向きに飛び出し、跳ね返る赤い星に気をつけて！"},
+    "ko": {"title":"별이 따라와요","description":"흰 토끼를 끌어 빛나는 별을 모아요. 달리던 방향으로 날아가 벽에 튕긴 빨간 별을 피하세요!"},
+    "fr": {"title":"À mes trousses","description":"Guide le lapin vers chaque étoile. Elle file dans ton élan et rebondit. Esquive-la !"},
+    "de": {"title":"Sternenjagd","description":"Zieh den Hasen zum hellen Stern. Er fliegt in Laufrichtung davon und prallt zurück. Weiche aus!"},
+    "es": {"title":"Me siguen las estrellas","description":"Guía al conejo hacia cada estrella. Saldrá en tu dirección y rebotará. ¡Esquívala!"},
+    "pt-BR": {"title":"Estrelas atrás de mim","description":"Leve o coelho até cada estrela. Ela segue sua direção e volta ao bater na parede. Desvie!"}
+  },
+  color: "#fcf2df"
+},
+{
+  title: "路牌搬家",
+  description: "路牌只能搬，不能转。挪一块牌，让交叉路口的小动物各自找到食物。",
+  path: "./games/signpost-shuffle/index.html",
+  category: "解谜",
+  genres: ["连线铺路"],
+  cover: "./games/signpost-shuffle/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","389"],
+  locales: {
+    "en": {"title":"Signpost Shuffle","description":"Move signs without turning them. Guide each traveler through the crossing to their own food."},
+    "ja": {"title":"道しるべのお引っ越し","description":"向きを変えずに看板を動かそう。交差点で動物たちをそれぞれの好物へ案内してね。"},
+    "ko": {"title":"이정표 옮기기","description":"이정표를 돌리지 않고 옮겨서 갈림길의 동물들이 각자 먹이를 찾도록 도와주세요."},
+    "fr": {"title":"Panneaux en balade","description":"Déplace les panneaux sans les tourner. Au croisement, guide chaque animal vers son repas."},
+    "de": {"title":"Wegweiserwechsel","description":"Versetze Schilder, ohne sie zu drehen. Führe jedes Tier an der Kreuzung zu seinem Futter."},
+    "es": {"title":"Señales viajeras","description":"Mueve las señales sin girarlas. Guía a cada animal por el cruce hasta su comida."},
+    "pt-BR": {"title":"Placas em viagem","description":"Mova as placas sem girá-las. Guie cada animal pelo cruzamento até sua comida."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "飞盘等我",
+  description: "拖出穿星弧线，松手投盘。看准时机，让小狗跃起接住！",
+  path: "./games/fetch-flight/index.html",
+  category: "动作",
+  genres: ["瞄准弹射","体育运动","反应挑战"],
+  cover: "./games/fetch-flight/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","390"],
+  locales: {
+    "en": {"title":"Wait Up, Disc!","description":"Drag an arc through the stars. Release the disc and time your pup’s leap!"},
+    "ja": {"title":"フリスビー、待って！","description":"星を通る弧を描いて投げよう。タイミングよく子犬をジャンプさせてキャッチ！"},
+    "ko": {"title":"원반아, 기다려!","description":"별을 잇는 궤적을 그려 원반을 던지고, 강아지를 제때 점프시켜 받아요!"},
+    "fr": {"title":"Attends-moi !","description":"Trace une courbe à travers les étoiles, lance le disque et fais sauter le chiot au bon moment !"},
+    "de": {"title":"Warte, Scheibe!","description":"Wirf die Scheibe durch die Sterne und lass den Welpen im richtigen Moment springen!"},
+    "es": {"title":"¡Espera, disco!","description":"Traza un arco entre las estrellas, lanza el disco y haz saltar al cachorro a tiempo."},
+    "pt-BR": {"title":"Espera, disco!","description":"Trace uma curva pelas estrelas, lance o disco e faça o cãozinho pular na hora certa!"}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "末班车追踪令",
+  description: "按票根追踪狐狸，不能立即折返。哪一站是它唯一的终点？",
+  path: "./games/last-stop-clues/index.html",
+  category: "解谜",
+  genres: ["侦探推理"],
+  cover: "./games/last-stop-clues/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","391"],
+  locales: {
+    "en": {"title":"Last Stop Sleuth","description":"Follow the fox’s tickets without turning straight back. Which stop is the only possible destination?"},
+    "ja": {"title":"終電の追跡令","description":"切符の順にキツネを追おう。すぐに引き返さず着ける、たった一つの終点は？"},
+    "ko": {"title":"막차 추적 작전","description":"표 순서대로 여우를 쫓아요. 바로 되돌아가지 않고 갈 수 있는 유일한 도착역은 어디일까요?"},
+    "fr": {"title":"La piste du dernier train","description":"Suis les billets du renard sans faire demi-tour. Quelle est sa seule destination possible ?"},
+    "de": {"title":"Spur zum letzten Zug","description":"Folge den Tickets des Fuchses, ohne direkt umzukehren. Welche Endstation kommt infrage?"},
+    "es": {"title":"Tras el último tren","description":"Sigue los billetes del zorro sin dar media vuelta. ¿Cuál es la única parada final posible?"},
+    "pt-BR": {"title":"Na pista do último trem","description":"Siga os bilhetes da raposa sem dar meia-volta. Qual é a única estação final possível?"}
+  },
+  color: "#fbf0df"
+},
+{
+  title: "饼干岛争夺战",
+  description: "白兔一跳，身后饼干就碎了。抢在狐狸前断桥，把巧克力留在自己的岛上。",
+  path: "./games/biscuit-isles/index.html",
+  category: "策略",
+  genres: ["回合战术","双人同屏"],
+  cover: "./games/biscuit-isles/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","392"],
+  locales: {
+    "en": {"title":"Biscuit Isles","description":"Every hop breaks a biscuit. Cut off the fox and keep the chocolate on your island."},
+    "ja": {"title":"ビスケット島争奪戦","description":"白うさぎが跳ぶと後ろのビスケットが割れるよ。キツネより先に橋を落としてチョコを守ろう。"},
+    "ko": {"title":"비스킷 섬 쟁탈전","description":"토끼가 뛰면 뒤에 남은 비스킷이 깨져요. 여우보다 먼저 다리를 끊고 초콜릿을 지켜요."},
+    "fr": {"title":"Îles biscuits","description":"Chaque bond brise un biscuit. Coupe la route au renard pour garder le chocolat sur ton île."},
+    "de": {"title":"Keksinseln","description":"Bei jedem Hüpfer bricht ein Keks. Schneide dem Fuchs den Weg ab und behalte die Schokolade auf deiner Insel."},
+    "es": {"title":"Islas de galleta","description":"Cada salto rompe una galleta. Corta el paso al zorro y deja el chocolate en tu isla."},
+    "pt-BR": {"title":"Ilhas de biscoito","description":"Cada salto quebra um biscoito. Corte o caminho da raposa e fique com o chocolate na sua ilha."}
+  },
+  color: "#faf2df"
+},
+{
+  title: "篮筐接力",
+  description: "左右拖筐，用落点改变下一跳。依次碰亮金星，最后稳稳接住球。",
+  path: "./games/rebound-hoop/index.html",
+  category: "动作",
+  genres: ["反应挑战","双人同屏"],
+  cover: "./games/rebound-hoop/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","393"],
+  locales: {
+    "en": {"title":"Hoop Relay","description":"Drag the hoop to steer each bounce. Hit the stars in order, then make one last catch."},
+    "ja": {"title":"バスケリレー","description":"左右に動かし、受ける位置で跳ねる方向を変えよう。順番に星を集めて最後にもう一度キャッチ！"},
+    "ko": {"title":"바구니 릴레이","description":"바구니를 끌어 공이 튀는 방향을 바꿔요. 별을 순서대로 모으고 마지막 공까지 받아요."},
+    "fr": {"title":"Relais au panier","description":"Fais glisser le panier pour guider chaque rebond. Touche les étoiles dans l’ordre, puis rattrape le ballon."},
+    "de": {"title":"Korb-Staffel","description":"Verschiebe den Korb und lenke jeden Sprung. Triff die Sterne der Reihe nach und fange den Ball zum Schluss."},
+    "es": {"title":"Relevo de aros","description":"Mueve el aro para dirigir cada rebote. Toca las estrellas en orden y atrapa el balón al final."},
+    "pt-BR": {"title":"Revezamento de cestas","description":"Arraste a cesta para guiar cada rebote. Toque as estrelas em ordem e pegue a bola no fim."}
+  },
+  color: "#fcf2df"
+},
+{
+  title: "蚂蚁搬饼干",
+  description: "固定一只蚂蚁，让另一端转个直角。绕开石头，摘齐草莓，把饼干抬回家。",
+  path: "./games/cookie-carriers/index.html",
+  category: "解谜",
+  genres: ["推箱滑块","物理机关"],
+  cover: "./games/cookie-carriers/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","394"],
+  locales: {
+    "en": {"title":"Cookie Carriers","description":"Keep one ant still and swing the other a quarter turn. Dodge rocks, gather the berries and carry the cookie home."},
+    "ja": {"title":"アリのクッキー運び","description":"片方のアリを軸にして90度回転。石をよけていちごを集め、クッキーを巣へ運ぼう。"},
+    "ko": {"title":"개미의 쿠키 배달","description":"한 개미를 축으로 다른 개미를 90도 돌려요. 돌을 피해 딸기를 모으고 쿠키를 집으로 옮겨요."},
+    "fr": {"title":"Fourmis gourmandes","description":"Une fourmi reste fixe, l’autre pivote d’un quart de tour. Évite les pierres, cueille les fraises et rapporte le biscuit."},
+    "de": {"title":"Keksameisen","description":"Eine Ameise steht, die andere dreht sich um 90 Grad. Weiche Steinen aus, sammle Erdbeeren und bring den Keks heim."},
+    "es": {"title":"Hormigas y galletas","description":"Fija una hormiga y gira la otra 90 grados. Evita las piedras, recoge las fresas y lleva la galleta a casa."},
+    "pt-BR": {"title":"Formigas e biscoitos","description":"Fixe uma formiga e gire a outra 90 graus. Desvie das pedras, colha os morangos e leve o biscoito para casa."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "流星锤小兔",
+  description: "拖着小兔跑，急转弯甩亮链锤，一口气扫掉追兵。",
+  path: "./games/meteor-hare/index.html",
+  category: "动作",
+  genres: ["反应挑战"],
+  cover: "./games/meteor-hare/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","395"],
+  locales: {
+    "en": {"title":"Meteor Hare","description":"Drag to run. Turn sharply to light up the flail and sweep your pursuers away."},
+    "ja": {"title":"流星ハンマーうさぎ","description":"うさぎを走らせ、急カーブで鉄球を光らせて追っ手を一掃しよう。"},
+    "ko": {"title":"유성추 토끼","description":"토끼를 드래그해 달리다 급회전해서 빛나는 추로 추격자를 쓸어버려요."},
+    "fr": {"title":"Lapin météore","description":"Fais courir le lapin et vire sec pour allumer son fléau et balayer ses poursuivants."},
+    "de": {"title":"Meteorhase","description":"Zieh den Hasen um enge Kurven. Mit der glühenden Kugel fegst du die Verfolger weg."},
+    "es": {"title":"Conejo meteoro","description":"Arrastra al conejo y gira de golpe para encender la bola y barrer a tus perseguidores."},
+    "pt-BR": {"title":"Coelho meteoro","description":"Arraste o coelho e faça uma curva brusca para acender a bola e varrer os perseguidores."}
+  },
+  color: "#fcf2df"
+},
+{
+  title: "宝剑用到零",
+  description: "点相邻小怪，一路不回头。剑力正好归零，才能拔出下一把。",
+  path: "./games/blade-to-zero/index.html",
+  category: "解谜",
+  genres: ["数字逻辑","连线铺路"],
+  cover: "./games/blade-to-zero/cover.webp",
+  searchAliases: ["噗通396","新游第十七辑","Boopland 396","396"],
+  locales: {
+    "en": {"title":"Blade to Zero","description":"Strike adjacent monsters without backtracking. Hit zero to draw the next blade."},
+    "ja": {"title":"剣をゼロまで","description":"後戻りせず、隣の魔物を倒そう。剣力がぴったりゼロで次の剣へ。"},
+    "ko": {"title":"검을 0까지","description":"되돌아가지 않고 이웃한 몬스터를 쓰러뜨리세요. 검력이 0이 되면 다음 검을 꺼내요."},
+    "fr": {"title":"Lame à zéro","description":"Bats les monstres voisins sans revenir sur tes pas. À zéro, change de lame."},
+    "de": {"title":"Klinge auf null","description":"Besiege benachbarte Monster, ohne umzukehren. Bei null ziehst du die nächste Klinge."},
+    "es": {"title":"Espada a cero","description":"Ataca a los monstruos vecinos sin volver atrás. Al llegar a cero sacas la siguiente espada."},
+    "pt-BR": {"title":"Espada a zero","description":"Ataque os monstros vizinhos sem voltar atrás. Ao zerar a força, saque a próxima espada."}
+  },
+  color: "#fdf2df"
+}
+);
+// 第十七辑结束

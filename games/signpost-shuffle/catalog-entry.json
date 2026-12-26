@@ -1,0 +1,18 @@
+{
+  "title": "路牌搬家",
+  "description": "路牌只能搬，不能转。挪一块牌，让交叉路口的小动物各自找到食物。",
+  "path": "./games/signpost-shuffle/index.html",
+  "category": "解谜",
+  "genres": ["连线铺路"],
+  "cover": "./games/signpost-shuffle/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {"title":"Signpost Shuffle","description":"Move signs without turning them. Guide each traveler through the crossing to their own food."},
+    "ja": {"title":"道しるべのお引っ越し","description":"向きを変えずに看板を動かそう。交差点で動物たちをそれぞれの好物へ案内してね。"},
+    "ko": {"title":"이정표 옮기기","description":"이정표를 돌리지 않고 옮겨서 갈림길의 동물들이 각자 먹이를 찾도록 도와주세요."},
+    "fr": {"title":"Panneaux en balade","description":"Déplace les panneaux sans les tourner. Au croisement, guide chaque animal vers son repas."},
+    "de": {"title":"Wegweiserwechsel","description":"Versetze Schilder, ohne sie zu drehen. Führe jedes Tier an der Kreuzung zu seinem Futter."},
+    "es": {"title":"Señales viajeras","description":"Mueve las señales sin girarlas. Guía a cada animal por el cruce hasta su comida."},
+    "pt-BR": {"title":"Placas em viagem","description":"Mova as placas sem girá-las. Guie cada animal pelo cruzamento até sua comida."}
+  }
+}

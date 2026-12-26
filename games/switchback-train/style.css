@@ -1,0 +1,191 @@
+* {box-sizing:border-box}
+:root {
+  --ink:#34483e;--jade:#2e6456;--dark:#254e44;--pale:#e5eee0;
+  --line:#d9cdb7;--paper:#fffaf0;--amber:#9c592b;
+  --serif:Georgia,KaiTi,STKaiti,"Kaiti SC","Yu Mincho",serif;
+  font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#f8f4e9;
+}
+body,h1,h2,h3,p {margin:0}
+body {background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.07' filter='url(%23n)' d='M0 0H160V160H0z'/%3E%3C/svg%3E")}
+svg {width:22px;height:22px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;flex:none}
+.defs {position:absolute;width:0;height:0}
+button,a {font:inherit;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;text-decoration:none;border-radius:12px;min-width:44px;min-height:44px;padding:0;cursor:pointer;transition:background-color .15s,transform .14s;user-select:none;-webkit-tap-highlight-color:transparent}
+button:disabled {opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible {outline:3px solid #cf7935;outline-offset:2px}
+.shell {width:100%;max-width:1120px;margin:auto;height:100vh;height:100dvh;min-height:320px;display:grid;grid-template-rows:auto minmax(0,1fr);padding:clamp(8px,2.4vh,28px) clamp(14px,3vw,35px);padding-top:max(env(safe-area-inset-top),clamp(8px,2.4vh,28px));padding-bottom:max(env(safe-area-inset-bottom),clamp(14px,3vh,30px));padding-left:max(env(safe-area-inset-left),clamp(14px,3vw,35px));padding-right:max(env(safe-area-inset-right),clamp(14px,3vw,35px))}
+header,.options,.dialog-head {display:flex;align-items:center}
+header {justify-content:space-between;position:relative;min-height:50px}
+h1,h2,h3 {font-family:var(--serif);font-weight:700;line-height:1.18;text-align:center;color:var(--dark);text-wrap:balance}
+h1 {position:absolute;left:50%;transform:translateX(-50%);max-width:55%;font-size:clamp(22px,2.8vw,32px);letter-spacing:.015em}
+:lang(zh-CN) h1 {letter-spacing:.1em}
+.options {gap:4px}
+header button,.back,#close {color:#41574b}
+header .back {padding:0 10px;font-size:15px}
+.options button {border:1px solid #dcd6c5;background:#fffdf382;border-radius:48% 51% 45% 50%}
+main {--aside:clamp(274px,29vw,328px);min-height:0;display:grid;grid-template-areas:"stage ticket" "stage advice" "stage controls";grid-template-columns:minmax(0,1fr) var(--aside);grid-template-rows:1fr auto 1fr;gap:clamp(14px,3vh,28px) clamp(24px,4vw,64px);padding:clamp(14px,3vh,38px) 0}
+.stage {grid-area:stage;min-height:0;min-width:0;display:grid;place-items:center;grid-template:100% / 100%}
+#board {position:relative;touch-action:none;user-select:none;-webkit-user-select:none;max-width:100%;max-height:100%;-webkit-tap-highlight-color:transparent}
+canvas,#targets {position:absolute;inset:0;width:100%;height:100%}
+#targets button {position:absolute;min-width:0;min-height:0;border-radius:18%}
+.ticket {grid-area:ticket;align-self:end;box-shadow:0 4px 6px #7047200e,0 2px #e3daca;background:var(--paper);border:1px solid var(--line);border-radius:16px 13px 17px 13px;position:relative}
+#map {border-radius:14px 12px 0 0;background:var(--jade);color:#fffaf0;width:100%;justify-content:flex-start;gap:10px;font-weight:600;font-size:17px;min-height:52px;padding:0 16px;letter-spacing:.01em}
+.route {width:36px;color:#f1d592}
+.map-link {display:flex;align-items:center;gap:5px;font-size:14px;margin-left:auto;font-weight:500}
+.map-link svg {width:20px}
+.figures {display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:center;padding:19px 2px 18px}
+.figures>div {text-align:center;display:grid;gap:4px;font-size:14px;color:#62695d;min-width:0}
+.figures>div+div {border-left:1px dashed #cfc4ac}
+.figures strong {font:700 clamp(21px,2.1vw,26px)/1.16 Georgia,serif;font-variant-numeric:tabular-nums;color:#314639;display:flex;gap:5px;align-items:center;justify-content:center}
+.figures svg {width:21px;height:21px}
+#fare.last,.warn #message {color:#974329}
+.art {display:inline-block;background:url(train.webp) 0 0 / 300% 200%;width:46px;height:46px;vertical-align:middle;flex:none}
+.flag {background-position:50% 0}
+.cart {background-position:100% 0}
+.chick {background-position:0 100%}
+.home {background-position:50% 100%}
+.figures .art {width:28px;height:28px;margin-left:-4px}
+.advice {grid-area:advice;min-height:106px;display:flex;align-items:center;gap:12px;justify-content:flex-start;padding:8px 5px;border-block:1px dashed #cfc7b2}
+#cue {display:flex;align-items:center;justify-content:center;flex:none}
+#cue svg {width:34px;height:34px;color:var(--amber)}
+#cue:empty {display:none}
+#message {font-size:16px;line-height:1.58;text-wrap:pretty;overflow-wrap:anywhere}
+.controls {grid-area:controls;align-self:start;display:grid;grid-template-columns:1fr 1fr 1.06fr;gap:9px}
+.controls button,.action,.tabs button,.pages button,.stops button {font-weight:600;font-size:15px;background-color:var(--paper);box-shadow:0 2px #dfd7c5;border:1px solid #cfc6b0;border-radius:12px 13px 11px 12px;min-height:50px;line-height:1.2;padding:4px;overflow-wrap:anywhere}
+.controls button {flex-direction:column;gap:4px;min-height:74px}
+.controls svg {height:24px;width:24px}
+button.main,.tabs .active {color:#fffdf4;background-color:var(--jade);border-color:var(--dark);box-shadow:0 3px #254b41}
+button.recover {background:#99492c;border-color:#793d22;box-shadow:0 3px #783717}
+dialog {position:fixed;border:1px solid #cfbda0;border-radius:22px 20px 17px 25px;background:var(--paper);width:min(440px,94vw);max-width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px);max-height:calc(100vh - 20px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);padding:0;color:inherit;box-shadow:0 10px 30px #46301326;overscroll-behavior:contain}
+dialog::backdrop {background:#373d32a1}
+.dialog-head {position:sticky;top:0;z-index:2;justify-content:space-between;background:#fffaf0fa;min-height:60px;padding:6px 10px;border-bottom:1px dashed var(--line)}
+h2 {font-size:23px}
+#sheet {padding:20px 22px 24px;text-align:center;overflow-wrap:anywhere}
+#sheet p+p {margin-top:8px}
+#sheet .note {font-size:14px;color:#665d4e}
+#sheet .story {display:flex;align-items:center;gap:14px;text-align:start}
+#sheet .story+.story {margin-top:14px}
+#sheet .story>span {width:62px;display:flex;align-items:center;justify-content:center;flex:none}
+#sheet .art {width:58px;height:58px}
+
+#sheet .arrow {color:#446f93;font-size:34px}
+#sheet .gate {border:2px solid #9a562f;width:40px;height:12px;border-radius:3px;background:repeating-linear-gradient(115deg,#fff6df 0 6px,#d46e48 6px 12px)}
+#sheet .keys {font-size:14px;color:#65665b;margin-top:18px}
+.actions,.tabs,.pages,.stops {display:grid;gap:10px;margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.actions .single,.actions :only-child {grid-column:1/-1}
+.ticket-art {margin:4px auto 18px}
+#sheet .ticket-art .art {width:72px;height:72px}
+.ticket-art .art+.art {margin-left:-4px}
+#sheet .result {font:700 28px/1.4 var(--serif);color:var(--amber);margin:5px auto}
+.result svg {margin-right:8px}
+.tabs,.pages {margin-top:0;gap:6px}
+.tabs button,.pages button {min-height:44px}
+.pages {align-items:center;grid-template-columns:44px 1fr 44px;margin-top:14px}
+.pages h3 {font-size:18px}
+.pages #prev svg {transform:rotate(180deg)}
+.stops {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.stops button {position:relative;min-height:60px;display:grid;gap:1px;place-items:center;font:700 21px Georgia,serif;padding:5px 2px}
+.stops .selected {outline:2px solid var(--jade);outline-offset:1px}
+.stops small {display:flex;align-items:center;justify-content:center;gap:3px;font-size:14px;color:var(--amber)}
+.stops svg {height:16px;width:16px}
+.stops .cleared {background-color:var(--pale)}
+@media (hover:hover) {
+  button:enabled:hover,.back:hover {background-color:#ece6d4;transform:translateY(-1px)}
+  button.main:hover,#map:hover,.tabs .active:hover {background-color:#397260}
+  #targets button:enabled:hover {background-color:#fff8d435;transform:none}
+}
+button:enabled:active,.back:active {transform:translateY(1px) scale(.97)}
+@media (max-width:820px) and (min-height:531px),(min-aspect-ratio:1/2) and (max-aspect-ratio:9/8) and (min-height:700px) {
+  .shell {max-width:692px;min-height:500px}
+  main {grid-template-areas:"ticket" "stage" "advice" "controls";grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(8px,1.6vh,18px);padding:clamp(8px,1.6vh,18px) 0 0}
+  .ticket,.advice,.controls {width:100%;max-width:540px;margin:auto}
+  .advice {min-height:74px;padding:6px 9px}
+  .figures {padding:10px 2px}
+  .figures>div {gap:1px}
+  #map {min-height:44px}
+  .controls button {min-height:58px;flex-direction:row}
+}
+@media (max-width:670px),(max-height:530px) {
+  h1 {position:static;transform:none;max-width:none;margin-right:auto;font-size:21px}
+  header .back {padding:0;margin-right:4px}
+  header .back span {display:none}
+  header {min-height:44px}
+  .options {gap:0}
+  .options button {background:none;border:none}
+  .figures>div {font-size:13px}
+  .figures strong {gap:3px;font-size:21px}
+  .controls {gap:7px}
+  .controls button {font-size:14px;gap:4px}
+  .controls svg {width:20px;height:20px}
+  #message {font-size:15px;line-height:1.43}
+  #map {padding:0 12px;font-size:16px}
+}
+@media (max-width:400px) {
+  h1 {font-size:18px}
+  :lang(zh-CN) h1 {font-size:21px;letter-spacing:0}
+  .shell {padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right))}
+  #map .route {width:30px}
+  .figures svg {width:18px}
+  .controls button {flex-direction:column;gap:2px}
+  #sheet {padding:14px}
+  .advice {gap:6px}
+}
+@media (max-height:680px) and (min-height:531px) {
+  .shell {padding-block:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+  .figures {padding-block:6px}
+  .advice {min-height:63px;padding:3px 6px}
+  #message {font-size:14px}
+  .controls button {min-height:51px}
+  main {gap:8px}
+}
+@media (max-height:530px) and (min-width:501px) {
+  .shell {padding:max(3px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  main {--aside:clamp(207px,36vw,285px);gap:clamp(5px,2vh,11px) 12px;padding:3px 0 0}
+  #map {min-height:44px;font-size:14px;padding:0 8px;gap:6px}
+  .map-link {font-size:13px}
+  #map .route,.figures svg,.figures i {display:none}
+  .figures {padding:6px 0}
+  .figures>div {gap:1px;font-size:12px}
+  .figures strong {font-size:20px}
+  .advice {gap:4px;min-height:66px;padding:4px 0}
+  .figures>div {overflow-wrap:anywhere}
+  #cue {display:none}
+  #message {font-size:14px;line-height:1.32}
+  .controls button {font-size:13px;padding:3px;min-height:54px}
+  .controls {gap:6px}
+  #sheet {padding:10px 16px 14px}
+  .dialog-head {min-height:46px;padding-block:1px}
+  .actions,.pages {margin-top:9px}
+  .stops {margin:8px 0}
+  .stops button {min-height:46px;padding:2px}
+  #sheet .ticket-art .art {width:50px;height:50px}
+  .ticket-art {margin:0 auto 6px}
+  #sheet .result {font-size:22px}
+  dialog:has(#starRetry) .ticket-art {display:none}
+  dialog:has(#starRetry) .actions {gap:6px}
+  dialog:has(#starRetry) button.action {min-height:44px}
+  dialog:has(#starRetry) #sheet p {margin:0}
+  dialog:has(#starRetry) #sheet {padding-block:6px}
+  dialog:has(.stops) {width:min(568px,96vw)}
+  dialog:has(.stops) #sheet {display:grid;grid-template-columns: .96fr 1.18fr;gap:10px;padding:12px}
+  dialog:has(.stops) .pages {margin-top:0}
+  dialog:has(.stops) .stops {grid-template-columns:repeat(8,1fr);gap:6px;grid-column:1/-1;margin:2px 0}
+  dialog:has(.stops) #sheet p {grid-column:1/-1;margin:0}
+}
+@media (max-height:530px) and (max-width:500px) {
+  .shell {min-height:480px;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom))}
+  main {grid-template-areas:"ticket" "stage" "advice" "controls";grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:100%;gap:5px;padding:0}
+  .advice {min-height:49px;padding-block:2px}
+  #message {font-size:14px;line-height:1.3}
+  .figures {padding-block:4px}
+  .controls button {min-height:48px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition:none!important;animation:none!important}
+}
+
+.manual{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 4px 4px}
+dialog[open]:has(.manual){display:flex;flex-direction:column}
+dialog:has(.manual) .dialog-head{flex:none}
+#sheet:has(.manual){min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#sheet:has(.manual) .actions{margin-top:8px}

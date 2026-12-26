@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="fuse-kick">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="title">踢走小炸弹</title>
+  <script src="../../game-loader.js?v=2" data-scripts="7" data-random-start data-load-images="#cast"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="play.css">
+<img id="cast" src="cast.webp" hidden alt="">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="back"><path d="M20 12Q13 11 3 12m7-8-7 8 7 7"/></g>
+    <g id="pause"><path d="M7 5v14M16 5v14" stroke-width="3.7"/></g>
+    <g id="guide"><path d="M7 7c0-5 10-6 10 0 0 4-5 3-5 7m0 4v1"/><path d="M11 18h2v1h-2z"/></g>
+    <g id="book"><path d="M12 6c-3-2-6-3-10-2l1 15q4-1 9 1 4-2 9-1l1-15q-6-1-10 2v14M5 8l4 1m6 0 4-1"/></g>
+    <g id="undo"><path d="M9 3 3 9l6 5M4 9c9-1 17-1 16 6-.3 4-5 6-11 4"/></g>
+    <g id="retry"><path d="m5 4-.5 6L11 9M5 9a8 8 0 1 1-.2 6"/></g>
+    <g id="clock"><path d="M12 6v6l5 2M7 3 4 5m13-2 3 2"/><path d="M12 3c12-1 12 18 .3 18C0 22-.5 4 12 3Z"/></g>
+    <g id="bulb"><path d="M8 16c0-4-3-3-3-8 0-8 14-9 14 .3 0 4-3 4-3 7.7ZM9 19h6m-5 3h4m-4-13 2 2 2-2m-2 2v5"/></g>
+    <g id="close"><path d="M5 5q7 6 14 14M19 5 5 19"/></g>
+    <g id="next"><path d="M3 12q9 .4 17 0m-7-7 7 7-7 7"/></g>
+    <g id="leaf"><path fill="#ebbc54" d="M5 17C0 6 16 7 20 2q3 20-15 15Z"/><path d="M2 22q6-9 13-12M10 13l.3-3M9 14h4"/></g>
+    <g id="dice"><path d="M6 4 16 2q3-.4 4 3l2 12q0 3-3 3l-12 2q-3 .2-3-3L2 8q0-3 4-4z"/><path d="M7 8v.1m8-2v.1m-3 6v.1m5 4v.1m-9 2v.1" stroke-width="3.2"/></g>
+    <g id="tick"><path d="m4 12 5 6L20 6"/></g>
+  </defs>
+</svg>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1><i class="sprite bomb"></i><span data-i18n="title">踢走小炸弹</span></h1>
+    <button class="round" id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#guide"/></svg></button>
+    <button class="round" id="pauseBtn" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#pause"/></svg></button>
+  </header>
+  <section class="play">
+    <div class="boardFrame"><div id="board">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div id="cells" role="group" data-i18n-label="title"></div>
+    </div></div>
+    <section id="desk">
+      <div class="meters">
+        <button id="levels" data-i18n-title="levels"><svg><use href="#book"/></svg><span id="level"></span><span class="caret">⌄</span></button>
+        <div class="metric"><i class="sprite mob"></i><div><small id="aimLabel"></small><strong id="aim"></strong></div></div>
+        <div class="metric"><svg class="leaf"><use href="#leaf"/></svg><div><small data-i18n="moves"></small><strong id="count"></strong></div></div>
+      </div>
+      <div class="turn" id="turn">
+        <span id="timerLabel"></span>
+        <div id="waves"></div>
+      </div>
+      <div id="notice" aria-live="polite" aria-atomic="true"><p id="message"></p>
+        <button class="round" id="hint" data-i18n-label="hint" data-i18n-title="hint"><svg><use href="#bulb"/></svg></button>
+      </div>
+      <div class="actions">
+        <button id="undoBtn"><svg><use href="#undo"/></svg><span data-i18n="undo"></span></button>
+        <button id="waitBtn" class="primary"><svg><use href="#clock"/></svg><span data-i18n="wait"></span></button>
+        <button id="retryBtn"><svg><use href="#retry"/></svg><span data-i18n="retry"></span></button>
+          <button id="recoverBtn" hidden><svg><use href="#undo"/></svg><span></span></button>
+      </div>
+    </section>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="dialogTitle">
+  <div class="dialogHead">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
+    <h2 id="dialogTitle"></h2>
+    <button id="dismiss" class="round" data-i18n-label="close"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="inside"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="../../assets/game-progress.js?v=1"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

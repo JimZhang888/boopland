@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cookie-carriers">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">蚂蚁搬饼干</title>
+  <script src="../../game-loader.js?v=2" data-scripts="8" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+  <main id="game">
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i><span data-i18n="common.back"></span></a>
+      <h1><canvas class="sweet" width="104" height="104" aria-hidden="true"></canvas><span data-i18n="title"></span></h1>
+      <div class="tools">
+        <button id="sound"></button>
+        <button id="help" data-i18n-label="help" data-i18n-title="help"><i data-icon="help"></i></button>
+        <button id="pause" data-i18n-label="pause" data-i18n-title="pause"><i data-icon="pause"></i></button>
+      </div>
+    </header>
+    <section class="play">
+      <div id="stage"><canvas id="board" role="img" data-i18n-label="board"></canvas></div>
+      <section class="desk">
+        <div class="score">
+          <button id="book" data-i18n-title="book">
+            <i data-icon="grid"></i><b id="number"></b><span id="chapter"></span><i data-icon="next"></i>
+          </button>
+          <div class="stats">
+            <div><span data-i18n="moves"></span><b id="steps"></b></div>
+            <div><span data-i18n="par"></span><b id="par"></b></div>
+            <div id="harvest"><canvas width="90" height="90" aria-hidden="true"></canvas><b id="berries"></b></div>
+          </div>
+        </div>
+        <div class="message" role="status" aria-live="polite">
+          <div id="chips"></div>
+          <div id="tip"></div>
+        </div>
+        <div id="turns">
+          <div class="red">
+            <button data-turn="0"><i data-icon="left"></i></button>
+            <button class="pivot" data-ant="0"><canvas width="116" height="116" aria-hidden="true"></canvas></button>
+            <button data-turn="1"><i data-icon="right"></i></button>
+          </div>
+          <div class="green">
+            <button data-turn="2"><i data-icon="left"></i></button>
+            <button class="pivot" data-ant="1"><canvas width="116" height="116" aria-hidden="true"></canvas></button>
+            <button data-turn="3"><i data-icon="right"></i></button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="undo" data-i18n-label="undo" data-i18n-title="undo"><i data-icon="undo"></i><span data-i18n="undo"></span></button>
+          <button id="hint" data-i18n-label="hint" data-i18n-title="hint"><i data-icon="bulb"></i><span data-i18n="hint"></span></button>
+          <button id="restart" data-i18n-label="retry" data-i18n-title="retry"><i data-icon="redo"></i><span data-i18n="retry"></span></button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="paper">
+      <div class="modalHead">
+        <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i></a>
+        <h2 id="heading"></h2>
+        <button id="close" data-i18n-label="close"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+      <div id="footer"></div>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="../../assets/game-progress.js?v=1"></script>
+  <script src="words.js"></script>
+  <script src="engine.js"></script>
+  <script src="levels.js"></script>
+  <script src="art.js"></script>
+  <script src="board.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

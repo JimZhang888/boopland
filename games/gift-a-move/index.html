@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="gift.title">这招送你了</title>
+  <script src="../../game-loader.js?v=2" data-scripts="7" data-random-start data-load-images="#pieces img"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="paper.css">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" id="back" data-icon="back"><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="gift.title"></h1>
+    <div class="tools">
+      <button id="sound" data-icon="sound"></button>
+      <button data-act="help" data-icon="help" data-i18n-label="gift.help"></button>
+      <button data-act="pause" data-icon="pause" data-i18n-label="gift.pause"></button>
+    </div>
+  </header>
+  <main>
+    <section class="stage">
+      <div id="board">
+        <div class="bank top"></div>
+        <div class="play">
+          <div id="cells"></div>
+          <svg id="paths" aria-hidden="true"></svg>
+          <div id="pieces"><img src="rabbit.webp" alt=""><img src="fox.webp" alt=""></div>
+        </div>
+        <div class="bank bottom"></div>
+      </div>
+    </section>
+    <section class="meta">
+      <button data-act="menu" id="mode" data-icon="map" data-i18n-label="gift.modes"><span></span><i data-icon="down"></i></button>
+      <div id="counter"></div>
+    </section>
+    <section class="hands">
+      <div class="hand fox"></div>
+      <div id="message" aria-live="polite"></div>
+      <div class="hand rabbit"></div>
+    </section>
+    <nav id="actions">
+      <button data-act="undo" data-icon="undo"><span data-i18n="gift.undo"></span></button>
+      <button data-act="hint" data-icon="hint"><span data-i18n="gift.hint"></span></button>
+      <button data-act="retry" data-icon="retry"><span data-i18n="gift.retry"></span></button>
+      <button data-act="review" data-icon="review"><span data-i18n="gift.review"></span></button>
+    </nav>
+    <nav id="review" hidden>
+      <button data-act="prev" data-icon="prev" data-i18n-label="gift.prev"></button>
+      <b></b>
+      <button data-act="next" data-icon="next" data-i18n-label="gift.next"></button>
+      <button data-act="resume" data-icon="close" data-i18n-label="gift.close"></button>
+    </nav>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="bar"><h2 id="heading"></h2><button data-act="resume" data-icon="close" data-i18n-label="gift.close"></button></div>
+    <div class="scroll"></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="../../assets/game-progress.js?v=1"></script>
+  <script src="words.js"></script>
+  <script src="rules.js"></script>
+  <script src="maps.js"></script>
+  <script src="draw.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

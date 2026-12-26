@@ -1,0 +1,42 @@
+{
+  "title": "谁快谁再挑",
+  "description": "和狐狸分水果，累计用时少的先挑。抢高分，还是留一手凑对？",
+  "path": "./games/fruit-tempo/index.html",
+  "category": "策略",
+  "genres": [
+    "回合战术",
+    "双人同屏"
+  ],
+  "cover": "./games/fruit-tempo/cover.webp",
+  "color": "#fdf1dc",
+  "locales": {
+    "en": {
+      "title": "Quick Picks",
+      "description": "Share fruit with Fox. Less time spent gets the next pick. Grab points or save a pair?"
+    },
+    "ja": {
+      "title": "早いほうがもう一口",
+      "description": "キツネと果物選び。合計時間が短い方から選べるよ。高得点か、ペア狙いか？"
+    },
+    "ko": {
+      "title": "빠르면 한 입 더",
+      "description": "여우와 과일을 나눠요. 누적 시간이 짧으면 먼저 골라요. 점수를 챙길까요, 짝을 노릴까요?"
+    },
+    "fr": {
+      "title": "À toi de croquer",
+      "description": "Partage les fruits avec Renard. Le temps total le plus court joue. Des points ou une paire ?"
+    },
+    "de": {
+      "title": "Schnell geschnappt",
+      "description": "Teile Obst mit Fuchs. Wer weniger Zeit braucht, ist dran. Punkte sichern oder ein Paar bilden?"
+    },
+    "es": {
+      "title": "El más rápido repite",
+      "description": "Comparte fruta con Zorro. El menor tiempo total elige. ¿Puntos o una pareja?"
+    },
+    "pt-BR": {
+      "title": "Quem é rápido repete",
+      "description": "Divida frutas com a Raposa. O menor tempo total joga. Pontos ou um par?"
+    }
+  }
+}

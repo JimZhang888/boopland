@@ -1,0 +1,42 @@
+{
+  "title": "踢走小炸弹",
+  "description": "把炸弹踢到小怪身边，趁十字火花炸开前躲到安全格。",
+  "path": "./games/fuse-kick/index.html",
+  "category": "解谜",
+  "genres": [
+    "推箱滑块",
+    "物理机关"
+  ],
+  "cover": "./games/fuse-kick/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "Kick the Bomb",
+      "description": "Kick bombs next to the monsters and dodge the cross-shaped blasts."
+    },
+    "ja": {
+      "title": "爆弾キック",
+      "description": "爆弾をモンスターのそばへ蹴って、十字の爆風をかわそう。"
+    },
+    "ko": {
+      "title": "폭탄 킥",
+      "description": "몬스터 옆으로 폭탄을 차고 십자 폭발을 피해요."
+    },
+    "fr": {
+      "title": "Bombe en jeu",
+      "description": "Envoie les bombes près des monstres et évite les explosions en croix."
+    },
+    "de": {
+      "title": "Bombenkick",
+      "description": "Kick Bomben zu den Monstern und weiche den kreuzförmigen Explosionen aus."
+    },
+    "es": {
+      "title": "Patea la bomba",
+      "description": "Chuta las bombas hacia los monstruos y esquiva las explosiones en cruz."
+    },
+    "pt-BR": {
+      "title": "Chute a bomba",
+      "description": "Chute as bombas para perto dos monstros e escape das explosões em cruz."
+    }
+  }
+}

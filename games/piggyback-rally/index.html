@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="piggyback-rally">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="piggyback-rally.title">叠罗汉赛跑</title>
+  <script src="../../game-loader.js?v=2" data-scripts="8" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12Q12 11 4 12M11 4L3 12L11 20"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5L7.3 19M16.8 5L17 19" stroke-width="4"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M7 8C7 1 19 2 17 9C16 12 12 11 12 15M12 19v.4" stroke-width="2.5"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4L3 10L9 15M4 10Q21 4 20 15Q20 21 10 20"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 9A8.6 8.6 0 1 1 4 16M4 3L3.5 9L10 9"/></symbol>
+  <symbol id="hint" viewBox="0 0 24 24"><path fill="#f8dc86" d="M9 16C9 13 5 12 5 8A7 7 0 0 1 19 8C19 12 15 13 15 16Z"/><path d="M10 19L14 19M11 22h2M9 7Q9 5 12 5" stroke-width="1.6"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M6 6Q0 3 2 9Q3 12 8 12M18 6Q24 3 22 9Q21 12 16 12M12 15L12 19" stroke-width="1.5"/><path fill="#f6c566" d="M5 3Q12 2 19 3Q18 15 12 15Q6 15 5 3ZM7 21Q7 17 17 19L17 21Z" stroke-width="1.4"/><path d="M8 6l1 4" stroke="#fff6bb" stroke-width="1.4"/></symbol>
+  <symbol id="medal" viewBox="0 0 24 24"><path d="M5 21L8 11H16L19 21L15 19L12 22L9 19Z" fill="#c27655" stroke="#8d5539" stroke-width="1.3"/><circle cx="12" cy="9" r="8" fill="#f3c05d" stroke="#8b5a2a" stroke-width="1.3"/><path d="M12 3.8L13.7 7.5L17.5 8L14.6 10.5L15.2 14L12 12L8.6 14L9.4 10.5L6.5 8L10 7.5Z" fill="#fff6bd" stroke="none"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4L19 12L6 20Z" fill="currentColor"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M3 12L9 19L21 5" stroke-width="3"/></symbol>
+  <symbol id="flag" viewBox="0 0 32 32"><g transform="rotate(9 16 16)" stroke="#76563c" stroke-width="1.55"><path fill="#fff9e5" d="M6 29L6 5C14 1 18 8 28 4L28 18C18 22 14 15 6 19"/><path fill="#506f57" stroke="none" d="M7 5Q9 4 11 4V9H7ZM11 9L16 10V15L11 14ZM16 5L22 6V11L16 10ZM22 11L27 9V14L22 15ZM7 14H11V18H7ZM16 15L22 16V19L16 18Z"/><circle fill="#f7be5a" cx="6" cy="4" r="2.2"/></g></symbol>
+</svg>
+<main>
+  <header>
+    <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arrow"/></svg><span data-i18n="common.back"></span></a>
+    <h1><svg><use href="#flag"/></svg><span data-i18n="piggyback-rally.title"></span></h1>
+    <nav>
+      <button id="helpBtn" class="icon" data-i18n-label="piggyback-rally.help" data-i18n-title="piggyback-rally.help"><svg><use href="#help"/></svg></button>
+      <button id="pauseBtn" class="icon" data-i18n-label="piggyback-rally.pause" data-i18n-title="piggyback-rally.pause"><svg><use href="#pause"/></svg></button>
+    </nav>
+  </header>
+  <section id="bar">
+    <button id="tourBtn"><svg><use href="#cup"/></svg><span id="course"></span><svg class="chevron"><use href="#down"/></svg></button>
+    <div class="tools">
+      <button id="hintBtn" data-i18n-label="piggyback-rally.hint" data-i18n-title="piggyback-rally.hint"><svg><use href="#hint"/></svg><span data-i18n="piggyback-rally.hint"></span></button>
+      <button id="undoBtn" data-i18n-label="piggyback-rally.undo" data-i18n-title="piggyback-rally.undo"><svg><use href="#undo"/></svg><span data-i18n="piggyback-rally.undo"></span></button>
+      <button id="resetBtn" data-i18n-label="piggyback-rally.reset" data-i18n-title="piggyback-rally.reset"><svg><use href="#reset"/></svg><span data-i18n="piggyback-rally.reset"></span></button>
+    </div>
+  </section>
+  <section id="field">
+    <div id="goal">
+      <strong data-i18n="piggyback-rally.goal"></strong>
+      <button id="target"><svg><use href="#medal"/></svg><b></b></button>
+    </div>
+    <canvas id="track" role="img"></canvas>
+    <div id="story" aria-live="polite"></div>
+  </section>
+  <section id="desk">
+    <div id="rounds"></div>
+    <div id="instruction"></div>
+    <div id="choices">
+      <button class="runner" data-id="0"></button>
+      <button class="runner" data-id="1"></button>
+      <button class="runner" data-id="2"></button>
+    </div>
+    <div id="actions" hidden></div>
+  </section>
+</main>
+<dialog aria-labelledby="dialogName">
+  <div class="sheet">
+    <div class="dialogTop">
+      <a class="back" href="../../games.html" data-i18n-title="common.back" data-i18n-label="common.back"><svg><use href="#arrow"/></svg></a>
+      <h2 id="dialogName"></h2>
+      <button id="cancel" class="icon" data-i18n-label="piggyback-rally.close" data-i18n-title="piggyback-rally.close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="../../assets/game-progress.js?v=1"></script>
+<script src="words.js"></script>
+<script src="race.js"></script>
+<script src="courses.js"></script>
+<script src="art.js"></script>
+<script src="track.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

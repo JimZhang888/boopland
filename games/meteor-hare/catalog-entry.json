@@ -1,0 +1,18 @@
+{
+  "title": "流星锤小兔",
+  "description": "拖着小兔跑，急转弯甩亮链锤，一口气扫掉追兵。",
+  "path": "./games/meteor-hare/index.html",
+  "category": "动作",
+  "genres": ["反应挑战"],
+  "cover": "./games/meteor-hare/cover.webp",
+  "color": "#fcf2df",
+  "locales": {
+    "en": {"title":"Meteor Hare","description":"Drag to run. Turn sharply to light up the flail and sweep your pursuers away."},
+    "ja": {"title":"流星ハンマーうさぎ","description":"うさぎを走らせ、急カーブで鉄球を光らせて追っ手を一掃しよう。"},
+    "ko": {"title":"유성추 토끼","description":"토끼를 드래그해 달리다 급회전해서 빛나는 추로 추격자를 쓸어버려요."},
+    "fr": {"title":"Lapin météore","description":"Fais courir le lapin et vire sec pour allumer son fléau et balayer ses poursuivants."},
+    "de": {"title":"Meteorhase","description":"Zieh den Hasen um enge Kurven. Mit der glühenden Kugel fegst du die Verfolger weg."},
+    "es": {"title":"Conejo meteoro","description":"Arrastra al conejo y gira de golpe para encender la bola y barrer a tus perseguidores."},
+    "pt-BR": {"title":"Coelho meteoro","description":"Arraste o coelho e faça uma curva brusca para acender a bola e varrer os perseguidores."}
+  }
+}

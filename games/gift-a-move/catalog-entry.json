@@ -1,0 +1,18 @@
+{
+  "title": "这招送你了",
+  "description": "白兔和狐狸抢渡对岸，每走一步，刚用过的招式就送给对手。",
+  "path": "./games/gift-a-move/index.html",
+  "category": "棋牌",
+  "genres": ["棋类对弈", "双人同屏"],
+  "cover": "./games/gift-a-move/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {"title": "This Move Is Yours", "description": "Race to the far bank. Every move you play goes straight to your rival."},
+    "ja": {"title": "この技あげる", "description": "白うさぎときつねが対岸を目指すよ。使った技の札はすぐ相手の手に。"},
+    "ko": {"title": "이 수는 네 거야", "description": "토끼와 여우의 강 건너기 대결! 쓴 카드는 곧바로 상대에게 넘어가요."},
+    "fr": {"title": "À toi ce coup", "description": "Lapin et Renard foncent vers l’autre rive. Chaque carte jouée passe à l’adversaire."},
+    "de": {"title": "Dein Zug, mein Zug", "description": "Hase und Fuchs wollen ans andere Ufer. Jede gespielte Karte wechselt die Seite."},
+    "es": {"title": "Te regalo la jugada", "description": "Conejo y Zorro corren a la otra orilla. Cada carta jugada pasa al rival."},
+    "pt-BR": {"title": "Essa jogada é sua", "description": "Coelho e Raposa correm até a outra margem. Cada carta usada passa para o rival."}
+  }
+}

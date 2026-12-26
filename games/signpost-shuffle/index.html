@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="signpost">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="signpost.title">路牌搬家</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./style.css">
+<main>
+  <header>
+    <a class="tool back" href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back"></span></a>
+    <h1><i class="sprite s8"></i><span data-i18n="heading"></span></h1>
+    <div class="pair">
+      <button class="tool" id="help" data-icon="help" data-i18n-label="help" data-i18n-title="help"></button>
+      <button class="tool" id="pause" data-icon="pause" data-i18n-label="pause" data-i18n-title="pause"></button>
+    </div>
+  </header>
+  <section class="summary">
+    <button id="book" data-icon="book" data-i18n-title="maps"><b id="number"></b><span id="chapter"></span></button>
+    <div id="budget"><span data-i18n="left"></span><b id="remaining"></b></div>
+  </section>
+  <section class="stage"><canvas id="board" tabindex="0" data-i18n-label="board" role="application" aria-describedby="notice"></canvas></section>
+  <section id="tickets" data-i18n-label="paths"></section>
+  <div class="advice"><span id="notice" role="status" aria-live="polite"></span></div>
+  <section class="controls">
+    <button id="undo" class="tool" data-icon="undo" data-i18n-label="undo" data-i18n-title="undo"><small data-i18n="undo"></small></button>
+    <button id="reset" class="tool" data-icon="reset" data-i18n-label="reset" data-i18n-title="reset"><small data-i18n="reset"></small></button>
+    <button id="hint" class="tool" data-icon="hint" data-i18n-label="hint" data-i18n-title="hint"><small data-i18n="hint"></small></button>
+    <button id="prevStep" class="tool walk" data-icon="prev" data-i18n-label="prevStep" data-i18n-title="prevStep"></button>
+    <button id="hold" class="tool walk"></button>
+    <button id="nextStep" class="tool walk" data-icon="forward" data-i18n-label="nextStep" data-i18n-title="nextStep"></button>
+    <button id="go" class="primary"></button>
+  </section>
+</main>
+<dialog id="paper" aria-labelledby="heading">
+  <div class="top">
+    <a class="tool" data-icon="back" href="../../games.html" data-i18n-title="common.back" data-i18n-label="common.back"></a>
+    <h2 id="heading"></h2>
+    <button id="close" class="tool" data-icon="close" data-i18n-label="close"></button>
+  </div>
+  <div id="inside"></div>
+  <div id="bottom"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="../../assets/game-progress.js?v=1"></script>
+<script src="./words.js"></script>
+<script src="./levels.js"></script>
+<script src="./routes.js"></script>
+<script src="./paint.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

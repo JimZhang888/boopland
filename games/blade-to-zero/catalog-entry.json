@@ -1,0 +1,42 @@
+{
+  "title": "宝剑用到零",
+  "description": "点相邻小怪，一路不回头。剑力正好归零，才能拔出下一把。",
+  "path": "./games/blade-to-zero/index.html",
+  "category": "解谜",
+  "genres": [
+    "数字逻辑",
+    "连线铺路"
+  ],
+  "cover": "./games/blade-to-zero/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "Blade to Zero",
+      "description": "Strike adjacent monsters without backtracking. Hit zero to draw the next blade."
+    },
+    "ja": {
+      "title": "剣をゼロまで",
+      "description": "後戻りせず、隣の魔物を倒そう。剣力がぴったりゼロで次の剣へ。"
+    },
+    "ko": {
+      "title": "검을 0까지",
+      "description": "되돌아가지 않고 이웃한 몬스터를 쓰러뜨리세요. 검력이 0이 되면 다음 검을 꺼내요."
+    },
+    "fr": {
+      "title": "Lame à zéro",
+      "description": "Bats les monstres voisins sans revenir sur tes pas. À zéro, change de lame."
+    },
+    "de": {
+      "title": "Klinge auf null",
+      "description": "Besiege benachbarte Monster, ohne umzukehren. Bei null ziehst du die nächste Klinge."
+    },
+    "es": {
+      "title": "Espada a cero",
+      "description": "Ataca a los monstruos vecinos sin volver atrás. Al llegar a cero sacas la siguiente espada."
+    },
+    "pt-BR": {
+      "title": "Espada a zero",
+      "description": "Ataque os monstros vizinhos sem voltar atrás. Ao zerar a força, saque a próxima espada."
+    }
+  }
+}

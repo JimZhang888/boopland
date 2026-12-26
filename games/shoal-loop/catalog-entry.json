@@ -1,0 +1,41 @@
+{
+  "title": "一网打尽",
+  "description": "拖动网绳圈住鱼群，绕开红蟹，松手一网收齐。",
+  "path": "./games/shoal-loop/index.html",
+  "category": "动作",
+  "genres": [
+    "反应挑战"
+  ],
+  "cover": "./games/shoal-loop/cover.webp",
+  "color": "#fdf1da",
+  "locales": {
+    "en": {
+      "title": "Shoal Loop",
+      "description": "Loop the rope around a shoal, dodge the crabs and release to haul it in."
+    },
+    "ja": {
+      "title": "ひと網びより",
+      "description": "魚の群れを囲んで赤いカニをよけ、指を離して一気に捕まえよう。"
+    },
+    "ko": {
+      "title": "한 그물 가득",
+      "description": "물고기 떼를 둘러싸고 빨간 게를 피해 손을 떼면 한 그물 가득!"
+    },
+    "fr": {
+      "title": "Coup de filet",
+      "description": "Entoure les poissons, évite les crabes rouges et lâche pour fermer le filet."
+    },
+    "de": {
+      "title": "Ein Netz voll",
+      "description": "Umschließe den Schwarm, meide rote Krebse und lass los, um das Netz zuzuziehen."
+    },
+    "es": {
+      "title": "De un lance",
+      "description": "Rodea los peces, esquiva los cangrejos rojos y suelta para cerrar la red."
+    },
+    "pt-BR": {
+      "title": "Uma só rede",
+      "description": "Cerque os peixes, desvie dos caranguejos vermelhos e solte para fechar a rede."
+    }
+  }
+}

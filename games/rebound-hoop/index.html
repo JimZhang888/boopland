@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="hoop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="hoop.title">篮筐接力</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="paper.css">
+  <main id="shell">
+    <header>
+      <a id="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12l17-.2"/></svg><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="hoop.title">篮筐接力</h1>
+      <nav>
+        <button id="sound"><svg viewBox="0 0 24 24"><path d="m3 9 4-.2 6-5-.2 16.6L7 15H3z"/><path id="waves" d="M16 9q3 3 0 6M19 5.5q6 6.5 0 13"/><path id="mute" d="m17 10 5 5m0-5-5 5"/></svg></button>
+        <button id="help" data-i18n-label="hoop.how" data-i18n-title="hoop.how"><svg viewBox="0 0 24 24"><path d="M3 11.6a9.2 9.2 0 1 0 18.4.9 9.2 9.2 0 1 0-18.4-.9ZM9.4 9a2.8 2.7 0 1 1 4.2 2.3q-1.4.8-1.4 2.6M12 17h.2"/></svg></button>
+        <button id="pause" data-i18n-label="hoop.pause" data-i18n-title="hoop.pause"><svg viewBox="0 0 24 24"><path stroke-width="3.6" d="m8 5-.2 14M16 5.2v13.7"/></svg></button>
+      </nav>
+    </header>
+    <div id="hud">
+      <button id="select" data-i18n-title="hoop.select"><svg viewBox="0 0 24 24"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg><span id="round"></span></button>
+      <div id="progress"><img src="star.webp" alt=""><span id="count"></span></div>
+      <div id="budget"><svg viewBox="0 0 24 24"><path d="M4 20Q3 8 10 5T21 13M16 10l5 4 1-6M1 20h6"/></svg><span id="jumps"></span></div>
+    </div>
+    <section id="play">
+      <canvas id="field" tabindex="0" aria-describedby="tip count jumps" data-i18n-label="hoop.drag"></canvas>
+    </section>
+    <footer id="bar">
+      <span id="turn" hidden></span>
+      <p id="tip" aria-live="polite"></p>
+      <button id="main" class="primary"></button>
+    </footer>
+    <div id="veil" hidden>
+      <section id="card" role="dialog" aria-labelledby="caption">
+        <h2 id="caption"></h2>
+        <div id="content"></div>
+        <div id="actions"></div>
+      </section>
+    </div>
+  </main>
+  <script src="../../i18n.js"></script>
+  <script src="../../assets/game-progress.js?v=1"></script>
+  <script src="words.js"></script>
+  <script src="court.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "title": "车尾变车头",
+  "description": "接一只小鸡，多一节车厢，车尾变车头。算好最短路，接齐回黄站。",
+  "path": "./games/switchback-train/index.html",
+  "category": "解谜",
+  "genres": [
+    "推箱滑块"
+  ],
+  "cover": "./games/switchback-train/cover.webp",
+  "color": "#fcf2df",
+  "searchAliases": [
+    "382",
+    "列车",
+    "小鸡",
+    "换向",
+    "火车"
+  ],
+  "locales": {
+    "en": {
+      "title": "Switchback Train",
+      "description": "Each chick adds a car and puts the tail in front. Find the shortest way back to the yellow station."
+    },
+    "ja": {
+      "title": "しっぽが先頭",
+      "description": "ひよこを乗せると一両増えて最後尾が先頭に。全員で黄色い駅へ最短ルートを走ろう。"
+    },
+    "ko": {
+      "title": "꼬리가 기관차",
+      "description": "병아리를 태우면 열차가 길어지고 꼬리가 앞이 돼요. 모두 태워 최단 거리로 노란 역까지 가요."
+    },
+    "fr": {
+      "title": "Train réversible",
+      "description": "À chaque poussin, le train s’allonge et la queue passe en tête. Ramène tout le monde à la gare jaune au plus court."
+    },
+    "de": {
+      "title": "Kehrtwende",
+      "description": "Mit jedem Küken wächst der Zug und das Ende wird zur Spitze. Bring alle auf kürzestem Weg zum gelben Bahnhof."
+    },
+    "es": {
+      "title": "Tren reversible",
+      "description": "Con cada pollito, el tren crece y la cola pasa delante. Lleva a todos a la estación amarilla por la ruta más corta."
+    },
+    "pt-BR": {
+      "title": "Trem reversível",
+      "description": "A cada pintinho, o trem cresce e a cauda vira a frente. Leve todos à estação amarela pelo caminho mais curto."
+    }
+  }
+}

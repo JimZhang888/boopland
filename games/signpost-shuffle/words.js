@@ -1,0 +1,93 @@
+// Columns follow the language order in the shared site catalogue.
+(function(){
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const words={
+title:'路牌搬家|Signpost Shuffle|道しるべのお引っ越し|이정표 옮기기|Panneaux en balade|Wegweiser­wechsel|Señales viajeras|Placas em viagem',
+maps:'关卡册|Maps|マップ|지도|Cartes|Karten|Mapas|Mapas',
+ch0:'学看路牌|First turns|最初の角|첫 모퉁이|Premiers pas|Erste Kurven|Primeros giros|Primeiras curvas',
+ch1:'三岔街口|Three paths|三つの道|세 갈래 길|Trois chemins|Drei Wege|Tres caminos|Três caminhos',
+ch2:'翻面小巷|Flip signs|裏返る看板|뒤집는 표지판|Panneaux doubles|Wendeschilder|Señales dobles|Placas duplas',
+ch3:'限时封路|Roadworks|通行止め|도로 공사|Travaux|Baustelle|En obras|Em obras',
+ch4:'依次到家|In order|順番に到着|순서대로|Dans l’ordre|Der Reihe nach|Por orden|Em ordem',
+ch5:'归途考验|Final stretch|最後の帰り道|마지막 도전|Dernier défi|Endspurt|Recta final|Reta final',
+help:'玩法|How to play|遊び方|게임 방법|Règles|Spielregeln|Cómo jugar|Como jogar',
+left:'还可搬|Moves left|残り|남은 횟수|Coups|Züge übrig|Quedan|Restam',
+pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa',
+close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+reset:'重来|Reset|やり直す|처음부터|Refaire|Neustart|Reiniciar|Reiniciar',
+undo:'撤回|Undo|戻す|무르기|Annuler|Zurück|Deshacer|Desfazer',
+hint:'提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica',
+go:'出发|Go!|出発|출발|En route|Los!|¡Vamos!|Partir',
+test:'试走|Test|試す|미리 보기|Essai|Testen|Probar|Testar',
+stop:'停下|Stop|止める|멈춤|Arrêter|Stopp|Parar|Parar',
+random:'随机关|Shuffle|ランダム|무작위|Au hasard|Zufall|Al azar|Sortear',
+resume:'继续|Resume|続ける|계속|Continuer|Weiter|Seguir|Continuar',
+won:'都到家啦！|Home at last!|ただいま！|모두 도착!|À la maison !|Alle daheim!|¡En casa!|Em casa!',
+again:'再玩|Replay|もう一度|다시|Rejouer|Nochmal|Repetir|De novo',
+next:'下一关|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima',
+more:'去补关|Unsolved|未クリアへ|미완료|À finir|Offene|Pendientes|Pendentes',
+par:'最少可搬 {n} 次|Best possible · {n}|最少 {n} 手|최소 {n}회|Minimum · {n}|Minimum · {n}|Mínimo · {n}|Mínimo · {n}',
+perfect:'只搬了 {n} 次，最优！|Perfect · {n}|最少の {n} 手！|최소 {n}회 달성!|Parfait · {n}|Optimal · {n}|Perfecto · {n} mov.|Perfeito · {n} mov.',
+record:'搬了 {n} 次，最少 {p} 次|{n} moves · minimum {p}|{n} 手・最少 {p} 手|{n}회 · 최소 {p}회|{n} coups · minimum {p}|{n} Züge · Minimum {p}|{n} mov. · mínimo {p}|{n} mov. · mínimo {p}',
+found:'已找到 {a} / {b} 种走法|Routes found · {a}/{b}|見つけた道 {a} / {b}|찾은 경로 {a} / {b}|Trajets trouvés · {a}/{b}|Wege gefunden · {a}/{b}|Rutas halladas · {a}/{b}|Rotas encontradas · {a}/{b}',
+fresh:'新走法！已找到 {a} / {b} 种|New route! {a}/{b} found|新しい道！ {a} / {b}|새 경로! {a} / {b}|Nouveau trajet ! {a}/{b}|Neuer Weg! {a}/{b}|¡Ruta nueva! {a}/{b}|Nova rota! {a}/{b}',
+mapNote:'金色为最优，小圆点记录不同走法|Gold for fewest moves. Dots track routes.|金は最少手数、丸は見つけた道|금색은 최소 횟수, 점은 찾은 경로|Or pour le minimum. Un point par trajet.|Gold für das Minimum. Ein Punkt je Weg.|Oro por el mínimo. Un punto por ruta.|Ouro pelo mínimo. Um ponto por rota.',
+who0:'白兔找苹果|Rabbit to apple|うさぎとリンゴ|토끼와 사과|Lapin et pomme|Hase und Apfel|Conejo y manzana|Coelho e maçã',
+who1:'小猫找鱼|Kitten to fish|ねこと魚|고양이와 물고기|Chat et poisson|Katze und Fisch|Gato y pez|Gato e peixe',
+who2:'松鼠找橡果|Squirrel to acorn|リスとどんぐり|다람쥐와 도토리|Écureuil et gland|Eichhörnchen und Eichel|Ardilla y bellota|Esquilo e bolota',
+paths:'旅客与目标|Travelers and goals|旅人と目的地|여행자와 목적지|Voyageurs et buts|Reisende und Ziele|Viajeros y metas|Viajantes e destinos',
+board:'方向键选格，回车搬路牌|Use arrow keys to choose a tile and Enter to move a sign|矢印キーで選択、Enterで移動|방향키로 선택 후 Enter로 이동|Flèches pour choisir, Entrée pour déplacer|Pfeiltasten zum Wählen, Eingabe zum Versetzen|Usa las flechas para elegir e Intro para mover|Use as setas e Enter para mover a placa',
+home:'✓ {n} 步|✓ {n} steps|✓ {n} 歩|✓ {n}칸|✓ {n} pas|✓ {n} Schritte|✓ {n} pasos|✓ {n} passos',
+edge:'出界|Off map|場外|이탈|Dehors|Rand|Fuera|Fora',
+rock:'撞石头|Rock|岩|바위|Rocher|Fels|Roca|Pedra',
+closed:'封路|Closed|通行止め|통제|Fermé|Gesperrt|Cerrado|Fechado',
+early:'到早了|Too soon|早すぎ|너무 일러요|Trop tôt|Zu früh|Muy pronto|Cedo',
+wrong:'走错门|Wrong door|家ちがい|다른 집|Erreur|Irrweg|Otra casa|Outra casa',
+loop:'绕圈|Loop|ぐるぐる|맴돌이|Boucle|Schleife|Bucle|Em círculo',
+step:'{n} 步|Step {n}|{n} 歩|{n}칸|Pas {n}|Schritt {n}|Paso {n}|Passo {n}',
+walking:'一起走 · 第 {n} / {max} 步|On the way · Step {n}/{max}|移動中・{n} / {max} 歩|걷는 중 · {n}/{max}칸|En route · Pas {n}/{max}|Unterwegs · Schritt {n}/{max}|En camino · Paso {n}/{max}|A caminho · Passo {n}/{max}',
+prevStep:'上一步|Previous step|一歩戻る|이전 칸|Pas précédent|Schritt zurück|Paso anterior|Passo anterior',
+nextStep:'下一步|Next step|一歩進む|다음 칸|Pas suivant|Schritt vor|Paso siguiente|Próximo passo',
+still:'停在第 {n} / {max} 步|Paused · Step {n}/{max}|停止中・{n} / {max} 歩|정지 · {n}/{max}칸|Pause · Pas {n}/{max}|Pause · Schritt {n}/{max}|Pausa · Paso {n}/{max}|Pausa · Passo {n}/{max}',
+known:'走过这条啦。试试别的路线，或按出发。|Already found. Try another route or press Go.|発見済み。別の道を探すか出発しよう。|찾은 길이에요. 다른 길을 찾거나 출발해요.|Trajet connu. Essaie un autre trajet ou pars.|Bekannt. Probiere einen anderen Weg oder starte.|Ya conoces esta ruta. Prueba otra o sal.|Já achou esta rota. Tente outra ou parta.',
+first:'先点橙色路牌，再点空格。也可以直接拖。|Tap a sign, then an empty tile. Or drag it.|看板、空きマスの順にタップ。ドラッグでも動くよ。|표지판과 빈칸을 차례로 누르거나 끌어요.|Touche un panneau puis une case vide, ou fais-le glisser.|Tippe auf Schild und freies Feld oder ziehe das Schild.|Toca una señal y una casilla libre, o arrástrala.|Toque na placa e numa casa livre ou arraste a placa.',
+cross:'各找各的食物，虚线可以交叉。|Match each traveler to their food. Paths can cross.|好物を目指そう。道は交差しても大丈夫。|각자 먹이를 찾아요. 길은 겹쳐도 돼요.|À chacun son repas. Les chemins peuvent se croiser.|Jedes Tier sucht sein Futter. Wege dürfen sich kreuzen.|Cada cual busca su comida. Las rutas pueden cruzarse.|Cada um busca sua comida. Os caminhos podem se cruzar.',
+dual:'给白兔让路，把那块牌搬给小猫用。|Clear the rabbit’s path. Use that sign for the cat.|うさぎの道を空けて、ねこに看板を使おう。|토끼의 길을 막는 표지판을 고양이에게 옮겨요.|Libère le lapin. Donne son panneau au chat.|Mach den Weg für den Hasen frei. Nutze das Schild für die Katze.|Despeja el paso del conejo y usa esa señal para el gato.|Libere o coelho e use a mesma placa para o gato.',
+third:'松鼠也来了。点旅客就能单看它的路线。|A squirrel joins in! Tap a traveler to isolate a path.|リスも仲間入り。タップでその子の道を見よう。|다람쥐도 왔어요! 누르면 그 길만 보여요.|Voici l’écureuil ! Touche un animal pour isoler son trajet.|Das Eichhörnchen ist da! Tippe auf ein Tier für seinen Weg.|¡Llega la ardilla! Toca un animal para ver su ruta.|Chegou o esquilo! Toque num animal para ver a rota.',
+watch:'点旅客看它的路线，再点一次看全部。|Tap a traveler to see one path. Tap again for all.|旅人をタップで道を確認。もう一度で全員表示。|여행자를 눌러 길을 보고 다시 누르면 모두 보여요.|Touche un animal pour voir son trajet, puis les autres.|Tippe für einen Weg auf ein Tier, für alle noch einmal.|Toca un animal para ver su ruta y otra vez para ver todas.|Toque num animal para ver a rota e de novo para ver todas.',
+flip:'先看木牌。每经过一次，就换成小绿箭头。|Follow the wood arrow. Each visit swaps it with the small one.|木の矢印へ進むたびに、小さい緑の矢印と交代。|나무 화살표를 따라가요. 지날 때마다 작은 화살표와 바뀌어요.|Suis la flèche en bois. À chaque passage, les flèches s’inversent.|Folge dem Holzpfeil. Nach jedem Besuch wechseln die Pfeile.|Sigue la flecha de madera. Cada paso intercambia las flechas.|Siga a seta de madeira. As setas trocam a cada passagem.',
+barrier:'前 {n} 步封路，绕远一点再过。|Closed for {n} steps. Take the long way around.|最初の {n} 歩は通行止め。遠回りしよう。|처음 {n}칸 동안 막혀요. 돌아가세요.|Fermé pendant {n} pas. Fais un détour.|Für {n} Schritte gesperrt. Nimm einen Umweg.|Cerrado durante {n} pasos. Da un rodeo.|Fechado por {n} passos. Faça um desvio.',
+ordered:'按门牌顺序到家，同一步到也算早。|Arrive in number order, one before the next. No ties.|番号順に到着しよう。同時はダメ。|번호 순으로 도착해요. 동시 도착은 안 돼요.|Arrivez dans l’ordre, sans égalité.|In Zahlenfolge ankommen. Gleichstand zählt nicht.|Llega por orden de número, sin empates.|Chegue por ordem numérica, sem empates.',
+orderedGate:'按编号先后到家，前 {n} 步封路。|Arrive in order. Road closed for {n} steps.|番号順に到着。最初の {n} 歩は通行止め。|순서대로 도착해요. 처음 {n}칸은 도로 통제.|Arrivée dans l’ordre. Fermé pendant {n} pas.|Der Reihe nach ankommen. Sperre für {n} Schritte.|Llega por orden. Cierre de {n} pasos.|Chegue em ordem. Bloqueio por {n} passos.',
+release:'在空格放下，方向不变。|Place on a free tile. Direction stays fixed.|空きマスに置こう。向きはそのまま。|방향은 그대로예요. 빈칸에 놓아요.|Pose-le sur une case libre, sans le tourner.|Auf ein freies Feld setzen. Die Richtung bleibt.|Suelta en una casilla libre. No gira.|Solte numa casa livre. A direção não muda.',
+place:'点空格放下，箭头不能转。|Tap a free tile. Signs cannot rotate.|空きマスをタップ。回転はできないよ。|빈칸을 눌러요. 회전할 수 없어요.|Touche une case libre. Le sens est fixe.|Tippe auf ein freies Feld. Drehen geht nicht.|Toca una casilla libre. Las señales no giran.|Toque numa casa livre. As placas não giram.',
+ready:'路通了，点出发，一起回家！|All clear! Press Go to send everyone home.|道がつながった！出発しよう。|길이 열렸어요. 출발을 눌러요!|Voie libre ! Appuie sur En route.|Weg frei! Mit „Los!“ geht’s heim.|¡Vía libre! Pulsa ¡Vamos! para salir.|Caminho livre! Toque em Partir.',
+invalid:'这里只能经过。请把牌放进空格。|Only empty tiles can hold a sign.|看板は空きマスに置こう。|표지판은 빈칸에만 놓을 수 있어요.|Pose le panneau sur une case vide.|Schilder gehören auf freie Felder.|Pon la señal en una casilla vacía.|Coloque a placa numa casa vazia.',
+spent:'次数用完了。撤回一步，换个落点。|No moves left. Undo and try a different tile.|残りゼロ。戻して別のマスを試そう。|횟수를 다 썼어요. 무르고 다른 칸에 놓아요.|Plus de coups. Annule et essaie une autre case.|Keine Züge mehr. Geh zurück und wähle ein anderes Feld.|Sin movimientos. Deshaz y prueba otra casilla.|Sem movimentos. Desfaça e tente outra casa.',
+rewind:'撤回 {n} 步就能换路。|Undo {n} to reopen a route.|{n}手戻せば別の道が開くよ。|{n}번 무르면 길이 열려요.|Recule de {n} pour retrouver un chemin.|Geh {n} Züge zurück, dann geht es weiter.|Retrocede {n} para abrir otra ruta.|Volte {n} para abrir outra rota.',
+guide:'试试把这块牌搬到绿框里。|Try moving this sign into the green outline.|この看板を緑の枠へ動かそう。|이 표지판을 초록색 테두리 안으로 옮겨요.|Déplace ce panneau vers le cadre vert.|Versetze das Schild in den grünen Rahmen.|Mueve esta señal al recuadro verde.|Mova a placa até o contorno verde.',
+edgeTip:'要出界了。在虚线上加个转弯。|Off the map. Make a turn along the dashed line.|場外へ。線の途中で曲がろう。|밖으로 나가요. 점선 위에서 꺾어요.|Hors carte. Ajoute un virage sur le tracé.|Am Rand vorbei. Lass den Weg früher abbiegen.|Fuera del mapa. Gira antes del borde.|Fora do mapa. Faça a curva antes da borda.',
+rockTip:'石头挡路，在石头前转弯。|A rock blocks the way. Turn before it.|岩の手前で曲がろう。|바위 앞에서 방향을 바꿔요.|Un rocher ! Tourne avant d’y arriver.|Vor dem Felsen abbiegen.|Gira antes de llegar a la roca.|Vire antes de alcançar a pedra.',
+earlyTip:'第 {n} 步到得太早，让前一位先到家。|Step {n} is too early. The previous traveler must arrive first.|{n} 歩目は早すぎ。前の子を先に帰そう。|{n}칸은 너무 일러요. 앞 번호가 먼저 도착해야 해요.|Pas {n}, trop tôt. Laisse arriver le précédent.|Schritt {n} ist zu früh. Lass den Vorgänger zuerst ankommen.|El paso {n} es muy pronto. Deja llegar al anterior.|O passo {n} é cedo. Deixe o anterior chegar primeiro.',
+closedTip:'第 {n} 步路还没开，绕点远路再来。|Still closed at step {n}. Try a detour.|{n} 歩目はまだ通行止め。遠回りしよう。|{n}칸째도 막혀 있어요. 돌아가요.|Encore fermé au pas {n}. Fais un détour.|Bei Schritt {n} noch gesperrt. Mach einen Umweg.|Sigue cerrado al paso {n}. Da un rodeo.|Ainda fechado no passo {n}. Faça um desvio.',
+loopTip:'兜圈子了。移走圈上的牌，找个出口。|A loop! Move a sign off the loop to open a way out.|ぐるぐる回ってるよ。輪の看板を動かそう。|맴돌고 있어요. 길 위의 표지판을 옮겨요.|En boucle ! Déplace un panneau pour en sortir.|Im Kreis! Versetze ein Schild im Kreis.|¡Un bucle! Mueve una señal del círculo para salir.|Em círculo! Mova uma placa do circuito para sair.',
+wrongTip:'走错门了。沿自己的颜色找食物。|Wrong door. Aim for the matching food.|家が違うよ。自分の色の好物へ。|다른 집이에요. 내 색의 먹이를 찾아요.|Mauvaise porte. Vise le bon repas.|Falsche Tür. Suche das passende Futter.|Puerta equivocada. Busca tu comida.|Porta errada. Procure sua comida.',
+homeTip:'这条路 {n} 步到家。点头像看其他路线。|Home in {n} steps. Tap a portrait to check other paths.|{n} 歩で到着。タップで他の道を見よう。|{n}칸 만에 도착! 초상화를 눌러 다른 길도 봐요.|Arrivée en {n} pas. Touche un autre portrait.|In {n} Schritten daheim. Tippe für weitere Wege.|En casa en {n} pasos. Toca otra cara para ver más rutas.|Em casa em {n} passos. Toque em outro retrato.',
+rule1:'点路牌再点空格，也能直接拖动。牌只能搬，不能转。|Tap a sign and then a free tile, or drag it there. You cannot turn it.|看板と空きマスを順にタップ、またはドラッグ。回転はできません。|표지판과 빈칸을 누르거나 끌어서 옮겨요. 돌릴 수 없어요.|Touche un panneau puis une case vide ou fais-le glisser. Son sens reste fixe.|Schild und leeres Feld antippen oder das Schild ziehen. Drehen geht nicht.|Toca la señal y una casilla libre o arrástrala. No se puede girar.|Toque na placa e na casa livre ou arraste. Não dá para girar.',
+rule2:'大家同时直走，遇牌按箭头拐弯。路线可以交叉，碰到食物就停。|Everyone walks straight at once and follows signs. Paths can cross. Any food ends a trip.|みんな同時に直進し、看板に従います。交差は自由。食べ物で止まります。|모두 함께 직진하다가 표지판을 따라가요. 길은 교차해도 되고 먹이를 만나면 멈춰요.|Tous avancent ensemble et suivent les flèches. On peut se croiser. Tout aliment arrête la marche.|Alle gehen gleichzeitig geradeaus und folgen den Pfeilen. Kreuzen erlaubt. Jedes Futter stoppt die Reise.|Todos avanzan a la vez y siguen las flechas. Pueden cruzarse. Se paran en la primera comida.|Todos andam juntos e seguem as setas. Podem se cruzar. Param no primeiro alimento.',
+flipInfo:'翻面牌先走木箭头，每过一位就换成小箭头。同时踩到时按头像顺序读牌。|Follow the wooden arrow. The arrows swap after each visit. On ties, read in portrait order.|木の矢印から。通るたびに小さい矢印と交代。同時なら顔の並び順です。|나무 화살표부터 시작해요. 지날 때마다 작은 것과 바뀌며 동시에는 초상화 순서예요.|Suis la flèche en bois. Les flèches s’inversent à chaque passage. Si deux arrivent ensemble, suis l’ordre des portraits.|Zuerst gilt der Holzpfeil. Nach jedem Besuch wechseln die Pfeile. Bei Gleichstand gilt die Reihenfolge der Bilder.|Primero manda la flecha de madera. Se intercambian con cada visita. En empate, vale el orden de los retratos.|Siga a seta de madeira. As setas trocam a cada visita. Em caso de empate, siga a ordem dos retratos.',
+barrierInfo:'路障上的数字是封路步数。写着 3 的路障，第 4 步才能通过。|The number counts blocked steps. A barrier marked 3 opens on step 4.|数字の歩数だけ通行止め。3 なら 4 歩目から通れます。|숫자만큼 길이 막혀요. 3이라면 네 번째 칸부터 통과해요.|Le nombre indique les pas bloqués. Avec 3, on passe au 4e pas.|Die Zahl zeigt die gesperrten Schritte. Bei 3 ist der Weg ab Schritt 4 frei.|El número indica cuántos pasos dura el cierre. Con 3, pasa desde el paso 4.|O número indica quantos passos dura o bloqueio. Com 3, passe a partir do passo 4.',
+orderInfo:'食物有编号时，按 1、2、3 先后到家，同时到不算。|When food has numbers, arrive in that order. Ties do not count.|番号があれば 1、2、3 の順に到着。同時は不可。|먹이에 번호가 있다면 1, 2, 3 순서대로 도착해요. 동시는 안 돼요.|Repas numérotés ? Arrivez dans l’ordre, sans égalité.|Bei nummeriertem Futter zählt die Reihenfolge. Kein Gleichstand.|Si la comida tiene números, llega en ese orden, sin empates.|Se a comida tiver números, chegue nessa ordem, sem empates.',
+collect:'用最少次数通关可得金色。换条路再到家，关卡册会多记一种走法。|Use the fewest moves for gold. Find a different path to fill another dot on the map.|最少手数で金色に。別の道でも帰ると、マップに記録されます。|최소 횟수로 금색을 얻어요. 다른 길로 도착하면 지도에 점이 늘어요.|Décroche l’or en un minimum de coups. Chaque trajet différent ajoute un point sur la carte.|Für die wenigsten Züge gibt es Gold. Jeder neue Weg füllt einen Punkt auf der Karte.|Gana oro con el mínimo de movimientos. Cada ruta nueva llena un punto del mapa.|Use o mínimo de movimentos para ganhar ouro. Cada nova rota preenche um ponto no mapa.'
+  };
+  const dict={};
+  langs.forEach((lang,i)=>{
+    dict[lang]={};
+    for(const [k,line] of Object.entries(words))dict[lang][k]=line.split('|')[i];
+  });
+  for(const locale of Object.values(dict)){
+    locale.heading=locale.title;
+    locale.title=locale.title.replace(/\u00ad/g,'');
+  }
+  BooplandI18n.register('signpost',dict);
+})();

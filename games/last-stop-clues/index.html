@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="last-stop-clues.title">末班车追踪令</title>
+  <script src="../../game-loader.js?v=2" data-scripts="7" data-random-start data-load-images="#portrait"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+  <main id="desk">
+    <header>
+      <a class="back" data-icon="back" href="../../games.html" data-i18n-label="common.back"><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="last-stop-clues.title">末班车追踪令</h1>
+      <button id="list" data-icon="book" data-i18n-label="last-stop-clues.list"><span id="count"></span></button>
+      <button id="help" data-icon="help" data-i18n-label="last-stop-clues.help"></button>
+      <button id="pause" data-icon="pause" data-i18n-label="last-stop-clues.pause"></button>
+    </header>
+    <section id="file">
+      <div class="heading">
+        <div id="figures"><img id="portrait" alt="" src="fox.webp"><img id="partner" alt="" src="bunny.webp" hidden></div>
+        <div><div id="chapter"></div><h2 id="goal"></h2></div>
+      </div>
+      <div id="tickets"></div>
+    </section>
+    <section class="sheet" data-i18n-label="last-stop-clues.map">
+      <div id="map">
+        <svg id="lines" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        <div id="stations"></div>
+        <img class="token" alt="" src="fox.webp" hidden><img class="token" alt="" src="bunny.webp" hidden>
+      </div>
+    </section>
+    <section id="tools">
+      <div id="status" role="status" aria-live="polite"></div>
+      <div class="row" id="modes">
+        <button id="pick" data-icon="pin"><span data-i18n="last-stop-clues.pick"></span></button>
+        <button id="trace" data-icon="pen"><span data-i18n="last-stop-clues.trace"></span></button>
+        <button id="mark" data-icon="cross"><span data-i18n="last-stop-clues.mark"></span></button>
+      </div>
+      <div class="row" id="play">
+        <button id="undo" data-icon="undo"><span data-i18n="last-stop-clues.undo"></span></button>
+        <button id="hint" data-icon="bulb"><span data-i18n="last-stop-clues.hint"></span></button>
+        <button id="check" class="primary"></button>
+      </div>
+      <div class="row" id="review" hidden>
+        <button id="replay"></button>
+        <button id="other"></button>
+        <button id="explain" data-icon="book"><span data-i18n="last-stop-clues.proof"></span></button>
+      </div>
+      <div class="row" id="end" hidden>
+        <button id="reset" data-icon="reset"><span data-i18n="last-stop-clues.reset"></span></button>
+        <button id="swap" data-icon="shuffle" data-i18n-title="last-stop-clues.exchangeHelp"><span data-i18n="last-stop-clues.exchange"></span></button>
+        <button id="next" class="primary"></button>
+      </div>
+    </section>
+  </main>
+  <dialog id="popup" aria-labelledby="popTitle">
+    <div class="dialog-head"><h2 id="popTitle"></h2><button id="close" data-icon="cross" data-i18n-label="last-stop-clues.close"></button></div>
+    <div id="inside"></div>
+    <footer><a href="../../games.html" data-icon="back" data-i18n-label="common.back"><span data-i18n="common.back"></span></a><button id="go" class="primary"></button></footer>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="../../assets/game-progress.js?v=1"></script>
+  <script src="words.js"></script>
+  <script src="cases.js"></script>
+  <script src="routes.js"></script>
+  <script src="sketch.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "title": "星星追着我",
+  "description": "拖动白兔收亮星，星星沿前进方向飞出。快躲开反弹回来的红星！",
+  "path": "./games/comet-tail/index.html",
+  "category": "动作",
+  "genres": ["跳跃闪避"],
+  "cover": "./games/comet-tail/cover.webp",
+  "color": "#fcf2df",
+  "locales": {
+    "en": {"title":"Stars on My Tail","description":"Guide the rabbit to each bright star. It flies off in your direction and bounces back. Dodge it!"},
+    "ja": {"title":"追いかけ星","description":"白うさぎをドラッグして光る星を集めよう。進んだ向きに飛び出し、跳ね返る赤い星に気をつけて！"},
+    "ko": {"title":"별이 따라와요","description":"흰 토끼를 끌어 빛나는 별을 모아요. 달리던 방향으로 날아가 벽에 튕긴 빨간 별을 피하세요!"},
+    "fr": {"title":"À mes trousses","description":"Guide le lapin vers chaque étoile. Elle file dans ton élan et rebondit. Esquive-la !"},
+    "de": {"title":"Sternenjagd","description":"Zieh den Hasen zum hellen Stern. Er fliegt in Laufrichtung davon und prallt zurück. Weiche aus!"},
+    "es": {"title":"Me siguen las estrellas","description":"Guía al conejo hacia cada estrella. Saldrá en tu dirección y rebotará. ¡Esquívala!"},
+    "pt-BR": {"title":"Estrelas atrás de mim","description":"Leve o coelho até cada estrela. Ela segue sua direção e volta ao bater na parede. Desvie!"}
+  }
+}

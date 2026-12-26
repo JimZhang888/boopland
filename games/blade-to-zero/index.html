@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="blade-to-zero">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="title">宝剑用到零</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start data-load-images="#board img, #sword"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<div class="page">
+  <header>
+    <a href="../../games.html" data-icon="back" data-i18n-label="common.back"><span data-i18n="common.back">返回大厅</span></a>
+    <h1 data-i18n="title">宝剑用到零</h1>
+    <nav>
+      <button id="sound" data-icon="on"></button>
+      <button id="help" data-icon="help" data-i18n-label="help" data-i18n-title="help"></button>
+      <button id="pause" data-icon="pause" data-i18n-label="pause" data-i18n-title="pause"></button>
+    </nav>
+  </header>
+  <main>
+    <section class="chapter">
+      <button id="levels" data-icon="grid" data-i18n-title="levels"><span></span></button>
+      <div class="tally"><img src="sprout.webp" alt=""><span id="count"></span><img id="loot" src="chest.webp" alt=""></div>
+    </section>
+    <section class="rack">
+      <div id="hand">
+        <img id="sword" src="sword.webp" alt="">
+        <div class="power">
+          <label for="strength" data-i18n="power"></label>
+          <strong id="strength"></strong>
+          <i><b id="meter"></b></i>
+        </div>
+      </div>
+      <div class="reserves">
+        <div class="row"><label data-i18n="spares"></label>
+          <button id="swap" data-icon="swap"><span></span></button>
+        </div>
+        <div id="queue"></div>
+      </div>
+    </section>
+    <section class="field"><div id="board" role="group" data-i18n-label="board"></div></section>
+    <div id="note" role="status" aria-live="polite"></div>
+    <div class="tools">
+      <button id="undo" data-icon="undo"><span data-i18n="undo"></span></button>
+      <button id="rewind" data-icon="rewind"><span data-i18n="rewind"></span></button>
+      <button id="retry" data-icon="retry"><span data-i18n="retry"></span></button>
+      <button id="hint" data-icon="hint"><span data-i18n="hint"></span></button>
+    </div>
+  </main>
+</div>
+<dialog aria-labelledby="heading">
+  <div class="dialog-head">
+    <a href="../../games.html" data-icon="back" data-i18n-label="common.back"></a>
+    <h2 id="heading"></h2>
+    <button id="close" autofocus data-icon="close" data-i18n-label="close"></button>
+  </div>
+  <div id="sheet"></div>
+  <div id="bottom"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="../../assets/game-progress.js?v=1"></script>
+<script src="words.js"></script>
+<script src="stages.js"></script>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

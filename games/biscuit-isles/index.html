@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="biscuit-isles">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="biscuit-isles.title">饼干岛争夺战</title>
+  <script src="../../game-loader.js?v=2" data-scripts="8" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="i-back"><path d="m10 5-7 7 7 7M4 12c6 0 10-1 17 0"/></g>
+    <g id="i-pause"><path stroke-width="3.5" d="M8 5v14m8-14v14"/></g>
+    <g id="i-on"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9q3 3 0 6 M19 6q6 6 0 12"/></g>
+    <g id="i-off"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9l6 6 M16 15l6-6"/></g>
+    <g id="i-help"><path d="M8 8c1-6 10-4 8 1-1 2-4 2-4 5 M12 18v.3"/><path d="M21.7 12C22 25 2 25 2 12 2-1 21-.8 21.7 12Z"/></g>
+    <g id="i-grid"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></g>
+    <g id="i-undo"><path d="M9 5 3 10l6 5M4 10c10-2 17-1 17 9-2-3-5-4-8-4"/></g>
+    <g id="i-hint"><path d="M9 16c0-4-4-4-3-9 1-7 12-6 12 1 0 4-3 5-3 8ZM9 19h6m-5 3h4M12 16v-5l-2-2m2 2 2-2"/></g>
+    <g id="i-retry"><path d="M5 7c4-8 18-5 16 6C19 23 5 24 3 13M4 2v6l6-1"/></g>
+    <g id="i-next"><path d="M3 12q8-1 17 0M14 5l7 7-7 7"/></g>
+    <g id="i-close"><path d="M5 5l14 14M19 5 5 19"/></g>
+    <g id="i-check"><path d="m4 12 5 6 11-13"/></g>
+    <g id="i-swap"><path d="M4 8h16l-5-5M20 16H4l5 5"/></g>
+  </defs>
+</svg>
+<div class="shell">
+  <header>
+    <a href="../../games.html" class="back" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1><canvas id="logo" width="110" height="110"></canvas><span data-i18n="title">饼干岛争夺战</span></h1>
+    <nav>
+      <button id="sound"><svg><use href="#i-on"/></svg></button>
+      <button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#i-help"/></svg></button>
+      <button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#i-pause"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div class="modes">
+      <button data-mode="0" data-i18n="puzzle">残局</button>
+      <button data-mode="1" data-i18n="solo">人机对战</button>
+      <button data-mode="2" data-i18n="duo">同屏对战</button>
+    </div>
+    <div class="bar">
+      <button id="pick"><svg><use href="#i-grid"/></svg><span></span></button>
+      <div class="legend"><canvas id="plain" width="110" height="110"></canvas>1<span></span><canvas id="cocoa" width="110" height="110"></canvas>3</div>
+    </div>
+    <div id="stage">
+      <div id="board">
+        <canvas id="sea" aria-hidden="true"></canvas>
+        <div id="targets" role="group" data-i18n-label="choose"></div>
+      </div>
+    </div>
+    <div class="status" role="status" aria-atomic="true">
+      <div class="player" id="p0"><canvas id="rabbit" width="200" height="200"></canvas><span></span></div>
+      <div class="info"><strong id="headline"></strong><div id="sub"></div></div>
+      <div class="player" id="p1"><canvas id="fox" width="200" height="200"></canvas><span></span></div>
+    </div>
+    <div class="message" id="msg" aria-live="polite"></div>
+    <div class="actions">
+      <button id="undo"></button>
+      <button id="hint"></button>
+      <button id="reset"></button>
+      <button id="next" class="primary"></button>
+    </div>
+  </main>
+</div>
+<dialog aria-labelledby="panelTitle">
+  <div class="sheet">
+    <div class="panelTop">
+      <h2 id="panelTitle"></h2>
+      <button id="close" data-i18n-label="close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="panel"></div>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="../../assets/game-progress.js?v=1"></script>
+<script src="words.js"></script>
+<script src="rules.js"></script>
+<script src="maps.js"></script>
+<script src="art.js"></script>
+<script src="table.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

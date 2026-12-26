@@ -1,0 +1,60 @@
+(() => {
+  'use strict';
+  if(!window.BooplandI18n)return;
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const messages=Object.fromEntries(langs.map(l=>[l,{}]));
+  const rows={
+    title:'星星追着我|Stars on My Tail|追いかけ星|별이 따라와요|À mes trousses|Sternenjagd|Me siguen las estrellas|Estrelas atrás de mim',
+    help:'玩法|How to play|遊び方|게임 방법|Règles|Spielregeln|Cómo jugar|Como jogar',
+    map:'星图|Star maps|星図|별 지도|Cartes du ciel|Sternkarten|Mapas estelares|Mapas de estrelas',
+    level:'第 {n} 关|Level {n}|ステージ {n}|{n}단계|Niveau {n}|Level {n}|Nivel {n}|Fase {n}',
+    rain:'流星雨|Meteor rain|流星群|별똥별 비|Météores|Sternregen|Meteoros|Meteoros',
+    close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+    mute:'关闭音效|Mute sound|消音|소리 끄기|Couper le son|Ton aus|Silenciar|Silenciar',
+    sound:'开启音效|Unmute sound|音を出す|소리 켜기|Activer le son|Ton an|Activar sonido|Ativar som',
+    start:'出发|Go|スタート|출발|Partir|Los|Salir|Ir',
+    pause:'暂停|Pause|一時停止|멈춤|Pause|Pause|Pausa|Pausa',
+    paused:'歇一歇|Paused|ひと休み|잠시 쉬기|Petite pause|Verschnaufpause|En pausa|Em pausa',
+    resume:'继续|Resume|続ける|계속|Reprendre|Weiter|Seguir|Continuar',
+    retry:'重试|Retry|再挑戦|다시|Rejouer|Nochmal|Reintentar|Repetir',
+    rewind:'回退|Rewind|巻き戻す|되감기|Reculer|Zurück|Volver|Voltar',
+    next:'下一关|Next|次へ|다음|Suite|Weiter|Siguiente|Avançar',
+    ok:'知道了|Got it|わかった|확인|Compris|Alles klar|Entendido|Entendi',
+    drag:'拖动白兔追亮星|Drag to the bright star|ドラッグで光る星へ|빛나는 별로 드래그|Glisse vers l’étoile vive|Zieh zum hellen Stern|Arrastra hasta la estrella brillante|Arraste até a estrela brilhante',
+    intro:'按住或拖动，躲开反弹的红星。|Hold or drag. Dodge bouncing red stars.|長押しかドラッグで赤い星をよけよう。|누르거나 끌어 튕기는 빨간 별을 피해요.|Maintiens ou glisse. Évite les étoiles rouges.|Halte oder ziehe. Weiche roten Sternen aus.|Mantén o arrastra. Esquiva las estrellas rojas.|Segure ou arraste. Desvie das estrelas vermelhas.',
+    angle:'换个角度|Try a new angle|角度を変えて|각도를 바꿔요|Change d’angle|Neuer Winkel|Cambia de ángulo|Mude o ângulo',
+    launch:'红星沿你收星的方向飞，变红前可穿过。|Stars shoot out as you enter. Dodge once red.|取った向きに飛ぶよ。赤くなったらよけよう。|별은 다가간 방향으로 날아가요. 빨개지면 피해요.|L’étoile file dans ton élan. Évite-la dès qu’elle rougit.|Der Stern fliegt in Laufrichtung. Weiche aus, sobald er rot wird.|La estrella sigue tu rumbo. Evítala cuando esté roja.|A estrela segue sua direção. Desvie quando ficar vermelha.',
+    rail:'斜板反弹|Bank shot|反射板|반사판|Ricochet|Abpraller|Rebote|Rebote',
+    board:'白兔能穿过蓝色斜板，红星会弹开。|Run through blue rails. Stars bounce off them.|青い板は星だけを跳ね返すよ。|토끼는 파란 판을 통과하고 별은 튕겨요.|Traverse les barres bleues. Les étoiles y rebondissent.|Du läufst durch blaue Banden. Sterne prallen ab.|Atraviesa las barras azules. Las estrellas rebotan.|Passe pelas barras azuis. As estrelas ricocheteiam.',
+    pocket:'瞄准消星口|Aim for green|緑の穴を狙おう|초록 구멍을 노려요|Vise le trou vert|Ziele ins Grüne|Apunta al verde|Mire no verde',
+    cup:'每个绿口只吞一颗星。|Each green pocket catches one star.|緑の穴は一つにつき星を一つ吸い込むよ。|초록 구멍마다 별 하나만 삼켜요.|Chaque trou vert absorbe une seule étoile.|Jedes grüne Loch fängt einen Stern.|Cada hoyo verde atrapa una estrella.|Cada buraco verde pega uma estrela.',
+    late:'交错星路|Crossing paths|交差する星|엇갈린 별길|Trajets croisés|Kreuzwege|Rutas cruzadas|Rotas cruzadas',
+    dodge:'盯住红星前方的虚线，提前转弯。|Turn before you cross a red dotted line.|赤い点線に入る前に曲がろう。|빨간 점선을 만나기 전에 꺾어요.|Vire avant de croiser les pointillés rouges.|Biege vor der roten Punktlinie ab.|Gira antes de cruzar la línea roja.|Vire antes de cruzar a linha vermelha.',
+    running:'跟着亮星走|Follow the glow|光る星を追おう|빛을 따라가요|Suis la lumière|Folge dem Licht|Sigue el brillo|Siga o brilho',
+    soon:'虚圈里的是下一颗。|The dotted ring marks the next star.|点線の輪が次の星だよ。|점선 원이 다음 별이에요.|Le cercle pointillé indique la suivante.|Der gepunktete Ring zeigt den nächsten Stern.|El círculo punteado marca la siguiente.|O círculo pontilhado indica a próxima.',
+    near:'擦肩而过！|Close call!|ぎりぎり！|아슬아슬！|De justesse !|Knapp vorbei!|¡Por poco!|Por pouco!',
+    caught:'消掉一颗！|Star caught!|星を吸収！|별을 흡수했어요!|Étoile absorbée !|Stern gefangen!|¡Estrella atrapada!|Estrela capturada!',
+    hit:'第 {n} 颗追上了你|Hit by star {n}|{n} 番目の星に衝突|{n}번째 별과 충돌|Touché par l’étoile {n}|Stern {n} hat dich erwischt|Te alcanzó la estrella {n}|A estrela {n} te pegou',
+    tip:'沿红线看回弹，换个角度收星。|Trace the red line. Approach at an angle.|赤い線をたどり、別の角度で取ろう。|빨간 선을 보고 다른 각도로 접근해요.|Suis le tracé rouge. Change d’angle.|Folge der roten Spur. Ändere den Winkel.|Sigue la línea roja. Prueba otro ángulo.|Veja a linha vermelha. Tente outro ângulo.',
+    done:'收齐啦！|All collected!|全部集めた！|다 모았어요!|Tout trouvé !|Alle gesammelt!|¡Todas reunidas!|Pegou todas!',
+    perfect:'满星过关！|Perfect run!|パーフェクト！|완벽한 성공!|Sans faute !|Perfekte Runde!|¡Ronda perfecta!|Rodada perfeita!',
+    full:'星图全亮！|All maps lit!|全ステージ達成！|모두 깼어요!|Toutes les cartes !|Alle Karten geschafft!|¡Todos los mapas!|Todos os mapas!',
+    clean:'零擦碰|No grazes|かすりなし|스침 없음|Sans frôler|Ohne Streifer|Sin roces|Sem raspar',
+    grazes:'擦碰 {n} 次|Grazes {n}|かすり {n} 回|스침 {n}회|Frôlements {n}|Streifer {n}|Roces {n}|Raspões {n}',
+    fast:'限时 {n} 秒|Target {n} s|目標 {n} 秒|목표 {n}초|Objectif {n} s|Ziel {n} s|Meta {n} s|Meta {n} s',
+    best:'最佳 {n} 秒|Best {n} s|最速 {n} 秒|최고 {n}초|Record {n} s|Bestzeit {n} s|Récord {n} s|Recorde {n} s',
+    score:'纪录 {n} 颗|Best {n} stars|最高 {n} 個|최고 {n}개|Record {n} étoiles|Rekord {n} Sterne|Récord de {n} estrellas|Recorde de {n} estrelas',
+    again:'拖动继续|Drag to resume|ドラッグで再開|끌어서 계속|Glisse pour reprendre|Zum Weiterspielen ziehen|Arrastra para seguir|Arraste para continuar',
+    practice:'回退练习|Practice run|練習中|연습 중|Entraînement|Übungsrunde|Práctica|Treino',
+    noRecord:'练习可过关，不计纪录和奖章。|Practice clears maps, without records or medals.|練習でもクリアできるよ。記録とメダルはつかないよ。|연습으로 완료해도 기록과 메달은 없어요.|Tu peux finir la carte sans record ni médaille.|Im Training gibt es keine Rekorde oder Medaillen.|Puedes completar el mapa sin récords ni medallas.|No treino, passe de fase sem recordes ou medalhas.',
+    unlimited:'一直收星，看看能坚持到第几颗。|Keep collecting. How long can you last?|どこまで星を集め続けられるかな？|별을 계속 모아 최고 기록에 도전해요.|Combien d’étoiles peux-tu ramasser ?|Wie viele Sterne sammelst du am Stück?|¿Cuántas estrellas puedes juntar?|Quantas estrelas consegue pegar?',
+    guide:'按住目的地或拖动。只有亮星能收，虚圈预告下一颗。|Hold your destination or drag. Collect the bright star. The dotted circle shows what’s next.|行き先を長押しかドラッグ。光る星を取ろう。点線の輪は次の星。|가고 싶은 곳을 누르거나 끌어요. 빛나는 별을 모으세요. 점선 원은 다음 별이에요.|Maintiens la destination ou glisse vers l’étoile vive. Le cercle pointillé indique la suivante.|Halte dein Ziel gedrückt oder ziehe zum hellen Stern. Der gepunktete Kreis zeigt das nächste Ziel.|Mantén pulsado el destino o arrastra hacia la estrella brillante. El círculo indica la siguiente.|Segure no destino ou arraste até a estrela brilhante. O círculo pontilhado indica a próxima.',
+    medals:'每关三枚印记，分别奖励通关、限时、零擦碰。红圈闪起时留远一点。|Earn three marks per map for finishing, beating the target and avoiding grazes. Give red rings room.|クリア・目標タイム・かすりなしで印を獲得。赤い輪が出たら離れよう。|완료, 시간 달성, 스침 없이 통과하면 표시를 하나씩 받아요. 빨간 원이 보이면 거리를 벌려요.|Trois marques par carte pour finir, battre le chrono et éviter les frôlements. Écarte-toi des cercles rouges.|Je eine Marke für Abschluss, Zielzeit und eine Runde ohne Streifer. Halte Abstand zu roten Ringen.|Gana marcas por terminar, cumplir el tiempo y evitar roces. Aléjate de los aros rojos.|Ganhe marcas por concluir, bater o tempo e evitar raspões. Afaste-se dos círculos vermelhos.',
+    recover:'每关可回退一次练习，只记通关。流星雨重试保留路线，重新选则换图。|Rewind once for practice. Only completion counts. Retry keeps the meteor route. Select it again to shuffle.|各面で一度巻き戻せるよ。練習はクリアのみ記録。流星群は再挑戦で同じ道、選び直すと別の道。|한 번 되감으면 완료만 기록돼요. 별똥별 비는 재시도 시 같은 코스, 다시 선택하면 새 코스예요.|Un retour en arrière par carte, seule la fin compte. Rejoue les météores sur le même tracé ou choisis-les à nouveau pour changer.|Spule einmal zurück, dann zählt nur der Abschluss. Beim Sternregen bleibt die Route beim Neustart gleich. Wähle ihn neu zum Mischen.|Retrocede una vez. Solo se guarda que terminaste. Reintentar conserva la ruta de meteoros. Vuelve a elegirla para cambiarla.|Volte uma vez. Só a conclusão conta. Repetir mantém a rota de meteoros. Selecione de novo para trocar.',
+    marks:'通关 · 限时 · 零擦碰|Clear · Speed · No grazes|クリア・タイム・かすりなし|완료 · 시간 · 스침 없음|Réussite · Temps · Sans frôler|Ziel · Zeit · Ohne Streifer|Completar · Tiempo · Sin roces|Concluir · Tempo · Sem raspar',
+    completed:'已通关 {n} / 24|Cleared {n} / 24|クリア {n} / 24|완료 {n} / 24|Réussites {n} / 24|Geschafft {n} / 24|Superados {n} / 24|Concluídos {n} / 24',
+    temporary:'仅本次有效|This session only|今回のみ保存|이번 플레이만 저장|Session en cours|Nur diese Sitzung|Solo esta sesión|Só nesta sessão'
+  };
+  for(const [key,row] of Object.entries(rows))row.split('|').forEach((s,i)=>messages[langs[i]][key]=s);
+  BooplandI18n.register('comet',messages);
+})();

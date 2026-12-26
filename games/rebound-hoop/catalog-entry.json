@@ -1,0 +1,42 @@
+{
+  "title": "篮筐接力",
+  "description": "左右拖筐，用落点改变下一跳。依次碰亮金星，最后稳稳接住球。",
+  "path": "./games/rebound-hoop/index.html",
+  "category": "动作",
+  "genres": [
+    "反应挑战",
+    "双人同屏"
+  ],
+  "cover": "./games/rebound-hoop/cover.webp",
+  "color": "#fcf2df",
+  "locales": {
+    "en": {
+      "title": "Hoop Relay",
+      "description": "Drag the hoop to steer each bounce. Hit the stars in order, then make one last catch."
+    },
+    "ja": {
+      "title": "バスケリレー",
+      "description": "左右に動かし、受ける位置で跳ねる方向を変えよう。順番に星を集めて最後にもう一度キャッチ！"
+    },
+    "ko": {
+      "title": "바구니 릴레이",
+      "description": "바구니를 끌어 공이 튀는 방향을 바꿔요. 별을 순서대로 모으고 마지막 공까지 받아요."
+    },
+    "fr": {
+      "title": "Relais au panier",
+      "description": "Fais glisser le panier pour guider chaque rebond. Touche les étoiles dans l’ordre, puis rattrape le ballon."
+    },
+    "de": {
+      "title": "Korb-Staffel",
+      "description": "Verschiebe den Korb und lenke jeden Sprung. Triff die Sterne der Reihe nach und fange den Ball zum Schluss."
+    },
+    "es": {
+      "title": "Relevo de aros",
+      "description": "Mueve el aro para dirigir cada rebote. Toca las estrellas en orden y atrapa el balón al final."
+    },
+    "pt-BR": {
+      "title": "Revezamento de cestas",
+      "description": "Arraste a cesta para guiar cada rebote. Toque as estrelas em ordem e pegue a bola no fim."
+    }
+  }
+}

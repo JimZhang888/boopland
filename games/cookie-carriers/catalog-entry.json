@@ -1,0 +1,18 @@
+{
+  "title": "蚂蚁搬饼干",
+  "description": "固定一只蚂蚁，让另一端转个直角。绕开石头，摘齐草莓，把饼干抬回家。",
+  "path": "./games/cookie-carriers/index.html",
+  "category": "解谜",
+  "genres": ["推箱滑块", "物理机关"],
+  "cover": "./games/cookie-carriers/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {"title": "Cookie Carriers", "description": "Keep one ant still and swing the other a quarter turn. Dodge rocks, gather the berries and carry the cookie home."},
+    "ja": {"title": "アリのクッキー運び", "description": "片方のアリを軸にして90度回転。石をよけていちごを集め、クッキーを巣へ運ぼう。"},
+    "ko": {"title": "개미의 쿠키 배달", "description": "한 개미를 축으로 다른 개미를 90도 돌려요. 돌을 피해 딸기를 모으고 쿠키를 집으로 옮겨요."},
+    "fr": {"title": "Fourmis gourmandes", "description": "Une fourmi reste fixe, l’autre pivote d’un quart de tour. Évite les pierres, cueille les fraises et rapporte le biscuit."},
+    "de": {"title": "Keksameisen", "description": "Eine Ameise steht, die andere dreht sich um 90 Grad. Weiche Steinen aus, sammle Erdbeeren und bring den Keks heim."},
+    "es": {"title": "Hormigas y galletas", "description": "Fija una hormiga y gira la otra 90 grados. Evita las piedras, recoge las fresas y lleva la galleta a casa."},
+    "pt-BR": {"title": "Formigas e biscoitos", "description": "Fixe uma formiga e gire a outra 90 graus. Desvie das pedras, colha os morangos e leve o biscoito para casa."}
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "末班车追踪令",
+  "description": "按票根追踪狐狸，不能立即折返。哪一站是它唯一的终点？",
+  "path": "./games/last-stop-clues/index.html",
+  "category": "解谜",
+  "genres": [
+    "侦探推理"
+  ],
+  "cover": "./games/last-stop-clues/cover.webp",
+  "color": "#fbf0df",
+  "locales": {
+    "en": {
+      "title": "Last Stop Sleuth",
+      "description": "Follow the fox’s tickets without turning straight back. Which stop is the only possible destination?"
+    },
+    "ja": {
+      "title": "終電の追跡令",
+      "description": "切符の順にキツネを追おう。すぐに引き返さず着ける、たった一つの終点は？"
+    },
+    "ko": {
+      "title": "막차 추적 작전",
+      "description": "표 순서대로 여우를 쫓아요. 바로 되돌아가지 않고 갈 수 있는 유일한 도착역은 어디일까요?"
+    },
+    "fr": {
+      "title": "La piste du dernier train",
+      "description": "Suis les billets du renard sans faire demi-tour. Quelle est sa seule destination possible ?"
+    },
+    "de": {
+      "title": "Spur zum letzten Zug",
+      "description": "Folge den Tickets des Fuchses, ohne direkt umzukehren. Welche Endstation kommt infrage?"
+    },
+    "es": {
+      "title": "Tras el último tren",
+      "description": "Sigue los billetes del zorro sin dar media vuelta. ¿Cuál es la única parada final posible?"
+    },
+    "pt-BR": {
+      "title": "Na pista do último trem",
+      "description": "Siga os bilhetes da raposa sem dar meia-volta. Qual é a única estação final possível?"
+    }
+  }
+}
