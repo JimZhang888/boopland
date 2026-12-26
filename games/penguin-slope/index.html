@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="slope">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="slope.title">企鹅造雪道</title>
+<script src="../../game-loader.js?v=2" data-scripts="8" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 5 2 12 9 19M3 12h17"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="on" viewBox="0 0 24 24"><path d="M3 8v8h4l6 5V3L7 8zM16 8q4 4 0 8M19 5q6 7 0 14"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M2 8v8h4l6 5V3L6 8zM16 9l6 6M16 15l6-6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3.3 3.3 0 1 1 5.5 2.1Q12 12.3 12 14M12 17v.35"/></symbol>
+<symbol id="return-arrow" viewBox="0 0 24 24"><path d="M9 4 3 10 9 16M4 10H14Q21 10 21 15T14 20H10"/></symbol>
+<symbol id="clear" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></symbol>
+<symbol id="hint" viewBox="0 0 24 24"><path d="M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zM10 21h4M12 17V11l2-2M12 11l-2-2"/></symbol>
+<symbol id="view" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6-10 6zM3 14l9 6 9-6"/></symbol>
+<symbol id="track" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M8 19h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8" stroke-dasharray="2.2 3.3"/></symbol>
+<symbol id="free" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4M18 19l-1-4 4-2M3 13l4 2-1 4M18 5l-1 4 4 2"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1L21 11q2 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+<symbol id="spade" viewBox="0 0 28 28"><g transform="rotate(36 14 14)" stroke="#79593d" stroke-width="1.6"><path fill="#e5b575" d="M12.5 6v14h3V6z"/><path fill="#df7453" d="M9 2h10v2a5 5 0 0 1-10 0Z"/><path fill="#ffefcb" stroke-width=".9" d="M11 4h6q-3 6-6 0"/><path fill="#85afbc" d="M8 16h12v5Q19 25 14 27Q9 25 8 21z"/><path stroke="#fef7de" d="M11 18v3"/></g></symbol>
+<symbol id="fish" viewBox="0 0 36 24"><g stroke="#9c5934" stroke-width="1.45"><path fill="#ee9054" d="M10 5q6-8 10-1l-1 5M22 12l11-7v14ZM12 18q4 7 8 3l-1-4"/><path fill="#ffc153" d="M2 12Q12-4 25 12Q12 28 2 12Z"/><path d="M12 6q5 6 0 12"/><circle cx="8" cy="11" r=".9"/></g></symbol>
+<symbol id="flag" viewBox="0 0 30 30"><path stroke="#886048" d="M6 26V3"/><path fill="#ea765c" stroke="#b04c38" stroke-width="1.6" d="M6 4Q12 1 18 5L26 4 22 11 26 17Q20 19 15 16Q9 14 6 17z"/></symbol>
+<symbol id="pond" viewBox="0 0 40 28"><ellipse cx="20" cy="14" rx="18" ry="9" fill="#87cbd1" stroke="#4d889c"/><path stroke="white" d="M7 14h6m4 3h6m4-6h6"/></symbol>
+<symbol id="raise" viewBox="0 0 62 40"><path fill="#bfdbe7" stroke="#5f8191" d="M4 28C19 26 16 12 31 12S45 26 58 28Q35 40 4 28Z"/><path stroke="#fffdf3" stroke-width="4" d="M12 27Q17 25 22 18Q28 12 34 15"/><path stroke="#51798b" d="M32 30q11 0 15-4m-6-3 3 4"/><path stroke="#ce674a" stroke-width="2.8" d="M31 21V3m-6 6 6-6 6 6"/></symbol>
+<symbol id="dig" viewBox="0 0 62 40"><path fill="#eef8fb" stroke="#5d8192" d="M3 20Q31 6 59 20L56 26Q31 39 6 26Z"/><path fill="#80b4ca" stroke="#5e8599" d="M12 21Q29 13 50 21Q33 34 12 21Z"/><path stroke="#fff" d="M19 23q10 6 21 1"/><path stroke="#38778c" stroke-width="2.8" d="M31 3V21m-6-6 6 6 6-6"/></symbol>
+<symbol id="jump" viewBox="0 0 62 40"><path fill="#bad9e5" stroke="#53798c" d="M4 29Q27 23 34 8l14 5v16L20 35Z"/><path fill="#f9ffff" stroke="#6a8999" d="M4 29Q24 22 34 8l14 5Q39 27 20 35Z"/><path stroke="#6e97ab" d="M41 26l5-3m-12 6 11-3"/><path stroke="#d77947" stroke-dasharray="3 4" stroke-width="2.8" d="M24 22Q39-6 56 8"/></symbol>
+</defs></svg>
+<main>
+ <header>
+  <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="title"></h1>
+  <button id="levels" data-i18n-label="levels"><svg><use href="#grid"/></svg><b></b></button>
+  <button id="studio" data-i18n-label="studio"><svg><use href="#free"/></svg><span data-i18n="studio"></span></button>
+  <button id="sound" data-i18n-label="sound"><svg><use href="#on"/></svg></button>
+  <button id="help" data-i18n-label="help"><svg><use href="#info"/></svg></button>
+ </header>
+ <section id="layout">
+  <div id="field">
+   <canvas tabindex="0" data-i18n-label="board"></canvas>
+   <span id="toast" role="status"></span>
+  </div>
+  <aside>
+   <div id="head">
+    <div id="counts">
+     <span><svg><use href="#fish"/></svg><b id="tally"></b></span>
+     <span id="goal"></span>
+     <span><svg><use href="#spade"/></svg><b id="stock"></b></span>
+    </div>
+    <div id="tip" aria-live="polite"></div>
+   </div>
+   <canvas id="profile" aria-hidden="true"></canvas>
+   <div id="edit">
+    <div id="tools">
+     <button data-tool="0"><svg><use href="#raise"/></svg><span data-i18n="raise"></span></button>
+     <button data-tool="1"><svg><use href="#dig"/></svg><span data-i18n="dig"></span></button>
+     <button data-tool="2"><svg><use href="#jump"/></svg><span data-i18n="jump"></span></button>
+     <button data-tool="3"><svg><use href="#fish"/></svg><span data-i18n="fish"></span></button>
+     <button data-tool="4"><svg><use href="#pond"/></svg><span data-i18n="pond"></span></button>
+     <button data-tool="5"><svg><use href="#flag"/></svg><span data-i18n="gate"></span></button>
+    </div>
+    <div id="actions">
+     <button id="undo" data-i18n-label="undo"><svg><use href="#return-arrow"/></svg></button>
+     <button id="reset" data-i18n-label="reset"><svg><use href="#clear"/></svg></button>
+     <button id="ghost" data-i18n-label="ghost"><svg><use href="#track"/></svg></button>
+     <button id="angle" data-i18n-label="angle"><svg><use href="#view"/></svg></button>
+     <button id="clue" data-i18n-label="clue"><svg><use href="#hint"/></svg></button>
+    </div>
+   </div>
+   <div id="summary" hidden><strong></strong><span></span></div>
+   <div id="row">
+    <button id="editAgain" hidden data-i18n-label="adjust"><svg><use href="#return-arrow"/></svg><span data-i18n="adjust"></span></button>
+    <button id="slide"><svg><use href="#go"/></svg><span></span></button>
+   </div>
+   <small id="best"></small>
+  </aside>
+ </section>
+</main>
+<dialog id="menu">
+ <div class="bar"><h2></h2><button id="dismiss" data-i18n-label="close"><svg><use href="#close"/></svg></button></div>
+ <div id="pages"></div>
+ <p id="note"></p>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="snow.js"></script>
+<script src="courses.js"></script>
+<script src="terrain.js"></script>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

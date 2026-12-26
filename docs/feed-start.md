@@ -15,7 +15,7 @@
 3. 每次进入只抽一次。重来和下一关沿用游戏内操作。重新加载页面会重新抽取，恢复仍在内存中的页面会继续本局。若信息流复用同一个页面，换一轮展示时需重新加载游戏网址。
 4. 随机局的进度只在当前页面内有效，普通入口照常读写原存档。未接入的游戏即使带参数也沿用原流程，包含正常存档和续玩。需要按顺序解谜的《发条小镇》首次从第一关开始。
 
-## 已支持的 271 款
+## 已支持的 281 款
 
 点击游戏名可测试中文随机入口。按游戏目录名排序。范围按玩家看到的序号列出，关卡总数采用本次接入的模式。
 
@@ -26,6 +26,7 @@
 | [横竖抢松果](../games/acorn-duel/index.html?lang=zh-CN&random=1) | `acorn-duel` | 24 | 1–12 |
 | [灯影方格](../games/akari-lanterns/index.html?lang=zh-CN&random=1) | `akari-lanterns` | 60 | 1–30 |
 | [巷口棒球社](../games/alley-baseball/index.html?lang=zh-CN&random=1) | `alley-baseball` | 6 | 1–3 |
+| [摇摇动物船](../games/animal-ferry/index.html?lang=zh-CN&random=1) | `animal-ferry` | 20 | 1–10 |
 | [一个消消乐](../games/animal-match/index.html?lang=zh-CN&random=1) | `animal-match` | 16 | 1–8 |
 | [气球快递员](../games/balloon-parcel/index.html?lang=zh-CN&random=1) | `balloon-parcel` | 24 | 1–12 |
 | [小熊借木过河](../games/bear-planks/index.html?lang=zh-CN&random=1) | `bear-planks` | 100 | 1–50 |
@@ -71,6 +72,7 @@
 | [云朵棉花糖](../games/cotton-cloud/index.html?lang=zh-CN&random=1) | `cotton-cloud` | 6 | 1–3 |
 | [玩具吊车公司](../games/crane-co/index.html?lang=zh-CN&random=1) | `crane-co` | 16 | 1–8 |
 | [月牙饼干铺](../games/crescent-biscuits/index.html?lang=zh-CN&random=1) | `crescent-biscuits` | 30 | 1–15 |
+| [弧线任意球](../games/curve-kick/index.html?lang=zh-CN&random=1) | `curve-kick` | 20 | 1–10 |
 | [割绳子](../games/cut-the-rope/index.html?lang=zh-CN&random=1) | `cut-the-rope` | 12 | 1–6 |
 | [和魔王分牌](../games/demon-deal/index.html?lang=zh-CN&random=1) | `demon-deal` | 24 | 1–12 |
 | [课桌冰壶](../games/desk-curling/index.html?lang=zh-CN&random=1) | `desk-curling` | 12 | 1–6 |
@@ -89,6 +91,7 @@
 | [飞盘等我](../games/fetch-flight/index.html?lang=zh-CN&random=1) | `fetch-flight` | 30 | 1–15 |
 | [花火接力](../games/firework-relay/index.html?lang=zh-CN&random=1) | `firework-relay` | 36 | 1–18 |
 | [抓石子儿](../games/five-pebbles/index.html?lang=zh-CN&random=1) | `five-pebbles` | 16 | 1–8 |
+| [翻屋找鱼干](../games/flip-room/index.html?lang=zh-CN&random=1) | `flip-room` | 20 | 1–10 |
 | [翻页动画社](../games/flipbook-club/index.html?lang=zh-CN&random=1) | `flipbook-club` | 9 | 1–4 |
 | [冰上分家](../games/floe-slice/index.html?lang=zh-CN&random=1) | `floe-slice` | 21 | 1–10 |
 | [折页寻猫](../games/fold-cat/index.html?lang=zh-CN&random=1) | `fold-cat` | 24 | 1–12 |
@@ -102,9 +105,11 @@
 | [踢走小炸弹](../games/fuse-kick/index.html?lang=zh-CN&random=1) | `fuse-kick` | 36 | 1–18 |
 | [花庭华容](../games/garden-klotski/index.html?lang=zh-CN&random=1) | `garden-klotski` | 72 | 1–36 |
 | [圈块菜园](../games/garden-plots/index.html?lang=zh-CN&random=1) | `garden-plots` | 72 | 1–36 |
+| [宝石切磨师](../games/gem-cut/index.html?lang=zh-CN&random=1) | `gem-cut` | 20 | 1–10 |
 | [这招送你了](../games/gift-a-move/index.html?lang=zh-CN&random=1) | `gift-a-move` | 36 | 1–18 |
 | [玻璃风铃铺](../games/glass-chime/index.html?lang=zh-CN&random=1) | `glass-chime` | 8 | 1–4 |
 | [滑行邮差](../games/glide-post/index.html?lang=zh-CN&random=1) | `glide-post` | 48 | 1–24 |
+| [鼯鼠送信](../games/glider-mail/index.html?lang=zh-CN&random=1) | `glider-mail` | 20 | 1–10 |
 | [萤火弹弹队](../games/glow-ricochet/index.html?lang=zh-CN&random=1) | `glow-ricochet` | 24 | 1–12 |
 | [夜市捞金鱼](../games/goldfish-scoop/index.html?lang=zh-CN&random=1) | `goldfish-scoop` | 9 | 1–4 |
 | [夜市套大鹅](../games/goose-rings/index.html?lang=zh-CN&random=1) | `goose-rings` | 12 | 1–6 |
@@ -198,6 +203,7 @@
 | [铅笔拉力赛](../games/pencil-rally/index.html?lang=zh-CN&random=1) | `pencil-rally` | 16 | 1–8 |
 | [铅笔数独](../games/pencil-sudoku/index.html?lang=zh-CN&random=1) | `pencil-sudoku` | 42 | 1–21 |
 | [企鹅搬家公司](../games/penguin-movers/index.html?lang=zh-CN&random=1) | `penguin-movers` | 24 | 1–12 |
+| [企鹅造雪道](../games/penguin-slope/index.html?lang=zh-CN&random=1) | `penguin-slope` | 20 | 1–10 |
 | [错位摄影师](../games/perspective-snap/index.html?lang=zh-CN&random=1) | `perspective-snap` | 6 | 1–3 |
 | [郊游小巴](../games/picnic-bus/index.html?lang=zh-CN&random=1) | `picnic-bus` | 48 | 1–24 |
 | [叠罗汉赛跑](../games/piggyback-rally/index.html?lang=zh-CN&random=1) | `piggyback-rally` | 36 | 1–18 |
@@ -207,6 +213,7 @@
 | [口袋停车场](../games/pocket-traffic/index.html?lang=zh-CN&random=1) | `pocket-traffic` | 99 | 1–49 |
 | [小蛙踏荷](../games/pond-steps/index.html?lang=zh-CN&random=1) | `pond-steps` | 72 | 1–36 |
 | [爆米花开锅](../games/popcorn-pot/index.html?lang=zh-CN&random=1) | `popcorn-pot` | 12 | 1–6 |
+| [立体书工坊](../games/popup-atelier/index.html?lang=zh-CN&random=1) | `popup-atelier` | 20 | 1–10 |
 | [绒球碰碰消](../games/puff-pops/index.html?lang=zh-CN&random=1) | `puff-pops` | 48 | 1–24 |
 | [河豚过圈](../games/puffer-hoops/index.html?lang=zh-CN&random=1) | `puffer-hoops` | 12 | 1–6 |
 | [小狗学歪了](../games/pup-school/index.html?lang=zh-CN&random=1) | `pup-school` | 12 | 1–6 |
@@ -272,6 +279,8 @@
 | [时间修理师](../games/time-mender/index.html?lang=zh-CN&random=1) | `time-mender` | 20 | 1–10 |
 | [小小拆迁师](../games/tiny-wreck/index.html?lang=zh-CN&random=1) | `tiny-wreck` | 18 | 1–9 |
 | [本领交换所](../games/trait-swap/index.html?lang=zh-CN&random=1) | `trait-swap` | 16 | 1–8 |
+| [树屋小火车](../games/tree-train/index.html?lang=zh-CN&random=1) | `tree-train` | 20 | 1–10 |
+| [隧道滑板猫](../games/tube-kitty/index.html?lang=zh-CN&random=1) | `tube-kitty` | 20 | 1–10 |
 | [拆楼大师](../games/tumble-town/index.html?lang=zh-CN&random=1) | `tumble-town` | 30 | 1–15 |
 | [积木两面画](../games/twin-blocks/index.html?lang=zh-CN&random=1) | `twin-blocks` | 24 | 1–12 |
 | [双门奇旅](../games/twin-portal-journey/index.html?lang=zh-CN&random=1) | `twin-portal-journey` | 18 | 1–9 |
@@ -289,6 +298,7 @@
 | [冰淇淋别倒！](../games/wobble-cone/index.html?lang=zh-CN&random=1) | `wobble-cone` | 12 | 1–6 |
 | [颠勺大师](../games/wok-flip/index.html?lang=zh-CN&random=1) | `wok-flip` | 12 | 1–6 |
 | [木版套色](../games/woodblock-print/index.html?lang=zh-CN&random=1) | `woodblock-print` | 24 | 1–12 |
+| [榫卯动物园](../games/woodlock-zoo/index.html?lang=zh-CN&random=1) | `woodlock-zoo` | 20 | 1–10 |
 | [毛线解结](../games/yarn-untangle/index.html?lang=zh-CN&random=1) | `yarn-untangle` | 48 | 1–24 |
 | [昨天的我](../games/yesterday-me/index.html?lang=zh-CN&random=1) | `yesterday-me` | 24 | 1–12 |
 | [昨日防线](../games/yesterday-watch/index.html?lang=zh-CN&random=1) | `yesterday-watch` | 12 | 1–6 |

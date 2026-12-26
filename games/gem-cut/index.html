@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="gem-cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="gem-cut.title">宝石切磨师</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="i-gem" viewBox="0 0 32 32">
+   <path fill="#8dd4c8" d="M3 12 10 5 22 5 29 12 16 28Z"/>
+   <path fill="#cdf7e8" d="M3 12 10 5 13 12 16 28Z"/>
+   <path fill="#5cafa6" d="M16 28 20 12 29 12Z"/>
+   <path fill="#e2fff1" d="m13 12 3-7 4 7z"/><path d="M3 12h26M10 5l3 7 3 16 4-16 2-7"/>
+   <path stroke="#89693c" fill="#ffdb79" d="M26 1q0 5-4 5 4 0 4 5 1-5 5-5-4 0-5-5Z"/>
+  </symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h18"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9H3Z" fill="#ecd69f"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9H3Z"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M21.4 12a9.4 9.6 0 1 1-18.8 0 9.4 9.6 0 1 1 18.8 0ZM9 9c0-4 7-4 6.3.5-.4 2.3-3.2 2.2-3.2 4.6m0 3h.1"/></symbol>
+  <symbol id="i-album" viewBox="0 0 26 26"><path fill="#bc7f56" d="M3 13 2 6q0-2 2-2h18q2 0 2 3l-2 7Z"/><path fill="#904f40" d="M6 6h15l-1 6H6Z"/><path fill="#ffd76e" d="m8 12 2-4h6l2 4-5 5Z"/><path fill="#edb675" d="M3 12 1 16l2 6h20l2-6-3-4Z"/><path d="M1 16h23"/><path fill="#fff4bd" d="M11 15h4v4h-4Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 3h16l-.4 18H4Z" fill="#f8e5be"/><path d="M9 2h6v3H9Z" fill="#be9274"/><path d="M8 10h8m-8 4h8m-8 3h5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-crack" viewBox="0 0 24 24"><path fill="#f3957a" stroke="#914441" d="m7 2 3 8-4 2 8 10-2-8 5-3Z"/><path stroke="#914441" d="m13 15 7 1M9 9 3 7m11 2 4-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="#ffcf57" stroke="#9e6933" d="m12 2 3 6 7 1-5 5 1.3 7-6.3-3-6.5 3L7 14 2 9l7-1Z"/><path stroke="#fff3b1" d="m11 7-1.5 3L6 10.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path stroke="#795990" fill="#e1d0f3" d="M2 13 13 5l9 6-11 8Z"/><path stroke="#795990" d="M2 17l9 6 11-8M2 9l11-8 9 6" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-hint" viewBox="0 0 24 24"><path fill="#ffdc7e" d="M9 16c0-2-4-3-4-8 0-8 14-8 14 0 0 5-4 6-4 8Z"/><path d="M9.5 19h5m-4 2.5h3M12 15v-4L9.5 9m2.5 2L14.5 9"/></symbol>
+  <symbol id="i-view" viewBox="0 0 24 24"><path fill="#f9f0d6" d="M1 12q11-15 22 0-11 15-22 0Z"/><circle fill="#72b2a9" cx="12" cy="12" r="4"/><path d="m12 11 .1.1"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M18 8q8 5-1 7Q4 18 2 12q-1-4 11-5m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><path d="m4 20 2-5L18 3q4-1 3 3L9 18Z" fill="#ebbc72"/><path d="m12 9 3 3m-5-1 3 3M2 21h20"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h10c8 0 8 10 0 10H9M9 5l-5 5 5 5"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .5 7M4 3v6h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4q0 8 7 9-7 1-7 9-1-8-8-9 7-1 8-9Z" fill="#ffdb72"/><path d="M19 2v6m-3-3h6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+ </defs>
+</svg>
+<div class="desk">
+ <header>
+  <a href="../../games.html" class="flat back" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+  <h1><svg><use href="#i-gem"/></svg><span data-i18n="title"></span></h1>
+  <nav>
+   <button id="album" class="flat" data-i18n-label="album" data-i18n-title="album"><svg><use href="#i-album"/></svg><span data-i18n="album"></span></button>
+   <button id="sound" class="flat"><svg><use href="#i-sound"/></svg></button>
+   <button id="help" class="flat" data-i18n-label="help" data-i18n-title="help"><svg><use href="#i-help"/></svg></button>
+  </nav>
+ </header>
+ <main>
+  <div class="bench">
+   <div class="scene">
+    <canvas id="stone" tabindex="0" role="application" data-i18n-label="drag"></canvas>
+   </div>
+   <div class="tools">
+    <button id="hint" class="tag"><svg><use href="#i-hint"/></svg><span data-i18n="hint"></span></button>
+    <span id="dragText"><svg><use href="#i-spin"/></svg><span data-i18n="drag"></span></span>
+    <button id="preview" class="tag"><svg><use href="#i-view"/></svg><span data-i18n="preview"></span></button>
+   </div>
+  </div>
+  <section class="paper">
+   <div class="order">
+    <button id="choose" class="flat" data-i18n-title="orders"><svg><use href="#i-list"/></svg><b id="name"></b><svg><use href="#i-chevron"/></svg></button>
+    <button id="mode" class="flat"><svg><use href="#i-gem"/></svg><span></span></button>
+   </div>
+   <div class="metrics">
+    <div id="flaws" class="metric"><svg><use href="#i-crack"/></svg><span data-i18n="cracks"></span><strong></strong></div>
+    <div id="stars" class="metric"><svg><use href="#i-star"/></svg><span data-i18n="stars"></span><strong></strong></div>
+    <div id="volume" class="metric"><svg><use href="#i-gem"/></svg><span data-i18n="volume"></span><strong></strong><small></small></div>
+    <button id="target" class="metric" data-i18n-title="align"><svg><use href="#i-target"/></svg><span data-i18n="facet"></span><strong></strong></button>
+    <div id="counter" class="metric"><svg><use href="#i-cut"/></svg><span data-i18n="cuts"></span><strong></strong></div>
+   </div>
+   <div class="controls">
+    <div id="feedback" role="status"></div>
+    <div id="depthRow">
+     <span data-i18n="shallow"></span>
+     <button id="minus" class="flat" data-i18n-label="shallow">−</button>
+     <div class="track"><div class="ticks"></div><div id="goal"></div><input type="range" id="depth" min="0" max="144" step="1" data-i18n-label="depth"></div>
+     <button id="plus" class="flat" data-i18n-label="deep">+</button>
+     <span data-i18n="deep"></span>
+    </div>
+    <div class="actions">
+     <button id="restart" data-i18n-title="restart"><svg><use href="#i-restart"/></svg><span data-i18n="restart"></span></button>
+     <button id="undo" data-i18n-title="undo"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
+     <button id="cut" class="primary"><svg><use href="#i-cut"/></svg><span data-i18n="cut"></span></button>
+     <button id="finish" class="primary"><svg><use href="#i-spark"/></svg><span data-i18n="polish"></span></button>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+<dialog id="modal" aria-labelledby="heading">
+ <div class="bar"><h2 id="heading"></h2><button class="flat" id="close" data-i18n-label="close"><svg><use href="#i-close"/></svg></button></div>
+ <div id="body"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="geometry.js"></script>
+<script src="orders.js"></script>
+<script src="paint.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

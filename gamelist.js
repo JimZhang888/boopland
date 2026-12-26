@@ -9714,3 +9714,208 @@ window.GAME_LIST.push(
 }
 );
 // 第十七辑结束
+
+// 噗通406 · 立体十作第二辑
+window.GAME_LIST.push(
+{
+  title: "翻屋找鱼干",
+  description: "翻转纸盒，抓住软垫让木柜先落下。再松开猫爪，踩着柜子吃鱼干。",
+  path: "./games/flip-room/index.html",
+  compositeScore: 92.5,
+  category: "解谜",
+  genres: ["3D休闲","物理机关"],
+  cover: "./games/flip-room/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","397"],
+  locales: {
+    "en": {"title":"Flip for Fish","description":"Roll the room and grip the mat. Let the dresser fall first, then land on it for a fish treat."},
+    "ja": {"title":"くるりんおさかな探し","description":"マットをつかんで部屋をくるり。先に落ちたたんすに着地して、おさかなをゲット！"},
+    "ko": {"title":"방을 돌려 생선 찾기","description":"매트를 잡고 방을 돌려 서랍장부터 떨어뜨려요. 발을 놓고 서랍장에 착지해 생선을 먹어요."},
+    "fr": {"title":"Le chat renversant","description":"Accrochez-vous au tapis et faites basculer la pièce. Lâchez prise pour atterrir sur la commode et attraper le poisson."},
+    "de": {"title":"Fisch im Drehzimmer","description":"Krall dich an der Matte fest und dreh das Zimmer. Lass den Schrank zuerst fallen und lande darauf, um den Fisch zu erwischen."},
+    "es": {"title":"Gira y pesca","description":"Agárrate a la alfombra y gira la habitación. Deja caer la cómoda y suéltate para atrapar el pescado."},
+    "pt-BR": {"title":"Gire e pesque","description":"Segure o tapete e gire o quarto. Deixe a cômoda cair primeiro e solte as patas para pegar o peixe."}
+  },
+  color: "#faf2df"
+},
+{
+  title: "企鹅造雪道",
+  description: "堆起外弯、挖出雪槽，让小企鹅跃过水洼，吃齐小鱼穿过红旗。",
+  path: "./games/penguin-slope/index.html",
+  compositeScore: 94.3,
+  category: "益智",
+  genres: ["3D休闲","物理机关","手工创作"],
+  cover: "./games/penguin-slope/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","398"],
+  locales: {
+    "en": {"title":"Penguin Slopes","description":"Sculpt turns, dig grooves and build ramps. Catch every fish on the way to the red flags."},
+    "ja": {"title":"ペンギンの雪道づくり","description":"雪を盛り、溝を掘ってジャンプ台を作ろう。魚を全部集めて赤い旗の間を滑り抜けよう。"},
+    "ko": {"title":"펭귄 눈길 만들기","description":"눈을 쌓고 홈과 점프대를 만들어 보세요. 물고기를 모두 모아 빨간 깃발 사이로 미끄러져요."},
+    "fr": {"title":"Piste de manchot","description":"Façonne des virages et des tremplins pour attraper tous les poissons avant les drapeaux rouges."},
+    "de": {"title":"Pinguinpiste","description":"Forme Kurven, Mulden und Rampen aus Schnee. Sammle alle Fische und flitze zwischen den roten Fahnen hindurch."},
+    "es": {"title":"Pista de pingüinos","description":"Moldea curvas y rampas en la nieve. Atrapa todos los peces y cruza entre las banderas rojas."},
+    "pt-BR": {"title":"Pista do Pinguim","description":"Molde curvas e rampas na neve. Pegue todos os peixes e passe entre as bandeiras vermelhas."}
+  },
+  color: "#fdeed6"
+},
+{
+  title: "摇摇动物船",
+  description: "给小动物排好座。下一站大象下船，小船还稳得住吗？",
+  path: "./games/animal-ferry/index.html",
+  compositeScore: 91.3,
+  category: "益智",
+  genres: ["3D休闲","物理机关"],
+  cover: "./games/animal-ferry/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","399"],
+  locales: {
+    "en": {"title":"Rocking Ferry","description":"Seat the animals and keep the boat steady. What happens when Elephant gets off?"},
+    "ja": {"title":"ゆらゆら動物船","description":"動物たちの席を決めよう。次の港でゾウが降りても、船は傾かないかな？"},
+    "ko": {"title":"흔들흔들 동물 배","description":"동물들의 자리를 정해 주세요. 다음 부두에서 코끼리가 내려도 배가 균형을 잡을까요?"},
+    "fr": {"title":"Drôle de traversée","description":"Place les animaux à bord. Le bateau gardera-t-il son équilibre quand l’éléphant descendra ?"},
+    "de": {"title":"Tiere an Bord","description":"Verteile die Tiere auf die Plätze. Bleibt das Boot im Gleichgewicht, wenn der Elefant aussteigt?"},
+    "es": {"title":"Barquito animal","description":"Sienta a los animales. ¿Seguirá estable el barco cuando baje el elefante?"},
+    "pt-BR": {"title":"Barquinho animal","description":"Escolha os lugares dos bichos. O barco vai se equilibrar quando o elefante descer?"}
+  },
+  color: "#fcf1dd"
+},
+{
+  title: "弧线任意球",
+  description: "一划踢出弧线，绕开人墙攻破狐狸门将的十指关。也能两人轮流摆墙、射门。",
+  path: "./games/curve-kick/index.html",
+  compositeScore: 95.0,
+  category: "动作",
+  genres: ["3D休闲","体育运动","双人同屏"],
+  cover: "./games/curve-kick/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","400"],
+  locales: {
+    "en": {"title":"Curling Free Kick","description":"Curl a shot around the wall and past the fox keeper. Take turns setting the wall and shooting with a friend."},
+    "ja": {"title":"カーブフリーキック","description":"ひと筆で壁をかわし、キツネのキーパーからゴールを奪おう。ふたりで交代しながら対戦も。"},
+    "ko": {"title":"커브 프리킥","description":"손끝으로 수비벽을 감아 차고 여우 골키퍼를 뚫으세요. 둘이 번갈아 벽을 세우고 슛을 날려도 좋아요."},
+    "fr": {"title":"Coup franc brossé","description":"Contournez le mur et trompez le renard dans les buts. À deux, placez le mur et tirez à tour de rôle."},
+    "de": {"title":"Bananenfreistoß","description":"Dreh den Ball um die Mauer und am Fuchs vorbei ins Tor. Zu zweit stellt ihr abwechselnd die Mauer und schießt."},
+    "es": {"title":"Tiro libre con efecto","description":"Rodea la barrera y bate al zorro portero. En pareja, tú y tu rival os turnáis para colocar la barrera y tirar."},
+    "pt-BR": {"title":"Falta com efeito","description":"Faça a curva contornar a barreira e vencer a raposa no gol. Em dupla, alternem entre montar a barreira e chutar."}
+  },
+  color: "#fcf0d9"
+},
+{
+  title: "树屋小火车",
+  description: "转动木轨接上坡道，等车尾离开，再把包裹送到树屋各站。",
+  path: "./games/tree-train/index.html",
+  compositeScore: 93.0,
+  category: "解谜",
+  genres: ["3D休闲","连线铺路"],
+  cover: "./games/tree-train/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","401"],
+  locales: {
+    "en": {"title":"Treehouse Express","description":"Turn the tracks, wait for the last car to clear and deliver parcels around the tree."},
+    "ja": {"title":"ツリーハウス鉄道","description":"木の線路を回して坂をつなぎ、最後尾が抜けたら次の駅へ荷物を届けよう。"},
+    "ko": {"title":"나무집 꼬마 기차","description":"나무 선로를 돌려 경사로를 잇고 꼬리칸이 빠지면 다음 역으로 배달해요."},
+    "fr": {"title":"Le train des cimes","description":"Reliez les rampes et livrez les colis en surveillant le dernier wagon."},
+    "de": {"title":"Baumhaus-Express","description":"Dreh die Gleise und bring Pakete zu den Baumhäusern. Behalte den letzten Wagen im Blick."},
+    "es": {"title":"Tren del árbol","description":"Gira las vías y reparte paquetes sin perder de vista el último vagón."},
+    "pt-BR": {"title":"Trem da árvore","description":"Gire os trilhos e entregue encomendas sem perder de vista o último vagão."}
+  },
+  color: "#fdf0de"
+},
+{
+  title: "榫卯动物园",
+  description: "横栓挪半格，兔耳立起来。转动木雕，解开咬合的榫齿，再试着装回去。",
+  path: "./games/woodlock-zoo/index.html",
+  compositeScore: 93.8,
+  category: "解谜",
+  genres: ["3D休闲","推箱滑块","物理机关"],
+  cover: "./games/woodlock-zoo/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","402"],
+  locales: {
+    "en": {"title":"Woodlock Zoo","description":"Slide the latch one notch to raise the rabbit’s ears. Turn each wooden toy, free the joints and fit them back together."},
+    "ja": {"title":"木組み動物園","description":"横棒を半マスずらすと、ウサギの耳がぴん。木彫りを回して組み木を解き、もう一度組み直そう。"},
+    "ko": {"title":"나무 동물원","description":"빗장을 반 칸 밀어 토끼 귀를 세워 보세요. 나무 동물을 돌려 맞물린 장부를 풀고 다시 조립하세요."},
+    "fr": {"title":"Zoo en bois","description":"Un cran de plus et les oreilles du lapin se dressent. Tourne les animaux en bois, libère les tenons et remonte le tout."},
+    "de": {"title":"Holztierpark","description":"Ein Ruck am Riegel und die Hasenohren stehen auf. Drehe die Holztiere, löse die Zapfen und füge sie wieder ein."},
+    "es": {"title":"Zoo de madera","description":"Desliza el pestillo un punto para alzar las orejas del conejo. Gira los animales de madera, libera los encajes y vuelve a armarlos."},
+    "pt-BR": {"title":"Zoo de madeira","description":"Mova a trava uma marca para erguer as orelhas do coelho. Gire os bichos de madeira, solte os encaixes e monte tudo de novo."}
+  },
+  color: "#fbf1de"
+},
+{
+  title: "宝石切磨师",
+  description: "转动透明原石，切去裂纹、留下星芯，再把亲手琢出的宝石镶成首饰。",
+  path: "./games/gem-cut/index.html",
+  compositeScore: 94.3,
+  category: "益智",
+  genres: ["3D休闲","手工创作"],
+  cover: "./games/gem-cut/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","403"],
+  locales: {
+    "en": {"title":"Gem Cutter","description":"Turn the crystal, cut away cracks and protect its stars. Set your finished gem in a piece of jewelry."},
+    "ja": {"title":"宝石研磨師","description":"原石を回して星を残し、ヒビを切り取ろう。自分で磨いた宝石をアクセサリーに。"},
+    "ko": {"title":"보석 세공사","description":"원석을 돌려 별을 지키고 균열을 잘라 내세요. 직접 다듬은 보석을 장신구로 만들어 보세요."},
+    "fr": {"title":"Joaillier","description":"Faites tourner la pierre, ôtez les fissures et préservez les étoiles. Montez votre gemme en bijou."},
+    "de": {"title":"Edelsteinschliff","description":"Drehe den Kristall und entferne die Risse. Bewahre die Sterne und fasse deinen Stein zu einem Schmuckstück."},
+    "es": {"title":"Tallagemas","description":"Gira el cristal y corta las grietas sin tocar las estrellas. Engasta tu gema para crear una joya."},
+    "pt-BR": {"title":"Lapidador","description":"Gire o cristal e remova as fendas sem cortar as estrelas. Transforme a gema lapidada em uma joia."}
+  },
+  color: "#fdf0dd"
+},
+{
+  title: "隧道滑板猫",
+  description: "踩着滑板绕上管壁，瞄准爪印一跃，抢在自己的影子前冲过终点。",
+  path: "./games/tube-kitty/index.html",
+  compositeScore: 94.3,
+  category: "动作",
+  genres: ["3D休闲","驾驶竞速","跳跃闪避"],
+  cover: "./games/tube-kitty/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","404"],
+  locales: {
+    "en": {"title":"Tunnel Skater Cat","description":"Carve around the tunnel, leap to the paw print and race your own ghost."},
+    "ja": {"title":"トンネルスケート猫","description":"壁を滑り、足あとを狙って反対側へジャンプ。自分のゴーストと競争しよう。"},
+    "ko": {"title":"터널 보드냥","description":"터널 벽을 달리다 발자국을 향해 점프하고 내 그림자보다 먼저 결승선을 통과하세요."},
+    "fr": {"title":"Chat sur roulettes","description":"Filez sur les parois, sautez vers la patte et devancez votre fantôme."},
+    "de": {"title":"Tunnelkater","description":"Folge der Tunnelwand, spring zur Pfotenspur und schlag deine Bestzeit."},
+    "es": {"title":"Gato sobre ruedas","description":"Patina por las paredes del túnel, salta hasta la huella y adelanta a tu sombra."},
+    "pt-BR": {"title":"Gato no túnel","description":"Deslize pelas paredes do túnel, pule até a pegada e passe à frente da sua sombra."}
+  },
+  color: "#fdf0de"
+},
+{
+  title: "立体书工坊",
+  description: "装上风车和钟楼，调转折痕，让整座纸城藏进书里。",
+  path: "./games/popup-atelier/index.html",
+  compositeScore: 94.3,
+  category: "益智",
+  genres: ["3D休闲","物理机关","手工创作"],
+  cover: "./games/popup-atelier/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","405"],
+  locales: {
+    "en": {"title":"Pop-up Atelier","description":"Place the windmill and clock tower, then fold a whole paper town into a book."},
+    "ja": {"title":"とびだす絵本工房","description":"風車と時計塔を組み立てて、紙の町をまるごと絵本にしまおう。"},
+    "ko": {"title":"팝업북 공방","description":"풍차와 시계탑을 세우고 접는 방향을 바꿔 종이 마을을 책에 담아요."},
+    "fr": {"title":"Atelier pop-up","description":"Installez le moulin et le beffroi, puis repliez toute la ville dans un livre."},
+    "de": {"title":"Pop-up-Werkstatt","description":"Stelle Mühle und Uhrturm auf und falte die Papierstadt ins Buch."},
+    "es": {"title":"Taller pop-up","description":"Coloca el molino y la torre y pliega todo el pueblo de papel dentro del libro."},
+    "pt-BR": {"title":"Ateliê pop-up","description":"Monte o moinho e a torre e dobre a vila de papel para caber no livro."}
+  },
+  color: "#fcf1de"
+},
+{
+  title: "鼯鼠送信",
+  description: "收翼俯冲穿过树洞，借暖流滑向树屋，把信送进红圈。",
+  path: "./games/glider-mail/index.html",
+  compositeScore: 94.3,
+  category: "动作",
+  genres: ["3D休闲","反应挑战"],
+  cover: "./games/glider-mail/cover.webp",
+  searchAliases: ["噗通406","立体二辑","3D第二辑","新游第十八辑","Boopland 406","406"],
+  locales: {
+    "en": {"title":"Flying Squirrel Post","description":"Dive through hollow trees, ride golden updrafts and deliver the mail through the red ring."},
+    "ja": {"title":"モモンガ郵便","description":"木のうろをくぐり、上昇気流に乗って、赤い輪のポストへ手紙を届けよう。"},
+    "ko": {"title":"날다람쥐 우편배달","description":"나무 구멍을 지나 상승 기류를 타고 빨간 고리 안으로 편지를 배달하세요."},
+    "fr": {"title":"Le courrier du polatouche","description":"Traverse les arbres creux et profite des courants chauds pour livrer le courrier dans le cercle rouge."},
+    "de": {"title":"Flughörnchenpost","description":"Flieg durch hohle Bäume und nutze den Aufwind, um die Post durch den roten Ring zu bringen."},
+    "es": {"title":"Correo de la ardilla voladora","description":"Cruza troncos huecos y aprovecha las corrientes cálidas para llevar el correo al aro rojo."},
+    "pt-BR": {"title":"Correio do esquilo-voador","description":"Atravesse troncos ocos e aproveite as correntes de ar quente para levar a carta ao aro vermelho."}
+  },
+  color: "#fef4e0"
+}
+);
+// 第十八辑结束

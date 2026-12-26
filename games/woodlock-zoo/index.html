@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="woodlock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="woodlock.title">榫卯动物园</title>
+<script src="../../game-loader.js?v=2" data-random-start data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q4 4 0 8m3-11q6 7 0 14"/></symbol>
+ <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 6 6m0-6-6 6"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4.6 7-4 6 .1-.5 2-3 1.9-3 4.2m0 3.3v.1" stroke-width="2.3"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 .8 5-2.8 10-.8v15q-5-2-10 .3Q7 18 2 20ZM12 6v14M5.5 9h3m7 0h3"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5m-18 0 9 5"/><path fill="currentColor" d="m12 12-9-5v10l9 5z" opacity=".4"/></symbol>
+ <symbol id="i-peel" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M7 7.5C-1 10 0 16 10 16.5c11 .8 16-6 7-9M13 13l-3 3.5 3 3.5M12 4v6"/></symbol>
+ <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 11a8.3 8.3 0 1 0 3-5L4 9M4 3v6h6"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h10c8 0 9 10 1 10h-5M9.5 4 4 10l5.5 5.5"/></symbol>
+ <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 16c0-3-4-4-3.5-8 1-7 12-7 13 0 .5 4-3.5 5-3.5 8ZM9 19h6m-5 3h4M10 10l2 2 2-2m-2 2v4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5L22 10l-5 5 1 7-6-3.4L5.5 22 7 15 2 10l7-1.5Z"/></symbol>
+ <symbol id="i-tick" viewBox="0 0 24 24"><path d="m4 12 5 6L20 6" stroke-width="3"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-paw" viewBox="0 0 30 31">
+ <g stroke="#804d36" stroke-width="1.3">
+ <path fill="#dd9653" d="M2 7l16-5 10 5-3 18-15 4-9-5Z"/><path fill="#ffdb96" d="M2 7l16-5 10 5-15 5Z"/>
+ <path fill="#efae69" d="m13 12-3 17-9-5L2 7Z"/>
+ <g fill="#fff2cb" transform="translate(19 18) rotate(-12)"><path d="M0-1C3-1 7 5 2 5H-2c-5 0 0-6 2-6Z"/><ellipse cx="-3.4" cy="-3" rx="1.2" ry="1.7"/><ellipse cx=".4" cy="-4" rx="1.3" ry="1.8"/><ellipse cx="4.1" cy="-2.8" rx="1.2" ry="1.7"/></g></g>
+ </symbol>
+</svg>
+<main>
+  <header>
+    <a href="../../games.html" class="home" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-left"/></svg><span data-i18n="common.back"></span></a>
+    <div class="brand"><svg><use href="#i-paw"/></svg><b data-i18n="woodlock.title"></b></div>
+    <nav>
+      <button id="book" data-i18n-label="woodlock.book" data-i18n-title="woodlock.book"><svg><use href="#i-book"/></svg><span data-i18n="woodlock.book"></span></button>
+      <button id="sound"><svg><use href="#i-sound"/></svg></button>
+      <button id="help" data-i18n-label="woodlock.help" data-i18n-title="woodlock.help"><svg><use href="#i-help"/></svg></button>
+    </nav>
+  </header>
+  <section id="workbench">
+    <div class="objective">
+      <button id="chapter"><b id="number"></b><span> / 20</span><i></i></button>
+      <h1 id="goal"></h1>
+      <div class="score"><span id="moves"></span><b><svg><use href="#i-star"/></svg><span id="par"></span></b></div>
+    </div>
+    <div id="studio">
+      <div id="picture">
+        <canvas id="toy" tabindex="0" data-i18n-label="woodlock.view"></canvas>
+        <div id="direction" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M5 17h49M42 5l15 12-15 12" stroke-width="9" stroke="#fffbec"/><path d="M5 17h49M42 5l15 12-15 12" stroke-width="5"/></svg></div>
+        <div id="burst"></div>
+      </div>
+      <div class="view-tools">
+        <span class="rotate"><svg><use href="#i-orbit"/></svg><span data-i18n="woodlock.rotate"></span></span>
+        <button id="recenter" data-i18n-label="woodlock.recenter" data-i18n-title="woodlock.recenter"><svg><use href="#i-home"/></svg></button>
+        <button id="cut" aria-pressed="false"><svg><use href="#i-peel"/></svg><span data-i18n="woodlock.cut"></span></button>
+      </div>
+    </div>
+    <section id="controls">
+      <div class="note"><svg><use href="#i-pin"/></svg><span id="tip" role="status"></span></div>
+      <div id="tracks"></div>
+      <div id="actions">
+        <button id="restart"><svg><use href="#i-restart"/></svg><span data-i18n="woodlock.restart"></span></button>
+        <button id="undo"><svg><use href="#i-undo"/></svg><span data-i18n="woodlock.undo"></span></button>
+        <button id="hint"><svg><use href="#i-lamp"/></svg><span data-i18n="woodlock.hint"></span></button>
+      </div>
+    </section>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+ <div class="dialogTop"><h2 id="heading"></h2><button id="close" data-i18n-label="woodlock.close" data-i18n-title="woodlock.close"><svg><use href="#i-close"/></svg></button></div>
+ <div id="body"></div>
+ <a class="exit" data-i18n="common.back" href="../../games.html"></a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="locks.js"></script>
+<script src="carver.js"></script>
+<script src="toys.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

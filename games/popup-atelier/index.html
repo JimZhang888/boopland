@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="popup-atelier">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="popup-atelier.title">立体书工坊</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="atelier.css">
+<div id="app">
+  <header class="topbar">
+    <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <i data-icon="back"></i><span data-i18n="common.back">返回大厅</span>
+    </a>
+    <h1><i data-icon="book"></i><span data-i18n="popup-atelier.title">立体书工坊</span></h1>
+    <nav>
+      <button id="levels" data-key="levels"><i data-icon="grid"></i><span data-i18n="popup-atelier.levels"></span></button>
+      <button id="album" data-key="album"><i data-icon="album"></i><span data-i18n="popup-atelier.album"></span></button>
+      <button id="help" data-key="help"><i data-icon="help"></i></button>
+      <button id="sound"></button>
+    </nav>
+  </header>
+  <main>
+    <section id="caption">
+      <button id="chapter" data-key="levels"><b></b><span></span><i data-icon="down"></i><small id="steps"></small></button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+    <div id="scene">
+      <canvas tabindex="0" id="book" data-i18n-label="popup-atelier.board"></canvas>
+      <button id="view" data-key="view"><i data-icon="view"></i></button>
+    </div>
+    <aside>
+      <div class="tray-head"><strong id="trayName"></strong><output id="count"></output></div>
+      <div id="pieces"></div>
+      <div id="tools">
+        <button id="flip"><i></i><span></span></button>
+        <button id="clip" data-key="clip"><i data-icon="clip"></i><span data-i18n="popup-atelier.clip"></span></button>
+        <button id="remove" data-key="remove"><i data-icon="remove"></i></button>
+        <button id="undo" data-key="undo"><i data-icon="undo"></i></button>
+        <button id="reset" data-key="reset"><i data-icon="reset"></i></button>
+        <button id="hint" data-key="hint"><i data-icon="hint"></i></button>
+        <button id="paper" data-key="paper"><i data-icon="paper"></i></button>
+      </div>
+      <button id="free" data-key="free"><i data-icon="pen"></i><span></span></button>
+    </aside>
+    <footer>
+      <div id="scrub">
+        <i data-icon="book"></i>
+        <input id="slider" type="range" min="0" max="1000" step="1" value="0" data-i18n-label="popup-atelier.scrub">
+        <output id="angle" for="slider">180°</output>
+      </div>
+      <button class="primary" id="try"><i></i><span></span></button>
+    </footer>
+  </main>
+</div>
+<dialog aria-labelledby="modalTitle">
+  <div id="modalHead"><h2 id="modalTitle"></h2><button id="dismiss" data-key="close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="lang.js"></script>
+<script src="fold.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="book.js"></script>
+<script src="atelier.js"></script>
+</body>
+</html>

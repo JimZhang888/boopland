@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="glider-mail">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="title">鼯鼠送信</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./style.css">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+  <symbol id="i-silent" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9q.6-2.3 3-2.3c4 0 4.2 4.2 1 5.5q-1 .5-1 1.7M12 17h.1"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M2 10l20-7-7 18-4-7-9-4ZM11 14 22 3M10 14l-3 6"/></symbol>
+  <symbol id="i-dive" viewBox="0 0 24 24"><path d="M4 6l8 6 8-6M4 13l8 6 8-6"/></symbol>
+  <symbol id="i-letter" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff3d3"/><path d="m3 6 9 7 9-7"/><circle cx="12" cy="13" r="2.6" fill="#d45a3c" stroke="none"/></symbol>
+  <symbol id="i-parcel" viewBox="0 0 24 24"><path d="m2 6 10-4 10 4v12l-10 4-10-4Z" fill="#edbc71"/><path d="M2 6l10 5 10-5m-10 5v11M7 4l10 5v5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3l15 4-15 6"/></symbol>
+  <symbol id="i-race" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 6V2M9 2h6m-3 12 4-4m2-2 2-2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M6 18Q0 5 21 3Q21 23 6 18ZM3 22l12-12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+</svg>
+<main>
+  <header>
+    <a class="nav back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+    <button class="nav" id="routes" data-i18n-label="routes" data-i18n-title="routes"><svg><use href="#i-map"/></svg><span id="routeNo"></span><span id="routeName"></span><span class="down">⌄</span></button>
+    <div class="space"></div>
+    <button class="nav" id="mode"><svg><use href="#i-leaf"/></svg><span></span></button>
+    <button class="nav" id="audio"><svg><use href="#i-sound"/></svg></button>
+    <button class="nav" id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#i-help"/></svg></button>
+    <button class="nav" id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#i-pause"/></svg></button>
+  </header>
+  <section id="stage">
+    <canvas id="world" role="img" data-i18n-label="objective"></canvas>
+    <div id="hud">
+      <div class="bag"><svg><use href="#i-letter"/></svg><span id="cargo"></span></div>
+      <div id="track"><div id="bar"></div><div id="posts"></div></div>
+      <span id="distance"></span>
+      <div id="score" data-i18n-title="stamps"><canvas width="60" height="60"></canvas><span id="stamps"></span></div>
+      <output id="clock" hidden></output><span id="split" hidden></span>
+    </div>
+    <div id="instruments">
+      <div id="alt" data-i18n-title="height">
+        <strong id="height"></strong>
+        <div id="rail"><div id="band"></div><i></i></div>
+        <small id="speed"></small>
+      </div>
+      <div id="advice" role="status" aria-live="polite"></div>
+    </div>
+    <div id="launch">
+      <div id="summary"><b id="name"></b><span id="tip"></span></div>
+      <button class="accent" id="go"><svg><use href="#i-start"/></svg><span data-i18n="start"></span></button>
+    </div>
+    <div id="controls">
+      <div id="turn">
+        <button class="pad" id="left" data-i18n-label="left"><svg><use href="#i-back"/></svg></button>
+        <button class="pad" id="right" data-i18n-label="right"><svg><use href="#i-back"/></svg></button>
+      </div>
+      <button id="dive" class="pad" data-i18n-label="dive"><svg><use href="#i-dive"/></svg><span data-i18n="dive"></span></button>
+    </div>
+    <div id="veil" hidden>
+      <article id="panel" role="dialog" aria-labelledby="headline">
+        <button class="nav" id="close" data-i18n-label="close"><svg><use href="#i-close"/></svg></button>
+        <h1 id="headline"></h1>
+        <div id="content"></div>
+        <div id="actions"></div>
+      </article>
+    </div>
+  </section>
+</main>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./flight.js"></script>
+<script src="./art.js"></script>
+<script src="./view.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>

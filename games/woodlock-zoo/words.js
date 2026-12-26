@@ -1,0 +1,73 @@
+(() => {
+  'use strict';
+  const locale=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const rows={
+    inProgress:'可续玩|Resume|つづきから|이어하기|Reprendre|Fortsetzen|Continuar|Continuar',
+    title:'榫卯动物园|Woodlock Zoo|木組み動物園|나무 동물원|Zoo en bois|Holztierpark|Zoo de madera|Zoo de madeira',
+    book:'木雕图鉴|Collection|木彫り図鑑|동물 도감|Collection|Sammlung|Colección|Coleção',
+    soundOn:'打开音效|Turn sound on|効果音をオン|효과음 켜기|Activer le son|Ton an|Activar sonido|Ativar sons',
+    soundOff:'关闭音效|Mute|効果音をオフ|효과음 끄기|Couper le son|Ton aus|Silenciar|Silenciar',
+    help:'怎么玩|How to play|遊び方|게임 방법|Règles|Spielanleitung|Cómo jugar|Como jogar',
+    rotate:'拖动空白处旋转|Drag outside to rotate|余白で回転|빈 곳을 끌어 회전|Glissez à côté pour tourner|Zum Drehen daneben ziehen|Arrastra fuera para girar|Arraste fora para girar',
+    recenter:'视角复位|Reset view|視点を戻す|시점 초기화|Vue initiale|Ansicht zurücksetzen|Restaurar vista|Redefinir vista',
+    cut:'剖视|Cutaway|断面|단면|Coupe|Schnitt|Interior|Interior',
+    view:'木雕，可拖动或用键盘操作|Wooden toy. Drag or use the keyboard.|木彫り。ドラッグまたはキーで操作|나무 조각. 드래그 또는 키보드로 조작|Sculpture à manipuler à la souris ou au clavier|Holzfigur zum Ziehen oder per Tastatur|Figura de madera. Arrastra o usa el teclado.|Brinquedo de madeira. Arraste ou use o teclado.',
+    restart:'重来|Reset|やり直す|다시|Refaire|Neustart|Reiniciar|Reiniciar',
+    undo:'撤销|Undo|戻す|무르기|Annuler|Zurück|Deshacer|Desfazer',
+    hint:'提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica',
+    close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+    a0:'木兔|Rabbit|ウサギ|토끼|Lapin|Hase|Conejo|Coelho',
+    a1:'小象|Elephant|ゾウ|코끼리|Éléphant|Elefant|Elefante|Elefante',
+    a2:'雏鸟|Chick|ヒヨコ|병아리|Poussin|Küken|Pollito|Pintinho',
+    a3:'小鲸|Whale|クジラ|고래|Baleine|Wal|Ballena|Baleia',
+    goal0:'竖起兔耳|Raise the ears|耳を立てよう|토끼 귀 세우기|Dresse ses oreilles|Ohren hoch|Alza las orejas|Erga as orelhas',
+    goal1:'卷起象鼻|Curl the trunk|鼻を巻こう|코끼리 코 말기|Enroule sa trompe|Rüssel hoch|Riza la trompa|Curve a tromba',
+    goal2:'展开鸟翼|Spread the wings|羽を広げよう|날개 펼치기|Déploie ses ailes|Flügel auf|Abre las alas|Abra as asas',
+    goal3:'摆动鲸尾|Flip the tail|尾を振ろう|꼬리 흔들기|Bats de la queue|Flosse hoch|Agita la cola|Mexa a cauda',
+    r0:'星栓|Star|星の棒|별 막대|Étoile|Stern|Estrella|Estrela',
+    r1:'右柱|Right|右の柱|오른쪽|Droite|Rechts|Derecha|Direita',
+    r2:'叶扣|Leaf|葉のピン|잎 핀|Feuille|Blatt|Hoja|Folha',
+    r3:'背栓|Back|背の棒|뒤 막대|Dos|Rücken|Dorso|Costas',
+    r4:'左柱|Left|左の柱|왼쪽|Gauche|Links|Izquierda|Esquerda',
+    r5:'鼻销|Nose|鼻ピン|코 핀|Nez|Nase|Nariz|Nariz',
+    earL:'左耳|L. ear|左耳|왼쪽 귀|Oreille G.|Ohr L|Oreja izq.|Orelha E',
+    earR:'右耳|R. ear|右耳|오른쪽 귀|Oreille D.|Ohr R|Oreja der.|Orelha D',
+    trunk:'象鼻|Trunk|鼻|코|Trompe|Rüssel|Trompa|Tromba',
+    wing:'紫翼|Wing|紫の羽|보라 날개|Aile|Flügel|Ala|Asa',
+    tail:'尾销|Tail|尾のピン|꼬리|Queue|Flosse|Cola|Cauda',
+    first:'把红色星栓向右推半格|Slide the red star one notch right.|赤い星を右へ半マス|빨간 별을 오른쪽으로 한 칸 밀어요|Pousse l’étoile rouge d’un cran à droite.|Roten Stern eine Kerbe nach rechts.|Mueve la estrella roja un punto a la derecha.|Mova a estrela vermelha uma marca à direita.',
+    returnOne:'推过头了，把星栓拉回中间|Too far. Bring the star back to the middle.|行き過ぎ。星を真ん中に戻そう|별을 가운데로 되돌리세요|Trop loin. Ramène l’étoile au centre.|Zu weit. Schiebe den Stern zurück zur Mitte.|Devuelve la estrella al centro.|Volte a estrela ao centro.',
+    lift:'向上拉兔耳，让彩珠落进金圈|Pull the ears up to match the gold rings.|両耳を上に引き、金の輪に合わせよう|귀를 당겨 구슬을 금색 고리에 맞춰요|Lève les oreilles pour viser les anneaux dorés.|Ziehe die Ohren hoch bis zum Goldring.|Sube las orejas hasta los aros dorados.|Puxe as orelhas até os aros dourados.',
+    adjust:'拖木件或彩珠，对准所有金圈|Slide the wood or beads to line up all gold rings.|木片か玉を動かして金の輪に合わせよう|나무나 구슬을 끌어 금색 고리에 맞춰요|Glisse les pièces ou les perles vers les anneaux dorés.|Holz oder Perlen in alle Goldringe schieben.|Lleva las piezas o las cuentas a los aros dorados.|Mova as peças ou contas até os aros dourados.',
+    depth:'沿前后拉动木销，也可以拖彩珠|Slide pins in depth, or drag the beads.|ピンを手前や奥へ。玉でも動かせるよ|핀을 앞뒤로 밀거나 구슬을 끌어요|Pousse ou tire les chevilles, ou glisse les perles.|Zapfen vor und zurück oder Perlen bewegen.|Mueve los pasadores en profundidad o las cuentas.|Mova os pinos para dentro ou fora, ou as contas.',
+    detour:'已对准的木件也可以先让位|Even a matching piece may need to move.|合った木片も一度ずらしてみよう|맞춘 조각도 옮겨 길을 내 보세요|Même une pièce en place peut devoir bouger.|Auch passende Teile können im Weg sein.|A veces debes mover una pieza ya alineada.|Às vezes é preciso mover uma peça já alinhada.',
+    inside:'剖视能看清互相咬合的榫齿|Use Cutaway to see interlocking teeth.|断面でかみ合わせを見よう|단면에서 맞물린 홈을 살펴보세요|La coupe révèle les encoches imbriquées.|Im Schnitt siehst du die Verzahnung.|Mira el interior para ver los encajes.|Veja os encaixes por dentro.',
+    blocked:'{name}挡住了，先挪开它|Blocked by {name}. Move it first.|{name}が引っかかっているよ|{name}에 막혔어요. 먼저 옮겨 보세요|{name} bloque le passage.|{name} versperrt den Weg.|{name} bloquea el paso.|{name} bloqueia a passagem.',
+    suggest:'把{piece}移到第 {n} 格（绿色标记）|Move {piece} to slot {n} in green.|{piece}を緑の印（{n}番目）へ|{piece} 조각을 초록 표시 {n}번으로 이동|Place {piece} sur le repère vert nº {n}.|{piece} auf die grüne Marke {n} schieben.|Mueve {piece} a la marca verde {n}.|Mova {piece} até a marca verde {n}.',
+    align:'{piece}，第 {n} 格，目标第 {goal} 格|{piece}, slot {n}, target {goal}|{piece}、位置{n}、目標{goal}|{piece}, 현재 {n}칸, 목표 {goal}칸|{piece}, cran {n}, objectif {goal}|{piece}, Position {n}, Ziel {goal}|{piece}, posición {n}, meta {goal}|{piece}, posição {n}, alvo {goal}',
+    moves:'{n} 步|Moves {n}|{n} 手|{n} 수|Coups {n}|Züge {n}|Pasos {n}|Jogadas {n}',
+    best:'最佳 {n} 步|Best {n}|最少 {n} 手|최고 {n} 수|Record {n}|Rekord {n}|Récord {n}|Recorde {n}',
+    par:'最少 {n} 步|Minimum {n}|最短 {n} 手|최소 {n} 수|Minimum {n}|Minimum {n}|Mínimo {n}|Mínimo {n}',
+    open:'解榫|Unlock|外す|풀기|Libérer|Öffnen|Soltar|Soltar',
+    reverse:'反向装回|Reassemble|組み直す|다시 조립|Remonter|Einbauen|Rearmar|Remontar',
+    locked:'木件归位|Fitted together|ぴったり完成|조립 완료|Bien assemblé|Eingepasst|Bien encajado|Encaixe perfeito',
+    wake:'{name}醒啦！|{name} is awake!|{name}が起きた！|{name} 깨어났어요!|{name} se réveille !|{name} ist wach!|¡{name} despierta!|{name} acordou!',
+    perfect:'步步刚好|Fewest moves!|最短手数！|최소 수 달성!|Minimum atteint !|Perfekt gelöst!|¡Mínimo de pasos!|Mínimo de jogadas!',
+    again:'再玩一次|Replay|もう一度|다시 하기|Rejouer|Nochmal|Repetir|Repetir',
+    next:'下一关|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima',
+    level:'第 {n} 关|Level {n}|第 {n} 問|{n}단계|Niveau {n}|Stufe {n}|Nivel {n}|Fase {n}',
+    filled:'已收集 {n} / 20|Collected {n} / 20|集めた数 {n} / 20|수집 {n} / 20|Collection {n} / 20|Gesammelt {n} / 20|Colección {n} / 20|Coleção {n} / 20',
+    preview:'点亮木雕后，轻触它可重看动作|Tap a collected animal to see it move again.|集めた動物を押すともう一度動くよ|모은 동물을 누르면 다시 움직여요|Touche un animal débloqué pour le revoir bouger.|Tippe gesammelte Tiere an, um sie zu bewegen.|Toca un animal reunido para verlo moverse.|Toque num animal coletado para vê-lo em ação.',
+    guide1:'沿木件的方向拖动，松手吸附。一道刻度是半格。也能直接点刻度或拉动彩珠。|Drag along a piece and release to snap. One notch is half a step. You can also tap a notch or drag a bead.|木片を溝に沿って引き、離すと固定。刻みは半マス。目盛りを押すか玉を動かしても遊べます。|조각을 홈을 따라 끈 뒤 놓으세요. 한 눈금은 반 칸입니다. 눈금을 누르거나 구슬을 끌어도 됩니다.|Fais glisser chaque pièce dans sa rainure. Un cran vaut un demi-pas. Tu peux aussi toucher un cran ou tirer la perle.|Ziehe Teile entlang der Nut. Jede Kerbe ist ein halber Schritt. Du kannst auch auf Kerben tippen oder Perlen ziehen.|Arrastra cada pieza por su ranura. Cada muesca es medio paso. También puedes tocar una muesca o mover la cuenta.|Arraste a peça pela ranhura. Cada marca vale meio passo. Também pode tocar na marca ou arrastar a conta.',
+    guide2:'所有彩珠都进入金圈就过关。星星标出最少步数，一次连续滑动算一步。|Match every bead to its gold ring. The star shows the fewest moves. One full slide counts as one move.|玉を全部金の輪に合わせると完成。星は最短手数。続けて滑らせると一手です。|모든 구슬을 금색 고리에 맞추세요. 별은 최소 이동 수입니다. 한 번에 쭉 밀면 한 수예요.|Place toutes les perles dans les anneaux. L’étoile indique le minimum. Un seul glissement compte pour un coup.|Bringe alle Perlen in ihre Goldringe. Der Stern zeigt die Mindestzahl an Zügen. Jedes durchgehende Schieben zählt einmal.|Coloca todas las cuentas en sus aros. La estrella marca el mínimo de pasos. Cada deslizamiento cuenta como uno.|Ponha todas as contas nos aros. A estrela indica o mínimo de jogadas. Cada movimento contínuo conta uma vez.',
+    guide3:'拖动空白处旋转木雕。卡住时挡路的木件会变红，切到剖视可检查榫槽。图鉴里可选关或反向装回。|Drag outside to rotate. Blockers flash red. Inspect the notches in Cutaway. Pick a level or reverse it in Collection.|余白で回転。邪魔な木片は赤くなります。断面で溝を確認。図鑑で問題や組み直しを選べます。|여백을 끌어 회전하세요. 막는 조각은 빨갛게 보입니다. 단면에서 홈을 보고 도감에서 단계나 조립을 선택하세요.|Glisse à côté pour tourner. L’obstacle rougit. Vérifie les encoches en coupe. Choisis un niveau ou le remontage dans la collection.|Zum Drehen daneben ziehen. Blockaden leuchten rot. Prüfe die Nuten im Schnitt. In der Sammlung kannst du Stufen wählen oder umkehren.|Arrastra fuera para girar. El obstáculo parpadea en rojo. Mira las ranuras por dentro. Elige nivel o rearma en la colección.|Arraste fora para girar. O bloqueio fica vermelho. Confira as ranhuras por dentro. Escolha a fase ou a montagem na coleção.',
+    keys:'数字键选木件，← → 移一档，A / D 转动，X 剖视，Z 撤销。|Number keys select. ← → slide. A / D rotate. X cutaway. Z undo.|数字で選択、← → で移動、A / D で回転、X で断面、Z で戻す。|숫자로 선택, ← → 이동, A / D 회전, X 단면, Z 무르기.|Chiffres pour choisir, ← → pour glisser, A / D pour tourner, X pour la coupe, Z pour annuler.|Ziffern wählen, ← → schieben, A / D drehen, X Schnitt, Z zurück.|Números para elegir, ← → mover, A / D girar, X interior, Z deshacer.|Números para escolher, ← → mover, A / D girar, X interior, Z desfazer.',
+    session:'进度仅本次有效|This session only|今回のみ保存|이번 플레이만 저장|Session en cours|Nur diese Sitzung|Solo esta sesión|Só nesta sessão'
+  };
+  const words=Object.fromEntries(locale.map(code=>[code,{}]));
+  for(const [id,line] of Object.entries(rows)){
+    const values=line.split('|');
+    locale.forEach((code,index)=>words[code][id]=values[index]);
+  }
+  BooplandI18n.register('woodlock',words);
+})();

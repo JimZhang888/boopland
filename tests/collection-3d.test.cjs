@@ -315,18 +315,22 @@ test('Pocket Islet • one solution per campaign using only guaranteed tiles', (
 
 test('Tiny Wrecker • repeat successful collapses with the real settling rule', () => {
   const [g,levels]=load('tiny-wreck','physics levels','[WreckPhysics,WreckPlans]');
-  const routes=[[0],[1],[1],[0,3,2],[0,1,5],[0,2],[1],[2,3],[0,2],[3],[1],[0],[1],[0,1,7],[1,7],[1],[0,1],[1,0,9]];
-  assert.equal(routes.length,levels.length);
-  for(const [i,ids] of routes.entries()) {
+  // Preserve the original solutions alongside the current campaign's guided routes.
+  const original=[[0],[1],[1],[0,3,2],[0,1,5],[0,2],[1],[2,3],[0,2],[3],[1],[0],[1],[0,1,7],[1,7],[1],[0,1],[1,0,9]];
+  assert(levels.length >= 72);
+  function verify(i,ids) {
     const level=levels[i], w=g.world(level);
-    for (const id of ids) {
-      assert(g.pull(w,id));
+    assert(ids.length > 0 && ids.length <= level.moves, 'route '+(i+1));
+    for (const move of level.batch ? [ids] : ids) {
+      assert(level.batch ? g.cut(w,move) : g.pull(w,move), 'move '+(i+1));
       let k=0;
       while (!g.step(w)) assert(++k<1000);
     }
     assert(!w.broken && w.turn<=level.moves);
     assert.equal(g.result(w,level),'won','clock '+(i+1));
   }
+  original.forEach((ids,i)=>verify(i,ids));
+  levels.forEach((level,i)=>verify(i,level.path));
 });
 
 test('Toy Crane Co. • moving receivers allow a short reaction time after the cue', () => {

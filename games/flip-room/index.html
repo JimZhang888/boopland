@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="flip-room">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">翻屋找鱼干</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="room.css">
+  <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12h17"/></symbol>
+      <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+      <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="how" viewBox="0 0 24 24"><path d="M12 14v-1c0-2 4-2 3-5s-6-2-6 1M12 17v.5"/><circle cx="12" cy="12" r="10"/></symbol>
+      <symbol id="levels" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12C7 2 17 2 22 12 17 21 7 21 2 12Z"/><circle cx="12" cy="12" r="4"/><circle cx="11" cy="11" r=".8"/></symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 5M4 10c16-6 18 4 16 9q-2-6-10-5"/></symbol>
+      <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9A8.7 8.7 0 1 1 4 16"/></symbol>
+      <symbol id="bulb" viewBox="0 0 24 24"><path d="M10 21h4M9 18q0-3-2-5a6 6 0 1 1 10 0q-2 2-2 5zM3 4l1 1m16 0 1-1M2 11h1m18 0h1"/></symbol>
+      <symbol id="arrow" viewBox="0 0 32 32"><path d="M6 16Q5 15 7 13L15 5Q16 4 18 6L26 14Q28 17 25 17H20L19 26H13L12 17L6 16Z" fill="currentColor" stroke-width="2"/></symbol>
+      <symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor" stroke="none"><ellipse cx="5.5" cy="13" rx="3.2" ry="4.1" transform="rotate(-23 5.5 13)"/><ellipse cx="12" cy="7" rx="3.1" ry="4.5"/><ellipse cx="20" cy="7" rx="3.1" ry="4.5"/><ellipse cx="26.5" cy="13" rx="3.2" ry="4.1" transform="rotate(23 26.5 13)"/><path d="M8 20Q16 6 24 20C31 30 22 29 16 27 10 29 2 30 8 20"/></g></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#efb04f" stroke="#ab682e"/></symbol>
+    </defs>
+  </svg>
+  <div class="shell">
+    <header>
+      <a class="nav" href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+      <h1><canvas id="logo" width="180" height="128" aria-hidden="true"></canvas><span data-i18n="title"></span></h1>
+      <div class="options">
+        <button id="audio"><svg><use href="#sound"/></svg></button>
+        <button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#how"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <div id="stats">
+        <button id="select" data-i18n-label="select" data-i18n-title="select">
+          <svg><use href="#levels"/></svg><span id="level"></span><small>/ 20</small>
+        </button>
+        <div><small data-i18n="flips"></small><strong id="steps"></strong></div>
+        <div><small data-i18n="par"></small><strong id="par"></strong></div>
+      </div>
+      <div class="stage">
+        <canvas id="box" role="img" data-i18n-label="board"></canvas>
+        <button id="look" data-i18n-label="look" data-i18n-title="look"><svg><use href="#eye"/></svg></button>
+        <div id="collected" hidden><canvas id="mini" width="180" height="128"></canvas><span></span></div>
+      </div>
+      <div id="message" role="status"></div>
+      <section class="panel">
+        <div class="pad">
+          <button data-move="U" data-i18n-label="U"><svg><use href="#arrow"/></svg></button>
+          <button data-move="L" data-i18n-label="L"><svg><use href="#arrow"/></svg></button>
+          <button data-move="R" data-i18n-label="R"><svg><use href="#arrow"/></svg></button>
+          <button data-move="D" data-i18n-label="D"><svg><use href="#arrow"/></svg></button>
+          <button data-move="G" aria-pressed="false"><svg><use href="#paw"/></svg><span></span></button>
+        </div>
+        <div class="tools">
+          <button id="revert"><svg><use href="#undo"/></svg><span data-i18n="undo"></span></button>
+          <button id="reset"><svg><use href="#restart"/></svg><span data-i18n="reset"></span></button>
+          <button id="hint"><svg><use href="#bulb"/></svg><span data-i18n="hint"></span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog aria-labelledby="caption">
+    <div class="head"><h2 id="caption"></h2><button id="dismiss" data-i18n-label="close"><svg><use href="#close"/></svg></button></div>
+    <div id="sheet"></div>
+    <a class="nav" href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="room.js"></script>
+  <script src="levels.js"></script>
+  <script src="paint.js"></script>
+  <script src="view.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

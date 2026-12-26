@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tree-train">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="tree-train.title">树屋小火车</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="tree.css">
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12h17"/></symbol>
+    <symbol id="levels" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13-1q4 4 0 8m3-11q6 7 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13 0 6 6m0-6-6 6"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 9c0-5 8-5 8 0 0 3-4 2-4 5m0 3v.5"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10c9 0 9 10 0 10h-2"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .8 7M4 4v6h6"/></symbol>
+    <symbol id="hint" viewBox="0 0 24 24"><path d="M9 16C9 13 5 13 5 8a7 7 0 0 1 14 0c0 5-4 5-4 8zm1 3h4m-3 3h2M12 16v-5l-2-2m2 2 2-2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m13 4 8 8-8 8M21 12H3"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M11 7c-12 0-12 10 1 10s13-9 4-10l3-3m-3 3 3 4M12 3v3m0 6v3m0 4v2"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.55 7.1.8-5.24 5 .98 7-5.84-3.6-6.27 3.43 1.17-7.12L2 9l7-1Z" fill="currentColor"/></symbol>
+    <symbol id="train" viewBox="0 0 32 24"><path d="M3 16V5h11v5h6V4h4v6q5 0 5 6H3zM2 4h13m3-1h8M7 8h3v3H7z"/><circle cx="8" cy="19" r="3"/><circle cx="17" cy="19" r="3"/><circle cx="25" cy="19" r="3"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3h16v12H4"/><path d="M5 4h5v5H5zm10 0h5v5h-5zm-5 5h5v5h-5z" fill="currentColor" stroke-width=".4"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L21 5" stroke-width="3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+      <h1 data-i18n="tree-train.title">树屋小火车</h1>
+      <div class="tools">
+        <button id="audio"></button>
+        <button id="manual" data-i18n-label="tree-train.help" data-i18n-title="tree-train.help"><svg><use href="#help"/></svg></button>
+      </div>
+    </header>
+    <section id="stage">
+      <canvas id="game" data-i18n-label="tree-train.view"></canvas>
+      <div id="puff" hidden><i></i><i></i><i></i></div>
+      <div class="orbit">
+        <button id="viewLeft" data-i18n-label="tree-train.orbitLeft" data-i18n-title="tree-train.orbitLeft"><svg class="flip"><use href="#orbit"/></svg></button>
+        <button id="center" data-i18n="tree-train.center"></button>
+        <button id="viewRight" data-i18n-label="tree-train.orbitRight" data-i18n-title="tree-train.orbitRight"><svg><use href="#orbit"/></svg></button>
+      </div>
+    </section>
+    <section class="ticket">
+      <div class="manifest">
+        <div class="route">
+          <button id="select" data-i18n-label="tree-train.levels" data-i18n-title="tree-train.levels"><svg><use href="#levels"/></svg><span id="level"></span></button>
+          <div class="score"><span id="moves"></span><span id="target"></span></div>
+        </div>
+        <div class="goal">
+          <b data-i18n="tree-train.goal"></b>
+          <div id="jobs"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p id="signal" role="status"></p>
+        <div id="rings"></div>
+        <div class="switch">
+          <button class="turn" id="left" data-i18n-label="tree-train.left" data-i18n-title="tree-train.left"><svg class="flip"><use href="#arrow"/></svg></button>
+          <div id="teeth"></div>
+          <button class="turn" id="right" data-i18n-label="tree-train.right" data-i18n-title="tree-train.right"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <div class="controls">
+          <button id="rewind" data-i18n-label="tree-train.undo" data-i18n-title="tree-train.undo"><svg><use href="#undo"/></svg><small data-i18n="tree-train.undo"></small></button>
+          <button id="depart" class="primary"><svg><use href="#train"/></svg><span></span></button>
+          <button id="tip" data-i18n-label="tree-train.hint" data-i18n-title="tree-train.hint"><svg><use href="#hint"/></svg><small data-i18n="tree-train.hint"></small></button>
+          <button id="restart" data-i18n-label="tree-train.retry" data-i18n-title="tree-train.retry"><svg><use href="#retry"/></svg><small data-i18n="tree-train.retry"></small></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <button id="closeBtn" data-i18n-label="tree-train.close"><svg><use href="#close"/></svg></button>
+    <h2 id="heading"></h2>
+    <section id="pages"></section>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="levels.js"></script>
+  <script src="rail.js"></script>
+  <script src="view.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

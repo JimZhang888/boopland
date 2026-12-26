@@ -1,0 +1,80 @@
+(function(){
+  'use strict';
+  const words={
+    title:'隧道滑板猫|Tunnel Skater Cat|トンネルスケート猫|터널 보드냥|Chat sur roulettes|Tunnelkater|Gato sobre ruedas|Gato no túnel',
+    courses:'选关|Tracks|コース|코스|Pistes|Strecken|Pistas|Pistas',
+    help:'玩法|How to play|遊び方|게임 방법|Comment jouer|Spielhilfe|Cómo jugar|Como jogar',
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausar',
+    retry:'重来|Retry|やり直す|다시 도전|Réessayer|Neustart|Reintentar|Reiniciar',
+    close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+    resume:'继续|Resume|続ける|계속|Reprendre|Weiter|Continuar|Continuar',
+    start:'出发|Start|スタート|출발|Départ|Start|Salir|Partir',
+    left:'向左绕壁|Roll left|左回り|왼쪽으로|Virer à gauche|Links rollen|Girar a la izquierda|Virar à esquerda',
+    right:'向右绕壁|Roll right|右回り|오른쪽으로|Virer à droite|Rechts rollen|Girar a la derecha|Virar à direita',
+    play:'拖动绕壁，点按跃到对面|Drag to steer, tap to flip across|ドラッグで移動、タップで反対へ|드래그로 이동, 탭해서 반대편으로|Glissez pour tourner, touchez pour sauter|Ziehen zum Lenken, Tippen zum Springen|Arrastra para girar y toca para saltar|Arraste para virar e toque para saltar',
+    off:'关闭音效|Mute|消音|소리 끄기|Couper le son|Ton aus|Silenciar|Silenciar',
+    on:'开启音效|Enable sound|音を出す|소리 켜기|Activer le son|Ton an|Activar sonido|Ativar som',
+    steer:'按住绕壁|Hold to turn|長押しで移動|길게 눌러 회전|Maintenir pour virer|Halten zum Lenken|Mantén para girar|Segure para virar',
+    flip:'蹬墙|Flip|ジャンプ|점프|Saut|Sprung|Salta|Pular',
+    key:'空格|Space|スペース|스페이스|Espace|Leertaste|Espacio|Espaço',
+    touch:'点按管壁|Tap tube|タップ|터널을 탭|Touchez la piste|Tippen|Toca el túnel|Toque no túnel',
+    best:'最佳|Best|ベスト|최고|Record|Bestzeit|Récord|Recorde',
+    rival:'挑战最佳影子|Race your best run|ベスト記録と対戦|최고 기록과 대결|Affronter son record|Gegen Bestzeit fahren|Competir con tu sombra|Correr contra seu recorde',
+    newBest:'个人新纪录|Personal best|新記録|신기록|Record personnel|Neuer Rekord|Nuevo récord|Novo recorde',
+    goal:'收集星章，冲过方格线。看见木箱就蹬墙！|Grab stars and reach the finish. Flip before the crate!|星を集めてゴールへ。木箱の前でジャンプ！|별을 모아 결승선까지! 상자 앞에서 점프하세요.|Visez les étoiles et la ligne à damier. Sautez avant la caisse !|Sterne sammeln und ins Ziel rollen. Vor der Kiste springen!|Recoge estrellas hasta la meta. ¡Salta antes de la caja!|Pegue estrelas até a chegada. Pule antes da caixa!',
+    bend:'按住右箭头绕过断路，沿着星章滑。|Hold right to curve past the gap. Follow the stars.|右を長押しして穴をよけ、星を追おう。|오른쪽을 길게 눌러 틈을 피해 별을 따라가세요.|Maintenez la flèche droite et suivez les étoiles.|Rechts halten, der Lücke ausweichen und den Sternen folgen.|Mantén la derecha para evitar el hueco. Sigue las estrellas.|Segure a seta direita para desviar do buraco. Siga as estrelas.',
+    aim:'先绕壁瞄准，爪印就是蹬墙落点。|Steer to aim. The paw marks your landing.|回って狙おう。足あとが着地点。|이동해서 조준하세요. 발자국이 착지점이에요.|Visez en tournant. La patte marque le point de chute.|Lenke zum Zielen. Die Pfote zeigt die Landung.|Apunta al girar. La huella marca dónde caerás.|Vire para mirar. A pegada mostra onde vai cair.',
+    boost:'压过绿色箭头加速，提早准备转弯。|Roll over green arrows to boost. Turn early.|緑の矢印で加速。早めに曲がろう。|초록 화살표에서 가속! 미리 회전하세요.|Les flèches vertes accélèrent. Anticipez le virage.|Grüne Pfeile geben Tempo. Lenke früh ein.|Las flechas verdes aceleran. Gira antes.|As setas verdes aceleram. Vire cedo.',
+    ring:'整圈断路时，等爪印越过缺口再跳。|At a full gap, wait until the paw clears it to jump.|一周分の切れ目は、足あとが渡ってからジャンプ。|길이 전부 끊기면 발자국이 건너간 뒤 점프하세요.|Si tout le sol manque, attendez que la patte dépasse le vide pour sauter.|Bei einer Ringlücke erst springen, wenn die Pfote dahinter liegt.|Si falta todo el anillo, salta cuando la huella pase el hueco.|Se faltar o anel inteiro, espere a pegada passar o vão para pular.',
+    fork:'对侧窄道有加速带。也能走宽道求稳。|Flip to the narrow lane for a boost or stay on the wide path.|反対の細い道で加速。広い道なら安心。|반대편 좁은 길에서 가속하거나 넓은 길로 가세요.|Piste étroite en face pour la vitesse, piste large pour la sécurité.|Gegenüber gibt die schmale Spur Schub. Die breite ist sicherer.|El carril estrecho de enfrente acelera. El ancho es más seguro.|A pista estreita do outro lado acelera. A larga é mais segura.',
+    coil:'沿彩纸桥转弯，短按微调。|Follow the twisting bridge with short taps.|短く押してらせんの橋をたどろう。|짧게 눌러 나선형 다리를 따라가세요.|Suivez la spirale par petites touches.|Mit kurzen Tastendrücken der Spirale folgen.|Sigue la espiral con toques cortos.|Siga a espiral com toques curtos.',
+    crate:'前方有箱，绕开或蹬墙|Crate ahead · Turn or flip|木箱に注意、移動かジャンプ|상자 앞에서 회전 또는 점프|Caisse ! Tournez ou sautez|Kiste! Lenken oder springen|Caja · Gira o salta|Caixa · Vire ou pule',
+    gap:'断路，找彩色路面|Gap · Aim for color|穴だ！色の道へ|빈틈! 색이 있는 길로|Trou ! Visez la couleur|Lücke! Zur farbigen Bahn|Hueco · Busca el color|Buraco · Busque a cor',
+    wait:'整圈断路，等爪印越过|Full gap · Wait for the paw|切れ目！足あとを待って|길 끊김! 발자국을 기다려요|Coupure · Attendez la patte|Ringlücke · Pfote abwarten|Corte · Espera la huella|Vão · Espere a pegada',
+    turn:'落点危险，快绕壁！|Unsafe landing · Turn!|着地できない！移動！|착지 위험! 회전하세요!|Chute en vue ! Tournez !|Landung unsicher! Lenken!|¡Peligro al caer! ¡Gira!|Pouso perigoso! Vire!',
+    now:'现在蹬墙！|Flip now!|今ジャンプ！|지금 점프!|Sautez !|Jetzt springen!|¡Salta ya!|Pule agora!',
+    air:'飞越中|In flight|ジャンプ中|공중|En vol|Im Flug|En el aire|No ar',
+    fly:'加速！|Boost!|加速！|가속!|Turbo !|Turbo!|¡Turbo!|Turbo!',
+    paused:'已暂停|Paused|一時停止中|일시 정지됨|En pause|Angehalten|En pausa|Pausa',
+    rewind:'倒带练习|Rewind to practice|巻き戻して練習|되감기 연습|Revenir en arrière|Zurückspulen|Rebobinar y practicar|Voltar e treinar',
+    practice:'练习不计最佳时间|Practice · No time record|練習はタイム記録なし|연습은 시간 기록 제외|Entraînement sans record|Training ohne Zeitrekord|Práctica sin récord|Treino sem recorde',
+    won:'冲线啦！|Finish!|ゴール！|완주!|Arrivée !|Im Ziel!|¡Meta!|Chegou!',
+    fell:'滑进了断口|Off the track|落ちちゃった|틈에 빠졌어요|Sortie de piste|Von der Bahn|Fuera de pista|Fora da pista',
+    hit:'撞到木箱了|Hit a crate|木箱に衝突|상자와 충돌|Caisse heurtée|Kiste gerammt|Choque con una caja|Bateu na caixa',
+    next:'下一关|Next track|次のコース|다음 코스|Piste suivante|Weiter|Siguiente|Próxima',
+    again:'再滑一次|Race again|もう一度|다시 달리기|Rejouer|Noch mal|Otra carrera|De novo',
+    hint1:'滑到方格线即过关。按住方向键或横拖绕壁，避开木箱和断路。|Reach the checkered line. Hold an arrow or drag sideways to dodge gaps and crates.|市松模様のゴールまで、左右キーの長押しか横ドラッグで木箱や穴をよけよう。|방향키를 누르거나 좌우로 드래그해 상자와 틈을 피하고 결승선을 통과하세요.|Rejoignez le damier. Maintenez une flèche ou glissez de côté pour éviter trous et caisses.|Erreiche die Ziellinie. Pfeil halten oder seitlich ziehen, um Lücken und Kisten auszuweichen.|Llega a la meta. Mantén una flecha o arrastra para esquivar cajas y huecos.|Chegue à linha quadriculada. Segure uma seta ou arraste para desviar de caixas e buracos.',
+    hint2:'点管壁或按空格，沿直径跳到爪印。红叉表示会撞上或掉下去。空中无法转向。|Tap the tube or press Space to jump to the paw opposite you. A red cross warns of danger. You can’t steer in midair.|タップかスペースで反対側の足あとへ。赤い×は危険。空中では曲がれません。|탭 또는 스페이스로 맞은편 발자국에 점프하세요. 빨간 X는 위험해요. 공중에서는 회전할 수 없어요.|Touchez le tunnel ou appuyez sur Espace pour sauter vers la patte. Croix rouge en cas de danger. Pas de virage en vol.|Tippe oder drücke die Leertaste, um zur Pfote gegenüber zu springen. Rotes Kreuz bedeutet Gefahr. Im Flug kannst du nicht lenken.|Toca el túnel o pulsa Espacio para saltar a la huella opuesta. La cruz roja indica peligro. No se gira en el aire.|Toque no túnel ou use Espaço para pular até a pegada oposta. O X vermelho indica perigo. Não dá para virar no ar.',
+    hint3:'每关可收集三枚星章。绿色箭头能提速，踩中后起跳会飞得更远。|Collect up to three stars. Green arrows increase speed and jump distance.|星は各コースに3つ。緑の矢印で加速すると遠くへ飛べます。|별은 코스마다 3개예요. 초록 화살표로 가속하면 더 멀리 점프해요.|Chaque piste a trois étoiles. Les flèches vertes augmentent la vitesse et la portée du saut.|Pro Strecke gibt es drei Sterne. Grüne Pfeile erhöhen Tempo und Sprungweite.|Hay tres estrellas por pista. Las flechas verdes aumentan la velocidad y el alcance del salto.|Há três estrelas por pista. As setas verdes aumentam a velocidade e o alcance do salto.',
+    hint4:'少转弯更快。点最佳时间切换影子赛。倒带练习只记星章。P 暂停，R 重来。|Turn less for speed. Tap your best time to toggle your ghost. After rewinding, only stars count. P pauses, R retries.|曲がると少し減速。ベストタイムでゴーストを切替。巻き戻すと星のみ保存。Pで停止、Rで再挑戦。|직진하면 더 빨라요. 최고 기록을 눌러 그림자를 켜세요. 되감으면 별만 저장돼요. P 일시 정지, R 재시작.|Virez moins pour aller plus vite. Touchez le record pour voir le fantôme. Après un retour, seules les étoiles comptent. P pour la pause, R pour rejouer.|Geradeaus bist du schneller. Bestzeit antippen für das Geistrennen. Nach Zurückspulen zählen nur Sterne. P pausiert, R startet neu.|Gira menos para ir más rápido. Toca tu récord para ver tu sombra. Al rebobinar solo cuentan las estrellas. P pausa, R reinicia.|Em linha reta você é mais veloz. Toque no recorde para ver sua sombra. Ao voltar, só as estrelas contam. P pausa, R reinicia.',
+    session:'仅本次有效|This session only|今回のみ保存|이번에만 저장|Session en cours|Nur diese Sitzung|Solo esta sesión|Só nesta sessão'
+  };
+  const names=[
+    '初滑|First roll|初滑り|첫 주행|Élan|Startbahn|Inicio|Início',
+    '月牙弯|Crescent|三日月|초승달|Croissant|Halbmond|Luna|Meia-lua',
+    '天地线|Flip side|上下逆転|뒤집기|Envers|Kopfstand|Revés|Inverso',
+    '追风|Tailwind|追い風|순풍|Rafale|Rückenwind|Viento|Vento',
+    '断环|Rifts|切れ目|갈라진 길|Failles|Spalten|Grietas|Fendas',
+    '近道|Shortcut|近道|지름길|Raccourci|Abkürzung|Atajo|Atalho',
+    '螺旋纸带|Spiral|らせん|나선|Spirale|Spirale|Espiral|Espiral',
+    '折角|Fold|折り目|접힌 길|Pli|Knick|Pliegue|Dobra',
+    '箱阵|Crates|箱の列|상자 열|Caisses|Kisten|Cajas|Caixas',
+    '三连桥|Trio|三つ橋|세 다리|Trio|Trio|Trío|Trio',
+    '双向弯|S bend|S字|S자 길|Virage|S-Kurve|Curva S|Curva S',
+    '穿针|Slalom|すり抜け|지그재그|Slalom|Slalom|Eslalon|Ziguezague',
+    '双跳|Pairs|連続跳び|두 점프|Duo|Doppel|Pares|Pares',
+    '错层|Stairs|段差|계단|Marches|Stufen|Escalas|Escada',
+    '抄近路|Sprint|近道競走|질주|Sprint|Sprint|Pique|Arrancada',
+    '斜切|Diagonal|斜め|대각선|Oblique|Diagonal|Sesgo|Diagonal',
+    '回旋梯|Corkscrew|渦巻き|소용돌이|Vrille|Wirbel|Hélice|Hélice',
+    '三拍跳|Triple|三連跳|세 점프|Triplé|Dreifach|Triple|Triplo',
+    '一线天|Needle|針の穴|바늘구멍|Aiguille|Nadelöhr|Aguja|Agulha',
+    '追星杯|Star Cup|星カップ|스타 컵|Coupe|Sterncup|Copa|Copa'
+  ];
+  names.forEach((n,i)=>words['n'+i]=n);
+  const catalog={};
+  ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].forEach((code,i)=>{
+    catalog[code]=Object.fromEntries(Object.entries(words).map(([key,list])=>[key,list.split('|')[i]]));
+  });
+  BooplandI18n.register('tube-kitty',catalog);
+})();

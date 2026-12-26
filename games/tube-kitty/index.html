@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="tube-kitty">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="tube-kitty.title">隧道滑板猫</title>
+<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="backIcon" viewBox="0 0 24 24"><path d="M9.5 5 3 12 10 19M3 12Q12 11.4 21 12"/></symbol>
+  <symbol id="helpIcon" viewBox="0 0 24 24"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM9 9c0-4.5 7-4.5 6 .4-.5 2.1-3.6 1.4-3.1 4.7M12 17.3v.1"/></symbol>
+  <symbol id="onIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+  <symbol id="offIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M3 4l.3 6.7L10 10"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4.2"/></symbol>
+  <symbol id="goIcon" viewBox="0 0 24 24"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/></symbol>
+  <symbol id="coursesIcon" viewBox="0 0 24 24"><path d="m3 3 7 .2V10l-7 .1zM14 3h7l.2 7H14zM3 14h7v7H3zM14 14l7 .1V21h-7z"/></symbol>
+  <symbol id="starIcon" viewBox="0 0 24 24"><path stroke-width="1.6" d="m12 1.7 3.4 6.4 7.1 1.3-5.1 5.1.9 7.2-6.3-3.3-6.5 3.3 1.2-7.2-5.3-5.1 7.3-1.2Z"/><path d="m8.5 11 2.1-.5 1.6-3" stroke="white" opacity=".7" fill="none"/></symbol>
+  <symbol id="flipIcon" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7M4 21h16"/></symbol>
+  <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="leftIcon" viewBox="0 0 24 24"><path d="M10 5 2.6 8 5 16M3 8Q10 23 21 9"/></symbol>
+  <symbol id="timeIcon" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.3"/><path d="M12 2v3m-3-3h6m4.5 5 1.2-1.5M12 9v5l3 1"/></symbol>
+  <symbol id="ghostIcon" viewBox="0 0 24 24"><path d="M3 20Q3 1 5 3l4 3q3-1 6 0l4-3q2-2 2 17l-5-2-4 3-4-3zM9 11v1M15 11v1"/></symbol>
+  <symbol id="pawIcon" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="4" cy="10" rx="2.2" ry="3.1" transform="rotate(-22 4 10)"/><ellipse cx="9" cy="6" rx="2.5" ry="3.3"/><ellipse cx="15" cy="6" rx="2.5" ry="3.3"/><ellipse cx="20" cy="10" rx="2.2" ry="3.1" transform="rotate(22 20 10)"/><path d="M4 18 Q4 15 8 13 Q12 8 16 13 Q23 18 18 21 Q16 22 12 20 Q4 23 4 18Z"/></g></symbol>
+ </defs>
+</svg>
+<div class="shell">
+ <header>
+  <a class="tool back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#backIcon"/></svg><span data-i18n="common.back">返回大厅</span></a>
+  <h1><svg><use href="#pawIcon"/></svg><span data-i18n="tube-kitty.title">隧道滑板猫</span></h1>
+  <nav>
+   <button class="tool" id="audio"><svg><use href="#onIcon"/></svg></button>
+   <button class="tool" id="help" data-i18n-label="tube-kitty.help" data-i18n-title="tube-kitty.help"><svg><use href="#helpIcon"/></svg></button>
+   <button class="tool race" id="retry" data-i18n-label="tube-kitty.retry" data-i18n-title="tube-kitty.retry"><svg><use href="#resetIcon"/></svg></button>
+   <button class="tool race" id="pause"><svg><use href="#pauseIcon"/></svg></button>
+  </nav>
+ </header>
+ <main>
+  <div class="board" id="board">
+   <div class="course">
+    <button id="choose" class="pill"><svg><use href="#coursesIcon"/></svg><span data-i18n="tube-kitty.courses">选关</span></button>
+    <div id="name"></div>
+    <div class="line"><span class="stars" id="stars"></span><span id="meters"></span></div>
+    <div id="bar"><i></i><b></b></div>
+   </div>
+   <div class="timing">
+    <div id="timeRow"><svg><use href="#timeIcon"/></svg><output id="time">0.00</output></div>
+    <button id="ghost"><svg><use href="#ghostIcon"/></svg><span id="best"></span></button>
+    <div class="readouts"><span id="speed"></span><span id="margin" hidden></span></div>
+   </div>
+   <div class="track"><canvas id="tube" width="900" height="900" data-i18n-label="tube-kitty.play"></canvas></div>
+   <div class="turns">
+    <small id="steerTip" data-i18n="tube-kitty.steer">按住绕壁</small>
+    <div>
+     <button class="action turn" id="left" data-i18n-label="tube-kitty.left"><svg><use href="#leftIcon"/></svg></button>
+     <button class="action turn" id="right" data-i18n-label="tube-kitty.right"><svg><use href="#leftIcon"/></svg></button>
+    </div>
+   </div>
+   <div id="tip" role="status"></div>
+   <div class="launch">
+    <small id="flipTip"></small>
+    <button id="jump" class="action primary"><svg><use href="#goIcon"/></svg><span></span></button>
+   </div>
+  </div>
+  <div class="overlay" hidden><section role="dialog" aria-labelledby="subject" id="card"></section></div>
+ </main>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="tracks.js"></script>
+<script src="ride.js"></script>
+<script src="kitten.js"></script>
+<script src="tunnel.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
