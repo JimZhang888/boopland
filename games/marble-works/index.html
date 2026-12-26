@@ -26,14 +26,22 @@
     <div id="stage"><canvas tabindex="0" id="board" data-i18n-label="marble.board"></canvas></div>
     <div id="viewbar">
       <button id="spin" data-ic="spin"></button><button id="view" data-ic="view"></button>
+      <button id="trace" data-ic="trace"><span data-i18n="marble.trace"></span></button>
       <div class="spacer"></div>
-      <span id="par"></span>
+      <button id="par"></button>
       <div class="spacer"></div>
       <button id="free" data-ic="free"><span></span></button>
     </div>
   </section>
   <aside>
-    <div id="info" role="status" aria-live="polite"><span></span></div>
+    <div id="info" role="status" aria-live="polite">
+      <span></span>
+      <button id="result" hidden>
+        <canvas width="200" height="200" aria-hidden="true"></canvas>
+        <span><strong></strong><small></small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
     <div id="railbox">
       <div id="tools">
         <strong id="toolname" data-i18n="marble.parts"></strong>
@@ -51,7 +59,9 @@
         <input id="meter" type="range" min="0" step="0.01" value="0" data-i18n-label="marble.seek" data-i18n-title="marble.seek">
       </div>
       <div class="row">
+        <button id="previousBeat" data-ic="previousBeat"></button>
         <button id="pause"></button>
+        <button id="nextBeat" data-ic="nextBeat"></button>
         <button id="speed"></button>
         <button id="rerun" data-ic="reset"></button>
       </div>
@@ -70,6 +80,7 @@
   <div class="row"><h2 id="bookTitle"></h2><button id="close" data-ic="close"></button></div>
   <div id="pages"></div>
 </dialog>
+<canvas id="loupe" width="240" height="240" aria-hidden="true" hidden></canvas>
 <canvas id="drag" width="200" height="184" hidden></canvas>
 <script src="../../i18n.js"></script>
 <script src="words.js"></script>

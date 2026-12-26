@@ -266,5 +266,56 @@ const Marble = (() => {
     if(k==='F'&&t>r)lift=-.105*Math.min(1,4*(t-r))+.08*Math.abs(Math.sin((t-r)*10))*Math.max(0,1-(t-r)*2);
     return {i,x,z,h,lift};
   }
-  return {levels,dx,dz,step,tile,turns,fit,port,run,position};
+  // Trace only installed channels. Timing and collisions are tested by run().
+  function trace(b,a,delay){
+    const routes=[];
+    for(const k of ['R','U']){
+      let i=a.findIndex(p=>p?.k===k);
+      if(i<0)continue;
+      let d=a[i].d,h=a[i].h,air=false;
+      const seen=new Set(),o={k,start:k==='R'?0:delay,nodes:[]};
+      for(let beat=0;beat<=90&&i>=0;beat++){
+        const p=a[i],from=opp(d);
+        if(air){
+          o.nodes.push({i,skip:true,d,h});air=false;
+        }else{
+          if(beat&&(!p||'RU'.includes(p.k)||port(p,from)!==h))break;
+          const key=i*4+from;
+          if(seen.has(key))break;
+          seen.add(key);
+          d=beat?outlet(p,from):p.d;h=port(p,d);
+          o.nodes.push({i,from,d,h,k:p.k});
+          if(p.k==='F')break;
+          air=p.k==='J';
+        }
+        i=step(b,i,d);
+      }
+      routes.push(o);
+    }
+    return routes;
+  }
+  // The beat target uses the fastest valid launch on this level's example track.
+  // The score uses the player's own run, with no real-time or retry penalties.
+  for(const b of levels){
+    if(b.free)continue;
+    const built=b.a.slice();
+    for(const [i,p] of b.guide)built[i]=p;
+    b.beats=Infinity;
+    for(let delay=0;delay<=5;delay++){
+      const attempt=run(b,built,delay);
+      if(!attempt.why&&Math.floor(attempt.t)<b.beats){
+        b.beats=Math.floor(attempt.t);b.delay=delay;
+      }
+    }
+    if(!Number.isFinite(b.beats))throw Error('Missing beat target');
+  }
+  function score(b,a,trial,assisted){
+    if(b.free||trial.why)return null;
+    const parts=a.filter(p=>p&&!p.f).length,beats=Math.floor(trial.t);
+    const bonus=extra=>Math.max(0,15-5*Math.max(0,extra));
+    const values=[60,bonus(parts-b.guide.length),bonus(beats-b.beats),assisted?0:10];
+    const points=values.reduce((s,v)=>s+v,0);
+    return {parts,beats,values,points,grade:points===100?'S':points>=90?'A':points>=80?'B':'C'};
+  }
+  return {levels,dx,dz,step,tile,turns,fit,port,run,position,trace,score};
 })();
