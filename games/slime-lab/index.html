@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="slime-lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="slime-lab.title">史莱姆揉揉乐</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="slime.css">
+  <main>
+    <header class="topbar">
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 26 26"><path d="M12 4 3 13l9 9M4 13q9-1 19 0"/></svg><span data-i18n="common.back"></span>
+      </a>
+      <h1 data-i18n="slime-lab.title"></h1>
+      <button id="sound">
+        <svg viewBox="0 0 26 26"><path d="M3 9h4l6-5v18l-6-5H3Z" fill="#f2d39a"/><path id="loud" d="M17 9q4 4 0 8m3-11q7 7 0 14"/><path id="mute" d="m17 10 6 6m0-6-6 6"/></svg>
+      </button>
+      <button id="collection" data-i18n-label="slime-lab.shelf" data-i18n-title="slime-lab.shelf">
+        <svg viewBox="0 0 26 26"><path d="M6 6q-4 3-3 11t10 6q10 .5 10-6t-3-11Z" fill="#f9e2d0"/><path d="M5 6V3q3-1 16 0v3Z" fill="#c6dabb"/><path d="M13 12C9 7 4 14 13 19 22 14 17 7 13 12Z" fill="#ef9f92"/></svg><span data-i18n="slime-lab.shelf"></span><small></small>
+      </button>
+    </header>
+    <ol id="steps"></ol>
+    <div id="stage">
+      <canvas id="play" tabindex="0" role="button" aria-describedby="hint" width="800" height="600"></canvas>
+      <div id="notice" role="status" hidden></div>
+    </div>
+    <div id="info" aria-live="polite"><p id="hint"></p><span id="meter"></span></div>
+    <footer>
+      <div id="tools">
+        <div id="colors" role="group" data-i18n-label="slime-lab.bases"></div>
+        <div id="charms" role="group" data-i18n-label="slime-lab.charms"></div>
+      </div>
+      <div id="actions" hidden>
+        <button id="again"><svg viewBox="0 0 26 26"><path d="M5 5v7h7M6 11a8 8 0 1 1 1 8"/></svg><span data-i18n="slime-lab.again"></span></button>
+        <button id="save"><svg viewBox="0 0 26 26"><path d="M13 7C6-2-6 10 13 22 32 10 20-2 13 7Z" fill="#ffb3a8"/></svg><span data-i18n="slime-lab.keep"></span></button>
+        <button class="primary" id="blow"><svg viewBox="0 0 26 26"><circle cx="10" cy="15" r="8"/><circle cx="20" cy="6" r="4"/><path d="M6 15q0-3 3-4"/></svg><span data-i18n="slime-lab.blow"></span></button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="shelf-title">
+    <div class="dialog-head"><h2 id="shelf-title" data-i18n="slime-lab.shelf"></h2>
+      <button id="close" data-i18n-label="slime-lab.close" data-i18n-title="slime-lab.close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <p id="about"></p>
+    <div id="gallery"></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="strings.js"></script>
+  <script src="paint.js"></script>
+  <script src="slime.js"></script>
+</body>
+</html>

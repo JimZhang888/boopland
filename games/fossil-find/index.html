@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="fossil-find">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">化石开盲盒</title>
+  <script src="../../game-loader.js?v=2" data-scripts="4" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="style.css">
+  <main>
+    <header>
+      <a id="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 28 28"><path d="M24 14Q13 13 4 14L12 6M4 14L12 22"/></svg>
+        <span data-i18n="common.back">返回大厅</span>
+      </a>
+      <h1 data-i18n="title">化石开盲盒</h1>
+      <button id="museum" data-i18n-label="museum" data-i18n-title="museum">
+        <svg viewBox="0 0 28 28"><path fill="#eed6a1" d="M2 10L14 3L26 10L26 12H2Z"/><path d="M5 13L5 22M11 13V22M17 13V22M23 13V22M3 22H25M1 25L27 25"/><circle cx="14" cy="8.5" r="1"/></svg>
+        <span data-i18n="museum"></span><b id="count"></b>
+      </button>
+    </header>
+    <section id="studio">
+      <div id="steps">
+        <div><span data-i18n="step0"></span><i></i></div>
+        <div><span data-i18n="step1"></span><i></i></div>
+        <div><span data-i18n="step2"></span><i></i></div>
+      </div>
+      <div id="field">
+        <canvas id="board" role="button" tabindex="0"></canvas>
+      </div>
+      <div id="dock">
+        <div id="message" role="status"><strong></strong><span></span></div>
+        <div id="tray"></div>
+        <div id="finished" hidden>
+          <button id="photo" data-i18n-label="photo" data-i18n-title="photo">
+            <svg viewBox="0 0 28 28"><path d="M3 17V24H25V17M14 3V18M8 12L14 18L20 12"/></svg>
+          </button>
+          <button id="again" class="primary"></button>
+        </div>
+      </div>
+    </section>
+    <section id="gallery" hidden>
+      <h2></h2>
+      <div id="shelves"></div>
+      <span id="note"></span>
+      <button id="resume" data-i18n="resume" class="primary"></button>
+    </section>
+  </main>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="art.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

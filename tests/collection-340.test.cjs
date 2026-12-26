@@ -63,6 +63,30 @@ test('collection 340 • each tower defense game is searchable, localized and pl
   }
 });
 
+test('collection 340 • lobby scores match the published rating breakdown', () => {
+  const window = {};
+  vm.runInNewContext(read('gamelist.js'), { window });
+  const ratings = read('docs/game-ratings.md').split(/\r?\n/).filter(line => /^\| \d+ \| \d+ \| /.test(line));
+  const collection = window.GAME_LIST.filter(g => g.searchAliases?.includes('噗通340'));
+  assert.equal(collection.length, 10);
+  for (const game of collection) {
+    const matches = ratings.filter(row => row.includes('(.' + game.path + ')'));
+    assert.equal(matches.length, 1, game.title);
+    const cells = matches[0].split('|').map(x => x.trim());
+    const rank = ratings.indexOf(matches[0]) + 1;
+    assert.equal(Number(cells[1]), rank, game.title);
+    assert.equal(Number(cells[2]), Math.ceil(rank / 12), game.title);
+    const [score, base, penalty, bonus] = cells.slice(4, 8);
+    const dimensions = cells.slice(8, 12).map(Number);
+    assert.equal(dimensions.length, 4);
+    assert(dimensions.every(n => n >= 0 && n <= 10 && Number.isInteger(n * 2)), game.title);
+    const weighted = dimensions.reduce((sum, n, i) => sum + n * [3.5, 2.5, 2.5, 1.5][i], 0);
+    assert.equal(base, weighted.toFixed(1), game.title);
+    assert.equal(Number(score), Math.max(0, Number(base) - Number(penalty) + Number(bonus)), game.title);
+    assert.equal(game.compositeScore, Number(score), game.title);
+  }
+});
+
 test('331 • honey is lost at the nest, never at pickup', () => {
   const game = load('honey-heist', 'meadow');
   const h = vm.runInContext('Meadow', game);

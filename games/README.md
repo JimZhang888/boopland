@@ -17,11 +17,12 @@
      description: "用一句话介绍游戏。",
      path: "./games/my-game/index.html",
      category: "休闲",
+     genres: ["穿衣搭配"],
      color: "#fcf2df"
    }
    ```
 
-   `title` 和 `path` 必填，其他字段可省略。`category` 使用统一分类，见 [清单字段规则](../H5_GAME_RULES.md#2-怎样新增小游戏)。`color` 是六位十六进制占位底色。`cover` 填写导出文件的实际路径，例如 `"./games/my-game/cover-gallery.webp"`。图片默认按[大厅封面浅底色规则](../H5_GAME_RULES.md#大厅封面浅底色规则)绘制。`compositeScore` 填写评分表中的综合评分（数字）。大厅按评分降序分页，同分保持清单顺序，未评分的排在最后。
+   `title` 和 `path` 必填，其他字段可省略。`category` 填大类，`genres` 填写适用的细分玩法，见 [清单字段规则](../H5_GAME_RULES.md#2-怎样新增小游戏)。`color` 是六位十六进制占位底色。`cover` 填写导出文件的实际路径，例如 `"./games/my-game/cover-gallery.webp"`。图片默认按[大厅封面浅底色规则](../H5_GAME_RULES.md#大厅封面浅底色规则)绘制。`compositeScore` 填写评分表中的综合评分（数字）。大厅按评分降序分页，同分保持清单顺序，未评分的排在最后。
 3. 刷新 `games.html`。无需构建、后端或安装依赖，可以直接双击打开，也可以通过普通静态服务器访问。在手机和桌面卡片尺寸下遮住标题与简介，看能否读懂玩法，再进入游戏核对实机画面。
 
 入口按[小游戏启动进度](../H5_GAME_RULES.md#小游戏启动进度)接入公共加载器，填写启动脚本数并登记必要的首局资源。

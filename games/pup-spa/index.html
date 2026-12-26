@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pup-spa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="pup-spa.title">小狗泡泡澡</title>
+  <script src="../../game-loader.js?v=2" data-scripts="4" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="spa.css">
+  <main>
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 28 28"><path d="M13 5 4 14l9 9M5 14q11-1 19 0"/></svg><span data-i18n="common.back"></span>
+      </a>
+      <h1 data-i18n="pup-spa.title"></h1>
+      <button id="book" data-i18n-label="pup-spa.book" data-i18n-title="pup-spa.book">
+        <svg viewBox="0 0 30 30"><path d="M7 7 4 8l1 19 19-1-.1-3M8 3l19 1-1 19-19-1z" fill="#f8e5c4"/><path d="M7 18l6-6 4 4 4-3 5 6"/><circle cx="21" cy="9" r="2" fill="#de966b"/></svg>
+        <span data-i18n="pup-spa.book"></span><b></b>
+      </button>
+    </header>
+    <ol id="steps"></ol>
+    <div id="stage">
+      <canvas id="play" width="1200" height="1068" tabindex="0" role="button" aria-describedby="hint"></canvas>
+    </div>
+    <p id="hint" role="status"></p>
+    <footer>
+      <div id="pups"></div>
+      <div id="dress" hidden>
+        <div class="options">
+          <div id="scarves"></div>
+          <div id="clips"></div>
+        </div>
+        <button id="snap" class="main">
+          <svg viewBox="0 0 30 30"><path d="M3 9h6l2-4h8l2 4h6v16H3z"/><circle cx="15" cy="16" r="5"/></svg>
+          <span data-i18n="pup-spa.photo"></span>
+        </button>
+      </div>
+      <div id="after" hidden>
+        <button id="change" data-i18n="pup-spa.change"></button>
+        <button id="next" class="main" data-i18n="pup-spa.next"></button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="albumTitle">
+    <div class="heading">
+      <h2 id="albumTitle" data-i18n="pup-spa.book"></h2>
+      <button id="close" data-i18n-label="pup-spa.close">
+        <svg viewBox="0 0 30 30"><path d="M7 7l16 16M7 23 23 7"/></svg>
+      </button>
+    </div>
+    <p id="note"></p>
+    <div id="photos"></div>
+    <div id="preview" hidden>
+      <canvas id="card" width="1080" height="1080"></canvas>
+      <div>
+        <button id="grid" data-i18n="pup-spa.book"></button>
+        <a id="download" class="main" data-i18n="pup-spa.download" download="pup-spa.png"></a>
+      </div>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="paint.js"></script>
+  <script src="spa.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pearl-bracelet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="pearl-bracelet.title">开蚌串手链</title>
+  <script src="../../game-loader.js?v=2" data-scripts="4" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="style.css">
+  <div class="workshop">
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 24 24"><path d="M11 5 3.5 12l7.5 7M4 12Q13 11.7 21 12"/></svg><span data-i18n="common.back"></span>
+      </a>
+      <h1 data-i18n="pearl-bracelet.title">开蚌串手链</h1>
+      <div class="utilities">
+        <button id="sound">
+          <svg viewBox="0 0 24 24"><path d="M3 9L7 9 12 4 12 20 7 15 3 15Z"/><path id="waves" d="M16 8Q20 12 16 16 M19 5Q25 12 19 19"/><path id="mute" d="m16 9 6 6m-6 0 6-6"/></svg>
+        </button>
+        <button id="box" data-i18n-label="pearl-bracelet.box" data-i18n-title="pearl-bracelet.box">
+          <svg viewBox="0 0 24 24"><path d="M2 9Q3 3.8 7 4H17Q21 4 22 9L21 19Q19 21 4 20L2.5 18Z" fill="#f5cc98"/><path d="M3 10H21M3 17H21"/><path d="M10 9h4v4l-2 2-2-2Z" fill="#fff7cd"/></svg>
+          <span id="count"></span>
+        </button>
+      </div>
+    </header>
+    <main id="studio">
+      <div id="drawing"><canvas id="scene" tabindex="0" role="button" aria-describedby="hint"></canvas></div>
+      <div id="panel">
+      <section id="guide" aria-live="polite">
+        <div id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h2 id="step"></h2>
+        <p id="hint"></p>
+      </section>
+
+      <section id="tools">
+        <div id="options"></div>
+        <div id="label"></div>
+        <div id="actions">
+          <button id="undo"><svg viewBox="0 0 24 24"><path d="M3 11Q6.5 3 15 6T19 19Q15 22 10 20 M3 4v7h7"/></svg><span></span></button>
+          <button id="ok" class="primary"><span></span><svg viewBox="0 0 24 24"><path d="M13 5 20.5 12 13 19M20 12Q11 11.7 3 12"/></svg></button>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="album" aria-labelledby="boxTitle">
+    <div class="bar"><h2 id="boxTitle" data-i18n="pearl-bracelet.box"></h2>
+      <button id="closeBox" data-i18n-label="pearl-bracelet.close"><svg viewBox="0 0 24 24"><path d="M5 5 19 19 M5 19 19 5"/></svg></button>
+    </div>
+    <div id="works"></div>
+    <p id="note"></p>
+    <div class="bar" id="pager">
+      <button id="prev" data-i18n-label="pearl-bracelet.prev"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7"/></svg></button>
+      <span id="page"></span>
+      <button id="next" data-i18n-label="pearl-bracelet.next"><svg viewBox="0 0 24 24"><path d="M8 5 15 12 8 19"/></svg></button>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+

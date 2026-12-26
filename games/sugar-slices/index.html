@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="sugar-slices">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="sugar-slices.title">切片糖工坊</title>
+<script src="../../game-loader.js?v=2" data-scripts="4" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="shop.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7M5 12q9-1 16 0"/></svg>
+      <span data-i18n="common.back">返回大厅</span>
+    </a>
+    <h1 data-i18n="sugar-slices.title">切片糖工坊</h1>
+    <div class="tools">
+      <button id="sound" data-i18n-label="sugar-slices.sound" data-i18n-title="sugar-slices.sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5-.2 16L7 15H3Z" fill="#e9bd83"/><path class="on" d="M16 8q3 4 0 8M19 5q5 7 0 14"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+      </button>
+      <button id="album" data-i18n-title="sugar-slices.book">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 3q6-1 17 0l1 19-16 1q-3 0-3-3Z" fill="#f7c78c"/><path d="M8 3 7 19M22 18l-15 1q-3 0-3 2t3 2l15-1Z" fill="#fff8df"/><path d="m11 9 3-.5 1-3 1.5 3 3 .5-2 2 .3 3-2.7-1.3-2.7 1.5.6-3Z" fill="#fff7ce" stroke-width="1.2"/></svg>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <ol id="steps">
+    <li><b></b><span data-i18n="sugar-slices.wrap"></span></li>
+    <li><b></b><span data-i18n="sugar-slices.roll"></span></li>
+    <li><b></b><span data-i18n="sugar-slices.cut"></span></li>
+  </ol>
+  <section id="stage">
+    <canvas id="board" tabindex="0" role="button"></canvas>
+  </section>
+  <footer>
+    <div id="how" aria-live="polite">
+      <svg viewBox="0 0 36 34" aria-hidden="true"><g class="hold"><path d="M6 13a8 8 0 1 1 14 0M4 6l-2-1M8 2l-1-1M21 4l2-2"/></g><path class="rub" d="M2 9h7M5 6 2 9l3 3m19-3h10m-3-3 3 3-3 3"/><path d="M15 31q-5-5-10-11c-3-4 0-6 3-4l4 3-2-10c-.6-4 3.6-5 4.7-1.6L17 15q1-4 5-1 2-2 5 1 4-1 4 4l-2 10Z" fill="#ffddb1"/><path d="m15 31 14-2" stroke-width="3" stroke="#8da795"/></svg>
+      <span id="hint"></span>
+      <output id="count"></output>
+    </div>
+    <div id="progress"><div></div></div>
+    <div id="rack">
+      <button id="choose">
+        <canvas width="128" height="128" aria-hidden="true"></canvas><span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div id="colors" role="group" data-i18n-label="sugar-slices.wrap"></div>
+    </div>
+    <div id="play" hidden>
+      <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 .4 6M4 4l-.4 6.5 6-.3"/></svg><span data-i18n="sugar-slices.reset"></span></button>
+      <strong id="recipe"></strong>
+    </div>
+    <div id="finish" hidden>
+      <button id="again" data-i18n="sugar-slices.again"></button>
+      <button class="primary" id="next"><span data-i18n="sugar-slices.next"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5 7 7-7 7M19 12Q12 11 3 12"/></svg></button>
+    </div>
+  </footer>
+</main>
+<dialog aria-labelledby="albumTitle">
+  <div class="head">
+    <h2 id="albumTitle" data-i18n="sugar-slices.book"></h2><span id="total"></span>
+    <button id="close" data-i18n-label="sugar-slices.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <p id="note"></p>
+  <div id="patterns"></div>
+  <div class="bottom">
+    <small id="save"></small><button class="primary" id="surprise" data-i18n="sugar-slices.surprise"></button>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="lang.js"></script>
+<script src="paint.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

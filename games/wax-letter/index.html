@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="wax-letter.title">Wax Seal Studio</title>
+<script src="../../game-loader.js?v=2" data-scripts="4" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<header>
+  <a id="home" href="../../games.html" data-i18n-label="common.back">
+    <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    <span data-i18n="common.back"></span>
+  </a>
+  <h1 data-i18n="wax-letter.title"></h1>
+  <button id="album" data-i18n-label="wax-letter.album">
+    <svg viewBox="0 0 24 24"><path d="M4 4q0-2 3-2h11q2 0 2 2v17H6q-2 0-2-2Zm0 15q0-2 2-2h14M8 2v15m4-15v7l2-2 2 2V2"/></svg>
+    <span data-i18n="wax-letter.album"></span><b id="number"></b>
+  </button>
+</header>
+<main>
+  <section id="work"><canvas id="desk" role="button" tabindex="0"></canvas></section>
+  <section id="tools">
+    <div id="step"><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong id="label"></strong></div>
+    <div id="hint" role="status"></div>
+    <div id="options" role="group"></div>
+    <div id="actions">
+      <button id="prev" class="paper" data-i18n-label="wax-letter.back" data-i18n-title="wax-letter.back">
+        <svg viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></svg>
+      </button>
+      <button id="undo" class="paper" data-i18n-label="wax-letter.undo" data-i18n-title="wax-letter.undo">
+        <svg viewBox="0 0 24 24"><path d="M10 4 4 10l6 6M5 10h9c8 0 8 10 0 10h-2"/></svg>
+      </button>
+      <button id="clear" class="paper" data-i18n-label="wax-letter.clear" data-i18n-title="wax-letter.clear">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M10 3h4M6 6l1.5 15h9L18 6m-8 4 .5 7m3-7-.5 7"/></svg>
+      </button>
+      <button id="full" class="paper" data-i18n-label="wax-letter.all" data-i18n-title="wax-letter.all">
+        <svg viewBox="0 0 24 24"><path d="M10 4q0 7 7 8-7 1-7 8-1-7-7-8 6-1 7-8ZM18 1v6m-3-3h6m-3 12v5m-2.5-2.5h5"/></svg>
+      </button>
+      <button id="download" class="paper" data-i18n-label="wax-letter.download" data-i18n-title="wax-letter.download">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      </button>
+      <button id="go"><span></span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="bookTitle">
+  <div id="top">
+    <h2 id="bookTitle" data-i18n="wax-letter.album"></h2>
+    <button id="close" data-i18n-label="wax-letter.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+  </div>
+  <p id="note"></p>
+  <div id="pages"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="languages.js"></script>
+<script src="art.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

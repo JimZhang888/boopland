@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="glass-chime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">Glass Chimes</title>
+<script src="../../game-loader.js?v=2" data-scripts="4" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="./studio.css">
+<div class="shell">
+<header class="topbar">
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h18"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<div class="tools">
+<button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 10 6 5m-6 0 6-5"/></svg></button>
+<button id="album" data-i18n-label="album" data-i18n-title="album"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5q-4 0-2-5V6q0-3 2-3ZM3 18q1-2 4-2h13M8 3v13m4-9h4"/></svg><span id="count"></span></button>
+</div>
+</header>
+<main>
+<div class="work"><canvas id="glass" role="button" tabindex="0" width="1280" height="1040"></canvas></div>
+<section class="panel paper-panel">
+<div class="row">
+<div id="progress"></div>
+<strong id="step"></strong>
+<button id="pen" hidden>
+<svg viewBox="0 0 24 24"><path d="M4 15 16 3l5 5L9 20l-7 2zM4 15l5 5M13 6l5 5"/></svg>
+</button>
+<button id="photo" data-i18n-label="photo" data-i18n-title="photo" hidden>
+<svg viewBox="0 0 24 24"><path d="M2 8h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="14" r="4"/></svg>
+</button>
+<button id="undo"><svg viewBox="0 0 24 24"><path d="M3 11h12q6 0 6 5t-6 5H9M3 11l6-6m-6 6 6 6"/></svg></button>
+</div>
+<p id="hint" aria-live="polite"></p>
+<div id="options"></div>
+<div class="actions">
+<button id="mix" data-i18n-label="mix" data-i18n-title="mix"><svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-4 4 4-4-4-4M3 17h3l2-1m6-7q1-2 4-2h3m-4 4 4-4-4-4"/></svg></button>
+<button class="primary" id="next"></button>
+</div>
+</section>
+</main>
+</div>
+<dialog id="book" class="paper-panel">
+<div class="row"><h2 data-i18n="album"></h2><button id="close" data-i18n-label="close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="message"></p>
+<div id="shelf"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./paint.js"></script>
+<script src="./studio.js"></script>
+</body>
+</html>

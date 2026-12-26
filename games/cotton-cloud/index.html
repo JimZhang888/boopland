@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cotton">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="cotton.title">云朵棉花糖</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="4"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="cloud.css">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 32 32"><path d="M13 7 4 16l9 9M4 16q13 1 24-1"/></svg>
+      <span data-i18n="common.back"></span>
+    </a>
+    <h1 data-i18n="cotton.title">云朵棉花糖</h1>
+    <div class="tools">
+      <button id="undo" data-i18n-label="cotton.undo" data-i18n-title="cotton.undo">
+        <svg viewBox="0 0 32 32"><path d="M5 14c10-11 23-5 22 4-.4 7-7 9-14 7M5 6v9l9 1"/></svg>
+      </button>
+      <button id="album" data-i18n-label="cotton.album" data-i18n-title="cotton.album">
+        <svg viewBox="0 0 32 32"><path fill="#fae0bb" d="M8 4 28 6l-2 22-20-2Z"/><path fill="#fffaf1" d="M3 6 23 3l3 22-20 3Z"/><path fill="#efa39b" stroke="#ac655c" stroke-width="1.4" d="M14 12c-5-5-11 2 1 8 9-9 1-13-1-8Z"/></svg>
+        <small id="count"></small>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="art" tabindex="0" role="button" aria-describedby="hint"></canvas>
+    </div>
+    <section id="info">
+      <div id="steps"></div>
+      <p id="hint" aria-live="polite"></p>
+    </section>
+    <section id="controls">
+      <div id="tray">
+        <div id="choices"></div>
+        <span id="flavor"></span>
+      </div>
+      <div id="actions">
+        <button id="edit" data-i18n="cotton.edit"></button>
+        <button id="done" class="primary"><span></span>
+          <svg viewBox="0 0 32 32"><path d="M5 16h21M18 7l9 9-9 9"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="album-title">
+    <div class="head">
+      <h2 id="album-title" data-i18n="cotton.album"></h2>
+      <button id="close" data-i18n-label="cotton.close"><svg viewBox="0 0 32 32"><path d="M7 7l18 18M25 7 7 25"/></svg></button>
+    </div>
+    <p id="note"></p>
+    <div id="collection"></div>
+    <p id="empty" data-i18n="cotton.empty"></p>
+    <div id="photos"></div>
+    <button id="new" data-i18n="cotton.new" class="primary"></button>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="paint.js"></script>
+  <script src="cloud.js"></script>
+</body>
+</html>
