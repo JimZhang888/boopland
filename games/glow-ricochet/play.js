@@ -31,7 +31,7 @@
     }
   } catch {unavailable=!store}
   const state={mode:'ready',drag:null,reduced:motion.matches};
-  let context,portrait,tight,clock=0,dirty=true,prevTime=0,lastDraw=-10,dialogName='',hold;
+  let context,portrait,tight,clock=0,dirty=true,prevTime=0,lastDraw=-10,dialogName='',hold,repeatPointer=null;
   function save(){
     if(state.level&&!state.run)saved.angles[saved.index]=state.degree;
     try {store.setItem(storageKey,JSON.stringify(saved))}catch{unavailable=true}
@@ -87,7 +87,8 @@
   }
   function setNote(key,args){
     state.note=key;state.noteArgs=args;
-    $('note').textContent=tr(key,args);
+    const note=$('note'),text=tr(key,args);
+    if(note.textContent!==text)note.textContent=text;
   }
   function chain(){
     const choices={turn:['fly','crab','hog'],catch:['crab','fly','hog'],choose:['fly','crab','hog'],twice:['crab','fly','crab'],shell:['fly','snail','hog'],pair:['fly','snail','snail'],refill:['fly','fly','hog'],finish:['fly','snail','hog']};
@@ -145,7 +146,10 @@
     if(manual&&state.mode==='miss'){
       state.mode='ready';state.shot=null;state.count=0;initialNote();refresh();
     }
-    state.degree=clamp(Math.round(deg*2)/2);
+    const next=clamp(Math.round(deg*2)/2);
+    // A new board must always be traced, even if its starting angle matches.
+    if(manual&&next===state.degree&&state.preview)return;
+    state.degree=next;
     state.preview=trace(state.level,state.degree);
     $('degree').textContent=(state.degree>0?'+':'')+state.degree+'°';
     $('aim').value=state.degree;
@@ -335,7 +339,7 @@
     if(!$('panel').open)$('panel').showModal();
     $('panel').scrollTop=0;
   }
-  function stopRepeat(){clearTimeout(hold)}
+  function stopRepeat(){clearTimeout(hold);repeatPointer=null}
   function cancelInput(){
     stopRepeat();
     if(!state.drag)return;
@@ -368,12 +372,15 @@
   for(const [id,sign] of [['less',-1],['more',1]]){
     const btn=$(id),step=()=>{if(!state.drag)aim(state.degree+sign*.5,true)};
     btn.onpointerdown=e=>{
-      if(!e.isPrimary||e.button!==0)return;
-      btn.setPointerCapture(e.pointerId);stopRepeat();step();
+      if(!e.isPrimary||e.button!==0||repeatPointer!==null||state.drag)return;
+      btn.setPointerCapture(e.pointerId);repeatPointer=e.pointerId;step();
       hold=setTimeout(function repeat(){step();hold=setTimeout(repeat,62)},365);
     };
-    btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=()=>{stopRepeat();save()};
-    btn.onclick=e=>{if(!e.detail)step()};
+    btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=e=>{
+      if(e.pointerId!==repeatPointer)return;
+      stopRepeat();save();
+    };
+    btn.onclick=e=>{if(!e.detail&&!state.drag){step();save()}};
   }
   $('guide').onclick=()=>{
     if(state.drag)return;

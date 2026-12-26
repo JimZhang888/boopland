@@ -247,6 +247,7 @@
     $('scene').innerHTML = scene(null);
     button.classList.add('leaving');
     round.tests.push(v);
+    $('undo').disabled = false;
     save();
     timer = setTimeout(() => {
       busy = false;
@@ -381,9 +382,16 @@
   function activate(button) {
     if (!button || button.disabled || (popup.open && !popup.contains(button))) return;
     const cmd = button.dataset.do, v = Number(button.dataset.value);
-    if (busy && ['book','help','hint'].includes(cmd)) {
+    if (busy && ['book','help','hint','feed','answer','inspect'].includes(cmd)) {
+      // The bite is already recorded. Finish its animation before the next action.
+      if (cmd==='feed' && round.tests.includes(v)) return;
+      const key = button.dataset.key;
       cancelBite();
       draw();
+      if (key) {
+        button = document.querySelector('[data-key="'+key+'"]');
+        if (!button || button.disabled) return;
+      }
     }
     if (busy && !['undo','restart'].includes(cmd)) return;
     switch(cmd) {

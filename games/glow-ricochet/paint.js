@@ -163,15 +163,24 @@
     }
     c.restore();
   }
+  // The lantern centres share the same paper and light, even while pulsing.
+  const light=document.createElement('canvas');
+  light.width=132;light.height=114;
+  {
+    const ink=light.getContext('2d');
+    ink.scale(3,3);ink.translate(22,19);
+    const g=ink.createRadialGradient(-3,-3,1,0,0,20);
+    g.addColorStop(0,'#fffde2');g.addColorStop(.63,'#ffdd63');g.addColorStop(1,'#f7a038');
+    ink.beginPath();ink.ellipse(0,-1,19,15.6,0,0,TAU);
+    ink.fillStyle=g;ink.fill();ink.lineWidth=1.4;ink.strokeStyle='#b86f26';ink.stroke();
+  }
   function lamp(p,age,time,reduced) {
     const on=age>=0,{x,y}=paperPos(p),pop=on?Math.sin(Math.min(1,age*3)*Math.PI):0;
     if(on)glow(x,y,65+pop*15,'#ffd042e5');
     c.save();c.translate(x,y);c.scale(1+pop*.14,1+pop*.14);
     sprite('lamp',0,0,62);
     if(on){
-      const g=c.createRadialGradient(-3,-3,1,0,0,20);
-      g.addColorStop(0,'#fffde2');g.addColorStop(.63,'#ffdd63');g.addColorStop(1,'#f7a038');
-      oval(0,-1,19,15.6,g,'#b86f26',1.4);
+      c.drawImage(light,-22,-19,44,38);
       for(const offset of [-9,-4,2,8])line(-15,offset,15,offset,'#c874242f',1);
       gem(0,-1,11,'#fffde4');gem(23,-14,5+Math.sin(time*4),'#c47c18');
       if(!reduced)burst(0,0,age,'#eba11b');
@@ -226,14 +235,14 @@
           gem(x+21,y-17,4+Math.sin(t*4)*2,'#d48c32');
         }
       }else{
-        if(used)c.globalAlpha=.31;
         if(k==='fly'||lit||flash>=0){
-          glow(x,y+4,64+4*Math.sin(t*3),'#ffcb2ab5');
+          glow(x,y+4,64+4*Math.sin(t*3),used?'#ffcb2a38':'#ffcb2ab5');
           if(!used)for(let j=0;j<3;j++){
             const a=t*.4+j*2.2;
             gem(x+Math.cos(a)*41,y+Math.sin(a)*36,4.7+Math.sin(3*t+j)*2,'#d29423');
           }
         }
+        if(used)c.globalAlpha=.31;
         oval(x,y+(k==='fly'?33:29),k==='fly'?16:26,5,'#8c622c21');
         if(k==='crab'&&!used)arrow(x,y,(o.dir-(portrait?90:0))*rad,32,62,'#a84e39',4);
         if(k==='rain')cloud(x,y);

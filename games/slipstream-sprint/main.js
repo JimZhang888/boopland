@@ -4,6 +4,10 @@
   const R=RoadRace,V=RoadView,I=BooplandI18n,$=id=>document.getElementById(id);
   const t=(key,values)=>I.t('slipstream-sprint.'+key,values);
   const put=(id,str)=>{if($(id).textContent!==String(str))$(id).textContent=str};
+  const attr=(id,key,value)=>{
+    const el=$(id),text=String(value);
+    if(el.getAttribute(key)!==text)el.setAttribute(key,text);
+  };
   const STORE='boopland:slipstream-sprint:v1';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let s,c,state='ready',sheet='',before,raf=0,last=0,lag=0,prev,stamp=0,ticks=0,actions=[];
@@ -89,16 +93,17 @@
     put('speed',Math.round(p.v*3.6));put('windText',conditions(sec));
     const level=s.e/c.cap;
     $('bar').firstElementChild.style.transform='scaleX('+level+')';
-    $('energy').setAttribute('aria-valuenow',Math.round(level*100));
+    attr('energy','aria-valuenow',Math.round(level*100));
     $('energy').classList.toggle('hot',p.hot);
     put('charge',(s.e/R.drain(sec)).toFixed(1));
     const [tag,tip]=tips(left);
     put('tag',tag);put('tip',tip);
-    $('up').disabled=p.to===0;$('down').disabled=p.to===c.lanes-1;
+    $('up').toggleAttribute('disabled',p.to===0);
+    $('down').toggleAttribute('disabled',p.to===c.lanes-1);
     $('up').classList.toggle('mark',!s.id&&p.to===1&&p.x<34);
     $('boost').classList.toggle('lit',s.held);
     $('boost').classList.toggle('lost',!!s.rest||s.down&&!s.held);
-    $('boost').setAttribute('aria-pressed',String(s.held));
+    attr('boost','aria-pressed',s.held);
     if(state==='race'){
       const last=s.splits.length-1;
       let extra=t('draftTime',{n:s.drafted.toFixed(1)});

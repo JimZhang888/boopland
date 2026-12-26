@@ -79,9 +79,9 @@
     edit(true);
     save();
   }
-  function edit(resize=false){
+  function edit(resize=false,hint=null){
     cancelAnimationFrame(frame);
-    time=0;mode='edit';stepTo=Infinity;tip=null;
+    time=0;mode='edit';stepTo=Infinity;tip=hint;
     sim=level.inspect(state);
     if(resize)layout();
     render();
@@ -109,9 +109,7 @@
   }
   function advise(){
     if(dialog)return;
-    edit();
-    tip=level.hint(state);
-    render();
+    edit(false,level.hint(state));
   }
   function guidance(){
     if(mode==='blocked') {
@@ -217,17 +215,22 @@
       best[index]=Math.min(best[index]??Infinity,log().length);
       save();render();show('win');return;
     }
-    if(time>=stepTo){time=stepTo;pause();return}
+    if(stepTo<sim.ticks.length&&time>=stepTo){time=stepTo;pause();return}
     paint();highlight();
     frame=requestAnimationFrame(advance);
   }
   function play(step=false){
     if(dialog)return;
     if(!step&&running()){pause();return}
+    // Keep rapid single-step taps without restarting the beat in progress.
+    if(step&&running()&&Number.isFinite(stepTo)){
+      stepTo=Math.min(stepTo+1,sim.ticks.length);
+      return;
+    }
     cancelAnimationFrame(frame);
     if(mode!=='pause'&&!running())time=0;
     mode='play';tip=null;
-    stepTo=step && Math.floor(time)+1<sim.ticks.length ? Math.floor(time)+1:Infinity;
+    stepTo=step ? Math.floor(time)+1 : Infinity;
     lastStamp=performance.now();
     render();frame=requestAnimationFrame(advance);
   }

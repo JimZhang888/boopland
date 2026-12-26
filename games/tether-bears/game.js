@@ -171,7 +171,7 @@
     unlock();
     inputs.set(id,which);
     pads[which].classList.add('down');
-    if(launch){launch=false;last=0;refresh();return}
+    if(launch){launch=false;last=0;refresh();schedule();return}
     if(which===r.anchor){
       if(r.slack||r.sync){
         r.hold(duo||!r.held);pop(r.held?346:260,1.3);
@@ -355,6 +355,7 @@
   }
   document.addEventListener('visibilitychange',()=>document.hidden?hide():schedule());
   window.addEventListener('blur',hide);
+  window.addEventListener('focus',schedule);
   document.addEventListener('freeze',hide);
   document.addEventListener('resume',schedule);
   window.addEventListener('pagehide',hide);

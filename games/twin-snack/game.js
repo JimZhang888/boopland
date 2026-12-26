@@ -378,9 +378,15 @@
       if(e.pointerType==='mouse'&&!sheet.open){const i=locationOf(e).i;if(hover!==i){hover=i;draw()}}
       return;
     }
-    const a=gesture;
-    if(a.id!==e.pointerId||!a.draw||a.blocked)return;
-    const b=locationOf(e);
+    if(gesture.id===e.pointerId&&gesture.draw)dragTo(gesture,locationOf(e));
+  };
+  function dragTo(a,b){
+    if(dead||won||replay||sheet.open)return;
+    // Return to the head to correct a blocked move without lifting the finger.
+    if(a.blocked){
+      if(b.i===head(s,a.k)){a.blocked=false;a.x=b.x;a.y=b.y}
+      return;
+    }
     for(let n=0;n<8;n++){
       const dx=b.x-a.x,dy=b.y-a.y;
       if(Math.max(Math.abs(dx),Math.abs(dy))<.66)break;
@@ -389,11 +395,14 @@
       if(!move(a.k*4+d)||dead||won){a.blocked=true;break}
       a.x+=[0,-1,0,1][d];a.y+=[-1,0,1,0][d];
     }
-  };
+  }
   canvas.onpointerup=e=>{
     const a=gesture;if(!a||a.id!==e.pointerId)return;
-    gesture=null;if(a.moved)return;
-    const b=locationOf(e),dx=b.x-a.x,dy=b.y-a.y;
+    gesture=null;
+    const b=locationOf(e);
+    if(a.draw)dragTo(a,b);
+    if(a.moved)return;
+    const dx=b.x-a.x,dy=b.y-a.y;
     if(Math.max(Math.abs(dx),Math.abs(dy))>.32)move(4*a.k+direction(dx,dy));
     else tap(a.i);
   };

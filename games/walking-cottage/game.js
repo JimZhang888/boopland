@@ -212,6 +212,7 @@
  }
  function undo(toSafe=false){
    if(sheet.open)return;
+   swipe=null;
    if(!path){
      if(backup){path=backup;backup=null;trail=replay(L,path);s=trail.at(-1);update(s);}
      return;
@@ -222,6 +223,7 @@
    update(old);
  }
  function restart(){
+   swipe=null;
    if(sheet.open)sheet.close();
    const old=s;
    if(path&&!s.won) backup=path;
@@ -262,6 +264,7 @@
    begin(n,again||!!replay(make(n),save.paths[n])?.at(-1).won);
  }
  function show(type){
+   swipe=null;
    mode=type;
    const c=$('content');c.replaceChildren();
    $('heading').textContent=t(type);
@@ -342,7 +345,10 @@
    if(!e.isPrimary||e.button!==0||sheet.open||s.won)return;
    swipe={id:e.pointerId,x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);
  });
- stage.addEventListener('pointercancel',()=>swipe=null);
+ function cancelSwipe(e){if(swipe?.id===e.pointerId)swipe=null}
+ stage.addEventListener('pointercancel',cancelSwipe);
+ stage.addEventListener('lostpointercapture',cancelSwipe);
+ window.addEventListener('blur',()=>swipe=null);
  stage.addEventListener('pointerup',e=>{
    if(!swipe||swipe.id!==e.pointerId)return;
    let x=e.clientX-swipe.x,y=e.clientY-swipe.y;swipe=null;
