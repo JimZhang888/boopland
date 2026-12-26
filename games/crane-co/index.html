@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="crane-co">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="crane-co.title">玩具吊车公司</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="game.css">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9q.5-3 3.5-2.7c3.1.1 3.6 3.6 1.3 5Q12 12.2 12 14m0 3v.1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path fill="#f9cf7c" d="m12 2 10 5v10l-10 5-10-5V7z"/><path d="m2 7 10 5 10-5M12 12v10M7 5l10 5v4"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v3m7 2 2-2m-9 5v4l3 1"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.24 6.34L22 9.46l-4.96 4.94.99 7L12 18.05 5.91 21.4l1.05-7L2 9.46l6.8-1.12Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C-7 9 6-3 12 7 18-3 31 9 12 21Z"/></symbol>
+    <symbol id="claw" viewBox="0 0 24 24"><path d="M12 1v5m-5 6-4 3v4l3 2m11-9 4 3v4l-3 2"/><rect x="6" y="6" width="12" height="6" rx="1.5"/><path d="m10 7-2 4m6-4-2 4"/></symbol>
+    <symbol id="magnet" viewBox="0 0 24 24"><path d="M3 4h6v9a3 3 0 1 0 6 0V4h6v9a9 9 0 1 1-18 0zM4 9h5m6 0h6"/></symbol>
+    <symbol id="downbox" viewBox="0 0 24 24"><path d="M12 2v9m-4-4 4 4 4-4M5 21h14"/><rect x="5" y="14" width="14" height="4" rx="1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/><rect x="4" y="10" width="16" height="11" rx="2"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M1 12h5m12 0h5M12 1v5m0 12v5"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <a class="icon" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1 data-i18n="crane-co.title">玩具吊车公司</h1>
+    <nav>
+      <button class="icon" id="sound"><svg><use href="#speaker"/></svg></button>
+      <button class="icon" id="retry" data-i18n-label="crane-co.retry" data-i18n-title="crane-co.retry"><svg><use href="#reset"/></svg></button>
+      <button class="icon" id="help" data-i18n-label="crane-co.help" data-i18n-title="crane-co.help"><svg><use href="#question"/></svg></button>
+    </nav>
+  </header>
+  <div class="stats">
+    <button id="select" data-i18n-label="crane-co.jobs" data-i18n-title="crane-co.jobs"><svg><use href="#grid"/></svg><b id="number">01</b><span>/ 16</span></button>
+    <div id="progress" data-i18n-title="crane-co.cargo"><svg><use href="#box"/></svg><b></b></div>
+    <div id="lives" data-i18n-title="crane-co.misses"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div>
+    <div id="timer" data-i18n-title="crane-co.speed"><svg><use href="#clock"/></svg><b></b></div>
+  </div>
+  <section id="stage">
+    <canvas id="yard" data-i18n-label="crane-co.move"></canvas>
+  </section>
+  <div class="tip"><div id="cue" role="status"><svg><use href="#target"/></svg><span></span></div></div>
+  <section id="controls">
+    <div class="panel" id="movePanel">
+      <div id="stick" role="group" data-i18n-title="crane-co.move" data-i18n-label="crane-co.move">
+        <svg><use href="#up"/></svg><svg><use href="#up"/></svg><svg><use href="#up"/></svg><svg><use href="#up"/></svg>
+        <i id="knob"></i>
+      </div>
+    </div>
+    <div class="panel" id="liftPanel">
+      <div class="rocker">
+        <button data-i18n-label="crane-co.up" data-i18n-title="crane-co.up" id="raise"><svg><use href="#up"/></svg></button>
+        <button data-i18n-label="crane-co.down" data-i18n-title="crane-co.down" id="lower"><svg><use href="#up"/></svg></button>
+      </div>
+      <div class="gauge"><i id="height"></i></div>
+      <button id="tool" hidden data-i18n-title="crane-co.tool" data-i18n-label="crane-co.tool"><svg><use href="#magnet"/></svg><span></span></button>
+      <button id="act"><svg><use href="#claw"/></svg><span></span></button>
+    </div>
+  </section>
+  <dialog aria-labelledby="heading">
+    <div class="sheet">
+      <button id="dismiss" class="icon" data-i18n-label="crane-co.close"><svg><use href="#close"/></svg></button>
+      <h2 id="heading"></h2>
+      <div id="content"></div>
+      <div id="buttons"></div>
+    </div>
+  </dialog>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="yard.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

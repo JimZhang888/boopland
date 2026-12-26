@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="acorn-arsenal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="acorn-arsenal.title">松果兵工厂</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="workshop.css">
+<main id="workshop">
+  <header>
+    <a id="home" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-i18n="common.back"></span>
+    </a>
+    <h1 data-i18n="acorn-arsenal.title"></h1>
+    <nav>
+      <button id="audio"></button>
+      <button id="help" data-i18n-label="acorn-arsenal.help" data-i18n-title="acorn-arsenal.help">
+        <svg viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4L2 19Q7 18 12 21Q17 18 22 19V4Q17 2 12 6V21M6 9l2 .5M6 13l2 .5M16 9.5l2-.5M16 13.5l2-.5"/></svg>
+      </button>
+      <button id="map" data-i18n-label="acorn-arsenal.map" data-i18n-title="acorn-arsenal.map">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      </button>
+    </nav>
+  </header>
+  <div id="status">
+    <button id="stage"></button>
+    <button id="wave"></button>
+    <div id="life"><svg viewBox="0 0 26 24"><path d="M13 22Q-3 11 3 5Q7 0 13 6Q19 0 23 5Q29 11 13 22Z" fill="#d96855" stroke="#965844"/><path d="M6 9q0-2 2-2" stroke="#ffdeae"/></svg><b></b></div>
+  </div>
+  <section id="field">
+    <div id="frame">
+      <canvas id="board" width="720" height="836" data-i18n-label="acorn-arsenal.field"></canvas>
+      <div id="targets"></div>
+    </div>
+  </section>
+  <section id="panel">
+    <div id="manifest"></div>
+    <div id="tip" role="status"></div>
+    <div id="dispatch">
+      <button id="press"></button>
+      <button class="send" id="lane0">A</button>
+      <button class="send" id="lane1">B</button>
+      <button class="send" id="lane2">C</button>
+    </div>
+    <div id="actions">
+      <button id="undo" data-i18n-title="acorn-arsenal.undo" data-i18n-label="acorn-arsenal.undo"><svg viewBox="0 0 24 24"><path d="M8 4 2 10l6 6M3 10h10q8 0 8 9"/></svg></button>
+      <button id="brake" data-i18n-label="acorn-arsenal.brake" data-i18n-title="acorn-arsenal.brake"></button>
+      <button id="restart" data-i18n-label="acorn-arsenal.restart" data-i18n-title="acorn-arsenal.restart"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.4 8.4 0 1 1 1 6"/></svg></button>
+      <button id="speed" data-i18n-label="acorn-arsenal.speed">1×</button>
+      <button id="go"></button>
+    </div>
+  </section>
+</main>
+<div id="shade" hidden>
+ <section role="dialog" aria-modal="true" aria-labelledby="heading" id="sheet">
+   <div id="top"><h2 id="heading"></h2>
+    <a id="return" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M4 11l8-8 8 8v10h-6v-7h-4v7H4z"/></svg></a>
+    <button id="close" data-i18n-label="acorn-arsenal.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+   </div>
+   <div id="detail"></div><div id="foot"></div>
+ </section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="messages.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="field.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

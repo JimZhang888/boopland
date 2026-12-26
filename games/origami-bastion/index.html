@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="origami-bastion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">折纸军团</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<div id="shell">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back"><span class="ico" data-icon="back"></span><span data-i18n="common.back"></span></a>
+    <h1><canvas data-figure="C"></canvas><span data-i18n="title"></span></h1>
+    <nav>
+      <button data-do="map" data-icon="map" data-i18n-label="map" data-i18n-title="map"></button>
+      <button data-do="sound" id="sound"></button>
+      <button data-do="help" data-icon="help" data-i18n-label="help" data-i18n-title="help"></button>
+    </nav>
+  </header>
+  <main>
+    <section id="field">
+      <div id="meta">
+        <button id="stage" data-do="map"></button>
+        <span id="wave"></span>
+        <span id="life" data-i18n-label="life"><i data-icon="heart"></i><b></b></span>
+        <span id="ink" data-i18n-label="ink"><i data-icon="ink"></i><b></b><small>/9</small><i id="fill"></i></span>
+      </div>
+      <div id="table">
+        <div id="sheet">
+          <canvas id="battle" width="840" height="776" data-i18n-label="board" role="img"></canvas>
+          <div id="pads"></div>
+        </div>
+      </div>
+      <button id="forecast" data-do="forecast"></button>
+    </section>
+    <section id="rack">
+      <div id="hand"></div>
+      <div id="modes"></div>
+      <div id="hint" role="status"></div>
+      <div id="controls">
+        <button data-do="deck" id="deck" data-i18n-title="deck" data-i18n-label="deck"></button>
+        <button data-do="swap" id="swap" data-i18n-title="swap"></button>
+        <button data-do="speed" id="speed" data-i18n-label="speed" data-i18n-title="speed"></button>
+        <button data-do="start" id="start" class="primary"></button>
+      </div>
+    </section>
+  </main>
+  <div id="veil" hidden><section id="panel" aria-labelledby="heading" role="dialog" aria-modal="true" tabindex="-1"></section></div>
+</div>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./engine.js"></script>
+<script src="./art.js"></script>
+<script src="./draw.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

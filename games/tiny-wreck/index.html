@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tiny-wreck">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="tiny-wreck.title">小小拆迁师</title>
+<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12q9-1 17 0"/></symbol>
+<symbol id="on" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="#eed19a"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path d="m17 9 5 6m0-6-5 6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><path d="M21 12c0 12-18 12-18 0C3-.5 21 0 21 12Z" fill="#fff9e7"/><path d="M9 9c0-5 8-3 6 1-1 2-3 1-3 4m0 3h.1"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="m3 4 7-1v7l-7 1Zm11-1 7 1v6h-7Zm-11 11 7 .2-.1 7H3Zm11 0 7-.5-.2 7-6.8.3Z"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m7 4-4 5 6 2M3 9c7-5 18-3 18 3 0 5-10 8-17 4"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><use href="#left" transform="translate(24 0) scale(-1 1)"/></symbol>
+<symbol id="hint" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9 0-8 14-8 14 0 0 5-4 5-4 9Z" fill="#ffda7d"/><path d="m9.5 20 5-.1M11 22h2M10 9l2 2 2-2m-2 2v5"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 1 7"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10C14 8 21 9 21 19"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 .8 8M3 4v6h5M10 9l5 3-5 3Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><use href="#back" transform="translate(24 0) scale(-1 1)"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><path d="m7 14-1 8 6-3 6 3-1-9" fill="#dc8360"/><circle cx="12" cy="10" r="8" fill="#f9cd78"/><path d="m8 10 3 3 5-6"/></symbol>
+<symbol id="clock" viewBox="0 0 32 32">
+<path d="M3 3q13-1 26 0v26H3Z" fill="#eb8458" stroke="#905235"/>
+<circle cx="16" cy="16" r="10" fill="#fff2c7" stroke="#915234"/>
+<path d="m12 13 4 3 5-5" stroke="#694b33" stroke-width="2.5"/></symbol>
+<symbol id="beam" viewBox="0 0 24 24"><path d="m5 3 9-1 5 2v17l-5 1-9-1Z" fill="#f4a14d" stroke="#9c5b2b"/><path d="m5 3 9 1v18m0-18 5-.5" stroke="#9c5b2b"/><path d="m9 10 2 2-2 2" stroke="#fff9d3"/></symbol>
+<symbol id="vase" viewBox="0 0 24 24"><path d="M8 3h8v3c0 3 5 3 4 9q-1 7-8 7t-8-7c-1-5 4-6 4-9Z" fill="#83b2d3" stroke="#56748b"/><path d="m9 12 6 6m-6 0 6-6" stroke="#fff5d7"/></symbol>
+</defs>
+</svg>
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<nav><button id="sound"><svg><use href="#on"/></svg></button>
+<button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#info"/></svg></button></nav>
+</header>
+<section id="task">
+<button id="levels" data-i18n-label="levels" data-i18n-title="levels"><svg><use href="#grid"/></svg><b id="number"></b><span id="name"></span></button>
+<div id="goal"><svg><use href="#clock"/></svg><span id="goalText"></span><strong id="count"></strong></div>
+<div id="limit"><svg><use href="#beam"/></svg><span data-i18n="pulls"></span><b id="amount"></b></div>
+</section>
+<div id="stage">
+<canvas data-i18n-label="access" tabindex="0"></canvas>
+<div id="safety"><svg><use href="#vase"/></svg><span></span></div>
+</div>
+<footer>
+<div id="status" role="status"></div>
+<div class="bar">
+<div class="group">
+<button id="ccw" data-i18n-label="ccw" data-i18n-title="ccw"><svg><use href="#left"/></svg></button>
+<button id="cw" data-i18n-label="cw" data-i18n-title="cw"><svg><use href="#right"/></svg></button>
+</div>
+<button id="speed" data-i18n-title="speed" data-i18n-label="speed" aria-pressed="false">1×</button>
+<button id="light" data-i18n-title="hint" data-i18n-label="hint"><svg><use href="#hint"/></svg><span data-i18n="hint"></span></button>
+<button id="rewind" data-i18n-title="undo" data-i18n-label="undo"><svg><use href="#undo"/></svg><span data-i18n="undo"></span></button>
+<button id="again" data-i18n-title="retry" data-i18n-label="retry"><svg><use href="#retry"/></svg><span data-i18n="retry"></span></button>
+<button id="replay" data-i18n-title="replay" data-i18n-label="replay"><svg><use href="#play"/></svg><span data-i18n="replay"></span></button>
+<button id="proceed" class="primary"><span></span><svg><use href="#next"/></svg></button>
+</div>
+</footer>
+</main>
+<div id="veil" hidden>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading">
+<div class="cap"><h2 id="heading"></h2><button id="close" data-i18n-label="close"><svg><use href="#cross"/></svg></button></div>
+<div id="manual">
+<p><svg><use href="#beam"/></svg><span data-i18n="guide1"></span></p>
+<p><svg><use href="#clock"/></svg><span data-i18n="guide2"></span></p>
+<p><svg><use href="#vase"/></svg><span data-i18n="guide3"></span></p>
+<p><svg><use href="#medal"/></svg><span data-i18n="guide4"></span></p>
+<p id="keys" data-i18n="keys"></p>
+</div>
+<div id="book">
+<div id="summary"></div>
+<div id="list"></div>
+<div id="note"></div>
+</div>
+</section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="texts.js"></script>
+<script src="physics.js"></script>
+<script src="levels.js"></script>
+<script src="paint.js"></script>
+<script src="view.js"></script>
+<script src="main.js"></script>
+</body></html>

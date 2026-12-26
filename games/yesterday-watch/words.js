@@ -1,0 +1,97 @@
+(() => {
+  'use strict';
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const dict=Object.fromEntries(langs.map(lang=>[lang,{}]));
+  const rows={
+    title:'昨日防线|Yesterday’s Watch|昨日の防衛線|어제의 방어선|La garde d’hier|Die Wache von gestern|La guardia de ayer|A guarda de ontem',
+    help:'守钟手册|How to play|守り方|게임 방법|Guide de jeu|Spielanleitung|Cómo jugar|Como jogar',
+    maps:'选择关卡|Choose a map|ステージ選択|지도 선택|Choix du terrain|Karte wählen|Elige un mapa|Escolha um mapa',
+    field:'通往钟楼的三条路|Three roads to the clock tower|時計塔への三つの道|시계탑으로 가는 세 길|Trois routes vers le beffroi|Drei Wege zum Uhrturm|Tres caminos al reloj|Três caminhos até a torre',
+    pad:'塔位 {n}|Socket {n}|砲台の位置 {n}|포탑 자리 {n}|Emplacement {n}|Platz {n}|Puesto {n}|Posição {n}',
+    level:'第 {n} 关|Map {n}|ステージ {n}|{n}단계|Terrain {n}|Karte {n}|Mapa {n}|Mapa {n}',
+    log:'三日预报|Three-day forecast|三日間の予報|3일 예보|Prévisions|Dreitageplan|Previsión|Previsão',
+    see:'点日期看详情|Tap a day for details|日付をタップ|날짜를 눌러 보기|Choisis un jour|Tag antippen|Toca un día|Toque em um dia',
+    day:'第 {d} 日|Day {d}|{d} 日目|{d}일 차|Jour {d}|Tag {d}|Día {d}|Dia {d}',
+    wave:'第 {w} / {n} 波|Wave {w} / {n}|第 {w} / {n} 波|공세 {w} / {n}|Vague {w} / {n}|Welle {w} / {n}|Oleada {w} / {n}|Onda {w} / {n}',
+    keys:'发条 × {n}|Keys × {n}|ねじ × {n}|태엽 × {n}|Clés × {n}|Schlüssel × {n}|Llaves × {n}|Chaves × {n}',
+    now:'今日|Today|今日|오늘|Aujourd’hui|Heute|Hoy|Hoje',
+    past:'昨日回响|Echoes|過去の塔|메아리|Échos|Echos|Ecos|Ecos',
+    heart:'钟楼耐久 {n}/3|Clock health {n}/3|時計塔の耐久 {n}/3|시계탑 체력 {n}/3|Beffroi {n}/3|Turmleben {n}/3|Torre {n}/3|Torre {n}/3',
+    undo:'撤销上次召塔并回到当时|Undo and rewind to last placement|最後の設置を取り消して巻き戻す|마지막 설치 직전으로 되감기|Revenir avant la dernière pose|Letztes Setzen zurückspulen|Volver a la última colocación y deshacerla|Voltar e desfazer a última torre',
+    start:'开始守钟|Start|開始|시작|Départ|Start|Empezar|Iniciar',
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausar',
+    resume:'继续|Resume|再開|계속|Reprendre|Weiter|Seguir|Voltar',
+    retry:'重试今日|Retry day|今日をやり直す|오늘 다시 시도|Réessayer|Tag neu starten|Reintentar|Tentar de novo',
+    reset:'从头开始今天？其他日期的记录会保留。|Restart this day? Other days stay recorded.|今日を最初からやり直しますか？ 他の日の記録は残ります。|오늘을 다시 시작할까요? 다른 날의 기록은 남아요.|Recommencer cette journée ? Les autres restent enregistrées.|Diesen Tag neu starten? Die anderen Aufnahmen bleiben erhalten.|¿Reiniciar el día? Los demás se conservarán.|Reiniciar o dia? Os outros dias ficarão gravados.',
+    speed:'速度|Speed|速度|속도|Vitesse|Tempo|Velocidad|Velocidade',
+    on:'开启音效|Enable sounds|効果音オン|효과음 켜기|Activer le son|Ton an|Activar sonido|Ativar som',
+    off:'关闭音效|Mute sounds|効果音オフ|효과음 끄기|Couper le son|Ton aus|Silenciar|Silenciar',
+    close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+    back:'返回|Back|戻る|뒤로|Retour|Zurück|Volver|Voltar',
+    gun0:'快羽|Swift|速射|속사|Rafale|Flink|Veloz|Veloz',
+    gun1:'轰铃|Bell|大鈴|종포|Cloche|Glocke|Campana|Sino',
+    gun2:'霜针|Frost|霜針|서리|Givre|Frost|Hielo|Gelo',
+    spec0:'单体连射 · 适合追赶快鼠|Rapid shots against runners|単体連射・速いネズミに有効|단일 속사 · 빠른 쥐에 강함|Tir rapide contre les sprinteurs|Schnellfeuer gegen Flitzer|Tiro rápido contra velocistas|Tiro rápido contra corredores',
+    spec1:'范围爆破 · 适合密集鼠群|Blast a whole group at once|範囲攻撃・群れに有効|범위 폭발 · 무리에 강함|Explosion contre les groupes|Explosion gegen Gruppen|Explosiones contra grupos|Explosões contra grupos',
+    spec2:'强击减速 · 对付铁甲与鼠王|Heavy slow shots for armor and kings|強打と減速・鎧と王に有効|강타와 둔화 · 갑옷과 왕에 강함|Ralentit les blindés et les rois|Bremst Panzer und Könige|Frena a blindados y reyes|Freia blindados e reis',
+    locked:'第 {n} 关解锁|Opens on map {n}|ステージ {n} で解放|{n}단계에서 해제|Dès le terrain {n}|Ab Karte {n}|Desde el mapa {n}|A partir do mapa {n}',
+    m:'布袋鼠|Packer|袋ネズミ|보따리쥐|Porteur|Träger|Porteador|Carregador',
+    r:'飞毛腿|Runner|速足|날쌘쥐|Sprinteur|Flitzer|Velocista|Corredor',
+    a:'铁甲鼠|Guard|鎧ネズミ|갑옷쥐|Blindé|Panzermaus|Blindado|Blindado',
+    k:'鼠王|King|ネズミ王|쥐 왕|Roi|König|Rey|Rei',
+    front:'{lane} 路 · {n} 只|Road {lane} · {n} mice|{lane} ルート・{n} 匹|{lane} 길 · {n}마리|Route {lane} · {n} souris|Weg {lane} · {n} Mäuse|Ruta {lane} · {n} ratones|Rota {lane} · {n} ratos',
+    first:'点金色＋召塔，拦住小鼠。每波补一把发条。|Tap the gold + to stop the mice. Get a key each wave.|金の＋を押して迎撃。次の波でねじが一つ増えます。|금색 ＋를 눌러 쥐를 막으세요. 공세마다 태엽 하나가 생겨요.|Touche le + doré. Tu gagnes une clé par vague.|Tippe auf das goldene +. Jede Welle gibt einen Schlüssel.|Toca el + dorado. Ganas una llave por oleada.|Toque no + dourado. Cada onda dá uma chave.',
+    second:'蓝塔会照昨天的时刻出现。点金色＋守住新路。|Blue towers return on cue. Tap the gold + for the new road.|青い塔は昨日と同時刻に出現。金の＋で新しい道を守ろう。|파란 포탑은 어제와 같은 시각에 돌아와요. 금색 ＋로 새 길을 지켜요.|Les tours bleues reviennent à l’heure prévue. Touche le + doré.|Blaue Türme kommen zur selben Zeit zurück. Tippe auf das goldene +.|Las torres azules vuelven a su hora. Toca el + dorado.|Torres azuis voltam na mesma hora. Toque no + dourado.',
+    waiting:'下一波还有 {s} 秒，届时补充发条。|Next wave and key in {s}s.|次の波とねじ補充まであと {s} 秒。|다음 공세와 태엽까지 {s}초.|Prochaine vague et clé dans {s} s.|Neue Welle und Schlüssel in {s} s.|Otra oleada y llave en {s} s.|Nova onda e chave em {s} s.',
+    active:'发条已用完。若漏怪，可撤销召塔再试。|No keys left. Undo to try a different spot.|ねじ切れ。巻き戻して場所を変えられます。|태엽을 다 썼어요. 되감고 다른 자리에 설치해 보세요.|Plus de clé. Annule pour essayer ailleurs.|Keine Schlüssel mehr. Spule zurück für einen neuen Versuch.|Sin llaves. Deshaz para probar otro sitio.|Sem chaves. Desfaça para testar outro lugar.',
+    deploy:'小鼠靠近时点＋。每座塔能坚守 5.5 秒。|Tap + as mice approach. Towers last 5.5 s.|近づいたら＋を押そう。塔は5.5秒間動きます。|쥐가 다가오면 ＋를 눌러요. 포탑은 5.5초간 작동해요.|Touche + à leur approche. La tour dure 5,5 s.|Bei Annäherung auf + tippen. Türme halten 5,5 s.|Toca + cuando se acerquen. Las torres duran 5,5 s.|Toque em + quando chegarem. A torre dura 5,5 s.',
+    boss:'鼠王一击破城！用霜针拖住它，让回响一起打。|The king breaks the clock! Slow him with Frost near echoes.|王は一撃で塔を壊す。過去の塔のそばで霜針を！|왕은 한 번에 탑을 부숴요! 메아리 근처에서 서리로 늦춰요.|Le roi peut tout détruire ! Ralentis-le près des échos.|Der König zerstört die Uhr! Bremse ihn mit Frost bei Echos.|¡El rey rompe el reloj! Frénalo con Hielo junto a los ecos.|O rei quebra o relógio! Use Gelo perto dos ecos.',
+    armor:'铁甲挡伤，用霜针瞄准这条路。|Use Frost against armor on this road.|鎧には霜針を使おう。|이 길엔 갑옷을 뚫는 서리를 쓰세요.|Choisis Givre contre les blindés.|Nutze Frost gegen die Panzerung.|Usa Hielo contra la armadura.|Use Gelo contra a armadura.',
+    swarm:'鼠群挤在一起时，轰铃能一炮打中好几只。|Bell hits a whole pack in one blast.|密集した群れは大鈴で一網打尽！|쥐가 뭉치면 종포로 한꺼번에 쳐요.|Cloche frappe le groupe d’un seul coup.|Die Glocke trifft mehrere Mäuse auf einmal.|Campana ataca a todo el grupo.|O Sino acerta o grupo inteiro.',
+    record:'重录这天|Re-record|再録する|다시 녹화|Réenregistrer|Neu aufnehmen|Volver a grabar|Regravar',
+    keep:'只在守住后替换这天，其他记录保留。|Only a win replaces this day. Other recordings stay.|成功した時だけこの日の記録を更新します。|성공해야 이 날만 바뀌어요. 다른 기록은 유지돼요.|Seule une victoire remplace ce jour. Les autres restent intacts.|Nur ein Sieg ersetzt diesen Tag. Andere Aufnahmen bleiben.|Solo se reemplaza este día si ganas. Los demás se mantienen.|Só a vitória substitui este dia. As outras gravações ficam.',
+    view:'看回放|Replay|再生|다시 보기|Revoir|Ansehen|Ver repetición|Rever',
+    watching:'回放中|Replay|再生中|재생 중|Rediffusion|Wiedergabe|Repetición|Repetição',
+    returning:'结束回放|Exit replay|再生終了|다시 보기 종료|Quitter|Beenden|Salir|Sair',
+    future:'按波次列出全部来敌。箭头标出当天新增路线。|All waves in order. Arrows mark new threats for this day.|全ての波を順に表示。矢印はその日の新たな敵。|공세 순서대로 표시돼요. 화살표는 오늘 추가된 적이에요.|Toutes les vagues dans l’ordre. La flèche signale les nouveaux ennemis.|Alle Wellen der Reihe nach. Pfeile zeigen neue Gegner.|Todas las oleadas en orden. Las flechas indican nuevos enemigos.|Todas as ondas em ordem. Setas marcam novos inimigos.',
+    recorded:'召塔记录|Placements|設置記録|설치 기록|Tours placées|Platzierungen|Colocaciones|Posições',
+    invalid:'改录后这天失守，请重新防守。|This day fell after an edit. Defend it again.|再録後に失敗。もう一度守ろう。|수정 후 이 날의 방어에 실패했어요. 다시 지켜 주세요.|La modification a fragilisé ce jour. Rejoue-le.|Nach der Änderung fällt dieser Tag. Spiele ihn erneut.|Tras el cambio se perdió este día. Repítelo.|Após a mudança, este dia falhou. Jogue de novo.',
+    report:'战报|Report|結果|결과|Bilan|Bericht|Informe|Resumo',
+    won:'钟声如约响起|The clock chimes|鐘が鳴った！|종이 울려요|La cloche sonne|Die Glocke läutet|Suena la campana|O sino toca',
+    lost:'钟楼失守|Clock overrun|時計塔陥落|시계탑 함락|Le beffroi est tombé|Der Uhrturm fällt|Cayó la torre|A torre caiu',
+    clear:'三日守住了！|Three days safe!|三日間守り抜いた！|사흘 방어 성공！|Trois jours sauvés !|Drei Tage geschafft!|¡Tres días a salvo!|Três dias a salvo!',
+    complete:'十二座钟楼，平安报时|All twelve clocks chime|十二の鐘が響く|열두 시계탑의 종소리|Les douze cloches sonnent|Alle zwölf Uhren schlagen|Suenan los doce relojes|Os doze relógios tocam',
+    kills:'拦下 {x} / {n} 只|Stopped {x} / {n}|撃退 {x} / {n}|저지 {x} / {n}|Arrêtées {x} / {n}|Gestoppt {x} / {n}|Frenados {x} / {n}|Barrados {x} / {n}',
+    missed:'{lane} 路的{kind}闯入钟楼。试试撤销，或换个塔位。|A {kind} got through on road {lane}. Rewind or change your position.|{lane} から{kind}が侵入。巻き戻して場所を変えてみよう。|{lane} 길의 {kind} 침입! 되감거나 위치를 바꿔 보세요.|Intrusion sur la route {lane} ({kind}). Annule ou change de position.|Durchbruch auf Weg {lane} ({kind}). Spule zurück oder wechsle den Platz.|Entró por {lane} ({kind}). Deshaz o cambia de posición.|Entrada por {lane} ({kind}). Desfaça ou mude a posição.',
+    saved:'今天的塔已录好。明天它们会在原时原地出现。|Today’s towers will return tomorrow at the same time and place.|今日の塔は明日も同じ時刻、同じ場所に現れます。|오늘의 포탑은 내일 같은 시각, 같은 자리에 돌아와요.|Tes tours reviendront demain à la même heure, au même endroit.|Morgen erscheinen deine Türme zur gleichen Zeit am gleichen Ort.|Tus torres volverán mañana a la misma hora y en el mismo lugar.|Suas torres voltarão amanhã na mesma hora e no mesmo lugar.',
+    next:'下一关|Next map|次の地図|다음 지도|Suite|Nächste Karte|Siguiente|Próximo',
+    stars:'三日合计每损失一颗心少一星，通关至少一星。|Lose one star per heart lost across all three days. One star is guaranteed on victory.|三日間でハートを失うごとに星が一つ減ります。クリアで星一つは確定。|사흘간 잃은 하트마다 별 하나가 줄어요. 성공하면 최소 한 개를 받아요.|Une étoile en moins par cœur perdu en trois jours. Une étoile minimum en cas de victoire.|Pro verlorenem Herz in drei Tagen ein Stern weniger. Ein Sieg bringt mindestens einen Stern.|Pierdes una estrella por corazón en los tres días. Ganas al menos una si vences.|Cada coração perdido nos três dias desconta uma estrela. Vitória garante pelo menos uma.',
+    rule1:'守住钟楼三天，每天有三颗心。普通小鼠、飞毛腿扣一颗，铁甲扣两颗，鼠王会直接撞坏钟楼。|Protect the clock for three days. Start each day with three hearts. Packers and runners cost one, guards two, kings all three.|時計塔を三日間守ろう。毎日ハートは三つ。袋ネズミと速足は一つ、鎧は二つ、王は三つ奪います。|사흘 동안 시계탑을 지켜요. 매일 하트 세 개로 시작해요. 일반 쥐와 날쌘쥐는 하나, 갑옷쥐는 둘, 왕은 셋을 빼앗아요.|Protège le beffroi trois jours. Tu as trois cœurs par jour. Porteurs et sprinteurs en coûtent un, blindés deux, rois trois.|Schütze die Uhr drei Tage. Täglich hast du drei Herzen. Träger und Flitzer kosten eins, Panzermäuse zwei, Könige drei.|Protege la torre tres días. Tienes tres corazones por día. Un ratón normal o veloz quita uno, un blindado dos y el rey tres.|Proteja a torre por três dias. São três corações por dia. Ratos comuns e corredores tiram um, blindados dois e reis três.',
+    rule2:'每波加一把发条，可留到后面用。选小鸟，点＋立即召塔 5.5 秒。可暂停布塔，点撤销退回上次召塔前。|Each wave adds one key. Save it or pick a bird and tap + for a 5.5 s tower. Build while paused or undo to rewind.|各波でねじを一つ入手。貯めてもOK。鳥を選び＋で5.5秒間設置。停止中も設置でき、取り消すと時も戻ります。|공세마다 태엽 하나를 받아 모을 수 있어요. 새를 고르고 ＋를 눌러 5.5초간 설치해요. 일시 정지 중에도 설치하고 되감을 수 있어요.|Chaque vague donne une clé à garder ou dépenser. Choisis un oiseau et touche + pour 5,5 s. Pose en pause ou annule pour remonter le temps.|Jede Welle gibt einen Schlüssel. Spare ihn oder wähle einen Vogel und tippe auf + für 5,5 s. Baue auch in der Pause. Rückgängig spult zurück.|Cada oleada da una llave. Guárdala o elige un ave y toca + para colocarla 5,5 s. Puedes hacerlo en pausa. Deshacer rebobina el tiempo.|Cada onda dá uma chave. Guarde ou escolha uma ave e toque em + para colocar por 5,5 s. É possível jogar em pausa e desfazer voltando no tempo.',
+    rule3:'日期下的字母是每波新增的路线。点日期看预报或重录。蓝塔按记录重现，优先打录制日新增的敌人，还能和今日塔叠放。|Letters below each day show the new road per wave. Tap a day to scout or re-record. Blue echoes target their own day’s mice first. You can stack a tower on them.|日付の下は各波で増える道。日付で予報や再録へ。青い塔は記録日の敵を優先し、上に重ねて設置できます。|날짜 아래 글자는 공세마다 추가된 길이에요. 날짜를 눌러 예보를 보거나 다시 녹화해요. 파란 탑은 녹화일에 추가된 적을 우선하며 겹쳐 놓을 수 있어요.|Les lettres indiquent la nouvelle route par vague. Touche un jour pour prévoir ou réenregistrer. Les échos bleus visent d’abord leurs propres ennemis. Superpose tes tours aux échos.|Die Buchstaben zeigen den neuen Weg je Welle. Tippe auf Tage für Vorschau oder Neuaufnahme. Blaue Echos zielen zuerst auf ihre eigenen Gegner. Türme können darauf stehen.|Las letras indican la nueva ruta de cada oleada. Toca un día para consultar o regrabar. Los ecos azules atacan primero a sus propios ratones. Puedes colocar torres encima.|As letras indicam a nova rota de cada onda. Toque no dia para prever ou regravar. Ecos azuis miram primeiro nos próprios ratos. É possível pôr torres sobre eles.',
+    auto:'每波开始时自动暂停|Pause at each new wave|波が始まると自動停止|공세 시작 시 자동 정지|Pause à chaque nouvelle vague|Bei jeder Welle pausieren|Pausar en cada oleada|Pausar a cada onda',
+    keyboard:'空格 暂停 / 继续　1–3 选塔　Z 撤销|Space pause / resume · 1–3 birds · Z undo|空白 停止・再開　1–3 選択　Z 戻す|스페이스 정지/계속 · 1–3 선택 · Z 취소|Espace pause · 1–3 oiseaux · Z annuler|Leertaste Pause · 1–3 Vögel · Z zurück|Espacio pausa · 1–3 aves · Z deshacer|Espaço pausa · 1–3 aves · Z desfazer',
+    noSave:'无法保存，仅本次有效|Storage unavailable. This session only.|保存不可。今回のみ有効。|저장 불가. 이번에만 유지돼요.|Stockage indisponible. Session en cours uniquement.|Speicher nicht verfügbar. Nur diese Sitzung.|Sin almacenamiento. Solo esta sesión.|Sem armazenamento. Só nesta sessão.'
+  };
+  const names=[
+    '初鸣小径|First Chime|初鳴りの道|첫 종소리|Premier carillon|Erster Klang|Primer repique|Primeiro toque',
+    '错拍弯道|Offbeat Bend|裏拍の坂|엇박자 굽이|Le contretemps|Im Gegentakt|Contratiempo|Contratempo',
+    '飞梭三岔|Shuttle Fork|早足の分岐|세 갈래 길|Trois passages|Drei Pfade|Tres vías|Três vias',
+    '铜铃巷|Bell Alley|鈴の小路|방울 골목|Rue des cloches|Glockengasse|Calle del cobre|Rua dos sinos',
+    '蜂拥时刻|Rush Hour|混み合う時刻|혼잡 시간|Heure de pointe|Stoßzeit|Hora punta|Hora do rush',
+    '霜针关口|Frost Gate|霜の関所|서리 관문|Porte de givre|Frosttor|Paso helado|Passo de gelo',
+    '回音谷|Echo Vale|こだまの谷|메아리 골짜기|Val des échos|Echotal|Valle del eco|Vale do eco',
+    '王冠斜坡|Crown Hill|王冠の坂|왕관 언덕|Col royal|Kronenberg|Cuesta real|Ladeira real',
+    '逆转钟摆|Backswing|逆さ振り子|역진자|Le pendule|Pendelweg|El péndulo|O pêndulo',
+    '守夜曲|Night Watch|夜の番|야간 경비|Garde de nuit|Nachtwache|Vigilia|Vigília',
+    '失落一刻|Lost Minute|消えた一分|사라진 1분|Minute perdue|Verlorene Zeit|Minuto perdido|Minuto perdido',
+    '十二时正|High Noon|正午の鐘|정오의 종|Midi pile|Punkt zwölf|Mediodía|Meio-dia'
+  ];
+  names.forEach((v,i)=>rows['map'+i]=v);
+  for(const [key,s] of Object.entries(rows)){
+    const items=s.split('|');
+    if(items.length!==langs.length)throw new Error(key);
+    langs.forEach((lang,i)=>dict[lang][key]=items[i]);
+  }
+  BooplandI18n.register('yesterday',dict);
+})();

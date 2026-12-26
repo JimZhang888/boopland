@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="shadow-gallery">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="shadow-gallery.title">光影博物馆</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<link rel="stylesheet" href="gallery.css">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M4 12H21"/></symbol>
+    <symbol id="ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9q.2-3.3 3.5-3c3 .2 4 3 2 5-1.4 1.4-2.6 1.3-2.6 3M12 17h.1"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z M16 9q3 3 0 6M19 6q5 6 0 12"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z M16 10l5 5m-5 0 5-5"/></symbol>
+    <symbol id="album" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1M5 12l4 1M15 10l4-1M15 13l4-1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .8 7"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16c0-3.4-4-4-3-9 1.4-6.1 10.6-6.1 12 0 1 5-3 5.6-3 9Zm0 3h6m-4 2.5h2M12 16v-5l2-2m-2 2-2-2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M19 16A9 9 0 0 1 9 4a9 9 0 1 0 10 12Z M17 3v6M14 6h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 6L21 5"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="shadow-gallery.title"></h1>
+    <div class="utility">
+      <button id="sound" data-i18n-label="shadow-gallery.sound" data-i18n-title="shadow-gallery.sound"><svg><use href="#audio"/></svg></button>
+      <button id="help" data-i18n-label="shadow-gallery.help" data-i18n-title="shadow-gallery.help"><svg><use href="#ask"/></svg></button>
+    </div>
+  </header>
+  <section id="caption">
+    <div class="switcher">
+      <button id="prev" data-i18n-label="shadow-gallery.prev"><svg class="left"><use href="#arrow"/></svg></button>
+      <h2 id="work" aria-live="polite"></h2>
+      <button id="next" data-i18n-label="shadow-gallery.next"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <button id="book" data-i18n-title="shadow-gallery.book"><svg><use href="#album"/></svg><span data-i18n="shadow-gallery.book"></span><b></b></button>
+  </section>
+  <div class="room">
+    <canvas tabindex="0" id="scene" data-i18n-label="shadow-gallery.drag" aria-describedby="prompt meter"></canvas>
+    <output id="meter" class="sr"></output>
+  </div>
+  <footer>
+    <div id="playing">
+      <label id="lamp" hidden><svg><use href="#sun"/></svg><span data-i18n="shadow-gallery.light"></span>
+        <input id="tilt" type="range" min="-36" max="36" step="1" data-i18n-label="shadow-gallery.light"><b></b>
+      </label>
+      <p id="prompt"></p>
+      <div id="bar">
+        <button id="reset" data-i18n-label="shadow-gallery.reset" data-i18n-title="shadow-gallery.reset"><svg><use href="#undo"/></svg><span data-i18n="shadow-gallery.reset"></span></button>
+        <div id="arrows">
+          <button data-dir="0" data-i18n-label="shadow-gallery.left"><svg><use href="#back"/></svg></button>
+          <button data-dir="2" data-i18n-label="shadow-gallery.up"><svg class="up"><use href="#back"/></svg></button>
+          <button data-dir="3" data-i18n-label="shadow-gallery.down"><svg class="down"><use href="#back"/></svg></button>
+          <button data-dir="1" data-i18n-label="shadow-gallery.right"><svg class="left"><use href="#back"/></svg></button>
+        </div>
+        <button id="hint" data-i18n-label="shadow-gallery.hint" data-i18n-title="shadow-gallery.hint"><svg><use href="#bulb"/></svg><span data-i18n="shadow-gallery.hint"></span></button>
+      </div>
+    </div>
+    <div id="won" hidden>
+      <h3 role="status"><svg><use href="#tick"/></svg><span></span></h3>
+      <div class="winButtons">
+        <button id="again" data-i18n-label="shadow-gallery.replay" data-i18n-title="shadow-gallery.replay"><svg><use href="#undo"/></svg></button>
+        <button id="alternate"><svg><use href="#moon"/></svg><span></span></button>
+        <button class="primary" id="forward"><span></span><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <small id="note" hidden></small>
+  </footer>
+</main>
+<dialog id="info" aria-labelledby="heading">
+  <div class="dialogHeader"><h2 id="heading"></h2><button id="dismiss" data-i18n-label="shadow-gallery.close"><svg><use href="#close"/></svg></button></div>
+  <section id="manual">
+    <p><svg><use href="#back"/></svg><span data-i18n="shadow-gallery.how1"></span></p>
+    <p><svg><use href="#sun"/></svg><span data-i18n="shadow-gallery.how2"></span></p>
+    <p><svg><use href="#bulb"/></svg><span id="threshold"></span></p>
+    <p><svg><use href="#moon"/></svg><span data-i18n="shadow-gallery.how4"></span></p>
+    <button class="primary" data-i18n="shadow-gallery.ok"></button>
+  </section>
+  <section id="collection">
+    <div class="tabs"><button id="dayTab"><svg><use href="#sun"/></svg><span></span></button><button id="nightTab"><svg><use href="#moon"/></svg><span></span></button></div>
+    <p id="albumTip"></p>
+    <div id="plates"></div>
+  </section>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="studio.js"></script>
+<script src="works.js"></script>
+<script src="hall.js"></script>
+<script src="visit.js"></script>
+</body>
+</html>

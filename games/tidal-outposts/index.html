@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tidal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="tidal.title">潮汐哨塔</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="harbor.css">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+  <symbol id="sea" viewBox="0 0 28 24"><path d="M2 15Q6 19 10 15Q14 19 18 15Q22 19 26 15M2 20Q6 24 10 20Q14 24 18 20Q22 24 26 20" stroke="#548784"/><path d="M5 11Q10 10 12 6Q17 -1 23 7Q16 6 19 12" fill="#9dcebe" stroke="#497370"/></symbol>
+  <symbol id="atlas" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-2v16l-7 2-6-3-7 3ZM9 2v16m6-13v16" fill="#eee1b2"/><path d="m4 15 3-5 6 2 6-5" stroke="#b66041" stroke-dasharray="1 3"/></symbol>
+  <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 9q3 3 0 6m3-9q5 6 0 12"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Zm14 1 5 5m0-5-5 5"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3.1 3.1 0 116 1c-.8 2-3 1.4-3 4m0 3v.1"/></symbol>
+  <symbol id="shell" viewBox="0 0 24 24"><path d="M8 20 2 12Q0 8 4 7Q4 3 8 4Q11 0 15 4Q20 3 20 7Q25 8 22 12L16 20Q13 23 8 20Z" fill="#f7c26e" stroke="#965e36"/><path d="m5 8 5 9m9-9-5 9m-2-12v11" stroke="#bc7841" stroke-width="1.3"/></symbol>
+  <symbol id="life" viewBox="0 0 24 24"><path d="M12 21Q-2 12 3 6Q7 1 12 6Q17 1 21 6Q26 12 12 21Z" stroke="#a44f42" fill="#e4816a"/><path d="M5 10q0-3 3-3" stroke="#ffe5ce"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M7 20V4l-4 4M7 4l4 4m6-4v16l-4-4m4 4 4-4"/></symbol>
+  <symbol id="gate" viewBox="0 0 24 24"><path d="M3 13V4h3v8m12 0V4h3v9M6 9h12m-12-4h12" stroke="#88603c" fill="#ebc283"/><path d="M2 16q3 3 6 0t7 0q3 3 7 0m-20 4q3 3 6 0t7 0q3 3 7 0M10 12l-1 1m5-1 1 1" stroke="#367883"/></symbol>
+</svg>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back"><svg><use href="#arrow"/></svg><span data-i18n="common.back"></span></a>
+    <h1><svg><use href="#sea"/></svg><span data-i18n="tidal.title"></span></h1>
+    <div><button id="sound"></button><button id="guide" data-i18n-label="tidal.guide" data-i18n-title="tidal.guide"><svg><use href="#help"/></svg></button></div>
+  </header>
+  <section id="hud">
+    <button id="level"><svg><use href="#atlas"/></svg><span></span>⌄</button>
+    <strong data-i18n-title="tidal.hp"><svg><use href="#life"/></svg><span id="hp"></span></strong>
+    <strong data-i18n-title="tidal.coins"><svg><use href="#shell"/></svg><span id="cash"></span></strong>
+    <button id="speed" data-i18n-label="tidal.speed"></button>
+    <button id="stop" data-i18n-label="tidal.pause" data-i18n-title="tidal.pause"><svg><use href="#pause"/></svg></button>
+  </section>
+  <section id="field">
+    <div id="chart">
+      <canvas id="map" width="720" height="552" data-i18n-label="tidal.goal"></canvas>
+      <div id="sites"></div>
+    </div>
+  </section>
+  <aside>
+    <button id="forecast">
+      <span id="wave"></span>
+      <div><span id="current"></span><b id="until"></b><span id="next"></span></div>
+      <i id="bar"></i>
+    </button>
+    <div id="hint" role="status"></div>
+    <section id="work">
+      <div id="types">
+        <button id="raft" data-cmd="raft"><canvas width="104" height="104"></canvas><span data-i18n="tidal.raft"></span></button>
+        <button id="stone" data-cmd="stone"><canvas width="104" height="104"></canvas><span data-i18n="tidal.stone"></span></button>
+      </div>
+      <div id="guns"></div>
+      <div id="info"></div>
+      <div id="options"></div>
+    </section>
+    <footer>
+      <button id="sluice" data-i18n-title="tidal.push"><svg><use href="#gate"/></svg><span></span></button>
+      <button id="launch" class="primary"></button>
+    </footer>
+  </aside>
+</main>
+<dialog id="sheet" aria-labelledby="headline">
+  <div id="sheetTop"><h2 id="headline"></h2><button id="dismiss" data-i18n-label="tidal.close"><svg><use href="#close"/></svg></button></div>
+  <article></article>
+  <div id="actions"></div>
+  <a href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="tides.js"></script>
+<script src="paint.js"></script>
+<script src="harbor.js"></script>
+</body>
+</html>

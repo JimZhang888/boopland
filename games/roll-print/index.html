@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="roll-print">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="roll-print.title">滚滚印章</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./style.css">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12 10 19M4 12H21"/></symbol>
+  <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19"/></symbol>
+  <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9 22 15M22 9 16 15"/></symbol>
+  <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9A2.8 2.8 0 1 1 13 11.8Q12 12.2 12 14M12 17V16.8"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="medal" viewBox="0 0 24 24"><path d="M7 13L5 22 12 19 19 22 17 13" fill="#e5a656"/><circle cx="12" cy="9" r="7.6" fill="#ffe29b"/><path d="M8.5 9.1 11 11.6 15.7 6.9"/></symbol>
+  <symbol id="view" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M5 8A8.4 8.4 0 1 1 4 15M4 3V9H10"/></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M9 4 3 10 9 16M4 10H14Q22 10 20 16Q19 20 12 20"/></symbol>
+  <symbol id="lamp" viewBox="0 0 24 24"><path d="M9 17Q9 15 7 13A7 7 0 1 1 17 13Q15 15 15 17ZM9.5 20H14.5M11 22H13M12 17V12L15 9M12 12L9 9"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M7 3L16 12 7 21"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+  <symbol id="good" viewBox="0 0 24 24"><path d="M4 12 10 18 20 6"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M3 12H5M10 12H14M19 12H21"/></symbol>
+</svg>
+<div id="shell">
+  <header>
+    <a href="../../games.html" id="home" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+    <h1><canvas id="logo" aria-hidden="true"></canvas><span data-i18n="roll-print.title"></span></h1>
+    <div class="tools">
+      <button id="sound"><svg><use href="#audio"/></svg></button>
+      <button id="help" data-i18n-label="roll-print.help" data-i18n-title="roll-print.help"><svg><use href="#question"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="play">
+      <div class="status">
+        <button id="levels" data-i18n-title="roll-print.levels"><svg><use href="#grid"/></svg><b id="level"></b></button>
+        <div><span data-i18n="roll-print.moves"></span><b id="steps"></b></div>
+        <div class="gold"><svg><use href="#medal"/></svg><span data-i18n="roll-print.gold"></span><b id="par"></b></div>
+        <button id="peek" data-i18n-label="roll-print.peek" data-i18n-title="roll-print.peek" aria-pressed="false"><svg><use href="#view"/></svg></button>
+      </div>
+      <canvas id="scene" role="img" data-i18n-label="roll-print.board"></canvas>
+      <div id="advice" role="status"><span id="tip"></span></div>
+    </section>
+    <section class="book">
+      <div class="order">
+        <div class="sub"><span data-i18n="roll-print.goals"></span> <b id="count"></b></div>
+        <div id="targets" class="marks"></div>
+      </div>
+      <div class="controller">
+        <div class="sub" data-i18n="roll-print.preview"></div>
+        <div id="pad">
+          <div id="under"><canvas></canvas><span data-i18n="roll-print.bottom"></span></div>
+          <button data-dir="0"><canvas></canvas><svg><use href="#chev"/></svg></button>
+          <button data-dir="1"><canvas></canvas><svg><use href="#chev"/></svg></button>
+          <button data-dir="2"><canvas></canvas><svg><use href="#chev"/></svg></button>
+          <button data-dir="3"><canvas></canvas><svg><use href="#chev"/></svg></button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="undo"><svg><use href="#rewind"/></svg><span data-i18n="roll-print.undo"></span></button>
+        <button id="restart"><svg><use href="#again"/></svg><span data-i18n="roll-print.retry"></span></button>
+        <button id="hint"><svg><use href="#lamp"/></svg><span data-i18n="roll-print.hint"></span></button>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="popup" aria-labelledby="heading">
+  <div class="modalhead">
+    <button id="dismiss" data-i18n-label="roll-print.close"><svg><use href="#close"/></svg></button>
+    <h2 id="heading"></h2>
+  </div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./engine.js"></script>
+<script src="./art.js"></script>
+<script src="./scene.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

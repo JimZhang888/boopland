@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pocket-islet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="pocket-islet.title">掌心造物岛</title>
+<script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+<div id="shell">
+  <header>
+    <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i><span data-i18n="common.back">返回大厅</span></a>
+    <h1 data-i18n="pocket-islet.title">掌心造物岛</h1>
+    <nav>
+      <button id="album" data-label="album"><i data-icon="album"></i><span data-i18n="pocket-islet.album"></span></button>
+      <button id="guide" data-label="guide"><i data-icon="book"></i><span data-i18n="pocket-islet.guide"></span></button>
+      <button id="sound"></button>
+    </nav>
+  </header>
+  <main>
+    <div id="stage">
+      <div id="canvasBox">
+        <canvas id="scene" tabindex="0" data-i18n-label="pocket-islet.board"></canvas>
+        <div id="tip" data-i18n="pocket-islet.spin"></div>
+        <div id="float" hidden></div>
+      </div>
+      <div class="tools">
+        <button id="left" data-label="left"><i data-icon="left"></i></button>
+        <button id="view" data-label="flat"><i data-icon="layers"></i><span></span></button>
+        <button id="right" data-label="right"><i data-icon="right"></i></button>
+        <button id="photo" data-label="photo"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <aside>
+      <section id="info">
+        <div class="status">
+          <button id="level" data-label="levels"><i data-icon="flag"></i><span></span><i data-icon="down"></i></button>
+          <div id="moves"></div>
+        </div>
+        <div id="score"></div>
+        <button id="goals" data-label="guide"></button>
+      </section>
+      <section id="play">
+        <div class="caption"><span id="choose"></span></div>
+        <div id="cards"></div>
+        <div id="feedback" role="status"></div>
+        <div id="actions">
+          <button id="retry" data-label="retry"><i data-icon="retry"></i></button>
+          <button id="undo" data-label="undo"><i data-icon="undo"></i><span data-i18n="pocket-islet.undo"></span></button>
+          <button id="build" class="primary"></button>
+        </div>
+      </section>
+    </aside>
+    <section id="frame" hidden>
+      <button id="exitPhoto"><i data-icon="back"></i><span data-i18n="pocket-islet.return"></span></button>
+      <button id="savePhoto" class="primary"></button>
+      <button id="export" data-label="download"><i data-icon="download"></i></button>
+    </section>
+  </main>
+</div>
+<div id="overlay" hidden>
+  <section role="dialog" aria-modal="true" aria-labelledby="heading" id="sheet">
+    <div class="sheetTop"><h2 id="heading"></h2><button id="close" data-label="close"><i data-icon="close"></i></button></div>
+    <div id="pages"></div>
+  </section>
+</div>
+<div id="toast" hidden role="status"></div>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./island.js"></script>
+<script src="./art.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="marble">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="marble.title">弹珠机关工坊</title>
+<script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="workshop.css">
+<header>
+  <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-ic="back"><span data-i18n="common.back"></span></a>
+  <h1><canvas width="124" height="100" id="logo" aria-hidden="true"></canvas><span data-i18n="marble.title"></span></h1>
+  <nav><button id="sound"></button><button id="help" data-ic="help"></button></nav>
+</header>
+<main>
+  <section id="work">
+    <div id="levelbar">
+      <button id="levels" data-ic="grid"><b></b></button>
+      <h2 id="name"></h2>
+      <div class="spacer"></div>
+      <span id="bell" class="count"><canvas width="112" height="100"></canvas><b></b></span>
+      <span id="goal" class="count"><canvas width="112" height="100"></canvas><b></b></span>
+    </div>
+    <div id="stage"><canvas tabindex="0" id="board" data-i18n-label="marble.board"></canvas></div>
+    <div id="viewbar">
+      <button id="spin" data-ic="spin"></button><button id="view" data-ic="view"></button>
+      <div class="spacer"></div>
+      <button id="free" data-ic="free"><span></span></button>
+    </div>
+  </section>
+  <aside>
+    <div id="info" role="status" aria-live="polite"><span></span></div>
+    <div id="railbox">
+      <div id="tools">
+        <strong id="toolname" data-i18n="marble.parts"></strong>
+        <button id="rise" data-ic="rise"><b></b></button>
+        <button id="more" data-ic="more"><b></b></button>
+        <button id="clock" data-ic="clock"><span></span></button>
+      </div>
+      <div id="tray"></div>
+    </div>
+    <div id="transport" hidden>
+      <div id="beat"></div>
+      <div id="meter"><div></div></div>
+      <div class="row">
+        <button id="pause"></button>
+        <button id="speed"></button>
+        <button id="rerun" data-ic="reset"></button>
+      </div>
+    </div>
+    <div id="actions">
+      <button id="undo" data-ic="undo"></button>
+      <button id="redo" data-ic="redo"></button>
+      <button id="erase" data-ic="erase"></button>
+      <button id="reset" data-ic="reset"></button>
+      <button id="hint" data-ic="hint"><span data-i18n="marble.hint"></span></button>
+    </div>
+    <div class="row" id="bottom"><button id="edit" data-ic="edit" hidden></button><button id="run" class="primary"><span></span></button></div>
+  </aside>
+</main>
+<dialog id="book">
+  <div class="row"><h2></h2><button id="close" data-ic="close"></button></div>
+  <div id="pages"></div>
+</dialog>
+<canvas id="drag" width="200" height="184" hidden></canvas>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="mechanics.js"></script>
+<script src="atelier.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

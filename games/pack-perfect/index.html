@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pack">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="pack.title">立体装箱大师</title>
+  <script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<div id="desk">
+  <header>
+    <a class="tool" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i><span data-i18n="common.back"></span></a>
+    <h1><i data-icon="case"></i><span data-i18n="pack.title"></span></h1>
+    <div class="tools">
+      <button id="sound" class="tool"></button>
+      <button id="help" class="tool" data-i18n-label="pack.help" data-i18n-title="pack.help"><i data-icon="help"></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="workspace">
+      <div class="line">
+        <button id="levels" data-i18n-title="pack.levels"><i data-icon="grid"></i><b></b><span></span><i data-icon="down"></i></button>
+        <span class="size"><i data-icon="cube"></i><b id="caseSize"></b></span>
+      </div>
+      <div id="stage">
+        <canvas id="scene" tabindex="0" data-i18n-label="pack.canvas"></canvas>
+        <div id="confetti" aria-hidden="true"></div>
+      </div>
+      <div id="status" role="status"><span id="height"></span><span id="message"></span></div>
+      <div id="toolbar">
+        <button id="view" data-i18n-title="pack.view" data-i18n-label="pack.view"><i data-icon="view"></i><span data-i18n="pack.view"></span></button>
+        <button id="home" data-i18n-title="pack.home" data-i18n-label="pack.home"><i data-icon="home"></i></button>
+        <em></em>
+        <button id="undo" data-i18n-title="pack.undo" data-i18n-label="pack.undo"><i data-icon="undo"></i><span data-i18n="pack.undo"></span></button>
+        <button id="reset" data-i18n-title="pack.reset" data-i18n-label="pack.reset"><i data-icon="reset"></i></button>
+        <button id="hint" data-i18n-title="pack.hint" data-i18n-label="pack.hint"><i data-icon="hint"></i><span data-i18n="pack.hint"></span></button>
+      </div>
+    </section>
+    <section id="list">
+      <div id="count"><i data-icon="list"></i><h2 data-i18n="pack.list"></h2><strong></strong></div>
+      <div id="tray"></div>
+      <div id="selected"><b></b><span></span><small></small></div>
+      <div id="axes">
+        <button data-axis="x" data-i18n-label="pack.rx" data-i18n-title="pack.rx"><i data-icon="x"></i>X</button>
+        <button data-axis="y" data-i18n-label="pack.ry" data-i18n-title="pack.ry"><i data-icon="y"></i>Y</button>
+        <button data-axis="z" data-i18n-label="pack.rz" data-i18n-title="pack.rz"><i data-icon="z"></i>Z</button>
+      </div>
+      <button id="primary" class="primary"><i></i><span></span></button>
+    </section>
+  </main>
+</div>
+<dialog aria-labelledby="heading">
+  <div id="sheet">
+    <button id="exit" class="tool" data-i18n-label="pack.cancel"><i data-icon="exit"></i></button>
+    <h2 id="heading"></h2>
+    <div id="body"></div>
+    <div id="actions"></div>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="puzzle.js"></script>
+<script src="paper3d.js"></script>
+<script src="atelier.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

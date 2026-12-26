@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="mountain-spirit-pass">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="title">山海镇妖关</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="7"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main id="shell">
+  <header>
+    <a href="../../games.html" id="back" data-i18n-label="common.back"><svg data-icon="back"></svg><span data-i18n="common.back">返回大厅</span></a>
+    <h1><svg data-icon="mark"></svg><span data-i18n="title">山海镇妖关</span></h1>
+    <button id="audio"></button>
+    <button id="help" data-i18n-label="guide" data-i18n-title="guide"><svg data-icon="help"></svg></button>
+  </header>
+  <div id="stats">
+    <button id="chapter"><svg data-icon="flag"></svg><span></span><svg data-icon="down"></svg></button>
+    <b data-i18n-title="health" data-i18n-label="health"><svg data-icon="life"></svg><output id="hp"></output></b>
+    <b data-i18n-title="money" data-i18n-label="money"><svg data-icon="coin"></svg><output id="gold"></output></b>
+  </div>
+  <section id="field">
+    <div id="paper">
+      <canvas id="board" tabindex="0" data-i18n-label="board"></canvas>
+      <div id="pause" hidden data-i18n="paused"></div>
+      <div id="notice" hidden role="status"></div>
+    </div>
+  </section>
+  <aside>
+    <button id="wave" data-i18n-title="scout"><strong></strong><div id="lineup"></div><svg data-icon="next"></svg></button>
+    <div id="guide"><span id="hint" role="status"></span><button id="cancel" data-i18n-label="close"><svg data-icon="close"></svg></button></div>
+    <div id="cards"></div>
+    <div id="spells">
+      <button id="move"><canvas width="128" height="128"></canvas><span></span></button>
+      <button id="cast"><canvas width="128" height="128"></canvas><span></span></button>
+    </div>
+    <div id="controls">
+      <button id="reset" data-i18n-label="retry" data-i18n-title="retry"><svg data-icon="reset"></svg></button>
+      <button id="speed" data-i18n-label="speed" data-i18n-title="speed"></button>
+      <button id="go"></button>
+    </div>
+  </aside>
+</main>
+<dialog id="dialog">
+  <div id="sheet"></div>
+  <button id="close" data-i18n-label="close"><svg data-icon="close"></svg></button>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="campaign.js"></script>
+<script src="engine.js"></script>
+<script src="ink.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

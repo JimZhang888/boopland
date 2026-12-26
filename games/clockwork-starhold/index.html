@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="starhold">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="starhold.title">发条星城</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="star.css">
+  <main>
+    <header>
+      <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg>
+        <span data-i18n="common.back">返回大厅</span>
+      </a>
+      <h1 data-i18n="starhold.title">发条星城</h1>
+      <button id="help" data-i18n-label="starhold.guide" data-i18n-title="starhold.guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 1 1 4 3c-1 .3-1 1-1 2M12 17v.2"/></svg></button>
+      <button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="speaker" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+      <button id="speed" data-i18n-title="starhold.speed">1×</button>
+      <button id="pause" data-i18n-label="starhold.pause" data-i18n-title="starhold.pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+    </header>
+    <div id="hud">
+      <button id="map" data-i18n-title="starhold.map"><svg viewBox="0 0 24 24"><path d="M4 17L9 6L16 13L21 5"/><circle cx="4" cy="17" r="2.5"/><circle cx="9" cy="6" r="2.5"/><circle cx="16" cy="13" r="2.5"/><circle cx="21" cy="5" r="2"/></svg><span></span></button>
+      <div id="life" role="img"></div>
+      <button id="bank"><canvas width="80" height="80"></canvas><b></b><span>+</span></button>
+    </div>
+    <section id="stage">
+      <canvas id="board" width="720" height="720" data-i18n-label="starhold.board" role="img"></canvas>
+    </section>
+    <section id="radar">
+      <div class="wave">
+        <strong id="wave"></strong>
+        <span id="status"></span>
+      </div>
+      <div id="queue"></div>
+      <div class="rail"><i id="bar"></i></div>
+    </section>
+    <p id="hint" role="status"></p>
+    <div id="controls">
+      <div id="rings"></div>
+      <button id="go"></button>
+    </div>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div id="sheet">
+      <div id="caption"><h2 id="heading"></h2><button id="close" data-i18n-label="starhold.close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
+      <div id="content"></div>
+      <div id="foot"></div>
+      <a id="exit" href="../../games.html" data-i18n="common.back">返回大厅</a>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="text.js"></script>
+  <script src="engine.js"></script>
+  <script src="art.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

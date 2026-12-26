@@ -1,0 +1,65 @@
+'use strict';
+(() => {
+  const texts = {};
+  function language(code,objects,controls,instructions,feedback,help) {
+    const out={};
+    const add=(keys,values)=>{
+      const strings=values.split('|');
+      keys.split(' ').forEach((name,i)=>out[name]=strings[i]);
+    };
+    add('title work0 work1 work2 work3 work4 work5 work6 work7 work8 work9 work10 work11',objects);
+    add('book help sound prev next reset replay hint left right up down light close ok day moon',controls);
+    add('drag one two double beams how1 how2 how3 how4',instructions+'|'+help);
+    add('near aligned match done all mastered dayTip moonTip againFine temporary',feedback);
+    texts[code]=out;
+  }
+  language('zh-CN',
+    '光影博物馆|抱萝卜的兔子|螺旋桨飞机|喷水鲸|雏菊茶壶|红狐狸|扬帆|马戏小象|慢慢蜗牛|水手鸭|蒸汽火车|小海龟|铃铛鹿',
+    '藏品|玩法|音效|上一件|下一件|复位|重玩|提示|向左转|向右转|向上仰|向下俯|灯光仰角|关闭|知道了|日光|月光',
+    '拖动雕塑，或用方向键微调|左右拖动，让影子对准虚线|上下左右拖动，让影子对准虚线|转动雕塑，同时对准两面墙上的虚线|转动雕塑，调节灯光，让两道影子同时对齐',
+    '快对齐了 · {dir}|松手收下作品|重合度 {score}|已收藏 · {name}|日光馆集齐了！|月光馆集齐了！|选择作品，转动雕塑收集彩色藏品。|每收下一件日光作品，就能挑战它的月光角度。|已对齐 · {name}|进度仅本次有效',
+    '左右拖动转身。第 3 件起还可以上下拖动。点按或长按箭头微调，也可以用键盘方向键。|让影子覆盖虚线内的区域。第 7 件起要同时对准两面墙，第 9 件起还要滑动调节灯光。|每道影子重合到 {need}% 即可松手。点亮灯泡会持续指示调整方向，再点一次关闭。|在藏品册里任选一件。每收下一件日光作品，就能挑战它的月光角度，目标更精细。');
+  language('en',
+    'Shadow Gallery|Carrot Bunny|Propeller Plane|Spouting Whale|Daisy Teapot|Red Fox|Set Sail|Circus Elephant|Slow Snail|Sailor Duck|Steam Train|Sea Turtle|Jingle Deer',
+    'Collection|How to play|Sound|Previous|Next|Reset|Replay|Hint|Turn left|Turn right|Tilt up|Tilt down|Lamp angle|Close|Got it|Daylight|Moonlight',
+    'Drag the sculpture or use the arrow keys|Drag sideways to fit the shadow inside the dotted line|Drag in any direction to match the outline|Turn the sculpture to match both outlines|Turn the sculpture and adjust the lamp to match both shadows',
+    'Almost there · {dir}|Release to collect|Match {score}|Collected · {name}|Daylight collection complete!|Moonlight collection complete!|Choose a sculpture. Match its shadow to bring it into color.|Collect a work in daylight to unlock its moonlight angle.|Matched · {name}|This session only',
+    'Drag sideways to turn. From piece 3, drag up or down to tilt. Tap or hold the arrows for small steps, or use the arrow keys.|Fill the dotted outline with the shadow. From piece 7, match both walls together. From piece 9, use the lamp slider too.|Reach {need}% on each wall, then release. Tap the bulb for continuous directions. Tap it again to hide them.|Choose any piece in the collection. Each daylight match unlocks a more precise moonlight challenge.');
+  language('ja',
+    '光と影の博物館|にんじんうさぎ|プロペラ機|潮吹きクジラ|花のポット|赤ぎつね|帆船|サーカスの象|カタツムリ|水兵アヒル|蒸気機関車|ウミガメ|鈴のシカ',
+    'コレクション|遊び方|効果音|前の作品|次の作品|元に戻す|もう一度|ヒント|左に回す|右に回す|上を向ける|下を向ける|光の角度|閉じる|わかった|昼の光|月の光',
+    'ドラッグか矢印キーで調整|左右にドラッグして影を点線に合わせよう|上下左右に動かして影を点線に合わせよう|どちらの壁も同時に合わせよう|彫刻の向きと光の角度を変えて両方の影を合わせよう',
+    'あと少し · {dir}|指を離して集めよう|一致度 {score}|収集完了 · {name}|昼の作品がそろいました！|月の作品がそろいました！|作品を選び、影を合わせて色をつけましょう。|昼の光で集めると、同じ作品に月の光で挑戦できます。|ぴったり · {name}|今回のみ保存',
+    '左右にドラッグして回転。3 作目からは上下にも動かせます。矢印ボタンは長押しでき、矢印キーでも微調整できます。|影を点線に合わせます。7 作目からは両方の壁を同時に合わせ、9 作目からは光の角度も変えます。|各壁が {need}% 以上で手を離しましょう。電球を押すと方向が表示され、もう一度押すと消えます。|コレクションから好きな作品を選べます。昼に集めた作品は月の光でさらに精密な角度に挑戦できます。');
+  language('ko',
+    '빛과 그림자 박물관|당근 토끼|프로펠러 비행기|물 뿜는 고래|꽃무늬 주전자|붉은여우|돛단배|서커스 코끼리|느림보 달팽이|선원 오리|증기 기관차|바다거북|방울 사슴',
+    '소장품|게임 방법|효과음|이전 작품|다음 작품|초기화|다시 하기|힌트|왼쪽으로 돌리기|오른쪽으로 돌리기|위로 기울이기|아래로 기울이기|조명 각도|닫기|확인|햇빛|달빛',
+    '드래그하거나 방향키로 조절하세요|좌우로 드래그해 그림자를 점선에 맞추세요|상하좌우로 드래그해 그림자를 점선에 맞추세요|조각을 돌려 양쪽 그림자를 동시에 맞추세요|조각을 돌리고 조명 각도를 조절해 양쪽을 맞추세요',
+    '거의 다 왔어요 · {dir}|손을 떼고 수집하세요|일치율 {score}|수집 완료 · {name}|햇빛 작품을 모두 모았어요!|달빛 작품을 모두 모았어요!|작품을 골라 그림자를 맞추면 색이 채워져요.|햇빛에서 작품을 모으면 달빛에서 같은 작품에 도전할 수 있어요.|완성 · {name}|이번에만 저장',
+    '좌우로 드래그해 돌리세요. 세 번째부터 위아래로도 기울일 수 있어요. 화살표를 누르거나 길게 눌러 미세 조정하세요. 키보드 방향키도 쓸 수 있어요.|그림자를 점선 안에 맞추세요. 일곱 번째부터 양쪽을 동시에 맞추고 아홉 번째부터 조명 각도도 조절하세요.|각 벽에서 {need}% 이상이 되면 손을 떼세요. 전구를 누르면 움직일 방향이 계속 표시돼요. 다시 누르면 꺼져요.|소장품에서 원하는 작품을 고르세요. 햇빛에서 수집한 작품은 더 정밀한 달빛 각도에 도전할 수 있어요.');
+  language('fr',
+    'Galerie des ombres|Lapin gourmand|Avion à hélice|Baleine|Théière fleurie|Renard roux|Voilier|Éléphanteau|Escargot|Canard marin|Locomotive|Tortue de mer|Cerf à grelot',
+    'Collection|Règles du jeu|Son|Précédent|Suivant|Rétablir|Rejouer|Indice|Tourner à gauche|Tourner à droite|Incliner vers le haut|Incliner vers le bas|Angle du spot|Fermer|Compris|Soleil|Lune',
+    'Glissez ou utilisez les flèches du clavier|Glissez à gauche ou à droite pour aligner l’ombre|Glissez dans tous les sens pour suivre les pointillés|Tournez la figurine pour aligner les deux ombres|Tournez la figurine et réglez le spot pour aligner les deux ombres',
+    'Presque · {dir}|Relâchez pour ajouter l’œuvre|Accord {score}|Ajouté · {name}|Collection solaire complète !|Collection lunaire complète !|Choisissez une œuvre. Alignez son ombre pour la colorer.|Chaque œuvre réussie au soleil devient jouable sous la lune.|Réussi · {name}|Session en cours',
+    'Glissez horizontalement pour tourner, puis aussi verticalement dès la 3ᵉ œuvre. Touchez les flèches ou maintenez-les pour affiner. Les touches fléchées fonctionnent aussi.|Remplissez les pointillés avec l’ombre. Dès la 7ᵉ œuvre, alignez les deux murs à la fois. Dès la 9ᵉ, réglez aussi l’angle du spot.|Atteignez {need} % sur chaque mur et relâchez. Touchez l’ampoule pour afficher ou masquer le guidage continu.|Choisissez une œuvre dans la collection. Chaque réussite au soleil débloque un angle plus précis sous la lune.');
+  language('de',
+    'Schattengalerie|Möhrenhase|Propellerflugzeug|Kleiner Wal|Blumenkanne|Rotfuchs|Segelboot|Zirkuselefant|Schnecke|Matrosenente|Dampflok|Meeresschildkröte|Glöckchenhirsch',
+    'Sammlung|Spielanleitung|Ton|Zurück|Weiter|Zurücksetzen|Erneut spielen|Tipp|Nach links drehen|Nach rechts drehen|Nach oben neigen|Nach unten neigen|Lichtwinkel|Schließen|Verstanden|Sonne|Mond',
+    'Ziehen oder mit Pfeiltasten ausrichten|Seitlich ziehen, bis der Schatten in den Umriss passt|In alle Richtungen ziehen und den Schatten einpassen|Beide Schatten gleichzeitig ausrichten|Figur drehen und Licht verstellen, bis beide Schatten passen',
+    'Fast geschafft · {dir}|Zum Sammeln loslassen|Übereinstimmung {score}|Gesammelt · {name}|Sonnensammlung komplett!|Mondsammlung komplett!|Wähle eine Figur. Triff den Umriss, um sie einzufärben.|Löse eine Figur bei Tag, um ihren Mondwinkel freizuschalten.|Geschafft · {name}|Nur diese Sitzung',
+    'Ziehe seitlich zum Drehen. Ab Figur 3 kannst du auch nach oben und unten ziehen. Tippe auf die Pfeile oder halte sie gedrückt. Die Pfeiltasten gehen auch.|Fülle den Umriss mit dem Schatten. Ab Figur 7 müssen beide Wände zugleich passen. Ab Figur 9 kannst du auch das Licht verstellen.|Erreiche an jeder Wand {need} % und lass los. Die Glühbirne schaltet die laufenden Richtungstipps ein und aus.|Wähle eine Figur in der Sammlung. Für jede gelöste Sonnenfigur kannst du bei Mondlicht einen genaueren Winkel suchen.');
+  language('es',
+    'Galería de sombras|Conejo goloso|Avioneta|Ballena|Tetera con flor|Zorro rojo|Velero|Elefantito|Caracol|Pato marinero|Locomotora|Tortuga marina|Ciervo con cascabel',
+    'Colección|Cómo jugar|Sonido|Anterior|Siguiente|Restablecer|Repetir|Pista|Girar a la izquierda|Girar a la derecha|Inclinar hacia arriba|Inclinar hacia abajo|Ángulo de luz|Cerrar|Entendido|Sol|Luna',
+    'Arrastra o usa las flechas del teclado|Arrastra a los lados para encajar la sombra|Arrastra en cualquier dirección para seguir el contorno|Gira la figura para encajar las dos sombras|Gira la figura y ajusta la luz para encajar las dos sombras',
+    'Ya casi · {dir}|Suelta para coleccionar|Coincidencia {score}|En la colección · {name}|¡Colección solar completa!|¡Colección lunar completa!|Elige una pieza y encaja su sombra para darle color.|Cada pieza que consigues al sol desbloquea un ángulo bajo la luna.|¡Lo lograste! · {name}|Solo esta sesión',
+    'Arrastra a los lados para girar. Desde la pieza 3, también puedes inclinar hacia arriba y abajo. Toca o mantén pulsadas las flechas para afinar. También puedes usar el teclado.|Cubre el contorno con la sombra. Desde la pieza 7, encaja las dos sombras a la vez. Desde la 9, ajusta también la luz.|Alcanza el {need} % en cada pared y suelta. Toca la bombilla para activar o desactivar las indicaciones continuas.|Elige cualquier pieza de la colección. Cada acierto al sol desbloquea un reto lunar de mayor precisión.');
+  language('pt-BR',
+    'Galeria de sombras|Coelho e cenoura|Avião a hélice|Baleia|Bule florido|Raposa vermelha|Veleiro|Elefantinho|Caracol|Pato marinheiro|Locomotiva|Tartaruga|Cervo com guizo',
+    'Coleção|Como jogar|Som|Anterior|Próxima|Restaurar|Jogar de novo|Dica|Girar à esquerda|Girar à direita|Inclinar para cima|Inclinar para baixo|Ângulo da luz|Fechar|Entendi|Sol|Lua',
+    'Arraste ou use as setas do teclado|Arraste para os lados para encaixar a sombra|Arraste em qualquer direção para seguir o contorno|Gire a peça para encaixar as duas sombras|Gire a peça e ajuste a luz para encaixar as duas sombras',
+    'Quase lá · {dir}|Solte para colecionar|Encaixe {score}|Na coleção · {name}|Coleção solar completa!|Coleção lunar completa!|Escolha uma peça e encaixe a sombra para dar cor a ela.|Cada peça que você coleta ao sol libera um ângulo ao luar.|Concluído · {name}|Só nesta sessão',
+    'Arraste para os lados para girar. A partir da peça 3, incline também para cima ou para baixo. Toque ou segure as setas para ajustar. As setas do teclado também funcionam.|Preencha o contorno com a sombra. A partir da peça 7, encaixe as duas sombras ao mesmo tempo. A partir da 9, ajuste também a luz.|Alcance {need}% em cada parede e solte. Toque na lâmpada para ativar ou desativar as dicas de direção contínuas.|Escolha uma peça da coleção. Cada acerto ao sol libera um desafio de maior precisão ao luar.');
+  BooplandI18n.register('shadow-gallery',texts);
+})();

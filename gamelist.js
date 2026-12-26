@@ -8050,6 +8050,370 @@ window.GAME_LIST = [
       "pt-BR": { title: "Ateliê marmorizado", description: "Pingue tinta na água e penteie as cores para criar um marcador marmorizado." }
     }
   },
+  // 噗通340 · 塔防十选
+  {
+    title: "蜂蜜保卫战",
+    description: "披甲进，背蜜逃！沿岔路布下弩塔和蜜蜡，等蚂蚁转身，帮小熊夺回蜜罐。",
+    path: "./games/honey-heist/index.html",
+    category: "策略",
+    color: "#fdf2df",
+    cover: "./games/honey-heist/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","331"],
+    locales: {
+      "en": { title: "Honey Heist", description: "Armored on the way in, vulnerable on the way out. Set crossbows and wax traps to win back the bear’s honey." },
+      "ja": { title: "ハチミツ防衛戦", description: "鎧のアリもハチミツを担ぐと無防備に。分かれ道に弩と蜜ろうを仕掛けて、子グマの壺を取り戻そう。" },
+      "ko": { title: "꿀단지 수비대", description: "꿀을 메고 돌아설 때 갑옷이 벗겨져요. 갈림길에 석궁과 밀랍을 배치해 아기 곰의 꿀을 되찾으세요." },
+      "fr": { title: "Alerte au miel", description: "Les fourmis lâchent leur armure en emportant les pots. Place des arbalètes et de la cire pour récupérer le miel de l’ourson." },
+      "de": { title: "Honig in Gefahr", description: "Mit Honig im Gepäck verlieren die Ameisen ihren Rüstungsschutz. Hol dem Bären mit Armbrüsten und Wachs die Töpfe zurück." },
+      "es": { title: "¡A por la miel!", description: "Las hormigas dejan la armadura al cargar la miel. Coloca ballestas y cera para recuperar los tarros del osito." },
+      "pt-BR": { title: "Em defesa do mel", description: "Ao carregar o mel, as formigas largam a armadura. Use balestras e cera nas bifurcações para recuperar os potes do ursinho." }
+    }
+  },
+  {
+    title: "守夜小火车",
+    description: "一列炮车守三座山口。看好来袭时刻，换上合适的车厢，赶在小煤球前头到站。",
+    path: "./games/night-rail-guard/index.html",
+    category: "策略",
+    color: "#fbf3e1",
+    cover: "./games/night-rail-guard/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","332"],
+    locales: {
+      "en": { title: "Night Watch Express", description: "One train, three mountain passes. Pick your cars and read the timetable to beat the soot sprites to each stop." },
+      "ja": { title: "夜回り列車", description: "一列の砲車で三つの峠を守ろう。車両を組み替え、時刻表を見てスス玉より先に駅へ！" },
+      "ko": { title: "밤을 지키는 꼬마 기차", description: "열차 한 대로 고갯길 세 곳을 지켜요. 객차를 골라 붙이고 시간표에 맞춰 검댕이보다 먼저 역에 도착하세요." },
+      "fr": { title: "Le petit train de nuit", description: "Un train pour trois cols. Choisis tes wagons et surveille les horaires pour arriver en gare avant les boules de suie." },
+      "de": { title: "Nachtwache auf Schienen", description: "Ein Zug für drei Pässe. Wähle deine Waggons und lies den Fahrplan, um vor den Rußgeistern am Bahnhof zu sein." },
+      "es": { title: "El tren de guardia", description: "Un tren para tres pasos de montaña. Elige tus vagones y consulta el horario para llegar antes que las bolitas de hollín." },
+      "pt-BR": { title: "O trem da vigília", description: "Um trem para três passos de montanha. Escolha os vagões e confira os horários para chegar antes das bolinhas de fuligem." }
+    }
+  },
+  {
+    title: "蛛丝守林夜",
+    description: "牵丝绕过弯弯林道，和两只小蜘蛛一起拦住夜蛾，守住亮灯的树洞。",
+    path: "./games/silkwood-watch/index.html",
+    category: "策略",
+    color: "#fdf2df",
+    cover: "./games/silkwood-watch/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","333"],
+    locales: {
+      "en": { title: "Silkwood Watch", description: "Stretch silk across winding trails and help two little spiders keep moths out of the lamplit hollow." },
+      "ja": { title: "クモの糸の夜番", description: "曲がりくねった森の小道に糸を張り、二匹のクモと一緒に蛾から明かりのともる木のうろを守ろう。" },
+      "ko": { title: "거미줄 숲의 밤", description: "꼬불꼬불한 숲길에 거미줄을 쳐서 꼬마 거미 둘과 함께 불이 켜진 나무 구멍을 나방에게서 지켜 주세요." },
+      "fr": { title: "Les tisseuses de nuit", description: "Tends des fils au détour des sentiers avec deux araignées pour protéger le creux de l’arbre des papillons de nuit." },
+      "de": { title: "Nachtwache im Spinnwald", description: "Spanne mit zwei kleinen Spinnen Fäden über kurvige Waldwege und halte die Motten von der leuchtenden Baumhöhle fern." },
+      "es": { title: "Guardia de seda", description: "Tiende hilos por los senderos del bosque y ayuda a dos arañitas a proteger el refugio iluminado de las polillas." },
+      "pt-BR": { title: "Vigília de seda", description: "Estique fios nas curvas das trilhas e ajude duas aranhinhas a proteger o oco iluminado da árvore contra as mariposas." }
+    }
+  },
+  {
+    title: "山海镇妖关",
+    description: "盾兵把石甲妖拦在弓楼下，调剑客驰援另一路。雾起时，留心妖王换道！",
+    path: "./games/mountain-spirit-pass/index.html",
+    category: "策略",
+    color: "#fbf2de",
+    cover: "./games/mountain-spirit-pass/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","334"],
+    locales: {
+      "en": { title: "Spirit Pass", description: "Pin stone beasts under arrow fire and send your hero to the other trail. Watch for the king in the mist!" },
+      "ja": { title: "山海の妖怪峠", description: "盾兵で岩の妖を矢倉の下に足止めし、剣士を別の道へ。霧の中で道を変える妖王にご用心！" },
+      "ko": { title: "산해 요괴 고개", description: "방패병으로 돌 요괴를 망루 앞에 붙잡고 검객을 다른 길로 보내세요. 안개 속에서 길을 바꾸는 요괴 왕을 조심하세요!" },
+      "fr": { title: "Le col des esprits", description: "Bloquez les géants de pierre sous les flèches et envoyez du renfort ailleurs. Dans la brume, le roi change de piste !" },
+      "de": { title: "Pass der Geister", description: "Halt Steinriesen im Pfeilhagel fest und schick Hilfe zum anderen Pfad. Im Nebel wechselt der König den Weg!" },
+      "es": { title: "Paso de los espíritus", description: "Detén a las bestias de piedra bajo las flechas y refuerza la otra senda. ¡El rey cambia de ruta en la niebla!" },
+      "pt-BR": { title: "Passagem dos espíritos", description: "Segure as feras de pedra sob as flechas e reforce a outra trilha. O rei muda de rota na névoa!" }
+    }
+  },
+  {
+    title: "潮汐哨塔",
+    description: "看潮汐，守灯塔。让木筏炮随浪换岸，趁蟹群挤在一处时开闸！",
+    path: "./games/tidal-outposts/index.html",
+    category: "策略",
+    color: "#faf2e0",
+    cover: "./games/tidal-outposts/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","335"],
+    locales: {
+      "en": { title: "Tidal Outposts", description: "Read the tides and guard the lighthouse. Float cannons across the bay and open the sluice when the crabs bunch up!" },
+      "ja": { title: "潮騒の見張り塔", description: "潮の満ち引きを読んで灯台を守ろう。いかだの大砲を対岸へ運び、カニが集まったら水門を開けよう！" },
+      "ko": { title: "밀물과 썰물의 망루", description: "물때에 맞춰 뗏목 대포를 건너편으로 옮기세요. 게 떼가 모이면 수문을 열어 등대를 지켜요!" },
+      "fr": { title: "Les tours des marées", description: "Déplacez les canons sur leurs radeaux au gré des marées. Ouvrez la vanne quand les crabes se regroupent pour sauver le phare !" },
+      "de": { title: "Gezeitenwacht", description: "Lass deine Kanonen mit der Flut ans andere Ufer treiben. Öffne die Schleuse, wenn sich die Krabben vor dem Leuchtturm sammeln!" },
+      "es": { title: "Torres de marea", description: "Lleva los cañones en balsa con la marea. ¡Abre la compuerta cuando se junten los cangrejos y protege el faro!" },
+      "pt-BR": { title: "Torres da maré", description: "Mova os canhões de jangada com a maré. Quando os caranguejos se juntarem, abra a comporta para proteger o farol!" }
+    }
+  },
+  {
+    title: "松果兵工厂",
+    description: "拨动传送带岔口，把松果送上炮台。留两颗压成穿甲弹，等甲虫王露面！",
+    path: "./games/acorn-arsenal/index.html",
+    category: "策略",
+    color: "#f8efdb",
+    cover: "./games/acorn-arsenal/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","336"],
+    locales: {
+      "en": { title: "Pinecone Arsenal", description: "Route pinecones to your cannons. Save two for an armor-piercing shot when the Beetle King arrives!" },
+      "ja": { title: "松ぼっくり兵工廠", description: "ベルトコンベアを切り替えて砲台に松ぼっくりを送ろう。カブト王には2個を固めた徹甲弾だ！" },
+      "ko": { title: "솔방울 무기 공장", description: "컨베이어를 돌려 포대에 솔방울을 보내세요. 딱정벌레 왕이 오면 두 개를 눌러 철갑탄을 만드세요!" },
+      "fr": { title: "L’arsenal des écureuils", description: "Aiguille les pommes de pin vers les canons. Gardes-en deux pour un obus perforant contre le roi des scarabées !" },
+      "de": { title: "Zapfenarsenal", description: "Lenke die Zapfen zu den Kanonen. Presse zwei zu einem Panzerbrecher für den Käferkönig!" },
+      "es": { title: "Arsenal de piñas", description: "Dirige las piñas hacia los cañones. ¡Reserva dos para fabricar un proyectil perforante contra el rey escarabajo!" },
+      "pt-BR": { title: "Arsenal de pinhas", description: "Envie pinhas aos canhões pelas esteiras. Guarde duas para fazer um projétil perfurante contra o rei dos besouros!" }
+    }
+  },
+  {
+    title: "冰雷符阵",
+    description: "沿路布下符塔，水浸、冰封、落雷碎冰。换个阵形，借风把漏网的精怪吹回水潭。",
+    path: "./games/frost-thunder-wards/index.html",
+    category: "策略",
+    color: "#fdf2df",
+    cover: "./games/frost-thunder-wards/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","337"],
+    locales: {
+      "en": { title: "Frost & Thunder", description: "Set wards along the trail. Soak, freeze and shatter spirits, or blow them back into the pool." },
+      "ja": { title: "氷雷の符陣", description: "道に符塔を並べ、水で濡らし、氷で封じ、雷で砕こう。抜けた妖怪は風で池に吹き戻せる。" },
+      "ko": { title: "얼음과 번개의 부적진", description: "길목에 부적탑을 세워 물에 젖은 요괴를 얼리고 번개로 깨뜨리세요. 놓친 요괴는 바람으로 연못에 돌려보내세요." },
+      "fr": { title: "Givre et tonnerre", description: "Placez vos talismans pour tremper, geler et briser les esprits. Le vent les repousse dans l’eau." },
+      "de": { title: "Frost und Donner", description: "Stelle Türme auf, durchnässe und gefriere die Geister. Blitze zerschmettern das Eis, Wind treibt sie zurück." },
+      "es": { title: "Hielo y trueno", description: "Coloca talismanes para empapar y congelar a los espíritus. Rompe el hielo con rayos o empújalos al agua." },
+      "pt-BR": { title: "Gelo e trovão", description: "Use talismãs para molhar e congelar os espíritos. Quebre o gelo com raios ou sopre os fugitivos de volta à água." }
+    }
+  },
+  {
+    title: "发条星城",
+    description: "转动齿环，让成对的星炮迎击四方星兽。看准空隙换向，别让首领咬住齿轮！",
+    path: "./games/clockwork-starhold/index.html",
+    category: "策略",
+    color: "#fdf2df",
+    cover: "./games/clockwork-starhold/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","338"],
+    locales: {
+      "en": { title: "Clockwork Starhold", description: "Turn the rings to aim twin cannons at incoming star beasts. Time your turns before the boss jams the gears!" },
+      "ja": { title: "ぜんまい星城", description: "歯車を回し、対の星砲で四方の星獣を迎え撃とう。ボスが歯車にかみつく前に向きを変えて！" },
+      "ko": { title: "태엽 별의 성", description: "톱니바퀴를 돌려 한 쌍의 별 대포로 사방의 별짐승을 막아요. 우두머리가 톱니를 물기 전에 방향을 바꿔요!" },
+      "fr": { title: "Fort des étoiles", description: "Tourne les anneaux pour viser les bêtes des quatre points cardinaux. Gare au boss qui bloque les rouages !" },
+      "de": { title: "Uhrwerk der Sterne", description: "Dreh die Ringe und wehre mit den Zwillingskanonen Sternentiere ab. Der Boss kann die Zahnräder blockieren!" },
+      "es": { title: "Fortaleza estelar", description: "Gira los anillos y apunta los cañones gemelos a las bestias estelares. ¡El jefe puede atascar los engranajes!" },
+      "pt-BR": { title: "Fortaleza das Estrelas", description: "Gire os anéis e mire os canhões gêmeos nas feras estelares. Cuidado com o chefe que trava as engrenagens!" }
+    }
+  },
+  {
+    title: "折纸军团",
+    description: "纸鹤守弯道，刺猬破重甲。一路收集折纸，决定哪张驻守，哪张化作法术。",
+    path: "./games/origami-bastion/index.html",
+    category: "策略",
+    color: "#fcf1de",
+    cover: "./games/origami-bastion/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","339"],
+    locales: {
+      "en": { title: "Origami Legion", description: "Post a crane at the bend or cast a hedgehog to crack armor. Collect paper allies that double as towers and spells." },
+      "ja": { title: "折り紙軍団", description: "曲がり角は鶴に任せ、ハリネズミで鎧を砕こう。旅で集めた折り紙を塔にするか、術に使うかはあなた次第。" },
+      "ko": { title: "종이접기 군단", description: "길목은 종이학으로 지키고 단단한 갑옷은 고슴도치로 깨세요. 모은 종이 동물을 탑으로 세우거나 주문으로 펼쳐 보세요." },
+      "fr": { title: "Légion d’origami", description: "La grue garde le virage, le hérisson brise les carapaces. À toi de faire de chaque origami une tour ou un sort." },
+      "de": { title: "Origami-Legion", description: "Der Kranich bewacht die Kurve, der Igel knackt Panzer. Falte deine Karten zu Türmen oder wirke Zauber." },
+      "es": { title: "Legión de origami", description: "La grulla vigila la curva y el erizo rompe armaduras. Elige qué figuras de papel serán torres y cuáles serán hechizos." },
+      "pt-BR": { title: "Legião de origami", description: "A garça guarda a curva, o ouriço quebra armaduras. Colecione dobraduras e escolha quais viram torres ou feitiços." }
+    }
+  },
+  {
+    title: "昨日防线",
+    description: "昨天召唤的小鸟炮塔，今天会准时回来。和过去的自己分守三路，护住钟楼。",
+    path: "./games/yesterday-watch/index.html",
+    category: "策略",
+    color: "#fdf2df",
+    cover: "./games/yesterday-watch/cover.webp",
+    searchAliases: ["噗通340","新游第十二辑","塔防十选","塔防","Tower Defense","タワーディフェンス","타워 디펜스","Défense de tours","Tower-Defense","Defensa de torres","Defesa de torres","Boopland 340","340"],
+    locales: {
+      "en": { title: "Yesterday’s Watch", description: "Yesterday’s bird towers return right on time. Team up with your past self to defend the clock tower on three fronts." },
+      "ja": { title: "昨日の防衛線", description: "昨日呼んだ小鳥の砲台が同じ時刻に戻ってくる。昨日の自分と力を合わせ、三つの道から時計塔を守ろう。" },
+      "ko": { title: "어제의 방어선", description: "어제 부른 새 포탑이 같은 시각에 돌아와요. 어제의 나와 함께 세 갈래 길에서 시계탑을 지켜요." },
+      "fr": { title: "La garde d’hier", description: "Les oiseaux canonniers d’hier reviennent à la même heure. Avec leur aide, défends les trois chemins du beffroi." },
+      "de": { title: "Die Wache von gestern", description: "Die Vogeltürme von gestern kehren zur selben Zeit zurück. Verteidige mit deinem früheren Ich die drei Wege zum Uhrturm." },
+      "es": { title: "La guardia de ayer", description: "Las aves artilleras de ayer vuelven a la misma hora. Colabora con tu yo del pasado para defender los tres caminos al reloj." },
+      "pt-BR": { title: "A guarda de ontem", description: "As aves artilheiras de ontem voltam na mesma hora. Junte-se ao seu eu de ontem e proteja os três caminhos até a torre do relógio." }
+    }
+  },
+  // 塔防十选结束
+  // 噗通3D · 立体十作
+  {
+    title: "弹珠机关工坊",
+    description: "拼木轨，架弹簧，让弹珠敲响铜铃，赶在闸门落下前滚进小碗。",
+    path: "./games/marble-works/index.html",
+    category: "解谜",
+    color: "#fcf1df",
+    cover: "./games/marble-works/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","341"],
+    locales: {
+      "en": { title: "Marble Workshop", description: "Fit wooden tracks and springs. Ring the bell and roll into the bowl before the gate shuts." },
+      "ja": { title: "ビー玉からくり工房", description: "木のレールとバネを組み、ビー玉でベルを鳴らそう。門が閉まる前にお椀へ！" },
+      "ko": { title: "구슬 장치 공방", description: "나무 레일과 용수철을 놓아 종을 울리고 문이 닫히기 전에 구슬을 그릇에 넣으세요." },
+      "fr": { title: "Atelier de billes", description: "Assemble rails et ressorts. Fais sonner la cloche et rejoins le bol avant que la porte se referme." },
+      "de": { title: "Murmelwerkstatt", description: "Baue Holzbahnen mit Federn. Lass die Glocke läuten und erreiche die Schale, bevor das Tor zufällt." },
+      "es": { title: "Taller de canicas", description: "Monta vías de madera y resortes. Toca la campana y llega al cuenco antes de que se cierre la puerta." },
+      "pt-BR": { title: "Oficina de bolinhas", description: "Monte trilhos de madeira e molas. Toque o sino e chegue à tigela antes que o portão feche." }
+    }
+  },
+  {
+    title: "一杆小星球",
+    description: "转动小星球，拉回白球，沿着弯弯的球道推向红旗。",
+    path: "./games/orbit-putt/index.html",
+    category: "休闲",
+    color: "#faf2e0",
+    cover: "./games/orbit-putt/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","342"],
+    locales: {
+      "en": { title: "Orbit Putt", description: "Spin a tiny planet, pull back the ball and putt around the curve to the red flag." },
+      "ja": { title: "ちいさな星のパット", description: "星を回して白いボールを引き、丸いコースの先の赤い旗を狙おう。" },
+      "ko": { title: "작은 별 퍼팅", description: "작은 별을 돌리고 흰 공을 뒤로 당겨 둥근 코스 끝의 빨간 깃발을 노려 보세요." },
+      "fr": { title: "Golf en orbite", description: "Faites tourner la planète et tirez la balle en arrière pour viser le drapeau rouge." },
+      "de": { title: "Planetengolf", description: "Dreh den kleinen Planeten und zieh den Ball zurück, um die rote Fahne anzupeilen." },
+      "es": { title: "Golf en órbita", description: "Gira el planeta y tira de la bola hacia atrás para apuntar a la bandera roja." },
+      "pt-BR": { title: "Golfe em órbita", description: "Gire o planetinha e puxe a bola para trás para mirar na bandeira vermelha." }
+    }
+  },
+  {
+    title: "掌心造物岛",
+    description: "三选一拼起浮岛，叠出瀑布，让麦田里的风车转起来。",
+    path: "./games/pocket-islet/index.html",
+    category: "策略",
+    color: "#fdf2df",
+    cover: "./games/pocket-islet/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","343"],
+    locales: {
+      "en": { title: "Pocket Islet", description: "Pick one of three tiles to grow your floating island. Stack streams into falls and turn windmills in golden fields." },
+      "ja": { title: "てのひら浮島", description: "3枚から1枚を選んで浮島を広げよう。川を重ねて滝を作り、麦畑に風車を回そう。" },
+      "ko": { title: "손바닥 섬", description: "세 조각 중 하나를 골라 하늘섬을 키우세요. 물길을 쌓아 폭포를 만들고 밀밭에 풍차를 돌려 보세요." },
+      "fr": { title: "Île de poche", description: "Choisissez une tuile sur trois pour agrandir votre île volante. Créez des cascades et faites tourner les moulins dans les blés." },
+      "de": { title: "Tascheninsel", description: "Wähle eins von drei Plättchen für deine schwebende Insel. Baue Wasserfälle und lass Windmühlen im Kornfeld drehen." },
+      "es": { title: "Isla de bolsillo", description: "Elige una de tres piezas para ampliar tu isla flotante. Crea cascadas y haz girar molinos entre los trigales." },
+      "pt-BR": { title: "Ilha de bolso", description: "Escolha uma de três peças para ampliar sua ilha flutuante. Crie cachoeiras e faça girar os moinhos nos campos de trigo." }
+    }
+  },
+  {
+    title: "玩具吊车公司",
+    description: "转动吊臂，稳住摇摆的货箱，瞄准小车和高高的货堆。",
+    path: "./games/crane-co/index.html",
+    category: "动作",
+    color: "#fcf1de",
+    cover: "./games/crane-co/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","344"],
+    locales: {
+      "en": { title: "Toy Crane Co.", description: "Swing the boom, steady the load and land it on moving carts and tall stacks." },
+      "ja": { title: "おもちゃクレーン社", description: "アームを回し、荷物の揺れを抑えて、動く台車や積み荷の上に降ろそう。" },
+      "ko": { title: "장난감 크레인 회사", description: "붐을 돌리고 흔들리는 짐을 잡아 움직이는 수레나 높이 쌓인 상자 위에 내려놓으세요." },
+      "fr": { title: "Grues Jouets & Cie", description: "Faites pivoter la flèche et stabilisez la charge pour la poser sur un chariot en marche ou une pile de caisses." },
+      "de": { title: "Spielzeugkran & Co.", description: "Schwenke den Ausleger, beruhige die Last und setze sie auf fahrende Wagen oder hohe Stapel." },
+      "es": { title: "Grúas de juguete", description: "Gira el brazo, estabiliza la carga y déjala en un carro en marcha o sobre una pila de cajas." },
+      "pt-BR": { title: "Guindastes de brinquedo", description: "Gire a lança, controle o balanço e pouse a carga em um carrinho em movimento ou em uma pilha de caixas." }
+    }
+  },
+  {
+    title: "立体装箱大师",
+    description: "转一转，叠一叠，把旅行小物装进箱子，给易碎品留好位置。",
+    path: "./games/pack-perfect/index.html",
+    category: "益智",
+    color: "#fdf2df",
+    cover: "./games/pack-perfect/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","345"],
+    locales: {
+      "en": { title: "Pack Perfect", description: "Turn and stack travel treasures to fit the case. Keep the fragile ones safe!" },
+      "ja": { title: "立体荷造り名人", description: "旅の小物を回して重ねて、ぴったり荷造り。割れ物はそっと上に。" },
+      "ko": { title: "입체 짐 싸기 달인", description: "여행 소품을 돌리고 쌓아 가방을 채워요. 깨지기 쉬운 물건은 맨 위에!" },
+      "fr": { title: "Valise parfaite", description: "Tournez et empilez vos affaires pour fermer la valise. Attention aux objets fragiles !" },
+      "de": { title: "Kofferprofi", description: "Drehe und staple dein Gepäck, bis der Koffer zugeht. Zerbrechliches kommt nach oben!" },
+      "es": { title: "Maleta perfecta", description: "Gira y apila tus cosas hasta que cierre la maleta. ¡Cuida lo frágil!" },
+      "pt-BR": { title: "Mala perfeita", description: "Gire e empilhe os objetos até a mala fechar. Deixe os itens frágeis por cima!" }
+    }
+  },
+  {
+    title: "滚滚印章",
+    description: "翻滚六面印章，蘸上印泥，沿途盖出指定的花纹。",
+    path: "./games/roll-print/index.html",
+    category: "解谜",
+    color: "#fcf1de",
+    cover: "./games/roll-print/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","346"],
+    locales: {
+      "en": { title: "Roll & Stamp", description: "Roll a six-sided stamp, pick up ink and match the patterns along the way." },
+      "ja": { title: "ころころスタンプ", description: "六面のスタンプを転がし、インクをつけてお手本と同じ模様を押そう。" },
+      "ko": { title: "데굴데굴 도장", description: "육면체 도장을 굴려 잉크를 묻히고 길 위의 무늬와 똑같이 찍어 보세요." },
+      "fr": { title: "Tampon en balade", description: "Faites rouler le cube, changez d’encre et imprimez les motifs demandés." },
+      "de": { title: "Stempelwürfel", description: "Rolle den Würfel über die Stempelkissen und drucke die passenden Motive." },
+      "es": { title: "Sello rodante", description: "Haz rodar el sello de seis caras, recoge tinta y estampa los motivos indicados." },
+      "pt-BR": { title: "Carimbo rolante", description: "Role o carimbo de seis faces, pegue tinta e imprima os desenhos indicados." }
+    }
+  },
+  {
+    title: "小小拆迁师",
+    description: "转动积木楼，抽走木柱，让钟楼倒向草垫，别碰碎花瓶。",
+    path: "./games/tiny-wreck/index.html",
+    category: "益智",
+    color: "#fcf2de",
+    cover: "./games/tiny-wreck/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","347"],
+    locales: {
+      "en": { title: "Tiny Wrecker", description: "Rotate the tower and pull out beams. Land the clock on the mat and spare the vase." },
+      "ja": { title: "ちびっこ解体屋", description: "積み木の塔を回して柱を抜こう。花瓶を割らずに時計をマットに落とせるかな？" },
+      "ko": { title: "꼬마 철거왕", description: "탑을 돌려 보며 기둥을 빼세요. 꽃병을 깨지 않고 시계를 매트에 떨어뜨려요." },
+      "fr": { title: "Mini démolisseur", description: "Tournez la tour et retirez les poutres. Faites tomber l’horloge sur le tapis sans casser le vase." },
+      "de": { title: "Mini-Abrissprofi", description: "Dreh den Turm und zieh die Balken heraus. Lass die Uhr auf der Matte landen und schone die Vase." },
+      "es": { title: "Minidemolición", description: "Gira la torre y retira las vigas. Haz caer el reloj en la alfombra sin romper el jarrón." },
+      "pt-BR": { title: "Minidemolição", description: "Gire a torre e tire as vigas. Faça o relógio cair no tapete sem quebrar o vaso." }
+    }
+  },
+  {
+    title: "光影博物馆",
+    description: "转动掌心里的小雕塑，让墙上的影子落进虚线，收集十二件光影藏品。",
+    path: "./games/shadow-gallery/index.html",
+    category: "解谜",
+    color: "#fbf1de",
+    cover: "./games/shadow-gallery/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","348"],
+    locales: {
+      "en": { title: "Shadow Gallery", description: "Turn tiny sculptures to match the dotted outlines. Collect all twelve works of light and shadow." },
+      "ja": { title: "光と影の博物館", description: "小さな彫刻を回し、壁の影を点線に合わせよう。光と影の作品を全12点集めよう。" },
+      "ko": { title: "빛과 그림자 박물관", description: "작은 조각을 돌려 벽의 그림자를 점선에 맞추고 작품 12점을 모아 보세요." },
+      "fr": { title: "Galerie des ombres", description: "Tournez les sculptures pour aligner leurs ombres sur les pointillés. Réunissez les douze œuvres." },
+      "de": { title: "Schattengalerie", description: "Drehe die kleinen Skulpturen, bis ihre Schatten in die Umrisse passen. Sammle alle zwölf Werke." },
+      "es": { title: "Galería de sombras", description: "Gira las esculturas hasta encajar sus sombras en las líneas de puntos. Reúne las doce obras." },
+      "pt-BR": { title: "Galeria de sombras", description: "Gire as esculturas até encaixar as sombras nos contornos pontilhados. Colecione as doze obras." }
+    }
+  },
+  {
+    title: "机械修复所",
+    description: "转动掌中小机械，拆开外壳，配好齿轮，让发条玩具和怀表重新动起来。",
+    path: "./games/little-fix/index.html",
+    category: "解谜",
+    color: "#fcf1de",
+    cover: "./games/little-fix/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","349"],
+    locales: {
+      "en": { title: "Tiny Repair Shop", description: "Turn tiny machines in your hands, lift the covers and fit gears to bring toys and pocket watches back to life." },
+      "ja": { title: "小さな機械修理店", description: "手のひらサイズの機械を回してふたを開け、歯車を合わせてぜんまい玩具や懐中時計を動かそう。" },
+      "ko": { title: "작은 기계 수리점", description: "작은 기계를 돌려 보며 덮개를 열고 톱니바퀴를 맞춰 태엽 장난감과 회중시계를 다시 움직여 보세요." },
+      "fr": { title: "Le petit atelier", description: "Faites pivoter les mécanismes, ouvrez les boîtiers et ajustez les engrenages pour redonner vie aux jouets et aux montres." },
+      "de": { title: "Kleine Werkstatt", description: "Drehe die kleinen Maschinen, öffne die Gehäuse und setze Zahnräder ein, bis Spielzeug und Taschenuhren wieder laufen." },
+      "es": { title: "Taller en miniatura", description: "Gira las máquinas, abre las tapas y ajusta los engranajes para que los juguetes y relojes vuelvan a funcionar." },
+      "pt-BR": { title: "Oficina em miniatura", description: "Gire as máquinas, abra as tampas e ajuste as engrenagens para dar vida nova a brinquedos e relógios de bolso." }
+    }
+  },
+  {
+    title: "桌面潜行者",
+    description: "躲在杯子后，踩着尺桥收集星星，避开巡逻灯溜回绿垫。",
+    path: "./games/desk-sneak/index.html",
+    category: "解谜",
+    color: "#fdf2df",
+    cover: "./games/desk-sneak/cover.webp",
+    searchAliases: ["噗通3D","立体十作","3D游戏","3D 游戏","Boopland 3D","掌上立体","噗通350","新游第十三辑","Boopland 350","350"],
+    locales: {
+      "en": { title: "Desk Sneak", description: "Hide behind mugs, cross ruler bridges and sneak past patrol lights with the stars." },
+      "ja": { title: "机の上のかくれんぼ", description: "マグカップに隠れ、定規の橋を渡ろう。見回りのライトをかわし、星を集めて緑のマットへ。" },
+      "ko": { title: "책상 위 잠입 작전", description: "컵 뒤에 숨고 자로 만든 다리를 건너세요. 순찰등을 피해 별을 모아 초록 매트로 돌아가요." },
+      "fr": { title: "Discrétion sur le bureau", description: "Cachez-vous derrière les tasses et traversez les règles pour rapporter les étoiles sans vous faire repérer." },
+      "de": { title: "Schleichgang am Schreibtisch", description: "Husch hinter Tassen, überquere Linealbrücken und bring die Sterne unbemerkt zur grünen Matte." },
+      "es": { title: "Sigilo de escritorio", description: "Escóndete tras las tazas y cruza puentes de reglas. Lleva las estrellas a la base sin que te vean." },
+      "pt-BR": { title: "Fuga na escrivaninha", description: "Esconda-se atrás das canecas e atravesse pontes de réguas. Leve as estrelas até a base sem ser visto." }
+    }
+  },
+  // 立体十作结束
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

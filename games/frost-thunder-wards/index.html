@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="frost-thunder-wards">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">冰雷符阵</title>
+<script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5L3 12L10 19M4 12H15Q21 12 21 18"/></svg><span data-i18n="common.back"></span></a>
+    <h1><svg viewBox="0 0 32 32"><path d="M16 1L30 16L16 31L2 16Z" fill="#bd583c" stroke="#ae4e36"/><path d="M17 6L10 17L16 16L14 25L22 13L16 14Z" fill="#fff1c9" stroke="none"/></svg><span data-i18n="title"></span></h1>
+    <nav>
+      <button id="levels" data-i18n-label="stages" data-i18n-title="stages"><svg viewBox="0 0 24 24"><path d="M2 5L9 3L15 6L22 4V19L15 21L9 18L2 20ZM9 3V18M15 6V21"/></svg></button>
+      <button id="reset" data-i18n-label="retry" data-i18n-title="retry"><svg viewBox="0 0 24 24"><path d="M5 9A8.5 8.5 0 1 1 5 17M4 3V10H11"/></svg></button>
+      <button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3Z"/><path class="on" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/><path class="off" d="M16 9L22 15M16 15L22 9"/></svg></button>
+      <button id="help" data-i18n-label="guide" data-i18n-title="guide">?</button>
+    </nav>
+  </header>
+  <section>
+    <div id="field"><div id="map">
+      <canvas id="game" data-i18n-label="arena"></canvas>
+      <div id="spots"></div>
+      <div id="toast" role="status" hidden></div>
+    </div></div>
+    <aside>
+      <div class="status">
+        <button id="stage"></button>
+        <span id="hp" data-i18n-title="hp"><canvas></canvas><b></b></span>
+        <span id="cash" data-i18n-title="money"><canvas></canvas><b></b></span>
+      </div>
+      <button id="wave" data-i18n-title="foes"><span></span><div id="incoming"></div><i>›</i></button>
+      <div id="hint" aria-live="polite"></div>
+      <div id="tools"></div>
+      <div id="play">
+        <button id="pulse"></button>
+        <button id="fast" data-i18n-title="speed" data-i18n-label="speed"></button>
+        <button id="go"></button>
+      </div>
+    </aside>
+  </section>
+</main>
+<div id="shade" hidden>
+  <article role="dialog" aria-modal="true" aria-labelledby="heading">
+    <div id="cap"><h2 id="heading"></h2><button id="close" data-i18n-label="close">×</button></div>
+    <div id="info"></div>
+    <div id="tail"></div>
+    <a href="../../games.html" data-i18n="common.back"></a>
+  </article>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

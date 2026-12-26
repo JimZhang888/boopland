@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="yesterday">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="yesterday.title">昨日防线</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<main>
+  <header>
+    <a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-ico="back"></i><span data-i18n="common.back">返回大厅</span></a>
+    <h1><i data-ico="logo"></i><span data-i18n="yesterday.title">昨日防线</span></h1>
+    <nav>
+      <button id="sound"></button>
+      <button id="help" data-i18n-label="yesterday.help" data-i18n-title="yesterday.help"><i data-ico="help"></i></button>
+    </nav>
+  </header>
+  <div class="play">
+    <section class="field">
+      <div class="summary">
+        <button id="maps" data-i18n-label="yesterday.maps"><i data-ico="map"></i><span id="level"></span><i data-ico="down"></i></button>
+        <div id="hearts" role="img"></div>
+      </div>
+      <div class="stage">
+        <div id="board">
+          <canvas id="world" data-i18n-label="yesterday.field"></canvas>
+          <div id="pads"></div>
+        </div>
+      </div>
+      <div class="time">
+        <span id="wave"></span>
+        <div id="rail"><div></div></div>
+        <time id="clock"></time>
+      </div>
+    </section>
+    <aside>
+      <div class="log">
+        <div class="rule"><i data-ico="book"></i><b data-i18n="yesterday.log">来敌预报</b><span id="status"></span></div>
+        <div id="days" class="trio"></div>
+      </div>
+      <div class="brief">
+        <canvas id="guest" aria-hidden="true"></canvas>
+        <div><strong id="incoming"></strong><p id="tip" role="status"></p></div>
+      </div>
+      <div class="arsenal">
+        <div class="rule"><i data-ico="key"></i><b id="keys"></b><span id="legend"></span></div>
+        <div id="birds" class="trio"></div>
+        <p id="spec"></p>
+      </div>
+      <div id="controls">
+        <button id="go" class="primary"></button>
+        <button id="speed"></button>
+        <button id="undo" data-i18n-label="yesterday.undo" data-i18n-title="yesterday.undo"><i data-ico="undo"></i></button>
+        <button id="reset" data-i18n-label="yesterday.retry" data-i18n-title="yesterday.retry"><i data-ico="reset"></i></button>
+      </div>
+    </aside>
+  </div>
+</main>
+<div id="veil" hidden>
+  <section id="dialog" role="dialog" aria-labelledby="heading">
+    <div class="heading"><h2 id="heading"></h2><button id="close" data-i18n-label="yesterday.close"><i data-ico="x"></i></button></div>
+    <div id="content"></div>
+    <div id="actions"></div>
+  </section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="watch.js"></script>
+<script src="paint.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

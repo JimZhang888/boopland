@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="little-fix">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="title">机械修复所</title>
+  <script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="bench.css">
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-ico="back"></i><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <div class="tools">
+      <button id="journal" data-i18n-title="book" data-i18n-label="book"><i data-ico="book"></i><b></b></button>
+      <button id="sound"></button>
+      <button id="help" data-i18n-title="help" data-i18n-label="help"><i data-ico="help"></i></button>
+    </div>
+  </header>
+  <section class="desk">
+    <div id="stage">
+      <canvas id="bench" data-i18n-label="drag"></canvas>
+      <div id="camera">
+        <span><i data-ico="rotate"></i><span data-i18n="drag"></span></span>
+        <button id="center" data-ico="center" data-i18n-label="center" data-i18n-title="center"></button>
+        <button id="zoom"></button>
+      </div>
+    </div>
+    <article>
+      <div class="head">
+        <div id="serial"></div>
+        <h2></h2>
+        <button id="reset" data-ico="reset" data-i18n-label="reset" data-i18n-title="reset"></button>
+      </div>
+      <p id="fault"></p>
+      <div id="steps"></div>
+      <section id="work">
+        <div class="step"><h3 id="action"></h3><b id="count"></b><button id="hint" data-ico="hint" data-i18n-label="hint" data-i18n-title="hint"></button></div>
+        <p id="tip" aria-live="polite"></p>
+        <div id="plan"></div>
+        <div id="choices"></div>
+      </section>
+      <div id="buttons"><button id="aux"></button><button id="go"></button></div>
+    </article>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="bar"><h2 id="heading"></h2><button id="close" data-ico="x" data-i18n-label="close"></button></div>
+  <div id="inside"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="orders.js"></script>
+<script src="miniature.js"></script>
+<script src="bench.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="night-rail-guard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="night-rail-guard.title">守夜小火车</title>
+<script src="../../game-loader.js?v=2" data-scripts="5" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<div class="shell">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-symbol="back"></i><span data-i18n="common.back">返回大厅</span></a>
+    <h1 data-i18n="night-rail-guard.title">守夜小火车</h1>
+    <button id="retry" data-i18n-label="retry" data-i18n-title="retry"><i data-symbol="retry"></i></button>
+    <button id="audio"></button>
+    <button id="guide" data-i18n-label="guide" data-i18n-title="guide"><i data-symbol="guide"></i></button>
+  </header>
+  <main>
+    <div id="stats">
+      <button id="night" data-i18n-label="map"><i data-symbol="moon"></i><b></b><i data-symbol="down"></i></button>
+      <span id="wave"></span>
+      <strong id="life" aria-live="polite"><i data-symbol="heart"></i><span></span></strong>
+    </div>
+    <button id="plan" data-i18n-label="plan" data-i18n-title="plan">
+      <span class="watch"><i data-symbol="watch"></i><b id="time"></b></span><span id="queue"></span>
+      <i data-symbol="right"></i>
+    </button>
+    <section id="field">
+      <canvas id="board" aria-hidden="true"></canvas>
+      <div id="tracks">
+        <button data-lane="0" data-i18n-label="lane0"></button>
+        <button data-lane="1" data-i18n-label="lane1"></button>
+        <button data-lane="2" data-i18n-label="lane2"></button>
+      </div>
+      <span id="flag"></span>
+    </section>
+    <div id="hint" aria-live="polite"></div>
+    <div id="deck">
+      <button id="kit"><span id="cars"></span><span data-i18n="kit"></span><i data-symbol="right"></i></button>
+      <button id="repair"><i data-symbol="repair"></i><span></span></button>
+      <button id="speed" data-i18n-label="speed" data-i18n-title="speed"></button>
+      <button id="go"><i></i><span></span></button>
+    </div>
+    <div id="veil" hidden>
+      <section class="card" role="dialog" aria-labelledby="heading">
+        <div class="cap"><h2 id="heading"></h2><button id="close" data-i18n-label="close"><i data-symbol="close"></i></button></div>
+        <div id="sheet"></div>
+        <footer id="actions"></footer>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="rail.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

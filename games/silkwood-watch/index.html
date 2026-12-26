@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="silkwood">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23326b60'/%3E%3Cellipse cx='16' cy='18' rx='12' ry='9' fill='%23f4dfac'/%3E%3Cpath stroke='%235e4035' stroke-width='4' stroke-linecap='round' d='M11 16v3M21 16v3'/%3E%3C/svg%3E">
+  <title data-i18n="silkwood.title">蛛丝守林夜</title>
+  <script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="watch.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" class="back" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i><span data-i18n="common.back"></span></a>
+    <h1><i data-icon="moon"></i><span data-i18n="title"></span></h1>
+    <nav>
+      <button id="sound"></button>
+      <button id="reset" data-i18n-label="retry" data-i18n-title="retry"><i data-icon="reset"></i></button>
+      <button id="help" data-i18n-label="guide" data-i18n-title="guide"><i data-icon="help"></i></button>
+    </nav>
+  </header>
+  <section id="desk">
+    <div id="map">
+      <canvas id="field" width="1280" height="1220" tabindex="0" role="application" data-i18n-label="board"></canvas>
+    </div>
+    <div id="status">
+      <button id="nights" data-i18n-title="nights"><i data-icon="map"></i><span></span><i data-icon="chev"></i></button>
+      <div id="life"><i data-icon="heart"></i><strong></strong><small>/5</small></div>
+    </div>
+    <button id="wave" data-i18n-title="intel">
+      <span id="waveText"></span><span id="pack"></span><i data-icon="chev"></i>
+    </button>
+    <div id="forecast" aria-live="polite"><span id="count"></span><span id="estimate"></span></div>
+    <div id="twins"></div>
+    <div id="hint" role="status"></div>
+    <div id="play">
+      <button id="rate" data-i18n-title="speed"></button>
+      <button id="pulse"><i data-icon="pulse"></i><span></span></button>
+      <button id="go"></button>
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+  <div class="row">
+    <a id="sheetBack" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-icon="back"></i></a>
+    <h2 id="heading"></h2><button id="close" data-i18n-label="close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+  <footer></footer>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="field.js"></script>
+<script src="watch.js"></script>
+</body>
+</html>
