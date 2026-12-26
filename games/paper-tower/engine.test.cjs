@@ -203,6 +203,8 @@ test('The three-post example stays symmetric with mixed materials under eccentri
 test('Concrete carries more compression, less tension and more dead weight than steel',()=>{
   const post=m=>testLoad(free,threePosts(m,1));
   const wood=post(0),steel=post(1),concrete=post(3);
+  assert.equal(concrete.bars[1].compression,42);
+  assert.equal(concrete.held,41.8);
   assert.ok(concrete.held>steel.held&&steel.held>wood.held);
   assert.equal(concrete.firstBreak.reason,'buckle');
   assert.ok(concrete.bars[0].a.weight>steel.bars[0].a.weight);

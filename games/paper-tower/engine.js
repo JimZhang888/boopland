@@ -8,7 +8,7 @@
     { name:'wood', rate:4, weight:.032, stiffness:790, push:6.9, pull:8.6, shear:6.8, flex:55, bend:11 },
     { name:'steel', rate:9, weight:.087, stiffness:2200, push:24, pull:27, shear:70, flex:180, bend:75 },
     { name:'cable', rate:2, weight:.012, stiffness:480, push:0, pull:8.2, shear:0, flex:0, bend:0 },
-    { name:'concrete', rate:6, weight:.155, stiffness:1700, push:36, pull:3.2, shear:5.2, flex:125, bend:5.6 }
+    { name:'concrete', rate:6, weight:.155, stiffness:1700, push:42, pull:3.2, shear:5.2, flex:125, bend:5.6 }
   ];
   const width = 5, dt = 1/600, gravity = 18, limit = 360;
   const len = e => Math.hypot(e[2]-e[0],e[3]-e[1]);
