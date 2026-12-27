@@ -279,36 +279,49 @@
     }
   }
 
+  function writeLabel(id, value) {
+    const node = $(id);
+    if (node.textContent !== String(value)) node.textContent = value;
+  }
+  function attribute(node, key, value) {
+    if (node.getAttribute(key) !== String(value)) node.setAttribute(key, value);
+  }
+  function disable(node, value) {
+    if (node.disabled !== !!value) node.disabled = !!value;
+  }
+  function hide(node, value) {
+    if (node.hidden !== !!value) node.hidden = !!value;
+  }
   function updateUI() {
-    document.title=t('title');
-    $('page-number').textContent=mode==='daily'?date: t('page',{n:game.level});
-    $('page-name').textContent=t('page'+game.level);
-    $('percent').textContent=percent()+'%'; $('target').textContent=t('goal',{n:game.target});
+    if (document.title !== t('title')) document.title = t('title');
+    writeLabel('page-number', mode==='daily'?date: t('page',{n:game.level}));
+    writeLabel('page-name', t('page'+game.level));
+    writeLabel('percent', percent()+'%'); writeLabel('target', t('goal',{n:game.target}));
     $('meter-fill').style.width=percent()+'%'; $('meter-goal').style.left=game.target+'%';
-    $('meter').setAttribute('aria-valuenow',percent()); $('meter').setAttribute('aria-valuetext',percent()+'%, '+t('goal',{n:game.target}));
-    $('hearts').textContent='♡'.repeat(game.lives)+'·'.repeat(Math.max(0,4-game.lives));
-    $('lives').textContent=t('lives',{n:game.lives});
+    attribute($('meter'), 'aria-valuenow',percent()); attribute($('meter'), 'aria-valuetext',percent()+'%, '+t('goal',{n:game.target}));
+    writeLabel('hearts', '♡'.repeat(game.lives)+'·'.repeat(Math.max(0,4-game.lives)));
+    writeLabel('lives', t('lives',{n:game.lives}));
     const drawing=game.trail.length>0, sheet=E.layout(game);
-    $('draw-label').textContent=t(drawing?'drawing':game.armed?'armed':'draw');
-    $('draw').setAttribute('aria-pressed',String(game.armed));
-    $('draw').disabled=!started || paused || drawing;
-    $('hint').textContent=t(drawing?'hintDrawing':game.armed?'hintArmed':game.chain?'spend':'touch');
-    if (game.legacy) $('page-tip').textContent=t('tip'+Math.ceil(game.level/3));
-    else $('page-tip').textContent=t(game.level===1 && !game.cuts?'lesson':game.level===1?'rule6':game.level<4?'tape':game.level<7?'bridge':game.level<13?'wet':game.level<19?'wax':'both');
-    $('save-notice').textContent=t(replay?'replay':mode==='practice'?'practice':saveMessage);
-    $('board-page').textContent=replay?'▷ '+pad(game.level):mode==='daily'?'☀ '+pad(game.level):pad(game.level)+' / '+COUNT;
-    $('tally').textContent='✿ '+E.flowers(game)+'/'+sheet.buds.length+'  ·  '+E.points(game);
-    $('features').textContent=feedback && game.elapsed<feedback.until ? feedback.text : game.frost>0?'❄ '+Math.ceil(game.frost)+'s':t('combo')+' ×'+game.chain;
+    writeLabel('draw-label', t(drawing?'drawing':game.armed?'armed':'draw'));
+    attribute($('draw'), 'aria-pressed',String(game.armed));
+    disable($('draw'), !started || paused || drawing);
+    writeLabel('hint', t(drawing?'hintDrawing':game.armed?'hintArmed':game.chain?'spend':'touch'));
+    if (game.legacy) writeLabel('page-tip', t('tip'+Math.ceil(game.level/3)));
+    else writeLabel('page-tip', t(game.level===1 && !game.cuts?'lesson':game.level===1?'rule6':game.level<4?'tape':game.level<7?'bridge':game.level<13?'wet':game.level<19?'wax':'both'));
+    writeLabel('save-notice', t(replay?'replay':mode==='practice'?'practice':saveMessage));
+    writeLabel('board-page', replay?'▷ '+pad(game.level):mode==='daily'?'☀ '+pad(game.level):pad(game.level)+' / '+COUNT);
+    writeLabel('tally', '✿ '+E.flowers(game)+'/'+sheet.buds.length+'  ·  '+E.points(game));
+    writeLabel('features', feedback && game.elapsed<feedback.until ? feedback.text : game.frost>0?'❄ '+Math.ceil(game.frost)+'s':t('combo')+' ×'+game.chain);
     $('features').classList.toggle('cold',game.frost>0);
-    $('chain').textContent=game.chain||'';
-    $('chill').disabled=!game.chain;
-    $('clock').textContent=formatTime(game.elapsed);
-    canvas.setAttribute('aria-label',t('boardLabel')+' '+t('statusLabel',{level:game.level,percent:percent(),target:game.target,lives:game.lives}));
-    document.body.classList.toggle('watching',!!replay); $('playback').hidden=!replay;
-    $('pause').disabled=$('help').disabled=!!replay;
+    writeLabel('chain', game.chain||'');
+    disable($('chill'), !game.chain);
+    writeLabel('clock', formatTime(game.elapsed));
+    attribute(canvas, 'aria-label',t('boardLabel')+' '+t('statusLabel',{level:game.level,percent:percent(),target:game.target,lives:game.lives}));
+    document.body.classList.toggle('watching',!!replay); hide($('playback'), !replay);
+    disable($('pause'), !!replay); disable($('help'), !!replay);
     if (replay) {
-      $('toggle').textContent=t(replay.done?'replay':replay.stop?'resume':'pause');
-      $('rate').textContent='×'+replay.speed;
+      writeLabel('toggle', t(replay.done?'replay':replay.stop?'resume':'pause'));
+      writeLabel('rate', '×'+replay.speed);
     }
   }
   function notice(text) {

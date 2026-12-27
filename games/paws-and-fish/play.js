@@ -142,13 +142,13 @@
       const stuck=i!==g.turn&&missed&&!point;
       const label=ready&&!duo&&!attack?'start':tug?(g.down[i]?'up':g.live<0?'wait':'pullBtn'):stuck?'miss':i===g.turn?'hold':'slap';
       write(pad.querySelector('b'),t(label));
-      pad.disabled=point;
+      if(pad.disabled!==point)pad.disabled=point;
       pad.classList.toggle('pressed',buttons[i].size>0);
       pad.classList.toggle('stun',stuck);
     }
     write(pads[0].querySelector('kbd'),duo?'A':t('space'));
-    $('controls').hidden=over;
-    $('result').hidden=!over;
+    if($('controls').hidden!==over)$('controls').hidden=over;
+    if($('result').hidden!==!over)$('result').hidden=!over;
     let state=t(attack?'attack':'guard'),hint=duo?t('goal'):t('tip'+slot.id),cue='';
     const prize=t('rare',{food:food?t('food'+food):''});
     if(point) {
@@ -178,12 +178,15 @@
       if(food) hint=prize;
     }
     write($('state'),state); write($('hint'),hint);
-    $('cue').hidden=!cue;
+    if($('cue').hidden!==!cue)$('cue').hidden=!cue;
     $('cue').classList.toggle('go',tug&&g.live>=0);
     write($('cue'),cue);
-    $('sound').setAttribute('aria-pressed',book.sound);
-    $('sound').title=t(book.sound?'mute':'sound');
-    $('sound').setAttribute('aria-label',$('sound').title);
+    const sound=$('sound'),label=t(book.sound?'mute':'sound');
+    if(sound.title!==label||sound.getAttribute('aria-pressed')!==String(book.sound)){
+      sound.setAttribute('aria-pressed',book.sound);
+      sound.title=label;
+      sound.setAttribute('aria-label',label);
+    }
   }
   function node(parent,tag,text) {
     const el=document.createElement(tag);

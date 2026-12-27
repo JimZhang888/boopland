@@ -55,7 +55,6 @@
   const total = Number(entry.dataset.scripts) || Infinity;
   const root = document.documentElement;
   const lobby = new URL('games.html', entry.src);
-  const language = params.get('lang');
   // A direct entry can paint before the optional notes or i18n have downloaded.
   let note;
   const words = {
@@ -130,11 +129,24 @@
     if (leaving) location.reload();
   });
 
+  // i18n.js may still be downloading. Match its preference order so that
+  // cancelling an early load also returns to the lobby in the right language.
+  function initialLanguage() {
+    const requested = params.get('lang');
+    if (Object.hasOwn(words, requested)) return requested;
+    try {
+      const saved = localStorage.getItem('boopland-language');
+      if (Object.hasOwn(words, saved)) return saved;
+    } catch { /* Browser preferences still work without storage. */ }
+    const preferred = navigator.language || navigator.languages?.[0] || '';
+    const base = preferred.toLowerCase().split(/[-_]/)[0];
+    return Object.keys(words).find(code => code.split('-')[0] === base) || 'en';
+  }
+  let loadingLanguage;
   function paint() {
     if (!host || leaving) return;
     const i18n = window.BooplandI18n;
-    const lang = i18n?.language || language || navigator.language;
-    const code = Object.hasOwn(words, lang) ? lang : 'en';
+    const code = i18n?.language || (loadingLanguage ??= initialLanguage());
     const text = words[code];
     host.lang = code;
     lobby.searchParams.set('lang', code);
@@ -360,7 +372,8 @@
   } else {
     const notes = document.createElement('script');
     notes.async = true;
-    notes.dataset.preloadFont = 'true';
+    // The dialog's CSS requests its font only if the dialog actually appears.
+    notes.fetchPriority = 'low';
     notes.src = new URL('loading-notes.js?v=20261215', entry.src).href;
     document.head.append(notes);
     delay = setTimeout(show, Math.max(0, 300 - (player ? player.elapsed() : performance.now())));

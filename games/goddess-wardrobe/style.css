@@ -1,4 +1,4 @@
-@font-face{font-family:Hui;src:url(../../assets/fonts/huiwen-mincho-lobby.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Hui;src:url(../../assets/fonts/huiwen-goddess-wardrobe.woff2) format('woff2');font-display:swap}
 :root{--ink:#4b3634;--wine:#984756;--blush:#f9e8e4;--border:#e9d8cb;--ivory:#fffbf5;--paper:#fffaf3;--book:Hui,KaiTi,Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ivory);color:var(--ink);font:15px 'Segoe UI','Microsoft YaHei',sans-serif}

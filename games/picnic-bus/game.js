@@ -95,19 +95,25 @@
       btn.dataset.lane=i;
       const hh=Math.max(44,frontH+Math.min(18,sy-geom.yardTop));
       setTarget(btn,x-col*.49,sy+frontH-hh,col*.98,hh);
-      btn.setAttribute('aria-label',t('lane',{i:i+1,name:t(names[b.kind]),n:b.cap}));
+      const describe=bus=>t('lane',{i:i+1,name:t(names[bus.kind]),n:bus.cap});
+      btn.setAttribute('aria-label',describe(b));
       btn.onclick=()=>send(i);
       btn.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=i;request()}};
       btn.onpointerleave=()=>{hover=-1;request()};
       root.append(btn);
-      if(String(i)===active)btn.focus({preventScroll:true});
       if(a.length-s.pos[i]>1){
-        const rear=document.createElement('button');
-        rear.tabIndex=-1;rear.setAttribute('aria-hidden','true');
+        // Only the front bus can move. Describe the rest in order on that control.
+        const rear=document.createElement('span'),list=document.createElement('span');
+        list.id='waiting-lane-'+i;
+        list.hidden=true;
+        list.textContent=[t('blocked'),...a.slice(s.pos[i]+1).map(describe)].join(' · ');
+        rear.append(list);
+        btn.setAttribute('aria-describedby',list.id);
         setTarget(rear,x-col*.49,sy+frontH,col*.98,backH*(a.length-s.pos[i]-1));
         rear.onclick=()=>announce('blocked',i);
         root.append(rear);
       }
+      if(String(i)===active)btn.focus({preventScroll:true});
     });
   }
   function resize(){

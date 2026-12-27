@@ -16,7 +16,8 @@ function boot(saved = null, blocked = false) {
     addEventListener(type, fn) { (this.handlers[type] ||= []).push(fn); }
     fire(type, props = {}) { const e = { target: this, preventDefault() {}, ...props }; for (const fn of this.handlers[type] || []) fn(e); }
     append(child) { this.children.push(child); }
-    setAttribute(key, value) { this.attrs[key] = value; }
+    setAttribute(key, value) { this.attrs[key] = String(value); }
+    getAttribute(key) { return this.attrs[key] ?? null; }
     querySelector(selector) { return this.parts[selector] ||= new Element(selector); }
     focus() { document.activeElement = this; }
     setPointerCapture() {}

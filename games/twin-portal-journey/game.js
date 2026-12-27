@@ -9,7 +9,22 @@ const canvas=$('#canvas'),ctx=canvas.getContext('2d');let scale=1;
 function save(){progress.current=index;progress.snapshot=world.won?null:world.snapshot();try{(window.BooplandFeed?.storage ?? localStorage).setItem(KEY,JSON.stringify(progress));storageOK=true;}catch{storageOK=false;}}
 function notice(key,args={}){noticeKey=key;noticeArgs=args;$('#notice').textContent=t(key,args);noticeUntil=performance.now()+3800;}
 function release(){world.input.left=world.input.right=false;}
-function header(){document.title=t('title')+' · Boopland';$('#chapter').textContent=t('chapter',{n:levels[index].chapter+1,name:t('chapterNames'+levels[index].chapter)});$('#roomTitle').textContent=String(index+1).padStart(2,'0')+' / '+t('names'+index);$('#objective').textContent=t(levels[index].plates.length?'goalBox':'goal');$('#stats').textContent=Math.floor(world.time)+'s · ○◇ '+world.placements;$('#tip').textContent=t(world.held>=0?'carryTip':'selectTip');}
+let lastRoom, lastStats, lastTip;
+function header(){
+  const room=BooplandI18n.language+'/'+index;
+  if(room!==lastRoom){
+    lastRoom=room;
+    document.title=t('title')+' · Boopland';
+    $('#chapter').textContent=t('chapter',{n:levels[index].chapter+1,name:t('chapterNames'+levels[index].chapter)});
+    $('#roomTitle').textContent=String(index+1).padStart(2,'0')+' / '+t('names'+index);
+    $('#objective').textContent=t(levels[index].plates.length?'goalBox':'goal');
+    lastTip=null;
+  }
+  const stats=Math.floor(world.time)+'s · ○◇ '+world.placements;
+  if(stats!==lastStats){lastStats=stats;$('#stats').textContent=stats;}
+  const tip=world.held>=0?'carryTip':'selectTip';
+  if(tip!==lastTip){lastTip=tip;$('#tip').textContent=t(tip);}
+}
 function setDoor(n){selected=n;$('#doorA').setAttribute('aria-pressed',String(n===0));$('#doorB').setAttribute('aria-pressed',String(n===1));}
 function play(){if(world.won){modal(index===17?'final':'win');return;}mode='play';$('#pause').disabled=false;$('#overlay').hidden=true;release();last=performance.now();acc=0;canvas.focus({preventScroll:true});if(!storageOK)notice('storage');}
 function load(n){index=n;world=new E.World(levels[n]);hintStep=0;hover=null;$('#notice').textContent='';noticeUntil=0;noticeKey='';setDoor(0);header();save();play();}

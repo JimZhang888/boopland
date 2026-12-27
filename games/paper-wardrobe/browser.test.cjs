@@ -45,6 +45,7 @@ async function check(browser){
   // Decode each pair from file:// as well as checking that the wearing layer really
   // leaves the instep and waist open to the mannequin underneath.
   const fitting=await p.evaluate(async()=>{
+    await Promise.all([...new Set(Object.values(WardrobeFiles))].map(loadWardrobeLayer));
     const image=async uri=>{const im=new Image();im.src=uri;await im.decode();return im;};
     const failures=[],images=new Map();
     for(const item of PaperWardrobe.items.filter(i=>i.category!=='scene')){

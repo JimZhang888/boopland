@@ -63,18 +63,29 @@ function finish(){
 function replay(){returnKind='result';mode='replay';replayTime=0;$('modalWrap').hidden=true;modalKind='none';$('replayTag').hidden=false;cleanInput();lastTime=performance.now();}
 function endReplay(){mode='result';$('replayTag').hidden=true;show(returnKind);}
 function active(){return mode==='play'&&!paused&&modalKind==='none'&&engine.status==='play';}
-function act(name){if(!active())return;const result=engine.act(name);if(result!=='ok')feedback(result);else{$('feedback').textContent='';feedbackUntil=0;}updateHUD();}
+function act(name){if(!active())return;const result=engine.act(name);if(result!=='ok')feedback(result);else{renderer.dirty=true;$('feedback').textContent='';feedbackUntil=0;}updateHUD();}
 function targetNext(){if(!active())return;const enemies=engine.enemies.filter(e=>e.alive);if(!enemies.length)return;const current=enemies.findIndex(e=>Math.abs(Math.atan2(e.y-engine.p.y,e.x-engine.p.x)-engine.p.angle)<.04);const e=enemies[(current+1)%enemies.length];aimPoint={x:e.x,y:e.y};engine.p.angle=Math.atan2(e.y-engine.p.y,e.x-engine.p.x);}
+let lastHud,lastSeconds;
 function updateHUD(){
- $('chapter').textContent=T('chapter'+(Math.floor(index/6)+1));$('levelName').textContent=String(index+1).padStart(2,'0')+' / '+T(levels[index].name);
- $('enemyCount').textContent=T('enemies',{n:engine.enemies.filter(e=>e.alive).length});$('clock').textContent=T('seconds',{n:engine.time.toFixed(2)});
- $('weapon').textContent=T(engine.p.held==='pencil'?'pencil':engine.p.held==='eraser'?'eraser':'unarmed',{n:engine.p.ammo});
  const moving=keys.has('KeyW')||keys.has('KeyA')||keys.has('KeyS')||keys.has('KeyD')||[...keys].some(k=>k.startsWith('Arrow'))||stick.x||stick.y||keys.has('ShiftLeft')||keys.has('ShiftRight')||waitPointer!==null;
- $('timeState').textContent=T(engine.budget>0?'actionTime':active()&&moving?'flow':'frozen');
- $('tip').textContent=(matchMedia('(pointer:coarse)').matches?'':T('moveShort')+' WASD / ↑↓←→ · ')+T('tip'+Math.min(6,index+1));
- $('guard').style.background=engine.p.guardCool>0?'#e3e5dc':'';
- $('grab').style.borderColor=engine.nearestItem()?'#63876c':'';
- for(const id of ['fire','guard','grab','throw','wait'])$(id).disabled=!active();
+ const seconds=engine.time.toFixed(2);
+ if(lastSeconds!==seconds||lastHud?.language!==BooplandI18n.language){
+  lastSeconds=seconds;
+  $('clock').textContent=T('seconds',{n:seconds});
+ }
+ const hud={language:BooplandI18n.language,index,mode,modalKind,active:active(),moving:!!moving,
+  enemies:engine.enemies.filter(e=>e.alive).length,held:engine.p.held,ammo:engine.p.ammo,
+  acting:engine.budget>0,guard:engine.p.guardCool>0,nearby:!!engine.nearestItem(),touch:matchMedia('(pointer:coarse)').matches};
+ if(lastHud&&Object.keys(hud).every(key=>lastHud[key]===hud[key]))return;
+ lastHud=hud;
+ $('chapter').textContent=T('chapter'+(Math.floor(index/6)+1));$('levelName').textContent=String(index+1).padStart(2,'0')+' / '+T(levels[index].name);
+ $('enemyCount').textContent=T('enemies',{n:hud.enemies});
+ $('weapon').textContent=T(engine.p.held==='pencil'?'pencil':engine.p.held==='eraser'?'eraser':'unarmed',{n:engine.p.ammo});
+ $('timeState').textContent=T(hud.acting?'actionTime':hud.active&&moving?'flow':'frozen');
+ $('tip').textContent=(hud.touch?'':T('moveShort')+' WASD / ↑↓←→ · ')+T('tip'+Math.min(6,index+1));
+ $('guard').style.background=hud.guard?'#e3e5dc':'';
+ $('grab').style.borderColor=hud.nearby?'#63876c':'';
+ for(const id of ['fire','guard','grab','throw','wait'])$(id).disabled=!hud.active;
  $('pause').setAttribute('aria-label',T(mode==='replay'?'stopReplay':'pause'));
  $('help').setAttribute('aria-label',T(modalKind==='help'?'close':'help'));$('help').setAttribute('aria-expanded',String(modalKind==='help'));
 }
@@ -123,9 +134,13 @@ function frame(now){
   if(now-saveAt>2500){writeSave();saveAt=now;}
  }
  if(mode==='ending'&&now>=endingUntil){mode='result';show('result');}
- let state=engine.snapshot();
+ // The renderer reads the live board synchronously. Only the replay log
+ // needs deep copies of enemies, projectiles and effects.
+ let state=engine;
  if(mode==='replay'){
-  replayTime+=dt;const frames=engine.frames;let pos=Math.max(0,Math.min(frames.length-1,Math.floor(replayTime*60)));state=frames[pos];$('replayTag').textContent=T('replaying',{n:Math.round(pos/Math.max(1,frames.length-1)*100)});
+  replayTime+=dt;const frames=engine.frames;let pos=Math.max(0,Math.min(frames.length-1,Math.floor(replayTime*60)));state=frames[pos];
+  const label=T('replaying',{n:Math.round(pos/Math.max(1,frames.length-1)*100)});
+  if($('replayTag').textContent!==label)$('replayTag').textContent=label;
   if(replayTime>engine.time+.8)endReplay();
  }
  renderer.draw(state,levels[index],index,mode!=='replay');updateHUD();if(feedbackUntil&&now>feedbackUntil){$('feedback').textContent='';feedbackUntil=0;}requestAnimationFrame(frame);

@@ -212,13 +212,15 @@
   window.addEventListener('boopland:languagechange',()=>{signature='';render();if(modalType)openModal(modalType,true);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){E.pause(state,true);wasPaused=true;save();render();lastFrame=0;}});
   window.addEventListener('pagehide',()=>{E.pause(state,true);save();});
-  window.addEventListener('keydown',event=>{if(event.code==='Space'&&!$('modal').open&&!['BUTTON','A'].includes(document.activeElement?.tagName)){event.preventDefault();E.pause(state);render();}});
+  window.addEventListener('keydown',event=>{if(event.code==='Space'&&!$('modal').open&&!['BUTTON','A'].includes(document.activeElement?.tagName)){event.preventDefault();$('pause').click();}});
   function frame(now){
-    if(lastFrame&&started&&!document.hidden&&!$('modal').open)E.tick(state,Math.min(.25,(now-lastFrame)/1000));lastFrame=now;
+    const running=started&&!state.paused&&state.status==='playing'&&!document.hidden&&!$('modal').open;
+    if(lastFrame&&running)E.tick(state,Math.min(.25,(now-lastFrame)/1000));
+    lastFrame=now;
     if(started&&state.status!==lastStatus){lastStatus=state.status;if(state.status!=='playing'){lastNightSeen=state.lastNight?.day||0;save();openModal('result');}}
     else if(started&&state.status==='playing'&&state.lastNight&&state.lastNight.day!==lastNightSeen){lastNightSeen=state.lastNight.day;save();openModal('night');}
-    if(now-renderAt>160){render();renderAt=now;}
-    if(started&&now-saveAt>5000){save();saveAt=now;}
+    if(running&&now-renderAt>160){render();renderAt=now;}
+    if(running&&now-saveAt>5000){save();saveAt=now;}
     requestAnimationFrame(frame);
   }
   window.CardValley=Object.freeze({get state(){return state;},get selected(){return selected;},get page(){return page;},render});

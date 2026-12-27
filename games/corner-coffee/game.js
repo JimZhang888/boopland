@@ -71,15 +71,24 @@
     if (result.event !== 'inactive') notify('msg_' + result.event, result, !result.ok || ['weak', 'bitter'].includes(result.event));
     save(); render();
   }
+  function attribute(node, key, value) {
+    if (node.getAttribute(key) !== String(value)) node.setAttribute(key, value);
+  }
+  function disable(node, value) {
+    if (node.disabled !== !!value) node.disabled = !!value;
+  }
+  function hide(node, value) {
+    if (node.hidden !== !!value) node.hidden = !!value;
+  }
   function renderOrders() {
     const s = game.shift;
     orderViews.forEach((view, index) => {
       const order = s?.orders[index];
-      view.button.disabled = !game.active || !order;
+      disable(view.button, !game.active || !order);
       view.button.classList.toggle('empty-order', !order);
       view.button.classList.toggle('selected', !!order && order.id === s.selected);
       view.button.classList.toggle('urgent', !!order && order.patience / order.total < .25);
-      for (const el of [view.avatar, view.clock, view.label, view.fill.parentElement]) el.hidden = !order;
+      for (const el of [view.avatar, view.clock, view.label, view.fill.parentElement]) hide(el, !order);
       if (!order) {
         view.button.classList.remove('on-machine', 'pair-clock');
         write(view.title, index === s?.orders.length ? t(s.arrived >= s.target ? 'noMore' : 'waiting') : '');
@@ -100,8 +109,8 @@
       view.button.classList.toggle('on-machine', !!held?.extracting);
       view.button.classList.toggle('pair-clock', s.pair?.id === order.id);
       view.fill.style.transform = 'scaleX(' + (order.patience / order.total) + ')';
-      view.button.setAttribute('aria-pressed', String(order.id === s.selected));
-      view.button.setAttribute('aria-label', (order.express ? t('express') + ' · ' : '') + t('orderLabel', { n: order.id, drink: name, seconds }) + ' · ' + label);
+      attribute(view.button, 'aria-pressed', String(order.id === s.selected));
+      attribute(view.button, 'aria-label', (order.express ? t('express') + ' · ' : '') + t('orderLabel', { n: order.id, drink: name, seconds }) + ' · ' + label);
     });
   }
   function renderOverlay(changedLanguage) {
@@ -155,8 +164,8 @@
     write($('day'), t('day', { n: game.profile.day })); write($('day-progress'), t('progress', { n: s?.served || 0, total: s?.target || game.target }));
     write($('revenue'), money((s?.revenue || 0) + (s?.tips || 0))); write($('cost'), money((s?.cost || 0) + (s?.delivery || 0))); write($('wallet'), money(game.profile.cash));
     write($('queue-note'), t('queue', { n: s?.orders.length || 0, total: (s?.target || game.target) - (s?.arrived || 0) }));
-    $('pause').disabled = game.state !== 'playing'; $('pause').setAttribute('aria-label', t(game.paused ? 'resume' : 'pause'));
-    $('pause').title = $('pause').getAttribute('aria-label');
+    disable($('pause'), game.state !== 'playing'); attribute($('pause'), 'aria-label', t(game.paused ? 'resume' : 'pause'));
+    attribute($('pause'), 'title', $('pause').getAttribute('aria-label'));
     write($('pause'), 'Ⅱ');
     renderOrders();
     const parked = (s?.orders || []).filter(order => order.parked);
@@ -172,11 +181,11 @@
     const [low, high] = game.zone;
     const extraction = meterCup?.extraction || 0;
     $('safe-zone').style.left = low + '%'; $('safe-zone').style.width = high - low + '%'; $('needle').style.left = extraction + '%';
-    $('meter').setAttribute('aria-valuenow', Math.round(extraction));
+    attribute($('meter'), 'aria-valuenow', Math.round(extraction));
     write($('extraction-label'), t('extraction') + (machine ? ' · #' + machine.id : ''));
     write($('extraction-value'), (meterRecipe?.band ? extraction.toFixed(1) : Math.round(extraction)) + '%');
     const band = game.shotBand(machine || selected);
-    $('bonus-zone').hidden = !band;
+    hide($('bonus-zone'), !band);
     if (band) {
       $('bonus-zone').style.left = band[0] + '%';
       $('bonus-zone').style.width = (band[1] - band[0]) + '%';
@@ -206,23 +215,23 @@
     write($('job'), s?.route ? t('route_' + s.route) + ' ' + s.progress + '/' + s.goal : '');
     for (const view of ingredientViews) {
       const running = view.item === 'espresso' && (machine || cup?.extracting);
-      view.button.disabled = !game.active || (!running && (!selected || (view.item === 'cup' ? !!cup || game.cupsInUse >= 2 : !cup || cup.extracting || cup.parts.includes('lid') || cup.parts.includes(view.item)) || !s.stock[view.item]));
+      disable(view.button, !game.active || (!running && (!selected || (view.item === 'cup' ? !!cup || game.cupsInUse >= 2 : !cup || cup.extracting || cup.parts.includes('lid') || cup.parts.includes(view.item)) || !s.stock[view.item])));
       view.button.classList.toggle('running', !!running); view.button.classList.toggle('taken', !!cup?.parts.includes(view.item));
       view.button.classList.toggle('next-item', !view.button.disabled && !running && view.item === nextItem);
       const action = t(running ? 'stopExtraction' : view.item === 'espresso' ? 'startExtraction' : 'action_' + view.item) + (running && machine ? ' #' + machine.id : '');
       const stock = running ? t('stopHint') : t('stock', { n: s?.stock[view.item] || 0 });
       write(view.label, compact.matches && view.item !== 'espresso' ? t(view.item) : action);
       write(view.stock, compact.matches && !running ? '×' + (s?.stock[view.item] || 0) : stock);
-      view.button.setAttribute('aria-label', action + ' · ' + stock);
+      attribute(view.button, 'aria-label', action + ' · ' + stock);
     }
-    $('serve').disabled = !game.active || !selected || !cup?.parts.includes('lid') || cup.rejected;
-    $('discard').disabled = !game.active || !cup; $('restock').disabled = !game.active || Object.values(s?.stock || {}).every(n => n >= 4);
-    $('call-guest').disabled = !game.canCall;
+    disable($('serve'), !game.active || !selected || !cup?.parts.includes('lid') || cup.rejected);
+    disable($('discard'), !game.active || !cup); disable($('restock'), !game.active || Object.values(s?.stock || {}).every(n => n >= 4));
+    disable($('call-guest'), !game.canCall);
     write(callLabel, t('callGuest', { seconds: E.EXPRESS.patience / 1000 + (game.profile.upgrades.seats ? 25 : 0), bonus: money(E.EXPRESS.tip) }));
     const values = { ...message.values }; if (values.item) values.item = t(values.item); if (values.earned !== undefined) values.earned = money(values.earned); if (values.tip !== undefined) values.tip = money(values.tip);
     const full = selected && !cup && parked.length === 2;
     write($('message'), full ? t('msg_benchFull') : t(message.key, values));
-    $('message').className = full || message.warning ? 'warning' : '';
+    $('message').classList.toggle('warning', !!(full || message.warning));
     write($('save-status'), t(storageOK ? 'saved' : 'memoryOnly')); write($('overlay-save'), t(storageOK ? 'saved' : 'memoryOnly'));
     $('overlay-save').classList.toggle('warning', !storageOK);
     renderOverlay(languageChanged);

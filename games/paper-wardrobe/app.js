@@ -33,10 +33,13 @@
   }
   document.querySelectorAll('[data-icon]').forEach(node=>node.innerHTML=A.icon(node.dataset.icon));
   function status(key,values={}){
+    showStatus(t(storageOK?key:'storageError',values),storageOK?2100:5000);
+  }
+  function showStatus(text,delay){
     clearTimeout(statusTimer);
-    $('status').textContent=t(storageOK?key:'storageError',values);
+    $('status').textContent=text;
     $('status').classList.add('shown');
-    statusTimer=setTimeout(()=>$('status').classList.remove('shown'),storageOK?2100:5000);
+    statusTimer=setTimeout(()=>$('status').classList.remove('shown'),delay);
   }
   function persist(){
     try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true;}
@@ -116,12 +119,42 @@
     $('criteria').innerHTML=result.rows.map(row=>`<span class="${row.points===row.max?'met':''}">${escape(t(row.key))} <b>${row.points}/${row.max}</b></span>`).join('')+
       `<strong class="${result.pass?'met':''}">${result.issue?'! ':result.pass?'✓ ':''}${result.score}/100 ${A.icon('help')}</strong>`;
   }
+  function loadPiece(id){
+    const layer=window.WardrobeWear[id];
+    if(!layer||layer[2])return;
+    return loadWardrobeLayer(window.WardrobeFiles[id]).then(()=>{
+      if(!layer[2])throw Error('Missing layer '+id);
+    });
+  }
+  const loadLook=outfit=>Promise.all(Object.values(outfit).map(loadPiece));
+  let revision=0;
+  function previewLook(outfit){
+    const stage=$('stage'),ticket=++revision;
+    const apply=()=>{
+      if(ticket!==revision)return;
+      stage.style.backgroundImage='url("'+window.WardrobeSceneArt[outfit.background]+'")';
+      stage.innerHTML=A.render(outfit,{stage:true});
+      stage.setAttribute('aria-label',[t('preview'),...E.slots.filter(slot=>outfit[slot]).map(slot=>name(outfit[slot]))].join(' · '));
+      stage.removeAttribute('aria-busy');
+      stage.removeAttribute('aria-invalid');
+    };
+    // Keep the last complete outfit until the current selection is ready.
+    // A slow previous choice must never overwrite a later tap or undo.
+    if(!Object.values(outfit).some(id=>window.WardrobeWear[id]?.[2]===null))return apply();
+    stage.setAttribute('aria-busy','true');
+    const ready=loadLook(outfit).then(apply);
+    window.BooplandLoader?.waitFor(ready);
+    ready.catch(()=>{
+      if(ticket!==revision)return;
+      stage.removeAttribute('aria-busy');
+      stage.setAttribute('aria-invalid','true');
+      showStatus(I.t('wardrobeLayers.failed'),3500);
+    });
+  }
   function render(){
     const outfit=state.outfit;
     $('inspire').classList.toggle('on-left',['postage','littleCat','sparkles'].includes(outfit.sticker));
-    $('stage').style.backgroundImage='url("'+window.WardrobeSceneArt[outfit.background]+'")';
-    $('stage').innerHTML=A.render(outfit,{stage:true});
-    $('stage').setAttribute('aria-label',[t('preview'),...E.slots.filter(slot=>outfit[slot]).map(slot=>name(outfit[slot]))].join(' · '));
+    previewLook(outfit);
     $('outfit-caption').textContent=name(outfit.background);
     renderBrief();
     $('unlocked-count').textContent=t('owned',{owned:E.unlocked(state).length,total:E.items.length});
@@ -158,6 +191,9 @@
     button.setAttribute('aria-label',button.title+(used?' · '+t('seriesUsed'):gain>0?' · +'+gain:''));
   }
   function wear(id,drop=false){
+    if($('stage').hasAttribute('aria-invalid')&&state.outfit[E.byId[id].slot]===id){
+      previewLook(state.outfit);return;
+    }
     const next=E.equip(state.outfit,id,state);
     if(!next){showLocked(id);return;}
     if(drop&&state.outfit[E.byId[id].slot]===id)return;
@@ -180,6 +216,18 @@
     $('dialog').dataset.kind=view.type;
     $('dialog-title').textContent=title;
     $('dialog-content').innerHTML=content;
+    // Saved looks can include pieces not yet tried during this session.
+    for(const image of $('dialog-content').querySelectorAll('image[data-layer]')){
+      const id=image.dataset.layer;
+      const svg=image.ownerSVGElement;
+      svg.style.visibility='hidden';
+      Promise.resolve(loadPiece(id)).then(()=>{
+        if(!image.isConnected)return;
+        image.setAttribute('href',window.WardrobeWear[id][2]);
+        image.removeAttribute('data-layer');
+        if(!svg.querySelector('image[data-layer]'))svg.style.visibility='';
+      }).catch(()=>{if(image.isConnected)svg.replaceWith(I.t('wardrobeLayers.failed'));});
+    }
     if(!storageOK)$('dialog-content').insertAdjacentHTML('afterbegin','<p>'+escape(t('storageError'))+'</p>');
     if(!$('dialog').open)$('dialog').showModal();
     $('dialog-content').scrollTop=0;
@@ -262,6 +310,7 @@
     exportPending=true;
     $('dialog-content').querySelector('[data-print-trip]').disabled=true;
     try{
+      await Promise.all(looks.map(loadLook));
       const canvas=document.createElement('canvas');canvas.width=2340;canvas.height=1080;
       const ctx=canvas.getContext('2d');
       let total=0;
@@ -367,9 +416,11 @@
     exportPending=true;$('export').disabled=true;const language=I.language;
     status('exporting');
     const date=new Date(),outfit={...state.outfit};
-    const svg=A.render(outfit,{postcard:true,title:t('name'),caption:state.mode==='free'?name(outfit.background):taskName(state.task),date:dateText(date)});
+    const options={postcard:true,title:t('name'),caption:state.mode==='free'?name(outfit.background):taskName(state.task),date:dateText(date)};
     let sourceURL;
     try{
+      await loadLook(outfit);
+      const svg=A.render(outfit,options);
       sourceURL=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
       const img=new Image();
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceURL;});

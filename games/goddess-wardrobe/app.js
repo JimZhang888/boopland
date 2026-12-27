@@ -29,6 +29,10 @@
   let done=new Set(Array.isArray(stored.done)?stored.done:[]),task=-1;
   let group='fashion',slot='dress',zoom=0,modal='',undo=[],redo=[],timer,version=0,photoUrl='';
   const dialog=$('dialog'),box=$('#content'),rack=$('#rack'),stage=$('#model');
+  let firstPaint;
+  if(window.BooplandLoader){
+    BooplandLoader.waitFor(new Promise((resolve,reject)=>{firstPaint={resolve,reject};}));
+  }
   function toast(message){
     clearTimeout(timer);
     const el=$('#toast');el.hidden=false;el.textContent=message;
@@ -49,6 +53,7 @@
   }
   function render(){
     const ticket=++version;
+    stage.setAttribute('aria-busy','true');
     requestAnimationFrame(()=>{if(ticket===version)paint(ticket)});
     $('.stage').classList.toggle('closeup',zoom>0);
     $('#zoom').innerHTML=icon(zoom===2?'out':'zoom');
@@ -62,6 +67,15 @@
     D.picture(temp,state,zoom).then(()=>{
       if(ticket!==version)return;
       stage.width=temp.width;stage.height=temp.height;stage.getContext('2d').drawImage(temp,0,0);
+      stage.removeAttribute('aria-invalid');
+      firstPaint?.resolve();firstPaint=null;
+    }).catch(error=>{
+      if(ticket!==version)return;
+      stage.setAttribute('aria-invalid','true');
+      firstPaint?.reject(error);firstPaint=null;
+      toast(t('wardrobeLayers.failed'));
+    }).finally(()=>{
+      if(ticket===version)stage.removeAttribute('aria-busy');
     });
   }
   function refresh(){
@@ -76,7 +90,7 @@
     });
   }
   function change(next){
-    if(D.same(next,state))return;
+    if(D.same(next,state)){if(stage.hasAttribute('aria-invalid'))render();return;}
     undo.push(state);if(undo.length>40)undo.shift();
     redo=[];state=next;persist();refresh();
   }
@@ -111,7 +125,7 @@
         if(modal!=='photo')return;
         photoUrl=pic.toDataURL('image/png');
         box.innerHTML='<img alt="'+t('photo')+'" src="'+photoUrl+'"><a class="primary" download="Goddess-'+Date.now()+'.png" href="'+photoUrl+'">'+t('download')+'</a>';
-      });
+      }).catch(()=>{if(modal==='photo')box.textContent=t('wardrobeLayers.failed');});
     }else if(name==='album'){
       if(!album.length){box.textContent=t('empty');return;}
       box.innerHTML='<div class="gallery">'+album.map((s,i)=>'<div><button class="card" data-wear="'+i+'" aria-label="'+t('album')+' '+(i+1)+'"><img alt=""></button><button data-remove="'+i+'">'+t('remove')+'</button></div>').join('')+'</div>';
@@ -121,7 +135,8 @@
         for(const [i,im] of thumbnails.entries()){
           if(!im.isConnected)return;
           const pic=document.createElement('canvas');pic.width=272;pic.height=340;
-          await D.picture(pic,album[i]);im.src=pic.toDataURL();
+          try{await D.picture(pic,album[i]);im.src=pic.toDataURL();}
+          catch{im.alt=t('wardrobeLayers.failed');}
         }
       })();
     }else{

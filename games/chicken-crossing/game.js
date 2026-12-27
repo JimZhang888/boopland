@@ -174,7 +174,8 @@
       game.update(dt); handleEvents(); updateHud();
       if (notice && game.time >= noticeUntil) { notice = null; renderNotice(); }
     }
-    $('idle').hidden = game.status !== 'playing' || game.idle < 12;
+    const hideIdle = game.status !== 'playing' || game.idle < 12;
+    if ($('idle').hidden !== hideIdle) $('idle').hidden = hideIdle;
     if (!$('idle').hidden) { $('idle-text').textContent = t('hurry', { seconds: Math.max(0, Math.ceil(18 - game.idle)) }); $('idle-fill').style.width = `${Math.max(0, (18 - game.idle) / 6 * 100)}%`; }
     scene.draw(game);
     if (!document.hidden) frameId = requestAnimationFrame(frame);

@@ -636,7 +636,7 @@ function update(dt) {
   landBounce=Math.max(0,landBounce-dt*3);
   for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=120*dt;}
   particles=particles.filter(p=>p.life>0);
-  if(now>toastUntil)$('toast').classList.remove('show');
+  if(toastUntil && now>toastUntil){toastUntil=0;$('toast').classList.remove('show');}
 }
 function liftLimit(shot) {
   const top=Math.max(chapterBottom,course?(height<460?46:88):0)+110*scale*characterScale();

@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const c={window:{BooplandI18n:{register:(_,messages)=>c.messages=messages}}};vm.createContext(c);
 for(const file of ['engine.js','scene-art.js','wardrobe-art.js','wear-art.js','model.js','art.js','translations.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),c);
+require('../../scripts/wardrobe-packs.cjs').read(__dirname,c,c.window.WardrobeFiles);
 const E=c.window.PaperWardrobe,A=c.window.WardrobeArt,state=E.freshState();
 assert.equal(E.items.length,139);assert.equal(E.unlocked(state).length,127);assert.equal(E.tasks.length,12);
 assert.equal(new Set(E.items.map(x=>x.id)).size,E.items.length);
@@ -13,6 +14,7 @@ assert.deepEqual(Object.keys(cards).sort(),Array.from(expected));
 assert.deepEqual(Object.keys(wear).sort(),Array.from(expected));
 assert.equal(new Set(Object.values(scenes)).size,6);
 for(const {id} of clothes){
+  assert.match(wear[id][2],/^data:image\/webp;base64,/);
   assert.notEqual(cards[id][2],wear[id][2],id+' needs distinct art');
   assert.ok(A.thumbnail(E.byId[id]).includes(cards[id][2]),id+' card');
 }

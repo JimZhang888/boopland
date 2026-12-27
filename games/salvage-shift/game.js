@@ -755,7 +755,7 @@
     E.tick(state,{x,y,brake:pressed.has('Space')},dt);synchronize();
     if(state.status==='active'&&now-hudTime>100){updateHUD();hudTime=now;}
     if(now-lastSave>3000&&state.status==='active'){save();lastSave=now;}
-    if(now>noticeUntil)$('notice').classList.remove('visible');
+    if(noticeUntil && now>noticeUntil){noticeUntil=0;$('notice').classList.remove('visible');}
     if(state.status==='active'||floorGrid!==state.grid||Math.round(width)!==canvas.clientWidth||Math.round(height)!==canvas.clientHeight)draw();
     requestAnimationFrame(frame);
   }

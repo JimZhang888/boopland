@@ -158,7 +158,7 @@ function tick(){if(paused||!s||s.result)return;if(s.team===0&&E.canAct(s)){heldA
  }if(aiAge>=42&&E.canAct(s)){if(!aiPlan){aiPlan=E.plan(s,s.ai);E.aim(s,aiPlan.angle,aiPlan.power,aiPlan.weapon);}if(aiAge>=72){E.fire(s);aiPlan=null;aiAge=0;}}}
  E.step(s);consumeEvents();if(s.tick%6===0)update();for(const p of particles){p.x+=p.vx*E.DT;p.y+=p.vy*E.DT;p.vy+=100*E.DT;p.rot+=.06;p.life-=E.DT;}particles=particles.filter(p=>p.life>0);for(const f of floats){f.y-=17*E.DT;f.life-=E.DT;}floats=floats.filter(f=>f.life>0);shake*=.87;
 }
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!paused&&screen==='battle'&&s){acc+=s.phase==='flight'?elapsed * GamePace.rate:elapsed;let n=0;while(acc>=E.DT&&n++<14){tick();acc-=E.DT;}if(now-lastSave>2200)save();}else acc=0;if(now>toastUntil)$('toast').classList.remove('visible');draw();requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!paused&&screen==='battle'&&s){acc+=s.phase==='flight'?elapsed * GamePace.rate:elapsed;let n=0;while(acc>=E.DT&&n++<14){tick();acc-=E.DT;}if(now-lastSave>2200)save();}else acc=0;if(toastUntil&&now>toastUntil){toastUntil=0;$('toast').classList.remove('visible');}draw();requestAnimationFrame(frame);}
 // Read-only telemetry supports reproducible QA; all player actions use the normal controls.
 window.PaperHillApp=Object.freeze({get state(){return s?structuredClone(s):null;},get paused(){return paused;},get view(){return {...view};},snapshot:()=>s?E.serialize(s):null});
 homeUI();

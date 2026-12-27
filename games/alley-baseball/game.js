@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), B=Diamond, t=(k,v)=>BooplandI18n.t('alley.'+k,v);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), tr=(id,x,y,z=1)=>$(id).setAttribute('transform',`translate(${x} ${y}) scale(${z})`);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), tr=(id,x,y,z=1)=>set(id,'transform',`translate(${x} ${y}) scale(${z})`);
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Draw the home team in separate layers so the bat can meet the exact point of contact.
 $('pitch').innerHTML=`
@@ -182,7 +182,10 @@ function updateBook(){
  save();
 }
 const show=(id,on)=>$(id).style.display=on?'':'none';
-const set=(id,k,v)=>$(id).setAttribute(k,v);
+function set(id,k,v){
+ const node=$(id);
+ if(node.getAttribute(k)!==String(v))node.setAttribute(k,v);
+}
 const pt=v=>[230+87*v.x,265+76*v.y];
 function field(q){
  $('pitch').style.setProperty('--cap',['#bf6347','#567f9a','#8d7669','#a47e34','#6f8366','#916285'][s.level]);

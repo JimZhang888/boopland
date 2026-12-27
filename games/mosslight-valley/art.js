@@ -4,10 +4,32 @@
   const zones=['farm','village','forest','mine'];
   const itemIds=[...E.crops.map(c=>c.id),'wood','stone','copper','iron','crystal','berry','mushroom','herb','egg','milk','wool','carp','trout','perch','salmon','icefish','moonfish','jam','pickles','cheese','cloth','bread','soup','compost','relic','jar','press','loom','sprinkler','chicken','cow','sheep'];
   const itemIndex=Object.fromEntries(itemIds.map((id,i)=>[id,i]));
-  const scene={epoch:0,facing:1,images,ready:null};
+  const scene={epoch:0,facing:1,images};
+  const pending=new Map();
+  function load(id){
+    if(pending.has(id))return pending.get(id);
+    const info=assets?.images[id];
+    if(!info)return;
+    const task=new Promise(resolve=>{
+      const img=new Image();
+      img.onload=()=>{
+        images[id]=img;
+        scene.epoch++;
+        window.dispatchEvent(new CustomEvent('moss:artready',{detail:id}));
+        resolve(true);
+      };
+      img.onerror=()=>resolve(false); // Keep the playable vector fallback.
+      img.src='assets/'+info.file;
+    });
+    pending.set(id,task);
+    return task;
+  }
+  // The art review can still request every atlas. During play only the
+  // current save's season and location need a map.
+  Object.defineProperty(scene,'ready',{get:()=>Promise.all(Object.keys(assets?.images||{}).map(load))});
   function map(s){
     const season=E.season(s),id=season===2?'autumn-maps-v2':season===3?'winter-maps-v2':s.zone==='farm'?'farm-spring-v2':s.zone+'-v2';
-    const img=images[id];if(!img?.complete||!img.naturalWidth)return null;
+    const img=images[id];if(!img){load(id);return null;}
     const n=zones.indexOf(s.zone);
     return {img,x:season<2?0:n%2*img.width/2,y:season<2?0:Math.floor(n/2)*img.height/2,w:img.width/(season<2?1:2),h:img.height/(season<2?1:2)};
   }
@@ -77,7 +99,11 @@
     }
     return true;
   };
-  function frame(name,index){const img=images[name],r=assets?.frames[name]?.[index];return img?.naturalWidth&&r?{img,...r}:null;}
+  function frame(name,index){
+    const img=images[name],r=assets?.frames[name]?.[index];
+    if(!img&&r)load(name);
+    return img&&r?{img,...r}:null;
+  }
   scene.item=(g,id,x,y,size)=>{
     const f=frame('items-v2',itemIndex[id]);if(!f)return false;
     const scale=size/Math.max(f.w,f.h),w=f.w*scale,h=f.h*scale;
@@ -90,7 +116,4 @@
   };
   scene.animals=(s,i)=>({x:(E.season(s)<2?338:365)+i%3*20+Math.sin(performance.now()/1800+i)*2,y:(E.season(s)<2?145:166)+Math.floor(i/3)*20});
   window.MossScene=scene;
-  scene.ready=Promise.all(Object.entries(assets?.images||{}).map(([id,info])=>new Promise(resolve=>{
-    const img=new Image();images[id]=img;img.onload=()=>{scene.epoch++;window.dispatchEvent(new Event('moss:artready'));resolve(true);};img.onerror=()=>resolve(false);img.src='assets/'+info.file;
-  })));
 })();

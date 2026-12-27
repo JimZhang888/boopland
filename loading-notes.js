@@ -76,7 +76,5 @@
     const url = new URL('assets/fonts/huiwen-loading.woff2?v=a85361fde530', document.currentScript.src);
     const font = new FontFace('Huiwen Loading', 'url("' + url.href + '")', { display: 'swap' });
     document.fonts.add(font);
-    // Let the lobby finish loading its covers before a game needs this font.
-    if (document.currentScript.dataset.preloadFont) font.load().catch(() => {});
   }
 })();

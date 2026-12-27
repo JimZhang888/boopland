@@ -42,7 +42,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     if (!mode) { focusGame(); previousFrame = null; }
   }
   function resultText() { return t('results', { score: Math.floor(state.score).toLocaleString(I.language), time: fmtTime(state.elapsed) }); }
+  let lastHud;
   function renderUI() {
+    // Ball physics runs every frame. Only the values below affect the HUD.
+    const hud = [state.level, state.status, state.lives, Math.floor(state.score),
+      Math.ceil(state.effects.wide), Math.ceil(state.effects.slow), state.balls.length, I.language];
+    if (!screen && lastHud && hud.every((value, i) => value === lastHud[i])) return;
+    lastHud = screen ? null : hud;
     document.title = t('pageTitle');
     $('chapter').textContent = t('chapter' + (Math.floor((state.level - 1) / 6) + 1));
     $('level').textContent = `${String(state.level).padStart(2, '0')} / 24`;
@@ -150,7 +156,8 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     const key = event.key.toLowerCase();
     if (key === 'tab' && screen) {
       // Keep the game controls out of a modal's tab sequence while retaining a route to the lobby.
-      const controls = [$('primary'), ...(!$('secondary').hidden ? [$('secondary')] : []), document.querySelector('.back'), $('help')];
+      const controls = [document.querySelector('#help-content .game-pace select'), $('primary'),
+        $('secondary'), document.querySelector('.back'), $('help')].filter(el => el && !el.disabled && el.getClientRects().length);
       const at = controls.indexOf(document.activeElement);
       event.preventDefault(); controls[(at + (event.shiftKey ? -1 : 1) + controls.length) % controls.length].focus(); return;
     }
@@ -183,6 +190,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     trails.clear(); previousFrame = null; draw();
   }
   new ResizeObserver(resize).observe(stage);
+  canvas.addEventListener('contextrestored',draw);
   // The page only changes on resize or impact. Cache its pencil strokes
   // separately so a moving ball doesn't repaint the entire brick pattern.
   const page = document.createElement('canvas');
@@ -368,9 +376,11 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
       if (direction) E.setPaddle(state, state.paddle.x + direction * 670 * dt);
       E.tick(state, now, GamePace.rate); processEvents();
       particles.forEach(v => { v.x += v.vx * dt; v.y += v.vy * dt; v.life -= dt * 2.8; }); particles = particles.filter(v => v.life > 0);
+      if (!screen) renderUI();
+      draw();
     }
     if (!$('toast').hidden && now > toastUntil) $('toast').hidden = true;
-    renderUI(); draw(); requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
   }
-  renderUI(); resize(); show('intro', false); requestAnimationFrame(frame);
+  show('intro', false); resize(); requestAnimationFrame(frame);
 })();

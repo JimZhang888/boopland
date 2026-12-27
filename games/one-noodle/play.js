@@ -65,22 +65,27 @@ const Kitchen = (() => {
    return 'up'
  }
  function put(el,v){if(el.textContent!==v)el.textContent=v}
+ function attribute(el,key,value){
+   if(el.getAttribute(key)!==String(value))el.setAttribute(key,value);
+ }
+ function caption(el,value){
+   if(el.title!==value)el.title=value;
+   attribute(el,'aria-label',value);
+ }
  function hud(){
    put($('#level'),count(s.level));
    put($('#record span'),stat(s.level));
-   $('#record').title=T('best')+' · '+stat(s.level);
-   $('#record').setAttribute('aria-label',$('#record').title);
+   caption($('#record'),T('best')+' · '+$('#record span').textContent);
    const key=!s.ticks?'target':'time',value=s.ticks?time(s.ticks):time(hz*bowls[s.level].par);
    put($('#time span'),s.practice&&!s.ticks?'—':value);
-   $('#time').title=T(key)+' · '+$('#time span').textContent;
-   $('#time').setAttribute('aria-label',$('#time').title);
+   caption($('#time'),T(key)+' · '+$('#time span').textContent);
    for(const id of ['challenge','practice']){
      const on=s.practice===(id==='practice');
-     $('#'+id).classList.toggle('primary',on);$('#'+id).setAttribute('aria-pressed',on);
+     $('#'+id).classList.toggle('primary',on);attribute($('#'+id),'aria-pressed',on);
    }
    const force=Math.min(100,s.tension*90),percent=Math.floor(100*s.draw/top);
-   $('#force i').style.left=force+'%';$('#force').setAttribute('aria-valuenow',Math.round(force));
-   put($('#percent'),percent+'%');$('#percent').setAttribute('aria-valuenow',percent);
+   $('#force i').style.left=force+'%';attribute($('#force'),'aria-valuenow',Math.round(force));
+   put($('#percent'),percent+'%');attribute($('#percent'),'aria-valuenow',percent);
    put($('#hint'),T(hint()));$('#hint').classList.toggle('warn',!!s.lock||s.tension>.84);
  }
  function build(level=s.level,practice=s.practice){

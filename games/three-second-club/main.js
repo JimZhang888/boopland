@@ -1,13 +1,13 @@
 'use strict';
 if (typeof BooplandI18n !== "undefined") BooplandI18n.register("clubDemo", {
-  "zh-CN": {"skip": "跳过示范 ›"},
-  "en": {"skip": "Skip demo ›"},
-  "ja": {"skip": "見本をスキップ ›"},
-  "ko": {"skip": "시범 건너뛰기 ›"},
-  "fr": {"skip": "Passer la démo ›"},
-  "de": {"skip": "Demo überspringen ›"},
-  "es": {"skip": "Omitir demo ›"},
-  "pt-BR": {"skip": "Pular exemplo ›"}
+  "zh-CN": {"skip": "跳过示范 ›","wait":"正在准备道具…","failed":"加载失败，请再点一次"},
+  "en": {"skip": "Skip demo ›","wait":"Loading props…","failed":"Load failed. Tap again."},
+  "ja": {"skip": "見本をスキップ ›","wait":"道具を準備中…","failed":"読み込めません。もう一度タップ"},
+  "ko": {"skip": "시범 건너뛰기 ›","wait":"도구 준비 중…","failed":"로드 실패. 다시 눌러 주세요."},
+  "fr": {"skip": "Passer la démo ›","wait":"Chargement…","failed":"Échec. Touchez à nouveau."},
+  "de": {"skip": "Demo überspringen ›","wait":"Lade Requisiten…","failed":"Fehler. Erneut tippen."},
+  "es": {"skip": "Omitir demo ›","wait":"Cargando objetos…","failed":"Error. Vuelve a tocar."},
+  "pt-BR": {"skip": "Pular exemplo ›","wait":"Carregando itens…","failed":"Falha. Toque de novo."}
 });
 const $=id=>document.getElementById(id);
 const text=(k,values)=>BooplandI18n.t('club.'+k,values);
@@ -39,7 +39,31 @@ function cancelInput(){
   const old=pointer;pointer=null;
   if(old!=null&&$('field').hasPointerCapture(old))$('field').releasePointerCapture(old);
 }
+let entryTicket=0,loadingMessage='';
+function loading(key){
+  loadingMessage=key;
+  $('record').hidden=!!key;
+  $('preparing').hidden=!key;
+  $('preparing').textContent=key?BooplandI18n.t('clubDemo.'+key):'';
+}
+function cancelEntry(){
+  entryTicket++;
+  if(loadingMessage)loading('');
+}
+function enter(action){
+  const ticket=++entryTicket;
+  const task=Paint.items();
+  if(!task){action();return}
+  loading('wait');
+  // A newer tap, help, or switching away cancels the navigation, not the download.
+  task.then(()=>{
+    if(ticket===entryTicket&&!document.hidden)action();
+  },()=>{
+    if(ticket===entryTicket)loading('failed');
+  });
+}
 function show(name){
+  cancelEntry();
   cancelAnimationFrame(frame);
   cancelInput();
   screenName=name;
@@ -71,6 +95,7 @@ function refresh(){
   lastMessage='';
   switch(screenName){
     case 'home':
+      if(loadingMessage)loading(loadingMessage);
       $('best').textContent=data.best;$('chain').textContent=data.chain;
       $('count').textContent=data.stamps.filter(Boolean).length+'/20';break;
     case 'book':book();break;
@@ -120,12 +145,14 @@ function notice(){
 }
 function draw(){
   Paint.scene($('field'),state,reduced.matches&&state.outcome?300:after);
-  $('notice').dataset.demo=demo?actions[state.id]:'';
-  $('skip').hidden=!demo;
+  const gesture=demo?actions[state.id]:'';
+  if($('notice').dataset.demo!==gesture)$('notice').dataset.demo=gesture;
+  if($('skip').hidden!==!demo)$('skip').hidden=!demo;
   const left=1-state.t;
   $('bar').style.transform='scaleX('+left+')';
   $('bar').style.backgroundColor=left<.25?'#c8644c':'#769469';
-  $('secs').textContent=(left*state.duration/1000).toFixed(2)+' s';
+  const remaining=(left*state.duration/1000).toFixed(2)+' s';
+  if($('secs').textContent!==remaining)$('secs').textContent=remaining;
   notice();
 }
 function start(id){
@@ -188,6 +215,7 @@ function loop(now){
   draw();frame=requestAnimationFrame(loop);
 }
 function pause(){
+  cancelEntry();
   if(screenName==='stage')show('rest');
 }
 function resume(){
@@ -239,9 +267,9 @@ function init(){
   for(const event of ['pointerdown','pointermove','pointerup','pointercancel'])$('field').addEventListener(event,input);
   $('field').onlostpointercapture=e=>{if(pointer===e.pointerId)cancelInput()};
   $('field').oncontextmenu=e=>e.preventDefault();
-  $('start').onclick=()=>start();
-  $('practice').onclick=()=>{album=false;show('book')};
-  $('album').onclick=()=>{album=true;show('book')};
+  $('start').onclick=()=>enter(()=>start());
+  $('practice').onclick=()=>enter(()=>{album=false;show('book')});
+  $('album').onclick=()=>enter(()=>{album=true;show('book')});
   $('learn').onclick=()=>{if(practice)show('book');else start(state.id)};
   [...$('speeds').children].forEach((btn,i)=>btn.onclick=()=>{data.speed=i*2;store();book()});
   $('retry').onclick=$('restart').onclick=()=>start(practice?state.id:null);

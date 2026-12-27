@@ -118,6 +118,12 @@
     return pan.stage;
   }
   function tip() { return { empty: 'pourTip', front: 'frontTip', back: 'backTip', wrapped: 'wrappedTip', burnt: 'burntTip' }[game.pan.stage]; }
+  function attribute(node, key, value) {
+    if (node.getAttribute(key) !== String(value)) node.setAttribute(key, value);
+  }
+  function disable(node, value) {
+    if (node.disabled !== !!value) node.disabled = !!value;
+  }
   function renderOrders(languageChanged) {
     orders.forEach((view, slot) => {
       const order = game.orders[slot];
@@ -127,7 +133,7 @@
         if (!order) {
           view.button.innerHTML = '<span class="waiting-note"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M9 32h43M17 32V21h27v11M21 21V10h18v11M24 10V6h12v4m-9 27h8"/><path d="m7 11 3-3m40 4 3 3"/></svg><span></span></span>';
           write(view.button.querySelector('.waiting-note span'), t('arriving'));
-          view.button.setAttribute('aria-label', t('arriving'));
+          attribute(view.button, 'aria-label', t('arriving'));
         } else {
           view.button.innerHTML = '<span class="guest-row"><span class="guest-avatar">' + art.guest(order.face) + '</span><span class="guest-info"><b></b><small></small></span><span class="wait-time"></span></span><span class="recipe"></span><span class="patience" aria-hidden="true"><i></i></span>';
           view.guest = view.button.querySelector('.guest-info b'); view.ticket = view.button.querySelector('.guest-info small');
@@ -151,7 +157,7 @@
           write(view.guest, t('guest' + order.face));
         }
       }
-      view.button.disabled = !game.active || !order;
+      disable(view.button, !game.active || !order);
       view.button.classList.toggle('waiting', !order);
       const matches = Boolean(order && (order.second ? game.pairReady(order) :
         game.pan.stage === 'wrapped' && order.mask === game.pan.ingredients));
@@ -161,7 +167,7 @@
         const exhausted = campaign() && game.nextId > game.config.tickets.length;
         const label = t(exhausted ? 'noMore' : 'arriving');
         write(view.button.querySelector('.waiting-note span'),label);
-        view.button.setAttribute('aria-label',label);
+        attribute(view.button, 'aria-label', label);
         return;
       }
       const seconds = Math.max(0, Math.ceil(order.patience / 1000));
@@ -181,7 +187,7 @@
       write(view.wait, seconds + 's');
       view.patience.style.transform = 'scaleX(' + Math.max(0, order.patience / order.total) + ')';
       const label = t('orderLabel', { guest: t('guest' + order.face) + (order.type ? ' ' + t(order.type) : ''), items: [order.mask,order.second].filter(Boolean).map(mask => E.INGREDIENTS.filter((_, i) => mask & (1 << i)).map(name => t(name)).join(' · ')).join(' + '), seconds });
-      if (view.button.getAttribute('aria-label') !== label) view.button.setAttribute('aria-label', label);
+      attribute(view.button, 'aria-label', label);
     });
   }
   const toolButtons = Object.keys(N.gear).map(name => {
@@ -296,7 +302,7 @@
     const language = BooplandI18n.language, languageChanged = language !== renderedLanguage;
     renderedLanguage = language;
     const state = stateOf();
-    shell.dataset.state = state;
+    if (shell.dataset.state !== state) shell.dataset.state = state;
     write($('coins'), campaign() ? game.profit : game.coins);
     write($('money-label'),t(campaign()?'net':'earnings'));
     write($('served'), campaign() ? game.served + '/' + game.config.quota : game.served);
@@ -310,14 +316,14 @@
       const pan = game.pans[index], statusKey = status(pan), isReady = ['frontReady', 'lateFlip', 'backReady', 'danger'].includes(statusKey);
       const ideal = (pan.stage === 'front' && pan.heat >= E.FRONT_READY && pan.heat <= E.FRONT_PERFECT) ||
         (pan.stage === 'back' && pan.perfect && pan.heat <= E.BACK_PERFECT) || (pan.stage === 'wrapped' && pan.perfect);
-      view.button.dataset.ideal = String(ideal);
-      view.button.dataset.stage = pan.stage; view.button.dataset.ready = String(isReady);
-      view.button.dataset.danger = String(statusKey === 'danger');
+      attribute(view.button, 'data-ideal', String(ideal));
+      attribute(view.button, 'data-stage', pan.stage); attribute(view.button, 'data-ready', String(isReady));
+      attribute(view.button, 'data-danger', String(statusKey === 'danger'));
       view.button.classList.toggle('selected', index === game.selected);
-      view.button.setAttribute('aria-pressed', String(index === game.selected));
-      view.button.disabled = !game.active;
+      attribute(view.button, 'aria-pressed', String(index === game.selected));
+      disable(view.button, !game.active);
       write(view.name, t('panNumber', { n: index + 1 })); write(view.status, (ideal && isReady ? '★ ' : '')+t(statusKey));
-      view.button.setAttribute('aria-label', t('panLabel', { n: index + 1, status: t(statusKey) }));
+      attribute(view.button, 'aria-label', t('panLabel', { n: index + 1, status: t(statusKey) }));
       const percent = pan.stage === 'burnt' ? 100 : Math.min(100, pan.heat / (pan.stage === 'front' ? E.FRONT_BURN : E.BACK_BURN) * 100);
       view.fill.style.width = percent + '%'; view.pin.style.left = 'calc(' + percent + '% - 1px)';
       view.toppings.forEach(node => {
@@ -327,23 +333,23 @@
     });
     renderOrders(languageChanged);
     ingredients.forEach((view, index) => {
-      write(view.label, t(view.name)); view.button.disabled = !game.active || game.pan.stage !== 'back';
+      write(view.label, t(view.name)); disable(view.button, !game.active || game.pan.stage !== 'back');
       const added = Boolean(game.pan.ingredients & (1 << index));
-      view.button.classList.toggle('added', added); view.button.setAttribute('aria-pressed', String(added));
-      view.button.setAttribute('aria-label', t(view.name));
+      view.button.classList.toggle('added', added); attribute(view.button, 'aria-pressed', String(added));
+      attribute(view.button, 'aria-label', t(view.name));
     });
     const pan = game.pan;
     const actionKey = { empty: 'pour', front: 'flip', back: 'wrap', wrapped: 'chooseGuest', burnt: 'clear' }[pan.stage];
     write($('action-label'), t(actionKey));
-    $('action').disabled = !game.active || pan.stage === 'wrapped' || (pan.stage === 'front' && pan.heat < E.FRONT_READY) || (pan.stage === 'back' && pan.heat < E.BACK_READY);
-    $('discard').disabled = !game.active || pan.stage === 'empty';
+    disable($('action'), !game.active || pan.stage === 'wrapped' || (pan.stage === 'front' && pan.heat < E.FRONT_READY) || (pan.stage === 'back' && pan.heat < E.BACK_READY));
+    disable($('discard'), !game.active || pan.stage === 'empty');
     write($('prep-tip'), t(tip())); write($('selected-pan'), t('panNumber', { n: game.selected + 1 }));
     if (game.elapsed >= message.until) message = { key: tip(), values: {}, kind: '', until: game.elapsed + 2500 };
-    write($('message'), t(message.key, message.values)); $('message').className = message.kind;
-    $('pause').disabled = game.state !== 'playing'; $('pause').setAttribute('aria-label', t(game.paused ? 'resume' : 'pause'));
-    $('pause-mark').setAttribute('d', game.paused ? 'm8 5 11 7-11 7Z' : 'M8 5v14M16 5v14');
-    $('sound').setAttribute('aria-pressed', String(sound)); $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
-    $('sound-mark').setAttribute('d', sound ? 'M17 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14' : 'm17 9 5 6m0-6-5 6');
+    write($('message'), t(message.key, message.values)); if ($('message').className !== message.kind) $('message').className = message.kind;
+    disable($('pause'), game.state !== 'playing'); attribute($('pause'), 'aria-label', t(game.paused ? 'resume' : 'pause'));
+    attribute($('pause-mark'), 'd', game.paused ? 'm8 5 11 7-11 7Z' : 'M8 5v14M16 5v14');
+    attribute($('sound'), 'aria-pressed', String(sound)); attribute($('sound'), 'aria-label', t(sound ? 'soundOff' : 'soundOn'));
+    attribute($('sound-mark'), 'd', sound ? 'M17 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14' : 'm17 9 5 6m0-6-5 6');
     renderOverlay(languageChanged);
   }
   function saveResult() {

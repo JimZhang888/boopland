@@ -302,7 +302,10 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
     if(!document.hidden){
       const running=started&&!paused&&!draft&&!dialogType;
       if(running){game.tick(dt*speed);for(const event of game.events.splice(0)){if(event.type==='station')say('newStation',{n:event.id+1},10);}if(game.gameOver)openDialog('over');else if(game.supply)openDialog('supply');}
-      if(now-uiTime>150){refreshUI();uiTime=now;}
+      // Edits and pause controls refresh immediately. Timed notices can expire while paused.
+      const expired=message.until>0 && now>=message.until;
+      if(expired)message.until=0;
+      if(expired || (running && (now-uiTime>150 || dialogType))){refreshUI();uiTime=now;}
       // Redraw motion only while running; edit actions render their own changes.
       if(running||mapVersion===''||stationVersion==='')renderMap();
     }

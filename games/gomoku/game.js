@@ -38,6 +38,7 @@
   for (let index = 0; index < 225; index++) {
     const button = document.createElement('button');
     button.type = 'button';
+    button.tabIndex = index === focusIndex ? 0 : -1;
     button.className = 'intersection empty';
     button.dataset.index = index;
     const marker = document.createElement('span');
@@ -50,9 +51,15 @@
     cells.push(button);
   }
 
+  let tabStop = focusIndex;
+  const appearances = [];
   function setFocus(index, moveFocus = false) {
     focusIndex = index;
-    cells.forEach((cell, i) => { cell.tabIndex = i === index ? 0 : -1; });
+    if (tabStop !== index) {
+      cells[tabStop].tabIndex = -1;
+      cells[index].tabIndex = 0;
+      tabStop = index;
+    }
     if (moveFocus) cells[index].focus({ preventScroll: true });
   }
   function render() {
@@ -61,9 +68,13 @@
     boardElement.setAttribute('aria-disabled', String(locked));
     cells.forEach((cell, index) => {
       const value = game.board[index];
+      const disabled = String(locked || !!value);
+      if (cell.getAttribute('aria-disabled') !== disabled) cell.setAttribute('aria-disabled', disabled);
+      const key = [value, latest === index, game.line.includes(index), i18n.language].join('/');
+      if (appearances[index] === key) return;
+      appearances[index] = key;
       cell.className = `intersection ${value === 1 ? 'black' : value === 2 ? 'white' : 'empty'}${latest === index ? ' latest' : ''}${game.line.includes(index) ? ' winning' : ''}`;
       cell.setAttribute('aria-label', t('cell', { row: Math.floor(index / 15) + 1, col: index % 15 + 1, value: t(value === 1 ? 'black' : value === 2 ? 'white' : 'empty') }) + (latest === index ? `, ${t('lastMove')}` : ''));
-      cell.setAttribute('aria-disabled', String(locked || !!value));
     });
     setFocus(focusIndex);
     // Use the grid's own coordinates so diagonals and overlines follow the stones.

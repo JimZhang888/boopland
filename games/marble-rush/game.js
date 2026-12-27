@@ -86,37 +86,53 @@
     if(kind==='over'){modal='over';display();}
     if(kind==='state'){persist();sync();}
   }
+  function label(id,value){
+    const node=$(id);
+    if(node.textContent!==String(value))node.textContent=value;
+  }
+  function attr(id,key,value){
+    const node=$(id);
+    if(node.getAttribute(key)!==String(value))node.setAttribute(key,value);
+  }
+  function disable(id,value){
+    const node=$(id);
+    if(node.disabled!==value)node.disabled=value;
+  }
+  function hide(id,value){
+    const node=$(id);
+    if(node.hidden!==value)node.hidden=value;
+  }
   function sync(){
     const g=replay||game,shot=g.state==='volley',aim=!modal&&!replay&&g.state==='aim';
     const key=slot(),active=!!replay;
-    $('score').textContent=g.score;$('best').textContent=Math.max(book.best[key]||0,game.score);
-    $('wave').textContent=g.wave+(g.limit?'/'+g.limit:'');$('balls').textContent=g.count;
-    $('mode').textContent=active?t('review'):title(g);
-    $('energy-number').textContent=g.energy+'%';$('energy-track').setAttribute('aria-valuenow',g.energy);
+    label('score',g.score);label('best',Math.max(book.best[key]||0,game.score));
+    label('wave',g.wave+(g.limit?'/'+g.limit:''));label('balls',g.count);
+    label('mode',active?t('review'):title(g));
+    label('energy-number',g.energy+'%');attr('energy-track','aria-valuenow',g.energy);
     $('energy-fill').style.width=g.energy+'%';$('energy-track').parentNode.classList.toggle('full',g.energy===100);
-    $('objective').textContent=objective(g);
-    $('hint').textContent=active?t('review')+' · '+(g.tick*STEP).toFixed(2)+' s':t(danger(g)?'dangerHint':hint(g));
-    $('fury').hidden=shot||active;$('fury').disabled=!aim||g.energy<100;
-    $('fury').setAttribute('aria-pressed',String(g.armed));$('fury').title=t('furyTip');
-    $('recall').hidden=!shot||active;$('recall').disabled=g.shotTime<2||!!modal;
-    $('recall').textContent=t('recall')+(g.shotTime<2?' '+(2-g.shotTime).toFixed(1):'');
-    $('review').hidden=active;$('review').disabled=!aim||!game.last;
-    $('modes').disabled=active;$('help').disabled=active;
-    $('speed').textContent=g.speed+'×';$('speed').setAttribute('aria-label',t('speedLabel')+' '+g.speed+'×');
-    $('pause').disabled=game.state==='over'&&!active;
+    label('objective',objective(g));
+    label('hint',active?t('review')+' · '+(g.tick*STEP).toFixed(2)+' s':t(danger(g)?'dangerHint':hint(g)));
+    hide('fury',shot||active);disable('fury',!aim||g.energy<100);
+    attr('fury','aria-pressed',String(g.armed));attr('fury','title',t('furyTip'));
+    hide('recall',!shot||active);disable('recall',g.shotTime<2||!!modal);
+    label('recall',t('recall')+(g.shotTime<2?' '+(2-g.shotTime).toFixed(1):''));
+    hide('review',active);disable('review',!aim||!game.last);
+    disable('modes',active);disable('help',active);
+    label('speed',g.speed+'×');attr('speed','aria-label',t('speedLabel')+' '+g.speed+'×');
+    disable('pause',game.state==='over'&&!active);
     const paused=active?!playing:!!modal;
-    $('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',t(paused?'resume':'pause'));
-    $('sound').textContent=sound?'♪':'♩';$('sound').setAttribute('aria-pressed',String(sound));
-    $('sound').setAttribute('aria-label',t(sound?'mute':'unmute'));
-    $('aimbar').hidden=active;$('scrub').hidden=!active;
-    $('minus').disabled=$('plus').disabled=$('fire').disabled=!aim;
+    label('pause',paused?'▷':'Ⅱ');attr('pause','aria-label',t(paused?'resume':'pause'));
+    label('sound',sound?'♪':'♩');attr('sound','aria-pressed',String(sound));
+    attr('sound','aria-label',t(sound?'mute':'unmute'));
+    hide('aimbar',active);hide('scrub',!active);
+    for(const id of ['minus','plus','fire'])disable(id,!aim);
     const deg=(g.angle+Math.PI/2)*180/Math.PI;
-    $('fire').textContent=shot?t('returning',{n:g.balls.length+g.queued}):g.state==='settle'?'+'+(g.score-(g.last?.before.score||0)):t('launch')+'  '+(deg>0?'+':'')+deg.toFixed(1)+'°';
+    label('fire',shot?t('returning',{n:g.balls.length+g.queued}):g.state==='settle'?'+'+(g.score-(g.last?.before.score||0)):t('launch')+'  '+(deg>0?'+':'')+deg.toFixed(1)+'°');
     canvas.classList.toggle('warm',g.fury||g.armed);
     if(active){
-      $('play').textContent=playing?'Ⅱ':'▷';$('play').setAttribute('aria-label',t(playing?'pause':'play'));
+      label('play',playing?'Ⅱ':'▷');attr('play','aria-label',t(playing?'pause':'play'));
       $('seek').value=g.tick;
-      $('review').hidden=true;
+      hide('review',true);
     }
     $('controls').classList.toggle('viewing',active);dirty=true;
   }

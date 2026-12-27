@@ -41,7 +41,8 @@ test('the static entry uses available relative files and exactly one shared lang
   }
   assert.equal((html.match(/src="\.\.\/\.\.\/i18n.js"/g)||[]).length,1);
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);
-  assert.ok(html.indexOf('../../i18n.js')<html.indexOf('src="game.js"'));
+  const sources=Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g),m=>m[1].split('?')[0]);
+  assert.ok(sources.indexOf('../../i18n.js')<sources.indexOf('game.js'));
   assert.doesNotMatch(html,/type="module"|<select\b|language-selector/);
   assert.doesNotMatch(js,/\bfetch\s*\(|XMLHttpRequest|https?:\/\//);
 });

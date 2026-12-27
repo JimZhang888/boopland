@@ -10,6 +10,12 @@
   let frame=0, lastTime=0, pointer=null, spaceDown=false, desk=0, isDaily=false;
   let reactionKey='', reactionUntil=0, result=null, sound=false, audio=null;
   function text(id, value) { const node = $(id); if (node.textContent !== String(value)) node.textContent = value; }
+  function attribute(node,key,value) {
+    if (node.getAttribute(key)!==String(value)) node.setAttribute(key,value);
+  }
+  function hidden(node,value) {
+    if (node.hidden!==value) node.hidden=value;
+  }
   function beep(type) {
     if (!sound || document.hidden || game.paused || dialog.open) return;
     try {
@@ -77,7 +83,7 @@
     $('zone').style.left=100*m.lo/m.period+'%';
     $('zone').style.right=Math.max(0,100-100*m.hi/m.period)+'%';
     $('cursor').style.left=Math.min(100,100*m.ms/m.period)+'%';
-    $('active').dataset.hit=hit;
+    attribute($('active'),'data-hit',hit);
     const timing=m.hi===Infinity ? '≥ '+(m.lo/1000)+' s' : (m.lo/1000)+'–'+(m.hi/1000)+' s';
     const cue=game.watching?t('tip2'):hit?t('release'):m.ms>m.hi?(task.id==='bubble'?'↻ '+timing:t('late')):timing;
     text('pace',hit?'✓ '+cue:cue);
@@ -107,15 +113,19 @@
   }
   function paintMeter(id,value) {
     const n=Math.round(value);
-    $(id).setAttribute('aria-valuenow',n); $(id+'-fill').style.width=n+'%'; text(id+'-value',n+'%');
+    attribute($(id),'aria-valuenow',n); $(id+'-fill').style.width=n+'%'; text(id+'-value',n+'%');
   }
   function render() {
     const playing=game.state==='playing', setup=game.state==='ready', ended=!playing&&!setup;
     const variant=game.task.pose;
     const activity=game.caughtFor>0?'caught':game.slacking?'slack':'work';
-    shell.dataset.state=game.state; shell.dataset.paused=String(game.paused||dialog.open||album.open||document.hidden);
-    stage.dataset.phase=game.phase; stage.dataset.activity=activity; stage.dataset.variant=variant; stage.dataset.desk=game.plan.desk;
-    $('setup').hidden=!setup; $('active').hidden=setup; $('storage-note').hidden=!setup||OfficeBook.saved;
+    attribute(shell,'data-state',game.state);
+    attribute(shell,'data-paused',game.paused||dialog.open||album.open||document.hidden);
+    attribute(stage,'data-phase',game.phase);
+    attribute(stage,'data-activity',activity);
+    attribute(stage,'data-variant',variant);
+    attribute(stage,'data-desk',game.plan.desk);
+    hidden($('setup'),!setup); hidden($('active'),setup); hidden($('storage-note'),!setup||OfficeBook.saved);
     if (setup) drawSetup(); else drawTask();
     if (album.open) OfficeBook.render(t);
     text('score',Math.floor(game.score)); text('target','/ '+game.target);
@@ -124,7 +134,7 @@
     const seconds=Math.ceil(game.remaining/1000);
     text('timer',String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'));
     $('timer').classList.toggle('urgent',seconds<=10);
-    $('strikes').setAttribute('aria-label',t('strikeLabel',{count:game.strikes}));
+    attribute($('strikes'),'aria-label',t('strikeLabel',{count:game.strikes}));
     [...$('strikes').children].forEach((node,i)=>node.classList.toggle('used',i<game.strikes));
     paintMeter('risk',game.suspicion); paintMeter('energy',game.energy);
     $('energy').classList.toggle('low',game.energy<=20);
@@ -145,22 +155,22 @@
     if (game.warning) reaction=game.riskTime>=300?'★ '+t(game.left<=450?'release':'bank'):t('riskCue');
     if (game.watching) reaction=game.slacking ? t('suspicion')+' ↑ '+Math.round(game.suspicion)+'%' : game.riskTime>=300?'★ '+t('banked'):game.cue==='turn'?t('turnCaption'):t('workCaption');
     if (caught) reaction=t('caughtCaption');
-    $('reaction').hidden=!playing||!reaction; text('reaction',reaction);
+    hidden($('reaction'),!playing||!reaction); text('reaction',reaction);
     action.classList.toggle('is-held',game.slacking);
     action.classList.toggle('alert',game.watching&&!caught);
-    if (playing) action.setAttribute('aria-pressed',String(game.slacking)); else action.removeAttribute('aria-pressed');
+    if (playing) attribute(action,'aria-pressed',game.slacking); else action.removeAttribute('aria-pressed');
     action.disabled=game.paused||ended||caught;
     text('action-label',t(ended?'again':game.paused?'pausedButton':caught?'caughtButton':
       setup?'start':game.watching?(game.slacking?'release':'wait'):game.slacking?'slacking':'hold'));
     text('action-hint',t(setup?'roundLength':game.watching?'tip2':game.energy<=5?'low':game.slacking?'releaseHint':'holdHint'));
     $('pause').disabled=!playing;
-    $('pause').setAttribute('aria-label',t(game.paused?'resume':'pause'));
-    $('pause').querySelector('path').setAttribute('d',game.paused?'m8 5 11 7-11 7Z':'M8 5v14M16 5v14');
-    $('sound').setAttribute('aria-pressed',String(sound)); $('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));
+    attribute($('pause'),'aria-label',t(game.paused?'resume':'pause'));
+    attribute($('pause').querySelector('path'),'d',game.paused?'m8 5 11 7-11 7Z':'M8 5v14M16 5v14');
+    attribute($('sound'),'aria-pressed',sound); attribute($('sound'),'aria-label',t(sound?'soundOff':'soundOn'));
     const show=ended||game.paused;
     $('setup').inert=show;
     const opening=show&&overlay.hidden;
-    overlay.hidden=!show;
+    hidden(overlay,!show);
     if (show) {
       report();
       if (opening) { $('overlay-action').focus({preventScroll:true}); overlay.firstElementChild.scrollTop=0; }

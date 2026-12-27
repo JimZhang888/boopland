@@ -17,7 +17,11 @@
   function act(action,{keep=true,quiet=false}={}){const r=E.dispatch(state,action);message=explain(r);if(r.ok){save();if(action.type==='sleep'){selected=-1;target=null;seed=E.crops[E.season(state)*4].id;}if(['plot','forage'].includes(action.type)){const p=action.type==='plot'?renderer.plotPoint(action.index):{x:state.player.x,y:state.player.y};renderer.burst(p.x+7,p.y);}render();if(modal&&keep)renderModal();}if(!quiet){toast(message);ping(r.ok);}return r;}
   const renderer=new MossArt.Renderer($('#world'),()=>state);
   renderer.onHotspot=placeHotspots;
-  window.addEventListener('moss:artready',()=>{render();});
+  window.addEventListener('moss:artready',({detail})=>{
+    if(detail==='items-v2')icons();
+    else if(detail!=='characters-v2')hotspots();
+    renderer.render(performance.now());
+  });
   function hud(){document.title=t('title');$('#date').textContent=t('date',{year:E.year(state),season:t(['spring','summer','autumn','winter'][E.season(state)]),day:E.seasonDay(state)});const hh=String(Math.floor(state.time/60)).padStart(2,'0'),mm=String(state.time%60).padStart(2,'0');$('#clock').textContent=hh+':'+mm+' · '+t(E.weather(state));$('#weather-icon').textContent={sun:'☀',rain:'☂',wind:'≈',snow:'❄'}[E.weather(state)];$('#money').textContent=fmt(state.money);$('#energy-value').textContent=Math.round(state.energy)+'/'+E.maxEnergy(state);$('#energy-fill').style.width=Math.min(100,state.energy/E.maxEnergy(state)*100)+'%';$('#location').textContent=t(state.zone);$('#season-caption').textContent=t('seasonWarning',{n:22-E.seasonDay(state)});
     const progress=state.buildings.length+state.bundles.filter(Boolean).length;$('#goal-card').innerHTML=`<small>${t('restore')} · ${progress}/10</small><strong>${t(E.nextGoal(state))}</strong><div class="goal-progress"><i style="width:${progress*10}%"></i></div><p>${t('journal')}</p>`;
     const ripe=state.plots.filter(p=>p.crop&&p.growth>=E.byCrop[p.crop].days).length,wet=state.plots.filter((p,i)=>p.crop&&!E.isWatered(state,i)).length;$('#daily-card').innerHTML=`<h3>${t('today')}</h3><p><span>${t('ready')}</span><b>${ripe}</b></p><p><span>${t('dry')}</span><b>${wet}</b></p><p><span>${t('forecast')}</span><b>${t(E.weather(state,1))}</b></p>`;$('#daily-note').textContent=t('seasonWarning',{n:22-E.seasonDay(state)});$('#save-status').textContent=t(storageFailed?'saveFailed':'saved');
@@ -31,6 +35,9 @@
   }
   function placeHotspots(){if(!renderer?.camera)return;$('#hotspots').querySelectorAll('.hotspot').forEach(el=>{let x,y,w,h;if(el.classList.contains('plot')){const q=renderer.plotPoint(+el.dataset.index);x=q.x;y=q.y;w=q.w*renderer.camera.zoom;h=q.h*renderer.camera.zoom;}else{x=+el.dataset.x;y=+el.dataset.y;w=32;h=32;if(el.classList.contains('forage')){x-=8;y-=12;w=20*renderer.camera.zoom;h=20*renderer.camera.zoom;}}
       const p=renderer.project(x,y);
+      const hidden=p.x+w<0||p.y+h<0||p.x>renderer.w||p.y>renderer.h;
+      if(el.hidden!==hidden)el.hidden=hidden;
+      if(hidden)return;
       if(el.classList.contains('place')){
         // Clamp the label to the visible part of the map without measuring it every frame.
         el.style.setProperty('--map-x',p.x+'px');
@@ -38,7 +45,6 @@
       }else{
         el.style.left=p.x+'px';el.style.top=p.y+'px';el.style.width=w+'px';el.style.height=h+'px';
       }
-      el.hidden=p.x+w<0||p.y+h<0||p.x>renderer.w||p.y>renderer.h;
     });
   }
   function plotAction(i){const p=state.plots[i];return p.crop?(p.growth>=E.byCrop[p.crop].days?t('harvest'):E.isWatered(state,i)?t('wateredLabel'):t('water')):!p.tilled?t('till'):t('plant');}
@@ -178,7 +184,11 @@
     if(!modal){let dx=0,dy=0;const speed=dt*.075;if(keys.has('a')||keys.has('arrowleft')||touchMove==='left')dx=-speed;if(keys.has('d')||keys.has('arrowright')||touchMove==='right')dx=speed;if(keys.has('w')||keys.has('arrowup')||touchMove==='up')dy=-speed;if(keys.has('s')||keys.has('arrowdown')||touchMove==='down')dy=speed;
       if(target){const dist=Math.hypot(target.x-state.player.x,target.y-state.player.y);if(dist<speed){state.player.x=target.x;state.player.y=target.y;target=null;}else{dx=(target.x-state.player.x)/dist*speed;dy=(target.y-state.player.y)/dist*speed;}}
       if(dx||dy){state.player.x=Math.max(38,Math.min(420,state.player.x+dx));state.player.y=Math.max(58,Math.min(324,state.player.y+dy));}renderer.walking=!!(dx||dy);if(window.MossScene&&dx)MossScene.facing=dx<0?-1:1;
-    }else renderer.walking=false;
+    }else{
+      renderer.walking=false;
+      // Menus freeze the world. Resize and asset events still repaint it.
+      if(modal!=='fish')return;
+    }
     if(fish&&modal==='fish'&&$('#fish-cursor')){fish.position=fishPosition(now);$('#fish-cursor').style.left=fish.position+'%';}renderer.render(now);
   }
   document.addEventListener('visibilitychange',()=>{keys.clear();touchMove=null;if(document.hidden){save();if(fish)fish.paused=performance.now();audio?.suspend();}else if(fish?.paused){fish.start+=performance.now()-fish.paused;delete fish.paused;}});

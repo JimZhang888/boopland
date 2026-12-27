@@ -1,8 +1,29 @@
 'use strict';
 const Paint=(()=>{
   if(typeof Club==='undefined')return null; // The shared loader offers a retry.
-  const sheets=['duck','items','play'].map(name=>{let im=new Image();im.src=name+'.webp';return im});
-  const loaded=Promise.all(sheets.map(i=>i.decode()));
+  const sheets=[];
+  function loadSheet(index,name){
+    const img=new Image();
+    img.src=name+'.webp';
+    return img.decode().then(()=>{sheets[index]=img});
+  }
+  // The home screen and help page only use the first and third sheets.
+  const loaded=Promise.all([loadSheet(0,'duck'),loadSheet(2,'play')]);
+  let pending;
+  function items(){
+    if(sheets[1])return;
+    if(!pending){
+      const image=new Image();
+      // A stalled connection must not leave the home buttons waiting forever.
+      const timer=setTimeout(()=>image.removeAttribute('src'),15000);
+      image.src='items.webp';
+      pending=image.decode().then(()=>{sheets[1]=image}).finally(()=>{
+        clearTimeout(timer);
+        pending=null;
+      });
+    }
+    return pending;
+  }
   const {mix,clamp}=Club;
   const ink='#79553c',mint='#41745d',red='#b64934',sky='#548b9c',ivory='#fffaf0';
   const tau=2*Math.PI;
@@ -282,5 +303,5 @@ const Paint=(()=>{
       }
     }
   }
-  return {loaded,scene,hero,icon};
+  return {loaded,items,scene,hero,icon};
 })();

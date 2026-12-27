@@ -3,16 +3,20 @@
 const colors={ink:'#4d574b',green:'#6c8c78',red:'#a36559',blue:'#789ba4'};
 class Renderer{
  constructor(canvas){
+  canvas.addEventListener('contextrestored',()=>{this.dirty=true;});
   this.hand=document.getElementById('second');
   this.prints={};
   for(const name of ['jade','cinnabar','fan','pencil','ledger','aloe']){
     const image=new Image();
+    image.onload=()=>{this.dirty=true;};
     image.src='./'+name+'.webp';
     this.prints[name]=image;
   }
 
   this.canvas=canvas;this.ctx=canvas.getContext('2d');this.scale=1;this.width=720;this.height=480;}
- resize(w,h){const scale=Math.min(w/720,h/480);this.canvas.parentElement.style.width=720*scale+'px';this.canvas.parentElement.style.height=480*scale+'px';const dpr=Math.min(2,window.devicePixelRatio||1);this.canvas.width=Math.round(720*scale*dpr);this.canvas.height=Math.round(480*scale*dpr);this.scale=this.canvas.width/720;
+ resize(w,h){
+  this.dirty=true;
+  const scale=Math.min(w/720,h/480);this.canvas.parentElement.style.width=720*scale+'px';this.canvas.parentElement.style.height=480*scale+'px';const dpr=Math.min(2,window.devicePixelRatio||1);this.canvas.width=Math.round(720*scale*dpr);this.canvas.height=Math.round(480*scale*dpr);this.scale=this.canvas.width/720;
   const field=this.canvas.parentElement.parentElement;
   const side=(w-720*scale)/2,top=(h-480*scale)/2;
   field.dataset.dial=side>=114&&h>180?'side':top>=96?'top':'';
@@ -22,6 +26,11 @@ class Renderer{
  poly(points,fill,stroke=colors.ink,width=1.5){const c=this.ctx;c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill();c.lineWidth=width;c.strokeStyle=stroke;c.stroke();}
  circle(x,y,r,fill,stroke=colors.ink,width=1.4){const c=this.ctx;c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
  draw(state,level,index,aim=true){
+  // The simulation stops while the player aims. A new engine or replay
+  // snapshot can share the previous timestamp but contain a different board.
+  if(!this.dirty && state===this.lastState && state.time===this.lastTick &&
+     state.p.angle===this.lastAngle && aim===this.lastAim)return;
+  this.dirty=false;this.lastState=state;this.lastAngle=state.p.angle;this.lastAim=aim;
   if(this.lastTick!==state.time){
    this.lastTick=state.time;
    this.hand.setAttribute('transform','rotate('+state.time*6+' 51 62)');

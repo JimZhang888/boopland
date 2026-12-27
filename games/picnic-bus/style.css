@@ -28,7 +28,8 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.95;strok
 #track i{height:100%;background:#8fae79;display:block;border-radius:6px;transition:width .2s}
 #stage{position:relative;min-height:0;isolation:isolate}
 #board,#targets{position:absolute;inset:0;width:100%;height:100%}
-#targets button{position:absolute;padding:0;border-radius:14px;min-width:0;min-height:0}
+#targets>button,#targets>span{position:absolute;padding:0;border-radius:14px;min-width:0;min-height:0}
+#targets>span{touch-action:manipulation;cursor:pointer}
 footer{text-align:center;padding:0 3% 5px}
 #note{color:#4f6045;font-size:clamp(14px,2.1vh,18px);font-weight:600;display:grid;place-items:center;line-height:1.18;height:2.5em;max-width:100%;text-wrap:balance}
 #note.warn{color:#a3402c}

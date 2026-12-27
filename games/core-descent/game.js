@@ -107,7 +107,8 @@
   function syncHud(force=false){
     if(course==='sprint'){
       const remaining=Math.max(0,TIME_LIMIT-game.time);
-      $('clock').textContent=remaining.toFixed(1)+' s';
+      const clock=remaining.toFixed(1)+' s';
+      if($('clock').textContent!==clock)$('clock').textContent=clock;
       $('clock').classList.toggle('urgent',remaining<6);
     }
     const p=game.player;
@@ -254,7 +255,8 @@
       if(!el){
         el=document.createElement('span');$('marks').append(el);marks.set(b.id,el);
       }
-      el.className=b.type+(game.player.standing===b.id?' current':'');
+      const kind=b.type+(game.player.standing===b.id?' current':'');
+      if(el.className!==kind)el.className=kind;
       const label=b.row+(b.type==='shaft'?' ⇊':b.type==='cache'?' +':'');
       if(el.textContent!==label)el.textContent=label;
       el.style.left=(b.x+b.w/2)/W*100+'%';
@@ -277,7 +279,7 @@
     const dt=last?Math.min((timestamp-last)/1000,.1):0;last=timestamp;
     game.update(dt,direction());consumeEvents();
     if(game.time-lastSaved>=2)saveLive();
-    if(game.time>toastUntil)$('toast').hidden=true;
+    if(game.time>toastUntil&&!$('toast').hidden)$('toast').hidden=true;
     syncHud();showState();render(dt);
     if(game.mode==='playing')run();
   }

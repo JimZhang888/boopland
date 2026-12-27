@@ -425,4 +425,4 @@ async function products(){
     save(key,a);
   }
 }
-(async()=>{if(process.argv.includes('--portrait'))return portrait();await products();await details();await dresses();await separates();await body();save('wearArt',atlas);await portrait();})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{if(process.argv.includes('--portrait'))return portrait();await products();await details();await dresses();await separates();await body();require('../../../scripts/wardrobe-packs.cjs').writeGoddess(out,atlas);await portrait();})().catch(e=>{console.error(e);process.exitCode=1});

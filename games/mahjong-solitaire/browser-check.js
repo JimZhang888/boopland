@@ -270,7 +270,7 @@ async function screenshot(name) {
     // Verify relative assets under a URL subdirectory on an ephemeral loopback server.
     const allowed = new Map([
       ...['index.html','style.css','translations.js','engine.js','game.js','leaf.webp','stone.webp','star.webp','blossom.webp'].map(name=>[`/preview/games/mahjong-solitaire/${name}`,path.join(__dirname,name)]),
-      ...['game-loader.js','loading-notes.js','assets/illustrated-play.css','assets/game-paper.css','assets/game-grain.svg','assets/desk-linen.svg','assets/fonts/huiwen-lobby-titles.woff2','assets/fonts/huiwen-loading.woff2'].map(name => ['/preview/'+name,path.resolve(__dirname,'../../'+name)]),
+      ...['game-loader.js','loading-notes.js','assets/illustrated-play.css','assets/game-paper.css','assets/game-grain.svg','assets/desk-linen.svg',...fs.readdirSync(path.resolve(__dirname,'../../assets/fonts')).filter(f=>/^huiwen-game-titles-\d+\.woff2$/.test(f)).map(f=>'assets/fonts/'+f),'assets/fonts/huiwen-loading.woff2'].map(name => ['/preview/'+name,path.resolve(__dirname,'../../'+name)]),
       ['/preview/i18n.js',path.resolve(__dirname,'../../i18n.js')],
       ['/preview/analytics.js',path.resolve(__dirname,'../../analytics.js')]
     ]);

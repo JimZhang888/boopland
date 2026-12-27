@@ -9919,3 +9919,608 @@ window.GAME_LIST.push(
 }
 );
 // 第十八辑结束
+
+// 噗通436 · 第十九辑
+window.GAME_LIST.push(
+{
+  title: "急刹！面包到了",
+  description: "一脚刹车，把车顶的面包抛进篮子。下坡车速快，记得提前刹。",
+  path: "./games/bread-brake/index.html",
+  compositeScore: 93.8,
+  category: "休闲",
+  genres: ["反应挑战","物理机关"],
+  cover: "./games/bread-brake/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","407"],
+  locales: {
+    "en": {"title":"Bakery Brakes","description":"Brake to fling bread from the roof into a basket. Brake earlier downhill."},
+    "ja": {"title":"急ブレーキでパン配達","description":"ブレーキで屋根のパンをかごに飛ばそう。下り坂は早めに！"},
+    "ko": {"title":"급정거 빵 배달","description":"브레이크를 밟아 지붕 위 빵을 바구니에 넣어요. 내리막에서는 조금 일찍!"},
+    "fr": {"title":"Pain à toute vitesse","description":"Freine pour lancer le pain dans le panier. Anticipe dans les descentes."},
+    "de": {"title":"Brot auf Tour","description":"Bremse, um Brot in den Korb zu werfen. Bergab früher bremsen!"},
+    "es": {"title":"Pan a toda prisa","description":"Frena para lanzar el pan a la cesta. Frena antes en las bajadas."},
+    "pt-BR": {"title":"Pão a toda velocidade","description":"Freie para lançar o pão na cesta. Nas descidas, freie cedo."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "卷走一条路",
+  description: "从两端把路板卷起来，最后卷的最先铺。算准弹簧的落点，让小鼠正好停在旗子下。",
+  path: "./games/road-scroll/index.html",
+  compositeScore: 93.0,
+  category: "解谜",
+  genres: ["连线铺路"],
+  cover: "./games/road-scroll/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","408"],
+  locales: {
+    "en": {"title":"Road on a Roll","description":"Roll up tiles from either end. Fill gaps to land at the flag."},
+    "ja": {"title":"くるくる一本道","description":"両端から板を巻き取り、穴に敷いて旗にぴったり着地！"},
+    "ko": {"title":"돌돌 말아 길 만들기","description":"양끝에서 판을 말아 빈칸에 깔고 깃발에 딱 맞게 착지해요."},
+    "fr": {"title":"La route en rouleau","description":"Enroule les dalles des deux bouts. Comble les trous pour atteindre le drapeau."},
+    "de": {"title":"Weg von der Rolle","description":"Rolle Platten von beiden Enden auf. Fülle Lücken und lande genau an der Fahne."},
+    "es": {"title":"Un camino enrollado","description":"Enrolla losas de ambos extremos y cubre los huecos para llegar justo a la bandera."},
+    "pt-BR": {"title":"Caminho em rolo","description":"Enrole peças das pontas e cubra os buracos para cair bem na bandeira."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "给魔王挑装备",
+  description: "给魔王挑一件宝物，先打赢它，再带着战利品闯下一扇门。",
+  path: "./games/monster-outfit/index.html",
+  compositeScore: 93.8,
+  category: "策略",
+  genres: ["冒险探索","回合战术"],
+  cover: "./games/monster-outfit/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","409"],
+  locales: {
+    "en": {"title":"Dress the Boss","description":"Equip each boss and win its treasure for the next duel."},
+    "ja": {"title":"魔王の装備選び","description":"魔王に宝物を渡し、倒して奪い、次の扉へ。"},
+    "ko": {"title":"마왕의 장비","description":"마왕에게 장비를 주고 이겨서 다음 전투에 쓰세요."},
+    "fr": {"title":"Équipe le boss","description":"Équipe le boss, bats-le et récupère son trésor."},
+    "de": {"title":"Rüste den Boss aus","description":"Gib dem Boss einen Schatz und gewinne ihn für den nächsten Kampf."},
+    "es": {"title":"Equipa al jefe","description":"Equipa al jefe y gana su tesoro para el próximo duelo."},
+    "pt-BR": {"title":"Equipe o chefão","description":"Equipe o chefe e ganhe o tesouro para o próximo duelo."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "醒狮上桩",
+  description: "按住蓄力，松手跳上高桩。半空中再点一下收身，让后脚也站稳。",
+  path: "./games/lion-poles/index.html",
+  compositeScore: 93.0,
+  category: "动作",
+  genres: ["跳跃闪避","反应挑战"],
+  cover: "./games/lion-poles/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","410"],
+  locales: {
+    "en": {"title":"Lion Leap","description":"Hold to charge and release to leap. Tap in midair to bring the back paws onto the lower pole."},
+    "ja": {"title":"獅子の杭渡り","description":"長押しして、離して高い杭へ。空中でもう一度タップして後ろ足を低い杭に乗せよう。"},
+    "ko": {"title":"사자의 말뚝 뛰기","description":"길게 눌렀다 놓아 높은 말뚝으로 뛰어요. 공중에서 다시 눌러 뒷발도 올려요."},
+    "fr": {"title":"Le bond du lion","description":"Maintiens puis relâche pour bondir. Touche en l’air pour poser les pattes arrière sur le poteau bas."},
+    "de": {"title":"Löwensprung","description":"Halten und loslassen zum Springen. Im Flug tippen, um die Hinterpfoten auf den niedrigen Pfahl zu setzen."},
+    "es": {"title":"Salto del león","description":"Mantén y suelta para saltar. Toca en el aire para posar las patas traseras en el poste bajo."},
+    "pt-BR": {"title":"Salto do leão","description":"Segure e solte para saltar. Toque no ar para pousar as patas de trás no poste baixo."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "隐形猫又来了",
+  description: "猫咪隐身了。看坐垫和珠帘的动静，把毯子铺在它下一步要踩的地方。",
+  path: "./games/invisible-kitty/index.html",
+  compositeScore: 93.8,
+  category: "休闲",
+  genres: ["找茬寻物","反应挑战"],
+  cover: "./games/invisible-kitty/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","411"],
+  locales: {
+    "en": {"title":"Invisible Kitty","description":"Watch the cushions and beads. Lay a blanket where the invisible cat will step next."},
+    "ja": {"title":"また来た透明ねこ","description":"座布団とすだれの動きから透明ねこの次の一歩を読んで、毛布を敷こう。"},
+    "ko": {"title":"또 온 투명 고양이","description":"방석과 커튼의 움직임을 보고 투명 고양이가 다음에 밟을 곳에 담요를 깔아요."},
+    "fr": {"title":"Le chat invisible","description":"Observe les coussins et les perles. Pose la couverture au prochain pas du chat invisible."},
+    "de": {"title":"Unsichtbare Katze","description":"Beobachte Kissen und Perlen. Lege die Decke dahin, wo die unsichtbare Katze als Nächstes hintritt."},
+    "es": {"title":"El gato invisible","description":"Mira los cojines y las cortinas. Pon la manta donde pisará el gato invisible."},
+    "pt-BR": {"title":"O gato invisível","description":"Observe as almofadas e as cortinas. Coloque a manta onde o gato invisível vai pisar."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "一剪两张脸",
+  description: "从顶端一路剪到底，穿过圆点。展开看两张小脸，再给它们挪挪眼睛。",
+  path: "./games/twin-cut/index.html",
+  compositeScore: 93.3,
+  category: "休闲",
+  genres: ["手工创作","解压"],
+  cover: "./games/twin-cut/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","412"],
+  locales: {
+    "en": {"title":"Two Faces, One Cut","description":"Cut down through the dots to make two faces. Move their eyes after opening the paper."},
+    "ja": {"title":"ひと切りのふたつの顔","description":"上から丸を通って下まで切ろう。紙を開いたら両方の目を動かせるよ。"},
+    "ko": {"title":"한 번에 두 얼굴","description":"위에서 점을 지나 아래까지 오리세요. 두 얼굴이 드러나면 눈을 옮겨 보세요."},
+    "fr": {"title":"Un trait, deux visages","description":"Découpez de haut en bas en passant par les points. Déplacez ensuite les yeux des deux visages."},
+    "de": {"title":"Ein Schnitt, zwei Gesichter","description":"Schneide von oben durch die Punkte nach unten. Verschiebe dann die Augen beider Gesichter."},
+    "es": {"title":"Un corte, dos caras","description":"Corta de arriba abajo pasando por los puntos. Luego mueve los ojos de las dos caras."},
+    "pt-BR": {"title":"Um corte, dois rostos","description":"Corte de cima para baixo passando pelos pontos. Depois mova os olhos dos dois rostos."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "十字刀客",
+  description: "划一刀与旧墨痕交叉，在交点绽开剑花。把下一刀留在狐狸的必经之路上。",
+  path: "./games/cross-slash/index.html",
+  compositeScore: 94.3,
+  category: "动作",
+  genres: ["反应挑战"],
+  cover: "./games/cross-slash/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","413"],
+  locales: {
+    "en": {"title":"Crosscut","description":"Cross the ink line with a swipe. Strike at the crossing and leave your new line in the foxes’ path."},
+    "ja": {"title":"十字の剣士","description":"前の墨の線と交差するように斬ろう。交点で攻撃し、次の線をキツネの通り道に残そう。"},
+    "ko": {"title":"십자 검객","description":"이전 먹선과 교차하게 그어 교점에서 공격해요. 새 선은 여우가 지나갈 곳에 남겨요."},
+    "fr": {"title":"Lames croisées","description":"Croise le trait d’encre. Frappe à l’intersection et laisse ta nouvelle ligne sur le chemin des renards."},
+    "de": {"title":"Kreuzhieb","description":"Kreuze den Tintenstrich. Triff am Schnittpunkt und platziere die neue Linie im Weg der Füchse."},
+    "es": {"title":"Filos cruzados","description":"Cruza la línea de tinta. Golpea en la intersección y deja tu nuevo trazo en la ruta de los zorros."},
+    "pt-BR": {"title":"Lâminas cruzadas","description":"Cruze a linha de tinta. Acerte na interseção e deixe o novo traço no caminho das raposas."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "小猫没来过",
+  description: "偷吃小鱼后再踩一遍地毯，抹掉爪印回窝。吃胖了可钻不进原来的小洞。",
+  path: "./games/spotless-cat/index.html",
+  compositeScore: 95.0,
+  category: "解谜",
+  genres: [],
+  cover: "./games/spotless-cat/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","414"],
+  locales: {
+    "en": {"title":"No Cat Was Here","description":"Tap nearby tiles to eat the fish. Step on prints again and sneak home."},
+    "ja": {"title":"猫なんて来てないよ","description":"隣をタップして魚を食べ、足跡をもう一度踏んで消して帰ろう。"},
+    "ko": {"title":"고양이는 안 왔어요","description":"옆 칸을 눌러 생선을 먹고 발자국을 다시 밟아 지운 뒤 집에 가요."},
+    "fr": {"title":"Pas vu de chat","description":"Touche une case voisine. Mange le poisson, repasse sur tes traces et rentre."},
+    "de": {"title":"Keine Katze hier","description":"Tippe aufs Nachbarfeld. Hol den Fisch, verwische alle Spuren und geh heim."},
+    "es": {"title":"Aquí no hubo ningún gato","description":"Toca casillas vecinas, come el pescado, pisa cada huella de nuevo y vuelve a casa."},
+    "pt-BR": {"title":"Nenhum gato passou aqui","description":"Toque nas casas vizinhas, coma o peixe, pise de novo nas pegadas e volte à cama."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "拔河别太用力",
+  description: "按住往后拉。对手脚跟抬起时突然松手，趁它坐倒再拉红结过线。",
+  path: "./games/tug-trick/index.html",
+  compositeScore: 95.0,
+  category: "动作",
+  genres: ["双人同屏","体育运动"],
+  cover: "./games/tug-trick/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","415"],
+  locales: {
+    "en": {"title":"Tug and Trick","description":"Hold to pull. Release when your rival lifts their heels, then pull the red knot past your flag as they fall."},
+    "ja": {"title":"かけひき綱引き","description":"長押しで引こう。相手のかかとが上がったら離して、転んだ隙に赤い結び目を旗まで引こう。"},
+    "ko": {"title":"밀당 줄다리기","description":"길게 눌러 당겨요. 상대 발뒤꿈치가 들리면 놓고 넘어질 때 빨간 매듭을 깃발 너머로 당겨요."},
+    "fr": {"title":"Tire et feinte","description":"Maintiens pour tirer. Quand ton rival lève les talons, lâche puis tire le nœud rouge au-delà du drapeau."},
+    "de": {"title":"Seiltricks","description":"Halte zum Ziehen. Hebt dein Gegner die Fersen, lass los und zieh den roten Knoten beim Sturz über die Linie."},
+    "es": {"title":"Tira y engaña","description":"Mantén para tirar. Suelta cuando tu rival levante los talones y arrastra el nudo rojo hasta tu bandera."},
+    "pt-BR": {"title":"Cabo de guerra","description":"Segure para puxar. Solte quando o rival levantar os calcanhares e puxe o nó até sua bandeira."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "尾浪飞板",
+  description: "左右拖动滑板穿环。先摆到浪外，再快速切回内侧，借浪飞过高环。",
+  path: "./games/wake-board/index.html",
+  compositeScore: 94.3,
+  category: "动作",
+  genres: ["体育运动","驾驶竞速"],
+  cover: "./games/wake-board/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","416"],
+  locales: {
+    "en": {"title":"Wake Rider","description":"Drag left and right through hoops. Swing wide and cut back across the wake to jump through high hoops."},
+    "ja": {"title":"ウェイクジャンプ","description":"左右にドラッグして輪をくぐろう。波の外から素早く内側へ切り返して高い輪へジャンプ。"},
+    "ko": {"title":"웨이크 점프","description":"좌우로 드래그해 링을 통과하세요. 물결 바깥에서 안으로 빠르게 꺾어 높은 링을 뛰어넘어요."},
+    "fr": {"title":"Sur la vague","description":"Glisse entre les anneaux. Écarte-toi puis recoupe vite la vague pour sauter dans les anneaux hauts."},
+    "de": {"title":"Wellenritt","description":"Ziehe nach links und rechts durch Ringe. Hol außen Schwung und schneide die Welle für hohe Ringe."},
+    "es": {"title":"Salto de estela","description":"Arrastra para cruzar aros. Sal de la estela y vuelve con rapidez para saltar por los altos."},
+    "pt-BR": {"title":"Salto na marola","description":"Arraste para passar pelos aros. Vá para fora da onda e volte rápido para saltar pelos aros altos."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "鼹鼠开近道",
+  description: "选弯道绕行，或钻开近道。钻车要停三秒散热，身后的对手却能直接穿洞。",
+  path: "./games/mole-shortcut/index.html",
+  compositeScore: 93.0,
+  category: "动作",
+  genres: ["驾驶竞速","反应挑战"],
+  cover: "./games/mole-shortcut/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","417"],
+  locales: {
+    "en": {"title":"Mole’s Shortcut","description":"Take the bend or dig a shortcut. Your drill needs three seconds to cool, but a rival behind can go straight through."},
+    "ja": {"title":"モグラの近道","description":"迂回するか近道を掘るか。ドリルの冷却に3秒必要だけど、後ろの相手はそのまま通れるよ。"},
+    "ko": {"title":"두더지 지름길","description":"돌아가거나 지름길을 파세요. 드릴은 3초간 식혀야 하지만 뒤차는 바로 통과해요."},
+    "fr": {"title":"Le raccourci de Taupe","description":"Fais le détour ou creuse un raccourci. La foreuse refroidit trois secondes, mais ton rival peut passer aussitôt."},
+    "de": {"title":"Maulwurfs Abkürzung","description":"Umfahren oder graben? Der Bohrer kühlt drei Sekunden ab, doch wer hinter dir fährt, kann sofort durch."},
+    "es": {"title":"Atajo del topo","description":"Rodea o abre un atajo. Tu taladro tarda tres segundos en enfriarse, pero tu rival puede pasar al instante."},
+    "pt-BR": {"title":"Atalho da toupeira","description":"Contorne ou abra um atalho. A broca esfria por três segundos, mas seu rival pode passar direto."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "一笔挡回去",
+  description: "在自己半场划线把球弹进对面缺口。每人只留两条挡板，第三笔会擦掉最早一笔。",
+  path: "./games/chalk-rally/index.html",
+  compositeScore: 95.0,
+  category: "动作",
+  genres: ["双人同屏","体育运动"],
+  cover: "./games/chalk-rally/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","418"],
+  locales: {
+    "en": {"title":"Chalk Rally","description":"Draw in your half to bounce the ball through the opposite goal. Keep two lines each. The third erases your oldest."},
+    "ja": {"title":"ひと筆ラリー","description":"自陣に線を引き、相手ゴールへ跳ね返そう。残る線はひとり2本。3本目で一番古い線が消えるよ。"},
+    "ko": {"title":"한 줄 랠리","description":"내 구역에 선을 그어 상대 골문으로 공을 튕겨요. 각자 두 줄까지 남고 세 번째 줄은 가장 오래된 줄을 지워요."},
+    "fr": {"title":"Rebond à la craie","description":"Trace dans ton camp pour renvoyer la balle dans le but adverse. Deux traits chacun. Le troisième efface le plus ancien."},
+    "de": {"title":"Kreideduell","description":"Zeichne in deiner Hälfte und lenke den Ball ins gegnerische Tor. Jeder behält zwei Linien. Die dritte ersetzt die älteste."},
+    "es": {"title":"Rebote de tiza","description":"Dibuja en tu mitad para rebotar la pelota a la portería rival. Cada uno conserva dos líneas. La tercera borra la más antigua."},
+    "pt-BR": {"title":"Duelo de giz","description":"Desenhe no seu lado para rebater a bola no gol rival. Cada um mantém duas linhas. A terceira apaga a mais antiga."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "门开了，路没了",
+  description: "门扇一转，奶酪跟着拐弯。把奶酪扫进方框，还得给小鼠留一条回窝的路。",
+  path: "./games/swing-door/index.html",
+  compositeScore: 94.3,
+  category: "解谜",
+  genres: ["推箱滑块","物理机关"],
+  cover: "./games/swing-door/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","419"],
+  locales: {
+    "en": {"title":"Open Door, Lost Path","description":"Swing the cheese onto the square. Tap nearby tiles to bring the mouse home."},
+    "ja": {"title":"扉を開けば道が消える","description":"扉でチーズを枠へ押し、隣をタップしてネズミを巣へ。"},
+    "ko": {"title":"문 열면 막히는 길","description":"문을 돌려 치즈를 네모에 넣고 옆 칸을 눌러 쥐를 집에 보내요."},
+    "fr": {"title":"Porte ouverte, voie barrée","description":"Pousse le fromage dans le carré avec la porte. Guide la souris au nid."},
+    "de": {"title":"Tür auf, Weg zu","description":"Schwenke den Käse ins Quadrat. Tippe die Maus von Feld zu Feld ins Nest."},
+    "es": {"title":"Puerta abierta, paso cerrado","description":"Gira la puerta para llevar el queso al cuadro. Guía al ratón al nido."},
+    "pt-BR": {"title":"Porta aberta, caminho fechado","description":"Gire a porta para levar o queijo ao quadrado. Guie o rato ao ninho."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "抽一颗，全串消",
+  description: "点走一颗，新碰头的同色珠成对弹开。试试更少手数清空整串。",
+  path: "./games/pearl-loop/index.html",
+  compositeScore: 95.0,
+  category: "益智",
+  genres: ["消除","数字逻辑"],
+  cover: "./games/pearl-loop/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","420"],
+  locales: {
+    "en": {"title":"Pearl Pop","description":"Pluck one bead and pop matching new neighbors. Clear the loop in fewer moves."},
+    "ja": {"title":"ひと粒の連鎖","description":"ひと粒外し、新しく出会う同色ペアを連鎖で消そう。"},
+    "ko": {"title":"구슬 한 알","description":"한 알을 빼고 새로 만난 같은 색 구슬을 연쇄로 없애요."},
+    "fr": {"title":"Perles en chaîne","description":"Retire une perle et enchaîne les paires de même couleur."},
+    "de": {"title":"Perlenkette","description":"Zieh eine Perle heraus. Neue gleiche Nachbarn platzen paarweise."},
+    "es": {"title":"Cadena de perlas","description":"Quita una perla y encadena parejas nuevas del mismo color."},
+    "pt-BR": {"title":"Corrente de pérolas","description":"Retire uma pérola e combine novos pares da mesma cor."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "套娃出远门",
+  description: "留一层外壳压住踏板，钻过小洞卡住闸门。回家时，三层娃娃得一个不少。",
+  path: "./games/nesting-trip/index.html",
+  compositeScore: 94.3,
+  category: "解谜",
+  genres: ["物理机关"],
+  cover: "./games/nesting-trip/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","421"],
+  locales: {
+    "en": {"title":"Nesting Dolls Abroad","description":"Tap tiles to reach the orange plate. Leave a shell on it."},
+    "ja": {"title":"マトリョーシカの旅","description":"隣をタップしてオレンジの床へ。外の人形を置こう。"},
+    "ko": {"title":"마트료시카의 여행","description":"옆 칸을 눌러 주황 발판에 가서 껍질을 놓아요."},
+    "fr": {"title":"Poupées en voyage","description":"Rejoins la dalle orange et pose ta coque dessus."},
+    "de": {"title":"Reise der Holzpuppen","description":"Tippe dich zur orangen Platte und lege dort eine Hülle ab."},
+    "es": {"title":"Muñecas de viaje","description":"Llega a la placa naranja y deja una capa encima."},
+    "pt-BR": {"title":"Bonecas viajantes","description":"Vá até a placa laranja e deixe uma camada sobre ela."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "向漫画借梯子",
+  description: "拖动漫画分格线，把铅笔变成刚好跨河的桥。放在页边的东西会保留借出时的大小。",
+  path: "./games/comic-ladder/index.html",
+  compositeScore: 93.0,
+  category: "解谜",
+  genres: ["数字逻辑"],
+  cover: "./games/comic-ladder/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","422"],
+  locales: {
+    "en": {"title":"Borrow a Ladder","description":"Drag the divider to resize. Tap an object to save it in the margin."},
+    "ja": {"title":"漫画からはしごを借りよう","description":"境界をドラッグして大きさを変え、上の道具をタップして余白へ。"},
+    "ko": {"title":"만화에서 빌린 사다리","description":"칸 경계를 끌어 크기를 바꾸고 위 물건을 눌러 여백에 둬요."},
+    "fr": {"title":"Une échelle en BD","description":"Déplace la séparation puis touche un objet pour le garder en marge."},
+    "de": {"title":"Leiter aus dem Comic","description":"Ziehe die Trennlinie. Tippe oben ein Objekt an, um es am Rand abzulegen."},
+    "es": {"title":"Una escalera de cómic","description":"Mueve el divisor para cambiar el tamaño. Toca un objeto y guárdalo al margen."},
+    "pt-BR": {"title":"Escada de quadrinhos","description":"Mova a divisória para mudar o tamanho. Toque num objeto para guardá-lo na margem."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "墙外是近路",
+  description: "两只小鼠钻过右墙，从左边不同楼层出来。算准各自出洞的时刻，吃掉全部奶酪。",
+  path: "./games/edge-tunnels/index.html",
+  compositeScore: 95.0,
+  category: "解谜",
+  genres: ["连线铺路"],
+  cover: "./games/edge-tunnels/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","423"],
+  locales: {
+    "en": {"title":"Shortcut Through the Wall","description":"Both mice enter the right wall. Exit on the left one row up or down for cheese."},
+    "ja": {"title":"壁の向こうは近道","description":"2匹は右の穴から左の上下いずれかの段へ。チーズを集めよう。"},
+    "ko": {"title":"벽 너머 지름길","description":"두 쥐가 오른쪽으로 들어가 왼쪽 한 층 위나 아래로 나와 치즈를 먹어요."},
+    "fr": {"title":"Raccourci dans le mur","description":"Les souris entrent à droite. Ressors à gauche un étage plus haut ou plus bas pour le fromage."},
+    "de": {"title":"Abkürzung durch die Wand","description":"Beide Mäuse laufen rechts hinein. Finde links eine Etage höher oder tiefer den Käse."},
+    "es": {"title":"Atajo por la pared","description":"Los ratones entran por la derecha. Sal por la izquierda un piso arriba o abajo para recoger queso."},
+    "pt-BR": {"title":"Atalho pela parede","description":"Os ratos entram pela direita. Saia pela esquerda um andar acima ou abaixo e pegue queijo."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "雪人的头先走",
+  description: "先送头上跳板，再推身体滑过矮门。接住落下的雪球，把围巾和帽子还给原主。",
+  path: "./games/snowman-detour/index.html",
+  compositeScore: 94.3,
+  category: "解谜",
+  genres: ["推箱滑块","物理机关"],
+  cover: "./games/snowman-detour/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","424"],
+  locales: {
+    "en": {"title":"Head First, Snowman!","description":"Green slides the base. Orange tosses the top. Match the snowman below."},
+    "ja": {"title":"雪だるまは頭から","description":"緑で下の段を押し、橙で一番上を飛ばそう。下の雪だるまを作ろう。"},
+    "ko": {"title":"눈사람 머리 먼저","description":"초록은 아래를 밀고 주황은 꼭대기를 던져요. 아래 눈사람을 만들어요."},
+    "fr": {"title":"La tête d’abord","description":"Vert pousse la base, orange lance le haut. Reproduis le bonhomme en bas."},
+    "de": {"title":"Schneemann kopfüber","description":"Grün schiebt unten, Orange wirft oben. Baue den Schneemann wie im Bild."},
+    "es": {"title":"Muñeco de nieve al vuelo","description":"Verde desliza la base y naranja lanza la cima. Copia el muñeco de abajo."},
+    "pt-BR": {"title":"Cabeça de neve","description":"Verde empurra a base e laranja lança o topo. Copie o boneco abaixo."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "流水小食堂",
+  description: "顺竹渠放水果，让上游先吃好，也别漏了最后一桌。",
+  path: "./games/bamboo-bites/index.html",
+  compositeScore: 93.8,
+  category: "策略",
+  genres: ["美食制作","模拟经营"],
+  cover: "./games/bamboo-bites/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","425"],
+  locales: {
+    "en": {"title":"Bamboo Buffet","description":"Float fruit along bamboo and feed every guest, even the last one."},
+    "ja": {"title":"流し食堂","description":"竹の水路に果物を流し、下流のお客さんにも届けよう。"},
+    "ko": {"title":"대나무 식당","description":"물길에 과일을 띄워 마지막 손님까지 챙겨요."},
+    "fr": {"title":"Le buffet flottant","description":"Fais flotter les fruits et sers tout le monde."},
+    "de": {"title":"Bambus-Bistro","description":"Lass Obst treiben und bewirte alle Gäste."},
+    "es": {"title":"El menú flotante","description":"Suelta fruta en el canal y sirve a todos."},
+    "pt-BR": {"title":"Bufê flutuante","description":"Solte frutas no canal e alimente todos."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "蜗牛背上的城",
+  description: "在壳上添一间果园，还是卸下水箱赶过吊桥？带着小城去旅行。",
+  path: "./games/snail-hamlet/index.html",
+  compositeScore: 94.3,
+  category: "策略",
+  genres: ["模拟经营","冒险探索"],
+  cover: "./games/snail-hamlet/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","426"],
+  locales: {
+    "en": {"title":"Snailtown","description":"Pack a garden or shed the tank to reach the bridge in time."},
+    "ja": {"title":"カタツムリの町","description":"果樹園を積む？タンクを降ろして急ぐ？町ごと出発しよう。"},
+    "ko": {"title":"달팽이 마을","description":"과수원을 싣거나 물탱크를 내려 다리까지 달려요."},
+    "fr": {"title":"La ville escargot","description":"Emporte un verger ou allège ta ville pour passer le pont."},
+    "de": {"title":"Schneckenstadt","description":"Lade Obst auf oder lass den Tank zurück, um die Brücke zu erreichen."},
+    "es": {"title":"Ciudad caracol","description":"Carga el huerto o quita el tanque para llegar al puente."},
+    "pt-BR": {"title":"Vila caracol","description":"Leve a horta ou tire o tanque para alcançar a ponte."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "这阵风归谁",
+  description: "一阵风同时吹动两艘船。借礁石挡风，和电脑或同桌抢先抵达自己的旗。",
+  path: "./games/wind-duel/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["回合战术","双人同屏"],
+  cover: "./games/wind-duel/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","427"],
+  locales: {
+    "en": {"title":"Shared Wind","description":"Move both boats with one gust. Beat a friend or the computer to your flag."},
+    "ja": {"title":"ふたりの風","description":"同じ風で2隻が動く。友達やCPUより先に自分の旗へ。"},
+    "ko": {"title":"함께 부는 바람","description":"바람 한 번에 두 배가 움직여요. 친구나 컴퓨터보다 먼저 내 깃발로 가요."},
+    "fr": {"title":"Vent commun","description":"Un vent pour deux bateaux. Bats un ami ou le jeu jusqu’au drapeau."},
+    "de": {"title":"Geteilter Wind","description":"Ein Wind für beide Boote. Erreiche deine Fahne vor Freunden oder CPU."},
+    "es": {"title":"Viento para dos","description":"Un viento para ambos. Llega a tu bandera antes que un amigo o la CPU."},
+    "pt-BR": {"title":"Vento a dois","description":"Um vento para dois barcos. Chegue à bandeira antes do amigo ou da CPU."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "小镇广播站",
+  description: "等第一位走过路口，再广播叫余下几位去喝茶，别让小店挤满。",
+  path: "./games/town-radio/index.html",
+  compositeScore: 94.3,
+  category: "策略",
+  genres: ["模拟经营","反应挑战"],
+  cover: "./games/town-radio/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","428"],
+  locales: {
+    "en": {"title":"Town Radio","description":"Let one guest pass, then redirect the crowd before the shops fill."},
+    "ja": {"title":"町の放送局","description":"一人通してから放送。行列を満席になる前に誘導しよう。"},
+    "ko": {"title":"마을 방송국","description":"한 명이 지난 뒤 방송으로 손님들을 빈 가게에 보내요."},
+    "fr": {"title":"Radio du bourg","description":"Laisse passer un client puis annonce où aller pour éviter la foule."},
+    "de": {"title":"Stadtradio","description":"Lass einen Gast vorbei und lenke dann die Menge um."},
+    "es": {"title":"Radio del pueblo","description":"Deja pasar a uno y anuncia el destino antes de llenar las tiendas."},
+    "pt-BR": {"title":"Rádio da vila","description":"Deixe um passar e anuncie o destino antes que as lojas lotem."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "谁先出拳",
+  description: "只换出手顺序，让弓手误伤锤兵，最后只剩小兔。",
+  path: "./games/first-strike/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["回合战术","数字逻辑"],
+  cover: "./games/first-strike/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","429"],
+  locales: {
+    "en": {"title":"Who Strikes First?","description":"Swap attack order so the bunny is the sole survivor."},
+    "ja": {"title":"先に打つのは？","description":"攻撃順を入れ替えて、ウサギだけを残そう。"},
+    "ko": {"title":"누가 먼저 칠까","description":"공격 순서를 바꿔 토끼만 살아남게 해요."},
+    "fr": {"title":"Qui frappe en premier ?","description":"Échange les tours pour que seul le lapin reste."},
+    "de": {"title":"Wer schlägt zuerst?","description":"Tausche die Zugfolge, damit nur der Hase bleibt."},
+    "es": {"title":"¿Quién golpea primero?","description":"Cambia el orden de ataque para salvar solo al conejo."},
+    "pt-BR": {"title":"Quem ataca primeiro?","description":"Troque a ordem para que só o coelho sobreviva."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "行李箱里的小龙",
+  description: "转动龙头或挪动一件行李。喂完小龙，别让它吞下皇冠。",
+  path: "./games/pocket-wyrm/index.html",
+  compositeScore: 95.0,
+  category: "益智",
+  genres: ["收纳整理","冒险探索"],
+  cover: "./games/pocket-wyrm/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","430"],
+  locales: {
+    "en": {"title":"Dragon in a Suitcase","description":"Turn the dragon or move a bag. Feed it all the fruit without losing the crown."},
+    "ja": {"title":"トランクの子竜","description":"竜の向きか荷物を変え、王冠を守って果物を全部食べさせよう。"},
+    "ko": {"title":"가방 속 아기 용","description":"용의 방향이나 짐을 바꿔 왕관을 지키며 과일을 모두 먹여요."},
+    "fr": {"title":"Dragon en valise","description":"Tourne le dragon ou déplace un colis. Donne les fruits sans perdre la couronne."},
+    "de": {"title":"Kofferdrache","description":"Drehe den Drachen oder versetze Gepäck. Füttere ihn und rette die Krone."},
+    "es": {"title":"Dragón en la maleta","description":"Gira al dragón o mueve equipaje. Dale toda la fruta sin perder la corona."},
+    "pt-BR": {"title":"Dragão na mala","description":"Vire o dragão ou mova a bagagem. Dê as frutas e proteja a coroa."}
+  },
+  color: "#fbeeda"
+},
+{
+  title: "奶泡画小猫",
+  description: "停住铺一团奶泡，快划拉出尖耳朵。对照小样做十二杯拉花，或画自己的招牌。",
+  path: "./games/foam-kitten/index.html",
+  compositeScore: 95.0,
+  category: "休闲",
+  genres: ["美食制作","手工创作"],
+  cover: "./games/foam-kitten/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","431"],
+  locales: {
+    "en": {"title":"Latte Kittens","description":"Hold for foam, flick for pointed ears. Recreate twelve designs or pour your own."},
+    "ja": {"title":"ラテの子ねこ","description":"止めて丸く、さっと引いて耳に。12杯のお手本に挑戦したり、自分のラテを描こう。"},
+    "ko": {"title":"고양이 라테","description":"꾹 눌러 거품을 만들고 빠르게 그어 귀를 만들어요. 12가지 도안 또는 자유 제작."},
+    "fr": {"title":"Chatons en mousse","description":"Maintenez pour la mousse, glissez vite pour les oreilles. Douze modèles ou création libre."},
+    "de": {"title":"Milchkätzchen","description":"Halte für Schaum, wische für spitze Ohren. Zwölf Vorlagen oder eigene Motive."},
+    "es": {"title":"Gatitos de espuma","description":"Mantén para hacer espuma y desliza rápido para las orejas. Doce modelos o diseño libre."},
+    "pt-BR": {"title":"Gatinhos de espuma","description":"Segure para criar espuma e deslize rápido para as orelhas. Faça 12 modelos ou crie o seu."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "我画的小鱼会游",
+  description: "在鱼身两侧各画一片鳍。左鳍越大越往右拐，靠尾巴转得更急。试游穿环，收藏自己的小鱼。",
+  path: "./games/sketch-fish/index.html",
+  compositeScore: 95.0,
+  category: "益智",
+  genres: ["手工创作","物理机关"],
+  cover: "./games/sketch-fish/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","432"],
+  locales: {
+    "en": {"title":"Draw a Swimming Fish","description":"Draw a fin on each side. A larger left fin turns right. Fins near the tail turn faster. Swim through hoops and collect your fish."},
+    "ja": {"title":"描いた魚が泳ぐ","description":"両側にヒレを描こう。左が大きいと右へ、尾に近いと急旋回。輪を通して水槽に集めよう。"},
+    "ko": {"title":"내가 그린 물고기","description":"양쪽에 지느러미를 그려요. 왼쪽이 크면 오른쪽으로, 꼬리 쪽이면 더 급하게 돌아요. 고리를 통과해 모으세요."},
+    "fr": {"title":"Dessine un poisson","description":"Dessinez deux nageoires. La gauche plus grande fait tourner à droite, plus vite près de la queue. Visez les anneaux et collectionnez vos poissons."},
+    "de": {"title":"Mein Fisch schwimmt","description":"Zeichne zwei Flossen. Links größer lenkt nach rechts, näher am Schwanz wird die Kurve enger. Schwimme durch Reifen und sammle deine Fische."},
+    "es": {"title":"Mi pez sabe nadar","description":"Dibuja aletas. Una izquierda mayor gira a la derecha. Cerca de la cola giran más. Atraviesa los aros y colecciona peces."},
+    "pt-BR": {"title":"Meu peixe sabe nadar","description":"Desenhe nadadeiras. Uma esquerda maior vira à direita. Perto da cauda, vira mais. Passe pelos aros e colecione peixes."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "碎瓷开花",
+  description: "转动或交换瓷片，让金线从碗底通向花苞，沿着旧裂纹开出一树花。",
+  path: "./games/gilded-flowers/index.html",
+  compositeScore: 95.0,
+  category: "解谜",
+  genres: ["手工创作","连线铺路"],
+  cover: "./games/gilded-flowers/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","433"],
+  locales: {
+    "en": {"title":"Blossoms in Gold","description":"Turn or swap porcelain pieces to carry gold from the base of a bowl to its waiting buds."},
+    "ja": {"title":"金継ぎの花","description":"陶片を回したり交換したりして、器の底からつぼみまで金の道をつなごう。"},
+    "ko": {"title":"금빛 도자기 꽃","description":"도자기 조각을 돌리거나 바꿔 그릇 밑에서 꽃봉오리까지 금빛 길을 이어요."},
+    "fr": {"title":"Les fleurs d’or","description":"Tournez et échangez les tessons pour relier le fond du bol aux boutons de fleurs."},
+    "de": {"title":"Goldblüten","description":"Drehe und tausche Scherben, um Gold vom Schalenboden bis zu den Knospen zu leiten."},
+    "es": {"title":"Flores de oro","description":"Gira o intercambia piezas para que el oro fluya del fondo del cuenco a los capullos."},
+    "pt-BR": {"title":"Flores de ouro","description":"Gire ou troque cacos para levar o ouro do fundo da tigela até os botões de flores."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "卷毛理发店",
+  description: "给小羊驼修刘海。拉一拉看卷度，横划剪毛，等卷毛弹回去再比对客人的照片。",
+  path: "./games/curl-salon/index.html",
+  compositeScore: 93.8,
+  category: "休闲",
+  genres: ["手工创作","解压"],
+  cover: "./games/curl-salon/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","434"],
+  locales: {
+    "en": {"title":"The Curl Salon","description":"Style an alpaca’s fringe. Stretch a curl, swipe across to snip, then match the photo after it springs back."},
+    "ja": {"title":"くるくる理髪店","description":"アルパカの前髪を引いて横に切り、くるんと戻ったら写真と見比べよう。"},
+    "ko": {"title":"곱슬머리 미용실","description":"알파카 앞머리를 당겨 가로로 자르고 되돌아온 모양을 사진과 비교해요."},
+    "fr": {"title":"Le salon des boucles","description":"Étirez une boucle, coupez en travers et comparez la frange de l’alpaga à sa photo."},
+    "de": {"title":"Lockensalon","description":"Ziehe eine Locke lang, schneide quer und vergleiche den Pony des Alpakas mit dem Foto."},
+    "es": {"title":"Peluquería de rizos","description":"Estira un rizo, corta de lado y compara el flequillo de tu alpaca con la foto."},
+    "pt-BR": {"title":"Salão dos cachos","description":"Estique um cacho, corte de lado e compare a franja da alpaca com a foto."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "同一扇窗，三十年",
+  description: "交换四张旧照片，拼回三十年的窗边故事。一棵树、一枚铃铛和一朵发花把八本无字相册串了起来。",
+  path: "./games/thirty-winters/index.html",
+  compositeScore: 93.8,
+  category: "解谜",
+  genres: ["剧情流","侦探推理"],
+  cover: "./games/thirty-winters/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436","435"],
+  locales: {
+    "en": {"title":"Thirty Years by the Window","description":"Swap four old photos to restore a family story. A tree, a bell and a flower link eight wordless albums."},
+    "ja": {"title":"窓辺の三十年","description":"古い写真を4枚並べ替えて、窓辺の30年をたどろう。木と鈴と髪飾りがつなぐ8つの物語。"},
+    "ko": {"title":"창가의 삼십 년","description":"사진 네 장을 바꿔 창가의 30년을 맞춰요. 나무와 종과 꽃이 여덟 이야기를 이어요."},
+    "fr": {"title":"Trente ans à la fenêtre","description":"Échangez quatre photos. Un arbre, une sonnette et une fleur relient huit histoires sans paroles."},
+    "de": {"title":"Dreißig Jahre am Fenster","description":"Tausche vier Fotos. Ein Baum, eine Klingel und eine Blüte verbinden acht Geschichten ohne Worte."},
+    "es": {"title":"Treinta años en la ventana","description":"Ordena cuatro fotos. Un árbol, un timbre y una flor unen ocho historias sin palabras."},
+    "pt-BR": {"title":"Trinta anos à janela","description":"Ordene quatro fotos. Uma árvore, uma campainha e uma flor ligam oito histórias sem palavras."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "鸟窝要试睡",
+  description: "拖枝搭窝，点交叉处系紧，再铺绒草。请小鸟试睡，找到会翘起的那根树枝。",
+  path: "./games/nest-test/index.html",
+  compositeScore: 94.3,
+  category: "益智",
+  genres: ["建造规划","手工创作"],
+  cover: "./games/nest-test/cover.webp",
+  searchAliases: ["噗通436","噗通 436","Boopland 436","新游第十九辑","436"],
+  locales: {
+    "en": {"title":"Nest Sleep Test","description":"Weave twigs, tie crossings and tuck in grass. Let the birds settle, then find which twig tips up."},
+    "ja": {"title":"鳥の巣おためし便","description":"枝を渡し、交点を結んで草を敷こう。鳥が試しに寝ると浮いた枝が見えてきます。"},
+    "ko": {"title":"새 둥지 시험대","description":"나뭇가지를 걸고 교차점을 묶어 풀을 깔아요. 새를 앉혀 들뜨는 가지를 찾아요."},
+    "fr": {"title":"Un nid à l’essai","description":"Croisez des branches, nouez les croisements, ajoutez de l’herbe et testez le nid avec les oiseaux."},
+    "de": {"title":"Probeliegen im Nest","description":"Kreuze Zweige, binde Knoten und polstere mit Gras. Lass die Vögel testen, welcher Zweig kippt."},
+    "es": {"title":"Nido a prueba","description":"Cruza ramitas, ata las uniones y añade hierba. Deja que las aves prueben el nido."},
+    "pt-BR": {"title":"Teste do ninho","description":"Cruze galhos, amarre as junções e forre com capim. As aves vão testar o ninho."}
+  },
+  color: "#fdf2df"
+}
+);
+// 第十九辑结束

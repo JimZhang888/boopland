@@ -40,8 +40,12 @@
     $('sound-mark').setAttribute('d', soundEnabled ? 'M16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14' : 'm16 9 6 6m0-6-6 6');
   }
   function clearInput() { held.clear(); E.stopInput(state); updateControls(); }
+  let lastControls, lastStars;
   function updateControls() {
     const down = held.size > 0;
+    const key = [state.status, state.level, down, !!state.rope, I.language].join('/');
+    if (lastControls === key) return;
+    lastControls = key;
     $('hook').classList.toggle('is-held', down);
     $('hook').setAttribute('aria-pressed', String(down));
     const label = state.status === 'paused' ? 'resume' : state.status === 'lost' ? 'retry' : state.status === 'won' ? (state.level === 11 ? 'replay' : 'next') : down ? (state.rope ? 'release' : 'waiting') : 'hold';
@@ -66,8 +70,12 @@
       $('progress-fill').style.width = n + '%'; $('progress-text').textContent = n + '%';
       $('progress').setAttribute('aria-valuenow', String(n));
     }
-    drawStars($('stars'), state.collected.length);
-    $('stars').setAttribute('aria-label', t('totalStars', { count: state.collected.length }).replace('36', '3'));
+    const stars = I.language + state.collected.length;
+    if (lastStars !== stars) {
+      lastStars = stars;
+      drawStars($('stars'), state.collected.length);
+      $('stars').setAttribute('aria-label', t('totalStars', { count: state.collected.length }).replace('36', '3'));
+    }
     updateControls();
   }
   function headers() {

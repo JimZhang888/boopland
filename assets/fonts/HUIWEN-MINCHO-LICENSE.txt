@@ -58,3 +58,14 @@ huiwen-welcome-ui.woff2，并同步更新欢迎页预加载和样式中的版本
 中的字体范围及版本号。日语沿用原分组，避免相同汉字触发多组下载。
 检查时除确认字体文件加载成功，还应确认标题每个字的实际渲染字体，
 避免遗漏单字回退（例如“纸间衣橱”里的“衣、橱”）。
+
+蛋糕分一分、豆豆迷宫、女神的衣橱、荒原复绿、合成小兔分别使用
+huiwen-<游戏目录名>.woff2，保留原有字形、字体名称及版权元数据。
+这些游戏的文案或大厅字库更新后，在项目根目录运行
+python assets/fonts/subset-game-fonts.py 即可从大厅字库重新提取。
+
+小游戏的公共标题样式 game-paper.css 将 huiwen-lobby-titles.woff2
+拆为互不重叠的 huiwen-game-titles-*.woff2，保留全部原字形和版权信息。
+浏览器按实际文字选用分组。更新标题字库后，在根目录运行
+python assets/fonts/split-game-titles.py 同步生成字体及 CSS 范围和版本号。
+脚本只在开发时使用，需要 Node.js、fonttools 与 Brotli。

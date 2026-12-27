@@ -1,12 +1,15 @@
 // Offline only. Run node fitting/build.cjs [--write] from the game folder.
-// Only the registered data in wear-art.js is used in the browser.
+// Reassemble the complete table for fitting. Split it again only on --write.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict'),sharp=require('sharp'),sets=require('./cuts.cjs');
 const file=name=>path.join(__dirname,name);
-const source=fs.readFileSync(file('../wear-art.js'),'utf8');
-const context={window:{}};
-for(const script of [source,fs.readFileSync(file('../engine.js'),'utf8')])vm.runInNewContext(script,context);
+const packs=require('../../../scripts/wardrobe-packs.cjs');
+const entry=fs.readFileSync(file('../wear-art.js'),'utf8');
+const context=vm.createContext({window:{}});
+for(const script of [entry,fs.readFileSync(file('../engine.js'),'utf8')])vm.runInContext(script,context);
+packs.read(file('..'),context,context.window.WardrobeFiles);
 const {WardrobeWear, WardrobeBody, PaperWardrobe}=context.window;
+const source=entry.split('window.WardrobeFiles=')[0].replace(/window\.WardrobeWear=Object\.freeze\(\{[\s\S]*?\}\);/,()=>packs.paperTable(WardrobeWear));
 const wear={...WardrobeWear},body={...WardrobeBody},fits={};
 // One calibration for full-length images, independent of clothing. The upper and
 // lower spans meet at the wrist. No item-dependent scale or translation.
@@ -133,7 +136,7 @@ async function build(){
   const object=(name,values)=>'window.'+name+'=Object.freeze({\n'+
     Object.entries(values).map(([k,v])=>'  '+k+':'+JSON.stringify(v)).join(',\n')+'\n});\n';
   const output=source.replace(/\r\n/g,'\n').split('window.WardrobeBody=')[0]+object('WardrobeBody',body)+object('WardrobeWear',wear)+object('WardrobeFit',fits);
-  if(process.argv.includes('--write'))fs.writeFileSync(file('../wear-art.js'),output);
+  if(process.argv.includes('--write'))packs.writePaper(file('..'),output,PaperWardrobe);
   else assert(output===source.replace(/\r\n/g,'\n'),'Layers changed. Run with --write to update.');
   console.log('Registered layers:',Object.keys(fits).join(', '));
 }

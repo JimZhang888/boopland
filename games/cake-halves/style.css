@@ -1,4 +1,4 @@
-@font-face{font-family:Paper;src:url(../../assets/fonts/huiwen-mincho-lobby.woff2);font-display:swap;unicode-range:U+3400-9FFF}
+@font-face{font-family:Paper;src:url(../../assets/fonts/huiwen-cake-halves.woff2);font-display:swap;unicode-range:U+3400-9FFF}
 :root{--ink:#594937;--dim:#77634f;--sage:#526e60;--paper:#fdf4e3;--rose:#a85345;--fiber:url(../../assets/game-grain.svg)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

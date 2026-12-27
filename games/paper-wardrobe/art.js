@@ -111,7 +111,9 @@
     lilacCoat:[79,194]
   };
   function picture(id,x,y,w,h){
-    return `<image href="${sprites[id][2]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+    const uri=sprites[id][2];
+    const source=uri?`href="${uri}"`:`data-layer="${id}"`;
+    return `<image ${source} x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
   }
   // A projected piece keeps its position on the full-size master after trimming.
   function registered(id){

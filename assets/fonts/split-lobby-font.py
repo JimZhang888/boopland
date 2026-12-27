@@ -103,7 +103,7 @@ def export(source, output, chars):
 # The UI family covers Latin text, Chinese controls and titles. Japanese uses
 # the original family to avoid requesting overlapping Han subsets.
 ui_parts = {
-    "ui": {c for c in ui_chars & all_chars if c < 0x3000 or c in (0x3001, 0x3002, 0xff0c)},
+    "ui": {c for c in ui_chars & all_chars if c < 0x3000 or c in (0x3001, 0x3002, 0xff01, 0xff0c)},
     "first": first_han & han,
     "later": later_han & han,
 }

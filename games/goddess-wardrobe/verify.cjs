@@ -6,6 +6,8 @@ const context=vm.createContext({BooplandI18n:{register:(scope,catalog)=>{words=c
 const load=name=>vm.runInContext(read(name+'.js'),context,{filename:name+'.js'});
 for(const id of ['model','translations','paint','portraits','wearArt','portrait','body','couture','accessories','scenes','moreScenes','render'])load(id);
 const D=vm.runInContext('Studio',context);
+require('../../scripts/wardrobe-packs.cjs').read(__dirname,context,D.wearFiles);
+for(const layer of Object.values(D.wearArt))assert.match(layer.src,/^data:image\/webp;base64,/);
 const {select,base,restore,counts}=D;
 const slots=Object.values(D.groups).flat();
 assert.equal(new Set(slots).size,slots.length);

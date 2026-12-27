@@ -258,21 +258,25 @@
       bar.append(label);return bar;
     }));
   }
+  function setHidden(id,value){
+    const node=$(id);
+    if(node.hidden!==value)node.hidden=value;
+  }
   function stats(){
     const s=v.sim,done=!!s.stop;
     loadSteps(s);
     const earned=T.stars(v.L,s.h,s.held);
     setText('w',s.held||(done&&v.L.free?'0':'–'));
     $('w').classList.toggle('ok',s.held>=v.L.load);
-    $('pause').hidden=$('speed').hidden=done;
-    $('extend').hidden=s.stop!=='pass';
-    $('next').hidden=!done||!earned;
+    setHidden('pause',done);setHidden('speed',done);
+    setHidden('extend',s.stop!=='pass');
+    setHidden('next',!done||!earned);
     setText('next',t(idx===last-1?'levels':'next'));
     setText('pause',t(paused?'resume':'pause'));
     setText('speed',speed+'×');
-    $('stress').hidden=done;
+    setHidden('stress',done);
     const b=s.firstBreak?.bar;
-    $('diagnosis').hidden=!b;
+    setHidden('diagnosis',!b);
     if(b){
       const [kind,value,limit]=b.mode==='bend'?['bending',b.moment*2,b.m.bend*2]:
         b.mode==='shear'?['shearLabel',b.shear,b.m.shear]:

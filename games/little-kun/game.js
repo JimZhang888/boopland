@@ -110,36 +110,49 @@
   function toast(key, values = {}) { toastKey = key; toastValues = values; toastUntil = game.time + 3; $('toast').textContent = t(key, values); $('toast').hidden = false; }
   function clearInput() { keys.clear(); mouse = null; stick = null; $('joystick').hidden = true; }
   let lastHealth = -1, lastStage = -1, lastLanguage;
+  function write(id, value) {
+    const node = $(id);
+    if (node.textContent !== String(value)) node.textContent = value;
+  }
+  function attribute(node, key, value) {
+    if (node.getAttribute(key) !== String(value)) node.setAttribute(key, value);
+  }
+  function disable(node, value) {
+    if (node.disabled !== !!value) node.disabled = !!value;
+  }
+  function hide(node, value) {
+    if (node.hidden !== !!value) node.hidden = !!value;
+  }
   function updateUI() {
-    document.title = t('pageTitle');
+    if (document.title !== t('pageTitle')) document.title = t('pageTitle');
     const active = game.status === 'playing', form = window.LittleKun.STAGES[game.stage];
-    document.body.classList.toggle('playing', active); $('overlay').hidden = active;
-    $('score').textContent = game.score.toLocaleString(i18n.language); $('eaten').textContent = game.eaten; $('best').textContent = best.toLocaleString(i18n.language);
-    $('form-name').textContent = t(form.key); $('form-number').textContent = `0${game.stage + 1} / 06`;
-    $('next-form').textContent = game.won ? t('complete') : t('next', { name: t('stage' + (game.stage + 1)) });
-    $('growth-text').textContent = game.won ? '∞' : `${game.xp - form.xp} / ${window.LittleKun.STAGES[game.stage + 1].xp - form.xp}`;
-    $('growth-fill').style.width = `${game.progress() * 100}%`; $('growth').setAttribute('aria-valuenow', Math.round(game.progress() * 100));
+    document.body.classList.toggle('playing', active); hide($('overlay'), active);
+    write('score', game.score.toLocaleString(i18n.language)); write('eaten', game.eaten); write('best', best.toLocaleString(i18n.language));
+    write('form-name', t(form.key)); write('form-number', `0${game.stage + 1} / 06`);
+    write('next-form', game.won ? t('complete') : t('next', { name: t('stage' + (game.stage + 1)) }));
+    write('growth-text', game.won ? '∞' : `${game.xp - form.xp} / ${window.LittleKun.STAGES[game.stage + 1].xp - form.xp}`);
+    $('growth-fill').style.width = `${game.progress() * 100}%`; attribute($('growth'), 'aria-valuenow', Math.round(game.progress() * 100));
     if (lastHealth !== game.health) $('health').innerHTML = Array.from({ length: 4 }, (_, i) => `<span${i >= game.health ? ' class="empty"' : ''}>♡</span>`).join('');
     lastHealth=game.health;
-    $('health').setAttribute('aria-label', t('health', { value: game.health }));
-    $('sea-name').textContent = t('sea'+game.sea);
-    $('mission').hidden = !active;
-    $('mission').textContent = goal();
-    $('traits').textContent = game.won ? t('breed'+game.breed) : game.traits.map(i=>t('trait'+i)).join(' · ');
-    $('traits').hidden = !game.traits.length;
-    $('log-count').textContent=count()+' ↗';
-    $('pause').disabled = !['playing', 'paused'].includes(game.status); $('pause').textContent = game.status === 'paused' ? '▷' : 'Ⅱ'; $('pause').setAttribute('aria-label', t(game.status === 'paused' ? 'resume' : 'pause'));
-    $('ability').disabled = !active || game.energy < (game.won ? 50 : 30) || game.cooldown > 0;
-    $('ability-name').textContent = t(game.won ? 'surge' : 'dash'); $('ability-hint').textContent = t(game.won ? 'surgeHint' : 'dashHint'); $('ability-symbol').textContent = game.won ? '◎' : '↝';
-    $('energy-text').textContent = Math.floor(game.energy) + '%'; $('energy-fill').style.width = game.energy + '%'; $('energy').setAttribute('aria-valuenow', Math.floor(game.energy));
-    $('sound').setAttribute('aria-pressed', String(sound)); $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
-    $('sound-mark').setAttribute('d', sound ? 'M17 8q5 4 0 8m3-11q7 7 0 14' : 'm17 9 5 6m0-6-5 6');
-    $('saved').textContent = t(memoryOnly ? 'memoryOnly' : 'saved');
-    $('combo').hidden = game.combo < 3 || !active; $('combo').textContent = t('combo', { count: game.combo });
+    attribute($('health'), 'aria-label', t('health', { value: game.health }));
+    write('sea-name', t('sea'+game.sea));
+    hide($('mission'), !active);
+    write('mission', goal());
+    write('traits', game.won ? t('breed'+game.breed) : game.traits.map(i=>t('trait'+i)).join(' · '));
+    hide($('traits'), !game.traits.length);
+    write('log-count', count()+' ↗');
+    disable($('pause'), !['playing', 'paused'].includes(game.status)); write('pause', game.status === 'paused' ? '▷' : 'Ⅱ'); attribute($('pause'), 'aria-label', t(game.status === 'paused' ? 'resume' : 'pause'));
+    disable($('ability'), !active || game.energy < (game.won ? 50 : 30) || game.cooldown > 0);
+    write('ability-name', t(game.won ? 'surge' : 'dash')); write('ability-hint', t(game.won ? 'surgeHint' : 'dashHint')); write('ability-symbol', game.won ? '◎' : '↝');
+    write('energy-text', Math.floor(game.energy) + '%'); $('energy-fill').style.width = game.energy + '%'; attribute($('energy'), 'aria-valuenow', Math.floor(game.energy));
+    attribute($('sound'), 'aria-pressed', String(sound)); attribute($('sound'), 'aria-label', t(sound ? 'soundOff' : 'soundOn'));
+    attribute($('sound-mark'), 'd', sound ? 'M17 8q5 4 0 8m3-11q7 7 0 14' : 'm17 9 5 6m0-6-5 6');
+    write('saved', t(memoryOnly ? 'memoryOnly' : 'saved'));
+    hide($('combo'), game.combo < 3 || !active); write('combo', t('combo', { count: game.combo }));
     if (lastStage !== game.stage || lastLanguage!==i18n.language) [...$('evolution').children].forEach((li, i) => { li.className = i === game.stage ? 'active' : i < game.stage ? 'done' : ''; li.querySelector('.step').textContent = i < game.stage ? '✓' : i === 5 ? '✧' : '0' + (i + 1); li.querySelector('.stage-name').textContent = t('stage' + i); li.querySelector('small').textContent = i === game.stage ? t('here') : i === 5 ? t('legendary') : ''; });
     lastStage=game.stage; lastLanguage=i18n.language;
-    $('control-hint').textContent = game.won ? t(stick || matchMedia('(pointer: coarse)').matches?'surge':'surgeHint') : t(stick || matchMedia('(pointer: coarse)').matches ? 'touchControls' : 'controls');
-    if (toastKey) $('toast').textContent = t(toastKey, toastValues); $('toast').hidden = !active || game.time > toastUntil || !toastKey;
+    write('control-hint', game.won ? t(stick || matchMedia('(pointer: coarse)').matches?'surge':'surgeHint') : t(stick || matchMedia('(pointer: coarse)').matches ? 'touchControls' : 'controls'));
+    if (toastKey) write('toast', t(toastKey, toastValues)); hide($('toast'), !active || game.time > toastUntil || !toastKey);
     if (!active) overlay();
   }
   function input() {

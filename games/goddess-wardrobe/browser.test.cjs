@@ -130,13 +130,18 @@ async function check(browser){
     await p.goto(home+'games.html?lang='+lang);
     const name=await p.evaluate(l=>{const game=GAME_LIST.find(g=>g.path.includes('goddess-wardrobe'));return(game.locales[l]||game).title},lang);
     await p.fill('#search',name);await p.waitForSelector(card);
-    await p.click(card);await ready();assert.equal(await p.title(),name);
-    await p.setViewportSize({width:320,height:568});await p.click('[data-group=beauty]');await p.click('[data-slot=detail]');
-    assert(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1),lang);
-    await p.click('header a');await p.waitForURL('**/games.html?**');assert.equal(new URL(p.url()).searchParams.get('lang'),lang);
+    await p.click(card);
+    const frame=p.frameLocator('.game-player iframe:not([aria-hidden])');
+    await frame.locator('#model').waitFor();
+    assert(await frame.locator('#model').evaluate(c=>c.width>300));
+    assert.equal(await frame.locator('title').textContent(),name);
+    await p.setViewportSize({width:320,height:568});
+    await frame.locator('[data-group=beauty]').click();await frame.locator('[data-slot=detail]').click();
+    assert(await frame.locator('html').evaluate(el=>el.scrollHeight<=innerHeight+1&&el.scrollWidth<=innerWidth+1),lang);
+    await frame.locator('header a').click();await p.waitForURL('**/games.html?**');assert.equal(new URL(p.url()).searchParams.get('lang'),lang);
   }
   for(const width of [1366,390]){
-    await p.setViewportSize({width,height:890});await p.goto(home+'games.html?page=999&q=&lang=zh-CN');
+    await p.setViewportSize({width,height:890});await p.goto(home+'games.html?lang=zh-CN&q='+encodeURIComponent('女神的衣橱'));
     await p.waitForSelector(card);await p.locator(card).scrollIntoViewIfNeeded();await snap('lobby'+width);
   }
   assert.deepEqual(errors,[]);console.log('file + HTTP, 9 viewports, touch, album, challenge, photo, languages + lobby OK');

@@ -28,6 +28,10 @@ Studio.person=(()=>{
   }
   async function piece(key,s){
     const hair=key==='hair',a=hair?Studio.portraits.locks[s.hair]:Studio.wearArt[key];
+    if(!a.src){
+      await loadWardrobeLayer(Studio.wearFiles[key]);
+      if(!a.src)throw Error('Missing layer '+key);
+    }
     const shoe=key.startsWith('shoe')?s.shoe:-1;
     let img;
     if(key.startsWith('fringe'))img=await transform(key+'/'+s.dye,a.src,bytes=>Studio.beauty.dye(bytes,s.dye));
