@@ -176,6 +176,72 @@ test('opening shot breaks the rack and remains finite',()=>{
 test('prediction identifies first target and leaves game unchanged',()=>{
   const s=E.create(),before=JSON.stringify(s),a=E.aim(s,0);assert.equal(a.hit.n,1);assert.equal(a.x,671);assert.equal(JSON.stringify(s),before);
 });
+test('break power is limited to the opening full rack; a regular stroke is unchanged',()=>{
+  const s=E.create();
+  assert.ok(E.isBreak(s));assert.ok(!E.isBreak(sparse()));
+  E.shoot(s,1.3*Math.PI/180,.9);
+  assert.ok(Math.hypot(b(s,0).vx,b(s,0).vy)>2400);
+  settle(s);
+  assert.ok(!E.isBreak(s));
+  assert.ok(s.potted.length>=1);
+  assert.ok(s.balls.some(ball=>ball.n&&ball.active&&ball.x<400));
+  assert.equal(s.phase,'aim');
+  E.shoot(s,0,.5);
+  assert.equal(b(s,0).vx,795);
+});
+test('picking any of the six pockets compensates for cut angle and side spin',()=>{
+  for(const [i,p] of E.POCKETS.entries()) for(const side of [-.65,0,.65]){
+    const s=sparse(),target=b(s,1),cue=b(s,0),tip={side,high:0};
+    const angle=Math.atan2(310-p.y,520-p.x);
+    Object.assign(target,{x:p.x+165*Math.cos(angle),y:p.y+165*Math.sin(angle)});
+    Object.assign(cue,{x:target.x+125*Math.cos(angle+.28),y:target.y+125*Math.sin(angle+.28)});
+    const before=JSON.stringify(s),plan=E.directPot(s,target,i,.56,tip);
+    assert.ok(plan);
+    const guide=E.shotGuide(s,plan.angle,.56,tip);
+    assert.equal(guide.path.hit,target);
+    assert.equal(guide.out.pocket,i);
+    assert.equal(guide.short,false);
+    assert.equal(JSON.stringify(s),before);
+    E.shoot(s,plan.angle,.56,tip);settle(s);
+    assert.ok(s.events.some(e=>e.type==='pocket'&&e.n===1&&e.pocket===i));
+  }
+});
+test('assisted aim rejects both kinds of obstruction, backward cuts and illegal groups',()=>{
+  const s=sparse('versus',[0,1,2]),target=b(s,1),blocker=b(s,2);
+  Object.assign(b(s,0),{x:520,y:445});Object.assign(target,{x:520,y:240});
+  for(const y of [335,160]){
+    Object.assign(blocker,{x:520,y});
+    assert.equal(E.directPot(s,target,1,.5),null);
+  }
+  blocker.x=800;
+  assert.equal(E.directPot(s,target,4,.5),null);
+  assert.ok(E.directPot(s,target,1,.5));
+  s.groups=['stripes','solids'];blocker.n=9;
+  assert.equal(E.directPot(s,target,1,.5),null);
+});
+test('a weak cue stops before contact and a direct scratch is distinct from a bank',()=>{
+  const s=sparse(),cue=b(s,0);
+  const soft=E.shotGuide(s,0,.05);
+  assert.ok(soft.short&&soft.stop.x<soft.path.x);
+  E.shoot(s,0,.05);settle(s);
+  assert.ok(Math.abs(soft.stop.x-cue.x)<.001);
+  Object.assign(cue,{x:520,y:285});
+  const scratch=E.shotGuide(s,-Math.PI/2,.45);
+  assert.equal(scratch.path.pocket,1);assert.equal(scratch.bank,null);
+  cue.x=310;
+  const left=E.shotGuide(s,-Math.PI/2,.75,{side:-1,high:0});
+  const right=E.shotGuide(s,-Math.PI/2,.75,{side:1,high:0});
+  assert.ok(left.bank.x<cue.x&&right.bank.x>cue.x);
+});
+test('a hittable object can still fall short of its pocket',()=>{
+  const s=sparse(),target=b(s,1);
+  Object.assign(b(s,0),{x:520,y:480});Object.assign(target,{x:520,y:410});
+  const plan=E.directPot(s,target,1,.12),guide=E.shotGuide(s,plan.angle,.12);
+  assert.ok(guide.short);assert.equal(guide.out.pocket,1);
+  assert.ok(guide.out.y>110&&guide.out.y<410);
+  E.shoot(s,plan.angle,.12);settle(s);assert.ok(target.active);
+  assert.ok(Math.abs(target.y-guide.out.y)<2);
+});
 test('contact guides follow the shot physics, including draw and insufficient power',()=>{
   for(const high of [-1,1]) {
     const s=sparse();Object.assign(b(s,1),{x:360,y:310});

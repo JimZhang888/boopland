@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="beetle-rider">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="beetle-rider.title">炮台骑错了</title>
+<script src="../../game-loader.js?v=2" data-scripts="3" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 32 32"><path d="M14 7 5 16l9 9M6 16q13-1 21 0"/></svg></a>
+<h1 data-i18n="beetle-rider.title">炮台骑错了</h1>
+<button id="help" data-i18n-label="beetle-rider.help" data-i18n-title="beetle-rider.help">?</button>
+<button id="pause" data-i18n-label="beetle-rider.pause" data-i18n-title="beetle-rider.pause"><svg viewBox="0 0 32 32"><path d="M10 7v18M21 7v18"/></svg></button>
+</header>
+<div id="status"><button id="levels"></button><b id="dots"></b><span id="stat"></span></div>
+<div id="field"><canvas role="img" data-i18n-label="beetle-rider.guide"></canvas></div>
+<section><div id="tip" aria-live="polite"></div>
+<div id="precision" hidden>
+<button id="previousMount" data-i18n-label="beetle-rider.previousMount" data-i18n-title="beetle-rider.previousMount"><svg viewBox="0 0 32 32"><path d="M21 7L11 16l10 9"/></svg></button>
+<button id="stay" data-i18n-label="beetle-rider.cancelSwap" data-i18n-title="beetle-rider.cancelSwap"></button>
+<button id="nextMount" data-i18n-label="beetle-rider.nextMount" data-i18n-title="beetle-rider.nextMount"><svg viewBox="0 0 32 32"><path d="M11 7L21 16 11 25"/></svg></button>
+</div>
+<div id="actions">
+<button id="go" class="solid" data-i18n="beetle-rider.go"></button>
+<button id="special"></button>
+<button id="relay" data-i18n="beetle-rider.relay" hidden></button>
+<button id="act" class="solid" hidden></button><button id="act2" hidden></button>
+</div>
+<div id="record"></div></section>
+</main>
+<div id="shade" hidden><article role="dialog" aria-modal="true" aria-labelledby="caption"><h2 id="caption"></h2><div id="inside"></div><div id="options"></div></article></div>
+<script src="../../i18n.js"></script><script src="words.js"></script><script src="game.js"></script>
+</body></html>

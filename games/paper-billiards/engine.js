@@ -88,20 +88,28 @@
     const g=s.groups[s.player];
     return !g ? n!==8 : remaining(s,g)===0 ? n===8 : group(n)===g;
   }
+  function isBreak(s) {
+    return !s.shots && s.balls.length===16 && s.balls.every(b=>b.active);
+  }
+  function launch(cue,angle,power,tip,breaking) {
+    const contact=limitTip(tip.side,tip.high);
+    const side=contact.side*MAX_TIP_OFFSET, high=contact.high*MAX_TIP_OFFSET;
+    // A full rack gets a longer break stroke. Soft taps still have fine control.
+    const p=clamp(power,0,1);
+    const speed=(140+p*1310+(breaking?1482*p*p:0))/Math.sqrt(1+INVERSE_INERTIA*(side*side+high*high));
+    cue.vx=Math.cos(angle)*speed; cue.vy=Math.sin(angle)*speed;
+    cue.wx=-cue.vy*high*INVERSE_INERTIA/R;
+    cue.wy= cue.vx*high*INVERSE_INERTIA/R;
+    cue.wz=-speed*side*INVERSE_INERTIA/R;
+  }
   function shoot(s,angle,power,tip={side:0,high:0}) {
     if(s.phase!=='aim'||!Number.isFinite(angle)||!Number.isFinite(power)||power<=0) return false;
     if(!tip||!Number.isFinite(tip.side)||!Number.isFinite(tip.high)) return false;
     const cue=s.balls[0];
     if(!cue.active) return false;
+    launch(cue,angle,power,tip,isBreak(s));
     s.shots++; s.phase='moving'; s.reason='rolling'; s.lastPots=[];
     s.shot={first:null,rail:false,pots:[],scratch:false,elapsed:0,allowed:s.balls.filter(b=>b.active&&legalTarget(s,b.n)).map(b=>b.n)};
-    const contact=limitTip(tip.side,tip.high);
-    const side=contact.side*MAX_TIP_OFFSET, high=contact.high*MAX_TIP_OFFSET;
-    const speed=(140+clamp(power,0,1)*1310)/Math.sqrt(1+INVERSE_INERTIA*(side*side+high*high));
-    cue.vx=Math.cos(angle)*speed; cue.vy=Math.sin(angle)*speed;
-    cue.wx=-cue.vy*high*INVERSE_INERTIA/R;
-    cue.wy= cue.vx*high*INVERSE_INERTIA/R;
-    cue.wz=-speed*side*INVERSE_INERTIA/R;
     s.events.push({type:'strike',strength:power});
     return true;
   }
@@ -147,7 +155,7 @@
       s.balls[0].active=false;
       const spot=freeSpot(s); if(spot) Object.assign(s.balls[0],spot);
     }
-    s.shot=null; s.events.push({type:'settled'});
+    s.shot=null; s.events.push({type:'settled',scratch:shot.scratch});
   }
   function sink(s,b,p) {
     b.active=false;stopBall(b);
@@ -221,7 +229,7 @@
     a.x-=nx*overlap; a.y-=ny*overlap; b.x+=nx*overlap; b.y+=ny*overlap;
     const rel=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
     if(s.shot.first===null&&(a.n===0||b.n===0)) s.shot.first=a.n||b.n;
-    if(rel>30) s.events.push({type:'collision',strength:Math.min(1,rel/1000)});
+    if(rel>30) s.events.push({type:'collision',strength:Math.min(1,rel/1000),x:a.x+nx*R,y:a.y+ny*R,nx,ny});
     return {a,b,nx,ny,rebound:.97*rel,normal:0,tangent:0};
   }
   function applyImpulse(contact) {
@@ -258,7 +266,7 @@
     b.vx+=normalImpulse*nx+tangentImpulse*tx; b.vy+=normalImpulse*ny+tangentImpulse*ty;
     b.wz-=INVERSE_INERTIA*tangentImpulse/R;
     if(s.shot.first!==null) s.shot.rail=true;
-    if(-v>35) s.events.push({type:'rail',strength:Math.min(1,-v/900)});
+    if(-v>35) s.events.push({type:'rail',strength:Math.min(1,-v/900),x:b.x-nx*R,y:b.y-ny*R,nx,ny});
   }
 
   function tick(s,dt=STEP) {
@@ -291,24 +299,39 @@
     }
     if(!s.balls.some(b=>b.active&&(b.vx||b.vy||b.wx||b.wy||b.wz))) finishShot(s);
   }
-  function aim(s,angle) {
-    const cue=s.balls[0],dx=Math.cos(angle),dy=Math.sin(angle);
-    let distance=1500,hit=null;
+  function aim(s,angle,cue=s.balls[0]) {
+    const dx=Math.cos(angle),dy=Math.sin(angle);
+    let distance=1500,hit=null,rail=null,pocket=null;
     for(const b of s.balls) {
-      if(!b.n||!b.active) continue;
+      if(!b.n||!b.active||b.n===cue.n) continue;
       const d=circleEntry(b.x-cue.x,b.y-cue.y,dx,dy,2*R);
       if(d<distance) {distance=d;hit=b;}
     }
     const ray={x:cue.x,y:cue.y,vx:dx,vy:dy};
     for(const seg of SEGMENTS) {
       const d=cushionEntry(ray,seg);
-      if(d<distance) {distance=d;hit=null;}
+      if(d<distance) {distance=d;hit=null;rail=seg;}
     }
-    for(const p of POCKETS) {
+    for(const [i,p] of POCKETS.entries()) {
       const d=circleEntry(p.x-cue.x,p.y-cue.y,dx,dy,23);
-      if(d<distance) {distance=d;hit=null;}
+      if(d<distance) {distance=d;hit=null;rail=null;pocket=i;}
     }
-    return {x:cue.x+dx*distance,y:cue.y+dy*distance,hit,distance};
+    return {x:cue.x+dx*distance,y:cue.y+dy*distance,hit,distance,rail,pocket};
+  }
+
+  // Walk the same fixed steps as tick, stopping just before the contact step.
+  // A free ball travels in a straight line until impact, even with side spin.
+  function approach(b,distance,angle) {
+    const dx=Math.cos(angle),dy=Math.sin(angle);
+    let left=distance;
+    while(left>0) {
+      const travel=(b.vx*dx+b.vy*dy)*STEP;
+      if(travel<=0) break;
+      if(travel>=left) return 0;
+      b.x+=b.vx*STEP;b.y+=b.vy*STEP;
+      clothStep(b,STEP);left-=travel;
+    }
+    return left;
   }
 
   function contactGuide(s,angle,power,tip,path) {
@@ -318,15 +341,7 @@
     if(!shoot(preview,angle,power,tip)) return [];
     const cue=balls[0],target=balls.find(b=>b.n===path.hit.n);
     // Only the cue moves before first contact. Keep that part of long or soft shots cheap.
-    const dx=Math.cos(angle),dy=Math.sin(angle);
-    let distance=path.distance;
-    while(distance>0) {
-      const travel=(cue.vx*dx+cue.vy*dy)*STEP;
-      if(travel<=0) return [];
-      if(travel>=distance) break;
-      cue.x+=cue.vx*STEP;cue.y+=cue.vy*STEP;
-      clothStep(cue,STEP);distance-=travel;
-    }
+    if(approach(cue,path.distance,angle)>0) return [];
     const paths=[[{x:path.x,y:path.y}],[{x:target.x,y:target.y}]];
     const lengths=[0,0];
     for(let i=0;i<60&&preview.phase==='moving';i++) {
@@ -345,5 +360,69 @@
     }
     return paths;
   }
-  return {W,H,R,STEP,FIELD,POCKETS,SEGMENTS,MAX_TIP_OFFSET,clamp,limitTip,group,create,shoot,tick,finishShot,canPlace,placeCue,freeSpot,legalTarget,remaining,aim,contactGuide};
+  function transfer(cue,ball,nx,ny) {
+    const target={...ball};
+    const rebound=.97*(cue.vx*nx+cue.vy*ny);
+    applyImpulse({a:cue,b:target,nx,ny,rebound,normal:0,tangent:0});
+    return target;
+  }
+
+  // Invert the impact for a chosen pocket. Iterate the normal to compensate
+  // for cut-induced throw and side spin. This never moves or steers real balls.
+  function directPot(s,target,index,power,tip=limitTip()) {
+    const pocket=POCKETS[index],cue=s.balls[0];
+    if(!pocket||!target?.active||!legalTarget(s,target.n)||s.phase!=='aim') return null;
+    const line=Math.atan2(pocket.y-target.y,pocket.x-target.x);
+    if(aim(s,line,target).pocket!==index) return null;
+    let normal=line,angle;
+    for(let i=0;i<7;i++) {
+      const nx=Math.cos(normal),ny=Math.sin(normal);
+      const dx=target.x-2*R*nx-cue.x,dy=target.y-2*R*ny-cue.y;
+      const distance=Math.hypot(dx,dy);
+      if(distance<.01||nx*dx+ny*dy<distance*.15) return null;
+      angle=Math.atan2(dy,dx);
+      const incoming={...cue};
+      launch(incoming,angle,power,tip,isBreak(s));
+      if(approach(incoming,distance,angle)>0) break;
+      const out=transfer(incoming,target,nx,ny);
+      const error=line-Math.atan2(out.vy,out.vx);
+      const correction=Math.atan2(Math.sin(error),Math.cos(error));
+      if(Math.abs(correction)<.00001) break;
+      normal+=correction;
+    }
+    if(aim(s,angle).hit!==target) return null;
+    return {angle,index};
+  }
+
+  function shotGuide(s,angle,power,tip=limitTip()) {
+    const path=aim(s,angle),cue={...s.balls[0]};
+    const guide={path,short:false,lines:[],out:null,bank:null};
+    launch(cue,angle,power,tip,isBreak(s));
+    if(approach(cue,path.distance,angle)>0) {
+      guide.short=true;
+      guide.stop={x:cue.x,y:cue.y};
+    } else if(path.rail) {
+      Object.assign(cue,{x:path.x,y:path.y});
+      bounce({shot:{first:null},events:[]},cue,path.rail);
+      const direction=Math.atan2(cue.vy,cue.vx);
+      const length=Math.min(158,aim(s,direction,cue).distance);
+      guide.bank={x:cue.x+length*Math.cos(direction),y:cue.y+length*Math.sin(direction)};
+    } else if(path.hit) {
+      const target=path.hit;
+      guide.lines=contactGuide(s,angle,power,tip,path);
+      const out=transfer(cue,target,(target.x-path.x)/(2*R),(target.y-path.y)/(2*R));
+      const direction=Math.atan2(out.vy,out.vx);
+      const end=aim(s,direction,target);
+      // Stop the object guide at the next obstacle. A combination is not a direct pot.
+      if(end.distance>1) {
+        if(approach(out,end.distance,direction)>0) {
+          guide.short=end.pocket!==null;
+          end.x=out.x;end.y=out.y;
+        }
+        guide.out=end;
+      }
+    }
+    return guide;
+  }
+  return {W,H,R,STEP,FIELD,POCKETS,SEGMENTS,MAX_TIP_OFFSET,clamp,limitTip,group,create,shoot,tick,finishShot,canPlace,placeCue,freeSpot,legalTarget,remaining,aim,contactGuide,isBreak,directPot,shotGuide};
 });

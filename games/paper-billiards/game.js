@@ -1,9 +1,12 @@
 (() => {
   'use strict';
+  // The shared loader already offers a retry when a required file fails.
+  if(!window.PaperBilliards||!window.BilliardsScene||!window.GamePace||!window.PaperTrial) return;
   PaperTrial.mount(document.getElementById('help-content'),'pool');
   GamePace.mount(document.getElementById('help-content'));
   const E=PaperBilliards,$=id=>document.getElementById(id),t=(key,values)=>BooplandI18n.t('billiards.'+key,values);
-  const scene=new BilliardsScene.Scene($('game')),saveKey='boopland-paper-billiards-v1' + PaperTrial.suffix;
+  const canvas=$('game'),reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const scene=new BilliardsScene.Scene(canvas),saveKey='boopland-paper-billiards-v1' + PaperTrial.suffix;
   scene.resize();
   function rack(mode) {
     const game=E.create(mode);
@@ -21,8 +24,9 @@
     if(scene.rotated) for(const b of game.balls) b.orientation=[Math.SQRT1_2,0,0,-Math.SQRT1_2];
     return game;
   }
-  let state=rack('solo'),angle=0,power=.7,paused=false,dirty=true,drag=null,placement=null,effects=[];
+  let state=rack('solo'),angle=0,power=.5,paused=false,showOutcome=false,drag=null,placement=null,effects=[];
   let lastTime=0,accumulator=0,frameId=0,best=null,newRecord=false,saveFailed=false,handledResult=false,pendingMode=null;
+  let selection=null,guide=null,message='',fast=false,stroke=null,run=0,longest=0;
   let sound=false,audio=null,lastSound=0;
   let tip=E.limitTip(),tipPointer=null,dialogTitle='help';
   $('tip-pad').style.setProperty('--tip-diameter',E.MAX_TIP_OFFSET*100+'%');
@@ -58,33 +62,126 @@
       el.style.setProperty('--tip-y',(50-50*E.MAX_TIP_OFFSET*tip.high)+'%');
     }
   }
-  function setTip(side=0,high=0) { tip=E.limitTip(side,high);showTip();dirty=true; }
-  function sync() {
-    setText('pots',state.potted.length);setText('shots',state.shots);setText('best',best??'—');
-    const drill=PaperTrial.active && state.mode==='solo';
-    $('pots').nextElementSibling.textContent=drill?'/6':'/15';
-    setText('mode-caption',state.mode==='solo'?(drill?'★ 6':t('soloCaption')):t('versusCaption',{player:state.player+1,group:groupName()}));
-    const reason=state.reason==='aim'?'aimState':state.reason;
-    const values={count:state.lastPots.length,player:state.player+1,group:groupName()};
-    if(state.phase!=='over')setStatus(t(paused?'paused':reason,values));
-    else setStatus(t(state.mode==='solo'?'cleared':'win',{player:state.winner+1}));
-    $('power').value=Math.round(power*100);setText('power-value',Math.round(power*100)+'%');
+  function invalidate() {
+    if(!frameId&&!document.hidden) frameId=requestAnimationFrame(frame);
+  }
+  function setTip(side=0,high=0) { showOutcome=false;tip=E.limitTip(side,high);showTip();invalidate(); }
+  const currentMode=()=>state.mode==='versus'?'versus':PaperTrial.active?'daily':'solo';
+  function setupShot() {
+    const opening=E.isBreak(state);
+    angle=opening?1.3*Math.PI/180:0;
+    power=opening ? .9 : .5;
+    $('mode').value=currentMode();
+    selection=null;message='';showOutcome=false;fast=false;run=longest=0;guide=null;stroke=null;
+  }
+
+  function selectBall(ball) {
+    selection={ball,index:null,choices:[]};
+    angle=Math.atan2(ball.y-state.balls[0].y,ball.x-state.balls[0].x);
+    message='';showOutcome=false;
+    sync();
+  }
+  function updateGuide() {
+    if(selection) {
+      const {ball,index}=selection;
+      selection.choices=E.POCKETS.map((_,i)=>E.directPot(state,ball,i,power,tip));
+      if(index!==null) {
+        const plan=selection.choices[index];
+        if(plan) angle=plan.angle;
+        else {selection.index=null;message='blocked';}
+      }
+    }
+    guide=E.shotGuide(state,angle,power,tip);
+  }
+  function aimMessage(reason) {
+    if(drag?.near&&drag.moved) return drag.armed?'release':'cancelled';
+    if(message) return message;
+    const {path,short}=guide;
+    if(selection) {
+      if(!E.legalTarget(state,selection.ball.n)) return 'illegal';
+      if(selection.index===null) return selection.choices.some(Boolean)?'choosePocket':'noLane';
+      if(short) return 'weak';
+      if(guide.out?.pocket!==selection.index) return 'blocked';
+      return 'linedUp';
+    }
+    if(showOutcome&&!drag) return reason==='potted'&&state.shots===1&&currentMode()==='solo'?'afterBreak':reason;
+    if(short) return 'weak';
+    if(path.pocket!==null) return 'scratchRisk';
+    if(path.hit&&!E.legalTarget(state,path.hit.n)) return 'illegal';
+    if(reason==='ready') return E.isBreak(state)?'ready':'pick';
+    return 'pick';
+  }
+
+  const tray=$('ball-tray');
+  for(let n=1;n<=15;n++) {
+    const el=document.createElement('button');
+    el.className='mini-ball'+(n>8?' stripe':'');
+    el.style.setProperty('--ball',BilliardsScene.COLORS[n]);
+    el.dataset.number=n;
+    const label=document.createElement('span');label.textContent=n;el.append(label);
+    el.addEventListener('click',()=>{
+      if(!canInput()||state.phase!=='aim'||drag) return;
+      selectBall(state.balls.find(b=>b.n===n));
+      $('game').focus({preventScroll:true});
+    });
+    tray.append(el);
+  }
+  function updateTray(drill,enabled) {
+    for(const el of tray.children) {
+      const n=Number(el.dataset.number),out=state.potted.includes(n);
+      el.hidden=drill&&n>6;
+      el.disabled=!enabled||out;
+      el.classList.toggle('out',out);
+      el.classList.toggle('other',!E.legalTarget(state,n));
+      el.setAttribute('aria-label',t('ball',{n}));
+      el.setAttribute('aria-pressed',String(selection?.ball.n===n));
+    }
+  }
+  function renderAim() {
+    const percent=Math.round(power*100);
+    $('power').value=percent;
+    $('power').style.setProperty('--fill',((percent-5)/95*100)+'%');
+    setText('power-value',percent+'%');
+    $('power').setAttribute('aria-valuetext',percent+'%');
     const hundredths=Math.round(angle*18000/Math.PI);
     const wrapped=((hundredths%36000)+36000)%36000;
     setText('angle-value',(wrapped/100).toFixed(2)+'°');
-    $('power').setAttribute('aria-valuetext',Math.round(power*100)+'%');
-    const enabled=!paused&&!$('dialog').open&&state.phase==='aim';
-    $('tip-open').disabled=!enabled;
-    $('power').disabled=!enabled;$('aim-left').disabled=!enabled;$('aim-right').disabled=!enabled;
-    $('strike').disabled=paused||$('dialog').open||!['aim','placing'].includes(state.phase);
-    $('strike-label').removeAttribute('data-i18n');setText('strike-label',t(state.phase==='placing'?'place':'strike'));
+    invalidate();
+  }
+  function sync() {
+    const drill=currentMode()==='daily';
+    const enabled=canInput()&&state.phase==='aim';
+    if(enabled) updateGuide();
+    setText('pots',state.potted.length);setText('shots',state.shots);setText('best',best??'—');
+    const total=$('pots').nextElementSibling;
+    if(total.textContent!==(drill?'/6':'/15'))total.textContent=drill?'/6':'/15';
+    const versus=state.mode==='versus';
+    setText('mode-caption',versus?t('versusCaption',{player:state.player+1,group:groupName()}):drill?PaperTrial.t('pool'):t('soloCaption'));
+    document.querySelector('.best-stat').hidden=versus;
+    let reason=state.reason==='aim'?'aimState':state.reason;
+    if(enabled) reason=aimMessage(reason);
+    if(state.phase==='moving'&&state.shot.pots.length) reason='potted';
+    if(state.phase==='over') reason=versus?'win':'cleared';
+    if(paused) reason='paused';
+    const values={count:state.shot?.pots.length??state.lastPots.length,player:(state.winner??state.player)+1,group:groupName(),n:selection?.ball.n??guide?.path.hit?.n};
+    setStatus(t(reason,values));
+    $('status').parentNode.classList.toggle('warn',['weak','illegal','scratchRisk','blocked','noLane','scratch','wrongHit','noRail','noHit'].includes(reason));
+    $('run').hidden=versus||run<2;
+    setText('run',t('streak',{count:run}));
+    renderAim();
+    for(const id of ['tip-open','power','aim-left','aim-right']) $(id).disabled=!enabled;
+    const moving=state.phase==='moving';
+    $('strike').disabled=paused||$('dialog').open||state.phase==='over'||fast||!!stroke;
+    $('strike').classList.toggle('rolling',moving);
+    $('strike').classList.toggle('placing',state.phase==='placing');
+    $('strike-label').removeAttribute('data-i18n');
+    setText('strike-label',t(state.phase==='placing'?'place':moving?'fast':E.isBreak(state)?'breakShot':'strike'));
     $('pause').disabled=state.phase==='over';$('pause').textContent=paused?'▶':'Ⅱ';
     $('pause').setAttribute('aria-label',t(paused?'resume':'pause'));$('pause').title=t(paused?'resume':'pause');
     $('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',t(sound?'soundOn':'soundOff'));$('sound').title=t(sound?'soundOn':'soundOff');
     $('sound-mark').setAttribute('d',sound?'M16 8q5 4 0 8m3-12q8 8 0 16':'m16 9 5 6m0-6-5 6');
     document.querySelector('.back').title=BooplandI18n.t('common.back');
-    const tray=$('ball-tray');if(!tray.children.length) for(let n=1;n<=15;n++){const el=document.createElement('span');el.className='mini-ball'+(n>8?' stripe':'');el.style.setProperty('--ball',BilliardsScene.COLORS[n]);el.dataset.number=n;const label=document.createElement('span');label.textContent=n;el.append(label);tray.append(el);}
-    for(const el of tray.children) {const n=Number(el.dataset.number);el.classList.toggle('out',state.potted.includes(n)||(drill&&n>6));el.style.outline=state.mode==='versus'&&state.groups[state.player]&&E.group(n)===state.groups[state.player]&&!state.potted.includes(n)?'1px solid #a48a52':'none';el.style.outlineOffset='2px';}
+    updateTray(drill,enabled);
     if(state.phase==='over'&&!handledResult) {
       handledResult=true;if(drill)PaperTrial.win();newRecord=state.mode==='solo'&&(best===null||state.shots<best);
       if(newRecord) {best=state.shots;saveFailed=!save();setText('best',best);}
@@ -94,71 +191,171 @@
       setText('result-kicker',t(paused?'name':saveFailed?'storageUnavailable':newRecord?'newRecord':'session'));
       setText('result-title',t(paused?'paused':state.mode==='solo'?'cleared':'win',{player:state.winner+1}));
       setText('result-description',t(paused?'pauseDesc':state.mode==='solo'?'clearedDesc':state.reason==='eightWin'?'winDesc':'lossDesc',{shots:state.shots,fouls:state.fouls}));
+      $('result-run').hidden=paused||versus;
+      setText('result-run',t('longest',{count:longest}));
       setText('result-action',t(paused?'resume':'newGame'));
     }
-    dirty=true;
   }
-  function start(mode=state.mode) {
-    cancelDrag();setTip();state=rack(mode);$('mode').value=mode;angle=0;power=.7;paused=false;placement=null;effects=[];accumulator=0;lastTime=0;handledResult=false;newRecord=false;saveFailed=false;sync();
+  function start(mode=currentMode()) {
+    cancelDrag();stopRepeat();
+    if(mode!=='versus'&&(mode==='daily')!==PaperTrial.active) {
+      // The shared trial link preserves query parameters and keeps records separate.
+      document.querySelector('.trial-card a').click();
+      return;
+    }
+    setTip();state=rack(mode==='versus'?mode:'solo');setupShot();
+    paused=false;placement=null;effects=[];accumulator=0;lastTime=0;
+    handledResult=false;newRecord=false;saveFailed=false;sync();
   }
-  function strike() {
-    if(paused||$('dialog').open)return;
-    wakeAudio();
-    if(state.phase==='placing') {const p=placement||state.balls[0];if(!E.placeCue(state,p.x,p.y)){setStatus(t('invalidPlace'));return;}placement=null;sync();return;}
-    if(E.shoot(state,angle,power,tip)){accumulator=0;sync();}
+  function strike(pulled=false) {
+    if(paused||$('dialog').open||drag||stroke) return;
+    if(state.phase==='moving') {fast=true;sync();return;}
+    wakeAudio();stopRepeat();
+    if(state.phase==='placing') {
+      const p=placement||state.balls[0];
+      if(!E.placeCue(state,p.x,p.y)){setStatus(t('invalidPlace'));return;}
+      placement=null;showOutcome=true;sync();return;
+    }
+    if(E.shoot(state,angle,power,tip)){
+      selection=null;message='';showOutcome=false;guide=null;
+      if(!reduceMotion.matches) stroke={progress:0,pulled};
+      accumulator=0;lastTime=0;sync();
+    }
   }
   function pause(value=!paused) {
     if(state.phase==='over')return;
-    cancelDrag();paused=value;accumulator=0;lastTime=0;
+    cancelDrag();stopRepeat();paused=value;accumulator=0;lastTime=0;
     if(paused&&audio?.state==='running')audio.suspend().catch(()=>{});
-    else if(!paused)wakeAudio();sync();
+    else if(!paused)wakeAudio();
+    sync();
   }
   function cancelDrag() {
-    if(drag){angle=drag.oldAngle;power=drag.oldPower;const id=drag.id;drag=null;if($('game').hasPointerCapture(id))$('game').releasePointerCapture(id);dirty=true;}
+    if(!drag) return;
+    const {oldAngle,oldPower,oldSelection,id}=drag;
+    angle=oldAngle;power=oldPower;selection=oldSelection;
+    drag=null;placement=null;invalidate();
+    if(canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
   }
   function canInput(){return !paused&&!$('dialog').open&&['aim','placing'].includes(state.phase);}
-  $('game').addEventListener('pointerdown',event=>{
-    if(!canInput()||event.button!==0||drag)return;
-    const p=scene.point(event.clientX,event.clientY);wakeAudio();$('game').focus({preventScroll:true});
-    if(state.phase==='placing') {
-      placement=p;if(E.placeCue(state,p.x,p.y)){placement=null;sync();}else{dirty=true;setStatus(t('invalidPlace'));}return;
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const hitRadius=touch=>Math.max(E.R+2,(touch?17:9)/scene.scale);
+  function nearestBall(p,touch) {
+    const radius=hitRadius(touch);
+    return state.balls.filter(b=>b.n&&b.active&&dist(p,b)<=radius)
+      .sort((a,b)=>dist(a,p)-dist(b,p))[0];
+  }
+  function tapTable(p,touch) {
+    const cue=state.balls[0],ball=nearestBall(p,touch);
+    const pocket=E.POCKETS.findIndex(q=>dist(q,p)<Math.max(24,(touch?22:13)/scene.scale));
+    message='';showOutcome=false;
+    if(selection&&pocket>=0&&(!ball||dist(E.POCKETS[pocket],p)<dist(ball,p))) {
+      const plan=selection.choices[pocket];
+      selection.index=plan?pocket:null;
+      if(!plan) message='blocked';
+    } else if(ball&&dist(ball,p)<dist(cue,p)) {
+      selectBall(ball);return;
+    } else if(dist(p,cue)>hitRadius(touch)) {
+      selection=null;angle=Math.atan2(p.y-cue.y,p.x-cue.x);
+    } else if(selection) selection=null;
+    sync();
+  }
+  function moveDrag(p) {
+    drag.point=p;
+    if(state.phase==='placing'){placement=p;invalidate();return;}
+    if(drag.inspect){invalidate();return;}
+    const cue=state.balls[0],dx=drag.start.x-p.x,dy=drag.start.y-p.y;
+    const pixels=Math.hypot(dx,dy)*scene.scale,dead=drag.touch?12:7;
+    if(!drag.moved&&pixels<=dead) return;
+    drag.moved=true;message='';showOutcome=false;
+    if(drag.near) {
+      drag.armed=pixels>dead;
+      if(drag.armed) {
+        const pull=Math.atan2(dy,dx);
+        // Pull along a lined-up shot without losing it to a small finger wobble.
+        const keep=drag.oldSelection?.index!=null||Math.cos(pull-drag.oldAngle)>.9986;
+        angle=keep?drag.oldAngle:pull;
+        selection=keep&&drag.oldSelection?{...drag.oldSelection}:null;
+        const range=E.clamp(scene.scale*175,88,180);
+        power=E.clamp((pixels-dead)/range,.05,1);
+      } else {
+        angle=drag.oldAngle;power=drag.oldPower;selection=drag.oldSelection&&{...drag.oldSelection};
+      }
+    } else {
+      selection=null;
+      angle=Math.atan2(p.y-cue.y,p.x-cue.x);
     }
-    if(p.x<48||p.x>992||p.y<55||p.y>565)return;
-    const cue=state.balls[0],near=Math.hypot(p.x-cue.x,p.y-cue.y)<Math.max(25,23/scene.scale);
-    drag={id:event.pointerId,start:p,near,moved:false,oldAngle:angle,oldPower:power};$('game').setPointerCapture(event.pointerId);
-    if(!near)angle=Math.atan2(p.y-cue.y,p.x-cue.x);sync();
-  });
-  $('game').addEventListener('pointermove',event=>{
-    if(!canInput())return;
+    sync();
+  }
+  canvas.addEventListener('pointerdown',event=>{
+    if(!canInput()||event.button!==0||drag||!event.isPrimary)return;
     const p=scene.point(event.clientX,event.clientY);
-    if(state.phase==='placing'){placement=p;dirty=true;return;}
-    if(drag&&drag.id===event.pointerId) {
-      const cue=state.balls[0];
-      if(drag.near){const dx=drag.start.x-p.x,dy=drag.start.y-p.y,d=Math.hypot(dx,dy);if(d*scene.scale>7){drag.moved=true;angle=Math.atan2(dy,dx);power=E.clamp(d/175,.05,1);}}
-      else angle=Math.atan2(p.y-cue.y,p.x-cue.x);
-      sync();
+    if(p.x<28||p.x>1012||p.y<38||p.y>582)return;
+    stopRepeat();wakeAudio();canvas.focus({preventScroll:true});
+    const touch=event.pointerType!=='mouse',cue=state.balls[0];
+    const near=dist(p,cue)<Math.max(22,(touch?24:14)/scene.scale)
+      &&!state.balls.some(b=>b.n&&b.active&&dist(p,b)<dist(p,cue));
+    drag={id:event.pointerId,start:p,point:p,near,touch,moved:false,armed:false,oldAngle:angle,oldPower:power,oldSelection:selection};
+    canvas.setPointerCapture(event.pointerId);
+    if(state.phase==='placing'){placement=p;invalidate();}
+    else if(touch&&!near&&nearestBall(p,true)) {
+      // Stay on the ball briefly to inspect a cluster before lifting to select.
+      const held=drag;
+      setTimeout(()=>{
+        if(drag===held&&!held.moved){held.inspect=true;invalidate();}
+      },270);
     }
   });
-  $('game').addEventListener('pointerup',event=>{
-    if(!drag||drag.id!==event.pointerId)return;
-    const fire=drag.near&&drag.moved;drag=null;if($('game').hasPointerCapture(event.pointerId))$('game').releasePointerCapture(event.pointerId);
-    if(fire)strike();else sync();
+  canvas.addEventListener('pointermove',event=>{
+    if(canInput()&&drag?.id===event.pointerId) moveDrag(scene.point(event.clientX,event.clientY));
   });
-  $('game').addEventListener('pointercancel',()=>{cancelDrag();sync();});
-  $('game').addEventListener('lostpointercapture',()=>{if(drag){cancelDrag();sync();}});
-  $('power').addEventListener('input',()=>{power=Number($('power').value)/100;sync();});
+  canvas.addEventListener('pointerup',event=>{
+    if(!drag||drag.id!==event.pointerId)return;
+    const p=scene.point(event.clientX,event.clientY);
+    moveDrag(p);
+    const {near,moved,armed,touch}=drag;drag=null;
+    if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
+    if(state.phase==='placing') {
+      if(!E.canPlace(state,p.x,p.y)){placement=null;setStatus(t('invalidPlace'));invalidate();return;}
+      strike();return;
+    }
+    if(!moved) tapTable(p,touch);
+    else if(near&&armed) strike(true);
+    else sync();
+  });
+  for(const type of ['pointercancel','lostpointercapture']) canvas.addEventListener(type,event=>{
+    if(drag?.id===event.pointerId){cancelDrag();sync();}
+  });
+  $('power').addEventListener('input',()=>{
+    if(!drag) {power=Number($('power').value)/100;message='';showOutcome=false;}
+    sync();
+  });
   function nudgeAim(direction,precise) {
+    if(!canInput()||state.phase!=='aim'||drag)return;
+    selection=null;message='';showOutcome=false;
     angle+=direction*(precise ? .01 : .1)*Math.PI/180;
     sync();
   }
-  $('aim-left').addEventListener('click',event=>nudgeAim(-1,event.shiftKey));
-  $('aim-right').addEventListener('click',event=>nudgeAim(1,event.shiftKey));
-  $('strike').addEventListener('click',strike);$('pause').addEventListener('click',()=>pause());
+  let repeatTimer=0;
+  function stopRepeat() {clearTimeout(repeatTimer);repeatTimer=0;}
+  for(const direction of [-1,1]) {
+    const button=$(direction<0?'aim-left':'aim-right');
+    button.addEventListener('pointerdown',event=>{
+      if(event.button!==0||!event.isPrimary||drag)return;
+      button.setPointerCapture(event.pointerId);
+      stopRepeat();nudgeAim(direction,event.shiftKey);
+      const repeat=()=>{nudgeAim(direction,event.shiftKey);repeatTimer=setTimeout(repeat,55);};
+      repeatTimer=setTimeout(repeat,330);
+    });
+    for(const type of ['lostpointercapture','pointerup','pointercancel']) button.addEventListener(type,stopRepeat);
+    button.addEventListener('click',event=>{if(event.detail===0)nudgeAim(direction,event.shiftKey);});
+  }
+  $('strike').addEventListener('click',()=>strike());
+  $('pause').addEventListener('click',()=>pause());
   $('sound').addEventListener('click',()=>{sound=!sound;if(sound){wakeAudio();tone('strike',.35);}else audio?.suspend().catch(()=>{});save();sync();});
   $('result-action').addEventListener('click',()=>{if(paused)pause(false);else start();});
   function openDialog(kind,mode=null) {
-    cancelDrag();pendingMode=mode;
-    dialogTitle=kind==='tip'?'tipTitle':kind==='help'?'help':mode!==state.mode?'modeTitle':'restartTitle';
+    cancelDrag();stopRepeat();pendingMode=mode;
+    dialogTitle=kind==='tip'?'tipTitle':kind==='help'?'help':mode!==currentMode()?'modeTitle':'restartTitle';
     setText('dialog-title',t(dialogTitle));
     $('help-content').hidden=kind!=='help';$('confirm-content').hidden=kind!=='confirm';$('tip-content').hidden=kind!=='tip';
     $('dialog').showModal();accumulator=0;sync();
@@ -188,10 +385,10 @@
     if(event.key==='Home') {event.preventDefault();setTip();}
   });
   $('help').addEventListener('click',()=>openDialog('help'));
-  $('restart').addEventListener('click',()=>{if(!state.shots)start();else openDialog('confirm',state.mode);});
-  $('mode').addEventListener('change',()=>{const next=$('mode').value;$('mode').value=state.mode;if(!state.shots)start(next);else openDialog('confirm',next);});
+  $('restart').addEventListener('click',()=>{if(!state.shots)start();else openDialog('confirm',currentMode());});
+  $('mode').addEventListener('change',()=>{const next=$('mode').value;$('mode').value=currentMode();if(!state.shots)start(next);else openDialog('confirm',next);});
   $('close-dialog').addEventListener('click',()=>$('dialog').close());$('cancel').addEventListener('click',()=>$('dialog').close());
-  $('confirm').addEventListener('click',()=>{const mode=pendingMode||state.mode;$('dialog').close();start(mode);});
+  $('confirm').addEventListener('click',()=>{const mode=pendingMode||currentMode();$('dialog').close();start(mode);});
   // Native close events may arrive after a new dialog has already opened.
   // Keep its requested mode until the next openDialog call replaces it.
   $('dialog').addEventListener('close',()=>{
@@ -207,38 +404,66 @@
     if(key==='p'||key==='escape'){event.preventDefault();pause();return;}
     const horizontal=key==='arrowleft'||key==='arrowright';
     const focus=document.activeElement;
-    if(focus?.matches('input,select,button,a')&&!(horizontal&&focus.closest('.fine-aim')))return;
-    if(!canInput())return;
-    if(key===' '){event.preventDefault();strike();}
+    if(focus?.matches('input,select,button,a')&&!(horizontal&&focus.closest('.fine-aim'))&&
+       !(key===' '&&focus===$('power')))return;
+    if(!canInput()||drag)return;
+    if(key===' '){event.preventDefault();if(!event.repeat)strike();}
     else if(state.phase==='aim'&&horizontal) {
       event.preventDefault();nudgeAim(key==='arrowleft'?-1:1,event.shiftKey);
     } else if(state.phase==='aim'&&(key==='arrowup'||key==='arrowdown')) {
-      event.preventDefault();power=E.clamp(power+(key==='arrowup' ? .05 : -.05),.05,1);sync();
+      event.preventDefault();message='';showOutcome=false;power=E.clamp(power+(key==='arrowup' ? .05 : -.05),.05,1);sync();
     }
   });
-  window.addEventListener('blur',()=>{if(state.shots||drag)pause(true);});
+  window.addEventListener('blur',()=>{stopRepeat();if(state.shots||drag)pause(true);});
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){pause(true);if(frameId)cancelAnimationFrame(frameId);frameId=0;}
-    else {lastTime=0;dirty=true;if(!frameId)frameId=requestAnimationFrame(frame);}
+    else {lastTime=0;invalidate();}
   });
   window.addEventListener('boopland:languagechange',()=>{showTip();sync();if($('dialog').open)setText('dialog-title',t(dialogTitle));});
-  new ResizeObserver(()=>{cancelDrag();scene.resize();sync();}).observe($('stage'));
-  function frame(now) {
-    frameId=0;const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
-    if(!paused&&!$('dialog').open) {
-      if(state.phase==='moving') {
-        accumulator+=dt * GamePace.rate;
-        while(accumulator>=E.STEP&&state.phase==='moving'){E.tick(state);accumulator-=E.STEP;}
-        dirty=true;
-      }else accumulator=0;
-      if(effects.length){for(const p of effects)p.age+=dt;effects=effects.filter(p=>p.age<.32);dirty=true;}
-    }
-    if(state.events.length){
-      for(const event of state.events){if(event.type==='pocket'){effects.push({...event,age:0});tone('pocket',.5);}else if(event.type==='settled'){setTip();sync();}else tone(event.type,event.strength);}
-      state.events.length=0;setText('pots',state.potted.length);
-    }
-    if(dirty){scene.draw(state,angle,power,{paused:paused||$('dialog').open,dragging:drag?.moved,placement,effects,tip});dirty=false;}
-    if(!document.hidden)frameId=requestAnimationFrame(frame);
+  function draw() {
+    const lens=drag?.touch&&(drag.inspect||placement)?drag.point:null;
+    scene.draw(state,angle,power,{paused:paused||$('dialog').open,dragging:drag?.near&&drag.armed,placement,effects,tip,guide,selection,stroke,lens,focus:lens&&!placement?nearestBall(lens,true):null});
   }
-  showTip();sync();frameId=requestAnimationFrame(frame);
+  new ResizeObserver(()=>{
+    cancelDrag();stopRepeat();scene.resize();sync();draw();
+  }).observe($('stage'));
+  function frame(now) {
+    frameId=0;
+    const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
+    if(!paused&&!$('dialog').open) {
+      if(stroke) {
+        stroke.progress+=dt/.115;
+        if(stroke.progress>=1){stroke=null;sync();}
+      } else if(state.phase==='moving') {
+        accumulator+=dt*GamePace.rate*(fast?4:1);
+        while(accumulator>=E.STEP&&state.phase==='moving'){E.tick(state);accumulator-=E.STEP;}
+      } else accumulator=0;
+      if(effects.length){
+        for(const e of effects)e.age+=dt;
+        effects=effects.filter(e=>e.age<e.duration);
+      }
+    }
+    if(!stroke&&state.events.length){
+      for(const event of state.events){
+        if(event.type==='settled') {
+          fast=false;setTip();showOutcome=true;
+          if(state.shots===1&&!(PaperTrial.active&&state.mode==='solo')) power=.5;
+          run=state.lastPots.length&&!event.scratch?run+1:0;
+          longest=Math.max(longest,run);
+          sync();
+        } else if(event.type==='pocket') {
+          effects.push({...event,age:0,duration:reduceMotion.matches ? .14 : .66});
+          tone('pocket',.55);sync();
+        } else {
+          if(!reduceMotion.matches&&event.strength>.29&&event.x&&effects.length<10)
+            effects.push({...event,age:0,duration:.19});
+          tone(event.type,event.strength);
+        }
+      }
+      state.events.length=0;
+    }
+    draw();
+    if(!paused&&!$('dialog').open&&(state.phase==='moving'||effects.length)) invalidate();
+  }
+  setupShot();showTip();sync();
 })();

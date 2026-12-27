@@ -11137,3 +11137,228 @@ window.GAME_LIST.push(
 }
 );
 // 第二十辑结束
+
+// 噗通476 · 第二十一辑
+window.GAME_LIST.push(
+{
+  title: "借一笔打魔王",
+  description: "从魔王的攻击、你的盾和剑之间挪一根火柴。先扛住它的招式，再一剑反击。",
+  path: "./games/matchstick-quest/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["回合战术"],
+  cover: "./games/matchstick-quest/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","467"],
+  locales: {
+    "en": {"title":"Borrow a Match","description":"Move one match between the dragon’s attack, your shield and your sword. Survive the blow to strike back."},
+    "ja": {"title":"ひと筆借りて魔王戦","description":"魔王の攻撃、盾、剣の数字の間でマッチを一本移そう。攻撃をしのいだら反撃だ。"},
+    "ko": {"title":"성냥 한 개로 마왕 잡기","description":"마왕의 공격력과 내 방패, 검 사이에서 성냥 한 개를 옮겨요. 공격을 버티면 반격할 수 있어요."},
+    "fr": {"title":"Une allumette contre le dragon","description":"Déplacez une allumette entre la force du dragon, le bouclier et l’épée. Résistez pour riposter."},
+    "de": {"title":"Ein Streichholz gegen den Drachen","description":"Versetze ein Streichholz zwischen Drachenangriff, Schild und Schwert. Halte durch und schlage zurück."},
+    "es": {"title":"Una cerilla contra el dragón","description":"Mueve una cerilla entre el ataque del dragón, tu escudo y tu espada. Resiste y contraataca."},
+    "pt-BR": {"title":"Um fósforo contra o dragão","description":"Mova um fósforo entre o ataque do dragão, o escudo e a espada. Resista ao golpe e revide."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "炮台骑错了",
+  description: "把炮架在敌方甲虫背上，它只朝后开火。趁两只虫在弯道并肩时换乘，别让旧坐骑撞破城门。",
+  path: "./games/beetle-rider/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["塔防"],
+  cover: "./games/beetle-rider/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","468"],
+  locales: {
+    "en": {"title":"Beetle Rider","description":"Mount a rear-facing cannon on an enemy beetle. Switch rides on bends and stop your old mount at the gate."},
+    "ja": {"title":"カブトムシ砲台","description":"敵の甲虫に乗せた大砲は後ろにしか撃てない。カーブで並んだら乗り換え、前の相棒が門に突っ込むのを防ごう。"},
+    "ko": {"title":"딱정벌레 대포","description":"적 딱정벌레 등에 올라탄 대포는 뒤로만 쏴요. 굽잇길에서 나란히 달릴 때 갈아타고, 먼저 탄 벌레도 막아 주세요."},
+    "fr": {"title":"Canon à dos de scarabée","description":"Installe ton canon sur un scarabée ennemi. Il tire vers l’arrière. Change de monture dans les virages et protège la porte de l’ancienne."},
+    "de": {"title":"Käferkanone","description":"Deine Kanone auf dem Rücken eines feindlichen Käfers schießt nur nach hinten. Wechsle in Kurven den Käfer und halte den alten vor dem Tor auf."},
+    "es": {"title":"Cañón a lomos de escarabajo","description":"El cañón a lomos de un escarabajo enemigo solo dispara hacia atrás. Cambia de montura en las curvas y evita que la anterior derribe la puerta."},
+    "pt-BR": {"title":"Canhão de besouro","description":"O canhão nas costas de um besouro inimigo só dispara para trás. Troque de montaria nas curvas e impeça a antiga de derrubar o portão."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "球拍长歪了",
+  description: "接住掉下的斜砖，让球换个角度弹向金砖。也可以瞄准后把砖甩出去，换回灵活的短拍。",
+  path: "./games/crooked-paddle/index.html",
+  compositeScore: 96.3,
+  category: "动作",
+  genres: ["瞄准弹射","反应挑战"],
+  cover: "./games/crooked-paddle/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","469"],
+  locales: {
+    "en": {"title":"Crooked Paddle","description":"Catch wedges to bounce the ball toward gold bricks. Aim and fling a wedge to get your nimble short paddle back."},
+    "ja": {"title":"へんてこラケット","description":"落ちてくる斜めのブロックを受け止めて金色のブロックを狙おう。ブロックを投げればラケットが短くなって小回りが利くよ。"},
+    "ko": {"title":"삐뚤빼뚤 라켓","description":"떨어지는 빗면 벽돌을 받아 공을 황금 벽돌로 튕겨요. 벽돌을 조준해 던지면 짧고 날쌘 라켓으로 돌아와요."},
+    "fr": {"title":"Raquette de travers","description":"Rattrape des briques en pente pour renvoyer la balle vers l’or. Vise et lance une brique pour alléger ta raquette."},
+    "de": {"title":"Schiefer Schläger","description":"Fange Keile, um den Ball zu Goldsteinen zu lenken. Ziele und wirf einen Keil ab, dann ist dein Schläger wieder wendig."},
+    "es": {"title":"Raqueta torcida","description":"Atrapa las cuñas para desviar la pelota hacia los ladrillos dorados. Apunta y lanza una cuña para recuperar la agilidad de tu raqueta."},
+    "pt-BR": {"title":"Raquete torta","description":"Pegue as rampas para rebater a bola em direção aos tijolos de ouro. Mire e arremesse uma rampa para recuperar a agilidade da raquete."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "哪把椅子在撒谎",
+  description: "只换一次座，让每种猜想都得到不同的回答，找出栗子和说反话的椅子。",
+  path: "./games/lying-chair/index.html",
+  compositeScore: 96.8,
+  category: "解谜",
+  genres: ["侦探推理","数字逻辑"],
+  cover: "./games/lying-chair/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","470"],
+  locales: {
+    "en": {"title":"The Lying Chair","description":"Swap two animals so each theory gives a different answer. Find the chestnut and the lying chair."},
+    "ja": {"title":"うそつきの椅子はどれ？","description":"席替えは一度だけ。どの仮説でも答えが違うように動物を入れ替え、栗とうそつきの椅子を見つけよう。"},
+    "ko": {"title":"거짓말하는 의자","description":"누구를 바꾸면 모든 가설의 대답이 달라질까요? 한 번의 자리 바꾸기로 밤과 거짓말하는 의자를 찾아요."},
+    "fr": {"title":"La chaise qui ment","description":"Échange deux animaux pour obtenir une réponse différente par hypothèse. Retrouve la châtaigne et la chaise qui ment."},
+    "de": {"title":"Welcher Stuhl lügt?","description":"Tausche zwei Tiere, damit jede Vermutung andere Antworten ergibt. Finde die Kastanie und den Lügenstuhl."},
+    "es": {"title":"¿Qué silla miente?","description":"Intercambia dos animales para que cada hipótesis dé respuestas distintas. Encuentra la castaña y la silla que miente."},
+    "pt-BR": {"title":"Qual cadeira mente?","description":"Troque dois bichos de lugar para que as respostas distingam cada hipótese. Ache a castanha e a cadeira mentirosa."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "打出去的牌成精了",
+  description: "牌面出招，牌背变成下一波怪物。把爆栗排在铁甲前，一颗石子就能清场。",
+  path: "./games/rogue-backs/index.html",
+  compositeScore: 96.8,
+  category: "策略",
+  genres: ["回合战术","卡牌构筑"],
+  cover: "./games/rogue-backs/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","471"],
+  locales: {
+    "en": {"title":"The Cards Bite Back","description":"Play the front, fight the back next wave. Line up a bursting nut before an armored foe to clear both with one pebble."},
+    "ja": {"title":"出した札が敵になる","description":"表の技を使うと裏の敵が次の波に登場。爆発栗を鎧の前に並べて、小石で一掃しよう。"},
+    "ko": {"title":"카드가 적이 됐다","description":"앞면은 기술, 뒷면은 다음 적이에요. 갑옷 앞에 폭발 밤을 세우고 돌멩이로 둘 다 쓰러뜨려요."},
+    "fr": {"title":"Les cartes ripostent","description":"Jouez le recto et affrontez le verso à la manche suivante. Une châtaigne explosive devant une armure et un caillou suffit !"},
+    "de": {"title":"Karten schlagen zurück","description":"Spiele die Vorderseite und bekämpfe danach die Rückseite. Vor einem Panzer reicht eine explosive Kastanie für einen Doppeltreffer."},
+    "es": {"title":"Las cartas contraatacan","description":"Juega el anverso y enfréntate al reverso en la siguiente ronda. Una castaña explosiva delante de una armadura y basta una piedra."},
+    "pt-BR": {"title":"As cartas revidam","description":"Jogue a frente e enfrente o verso na próxima onda. Ponha uma castanha explosiva antes da armadura e vença com uma pedrinha."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "跟青蛙借一跳",
+  description: "揭下青蛙的跳跃轨迹，贴给木筏载小兔过河，也能让石子跃起敲铃。",
+  path: "./games/borrow-a-hop/index.html",
+  compositeScore: 95.0,
+  category: "解谜",
+  genres: ["物理机关","冒险探索"],
+  cover: "./games/borrow-a-hop/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","472"],
+  locales: {
+    "en": {"title":"Borrow a Hop","description":"Peel off a frog’s leap and give it to a raft to carry Bunny across, or send a pebble up to ring a bell."},
+    "ja": {"title":"カエルにジャンプを借りよう","description":"カエルのジャンプをはがし、いかだに貼ってウサギを運ぼう。石に貼れば鐘が鳴るよ。"},
+    "ko": {"title":"개구리에게 점프를 빌려요","description":"개구리의 점프를 떼어 뗏목에 붙여 토끼를 건네거나 돌을 튀겨 종을 울리세요."},
+    "fr": {"title":"Emprunte un bond","description":"Collez le saut de la grenouille sur un radeau pour transporter Lapin ou sur un caillou pour sonner la cloche."},
+    "de": {"title":"Ein Sprung auf Leihbasis","description":"Leihe dir den Sprung des Froschs. Lass ein Floß den Hasen übersetzen oder einen Stein die Glocke läuten."},
+    "es": {"title":"Un salto prestado","description":"Presta el salto de la rana a una balsa para cruzar con Conejo o a una piedra para tocar la campana."},
+    "pt-BR": {"title":"Um salto emprestado","description":"Empreste o salto do sapo à jangada para levar o coelho ao outro lado ou a uma pedra para tocar o sino."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "这块地往右掉",
+  description: "翻转重力贴，让水果横着落，离开贴纸就往下掉。把每颗果子都送进自己的篮子。",
+  path: "./games/sideways-orchard/index.html",
+  compositeScore: 95.0,
+  category: "解谜",
+  genres: ["物理机关","连线铺路"],
+  cover: "./games/sideways-orchard/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","473"],
+  locales: {
+    "en": {"title":"Sideways Orchard","description":"Flip gravity strips to send fruit sideways. It drops again at the edge. Land every fruit in its basket."},
+    "ja": {"title":"横に落ちる果樹園","description":"重力シールで果物を横に落とそう。端を越えたらまた下へ。全部の果物をおそろいのかごに届けよう。"},
+    "ko": {"title":"옆으로 떨어지는 과수원","description":"중력 스티커로 과일을 옆으로 보내요. 끝에서 다시 아래로 떨어지는 과일을 알맞은 바구니에 담아요."},
+    "fr": {"title":"Le verger de travers","description":"Oriente les bandes de gravité pour dévier les fruits. Au bord, ils retombent. À chacun son panier !"},
+    "de": {"title":"Obst fällt seitwärts","description":"Wende die Streifen, damit Obst seitwärts fällt. Am Rand geht es wieder abwärts. Triff jeden Korb!"},
+    "es": {"title":"El huerto de lado","description":"Gira las tiras de gravedad. La fruta cae de lado y vuelve a bajar al salir. Lleva cada fruta a su cesta."},
+    "pt-BR": {"title":"Pomar de lado","description":"Vire as faixas de gravidade. As frutas caem de lado e voltam a descer ao sair. Acerte cada cesta."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "夹走它的下一招",
+  description: "夹走相邻两招，剩下的全归怪物。双方从左到右同时出招，算准盾牌该挡哪一拍。",
+  path: "./games/claw-duel/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["回合战术","数字逻辑"],
+  cover: "./games/claw-duel/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","474"],
+  locales: {
+    "en": {"title":"Claw Duel","description":"Grab two adjacent moves and leave the rest to the monster. Both sides act left to right, one beat at a time."},
+    "ja": {"title":"はさんで次の一手","description":"隣り合う技を二つはさみ、残りは魔物に。左から同時に技を出すので、盾のタイミングが勝負。"},
+    "ko": {"title":"다음 수를 집어라","description":"이웃한 기술 두 개를 집고 나머지는 괴물에게 줘요. 왼쪽부터 동시에 쓰니 방패 타이밍을 잘 맞춰요."},
+    "fr": {"title":"La pince du duel","description":"Saisis deux coups voisins et laisse le reste au monstre. Les deux camps jouent en même temps, de gauche à droite."},
+    "de": {"title":"Greifduell","description":"Greife zwei benachbarte Züge. Die übrigen bekommt das Monster. Beide spielen gleichzeitig von links nach rechts."},
+    "es": {"title":"Duelo de pinzas","description":"Toma dos movimientos contiguos y deja el resto al monstruo. Ambos juegan a la vez de izquierda a derecha."},
+    "pt-BR": {"title":"Duelo de garras","description":"Pegue dois golpes vizinhos e deixe o resto para o monstro. Os dois agem ao mesmo tempo, da esquerda para a direita."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "拆我家，砸你家",
+  description: "从自己的城堡抽砖投向对面。打落王冠前，先看脚下还剩几根支柱。",
+  path: "./games/castle-sling/index.html",
+  compositeScore: 96.8,
+  category: "动作",
+  genres: ["瞄准弹射","双人同屏","回合战术"],
+  cover: "./games/castle-sling/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476","475"],
+  locales: {
+    "en": {"title":"Castle Sling","description":"Pull a brick from your own castle and hurl it at the other crown. Check your supports before you throw."},
+    "ja": {"title":"自分の城から一投！","description":"自分の城からレンガを抜いて相手の王冠を落とそう。投げる前に足元の柱を確認！"},
+    "ko": {"title":"내 성을 빼서 네 성에 쏙","description":"내 성의 벽돌을 빼서 상대 왕관을 떨어뜨리세요. 던지기 전에 내 기둥을 살펴봐요."},
+    "fr": {"title":"Châteaux à la fronde","description":"Retirez une brique de votre château et lancez-la sur la couronne adverse. Vérifiez d’abord vos appuis !"},
+    "de": {"title":"Burgschleuder","description":"Zieh einen Stein aus deiner Burg und wirf ihn gegen die andere Krone. Prüfe vorher die eigenen Stützen."},
+    "es": {"title":"Castillos a pedradas","description":"Saca un ladrillo de tu castillo para derribar la corona rival. Comprueba antes tus propios pilares."},
+    "pt-BR": {"title":"Duelo de castelos","description":"Tire um bloco do seu castelo e derrube a coroa rival. Confira seus pilares antes de lançar."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "拼一场太阳雨",
+  description: "让一滴雨浇花、汇入池塘，借阳光和风回到原来的云里，留住会动的彩虹画。",
+  path: "./games/sunshower-loop/index.html",
+  compositeScore: 95.0,
+  category: "益智",
+  genres: ["物理机关","连线铺路","手工创作"],
+  cover: "./games/sunshower-loop/cover.webp",
+  searchAliases: ["噗通476","噗通 476","Boopland 476","新游第二十一辑","476"],
+  locales: {
+    "en": {"title":"Sunshower Loop","description":"Guide a raindrop through flowers and a pond. Let sun and wind carry it back to its cloud for a living rainbow picture."},
+    "ja": {"title":"天気雨のパズル","description":"一滴の雨で花を潤し、池から太陽と風の力で元の雲へ。動く虹の絵を集めよう。"},
+    "ko": {"title":"여우비 퍼즐","description":"빗방울 하나로 꽃을 적시고 연못에 모아요. 햇살과 바람으로 원래 구름에 돌려보내 무지개 그림을 간직해요."},
+    "fr": {"title":"Une averse au soleil","description":"Guidez une goutte vers les fleurs et l’étang. Soleil et vent la ramènent à son nuage pour un tableau animé."},
+    "de": {"title":"Ein Kreislauf im Sonnenregen","description":"Leite einen Tropfen über Blumen zum Teich. Sonne und Wind tragen ihn zur Wolke zurück. Sammle bewegte Regenbogenbilder."},
+    "es": {"title":"Un ciclo de sol y lluvia","description":"Lleva una gota a las flores y al estanque. El sol y el viento la devolverán a su nube. Guarda un arcoíris animado."},
+    "pt-BR": {"title":"Um ciclo de sol e chuva","description":"Guie uma gota até as flores e a lagoa. Sol e vento levam a gota de volta à nuvem. Guarde um arco-íris animado."}
+  },
+  color: "#fdf2df"
+}
+);
+// 第二十一辑结束
+
+window.GAME_LIST.push({
+  title: "山谷狙击",
+  description: "上下滑动，估算距离，在移动靶穿过准线前松手。",
+  path: "./games/valley-shot/index.html",
+  category: "动作",
+  genres: ["瞄准弹射", "反应挑战"],
+  cover: "./games/valley-shot/cover.webp",
+  color: "#feefd9",
+  searchAliases: ["打靶", "射击", "提前量", "valley shot"],
+  locales: {
+    en: { title: "Valley Shot", description: "Aim up or down and judge the distance. Release before the running target crosses the line." },
+    ja: { title: "谷の狙撃手", description: "上下に狙いを調整して距離を読もう。走る的が縦線に届く前に離して発射。" },
+    ko: { title: "계곡의 명사수", description: "거리를 가늠해 위아래로 조준하세요. 과녁이 세로선에 닿기 전에 손을 떼세요." },
+    fr: { title: "Tir en vallée", description: "Estimez la distance et ajustez la hauteur. Tirez avant que la cible atteigne la ligne." },
+    de: { title: "Talvisier", description: "Schätze die Entfernung und richte das Visier aus. Schieße, bevor das Ziel die Linie erreicht." },
+    es: { title: "Tiro en el valle", description: "Calcula la distancia y ajusta la altura. Dispara antes de que la diana cruce la línea." },
+    "pt-BR": { title: "Tiro no vale", description: "Calcule a distância e ajuste a altura. Atire antes que o alvo cruze a linha." }
+  }
+});
