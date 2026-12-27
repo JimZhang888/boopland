@@ -38,10 +38,23 @@ test('大厅 · 已补评的 396 款采用总分降序，同分保留登记顺�
   }
 });
 
-test('大厅 · 欢迎页和游戏列表加载同一版清单', () => {
-  const source = read('gamelist.js').replace(/\r\n/g, '\n');
+test('大厅 · 推荐页只引用 12 个不同的已登记游戏，每款仍在原榜单中出现一次', () => {
+  const picks = Array.from(window.GAME_PICKS);
+  assert.equal(picks.length, 12);
+  assert.equal(new Set(picks).size, picks.length);
+  for (const id of picks) {
+    const entry = './games/' + id + '/index.html';
+    assert.equal(games.filter(game => game.path === entry).length, 1, id);
+    assert.equal(rows.filter(row => row[3].includes('(.' + entry + ')')).length, 1, id);
+  }
+});
+
+test('大厅 · 欢迎页和游戏列表加载同一版清单和译文', () => {
   const digest = s => require('node:crypto').createHash('sha256').update(s).digest('hex').slice(0, 12);
-  const href = read('games.html').match(/gamelist\.js\?v=([\w-]+)/)[1];
-  assert([digest(source), digest(source.replace(/\n/g, '\r\n'))].includes(href));
-  assert(read('index.html').includes('gamelist.js?v=' + href));
+  for (const file of ['gamelist.js', 'games-i18n.js']) {
+    const source = read(file).replace(/\r\n/g, '\n');
+    const versions = [source, source.replace(/\n/g, '\r\n')].map(s => file + '?v=' + digest(s));
+    const url = versions.find(version => read('games.html').includes(version));
+    assert(url && read('index.html').includes(url), file);
+  }
 });

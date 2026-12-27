@@ -10,6 +10,14 @@
 // 当前排序口径：v1 历史基础分 + 已有偏好扣分 + 30 款低文字、易上手游戏偏好加 3 分；九维 v2.2 仍待完成。
 // 基础分、扣分、加分与当前榜单分见 docs/game-ratings.md；compositeScore 已含全部调整，勿重复加减。
 // locales 按全局语言提供 title、description；缺少翻译时回退到基础字段。
+
+// 推荐页（第 0 页）：按展示顺序填写 12 个游戏目录名。原游戏仍参加完整大厅的排序和分页。
+window.GAME_PICKS = Object.freeze([
+  'cat-merge', 'pocket-vortex', 'pocket-traffic', 'paper-lace',
+  'pipe-workshop', 'desk-curling', 'cat-sokoban', 'hamster-cheeks',
+  'paper-bridge', 'curve-kick', 'marble-works', 'paper-wardrobe'
+]);
+
 window.GAME_LIST = [
   {
     title: "苔光山谷",

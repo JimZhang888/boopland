@@ -84,6 +84,7 @@ async function main() {
     await c.val('BooplandI18n.setLanguage("de")'); assert.equal((await save()).replay, 'R'); await c.size(390,844); assert.equal((await save()).replay, 'R');
     await c.val('BooplandI18n.setLanguage("zh-CN")'); result.checks.push('Adjacent-tile mouse input and in-place language / orientation changes preserve progress');
     await require('./walking-browser.cjs')({ c, save, choose, url, result });
+    await require('./studio-browser.cjs')({ c, save, choose, url, result, shot });
     await choose(23);
     for (const [w, h] of [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]]) {
       await c.size(w, h); await layout('zh-CN'); if (w === 390) await shot('phone'); if (w === 568) await shot('landscape');

@@ -35,10 +35,20 @@
     return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / 86400000;
   };
   const dateName = day => new Date(day * 86400000).toISOString().slice(0,10);
-  const roomName = () => story() ? t('level' + (current+1)) : map().day != null ? t('daily') : t('editor');
+  const title = (i,old=classic) => t((!old && i>=2 && i<=5 ? 'name' : 'level')+(i+1));
+  const roomName = () => story() ? title(current) : map().day != null ? t('daily') : t('editor');
   const pattern = E.pattern;
   const template = '     ' + '     ' + ' @$ .' + '     ' + '     ';
-  let clue = null;
+  let clue = null, classic = false, browsingClassic = false, poseTimer;
+  const roomSet = old => old ? source.original : source;
+  function switchBook(old) {
+    if (old === classic) return;
+    classic = old;
+    roomSet(old).forEach((m,i) => {
+      if (maps[i] !== m) { maps[i] = m; levels[i] = E.parse(m.rows); }
+    });
+  }
+  const isNew = i => !classic && source.original[i] !== source[i];
   let draft = template, brush = '#', draftUndo = [], editorMessage = '', guide = '', review, suspended, memoryOnly = false;
   const runs = {};
   let rival=null, incoming='';
@@ -57,11 +67,16 @@
     if (typeof saved.draft === 'string' && pattern.test(saved.draft)) draft = saved.draft;
     const validIndex = i => Number.isInteger(i) && i >= 0 && i < total;
     current = validIndex(saved.level) ? saved.level : 0;
+    // An unfinished pre-update room must replay against its original geometry.
+    const active = saved.level === total ? saved.suspended : saved;
+    const resumeOld = saved.classic === undefined && active?.replay && validIndex(active.level)
+      && source.original[active.level] !== source[active.level];
+    switchBook(saved.classic === true || !!resumeOld);
     if (validIndex(saved.suspended?.level)) {
       const {level,replay} = saved.suspended;
       suspended = {level, replay: E.serialize(E.replay(levels[level],replay))};
     }
-    const known = maps.slice();
+    const known = [...new Set([...source,...source.original])];
     for (let i=0; i<7; i++) known.push(daily(today()-i));
     if (saved.level === total) {
       if (Number.isInteger(saved.day) && Math.abs(saved.day) < 1000000) extra(daily(saved.day));
@@ -92,7 +107,7 @@
 
   function saveProgress() {
     try {
-      (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({ version: 1, level: current, records, runs,
+      (window.BooplandFeed?.storage ?? localStorage).setItem(storageKey, JSON.stringify({ version: 1, level: current, classic, records, runs,
         replay: E.serialize(state), draft, day:map().day, custom:map().text, target:rival?.id===map().id?rival.pushes:null, suspended }));
       memoryOnly = false;
     } catch { memoryOnly = true; }
@@ -105,6 +120,7 @@
   }
 
   function rule() {
+    if (state.level.portals.size) return 'fishRule';
     if (state.level.ice.size && state.level.arrows.size) return 'bothRule';
     if (state.level.ice.size) return map().chapter === 9 ? 'brakeRule' : 'iceRule';
     if (state.level.arrows.size) return 'arrowRule';
@@ -131,20 +147,14 @@
     const level = state.level;
     const width = level.width * 64, height = level.height * 64;
     document.body.dataset.theme = themes[maps[current].chapter];
-    board.setAttribute('viewBox', `-3 -3 ${width + 6} ${height + 6}`);
+    board.setAttribute('viewBox', `40 -17 ${width - 80} ${height - 18}`);
     board.innerHTML = window.CatSokobanArt;
     const terrain = svg('g', { 'aria-hidden': 'true' });
-    terrain.append(
-      svg('rect', { x: 1, y: 2, width: width - 2, height: height - 3, rx: 8, fill: '#c9ae86', stroke: '#88785f', 'stroke-width': 1.8 }),
-      svg('rect', { x: 6, y: 7, width: width - 12, height: height - 16, rx: 4, fill: 'url(#wallpaper)', stroke: '#a29073' }),
-      svg('rect', { x: 7, y: height - 59, width: width - 14, height: 49, fill: 'url(#wood-trim)', stroke: '#a98b69' }),
-      svg('path', { d: `M8 ${height - 55}h${width - 16}m-${width - 16} 39h${width - 16}`, fill: 'none', stroke: '#fff2d5', opacity: .65 }),
-      svg('rect', { x: 60, y: 60, width: width - 120, height: height - 120, rx: 2, fill: 'var(--wall)', stroke: '#9a8667', 'stroke-width': 1.4 })
-    );
+    terrain.innerHTML = window.CatRoom(width,height,document.body.dataset.theme);
     for (let y = 0; y < level.height; y++) for (let x = 0; x < level.width; x++) {
       const cell = y * level.width + x;
       if (level.floors.has(cell)) {
-        terrain.append(svg('rect', { x: x * 64, y: y * 64, width: 64, height: 64, fill: 'url(#floor)' }));
+        if (level.portals.has(cell)) terrain.append(svg('use',{href:'#fish-art',class:'fish-tile', x:x*64, y:y*64, width:64,height:64}));
         if (level.ice.has(cell)) terrain.append(svg('use', {href:'#ice-art', x:x*64, y:y*64, width:64, height:64}));
         if (level.arrows.has(cell)) {
           const a = Object.keys(E.DIRECTIONS).indexOf(level.arrows.get(cell))*90;
@@ -153,31 +163,29 @@
         }
         if (level.goals.has(cell)) terrain.append(svg('use', { href: '#goal-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
         if (level.tunnels.has(cell)) terrain.append(svg('use', { href: '#tunnel-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
-        if (level.bells.has(cell)) terrain.append(svg('use', { class: 'bell-tile', href: '#bell-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
+        if (level.bells.has(cell)) terrain.append(svg('use', { class: 'bell-tile', href: '#bell-art', x: x * 64 + 5, y: y * 64 + 5, width: 54, height: 54 }));
         if (level.gates.has(cell)) terrain.append(svg('use', { class: 'gate-tile', href: '#gate-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
       } else if (x > 0 && y > 0 && x < level.width - 1 && y < level.height - 1) {
-        terrain.append(svg('use', { href: (x + y) % 3 === 0 ? '#books-art' : '#wall-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
-        if ((x + y) % 4 === 1) terrain.append(svg('use', { href: '#plant-art', x: x * 64 + 9, y: y * 64 - 3, width: 48, height: 48 }));
+        const type = (x + y + Math.floor(x/3) + map().chapter) % 3 === 0 ? 'books' : 'wall';
+        terrain.append(svg('rect',{x:x*64,y:y*64,width:64,height:64,fill:'var(--wall)'}),
+          svg('use', { href: '#'+type+'-art', x: x * 64 - 1, y: y * 64 - 2, width: 66, height: 66 }));
       }
     }
-    terrain.append(
-      svg('rect', { x: 64, y: 64, width: width - 128, height: height - 128, fill: 'none', stroke: '#9d8a6b', 'stroke-width': 1.5 }),
-      svg('use', { href: '#clock-art', x: width / 2 - 108, y: 10, width: 34, height: 34 }),
-      svg('use', { href: '#window-art', x: width / 2 - 45, y: 1, width: 90, height: 62 }),
-      svg('use', { href: '#plant-art', x: 5, y: height - 65, width: 61, height: 61 }),
-      svg('use', { href: '#books-art', x: width - 60, y: height - 61, width: 53, height: 53 })
-    );
     board.append(terrain);
+    board.append(svg('g', { id:'trail', 'aria-hidden':'true' }));
     board.append(svg('g', { id: 'footprint', class: 'footprint', 'aria-hidden': 'true' }, [svg('use', { href: '#paw-art', x: 18, y: 18, width: 28, height: 28, color: '#9c967e' })]));
     crates = state.boxes.map(cell => {
       const mark = svg('g', { class: 'check' }, [
         svg('circle', { cx: 49, cy: 48, r: 10.5, fill: '#516f53', stroke: '#fff5d9', 'stroke-width': 1.8 }),
         svg('path', { d: 'M43.5 48l4 4 7-8', stroke: '#fff9e4', fill: 'none', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
       ]);
-      const crate = svg('g', { class: 'actor crate', 'aria-hidden': 'true' }, [use('crate-art'), mark]);
+      const crate = svg('g', { class: 'actor crate', 'aria-hidden': 'true' }, [svg('ellipse',{cx:32,cy:56,rx:27,ry:5,fill:'#7d4d28',opacity:.23}),use('crate-art'), mark,
+        svg('g',{class:'cargo-tag'},[svg('use',{href:'#fish-art',x:40,y:39,width:24,height:24})]),
+        svg('path',{class:'spark',d:'M10 9l-2 -4m6 5l2 -6M52 11l5 -4M53 16h6M7 47l-5 3M55 49l5 4',stroke:'#fff4b9','stroke-linecap':'round','stroke-width':3})]);
       position(crate, cell); board.append(crate); return crate;
     });
-    cat = svg('g', { class: 'actor cat', 'data-facing': 'down', 'aria-hidden': 'true' }, [svg('g', { class: 'cat-face' }, [use('cat-art')])]);
+    cat = svg('g', { class: 'actor cat', 'data-facing': state.history.at(-1)?.direction || (current === 0 ? 'right' : 'down'), 'aria-hidden': 'true' });
+    cat.innerHTML = window.Kitten.actor;
     position(cat, state.player); board.append(cat);
     board.append(svg('g', {id:'signals','aria-hidden':'true'}));
     update();
@@ -185,7 +193,7 @@
 
   function update() {
     const placed = E.placed(state), best = records[maps[current].id];
-    $('chapter').textContent = story() ? `${t('chapter' + map().chapter)} · ${String(current+1).padStart(2,'0')} / ${total}`
+    $('chapter').textContent = story() ? `${classic ? t('classic')+' · ' : ''}${t('chapter' + map().chapter)}  ·  ${String(current+1).padStart(2,'0')} / ${total}`
       : map().day != null ? dateName(map().day) : '5 × 5';
     $('level-name').textContent = roomName();
     $('offline').hidden = !memoryOnly;
@@ -198,15 +206,9 @@
     $('placed').textContent = `${placed} / ${state.boxes.length}`;
     $('best').textContent = best ? t('bestValue',best) + ' · ' + t('pushes') + ' ' + best.bestPushes : '—';
     $('challenge').textContent = t('par', { count: maps[current].par });
-    $('medals').textContent = '✿'.repeat(recordRank(current)) + '·'.repeat(3 - recordRank(current));
+    $('medals').textContent = '✿'.repeat(recordRank(current)) + '❀'.repeat(3 - recordRank(current));
     if(rival?.id===map().id)$('challenge').textContent+=' · ⚑ '+rival.pushes;
     $('challenge').parentElement.setAttribute('aria-label', t('medalLabel', { count: recordRank(current), par: maps[current].par }));
-    const stampKey = [map().chapter,completed(),i18n.language].join(':');
-    if ($('chapter-stamps').dataset.key !== stampKey) {
-      $('chapter-stamps').dataset.key = stampKey;
-      drawStamps();
-    }
-    $('progress').textContent = t('progress', {count: completed(), total});
     $('undo').disabled = state.history.length === 0;
     $('restart').disabled = state.moves === 0;
     $('next').hidden = !state.won;
@@ -226,7 +228,10 @@
     }
     if (guide) drawGuide(signals);
     const hint = clue ? t('remaining',{count:clue.pushes}) : guide ? t('follow') + ' ' + [...guide].map(c => symbols[c]).join(' ') : '';
-    $('status').textContent = hint || t(state.won ? 'solved' : risks.length ? 'risk' : statusKey === 'ready' ? rule() : statusKey);
+    const msg = state.won ? 'solved' : risks.length ? 'risk' : statusKey === 'ready' ? rule() : statusKey;
+    const icon = {fishRule:'fish', transferred:'fish', exitFull:'fish', bellRule:'bell', gateOpened:'bell', tunnelRule:'tunnel', iceRule:'ice', brakeRule:'ice', bothRule:'ice', arrowRule:'arrow', risk:'warning', stuck:'warning', blocked:'warning'};
+    $('status-icon').setAttribute('href','#'+(hint?'crate':icon[msg] || 'goal')+'-art');
+    $('status').textContent = hint || t(msg);
     $('status').parentElement.classList.toggle('warning', !guide && !clue && !state.won && (statusKey === 'stuck' || risks.length > 0));
     board.setAttribute('aria-label', t('boardLabel', { level: story() ? current + 1 : roomName(), row: Math.floor(state.player / state.level.width) + 1, col: state.player % state.level.width + 1, placed, total: state.boxes.length }));
     board.dataset.won = String(state.won);
@@ -235,6 +240,7 @@
     state.boxes.forEach((cell, index) => {
       position(crates[index], cell);
       crates[index].classList.toggle('is-placed', state.level.goals.has(cell));
+      crates[index].classList.toggle('on-fish', state.level.portals.has(cell));
     });
   }
 
@@ -246,7 +252,11 @@
       pos = E.neighbor(state.level,pos,names[c]);
       line.push(point(pos));
     }
-    const d = names[guide.at(-1)], target = E.landing(state,pos,d);
+    const d = names[guide.at(-1)], target = E.entry(state,pos,d);
+    if (state.level.portals.has(target)) {
+      const [cx,cy]=point(state.level.portals.get(target));
+      layer.append(svg('circle',{cx,cy,r:30,fill:'none',stroke:'#7049a4','stroke-width':3,'stroke-dasharray':'4 4'}));
+    }
     line.push(point(target));
     layer.append(svg('polyline',{points:line.join(' '),stroke:'#517854',fill:'none','stroke-width':4,
       'stroke-dasharray':'3 8','stroke-linecap':'round'}));
@@ -256,21 +266,30 @@
       fill:'none',stroke:'#fffce8','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
   }
 
-  function drawStamps() {
-    const stamps = $('chapter-stamps'); stamps.replaceChildren();
-    for (let chapter = 0; chapter < chapters; chapter++) {
-      const count = maps.filter((map, index) => map.chapter === chapter && records[map.id]).length;
-      const stamp = node('button', 'chapter-stamp' + (count === 6 ? ' earned' : '') + (chapter === maps[current].chapter ? ' active' : ''));
-      stamp.type = 'button'; stamp.dataset.chapter = chapter;
-      stamp.setAttribute('aria-label', `${t('chapter' + chapter)} · ${count} / 6`);
-      stamp.title = t('chapter' + chapter);
-      stamp.append(svg('svg', { viewBox: '0 0 64 64', 'aria-hidden': 'true' }, [use(icons[chapter]+'-art')]), node('small', '', `${count} / 6`));
-      stamps.append(stamp);
-    }
+  function resetPose() {
+    clearTimeout(poseTimer);
+    cat.classList.remove('walking','pushing','bump');
+  }
+
+  // Teleport in two pieces, never drag the box through intervening walls.
+  function transfer(crate, from, via, to) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const at = (p,scale) => {
+      const x=p % state.level.width*64, y=Math.floor(p/state.level.width)*64;
+      return `translate(${x+32}px,${y+32}px) scale(${scale}) translate(-32px,-32px)`;
+    };
+    crate.animate([
+      {transform:at(from,1)},
+      {transform:at(via,.94),offset:.38},
+      {transform:at(via,.1),opacity:0,offset:.56},
+      {transform:at(to,.1),opacity:0,offset:.57},
+      {transform:at(to,1.09),opacity:1,offset:.9},
+      {transform:at(to,1)}
+    ],{duration:360,easing:'ease-out'});
   }
 
   function loadLevel(index, route = '') {
-    stopWalking();
+    stopWalking(); clearTimeout(poseTimer);
     clearTimeout(winTimer); pointer = null; newBest = false;
     current = index; guide = ''; clue = null;
     if (story()) suspended = undefined;
@@ -293,6 +312,7 @@
 
   function stopWalking() {
     clearTimeout(walkTimer); walkTimer = 0; walkQueue = [];
+    $('trail')?.replaceChildren();
   }
 
   function walkTo(cell) {
@@ -306,6 +326,16 @@
     function step() {
       const direction = walkQueue.shift();
       if (!direction || !move(direction, true) || state.won || !walkQueue.length) { stopWalking(); return; }
+      const trail = $('trail');
+      trail.replaceChildren();
+      let p = state.player;
+      for (const d of walkQueue) {
+        p = E.neighbor(state.level,p,d);
+        const dot = svg('g', {}, [svg('circle', {
+          cx:32,cy:32,r:p===cell?8:3.7,stroke:'#fff8d9','stroke-width':1.8,fill:'#658053',opacity:.8
+        })]);
+        position(dot,p); trail.append(dot);
+      }
       walkTimer = setTimeout(step, 140);
     }
     step();
@@ -316,28 +346,36 @@
     if (dialog.open || document.hidden || state.won) return false;
     // Never turn an automatic walking step into an unintended push.
     if (automatic && state.boxes.includes(E.neighbor(state.level, state.player, direction))) return false;
+    resetPose();
     cat.dataset.facing = direction;
+    cat.dataset.lead = state.moves % 2 ? 'b' : 'a';
     const previousCell = state.player;
     const result = E.move(state, direction);
     if (!result.moved) {
-      statusKey = E.deadlocked(state) ? 'stuck' : 'blocked';
-      cat.classList.remove('bump');
+      const box = E.neighbor(state.level,state.player,direction);
+      const pad = E.neighbor(state.level,box,direction);
+      const occupied = state.boxes.includes(box) && state.boxes.includes(state.level.portals.get(pad));
+      statusKey = E.deadlocked(state) ? 'stuck' : occupied ? 'exitFull' : 'blocked';
       // Restart the short blocked-move feedback without animating the whole board.
       void cat.getBoundingClientRect(); cat.classList.add('bump');
       update(); return false;
     }
-    statusKey = E.deadlocked(state) ? 'stuck' : result.opened ? 'gateOpened' : 'ready';
+    statusKey = E.deadlocked(state) ? 'stuck' : result.opened ? 'gateOpened' : result.teleported ? 'transferred' : 'ready';
     if (result.pushed) clue = null;
     guide = guide[0] === E.LETTERS[direction] ? guide.slice(1) : '';
     cat.classList.toggle('pushing', result.pushed);
     if (result.pushed) {
-      const delta = Math.abs(state.boxes[result.box] - state.player);
+      const crate = crates[result.box];
+      crate.getAnimations().forEach(a=>a.cancel());
+      const delta = Math.abs(result.via - state.player);
       const cells = delta >= state.level.width ? delta / state.level.width : delta;
-      crates[result.box].style.transitionDuration = matchMedia('(prefers-reduced-motion:reduce)').matches ? '' : Math.min(.36, .105 * cells)+'s';
+      crate.style.transitionDuration = result.teleported ? '0s' : Math.min(.38, .17 + .065*(cells-1))+'s';
     }
     const footprint = $('footprint'); position(footprint, previousCell);
+    footprint.firstChild.setAttribute('transform',`rotate(${Object.keys(E.DIRECTIONS).indexOf(direction)*90} 32 32)`);
     footprint.classList.remove('fading'); void footprint.getBoundingClientRect(); footprint.classList.add('fading');
     cat.classList.remove('bump', 'walking'); void cat.getBoundingClientRect(); cat.classList.add('walking');
+    poseTimer = setTimeout(resetPose, result.pushed ? 242 : 185);
     if (result.pushed) { crates[result.box].classList.remove('settled'); void crates[result.box].getBoundingClientRect(); if (result.placed) crates[result.box].classList.add('settled'); }
     if (state.won) {
       rememberWin();
@@ -345,7 +383,9 @@
       clearTimeout(winTimer);
       winTimer = setTimeout(() => { if (state === completedState && state.won && !dialog.open && !document.hidden) openDialog('win'); }, 520);
     }
-    update(); saveProgress(); return true;
+    update();
+    if (result.teleported) transfer(crates[result.box],state.player,result.via,state.boxes[result.box]);
+    saveProgress(); return true;
   }
 
   function undo() {
@@ -353,6 +393,9 @@
     clearTimeout(winTimer);
     guide = ''; clue = null;
     if (!E.undo(state)) return;
+    resetPose();
+    cat.dataset.facing = state.history.at(-1)?.direction || (current === 0 ? 'right' : 'down');
+    crates.forEach(c=>{ c.getAnimations().forEach(a=>a.cancel()); c.classList.remove('settled'); c.style.transitionDuration='0s'; });
     statusKey = E.deadlocked(state) ? 'stuck' : 'undone'; newBest = false;
     update(); saveProgress();
   }
@@ -412,9 +455,10 @@
       scene.dataset.open=snapshot.gateOpen;
       const actor=scene.querySelector('.cat');
       position(actor,snapshot.player);
-      actor.dataset.facing=names[route[n-1]] || 'down';
+      actor.classList.remove('walking','pushing','bump');
+      actor.dataset.facing=names[route[n-1]] || (current === 0 ? 'right' : 'down');
       scene.querySelectorAll('.crate').forEach((c,i)=>{
-        position(c,snapshot.boxes[i]); c.classList.toggle('is-placed',state.level.goals.has(snapshot.boxes[i]));
+        position(c,snapshot.boxes[i]); c.classList.toggle('on-fish',state.level.portals.has(snapshot.boxes[i])); c.classList.toggle('is-placed',state.level.goals.has(snapshot.boxes[i]));
       });
       caption.textContent=t('moves')+' '+n+' / '+route.length+'  ·  '+t('pushes')+' '+snapshot.pushes+'   '+(symbols[route[n]]||'✓');
       buttons.forEach((b,i)=>b.disabled=i<2?!n:n===route.length);
@@ -427,12 +471,13 @@
     $('dialog-title').textContent=t('hintTitle');
     content.append(node('p','hint-room',roomName()));
     const keys=[];
+    if (state.level.portals.size) keys.push('fishHelp');
     if (state.level.ice.size) keys.push('iceRule','brakeRule');
     if (state.level.arrows.size) keys.push('arrowRule');
     if (state.level.tunnels.size) keys.push('tunnelRule');
     if (state.level.gates.size) keys.push('bellHelp');
     content.append(node('p','hint-note',t(!story() ? keys.shift() || 'helpPush' :
-      current<24 ? 'hint'+(current+1) : 'strategy'+map().chapter)));
+      isNew(current) && current<24 ? 'studio'+(current+1) : 'hint'+(current+1))));
     for (const key of keys) content.append(node('p','dialog-copy',t(key)));
     const actions=node('div','dialog-actions');
     if (!state.won) actions.append(action('showBox','showBox'),action('step','step',true));
@@ -475,7 +520,7 @@
     content.append(list,action('chooseLevel','levels'));
   }
 
-  const brushes = { '@':'cat', '$':'crate', '.':'goal', '#':'wall', ' ':'erase', '~':'ice', 'o':'tunnel', '!':'bell', '=':'gate', '^':'up', '>':'right','v':'down','<':'left' };
+  const brushes = { '@':'cat', '$':'crate', '.':'goal', '#':'wall', ' ':'erase', '~':'ice', 'o':'tunnel', 'f':'fish', '!':'bell', '=':'gate', '^':'up', '>':'right','v':'down','<':'left' };
   function paint(tile) {
     const art=svg('svg',{viewBox:'0 0 64 64','aria-hidden':'true'});
     if ('*+'.includes(tile)) art.append(use('goal-art'));
@@ -551,6 +596,8 @@
     draft=a.join(''); editorMessage=''; saveProgress(); renderDialog();
   }
   function testDraft() {
+    const pads = draft.split('f').length-1;
+    if (pads && pads !== 2) { editorMessage='pairError'; renderDialog(); return; }
     const m=custom(draft);
     if (m?.par) {rival=null;visit(m);}
     else { editorMessage=m?.error || 'invalid'; renderDialog(); content.querySelector('.edit-note').scrollIntoView({block:'nearest'}); }
@@ -584,7 +631,7 @@
       ]);
       content.append(sketch, node('p', 'dialog-copy', t('helpGoal')));
       const list = node('ol', 'help-list');
-      ['helpMove', 'helpPush', 'tunnelRule', 'bellHelp','iceRule','arrowRule','risk','reviewHelp','helpUndo','medalHelp'].forEach(key => list.append(node('li', '', t(key))));
+      ['helpMove', 'helpPush', 'tunnelRule', 'bellHelp','fishHelp','iceRule','arrowRule','risk','reviewHelp','helpUndo','medalHelp'].forEach(key => list.append(node('li', '', t(key))));
       content.append(list, node('p', 'dialog-copy', t('helpSave')));
       const actions = node('div', 'dialog-actions'); actions.append(action('gotIt', 'close', true)); content.append(actions);
     } else if (dialogMode === 'hint') {
@@ -592,44 +639,51 @@
     } else if (dialogMode === 'levels') {
       $('dialog-title').textContent = t('chooseLevel');
       const modes = node('div','mode-row');
-      modes.append(action('daily','daily',true),action('editor','editor'));
+      const collection = roomSet(browsingClassic);
+      const editions = node('div','mode-row editions');
+      editions.append(action('studio','studio',!browsingClassic), action('classic','classic',browsingClassic));
+      content.append(editions);
+      modes.append(action('daily','daily'),action('editor','editor'));
       if (!story() && suspended) modes.append(action('return','return'));
-      content.append(modes);
       const tabs = node('div', 'chapter-tabs');
       for (let chapter = 0; chapter < chapters; chapter++) {
         const tab = node('button', chapter === selectedChapter ? 'selected' : '', t('chapter' + chapter));
-        tab.prepend(node('small','',String(chapter*6+1).padStart(2,'0')+'–'+(chapter*6+6)));
+        const count = collection.slice(chapter*6,chapter*6+6).filter(m=>records[m.id]).length;
+        tab.prepend(svg('svg',{viewBox:'0 0 64 64','aria-hidden':'true'},[use(icons[chapter]+'-art')]));
+        tab.append(node('small','',String(chapter*6+1).padStart(2,'0')+'–'+(chapter*6+6)+' · '+count+'/6'));
+        tab.classList.toggle('earned',count===6);
         tab.type = 'button'; tab.dataset.tab = chapter; tab.setAttribute('aria-pressed', chapter === selectedChapter ? 'true' : 'false'); tabs.append(tab);
       }
       content.append(tabs);
       const grid = node('div', 'level-grid');
-      maps.forEach((map, index) => {
+      collection.forEach((map, index) => {
         if (map.chapter !== selectedChapter) return;
         const best = records[map.id], button = node('button', 'level-choice' + (best ? ' completed' : ''));
         button.type = 'button'; button.dataset.level = index;
-        button.setAttribute('aria-current', String(index === current));
-        button.setAttribute('aria-label', t('levelLabel', { level: index + 1, name: t('level' + (index + 1)), detail: best ? t('completed') + ', ' + t('bestValue', best) : t('fresh') }));
-        const preview = svg('svg', { viewBox: `0 0 ${levels[index].width * 8} ${levels[index].height * 8}`, class: 'room-preview', 'aria-hidden': 'true' });
+        button.setAttribute('aria-current', String(index === current && browsingClassic === classic));
+        button.setAttribute('aria-label', t('levelLabel', { level: index + 1, name: title(index,browsingClassic), detail: best ? t('completed') + ', ' + t('bestValue', best) : t('fresh') }));
+        const preview = svg('svg', { viewBox: `0 0 ${map.rows[0].length * 8} ${map.rows.length * 8}`, class: 'room-preview', 'aria-hidden': 'true' });
         map.rows.forEach((row, y) => [...row].forEach((tile, x) => {
-          if (tile !== '#') preview.append(svg('rect', { x: x * 8 + 1, y: y * 8 + 1, width: 7, height: 7, rx: 1, fill: tile === '~' ? '#9acdd5' : '^>v<'.includes(tile) ? '#d68c69' : tile === 'o' ? '#91b8ac' : tile === '=' || tile === '!' ? '#d8b871' : '.$*'.includes(tile) ? '#b1c38d' : '#e7dcc6' }));
+          if (tile !== '#') preview.append(svg('rect', { x: x * 8 + 1, y: y * 8 + 1, width: 7, height: 7, rx: 1, fill: tile === '~' ? '#9acdd5' : '^>v<'.includes(tile) ? '#d68c69' : tile === 'f' ? '#977cc1' : tile === 'o' ? '#669991' : tile === '=' || tile === '!' ? '#d8b871' : '.$*'.includes(tile) ? '#b1c38d' : '#e7dcc6' }));
           if ('$*'.includes(tile)) preview.append(svg('rect', { x: x * 8 + 2, y: y * 8 + 2, width: 5, height: 5, fill: '#b99a74' }));
           if ('@+'.includes(tile)) preview.append(svg('circle', { cx: x * 8 + 4, cy: y * 8 + 4, r: 2.5, fill: '#778667' }));
         }));
-        button.append(node('strong', '', String(index + 1).padStart(2, '0')), preview, node('span', 'room-name', t('level' + (index + 1))), node('small', '', best ? '✿'.repeat(recordRank(index)) + ' · ' + t('bestValue', best) : t('fresh')));
+        button.append(node('strong', '', String(index + 1).padStart(2, '0')), preview, node('span', 'room-name', title(index,browsingClassic)), node('small', '', best ? '✿'.repeat(rank(best.bestPushes,map.par)) + ' · ' + t('bestValue', best) : t('fresh')));
         grid.append(button);
       });
-      content.append(grid, node('p', 'dialog-copy', t('progress', { count: completed(), total })));
+      content.append(grid, modes, node('p', 'dialog-copy summary', t('progress', { count: collection.filter(m=>records[m.id]).length, total })));
     } else if (dialogMode === 'win') {
       const allDone = story() && completed() === total;
       $('dialog-title').textContent = t(allDone ? 'allTitle' : 'winTitle');
-      const art = svg('svg', { viewBox: '0 0 64 64', class: 'win-art', 'aria-hidden': 'true' }, [use('cat-art')]);
+      const art = node('img','win-art');
+      art.src = './art/nap.webp'; art.alt='';
       content.append(art, node('p', 'dialog-copy win-copy', t(allDone ? 'allCopy' : 'winCopy')));
       const medal = rank(state.pushes, maps[current].par);
       content.append(node('p', 'win-medals', '✿'.repeat(medal) + '·'.repeat(3 - medal)), node('p', 'medal-copy', t(medal === 3 ? 'perfect' : 'par', { count: maps[current].par })));
       const stats = node('div', 'win-stats');
       ['moves', 'pushes'].forEach(key => { const item = node('span'); item.append(node('strong', '', state[key]), document.createTextNode(t(key))); stats.append(item); });
       const par=map().par;
-      content.append(stats,node('p','medal-copy',t('pushes')+'   ★★★ '+par+'   ·   ★★ ≤ '+(par+Math.max(3,Math.ceil(par/3)))));
+      content.append(stats,node('p','medal-copy',t('pushes')+'   ✿✿✿ '+par+'   ·   ✿✿ ≤ '+(par+Math.max(3,Math.ceil(par/3)))));
       if(map().text){
         if(rival?.id===map().id)content.append(node('p','win-best',plus('versus',{you:state.pushes,other:rival.pushes})));
         shareRoom(map().text,false);
@@ -653,6 +707,7 @@
   function openDialog(mode) {
     stopWalking();
     clearTimeout(winTimer); pointer = null; dialogMode = mode;
+    if (mode === 'levels') browsingClassic = classic;
     if (mode === 'levels') selectedChapter = story() ? map().chapter : Math.floor((suspended?.level || 0)/6);
     dialog.dataset.mode = mode;
     renderDialog(); if (!dialog.open) dialog.showModal();
@@ -675,10 +730,6 @@
   $('next').addEventListener('click', next);
   $('close-dialog').addEventListener('click', closeDialog);
   dialog.addEventListener('close', () => { if (!dialog.open) dialogMode = ''; });
-  $('chapter-stamps').addEventListener('click', event => {
-    const button = event.target.closest('[data-chapter]');
-    if (button) { openDialog('levels'); selectedChapter = Number(button.dataset.chapter); renderDialog(); }
-  });
   content.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -693,8 +744,9 @@
     else if (act === 'current' || act === 'record') startReview(act==='record');
     else if (act === 'branch') { closeDialog(); loadLevel(current,review.route.slice(0,review.index)); }
     else if (['editor','daily','levels'].includes(act)) { editorMessage=''; openDialog(act); }
+    else if (act === 'studio' || act === 'classic') { browsingClassic = act === 'classic'; renderDialog(); }
     else if (button.dataset.tab !== undefined) { selectedChapter = Number(button.dataset.tab); renderDialog(); content.querySelector(`[data-tab="${selectedChapter}"]`)?.focus(); }
-    else if (button.dataset.level !== undefined) { closeDialog(); loadLevel(Number(button.dataset.level)); board.focus({ preventScroll: true }); }
+    else if (button.dataset.level !== undefined) { closeDialog(); switchBook(browsingClassic); loadLevel(Number(button.dataset.level)); board.focus({ preventScroll: true }); }
     else if (button.dataset.action === 'close') closeDialog();
     else if (button.dataset.action === 'restart') { closeDialog(); loadLevel(current); board.focus({ preventScroll: true }); }
     else if (button.dataset.action === 'next') next();

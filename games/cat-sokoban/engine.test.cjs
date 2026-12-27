@@ -21,10 +21,12 @@ function solve(rows, limit = 200000) {
     if ('@+'.includes(ch)) initialPlayer = cell;
   }));
   const tiles = rows.join("");
+  const pads = [...floor].filter(p => tiles[p] === 'f');
+  const exit = p => p === pads[0] ? pads[1] : p === pads[1] ? pads[0] : p;
   const offsets = [{ d: -width, s: 'U' }, { d: 1, s: 'R' }, { d: width, s: 'D' }, { d: -1, s: 'L' }];
   const safe = new Set(goals), reverse = [...goals];
   for (let i = 0; i < reverse.length; i++) for (const { d } of offsets) {
-    const next = reverse[i] + d;
+    const next = exit(reverse[i]) + d;
     if (floor.has(next) && !tunnels.has(next) && floor.has(next + d) && !safe.has(next)) { safe.add(next); reverse.push(next); }
   }
   function walk(player, boxes, opened) {
@@ -48,10 +50,11 @@ function solve(rows, limit = 200000) {
       function free(p) {
         const arrow = '^>v<'.indexOf(tiles[p]);
         return floor.has(p) && !tunnels.has(p) && (arrow < 0 || offsets[arrow].d === d)
-          && (node.opened || !gates.has(p)) && !node.boxes.includes(p);
+          && (node.opened || !gates.has(p)) && !node.boxes.includes(p) && !node.boxes.includes(exit(p));
       }
       if (!free(next)) continue;
       while (tiles[next] === '~' && free(next + d)) next += d;
+      next = exit(next);
       if (!paths.has(box - d) || !safe.has(next) || (!node.opened && gates.has(next)) || node.boxes.includes(next)) continue;
       queue.push({ boxes: node.boxes.map(cell => cell === box ? next : cell), player: box, route: node.route + paths.get(box - d) + s, pushes: node.pushes + 1, opened: node.opened || bells.has(next) });
     }
@@ -246,6 +249,49 @@ test('warning predicts a deadlock before pushing and leaves the board unchanged'
   E.move(s,'down'); assert(E.deadlocked(s)); assert(E.solve(s).dead);
   E.undo(s); assert(E.solve(s).route);
   assert.equal(E.solve(s,0).limit,true);
+});
+
+test('only crates use the linked mats, including from ice, and undo restores the entry', () => {
+  const state = E.create(E.parse(['#########', '#@$~f f.#', '#########']));
+  const first = E.move(state,'right');
+  assert.equal(first.teleported,true);
+  assert.equal(first.via,13);
+  assert.equal(state.player,11);
+  assert.deepEqual(state.boxes,[15]);
+  assert.deepEqual(E.replay(state.level,'R'),state);
+  E.undo(state);
+  assert.deepEqual(state,E.create(state.level));
+  assert.ok(E.replay(state.level,'RRRRR').won);
+  const walk = E.create(E.parse(['########', '#@f $f.#', '########']));
+  E.move(walk,'right');
+  assert.equal(walk.player,10);
+  assert.throws(()=>E.parse(['######','#@$f.#','######']));
+});
+
+test('a blocked exit rejects a push and stops a slide before entry', () => {
+  const state = E.create(E.parse(['###########','#@$f    ..#','#  $   f  #','#         #','###########']));
+  E.move(state,'right');
+  for (const step of ['down','down','right']) E.move(state,step);
+  assert.equal(E.move(state,'up').moved,false);
+  assert.equal(state.pushes,1);
+  const ice = E.create(E.parse(['############','#@$f    f..#','#  ~       #','#  $       #','#          #','############']));
+  E.move(ice,'right');
+  assert.equal(E.landing(ice,39,'up'),27);
+  const draft = '     '+'     '+'@$f f'+'    .'+'     ';
+  const room = E.custom(draft);
+  assert.ok(room.par);
+  const route = solve(room.rows).route;
+  assert.equal(E.importRoom('CAT1-'+btoa(draft)+'-'+route).rival.pushes,room.par);
+});
+
+test('the opening requires switching sides, ringing the bell and clearing the fish exit', () => {
+  assert.deepEqual(maps.slice(2,6).map(m=>m.par),[5,7,9,12]);
+  assert.equal(solve(maps[2].rows.map(r=>r.replaceAll('o','#'))),null);
+  assert.equal(solve(maps[3].rows.map(r=>r.replaceAll('!',' '))),null);
+  assert.ok(maps.slice(2).every(m=>m.par>=5));
+  for (const m of maps.filter(m=>m.rows.join('').includes('f'))) {
+    assert.equal(solve(m.rows.map(r=>r.replaceAll('f',' '))),null,m.id);
+  }
 });
 
 test('each distinct daily layout has an independently proven optimum', () => {

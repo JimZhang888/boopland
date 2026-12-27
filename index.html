@@ -290,7 +290,7 @@
       <div class="hero-copy">
         <h1 class="hero-heading reveal"><span class="heading-line heading-brand" data-i18n="heading1">噗通</span><span class="heading-line heading-accent" data-i18n="heading2">是快乐落进心里的声音</span></h1>
         <div class="entry-row reveal">
-          <a class="enter-link" id="enter-link" href="./games.html">
+          <a class="enter-link" id="enter-link" href="./games.html?page=0">
             <span class="enter-label" data-i18n="enter">进入游戏</span>
             <span class="enter-arrow" aria-hidden="true">
               <svg class="enter-orbit" viewBox="0 0 88 88"><path d="M78 42c1 20-14 36-34 36S9 64 10 44 24 10 44 10s33 13 34 32Z"/><path d="M12 21C24 5 49 2 66 13M72 73c-13 10-32 13-48 5"/></svg>
@@ -474,7 +474,7 @@
       // Warm the lobby cache only after the welcome artwork and fonts have finished.
       window.addEventListener('load', () => {
         if (!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
-        for (const href of ['./gamelist.js?v=2af297aa5924', './games-i18n.js?v=8fd37d55b16f']) {
+        for (const href of ['./gamelist.js?v=6a68fe1f3260', './games-i18n.js?v=5a507d4f062a']) {
           const link = document.createElement('link');
           link.rel = 'prefetch';
           link.href = href;

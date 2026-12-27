@@ -20,7 +20,7 @@ read_labels = """
 const labels = [], otherTitles = [], introductions = [];
 const first = [], later = [];
 const firstKeys = [
-  'pagination', 'previousPage', 'nextPage', 'pageStatus', 'pageRange', 'goToPage', 'selectPage',
+  'pagination', 'picks', 'previousPage', 'nextPage', 'pageStatus', 'pageRange', 'goToPage', 'selectPage',
   'home', 'filterCategory', 'allCategories', 'myHistory', 'collection', 'search', 'placeholder',
   'footnote', 'countOne', 'countMany', 'filteredCount'
 ];
@@ -44,10 +44,13 @@ for (const game of ordinary.filter(pinned).sort((a,b) => a.lobbyRank - b.lobbyRa
   next = index + 1;
 }
 const firstPage = new Set(ranked.concat(window.GAME_LIST.filter(g => g.lobbyPlacement === 'last')).slice(0,12));
+const picks = new Set(window.GAME_PICKS);
 for (const game of window.GAME_LIST) {
   const locales = Object.values(game.locales || {});
   const titles = [game.title, ...locales.map(words => words.title)];
   const zh = game.locales?.['zh-CN']?.title || game.title;
+  // The landing page and the first numbered page share the initial Chinese subset.
+  if (picks.has(game.path.split('/')[2])) first.push(zh);
   if (firstPage.has(game)) {
     first.push(zh);
     labels.push(...titles);
