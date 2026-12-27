@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="golden-detour">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">宝箱是诱饵</title>
+<script src="../../game-loader.js?v=2" data-scripts="6" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/ink-play/turns.css?v=2">
+<main>
+  <header>
+    <a id="home" class="icon" href="../../games.html" data-i18n-label="common.back"></a>
+    <h1 id="title" data-i18n="title">宝箱是诱饵</h1>
+    <button id="audio" class="icon"></button>
+    <button id="help" class="icon"></button>
+  </header>
+  <div id="bar"><button id="levels"></button><button id="chapter"></button><div id="counter"></div></div>
+  <div id="stage"></div>
+  <footer>
+    <div id="note" aria-live="polite"></div>
+    <div id="buttons"></div>
+    <div id="tools"><button id="undo"></button><button id="redo"></button><button id="tip"></button><button id="again"></button></div>
+  </footer>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+  <div class="boxhead"><h2 id="heading"></h2><button id="close" class="icon"></button></div>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="levels.js"></script>
+<script src="../../assets/ink-play/sketch.js"></script>
+<script src="../../assets/ink-play/turns.js?v=2"></script>
+<script src="game.js"></script>
+</body>
+</html>

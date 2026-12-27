@@ -11,6 +11,7 @@ Ink.mount = function (r, view) {
     levels: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     help: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9c0-4 7-4 6 0 0 2-3 2-3 5m0 3v.1',
     again: 'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    redo: 'M15 9l4 4-4 4M19 13H10q-6 0-6-6V5',
     undo: 'M9 4 3 10l6 6M4 10h9q8 0 7 10',
     tip: 'M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8zM10 21h4M12 17v-6m-2-1 2 2 2-2',
     close: 'M6 6l12 12M18 6 6 18',
@@ -54,11 +55,18 @@ Ink.mount = function (r, view) {
     film = null,
     slide = 0,
     design = null;
+  // The new toolbar opts a book into reversible turns and recovery during animations.
+  const redoButton = $('redo');
+  let future = [],
+    duels = {};
   let count = book.length;
-  const identity = () => (vs ? 'v:' : '') + (chosen ? 'c:' + chosen : (plus ? 'p:' : '') + level);
-  const currentRow = () => (chosen ? view.creator.decode(chosen) : plus ? book.special[level] : book[level]);
-  const quick = () => (plus ? T('intro') : T('quick'));
+  const identity = () =>
+    (vs ? 'v:' : '') + (chosen ? 'c:' + chosen : (plus === 2 ? 'f:' : plus ? 'p:' : '') + level);
+  const pages = mode => (mode === 2 && book.friendly ? book.friendly : mode ? book.special : book);
+  const currentRow = () => (chosen ? view.creator.decode(chosen) : pages(plus)[level]);
+  const quick = () => (plus && plus !== 2 ? T('intro') : T('quick'));
   function replay(row, path) {
+    if (!Array.isArray(path)) return [];
     let at = r.start(row),
       views = [at];
     for (const m of path) {
@@ -115,7 +123,8 @@ Ink.mount = function (r, view) {
   }
   function remember() {
     const id = identity();
-    if (!s.end && log?.length) drafts[id] = { moves: log, assist };
+    if (!s.end && (log?.length || future.length || (redoButton && assist && log)))
+      drafts[id] = { moves: log, assist, ...(future.length ? { future } : {}) };
     else if (!s.end && !log && trail.length) drafts[id] = { position: s, trail, assist };
     else if (s.end || !trail.length) delete drafts[id];
   }
@@ -136,6 +145,7 @@ Ink.mount = function (r, view) {
  <div class="row">${back ? '<button data-to="branch">' + T('branch') + '</button>' : ''}<button class="strong" data-to="resume">${T('resume')}</button></div>`;
   }
   function record() {
+    if (vs && plus === 2 && !chosen && s.end) duels[level] = s.end;
     if (!lastResult || vs) return;
     const name = identity();
     records[name] = Math.max(records[name] || 0, lastResult);
@@ -152,38 +162,61 @@ Ink.mount = function (r, view) {
     if (steps.length) review(steps, saved ? 'best' : 'review', trace.moves, trace.assist);
   }
   function album() {
-    const rows = browse ? book.special : book,
+    const friendly = browse === 2 && book.friendly,
+      rows = pages(browse),
       day = new Date(),
       idx =
-        Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86400000 + scope.length * 37) %
-        rows.length;
+        Math.floor(
+          Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86400000 + scope.length * 37,
+        ) % rows.length;
     let stars = 0;
     const buttons = rows
       .map((_, i) => {
-        const name = (browse ? 'p:' : '') + i,
+        const name = (friendly ? 'f:' : browse ? 'p:' : '') + i,
           points = records[name] || 0;
         stars += points;
-        const draft = drafts[(vs ? 'v:' : '') + name],
+        const draft = drafts[(friendly || vs ? 'v:' : '') + name],
           now = plus === browse && !chosen && level === i;
+        if (friendly) {
+          const mark = { 1: '◆', 2: '＝', '-1': '●' }[duels[i]] || '·';
+          return `<button aria-pressed="${now}" data-idx="${i}" class="${draft ? 'bookmark' : ''}">${i + 1}<small>${mark}</small></button>`;
+        }
         return `<button aria-pressed="${now}" data-idx="${i}" class="${draft ? 'bookmark' : ''}">${i + 1}<small>${'★'.repeat(points) + '·'.repeat(3 - points)}</small></button>`;
       })
       .join('');
     const here = best[identity()];
+    if (friendly) {
+      const count = k => Object.values(duels).filter(v => v === k).length;
+      return `<div class="row"><button data-to="plain">${T('main')}</button><button data-to="extra">${T('chapter')}</button></div>
+      <p class="recipe">${T('fairHow')}</p>
+      <div class="row"><button data-to="solo">${T('solo')}</button>${vs && plus === 2 && log?.length ? '<button data-to="review">' + T('review') + '</button>' : ''}</div>
+      <div class="status">◆ ${T('green')} ${count(1)}　＝ ${count(2)}　● ${T('red')} ${count(-1)}</div>
+      <div class="map">${buttons}</div>`;
+    }
     return `<div class="row"><button data-to="plain" class="${browse ? '' : 'strong'}">${T('main')}</button><button data-to="extra" class="${browse ? 'strong' : ''}">${T('chapter')}</button></div>
  ${browse ? '<p class="recipe">' + T('newRule') + '</p>' : ''}
  <div class="row"><button data-to="day" data-idx="${idx}">${T('daily')} · ${idx + 1}</button>${view.duo ? '<button data-to="mode">' + T(vs ? 'solo' : 'duo') + '</button>' : ''}${view.creator ? '<button data-to="create">' + T('make') + '</button>' : ''}</div>
+ ${book.friendly ? '<div class="row"><button data-to="friendly">' + T('fair') + '</button></div>' : ''}
  ${here || log?.length ? '<div class="row">' + (here ? '<button data-to="best">' + T('best') + ' · ' + here.moves.length + '</button>' : '') + (log?.length ? '<button data-to="review">' + T('review') + '</button>' : '') + '</div>' : ''}
  <div class="status">★ ${stars} / ${rows.length * 3}</div>
  <div class="map">${buttons}</div>`;
   }
   function enter(i, advanced, code = null, mode = vs, resume = false) {
+    if (redoButton && s) {
+      try {
+        mergeRecords();
+      } catch {
+        /* Storage can be blocked. */
+      }
+    }
     close();
     cancel();
     plus = advanced;
     chosen = code;
     level = i;
-    vs = mode;
-    count = chosen ? 1 : plus ? book.special.length : book.length;
+    vs = advanced === 2 || mode;
+    count = chosen ? 1 : pages(plus).length;
+    future = [];
     const draft = resume && drafts[identity()];
     const row = currentRow();
     s = r.start(row);
@@ -191,7 +224,8 @@ Ink.mount = function (r, view) {
     trail = [];
     log = [];
     lastResult = 0;
-    if (draft?.position && Array.isArray(draft.trail)) {
+    if (redoButton && Array.isArray(draft?.future)) future = draft.future;
+    if (!redoButton && draft?.position && Array.isArray(draft.trail)) {
       s = draft.position;
       trail = draft.trail.slice();
       assist = draft.assist;
@@ -199,8 +233,23 @@ Ink.mount = function (r, view) {
     } else if (draft?.moves) {
       const frames = replay(row, draft.moves);
       if (frames.length && !frames.at(-1).end) {
-        adopt(frames, draft.moves);
-        assist = draft.assist;
+        const at = frames.at(-1);
+        const path = draft.moves.slice();
+        // This can also be a checkpoint from another tab waiting for the computer.
+        if (redoButton && view.duo && !vs && at.turn) {
+          const reply = r.hint(at);
+          if (!r.moves(at).includes(reply)) return enter(level, plus, chosen, vs);
+          path.push(reply);
+          frames.push(r.apply(at, reply));
+        }
+        adopt(frames, path);
+        assist = !!draft.assist;
+        if (s.end) {
+          controls();
+          finishTurn();
+          dialog('result');
+          return;
+        }
       }
     }
     store();
@@ -230,12 +279,23 @@ Ink.mount = function (r, view) {
  ${shelf.length ? '<div class="row">' + shelf.map((val, i) => '<button data-shelf="' + i + '">' + T('mine') + ' ' + (i + 1) + (records['c:' + val] ? ' ★' : '') + '</button>').join('') + '</div>' : ''}`;
   }
   function saveDesign() {
+    if (redoButton && $('share').value.trim() !== view.creator.code(design)) return;
     if (!view.creator.check(design)) return;
     const code = view.creator.code(design);
     shelf = [code, ...shelf.filter(x => x !== code)].slice(0, 12);
     enter(0, true, code, vs, true);
   }
   panel.addEventListener('input', e => {
+    if (redoButton && modal === 'create' && e.target.id === 'share') {
+      // A pasted code has not replaced the board until it passes validation.
+      const pending = e.target.value.trim() !== view.creator.code(design);
+      panel.querySelector('[data-to=run]').disabled = pending || !view.creator.check(design);
+      if (pending) panel.querySelector('.status').textContent = T('load');
+      else {
+        const n = view.creator.check(design);
+        panel.querySelector('.status').textContent = n ? T('step') + ' · ' + n : T('invalid');
+      }
+    }
     if (e.target.id !== 'scrub') return;
     slide = +e.target.value;
     // Keep the active range element and pointer while stepping through a replay.
@@ -252,10 +312,56 @@ Ink.mount = function (r, view) {
     }
   });
 
-  function store() {
-    if (locked) return;
+  function filtered(values, accept) {
+    return Object.fromEntries(Object.entries(values || {}).filter(([key, value]) => accept(value, key)));
+  }
+  const isStar = pts => Number.isInteger(pts) && pts >= 1 && pts <= 3;
+  const isLine = line =>
+    Array.isArray(line?.moves) &&
+    line.moves.length &&
+    line.moves.every(Number.isInteger) &&
+    isStar(line.stars) &&
+    Number.isFinite(line.metric);
+  const isDuel = (result, i) => !!book.friendly?.[i] && [1, 2, -1].includes(result);
+  const validCode = code =>
+    typeof code === 'string' && code && code.length <= 64 && view.creator.open(code, true);
+  const validShelf = list => (Array.isArray(list) ? list.filter(validCode).slice(0, 12) : []);
+  function mergeRecords() {
+    if (!redoButton || feed) return;
+    const raw = saveStore?.getItem(key);
+    if (!raw) return;
+    let old;
+    try {
+      old = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!old?.records) return;
+    for (const [id, pts] of Object.entries(old.records)) {
+      if (Number.isInteger(pts) && pts >= 1 && pts <= 3 && pts > (records[id] || 0)) records[id] = pts;
+    }
+    for (const [id, line] of Object.entries(old.best || {})) {
+      if (!isLine(line)) continue;
+      const ours = best[id];
+      if (!ours || line.stars > ours.stars || (line.stars === ours.stars && line.metric > ours.metric))
+        best[id] = line;
+    }
+    const currentResult = duels[level];
+    duels = { ...duels, ...filtered(old.duels, isDuel) };
+    if (plus === 2 && s.end && currentResult) duels[level] = currentResult;
+    shelf = [...new Set([...(chosen ? [chosen] : []), ...validShelf(old.shelf), ...shelf])].slice(0, 12);
+    // Every completed input is persisted immediately. Only this board is being edited here.
+    const id = identity(),
+      local = drafts[id];
+    drafts = filtered(old.drafts, d => Array.isArray(d?.moves));
+    if (local) drafts[id] = local;
+    else delete drafts[id];
+  }
+  function store(checkpoint = false) {
+    if (locked && !checkpoint) return;
     try {
       remember();
+      mergeRecords();
       saveStore.setItem(
         key,
         JSON.stringify({
@@ -264,6 +370,7 @@ Ink.mount = function (r, view) {
           drafts,
           best,
           shelf,
+          ...(redoButton ? { future, duels, pending: !!checkpoint } : {}),
           log,
           level,
           records,
@@ -336,6 +443,7 @@ Ink.mount = function (r, view) {
             : p.note || quick();
     $('note').classList.toggle('warn', !!s.end || showHint);
     $('buttons').innerHTML = p.buttons || '';
+    if (redoButton) redoButton.disabled = locked || !future.length || selected != null || !log;
     $('undo').disabled = !trail.length && !locked && selected == null;
     $('chapter').disabled = $('levels').disabled = $('help').disabled = locked;
     $('tip').disabled = locked || vs || !!s.end;
@@ -358,9 +466,11 @@ Ink.mount = function (r, view) {
     document.title = T('title') + ' · Boopland';
     for (const k of ['again', 'undo', 'tip', 'help', 'close'])
       paintBtn($(k), k, k, !['help', 'close'].includes(k));
+    if (redoButton) paintBtn(redoButton, 'redo', 'redo');
     paintBtn($('audio'), sound ? 'sound' : 'mute', sound ? 'sound' : 'mute', false);
     paintBtn($('home'), 'common.back', 'back', false);
     $('levels').innerHTML = icon('levels') + ' ' + (chosen ? T('mine') : level + 1 + ' / ' + count);
+    if (plus === 2) $('levels').innerHTML = icon('levels') + ' ◆ ' + (level + 1) + ' / ' + count;
     $('chapter').textContent = T(plus ? 'main' : 'extra');
     $('chapter').title = T(plus ? 'main' : 'chapter');
     $('levels').title = T('levels');
@@ -393,11 +503,43 @@ Ink.mount = function (r, view) {
     cancel();
     if (trail.length) {
       s = trail.pop();
+      if (redoButton && log) future.push(log.slice(s._cut ?? 0));
       if (log) log = log.slice(0, s._cut ?? 0);
     }
     lastResult = 0;
     store();
     scene();
+  }
+  function redo() {
+    if (!redoButton || !future.length || selected != null || locked || !log || popup.open) return;
+    const chunk = future.pop();
+    if (!Array.isArray(chunk) || !chunk.length) {
+      future = [];
+      scene();
+      store();
+      return;
+    }
+    const path = log.concat(chunk);
+    const frames = replay(currentRow(), path);
+    if (!frames.length) {
+      future = [];
+      scene();
+      store();
+      return;
+    }
+    // Undo during a computer's thinking delay can leave just the player's move in a chunk.
+    const at = frames.at(-1);
+    if (view.duo && !vs && !at.end && at.turn) {
+      const m = r.hint(at);
+      if (!r.moves(at).includes(m)) return;
+      path.push(m);
+      frames.push(r.apply(at, m));
+    }
+    cancel();
+    adopt(frames, path);
+    finishTurn();
+    beep(s.end === 2 ? 0 : s.end);
+    if (s.end) dialog('result');
   }
   function close() {
     modal = '';
@@ -411,7 +553,7 @@ Ink.mount = function (r, view) {
       content = '';
     if (k === 'help') {
       const art = view.tutorial?.(s);
-      content = `${art ? '<svg class="help-art" viewBox="0 0 400 142" stroke-linejoin="round" stroke-linecap="round">' + art + '</svg>' : ''}<p>${quick()}</p><p>${plus && scope === 'monster-outfit' ? [0, 1, 2, 3].map(v => T('item' + v)).join('\n') : T('how')}</p>${plus ? '<p class="recipe">' + T('chapter') + ' · ' + T('newRule') + '</p>' : ''}${vs ? '' : '<p>' + T('hintCost') + '</p>'}<div class="row"><button class="strong" data-to="resume">${T('resume')}</button></div>`;
+      content = `${art ? '<svg class="help-art" viewBox="0 0 400 142" stroke-linejoin="round" stroke-linecap="round">' + art + '</svg>' : ''}<p>${quick()}</p><p>${plus && scope === 'monster-outfit' ? [0, 1, 2, 3].map(v => T('item' + v)).join('\n') : T('how')}</p>${plus ? '<p class="recipe">' + (plus === 2 ? T('fairHow') : T('chapter') + ' · ' + T('newRule')) + '</p>' : ''}${vs ? '' : '<p>' + T('hintCost') + '</p>'}<div class="row"><button class="strong" data-to="resume">${T('resume')}</button></div>`;
     }
     if (k === 'levels') content = album();
     if (k === 'film') {
@@ -458,6 +600,7 @@ Ink.mount = function (r, view) {
   }
   async function commit(m, robot = false) {
     if (s.end || !r.moves(s).includes(m)) return;
+    if (!robot) future = [];
     if (!robot) trail.push({ ...s, _cut: log?.length });
     if (log) log = log.concat(m);
     before = s;
@@ -465,6 +608,9 @@ Ink.mount = function (r, view) {
     s = r.apply(before, m);
     locked = true;
     const id = ++token;
+    // Checkpoint the committed move before awaiting a single animation frame.
+    // On reload the turn log, never a transient board image, is the source of truth.
+    if (redoButton && !robot && (view.animate || view.duo)) store(true);
     let beats = view.animate?.(before, s, m) || [];
     beep();
     for (const beat of beats) {
@@ -480,20 +626,23 @@ Ink.mount = function (r, view) {
       if (token !== id) return;
       return commit(r.hint(s), true);
     }
+    finishTurn();
+    if (s.end) {
+      beep(s.end === 1 ? 1 : -1);
+      await new Promise(resolve => setTimeout(resolve, 430));
+      if (id === token && !popup.open) dialog('result');
+    }
+  }
+  function finishTurn() {
     locked = false;
     if (s.end) {
       auto = false;
       lastResult = s.end === 1 ? Math.max(1, Math.min(r.stars ? r.stars(s) : 3, assist ? 2 : 3)) : 0;
       record();
-      beep(s.end === 1 ? 1 : -1);
     }
     scene();
     store();
     schedule();
-    if (s.end) {
-      await new Promise(resolve => setTimeout(resolve, 430));
-      if (id === token && !popup.open) dialog('result');
-    }
   }
   function action(k) {
     if (locked || popup.open) return;
@@ -546,7 +695,10 @@ Ink.mount = function (r, view) {
     board.addEventListener('pointermove', e => {
       if (!drag || drag.id !== e.pointerId) return;
       const p = drag.toLocal(e);
-      drag.el.setAttribute('transform', 'translate(' + (p.x - drag.start.x) + ' ' + (p.y - drag.start.y) + ')');
+      drag.el.setAttribute(
+        'transform',
+        'translate(' + (p.x - drag.start.x) + ' ' + (p.y - drag.start.y) + ')',
+      );
       drag.el.setAttribute('opacity', '.82');
     });
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
@@ -590,6 +742,17 @@ Ink.mount = function (r, view) {
     store();
   });
   listen($('undo'), undo);
+  if (redoButton) {
+    listen(redoButton, redo);
+    document.addEventListener('keydown', e => {
+      if (popup.open || e.repeat || e.altKey || !(e.ctrlKey || e.metaKey)) return;
+      const k = e.key.toLowerCase();
+      if (!['z', 'y'].includes(k)) return;
+      e.preventDefault();
+      if (k === 'y' || e.shiftKey) redo();
+      else undo();
+    });
+  }
   listen($('tip'), () => {
     if (locked || s.end || vs) return;
     if (auto) stop();
@@ -632,7 +795,8 @@ Ink.mount = function (r, view) {
         saveDesign();
         break;
       case 'load': {
-        const test = view.creator.open($('share').value.trim(), true);
+        const code = $('share').value.trim();
+        const test = (!redoButton || code) && view.creator.open(code, true);
         if (!test) {
           panel.querySelector('.status').textContent = T('invalid');
           break;
@@ -641,6 +805,12 @@ Ink.mount = function (r, view) {
         dialog('create');
         break;
       }
+      case 'friendly':
+        openAlbum(2);
+        break;
+      case 'solo':
+        enter(0, false, null, false, true);
+        break;
       case 'plain':
         openAlbum(false);
         break;
@@ -662,6 +832,7 @@ Ink.mount = function (r, view) {
         if (!film?.moves || slide >= film.steps.length - 1) return;
         close();
         cancel();
+        future = [];
         adopt(film.steps.slice(0, slide + 1), film.moves.slice(0, slide));
         assist = film.assistFlag;
         lastResult = 0;
@@ -678,7 +849,7 @@ Ink.mount = function (r, view) {
         restart();
         break;
       case 'mode':
-        enter(plus === browse ? level : 0, browse, chosen, !vs, true);
+        enter(plus === browse ? level : 0, browse, plus === 2 ? null : chosen, !vs, true);
         break;
       case 'next':
         if (level < count - 1) enter(level + 1, plus, null, vs, true);
@@ -696,7 +867,8 @@ Ink.mount = function (r, view) {
   });
   addEventListener('pagehide', () => {
     if (auto) stop();
-    store();
+    // Checkpointed books save on input. An idle page closing must not overwrite a newer tab.
+    if (!redoButton) store();
   });
   const feed = window.BooplandFeed;
   let saved;
@@ -709,7 +881,8 @@ Ink.mount = function (r, view) {
       !feed &&
       saved &&
       saved.s &&
-      (saved.plus ? book.special : book)[saved.level] &&
+      Number.isInteger(saved.level) &&
+      pages(saved.plus)[saved.level] &&
       Array.isArray(saved.trail)
     ) {
       ({
@@ -727,7 +900,50 @@ Ink.mount = function (r, view) {
         shelf = [],
         log = null,
       } = saved);
-      count = chosen ? 1 : plus ? book.special.length : book.length;
+      count = chosen ? 1 : pages(plus).length;
+      if (redoButton) {
+        plus = plus === 2 && book.friendly ? 2 : !!plus;
+        vs = !!view.duo && (plus === 2 || !!vs);
+        duels = filtered(saved.duels, isDuel);
+        records = filtered(records, isStar);
+        best = filtered(best, isLine);
+        drafts = filtered(drafts, d => Array.isArray(d?.moves));
+        future = Array.isArray(saved.future) ? saved.future : [];
+        shelf = validShelf(shelf);
+        if (!Array.isArray(log)) {
+          enter(level, plus, null, vs, true);
+          return;
+        }
+        if (chosen && (!validCode(chosen) || !view.creator.check(validCode(chosen)))) {
+          chosen = null;
+          enter(0, false, null, vs, true);
+          return;
+        }
+        {
+          const steps = replay(currentRow(), log);
+          if (!steps.length) {
+            enter(level, plus, chosen, vs);
+            return;
+          }
+          const at = steps.at(-1);
+          if (view.duo && !vs && at.turn && !at.end) {
+            const reply = r.hint(at);
+            if (!r.moves(at).includes(reply)) {
+              enter(level, plus, chosen, vs);
+              return;
+            }
+            steps.push(r.apply(at, reply));
+            log.push(reply);
+          }
+          adopt(steps, log);
+          if (saved.pending) {
+            controls();
+            finishTurn();
+            if (s.end) dialog('result');
+            return;
+          }
+        }
+      }
       if (!log) {
         migrateTrail();
         store();

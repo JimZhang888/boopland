@@ -649,3 +649,14 @@ dialog::backdrop {
     font-size: 14px;
   }
 }
+
+/* Keep the four turn actions on one row even with long translations. */
+#tools:has(#redo) { flex-wrap: nowrap; }
+#tools:has(#redo) button { min-width:44px; padding-inline:4px; }
+@media(max-width:480px), (max-height:520px) {
+  #tools:has(#redo) button { gap:3px; font-size:13px; }
+  #tools:has(#redo) button .long { display:none; }
+}
+@media(max-width:354px) {
+  #tools:has(#redo) button:not(:lang(zh-CN),:lang(ja),:lang(ko)) span { display:none; }
+}

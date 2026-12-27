@@ -474,7 +474,7 @@
       // Warm the lobby cache only after the welcome artwork and fonts have finished.
       window.addEventListener('load', () => {
         if (!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
-        for (const href of ['./gamelist.js?v=6a68fe1f3260', './games-i18n.js?v=5a507d4f062a']) {
+        for (const href of ['./gamelist.js?v=653426d5e69f', './games-i18n.js?v=5a507d4f062a']) {
           const link = document.createElement('link');
           link.rel = 'prefetch';
           link.href = href;

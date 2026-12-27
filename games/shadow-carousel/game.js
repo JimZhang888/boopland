@@ -1,0 +1,1505 @@
+/* Boopland · paper workshop */
+(() => {
+  'use strict';
+  const slug = 'shadow-carousel',
+    serial = 448,
+    count = 24,
+    story = serial === 442 || serial === 466;
+  const text = {
+    title: [
+      '一盏走马灯',
+      'Paper Moon Lantern',
+      '回り灯籠',
+      '달빛 회전등',
+      'La lanterne qui tourne',
+      'Schattenlaterne',
+      'Farol de sombras',
+      'Lanterna de sombras',
+    ],
+    desc: [
+      '把剪影贴上两层纸筒，拨动灯座，让小兔在窗前追上月亮。',
+      'Place silhouettes on two paper drums and turn the lantern until the rabbit catches the moon.',
+      '二重の筒に切り絵を貼って灯籠を回し、窓辺でうさぎと月を会わせよう。',
+      '두 겹의 원통에 그림자를 붙이고 등을 돌려 토끼가 달을 잡게 하세요.',
+      'Placez les silhouettes sur deux cylindres. Faites tourner la lanterne pour que le lapin rattrape la lune.',
+      'Klebe Figuren auf zwei Papierrollen. Drehe die Laterne, bis der Hase den Mond einholt.',
+      'Pon siluetas en dos cilindros de papel y gira el farol hasta que el conejo alcance la luna.',
+      'Ponha silhuetas em dois cilindros de papel e gire a lanterna até o coelho alcançar a lua.',
+    ],
+    album: ['作品册', 'Gallery', '作品集', '작품집', 'Galerie', 'Galerie', 'Galería', 'Galeria'],
+    help: ['玩法', 'How to play', '遊び方', '게임 방법', 'Règles', 'Anleitung', 'Cómo jugar', 'Como jogar'],
+    undo: ['撤销', 'Undo', '戻す', '되돌리기', 'Annuler', 'Zurück', 'Deshacer', 'Desfazer'],
+    reset: ['重来', 'Restart', 'やり直す', '다시 시작', 'Rejouer', 'Neustart', 'Reiniciar', 'Reiniciar'],
+    menu: ['选关', 'Levels', 'ステージ', '단계', 'Niveaux', 'Stufen', 'Niveles', 'Fases'],
+    free: [
+      '自由创作',
+      'Free play',
+      '自由制作',
+      '자유 창작',
+      'Création libre',
+      'Freies Spiel',
+      'Modo libre',
+      'Modo livre',
+    ],
+    next: ['下一关', 'Next', '次へ', '다음', 'Suite', 'Weiter', 'Siguiente', 'Avançar'],
+    done: ['完成', 'Finish', '完成', '완성', 'Finir', 'Fertig', 'Terminar', 'Concluir'],
+    close: ['关闭', 'Close', '閉じる', '닫기', 'Fermer', 'Schließen', 'Cerrar', 'Fechar'],
+    back: ['继续调整', 'Edit', '手直し', '수정', 'Retoucher', 'Bearbeiten', 'Editar', 'Editar'],
+    save: ['收藏', 'Keep', '保存', '저장', 'Garder', 'Sichern', 'Guardar', 'Salvar'],
+    download: [
+      '下载图片',
+      'Save PNG',
+      '画像保存',
+      '이미지 저장',
+      'Image PNG',
+      'Bild laden',
+      'Imagen PNG',
+      'Baixar PNG',
+    ],
+    saved: ['已收藏', 'Saved', '保存済み', '저장됨', 'Enregistré', 'Gesichert', 'Guardada', 'Salvo'],
+    empty: [
+      '完成作品后，点收藏就能留在这里。',
+      'Finish a piece and tap Keep to display it here.',
+      '作品が完成したら保存して、ここに飾りましょう。',
+      '작품을 완성하고 저장하면 여기에 표시돼요.',
+      'Terminez une œuvre et touchez Garder pour l’exposer ici.',
+      'Mit Sichern kommt dein fertiges Werk hierher.',
+      'Termina una obra y toca Guardar para verla aquí.',
+      'Termine uma obra e toque em Salvar para exibi-la aqui.',
+    ],
+    complete: [
+      '完成啦！',
+      'All done!',
+      'できた！',
+      '완성했어요!',
+      'Bravo !',
+      'Geschafft!',
+      '¡Listo!',
+      'Pronto!',
+    ],
+    all: [
+      '全部过关！',
+      'All clear!',
+      '全ステージ達成！',
+      '모두 완료!',
+      'Tout est réussi !',
+      'Alles geschafft!',
+      '¡Todo superado!',
+      'Tudo concluído!',
+    ],
+    again: [
+      '再试一试',
+      'Try again',
+      'もう一度',
+      '다시 도전',
+      'Encore un essai',
+      'Neuer Versuch',
+      'Prueba otra vez',
+      'Tente de novo',
+    ],
+    local: [
+      '已留在本次作品册，下载可永久保留。',
+      'Kept for this visit. Download a copy to keep it.',
+      '今回は一時保存です。画像も保存してください。',
+      '이번에만 보관돼요. 이미지를 다운로드하세요.',
+      'Gardé pour cette visite. Téléchargez une copie.',
+      'Nur für diese Sitzung. Lade eine Kopie herunter.',
+      'Solo para esta sesión. Descarga una copia.',
+      'Só nesta sessão. Baixe uma cópia.',
+    ],
+    recent: [
+      '保留最近 12 件作品',
+      'Last 12 creations',
+      '最近の12作品',
+      '최근 작품 12개',
+      'Les 12 dernières œuvres',
+      'Die letzten 12 Werke',
+      'Últimas 12 obras',
+      'Últimas 12 obras',
+    ],
+    style: ['换色', 'Colors', '色替え', '색상', 'Couleurs', 'Farben', 'Colores', 'Cores'],
+    hint: ['提示', 'Hint', 'ヒント', '힌트', 'Indice', 'Tipp', 'Pista', 'Dica'],
+    view: ['欣赏', 'View', '見る', '보기', 'Voir', 'Ansehen', 'Ver', 'Ver'],
+    retry: ['重玩', 'Replay', 'もう一回', '다시 하기', 'Rejouer', 'Erneut', 'Repetir', 'Repetir'],
+    resume: ['继续', 'Resume', '続ける', '계속', 'Reprendre', 'Weiter', 'Continuar', 'Continuar'],
+    draft: ['未完草稿', 'Draft', '下書き', '초안', 'Brouillon', 'Entwurf', 'Borrador', 'Rascunho'],
+    regular: ['主线', 'Main', '本編', '기본', 'Base', 'Basis', 'Normal', 'Normal'],
+    revise: [
+      '打开副本',
+      'Edit a copy',
+      '複製して編集',
+      '사본 열기',
+      'Modifier une copie',
+      'Kopie bearbeiten',
+      'Editar copia',
+      'Editar cópia',
+    ],
+    guide2: ['参考', 'Guide', '見本', '참고', 'Modèle', 'Vorlage', 'Modelo', 'Modelo'],
+    exit: ['返回', 'Back', '戻る', '뒤로', 'Retour', 'Zurück', 'Volver', 'Voltar'],
+    test: ['试一试', 'Test', '試す', '시험', 'Essai', 'Test', 'Probar', 'Testar'],
+    guide: [
+      '上方小画是指定时刻的演出。点小画定格到那一刻，按窗号，把下排的剪影拖到对应刻度。点兔子切换月亮、云朵。',
+      'The cards show scenes at given times. Tap a card to freeze that moment. Drag the cutout on the lower strip to the matching window number. Tap Rabbit to switch pieces.',
+      '上の絵を押すとその瞬間に止まります。下の切り絵を窓の番号の位置へ。うさぎのボタンで月や雲に切り替えます。',
+      '위 장면을 누르면 그때 멈춰요. 아래 그림을 창 번호로 끌어요. 토끼를 눌러 달과 구름으로 바꿔요.',
+      'Touchez une scène pour figer cet instant. Glissez la silhouette du bas au numéro de fenêtre. Touchez Lapin pour changer de pièce.',
+      'Tippe eine Szene zum Anhalten an. Ziehe die Figur unten zur Fensternummer. Mit Hase wechselst du die Figuren.',
+      'Toca una escena para detenerte en ese instante. Lleva la figura inferior al número de ventana. Toca Conejo para cambiar de figura.',
+      'Toque numa cena para parar naquele instante. Leve a figura ao número da janela. Toque em Coelho para trocar a figura.',
+    ],
+    extra: [
+      '拖动灯座慢拨。月亮和云在外筒，兔子在内筒。改变倍速能让兔子第二圈走到不同的窗。云会挡住后面的剪影。',
+      'Scrub the base slowly. Moon and cloud ride the outer drum. Rabbit rides inside. Change its speed to reach a different window next lap. Clouds hide what is behind them.',
+      '台をなぞって回転。外は月と雲、内はうさぎ。速さを変えると次の周で別の窓へ。雲は奥の影を隠します。',
+      '받침을 밀어 돌려요. 달과 구름은 바깥, 토끼는 안쪽이에요. 속도를 바꾸면 다음 바퀴의 창이 달라져요. 구름은 뒤를 가려요.',
+      'Glissez la base. Lune et nuage sont à l’extérieur, lapin à l’intérieur. Changez sa vitesse au tour suivant. Le nuage masque les silhouettes.',
+      'Ziehe den Sockel. Mond und Wolke sind außen, Hase innen. Ändere das Tempo für die nächste Runde. Wolken verdecken Figuren.',
+      'Gira la base. Luna y nube van fuera, conejo dentro. Cambia su velocidad para otra vuelta. Las nubes tapan las figuras.',
+      'Gire a base. Lua e nuvem ficam fora, coelho dentro. Mude a velocidade na próxima volta. Nuvens escondem figuras.',
+    ],
+    branch: ['编灯景', 'Create', '創作', '꾸미기', 'Créer', 'Gestalten', 'Crear', 'Criar'],
+    rabbit: ['兔子', 'Rabbit', 'うさぎ', '토끼', 'Lapin', 'Hase', 'Conejo', 'Coelho'],
+    moon: ['月亮', 'Moon', '月', '달', 'Lune', 'Mond', 'Luna', 'Lua'],
+    cloud: ['云朵', 'Cloud', '雲', '구름', 'Nuage', 'Wolke', 'Nube', 'Nuvem'],
+    dial: [
+      '点上方小画，再拖下方剪影到相同窗号。',
+      'Tap a scene, then drag the lower cutout to its window number.',
+      '上の絵を押し、下の切り絵を窓番号へ。',
+      '위를 눌러 아래 그림을 같은 창 번호로 옮겨요.',
+      'Touchez la scène, puis glissez la figure au numéro de fenêtre.',
+      'Tippe die Szene an, ziehe die Figur zur Fensternummer.',
+      'Toca la escena y lleva la figura al número de ventana.',
+      'Toque na cena e leve a figura ao número da janela.',
+    ],
+    gear: [
+      '试着变速，让每一幕都对上。',
+      'Change speed to align all scenes.',
+      '速さを変えて全ての場面を合わせよう。',
+      '속도를 바꿔 모든 장면을 맞춰요.',
+      'Changez la vitesse pour aligner les scènes.',
+      'Ändere das Tempo für alle Szenen.',
+      'Cambia la velocidad para alinear las escenas.',
+      'Mude a velocidade para alinhar as cenas.',
+    ],
+    turn: [
+      '拨动底座看一圈，或点播放连续看。',
+      'Scrub the base or press Play to loop.',
+      '台を回すか再生で繰り返そう。',
+      '받침을 돌리거나 재생을 눌러요.',
+      'Glissez la base ou lancez la boucle.',
+      'Drehe den Sockel oder starte die Schleife.',
+      'Gira la base o reproduce en bucle.',
+      'Gire a base ou reproduza em laço.',
+    ],
+    play: ['播放', 'Play', '再生', '재생', 'Lire', 'Start', 'Ver', 'Ver'],
+    pause: ['定格', 'Freeze', '停止', '정지', 'Pause', 'Stopp', 'Pausa', 'Pausa'],
+    v0: ['1×', '1×', '1×', '1×', '1×', '1×', '1×', '1×'],
+    v1: ['½×', '½×', '½×', '½×', '½×', '½×', '½×', '½×'],
+    v2: ['1½×', '1½×', '1½×', '1½×', '1½×', '1½×', '1½×', '1½×'],
+    v3: ['−½×', '−½×', '−½×', '−½×', '−½×', '−½×', '−½×', '−½×'],
+    exhibit: [
+      '轮播藏灯',
+      'Lamp show',
+      '灯りの展示',
+      '등불 전시',
+      'Défilé des lampes',
+      'Laternenschau',
+      'Pase de lámparas',
+      'Mostra de luzes',
+    ],
+    loopTip: [
+      '点灯切换下一盏。点定格留下这一幕。',
+      'Tap a lamp for the next. Freeze the moment.',
+      '灯りを押すと次へ。気に入った瞬間で止めよう。',
+      '등을 눌러 다음 등을 봐요. 마음에 들 때 멈추세요.',
+      'Touchez la lampe suivante ou figez la scène.',
+      'Tippe für die nächste Lampe. Halte die Szene an.',
+      'Toca para pasar de lámpara o congela la escena.',
+      'Toque para passar à próxima luz ou pause a cena.',
+    ],
+    aligned: [
+      '兔子在半格，贴纸已对齐最近整拍。',
+      'Rabbit was between slots. Snapped to a full beat.',
+      'うさぎが半目盛り分ずれていたため拍に合わせました。',
+      '반 칸에 있던 토끼를 가까운 박자에 맞췄어요.',
+      'Le lapin était à mi-chemin. Calé au temps entier.',
+      'Der Hase stand dazwischen. Auf vollen Takt gesetzt.',
+      'Conejo entre dos marcas. Ajustado al pulso entero.',
+      'Coelho entre marcas. Ajustado à batida inteira.',
+    ],
+  };
+  const I = window.BooplandI18n,
+    F = window.BooplandFeed,
+    L = I.languages.map(o => o.code);
+  I.register(
+    slug,
+    Object.fromEntries(
+      L.map((l, i) => [l, Object.fromEntries(Object.entries(text).map(([k, v]) => [k, v[i]]))]),
+    ),
+  );
+  const t = (k, p) => I.t(slug + '.' + k, p),
+    $ = id => document.getElementById(id);
+  const canvas = $('canvas'),
+    C = canvas.getContext('2d'),
+    sheet = $('sheet'),
+    dialog = $('dialog');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)'),
+    W = 480,
+    H = 460;
+  const ink = '#634a37',
+    dark = '#493628',
+    white = '#fff8e7',
+    green = '#50795d',
+    gold = '#e9ad49',
+    red = '#ad4c33',
+    blue = '#749ba0',
+    pink = '#e8a78e',
+    sand = '#e5caa0';
+  const pi = Math.PI,
+    abs = Math.abs,
+    min = Math.min,
+    max = Math.max,
+    cos = Math.cos,
+    sin = Math.sin,
+    sqrt = Math.sqrt,
+    round = Math.round,
+    clamp = (x, a, b) => min(b, max(a, x)),
+    dist = (x, y, X, Y) => Math.hypot(X - x, Y - y);
+  const clone = o => JSON.parse(JSON.stringify(o)),
+    range = (n, f) => Array.from({ length: n }, (_, i) => f(i)),
+    random = s => () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const palette = [
+    ['#df925f', '#8eb1a6', '#efc15d'],
+    ['#94abbc', '#eba492', '#f1cc8b'],
+    ['#bcc490', '#d7986f', '#8da8bf'],
+    ['#e5ae92', '#ad9ab8', '#a2be9c'],
+    ['#d69d55', '#86b8be', '#bc8070'],
+  ];
+  let paletteIndex = 0;
+  const hues = () => palette[paletteIndex % palette.length];
+  function at(x, y, fn, angle = 0, sx = 1, sy = sx, alpha = 1) {
+    C.save();
+    C.translate(x, y);
+    C.rotate(angle);
+    C.scale(sx, sy);
+    C.globalAlpha *= alpha;
+    fn();
+    C.restore();
+  }
+  function mix(x1, y1, x2, y2, a, b) {
+    const g = C.createLinearGradient(x1, y1, x2, y2);
+    g.addColorStop(0, a);
+    g.addColorStop(1, b);
+    return g;
+  }
+  function paint(path, fill, stroke = ink, width = 2) {
+    if (fill) {
+      C.fillStyle = fill;
+      C.fill(path);
+    }
+    if (stroke && width > 0) {
+      C.strokeStyle = stroke;
+      C.lineWidth = width;
+      C.stroke(path);
+    }
+    return path;
+  }
+  const path = (p, ...style) => paint(new Path2D(p), ...style);
+  function line(p, k = ink, w = 2, dash = []) {
+    C.setLineDash(dash);
+    path(p, null, k, w);
+    C.setLineDash([]);
+  }
+  function ellipse(x, y, rx, ry, ...style) {
+    const p = new Path2D();
+    p.ellipse(x, y, rx, ry, 0, 0, 2 * pi);
+    return paint(p, ...style);
+  }
+  const circle = (x, y, r, ...style) => ellipse(x, y, r, r, ...style);
+  const dot = (x, y, r, k = ink) => circle(x, y, r, k, null);
+  function box(x, y, w, h, r, ...style) {
+    const p = new Path2D();
+    p.roundRect(x, y, w, h, r);
+    return paint(p, ...style);
+  }
+  function label(x, y, string, size = 22, k = ink, anchor = 'center') {
+    C.font = '600 ' + size + 'px Georgia, "Microsoft YaHei", sans-serif';
+    C.fillStyle = k;
+    C.textAlign = anchor;
+    C.textBaseline = 'middle';
+    C.fillText(String(string), x, y);
+  }
+  function chain(arr) {
+    return arr.map(([x, y], i) => (i ? 'L' : 'M') + x + ' ' + y).join(' ');
+  }
+  function soften(arr) {
+    if (arr.length < 3) return chain(arr);
+    let d = chain([arr[0]]);
+    for (let i = 1; i < arr.length - 1; i++) {
+      let [x, y] = arr[i],
+        [X, Y] = arr[i + 1];
+      d += ' Q' + x + ' ' + y + ' ' + (x + X) / 2 + ' ' + (y + Y) / 2;
+    }
+    return d + ' L' + arr.at(-1).join(' ');
+  }
+  function shadow(x, y, r, h) {
+    ellipse(x, y, r, h, '#97613b13', null);
+    ellipse(x + 4, y, r * 0.78, h * 0.7, '#7e532919', null);
+  }
+  function flower(x, y, z = 1, k = '#edb0a0', rot = 0) {
+    at(
+      x,
+      y,
+      () => {
+        for (let i = 0; i < 5; i++)
+          at(
+            0,
+            0,
+            () => {
+              path('M0 1C-17 -11 -10 -26 -2 -19Q3 -23 8 -17Q14 -11 0 1', k, '#986552', 1.4);
+              line('M0 -3L-2 -12', '#ffebd7', 1.5);
+            },
+            (i * 2 * pi) / 5,
+          );
+        circle(0, 0, 5, gold, '#936737', 1.2);
+        for (let i = 0; i < 5; i++) dot(5 * cos(i * 1.256), 5 * sin(i * 1.256), 1.7, white);
+      },
+      rot,
+      z,
+    );
+  }
+  function shine(x, y, s = 1, k = '#e7a347') {
+    at(x, y, () => path('M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13', k, null), 0, s);
+  }
+  function eye(x, y, r = 7, closed = false, dx = 0) {
+    at(
+      x,
+      y,
+      () => {
+        if (closed) {
+          line('M-7 -1Q0 8 7 -1', dark, 2.8);
+          return;
+        }
+        ellipse(0, 0, 7, 9, dark, null);
+        dot(-1 + dx, -4, 2.45, white);
+        dot(2, 4, 1.1, '#ddaf73');
+      },
+      0,
+      r / 7,
+    );
+  }
+  function mark(x, y, ok = true, r = 12) {
+    at(
+      x,
+      y,
+      () => {
+        circle(0, 0, 12, ok ? green : red, white, 1.5);
+        line(ok ? 'M-6 0L-1 5 6 -5' : 'M-4 -4L4 4M4 -4L-4 4', white, 2.5);
+      },
+      0,
+      r / 12,
+    );
+  }
+  const ease = x => {
+    x = clamp(x, 0, 1);
+    return x * x * (3 - 2 * x);
+  };
+  function badge(x, y, k, color = green) {
+    at(x, y, () => {
+      circle(0, 0, 15, color, white, 2);
+      label(0, 1, k, 18, white);
+    });
+  }
+  function fitText(x, y, s, size = 21, width = 180, k = ink) {
+    C.save();
+    C.font = '600 ' + size + 'px "Segoe UI","Microsoft YaHei",sans-serif';
+    C.fillStyle = k;
+    C.textAlign = 'center';
+    C.textBaseline = 'middle';
+    C.fillText(s, x, y, width);
+    C.restore();
+  }
+  function choice(x, y, checked, fn, w = 66, h = w) {
+    at(x, y, () => {
+      box(
+        -w / 2,
+        -h / 2,
+        w,
+        h,
+        15,
+        checked ? '#e7efdb' : white,
+        checked ? green : '#b8a486',
+        checked ? 3 : 1.7,
+      );
+      fn();
+    });
+  }
+  function pulse(x, y, z = 1) {
+    at(
+      x,
+      y,
+      () => {
+        circle(0, 0, 12, white, '#97623e', 2);
+        dot(0, 0, 5, red);
+      },
+      0,
+      z,
+    );
+  }
+  const saveKey = 'boopland:' + slug + ':v1';
+  let book = { level: 0, stars: {}, list: [], draft: null },
+    blocked = false;
+  try {
+    let data = JSON.parse((F?.storage ?? localStorage).getItem(saveKey));
+    if (data && Array.isArray(data.list) && data.stars) Object.assign(book, data);
+  } catch {}
+  let level = F?.pick(count) ?? clamp(book.level | 0, 0, count - 1),
+    free = false,
+    S,
+    U = {},
+    history = [],
+    active = null,
+    stamp = 0,
+    view = null,
+    paintOnly = false;
+  let tools = [],
+    lastFlash = '',
+    until = 0,
+    force = false,
+    pending = 0,
+    drawScale = 1,
+    currentFrame = 0;
+  const now = () => performance.now();
+  // Only archived drafts carry their own undo tail. Keep the original v1
+  // document shape for the open work and skip a broken entry in isolation.
+  const isIndex = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
+  const draftKey = (n, blank) => (blank ? 'free' : 'main-' + n);
+  function usable(d) {
+    return (
+      !!d &&
+      isIndex(d.level, count) &&
+      typeof d.free === 'boolean' &&
+      !(story && d.free) &&
+      d.S &&
+      typeof d.S === 'object' &&
+      isIndex(d.paletteIndex, 5) &&
+      app.valid(d.S, d.level, d.free)
+    );
+  }
+  function cleanTail(t, d) {
+    if (!Array.isArray(t) || !usable(d)) return [];
+    return t
+      .slice(-48)
+      .filter(x => Array.isArray(x) && x.length === 2 && usable({ ...d, S: x[0], paletteIndex: x[1] }));
+  }
+  function shortTail() {
+    let budget = serial === 455 ? 70000 : 24000,
+      from = history.length;
+    while (from > 0) {
+      const size = JSON.stringify(history[from - 1]).length;
+      if (size > budget && from < history.length) break;
+      from--;
+      budget -= size;
+    }
+    return history.slice(from);
+  }
+  function restoreBook() {
+    const object = o => !!o && typeof o === 'object' && !Array.isArray(o);
+    const prior = object(book.folders) ? book.folders : {};
+    if (!object(book.stars)) book.stars = {};
+    book.stars = Object.fromEntries(
+      Object.entries(book.stars).filter(
+        ([k, v]) => isIndex(+k, count) && Number.isInteger(v) && v > 0 && v <= 3,
+      ),
+    );
+    if (!isIndex(book.level, count)) book.level = 0;
+    if (!isIndex(level, count)) level = book.level;
+    if (!usable(book.draft)) book.draft = null;
+    book.trail = cleanTail(book.trail, book.draft);
+    book.list = book.list.filter(usable).slice(0, 12);
+    if (book.plates)
+      book.plates = Object.fromEntries(
+        Object.entries(book.plates).filter(([k, d]) => usable(d) && d.level === +k),
+      );
+    if (book.traces && !object(book.traces)) book.traces = {};
+    const saved = {};
+    for (let d of [prior.main, prior.free])
+      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: [] };
+    for (let entry of Object.values(book.pages || {})) {
+      const d = entry?.draft;
+      if (usable(d)) saved[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
+    }
+    if (book.draft) delete saved[draftKey(book.draft.level, book.draft.free)];
+    book.pages = saved;
+    delete book.folders;
+  }
+  // A tab that navigates away must never publish its stale copy over a newer
+  // session. For an explicit edit, the latest edit owns this one canvas only.
+  let lastPublished = null;
+  function blendDisk(other) {
+    if (!other || !Array.isArray(other.list) || !other.stars) return;
+    for (let [i, score] of Object.entries(other.stars))
+      if (isIndex(+i, count) && [1, 2, 3].includes(score)) book.stars[i] = max(score, book.stars[i] || 0);
+    const unique = new Set();
+    book.list = [...book.list.slice(0, 1), ...other.list.filter(usable), ...book.list.slice(1)]
+      .filter(item => {
+        const str = JSON.stringify(item);
+        if (unique.has(str)) return false;
+        unique.add(str);
+        return true;
+      })
+      .slice(0, 12);
+    if (serial === 442 && other.plates) {
+      book.plates ??= {};
+      for (const [i, d] of Object.entries(other.plates))
+        if (usable(d) && d.level === +i && (free || +i !== level || !book.plates[i])) book.plates[i] = d;
+    }
+    if (serial === 466 && other.traces) book.traces = { ...other.traces, ...book.traces };
+    if (serial === 463 && Array.isArray(other.codes))
+      book.codes = Array.from(
+        new Set([...(Array.isArray(book.codes) ? book.codes : []), ...other.codes]),
+      ).slice(0, 6);
+    for (const entry of [...Object.values(other.pages || {}), other]) {
+      const d = entry?.draft;
+      if (!usable(d) || draftKey(level, free) === draftKey(d.level, d.free)) continue;
+      book.pages[draftKey(d.level, d.free)] = { draft: d, trail: cleanTail(entry.trail, d) };
+    }
+    if (free && isIndex(other.level, count)) book.level = other.level;
+  }
+  function publishWithoutConflict(passive) {
+    if (F || !lastPublished) return true;
+    try {
+      const disk = localStorage.getItem(saveKey);
+      if (disk === lastPublished) return true;
+      if (passive) return false;
+      if (disk) blendDisk(JSON.parse(disk));
+    } catch {}
+    return true;
+  }
+  function publish(text) {
+    (F?.storage ?? localStorage).setItem(saveKey, text);
+    lastPublished = text;
+    blocked = false;
+  }
+
+  function writeBook() {
+    // On a very small quota retry without *serialized* undo stacks only.
+    // The open session keeps its history even when persistence is unavailable.
+    try {
+      publish(JSON.stringify(book));
+    } catch {
+      try {
+        publish(JSON.stringify(book, (k, v) => (k === 'trail' ? undefined : v)));
+      } catch {
+        blocked = true;
+      }
+    }
+  }
+  function persist(passive = false) {
+    if (!S || active !== null || !publishWithoutConflict(passive)) return;
+    if (!free) book.level = level;
+    book.draft = { level, free, S: clone(S), paletteIndex };
+    book.trail = shortTail();
+    writeBook();
+  }
+  function park() {
+    if (!S) return;
+    persist();
+    book.pages[draftKey(level, free)] = { draft: book.draft, trail: book.trail };
+  }
+  function remember() {
+    history.push([clone(S), paletteIndex]);
+    if (history.length > 48) history.shift();
+  }
+  function resume() {
+    U = {};
+    if (app.resume) app.resume();
+  }
+  function undo() {
+    if (active !== null) return;
+    if (app.review?.()) return app.reviewUndo?.();
+    if (!history.length) return;
+    [S, paletteIndex] = history.pop();
+    lastFlash = '';
+    resume();
+    commit();
+  }
+  function refresh() {
+    if (!S) return;
+    document.title = t('title');
+    $('pick').textContent = (free ? t('free') : t('menu') + ' ' + (level + 1) + ' / ' + count) + ' ▾';
+    $('branch').textContent = t(!story && free ? 'regular' : 'branch');
+    $('points').textContent = free ? '✧' : stars(book.stars[level] || 0);
+    $('session').textContent = F?.saveNote || '';
+    $('tip').textContent = lastFlash && now() < until ? t(lastFlash) : app.tip();
+    $('progress').textContent = app.status?.() || '';
+    const review = app.review?.();
+    $('undo').disabled = review ? !app.reviewCanUndo?.() : !history.length;
+    $('reset').disabled = !!review;
+    $('pick').disabled = !!review;
+    $('branch').disabled = !!review;
+    $('gallery').disabled = !!review;
+    $('main').textContent = t(app.button?.() || 'done');
+    tools = app.tools?.() || [];
+    const wrap = $('extras');
+    if (wrap.children.length !== tools.length)
+      wrap.replaceChildren(...tools.map((_, i) => button('', () => tools[i]?.[1]())));
+    tools.forEach(([key, _, on, disabled], i) => {
+      let b = wrap.children[i];
+      b.textContent = t(key);
+      b.className = on ? 'on' : '';
+      b.disabled = !!disabled;
+    });
+  }
+  function flash(key, ms = 2300) {
+    lastFlash = key;
+    until = now() + ms;
+    refresh();
+    setTimeout(() => {
+      if (now() >= until) refresh();
+    }, ms + 25);
+  }
+  function commit() {
+    persist();
+    refresh();
+    request();
+  }
+  function mutate(fn) {
+    remember();
+    lastFlash = '';
+    fn();
+    commit();
+  }
+  function cycle() {
+    mutate(() => (paletteIndex = (paletteIndex + 1) % palette.length));
+  }
+  function start(i = level, blank = false, recover = false) {
+    if (recover) i = clamp(book.draft?.level ?? i, 0, count - 1);
+    active = null;
+    history = [];
+    lastFlash = '';
+    level = i;
+    free = blank;
+    paletteIndex = i % 5;
+    S = app.init();
+    delete book.pages[draftKey(i, blank)];
+    if (recover && book.draft && book.draft.level === i && book.draft.free === blank) {
+      S = clone(book.draft.S);
+      paletteIndex = book.draft.paletteIndex | 0;
+      history = (book.trail || []).slice();
+    }
+    resume();
+    commit();
+  }
+  function fit() {
+    const stage = $('stage'),
+      z = min(stage.clientWidth / W, stage.clientHeight / H);
+    if (z <= 0) return;
+    canvas.style.width = W * z + 'px';
+    canvas.style.height = H * z + 'px';
+    const pixels = clamp(Math.ceil(z * (devicePixelRatio || 1) * W), 720, 1800);
+    if (pixels !== canvas.width) {
+      canvas.width = pixels;
+      canvas.height = round((pixels * H) / W);
+    }
+    drawScale = pixels / W;
+    request();
+  }
+  // A small repeat of irregular pencil fibres stays still while the artwork moves.
+  const fibre = (() => {
+    const tile = document.createElement('canvas'),
+      size = 236,
+      g = tile.getContext('2d');
+    tile.width = tile.height = size;
+    const img = g.createImageData(size, size),
+      r = random(73581);
+    for (let j = 0; j < img.data.length; j += 4) {
+      const shade = r() < 0.48 ? [101, 65, 32] : [255, 251, 234];
+      img.data.set([...shade, round(25 * r())], j);
+    }
+    g.putImageData(img, 0, 0);
+    g.lineWidth = 0.5;
+    for (let i = 0; i < 1720; i++) {
+      const x = r() * size,
+        y = r() * size,
+        d = r() * 8;
+      g.strokeStyle = i % 2 ? '#fff9ce29' : '#744e3215';
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + d, y - d * (0.72 + r() * 0.42));
+      g.stroke();
+    }
+    return C.createPattern(tile, 'repeat');
+  })();
+  function draw() {
+    C.setTransform(drawScale, 0, 0, drawScale, 0, 0);
+    C.lineJoin = 'round';
+    C.lineCap = 'round';
+    C.clearRect(0, 0, W, H);
+    C.save();
+    app.draw(currentFrame);
+    C.restore();
+    C.save();
+    C.globalCompositeOperation = 'source-atop';
+    C.scale(0.74, 0.74);
+    C.fillStyle = fibre;
+    C.fillRect(0, 0, W / 0.74, H / 0.74);
+    C.restore();
+  }
+  function request() {
+    if (!pending && !document.hidden) pending = requestAnimationFrame(frame);
+  }
+  function frame(ts) {
+    pending = 0;
+    if (dialog.open || document.hidden) return;
+    const dt = clamp(ts - stamp, 0, 42);
+    stamp = ts;
+    currentFrame = ts;
+    if (app.step && app.step(dt, ts)) request();
+    draw();
+  }
+  function eventPoint(e) {
+    const b = canvas.getBoundingClientRect();
+    return {
+      x: clamp(((e.clientX - b.left) * W) / b.width, 0, W),
+      y: clamp(((e.clientY - b.top) * H) / b.height, 0, H),
+    };
+  }
+  let gesture = null;
+  function abortGesture() {
+    if (active === null) return;
+    const id = active;
+    active = null;
+    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    if (gesture && !app.committed?.()) {
+      [S, paletteIndex, history] = gesture;
+      gesture = null;
+      app.abort?.();
+      resume();
+    }
+    gesture = null;
+    lastFlash = '';
+    refresh();
+    request();
+  }
+  function handle(e) {
+    if (active !== null && active !== e.pointerId) return;
+    if (e.type !== 'pointerdown' && active === null) return;
+    let { x, y } = eventPoint(e);
+    if (e.type === 'pointerdown') {
+      if (e.button !== 0 || active !== null) return;
+      canvas.setPointerCapture(e.pointerId);
+      active = e.pointerId;
+      lastFlash = '';
+      gesture = app.review?.() || app.immediate?.() ? null : [clone(S), paletteIndex, history.slice()];
+      app.down?.(x, y);
+    } else if (active !== null) {
+      if (e.type === 'pointermove') app.move?.(x, y);
+      else if (e.type !== 'pointerup') return abortGesture();
+      else {
+        active = null;
+        gesture = null;
+        app.up?.(x, y, false);
+        persist();
+      }
+    }
+    refresh();
+    request();
+  }
+  for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture'])
+    canvas.addEventListener(name, handle);
+  const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+  function element(tag, txt = '', cls = '') {
+    let o = document.createElement(tag);
+    o.textContent = txt;
+    o.className = cls;
+    return o;
+  }
+  function button(label, fn, cls = '') {
+    let b = element('button', label, cls);
+    b.onclick = () => {
+      if (active === null) fn();
+    };
+    return b;
+  }
+  function row(...nodes) {
+    let r = element('div', '', 'row');
+    r.append(...nodes);
+    return r;
+  }
+  function close() {
+    dialog.close();
+    view = null;
+    stamp = 0;
+    request();
+  }
+  function panel(title, redraw) {
+    view = redraw;
+    sheet.replaceChildren();
+    let x = button('×', close, 'x');
+    x.setAttribute('aria-label', t('close'));
+    sheet.append(row(element('h2', title), x));
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  dialog.addEventListener('cancel', e => {
+    e.preventDefault();
+    close();
+  });
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+    }
+  });
+  function help() {
+    panel(t('help'), help);
+    sheet.append(element('p', t('desc')), element('p', t('guide')));
+    if (text.extra) sheet.append(element('p', t('extra')));
+    if (text.rules) sheet.append(element('h2', t('branch')), element('p', t('rules')));
+    sheet.append(button(t('resume'), close, 'prime'));
+  }
+  function visit(i, blank = false) {
+    if (i === level && blank === free) return;
+    park();
+    const entry = book.pages[draftKey(i, blank)];
+    if (entry && entry.draft.level === i) {
+      book.draft = entry.draft;
+      book.trail = entry.trail;
+      start(i, blank, true);
+    } else start(i, blank);
+  }
+  function openCopy(item) {
+    visit(item.level, item.free);
+    remember();
+    S = clone(item.S);
+    paletteIndex = item.paletteIndex;
+    active = null;
+    lastFlash = '';
+    resume();
+    commit();
+  }
+  function menu() {
+    panel(t('menu'), menu);
+    const grid = element('div', '', 'grid');
+    for (let i = 0; i < count; i++) {
+      const b = button(
+        String(i + 1),
+        () => {
+          close();
+          visit(i);
+        },
+        i === level && !free ? 'on' : '',
+      );
+      if (story && i && !book.stars[i - 1]) b.disabled = true;
+      if (book.pages[draftKey(i, false)]?.trail.length) {
+        b.classList.add('draft');
+        b.title = t('draft');
+      }
+      b.append(element('small', stars(book.stars[i] || 0)));
+      grid.append(b);
+    }
+    sheet.append(grid);
+    if (!story)
+      sheet.append(
+        button(
+          t('free'),
+          () => {
+            close();
+            visit(book.pages.free?.draft.level ?? level, true);
+          },
+          'free',
+        ),
+      );
+  }
+  function imageOf(code, item) {
+    const before = [S, U, paletteIndex, level, free, drawScale],
+      origWidth = canvas.width,
+      origHeight = canvas.height;
+    if (item) {
+      S = item.S;
+      U = {};
+      paletteIndex = item.paletteIndex;
+      level = item.level;
+      free = item.free;
+    }
+    const large = code === 'full',
+      temp = document.createElement('canvas'),
+      ctx = temp.getContext('2d');
+    temp.width = large ? 1440 : code === 'thumb' ? 300 : 720;
+    temp.height = (temp.width * H) / W;
+    ctx.fillStyle = '#fcf2df';
+    ctx.fillRect(0, 0, temp.width, temp.height);
+    if (large && canvas.width < temp.width) {
+      canvas.width = temp.width;
+      canvas.height = temp.height;
+      drawScale = temp.width / W;
+    }
+    paintOnly = true;
+    draw();
+    ctx.drawImage(canvas, 0, 0, temp.width, temp.height);
+    if (canvas.width !== origWidth) {
+      canvas.width = origWidth;
+      canvas.height = origHeight;
+    }
+    paintOnly = false;
+    [S, U, paletteIndex, level, free, drawScale] = before;
+    draw();
+    return temp.toDataURL(large ? 'image/png' : 'image/webp', 0.87);
+  }
+  function pict(src) {
+    const i = element('img');
+    i.src = src;
+    i.alt = t('title');
+    return i;
+  }
+  function download(item) {
+    const a = element('a');
+    a.download = slug + '-' + Date.now() + '.png';
+    a.href = imageOf('full', item);
+    a.click();
+  }
+  function addWork() {
+    const item = { S: clone(S), level, free, paletteIndex };
+    if (JSON.stringify(book.list[0]) !== JSON.stringify(item)) book.list.unshift(item);
+    book.list.length = min(book.list.length, 12);
+    persist();
+  }
+  function album() {
+    panel(t('album'), album);
+    const list = element('div', '', 'gallery');
+    book.list.forEach((item, j) => {
+      const btn = button('', () => inspect(j));
+      btn.append(
+        pict(imageOf('thumb', item)),
+        element('small', item.free ? t('free') : String(item.level + 1)),
+      );
+      list.append(btn);
+    });
+    app.shelf?.();
+    sheet.append(element('p', book.list.length ? t('recent') : t('empty')), list);
+    if (book.list.length && app.exhibit)
+      sheet.append(
+        button(
+          t('exhibit'),
+          () => {
+            close();
+            app.exhibit();
+            request();
+            refresh();
+          },
+          'prime',
+        ),
+      );
+  }
+  function inspect(j) {
+    const item = book.list[j];
+    panel(t('album'), () => inspect(j));
+    const reopen = button(
+      t('revise'),
+      () => {
+        close();
+        openCopy(item);
+      },
+      'on',
+    );
+    reopen.id = 'revise';
+    sheet.append(
+      pict(imageOf('show', item)),
+      button(t('download'), () => download(item), 'prime'),
+      ...(app.tag?.(item, j) || []),
+      reopen,
+      button(t('album'), album),
+    );
+  }
+  function finished(score, detail, kept = false) {
+    const targets = book.stars,
+      limit = count;
+    if (score && !free) targets[level] = max(score, targets[level] || 0);
+    if (story && score && !kept) {
+      addWork();
+      kept = true;
+    }
+    commit();
+    const last = !free && score && Object.keys(targets).length === limit;
+    panel(t(free ? 'done' : !score ? 'again' : last ? 'all' : 'complete'), () =>
+      finished(score, detail, kept),
+    );
+    if (!free) sheet.append(element('div', stars(score), 'stars'));
+    sheet.append(pict(imageOf('show')));
+    if (app.feedback?.()) sheet.append(element('p', app.feedback()));
+    if (detail) sheet.append(element('p', t(detail)));
+    const hold = button(t(kept ? 'saved' : 'save'), () => {
+      addWork();
+      finished(score, detail, true);
+    });
+    hold.disabled = kept;
+    if (!story || score)
+      sheet.append(
+        row(
+          hold,
+          button(t('download'), () => download()),
+        ),
+      );
+    if (kept && (blocked || F)) sheet.append(element('small', t('local')));
+    const again = button(t('back'), close);
+    let next = button(
+      t(free ? 'retry' : last && level === limit - 1 ? 'menu' : 'next'),
+      () => {
+        if (!free && last && level === limit - 1) return menu();
+        close();
+        if (free) {
+          remember();
+          S = app.init();
+          resume();
+          commit();
+        } else visit((level + 1) % limit);
+      },
+      'prime',
+    );
+    sheet.append(score || free ? row(again, next) : button(t('back'), close, 'prime'));
+  }
+  const app = (() => {
+    const gears = [2, 1, 3, -1],
+      slot = x => ((x % 12) + 12) % 12;
+    const windows = () => (!free && level < 3 ? [6] : [4, 6, 8]);
+    const pieces = () => (free || level >= 5 ? 3 : 2);
+    function script(i) {
+      const speed = i < 3 ? 0 : [1, 3, 2, 0][i % 4];
+      let first = i < 3 ? 6 : [4, 6, 8][i % 3],
+        time = i < 3 ? 2 * i : 2 * (i % 4);
+      let plan = [{ t: time, x: first, want: 3 }];
+      if (i >= 3) {
+        const options = [];
+        for (let t = 2; t <= 16; t += 2) {
+          const x = slot(first + (t * gears[speed]) / 2);
+          if (![4, 6, 8].includes(x) || x === first) continue;
+          const flag = slot(first + t) === x ? 3 : 1;
+          options.push({ t: t + time, x, want: flag });
+        }
+        if (options.length) plan.push(options[i % options.length]);
+        else plan.push({ t: time + 12, x: first, want: 2 });
+      }
+      if (i >= 5) {
+        const choices = [];
+        for (let t = 0; t < 24; t += 2)
+          for (let x of [4, 6, 8]) {
+            if (plan.some(p => p.t === t || slot(x - t + p.t) === p.x)) continue;
+            choices.push({ t, x, want: 4 });
+          }
+        plan.push(choices[(i * 7) % choices.length]);
+      }
+      return { plan, speed };
+    }
+    const acts = () => (free ? [] : script(level).plan);
+    const pos = (i, t) => slot(S.stickers[i] + t * (i ? 1 : gears[S.gear] / 2));
+    const atTime = ({ t, x, want }) => {
+      const show = range(pieces(), i => (pos(i, t) === x ? 1 << i : 0)).reduce((a, b) => a + b);
+      return (show & 4 ? 4 : show) === want;
+    };
+    const done = () => acts().filter(atTime).length;
+    const tick = () => (U.play ? U.t : S.tick);
+    function actor(i, x, y, s = 1, bob = 0) {
+      at(
+        x,
+        y,
+        () => {
+          if (i === 0) {
+            ellipse(-15, 11, 19, 14, '#edc897');
+            ellipse(3, -4, 19, 18, '#fff1cf');
+            at(
+              -3,
+              -16,
+              () => {
+                path('M-10 2Q-32 -20 -23 -27Q-13 -34 -4 -4Q-5 -33 4 -31Q14 -28 5 1Z', '#ffe6bd', ink, 2.1);
+                line('M-17 -19L-10 -8M1 -20L1 -9', pink, 3);
+              },
+              bob * 0.16,
+            );
+            eye(9, -6, 3.2);
+            ellipse(18, -1, 3, 2.6, ink, null);
+            dot(6, 3, 4, '#e09d74');
+            circle(-32, 10, 8, white);
+            ellipse(-6, 22, 16, 5, white);
+            at(3, 12, () => ellipse(7, -2, 12, 5, '#ffe4bc'), -0.4 + bob * 0.4);
+            path('M-16 5L-28 -4L-26 9Z', '#d97a52');
+            circle(-14, 6, 5, '#df7856');
+          } else if (i === 1) {
+            path('M-6 -30C-55 -14 -23 43 9 19Q29 11 24 -9C8 13 -21 -2 -6 -30', '#f6bd49', '#a66b39', 2.6);
+            shine(6, -15, 0.78, '#fff1ac');
+            shine(20, -23, 0.38, white);
+          } else {
+            path(
+              'M-35 15Q-51 2 -29 -12Q-19 -32 4 -28Q23 -30 25 -10C50 -14 56 16 35 19Q-3 28 -35 15',
+              '#aecaca',
+              '#537a79',
+              2.6,
+            );
+            line('M-32 4Q-25 12 -7 5M5 -7Q14 -13 19 -2', white, 2.1);
+          }
+        },
+        0,
+        s,
+      );
+    }
+    const sceneX = (i, m) => 240 + (i - (m - 1) / 2) * 145;
+    const place = q => 240 + (q - 6) * 64;
+    function sceneCard(a, j) {
+      at(sceneX(j, acts().length), 39, () => {
+        const ok = atTime(a),
+          on = abs(tick() - a.t) < 0.46;
+        box(-66, -33, 132, 66, 14, ok ? '#edf3d9' : white, on ? green : '#b99974', on ? 3 : 1.6);
+        fitText(-40, -11, windows().indexOf(a.x) + 1, 19, 36, ink);
+        label(-40, 13, '◷' + a.t, 15, '#956139');
+        for (let i of [1, 0, 2])
+          if (a.want & (1 << i)) actor(i, 18 + (i === 1 ? 16 : i === 0 ? -5 : 0), i === 1 ? -7 : 7, 0.5);
+        if (ok) mark(52, -22, true, 11);
+      });
+    }
+    function drawLamp(t) {
+      const w = windows(),
+        c = hues()[0];
+      shadow(240, 340, 160, 13);
+      for (let x of [62, 418]) {
+        line('M' + x + ' 147V325', '#9c6740', 3);
+        at(x, 315, () => {
+          circle(0, 1, 8, gold);
+          for (let i = -2; i <= 2; i++) line('M0 9L' + 6 * i + ' 37', '#ad5835', 4);
+        });
+      }
+      path(
+        'M56 132Q40 188 56 287Q237 326 422 287Q444 192 422 132Q237 102 56 132Z',
+        mix(39, 100, 439, 240, '#d69354', '#bc7144'),
+        ink,
+        3,
+      );
+      path(
+        'M60 143Q237 121 419 143L415 276Q239 308 64 276Z',
+        mix(112, 113, 222, 280, '#ebb86d', '#f8d993'),
+        ink,
+      );
+      for (let j = 0; j < 18; j++) line('M' + (66 + j * 20) + ' 146v124', '#9f744638', 2);
+      for (let [j, q] of w.entries()) {
+        const x = place(q),
+          y = 210 + (q === 6 ? 4 : 0),
+          width = w.length === 1 ? 205 : 108;
+        at(
+          x,
+          y,
+          () => {
+            let mask = box(
+              -width / 2,
+              -66,
+              width,
+              133,
+              47,
+              mix(-30, -64, 34, 65, '#ffefba', '#ffcf7c'),
+              '#8a5333',
+              5,
+            );
+            C.save();
+            C.clip(mask);
+            for (let i of [1, 0, 2]) {
+              if (i >= pieces()) continue;
+              let delta = slot(pos(i, t) - q + 6) - 6;
+              if (abs(delta) > 2.5) continue;
+              const covered = i !== 2 && pieces() === 3 && abs(slot(pos(i, t) - pos(2, t) + 6) - 6) < 0.5;
+              if (covered) continue;
+              actor(
+                i,
+                delta * 64 + (i === 0 ? -8 : i === 1 ? 16 : 0),
+                i === 0 ? 23 + sin(t * pi) * 3 : i === 1 ? -26 : 1,
+                w.length === 1 ? 1.18 : 0.91,
+                sin(t * 3),
+              );
+            }
+            C.restore();
+            box(-width / 2 + 5, -61, width - 10, 123, 43, null, '#fff4c5b0', 2);
+            if (!paintOnly) badge(0, 67, j + 1, '#865436');
+            if (
+              abs(pos(0, t) - q) < 0.35 &&
+              abs(pos(1, t) - q) < 0.35 &&
+              ((!free && level < 5) || abs(pos(2, t) - q) > 0.65)
+            ) {
+              shine(-width * 0.26, -33, 0.8);
+              shine(width * 0.33, 17, 0.56);
+            }
+          },
+          0.036 * (q - 6),
+        );
+      }
+      if (w.length === 1)
+        for (let i of [-1, 1])
+          at(240 + i * 143, 214, () => {
+            flower(0, 0, 1.05, '#c9794f');
+            shine(0, 39);
+            shine(0, -39);
+          });
+      path('M35 139Q135 77 241 91Q355 78 445 139Q254 113 35 139', mix(0, 91, 0, 128, '#955735', c), ink, 3);
+      line('M48 137Q243 108 431 136', '#f9d380', 3);
+      box(196, 84, 88, 15, 7, '#b37b4e');
+      path('M58 282Q237 309 422 282L440 307Q242 342 40 307Z', '#a86240', ink, 2.6);
+      line('M54 301Q240 330 427 301', '#f7cb81', 3);
+      if (!paintOnly)
+        for (let j = 0; j < 24; j++)
+          at(66 + (348 * j) / 23, 322, () => line('M0 0v' + (j % 4 === 0 ? 13 : 7), ink, 2));
+      if (!paintOnly) {
+        let x = 66 + (348 * min(23, t)) / 23;
+        circle(x, 333, 11, gold, ink);
+        label(240, 358, '◷ ' + Math.floor(t) + ' / 23', 16);
+      }
+    }
+    function alignRabbit() {
+      if (!S.selected && S.tick % 2 && abs(gears[S.gear]) % 2 === 1) {
+        S.tick = S.tick === 23 ? 22 : S.tick + 1;
+        U.sel = acts().findIndex(a => a.t === S.tick);
+        flash('aligned', 1600);
+      }
+    }
+    function placeSticker(x) {
+      const v = clamp(round((x - 42) / 36), 0, 11);
+      S.stickers[S.selected] = slot(round(v - S.tick * (S.selected ? 1 : gears[S.gear] / 2)));
+    }
+    function seek(x) {
+      S.tick = round(clamp(((x - 66) / 348) * 23, 0, 23));
+      U.sel = acts().findIndex(a => a.t === S.tick);
+    }
+    function programme(i) {
+      const item = book.list[i],
+        before = [S, level, free, paletteIndex, paintOnly];
+      S = item.S;
+      level = item.level;
+      free = item.free;
+      paletteIndex = item.paletteIndex;
+      paintOnly = true;
+      at(-15, 7, () => drawLamp(U.t), 0, 1.06);
+      [S, level, free, paletteIndex, paintOnly] = before;
+      for (let j = 0; j < book.list.length; j++)
+        dot(240 + (j - (book.list.length - 1) * 0.5) * 28, 414, i === j ? 7 : 4, i === j ? red : '#c6ac7f');
+    }
+    function forward() {
+      U.show = (U.show + 1) % book.list.length;
+      U.t = book.list[U.show].S.tick;
+      U.elapsed = 0;
+      request();
+      refresh();
+    }
+    function freeze() {
+      if (U.play) S.tick = round(U.t) % 24;
+      U.play = false;
+    }
+    return {
+      init: () => ({
+        gear: 0,
+        selected: 0,
+        tick: free ? 0 : acts()[0].t,
+        stickers: free ? [5, 7, 1] : level === 0 ? [2, 6, 9] : [1, 10, 3],
+      }),
+      draw() {
+        if (U.show != null && !paintOnly) return programme(U.show);
+        if (!paintOnly) acts().forEach(sceneCard);
+        const t = tick();
+        at(0, paintOnly ? 10 : 0, () => drawLamp(t));
+        if (paintOnly) return;
+        box(20, 379, 440, 70, 15, white, '#bb996c');
+        for (let j = 0; j < 12; j++) {
+          const x = 42 + j * 36,
+            q = windows().indexOf(j);
+          if (q >= 0) {
+            circle(x, 414, 16, '#eee0c8', '#c1915f', 1.5);
+            label(x, 414, q + 1, 19, ink);
+          } else dot(x, 414, 3, '#c9ac84');
+        }
+        actor(S.selected, 42 + 36 * pos(S.selected, t), 417, 0.71);
+      },
+      down(x, y) {
+        if (U.show != null) return forward();
+        freeze();
+        if (!free && y < 83) {
+          const j = acts().findIndex((a, i) => abs(sceneX(i, acts().length) - x) < 70);
+          if (j >= 0) {
+            U.sel = j;
+            S.tick = acts()[j].t;
+            const a = acts()[j];
+            S.selected = a.want === 4 ? 2 : a.want === 2 ? 1 : a.want === 3 && pos(0, S.tick) === a.x ? 1 : 0;
+          }
+          return;
+        }
+        if (y > 367) {
+          remember();
+          alignRabbit();
+          U.drag = true;
+          placeSticker(x);
+        } else {
+          remember();
+          U.seek = true;
+          seek(x);
+        }
+      },
+      move(x, y) {
+        if (U.drag) placeSticker(x);
+        else if (U.seek) seek(x);
+      },
+      up(x, y) {
+        this.move(x, y);
+        U.drag = U.seek = false;
+      },
+      step(dt) {
+        if (!U.play) return false;
+        if (U.show != null && (U.elapsed += dt) > 12720) forward();
+        U.t = (U.t + dt / 530) % 24;
+        return true;
+      },
+      review: () => U.show != null,
+      exhibit() {
+        U = { show: 0, t: book.list[0].S.tick, play: true, elapsed: 0 };
+      },
+      tools: () =>
+        U.show != null
+          ? [
+              [
+                U.play ? 'pause' : 'play',
+                () => {
+                  U.play = !U.play;
+                  refresh();
+                  request();
+                },
+                U.play,
+              ],
+              ['next', forward],
+            ]
+          : [
+              [
+                ['rabbit', 'moon', 'cloud'][S.selected],
+                () => {
+                  freeze();
+                  S.selected = (S.selected + 1) % pieces();
+                  commit();
+                },
+              ],
+              [
+                'v' + S.gear,
+                () =>
+                  mutate(() => {
+                    freeze();
+                    let x = pos(0, S.tick);
+                    S.gear = (S.gear + 1) % 4;
+                    S.stickers[0] = slot(round(x - (S.tick * gears[S.gear]) / 2));
+                  }),
+              ],
+              [
+                U.play ? 'pause' : 'play',
+                () => {
+                  if (U.play) freeze();
+                  else {
+                    U.play = true;
+                    U.t = S.tick;
+                  }
+                  commit();
+                },
+                U.play,
+              ],
+            ],
+      button: () => (U.show != null ? 'exit' : 'done'),
+      tip: () =>
+        U.show != null
+          ? t('loopTip')
+          : t(free || done() === acts().length ? 'turn' : done() && level > 2 ? 'gear' : 'dial'),
+      status: () =>
+        U.show != null ? U.show + 1 + ' / ' + book.list.length : free ? '' : done() + ' / ' + acts().length,
+      go() {
+        if (U.show != null) {
+          U = {};
+          return;
+        }
+        freeze();
+        const n = done();
+        if (!free && n !== acts().length) {
+          let j = acts().findIndex(a => !atTime(a));
+          S.tick = acts()[j].t;
+          U.sel = j;
+          commit();
+          return flash(n && level > 2 ? 'gear' : 'dial');
+        }
+        if (!free) S.tick = acts()[0].t;
+        finished(3);
+      },
+      valid(s, i, blank) {
+        return (
+          [0, 1, 2, 3].includes(s.gear) &&
+          Number.isInteger(s.selected) &&
+          s.selected >= 0 &&
+          s.selected < (blank || i >= 5 ? 3 : 2) &&
+          Number.isInteger(s.tick) &&
+          s.tick >= 0 &&
+          s.tick < 24 &&
+          Array.isArray(s.stickers) &&
+          s.stickers.length === 3 &&
+          s.stickers.every(x => Number.isInteger(x) && x >= 0 && x < 12)
+        );
+      },
+    };
+  })();
+  $('pick').onclick = () => {
+    if (active === null) menu();
+  };
+  $('branch').onclick = () => {
+    if (active !== null) return;
+    if (app.branch) return app.branch();
+    if (free) visit(book.level || 0, false);
+    else visit(book.pages.free?.draft.level ?? level, true);
+  };
+  $('help').onclick = () => {
+    if (active === null) help();
+  };
+  $('gallery').onclick = () => {
+    if (active === null) album();
+  };
+  $('undo').onclick = undo;
+  $('reset').onclick = () => {
+    if (active === null) {
+      if (app.review?.()) return;
+      remember();
+      lastFlash = '';
+      paletteIndex = level % 5;
+      S = app.init();
+      resume();
+      commit();
+    }
+  };
+  $('main').onclick = () => {
+    if (active === null) {
+      lastFlash = '';
+      app.go();
+      refresh();
+      request();
+    }
+  };
+  window.addEventListener('boopland:languagechange', () => {
+    refresh();
+    view?.();
+    request();
+  });
+  window.addEventListener('pagehide', () => {
+    abortGesture();
+    persist(true);
+  });
+  window.addEventListener('blur', abortGesture);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      abortGesture();
+      persist(true);
+    } else {
+      stamp = 0;
+      request();
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    stamp = 0;
+    request();
+  });
+  new ResizeObserver(fit).observe($('stage'));
+  restoreBook();
+  start(level, !!book.draft?.free, true);
+  fit();
+})();
