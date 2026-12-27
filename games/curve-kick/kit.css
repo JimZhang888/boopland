@@ -48,6 +48,23 @@ canvas:focus-visible{outline-offset:-3px}
 #meter{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--soft);text-align:center;line-height:1.35}
 #meter:empty{display:none}
 #meter b{font-weight:700;color:var(--dark)}
+#meter strong{color:#a14325;font-size:1.1em}
+#boost,#compare{position:absolute;bottom:clamp(9px,3.6%,24px);z-index:1}
+#boost,#compare button{border:1.5px solid #5f7350;border-radius:22px;background:#fffcec;
+  box-shadow:0 2px 0 #3e54284d;min-width:44px;min-height:44px;color:#38563d;font-size:14px}
+#boost{left:3%;padding:6px 13px 6px 9px;gap:3px}
+#boost svg{fill:#ffd267;stroke:#77552e;width:19px}
+#boost[aria-pressed=true],#compare .primary{color:#fffde9;background:#365e47;border-color:#fff5d0}
+#boost[aria-pressed=true] svg{stroke:#ffe79b}
+#boost.prompt{outline:3px solid #e79b32;outline-offset:2px}
+#compare{right:3%}
+#compare .primary svg{color:#ffb093}
+.marks{display:inline-flex;vertical-align:middle;margin-right:9px;gap:4px}
+.marks i{display:inline-grid;place-items:center;font:700 14px/1 "Segoe UI",sans-serif;
+  width:22px;height:22px;border-radius:50%;border:1px dashed #929f85}
+.marks .now{outline:2px solid #57815d;outline-offset:-2px;background:#e0ecd4}
+.marks .hit{border:none;background:#477452;color:white}
+.marks .miss{border:none;background:#f0d8bc;color:#954323}
 #actions,#sheetActions{display:flex;align-items:stretch;justify-content:center;gap:9px;max-width:100%}
 #actions{width:min(610px,100%);min-height:48px}
 #actions button,#sheetActions button,.tile{background:var(--card);border:1.45px solid #aeb49c;
@@ -83,10 +100,12 @@ label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;fon
 label input[type=range]{margin-left:auto;width:41%;min-width:0;flex:none;height:32px}
 label output{font-weight:650;min-width:34px;text-align:right}
 label input[type=checkbox]{width:19px;height:19px}
-#inside .demo{display:flex;gap:7px;margin-bottom:8px}
-.demo svg{flex:1;min-width:0;height:69px;border-radius:12px;background:#e1ead3;stroke:#507756}
+#inside .demo{display:flex;gap:7px;margin-bottom:12px}
+.demo div{flex:1;min-width:0;text-align:center;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.demo svg{display:block;width:100%;height:69px;margin-bottom:4px;border-radius:12px;background:#e1ead3;stroke:#507756}
 .demo svg circle{fill:#fffced}
 .demo svg path{stroke-width:2.8}
+.demo svg .net{stroke:#fffef0;stroke-width:4}
 #sheetActions:empty{display:none}
 @media(min-width:740px) and (min-height:700px){
   .page{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(17px,env(safe-area-inset-bottom))}
@@ -101,6 +120,8 @@ label input[type=checkbox]{width:19px;height:19px}
   #conditions{font-size:12px;flex-direction:column;gap:3px;align-items:end}
   #conditions svg{width:15px;height:15px}
   #mission{font-size:14px}
+  .marks{margin-right:5px;gap:2px}
+  .marks i{width:17px;height:17px;font-size:12px}
   h1{font-size:clamp(17px,5vw,22px)}
   #actions{gap:6px}
   #actions button{font-size:14px;padding:6px 5px;gap:5px}
@@ -110,6 +131,8 @@ label input[type=checkbox]{width:19px;height:19px}
   #sheet{padding:8px 12px 12px}
 }
 @media(max-width:430px){
+  .marks{display:flex;margin-bottom:4px}
+  #boost{padding-inline:7px 10px;font-size:13px}
   #actions button:not(.small) svg{display:none}
   #status{font-size:14px}
   #info{min-height:52px}
@@ -143,20 +166,24 @@ label input[type=checkbox]{width:19px;height:19px}
   .sheetTop{padding:0}
   #sheetActions button{min-height:35px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}#bench{position:relative}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bench{position:relative}
 #bench.aiming:has(#meter:not(:empty)) #actions{visibility:hidden}
 #bench.aiming #meter{position:absolute;bottom:0;min-height:48px;align-content:center;max-width:100%}
 @media(max-height:500px) and (min-aspect-ratio:6/5){
   #bench.aiming #meter{bottom:9%;min-height:65px}
-}#bench.moving #actions{visibility:hidden;pointer-events:none}
+}
+#bench.moving #actions{visibility:hidden;pointer-events:none}
 #bench.moving #meter{position:absolute;bottom:0;min-height:48px;align-content:center}
 #field::after{opacity:.53}
 @media(max-height:500px) and (min-aspect-ratio:6/5){
  #bench.moving #meter{position:relative}
  #bench.moving #actions{display:none}
 }
-@media(max-width:360px){h1{font-size:15px;overflow-wrap:anywhere}header nav button{min-width:37px}}canvas:focus-visible{outline:1px dashed #927a4177;outline-offset:-1px}@media(max-height:425px) and (min-aspect-ratio:6/5){
- #bench.review #meter{display:none}
+@media(max-width:360px){h1{font-size:15px;overflow-wrap:anywhere}header nav button{min-width:37px}}
+canvas:focus-visible{outline:1px dashed #927a4177;outline-offset:-1px}
+@media(max-height:425px) and (min-aspect-ratio:6/5){
+ #bench.review:has(#time:not([hidden])) #meter,#bench.review #meter:has(span){display:none}
 }
 #info{position:relative;z-index:1}
 #mission{word-break:keep-all;overflow-wrap:anywhere}

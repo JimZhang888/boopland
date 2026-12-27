@@ -103,25 +103,59 @@
     return v3((aim-c.x)*vz/c.d,vy,-vz);
   }
   const initial = () => ({aim:0, lift:.74, spin:0, power:0});
-  function gesture(pts,unit,half,power) {
-    // The beginning defines a tangent. After that the deviation from that
-    // tangent gives spin. Reversing towards the start resets the tangent.
-    const end = pts[pts.length-1], dy=end.y;
-    const lead = Math.min(unit*.39,dy);
-    const idx = pts.findIndex(p=>p.y>=lead);
-    const b=pts[Math.max(idx,0)], a=pts[Math.max(idx-1,0)];
-    const x=mix(a.x,b.x,clamp((lead-a.y)/((b.y-a.y)||1),0,1));
-    const slope=x/Math.max(unit*.2,lead);
-    const dev=(end.x-slope*dy)/half;
-    return {
-      aim:clamp(slope*unit*.78*G/half,-8,8),
-      lift:clamp(dy/unit,0,1.45),
-      power:clamp(power,0,1),
-      spin:clamp(Math.sign(dev)*Math.max(0,Math.abs(dev)-.065)*1.34,-1,1)
+  // Measure the bow relative to the straight stroke, independently of event
+  // frequency. A small dead zone keeps a slightly shaky diagonal straight.
+  function strokeSpin(pts,half) {
+    const end=pts.at(-1);
+    if(pts.length<3 || end.y<=0)return 0;
+    let bow=0, i=1;
+    for(const f of [.35,.5,.65]){
+      const y=end.y*f;
+      while(i<pts.length-1 && pts[i].y<y)i++;
+      const a=pts[i-1],b=pts[i];
+      bow+=end.x*f-mix(a.x,b.x,(y-a.y)/(b.y-a.y));
+    }
+    bow/=3*half;
+    return Math.sign(bow)*clamp((Math.abs(bow)-.072)/.415,0,1);
+  }
+
+  // Aim in the plane of the net. Compensate for the change in flight time
+  // with power and spin, leaving a visible, playable offset in crosswinds.
+  const drift=(c,power)=>c.wind*.21*(speed(c,0)/speed(c,power))**2;
+  function aimAt(c,x,y,spin,power) {
+    const ratio=speed(c,0)/speed(c,power);
+    const low=y<0 || (c.n && c.jump && y<.56);
+    const tx=clamp(x+drift(c,power),-6,6);
+    const ty=clamp(y,R+.025,4);
+    const flight=(c.d+R)/speed(c,power);
+    const drop=5.46*(c.d/speed(c,0))**2;
+    const shot={
+      aim:clamp(tx-.015*spin*(c.d+R)**2-.63*c.wind*flight**2,-8,8),
+      lift:low ? .34 : clamp(.74+(ty-1.25-drop*(1-ratio**2))/5.4,.36,1.2),
+      power,spin
     };
+    // Solve only the free flight. Wall, posts and keeper still intercept
+    // the actual ball. Ground shots use their real bounces for lateral aim.
+    for(let i=0;i<3;i++){
+      const p=integrate(c,shot,{solve:true,ground:low});
+      if(!p)break;
+      const dx=tx-p.x,dy=low?0:ty-p.y;
+      if(Math.abs(dx)+Math.abs(dy)<.015)break;
+      shot.aim=clamp(shot.aim+dx,-8,8);
+      const slope=shot.lift<.44?15.4:shot.lift>.98?14.4:5.4;
+      shot.lift=clamp(shot.lift+dy/slope,0,1.45);
+    }
+    return shot;
   }
 
   function simulate(c, shot, forecast=false) {
+    return integrate(c,shot,{forecast});
+  }
+
+  // The aim solver only needs a point on the goal plane. A preview also
+  // checks obstacles and objectives. Only a live shot includes the keeper.
+  function integrate(c,shot,{forecast=false,solve=false,ground=true}){
+    const live=!solve && !forecast;
     let p=v3(c.x,R,c.d), v=launch(c,shot), spin=shot.spin;
     const frames=[],events=[],rings=[], launchSpeed=len(v);
     let last='', goal=null, crossed=null, end=2.85, target=c.kx, wallPass='';
@@ -132,12 +166,12 @@
       t=i*DT;
       // The keeper reads the tangent after a reaction delay. A late curl
       // fools the keeper. Higher levels correct their first read in flight.
-      if(c.skill && t>=delay && !goal && p.z>1 && v.z<0) {
+      if(live && c.skill && t>=delay && !goal && p.z>1 && v.z<0) {
         const guess = p.x + v.x*(p.z-.64)/(-v.z);
         target = clamp(mix(target,guess, t-delay<DT ? .9 : DT*[0,.45,2,4.3][c.skill]),-2.91,2.91);
       }
-      const k=goal ? frames.at(-1).k : keeper(c,Math.max(t-delay,0),target);
-      frames.push({p,k,t});
+      const k=!live ? null : goal ? frames.at(-1).k : keeper(c,Math.max(t-delay,0),target);
+      if(!solve)frames.push({p,k,t});
       const drag= Math.exp(-(rolling ? 1.4 : .0051*len(v))*DT);
       const ax=rolling ? c.wind*.1 : (spin*.030*v.z*v.z+c.wind*1.26);
       v=add(scale(v,drag), v3(ax,rolling?0:-10.35,spin*.030*(-v.z)*v.x), DT);
@@ -149,7 +183,7 @@
           const q=sweep(p,step,a,b,r+R,motion);
           if(q && q.f<=f) { f=q.f; hit={kind,n:q.normal,motion}; }
         }
-        if(!forecast && !goal) {
+        if(!solve && !goal) {
           if(Math.abs(p.z)<.8) {
             for (const [a,b,type] of posts) test(type,a,b,TUBE);
           }
@@ -162,7 +196,7 @@
               test('wall',point(1.44),point(1.51),.425,motion);
             });
           }
-          if(c.skill && Math.abs(p.z-.64)<1.02) {
+          if(live && c.skill && Math.abs(p.z-.64)<1.02) {
             const k1=keeper(c,Math.max(t+remain-delay,0),target);
             const delta=sub(k1.hip,k.hip);
             test('save',k.head,k.head,.419,sub(k1.head,k.head));
@@ -173,9 +207,9 @@
             }
           }
         }
-        if(next.y<R && step.y<0) {
-          const ground=Math.max(0,(R-p.y)/step.y);
-          if(ground<=f) {f=ground;hit={kind:'grass',n:v3(0,1,0),motion:still};}
+        if(ground && next.y<R && step.y<0) {
+          const contact=Math.max(0,(R-p.y)/step.y);
+          if(contact<=f) {f=contact;hit={kind:'grass',n:v3(0,1,0),motion:still};}
         }
         if(goal && next.z < -1.28 && step.z<0) {
           const net=Math.max(0,(-1.28-p.z)/step.z);
@@ -187,6 +221,8 @@
           return lerp3(p,to,(z-p.z)/(to.z-p.z));
         }
         const at = t+DT-remain+remain*f;
+        if(solve && to.z<=-R)return crossing(-R);
+        if(solve && !hit){p=to;break;}
         const atWall=crossing(wallZ(c));
         if(atWall && !wallPass && Math.abs(atWall.x-wallX(c))<=c.n*spacing*.5) {
           wallPass = atWall.y>1.8?'over':atWall.y<.68?'under':'through';
@@ -229,6 +265,7 @@
       }
       if(p.z>c.d+.4 || Math.abs(p.x)>13 || (rolling && len(v)<1.45)) break;
     }
+    if(solve)return null;
     const error=goal ? Math.hypot(goal.x-c.tx,goal.y-c.ty) : Infinity;
     const ruleOK = ({goal:true,low:goal && goal.y<=.92, power:shot.power>=.5, over:wallPass==='over', under:wallPass==='under', curl:Math.abs(spinValue(shot))>=40,gate:true})[c.rule];
     const gatesOK=c.gates.every((_,i)=>rings[i]);
@@ -239,8 +276,22 @@
       stars:win ? 1+(error<=.9)+(error<=.46) : 0, duration:frames.at(-1).t};
   }
   function spinValue(shot){return Math.round(shot.spin*100);}
+  // Five single attempts. The signed course number also records the side
+  // of the pitch, so a reload never changes the draw.
+  const pools=[[1,2,3],[4,5,7],[6,9,12],[8,10,11,15],[14,16,17,18,19,20]];
+  function newCup(){
+    const draw=pools.map(group=>group[Math.floor(Math.random()*group.length)]*(Math.random()<.5?-1:1));
+    return {draw,turn:0,scores:[]};
+  }
+  function cupCourse(number){
+    const c=courses[Math.abs(number)-1],s=Math.sign(number);
+    return {...c,x:s*c.x,kx:s*c.kx,shift:s*c.shift,wind:s*c.wind,tx:s*c.tx,rule:'goal',gates:[]};
+  }
+  function cupPoints(scores){
+    return scores.reduce((total,n,i)=>total+n+(n&&scores[i-1]?1:0),0);
+  }
   const api={R,G,H,TUBE,DT,v3,len,add,sub,lerp3,mix,clamp,wallX,wallZ,spacing,wall,keeper,
-    initial,courses,simulate,launch,sweep,gesture,spinValue};
+    initial,courses,simulate,launch,sweep,strokeSpin,aimAt,drift,spinValue,newCup,cupCourse,cupPoints};
   if(typeof module==='object' && module.exports) module.exports=api;
   else root.CurvePitch=api;
 })(globalThis);

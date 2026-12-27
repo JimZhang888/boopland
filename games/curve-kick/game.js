@@ -33,8 +33,17 @@
   }
   let index=feed?.pick(courses.length)??Math.floor(safe(raw.index,0,19));
   let mode=['practice','duel'].includes(raw.mode)?raw.mode:'campaign';
+  const savedCup=raw.cup;
+  let cup=null,record=Math.floor(safe(raw.record,0,19)),boost=false;
+  if(raw.mode==='cup' && Array.isArray(savedCup?.draw) && savedCup.draw.length===5 &&
+    savedCup.draw.every(n=>Number.isInteger(n)&&courses[Math.abs(n)-1]) &&
+    Number.isInteger(savedCup.turn) && savedCup.turn>=0 && savedCup.turn<5 &&
+    Array.isArray(savedCup.scores) && savedCup.scores.length>=savedCup.turn &&
+    savedCup.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=3)){
+    mode='cup';cup=savedCup;
+  }
   let phase='aim', modal='',course,run=null,ghost=null,preview=null,drag=null,edit=null;
-  let elapsed=0,time=0,camera=0,tempo=.55,playing=false,clock=1.45;
+  let elapsed=0,time=0,camera=0,tempo=.55,playing=false,clock=.48;
   let currentShot=null,otherShot=null,draft,focusFrom,previousEvent=0,dirty=true;
   let raf=0,then=0,drawn=0;
   function schedule(){
@@ -46,6 +55,7 @@
   }
   function configure(){
     if(mode==='campaign') course=courses[index];
+    if(mode==='cup') course=E.cupCourse(cup.draw[cup.turn]);
     if(mode==='practice') course={...courses[0],...practice,shift:0,kx:0};
     if(mode==='duel'){
       const round=duel.turn>>1;
@@ -59,10 +69,15 @@
   if(raw.phase==='result' && currentShot){
     run=E.simulate(course,currentShot);time=run.duration;phase='result';
   }else if(mode==='duel' && raw.phase!=='aim')phase='place';
+  if(cup){
+    cup.scores.length=cup.turn;
+    if(run)cup.scores.push(run.stars);
+  }
+  boost=!!raw.boost;
   if(otherShot && mode!=='duel')ghost=E.simulate(course,otherShot);
   function persist(){
     try{
-      store().setItem(storageKey,JSON.stringify({...opt,best,mode,index,practice,duel,
+      store().setItem(storageKey,JSON.stringify({...opt,best,mode,index,practice,duel,boost,record,cup:mode==='cup'?cup:null,
         phase:phase==='replay'?'result':phase==='fly'?'aim':phase,
         shot:currentShot,other:otherShot}));
     }catch{/* Everything, including duel scores, remains available in memory. */}
@@ -93,6 +108,7 @@
     o.onended=()=>{o.disconnect();gain.disconnect();};
   }
   const icons={
+    cup:'M6 4h12v5c0 9-12 9-12 0zM6 6H2q0 7 6 7M18 6h4q0 7-6 7M12 16v4m-5 1h10',
     levels:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
     practice:'M6 18V3l13 4-13 5M3 21h8',
     duel:'M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M1.6 20v-1a6 5.5 0 0 1 12 0v1zM15 5q6 .3 4 5-1 2-4 2M17 14q5 1 5 6h-5',
@@ -116,6 +132,8 @@
   const turn=()=>duel.turn%2;
   const keeper=()=>player(1-turn());
   const shooter=()=>player(turn());
+  const points=()=>t('points',{n:E.cupPoints(cup.scores)});
+  const boosted=()=>boost ? .6 : 0;
   function objective(){
     const {gates,rule}=course;
     return t(rule)+(gates.length && rule!=='gate'?' + '+t('ring'):'')+(gates.length>1?' ×'+gates.length:'');
@@ -123,18 +141,36 @@
   function tip(){
     if(mode==='campaign' && index===0)return t('first');
     if(mode==='campaign' && index===1)return t('dodge');
-    if(course.jump && mode!=='campaign')return t('jump')+' · '+t('shortSwipe');
-    return t(({power:'charge',over:'lob',low:'shortSwipe',under:'shortSwipe',curl:'hook'})[course.rule]||(course.wind?'against':'swipe'));
+    if(course.rule==='power' && !boost)return t('charge');
+    if(mode==='campaign' && index===4)return t('firstCurl');
+    if(course.jump && course.n && mode!=='campaign')return t('underTip');
+    return t(({over:'lob',low:'shortSwipe',under:'underTip',curl:'hook',gate:opt.guide?'hoops':'gate'})[course.rule]||(course.wind?'against':'swipe'));
+  }
+  function advice(){
+    if(run.reason==='missRule')return tip();
+    if(run.reason==='wall' && ['over','under'].includes(course.rule))return tip();
+    return t(({wall:'around',save:'corner',high:'lower',bar:'lower',wide:'inside',post:'inside',
+      short:'higher',missGate:opt.guide?'hoops':'gate'})[run.reason]||'swipe');
+  }
+  function scorecard(){
+    const marks=cup.draw.map((_,i)=>{
+      const n=cup.scores[i];
+      const cls=n===undefined?(i===cup.turn?'now':''):n?'hit':'miss';
+      return '<i class="'+cls+'">'+(n===undefined?'':n?n+(cup.scores[i-1]?1:0):'×')+'</i>';
+    });
+    return '<span class="marks" aria-hidden="true">'+marks.join('')+'</span>'+points();
   }
   function info(){
     const duo=mode==='duel',campaign=mode==='campaign';
     const a=$('audio'),stage=$('stage');
     a.classList.toggle('muted',opt.mute);
     a.setAttribute('aria-label',a.title=t(opt.mute?'unmute':'mute'));
-    stage.textContent=campaign?String(index+1).padStart(2,'0')+' / 20':duo?t('round',{n:1+(duel.turn>>1)})+' / 3':t('practice');
+    stage.textContent=campaign?String(index+1).padStart(2,'0')+' / 20':duo?t('round',{n:1+(duel.turn>>1)})+' / 3':
+      mode==='cup'?t('cup')+' '+(cup.turn+1)+'/5':t('practice');
     stage.dataset.act=campaign?'levels':mode;
     stage.setAttribute('aria-label',stage.title=t(stage.dataset.act)+' · '+stage.textContent);
-    $('mission').textContent=duo?(phase==='place'?t('defend',{p:keeper()}):t('attack',{p:shooter()}))+'  ·  P1 '+duel.score.join(' – ')+' P2':objective();
+    if(mode==='cup')$('mission').innerHTML=scorecard();
+    else $('mission').textContent=duo?(phase==='place'?t('defend',{p:keeper()}):t('attack',{p:shooter()}))+'  ·  P1 '+duel.score.join(' – ')+' P2':objective();
     const w=course.wind;
     $('conditions').innerHTML='<b>'+icon('distance')+course.d+' m</b><b>'+icon('wind')+(w?(w>0?'→ ':'← ')+Math.abs(w)+' m/s':t('calm'))+'</b>';
   }
@@ -148,11 +184,21 @@
   }
   function updateAim(){
     const shot=edit||preview?.shot;
-    $('status').textContent=edit?t('keyshot'):drag?(preview?t('release'):t('cancel')):tip();
-    $('meter').innerHTML=shot?meters(shot):drag?t('hold')+' '+Math.round(drag.power*100)+'%':'';
+    $('status').textContent=edit?t('keyshot'):drag?t(preview?'release':drag.redraw?'withdraw':'cancel'):tip();
+    $('boost').setAttribute('aria-pressed',String(boost));
+    $('boost').classList.toggle('prompt',course.rule==='power'&&!boost);
+    $('boost').hidden=phase!=='aim'||!!drag||!!edit;
+    $('compare').hidden=$('boost').hidden||!ghost;
+    const warning=opt.guide && preview?.warning;
+    const height=opt.guide && preview?.crossed?.y;
+    $('meter').innerHTML=shot?
+      (warning?'<strong>'+t(warning)+'</strong>':height?'<span>'+t('height')+' <b>'+height.toFixed(2)+' m</b></span>':'')+
+      '<span>'+t('spin')+' <b>'+(shot.spin<0?'←':shot.spin>0?'→':'')+Math.abs(E.spinValue(shot))+'%</b></span>'+
+      '<span>'+t('hold')+' <b>'+Math.round(shot.power*100)+'%</b></span>':
+      drag?t('trace'):'';
   }
   function readyActions(){
-    return btn('levels')+btn('practice')+btn('duel')+(ghost?btn('ghost',t('compare'),'small'+(opt.compare?' primary':'')):'');
+    return btn('levels')+btn('cup')+btn('practice')+btn('duel');
   }
   function refresh(){
     invalidate();
@@ -162,15 +208,17 @@
     $('bench').classList.toggle('aiming',phase==='aim');
     $('bench').classList.toggle('moving',phase==='fly');
     $('bench').classList.toggle('review',phase==='replay'||phase==='result');
+    $('boost').hidden=$('compare').hidden=true;
     if(phase==='aim'){
       msg=tip();actions=readyActions();
+      $('compare').innerHTML=ghost?btn('ghost',t('compare'),'small'+(opt.compare?' primary':'')):'';
     }else if(phase==='place'){
       msg=t('place');
       actions=btn('jump',(duel.jump?'↑ ':'— ')+t(duel.jump?'jump':'stand'))+btn('confirm',t('confirm',{p:shooter()}),'primary');
     }else if(phase==='fly'){
       msg=mode==='duel'?t('attack',{p:shooter()}):objective();stats=meters(currentShot);
     }else if(phase==='result'){
-      stats=meters(currentShot);
+      stats=run.win||mode==='duel'?meters(currentShot):advice();
       msg='<em class="'+(run.win?'won':'')+'">'+t(run.reason)+'</em>';
       if(run.win&&mode!=='duel')msg+=stars(run.stars);
       if(mode==='campaign' && run.win && best.every(Boolean))msg+=t('cleared');
@@ -179,7 +227,17 @@
         msg+=a===b?t('draw'):t('won',{p:player(a>b?0:1)});
       }
       actions=btn('replay');
-      if(mode==='duel')actions+=duel.turn===5?btn('levels')+btn('again',t('again'),'primary'):btn('swap',t('swap'),'primary');
+      if(mode==='cup'){
+        const chain=run.win && cup.scores[cup.turn-1]>0;
+        stats=run.win?'+'+t('points',{n:run.stars})+(chain?' · '+t('combo'):''):advice();
+        if(cup.turn===4){
+          stats=t(run.reason)+(run.win?'　'+stats:'');
+          msg=icon('cup')+'<em class="won">'+t('total',{n:E.cupPoints(cup.scores)})+'</em> · '+t('record',{n:record});
+        }
+        actions+=cup.turn===4?btn('levels')+btn('again',t('again'),'primary'):
+          btn('continueCup',t('continueCup'),'primary','next');
+      }
+      else if(mode==='duel')actions+=duel.turn===5?btn('levels')+btn('again',t('again'),'primary'):btn('swap',t('swap'),'primary');
       else {
         if(mode==='practice')actions+=btn('practice');
         else if(!run.win)actions+=btn('help');
@@ -200,6 +258,7 @@
   }
   function resetPhase(newPhase){
     phase=newPhase;
+    clock=.48;
     elapsed=time=0;camera=0;previousEvent=0;playing=false;
     edit=drag=preview=run=currentShot=null;
     configure();
@@ -208,6 +267,8 @@
   }
   function restart(){
     ghost=otherShot=null;
+    boost=false;
+    if(mode==='cup')cup=E.newCup();
     if(mode==='duel')duel=newDuel();
     resetPhase(mode==='duel'?'place':'aim');
   }
@@ -230,6 +291,10 @@
     phase='result';
     if(mode==='campaign'&&run.win)best[index]=Math.max(best[index],run.stars);
     if(mode==='duel'&&run.goal)duel.score[turn()]++;
+    if(mode==='cup'){
+      cup.scores[cup.turn]=run.stars;
+      if(cup.turn===4)record=Math.max(record,E.cupPoints(cup.scores));
+    }
     persist();refresh();
   }
   function adjustWall(value){
@@ -253,12 +318,13 @@
       content='<p>'+t('challenge')+'　'+count+'/20　★ '+best.reduce((a,b)=>a+b,0)+'/60</p><div class="levels">'+
         best.map((n,i)=>'<button class="tile '+(i===index&&mode==='campaign'?'current':'')+'" data-act="level" data-id="'+i+'">'+
         String(i+1).padStart(2,'0')+stars(n)+'</button>').join('')+'</div>';
-      actions=btn('practice')+btn('duel');
+      actions=btn('cup')+btn('practice')+btn('duel');
     }else if(modal==='help'){
-      content='<div class="demo" aria-hidden="true">'+
-        ['M19 59 53 11m-14 4 14-4-1 14','M36 59V8m-9 10 9-10 9 10','M56 59Q0 3 43 8m-11 7 11-7-10-6']
-        .map((d,i)=>'<svg viewBox="0 0 72 72"><path d="'+d+'"/><circle cx="'+[19,36,56][i]+'" cy="59" r="8"/></svg>').join('')+'</div>'+
-        '<p class="note">'+(mode==='duel'?t('duelHelp'):tip())+'</p>'+
+      content='<div class="demo">'+
+        ['M36 61 22 14m-5 11 5-11 10 7','M36 61Q78 32 30 14m6 11-6-11 12-2','M36 61V27m-8 9 8-9 8 9']
+        .map((d,i)=>'<div><svg aria-hidden="true" viewBox="0 0 72 72"><path class="net" d="M9 30V6H63V30"/>'+
+          '<path d="'+d+'"/><circle cx="36" cy="60" r="8"/></svg>'+t(['straight','bend','ground'][i])+'</div>').join('')+'</div>'+
+        '<p class="note">'+(mode==='duel'?t('duelHelp'):mode==='cup'?t('cupHelp'):tip())+'</p>'+
         ['how1','how2','how3','keys'].map(k=>'<p>'+t(k)+'</p>').join('')+check('guide','guide',opt.guide)+check('compare','compare',opt.compare);
       actions=btn('close',t('resume'),'primary');
     }else if(modal==='practice'){
@@ -266,6 +332,9 @@
         '<label>'+t(label)+'<input type="range" name="'+name+'" min="'+min+'" max="'+max+'" value="'+draft[name]+'"><output>'+draft[name]+'</output></label>').join('')+
         check('jump','jump',draft.jump);
       actions=btn('start',t('start'),'primary');
+    }else if(modal==='cup'){
+      content='<p class="note">'+t('record',{n:record})+'</p><p>'+t('cupHelp')+'</p>';
+      actions=btn('start',t(mode==='cup'?'again':'start'),'primary');
     }else if(modal==='duel'){
       content='<p>'+t('duelHelp')+'</p>';
       actions=btn('start',t('start'),'primary');
@@ -307,7 +376,7 @@
     }
   });
   function act(action,el){
-    if(['help','pause','levels','practice','duel'].includes(action)){open(action);return;}
+    if(['help','pause','levels','practice','duel','cup'].includes(action)){open(action);return;}
     switch(action){
       case 'close':close();break;
       case 'audio':
@@ -316,16 +385,18 @@
         else audio?.suspend().catch(()=>{});
         persist();info();break;
       case 'restart':case 'again':close();restart();break;
+      case 'boost':boost=!boost;updateAim();persist();invalidate();break;
       case 'level':close();select(+el.dataset.id);break;
       case 'next':select(index+1);break;
+      case 'continueCup':cup.turn++;boost=false;resetPhase('aim');break;
       case 'start':
-        mode=modal;
+        const chosen=modal;
         if(modal==='practice')practice={...draft};
-        close();restart();break;
+        close();mode=chosen;restart();break;
       case 'retry':retry();break;
       case 'jump':duel.jump=!duel.jump;configure();persist();refresh();break;
       case 'confirm':resetPhase('aim');break;
-      case 'swap':duel.turn++;duel.jump=false;duel.shift=0;resetPhase('place');break;
+      case 'swap':duel.turn++;duel.jump=boost=false;duel.shift=0;resetPhase('place');break;
       case 'ghost':opt.compare=!opt.compare;persist();refresh();break;
       case 'replay':
         phase='replay';camera=0;playing=true;tempo=.55;time=0;refresh();break;
@@ -348,10 +419,16 @@
   $('time').addEventListener('input',e=>{playing=false;time=+e.target.value;refresh();});
   function aim(shot){
     preview=E.simulate(course,shot,true);
+    const hit=preview.events.find(e=>['wall','bar','post'].includes(e.type));
+    if(!preview.goal && hit){
+      preview.block=hit;
+      preview.warning=hit.type==='wall'?'blocked':hit.type;
+    }else if(!preview.goal)preview.warning=preview.reason;
+    else if(preview.reason==='missGate')preview.warning='missHoop';
+    else if(preview.reason==='missRule'){
+      preview.warning=({low:'lower',over:'higher',under:'ground',curl:'moreBend',power:'needBoost'})[course.rule];
+    }
     updateAim();invalidate();
-  }
-  function charge(d){
-    return Math.round(clamp((performance.now()-d.down-165)/820,0,1)*100)/100;
   }
   canvas.addEventListener('pointerdown',e=>{
     if(modal || drag || e.button!==0 || !['aim','place'].includes(phase))return;
@@ -359,8 +436,8 @@
     e.preventDefault();
     document.activeElement?.blur();canvas.setPointerCapture(e.pointerId);
     const rect=canvas.getBoundingClientRect();
-    drag={id:e.pointerId,down:performance.now(),startX:e.clientX,startY:e.clientY,
-      x:e.clientX-rect.left,y:e.clientY-rect.top,pts:[{x:0,y:0}],locked:false,power:0,
+    drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,
+      x:e.clientX-rect.left,y:e.clientY-rect.top,pts:[{x:0,y:0}],
       unit:scene.unit,half:scene.half,scale:scene.wallScale,shift:duel.shift};
     edit=preview=null;
     if(phase==='aim')updateAim();
@@ -371,17 +448,19 @@
     if(!d || d.id!==e.pointerId)return;
     const x=e.clientX-d.startX,y=d.startY-e.clientY;
     if(phase==='place'){adjustWall(d.shift+x/d.scale);return;}
-    if(!d.locked && Math.hypot(x,y)>7){d.power=charge(d);d.locked=true;}
-    if(y<d.unit*.116){
+    if(y<Math.max(16,d.unit*.11)){
+      if(preview)d.redraw=true;
       d.pts=[{x:0,y:0}];
       preview=null;invalidate();updateAim();return;
     }
     const last=d.pts.at(-1);
     if(x===last.x&&y===last.y)return;
-    if(y<.39*d.unit && last.y>y)d.pts=[{x:0,y:0}];
+    // Retracing a stroke lets the player redraw just the top of the curve.
+    while(d.pts.at(-1).y>=y)d.pts.pop();
     d.pts.push({x,y});
-    if(d.pts.length>380)d.pts=d.pts.filter((_,i)=>i%2===0);
-    aim(E.gesture(d.pts,d.unit,d.half,d.power));
+    if(d.pts.length>380)d.pts=d.pts.filter((_,i)=>i%2===0||i===d.pts.length-1);
+    const target=scene.targetAt(d.x+x,d.y-y);
+    aim(E.aimAt(course,target.x,target.y,E.strokeSpin(d.pts,d.half),boosted()));
   }
   canvas.addEventListener('pointermove',move);
   canvas.addEventListener('pointerup',e=>{
@@ -416,11 +495,11 @@
         q:['spin',-.1],e:['spin',.1],s:['power',-.1],w:['power',.1]
       };
       if(fire){
-        e.preventDefault();if(!e.repeat)launch(edit||E.initial());
+        e.preventDefault();if(!e.repeat)launch(edit||{...E.initial(),power:boosted()});
       }else if(deltas[key]){
         e.preventDefault();
         canvas.focus({preventScroll:true});
-        edit??=E.initial();
+        edit??={...E.initial(),power:boosted()};
         const [k,delta]=deltas[key],bounds={aim:[-8,8],spin:[-1,1],lift:[0,1.45],power:[0,1]};
         edit[k]=clamp(+(edit[k]+delta).toFixed(2),...bounds[k]);
         aim(edit);
@@ -432,7 +511,10 @@
     }else if(fire && !e.repeat){
       e.preventDefault();
       if(phase==='replay')act('play');
-      if(phase==='result')act(mode==='duel'?(duel.turn===5?'again':'swap'):'retry');
+      if(phase==='result'){
+        if(mode==='cup')act(cup.turn===4?'again':'continueCup');
+        else act(mode==='duel'?(duel.turn===5?'again':'swap'):'retry');
+      }
     }
   });
   function suspend(){
@@ -451,7 +533,9 @@
   function paint(){
     scene.draw({c:course,view:camera%3,follow:camera===3,t:time,run,preview,clock,reduced:reduced.matches,
       guide:opt.guide,ghost:opt.compare && (phase==='aim'||phase==='replay')?ghost:null,place:phase==='place',
-      drag:phase==='aim'?drag:null,charge:drag?.power||0});
+      drag:phase==='aim'?drag:null,
+      demo:phase==='aim' && !drag && !edit && opt.guide && mode==='campaign' && index<8 && !best[index],
+      power:boosted()});
     dirty=false;
   }
   function frame(now){
@@ -459,10 +543,6 @@
     if(document.hidden||modal){then=0;return;}
     const dt=then?clamp((now-then)*.001,0,.06):0;then=now;
     if(!reduced.matches)clock+=dt;
-    if(drag && !drag.locked && phase==='aim'){
-      const p=charge(drag);
-      if(p!==drag.power){drag.power=p;updateAim();dirty=true;}
-    }
     if(phase==='fly'){
       elapsed+=dt;
       time=Math.min(run.duration,elapsed*.82);
@@ -480,8 +560,7 @@
     }
     if(!reduced.matches && now-drawn>75 && ['aim','place'].includes(phase))dirty=true;
     if(dirty){paint();drawn=now;}
-    const active=phase==='fly'||(phase==='replay'&&playing)||
-      (phase==='aim'&&drag&&!drag.locked&&drag.power<1);
+    const active=phase==='fly'||(phase==='replay'&&playing);
     if(active||(!reduced.matches&&(phase==='aim'||phase==='place')))schedule();
     else then=0;
   }

@@ -28,7 +28,12 @@
         <span id="conditions"></span>
       </section>
       <div id="field">
-        <canvas id="pitch" tabindex="0" data-i18n-label="field"></canvas>
+        <canvas id="pitch" tabindex="0" data-i18n-label="field" aria-describedby="mission status"></canvas>
+        <button id="boost" data-act="boost" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
+          <span data-i18n="boost"></span>
+        </button>
+        <div id="compare" hidden></div>
       </div>
       <section id="bench">
         <div id="status" role="status" aria-live="polite"></div>
