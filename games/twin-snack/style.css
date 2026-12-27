@@ -70,19 +70,9 @@ aside section{display:flex;flex-direction:column;align-items:center;gap:clamp(14
 .end b{min-width:16%;font-weight:inherit}
 .end.empty canvas+canvas{opacity:.56}
 .end.empty b{font:700 21px/1 sans-serif}
-#pad{display:grid;gap:5px;grid-template-columns:repeat(3,var(--unit));grid-template-rows:repeat(3,var(--unit));touch-action:manipulation}
-.dir{background-color:#fffdf4;border-color:#a5a284;box-shadow:0 3px 0 #a0916952;border-radius:19px 17px 19px 16px;color:#556246;padding:2px}
-.dir svg{width:55%;height:55%}
-.dir[data-legal="false"]{color:#aaa891;background-color:#f4f0e4}
-.dir.suggest{background-color:#ffe4a6;box-shadow:0 0 0 2px #c28a4f}
-.dir:nth-child(1){grid-column:2}
-.dir:nth-child(2){grid-column:1}
-.dir:nth-child(2) svg{transform:rotate(-90deg)}
-.dir:nth-child(4) svg{transform:rotate(90deg)}
-.dir:nth-child(5){grid-column:2}
-.dir:nth-child(5) svg{transform:rotate(180deg)}
-#swap{flex-direction:column;gap:0;border-radius:50%;border-color:#94a083;background-color:#e7edd9;font-size:12px;padding:0;line-height:1}
-#swap svg{height:52%;width:55%}
+
+#swap{gap:4px;border-color:#94a083;background-color:#e7edd9;font-size:14px;min-height:44px}
+#swap svg{width:23px;height:23px}
 #swap span{font-weight:600}
 .actions button{flex:1;padding:6px 3px;font-size:14px;gap:5px;flex-direction:column}
 #hint{background-color:#fff0cb;border-color:#c5a568;color:#805429}
@@ -130,13 +120,13 @@ dialog::backdrop{background:#4f503e57}
   .slot{flex-basis:var(--boardH,48vh)}
   .stats{width:min(100%,560px)}
   aside{flex:none;align-self:center;width:min(100%,440px)}
-  #controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(8px,2.3vh,20px) clamp(12px,7vw,34px);padding:0 3%}
+  #controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;padding:0 3%}
   #ends{grid-column:1/-1;gap:14px}
   .end{min-height:0;height:clamp(50px,8dvh,70px);gap:4px}
   .end canvas:first-child{width:clamp(42px,7.8vh,64px)}
-  #pad{justify-self:center}
-  .actions{align-self:stretch;flex-direction:column;gap:6px}
-  .actions button{flex-direction:row;padding:3px;font-size:15px}
+
+  .actions{align-self:stretch;gap:6px}
+  .actions button{padding:3px;font-size:14px}
   #result,#viewer{width:95%;margin:auto;gap:8px}
   #result canvas{width:clamp(124px,19vh,190px)}
   .notice{font-size:15px;min-height:42px}
@@ -195,7 +185,7 @@ dialog::backdrop{background:#4f503e57}
   .thumb{height:53px}
 }
 @media(max-height:355px) and (orientation:landscape){
-  #pad{gap:3px}
+
   .actions button{font-size:11.5px}
   #result canvas{width:80px}
   #result{gap:4px}
@@ -228,7 +218,6 @@ h1{text-align:center}
   .caption canvas{width:17px}
   .caption svg{width:15px}
 }
-
 
 #swap.call{background-color:#ffebb4;box-shadow:0 0 0 2px #ba8d47}
 @media(max-height:365px) and (orientation:landscape){

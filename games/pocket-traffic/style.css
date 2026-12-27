@@ -3,7 +3,7 @@
 html,body { margin:0; width:100%; min-height:100%; }
 body { color:var(--ink); background:var(--paper) url("paper-grain.svg"); font:15px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
 button,a { -webkit-tap-highlight-color:transparent; }
-button { font:inherit; color:inherit; background:var(--card); border:1px solid #7f8977; border-radius:10px 8px 11px 7px; min-height:44px; padding:8px 12px; cursor:pointer; box-shadow:0 2px 0 #505e4110; transition:background .12s,transform .12s; }
+button { touch-action:manipulation; font:inherit; color:inherit; background:var(--card); border:1px solid #7f8977; border-radius:10px 8px 11px 7px; min-height:44px; padding:8px 12px; cursor:pointer; box-shadow:0 2px 0 #505e4110; transition:background .12s,transform .12s; }
 button:hover:not(:disabled) { background:#e9eee2; }
 button:active:not(:disabled) { transform:translateY(1px); }
 button:disabled { cursor:default; color:#7c8377; border-color:#c7cdbc; background:#eeeee5; box-shadow:none; }
@@ -73,8 +73,7 @@ h1 { font:600 clamp(17px,2.3vw,25px)/1.2 "KaiTi","STKaiti",serif; flex:1; margin
 .selection-line strong { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:500; }
 .selection-line .text-button { flex-shrink:0; white-space:nowrap; }
 .text-button { min-height:22px; padding:0 2px; border:0; background:none; box-shadow:none; text-decoration:underline; font-size:12px; }
-.move-controls { display:grid; grid-template-columns:48px minmax(0,1fr) 48px; gap:8px; }
-.direction-button { padding:3px; font-size:23px; }
+
 .primary { background:var(--green); border-color:var(--green); color:#fffef7; font-weight:600; }
 .primary:hover:not(:disabled) { background:#4d6544; }
 .actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
@@ -111,7 +110,7 @@ dialog[open] { display:flex; flex-direction:column; }
   .stats { padding:2px 3px 7px; }.stats span { font-size:11px; }.stats strong { font-size:22px; }
   .arena { --pad-top:13px; --pad-right:36px; --pad-bottom:12px; --pad-left:12px; }
   .control-panel { gap:6px; }.side-note { display:none; }.selection-line { min-height:22px; }
-  .move-controls { grid-template-columns:52px minmax(0,1fr) 52px; }
+
   .status { min-height:2.8em; font-size:12px; line-height:1.4; }.save-status { font-size:10px; }
   .actions button { font-size:13px; }
 }

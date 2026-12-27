@@ -57,25 +57,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(278px,30vw,334px);ga
 .seal canvas{width:76%;height:76%}
 .seal.ok{background:#ecf0de;border:1.5px solid #a2b38a}
 .seal svg{position:absolute;background:#64815a;stroke:#fffdf5;stroke-width:3;bottom:-4px;right:-5px;width:38%;height:38%;border-radius:50%;padding:2px}
-.controller{display:grid;justify-items:center;gap:12px}
-#pad{--unit:min(8.65vh,73px);display:grid;grid-template:repeat(3,var(--unit))/repeat(3,var(--unit));gap:6px;place-items:stretch;user-select:none}
-#pad button,.actions button,.resultbuttons button,.choose{border:1.3px solid #c7af8c;box-shadow:0 2px #d1b48a;background:#fff9e8;border-radius:13px 11px 14px 10px;padding:0;font-weight:600}
-#pad button{position:relative;display:grid;place-items:center;gap:0}
-#pad canvas{display:block;width:calc(.55 * var(--unit));height:calc(.55 * var(--unit))}
-#pad svg{position:absolute;width:26%;height:26%;stroke-width:3;color:#735e3c;transform:rotate(var(--turn))}
-#pad [data-dir="0"]{grid-area:1/2;padding-top:15%}
-#pad [data-dir="0"] svg{top:6%;left:42%}
-#pad [data-dir="1"]{grid-area:2/3;padding-right:16%}
-#pad [data-dir="1"] svg{right:6%;top:41%}
-#pad [data-dir="2"]{grid-area:3/2;padding-bottom:15%}
-#pad [data-dir="2"] svg{bottom:6%;left:33%}
-#pad [data-dir="3"]{grid-area:2/1;padding-left:16%}
-#pad [data-dir="3"] svg{left:6%;top:32%}
-#pad button.match,#pad button.pointed{background:#e6eed3;border-color:#759069;box-shadow:0 2px #6e8d65}
-#pad button.guide{background:#ffe2a3;border-color:#be791b;box-shadow:0 2px #b9761b,0 0 0 3px #f7d892}
-#pad button:disabled{filter:grayscale(.46);opacity:.38;box-shadow:none;border-style:dashed}
-#under{grid-area:2/2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;background:#f5e6ce;border-radius:50%}
-#under canvas{width:calc(.47 * var(--unit));height:calc(.47 * var(--unit))}
+
+.actions button, .resultbuttons button, .choose{border:1.3px solid #c7af8c;box-shadow:0 2px #d1b48a;background:#fff9e8;border-radius:13px 11px 14px 10px;padding:0;font-weight:600}
+
+#under{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 10px;justify-self:center;align-self:center;background:#f5e6ce;border-radius:12px}
+#under canvas{width:clamp(26px,5vh,40px);aspect-ratio:1}
 #under span{color:#745743;font-size:clamp(11px,1.65vh,14px);line-height:1.42;font-weight:600}
 #under.blue{background:#dcebf1}
 #under.blue span{color:#395b78}
@@ -85,7 +71,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(278px,30vw,334px);ga
 #hint,.resultbuttons .primary{color:#fffef7;background:#597355;border-color:#50674a;box-shadow:0 2px #43553c}
 #hint svg{color:#ffe5a5}
 #hint[aria-pressed=true]{background:#98601f}
-@media(hover:hover){#pad button:enabled:hover,.choose:hover,.actions button:enabled:hover,.resultbuttons button:hover,#levels:hover{transform:translateY(-2px);filter:brightness(.98)}}
+@media(hover:hover){.choose:hover, .actions button:enabled:hover, .resultbuttons button:hover, #levels:hover{transform:translateY(-2px);filter:brightness(.98)}}
 dialog{width:min(474px,94vw);max-height:94vh;max-height:94dvh;overflow:auto;color:inherit;padding:0 24px 24px;overscroll-behavior:contain}
 dialog::backdrop{background:#39280852}
 .modalhead{position:sticky;top:0;z-index:1;background:#fffbee;min-height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
@@ -125,15 +111,14 @@ h2{font:700 25px/1.15 var(--hand);text-align:center;padding:0 34px}
   .status>div{gap:4px}
   #levels{padding:0 8px;gap:5px}
   .status svg{width:19px}
-  .book{width:min(100%,540px);margin:auto;height:auto;display:grid;grid-template-columns:1fr 32%;grid-template-rows:auto auto;gap:6px 2px;padding:6px 10px 10px;align-items:center}
+  .book{width:min(100%,540px);margin:auto;height:auto;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:6px 2px;padding:6px 10px 10px;align-items:center}
   .order{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 0 6px}
   .sub{font-size:clamp(13px,3.5vw,16px);gap:6px}
   #targets{margin:0;gap:6px}
   #targets .seal{width:clamp(29px,5.3vh,45px);border-radius:8px}
-  .controller{gap:4px}
-  #pad{--unit:clamp(44px,min(15.4vw,7.65vh),74px);gap:4px}
-  .actions{flex-direction:column;gap:clamp(6px,1.25vh,12px);padding:0}
-  .actions button{width:100%;min-height:clamp(44px,6vh,60px);flex-direction:row;font-size:clamp(13px,3.4vw,16px)}
+
+  .actions{gap:5px;padding:0}
+  .actions button{width:100%;min-height:clamp(48px,6vh,60px);flex-direction:column;font-size:clamp(13px,3.4vw,16px)}
   .actions svg{width:19px}
   #advice{font-size:clamp(14px,3.9vw,18px);min-height:3.1em}
 }
@@ -156,8 +141,7 @@ h2{font:700 25px/1.15 var(--hand);text-align:center;padding:0 34px}
   .marks{margin-top:6px}
   .seal{width:40px}
   .actions{padding:4px 0 10px}
-  .controller{gap:6px}
-  #pad{--unit:clamp(44px,9.9vh,66px)}
+
 }
 @media(max-height:500px){
   #shell{padding:max(0px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -173,17 +157,17 @@ h2{font:700 25px/1.15 var(--hand);text-align:center;padding:0 34px}
   .book{padding:4px 7px 6px;gap:3px}
   .order{padding:0 0 4px;display:flex;align-items:center;justify-content:center;gap:10px}
   .sub{gap:4px;font-size:13px}
-  .controller{gap:3px}
+
   #targets{gap:4px;margin:0}
   #targets .seal{width:clamp(26px,8vh,40px);border-radius:6px}
-  #pad{--unit:clamp(44px,calc((100dvh - 209px)/3),68px);gap:4px}
+
   .actions{padding:0;gap:6px;width:100%}
   .actions button{min-height:44px;gap:1px;font-size:13px}
   .actions svg{width:18px;height:18px}
 }
 @media(max-height:385px){
   main{grid-template-columns:minmax(0,1fr) clamp(236px,40vw,314px)}
-  #pad{--unit:clamp(44px,min(8vw,calc((100dvh - 155px)/3)),61px)}
+
   .status{gap:4px}
   .order{gap:6px}
   .sub{line-height:1.3}
@@ -203,8 +187,7 @@ h2{font:700 25px/1.15 var(--hand);text-align:center;padding:0 34px}
   #targets .seal{width:28px}
 }
 @media(min-width:746px) and (min-height:671px) and (min-aspect-ratio:4/5){
-  .controller{gap:clamp(12px,2vh,24px)}
-  #pad{--unit:min(10vh,6.4vw,78px)}
+
   .actions{padding-bottom:18px}
 }
 @media(max-width:360px){
@@ -213,7 +196,7 @@ h2{font:700 25px/1.15 var(--hand);text-align:center;padding:0 34px}
   .actions button{gap:2px}
   .actions svg{width:17px}
   h1{font-size:17px}
-  #pad{gap:3px}
+
   #advice{font-size:13px}
 }
 /* On short phones the same status row shares the masthead, freeing the

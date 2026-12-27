@@ -77,12 +77,7 @@
     $('audio').querySelector('use').setAttribute('href',muted?'#mute':'#sound');
     document.body.classList.toggle('aided',prefs.aid);
     $('aid').setAttribute('aria-pressed',prefs.aid);
-    const open=[];
-    for(const button of document.querySelectorAll('[data-dir]')) {
-      const dir=button.dataset.dir, pass=!!M.neighbor(g,g.player,dir);
-      button.classList.toggle('open',pass);
-      if(pass) open.push(t(cardinal[dir]));
-    }
+    const open=Object.keys(cardinal).filter(dir=>M.neighbor(g,g.player,dir)).map(dir=>t(cardinal[dir]));
     $('map').setAttribute('aria-label',t('mapLabel',{room:roomName(),dir:heading,open:open.join(' · ')})+' '+tasks.join(' '));
     const note=message==='ready'?ruleText(g):t(message,{n:lit});
     setText($('notice'),note);
@@ -387,7 +382,6 @@
   $('aid').onclick=()=>{
     prefs.aid=!prefs.aid;message=prefs.aid?'aidOn':'ready';book.save(game,solution);sync();paint();focusMap();
   };
-  for(const b of document.querySelectorAll('[data-dir]')) b.onclick=()=>{move(b.dataset.dir);if(!sheet.open) focusMap();};
   $('ping').onclick=()=>{ping();if(!sheet.open) focusMap();};
 
   let pointer;

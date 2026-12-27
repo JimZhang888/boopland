@@ -1051,7 +1051,6 @@ function button(a, x, y, w, h, art, visible = false) {
   );
 }
 const cmd = (a, icon, lead = false, caption = null) => ({ a, icon, lead, caption });
-const pad = () => dirs.map((d, i) => cmd(d, ['↑', '→', '↓', '←'][i]));
 function grid(l, s, tileFn, overlay) {
   const unit = Math.min(400 / l.w, 353 / l.h),
     x0 = 210 - ((l.w - 1) * unit) / 2,
@@ -1359,7 +1358,6 @@ function message(l, s) {
 function controls(l, s) {
   if (flip) return [ui('back', '', true)];
   return [
-    ...pad(),
     ui('back'),
     ...(valid.pack
       ? [cmd('pack', '', !!canReturn(l, valid.pack))]
@@ -2297,7 +2295,8 @@ document.addEventListener('keydown', e => {
   else if (c === '?') show('help');
   else if (c === 'm') openShelf();
   else if (/^[1-8]$/.test(c)) {
-    const key = controls(L, S)[Number(c) - 1]?.a;
+    const keys = flip ? ['back'] : [...dirs, ...controls(L, S).map(item => item.a)];
+    const key = keys[Number(c) - 1];
     if (key) trigger(key);
   }
 });

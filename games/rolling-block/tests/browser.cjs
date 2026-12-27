@@ -45,14 +45,14 @@ async function selectLevel(n){await click('#levels');await delay(30);await click
 async function capture(name){const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(shot.data,'base64'));}
 async function checkLayout(lang,w,h,phase){
   const info=await evaluate(()=>{
-    const selectors=['.back','h1','#help','#levels','#board','#undo','#restart','#redo','#replay',...(document.getElementById('result').hidden?['#hint','.up','.down','.left','.right','#status']:['#next','#result'])];
+    const selectors=['.back','h1','#help','#levels','#board','#undo','#restart','#redo','#replay',...(document.getElementById('result').hidden?['#hint','#status']:['#next','#result'])];
     const outside=[];for(const s of selectors){const r=document.querySelector(s).getBoundingClientRect();if(r.left<-.5||r.top<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5||r.width<1||r.height<1)outside.push({s,x:r.x,y:r.y,w:r.width,h:r.height});}
     const clipped=[...document.querySelectorAll('.topbar,.heading,.actions,.status,.footer,.result')].filter(e=>!e.hidden&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)).map(e=>({name:e.className,width:e.clientWidth,height:e.clientHeight,scrollW:e.scrollWidth,scrollH:e.scrollHeight}));
-    const overlaps=[];if(document.getElementById('result').hidden){const a=document.getElementById('status').getBoundingClientRect(),b=document.querySelector('.dpad').getBoundingClientRect(),c=document.querySelector('.heading').getBoundingClientRect();for(const [name,r]of[['dpad',b],['heading',c]])if(a.left<r.right&&a.right>r.left&&a.top<r.bottom-.5&&a.bottom>r.top+.5)overlaps.push(name);}
-    return{width:innerWidth,height:innerHeight,scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,outside,clipped,overlaps,board:{w:document.getElementById('board').clientWidth,h:document.getElementById('board').clientHeight},minDirection:Math.min(...[...document.querySelectorAll('.direction')].map(e=>e.getBoundingClientRect().width))};
+    const overlaps=[];if(document.getElementById('result').hidden){const a=document.getElementById('status').getBoundingClientRect(),b=document.querySelector('.actions').getBoundingClientRect(),c=document.querySelector('.heading').getBoundingClientRect();for(const [name,r]of[['actions',b],['heading',c]])if(a.left<r.right&&a.right>r.left&&a.top<r.bottom-.5&&a.bottom>r.top+.5)overlaps.push(name);}
+    return{width:innerWidth,height:innerHeight,scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,outside,clipped,overlaps,board:{w:document.getElementById('board').clientWidth,h:document.getElementById('board').clientHeight},pads:document.querySelectorAll('.dpad').length};
   });
   const entry={lang,viewport:`${w}x${h}`,phase,...info};report.viewportChecks.push(entry);
-  assert.equal(info.outside.length,0,JSON.stringify(entry));assert.equal(info.clipped.length,0,JSON.stringify(entry));assert.equal(info.overlaps.length,0,JSON.stringify(entry));assert.ok(info.scrollW<=w+1&&info.scrollH<=h+1,JSON.stringify(entry));if(phase==='playing')assert.ok(info.minDirection>=44,JSON.stringify(entry));
+  assert.equal(info.outside.length,0,JSON.stringify(entry));assert.equal(info.clipped.length,0,JSON.stringify(entry));assert.equal(info.overlaps.length,0,JSON.stringify(entry));assert.ok(info.scrollW<=w+1&&info.scrollH<=h+1,JSON.stringify(entry));assert.equal(info.pads,0,JSON.stringify(entry));
 }
 const report={date:new Date().toISOString().slice(0,10),browser:'',viewportChecks:[],operationChecks:[],errors:[]};
 let server;
@@ -99,17 +99,17 @@ let server;
   await selectLevel(48);
   for(const lang of languages){await evaluate(l=>BooplandI18n.setLanguage(l,false),lang);for(const [w,h]of viewports){await size(w,h);await checkLayout(lang,w,h,'playing');}}
   await evaluate('BooplandI18n.setLanguage("zh-CN",false)');await size(1280,720);await capture('desktop');await size(390,844);await capture('portrait');await size(568,320);await capture('landscape');
-  // A touch button and a real touch swipe both advance exactly once.
+  // A board tap and a real touch swipe both advance exactly once.
   await size(390,844);await selectLevel(1);
   const mobileCell=await firstLevelGrid();
   await clickPoint(mobileCell(2,4),true);
   assert.equal(await evaluate('document.getElementById("moves").textContent'),'1','tap a landing tile after resize');
-  await click('#restart');await click(`[data-direction="${first.solution[0]}"]`,true);assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');
+  await click('#restart');await clickPoint(mobileCell(2,4));assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');
   await click('#restart');
   const center=await evaluate(()=>{const r=document.getElementById('board').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});
   const delta={up:[0,-65],down:[0,65],left:[-65,0],right:[65,0]}[first.solution[0]];
   await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[center]});await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:center.x+delta[0],y:center.y+delta[1]}]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');report.operationChecks.push('touch tile, direction button and swipe each make one roll');
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');report.operationChecks.push('tile tap, mouse click and swipe each make one roll');
   await click('#restart');await click('#help');await key('ArrowRight');assert.equal(await evaluate('document.getElementById("moves").textContent'),'0');await key('Escape');assert.equal(await evaluate('document.getElementById("modal").open'),false);report.operationChecks.push('help dialog prevents movement and Escape closes it');
   await click('#hint');for(const lang of languages){await evaluate(l=>BooplandI18n.setLanguage(l,false),lang);for(const [w,h]of viewports){await size(w,h);await checkLayout(lang,w,h,'hint');}}
   await size(320,568);await evaluate('BooplandI18n.setLanguage("de",false)');await capture('small-german-hint');

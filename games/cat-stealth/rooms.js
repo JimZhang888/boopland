@@ -260,7 +260,7 @@
     }
     update();
   };
-  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>act(b.dataset.step));
+  $('wait').onclick=()=>act('.');
   // Finish the tap before opening a modal. A touch click can otherwise land on
   // the newly opened Next button if the home tile is underneath it.
   grid.addEventListener('click',e=>{

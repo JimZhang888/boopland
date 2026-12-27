@@ -12,13 +12,13 @@
 <body>
   <link rel="stylesheet" href="./style.css">
   <script defer src="../../i18n.js"></script>
-  <script defer src="./words.js?v=2b032029d0e7"></script>
+  <script defer src="./words.js?v=788cd1bc033d"></script>
   <script defer src="./maps.js"></script>
   <script defer src="./surveys.js"></script>
   <script defer src="./logbook.js?v=eb9bf229d8c8"></script>
   <script defer src="./maze.js?v=18697d41ab28"></script>
   <script defer src="./chart.js?v=eb0ea034a015"></script>
-  <script defer src="./game.js?v=b736da4072e7"></script>
+  <script defer src="./game.js?v=d2a1f92b6acd"></script>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-3 10 0 5-3 10 0v15q-5-3-10 0-5-3-10 0zM12 5v15M5 9q2-1 4 0m6 0q2-1 4 0"/></symbol>
     <symbol id="day" viewBox="0 0 24 24"><path d="M4 5h16l1 16H3zM7 3v5m10-5v5M4 10h16m-8 2 1 2 2 .6-2 1.4-1 2-1-2-2-1.4 2-.6z"/></symbol>
@@ -94,15 +94,6 @@
           <div class="row"><h3 data-i18n="echo-maze.charges">剩余回声</h3><span class="counter" id="count"></span></div>
           <div class="tickets" aria-hidden="true"><i></i><i></i><i></i></div>
           <button id="ping" class="primary"><svg class="icon"><use href="#echo"/></svg><span data-i18n="echo-maze.ping">发出回声</span><kbd aria-hidden="true">␣</kbd></button>
-        </div>
-        <div class="steering">
-          <h3 data-i18n="echo-maze.move">移动</h3>
-          <div class="dpad" role="group" data-i18n-label="echo-maze.move">
-            <button data-dir="up" data-i18n-label="echo-maze.n"><svg class="icon"><use href="#arrow"/></svg></button>
-            <button data-dir="left" data-i18n-label="echo-maze.w"><svg class="icon"><use href="#arrow"/></svg></button>
-            <button data-dir="down" data-i18n-label="echo-maze.s"><svg class="icon"><use href="#arrow"/></svg></button>
-            <button data-dir="right" data-i18n-label="echo-maze.e"><svg class="icon"><use href="#arrow"/></svg></button>
-          </div>
         </div>
         <p id="notice" class="notice" role="status"></p>
       </section>

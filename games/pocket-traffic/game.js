@@ -128,15 +128,9 @@
     $('selection').textContent=a?(previewTo===6?t('previewExit'):t('preview',actionValues(a))):selected?t('selected',{name:carName(selected)}):t('noSelection');
     $('cancel-preview').hidden=!a;
     $('commit').disabled=!a||done;
+    $('commit').hidden=!a||done||!!drag;
     $('commit').textContent=t('slide');
-    const current=i>=0?s.positions[i]:0, p=previewTo??current;
     const opts=selected?optionsFor(selected).map(positionOf):[];
-    $('negative').disabled=!v||done||![current,...opts].some(x=>x<p);
-    $('positive').disabled=!v||done||![current,...opts].some(x=>x>p);
-    $('negative').firstElementChild.textContent=v?.axis==='v'?'↑':'←';
-    $('positive').firstElementChild.textContent=v?.axis==='v'?'↓':'→';
-    $('negative').setAttribute('aria-label',t('directionLabel',{direction:t(v?.axis==='v'?'up':'left')}));
-    $('positive').setAttribute('aria-label',t('directionLabel',{direction:t(v?.axis==='v'?'down':'right')}));
     $('undo').disabled=!s.history.length;
     $('hint').disabled=done||searching;
     $('hint-label').textContent=t(searching?'thinking':hintAction?'hintApply':'hint');
@@ -366,8 +360,6 @@
   $('close-dialog').addEventListener('click',closeDialog);
   $('dialog-done').addEventListener('click',closeDialog);
   $('dialog').addEventListener('close',()=>{if(!$('dialog').open){dialogView=null;cancelHint();}});
-  $('negative').addEventListener('click',()=>nudge(-1));
-  $('positive').addEventListener('click',()=>nudge(1));
   $('commit').addEventListener('click',()=>{const a=selectedAction();if(a)apply(a);});
   $('cancel-preview').addEventListener('click',()=>{cancelHint();previewTo=null;render();});
   $('exit').addEventListener('click',()=>{const a=optionsFor('X').find(a=>positionOf(a)===6);if(a)apply(a);});

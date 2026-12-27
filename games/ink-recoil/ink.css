@@ -28,7 +28,6 @@ main {
   grid-template-rows:auto auto minmax(0,1fr) auto auto auto;
   grid-template-areas:"head" "stats" "board" "notice" "controls" "tip";
   gap:clamp(4px,1.4dvh,18px); align-self:center;
-  --pad:min(53vw,24dvh,238px);
 }
 header,.stats,#controls,.counter,#choose { display:flex; align-items:center }
 header,.stats,#controls { justify-content:space-between }
@@ -67,25 +66,6 @@ canvas { display:block; touch-action:none; width:min(100cqw,100cqh); height:min(
 #notice.good { color:var(--accent) }
 #notice.bad { color:#a34f39 }
 #controls { grid-area:controls; padding:0 3%; justify-content:space-around; user-select:none; -webkit-user-select:none }
-#pad {
-  display:grid; grid-template:repeat(3,1fr)/repeat(3,1fr); width:var(--pad); height:var(--pad); gap:4px;
-  min-width:140px; min-height:140px; flex:none; align-items:stretch; justify-items:stretch; touch-action:none;
-}
-#pad button {
-  color:#fffdf1; border:1.6px solid #37695d; background:#559286; touch-action:none; -webkit-touch-callout:none;
-  border-radius:34% 29% 32% 28%; box-shadow:inset 0 2px #a8cec286,0 3px #31675d,0 5px 5px #49351417;
-}
-#pad svg { width:55%; height:55%; filter:drop-shadow(0 1px 0 #3c6b60) }
-[data-dir="0"] { grid-area:1/2 }
-[data-dir="1"] { grid-area:2/3 }
-[data-dir="2"] { grid-area:3/2 }
-[data-dir="3"] { grid-area:2/1 }
-[data-dir="1"] svg { transform:rotate(90deg) }
-[data-dir="2"] svg { transform:rotate(180deg) }
-[data-dir="3"] svg { transform:rotate(-90deg) }
-#pad .sprite { align-self:center; justify-self:center; grid-area:2/2; font-size:calc(var(--pad)*.215); opacity:.82 }
-#pad button.suggest { background-color:#e99568; box-shadow:inset 0 2px #ffdfaf85,0 3px #aa593c,0 0 0 4px #fac3885c; border-color:#a05b43 }
-#pad button.aim { background-color:#b86851; border-color:#925142; transform:translateY(2px); box-shadow:0 1px #8d4338 }
 .tool { flex-direction:column; gap:5px; padding:5px 2px; min-width:54px; width:22%; font-weight:600; color:#476357; font-size:clamp(13px,3.6vw,16px) }
 .tool svg { width:31px; height:31px; stroke-width:2.25 }
 #hint svg { color:#866239; width:34px; height:34px }
@@ -108,7 +88,7 @@ canvas { display:block; touch-action:none; width:min(100cqw,100cqh); height:min(
     grid-template-rows:auto auto minmax(0,1fr) auto auto;
     grid-template-areas:"board head" "board stats" "board notice" "board controls" "board tip";
     column-gap:clamp(18px,5vw,80px); row-gap:clamp(6px,2.4dvh,25px); align-content:center;
-    min-height:270px; --pad:min(34dvh,236px);
+    min-height:270px;
   }
   h1 { margin-left:6px }
   h1 { font-size:clamp(19px,3.5dvh,27px) }
@@ -120,7 +100,7 @@ canvas { display:block; touch-action:none; width:min(100cqw,100cqh); height:min(
 }
 @media (min-aspect-ratio:11/10) and (min-width:510px) and (max-height:570px){
   body { padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)) }
-  main { height:100%; width:min(100%,182dvh); grid-template-columns:minmax(0,1fr) clamp(256px,75dvh,368px); column-gap:clamp(10px,3vw,35px); row-gap:1px; --pad:clamp(140px,43dvh,212px) }
+  main { height:100%; width:min(100%,182dvh); grid-template-columns:minmax(0,1fr) clamp(256px,75dvh,368px); column-gap:clamp(10px,3vw,35px); row-gap:1px;}
   h1,h1:lang(zh) { font-size:clamp(16px,4.7vh,22px); margin:0; letter-spacing:0 }
   header svg { width:21px }
   .counter span { display:none }

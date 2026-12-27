@@ -3,13 +3,12 @@
   const $=id=>document.getElementById(id);
   const tr=(key,args)=>BooplandI18n.t('roll-print.'+key,args);
   const {levels,faces,roll,solve}=Press, art=PrintArt;
-  const pad=[...document.querySelectorAll('[data-dir]')], popup=$('popup');
+  const popup=$('popup');
   const scene=PrintScene.create($('scene')), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const storageKey='roll-print:album-v1';
   const medals=levels.map(L=>solve(L).length);
   document.documentElement.style.setProperty('--fibre','url('+art.grain().toDataURL()+')');
   art.badge($('logo'),2,0);
-  pad.forEach((b,i)=>b.style.setProperty('--turn',PrintScene.arrows[i]+'rad'));
 
   let temporary=false;
   function read(){
@@ -150,15 +149,8 @@
     $('under').classList.toggle('blue',!!state.ink);
     art.badge($('under').querySelector('canvas'),f[5],state.ink);
     label($('under'),tr('bottom')+' · '+faceLabel(f[5],state.ink));
-    pad.forEach((b,d)=>{
-      const next=roll(L,state,d);
-      b.disabled=!next||won();
-      art.badge(b.querySelector('canvas'),f[d],state.ink);
-      b.classList.toggle('match',!!next&&next.done!==state.done);
-      b.classList.toggle('pointed',hover===d);
-      b.classList.toggle('guide',hint===d);
-      label(b,tr('d'+d)+' · '+faceLabel(f[d],state.ink));
-    });
+    const previews=f.slice(0,4).flatMap((face,d)=>roll(L,state,d)?[tr('d'+d)+' · '+faceLabel(face,state.ink)]:[]);
+    $('scene').setAttribute('aria-label',[tr('board'),...previews].join(' · '));
     message();
   }
   function paint(){
@@ -350,7 +342,6 @@
   $('restart').onclick=()=>load(index,true);
   $('hint').onclick=suggest;
   $('peek').onclick=()=>{clearMotion();ghost=!ghost;hint=-1;refresh();paint()};
-  pad.forEach((button,d)=>button.onclick=()=>move(d));
   // Some touch browsers suppress the first synthesized click after a flick.
   // Handle a stationary tap once, preserving native scrolling in long dialogs.
   let touchButton=null;
@@ -392,17 +383,13 @@
   canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null});
   function point(d){
     if(d===hover)return;
-    hover=d;pad.forEach((b,i)=>b.classList.toggle('pointed',i===d));paint();
+    hover=d;paint();
   }
   canvas.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse'||drag||won()||locked)return;
     const d=tapAt(e);point(d>=0&&roll(L,state,d)?d:-1);
   });
   canvas.addEventListener('pointerleave',()=>point(-1));
-  pad.forEach((b,d)=>{
-    b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!b.disabled)point(d)};
-    b.onpointerleave=()=>point(-1);
-  });
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||popup.open)return;
     const key=e.key.toLowerCase(),d=({arrowup:0,w:0,arrowright:1,d:1,arrowdown:2,s:2,arrowleft:3,a:3})[key];

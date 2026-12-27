@@ -38,7 +38,6 @@
  }
  window.addEventListener('pagehide',persist);
  let L,S,trail,path,s,backup,face,mode,tab,cue,winTimer,infoTimer,swipe,plan=[];
- const dirs=[...document.querySelectorAll('[data-dir]')];
  const boards=[$('inside'),$('outside')], stage=$('stage');
  const chapters=['walls','keys','wheels','latch','ice','journey'];
  const parCache={};
@@ -139,7 +138,6 @@
    $('items').innerHTML=L.items.map(i=>'<span class="'+(s.k&i.bit?'got':'')+'">'+icon(i.c==='K'?'key':'cheese')+(s.k&i.bit?'✓':'')+'</span>').join('');
    $('items').setAttribute('aria-label',t('items',{n:L.items.length-L.missing(s).length,m:L.items.length}));
    const marked=suggest();
-   dirs.forEach(b=>b.classList.toggle('tip',+b.dataset.dir===marked));
    const parts=A.pieces(L,s,face,push,marked,plan);
    boards.forEach((b,i)=>b.lastElementChild.innerHTML=parts[i]);
    const gate=document.querySelector('.gate');
@@ -196,8 +194,7 @@
  function step(d){
    if(sheet.open||s.won||document.hidden)return;
    face=d;
-   const next=L.move(s,d),bt=dirs.find(b=>+b.dataset.dir===d);
-   bt.classList.add('pressed');setTimeout(()=>bt.classList.remove('pressed'),100);
+   const next=L.move(s,d);
    if(next.error){
      render();
      const err=next.error;
@@ -321,7 +318,6 @@
    const r=sheet.getBoundingClientRect();
    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();
  });
- dirs.forEach(b=>b.onclick=()=>step(+b.dataset.dir));
  let keyTime=0;
  window.addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;

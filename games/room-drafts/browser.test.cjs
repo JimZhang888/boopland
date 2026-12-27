@@ -35,9 +35,9 @@ for(const [width,height] of [[320,568],[568,320],[1280,720]])for(const lang of [
       assert.ok((await page.title()).length>3);assert.equal(await page.locator('html').getAttribute('lang'),lang);
       assert.equal(new URL(await page.locator('.back').getAttribute('href')).searchParams.get('lang'),lang);
       if(width<700)await page.tap('#modal-action');else await page.click('#modal-action');
-      await fits(page,['header .back','#board','#steps','#keys','#inspect','.directions','#restart']);
+      await fits(page,['header .back','#board','#steps','#keys','#inspect','#room-preview','#restart']);
       await page.screenshot({path:path.join(screenshots,`${width}x${height}-${lang}-play.png`)});
-      await page.click('[data-dir="0"]');assert.equal(await page.locator('.draft-card').count(),3);
+      await page.click('[data-cell="3,5"]');assert.equal(await page.locator('.draft-card').count(),3);
       let s=await page.evaluate(()=>ManorGame.state);const rotation=s.pending.cards[0].rotation;
       await page.click('[data-rotate="0"]');s=await page.evaluate(()=>ManorGame.state);assert.equal(s.pending.cards[0].rotation,(rotation+1)%4);
       await fits(page,['#modal-action','#modal-close','[data-select="0"]','[data-select="2"]','[data-rotate="0"]','[data-rotate="2"]']);
@@ -103,7 +103,7 @@ test('chapter stamps and compass stay inside the page after exploration in all l
         await page.evaluate(l=>BooplandI18n.setLanguage(l),lang);
         const inside=await page.evaluate(()=>{
           const box=s=>document.querySelector(s).getBoundingClientRect();
-          return box('.objective').top>=box('main').top && box('.directions').bottom<=box('footer').top &&
+          return box('.objective').top>=box('main').top && box('#room-preview').bottom<=box('footer').top &&
             box('#inspect').bottom<=box('footer').top && box('#message').bottom<=innerHeight &&
             box('#board').height>=Math.min(innerWidth,innerHeight)*.6 && document.documentElement.scrollWidth<=innerWidth;
         });
@@ -138,7 +138,7 @@ test('all room illustrations load and the same plan survives rotation and langua
     for(const [width,height] of [[390,844],[844,390],[360,640],[768,1024],[1024,768],[1920,1080]]){
       await page.setViewportSize({width,height});
       await page.evaluate(()=>BooplandI18n.setLanguage('de'));
-      await fits(page,['#board','#steps','#keys','#survey','#inspect','.directions','#save-status']);
+      await fits(page,['#board','#steps','#keys','#survey','#inspect','#room-preview','#save-status']);
       assert.deepEqual(await page.evaluate(()=>ManorGame.state),before);
     }
     assert.deepEqual(errors,[]);
@@ -165,7 +165,7 @@ test('full three-chapter game through real browser controls on 320x568 German',a
         if(a.type==='next'){await page.click('#modal-action');await page.click('#modal-action');continue;}
         if(!['rotate','choose'].includes(a.type))await page.click('#modal-close');
       }
-      if(a.type==='door')await page.click(`[data-dir="${a.dir}"]`);
+      if(a.type==='door')await page.click(`[data-cell="${E.neighbor(s.pos,a.dir)}"]`);
       else if(a.type==='walk')await page.click(`[data-cell="${a.to}"]`);
       else if(a.type==='rotate')await page.click(`[data-rotate="${a.index}"]`);
       else if(a.type==='choose'){await page.click(`[data-select="${a.index}"]`);await page.click('#modal-action');}
@@ -197,7 +197,7 @@ test('full three-chapter game through real browser controls on 320x568 German',a
 test('step exhaustion, loss dialog and retry are bound to actual map taps',async()=>{
   const {page,context,errors}=await setup({width:568,height:320},'de');
   try{
-    await page.tap('#modal-action');await page.tap('[data-dir="0"]');await page.tap('#modal-action');
+    await page.tap('#modal-action');await page.tap('[data-cell="3,5"]');await page.tap('#modal-action');
     const target=(await page.evaluate(()=>ManorGame.state)).pos;
     for(let i=0;i<100;i++){
       const s=await page.evaluate(()=>ManorGame.state);if(s.status==='lost')break;
@@ -214,7 +214,7 @@ test('damaged save recovery and blocked localStorage both keep the game playable
     await page.evaluate(()=>{localStorage.setItem('boopland-room-drafts-run-v1','{broken');localStorage.setItem('boopland-room-drafts-notes-v1',JSON.stringify({version:1,notes:['herbarium']}));});
     await page.reload();await page.waitForFunction(()=>!!window.ManorGame);const s=await page.evaluate(()=>ManorGame.state);assert.ok(s.notes.includes('herbarium'));assert.equal(s.drafted,0);assert.match(await page.locator('#save-status').textContent(),/Damaged/);
     await page.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked storage');}});});
-    await page.reload();await page.waitForFunction(()=>!!window.ManorGame);await page.click('#modal-action');await page.click('[data-dir="0"]');await page.click('#modal-action');assert.equal((await page.evaluate(()=>ManorGame.state)).drafted,1);assert.deepEqual(errors,[]);
+    await page.reload();await page.waitForFunction(()=>!!window.ManorGame);await page.click('#modal-action');await page.click('[data-cell="3,5"]');await page.click('#modal-action');assert.equal((await page.evaluate(()=>ManorGame.state)).drafted,1);assert.deepEqual(errors,[]);
   }finally{await context.close();}
 });
 test('all four original invalid room-ID saves recover in the browser and accept real draft controls',async()=>{
@@ -232,7 +232,7 @@ test('all four original invalid room-ID saves recover in the browser and accept 
       assert.equal(recovered.steps,54);assert.equal(recovered.keys,3);assert.deepEqual(recovered.notes,['herbarium']);
       assert.match(await page.locator('#save-status').textContent(),/Damaged save/);
       await fits(page,['#modal-action','#modal-close','.modal-head a']);await page.tap('#modal-action');
-      await page.tap('[data-dir="0"]');const pending=await page.evaluate(()=>ManorGame.state);
+      await page.tap('[data-cell="3,5"]');const pending=await page.evaluate(()=>ManorGame.state);
       const expected=E.action(pending,{type:'choose',index:0});assert.ok(expected.ok);await page.tap('#modal-action');
       const built=await page.evaluate(()=>ManorGame.state);assert.deepEqual(built,expected.state);
       assert.equal(await page.locator('#steps').textContent(),String(built.steps));assert.equal(await page.locator('#keys').textContent(),String(built.keys));
@@ -267,5 +267,5 @@ test('HTTP relative resources work and do not request remote assets',async()=>{
   const server=http.createServer(async(req,res)=>{try{const target=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!target.startsWith(root+path.sep))throw Error();const data=await fs.readFile(target);const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[path.extname(target)]||'application/octet-stream';res.writeHead(200,{'Content-Type':mime});res.end(data);}catch{res.writeHead(404);res.end();}});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const port=server.address().port;
   const context=await browser.newContext({viewport:{width:1280,height:720}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('request',r=>requests.push(r.url()));
-  try{await page.goto(`http://127.0.0.1:${port}/games/room-drafts/index.html?lang=en&seed=7`);await page.waitForFunction(()=>!!window.ManorGame);await page.click('#modal-action');await page.click('[data-dir="0"]');await page.click('#modal-action');assert.equal((await page.evaluate(()=>ManorGame.state)).drafted,1);assert.ok(requests.every(u=>u.startsWith(`http://127.0.0.1:${port}/`)));assert.deepEqual(errors,[]);}finally{await context.close();await new Promise(resolve=>server.close(resolve));}
+  try{await page.goto(`http://127.0.0.1:${port}/games/room-drafts/index.html?lang=en&seed=7`);await page.waitForFunction(()=>!!window.ManorGame);await page.click('#modal-action');await page.click('[data-cell="3,5"]');await page.click('#modal-action');assert.equal((await page.evaluate(()=>ManorGame.state)).drafted,1);assert.ok(requests.every(u=>u.startsWith(`http://127.0.0.1:${port}/`)));assert.deepEqual(errors,[]);}finally{await context.close();await new Promise(resolve=>server.close(resolve));}
 });

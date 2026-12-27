@@ -864,8 +864,6 @@ function button(a, x, y, w, h, art, visible = false) {
     attrs,
   );
 }
-const cmd = (a, icon, lead = false, caption = null) => ({ a, icon, lead, caption });
-const pad = () => dirs.map((d, i) => cmd(d, ['↑', '→', '↓', '←'][i]));
 function grid(l, s, tileFn, overlay) {
   const unit = Math.min(400 / l.w, 353 / l.h),
     x0 = 210 - ((l.w - 1) * unit) / 2,
@@ -923,7 +921,6 @@ const focusBox = (id, x, y, w, h, art, txt) =>
     0,
     `data-stack="${id}" role="button" tabindex="0" aria-label="${txt}"`,
   );
-const ui = (id, icon, lead = false, caption = null) => ({ ...cmd(id, icon, lead, caption), special: true });
 const direction = (dx, dy) =>
   Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';
 const afterTile = (p, fn, layout) => group(...layout.pt(p), fn, layout.z);
@@ -1101,7 +1098,6 @@ const lessons = () => [
   cart(-5, 8, 0.9) + arrow(8, -30, 0, M, 0.82),
   panel(0, 0, 0.91, true) + parcel(0, 0, 0.81),
 ];
-const controls = pad;
 const message = (l, s) =>
   s.lost ? 'lost' : !Object.keys(valid).length ? 'stuck' : l.thin.length ? 'careful' : 'moveHole';
 const isPair = () => true;
@@ -1754,12 +1750,7 @@ function draw(k, before) {
   el('hint').disabled = finished;
   el('actions').innerHTML = finished
     ? `<button id="continue" class="lead">${index + 1 < pack.length ? t('next') : t('map')} →</button>`
-    : controls(L, S)
-        .map(
-          ({ a, icon, lead, caption, special }) =>
-            `<button data-a="${a}" class="${a === cue ? 'cue' : special || a in valid ? (lead ? 'lead' : '') : 'dim'} ${icon ? 'arrow' : ''}" aria-label="${t(a)}" title="${t(a)}" ${special || a in valid ? '' : 'disabled'}>${caption ?? (icon ? '' : t(a))}${icon || ''}</button>`,
-        )
-        .join('');
+    : '';
 }
 const rating = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 function drawFrame() {
@@ -1859,9 +1850,7 @@ el('detail').onclick = e => {
   }
 };
 el('actions').onclick = e => {
-  const b = e.target.closest('button');
-  if (b?.id === 'continue') next();
-  else if (b?.dataset.a) trigger(b.dataset.a);
+  if (e.target.closest('#continue')) next();
 };
 function trigger(k) {
   if (typeof handleTool === 'function' && handleTool(k)) return;
@@ -1880,12 +1869,10 @@ function preview(key) {
   if (drawing)
     board.insertAdjacentHTML('beforeend', group(0, 0, drawing, 1, 0, 'pointer-events="none" data-trace'));
 }
-for (const area of [board, el('actions')]) {
-  for (const kind of ['pointerover', 'focusin', 'pointerdown'])
-    area.addEventListener(kind, e => preview(e.target.closest('[data-a]')?.dataset.a));
-  for (const kind of ['pointerout', 'focusout', 'pointercancel'])
-    area.addEventListener(kind, () => preview(null));
-}
+for (const kind of ['pointerover', 'focusin', 'pointerdown'])
+  board.addEventListener(kind, e => preview(e.target.closest('[data-a]')?.dataset.a));
+for (const kind of ['pointerout', 'focusout', 'pointercancel'])
+  board.addEventListener(kind, () => preview(null));
 function point(e) {
   return new DOMPoint(e.clientX, e.clientY).matrixTransform(board.getScreenCTM().inverse());
 }
@@ -1975,10 +1962,7 @@ document.addEventListener('keydown', e => {
   else if (c === 'r') restartRun();
   else if (c === '?') show('help');
   else if (c === 'm') openShelf();
-  else if (/^[1-8]$/.test(c)) {
-    const key = controls(L, S)[Number(c) - 1]?.a;
-    if (key) trigger(key);
-  }
+  else if (/^[1-4]$/.test(c)) trigger(dirs[Number(c) - 1]);
 });
 window.addEventListener('boopland:languagechange', () => {
   draw();

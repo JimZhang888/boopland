@@ -74,7 +74,7 @@
     updateMark($('interact'),onStairs?'stairs':'camp');
     $('interact').classList.toggle('ready',onCamp&&!state.map.campUsed||onStairs&&state.key);
     $('interact').disabled=!started||state.status!=='playing'||!onCamp&&!onStairs;
-    for(const el of document.querySelectorAll('[data-move],#guard'))el.disabled=!started||state.status!=='playing';
+    $('guard').disabled=!started||state.status!=='playing';
     $('potion').disabled=!started||state.status!=='playing'||!p.potions||p.hp===st.maxHP;
     $('bomb').disabled=!started||state.status!=='playing'||!p.bombs||!near||E.distance(p,near)>4;
     $('sweep').disabled=!started||state.status!=='playing'||p.focus<2||!state.enemies.some(e=>E.distance(e,p)===1);
@@ -233,7 +233,6 @@
     body.append(vignette,el('p',t('result',{floor:state.floor,turns:state.turn,kills:state.kills}),'result'),el('p',t('record',record)),el('p',t('seed')+': '+state.seed));
     const actions=el('div',undefined,'dialog-actions');actions.append(button('newRun',showSetup,true),button('map',()=>{overview=true;closeDialog();render();}));body.append(actions);fitDialog(body);
   }
-  for(const b of document.querySelectorAll('[data-move]'))b.addEventListener('click',()=>{const[dx,dy]=b.dataset.move.split(',').map(Number);act({type:'move',dx,dy});});
   $('guard').addEventListener('click',()=>act({type:'guard'}));$('sweep').addEventListener('click',()=>act({type:'sweep'}));$('potion').addEventListener('click',()=>act({type:'potion'}));$('bomb').addEventListener('click',useBomb);$('interact').addEventListener('click',interact);
   $('overview').addEventListener('click',()=>{stopWalk();overview=!overview;render();});$('help').addEventListener('click',showHelp);$('menu').addEventListener('click',()=>state.status!=='playing'&&started?showResult():showMenu());$('dialog-close').addEventListener('click',closeDialog);
   dialog.addEventListener('cancel',e=>{if(dialog.dataset.canClose==='false')e.preventDefault();else dialogView=null;});
@@ -245,7 +244,9 @@
     const y=(event.clientY-r.top-view.oy)/view.cell;
     const actor=view.actors.find(e=>x>=e.x&&x<e.x+1&&y>=e.y&&y<e.y+1);
     const enemy=actor&&visibleEnemies().find(e=>e.id===actor.id);
-    if(enemy){
+    if(enemy&&E.distance(state.player,enemy)===1&&(!state.player.bombs||aim===enemy.id)){
+      act({type:'move',dx:enemy.x-state.player.x,dy:enemy.y-state.player.y});
+    }else if(enemy){
       aim=enemy.id;
       render();
       announce(t('target')+': '+t(enemy.type));

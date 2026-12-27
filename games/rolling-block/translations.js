@@ -10,7 +10,7 @@
       ruleHard:'方形开关：只有直立时才触发。AB 开关同时切换 A、B 两组桥。',
       ruleBridge:'桥梁实线表示已打开，虚线表示空缺。开关一直被压住时不会重复触发，离开再压会再次切换。',
       ruleOrder:'先检查整块石头的支撑与薄板，再同时触发新压下的开关，最后重新检查桥梁；空中开关救不了悬空的一端。',
-      ruleControls:'点相邻格、滑动桥面或点方向按钮，每次翻滚一步。方向键或 WASD 也能翻滚。Z 或 Backspace 撤销，R 重开，H 提示，Esc 关闭弹层。进度自动保存。',
+      ruleControls:'点相邻格或滑动桥面，每次翻滚一步。方向键或 WASD 也能翻滚。Z 或 Backspace 撤销，R 重开，H 提示，Esc 关闭弹层。进度自动保存。',
       ruleStars:'完成获得 ★，不使用提示且在最优步数 +4 步内获得 ★★，达到最优步数获得 ★★★。提示只显示下一步；不会自动移动。',
       chapter0:'01 · 学会转身', chapter1:'02 · 轻轻落下', chapter2:'03 · 桥的另一端', chapter3:'04 · 站稳再按', chapter4:'05 · 两座桥', chapter5:'06 · 连锁回响',
       tip0:'让石块直立落入圆孔。两端都要有路。', tip1:'赭色薄板上要躺着；先想好下一次起身。', tip2:'圆形 A 开关切换 A 桥。离开再压会关闭。', tip3:'方形 A 开关只接受直立的石块。', tip4:'圆形 A、方形 B：先铺好路，再换姿态。', tip5:'AB 同时切换两座桥；留意脚下的支撑。',
@@ -31,7 +31,7 @@
       ruleHard:'Square switches work only while standing upright. An AB switch toggles both A and B bridges together.',
       ruleBridge:'Solid bridges are open; dashed outlines are gaps. Holding a switch does not trigger it again. Leave and return to toggle again.',
       ruleOrder:'The whole landing is checked for support and fragile tiles first. New switches then fire together, and bridge support is checked again. A switch cannot rescue an unsupported end.',
-      ruleControls:'Click or tap an adjacent tile, swipe the board or use the direction buttons to roll once. Arrow keys and WASD also work. Z or Backspace to undo, R to restart, H for a hint, Esc to close. Progress saves automatically.',
+      ruleControls:'Click or tap an adjacent tile or swipe the board to roll once. Arrow keys and WASD also work. Z or Backspace to undo, R to restart, H for a hint, Esc to close. Progress saves automatically.',
       ruleStars:'Finish for ★. Without hints, finish within perfect +4 moves for ★★ or in the perfect number for ★★★. A hint reveals one next move; it never moves the block.',
       chapter0:'01 · Finding your feet', chapter1:'02 · A gentle landing', chapter2:'03 · Across the gap', chapter3:'04 · Stand and press', chapter4:'05 · Two bridges', chapter5:'06 · Chain reactions',
       tip0:'Stand upright in the hole. Both ends need a path.', tip1:'Lie down on ochre tiles; plan where to stand again.', tip2:'The round A switch toggles bridge A. Returning turns it off.', tip3:'The square A switch needs an upright block.', tip4:'Round A, square B: build a path, then turn.', tip5:'AB toggles both bridges. Watch the support below you.',
@@ -51,7 +51,7 @@
       ruleHard:'四角いスイッチは、立ったときだけ反応します。AB は A と B の橋を同時に切り替えます。',
       ruleBridge:'実線の橋は通行可能、破線は空白です。踏み続けても再作動しません。離れてから踏むと再び切り替わります。',
       ruleOrder:'着地する全体の足場と薄い床を確認し、新しく踏んだスイッチを同時に作動させ、再び橋の足場を確認します。空中の端はスイッチで救えません。',
-      ruleControls:'隣のマスをクリックまたはタップすると一度転がります。スワイプ、方向ボタン、矢印キー、WASD でも操作できます。Z または Backspace で一手戻す、R でやり直し、H でヒント、Esc で閉じます。進行は自動保存されます。',
+      ruleControls:'隣のマスをクリックまたはタップすると一度転がります。スワイプ、矢印キー、WASD でも操作できます。Z または Backspace で一手戻す、R でやり直し、H でヒント、Esc で閉じます。進行は自動保存されます。',
       ruleStars:'クリアで ★。ヒントなしで最短 +4 手以内なら ★★、最短なら ★★★。ヒントは次の一手だけを表示し、自動では動きません。',
       chapter0:'01 · 向きを変えて', chapter1:'02 · そっと着地', chapter2:'03 · 橋の向こうへ', chapter3:'04 · 立って押す', chapter4:'05 · 二つの橋', chapter5:'06 · 連鎖の響き',
       tip0:'丸穴に立って入りましょう。両端に足場が必要です。', tip1:'黄土色の床は寝て通過。次に立つ場所を考えましょう。', tip2:'丸い A で A 橋を切り替えます。踏み直すと閉じます。', tip3:'四角い A は立った石だけに反応します。', tip4:'丸い A、四角い B。足場を整えて向きを変えましょう。', tip5:'AB は両方の橋を切り替えます。足元に注意。',
@@ -71,7 +71,7 @@
       ruleHard:'네모 스위치는 똑바로 섰을 때만 작동합니다. AB 스위치는 A와 B 다리를 동시에 전환합니다.',
       ruleBridge:'실선 다리는 열려 있고 점선은 빈틈입니다. 계속 누르고 있으면 다시 작동하지 않습니다. 떠났다가 다시 밟으면 전환됩니다.',
       ruleOrder:'먼저 돌 전체의 지지와 얇은 바닥을 확인하고, 새로 누른 스위치를 동시에 작동한 뒤 다리 지지를 다시 확인합니다. 공중에 뜬 한쪽은 스위치로 구할 수 없습니다.',
-      ruleControls:'옆 칸을 클릭하거나 탭하면 돌이 한 번 굴러갑니다. 스와이프, 방향 버튼, 방향키 또는 WASD로도 움직일 수 있습니다. Z 또는 Backspace로 되돌리기, R로 재시작, H로 힌트, Esc로 창을 닫습니다. 진행은 자동 저장됩니다.',
+      ruleControls:'옆 칸을 클릭하거나 탭하면 돌이 한 번 굴러갑니다. 스와이프, 방향키 또는 WASD로도 움직일 수 있습니다. Z 또는 Backspace로 되돌리기, R로 재시작, H로 힌트, Esc로 창을 닫습니다. 진행은 자동 저장됩니다.',
       ruleStars:'완료하면 ★. 힌트 없이 최단 +4수 이내면 ★★, 최단이면 ★★★. 힌트는 다음 한 수만 알려주며 돌을 자동으로 움직이지 않습니다.',
       chapter0:'01 · 방향 익히기', chapter1:'02 · 살며시 내려놓기', chapter2:'03 · 다리 건너편', chapter3:'04 · 서서 누르기', chapter4:'05 · 두 개의 다리', chapter5:'06 · 이어지는 변화',
       tip0:'구멍에 똑바로 서세요. 양 끝에 길이 있어야 합니다.', tip1:'황토색 칸에서는 누우세요. 다시 설 곳을 생각하세요.', tip2:'둥근 A 스위치가 A 다리를 전환합니다. 다시 밟으면 닫힙니다.', tip3:'네모 A 스위치는 똑바로 선 돌에만 반응합니다.', tip4:'둥근 A, 네모 B. 길을 열고 자세를 바꾸세요.', tip5:'AB는 두 다리를 함께 바꿉니다. 발밑을 확인하세요.',
@@ -91,7 +91,7 @@
       ruleHard:'Les interrupteurs carrés exigent un bloc debout. AB bascule les ponts A et B en même temps.',
       ruleBridge:'Un pont plein est ouvert ; des pointillés signalent un vide. Maintenir un interrupteur ne le réactive pas. Quittez-le puis revenez pour le basculer.',
       ruleOrder:'On vérifie d’abord tout le support et les cases fragiles, puis les nouveaux interrupteurs agissent ensemble, et le support est vérifié à nouveau. Un interrupteur ne peut sauver une extrémité dans le vide.',
-      ruleControls:'Cliquez ou appuyez sur une case voisine pour rouler une fois. Vous pouvez aussi balayer le plateau ou utiliser les boutons, les flèches ou WASD. Z ou Retour arrière pour annuler, R pour rejouer, H pour un indice, Échap pour fermer. Sauvegarde automatique.',
+      ruleControls:'Cliquez ou appuyez sur une case voisine pour rouler une fois. Vous pouvez aussi balayer le plateau ou utiliser les flèches ou WASD. Z ou Retour arrière pour annuler, R pour rejouer, H pour un indice, Échap pour fermer. Sauvegarde automatique.',
       ruleStars:'Terminez pour ★. Sans indice, obtenez ★★ avec au plus 4 coups de plus que l’optimal, ou ★★★ avec le score optimal. L’indice indique un seul coup et ne déplace pas le bloc.',
       chapter0:'01 · Trouver son équilibre', chapter1:'02 · Tout en douceur', chapter2:'03 · De l’autre côté', chapter3:'04 · Debout sur le bouton', chapter4:'05 · Deux ponts', chapter5:'06 · Réactions en chaîne',
       tip0:'Entrez debout dans le trou. Soutenez les deux extrémités.', tip1:'Restez couché sur l’ocre. Prévoyez où vous redresser.', tip2:'Le bouton rond A bascule le pont A. Y revenir le ferme.', tip3:'Le bouton carré A exige un bloc debout.', tip4:'A rond, B carré : ouvrez le chemin, puis tournez.', tip5:'AB bascule les deux ponts. Vérifiez votre appui.',
@@ -111,7 +111,7 @@
       ruleHard:'Eckige Schalter reagieren nur auf einen aufrechten Block. AB schaltet die Brücken A und B gleichzeitig um.',
       ruleBridge:'Durchgezogene Brücken sind offen, gestrichelte sind Lücken. Gedrückt halten löst nichts erneut aus. Verlassen und erneut betreten schaltet wieder um.',
       ruleOrder:'Zuerst werden die ganze Auflage und dünne Felder geprüft. Dann wirken neue Schalter gleichzeitig, danach wird die Auflage erneut geprüft. Ein Schalter rettet kein Ende über dem Abgrund.',
-      ruleControls:'Klicke oder tippe auf ein Nachbarfeld, um einmal zu rollen. Du kannst auch wischen oder die Richtungsknöpfe, Pfeiltasten oder WASD nutzen. Z oder Rücktaste zum Zurücknehmen, R für Neustart, H für einen Tipp, Esc zum Schließen. Fortschritt wird automatisch gespeichert.',
+      ruleControls:'Klicke oder tippe auf ein Nachbarfeld, um einmal zu rollen. Du kannst auch wischen oder Pfeiltasten oder WASD nutzen. Z oder Rücktaste zum Zurücknehmen, R für Neustart, H für einen Tipp, Esc zum Schließen. Fortschritt wird automatisch gespeichert.',
       ruleStars:'Lösen gibt ★. Ohne Tipps gibt es bis optimal +4 Züge ★★, bei optimaler Zugzahl ★★★. Ein Tipp zeigt einen nächsten Zug und bewegt den Block nicht.',
       chapter0:'01 · Die Richtung finden', chapter1:'02 · Sanft landen', chapter2:'03 · Über die Lücke', chapter3:'04 · Aufrecht drücken', chapter4:'05 · Zwei Brücken', chapter5:'06 · Kettenreaktionen',
       tip0:'Aufrecht ins Loch. Beide Enden brauchen einen Weg.', tip1:'Auf Ocker liegen bleiben. Plane, wo du dich aufrichtest.', tip2:'Der runde Schalter A schaltet Brücke A. Erneutes Betreten schließt sie.', tip3:'Der eckige Schalter A braucht einen aufrechten Block.', tip4:'A rund, B eckig: erst den Weg öffnen, dann drehen.', tip5:'AB schaltet beide Brücken. Achte auf deine Auflage.',
@@ -131,7 +131,7 @@
       ruleHard:'Los interruptores cuadrados solo funcionan de pie. AB alterna los puentes A y B a la vez.',
       ruleBridge:'Los puentes sólidos están abiertos; los contornos discontinuos son huecos. Mantener pulsado no repite la acción. Sal y vuelve para alternar otra vez.',
       ruleOrder:'Primero se comprueba todo el apoyo y las casillas frágiles. Después se activan juntos los interruptores nuevos y se revisa el apoyo. Un interruptor no salva un extremo en el vacío.',
-      ruleControls:'Haz clic o toca una casilla contigua para rodar una vez. También puedes deslizar sobre el tablero o usar los botones de dirección, las flechas o WASD. Z o Retroceso para deshacer, R para reiniciar, H para una pista y Esc para cerrar. Guardado automático.',
+      ruleControls:'Haz clic o toca una casilla contigua para rodar una vez. También puedes deslizar sobre el tablero o usar las flechas o WASD. Z o Retroceso para deshacer, R para reiniciar, H para una pista y Esc para cerrar. Guardado automático.',
       ruleStars:'Terminar da ★. Sin pistas, logra ★★ con hasta 4 pasos más que el óptimo, o ★★★ con el óptimo. La pista revela un solo paso, sin mover el bloque.',
       chapter0:'01 · Encontrar el rumbo', chapter1:'02 · Caer con suavidad', chapter2:'03 · Al otro lado', chapter3:'04 · Pulsar de pie', chapter4:'05 · Dos puentes', chapter5:'06 · Efectos en cadena',
       tip0:'Entra de pie en el agujero. Apoya ambos extremos.', tip1:'Túmbate en las casillas ocres. Planea dónde levantarte.', tip2:'El botón redondo A alterna el puente A. Volver lo cierra.', tip3:'El botón cuadrado A necesita el bloque de pie.', tip4:'A redondo, B cuadrado: abre el camino y gira.', tip5:'AB alterna ambos puentes. Vigila tu apoyo.',
@@ -151,7 +151,7 @@
       ruleHard:'Interruptores quadrados só funcionam com o bloco em pé. AB alterna as pontes A e B ao mesmo tempo.',
       ruleBridge:'Pontes sólidas estão abertas; contornos tracejados são vãos. Manter pressionado não repete a ação. Saia e volte para alternar novamente.',
       ruleOrder:'Primeiro são verificados todo o apoio e os pisos frágeis. Depois, novos interruptores agem juntos, e o apoio é verificado outra vez. Um interruptor não salva uma ponta no vazio.',
-      ruleControls:'Clique ou toque em uma casa vizinha para rolar uma vez. Também é possível deslizar no tabuleiro ou usar os botões de direção, as setas ou WASD. Z ou Backspace para desfazer, R para reiniciar, H para dica e Esc para fechar. O progresso é salvo automaticamente.',
+      ruleControls:'Clique ou toque em uma casa vizinha para rolar uma vez. Também é possível deslizar no tabuleiro ou usar as setas ou WASD. Z ou Backspace para desfazer, R para reiniciar, H para dica e Esc para fechar. O progresso é salvo automaticamente.',
       ruleStars:'Concluir rende ★. Sem dicas, até 4 passos além do ideal rende ★★; a contagem ideal rende ★★★. A dica mostra um único passo e não move o bloco.',
       chapter0:'01 · Encontrando o rumo', chapter1:'02 · Pouso suave', chapter2:'03 · Do outro lado', chapter3:'04 · Pressione em pé', chapter4:'05 · Duas pontes', chapter5:'06 · Reações em cadeia',
       tip0:'Entre em pé no buraco. Apoie as duas pontas.', tip1:'Deite nos pisos ocres. Planeje onde vai se levantar.', tip2:'O botão redondo A alterna a ponte A. Voltar a fecha.', tip3:'O botão quadrado A precisa do bloco em pé.', tip4:'A redondo, B quadrado: abra o caminho e vire.', tip5:'AB alterna as duas pontes. Observe o apoio.',
@@ -165,42 +165,42 @@
   };
   const additions = {
     'zh-CN': [
-      '日题|主线|暂停|继续|重做|回放|退出|播放|下一步|尚缺 {n} 颗晶石|潮桥沉下了。看下一步的数字。|下一步 {n}|已传送|还需 {n} 步|先撤销 {n} 步|按住方向预览，松手翻滚。Y 重做，P 暂停。回放可拖动，起点可看已保存的最佳路线。日题每天轮换，独立保存。|滑动或点箭头，直立落穴。两端都要有路。|提示后本局至多一星',
+      '日题|主线|暂停|继续|重做|回放|退出|播放|下一步|尚缺 {n} 颗晶石|潮桥沉下了。看下一步的数字。|下一步 {n}|已传送|还需 {n} 步|先撤销 {n} 步|按住相邻格预览，松手翻滚。Y 重做，P 暂停。回放可拖动，起点可看已保存的最佳路线。日题每天轮换，独立保存。|滑动或点邻格，直立落穴。两端都要有路。|提示后本局至多一星',
       '双环渡口|潮汐栈道|拾光小径|跨岛寻晶|闸门与潮汐|最后的渡口',
       '直立踩上双环，传送到另一环。躺着可跨过。|潮桥每步交替。第奇数步踩 1，偶数步踩 2。|任一端碰到晶石即可拾取。集齐后直立落穴。|两岸都有晶石。直立踩环往返。|按下 A 开桥，再按步数奇偶过潮桥。|拾晶、开桥、直立传送，留意潮桥数字。'
     ],
     en: [
-      'Daily|Book|Pause|Resume|Redo|Replay|Exit|Play|Next|{n} gems left|The tide turned. Check the next number.|Next {n}|Teleported|{n} moves left|Undo {n} moves first|Hold a direction to preview, release to roll. Y redoes, P pauses. Scrub a replay or watch your saved best from the start. Daily puzzles rotate and save separately.|Swipe or tap arrows. Stand in the hole with both ends supported.|Hints limit this run to one star',
+      'Daily|Book|Pause|Resume|Redo|Replay|Exit|Play|Next|{n} gems left|The tide turned. Check the next number.|Next {n}|Teleported|{n} moves left|Undo {n} moves first|Hold an adjacent tile to preview, release to roll. Y redoes, P pauses. Scrub a replay or watch your saved best from the start. Daily puzzles rotate and save separately.|Swipe or tap a neighbor. Stand in the hole with both ends supported.|Hints limit this run to one star',
       'Ring crossing|Tidal paths|Gem trail|Island hunt|Gates and tides|Last crossing',
       'Stand on a ring to travel to its twin. Roll over it flat to stay.|Tides alternate each roll. Land on 1 on odd moves and 2 on even moves.|Touch gems with either end. Collect them all to unlock the hole.|Collect gems on both islands. Stand on rings to travel.|Open A, then match the tide to your move count.|Collect gems, open A and stand on rings. Watch the tide.'
     ],
     ja: [
-      '日替り|本編|一時停止|再開|進む|再生|終了|再生|次の手|宝石はあと{n}個|橋が沈みました。次の数字を見てください。|次は {n}|転送しました|あと{n}手|まず{n}手戻す|方向を長押しして着地点を確認し、離して転がします。Y でやり直し、P で一時停止。再生位置を動かせます。出発点では保存した最短記録を再生できます。日替り問題は別に保存されます。|スワイプか矢印で転がし、丸穴に立って入ろう。|ヒントを使うと星は1つまで',
+      '日替り|本編|一時停止|再開|進む|再生|終了|再生|次の手|宝石はあと{n}個|橋が沈みました。次の数字を見てください。|次は {n}|転送しました|あと{n}手|まず{n}手戻す|隣のマスを長押しして着地点を確認し、離して転がします。Y でやり直し、P で一時停止。再生位置を動かせます。出発点では保存した最短記録を再生できます。日替り問題は別に保存されます。|スワイプか隣のマスをタップして転がし、丸穴に立って入ろう。|ヒントを使うと星は1つまで',
       '双子の輪|潮の橋|宝石の道|島の宝探し|水門と潮|最後の渡し',
       '輪の上に立つともう一つの輪へ移動。寝たままなら通過します。|橋は毎手交代。奇数手は 1、偶数手は 2 に着地。|どちらの端でも宝石を拾えます。全部集めて穴を開こう。|両島の宝石を集めよう。輪に立つと移動します。|A を開き、手数に合う橋を渡ろう。|宝石と A と転送の輪。潮の数字にも注意。'
     ],
     ko: [
-      '오늘|본편|일시 정지|계속|다시 실행|재생|닫기|재생|다음|보석 {n}개 남음|다리가 가라앉았어요. 다음 숫자를 보세요.|다음 {n}|이동 완료|{n}수 남음|먼저 {n}수 되돌리세요|방향을 누르면 미리 보고 떼면 굴러요. Y는 다시 실행, P는 일시 정지입니다. 재생 위치를 옮기거나 출발점에서 저장된 최고 기록을 보세요. 오늘의 문제는 별도로 저장돼요.|밀거나 화살표를 눌러 구멍에 세우세요.|힌트를 쓰면 별은 한 개까지',
+      '오늘|본편|일시 정지|계속|다시 실행|재생|닫기|재생|다음|보석 {n}개 남음|다리가 가라앉았어요. 다음 숫자를 보세요.|다음 {n}|이동 완료|{n}수 남음|먼저 {n}수 되돌리세요|옆 칸을 누르면 미리 보고 떼면 굴러요. Y는 다시 실행, P는 일시 정지입니다. 재생 위치를 옮기거나 출발점에서 저장된 최고 기록을 보세요. 오늘의 문제는 별도로 저장돼요.|밀거나 옆 칸을 눌러 구멍에 세우세요.|힌트를 쓰면 별은 한 개까지',
       '쌍둥이 고리|밀물 다리|보석 길|섬 보물찾기|수문과 밀물|마지막 나루',
       '고리에 서면 다른 고리로 이동해요. 누운 채로는 지나가요.|다리는 매번 바뀌어요. 홀수 번째는 1, 짝수 번째는 2에 착지하세요.|어느 쪽 끝으로든 보석을 모으세요. 모두 모으면 구멍이 열려요.|두 섬의 보석을 모으세요. 고리에 서면 이동해요.|A를 열고 이동 횟수에 맞는 다리를 건너세요.|보석을 모으고 A를 열어 고리에 서세요. 다리 숫자를 살펴요.'
     ],
     fr: [
-      'Du jour|Carnet|Pause|Reprendre|Rétablir|Revoir|Quitter|Lecture|Suite|Encore {n} gemme(s)|La marée a tourné. Vérifiez le prochain chiffre.|Suite {n}|Téléportation|Encore {n} coup(s)|Annulez {n} coup(s)|Maintenez une flèche pour voir la pose, relâchez pour rouler. Y rétablit, P met en pause. Faites défiler la partie ou revoyez votre record depuis le départ. Le défi du jour a sa propre sauvegarde.|Balayez ou utilisez les flèches. Entrez debout dans le trou.|Avec un indice, une seule étoile',
+      'Du jour|Carnet|Pause|Reprendre|Rétablir|Revoir|Quitter|Lecture|Suite|Encore {n} gemme(s)|La marée a tourné. Vérifiez le prochain chiffre.|Suite {n}|Téléportation|Encore {n} coup(s)|Annulez {n} coup(s)|Maintenez une case voisine pour voir la pose, relâchez pour rouler. Y rétablit, P met en pause. Faites défiler la partie ou revoyez votre record depuis le départ. Le défi du jour a sa propre sauvegarde.|Balayez ou touchez une case voisine. Entrez debout dans le trou.|Avec un indice, une seule étoile',
       'Anneaux jumeaux|Ponts de marée|Sentier de gemmes|Îles au trésor|Écluses et marée|Dernier passage',
       'Debout sur un anneau, rejoignez son jumeau. Couché, passez dessus.|La marée alterne. Visez 1 aux coups impairs, 2 aux coups pairs.|Touchez les gemmes avec un bout du bloc. Ramassez tout pour ouvrir le trou.|Ramassez les gemmes des deux îles. Tenez-vous debout sur les anneaux.|Ouvrez A puis suivez le rythme de la marée.|Gemmes, pont A et anneaux. Surveillez la marée.'
     ],
     de: [
-      'Heute|Buch|Pause|Weiter|Vor|Wiedergabe|Ende|Start|Weiter|Noch {n} Juwel(en)|Die Brücke sank. Achte auf die nächste Zahl.|Danach {n}|Teleportiert|Noch {n} Zug/Züge|Zuerst {n} Zug/Züge zurück|Pfeil halten für die Vorschau, loslassen zum Rollen. Y geht vor, P pausiert. Ziehe den Regler oder sieh am Start deinen gespeicherten Rekord an. Das Tagesrätsel wird separat gespeichert.|Wischen oder Pfeile drücken. Aufrecht ins Loch rollen.|Mit Tipp höchstens ein Stern',
+      'Heute|Buch|Pause|Weiter|Vor|Wiedergabe|Ende|Start|Weiter|Noch {n} Juwel(en)|Die Brücke sank. Achte auf die nächste Zahl.|Danach {n}|Teleportiert|Noch {n} Zug/Züge|Zuerst {n} Zug/Züge zurück|Nachbarfeld gedrückt halten für die Vorschau, loslassen zum Rollen. Y geht vor, P pausiert. Ziehe den Regler oder sieh am Start deinen gespeicherten Rekord an. Das Tagesrätsel wird separat gespeichert.|Wischen oder Nachbarfeld antippen. Aufrecht ins Loch rollen.|Mit Tipp höchstens ein Stern',
       'Zwillingsringe|Gezeitenstege|Juwelenpfad|Inselschatz|Schleuse und Flut|Letzte Überfahrt',
       'Auf einem Ring stehend reist du zum anderen. Liegend rollst du darüber.|Die Stege wechseln. Bei ungeraden Zügen auf 1 landen, bei geraden auf 2.|Beide Enden sammeln Juwelen. Erst dann öffnet sich das Loch.|Sammle auf beiden Inseln. Stell dich auf die Ringe, um zu reisen.|Öffne A und passe den Zug an die Gezeiten an.|Juwelen, A und Ringe. Behalte die Gezeiten im Blick.'
     ],
     es: [
-      'Diario|Libro|Pausa|Seguir|Rehacer|Ver ruta|Salir|Iniciar|Sigue|Faltan {n} joyas|Bajó el puente. Mira el número siguiente.|Sigue {n}|Teletransporte|Quedan {n} pasos|Deshaz {n} pasos|Mantén una flecha para ver la postura y suéltala para rodar. Y rehace, P pausa. Desliza la barra o mira tu mejor ruta guardada desde la salida. El reto diario se guarda aparte.|Desliza o toca las flechas. Entra de pie en el agujero.|Con pistas, una estrella como máximo',
+      'Diario|Libro|Pausa|Seguir|Rehacer|Ver ruta|Salir|Iniciar|Sigue|Faltan {n} joyas|Bajó el puente. Mira el número siguiente.|Sigue {n}|Teletransporte|Quedan {n} pasos|Deshaz {n} pasos|Mantén pulsada una casilla vecina para ver la postura y suéltala para rodar. Y rehace, P pausa. Desliza la barra o mira tu mejor ruta guardada desde la salida. El reto diario se guarda aparte.|Desliza o toca una casilla vecina. Entra de pie en el agujero.|Con pistas, una estrella como máximo',
       'Aros gemelos|Puentes de marea|Senda de joyas|Islas del tesoro|Esclusa y marea|Último cruce',
       'Ponte de pie sobre un aro para ir al otro. Tumbado puedes cruzarlo.|La marea alterna. Pisa 1 en pasos impares y 2 en pasos pares.|Recoge las joyas con cualquier extremo. Júntalas todas para abrir el agujero.|Recoge joyas en ambas islas. Viaja de pie sobre los aros.|Abre A y sigue el ritmo de la marea.|Joyas, puente A y aros. Vigila la marea.'
     ],
     'pt-BR': [
-      'Diário|Livro|Pausa|Voltar|Refazer|Rever|Sair|Iniciar|A seguir|Faltam {n} joias|A ponte afundou. Confira o próximo número.|A seguir {n}|Teletransporte|Restam {n} passos|Desfaça {n} passos|Segure uma seta para prever a posição e solte para rolar. Y refaz, P pausa. Arraste a barra ou veja seu recorde salvo na saída. O desafio diário é salvo à parte.|Deslize ou toque nas setas. Entre em pé no buraco.|Com dica, no máximo uma estrela',
+      'Diário|Livro|Pausa|Voltar|Refazer|Rever|Sair|Iniciar|A seguir|Faltam {n} joias|A ponte afundou. Confira o próximo número.|A seguir {n}|Teletransporte|Restam {n} passos|Desfaça {n} passos|Segure uma casa vizinha para prever a posição e solte para rolar. Y refaz, P pausa. Arraste a barra ou veja seu recorde salvo na saída. O desafio diário é salvo à parte.|Deslize ou toque na casa vizinha. Entre em pé no buraco.|Com dica, no máximo uma estrela',
       'Anéis gêmeos|Pontes de maré|Trilha de joias|Ilhas do tesouro|Comporta e maré|Última travessia',
       'Fique em pé no anel para ir ao outro. Deitado, você passa por cima.|A maré alterna. Pise no 1 nos passos ímpares e no 2 nos pares.|Pegue joias com qualquer ponta. Colete todas para abrir o buraco.|Pegue joias nas duas ilhas. Fique em pé nos anéis para viajar.|Abra A e siga o ritmo da maré.|Joias, ponte A e anéis. Observe a maré.'
     ]

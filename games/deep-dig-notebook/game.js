@@ -67,7 +67,6 @@
     $('return').title=follow?pos(follow):t('lift',plan);
     $('cell').disabled=!state.y||!state.cell||state.energy===E.battery(state)||state.phase!=='playing';
     $('camp').disabled=state.phase!=='playing';
-    document.querySelectorAll('[data-dir]').forEach(b=>b.disabled=state.phase!=='playing');
     $('save-status').textContent=t(storageOK?'saved':'saveOff');
     $('help').title=t('help');renderNotice();draw();
   }
@@ -617,30 +616,10 @@
   }
   let holding=null,holdTimer=0;
   function stopHold(){clearTimeout(holdTimer);holding=null;}
-  function direction(b){
-    const [dx,dy]=b.dataset.dir.split(',').map(Number);
-    return {type:'step',dx,dy};
-  }
-  document.querySelectorAll('[data-dir]').forEach(b=>{
-    let suppress=false;
-    b.addEventListener('pointerdown',event=>{
-      if(!event.isPrimary||event.button!==0||modalType)return;
-      stopWalk();stopHold();suppress=false;holding=b;b.setPointerCapture(event.pointerId);
-      const start=E.index(state.x,state.y),a=direction(b);
-      const repeat=()=>{
-        if(holding!==b||state.energy<=1)return;
-        suppress=true;
-        const result=act(a);
-        if(result?.code==='chipped'&&E.index(state.x,state.y)===start)holdTimer=setTimeout(repeat,150);
-      };
-      holdTimer=setTimeout(repeat,310);
-    });
-    for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,stopHold);
-    b.addEventListener('click',event=>{
-      if(suppress&&event.detail){suppress=false;return;}
-      act(direction(b));
-    });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
+    if(holding===e.pointerId)stopHold();
   });
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
   window.addEventListener('blur',()=>{stopWalk();stopHold();});
   $('return').addEventListener('click',()=>act(state.y?{type:'return'}:{type:'follow',id:lastStop()}));
   $('route').addEventListener('click',openRoutes);
@@ -656,7 +635,20 @@
     const y=Math.floor((event.clientY-b.top)*camera.height/b.height/camera.tile+camera.y);
     const dx=x-state.x,dy=y-state.y;
     if(!dx&&!dy)return;
-    if(Math.abs(dx)+Math.abs(dy)===1)return act({type:'step',dx,dy});
+    if(Math.abs(dx)+Math.abs(dy)===1){
+      const action={type:'step',dx,dy};
+      const result=act(action);
+      if(result?.code!=='chipped'||modalType)return;
+      // Repeat on this rock only. Never walk on after it breaks.
+      holding=event.pointerId;
+      canvas.setPointerCapture(holding);
+      const repeat=()=>{
+        if(holding!==event.pointerId||state.energy<=1||state.x+dx!==x||state.y+dy!==y)return;
+        if(act(action)?.code==='chipped')holdTimer=setTimeout(repeat,150);
+      };
+      holdTimer=setTimeout(repeat,310);
+      return;
+    }
     if(x<0||y<0||x>=E.WIDTH||y>=E.HEIGHT)return;
     const target=E.index(x,y);
     if(state.hp[target]!==0)return inform('adjacent');

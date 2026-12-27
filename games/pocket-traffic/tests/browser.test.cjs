@@ -246,15 +246,17 @@ test('touch drag, touch buttons and rotation preserve progress',async()=>{
   const x=box.x+box.width/2,y=box.y+box.height/2;
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
   for(let n=1;n<=8;n++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+2*cell*n/8}]});
+  // Finish the drag at rest before rotating the emulated phone.
+  await touch.waitForTimeout(100);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await touch.waitForTimeout(100);
   assert.equal(await touch.locator('#moves').textContent(),'1',JSON.stringify(await touch.evaluate(()=>({trace:window.touchTrace,status:document.getElementById('status').textContent,selected:document.getElementById('selection').textContent}))));
   await fit(touch,844,390);await moves(1,touch);
   // Let the emulated mobile viewport settle before starting a new touch gesture.
   await touch.waitForTimeout(600);
-  await touch.locator('#undo').tap();await touch.waitForTimeout(200);
+  await touch.locator('#undo').tap();await moves(0,touch);
   assert.equal(await touch.locator('#moves').textContent(),'0',JSON.stringify(await touch.evaluate(()=>({trace:window.touchTrace,status:document.getElementById('status').textContent,viewport:[innerWidth,innerHeight],undo:document.getElementById('undo').getBoundingClientRect().toJSON()}))));
-  await touch.locator('#car-A').tap();await touch.locator('#negative').tap();await touch.locator('#commit').tap();await moves(1,touch);
+  await touch.locator('#car-A').tap();await touch.getByRole('button',{name:'小车 A：向上滑动 1 格',exact:true}).tap();await moves(1,touch);
   await ctx.close();
 });
 test('blocked localStorage and corrupt saves recover without script errors',async()=>{

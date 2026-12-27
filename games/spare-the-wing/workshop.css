@@ -1,0 +1,379 @@
+/* Keep the plan and the controls in the same place during a preview. */
+main {
+  --explain: 68px;
+  --action: 93px;
+  width: min(100%, 640px);
+  gap: 6px;
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+}
+header {
+  padding-bottom: 6px;
+}
+#stage {
+  container-type: size;
+}
+/* Use the extra paper above and below the dragon on tall phones. */
+@container (aspect-ratio < 10/11) {
+  .destination {
+    transform: translateY(-18px);
+  }
+  .forecast {
+    transform: translateY(18px);
+  }
+}
+@container (aspect-ratio < 4/5) {
+  .destination {
+    transform: translateY(-48px);
+  }
+  .forecast {
+    transform: translateY(48px);
+  }
+}
+@container (aspect-ratio < 5/7) {
+  .destination {
+    transform: translateY(-72px);
+  }
+  .forecast {
+    transform: translateY(72px);
+  }
+}
+footer {
+  width: 100%;
+  gap: 9px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#buttons {
+  display: contents;
+}
+#note,
+.preview {
+  grid-row: 1;
+  min-height: var(--explain);
+  background: #e7efde;
+  border: 1px solid #c5d5b9;
+  color: #30573e;
+  border-radius: 15px 18px 14px 19px / 19px 14px 17px 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  text-wrap: pretty;
+  font-size: clamp(15px, 2vmin, 18px);
+  line-height: 1.4;
+}
+#note {
+  text-align: center;
+  text-wrap: balance;
+}
+footer:has(.preview) #note {
+  display: none;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.preview span {
+  flex: 1;
+  text-align: center;
+}
+#buttons .preview button {
+  flex: none;
+  padding-inline: 14px;
+  gap: 4px;
+}
+#note.warn,
+.preview.danger {
+  background: #fce8db;
+  color: #953f29;
+  border-color: #e7b099;
+}
+.danger .strong {
+  background: #98452e;
+  border-color: #98452e;
+}
+.danger .strong svg {
+  display: none;
+}
+.actions {
+  display: flex;
+  gap: 9px;
+  align-items: stretch;
+  min-height: var(--action);
+  grid-row: 2;
+}
+#buttons .actions button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: none;
+  gap: 2px;
+  padding: 6px 3px;
+  line-height: 1.2;
+  font-size: 16px;
+  background: #fffdf3;
+  color: var(--ink);
+  border: 1.5px solid #cdbfa4;
+  box-shadow: 0 3px #d8cbb26b;
+}
+#buttons .action svg {
+  width: 31px;
+  height: 31px;
+}
+.action b {
+  font-weight: 650;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.action small {
+  font-weight: 600;
+  font-size: 0.9em;
+}
+.cost {
+  color: #a04430;
+}
+.free {
+  color: #346644;
+}
+#buttons .action:disabled {
+  opacity: 0.55;
+  background: #eeebdf;
+  box-shadow: none;
+}
+#buttons .action:disabled svg {
+  filter: grayscale(1);
+}
+#buttons .action.suggested,
+#buttons .action.chosen {
+  background: #fff0c0;
+  border-color: #b87a30;
+  box-shadow:
+    inset 0 0 0 1px #dfab5e,
+    0 3px #d59a4e52;
+}
+#buttons .action.chosen {
+  background: #e3efd9;
+  border-color: #548060;
+  box-shadow: inset 0 0 0 1px #719675;
+}
+#buttons:has(.danger) .action.chosen {
+  background: #fce6d9;
+  border-color: #b65d46;
+  box-shadow: inset 0 0 0 1px #db927e;
+}
+#buttons:has(.danger) .action.chosen::after {
+  color: #9d3722;
+  content: '!';
+}
+#buttons .action.suggested::after,
+#buttons .action.chosen::after {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  font-size: 16px;
+  color: #305740;
+  content: '✓';
+}
+#buttons .action.suggested::after {
+  content: '↓';
+  color: #965419;
+  animation: point 1.2s ease-in-out infinite;
+}
+@keyframes point {
+  50% {
+    transform: translateY(3px);
+  }
+}
+.impact {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: strike 0.15s ease-out both;
+}
+@keyframes strike {
+  from {
+    scale: 0.7;
+    rotate: 12deg;
+  }
+}
+#buttons > [data-choice='result'] {
+  width: 100%;
+  margin: auto;
+  min-height: var(--action);
+}
+#tools {
+  padding-top: 3px;
+}
+#tools button {
+  border-color: transparent;
+  background: #ffffff47;
+  box-shadow: none;
+}
+#tools button span.long {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+footer {
+  container-type: inline-size;
+}
+@container (max-width: 490px) {
+  #tools button .long {
+    display: none;
+  }
+}
+#content p {
+  line-height: 1.62;
+}
+#content .help-art {
+  height: 102px;
+}
+#content:has(.help-art) p:first-of-type {
+  color: var(--green);
+  font-weight: 650;
+}
+@media (hover: hover) {
+  #buttons .action:enabled:hover,
+  #tools button:enabled:hover {
+    border-color: var(--green);
+  }
+}
+@media (max-width: 480px), (max-height: 735px) {
+  main {
+    --explain: 60px;
+    --action: 84px;
+    gap: 4px;
+  }
+  footer {
+    gap: 7px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  #buttons .actions button {
+    font-size: 14px;
+  }
+  #buttons .action svg {
+    width: 27px;
+    height: 27px;
+  }
+  #note,
+  .preview {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+  #buttons .preview button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 360px), (max-height: 670px) {
+  main {
+    --explain: 54px;
+    --action: 74px;
+    padding-block: max(4px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-bottom));
+  }
+  footer {
+    gap: 5px;
+  }
+  header {
+    padding-bottom: 3px;
+  }
+  #buttons .actions button {
+    font-size: 13px;
+    padding: 3px 1px;
+  }
+  #note,
+  .preview {
+    font-size: 13px;
+    padding: 4px 6px;
+    line-height: 1.28;
+  }
+  #buttons .action svg {
+    width: 24px;
+    height: 24px;
+  }
+  #buttons .preview button {
+    padding-inline: 6px;
+  }
+  #buttons .preview button svg {
+    display: none;
+  }
+  #buttons .action.suggested::after,
+  #buttons .action.chosen::after {
+    top: 2px;
+    right: 3px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 860px) and (orientation: landscape), (max-height: 520px) and (min-aspect-ratio: 6/5) {
+  main {
+    width: min(100%, 1120px);
+    grid-template-areas: 'head head' 'play bar' 'play controls' 'play .';
+    grid-template-rows: auto 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    gap: 12px 26px;
+  }
+  header {
+    grid-area: head;
+  }
+  #bar {
+    grid-area: bar;
+    align-self: end;
+    flex-direction: row;
+    margin-bottom: 0;
+    justify-content: start;
+  }
+  #bar #counter {
+    text-align: right;
+    flex: 1;
+  }
+  #stage {
+    grid-area: play;
+  }
+  footer {
+    grid-area: controls;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 6/5) {
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(254px, 43%);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: 'play head' 'play bar' 'play controls';
+    gap: 3px 9px;
+    padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right));
+  }
+  #bar {
+    margin: auto;
+    flex-wrap: nowrap;
+  }
+  #bar #counter {
+    font-size: 13px;
+  }
+  #tools {
+    padding-top: 0;
+  }
+  #tools button {
+    flex: 1;
+  }
+  h1 {
+    font-size: 16px;
+  }
+  .actions {
+    gap: 4px;
+  }
+  #buttons .actions button {
+    font-size: 12px;
+  }
+  #buttons .preview button {
+    font-size: 12px;
+  }
+  #buttons .action small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #buttons .action.suggested::after,
+  .impact {
+    animation: none;
+  }
+}

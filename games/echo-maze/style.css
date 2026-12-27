@@ -94,15 +94,7 @@ h1 { font: 600 clamp(32px, 4.1vw, 55px)/1.12 var(--serif); letter-spacing: -.045
 #ping[aria-disabled=true] { background: #e2dfcf; color: #686854; border-color: #a5a38e; box-shadow: none; }
 kbd { border: 1px solid currentColor; border-radius: 3px; width: 29px; height: 17px; font-size: 0; }
 kbd::after { content: ""; display: block; border: solid currentColor; border-width: 0 1.5px 1.5px; height: 4px; margin: 5px; }
-.steering { padding-top: clamp(12px, 2.2vh, 24px); }
-.dpad { --key: clamp(44px, 6.8vh, 60px); display: grid; grid-template-columns: repeat(3, var(--key)); grid-template-rows: repeat(2, var(--key)); justify-content: center; gap: 5px; }
-.dpad button { display: grid; place-items: center; background: #eee9d8; color: #475045; border: 1px solid #a8a490; box-shadow: 0 2px 0 #c5bfaa; border-radius: 5px 3px 5px 4px; }
-.dpad button:hover, .dpad button.pressed { background: #dcdac4; border-color: #858975; }
-.dpad button[data-dir=up] { grid-column: 2; }
-.dpad button[data-dir=left] { grid-column: 1; }
-[data-dir=left] .icon { transform: rotate(-90deg); }
-[data-dir=right] .icon { transform: rotate(90deg); }
-[data-dir=down] .icon { transform: rotate(180deg); }
+
 .notice { min-height: 3em; margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--rule); color: var(--muted); font: 14px/1.4 var(--serif); }
 .notice.alert { color: #8a472f; }
 
@@ -135,10 +127,9 @@ h1 {font-size:clamp(27px,3.5vw,48px)}
 .controls #ping[aria-disabled=true] {background:#e2dfcf;color:#585944;border-color:#a5a38e;box-shadow:none}
 .controls #ping:active {background:#1b4642}
 .tickets i:not(.spent) {background:#d7e9d9;color:#255e56;box-shadow:inset 0 -2px #a5754b22;border-color:#96a792}
-.steering h3 {text-align:center;margin-bottom:5px}
+
 .notice {min-height:4em;font:14px/1.4 "Segoe UI",sans-serif}
-.aided .dpad .open {color:white;background:#175951;border-color:#153e3a}
-.aided .dpad button:not(.open) {background:repeating-linear-gradient(135deg,#dfd9c9 0 3px,#ede8db 3px 6px);color:#696255}
+
 #track {align-self:center;text-align:center;display:grid;gap:12px;justify-items:stretch}
 #slider {width:100%;margin:0;min-width:0;height:40px;accent-color:var(--teal)}
 #position {font:600 16px var(--serif);color:var(--teal)}
@@ -172,7 +163,7 @@ dialog[data-view=help] #sheet-body {text-align:left}
 dialog[data-view=atlas] #stamp,dialog[data-view=pause] #stamp {display:none}
 @media (min-width:711px) and (max-height:790px) {
  .mast {padding:7px 0}.bat-print {width:92px}.mast h1 {font-size:32px}
- .controls {padding:12px}.sonar,.steering {padding-block:10px}.compass {width:64px}.tickets {margin:8px 0;height:30px}
+ .controls {padding:12px}.sonar{padding-block:10px}.compass {width:64px}.tickets {margin:8px 0;height:30px}
  .notice {margin-top:0;min-height:3.5em}
 }
 @media (max-width:710px) and (min-height:501px),(max-aspect-ratio:4/5) {
@@ -183,12 +174,12 @@ dialog[data-view=atlas] #stamp,dialog[data-view=pause] #stamp {display:none}
  .spread {grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:10px}
  .plate-head,.plate-foot {margin-inline:10px;min-height:44px}
  .folio {padding-right:6px;font-size:12px}.chapter {gap:6px}
- .controls {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px clamp(9px,4vw,32px);padding:10px}
+ .controls {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:7px clamp(9px,4vw,32px);padding:10px}
  .bearing {gap:7px;padding:2px 4px}.compass {width:40px}#direction {font-size:16px;margin:0}
- .controls h3 {font-size:12px;letter-spacing:0}.sonar {grid-column:1;padding:0;border:0}
+ .controls h3 {font-size:12px;letter-spacing:0}.sonar {grid-column:2;padding:0;border:0}
  .tickets {height:18px;gap:4px;margin:5px 0 7px}
  #ping {padding:4px;min-height:44px;gap:4px;font-size:14px}#ping kbd {display:none}
- .steering {grid-column:2;grid-row:1/3;padding:0}.dpad {--key:clamp(44px,12vw,64px);gap:4px}
+
  .notice {grid-column:1/-1;margin:0;padding-top:5px;font:13px/1.35 "Segoe UI",sans-serif;min-height:3.1em}
  #track {grid-template-columns:1fr 1fr;gap:6px;padding:10px;align-items:center;font-size:14px}
  #track h2 {font-size:16px}#track p {grid-column:1/-1;font-size:13px}
@@ -229,8 +220,8 @@ dialog[data-view=atlas] #stamp,dialog[data-view=pause] #stamp {display:none}
  .controls {padding:5px}.compass {width:32px}.bearing {padding:0 3px;gap:6px}
  .controls h3 {font-size:11px;letter-spacing:0}#direction {font-size:15px;margin:0}
  .sonar {padding:3px 0}.tickets {height:12px;margin:3px 0 4px}
- #ping {min-height:44px;font-size:13px;gap:5px;padding:4px}#ping kbd,.steering h3 {display:none}
- .steering {padding:2px 0}.dpad {--key:44px;gap:3px}
+ #ping {min-height:44px;font-size:13px;gap:5px;padding:4px}#ping kbd{display:none}
+
  .notice {position:absolute;bottom:0;left:0;right:0;font:12px/1.3 "Segoe UI",sans-serif;padding:0;margin:0;min-height:0;border:none}
  .plate-head,.plate-foot {min-height:34px;margin-inline:9px}
  .actions button {min-height:40px;height:40px;font-size:13px;padding-inline:5px}
@@ -243,7 +234,7 @@ dialog[data-view=atlas] #stamp,dialog[data-view=pause] #stamp {display:none}
 }
 @media (max-height:500px) and (max-aspect-ratio:6/5) { .shell {min-height:550px} }
 @media (prefers-reduced-motion:no-preference) {
- .modes button,.dpad button {transition:background-color .15s,transform .12s}
+ .modes button{transition:background-color .15s,transform .12s}
  .bat-print img {animation:glide .65s ease-out}
  @keyframes glide {from {transform:translate(-14px,5px) rotate(-12deg)}}
 }

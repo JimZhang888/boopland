@@ -20,8 +20,13 @@
   function start([hp, route, blocks, par]) {
     return machine({ hp, route, blocks, par }, 0);
   }
-  function attack(s) {
-    return +s.cycle[s.time % s.cycle.length];
+  function attack(s, offset = 0) {
+    return +s.cycle[(s.time + offset) % s.cycle.length];
+  }
+  // Resolve the counterattack after the player's strike, including the last rivet.
+  function counter(s, offset = 0, parts = s.parts) {
+    const part = attack(s, offset);
+    return parts[0] && part && parts[part] ? Math.max(0, s.damage[part] - (part === s.guard ? 2 : 0)) : 0;
   }
   function moves(s) {
     if (s.end) return [];
@@ -36,11 +41,9 @@
         ? { ...s, hp, end: hp ? 1 : -1, item: m, error: !hp ? 'detour' : null }
         : machine({ ...s, hp }, s.i + 1, m === 3 ? 0 : m);
     }
-    const parts = s.parts.slice(),
-      atk = attack(s);
+    const parts = s.parts.slice();
     if (m !== 3) parts[m]--;
-    const struck = parts[0] && atk && parts[atk] && m !== 3;
-    const loss = struck ? Math.max(0, s.damage[atk] - (s.guard === atk ? 2 : 0)) : 0;
+    const loss = m === 3 ? 0 : counter(s, 0, parts);
     const hp = Math.max(0, s.hp - loss);
     return {
       ...s,
@@ -52,6 +55,13 @@
       end: hp ? 0 : -1,
       error: !hp ? 'broken' : null,
     };
+  }
+  function preview(s, move) {
+    const next = apply(s, move);
+    const breaksGoal = !s.pick && move === s.goal && !next.parts[move];
+    const detour = s.pick && move !== s.goal;
+    const risk = breaksGoal || next.end === -1 || detour;
+    return { next, breaksGoal, detour, risk };
   }
   function plan(s) {
     const memo = new Map();
@@ -75,6 +85,8 @@
     apply,
     plan,
     attack,
+    counter,
+    preview,
     hint: s => plan(s).path?.[0],
     stars: s => (s.hp >= s.par ? 3 : 2),
   };
@@ -86,7 +98,6 @@
   const {
     K,
     W,
-    P,
     Y,
     O,
     R,
@@ -106,7 +117,6 @@
     dot,
     q,
     t,
-    stroke,
     hit,
     shade,
     glint,
@@ -116,16 +126,11 @@
     tick,
     cross,
     animal,
-    buddy,
-    fruit,
-    gear,
-    defs,
   } = Ink;
-  const tr = k => BooplandI18n.t(k);
-  const pad = (x, y, w, h, f = N) => q(x, y, w, h, f, 11, 'transparent', 0);
-  const band = (x, y, body, color = Y) => g(x, y, q(-25, -13, 50, 26, color, 12, K, 1.4) + body);
-  const halo = (x, y, r = 32) => c(x, y, r + 4, '#fff3af99', '#e39936', 3) + c(x, y, r, N, '#fff4c9', 2);
-  const num = (x, y, v, col = K) => c(x, y, 12, col, W) + t(x, y + 6, v, 16, W);
+  const tr = (key, values) => BooplandI18n.t(key, values);
+  const names = ['core', 'wing', 'tail', 'block'];
+  const partName = i => tr(names[i]);
+  const inkRed = '#a13e2d';
   const badge = (i, x, y, z = 1) =>
     g(
       x,
@@ -156,195 +161,345 @@
       z,
     );
   }
+  // The tag and the illustrated part share a hit area. Green marks the exit's item,
+  // while the red motion lines and the first box below show the dragon's turn.
   const wing =
-    d('M-25 41Q-54 -7 -31 -34Q-8 -62 50 -50Q23 -28 34 -2Q7 -12 2 19Q-13 7 -25 41', '#a8d3c2') +
-    li('M-25 40Q-17 -30 42 -48M-13 8Q-8 -21 17 -36M6 -6Q8 -29 28 -41', J, 3) +
-    li('M-34 -17Q-28 -33 -2 -41', W, 4) +
-    c(-23, 38, 8, Y);
-  function body(s, active = -1, cover = false) {
-    const parts = s.parts,
-      hot = attack(s),
-      head =
-        animal(107, 17, 4, 1.47, parts[0] ? 0 : 2, -8) +
-        g(
-          107,
-          17,
-          li('M-37 -4Q0 -30 36 -5', K, 6) +
-            loop(2, i =>
-              g(
-                i ? 17 : -17,
-                -8,
-                c(0, 0, 16, Y) + c(0, 0, 12, '#91c6c5') + li('M-6 -2l6 -5m-4 11 10 -10', W, 2),
-              ),
-            ),
-          1,
-          -8,
-        );
-    const shell =
-      shade(183, 120, 126) +
+    d('M-24 39Q-44 -4 -25 -30Q-5 -53 54 -47Q34 -31 38 -3Q12 -12 5 16Q-11 8 -24 39', '#9ad0bb') +
+    d('M-24 39Q-29 -19 48 -45Q5 -24 5 16Q-11 8 -24 39', '#7bb79f', N) +
+    li('M-24 39Q-28 -23 52 -46M-11 14Q-10 -14 20 -31M5 15Q10 -12 30 -30', J, 2) +
+    li('M-27 -15Q-17 -39 15 -40M20 -41l6 -1', '#f6fbe1', 3) +
+    c(-24, 39, 8, Y) +
+    dot(-26, 37, 2.6, W);
+  const tail =
+    li('M234 225Q312 252 313 168', K, 21) +
+    li('M234 225Q312 252 313 168', T, 17) +
+    li('M263 223l4 17M294 212l12 12M304 190l17 3', K, 2) +
+    li('M242 220l13 3M271 225l13 -3', '#ffe2a6', 3) +
+    badge(2, 314, 157, 1.85);
+  function shell(stopped) {
+    const glasses =
+      li('M-39 -2Q-5 -28 38 -5', K, 7) +
       loop(2, i =>
-        g(154 + i * 65, 99, q(-12, -16, 25, 36, '#739990') + q(-21, 5, 37, 16, Y, 7) + dot(1, -7, 4, W)),
-      ) +
-      d('M110 29Q92 110 184 109Q247 109 260 64L212 16Q183 -1 137 25Z', '#90b7a5') +
-      li('M123 53Q128 95 178 94M242 67l-18 22', '#598971', 4) +
-      head;
-    const tail =
-      li('M228 74Q319 92 306 4', K, 20) +
-      li('M228 74Q319 92 306 4', T, 16) +
-      li('M265 73l4 16M293 59l11 10M298 34l16 3', K, 3) +
-      badge(2, 307, -2, 1.79);
-    const part = (i, x, y, pic) => {
-      if (!parts[i]) return cover ? '' : g(x, y, c(0, 0, 15, '#beab92') + cross(0, 0, 0.7));
-      const on = s.pick ? i === s.goal : i === hot;
-      const art =
-        (cover ? '' : active === i || on ? halo(x, y, active === i ? 41 : 34) : '') +
-        pic +
-        (cover
-          ? ''
-          : num(x + 25, y + 22, parts[i], active === i ? J : K) + (on ? star(x - 31, y - 18, 0.62) : ''));
-      return cover ? art : hit(i, art + pad(x - 34, y - 33, 68, 66), tr(['core', 'wing', 'tail'][i]));
-    };
+        g(
+          i ? 17 : -17,
+          -7,
+          c(0, 0, 16, Y) +
+            c(0, 0, 12, stopped ? '#a5b6a6' : '#83bcbc') +
+            (stopped ? li('M-6 0q6 6 12 0', K, 2.4) : e(2, 1, 3.1, 4.6, '#3e483d', N) + dot(3, -1, 1.5, W)) +
+            li('M-8 -2l5 -5M4 7l4 -4', W, 2),
+        ),
+      );
     return (
-      shell +
-      part(2, 306, -3, tail) +
-      part(1, 205, -14, g(205, -14, wing)) +
-      part(0, 181, 63, badge(0, 181, 63, 1.29))
+      shade(188, 274, 120) +
+      loop(2, i =>
+        g(
+          156 + i * 64,
+          250,
+          q(-12, -16, 25, 36, '#739990') +
+            q(-21, 4, 39, 17, Y, 7) +
+            li('M-14 10h10', W, 2) +
+            dot(1, -7, 4, W),
+        ),
+      ) +
+      d('M94 169Q98 258 177 259Q245 262 260 215L217 169Q181 147 126 179Z', '#92bda9') +
+      d('M113 200Q140 255 222 246Q139 278 113 200', '#78a994', N) +
+      li('M117 204Q131 246 180 246M241 218l-14 16', '#588f7b', 3) +
+      loop(3, i => dot(224 + i * 7, 191 + i * 6, 2.4, J)) +
+      g(95, stopped ? 178 : 169, animal(0, 0, 4, 1.5, stopped ? 2 : 0) + glasses, 1, stopped ? 8 : -8)
     );
   }
+  const joints = [
+    [183, 218, 75, 246, 'M118 246Q150 246 155 223'],
+    [201, 161, 158, 95, 'M160 110L177 141'],
+    [314, 155, 331, 95, 'M328 110L320 138'],
+  ];
+  function body(s, k, fx, cover = false) {
+    const pieces = [badge(0, 183, 218, 1.31), g(201, 161, wing, 0.95), tail];
+    if (cover) return shell(false) + pieces.reverse().join('');
+    const part = i => {
+      const [x, y, tx, ty, tether] = joints[i];
+      const n = s.parts[i],
+        keep = i === s.goal,
+        active = i === k;
+      const color = keep ? J : i === 0 ? '#95591c' : K;
+      const fill = keep ? '#def0da' : i === 0 ? '#ffedbd' : '#fffbef';
+      if (!n) return g(x, y, c(0, 0, 14, '#af997c') + (i ? cross(0, 0, 0.67) : li('M-5 0H5', W, 3)));
+      const target = active ? c(x, y, 43, '#ffedaca6', O, 3) + c(x, y, 39, N, W, 2) : '';
+      const warning =
+        !s.pick && !s.end && counter(s) && attack(s) === i
+          ? g(x - 44, y - 13, li('M0 5l-7 -5M7 0l-4 -10M15 -4v-9', R, 3.4), 1, -12)
+          : '';
+      const label = g(
+        tx,
+        ty,
+        q(-53, -16, 106, 32, active ? '#ffdf99' : fill, 13, active ? O : color, active ? 2.6 : 1.5) +
+          t(-13, 5.5, partName(i), 15, color) +
+          c(35, 0, 12, color, N) +
+          t(35, 5.5, n, 16, W) +
+          (keep ? d('M-55 -18h13V0l-6.5 -5L-55 0Z', J, J) : ''),
+      );
+      const art =
+        li(tether, color, 1.6) +
+        target +
+        pieces[i] +
+        warning +
+        label +
+        q(x - 33, y - 32, 66, 64, 'transparent', 12, N) +
+        (i === 0 ? q(105, 207, 57, 48, 'transparent', 10, N) : '');
+      return hit(i, art, partName(i) + ' ' + n);
+    };
+    let art = shell(s.pick) + part(2) + part(1) + part(0);
+    if (s.guard)
+      art += g(
+        330,
+        265,
+        q(-41, -15, 82, 30, '#e1eadb', 14, '#97b199') + badge(s.guard, -22, 0, 0.56) + t(12, 6, '−2', 17, J),
+      );
+    if (fx && k < 3 && !s.pick) {
+      const [x, y] = joints[k];
+      art += g(
+        x,
+        y,
+        fx.b
+          ? glint(-24, -28, 0.88) + glint(24, -30, 1.1) + glint(32, 17, 0.75)
+          : g(
+              -18,
+              -8,
+              li('M0 -10l-38 35', K, 12) +
+                li('M0 -10l-38 35', T, 8) +
+                g(1, -11, q(-19, -12, 38, 24, '#c47a4b', 4) + li('M-12 -11v22M12 -11v22', Y, 4), 1, 43),
+            ),
+        1,
+        0,
+        1,
+        'class="impact"',
+      );
+    }
+    return art;
+  }
+  const goalName = s => tr(s.goal === 1 ? 'bridge' : 'wall');
+  const toll = s => tr('route') + '  −' + s.toll + ' ♥';
+  function destination(s, next) {
+    const missing = !s.parts[s.goal];
+    const name = missing ? tr('lostPart', { part: partName(s.goal) }) : goalName(s);
+    const red = missing || (next && !s.pick && !next.parts[s.goal]);
+    const card =
+      q(5, 5, 268, 62, red ? '#fbe5d7' : '#e2ecda', 16, red ? '#ca8870' : '#a6ba98') +
+      gate(s.goal, 41, 36, 0.78) +
+      t(160, 30, name, name.length > 15 ? 15 : 18, red ? inkRed : J) +
+      t(158, 53, toll(s), 14, '#815239', 600) +
+      li('M254 31l5 5 -5 5', J, 2.2);
+    const hp = next && next.hp !== s.hp ? s.hp + '→' + next.hp : s.hp;
+    return (
+      hit('study', card, tr('study') + ' · ' + name + ' · ' + toll(s)) +
+      heart(302, 24, 0.91) +
+      t(353, 32, hp, hp.length > 3 ? 20 : 25, inkRed) +
+      loop(3, i => star(293 + 16 * i, 53, 0.46)) +
+      t(365, 59, '≥ ' + s.par, 16, K)
+    );
+  }
+  function forecast(s, k, next) {
+    // Only the first hit can be shielded. Broken parts stay out for the entire row.
+    const parts = next?.parts ?? s.parts;
+    const loss = k === 3 ? 0 : counter(s, 0, parts);
+    let art =
+      q(6, 301, 151, 74, loss ? '#fae3d9' : '#e3eddb', 14, loss ? '#d79880' : '#a7b99a') +
+      t(81, 325, tr('thisTurn'), 15, loss ? inkRed : J);
+    art += loss
+      ? badge(attack(s), 30, 350, 0.73) +
+        t(79, 356, partName(attack(s)), partName(attack(s)).length > 5 ? 14 : 16) +
+        t(133, 357, '−' + loss, 20, inkRed)
+      : t(81, 356, tr('safe'), 17, J);
+    art +=
+      t(277, 323, tr('coming'), 15, '#655d4e') + li('M171 318h42M341 318h48l-6 -5m6 5l-6 5', '#b5a486', 1.5);
+    return (
+      art +
+      loop(4, i => {
+        const n = counter(s, i + 1, parts);
+        return g(
+          196 + 57 * i,
+          352,
+          q(-26, -20, 52, 40, n ? '#fffaf0' : '#edeedd', 11, n ? L : '#cccdb6', 1.2) +
+            (n
+              ? badge(attack(s, i + 1), -13, 0, 0.49) + t(12, 5, '−' + n, 14, inkRed)
+              : li('M-6 0h12', J, 2.4)),
+        );
+      })
+    );
+  }
+  function salvage(s, k) {
+    if (s.end) return t(200, 344, tr(s.end === 1 ? 'win' : 'loss'), 18, s.end === 1 ? J : inkRed);
+    const next = s.route[s.i + 1];
+    if (!next)
+      return g(200, 337, q(-194, -34, 388, 68, '#edf0da', 16, '#b4c3a0') + t(0, 6, tr('pickPart'), 19, J));
+    const damage = i =>
+      t(
+        i === 1 ? 248 : 352,
+        358,
+        '−' + Math.max(0, next[2 + i] - (k === i ? 2 : 0)),
+        18,
+        k === i ? J : inkRed,
+      );
+    return (
+      t(200, 317, tr('nextDragon'), 16, J) +
+      gate(next[1], 44, 352, 0.75) +
+      badge(0, 112, 352, 0.73) +
+      t(144, 358, next[0], 18) +
+      badge(1, 212, 352, 0.8) +
+      damage(1) +
+      badge(2, 316, 352, 0.8) +
+      damage(2)
+    );
+  }
+  function lesson(s) {
+    // Only teach the two introductory boards. Find the next step from the live
+    // position so the lesson also works after a different opening or an undo.
+    if (s.route !== book[0][1] && s.route !== book[1][1]) return null;
+    const move = rules.hint(s);
+    if (move == null) return { text: tr('stuck') };
+    let key = 'keepGoing';
+    if (s.pick) key = 'take';
+    else if (move === 2) key = 'teachHammer';
+    else if (move === 1) key = 'teachWing';
+    else if (s.parts[0] === 1) key = 'lastHit';
+    else if (!s.time) key = 'teachCore';
+    return { move, text: tr(key, { n: s.parts[0], part: partName(s.goal) }) };
+  }
+  function advice(s) {
+    if (!s.parts[s.goal] && s.hp <= s.toll) return tr('stuck');
+    if (s.pick) return tr(s.route[s.i + 1] ? 'guard' : 'loot');
+    if (s.parts[0] === 1) return tr('lastHit');
+    if (attack(s) && s.parts[attack(s)] > 1) return tr('armour');
+    if (s.blocks && counter(s)) return tr('useShield');
+    return tr('keepGoing', { n: s.parts[0] });
+  }
+  function explain(s, m, p) {
+    const { next, breaksGoal, detour } = p;
+    if (detour) return tr('pay', { n: s.toll }) + (!next.hp ? ' · ' + tr('fatal') : '');
+    if (!next.hp) return tr('lethal', { part: partName(attack(s)) });
+    if (breaksGoal)
+      return (
+        tr('wouldBreak', { part: partName(m), n: s.toll }) + (s.toll >= next.hp ? ' · ' + tr('fatal') : '')
+      );
+    if (s.pick) return tr('take', { part: partName(m) });
+    if (m === 3) return tr('blocked');
+    if (next.pick) return tr('lastHit');
+    const hit = partName(m) + ' ' + s.parts[m] + ' → ' + next.parts[m];
+    return (
+      hit +
+      '  ·  ' +
+      (next.hp === s.hp ? tr('safe') : tr('retaliate', { part: partName(attack(s)), n: s.hp - next.hp }))
+    );
+  }
+  function icon(pic) {
+    return (
+      '<svg aria-hidden="true" viewBox="-26 -26 52 52" stroke-linecap="round" stroke-linejoin="round">' +
+      pic +
+      '</svg>'
+    );
+  }
+  function costLabel(s, i, p) {
+    if (!p) return i === 3 ? '—' : tr('gone');
+    if (!p.next.hp) return tr('fatal');
+    if (p.breaksGoal) return toll(s);
+    if (p.next.hp !== s.hp) return '−' + (s.hp - p.next.hp) + ' ♥';
+    return tr(s.pick ? 'free' : 'safe');
+  }
+  function actions(s, k, guide, tool) {
+    const legal = moves(s);
+    const cells = s.pick ? [...legal] : [0, 1, 2, ...(s.blocks ? [3] : [])];
+    const choices = cells
+      .map(i => {
+        const disabled = !legal.includes(i);
+        const p = disabled ? null : preview(s, i);
+        const key = s.pick
+          ? ['', 'takeWing', 'takeHammer', 'route'][i]
+          : ['hitCore', 'hitWing', 'hitHammer', 'block'][i];
+        const label =
+          disabled && i !== 3 ? partName(i) : tr(key) + (i === 3 && !s.pick ? ' ×' + s.blocks : '');
+        const picture = icon(i === 3 && s.pick ? arr(0, 0, 0, O, 1.3) : badge(i, 0, 0));
+        const detail = costLabel(s, i, p);
+        const tone = p?.risk || (p && p.next.hp < s.hp) ? 'cost' : 'free';
+        const face = picture + '<b>' + label + '</b><small class="' + tone + '">' + detail + '</small>';
+        if (disabled) return '<button class="action" disabled>' + face + '</button>';
+        const classes = 'action' + (k === i ? ' chosen' : k == null && guide === i ? ' suggested' : '');
+        return tool(i, face, classes).replace('<button ', '<button aria-pressed="' + (k === i) + '" ');
+      })
+      .join('');
+    let result = '<div class="actions">' + choices + '</div>';
+    if (k != null) {
+      const p = preview(s, k);
+      result +=
+        '<div class="preview' +
+        (p.risk ? ' danger' : '') +
+        '">' +
+        '<span role="status">' +
+        explain(s, k, p) +
+        '</span>' +
+        tool('ok', icon(tick(0, 0, 1.55)) + tr('confirm'), 'strong') +
+        '</div>';
+    }
+    return result;
+  }
   const view = {
-    study: s => s.route.slice(s.i).map((row, i) => ({ ...s, scout: i ? s.i + i : s.i })),
-    result: s => tr(s.error || 'passed') + ' · ♥ ' + s.hp + ' / ★ ' + s.par,
+    study: s => s.route.slice(s.i).map((_, i) => ({ ...s, scout: s.i + i })),
+    result(s) {
+      const key = s.error || (s.item !== s.goal ? 'viaDetour' : s.goal === 1 ? 'flew' : 'smashed');
+      return tr(key) + '\n♥ ' + s.hp + '   ·   ★★★ ≥ ' + s.par;
+    },
     select(s, k, j) {
-      return k === 'ok' || k === j ? { move: j } : { selected: k };
+      // A double tap can never accidentally destroy the exit item or spend the last heart.
+      if (k === 'ok' || (k === j && !preview(s, k).risk)) return { move: j };
+      return { selected: k };
     },
     animate: (s, b, m) => [
-      { ms: 190, act: m },
-      { ms: 235, act: m, b },
+      { ms: 155, act: m },
+      { ms: 255, act: m, b },
     ],
     value: s => s.hp,
-    draw(s, { T, fx, selected, tool }) {
-      if (s.scout != null) {
-        const k = s.scout,
-          pos = k === s.i ? s : machine(s, k);
-        let art =
-          t(42, 37, k + 1 + ' / ' + s.route.length, 19, J) +
-          gate(pos.goal, 156, 33, 0.82) +
-          badge(pos.goal, 216, 31, 0.98) +
-          t(309, 37, '−' + pos.toll, 21, R) +
-          heart(348, 32, 0.74);
-        art +=
-          g(0, 148, body(pos)) +
-          loop(pos.cycle.length, i => {
-            const a = +pos.cycle[(pos.time + i) % pos.cycle.length];
-            return g(
-              200 + (i - (pos.cycle.length - 1) / 2) * 75,
-              323,
-              q(-34, -27, 68, 54, i ? W : '#ffefc6', 11, L) +
-                (!a || !pos.parts[a]
-                  ? li('M-7 0h14', L, 3)
-                  : badge(a, -13, 0, 0.66) +
-                    t(14, 6, '−' + Math.max(0, pos.damage[a] - (pos.guard === a ? 2 : 0)), 16, R)),
-            );
-          });
-        return { art, h: 378 };
-      }
-      const k = fx?.act ?? selected,
-        u = k != null ? apply(s, k) : null;
-      let art =
-        heart(25, 25, 0.91) +
-        t(52, 31, s.hp, 23) +
-        star(86, 23, 0.64) +
-        t(106, 30, s.par, 17) +
-        hit(
-          'study',
-          q(153, 2, 138, 52, '#ffedbd', 14, L) +
-            gate(s.goal, 192, 28, 0.74) +
-            badge(s.goal, 242, 25, 0.8) +
-            t(275, 34, '›', 23, J),
-          T('study'),
-        ) +
-        t(335, 31, '−' + s.toll, 18, R) +
-        heart(366, 26, 0.58);
-      art +=
-        g(0, 150, body(s, k), 1, 0, 1) +
-        (s.guard ? badge(s.guard, 48, 219, 0.85) + t(47, 255, '−2', 16, J) : '');
-      if (fx?.b) art += g(198, 125, band(0, 0, t(0, 6, '−' + (s.hp - u.hp), 18, W), u.hp < s.hp ? R : J));
-      const names = ['core', 'wing', 'tail', s.pick ? 'route' : 'block'];
-      if (!s.pick)
-        art += loop(5, i => {
-          let a = +s.cycle[(s.time + i) % s.cycle.length],
-            v = a && s.parts[a] ? Math.max(0, s.damage[a] - (s.guard === a ? 2 : 0)) : 0;
-          const inactive = !a || !(u || s).parts[a] || u?.pick || (!i && k === 3);
-          return g(
-            49 + i * 74,
-            311,
-            q(-33, -24, 66, 48, i ? '#f9edd7' : '#ffd990', 11, i ? L : O) +
-              (inactive
-                ? li('M-7 0h14', a && s.parts[a] ? J : L, 3)
-                : badge(a, -13, 0, 0.66) + t(14, 6, '−' + v, 16, R)),
-          );
-        });
-      else if (s.route[s.i + 1]) {
-        const [core, goal, cycle, wing, hammer] = s.route[s.i + 1];
-        art +=
-          arr(29, 311) +
-          gate(goal, 84, 311, 0.74) +
-          badge(0, 135, 312, 0.68) +
-          t(159, 318, core, 17) +
-          badge(1, 205, 310, 0.71) +
-          t(238, 318, '−' + wing, 17, R) +
-          badge(2, 291, 310, 0.74) +
-          t(322, 318, '−' + hammer, 17, R);
-      } else art += gate(s.goal, 200, 313, 0.86);
-      function button(i, name, icon, on) {
-        const svg =
-          '<svg width="27" height="27" viewBox="-26 -26 52 52" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">' +
-          icon +
-          '</svg>';
-        return tool(i, svg + (i === 3 && !s.pick ? s.blocks : ''), on ? 'strong' : '').replace(
-          '<button ',
-          '<button aria-label="' + name + '" title="' + name + '" ',
+    draw(s, { tool, fx, selected }) {
+      const scout = s.scout != null;
+      if (scout && s.scout !== s.i) s = machine(s, s.scout);
+      const k = fx?.act ?? selected;
+      const next = k == null ? null : preview(s, k).next;
+      const guide = !scout && !s.end ? lesson(s) : null;
+      const phase = s.pick ? tr('pick') : tr('roundN', { n: s.time + 1 });
+      const count = (s.route.length > 1 ? s.i + 1 + '/' + s.route.length + ' · ' : '') + phase;
+      let art = '<g class="destination">' + destination(s, next) + '</g>' + body(s, k, fx);
+      if (fx?.b) {
+        const loss = s.hp - next.hp;
+        art += g(
+          67,
+          112,
+          q(-40, -16, 80, 32, loss ? inkRed : J, 13, W) +
+            (loss ? t(0, 6, '−' + loss + ' ♥', 18, W) : tick(0, 0)),
+          1,
+          0,
+          1,
+          'class="impact"',
         );
       }
-      const buttons =
-        moves(s)
-          .map(i =>
-            button(
-              i,
-              T(names[i]) + (i === 3 && !s.pick ? ' ' + s.blocks : ''),
-              i === 3 && s.pick ? arr(0, 0, 0, O, 1.3) : badge(i, 0, 0),
-              i === k,
-            ),
-          )
-          .join('') + (k != null ? button('ok', T('confirm'), tick(0, 0, 1.67), true) : '');
-      art +=
-        k != null
-          ? (k < 3 && !s.pick
-              ? badge(k, 54, 366, 0.71) + t(126, 373, s.parts[k] + ' → ' + u.parts[k], 20, J)
-              : t(95, 372, T(names[k]), 15, J)) +
-            heart(234, 368, 0.76) +
-            t(266, 374, s.hp, 19) +
-            arr(297, 366, 0, J, 0.7) +
-            t(334, 374, u.hp, 23, u.hp ? J : R)
-          : t(200, 375, T(s.pick ? 'loot' : 'select'), 16, J);
+      art += '<g class="forecast">' + (s.pick || s.end ? salvage(s, k) : forecast(s, k, next)) + '</g>';
       return {
         art,
-        buttons,
-        count: s.i + 1 + ' / ' + s.route.length,
-        note: s.pick ? T(s.route.length > 1 ? 'guard' : 'loot') : T('quick'),
+        count,
+        h: 382,
+        note: guide?.text || advice(s),
+        buttons: scout || s.end ? '' : actions(s, k, guide?.move, tool),
       };
     },
     tutorial: () =>
-      badge(1, 51, 39, 1.13) +
-      arr(117, 40) +
-      gate(1, 176, 44) +
-      badge(2, 50, 108, 1.1) +
-      arr(117, 108) +
-      gate(2, 177, 109) +
-      badge(0, 302, 75, 1.8) +
-      glint(362, 49),
+      badge(0, 54, 65, 1.42) +
+      t(54, 122, partName(0) + ' → 0', 15, J) +
+      dash('M121 9V134') +
+      badge(1, 187, 38, 1.1) +
+      arr(253, 38) +
+      gate(1, 326, 40, 0.95) +
+      badge(2, 187, 105, 1.1) +
+      arr(253, 105) +
+      gate(2, 326, 105),
     cover: () =>
-      g(18, 163, body({ parts: [3, 1, 1], cycle: '12', time: 0 }, -1, true), 1.48) +
+      g(18, -60, body(null, -1, null, true), 1.48) +
       glint(409, 56, 1.35) +
       glint(278, 71, 1.02) +
       g(

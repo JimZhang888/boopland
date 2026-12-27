@@ -10737,7 +10737,7 @@ window.GAME_LIST.push(
 },
 {
   title: "想要的别打坏",
-  description: "敲发条芯停龙。拆掉亮起的部件可免伤，但过桥要翼，破墙要锤。",
+  description: "敲停机械龙，留翅膀飞过断桥，留尾锤砸开石墙。",
   path: "./games/spare-the-wing/index.html",
   compositeScore: 96.8,
   category: "策略",
@@ -10745,13 +10745,13 @@ window.GAME_LIST.push(
   cover: "./games/spare-the-wing/cover.webp",
   searchAliases: ["噗通466","噗通 466","Boopland 466","新游第二十辑","466","447"],
   locales: {
-    "en": {"title":"Spare the Wing","description":"Hit the core to stop the dragon. Break the lit part to block, but save wings for bridges and hammers for walls."},
-    "ja": {"title":"壊さずにほしい","description":"芯を叩いて竜を止めよう。光る部品を壊せば安全。橋には翼、壁には槌が必要。"},
-    "ko": {"title":"부수지 말아요","description":"심장을 쳐 용을 멈춰요. 빛나는 부품을 깨면 안전하지만 다리에는 날개, 벽에는 망치가 필요해요."},
-    "fr": {"title":"Garde ses ailes","description":"Frappe le cœur. Brise la pièce allumée pour te protéger, mais garde l’aile pour le pont ou le marteau pour le mur."},
-    "de": {"title":"Lass den Flügel heil","description":"Triff den Kern. Zerstöre das leuchtende Teil zur Abwehr. Flügel für Brücken, Hammer für Mauern aufheben."},
-    "es": {"title":"Cuida esas alas","description":"Golpea el núcleo. Rompe la pieza encendida para defenderte, pero guarda alas para puentes y martillo para muros."},
-    "pt-BR": {"title":"Poupe as asas","description":"Bata no núcleo. Quebre a peça acesa para se proteger. Guarde a asa para pontes e o martelo para muros."}
+    "en": {"title":"Spare the Wing","description":"Stop the dragon. Save the wing to cross a gap or the hammer to break a wall."},
+    "ja": {"title":"壊さずにほしい","description":"竜を止めよう。橋を渡るなら翼を、壁を壊すなら槌を残そう。"},
+    "ko": {"title":"부수지 말아요","description":"용을 멈추세요. 끊긴 다리에는 날개가, 벽을 부수려면 망치가 필요해요."},
+    "fr": {"title":"Garde ses ailes","description":"Arrête le dragon. Garde l’aile pour le pont ou le marteau pour le mur."},
+    "de": {"title":"Lass den Flügel heil","description":"Stoppe den Drachen. Rette den Flügel für die Brücke oder den Hammer für die Mauer."},
+    "es": {"title":"Cuida esas alas","description":"Detén al dragón. Conserva el ala para el puente o el martillo para el muro."},
+    "pt-BR": {"title":"Poupe as asas","description":"Pare o dragão. Guarde a asa para a ponte ou o martelo para o muro."}
   },
   color: "#fbeeda"
 },

@@ -213,7 +213,6 @@
     $('restart').disabled = state.moves === 0;
     $('next').hidden = !state.won;
     $('next').querySelector('span').textContent = t(current >= total - 1 ? 'chooseLevel' : 'next');
-    document.querySelectorAll('[data-direction]').forEach(button => { button.disabled = state.won; });
     const risks = E.risks(state), signals = $('signals');
     signals.replaceChildren();
     for (const {to} of risks) {
@@ -751,7 +750,6 @@
     else if (button.dataset.action === 'restart') { closeDialog(); loadLevel(current); board.focus({ preventScroll: true }); }
     else if (button.dataset.action === 'next') next();
   });
-  document.querySelectorAll('[data-direction]').forEach(button => button.addEventListener('click', () => move(button.dataset.direction)));
   const keyDirections = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', a: 'left', s: 'down', d: 'right' };
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || dialog.open || document.hidden || event.target.closest?.('input,textarea,select,[contenteditable="true"]')) return;

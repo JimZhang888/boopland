@@ -94,7 +94,6 @@ header,
 .tools,
 #stats,
 .steps,
-#actions,
 article,
 .tally {
   display: flex;
@@ -225,6 +224,30 @@ main {
 [data-a] {
   cursor: pointer;
 }
+.status,
+#prints {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+#prints {
+  flex: none;
+  gap: 4px;
+  color: #974426;
+  background: #f9e3cb;
+  padding: 4px 9px;
+  border-radius: 15px 12px 14px 11px;
+  font-variant-numeric: tabular-nums;
+}
+#prints.clean {
+  background: #e1ead8;
+  color: #45613d;
+}
+#prints svg {
+  width: 21px;
+  height: 21px;
+}
 #message {
   display: flex;
   align-items: center;
@@ -240,12 +263,10 @@ main {
 #message.warn {
   color: var(--tea);
 }
-#actions,
 .tools {
   margin-top: 8px;
   gap: 8px;
 }
-#actions button,
 .tools button {
   flex: 1;
   min-width: 0;
@@ -253,49 +274,13 @@ main {
   overflow-wrap: anywhere;
   gap: 5px;
 }
-#actions button {
-  color: var(--accent);
-  font-size: 16px;
-  border: 1.5px solid var(--accent);
-  font-weight: 600;
-}
-[data-a^='d0']:enabled {
-  color: #aa4d36 !important;
-  border-color: #ba5738 !important;
-}
-[data-a^='d1']:enabled {
-  color: #326873 !important;
-  border-color: #43757c !important;
-}
-[data-split] {
-  cursor: ew-resize;
-}
-[data-stack] {
-  cursor: grab;
-}
-[data-notch] {
-  cursor: pointer;
-}
-#actions .arrow {
-  font-size: 23px;
-}
-#actions .lead {
-  color: white;
-  background: var(--accent);
-}
-#actions button.dim {
-  color: #8e7f69;
-  border: 1px solid var(--border);
-  background: transparent;
-}
-#actions button.cue,
 #undo.cue {
   outline: 3px solid #cb772b;
   outline-offset: 1px;
   background: #ffe5a6;
   color: #65401e;
 }
-#actions:empty {
+#continue[hidden] {
   display: none;
 }
 .tools button {
@@ -466,20 +451,15 @@ article b {
   strong {
     font-size: 17px;
   }
-  #actions,
   .tools {
     gap: 5px;
     margin-top: 5px;
   }
-  #actions button,
   .tools button {
     padding: 4px;
     min-height: 44px;
     font-size: 14px;
     gap: 3px;
-  }
-  #actions button.arrow {
-    font-size: 22px;
   }
   .tools span {
     font-size: 20px;
@@ -537,7 +517,6 @@ article b {
     grid-column: 2;
     margin-inline: auto;
   }
-  #actions button,
   .tools button {
     font-size: 13px;
   }
@@ -562,9 +541,6 @@ article b {
   #levels {
     min-height: 40px;
   }
-}
-html[data-i18n-scope='comic-ladder'] #actions button.arrow {
-  flex: 0.5;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -740,9 +716,6 @@ dialog .modal:has(#craft) #detail {
   #detail .tools button {
     padding-inline: 7px;
   }
-  html:not([lang^='zh']) #actions button {
-    font-size: 13px;
-  }
 }
 @media (max-width: 360px) {
   h1 {
@@ -771,6 +744,20 @@ dialog .modal:has(#craft) #detail {
 @media (orientation: landscape) and (max-height: 520px) {
   #craft {
     height: 55dvh;
+  }
+}
+@media (orientation: landscape) and (max-height: 380px) {
+  dialog:has(.reward, #mini) {
+    max-height: 96dvh;
+  }
+  .modal:has(.reward, #mini) {
+    padding: 6px 12px;
+  }
+  #detail:has(.reward, #mini) {
+    padding-top: 4px;
+  }
+  #detail:has(.reward) .tools {
+    margin-top: 4px;
   }
 }
 #board:has([data-trace]) [data-original-jump] {

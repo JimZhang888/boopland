@@ -103,20 +103,10 @@
     tip=key;tipUntil=performance.now()+2050;refresh();
   }
   const localDirection=d=>((d-spin)%4+4)%4;
-  const arrows=Array.from(document.querySelectorAll("#pad .move"));
-  arrows.forEach((arrow,d)=>arrow.onclick=()=>go(localDirection(d)));
   function refresh() {
     dirty=true;
     const danger=b.view(s).danger.has(s.cell);
     const ready=s.mask===b.all;
-    arrows.forEach((el,i)=>{
-      const d=localDirection(i), n=b.move(s,d);
-      el.disabled=!n;
-      el.classList.toggle("risk",!!n?.hit);
-      el.classList.toggle("guided",hint===d);
-      const shape=n?.hit?"close":"next";
-      if(el.dataset.icon!==shape){el.dataset.icon=shape;el.innerHTML=icon(shape)}
-    });
     text("index",String(index+1).padStart(2,"0"));text("count",Desk.count(s.mask)+"/"+b.stars.length);
     text("steps",tr("steps",{n:s.t}));text("par",b.par);$("target").title=tr("par",{n:b.par});
     $("target").setAttribute("aria-label",$("target").title);

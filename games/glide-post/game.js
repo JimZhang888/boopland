@@ -88,7 +88,7 @@ function render(){
  }
  const b=E.prepare(level),p=state.positions[state.selected],x=p%level.n*80+40,y=Math.floor(p/level.n)*80+40;let paths='',landings='';
  for(let d=0;d<4;d++){
-  const end=E.slide(b,state.positions,state.selected,d),disabled=end===p||delivered();document.querySelector(`[data-dir="${d}"]`).disabled=disabled;if(disabled)continue;
+  const end=E.slide(b,state.positions,state.selected,d);if(end===p||delivered())continue;
   const ex=end%level.n*80+40,ey=Math.floor(end/level.n)*80+40,highlight=hintMove&&hintMove.who===state.selected&&hintMove.dir===d;
   const line=`M${x} ${y}L${ex} ${ey}`;
   paths+=`<g class="trail${highlight?' hinted':''}"><path class="wash" d="${line}"/><path class="dashes" d="${line}"/></g>`;
@@ -182,7 +182,6 @@ $('dialog-body').addEventListener('click',event=>{
 $('close').onclick=()=>{if(dialogKind==='help'){seen=true;save();}closeDialog();};
 $('dialog').addEventListener('cancel',()=>{if(dialogKind==='help'){seen=true;save();}dialogKind='';});
 $('help').onclick=()=>openDialog('help');$('journey').onclick=()=>openDialog('journey');$('restart').onclick=()=>openDialog('restart');$('undo').onclick=undo;$('hint').onclick=hint;
-document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>move(Number(b.dataset.dir)));
 $('selectors').onclick=event=>{const b=event.target.closest('[data-select]');if(b)select(Number(b.dataset.select));};
 $('board').addEventListener('click',event=>{
  if(performance.now()<suppressClick)return;

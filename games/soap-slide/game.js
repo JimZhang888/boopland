@@ -6,7 +6,6 @@
   const levels = SoapLevels, N = levels.length;
   const canvas = $('board'), ctx = canvas.getContext('2d');
   const popup = $('popup'), content = $('content');
-  const pad = [...document.querySelectorAll('[data-dir]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const t = (key, values) => BooplandI18n.t('soap.'+key, values);
   const chapter = ['first','rims','water','flowers','pair','master'];
@@ -32,7 +31,7 @@
   let sound=profile?.sound!==false;
   let b, distance, state, par, history, path, page=0, modal='', hint=-1, hover=-1;
   let pointer=null, slide=null, splash=null, impact=null, queued=-1, settleAt=0;
-  let cell, padPx, base, width, height, frame=0, flashUntil=0, active=-1;
+  let cell, padPx, base, width, height, frame=0;
   let context, noSave=!storage;
   const now=()=>performance.now();
 
@@ -117,8 +116,8 @@
   }
   function resetEffects(){
     pointer=slide=splash=impact=null;
-    hint=hover=queued=active=-1;
-    settleAt=flashUntil=0;
+    hint=hover=queued=-1;
+    settleAt=0;
   }
   function undo(){
     if(!history.length || modal || won()) return;
@@ -133,7 +132,7 @@
     if(dead()||won()||slide) return;
     if(hint!==-1)hint=-1;
     else hint=directions.findIndex((_,d)=>distance.get(b.slide(state,d))===distance.get(state)-1);
-    active=hover=-1; update();redraw(); pop(520,840,.045,.11);
+    hover=-1; update();redraw(); pop(520,840,.045,.11);
   }
   function attempt(d){
     if(modal||document.hidden||won()||dead())return;
@@ -149,7 +148,6 @@
     history.push(state);path+=d;state=to;
     slide={from,to,d,at,duration,cells,clean:b.remaining(from)>b.remaining(to)};
     hint=hover=queued=-1;impact=splash=null;
-    active=d;flashUntil=at+duration+60;
     traces[index]=won()?'':path;
     if(won()){
       best[index]=Math.min(best[index]||Infinity,path.length);
@@ -225,11 +223,6 @@
     $('hint').setAttribute('aria-pressed',String(hint>=0));
     $('message').textContent=note();
     $('message').className=dead()?'danger':hint>=0?'tip':'';
-    for(const btn of pad){
-      const d=Number(btn.dataset.dir);
-      btn.disabled=won()||dead()||b.slide(state,d)===state;
-      btn.classList.toggle('lit',hint===d||d===active);
-    }
   }
   function node(tag,text,cls=''){
     const el=document.createElement(tag);el.className=cls;
@@ -251,7 +244,7 @@
       sync();
       queued=hover=-1; pointer=null;
       if(slide)land(now());
-      impact=splash=null;active=-1;
+      impact=splash=null;
       update();paint(now());
       page=Math.floor(index/12);
     }
@@ -512,12 +505,11 @@
     if(slide&&time>=slide.at+slide.duration)land(time);
     if(splash&&time-splash.t>=530)splash=null;
     if(impact&&time-impact.t>=160)impact=null;
-    if(active!==-1&&time>=flashUntil){active=-1;update();}
     paint(time);
     if(settleAt&&time>=settleAt){
       settleAt=0;show('result');return;
     }
-    if(slide||splash||impact||settleAt||active!==-1)redraw();
+    if(slide||splash||impact||settleAt)redraw();
   }
 
   function axis(dx,dy){return Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0;}
@@ -559,12 +551,6 @@
   canvas.addEventListener('pointerleave',()=>{if(!pointer)clearGesture();});
   window.addEventListener('blur',clearGesture);
   window.addEventListener('pointerdown',unlockAudio,{capture:true});
-  for(const btn of pad){
-    const d=Number(btn.dataset.dir);
-    btn.onclick=()=>attempt(d);
-    btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=d;redraw();}});
-    btn.addEventListener('pointerleave',clearGesture);
-  }
   $('sound').onclick=()=>{
     sound=!sound;
     if(sound){unlockAudio();pop(540,825,.07,.11);}

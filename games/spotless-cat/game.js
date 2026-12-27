@@ -1,5 +1,6 @@
 'use strict';
-const levels = [
+// Original layouts remain the templates for shared C/A workshop codes.
+const originalLevels = [
   { w: 4, h: 3, home: 8, fish: 2, rugs: [5, 6], holes: [], flour: -1, walls: [0, 1, 4, 7, 10, 11], par: 8 },
   { w: 4, h: 3, home: 8, fish: 3, rugs: [5, 6], holes: [], flour: -1, walls: [0, 1, 4, 10, 11], par: 10 },
   { w: 4, h: 4, home: 4, fish: 15, rugs: [3, 11], holes: [], flour: -1, walls: [1, 8], par: 10 },
@@ -290,7 +291,7 @@ const levels = [
   },
 ];
 const catalogId = 414;
-const extraLevels = [
+const originalExtraLevels = [
   { w: 4, h: 4, home: 11, fish: 8, rugs: [9, 5, 10], holes: [], flour: -1, walls: [4, 13], yarn: 1, par: 10 },
   { w: 4, h: 4, home: 10, fish: 0, rugs: [13, 11, 2], holes: [], flour: -1, walls: [15, 6], yarn: 4, par: 10 },
   { w: 4, h: 4, home: 11, fish: 8, rugs: [14, 3, 7], holes: [], flour: -1, walls: [9, 1], yarn: 13, par: 10 },
@@ -592,13 +593,137 @@ const extraLevels = [
     par: 26,
   },
 ];
+
+// H = bed, F = fish, Y = yarn, # = rock, o = hole, + = flour.
+// A rug starts clean (r) or with a paw print (p). The bit follows the rug
+// when the workshop swaps tiles, just like its star or moon pattern.
+function room(par, ...rows) {
+  const l = {
+    w: rows[0].length, h: rows.length, par,
+    rugs: [], holes: [], walls: [], flour: -1, prints: 0,
+  };
+  [...rows.join('')].forEach((tile, i) => {
+    switch (tile) {
+      case 'H': l.home = i; break;
+      case 'F': l.fish = i; break;
+      case 'Y': l.yarn = i; break;
+      case '#': l.walls.push(i); break;
+      case 'o': l.holes.push(i); break;
+      case '+': l.flour = i; break;
+      case 'p':
+      case 'r':
+        if (tile === 'p') l.prints |= 1 << l.rugs.length;
+        l.rugs.push(i);
+        break;
+    }
+  });
+  return l;
+}
+
+const levels = [
+  // Old prints and clean rugs
+  room(10, '..p#', 'HrrF', '..p#'),
+  room(12, '.H.r', '.#rp', '..F#', 'p..#'),
+  room(12, '..H#', '..r.', 'p#pF', '..pr'),
+  room(14, '#r.p', 'p#.#', 'F.rr', '..H.'),
+  room(14, 'rH#F.', '#pr..', 'p....', 'p....'),
+  room(16, '#..p', '..##', 'Frp.', 'rH.p'),
+  room(14, '.pr#', 'pr.H', '.F..', 'p.#p'),
+  room(16, 'pp#..', '.F...', 'r...r', 'H.#.p'),
+  room(16, 'p.#.H', 'r.p..', 'p..p.', '.r#F.'),
+  room(18, 'p##rp', 'r.#..', '.F..p', 'p..H.'),
+  room(18, '.Hr#p', '.....', '#.r.#', 'F.prp'),
+  room(20, '#H...', 'prp..', '.#.pF', 'rp#..'),
+  // Narrow passages before the meal
+  room(14, '....r', '.#.##', 'H.p#p', '.F.or', 'p.#..'),
+  room(16, 'po...', '#p.Fp', '.p.pr', '..#..', 'r##.H'),
+  room(16, '..pr#', '...p.', '.p#Hp', 'r.o..', 'F##..'),
+  room(18, 'ppp.r', '..H#.', 'rF.#.', 'o#..p', 'p#.o.'),
+  room(18, '..#p#', 'pH#r.', '..o..', '.#.pF', '....r'),
+  room(20, 'po.H.', '##...', 'p#p.r', 'r.Frp', '..#..'),
+  room(18, '#pop#', '....#', 'F#Hr#', 'poprp'),
+  room(20, 'p.p.p', '#HrF#', '#r..#', 'po#.p', 'o...#'),
+  room(20, '#pop#', 'H.o#p', '.#prF', '.pr.#'),
+  room(22, 'poop.', '...r.', '.pr.#', 'H#...', 'r#F#p'),
+  room(22, '..#.p', 'Ho.o.', '.#p##', '...pF', 'rp.rp'),
+  room(24, 'op##p', '.o.r.', 'r#H..', '..p.p', 'p#.F.'),
+  // Flour and neighbouring rugs
+  room(16, 'p..Fr', '...##', 'ppr+p', '..#Hr', '..#..'),
+  room(18, 'F..rH', '....r', '..r#p', '#.p.p', '#p+p#'),
+  room(18, '##...', 'p+rFr', '#p.#.', '..r..', 'p.prH'),
+  room(20, '..##p', '.H.o.', 'r.F##', '+rp.#', 'pp..p'),
+  room(20, '..r+p', '.F#r#', '.o...', '.##pp', 'Hpr##'),
+  room(22, '#F..p', 'p....', 'pr.#.', '#+..r', 'pp#.H'),
+  room(20, '...pH', 'Fr.po', '##.#.', 'p+ro.', '.p##p'),
+  room(22, '.F.o.', 'p#H..', '###rp', '..op+', 'rpp.r'),
+  room(22, '#.r.H', 'p.+p.', '#Fro.', '###.p', 'p..o#'),
+  room(24, '.p#op', 'p+#H.', '#rFrp', 'p#...', '.o...'),
+  room(24, '.Hp#p', '.o.r+', 'r.#p#', '.p.#r', '.p.F.'),
+  room(26, 'p##.H', '..#r.', 'r..ro', '..o+#', 'p.#pF'),
+  // Combined routes
+  room(22, '.rp..H', 'F.o.pr', '...r.r', '##..p+', '##p#op'),
+  room(24, '#.o..p', '+p#.rr', 'p#.p.H', '#.p..p', 'r.F.o#'),
+  room(24, 'pp.p.H', '.r#.#o', 'o+rF..', 'pr..#.', '#po.#p'),
+  room(26, 'pr..p#', 'op.F.#', '.r.##p', '.+r..o', 'Hr...#'),
+  room(26, '.p#rrp', '...H##', 'r..o.o', '.#.Fp+', 'p..p#p'),
+  room(28, '.rp..', 'F#+.r', '##ppH', 'p.oor', 'p##p#'),
+  room(26, '..#...', '...o..', 'r#Fp#p', '.p#.p#', 'pH.o+p'),
+  room(28, 'rF...', 'pr#..', 'o+p#p', '#p#r#', '#Ho.p'),
+  room(28, '#p#op', '#p+ro', 'p##rH', '.Fo.r', '#r.p#'),
+  room(30, '#p#p.p', 'p+#.or', '#r.o.H', 'p#pF#.', '......'),
+  room(30, 'rp.p..', 'F.p#.H', '####..', 'pr.op.', '#orp+o'),
+  room(34, 'p+H.r.', '.r#p#o', '.op##.', 'r.#p#p', '.F.ro.'),
+];
+const extraLevels = [
+  // Mirrored yarn
+  room(12, 'rF.p', '....', 'Hp..', '#p#Y'),
+  room(14, '#.H.', 'prYp', '..#F', 'p...'),
+  room(14, 'r#r.', '....', 'ppHY', '#F.p'),
+  room(16, 'Y#.p', '.Hr.', '.rp.', 'p.F#'),
+  room(16, 'r..p.', '.H#.r', '...Y.', '.pF#p'),
+  room(18, '.....', 'p.pH.', 'F##r.', '.prY.'),
+  room(16, '..Fr.', '.r.p.', 'pH..#', 'Y.#p#'),
+  room(18, '.H..', 'r..Y', 'rF#p', 'p#p.'),
+  room(18, '..Y#', '..Hp', '.pr.', 'p#Fr'),
+  room(20, '..H.p', '...Y.', 'Frr#p', 'p..##'),
+  room(20, '..#YF', 'H..p#', 'rr.p.', '...#p'),
+  room(22, '..pY', 'p.Hr', '.#.#', '..Fp'),
+  // Yarn and narrow passages
+  room(16, '.....', 'rHYpp', 'p...r', '..o..', '#rF##'),
+  room(18, '....p', 'poH..', 'r.#FY', '#p#rp'),
+  room(18, '##pYr', 'H.F..', '..pop', '..#or'),
+  room(20, 'pp##p', '..oH.', 'F#...', 'rpYr.'),
+  room(20, '.H..#', '.....', 'Y.#op', '.rp#p', 'Fp.o.'),
+  room(22, '#F.r#', 'po.p.', '.H.o.', '#pYrp'),
+  room(22, '.H..r', 'Y....', '...#p', '.#po.', 'For.#'),
+  room(24, 'Yr.#p', 'rH.p.', 'r##.F', 'o..ro'),
+  room(24, '.rp.r', '.#r##', '.oY..', '.p#.F', 'Ho#.p'),
+  room(26, 'p.#pF', '.r..o', '..#.p', 'pY...', 'Ho.r#'),
+  room(26, '#pp..', '#..H.', '..pYo', '..r#.', 'p#..F'),
+  room(28, '.o.#Y', 'p#..H', '#.op.', 'pr..#', '#..Fp'),
+  // Yarn, flour and narrow passages
+  room(20, '..H.#', 'r...#', '+Yp.#', 'p..or', 'F..p#'),
+  room(20, '#...p', '#o.##', '...p.', 'YFr+r', '.p#H.'),
+  room(22, '.FpH.', 'p.#.Y', '+.#r.', 'p#o.o', '##p#r'),
+  room(22, '..op.', 'Y.H.F', '#.#r+', 'pop.r', 'p..##'),
+  room(24, '...#Y', 'p.r+p', 'p.##H', 'F##..', '.op..'),
+  room(24, '#Yp..', '#r#.H', '..##p', 'p.or#', 'F..+p'),
+  room(26, '#.H.#', '#p.p+', '....p', 'Yo##.', 'rrF.p'),
+  room(26, 'p...r', '##rp+', '.oo#Y', 'H..#.', '#.rpF'),
+  room(28, '#r..F', '.+#.r', 'pr.#o', 'p#Yp.', '.H.o#'),
+  room(28, '#.o.p', '..Yp+', '.p#.H', 'F###o', '.r..p'),
+  room(30, '#Yr.#', '#F#..', '.o.H.', 'p.p+r', 'p..p.'),
+  room(32, 'Hr..r', '...pY', 'o.p+#', '.#.##', 'p...F'),
+];
+const templates = { C: originalLevels, A: originalExtraLevels, P: levels, Y: extraLevels };
+
 const dirs = ['up', 'right', 'down', 'left'];
 function step(l, p, d) {
   let x = (p % l.w) + [0, 1, 0, -1][d],
     y = Math.floor(p / l.w) + [-1, 0, 1, 0][d];
   return x < 0 || x >= l.w || y < 0 || y >= l.h ? -1 : y * l.w + x;
 }
-function solve(L, state, limit = 22000) {
+function solve(L, state, limit = 70000) {
   if (done(L, state)) return [];
   const keys = new Set([stamp(state)]),
     queue = [{ s: state, prev: -1 }];
@@ -623,8 +748,9 @@ function solve(L, state, limit = 22000) {
 
 // Each rug is a parity bit. A flour tile flips its four neighbouring rugs.
 function boot(l) {
-  return { p: l.home, yarn: l.yarn ?? -1, full: false, marks: 0 };
+  return { p: l.home, yarn: l.yarn ?? -1, full: false, marks: l.prints ?? 0 };
 }
+// Six low bits for cat position and meal, then nine rug bits, then the yarn.
 const stamp = s => s.p * 2 + Number(s.full) + s.marks * 64 + (s.yarn + 1) * 32768;
 const done = (l, s) => s.full && s.p === l.home && !s.marks && s.yarn === (l.yarn ?? -1);
 function options(l, s) {
@@ -896,8 +1022,6 @@ function button(a, x, y, w, h, art, visible = false) {
     attrs,
   );
 }
-const cmd = (a, icon, lead = false, caption = null) => ({ a, icon, lead, caption });
-const pad = () => dirs.map((d, i) => cmd(d, ['↑', '→', '↓', '←'][i]));
 function grid(l, s, tileFn, overlay) {
   const unit = Math.min(400 / l.w, 353 / l.h),
     x0 = 210 - ((l.w - 1) * unit) / 2,
@@ -930,6 +1054,14 @@ function grid(l, s, tileFn, overlay) {
   return base + items + overlay(point, unit / 80) + taps;
 }
 
+function paw(color) {
+  return group(
+    0, 0,
+    ellipse(0, 7, 12, 9, color, N) +
+      loop(4, i => dot(-14 + i * 9, -6 - (i === 1 || i === 2 ? 6 : 0), 4.7, color)),
+    1, -15,
+  );
+}
 function mat(x, y, kind, marked, z = 1) {
   const fill = ['mint', 'sea', 'blush', 'bread'][kind % 4];
   return group(
@@ -938,14 +1070,7 @@ function mat(x, y, kind, marked, z = 1) {
     rect(-32, -30, 64, 60, marked ? '#f6d1ac' : wash(fill), 11, '#956f49', 1.4) +
       rect(-27, -25, 54, 50, N, 7, marked ? '#c47647' : '#fffae7', 1.7, 'stroke-dasharray="3 4"') +
       (marked
-        ? group(
-            0,
-            0,
-            ellipse(0, 7, 12, 9, A, N) +
-              loop(4, i => dot(-14 + i * 9, -6 - (i === 1 || i === 2 ? 6 : 0), 4.7, A)),
-            1,
-            -15,
-          )
+        ? paw(A)
         : kind % 2
           ? path('M0 -17Q-25 -8 -12 9Q2 26 17 7Q-6 11 0 -17Z', I, '#a57548', 1.5)
           : star(0, 0, 0.97, I, '#ab6e40')),
@@ -1037,7 +1162,6 @@ function paint(l, s) {
     },
   );
 }
-const controls = pad;
 function message(l, s) {
   return s.yarn >= 0
     ? !s.full
@@ -1141,10 +1265,10 @@ function workshopImage(l) {
   }
 }
 function applyRecipe(code) {
-  const re = new RegExp('^' + catalogId + '-([AC])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
+  const re = new RegExp('^' + catalogId + '-([ACPY])([0-9A-Z]{2})-([0-9A-Z]{0,128})$');
   const match = re.exec(code);
   if (!match || match[3].length % 2) return null;
-  const source = match[1] === 'A' ? extraLevels : levels;
+  const source = templates[match[1]];
   const l = source[parseInt(match[2], 36) - 1];
   if (!l) return null;
   const board = JSON.parse(JSON.stringify(l));
@@ -1157,7 +1281,7 @@ function applyRecipe(code) {
 }
 function newRecipe() {
   if (mode === 2) return library[index].code;
-  return catalogId + '-' + (mode ? 'A' : 'C') + tileCode(index + 1).padStart(2, '0') + '-';
+  return catalogId + '-' + (mode ? 'Y' : 'P') + tileCode(index + 1).padStart(2, '0') + '-';
 }
 let tab = 0,
   recipe = '',
@@ -1209,7 +1333,7 @@ function testRecipe() {
   }
   recipe = raw;
   verified = null;
-  const route = solve(l, boot(l), 70000);
+  const route = solve(l, boot(l));
   if (route?.length) {
     verified = { code: raw, par: route.length };
     studioNote = 'solved';
@@ -1331,12 +1455,26 @@ const el = id => document.getElementById(id);
 const board = el('board'),
   dialog = document.querySelector('dialog'),
   scope = document.documentElement.dataset.i18nScope;
-const t = id => BooplandI18n.t(scope + '.' + id);
-const saveKey = 'boopland:' + scope + ':1';
+const t = (id, values) => BooplandI18n.t(scope + '.' + id, values);
+const saveKey = 'boopland:' + scope + ':2';
 let saved = {},
   persist = true;
 try {
-  saved = JSON.parse((window.BooplandFeed?.storage ?? localStorage).getItem(saveKey)) || {};
+  const storage = window.BooplandFeed?.storage ?? localStorage;
+  const current = storage.getItem(saveKey);
+  if (current) saved = JSON.parse(current) || {};
+  else {
+    // Keep the old save intact. Only the workshop still uses the same boards,
+    // so carry over its replays and drafts, plus the selected level in each pack.
+    const old = JSON.parse(storage.getItem('boopland:' + scope + ':1')) || {};
+    saved = {
+      mode: old.mode,
+      index: old.index,
+      extra: { index: old.extra?.index },
+      library: old.library,
+      custom: old.custom,
+    };
+  }
 } catch {
   persist = false;
 }
@@ -1468,7 +1606,7 @@ function hint() {
     show('clear');
     return;
   }
-  const answer = solve(L, S, 70000);
+  const answer = solve(L, S);
   if (answer) {
     cue = answer[0];
     used = true;
@@ -1486,8 +1624,14 @@ function warn(k) {
     m.classList.add('shake');
   }
 }
+const prints = el('prints');
+prints.querySelector('svg').innerHTML = paw('currentColor');
 function draw(k) {
   valid = done(L, S) ? {} : options(L, S);
+  const count = L.rugs.filter((_, i) => S.marks & (1 << i)).length;
+  prints.querySelector('b').textContent = count;
+  prints.classList.toggle('clean', count === 0);
+  prints.setAttribute('aria-label', t('prints', { count }));
   el('page').textContent = (mode === 1 ? '◆ ' : mode === 2 ? '✎ ' : '') + (index + 1) + ' / ' + pack.length;
   el('packs').textContent = t(mode === 2 ? 'studio' : mode ? 'chapter' : 'advanced');
   el('packs').classList.toggle('active', mode !== 0);
@@ -1555,30 +1699,19 @@ function draw(k) {
   }
   const finished = done(L, S),
     msg = el('message');
-  msg.className = '';
-  msg.textContent = finished
-    ? t('clear')
-    : cue === 'undo'
-      ? t('stuck')
-      : cue
-        ? t('show') + ' · ' + t(cue)
-        : t(
-            mode && hasVariant(L) && moves.length === 0 && catalogId !== 424 && catalogId !== 423
-              ? 'challenge'
-              : message(L, S),
-          );
+  // Eating closes the holes. Only warn if this move really cut off every solution.
+  const tooSoon = L.holes.length && S.full && !historyStack.at(-1)?.full && solve(L, S) === null;
+  msg.className = tooSoon ? 'warn' : '';
+  if (finished) msg.textContent = t('clear');
+  else if (tooSoon || cue === 'undo') msg.textContent = t(tooSoon ? 'early' : 'stuck');
+  else if (cue) msg.textContent = t('show') + ' · ' + t(cue);
+  else msg.textContent = t(message(L, S));
   el('undo').disabled = historyStack.length === 0;
   el('redo').disabled = !redoMoves.length;
-  el('undo').className = cue === 'undo' ? 'cue' : '';
+  el('undo').className = tooSoon || cue === 'undo' ? 'cue' : '';
   el('hint').disabled = finished;
-  el('actions').innerHTML = finished
-    ? `<button id="continue" class="lead">${index + 1 < pack.length ? t('next') : t('map')} →</button>`
-    : controls(L, S)
-        .map(
-          ({ a, icon, lead, caption }) =>
-            `<button data-a="${a}" class="${a === cue ? 'cue' : a in valid ? (lead ? 'lead' : '') : 'dim'} ${icon ? 'arrow' : ''}" aria-label="${t(a)}" title="${t(a)}" ${a in valid ? '' : 'disabled'}>${caption ?? (icon ? '' : t(a))}${icon || ''}</button>`,
-        )
-        .join('');
+  el('continue').hidden = !finished;
+  if (finished) el('continue').textContent = (index + 1 < pack.length ? t('next') : t('map')) + ' →';
 }
 const rating = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 function drawFrame() {
@@ -1676,11 +1809,7 @@ el('detail').onclick = e => {
     else enter(tab, v);
   }
 };
-el('actions').onclick = e => {
-  const b = e.target.closest('button');
-  if (b?.id === 'continue') next();
-  else if (b?.dataset.a) act(b.dataset.a);
-};
+el('continue').onclick = next;
 function preview(key) {
   board.querySelector('[data-trace]')?.remove();
   if (typeof forecast !== 'function' || !valid[key] || dialog.open) return;
@@ -1688,12 +1817,10 @@ function preview(key) {
   if (drawing)
     board.insertAdjacentHTML('beforeend', group(0, 0, drawing, 1, 0, 'pointer-events="none" data-trace'));
 }
-for (const area of [board, el('actions')]) {
-  for (const kind of ['pointerover', 'focusin', 'pointerdown'])
-    area.addEventListener(kind, e => preview(e.target.closest('[data-a]')?.dataset.a));
-  for (const kind of ['pointerout', 'focusout', 'pointercancel'])
-    area.addEventListener(kind, () => preview(null));
-}
+for (const kind of ['pointerover', 'focusin', 'pointerdown'])
+  board.addEventListener(kind, e => preview(e.target.closest('[data-a]')?.dataset.a));
+for (const kind of ['pointerout', 'focusout', 'pointercancel'])
+  board.addEventListener(kind, () => preview(null));
 function point(e) {
   return new DOMPoint(e.clientX, e.clientY).matrixTransform(board.getScreenCTM().inverse());
 }
@@ -1701,35 +1828,14 @@ board.onpointerdown = e => {
   if (!e.isPrimary || e.button !== 0) return;
   e.preventDefault();
   drag = {
-    origin: e.target.closest('[data-stack]')?.dataset.stack,
-    notch: Number(e.target.closest('[data-notch]')?.dataset.notch),
     p: point(e),
     a: e.target.closest('[data-a]')?.dataset.a,
     id: e.pointerId,
-    split: !!e.target.closest('[data-split]'),
   };
   board.setPointerCapture(e.pointerId);
 };
-function endDrag() {
-  board.querySelector('[data-ghost]')?.remove();
-  drag = null;
-}
-board.onpointercancel = endDrag;
-board.onpointermove = e => {
-  if (!drag || drag.id !== e.pointerId) return;
-  const b = point(e),
-    dx = b.x - drag.p.x,
-    dy = b.y - drag.p.y;
-  if (drag.split && Math.abs(dx) >= 25 && typeof shiftDivider === 'function') {
-    const prev = S.x;
-    shiftDivider(dx);
-    drag.p.x += 50 * (S.x - prev);
-    return;
-  }
-  if (typeof dragGhost === 'function' && !drag.split && Math.hypot(dx, dy) > 16) {
-    board.querySelector('[data-ghost]')?.remove();
-    board.insertAdjacentHTML('beforeend', dragGhost(b, drag));
-  }
+board.onpointercancel = e => {
+  if (drag?.id === e.pointerId) drag = null;
 };
 board.addEventListener('keydown', e => {
   if (!['Enter', ' '].includes(e.key) || !e.target.dataset.a) return;
@@ -1740,31 +1846,16 @@ board.addEventListener('keydown', e => {
 });
 board.onpointerup = e => {
   if (!drag || e.pointerId !== drag.id) return;
-  const { p, a, split, notch, origin } = drag,
+  const { p, a } = drag,
     b = point(e),
     dx = b.x - p.x,
     dy = b.y - p.y;
-  endDrag();
-  if (notch && typeof shiftDivider === 'function') return shiftDivider((notch - S.x) * 50);
+  drag = null;
   if (Math.hypot(dx, dy) > 24) {
-    if (split && typeof shiftDivider === 'function') return shiftDivider(dx);
-    const k =
-      typeof gesture === 'function'
-        ? gesture(dx, dy, p)
-        : Math.abs(dx) > Math.abs(dy)
-          ? dx < 0
-            ? 'left'
-            : 'right'
-          : dy < 0
-            ? 'up'
-            : 'down';
-    if (k in valid || !a) {
-      act(k);
-      return;
-    }
-  }
-  if (a) act(a);
-  else if (origin !== undefined && typeof selectStack === 'function') selectStack(Number(origin));
+    // A blocked swipe must not turn into a tap on the starting tile.
+    if (Math.abs(dx) > Math.abs(dy)) act(dx < 0 ? 'left' : 'right');
+    else act(dy < 0 ? 'up' : 'down');
+  } else if (a) act(a);
 };
 document.addEventListener('keydown', e => {
   if (dialog.open || e.altKey) return;
@@ -1779,8 +1870,7 @@ document.addEventListener('keydown', e => {
     idx = ['arrowup', 'arrowright', 'arrowdown', 'arrowleft'].indexOf(c);
   if (idx >= 0) {
     e.preventDefault();
-    const key = typeof keyMap !== 'undefined' ? keyMap[idx] : dirs[idx];
-    if (key) act(key);
+    act(dirs[idx]);
   } else if (c === 'z' || c === 'backspace') {
     e.preventDefault();
     undo();
@@ -1789,10 +1879,7 @@ document.addEventListener('keydown', e => {
   else if (c === 'r') go(index);
   else if (c === '?') show('help');
   else if (c === 'm') openShelf();
-  else if (/^[1-4]$/.test(c)) {
-    const key = controls(L, S)[Number(c) - 1]?.a;
-    if (key) act(key);
-  }
+  else if (/^[1-4]$/.test(c)) act(dirs[Number(c) - 1]);
 });
 window.addEventListener('boopland:languagechange', () => {
   draw();

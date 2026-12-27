@@ -65,10 +65,10 @@ function drawGarden(){
     </g>
   </g>`;
 }
-function endpoint(next,d){
- const q=point(next.p), c=544/level.n;
- const occupied=next.p===level.home||level.snow.includes(next.p)||level.portals.includes(next.p)||
-    level.seeds.some((p,i)=>p===next.p&&!(state.mask&(1<<i)));
+function endpoint(p,d){
+ const q=point(p), c=544/level.n;
+ const occupied=p===level.home||level.snow.includes(p)||level.portals.includes(p)||
+    level.seeds.some((seed,i)=>seed===p&&!(state.mask&(1<<i)));
  const r=c*(occupied ? .19 : .24),offset=occupied?c*.285:0;
  return `<g class="endpoint ${hinted?.dir===d?'hinted':''}" data-dir="${d}" role="button" aria-label="${t(dirKeys[d])}">
   <rect x="${q.x-c/2}" y="${q.y-c/2}" width="${c}" height="${c}" fill="transparent"/>
@@ -104,12 +104,12 @@ function refresh(visibleMask=state.mask){
  $('chapter-name').textContent=t('book'+level.chapter);$('page-number').textContent=id.startsWith('c:')?t('page',{n:Number(id.slice(2))+1}):t('daily');
  $('board').dataset.position=state.p;$('board').dataset.mask=state.mask;$('board').dataset.level=id;
  $('undo').disabled=!history.length;$('hint').disabled=E.won(board,state);$('hint').querySelector('span').textContent=t(hinted?'follow':'hint');
- let ends='';
- for(let d=0;d<4;d++){
-  const next=E.slide(board,state,d);document.querySelector(`.direction-pad [data-dir="${d}"]`).disabled=!next.changed||E.won(board,state);
-  if(next.changed&&!E.won(board,state))ends+=endpoint(next,d);
- }
- $('endpoints').innerHTML=ends;const q=point(state.p);penguinAt(q.x,q.y);clearPreview();$('save-note').textContent=storageNote?t(storageNote):'';
+ const moves=E.won(board,state)?[]:E.DIRS.map((_,d)=>({...E.slide(board,state,d),d})).filter(m=>m.changed);
+ // Two routes through ice caves can end on the same square but collect different seeds.
+ // In that case put the arrows on the distinct first steps, keeping each full path preview.
+ const shared=new Set(moves.map(m=>m.p)).size<moves.length;
+ $('endpoints').innerHTML=moves.map(m=>endpoint(shared?m.path[0].p:m.p,m.d)).join('');
+ const q=point(state.p);penguinAt(q.x,q.y);clearPreview();$('save-note').textContent=storageNote?t(storageNote):'';
 }
 function load(key,restart=false){
  const next=getLevel(key);if(!next)return;stopAnimation();id=key;level=next;board=E.prepare(level);session=!restart&&save.sessions[id]?{actions:save.sessions[id].actions.slice(),hints:save.sessions[id].hints}:{actions:[],hints:0};
@@ -194,7 +194,6 @@ function win(){
  show('win',all?'allWin':'win',winArt+`<div class="win-copy"><div class="win-stars" aria-label="${stars} / 3">${[1,2,3].map(n=>`<img src="assets/winter/star.webp" alt="" class="${n>stars?'unearned':''}">`).join('')}</div><p class="win-number">${t('winLine',{moves:session.actions.length,par:level.par})}</p>${bookDone?`<p>${t('bookDone')}</p>`:''}<p class="quiet">${t('medals')}</p><button id="win-replay">${t('replay')}</button></div>`,buttons);
  $('win-replay').onclick=()=>{closeDialog();load(id,true);};
 }
-document.querySelectorAll('.direction-pad button').forEach(b=>{const d=Number(b.dataset.dir);b.onclick=()=>move(d);b.onpointerenter=()=>preview(d);b.onpointerleave=clearPreview;b.onfocus=()=>preview(d);b.onblur=clearPreview;});
 let gesture=null,suppressClick=false;
 $('board').addEventListener('pointerdown',e=>{if(e.button!==0)return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId,dir:e.target.closest('[data-dir]')?.dataset.dir};$('board').setPointerCapture(e.pointerId);});
 $('board').addEventListener('pointerup',e=>{if(!gesture||e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,dir=gesture.dir;gesture=null;suppressClick=true;if(Math.hypot(dx,dy)>22)move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));else if(dir!==undefined)move(Number(dir));setTimeout(()=>suppressClick=false,50);});

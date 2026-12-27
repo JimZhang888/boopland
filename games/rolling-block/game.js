@@ -4,7 +4,6 @@
   const t=(key,values)=>i18n.t('rolling-block.'+key,values);
   const $=id=>document.getElementById(id);
   const canvas=$('board'),modal=$('modal'),art=StoneArt(canvas, draw);
-  const arrows=[...document.querySelectorAll('[data-direction]')];
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const pose=s=>t({U:'standing',X:'horizontal',Y:'vertical'}[s.o]);
   const icons={up:'↑',right:'→',down:'↓',left:'←'};
@@ -88,8 +87,6 @@
     $('mechanics').textContent=parts.join('  ·  ');
     $('status').textContent=feedback(s);
     $('status').dataset.tone=s.status==='failed'?'error':s.status==='won'?'success':'';
-    $('orientation').dataset.pose=s.o;
-    $('orientation').textContent='';
     $('undo').disabled=!run.history.length;$('redo').disabled=!session.redo.length;
     $('replay').disabled=!recording()?.length;
     $('hint').disabled=s.status!=='playing';
@@ -98,13 +95,7 @@
     for(const id of ['undo','redo','restart','replay','hint']){
       $(id).setAttribute('aria-label',t(id)+(id==='hint'?' · '+t('hintCost'):''));
     }
-    for(const b of arrows){
-      const d=b.dataset.direction,to=E.step(level,s,d);
-      b.disabled=s.status!=='playing'||!!player;
-      b.dataset.pose=to.o;b.dataset.bad=String(to.status==='failed');
-      b.classList.toggle('suggest',hinted?.dir===d);
-      b.setAttribute('aria-label',t(d)+(b.disabled?'':' · '+previewLabel(s,d)));
-    }
+    if (!player && s.status==='playing') parts.push(...E.DIRECTIONS.map(d=>t(d)+' · '+previewLabel(s,d)));
     $('result').hidden=!won;
     $('result-title').textContent=t(all?'allWon':'won');
     $('result-detail').textContent=t('winDetail',{moves:run.state.moves,par:level.par,stars:'★'.repeat(stars())+'☆'.repeat(3-stars())});
@@ -323,12 +314,6 @@
     if(Math.max(Math.abs(dx),Math.abs(dy))<22)return null;
     if(Math.abs(dx)>Math.abs(dy))return dx>0?'right':'left';
     return dy>0?'down':'up';
-  }
-  for(const b of arrows){
-    b.onpointerenter=e=>{if(e.pointerType==='mouse')show(b.dataset.direction);};
-    b.onpointerdown=()=>show(b.dataset.direction);
-    b.onpointerleave=b.onpointercancel=()=>show(null);
-    b.onclick=()=>advance(b.dataset.direction);
   }
   canvas.onpointerdown=e=>{
     if(modal.open||player||!e.isPrimary||e.button!==0||run.state.status!=='playing')return;

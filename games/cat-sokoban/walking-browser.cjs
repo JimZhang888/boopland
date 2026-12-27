@@ -44,8 +44,8 @@ module.exports = async function checkWalking({ c, save, choose, url, result }) {
   assert.equal((await save()).replay, 'UDD', 'A new destination replaces the pending route');
   await c.click('#restart'); await tile(4, 3); await c.key('ArrowLeft', 'ArrowLeft');
   assert.equal(await stillStopped('Keyboard takes over'), 'UL');
-  await c.click('#restart'); await tile(4, 3); await c.tap('[data-direction="down"]');
-  assert.equal(await stillStopped('Direction button takes over'), 'UD');
+  await c.click('#restart'); await tile(4, 3); await tile(2, 3, true);
+  assert.equal(await stillStopped('Tapping a neighbor takes over'), 'UD');
   await c.click('#restart'); await tile(4, 3); await c.key('Escape', 'Escape');
   assert.equal(await stillStopped('Escape cancels walking'), 'U');
   await c.click('#restart'); await tile(4, 3); await c.click('#undo');
@@ -62,7 +62,7 @@ module.exports = async function checkWalking({ c, save, choose, url, result }) {
   await c.click('#restart'); await tile(4, 3); await c.nav(url + '?lang=zh-CN');
   const reloaded = await stillStopped('Reload restores only completed steps');
   assert.ok(reloaded.length > 0 && reloaded.length < 4);
-  result.checks.push('Click walking: shortest detour, per-step animation/save/undo, retargeting, keyboard/dpad/Esc takeover, restart, dialogs, level changes, blur and mid-route reload');
+  result.checks.push('Click walking: shortest detour, per-step animation/save/undo, retargeting, keyboard/touch/Esc takeover, restart, dialogs, level changes, blur and mid-route reload');
 
   await c.size(390, 844); await choose(0); await tile(4, 3, true); await arrived(4, 3, 4);
   await c.click('#restart'); await tile(3, 3, true); assert.equal((await save()).replay, 'R');

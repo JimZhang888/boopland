@@ -4,8 +4,7 @@
   const {room,head,step,solve,legal}=TwinPuzzle, art=TwinArt;
   const rooms=TwinRooms.map(room), total=rooms.length;
   const canvas=$('board'), sheet=$('sheet'), ends=[$('red'),$('blue')];
-  const dirs=Array.from(document.querySelectorAll('.dir'));
-  const arrows=['↑','←','↓','→'], order=[0,1,3,2], sideName=k=>t(k?'blue':'red');
+  const arrows=['↑','←','↓','→'], directions=['up','left','down','right'], sideName=k=>t(k?'blue':'red');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const storageKey='boopland:twin-snack:v1';
   let storage,store,saveOK=true;
@@ -123,6 +122,7 @@
     $('controls').hidden=won||!!replay;
     $('result').hidden=!won||!!replay;
     $('viewer').hidden=!replay;
+    const available=dead||replay||won?[]:directions.filter((_,d)=>legal(step(r,s,4*side+d))).map(key=>t(key));
     if(replay){
       $('timeline').max=g.best.length;$('timeline').value=replay.i;
       $('pause').querySelector('use').setAttribute('href',replay.playing?'#i-pause':'#i-play');
@@ -141,21 +141,15 @@
         btn.querySelector('b').textContent=n||'✓';
         btn.setAttribute('aria-label',t(k?'bb':'aa',{n}));
       });
-      dirs.forEach((btn,i)=>{
-        const m=4*side+order[i];
-        btn.dataset.legal=legal(step(r,s,m))&&!dead;
-        btn.classList.toggle('suggest',hint===m);
-      });
-      needSwap=!dead&&dirs.every(btn=>btn.dataset.legal==='false');
+      needSwap=!dead&&!available.length;
       $('swap').classList.toggle('call',needSwap);
       $('undo').disabled=!g.trail&&!backup;
       $('hint').disabled=dead;
-      [...ends,...dirs,$('swap')].forEach(button=>button.disabled=dead);
+      [...ends,$('swap')].forEach(button=>button.disabled=dead);
       $('swap').title=t('swap')+' (X)';
     }
     const detail=[t('board'),t('level',{n:index+1}),t('moves')+' '+$('steps').textContent];
     if(!replay&&!won){
-      const available=dirs.filter(btn=>btn.dataset.legal==='true').map(btn=>btn.getAttribute('aria-label'));
       detail.push(...ends.map(btn=>btn.getAttribute('aria-label')),sideName(side),...available);
     }
     canvas.setAttribute('aria-label',detail.join(' · '));
@@ -410,7 +404,6 @@
   canvas.onpointerleave=()=>{hover=-1;draw()};
   canvas.oncontextmenu=e=>e.preventDefault();
   ends.forEach((el,k)=>el.onclick=()=>choose(k));
-  dirs.forEach((el,i)=>el.onclick=()=>move(side*4+order[i]));
   $('swap').onclick=()=>choose(1-side);
   $('undo').onclick=()=>undo();
   $('recover').onclick=()=>undo(true);
@@ -428,9 +421,7 @@
       e.preventDefault();
       if(won||e.repeat&&performance.now()-lastKey<135)return;
       lastKey=performance.now();
-      const d=shortcuts[key],btn=dirs[order.indexOf(d)];
-      btn.classList.add('press');setTimeout(()=>btn.classList.remove('press'),105);
-      move(4*side+d);return;
+      move(4*side+shortcuts[key]);return;
     }
     if(e.repeat)return;
     if(key==='r')again();

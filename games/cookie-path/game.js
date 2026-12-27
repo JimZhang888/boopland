@@ -389,7 +389,6 @@ function button(a, x, y, w, h, art, visible = false) {
   );
 }
 const cmd = (a, icon, lead = false, caption = null) => ({ a, icon, lead, caption });
-const pad = () => dirs.map((d, i) => cmd(d, ['↑', '→', '↓', '←'][i]));
 function grid(l, s, tileFn, overlay) {
   const unit = Math.min(400 / l.w, 353 / l.h),
     x0 = 210 - ((l.w - 1) * unit) / 2,
@@ -629,7 +628,7 @@ function selectStack(p) {
   if (entry) act(entry[0]);
   else warn('blocked');
 }
-const controls = () => [...pad().map(c => (aids ? c : { ...c, special: true })), ui('lines', '', aids)];
+const controls = () => [ui('lines', '', aids)];
 function handleTool(k) {
   if (k !== 'lines') return false;
   aids = !aids;
@@ -1572,7 +1571,7 @@ document.addEventListener('keydown', e => {
   else if (c === '?') show('help');
   else if (c === 'm') openShelf();
   else if (/^[1-8]$/.test(c)) {
-    const key = controls(L, S)[Number(c) - 1]?.a;
+    const key = dirs[Number(c) - 1] ?? (c === '5' ? 'lines' : null);
     if (key) trigger(key);
   }
 });

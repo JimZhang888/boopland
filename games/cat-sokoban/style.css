@@ -3,7 +3,7 @@
   --card:#fffbef; --green:#527247; --gold:#c06d27; --light:#eef0d9;
   --hand:"KaiTi","STKaiti","Kaiti SC",Georgia,serif;
   --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  --key:clamp(46px,6.6dvh,62px); --gutter:clamp(18px,2.7dvh,28px);
+  --gutter:clamp(18px,2.7dvh,28px);
 }
 * {box-sizing:border-box}
 [hidden]{display:none!important}
@@ -89,16 +89,7 @@ button>svg[viewBox="0 0 24 24"],.back svg{fill:none;stroke:currentColor;stroke-w
 .best-row,.challenge-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;color:var(--muted);font-size:12px}
 .challenge-row{justify-content:center;padding:6px 5px;background:#f9efd4;border-radius:8px;color:#805521;font-size:13px}
 #medals{color:#bb7126;white-space:nowrap;font:19px/1 Georgia,serif;letter-spacing:2px}
-.dpad{display:grid;grid-template-columns:repeat(3,var(--key));grid-template-rows:repeat(3,var(--key));gap:5px;justify-content:center}
-.dpad button{min-height:0;padding:0;border-radius:32%;color:#4f6b3e;border:1.5px solid #85995d;
-  background:var(--grain),linear-gradient(#edf4cf,#d2e4a8);box-shadow:inset 0 3px #ffffefa8,0 3px #9aae70,0 5px 2px #46572c1e}
-.dpad button:active{transform:translateY(3px);box-shadow:inset 0 2px #799752}
-.dpad button svg{width:51%;height:51%;stroke-width:2.5}
-.dpad-paw{display:grid;place-items:center;width:100%;color:#d59569}
-.dpad-paw svg{width:98%;height:98%;transform:rotate(7deg)}
-[data-direction=up]{grid-column:2}
-[data-direction=left]{grid-column:1}
-[data-direction=down]{grid-column:2}
+
 .control-hint{margin:13px 0 0;color:#816b52;font-size:12px;text-align:center}
 .actions{display:flex;gap:9px}
 .actions button{flex:1;overflow-wrap:anywhere;padding-inline:5px}
@@ -245,7 +236,6 @@ dialog[data-mode=levels]{width:min(620px,100% - 20px)}
  .level-heading h2{font-size:20px;margin-top:2px}
 }
 @media (max-width:740px) and (min-height:521px), (orientation:portrait) and (min-height:740px), (max-width:500px) {
- :root{--key:clamp(44px,min(14.2vw,6.7dvh),63px)}
  .game-shell{
    width:100%;max-width:min(100%,83dvh);min-width:310px;gap:clamp(7px,1.5dvh,18px);
    padding:max(7px,1.5dvh,env(safe-area-inset-top)) max(10px,2.8vw,env(safe-area-inset-right)) max(11px,2.2dvh,env(safe-area-inset-bottom)) max(10px,2.8vw,env(safe-area-inset-left));
@@ -254,7 +244,7 @@ dialog[data-mode=levels]{width:min(620px,100% - 20px)}
  .topbar h1{font-size:clamp(18px,5.4vw,29px);gap:2px;letter-spacing:0}
  .top-tools{gap:5px}
  .back{padding-inline:10px}
- .desk{grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:clamp(13px,4vw,33px);row-gap:clamp(8px,1.75dvh,18px);max-height:1120px}
+ .desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:clamp(13px,4vw,33px);row-gap:clamp(8px,1.75dvh,18px);max-height:1120px}
  .notebook{display:contents}
  .notebook:before,.little-sketch{display:none}
  .board-heading{grid-row:1;grid-column:1/-1;display:flex;justify-content:space-between;gap:5px;border-block:1px dashed #cea977;padding:clamp(6px,1.2dvh,14px) 2px}
@@ -274,7 +264,7 @@ dialog[data-mode=levels]{width:min(620px,100% - 20px)}
  .challenge-row{padding:4px 1px;gap:5px;border:1px solid #ead4a9;margin-top:8px}
  #medals{font-size:16px;letter-spacing:0}
  .best-row{display:none}
- .control-section{grid-column:2;grid-row:3/5;align-self:center}
+
  .control-hint{display:none}
  .actions{grid-column:1;grid-row:4;gap:6px}
  .actions button{padding-inline:3px;font-size:13px;gap:3px}
@@ -304,7 +294,7 @@ dialog[data-mode=levels]{width:min(620px,100% - 20px)}
  .topbar h1:not(:lang(zh-CN)){font-size:16px}
  .actions button{flex-direction:column;font-size:12px;gap:1px}
  #medals{display:none}
- .dpad{gap:3px}
+
  .stats{padding:6px 0}
  .challenge-row{margin-top:4px}
  .desk{column-gap:10px;row-gap:7px}
@@ -312,7 +302,6 @@ dialog[data-mode=levels]{width:min(620px,100% - 20px)}
  .level-heading h2{font-size:16px}
 }
 @media(max-height:620px) and (min-width:741px), (min-width:501px) and (max-height:520px){
- :root{--key:clamp(36px,10dvh,46px)}
  .game-shell{width:100%;max-width:980px;min-height:310px;gap:4px;padding:max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
  .topbar h1{font-size:21px}
  .topbar{grid-template-columns:1fr auto 1fr;gap:4px}
@@ -333,11 +322,11 @@ dialog[data-mode=levels]{width:min(620px,100% - 20px)}
  .stats{padding:6px 0}
  .stat span,.challenge-row{font-size:12px}
  .stat strong{font-size:20px;margin:0}
- .control-section{grid-row:3;grid-column:2;align-self:center}
+
  .actions{grid-row:4;grid-column:2}
  .actions button{min-height:39px;font-size:13px;padding:3px}
  .actions svg{width:17px}
- .dpad{gap:4px}
+
  .challenge-row{margin-top:5px}
 }
 @media(min-width:501px) and (max-height:458px){
@@ -355,9 +344,9 @@ dialog[data-mode=levels]{width:min(620px,100% - 20px)}
  .board-caption{gap:4px}
  .board-caption p{font-size:11px}
  .board-caption:before,.board-caption:after{display:none}
- .control-section{padding-bottom:3px}
+
  .actions button{min-height:36px}
- .dpad{gap:3px}
+
  .chapter-tabs svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -31,7 +31,7 @@ async function main() {
     async function choose(index) { await c.click('#levels'); await c.click(`[data-tab="${Math.floor(index / 6)}"]`); await c.click(`[data-level="${index}"]`); }
     async function layout(label) {
       const r = await c.val(() => ({ width: innerWidth, height: innerHeight, sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight,
-        items: ['.back', '#board', '#hint', '#levels', '#status', '#undo', '#restart', '[data-direction="down"]'].map(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return { s, x: r.x, y: r.y, w: r.width, h: r.height }; }) }));
+        items: ['.back', '#board', '#hint', '#levels', '#status', '#undo', '#restart'].map(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return { s, x: r.x, y: r.y, w: r.width, h: r.height }; }) }));
       assert.ok(r.sw <= r.width + 1 && r.sh <= r.height + 1, label + ': overflow ' + JSON.stringify(r));
       for (const b of r.items) assert.ok(b.w > 0 && b.h > 0 && b.x >= -1 && b.y >= -1 && b.x + b.w <= r.width + 1 && b.y + b.h <= r.height + 1, label + ': clipped ' + JSON.stringify(b));
       const missing = await c.val(() => [...document.querySelectorAll('button')].filter(e => !e.hidden && e.getClientRects().length && !e.innerText.trim() && !e.getAttribute('aria-label')).map(e => e.id));
@@ -63,14 +63,22 @@ async function main() {
       await c.click('#close-dialog'); await c.key('z', 'KeyZ'); assert.equal(await c.val('document.querySelector("#board").dataset.won'), 'false');
     }
     result.checks.push('All 72 levels completed with actual keyboard events, best-push medals, completion dialog and undo after winning');
-    await choose(18); await c.tap('[data-direction="left"]'); await c.tap('[data-direction="down"]'); await c.tap('[data-direction="right"]');
+    await choose(18);
+    for (const [x,y] of [[1,2],[1,3],[2,3]]) {
+      const p = await c.val((x,y) => {
+        const pos = new DOMPoint(x*64+32,y*64+32).matrixTransform(document.querySelector('#board').getScreenCTM());
+        return { x:pos.x, y:pos.y };
+      }, x,y);
+      await c.call('Input.dispatchTouchEvent', { type:'touchStart',touchPoints:[p] });
+      await c.call('Input.dispatchTouchEvent', { type:'touchEnd',touchPoints:[] });
+    }
     assert.equal(await c.val('document.querySelector("#board").dataset.open'), 'true');
     await shot('gate-open');
     assert.equal(await c.val('getComputedStyle(document.querySelector("#board")).getPropertyValue("--gate-mark").trim()'), 'block');
     const before = await save(); await c.nav(url + '?lang=zh-CN'); assert.deepEqual(await save(), before);
     await c.click('#undo'); assert.equal(await c.val('document.querySelector("#board").dataset.open'), 'false');
     assert.equal(await c.val('getComputedStyle(document.querySelector("#board")).getPropertyValue("--gate-mark").trim()'), 'none');
-    result.checks.push('Touch direction buttons, bell activation, reload preservation, exact gate undo');
+    result.checks.push('Touch floor and adjacent crate, bell activation, reload preservation, exact gate undo');
     await choose(0); const p = await c.val(() => { const m = document.querySelector('#board').getScreenCTM(), p = new DOMPoint(2 * 64 + 32, 3 * 64 + 32).matrixTransform(m); return { x: p.x, y: p.y }; });
     await c.call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
     await c.call('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: p.x + 35, y: p.y }] });

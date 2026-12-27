@@ -52,10 +52,10 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
  await size(1280,720);
  await click('#dialog-body .dialog-actions .primary');let s=await saveState();assert.equal(s.turn,0);
  await key('g','KeyG');s=await saveState();assert.equal(s.turn,1);
- const dir=E.DIRS.find(([dx,dy])=>E.walkable(s,s.player.x+dx,s.player.y+dy));const expected=E.step(s,{type:'move',dx:dir[0],dy:dir[1]}).state;await click('[data-move="'+dir.join(',')+'"]');assert.deepEqual(await saveState(),expected);
+ const dir=E.DIRS.find(([dx,dy])=>E.walkable(s,s.player.x+dx,s.player.y+dy));const expected=E.step(s,{type:'move',dx:dir[0],dy:dir[1]}).state;await key(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][E.DIRS.indexOf(dir)]);assert.deepEqual(await saveState(),expected);
  await click('#help');const paused=(await saveState()).turn;await key('g','KeyG');assert.equal((await saveState()).turn,paused);await click('#dialog-close');
  const current=await saveState();await navigate(url);assert.equal(await evaluate('document.querySelector("#dialog-title").textContent'),'远征菜单');await click('#dialog-body .dialog-actions .primary');assert.deepEqual(await saveState(),current);
- // Real touch event on a direction control.
+ // Real touch event on the guard button.
  await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});const tr=await evaluate('(()=>{const r=document.querySelector("#guard").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[tr]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(50);assert.equal((await saveState()).turn,current.turn+1);
  // Traverse two actual generated floors through UI input, including combat,
  // collecting equipment, a camp decision and unlocking/using stairs.
@@ -69,11 +69,31 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
  assert.deepEqual(await saveState(),expected.state);
  }
  assert.equal((await saveState()).floor,3);assert.ok(played.has('move')&&played.has('sweep')&&played.has('descend')&&played.has('forge'));
- const layouts=[];for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){await evaluate('BooplandI18n.setLanguage('+JSON.stringify(lang)+',false)');for(const [w,h]of [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]]){await size(w,h);const layout=await evaluate(`(()=>{const els=[...document.querySelectorAll('.topbar,.status,.board-wrap,.controls,.dpad,.action-buttons')];return {width:innerWidth,height:innerHeight,scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,boxes:els.map(e=>{const r=e.getBoundingClientRect();return {name:e.className,x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};}),buttons:[...document.querySelectorAll('.controls button')].map(e=>({text:e.textContent,w:e.clientWidth,sw:e.scrollWidth,h:e.clientHeight,sh:e.scrollHeight})),untranslated:document.body.innerText.match(/dungeon\.[a-zA-Z]+|\{\w+\}/g),title:document.title,back:document.querySelector('.back').href};})()`);assert.ok(layout.scrollW<=w+1&&layout.scrollH<=h+1,lang+' '+w+'x'+h+' document overflow '+JSON.stringify(layout));for(const b of layout.boxes)assert.ok(b.x>=-1&&b.y>=-1&&b.right<=w+1&&b.bottom<=h+1,lang+' clipped '+JSON.stringify(b));for(const b of layout.buttons)assert.ok(b.sw<=b.w+2&&b.sh<=b.h+2,lang+' button overflow '+JSON.stringify(b));assert.equal(layout.untranslated,null);assert.ok(layout.back.includes('lang='+lang));layouts.push({lang,width:w,height:h,overflow:false});if(lang==='zh-CN'&&[[320,568],[568,320],[1280,720]].some(([x,y])=>x===w&&y===h))await screenshot('layout-'+w+'x'+h);}}
+ const layouts=[];for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){await evaluate('BooplandI18n.setLanguage('+JSON.stringify(lang)+',false)');for(const [w,h]of [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]]){await size(w,h);const layout=await evaluate(`(()=>{const els=[...document.querySelectorAll('.topbar,.status,.board-wrap,.controls,.action-buttons')];return {width:innerWidth,height:innerHeight,scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight,boxes:els.map(e=>{const r=e.getBoundingClientRect();return {name:e.className,x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};}),buttons:[...document.querySelectorAll('.controls button')].map(e=>({text:e.textContent,w:e.clientWidth,sw:e.scrollWidth,h:e.clientHeight,sh:e.scrollHeight})),untranslated:document.body.innerText.match(/dungeon\.[a-zA-Z]+|\{\w+\}/g),title:document.title,back:document.querySelector('.back').href};})()`);assert.ok(layout.scrollW<=w+1&&layout.scrollH<=h+1,lang+' '+w+'x'+h+' document overflow '+JSON.stringify(layout));for(const b of layout.boxes)assert.ok(b.x>=-1&&b.y>=-1&&b.right<=w+1&&b.bottom<=h+1,lang+' clipped '+JSON.stringify(b));for(const b of layout.buttons)assert.ok(b.sw<=b.w+2&&b.sh<=b.h+2,lang+' button overflow '+JSON.stringify(b));assert.equal(layout.untranslated,null);assert.ok(layout.back.includes('lang='+lang));layouts.push({lang,width:w,height:h,overflow:false});if(lang==='zh-CN'&&[[320,568],[568,320],[1280,720]].some(([x,y])=>x===w&&y===h))await screenshot('layout-'+w+'x'+h);}}
  await size(390,844);await evaluate('BooplandI18n.setLanguage("de",false)');await click('#help');await screenshot('help-de-390x844');assert.ok(await evaluate('document.querySelector("#dialog-body .dialog-scroll").scrollHeight > document.querySelector("#dialog-body .dialog-scroll").clientHeight'));await evaluate('document.querySelector("#dialog-body .dialog-scroll").scrollTop=1000');assert.ok(await evaluate('(()=>{const a=document.querySelector(".dialog-tools a"),r=a.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&a.href.includes("lang=de");})()'));await key('Escape','Escape');
  // Corrupt storage is ignored, then a new game remains playable.
  await injectSave('broken',url);assert.ok(await evaluate('document.querySelector(".storage-note").textContent.includes("损坏")'));await click('#dialog-body .dialog-actions .primary');assert.equal((await saveState()).turn,0);
  // Death and victory through genuine keyboard actions on valid saved fixtures.
+ // Selecting a nearby enemy must not spend a turn or prevent a melee attack.
+ for(const style of ['melee','bomb','unarmed']){
+   const initial=E.deserialize(terminalFixture(false));
+   initial.player.hp=80;
+   if(style==='unarmed')initial.player.bombs=0;
+   await injectSave(E.serialize(initial),url);
+   await click('#dialog-body .dialog-actions .primary');
+   const target=await evaluate('(()=>{const b=document.querySelector("#board").getBoundingClientRect(),rows=Math.max(6.3,Math.min(8.65,b.height/45));return {x:b.x+b.width/2+Math.min(88,b.width/8.45,b.height/rows),y:b.y+b.height/2};})()');
+   const tapEnemy=async()=>{
+     await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[target]});
+     await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   };
+   if(initial.player.bombs){
+     await tapEnemy();
+     assert.equal((await saveState()).turn,0);
+   }
+   if(style==='bomb')await click('#bomb');else await tapEnemy();
+   const action=style==='bomb'?{type:'bomb',target:'end'}:{type:'move',dx:1,dy:0};
+   assert.deepEqual(await saveState(),E.step(initial,action).state);
+ }
  for(const won of [false,true]){await injectSave(terminalFixture(won),url);await click('#dialog-body .dialog-actions .primary');await key(won?'ArrowRight':'g',won?'ArrowRight':'KeyG');assert.equal((await saveState()).status,won?'won':'lost');assert.ok(await evaluate('document.querySelector("dialog").open'));await evaluate('document.querySelector(".result-art").decode()');await screenshot(won?'victory':'defeat');await click('#dialog-body .dialog-actions .primary');await click('#dialog-body .dialog-actions .primary');assert.equal((await saveState()).turn,0);assert.equal((await saveState()).status,'playing');}
  // Deny all browser storage before the page loads: play must remain functional.
  const blocked=await call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("disabled","SecurityError")}});'});await navigate(url);assert.ok(await evaluate('document.querySelector(".storage-note").textContent.includes("不可用")'));await click('#dialog-body .dialog-actions .primary');await key('g','KeyG');assert.equal(await evaluate('document.querySelector("#turn").textContent'),'第 1 回合');await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:blocked.identifier});
@@ -87,7 +107,7 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
    const board=document.querySelector('#board'),ctx=board.getContext('2d');
    const draw=ctx.drawImage,request=window.requestAnimationFrame;
    let now=performance.now(),next,hero;
-   const right=document.querySelector('[data-move="1,0"]');
+   const move=key=>board.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}));
    const state=()=>DungeonEngine.deserialize(localStorage.getItem("boopland-dungeon-expedition-v1"));
    const frame=ms=>{now+=ms;const tick=next;next=null;tick?.(now);return hero};
    try{
@@ -100,13 +120,13 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
        }
        draw.call(this,image,sx,sy,...args);
      };
-     right.click();
+     move('ArrowRight');
      const start=hero,saved=state(),middle=frame(80),end=frame(160);
-     right.click();
+     move('ArrowRight');
      const pan=frame(80),settled=frame(160);
      document.querySelector('#overview').click();
      const mapStart=hero;
-     document.querySelector('[data-move="-1,0"]').click();
+     move('ArrowLeft');
      const mapMid=frame(80),mapEnd=frame(160);
      return {start,middle,end,pan,settled,mapStart,mapMid,mapEnd,turn:saved.turn,
        dx:saved.player.x-saved.map.entry%23,finalTurn:state().turn,resting:!next};

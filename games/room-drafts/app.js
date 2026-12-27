@@ -42,7 +42,6 @@
   }
   function render(){
     document.title=t('title');$('board').setAttribute('aria-label',t('title'));
-    document.querySelector('.directions').setAttribute('aria-label',roomName(state.map[state.pos].type));
     progress();
     const focused=document.activeElement?.dataset.cell;
     let board=plan();
@@ -65,10 +64,6 @@
     $('inspect').innerHTML=picture(isPuzzle?r.type:'journal')+esc(t(isPuzzle?'puzzle':'notebook'));$('inspect').onclick=()=>show(isPuzzle?'puzzle':'notebook');
     $('inspect').hidden=!!state.pending;
     $('resume-draft').hidden=!state.pending;
-    for(const b of document.querySelectorAll('[data-dir]')){
-      const d=Number(b.dataset.dir),to=E.neighbor(state.pos,d);b.disabled=state.status!=='playing'||!!state.pending||!(r.mask&(1<<d));
-      b.classList.toggle('draft-door',!state.map[to]);b.classList.toggle('gate-door',to===E.GOAL);b.title=t('door'+['N','E','S','W'][d]);
-    }
     $('message').textContent=lastMessage||t(state.pending?'draftShort':E.gateReady(state)?'ready':'inspect');
     $('save-status').textContent=t(saveBlocked?'saveBlocked':recovered?'saveRecovered':'saveOK');
     $('save-status').classList.toggle('warning',saveBlocked||recovered);
@@ -106,7 +101,6 @@
   }
   $('board').addEventListener('click',e=>{const g=e.target.closest('[data-cell]');if(g)tapCell(g.dataset.cell);});
   $('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-cell]');if(g){e.preventDefault();tapCell(g.dataset.cell);}}});
-  for(const b of document.querySelectorAll('[data-dir]'))b.onclick=()=>dispatch({type:'door',dir:Number(b.dataset.dir)});
   $('book').onclick=()=>show('notebook');$('help').onclick=()=>show('help');$('restart').onclick=()=>show('restart');$('resume-draft').onclick=()=>show('draft');
   function noteHtml(id){const found=state.notes.includes(id);return `<div class="note ${found?'':'missing'}">${picture(id)}<b>${esc(roomName(id))}</b><p>${esc(t(found?'note_'+id:'missingNote'))}</p></div>`;}
   function close(){if($('modal').open)$('modal').close();modalType=null;lastFocus?.focus?.();}

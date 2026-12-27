@@ -58,6 +58,19 @@ async function main(){
    await c.click('#undo');assert.equal((await snapshot()).actions.length,before.actions.length-1);
   }
   report.checks.push('Early home visit remains playable; a live no-route state gives an honest undo suggestion; portal cycles are separately covered by the exhaustive rule oracle');
+  // At the cave fork in garden 71, going up and going right both lead to square 36.
+  await choose(70);await reset();
+  for(const key of ['ArrowDown','ArrowRight','ArrowDown'])await c.key(key);
+  assert.equal((await snapshot()).p,43);
+  for(const d of [0,1]){
+   await c.tap('#endpoints [data-dir="'+d+'"]');
+   const s=await snapshot();
+   assert.equal(s.actions.at(-1),d);
+   assert.equal(s.p,36);
+   await c.tap('#undo');
+   assert.equal((await snapshot()).p,43);
+  }
+  report.checks.push('Touch can choose either route when two cave paths share a landing');
   await choose(59);await reset();await c.size(1280,720);await finish(59,'keyboard');await c.click('#view-board');await shot('desktop-caves-lit');
   await choose(71);await reset();await finish(71,'keyboard');await shot('final-garden-win');await c.click('#view-board');await c.click('#undo');await shot('desktop-final-garden');
   report.checks.push('Cave garden and last combined garden completed through real keyboard input');
@@ -82,7 +95,10 @@ async function main(){
   const deny=await c.call('Page.addScriptToEvaluateOnNewDocument',{source:"Storage.prototype.getItem=function(){throw new DOMException('blocked','SecurityError')};Storage.prototype.setItem=function(){throw new DOMException('blocked','SecurityError')};"});await c.nav(file+'?lang=en');await c.key('ArrowUp');assert.equal((await snapshot()).actions.length,1);assert.ok((await c.val('document.querySelector("#save-note").innerText')).includes('unavailable'));await layout('storage denied small');await c.call('Page.removeScriptToEvaluateOnNewDocument',{identifier:deny.identifier});report.checks.push('Malformed JSON, invalid move history and denied localStorage degrade to playable sessions');
   // Own ephemeral HTTP port, mounted at a non-root prefix.
   const repo=path.resolve(root,'../..');server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local');if(!u.pathname.startsWith('/winter-preview/')){res.writeHead(404);return res.end();}const p=path.resolve(repo,decodeURIComponent(u.pathname.slice(16)));if(!p.startsWith(repo+path.sep)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml'})[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/winter-preview/';
-  await c.nav(base+'games/snowlight-slide/index.html?lang=fr');await c.key('ArrowUp');assert.equal((await snapshot()).actions.length,1);await c.click('.back');assert.ok((await c.val('location.href')).endsWith('/winter-preview/games.html?lang=fr'));await c.nav(base+'games/snowlight-slide/index.html?lang=fr');assert.equal((await snapshot()).actions.length,1);report.checks.push('HTTP under /winter-preview/: real input, lobby return with language, and resume');
+  await c.nav(base+'games/snowlight-slide/index.html?lang=fr');await c.key('ArrowUp');assert.equal((await snapshot()).actions.length,1);await c.click('.back');
+  const atLobby=()=>c.val(()=>location.pathname==='/winter-preview/games.html'&&new URLSearchParams(location.search).get('lang')==='fr');
+  for(let i=0;i<100&&!await atLobby();i++)await sleep(30);
+  assert.ok(await atLobby());await c.nav(base+'games/snowlight-slide/index.html?lang=fr');assert.equal((await snapshot()).actions.length,1);report.checks.push('HTTP under /winter-preview/: real input, lobby return with language, and resume');
   // Continuous gameplay: full campaign via input, openly marked as automated routes.
   if(!process.argv.includes('--quick')){await c.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await c.size(1280,720);for(let i=0;i<72;i++){await choose(i);await reset();await finish(i,'keyboard');}report.checks.push('All 72 campaign gardens completed via real browser keyboard events using independently computed routes');await shot('all-gardens-complete');}
   report.errors=c.events.filter(e=>e.method==='Runtime.exceptionThrown'||e.method==='Network.loadingFailed'&&!e.params.canceled).map(e=>e.params.exceptionDetails?.exception?.description||e.params.errorText);assert.deepEqual(report.errors,[]);report.elapsedSeconds=Math.round((Date.now()-started)/1000);fs.writeFileSync(path.join(evidence,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({browser:report.browser,checks:report.checks,routes:report.routes.length,layouts:report.layouts.length,seconds:report.elapsedSeconds,errors:report.errors},null,2));

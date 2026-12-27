@@ -158,18 +158,7 @@ h1, .intro h2 { font: 600 26px/1.2 "Boopland Titles",Georgia,serif }
 .controls { min-width: 0 }
 #live { text-align: center; font-size: 13px; color: #68543d; padding: 0 3px 6px; min-height: 24px; font-variant-numeric: tabular-nums }
 .control-row { display: flex; gap: clamp(12px,3vw,44px); align-items: center; justify-content: center }
-.dpad { flex: none; display: grid; grid-template-columns: repeat(3,46px); gap: 4px }
-.dpad button {
-  padding: 0; display: grid; place-items: center;
-  background: var(--grain),radial-gradient(closest-side,#faf8df90,transparent),#dce4c6;
-  border-color: #8f9b74; border-radius: 13px 10px 14px 11px;
-}
-.dpad button canvas { width: 29px; height: 29px }
-.left canvas { transform: rotate(-90deg) }
-.right canvas { transform: rotate(90deg) }
-.down canvas { transform: rotate(180deg) }
-.up { grid-column: 2 }
-.left { grid-column: 1 }
+
 .action-buttons { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; width: min(700px,73vw) }
 .action-buttons button { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600; line-height: 1.2; padding: 7px 3px; overflow-wrap: anywhere }
 .action-buttons canvas { width: 36px; height: 36px }
@@ -289,7 +278,7 @@ select { width: 100%; height: 44px; cursor: pointer; font-weight: 500 }
   .threat { gap: 4px }
   .board-foot { min-height: 30px }
   .control-row { gap: 8px }
-  .dpad { grid-template-columns: repeat(3,44px); gap: 2px }
+
   .action-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px }
   .action-buttons button { display: grid; grid-template-columns: auto minmax(0,auto); align-content: center; justify-items: center; padding: 3px; gap: 1px 4px; font-size: 11px }
   .action-buttons small { font-size: 10px }
@@ -366,7 +355,7 @@ select { width: 100%; height: 44px; cursor: pointer; font-weight: 500 }
   .health-text { font-size: 10px }
   .controls { grid-column: 2; grid-row: 3 }
   .control-row { flex-direction: column; gap: 6px }
-  .dpad { grid-template-columns: repeat(3,44px); gap: 3px }
+
   .action-buttons { grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 4px }
   .action-buttons button, .action-buttons .interact { font-size: 11px; display: flex; padding: 3px }
   .action-buttons .interact { grid-column: span 2 }

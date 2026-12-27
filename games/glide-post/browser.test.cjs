@@ -22,15 +22,15 @@ async function main(){
   async function choose(index){await c.click('#journey');await c.click('[data-level="'+index+'"]');assert.equal((await save()).state.id,'c:'+index);}
   async function finish(index,touch=false){
    const state=(await save()).state,solution=E.search(L[index],state.positions).route;
-   for(const m of solution){if(touch){await c.tap('[data-select="'+m.who+'"]');await c.tap('[data-dir="'+m.dir+'"]');}else{await c.key(String(m.who+1),'Digit'+(m.who+1));await c.key(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][m.dir],['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][m.dir]);}}
+   for(const m of solution){if(touch){await c.tap('[data-select="'+m.who+'"]');await c.tap('[data-land="'+m.dir+'"]');}else{await c.key(String(m.who+1),'Digit'+(m.who+1));await c.key(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][m.dir],['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][m.dir]);}}
    await sleep(280);assert.equal(await c.val('document.querySelector("#dialog").open'),true);assert.ok(E.solved(L[index],(await save()).state.positions));
   }
   await c.size(1280,720);await c.nav(url+'?lang=zh-CN');await shot('desktop-start');await c.click('#begin');
   await c.key('ArrowRight','ArrowRight');assert.equal((await save()).state.moves,1);await c.key('z','KeyZ');assert.equal((await save()).state.moves,0);
   await c.key('ArrowLeft','ArrowLeft');assert.equal((await save()).state.moves,0);await finish(0);assert.equal((await save()).records['c:0'].stars,3);await shot('desktop-win');await c.click('#next');assert.equal((await save()).state.id,'c:1');
   result.checks.push('First-use rules, actual keyboard movement, blocked move, undo, perfect finish and next level');
-  await choose(20);await c.click('#hint');await sleep(120);assert.equal((await save()).state.hints,1);assert.equal((await save()).state.moves,0);const m=E.search(L[20]).route[0];await c.click('[data-dir="'+m.dir+'"]');assert.equal((await save()).state.moves,1);await c.click('#undo');assert.equal((await save()).state.hints,1);
-  await c.click('[data-dir="'+m.dir+'"]');const before=(await save()).state;await c.nav(url+'?lang=zh-CN');assert.deepEqual((await save()).state,before);await c.click('#undo');assert.equal((await save()).state.moves,0);
+  await choose(20);await c.click('#hint');await sleep(120);assert.equal((await save()).state.hints,1);assert.equal((await save()).state.moves,0);const m=E.search(L[20]).route[0];await c.click('[data-land="'+m.dir+'"]');assert.equal((await save()).state.moves,1);await c.click('#undo');assert.equal((await save()).state.hints,1);
+  await c.click('[data-land="'+m.dir+'"]');const before=(await save()).state;await c.nav(url+'?lang=zh-CN');assert.deepEqual((await save()).state,before);await c.click('#undo');assert.equal((await save()).state.moves,0);
   await c.click('#restart');await c.click('#cancel');assert.equal((await save()).state.hints,1);await c.click('#restart');await c.click('#confirm');assert.equal((await save()).state.hints,0);
   result.checks.push('Hint is advisory; undo does not refund hints; file reload restores positions/history; restart confirm/cancel');
   await c.size(390,844);await choose(24);await shot('phone-game');
@@ -73,16 +73,21 @@ async function main(){
    const cover = document.querySelector(selector + ' .cover img');
    await cover.decode();
   }, card);
-  assert.equal(await c.val('document.querySelectorAll(".game-card").length'),1);
+  assert.equal(await c.val(selector=>document.querySelectorAll(selector).length,card),1);
   await shot('lobby-desktop');
   await c.size(390,844);
   await shot('lobby-phone');
   await c.click(card);
-  for(let i=0;i<100 && !await c.val('!!document.querySelector("#board")');i++) await sleep(30);
+  const gameReady=()=>c.val(()=>!!document.querySelector('.game-player iframe:not([aria-hidden])')?.contentDocument?.querySelector('#board'));
+  for(let i=0;i<150&&!await gameReady();i++)await sleep(30);
+  assert.ok(await gameReady());
   assert.ok((await c.val('location.href')).includes('/glide-post/index.html?lang=zh-CN'));
-  await c.click('#help');
-  await c.val('document.querySelector(".welcome-art").decode()');
-  await c.click('#close');
+  await c.val(async ()=>{
+    const game=document.querySelector('.game-player iframe').contentDocument;
+    game.querySelector('#help').click();
+    await game.querySelector('.welcome-art').decode();
+    game.querySelector('#close').click();
+  });
   assert.equal((await save()).state.moves,1);
   result.checks.push('Search finds the illustrated card; its cover decodes, and the card reopens the saved route and rules artwork');
   result.errors=c.errors();assert.deepEqual(result.errors,[]);result.elapsedSeconds=Math.round((Date.now()-started)/1000);fs.writeFileSync(path.join(output,'browser-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({browser:result.browser,checks:result.checks,viewports:result.viewports.length,elapsedSeconds:result.elapsedSeconds,errors:result.errors},null,2));

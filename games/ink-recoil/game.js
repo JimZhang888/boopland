@@ -6,7 +6,6 @@
   const key = 'boopland-ink-recoil-v1';
   const dialog = document.querySelector('dialog'), sheet = $('sheet');
   const canvas = $('board'), ctx = canvas.getContext('2d'), atlas = $('atlas');
-  const arrows = [...document.querySelectorAll('[data-dir]')];
   const marks = ['↑','→','↓','←'];
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   let storage,sessionOnly=false;
@@ -122,16 +121,12 @@
     $('ink').textContent=s.ink;
     $('remaining').textContent=inkLeft();
     $('undo').disabled=!path.length;
-    const d = aim(), suggested = hint ?? guide();
+    const d = aim();
     const forecast=d!=null && (press || hint!=null || hover!=null) ? move(map,s,d) : null;
     document.querySelector('.stats').classList.toggle('aiming',!!forecast);
     if(forecast)$('ink').textContent=s.ink+' → '+forecast.next.ink;
     $('ink').className=forecast?.eat?'gain':forecast && !forecast.next.ink && InkLogic.result(map,forecast.next)!=='win'?'low':'';
     $('undo').classList.toggle('needed',warning>0);
-    arrows.forEach((el,i)=>{
-      el.classList.toggle('aim',d===i && (press!=null||hover===i));
-      el.classList.toggle('suggest',d===i && suggested===i);
-    });
     let notice = $('notice'), note = '', icon = '', style = '';
     if (anim) {
       if (anim.eat) { icon='fruit'; note=t('refill'); style='good'; }
@@ -526,38 +521,36 @@
     const j=Math.floor((y-r.top)*(map.n+.26)/r.height-.13);
     if(i<0||j<0||i>=map.n||j>=map.n)return null;
     const dx=i-s.p%map.n, dy=j-Math.floor(s.p/map.n);
+    // The outer part of the octopus tile also aims outwards at a board edge.
+    if(!dx&&!dy){
+      const u=(x-r.left)*(map.n+.26)/r.width-.63-i;
+      const v=(y-r.top)*(map.n+.26)/r.height-.63-j;
+      return Math.max(Math.abs(u),Math.abs(v))>.2?direction(u,v):null;
+    }
     return Boolean(dx)!==Boolean(dy)?direction(dx,dy):null;
   }
   function track(e) {
     if (press?.source!==e.pointerId)return;
-    if(press.el===canvas){
-      const dx=e.clientX-press.x,dy=e.clientY-press.y;
-      if(Math.hypot(dx,dy)>18)press.swiped=true;
-      aimAt(press.swiped?(Math.hypot(dx,dy)>14?direction(dx,dy):null):press.start);
-    } else {
-      const r=press.el.getBoundingClientRect();
-      aimAt(e.clientX<r.left-5||e.clientX>r.right+5||e.clientY<r.top-5||e.clientY>r.bottom+5?null:press.start);
-    }
+    const dx=e.clientX-press.x,dy=e.clientY-press.y;
+    if(Math.hypot(dx,dy)>18)press.swiped=true;
+    aimAt(press.swiped?(Math.hypot(dx,dy)>14?direction(dx,dy):null):press.start);
   }
-  for(const el of [canvas,...arrows]) {
-    el.oncontextmenu=e=>e.preventDefault();
-    el.addEventListener('pointerdown',e=>{
-      if(e.button!==0 || !e.isPrimary)return;
-      e.preventDefault();
-      const d=el===canvas?fromCell(e.clientX,e.clientY):Number(el.dataset.dir);
-      if(begin(e.pointerId,d,{x:e.clientX,y:e.clientY,el,start:d}))el.setPointerCapture(e.pointerId);
-    });
-    el.addEventListener('pointermove',e=>{
-      if(press) {track(e);return}
-      if(e.pointerType!=='mouse'||anim||menu||!ready)return;
-      const d=el===canvas?fromCell(e.clientX,e.clientY):Number(el.dataset.dir);
-      if(d!==hover){hover=d;update()}
-    });
-    el.onpointerleave=()=>{if(!press && hover!=null){hover=null;update()}};
-    el.onpointerup=e=>{track(e);end(e.pointerId,true)};
-    el.onpointercancel=el.onlostpointercapture=e=>end(e.pointerId,false);
-    if(el!==canvas)el.onclick=e=>{if(e.detail===0&&!press)shoot(+el.dataset.dir)};
-  }
+  canvas.oncontextmenu=e=>e.preventDefault();
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.button!==0 || !e.isPrimary)return;
+    e.preventDefault();
+    const d=fromCell(e.clientX,e.clientY);
+    if(begin(e.pointerId,d,{x:e.clientX,y:e.clientY,start:d}))canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(press) {track(e);return}
+    if(e.pointerType!=='mouse'||anim||menu||!ready)return;
+    const d=fromCell(e.clientX,e.clientY);
+    if(d!==hover){hover=d;update()}
+  });
+  canvas.onpointerleave=()=>{if(!press && hover!=null){hover=null;update()}};
+  canvas.onpointerup=e=>{track(e);end(e.pointerId,true)};
+  canvas.onpointercancel=canvas.onlostpointercapture=e=>end(e.pointerId,false);
   window.addEventListener('pointerdown',()=>{padUsed=false;sheet.querySelector('.pick')?.classList.remove('pick')},true);
   const dirKeys=[['ArrowUp','KeyW'],['ArrowRight','KeyD'],['ArrowDown','KeyS'],['ArrowLeft','KeyA']];
   window.addEventListener('keydown',e=>{

@@ -11,7 +11,7 @@
   --paper: #fffaf0;
   --sage: #4f7164;
   --display: KaiTi, STKaiti, "Kaiti SC", Georgia, serif;
-  --pad: 52px;
+
   --gap: 6px;
   font: 15px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
@@ -172,24 +172,7 @@ h1 { font: 500 clamp(25px,3.8vh,36px)/1.2 Georgia, var(--display); text-align: c
 #seeds { color: #975a25 }
 #status { min-height: 2.8em; line-height: 1.4; display: grid; place-items: center; text-align: center; text-wrap: balance }
 #status[data-message="hintLine"], #status[data-message="goHome"], #status[data-message="homeEarly"] { color: #a15223 }
-.direction-pad {
-  display: grid;
-  justify-content: center;
-  grid-template: repeat(3,var(--pad)) / repeat(3,var(--pad));
-  gap: var(--gap);
-}
-.direction-pad button { background-color: #dbeae6; border-color: #96afa9; color: #305b5d; border-radius: 15px 18px 14px 17px; padding: 0; box-shadow: 0 3px 0 #adbfba }
-.direction-pad button:disabled { background-color: #eff1e9; color: #68817f }
-.direction-pad .icon { width: 56%; height: 56%; stroke-width: 2.5 }
-.direction-pad [data-dir="0"] { grid-area: 1/2 }
-.direction-pad [data-dir="0"] svg { transform: rotate(-90deg) }
-.direction-pad [data-dir="3"] { grid-area: 2/1 }
-.direction-pad [data-dir="3"] svg { transform: rotate(180deg) }
-.direction-pad [data-dir="1"] { grid-area: 2/3 }
-.direction-pad [data-dir="2"] { grid-area: 3/2 }
-.direction-pad [data-dir="2"] svg { transform: rotate(90deg) }
-.pad-center { grid-area: 2/2; display: grid; place-items: center; color: #94b3ba }
-.pad-center .icon { width: 66%; height: 66%; stroke-width: 1.7 }
+
 .actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px }
 .actions button { flex-direction: column; padding: 7px 2px; font-size: 13px; gap: 3px; overflow-wrap: anywhere }
 #hint { background-color: #fff0cb; border-color: #d9ba80; color: #83521e }
@@ -247,7 +230,7 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
   .shell { padding-inline: max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right)) }
 }
 @media (max-height: 720px) {
-  :root { --pad: 46px; --gap: 5px }
+  :root { --gap: 5px }
   .tools { padding-block: 13px; gap: 7px }
   .meters { padding-block: 8px }
   .vignette { height: 12vh }
@@ -261,7 +244,7 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
 }
 /* Portrait: the chapter is above the ice and the controls share one row below it. */
 @media (max-width:500px), (max-width:700px) and (min-height:551px), (max-width:940px) and (max-aspect-ratio: 1/1) and (min-height:701px) {
-  :root { --pad: clamp(44px,12vw,56px); --gap: 5px }
+  :root { --gap: 5px }
   body { background-size: auto 100%; background-position: 12% bottom }
   .shell { gap: 5px; padding-inline: max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right)) }
   .workspace {
@@ -293,11 +276,11 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
   #journey { font-size: 13px; padding: 3px 11px }
   #chapter-name, :lang(zh) #chapter-name { font-size: 19px }
   #status { grid-row: 3; padding: 0 6px; font-size: 15px; min-height: 2.8em }
-  .direction-pad { grid-area: 4/2/6/3; padding-right: 12px }
-  .meters { grid-area: 4/1; margin-left: 12px; padding: 8px 0 }
+
+  .meters { grid-area: 4/1/auto/-1; margin-inline: 12px; padding: 8px 0 }
   .meters strong { font-size: 22px }
   .meters span { font-size: 12px }
-  .actions { grid-area: 5/1; margin-left: 12px; gap: 5px }
+  .actions { grid-area: 5/1/auto/-1; margin-inline: 12px; gap: 5px }
   .actions button { font-size: 12px; min-height: 54px; padding: 4px 1px }
   .input-note { grid-row: 6; margin: 5px 0 3px }
   .save-note { grid-column: 1/-1; background: #fff9ed; border-radius: 8px; font-size: 11px }
@@ -314,7 +297,7 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
 }
 @media (max-width: 365px), (max-height:700px) and (max-width:700px) {
   .workspace { gap: 3px 6px }
-  .direction-pad { padding-right: 6px }
+
   .actions, .meters { margin-left: 6px }
   .meters strong { font-size: 18px }
   .meters span, .actions button { font-size: 10px }
@@ -328,7 +311,7 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
 }
 /* Short landscape windows keep the journal and arrows beside the board. */
 @media (max-height: 550px) and (min-width: 501px) {
-  :root { --pad: 44px; --gap: 4px }
+  :root { --gap: 4px }
   .shell { padding: max(3px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); gap: 2px }
   h1, :lang(zh) h1 { font-size: 22px }
   .workspace { grid-template-columns: minmax(0,calc(100vh - 55px)) clamp(260px,40vw,350px); gap: 8px }
@@ -336,12 +319,12 @@ button.primary:enabled:hover, .chapter-tabs .active:enabled:hover { background-c
   .page-caption { grid-area: 1/1/2/3; padding: 0 }
   #journey { font-size: 12px; padding: 0 7px }
   #chapter-name, :lang(zh) #chapter-name { font-size: 16px }
-  .meters { grid-area: 2/1; align-self: end; margin: 0; padding: 5px 0; grid-template-columns: 1fr }
+  .meters { grid-area: 2/1/auto/-1; align-self: end; margin: 0; padding: 5px 0; grid-template-columns: 1fr }
   .meters > div { display: flex; gap: 4px; align-items: center; justify-content: space-between; border: 0 }
   .meters span { font-size: 10px }
   .meters strong { font-size: 16px; line-height: 1.35 }
-  #status { grid-area: 3/1; font-size: 11px; line-height: 1.25; align-self: start; padding: 0 }
-  .direction-pad { grid-area: 2/2/4/3; padding: 0; align-self: center }
+  #status { grid-area: 3/1/auto/-1; font-size: 11px; line-height: 1.25; align-self: start; padding: 0 }
+
   .actions { grid-area: 4/1/5/3; margin: 0; gap: 5px }
   .actions button { min-height: 44px; font-size: 11px; flex-direction: row; padding: 2px }
   .actions .icon { width: 18px; height: 18px; flex: none }

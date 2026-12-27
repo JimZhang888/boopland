@@ -138,7 +138,7 @@ const PrintScene = (() => {
   function pointer(g,t,dir,match=false){
     const p=placed(t);
     g.save();g.translate(...p);g.rotate(arrows[dir]);
-    g.translate(.34,0);g.scale(.01,.01);
+    g.translate(.28,-.17);g.scale(.01,.01);
     oval(g,0,0,14,14,match?'#638156':'#c67a1f','#fffdef',2.3);
     path(g,'M-4 -7L4 0L-4 7',null,'#fffdf0',3.8);g.restore();
   }
@@ -225,14 +225,23 @@ const PrintScene = (() => {
         cube(g,t,source,fx?.dir||0,0,spin,squash,ghost,wobble);
         if(impact<425)burst(g,t,impact/425,s.ink,s.done!==fx.from.done);
       }
-      if(hint>=0)pointer(g,t.adj[hint],hint);
-      else if(!rolling&&!spinning&&!ghost){
+      // Show the face that will land on each reachable tile, next to its target.
+      if(!rolling&&!spinning&&!ghost){
         t.adj.forEach((to,d)=>{
-          if(to?.flag && !(s.done&to.flag) && to.ink===s.ink && to.face===Press.faces[s.r][d]){
+          if(!to || (to.bridge&s.lost))return;
+          const [x,y]=placed(to), a=arrows[d], face=Press.faces[s.r][d];
+          g.save();
+          g.translate(x+.33*Math.cos(a)-.17*Math.sin(a),y+.33*Math.sin(a)+.17*Math.cos(a));
+          oval(g,0,0,.185,.185,'#fffaf0',hint===d?'#c67a1f':'#947653',.018);
+          g.scale(.0039,.0039);
+          PrintArt.glyph(g,face,PrintArt.ink[s.ink],'#fff9e9');
+          g.restore();
+          if(hint<0 && to.flag && !(s.done&to.flag) && to.ink===s.ink && to.face===face){
             pointer(g,to,d,true);
           }
         });
       }
+      if(hint>=0)pointer(g,t.adj[hint],hint);
     }
     return {fit,paint,hit,direction};
   }
