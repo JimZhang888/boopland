@@ -664,7 +664,7 @@ BooplandI18n.register('tree-train', {
     "hold": "Her vagon bir boşluk alır. Bir halka tüm tren ayrılana kadar kilitlenmiş kalır. Çıkmak için geri al.",
     "orders": "A + dur bir araba ekler. 1'e göndermeden önce +1'i ziyaret et. Duruşunu bulmak için bir emre dokun.",
     "camera": "Yörüngeye çek ve eğit. Merkezi boş boşlukta tuşla. Görünüm motoru hareket halindeyken takip eder.",
-    "keys": "← → Sıra · Seç · Uzay Geç · Q E Yörüngesi · Geri Al · H İpucu · R Tekrar Dene",
+    "keys": "← → halkayı çevir · ↑ ↓ halka seç · Boşluk yola çık · Q E bakış açısı · Z geri al · H ipucu · R yeniden başla",
     "tailNext": "{r} {dest} · {n} boşluk. Kuyruk, {tail}'yi kilitleyecek.",
     "rescue": "Yeniden yönlendir",
     "perfect": "20 rotada üç yıldız! Her yolculuk mümkün olan en az hareketle yapılıyordu."
@@ -865,7 +865,7 @@ BooplandI18n.register('tree-train', {
     "hold": "Каждый вагон занимает одно место. Кольцо остается заблокированным до тех пор, пока не уйдет весь поезд. Отменить, чтобы выйти из затора.",
     "orders": "+ Стоп добавляет автомобиль. Посетите +1 перед доставкой 1. Нажмите на заказ, чтобы найти его стоп.",
     "camera": "Перетащите на орбиту и наклоните. Нажмите на пустом месте в центре. Вид следует за двигателем при отъезде.",
-    "keys": "← → Ход · ↑ ↓ Выбрать · Космический Го · Орбита Q E · Z Отмена · H Подсказка · Повторите",
+    "keys": "← → вращать · ↑ ↓ выбор кольца · Пробел пуск · Q E ракурс · Z отмена · H подсказка · R заново",
     "tailNext": "{r} {dest} · {n} места. Хвост заблокирует {tail} следующий.",
     "rescue": "Перенаправление",
     "perfect": "Три звезды на всех 20 маршрутах! Каждая поездка требовала как можно меньше ходов."

@@ -283,7 +283,7 @@ const messages = {
     "scores": "Punti del tesoro",
     "pot": "In gioco",
     "saved": "Banca",
-    "left": "Carte a sinistra",
+    "left": "Carte rimaste",
     "risk": "Busto alla prossima estrazione",
     "coin": "Moneta",
     "vase": "Vaso",

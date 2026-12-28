@@ -493,7 +493,7 @@
     "guide1": "Kanıtları incele ve her blokta kesilmiş olan şekilleri ara. Daha yakından bakmak için kanıtlara dokun.",
     "guide2": "Bir blok ve mürekkep seç. Yazılarınızı çekin, oklarla itmeye çalışın ve iki haç çifti bir araya gelinceye kadar eğri oklarla dönün.",
     "guide3": "Basın bastır. Daha sonraki mürekkep önceki mürekkebi örter. Her bloku bir kez kullanarak editöre puan ver. Geri al, son baskıya geri dön.",
-    "keys": "Klavye: hareket etmek için ok tuşları, dönmek için Q / E, yazmak için Uzay tuşu ve geri alma için Z tuşu.",
+    "keys": "Oklarla hareket et, Q / E ile döndür, Boşluk ile baskı yap, Z ile geri al.",
     "best": "En iyi {n}/100",
     "noBest": "Basılmamış",
     "blockLabel": "Blok {letter}",

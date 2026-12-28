@@ -1125,7 +1125,7 @@ BooplandI18n.register('beaver-locks', {
     "eco": "Eco",
     "red": "Barca rossa a vela",
     "blue": "La barca blu",
-    "savedWater": "Acqua a sinistra",
+    "savedWater": "Gocce rimaste",
     "saving": "Risparmia acqua prima di tutto. La stella indica la migliore riserva.",
     "berth": "Livello abbinato! Toccare un dock con una freccia per entrare o uscire.",
     "level": "Livelli d'acqua uguali. Toccare una freccia laterale per navigare.",

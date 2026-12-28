@@ -54,7 +54,7 @@
       "placed": "{item} là nhà của chúng ta.",
       "invalid": "Không hoàn toàn! Thử một điểm khác hoặc quay lại.",
       "rotated": "Một vòng xoay nhỏ, một khả năng mới.",
-      "removed": "{item} is back on the list.",
+      "removed": "Đã đưa {item} trở lại danh sách.",
       "undone": "Lùi lại một bước. Cứ tự nhiên.",
       "cleared": "Một khởi đầu mới. Undo sẽ mang lại mọi thứ trở lại.",
       "ready": "Đúng rồi! Cởi áo ra và ra ngoài.",

@@ -43,7 +43,7 @@ const lines = {
     "Пекарня|Морячок|Морковь|Снежный день|Рамэн-бар|Лагерный костёр|Коралловый риф|Полёт на воздушном шаре|Лилия пруд|Местный поезд|Лесная должность|Магазин пряжи|Авиапочта|Звёздные смотры|Пикник|Время ванны|Художественная студия|Лунная ходьба"
   ],
  "it": [
-    "Trova le differenze|Album|Ingrandisci|Aiuto|Cambia set|Avanti|Chiudi|La prima foto|Seconda foto|Toccare le {n} differenze in entrambe le immagini|Guarda dentro l'anello tratteggiato|Guarda un po' più da vicino qui|Trascinare per spostare entrambe le immagini|{n} a sinistra|Anche qui! Prova un altro posto|Li ho trovati tutti!|★ perfetto round!|Album completo!|★ Trova tutti senza suggerimenti o errori per guadagnare una stella d'oro.|Toccare lo stesso punto nell'altra immagine|Confronta e toccare una differenza in entrambi",
+    "Trova le differenze|Album|Ingrandisci|Aiuto|Cambia set|Avanti|Chiudi|La prima foto|Seconda foto|Toccare le {n} differenze in entrambe le immagini|Guarda dentro l'anello tratteggiato|Guarda un po' più da vicino qui|Trascinare per spostare entrambe le immagini|Ne restano {n}|Anche qui! Prova un altro posto|Li ho trovati tutti!|★ perfetto round!|Album completo!|★ Trova tutti senza suggerimenti o errori per guadagnare una stella d'oro.|Toccare lo stesso punto nell'altra immagine|Confronta e toccare una differenza in entrambi",
     "Il panificio|Piccolo marinaio|Carote|Giornata di neve|Il Ramen bar|Fuoco da campo|Barriera corallina|Giro in mongolfiera|Laghi di fiume|Treno locale|Posta forestale|Negozio di filati|Posta aerea|Notte delle stelle|Picnic|Tempo di bagno|Studio d'arte|Passeggiata sulla Luna"
   ]
 };

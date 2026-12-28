@@ -1100,7 +1100,7 @@ BooplandI18n.register('woodland-shutter', {
     "act5": "Tepe tepe asılı",
     "helpStep0": "Hareketli dallara, düşen yapraklara ve izlere dikkat et. Her kuş özel hareketi öncesinde durur. Bir tane kaçırsan geri döner.",
     "helpStep1": "Kuşu çerçevelemek için tıklayınız, dokununuz veya çekiniz. Çerçeve bıraktığında durur. İyi ayarlamalar için ok tuşlarını kullanın.",
-    "helpStep2": "Kuşu çerçeveye al ve Focus'a dokun veya F'ye bas. Kesin bir kez, Shutter veya Uzay ile hareketi yakalayın.",
+    "helpStep2": "Kuşu çerçeveye al. Odaklan düğmesine veya F tuşuna bas. Netleşince hareket anında deklanşöre ya da Boşluk tuşuna bas.",
     "helpStep3": "Her çıkışta altı kare. Çerçeveleme ve keskinlik her biri 40 puan, aksiyon ise 20 puan kazanıyor. Yapraklar puanı düşürür. 40 puan değerindeki bir fotoğraf kuşu günlüğüne ekler.",
     "departed": "Kuş uçtu. Bir sonraki işarete dikkat et.",
     "site0": "Linqiuchina. kgm",

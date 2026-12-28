@@ -903,7 +903,7 @@ BooplandI18n.register('gridFleet', {
     "left": "Còn {n} nước",
     "margin": "Được phép bỏ lỡ · {n}",
     "puzzleHint": "Số liệu tính toán các ô tàu mất mỗi hàng và cột. Bỏ qua số.",
-    "clues": "Đường {a} bên trái, cột {b} bên trái",
+    "clues": "Còn {a} ở hàng này và {b} ở cột này",
     "puzzleGuide": "Các câu đố cho thấy các ô tàu còn lại trên hàng và cột. Skip zeros, then fit the shapes. Một lỗi được chấp nhận. Không nhầm thì được 2 sao.",
     "keys": "Dùng Notes để đánh dấu các đoán miễn phí. Phím mũi tên di chuyển. Enter hoặc Space xác nhận.",
     "possible": "{ship} · {n} khả năng phù hợp. Các tế bào sáng là đoán."
@@ -1004,7 +1004,7 @@ BooplandI18n.register('gridFleet', {
     "left": "Geride {n} hamle kaldı",
     "margin": "Kaçırmalar kabul edilir · {n}",
     "puzzleHint": "Sayılar, satır ve sütun başına kayıp gemi hücrelerini sayar. Sıfırları atla.",
-    "clues": "{a}. satır sol, {b}. sütun sol",
+    "clues": "Satırda {a}, sütunda {b} kaldı",
     "puzzleGuide": "Puzzle'lar, satır ve sütun başına gemi hücrelerinin kaldığını gösterir. Sıfırları atla, sonra şekilleri uygula. Bir hata izin veriyor. Kaçırma iki yıldız kazanır.",
     "keys": "Tahminleri ücretsiz olarak işaretlemek için Notları kullanın. Ok tuşları hareket. Enter veya Space doğrulamak için.",
     "possible": "{ship} · {n} olası eşleşme. Işıklı hücreler tahminler."
@@ -1105,7 +1105,7 @@ BooplandI18n.register('gridFleet', {
     "left": "{n} gerakan tersisa",
     "margin": "Misses diizinkan · {n}",
     "puzzleHint": "Angka menghitung sel kapal yang hilang per baris dan kolom. Lepaskan nol.",
-    "clues": "Baris {a} kiri, kolom {b} kiri",
+    "clues": "Tersisa {a} di baris dan {b} di kolom ini",
     "puzzleGuide": "Teka-teki menunjukkan sel kapal yang tersisa per baris dan kolom. Lepaskan nol, lalu sesuaikan bentuknya. Satu kegagalan diizinkan. Tidak ada kegagalan mendapatkan dua bintang.",
     "keys": "Gunakan Nota untuk menandai tebakan secara gratis. Kunci panah bergerak. Enter atau Space untuk konfirmasi.",
     "possible": "{ship} · {n} kemungkinan cocok. Sel yang menyala adalah tebakan."
@@ -1307,7 +1307,7 @@ BooplandI18n.register('gridFleet', {
     "left": "Осталось {n} хода",
     "margin": "Допустимые промахи · {n}",
     "puzzleHint": "Числа подсчитываются по числу пропавших кораблей в строке и колонке. Пропустить нули.",
-    "clues": "Стр. {a} слева, колонка {b} слева",
+    "clues": "Осталось в строке: {a}, в столбце: {b}",
     "puzzleGuide": "Головоломки показывают количество кораблей, оставшихся в строке и столбце. Пропустите нулевые, а затем вставьте фигуры. Допустим один промах. Не пропустить - две звезды.",
     "keys": "Используйте Заметки, чтобы отметить предположения бесплатно. Стрелки для перемещения. Enter или пробел подтверждает.",
     "possible": "{ship} · {n} возможных соответствия. Lit cells are guesses."
@@ -1408,7 +1408,7 @@ BooplandI18n.register('gridFleet', {
     "left": "{n} mosse rimanenti",
     "margin": "Misses consentiti · {n}",
     "puzzleHint": "I numeri contano le celle di navi mancanti per riga e colonna. Salta gli zeri.",
-    "clues": "Riga {a} sinistra, colonna {b} sinistra",
+    "clues": "Restano {a} nella riga e {b} nella colonna",
     "puzzleGuide": "I puzzle mostrano le celle della nave lasciate per riga e colonna. Salta gli zeri, quindi adatta le forme. Un fallo consentito. Nessun errore vale due stelle.",
     "keys": "Usa Note per segnare le ipotesi gratuitamente. Tasti freccia per muoversi. Invio o Spazio conferma.",
     "possible": "{ship} · {n} possibili adattamenti. Le celle illuminate sono congetture."

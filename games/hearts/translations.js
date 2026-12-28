@@ -1036,7 +1036,7 @@ BooplandI18n.register('hearts', {
     "rule3": "Eğer yapabiliyorsan, önde gelen renk ile oyna, yoksa başka bir renk ile oyna. En yüksek kart olan lider renk, çeki kazanır ve bir sonraki kart için liderdir.",
     "rule4": "Her kupa 1 puan değerindedir; maça kızı 13 puan değerindedir. İlk hamlede sadece puan kartları varsa, hiçbir puan kartı atılamaz. Kalpleri sadece bir kalbe atfedildikten sonra veya sadece kalpler tuttuğunda yönlendir. Kraliçe kalbleri kırmaz.",
     "rule5": "Ay'ı vurmak için 13 kupa ve maça kızı alın: 0 puan alırsınız ve her rakip 26 puan alır.",
-    "rule6": "Herhangi biri 100'e ulaştığında, en düşük toplam kazanır; eşitlikler kazancı paylaşır. Bir kart seçin, sonra doğrulayın. Ok tuşları fokusu hareket ettirir, Enter / Uzay seç, H ipucu verir, P durdurur. İlerleme otomatik olarak kaydediliyor."
+    "rule6": "Biri 100 puana ulaşınca oyun biter. En düşük puan kazanır. Eşitlikte zafer paylaşılır. Kartı seçip düğmeyle onayla. Oklarla gezin, Enter veya Boşluk ile seç. H ipucu, P duraklatma. Oyun otomatik kaydedilir."
   },
   "id": {
     "gold": "Menang tanpa petunjuk atau catatan tabel untuk bintang.",
@@ -1525,7 +1525,7 @@ BooplandI18n.register('hearts', {
     "rule3": "Следуйте за ведущей мастью, если можете; в противном случае играйте другую масть. Самая высокая карта ведущей масти выигрывает флеш и ведёт в следующий флеш.",
     "rule4": "Каждый червь стоит 1 очко, пиковая дама стоит 13 очков. Никакие очковые карты не могут быть сброшены на первом ударе, если у вас нет только очковых карт. Сердца могут быть выведены только после того, как сердечко было сброшено, или если у вас есть только сердечки. Королева не разбивала сердца.",
     "rule5": "Возьмите все 13 червей и пиковую дама, чтобы выстрелить в луну: вы набираете 0, а каждый противник набирает 26.",
-    "rule6": "Когда кто-то достигает 100, выигрывает самый низкий общий результат; равные ставки делят выигрыш. Выберите карту, затем подтвердите. Стрелки переместить фокус, Enter / Пространство выбрать, H дает подсказку, P паузы. Прогресс сохраняется автоматически."
+    "rule6": "Когда кто-то наберёт 100 очков, победит игрок с наименьшим счётом. При равенстве очков победу делят. Выбери карту и подтверди кнопкой. Стрелки — перемещение, Enter или пробел — выбор, H — подсказка, P — пауза. Игра сохраняется сама."
   },
   "it": {
     "gold": "Vinci senza suggerimenti o note di tabella per una stella.",

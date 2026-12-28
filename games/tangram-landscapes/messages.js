@@ -1417,7 +1417,7 @@ BooplandI18n.register('tangram', {
     "place": "Chiedi aiuto",
     "outside": "Tratteggi rossi · fuori",
     "draw": "Riempire il telaio · {n}/7",
-    "budget": "{n} a sinistra · Girare in vassoio",
+    "budget": "Mosse rimaste: {n} · Ruotare il vassoio è gratis",
     "best": "Record · {n} mosse",
     "challengeWin": "La sfida completa",
     "lost": "Fuori di mosse",

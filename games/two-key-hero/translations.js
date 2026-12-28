@@ -37,7 +37,7 @@ es:[
     "Chờ cho đến khi chân vào trong vòng tròn xanh. Đánh về phía đó. Tấn công sớm, sai hướng và muộn sẽ tốn một linh hồn.", "Vệ sĩ 2: đánh lại cùng một bên. Phục hồi mất 0.18 giây. Nhấn lại một lần nữa; giữ phím không bao giờ lặp lại.",
     "Fan ↔: cú đánh đầu tiên sẽ đưa đối thủ quay lại. Theo mũi tên và tấn công phía bên kia.", "Paper wheel ✧: trả lại nó khi nó đến các thanh kẹp. Mỗi bánh xe có khe đáp ứng riêng của nó.",
     "Armour có 3 đòn. Người giữ bóng phải đánh 4 lần. Mỗi lần nhấn cần nhập dữ liệu của bạn; số lượng cho thấy các lần nhấn còn lại.", "Cứ mỗi tám đối thủ, sẽ có sáu cú đánh tre với phạm vi rộng hơn và điểm thưởng. Combination tăng điểm, không bao giờ tấn công tự động.",
-    "Dấu ấn {n} / 72", "Anh đã lên phòng vệ. Thời gian đã dừng lại.", "Không có bộ nhớ lưu; vẫn có thể chơi phiên chạy này.", "An unreadable save was safely reset.",
+    "Dấu ấn {n} / 72", "Anh đã lên phòng vệ. Thời gian đã dừng lại.", "Không có bộ nhớ lưu; vẫn có thể chơi phiên chạy này.", "Không đọc được bản lưu cũ. Nhật ký đã được đặt lại an toàn.",
     "Luyện tập 6 loại đối thủ mà không mất tinh thần. Dừng lại để hoàn thành và xem kết quả của bạn.", "Cấu trúc hạt giống, không có chữa trị tự động. Anh có thể đi được bao xa trên đường hầm này?",
     "Thử hai bước đi", "Anh có những động tác. Bật đèn đầu tiên lên.", "Đi thôi", "Thử học sinh, lính gác và người nhảy dù. Họ đang chờ anh ở tầm xa. Đẩy về phía họ.",
     "Đánh ngay", "Đợi khoảng cách", "Đã qua", "Chưa có ghi chú", "Bắn hạ mọi kẻ thù và giữ tinh thần.", "Đã đánh bại {n} / {total}", "Hạt giống {n}"

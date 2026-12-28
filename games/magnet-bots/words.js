@@ -6,7 +6,7 @@ help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielanleitung
 pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausar|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa',
 map:'选关|Levels|ステージ選択|단계 선택|Niveaux|Levelauswahl|Niveles|Fases|Chọn màn|Bölümler|Level|選關|Уровни|Livelli',
 level:'第 {n} 关|Level {n}|第{n}面|{n}단계|Niv. {n}|Level {n}|Nivel {n}|Fase {n}|Màn {n}|Bölüm {n}|Level {n}|第 {n} 關|Уровень {n}|Livello {n}',
-moves:'剩余拍数|Beats left|残り拍数|남은 박자|Temps restants|Takte übrig|Pulsos|Pulsos|Nhịp còn lại|Geride kalsın|Beats kiri|剩餘拍數|Удары остались|Battiti a sinistra',
+moves:'剩余拍数|Beats left|残り拍数|남은 박자|Temps restants|Takte übrig|Pulsos|Pulsos|Nhịp còn lại|Geride kalsın|Sisa ketukan|剩餘拍數|Удары остались|Battiti rimasti',
 flips:'切换|Flips|切替|전환|Inversions|Wechsel|Cambios|Trocas|Lật|Ters çevir|Flip|切換|Флипс|Capovolgi',
 pull:'蓝吸|Blue pulls|青で引く|파랑은 당겨요|Bleu attire|Blau zieht an|Azul atrae|Azul atrai|Màu xanh lá cây kéo|Mavi çekiyor|Biru menarik|藍吸|Голубые|Blu tira fuori',
 push:'红推|Red pushes|赤で押す|빨강은 밀어요|Rouge repousse|Rot stößt ab|Rojo repele|Vermelho repele|Đỏ đẩy|Kırmızı itmek|Merah mendorong|紅推|Красные толчки|Il rosso spinge',

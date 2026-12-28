@@ -740,7 +740,7 @@ BooplandI18n.register('window-deck', {
     "block": "Incontra il bersaglio della spada o dell'arco. Il martello colpisce di nuovo. Scudo blocca 2, pozione cura 1. Mantenete un cuore.",
     "weak": "Troppo debole. Controlla la gamma.",
     "hurt": "Il contrattacco è riuscito.",
-    "result": "Cuori a sinistra",
+    "result": "Cuori rimasti",
     "expertName": "Esatto",
     "extraRules": "Arancione = significa danno esatto. Una striscia usata attraverso i fori riposa una lotta.",
     "rest": "Riposo",

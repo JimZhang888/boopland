@@ -409,7 +409,7 @@ BooplandI18n.register('billiards', {
     "hint": "Nişan almak için dokun · Toptan geri çekil · Ateş etmek için bırak",
     "footer": "Biraz yeşil, biraz sessiz.",
     "helpAim": "Nişan almak için masaya dokun, güç kaydırıcısını ayarla, sonra ateş et. Ya da topu geri çek ve bırak. Noktalı çizgi ve hayalet top tahmin edilen temas noktasını gösterir. Top elinde, açık bir yere dokun veya Place cue ball kullan.",
-    "helpKeys": "Klavye: ← / → 0.10° adımlarında hedef al (Shift'i 0.01° için tut), ↑ / ↓ güç, ateş etmek için uzay, durdurmak için P. Esc, bir çekimleri iptal eder. Tabları değiştirmek oynatmayı durdurur.",
+    "helpKeys": "← / → ile açıyı 0,10° değiştir. Shift basılıyken adım 0,01° olur. ↑ / ↓ güç, Boşluk vuruş, P duraklatma. Sürüklerken Esc ile iptal et. Sekme değişince oyun durur.",
     "helpSolo": "Tüm 15 topu herhangi bir sırayla mümkün olduğunca az atışla potlayın. Bir çizikten sonra, topları açık bir yere koyun. En iyi atış sayınız bu cihazda kaydediliyor.",
     "helpVersus": "İki kişi bir cihazı paylaşıyor. İlk yasal pot, kırılma da dahil olmak üzere sabit veya şeritler ayırır. Turnunuzu korumak için kendi topunuzu koyunuz; aksi takdirde oyun geçer.",
     "helpFoul": "Bir çizik, temas yok, yanlış ilk top, veya ilk vuruştan sonra pot veya yastık temas yok, bir fauldür. Rakip topun elinde herhangi bir yerde. Poşet içindeki toplar aşağıda kalıyor.",

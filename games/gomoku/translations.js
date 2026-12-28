@@ -150,7 +150,7 @@ BooplandI18n.register('gomoku', {
     "white": "Trắng",
     "empty": "Trống",
     "rule1": "Trên một bảng 15×15, Đen di chuyển trước. Lần lượt đặt một viên đá vào một giao lộ trống. Kết nối năm hoặc nhiều hơn theo chiều ngang, dọc hoặc chéo để thắng.",
-    "rule2": "Freestyle rules: double threes, double fours and longer lines are allowed. A full board with no winner is a draw.",
+    "rule2": "Luật cờ tự do cho phép tạo hai hàng ba, hai hàng bốn và hàng dài hơn năm quân. Nếu bàn cờ đã kín mà chưa ai thắng thì ván cờ kết thúc hòa.",
     "rule3": "Dễ dàng đôi khi bỏ lỡ phòng thủ. Thông thường đánh giá tấn công và đe dọa. Hard searches nhiều nước đi trong một giới hạn thời gian. Chọn một cấp độ và màu, sau đó chọn Trò chơi mới; trận đấu hiện tại giữ lại các thiết lập của nó.",
     "rule4": "Undo xóa bước đi cuối cùng của bạn và AI trả lời, ngay cả khi AI nghĩ. Nhấn hoặc gõ để đặt, hoặc dùng phím mũi tên và Enter hoặc Space."
   },
@@ -178,7 +178,7 @@ BooplandI18n.register('gomoku', {
     "undo": "Geri al",
     "newGame": "Yeni oyun",
     "littleNote": "Beş sıra, biraz uyum.",
-    "keyboard": "Yerleştirmek için tıkla · Ok tuşları + Uzay",
+    "keyboard": "Taş koymak için dokun · Oklarla gezin, Boşluk ile onayla",
     "noTimer": "Saat yok. Acele etme.",
     "rules": "Nasıl oynanır",
     "close": "Kapat",
@@ -203,7 +203,7 @@ BooplandI18n.register('gomoku', {
     "rule1": "15×15 tahta üzerinde siyah ilk hareketini yapar. Boş bir kavşakta sırayla bir taş koyun. Kazanmak için yatay, dikey veya diagonal olarak beş veya daha fazlasını birleştirin.",
     "rule2": "Freestyle kuralları: çift üçlü, çift dörtlü ve daha uzun çizgiler izin verilir. Kazanan olmasa da, tam bir tahta beraberliktir.",
     "rule3": "Kolay bazen savunmayı kaçırıyor. Normal saldırıları ve tehditleri değerlendirir. Zor arama, zaman sınırı içinde birkaç hamle arar. Bir seviye ve renk seçin, sonra Yeni oyun; mevcut maç ayarlarını koruyor.",
-    "rule4": "Geri al, son hareketinizi ve AI cevabınızı, AI düşündüğünde bile kaldırır. Yerleştirmek için tıklayın veya dokununuz, ya da ok tuşları ve Enter ya da Uzay tuşunu kullanın."
+    "rule4": "Geri al, son hamleni ve bilgisayarın yanıtını kaldırır. Bilgisayar düşünürken de kullanabilirsin. Taş koymak için tıkla veya dokun. Oklarla kesişim seç, Enter ya da Boşluk ile onayla."
   },
   "id": {
     "pageTitle": "Lima Berjajar · Boopland",
@@ -229,7 +229,7 @@ BooplandI18n.register('gomoku', {
     "undo": "Urung",
     "newGame": "Gim baru",
     "littleNote": "Lima berturut-turut, sedikit harmoni.",
-    "keyboard": "Klik untuk meletakkan · Tombol panah + ruang",
+    "keyboard": "Ketuk untuk menaruh batu · Pilih dengan panah, tekan Spasi",
     "noTimer": "Tidak ada jam. Ambil waktumu.",
     "rules": "Cara bermain",
     "close": "Tutup",

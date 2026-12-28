@@ -617,7 +617,7 @@ window.BooplandI18n?.register('puffer-hoops',{
     "how": "Suyun içinde herhangi bir yere tutun, şişecek ve yükselecek. Kısılması için bırak, yüzüp batması için bırak. Her çember temizlensin. Kaçırırsanız, son bayraktan tekrar deneyin.",
     "aim": "Mavi noktalar bırakırsan yolunu tahmin ediyor. Yeşil anlamına geliyor. Kırmızı halkalar için erken serbest bırak. Geçtiğin zaman sadece karnın değerli, yüzgeçler ve dikenler değil.",
     "score": "Yıldız toplamak için merkezin içinden yüz. Normal hızda, bir madalya için bitirin, iki için yarı ya da üç için üçte üçü kaçırmamak için.",
-    "keys": "Uzay / A yükselmek için, P / Başlat durdurmak için, R / X yeniden başlatmak için. Menüler için ok."
+    "keys": "Boşluk / A yüksel · P / Start duraklat · R / X yeniden başla. Menüde okları kullan."
   },
   "id": {
     "title": "Ikan Buntal dan Cincin",
@@ -803,7 +803,7 @@ window.BooplandI18n?.register('puffer-hoops',{
     "how": "Держите в любом месте в воде, чтобы надуть и подняться. Отпустите, чтобы уменьшить, плыть и погрузиться. Очистить все обруч. При промахе повторяйте с последнего флага.",
     "aim": "Синие точки предсказывают ваш путь, если вы отпустите. Зеленый означает, что он подходит. Отпустите раньше для красных обручей. Только живот считается, когда вы пересекаете, не плавники или шпильки.",
     "score": "Плавать через центр, чтобы собирать звезды. На нормальной скорости, финишировать за одну медаль, собрать половину за две или ¾ без промахов за три.",
-    "keys": "Пространство / A, чтобы подняться, P / Начало, чтобы приостановить, R / X, чтобы перезапустить. Стрелки для меню."
+    "keys": "Пробел / A — всплыть, P / Start — пауза, R / X — заново. Стрелки — выбор в меню."
   },
   "it": {
     "title": "Pesce palla nei cerchi",

@@ -4,6 +4,7 @@
   'use strict';
   if (window.BooplandI18n) return;
   const key = 'boopland-language';
+  const recentKey = 'boopland-recent-languages';
   const fallback = 'en';
   const languages = Object.freeze([
     { code: 'zh-CN', name: '简体中文' }, { code: 'en', name: 'English' },
@@ -24,7 +25,28 @@
     return languages.find(item => item.code.toLowerCase().split('-')[0] === base)?.code || fallback;
   }
   const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
-  const save = value => { try { localStorage.setItem(key, value); } catch { /* URL propagation remains available. */ } };
+  // Never reorder languages itself: games use its indices as dictionary columns.
+  function recentChoices() {
+    try {
+      const values = JSON.parse(localStorage.getItem(recentKey));
+      if (Array.isArray(values)) return values.filter(valid).slice(0, 3);
+    } catch { /* Storage can be blocked or contain an old value. */ }
+    return [];
+  }
+  const save = value => {
+    const recent = [...new Set([value, ...recentChoices(), read()].filter(valid))].slice(0, 3);
+    try {
+      localStorage.setItem(key, value);
+      localStorage.setItem(recentKey, JSON.stringify(recent));
+    } catch { /* URL propagation remains available. */ }
+  };
+  function orderedLanguages() {
+    const recent = recentChoices();
+    if (!recent.length) return languages;
+    const first = [...new Set([language, ...recent])].slice(0, 3);
+    return [...first.map(code => languages.find(item => item.code === code)),
+      ...languages.filter(item => !first.includes(item.code))];
+  }
   const siteRoot = new URL('./', document.currentScript.src);
   const catalogues = Object.create(null);
   const requested = new URL(location.href).searchParams.get('lang');
@@ -126,7 +148,7 @@
   }
 
   window.BooplandI18n = Object.freeze({
-    get language() { return language; }, languages, t, apply, withLanguage, setLanguage,
+    get language() { return language; }, languages, orderedLanguages, t, apply, withLanguage, setLanguage,
     register(scope, messages) {
       catalogues[scope] = { ...catalogues[scope], ...messages };
       apply();

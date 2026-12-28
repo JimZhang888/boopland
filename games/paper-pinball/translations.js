@@ -699,7 +699,7 @@ BooplandI18n.register('paper-pinball', {
     "again": "Tekrar oyna",
     "resume": "Masaya dön",
     "board": "Ay pinball masası üç çan, dört harf ışığı ve iki dönüş yolu ile",
-    "rules": "Uzay veya pistonu yüklemek için tutarak, sonra fırlatmak için bırakın. İki yüzgeç için ok tuşlarını kullan. Dokunmatik ekranda, iki parmakla her ikisine de basın.\n\nZili çalsan 100 puan alırsın, geri dönen yol 25 puan, her yeni harf 50 puan. LUNA'yı bir topa 15 saniye çift sayı için yak.\n\nÜç tane top alırsın. Topu boşalttıktan sonra puanınız kayboluyor. Bir sonraki topa kadar harfler yeniden başlar.",
+    "rules": "Boşluk tuşunu veya yayı basılı tutarak güç topla. Bırakınca top fırlar. Sol ve sağ oklarla paletleri kontrol et. Ekranda iki parmağını kullanabilirsin.\n\nZil 100, dönüş yolları 25, her yeni harf 50 puan kazandırır. Tek topla LUNA harflerini tamamla, 15 saniye boyunca iki kat puan al.\n\nÜç topun var. Top düşünce puanın kalır, harfler sıfırlanır.",
     "menu": "Tablolar ve dersler",
     "train": "Alıştırma",
     "moon": "Ay Çanları",

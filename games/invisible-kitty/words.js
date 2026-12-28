@@ -383,7 +383,7 @@ BooplandI18n.register('invisible-kitty', {
     "rightWin": "Ayı kazanır",
     "title": "Görünmez kedi döndü",
     "guide": "Yastık ve boncuklara dikkat et. Görünmez kedinin bir sonraki adımını atacağı yere bir battaniye koy.",
-    "detail": "Odanın etrafındaki yeşil parmak izini takip et. Soru işareti geldiğinde, bir adım ileriye dokun. Bir tahmin. ↶ geri dön demektir. Kırmızı parmak izini görmezden gel. Ok tuşları ve Uzay tuşu da işe yarar.",
+    "detail": "Yeşil pati izlerini takip et. Soru işareti çıkınca sonraki kareye dokun. Her tur tek tahmin hakkın var. ↶ geri dönüşü gösterir, kırmızı izler başka bir kedinindir. Oklarla da konum seçip Boşluk ile onaylayabilirsin.",
     "turn": "Geri dönüyor! Bir adım geri",
     "pick": "Kedinin bir sonraki adımını atacağı yere dokun",
     "two": "Sadece yeşil izleri izle",

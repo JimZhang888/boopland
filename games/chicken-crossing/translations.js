@@ -169,7 +169,7 @@ BooplandI18n.register('crossing', {
     "right": "Sağa doğru tırman",
     "up": "İleriye doğru zıpla",
     "down": "Geri dön",
-    "rule1": "Ok / WASD bir kare atla; atlamaya devam etmek için tut. Uzay öne doğru hareket eder. P veya Esc durdurur.",
+    "rule1": "Oklar / WASD ile bir kare zıpla, art arda zıplamak için basılı tut. Boşluk ileri, P veya Esc duraklatma.",
     "rule2": "Dokunmatik ekranlarda, ileri gitmek için dokunmak veya bir yönde kaydırmak. Ok düğmeleri de işe yarıyor.",
     "rule3": "Her iki yönde de trafikten kaçının. Çimde bekle.",
     "rule4": "Nehirleri geçmek için ağaçlara bin. Seni yanlara doğru taşırlar, bu yüzden kenarlarına ulaşmadan önce in. Ağaçlar ve kayalar yolu kapatıyor.",

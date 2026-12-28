@@ -151,7 +151,7 @@ const words = {
     "rule1": "Komşu noktaları aşağı veya yukarı doğru sırayla birleştir. Her çizgiyi sadece bir kez çiz.",
     "rule2": "Bir kutuyu almak için dördüncü kenarı çiz, bir puan kazan ve tekrar oyna. Paylaşılmış bir kenar aynı anda iki kutuyu kapatır.",
     "rule3": "Grid dolu olduğunda, en çok kutuyu kazanan kazanır. 5 × 5 gridi kilidini açmak için 3 × 3 oyunu tamamlayın.",
-    "keys": "Klavye: Tab'ı ağ'a getir, bir çizgi seçmek için okları kullan, sonra Enter veya Uzay çiz.",
+    "keys": "Tab ile tahtaya geç, oklarla bir kenar seç. Enter veya Boşluk ile çiz.",
     "hEdge": "Yatay çizgi, {row}. satır, {col}. sütun",
     "vEdge": "Dikey çizgi, {row}. satır, {col}. sütun",
     "restart": "Oyunu yeniden başlat",

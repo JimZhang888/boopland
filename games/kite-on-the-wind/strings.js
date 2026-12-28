@@ -1075,7 +1075,7 @@ window.BooplandI18n?.register('kiteWind', {
     "forkTip": "Her iki kapıyı da seç. Daha dar altın bir 125 ek puan verir.",
     "trickTip": "Gerilimi kapı sembolüne uygula. Son 3 saniye içinde Trick'i vur.",
     "endlessTip": "Bir hata uçuşu sona erdirir. Yüksek puan için her kapıda zincirli hileler yap!",
-    "tricks": "Hile ya da uzay · Düşük gerilim dalışları ↓, orta dönmeler ↻, yüksek atlamalar ↑. Son 3 saniye boyunca her kapıda bir kez. Gösterilen semboller gereklidir. Sürekli gerginlik yaratıyor. Ek puanlar için onları sıralı kapılara zincirle.",
+    "tricks": "Hareket düğmesine ya da Boşluk tuşuna bas. İp gevşekken ↓ dalış, orta gerginlikte ↻ takla, gerginken ↑ yükseliş yaparsın. Her kapının son 3 saniyesinde tek hakkın var. Gösterilen hareket zorunludur. Hareketler ipi dengeler. Art arda hareketle geçersen ek puan alırsın.",
     "medals": "Rotalar · 50 ortalama doğrulukta 2 yıldız. 3'e, her kapıda bir numara ile 75'e ulaş ve kaçırma. Klasik ve pratik kullanım 55/85.",
     "retryLeg": "Burada antrenman yapın"
   },
@@ -1399,7 +1399,7 @@ window.BooplandI18n?.register('kiteWind', {
     "forkTip": "Выберите любой из ворот. Узкий золотой дает 125 дополнительных очков.",
     "trickTip": "Соответствие напряжения символу ворот. Попадание в течение последних 3 секунд.",
     "endlessTip": "Одна ошибка заканчивает полет. Цепь трюки на каждом воротах для высокий балл!",
-    "tricks": "Космос или трюк · Низко напряженные прыжки ↓, средние катания ↻, высокие прыжки ↑. Один раз на ворота в последние 3 с. Показанные символы обязательны. Трики постоянного напряжения. Цепь их через последовательные ворота для дополнительных очков.",
+    "tricks": "Нажми кнопку трюка или пробел. Слабое натяжение — ↓ пикирование, среднее — ↻ переворот, сильное — ↑ взлёт. В последние 3 секунды перед воротами доступен один трюк. Выполни трюк со значка. Он выровняет натяжение. За серию проходов с трюками начисляются бонусы.",
     "medals": "Маршруты · 2 звезды на 50 средней точности. Для 3, достичь 75 с трюком на каждом воротах и не пропустить. Классическое и практическое использование 55 / 85.",
     "retryLeg": "Поездка здесь"
   },

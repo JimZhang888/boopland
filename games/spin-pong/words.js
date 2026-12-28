@@ -1086,7 +1086,7 @@ BooplandI18n.register('spin-pong', {
     "h1": "Hız için diagonal olarak yukarı kaydır. Noktalar yolu gösteriyor, kalem ise geri çekilmeyi gösteriyor. Satırlar içeride sayılır.",
     "h2": "Sopanız topu takip ediyor. Spini absorbe etmek için sıçramada aşağı kaydırın veya düz bir dönüş için dokun.",
     "h3": "Yüzükler alıcı ucunda duruyor. Rakipleriniz korumaya geçtiğinde taraf değiştirin.",
-    "h4": "Oklarla dönme ayarlanıyor. Güzel kontrol için Shift tuşunu tut. Yukarı sürüyor, aşağı sürüyor, uzay sallanıyor, P durduruyor.",
+    "h4": "← → ile falsoyu ayarla. İnce ayar için Shift tuşunu basılı tut. ↑ hızlı hücum, ↓ kesme, Boşluk raketi salla, P duraklat.",
     "scoreRule": "Servis her iki puanda değişir, sonra ikide her puanda. İki puanla kazan ya da hedefe ulaş."
   },
   "id": {
@@ -1413,7 +1413,7 @@ BooplandI18n.register('spin-pong', {
     "h1": "Перетащить по диагонали вверх для скорости. Точки показывают путь, мелом отмечается отскок. Линии считаются как в.",
     "h2": "Ваша бита следит за мячом. Проведите пальцем вниз на прыжок, чтобы поглотить спин или нажмите для плоского возврата.",
     "h3": "Кольца сидят на приемном конце. Переключитесь стороны, как ваш соперник движется к покрытию.",
-    "h4": "Стрелки регулируют вращение. Удерживайте Shift для точного контроля. Вверх диски, Вниз ломтики, Космические качели, P паузы.",
+    "h4": "← → — вращение, удерживай Shift для точной настройки. ↑ — быстрая атака, ↓ — подрезка, пробел — взмах ракеткой, P — пауза.",
     "scoreRule": "Сервировка меняется каждые два очка, затем каждая точка на двойке. Выиграть на два или достичь кап."
   },
   "it": {
@@ -1474,7 +1474,7 @@ BooplandI18n.register('spin-pong', {
     "o7": "Vinci in ≤2 colpi ×{n}",
     "best": "Il miglior rally · {n} ritorni",
     "stars": "Fino a tre stelle. Perdere meno punti per più stelle.",
-    "balls": "{n} a sinistra",
+    "balls": "Palline: {n}",
     "wins": "{n} vittorie",
     "race": "Primo a scrivere {g} · capo {cap}",
     "rally": "{n} ritorni",

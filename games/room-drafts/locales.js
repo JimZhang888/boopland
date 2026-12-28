@@ -176,17 +176,17 @@
     ['“Imediatamente” indica que os elementos ficam juntos.','Folha → Orvalho → Sol forma um bloco. A Lua fica por último.','Da esquerda: Folha, Orvalho, Sol, Lua.','Use o Musgo como incógnita.','Se Musgo é x: 2x, x+2 e x; logo, 4x+2=6.','Junco 2, Lírio 3, Musgo 1.','“1 1” indica duas casas separadas, nunca um grupo de duas.','Os cantos superiores estão acesos; as duas casas centrais estão apagadas. Siga as colunas.','De cima para baixo: ■□□■ / □■■□ / □■■□ / ■□□■.'],
     [
       "Xử lý \"từ ngay\" như một kề bên không bị phá vỡ.", "Lá → Sương mù → Mặt trời là một khối ba. Moon lấp đầy khoảng trống cuối cùng.", "Từ trái sang phải: Lá, Mưa, Mặt Trời, Mặt Trăng.",
-      "Dùng kênh Moss làm người không rõ.", "Nếu Moss là x, các kênh là 2x, x+2 và x: 4x+2=6.", "Reed 2, Lily 3, Moss 1.", "Mỗi \"1 1\" có nghĩa là hai mảnh gạch sáng riêng biệt, không bao giờ một chuỗi hai.",
+      "Dùng kênh Moss làm người không rõ.", "Nếu Moss là x, các kênh là 2x, x+2 và x: 4x+2=6.", "Sậy 2 ô, hoa súng 3 ô, rêu 1 ô.", "Mỗi \"1 1\" có nghĩa là hai mảnh gạch sáng riêng biệt, không bao giờ một chuỗi hai.",
       "Các góc trên được chiếu sáng, vì vậy hai gạch giữa là tối. Theo dấu vết của cột.", "Từ trên xuống dưới: ■□□■ / □■■□ / □■ ■□ / ■□□■."
     ],
     [
       "Derhal\"i kırılmamış bir komşuluk olarak kabul et.", "Yaprak → Duman → Güneş üçlü bir bloktur. Ay son boşluğu dolduruyor.", "Soldan sağa: Yaprak, Buz, Güneş, Ay.",
-      "Moss kanalı ile bilinmeyeninize ulaşabilirsiniz.", "Moss x ise, kanalların 2x, x+2 ve x: 4x+2=6 olduğu söylenir.", "Reed 2, Lily 3, Moss 1.", "Her \"1 1\" iki ayrı aydınlatılmış taş anlamına gelir, hiçbir zaman iki tane değil.",
+      "Moss kanalı ile bilinmeyeninize ulaşabilirsiniz.", "Moss x ise, kanalların 2x, x+2 ve x: 4x+2=6 olduğu söylenir.", "Saz 2 kare, nilüfer 3 kare, yosun 1 kare.", "Her \"1 1\" iki ayrı aydınlatılmış taş anlamına gelir, hiçbir zaman iki tane değil.",
       "Üst köşeler aydınlatılmıştır, bu yüzden ortadaki iki taş koyu renklidir. Kolonun ipuçlarını izle.", "Üstten aşağıya: ■□□■ / □■■□ / □■ ■□ / ■□□■."
     ],
     [
       "Perlakukan “segera” sebagai kedekatan yang tidak terputus.", "Daun → Ruth → Matahari adalah blok tiga. Bulan mengisi slot terakhir.", "Kiri ke kanan: Daun, Dew, Matahari, Bulan.",
-      "Gunakan saluran Moss sebagai orang tak dikenalmu.", "Jika Moss adalah x, salurannya adalah 2x, x+2 dan x: 4x+2=6.", "Reed 2, Lily 3, Moss 1.", "Setiap \"1 1\" berarti dua ubin yang terpisah, tidak pernah satu putaran dua.",
+      "Gunakan saluran Moss sebagai orang tak dikenalmu.", "Jika Moss adalah x, salurannya adalah 2x, x+2 dan x: 4x+2=6.", "Alang-alang 2 petak, teratai 3 petak, lumut 1 petak.", "Setiap \"1 1\" berarti dua ubin yang terpisah, tidak pernah satu putaran dua.",
       "Posisi atas dinyalakan, jadi dua ubin tengah gelap. Ikuti petunjuk kolom.", "Dari atas ke bawah: ■□□■ / □■■□ / □■ ■□ / ■□□■."
     ],
     ["把「緊接」當成不能拆開的相鄰關係。","葉→露→日構成連續的三枚；月佔最後一格。","從左至右：葉、露、日、月。","先用青苔渠作為未知量。","若青苔是x，三渠為2x、x+2、x，總和4x+2=6。","蘆葦2格，睡蓮3格，青苔1格。","每個「1 1」是兩枚分開的亮格，不能連成兩格。","最上排兩角亮，所以中間兩格暗。對照列線索逐行填寫。","從上至下：■□□■ / □■■□ / □■■□ / ■□□■。"],

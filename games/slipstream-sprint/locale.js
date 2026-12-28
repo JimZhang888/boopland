@@ -977,7 +977,7 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "ruleB": "Sprint ve otomatik geçiş için tut. Yönlendirmek için kaydır. Enerji tasarrufu için serbest bırak. Boş tank yavaşlatıyor.",
     "ruleC": "Bu rüzgar ve eğimde, bu ışık sprint saniyelerini gösteriyor. Rüzgarlar yardım eder, tırmanışlar sizi yorur. Bisiklet atışı için sonuna kadar bekle.",
     "ruleD": "Ön tekerleği geçen ilk kişi kazanır. Rüzgar Kupası'nı almak için Tour'un sekiz etapını kazan. Herhangi bir sırayla binebilirsin.",
-    "keys": "↑ ↓ Yönlendir · Uzay Sprint · P Durdur · R Tekrar Dene"
+    "keys": "↑ ↓ şerit değiştir · Boşluk hızlan · P duraklat · R yeniden yarış"
   },
   "id": {
     "title": "Balap Sepeda",
@@ -1271,7 +1271,7 @@ window.BooplandI18n?.register('slipstream-sprint', {
     "ruleB": "Держите, чтобы спринт и пройти автоматически. Слайд, чтобы управлять. Отпустите, чтобы сэкономить энергию. Пустой бак замедляет вас.",
     "ruleC": "На индикаторе показаны секунды спринта при этом ветре и наклоне. Попутный ветер помогает, подъемы истощают. Держитесь до финиша для велосипеда бросить.",
     "ruleD": "Первое переднее колесо, которое пересекает линию, выигрывает. Выиграйте все восемь этапов Тура, чтобы завоевать Кубок ветра. Ездить на них в любом порядке.",
-    "keys": "Поворачивай · Космический спринт · P Пауза · Повторите"
+    "keys": "↑ ↓ сменить полосу · Пробел рывок · P пауза · R заезд заново"
   },
   "it": {
     "title": "Corsa in bici",

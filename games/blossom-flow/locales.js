@@ -38,7 +38,7 @@
      "Planı temizledin mi? Tamamlanmış planlar ve taslaklarınız saklanıyor.", "Çizmeye devam et", "Günümüz seçimi", "Bu 72 plandan günlük bir seçim.",
      "Bahçe kitabı seç", "Maç çiçekleri", "Her kareyi doldur", "Hiçbir zaman geçmeyin", "Çiçek tut ve çek. Atışa devam etmek için bırak. Tahtanın dışında, çizgi kenarlarda durur; iptal edilmiş bir dokunma vuruşu geri döndürür.",
      "Bir çizgiyi kısaltmak için geriye doğru izle. İlk yarısını korumak için bir çizgide başla, ya da yeniden çizmek için bir son noktada başla. Diğer satırların üzerinde asla yazılmaz.",
-     "Oklarla işaretleyicini hareket ettirin; Uzay / Enter bir çizgiyi başlatır veya sonlandırır; Esc iptal eder; Z geri alır. Sayılar tuşları 1-8 çiçek seçmek.",
+     "Oklarla imleci hareket ettir. Boşluk / Enter ile çizgiyi başlat veya bitir. Esc iptal, Z geri al. 1–8 ile çiçek seç.",
      "İpuçları mevcut rotalarınızı analiz eder ve bir bölüm önizler. Sadece Uygula butonuyla tablo değiştirilebilir. Bitmemiş bir arama asla çözüm olmadığını iddia etmez.",
      "Her plan bağımsız olarak devam eder. Yaprak mühürleri, bir kere çözüldüğünde, ipucu olmadan, minimum sayıda vuruşla değil, çözüldüğünü gösterir.",
      "Başka bir rotayı keşfederken bu düzeni koruyacak mısın?", "Bağlantı", "{row}. satır, {col}. sütun", "Flower {n} bağlandı", "Çiçek seç {n}", "Kaydedilen taslağı geri yükle? Geri al, mevcut düzeni geri getirebilir.",

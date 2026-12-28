@@ -156,7 +156,7 @@ BooplandI18n.register('animalLink', {
     "ruleMatch": "İki eşleşen resim arasından birine tıkla. Çekip çekmek ya da değiştirmek yok.",
     "ruleRoute": "Yol yatay veya dikey olarak yürür, en fazla iki kez döner ve diğer taşları geçemez. Tahtanın dışına çıkabilir.",
     "ruleTools": "İpuçları olası bir yolu gösteriyor. Karıştırma, boşaltılmış alanları boş tutar. Kapalı bir tahta otomatik olarak karıştırılır.",
-    "ruleKeys": "Geçmek için ok tuşlarını, seçmek için Enter veya Uzay tuşunu, seçme işlemini iptal etmek için Esc tuşunu kullanın. Durdurma veya sayfayı bırakma saati durdurur.",
+    "ruleKeys": "Oklarla gezin, Enter veya Boşluk ile seç. Esc ile seçimi kaldır. Duraklattığında veya sayfadan ayrıldığında süre işlemez.",
     "gotIt": "Bazı arkadaşlar bulalım",
     "pauseTitle": "Biraz dinlenmek için",
     "pauseDesc": "Saat durduruldu.\nKüçük arkadaşların burada olacak.",

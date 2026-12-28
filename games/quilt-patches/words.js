@@ -13,7 +13,7 @@
     best:'最高分|Best|最高点|최고점|Record|Rekord|Récord|Recorde|Kỷ lục|Rekor|Terbaik|最高分|Рекорд|Record',
     chain:'连击|Streak|連続|연속|Série|Serie|Racha|Combo|Đường kẻ|Çizgi|Berturut-turut|連擊|Стрик|Striscia',
     cross:'十字！|Cross!|クロス！|십자!|Croix !|Kreuz!|¡Cruce!|Cruz!|Thánh giá!|Haç!|Salib!|十字！|Кросс!|Croce!',
-    moves:'剩余步数|Moves left|残り手数|남은 횟수|Coups restants|Züge übrig|Jugadas|Jogadas|Đi sang trái|Sola hareket et|Pindah ke kiri|剩餘步數|Движение влево|Si sposta a sinistra',
+    moves:'剩余步数|Moves left|残り手数|남은 횟수|Coups restants|Züge übrig|Jugadas|Jogadas|Lượt còn lại|Kalan hamle|Sisa langkah|剩餘步數|Осталось ходов|Mosse rimaste',
     buttons:'纽扣|Buttons|ボタン|단추|Boutons|Knöpfe|Botones|Botões|Nút|Düğmeler|Tombol|紐扣|Кнопки|Pulsanti',
     lines:'消除|Lines|ライン|줄|Lignes|Linien|Líneas|Linhas|Đường|Satırlar|Baris|消除|Линии|Linee',
     intro:'拖入布片，铺满一行或一列|Drag a patch to fill a row or column|布を置いて縦か横をそろえよう|조각을 끌어 가로나 세로 한 줄을 채워요|Glissez une pièce pour remplir une ligne ou colonne|Fülle eine Reihe oder Spalte mit Stoff|Arrastra y completa filas o columnas|Arraste e complete linhas ou colunas|Kéo một vết đục để lấp đầy một hàng hoặc cột|Bir satırı veya sütun doldurmak için bir patch çekin|Seret patch untuk mengisi baris atau kolom|拖入布片，鋪滿一行或一列|Перетащите патч, чтобы заполнить строку или столбец|Trascinare una patch per riempire una riga o colonna',

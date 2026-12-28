@@ -204,5 +204,5 @@ Folio.register({
   ],
   catA: ['蓝猫', 'Blue', '青', '파랑', 'Bleu', 'Blau', 'Azul', 'Azul', "Xanh dương", "Mavi", "Biru", "藍貓", "Синий", "Blu"],
   catB: ['橘猫', 'Orange', '橙', '주황', 'Orange', 'Orange', 'Naranja', 'Laranja', "Cam", "Portakal", "Oranye", "橘貓", "Оранжевый", "Arancio"],
-  remaining: ['余牌', 'Cards left', '残り札', '남은 카드', 'Cartes', 'Restkarten', 'Cartas', 'Cartas', "Còn thẻ", "Geri kalan kart sayısı", "Kartu tersisa", "餘牌", "Осталось карт", "Carte a sinistra"],
+  remaining: ['余牌', 'Cards left', '残り札', '남은 카드', 'Cartes', 'Restkarten', 'Cartas', 'Cartas', "Còn thẻ", "Geri kalan kart sayısı", "Kartu tersisa", "餘牌", "Осталось карт", "Carte rimaste"],
 });

@@ -619,7 +619,7 @@ BooplandI18n.register('hoop', {
     "quiet": "Disattiva audio",
     "select": "Scegli un livello",
     "level": "Livello {n}",
-    "jumps": "{n} a sinistra",
+    "jumps": "Salti: {n}",
     "drag": "Trascinare per mirare l'arco verde.",
     "first": "Scorrere a sinistra per prendere sulla destra.",
     "direct": "Prendere nel mezzo per andare su.",

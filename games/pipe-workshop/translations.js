@@ -827,7 +827,7 @@
       "ruleHint": "Bir ipucu, bir boruyu referans-çözüm pozisyonuna koyar ve kilitler, önce yanlış kilitler düzeltir. İpuçları sınırsızdır; Undo ayrıca ipuçları ve kilitler tersine çevirir.",
       "ruleCheck": "Check, pas rengi halkalarla açık sonları işaretler ve bağlantısız taşları rapor eder. Kaybedilen hayat ya da geri sayım yok. Uyumlu olmaya devam edin.",
       "ruleSave": "İlerleme bu cihazda kaydedilir ve geri döndüğünüz zaman devam eder. Değişen seviyeler tamamlama damgalarını tutar ama bitmeyen tahtı yeniden başlatır. Depolama engellenirse, tüm oturumu oynatmaya devam edebilirsiniz.",
-      "ruleKeys": "Klavye: ok seç; Enter / Uzay sağa dön; Q veya Shift+Enter sağa karşı dön; F kilitler; U / Z geri al; H ipuçları. Tab diğer kontrollere ulaşıyor.",
+      "ruleKeys": "Oklarla seç, Enter veya Boşluk ile saat yönünde, Q veya Shift+Enter ile ters yönde döndür. F kilitle, U / Z geri al, H ipucu. Tab ile diğer düğmelere geç.",
       "ruleJourney": "99 Planlar içeride 11 chapters and five sizes, from 3×3 iki 7×7. Bir bölüm seç ve zorla beklememek için istediğiniz zaman devam edin.",
       "levelHelp": "Tüm planlar hazır. Değiştirme bitmemiş tahtı yeniden başlatır; tamamlanma damgaları korunur.",
       "restartText": "Bu seviyenin orijinal karıştırmasını geri getir ve kilidini aç, geçmişi, ipuçlarını ve zamanı geri al. Tamamlama damgaları saklanıyor.",

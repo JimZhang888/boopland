@@ -56,7 +56,7 @@
     ],
     "tr": [
       "Dalgadaki yunus|Lighthouse Cove|Windmill Adası|Ay Denizi|Sonsuz|Seyahat|Ses açık|Sessize al|Nasıl oynanır|Duraklat|Kapat", "Tut, dal · Bırak, sıçra|Tut, dal|Bırak!",
-      "Ekranı veya Uzayı dalmak için tut. Atlamak için bırak. Daha yüksek atlamak için daha derine dal.|Su altındaki okta bırak ve halkaların içindeki noktaları takip et. Havada dur, daha hızlı düşeceksin.|Pas vermek için ringe ulaş. Üç yıldız için her yüzüğü al. Zincirler ve merkez vuruşları ekstra puan kazanır.|Endless'ta, bir hata bir kalbe mal olur. Arka arkaya sekiz yüzük aldıkça bir tane geri alırsın.",
+      "Dalmak için ekranı veya Boşluk tuşunu basılı tut, sıçramak için bırak. Ne kadar derine dalarsan o kadar yükseğe sıçrarsın.|Su altındaki okta bırak ve halkaların içindeki noktaları takip et. Havada dur, daha hızlı düşeceksin.|Pas vermek için ringe ulaş. Üç yıldız için her yüzüğü al. Zincirler ve merkez vuruşları ekstra puan kazanır.|Endless'ta, bir hata bir kalbe mal olur. Arka arkaya sekiz yüzük aldıkça bir tane geri alırsın.",
       "Devam et|Tekrar dene|İleri|Anladım|Başardık!|Tekrar dene|Tüm halkalar!|Yolculuk bitti|Yeni kayıt|Puan|En iyi zincir|Merkezi vuruşlar|Yüzükler {n} / {max}|{n} daha lazım|En iyi puan|NGC {n} için sonuçlar|Dal!|Daha derine dal|Daha az dal|Çok erken|Çok geç"
     ],
     "id": [
@@ -70,7 +70,7 @@
     ],
     "ru": [
       "Дельфин на волне|Бикон-Бей|Милл-Айл|Лунное море|Без конца|Путевые расходы|Звук вкл.|Без звука|Как играть|Пауза|Закрыть", "Держи — нырок · Отпусти — прыжок|Держи — нырок|Отпусти!",
-      "Держите экран или пространство, чтобы погрузиться. Отпустите, чтобы прыгать. Погружение глубже, чтобы прыгать выше.|Отпустите на подводной стрелке и следуйте точкам через кольца. Держите в воздухе, чтобы падать быстрее.|Достичь кольцо цель, чтобы пройти. Получить каждое кольцо для трех звезд. Цепи и центр hits зарабатывают дополнительные очки.|В Endless, промах стоит сердца. Получите один обратно за каждые восемь колец подряд.",
+      "Зажми экран или пробел, чтобы нырнуть, отпусти для прыжка. Чем глубже нырнёшь, тем выше прыгнешь.|Отпустите на подводной стрелке и следуйте точкам через кольца. Держите в воздухе, чтобы падать быстрее.|Достичь кольцо цель, чтобы пройти. Получить каждое кольцо для трех звезд. Цепи и центр hits зарабатывают дополнительные очки.|В Endless, промах стоит сердца. Получите один обратно за каждые восемь колец подряд.",
       "Продолжить|Ещё раз|Далее|Понятно|Сделал!|Ещё раз|Все кольца!|Путешествие по|Новый рекорд|Счёт|Лучшая цепь|Центральные удары|Кольца {n} / {max}|Необходимо еще {n}|Лучший результат|Поездка {n}|Дайв!|Погружение глубже|Дайв меньше|Рано|Поздно"
     ],
     "it": [

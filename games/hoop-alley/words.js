@@ -119,13 +119,13 @@ const rows={
     "Счёт|Рекорд|Новый рекорд|Сцена чиста!|Всё пройдено!|Время истекло|Ещё раз|Следующий этап|Заново", "Близко|Средний|Фар|Изменить расстояние|Изменение суда|Двигающийся обруч|Плейн-Три-Лэйн|Мост Сансет|Бикон-Бей",
     "Смахните в сторону обруч и отпустите|Первый выстрел начинает часы|Цель плоский, чтобы банк его с доски|Ведите движущийся обруч", "Перетащить к обручу. Удерживайте, чтобы просмотреть. Длительное перемещение дает больше высоты, плоский один больше диапазон. Скользите назад, чтобы отменить.",
     "Свиш без прикосновения к доске или ободу. Вкладывай деньги в банк. Очистить этап с двумя выстрелами осталось три звезды.", "Получаете 2 балла за корзину, плюс 1 балл за swish или банк. Стриты добавляют до 3 дополнительных очков, последовательные свиш-игры добавляют еще 1.",
-    "Извлечение ← → для диапазона, ↑ ↓ для высоты, пространство, чтобы стрелять и Esc, чтобы отменить или приостановить."
+    "← → — дальность, ↑ ↓ — дуга броска, пробел — бросить, Esc — отменить или поставить на паузу."
   ],
   "it": [
     "Canestri nel vicolo|Stage|30 secondi|Allenamento|Come si gioca|In pausa|Riprendi|Attiva audio|Disattiva audio|Stage", "Cestini|Vuoto|Banche|Striscia|Striscia di Swish|Gol!|Striscia ×{n}|Continuo vuoto × {n}|Banca in esso|Prova un colpo pulito|Troppo corto|Troppo lontano|E' uscito|{n} colpi lasciati",
     "Punti|Record|Nuovo best|Libero il palco!|Tutto fatto!|Il tempo è scaduto|Rigioca|La prossima tappa|Riavvia", "Vicino|Metà|Lontano|Cambia distanza|Cambiare il campo|Canestro mobile|Albero di Piante|Ponte del tramonto|Guida di Lighthouse Bay",
     "Scorrere verso il cerchio e rilasciare|Il primo colpo fa partire l'orologio|Mira più piatto per bancarlo fuori dalla tavola|Guida il cerchio in movimento",
-    "Scorri verso il cerchio. Un movimento più lungo dà più altezza, un movimento più piatto un'altra gamma. Scorri indietro per annullare.", "Swish senza toccare la tavola o il bordo. Non e' vero. Cancella un livello con due colpi a sinistra per tre stelle.",
+    "Scorri verso il cerchio. Un movimento più lungo dà più altezza, un movimento più piatto un'altra gamma. Scorri indietro per annullare.", "Un canestro pulito non tocca né il tabellone né il ferro. Per un tiro di sponda, colpisci prima il tabellone. Completa il livello con due tiri di riserva per ottenere tre stelle.",
     "Guadagna 2 per ogni carrello, più 1 per uno swish o banca. Le strisce aggiungono fino a 3 più, swishes consecutivi un altro 1.", "Uso ← → per la portata, ↑ ↓ per l'altezza, Spazio per sparare e Esc per annullare o mettere in pausa."
   ]
 };

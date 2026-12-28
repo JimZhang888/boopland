@@ -31,7 +31,7 @@
     right:'右洞|Right hole|右の穴|오른쪽 굴|Trou droit|Rechtes Loch|Agujero derecho|Toca direita|Lỗ phải|Sağ delik|Lubang kanan|右洞|Правая отверстие|Foro a destra',
     nuts:'果仁|Kernels|実|알맹이|Cerneaux|Kerne|Nueces|Nozes|Hạt nhân|Kerneller|Kernel|果仁|Ядра|Noccioli',
     combo:'连击|Streak|連続|연속|Série|Serie|Racha|Sequência|Đường kẻ|Çizgi|Berturut-turut|連擊|Стрик|Striscia',
-    strikes:'剩余锤数|Swings left|残りの打数|남은 망치 횟수|Coups restants|Schläge übrig|Golpes restantes|Golpes restantes|Đi sang trái|Sola dönüyor|Berputar ke kiri|剩餘錘數|Свинги левый|Oscillazioni a sinistra',
+    strikes:'剩余锤数|Swings left|残りの打数|남은 망치 횟수|Coups restants|Schläge übrig|Golpes restantes|Golpes restantes|Lượt đập còn lại|Kalan vuruş|Sisa pukulan|剩餘錘數|Осталось ударов|Colpi rimasti',
     points:'分数|Score|スコア|점수|Score|Punkte|Puntos|Pontos|Điểm|Puan|Skor|分數|Счёт|Punti',
     record:'最长连击 {n}|Best streak {n}|最高 {n} 連続|최고 연속 {n}회|Meilleure série {n}|Beste Serie {n}|Mejor racha {n}|Melhor sequência {n}|Điểm cao nhất {n}|En iyi seri {n}|Kemenangan beruntun tertinggi {n}|最長連擊 {n}|Лучшая серия {n}|Migliore striscia {n}',
     win:'核桃丰收！|What a haul!|大収穫！|풍년이에요!|Belle récolte !|Tolle Ernte!|¡Qué cosecha!|Que colheita!|Thật là một cuộc đua!|Ne kadar güzel!|Apa yang ditarik!|核桃豐收！|Какой улов!|Che bel lavoro!',

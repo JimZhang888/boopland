@@ -8,7 +8,7 @@ en:[
 "vi": [
     "Gấu mèo tinh nghịch", "Một thị trấn nhỏ, một cuốn sổ nhỏ uốn lượn", "Thị trấn bận rộn. Anh vừa thức dậy. Đi lại vài thứ và làm cho ngày hôm nay không bình thường nữa.",
     "Hãy can thiệp", "Tiếp tục", "Tạm dừng", "Tiếp tục", "Ghi chú của Mischief", "Cách chơi", "Đóng", "Dọn dẹp khu vực này đi", "Trả lại những vật dụng trong khu vực này cho người dân? Những ghi chú hoàn thành ở lại. Các vật thể đến thăm cũng về nhà.",
-    "Mục tiêu", "Hủy", "Click để đi · WASD/ mũi tên · E chọn/ thả · Không gian", "Bước", "Thị trấn từ trên xuống. Nhấn vào các vật để đến gần và nhặt lên; nhấn vào mặt đất để đi. E nhặt lên hoặc thả xuống, Space chirps.",
+    "Mục tiêu", "Hủy", "Chạm để đi · WASD / phím mũi tên · E cầm, thả · Phím cách kêu", "Bước", "Thị trấn từ trên xuống. Nhấn vào các vật để đến gần và nhặt lên; nhấn vào mặt đất để đi. E nhặt lên hoặc thả xuống, Space chirps.",
     "Nói lên đi", "Nghe này", "Bỏ xuống đi", "Đi gần hơn tới vật thể được đánh dấu bằng kim cương.", "Đang mang: {item}", "Được {item}", "Bỏ xuống {item}",
     "Trốn trong rổ! Người dân không thể nhìn thấy bên trong.", "Đưa đến bờ đường. Vật của bạn vẫn ở đó; ghi chú hoàn thành cũng ở đó.", "Bảng ghi chú đã được lưu",
     "Không có bộ nhớ lưu trữ. Bạn có thể chơi, nhưng tiến trình không thể tồn tại khi đóng trang.", "Sổ cũ không đọc được, một ngày mới đã bắt đầu an toàn.",
@@ -29,7 +29,7 @@ en:[
 "tr": [
     "Yaramaz rakun", "Küçük bir kasaba, eğri küçük bir defter", "Şehir meşgul. Daha yeni uyandın. Birkaç şeyi değiştir ve bugünü biraz daha sıradan kıl.",
     "Hadi karışalım", "Devam", "Duraklat", "Devam et", "Ne", "Nasıl oynanır", "Kapat", "Burayı temizle", "Bu bölgedeki nesneleri evlerine geri göndermek mi? Tamamlanmış notlar kalıyor. Ziyaret edilen nesneler de eve gider.",
-    "Geri dönen nesneler", "İptal", "Yürümek için tıkla · WASD / ok · E seç/at · Uzay gürültüsü", "Hamle", "Yukarıdan aşağıya şehir. Yaklaşmak ve kaldırmak için nesnelere tıkla; yürümek için yere tıkla. E kaldırır veya bırakır, Uzay çığlıklar saçar.",
+    "Geri dönen nesneler", "İptal", "Dokunarak yürü · WASD / oklar · E al veya bırak · Boşluk ses çıkar", "Hamle", "Kasabaya yukarıdan bak. Bir eşyaya dokunarak yanına git ve al. Yere dokunarak yürü. E al veya bırak, Boşluk ses çıkar.",
     "Bağır", "Aç şunu", "İndir", "Elmas ile işaretlenen bir nesneye yaklaş.", "Taşıma: {item}", "{item}'yi aldım", "{item}'yi bırak", "Sepete sakla! Yerliler içeriyi göremiyor.",
     "Yol kenarından eskort. Nesneniz orada kalıyor, tamamlanmış notlar da orada kalıyor.", "Not defteri kaydedildi", "Depolama mevcut değil. Oynayabilirsin ama ilerleme sayfayı kapatarak devam edemez.",
     "Eski not defteri okunmazdı.", "Yeni bir gün", "Tüm defter yeniden başlatılır mı? Bu ilerlemenin yerini alıyor.", "Çok güzel bir karmaşa", "18 küçük sürpriz harika bir gün yaptı. Sonunda komşuların farkına varacaklar ki sen sadece pikniğe katılmak istedin.",
@@ -83,7 +83,7 @@ en:[
 "ru": [
     "Енот-проказник", "Городок, маленькая, кривая тетрадка", "Город занят. Ты только что проснулся. Переместите несколько вещей и сделайте сегодня немного менее обычными.",
     "Давайте вмешаться", "Продолжить", "Пауза", "Продолжить", "Записки о злодеяниях", "Как играть", "Закрыть", "Убираемся в этом районе", "Вернуть объекты в этом районе в свои дома? Завершенные заметки остаются. Посещение объектов также идет домой.",
-    "Возвращаемые объекты", "Отмена", "Нажмите, чтобы ходить · WASD / стрелки · E подбирать/сбросить · Космический звук", "Ход", "Город сверху вниз. Нажмите объекты, чтобы подойти и поднять; нажмите землю, чтобы идти. E выбирает или падает, Космический шипит.",
+    "Возвращаемые объекты", "Отмена", "Нажми, чтобы идти · WASD / стрелки · E взять или положить · Пробел подать голос", "Ход", "Городок сверху. Нажми на предмет, чтобы подойти и взять его, или на землю, чтобы идти. E — взять или положить, пробел — подать голос.",
     "Чирп", "Пикап", "Положить", "Подойдите ближе к объекту, отмеченному ромбом.", "Перевозка: {item}", "Поднято {item}", "Уложенные {item}", "Спрятанный в корзине! Жители не могут видеть внутри.",
     "Сопровождаем к дороге. Ваш объект остается там; завершенные заметки также остаются.", "Сохранение блокнота", "Хранение недоступно. Вы можете играть, но прогресс не может пережить закрытие страницы.",
     "Старый блокнот был нечитаемым. Новый день безопасно начался.", "Новый день", "Запустить весь блокнот заново? Это заменяет ваш прогресс.", "Прекрасный небольшой беспорядок",

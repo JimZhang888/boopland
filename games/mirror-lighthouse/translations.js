@@ -836,7 +836,7 @@ BooplandI18n.register('mirror-lighthouse', {
     "again": "Tekrar yelken aç",
     "point": "Aynayı {pos}'ye çevir.",
     "rules": "Aynayı çeyrek döndür. Işıkları aynı anda her fenerin üzerine yönlendir.",
-    "keys": "Aynayı seçmek için Tab tuşunu, döndürmek için ise Uzay tuşunu veya Enter tuşunu kullanın.",
+    "keys": "Tab ile mercek seç, Boşluk veya Enter ile döndür.",
     "lamp": "Kaynak",
     "mirror": "Ayna",
     "tower": "Beacon",

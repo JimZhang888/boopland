@@ -10,7 +10,7 @@ const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 // This order also defines the columns of the compact in-game dictionaries.
 const codes = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
 
-function languageApi(preferred, saved, query = '') {
+function languageApi(preferred, saved, query = '', storage = { getItem: () => saved }) {
   const window = { addEventListener() {}, dispatchEvent() {} };
   const document = {
     currentScript: { src: 'https://example.test/i18n.js' },
@@ -18,7 +18,7 @@ function languageApi(preferred, saved, query = '') {
   };
   vm.runInNewContext(read('i18n.js'), {
     window, document, URL, CustomEvent: class {},
-    navigator: { language: preferred }, localStorage: { getItem: () => saved },
+    navigator: { language: preferred }, localStorage: storage,
     location: new URL('https://example.test/games.html' + query)
   });
   return window.BooplandI18n;
@@ -39,6 +39,52 @@ test('System language, explicit selection and regional variants are resolved con
     assert.equal(new URL(api.withLanguage('./games.html?page=3')).searchParams.get('lang'), code);
     assert.equal(new URL(api.withLanguage('./games.html?page=3')).searchParams.get('page'), '3');
     assert.ok(api.t('common.back').trim());
+  }
+});
+
+test('Recent selections affect the menu only and ignore bad or inaccessible storage', () => {
+  const data = new Map([['boopland-recent-languages', 'invalid']]);
+  const storage = { getItem: k => data.get(k), setItem: (k, v) => data.set(k, v) };
+  const api = languageApi('en', null, '', storage);
+  const order = api => Array.from(api.orderedLanguages(), item => item.code);
+  assert.deepEqual(order(api), codes);
+  for (const language of ['it', 'vi', 'tr', 'ru', 'tr']) api.setLanguage(language);
+  assert.deepEqual(order(api).slice(0, 3), ['tr', 'ru', 'vi']);
+  assert.deepEqual(Array.from(api.languages, item => item.code), codes);
+  const linked = languageApi('en', null, '?lang=ja', storage);
+  assert.deepEqual(order(linked).slice(0, 3), ['ja', 'tr', 'ru']);
+  assert.equal(data.get('boopland-language'), 'tr');
+  assert.equal(new Set(order(linked)).size, codes.length);
+  const blocked = () => { throw Error('storage disabled'); };
+  const privateTab = languageApi('en', null, '', { getItem: blocked, setItem: blocked });
+  privateTab.setLanguage('vi');
+  assert.equal(privateTab.language, 'vi');
+  assert.deepEqual(order(privateTab), codes);
+});
+
+test('Static lobby data is current and every description matches the unsorted registry', () => {
+  require('node:child_process').execFileSync(process.execPath, [
+    path.resolve(__dirname, '../scripts/update-lobby-data.cjs'), '--check'
+  ]);
+  const full = {}, lite = {};
+  vm.runInNewContext(read('gamelist.js'), { window: full });
+  vm.runInNewContext(read('assets/lobby/gamelist.js'), { window: lite });
+  assert.deepEqual([...lite.GAME_PICKS], [...full.GAME_PICKS]);
+  assert.equal(lite.GAME_LIST.length, full.GAME_LIST.length);
+  assert.deepEqual(Object.keys(lite.GAME_DESCRIPTION_VERSIONS).sort(), codes.slice(1).sort());
+  for (const code of codes.slice(1)) {
+    const version = lite.GAME_DESCRIPTION_VERSIONS[code];
+    vm.runInNewContext(read('assets/lobby/descriptions-' + code + '.js'), { window: lite });
+    const descriptions = lite.GAME_DESCRIPTIONS[version];
+    assert.equal(descriptions.length, full.GAME_LIST.length);
+    for (const [i, game] of lite.GAME_LIST.entries()) {
+      const { locales, ...fields } = full.GAME_LIST[i];
+      const { locales: titles, ...compact } = game;
+      if (code === 'en') assert.equal(JSON.stringify(compact), JSON.stringify(fields));
+      assert.equal(titles[code].title, locales[code].title);
+      assert.equal(titles[code].description, undefined);
+      assert.equal(descriptions[i], locales[code].description);
+    }
   }
 });
 

@@ -70,7 +70,7 @@
       "Köprü bağlandı!", "Nehrin karşısında!", "Tüm nehirler geçildi!", "Atış {n} · NGC {u} için sonuçlar", "{n}/{m}'i temizledim  ·  ✦ {g}", "Altın havuç!",
       "Köprü tamamlandı!", "Sahneye veya kapıya dokun. Her balık arkasında bir kağıt adım bırakır ve sonra yüzmeye devam eder.", "Bunny sadece parmak iziyle yürür. Araları kısa tutun ve yükseklik değişiklikleri kıyıdaki bir işaret içinde olsun. Yeşil bağlantılar olası adımları gösterir.",
       "Durdurduğunuzda ateş edebilirsiniz. Yavaş hızda çalışır. Adım bir çerçeve ileri gider. Son atışta durdurma işlemini geri al.", "İpucu ve geri alma olmadan altın havuç kazan.",
-      "Atış için uzay, durdurmak için P, yavaşlamak için S → Adım için, Z geri almak için, H ipucu için, R tekrar denemek için, L seviyeler için.", "Gamepad A ateş etmek veya seçmek, B geri almak veya geri dönmek, X yavaşlamak, Y adım, Başlat durdurmak, LB yardım için, RB bir ipucu için. Menüler için D-pad'i kullan ve tekrar denemek için sağ çubuğa basın."
+      "Boşluk fotoğraf çek · P duraklat · S yavaşlat · → tek kare · Z geri al · H ipucu · R yeniden başla · L bölüm seç", "Gamepad A ateş etmek veya seçmek, B geri almak veya geri dönmek, X yavaşlamak, Y adım, Başlat durdurmak, LB yardım için, RB bir ipucu için. Menüler için D-pad'i kullan ve tekrar denemek için sağ çubuğa basın."
     ],
     "id": [
       "Rakit Jembatan", "Coba lagi", "Cara bermain", "Level", "Naik atau turun ≤ 1", "Ikan melompat antara dua bank. Tekan untuk menembak.", "Lambat", "Jeda",
@@ -101,7 +101,7 @@
       "Расчищено {n}/{m}  ·  ✦ {g}", "Золотая морковь!", "Мост готов!", "Нажмите на сцену или затвор. Каждая рыба оставляет бумажный шаг на спине, а затем плавает дальше.",
       "Кролик ходит только по отпечаткам. Зазоры должны быть небольшими, а изменения высоты должны быть в пределах одной отметки на берегу. Зеленые ссылки показывают возможные шаги.",
       "Вы можете стрелять, пока приостановлен. Медленные движения на ¼ скорости. Шаг продвигает на один кадр. Отмена паузы на последнем кадре.", "Выиграйте золотой морковь без подсказок или отмены.",
-      "Пространство, чтобы стрелять, P, чтобы приостановить, S, чтобы замедлить, → шаг, Z, чтобы отменить, H для подсказки, R, чтобы повторить, L для уровней.",
+      "Пробел — фото, P — пауза, S — замедлить, → — один кадр, Z — отмена, H — подсказка, R — заново, L — выбор уровня.",
       "Геймпад A стрелять или выбрать, B отменить или вернуться, X, чтобы замедлить, Y, чтобы шаг, Начало, чтобы приостановить, LB для помощи, RB для подсказки. Используйте D-pad для меню и нажмите правый стержень, чтобы повторить."
     ],
     "it": [

@@ -57,7 +57,7 @@ quests:['Venda 4 peixes ({n}/4)','Visite os quatro mares ({n}/4)','Registre 8 es
     "ports": ["Reed Light Harbor","Tsushimaportugal_ regions. kgm","Port Vilaworld. kgm","Ay penceresi"],
     "fish": ["Kağıt Sonu","Kavak çizgili balıkçıl","Tavşan balığı","Çevre","Çan balığı","Mürekkep Tanesi","Porselen Taç","Yıldız örümceği","Neden","Yaprak silme","Rüzgarlı","Gece Postası","Kaplan balığı","Bulut Noktası","Ay kabuk","Fener balığı"],
     "help": [
-      "Bir rotanın önizlemesini yapmak için su seçin, sonra Yüz. Ok / WASD bir taş hareket; F balık, Uzay bekler, Esc durdurur. Hareketli görüntüler 1 Saat, balıkçılık 2. Okumak zamanı durdurur.",
+      "Rotayı görmek için suya dokun, sonra yelken aç. Oklar / WASD ile bir kare ilerle. F balık tut, Boşluk bekle, Esc duraklat. Adım 1 saat, balık tutmak 2 saat sürer. Günlüğü okurken zaman durur.",
       "Körfez sakindir; resif her kare için 1 kabuk hasarına neden olur; kanal 2 yakıt kullanır; sisli denizin 2 hasarına neden olabilir. 18:00'den 06:00'e kadar sis diğer yerlere 2 zarar ekler. Her lamba seviyesi, hareket hasarını 1'e düşürür.",
       "Balık sembolleri. Günlük yakalama, yaygın balıklar arasında döner; derin su ağları üçüncü türleri açığa çıkarır. Her deniz gece balıkçılık döngüsünün başında benzersiz bir gece balığı vardır. Balıkları yerleştirin, döndürün veya otomatik olarak paketleyin. Paketli balıkları alıp yeniden düzenleyeceğim. Yaş, fiyatları %40'a kadar düşürüyor.",
       "Dört liman da balık satıyorlar ve bir gece dinlendikten sonra yakıt ve gövdeyi ücretsiz olarak yeniliyorlar. Her tamamlanmış bölümü bir limana bırak. Kurtarma, Reedlight'a geri döner, yük ve 20 mermi kaybeder. Rekorlar ve yükseltmeler devam ediyor."
@@ -112,7 +112,7 @@ quests:['Venda 4 peixes ({n}/4)','Visite os quatro mares ({n}/4)','Registre 8 es
     "ports": ["Рудный свет","Беллстоун","Саильеф","Лунное окно"],
     "fish": ["Паперфин","Рудка","Клейбек","Четырёххвостая овсянка","Беллспот","Чернильная хлопушка","Фарфоровая корона","Звёздный бархатный луч","Парусный мост","Листочиститель","Ветровая лента","Ночной пост","Вейлхвост","Облачная точка","Лунная раковина","Девлантерн"],
     "help": [
-      "Выберите воду, чтобы просмотреть маршрут, а затем выберите Парус. Стрелки / WASD переместить одну плитку; F рыбы, Космос ожидает, Esc паузы. Перемещение занимает 1 час, рыбалка 2. Чтение останавливает время.",
+      "Нажми на воду для просмотра маршрута и отправляйся в путь. Стрелки / WASD — на клетку, F — рыбалка, пробел — ждать, Esc — пауза. Ход занимает час, рыбалка — два. При чтении дневника время стоит.",
       "Залив спокойный; риф наносит 1 урон корпусу на квадратик; канал использует 2 топлива; туманное море наносит 2 урон. С 18:00 до 06:00 туман наносит 2 ед. урона в других местах. Каждый уровень лампы уменьшает урон от действия на 1.",
       "Рыба на символах дна. Дневной улов проходит через обычную рыбу; глубоководная сеть открывает третий вид. В каждом море есть уникальная ночная рыба в начале цикла ночного вылова. Размещение, поворот или автоматическая упаковка рыбы. Поднять упакованные рыбы, чтобы переупорядочить. Возраст снижает цены до минимума 40%.",
       "Все четыре порта продают рыбу и восстанавливают топливо и корпус бесплатно после ночного отдыха. Доставьте каждую завершенную главу в порт. Спасение возвращает вас на Ридлайт, где вы теряете груз и до 20 снарядов. Записи и обновления остаются."

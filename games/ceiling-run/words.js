@@ -44,7 +44,7 @@
     "tr": [
       "Takla atan paket", "Rotalar", "Nasıl oynanır", "Duraklat", "Kapat", "Ses açık", "Ses kapalı", "Döndürmek için dokun", "Boşluk", "Alıştırma", "Sonsuz", "Rotalar",
       "Tekrar dene", "Devam et", "İleri", "Başla", "Teslim edildi!", "Tüm paketler!", "Bariyer vurdu", "Pratik bitti", "Rekor", "Paketler", "En iyi seri", "İsabet",
-      "Yavaş bir tempo, vuruşlarda durma. Puan kaydedilmedi.", "Yükseğe dönmek için dokun!", "Bayrağa ulaş. Üç yıldız için her paketi topla.", "Yerçekimi çevirmek ve çizgili engellerden kaçmak için Uzay tuşuna dokun veya basın.",
+      "Yavaş bir tempo, vuruşlarda durma. Puan kaydedilmedi.", "Yükseğe dönmek için dokun!", "Bayrağa ulaş. Üç yıldız için her paketi topla.", "Yer çekimini tersine çevirmek için dokun veya Boşluk tuşuna bas. Çizgili engellerden kaç.",
       "Ortadan geçmek için yeşil okları çevir.", "Yeşil okları çevirin. Havada bir paket var.", "Aşağıya dönmek için tekrar dokun!", "Biraz daha erken dönmeye çalış.",
       "Geri dönmeden bariyeri temizle.", "Ortadan geçmek için yeşil okları çevir.", "Yol {n}", "Hepsi teslim edildi!", "Almond Lane", "Deniz rüzgarı", "Maple Leaf",
       "Günbatımı", "Yeni rekor!"

@@ -888,7 +888,7 @@ if (window.BooplandI18n) BooplandI18n.register('deskCurling', {
     "draw": "Dan tie!",
     "hint": "Seret ke depan dari topi",
     "missed": "Cap terakhir keluar",
-    "tally": "Total · Sun {a} / Moon {b}",
+    "tally": "Total · Tim Matahari {a} / Tim Bulan {b}",
     "instructions": "Berturut-turut dengan tiga cap masing-masing. Seret ke depan dari tutup dan lepaskan. seret yang lebih panjang mengirimkannya lebih jauh. Anda juga dapat menekan meja untuk bertujuan, mengatur daya, lalu tekan Flick cap.\n\nBump cap apapun, termasuk Anda sendiri. Caps yang melintasi perbatasan adalah keluar. Setelah enam tembakan, tim dengan topi yang selamat terdekat ke pusat mendapatkan satu poin. Jarak yang sama atau meja kosong berarti kesepakatan. Skor dihitung dan tim yang mulai bertukar setiap putaran.",
     "resetQuestion": "Memulai dari awal membersihkan meja dan kedua skor.",
     "lastTurn": "{team} · tembakan terakhir",

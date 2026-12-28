@@ -71,7 +71,7 @@
       "Gözlemlendi!", "Tekrar dene", "Güvenli kaç!", "Tüm katlar temiz!", "Sonraki bölüm", "Anladım", "Rekor · {n} hamle", "Altın · en kısa yol", "{n} / {total} seviye temiz",
       "Tüm yıldızları toplayıp yeşil bayrağa ulaşmak için yakındaki oklara dokun. Işıklar sadece hareket ettiğinizde veya beklediğinizde çalışır.", "Kırmızı çizgiler bir sonraki turda tehlikeyi gösterir. Oraya inersen yakalanırsın. Kırmızı bir ok devriyenin bir sonraki durağını gösteriyor.",
       "Bardaklar ve kitaplar ışığı engeller. Bir kitaptan sonra yukarı ya da aşağı git. Boşlukları doldurmak için çizgi kullan.", "Mor bir çekmeceye gir ve ikizlerini çıkar. Görünümü döndürmek için masayı çekin.",
-      "Oklar veya WASD hareket etmek, Uzay beklemek, Q / E dönmek, Z geri almak için.", "Çizgilerden kaçının. Bu hareketi geri alabilirsiniz.", "Devam et"
+      "Oklar veya WASD ile ilerle, Boşluk ile bekle, Q / E ile döndür, Z ile geri al.", "Çizgilerden kaçının. Bu hareketi geri alabilirsiniz.", "Devam et"
     ],
     "id": [
       "Penyusup Meja", "Meja 3D. Tekan panah yang berdekatan untuk bergerak.", "Cara bermain", "Aktifkan suara", "Matikan suara", "Pilih tingkat", "Tutup",
@@ -102,7 +102,7 @@
       "Нажмите на близлежащую стрелку, чтобы переместить одно пространство.", "Заметил!", "Ещё раз", "Безопасный побег!", "Все уровни ясные!", "Дальше", "Понятно",
       "Рекорд · Ходов — {n}", "Золото · кратчайший маршрут", "{n}/{total} уровней чисто", "Нажмите на близлежащих стрелок, чтобы собрать все звезды и достичь зеленый флаг. Свет работает только тогда, когда вы двигаетесь или ждете.",
       "Красные полосы указывают на опасность на следующем повороте. Красная стрелка указывает на следующую остановку патруля.", "Кружки и книги блокируют свет. Перейти вверх или вниз по одной книге за раз. Используйте линейки, чтобы пересечь пробелы.",
-      "Шаг в фиолетовый ящик, чтобы выпрыгнуть из его близнец. Перетащите стол, чтобы повернуть вид.", "Стрелки или WASD, чтобы двигаться, пространство, чтобы подождать, Q / E, чтобы повернуть, Z, чтобы отменить.",
+      "Шаг в фиолетовый ящик, чтобы выпрыгнуть из его близнец. Перетащите стол, чтобы повернуть вид.", "Стрелки или WASD — движение, пробел — ждать, Q / E — поворот, Z — отмена.",
       "Избегайте полосы. Ты можешь отменить этот ход.", "Продолжить"
     ],
     "it": [

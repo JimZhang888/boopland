@@ -25,7 +25,7 @@
     gold:['日轮','Suns','太陽','태양','Soleils','Sonnen','Soles','Sóis', "Chó", "Köpekler", "Anjing", "日輪", "Санс", "Suini"],
     violet:['菱形','Gems','ダイヤ','보석','Gemmes','Rauten','Gemas','Gemas', "Hình chữ nhật", "Elmas", "Diamant", "菱形", "Ромб", "Gemme"],
     par:['★ 在 {n} 块内完成','★ Finish in {n} blocks or fewer','★ {n} 個以内でクリア','★ 블록 {n}개 이내에 성공','★ En {n} blocs maximum','★ Höchstens {n} Blöcke','★ Usa hasta {n} bloques','★ Use até {n} blocos', "★ Kết thúc trong {n} khối hoặc ít hơn", "★ {n} blok veya daha az", "★ selesai dalam {n} blok atau kurang", "★ 在 {n} 塊內完成", "★ закончить в {n} блоков или меньше", "★ Finire in {n} blocchi o meno"],
-    left:['剩 {n} 块','{n} left','あと {n} 個','남은 블록 {n}개','Reste {n}','Noch {n}','Quedan {n}','Restam {n}', "Còn {n}", "{n} kalıyor", "{n} tersisa", "剩 {n} 塊", "{n} оставшихся", "{n} a sinistra"],
+    left:['剩 {n} 块','{n} left','あと {n} 個','남은 블록 {n}개','Reste {n}','Noch {n}','Quedan {n}','Restam {n}', "Còn {n}", "{n} kalıyor", "{n} tersisa", "剩 {n} 塊", "{n} оставшихся", "Blocchi: {n}"],
     moves:['用了 {n} 块','Blocks used · {n}','使用数 {n}','사용한 블록 {n}개','Blocs joués · {n}','Blöcke · {n}','Bloques usados · {n}','Blocos usados · {n}', "Khối đã dùng · {n}", "Kullanılan bloklar · {n}", "Blok yang digunakan · {n}", "用了 {n} 塊", "Используемые блоки · {n}", "Blocchi usati · {n}"],
     continue:['下一关','Next trial','次の挑戦','다음 도전','Défi suivant','Weiter','Siguiente reto','Próximo desafio', "Thử thách tiếp theo", "Bir sonraki duruşma", "Percobaan berikutnya", "下一關", "Следующее", "Prossimo processo"],
     won:['挑战成功','Trial complete','クリア！','도전 성공','Défi réussi','Geschafft','Reto superado','Desafio concluído', "Thử nghiệm hoàn tất", "Deneme tamamlandı", "Uji coba selesai", "挑戰成功", "Вызов успешно преодолен", "Prova completata"],

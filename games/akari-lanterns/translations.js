@@ -1234,7 +1234,7 @@
       "ruleNoConflict": "İki lamba birbirini görmesin, aralarında bir duvar olmasa, bir sıra veya sütun boyunca iki lamba.",
       "ruleNumber": "Bir sayı, direkt olarak üst, alt, sol ve sağda bulunan lambaların tam sayısını ifade eder. Diyagonlar sayılmaz; 0 komşu lambalara izin vermez.",
       "ruleNotes": "Notlara geçin × işareti için. Notlar ışığı engellemez. Silmek için tekrar dokun; sağ tıklayarak da not oluşturabilirsiniz.",
-      "keyboardHelp": "Klavye: ok hareket; Uzay veya Enter seçilen modu kullanır; L bir lamba koyar, N bir not işaretler, Delete temizler, Z geri alır. Hatalar her zaman düzeltilebilir. Zaman veya deneme limiti yok.",
+      "keyboardHelp": "Oklarla ilerle. Boşluk veya Enter ile seçili işlemi uygula. L lamba, N not, Delete sil, Z geri al. Hatalarını istediğin zaman düzeltebilirsin. Süre ve deneme sınırı yok.",
       "journey": "60 puzzle'dan birini seçin. Günlük ilerleme ayrı olarak kaydediliyor. İpuçların arasından geçip uygulanan hareketleri geri al.",
       "close": "Devam",
       "levelTitle": "Altmış küçük gece",

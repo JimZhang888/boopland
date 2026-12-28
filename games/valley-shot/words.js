@@ -52,13 +52,13 @@
     "vi": [
       "Xạ thủ thung lũng", "10 viên đạn", "Cẩm nang", "Âm thanh", "Tạm dừng", "Điểm", "Kỷ lục", "Trúng", "Kéo dọc để nhắm, thả để bắn", "Đánh dấu", "Chậm", "Rời khỏi lặp lại",
       "Đặt dấu hiệu cho tầm bắn của mục tiêu ở trung tâm. Thả nó ra trước khi nó đến đường thẳng. Để thêm thời gian cho mục tiêu xa.", "Mục tiêu gần, trung và xa có điểm 100, 200 và 350. Bullseyes tăng điểm gấp đôi. Những cú đánh liên tiếp sẽ tăng thêm điểm.",
-      "Đánh · Bắn không gian · Esc Ngừng", "Mục tiêu", "Chọn bức ảnh để chơi lại", "Chơi lại", "Tiếp tục", "Đánh", "Quá sớm", "Quá muộn", "Quá cao", "Quá thấp",
+      "Phím mũi tên chỉnh độ cao · Phím cách bắn · Esc tạm dừng", "Mục tiêu", "Chọn bức ảnh để chơi lại", "Chơi lại", "Tiếp tục", "Đánh", "Quá sớm", "Quá muộn", "Quá cao", "Quá thấp",
       "Vòng xong rồi", "Kỷ lục mới"
     ],
     "tr": [
       "Vadi nişancısı", "10 atış", "Kılavuz", "Ses", "Duraklat", "Puan", "Rekor", "İsabet", "Nişan almak için dikey olarak çek, ateş etmek için bırak", "Son vuruşu tekrarla",
       "Yavaş hareketli", "Oyun bitti", "Hedef mesafesinin işaretini merkeze doğru doğrula. Dikey çizgiye ulaşmadan bırak. Uzak hedefler için daha fazla zaman ayırın.",
-      "Yakın, orta ve uzak hedefler 100, 200 ve 350 puan alıyor. Bullseyes puanları ikiye katlıyor. Hit serisi bonus verir.", "Nişan al · Uzay Ateşi · Esc Durdur",
+      "Yakın, orta ve uzak hedefler 100, 200 ve 350 puan alıyor. Bullseyes puanları ikiye katlıyor. Hit serisi bonus verir.", "Oklar yükseklik · Boşluk ateş et · Esc duraklat",
       "Hedef", "Yeniden oynanacak bir çekim seç", "Baştan", "Devam et", "Vur", "Çok erken", "Çok geç", "Çok yüksek", "Çok düşük", "Tur bitti", "Yeni kayıt"
     ],
     "id": [
@@ -72,7 +72,7 @@
     "ru": [
       "Снайпер в долине", "10 выстрелов", "Справочник", "Звук", "Пауза", "Счёт", "Рекорд", "Попадания", "Перетащите вертикально, чтобы прицелиться, отпустите, чтобы стрелять",
       "Повторить последний выстрел", "Замедленное движение", "Выход из переигровки", "Выравнивайте метку для диапазона цели с ее центром. Отпустите, прежде чем он достигнет вертикальной линии. Допустим, что у вас больше времени для отдаленных целей.",
-      "Ближайшие, средние и дальние цели оцениваются в 100, 200 и 350. Bullseyes удвоить очки. Стрелы добавляют бонус.", "↑ ↓ Цель · Космический огонь · Esc Пауза",
+      "Ближайшие, средние и дальние цели оцениваются в 100, 200 и 350. Bullseyes удвоить очки. Стрелы добавляют бонус.", "Стрелки высота · Пробел выстрел · Esc пауза",
       "Буллайф", "Выберите кадр для повтора", "Заново", "Продолжить", "Хит", "Рано", "Поздно", "Слишком высокая", "Слишком низкий", "Раунд завершен", "Новый рекорд"
     ],
     "it": [

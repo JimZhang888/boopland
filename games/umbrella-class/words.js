@@ -812,6 +812,6 @@ BooplandI18n.register('umbrella-class', {
     "expertName": "Gemelli",
     "extraRules": "Due regole diverse. Tocca una carta per scoprire quanti concordano, 0-2.",
     "pairCount": "Le possibili coppie",
-    "pickTwo": "Una coppia di sinistra. Tocca entrambe le regole sopra."
+    "pickTwo": "Resta una sola combinazione. Tocca entrambe le regole in alto."
   },
 });

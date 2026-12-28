@@ -1097,7 +1097,7 @@ BooplandI18n.register('miner', {
     "guideNote": "Büyük nuggetler güzel. Biraz sabır istiyorlar.",
     "power": "Vinç",
     "littleNote": "Biraz parlaklık çıkar\nOlağan bir gün.",
-    "keys": "Uzay / ↓ bırak veya yükselt · ^ serbest bırakıldı · P durdur",
+    "keys": "Boşluk / ↓ kancayı at veya hızlan · ↑ bırak · P duraklat",
     "footerNote": "Biraz şans, bir kerede bir kanca.",
     "fire": "Kancayı bırak",
     "bomb": "Yük bırak",

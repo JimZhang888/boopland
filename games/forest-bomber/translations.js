@@ -1846,7 +1846,7 @@ window.BooplandI18n.register('forest',{
     "pond": "L'acqua ferma l'onda e cresce un ponte di gigli.",
     "moon": "Fiori viola chiudono sulla prossima ondata.",
     "finale": "Attraversate lo stagno, poi risparmiate le violette aperte.",
-    "dodge": "{n} a sinistra. Get off piastrelle arancioni.",
+    "dodge": "Mosse rimaste: {n}. Evita le caselle arancioni.",
     "caught": "Preso nell'ondulazione!",
     "empty": "Fuori di frutta",
     "tryUndo": "Annulla alcuni passaggi e prova un punto diverso.",

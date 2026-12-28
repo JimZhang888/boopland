@@ -102,7 +102,7 @@ const messages = {
     "resume": "Uçmaya devam et",
     "soundOn": "Sesi aç",
     "soundOff": "Sesi kapat",
-    "canvas": "Kağıt uçak atıcı. Fare, dokunma, ok tuşları veya WASD ile hareket et. Otomatik ateş. Uzay, silici kullanır.",
+    "canvas": "Kâğıt uçak oyunu. Fare, dokunma veya oklarla hareket et. Otomatik ateş edersin. Boşluk silgiyi kullanır, P duraklatır.",
     "kicker": "Çok maceracı",
     "intro": "Küçük bir uçak yap. Kalemin çizdiği gökyüzünde uçuyorsun.",
     "start": "Uçuş yap",
@@ -113,7 +113,7 @@ const messages = {
     "pickups": "Topla ↑ ateş gücü, ◇ kalkan, ＋ tamir",
     "tip": "Özgür uçuşu · otomatik ateşleme",
     "eraser": "Silme",
-    "eraseLabel": "Gökyüzünü temizle, {value} silici kaldı (Uzay)",
+    "eraseLabel": "Silgiyle temizle · Kalan: {value} (Boşluk)",
     "paused": "Biraz nefes alalım",
     "pausedDesc": "Gökyüzü bekleyebilir. Hazır olduğunda tekrar uç.",
     "over": "Harika bir uçuş",
@@ -222,7 +222,7 @@ const messages = {
     "resume": "Продолжайте летать",
     "soundOn": "Включить звук",
     "soundOff": "Выключить звук",
-    "canvas": "Бумажные самолеты шутер. Перемещение с помощью мыши, касания, клавиши со стрелками или WASD. Автоматический огонь. Пространство использует стержень. P паузы.",
+    "canvas": "Управляй бумажным самолётом мышью, пальцем или стрелками. Стрельба автоматическая. Пробел — ластик, P — пауза.",
     "kicker": "Приключение на обочине",
     "intro": "Сложите маленький самолет. Летаете по небу, нарисованному карандашом.",
     "start": "Полететь ↗",
@@ -233,7 +233,7 @@ const messages = {
     "pickups": "Собирать ↑ огневую мощь, ◇ щит, ＋ ремонт",
     "tip": "Свободный полёт · автоматический огонь",
     "eraser": "Гумка",
-    "eraseLabel": "Очистить небо, осталось {value} стержня (космос)",
+    "eraseLabel": "Очистить ластиком · Осталось: {value} (пробел)",
     "paused": "Небольшая передышка",
     "pausedDesc": "Небо может подождать. Лети снова, когда будешь готов.",
     "over": "Прекрасный небольшой полет",
@@ -324,7 +324,7 @@ fork|金门攒橡皮，蓝门换护盾|Gold charges erasers. Blue shields.|金�
 comboTip|2.6 秒内接力击落，受伤中断|Chain within 2.6s. Damage resets it.|2.6秒以内に連続撃墜。被弾で解除|2.6초 내 연속 격추, 피해 시 중단|Enchaînez en 2,6 s sans dégâts|Serie in 2,6 s ohne Schaden|Encadena en 2,6 s sin daño|Emende em 2,6 s sem dano|Chuỗi trong 2.6 giây. Tấn công sẽ khôi phục nó.|Zincir 2.6 saniye içinde. Hasar onu yeniden başlatır.|Rantai dalam 2.6s. Kerusakan akan meresetnya.|2.6 秒內接力擊落，受傷中斷|Цепь в течение 2.6с. Урон сбросил его.|Catena entro 2.6s. Il danno lo resetta.
 refill|橡皮擦 +1|Eraser +1|消しゴム +1|지우개 +1|Gomme +1|Radierer +1|Goma +1|Borracha +1|Bộ xóa +1|Silgi +1|Penghapus +1|橡皮擦 +1|Гума +1|Gomma da masticare +1
 temporary|仅本次有效|Session only|今回のみ|이번만 저장|Session seule|Nur diese Sitzung|Solo esta sesión|Só nesta sessão|Chỉ phiên này|Bu oturumda|Hanya sesi ini|僅本次有效|Только сейчас|Solo per ora
-eraseHelp|空格或橡皮擦清屏，初始两次。纸带和门也会消失。|Space or eraser clears the screen, including the gate. Start with two.|スペースか消しゴムでゲートごと一掃。初期2回。|스페이스나 지우개로 문까지 지워요. 처음 2회.|Espace ou gomme efface tout, porte comprise. Deux au départ.|Leertaste oder Radierer löscht auch das Tor. Anfangs zwei.|Espacio o goma borra todo, hasta la puerta. Empiezas con dos.|Espaço ou borracha apaga até o portal. Comece com duas.|Space hoặc Eraser xóa màn hình, bao gồm cả cổng. Bắt đầu với hai.|Uzay veya silici ekranı temizler, kapıyı da dahil. İkiyle başla.|Space atau eraser membersihkan layar, termasuk gerbang. Mulai dengan dua.|空格或橡皮擦清屏，初始兩次。紙帶和門也會消失。|Пространство или стержень очищает экран, включая ворота. Начните с двух.|Spazio o gomma cancella lo schermo, compreso il cancello. Inizia con due.
+eraseHelp|空格或橡皮擦清屏，初始两次。纸带和门也会消失。|Space or eraser clears the screen, including the gate. Start with two.|スペースか消しゴムでゲートごと一掃。初期2回。|스페이스나 지우개로 문까지 지워요. 처음 2회.|Espace ou gomme efface tout, porte comprise. Deux au départ.|Leertaste oder Radierer löscht auch das Tor. Anfangs zwei.|Espacio o goma borra todo, hasta la puerta. Empiezas con dos.|Espaço ou borracha apaga até o portal. Comece com duas.|Space hoặc Eraser xóa màn hình, bao gồm cả cổng. Bắt đầu với hai.|Boşluk tuşu veya silgi düğmesiyle ekranı temizle. Başlangıçta iki hakkın var. Şeritler ve kapılar da silinir.|Space atau eraser membersihkan layar, termasuk gerbang. Mulai dengan dua.|空格或橡皮擦清屏，初始兩次。紙帶和門也會消失。|Нажми пробел или ластик, чтобы очистить экран. В начале есть два заряда. Ленты и ворота тоже исчезнут.|Spazio o gomma cancella lo schermo, compreso il cancello. Inizia con due.
 gateGuide|机心穿过缺口。金门 +50，每过三道补一块橡皮，满时另加 100 分。蓝门给护盾。|Guide the center through gaps. Gold gives 50. Every third gold adds an eraser or 100 if full. Blue gives a shield.|機体の中心をすき間へ。金は50点、3回で消しゴム1個か満杯なら100点追加。青はシールド。|기체 중심을 틈으로. 금색은 50점, 세 번마다 지우개 하나 또는 가득 차면 100점 추가. 파랑은 보호막.|Centrez l’avion dans le passage. Or +50. Tous les trois, une gomme ou 100 si plein. Bleu pour le bouclier.|Mitte durch die Lücke führen. Gold gibt 50, jedes dritte einen Radierer oder 100 bei vollem Vorrat. Blau schützt.|Pasa el centro por el hueco. Oro +50. Cada tres, una goma o 100 si está lleno. Azul da escudo.|Passe o centro pela abertura. Ouro +50. A cada três, uma borracha ou 100 se já tiver duas. Azul dá escudo.|Đưa trung tâm qua các khoảng trống. Vàng cho 50. Every third gold adds an eraser or 100 nếu đầy. Màu xanh cho một tấm khiên.|Merkezi boşluklara yönlendir. Altına 50. Üç altının her biri bir silici ekler ya da doluysa 100. Mavi kalkan verir.|Panduan pusat melalui celah. Emas memberi 50. Setiap tiga emas menambahkan sebuah penghapus atau 100 jika penuh. Biru memberi perisai.|機心穿過缺口。金門 +50，每過三道補一塊橡皮，滿時另加 100 分。藍門給護盾。|Направляйте центр через пробелы. Золото дает 50. Каждое третье золото добавляет стержень или 100, если полный. Синий дает щит.|Guida il centro attraverso le lacune. Oro dà 50. Ogni terzo oro aggiunge una gomma o 100 se pieno. Blu dà uno scudo.
 windGuide|青色风带吹偏飞机和笔迹。每累计飞满 3 秒借风一次，获得至少 3 秒三向火力。|Wind bends your path and shots. Every 3s in green currents earns a boost with at least 3s of triple fire.|緑の風で機体と弾が流れる。計3秒ごとに風力獲得、3方向発射が最低3秒続く。|초록 바람에 기체와 탄이 밀려요. 누적 3초마다 바람을 얻어 3방향으로 최소 3초 발사해요.|Le vent dévie avion et tirs. Toutes les 3 s dans le courant vert, un élan et au moins 3 s de tir triple.|Wind lenkt Flug und Schüsse ab. Je 3 s im grünen Wind gibt es einen Schub mit mindestens 3 s Dreifachschuss.|El viento desvía avión y tiros. Cada 3 s en la franja verde ganas un impulso con tiro triple de al menos 3 s.|O vento desvia o avião e os tiros. A cada 3 s na faixa verde, ganhe um impulso com pelo menos 3 s de tiro triplo.|Gió làm mòn đường đi của anh và bắn. Mỗi 3s trong dòng xanh sẽ tăng thêm ít nhất 3s bắn ba lần.|Rüzgar yolunu eğer ve ateş eder. Yeşil akımlardaki her 3s en az 3s üçlü ateş ile bir güçlendirme kazanır.|Angin membengkokkan jalanmu dan tembakan. Setiap 3s dalam arus hijau mendapatkan dorongan dengan setidaknya 3s dari api triple.|青色風帶吹偏飛機和筆跡。每累計飛滿 3 秒借風一次，獲得至少 3 秒三向火力。|Ветер изгибает твой путь и стреляет. Каждые 3с в зеленых течениях получает подъем с по крайней мере 3с тройного огня.|Il vento piega il tuo percorso e colpi. Ogni 3s nelle correnti verdi guadagna un boost con almeno 3s di triplo fuoco.
 starsGuide|坚持到倒计时结束并完成目标得一星。无伤、不用橡皮各加一星。|Survive to the end and meet the goal for one star. One extra each for no damage and no eraser.|時間内に目標を達成して最後まで飛ぶと星1つ。無傷と消しゴム未使用で各1つ追加。|끝까지 살아남고 목표를 이루면 별 하나. 무피해와 지우개 미사용 시 각각 하나 더.|Tenez jusqu’au bout avec l’objectif atteint pour une étoile. Une de plus sans dégâts et une sans gomme.|Überlebe bis zum Ende und erreiche das Ziel für einen Stern. Je ein weiterer ohne Schaden und ohne Radierer.|Sobrevive y logra la meta para una estrella. Una más sin daño y otra sin goma.|Sobreviva e cumpra a meta para ganhar uma estrela. Mais uma sem dano e outra sem borracha.|Sống sót đến cuối và đạt được mục tiêu cho một ngôi sao. Một cái thêm cho mỗi người không bị hư hại và không có bút xóa.|Sonuna kadar hayatta kalın ve bir yıldız için hedefe ulaşın. Her biri zarar vermemek ve silinmek için birer tane daha.|Tetap hidup sampai akhir dan memenuhi tujuan untuk satu bintang. Satu ekstra setiap untuk tidak ada kerusakan dan tidak ada penghapus.|堅持到倒計時結束並完成目標得一星。無傷、不用橡皮各加一星。|Выжить до конца и встретить цель для одной звезды. По одному дополнительно для каждого без повреждений и без стержня.|Sopravvivere fino alla fine e raggiungere l'obiettivo per una stella. Uno in più ciascuno per nessun danno e nessuna gomma.`;

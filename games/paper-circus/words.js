@@ -82,8 +82,8 @@
       "Kâğıt sirk", "Gösteriyi başlat", "Program listesi", "Nasıl oynanır", "Duraklatıldı", "Ses açık", "Ses kapalı", "Ev", "Devam et", "Tekrar dene", "Bir sonraki gösteri",
       "Anladım", "Ateş halkaları", "Yüksek tel", "Topu atla", "^ Zıpla", "Ördek", "Nişan almaya tutun", "Kusursuz", "En iyi seri", "En iyi puan", "Çok güzel.",
       "Tekrar dene", "On iki gösteri tamamlandı!", "Yıldız ayağına ulaştığında dokun", "Yıldız sana ulaştığında okları takip et", "Nişan almaya tutun. Bir sonraki topu bırak.",
-      "Yıldız ayağınıza ulaştığında, halkaları ve davulları temizlemek için Uzay tuşuna dokunun veya basın.", "Her kuş tarafından ok izleyin. ↑ Zıplamak için dokun veya Space tuşuna basın. ↓ Duck veya aşağı tuşunu kuş geçene kadar tutun.",
-      "Ekranı ya da Uzayı tut. Noktalı yayı bir sonraki topun tepesine ulaştır ve sonra bırak.", "Her birine bir yıldız, kaçırma yok ve en az %70 mükemmel.",
+      "Yıldız ayağının altına gelince ekrana dokun veya Boşluk tuşuyla ateş çemberlerinin ve davulların üzerinden atla.", "Her kuş tarafından ok izleyin. ↑ Zıplamak için dokun veya Space tuşuna basın. ↓ Duck veya aşağı tuşunu kuş geçene kadar tutun.",
+      "Ekranı veya Boşluk tuşunu basılı tut. Kesik çizgi uzayıp kısalır. Hedef sonraki topun tepesine gelince bırak.", "Her birine bir yıldız, kaçırma yok ve en az %70 mükemmel.",
       "Alttakinin kilidini açmak için bir gösteriyi temizle.", "Çok erken. Sonra atla!", "Biraz daha erken atla", "Kuş geçinceye kadar aşağıda kal", "Çok kısa. Daha uzakta hedef al.",
       "Çok uzak. Daha yakından nişan al."
     ],

@@ -282,7 +282,7 @@ BooplandI18n.register('orchard',{
   "vi": {
     "title": "Vườn cây boomerang",
     "fruit": "Cây trái cây",
-    "throws": "Vứt sang trái",
+    "throws": "Lượt ném còn lại",
     "score": "Điểm",
     "help": "Cách chơi",
     "levels": "Chọn màn",
@@ -317,7 +317,7 @@ BooplandI18n.register('orchard',{
   "tr": {
     "title": "Bumerang bahçesi",
     "fruit": "Meyve",
-    "throws": "Sola atıyor",
+    "throws": "Kalan atış",
     "score": "Puan",
     "help": "Nasıl oynanır",
     "levels": "Bölümler",
@@ -352,7 +352,7 @@ BooplandI18n.register('orchard',{
   "id": {
     "title": "Kebun Bumerang",
     "fruit": "Buah",
-    "throws": "Lempar ke kiri",
+    "throws": "Sisa lemparan",
     "score": "Skor",
     "help": "Cara bermain",
     "levels": "Level",
@@ -422,7 +422,7 @@ BooplandI18n.register('orchard',{
   "ru": {
     "title": "Сад бумерангов",
     "fruit": "Фрукты",
-    "throws": "Броски в левый угол",
+    "throws": "Бросков осталось",
     "score": "Счёт",
     "help": "Как играть",
     "levels": "Уровни",
@@ -457,7 +457,7 @@ BooplandI18n.register('orchard',{
   "it": {
     "title": "Frutteto boomerang",
     "fruit": "Frutta",
-    "throws": "Getti a sinistra",
+    "throws": "Lanci rimasti",
     "score": "Punti",
     "help": "Come si gioca",
     "levels": "Livelli",

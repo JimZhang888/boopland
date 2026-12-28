@@ -81,7 +81,7 @@
     "tr": [
       "Bulut mektupları · Zıpla · Boopland", "Bulut mektupları", "Oyun ayarları", "Nasıl oynanır", "Duraklat", "Baştan", "Bulut mektupları zıplama oyunu", "Yolculuk",
       "nokta", "Rekor", "Jumping game: Space tuşunu tutarak veya yüklemek için dokun, zıplamak için bırak.", "Sisli ormanlar", "Ne kadar aşağıya eğilirse, o kadar ileri atlayabilir",
-      "Rüzgarın küçük cesaretini taşımasına izin ver.", "Atlama kontrolleri", "Fare / Dokun / Uzay", "Bonus puanlar için çiçek üzerine in", "Şarj için bekle · Zıplamak için bırak",
+      "Rüzgarın küçük cesaretini taşımasına izin ver.", "Atlama kontrolleri", "Fare / Dokunma / Boşluk", "Bonus puanlar için çiçek üzerine in", "Şarj için bekle · Zıplamak için bırak",
       "# Bırak ve rüzgarı yakala #", "Sesi aç", "Sesi kapat", "Bölüm 1 · # Bir hafif rüzgar #", "Bölüm 2 · Yolda çiçekler", "Bölüm 3 · Gün batımına koşuyorum",
       "Bölüm 4 · Bulutlarda bir ev", "Çiçekler düştü +{points}", "Çiçek çizgisi ×{combo} +{points}", "Güzel bir yumuşak iniş", "Bulutlara biraz daha yaklaş",
       "Rüzgar adımlarınızı hatırlar", "Bir sonraki adada görüşürüz", "Bir sonraki adaya ulaşmak için biraz daha bekleyin", "İlk küçük macerası için", "Rüzgarı takip et",
@@ -94,7 +94,7 @@
     "id": [
       "Surat dari Awan · Lompat · Boopland", "Surat dari Awan", "Pengaturan permainan", "Cara bermain", "Jeda", "Ulang", "Permainan lompat Surat dari Awan", "Perjalanan",
       "dpi", "Terbaik", "Permainan melompat: tahan Space atau sentuh untuk mengisi, lepaskan untuk melompat.", "Hutan kabut", "Semakin rendah dia berbaring, semakin jauh dia melompat",
-      "Biarkan angin membawa keberanian kecilmu.", "Kontrol lompatan", "Tetikus / sentuh / ruang", "Mendarat di bunga untuk poin bonus", "Tahan untuk mengisi daya · lepaskan untuk melompat",
+      "Biarkan angin membawa keberanian kecilmu.", "Kontrol lompatan", "Mouse / Sentuh / Spasi", "Mendarat di bunga untuk poin bonus", "Tahan untuk mengisi daya · lepaskan untuk melompat",
       "Lepaskan dan menangkap angin", "Aktifkan suara", "Matikan suara", "Bab 1 · Sebuah angin lembut", "Bab 2 · Bunga-bunga di sepanjang jalan", "Bab 3 · Memburu matahari terbenam",
       "Bab 4 · Rumah di awan", "Flower landing +{points}", "Bunga garis ×{combo} +{points}", "Pendaratan lembut yang indah", "Sedikit lebih dekat dengan awan",
       "Angin mengingat langkahmu", "Sampai jumpa di pulau berikutnya", "Tahan sedikit lebih lama untuk mencapai pulau berikutnya", "Untuk petualangan kecil pertamamu",
@@ -113,7 +113,7 @@
     ],
     "ru": [
       "Письма с облаков · Прыжок · Boopland", "Письма с облаков", "Настройки игры", "Как играть", "Пауза", "Заново", "Прыгалка «Письма с облаков»", "Путь", "пунктов",
-      "Рекорд", "Скача игра: держите космос или касание для того чтобы заряжать, отпускать для того чтобы прыгать.", "Мистичный лес", "Чем ниже она приседает, тем дальше она прыгает",
+      "Рекорд", "Зона прыжка. Зажми пробел или прикоснись к экрану, чтобы набрать силу. Отпусти для прыжка.", "Мистичный лес", "Чем ниже она приседает, тем дальше она прыгает",
       "Пусть ветер принесет тебе немного мужества.", "Управление прыжками", "Мышь / касание / пробел", "Земля на цветок для бонусных очков", "Задержка в зарядке · освобождение, чтобы прыгать",
       "Отпусти и пойми ветер", "Включить звук", "Выключить звук", "Глава 1 · Нежный ветер", "Глава 2 · Цветы на пути", "Глава 3 · В погоне за закатами", "Глава 4 · Дом в облаках",
       "Цветочная посадка +{points}", "Цветочный пробел ×{combo} +{points}", "Прекрасная мягкая посадка", "Немного ближе к облакам", "Ветер помнит твои шаги",

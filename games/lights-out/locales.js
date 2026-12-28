@@ -152,7 +152,7 @@
       "hintAt": "Sonra, {row}. satır, {col}. sütun'daki çizilmiş lambaya dokun.",
       "marked": "İpucu",
       "helpHint": "Yıldızlar yanıyor ve hilal kapanıyor. Aynı bulmacayı tekrar denemek için yeniden başlat.",
-      "keys": "Tab ile işarete gidin, ok tuşlarıyla bir lamba seçin, sonra Enter veya Uzay tuşuna basıp değiştirin.",
+      "keys": "Tab ile ışık panosuna geç. Oklarla ışık seç, Enter veya Boşluk ile değiştir.",
       "win": "Işıklar söndü",
       "winDetail": "Cadde {moves} hamleden sonra sessiz.",
       "next": "Sonraki işaret",

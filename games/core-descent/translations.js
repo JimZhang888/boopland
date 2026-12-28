@@ -27,7 +27,7 @@
     ],
     "tr": [
       "Dikey sınır", "Dikey sınır · Boopland", "Arazi notları", "Merak etmeye devam et.", "Kağıdın diğer tarafında keşfedilmemiş bir dünya bekliyor.", "En derin iniş",
-      "Katlar", "Yanlara doğru hareket et, kenarlardan uzaklaş", "Uzay / P durdurmak için", "DERİNLİK", "ENERJİ", "Kılavuz", "Adımlarına dikkat et", "Taş",
+      "Katlar", "Yanlara doğru hareket et, kenarlardan uzaklaş", "Boşluk / P duraklat", "DERİNLİK", "ENERJİ", "Kılavuz", "Adımlarına dikkat et", "Taş",
       "İlk iniş enerjiyi geri getiriyor", "Çökme", "Kısa bir durmadan sonra parçalara ayrılır", "Spike platformu", "Dikkat: 2 enerji puanı kaybedersiniz",
       "Yavaş", "Yükseliyor. Kafana dikkat et!", "Konveyör", "Seni bir kenarına götürür", "Çekirdeği", "Bir kat aşağıda ne bekliyor?", "Dünyanın katlarına biraz merakla yaz.",
       "Aşağıya doğru kağıt macera", "Biraz cesaret. Keşfedilecek 999 kat var.", "İnmeye başla", "Baştan başla", "← → / A D hareket etmek için · Cep telefonunuzda, okları tut",

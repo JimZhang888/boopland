@@ -386,7 +386,7 @@ BooplandI18n.register('wake-board', {
     "advice": "Yeşil yıldızlar en iyi çift koşunuzun halkalarını gösteriyor.",
     "cup": "İkiz Hoops",
     "intro": "Sırada bir tane. Kırmızı doldurma atlayışı, altın havaya ihtiyaç duyar",
-    "rules": "Toplam ve altın hedeflerinize ulaşın. Red bir atlama yapacak, ikiye kadar. Atlama'yı seçin veya Uzay'a basın. Dışarıdan içeriye doğru kesersin. Altınları 110'a al.",
+    "rules": "Geçmek için hem toplam halka hem altın halka hedefine ulaş. Kırmızı halkadan geçince bir sıçrama kazanırsın, en fazla iki tane biriktirebilirsin. Sıçrama düğmesine veya Boşluk tuşuna bas. Dıştan dalgaya girip dalgayla altın halkadan geçersen 110 ek puan alırsın.",
     "pump": "Zıpla"
   },
   "id": {

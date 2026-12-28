@@ -831,7 +831,7 @@ window.BooplandI18n?.register('vortex',{
     "power": "Le stelle aumentano l'aspirazione per 4 secondi. Ogni 8 in una catena aggiunge un moltiplicatore, fino a ×4.",
     "zones": "4 zone × {n} in una catena",
     "zoneHelp": "Catena {n} mosse per quarto della mappa. Una pausa resetta i quarti non finiti. Ogni quarto d'oro aggiunge 500 punti. Girare tutti e quattro oro e finire le torri per una stella.",
-    "hunt": "Raggiungere il livello 7 e mangiare ogni torre prima che scada il tempo. Guadagna 100 punti per secondo a sinistra.",
+    "hunt": "Raggiungi il livello 7 e inghiotti tutte le torri prima che scada il tempo. Ogni secondo rimasto vale 100 punti.",
     "clean": "Cancella tutto al tuo ritmo. Seguire la freccia fino agli ultimi elementi.",
     "earned": "Stella guadagnata",
     "pending": "Da sfidare",

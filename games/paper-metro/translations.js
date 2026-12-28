@@ -60,7 +60,7 @@
       "Seyahat: yolcuların şekilleri varış istasyonlarına uygundur. Trenler her iki yönde de hareket eder ve yolcular hatların istasyonu paylaştığı yerlerde transfer olurlar.",
       "Gönderme: + / − tuşunu kullanarak her hat için 5 trene kadar ayırabilirsiniz. Yeni bir hat, mevcutsa bir tren alır. Haftalık teslimatlarda hatlar, trenler veya koltuklar ekleniyor.",
       "Topluluk: 9 bekleyen yolcu 18 saniyelik bir geri saymaya başlar. Basıncın azalması için kuyruğu 9'un altına düşür. Sakinlik modu kalabalıktan asla bitmez.",
-      "Trenleri düzenlemek veya kaldırmak, yolcuları son durağına geri döndürür. Uzay durdurur, 1-5 satırları seçer, Enter bitirir, Esc iptal eder, Backspace durdurur.",
+      "Hattı değiştirir veya treni geri alırsan yolcular önceki istasyona döner. Boşluk duraklatır, 1–5 hat seçer, Enter bitirir, Esc çizimi iptal eder, Backspace son istasyonu siler.",
       "Haritaya geri dön", "Yeni bir hafta, biraz daha fazla yer.", "1 tren al, sonra ekstra bir erzak seç.", "Bir tren daha", "En yoğun rotanız için ek tren.",
       "Yeni bir kalem", "Bir başka satırı aç ve işi paylaş.", "Daha uzun trenler", "Her trene 2 koltuk ekle.", "Şehir nefes alsın.", "{n} numaralı istasyon çok uzun süre kalabalık kaldı. Daha kısa rotalar, daha fazla tren veya bir transfer merkezi deneyin.",
       "{week}. haftaya ulaştı · En iyi: {best} giriş", "Başka bir şehir çiz", "Yeni sayfa açmak mı?", "Bu ağ ve yolcuları yeniden başlatılacak. En iyi puanınız kalıyor.",

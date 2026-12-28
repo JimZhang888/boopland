@@ -169,7 +169,7 @@ const catalog = {
     "resume": "Devam et",
     "help": "Nasıl oynanır",
     "close": "Kapat",
-    "helpDrop": "Bahçeye dokun, veya yerinize çek ve bırak. Ayrıca ok tuşlarıyla hedefleyebilir ve uzay tuşlarıyla düşürebilirsiniz.",
+    "helpDrop": "Bahçede bir noktaya dokun veya tavşanı sürükleyip bırak. Klavyede ok tuşlarını ve Boşluk tuşunu kullanabilirsin.",
     "helpMerge": "Başları birbirine dokunduğunda eşleşen tavşanlar büyür. Kulaklar birbirlerinin içinden geçer. Zincirler 5× puan alabilir. İki 10. seviye Ay Tavşanı atlayıp gidiyor.",
     "helpLimit": "Eğer bir tavşanın başı 2 saniye boyunca doldurma çizgisinin üzerinde kalırsa, tur sona erer. Yeni düşenler kısa bir süre için.",
     "warning": "Neredeyse dolu · {seconds}s kaldı",
@@ -403,7 +403,7 @@ const rows = {
     "Не удалось сохранить. Прогресс длится только на этой странице.|Рис Мед Корица Туман Клевер Пески Лаванда Дейзи Какао Луна|Просмотрено {n} раз|До 40 снимков, с видом перед каждым падением и слияния до следующего.|Заказ выполнен|Расселение…|Лучший в {n} капли"
   ],
   "it": [
-    "Nudge a sinistra|Nudge a destra|Cestini & sfide|Gioco libero|Ordini|Giornaliera|Classico|Nidi gemelli|Culla|Passi", "Prova gli ordini o il giornaliero|Inizia|Iniziare sostituisce questo round.|Prossimo ordine|Rivedi|La consegna è completa!|Fuori di gocce|Risultato giornaliero|{n} a sinistra|Goccia {n}",
+    "Nudge a sinistra|Nudge a destra|Cestini & sfide|Gioco libero|Ordini|Giornaliera|Classico|Nidi gemelli|Culla|Passi", "Prova gli ordini o il giornaliero|Inizia|Iniziare sostituisce questo round.|Prossimo ordine|Rivedi|La consegna è completa!|Fuori di gocce|Risultato giornaliero|Lanci: {n}|Goccia {n}",
     "Coltiva un coniglio {n} volte|Unisci {n} gocce di fila|Fare livello {n}|Fate il livello {n} sulla sinistra|Prendi il livello {n} sulla destra",
     "Stesso cestino e 30 coniglietti nello stesso ordine tutto il giorno. Catena si fonde per un punteggio elevato.|Riempi gli ordini in sequenza. Il punto medio di ogni coppia determina il lato. Cuscini reindirizzano coniglietti.|Per la crescita, unire lo stesso coniglio di nuovo entro 1,65 s ogni volta. Per una striscia, unire tra ogni goccia e la successiva. La goccia finale ottiene 4 s.|Il cerchio predice il primo contatto. + segna una corrispondenza. Rilasciare fuori per annullare. Utilizzare le frecce per regolare. Unisci di nuovo entro 1,65 s per moltiplicare i punti.",
     "Salvataggio non disponibile. I progressi durano solo su questa pagina.|Riso Miele Cannella Nebbia Trifoglio Le lentiggini Lavanda Margherita Cacao Luna|Visto {n} volte|Fino a 40 scatti, con la vista prima di ogni goccia e si fonde fino al successivo.|Ordine compilato|Si sistemano…|Migliore in {n} gocce"

@@ -511,7 +511,7 @@ BooplandI18n.register('music-box-roll', {
     "freeBrief": "Tulis lagu delapan-beat. Tinggalkan beat diam atau menembak beberapa not bersama-sama.",
     "edit": "Ketuk sel untuk menembak lubang. Tekan lagi untuk menggantinya.",
     "playing": "{source} · Beat {n} / 8",
-    "manual": "Hand crank · Beat {n} / 8",
+    "manual": "Putar engkol · Ketukan {n} / 8",
     "mismatch": "Beat {n} berbeda dari skor. Periksa lubang di kolom itu.",
     "success": "Sebuah pertandingan sempurna. Gulunganmu siap.",
     "all": "Semua empat permintaan selesai! Tulis lagu sendiri.",
