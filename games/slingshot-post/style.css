@@ -231,3 +231,7 @@ dialog{padding-top:2px}
 @media(prefers-reduced-motion:no-preference){
  #stage[data-state=won] .scene-overlay{animation:signForParcel .56s ease-out both}
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#launch, #level-heading) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

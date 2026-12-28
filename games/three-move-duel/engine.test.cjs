@@ -134,7 +134,7 @@ test('each rival can be beaten by mixing moves from the starting board',()=>{
   };
   for (const style of E.RIVALS) assert.equal(playDuel(style,replays[style]),'win',style);
 });
-test('integration record and all eight dictionaries match, including substitution fields',()=>{
+test('integration record and all fourteen dictionaries match, including substitution fields',()=>{
   const manifest=require('./lobby-entry.json');
   const root=path.join(__dirname,'../..');
   let messages;
@@ -142,7 +142,7 @@ test('integration record and all eight dictionaries match, including substitutio
     { window:{BooplandI18n:{register(scope,m){assert.equal(scope,'bridgeDuel');messages=m;}}} });
   assert.equal(manifest.order,69); assert.equal(manifest.category,'策略');
   for(const loc of [manifest.path,manifest.cover]) assert.ok(fs.existsSync(path.join(root,loc)));
-  const locales=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const locales=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
   for(const lang of locales) {
     assert.equal(manifest.locales[lang].title,messages[lang].title);
     assert.ok(manifest.locales[lang].description);
@@ -259,11 +259,11 @@ test('forecast is exactly the visible opener’s 16 continuations and never touc
   const variants=E.variants(state,E.decode('333'),'advance');
   assert.ok(variants.at(-1).margin>variants[0].margin);
 });
-test('upgrade entry matches the eight-language local proposal and preserves lobby art',()=>{
+test('upgrade entry matches the fourteen-language local proposal and preserves lobby art',()=>{
   const proposal=require('./upgrade-entry.json'), manifest=require('./lobby-entry.json');
   assert.equal(proposal.description,manifest.description);
   assert.equal(manifest.color,'#fdf2df');
   assert.equal(manifest.cover,'./games/three-move-duel/cover-art-v2.webp');
-  assert.equal(Object.keys(proposal.locales).length,7);
+  assert.equal(Object.keys(proposal.locales).length,13);
   for(const lang of Object.keys(proposal.locales))assert.equal(proposal.locales[lang].description,manifest.locales[lang].description);
 });

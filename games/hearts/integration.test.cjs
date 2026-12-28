@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
 let catalogue;
 vm.runInNewContext(read('translations.js'), { BooplandI18n: { register(scope, messages) { assert.equal(scope, 'hearts'); catalogue = messages; } } });
-const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
 
 test('eight complete translation dictionaries have identical keys and placeholders', () => {
   assert.deepEqual(Object.keys(catalogue).sort(), languages.slice().sort());

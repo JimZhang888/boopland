@@ -8,7 +8,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
   "fr": {"best": "Minimum", "race": "Trois manches"},
   "de": {"best": "Minimum", "race": "Drei Runden"},
   "es": {"best": "Mínimo", "race": "Tres rondas"},
-  "pt-BR": {"best": "Mínimo", "race": "Três rodadas"}
+  "pt-BR": {"best": "Mínimo", "race": "Três rodadas"},
+  "vi": {"best": "Tốt nhất", "race": "Ba vòng"},
+  "tr": {"best": "Kısa", "race": "Üç tur"},
+  "id": {"best": "Terpendek", "race": "Tiga putaran"},
+  "zh-TW": {"best": "最短", "race": "三局挑戰"},
+  "ru": {"best": "Оптимальное", "race": "Три раунда"},
+  "it": {"best": "Ottimo", "race": "Tre turni di gara"}
 });
   const E = window.PictureSlide, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('pictureSlide.' + key, values);

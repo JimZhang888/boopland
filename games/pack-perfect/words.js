@@ -1,6 +1,6 @@
 (()=>{
   'use strict';
-  const locales=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const locales=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const messages=Object.fromEntries(locales.map(l=>[l,{}]));
   function group(keys,...lines) {
     const names=keys.split(' ');
@@ -18,7 +18,13 @@
     'Tour de cubes|Expert|Classique|À sortir en position {n}|Sortez {seq} avant le reste.|Un objet à sortir avant est bloqué.|Essayez cet objet. À vous de trouver sa place.',
     'Bauklötze|Profi|Klassisch|Als Nr. {n} herausnehmen|Zuerst {seq} herausnehmen.|Ein früher benötigtes Teil wäre blockiert.|Versuche dieses Teil. Finde Lage und Platz.',
     'Torre de cubos|Experto|Clásico|Sacar en posición {n}|Saca {seq} antes que el resto.|Bloqueas algo que debe salir antes.|Prueba con esto. Elige el giro y el lugar.',
-    'Torre de blocos|Mestre|Clássico|Retirar na posição {n}|Retire {seq} antes dos demais.|Isso bloqueia um item que sai antes.|Tente este item. Escolha a posição e o giro.');
+    'Torre de blocos|Mestre|Clássico|Retirar na posição {n}|Retire {seq} antes dos demais.|Isso bloqueia um item que sai antes.|Tente este item. Escolha a posição e o giro.',
+    "Tháp khối|Chuyên gia|Cổ điển|Nới lỏng # {n}|Đóng gói để {seq} có thể ra trước.|Đây là một sự chặn đứng trước đó.|Thử cái này tiếp theo. Chọn góc và vị trí.",
+    "Blok kule|Uzman|Klasik|Paketi Aç #{n}|{seq}'nin önce çıkabilmesi için paketleyin.|Bu daha önceki bir pick-up'ı engelliyor.|Bir sonraki ürünü dene. Açı ve noktayı seç.",
+    "Menara Blok|Pakar|Klasik|{n} ditarik|Pack sehingga {seq} dapat keluar pertama.|Ini menghalangi pickup sebelumnya.|Cobalah item ini selanjutnya. Pilih sudut dan tempatnya.",
+    "積木塔|大師挑戰|普通關|第 {n} 件取出|裝好後須先按 {seq} 取出|擋住了先取的物品，換個位置|試試先放這件，自己選方向和位置",
+    "Блоковая башня|Эксперт|Классика|Разпаковать #{n}|Сгруппироваться, чтобы {seq}-й вышел первым.|Это блокирует более ранний пикап.|Попробуйте этот пункт следующий. Выберите его угол и место.",
+    "Blocco della torre|Esperto|Classico|Unpack # {n}|Fate in modo che {seq} possa uscire prima.|Questo blocca un pick-up precedente.|Prova questo articolo successivo. Scegli la sua angolazione e il punto.");
   group('masterHelp',
     '大师挑战中，清单上的号码表示取出顺序。合盖后要能先取 1，再取 2，依此类推，全程不挪动无编号物品。提示只推荐下一件，朝向和落点由你决定。',
     'In Expert trips, numbers mark the unpacking order. You must be able to lift out 1, then 2 and so on without moving any unnumbered item. Hints only suggest the next item.',
@@ -27,7 +33,13 @@
     'En mode expert, prévoyez de sortir le 1, puis le 2 et ainsi de suite, sans déplacer les objets sans numéro. Un indice suggère seulement le prochain objet.',
     'Im Profimodus musst du zuerst 1, dann 2 und so weiter herausheben können, ohne Teile ohne Nummer zu bewegen. Tipps nennen nur das nächste Teil.',
     'En modo experto debes poder sacar el 1, luego el 2 y así sucesivamente sin mover nada sin número. La pista solo indica el siguiente objeto.',
-    'No modo mestre, arrume tudo para retirar o 1, depois o 2 e assim por diante sem mover os itens sem número. A dica indica apenas o próximo item.');
+    'No modo mestre, arrume tudo para retirar o 1, depois o 2 e assim por diante sem mover os itens sem número. A dica indica apenas o próximo item.',
+    "Trong các chuyến đi chuyên gia, số đánh dấu thứ tự mở gói. Bạn phải có thể nâng ra 1, sau đó 2 và tiếp tục mà không di chuyển bất kỳ vật không số nào. Gợi ý chỉ đề xuất mục tiếp theo.",
+    "Uzman yolculuklarda, sayılar paketleme sırasını gösterir. 1'i, sonra 2'yi ve böylece sayılan herhangi bir şeyi hareket etmeden kaldırabilmelisiniz. İpuçları sadece bir sonraki maddeyi önerir.",
+    "Dalam perjalanan Expert, angka-angka menandai urutan pembukaan. Anda harus dapat mengangkat keluar 1, kemudian 2 dan seterusnya tanpa memindahkan item yang tidak bernomor. Petunjuk hanya menyarankan item berikutnya.",
+    "大師挑戰中，清單上的號碼錶示取出順序。合蓋後要能先取 1，再取 2，依此類推，全程不挪動無編號物品。提示只推薦下一件，朝向和落點由你決定。",
+    "В поездках экспертов цифры обозначают порядок разгрузки. Вы должны быть в состоянии поднять 1, затем 2 и так далее, не перемещая любой ненумерованный элемент. Подсказки только предлагают следующий элемент.",
+    "Nei viaggi Expert, i numeri indicano l'ordine di disimballaggio. Devi essere in grado di sollevare 1, poi 2 e così via senza spostare alcun elemento non numerato. I suggerimenti suggeriscono solo l'elemento successivo.");
   group('l16 l17 l18 l19 l20 l21 l22 l23',
     '清晨出发|中转车站|山间驿站|木槌工坊|三层营地|高原来信|狭谷穿行|远征终章',
     'Early start|In transit|Hill lodge|Twin tools|High camp|Highlands|The pass|Expedition',
@@ -36,7 +48,13 @@
     'Départ tôt|Escale|Refuge|Outils|Camp haut|Plateau|Le col|Expédition',
     'Frühstart|Umstieg|Berghütte|Werkzeug|Hochlager|Hochland|Engpass|Expedition',
     'Madrugada|Escala|Refugio|Taller|Alturas|Meseta|El paso|Expedición',
-    'Partida cedo|Conexão|Abrigo|Oficina|Altitude|Planalto|Travessia|Expedição');
+    'Partida cedo|Conexão|Abrigo|Oficina|Altitude|Planalto|Travessia|Expedição',
+    "Bắt đầu sớm|Đang chuyển|Đây là núi|Công cụ đôi|Trại cao|Cao nguyên|Đường đi|Đi thăm",
+    "Erken başlama|Geçiş halinde|Dağlık bölgededir|İkiz araçlar|Yüksek kamp|Highlands|Geçenler|Ekspedisyon",
+    "Mulai awal|Dalam perjalanan|Mountain Post|Alat Kembar|Kamp tinggi|Aku akan mengirimkan surat|Pass|Ekspedisi",
+    "清晨出發|中轉車站|山間驛站|木槌工坊|三層營地|高原來信|狹谷穿行|遠征終章",
+    "Ранний старт|В пути|Хилл-лодж|Инструменты Twin|Высокий лагерь|Хайлендс|Перевал|Экспедиция",
+    "Inizio anticipato|Stazione di transito|Hotel Hill lodge|Utensili gemelli|Alto campo|Le Highlands|Il passaggio|Spedizione");
   group('title levels list view home undo reset hint help sound mute cancel canvas',
     '立体装箱大师|选择行程|装箱清单|俯视|复原视角|撤销|重来|提示|怎么玩|开启音效|关闭音效|取消|旅行箱。拖动空白处环视，点格子移动物品。',
     'Pack Perfect|Choose a trip|Packing list|Top view|Reset view|Undo|Restart|Hint|How to play|Turn sound on|Mute|Cancel|Suitcase. Drag empty space to look around. Tap a square to move.',
@@ -45,7 +63,13 @@
     'Valise parfaite|Choisir un voyage|À emporter|Dessus|Vue initiale|Annuler|Rejouer|Indice|Comment jouer|Activer le son|Couper le son|Annuler|Valise. Glissez sur le fond pour pivoter. Touchez une case pour déplacer un objet.',
     'Kofferprofi|Reise wählen|Packliste|Von oben|Ansicht zurücksetzen|Zurück|Neustart|Tipp|Spielanleitung|Ton an|Ton aus|Abbrechen|Koffer. Ziehe am Hintergrund zum Drehen. Tippe zum Verschieben auf ein Feld.',
     'Maleta perfecta|Elegir viaje|Equipaje|Desde arriba|Vista inicial|Deshacer|Reiniciar|Pista|Cómo jugar|Activar sonido|Silenciar|Cancelar|Maleta. Arrastra el fondo para girar. Toca una casilla para mover.',
-    'Mala perfeita|Escolher viagem|Bagagem|Vista de cima|Vista inicial|Desfazer|Recomeçar|Dica|Como jogar|Ligar som|Silenciar|Cancelar|Mala. Arraste o fundo para girar. Toque em uma casa para mover.');
+    'Mala perfeita|Escolher viagem|Bagagem|Vista de cima|Vista inicial|Desfazer|Recomeçar|Dica|Como jogar|Ligar som|Silenciar|Cancelar|Mala. Arraste o fundo para girar. Toque em uma casa para mover.',
+    "Xếp hộp 3D|Chọn một chuyến đi|Packing list|Xem từ trên xuống|Đặt lại|Hoàn tác|Chơi lại|Gợi ý|Cách chơi|Bật âm|Tắt âm|Hủy|Va li. Kéo khoảng trống để nhìn quanh. Nhấn vào một ô vuông để di chuyển.",
+    "3B kutu ustası|Bir yolculuk seç|Paketleme listesi|Yukarı görünüm|Görünümü Geri Yükle|Geri al|Baştan|İpucu|Nasıl oynanır|Sesi aç|Sesi kapat|İptal|Çanta. Boş alanları etrafına bakmak için çek. Hareket etmek için kareye dokun.",
+    "Ahli Kemas 3D|Pilih perjalanan|Daftar pembungkus|Tampilan atas|Reset tampilan|Urung|Ulang|Tips|Cara bermain|Aktifkan suara|Matikan suara|Batal|Koper. Seret ruang kosong untuk melihat sekeliling. Tekan kotak untuk bergerak.",
+    "立體裝箱大師|選擇行程|裝箱清單|俯視|復原視角|復原|重來|提示|怎麼玩|開啟音效|關閉音效|取消|旅行箱。拖曳空白處環視，點格子移動物品。",
+    "Упаковка в 3D|Выберите поездку|Упаковка|Вид сверху|Сбросить вид|Отмена|Заново|Совет|Как играть|Включить звук|Выключить звук|Отмена|Чемодан. Перетащите пустое пространство, чтобы посмотреть вокруг. Нажмите квадрат, чтобы переместить.",
+    "Imballaggio 3D|Scegli un viaggio|Lista di imballaggio|Vista dall'alto|Reimposta la vista|Annulla|Riavvia|Aiuto|Come si gioca|Attiva audio|Disattiva audio|Annulla|Valigia. Trascinare lo spazio vuoto per guardarsi intorno. Toccare un quadrato per spostare.");
   group('camera bear cake flask roll pencils book lunch boot bag lamp pillow mallet',
     '胶片相机|小熊|草莓蛋糕|保温瓶|野餐垫|笔袋|旅行手账|便当|雨靴|背包|营灯|颈枕|木槌',
     'Camera|Teddy|Berry cake|Flask|Picnic rug|Pencil case|Travel diary|Lunch box|Rain boot|Backpack|Camp light|Neck pillow|Mallet',
@@ -54,7 +78,13 @@
     'Appareil photo|Ourson|Gâteau|Thermos|Nappe|Trousse|Carnet|Bento|Botte|Sac à dos|Lanterne|Coussin|Maillet',
     'Kamera|Teddy|Torte|Thermoskanne|Decke|Etui|Tagebuch|Brotdose|Stiefel|Rucksack|Laterne|Nackenkissen|Holzhammer',
     'Cámara|Osito|Tarta|Termo|Manta|Estuche|Diario|Fiambrera|Bota|Mochila|Farol|Almohada|Mazo',
-    'Câmera|Ursinho|Bolo|Garrafa|Toalha|Estojo|Diário|Marmita|Bota|Mochila|Lampião|Almofada|Marreta');
+    'Câmera|Ursinho|Bolo|Garrafa|Toalha|Estojo|Diário|Marmita|Bota|Mochila|Lampião|Almofada|Marreta',
+    "Máy ảnh|Gấu con|Bánh berry|Nắp chai|Đồ chơi|Túi bút chì|Nhật ký du lịch|Hộp trưa|Bộ giày mưa|Ba lô|Đèn trại|Gối cổ|Búa",
+    "Kamera|Ayı|Berry pasta|Şişe|Piknik halı|Kalemi kapak|Yolculuk Günlüğü|Yemek kutusu|Yağmur çizmesi|Sırt çanta|Kamp ışığı|Boyun yastığı|Çekiç",
+    "Kamera|Beruang|Kue strawberi|Botol|Karpet piknik|Kaset pensil|Jurnal perjalanan|Kotak makan siang|Sepatu hujan|Ransel|Lampu tenda|Bantal leher|Palak",
+    "膠片相機|小熊|草莓蛋糕|保溫瓶|野餐墊|筆袋|旅行手賬|便當|雨靴|揹包|營燈|頸枕|木槌",
+    "Камера|Тедди|Ягодный торт|Колба|Пикник коврик|Карандашная сумка|Дневник путешествия|Обеденный ящик|Дождевая сапога|Рюкзак|Лагерный фонарь|Подушка шеи|Малет",
+    "Telecamera|Orsacchiotto|Torta di bacche|Flacone|Tappeto da picnic|Astuccio per matite|Diario di viaggio|E' facile|Stivale da pioggia|Zaino|Luce da campo|Cuscino per collo|Martello");
   group('l0 l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 l15',
     '初次远行|午后野餐|夜班列车|双层行李|雨天散步|林间露营|溪边过夜|山顶甜点|湖畔留影|灯塔之旅|木工小屋|周末工坊|越野营地|雪山手记|群岛漫游|环球旅行',
     'First trip|Picnic time|Night train|Two layers|Rainy walk|Forest camp|By the creek|Hilltop treats|Lake photos|Lighthouse|Wood shop|Workshop|Base camp|Snow journal|Island tour|World tour',
@@ -63,7 +93,13 @@
     'Départ|Pique-nique|Train de nuit|Deux étages|Sous la pluie|En forêt|Au ruisseau|Au sommet|Photos du lac|Le phare|Menuiserie|À l’atelier|Bivouac|Sous la neige|Les îles|Tour du monde',
     'Erste Reise|Picknick|Nachtzug|Zwei Lagen|Regenweg|Waldcamp|Am Bach|Gipfelpause|Fotos am See|Leuchtturm|Holzhütte|Werkstatt|Zeltlager|Schneetour|Inselreise|Weltreise',
     'Primer viaje|Pícnic|Tren nocturno|Dos capas|Bajo la lluvia|En el bosque|El arroyo|Dulce cima|Fotos del lago|El faro|Carpintería|El taller|Campamento|En la nieve|Islas|Vuelta al mundo',
-    'Partida|Piquenique|Trem noturno|Duas camadas|Sob a chuva|Na floresta|No riacho|Topo doce|Fotos no lago|O farol|Carpintaria|Oficina|Acampamento|Na neve|Ilhas|Volta ao mundo');
+    'Partida|Piquenique|Trem noturno|Duas camadas|Sob a chuva|Na floresta|No riacho|Topo doce|Fotos no lago|O farol|Carpintaria|Oficina|Acampamento|Na neve|Ilhas|Volta ao mundo',
+    "Chuyến đi đầu tiên|Đến giờ đi dạo|Xe lửa đêm|Hai lớp|Đi bộ mưa|Trại rừng|Bên dòng suối|Đồ ăn trên đồi|Hình ảnh hồ|Đài hải đăng|Cửa hàng gỗ|Xưởng|Trại cơ sở|Bản ghi tuyết|Đảo đi bộ|Tour thế giới",
+    "İlk seyahat|Piknik zamanı|Gece treni|İki katman|Yağmurlu yürüyüş|Orman kampı|Nehirden|Tepeye atılan tatlılar|Göl fotoğrafları|Fener|Ahşap dükkanı|Atölye|Üs kamp|Kar gazetesi|Ada turu|Dünya turunda",
+    "Perjalanan pertama|Waktu piknik|Kereta malam|Dua lapisan|Jalanan hujan|Hutan kamp|Dengan sungai|Dessert di puncak gunung|Foto Danau|Penjaga lampu neon|Toko kayu|Workshop kecil|Kamp dasar|Jurnal Salju|Tour pulau|Tour Dunia",
+    "初次遠行|午後野餐|夜班列車|雙層行李|雨天散步|林間露營|溪邊過夜|山頂甜點|湖畔留影|燈塔之旅|木工小屋|週末工坊|越野營地|雪山手記|群島漫遊|環球旅行",
+    "Первая поездка|Время пикника|Ночной поезд|Два слоя|Дождевая прогулка|Лесной лагерь|У ручья|Хиллтоп|Озеро фотографии|Маяк|Древесина|Семинар|Базовый лагерь|Снежная книга|Тур по островам|Мировой тур",
+    "Il primo viaggio|Tempo di picnic|Treno notturno|Due strati di tessuto|Passeggiata di pioggia|Campo della foresta|Dal torrente|Dessert in cima alla montagna|Foto del lago|Faro|Negozio di legno|Laboratorio|Campo base|Il libro della neve|Tour dell'isola|Tour mondiale");
   group('rx ry rz pack remove close packed ready layer up soft both',
     '绕 X 轴翻转|绕 Y 轴侧翻|绕 Z 轴平转|放入|取出|合盖|已装好|全部装好|第 {z} 层|直立|易碎|直立 · 易碎',
     'Roll around X|Roll around Y|Spin around Z|Pack|Take out|Close lid|Packed|All packed|Layer {z}|Upright|Fragile|Upright · Fragile',
@@ -72,7 +108,13 @@
     'Tourner sur X|Tourner sur Y|Tourner sur Z|Ranger|Retirer|Fermer|Rangé|Tout est prêt|Étage {z}|Debout|Fragile|Debout · Fragile',
     'Um X kippen|Um Y kippen|Um Z drehen|Einpacken|Herausnehmen|Schließen|Verstaut|Alles drin|Lage {z}|Aufrecht|Zerbrechlich|Aufrecht · Zerbrechlich',
     'Girar en X|Girar en Y|Girar en Z|Guardar|Sacar|Cerrar|Guardado|Todo listo|Capa {z}|De pie|Frágil|De pie · Frágil',
-    'Girar no eixo X|Girar no eixo Y|Girar no eixo Z|Guardar|Retirar|Fechar|Guardado|Tudo pronto|Camada {z}|Em pé|Frágil|Em pé · Frágil');
+    'Girar no eixo X|Girar no eixo Y|Girar no eixo Z|Guardar|Retirar|Fechar|Guardado|Tudo pronto|Camada {z}|Em pé|Frágil|Em pé · Frágil',
+    "Chuyển xung quanh X|Cuộn quanh Y|Xoay quanh Z|Bộ|Đưa ra|Đóng nắp|Bỏ túi|Tất cả đều sẵn sàng|Lớp {z}|Đứng thẳng|Mỏng manh|Đứng thẳng · Mỏng manh",
+    "X etrafında dön|Y etrafında dön|Z etrafında dön|Paket|Çıkar|Kapat kapıyı|Paketlendi|Hepsi paketlendi|Katman {z}|Dikey|Kırılgan|Dikey · Kırılgan",
+    "Goyang di sekitar X|Gulung di sekitar Y|Putar di sekitar Z|Berat|Keluarkan|Tutup tutup|Dipaket|Semuanya diisi|Lapisan {z}|Tegak|Renggang|Tegak · Renggang",
+    "繞 X 軸翻轉|繞 Y 軸側翻|繞 Z 軸平轉|放入|取出|合蓋|已裝好|全部裝好|第 {z} 層|直立|易碎|直立 · 易碎",
+    "Крутить вокруг X|Крутить вокруг Y|Спин вокруг Z|Пак|Вынос|Закрыть крышку|Упакованный|Все упакованный|Слой {z}|Вертикальный|Хрупкий|Вертикальный · Хрупкий",
+    "Rotolare intorno X|Rotolare intorno a Y|Girare intorno a Z|Confezione|Prendi fuori|Chiudere il coperchio|Confezionato|Tutto imballato|Livello {z}|Verticale|Fragile|Verticale · Fragile");
   group('lay',
     '点 X 把保温瓶放平，再点空位',
     'Tap X to lay the flask down, then tap a gap.',
@@ -81,7 +123,13 @@
     'Touchez X pour coucher le thermos, puis une case libre.',
     'Lege die Flasche mit X hin und tippe auf ein freies Feld.',
     'Toca X para tumbar el termo y luego un hueco.',
-    'Toque em X para deitar a garrafa e escolha um espaço.');
+    'Toque em X para deitar a garrafa e escolha um espaço.',
+    "Nhấn X để đặt bình xuống, sau đó nhấn vào khoảng trống.",
+    "X'e basın, flakonu bırakın, sonra boşlukta bir yere basın.",
+    "Tekan X untuk meletakkan botol di bawah, kemudian tekan celah.",
+    "點 X 把保溫瓶放平，再點空位",
+    "Нажмите X, чтобы положить колбасу вниз, а затем нажмите разрыв.",
+    "Tocca X per appoggiare la fiaschetta, quindi tocca uno spazio vuoto.");
   group('start aim aim3 removeTip closeTip wide high support upright crush covered fragile tip stuck',
     '点悬空的相机放入，再装好蛋糕|点格子移动，拖空白处转箱|点落点叠放，拖空白处转箱|取出后可以换个位置|刚好装满，合上箱盖吧！|伸出箱外了，转个方向试试|超出箱高，换位置或旋转|底部要贴合，别留空隙|这件要直立，只能平转|易碎品上面不能放东西|先取出压在上面的物品|易碎品放在最上面|试试这个位置和方向|没有空位了，先取出这件',
     'Tap the floating camera, then add the cake.|Tap to move. Drag the background to orbit.|Tap to stack. Drag the background to orbit.|Take it out to move it.|Perfect fit! Close the lid.|Too wide. Try rotating it.|Too tall. Move or rotate it.|Fill the gaps underneath.|Keep this upright. Only Z can turn.|Nothing can go on a fragile item.|Take out the item above it first.|Keep fragile items on top.|Try this spot and angle.|No fit. Take this out first.',
@@ -90,7 +138,13 @@
     'Touchez l’appareil pour le ranger, puis ajoutez le gâteau.|Touchez pour déplacer. Glissez sur le fond pour tourner.|Touchez pour empiler. Glissez sur le fond pour tourner.|Retirez cet objet pour le déplacer.|Tout rentre ! Fermez la valise.|Trop large. Essayez de tourner.|Trop haut. Déplacez ou tournez.|Comblez les vides en dessous.|Gardez cet objet debout. Axe Z uniquement.|Ne couvrez pas un objet fragile.|Retirez d’abord l’objet du dessus.|Placez les objets fragiles en haut.|Essayez cette position et cet angle.|Pas de place. Retirez ceci.',
     'Tippe auf die Kamera, dann auf die Torte.|Zum Versetzen tippen. Am Hintergrund drehen.|Zum Stapeln tippen. Am Hintergrund drehen.|Zum Versetzen erst herausnehmen.|Passt genau! Koffer schließen.|Zu breit. Drehe den Gegenstand.|Zu hoch. Verschiebe oder drehe ihn.|Keine Lücken darunter lassen.|Aufrecht lassen. Nur Z dreht sich.|Auf Zerbrechliches darf nichts drauf.|Erst das Gepäck darüber herausnehmen.|Zerbrechliches kommt nach oben.|Versuche es so an dieser Stelle.|Kein Platz. Nimm das zuerst heraus.',
     'Toca la cámara para guardarla y luego la tarta.|Toca para mover. Arrastra el fondo para girar.|Toca para apilar. Arrastra el fondo para girar.|Sácalo para moverlo.|¡Encaja todo! Cierra la maleta.|No cabe a lo ancho. Prueba a girar.|Muy alto. Mueve o gira la pieza.|Rellena los huecos de debajo.|Debe ir de pie. Solo gira en Z.|No pongas peso sobre algo frágil.|Primero saca lo que tiene encima.|Pon lo frágil arriba.|Prueba esta posición y este giro.|No cabe. Saca esto primero.',
-    'Toque na câmera para guardar e depois no bolo.|Toque para mover. Arraste o fundo para girar.|Toque para empilhar. Arraste o fundo para girar.|Retire para mudar de lugar.|Tudo coube! Feche a mala.|Largo demais. Tente girar.|Alto demais. Mova ou gire.|Preencha os espaços embaixo.|Mantenha em pé. Gire só em Z.|Não ponha nada sobre itens frágeis.|Retire primeiro o que está em cima.|Itens frágeis vão por cima.|Experimente esta posição e este giro.|Não cabe. Retire isto primeiro.');
+    'Toque na câmera para guardar e depois no bolo.|Toque para mover. Arraste o fundo para girar.|Toque para empilhar. Arraste o fundo para girar.|Retire para mudar de lugar.|Tudo coube! Feche a mala.|Largo demais. Tente girar.|Alto demais. Mova ou gire.|Preencha os espaços embaixo.|Mantenha em pé. Gire só em Z.|Não ponha nada sobre itens frágeis.|Retire primeiro o que está em cima.|Itens frágeis vão por cima.|Experimente esta posição e este giro.|Não cabe. Retire isto primeiro.',
+    "Nhấn vào camera nổi, sau đó thêm bánh vào.|Nhấn để di chuyển. Kéo nền vào quỹ đạo.|Nhấn để xếp. Kéo nền vào quỹ đạo.|Đưa nó ra để di chuyển.|Đúng chuẩn! Đóng nắp lại.|Quá rộng. Thử xoay nó đi.|Quá cao. Đi hay quay nó.|Lấp đầy chỗ trống dưới.|Giữ cái này thẳng đứng. Chỉ có Z mới có thể quay.|Không gì có thể xảy ra với một vật dễ vỡ.|Đưa vật trên nó ra trước.|Để những thứ dễ vỡ lên trên.|Thử chỗ này và góc này xem.|Không phù hợp. Đưa cái này ra trước.",
+    "Yüzen kameraya dokun, sonra pastayı ekle.|Hareket etmek için dokun. Arka planı yörüngeye çek.|Yüklemek için dokun. Arka planı yörüngeye çek.|Hareket etmek için çıkar.|Mükemmel uyum! Kapıyı kapat.|Çok geniş. Döndürmeye çalış.|Çok uzun. Hareket et veya döndür.|Alttaki boşlukları doldur.|Bunu dik tut. Sadece Z dönebilir.|Kırılgan bir şeye hiçbir şey giremez.|Önce üstündeki şeyi çıkar.|Kırılgan şeyleri üstte tut.|Bu noktayı ve açıyı dene.|Uyumsuz. Önce bunu çıkar.",
+    "Tekan kamera yang mengambang, lalu tambahkan kue.|Tap untuk bergerak. Seret latar belakang ke orbit.|Tekan untuk mengumpulkan. Seret latar belakang ke orbit.|Keluarkan untuk bergerak.|Sempurna! Tutup tutupnya.|Terlalu lebar. Coba putar.|Terlalu tinggi. Pindah atau putar.|Isi celah di bawah.|Tahan ini tegak. Hanya Z yang bisa berputar.|Tidak ada yang bisa masuk ke barang yang rapuh.|Keluarkan benda di atasnya dulu.|Jaga barang-barang rapuh di atas.|Coba tempat dan sudut ini.|Tidak cocok. Keluarkan ini dulu.",
+    "點懸空的相機放入，再裝好蛋糕|點格子移動，拖空白處轉箱|點落點疊放，拖空白處轉箱|取出後可以換個位置|剛好裝滿，合上箱蓋吧！|伸出箱外了，轉個方向試試|超出箱高，換位置或旋轉|底部要貼合，別留空隙|這件要直立，只能平轉|易碎品上面不能放東西|先取出壓在上面的物品|易碎品放在最上面|試試這個位置和方向|沒有空位了，先取出這件",
+    "Нажмите плавающую камеру, а затем добавить торт.|Нажмите, чтобы переместить. Перетащите фон на орбиту.|Нажмите, чтобы стек. Перетащите фон на орбиту.|Вынимайте, чтобы передвигать.|Идеально подходит! Закройте крышку.|Слишком широкая. Попробуй повернуть.|Слишком высокий. Перемещение или поворот.|Заполните пробелы под ним.|Держи это вертикально. Только Z может поворачиваться.|Ничто не может пойти на хрупкий предмет.|Сначала вытащите предмет, который над ним.|Держите хрупкие предметы на вершине.|Попробуй это место и угол.|Нет, не подходит. Сначала вытащи это.",
+    "Toccare la fotocamera galleggiante, quindi aggiungere la torta.|Toccare per spostare. Trascinare lo sfondo in orbita.|Toccare per impilare. Trascinare lo sfondo in orbita.|Prendilo fuori per spostarlo.|Una perfetta vestibilità! Chiudere il coperchio.|Troppo ampio. Prova a ruotarlo.|Troppo alto. Spostare o ruotare.|Riempire gli spazi sottostanti.|Tieni questo in posizione verticale. Solo Z può girare.|Niente può andare su un oggetto fragile.|Prendi prima l'oggetto sopra di esso.|Mantieni gli oggetti fragili in cima.|Prova questo punto e l'angolazione.|Non si adatta. Prendi questo prima.");
   group('won gold next again retry confirm continue summary challenge limited',
     '顺利合箱！|完美合箱！|下一程|再玩一次|重新装这一箱？|当前摆放会清空，已获徽章保留。|继续|已完成 {n} / {total} · 金章 {g}|不用提示、撤销或取出，赢得金章。|本次无法保存进度',
     'Packed and ready!|Perfect packing!|Next trip|Play again|Repack this case?|Clear this layout and keep your badges.|Continue|Trips {n} / {total} · Gold {g}|Earn gold with no hints, undos or removals.|Progress cannot be saved',
@@ -99,7 +153,13 @@
     'Bon voyage !|Rangement parfait !|Suite|Rejouer|Refaire la valise ?|Le rangement sera effacé. Vous garderez vos badges.|Continuer|Voyages {n} / {total} · Or {g}|Pour l’or, terminez sans indice, annulation ni retrait.|Sauvegarde indisponible',
     'Gute Reise!|Perfekt gepackt!|Weiter|Nochmal|Neu packen?|Die Anordnung wird gelöscht. Deine Abzeichen bleiben.|Weiter|Reisen {n} / {total} · Gold {g}|Gold gibt es ohne Tipps, Rückzüge oder Herausnehmen.|Speichern nicht möglich',
     '¡Buen viaje!|¡Equipaje perfecto!|Siguiente|Repetir|¿Volver a empezar?|Se vaciará la maleta. Conservarás las medallas.|Seguir|Viajes {n} / {total} · Oro {g}|Consigue el oro sin pistas, sin deshacer y sin sacar objetos.|No se puede guardar',
-    'Boa viagem!|Mala perfeita!|Próxima|Repetir|Refazer a mala?|A mala será esvaziada. Suas medalhas ficam.|Continuar|Viagens {n} / {total} · Ouro {g}|Ganhe ouro sem dicas, sem desfazer e sem retirar itens.|Não foi possível salvar');
+    'Boa viagem!|Mala perfeita!|Próxima|Repetir|Refazer a mala?|A mala será esvaziada. Suas medalhas ficam.|Continuar|Viagens {n} / {total} · Ouro {g}|Ganhe ouro sem dicas, sem desfazer e sem retirar itens.|Não foi possível salvar',
+    "Đã sẵn sàng!|Đi bộ hoàn hảo!|Chuyến đi tiếp theo|Chơi lại|Đóng lại cái hộp này?|Dọn dẹp chỗ này và giữ huy hiệu của các người.|Tiếp tục|Chuyến đi {n} / {total} · Vàng {g}|Kiếm vàng mà không cần gợi ý, hủy hoặc xóa.|Không thể lưu tiến trình",
+    "Hazır ve paketlenmiş!|Mükemmel paketleme!|Bir sonraki sefere|Tekrar oyna|Kutuyu yeniden doldurmak mı?|Burayı temizleyin ve plaketlerinizi tutun.|Devam|{n}/{total} gezileri · Altın {g}|İpuçları, geri alma veya kaldırma olmadan altın kazan.|İlerleme kaydedilemiyor",
+    "Dipake dan siap!|Kemasan sempurna!|Perjalanan berikutnya|Main lagi|Membungkus ulang koper ini?|Kosongkan layout ini dan simpan lencanamu.|Lanjut|Trips {n} / {total} · Emas {g}|Dapatkan emas tanpa petunjuk, undos atau pengangkatan.|Progres tidak dapat disimpan",
+    "順利合箱！|完美合箱！|下一程|再玩一次|重新裝這一箱？|當前擺放會清空，已獲徽章保留。|繼續|已完成 {n} / {total} · 金章 {g}|不用提示、復原或取出，贏得金章。|本次無法儲存進度",
+    "Упаковано и готово!|Идеальная упаковка!|Следующая поездка|Ещё раз|Перепаковать этот чемодан?|Очистить этот макет и сохранить свои значки.|Продолжить|Поездки {n}/{total} · Золото {g}|Заработайте золото без подсказок, отмены или удаления.|Прогресс нельзя сохранить",
+    "Imballato e pronto!|Imballaggio perfetto!|Prossimo viaggio|Rigioca|Riconfezionare questo caso?|Cancella questo layout e conserva i tuoi badge.|Continua|Viaggi {n} / {total} · Oro {g}|Guadagna oro senza suggerimenti, annullamenti o rimozioni.|I progressi non possono essere salvati");
   group('h1 h2 h3 h4 h5',
     '从清单选物品，点格子或拖动物品，点悬空物品或「放入」确认。全部装好再合盖。|X、Y 翻转，Z 平转。数字表示宽、深、高。物品从上方落下，底部不能悬空。|拖动空白处环视，俯视时角标显示已叠层数。点清单里打勾的物品可查看、取出。|双箭头要保持直立，玻璃杯标记的易碎品上方不能放东西。|方向键移动，X、Y、Z 旋转，回车确认，Ctrl + Z 撤销。',
     'Choose an item. Tap a square or drag the item, then tap the floating item or Pack. Close the lid when full.|Tip on X or Y, spin on Z. Sizes are width, depth and height. Each item drops from above and needs full support.|Drag the background to orbit. In top view, dots show how many layers are packed. Select a checked item to inspect or remove it.|Keep arrows upright. Leave the space above items marked with a glass clear.|Arrow keys move. X, Y and Z rotate. Enter confirms. Ctrl + Z undoes.',
@@ -108,6 +168,12 @@
     'Choisissez un objet. Touchez une case ou faites-le glisser, puis touchez l’objet en suspens ou Ranger. Fermez la valise une fois pleine.|Basculez sur X ou Y, pivotez sur Z. Dimensions en largeur, profondeur et hauteur. Posez par le haut sans laisser de vide dessous.|Glissez sur le fond pour tourner. La vue de dessus indique les étages occupés. Sélectionnez un objet coché pour le voir ou le retirer.|Gardez les flèches vers le haut. Ne posez rien sur les objets marqués d’un verre.|Flèches pour déplacer, X, Y et Z pour tourner, Entrée pour valider, Ctrl + Z pour annuler.',
     'Wähle ein Teil. Tippe auf ein Feld oder ziehe das Teil. Tippe auf das schwebende Teil oder auf Einpacken. Schließe den vollen Koffer.|Kippe mit X oder Y und drehe mit Z. Maße in Breite, Tiefe und Höhe. Jedes Teil fällt von oben und muss vollständig aufliegen.|Ziehe am Hintergrund zum Drehen. Von oben siehst du die Stapelhöhe. Wähle ein abgehaktes Teil zum Ansehen oder Herausnehmen.|Pfeile müssen aufrecht bleiben. Auf Teile mit Glas darf nichts gelegt werden.|Pfeiltasten zum Bewegen, X, Y und Z zum Drehen, Eingabe zum Bestätigen, Strg + Z zum Rückgängigmachen.',
     'Elige un objeto. Toca una casilla o arrástralo. Toca el objeto flotante o Guardar para confirmar. Cierra la maleta al llenarla.|Inclina con X o Y y gira con Z. Las medidas son ancho, fondo y alto. Coloca desde arriba sin dejar huecos debajo.|Arrastra el fondo para girar. Desde arriba verás la altura de cada pila. Elige un objeto marcado para verlo o sacarlo.|Mantén las flechas hacia arriba. No pongas nada sobre los objetos con una copa.|Usa las flechas para mover, X, Y y Z para girar, Intro para confirmar y Ctrl + Z para deshacer.',
-    'Escolha um item. Toque em uma casa ou arraste o item. Toque no objeto flutuante ou em Guardar para confirmar. Feche a mala cheia.|Incline com X ou Y e gire com Z. As medidas são largura, profundidade e altura. Coloque por cima sem deixar vãos embaixo.|Arraste o fundo para girar. A vista de cima mostra a altura de cada pilha. Selecione um item marcado para examinar ou retirar.|Mantenha as setas para cima. Não ponha nada sobre objetos com o símbolo da taça.|Use as setas para mover, X, Y e Z para girar, Enter para confirmar e Ctrl + Z para desfazer.');
+    'Escolha um item. Toque em uma casa ou arraste o item. Toque no objeto flutuante ou em Guardar para confirmar. Feche a mala cheia.|Incline com X ou Y e gire com Z. As medidas são largura, profundidade e altura. Coloque por cima sem deixar vãos embaixo.|Arraste o fundo para girar. A vista de cima mostra a altura de cada pilha. Selecione um item marcado para examinar ou retirar.|Mantenha as setas para cima. Não ponha nada sobre objetos com o símbolo da taça.|Use as setas para mover, X, Y e Z para girar, Enter para confirmar e Ctrl + Z para desfazer.',
+    "Chọn một thứ. Nhấn vào một ô vuông hoặc kéo mục, sau đó nhấn vào mục nổi hoặc gói. Đóng nắp khi đầy.|Đầu vào X hay Y, xoay vào Z. Kích thước là chiều rộng, chiều sâu và chiều cao. Mỗi vật phẩm rơi từ trên xuống và cần sự hỗ trợ đầy đủ.|Kéo nền vào quỹ đạo. Trong hình ảnh trên, các chấm chỉ ra bao nhiêu lớp được gói. Chọn một mục đã chọn để kiểm tra hoặc gỡ bỏ nó.|Giữ mũi tên thẳng đứng. Để khoảng trống trên các vật thể được đánh dấu bằng kính sạch.|Phím mũi tên di chuyển. X, Y và Z quay. Nhập xác nhận. Ctrl+Z hủy bỏ.",
+    "Bir şey seç. Bir kareye dokun veya öğeyi çek, sonra yüzen öğeye veya Paket'e dokun. Kapak dolduğunda kapatın.|X veya Y'ye doğru hareket et, Z'ye dön. Boyutlar genişlik, derinlik ve yüksekliktir. Her bir parça yukarıdan düşer ve tam destek gerektirir.|Arka planı yörüngeye çek. Yukarıdaki görüntüde, noktalar kaç katman paketlendiğini gösterir. Kontrol etmek veya silmek için bir işaretli öğeyi seçin.|Okları dik tut. Camla işaretlenen şeylerin üstündeki boşluğu temiz bırakın.|Ok tuşları hareket eder. X, Y ve Z döner. Giriş onaylandı. Ctrl + Z geri al.",
+    "Pilihlah sesuatu. Tap sebuah persegi atau seret item, lalu tap item terapung atau Pack. Tutup tutupnya saat penuh.|Tipe pada X atau Y, spin pada Z. Ukurannya adalah lebar, kedalaman dan tinggi. Setiap item jatuh dari atas dan membutuhkan dukungan penuh.|Seret latar belakang ke orbit. Dalam pandangan atas, titik menunjukkan berapa banyak lapisan yang diisi. Pilih item yang dicek untuk memeriksa atau menghapusnya.|Jaga panah tegak. Biarkan ruang di atas item yang ditandai dengan kaca bersih.|Tombol panah bergerak. X, Y dan Z memutar. Enter konfirmasi. Ctrl + Z membatalkan.",
+    "從清單選物品，點格子或拖曳物品，點懸空物品或「放入」確認。全部裝好再合蓋。|X、Y 翻轉，Z 平轉。數字表示寬、深、高。物品從上方落下，底部不能懸空。|拖曳空白處環視，俯視時角標顯示已疊層數。點清單裡打勾的物品可檢視、取出。|雙箭頭要保持直立，玻璃杯標記的易碎品上方不能放東西。|方向鍵移動，X、Y、Z 旋轉，回車確認，Ctrl + Z 復原。",
+    "Выберите элемент. Нажмите квадрат или перетащите элемент, а затем нажмите плавающий элемент или пакет. Закройте крышку, когда она полна.|Наклон на X или Y, вращение на Z. Размеры ширина, глубина и высота. Каждый предмет падает сверху и нуждается в полной поддержке.|Перетащите фон на орбиту. В виде сверху точки показывают, сколько слоев упакованы. Выберите выбранный элемент для проверки или удаления.|Стрелы держите вертикально. Оставьте пространство над предметами, отмеченными стеклом, чистым.|Стрелки двигаться. X, Y и Z вращаться. Вход подтверждает. Ctrl + Z отменяет действия.",
+    "Scegli un elemento. Tocca un quadrato o trascina l'elemento, quindi tocca l'elemento mobile o Pack. Chiudere il coperchio quando è pieno.|Punta su X o Y, gira su Z. Le dimensioni sono larghezza, profondità e altezza. Ogni elemento cade dall'alto e ha bisogno di pieno supporto.|Trascinare lo sfondo in orbita. Nella vista dall'alto, i punti mostrano quanti strati sono impacchettati. Selezionare un elemento selezionato per ispezionarlo o rimuoverlo.|Mantenere le frecce in posizione verticale. Lasciare lo spazio sopra gli elementi contrassegnati con un vetro chiaro.|Tasti freccia per muoversi. X, Y e Z ruotano. Inserisci conferma. Ctrl + Z annulla.");
   BooplandI18n.register('pack',messages);
 })();

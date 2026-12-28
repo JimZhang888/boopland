@@ -14,6 +14,12 @@
     "fr": { "title": "La Pipopipette", "description": "Reliez deux points à tour de rôle avec l’ordinateur. Tracez le quatrième côté pour gagner la case et rejouer." },
     "de": { "title": "Käsekästchen", "description": "Verbinde abwechselnd mit dem Computer zwei Punkte. Wer die vierte Seite zeichnet, bekommt das Kästchen und ist noch einmal dran." },
     "es": { "title": "Timbiriche", "description": "Tú y la computadora se turnan para unir puntos. Cierra el cuarto lado para ganar una casilla y volver a jugar." },
-    "pt-BR": { "title": "Pontos e quadrados", "description": "Ligue os pontos em turnos com o computador. Feche o quarto lado para ganhar o quadrado e jogar de novo." }
+    "pt-BR": { "title": "Pontos e quadrados", "description": "Ligue os pontos em turnos com o computador. Feche o quarto lado para ganhar o quadrado e jogar de novo." },
+    "vi": {"title":"Nối chấm tạo ô","description":"Đóng một hộp để vẽ lại. Đối mặt với một người bạn hoặc máy tính, sau đó học cách chơi chuỗi trong các bài học và câu đố hàng ngày."},
+    "tr": {"title":"Noktalar ve kutular","description":"Tekrar çizmek için kutuyu kapatın. Bir arkadaşla ya da bilgisayarla yüzleş, sonra derslerde zincirleri ve günlük puzzleları öğren."},
+    "id": {"title":"Titik dan Kotak","description":"Tutup kotak untuk menggambar lagi. Berhadapan dengan teman atau komputer, lalu menguasainya dalam pelajaran dan teka-teki sehari-hari."},
+    "zh-TW": {"title":"點格成方","description":"點線封格再走一筆。跟電腦或好友較量，在殘局課和每日挑戰裡學會留兩格、搶長鏈。"},
+    "ru": {"title":"Точки и квадраты","description":"Закрыть коробку, чтобы нарисовать снова. Стойте лицом к лицу с другом или компьютером, а затем освоите цепи в уроках и ежедневных головоломках."},
+    "it": {"title":"Punti e quadrati","description":"Chiudere una casella per disegnare di nuovo. Affronta un amico o il computer, poi padroneggia le catene nelle lezioni e nei puzzle quotidiani."}
   }
 }

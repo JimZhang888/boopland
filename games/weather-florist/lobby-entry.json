@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Floricultura Sol e Chuva",
       "description": "Cuide de uma floricultura de bairro por sete dias. Compre conforme o clima e monte os buquês antes que as flores murchem."
+    },
+    "vi": {
+      "title": "Tiệm hoa nắng mưa",
+      "description": "Để sẵn sàng cho thời tiết và dệt hoa theo từng đơn hàng. Tăng trưởng cửa hàng của anh qua bốn mùa."
+    },
+    "tr": {
+      "title": "Dört mevsim çiçekçi",
+      "description": "Havaya göre stok yapın ve her sipariş için buketler hazırlayın. Dört mevsim boyunca dükkanını büyüt."
+    },
+    "id": {
+      "title": "Toko Bunga Segala Cuaca",
+      "description": "Stok untuk cuaca dan menyesuaikan buket untuk setiap pesanan. Perbanyak tokomu selama empat musim."
+    },
+    "zh-TW": {
+      "title": "晴雨花鋪",
+      "description": "看晴雨備花，按客人喜好扎束。趕在花謝前接好訂單，擴建你的四季花鋪。"
+    },
+    "ru": {
+      "title": "Цветы в любую погоду",
+      "description": "Запас для погоды и шить букеты для каждого заказа. Растите свой магазин через четыре сезона."
+    },
+    "it": {
+      "title": "Fiori con sole e pioggia",
+      "description": "Fai scorta per il tempo e personalizza i bouquet per ogni ordine. Fai crescere il tuo negozio attraverso quattro stagioni."
     }
   }
 }

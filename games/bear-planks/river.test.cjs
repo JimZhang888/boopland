@@ -54,7 +54,7 @@ s=R.actions(trap,s).find(a=>a.kind==='break').state;
 assert.equal(R.solve(trap,s),null,'crossing empty-handed strands the cub');
 const cross=R.build({posts:[2,7,15,19,27,32],planks:[[15,19],[27,32]]});
 assert.ok(cross.edges[R.pair(7,27)].block.includes(R.pair(15,19)));
-global.BooplandI18n={languages:['zh-CN','en','ja','ko','fr','de','es','pt-BR'].map(code=>({code})),register(scope,dict){
+global.BooplandI18n={languages:['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].map(code=>({code})),register(scope,dict){
  for(const lang of this.languages)for(const msg of Object.keys(dict.en)){
    assert.ok(dict[lang.code][msg],lang.code+msg);
    assert.deepEqual(dict[lang.code][msg].match(/\{\w+\}/g),dict.en[msg].match(/\{\w+\}/g));

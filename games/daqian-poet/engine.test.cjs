@@ -19,7 +19,7 @@ test('famous but off-topic poems cannot trigger acclaim; reuse scores less',()=>
  assert.equal(E.evaluate(E.byPoem.minnong.body,'imperial').score,98);
  assert.equal(E.evaluate('我在银河等故人','tea').score,null);
 });
-test('every story target exists and all eight languages cover every visible story key',()=>{
+test('every story target exists and all fourteen languages cover every visible story key',()=>{
  const keys=Object.keys(L['zh-CN']);for(const lang of Object.keys(L)){assert.deepEqual(Object.keys(L[lang]).sort(),[...keys].sort());for(const value of Object.values(L[lang]))assert.ok(typeof value==='string'&&value.trim());}
  for(const n of E.story.nodes){for(const k of [n.next,n.fallback,...(n.cases||[]).map(c=>c.next),...(n.options||[]).map(o=>o.next)].filter(Boolean))assert.ok(E.story.byId[k],k);for(const key of [n.text,...(n.options||[]).map(o=>o.text)].filter(Boolean))for(const lang of Object.keys(L))assert.ok(L[lang][key],lang+key);}
 });

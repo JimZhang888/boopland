@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Mudanças Pinguim",
       "description": "Ajude dois pinguins a girar os móveis e passar por portas estreitas até o tapete verde."
+    },
+    "vi": {
+      "title": "Chim cánh cụt chuyển nhà",
+      "description": "Đưa hai con chim cánh cụt mang đồ đạc qua những vòng xoay chặt và lên tấm thảm xanh."
+    },
+    "tr": {
+      "title": "Nakliyeci penguenler",
+      "description": "Mobilya taşıyan iki pengueni dar döngülerden geçirip yeşil halıya doğru yönlendir."
+    },
+    "id": {
+      "title": "Pinguin Pindahan",
+      "description": "Steer dua penguin membawa furniture melalui putaran ketat dan ke karpet hijau."
+    },
+    "zh-TW": {
+      "title": "企鵝搬家公司",
+      "description": "拖傢俱，轉企鵝，抬著沙發擠過窄門，穩穩落在綠毯上。"
+    },
+    "ru": {
+      "title": "Пингвины-грузчики",
+      "description": "Руководство двух пингвинов, несущих мебель через узкие повороты и на зеленый коврик."
+    },
+    "it": {
+      "title": "Pinguini traslocatori",
+      "description": "Guida due pinguini che trasportano mobili attraverso curve strette e sul tappeto verde."
     }
   }
 }

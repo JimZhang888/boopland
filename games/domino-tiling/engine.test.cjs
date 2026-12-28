@@ -211,8 +211,8 @@ test('archive safely recovers corruption and preserves separate level progress',
   const repaired = S.parse(malformed, levels); assert.equal(repaired.current, 0); assert.deepEqual(repaired.stars, {});
   assert.deepEqual(repaired.states[p.id], E.createState(p));
 });
-test('all eight translations have complete keys and matching replacement tokens', () => {
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen translations have complete keys and matching replacement tokens', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const keys = Object.keys(messages.en).sort();
   const tokens = text => (text.match(/\{\w+\}/g) || []).sort();
   for (const [locale, entries] of Object.entries(messages)) {

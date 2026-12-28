@@ -1,0 +1,66 @@
+{
+  "title": "给楼下留点阳光",
+  "description": "把顶楼搬到隔壁，给冰摊遮阴，给花苗留光。看看明天的愿望，过了今天，每天就只能搬一层。",
+  "path": "./games/sunlit-neighbors/index.html",
+  "category": "策略",
+  "genres": [
+    "建造规划",
+    "数字逻辑"
+  ],
+  "cover": "./games/sunlit-neighbors/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "Sunlight for the Neighbors",
+      "description": "Move a floor next door. Shade the ice cream cart and let the flower bask. Peek at tomorrow’s wishes before the one-move limit kicks in."
+    },
+    "ja": {
+      "title": "下の階にひだまりを",
+      "description": "最上階を隣に移してアイス屋には日陰を、花には日差しを。明日から動かせるのは一日一階。先に願いを見ておこう。"
+    },
+    "ko": {
+      "title": "아랫집에 햇살을",
+      "description": "맨 위층을 옆으로 옮겨 아이스크림 가게엔 그늘을, 꽃엔 햇살을 주세요. 내일부터는 하루 한 층만 옮길 수 있어요."
+    },
+    "fr": {
+      "title": "Du soleil pour les voisins",
+      "description": "Déplace un étage pour abriter le glacier et éclairer la fleur. Regarde les souhaits de demain, tu ne pourras alors déplacer qu’un étage par jour."
+    },
+    "de": {
+      "title": "Sonne für die Nachbarn",
+      "description": "Versetze Etagen für Schatten am Eisstand und Sonne für die Blume. Prüfe die Wünsche für morgen, denn dann ist nur noch ein Zug pro Tag erlaubt."
+    },
+    "es": {
+      "title": "Sol para los vecinos",
+      "description": "Mueve un piso para dar sombra al carrito de helados y sol a la flor. Mira los deseos de mañana, cuando solo podrás mover un piso al día."
+    },
+    "pt-BR": {
+      "title": "Sol para os vizinhos",
+      "description": "Mova um andar para dar sombra ao carrinho de sorvete e sol à flor. Confira os pedidos de amanhã, quando só poderá mover um andar por dia."
+    },
+    "vi": {
+      "title": "Để nắng cho hàng xóm",
+      "description": "Dời tầng trên cùng để che nắng cho xe kem và cho hoa tắm nắng. Xem trước mong muốn ngày mai, khi chỉ được dời một tầng mỗi ngày."
+    },
+    "tr": {
+      "title": "Komşuya Güneş",
+      "description": "Üst katı taşı, dondurmacıya gölge, çiçeğe güneş ver. Yarının dileklerine bak. Yarın günde tek kat taşıyabileceksin."
+    },
+    "id": {
+      "title": "Mentari untuk Tetangga",
+      "description": "Pindahkan lantai teratas agar gerobak es krim teduh dan bunga mendapat sinar. Intip keinginan besok. Mulai besok hanya satu lantai per hari."
+    },
+    "zh-TW": {
+      "title": "給樓下留點陽光",
+      "description": "把頂樓搬到隔壁，給冰攤遮陰，給花苗留光。先看看明天的願望，過了今天，每天就只能搬一層。"
+    },
+    "ru": {
+      "title": "Солнце для соседей",
+      "description": "Перенеси этаж, чтобы цветку досталось солнце, а тележке с мороженым — тень. Узнай желания на завтра, когда останется лишь один ход в день."
+    },
+    "it": {
+      "title": "Sole per i vicini",
+      "description": "Sposta un piano per dare ombra ai gelati e sole al fiore. Guarda i desideri di domani, quando potrai spostare un solo piano al giorno."
+    }
+  }
+}

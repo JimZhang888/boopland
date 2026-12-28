@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Kakuro a lápis",
       "description": "Cruze somas com os números de 1 a 9. Filtre combinações e reveja o raciocínio em 90 desafios e no problema do dia."
+    },
+    "vi": {
+      "title": "Kakuro bút chì",
+      "description": "Điền các tổng giao nhau với 1–9. Cấu trúc bộ lọc và theo dõi logic trong 90 câu đố và một thử thách hàng ngày."
+    },
+    "tr": {
+      "title": "Kalemle Kakuro",
+      "description": "1-9 ile çarpma toplamlarını doldurun. Filtre kombinasyonları ve 90 puzzle ve günlük bir zorlukta mantıkı takip edin."
+    },
+    "id": {
+      "title": "Kakuro Pensil",
+      "description": "Isi jumlah persimpangan dengan 1-9. Kombinasi filter dan kembali logika dalam 90 teka-teki dan tantangan sehari-hari."
+    },
+    "zh-TW": {
+      "title": "鉛筆數和",
+      "description": "用 1–9 填出橫縱數和，在 90 道題和每日題裡篩組合、找交點，回看每一步推理。"
+    },
+    "ru": {
+      "title": "Какуро карандашом",
+      "description": "Заполните пересекающиеся суммы с 1-9. Фильтр комбинации и проследить логику в 90 головоломок и ежедневный вызов."
+    },
+    "it": {
+      "title": "Kakuro a matita",
+      "description": "Compila le somme incrociate con 1-9. Filtra combinazioni e ripercorri la logica in 90 puzzle e una sfida giornaliera."
     }
   },
   "cover": "./games/pencil-kakuro/cover-art-v2.webp"

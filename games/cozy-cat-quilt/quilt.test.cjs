@@ -160,7 +160,7 @@ test('All languages have the same interpolation fields for all game messages',()
   let messages;
   const BooplandI18n={register(scope,rows){messages=rows;}};
   vm.runInNewContext(fs.readFileSync(require.resolve('./words.js'),'utf8'),{window:{BooplandI18n},BooplandI18n});
-  assert.equal(Object.keys(messages).length,8);
+  assert.equal(Object.keys(messages).length,14);
   for(const dict of Object.values(messages)){
     assert.deepEqual(Object.keys(dict).sort(),Object.keys(messages.en).sort());
     for(const [key,entry] of Object.entries(dict)){

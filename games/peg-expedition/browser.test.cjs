@@ -78,14 +78,14 @@ for (const [width, height] of [[320, 568], [568, 320], [1280, 720], [768, 1024],
   });
 }
 
-test('all eight dictionaries cover every key, titles, tutorial and item descriptions', async () => {
+test('all fourteen dictionaries cover every key, titles, tutorial and item descriptions', async () => {
   const context = await browser.newContext(); const page = await context.newPage(); const errors = errorsOn(page);
   await page.goto(base + '?lang=en');
   const dictionaries = await page.evaluate(() => PegLocales), keys = Object.keys(dictionaries.en);
   for (const [lang, dict] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(dict).sort(), keys.slice().sort());
     for (const key of keys) assert.ok(typeof dict[key] === 'string' && dict[key].length > 0, lang + ':' + key);
-    if (['en', 'fr', 'de', 'es', 'pt-BR'].includes(lang)) assert.ok(!/[\u3400-\u9fff]/.test(JSON.stringify(dict)), lang + ' must not contain untranslated Chinese');
+    if (['en', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'ru', 'it'].includes(lang)) assert.ok(!/[\u3400-\u9fff]/.test(JSON.stringify(dict)), lang + ' must not contain untranslated Chinese');
     await page.evaluate(lang => BooplandI18n.setLanguage(lang), lang); assert.ok((await page.title()).includes(dict.title));
     assert.equal(await page.locator('#dialog-actions button').first().textContent(), dict.start);
   }

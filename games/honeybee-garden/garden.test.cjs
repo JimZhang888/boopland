@@ -114,7 +114,7 @@ test('Invalid saves recover, translations and lobby record cover all languages',
   const entry=require('./catalog-entry.json');
   global.BooplandI18n={register(key,data){
     assert.equal(key,'honeybee');
-    assert.equal(Object.keys(data).length,8);
+    assert.equal(Object.keys(data).length,14);
     for(const code of Object.keys(data)){
       const msg=data[code];
       assert.equal(msg.title,code==='zh-CN'?entry.title:entry.locales[code].title);

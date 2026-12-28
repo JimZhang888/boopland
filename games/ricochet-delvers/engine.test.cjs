@@ -165,12 +165,12 @@ test('idle defense naturally loses and fresh runs reset all progression', () => 
   assert.equal(s.phase, 'defeat'); assert.equal(s.castle, 0); assert.ok(s.stats.breaches > 0); assert.ok(E.restore(E.serialize(s)));
   const clean = E.createGame(9); assert.equal(clean.wave, 1); assert.equal(clean.stats.kills, 0); assert.equal(clean.castle, 180); assert.equal(E.totalEssence(clean), 3); assert.equal(clean.rng, 9);
 });
-test('all eight languages cover every interface key and every real orb description', () => {
-  assert.equal(Object.keys(translations).length, 8); const keys = Object.keys(translations.en).sort();
+test('all fourteen languages cover every interface key and every real orb description', () => {
+  assert.equal(Object.keys(translations).length, 14); const keys = Object.keys(translations.en).sort();
   for (const [locale, dict] of Object.entries(translations)) {
     assert.deepEqual(Object.keys(dict).sort(), keys);
     for (const key of keys) { assert.equal(typeof dict[key], 'string'); assert.ok(dict[key].length > 0); }
-    if (!['zh-CN', 'ja'].includes(locale)) for (const value of Object.values(dict)) assert.ok(!/[\u3400-\u9fff]/.test(value));
+    if (!['zh-CN', 'zh-TW', 'ja'].includes(locale)) for (const value of Object.values(dict)) assert.ok(!/[\u3400-\u9fff]/.test(value));
     for (const type of Object.keys(E.TYPES)) assert.ok(dict[type] && dict[type + 'Desc']);
   }
 });

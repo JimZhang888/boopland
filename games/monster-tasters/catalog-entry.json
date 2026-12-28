@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Monstrinhos gulosos",
       "description": "Ofereça um doce. O monstrinho lambe os lábios ou balança a cabeça? Descubra do que ele gosta."
+    },
+    "vi": {
+      "title": "Quái thú nếm thử",
+      "description": "Cho ăn và xem ai liếm môi hay lắc đầu. Anh có thể tìm ra sở thích của mỗi con quái vật không?"
+    },
+    "tr": {
+      "title": "Tadımcı canavarlar",
+      "description": "Bir tatlı ver ve dudak yalama ya da baş sallayacak birini gözetle. Her canavarın zevkine göre bir şeyler yapabilir misin?"
+    },
+    "id": {
+      "title": "Monster Pencicip",
+      "description": "Berikan hadiah dan perhatikan bibirnya atau kepalanya. Bisakah kau menemukan rasa setiap monster?"
+    },
+    "zh-TW": {
+      "title": "怪獸試吃會",
+      "description": "挑一塊點心喂怪獸。看它舔嘴還是搖頭，試出它的口味。"
+    },
+    "ru": {
+      "title": "Монстры-дегустаторы",
+      "description": "Предложите угощение и следите за тем, чтобы он лизнул губы или потрясал головой. Можете ли вы выяснить вкус каждого монстра?"
+    },
+    "it": {
+      "title": "Mostri golosi",
+      "description": "Offri una ricompensa e osserva se il cane lecca le labbra o scuote la testa. Riesci a capire il gusto di ogni mostro?"
     }
   }
 }

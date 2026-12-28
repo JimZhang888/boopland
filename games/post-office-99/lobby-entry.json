@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Agência Postal Nº 99",
       "description": "Leia seis cartas da vila, marque os caminhos com carimbos de direção e de lugares e complete seu álbum."
+    },
+    "vi": {
+      "title": "Bưu điện số 99",
+      "description": "Theo dấu những manh mối qua bốn quận, thu thập 24 tem và giải quyết ba giao hàng mới mỗi ngày."
+    },
+    "tr": {
+      "title": "99 No’lu Postane",
+      "description": "Dört bölgede ipuçlarını takip edin, 24 pul toplayın ve her gün üç yeni teslimatla uğraşın."
+    },
+    "id": {
+      "title": "Kantor Pos 99",
+      "description": "Ikuti petunjuk melalui empat distrik, mengumpulkan 24 stamp dan mengatasi tiga pengiriman baru setiap hari."
+    },
+    "zh-TW": {
+      "title": "九十九號郵局",
+      "description": "讀信排郵路，穿過四個街區集齊 24 枚郵戳。每天還有三封新委託。"
+    },
+    "ru": {
+      "title": "Почта № 99",
+      "description": "Следуйте за подсказками в четырех районах, собирайте 24 марки и ежедневно выполняйте три свежие доставки."
+    },
+    "it": {
+      "title": "Ufficio postale 99",
+      "description": "Segui gli indizi attraverso quattro distretti, raccogli 24 francobolli e affronta tre nuove consegne ogni giorno."
     }
   }
 }

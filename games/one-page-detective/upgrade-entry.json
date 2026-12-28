@@ -7,6 +7,12 @@
     "fr": {"description": "Six indices, deux contradictions. Résolvez douze mystères, puis tirez une affaire au hasard."},
     "de": {"description": "Sechs Beweise, zwei Widersprüche. Löse zwölf Rätsel und ziehe danach einen Zufallsfall."},
     "es": {"description": "Seis pistas, dos contradicciones. Resuelve doce misterios y prueba un caso al azar."},
-    "pt-BR": {"description": "Seis pistas, duas contradições. Resolva doze mistérios e sorteie outro caso."}
+    "pt-BR": {"description": "Seis pistas, duas contradições. Resolva doze mistérios e sorteie outro caso."},
+    "vi": {"description":"Sáu manh mối, hai mâu thuẫn. Theo dấu bằng chứng qua 12 bí ẩn, sau đó vẽ một trường hợp ngẫu nhiên."},
+    "tr": {"description":"Altı ipucu, iki çelişki. 12 gizemle kanıtları takip edin, sonra rastgele bir dava çıkarın."},
+    "id": {"description":"Enam petunjuk, dua kontradiksi. Ikuti bukti melalui 12 misteri, lalu ambil kasus acak."},
+    "zh-TW": {"description":"查六件物證，找兩處矛盾。沿著推理鏈解開十二宗小案，再抽一份隨機案卷。"},
+    "ru": {"description":"Шесть ключей, два противоречия. Следуйте за доказательствами через двенадцать загадок, а затем выберите случайное дело."},
+    "it": {"description":"Sei indizi, due contraddizioni. Segui le prove attraverso dodici misteri, poi disegna un caso casuale."}
   }
 }

@@ -93,7 +93,7 @@ test('touch workflow, hints, wrong submission, loss, retry, restart cancellation
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
 });
-test('eight languages translate dynamic states; language changes retain progress',async()=>{
+test('fourteen languages translate dynamic states; language changes retain progress',async()=>{
   const{context,page,errors}=await setup({width:768,height:1024},'en');
   try{
     await begin(page);await desk(page);for(const tool of D.tools)await page.locator(`[data-tool="${tool}"]`).click();

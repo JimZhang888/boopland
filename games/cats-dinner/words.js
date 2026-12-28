@@ -54,6 +54,79 @@
       'Toque numa lata que só um gato acordado veja','Vale a linha ou a coluna. Só os gatos bloqueiam a visão.','Toque no gato para ver seu alcance ou na lata para abrir.','Latas à vista · {n}','Mesmo dormindo, ele bloqueia a visão','Nenhum gato acordado viu a lata','Tum! {n} gatos bateram de frente!','A lata voltou. Tente outra.','Só um gato está vendo','Hora de comer!','Abra primeiro a lata marcada','Jogada desfeita',
       'Ainda tem gato com fome!','Um gato ficou sem acesso às latas. Volte e guarde uma para ele.','Assim vai faltar comida. Volte e mude a ordem.','Todos de barriga cheia!','Você venceu todas as fases!','Perfeito! Três peixes!','Dois peixes por jogar sem dicas!','Com uma ajudinha, todos comeram.','Ganhe três peixes sem dicas, erros ou jogadas desfeitas.','Gatos alimentados · {n}','Fases concluídas · {n} / {all}',
       'Toque numa lata. Os gatos acordados que a veem na linha ou coluna virão correndo. Só pode vir um!','Toque no gato para ver seu alcance. Os gatos bloqueiam a visão, mas as latas são baixinhas.','Depois de comer, o gato dorme na casa da lata e continua bloqueando a visão.','Não veio ninguém ou houve uma trombada? Tente outra lata. Alimente todos para vencer.','Setas para mover, espaço ou A para escolher. Z / X para desfazer, H / Y para dica, R / RB para reiniciar.','Um peixe ao terminar, dois sem dicas e três se também não errar nem desfizer jogadas.','ABC','Abrir lata, linha {r}, coluna {c}','Ver alcance, linha {r}, coluna {c}','Gato dormindo, linha {r}, coluna {c}','Comeram {n} de {all}','Fase anterior'
+    ],
+    "vi": [
+      "Mở nắp nào!", "Cách chơi", "Chọn một cấp độ", "Màn {n}", "Hoàn tác", "Gợi ý", "Thử lại", "Bật âm", "Tắt âm", "Đóng", "Tiếp tục", "Màn tiếp", "Chơi lại", "Trang kế tiếp",
+      "Trang trước", "Chỉ có một con mèo tỉnh lại mới thấy được", "Xem theo hàng và cột. Mèo chặn đường nhìn. Không có đĩa.", "Nhấn vào một con mèo để xem góc nhìn của nó. Nhấn vào một hộp để mở nó.",
+      "Đồ hộp trong tầm nhìn · {n}", "Ngủ, nhưng vẫn chặn đường nhìn", "Không có con mèo nào thức dậy thấy cái hộp đó", "{n} con mèo đã đi theo nó!", "Tinh dầu đã trở lại. Thử cái khác đi.",
+      "Chỉ có một con mèo thấy nó", "Bữa tối xong rồi!", "Đầu tiên thử cái hộp tròn", "Hoàn tất chuyển động cuối", "Vẫn đói!", "Một con mèo không thể tiếp cận được bất kỳ hộp nào nữa. Hủy và giữ lại một cái.",
+      "Những hộp còn lại không đủ cho mọi người ăn. Hủy và thử một lệnh khác.", "Bụng đầy!", "Tất cả các cấp độ đã được hoàn tất!", "Chuyển động hoàn hảo! Ba con cá!",
+      "Hai con cá vì đã giải được mà không cần gợi ý!", "Mọi người ăn với một chút giúp đỡ.", "Kiếm được 3 con cá mà không có gợi ý, trượt hay hủy bỏ.",
+      "Mèo ăn · {n}", "Tất cả các cấp độ đã được xóa · {n} / {all}", "Nhấn vào cái bình. Mỗi con mèo thức dậy thấy nó dọc theo một hàng hay cột sẽ chạy tới. Anh cần chính xác một cái.",
+      "Nhấn vào một con mèo để xem góc nhìn của nó. Mèo chặn tầm nhìn, thùng thấp không.", "Sau bữa ăn, con mèo ngủ trên mặt phẳng của hộp và vẫn chặn tầm nhìn.",
+      "Không có người nhận hay là bị đâm đầu? Thử một hộp khác đi. Đưa thức ăn cho mọi người để thắng.", "Phím mũi tên di chuyển, Space hay A chọn. Z/ X để hủy, H/ Y để gợi ý, R/ RB để thử lại.",
+      "Một con cá để hoàn thành, hai không có gợi ý, ba nếu anh cũng tránh bỏ lỡ và hủy bỏ.", "ABC", "Mở hộp, hàng {r}, cột {c}", "Hiện khung, hàng {r}, cột {c}",
+      "Mèo ngủ, hàng {r}, cột {c}", "{n} trong số {all} con đã được nuôi", "Bước trước"
+    ],
+    "tr": [
+      "Kavanozu aç!", "Nasıl oynanır", "Bir seviye seç", "Bölüm {n}", "Geri al", "İpucu", "Tekrar dene", "Ses açık", "Sesi kapat", "Kapat", "Devam", "Sonraki bölüm",
+      "Tekrar oyna", "Sonraki sayfa", "Önceki sayfa", "Sadece bir uyanmış kedinin görebileceği bir kutuya dokun", "Sıra ve sütunlara bak. Kediler görüşü engelliyor. Kanatlar yoktur.",
+      "Görünümünü görmek için bir kediye dokun. Açmak için kutuya dokun.", "Konteyner görünüyor · {n}", "Uyuyor, ama hala görüşü engelliyor", "Uyanmış bir kedi o kutuyu görmedi",
+      "{n} kedi bu işe girdi!", "Kutu geri geldi. Başka bir tane deneyelim.", "Sadece bir kedi görür", "Yemek servis edildi!", "Önce daire şeklindeki kutuyu dene",
+      "Son hareket geri alınmış", "Hala açsın!", "Bir kedi artık hiçbir kutuya ulaşamaz. Geri al ve bir tanesini sakla.", "Geri kalan konserveler herkesi besleyemez. Geri al ve başka bir emri dene.",
+      "Karnı dolu!", "Tüm seviyeler temiz!", "Mükemmel koş! Üç balık!", "İpucu olmadan çözdüğün için iki balık!", "Herkes biraz yardımla yedi.", "İpucu, kaçırma veya geri alma olmadan üç balık kazan.",
+      "Kediler beslenmiş · {n}", "Sınıflar temizlendi · {n} / {all}", "Bir kutuya dokun. Bir sıra veya sütun boyunca onu gören her uyanmış kedi koşarak gelir. Tam olarak bir taneye ihtiyacın var.",
+      "Görünümünü görmek için bir kediye dokun. Kediler görüşü engeller, düşük kutular engellemez.", "Yemekten sonra, kedi kutunun karesinde uyuyor ve hala gözümüzü kapatıyor.",
+      "Alıcı yok ya da kafaya çarpma? Başka bir kutu deneyelim. Kazanmak için herkesi beslemek.", "Hareket etmek için ok tuşları, seçmek için boşluk veya A. Geri almak için Z / X, ipucu için H / Y, tekrar denemek için R / RB.",
+      "Bir balık bitirmek için, iki ipucu olmadan, üç eğer kaçırmayı ve geri almayı da önlersen.", "ABC", "Açık kutu, {r}. satır, {c}. sütun", "Göster görüntüsü, satır {r}, sütun {c}",
+      "Uyanmış kedi, {r}. satır, {c}. sütun", "{all} &apos; ten {n} &apos; si beslendi", "Önceki seviye"
+    ],
+    "id": [
+      "Buka Stoples!", "Cara bermain", "Pilih tingkat", "Level {n}", "Urung", "Tips", "Coba lagi", "Suara aktif", "Matikan suara", "Tutup", "Lanjut", "Level berikut",
+      "Main lagi", "Halaman berikutnya", "Halaman sebelumnya", "Ketuk tin hanya satu kucing bangun bisa melihat", "Lihat sepanjang baris dan kolom. Kucing menghalangi pandangan. Tins tidak.",
+      "Sentuh kucing untuk melihat pandangannya. Tekan tin untuk membukanya.", "Tins dalam pandangan · {n}", "Tidur, tapi masih menghalangi pandangan",
+      "Tidak ada kucing yang bangun melihat tin itu", "Bonk! {n} kucing pergi untuk itu!", "Tin itu kembali. Coba yang lain.", "Hanya satu kucing melihatnya",
+      "Makan malam disajikan!", "Cobalah tin yang berbentuk lingkaran dulu", "Gerakan terakhir yang dibatalkan", "Masih lapar!", "Satu kucing tidak bisa lagi mencapai timah apapun. Undo dan simpan satu untuk itu.",
+      "Kaleng yang tersisa tidak akan cukup untuk memberi makan semua orang. Batalkan dan coba perintah lain.", "Penuh perut!", "Semua tingkatan dibebaskan!",
+      "Lari sempurna! Tiga ikan!", "Dua ikan untuk menyelesaikan tanpa petunjuk!", "Semua orang makan dengan sedikit bantuan.", "Dapatkan tiga ikan tanpa petunjuk, kegagalan atau perbaikan.",
+      "Kucing diberi makan · {n}", "Tingkat dihilangkan · {n} / {all}", "Ketuk tin. Setiap kucing yang bangun yang melihatnya di sepanjang baris atau kolom datang berlari. Kau butuh satu.",
+      "Sentuh kucing untuk melihat pandangannya. Kucing menghalangi pandangan, tin rendah tidak.", "Setelah makan malam, kucing tidur di kotak timah dan masih menghalangi pandangan.",
+      "Tidak ada yang mengambil atau kepala bump? Coba tin lain. Beri makan semua orang untuk menang.", "Anak panah untuk bergerak, Space atau A untuk memilih. Z / X untuk membatalkan, H / Y untuk petunjuk, R / RB untuk mencoba lagi.",
+      "Satu ikan untuk menyelesaikan, dua tanpa petunjuk, tiga jika Anda juga menghindari kegagalan dan undos.", "ABC", "Buka tin, baris {r}, kolom {c}",
+      "Tunjukkan tampilan, baris {r}, kolom {c}", "Kucing tidur, baris {r}, kolom {c}", "Fed {n} dari {all}", "Tingkat sebelumnya"
+    ],
+    "zh-TW": [
+      "開罐啦！", "怎麼玩", "選關", "第 {n} 關", "復原", "提示", "重來", "開啟音效", "關閉音效", "關閉", "繼續", "下一關", "再玩一次", "下一頁", "上一頁", "點開罐頭，只讓一隻醒貓看見", "只看橫豎。貓擋視線，矮罐頭不擋。", "點貓看視線，點罐頭開飯。",
+      "這隻貓看得見 {n} 個罐頭", "睡著啦，還是會擋住視線", "沒有醒貓看見這罐", "哎呀，{n} 只貓撞到一起啦！", "罐頭放回去了，換一罐試試。", "只有一隻貓看見", "開飯啦！", "先開圈起來的這一罐", "退回到上一步了", "還有貓餓著呢", "有隻貓再也看不到罐頭了。回去給它留一罐吧。",
+      "剩下的罐頭沒法分完。回去換個順序吧。", "全都吃飽啦！", "60 關全通啦！", "一氣呵成，三條小魚！", "沒用提示，收下兩條小魚！", "在提示下餵飽了全家。", "不用提示、不失誤、不復原，贏三條魚。", "餵飽了 {n} 只貓", "已完成 {n} / {all} 關", "點罐頭。橫豎看得見它的醒貓都會來。只能來一隻！",
+      "點貓看視線。貓會擋住後面的貓，矮罐頭不會。", "吃飽的貓趴在罐頭那一格，繼續擋住視線。", "沒貓來或撞了頭，就換一罐。餵飽全家就過關。", "方向鍵選位，空格或 A 確認。Z / X 復原，H / Y 提示，R / RB 重來。", "通關得一條魚，不用提示得兩條，再零失誤、零復原得三條。",
+      "甲乙丙", "開罐，{r} 行 {c} 列", "檢視貓的視線，{r} 行 {c} 列", "睡貓，{r} 行 {c} 列", "已餵飽 {n} / {all} 只", "上一關"
+    ],
+    "ru": [
+      "Открой банку!", "Как играть", "Выберите уровень", "Уровень {n}", "Отмена", "Совет", "Ещё раз", "Звук вкл.", "Выключить звук", "Закрыть", "Продолжить", "Дальше",
+      "Ещё раз", "Следующая страница", "Предыдущая страница", "Нажмите на олово только один бодрствующий кот может увидеть", "Посмотрите вдоль строк и столбцов. Кошки блокируют вид. Банки не делают.",
+      "Нажмите на кошку, чтобы увидеть ее вид. Нажмите на банку, чтобы открыть ее.", "Консервы в виду · {n}", "Спящий, но все еще блокирующий вид", "Ни один кот не видел эту коробку",
+      "{n} кошки пошли за ним!", "Консерва вернулась. Попробуй еще.", "Только одна кошка видит это", "Ужин подаётся!", "Попробуйте сначала обведенную олово",
+      "Отменить последний ход", "Все еще голодна!", "Одна кошка больше не может добраться до любой банки. Отменить и сохранить для него.", "Оставшиеся банки не накормят всех. Отменить и попробовать другой заказ.",
+      "Полные животы!", "Все уровни очищены!", "Идеальный забег! Три рыбы!", "Две рыбы за решение без подсказок!", "Все ели с небольшой помощью.", "Заработать три рыбы без подсказок, пропусков или отмены.",
+      "Кот кормится · {n}", "Уровни, разрешенные · {n} / {all}", "Потрогайте банку. Каждый бодрствующий кот, который видит его вдоль ряда или колонки, прибегает. Тебе нужно точно одно.",
+      "Нажмите на кошку, чтобы увидеть ее вид. Кошки блокируют вид, низкие банки не.", "После ужина кот спит на квадрате и все еще блокирует вид.", "Никто не берет, или голова ударилась? Попробуй еще одну банку. Кормить всех, чтобы выиграть.",
+      "Стрелки для перемещения, пространство или выбрать. Z / X, чтобы отменить, H / Y для подсказки, R / RB, чтобы повторить.", "Одна рыба для отделки, два без подсказок, три, если вы также избегать промахов и отмен.",
+      "ABC", "Открытая банки, строка {r}, колонка {c}", "Показать вид, строка {r}, столбец {c}", "Спящий кот, строка {r}, колонка {c}", "{n} из {all}", "Предыдущий уровень"
+    ],
+    "it": [
+      "Apri il barattolo!", "Come si gioca", "Scegli un livello", "Livello {n}", "Annulla", "Aiuto", "Riprova", "Audio attivo", "Disattiva audio", "Chiudi", "Continua",
+      "Livello dopo", "Rigioca", "Pagina successiva", "Home page", "Toccare una lattina che solo un gatto sveglio può vedere", "Guarda lungo le righe e le colonne. I gatti bloccano la vista. Le lattine non lo fanno.",
+      "Toccare un gatto per vedere la sua vista. Toccare una lattina per aprirla.", "Lattine in vista · {n}", "Addormentato, ma ancora bloccando la vista",
+      "Nessun gatto sveglio ha visto quella scatola", "Bonk! {n} gatti hanno partecipato!", "La scatola è tornata. Prova un altro.", "Solo un gatto lo vede",
+      "La cena è servita!", "Prova prima la scatola circolare", "Ultima mossa annullata", "Ancora affamato!", "Un gatto non può più raggiungere nessuna scatola. Annulla e salvane uno per questo.",
+      "Le lattine rimanenti non sfamano tutti. Annulla e prova un altro ordine.", "Panci piene!", "Tutti i livelli cancellati!", "La corsa perfetta! Tre pesci!",
+      "Due pesci per averlo risolto senza suggerimenti!", "Tutti hanno mangiato con un piccolo aiuto.", "Guadagna tre pesci senza suggerimenti, mancanze o annullamenti.",
+      "I gatti nutriti · {n}", "Livelli cancellati · {n} / {all}", "Toccare una lattina. Ogni gatto sveglio che lo vede lungo una fila o colonna viene correndo. Ne hai bisogno esattamente uno.",
+      "Toccare un gatto per vedere la sua vista. I gatti bloccano la vista, le lattine basse no.", "Dopo cena, il gatto dorme sul quadrato della latta e blocca ancora la vista.",
+      "Nessun acquirente o un urto alla testa? Prova un'altra scatola. Nutrire tutti per vincere.", "Frecce per spostare, spazio o A per scegliere.Z / X per annullare, H / Y per un suggerimento, R / RB per riprovare.",
+      "Un pesce per finire, due senza suggerimenti, tre se si evita anche misses e undos.", "ABC", "Scatola aperta, riga {r}, colonna {c}", "Mostra vista, riga {r}, colonna {c}",
+      "Gatto addormentato, riga {r}, colonna {c}", "Pagina {n} di {all}", "Livello precedente"
     ]
   };
   const extraKeys=['swap','main','pair','pairProgress','firstTable','swapRule','moved','newOrder','firstDone','second','pairWin','orders','changed','numberRule','rewound','backSteps'];
@@ -65,7 +138,34 @@
     fr:['Duo','Classique','Duo {n}','Duos réussis · {n} / {all}','Nourris tous les chats de la première table','À la seconde table, seule la boîte ★ bouge.','Table 2 · La boîte ★ a bougé','Mêmes chats, nouvel ordre d’ouverture.','Première table servie !','Table 2','Deux tables servies !','Ordres d’ouverture · La boîte dorée a bougé','Le champ de vision change','Le chiffre compte les chats éveillés en vue. Vise 1.','Coups annulés · {n}','Annuler {n} coups'],
     de:['Duo','Normal','Duo {n}','Duos gelöst · {n} / {all}','Mach alle am ersten Tisch satt','Am zweiten Tisch wandert nur die ★-Dose.','Tisch 2 · Die ★-Dose steht woanders','Gleiche Katzen, neue Reihenfolge.','Tisch eins ist satt!','Tisch 2','Beide Tische satt!','Reihenfolge · Die goldene Dose ist gewandert','Die Sicht hat sich geändert','Die Zahl zählt wache Katzen in Sicht. Wähle 1.','{n} Züge zurückgenommen','{n} Züge zurück'],
     es:['Dúo','Clásico','Dúo {n}','Dúos resueltos · {n} / {all}','Da de comer a todos en la primera mesa','En la segunda solo se mueve la lata ★.','Mesa 2 · La lata ★ se movió','Mismos gatos, distinto orden.','¡Primera mesa lista!','Mesa 2','¡Dos mesas servidas!','Orden de apertura · Se movió la lata dorada','Cambió la vista','El número indica cuántos gatos despiertos la ven. Busca el 1.','Jugadas deshechas · {n}','Deshacer {n} jugadas'],
-    'pt-BR':['Dupla','Normal','Dupla {n}','Duplas completas · {n} / {all}','Alimente todos na primeira mesa','Na segunda, só a lata ★ muda de lugar.','Mesa 2 · A lata ★ mudou de lugar','Mesmos gatos, outra ordem.','Primeira mesa servida!','Mesa 2','Duas mesas servidas!','Ordem de abertura · A lata dourada mudou','A visão mudou','O número indica quantos gatos acordados veem a lata. Procure 1.','Jogadas desfeitas · {n}','Desfazer {n} jogadas']
+    'pt-BR':['Dupla','Normal','Dupla {n}','Duplas completas · {n} / {all}','Alimente todos na primeira mesa','Na segunda, só a lata ★ muda de lugar.','Mesa 2 · A lata ★ mudou de lugar','Mesmos gatos, outra ordem.','Primeira mesa servida!','Mesa 2','Duas mesas servidas!','Ordem de abertura · A lata dourada mudou','A visão mudou','O número indica quantos gatos acordados veem a lata. Procure 1.','Jogadas desfeitas · {n}','Desfazer {n} jogadas'],
+    "vi": [
+      "Đổi chai đi", "Chính", "Cặp {n}", "Đã giải quyết cặp · {n} / {all}", "Ăn cho tất cả mèo ở bàn", "Cũng giống như mèo ở bàn. Chỉ có ★ tin di chuyển.",
+      "Bàn · Tinh dầu đã chuyển đi", "Cũng giống mèo, nhưng mở cửa khác.", "Bữa ăn đầu tiên!", "Bàn", "Cả hai bàn đều ăn!", "Mở lệnh · Cái hộp vàng đã di chuyển",
+      "Tầm nhìn đã thay đổi", "Số lượng con mèo tỉnh dậy trong tầm nhìn. Đánh mục tiêu 1.", "Đi lại · {n}", "Hủy {n} nước đi"
+    ],
+    "tr": [
+      "Değiştir", "Ana bölüm", "{n} çift", "Çiftler çözüldü · {n} / {all}", "Birinci masadaki bütün kedileri besle", "İkinci masada da aynı kedi. Sadece ★ kavanozu hareket eder.",
+      "Masa · Kalem taşındı", "Aynı kedi, farklı açılış sırası.", "İlk masa beslendi!", "Masa", "Her iki masa da beslendi!", "Açılış emri · Altın kutu hareket etti",
+      "Görünüm değişti", "Sayılar, gözle görülür uyanık kedileri sayıyor. 1'i hedef al.", "Hareketler geri alınmış · {n}", "{n} hamleyi geri al"
+    ],
+    "id": [
+      "Penggantian", "Utama", "Grup {n}", "Pair selesai · {n} / {all}", "Beri makan semua kucing di meja satu", "Kucing yang sama di meja dua. Hanya timah ★ bergerak.",
+      "Tabel dua · Tin ★ bergerak", "Kucing yang sama, urutan pembukaan yang berbeda.", "Meja pertama dimakan!", "Tabel dua", "Kedua meja dimakan!", "Pembukaan pesanan · Tin emas bergerak",
+      "Tampilan telah berubah", "Angka menghitung kucing yang bangun di depan mata. Aim untuk 1.", "Gerakan yang dibatalkan · {n}", "Batalkan {n} gerakan"
+    ],
+    "zh-TW": ["換一罐","主線","第 {n} 組","已完成 {n} / {all} 組","第一桌，先餵飽全家","第二桌貓不變，只挪動星標罐。","第二桌，星標罐換位置了","同一群貓，要換個開罐順序。","第一桌吃飽啦！","第二桌","兩桌都吃飽啦！","兩桌的開罐順序，金色是換位罐","貓一動，視線也變了","數字是看見它的醒貓數，只有 1 才能開。","已退回 {n} 步","退回 {n} 步"],
+    "ru": [
+      "Олово Твист", "Сюжет", "Пара {n}", "Пары решены · {n} / {all}", "Накормите всех кошек за столом один", "Те же кошки за столом. Только ★ олово движется.",
+      "Таблица · ★ олово переместился", "Одни и те же кошки, другой порядок открытия.", "Первый стол накормлен!", "Таблица", "Оба стола накормлены!", "Открытие ордеров · Золотая фольга двигалась",
+      "Мнение изменилось", "Числа считают бодрствующих кошек в поле зрения. Цель 1.", "Ходы, отменённые · {n}", "Отменить {n} хода"
+    ],
+    "it": [
+      "Cambia la bottiglia", "Storia", "Coppia {n}", "Coppie risolte · {n} / {all}", "Dare da mangiare a tutti i gatti al tavolo uno", "Gli stessi gatti al tavolo due. Solo il ★ tin si muove.",
+      "Tabella due · Il ★ tin si è spostato", "Stessi gatti, diverso ordine di apertura.", "Primo tavolo alimentato!", "Tabella due", "Entrambi i tavoli alimentati!",
+      "Ordini di apertura · La latta d'oro si è mossa", "La vista è cambiata", "I numeri contano i gatti svegli in vista. Mirare a 1.", "Move undone · {n}",
+      "Annulla {n} mosse"
+    ]
   };
   BooplandI18n.register('cats-dinner', Object.fromEntries(Object.entries(rows).map(([code, row])=>{
     const values=row.concat(extra[code]);

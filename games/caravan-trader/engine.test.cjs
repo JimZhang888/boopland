@@ -222,8 +222,8 @@ test('100 seeded random action sequences preserve all resource and save invarian
   }
 });
 
-test('all eight dictionaries have complete text and identical interpolation fields', () => {
-  const base = dictionaries.en, keys = Object.keys(base).sort(); assert.equal(languages.length, 8);
+test('all fourteen dictionaries have complete text and identical interpolation fields', () => {
+  const base = dictionaries.en, keys = Object.keys(base).sort(); assert.equal(languages.length, 14);
   const variables = text => (text.match(/\{\w+\}/g) || []).sort();
   for (const lang of languages) {
     assert.deepEqual(Object.keys(dictionaries[lang]).sort(), keys);

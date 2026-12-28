@@ -290,15 +290,15 @@ test('invalid or repeated inputs cannot consume a shot',()=>{
 test('many high speed angles settle without escaping or overlapping',()=>{
   for(let i=0;i<24;i++) {const s=E.create();E.shoot(s,i*Math.PI/12,1);settle(s);for(const a of s.balls.filter(x=>x.active)){assert.ok(a.x>=46&&a.x<=994&&a.y>=51&&a.y<=569);for(const c of s.balls.filter(x=>x.active&&x.n>a.n))assert.ok(Math.hypot(a.x-c.x,a.y-c.y)>23.9);}}
 });
-test('all eight translations cover the same keys and placeholders',()=>{
+test('all fourteen translations cover the same keys and placeholders',()=>{
   let dict;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(_scope,d)=>dict=d}});
-  assert.equal(Object.keys(dict).length,8);const keys=Object.keys(dict.en).sort();
+  assert.equal(Object.keys(dict).length,14);const keys=Object.keys(dict.en).sort();
   for(const [lang,messages] of Object.entries(dict)){assert.deepEqual(Object.keys(messages).sort(),keys,lang);for(const key of keys){assert.ok(messages[key].length>0);assert.deepEqual([...messages[key].matchAll(/\{\w+\}/g)].map(x=>x[0]).sort(),[...dict.en[key].matchAll(/\{\w+\}/g)].map(x=>x[0]).sort(),lang+':'+key);}}
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const [,key] of html.matchAll(/data-i18n(?:-label|-title)?="billiards\.([^\"]+)"/g))assert.ok(dict.en[key],key);
 });
 test('single lobby registration and all local entry resources exist',()=>{
   const root=path.resolve(__dirname,'../..'),context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);
-  const entries=context.window.GAME_LIST.filter(x=>x.path==='./games/paper-billiards/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);
+  const entries=context.window.GAME_LIST.filter(x=>x.path==='./games/paper-billiards/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,13);
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const [,url]of html.matchAll(/(?:src|href)="([^\"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,url.split(/[?#]/, 1)[0])),url);
   assert.ok(!/<script[^>]+type="module"/.test(html));assert.equal((html.match(/analytics\.js/g)||[]).length,1);
 });

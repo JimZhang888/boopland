@@ -10,7 +10,6 @@
   const t=(key,n)=>i18n.t('meteor.'+key,{n});
   const field=$('#field'),ctx=field.getContext('2d'),shell=$('#shell'),space=$('#space');
   const shade=$('#shade'),card=$('#card'),detail=$('#detail'),actions=$('#actions');
-  const small=matchMedia('(orientation:landscape) and (max-height:550px)');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const key='boopland.meteor-hare.1';
   let store,db={id:0,tool:0,best:[],record:0,sound:true};
@@ -146,7 +145,9 @@
     const w=wide?H:W,h=wide?W:H;
     const maxW=space.clientWidth,maxH=space.clientHeight;
     const unit=Math.min(maxW/w,maxH/h);
-    if(!small.matches)shell.style.width=Math.min(maxW,Math.max(300,Math.round(unit*w)))+'px';
+    // On a turn WebKit can deliver resize before a cached media query changes.
+    // The short landscape grid needs the full shell for its controls column.
+    if(!wide||window.innerHeight>550)shell.style.width=Math.min(maxW,Math.max(300,Math.round(unit*w)))+'px';
     const cssWidth=Math.round(w*unit),cssHeight=Math.round(h*unit);
     field.style.width=cssWidth+'px';field.style.height=cssHeight+'px';
     const ratio=Math.min(window.devicePixelRatio||1,2.5);

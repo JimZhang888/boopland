@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Arte em açúcar",
       "description": "Desenhe uma borboleta com calda e levante-a com um palito. Crie seus próprios doces e abra uma barraquinha."
+    },
+    "vi": {
+      "title": "Vẽ tranh đường",
+      "description": "Đi tìm một con bướm trong nước sôi và nhấc nó lên trên một cái gậy. Bạn có thể vẽ bánh ngọt và mở một tiệm bán đường."
+    },
+    "tr": {
+      "title": "Şekerden resimler",
+      "description": "Sıcak şeker içinde bir kelebek izleyebilir ve onu bir çubuğa kaldırabilirsiniz. Kendi şekerlemelerini çiz ve şeker dükkanı aç."
+    },
+    "id": {
+      "title": "Lukisan Gula",
+      "description": "Jejak kupu-kupu di sirup hangat dan angkatnya di tongkat. Gambar permen sendiri dan jalankan sebuah gudang gula."
+    },
+    "zh-TW": {
+      "title": "一勺糖畫",
+      "description": "沿著虛線澆糖，插根竹籤，試試能不能把整隻蝴蝶揭起來。也能自己畫，開個小糖攤。"
+    },
+    "ru": {
+      "title": "Карамельные узоры",
+      "description": "Отследить бабочки в теплом сиропе и поднять его на палочку. Нарисуйте свои собственные сладости и запустить сахарный киоск."
+    },
+    "it": {
+      "title": "Disegni di zucchero",
+      "description": "Tracciare una farfalla nello sciroppo caldo e sollevarla su un bastone. Disegna i tuoi dolci e gestisci una bancarella di zucchero."
     }
   }
 }

@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Caderno do subsolo",
       "description": "Abra túneis por quatro camadas, planeje energia e carga, melhore o equipamento e traga quatro relíquias de uma estufa esquecida."
+    },
+    "vi": {
+      "title": "Nhật ký lòng đất",
+      "description": "Đào qua bốn lớp cổ điển hoặc thử một cuộc thám hiểm hạt giống. Đi lại đường dây của anh để thu thập di vật nhà kính và khảo sát hải cẩu."
+    },
+    "tr": {
+      "title": "Yeraltı günlüğü",
+      "description": "Dört klasik katmanı kaz veya bir keşif gezisi yap. Sera kalıntıları toplamak ve fokları incelemek için ip rotalarınızı tekrar takip edin."
+    },
+    "id": {
+      "title": "Jurnal Bawah Tanah",
+      "description": "Cari melalui empat lapisan klasik atau coba ekspedisi yang ditanam. Melacak kembali rute tali Anda untuk mengumpulkan relik rumah kaca dan menyelidiki anjing laut."
+    },
+    "zh-TW": {
+      "title": "地底手記",
+      "description": "挖通四層經典礦井，或帶上手記挑戰隨機遠征。沿繩回訪礦脈，集齊溫室遺物和勘測章。"
+    },
+    "ru": {
+      "title": "Подземный дневник",
+      "description": "Прокопайте четыре классических слоя или попробуйте экспедицию с семенами. Перепроверьте маршруты веревочки, чтобы собрать реликвии теплицы и обследовать тюлени."
+    },
+    "it": {
+      "title": "Diario sotterraneo",
+      "description": "Scava attraverso quattro strati classici o prova una spedizione seminata. Ripercorri i percorsi di corda per raccogliere i resti della serra e osservare le foche."
     }
   }
 }

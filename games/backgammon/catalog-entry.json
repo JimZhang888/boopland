@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Gamão de papel",
       "description": "Lance, capture, volte para casa e retire as peças contra Lápis em uma disputa até cinco."
+    },
+    "vi": {
+      "title": "Cờ thỏ cáo",
+      "description": "Race Pencil đến năm trên ba mức độ khó khăn. Kiểm tra xác suất trúng, giải 12 câu đố và chơi lại mỗi ván."
+    },
+    "tr": {
+      "title": "Kâğıt tavla",
+      "description": "Yarış Pencil beş üç zorluk seviyesinde. Hit şansını kontrol et, 12 puzzle çöz ve her oyunu tekrar oyna."
+    },
+    "id": {
+      "title": "Tavli Kertas",
+      "description": "Race Pencil ke lima pada tiga tingkat kesulitan. Periksa peluang, selesaikan 12 teka-teki dan mainkan kembali setiap permainan."
+    },
+    "zh-TW": {
+      "title": "紙間雙陸棋",
+      "description": "和三檔鉛筆對手爭奪五分，推演打吃機率，挑戰 12 道殘局，逐局覆盤。"
+    },
+    "ru": {
+      "title": "Нарды на бумаге",
+      "description": "Гонка карандаш до пяти на трех уровнях сложности. Проверьте шансы на попадание, решите 12 головоломок и повторите каждую игру."
+    },
+    "it": {
+      "title": "Backgammon di carta",
+      "description": "Matita di gara a cinque su tre livelli di difficoltà. Controlla le probabilità di colpire, risolvere 12 enigmi e rigiocare ogni partita."
     }
   },
   "cover": "./games/backgammon/cover-art-v2.webp"

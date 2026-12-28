@@ -160,3 +160,8 @@ main {grid-template-columns:minmax(0,1fr)}
 #console,#film,#actions {min-width:0}
 #seek {width:0}
 @media(max-width:350px){#impact {font-size:14px;padding:4px 6px}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#lesson, #lesson div, #lesson span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; letter-spacing: normal; }
+}

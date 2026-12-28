@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "O ursinho e o rio",
       "description": "Pegue a tábua que acabou de cruzar e coloque-a à frente. Use postes flutuantes e pontes giratórias em 100 desafios."
+    },
+    "vi": {
+      "title": "Gấu con qua sông",
+      "description": "Nắm lấy cái ván phía sau và vượt qua khoảng cách tiếp theo. Đi trên những cột nổi và cầu xoay trong 100 câu đố."
+    },
+    "tr": {
+      "title": "Ayıcığın köprüsü",
+      "description": "Arkandaki tahtayı kaldır ve bir sonraki boşluğu doldur. 100 puzzle'da yüzen direklere bin ve köprüleri saldır."
+    },
+    "id": {
+      "title": "Beruang Menyeberang",
+      "description": "Ambil papan di belakangmu dan dorong ke celah berikutnya. Berjalan di pos terapung dan jembatan swing di 100 teka-teki."
+    },
+    "zh-TW": {
+      "title": "小熊借木過河",
+      "description": "走過木板，再收起來搭到前方。巧用浮樁和轉橋，挑戰百關最少搬運。"
+    },
+    "ru": {
+      "title": "Медвежонок у реки",
+      "description": "Поднять доску за вами и распространить следующий разрыв. Езда плавающих постов и качели мосты в 100 головоломок."
+    },
+    "it": {
+      "title": "Orsetto sul fiume",
+      "description": "Prendi la tavola dietro di te e attraversa il prossimo spazio. Cavalca i pali galleggianti e i ponti oscillanti in 100 puzzle."
     }
   }
 }

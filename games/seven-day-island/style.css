@@ -264,3 +264,7 @@ select,input{width:100%;border:1px solid #baa981;border-radius:5px;padding:8px;b
 }
 
 nav .back { min-width:36px; }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(.die-job, .job strong, .stock small) { font-size: 11px; line-height: 1.05; }
+}

@@ -1,4 +1,4 @@
-@font-face{font-family:Huiwen;src:url("../../assets/fonts/huiwen-lobby-titles.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Huiwen;src:url("huiwen-titles.woff2?v=bbd7f0e7aaf2") format("woff2");font-display:swap}
 :root{
   --ink:#293f35; --muted:#647161; --line:#d7c9ac; --paper:#fcf6e6; --rust:#a23e26;
   --green:#315b49; --leaf:#436953; --milk:#fffaed; --gold:#efc47e;

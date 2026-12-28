@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Barracas na floresta",
       "description": "Uma árvore, uma barraca. Siga as pistas de linhas e colunas por 24 clareiras de lógica tranquila."
+    },
+    "vi": {
+      "title": "Cắm trại trong rừng",
+      "description": "Cặp lều với cây cối trong 60 khu rừng và một câu đố hàng ngày. Nhấn vào một gợi ý để khám phá các lựa chọn của bạn."
+    },
+    "tr": {
+      "title": "Orman çadırları",
+      "description": "Çadırları 60 açıklıkta ağaçlarla eşleştir ve günlük bir puzzle yap. Seçeneklerinizi incelemek için bir ipucuna dokun."
+    },
+    "id": {
+      "title": "Tenda Hutan",
+      "description": "Pair tenda dengan pohon di 60 clearings dan teka-teki sehari-hari. Tekan petunjuk untuk menjelajahi pilihan Anda."
+    },
+    "zh-TW": {
+      "title": "林間帳篷",
+      "description": "一棵樹，一頂帳篷。圈出候選，沿行列線索解開 60 片林地，每天還有新營地。"
+    },
+    "ru": {
+      "title": "Палатки в лесу",
+      "description": "Пары палаток с деревьями в 60 полянах и ежедневной головоломке. Нажмите на подсказку, чтобы изучить свои варианты."
+    },
+    "it": {
+      "title": "Tende nel bosco",
+      "description": "Abbina le tende con gli alberi in 60 radure e un puzzle giornaliero. Tocca un indizio per esplorare le opzioni."
     }
   },
   "cover": "./games/tent-camp/cover-art-v2.webp"

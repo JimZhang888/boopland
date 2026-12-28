@@ -7,6 +7,12 @@
     "fr": { "description": "Testez les hauteurs et comptez les tours visibles dans 72 jardins et le défi du jour." },
     "de": { "description": "Prüfe die Sicht von allen Seiten und bestimme die Turmhöhen in 72 Gärten und im Tagesrätsel." },
     "es": { "description": "Prueba alturas y cuenta las torres visibles en 72 jardines y el reto diario." },
-    "pt-BR": { "description": "Teste alturas e conte as torres visíveis em 72 jardins e no desafio diário." }
+    "pt-BR": { "description": "Teste alturas e conte as torres visíveis em 72 jardins e no desafio diário." },
+    "vi": {"description":"Xem từ mỗi cạnh và thử độ cao tháp trong 72 câu đố đường chân trời và một vườn hàng ngày."},
+    "tr": {"description":"Her bir kenardan bakın ve 72 gökyüzü puzzlesi ve günlük bir bahçede kule yüksekliklerini test edin."},
+    "id": {"description":"Lihat dari setiap tepi dan uji ketinggian menara di 72 teka-teki skyline dan kebun harian."},
+    "zh-TW": {"description":"從四面看高樓，試排樓高、推理遮擋，解開 72 座花園和每日一題。"},
+    "ru": {"description":"Посмотрите с каждого края и проверьте высоту башни в 72 головоломках с изображением горизонта и ежедневном саду."},
+    "it": {"description":"Guarda da ogni angolo e testa le altezze delle torri in 72 puzzle sullo skyline e un giardino quotidiano."}
   }
 }

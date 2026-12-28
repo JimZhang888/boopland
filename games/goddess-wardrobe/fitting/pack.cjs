@@ -363,7 +363,8 @@ async function portrait(){
    locks.push({x:-cx*sx,y,w:w*sx,h:h*sy,src:await webp(img.clone().resize({width:768,withoutEnlargement:true}))});
    thumbs.push(await webp(img.clone().resize(184,222,{fit:'contain',background:'#00000000'})));
  }
- save('portraits',{heads,locks});save('beautyCards',{face:cards,hair:thumbs});
+ require('../../../scripts/wardrobe-packs.cjs').writePortraits(out,heads,locks);
+ save('beautyCards',{face:cards,hair:thumbs});
 }
 async function details(){
  const fringes=await board('穿着图/fringes'),trims=await board('穿着图/accessories');
@@ -413,6 +414,7 @@ async function details(){
  }
 }
 async function products(){
+  const scenes=[];
   const grids=[['衣橱图/dress','dressCards',4,3],['衣橱图/separates','separates',4,4],['衣橱图/tailoring','tailoring',4,4],['布景/scene-1','scenes',2,2],['布景/scene-2','moreScenes',2,2]];
   for(const [source,key,cols,rows] of grids){
     const src=path.join(dir,source+'.png'),meta=await sharp(src).metadata(),a=[];
@@ -422,7 +424,9 @@ async function products(){
       if(cols===4)img=img.resize(280);
       a.push('data:image/webp;base64,'+(await img.webp({quality:cols===4?90:94}).toBuffer()).toString('base64'));
     }
-    save(key,a);
+    if(key==='scenes'||key==='moreScenes')scenes.push(...a);
+    else save(key,a);
   }
+  require('../../../scripts/wardrobe-packs.cjs').writeScenes(out,scenes);
 }
 (async()=>{if(process.argv.includes('--portrait'))return portrait();await products();await details();await dresses();await separates();await body();require('../../../scripts/wardrobe-packs.cjs').writeGoddess(out,atlas);await portrait();})().catch(e=>{console.error(e);process.exitCode=1});

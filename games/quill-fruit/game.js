@@ -1039,7 +1039,7 @@
                 ? 'rotate'
                 : 'hint',
       );
-      el('act2').disabled = queued !== null || !match || b.x < 131 || b.x > 291;
+      el('act2').toggleAttribute('disabled', queued !== null || !match || b.x < 131 || b.x > 291);
     }
     function down(x, y, id) {
       if (drag) return;

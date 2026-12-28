@@ -190,6 +190,24 @@ const Alley = (() => {
     if(L< -10){tree(-100,road,1.4,pal);tree(W+109,road,1.53,pal)}
   }
 
+  // The same 340 flecks sit above the spinning seams on every frame. Keep
+  // just that transparent layer, rasterized at the largest playing scale.
+  let ballGrain;
+  function texture(){
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=240;
+    const brush=tile.getContext('2d');
+    brush.setTransform(3,0,0,3,120,120);
+    seed=807;
+    for(let i=0;i<340;i++){
+      const a=rnd()*tau,b=Math.sqrt(rnd())*37;
+      brush.beginPath();
+      brush.ellipse(Math.cos(a)*b,Math.sin(a)*b,.63,.6,0,0,tau);
+      brush.fillStyle=i%3?'#93331852':'#ffe6a070';
+      brush.fill();
+    }
+    return tile
+  }
   function ball(ctx,x,y,r,spin){
     set(ctx);layer(x,y,r/40);
     const grad=c.createRadialGradient(-18,-21,6,0,0,43);
@@ -202,10 +220,8 @@ const Alley = (() => {
     end();
     pen('M-32 -13Q-25 -27 -11 -31m4 -1l3 -.4','#ffe9a8',3.1);
     pen('M13 32q10 -4 15 -13','#f6a85d',1.3);
-    seed=807;for(let i=0;i<340;i++){
-      let a=rnd()*tau,b=Math.sqrt(rnd())*37;
-      oval(Math.cos(a)*b,Math.sin(a)*b,.63,.6,i%3?'#93331852':'#ffe6a070')
-    }end()
+    c.drawImage(ballGrain??=texture(),-40,-40,80,80);
+    end()
   }
   function board(ctx,x,y,floor,shake){
     set(ctx);layer(x,y);const height=floor-y, edge='#494938';

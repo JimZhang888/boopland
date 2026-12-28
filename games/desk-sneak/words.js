@@ -49,13 +49,87 @@
       "Toque nas setas. Pegue a estrela e vá até a bandeira verde.","A seta vermelha mostra a próxima parada da patrulha.","Canecas e livros dão sombra. Suba um livro por vez.","Atravesse o vão pela régua.","As gavetas roxas estão conectadas.","Pegue as estrelas e vá até a bandeira verde.","Você pegou todas! Vá até a bandeira verde.","Saia daqui, não espere!","Siga a seta dourada.","Espere um turno.","Não há rota segura. Desfaça alguns passos.","Caminho bloqueado.","Toque em uma seta ao lado para andar uma casa.",
       "Viram você!","Tentar de novo","Você escapou!","Todas as fases concluídas!","Próxima","Entendi","Recorde · {n} passos","Ouro · rota mais curta","{n} / {total} fases concluídas",
       "Toque nas setas para pegar as estrelas e chegar à bandeira verde. As luzes só agem quando você anda ou espera.","Se terminar o próximo turno nas listras vermelhas, vão ver você. A seta vermelha indica a próxima parada da patrulha.","Canecas e livros bloqueiam a luz. Suba ou desça um livro por vez. Use as réguas para atravessar os vãos.","Entre em uma gaveta roxa para sair pela outra. Arraste a mesa para girar a visão.","Setas ou WASD para andar, espaço para esperar, Q / E para girar e Z para desfazer.","Evite as listras. Você pode desfazer o último passo.","Continuar"
+    ],
+    "vi": [
+      "Lén lút trên bàn", "Bàn 3D. Nhấn vào mũi tên để di chuyển.", "Cách chơi", "Bật âm", "Tắt âm", "Chọn một cấp độ", "Đóng", "Xoay trái", "Xoay phải", "Khoan đã",
+      "Hiện hành động", "Hoàn tác", "Chơi lại", "{n} bước", "Vàng trong {n} nước đi", "Đường màu đỏ là nguy hiểm trong vòng tiếp theo", "Nhấn mũi tên để lấy ngôi sao, rồi đến cờ xanh.",
+      "Mũi tên đỏ cho thấy nơi tuần tra di chuyển tiếp theo.", "Lên sách một cuốn một lần. Cốc và sách che ánh sáng.", "Vượt qua khoảng cách trên cây cầu.",
+      "Những cái hộp màu tím kết nối với nhau.", "Thu thập tất cả các ngôi sao và đạt được lá cờ xanh.", "Tất cả các ngôi sao đã được thu thập. Đi tới cờ xanh!",
+      "Tránh xa ánh sáng ra. Đừng đợi!", "Theo mũi tên vàng.", "Chờ một vòng.", "Không có đường an toàn nào từ đây. Hủy một vài bước.", "Đường đó bị chặn.",
+      "Nhấn vào mũi tên gần đó để di chuyển một khoảng trống.", "Được!", "Thử lại", "Trốn thoát an toàn!", "Tất cả các tầng đều sạch!", "Màn tiếp", "Đã hiểu",
+      "Kỷ lục · {n} bước", "Vàng · đường ngắn nhất", "{n} / {total} cấp độ sạch", "Nhấn vào các mũi tên gần đó để thu thập tất cả các ngôi sao và đến cờ xanh. Đèn chỉ hoạt động khi anh di chuyển hoặc đợi.",
+      "Vạch đỏ cho thấy nguy hiểm ở vòng tiếp theo. Nếu hạ cánh ở đó, anh sẽ bị bắt.", "Cốc và sách che ánh sáng. Đi lên hay xuống một cuốn sách một lúc. Dùng thước để vượt qua khoảng cách.",
+      "Đi vào một cái thùng màu tím để nhảy ra từ con sinh đôi của nó. Kéo bàn để xoay hình ảnh.", "Mũi tên hoặc WASD để di chuyển, Space để đợi, Q / E để quay, Z để hủy bỏ.",
+      "Tránh những vết xước. Anh có thể hủy bước đó.", "Tiếp tục"
+    ],
+    "tr": [
+      "Masada gizlilik", "3D masa. Hareket etmek için yakındaki oklara dokun.", "Nasıl oynanır", "Sesi aç", "Sesi kapat", "Bir seviye seç", "Kapat", "Sola döndür",
+      "Sağa döndür", "Bekle", "Bir hareket göster", "Geri al", "Baştan", "{n} hamle", "{n} hamlede altın", "Kırmızı çizgiler bir sonraki turda tehlike demektir",
+      "Yıldızı almak için oklara dokun, sonra yeşil bayrağa ulaş.", "Kırmızı ok devriyenin bir sonraki hareket yeridir.", "Bir kitaptan diğerine tırman. Bardaklar ve kitaplar ışığı engeller.",
+      "Bir çizgi köprüsünün üstünden geçin.", "Mor çekmeceler birbirlerine bağlanıyor.", "Tüm yıldızları topla ve yeşil bayrağa ulaş.", "Tüm yıldızlar toplandı. Yeşil bayrağa doğru!",
+      "Işıktan uzak dur. Bekleme!", "Altın ok'u izle.", "Bir tur bekle.", "Buradan güvenli bir yol yok. Birkaç hareketi geri al.", "O yol kapandı.", "Bir boşluk hareket etmek için yakındaki bir ok'a dokun.",
+      "Gözlemlendi!", "Tekrar dene", "Güvenli kaç!", "Tüm katlar temiz!", "Sonraki bölüm", "Anladım", "Rekor · {n} hamle", "Altın · en kısa yol", "{n} / {total} seviye temiz",
+      "Tüm yıldızları toplayıp yeşil bayrağa ulaşmak için yakındaki oklara dokun. Işıklar sadece hareket ettiğinizde veya beklediğinizde çalışır.", "Kırmızı çizgiler bir sonraki turda tehlikeyi gösterir. Oraya inersen yakalanırsın. Kırmızı bir ok devriyenin bir sonraki durağını gösteriyor.",
+      "Bardaklar ve kitaplar ışığı engeller. Bir kitaptan sonra yukarı ya da aşağı git. Boşlukları doldurmak için çizgi kullan.", "Mor bir çekmeceye gir ve ikizlerini çıkar. Görünümü döndürmek için masayı çekin.",
+      "Oklar veya WASD hareket etmek, Uzay beklemek, Q / E dönmek, Z geri almak için.", "Çizgilerden kaçının. Bu hareketi geri alabilirsiniz.", "Devam et"
+    ],
+    "id": [
+      "Penyusup Meja", "Meja 3D. Tekan panah yang berdekatan untuk bergerak.", "Cara bermain", "Aktifkan suara", "Matikan suara", "Pilih tingkat", "Tutup",
+      "Putar ke kiri", "Putar ke kanan", "Tunggu", "Tunjukkan sebuah gerakan", "Urung", "Ulang", "{n} langkah", "Emas dalam {n} gerakan", "Garis merah berarti bahaya putaran berikutnya",
+      "Tekan panah untuk mendapatkan bintang, lalu mencapai bendera hijau.", "Panah merah menunjukkan di mana patroli bergerak selanjutnya.", "Mendaki satu buku per kali. Cangkir dan buku menghalangi cahaya.",
+      "Melintasi celah di jembatan penguasa.", "Laci ungu saling terhubung.", "Kumpulkan semua bintang dan mencapai bendera hijau.", "Semua bintang dikumpulkan. Kembali ke bendera hijau!",
+      "Keluar dari cahaya. Jangan tunggu!", "Ikuti panah emas.", "Tunggu satu putaran.", "Tidak ada rute aman dari sini. Batalkan beberapa gerakan.", "Jalan itu terkunci.",
+      "Tekan panah di dekatnya untuk pindah satu ruang.", "Ditemukan!", "Coba lagi", "Pelarian aman!", "Semua tingkat aman!", "Level berikut", "Paham", "Terbaik · {n} langkah",
+      "Emas · rute terpendek", "{n} / {total} level clear", "Tekan panah di dekatnya untuk mengumpulkan semua bintang dan mencapai bendera hijau. Cahaya hanya bertindak ketika Anda bergerak atau menunggu.",
+      "Garis merah menunjukkan bahaya pada putaran berikutnya. Pendaratan di sana membuatmu tertangkap./ Panah merah menandai perhentian patroli berikutnya.",
+      "Cangkir dan buku menghalangi cahaya. Pergi ke atas atau ke bawah satu buku per kalinya. Gunakan penguasa untuk melintasi celah.", "Masuk ke laci ungu untuk keluar dari kembarnya. Seret meja untuk memutar tampilan.",
+      "Anak panah atau WASD untuk bergerak, Space untuk menunggu, Q / E untuk berputar, Z untuk membatalkan.", "Hindari garis-garis. Kau bisa membatalkan langkah itu.",
+      "Lanjutkan"
+    ],
+    "zh-TW": [
+      "桌面潛行者", "立體桌面，點選相鄰箭頭移動", "玩法說明", "開啟音效", "關閉音效", "選擇關卡", "關閉", "向左旋轉", "向右旋轉", "等待", "提示一步", "復原一步", "重新開始", "{n} 步", "金牌目標 · {n} 步", "紅紋格下一步有危險", "點箭頭拿星星，再到綠色小旗。",
+      "紅箭頭指向巡邏燈下一步的位置。", "每步可上下一級書本。杯子和書都能擋光。", "從書上走過尺橋，跨過桌縫。", "走進紫色抽屜，從另一頭鑽出來。", "收齊星星，再到綠色小旗。", "星星齊了，去綠色小旗！", "快離開這裡，別原地等待！", "試試金色箭頭。", "原地等一步。", "這條路走不通了，試著復原幾步。",
+      "這邊走不通。", "點身邊的箭頭，每次走一格。", "被發現了！", "重試", "成功撤離！", "全部關卡完成！", "下一關", "知道了", "最佳 · {n} 步", "金牌 · 最短路線", "已透過 {n} / {total} 關", "點身邊的箭頭收集所有星星，再走到綠旗。走一步或等一次，巡邏燈才會行動。",
+      "紅紋是下一步的危險區，落在裡面就會被發現。燈前的紅箭頭指向它的下一站。", "杯子和書會擋光。每步最多上下一級書，沿尺橋跨過桌縫。", "紫色抽屜成對相通，走進去就會從另一頭出來。拖曳桌面可以轉動視角。", "方向鍵或 WASD 移動，空格等待，Q / E 旋轉，Z 復原。", "避開紅紋格。可以復原剛才那一步。",
+      "繼續遊戲"
+    ],
+    "ru": [
+      "Лазутчик на столе", "3D стол. Нажмите соседнюю стрелку, чтобы переместить.", "Как играть", "Включить звук", "Выключить звук", "Выберите уровень", "Закрыть",
+      "Повернуть налево", "Повернуть вправо", "Подожди", "Показать ход", "Отмена", "Заново", "Ходов — {n}", "Золото в {n} ходах", "Красные полосы означают опасность следующего хода",
+      "Нажмите стрелки, чтобы получить звезду, а затем достичь зеленый флаг.", "Красная стрелка показывает, куда патруль будет двигаться дальше.", "Поднимайтесь по одной книге за раз. Кружки и книги блокируют свет.",
+      "Перейти через разрыв на мосту линейке.", "Фиолетовые ящики соединяются друг с другом.", "Соберите все звезды и достичь зеленый флаг.", "Все звезды собраны. Направляйтесь к зеленому флагу!",
+      "Убирайся от света. Не ждите!", "Следуйте за золотой стрелкой.", "Подожди минутку.", "Безопасного пути отсюда нет. Отменить несколько ходов.", "Этот путь заблокирован.",
+      "Нажмите на близлежащую стрелку, чтобы переместить одно пространство.", "Заметил!", "Ещё раз", "Безопасный побег!", "Все уровни ясные!", "Дальше", "Понятно",
+      "Рекорд · Ходов — {n}", "Золото · кратчайший маршрут", "{n}/{total} уровней чисто", "Нажмите на близлежащих стрелок, чтобы собрать все звезды и достичь зеленый флаг. Свет работает только тогда, когда вы двигаетесь или ждете.",
+      "Красные полосы указывают на опасность на следующем повороте. Красная стрелка указывает на следующую остановку патруля.", "Кружки и книги блокируют свет. Перейти вверх или вниз по одной книге за раз. Используйте линейки, чтобы пересечь пробелы.",
+      "Шаг в фиолетовый ящик, чтобы выпрыгнуть из его близнец. Перетащите стол, чтобы повернуть вид.", "Стрелки или WASD, чтобы двигаться, пространство, чтобы подождать, Q / E, чтобы повернуть, Z, чтобы отменить.",
+      "Избегайте полосы. Ты можешь отменить этот ход.", "Продолжить"
+    ],
+    "it": [
+      "Furtivo sul tavolo", "Scrivania in 3D. Toccare una freccia adiacente per spostare.", "Come si gioca", "Attiva audio", "Disattiva audio", "Scegli un livello",
+      "Chiudi", "Ruotare a sinistra", "Ruotare a destra", "Aspetta", "Mostra una mossa", "Annulla", "Riavvia", "{n} mosse", "Oro in {n} mosse", "Le strisce rosse significano pericolo al prossimo turno",
+      "Toccare le frecce per ottenere la stella, quindi raggiungere la bandiera verde.", "La freccia rossa mostra dove la pattuglia si muove successivamente.",
+      "Sali un libro alla volta. Tazze e libri bloccano la luce.", "Attraversare il divario su un ponte righello.", "Cassetti viola si collegano tra loro.",
+      "Raccogliere tutte le stelle e raggiungere la bandiera verde.", "Tutte le stelle raccolte. Dirigetevi verso la bandiera verde!", "Uscite dalla luce. Non aspettare!",
+      "Seguite la freccia dorata.", "Aspetta un turno.", "Non c'è via sicura da qui. Annullare alcune mosse.", "Quella strada è bloccata.", "Toccare una freccia vicina per spostare uno spazio.",
+      "Notato!", "Riprova", "Una fuga sicura!", "Tutti i livelli chiaro!", "Livello dopo", "Capito", "Record · {n} mosse", "Oro · Il percorso più breve", "{n} / {total} livelli chiari",
+      "Toccare le frecce vicine per raccogliere tutte le stelle e raggiungere la bandiera verde. Le luci agiscono solo quando ci si muove o si aspetta.",
+      "Le strisce rosse indicano il pericolo al turno successivo. Una freccia rossa indica la prossima fermata della pattuglia.", "Tazze e libri bloccano la luce. Vai su o giù un libro alla volta. Usa i righelli per incrociare le lacune.",
+      "Entra in un cassetto viola per uscire dal suo gemello. Trascinare la scrivania per ruotare la vista.", "Frecce o WASD per spostare, Spazio per attendere, Q / E per girare, Z per annullare.",
+      "Evita le strisce. Puoi annullare quella mossa.", "Riprendi"
     ]
   };
   const moves={
     "zh-CN":["向上","向右","向下","向左"],en:["Move up","Move right","Move down","Move left"],
     ja:["上へ","右へ","下へ","左へ"],ko:["위","오른쪽","아래","왼쪽"],
     fr:["Monter","À droite","Descendre","À gauche"],de:["Nach oben","Nach rechts","Nach unten","Nach links"],
-    es:["Arriba","Derecha","Abajo","Izquierda"],"pt-BR":["Cima","Direita","Baixo","Esquerda"]
+    es:["Arriba","Derecha","Abajo","Izquierda"],"pt-BR":["Cima","Direita","Baixo","Esquerda"],
+  "vi": ["Đi lên","Đi sang phải","Di chuyển xuống","Di chuyển sang trái"],
+  "tr": ["Yukarı çık","Sağa git","Aşağıya doğru","Sola git"],
+  "id": ["Bergerak ke atas","Pindah ke kanan","Bergerak ke bawah","Pindah ke kiri"],
+  "zh-TW": ["向上","向右","向下","向左"],
+  "ru": ["Движение вверх","Движение вправо","Перейти вниз","Перейти влево"],
+  "it": ["Sposta in alto","Spostarsi a destra","Sposta in basso","Spostare a sinistra"]
   };
   const catalog={};
   for (const [code,lines] of Object.entries(messages)) {

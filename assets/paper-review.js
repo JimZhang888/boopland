@@ -66,7 +66,55 @@
     "next": "Próximo",
     "reset": "Partida real",
     "exit": "Fechar"
-  }
+  },
+  "vi": {
+      "review": "Đánh dấu & tìm kiếm",
+      "try": "Cả hai bên đều có thể thử mà không thay đổi trò chơi.",
+      "prev": "Trước",
+      "next": "Tiếp",
+      "reset": "Đường gốc",
+      "exit": "Đóng"
+    },
+  "tr": {
+      "review": "Yeniden oynat ve keşfedin",
+      "try": "Oyunu değiştirmeden her iki tarafı da deneyin.",
+      "prev": "Önceki",
+      "next": "İleri",
+      "reset": "Orijinal satır",
+      "exit": "Kapat"
+    },
+  "id": {
+      "review": "Putar ulang dan eksplorasi",
+      "try": "Cobalah kedua sisi tanpa mengubah permainan.",
+      "prev": "Kembali",
+      "next": "Lanjut",
+      "reset": "Baris asli",
+      "exit": "Tutup"
+    },
+  "zh-TW": {
+      "review": "覆盤試走",
+      "try": "可替雙方試走，不影響對局。",
+      "prev": "上一步",
+      "next": "下一步",
+      "reset": "回到原譜",
+      "exit": "關閉"
+    },
+  "ru": {
+      "review": "Повторите и исследуйте",
+      "try": "Попробуйте любую сторону, не меняя игру.",
+      "prev": "Назад",
+      "next": "Далее",
+      "reset": "Первоначальная строка",
+      "exit": "Закрыть"
+    },
+  "it": {
+      "review": "Riproduci & esplora",
+      "try": "Prova entrambi i lati senza cambiare il gioco.",
+      "prev": "Indietro",
+      "next": "Avanti",
+      "reset": "Linea originale",
+      "exit": "Chiudi"
+    }
 });
   const t = key => I.t('paperReview.'+key);
   const box = document.createElement('dialog');

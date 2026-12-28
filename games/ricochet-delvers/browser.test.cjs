@@ -150,7 +150,7 @@ test('real Chromium verifies file URLs, inputs, layouts, saves and campaign UI',
       await page.locator('[data-action="start"]').click(); assert.equal(await page.evaluate(() => window.RicochetGame.snapshot().wave), 1);
       check(); await context.close();
     });
-    await t.test('all eight locales translate title, guide, dynamic controls, orb names and back link', async () => {
+    await t.test('all fourteen locales translate title, guide, dynamic controls, orb names and back link', async () => {
       for (const locale of Object.keys(strings)) {
         const context = await browser.newContext({ viewport: { width: 1024, height: 768 } });
         const page = await context.newPage(), check = await observe(page); await page.goto(entry + '?lang=' + locale);

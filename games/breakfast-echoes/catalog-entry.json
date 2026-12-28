@@ -34,6 +34,30 @@
     "pt-BR": {
       "title": "Café em equipe",
       "description": "Volte dez segundos e trabalhe com suas cópias de guaxinim para preparar e entregar o café da manhã."
+    },
+    "vi": {
+      "title": "Xe bánh phân thân",
+      "description": "Lặp lại 10 giây nấu ăn. Cùng với những con rắn rỏi của anh nướng bánh, nướng, gói và phục vụ bữa sáng."
+    },
+    "tr": {
+      "title": "İkiz kahvaltı arabası",
+      "description": "10 saniyelik pişirme süresini tekrarla. Rakun yankılarıyla birlikte kahvaltıyı pişirmek, kızartmak, paketlemek ve servis etmek için bir araya gelin."
+    },
+    "id": {
+      "title": "Gerobak Sarapan Kembar",
+      "description": "Ulangi 10 detik memasak. Bergabunglah dengan echo rakunmu untuk menggoreng, menggoreng, mengemas dan menyajikan sarapan."
+    },
+    "zh-TW": {
+      "title": "分身早餐車",
+      "description": "把十秒前的自己留在早餐車，和浣熊分身一起烤吐司、煎蛋、打包送餐。"
+    },
+    "ru": {
+      "title": "Завтраки с двойником",
+      "description": "Повторите десять секунд приготовления. Вместе с эхами енота приготовьте, обжарьте, упаковайте и подавайте завтрак."
+    },
+    "it": {
+      "title": "Colazioni gemelle",
+      "description": "Riprodurre dieci secondi di cottura. Collabora con i tuoi echi di procione per tostare, friggere, confezionare e servire la colazione."
     }
   }
 }

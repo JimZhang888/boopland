@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Cuide da loja por 14 dias. Defina preços, monte exposições e troque cartas com seis clientes fiéis. Continue até o dia 28 para reunir as 48 cartas."
+    },
+    "vi": {
+      "description": "Đi bán thẻ trong 14 ngày. Đặt giá, tổ chức các buổi diễn và giao dịch với sáu người thường xuyên. Cứ mở cửa cho đến ngày 28 để thu thập tất cả 48 lá bài."
+    },
+    "tr": {
+      "description": "14 gün boyunca kart dükkanı işlet. Fiyatları belirle, gösterilere ev sahipliği yap ve altı düzenli müşteriyle ticaret yap. 48 kartını toplamak için 28. güne kadar açık kalın."
+    },
+    "id": {
+      "description": "Melakukan toko kartu selama 14 hari. Menetapkan harga, host pertunjukan dan perdagangan dengan enam reguler. Tetap terbuka sampai hari ke-28 untuk mengumpulkan semua 48 kartu."
+    },
+    "zh-TW": {
+      "description": "經營街角小店14天，進貨定價、辦展換卡，結識六位熟客。續開到第28天，集齊48種卡。"
+    },
+    "ru": {
+      "description": "Запустите карточный магазин в течение 14 дней. Установить цены, провести шоу и торговать с шестью регулярных. Оставайтесь открытыми до 28-го дня, чтобы собрать все 48 карт."
+    },
+    "it": {
+      "description": "Gestisci un negozio di carte per 14 giorni. Imposta i prezzi, ospita spettacoli e commercia con sei clienti abituali. Rimani aperto fino al giorno 28 per raccogliere tutte le 48 carte."
     }
   }
 }

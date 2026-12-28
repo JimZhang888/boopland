@@ -21,7 +21,7 @@ test('噗通396 · 十五种入口、启动脚本、随机参数和卡片译文'
   for (const [i, g] of group.entries()) {
     assert(g.searchAliases.includes(String(382 + i)));
     assert.equal(all.filter(x => x.path === g.path).length, 1);
-    for (const lang of ['en','ja','ko','fr','de','es','pt-BR']) {
+    for (const lang of ['en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']) {
       assert(g.locales[lang].title && g.locales[lang].description);
     }
     const html = read(g.path);

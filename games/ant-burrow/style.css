@@ -215,3 +215,7 @@ h2{font-size:22px}
  #winter{display:block;color:#804923;font-weight:600}
  #brood .bar{min-width:18px;max-width:80px}
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

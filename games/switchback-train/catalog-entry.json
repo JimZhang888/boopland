@@ -43,6 +43,30 @@
     "pt-BR": {
       "title": "Trem reversível",
       "description": "A cada pintinho, o trem cresce e a cauda vira a frente. Leve todos à estação amarela pelo caminho mais curto."
+    },
+    "vi": {
+      "title": "Đuôi xe dẫn đầu",
+      "description": "Mỗi cô gái thêm một chiếc xe và đặt đuôi trước. Tìm đường ngắn nhất trở lại trạm vàng."
+    },
+    "tr": {
+      "title": "Arka taraf önde",
+      "description": "Her kız bir araba ekleyip kuyruğunu öne koyar. Sarı istasyona en kısa yolu bul."
+    },
+    "id": {
+      "title": "Ekor Jadi Depan",
+      "description": "Setiap gadis menambahkan mobil dan meletakkan ekor di depan. Cari jalan terpendek kembali ke stasiun kuning."
+    },
+    "zh-TW": {
+      "title": "車尾變車頭",
+      "description": "接一隻小雞，多一節車廂，車尾變車頭。算好最短路，接齊回黃站。"
+    },
+    "ru": {
+      "title": "Хвост впереди",
+      "description": "Каждая телка добавляет машину и ставит хвост вперед. Найти кратчайший путь обратно к желтой станции."
+    },
+    "it": {
+      "title": "La coda guida",
+      "description": "Ogni pulcino aggiunge una macchina e mette la coda davanti. Trova il modo più breve per tornare alla stazione gialla."
     }
   }
 }

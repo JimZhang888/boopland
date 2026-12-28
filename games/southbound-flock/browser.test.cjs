@@ -7,7 +7,7 @@ const path=require('node:path'), fs=require('node:fs'),url=require('node:url'),h
 const F=require('./flight.js'), {run}=require('./bot.cjs');
 const root=path.resolve(__dirname,'../..');
 const key='boopland.southbound.1';
-const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const sizes=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{

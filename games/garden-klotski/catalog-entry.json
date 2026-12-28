@@ -12,6 +12,12 @@
     "fr": { "title": "Klotski du jardin", "description": "Déplacez les bacs et guidez un panda roux sous l’arche. Découvrez les chemins les plus courts dans 72 jardins dessinés à la main." },
     "de": { "title": "Garten-Klotski", "description": "Verschiebe die Pflanzkästen und führe einen Roten Panda durch den Torbogen. Finde die kürzesten Wege durch 72 gezeichnete Gärten." },
     "es": { "title": "Klotski del jardín", "description": "Mueve las jardineras y guía a un panda rojo por el arco. Encuentra los caminos más cortos en 72 jardines dibujados a mano." },
-    "pt-BR": { "title": "Klotski do jardim", "description": "Mova as jardineiras e guie um panda-vermelho pelo arco. Descubra os caminhos mais curtos em 72 jardins desenhados à mão." }
+    "pt-BR": { "title": "Klotski do jardim", "description": "Mova as jardineiras e guie um panda-vermelho pelo arco. Descubra os caminhos mais curtos em 72 jardins desenhados à mão." },
+    "vi": {"title":"Trượt ô vườn hoa","description":"Đẩy những cái chậu và dẫn một con gấu trúc đỏ qua cái vòm. Khám phá con đường ngắn nhất qua 72 vườn vẽ tay."},
+    "tr": {"title":"Çiçekli bloklar","description":"Bitkileri yuvarla ve kırmızı pandayı kemerin içinden geçir. 72 el çizimi bahçede en kısa yolları keşfedin."},
+    "id": {"title":"Geser Taman Bunga","description":"Selipkan tanaman dan pandu panda merah melalui lengkungan. Temukan jalur terpendek melalui 72 taman yang digambar tangan."},
+    "zh-TW": {"title":"花庭華容","description":"挪開花箱，送小熊貓穿過拱門。六冊七十二庭，慢慢找到最短的小路。"},
+    "ru": {"title":"Цветочные блоки","description":"Скользите цветники и руководство красной панды через арку. Откройте для себя самые короткие пути через 72 сада, созданных вручную."},
+    "it": {"title":"Blocchi in fiore","description":"Fai scorrere le fioriere e guida un panda rosso attraverso l'arco. Scoprite i percorsi più brevi attraverso 72 giardini disegnati a mano."}
   }
 }

@@ -92,7 +92,7 @@ test('loss is reached through legal UI play, result remains reachable, and resta
     await page.locator('#modalFooter .primary').click();const seed=s.seed;await page.locator('#modalFooter .primary').click();assert.deepEqual(await state(page),E.newGame(seed));assert.deepEqual(errors,[]);
   }finally{await context.close();}
 });
-test('all eight languages localize title, dynamic guide and catalogue without replacing the run',async()=>{
+test('all fourteen languages localize title, dynamic guide and catalogue without replacing the run',async()=>{
   const {context,page,errors}=await setup([568,320]);
   try{
     await start(page);const baseline=await state(page);

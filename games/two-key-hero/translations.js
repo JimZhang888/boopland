@@ -24,7 +24,108 @@ es:[
 ],
 'pt-BR':[
 'Herói de duas teclas','Dois movimentos. Um pouco de coragem.','Ajude um herói de papel a iluminar a rua. Leia a distância e treine com os vizinhos.','Começar treino','Continuar jornada','Caderno da rua','Treino livre','Desafio da rua','Guia de movimentos','Fechar','Pausa','Continuar','Tentar de novo','Caderno','Próxima etapa','Encerrar treino','Pontos','Combo','Energia','Atacar à esquerda','Atacar à direita','Um toque, um golpe.','A / D ou ← / → · Esc pausa','Arena de papel. Ataque para o lado do rival quando ele entrar nas marcas do chão.','Dificuldade','Tranquila','Fluida','Intensa','I · Rua dos damascos','II · Ponte do vento','III · Telhados de lanternas','Etapa {n}','Recorde {n}','Conclua a etapa anterior','Perfeito!','Acertou','Muito cedo · espere o alcance','Lado errado · olhe o outro lado','Muito tarde · chegou perto','Recuperando · espere um instante','Guarda quebrada · mesmo lado','Salto · mude de lado','Roda de papel · devolva no alcance','Armadura · três golpes','Aprendiz de papel · um golpe','Guardião · quatro golpes alternados','Bambu · {n} golpes','No fluxo · combo {n}','Uma lanterna se acende.','Respire. Tente mais uma vez.','A rua inteira está iluminada.','Precisão','Melhor combo','Erros','Primeiro firmeza, depois precisão. Sem erros e com 65% de golpes perfeitos, ganhe três selos.','Espere os pés entrarem nas marcas verdes. Ataque para esse lado. Golpes cedo, tarde ou do lado errado custam uma energia.','Guarda 2: ataque o mesmo lado após 0,18 segundo de recuperação. Segurar a tecla não repete golpes.','Leque ↔: após o primeiro golpe, o rival salta para o outro lado. Siga a seta e mude a direção.','Roda de papel ✧: devolva quando entrar nas marcas. Cada roda tem seu próprio tempo de resposta.','Armaduras exigem três golpes; guardiões, quatro alternados. Cada golpe exige um toque. O número mostra quantos faltam.','Oito rivais vencidos dão seis golpes de bambu, com alcance maior e pontos extras. Combos nunca atacam sozinhos.','Selos {n} / 72','Guarda pronta. O tempo parou.','Não é possível salvar; você ainda pode jogar nesta sessão.','Um salvamento ilegível foi reiniciado com segurança.','Pratique seis tipos de rival sem perder energia. Pause para encerrar e ver o resultado.','Combinações geradas por semente, sem cura automática. Até onde você consegue chegar?','Experimente dois movimentos','Você aprendeu. Acenda a primeira lanterna.','Vamos lá','Pratique aprendizes, guardas e saltos. Eles esperam no alcance. Toque do lado deles.','Ataque agora','Espere o alcance','Concluído','Sem recorde','Derrote todos os rivais e preserve sua energia.','Derrotados {n} / {total}','Semente {n}'
-]};
+],
+"vi": [
+    "Hiệp sĩ hai phím", "Một chút can đảm. Hai bước đơn giản.", "Giúp một anh hùng giấy thắp sáng đường đi, một cái đèn lồng một lần. Đọc khoảng cách và đấu với hàng xóm.",
+    "Bắt đầu tập luyện", "Tiếp tục hành trình", "Báo cáo", "Luyện tập tự do", "Trọng tài Long Lane", "Đường dẫn di chuyển", "Đóng", "Tạm dừng", "Tiếp tục",
+    "Thử lại", "Nhật ký", "Giai đoạn tiếp theo", "Kết thúc bài tập", "Điểm", "Liên tiếp", "Năng lượng", "Tấn công bên trái", "Tấn công bên phải", "Một cái. Một đòn.",
+    "A/ D or ← / → · Esc dừng", "Câu lạc bộ bóng đá Paper. Tấn công đối thủ khi họ vào trong vòng cấm địa.", "Thử thách", "Nhẹ nhàng", "Lưu lượng", "Thật tuyệt vời",
+    "I · Đường Apricot", "II · Cầu Gió", "III · Mái nhà đèn", "Giai đoạn {n}", "Kỷ lục {n}", "Xoá giai đoạn trước", "Hoàn hảo!", "Đánh", "Quá sớm · đợi khoảng cách",
+    "Lệch hướng · nhìn qua", "Quá muộn · Bị bắt gần", "Đang khôi phục · Chờ chút", "Vệ binh bị thương · cùng một bên", "Kho · đổi bên", "Đĩa giấy · Đang tải",
+    "Áo giáp · ba lần", "Đôi mắt giấy · Một đòn", "Người giữ đèn · 4 cú đánh lặp lại", "Tre · {n} lần đánh", "Trong dòng chảy · {n} combo", "Một cái đèn đã được thắp sáng.",
+    "Thở đi. Thử lại lần nữa.", "Toàn bộ đường phố đang sáng rực.", "Độ chính xác", "Cùng nhau tốt nhất", "Lỗi", "Bắt đầu chắc chắn, sau đó nhắm tới độ chính xác. Không lỗi và 65% trúng đích hoàn hảo sẽ nhận được 3 con dấu.",
+    "Chờ cho đến khi chân vào trong vòng tròn xanh. Đánh về phía đó. Tấn công sớm, sai hướng và muộn sẽ tốn một linh hồn.", "Vệ sĩ 2: đánh lại cùng một bên. Phục hồi mất 0.18 giây. Nhấn lại một lần nữa; giữ phím không bao giờ lặp lại.",
+    "Fan ↔: cú đánh đầu tiên sẽ đưa đối thủ quay lại. Theo mũi tên và tấn công phía bên kia.", "Paper wheel ✧: trả lại nó khi nó đến các thanh kẹp. Mỗi bánh xe có khe đáp ứng riêng của nó.",
+    "Armour có 3 đòn. Người giữ bóng phải đánh 4 lần. Mỗi lần nhấn cần nhập dữ liệu của bạn; số lượng cho thấy các lần nhấn còn lại.", "Cứ mỗi tám đối thủ, sẽ có sáu cú đánh tre với phạm vi rộng hơn và điểm thưởng. Combination tăng điểm, không bao giờ tấn công tự động.",
+    "Dấu ấn {n} / 72", "Anh đã lên phòng vệ. Thời gian đã dừng lại.", "Không có bộ nhớ lưu; vẫn có thể chơi phiên chạy này.", "An unreadable save was safely reset.",
+    "Luyện tập 6 loại đối thủ mà không mất tinh thần. Dừng lại để hoàn thành và xem kết quả của bạn.", "Cấu trúc hạt giống, không có chữa trị tự động. Anh có thể đi được bao xa trên đường hầm này?",
+    "Thử hai bước đi", "Anh có những động tác. Bật đèn đầu tiên lên.", "Đi thôi", "Thử học sinh, lính gác và người nhảy dù. Họ đang chờ anh ở tầm xa. Đẩy về phía họ.",
+    "Đánh ngay", "Đợi khoảng cách", "Đã qua", "Chưa có ghi chú", "Bắn hạ mọi kẻ thù và giữ tinh thần.", "Đã đánh bại {n} / {total}", "Hạt giống {n}"
+  ],
+"tr": [
+    "İki tuşlu kahraman", "Biraz cesaret. İki basit hareket.", "Kağıt kahramanına yolları aydınlatması için yardım et, bir anda bir fener. Mesafeyi oku ve komşularla kavga et.",
+    "Eğitime başla", "Yolculuğumuzu sürdürüyoruz", "Lane'in günlükleri", "Özgür Pratik", "Uzun kuyruklu dava", "Hareket yönergeleri", "Kapat", "Duraklat",
+    "Devam et", "Tekrar dene", "Günlük", "Bir sonraki aşama", "Pratik bitiyor", "Puan", "Kombo", "Ruh", "Sola saldırın", "Sağa saldırın", "Bir bas. Bir vuruş.",
+    "A / D veya ← / → · Esc durdurur", "Kağıt sparring arenası. Düşman yere girdiğinde saldırın.", "Mücadele", "Nazikçe", "Akış", "Çok güzel", "I · Apricot Lane",
+    "II · Rüzgar Köprüsü", "III · Fener Çatıları", "Sahne {n}", "Rekor {n}", "Önceki safhayı temizle", "Kusursuz!", "Vur", "Çok erken · aralığı bekle", "Yanlış taraf · Bak",
+    "Çok geç · Yakında yakalandım", "Geri alınıyor · Bekle bir saniye", "Muhafız kırıldı · aynı taraf", "Kapı · taraf değiştir", "Kağıt tekerleği · Mesafeye geri dön",
+    "Zırh · Üç vuruş", "Kağıt göz · Bir darbe", "Fener koruyucusu · Dört defa sıralı saldırılar", "Bambu · {n} saldırı", "Akışta · {n} combo", "Bir fener yakıldı.",
+    "Nefes al. Bir daha dene.", "Bütün sokak parlıyor.", "Doğruluk", "En iyi kombinasyon", "Hatalar", "Güçlü başla, sonra doğruluk için hedef al. Hatasız ve %65'lik mükemmel isabet üç mühür kazanır.",
+    "Ayaklar yeşil kenar çizgilerine kadar bekle. O tarafa doğru vurun. Erken, yanlış ve geç vuruşlar bir ruha mal oluyor.", "Muhafız 2: Aynı tarafa tekrar vur. Geri dönüş 0.18 saniye sürer. Tekrar bas; bir tuş tutma asla tekrar etmez.",
+    "Fan ↔: İlk vuruş rakiplerinizi sizin önüne gönderir. Okları takip et ve diğer tarafa vur.", "Paper wheel ✧: parantezlere ulaştığında geri döndürür. Her tekerlek kendi cevap slotuna sahiptir.",
+    "Armour üç vuruş alıyor. Kaleciler dört kez değişen vuruşlar yapıyor. Her vuruş sizin girişinize ihtiyaç duyar; sayı geri kalan vuruşları gösterir.",
+    "Her sekiz rakip, daha geniş bir menzille ve bonus puanlarla altı bambu saldırısı verir. Kombolar puanları artırır, otomatik saldırılar asla.",
+    "Mühürler {n} / 72", "Muhafızların yükseldi. Zaman durdu.", "Depolama mevcut değil; bu oturumu hala oynayabilirsiniz.", "Okunamayan bir kaydedilebilir dosya güvenli bir şekilde geri yüklendi.",
+    "Ruhunu kaybetmeden altı rakip tipiyle çalış. Sonuçlarınızı görmek için dur.", "Tohum kombinasyonları, otomatik iyileşme yok. Yolda ne kadar yol gidebilirsin?",
+    "İki hamle deneyelim", "Hareketleri bilirsin. İlk feneri yak.", "Hadi gidelim", "Öğrencileri, gardiyanları ve atlayıcıları dene. Onlar, sizin için sıra sıra beklemektedirler. Yanlarına doğru ilerleyin.",
+    "Şimdi vurun", "Menzilli bekle", "Geçildi", "Kayıt yok", "Her rakiplerini yen ve ruhunu koru.", "{n}/{total}'te yenilgiye uğratıldı", "Tohum {n}"
+  ],
+"id": [
+    "Pahlawan Dua Tombol", "Sedikit keberanian. Dua gerakan sederhana.", "Bantu pahlawan kertas menyalakan jalur, satu lentera di waktu yang sama. Baca jarak dan spar dengan tetangga.",
+    "Mulai latihan", "Teruskan perjalanan", "Jurnal Lane", "Latihan bebas", "Percobaan Long-lane", "Panduan Pergi", "Tutup", "Jeda", "Lanjutkan", "Coba lagi",
+    "Jurnal", "Tahap berikutnya", "Akhir latihan", "Skor", "Kombo", "Kekuatan", "Serang kiri", "Serang kanan", "Satu tekanan. Satu tembakan.", "A / D atau ← / → · Esc pause",
+    "Arena sparring kertas. Serang lawan ketika mereka memasuki bracket tanah.", "Tantangan", "Mudah", "Aliran", "Bagus sekali", "I · Apricot Lane", "II · Jembatan Angin",
+    "III · Lantern atap", "Tahap {n}", "Terbaik {n}", "Hapus tahap sebelumnya", "Sempurna!", "Serang", "Terlalu cepat · tunggu untuk rentang", "Sisi yang salah · lihat di sana",
+    "Terlambat · Ditangkap dekat", "Memulihkan · Tunggu sebentar", "Pengawal rusak · sisi yang sama", "Koleksi · ganti sisi", "Roda kertas · kembali dalam jangkauan",
+    "Armor · tiga strike", "Pupil kertas · satu serangan", "Penjaga Lantern · Empat serangan bergantian", "Bambu · {n} serangan", "Dalam aliran · {n} combo",
+    "Lampu lampunya menyala.", "Bernafas. Coba lagi.", "Seluruh jalan bersinar.", "Akurasi", "Kombinasi terbaik", "Kesalahan", "Mulailah dengan stabil, kemudian arahkan untuk presisi. Tidak ada kesalahan dan 65% hits sempurna mendapatkan tiga segel.",
+    "Tunggu sampai kaki masuk ke bracket hijau. Serang ke arah sana. Serangan awal, sisi yang salah dan terlambat menghabiskan satu jiwa.", "Iron Armor 2: menyerang sisi yang sama lagi. Pemulihan membutuhkan waktu 0.18 detik. Tekan lagi dengan sengaja; menahan tombol tidak pernah diulang.",
+    "Fan ↔: pukulan pertama mengirim lawan melewati Anda. Ikuti panah dan pukul sisi lain.", "Paper wheel ✧: kembalikan ketika mencapai bracket. Setiap roda memiliki slot responsnya sendiri.",
+    "Armor mengambil tiga serangan. Penjaga gawang mengambil empat serangan berturut-turut. Setiap hits membutuhkan masukan Anda; angka menunjukkan hits yang tersisa.",
+    "Setiap delapan lawan memberikan enam tembakan bambu dengan jangkauan yang lebih luas dan poin bonus. Combo meningkatkan poin, tidak pernah serangan otomatis.",
+    "Segel {n} / 72", "Anda menjaga di atas. Waktu tetap.", "Penyimpanan tidak tersedia; Anda masih dapat memainkan sesi ini.", "Sebuah simpanan yang tidak dapat dibaca telah dipulihkan dengan aman.",
+    "Berlatih enam jenis lawan tanpa kehilangan semangat. Berhenti untuk menyelesaikan dan lihat hasil Anda.", "Kombinasi yang ditanam, tanpa penyembuhan otomatis. Seberapa jauh kau bisa pergi ke jalur itu?",
+    "Coba dua gerakan", "Kau punya gerakan. Nyalakan lampu pertama.", "Ayo pergi", "Coba murid, penjaga dan pelari. Mereka menunggu-nunggu kamu dari jarak yang jauh. Tekan ke sisi mereka.",
+    "Serang sekarang", "Tunggu untuk rentang", "Selesai", "Belum ada rekor", "Kalahkan setiap lawan dan jaga semangatmu.", "Dikalahkan {n} / {total}", "Benih {n}"
+  ],
+"zh-TW": [
+    "雙鍵小俠", "兩招之間，自有天地。", "紙偶阿葉要把街巷的燈一盞盞送亮。看準距離，左右出招，和街坊切磋一場。", "開始練武", "繼續旅程", "街巷手記", "自由練習", "長街試煉", "招式說明", "關閉", "暫停", "繼續", "再試一次", "回到手記", "下一段", "結束練習", "得分",
+    "連擊", "氣力", "向左攻擊", "向右攻擊", "每按一次，出手一次", "A / D 或 ← / → · Esc 暫停", "紙偶格鬥場。敵人進入腳下括號後，按其所在方向攻擊。", "挑戰檔位", "從容", "流暢", "凌厲", "一 · 杏花巷", "二 · 風過橋", "三 · 燈火屋脊",
+    "第 {n} 段", "最佳 {n}", "完成上一段解鎖", "漂亮！", "命中", "太早了 · 等它進圈", "方向錯了 · 看另一側", "太晚了 · 被近身", "收招中 · 稍等一拍", "破架 · 原側再擊", "翻身 · 換邊追擊", "紙風輪 · 入圈打回", "厚甲 · 分三次擊破",
+    "紙偶 · 一次出手", "守燈人 · 左右交替四擊", "竹枝 · 餘 {n} 擊", "行雲流水 · {n} 連擊", "這一巷，亮了。", "歇一口氣，再來。", "整條街，都亮了。", "精準", "最高連擊", "失誤", "先求穩，再求準。無失誤且精準率達 65% 可得三枚印章。", "等敵人的腳進入綠色括號，再按所在方向。提前出手、方向錯誤或被近身都消耗一格氣力。",
+    "護架標記 2：同側再擊。收招結束（0.18 秒）後可再次出手；別按住，別連點搶拍。", "摺扇標記 ↔：第一擊後翻到另一側。看箭頭，換邊追擊。", "紙風輪 ✧：像敵人一樣，等它進入括號後打回。它有獨立的應對時間。", "厚甲需三擊；守燈人需左右交替四擊。每一擊都由你按下；數字表示還剩幾擊。",
+    "每擊退八人得到六次竹枝攻擊：距離略寬、得分略高。連擊提高得分，不會自動出手。", "印章 {n} / 72", "已經收招，時間停在這裡。", "本地儲存不可用；本次仍可遊玩。", "舊存檔無法讀取，已安全恢復手記。", "不消耗氣力，迴圈練習六類對手。暫停後可結束並看成績。", "按固定種子生成組合。沒有自動回血，看看這條長街能走多遠。",
+    "先試兩招", "動作會了，去亮第一盞燈。", "出發", "先練普通、護架與翻身。敵人入圈時會等你，按它所在方向。", "現在出手", "等它進圈", "已完成", "暫無記錄", "擊退所有對手，保住氣力。", "已擊退 {n} / {total}", "種子 {n}"
+  ],
+"ru": [
+    "Герой двух клавиш", "Немного мужества. Два простых хода.", "Помощь бумаги героя осветить полосу, один фонарь в то время. Читайте расстояние и сражайтесь с соседями.",
+    "Начало обучения", "Продолжить поездку", "Журнал Лейна", "Свободная практика", "Лонг-стрит", "Примечания к правилам", "Закрыть", "Пауза", "Продолжить",
+    "Ещё раз", "Журнал", "Следующий этап", "Финишная практика", "Счёт", "Комбо", "Дух", "Атака влево", "Атака правой", "Одна пресса. Один удар.", "А/Д или ← / → · Esc паузы",
+    "Бумажная арена для схваток. Атака на противника, когда он входит в наземные скобы.", "Вызов", "Нежный", "Поток", "Кин", "I · Абрикосовая улица", "II · Ветровой мост",
+    "III · Крыши фонарей", "Этап {n}", "Рекорд {n}", "Очистить предыдущий этап", "Идеально!", "Хит", "Рано · ждать диапазона", "Неправильная сторона · взгляните через",
+    "Поздно · пойманные близко", "Восстановление · ждать удар", "Сломанный охранник · та же сторона", "Склад · смена сторон", "Бумажное колесо · возврат в диапазоне",
+    "Броня · три удара", "Бумажный зритель · один удар", "Фонарь · четыре чередующихся удара", "Бамбук · Забастовки {n} года", "В потоке · {n} комби",
+    "Зажигается фонарь.", "Дыши. Попробуй еще раз.", "Вся улица светится.", "Точность", "Лучшее комбо", "Ошибки", "Начните с устойчивой, а затем стремитесь к точности. Без ошибок и 65% идеальных попаданий получают три печати.",
+    "Подождите, пока ноги не войдут в зеленые скобки. Удар по этой стороне. Ранние, неправильные и поздние удары стоят одного духа.", "Гарда 2: ударить по той же стороне снова. Восстановление занимает 0.18 сек. Нажмите снова намеренно; удержание клавиши никогда не повторяется.",
+    "Fan ↔: первый удар отправляет противника через вас. Следуйте стрелке и ударить другую сторону.", "Бумажные колеса ✧: вернуть его, когда он достигает скобки. Каждое колесо имеет свой собственный слот для ответа.",
+    "Броня принимает три удара. Вратари принимают четыре чередующихся удара. Каждый хит требует вашего ввода; число показывает остающиеся хиты.", "Каждые восемь противников дают шесть бамбуковых ударов с более широким радиусом и бонусными очками. Комбо увеличивают очки, никогда автоматические атаки.",
+    "Пломбы {n}/72", "Ты подняла охрану. Время не движется.", "Хранение недоступно; вы все еще можете играть в эту сессию.", "Нечитаемое сохранение было безопасно сброшено.",
+    "Практикуем шесть типов противников, не теряя духа. Пауза, чтобы закончить и увидеть результат.", "Комбинации с семенами, без автоматического исцеления. Как далеко вы можете путешествовать вниз по полосе?",
+    "Попробуйте два хода", "У тебя есть ход. Зажгите первый фонарь.", "Пойдём", "Попробуйте учеников, охранников и скакуны. Они ждут вас в рядах. Направляйтесь к их стороне.",
+    "Забастовка сейчас", "Дождаться диапазона", "Пройдено", "Запись еще отсутствует", "Победить каждого противника и сохранить свой дух.", "Побежденные {n} / {total}",
+    "Семена {n}"
+  ],
+"it": [
+    "Eroe a due tasti", "Un po' di coraggio. Due semplici mosse.", "Aiuta un eroe di carta ad illuminare la corsia, una lanterna alla volta. Leggere la distanza e sparare con i vicini.",
+    "Inizia la formazione", "Continua il viaggio", "Diario di Lane", "Le prove libere", "Prova a lunga corsia", "Guida al Move", "Chiudi", "Pausa", "Riprendi",
+    "Riprova", "Giornale", "La prossima tappa", "Finire la pratica", "Punti", "Combo", "Spirito", "Attacco a sinistra", "Attacco a destra", "Una sola pressione. Un colpo.",
+    "A/ D o ← / → · Esc pause", "Arena di sparring di carta. Attacca verso un avversario quando entra nelle staffe di terra.", "Sfida", "Delicato", "Flusso",
+    "E' fantastico", "I · Apricot Lane, NY", "II · Ponte del vento", "III · Tetti della lanterna", "Tappa {n}", "Record {n}", "Cancella la fase precedente",
+    "Perfetto!", "Colpo", "Troppo presto · Attendere per la gamma", "Il lato sbagliato · Guardare attraverso", "Troppo tardi · Catturato vicino", "Ripristino · Aspetta un attimo",
+    "Guardia rotta · Dalla stessa parte", "Il libro dei sogni · Cambiare i lati", "Ruota di carta · Ritorno in gamma", "Armatura · Tre scioperi", "Pupilla di carta · Un solo sciopero",
+    "Lanterna keeper · Quattro colpi alternati", "Bambù · {n} scioperi", "Nel flusso · {n} combo", "Una lanterna è accesa.", "Respira. Prova ancora una volta.",
+    "Tutta la strada è incandescente.", "Precisione", "La migliore combo", "Errori", "Inizia con calma, poi punta alla precisione. Nessun errore e il 65% di colpi perfetti guadagnano tre sigilli.",
+    "Attendere fino a quando i piedi entrano nelle parentesi verdi. Colpisci da quella parte. Gli attacchi anticipati, sbagliati e tardivi costano uno spirito.",
+    "Guardia 2: colpire di nuovo lo stesso lato. Il recupero richiede 0.18 secondi. Premi di nuovo deliberatamente; tenere premuto un tasto non si ripete mai.",
+    "Fan ↔: il primo colpo manda l'avversario in mezzo a te. Segui la freccia e colpisci l'altro lato.", "Ruota della carta ✧: restituirla quando raggiunge le parentesi. Ogni ruota ha il proprio slot di risposta.",
+    "L'armatura prende tre colpi. I portieri prendono quattro colpi alternati. Ogni hit ha bisogno del tuo input; il numero mostra i hits rimanenti.",
+    "Ogni otto avversari concedono sei colpi di bambù con una portata più ampia e punti bonus. Le combo aumentano i punti, mai gli attacchi automatici.",
+    "Guarnizioni {n} / 72", "La tua guardia è alzata. Il tempo è fermo.", "Lo spazio di archiviazione non è disponibile; puoi comunque riprodurre questa sessione.",
+    "Un salvataggio illeggibile è stato ripristinato in modo sicuro.", "Esercitati con sei tipi di avversari senza perdere lo spirito. Mettiti in pausa per finire e vedere il risultato.",
+    "Combinazioni seminate, senza guarigione automatica. Quanto lontano si può viaggiare lungo la corsia?", "Prova due mosse", "Hai le mosse. Accendi la prima lanterna.",
+    "Andiamo", "Prova allievi, guardie e saltatori. Ti aspettano in gamma. Premere verso il loro lato.", "Colpisci ora", "Aspettare per la gamma", "Superato",
+    "Nessun record ancora", "Sconfiggi ogni avversario e mantenere il vostro spirito.", "Sconfitti {n} / {total}", "Semina {n}"
+  ]};
 const levelRows={
 'zh-CN':'第一盏灯|左右照应|试探护架|两下敲门|留一点余地|竹枝轻响|巷口回身|杏花守灯人|借风翻身|看清另一侧|纸轮来信|桥上两件事|先守后追|风轮穿行|折扇与竹枝|桥头守灯人|厚甲来客|三下与两下|屋脊交错|长短呼吸|先读后动|灯串下过招|最后一段路|万家灯火',
 en:'First lantern|Both sides|Reading a guard|Knock twice|Room to breathe|Bamboo rustle|At the corner|Apricot keeper|Over the wind|The other side|Paper-wheel post|Two things on a bridge|Guard then chase|Wheels in the wind|Fan and bamboo|Bridge keeper|Armoured guest|Three and two|Across the roofs|Long and short breaths|Read then move|Under the lanterns|The last stretch|A thousand lights',
@@ -33,8 +134,20 @@ ko:'첫 등불|양쪽 살피기|방어 읽기|두 번 두드리기|숨 쉴 틈|�
 fr:'Première lanterne|Les deux côtés|Lire la garde|Frapper deux fois|Un peu de souffle|Murmure du bambou|Au coin de la rue|Gardien des abricotiers|Par-dessus le vent|L’autre côté|Courrier de papier|Deux gestes sur le pont|Garder puis poursuivre|Roues dans le vent|Éventail et bambou|Gardien du pont|Visiteur en armure|Trois et deux|À travers les toits|Souffles longs et courts|Lire puis agir|Sous les lanternes|Dernière ligne droite|Mille lumières',
 de:'Erste Laterne|Beide Seiten|Deckung lesen|Zweimal klopfen|Raum zum Atmen|Bambusrascheln|An der Ecke|Aprikosenwächter|Über den Wind|Die andere Seite|Papierradpost|Zwei Dinge auf der Brücke|Decken und folgen|Räder im Wind|Fächer und Bambus|Brückenwächter|Gast in Rüstung|Drei und zwei|Über die Dächer|Lange und kurze Atemzüge|Lesen und handeln|Unter den Laternen|Das letzte Stück|Tausend Lichter',
 es:'Primer farol|Ambos lados|Leer la guardia|Llamar dos veces|Un poco de aire|Susurro del bambú|En la esquina|Guardián del albaricoque|Sobre el viento|El otro lado|Correo de papel|Dos cosas en el puente|Cubrir y perseguir|Ruedas al viento|Abanico y bambú|Guardián del puente|Visita con armadura|Tres y dos|Entre los tejados|Respirar largo y corto|Leer y actuar|Bajo los faroles|El último tramo|Mil luces',
-'pt-BR':'Primeira lanterna|Os dois lados|Ler a guarda|Bater duas vezes|Espaço para respirar|Sussurro do bambu|Na esquina|Guardião dos damascos|Sobre o vento|O outro lado|Correio de papel|Duas coisas na ponte|Defender e seguir|Rodas ao vento|Leque e bambu|Guardião da ponte|Visita de armadura|Três e dois|Pelos telhados|Respirações longas e curtas|Ler e agir|Sob as lanternas|O último trecho|Mil luzes'};
-const typeLabels={'zh-CN':['护架 · 同侧两击','折扇 · 换边两击'],'en':['Guard · two same-side strikes','Fan · two strikes, change sides'],'ja':['防御 · 同じ側に二撃','扇 · 方向を変えて二撃'],'ko':['방어 · 같은 쪽 두 번','부채 · 반대쪽으로 두 번'],'fr':['Garde · deux coups du même côté','Éventail · deux coups, côtés opposés'],'de':['Deckung · zweimal dieselbe Seite','Fächer · zwei Schläge, Seitenwechsel'],'es':['Guardia · dos golpes del mismo lado','Abanico · dos golpes, cambia de lado'],'pt-BR':['Guarda · dois golpes do mesmo lado','Leque · dois golpes, mude de lado']};
+'pt-BR':'Primeira lanterna|Os dois lados|Ler a guarda|Bater duas vezes|Espaço para respirar|Sussurro do bambu|Na esquina|Guardião dos damascos|Sobre o vento|O outro lado|Correio de papel|Duas coisas na ponte|Defender e seguir|Rodas ao vento|Leque e bambu|Guardião da ponte|Visita de armadura|Três e dois|Pelos telhados|Respirações longas e curtas|Ler e agir|Sob as lanternas|O último trecho|Mil luzes',
+"vi": "Đèn đầu tiên|Cả hai bên|Đọc một người bảo vệ|Đập hai lần|Phòng để thở|Tre sủa|Ở góc đường|Người giữ dâu tây|Qua gió|Phía bên kia|Thư từ xe giấy|Hai thứ trên cây cầu|Cẩn thận rồi đuổi theo|Đua xe trong gió|Quạt và tre|Người giữ cầu|Khách bọc thép|Ba và hai|Qua mái nhà|Hít sâu vào|Đọc rồi di chuyển|Dưới đèn lồng|Đoạn cuối cùng|Một ngàn ánh sáng",
+"tr": "İlk fener|Her iki taraf da|Bir muhafızı oku|İki kez vur|Nefes almak için yer|Bambu sesleri|Köşede|Meryem oğlu|Rüzgarın üstünde|Diğer taraf|Kağıt-tekerlek posta|Köprüde iki şey var|Koru, sonra kovala|Rüzgarda tekerlekler|Ventilyatör ve bambu|Köprü korucusu|Zırhlı misafir|Üç ve iki|Çatıları aştık|Uzun ve kısa nefesler|Okuduktan sonra hareket et|Fenerlerin altında|Son çizgi|Bin ışık",
+"id": "Lantern pertama|Kedua sisi|Membaca penjaga|Ketuk dua kali|Ruang untuk bernafas|Bambu bergoyang|Di sudut|Pemegang aprikot|Di atas angin|Di sisi lain|Poster kertas-ruda|Dua hal di jembatan|Guard kemudian mengejar|Roda di angin|Kipas dan bambu|Pemegang jembatan|Tetamu berkuda|Tiga dan dua|Melintasi atap|Nafas panjang dan pendek|Baca lalu pindah|Di bawah lampu-lampu|Jarak terakhir|Seribu cahaya",
+"zh-TW": "第一盞燈|左右照應|試探護架|兩下敲門|留一點餘地|竹枝輕響|巷口回身|杏花守燈人|借風翻身|看清另一側|紙輪來信|橋上兩件事|先守後追|風輪穿行|摺扇與竹枝|橋頭守燈人|厚甲來客|三下與兩下|屋脊交錯|長短呼吸|先讀後動|燈串下過招|最後一段路|萬家燈火",
+"ru": "Первый фонарь|Обе стороны|Чтение охранника|Дважды стучи|Пространство для дыхания|Бамбуковый шипящий|На углу|Абрикосовый охранник|Над ветром|Другая сторона|Бумажная колёсная посылка|Две вещи на мосту|Охрана и преследование|Колеса на ветру|Ветерок и бамбук|Мостовой охранник|Бронегостиница|Три и два|Через крыши|Длинные и короткие вдохи|Читать, а затем передвигаться|Под фонарями|Последний участок|Тысяча огней",
+"it": "La prima lanterna|Da entrambi i lati|Leggere una guardia|Bussa due volte|Spazio per respirare|Fruscio di bambù|All'angolo|Custode dell'albicocca|Sopra il vento|L'altro lato|Posta della carta-rotella|Due cose su un ponte|Guardia poi insegui|Ruote nel vento|Ventilatore e bambù|Il guardiano del faro|Ospite corazzato|Tre e due|Attraverso i tetti|Respirazioni lunghe e brevi|Leggere poi muoversi|Sotto le lanterne|L'ultimo tratto|Mille luci"};
+const typeLabels={'zh-CN':['护架 · 同侧两击','折扇 · 换边两击'],'en':['Guard · two same-side strikes','Fan · two strikes, change sides'],'ja':['防御 · 同じ側に二撃','扇 · 方向を変えて二撃'],'ko':['방어 · 같은 쪽 두 번','부채 · 반대쪽으로 두 번'],'fr':['Garde · deux coups du même côté','Éventail · deux coups, côtés opposés'],'de':['Deckung · zweimal dieselbe Seite','Fächer · zwei Schläge, Seitenwechsel'],'es':['Guardia · dos golpes del mismo lado','Abanico · dos golpes, cambia de lado'],'pt-BR':['Guarda · dois golpes do mesmo lado','Leque · dois golpes, mude de lado'],
+  "vi": ["Cảnh sát · hai cái cùng một bên","Quạt · Hai lần đánh, đổi bên"],
+  "tr": ["Muhafız · İki aynı taraflı vuruş","Radikal kırık · İki vuruş, taraf değiştir"],
+  "id": ["Iron Armor · dua pukulan sama-sisi","Fraktur radiasi · Dua serangan, ganti sisi"],
+  "zh-TW": ["護架 · 同側兩擊","摺扇 · 換邊兩擊"],
+  "ru": ["Гарда · два удара с одной стороны","Фан · два удара, смена сторон"],
+  "it": ["Guardia · Due colpi dello stesso lato","Ventilatore · Due colpi, cambia lato"]};
 const messages={};for(const [lang,row] of Object.entries(rows)){if(row.length!==keys.length)throw Error(lang+' dictionary length '+row.length+'/'+keys.length);messages[lang]=Object.fromEntries(keys.map((k,i)=>[k,row[i]]));levelRows[lang].split('|').forEach((v,i)=>messages[lang]['level'+i]=v);messages[lang].guardType=typeLabels[lang][0];messages[lang].flipType=typeLabels[lang][1];}
 if(typeof module==='object')module.exports=messages;else{root.HeroMessages=messages;root.BooplandI18n.register('hero',messages);}
 })(typeof window!=='undefined'?window:globalThis);

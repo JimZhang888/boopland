@@ -12,6 +12,12 @@
     "fr": {"title":"Répare le temps","description":"Fais pousser les arbres et remonte le temps des ponts brisés pour ramener le panda roux chez lui."},
     "de": {"title":"Zeitwerkstatt","description":"Lass Bäume wachsen und dreh für kaputte Brücken die Zeit zurück. So findet der Rote Panda heim."},
     "es": {"title":"Repara el tiempo","description":"Haz crecer árboles y rebobina los puentes rotos para llevar al panda rojo a casa."},
-    "pt-BR": {"title":"Conserte o tempo","description":"Faça as árvores crescerem e volte no tempo para reparar pontes e levar o panda-vermelho para casa."}
+    "pt-BR": {"title":"Conserte o tempo","description":"Faça as árvores crescerem e volte no tempo para reparar pontes e levar o panda-vermelho para casa."},
+    "vi": {"title":"Thợ sửa thời gian","description":"Trồng cây và quay lại những cây cầu bị hư để dẫn đường cho con gấu trúc đỏ về nhà, từng con một."},
+    "tr": {"title":"Zaman tamircisi","description":"Kırmızı pandayı eve götürmek için ağaçlar yetiştirip kırık köprüleri geri çevir, bir anda bir çivi."},
+    "id": {"title":"Teknisi Waktu","description":"Menumbuhkan pohon dan menggulung jembatan rusak untuk memandu pulang panda merah, satu kutu pada satu waktu."},
+    "zh-TW": {"title":"時間修理師","description":"撥動懷錶催樹長高、讓斷橋復原，陪小熊貓踏準每一拍回家。"},
+    "ru": {"title":"Мастер времени","description":"Растут деревья и перематывать сломанные мосты, чтобы направлять красную панду домой, один клещ в то время."},
+    "it": {"title":"Ripara il tempo","description":"Fai crescere alberi e riavvolgi ponti rotti per guidare un panda rosso a casa, una zecca alla volta."}
   }
 }

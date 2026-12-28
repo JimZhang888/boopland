@@ -145,7 +145,7 @@ test('all room illustrations load and the same plan survives rotation and langua
   }finally{await context.close();}
 });
 test('all eight locale titles, translated controls and locale-preserving return links',async()=>{
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
     const {page,context,errors}=await setup({width:768,height:1024},lang);
     try{
       const missing=await page.locator('[data-i18n]').evaluateAll(nodes=>nodes.filter(n=>!n.textContent.trim()||n.textContent.startsWith('manor.')).map(n=>n.outerHTML));assert.deepEqual(missing,[]);

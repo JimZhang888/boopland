@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Futoshiki",
       "description": "Use os sinais para eliminar candidatos. São 72 desafios de solução única, além do desafio diário, dicas por etapas e revisão dos erros."
+    },
+    "vi": {
+      "title": "Đố dấu lớn bé",
+      "description": "Theo dấu hiệu để thu hẹp mỗi phòng. Giải quyết 72 câu đố giải pháp độc đáo, chơi thử thách hàng ngày và xem lại lỗi với gợi ý từng bước."
+    },
+    "tr": {
+      "title": "Eşitsizlik bulmacası",
+      "description": "Her hücreyi daraltmak için işaretlere uy. 72 eşsiz çözümlü puzzle çöz, günlük zorlukları oynayın ve hataları adım adım ipuçları ile gözden geçirin."
+    },
+    "id": {
+      "title": "Puzzle Ketaksamaan",
+      "description": "Ikuti tanda-tanda untuk menyempitkan setiap sel. Selesai 72 teka-teki solusi unik, bermain tantangan sehari-hari dan menilai kesalahan dengan petunjuk langkah demi langkah."
+    },
+    "zh-TW": {
+      "title": "不等號謎題",
+      "description": "順著不等號逐格縮小候選。72 道唯一解謎題，另有日題、分步提示和錯步覆盤。"
+    },
+    "ru": {
+      "title": "Неравенства",
+      "description": "Следуйте знакам, чтобы сузить каждую клетку. Решайте 72 головоломки с уникальными решениями, играйте в ежедневные задания и проверяйте ошибки с помощью пошаговых подсказок."
+    },
+    "it": {
+      "title": "Disuguaglianze",
+      "description": "Seguire i segnali per restringere ogni cella. Risolvi 72 rompicapi con soluzioni uniche, affronta sfide giornaliere e rivedi gli errori con suggerimenti passo-passo."
     }
   },
   "cover": "./games/pencil-futoshiki/cover-art-v2.webp"

@@ -26,7 +26,7 @@ huiwen-mincho-welcome.woff2 提取 index.html 欢迎页和 contact.html 联系�
 huiwen-mincho-lobby.woff2 提取 games.html、games-i18n.js、gamelist.js、
 i18n.js 中的大厅界面、游戏名称、简介、分类和动态提示所需字符。
 两份文件均由上述原始字体转换为 WOFF2；未修改字形轮廓，
-保留原字体名称和版权元数据。包含各页面八种语言文案中原字体
+保留原字体名称和版权元数据。包含各页面 14 种语言文案中原字体
 支持的字符和可用的拉丁字符。
 原字体没有收录的字符（例如韩文）由 CSS 中的系统字体回退显示。
 欢迎页和大厅各自引入对应子集，与网站一起部署，不依赖第三方字体服务。
@@ -69,3 +69,8 @@ python assets/fonts/subset-game-fonts.py 即可从大厅字库重新提取。
 浏览器按实际文字选用分组。更新标题字库后，在根目录运行
 python assets/fonts/split-game-titles.py 同步生成字体及 CSS 范围和版本号。
 脚本只在开发时使用，需要 Node.js、fonttools 与 Brotli。
+
+游戏目录下的 huiwen-titles、huiwen-later-titles 和 huiwen-introductions
+来自同名大厅分组。指定单字的 unicode-range 从完整大厅字库提取，
+避免大厅调序后字形转入其他分组。更新这些游戏文案或字体后运行
+python assets/fonts/subset-local-titles.py 重新生成本地字体及版本号。

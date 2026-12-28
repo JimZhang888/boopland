@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const translations=require('./translations.js');
-const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const keys=Object.keys(translations.en).sort();
 const placeholders=text=>(text.match(/\{\w+\}/g)||[]).sort();
 test('all local artwork and fonts used by the board exist',()=>{

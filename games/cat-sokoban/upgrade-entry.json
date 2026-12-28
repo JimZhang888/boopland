@@ -7,6 +7,12 @@
     "fr": { "description": "Faites glisser les cartons et sonner les cloches dans 72 pièces. Explorez le dépôt du jour ou créez votre énigme." },
     "de": { "description": "Schiebe Kisten übers Eis und läute Glocken in 72 Räumen. Löse das Tagesrätsel oder baue eigene Räume." },
     "es": { "description": "Desliza cajas y toca campanas en 72 habitaciones. Prueba el almacén diario o crea tu propio reto." },
-    "pt-BR": { "description": "Deslize caixas no gelo e toque sinos em 72 quartos. Visite o depósito diário ou crie seu desafio." }
+    "pt-BR": { "description": "Deslize caixas no gelo e toque sinos em 72 quartos. Visite o depósito diário ou crie seu desafio." },
+    "vi": {"description":"Giúp mèo đẩy thùng qua đường băng và đè lên chuông để mở cửa. Khám phá 72 căn phòng, thử thách hằng ngày và tự tạo màn chơi."},
+    "tr": {"description":"Kediyle kasaları buzda kaydırıp zillere bastırarak kapıları aç. 72 odayı keşfet, günlük bulmacayı çöz ya da kendi bölümünü tasarla."},
+    "id": {"description":"Bantu kucing mendorong peti melintasi es dan menekan bel untuk membuka pintu. Jelajahi 72 ruangan, mainkan tantangan harian, atau buat level sendiri."},
+    "zh-TW": {"description":"陪小貓推箱過冰道、壓鈴開門。72 間小屋，還有每日倉庫和自編題。"},
+    "ru": {"description":"Помоги котёнку двигать ящики по льду и нажимать на звонки, чтобы открыть двери. Пройди 72 комнаты, решай задачи дня или придумай свою."},
+    "it": {"description":"Aiuta il gatto a spingere le casse sul ghiaccio e a far suonare i campanelli per aprire le porte. Esplora 72 stanze, risolvi la sfida del giorno o crea un livello."}
   }
 }

@@ -33,6 +33,32 @@
     'pt-BR': [
       'Cubra os gatinhos','Como jogar','Noite {n}','Dormindo {x} / {n}','Álbum','Fechar','Desfazer','Reiniciar a noite',
       'Puxe um canto ou a borda da coberta até o queixo.','Uma pata está segurando a coberta. Arraste a pata para soltar.','Tente outra borda e fique de olho nas patas do outro lado.','Todos dormindo','Foto no álbum · {x} puxões','Próxima','Noite extra','Jogar de novo','Continuar','Recorde · {x} puxões','Ver foto','As fotos só ficam disponíveis nesta partida.'
+    ],
+    "vi": [
+      "Đắp chăn cho mèo", "Cách chơi", "Đêm {n}", "Ngủ {x} / {n}", "Bộ sưu tập", "Đóng", "Hoàn tác", "Bắt đầu lại đêm nay", "Kéo một góc hoặc cạnh của chiếc quần lên đến cằm của một con mèo.",
+      "Một cái chân đang giữ cái rìa. Kéo cái chân ra để giải phóng nó.", "Thử một góc khác đi. Nhìn cái chân ở bên kia kìa.", "Tất cả ngủ rồi", "Ảnh đã lưu · {x} lần kéo",
+      "Đêm mai", "Đêm thưởng", "Chơi lại", "Tiếp tục", "Lấy ít nhất · {x}", "Xem ảnh", "Bức ảnh chỉ còn lại trong buổi họp này."
+    ],
+    "tr": [
+      "Kediyi ört", "Nasıl oynanır", "Gece {n}", "Uyku {x} / {n}", "Albüm", "Kapat", "Geri al", "Geceyi yeniden başlat", "Bir yatak köşesi veya kenarını kedinin çenesine kadar çekin.",
+      "Bir pençe kenarları tutuyor. Pençeyi çek, serbest bırak.", "Başka bir tarafı dene. Diğer taraftaki pençelere dikkat et.", "Hepsi uyuyor", "Fotoğraf kaydedildi · {x} çeker",
+      "Gelecek gece", "Bonus gece", "Tekrar oyna", "Devam", "En az çekimleri · {x}", "Fotoğrafı Gör", "Fotoğraflar sadece bu seansta kalacaktır."
+    ],
+    "id": [
+      "Selimuti Kucing", "Cara bermain", "Malam {n}", "Tidur {x} / {n}", "Album", "Tutup", "Urung", "Mulai malam", "Seret sudut quilt atau tepi sampai dagu kucing.",
+      "Kaki memegang tepi. Tarik kakinya untuk membebaskannya.", "Cobalah sisi yang berbeda. Perhatikan kakinya di sisi lain.", "Semua tidur", "Foto disimpan · {x} tarikan",
+      "Malam berikutnya", "Malam bonus", "Main lagi", "Lanjut", "Terkurangi tarikan · {x}", "Lihat foto", "Foto hanya akan bertahan sesi ini."
+    ],
+    "zh-TW": ["給貓蓋被子","怎麼玩","第 {n} 夜","睡著 {x} / {n}","睡眠相簿","關閉","撤回上一步","這一夜重來","抓住被角或被邊，拖到貓咪的下巴。","小爪子按住了被邊。直接拖爪子就能鬆開。","換一處被邊拉一拉，小心另一邊露出腳。","都睡著啦","照片已收進相簿 · 拉了 {x} 次","下一夜","加映夜","再玩一次","繼續","最少拉動 {x} 次","回看照片","照片僅在本次遊戲中保留"],
+    "ru": [
+      "Укрой котёнка", "Как играть", "Ночь {n}", "Спит {x} / {n}", "Альбом", "Закрыть", "Отмена", "Перезапуск ночью", "Перетащите угол или край одеяла вверх к подбородку котенка.",
+      "Лапа держит край. Перетащите лапу, чтобы освободить ее.", "Попробуйте другой край. Смотри за лапами с другой стороны.", "Все спят", "Фото сохранено · {x} тяги",
+      "На следующий вечер", "Бонусная ночь", "Ещё раз", "Продолжить", "Наименьшее число тяжестей · {x}", "Посмотреть фото", "Фотографии будут длиться только эту сессию."
+    ],
+    "it": [
+      "Copri i gattini", "Come si gioca", "La notte {n}", "Camera da letto {x} / {n}", "Album", "Chiudi", "Annulla", "Ricominciare la notte", "Trascina un angolo o un bordo della trapunta fino al mento di un gattino.",
+      "Una zampa tiene il bordo. Trascinare la zampa per liberarla.", "Prova un bordo diverso. Guarda le zampe dall'altra parte.", "Tutti addormentati",
+      "Foto salvata · {x} tiri", "La prossima notte", "Bonus notte", "Rigioca", "Continua", "Meno tirature · {x}", "Vedi foto", "Le foto dureranno solo questa sessione."
     ]
   };
   const messages={};
@@ -42,7 +68,13 @@
     fr:['Photo enregistrée · 1 geste','Record · 1 geste'],
     de:['Foto im Album · 1 Zug','Rekord · 1 Zug'],
     es:['Foto en el álbum · 1 tirón','Récord · 1 tirón'],
-    'pt-BR':['Foto no álbum · 1 puxão','Recorde · 1 puxão']
+    'pt-BR':['Foto no álbum · 1 puxão','Recorde · 1 puxão'],
+    "vi": ["Ảnh đã lưu · 1 lần kéo","Kỷ lục · 1 lần kéo"],
+    "tr": ["Fotoğraf kaydedildi · 1 çek","Rekor · 1 çek"],
+    "id": ["Foto disimpan · 1 tarik","Terbaik · 1 tarik"],
+    "zh-TW": ["照片已收進相簿 · 拉了 1 次","最少拉動 1 次"],
+    "ru": ["Фото сохранено · 1 тяга","Рекорд · 1 тяга"],
+    "it": ["Foto salvata · 1 tiro","Record · 1 tiro"]
   })) {
     [messages[lang].photoOne,messages[lang].bestOne]=one;
   }
@@ -58,7 +90,13 @@
     fr:['Relâche pour prendre la photo !','Garder cette photo en rejouant','Retirer des favoris','Plus de photos'],
     de:['Loslassen für ein Foto!','Foto beim Wiederholen behalten','Aus Favoriten entfernen','Mehr Fotos'],
     es:['¡Suelta para sacar la foto!','Conservar esta foto al volver a jugar','Quitar de favoritos','Más fotos'],
-    'pt-BR':['Solte para tirar a foto!','Manter a foto ao jogar de novo','Remover dos favoritos','Mais fotos']
+    'pt-BR':['Solte para tirar a foto!','Manter a foto ao jogar de novo','Remover dos favoritos','Mais fotos'],
+    "vi": ["Để tôi chụp ảnh!","Giữ bức ảnh này trong các lần xem lại","Xoá khỏi những thứ yêu thích","Thêm ảnh"],
+    "tr": ["Fotoğraf çekmek için bırakın!","Bu fotoğrafı tekrarlarda tut","Favorilerden sil","Daha fazla fotoğraf"],
+    "id": ["Lepaskan untuk mengambil foto!","Simpan foto ini pada replay","Buang dari Favorit","Lebih banyak foto"],
+    "zh-TW": ["鬆手，拍下睡顏吧！","收藏這張照片，重玩時保留","取消收藏","更多照片"],
+    "ru": ["Отпусти, чтобы сделать фотографию!","Держать эту фотографию на повторах","Удалить из избранного","Больше фотографий"],
+    "it": ["Lasciatevi andare a scattare una foto!","Mantieni questa foto sui replay","Rimuovi dai preferiti","Più foto di"]
   };
   for(const [lang,row] of Object.entries(extras)){
     const dict=messages[lang];
@@ -69,7 +107,7 @@
     en:'Favorite kept · Pulls {x}',ja:'お気に入りを残したよ · 今回は {x} 回',
     ko:'즐겨찾기 사진 유지 · 이번에는 {x}번',
     fr:'Photo favorite gardée · Gestes {x}',de:'Lieblingsfoto behalten · Züge {x}',
-    es:'Foto favorita guardada · Tirones {x}','pt-BR':'Foto favorita mantida · Puxões {x}'
+    es:'Foto favorita guardada · Tirones {x}','pt-BR':'Foto favorita mantida · Puxões {x}', "vi": "Được giữ · Kéo {x}", "tr": "Favoriler saklandı · {x}'yi çek", "id": "Favorit disimpan · Tarik {x}", "zh-TW": "保留了收藏的照片 · 這次拉了 {x} 次", "ru": "Любимое сохранено · Подтягивания {x}", "it": "Preferito mantenuto · Tira {x}"
   };
   for(const [lang,message] of Object.entries(retained))messages[lang].retained=message;
   const watchKeys=('guard easy pause warmCount timer begin started quiet soon roll kick stretch steal burrow cuddle '+
@@ -170,6 +208,66 @@
       '3 estrelas a partir de 90% sem despertar. 2 a partir de 70% com no máximo um despertar. Nos demais casos, 1. Puxe quantas vezes quiser.',
       'Sem pressa não tem limite de tempo. Cubra todos e solte para tirar a foto.',
       'Suba o canto direito sobre a barriga e as patas.','Floco de neve? Cubra a barriga e as patas de trás.','Termine uma noite para ganhar sua primeira foto.','Frio extra · {n} s'
+    ],
+    "vi": [
+      "Xem này · {n}s", "Bình tĩnh", "Tạm dừng", "Nóng {x} / {n}", "Sáng mai trong {n} giây", "Để tôi trông chừng cho đến bình minh.", "Tất cả ngủ rồi! Đưa chúng vào sau khi chúng lăn.",
+      "Ngủ ngon. Cẩn thận, không được động đậy.", "Ở gần nhau. Sắp bình minh rồi.", "Lật qua! Xem cái chăn di chuyển đi.", "Một cú đá đang tới!", "Điền dài! Kiểm tra ngón chân.",
+      "Kẻ trộm quần áo! Kiểm tra con mèo kế tiếp.", "Lặn xuống dưới chăn!", "Cúi đầu xuống. Có chân nào to ra không?", "Kéo theo mũi tên trong {n} giây để đạt nhiệt độ đầy đủ.",
+      "Lạnh quá! Dậy trong {n} giây.", "Tỉnh dậy đi! Kéo cái chăn lại.", "Sáng sớm · Giấc mơ ngọt ngào", "Sáng sớm · Ngủ nhẹ đi", "Sáng sớm · Không yên tâm",
+      "Nhiệt độ {warmth}% · Tuần {wakes}×", "Một đêm ấm áp! Bức ảnh đã được lưu vào album.", "Bỏ qua 8 giây để tránh đánh thức chúng.", "Để chúng trong 4 giây để giữ ấm.",
+      "Thả ra khi mọi người được bảo vệ. Cẩn thận với ! và theo mũi tên. Chỉ có thời gian với một giường lạnh hơn 4s mỗi phép thuật giảm nhiệt độ. 8 giờ thì nó được tính là một lần thức dậy.",
+      "3 sao cho 90% ấm áp hơn mà không có sự thức tỉnh. 2 sao cho ít nhất 70% với nhiều nhất một sự thức tỉnh. Nếu không thì 1. Kéo càng nhiều càng tốt.",
+      "Relax không có đồng hồ. Bỏ mọi người vào và cho họ chụp ảnh.", "Kéo góc phải trên lên trên bụng và chân.", "Snowflake? Chống bụng và chân sau.",
+      "Kết thúc một đêm để thu thập bức ảnh đầu tiên của bạn.", "Lạnh quá rồi, xin lỗi · {n}s"
+    ],
+    "tr": [
+      "Bak · {n}s", "Sakin ol", "Duraklat", "Sıcak {x} / {n}", "Şafak {n} saniye içinde", "Şafağa kadar bekleyelim.", "Hepsi uyuyor! Geri döndükten sonra geri koy.",
+      "Güzel uyuyorsun. Sallanmaya dikkat et.", "Yakında kal. Neredeyse şafak.", "Dön! Yatak örtüsünün hareketini izle.", "Tekme geliyor!", "Büyük bir uzatma! Parmaklarını kontrol et.",
+      "Pamuk hırsızı! Bir sonraki kediyi kontrol et.", "Çalışma!", "Sıkılıyor. Pençeler dışarı çıkıyor mu?", "Tam ısı için ok boyunca {n} saniye içinde çekin.",
+      "Soğuyor! {n} saniye sonra uyanıyorum.", "Uyan! Yatak örtüsünü geri çek.", "Şafak · Tatlı rüyalar", "Şafak · Hafif uyku", "Şafak · Rahatsız", "Sıcaklık %{warmth} · NGC {wakes}",
+      "Güzel bir gece! Fotoğraf albümde kaydedildi.", "Uyandırmamak için 8 saniye içinde onları kapat.", "Tam ısınma için 4 saniye içinde ıslat.", "Herkes kapıldıktan sonra bırakın. !'a dikkat et ve okları takip et. Sadece soğuk bir yatağın altında 4 saniyeden fazla zaman geçirme sıcaklığı azaltıyor. 8'de bir uyanış sayılır.",
+      "3 yıldız %90 sıcaklık ve uyanma yoksa. 2 yıldız %70 sıcaklık ve en fazla bir uyanma varsa. Aksi takdirde 1. İstediğin kadar sık çek.", "Rahat ol, zamanlayıcı yok. Herkesi ört ve fotoğraf için bırak.",
+      "Sağ üst köşeyi karın ve bacaklar üzerine çek.", "Kar Tanesi? Karnını ve arka bacaklarını kapat.", "İlk fotoğrafını almak için geceyi bitir.", "Soğuk geçmişin merhameti · {n}s"
+    ],
+    "id": [
+      "Patroli malam · {n}s", "Tenang", "Jeda", "Panas {x} / {n}", "Fajar dalam {n} detik", "Biarkan pergi untuk melihat sampai fajar.", "Semua tidur! Tusuk mereka kembali setelah mereka berputar.",
+      "Tidur nyenyak. Awas getaran.", "Tetap dekat. Hampir fajar.", "Berputar! Lihatlah selimut bergerak.", "Tendangan datang!", "Seret besar! Periksa jari kakinya.",
+      "Pencuri selimut! Periksa kucing berikutnya.", "Menyelam di bawah selimut!", "Menyampingkan. Ada cakar yang keluar?", "Tarik sepanjang panah dalam {n}s untuk panas penuh.",
+      "Menjadi dingin! Bangun dalam {n}s.", "Bangunlah! Tarik selimutnya kembali.", "Pagi hari · Mimpi indah", "Pagi hari · Tidur ringan", "Pagi hari · Tak tenang",
+      "Panas {warmth}% · {wakes}x", "Malam yang menyenangkan! Foto disimpan ke album.", "Lindungi mereka dalam 8s untuk menghindari membangunkan mereka.",
+      "Tusuk mereka dalam 4s untuk menjaga panas penuh.", "Lepaskan ketika semua tertutup. Perhatikan ! dan ikuti panahnya. Hanya waktu dengan tempat tidur dingin di luar 4s per mantra mengurangi kehangatan. Pada 8s itu dihitung sebagai satu bangun.",
+      "3 bintang untuk 90% kehangatan atau lebih tanpa kebangkitan 2 untuk setidaknya 70% dengan paling banyak satu kebangkitan. Jika tidak 1. Tarik sesering kau mau.",
+      "Relaksasi tidak memiliki timer. Tutup semua orang dan lepaskan untuk foto.", "Tarik sudut kanan atas ke atas perut dan kaki.", "Snowflake? Tutup perut dan kaki belakang.",
+      "Selesai malam untuk mengumpulkan foto pertama Anda.", "Dingin lalu kasihan · {n}s"
+    ],
+    "zh-TW": [
+      "守護 {n} 秒", "輕鬆蓋被", "暫停", "暖和 {x} / {n}", "距天亮 {n} 秒", "鬆手，開始守護到天亮！", "都睡著啦！留意翻身，露腳就補蓋。", "睡得正香，留意下一次動靜。", "快天亮了，再陪它們一會兒。", "要翻身啦！看它把被子捲到哪邊。", "後腳動了，小心踢開被子！",
+      "伸個大懶腰，留意小腳。", "小爪子在搶被子，看看旁邊的貓。", "往被窩裡鑽啦，留意被邊。", "擠在一起睡更香。看看誰露了腳？", "順箭頭補蓋 · {n} 秒內蓋好不扣分", "在發冷！再過 {n} 秒就要醒了", "凍醒啦！拉回被邊，哄它入睡。", "天亮啦，好夢", "天亮啦，淺眠", "天亮啦，沒睡穩",
+      "保暖 {warmth}% · 驚醒 {wakes} 次", "整夜睡得香，睡顏已收入相簿。", "下次在 8 秒內補蓋，別讓小貓凍醒。", "每次露腳 4 秒內補好，保暖就不減。", "都蓋好後鬆手。留意歎號，順箭頭補蓋。每次受涼前 4 秒不扣分，之後按整床受涼時長降低保暖率。連續 8 秒才驚醒一次。",
+      "保暖至少 90% 且沒驚醒得三星，至少 70% 且驚醒不超過一次得兩星，其餘一星。拉幾次都不扣分。", "選「輕鬆蓋被」就不限時，全蓋好鬆手即拍照。", "右上角往上拉，蓋住肚子和後腳。", "雪花表示還冷，蓋好肚子和後腳。", "完成第一夜，收下第一張睡顏。", "超時受涼 {n} 秒"
+    ],
+    "ru": [
+      "Смотреть · {n}s", "Расслабься", "Пауза", "Теплое {x} / {n}", "Рассвет в {n} секунды", "Пусть они наблюдают до рассвета.", "Все спят! Засунуть их обратно, когда они откатуются.",
+      "Спят спокойно. Смотри, чтобы не пошевелить.", "Держитесь рядом. Почти рассвет.", "Переворачиваемся! Смотри, как движется одеяло.", "Удар идет!",
+      "Большой прогиб! Проверь пальцы.", "Вор из одеяла! Проверь следующего котенка.", "Дайвинг под одеялами!", "Прижимаюсь. Лапы выделяются?", "Потяните вдоль стрелки в пределах {n}с для полного тепла.",
+      "Прохладно! Пробуждение через {n} секунды.", "Проснулись! Потяните одеяло назад.", "Рассвет · Сладкие сны", "Рассвет · Легкий сон", "Рассвет · Неспокойный",
+      "Тепло {warmth}% · Вокен {wakes}×", "Уютная ночь! Фото сохранено в альбоме.", "Покройте их в течение 8 секунд, чтобы не разбудить их.", "Засунуть их в пределах 4с, чтобы сохранить полное тепло.",
+      "Отпустите, когда все покрыты. Обратите внимание на! и следуйте стрелке. Только время с холодной кроватью свыше 4с за заклинание уменьшает тепло. В 8 часов он считается одним пробуждением.",
+      "3 звезды для 90% тепла или более без пробуждения. 2 для по крайней мере 70% с максимум одним пробуждением. 1. В противном случае. Вытягивайте, как часто хотите.",
+      "Расслабьтесь не имеет таймера. Покройте всех и отпустите на фото.", "Вытяните верхний правый угол вверх над животом и лапами.", "Снежок? Покрыть живот и задние лапы.",
+      "Закончить ночь, чтобы собрать свою первую фотографию.", "Холодная прошлая благодать · {n}s"
+    ],
+    "it": [
+      "Guarda · {n}s", "Rilassati", "Pausa", "Caldo {x} / {n}", "Alba in {n}s", "Lasciate andare a guardare fino all'alba.", "Tutti dormono! Rimettili dentro dopo che hanno rotolato.",
+      "Dormire profondamente. Guardate per un movimento.", "Resta vicino. È quasi l’alba.", "Rotola! Guarda il quilt muoversi.", "Un calcio sta arrivando!",
+      "Grande allungamento! Controlla le dita dei piedi.", "Ladro di trapunte! Controlla il prossimo gattino.", "Tuffarsi sotto le coperte!", "Si avvolge. Qualche zampa sporgente?",
+      "Tirare lungo la freccia entro {n}s per il calore completo.", "Sta diventando freddo! Svegliarsi tra {n}s.", "Svegliati! Tirare la trapunta indietro sopra.",
+      "Al mattino presto · Dolci sogni a tutti", "Al mattino presto · Sonno leggero", "Al mattino presto · Inquieto", "Calore {warmth}% · Voce principale: {wakes}",
+      "Una notte accogliente! Foto salvata nell'album.", "Coprili entro 8s per evitare di svegliarli.", "Infilali entro 4s per mantenere il pieno calore.",
+      "Lasciate andare quando tutti sono coperti. Guardare per! e seguire la freccia. Solo il tempo con un letto freddo oltre i 4s per magia riduce il calore. A 8s conta come un risveglio.",
+      "3 stelle per il 90% di calore o più senza svegliarsi, 2 stelle per almeno il 70% con al massimo un risveglio. In caso contrario 1. Tirare tutte le volte che vuoi.",
+      "Relax non ha timer. Copri tutti e lasciati andare per una foto.", "Tirare l'angolo in alto a destra sopra la pancia e le zampe.", "Fiocco di neve? Coprire la pancia e le zampe posteriori.",
+      "Termina una notte per raccogliere la tua prima foto.", "Fredda passata grazia · {n}s"
     ]
   };
   for(const [lang,row] of Object.entries(watch)){
@@ -183,7 +281,13 @@
     fr:['Ta photo favorite est conservée.','Sans effet sur les étoiles'],
     de:['Dein Lieblingsfoto bleibt erhalten.','Ohne Einfluss auf die Sterne'],
     es:['Se conservó tu foto favorita.','No afecta a las estrellas'],
-    'pt-BR':['Sua foto favorita foi mantida.','Não afeta as estrelas']
+    'pt-BR':['Sua foto favorita foi mantida.','Não afeta as estrelas'],
+    "vi": ["Bức ảnh yêu thích của anh đã được giữ lại.","Không ảnh hưởng đến các ngôi sao"],
+    "tr": ["En sevdiğin fotoğrafı sakladın.","Yıldızlar üzerinde etki yok"],
+    "id": ["Foto favoritmu disimpan.","Tidak ada efek pada bintang"],
+    "zh-TW": ["已保留原先收藏的睡顏。","僅供參考"],
+    "ru": ["Твоя любимая фотография осталась.","Не влияет на звезды"],
+    "it": ["La tua foto preferita è stata mantenuta.","Nessun effetto sulle stelle"]
   };
   for(const [lang,notes] of Object.entries(albumNotes))[messages[lang].favorite,messages[lang].reference]=notes;
   const goals={
@@ -194,7 +298,13 @@
     fr:'3 étoiles dès 90 % sans réveil. Tire à volonté.',
     de:'3 Sterne ab 90 % ohne Aufwachen. Zieh beliebig oft.',
     es:'3 estrellas con 90 % o más y sin despertar. Tira sin límite.',
-    'pt-BR':'3 estrelas com 90% ou mais sem acordar. Puxe à vontade.'
+    'pt-BR':'3 estrelas com 90% ou mais sem acordar. Puxe à vontade.',
+    "vi": "3 sao cho 90% ấm áp và không có sự thức tỉnh. Kéo tự do.",
+    "tr": "%90 ısı ve uyandırma yoksa 3 yıldız. Özgürce çek.",
+    "id": "3 bintang untuk 90% kehangatan dan tidak ada kebangkitan. Tarik dengan bebas.",
+    "zh-TW": "三星要保暖至少 90%，整夜不驚醒。拉幾次都行。",
+    "ru": "3 звезды за 90% тепла и без пробуждения. Свободно тянуть.",
+    "it": "3 stelle per il 90% di calore e nessun risveglio. Tirare liberamente."
   };
   for(const [lang,text] of Object.entries(goals))messages[lang].goal=text;
   BooplandI18n.register('cozy-cat-quilt',messages);

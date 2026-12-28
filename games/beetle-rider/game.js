@@ -1493,8 +1493,10 @@
                   : loc(b) + '  ·  ' + position + '/' + options.length,
         );
         el('stay').classList.toggle('armed', armed && live && !shopping);
-        el('stay').disabled = !armed || !live || shopping;
-        el('previousMount').disabled = el('nextMount').disabled = !live || shopping || options.length < 2;
+        el('stay').toggleAttribute('disabled', !armed || !live || shopping);
+        const locked = !live || shopping || options.length < 2;
+        el('previousMount').toggleAttribute('disabled', locked);
+        el('nextMount').toggleAttribute('disabled', locked);
         if (live && !shopping) {
           let top = p.y - 63;
           box(p.x - 18, top - 11, 36, 22, 9, pine, cream, 1.5);
@@ -1512,8 +1514,8 @@
           'act2',
           shopping ? t('buyBrake') + ' ×' + reserve[1] : caught ? t('undo') : t('brake') + ' ×' + brakes,
         );
-        el('act').disabled = shopping && !reserve[0];
-        el('act2').disabled = shopping ? !reserve[1] : !caught && !brakes;
+        el('act').toggleAttribute('disabled', shopping && !reserve[0]);
+        el('act2').toggleAttribute('disabled', shopping ? !reserve[1] : !caught && !brakes);
         el('act').classList.toggle('hinted', !!guide && !guide.hold);
         el('act2').classList.toggle('hinted', !!guide && guide.hold);
       }

@@ -12,6 +12,12 @@
     "fr": {"title":"Mini fête foraine","description":"Tracez les allées, installez la grande roue et gérez tarifs et files pour faire sourire les visiteurs."},
     "de": {"title":"Kleiner Jahrmarkt","description":"Baue Wege und ein Riesenrad. Halte die Gäste mit fairen Preisen und kurzen Schlangen bei Laune."},
     "es": {"title":"Mini feria","description":"Traza caminos, instala una noria y ajusta precios y colas para que todos sonrían."},
-    "pt-BR": {"title":"Mini Parque","description":"Abra caminhos, monte a roda-gigante e ajuste preços e filas para ver os visitantes sorrirem."}
+    "pt-BR": {"title":"Mini Parque","description":"Abra caminhos, monte a roda-gigante e ajuste preços e filas para ver os visitantes sorrirem."},
+    "vi": {"title":"Công viên tí hon","description":"Đặt đường đi, xây một chiếc bánh xe và cân bằng giá vé và hàng đợi để giữ khách cười."},
+    "tr": {"title":"Minik lunapark","description":"Yolları aç, bir Ferris Wheel yap ve misafirlerin gülümsemesini sağlamak için bilet ve kuyrukları dengele."},
+    "id": {"title":"Taman Hiburan Mini","description":"Lay jalan, membangun Ferris wheel dan keseimbangan tarif dan baris untuk menjaga tamu tersenyum."},
+    "zh-TW": {"title":"小小遊樂園","description":"鋪路搭起摩天輪，調票價、疏長隊，收集遊客的笑臉。"},
+    "ru": {"title":"Парк аттракционов","description":"Прокладывайте дороги, строите колесо обозрения и балансируйте тарифы и очереди, чтобы гости улыбались."},
+    "it": {"title":"Piccolo luna park","description":"Pianta sentieri, costruisci una ruota panoramica e bilancia tariffe e code per mantenere gli ospiti sorridenti."}
   }
 }

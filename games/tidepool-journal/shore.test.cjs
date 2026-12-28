@@ -148,12 +148,12 @@ test('reject invalid resumes',()=>{
     assert.equal(game.restore(item),null);
 });
 
-test('all eight dictionaries include each sighting, tool, trace, observation and parameter',()=>{
+test('all fourteen dictionaries include each sighting, tool, trace, observation and parameter',()=>{
   let words;
   runInNewContext(readFileSync(join(__dirname,'words.js'),'utf8'),{
     BooplandI18n:{register:(scope,data)=>{assert.equal(scope,'tidepool');words=data;}}
   });
-  assert.deepEqual(Object.keys(words),['zh-CN','en','ja','ko','fr','de','es','pt-BR']);
+  assert.deepEqual(Object.keys(words),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']);
   const tokens=s=>(s.match(/{\w+}/g)||[]).sort();
   for (const [lang,text] of Object.entries(words)) {
     assert.deepEqual(Object.keys(text).sort(),Object.keys(words.en).sort());

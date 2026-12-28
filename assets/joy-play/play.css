@@ -647,3 +647,8 @@ footer {
     grid-area: 1 / 2 / 3 / 3;
   }
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#stock small, #stats > *) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { font-size: 15px; letter-spacing: normal; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

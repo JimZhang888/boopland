@@ -80,6 +80,46 @@ test('The initial outfits are self-contained and all extra layers can load indep
   }
 });
 
+test('Wardrobe cards, faces, hairstyles and scenes defer only the non-default images', () => {
+  const c = vm.createContext({ window: {} });
+  for (const file of ['paper-wardrobe/engine', 'paper-wardrobe/wardrobe-art',
+    'goddess-wardrobe/model', 'goddess-wardrobe/portraits', 'goddess-wardrobe/scenes',
+    'goddess-wardrobe/moreScenes']) {
+    vm.runInContext(read('games/' + file + '.js'), c);
+  }
+  const { WardrobeSprites, WardrobeCardFiles, PaperWardrobe } = c.window;
+  const { portraits, scenes, sceneFiles } = vm.runInContext('Studio', c);
+  const webp = /^data:image\/webp;base64,UklGR/;
+  const images = [
+    ...Object.keys(WardrobeSprites).map(id => ['paper-wardrobe', WardrobeCardFiles[id],
+      PaperWardrobe.byId[id].category === 'top', () => WardrobeSprites[id][2]]),
+    ...portraits.heads.map((_, i) => ['goddess-wardrobe', portraits.files['head' + i],
+      i === 0, () => portraits.heads[i]]),
+    ...portraits.locks.map((_, i) => ['goddess-wardrobe', portraits.files['wig' + i],
+      i === 0, () => portraits.locks[i].src]),
+    ...scenes.map((_, i) => ['goddess-wardrobe', sceneFiles[i], i === 0, () => scenes[i]])
+  ];
+  const pending = new Set();
+  for (const [slug, file, initial, current] of images) {
+    if (initial) {
+      assert.equal(file, undefined);
+      assert.match(current(), webp);
+    } else {
+      assert.equal(current(), null);
+      assert.match(file, /^wear\/[\w-]+\.js\?v=[a-f0-9]{12}$/);
+      pending.add('games/' + slug + '/' + file);
+    }
+  }
+  assert.ok(pending.size);
+  for (const entry of [...pending].reverse()) {
+    const [file, hash] = entry.split('?v=');
+    const source = read(file);
+    assert.equal(createHash('sha256').update(source).digest('hex').slice(0, 12), hash, file);
+    vm.runInContext(source, c);
+  }
+  for (const [, file, , current] of images) assert.match(current(), webp, file);
+});
+
 test('Two requests for an outfit share a download and a failed pack can be retried', async () => {
   const scripts = [], window = {};
   const document = {

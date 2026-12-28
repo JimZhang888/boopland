@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Cão pastor",
       "description": "Contorne o rebanho e guie as ovelhas pela ponte até seus cercados."
+    },
+    "vi": {
+      "title": "Chó chăn cừu",
+      "description": "Vòng quanh sau đàn và dẫn những con cừu qua cầu đến chỗ nuôi."
+    },
+    "tr": {
+      "title": "Çoban köpeği",
+      "description": "Sürülerin arkasındaki çemberde kuşları köprüden geçerek kovanlarına götür."
+    },
+    "id": {
+      "title": "Anjing Gembala",
+      "description": "Lingkaran di belakang kawanan dan memandu domba menyeberangi jembatan ke kandang mereka."
+    },
+    "zh-TW": {
+      "title": "牧羊犬出動",
+      "description": "繞到羊群身後，領它們過橋，趕進各自的羊圈。"
+    },
+    "ru": {
+      "title": "Овчарка за работой",
+      "description": "Круг за стадо и направлять ягнят через мост к их коровники."
+    },
+    "it": {
+      "title": "Cane pastore",
+      "description": "Cerchiati dietro il gregge e guida gli agnelli attraverso il ponte fino ai loro recinti."
     }
   }
 }

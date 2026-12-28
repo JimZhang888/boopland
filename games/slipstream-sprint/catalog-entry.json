@@ -34,6 +34,30 @@
     "pt-BR": {
       "title": "Sprint ao Vento",
       "description": "Pegue o vácuo dos rivais para poupar energia e arranque na hora certa para vencer."
+    },
+    "vi": {
+      "title": "Đua xe đạp đuổi gió",
+      "description": "Tự tiết kiệm năng lượng trong dòng chảy của đối thủ, sau đó rút ra và chạy tới đường đua."
+    },
+    "tr": {
+      "title": "Bisiklet yarışı",
+      "description": "Rakiplerin sızıntısında enerji tasarruf et, sonra da çizgiye doğru sprint yap."
+    },
+    "id": {
+      "title": "Balap Sepeda",
+      "description": "Menabung energi di aliran slip rival, kemudian menarik dan sprint untuk garis."
+    },
+    "zh-TW": {
+      "title": "追風單車賽",
+      "description": "跟進前車的綠色尾流，攢足體力，搶在最後一刻出列衝線。"
+    },
+    "ru": {
+      "title": "Велогонка",
+      "description": "Сохраняйте энергию в скользящем потоке соперника, а затем вытащитесь и спринтуйте к линии."
+    },
+    "it": {
+      "title": "Corsa in bici",
+      "description": "Risparmia energia nel flusso di un rivale, poi tira fuori e sprint per la linea."
     }
   }
 }

@@ -25,7 +25,57 @@
       'Viento al inicio','Viento al final','Pulsa espacio','Cuantas más flechas veas, más fuerte sopla el viento. Si sopla al inicio, desvía más la bola. Apunta contra el viento o desliza más lejos. El viento se mantiene para el segundo tiro a los mismos bolos.'],
     'pt-BR':[
       'Boliche de bolotas','Desafios','10 rodadas','Como jogar','Fechar','Reiniciar','Som','Curva','Deslize até as bolotas','Em {n} lances','Lance {n}','Recorde','Escolha a pista','Tentar de novo','Jogar de novo','Próxima','Strike!','Spare!','Errou!','Pista limpa!','Faltam {n} pinos','Fim de jogo','Novo recorde!','Placar','Reiniciar a partida?','Cancelar','Solte para lançar · Volte para cancelar','Toque na estrela e derrube todos os pinos para ganhar o ouro.','Deslize para cima. Quanto mais longo o gesto, mais rápida a bola. Escolha a curva nas setas. Os pontos mostram o caminho até o primeiro pino.','Desvie dos tocos e rebata nos cogumelos.','X soma os dois lances seguintes, / soma o próximo. Na 10ª rodada, dão lances extras.','← → mirar, ↑ ↓ força, espaço para lançar. Use Shift + ← → para ajustes maiores.','Esquerda','Direita','Reta','Jogo perfeito!','Lançar','Lances restantes: {n}','Ver resultado','Em 1 lance',
-      'Vento no início','Vento no fim','Aperte espaço','Quanto mais setas, mais forte o vento. Se soprar no início, a bola desvia mais. Mire contra o vento ou deslize mais longe. O vento continua igual ao tentar um spare.']
+      'Vento no início','Vento no fim','Aperte espaço','Quanto mais setas, mais forte o vento. Se soprar no início, a bola desvia mais. Mire contra o vento ou deslize mais longe. O vento continua igual ao tentar um spare.'],
+    "vi": [
+      "Bowling quả thông", "Bắn tỉa", "10 khung", "Cách chơi", "Đóng", "Chơi lại", "Âm thanh", "Đường cong", "Vẽ lên những cây đậu", "Đi khỏi đây trong {n} giây",
+      "Số {n}", "Kỷ lục", "Chọn một làn xe", "Thử lại", "Chơi lại", "Tiếp", "Tấn công!", "Cứu!", "Cô!", "Xong hết!", "Còn {n} cây", "Game kết thúc", "Kỷ lục mới!",
+      "Thẻ điểm", "Bắt đầu lại trò chơi này?", "Hủy", "Để quay · Kéo lại để hủy bỏ", "Đánh vào ngôi sao và xóa các cây kim để kiếm được vàng.", "Nhấn lên. Đánh dài hơn thì lăn nhanh hơn. Chọn đường cong bằng mũi tên. Chấm dự đoán đường đi đến đầu đầu tiên.",
+      "Tránh những cái cành. Nổi lên từ nấm.", "X thêm hai ván tiếp theo, / thêm một. Một cú đánh hay dư trong khung 10 sẽ có thêm ván.", "Chìa khóa: ← → nhắm, ↑ ↓ sức mạnh, Space để lăn. Nhấn giữ Shift với ← → cho những bước lớn hơn.",
+      "Cắm trái", "Mắc phải", "Thẳng", "Trò chơi hoàn hảo!", "Roll", "Còn bóng: {n}", "Xem kết quả", "Đóng trong 1", "Gió sớm", "Gió muộn", "Khoảng trống để lăn",
+      "Nhiều mũi tên hơn nghĩa là gió mạnh hơn. Một cơn gió mạnh sẽ khiến bóng di chuyển xa hơn. Đánh vào gió hoặc dùng một cú đánh dài hơn. Gió vẫn như cũ cho một chiếc máy bay dự bị."
+    ],
+    "tr": [
+      "Kozalak bovlingi", "Çok güzel", "10 çerçeve", "Nasıl oynanır", "Kapat", "Baştan", "Ses", "Eğri", "Mayınlara doğru kaydır", "{n}'de temiz", "Top {n}", "Rekor",
+      "Bir şerit seç", "Tekrar dene", "Tekrar oyna", "İleri", "Saldırın!", "Geri çekil!", "Bayan!", "Hepsi tamam!", "Kaldığında: {n}", "Oyun bitti", "Yeni rekor!",
+      "Puan Kartı", "Oyunu yeniden başlat?", "İptal", "Yürümeye bırak · İptal etmek için geri çek", "Yıldıza dokun ve altın kazanmak için iğneleri temizle.",
+      "Yukarı kaydır. Uzun sürtüler daha hızlı döner. Oklarla bir eğri seç. Noktalar ilk iğneye kadar olan yolu tahmin eder.", "Çürüklerden kaçının. Mantarlardan fırla.",
+      "X, iki sonraki atışı ekler, / bir atışı ekler. 10. karede bir vuruş veya rezerv bonus atışlar kazanır.", "Anahtar: ← → hedef, ↑ ↓ güç, boşluk dönmek için. Shift tuşunu şu şekilde tut ← → daha büyük adımlar için.",
+      "Sol kanat", "Sağ kanat", "Doğru", "Mükemmel oyun!", "Role", "Toplar kaldı: {n}", "Sonuçları Gör", "1'de temizle", "Erken rüzgar", "Geç rüzgar", "Boşluk",
+      "Daha fazla ok daha güçlü rüzgar demektir. Erken bir fırtına topu daha uzaklara götürür. Rüzgara doğru hedef al ya da daha uzun bir vuruş yap. Rüzgar yedek için aynı kalıyor."
+    ],
+    "id": [
+      "Boling Buah Pinus", "Aku tak tahu apa-apa", "10 frame", "Cara bermain", "Tutup", "Ulang", "Suara", "Kurva", "Seret ke arah ekor kuda", "Bersihkan di {n}",
+      "Bola {n}", "Rekor", "Pilih jalur", "Coba lagi", "Main lagi", "Lanjut", "Semuanya!", "Pengisian!", "Nona!", "Semua selesai!", "Hanya tersisa {n} botol",
+      "Ini berakhir", "Rekor baru!", "Penilaian Workshop", "Mulai ulang permainan ini?", "Batal", "Lepaskan untuk gosok · Tarik kembali untuk membatalkan",
+      "Sentuh bintang dan bersihkan pin untuk mendapatkan emas.", "Seret ke atas. Semakin lama, semakin cepat. Pilih kurva dengan panah. Titik memprediksi jalur sampai ke pin pertama.",
+      "Hindari batang. Lompat dari jamur.", "X menambahkan dua gulungan berikutnya, / menambahkan satu. Sebuah serangan atau cadangan di frame 10 mendapatkan gulungan bonus.",
+      "Kunci: ← → aim, ↑ ↓ power, Space to roll. Tahan Shift dengan ← → untuk langkah yang lebih besar.", "Kait kiri", "Kait kanan", "Tegak", "Permainan sempurna!",
+      "Daftar", "Bola tersisa: {n}", "Lihat hasil", "Kosongkan dalam 1", "Angin pagi", "Angin terlambat", "Space untuk meluncur", "Lebih banyak anak panah berarti angin yang lebih kuat. Sebuah angin awal memindahkan bola lebih jauh. Arahkan ke arah angin atau gunakan gerakan yang lebih panjang. Angin tetap sama untuk cadangan."
+    ],
+    "zh-TW": [
+      "松果保齡球", "花樣殘局", "經典十輪", "玩法", "關閉", "重來", "音效", "弧線", "朝松果劃一下", "{n} 球清檯", "第 {n} 球", "個人最佳", "選關", "再試一次", "再來一局", "下一關", "全中！", "補中！", "擦肩而過", "清檯！", "還剩 {n} 瓶",
+      "十輪結束", "新紀錄！", "計分卡", "重新開始這局？", "取消", "鬆手投球 · 拉回取消", "碰星再清檯，收集金星。", "向上劃，劃得越長，球速越快。下方箭頭選弧線，虛線預覽至首次撞瓶。", "繞開樹樁，借蘑菇反彈。", "全中 X 加後兩球，補中 / 加後一球。第十輪全中或補中可加投。",
+      "鍵盤 ← → 瞄準，↑ ↓ 調力度，空格投球。按住 Shift 再按 ← → 可快速瞄準。", "左弧", "右弧", "直線", "完美大滿貫！", "投球", "還剩 {n} 球", "檢視結算", "1 球清檯", "近段風", "遠段風", "空格投球", "落葉帶的箭頭越多，側風越強。越早遇風，球偏得越遠。可以逆風瞄準，或劃得更長。補球時風不變。"
+    ],
+    "ru": [
+      "Боулинг с шишками", "Трик-шоты", "10 кадров", "Как играть", "Закрыть", "Заново", "Звук", "Кривая", "Перейти к желудок", "Чисто в {n}", "Мяч {n}", "Рекорд",
+      "Выберите полосу движения", "Ещё раз", "Ещё раз", "Далее", "Удар!", "Спасайтесь!", "Мисс!", "Всё пройдено!", "Осталось выводов: {n}", "Игра закончена",
+      "Новый рекорд!", "Карта показателей", "Перезапустить игру?", "Отмена", "Отпуск на катание · Оттяните назад, чтобы отменить", "Нажмите звезду и очистить щитки, чтобы заработать золото.",
+      "Смахни вверх. Длинные перемещения катятся быстрее. Выберите кривую со стрелками. Точки предсказывают путь до первого вывода.", "Избегайте пней. Отскок от грибов.",
+      "X добавляет следующие два броска, / добавляет один. Захват или запас в кадре 10 приносит бонусные броски.", "Ключи: ← → цель, ↑ ↓ мощность, пространство, чтобы катить. Удерживайте Shift, нажимая ← → для больших шагов.",
+      "Левый крючок", "Правый крючок", "Прямой", "Идеальная игра!", "Ролл", "Осталось шариков: {n}", "Посмотреть результаты", "Ясно в 1", "Ранний ветер", "Поздний ветер",
+      "Пространство для катания", "Больше стрел означает сильнее ветер. Ранний порыв перемещает мяч дальше. Нацеливайтесь на ветер или используйте более длинный удар. Ветер остается тем же для запаса."
+    ],
+    "it": [
+      "Bowling di pigne", "Il resto è storia", "10 fotogrammi", "Come si gioca", "Chiudi", "Riavvia", "Audio", "Curva", "Scorri verso le ghiande", "Libero in {n}",
+      "N. {n}", "Record", "Scegli una corsia", "Riprova", "Rigioca", "Avanti", "Colpo!", "Spara!", "Signorina!", "Tutto fatto!", "Numero di immagini: {n}", "Gioco finito",
+      "Nuovo record!", "L'Ordine del Diavolo", "Riavvia questo gioco?", "Annulla", "Rilascio a rotolare · Tira indietro per annullare", "Toccare la stella e cancellare i perni per guadagnare oro.",
+      "Scorri verso l'alto. Le scorrimenti più lunghe rotolano più velocemente. Scegli una curva con le frecce. I puntini indicano il percorso fino al primo pin.",
+      "Evita i ceppi. Rimbalza sui funghi.", "X aggiunge i due tiri successivi, / aggiunge uno.Un colpo o una riserva nel fotogramma 10 guadagna tiri bonus.",
+      "Chiavi: ← → mirare, ↑ ↓ potenza, spazio per rotolare. Tenere premuto Shift con ← → per gradini più grandi.", "Gancio a sinistra", "Gancio a destra",
+      "Dritto", "Ottimo gioco!", "Rotolo", "Palline rimaste: {n}", "Visualizza i risultati", "Chiaro in 1", "Vento di mattina", "Vento tardivo", "Spazio per rotolare",
+      "Più frecce significano vento più forte. Una raffica precoce sposta la palla più lontano. Mirare verso il vento o utilizzare una striscia più lunga. Il vento rimane lo stesso per un ricambio."
+    ]
   };
   BooplandI18n.register('acorn-bowling', Object.fromEntries(Object.entries(strings).map(([lang,row])=>
     [lang,Object.fromEntries(keys.map((key,i)=>[key,row[i]]))])));

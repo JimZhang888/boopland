@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Uma barraca por árvore. Siga as pistas em 60 clareiras e no desafio diário."
+    },
+    "vi": {
+      "description": "Cặp lều với cây cối trong 60 khu rừng và một câu đố hàng ngày. Nhấn vào một gợi ý để khám phá các lựa chọn của bạn."
+    },
+    "tr": {
+      "description": "Çadırları 60 açıklıkta ağaçlarla eşleştir ve günlük bir puzzle yap. Seçeneklerinizi incelemek için bir ipucuna dokun."
+    },
+    "id": {
+      "description": "Pair tenda dengan pohon di 60 clearings dan teka-teki sehari-hari. Tekan petunjuk untuk menjelajahi pilihan Anda."
+    },
+    "zh-TW": {
+      "description": "一棵樹，一頂帳篷。圈出候選，沿行列線索解開 60 片林地，每天還有新營地。"
+    },
+    "ru": {
+      "description": "Пары палаток с деревьями в 60 полянах и ежедневной головоломке. Нажмите на подсказку, чтобы изучить свои варианты."
+    },
+    "it": {
+      "description": "Abbina le tende con gli alberi in 60 radure e un puzzle giornaliero. Tocca un indizio per esplorare le opzioni."
     }
   }
 }

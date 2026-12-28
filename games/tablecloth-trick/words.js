@@ -48,12 +48,37 @@
       'Puxe a toalha rápido em qualquer direção|Deixe toda a louça na mesa|Proteja as três camadas e as xícaras|Deixe o gato dormir e as taças em pé|Derrube só o pote de tampa vermelha|Derrube só a geleia e proteja o gato e o bolo|Toalhas · {n}|Em movimento…|Puxe o resto da toalha',
       'Caiu no chão!|O gato acordou!|O bolo desabou!|Derramou!|O pote ficou|Impecável!|Conseguiu!|{a}/{b} a salvo · {s} pts',
       'Pegue a toalha em qualquer ponto, deslize rápido e solte. Se sobrar pano, puxe de novo.|Puxar devagar arrasta a louça. Para ganhar três estrelas, puxe em linha reta pelo centro com poucos puxões e desloque a louça o mínimo possível.|Puxe na direção da tampa vermelha. Dê tempo para o pote de geleia deslizar para fora e deixe o resto no lugar.|Café da manhã|Chá de morango|Festa de taças|Truque duplo|Soneca|Doce pegadinha|Dois bolos|Antes do brinde|Ilusão tripla|Sonho de gato|Geleia em fuga|Grande final'
+    ],
+    "vi": [
+      "Kéo khăn trải bàn|Cách chơi|Thử lại|Trước|Tiếp|Chọn một bảng|Chậm|Đóng|Chơi|Tạm dừng|Tiếp tục", "Cầm lấy khăn và xoay theo bất kỳ hướng nào|Để tất cả những cái đĩa trên bàn|Giữ cả ba tầng và cốc ổn định|Để mèo ngủ và giữ ly rượu thẳng đứng|Chỉ cần kéo cái bình mứt có nắp đỏ ra thôi|Chỉ mất cái kẹo thôi. Giữ con mèo ngủ và bánh không bị hỏng.|Lớp còn lại · {n}|Đang kéo...|Kéo phần còn lại của vải ra",
+      "Qua rìa!|Con mèo tỉnh dậy rồi!|Bánh sụp đổ!|Đổ ra!|Cà chua vẫn còn đó|Không có lỗi!|Thành công!|{a}/{b} an toàn · {s} điểm", "Nắm lấy bất cứ nơi nào trên vải, quét nhanh và thả ra. Kéo lại nếu còn vải.|Đẩy chậm sẽ mang đĩa đi. Kéo thẳng qua giữa với sự biến động tối thiểu và ít kéo nhất có thể cho ba ngôi sao.|Nhắm vào nắp đỏ và để cho lọ mứt trượt ra. Để lại mọi thứ ở chỗ cũ.|Bữa sáng sớm|Thời điểm uống trà Berry|Bữa tiệc tinh thể|Trò chơi đôi|Đến giờ ngủ trưa rồi|Đây là trò đùa|Hai cái bánh|Trước khi ăn cơm|Ảo ảnh ba chiều|Giấc mơ ngọt ngào|Buổi tối chạy trốn|Tiếng gọi của bức màn"
+    ],
+    "tr": [
+      "Masa örtüsünü çek|Nasıl oynanır|Tekrar dene|Önceki|İleri|Bir masa seç|Yavaş|Kapat|Oyna|Duraklat|Devam et", "Kağıdı alıp her yöne çevir|Tüm yemek takımları masada kalsın|Üç kademeyi ve kadehleri sabit tut|Kedi uyusun ve içecekleri dik tut|Sadece kırmızı kapalı reçel kavanozu çıkar|Sadece reçel kaybedersin. Kedi uyusun, kek bozulmasin.|Tabakalar geride · {n}|Çekiliyor...|Kağıdın geri kalanını çek",
+      "Kenardan!|Kedi uyandı!|Pasta çöktü!|Döküldüler!|Reçel yerinde kaldı|Mükemmel!|Başarı!|{a}/{b} güvenli · {s} nokta", "Tülbent üzerindeki herhangi bir yere tutun, hızlıca sürükle ve bırak. Eğer bir şey kalıyorsa tekrar çek.|Yavaş çekimler, çatalları taşır. Ortadan doğrudan çek, en az sürükleyerek ve mümkün olduğunca az çekip üç yıldız için.|Kırmızı kapağa doğru hedef al ve reçel kavanozunun dışarı çıkmasına izin ver. Gerisini bırakın.|Erken kahvaltıda|Berry çay vakti|Kristal yemeği|İkili hile|Yatma vakti|Şaka yapıyorum|İki pasta|Kadeh kaldırmadan önce|Üçlü illüzyon|Tatlı rüyalar|Kaçan jam|Perde çağrısı"
+    ],
+    "id": [
+      "Tarik Taplak|Cara bermain|Coba lagi|Kembali|Lanjut|Pilih tabel|Perlahan|Tutup|Main|Jeda|Lanjutkan", "Pegang kain dan flick ke arah mana pun|Jaga semua piring di atas meja|Jaga tiga tingkat dan gelas yang stabil|Biarkan kucing tidur dan jaga minumannya tetap tegak|Seret saja toples selai bertutup merah keluar|Hanya kehilangan jamur. Biarkan kucing tidur dan kue tetap utuh.|Lapisan yang tersisa · {n}|Mengambil...|Tarik sisa kain itu",
+      "Di atas tepi!|Kucingnya bangun!|Kue runtuh!|Tercemar!|Jam tetap di tempatnya|Sempurna!|Sukses!|{a}/{b} aman · {s} poin", "Pegang di manapun di kain, selipkan dengan cepat dan lepaskan. Tarik lagi jika ada kain yang tersisa.|Tarikan lambat membawa piring bersama. Tarik lurus melalui tengah dengan drift minimal dan setidaknya sedikit menarik untuk tiga bintang.|Arahkan ke tutup merah dan biarkan jam jam waktu untuk menyentuh off. Tinggalkan semua yang lain di tempatnya.|Sarapan pagi|Teh sore strawberi|Perjamuan kristal|Trik ganda|Waktu tidur|Aku bercanda|Dua kue|Sebelum bersulang|Triple ilusi|Mimpi indah|Jam lari|Calling Curtain"
+    ],
+    "zh-TW": [
+      "抽桌布大師|怎麼玩|重來|上一桌|下一桌|選一桌|慢放|關閉|開抽|暫停|繼續", "按住桌布，朝任意方向快抽|讓杯盤都留在桌上|穩住三層蛋糕和杯子|別吵醒小貓，杯子也要站穩|只甩掉紅蓋果醬罐|只甩掉果醬，別驚醒貓或弄倒蛋糕|還剩 {n} 層|抽布中…|接著抽剩下的布", "滑出桌邊啦|小貓醒了！|蛋糕散架了！|杯子倒了！|果醬還在桌上|妙手！|成功！|穩住 {a}/{b} · {s} 分",
+      "抓住桌布任意一處，朝任意方向快速划動並鬆手。沒抽完可以接著拉。|慢拖會帶著杯盤走。沿著桌心直抽，少拐彎、少挪動餐具，用更少的次數贏三星。|有紅蓋果醬罐時，朝它那側抽，給它一點滑出桌邊的時間。其他東西要留在原處。|晨光早餐|草莓下午茶|高腳杯宴會|雙層魔術|午睡時間|果醬惡作劇|雙份甜點|碰杯之前|三層障眼法|貓的好夢|果醬潛逃|魔術師的謝幕"
+    ],
+    "ru": [
+      "Трюк со скатертью|Как играть|Ещё раз|Назад|Далее|Выберите стол|Замедленно|Закрыть|Играть|Пауза|Продолжить", "Хватайте ткань и двигайтесь в любом направлении|Держите все блюда на столе|Держите все три ряда и чашки устойчивыми|Пусть кот спит и держит напитки вертикально|Сдвиньте только красный-крышкой джем банки от|Потеряем только варенье. Держите кота спать и торт неповрежденным.|Слои оставшиеся · {n}|Вытягивание…|Вытяните остальную часть ткани",
+      "За краем!|Кот проснулся!|Торт обрушился!|Разлито!|Заварка осталась на месте|Безупречно!|Успех!|{a}/{b} сейф · {s} пункта", "Захватите любое место на ткани, быстро перетащить и отпустить. Если осталась какая-либо ткань, снова потяните.|Медленные тяги переносят посуду вдоль. Вытянуть прямо через середину с минимальным дрейфом и как можно меньше тянет, как можно для трех звезд.|Цель в сторону красной крышки и позволить время джема jar скользить. Оставить все остальное на месте.|Ранний завтрак|Чайное время|Хрустальный банкет|Двойной трюк|Катнап|Джам-призрак|Два торта|Перед тост|Тройная иллюзия|Сладкие сны|Бегущий джем|Занавес"
+    ],
+    "it": [
+      "Trucco della tovaglia|Come si gioca|Riprova|Indietro|Avanti|Scegli un tavolo|Slow motion|Chiudi|Gioca|Pausa|Riprendi", "Prendi il panno e sfioralo in qualsiasi direzione|Mantieni tutti i piatti sul tavolo|Mantenere tutti e tre i livelli e le tazze stabili|Lascia dormire il gatto e tieni le bevande in posizione verticale|Fai scorrere solo il barattolo di marmellata con coperchio rosso|Perdere solo la marmellata. Mantenere il gatto addormentato e torta intatta.|Strati rimanenti · {n}|Tirando fuori...|Tirare il resto del panno",
+      "Oltre il bordo!|Il gatto si è svegliato!|Torta collasso!|E' stato versato!|La marmellata è rimasta lì|Impeccabile!|Successo!|Cassaforte {a}/{b} · {s} minuti",
+      "Afferra qualsiasi punto del panno, scorri rapidamente e rilascia. Tirare di nuovo se rimane del panno.|Lenti tirate portano i piatti lungo. Tira dritto attraverso il centro con la minima deriva e il minor numero di tiri possibile per tre stelle.|Mirare verso il coperchio rosso e lasciare che il tempo di marmellata del vaso scivolare via. Lascia tutto il resto al suo posto.|Colazione anticipata|Tè pomeridiano alla fragola|Banchetto di cristallo|Doppio trucco|Tempo di dormire|Jam scherzo|Doppio dessert|Prima del brindisi|La tripla illusione|Dolci sogni a tutti|Marmellata di fugaci|Chiamare il sipario"
     ]
   };
   for(let i=0;i<12;i++) keys.push('name'+i);
   const drift={
     'zh-CN':'滑移 {d} cm', en:'Drift {d} cm', ja:'ずれ {d} cm', ko:'이동 {d} cm',
-    fr:'Écart {d} cm', de:'Versatz {d} cm', es:'Desvío {d} cm', 'pt-BR':'Desvio {d} cm'
+    fr:'Écart {d} cm', de:'Versatz {d} cm', es:'Desvío {d} cm', 'pt-BR':'Desvio {d} cm', "vi": "Đi {d}cm", "tr": "{d} cm sürüklenme", "id": "Pergeseran {d} cm", "zh-TW": "滑移 {d} cm", "ru": "Дрейф {d} см", "it": "Escursione {d} cm"
   };
   const savedJar={
     'zh-CN':'果酱已滑走，守住剩下的物件和小猫',en:'Jam gone! Keep the rest safe and the cat asleep.',
@@ -61,7 +86,13 @@
     fr:'Pot tombé ! Préserve le reste sans réveiller le chat.',
     de:'Glas weg! Schütze den Rest und lass die Katze schlafen.',
     es:'¡Cayó el frasco! Cuida el resto sin despertar al gato.',
-    'pt-BR':'O pote caiu! Proteja o resto sem acordar o gato.'
+    'pt-BR':'O pote caiu! Proteja o resto sem acordar o gato.',
+    "vi": "Tôi đi rồi! Giữ cho những người còn lại an toàn và mèo ngủ.",
+    "tr": "Çöpe gitti! Geri kalanını güvende tut ve kediyi uyut.",
+    "id": "Jam pergi! Jaga yang lain aman dan kucing tidur.",
+    "zh-TW": "果醬已滑走，守住剩下的物件和小貓",
+    "ru": "Засорение исчезло! Держите остальных в безопасности, а кошку спящей.",
+    "it": "Marmellata andata! Mantieni il resto al sicuro e il gatto addormentato."
   };
   const dictionary={};
   for(const [code,lines] of Object.entries(rows)) {

@@ -204,8 +204,8 @@ test('all 84 published puzzles are independently solvable and unique', async t =
     if (i) assert.ok(def.islands.length >= levels[i - 1].islands.length);
   });
 });
-test('eight complete dictionaries preserve every interpolation and static binding', () => {
-  const expected = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+test('fourteen complete dictionaries preserve every interpolation and static binding', () => {
+  const expected = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
   assert.deepEqual(Object.keys(locales).sort(), expected.sort());
   const keys = Object.keys(locales.en).sort();
   const slots = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();

@@ -130,3 +130,7 @@ button:enabled:active,a:active{transform:translateY(1px) scale(.97)}
 #levels button.done:after{content:"✓";color:#367459}
 #levels button.gold:after{content:"★";color:#ac6519}
 @media(max-width:360px){#levels button.done:after,#levels button.gold:after{right:2px;font-size:10px}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

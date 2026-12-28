@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Planeje turnos e retornos e treine a equipe. Após oito dias de revezamento, organize duas semanas de projetos ou tente o desafio diário."
+    },
+    "vi": {
+      "description": "Kế hoạch ca, huấn luyện tình nguyện viên và so sánh thời gian trở lại. Kết thúc cuộc tiếp sức tám ngày, sau đó chạy thêm hai tuần hoặc thử thách mỗi ngày."
+    },
+    "tr": {
+      "description": "Vardiya planla, gönüllüleri eğit ve dönüş saatlerini karşılaştır. Sekiz günlük relay'i bitir, sonra iki hafta daha koş ya da günlük bir zorluk dene."
+    },
+    "id": {
+      "description": "Merencanakan shift, melatih relawan dan membandingkan waktu kembali. Selesaikan relay delapan hari, lalu jalankan dua minggu lagi atau coba tantangan sehari-hari."
+    },
+    "zh-TW": {
+      "description": "搭配志願小隊，預估返程、排班育才，完成八日接力後續辦兩週街區計劃，另有每日挑戰。"
+    },
+    "ru": {
+      "description": "Планируйте смены, обучайте добровольцев и сравняйте время возвращения. Завершите восьмидневную эстафету, затем пробегите еще две недели или попробуйте ежедневный вызов."
+    },
+    "it": {
+      "description": "Pianifica i turni, forma i volontari e confronta i tempi di ritorno. Completa la staffetta di otto giorni, poi corri altre due settimane o prova una sfida giornaliera."
     }
   }
 }

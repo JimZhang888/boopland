@@ -7,6 +7,12 @@
     "fr": { "description": "Du banquet de la lune au mystère d’un mot disparu, découvrez neuf fins. Au cercle de poésie chinoise, corrigez et classez les vers." },
     "de": { "description": "Chinesische Verse beim Mondfest, ein fehlendes Zeichen und neun Ausgänge. Finde im Dichterkreis Druckfehler und ordne Verse." },
     "es": { "description": "Recita poesía china en el banquete lunar. Sigue la pista de una palabra perdida hasta nueve finales y corrige versos en el círculo poético." },
-    "pt-BR": { "description": "Leve versos chineses ao banquete da lua. Investigue uma palavra perdida, descubra nove finais e ponha versos em ordem no sarau." }
+    "pt-BR": { "description": "Leve versos chineses ao banquete da lua. Investigue uma palavra perdida, descubra nove finais e ponha versos em ordem no sarau." },
+    "vi": {"description":"Đem thơ Trung Quốc đến một bữa tiệc dưới ánh trăng. Đi tìm một từ thiếu đến chín kết thúc, sau đó sửa chữa lỗi in và sắp xếp lại các dòng trong vòng thơ."},
+    "tr": {"description":"Ay ışığında bir ziyafete Çin şiiri getir. Kayıp bir kelimeyi dokuz sonuna kadar takip et, sonra yazım hatalarını düzelt ve şiir çemberinde satırları yeniden düzenle."},
+    "id": {"description":"Bawa puisi Cina ke pesta bercahaya bulan. Melacak kata yang hilang ke sembilan akhiran, kemudian memperbaiki kesalahan cetak dan menyusun ulang baris dalam lingkaran puisi."},
+    "zh-TW": {"description":"攜唐宋詩詞赴中秋宴，和知己追查招生帖上消失的一個字。重走九種結局，來四時詩會校字、排詩、辨題。"},
+    "ru": {"description":"Принесите китайские стихи на лунный пир. Проследить недостающее слово до девяти окончаний, затем исправить ошибки и переупорядочить строки в поэтическом круге."},
+    "it": {"description":"Portare il verso cinese a una festa al chiaro di luna. Traccia una parola mancante a nove finali, poi correggi errori di battitura e riordina le righe nel cerchio della poesia."}
   }
 }

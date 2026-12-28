@@ -13,6 +13,12 @@
     "fr": {"title":"Panneaux en balade","description":"Déplace les panneaux sans les tourner. Au croisement, guide chaque animal vers son repas."},
     "de": {"title":"Wegweiserwechsel","description":"Versetze Schilder, ohne sie zu drehen. Führe jedes Tier an der Kreuzung zu seinem Futter."},
     "es": {"title":"Señales viajeras","description":"Mueve las señales sin girarlas. Guía a cada animal por el cruce hasta su comida."},
-    "pt-BR": {"title":"Placas em viagem","description":"Mova as placas sem girá-las. Guie cada animal pelo cruzamento até sua comida."}
+    "pt-BR": {"title":"Placas em viagem","description":"Mova as placas sem girá-las. Guie cada animal pelo cruzamento até sua comida."},
+    "vi": {"title":"Dời biển báo","description":"Điền các dấu hiệu mà không quay chúng. Đưa mỗi người đi qua con đường này đến chỗ ăn của họ."},
+    "tr": {"title":"Tabelaları taşı","description":"İşaretleri çevirmeden hareket ettirin. Her yolcuya geçitten kendi yemeklerine kadar yol göster."},
+    "id": {"title":"Pindah Rambu","description":"Memindahkan tanda-tanda tanpa memutar mereka. Panduan setiap pejalan kaki melalui persimpangan ke makanan mereka sendiri."},
+    "zh-TW": {"title":"路牌搬家","description":"路牌只能搬，不能轉。挪一塊牌，讓交叉路口的小動物各自找到食物。"},
+    "ru": {"title":"Переставь знаки","description":"Перемещение знаков без поворота их. Руководство каждого путешественника через пересечение к их собственной пищи."},
+    "it": {"title":"Sposta i cartelli","description":"Spostare i segni senza girarli. Guida ogni viaggiatore attraverso l'attraversamento al proprio cibo."}
   }
 }

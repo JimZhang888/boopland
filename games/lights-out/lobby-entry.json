@@ -14,6 +14,12 @@
     "fr": { "title": "Tous feux éteints", "description": "Une seule enseigne brille encore au coin de la rue. Touchez ses étoiles pour les changer toutes en croissants de lune." },
     "de": { "title": "Lichter aus", "description": "An der Straßenecke leuchtet noch ein Schild. Tippe auf die Sternlichter, bis nur noch Mondsicheln zu sehen sind." },
     "es": { "title": "Luces apagadas", "description": "Solo queda un letrero encendido en la esquina. Toca sus estrellas hasta que todas se conviertan en lunas crecientes." },
-    "pt-BR": { "title": "Luzes apagadas", "description": "Na esquina, só um letreiro continua aceso. Toque nas estrelas até que a última vire uma lua crescente." }
+    "pt-BR": { "title": "Luzes apagadas", "description": "Na esquina, só um letreiro continua aceso. Toque nas estrelas até que a última vire uma lua crescente." },
+    "vi": {"title":"Sau khi tắt đèn","description":"Đổi sao thành trăng. Kế hoạch ít chuyển động nhất trên 40 dấu hiệu, 5 quy tắc chuyển đổi và một câu đố hàng ngày."},
+    "tr": {"title":"Işıklar sönünce","description":"Yıldızları hilal haline getir. 40 işaret, 5 değişim kuralı ve günlük bir puzzle üzerinde en az hareketi planlayın."},
+    "id": {"title":"Saat Lampu Padam","description":"Berubah bintang menjadi bulan sabit. Merencanakan gerakan yang paling sedikit di 40 tanda, lima peraturan switching dan teka-teki sehari-hari."},
+    "zh-TW": {"title":"熄燈之後","description":"把星燈翻成彎月。試走五種聯動燈陣，用最少步解開四十塊招牌和每日新題。"},
+    "ru": {"title":"Когда погас свет","description":"Превратите звезды в полумесяцы. Планируйте наименьшее количество ходов по 40 знакам, пяти правилам переключения и ежедневной головоломке."},
+    "it": {"title":"A luci spente","description":"Trasforma le stelle in mezzaluna. Pianifica il minor numero di mosse attraverso 40 segni, cinque regole di commutazione e un puzzle giornaliero."}
   }
 }

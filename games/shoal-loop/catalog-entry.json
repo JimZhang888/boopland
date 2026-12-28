@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Uma só rede",
       "description": "Cerque os peixes, desvie dos caranguejos vermelhos e solte para fechar a rede."
+    },
+    "vi": {
+      "title": "Một lưới bắt hết",
+      "description": "Đoạt dây quanh một đám cá, tránh con cua và thả ra để kéo nó vào."
+    },
+    "tr": {
+      "title": "Tek ağda hepsi",
+      "description": "İpi bir balık kümesinin etrafında döndür, yengeçlerden kaç ve onu çekmek için bırak."
+    },
+    "id": {
+      "title": "Satu Jala",
+      "description": "Lipat tali di sekitar kolam, menghindari kepiting dan lepaskan untuk menariknya."
+    },
+    "zh-TW": {
+      "title": "一網打盡",
+      "description": "拖曳網繩圈住魚群，繞開紅蟹，鬆手一網收齊。"
+    },
+    "ru": {
+      "title": "Всех в одну сеть",
+      "description": "Оберните веревку вокруг дна, уклоняйтесь от крабов и отпустите, чтобы затащить ее."
+    },
+    "it": {
+      "title": "Tutti nella rete",
+      "description": "Avvolgi la corda intorno a uno scoglio, schiva i granchi e rilasciala per riportarla in acqua."
     }
   }
 }

@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Una 21 peças pelos cantos. Experimente 4 tabuleiros, 3 níveis de IA e 12 finais. Reveja cada jogada."
+    },
+    "vi": {
+      "description": "Gặp 21 mảnh ở góc. Thử 4 bảng, 3 cấp AI và 12 kết thúc, sau đó xem lại mỗi nước đi."
+    },
+    "tr": {
+      "description": "Köşelerde 21 parçayı birleştir. Dört tahta, üç yapay zeka seviyesi ve 12 son oyunu deneyin, sonra her hareketi gözden geçirin."
+    },
+    "id": {
+      "description": "Bergabung 21 bagian di sudut. Coba empat papan, tiga tingkat AI dan 12 akhir permainan, kemudian menilai setiap gerakan."
+    },
+    "zh-TW": {
+      "description": "讓 21 塊拼板只在角上相遇。挑戰四張棋盤、三檔鉛筆 AI 和 12 道殘局，逐手回看得失。"
+    },
+    "ru": {
+      "description": "Присоединитесь 21 штук в углах. Попробуйте четыре доски, три уровня искусственного интеллекта и 12 концовок, а затем пересмотрите каждый ход."
+    },
+    "it": {
+      "description": "Unire 21 pezzi agli angoli. Prova quattro tavole, tre livelli AI e 12 endgame, poi rivedere ogni mossa."
     }
   }
 }

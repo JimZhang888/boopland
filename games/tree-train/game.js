@@ -422,7 +422,8 @@
   document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
   window.addEventListener('pagehide',()=>{pause();persist();});
   window.addEventListener('pageshow',resume);
-  new ResizeObserver(paint).observe(game);
+  // Updating the canvas bitmap inside its own observer can resize the grid.
+  new ResizeObserver(() => requestAnimationFrame(paint)).observe(game);
   const saved=Number.isInteger(record.level)&&levels[record.level]?record.level:0;
   load(window.BooplandFeed?.pick(levels.length)??saved,record.commands);
 })();

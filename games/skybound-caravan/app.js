@@ -8,7 +8,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cargoFit", {
   "fr": {"find": "Essayer", "links": "Modules liés"},
   "de": {"find": "Vorschau", "links": "Verbundmodule"},
   "es": {"find": "Probar", "links": "Módulos enlazados"},
-  "pt-BR": {"find": "Testar", "links": "Módulos ligados"}
+  "pt-BR": {"find": "Testar", "links": "Módulos ligados"},
+  "vi": {"find": "Thử đi", "links": "Mô- đun liên kết"},
+  "tr": {"find": "Salıncak", "links": "Bağlantılı modüler"},
+  "id": {"find": "Coba cocok", "links": "Modul Terhubung"},
+  "zh-TW": {"find": "試擺", "links": "聯動模組"},
+  "ru": {"find": "Маятник", "links": "Связываемые модули"},
+  "it": {"find": "Prova a misurare", "links": "Moduli collegati"}
 });
 const E=SkyEngine,D=SkyData,A=SkyArt,I=BooplandI18n,KEY='skybound-caravan-v1',root=document.getElementById('app'),modalRoot=document.getElementById('modal-root');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

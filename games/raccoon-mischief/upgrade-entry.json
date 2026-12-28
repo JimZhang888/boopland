@@ -7,6 +7,12 @@
     "fr": { "description": "Échangez les enseignes, imprimez des pattes violettes et livrez des colis en bateau de papier. 30 farces dans cinq quartiers." },
     "de": { "description": "Tausche Schilder, drucke lila Pfoten und verschicke Pakete per Papierboot. Entdecke 30 Streiche in fünf Vierteln." },
     "es": { "description": "Cambia letreros, imprime huellas moradas y reparte paquetes en barco de papel. Descubre 30 bromas en cinco barrios." },
-    "pt-BR": { "description": "Troque placas, imprima pegadas roxas e envie pacotes em um barco de papel. Descubra 30 travessuras em cinco bairros." }
+    "pt-BR": { "description": "Troque placas, imprima pegadas roxas e envie pacotes em um barco de papel. Descubra 30 travessuras em cinco bairros." },
+    "vi": {"description":"Đổi biển hiệu, in dấu chân màu tím và gửi hàng bằng thuyền giấy. Khám phá 30 trò đùa trên 5 khu phố."},
+    "tr": {"description":"İmza değişimi, mor pençe izleri basımı ve paketleri kağıt tekne ile gönderme. Beş mahalleden 30 şaka keşfet."},
+    "id": {"description":"Tukar tanda, cetak tanda kaki ungu dan kirim paket dengan kapal kertas. Temukan 30 lelucon di lima lingkungan."},
+    "zh-TW": {"description":"在五個街區偷換招牌、套印紫爪印、用紙船給鄰居送包裹，寫滿30件惡作劇手記。"},
+    "ru": {"description":"Обмен знаками, печать фиолетовых следов лап и корабль пакеты на бумажной лодке. Откройте для себя 30 шуток в пяти районах."},
+    "it": {"description":"Scambia i segni, stampa i segni delle zampe viola e spedisci i pacchi con la barca di carta. Scopri 30 scherzi in cinque quartieri."}
   }
 }

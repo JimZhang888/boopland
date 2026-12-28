@@ -189,14 +189,14 @@ test('safe save round trip and damaged, oversized or incoherent records are reje
   ];
   for (const mutate of mutations) { const d = JSON.parse(E.serialize(s)); mutate(d); assert.equal(E.deserialize(JSON.stringify(d)), null); }
 });
-test('all eight languages have complete, nonempty translations and consistent placeholders', () => {
+test('all fourteen languages have complete, nonempty translations and consistent placeholders', () => {
   const keys = Object.keys(locales.en).sort();
   for (const [lang, dict] of Object.entries(locales)) {
     assert.deepEqual(Object.keys(dict).sort(), keys, lang);
     for (const key of keys) {
       assert.equal(typeof dict[key], 'string'); assert.ok(dict[key].trim(), `${lang}:${key}`);
       assert.deepEqual((dict[key].match(/\{\w+\}/g) || []).sort(), (locales.en[key].match(/\{\w+\}/g) || []).sort(), `${lang}:${key}`);
-      if (!['zh-CN', 'ja'].includes(lang)) assert.ok(!/[\u3400-\u9fff]/.test(dict[key]), `${lang}:${key} contains untranslated Chinese`);
+      if (!['zh-CN', 'zh-TW', 'ja'].includes(lang)) assert.ok(!/[\u3400-\u9fff]/.test(dict[key]), `${lang}:${key} contains untranslated Chinese`);
     }
   }
 });

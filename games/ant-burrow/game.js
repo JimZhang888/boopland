@@ -8,7 +8,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("antPlan", {
   "fr": {"stock": "Solde d’hiver", "burn": "Besoins actuels sans récolte", "rate": "Élevage max/s"},
   "de": {"stock": "Winterbilanz", "burn": "Verbrauch ohne Ernte bei gleicher Größe", "rate": "Brut max/s"},
   "es": {"stock": "Saldo invernal", "burn": "Consumo actual sin recolectar", "rate": "Cría máx/s"},
-  "pt-BR": {"stock": "Saldo de inverno", "burn": "Consumo atual sem coleta", "rate": "Criação máx/s"}
+  "pt-BR": {"stock": "Saldo de inverno", "burn": "Consumo atual sem coleta", "rate": "Criação máx/s"},
+  "vi": {"stock": "Tăng cân mùa đông", "burn": "Bảo trì ở kích thước hiện tại, không thu thập", "rate": "Tối đa"},
+  "tr": {"stock": "Kış dengeleri", "burn": "Mevcut boyutlarda bakım, toplanma yok", "rate": "Maksimum ekmek/s"},
+  "id": {"stock": "Keseimbangan musim dingin", "burn": "Pertahankan pada ukuran saat ini, tidak mengumpulkan", "rate": "Maks roti/s"},
+  "zh-TW": {"stock": "越冬差額", "burn": "預計消耗（當前蟻數，不計採集）", "rate": "育幼每秒上限"},
+  "ru": {"stock": "Зимний баланс", "burn": "Обслуживание в нынешнем размере, без сбора", "rate": "Макс хлеб/с"},
+  "it": {"stock": "Equilibrio invernale", "burn": "Manutenzione alle dimensioni attuali, nessuna raccolta", "rate": "Max pane/s"}
 });
   if(!window.BooplandI18n||typeof Colony==='undefined'||typeof Plate==='undefined')return;
   const C=Colony, P=Plate, I=BooplandI18n, t=I.t;

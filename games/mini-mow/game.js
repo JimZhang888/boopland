@@ -460,7 +460,7 @@
       events();
       for (const e of effects) { e.life -= dt; if (e.kind === 'petal') { e.x += e.vx * dt; e.y += e.vy * dt; } }
       effects = effects.filter(e => e.life > 0);
-      if (game.time > toastUntil) $('toast').hidden = true;
+    if (game.time > toastUntil && !$('toast').hidden) $('toast').hidden = true;
     }
     if(game.mode==='running' && game.time>=checkpoint)snapshot();
     sync();

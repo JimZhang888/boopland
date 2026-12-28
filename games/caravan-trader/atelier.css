@@ -339,6 +339,7 @@
   .goal-total { display:none; }
   .goal-percent { display:block; }
   .status-bar,#save { min-height:19px; font-size:11px; line-height:1.2; padding:0 2px; }
+  .status-bar #save { min-width:36px; min-height:26px; justify-content:center; }
   .market-pane,.route-pane { grid-template-columns:minmax(0,1.6fr) minmax(235px,1fr); grid-template-rows:1fr; gap:8px; }
   .market-shelf { min-height:0; gap:5px; }
   .city-copy,.city-copy:not(:lang(zh-CN)) { display:flex; gap:6px; }

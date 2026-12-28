@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Oficina de Canos",
       "description": "Gire os canos de papel para ligar cada terminal à fonte. 99 plantas em cinco tamanhos de tabuleiro."
+    },
+    "vi": {
+      "title": "Xưởng ống nước",
+      "description": "Xoay các đoạn ống để nối tâm với mọi đầu ra. Thử sức với 99 bản vẽ thuộc năm kích thước khác nhau."
+    },
+    "tr": {
+      "title": "Boru atölyesi",
+      "description": "Boruları çevirip merkezi tüm uçlara bağla. Beş farklı boyutta 99 çizim seni bekliyor."
+    },
+    "id": {
+      "title": "Bengkel Pipa",
+      "description": "Putar potongan pipa untuk menghubungkan pusat dengan semua ujung. Selesaikan 99 denah dalam lima ukuran."
+    },
+    "zh-TW": {
+      "title": "管線工坊",
+      "description": "旋轉紙上管件，接通中心與每個終端；五種尺寸、99 張圖紙等你修通。"
+    },
+    "ru": {
+      "title": "Мастерская труб",
+      "description": "Поворачивай трубы, чтобы соединить центр со всеми выходами. Почини сеть на 99 чертежах пяти разных размеров."
+    },
+    "it": {
+      "title": "Officina dei tubi",
+      "description": "Ruota i tubi per collegare il centro a tutte le uscite. Completa 99 schemi in cinque formati diversi."
     }
   },
   "cover": "./games/pipe-workshop/assets/valve-bench.webp"

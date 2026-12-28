@@ -16,7 +16,7 @@ test('isolated headless Chrome: local file, real inputs, save boundaries and res
   const artifacts = process.env.BRIDGES_ARTIFACTS || path.join(root, 'tests', 'artifacts'); fs.mkdirSync(artifacts, { recursive: true });
   const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   let socket, cdp, evaluate;
-  const errors = [], requests = [], report = { browser: '', viewports: [], languages: ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'], inputChecks: [], screenshots: [] };
+  const errors = [], requests = [], report = { browser: '', viewports: [], languages: ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'], inputChecks: [], screenshots: [] };
   try {
     const portPath = path.join(profile, 'DevToolsActivePort');
     for (let i = 0; !fs.existsSync(portPath) && i < 200; i++) await sleep(50);

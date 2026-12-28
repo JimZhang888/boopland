@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Pousada da Serra",
       "description": "Cuide de seis quartos na serra por três noites. Encontre sol da manhã, silêncio e quartos vizinhos para seus hóspedes."
+    },
+    "vi": {
+      "title": "Quán trọ sườn núi",
+      "description": "Lấp đầy sáu phòng, lắp cửa sổ và lò nướng, và thu hút khách hàng thường xuyên trước khi thuê nhà đến hạn."
+    },
+    "tr": {
+      "title": "Dağ hanı",
+      "description": "Altı oda doldur, pencere ve mutfak tak ve kira ödenmeden önce düzenli müşterileri kazan."
+    },
+    "id": {
+      "title": "Penginapan Bukit",
+      "description": "Isi enam kamar, pasang jendela langit-langit dan kompor, dan dapatkan pelanggan tetap sebelum sewa tiba."
+    },
+    "zh-TW": {
+      "title": "山間小旅館",
+      "description": "為六間客房排房，改造天窗與暖爐，留住熟客，迎接週末賬單。"
+    },
+    "ru": {
+      "title": "Горная гостиница",
+      "description": "Заполните шесть комнат, установите светильники и печи и завоевайте постоянных клиентов, прежде чем придется платить аренду."
+    },
+    "it": {
+      "title": "Locanda sul colle",
+      "description": "Riempi sei stanze, monta lucernari e stufe e conquista i clienti abituali prima che l'affitto sia dovuto."
     }
   }
 }

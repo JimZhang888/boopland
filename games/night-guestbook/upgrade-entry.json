@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Confira cinquenta relatos no livro em dez noites. Marque contradições, distribua camas e reconstrua o mapa do cais."
+    },
+    "vi": {
+      "description": "Kiểm tra 50 khách với các ghi chép cũ trong 10 đêm. Đánh dấu xung đột, phân bổ giường và sắp xếp bản đồ phà."
+    },
+    "tr": {
+      "description": "On gece boyunca elli ziyaretçiyi eski girişlerle karşılaştır. Çatışmaları işaretle, yatakları ayır ve feribot haritasını bir araya getir."
+    },
+    "id": {
+      "description": "Periksa 50 pengunjung dengan catatan lama selama 10 malam. Tandai konflik, berikan tempat tidur dan buat peta feri."
+    },
+    "zh-TW": {
+      "description": "守十夜，翻舊頁核對五十位雨客的證詞。標出矛盾、分配床位，拼回渡口的地圖。"
+    },
+    "ru": {
+      "description": "Проверьте пятьдесят посетителей по старым записям за десять ночей. Отметьте конфликты, назначите кровати и составьте карту парома."
+    },
+    "it": {
+      "description": "Controlla cinquanta visitatori contro vecchie voci in dieci notti. Segna i conflitti, assegna letti e metti insieme una mappa dei traghetti."
     }
   }
 }

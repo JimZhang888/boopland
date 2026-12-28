@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Xiangqi de papel",
       "description": "Enfrente o computador num tabuleiro de papel, pratique finais e complete três partidas."
+    },
+    "vi": {
+      "title": "Cờ tướng",
+      "description": "Thách thức máy tính trên một bảng giấy, giải quyết các trò chơi cuối và chơi một trận đấu ba ván."
+    },
+    "tr": {
+      "title": "Çin satrancı",
+      "description": "Kağıt bir tahtada bilgisayara meydan okuyun, son oyunları çözün ve üç maçlık bir maç oynayın."
+    },
+    "id": {
+      "title": "Catur Tiongkok",
+      "description": "Tantang komputer di papan kertas, selesaikan akhir permainan dan mainkan pertandingan tiga permainan."
+    },
+    "zh-TW": {
+      "title": "紙上象棋",
+      "description": "在紙紋棋盤上與電腦過招，練習殘局，完成三局挑戰。"
+    },
+    "ru": {
+      "title": "Китайские шахматы",
+      "description": "Вызов компьютера на бумажной доске, решить концовки и играть матч три игры."
+    },
+    "it": {
+      "title": "Scacchi cinesi",
+      "description": "Sfida il computer su una tavola di carta, risolvi gli endgame e gioca una partita a tre partite."
     }
   },
   "cover": "./games/xiangqi/cover-art-v2.webp"

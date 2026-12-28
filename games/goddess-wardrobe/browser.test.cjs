@@ -51,7 +51,14 @@ async function check(browser){
       document.querySelector('[data-group='+g+']').click();
       for(const k of slots){
         document.querySelector('[data-slot='+k+']').click();
-        await Promise.all([...document.querySelectorAll('#items img')].map(im=>im.decode()));
+        await Promise.all([...document.querySelectorAll('#items img')].map(async im=>{
+          // Scene cards are populated asynchronously, including on file://.
+          if(im.hasAttribute('data-scene')){
+            const src=await Studio.sceneSource(Number(im.dataset.scene));
+            if(im.src!==src)throw Error('Missing scene preview '+im.dataset.scene);
+          }
+          await im.decode();
+        }));
         for(const btn of document.querySelectorAll('[data-item]')){
           btn.click();
           if(btn.getAttribute('aria-pressed')!=='true'&& !Studio.optional.includes(k))throw Error(k+btn.dataset.item);
@@ -126,7 +133,7 @@ async function check(browser){
   await p.waitForFunction(()=>document.documentElement.lang==='ja');
   assert.equal((await state()).flowers,2);await other.close();
   const card='a.game-card[href*="goddess-wardrobe"]';
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
     await p.goto(home+'games.html?lang='+lang);
     const name=await p.evaluate(l=>{const game=GAME_LIST.find(g=>g.path.includes('goddess-wardrobe'));return(game.locales[l]||game).title},lang);
     await p.fill('#search',name);await p.waitForSelector(card);

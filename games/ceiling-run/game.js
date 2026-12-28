@@ -139,7 +139,8 @@
     else {
       const percent=clamp(run.x/run.level.end)*100;
       $('track').firstChild.style.width=percent+'%';
-      $('track').setAttribute('aria-valuenow',Math.floor(percent));
+      const value=String(Math.floor(percent));
+      if($('track').getAttribute('aria-valuenow')!==value) $('track').setAttribute('aria-valuenow',value);
     }
     const active=state==='running';
     const cue=$('cue');

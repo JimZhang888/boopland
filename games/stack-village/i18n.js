@@ -75,7 +75,203 @@
     ],
     quests:['Coletar 2 madeiras e 2 pedras','Construir uma bancada','Criar uma horta','Derrotar o primeiro inimigo','Construir uma cabana','Construir um forno','Treinar um guarda','Fundir 2 ferros','Explorar três vezes','Construir paliçada ou torre','Polir uma lente','Restaurar o farol e defender o vale'],
     chapters:['Um lugar junto ao rio','A forma da madeira','A promessa das sementes','Uma visita da floresta','Uma luz na janela','Fogo e pão','A vigia noturna','Estrelas na pedra','Caminhos às colinas','Abrigo do vento','Reunindo a luz','O amanhecer do vale']
-  }};
+  },
+  "vi": {
+      "cards": "Người dân làng|Cảnh sát|Người đi bộ|Đầm lầy|Rừng|Đá|Sông|Đổ nát|Hang động|Xuyên|Cá|Bánh mì|Nấu canh|Hạt giống|Sợi|Gỗ|Đá|Đất sét|Giờ|Thư mục|Thuốc lá|Crystal|Hạt|Bột|Than đá|Sắt|Bảng|Gạch|Sợi dây|Đạn|Cúi xuống|Băng gạc|Độ sáng|Bàn làm việc|Vườn|Nhà máy|Lò nướng|Đổ bột|Nhà bếp|Cột gỗ|Tường Viễn|Đèn tín hiệu|Sói|Kẻ săn mồi|Mistletoe",
+      "recipes": "Đường|Lấy gỗ đi|Đá khai thác|Cá|Tìm kiếm tàn tích|Mỏ hang động|Bản đồ|Xây dựng bàn làm việc|Xẻ ván|Đoạt dây|Vườn cây|Trồng lúa|Xây nhà máy|Bột mì nghiền|Xây lò nướng|Bánh mì nướng|Nấu canh|Gạch lửa|Làm than củi|Xây nhà máy nung|Sắt nóng chảy|Xây nhà nghỉ|Chào mừng người dân|Làm cây giáo|Bảo vệ tàu|Cúi đầu xuống|Đường sắt|Xây một cái cột chắn|Xây tháp canh|Làm băng gạc|Hồi phục|Độ sáng|Trả lại tín hiệu",
+      "ui": [
+        "Làng thẻ bài", "Một cuốn sổ bên bờ sông", "Ngày {n}", "Chơi tự do · Ngày {n}", "Người {n}/{cap}", "Thực phẩm {n}/{need}", "Tạm dừng", "Tiếp tục", "Công thức",
+        "Cách chơi", "Menu", "Lưu", "Cứu được. Để lại trang tạm dừng chơi.", "Không có bộ nhớ lưu trữ. Anh vẫn có thể chơi tiếp.", "Chơi lại", "Bắt đầu lại với cùng một hạt giống và thay thế mục lưu này.",
+        "Bắt đầu lại", "Đóng", "Vào thung lũng", "Tiếp tục lưu", "Đã chọn: {name}", "Chọn một lá bài, rồi một đống khác.", "Những lá bài này không phù hợp với công thức. Kiểm tra sách công thức.",
+        "Những thẻ này có tác dụng. Hãy hủy công việc của họ trước.", "Câu chuyện này đã kết thúc.", "Tấm thẻ đó không còn ở đây nữa.", "Chọn nó lại để xóa sự chọn.",
+        "Khoảng trống rỗng", "Chia một", "Hủy công việc", "Lặp lại", "Lặp lại: bật", "Lặp lại: tắt", "{name} · {n}s", "Trận chiến", "Tấn công trong {n} giây",
+        "Bảng {n}/{total}", "Trước", "Tiếp", "Kế hoạch của ngư lôi", "Đến cuối ngày 12: một tín hiệu, ít nhất 3 người, và không có kẻ thù.", "Hôm nay: {name}",
+        "Hoàn tất", "Đang tiến hành", "Xây một thung lũng, từng lá bài một", "Kéo một lá bài lên một lá bài khác, hoặc chọn nó và nhấn vào mục tiêu. Người ta làm việc khi xếp chồng lên nhau trên một khu rừng, đồng cỏ, mỏ đá hay sông.",
+        "Xếp vật liệu trước và thêm người cuối cùng. Công việc hoàn thành tiêu thụ vật liệu và trả lại người và cơ sở. Tất cả 33 công thức đều có trong cuốn sách.",
+        "Một ngày có 120 giây. Mỗi người ăn 2 bữa ăn vào ban đêm, hoặc 3 bữa vào ngày 5 và 9. Một sự thiếu hụt sẽ làm tổn thương mọi người; một bữa ăn đầy đủ sẽ phục hồi 1 sức khỏe.",
+        "Kẻ thù đến vào ngày 4, 7, 10 và 12. Tập hợp đến 3 người trên một kẻ thù để chiến đấu. Làm những cây giáo để huấn luyện lính gác và khôi phục ngọn hải đăng vào ngày 12.",
+        "Bạn có thể sắp xếp các lá bài khi tạm dừng. Lật trang bàn với một lá bài đã chọn, sau đó nhấn mục tiêu của nó.", "Vật liệu được tiêu thụ; người và cơ sở được giữ lại. Điền người cuối cùng.",
+        "Dùng trong: {names}", "Cần thiết", "Sản xuất", "Giữ", "Sử dụng", "{n} giây", "Bất kỳ ai", "Sức khỏe {hp}/{max} · Tấn công {atk}", "Thực phẩm +{n}", "{n} lá bài trong đống này",
+        "Đêm {n}", "Ăn {eaten} thức ăn; cần {need}. Người của Fed hồi phục 1 sức khỏe.", "Thiếu {n} thức ăn. Mọi người đều mất {damage} sức khỏe.", "Đã hoàn thành công việc hàng ngày",
+        "Công việc hàng ngày chưa hoàn thành. Câu chuyện của anh tiếp tục.", "Phần thưởng: {items}", "Bắt đầu ngày mai", "Ánh sáng trở lại thung lũng", "Đèn báo lại sáng lên. At least three people have survived all twelve days together.",
+        "Trang này sắp kết thúc", "Không ai sống sót trong thung lũng.", "The twelfth night arrived before the beacon was ready.", "Đèn tín hiệu cần ít nhất ba người để chăm sóc.",
+        "Kẻ thù vẫn còn ở lại vào cuối ngày thứ.", "Tiếp tục chơi tự do", "Tiếp tục xây dựng. Kẻ thù quay lại mỗi ba ngày.", "Thư mục đã bị hư hại, một thung lũng mới đã được tạo ra an toàn.",
+        "Hạt giống {n}", "Đổ người lên kẻ thù. Tới 3; lính gác và lính canh đánh trước.", "Nhấn vào một đống bài khác để kết hợp, hoặc chia bài đã chọn.",
+        "Việc thu thập có thể lặp lại. Hủy bỏ một công việc sẽ trả lại tất cả các tài liệu.", "Không có", "Báo Valley", "Kiểm tra lá bài", "Đêm lạnh: 3 món ăn cho mỗi người",
+        "Ba người đi bộ đến thung lũng.", "Hoàn thành: {recipe}", "Một hang động và một tinh thể đã được tìm thấy trong tàn tích.", "Cuộc thám hiểm đã thu hút một con sói!",
+        "Bị đánh bại: {type}.", "Một chiếc {type} tấn công ngôi làng!", "Làng ăn {amount} món ăn.", "Làng thiếu {amount} thực phẩm.", "{count} kẻ thù đã tiến vào thung lũng.",
+        "Không có giường dự phòng. Xây một ngôi nhà, rồi xếp lại các lá bài.", "Người · Làm việc và chiến đấu. Cần ăn mỗi tối.", "Địa điểm · Đặt một người ở đây để tập hợp hoặc khám phá.",
+        "Thức ăn · Thức ăn trong đống trống được ăn tự động vào ban đêm.", "Vật liệu · Xếp theo công thức. Chỉ tiêu thụ khi hoàn thành.", "Công cụ · Dùng cho huấn luyện, chữa bệnh hay kế hoạch của đèn hiệu.",
+        "Cơ sở · Giữ sau khi chế tạo. Căn nhà thêm 2 giường (tối đa 9 người). Một hàng rào chặn 1 hư hại; tháp thêm 1 đội tấn công mỗi (tối đa là 2).",
+        "Kẻ thù · Tấn công mỗi 10 giây sau khi đếm ngược. Đưa người tới đây để chiến đấu."
+      ],
+      "quests": [
+        "Lấy 2 cây gỗ và 2 đá", "Xây dựng một bàn làm việc", "Trồng vườn", "Đánh bại kẻ thù đầu tiên", "Xây một cái nhà", "Xây một lò nướng", "Học một người bảo vệ",
+        "Đóng băng 2 sắt", "Tìm hiểu ba lần", "Xây một hàng rào hay tháp", "Đánh bóng một thấu kính", "Đưa lại đèn hiệu và bảo vệ thung lũng"
+      ],
+      "chapters": ["Một nơi bên sông","Hình dạng của gỗ","Một lời hứa về hạt giống","Một người đến thăm rừng","Một ánh sáng trong cửa sổ","♪ Nhiệt độ và bánh mì ♪","Đêm quay","Sao trong đá","Đường đến ngọn núi xa xôi","♪ Sống yên khỏi gió ♪","Tập hợp ánh sáng","Buổi sáng trong thung lũng"]
+    },
+  "tr": {
+      "cards": "Köylü|Muhafız|Yolcu|Çayır|Orman|Çukur|Nehir|Hasar görmüş|Mağara|Meyveler|Balık|Ekmek|Yemek|Tohum|Fiber|Ahşap|Taş|Kil|Saatler|Dizin|Bitkiler|Kristal|Tarım|Un|Kömür|Demir|Ahşap|Tuğlalar|İp|Hıristiyan|Sağ ol|Bandaj|Büyükleyici|İş masası|Bahçe|Değirmen|Fırın|Erit|Çiftlik|Ahşap çit|Gözlem kulesi|Beacon|Kurt|Hırsız|Sis",
+      "recipes": "Topla|Odun topla|Taş ocağı|Balık|Harabeler arayın|Mağarayı minet et|Harita gezisi|İş masası inşa et|Tavanları kesti|İpleri döndür|Bitki bahçesi|Tahıl yetiştirirler|Değirmen inşa et|Unları ez|Fırın yap|Ekmek pişir|Biberli pilav yap|Ateşli tuğlalar|Kömür yap|Ergime tesisi inşa et|Demir eritin|Kulübe inşa et|Hoş geldin köylüler|Oyundaki mızrağı yap|Tren muhafızı|Selam ver|Tren korucusu|Palisades inşa et|Gözlem kulesini inşa et|Bağlama yap|İyileştir|Polonya lensi|Beacon'u geri yükle",
+      "ui": [
+        "Kart köyü", "Nehir kenarındaki bir defter", "{n}. gün", "Serbest oyun · {n}. gün", "İnsanlar {n}/{cap}", "Yemek {n}/{need}", "Duraklat", "Devam et",
+        "Tarifler", "Nasıl oynanır", "Menü", "Kaydet", "Kurtarıldı. Sayfayı bırakmak oyuna ara verir.", "Depolama mevcut değil. Hâlâ oynayabilirsin.", "Baştan",
+        "Aynı tohum ile yeniden başla ve bu kaydedilen ile değiştir.", "Baştan başla", "Kapat", "Vadiye gir", "Kaydetmeye devam et", "Seçilmiş: {name}", "Bir kart seçin, sonra başka bir yığın.",
+        "Bu kartların hiçbiri bir tarife uymuyor. Tarif kitabına bak.", "Bu kartların işe yaradığını gördüm. Önce işten at.", "Bu hikaye bitti.", "O kart artık burada değil.",
+        "Seçimi silmek için tekrar seç.", "Boş alan", "Bir parçala", "İşi iptal et", "Tekrarla", "Tekrarla", "Tekrarla: kapalı", "{name} · {n}s", "Savaş", "{n} saniye içinde baskın",
+        "Sayfa {n}/{total}", "Önceki", "İleri", "Beacon planı", "12. günün sonunda bir sinyal, en az 3 kişi ve düşman yok.", "Bugün: {name}", "Tamam", "Çalışmakta",
+        "Bir vadi inşa et, kart başına bir kart", "Bir kartı diğerine çekin, ya da seçip hedefe dokun. İnsanlar orman, çayır, maden veya nehir üzerinde yığılmış halde çalışırlar.",
+        "Önce malzemeleri yığın ve son olarak bir kişi ekle. Bitirilmiş işler malzeme tüketir ve insanlar ve tesisleri geri getirir. 33 tarifin hepsi kitapta yer alıyor.",
+        "Bir gün 120 saniyedir. Her kişi gece 2 yemek yiyor, 5 ve 9. gün 3 yemek. Eksiklik herkesi etkiler. Tam bir yemek 1 sağlık geri kazanır.", "Düşmanlar 4, 7, 10 ve 12. günlerde gelir. Düşmanla savaşmak için 3 kişiye kadar yığın. Muhafızları eğitmek için mızrak yap ve 12. güne kadar ışığı yeniden kur.",
+        "Durdurulduğunda kartları düzenleyebilirsiniz. Seçilmiş bir kartla masa sayfalarını çevir, sonra hedefine dokun.", "Malzemeler tüketilmekte, insanlar ve tesisler korunmaktadır. Son kişiyi ekle.",
+        "NGC {names}", "İhtiyaçlar", "Üretir", "Sakla", "Tüket", "{n} saniye", "Herhangi bir kişi", "Sağlık {hp}/{max} · Saldırı {atk}", "Yemek +{n}", "Bu yığında {n} kart var",
+        "Gece {n}", "{eaten} yiyecek yedim, {need} yemek lazım. Fed insanlar 1 sağlık geri kazanır.", "{n} yiyecek eksik. Herkes {damage} sağlık kaybeder.",
+        "Günlük görev tamamlandı", "Günlük görev bitmedi. Hikayen devam ediyor.", "Ödül: {items}", "Yarın başla", "Vadiye ışık döndü", "Bayrak tekrar parlıyor. At least three people have survived all twelve days together.",
+        "Bu sayfa son buluyor", "Vadide hiç kimse kurtulamadı.", "On ikinci gece, ışık hazır olmadan geldi.", "Bu işaretçiye bakmak için en az üç kişiye ihtiyacı var.",
+        "Enemies still remain at the end of the twelfth day.", "Özgür oyunda devam et", "İnşa etmeye devam et. Düşmanlar her üç günde bir geri dönüyor.",
+        "Savunma hasar gördü ve yeni bir vadi güvenli bir şekilde oluşturuldu.", "Tohum {n}", "İnsanları düşmana doğru yığ. Üç kişiye kadar. Muhafız ve Rangerler ilk vuruşu alıyor.",
+        "Seçilmiş kartı birleştirmek veya bölmek için başka bir yığına dokunun.", "Toplama işleri tekrarlanabilir. Bir işi iptal etmenin sonucunda tüm malzemeler geri döner.",
+        "Hiçbiri", "Valley gazetesi", "Kartları incele", "Soğuk gece: kişi başına 3 yemek", "Üç yolcu vadiye ulaşmıştı.", "Bitti: {recipe}", "Bir mağara ve kristal harabelerde bulundu.",
+        "Sefer bir kurt çekti!", "{type}'de yenilmiştir.", "{type} köye saldırdı!", "Köy {amount} yiyecek yiyor.", "Köyde {amount} yiyecek eksikti.", "{count} düşman vadiye girdi.",
+        "Yedek yatak yok. Bir kulübe inşa et, sonra kartları tekrar yığ.", "İnsanlar · Çalışıyor ve dövüşüyor. Her gece yemek yemek zorunda.", "Yer · Toplanacak veya keşfedilecek bir kişiyi buraya yığ.",
+        "Yemek · İşlemeyen yığınlardaki yiyecekler gece otomatik olarak yenilir.", "Malzeme · Bir reçeteye göre yığ. Sadece tamamlandığında tüketilir.",
+        "Araç · Eğitim, iyileştirme veya beacon planı için kullanılıyor.", "Tesis · Yaptıktan sonra saklanır. Çiftlikler 2 yatak ekler (en fazla 9 kişi). Bir palisâd 1 zararı engeller; kuleler her biri 1 takım saldırısı ekler (en çok 2).",
+        "Düşman · Geri sayımına göre her 10 saniyede bir saldırır. İnsanları burada dövüşmek için topla."
+      ],
+      "quests": ["2 tahta ve 2 taş topla","Bir çalışma masası inşa et","Bir bahçe dik","İlk düşmanı yen","Bir ev inşa et","Fırın yap","Bir muhafız eğit","2 demir erit","Üç kez keşfedin","Bir duvar ya da kule inşa et","Bir mercek parlat","Fenerleri yeniden kur ve vadiyi savun"],
+      "chapters": ["Nehir kenarında bir yer","Ahşap şekli","Tohum sözleşmesi","Orman ziyaretçisi","Penceredeki ışık","Sıcaklık ve ekmek","Gece nöbeti","Taş içindeki yıldızlar","Uzak tepelere yolları","Rüzgardan sığınak","Işıkları toplayın","Vadide şafak"]
+    },
+  "id": {
+      "cards": "Desain|Iron Armor|Wanderer|Meadow|Hutan|Batubara|Sungai|Rack|Gua|Berry|Ikan|Roti|Sup|Benih|Serat|Kayu|Batu|Clay|Jam|Folder|Herbal|Kristal|Buah|Tepung|Arang|Besi|Papan kayu|Batu bata|Tali|Tombak|Busur|Bandage|Lensa|Desktop|Green Land|Mills|Oven|Mencair|Rumah asap|Kayu|Menara pengamatan|Beacon|Serigala|Predator|Kabut",
+      "recipes": "Akuisisi|Kumpulkan kayu|Batu tambang|Ikan|Cari reruntuhan|Mines gua|Ekspedisi peta|Bangun workbench|Memotong papan|Tantangan tali|Kebun tanaman|Tumbuhkan biji|Bangun pabrik|Grind tepung|Bangun oven|Bakar roti|Masak sup|Batu bata api|Buat arang|Bangun smelter|Leleh besi|Bangun rumah|Selamat datang, desawan|Buat tombak|Pengawal kereta|Berlututlah|Melatih pejalan kaki|Bangun palisade|Bangun menara pengawas|Buatkan perban|Sembuh|Lensa Polandia|Pulihkan beacon",
+      "ui": [
+        "Desa Kartu", "Sebuah buku catatan di tepi sungai", "Hari {n}", "Main bebas · Hari {n}", "Orang {n}/{cap}", "Makanan {n}/{need}", "Jeda", "Lanjutkan",
+        "Resep", "Cara bermain", "Menu", "Simpan", "Diselamatkan. Tinggalkan halaman pause bermain.", "Penyimpanan tidak tersedia. Kau masih bisa terus bermain.",
+        "Ulang", "Mulai ulang dengan seed yang sama dan ganti simpan ini.", "Mulai lagi", "Tutup", "Masuklah ke lembah", "Lanjutkan menyimpan", "Dipilih: {name}",
+        "Pilih kartu, lalu tumpukan lain.", "Kartu-kartu ini tidak cocok dengan resep. Periksa buku resep.", "Kartu ini bekerja. Batalkan pekerjaan mereka dulu.",
+        "Cerita ini berakhir.", "Kartu itu tidak lagi ada di sini.", "Pilih lagi untuk menghapus pemilihan.", "Ruang kosong", "Bagi satu", "Batalkan pekerjaan",
+        "Ulangi", "Ulangi: diaktifkan", "Ulangi: off", "{name} · {n}s", "Pertempuran", "Raid dalam {n} detik", "Tabel {n}/{total}", "Kembali", "Lanjut", "Rencana beacon",
+        "Pada akhir hari ke-12: satu beacon, setidaknya 3 orang, dan tidak ada musuh.", "Hari ini: {name}", "Selesai", "Dalam proses", "Bangun sebuah lembah, satu kartu per kalinya",
+        "Seret satu kartu ke kartu lain, atau pilih dan tekan target. Orang-orang bekerja ketika ditumpuk di hutan, padang rumput, tambang atau sungai.",
+        "Tumpukan bahan-bahan pertama dan tambahkan orang terakhir. Pekerjaan yang selesai menghabiskan bahan dan mengembalikan orang dan fasilitas. Semua 33 resep ada di buku.",
+        "Sehari berdurasi 120 detik. Setiap orang makan 2 makanan di malam hari, atau 3 di hari 5 dan 9. kekurangan menyerang semua orang; satu makanan penuh mengembalikan 1 kesehatan.",
+        "Musuh tiba pada hari ke-4, 7, 10 dan 12. Tumpukan hingga 3 orang pada musuh untuk bertarung. Buat tombak untuk melatih penjaga dan memulihkan beacon pada hari ke-12.",
+        "Anda dapat mengatur kartu saat dihentikan. Putar halaman tabel dengan kartu yang dipilih, lalu tekan targetnya.", "Material dikonsumsi; orang dan fasilitas dipelihara. Tambahkan orang terakhir.",
+        "Digunakan dalam: {names}", "Kebutuhan", "Membuat", "Simpan", "Konsumsi", "{n} detik", "Siapapun", "Kesehatan {hp}/{max} · Serangan {atk}", "Makanan +{n}",
+        "{n} kartu di tumpukan ini", "Malam {n}", "Makan {eaten} makanan; membutuhkan {need}. Orang-orang Fed mendapatkan 1 kesehatan.", "Kurang {n} makanan. Semua orang kehilangan {damage} kesehatan.",
+        "Tugas harian selesai", "Tugas harian belum selesai. Ceritamu terus berlanjut.", "Hadiah: {items}", "Mulai besok", "Cahaya kembali ke lembah", "Beacon bersinar lagi. Setidaknya tiga orang telah selamat dari dua belas hari bersama-sama.",
+        "Halaman ini akan berakhir", "Tak ada orang yang selamat di lembah itu.", "The twelfth night arrived before the beacon was ready.", "Beacon membutuhkan setidaknya tiga orang untuk merawatnya.",
+        "Musuh masih tetap ada di akhir hari ke.", "Teruskan dalam permainan bebas", "Terus membangun. Musuh kembali setiap tiga hari.", "Penyelamatan rusak, sebuah lembah baru diciptakan dengan aman.",
+        "Benih {n}", "Tumpukan orang pada musuh. Hingga tiga; penjaga dan Rangers mengambil hits pertama.", "Tap tumpukan lain untuk menggabungkan, atau memisahkan kartu yang dipilih.",
+        "Pekerjaan mengumpulkan bisa berulang. Membatalkan pekerjaan mengembalikan semua bahannya.", "Tidak ada", "Jurnal Valley", "Periksa kartu", "Malam dingin: 3 makanan per orang",
+        "Tiga orang penjelajah mencapai lembah.", "Selesai: {recipe}", "Gua dan kristal ditemukan di reruntuhan.", "Ekspedisi menarik serigala!", "Terkalahkan: {type}.",
+        "Sebuah {type} menyerang desa!", "Desa makan {amount} makanan.", "Desa ini kekurangan {amount} makanan.", "{count} musuh memasuki lembah.", "Tidak ada tempat tidur tambahan. Bangun rumah, lalu tumpukan kartunya.",
+        "Orang · Bekerja dan bertarung. Memerlukan makanan setiap malam.", "Tempat · Tumpukan orang di sini untuk berkumpul atau menjelajahi.", "Makanan · Makanan di tumpukan kosong dimakan secara otomatis di malam hari.",
+        "Material · Tumpukan sesuai resep. Hanya dikonsumsi saat selesai.", "Alat · Digunakan untuk latihan, penyembuhan atau rencana beacon.", "Fasilitas · Dijaga setelah diciptakan. Cottages menambahkan 2 tempat tidur (9 orang maksimum). A palisade blocks 1 damage; tower adds 1 team attack each (maximum 2).",
+        "Musuh · Serangan setiap 10 detik setelah menghitung mundur. Tumpukan orang-orang di sini untuk bertarung."
+      ],
+      "quests": ["Kumpulkan 2 kayu dan 2 batu","Bangun workbench","Tanamlah kebun","Kalahkan musuh pertama","Bangun rumah","Buat oven","Latihan penjaga","Lelehkan 2 besi","Jelajahi tiga kali","Bangun pagar atau menara","Memperbaiki lensa","Memulihkan beacon dan mempertahankan lembah"],
+      "chapters": [
+        "Tempat di tepi sungai", "Bentuk kayu", "Sebuah janji dari benih", "Seorang pengunjung hutan", "Sebuah cahaya di jendela", "Kehangatan dan roti", "Pengawal malam",
+        "Bintang di dalam batu", "Jalan ke bukit-bukit jauh", "Tempat berlindung dari angin", "Mengumpulkan cahaya", "Fajar di lembah"
+      ]
+    },
+  "zh-TW": {
+      "cards": "居民|守衛|遊俠|草甸|林地|採石場|河流|遺蹟|礦洞|漿果|鮮魚|麵包|燉湯|種子|纖維|木材|石料|黏土|礦石|地圖|草藥|水晶|穀物|麵粉|木炭|鐵錠|木板|磚塊|繩索|長矛|弓|繃帶|透鏡|工作臺|菜園|磨坊|烤爐|熔爐|小屋|木柵|瞭望塔|信標|野狼|掠奪者|霧影",
+      "recipes": "採集|伐木|採石|捕魚|探查遺蹟|深入礦洞|地圖遠征|製作工作臺|鋸制木板|編繩|開墾菜園|種植|建造磨坊|磨粉|砌烤爐|烤麵包|燉湯|燒磚|燒炭|建造熔爐|冶鐵|搭建小屋|迎接新居民|製作長矛|訓練守衛|製作弓|訓練遊俠|搭建木柵|建造瞭望塔|製作繃帶|包紮|打磨透鏡|修復信標",
+      "ui": [
+        "卡片聚落", "河谷手記", "第 {n} 天", "自由 · 第 {n} 天", "人口 {n}/{cap}", "口糧 {n}/{need}", "暫停", "繼續", "配方簿", "玩法", "選單", "儲存", "已儲存；離開時會自動暫停。", "瀏覽器不允許儲存；本局仍可繼續。", "重開", "使用相同種子重新開始，覆蓋當前進度。",
+        "重新開始", "關閉", "走進河谷", "繼續存檔", "已選：{name}", "點選卡片，再點另一疊卡。", "這些卡片不能組成配方。開啟配方簿看看。", "勞動中的卡片已被佔用；先取消勞動。", "本局已結束。", "卡片已不在這裡。", "再次點選可取消選擇。", "空位", "拆出一張", "取消勞動",
+        "迴圈", "迴圈：開", "迴圈：關", "{name} · {n}秒", "交戰", "{n}秒後襲擊", "卡桌 {n}/{total}", "上一頁", "下一頁", "信標計劃", "第 12 天結束前：信標 ×1、人口 ≥3、清除所有敵人。", "今日：{name}", "已完成", "進行中",
+        "一張一張，搭起河谷", "拖曳一張卡到另一張上，或先點選，再點目標。人物疊到林地、草甸、採石場和河流就會勞動。", "先疊材料，最後放人物。配方完成後會消耗材料，人物和設施回到卡桌。配方簿列出全部 33 個配方。", "每一天為 120 秒。夜晚每人吃 2 點口糧，第 5、9 天吃 3 點。不足的口糧會傷害所有居民；吃飽恢復 1 點體力。",
+        "第 4、7、10、12 天有敵襲。把人物疊到敵人上交戰，可加入最多 3 人。先做長矛訓練守衛；第 12 天前修覆信標。", "暫停時也能安排卡片。卡桌可翻頁；選中卡片後翻頁，再點目標。", "材料標為消耗，人物與設施標為保留。請先疊材料，最後放人物。", "用途：{names}", "需要",
+        "產出", "保留", "消耗", "{n} 秒", "任意人物", "體力 {hp}/{max} · 攻擊 {atk}", "口糧 +{n}", "這一疊有 {n} 張", "第 {n} 夜", "消耗 {eaten} 點口糧，需求 {need}。吃飽的人恢復 1 點體力。", "缺少 {n} 點口糧，所有居民失去 {damage} 點體力。",
+        "今日目標達成", "今日目標未達成；仍可繼續。", "獎勵：{items}", "迎接明天", "河谷亮起來了", "信標重新照亮山谷。你帶著至少三位居民守過了十二天。", "這一頁暫時結束", "聚落裡已經沒有幸存的人物。", "第十二夜到來，信標尚未修好。", "信標需要至少三位居民守護。", "第十二夜仍有敵人留在河谷。",
+        "繼續自由模式", "繼續建設；每三天還會迎來敵襲。", "存檔損壞，已安全建立新聚落。", "種子 {n}", "拖疊人物到敵人上。最多三人；守衛和遊俠優先承傷。", "點另一疊卡進行組合，或拆出選中的卡。", "採集任務可以迴圈；取消勞動會完整退回材料。", "無", "河谷記錄", "檢視卡片",
+        "寒夜：每人需 3 點口糧", "三位旅人到達河谷。", "完成：{recipe}", "在遺蹟中發現了礦洞與水晶。", "遠征引來了野狼！", "擊退了{type}。", "{type}襲擊了聚落！", "夜晚消耗 {amount} 點口糧。", "夜晚缺少 {amount} 點口糧。", "有 {count} 個敵人進入河谷。",
+        "小屋床位不足；建造小屋後重新疊卡。", "人物 · 可勞動和戰鬥，夜晚需要口糧。", "地點 · 疊上人物即可採集或探索。", "食物 · 空閒卡疊的食物會在夜晚自動結算。", "材料 · 按配方疊放；完成時才會消耗。", "工具 · 用於訓練、治療或信標計劃。", "設施 · 生產時保留。小屋增加 2 個床位（最多 9 人）；木柵減傷 1，瞭望塔增加隊伍攻擊 1（最多 2）。",
+        "敵人 · 倒計時結束後每 10 秒攻擊一次；疊上人物迎戰。"
+      ],
+      "quests": ["採集 2 木材和 2 石料","製作工作臺","開墾菜園","擊退第一個敵人","搭建小屋","砌好烤爐","訓練一位守衛","冶煉 2 鐵錠","探索三次","建造木柵或瞭望塔","打磨透鏡","修復信標並守住河谷"],
+      "chapters": ["落腳河岸","木頭的形狀","種子的約定","林間來客","一盞窗燈","爐火與面香","守夜的人","岩石裡的星光","遠山的路徑","把風擋在外面","聚攏微光","河谷的黎明"]
+    },
+  "ru": {
+      "cards": "Деревенский житель|Гарда|Рейнджер|Луг|Лес|Карьер|Река|Руины|Пещера|Ягоды|Рыба|Хлеб|Тушение|Семена|Волокно|Древесина|Камень|Клей|Часа|Карта|Травы|Кристалл|Зерно|Мука|Уголь|Железо|Планки|Кирпичи|Верёвка|Копье|Бок|Бинт|Линза|Верстак|Сад|Мельница|Печь|Плавильная печь|Коттедж|Палисада|Сторожевой мост|Маяк|Волк|Рейдер|Мистлинг",
+      "recipes": "Сбор данных|Собирать дрова|Камень карьера|Рыба|Поиск руин|Мина пещера|Картографическая экспедиция|Строить рабочий стол|Пиломатериалы|Твист-верёвка|Растительный сад|Выращивание зерновых|Строительная мельница|Мука|Построить печь|Испечь хлеб|Кук-тушеница|Огнеупорные кирпичи|Сделать древесный уголь|Постройте плавильный завод|Плавильный железо|Строительство коттеджа|Добро пожаловать в деревню|Сделать копье|Поездная охрана|Сделать лук|Поездный рейнджер|Строить палисаду|Построить сторожевую башню|Сделать повязки|Исцеление|Польская линза|Восстановить маячок",
+      "ui": [
+        "Карточная деревня", "Речной блокнот", "День {n}", "Свободная игра · День {n}", "Население {n}/{cap}", "Продовольствие {n}/{need}", "Пауза", "Продолжить",
+        "Рецепты", "Как играть", "Меню", "Сохранить", "Спасён. Покидая страницу, вы делаете паузу в воспроизведении.", "Хранение недоступно. Вы можете продолжать играть.",
+        "Заново", "Перезапустите игру с тем же семенем и замените этот сохраненный файл.", "Начать заново", "Закрыть", "Вход в долину", "Продолжить сохранить",
+        "Выбранные: {name}", "Выберите карту, затем другой стог.", "Эти карты не соответствуют рецепту. Проверьте рецепт книги.", "Эти карты работают. Отменить их работу.",
+        "Эта история закончена.", "Эта карта больше не здесь.", "Выберите его снова, чтобы очистить выбор.", "Пустое пространство", "Разделите один", "Отменить задание",
+        "Повторение", "Повторение: включено", "Повторение: отключено", "{name} · {n}s", "Битва", "Нападение в {n}-х", "Таблица {n}/{total}", "Назад", "Далее",
+        "План &quot; маяка &quot;", "К концу 12-го дня: один маячок, не менее 3 человек и отсутствие врагов.", "Сегодня: {name}", "Полная", "В процессе", "Постройте долину, по одной карте за раз",
+        "Перетащите одну карту на другую, или выберите ее и нажмите на цель. Люди работают, когда они стоят в куче на лесу, луге, карьере или реке.", "Сначала складывайте материалы, а затем добавляйте человека. Завершенные работы потребляют материалы и возвращают людей и объекты. Все 33 рецепта в книге.",
+        "День длится 120 секунд. Каждый человек ест 2 еды ночью, или 3 в дни 5 и 9. Нехватка вредит всем; полная еда восстанавливает 1 здоровье.", "Враги прибывают в дни 4, 7, 10 и 12. Сток до 3 человек на врага, чтобы сражаться. Изготовить копья для обучения стражей и восстановить маяк к 12-му дню.",
+        "Вы можете расположить карты, пока приостановлен. Переверните страницы таблицы с выбранной картой, а затем нажмите на ее цель.", "Материальные средства расходуются, а люди и объекты сохраняются. Добавьте последнего человека.",
+        "Использовано в: {names}", "Потребности", "Продукты", "Оставить", "Потребление", "{n} секунды", "Любое лицо", "Здравоохранение {hp}/{max} · Атака {atk}",
+        "Продукты +{n}", "{n} карты в этом стопке", "Ночь {n}", "Съел {eaten} продукта питания; потребовалось {need}. Люди, которых покорили, восстанавливают 1 ед. здоровья.",
+        "Не хватает еды на {n} человека. Все теряют {damage} ед. здоровья.", "Ежедневная задача выполнена", "Ежедневная задача не завершена. Ваша история продолжается.",
+        "Награда: {items}", "Начало завтра", "Свет возвращается в долину", "Маяк снова светит. По крайней мере, трое людей выжило все двенадцать дней вместе.",
+        "Эта страница заканчивается", "В долине не осталось никого.", "Двенадцатая ночь наступила, пока маяк еще не был готов.", "Для обслуживания маяка требуется по крайней мере три человека.",
+        "В конце двенадцатого дня враги все еще остаются.", "Продолжение в режиме свободной игры", "Продолжайте строить. Враги возвращаются каждые три дня.",
+        "Сохранение было повреждено. Новая долина была создана безопасно.", "Семена {n}", "Сток людей на врага. До трех; стражи и рейнджеры получают удары первыми.",
+        "Нажмите на другой стог, чтобы объединить или разделить выбранную карту.", "Сбор работ может повториться. Отмена задания возвращает все его материалы.",
+        "Нет", "Журнал Valley", "Проверка карт", "Холодная ночь: 3 еды на человека", "Трое путешественников достигли долины.", "Завершено: {recipe}", "В руинах были найдены пещера и хрустальный предмет.",
+        "Экспедиция привлекла волка!", "Побеждено: {type}.", "{type} атаковал деревню!", "В деревне съели {amount} продукта питания.", "В деревне не хватало продовольствия {amount} человека.",
+        "{count} врага вошли в долину.", "Нет дополнительных кроватей. Постройте коттедж, а затем переставьте карты.", "Персоналии · Работает и сражается. Нужно кормить каждую ночь.",
+        "Место · Установите здесь человека, чтобы собрать или исследовать.", "Еда · Питание в неиспользуемых стеках автоматически поедают ночью.", "Материал · Стог по рецепту. Потребляется только по завершении.",
+        "Инструмент · Используется для обучения, лечения или плана маяка.", "Объект · Сохраняется после изготовления. Коттеджи добавляют 2 кровати (максимум 9 человек). Палисада блокирует 1 урон; башни добавляют 1 командную атаку каждая (максимум по 2).",
+        "Враг · Атакует каждые 10 сек. после окончания обратного отсчета. Сделай столб людей, чтобы сражаться."
+      ],
+      "quests": [
+        "Соберите 2 дерева и 2 камня", "Создание рабочего стола", "Садоводство", "Победите первого противника", "Построить коттедж", "Построить печь", "Обучение охранника",
+        "Плавить 2 железа", "Исследуйте три раза", "Построить палисаду или башню", "Полировка линзы", "Восстановить маяк и защитить долину"
+      ],
+      "chapters": ["Место на берегу реки","Форма дерева","Обещание семян","Лесной посетитель","Свет в окне","Тепло и хлеб","Ночной дозор","Звезды в камне","Пути к дальним холмам","Укрытие от ветра","Собирая свет","Рассвет в долине"]
+    },
+  "it": {
+      "cards": "Villaggio|Guardia|Il viaggiatore|Prato|Foresta|Cava|Fiume|Rovine|Caverna|Bacche|Pesce|Pane|Stufato|Semi|Fibra|Legno|Pietra|Argilla|Minerali|Mappa|Erbe aromatiche|Cristallo|Grani|Farina|Carbone di legna|Ferro|Tavole|Mattoni|Corda|Lancia|Arco|Bendaggio|Lente|Banco da lavoro|Giardino|Mulino|Forno|Fusione|Il fumo della cucina|Palizzata|Torre di guardia|Beacon|Lupo|Il predatore|Nebbia",
+      "recipes": "Foraggio|Raccogliere la legna|Pietra della cava|Pesce|Cerca le rovine|Miniera la grotta|Mappa della spedizione|Costruire il banco di lavoro|Tavole da sega|Twist corda|Giardino di piante|Crescere il grano|Costruire un mulino|Macinare la farina|Costruire il forno|Cuocere il pane|Cook stufato di pesce|Mattoni di fuoco|Fare carbone di legna|Costruisci la fonderia|Smelt ferro fuso|Costruire un cottage|Benvenuto villaggior|Fai la lancia|Guardia del treno|Fai un arco|Treno ranger|Costruire una palizzata|Costruire torre di guardia|Fare bende|Cura|Lucidatura delle lenti|Ripristinare il beacon",
+      "ui": [
+        "Villaggio di carte", "Un taccuino riverside", "Giorno {n}", "Gioco libero · Giorno {n}", "Persone {n}/{cap}", "Alimenti {n}/{need}", "Pausa", "Riprendi",
+        "Ricette", "Come si gioca", "Menu", "Salva", "Salvato. Lasciando la pagina si mette in pausa la riproduzione.", "Lo storage non è disponibile. Puoi comunque continuare a giocare.",
+        "Riavvia", "Ricominciate con lo stesso seme e sostituite questo salvataggio.", "Inizia di nuovo", "Chiudi", "Entra nella valle", "Continua a salvare",
+        "Selezionato: {name} volte", "Seleziona una carta, poi un'altra pila.", "Queste carte non corrispondono a una ricetta. Controlla il ricettario.",
+        "Queste carte funzionano. Cancellare il loro lavoro prima.", "Questa storia è finita.", "Quella carta non è più qui.", "Selezionare nuovamente per cancellare la selezione.",
+        "Spazio vuoto", "Dividere uno", "Cancellare il lavoro", "Ripeti", "Ripetizione: on", "Ripetizione: disattivata", "{name} · {n}s", "Battaglia", "Attacco dopo {n} secondi",
+        "Tabella {n}/{total}", "Indietro", "Avanti", "Il piano del faro", "Entro la fine del giorno 12: un faro, almeno 3 persone, e nessun nemico.", "Oggi: {name} visite",
+        "Completa", "In corso di realizzazione", "Costruisci una valle, una carta alla volta", "Trascina una carta su un'altra, oppure selezionala e tocca un bersaglio. La gente lavora quando impilata su una foresta, un prato, una cava o un fiume.",
+        "Impila prima i materiali e aggiungi una persona per ultima. I lavori completati consumano materiali e restituiscono persone e strutture. Tutte le 33 ricette sono nel libro.",
+        "Un giorno dura 120 secondi. Ogni persona mangia 2 cibo di notte, o 3 nei giorni 5 e 9.Una carenza fa male a tutti; un pasto completo ripristina 1 salute.",
+        "I nemici arrivano nei giorni 4, 7, 10 e 12. Impila fino a 3 persone su un nemico per combattere. Costruisci lance per addestrare le guardie e ripristina il faro entro il giorno 12.",
+        "Puoi organizzare le carte mentre sei in pausa. Girare le pagine del tavolo con una carta selezionata, quindi toccare il suo obiettivo.", "I materiali vengono consumati; le persone e le strutture vengono mantenute. Aggiungi la persona per ultima.",
+        "Usato in: {names}", "Bisogni", "Produzione", "Tieni", "Consumare", "{n} secondi", "Qualsiasi persona", "Salute {hp}/{max} · Attacco {atk}", "Cibo +{n}",
+        "{n} carte in questa pila", "La notte {n}", "Mangiato {eaten} cibo; bisogno {need}. Le persone alimentate recuperano 1 salute.", "Insufficiente da {n} cibo. Tutti perdono {damage} punti vita.",
+        "Attività giornaliera completata", "Attività giornaliera non terminata. La tua storia continua.", "Numero di pagine: {items}", "Inizia da domani",
+        "La luce ritorna nella valle", "Il faro risplende di nuovo. Almeno tre persone sono sopravvissute insieme a tutti i dodici giorni.", "Questa pagina è in costruzione",
+        "Nessuna persona sopravvisse nella valle.", "La dodicesima notte arrivò prima che il faro fosse pronto.", "Il faro ha bisogno di almeno tre persone per tenerlo.",
+        "I nemici rimangono ancora alla fine del dodicesimo giorno.", "Continua nel gioco libero", "Continua a costruire. I nemici tornano ogni tre giorni.",
+        "Il salvataggio è stato danneggiato. Una nuova valle è stata creata in modo sicuro.", "Semina {n}", "Impila persone su un nemico. Fino a tre; guardie e ranger prendono colpi per primi.",
+        "Toccare un altro mucchio per combinare, o dividere la carta selezionata.", "La raccolta di lavori può ripetere. L'annullamento di un lavoro restituisce tutti i materiali.",
+        "Nessuno", "Il giornale della valle", "Ispezionare le carte", "Notte fredda: 3 pasti a persona", "Tre viaggiatori raggiunsero la valle.", "Numero di pagine: {recipe}",
+        "Una grotta e un cristallo sono stati trovati nelle rovine.", "La spedizione ha attirato un lupo!", "Sconfitti: {type}.", "Un {type} ha attaccato il villaggio!",
+        "Il villaggio ha mangiato {amount} cibo.", "Il villaggio mancava {amount} cibo.", "{count} nemici sono entrati nella valle.", "Nessun letto di ricambio. Costruisci un cottage, poi riempi le carte.",
+        "Persona · Lavora e combatte. Ha bisogno di cibo ogni notte.", "Luogo · Impila una persona qui per raccogliere o esplorare.", "Alimenti · Il cibo nelle pile inattive viene mangiato automaticamente di notte.",
+        "Materiale · Impilare secondo una ricetta. Consumato solo al completamento.", "Strumento · Usato per l'addestramento, la guarigione o il piano del faro.",
+        "Struttura · Mantenuto dopo la creazione. Le case aggiungono 2 letti (9 persone al massimo). Una palizzata blocca 1 danno; le torri aggiungono 1 attacco di squadra ciascuna (massimo 2).",
+        "Nemico · Attacca ogni 10 secondi dopo il conto alla rovescia. Mettete qui gente per combattere."
+      ],
+      "quests": [
+        "Raccogli 2 legno e 2 pietra", "Costruire un banco di lavoro", "Piantare un giardino", "Sconfiggi il primo nemico", "Costruire un cottage", "Costruire un forno",
+        "Addestra una guardia", "Fondere 2 ferro", "Esplora tre volte", "Costruisci una palizzata o una torre", "Pulire una lente", "Ripristina il faro e difendi la valle"
+      ],
+      "chapters": [
+        "Un posto vicino al fiume", "La forma del legno", "Una promessa di semi", "Un visitatore della foresta", "Una luce nella finestra", "Calore e pane",
+        "La guardia notturna", "Stelle dentro la pietra", "Sentieri verso colline lontane", "Riparo dal vento", "Raccogliendo la luce", "Alba nella valle"
+      ]
+    }};
   const extraKeys=['exploreNote','expeditionNote','healNote','recruitNote','controls'];
   const extras={
     'zh-CN':['每第三次遗迹探索额外得到 1 水晶，并在首次达成时发现矿洞。','每次地图远征有 25% 概率引来野狼。','恢复 4 点体力，不超过人物体力上限。','需要空床位。小屋增加 2 个床位，总人口上限为 9。','ⓘ 可查看并挑选叠中的任意卡；⊖ 拆出一张；× 取消劳动；↻ 开关循环。敌袭时点右上角 ⚔ 可定位敌人。'],
@@ -85,7 +281,30 @@
     fr:['Chaque troisième fouille des ruines donne 1 cristal ; la première révèle aussi une grotte.','Chaque expédition a 25 % de chances d’attirer un loup.','Rend 4 points de santé, sans dépasser le maximum.','Il faut un lit libre. Chaque chaumière ajoute 2 lits, pour 9 personnes au maximum.','ⓘ examine et choisit une carte dans la pile ; ⊖ en sépare une ; × annule le travail ; ↻ active la répétition. Touchez ⚔ en haut pour trouver un ennemi.'],
     de:['Jede dritte Ruinensuche bringt 1 Kristall; die erste davon entdeckt außerdem eine Höhle.','Jede Kartenexpedition lockt mit 25 % Wahrscheinlichkeit einen Wolf an.','Heilt 4 Lebenspunkte, höchstens bis zum Maximum.','Ein freies Bett ist nötig. Jede Hütte gibt 2 Betten, für höchstens 9 Menschen.','ⓘ zeigt die Karten eines Stapels zur Auswahl; ⊖ legt eine einzeln ab; × bricht Arbeit ab; ↻ schaltet Wiederholung um. Mit ⚔ oben findest du einen Feind.'],
     es:['Cada tercera búsqueda en las ruinas añade 1 cristal; la primera también revela una cueva.','Cada expedición tiene un 25 % de probabilidad de atraer a un lobo.','Recupera 4 de salud, sin superar el máximo.','Necesita una cama libre. Cada cabaña añade 2 camas, hasta 9 personas.','ⓘ permite ver y elegir cartas de una pila; ⊖ separa una; × cancela el trabajo; ↻ activa la repetición. Toca ⚔ arriba para localizar a un enemigo.'],
-    'pt-BR':['Cada terceira busca nas ruínas dá 1 cristal; a primeira também revela uma caverna.','Cada expedição tem 25% de chance de atrair um lobo.','Recupera 4 de vida, sem ultrapassar o máximo.','Precisa de cama livre. Cada cabana adiciona 2 camas, até 9 pessoas.','ⓘ mostra e seleciona cartas da pilha; ⊖ separa uma; × cancela o trabalho; ↻ alterna a repetição. Toque em ⚔ no alto para localizar um inimigo.']
+    'pt-BR':['Cada terceira busca nas ruínas dá 1 cristal; a primeira também revela uma caverna.','Cada expedição tem 25% de chance de atrair um lobo.','Recupera 4 de vida, sem ultrapassar o máximo.','Precisa de cama livre. Cada cabana adiciona 2 camas, até 9 pessoas.','ⓘ mostra e seleciona cartas da pilha; ⊖ separa uma; × cancela o trabalho; ↻ alterna a repetição. Toque em ⚔ no alto para localizar um inimigo.'],
+    "vi": [
+      "Mỗi lần tìm kiếm thứ ba của những tàn tích sẽ thêm 1 tinh thể; lần đầu tiên cũng tiết lộ một hang động.", "Mỗi cuộc thám hiểm trên bản đồ có 25% cơ hội thu hút một con sói.",
+      "Phục hồi 4 sức khỏe, lên đến tối đa của người đó.", "Cần một giường trống. Mỗi nhà thêm 2 giường, tối đa 9 người.", "ⓘ kiểm tra và chọn bất kỳ thẻ nào trong một đống; ⊖ chia một thẻ; × hủy bỏ công việc; ↻ chuyển đổi lặp lại. Nhấn ⚔ ở góc trên để tìm kẻ thù."
+    ],
+    "tr": [
+      "Her üçüncü harabe arama 1 kristal ekler; ilk de bir mağara ortaya çıkar.", "Her harita keşif gezisinin bir kurt çekme şansı %25'tir.", "4 sağlık geri getirir, kişinin maksimumuna kadar.",
+      "Boş bir yatak istiyor. Her ev 2 yatak ekler, 9 kişiye kadar.", "ⓘ bir yığındaki herhangi bir kartı inceler ve seçer; ⊖ bir kartı böler; × iş iptal eder; ↻ tekrarı değiştirir. Düşman bulmak için üst köşedeki ⚔'e dokunun."
+    ],
+    "id": [
+      "Setiap pencarian ketiga reruntuhan menambahkan 1 kristal; yang pertama juga mengungkapkan sebuah gua.", "Setiap ekspedisi peta memiliki 25% kesempatan untuk menarik serigala.",
+      "Memulihkan 4 kesehatan, sampai dengan maksimum orang itu.", "Dia butuh tempat tidur. Setiap rumah menambahkan 2 tempat tidur, hingga 9 orang.",
+      "ⓘ memeriksa dan memilih kartu apapun di tumpukan; ⊖ memisahkan satu kartu; × membatalkan pekerjaan; ↻ mengganti ulang. Tap ⚔ di sudut atas untuk menemukan musuh."
+    ],
+    "zh-TW": ["每第三次遺蹟探索額外得到 1 水晶，並在首次達成時發現礦洞。","每次地圖遠征有 25% 機率引來野狼。","恢復 4 點體力，不超過人物體力上限。","需要空床位。小屋增加 2 個床位，總人口上限為 9。","ⓘ 可檢視並挑選疊中的任意卡；⊖ 拆出一張；× 取消勞動；↻ 開關迴圈。敵襲時點右上角 ⚔ 可定位敵人。"],
+    "ru": [
+      "Каждый третий поиск руин добавляет 1 кристалл; первый также раскрывает пещеру.", "Каждая экспедиция на карте имеет 25% шанс привлечь волка.", "Восстанавливает 4 ед. здоровья, до максимального для персонажа.",
+      "Нужна свободная кровать. Каждый коттедж добавляет 2 кровати, до 9 человек.", "ⓘ проверяет и выбирает любую карту в стеке; ⊖ разделяет одну карту; × отменяет работу; ↻ переключает повторение. Нажмите ⚔ в верхнем углу, чтобы найти врага."
+    ],
+    "it": [
+      "Ogni terza ricerca delle rovine aggiunge 1 cristallo; la prima rivela anche una grotta.", "Ogni spedizione sulla mappa ha una probabilità del 25% di attirare un lupo.",
+      "Ripristina 4 punti vita, fino al massimo della persona.", "Ha bisogno di un letto libero. Ogni cottage aggiunge 2 posti letto, fino a 9 persone.",
+      "ⓘ ispeziona e seleziona qualsiasi carta in una pila; ⊖ divide una carta; × annulla il lavoro; ↻ attiva o disattiva la ripetizione. Tocca ⚔ nell'angolo in alto per trovare un nemico."
+    ]
   };
   const messages={};
   for(const [lang,dict] of Object.entries(data)) {

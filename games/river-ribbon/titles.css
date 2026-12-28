@@ -1,0 +1,8 @@
+/* Local Huiwen subset for this title, built with assets/fonts/subset-local-titles.py. */
+@font-face {
+  font-family: "Boopland Titles";
+  src: url("huiwen-later-titles.woff2?v=8ed3999e2c42") format("woff2");
+  font-display: swap;
+  unicode-range: U+5EA7, U+642D, U+6495, U+6761, U+6865, U+689D, U+6A4B, U+6CB3, U+FF0C;
+}
+.topbar h1:lang(zh-TW) { font-family: var(--paper-title); font-weight: 400; color: #514536; }

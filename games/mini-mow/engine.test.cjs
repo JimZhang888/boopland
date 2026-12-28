@@ -81,13 +81,13 @@ test('full three-minute seeded simulations keep state finite and bounded', () =>
   }
 });
 
-test('eight complete dictionaries, valid relative resources, and one lobby entry', () => {
+test('fourteen complete dictionaries, valid relative resources, and one lobby entry', () => {
   let dictionary;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register(scope, messages) { dictionary = messages; } } });
-  assert.equal(Object.keys(dictionary).length, 8);
+  assert.equal(Object.keys(dictionary).length, 14);
   for (const values of Object.values(dictionary)) { assert.equal(Object.keys(values).length, 106); assert.ok(Object.values(values).every(v => typeof v === 'string' && v.length > 0)); }
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split('?')[0])), match[1]);
   const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), sandbox);
-  const entry = sandbox.window.GAME_LIST.filter(g => g.path === './games/mini-mow/index.html'); assert.equal(entry.length, 1); assert.equal(Object.keys(entry[0].locales).length, 7);
+  const entry = sandbox.window.GAME_LIST.filter(g => g.path === './games/mini-mow/index.html'); assert.equal(entry.length, 1); assert.equal(Object.keys(entry[0].locales).length, 13);
 });

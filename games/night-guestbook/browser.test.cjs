@@ -116,7 +116,7 @@ test('real UI public-clue solver plays all ten nights and resumes during night f
   }finally{await context.close();}
 });
 
-test('all eight languages cover titles, dynamic evidence, guides and language changes without progress loss',async()=>{
+test('all fourteen languages cover titles, dynamic evidence, guides and language changes without progress loss',async()=>{
   const {context,page,errors}=await pageFor();
   try{
     await start(page);await page.locator('#ask').click();const original=await page.evaluate(()=>NightGuestbookUI.snapshot());

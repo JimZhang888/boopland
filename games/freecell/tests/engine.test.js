@@ -204,8 +204,8 @@ test('browser and Node use the identical pure rules engine', () => {
   const sandbox = {}; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../engine.js'), 'utf8'), sandbox);
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.FreeCellEngine.deal(1941))), E.deal(1941));
 });
-test('eight complete dictionaries have identical keys and interpolation contracts', () => {
-  const locales = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']; assert.deepEqual(Object.keys(M), locales);
+test('fourteen complete dictionaries have identical keys and interpolation contracts', () => {
+  const locales = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']; assert.deepEqual(Object.keys(M), locales);
   const keys = Object.keys(M.en).sort(), placeholders = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const locale of locales) {
     assert.deepEqual(Object.keys(M[locale]).sort(), keys, locale);

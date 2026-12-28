@@ -1,12 +1,12 @@
 @font-face {
   font-family: Garden;
-  src: url("../../assets/fonts/huiwen-lobby-titles.woff2") format("woff2");
+  src: url("huiwen-titles.woff2?v=0ae9589c0c8b") format("woff2");
   unicode-range: U+7EB8,U+95F4;
   font-display: swap;
 }
 @font-face {
   font-family: Garden;
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=ecc9376258d0") format("woff2");
   unicode-range: U+7956,U+739B;
   font-display: swap;
 }

@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Mestre do dominó",
       "description": "Coloque as peças e gire as bifurcações para tocar todos os sinos. Resolva 24 fases ou crie seus percursos."
+    },
+    "vi": {
+      "title": "Bậc thầy domino",
+      "description": "Lấp đầy khoảng trống, quay các máy phân chia và đập cái domino đầu tiên để mọi chuông rung lên. Giải 24 câu đố hoặc xây dựng riêng của bạn."
+    },
+    "tr": {
+      "title": "Domino ustası",
+      "description": "Boşlukları doldur, bölücüleri çevir ve her zilli çalmak için ilk dominoyu çevir. 24 puzzle çöz veya kendin yap."
+    },
+    "id": {
+      "title": "Ahli Domino",
+      "description": "Isi celah, putar splitter dan tiup domino pertama untuk berdering setiap bel. Selesai 24 teka-teki atau membangun sendiri."
+    },
+    "zh-TW": {
+      "title": "多米諾大師",
+      "description": "補上骨牌，轉好分岔，輕推第一塊，讓金鈴齊響。過完 24 關，還能自由搭建。"
+    },
+    "ru": {
+      "title": "Мастер домино",
+      "description": "Заполните пробелы, поверните сплиттера и накладывайте первый домино, чтобы звонить все колокола. Решайте 24 головоломки или создайте свои собственные."
+    },
+    "it": {
+      "title": "Maestro di domino",
+      "description": "Riempire le lacune, girare gli splitter e puntare il primo domino per suonare ogni campana. Risolvi 24 puzzle o costruiscine uno nuovo."
     }
   }
 }

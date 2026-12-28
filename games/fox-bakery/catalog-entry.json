@@ -12,6 +12,12 @@
     "fr": {"title":"Le fournil du renard","description":"Pétris, garnis et façonne des pains en forme d’animaux pour les gourmands de la forêt."},
     "de": {"title":"Fuchsbäckerei","description":"Knete, fülle und forme kleine Tierbrötchen und backe sie für deine Waldgäste goldbraun."},
     "es": {"title":"El horno del zorro","description":"Amasa, rellena y hornea panecillos con forma de animales al gusto de tus vecinos del bosque."},
-    "pt-BR": {"title":"Padaria da Raposa","description":"Sove, recheie e asse pãezinhos em forma de bichos para os clientes da floresta."}
+    "pt-BR": {"title":"Padaria da Raposa","description":"Sove, recheie e asse pãezinhos em forma de bichos para os clientes da floresta."},
+    "vi": {"title":"Tiệm bánh cáo","description":"Nấu, đổ và tạo hình bánh cuốn động vật cho đám đông rừng. Kéo chúng ra ngay khi chúng chuyển sang màu vàng."},
+    "tr": {"title":"Tilkinin fırını","description":"Orman halkı için küçük hayvanlar gibi kıyılmış, doldurulmuş ve şekillendirilmiş çömlekler yap. Altın rengine döndüklerinde çıkarın."},
+    "id": {"title":"Toko Roti Rubah","description":"Mengukus, mengisi dan membentuk kue hewan kecil untuk kerumunan hutan. Tarik mereka keluar hanya ketika mereka berubah menjadi emas."},
+    "zh-TW": {"title":"狐狸麵包房","description":"幫小狐狸揉麵、包餡、切花，烤一爐森林客人最愛的動物麵包。"},
+    "ru": {"title":"Лисья пекарня","description":"Замешайте, заполните и оформите маленькие животные булочки для лесных толпы. Вытаскивайте их, как только они станут золотыми."},
+    "it": {"title":"Forno della volpe","description":"Impastare, riempire e modellare piccoli panini animali per la folla del bosco. Tirateli fuori appena diventano dorati."}
   }
 }

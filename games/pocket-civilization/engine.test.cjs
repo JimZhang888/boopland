@@ -370,7 +370,7 @@ test('30 full deterministic AI matches reach science and expansion wins for both
 });
 
 test('all eight localizations contain the same 239 keys and interpolation variables',()=>{
-  assert.deepEqual(Object.keys(locales).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+  assert.deepEqual(Object.keys(locales).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const keys=Object.keys(locales.en).sort();assert.equal(keys.length,239);
   for(const [lang,dict] of Object.entries(locales)){
     assert.deepEqual(Object.keys(dict).sort(),keys);
@@ -386,9 +386,9 @@ test('static entry references local existing scripts/styles and only this game a
   for(const match of html.matchAll(/data-i18n(?:-label|-title)?="pocketCiv\.([^"]+)"/g))assert(locales.en[match[1]],match[1]);
 });
 
-test('catalog handoff has the requested category, path, cover and seven complete locales',()=>{
+test('catalog handoff has the requested category, path, cover and thirteen complete locales',()=>{
   const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));
   assert.equal(entry.title,'袖珍文明');assert.equal(entry.category,'策略');assert.equal(entry.path,'./games/pocket-civilization/index.html');assert.match(entry.color,/^#[0-9a-f]{6}$/i);
-  for(const lang of ['en','ja','ko','fr','de','es','pt-BR']){assert.equal(entry.locales[lang].title,locales[lang].title);assert(entry.locales[lang].description.length>10);}
+  for(const lang of ['en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){assert.equal(entry.locales[lang].title,locales[lang].title);assert(entry.locales[lang].description.length>10);}
   assert(fs.existsSync(path.resolve(__dirname,'../..',entry.cover)));assert(entry.description.length>10);
 });

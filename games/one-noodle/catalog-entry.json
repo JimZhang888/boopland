@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Um fio de massa",
       "description": "Levante os hashis devagar, desvie dos ingredientes e desfaça os nós para tirar o fio inteiro."
+    },
+    "vi": {
+      "title": "Một sợi mì",
+      "description": "Nâng nhẹ nhàng, tránh những thứ ăn kèm và thả nút để kéo ra một miếng mì."
+    },
+    "tr": {
+      "title": "Tek bir erişte",
+      "description": "Yavaşça kaldır, üstten kaç ve düğümleri çöz, bütün bir makarna çıkar."
+    },
+    "id": {
+      "title": "Sehelai Mi",
+      "description": "Angkat dengan lembut, menghindari topping dan lepaskan simpul untuk menarik keluar satu mi instan."
+    },
+    "zh-TW": {
+      "title": "一根麵條",
+      "description": "慢提筷子，繞過配菜，鬆開活結，把一整根面拉出碗。"
+    },
+    "ru": {
+      "title": "Одна лапшинка",
+      "description": "Поднять осторожно, уклоняться начинки и ослабить узлы, чтобы вытащить один целый лапшу."
+    },
+    "it": {
+      "title": "Uno spaghetto",
+      "description": "Sollevare delicatamente, schivare i condimenti e allentare i nodi per estrarre un intero noodle."
     }
   }
 }

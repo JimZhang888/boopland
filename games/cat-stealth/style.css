@@ -258,3 +258,7 @@ dialog>*{flex-shrink:0}
 .game-shell .topbar h1{min-height:40px}
 @media(min-width:851px) and (max-height:760px){.notebook{gap:9px}.rules li{padding:4px 0}}
 @media(max-width:650px){.game-shell .topbar h1{min-height:0}.game-shell .paw{display:none}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .room-head > * { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

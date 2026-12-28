@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Feche um quadrado e jogue de novo. Enfrente um amigo ou o computador e domine as cadeias nas lições e nos desafios diários."
+    },
+    "vi": {
+      "description": "Đóng một hộp để vẽ lại. Đối mặt với một người bạn hoặc máy tính, sau đó học cách chơi chuỗi trong các bài học và câu đố hàng ngày."
+    },
+    "tr": {
+      "description": "Tekrar çizmek için kutuyu kapatın. Bir arkadaşla ya da bilgisayarla yüzleş, sonra derslerde zincirleri ve günlük puzzleları öğren."
+    },
+    "id": {
+      "description": "Tutup kotak untuk menggambar lagi. Berhadapan dengan teman atau komputer, lalu menguasainya dalam pelajaran dan teka-teki sehari-hari."
+    },
+    "zh-TW": {
+      "description": "點線封格再走一筆。跟電腦或好友較量，在殘局課和每日挑戰裡學會留兩格、搶長鏈。"
+    },
+    "ru": {
+      "description": "Закрыть коробку, чтобы нарисовать снова. Стойте лицом к лицу с другом или компьютером, а затем освоите цепи в уроках и ежедневных головоломках."
+    },
+    "it": {
+      "description": "Chiudere una casella per disegnare di nuovo. Affronta un amico o il computer, poi padroneggia le catene nelle lezioni e nei puzzle quotidiani."
     }
   }
 }

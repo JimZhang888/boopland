@@ -456,7 +456,8 @@
     }else{
       const [w,h,uri]=cards[item.id];
       box=`-12 -12 ${w+24} ${h+24}`;
-      content=`<image href="${uri}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+      const source=uri?`href="${uri}"`:`data-sprite="${item.id}"`;
+      content=`<image ${source} width="${w}" height="${h}" preserveAspectRatio="none"/>`;
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" class="thumb" viewBox="${box}" aria-hidden="true">${content}</svg>`;
   }

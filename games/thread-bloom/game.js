@@ -316,7 +316,8 @@ function beginSpin(i,certified){
 function showTime(){
   const x=Math.floor(player.pos);
   $('seek').value=x;$('seek').style.setProperty('--pct',x/player.total*100+'%');
-  $('clock').textContent=x+' / '+player.total;
+  const label=x+' / '+player.total;
+  if($('clock').textContent!==label)$('clock').textContent=label;
   $('prev').disabled=x===0;$('next').disabled=x===player.total;
 }
 function updatePlayer(){

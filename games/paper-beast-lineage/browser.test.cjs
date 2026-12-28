@@ -64,19 +64,19 @@ for (const viewport of [{ width:320,height:568 },{ width:568,height:320 },{ widt
     assert.deepEqual(errors, []); await context.close();
   });
 }
-test('all eight dictionaries are complete, localized and title-linked', async () => {
+test('all fourteen dictionaries are complete, localized and title-linked', async () => {
   const { context,page,errors } = await open({width:1280,height:720}, 'en');
   const report = await page.evaluate(() => {
     const ds = PaperBeastMessages, keys = Object.keys(ds.en), issues = [];
     for (const [language, d] of Object.entries(ds)) {
       for (const key of keys) if (!d[key] || typeof d[key] !== 'string') issues.push(language + ':' + key);
-      if (!['zh-CN','ja'].includes(language)) for (const key of keys) if (/[\u3400-\u9fff]/.test(d[key])) issues.push(language + ':Chinese:' + key);
+      if (!['zh-CN','zh-TW','ja'].includes(language)) for (const key of keys) if (/[\u3400-\u9fff]/.test(d[key])) issues.push(language + ':Chinese:' + key);
     }
     return { count:keys.length, issues };
   });
   assert.deepEqual(report.issues, []);
   assert.equal(report.count, 144);
-  for (const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']) {
+  for (const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']) {
     await page.evaluate(lang => BooplandI18n.setLanguage(lang,false), lang);
     assert.equal(await page.title(), await page.evaluate(lang => PaperBeastMessages[lang].title, lang));
     assert.equal(await page.locator('html').getAttribute('lang'), lang);

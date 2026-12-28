@@ -178,7 +178,7 @@ test('reload preserves active level, exact state and undo; runtime language chan
   assert.equal(await page.title(),messages.ja.pageTitle);assert.ok((await page.locator('.back').getAttribute('href')).includes('lang=ja'));
   await page.locator('#undo').click();await moves(0);
 });
-test('all 8 languages fit 9 portrait and landscape viewports, with translated labels and titles',async()=>{
+test('all 14 languages fit 9 portrait and landscape viewports, with translated labels and titles',async()=>{
   await fresh();
   const viewports=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
   const results=[];

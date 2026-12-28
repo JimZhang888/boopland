@@ -12,6 +12,12 @@
     "fr": { "title": "Lignées de papier", "description": "Guidez quatre créatures à travers trois générations tactiques, puis formez des couples pour transmettre talents et traits." },
     "de": { "title": "Papierwesen-Stammbaum", "description": "Führe vier Papierwesen durch drei Generationen taktischer Expeditionen und vererbe Fähigkeiten und Merkmale an ihre Kinder." },
     "es": { "title": "Linaje de papel", "description": "Guía a cuatro criaturas en tres generaciones de expediciones tácticas y forma parejas para heredar habilidades y rasgos." },
-    "pt-BR": { "title": "Linhagem de papel", "description": "Guie quatro criaturas em três gerações de expedições táticas e forme pares para transmitir habilidades e traços aos filhos." }
+    "pt-BR": { "title": "Linhagem de papel", "description": "Guie quatro criaturas em três gerações de expedições táticas e forme pares para transmitir habilidades e traços aos filhos." },
+    "vi": {"title":"Gia phả thú giấy","description":"Đưa bốn con thú giấy qua ba thế hệ của chiến thuật thám hiểm, sau đó kết hợp chúng để truyền kỹ năng và đặc điểm cho con cái của họ."},
+    "tr": {"title":"Kâğıt canavar soyu","description":"Dört kâğıt hayvanı üç jenerasyonluk taktiksel keşif gezilerine götürün, sonra onları çiftleştirerek beceri ve özelliklerini çocuklarına aktarın."},
+    "id": {"title":"Silsilah Hewan Kertas","description":"Memimpin empat binatang kertas melalui tiga generasi ekspedisi taktis, kemudian pasangan mereka untuk menyebarkan keterampilan dan sifat-sifat kepada anak-anak mereka."},
+    "zh-TW": {"title":"紙獸家譜","description":"帶四隻紙獸走過三代戰術遠征，讀懂敵意、學習技能，再配對傳承下一代的構築。"},
+    "ru": {"title":"Род бумажных зверей","description":"Ведите четырех бумажных зверей через три поколения тактических экспедиций, а затем соединяйте их в пары, чтобы передать навыки и черты своим детям."},
+    "it": {"title":"Stirpe di carta","description":"Guida quattro bestie di carta attraverso tre generazioni di spedizioni tattiche, poi accoppiale per trasmettere abilità e tratti ai loro figli."}
   }
 }

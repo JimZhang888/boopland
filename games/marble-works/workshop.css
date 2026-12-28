@@ -1,4 +1,4 @@
-@font-face{font-family:Hui;src:url(../../assets/fonts/huiwen-lobby-titles.woff2) format("woff2");font-display:swap;unicode-range:U+3400-9FFF}
+@font-face{font-family:Hui;src:url(huiwen-titles.woff2?v=2c6e288f2bf3) format("woff2");font-display:swap;unicode-range:U+3400-9FFF}
 :root{--ink:#444a3b;--paper:#fffbf0;--green:#386b55;--weak:#766e59;--line:#d5c8ac;--grain:url(../../assets/game-grain.svg);--hand:Hui,KaiTi,STKaiti,Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

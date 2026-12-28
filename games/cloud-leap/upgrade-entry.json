@@ -7,6 +7,12 @@
     "fr": { "description": "Maintenez puis relâchez pour sauter. Livrez le courrier en trois étapes, entre parapluies proches et timbres lointains." },
     "de": { "description": "Halten und loslassen zum Springen. Bring Briefe zu drei Stationen und wähle zwischen Windschutz und fernen Briefmarken." },
     "es": { "description": "Mantén y suelta para saltar. Reparte cartas en tres paradas y elige entre el refugio cercano o el sello lejano." },
-    "pt-BR": { "description": "Segure e solte para pular. Entregue cartas em três paradas e escolha entre o abrigo próximo e o selo distante." }
+    "pt-BR": { "description": "Segure e solte para pular. Entregue cartas em três paradas e escolha entre o abrigo próximo e o selo distante." },
+    "vi": {"description":"Giữ, sau đó thả để nhảy. Mang thư trên gió, tìm chỗ trú ẩn hay thu thập tem xa xôi trong một chuyến đi ba điểm."},
+    "tr": {"description":"Tutun, sonra atlama için bırakın. Rüzgarda mektup taşıyın, sığınak edin veya üç durakta yapılan bir gezide uzak pullar toplayın."},
+    "id": {"description":"Pegang, lalu lepaskan untuk melompat. Bawa surat di angin, mengambil tempat berlindung atau mengumpulkan stamp jauh di tiga-stop tur."},
+    "zh-TW": {"description":"按住蓄力，鬆手跳向花心。和小夏借風送信，選近雲避風或去遠島蓋戳，挑戰三站郵路巡迴賽。"},
+    "ru": {"description":"Удерживайте, затем отпустите, чтобы прыгать. Переносить письма на ветру, взять убежище или собирать далекие марки в трех остановках туре."},
+    "it": {"description":"Tenere premuto, quindi rilasciare per saltare. Porta lettere al vento, prendi riparo o raccogli francobolli lontani in un tour a tre fermate."}
   }
 }

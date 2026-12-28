@@ -88,3 +88,7 @@ h1{min-width:0}h1>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 @media (max-width:400px) {
   .topbar h1 > span:is(:lang(de),:lang(es),:lang(pt),:lang(fr),:lang(en)) { white-space:normal; font-size:13px; line-height:1.16; overflow-wrap:anywhere; }
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(.room-heading, .room-heading > *) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

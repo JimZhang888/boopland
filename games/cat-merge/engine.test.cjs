@@ -168,10 +168,10 @@ test('seeded full games remain finite with bounded crowds and reproducible resul
   for (const seed of [2, 7, 19]) assert.deepEqual(run(seed), run(seed));
 });
 
-test('all eight locales cover every UI key and preserve interpolation tokens', () => {
+test('all fourteen locales cover every UI key and preserve interpolation tokens', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register(scope, data) { assert.equal(scope, 'catMerge'); dictionaries = data; } } });
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   const keys = Object.keys(dictionaries.en).sort();
   for (const [language, dictionary] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(dictionary).sort(), keys, language);

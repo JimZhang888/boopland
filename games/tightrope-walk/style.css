@@ -1,11 +1,11 @@
 @font-face {
   font-family: Huiwen;
-  src: url("../../assets/fonts/huiwen-lobby-titles.woff2") format("woff2");
+  src: url("huiwen-titles.woff2?v=58b1a9479ea2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: Huiwen;
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=4d400b5d9fef") format("woff2");
   unicode-range: U+4E1D,U+6839,U+94A2,U+949F,U+697C,U+5DF7,U+6CB3,U+6E7E,U+810A,U+53CC,U+5854,U+4E4B,U+95F4;
   font-display: swap;
 }

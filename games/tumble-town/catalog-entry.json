@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Torres de papelão",
       "description": "Retire blocos e leve os pintinhos às cestas com estrela. Proteja as casinhas em 30 fases."
+    },
+    "vi": {
+      "title": "Cao thủ phá dỡ",
+      "description": "Đánh đi khối và đẩy con gà vào trong rổ sao. Giữ cho những ngôi nhà nhỏ an toàn trong 30 câu đố."
+    },
+    "tr": {
+      "title": "Yıkım ustası",
+      "description": "Blokları kaldır ve tavukları yıldız sepetlerine koy. 30 puzzle'da küçük evleri güvenli tutmak."
+    },
+    "id": {
+      "title": "Ahli Bongkar",
+      "description": "Ketuk blok dan masukkan ayam ke dalam keranjang bintang. Jaga rumah-rumah kecil aman dalam 30 teka-teki."
+    },
+    "zh-TW": {
+      "title": "拆樓大師",
+      "description": "點掉彩色積木，讓小雞滾進星星籃。30 座紙板塔，別碰倒小屋！"
+    },
+    "ru": {
+      "title": "Мастер сноса",
+      "description": "Нажмите блоки и накладывайте цыплят в звездные корзины. Держите маленькие дома безопасными в 30 головоломках."
+    },
+    "it": {
+      "title": "Maestro di demolizioni",
+      "description": "Toccare i blocchi e puntare i pulcini in cestini stella. Mantenere le piccole case al sicuro in 30 puzzle."
     }
   }
 }

@@ -14,6 +14,12 @@
     "fr": { "title": "Solitaire à billes", "description": "Sur un plateau dessiné au crayon, sautez un petit pois par-dessus un autre. N’en gardez qu’un dans quatre fins de partie et sur la croix classique." },
     "de": { "title": "Stecksolitär", "description": "Auf dem gezeichneten Brett springen Erbsen übereinander. Löse vier kurze Endspiele und das klassische Kreuz, bis nur noch eine Erbse übrig ist." },
     "es": { "title": "Solitario de clavijas", "description": "Salta un guisante sobre otro en un tablero dibujado a lápiz. Deja solo uno en cuatro finales breves y en la cruz clásica." },
-    "pt-BR": { "title": "Resta Um", "description": "Salte uma ervilha sobre a outra num tabuleiro desenhado a lápis. Deixe apenas uma em quatro finais curtos e no clássico tabuleiro em cruz." }
+    "pt-BR": { "title": "Resta Um", "description": "Salte uma ervilha sobre a outra num tabuleiro desenhado a lápis. Deixe apenas uma em quatro finais curtos e no clássico tabuleiro em cruz." },
+    "vi": {"title":"Nhảy chốt","description":"Nhảy qua đậu và để lại một cái. Link nhảy và hạ cánh trên các ngôi sao trong 120 câu đố trên chín bảng, cộng thêm một thử thách hàng ngày."},
+    "tr": {"title":"Tek taş","description":"Bezelyeleri atla ve sadece bir tanesini bırak. Link atlayışlar ve yıldızlar üzerinde 120 puzzle dokuz tahta üzerinde, artı günlük bir zorluk."},
+    "id": {"title":"Pasak Tunggal","description":"Hop di atas kacang dan tinggalkan hanya satu. Link melompat dan mendarat di bintang-bintang dalam 120 teka-teki di sembilan papan, plus tantangan sehari-hari."},
+    "zh-TW": {"title":"孤子跳棋","description":"跳過相鄰的青豆，只留最後一顆。九種棋盤、120 局和每日一題，試試一手連跳，落進星孔。"},
+    "ru": {"title":"Солитер с фишками","description":"Хоп через горох и оставить только один. Связать прыжки и посадку на звезды в 120 головоломок на девять досок, плюс ежедневный вызов."},
+    "it": {"title":"Solitario a pioli","description":"Saltare sopra i piselli e lasciarne solo uno. Collega i salti e atterrare sulle stelle in 120 puzzle in nove tavole, più una sfida giornaliera."}
   }
 }

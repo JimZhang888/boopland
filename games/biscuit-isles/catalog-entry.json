@@ -34,6 +34,30 @@
     "pt-BR": {
       "title": "Ilhas de biscoito",
       "description": "Cada salto quebra um biscoito. Corte o caminho da raposa e fique com o chocolate na sua ilha."
+    },
+    "vi": {
+      "title": "Tranh đảo bánh quy",
+      "description": "Mỗi lần nhảy là một cái bánh. Cắt con cáo và giữ sô-cô-la trên đảo của anh."
+    },
+    "tr": {
+      "title": "Kurabiye adaları",
+      "description": "Her atlamada bir kurabiye kırılır. Tilkiyi öldür ve çikolatayı adanda tut."
+    },
+    "id": {
+      "title": "Rebut Pulau Biskuit",
+      "description": "Setiap hop mematahkan biskuit. Potong rubah dan simpan coklat di pulaumu."
+    },
+    "zh-TW": {
+      "title": "餅乾島爭奪戰",
+      "description": "白兔一跳，身後餅乾就碎了。搶在狐狸前斷橋，把巧克力留在自己的島上。"
+    },
+    "ru": {
+      "title": "Бисквитные острова",
+      "description": "Каждый скачок разрушает печенье. Отрезать лису и держать шоколад на вашем острове."
+    },
+    "it": {
+      "title": "Isole di biscotti",
+      "description": "Ogni hop rompe un biscotto. Tagliare la volpe e tenere il cioccolato sulla vostra isola."
     }
   }
 }

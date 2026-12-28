@@ -109,8 +109,8 @@ test('disabled storage and malformed envelopes remain playable and preserve sess
   for(const raw of [null,'{','null','[]','{"version":1,"unlocked":99}'])assert.deepEqual(Store.parse(raw),Store.empty());
   progress=Store.empty();progress.unlocked=3;progress.state={broken:true};assert.equal(Store.parse(JSON.stringify(progress)).unlocked,3);assert.equal(Store.parse(JSON.stringify(progress)).state,null);
 });
-test('all eight locales cover every static and dynamic key with matching placeholders',()=>{
-  const keys=Object.keys(strings.en).sort();assert.equal(Object.keys(strings).length,8);for(const [lang,d] of Object.entries(strings)){assert.deepEqual(Object.keys(d).sort(),keys,lang);for(const k of keys){assert.ok(typeof d[k]==='string'&&d[k].length,lang+':'+k);const placeholders=s=>(s.match(/\{\w+\}/g)||[]).sort();assert.deepEqual(placeholders(d[k]),placeholders(strings.en[k]),lang+':'+k);}}
+test('all fourteen locales cover every static and dynamic key with matching placeholders',()=>{
+  const keys=Object.keys(strings.en).sort();assert.equal(Object.keys(strings).length,14);for(const [lang,d] of Object.entries(strings)){assert.deepEqual(Object.keys(d).sort(),keys,lang);for(const k of keys){assert.ok(typeof d[k]==='string'&&d[k].length,lang+':'+k);const placeholders=s=>(s.match(/\{\w+\}/g)||[]).sort();assert.deepEqual(placeholders(d[k]),placeholders(strings.en[k]),lang+':'+k);}}
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/data-i18n(?:-label)?="siege\.([^"]+)"/g))assert.ok(strings.en[match[1]],match[1]);assert.ok(html.includes('../../i18n.js'));assert.equal((html.match(/analytics\.js/g)||[]).length,1);
 });
 test('seeded randomized play: every AI choice is legal, movement agrees with oracle, saves round-trip',()=>{

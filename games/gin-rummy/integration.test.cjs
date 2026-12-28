@@ -8,8 +8,8 @@ const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 let messages;
 vm.runInNewContext(read('translations.js'), { BooplandI18n: { register(scope, catalog) { assert.equal(scope, 'gin'); messages = catalog; } } });
 
-test('eight languages cover every message and preserve interpolation parameters', () => {
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('fourteen languages cover every message and preserve interpolation parameters', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const keys = Object.keys(messages.en).sort();
   const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
   for (const [language, values] of Object.entries(messages)) {
@@ -36,7 +36,7 @@ test('the lobby registers one local entry, a cover and all seven translated card
   assert.equal(game.category, '棋牌');
   assert.ok(fs.existsSync(path.join(root, game.path)));
   assert.ok(fs.existsSync(path.join(root, game.cover)));
-  for (const language of ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']) {
+  for (const language of ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']) {
     assert.ok(game.locales[language].title);
     assert.ok(game.locales[language].description);
   }

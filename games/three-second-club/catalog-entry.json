@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Desafio de 3 segundos",
       "description": "Pegue ovos e fuja da chuva com um patinho em 20 minijogos."
+    },
+    "vi": {
+      "title": "Thử thách ba giây",
+      "description": "Bắt trứng, đánh muỗi và tránh mưa trong 20 trò chơi nhanh với một con vịt con."
+    },
+    "tr": {
+      "title": "Üç saniye",
+      "description": "Yumurtaları yakala, sivrisinekleri öldür ve ördek yavrusuyla 20 hızlı oyunda yağmurdan kaç."
+    },
+    "id": {
+      "title": "Tantangan Tiga Detik",
+      "description": "Tangkap telur, bunuh nyamuk dan menghindari hujan dalam 20 permainan cepat dengan anak bebek."
+    },
+    "zh-TW": {
+      "title": "三秒大挑戰",
+      "description": "接蛋、拍蚊子、躲雨，和小鴨連闖 20 種生活小挑戰。"
+    },
+    "ru": {
+      "title": "Три секунды",
+      "description": "Поймать яйца, ударить комаров и уклоняться от дождя в 20 быстрых игр с утёнком."
+    },
+    "it": {
+      "title": "Sfida in tre secondi",
+      "description": "Cattura le uova, schiaccia le zanzare e schiva la pioggia in 20 giochi veloci con un anatroccolo."
     }
   }
 }

@@ -55,10 +55,10 @@ test('charge interval matches both landing edges from off-centre starts in eithe
     }
   }
 });
-test('all eight languages contain every UI message and matching placeholders', () => {
+test('all fourteen languages contain every UI message and matching placeholders', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { window: { BooplandI18n: { register(scope, values) { assert.equal(scope, 'cloudLeap'); dictionaries = values; } } } });
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [language, dictionary] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(dictionary), Object.keys(dictionaries.en), language);
@@ -74,7 +74,7 @@ test('lobby entry is unique, localized and points to local non-module resources'
   const root = path.resolve(__dirname, '../..'), scope = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), scope);
   const matches = scope.window.GAME_LIST.filter(item => item.path === './games/cloud-leap/index.html');
-  assert.equal(matches.length, 1); assert.equal(Object.keys(matches[0].locales).length, 7);
+  assert.equal(matches.length, 1); assert.equal(Object.keys(matches[0].locales).length, 13);
   assert.ok(fs.existsSync(path.resolve(root, matches[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /power-(track|zone|fill|label)|progressbar/);

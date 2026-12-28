@@ -249,15 +249,15 @@ test('pre-fix v1 saves and all permitted string enums still restore and continue
   }
 });
 
-test('all eight dictionaries contain the same complete set of translated keys',()=>{
-  assert.equal(Object.keys(locales).length,8);
+test('all fourteen dictionaries contain the same complete set of translated keys',()=>{
+  assert.equal(Object.keys(locales).length,14);
   const keys=Object.keys(locales.en).sort();assert.ok(keys.length>=150);
   for(const [lang,dictionary] of Object.entries(locales)) {
     assert.deepEqual(Object.keys(dictionary).sort(),keys);
     for(const [key,value] of Object.entries(dictionary)) {
       assert.equal(typeof value,'string');assert.ok(value.length>0,`${lang}.${key}`);
       assert.deepEqual([...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort(),[...locales.en[key].matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort(),`${lang}.${key}`);
-      if(['en','de','fr','es','pt-BR'].includes(lang))assert.equal(/[\u4e00-\u9fff]/.test(value),false,`${lang}.${key}`);
+      if(['en','de','fr','es','pt-BR','vi','tr','id','ru','it'].includes(lang))assert.equal(/[\u4e00-\u9fff]/.test(value),false,`${lang}.${key}`);
     }
   }
 });

@@ -153,7 +153,7 @@ test('complete losing expedition still reaches all sixteen distinct shop/battle 
 test('independent buyer/packer wins three full campaigns through public rules and saves',()=>{
   for(const seed of ['frontier','postcard',16]){const result=solve(seed),s=result.state;assert.equal(s.phase,'finished');assert.equal(s.history.length,16);assert(s.wins>=10,seed+': '+s.wins+' wins');assert(result.purchases>=16);assert(result.crafts>=1);assert(E.validate(s));assert(s.items.every(i=>i.x!==null));}
 });
-test('all eight languages provide every UI key and all 30 item names',()=>{
-  const texts=require('./texts.js'),languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'],keys=Object.keys(texts.en).sort();assert.deepEqual(Object.keys(texts),languages);
-  for(const lang of languages){assert.deepEqual(Object.keys(texts[lang]).sort(),keys);for(const [key,value]of Object.entries(texts[lang])){assert.equal(typeof value,'string',lang+':'+key);assert(value.length>0);if(!['zh-CN','ja'].includes(lang))assert(!/[\u3400-\u9fff]/.test(value),lang+':'+key);}for(const type of Object.keys(E.ITEMS))assert(texts[lang]['item_'+type]);}
+test('all fourteen languages provide every UI key and all 30 item names',()=>{
+  const texts=require('./texts.js'),languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'],keys=Object.keys(texts.en).sort();assert.deepEqual(Object.keys(texts),languages);
+  for(const lang of languages){assert.deepEqual(Object.keys(texts[lang]).sort(),keys);for(const [key,value]of Object.entries(texts[lang])){assert.equal(typeof value,'string',lang+':'+key);assert(value.length>0);if(!['zh-CN','zh-TW','ja'].includes(lang))assert(!/[\u3400-\u9fff]/.test(value),lang+':'+key);}for(const type of Object.keys(E.ITEMS))assert(texts[lang]['item_'+type]);}
 });

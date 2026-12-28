@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Oficina de novos brilhos",
       "description": "Lave, escove e dê brilho a nove tesouros ilustrados para revelar desenhos e pequenas histórias."
+    },
+    "vi": {
+      "title": "Tân trang đồ cũ",
+      "description": "Dọn dẹp, sắp xếp, sơn lại và đúc 27 món quà lưu niệm cho khách hàng. Lấy những câu chuyện của họ."
+    },
+    "tr": {
+      "title": "Eskiyi yenile",
+      "description": "Temizle, parçaları yerleştir, yeniden boya ve müşteriler için 27 hatırası bas. Hikayelerini topla."
+    },
+    "id": {
+      "title": "Benda Lama Bersemi",
+      "description": "Bersihkan, sesuaikan bagian, cat ulang dan cetak 27 kenang-kenangan untuk pelanggan. Kumpulkan cerita mereka."
+    },
+    "zh-TW": {
+      "title": "舊物煥新所",
+      "description": "洗淨、拼合、補色、壓印，接下顧客委託，收集 27 件舊物的故事。"
+    },
+    "ru": {
+      "title": "Вторая жизнь вещей",
+      "description": "Чистые, подходят части, перекрасить и тиснением 27 сувениров для клиентов. Собирать их истории."
+    },
+    "it": {
+      "title": "Oggetti ritrovati",
+      "description": "Pulire, adattare i pezzi, ridipingere e goffrare 27 souvenir per i clienti. Raccogliete le loro storie."
     }
   }
 }

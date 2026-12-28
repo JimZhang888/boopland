@@ -87,7 +87,7 @@
     set('stats',tr('hits')+' × '+a.hits+'    ·    '+tr('wall')+' × '+a.wall);
     if(mode==='battle'){
       const disabled=left>1e-8||a.spin<=6;
-      action.setAttribute('aria-disabled',disabled);
+      if(action.getAttribute('aria-disabled')!==String(disabled))action.setAttribute('aria-disabled',disabled);
       action.style.setProperty('--fill',100*(1-left/1.4)+'%');
       set('action',a.spin<=6?tr('low'):disabled?tr(text)+'  '+(Math.ceil(left*10)/10).toFixed(1)+' s':tr('dash'));
     }

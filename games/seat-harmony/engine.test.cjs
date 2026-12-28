@@ -93,13 +93,13 @@ test('restores mid-puzzle history and safely resets malformed or incompatible sa
   }
   assert.equal(E.restore(null,levels).recovered,false);
 });
-test('eight language dictionaries have complete keys, placeholders and no Chinese fallbacks',()=>{
-  assert.deepEqual(Object.keys(dict).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+test('fourteen language dictionaries have complete keys, placeholders and no Chinese fallbacks',()=>{
+  assert.deepEqual(Object.keys(dict).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const keys=Object.keys(dict.en).sort();
   for(const [locale,d] of Object.entries(dict)){
     assert.deepEqual(Object.keys(d).sort(),keys,locale);
     for(const k of keys){assert.ok(d[k].length>0);assert.deepEqual((d[k].match(/\{\w+\}/g)||[]).sort(),(dict.en[k].match(/\{\w+\}/g)||[]).sort(),locale+': '+k);}
-    if(!['zh-CN','ja'].includes(locale))assert.ok(!/[\u3400-\u9fff]/u.test(Object.values(d).join('')));
+    if(!['zh-CN','zh-TW','ja'].includes(locale))assert.ok(!/[\u3400-\u9fff]/u.test(Object.values(d).join('')));
   }
 });
 

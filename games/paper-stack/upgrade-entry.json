@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Empilhe na linha verde ou troque uma fatia por um bilhete. Complete nove plantas."
+    },
+    "vi": {
+      "description": "Đổi màu xanh hoặc đổi miếng bánh cho vé. Xây 9 tháp hay chơi vô tận."
+    },
+    "tr": {
+      "description": "Yeşil üzerinde yığılın ya da bir parçayı biletle değiştirin. Dokuz kule inşa et veya sonsuza kadar oyna."
+    },
+    "id": {
+      "description": "Tumpukan di hijau atau tukarkan potongan untuk tiket. Bangun sembilan menara atau bermain tanpa henti."
+    },
+    "zh-TW": {
+      "description": "點準綠線疊高樓，切邊換金票，巧用膠帶完成九張藍圖。"
+    },
+    "ru": {
+      "description": "Сток на зеленый или торговать кусок на билет. Построить девять башен или играть бесконечно."
+    },
+    "it": {
+      "description": "Stack sul verde o scambiare una fetta per un biglietto. Costruisci nove torri o gioca senza fine."
     }
   }
 }

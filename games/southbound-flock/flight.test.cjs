@@ -99,7 +99,7 @@ test('Catalogue and all dynamic messages have complete dictionaries',()=>{
  require('./words.js');
  delete global.BooplandI18n;
  const entry=require('./catalog-entry.json');
- assert.equal(Object.keys(dict).length,8);
+ assert.equal(Object.keys(dict).length,14);
  for(const [lang,words] of Object.entries(dict)){
   assert.equal(words.title,lang==='zh-CN'?entry.title:entry.locales[lang].title);
   for(const [key,word] of Object.entries(dict.en)){

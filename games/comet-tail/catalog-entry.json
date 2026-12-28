@@ -13,6 +13,12 @@
     "fr": {"title":"À mes trousses","description":"Guide le lapin vers chaque étoile. Elle file dans ton élan et rebondit. Esquive-la !"},
     "de": {"title":"Sternenjagd","description":"Zieh den Hasen zum hellen Stern. Er fliegt in Laufrichtung davon und prallt zurück. Weiche aus!"},
     "es": {"title":"Me siguen las estrellas","description":"Guía al conejo hacia cada estrella. Saldrá en tu dirección y rebotará. ¡Esquívala!"},
-    "pt-BR": {"title":"Estrelas atrás de mim","description":"Leve o coelho até cada estrela. Ela segue sua direção e volta ao bater na parede. Desvie!"}
+    "pt-BR": {"title":"Estrelas atrás de mim","description":"Leve o coelho até cada estrela. Ela segue sua direção e volta ao bater na parede. Desvie!"},
+    "vi": {"title":"Sao đuổi theo tôi","description":"Đưa con thỏ đến mỗi ngôi sao sáng. Nó bay về hướng của anh và nảy lên. Tránh ra!"},
+    "tr": {"title":"Yıldızlar peşimde","description":"Tavşanı her parlak yıldıza yönlendir. Senin yönüne doğru uçar ve geri döner. Kaç!"},
+    "id": {"title":"Dikejar Bintang","description":"Panduan kelinci ke setiap bintang terang. Itu terbang ke arahmu dan terbalik. Menjauh!"},
+    "zh-TW": {"title":"星星追著我","description":"拖曳白兔收亮星，星星沿前進方向飛出。快躲開反彈回來的紅星！"},
+    "ru": {"title":"Звёзды вдогонку","description":"Руководство кролика к каждой яркой звезды. Он летит в вашем направлении и отскакивает назад. Убегай!"},
+    "it": {"title":"Stelle all’inseguimento","description":"Guida il coniglio a ogni stella luminosa. Vola via nella tua direzione e rimbalza indietro. Schivatelo!"}
   }
 }

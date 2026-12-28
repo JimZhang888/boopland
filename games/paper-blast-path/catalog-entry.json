@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Trilha de Pipoca",
       "description": "Viaje com três tipos de onda, abra dobras de papel e explore 24 salas conectadas para levar a primavera ao farol."
+    },
+    "vi": {
+      "title": "Lối nhỏ bỏng ngô",
+      "description": "Đi trên ba loại bom, xé giấy và khám phá 24 phòng liên kết để mang mùa xuân đến một ngọn hải đăng."
+    },
+    "tr": {
+      "title": "Patlamış mısır yolu",
+      "description": "Üç çeşit patlayıcıya bin, kağıt katlarını kır ve baharı bir deniz fenerine taşımak için 24 bağlantılı odayı keşfedin."
+    },
+    "id": {
+      "title": "Jalur Berondong",
+      "description": "Berjalan tiga jenis ledakan, lipatan kertas terkoyak dan menjelajahi 24 kamar terhubung untuk membawa musim semi ke sebuah menara."
+    },
+    "zh-TW": {
+      "title": "爆米花小徑",
+      "description": "用三種爆風跳過紙頁、撕開摺痕，走遍 24 間相連紙景，把春天送到燈塔。"
+    },
+    "ru": {
+      "title": "Тропа попкорна",
+      "description": "Ездить три вида взрыва, разорвать бумажные складки и исследовать 24 связанных комнат, чтобы нести весну на маяк."
+    },
+    "it": {
+      "title": "Sentiero di popcorn",
+      "description": "Guida tre tipi di esplosioni, strappa pieghe di carta ed esplora 24 stanze collegate per portare la primavera a un faro."
     }
   }
 }

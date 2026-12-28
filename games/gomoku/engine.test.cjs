@@ -108,10 +108,10 @@ test('hard search yields for UI, supports cancellation and respects a short budg
   assert.ok(performance.now() - start < 300);
 });
 
-test('eight complete dictionaries and the lobby entry cover every bound UI key', () => {
+test('fourteen complete dictionaries and the lobby entry cover every bound UI key', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(`${__dirname}/translations.js`, 'utf8'), { BooplandI18n: { register: (_, value) => { dictionaries = value; } } });
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   const keys = Object.keys(dictionaries.en).sort();
   for (const dict of Object.values(dictionaries)) {
     assert.deepEqual(Object.keys(dict).sort(), keys);
@@ -125,7 +125,7 @@ test('eight complete dictionaries and the lobby entry cover every bound UI key',
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(`${__dirname}/../../gamelist.js`, 'utf8'), context);
   const games = context.window.GAME_LIST.filter(game => game.path === './games/gomoku/index.html');
-  assert.equal(games.length, 1); assert.equal(Object.keys(games[0].locales).length, 7);
+  assert.equal(games.length, 1); assert.equal(Object.keys(games[0].locales).length, 13);
   for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     assert.ok(fs.existsSync(`${__dirname}/${path.split(/[?#]/, 1)[0]}`), path);
   }

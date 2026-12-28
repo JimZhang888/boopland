@@ -4,16 +4,16 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const dictionaries = require('./strings.js');
-test('all eight languages cover every message and preserve interpolation placeholders', () => {
+test('all fourteen languages cover every message and preserve interpolation placeholders', () => {
   const keys = Object.keys(dictionaries.en).sort();
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   for (const [language, messages] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(messages).sort(), keys);
     for (const key of keys) {
       assert.equal(typeof messages[key], 'string', `${language}.${key}`);
       assert.ok(messages[key].trim(), `${language}.${key}`);
       assert.deepEqual([...messages[key].matchAll(/\{\w+\}/g)].map(m => m[0]).sort(), [...dictionaries.en[key].matchAll(/\{\w+\}/g)].map(m => m[0]).sort(), `${language}.${key}`);
-      if (['en', 'fr', 'de', 'es', 'pt-BR'].includes(language)) assert.ok(!/[\u3400-\u9fff]/.test(messages[key]), `${language}.${key} must not fall back to Chinese`);
+      if (['en', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'ru', 'it'].includes(language)) assert.ok(!/[\u3400-\u9fff]/.test(messages[key]), `${language}.${key} must not fall back to Chinese`);
     }
   }
 });

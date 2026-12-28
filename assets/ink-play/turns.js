@@ -60,9 +60,11 @@ Ink.mount = function (r, view) {
   let future = [],
     duels = {};
   let count = book.length;
+  const trials = book.trials && $('challenge');
+  const prefix = mode => mode === 3 ? 't:' : mode === 2 ? 'f:' : mode ? 'p:' : '';
   const identity = () =>
-    (vs ? 'v:' : '') + (chosen ? 'c:' + chosen : (plus === 2 ? 'f:' : plus ? 'p:' : '') + level);
-  const pages = mode => (mode === 2 && book.friendly ? book.friendly : mode ? book.special : book);
+    (vs ? 'v:' : '') + (chosen ? 'c:' + chosen : prefix(plus) + level);
+  const pages = mode => (mode === 3 && trials ? book.trials : mode === 2 && book.friendly ? book.friendly : mode ? book.special : book);
   const currentRow = () => (chosen ? view.creator.decode(chosen) : pages(plus)[level]);
   const quick = () => (plus && plus !== 2 ? T('intro') : T('quick'));
   function replay(row, path) {
@@ -161,6 +163,18 @@ Ink.mount = function (r, view) {
     const steps = replay(currentRow(), trace.moves);
     if (steps.length) review(steps, saved ? 'best' : 'review', trace.moves, trace.assist);
   }
+  // Opt-in post-game review. Find a player's first loss of achievable value,
+  // including the cost of the current move. Never reveal a solution or change the save.
+  function turningPoint() {
+    if (!trials || !r.quality || !log?.length || vs || lastResult === 3) return null;
+    const frames = replay(currentRow(), log);
+    for (let i = 0; i + 1 < frames.length; i++) {
+      if (view.duo && frames[i].turn) continue;
+      const a = r.quality(frames[i]), b = r.quality(frames[i + 1]);
+      if (b < a) return { frames, i, a, b };
+    }
+    return null;
+  }
   function album() {
     const friendly = browse === 2 && book.friendly,
       rows = pages(browse),
@@ -172,7 +186,7 @@ Ink.mount = function (r, view) {
     let stars = 0;
     const buttons = rows
       .map((_, i) => {
-        const name = (friendly ? 'f:' : browse ? 'p:' : '') + i,
+        const name = prefix(browse) + i,
           points = records[name] || 0;
         stars += points;
         const draft = drafts[(friendly || vs ? 'v:' : '') + name],
@@ -193,8 +207,9 @@ Ink.mount = function (r, view) {
       <div class="status">◆ ${T('green')} ${count(1)}　＝ ${count(2)}　● ${T('red')} ${count(-1)}</div>
       <div class="map">${buttons}</div>`;
     }
-    return `<div class="row"><button data-to="plain" class="${browse ? '' : 'strong'}">${T('main')}</button><button data-to="extra" class="${browse ? 'strong' : ''}">${T('chapter')}</button></div>
- ${browse ? '<p class="recipe">' + T('newRule') + '</p>' : ''}
+    return `<div class="row"><button data-to="plain" class="${browse ? '' : 'strong'}">${T('main')}</button><button data-to="extra" class="${browse && browse !== 3 ? 'strong' : ''}">${T('chapter')}</button></div>
+ ${trials ? '<div class="row"><button data-to="trial" class="' + (browse === 3 ? 'strong' : '') + '">✦ ' + T('challenge') + '</button></div>' : ''}
+ ${browse ? '<p class="recipe">' + T(browse === 3 ? 'trialHow' : 'newRule') + '</p>' : ''}
  <div class="row"><button data-to="day" data-idx="${idx}">${T('daily')} · ${idx + 1}</button>${view.duo ? '<button data-to="mode">' + T(vs ? 'solo' : 'duo') + '</button>' : ''}${view.creator ? '<button data-to="create">' + T('make') + '</button>' : ''}</div>
  ${book.friendly ? '<div class="row"><button data-to="friendly">' + T('fair') + '</button></div>' : ''}
  ${here || log?.length ? '<div class="row">' + (here ? '<button data-to="best">' + T('best') + ' · ' + here.moves.length + '</button>' : '') + (log?.length ? '<button data-to="review">' + T('review') + '</button>' : '') + '</div>' : ''}
@@ -446,6 +461,7 @@ Ink.mount = function (r, view) {
     if (redoButton) redoButton.disabled = locked || !future.length || selected != null || !log;
     $('undo').disabled = !trail.length && !locked && selected == null;
     $('chapter').disabled = $('levels').disabled = $('help').disabled = locked;
+    if (trials) trials.disabled = locked;
     $('tip').disabled = locked || vs || !!s.end;
     $('stage').setAttribute('aria-busy', String(locked));
     for (const elem of document.querySelectorAll('[data-choice]')) {
@@ -473,6 +489,12 @@ Ink.mount = function (r, view) {
     if (plus === 2) $('levels').innerHTML = icon('levels') + ' ◆ ' + (level + 1) + ' / ' + count;
     $('chapter').textContent = T(plus ? 'main' : 'extra');
     $('chapter').title = T(plus ? 'main' : 'chapter');
+    if (trials) {
+      trials.setAttribute('aria-pressed', String(plus === 3));
+      trials.title = T('challenge');
+      trials.setAttribute('aria-label', T('challenge'));
+      trials.querySelector('span').textContent = T('challenge');
+    }
     $('levels').title = T('levels');
     $('levels').setAttribute('aria-label', T('levels') + ' ' + (level + 1));
   }
@@ -555,6 +577,7 @@ Ink.mount = function (r, view) {
       const art = view.tutorial?.(s);
       content = `${art ? '<svg class="help-art" viewBox="0 0 400 142" stroke-linejoin="round" stroke-linecap="round">' + art + '</svg>' : ''}<p>${quick()}</p><p>${plus && scope === 'monster-outfit' ? [0, 1, 2, 3].map(v => T('item' + v)).join('\n') : T('how')}</p>${plus ? '<p class="recipe">' + (plus === 2 ? T('fairHow') : T('chapter') + ' · ' + T('newRule')) + '</p>' : ''}${vs ? '' : '<p>' + T('hintCost') + '</p>'}<div class="row"><button class="strong" data-to="resume">${T('resume')}</button></div>`;
     }
+    if (k === 'help' && plus === 3 && trials) content = content.replace(T('chapter') + ' · ' + T('newRule'), T('challenge') + ' · ' + T('trialHow'));
     if (k === 'levels') content = album();
     if (k === 'film') {
       title = film.title;
@@ -572,6 +595,15 @@ Ink.mount = function (r, view) {
       content =
         (vs ? '' : seal) +
         `<p class="status">${reason}</p><div class="row">${trail.length ? '<button data-to="undo">' + T('undo') + '</button>' : ''}<button data-to="new">${T('again')}</button>${ok || vs ? '<button data-to="next" class="strong">' + T(level === count - 1 ? 'levels' : 'next') + '</button>' : ''}</div>`;
+    }
+    if (k === 'result' && trials) {
+      const point = turningPoint();
+      if (point) {
+        const turn = view.duo ? 1 + point.i / 2 : point.i + 1;
+        content += '<div class="diagnosis"><p>' + T('swing') + ' ' + turn + ' · ' +
+          T('metric') + ' ' + view.describe(point.a) + ' → ' + view.describe(point.b) +
+          '</p><button data-to="pivot">' + T('inspect') + '</button></div>';
+      }
     }
     if (k === 'result' && log?.length)
       content +=
@@ -728,6 +760,7 @@ Ink.mount = function (r, view) {
   });
   listen($('again'), () => restart());
   listen($('chapter'), () => openAlbum(!plus));
+  if (trials) listen(trials, () => openAlbum(3));
   listen($('levels'), () => {
     browse = plus;
     dialog('levels');
@@ -776,7 +809,7 @@ Ink.mount = function (r, view) {
     }
     if (!b) return;
     if (b.hasAttribute('data-idx')) {
-      enter(+b.dataset.idx, browse, null, vs, true);
+      enter(+b.dataset.idx, browse, null, trials && plus === 2 && browse !== 2 ? false : vs, true);
       return;
     }
     if (b.hasAttribute('data-shelf')) {
@@ -808,6 +841,18 @@ Ink.mount = function (r, view) {
       case 'friendly':
         openAlbum(2);
         break;
+      case 'trial':
+        if (trials) openAlbum(3);
+        break;
+      case 'pivot': {
+        const point = turningPoint();
+        if (point) {
+          film = { steps: point.frames, title: 'inspect', moves: log, assistFlag: assist };
+          slide = point.i;
+          dialog('film');
+        }
+        break;
+      }
       case 'solo':
         enter(0, false, null, false, true);
         break;
@@ -902,8 +947,8 @@ Ink.mount = function (r, view) {
       } = saved);
       count = chosen ? 1 : pages(plus).length;
       if (redoButton) {
-        plus = plus === 2 && book.friendly ? 2 : !!plus;
-        vs = !!view.duo && (plus === 2 || !!vs);
+        plus = plus === 3 && trials ? 3 : plus === 2 && book.friendly ? 2 : !!plus;
+        vs = (plus === 2 && !!trials) || (!!view.duo && (plus === 2 || !!vs));
         duels = filtered(saved.duels, isDuel);
         records = filtered(records, isStar);
         best = filtered(best, isLine);

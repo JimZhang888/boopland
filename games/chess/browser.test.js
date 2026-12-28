@@ -62,10 +62,10 @@ test('viewport fit: small portrait, short landscape, tablet and desktop',async()
     fs.writeFileSync(path.join(root,'verification','viewports.json'),JSON.stringify(report,null,2));assert.deepEqual(errors,[]);
   }finally{await context.close();}
 });
-test('all eight locales, long text layouts, labels, language-preserving return',async()=>{
+test('all fourteen locales, long text layouts, labels, language-preserving return',async()=>{
   const {context,page,errors}=await fresh();try{
     await start(page);
-    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
       await page.evaluate(lang=>BooplandI18n.setLanguage(lang,false),lang);assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.notEqual(await page.title(),'chess.pageTitle');
       assert.match(await page.locator('.back').getAttribute('href'),new RegExp('lang='+lang));
       for(const [width,height] of [[320,568],[568,320]]){await page.setViewportSize({width,height});await page.waitForTimeout(50);const l=await layout(page);assert.equal(l.outside.length,0,lang+JSON.stringify(l));assert.ok(l.scrollWidth<=width&&l.scrollHeight<=height,lang+JSON.stringify(l));}

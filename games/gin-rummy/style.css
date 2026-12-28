@@ -389,3 +389,7 @@ select{font:inherit;font-size:14px;max-width:100%;padding:8px;background:#fff8ea
 .finish-friend.smile .eyes{transform-origin:60px 55px;transform:scaleY(.42)}
 @media(max-height:540px){.plot svg{height:40px}}
 @media(max-width:380px){.result-score{gap:7px}.result-score>strong{font-size:36px}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

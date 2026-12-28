@@ -8,11 +8,11 @@ function softPlay(factory) {
     storage = 'boopland.' + scope + '.v1';
   const common = {
     pause:
-      '暂停与玩法|Pause & tips|一時停止と遊び方|일시 정지 및 방법|Pause et règles|Pause und Hilfe|Pausa y ayuda|Pausa e ajuda',
-    restart: '再来一局|Restart|やり直す|다시 시작|Rejouer|Neustart|Reiniciar|Recomeçar',
-    resume: '继续|Continue|つづける|계속|Continuer|Weiter|Continuar|Continuar',
-    score: '得分|Score|スコア|점수|Score|Punkte|Puntos|Pontos',
-    best: '最高分|Best|最高記録|최고 점수|Record|Rekord|Récord|Recorde'
+      '暂停与玩法|Pause & tips|一時停止と遊び方|일시 정지 및 방법|Pause et règles|Pause und Hilfe|Pausa y ayuda|Pausa e ajuda|Dừng & gợi ý|Durdur & ipuçları|Jeda & tip|暫停與玩法|Пауза и советы|Pausa & consigli',
+    restart: '再来一局|Restart|やり直す|다시 시작|Rejouer|Neustart|Reiniciar|Recomeçar|Chơi lại|Baştan|Ulang|再來一局|Заново|Riavvia',
+    resume: '继续|Continue|つづける|계속|Continuer|Weiter|Continuar|Continuar|Tiếp tục|Devam|Lanjut|繼續|Продолжить|Continua',
+    score: '得分|Score|スコア|점수|Score|Punkte|Puntos|Pontos|Điểm|Puan|Skor|得分|Счёт|Punti',
+    best: '最高分|Best|最高記録|최고 점수|Record|Rekord|Récord|Recorde|Kỷ lục|Rekor|Terbaik|最高分|Рекорд|Record'
   };
   const messages = {};
   for (const [k, row] of Object.entries({ ...common, ...playWords })) {
@@ -269,12 +269,15 @@ function softPlay(factory) {
     change('hint', state.end ? t('restart') : preview || (note ? t(note.key, note.values) : hint));
     $('hint').style.color = preview || note ? 'var(--ink)' : '';
     change('act', act);
-    $('act').disabled = !!disabled || paused || !!state.end;
+    const blocked = !!disabled || paused || !!state.end;
+    if ($('act').disabled !== blocked) $('act').disabled = blocked;
     canvas.style.cursor = state.end ? 'default' : 'pointer';
   }
   function panel(show) {
     move = null;
     paused = show;
+    last = 0;
+    if (!paused) run();
     $('sheet').hidden = !show;
     $('sheet').classList.toggle('result', !!state.end);
     $('act').hidden = !!state.end;
@@ -361,6 +364,7 @@ function softPlay(factory) {
     wasActive = false,
     drawAt = 0;
   function tick(now) {
+    raf = 0;
     const dt = last ? Math.min(0.066, (now - last) / 1000) : 0;
     last = now;
     if (!paused) {
@@ -377,7 +381,7 @@ function softPlay(factory) {
       if (wasActive && !active) save();
       if (note && (note.secs -= dt) <= 0) note = null;
       for (const f of fx) f.p += dt / f.dur;
-      fx = fx.filter((f) => f.p < 1);
+      if (fx.length) fx = fx.filter((f) => f.p < 1);
       if (state.end && !fx.length) panel(true);
       else if (active || wasActive || move || fx.length || now - drawAt >= (reduced && !note ? 300 : 55)) {
         render();
@@ -385,7 +389,7 @@ function softPlay(factory) {
       }
       wasActive = active;
     }
-    raf = requestAnimationFrame(tick);
+    run();
   }
   function suspend() {
     move = null;
@@ -395,7 +399,7 @@ function softPlay(factory) {
     last = 0;
   }
   function run() {
-    if (!document.hidden && !raf) raf = requestAnimationFrame(tick);
+    if (!paused && !document.hidden && !raf) raf = requestAnimationFrame(tick);
   }
   document.addEventListener('visibilitychange', () => (document.hidden ? suspend() : run()));
   addEventListener('pagehide', suspend);

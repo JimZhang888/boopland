@@ -62,14 +62,14 @@ test('zero-star wins unlock the next level; malformed saves cannot unlock arbitr
   const bad=E.cleanSave({best:[NaN,3,9,-4],current:100,sound:'yes'});assert.equal(bad.current,0);assert.equal(bad.unlocked,0);assert.equal(bad.sound,false);
   assert.equal(E.cleanSave({best:Array(12).fill(3),current:11}).unlocked,11);
 });
-test('all eight dictionaries have matching keys and interpolation values', () => {
+test('all fourteen dictionaries have matching keys and interpolation values', () => {
   let messages;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register(scope,words){assert.equal(scope,'ropeGarden');messages=words;}}});
-  assert.equal(Object.keys(messages).length,8);const keys=Object.keys(messages.en).sort();
+  assert.equal(Object.keys(messages).length,14);const keys=Object.keys(messages.en).sort();
   for(const words of Object.values(messages)){assert.deepEqual(Object.keys(words).sort(),keys);for(const key of keys){assert.equal(typeof words[key],'string');assert.ok(words[key].length);assert.deepEqual((words[key].match(/\{\w+\}/g)||[]).sort(),(messages.en[key].match(/\{\w+\}/g)||[]).sort());}}
 });
 test('lobby entry is unique and every local page resource exists', () => {
   const root=path.resolve(__dirname,'../..'),context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);
-  const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/cut-the-rope/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);
+  const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/cut-the-rope/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,13);
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const [,url]of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(url.startsWith('./')||url.startsWith('../'))assert.ok(fs.existsSync(path.resolve(__dirname,url.split(/[?#]/, 1)[0])),url);}
 });

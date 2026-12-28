@@ -91,7 +91,7 @@ for (const language of ['zh-CN', 'de']) for (const viewport of [
   assert.deepEqual(errors, []); await context.close();
 });
 
-test('all eight dictionaries, translated document titles, and language changes preserve progress', async () => {
+test('all fourteen dictionaries, translated document titles, and language changes preserve progress', async () => {
   const { context, page, errors } = await open(); await start(page); await move(page, 'h1');
   for (const language of Object.keys(dictionaries)) {
     await page.evaluate(language => BooplandI18n.setLanguage(language), language);

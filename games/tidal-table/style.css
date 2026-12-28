@@ -80,3 +80,7 @@ dialog{width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 32px);border
   #dialog .intro-steps > div { line-height:1.35; text-wrap:balance; }
   #dialog .intro-steps svg { height:32px; margin-bottom:3px; }
 }
+
+@media (max-width: 480px) {
+  :lang(de) .brand h1 { font-size: 16px; letter-spacing: normal; }
+}

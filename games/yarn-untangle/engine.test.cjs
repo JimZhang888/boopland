@@ -82,11 +82,11 @@ test('hints also recover from 480 arbitrary player arrangements without stacking
     assert.equal(E.analyze(level, nodes).solved, true);
   }
 });
-test('eight dictionaries cover static and dynamic copy with matching placeholders', () => {
+test('fourteen dictionaries cover static and dynamic copy with matching placeholders', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'), { window: { BooplandI18n: { register: (_, data) => dictionaries = data } } });
   const keys = Object.keys(dictionaries.en).sort();
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   for (const [language, dictionary] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(dictionary).sort(), keys, language);
     for (const key of keys) {
@@ -103,7 +103,7 @@ test('lobby has exactly one entry with valid assets and all seven other locales'
   const entries = context.window.GAME_LIST.filter(item => item.path === './games/yarn-untangle/index.html');
   assert.equal(entries.length, 1);
   for (const field of ['path','cover']) assert.ok(fs.existsSync(path.resolve(root,entries[0][field])));
-  assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(Object.keys(entries[0].locales).length, 13);
 });
 
 test('all 288 daily boards repeat after the cycle, differ from the album and have a legal hint route', () => {

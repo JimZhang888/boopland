@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Encontre pares livres em 24 formatos, jogue o desafio diário e reveja suas jogadas."
+    },
+    "vi": {
+      "description": "Đặt gạch miễn phí trong 24 bảng, thử giao dịch hàng ngày và chơi lại các bước để xem những gì mở ra."
+    },
+    "tr": {
+      "description": "24 farklı düzenlemede ücretsiz taşlarla eşleşin, günlük anlaşmayı deneyin ve neyin açıldığını görmek için hareketleri tekrarlayın."
+    },
+    "id": {
+      "description": "Match ubin gratis di 24 tata letak, coba kesepakatan harian dan replay gerakan untuk melihat apa yang dibuka."
+    },
+    "zh-TW": {
+      "description": "在 24 種疊牌佈局裡找出自由對子，每天解一局，覆盤看看哪一步開啟了新牌。"
+    },
+    "ru": {
+      "description": "Сопоставьте бесплатные плитки в 24 макетах, попробуйте ежедневную сделку и повторите ход, чтобы увидеть, что открылось."
+    },
+    "it": {
+      "description": "Abbina piastrelle libere in 24 layout, prova l'affare giornaliero e rigioca le mosse per vedere cosa si è aperto."
     }
   }
 }

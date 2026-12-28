@@ -78,14 +78,15 @@
     const below=p=>p.row<row;
     const canDescend=!state.pending && targets.some(below);
     if (!canDescend) descending=false;
-    $('descent').hidden=!canDescend;
+    $('descent').toggleAttribute('hidden', !canDescend);
 
     if(!state.pending) {
       if(hint[0] && targets.some(p=>p.id===hint[0].hold)) descending=E.hand(state,hint[0].hold).row<row;
       if(targets.length && targets.every(below)) descending=true;
       targets=targets.filter(p=>below(p)===descending);
     }
-    $('descent').setAttribute('aria-pressed',descending);
+    if ($('descent').getAttribute('aria-pressed') !== String(descending))
+      $('descent').setAttribute('aria-pressed',descending);
     targets.sort((a, b) => b.y - a.y || a.x - b.x);
     targets=targets.slice(0,9);
     const next=hint[0]?.[state.pending?'foot':'hold'];
@@ -224,13 +225,12 @@
     $('cancelButton').hidden = !state.pending;
     setText('pitonCount', state.inventory.pitons); setText('foodCount', state.inventory.food); setText('teaCount', state.inventory.tea);
     setText('notesCount', t('notesCount', { n:E.notes(state),max:E.length(state) })+' · '+t(state.kit));
-    for (const id of ['restButton','pitonButton','foodButton','teaButton']) $(id).disabled = !started || state.phase !== 'climbing' || state.paused;
-    const inactive=$('restButton').disabled;
-    $('restButton').disabled=inactive || !gain || state.stamina>=100;
+    const inactive = !started || state.phase !== 'climbing' || state.paused;
+    $('restButton').toggleAttribute('disabled', inactive || !gain || state.stamina>=100);
     $('restButton').classList.toggle('available',!$('restButton').disabled);
-    $('pitonButton').disabled=inactive || !!state.pending || !state.inventory.pitons || state.anchor?.hold===state.hold;
-    $('foodButton').disabled=inactive || !state.inventory.food || (state.stamina>=100 && state.health>=100);
-    $('teaButton').disabled=inactive || !state.inventory.tea;
+    $('pitonButton').toggleAttribute('disabled', inactive || !!state.pending || !state.inventory.pitons || state.anchor?.hold===state.hold);
+    $('foodButton').toggleAttribute('disabled', inactive || !state.inventory.food || (state.stamina>=100 && state.health>=100));
+    $('teaButton').toggleAttribute('disabled', inactive || !state.inventory.tea);
     if (force) { taskList($('goals'),false); routeMap($('routeMap')); setText('saveStatus', t(book.durable ? 'savedNotice' : 'saveOff')); }
     syncTargets();
   }

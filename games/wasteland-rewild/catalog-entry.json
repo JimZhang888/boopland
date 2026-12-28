@@ -12,6 +12,12 @@
     "fr": { "title": "Le retour du vivant", "description": "Restaurez huit terres arides grâce au sol sain, à l’eau et aux habitats. Accueillez la faune, recyclez les machines et laissez un écosystème autonome." },
     "de": { "title": "Wildnis kehrt zurück", "description": "Belebe acht Ödlande mit sauberem Boden, Wasser und Lebensräumen. Begrüße Tiere, recycle jede Maschine und hinterlasse eine selbständige Natur." },
     "es": { "title": "Vuelve la vida", "description": "Restaura ocho tierras áridas con suelo limpio, agua y hábitats. Atrae fauna, recicla las máquinas y deja un ecosistema autónomo." },
-    "pt-BR": { "title": "O retorno do verde", "description": "Restaure oito regiões áridas com solo limpo, água e habitats. Acolha a fauna, recicle as máquinas e deixe um ecossistema autossuficiente." }
+    "pt-BR": { "title": "O retorno do verde", "description": "Restaure oito regiões áridas com solo limpo, água e habitats. Acolha a fauna, recicle as máquinas e deixe um ecossistema autossuficiente." },
+    "vi": {"title":"Phủ xanh đất hoang","description":"Tái tạo tám vùng hoang vu với đất sạch, nước và môi trường sống. Chào mừng động vật hoang dã, tái chế mọi máy móc và để lại một hệ sinh thái tự duy trì."},
+    "tr": {"title":"Çölü yeşert","description":"Sekiz kurak bölgeyi temiz toprak, su ve yaşam alanlarıyla yeniden inşa etmek. Yaban hayatı hoşgeldin, her makineyi geri dönüştür ve kendi kendini destekleyen bir ekosistem bırak."},
+    "id": {"title":"Hijaukan Gurun","description":"Memulihkan delapan wilayah yang tandus dengan tanah, air dan habitat yang bersih. Selamat datang hewan liar, daur ulang setiap mesin dan meninggalkan ekosistem yang mandiri."},
+    "zh-TW": {"title":"荒原復綠","description":"在八片荒原規劃淨化、供水與群落，迎回動物，最後回收設施，讓生態獨立生長。"},
+    "ru": {"title":"Оживи пустошь","description":"Восстановление восьми бесплодных районов с чистыми почвами, водой и средой обитания. Приветствуйте дикую природу, перерабатывайте каждую машину и оставляйте самодостаточную экосистему."},
+    "it": {"title":"Rinverdisci la terra","description":"Ripristina otto regioni sterili con terreno, acqua e habitat puliti. Accogli la fauna selvatica, ricicla ogni macchina e lascia un ecosistema autosufficiente."}
   }
 }

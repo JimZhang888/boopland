@@ -7,6 +7,12 @@
     "fr": { "description": "Bois, cordes et fourgon postal. Relevez 54 défis et celui du jour, puis gardez vos plans les plus économiques." },
     "de": { "description": "Baue mit Holz und Seilen für den Postwagen. Meistere 54 Brücken und die Tagesroute und sichere deine günstigsten Pläne." },
     "es": { "description": "Tiende un puente de madera y cuerdas para el correo. Supera 54 cruces y la ruta diaria y guarda tus planos más económicos." },
-    "pt-BR": { "description": "Construa pontes de madeira e corda para o furgão postal. Encare 54 travessias e a rota diária e salve seus projetos mais baratos." }
+    "pt-BR": { "description": "Construa pontes de madeira e corda para o furgão postal. Encare 54 travessias e a rota diária e salve seus projetos mais baratos." },
+    "vi": {"description":"Vẽ cầu gỗ và căng dây cáp để xe thư chở đầy hàng qua sông. Chinh phục 54 màn và tuyến thư hằng ngày, rồi lưu bản vẽ tiết kiệm nhất."},
+    "tr": {"description":"Ahşap köprüyü çiz, halatları bağla ve yüklü posta aracını karşıya geçir. 54 bölümü ve günlük rotayı dene, en ucuz planlarını kaydet."},
+    "id": {"description":"Gambar jembatan kayu dan pasang kabel agar mobil pos yang penuh muatan bisa menyeberang. Coba 54 level dan rute harian, lalu simpan rancangan paling hemat."},
+    "zh-TW": {"description":"畫木橋，系吊索，讓郵車滿載過橋。挑戰 54 關和每日郵路，存下最省錢的藍圖。"},
+    "ru": {"description":"Нарисуй деревянный мост и закрепи тросы, чтобы по нему проехал гружёный почтовый фургон. Пройди 54 уровня и маршрут дня, сохрани самые выгодные чертежи."},
+    "it": {"description":"Disegna un ponte di legno e fissa i cavi per far passare il furgone della posta a pieno carico. Prova 54 livelli e il percorso del giorno, poi salva i progetti più economici."}
   }
 }

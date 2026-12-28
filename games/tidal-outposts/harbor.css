@@ -225,3 +225,7 @@ h1{justify-content:center}
 
 
 #until.soon{color:#923622;background:#fae2bb;box-shadow:0 0 0 3px #fae2bb;border-radius:9px}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

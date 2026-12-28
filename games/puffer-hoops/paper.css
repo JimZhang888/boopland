@@ -174,3 +174,8 @@ main:has(#sheet:not([hidden])) #back {background:var(--paper)}
   .maps {grid-template-columns:repeat(4,1fr)}
 }
 @media(prefers-reduced-motion:reduce){* {transition:none!important}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#hold, #sink) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

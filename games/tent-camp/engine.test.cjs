@@ -208,8 +208,8 @@ test('restoration recomputes victory instead of trusting a saved boolean', () =>
   assert.equal(E.restoreState(p, { ...state, history: [{ cells: [], moves: 1 }] }), null);
   assert.equal(E.restoreState(p, { ...state, elapsed: Infinity }), null);
 });
-test('all eight dictionaries have every key and the same placeholder contracts', () => {
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen dictionaries have every key and the same placeholder contracts', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const base = messages.en, variables = s => (s.match(/\{\w+\}/g) || []).sort();
   for (const [lang, dictionary] of Object.entries(messages)) {
     assert.deepEqual(Object.keys(dictionary).sort(), Object.keys(base).sort(), lang);

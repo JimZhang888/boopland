@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Esconde-esconde na sombra",
       "description": "Mova a lanterna para unir as sombras e guiar o pequeno espírito até o portal lunar."
+    },
+    "vi": {
+      "title": "Trốn tìm bóng",
+      "description": "Đưa đèn lên để cùng với bóng tối và dẫn một linh hồn nhỏ đến cửa mặt trăng."
+    },
+    "tr": {
+      "title": "Gölge saklambacı",
+      "description": "Feneri hareket ettir, gölgelere katıl ve küçük bir ruhu ay kapısına götür."
+    },
+    "id": {
+      "title": "Petak Umpet Bayangan",
+      "description": "Pergikan lampu untuk bergabung dengan bayangan dan mengarahkan roh kecil ke pintu bulan."
+    },
+    "zh-TW": {
+      "title": "影子捉迷藏",
+      "description": "轉動提燈，接起樹影，帶小精靈穿過月亮門。"
+    },
+    "ru": {
+      "title": "Прятки с тенями",
+      "description": "Переместите фонарь, чтобы присоединиться к тени и направлять небольшой дух к двери луны."
+    },
+    "it": {
+      "title": "Nascondino d’ombre",
+      "description": "Spostare la lanterna per unirsi alle ombre e guidare un piccolo spirito alla porta della luna."
     }
   }
 }

@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Só mais uma carta",
       "description": "Virar outra carta ou guardar o tesouro? Em cinco rodadas, acompanhe as cartas restantes e guarde seus pontos antes que uma armadilha se repita."
+    },
+    "vi": {
+      "title": "Lật thêm một lá",
+      "description": "Đặt hay cược? Đọc bản đồ, thắp sáng một cái đèn và dùng lông để tránh bẫy. Đối mặt Fox trong 5 vòng hoặc đi theo 6 đường mòn."
+    },
+    "tr": {
+      "title": "Bir kart daha",
+      "description": "Çevir misin yoksa banka mı? Deck'i oku, fener yak ve tuzaklardan kaçmak için tüy kullan. Fox'la beş turda karşılaşırsın ya da altı iz bırakırsın."
+    },
+    "id": {
+      "title": "Satu Kartu Lagi",
+      "description": "Draw atau bank? Baca dek, nyalakan lampu dan gunakan bulu untuk menghindari perangkap. Berhadapan dengan Fox selama lima putaran atau mengambil enam jejak."
+    },
+    "zh-TW": {
+      "title": "再翻一張",
+      "description": "再翻一張，還是收手？看餘牌、點亮提燈、用護羽化險，和小狐比拼五輪尋寶，挑戰六條路線。"
+    },
+    "ru": {
+      "title": "Ещё одна карта",
+      "description": "Обменять или банк? Читайте колоду, зажигайте фонарь и используйте перо, чтобы уклоняться от ловушек. Стойте лицом к лицу с Фоксом в течение пяти раундов или возьмите на шесть следов."
+    },
+    "it": {
+      "title": "Un’altra carta",
+      "description": "Draw o banca? Leggi il mazzo, accendi una lanterna e usa una piuma per schivare le trappole. Affronta Fox in cinque round o affronta sei trail."
     }
   }
 }

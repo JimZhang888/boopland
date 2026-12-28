@@ -232,8 +232,8 @@ test('8 seeded complete games preserve 30 checkers, terminate, and AI uses legal
     assert.ok(won, `seed ${seed} must finish within 600 turns`);
   }
 });
-test('all eight languages have full keys and matching interpolation placeholders', () => {
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen languages have full keys and matching interpolation placeholders', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const keys = Object.keys(messages.en).sort(), vars = text => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [lang, dict] of Object.entries(messages)) {
     assert.deepEqual(Object.keys(dict).sort(), keys, lang);

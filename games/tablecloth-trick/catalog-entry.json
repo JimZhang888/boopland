@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Truque da toalha",
       "description": "Puxe a toalha sem derrubar as xícaras nem o bolo. Consegue derrubar só a geleia sem acordar o gato?"
+    },
+    "vi": {
+      "title": "Kéo khăn trải bàn",
+      "description": "Đập vải đi. Giữ cốc và bánh thẳng đứng, để mèo ngủ và chỉ quét cái lọ mứt thôi!"
+    },
+    "tr": {
+      "title": "Masa örtüsünü çek",
+      "description": "Kağıdı kaldır. Bardakları ve kekleri dik tut, kedinin uyumasını bırak ve sadece reçel kavanozunu kaldır!"
+    },
+    "id": {
+      "title": "Tarik Taplak",
+      "description": "Buang kain itu. Jaga cangkir dan kue tegak, biarkan kucing tidur dan hanya menyentuh jar jahe!"
+    },
+    "zh-TW": {
+      "title": "抽桌布大師",
+      "description": "一把抽走桌布，穩住杯盤和三層蛋糕。別吵醒貓，試試只帶走果醬罐！"
+    },
+    "ru": {
+      "title": "Трюк со скатертью",
+      "description": "Уберите тряпку. Держите чашки и торт вертикально, пусть кот спит и провести только джем банку!"
+    },
+    "it": {
+      "title": "Trucco della tovaglia",
+      "description": "Sbattere via il panno. Mantenere le tazze e torta in posizione verticale, lasciare il gatto dormire e scorrere solo il barattolo di marmellata!"
     }
   },
   "searchAliases": [

@@ -71,7 +71,7 @@ function play(i, seed = 83) {
     }
   };
 }
-test('unique covers, scripts and eight complete translations', () => {
+test('unique covers, scripts and fourteen complete translations', () => {
   let w = {};
   new Function('window', fs.readFileSync(path.join(__dirname, '..', 'gamelist.js'), 'utf8'))(w);
   for (const id of ids) {
@@ -80,9 +80,9 @@ test('unique covers, scripts and eight complete translations', () => {
     assert.equal(file(id, 'cover.webp').slice(0, 4), 'RIFF');
     let words = new Function(file(id, 'words.js') + ';return playWords')();
     for (const [k, v] of Object.entries(words))
-      assert.equal(v.split('|').filter(Boolean).length, 8, id + ' ' + k);
+      assert.equal(v.split('|').filter(Boolean).length, 14, id + ' ' + k);
     assert.equal(list[0].title, words.title.split('|')[0]);
-    assert.equal(Object.keys(list[0].locales).length, 7);
+    assert.equal(Object.keys(list[0].locales).length, 13);
     assert(file(id, 'index.html').includes('data-scripts="4"'));
   }
 });

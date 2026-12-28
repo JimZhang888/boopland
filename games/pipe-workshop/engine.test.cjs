@@ -205,8 +205,8 @@ test('history stays bounded and survives repeated resume/undo at the boundary',(
   for(let k=0;k<E.MAX_HISTORY;k++)state=E.act(state,{type:'undo'});
   assert.equal(state.history.length,0);assert.equal(E.act(state,{type:'undo'}),state);
 });
-test('eight languages have full matching keys and placeholder sets',()=>{
-  assert.deepEqual(Object.keys(translations),['zh-CN','en','ja','ko','fr','de','es','pt-BR']);
+test('fourteen languages have full matching keys and placeholder sets',()=>{
+  assert.deepEqual(Object.keys(translations),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']);
   const keys=Object.keys(translations.en).sort(),tokens=s=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for(const [language,dictionary] of Object.entries(translations)){
     assert.deepEqual(Object.keys(dictionary).sort(),keys,language);

@@ -126,9 +126,9 @@ test('placement preview predicts full rewards and never consumes tiles or RNG', 
   assert.ok(quests>0);assert.ok(perfects>0);
 });
 
-test('eight complete dictionaries, placeholders, local assets and unique lobby registration', () => {
+test('fourteen complete dictionaries, placeholders, local assets and unique lobby registration', () => {
   let dictionary;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(scope,data)=>{assert.equal(scope,'hex');dictionary=data;}}});
-  assert.equal(Object.keys(dictionary).length,8);
+  assert.equal(Object.keys(dictionary).length,14);
   const keys=Object.keys(dictionary.en).sort();
   Object.entries(dictionary).forEach(([locale,dict])=>{
     assert.deepEqual(Object.keys(dict).sort(),keys,locale);
@@ -141,7 +141,7 @@ test('eight complete dictionaries, placeholders, local assets and unique lobby r
   for(const match of html.matchAll(/data-i18n(?:-label|-title|-content)?="([^"]+)"/g))if(!match[1].startsWith('common.'))assert.ok(dictionary.en[match[1]],match[1]);
   const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(game=>game.path.includes('/hex-meadow/'));
-  assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);
+  assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,13);
   assert.ok(fs.existsSync(path.resolve(__dirname,'../..',entries[0].cover)));
 });
 

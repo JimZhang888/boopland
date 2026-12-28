@@ -620,3 +620,9 @@ legend { font-weight: 600; margin-bottom: 10px }
 @media(max-width:760px), (max-height:535px) {
   #collect small { position:absolute; top:-5px; right:-3px; border:1px solid #b49357; font-size:11px }
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header :is(.heading, .brand) { min-width: 0; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .scorebar > * { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

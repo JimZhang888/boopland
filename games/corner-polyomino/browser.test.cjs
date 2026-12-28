@@ -136,7 +136,7 @@ async function main() {
     if (['320x568','390x844','568x320','1280x720'].includes(`${w}x${h}`)) await screenshot(`${w}x${h}.png`);
   }
   check('nine portrait/landscape/tablet/desktop viewports keep the board and controls in one screen');
-  const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
   for (const language of languages) {
     await viewport(320,568); await evaluate(`BooplandI18n.setLanguage(${JSON.stringify(language)},false)`);
     const g = await geometry(); assert.ok(g.scrollWidth <= 321 && g.scrollHeight <= 569, language);

@@ -97,7 +97,7 @@ test('real Chrome: Chinese/German tutorials and touch controls at five viewport 
 test('real Chrome: localization, help, restart and damaged-save fallback', { timeout: 60000 }, async () => {
   const browser = await chromium.launch({ executablePath: EXE, headless: true });
   try {
-    for (const lang of ['en', 'ja', 'ko', 'fr', 'es', 'pt-BR']) {
+    for (const lang of ['en', 'ja', 'ko', 'fr', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']) {
       const { context, page, errors } = await open(browser, lang, { width: 320, height: 568 }, '{broken');
       assert.equal(await page.evaluate(() => SkyTrafficGame.snapshot().shift), 0);
       assert.ok(await page.locator('.save-note').isVisible());

@@ -9,12 +9,18 @@
     { code: 'zh-CN', name: '简体中文' }, { code: 'en', name: 'English' },
     { code: 'ja', name: '日本語' }, { code: 'ko', name: '한국어' },
     { code: 'fr', name: 'Français' }, { code: 'de', name: 'Deutsch' },
-    { code: 'es', name: 'Español' }, { code: 'pt-BR', name: 'Português' }
+    { code: 'es', name: 'Español' }, { code: 'pt-BR', name: 'Português' },
+    { code: 'vi', name: 'Tiếng Việt' }, { code: 'tr', name: 'Türkçe' },
+    { code: 'id', name: 'Bahasa Indonesia' }, { code: 'zh-TW', name: '繁體中文' },
+    { code: 'ru', name: 'Русский' }, { code: 'it', name: 'Italiano' }
   ].map(Object.freeze));
   const valid = value => languages.some(item => item.code === value);
   function systemLanguage() {
     const preferred = typeof navigator === 'undefined' ? '' : navigator.language || navigator.languages?.[0] || '';
-    const base = preferred.toLowerCase().split(/[-_]/)[0];
+    const tag = preferred.toLowerCase().replaceAll('_', '-');
+    if (/^zh-(?:hant(?:-|$)|(?:tw|hk|mo)(?:-|$))/.test(tag)) return 'zh-TW';
+    const base = tag.split('-')[0];
+    if (base === 'in') return 'id';
     return languages.find(item => item.code.toLowerCase().split('-')[0] === base)?.code || fallback;
   }
   const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -33,7 +39,13 @@
     fr: { language: 'Choisir la langue', back: 'Retour aux jeux', home: 'Accueil ↗' },
     de: { language: 'Sprache auswählen', back: 'Zurück zur Spielewelt', home: 'Zur Startseite ↗' },
     es: { language: 'Elegir idioma', back: 'Volver a los juegos', home: 'Inicio ↗' },
-    'pt-BR': { language: 'Escolher idioma', back: 'Voltar aos jogos', home: 'Início ↗' }
+    'pt-BR': { language: 'Escolher idioma', back: 'Voltar aos jogos', home: 'Início ↗' },
+    vi: { language: 'Chọn ngôn ngữ', back: 'Về sảnh', home: 'Về trang chủ ↗' },
+    tr: { language: 'Dil seç', back: 'Lobiye dön', home: 'Ana sayfaya dön ↗' },
+    id: { language: 'Pilih bahasa', back: 'Kembali ke lobi', home: 'Ke beranda ↗' },
+    'zh-TW': { language: '選擇語言', back: '返回大廳', home: '回到首頁 ↗' },
+    ru: { language: 'Выбрать язык', back: 'К играм', home: 'На главную ↗' },
+    it: { language: 'Scegli la lingua', back: 'Torna ai giochi', home: 'Torna alla home ↗' }
   };
 
   function t(messageKey, values = {}) {
@@ -63,24 +75,29 @@
     if (next !== link.href) link.setAttribute('href', next);
   }
 
-  function apply(container = document) {
-    const bindings = { 'data-i18n': null, 'data-i18n-placeholder': 'placeholder', 'data-i18n-label': 'aria-label', 'data-i18n-title': 'title', 'data-i18n-content': 'content' };
-    for (const [binding, attribute] of Object.entries(bindings)) {
-      const nodes = [...container.querySelectorAll(`[${binding}]`)];
-      if (container.matches?.(`[${binding}]`)) nodes.unshift(container);
-      for (const node of nodes) {
-        const messageKey = node.getAttribute(binding);
-        const text = t(messageKey);
-        if (text === messageKey) continue; // A page may register its dictionary after this script.
-        // Registration and pageshow can apply the same dictionary again.
-        // Preserve existing text nodes and avoid notifying observers on a no-op.
-        if (attribute) {
-          if (node.getAttribute(attribute) !== text) node.setAttribute(attribute, text);
-        } else if (node.firstElementChild || node.textContent !== text) {
-          node.textContent = text;
-        }
+  const bindings = Object.entries({
+    'data-i18n': null, 'data-i18n-placeholder': 'placeholder', 'data-i18n-label': 'aria-label',
+    'data-i18n-title': 'title', 'data-i18n-content': 'content'
+  });
+  const translatedNodes = bindings.map(([name]) => '[' + name + ']').join(',');
+  function translateNode(node) {
+    for (const [binding, attribute] of bindings) {
+      const messageKey = node.getAttribute(binding);
+      if (!messageKey) continue;
+      const text = t(messageKey);
+      if (text === messageKey) continue; // The dictionary may be registered later.
+      if (attribute) {
+        if (node.getAttribute(attribute) !== text) node.setAttribute(attribute, text);
+      } else if (node.firstElementChild || node.textContent !== text) {
+        node.textContent = text;
       }
     }
+  }
+
+  function apply(container = document) {
+    // One traversal for all five bindings, including controls with several labels.
+    if (container.getAttribute) translateNode(container);
+    container.querySelectorAll(translatedNodes).forEach(translateNode);
     container.querySelectorAll('a[href]').forEach(localizeLink);
   }
 
@@ -122,8 +139,8 @@
     // Dynamic cards inherit the setting; no game state is reset or reloaded.
     new MutationObserver(records => {
       for (const record of records) for (const node of record.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        if (node.matches('a[href]')) localizeLink(node);
+        if (node.nodeType !== 1 || !node.isConnected) continue;
+        if (node.localName === 'a') localizeLink(node);
         if (node.firstElementChild) node.querySelectorAll('a[href]').forEach(localizeLink);
       }
     }).observe(document.body, { childList: true, subtree: true });
@@ -132,8 +149,11 @@
     if (event.key === key || event.key === null) setLanguage(valid(event.newValue) ? event.newValue : systemLanguage(), false);
   });
   window.addEventListener('pageshow', event => {
+    // DOMContentLoaded already applied the initial language. A second pass on
+    // first paint can overwrite labels the game updated while starting.
+    if (!event.persisted) return;
     const latest = read();
-    if (event.persisted && valid(latest)) setLanguage(latest, false);
+    if (valid(latest)) setLanguage(latest, false);
     else updatePage();
   });
 })();

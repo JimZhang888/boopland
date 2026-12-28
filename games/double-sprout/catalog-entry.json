@@ -1,0 +1,63 @@
+{
+  "title": "一颗种子两头长",
+  "description": "一粒种子，地上结果，地下长菜。选好落点，让两头一路合成，试试只换一粒种子的对照田。",
+  "path": "./games/double-sprout/index.html",
+  "category": "益智",
+  "genres": ["合成"],
+  "color": "#fbf2df",
+  "cover": "./games/double-sprout/cover.webp",
+  "locales": {
+    "en": {
+      "title": "One Seed, Two Sprouts",
+      "description": "Grow fruit above and roots below with one seed. Chain merges on both ends, then see how a single change upsets your plan."
+    },
+    "ja": {
+      "title": "ひと粒で上下にすくすく",
+      "description": "ひと粒の種から地上に果物、地中に根菜。上下で合体を連鎖させ、種がひと粒だけ違う双子の畑にも挑戦しよう。"
+    },
+    "ko": {
+      "title": "씨앗 하나, 위아래로 쑥쑥",
+      "description": "씨앗 하나에서 위로는 열매가, 아래로는 뿌리채소가 자라요. 양쪽을 연달아 합치고 씨앗 하나만 다른 쌍둥이 밭에도 도전해 보세요."
+    },
+    "fr": {
+      "title": "Une graine, deux pousses",
+      "description": "Une graine donne un fruit en haut et une racine en bas. Enchaîne les fusions, puis change une seule graine dans le champ jumeau."
+    },
+    "de": {
+      "title": "Ein Korn, zwei Triebe",
+      "description": "Oben Obst, unten Gemüse. Bilde auf beiden Seiten Ketten und finde heraus, wie ein einziges Korn im Zwillingsfeld deinen Plan verändert."
+    },
+    "es": {
+      "title": "Una semilla, dos brotes",
+      "description": "Una semilla da fruta arriba y raíces abajo. Encadena fusiones a ambos lados y prueba el campo gemelo, donde solo cambia una semilla."
+    },
+    "pt-BR": {
+      "title": "Uma semente, dois brotos",
+      "description": "Uma semente dá fruta em cima e raiz embaixo. Faça fusões dos dois lados e teste o campo gêmeo, onde só uma semente muda."
+    },
+    "vi": {
+      "title": "Một hạt, hai mầm",
+      "description": "Gieo một hạt, trên ra quả, dưới ra củ. Ghép liên tiếp ở cả hai đầu rồi thử ruộng song sinh chỉ khác một hạt."
+    },
+    "tr": {
+      "title": "Bir Tohum, İki Filiz",
+      "description": "Tek tohumdan üstte meyve, altta kök sebze yetiştir. İki uçta da zincirleme eşleştirmeler yap. İkiz tarlada sadece bir tohum değişiyor."
+    },
+    "id": {
+      "title": "Satu Biji, Dua Tunas",
+      "description": "Satu biji menghasilkan buah di atas dan umbi di bawah. Gabungkan keduanya secara berantai, lalu coba ladang kembar yang hanya berbeda satu biji."
+    },
+    "zh-TW": {
+      "title": "一顆種子兩頭長",
+      "description": "一顆種子，地上結果，地下長菜。選好落點，讓兩頭連鎖合成，再挑戰只換一顆種子的對照田。"
+    },
+    "ru": {
+      "title": "Одно семя, два ростка",
+      "description": "Из одного семени растут плод над землёй и корнеплод под ней. Собирайте цепочки пар с обеих сторон и сравните поля, где отличается лишь одно семя."
+    },
+    "it": {
+      "title": "Un seme, due germogli",
+      "description": "Da un seme crescono un frutto sopra e una radice sotto. Crea fusioni a catena su entrambi i lati e prova il campo gemello, dove cambia un solo seme."
+    }
+  }
+}

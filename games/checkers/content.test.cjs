@@ -6,8 +6,8 @@ const path = require('node:path');
 const messages = require('./translations.js');
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 
-test('all eight languages contain every message and matching interpolation fields', () => {
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen languages contain every message and matching interpolation fields', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const expected = Object.keys(messages.en).sort();
   const fields = text => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [language, dict] of Object.entries(messages)) {

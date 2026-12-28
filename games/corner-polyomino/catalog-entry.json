@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Poliminós de canto",
       "description": "Conecte 21 peças pelos cantos, enfrente três níveis de IA e complete um caderno de três rodadas."
+    },
+    "vi": {
+      "title": "Xếp hình góc bàn",
+      "description": "Gặp 21 mảnh ở góc. Thử 4 bảng, 3 cấp AI và 12 kết thúc, sau đó xem lại mỗi nước đi."
+    },
+    "tr": {
+      "title": "Köşe taşları",
+      "description": "Köşelerde 21 parçayı birleştir. Dört tahta, üç yapay zeka seviyesi ve 12 son oyunu deneyin, sonra her hareketi gözden geçirin."
+    },
+    "id": {
+      "title": "Puzzle Sudut",
+      "description": "Bergabung 21 bagian di sudut. Coba empat papan, tiga tingkat AI dan 12 akhir permainan, kemudian menilai setiap gerakan."
+    },
+    "zh-TW": {
+      "title": "角隅拼棋",
+      "description": "讓 21 塊拼板只在角上相遇。挑戰四張棋盤、三檔鉛筆 AI 和 12 道殘局，逐手回看得失。"
+    },
+    "ru": {
+      "title": "Фигуры по углам",
+      "description": "Присоединитесь 21 штук в углах. Попробуйте четыре доски, три уровня искусственного интеллекта и 12 концовок, а затем пересмотрите каждый ход."
+    },
+    "it": {
+      "title": "Tessere agli angoli",
+      "description": "Unire 21 pezzi agli angoli. Prova quattro tavole, tre livelli AI e 12 endgame, poi rivedere ogni mossa."
     }
   },
   "cover": "./games/corner-polyomino/cover-art-v2.webp"

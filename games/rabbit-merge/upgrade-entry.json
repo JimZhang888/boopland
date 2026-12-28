@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Junte coelhos em quatro cestas, complete pedidos em ordem ou tente as 30 jogadas do dia."
+    },
+    "vi": {
+      "description": "Hãy kết hợp thỏ trong bốn cái rổ, hoàn thành các đơn hàng theo thứ tự hoặc thử cùng 30 giọt cả ngày."
+    },
+    "tr": {
+      "description": "Tavşanları dört sepete yerleştir, siparişleri sırayla doldur veya bütün gün aynı 30 damlayı dene."
+    },
+    "id": {
+      "description": "Menggabungkan kelinci dalam empat keranjang, mengisi pesanan secara berurutan atau mencoba 30 drop yang sama sepanjang hari."
+    },
+    "zh-TW": {
+      "description": "在四種籃筐裡碰出月亮兔，按順序完成合成訂單，或挑戰每日同序的 30 投。"
+    },
+    "ru": {
+      "description": "Объедините кроликов в четыре корзины, заполните заказы в последовательности или попробуйте одни и те же 30 капель весь день."
+    },
+    "it": {
+      "description": "Unisci i coniglietti in quattro cestini, riempi gli ordini in sequenza o prova le stesse 30 gocce tutto il giorno."
     }
   }
 }

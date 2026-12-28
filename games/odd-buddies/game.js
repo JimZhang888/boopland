@@ -8,7 +8,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
   "fr": {"zoom": "Maintenir pour agrandir"},
   "de": {"zoom": "Gedrückt halten für Lupe"},
   "es": {"zoom": "Mantén para ampliar"},
-  "pt-BR": {"zoom": "Segure para ampliar"}
+  "pt-BR": {"zoom": "Segure para ampliar"},
+  "vi": {"zoom": "Giữ và trượt để phóng to"},
+  "tr": {"zoom": "Büyükleştirmek için tutarak kaydır"},
+  "id": {"zoom": "Tahan dan seret untuk memperbesar"},
+  "zh-TW": {"zoom": "按住拖曳放大"},
+  "ru": {"zoom": "Удерживайте и скользите для увеличения"},
+  "it": {"zoom": "Tenere premuto e scorrere per ingrandire"}
 });
   const $=s=>document.querySelector(s)
   const t=(key,values)=>BooplandI18n.t('odd-buddies.'+key,values)

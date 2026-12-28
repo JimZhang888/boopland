@@ -146,7 +146,7 @@
         t('wait') + ' ' + Math.ceil(game.finalAt - game.time) : '';
     const chain = get('chain');
     const left = 1 - (game.time-game.lastMerge)/1.65;
-    chain.hidden = left <= 0 || game.mode !== 'playing';
+    chain.toggleAttribute('hidden', left <= 0 || game.mode !== 'playing');
     if (!chain.hidden) {
       chain.style.setProperty('--time', left * 100 + '%');
       const multiplier = '×' + Math.min(5,game.combo);
@@ -157,7 +157,7 @@
     const disabled = String(game.cooldown > 0 || !!game.finalAt);
     if (dropButton.getAttribute('aria-disabled') !== disabled) dropButton.setAttribute('aria-disabled',disabled);
     if (status.textContent !== text) status.textContent = text;
-    status.hidden = !text;
+    status.toggleAttribute('hidden', !text);
   }
 
   function events() {

@@ -7,6 +7,12 @@
     "fr": { "description": "Contournez les épingles, suivez les rails et déplacez les pelotes par deux dans 48 puzzles et un défi quotidien." },
     "de": { "description": "Entwirre 48 Knäuel und ein Tagesrätsel mit festen Nadeln, Gleitschienen und gekoppelten Wollpaaren." },
     "es": { "description": "Rodea alfileres, desliza ovillos por carriles y mueve parejas en 48 rompecabezas y un enredo diario." },
-    "pt-BR": { "description": "Contorne alfinetes, deslize pelos trilhos e mova novelos em dupla em 48 quebra-cabeças e um desafio diário." }
+    "pt-BR": { "description": "Contorne alfinetes, deslize pelos trilhos e mova novelos em dupla em 48 quebra-cabeças e um desafio diário." },
+    "vi": {"description":"Chuyển dọc đường ray, làm việc quanh các cây kim và di chuyển các quả bóng sợi cặp qua 48 câu đố và một mắc kẹt hàng ngày."},
+    "tr": {"description":"Rails boyunca kaydırın, pinlerin etrafında çalışın ve çiftleştirilmiş ip toplarını 48 puzzle ve günlük bir karmaşa içinde hareket ettiriniz."},
+    "id": {"description":"Slide sepanjang rel, bekerja di sekitar pin dan bergerak bola benang berpasangan melalui 48 teka-teki dan kebingungan sehari-hari."},
+    "zh-TW": {"description":"拖曳毛線，沿滑軌繞過珠針，帶著成對的線團一起解結。挑戰 48 關和每日線團。"},
+    "ru": {"description":"Скользите по рельсам, работайте вокруг штырей и перемещайте парные шарики пряжи через 48 головоломок и ежедневную запутанность."},
+    "it": {"description":"Scivola lungo le rotaie, aggira i perni e sposta le palline di filato accoppiate attraverso 48 puzzle e un groviglio giornaliero."}
   }
 }

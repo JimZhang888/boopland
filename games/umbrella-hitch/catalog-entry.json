@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "De sombra em sombra",
       "description": "Pule quando as sombras se unirem e pegue carona no guarda-chuva mais rápido para levar o ratinho até o queijo."
+    },
+    "vi": {
+      "title": "Mượn bóng ô",
+      "description": "Nhảy giữa những bóng tối và bắt được một cái dù nhanh để đẩy con chuột nhỏ đến pho mát."
+    },
+    "tr": {
+      "title": "Şemsiye gölgesi",
+      "description": "Dokunma gölgeleri arasında atla ve küçük fareyi peynire götürmek için hızlı bir şemsiye yakala."
+    },
+    "id": {
+      "title": "Bayang Payung",
+      "description": "Hop antara menyentuh bayangan dan menangkap payung cepat untuk menggosok tikus kecil ke keju."
+    },
+    "zh-TW": {
+      "title": "借個傘影",
+      "description": "趁傘影相接時跳過去，幫小鼠搭上快傘，抄近路拿乳酪。"
+    },
+    "ru": {
+      "title": "В тени зонта",
+      "description": "Хоп между трогательных теней и поймать быстрый зонтик, чтобы взбить маленькую мышь к сыру."
+    },
+    "it": {
+      "title": "All’ombra dell’ombrello",
+      "description": "Salta tra le ombre e prendi un ombrello veloce per far arrivare il topolino al formaggio."
     }
   }
 }

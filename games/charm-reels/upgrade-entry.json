@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Guarde e troque símbolos para ligar linhas, colunas ou vizinhos. Ganhe estrelas e repita os doze capítulos com a mesma semente."
+    },
+    "vi": {
+      "description": "Giữ và trao đổi các ký hiệu để liên kết hàng, cột hoặc hàng xóm. Thu thập các ngôi sao và chơi lại tất cả mười hai chương với cùng một hạt giống."
+    },
+    "tr": {
+      "description": "Satır, sütun veya komşuları bağlamak için simgeleri tut ve değiştir. Yıldızlar topla ve aynı tohum ile on iki bölümü tekrar oyna."
+    },
+    "id": {
+      "description": "Pegang dan tukar simbol untuk menghubungkan baris, kolom atau tetangga. Kumpulkan bintang dan mainkan kembali semua 12 bab dengan benih yang sama."
+    },
+    "zh-TW": {
+      "description": "保留、換位，沿橫排、縱列或相鄰格織出連鎖。收集支線星印，覆盤同種子的十二段挑戰。"
+    },
+    "ru": {
+      "description": "Удерживайте и обменивайте символы, чтобы связать строки, столбцы или соседей. Собирать звезды и переиграть все двенадцать глав с тем же семенем."
+    },
+    "it": {
+      "description": "Tenere premuto e scambiare simboli per collegare righe, colonne o vicini. Raccogliere le stelle e rigiocare tutti i dodici capitoli con lo stesso seme."
     }
   }
 }

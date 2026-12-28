@@ -81,10 +81,10 @@ test('hostile projectiles hit the player and offscreen entities are discarded', 
   flight.hostile.push({ x: 240, y: 505, vx: 0, vy: 500, r: 5 }, { x: -100, y: 100, vx: 0, vy: 0, r: 5 });
   flight.update(.1); assert.equal(flight.player.lives, 2); assert.equal(flight.hostile.length, 0);
 });
-test('all eight translations have every key and preserve placeholders', () => {
+test('all fourteen translations have every key and preserve placeholders', () => {
   let messages;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { window: { BooplandI18n: { register: (scope, value) => { assert.equal(scope, 'paperFlight'); messages = value; } } } });
-  const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+  const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
   assert.deepEqual(Object.keys(messages).sort(), languages.sort());
   const keys = Object.keys(messages['zh-CN']).sort();
   for (const language of languages) {

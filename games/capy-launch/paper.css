@@ -165,3 +165,7 @@ nav,.tools{display:flex;justify-self:end;align-items:center;gap:3px}
 #spots button,.animal{transition:transform .14s}
 .animal[aria-pressed=true]{transition:none}
 @media(prefers-reduced-motion:reduce){#spots button,.animal{transition:none}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

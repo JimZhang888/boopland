@@ -283,3 +283,8 @@ dialog button{font-size:14px}
 }
 @media(max-width:475px) and (max-height:500px){.game-shell{min-height:540px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(.edit-tools button, .edit-tools span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; padding-inline: 2px; }
+}

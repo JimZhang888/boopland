@@ -153,8 +153,8 @@ test('blocked or full storage never prevents playing, and successful writes roun
 test('star thresholds reward the optimum, not a hidden timer or hint counter',()=>{
   assert.equal(E.stars(10,10),3);assert.equal(E.stars(11,10),2);assert.equal(E.stars(13,10),2);assert.equal(E.stars(14,10),1);
 });
-test('eight complete translations use matching placeholders and cover every static binding',()=>{
-  const expected=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];assert.deepEqual(Object.keys(messages),expected);
+test('fourteen complete translations use matching placeholders and cover every static binding',()=>{
+  const expected=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];assert.deepEqual(Object.keys(messages),expected);
   const keys=Object.keys(messages.en).sort(),placeholders=s=>(s.match(/\{\w+\}/g)||[]).sort();
   for(const lang of expected){assert.deepEqual(Object.keys(messages[lang]).sort(),keys);for(const key of keys){assert.ok(messages[lang][key].trim());assert.deepEqual(placeholders(messages[lang][key]),placeholders(messages.en[key]),`${lang}.${key}`);}}
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');

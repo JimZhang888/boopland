@@ -10,7 +10,13 @@
     fr: { speed: 'Vitesse du jeu', shot: 'Vitesse après le tir' },
     de: { speed: 'Spieltempo', shot: 'Tempo nach dem Schuss' },
     es: { speed: 'Velocidad del juego', shot: 'Velocidad tras el tiro' },
-    'pt-BR': { speed: 'Velocidade do jogo', shot: 'Velocidade após o tiro' }
+    'pt-BR': { speed: 'Velocidade do jogo', shot: 'Velocidade após o tiro' },
+    "vi": {"speed": "Tốc độ trò chơi", "shot": "Tốc độ bắn"},
+    "tr": {"speed": "Oyun hızı", "shot": "Atış hızı"},
+    "id": {"speed": "Kecepatan permainan", "shot": "Kecepatan tembakan"},
+    "zh-TW": {"speed": "遊戲速度", "shot": "出手後速度"},
+    "ru": {"speed": "Скорость игры", "shot": "Скорость выстрела"},
+    "it": {"speed": "Velocità di gioco", "shot": "Velocità di colpo"}
   });
   const shot = document.currentScript.hasAttribute('data-shot');
   const rates = shot ? [0.5, 1, 1.5, 2] : [0.5, 0.75, 1, 1.25];

@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Cercas a lápis",
       "description": "Siga as pistas em seis campos desenhados à mão e trace uma cerca que forme um único circuito."
+    },
+    "vi": {
+      "title": "Vẽ rào một nét",
+      "description": "Theo các con số để tạo một vòng tròn trong 36 ô và một câu đố hàng ngày."
+    },
+    "tr": {
+      "title": "Tek çizgide çit",
+      "description": "36 alan ve günlük bir puzzle'da bir döngü yapmak için sayıları takip edin."
+    },
+    "id": {
+      "title": "Pagar Satu Garis",
+      "description": "Ikuti angka untuk membuat satu lingkaran di 36 lapangan dan teka-teki sehari-hari."
+    },
+    "zh-TW": {
+      "title": "一筆圍欄",
+      "description": "按數字把田埂連成一圈圍欄，挑戰 36 張謎田和每日一題。"
+    },
+    "ru": {
+      "title": "Забор одной линией",
+      "description": "Следуйте номера, чтобы сделать один петля в 36 областях и ежедневной головоломки."
+    },
+    "it": {
+      "title": "Recinto in un tratto",
+      "description": "Seguire i numeri per fare un ciclo in 36 campi e un puzzle giornaliero."
     }
   }
 }

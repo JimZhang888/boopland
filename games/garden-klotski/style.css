@@ -1,7 +1,7 @@
 @charset "UTF-8";
 @font-face {
   font-family: GardenTitles;
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=5871d1b2154a") format("woff2");
   font-display: swap;
   unicode-range: U+3400-9FFF;
 }

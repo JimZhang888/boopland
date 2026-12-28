@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Pomar de bumerangues",
       "description": "Lance em curva e mova a raposa para colher mais uma fileira na volta!"
+    },
+    "vi": {
+      "title": "Vườn cây boomerang",
+      "description": "Đưa con cáo đi lấy quả, rồi di chuyển con cáo để lấy một hàng khác trên đường về!"
+    },
+    "tr": {
+      "title": "Bumerang bahçesi",
+      "description": "Meyvelerin arasından bir atla, sonra tilkiyi geri dönerken bir sıra daha seçmek için hareket et!"
+    },
+    "id": {
+      "title": "Kebun Bumerang",
+      "description": "Bentuk lempar melalui buah, lalu pindahkan rubah untuk memilih baris lain di jalan kembali!"
+    },
+    "zh-TW": {
+      "title": "迴旋鏢果園",
+      "description": "劃出弧線採果，再拖曳小狐狸，讓迴旋鏢回程再摘一排！"
+    },
+    "ru": {
+      "title": "Сад бумерангов",
+      "description": "Кривая бросок через фрукты, а затем переместить лису, чтобы выбрать еще один ряд на обратном пути!"
+    },
+    "it": {
+      "title": "Frutteto boomerang",
+      "description": "Lancia un tiro attraverso il frutto, poi sposta la volpe per raccogliere un'altra fila sulla via del ritorno!"
     }
   }
 }

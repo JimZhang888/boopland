@@ -143,12 +143,12 @@ async function main(){
         await repair('list');
       }
     }
-    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR'])for(const [w,h] of [[320,568],[568,320]]){
+    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'])for(const [w,h] of [[320,568],[568,320]]){
       await c.size(w,h);await c.nav(url+'?lang='+lang);await layout('localized-scene');await c.tap('#repairs');await layout('localized-list');
       for(const id of [5,11,17]){await c.tap(`[data-repair-tab="${R.levels[id].type}"]`);await c.tap(`[data-level="${id}"]`);await layout('localized-puzzle-'+id);await repair('hint');await layout('localized-hint-'+id);await repair('list');}
       await repair('close');
     }
-    result.checks.push('nine viewports; all eight languages at 320x568 and 568x320, including list, three puzzle families and hints');
+    result.checks.push('nine viewports; all fourteen languages at 320x568 and 568x320, including list, three puzzle families and hints');
     await c.size(568,320);
     for(const [name,data,object] of [['pipes',pipeSave,'pipes'],['signal',signalSave,'signal']]){
       for(const lang of ['zh-CN','de']){await c.val((k,v)=>localStorage.setItem(k,v),storage,data);await c.nav(url+'?lang='+lang);await obj(object);await layout('main-'+name+'-'+lang);await close();}

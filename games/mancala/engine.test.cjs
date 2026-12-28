@@ -268,8 +268,8 @@ test('invalid JSON, damaged saves, impossible results, and corrupt undo are reje
   m.results[0].winner = 7; assert.equal(E.restore(JSON.stringify(m)), null);
 });
 
-test('all eight locales have complete keys, matching variables and no empty strings', () => {
-  assert.deepEqual(Object.keys(locales).sort(), ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+test('all fourteen locales have complete keys, matching variables and no empty strings', () => {
+  assert.deepEqual(Object.keys(locales).sort(), ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const keys = Object.keys(locales.en).sort();
   const variables = text => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [language, dictionary] of Object.entries(locales)) {

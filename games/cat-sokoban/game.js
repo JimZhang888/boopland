@@ -1,12 +1,12 @@
 (() => {
   'use strict';
   const extraText = {
-    copy: ["复制题码","Copy code","問題をコピー","코드 복사","Copier le code","Code kopieren","Copiar código","Copiar código"],
-    play: ["用题码挑战","Play a code","コードで挑戦","코드로 도전","Jouer un code","Code spielen","Jugar con código","Usar código"],
-    privacy: ["题码含地图和最佳路线。导入保留你的草稿。","Codes include the room and best route. Your draft stays safe.","マップと最良手順を共有。下書きは残ります。","맵과 최고 경로를 공유해요. 초안은 유지됩니다.","Salle et meilleur trajet inclus. Brouillon conservé.","Raum und bester Weg. Entwurf bleibt erhalten.","Incluye sala y mejor ruta. Se conserva el borrador.","Inclui sala e melhor rota. O rascunho é mantido."],
-    manual: ["已选中，请手动复制","Selected. Copy manually.","選択済み。コピーしてください","선택됨. 직접 복사하세요","Sélectionné. Copiez le code.","Markiert. Bitte kopieren.","Seleccionado. Copia el código.","Selecionado. Copie o código."],
-    copied: ["已复制题码","Code copied","コピーしました","코드 복사됨","Code copié","Code kopiert","Código copiado","Código copiado"],
-    versus: ["推数　你 {you} · 好友 {other}","Pushes · You {you} · Friend {other}","押した回数　自分 {you}・友達 {other}","밀기 · 나 {you} · 친구 {other}","Poussées · Vous {you} · Ami {other}","Schübe · Du {you} · Freund {other}","Empujes · Tú {you} · Amigo {other}","Empurrões · Você {you} · Amigo {other}"]
+    copy: ["复制题码","Copy code","問題をコピー","코드 복사","Copier le code","Code kopieren","Copiar código","Copiar código", "Sao chép mã", "Kod kopyala", "Salin kode", "複製題碼", "Копирование кода", "Copia il codice"],
+    play: ["用题码挑战","Play a code","コードで挑戦","코드로 도전","Jouer un code","Code spielen","Jugar con código","Usar código", "Đánh mã", "Kod oynat", "Mainkan kode", "用題碼挑戰", "Играть код", "Riprodurre un codice"],
+    privacy: ["题码含地图和最佳路线。导入保留你的草稿。","Codes include the room and best route. Your draft stays safe.","マップと最良手順を共有。下書きは残ります。","맵과 최고 경로를 공유해요. 초안은 유지됩니다.","Salle et meilleur trajet inclus. Brouillon conservé.","Raum und bester Weg. Entwurf bleibt erhalten.","Incluye sala y mejor ruta. Se conserva el borrador.","Inclui sala e melhor rota. O rascunho é mantido.", "Mã bao gồm phòng và đường đi tốt nhất. Tờ trình của anh vẫn an toàn.", "Kodlar oda ve en iyi rotayı içerir. Draft'ın güvende.", "Kode termasuk kamar dan rute terbaik. Draftmu tetap aman.", "題碼含地圖和最佳路線。匯入保留你的草稿。", "Коды включают комнату и лучший маршрут. Ваша черновая остается в безопасности.", "I codici includono la camera e il percorso migliore. La tua bozza rimane al sicuro."],
+    manual: ["已选中，请手动复制","Selected. Copy manually.","選択済み。コピーしてください","선택됨. 직접 복사하세요","Sélectionné. Copiez le code.","Markiert. Bitte kopieren.","Seleccionado. Copia el código.","Selecionado. Copie o código.", "Đã chọn. Sao chép bằng tay.", "Seçildi. Elden kopyala.", "Dipilih. Salin secara manual.", "已選中，請手動複製", "Выбран. Копирование вручную.", "Selezionato. Copia manualmente."],
+    copied: ["已复制题码","Code copied","コピーしました","코드 복사됨","Code copié","Code kopiert","Código copiado","Código copiado", "Mã đã sao chép", "Kod kopyalandı", "Kodenya disalin", "已複製題碼", "Код копирован", "Codice copiato"],
+    versus: ["推数　你 {you} · 好友 {other}","Pushes · You {you} · Friend {other}","押した回数　自分 {you}・友達 {other}","밀기 · 나 {you} · 친구 {other}","Poussées · Vous {you} · Ami {other}","Schübe · Du {you} · Freund {other}","Empujes · Tú {you} · Amigo {other}","Empurrões · Você {you} · Amigo {other}", "Đẩy · Anh {you} · Bạn {other}", "İtmeler · Sen {you} · Arkadaş {other}", "Mendorong · Kau {you} · Teman {other}", "推數　你 {you} · 好友 {other}", "Пулсы · Вы {you} · Друг {other}", "Spinge · Tu {you} · Amico {other}"]
   };
   BooplandI18n.register('cat-sokobanPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));

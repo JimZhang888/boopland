@@ -56,6 +56,43 @@
       'Emoldure seu primeiro fóssil para começar a coleção','Abra um fóssil para comparar as pedras','Só nesta sessão','Voltar à escavação','Salvar imagem','Outra pedra',
       'Arenito','Folhelho','Calcário','Fino','Macio','Largo','Carvalho','Jade','Nogueira',
       'Peixe antigo','Amonite','Samambaia','Trilobita','Libélula','Estrela-do-mar','Vieira','Camarão','Ginkgo'
+    ],
+    "vi": [
+      "Hộp hóa thạch", "Bảo tàng", "Chạm", "Chổi", "Khung", "Nhấn để phá vỡ đá", "Chọn một hòn đá · {n} / 3 nhấn", "Cọ sạch bụi bẩn đi", "Thử bề rộng chổi khác",
+      "Chọn một khung, rồi nhấn vào hóa thạch", "Kéo để phóng to", "Tìm thấy mới · {name}", "Bắt đầu sưu tập bằng cách đặt một hóa thạch vào khung", "Mở một phát hiện để xem nó trong các đá khác nhau",
+      "Chỉ phiên này", "Quay lại đào", "Lưu ảnh", "Đào lại đi", "Cát", "Đá phiến", "Đá vôi", "Được rồi", "Mềm", "Rộng", "Sồi mật ong", "Bạch thạch", "Hoa hồng",
+      "Cá cổ xưa", "Ammonit", "Từ xa", "Trichoderma", "Chuồn chuồn", "Đại dương", "Cá chép", "Tôm hóa thạch", "Đậu xanh"
+    ],
+    "tr": [
+      "Sürpriz fosiller", "Müze", "Dokun", "Broşür", "Çerçeve", "Kayayı kırmak için dokun", "Bir kaya seç · {n} / 3 Taps", "Tozu sil", "Farklı fırça genişliği dene",
+      "Bir çerçeve seçin, sonra fosile dokunun", "Büyükletmek için çek", "Yeni bulgu · {name}", "Koleksiyonunuza başlamak için fosil çerçevesini oluşturun",
+      "Farklı kayalarda görmek için bir bulgu aç", "Bu oturumda", "Kazıya geri dön", "Resim kaydet", "Tekrar kaz", "Kum taşı", "Şist", "Kalker", "Tamam", "Yumuşak",
+      "Geniş", "Bal meşesi", "Altın", "Fıstık", "Eski balık", "Amonyum", "Far", "Trilobit", "Yuvacık", "Deniz yıldızı", "Kabuk", "Fosil karides", "Zeytinyağı"
+    ],
+    "id": [
+      "Kotak Fosil", "Museum", "Ketuk", "Berus", "Bingkai", "Tap untuk memecahkan batu", "Pilih batu · {n} / 3 taps", "Bersihkan debunya", "Coba lebar berus yang berbeda",
+      "Pilih frame, lalu tekan fosil", "Seret untuk memperbesar", "Temukan baru · {name}", "Bingkai fosil untuk memulai koleksi Anda", "Buka sebuah penemuan untuk melihatnya di batuan yang berbeda",
+      "Hanya sesi ini", "Kembali ke penggalian", "Simpan gambar", "Grab lagi", "Batu pasir", "Serpih", "Batu Kapur", "Baik", "Lembut", "Lebar", "Pohon madu", "Jade",
+      "Walnut", "Ikan kuno", "Ammonium", "Jauh", "Trichoderma", "Dragonfly", "Bintang laut", "Terumbu karang", "Udang fosil", "Ginseng"
+    ],
+    "zh-TW": [
+      "化石開盲盒", "博物館", "敲石殼", "刷浮土", "裝展框", "輕敲石頭，敲開外殼", "任選一塊石頭 · 已敲 {n} / 3 下", "來回刷，看看藏著什麼", "換把刷子，寬窄隨你", "選好展框，輕點化石裝框", "拖曳放大鏡看細節", "新發現 · {name}", "裝好展框，第一件藏品就來啦",
+      "點開藏品，看看它在不同岩石裡的樣子", "僅本次儲存", "回到工作臺", "儲存圖片", "再挖一塊", "紅砂岩", "頁岩", "石灰岩", "細刷", "軟刷", "寬刷", "蜂蜜木", "松石綠", "胡桃木", "遠古魚", "菊石", "蕨葉", "三葉蟲", "蜻蜓", "海星", "扇貝", "古蝦",
+      "銀杏葉"
+    ],
+    "ru": [
+      "Ископаемые сюрпризы", "Музей", "Нажми", "Кисть", "Рамка", "Нажмите, чтобы расколоть скалу", "Выберите породу · {n} / 3 крана", "Удалить пыль", "Попробуйте другую ширину кисти",
+      "Выберите рамку, а затем нажмите на ископаемое", "Перетащите для увеличения", "Новый обнаружение · {name}", "Обрамить окаменелость, чтобы начать свою коллекцию",
+      "Откройте находку, чтобы увидеть ее в разных породах", "Только сейчас", "Вернуться к копанию", "Сохранить изображение", "Копайте снова", "Песчаник",
+      "Сланцы", "Известняк", "Финансовые", "Мягкий", "Широкий", "Дуб медоносный", "Нефрит", "Грецкий орех", "Древние рыбы", "Аммонит", "Папоротники", "Трилобиты",
+      "Стрекоза", "Морская звезда", "Гель", "Окаменелые креветки", "Гинкго"
+    ],
+    "it": [
+      "Fossili a sorpresa", "Museo", "Tocca", "Pennello", "Cornice", "Toccare per rompere la roccia", "Scegli una roccia · {n} / 3 rubinetti", "Spazzola via la polvere",
+      "Provare una larghezza di pennello diversa", "Scegli una cornice, quindi tocca il fossile", "Trascinare per ingrandire", "Nuova scoperta · {name}",
+      "Incornicia un fossile per iniziare la tua collezione", "Apri un ritrovamento per vederlo in rocce diverse", "Solo per questa sessione", "Torna allo scavo",
+      "Salvare l'immagine", "Scava di nuovo", "Arenaria", "Scisti", "Calcare", "Linea sottile", "Morbido", "Ampio", "Miele di quercia", "Giada", "Noce", "Pesce antico",
+      "Giocattoli di cristallo", "Felce", "Trifoglio", "Libellula", "Stella di mare", "Capesante", "Gamberetti fossili", "Ciliegie"
     ]
   };
   BooplandI18n.register('fossil-find',Object.fromEntries(Object.entries(rows).map(([lang,row])=>[lang,Object.fromEntries(keys.map((key,i)=>[key,row[i]]))])));

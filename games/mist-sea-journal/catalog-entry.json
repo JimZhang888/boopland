@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Diário do Mar de Névoa",
       "description": "Explore quatro mares de papel, organize dezesseis espécies e decida quando voltar antes da névoa."
+    },
+    "vi": {
+      "title": "Câu cá biển sương",
+      "description": "Tìm hiểu bốn biển giấy, đóng gói mười sáu loài cá và chọn khi nào trở lại trước khi sương mù."
+    },
+    "tr": {
+      "title": "Sisli denizde balık",
+      "description": "Kâğıttan dört denizi keşfet, on altı tür balığı çantana yerleştir ve sis çökmeden ne zaman döneceğine karar ver."
+    },
+    "id": {
+      "title": "Memancing di Kabut",
+      "description": "Menjelajahi empat laut kertas, membungkus enam belas spesies ikan dan memilih kapan untuk kembali sebelum kabut."
+    },
+    "zh-TW": {
+      "title": "霧海漁記",
+      "description": "駕駛小船探索四片紙繪海域，收納十六種魚，在霧起前決定返港時機。"
+    },
+    "ru": {
+      "title": "Рыбалка в тумане",
+      "description": "Исследуйте четыре бумажных моря, упаковывайте шестнадцать видов рыб и выбирайте время возвращения до тумана."
+    },
+    "it": {
+      "title": "Pesca nella nebbia",
+      "description": "Esplora quattro mari di carta, metti in valigia sedici specie di pesci e scegli quando tornare prima della nebbia."
     }
   }
 }

@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Garra do gatinho",
       "description": "Firme a garra e leve as pelúcias até a saída à esquerda. Encontre as coroas em três máquinas."
+    },
+    "vi": {
+      "title": "Mèo gắp thú",
+      "description": "Đặt móng vuốt vào vị trí và mang những người bạn bông đến cái hố bên trái. Tìm vương miện sao trên ba máy."
+    },
+    "tr": {
+      "title": "Kedi ve oyuncaklar",
+      "description": "Pençeyi sabitle ve yünlü arkadaşları sol paraşüte götür. Üç makinede yıldız taçlarını bul."
+    },
+    "id": {
+      "title": "Capit Boneka Kucing",
+      "description": "Tetapkan cakar dan bawa teman-teman pelukis ke landasan kiri. Cari mahkota bintang di tiga mesin."
+    },
+    "zh-TW": {
+      "title": "小貓抓娃娃",
+      "description": "穩住貓爪，夾起布偶送到左邊出口。在三臺娃娃機裡集齊星冠夥伴。"
+    },
+    "ru": {
+      "title": "Кот и автомат игрушек",
+      "description": "Устойчиво держать когти и нести плюшевые друзья к левой тропе. Найти звездные короны на трех машинах."
+    },
+    "it": {
+      "title": "Il micio e la gru",
+      "description": "Stabilizza l'artiglio e porta gli amici di peluche alla discesa di sinistra. Trova corone stellari su tre macchine."
     }
   }
 }

@@ -13,6 +13,12 @@
     "fr": {"title": "La Poste glissée", "description": "Faites glisser les lapins facteurs et arrêtez-les grâce à leurs amis. 48 énigmes, une lettre quotidienne et de nouveaux trajets à volonté."},
     "de": {"title": "Gleitpost", "description": "Lass Hasenboten durch Papiergassen gleiten und mit Hilfe ihrer Freunde anhalten. 48 Rätsel, ein Tagesbrief und immer neue Routen."},
     "es": {"title": "Correo deslizante", "description": "Desliza carteros conejos y usa a sus amigos para frenar. Entrega cartas en 48 puzles, una ruta diaria y nuevas rutas sin fin."},
-    "pt-BR": {"title": "Correio deslizante", "description": "Deslize coelhos carteiros e use os amigos para parar. Entregue cartas em 48 desafios, uma rota diária e novas rotas sem fim."}
+    "pt-BR": {"title": "Correio deslizante", "description": "Deslize coelhos carteiros e use os amigos para parar. Entregue cartas em 48 desafios, uma rota diária e novas rotas sem fim."},
+    "vi": {"title":"Bưu tá lướt gió","description":"Đưa thỏ đi qua đường giấy và dùng bạn bè làm điểm dừng. Chuyển mỗi lá thư qua 48 câu đố, một lá thư mỗi ngày và những con đường mới không ngừng."},
+    "tr": {"title":"Süzülen postacı","description":"Tavşan kuryelerini kağıt yolları boyunca sürükle ve arkadaşları durdurmak için kullan. Her mektubu 48 puzzle, günlük bir mektup ve sonsuz yeni rotalar üzerinden teslim et."},
+    "id": {"title":"Pos Meluncur","description":"Slide kurir kelinci melalui jalur kertas dan menggunakan teman sebagai pemberhentian. Kirim setiap surat melalui 48 teka-teki, surat sehari-hari dan rute baru yang tak berakhir."},
+    "zh-TW": {"title":"滑行郵差","description":"讓兔子郵差滑過紙上小巷，借同伴停靠，把每封信送到家。48關漸進謎題、每日來信與無限新路線。"},
+    "ru": {"title":"Скользящий почтальон","description":"Слайд зайчик курьеров через бумажные полосы и использовать друзей, как остановить. Доставьте каждое письмо через 48 головоломок, ежедневное письмо и бесконечные свежие маршруты."},
+    "it": {"title":"Postino in volo","description":"Fai scorrere i corrieri coniglietti attraverso corsie di carta e usa gli amici come fermate. Consegna ogni lettera attraverso 48 puzzle, una lettera al giorno e infiniti percorsi freschi."}
   }
 }

@@ -40,6 +40,49 @@
       'Loja de lanches','Fases','Como jogar','Ativar som','Silenciar','Fechar','Desfazer','Dica','Reiniciar','Próxima','Jogar de novo','Tudo embalado!','48 fases concluídas!','{n} jogadas','Recorde · {n}','3 estrelas ≤ {n}',
       'Arraste para outra prateleira. Junte 3 iguais.','Esvazie a frente para revelar a próxima fileira.','Na bandejinha só cabe um lanche.','Caixas para abrir · {n}','Ou toque em um lanche e depois em um espaço livre de outra prateleira.','Procure um espaço livre em outra prateleira.','Esvazie tudo com o mínimo de jogadas.','Siga a seta.','Sem saída? Volte um pouco.','Voltar {n} jogadas','Reiniciar esta fase?','Confirmar','Coleção','Atinja a meta para ganhar 3 estrelas. Com até 2 jogadas a mais, você ganha 2.','Livre','Prateleira {a} · {b} · {c}',
       'Rosquinha Leite Croissant Geleia Picolé Cupcake Pipoca Chocolate Refrigerante Laranja Onigiri Pudim'
+    ],
+    "vi": [
+      "Xếp đồ ăn vặt", "Chọn màn", "Cách chơi", "Bật âm", "Tắt tiếng", "Đóng", "Hoàn tác", "Gợi ý", "Chơi lại", "Màn tiếp", "Chơi lại", "Tất cả đã sẵn sàng!", "Tất cả 48 người đã lên đường!",
+      "{n} bước", "Kỷ lục · {n}", "3 sao ≤ {n}", "Kéo lên kệ khác. Trận 3 để gói.", "Đổi chỗ trước để thấy chỗ kế tiếp.", "Cái khay nhỏ chỉ chứa một món ăn.",
+      "Còn {n} gói để mở khóa.", "Hoặc là ăn một món ăn vặt, rồi tìm một chỗ trống trên kệ khác.", "Tìm một chỗ trống trên kệ khác.", "Dọn sạch tất cả các kệ trong ít bước nhất có thể.",
+      "Theo mũi tên.", "Bị kẹt? Thử quay lại đi.", "Hủy {n} nước đi", "Đặt lại cấp độ này?", "Xác nhận", "Bộ sưu tập đồ ăn vặt", "Đánh trúng mục tiêu 3 sao. Kết thúc trong 2 nước đi để nhận 2 sao.",
+      "Trống", "Kệ {a} · {b} · {c}", "Bánh quy Sữa Tăng dần Giờ Bánh kẹo Bánh quy Popcorn Sô- cô- la Soda Cam Ăn cơm Buttercream"
+    ],
+    "tr": [
+      "Atıştırmalık rafı", "Bölümler", "Nasıl oynanır", "Ses açık", "Sessize al", "Kapat", "Geri al", "İpucu", "Baştan", "Sonraki bölüm", "Tekrar oyna", "Hepsi paketlendi!",
+      "48'in hepsi dolu!", "{n} hamle", "Rekor · {n}", "3 yıldız ≤ {n}", "Başka bir rafın üzerine götür. 3'lü paketleme.", "Ön sırayı boşalt, bir sonrakini göster.",
+      "Küçük tepsi sadece bir öğün içerir.", "{n} paket daha açmak için.", "Ya da bir aperatif alırsın, sonra başka bir raftaki boş yere koyarsın.", "Başka bir rafta boş bir yer bul.",
+      "Olabildiğince az hareketle tüm rafları temizle.", "Ok'u izle.", "Sıkıntı mı? Geri dönmeyi dene.", "{n} hamleyi geri al", "Bu seviyeyi yeniden başlat?",
+      "Onayla", "Snack koleksiyonu", "3 yıldız için hedefe ulaş. 2 yıldız için 2 ekstra hamle içinde bitirin.", "Boş", "Raflar {a} · {b} · {c}", "Donut Süt Cornflakes Saat Dondurma Kek Popcorn Çikolata Soda Portakal Yemek Karamel puding"
+    ],
+    "id": [
+      "Rak Camilan", "Level", "Cara bermain", "Suara aktif", "Bisukan", "Tutup", "Urung", "Tips", "Ulang", "Level berikut", "Main lagi", "Semuanya diisi!", "Semua 48 diisi!",
+      "{n} langkah", "Terbaik · {n}", "3 bintang ≤ {n}", "Seret ke rak lain. Match 3 untuk membungkus.", "Kosongkan baris depan untuk mengungkapkan yang berikutnya.",
+      "Tray kecil hanya menyimpan satu snack.", "Paket {n} lebih untuk membuka.", "Atau ketuk snack, lalu tempat kosong di rak lain.", "Cari tempat kosong di rak lain.",
+      "Kosongkan semua rak dalam sejumlah gerakan yang Anda bisa.", "Ikuti panahnya.", "Terperangkap? Coba kembali.", "Batalkan {n} gerakan", "Mulai ulang level ini?",
+      "Konfirmasi", "Koleksi snack", "Menemukan target untuk 3 bintang. Selesai dalam 2 gerakan tambahan untuk 2 bintang.", "Kosong", "Rack {a} · {b} · {c}",
+      "Donut Susu Croissant Jam strawberi Ice tea Blueberry cupcake Popcorn Cokelat Soda Oranye Makan malam Caramel Pudding"
+    ],
+    "zh-TW": [
+      "零食整理鋪", "選關", "玩法", "開啟聲音", "關閉聲音", "關閉", "復原", "提示", "重來", "下一關", "再玩一次", "打包完成！", "48 關全部打包！", "{n} 步", "最佳 {n} 步", "三星 ≤ {n} 步", "拖到另一櫃的空位，湊齊 3 個一樣的。", "清空前排，後排就會移到前面。",
+      "小托盤只能臨時放一件。", "再打包 {n} 組就能解鎖。", "也可以先點零食，再點另一櫃的空位。", "這裡放不下，找個空位吧。", "清空所有貨櫃，步數越少越好。", "沿箭頭移動零食。", "暫時卡住了，試試撤回。", "退回 {n} 步", "從頭整理這一關？", "確定", "零食圖鑑",
+      "達標得三星，多用一兩步得兩星。", "空位", "貨櫃 {a} · {b} · {c}", "甜甜圈 牛奶 牛角包 草莓醬 抹茶冰棒 藍莓杯糕 爆米花 巧克力 蘇打水 橙子 飯糰 焦糖布丁"
+    ],
+    "ru": [
+      "Полка со сладостями", "Уровни", "Как играть", "Звук вкл.", "Без звука", "Закрыть", "Отмена", "Совет", "Заново", "Дальше", "Ещё раз", "Все упаковано!", "Все 48 упакованы!",
+      "Ходов — {n}", "Рекорд · {n}", "3 звезды ≤ {n}", "Перетащите на другую полку. Матч 3 для упаковки.", "Очистить передний ряд, чтобы обнаружить следующий.",
+      "В маленьком лотке помещается только одна закуска.", "Пак {n} больше, чтобы разблокировать.", "Или нажмите закуску, а затем пустого места на другой полке.",
+      "Найдите пустое место на другой полке.", "Очистить все полки в как минимум ходов, как вы можете.", "Следуйте за стрелкой.", "Застрял? Попробуй вернуться.",
+      "Отменить {n} хода", "Перезапустить уровень?", "Готово", "Коллекция закуски", "Встреча с целью 3 звезды. Закончить в течение 2 дополнительных ходов для 2 звезды.",
+      "Пусто", "Полка {a} · {b} · {c}", "Пончики Молоко Рассредоточение Час Мороженое Кекс Попкорн Шоколад Сода Оранжевый Онигири Флан"
+    ],
+    "it": [
+      "Scaffale degli snack", "Livelli", "Come si gioca", "Audio attivo", "Silenzia", "Chiudi", "Annulla", "Aiuto", "Riavvia", "Livello dopo", "Rigioca", "Tutto è pronto!",
+      "Tutti i 48 confezionati!", "{n} mosse", "Record · {n}", "3 stelle ≤ {n}", "Trascinare su un altro ripiano. Match 3 per il pacchetto.", "Svuota la prima fila per rivelare la prossima.",
+      "Il piccolo vassoio contiene solo uno snack.", "Pack {n} più da sbloccare.", "Oppure tocca uno snack, poi un punto vuoto su un altro ripiano.", "Trova un posto vuoto su un altro scaffale.",
+      "Cancellare tutti gli scaffali in poche mosse come si può.", "Seguire la freccia.", "Bloccato? Prova a tornare indietro.", "Annulla {n} mosse", "Riavvia questo livello?",
+      "Conferma", "Collezione di snack", "Incontrare l'obiettivo per 3 stelle. Finire entro 2 mosse extra per 2 stelle.", "Vuoto", "Scaffale {a} · {b} · {c}",
+      "Donut Latte Crostata Ore Gelato al tè verde Cupcake al mirtillo Popcorn di riso Cioccolato Soda Arancio La colazione Flan"
     ]
   };
   const extra = {
@@ -50,12 +93,24 @@
     fr:['Rangées','Prépare le nombre de colis indiqué pour ouvrir le rayon.','Nouveauté','Choisis une place libre dans un autre rayon.','Aide'],
     de:['Reihen','Packe so viele Pakete wie angezeigt, um das Fach zu öffnen.','Neu','Wähle einen freien Platz in einem anderen Fach.','Hilfe'],
     es:['Filas','Prepara las cajas que indica el precinto para abrir el estante.','Novedad','Elige un hueco en otro estante.','Ayuda'],
-    'pt-BR':['Fileiras','Embale a quantidade indicada no lacre para abrir a prateleira.','Novidade','Escolha um espaço livre em outra prateleira.','Ajuda']
+    'pt-BR':['Fileiras','Embale a quantidade indicada no lacre para abrir a prateleira.','Novidade','Escolha um espaço livre em outra prateleira.','Ajuda'],
+    "vi": ["Tập giá đỡ","Đóng số được ghi trên một con dấu để mở nó.","Mới","Chọn một chỗ trống trên một kệ khác.","Giải cứu"],
+    "tr": ["Raf sıraları","Açmak için mühürde gösterilmiş olan numarayı paketle.","Yeni","Başka bir raftaki boş bir yere git.","Kurtarıcı"],
+    "id": ["Baris rak","Paket nomor yang ditunjukkan pada segel untuk membukanya.","Baru","Pilih tempat kosong di rak yang berbeda.","Menyelamatkan"],
+    "zh-TW": ["貨櫃層次","打包到封條上的數量就能開櫃。","新品","放到另一櫃的空位。","解困"],
+    "ru": ["Полки","Упакуйте номер, указанный на печати, чтобы открыть его.","Новая","Выберите свободное место на другой полке.","Спасение"],
+    "it": ["Righe di scaffali","Imballa il numero indicato su un sigillo per aprirlo.","Nuova","Scegli un posto libero su un altro scaffale.","Salvataggio"]
   };
   const one = {
     en: ['1 move','Undo 1 move'], fr: ['1 coup','Annuler 1 coup'],
     de: ['1 Zug','1 Zug zurück'], es: ['1 jugada','Deshacer 1 jugada'],
-    'pt-BR': ['1 jogada','Voltar 1 jogada']
+    'pt-BR': ['1 jogada','Voltar 1 jogada'],
+    "vi": ["1 bước","Hủy bước 1"],
+    "tr": ["1 hareket","1 hareketi geri al"],
+    "id": ["1 gerakan","Batalkan 1 gerakan"],
+    "zh-TW": ["1 步","退回 1 步"],
+    "ru": ["1 перемещение","Отменить 1 ход"],
+    "it": ["1 mossa","Annulla 1 mossa"]
   };
   const dictionary = {};
   for (const [lang,words] of Object.entries(rows)) {

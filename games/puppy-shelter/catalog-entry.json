@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Salve o filhote",
       "description": "Com um traço, proteja o filhote das abelhas, das pedras e da água. Tente usar menos tinta!"
+    },
+    "vi": {
+      "title": "Vẽ đường cứu chó",
+      "description": "Vẽ một đường để bảo vệ con non khỏi ong, đá và nước. Anh có thể dùng ít mực hơn không?"
+    },
+    "tr": {
+      "title": "Çiz ve köpeği kurtar",
+      "description": "Çocukları arılardan, kayalardan ve sudan korumak için bir çizgi çiz. Daha az mürekkep kullanabilir misin?"
+    },
+    "id": {
+      "title": "Garis Penolong Anjing",
+      "description": "Gambar satu garis untuk melindungi anak dari lebah, batu dan air. Bisakah kau menggunakan tinta yang lebih sedikit?"
+    },
+    "zh-TW": {
+      "title": "畫線救小狗",
+      "description": "一筆搭個小窩，擋住蜜蜂、滾石和水流。試試用更少的墨救下小狗。"
+    },
+    "ru": {
+      "title": "Спаси щенка линией",
+      "description": "Нарисуйте одну линию, чтобы защитить щенка от пчёл, камней и воды. Можно ли использовать меньше чернил?"
+    },
+    "it": {
+      "title": "Disegna e salva il cane",
+      "description": "Disegna una linea per proteggere il cucciolo da api, massi e acqua. Si può usare meno inchiostro?"
     }
   }
 }

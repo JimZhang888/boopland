@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Mova os bonecos, ajuste a luz e use duas hastes em 24 cenas de sombras."
+    },
+    "vi": {
+      "description": "Di chuyển con rối, điều chỉnh ánh sáng và cặp thanh trong 24 cảnh bóng tối."
+    },
+    "tr": {
+      "description": "Kuklaları hareket ettirin, ışığı ayarlayın ve 24 gölge sahnesinde çubukları çiftleştirin."
+    },
+    "id": {
+      "description": "Memindahkan boneka, mengatur cahaya dan pasangan batang di 24 adegan bayangan."
+    },
+    "zh-TW": {
+      "description": "拖影偶、調燈距，雙杆合演狐兔鬧燈、梁祝化蝶等二十四幕紙影戲。"
+    },
+    "ru": {
+      "description": "Перемещайте куклы, регулируйте свет и соединяйте стержни в 24 сценах теней."
+    },
+    "it": {
+      "description": "Muovi i burattini, regola la luce e accoppi le aste in 24 scene di ombre."
     }
   }
 }

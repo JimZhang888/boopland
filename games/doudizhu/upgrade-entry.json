@@ -7,6 +7,12 @@
     "fr": { "description": "Disputez trois manches, rejouez depuis une autre place et résolvez 12 fins de partie à découvert." },
     "de": { "description": "Spiele drei Runden, übernimm beim Rückblick einen anderen Platz und löse 12 offene Endspiele." },
     "es": { "description": "Juega una copa de tres rondas, repite jugadas desde otro asiento y resuelve 12 finales a cartas vistas." },
-    "pt-BR": { "description": "Dispute três rodadas, refaça jogadas de outro lugar e resolva 12 finais com as mãos abertas." }
+    "pt-BR": { "description": "Dispute três rodadas, refaça jogadas de outro lugar e resolva 12 finais com as mãos abertas." },
+    "vi": {"description":"Chơi một cốc ba vòng, chơi lại một vòng từ bất kỳ chỗ nào và giải quyết 12 trò chơi cuối tay mở."},
+    "tr": {"description":"Üç turluk bir kupa oyna, herhangi bir koltuktan bir tur tekrar oyna ve 12 açık el son oyunu çöz."},
+    "id": {"description":"Mainkan tiga putaran cangkir, bermain ulang turn dari kursi mana pun dan menyelesaikan 12 open-hand endgames."},
+    "zh-TW": {"description":"和小麥、阿慄打三盤賽，換座覆盤，再試試十二道明牌殘局。"},
+    "ru": {"description":"Играйте в кубковые игры в три раунда, повторяйте ход с любого места и решайте 12 открытых эндов."},
+    "it": {"description":"Gioca una coppa di tre turni, rigioca un turno da qualsiasi posto e risolvi 12 endgame a mano aperta."}
   }
 }

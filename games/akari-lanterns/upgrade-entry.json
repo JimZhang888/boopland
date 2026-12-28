@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Ilumine cada casa entre muros. 60 fases e um desafio diário com testes, dicas passo a passo e revisão de jogadas."
+    },
+    "vi": {
+      "description": "Đèn sáng mọi góc xung quanh tường. Thử ý tưởng, theo dõi suy luận và lặp lại các bước trong 60 câu đố cộng với một thử thách hàng ngày."
+    },
+    "tr": {
+      "description": "Duvarların etrafındaki her kareyi aydınlatın. 60 puzzle ve günlük bir zorlukta fikirler deneyin, çıkarımlar yapın ve hareketleri tekrarlayın."
+    },
+    "id": {
+      "description": "Nyalakan setiap kotak di sekitar dinding. Coba ide, ikuti deduksi dan replay gerakan dalam 60 teka-teki plus tantangan sehari-hari."
+    },
+    "zh-TW": {
+      "description": "沿橫豎光路放紙燈，繞過隔牆照亮每一格。60 關和每日一題，可試填、逐步推理與覆盤。"
+    },
+    "ru": {
+      "description": "Освещайте каждый квадрат вокруг стен. Попробуйте свои идеи, следуйте выводам и повторяйте ход в 60 головоломках плюс ежедневный вызов."
+    },
+    "it": {
+      "description": "Illumina ogni quadrato intorno alle pareti. Prova idee, segui deduzioni e rigioca mosse in 60 puzzle più una sfida giornaliera."
     }
   }
 }

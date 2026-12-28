@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Equipe limpa-neve",
       "description": "Empurre a neve, varra os montes e chegue à saída a tempo."
+    },
+    "vi": {
+      "title": "Đội dọn tuyết",
+      "description": "Cắt tuyết trên đường phố, quét sạch những đường mòn và đến lối ra trước khi hết thời gian."
+    },
+    "tr": {
+      "title": "Kar küreme ekibi",
+      "description": "Karlı sokakları sür, sürüklenmeyi süpür ve zaman tükenmeden çıkışa ulaş."
+    },
+    "id": {
+      "title": "Tim Penyapu Salju",
+      "description": "Berburu jalan-jalan salju, menyedot drifts dan mencapai keluaran sebelum waktu habis."
+    },
+    "zh-TW": {
+      "title": "剷雪小隊",
+      "description": "開著小黃車推開積雪，用滾刷清走雪堆，趕在倒計時結束前打通出口。"
+    },
+    "ru": {
+      "title": "Уборка снега",
+      "description": "Плуг снежные улицы, заметные дрейфы и достичь выхода, прежде чем закончится время."
+    },
+    "it": {
+      "title": "Squadra spazzaneve",
+      "description": "Arare strade innevate, spazzare via le derivazioni e raggiungere l'uscita prima che scada il tempo."
     }
   }
 }

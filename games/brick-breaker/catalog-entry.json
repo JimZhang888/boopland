@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Quebra-blocos a lápis",
       "description": "Rebata com um lápis, pegue bônus de raquete e várias bolas e vença 24 páginas cada vez mais difíceis."
+    },
+    "vi": {
+      "title": "Phá gạch bút chì",
+      "description": "Bắt quả bóng với một cái đập bút chì, thu thập nhiều quả bóng và phần thưởng rộng, và làm sạch 24 trang ngày càng khó khăn."
+    },
+    "tr": {
+      "title": "Kalemle tuğla kır",
+      "description": "Topu kalem kürekle yakalayın, multiball ve geniş kürek bonusları toplayın ve 24 giderek zorlaşan sayfayı temizleyin."
+    },
+    "id": {
+      "title": "Pecah Bata",
+      "description": "Tangkap bola dengan dayung pensil, kumpulkan bonus multiball dan dayung lebar, dan bersihkan 24 halaman yang semakin sulit."
+    },
+    "zh-TW": {
+      "title": "鉛筆打磚塊",
+      "description": "移動鉛筆擋板接住小球，收集多球與加長道具，挑戰 24 頁逐漸加難的磚陣。"
+    },
+    "ru": {
+      "title": "Разбей кирпичи",
+      "description": "Отбивай мяч карандашом, лови бонусы для дополнительных мячей и удлиняй платформу. Разбей кирпичи на 24 страницах с растущей сложностью."
+    },
+    "it": {
+      "title": "Rompi i mattoni",
+      "description": "Prendi la palla con una pagaia a matita, raccogli bonus multiball e wide-paddle e cancella 24 pagine sempre più difficili."
     }
   },
   "cover": "./games/brick-breaker/cover-play.webp"

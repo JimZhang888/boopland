@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="streetStandin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e7">
+  <title data-i18n="streetStandin.title">整条街都是我演的</title>
+  <script src="../../game-loader.js?v=2" data-random-start data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="titles.css?v=7ff7061c2d3c">
+  <link rel="stylesheet" href="stage.css">
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17"/></symbol>
+    <symbol id="i-scenes" viewBox="0 0 24 24"><path d="M4 10v10h17V9H4L2 5l17-3 1 4-16 3M7 5l3 2m3-3 3 2M7 12h11M7 16h5"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8ZM10 19h4M11 22h2M12 15V9m0 2-2-2m2 2 2-2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 8M3 3v6h6"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 8M3 3v6h6M10 8l6 4-6 4Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <div id="app">
+    <header class="topbar">
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="streetStandin.title"></h1>
+      <button id="scenes" data-i18n-title="streetStandin.scenes"><svg><use href="#i-scenes"/></svg><span></span></button>
+      <button id="help" data-i18n-label="streetStandin.help" data-i18n-title="streetStandin.help">?</button>
+    </header>
+    <main>
+      <section class="film paper-panel" data-i18n-label="streetStandin.view">
+        <div class="toolbar">
+          <div class="tabs">
+            <button id="behind" data-i18n="streetStandin.behind"></button>
+            <button id="front" data-i18n="streetStandin.front"></button>
+          </div>
+          <strong id="chapter"></strong>
+          <button id="speed" data-i18n-title="streetStandin.speed"></button>
+        </div>
+        <div id="frame"><canvas id="stage" role="img" data-i18n-label="streetStandin.view"></canvas></div>
+        <div class="strip">
+          <button id="play"></button>
+          <div id="compare" role="group" hidden>
+            <span class="number"></span>
+            <button id="costA"><span></span><b></b></button>
+            <button id="costB"><canvas aria-hidden="true"></canvas><span></span><b></b></button>
+          </div>
+          <div id="track">
+            <div id="cuts" aria-hidden="true"></div>
+            <input type="range" min="0" max="1" step="0.5" value="0" id="timeline" data-i18n-label="streetStandin.rewind">
+          </div>
+          <output id="time"></output>
+          <button id="replay" data-i18n-label="streetStandin.replay" data-i18n-title="streetStandin.replay"><svg><use href="#i-replay"/></svg><span data-i18n="streetStandin.slowBtn"></span></button>
+        </div>
+      </section>
+      <section class="sheet paper-panel" data-i18n-label="streetStandin.schedule">
+        <div id="budget">
+          <canvas id="cart" aria-hidden="true"></canvas>
+          <strong></strong>
+          <button id="hint" data-i18n-label="streetStandin.hint" data-i18n-title="streetStandin.hint"><svg><use href="#i-hint"/></svg></button>
+          <button id="reset" data-i18n-label="streetStandin.reset" data-i18n-title="streetStandin.reset"><svg><use href="#i-reset"/></svg></button>
+        </div>
+        <div class="labels line">
+          <span data-i18n="streetStandin.role"></span>
+          <span data-i18n="streetStandin.due"></span>
+          <span data-i18n="streetStandin.route"></span>
+          <span data-i18n="streetStandin.hat"></span>
+        </div>
+        <div id="plan"></div>
+        <p id="note" role="status" aria-live="polite"></p>
+        <button class="primary" id="go"></button>
+      </section>
+    </main>
+  </div>
+  <dialog id="dialog" class="modal" aria-labelledby="heading">
+    <header><h2 id="heading"></h2><button id="close" data-i18n-label="streetStandin.close"><svg><use href="#i-close"/></svg></button></header>
+    <div id="tips">
+      <p data-i18n="streetStandin.intro"></p>
+      <ol>
+        <li data-i18n="streetStandin.routes"></li>
+        <li data-i18n="streetStandin.pack"></li>
+        <li data-i18n="streetStandin.returns"></li>
+        <li data-i18n="streetStandin.reels"></li>
+      </ol>
+      <p id="keys" data-i18n="streetStandin.keys"></p>
+      <div id="cast"></div>
+    </div>
+    <div id="reels"></div>
+    <p id="saved"></p>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -7,6 +7,12 @@
     "fr": { "description": "Pliez les rivières, reliez les toits et abaissez les ponts. Un chaton se cache sur chacune des 24 pages." },
     "de": { "description": "Falte Flüsse, verbinde Dächer und senke Brücken. Auf jeder der 24 Seiten wartet ein Kätzchen." },
     "es": { "description": "Pliega ríos, une tejados y baja puentes. Hay un gatito escondido en cada una de las 24 páginas." },
-    "pt-BR": { "description": "Dobre rios, una telhados e baixe pontes. Há um gatinho escondido em cada uma das 24 páginas." }
+    "pt-BR": { "description": "Dobre rios, una telhados e baixe pontes. Há um gatinho escondido em cada uma das 24 páginas." },
+    "vi": {"description":"Gấp sông để kết nối mái nhà, hạ cầu và tìm chìa khóa. Một con mèo ẩn trên mỗi trang 24."},
+    "tr": {"description":"Nehirleri katla, çatıları birleştir, köprüleri indir ve anahtarları bul. 24 sayfanın her birinde bir kedi saklanıyor."},
+    "id": {"description":"Lipat sungai untuk bergabung atap, jembatan rendah dan menemukan kunci. Seorang kucing bersembunyi di setiap 24 halaman."},
+    "zh-TW": {"description":"折起河道接通屋簷，放下吊橋找鑰匙。24 張謎頁，每頁都藏著一隻貓。"},
+    "ru": {"description":"Сложите реки, чтобы соединить крыши, снизить мосты и найти ключи. Котёнок прячется на каждой из 24 страниц."},
+    "it": {"description":"Piega i fiumi per unire i tetti, abbassa i ponti e trova le chiavi.Un gattino si nasconde su ciascuna delle 24 pagine."}
   }
 }

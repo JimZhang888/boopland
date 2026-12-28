@@ -119,11 +119,11 @@ test('deadlocked boards become solvable and unusual random streams terminate', (
   assert.throws(() => E.create(3, 3, ['a']), /even board/);
 });
 
-test('eight complete translations, extensible themes, static resources and one lobby entry', () => {
+test('fourteen complete translations, extensible themes, static resources and one lobby entry', () => {
   let catalogue;
   const context = { BooplandI18n: { register(scope, words) { assert.equal(scope, 'animalLink'); catalogue = words; } } };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), context);
-  assert.deepEqual(Object.keys(catalogue).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+  assert.deepEqual(Object.keys(catalogue).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const keys = Object.keys(catalogue.en).sort();
   for (const words of Object.values(catalogue)) {
     assert.deepEqual(Object.keys(words).sort(), keys);
@@ -142,7 +142,7 @@ test('eight complete translations, extensible themes, static resources and one l
   assert.equal((html.match(/analytics\.js/g) || []).length, 1);
   const lobby = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), lobby);
   const entries = lobby.window.GAME_LIST.filter(item => item.path === './games/animal-link/index.html');
-  assert.equal(entries.length, 1); assert.equal(entries[0].category, '益智'); assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(entries.length, 1); assert.equal(entries[0].category, '益智'); assert.equal(Object.keys(entries[0].locales).length, 13);
   assert.ok(fs.existsSync(path.resolve(__dirname, '../..', entries[0].cover)));
 });
 

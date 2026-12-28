@@ -137,11 +137,11 @@ test('real Chrome completes all 32 levels using independent answers and actual U
   await page.locator('#modal-actions .primary').click();assert.equal(await page.locator('.map-level:disabled').count(),0);
   assert.deepEqual(errors,[]);await context.close();
 });
-test('all eight locales update the live game and its title without resetting moves',async()=>{
+test('all fourteen locales update the live game and its title without resetting moves',async()=>{
   const {page,context,errors}=await fresh();await page.locator('#modal-actions .primary').click();
   await page.locator('[data-person="0"]').click();await page.locator('[data-seat="0"]').click();
   const before=await page.evaluate(()=>SeatHarmonyApp.snapshot());
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
     await page.evaluate(lang=>BooplandI18n.setLanguage(lang,false),lang);assert.deepEqual(await page.evaluate(()=>SeatHarmonyApp.snapshot()),before);
     assert.equal(await page.title(),require('./locales.js')[lang].title);
     assert.equal(await page.locator('html').getAttribute('lang'),lang);

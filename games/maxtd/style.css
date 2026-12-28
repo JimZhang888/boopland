@@ -262,3 +262,12 @@ dialog.manual-modal { width: min(720px, 95vw); }
   .manual-illustration { height: auto; max-height: 26dvh; }
   .detail-stats { display: grid; grid-template-columns: 1fr 1fr; }
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .header-actions { flex-shrink: 0; gap: 0; }
+}
+
+@media (max-width: 480px) {
+  :root:lang(vi) .masthead .brand-title { font: bold 15px/1.1 Georgia, serif; letter-spacing: normal; }
+}

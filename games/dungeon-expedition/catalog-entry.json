@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Masmorra de papel",
       "description": "Explore quinze andares, antecipe ataques e use equipamentos, poções e fogueiras para derrotar o Rei Origami."
+    },
+    "vi": {
+      "title": "Hầm ngục thành giấy",
+      "description": "Khám phá mười lăm tầng giấy, đọc các cuộc tấn công của kẻ thù, và sử dụng thiết bị, thuốc và lửa trại để đánh bại Origami King."
+    },
+    "tr": {
+      "title": "Kâğıt zindan",
+      "description": "On beş kâğıt katını keşfedin, düşman saldırılarını okuyun ve Origami Kralı'nı yenmek için ekipman, içkiler ve kamp ateşlerini kullanın."
+    },
+    "id": {
+      "title": "Penjara Kota Kertas",
+      "description": "Menjelajahi lima belas lantai kertas, membaca serangan musuh, dan menggunakan peralatan, ramuan dan api unggun untuk mengalahkan Origami King."
+    },
+    "zh-TW": {
+      "title": "紙城地牢",
+      "description": "提燈深入十五層紙城，在預告攻擊間閃避，用裝備、藥劑與營火戰勝摺紙之王。"
+    },
+    "ru": {
+      "title": "Бумажное подземелье",
+      "description": "Исследуйте пятнадцать бумажных этажей, прочитайте атаки врагов и используйте снаряжение, зелья и костры, чтобы победить Короля Оригами."
+    },
+    "it": {
+      "title": "Segrete di carta",
+      "description": "Esplora quindici pavimenti di carta, leggi gli attacchi nemici e usa attrezzi, pozioni e fuochi da campo per sconfiggere il Re Origami."
     }
   },
   "cover": "./games/dungeon-expedition/cover-play.webp"

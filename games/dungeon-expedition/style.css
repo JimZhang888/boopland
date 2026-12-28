@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Boopland Titles";
-  src: url("../../assets/fonts/huiwen-lobby-titles.woff2") format("woff2");
+  src: url("huiwen-titles.woff2?v=f2249fecae0a") format("woff2");
   font-display: swap;
   unicode-range: U+3400-9FFF;
 }
 @font-face {
   font-family: "Boopland Titles";
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=72110672c968") format("woff2");
   font-display: swap;
   unicode-range: U+57CE,U+7262;
 }

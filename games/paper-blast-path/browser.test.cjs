@@ -49,7 +49,7 @@ test('tablet and additional phone orientations keep canvas and all controls visi
   assert.deepEqual(errors,[]);await context.close();
 });
 test('all remaining locales render translated UI, title and help without errors',async()=>{
-  for(const lang of ['en','ja','ko','fr','es','pt-BR']){const {context,page,errors}=await open({width:568,height:320},lang);assert.equal(await page.title(),locales[lang].title);await page.locator('#primaryButton').click();await page.locator('#helpButton').click();assert.match(await page.locator('#dialogBody').textContent(),new RegExp(locales[lang].popDesc.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));await fits(page,['.dialog-actions','.back','.controls']);assert.deepEqual(errors,[]);await context.close();}
+  for(const lang of ['en','ja','ko','fr','es','pt-BR','vi','tr','id','zh-TW','ru','it']){const {context,page,errors}=await open({width:568,height:320},lang);assert.equal(await page.title(),locales[lang].title);await page.locator('#primaryButton').click();await page.locator('#helpButton').click();assert.match(await page.locator('#dialogBody').textContent(),new RegExp(locales[lang].popDesc.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));await fits(page,['.dialog-actions','.back','.controls']);assert.deepEqual(errors,[]);await context.close();}
 });
 test('keyboard controls place, detonate, steer, pause, reset and restart real physics',async()=>{
   const {context,page,errors}=await open({width:1280,height:720});await page.locator('#primaryButton').click();await page.waitForTimeout(70);

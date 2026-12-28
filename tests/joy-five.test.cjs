@@ -40,8 +40,8 @@ function load(id) {
     new Function('JoyPlay', js)(ui);
   }
   assert.ok(fs.statSync(path.join(dir, 'cover.webp')).size > 500);
-  assert.equal(translations.length, 8);
-  assert.equal(skills.length, 8);
+  assert.equal(translations.length, 14);
+  assert.equal(skills.length, 14);
   for (const row of skills) assert.equal(row.split('|').filter(Boolean).length, 2);
   for (const row of translations) assert.equal(row.split('|').filter(Boolean).length, 4);
   return (level, day = 0) => {
@@ -61,7 +61,7 @@ test('Joy Five lobby entries have unique links, titles and translations', () => 
     assert.ok(Number.isFinite(rows[0].compositeScore));
     assert.equal(w.GAME_LIST.filter((g) => g.title === rows[0].title).length, 1);
     assert.ok(rows[0].searchAliases.includes('快乐五款'));
-    for (const lang of ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'])
+    for (const lang of ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'])
       assert.ok(rows[0].locales[lang]?.description);
   }
 });

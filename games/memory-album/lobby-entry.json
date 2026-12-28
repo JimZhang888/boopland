@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Álbum de viagem",
       "description": "Encontre pares de sandálias, bules e barcas para completar seu álbum de viagem com o menor número de viradas."
+    },
+    "vi": {
+      "title": "Lật ảnh trí nhớ",
+      "description": "Đặt tranh vẽ sông-thành phố, hình dáng và ba người. Lập 12 trang nhật ký và thử một câu đố hàng ngày."
+    },
+    "tr": {
+      "title": "Hafıza albümü",
+      "description": "Nehir-şehir çizimlerini, siluetleri ve üçlüleri eşleştir. 12 sayfalık bir gazete doldur ve günlük bir puzzle çöz."
+    },
+    "id": {
+      "title": "Album Ingatan",
+      "description": "Menyamakan sketsa sungai-kota, siluet dan trio. Isi 12 halaman jurnal dan coba teka-teki sehari-hari."
+    },
+    "zh-TW": {
+      "title": "相簿翻翻",
+      "description": "翻找水鄉速寫，挑戰剪影、換位和三張配組。集齊十二頁旅途手記，每天再試一局。"
+    },
+    "ru": {
+      "title": "Альбом памяти",
+      "description": "Сопоставьте эскизы реки и города, силуэты и трио. Заполните двенадцать страниц журнала и попробуйте ежедневную головоломку."
+    },
+    "it": {
+      "title": "Album dei ricordi",
+      "description": "Abbina schizzi, sagome e trii di città-fiume. Riempire dodici pagine di diario e provare un puzzle quotidiano."
     }
   }
 }

@@ -101,14 +101,14 @@ test('AI will not plant in a trapped dead end',()=>{
 test('AI opens crates and survives its first planned retreats across seeded maps',()=>{
   for(let seed=1;seed<=12;seed++){const s=E.create({seed});E.start(s);s.actors[0].invincibleUntil=100;tick(s,8,{noAI:false});assert.ok(s.boxes>0);assert.ok(s.actors.slice(1).filter(a=>a.alive).length>=2);}
 });
-test('all eight dictionaries cover every key and all static bindings',()=>{
+test('all fourteen dictionaries cover every key and all static bindings',()=>{
   let messages;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{window:{BooplandI18n:{register:(scope,m)=>{assert.equal(scope,'forest');messages=m;}}}});
-  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];assert.deepEqual(Object.keys(messages).sort(),langs.sort());const keys=Object.keys(messages.en).sort();
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];assert.deepEqual(Object.keys(messages).sort(),langs.sort());const keys=Object.keys(messages.en).sort();
   for(const lang of langs){assert.deepEqual(Object.keys(messages[lang]).sort(),keys);for(const key of keys)assert.ok(messages[lang][key].length,`${lang}.${key}`);}
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/data-i18n(?:-label|-content)?="forest\.([^"]+)"/g))assert.ok(messages.en[match[1]],match[1]);
 });
 test('entry has valid local resources, shared i18n, analytics and a unique translated lobby card',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/(?:src|href)="(\.[^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split('?')[0])),match[1]);
   assert.equal((html.match(/src="\.\.\/\.\.\/analytics.js"/g)||[]).length,1);assert.ok(html.indexOf('../../i18n.js')<html.indexOf('./game.js'));
-  const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);const cards=context.window.GAME_LIST.filter(g=>g.path==='./games/forest-bomber/index.html');assert.equal(cards.length,1);assert.equal(Object.keys(cards[0].locales).length,7);assert.ok(fs.existsSync(path.resolve(__dirname,'../../',cards[0].cover)));
+  const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);const cards=context.window.GAME_LIST.filter(g=>g.path==='./games/forest-bomber/index.html');assert.equal(cards.length,1);assert.equal(Object.keys(cards[0].locales).length,13);assert.ok(fs.existsSync(path.resolve(__dirname,'../../',cards[0].cover)));
 });

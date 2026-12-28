@@ -167,8 +167,8 @@ test('negative and invalid elapsed values never mutate gameplay',()=>{
   const s=sandbox(); const before=JSON.stringify(s.balls);
   for(const dt of [-1,NaN,Infinity,0]) E.advance(s,dt); assert.equal(JSON.stringify(s.balls),before); assert.equal(s.elapsed,0);
 });
-test('eight dictionaries have identical keys and placeholder contracts',()=>{
-  assert.deepEqual(Object.keys(messages).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+test('fourteen dictionaries have identical keys and placeholder contracts',()=>{
+  assert.deepEqual(Object.keys(messages).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const reference=messages.en;
   for(const [locale,dict] of Object.entries(messages)) {
     assert.deepEqual(Object.keys(dict).sort(),Object.keys(reference).sort(),locale);

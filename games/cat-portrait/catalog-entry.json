@@ -12,6 +12,12 @@
     "fr": {"title":"Studio félin","description":"Agite une plume ou un grelot et prends la photo quand tous les chats te regardent."},
     "de": {"title":"Katzenfotostudio","description":"Wackle mit der Feder oder läute das Glöckchen. Drück ab, wenn alle Katzen in die Kamera schauen."},
     "es": {"title":"Estudio felino","description":"Agita una pluma o un cascabel y haz la foto cuando todos los gatos miren a cámara."},
-    "pt-BR": {"title":"Estúdio felino","description":"Balance a pena ou o guizo e tire a foto quando todos os gatos olharem para a câmera."}
+    "pt-BR": {"title":"Estúdio felino","description":"Balance a pena ou o guizo e tire a foto quando todos os gatos olharem para a câmera."},
+    "vi": {"title":"Tiệm ảnh mèo","description":"Đánh lông hay đánh chuông. Bắt được khoảnh khắc mỗi con mèo nhìn về phía anh."},
+    "tr": {"title":"Kedi fotoğrafçısı","description":"Tüy sallıyor ya da çan çalıyor. Her kedi yavrusunun sana baktığı anları yakala."},
+    "id": {"title":"Studio Foto Kucing","description":"Bergetar bulu atau menggerakkan lonceng. Tangkap saat setiap kucing melihat ke arahmu."},
+    "zh-TW": {"title":"貓咪照相館","description":"晃晃羽毛，搖響小鈴，趁貓咪們都看鏡頭拍張全家福。"},
+    "ru": {"title":"Кошачья фотостудия","description":"Размахивай пером или тряси колокольчиком. Поймать момент каждый котенок смотрит ваш путь."},
+    "it": {"title":"Fotografo di gatti","description":"Agitare una piuma o scuotere una campana. Cattura il momento in cui ogni gattino guarda verso di te."}
   }
 }

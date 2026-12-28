@@ -91,9 +91,9 @@ test('save validation keeps real best scores without trusting unlock counters', 
   const save=E.cleanSave({best:[3,2,0,99,-1,'3',null,2.1],unlocked:999,current:99});
   assert.equal(save.unlocked,3);assert.equal(save.current,2);assert.deepEqual(save.best.slice(0,8),[3,2,0,3,0,0,0,0]);
 });
-test('all eight languages have every UI key and matching placeholders', () => {
+test('all fourteen languages have every UI key and matching placeholders', () => {
   let messages;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(_,value)=>messages=value}});
-  assert.equal(Object.keys(messages).length,8);
+  assert.equal(Object.keys(messages).length,14);
   const keys=Object.keys(messages.en).sort();
   for(const [language,dict] of Object.entries(messages)){
     assert.deepEqual(Object.keys(dict).sort(),keys,language);
@@ -105,7 +105,7 @@ test('all eight languages have every UI key and matching placeholders', () => {
 test('lobby registration is unique, fully localized, and uses existing local assets', () => {
   const root=path.resolve(__dirname,'../..'),context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(e=>e.path==='./games/slingshot-post/index.html');assert.equal(entries.length,1);
-  assert.equal(Object.keys(entries[0].locales).length,7);
+  assert.equal(Object.keys(entries[0].locales).length,13);
   assert.ok(fs.existsSync(path.join(root,entries[0].cover)));
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split(/[?#]/)[0])),match[1]);

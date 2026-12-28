@@ -12,6 +12,12 @@
     "fr": {"title":"Ricochets","description":"Choisis un galet plat et trace une courbe pour le faire rebondir de cercle en cercle parmi les lotus."},
     "de": {"title":"Steine hüpfen","description":"Wähle einen flachen Kiesel und wische im Bogen. Triff die Ringe auf dem Lotusteich."},
     "es": {"title":"Saltos de piedra","description":"Elige una piedra plana y traza un arco para que rebote de aro en aro entre los lotos."},
-    "pt-BR": {"title":"Pedrinhas","description":"Escolha uma pedra lisa e deslize em curva para fazê-la quicar de aro em aro no lago de lótus."}
+    "pt-BR": {"title":"Pedrinhas","description":"Escolha uma pedra lisa e deslize em curva para fazê-la quicar de aro em aro no lago de lótus."},
+    "vi": {"title":"Ném đá lia thia","description":"Chọn một viên sỏi phẳng và xoay ngón tay để nhảy nó từ vòng này sang vòng khác trên hồ hoa sen."},
+    "tr": {"title":"Taş sektirme","description":"Düz bir kayacı seç ve lotus gölünün üzerinde halkadan halkaya atlamak için parmağını eğ."},
+    "id": {"title":"Lempar Batu Pipih","description":"Pilih batu datar dan lengkungkan swipemu untuk melewatinya dari cincin ke cincin di sepanjang kolam lotus."},
+    "zh-TW": {"title":"打水漂","description":"挑一顆扁石，劃個弧線，看它跳過荷花池、點中一圈圈漣漪。"},
+    "ru": {"title":"Камешки на воде","description":"Выберите плоский камень и кривой ваш перемещение, чтобы пропустить его от кольца к кольцу через лотус пруд."},
+    "it": {"title":"Sassi sull’acqua","description":"Scegli un ciottolo piatto e curvare la striscia per saltare da anello a anello attraverso lo stagno di loto."}
   }
 }

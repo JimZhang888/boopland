@@ -4,7 +4,9 @@ Studio.person=(()=>{
   function memo(key,make){
     if(!cache.has(key)){
       if(cache.size>=85)cache.delete(cache.keys().next().value);
-      cache.set(key,make());
+      const task=make();
+      cache.set(key,task);
+      task.catch(()=>{if(cache.get(key)===task)cache.delete(key)});
     }
     return cache.get(key);
   }
@@ -20,16 +22,25 @@ Studio.person=(()=>{
     convert(image.data,canvas.width);ctx.putImageData(image,0,0);
     return canvas;
   });
-  let faces;
+  function pixels(id){
+    return memo('head'+id,async()=>{
+      const {heads,files}=Studio.portraits;
+      if(!heads[id])await loadWardrobeLayer(files['head'+id]);
+      return (await read(heads[id])).getContext('2d').getImageData(0,0,512,512).data;
+    });
+  }
   async function head(s){
-    faces??=Promise.all(Studio.portraits.heads.map(async src=>(await read(src)).getContext('2d').getImageData(0,0,512,512).data));
     const key=['face','skin','brow','iris','eyes','makeup','lips'].map(k=>s[k]).join('/');
-    return memo('face'+key,async()=>Studio.beauty.face(s,await faces));
+    return memo('face'+key,async()=>{
+      const faces=[];
+      await Promise.all([...new Set(Studio.beauty.sources(s))].map(async id=>{faces[id]=await pixels(id)}));
+      return Studio.beauty.face(s,faces);
+    });
   }
   async function piece(key,s){
     const hair=key==='hair',a=hair?Studio.portraits.locks[s.hair]:Studio.wearArt[key];
     if(!a.src){
-      await loadWardrobeLayer(Studio.wearFiles[key]);
+      await loadWardrobeLayer(hair?Studio.portraits.files['wig'+s.hair]:Studio.wearFiles[key]);
       if(!a.src)throw Error('Missing layer '+key);
     }
     const shoe=key.startsWith('shoe')?s.shoe:-1;

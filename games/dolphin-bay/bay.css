@@ -143,3 +143,7 @@ svg.empty{color:#e1d9c9!important;opacity:.55}
   #hud{top:calc(var(--top) + 48px);font-size:14px}
 }
 
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) #prompt { min-width: 0; white-space: normal; overflow-wrap: anywhere; max-width: 94%; text-align: center; }
+}

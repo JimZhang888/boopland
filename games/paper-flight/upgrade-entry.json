@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Pegue o vento e passe pelos portais de estrelas. Desvie da tinta e poupe as borrachas."
+    },
+    "vi": {
+      "description": "Đi theo gió qua các cổng sao, tránh mực và giữ lại những miếng dán."
+    },
+    "tr": {
+      "description": "Rüzgara bin, yıldız kapılarına bin, mürekkepten kaç ve silgilerini koru."
+    },
+    "id": {
+      "description": "Berlari dengan angin melalui gerbang bintang, menghindari tinta dan simpan penghapusmu."
+    },
+    "zh-TW": {
+      "description": "駕紙飛機借風穿星門，躲開彈幕，留好橡皮擦。"
+    },
+    "ru": {
+      "description": "Ездить на ветру через звездные ворота, додж чернил и сохранить ваши стержни."
+    },
+    "it": {
+      "description": "Cavalca il vento attraverso i cancelli stellari, schiva l'inchiostro e salva le tue gomme."
     }
   }
 }

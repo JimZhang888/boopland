@@ -12,6 +12,12 @@
     "fr": { "title": "Civilisation de poche", "description": "Explorez une île de papier, fondez des villes et visez l’Atlas stellaire ou une union de cinq villes en 80 tours." },
     "de": { "title": "Taschenzivilisation", "description": "Erkunde eine Papierinsel, gründe Städte und vollende in 80 Zügen einen Sternenatlas oder einen Fünfstädtebund." },
     "es": { "title": "Civilización de bolsillo", "description": "Explora una isla de papel, funda ciudades y logra un Atlas estelar o una unión de cinco ciudades en 80 turnos." },
-    "pt-BR": { "title": "Civilização de bolso", "description": "Explore uma ilha de papel, funde cidades e conclua um Atlas estelar ou uma união de cinco cidades em 80 turnos." }
+    "pt-BR": { "title": "Civilização de bolso", "description": "Explore uma ilha de papel, funde cidades e conclua um Atlas estelar ou uma união de cinco cidades em 80 turnos." },
+    "vi": {"title":"Văn minh bỏ túi","description":"Tìm hiểu, định cư và nghiên cứu trên một hòn đảo giấy. Hoàn thành Star Atlas hoặc liên minh năm thành phố trong 80 lượt."},
+    "tr": {"title":"Cep uygarlığı","description":"Kağıt adasında keşfedin, yerleşin ve araştırma yapın. 80 turda bir Star Atlas veya beş şehirli birliği tamamlayın."},
+    "id": {"title":"Peradaban Saku","description":"Menjelajahi, menetap dan melakukan penelitian di pulau kertas. Selesaikan Star Atlas atau persatuan lima kota dalam 80 putaran."},
+    "zh-TW": {"title":"袖珍文明","description":"在紙上島嶼探索、建城與研發，80 回合競逐星圖或五城聯盟。"},
+    "ru": {"title":"Карманная цивилизация","description":"Исследуйте, поселяйтесь и проводите исследования на бумажном острове. Завершите Звездный атлас или союз пяти городов за 80 ходов."},
+    "it": {"title":"Civiltà tascabile","description":"Esplora, insediati e fai ricerche su un'isola di carta. Completa un Atlante Stellare o un'unione di cinque città in 80 turni."}
   }
 }

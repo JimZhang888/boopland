@@ -252,8 +252,8 @@ dialog p { margin: 7px 0; }
   .shot-info { display: flex; justify-content: space-between; align-items: center; gap: 3px; }
   .status-line { min-height: 22px; }
   .status-line p { font-size: 13px; }
-  .ball-tray { padding: 3px 0 4px; }
-  .mini-ball { width: 18px; }
+  .ball-tray { padding: 3px 0 4px; gap: 4px; }
+  .mini-ball { width: 20px; }
   .shot-controls { display: grid; grid-template-columns: auto 48px minmax(0,1fr) minmax(70px,auto); gap: 8px; }
   .fine-aim { justify-content: center; gap: 0; }
   .fine-aim > span { gap: 2px; }

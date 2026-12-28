@@ -36,7 +36,7 @@ test('every category is populated and every gameplay tag has a menu entry', () =
 
 test('groups and options have distinct labels in each lobby language', () => {
   assert(groups.length > 0);
-  for (const lang of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']) {
+  for (const lang of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']) {
     assert(window.lobby[lang].picks?.trim(), lang + ' picks');
     for (const entries of [groups, options]) {
       const labels = entries.map(([, value, key]) => {

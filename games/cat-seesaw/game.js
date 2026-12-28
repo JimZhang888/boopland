@@ -95,7 +95,8 @@
       const possible=guide.risk?0:s.moves.length+1===s.q.length?
         (Math.abs(guide.a)>6*B.rad?1:s.peak>10||Math.abs(guide.a)>2*B.rad?2:3):
         s.peak>10||Math.abs(guide.a)>10*B.rad?2:3;
-      $('points').textContent=rating(possible);
+      const stars=rating(possible);
+      if($('points').textContent!==stars)$('points').textContent=stars;
     }
     if($('tilt').textContent!==tiltText)$('tilt').textContent=tiltText;
     const danger=active?guide.risk:s.phase==='lost'||s.row.some(b=>b.v!==0);
@@ -107,8 +108,10 @@
       level<0&&s.combo?text('balance',{n:s.combo}):text('steady'));
     else hint=text(s.moves.length?'steady':'start');
     if($('hint').textContent!==hint)$('hint').textContent=hint;
-    board.setAttribute('aria-valuenow',Math.round(aim));
-    board.setAttribute('aria-valuetext',active?[name(guide.b.id),weight(guide.b.id),tiltText,hint].join(' · '):hint);
+    const value=String(Math.round(aim));
+    const description=active?[name(guide.b.id),weight(guide.b.id),tiltText,hint].join(' · '):hint;
+    if(board.getAttribute('aria-valuenow')!==value)board.setAttribute('aria-valuenow',value);
+    if(board.getAttribute('aria-valuetext')!==description)board.setAttribute('aria-valuetext',description);
   }
   function settle(){
     wait=0;

@@ -13,6 +13,12 @@
     "fr": {"title":"Lapin météore","description":"Fais courir le lapin et vire sec pour allumer son fléau et balayer ses poursuivants."},
     "de": {"title":"Meteorhase","description":"Zieh den Hasen um enge Kurven. Mit der glühenden Kugel fegst du die Verfolger weg."},
     "es": {"title":"Conejo meteoro","description":"Arrastra al conejo y gira de golpe para encender la bola y barrer a tus perseguidores."},
-    "pt-BR": {"title":"Coelho meteoro","description":"Arraste o coelho e faça uma curva brusca para acender a bola e varrer os perseguidores."}
+    "pt-BR": {"title":"Coelho meteoro","description":"Arraste o coelho e faça uma curva brusca para acender a bola e varrer os perseguidores."},
+    "vi": {"title":"Thỏ vung chùy","description":"Kéo để chạy. Quay nhanh để thắp sáng cái đũa và đuổi kẻ đuổi theo đi."},
+    "tr": {"title":"Gürzlü tavşan","description":"Koşmak için çek. Ağır dön, ışığı aç ve takipçilerini uzaklaştır."},
+    "id": {"title":"Kelinci Bergada","description":"Seret untuk lari. Berbalik tajam untuk menyalakan pisau dan menghalau pemburumu."},
+    "zh-TW": {"title":"流星錘小兔","description":"拖著小兔跑，急轉彎甩亮鏈錘，一口氣掃掉追兵。"},
+    "ru": {"title":"Заяц с кистенём","description":"Перетащите, чтобы запустить. Повернитесь резко, чтобы зажечь кнута и отбросить преследователей."},
+    "it": {"title":"Coniglio con mazza","description":"Trascinare per eseguire. Gira bruscamente per accendere la mazza e spazzare via i tuoi inseguitori."}
   }
 }

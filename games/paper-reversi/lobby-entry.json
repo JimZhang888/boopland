@@ -14,6 +14,12 @@
     "fr": { "title": "Reversi sur papier", "description": "Posez un pion noir sur un point de crayon pour retourner les blancs. Disputez les coins à un adversaire de deux niveaux." },
     "de": { "title": "Reversi auf Papier", "description": "Setze Schwarz auf die Bleistiftpunkte und drehe weiße Steine um. Kämpfe in zwei Spielstärken gegen den Computer um die Ecken." },
     "es": { "title": "Reversi de papel", "description": "Coloca fichas negras en los puntos a lápiz y voltea las blancas. Disputa las esquinas al ordenador en dos niveles de dificultad." },
-    "pt-BR": { "title": "Reversi de papel", "description": "Jogue com as pretas nos pontos a lápis e vire as peças brancas. Dispute os cantos com o computador em dois níveis de dificuldade." }
+    "pt-BR": { "title": "Reversi de papel", "description": "Jogue com as pretas nos pontos a lápis e vire as peças brancas. Dispute os cantos com o computador em dois níveis de dificuldade." },
+    "vi": {"title":"Cờ lật","description":"Bẫy đĩa và chiếm góc. Đối mặt với bốn cấp CPU, chơi với bạn hoặc đi qua bốn bảng. Thử những câu mới trong bài học và lặp lại."},
+    "tr": {"title":"Kâğıt reversi","description":"Diskleri yakala ve köşeleri al. Dört CPU seviyesine karşı, bir arkadaşla oyna veya dört tahta turu yap. Derslerde ve tekrarlarda yeni cümleler deneme."},
+    "id": {"title":"Reversi Kertas","description":"Jebakan disk dan menuntut sudut. Berhadapan dengan empat tingkat CPU, bermain dengan teman atau tur empat papan. Cobalah baris baru dalam pelajaran dan replay."},
+    "zh-TW": {"title":"紙間黑白棋","description":"夾子翻色，爭奪四角。挑戰四檔電腦和巡迴賽，或與好友同屏對弈，在棋課與覆盤中試走妙手。"},
+    "ru": {"title":"Реверси на бумаге","description":"Захват дисков и углов. Сторона четыре уровня CPU, играть друг или тур четыре доски. Попробуйте новые строки в уроках и повторах."},
+    "it": {"title":"Reversi di carta","description":"Trap dischi e rivendicare angoli. Affronta quattro livelli CPU, gioca con un amico o visita quattro tavole. Prova nuove frasi nelle lezioni e nei replay."}
   }
 }

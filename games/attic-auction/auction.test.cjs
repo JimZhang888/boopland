@@ -121,7 +121,7 @@ test('six lots reconcile to cash and appraised value under 256 replayable biddin
 test('every physical clue has text in all languages and every document has one correct appraisal',()=>{
   let words;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'text.js'),'utf8'),{BooplandI18n:{register(_,m){words=m}}});
-  assert.equal(Object.keys(words).length,8);
+  assert.equal(Object.keys(words).length,14);
   for(const lexicon of Object.values(words)){
     assert.deepEqual(Object.keys(lexicon).sort(),Object.keys(words.en).sort());
     for(const item of A.catalogue)for(const suffix of ['','_0','_1','_2']) assert.ok(lexicon[item.id+suffix]);

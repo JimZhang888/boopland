@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Patas e peixes",
       "description": "Segure para roubar o peixe e solte para desviar. Desafie um amigo na mesma tela ou enfrente nove gatos."
+    },
+    "vi": {
+      "title": "Mèo giành cá khô",
+      "description": "Giữ để ăn cắp cá, thả để tránh. Thách thức một người bạn trên một màn hình hoặc đối mặt với chín con mèo."
+    },
+    "tr": {
+      "title": "Pati ve balık",
+      "description": "Balığı çalmak için tut, kaçmak için bırak. Bir ekranda bir arkadaşa meydan okuyun veya dokuz kediyle yüzleşin."
+    },
+    "id": {
+      "title": "Cakar Berebut Ikan",
+      "description": "Pegang untuk mencuri ikan, lepaskan untuk menghindari. Tantang teman di satu layar atau menghadapi sembilan kucing."
+    },
+    "zh-TW": {
+      "title": "貓爪搶魚乾",
+      "description": "按住偷魚，鬆手騙拍。和朋友同屏鬥爪，或連挑九隻貓咪。"
+    },
+    "ru": {
+      "title": "Лапки и рыбки",
+      "description": "Держите, чтобы украсть рыбу, отпустите, чтобы уклониться. Вызов другу на одном экране или лицо девять кошек."
+    },
+    "it": {
+      "title": "Zampe e pesciolini",
+      "description": "Tenere premuto per rubare il pesce, lasciare andare a schivare. Sfida un amico su uno schermo o affronta nove gatti."
     }
   },
   "searchAliases": [

@@ -63,9 +63,9 @@ test('spawn is safe, food stays available, stalls are bounded and the ocean has 
   for (let i = 0; i < 100; i++) { const f = g.spawn(); assert.ok(Math.hypot(f.x - g.player.x, f.y - g.player.y) >= 350); }
   const q = quiet(); q.tick(50, { x: 1 }); assert.ok(q.time <= .051); q.player.x = 4719; advance(q, 2, { x: 1 }); assert.ok(q.player.x > 5000);
 });
-test('eight complete translations share placeholders and cover every UI key', () => {
+test('fourteen complete translations share placeholders and cover every UI key', () => {
   const reference = Object.keys(translations.en).sort();
-  assert.equal(Object.keys(translations).length, 8);
+  assert.equal(Object.keys(translations).length, 14);
   for (const locale of Object.values(translations)) { assert.deepEqual(Object.keys(locale).sort(), reference);
     for (const key of reference) { assert.ok(locale[key]); assert.deepEqual((locale[key].match(/\{\w+\}/g) || []).sort(), (translations.en[key].match(/\{\w+\}/g) || []).sort()); }
   }
@@ -75,7 +75,7 @@ test('eight complete translations share placeholders and cover every UI key', ()
 test('lobby contains one valid entry, seven localized cards and existing local assets', () => {
   const root = path.resolve(__dirname, '../..'), scope = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), scope);
   const entries = scope.window.GAME_LIST.filter(g => g.path === './games/little-kun/index.html'); assert.equal(entries.length, 1); const entry = entries[0];
-  assert.equal(Object.keys(entry.locales).length, 7); assert.ok(fs.existsSync(path.join(root, entry.cover)));
+  assert.equal(Object.keys(entry.locales).length, 13); assert.ok(fs.existsSync(path.join(root, entry.cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(!url.startsWith('/')); assert.ok(fs.existsSync(path.resolve(__dirname, url.split(/[?#]/)[0])), url); }
 });

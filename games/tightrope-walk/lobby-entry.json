@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Por um fio",
       "description": "Observe as bandeiras nos telhados e equilibre a sombrinha de papel para cruzar três fios nas alturas."
+    },
+    "vi": {
+      "title": "Đi dây",
+      "description": "Đọc cờ trên 30 dây. Đứng thẳng khi gió thổi và bay bằng một chân khi gió giảm."
+    },
+    "tr": {
+      "title": "Tel üstünde",
+      "description": "30 kablodaki bayrakları oku. Rüzgarın estiği anda rüzgara doğru eğilir ve tek ayağının üzerinde yüzer."
+    },
+    "id": {
+      "title": "Seutas Kawat",
+      "description": "Baca bendera di 30 kabel. Berbaring di angin dan melayang dengan satu kaki ketika angin turun."
+    },
+    "zh-TW": {
+      "title": "一根鋼絲",
+      "description": "撐紙傘，讀風旗，走過三十段鋼絲。迎風蹲穩，風歇時來個燕式！"
+    },
+    "ru": {
+      "title": "На канате",
+      "description": "Считайте флаги на 30 проводах. Упрыгните в порыва и двигайтесь на одной ноге, когда ветер падает."
+    },
+    "it": {
+      "title": "Sopra un filo",
+      "description": "Leggi le bandiere su 30 fili. Adagiati nelle raffiche e scivola su un piede quando il vento cala."
     }
   }
 }

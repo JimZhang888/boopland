@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Leilão no sótão",
       "description": "Examine marcas e reparos, compare vendas anteriores e decida quando levantar a placa ao longo de seis lotes."
+    },
+    "vi": {
+      "title": "Đấu giá gác mái",
+      "description": "Kiểm tra các con dấu và đọc các đối thủ của anh trong 5 ngày đấu giá. Đưa tiền của anh để hoàn thành một đơn hàng."
+    },
+    "tr": {
+      "title": "Tavan arası mezadı",
+      "description": "Mühürleri kontrol et ve beş gün boyunca rakiplerinizi oku. Toptancıların siparişini doldurmak için çiplerinizi uzatın."
+    },
+    "id": {
+      "title": "Lelang Loteng",
+      "description": "Periksa segel dan baca lawanmu selama lima hari lelang. Rentang chip Anda untuk mengisi pesanan kolektor."
+    },
+    "zh-TW": {
+      "title": "舊物拍賣會",
+      "description": "核對落款與來源印記，揣摩兩位藏家的出價上限。在五天的拍賣中，用有限籌碼湊齊委託藏品。"
+    },
+    "ru": {
+      "title": "Аукцион на чердаке",
+      "description": "Проверьте печати и прочитать своих соперников в течение пяти дней аукционов. Растяните свои фишки, чтобы заполнить заказ коллекционера."
+    },
+    "it": {
+      "title": "Asta in soffitta",
+      "description": "Controlla i sigilli e leggi i tuoi rivali in cinque giorni di aste. Allungare le tue chips per riempire un ordine del collezionista."
     }
   }
 }

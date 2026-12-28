@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Alterne cultivos, crie animais e prepare as festas de cada estação. Encare o desafio de oito dias."
+    },
+    "vi": {
+      "description": "Chuyển đổi cây trồng, nuôi thú và kế hoạch cho các hội chợ mùa. Thử thách tám ngày đi."
+    },
+    "tr": {
+      "description": "Ekinleri döndürün, hayvanları yetiştirin ve mevsimsel fuarlar için paketler planlayın. Sekiz günlük zorlukları dene."
+    },
+    "id": {
+      "description": "Berputar tanaman, merawat hewan dan merencanakan batches untuk pameran musim. Cobalah tantangan delapan hari."
+    },
+    "zh-TW": {
+      "description": "看天氣輪作，養雞養牛，排好工坊的活。趕四季節慶，或試試八日經營考驗。"
+    },
+    "ru": {
+      "description": "Ротация культур, разведение животных и планирование партий для сезонных ярмарок. Попробуйте восьмидневный вызов."
+    },
+    "it": {
+      "description": "Rotazione delle colture, allevare animali e pianificare lotti per le fiere stagionali. Prova la sfida di otto giorni."
     }
   }
 }

@@ -7,6 +7,12 @@
     "fr": { "description": "Jouez du fil sur 18 parcours, collectionnez quatre cerfs-volants et enchaînez piqués et vrilles." },
     "de": { "description": "Sammle vier Drachen und verbinde auf 18 Routen Sturzflüge und Rollen." },
     "es": { "description": "Ajusta el hilo en 18 rutas, reúne cuatro cometas y encadena picados y giros entre banderas." },
-    "pt-BR": { "description": "Controle a linha em 18 rotas, colecione quatro pipas e combine mergulhos e giros entre as bandeiras." }
+    "pt-BR": { "description": "Controle a linha em 18 rotas, colecione quatro pipas e combine mergulhos e giros entre as bandeiras." },
+    "vi": {"description":"Đi theo đường 18 đường, thu thập 4 con diều và lặn và lăn giữa các lá cờ."},
+    "tr": {"description":"18 rota boyunca çizgiyi çalıştırın, dört uçurtma toplayın ve bayraklar arasında zincir atlayın ve dönün."},
+    "id": {"description":"Jalankan garis melalui 18 rute, mengumpulkan empat layang-layang dan rantai menyelam dan gulung antara bendera."},
+    "zh-TW": {"description":"收放線借風闖過 18 條航線，集齊四款紙鳶，串起俯衝與翻轉。"},
+    "ru": {"description":"Работа линии через 18 маршрутов, собрать четыре воздушных змей и цепь ныряет и рулеток между флагами."},
+    "it": {"description":"Lavora la linea attraverso 18 percorsi, raccogli quattro aquiloni e tuffi a catena e rotoli tra le bandiere."}
   }
 }

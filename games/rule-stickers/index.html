@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="rule-stickers">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="rule-stickers.title">禁令贴到哪儿好</title>
+<script src="../../game-loader.js?v=2" data-scripts="3" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<div class="shell">
+<header><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M4 13L15 3L26 13M7 10V24H12V17H18V24H23V10" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/></svg></a><h1 data-i18n="rule-stickers.title">禁令贴到哪儿好</h1><button id="help" data-i18n-label="rule-stickers.help" data-i18n-title="rule-stickers.help">?</button></header>
+<div class="table">
+<div id="stats"><button id="levels" data-i18n-label="rule-stickers.map"><svg viewBox="0 0 30 30" aria-hidden="true" width="19" height="19"><path fill="currentColor" d="M1 1h12v12H1zm16 0h12v12H17zM1 17h12v12H1zm16 0h12v12H17z"/></svg><strong id="page"></strong></button>
+<button id="series"></button><span class="steps"><i>★</i><strong id="best"></strong></span></div>
+<main><svg id="board" viewBox="0 0 420 370" data-i18n-label="rule-stickers.title" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"></svg></main>
+<aside><div id="message" role="status"></div><div id="actions"></div>
+<div class="tools"><button id="undo"><span>↶</span><em data-i18n="rule-stickers.undo"></em></button><button id="redo"><span>↷</span><em data-i18n="rule-stickers.redo"></em></button><button id="hint"><span>✧</span><em data-i18n="rule-stickers.hint"></em></button><button id="reset"><span>↻</span><em data-i18n="rule-stickers.again"></em></button></div>
+</aside></div>
+</div>
+<dialog aria-labelledby="headline"><div class="modal"><div class="title"><h2 id="headline"></h2><button id="close" data-i18n-label="rule-stickers.close">×</button></div><div id="detail"></div></div></dialog>
+<script src="../../i18n.js"></script><script src="words.js"></script><script src="game.js"></script>
+</body>
+</html>

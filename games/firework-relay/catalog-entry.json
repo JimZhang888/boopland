@@ -12,6 +12,12 @@
     "fr": {"title":"Feux en chaîne","description":"Touche le ciel au bon moment pour déclencher une cascade de feux. Relève 36 défis et compose ton spectacle."},
     "de": {"title":"Funkenstaffel","description":"Tippe im richtigen Moment und löse eine Kettenreaktion aus. Meistere 36 Level und gestalte dein eigenes Feuerwerk."},
     "es": {"title":"Relevo de luces","description":"Toca el cielo en el momento justo para encadenar fuegos artificiales. Supera 36 niveles y crea tu propio espectáculo."},
-    "pt-BR": {"title":"Fogos em cadeia","description":"Toque na hora certa para acender os fogos em sequência. Vença 36 fases e crie seu próprio espetáculo."}
+    "pt-BR": {"title":"Fogos em cadeia","description":"Toque na hora certa para acender os fogos em sequência. Vença 36 fases e crie seu próprio espetáculo."},
+    "vi": {"title":"Tiếp sức pháo hoa","description":"Thời gian một cú nhấp để bắt đầu chuỗi pháo hoa. Đèn sáng 36 bầu trời, sau đó thiết kế chương trình của riêng bạn."},
+    "tr": {"title":"Havai fişek yarışı","description":"Havai fişek zinciri başlatmak için bir dokunma zamanlayın. 36 gökyüzünü aydınlat, sonra da kendi şovuna tasarla."},
+    "id": {"title":"Estafet Kembang Api","description":"Waktu satu tap untuk memulai rantai kembang api. Menyalakan 36 langit, kemudian merancang pertunjukan Anda sendiri."},
+    "zh-TW": {"title":"花火接力","description":"選準時機，輕點一處，讓花火接力綻放。挑戰36關，再親手編排一場煙花秀。"},
+    "ru": {"title":"Эстафета огней","description":"Время один кран, чтобы начать цепь фейерверков. Засветите 36 небес, а затем создайте свое собственное шоу."},
+    "it": {"title":"Staffetta di scintille","description":"Tempo un tocco per avviare una catena di fuochi d'artificio. Illumina 36 cieli, poi progetta il tuo spettacolo."}
   }
 }

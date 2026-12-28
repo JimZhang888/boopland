@@ -266,7 +266,8 @@ dialog{border:1px solid #bfc8b1;border-radius:19px 15px 20px 14px;background:var
   .inspect .lens{padding:5px;box-shadow:none}
   .lens svg{height:45px}
   .hand-panel{padding:2px 4px}
-  .hand-caption,.hand-caption #score,.hand-note{font-size:10px;min-height:14px;padding:0}
+  .hand-caption,.hand-caption #score{font-size:10px;min-height:14px;padding:0}
+  .hand-note{font-size:11px;min-height:24px;padding:0}
   #hand{height:clamp(70px,24dvh,115px);gap:1px;padding:6px 0 0}
   .face-caption{font-size:10px;padding:1px}
   .action-bar button{min-height:40px}

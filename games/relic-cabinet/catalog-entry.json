@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "O Gabinete de relíquias",
       "description": "Resolva 24 pedidos com quatro ferramentas. À noite, compare as etiquetas e encontre o saco certo com poucos testes."
+    },
+    "vi": {
+      "title": "Phòng giám định",
+      "description": "Hãy giải quyết 24 yêu cầu với 4 công cụ, sau đó làm việc trong ca đêm và tìm ra những di vật bị đóng gói với những thử nghiệm hạn chế."
+    },
+    "tr": {
+      "title": "Antika uzmanı",
+      "description": "24 talep 4 araçla çözüldü, sonra gece vardiyası ve sınırlı testlerle mühürlenmiş kalıntıları takip et."
+    },
+    "id": {
+      "title": "Ruang Barang Antik",
+      "description": "Selesai 24 permintaan dengan 4 alat, kemudian bekerja shift malam dan melacak relik tertutup dengan tes terbatas."
+    },
+    "zh-TW": {
+      "title": "奇物鑑定室",
+      "description": "用四件工具解開霧灣的二十四份委託。夜班的封籤每批都變，靠有限幾次檢查詢出藏著奇物的布袋。"
+    },
+    "ru": {
+      "title": "Оценщик редкостей",
+      "description": "Решите 24 задания с помощью четырех инструментов, а затем работайте в ночную смену и отыщите запечатанные реликвии с помощью ограниченных тестов."
+    },
+    "it": {
+      "title": "Gabinetto delle rarità",
+      "description": "Risolvi 24 richieste con quattro strumenti, poi lavora nel turno notturno e rintraccia le reliquie sigillate con test limitati."
     }
   }
 }

@@ -130,7 +130,7 @@ test('all locales supply the same keys and placeholder names',()=>{
   let messages;
   require('node:vm').runInNewContext(require('node:fs').readFileSync(__dirname+'/translations.js','utf8'),
     {BooplandI18n:{register:(_,m)=>messages=m}});
-  assert.equal(Object.keys(messages).length,8);
+  assert.equal(Object.keys(messages).length,14);
   const fields=s=>(s.match(/\{\w+\}/g)||[]).sort();
   for(const [lang,m] of Object.entries(messages)){
     assert.deepEqual(Object.keys(m).sort(),Object.keys(messages.en).sort(),lang);

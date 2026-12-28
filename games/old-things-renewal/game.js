@@ -73,6 +73,10 @@ function save(){
 }
 function status(){put('save-status',window.BooplandFeed?.saveNote ?? t(storageOK?(recovered?'recovered':'saved'):'noStorage'));}
 function put(id,value){if($(id).textContent!==value)$(id).textContent=value;}
+function setLabel(el,name,value){
+ const text=String(value);
+ if(el.getAttribute(name)!==text)el.setAttribute(name,text);
+}
 function time(seconds){const n=Math.max(0,Math.ceil(seconds));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function stopInput(){
  active=false;pointerId=null;keys.clear();gesture='';drag=null;pressure=0;wrong=false;cursor.visible=false;changed=true;
@@ -113,22 +117,24 @@ function ui(){
   put('reveal',state.done||state.failed?t('finish'):wash?t('reveal'):t('guide'));
   $('reveal').setAttribute('aria-pressed',String(guide));setChoices();
   put('collection-count',t('album')+' · '+t('collection',{n:sum(book.collected),s:sum(book.stamps)}));
-  $('pause').setAttribute('aria-label',t(paused?'resume':'pause'));status();
+  status();
  }
  const pc=E.progress(state,base);
  put('percent',pc+'%');$('progress').style.width=pc+'%';
  put('clock',state.mode==='commission'?t('timeLeft',{time:time(E.LIMITS[state.id]-state.elapsed)}):state.mode==='day'?(state.errors?'☆':'★')+' '+time(state.elapsed):t('elapsed',{time:time(state.elapsed)}));
  $('clock').classList.toggle('urgent',state.mode==='commission'&&!state.done&&E.LIMITS[state.id]-state.elapsed<15);
- $('paused-card').hidden=!paused||dialog.open;
- $('pause').textContent=paused?'▷':'Ⅱ';
+ $('paused-card').toggleAttribute('hidden',!paused||dialog.open);
+ put('pause',paused?'▷':'Ⅱ');
+ setLabel($('pause'),'aria-label',t(paused?'resume':'pause'));
  const left=wash?E.remaining(state):null;
  const recommended=wash&&left[tool]===0?left.findIndex(n=>n>0):-1;
  const hint=wash?['waterHint','brushHint','clothHint'][tool]:state.done?'complete':p+'Hint';
- put('tool-hint',recommended>=0?t('nextHint')+' → '+t(['water','brush','cloth'][recommended])+' · '+t(['dust','mud','film'][recommended]):t(hint));canvas.setAttribute('aria-label',wash?t('canvas'):t(hint));
+ put('tool-hint',recommended>=0?t('nextHint')+' → '+t(['water','brush','cloth'][recommended])+' · '+t(['dust','mud','film'][recommended]):t(hint));
+ setLabel(canvas,'aria-label',wash?t('canvas'):t(hint));
  if(wash){
   const max=E.remaining(template);
   tools.forEach((b,i)=>{
-   b.classList.toggle('suggested',i===recommended);b.classList.toggle('selected',i===tool);b.setAttribute('aria-pressed',String(i===tool));
+   b.classList.toggle('suggested',i===recommended);b.classList.toggle('selected',i===tool);setLabel(b,'aria-pressed',i===tool);
    const pct=max[i]?Math.ceil(left[i]/max[i]*100):0;
    const name=t(['dust','mud','film'][i]);
    const label=b.querySelector('small'),value=name+' '+pct+'%';if(label.textContent!==value)label.textContent=value;
@@ -136,11 +142,14 @@ function ui(){
   });
   put('residue',t('cleaned',{n:Math.floor(100*(1-E.total(state)/base))})+' · '+t('nextHint')+' '+t(E.tasks(state)[0]));
  }else [...$('choices').children].forEach((b,i)=>{
-  b.setAttribute('aria-pressed',String(i===choice));b.classList.toggle('suggested',guide&&p==='S'&&i===E.mark(state));b.disabled=p!=='S'&&state.work.find((_,j)=>E.match(state,j)===i)===1;
+  setLabel(b,'aria-pressed',i===choice);b.classList.toggle('suggested',guide&&p==='S'&&i===E.mark(state));
+  b.toggleAttribute('disabled',p!=='S'&&state.work.find((_,j)=>E.match(state,j)===i)===1);
  });
  const [lo,hi]=E.pressWindow(state);
  const msg=state.failed?'failed':state.done?'complete':pressure?pressure<lo?'S':pressure<=hi?'ready':'late':notice||(wash?(E.total(state)/base<.08?'almost':'dragHint'):guide?'guideOn':p);
- put('stage-note',t(msg));$('stage-note').className=['late','early','mismatch'].includes(msg)?'warn':msg==='ready'?'go':'';
+ put('stage-note',t(msg));
+ const tone=['late','early','mismatch'].includes(msg)?'warn':msg==='ready'?'go':'';
+ if($('stage-note').className!==tone)$('stage-note').className=tone;
 }
 function select(n){
  if(active||state.done||state.failed)return;

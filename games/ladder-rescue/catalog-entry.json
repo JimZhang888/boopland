@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Escadas e tesouros",
       "description": "Suba, atravesse barras e cave armadilhas para evitar guardas. Reúna os tesouros de vinte ruínas de papel e alcance a saída."
+    },
+    "vi": {
+      "title": "Leo thang tìm báu",
+      "description": "Lên, đào và tránh lính gác trong 40 tàn tích. Đường đi cho tinh thể xanh để giữ các lối ra mở lâu hơn."
+    },
+    "tr": {
+      "title": "Merdiven ve hazine",
+      "description": "40 harabe içinde tırman, kaz ve bekçilerden kaç. Mavi kristaller için bir yol. Zamanlı çıkışları daha uzun süre açık tutmak için."
+    },
+    "id": {
+      "title": "Tangga Harta",
+      "description": "Mendaki, menggali dan menghindari penjaga di 40 reruntuhan. Penggantian kristal biru untuk menjaga keluaran terjadwal terbuka lebih lama."
+    },
+    "zh-TW": {
+      "title": "梯間尋寶",
+      "description": "攀梯挖洞，繞過守衛。闖過四十座遺蹟，繞路取藍晶，為限時出口多爭幾秒。"
+    },
+    "ru": {
+      "title": "Лестницы и сокровища",
+      "description": "Поднимайтесь, копайте и уклоняйтесь от охранников в 40 руинах. Обход для синих кристаллов, чтобы держать таймер выходов открытыми дольше."
+    },
+    "it": {
+      "title": "Scale e tesori",
+      "description": "Arrampicati, scava e schiva le guardie in 40 rovine. Deviazione per cristalli blu per mantenere le uscite cronometrate aperte più a lungo."
     }
   },
   "cover": "./games/ladder-rescue/cover-art-v2.webp"

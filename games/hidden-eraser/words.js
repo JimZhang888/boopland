@@ -232,7 +232,87 @@ es:[
 'Deixe só dois quadrados|Tire um palito de fora|Dois quartos livres!',
 'Equilibre as frutas|Uma maçã pesa duas laranjas|A feira abriu!',
 'Cadê a borracha?|Siga os farelos cor-de-rosa|Estava com você!'
-]};
+],
+"vi": [
+    "Cục tẩy biến mất|Cách chơi|Sổ vẽ|Đóng|Hoàn tác|Thử lại|Gợi ý|Tiếp|Bộ sưu tập|Đổi màu", "Kéo để xóa. Kéo lên để kiểm tra. Chỉ có cô gái mới đeo cái găng. Undo khôi phục một đường chéo.|Nhấn vào bóng đèn để có gợi ý, sau đó lại để có đường đi. Chọn một trang trong cuốn sách.|Tạo ra một ngôi sao mà không có gợi ý và ít nhất 80% còn lại. Một số câu đố thay đổi khi chơi lại.|Di chuyển bằng mũi tên, giữ Space để xóa, Z để hủy bỏ.",
+    "Kéo để xoá vỏ|Đồ xóa bỏ rồi! Hủy hoặc thử lại.|Thiếu. Thử chỗ khác đi.|1 điểm nữa để tìm|Đây! Đánh thêm một chút nữa.|Theo dấu chấm và nâng lên.|Đã giải quyết|Sách đã hoàn tất!|{n} / 24 giải quyết　★ {s}|Trang {n}|{goal} kéo để xóa.|Bộ xóa dữ liệu đang tắt|Quá nhiều! Hủy một cú đánh.|Sao vàng|Đã giải quyết|Tiến trình chỉ ở trên trang này",
+    "Con mèo đâu?|Đuôi đó dẫn tới đâu?|Một cái áo len có tiếng kêu!", "Để con vịt cảm nhận được mưa|Cái gì ngăn chặn nước?|Một cơn mưa từ trời xuống!",
+    "Tìm con cà rốt đi|Nhìn lên trên đất|Bữa trưa đã đến!", "Tắt tiếng báo động đi|Một chuông ở mỗi bên|5 phút nữa...", "Giúp con vịt nở ra|Theo những vết nứt lên đỉnh|Một cái mũ vỏ trứng nhỏ!",
+    "Tạo một cặp tương ứng|Hai đường kẻ quá nhiều|Cặp sinh đôi, từ đầu đến chân.", "Cá tươi cho mèo|Tủ lạnh quá lạnh|Sashimi, giữ băng lại!", "Cân bằng táo|Một người thêm vào bên nặng|Một quả táo cho mỗi chân.",
+    "Đưa con vịt xuống|Ba sợi dây kéo lên|Chào, đất liền!", "Chỉ để lại ánh trăng|Cái gì làm mặt trăng sáng hơn?|Chúc ngủ ngon, Moon.", "Ai ăn trộm bánh quy?|Theo dấu chân|Miếng bánh trong râu của anh!",
+    "Đặt lại phương trình|Một chữ cái thêm vào chữ số đầu tiên|Trường đã đóng cửa!", "Làm một lối ra|Hai cái bar gần nhau ở giữa|Tự do có mùi bánh mì.",
+    "Tìm con gấu trúc|Bong bóng che đi những vòng tròn tối|Những vòng tròn đó không thể rửa sạch!", "Cho ốc một quả táo ăn|Cái gì giữ được cái cao?|Snail ở làn đường nhanh!",
+    "Đặt chân dung|Kiểm tra tai và miệng|Cũng là con mèo đó!", "Bây giờ là {hour}|Giữ ngón tay giờ và phút|Đến giờ ăn sáng rồi!", "Đổ đầy bát nước|Hai cái nắp trong ống|Cuối cùng cũng có rượu!",
+    "Làm các điểm đối xứng|Chấm nào không có sinh đôi?|Cánh gương!", "Để bốn người ăn cùng một món|Để lại một đồng xu xúc xích cho mỗi miếng|Không ai có thêm miếng nữa.",
+    "Cá của mèo ở hộp nào?|Đi theo chuỗi của mèo đến một nhãn|Mùi như sinh nhật!", "Để lại hai ô vuông|Đưa một cây gậy ra ngoài|Hai phòng cho thuê!",
+    "Tăng cân trái cây|Một quả táo nặng hai quả cam|Mở cửa làm việc!", "Băng xóa đâu?|Theo những miếng bánh hồng|Anh đã có nó từ lúc nào!"
+  ],
+"tr": [
+    "Kaybolan silgi|Nasıl oynanır|Katalog|Kapat|Geri al|Tekrar dene|İpucu|İleri|Albüm|Silme çubuğu sol", "Silmek için çek. Kontrol için kaldırın. Sadece hayırseverler siliciyi aşağıya çeker. Geri al bir vuruşu geri getirir.|Bir ipucu için ampulü dokun, sonra bir yol için tekrar dokun. Kitaptaki sayfayı seç.|İpucu olmadan ve en az %80'i kalan bir yıldız kazan. Bazı puzzle'lar tekrar oynandığında değişir.|Oklarla hareket et, silmek için Uzay tuşunu tut, geri almak için Z tuşunu tut.",
+    "Kapak'ı silmek için çek|Silgi yok! Geri al veya tekrarla.|Kaçırdım. Başka bir yere git.|Bir yer daha bulmak lazım|Burada! Biraz daha sür.|Dash'ı takip et ve kaldır.|Çözümlendi|Kitap tamamlandı!|{n}/24 çözüldü　★ {s}|Sayfa {n}|{goal} silmek için çek.|Silme aracı az|Çok fazla! Bir vuruşu geri al.|Altın yıldız|Çözümlendi|İlerleme sadece bu sayfada kalır",
+    "Kedi nerede?|Kuyruk nereye gidiyor?|Bir süveter!", "Ördek yağmuru hissetsin|Ne damlaları engelliyor?|Gökten bir yağmur yağıyor!", "Havuç bul|Topraktan yukarıya bak|Öğle yemeği çıktı!",
+    "Alarm sessizleştirilsin|Her tarafta birer çan|Beş dakika daha.", "Ördeğin yavrulanmasına yardım et|Tepeye kadar çatlakları takip et|Yumurta kabuğu şapkası!",
+    "Bir çift oluştur|İki çizgi fazla|İkizler, ayak parmakları kadar.", "Kedi için taze balık|Dondurma makinesi çok soğuk|Sashimi, buz tut!", "Elmaları dengele|Ağır tarafa bir tane daha|Her bir elma için bir pençe.",
+    "Ördeği yere indir|Üç ip çıkar|Merhaba, sağlam toprak!", "Sadece ay ışığı bırak|Ay'ı ne aydınlatır?|İyi geceler, Moon.", "Kurabiyeyi kim çaldı?|Pençe izlerini takip et|Bıyıkların içindeki misketler!",
+    "Denklemleri düzeltin|İlk rakamda bir ekstra vuruş|Okul kapandı!", "Bir çıkış yolu bul|Ortada iki komşu bar var|Özgürlük ekmek gibi kokar.", "Pandayı bul|Balonlar karanlık çevreleri gizler|O çemberler silinmeyecek!",
+    "Salyangoz'a bir elma ver|Yüksek fiyatı ne tutar?|Hızlı şeritte salyangoz!", "Portreleri eşleştir|Kulakları ve ağzını kontrol et|Aynı kedi!", "Şimdi {hour}|Saat ve dakika göstergelerini tut|Yemek vakti!",
+    "Su kabını doldur|Boruda iki fitil var|Sonunda bir içki!", "Noktaları simetrik yap|Hangi noktanın ikizleri yok?|Ayna kanatlarıyla!", "Dört kişi için eşit katkı maddeleri|Her sosis parçasına bir para bırak|Kimse ekstra bir ısırığı olmadı.",
+    "Hangi kutuda kedi balığı var?|Kedi'nin zincirini bir etikete kadar takip et|Doğum günü gibi kokuyor!", "Sadece iki kare bırak|Bir dış çubuğu çıkar|Kiraya iki oda!",
+    "Meyveyi ölç|Bir elma iki portakal ağırlığında|İşe açıldık!", "Silgi nerede?|Pembe misketleri takip et|Hep böyleydi!"
+  ],
+"id": [
+    "Penghapus Ajaib|Cara bermain|Katalog|Tutup|Urung|Coba lagi|Tips|Lanjut|Album|Eraser kiri", "Seret untuk menghapus. Angkat untuk memeriksa. Hanya miss memakai penghapus ke bawah. Undo memperbaiki stroke.|Tekan bohlam untuk petunjuk, kemudian lagi untuk jalur. Pilihlah halaman dengan buku.|Dapatkan bintang tanpa petunjuk dan setidaknya 80% tersisa. Beberapa teka-teki berubah pada replay.|Pergi dengan panah, tahan Space untuk menghapus, Z untuk membatalkan.",
+    "Seret untuk menghapus sampul|Eraser hilang! Batalkan atau coba lagi.|Terlepas. Coba tempat lain.|Satu tempat lagi untuk ditemukan|Di sini! Gosok sedikit lagi.|Ikuti garis dan angkat.|Terpecahkan|Buku lengkap!|{n} / 24 selesai　★ {s}|Halaman {n}|{goal} tarik untuk menghapus.|Eraser sedang rendah|Terlalu banyak! Batalkan stroke.|Bintang emas|Terpecahkan|Progres hanya tinggal di halaman ini",
+    "Dimana kucing itu?|Dimana ekor itu mengarah?|Sweater yang berteriak!", "Biarkan bebek merasakan hujan|Apa yang menghalangi tetes?|Hujan dari langit!",
+    "Cari wortelnya|Lihat di atas tanah|Makan siang muncul!", "Matikan alarm|Sebuah lonceng di setiap sisi|Lima menit lagi...", "Bantu bebek bertelur|Ikuti retakan ke atas|Topi cangkang telur kecil!",
+    "Buat pasangan yang cocok|Dua garis terlalu banyak|Kembar, sampai ke jempol kaki.", "Ikan segar untuk kucing|Freezer terlalu dingin|Sashimi, tahan esnya!",
+    "Seimbangan apel|Satu tambahan di sisi berat|Sebuah apel untuk setiap kaki.", "Mendaratkan bebek|Tiga senar menarik ke atas|Halo, tanah yang kokoh!",
+    "Tinggalkan hanya cahaya bulan|Apa yang lebih terang dari bulan?|Selamat malam, Moon.", "Siapa yang mencuri kue itu?|Ikuti jejak kaki|Kepingan di kumismu!",
+    "Perbaiki persamaan|Satu stroke tambahan pada digit pertama|Sekolah keluar!", "Buat jalan keluar|Dua bar tetangga di tengah|Kebebasan berbau seperti roti.",
+    "Cari panda|Gelembung menyembunyikan lingkaran gelap|Lingkaran-lingkaran itu tidak akan hilang!", "Berikan apel pada siput|Apa yang menahan ujung tinggi?|Siput di jalur cepat!",
+    "Sesuaikan potretnya|Periksa telinga dan mulutnya|Kucing yang sama!", "Ini jam {hour}|Jaga tangan menit dan jam|Waktunya makan!", "Isilah mangkuk air|Dua plug di pipa|Akhirnya minum!",
+    "Buat titik-titik simetris|Titik mana yang tidak memiliki kembar?|Sayap cermin!", "Sama topping untuk empat|Tinggalkan satu koin sosis per potongan|Tak ada yang mendapat tambahan.",
+    "Kotak mana yang menyimpan ikan kucing?|Melacak string kucing ke label|Baunya seperti ulang tahun!", "Tinggalkan hanya dua kotak|Ambil satu tongkat luar|Dua kamar untuk disewa!",
+    "Seimbangan buah|Satu apel beratnya dua jeruk|Buka untuk bisnis!", "Dimana penghapusnya?|Ikuti keripik merah muda|Kau punya itu sepanjang waktu!"
+  ],
+"zh-TW": [
+    "消失的橡皮擦|怎麼玩|畫冊 · 選關|關閉|復原|重玩|提示|下一幅|看畫冊|剩餘橡皮", "按住拖曳，擦掉多餘的部分。鬆手看結果。只有擦偏才消耗橡皮，復原能找回上一筆。|點一次燈泡看線索，再點一次看建議擦法。點書本選關。|不用提示，剩下至少八成橡皮，就能蓋上金星。重玩時有些謎題會變。|方向鍵移動，空格按住擦，Z 復原。",
+    "按住拖一拖，擦掉遮擋|橡皮用完啦，復原或重玩|擦偏了，試試別處|還有別處要擦|就在這兒，再擦一點|沿虛線擦，鬆手看看|解開了|畫冊完成！|已解 {n} / 24　★ {s}|第 {n} 幅|{goal}。按住拖曳擦除。|橡皮快用完了|擦多了，復原這一筆|金星|已解|本次進度僅在此頁保留",
+    "小貓躲哪兒了？|尾巴從哪兒伸出來？|抓到一團會呼嚕的毛衣！", "小鴨想淋雨|什麼擋住了雨？|洗澡水從天上來！", "找出胡蘿蔔|看看露出土的那一截|午餐自己冒出來了。", "讓鬧鐘安靜下來|左右各有一隻鈴|再睡五分鐘……", "幫小鴨破殼|順著裂紋找上半片|早呀，蛋殼帽！", "配成一雙襪子|找出多出來的兩條紋|這下連腳都分不清了。",
+    "小貓想吃鮮魚|冰箱開得太冷了|生魚片，不加冰！", "讓天平平衡|重的那邊多了一顆|蘋果也要排排坐。", "讓小鴨著陸|三根線都在往上拉|腳踏實地，真好！", "只留月光|誰比月亮還亮？|晚安，月亮。", "誰偷吃了餅乾？|跟著爪印走|鬍子上還有餅乾屑！", "讓算式成立|第一個數多了一筆|算對了，放學！",
+    "給小鴨留個出口|擦掉中間相鄰的兩根|自由的味道像麵包。", "熊貓在哪兒？|黑眼圈也會被泡泡藏住|洗完臉還是黑眼圈。", "讓蝸牛吃到蘋果|什麼撐住了高處？|蝸牛也有快車道！", "讓兩張照片一樣|看耳朵和嘴巴|原來是同一只貓！", "現在是 {hour} 點整|短針和長針都要留|點心時間到！",
+    "讓水流進碗裡|管子有兩處堵塞|終於喝上了！", "讓瓢蟲左右對稱|哪顆斑點沒有同伴？|翅膀也能照鏡子。", "四份香腸一樣多|每片只留一塊香腸|誰也沒多吃一口。", "哪盒是小貓的魚？|順著貓爪的繩子找標籤|聞起來就像生日！", "只剩兩個正方形|拿掉一根外邊的木棒|有兩間空房了！", "兩邊的水果一樣重|一個蘋果抵兩個橘子|水果店開張啦！",
+    "橡皮擦去哪兒了？|跟著粉色碎屑找|藏了一天，原來是你！"
+  ],
+"ru": [
+    "Исчезающий ластик|Как играть|Скитчер|Закрыть|Отмена|Ещё раз|Совет|Далее|Альбом|Гума левый", "Перетащите, чтобы удалить. Подъем для проверки. Только промахи носят губку вниз. Отмена восстанавливает ход.|Нажмите на лампу для подсказки, а затем снова для пути. Выберите страницу с книгой.|Заработать звезду без подсказок и по крайней мере 80% осталось. Некоторые головоломки изменяются при повторе.|Перемещаться со стрелками, удерживайте пробел, чтобы удалить, Z, чтобы отменить.",
+    "Перетащите, чтобы оттереть обложку|Гума не работает! Отменить или повторить.|Промахнулся. Попробуй другое место.|Еще одно место, чтобы найти|Вот здесь! Потерь еще немного.|Следуйте за тире и поднимитесь.|Решён|Книга закончена!|{n} / 24 решено　★ {s}|Стр. {n}|{goal} Перетащите, чтобы удалить.|Снижение уровня очистителя|Слишком много! Отмена хода.|Золотая звезда|Решён|Прогресс остается только на этой странице",
+    "Где котёнок?|Куда ведет этот хвост?|Свитер, который ворчит!", "Пусть утка почувствует дождь|Что блокирует капли?|Ливень с неба!", "Найти морковь|Посмотрите прямо над землей|Обед появился!",
+    "Замолкни, будильник|Колокольня с каждой стороны|Еще пять минут…", "Помощь утята вылупиться|Следуйте трещинам к вершине|Шляпочка из яичной скорлупы!",
+    "Сделать соответствующую пару|Две полосы слишком много|Близнецы, до самых пальцев.", "Свежая рыба для кота|Морозильная камера слишком холодна|Сашими, держись!",
+    "Баланс яблоки|Один дополнительный на тяжелой стороне|Яблоко на лапу.", "Приземление утки|Три струны поднимаются|Привет, твердая земля!", "Оставить только лунный свет|Что затмевает луну?|Спокойной ночи, Мун.",
+    "Кто украл печенье?|Следуйте за отпечатками лап|Крупы в твоих усах!", "Решить уравнение|Один дополнительный штрих на первой цифре|Школа закончена!",
+    "Сделать выход|Два соседних бара в середине|Свобода пахнет хлебом.", "Найти панду|Пузырьки скрывают темные круги|Эти круги не смыть!", "Покормить улитку яблоком|Что удерживает высокий конец вверх?|Улитка в быстром полосном!",
+    "Соответствие портреты|Проверка ушных раковин и рта|Это тот же кот!", "Сейчас {hour} часа|Держите минуты и часовые стрелки|Время перекусить!", "Наполните чашу воды|Два пробки в трубе|Наконец-то выпить!",
+    "Сделать пятна симметричными|У какой точки нет близнецов?|Зеркалистые крылья!", "Равные покрытия для четырех|Оставьте одну монету колбасы на кусок|Никто не получил дополнительного кусочка.",
+    "В какой коробке находится котячая рыбка?|Проследить строку кота к метке|Пахнет как день рождения!", "Оставить только две квадратики|Удалить один внешний стержень|Две комнаты в аренду!",
+    "Баланс фрукты|Одно яблоко весит два апельсина|Открыто для бизнеса!", "Где гумка?|Следуйте за розовыми крошками|У тебя все было!"
+  ],
+"it": [
+    "Gomma che svanisce|Come si gioca|Catalogo delle opere|Chiudi|Annulla|Riprova|Aiuto|Avanti|Album|Gomma a sinistra", "Trascinare per cancellare. Sollevare per controllare. Solo i fallimenti portano la gomma giù. Annulla ripristina un tratto.|Toccare la lampadina per un indizio, poi di nuovo per un percorso. Scegli una pagina con il libro.|Guadagna una stella senza suggerimenti e almeno l'80% a sinistra. Alcuni puzzle cambiano durante la ripetizione.|Spostare con le frecce, tenere premuto Spazio per cancellare, Z per annullare.",
+    "Trascinare per rimuovere la copertina|La gomma è andata! Annulla o riprova.|Mancato. Prova un altro posto.|Un altro posto da trovare|Proprio qui! Strofina un po' di più.|Seguire i trattini e sollevare.|Risolto|Il libro è finito!|{n} / 24 risolto　★ {s}|Pagina {n}|{goal} trascinare per cancellare.|La gomma si sta esaurendo|Troppo! Annullare un tratto.|Stella d'oro|Risolto|I progressi rimangono solo su questa pagina",
+    "Dov’è il gattino?|Dove porta quella coda?|Un maglione che ronzia!", "Lascia che l'anatra senta la pioggia|Cosa blocca le gocce?|Una pioggia dal cielo!",
+    "Trova la carota|Guarda appena sopra il suolo|Pranzo popped up!", "Silenziare l'allarme|Una campana su ogni lato|Ancora cinque minuti…", "Aiuta l'anatra a schiudersi|Segui le crepe fino in cima|Un cappello a guscio d'uovo!",
+    "Crea una coppia corrispondente|Due strisce troppo tante|Gemelli, fino ai piedi.", "Pesce fresco per il gatto|Il congelatore è troppo freddo|Sashimi, tieni il ghiaccio!",
+    "Bilanciare le mele|Un extra sul lato pesante|Una mela per ogni zampa.", "Atterraggio dell'anatra|Tre corde tirano su|Ciao, terra ferma!", "Lascia solo il chiaro di luna|Cosa oscura la luna?|Buonanotte, Luna.",
+    "Chi ha rubato il biscotto?|Segui le impronte delle zampe|Briciole nei tuoi baffi!", "Risolvi l'equazione|Un tratto in più sulla prima cifra|La scuola è fuori!",
+    "Crea una via d'uscita|Due bar vicini nel mezzo|La libertà odora di pane.", "Trova il panda|Bolle nascondono le occhiaie|Quei cerchi non si lavano via!",
+    "Dare da mangiare alla lumaca una mela|Cosa tiene la fine alta?|Lumaca nella corsia veloce!", "Abbina i ritratti|Controllare le orecchie e la bocca|È lo stesso gatto!",
+    "Sono le {hour} ore|Mantenere le lancette dei minuti e delle ore|È ora di spuntino!", "Riempire la ciotola dell'acqua|Due tappi nel tubo|Finalmente un drink!",
+    "Rendi simmetrici i punti|Quale punto non ha gemelli?|Ali a specchio!", "Condimenti uguali per quattro|Lasciare una moneta di salsiccia per fetta|Nessuno ha un morso in più.",
+    "Quale scatola contiene il pesce del gatto?|Tracciare la corda del gatto su un’etichetta|Odore di compleanno!", "Lascia solo due quadrati|Togliere un bastone esterno|Due camere in affitto!",
+    "Bilanciare la frutta|Una mela pesa due arance|Aperto per gli affari!", "Dov’è la gomma?|Segui le briciole rosa|L'hai avuto per tutto il tempo!"
+  ]};
 const messages={};
 for(const [lang,rows] of Object.entries(text)){
  const m=messages[lang]={};

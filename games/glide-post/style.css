@@ -350,3 +350,8 @@ dialog[data-kind="help"] .dialog-actions {
   background:var(--card) url("./paper.svg");
   box-shadow:0 20px 0 var(--card);
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header :is(.heading, .brand) { min-width: 0; }
+}

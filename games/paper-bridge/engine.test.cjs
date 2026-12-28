@@ -458,7 +458,7 @@ test('star rating independently rewards arrival, intact members and budget savin
 test('all UI messages have eight complete nonempty translations and matching interpolation tokens', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register: (_, value) => { dictionaries = value; } } });
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   const reference = dictionaries['zh-CN'];
   for (const [language, dict] of Object.entries(dictionaries)) {
     for (let i=0;i<E.LEVELS.length;i++) assert.ok(dict[`level${i}`], `${language}.level${i}`);
@@ -474,7 +474,7 @@ test('lobby entry is unique, localized and points at existing static resources',
   const root = path.resolve(__dirname, '../..'), context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), context);
   const entries = context.window.GAME_LIST.filter(e => e.path === './games/paper-bridge/index.html');
-  assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length, 13);
   assert.ok(fs.existsSync(path.join(root, entries[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const match of html.matchAll(/(?:src|href)="([^"#?]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1])), match[1]);

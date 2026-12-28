@@ -2006,7 +2006,7 @@
         series ? String(points) : t('score') + ' ' + points,
         guide(),
       );
-      el('riskButton').hidden = mode !== 'shop' || phase !== 'live';
+        el('riskButton').toggleAttribute('hidden', mode !== 'shop' || phase !== 'live');
       if (mode === 'shop') {
         put('riskButton', (wager ? '✓ ' : '○ ') + t('fast') + '  +' + bonus());
         el('riskButton').setAttribute('aria-pressed', String(wager));
@@ -2026,8 +2026,8 @@
                 ? t('fling')
                 : t('recall') + ' ' + focus + '/3',
         );
-        el('act').disabled = mode === 'fly' && (!mass() || !charged);
-        el('act2').disabled = (mode === 'aim' && (!mass() || !charged)) || (mode === 'fly' && focus < 3);
+        el('act').toggleAttribute('disabled', mode === 'fly' && (!mass() || !charged));
+        el('act2').toggleAttribute('disabled', (mode === 'aim' && (!mass() || !charged)) || (mode === 'fly' && focus < 3));
       }
     }
     return {

@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Último passe",
       "description": "Atraia as raposas, lance o gato e chute com efeito. Encare 24 desafios e levante a Copa do Prado."
+    },
+    "vi": {
+      "title": "Đường chuyền cuối",
+      "description": "Đánh bóng, chuyền bóng qua những con cáo và bắn bóng vào lưới. Hãy giành 24 điểm và giành Cúp Meadow."
+    },
+    "tr": {
+      "title": "Son pas",
+      "description": "Bir koşu yap, tilkilerin önünden bir pas geçir ve bir şut atıp ağlara gönder. 24 set parçasını başarıyla tamamla ve Meadow Cup'u kazan."
+    },
+    "id": {
+      "title": "Operan Terakhir",
+      "description": "Menggambar lari, menyelipkan pas melewati Foxes dan melengkung tembakan ke dalam jaring. Menguasai 24 set dan memenangkan Piala Meadow."
+    },
+    "zh-TW": {
+      "title": "最後一傳",
+      "description": "拖曳小貓引開防守，送出直塞，再劃一道弧線破門。挑戰 24 個殘局，帶隊捧起綠茵杯。"
+    },
+    "ru": {
+      "title": "Последний пас",
+      "description": "Нарисуйте бег, промахнуться проход мимо лис и крутить удар в сети. Обучаетесь 24 установить части и выиграть Кубок луга."
+    },
+    "it": {
+      "title": "Ultimo passaggio",
+      "description": "Disegna una corsa, passa un passaggio oltre le volpi e rigira un tiro in rete. Padroneggia 24 calci piazzati e vinci la Meadow Cup."
     }
   }
 }

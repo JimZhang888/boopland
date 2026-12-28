@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Jardim de torres",
       "description": "Siga as pistas das bordas e cultive 24 jardins de quebra-cabeças de arranha-céus."
+    },
+    "vi": {
+      "title": "Vườn cao ốc",
+      "description": "Xem từ mỗi cạnh và thử độ cao tháp trong 72 câu đố đường chân trời và một vườn hàng ngày."
+    },
+    "tr": {
+      "title": "Gökdelen bahçesi",
+      "description": "Her bir kenardan bakın ve 72 gökyüzü puzzlesi ve günlük bir bahçede kule yüksekliklerini test edin."
+    },
+    "id": {
+      "title": "Taman Pencakar Langit",
+      "description": "Lihat dari setiap tepi dan uji ketinggian menara di 72 teka-teki skyline dan kebun harian."
+    },
+    "zh-TW": {
+      "title": "樓影花園",
+      "description": "從四面看高樓，試排樓高、推理遮擋，解開 72 座花園和每日一題。"
+    },
+    "ru": {
+      "title": "Сад небоскрёбов",
+      "description": "Посмотрите с каждого края и проверьте высоту башни в 72 головоломках с изображением горизонта и ежедневном саду."
+    },
+    "it": {
+      "title": "Giardino di grattacieli",
+      "description": "Guarda da ogni angolo e testa le altezze delle torri in 72 puzzle sullo skyline e un giardino quotidiano."
     }
   },
   "cover": "./games/skyscraper-garden/cover-art-v2.webp"

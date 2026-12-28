@@ -37,9 +37,10 @@ Studio.beauty=(()=>{
       bytes[i+2]=(b*.94+27)*rates[2];
     }
   }
+  const sources=s=>[s.face,[0,2,1,3,4,5][s.eyes],[0,2,1,3,4][s.brow]];
   function face(s,all){
     const [cx,ey,by,,,ly,lipW,chin]=metrics[s.face],origin=all[s.face],pixels=new Uint8ClampedArray(origin);
-    const eyeSource=[0,2,1,3,4,5][s.eyes],browSource=[0,2,1,3,4][s.brow];
+    const [,eyeSource,browSource]=sources(s);
     const iris=channels(Studio.palettes.iris[s.iris]),lip=channels(Studio.palettes.lips[s.lips]);
     const blush=['#f87179','#e04377','#d98346','#9b5f9e','#fa6455','#c4163e'][s.makeup];
     const cheeks=blush?channels(blush):null;
@@ -105,5 +106,5 @@ Studio.beauty=(()=>{
     const sx=[.252,.253,.252,.25,.245,.246][s.face],sy=[.226,.213,.226,.216,.236,.22][s.face];
     return {img:result,x:-cx*sx,y:175-chin*sy,w:512*sx,h:512*sy};
   }
-  return {skin,dye,face};
+  return {skin,dye,face,sources};
 })();

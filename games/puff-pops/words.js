@@ -32,6 +32,29 @@
     'pt-BR': [
       'Pompom Pop|Como jogar|Som|Fechar|Fases|Fase {n}|Pontos|Limpar|Livre|Desfazer|Dica|Reiniciar|Próxima|Novo jogo|Recorde|Maior grupo|Tudo limpo!|48 fases completas!|Sem pares|Use as setas para escolher e espaço para remover.',
       'Toque nos vizinhos iguais na horizontal ou vertical. Limpe o tabuleiro!|Os pompons caem e as colunas deslizam para a esquerda.|Junte grupos maiores para ganhar mais pontos!|Segure para prever a queda. Arraste para cancelar.|Pelo menos dois, sem diagonais.|Não dá mais para limpar. Desfaça uma jogada.|Esse grupo leva à melhor pontuação possível a partir daqui.|Solte para remover ou arraste para cancelar.|{n} pompons valem {p} pontos. Limpe tudo para ganhar estrelas.|Recomeçar?|Trocar o tabuleiro do modo livre?|OK|Cancelar|{n} jogadas|{n} / 48 completas|Continuar'
+    ],
+    "vi": [
+      "Chạm bóng bông|Cách chơi|Âm thanh|Đóng|Chọn màn|Màn {n}|Điểm|Xóa|Chơi tự do|Hoàn tác|Gợi ý|Thử lại|Màn tiếp|Bảng mới|Kỷ lục|Nhóm lớn nhất|Xong hết!|Tất cả 48 người đã được giải cứu!|Không còn cặp nào|Bảng vẽ. Phím mũi tên để chọn, Space để nhảy.",
+      "Nhấn vào những hàng xóm tương ứng bên trên hoặc bên dưới. Dọn dẹp bàn đi!|Các chùm hạ xuống và các cột trượt sang trái để lấp đầy khoảng trống.|Hãy tham gia nhóm lớn hơn để có nhiều điểm hơn!|Giữ để xem trước. Chuyển đi để hủy bỏ.|Cùng ít nhất hai, không có đường chéo.|Không thể thoát khỏi đây được. Thử Undo.|Nhóm này dẫn đến điểm số tốt nhất từ đây.|Thả ra để nổ hoặc trượt đi để hủy bỏ.|{n} hơi, điểm {p}. Dọn dẹp bảng để kiếm được sao.|Bắt đầu lại?|Thay thế bảng chơi miễn phí hiện tại?|OK|Hủy|{n} bước|{n} / 48 đã được xóa|Tiếp tục"
+    ],
+    "tr": [
+      "Ponpon eşleştir|Nasıl oynanır|Ses|Kapat|Bölümler|Bölüm {n}|Puan|Temizle|Serbest oyun|Geri al|İpucu|Tekrar dene|Sonraki bölüm|Yeni tablo|Rekor|En büyük grup|Hepsi tamam!|48'in hepsi temiz!|Geriye çift kalmadı|Puff board. Seçmek için ok tuşları, pop için boşluk.",
+      "Komşuları aşağı veya yukarı doğru çek. Tahtayı temizleyin!|Pufflar düşer ve kolonlar boşlukları doldurmak için sola kayıyor.|Daha fazla puan için daha büyük gruplara katılın!|Önizleme için tuşuna basın. İptal etmek için uzaklaştır.|En az iki tane eşle, diyagonal yok.|Buradan kurtulmanın bir yolu yok. Geri al'ı dene.|Bu grup buradan en iyi puanı alacak.|Pop için bırak, iptal için kaydır.|{n} puf {p} puan. Yıldız kazanmak için tahtı temizleyin.|Baştan mı başlayacağız?|Mevcut serbest oyun tahtası değiştirilsin mi?|OK|İptal|{n} hamle|{n} / 48 temizlendi|Devam et"
+    ],
+    "id": [
+      "Cocokkan Pompon|Cara bermain|Suara|Tutup|Level|Level {n}|Skor|Bersihkan|Main bebas|Urung|Tips|Coba lagi|Level berikut|Papan baru|Terbaik|Grup terbesar|Semua selesai!|Semua 48 bersih!|Hanya satu yang tersisa|Puff board. Arrow untuk memilih, Space untuk pop.",
+      "Tap tetangga yang cocok di atas atau di bawah. Kosongkan papan!|Puffs jatuh dan kolom slide kiri untuk mengisi celah.|Berkumpullah, poin lebih tinggi!|Tahan untuk pralihat. Slide untuk membatalkan.|Setidaknya cocok dua, tidak diagonal.|Tak ada cara untuk keluar dari sini. Coba Undo.|Kelompok ini membawa skor terbaik dari sini.|Lepaskan untuk muncul atau lepaskan untuk membatalkan.|{n} puffs skor {p}. Kosongkan papan untuk mendapatkan bintang.|Mulai lagi?|Mengganti papan permainan gratis saat ini?|OK|Batal|{n} langkah|{n} / 48 dihilangkan|Lanjutkan"
+    ],
+    "zh-TW": [
+      "絨球碰碰消|怎麼玩|音效|關閉|選關|第 {n} 關|得分|清空|自由局|復原|提示|重玩|下一關|換一局|最高分|最大團|全消啦！|48 關全清！|只剩單隻了|絨球棋盤，方向鍵選擇，空格消除", "點掉橫豎相連的同款絨球，清空棋盤！|上面的會落下，空列右邊的會向左靠。|先聚大團，分數更高！|按住預覽落點，移開可取消。|同款至少兩隻，斜著不算哦|這局面已無法清空，試試復原|點亮的這團能通向最高分|鬆手消除，移開取消|一團 {n} 只得 {p} 分。清空才計星。|從頭再來？|換一局會替換當前自由局。|確定|取消|{n} 步|清空 {n} / 48|繼續"
+    ],
+    "ru": [
+      "Шарики из пуха|Как играть|Звук|Закрыть|Уровни|Уровень {n}|Счёт|Очистить|Свободная игра|Отмена|Совет|Ещё раз|Дальше|Новый совет|Рекорд|Самая крупная группа|Всё пройдено!|Все 48 очистили!|Нет пар оставлено|Доска для плюшек. Стрелки, чтобы выбрать, пространство, чтобы поп.",
+      "Нажмите соответствующие соседи через или вниз. Очистить доску!|Пуф падает и колонки скользят налево, чтобы заполнить пробелы.|Объединяйтесь, чтобы получить больше баллов!|Удерживайте, чтобы просмотреть. Скользите в сторону, чтобы отменить.|Матч по крайней мере два, без диагоналей.|Нет способа освободиться отсюда. Попробуйте отменить.|Эта группа приводит к лучшему результату отсюда.|Отпустите, чтобы поп или скольжения, чтобы отменить.|{n} вдохов, {p} баллов. Очистить доску, чтобы заработать звезды.|Начать сначала?|Заменить текущую доску для свободной игры?|OK|Отмена|Ходов — {n}|{n}/48 разминированы|Продолжить"
+    ],
+    "it": [
+      "Pompon in coppia|Come si gioca|Audio|Chiudi|Livelli|Livello {n}|Punti|Cancella|Gioco libero|Annulla|Aiuto|Riprova|Livello dopo|Nuova scheda|Record|Il più grande gruppo|Tutto fatto!|Tutti i 48 sono stati cancellati!|Nessuna coppia rimasta|Puff board. Tasti freccia per selezionare, spazio per pop.",
+      "Toccare vicini corrispondenti attraverso o verso il basso. Cancella il tabellone!|Soffi cadono e colonne scivolano a sinistra per riempire le lacune.|Unisciti a gruppi più grandi per più punti!|Tenere premuto per visualizzare l'anteprima. Scorri per annullare.|Abbina almeno due, nessun diagonali.|Non c'è modo di liberarsi da qui. Prova a Annulla.|Questo gruppo porta al miglior punteggio da qui.|Rilasciare per pop o scivolare via per annullare.|{n} boccate, {p} punti. Cancellare il bordo per guadagnare stelle.|Ricominciare da capo?|Sostituire il vostro attuale bordo di gioco libero?|OK|Annulla|{n} mosse|{n} / 48 cancellati|Riprendi"
     ]
   };
   const feedback = {
@@ -42,7 +65,13 @@
     fr: ['{n} ensemble ! Touche-les pour +{p}.','Encore {n} points pour une étoile de plus'],
     de: ['{n} zusammen! Auf einmal gibt das +{p}.','Noch {n} Punkte bis zum nächsten Stern'],
     es: ['¡{n} juntas! Tócalas para sumar {p}.','Faltan {n} puntos para otra estrella'],
-    'pt-BR': ['{n} juntos! Toque para ganhar {p} pontos.','Faltam {n} pontos para a próxima estrela']
+    'pt-BR': ['{n} juntos! Toque para ganhar {p} pontos.','Faltam {n} pontos para a próxima estrela'],
+    "vi": ["{n} cùng nhau! Đánh chúng cho +{p}.","{n} điểm cho ngôi sao tiếp theo"],
+    "tr": ["{n} birlikte! +{p}'ye götür.","Bir sonraki yıldız için {n} puan daha"],
+    "id": ["{n} bersama-sama! Pop mereka untuk +{p}.","{n} poin lagi untuk bintang berikutnya"],
+    "zh-TW": ["聚成 {n} 只，一次消掉 +{p}！","再得 {n} 分就能多一顆星"],
+    "ru": ["{n} вместе! Покажите их за +{p}.","{n} больше очков для следующей звезды"],
+    "it": ["{n} insieme! Fateli scoppiare per +{p}.","{n} punti in più per la prossima stella"]
   };
   const messages = {};
   for (const [lang, lines] of Object.entries(rows)) {

@@ -89,7 +89,7 @@ test('UI dictionary has one nonempty value per language with all the same interp
  const data=fs.readFileSync(path.join(__dirname,'words.js'),'utf8').split('const rows=`')[1].split('`;')[0],keys=new Set();
  for(const line of data.split(/\r?\n/)){
   const [k,...values]=line.split('|');
-  assert(!keys.has(k));keys.add(k);assert.equal(values.length,8);
+  assert(!keys.has(k));keys.add(k);assert.equal(values.length,14);
   for(const value of values){
    assert(value.trim());
    assert.deepEqual(value.match(/\{\w+\}/g),values[0].match(/\{\w+\}/g));

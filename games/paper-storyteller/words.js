@@ -76,7 +76,196 @@ scenes:['Achados e perdidos','Rua chuvosa','Emprestar guarda-chuva','Chá quente
 rules:['Uma pessoa pega o único guarda-chuva. Se ele já tiver dono, nada acontece.','Duas pessoas encontram chuva. Um guarda-chuva protege as duas e cria amizade se não houver acusações. Roupas já molhadas continuam molhadas. Sem guarda-chuva, ambas se molham.','A pessoa da esquerda dá seu guarda-chuva à da direita.','Uma pessoa toma chá e fica seca.','Duas pessoas secas e sem acusações mútuas viram amigas. Se uma sabe a verdade, conta à outra.','A pessoa da esquerda culpa a da direita por quebrar a lanterna, desfazendo a amizade. As acusações têm direção e podem ser mútuas.','Uma pessoa descobre que foi o vento e aprende a consertar a lanterna.','A pessoa da esquerda precisa saber a verdade e ambas devem estar secas. Suas desculpas retiram apenas sua própria acusação contra a da direita.','Dois amigos secos consertam a única lanterna se pelo menos um souber o plano. A pessoa da esquerda fica com ela.','A pessoa da esquerda dá sua lanterna à da direita. Não é preciso serem amigas.','Dois amigos secos iluminam a festa se um deles tiver a lanterna consertada.'],
 events:['Este quadro precisa de cenário e do número certo de pessoas.','{a} encontra um guarda-chuva nos achados e perdidos.','O guarda-chuva já foi retirado.','{a} abriga {b}. Roupas molhadas ainda precisam de chá.','Sem guarda-chuva, {a} e {b} ficam molhados.','{a} empresta o guarda-chuva para {b}.','{a} não tem guarda-chuva para emprestar.','Uma xícara de chá deixa {a} com a roupa seca.','{a} e {b} viram amigos no banco.','As roupas molhadas incomodam. Primeiro, um chá.','Uma acusação ainda impede a conversa.','{a} conta a {b} a verdade e o plano de conserto.','{a} culpa {b}; a amizade acaba.','{a} descobre a verdade sobre o vento e o plano.','{a} pede desculpas a {b} e retira sua acusação.','{a} não culpou {b}; não há motivo para pedir desculpas.','{a} ainda não sabe a verdade. O pedido de desculpas não sai.','A lanterna é consertada. {a} fica com ela.','Primeiro, precisam ser amigos sem acusações mútuas.','Pelo menos uma pessoa precisa aprender o plano no arquivo.','A única lanterna já está consertada.','{a} entrega a lanterna a {b}.','{a} não tem lanterna para entregar.','{a} e {b} iluminam a festa juntos.','Um dos dois precisa ter a lanterna consertada.'],
 goals:['{a} já abrigou {b}','{a} já se molhou na chuva','{a} termina com a roupa seca','{a} pega o guarda-chuva perdido','{a} termina com o guarda-chuva','{a} e {b} terminam amigos','{a} termina com a roupa molhada','{a} e {b} já se conheceram no banco','{a} ainda culpa {b}','{a} e {b} terminam sem amizade','{a} já pediu desculpas com sucesso a {b}','{a} consulta o arquivo pessoalmente','{a} já contou a verdade a {b}','Nenhuma acusação resta no final','{a} conserta e fica primeiro com a lanterna','{a} e {b} iluminam a festa final','{a} termina com a lanterna','{a} já entregou a lanterna a {b}','Os três terminam amigos entre si']
-}
+},
+"vi": {
+    "ui": "Kể chuyện trên giấy|Tập hợp truyện|Cách chơi|Mục tiêu · {n}|Bảng điều chỉnh {n}|Bảng {n}|Thiết lập|Người / diễn viên bên trái|Người / người nhận đúng|Trang trống|Hoàn tác|Đặt lại|Gợi ý|Tấm xem thử|Đóng|Trước|Tấm kế tiếp|Phát|Tạm dừng|Xem kết thúc|Câu chuyện kết thúc|Gần đến rồi|Câu chuyện tiếp theo|Quay lại trang|Tổng hợp {n}/18|Đã lưu|Không có bộ nhớ; vẫn có thể chơi|Mưa|Để khô|Biết sự thật|Đôi mươi|Đèn|Bạn bè|Không giải quyết được tội lỗi|Không có|Tình trạng mở|Thay đổi trước|Thay đổi sau|Xoá thanh|Chọn một bảng, sau đó thêm một thiết lập và người.|Đọc bảng từ trái sang phải. Tình bạn, ký ức và vật thể tiếp tục. Người bên trái cho hoặc xin lỗi; một người không thể xuất hiện hai lần trong một bảng. Sửa một bảng tính toán lại câu chuyện. Những sự kiện thất bại giải thích tại sao. Lập mỗi bảng và đạt được mỗi mục tiêu để thu thập một câu chuyện. Các giải pháp tương đương được tính.|Gợi ý 1 · Mục tiêu|Gợi ý 2 · Nguyên nhân và hậu quả|Gợi ý 3 · Một câu chuyện có thể|Giới thiệu một gợi ý khác|Tất cả gợi ý đã được tiết lộ|Mọi người đều khô và không quen. Đồ che không được nhận; đèn chùm bị vỡ.|Mira và Noa bắt đầu ướt. Giúp họ nóng lên trước.|Mira có cái dù. Ella có cái đèn đã sửa. Chưa ai là bạn cả.|Chương {chapter} · {n}/6|Xem trước · {n}/{total}|Tổng cộng {n}/{total} bàn thắng|Trước hết, cố gắng làm điều này xảy ra:|Bàn phím: Tab để tập trung, Enter để hành động; ← → chọn các bảng; Ctrl+Z hủy bỏ; Esc đóng một trang.|Câu chuyện này đã được tái lập. Bắt đầu sắp xếp lại.|18 câu chuyện về thị trấn nhỏ. Hãy hoàn thành một để có được dấu ấn của nó. Anh có thể thử bất cứ câu chuyện nào.|Sự thật là gió đã làm vỡ cái đèn. Bản lưu cũng giữ kế hoạch sửa chữa của nó.|Xem thử tạm dừng|Tập hợp lại|Tất cả 18 câu chuyện được thu thập. Thị trấn sáng rực với những lời tốt đẹp mà anh viết.",
+    "names": ["Nhìn kìa","Noah","Ella"],
+    "chapters": ["Một chút ánh mặt trời mượn","Những gì gió để lại","Trang web sáng rực"],
+    "titles": [
+      "Dưới một cái dù", "Hai ly trà muộn", "Mặt trời mượn", "Giày ướt, bạn mới", "Một cái dù, hai cuộc họp", "Mặt trời chiếu sáng lần thứ ba", "Một vết nứt trên ghế",
+      "Đó là gió", "Một nhân chứng thứ ba", "Sự thật là một con đường dài", "Chúng ta đều sai rồi", "Khi quần áo khô", "Đèn cho hai người", "Một ngày làm việc ẩm ướt",
+      "Người chế tạo ở lại sau", "Ánh sáng sau lời xin lỗi", "Đèn lồng đi vòng qua", "Trang cuối cùng của thị trấn"
+    ],
+    "scenes": ["Lạc và tìm thấy","Đường mưa","Cho tôi mượn cái dù","Trà nóng","Bàn","Đáng trách","Bản lưu","Xin lỗi","Xưởng","Đi qua đèn","Đêm đèn lồng"],
+    "rules": [
+      "Một người tuyên bố là có chiếc dù duy nhất. Không có gì xảy ra nếu nó đã được sở hữu.", "Hai người gặp mưa. Một cái dù bảo vệ cả hai và làm họ trở thành bạn nếu không có sự trách nhiệm. Quần áo đã ướt vẫn ướt. Không có dù, cả hai đều bị ướt.",
+      "Người bên trái đưa dù của mình cho người bên phải.", "Một người uống trà và trở nên khô.", "Hai người khô khan không có lỗi giữa họ trở thành bạn. Nếu một người biết sự thật, họ sẽ nói với người kia.",
+      "Người bên trái đổ lỗi cho bên phải vì đã phá vỡ đèn lồng, kết thúc tình bạn của họ. Lỗi lầm là hướng; cả hai có thể đổ lỗi cho nhau.", "Một người biết rằng gió đã phá vỡ đèn lồng, và học cách sửa chữa nó.",
+      "Người bên trái phải biết sự thật và cả hai đều phải khôn ngoan xin lỗi vì đã đổ lỗi cho bên phải. Chỉ có hướng lỗi lầm đó mới rõ ràng.", "Hai người bạn, ít nhất một người biết kế hoạch, sửa cái đèn chỉ có một cái. Người bên trái lấy nó.",
+      "Người bên trái đưa đèn của mình cho bên phải. Tình bạn không cần thiết.", "Hai người bạn khô có thể thắp sáng lễ hội nếu ai trong số họ giữ cái đèn đã sửa chữa."
+    ],
+    "events": [
+      "Bộ phận này cần một vị trí và số lượng người thích hợp.", "{a} tìm thấy một cái dù ở Lost & Found.", "Đồ che đã được đòi lại rồi.", "{a} chỗ trú ẩn {b}. Quần áo ướt vẫn cần trà.",
+      "Không có dù: {a} và {b} đều bị ướt.", "{a} cho {b} mượn dù.", "{a} không có dù để cho mượn.", "Một cốc trà có {a} lá khô.", "{a} và {b} trở thành bạn trên ghế dự bị.",
+      "Quần áo ướt làm việc này khó khăn. Uống trà trước đi.", "Lỗi lầm vẫn còn giữa họ. Chưa có cuộc nói chuyện.", "{a} nói với {b} sự thật và kế hoạch sửa chữa.",
+      "{a} đổ lỗi cho {b}; tình bạn của họ tan vỡ.", "{a} khám phá ra sự thật về gió và kế hoạch sửa chữa.", "{a} xin lỗi {b}; hướng lỗi lầm này rõ ràng.",
+      "{a} không đổ lỗi cho {b}; không có gì để xin lỗi.", "{a} vẫn chưa biết sự thật. Thứ xin lỗi ngưng lại.", "Họ sửa cái đèn. {a} lấy nó.", "Họ phải là bạn bè trước, không có lỗi giữa họ.",
+      "Ít nhất một người phải biết kế hoạch sửa chữa từ hồ sơ.", "Đèn đèn duy nhất đã được sửa chữa.", "{a} truyền đèn cho {b}.", "{a} không có đèn để đi qua.",
+      "{a} và {b} cùng thắp sáng lễ hội.", "Một trong số họ phải giữ cái đèn đã được sửa chữa."
+    ],
+    "goals": [
+      "{a} đã ẩn náu {b}", "{a} đã bị mưa rơi", "{a} kết thúc khô", "{a} tuyên bố chiếc dù bị mất", "{a} kết thúc với cái dù", "{a} và {b} kết thúc như bạn bè",
+      "{a} kết thúc ướt", "{a} và {b} đã gặp nhau trên ghế dự bị", "{a} vẫn đổ lỗi cho {b}", "{a} và {b} kết thúc cách nhau", "{a} đã thành công xin lỗi {b}",
+      "{a} người đến thăm bản lưu trữ", "{a} đã nói với {b} sự thật", "Không có tội lỗi nào ở lại cuối cùng", "{a} sửa chữa và giữ cái đèn đầu tiên", "{a} và {b} đèn lồng lễ hội cuối cùng",
+      "{a} kết thúc với cái đèn", "{a} đã truyền đi đèn cho {b}", "Cả ba đều kết thúc như bạn bè chung"
+    ]
+  },
+"tr": {
+    "ui": "Kâğıt hikâyeler|Hikâye koleksiyonu|Nasıl oynanır|Amaçlar · {n}|Düzenleme paneli {n}|Sayfa {n}|Ayarlama|Sol kişi / oyuncu|Sağ kişi / alıcı|Boş sayfa|Geri al|Sıfırla|İpuçları|Önizleme panelleri|Kapat|Önceki|Sonraki panel|Oynat|Duraklat|Sonuçta|Hikaye bitti|Neredeyse geldik|Sonraki hikaye|Sayfalara geri dön|Toplanmış {n}/18|Kaydedildi|Depolama mevcut değil; hala oynayabilirsiniz|Sıcak|Kuru|Gerçeği biliyor|Şemsiye|Fener|Arkadaş|Çözülmemiş suçlama|Hiçbiri|Açma durumu|Daha önce değiştir|Daha sonra değiştir|Paneli temizle|Paneli seç, sonra bir ayar ve insanlar ekle.|Panelleri soldan sağa oku. Dostluk, hatıralar ve nesneler ileriye taşınıyor. Soldaki kişi verir veya özür diler; bir kişi aynı panelde iki kez görünemez. Paneli düzenlemek hikayeyi yeniden hesaplar. Başarısız olaylar nedenini açıklıyor. Her paneli doldur ve hikaye toplamak için her hedefi gerçekleştir. Eşdeğer çözümler sayılır.|İpucu 1 · Amaç|İpucu 2 · Neden ve sonuç|İpucu 3 · Bir olası hikaye|Bir ipucu daha göster|Tüm ipuçları ortaya çıktı|Herkes kuru ve tanıdık değil. Çömlek alınmadı, fener kırıldı.|Mira ve Noa ıslanmaya başlıyor. Önce ısınmalarına yardım et.|Mira'nın şemsiyesi var. Ella'nın tamir edilmiş feneri var. Henüz kimse arkadaş değil.|Bölüm {chapter} · {n}/6|Ön izleme · {n}/{total}|Hedefler tutturuldu {n}/{total}|Önce bunu yapmaya çalış:|Klavye: Tab odaklanmak için, Enter hareket etmek için; ← → panelleri seç; Ctrl+Z geri al; Esc bir sayfayı kapatır.|Bu hikaye yeniden başlatıldı. Tekrar düzenlemeye başla.|18 küçük şehir hikâyesi. Bir tanesini bitir, damgasını al. Her hikayeyi deneyin.|Gerçek şu ki rüzgar feneri kırmış. Arşiv aynı zamanda onarım planını da saklıyor.|Önizleme durduruldu|Tekrar düzenle|On sekiz öykünün hepsi toplanmıştır. Şehir, yazdığın her iyilikle parlıyor.",
+    "names": ["Bak","Noah","Ella"],
+    "chapters": ["Biraz ödünç güneş ışığı","Rüzgarın geride bıraktığı şeyler","Parlayan sayfa"],
+    "titles": [
+      "Bir şemsiye altında", "Geç kalan iki fincan çay", "Ödünç güneş ışığı", "Sıcak ayakkabı, yeni arkadaşlar", "Bir şemsiye, iki toplantı", "Üçüncü güneş ışığı",
+      "Bankalarda bir çatlak var", "Rüzgardı", "Üçüncü bir tanık", "Gerçek uzun bir yol alacaktır", "İkimiz de yanıldık", "Elbise kuruduktan sonra", "İki kişilik fener",
+      "Çok ıslak bir iş günü", "Yapıcı geride kalır", "Özür diledikten sonra ışık", "Fener bir yol alır", "Şehrin son sayfası"
+    ],
+    "scenes": ["Kayıp ve Bulunanlar","Yağmurlu yol","Çamlıca ödünç ver","Sıcak çay","Banka","Suçlama","Arşiv","Özür dilerim","Atölye","Fener geçin","Fener gecesi"],
+    "rules": [
+      "Bir kişi tek şemsiyeyi iddia ediyor. Eğer zaten sahiplenilmişse hiçbir şey olmaz.", "İki insan yağmurla karşılaşıyor. Bir şemsiye her ikisini de korur ve suçluluk kalmadıkça onları dost yapar. Çoktan ıslanmış kıyafetler ıslanır. Çömlek olmadan, ikiniz de ıslanırsınız.",
+      "Soldaki kişi şemsiyesini sağdaki kişiye verir.", "Bir kişi çay içiyor ve kuruyor.", "Aralarında suç yok iki kuru insan arkadaş olur. Eğer biri doğruyu biliyorsa, diğerine söyler.",
+      "Sol kişi, feneri kırmaktan ve arkadaşlıklarını sona erdirmekten sağ kişiyi suçluyor. Suçlama yönelticidir; ikisi de birbirlerini suçlayabilir.",
+      "Bir kişi rüzgarın feneri kırdığını öğrenir ve onu nasıl tamir edeceğini öğrenir.", "Sol kişi gerçeği bilmeli ve her ikisi de sağ kişiyi suçlamaktan özür dilemeye hazır olmalı. Sadece suçlama yönünde açıklık var.",
+      "İki kuru arkadaş, en azından biri planı bilen, tek feneri tamir ediyor. Sol taraftaki alır.", "Sol taraftaki kişi fenerini sağa verir. Dostluk istemiyorum.",
+      "İki kuru arkadaş, birinin tamir edilmiş feneri elinde tutması halinde festivali aydınlatabilir."
+    ],
+    "events": [
+      "Bu panelin bir ortama ve doğru sayıda insana ihtiyacı var.", "{a}, kayıp ve bulduğunda bir şemsiye bulur.", "Çemşek çoktan alınmış.", "{a} sığınak {b}. İyice ıslanmış kıyafetler çaya ihtiyaç duyar.",
+      "Çemşek yok. {a} ve {b}'te her ikisi de ıslanır.", "{a} şemsiyeyi {b}'e verir.", "{a}'nin ödünç verilecek şemsiyesi yok.", "Bir fincan çay {a}'yi kurutur.",
+      "{a} ve {b}, bankta arkadaş oldular.", "Sıcak kıyafetler bunu zorlaştırıyor. Önce çay iç.", "Suçlama hala aralarında duruyor. Konuşmadık.", "{a}, {b}'e gerçeği ve onarım planını anlatıyor.",
+      "{a} {b}'i suçluyor; dostlukları bozulur.", "{a} rüzgar ve onarım planı hakkındaki gerçeği keşfeder.", "{a} yılında {b}'e özür dilemiştir; bu suçlama yönünde açıktır.",
+      "{a}, {b}'i suçlamamıştır; özür dileyecek bir şey yoktur.", "{a} gerçeği henüz bilmedi. Özür dilemesi durdu.", "Feneri tamir ediyorlar. {a}'ye götürüyorlar.",
+      "Onlar öncelikle dost olmalıdırlar, birbirlerine karşı bir günah yoktur.", "En azından biri arşivden tamir planını öğrenmeli.", "Tek fener onarılmıştır.",
+      "{a} feneri {b}'e geçiyor.", "{a}'nin geçecek feneri yok.", "{a} ve {b} festivali birlikte aydınlatır.", "Bir tanesi tamir edilmiş feneri tutmalı."
+    ],
+    "goals": [
+      "{a}, {b}'i sakladı", "{a}'ye yağmur yağdı", "{a}'nin sonu kurak", "{a} kayıp şemsiyeyi iddia ediyor", "{a} şemsiye ile biter", "{a} ve {b} arkadaş olarak bitti",
+      "{a}'nin sonu ıslak", "{a} ve {b}, sahada karşılaştılar", "{a} hala {b}'i suçluyor", "{a} ve {b} ayrı biter", "{a} başarılı bir şekilde {b}'ten özür diledi",
+      "{a} kişi arşivi bizzat ziyaret etti", "{a}, {b}'e gerçeği söyledi", "Sonunda suçluluk kalmıyor", "{a} tamir ve fener ilk tutuyor", "{a} ve {b} son festivale ışık tutuyor",
+      "{a} fenerle biter", "{a} feneri {b}'e verdi", "Üçlü, karşılıklı dostlar olarak son bulur"
+    ]
+  },
+"id": {
+    "ui": "Kisah Kertas|Koleksi Cerita|Cara bermain|Target · {n}|Panel penyunting {n}|Baris {n}|Pengaturan|Orang / aktor kiri|Orang yang benar / penerima|Halaman kosong|Urung|Atur ulang|Petunjuk|Panel pratinjau|Tutup|Kembali|Panel berikutnya|Putar|Jeda|Lihat akhir|Cerita selesai|Hampir sampai|Cerita berikutnya|Kembali ke halaman|Dikumpulkan {n}/18|Tersimpan|Penyimpanan tidak tersedia; Anda masih bisa bermain|Kering|Kering|Mengetahui kebenaran|Payung|Lampu|Teman|Tidak terpecahkan rasa bersalah|Tidak ada|Membuka keadaan|Swap sebelumnya|Swap kemudian|Kosongkan panel|Pilih panel, lalu tambahkan setting dan orang.|Baca panel dari kiri ke kanan. Persahabatan, kenangan dan objek membawa maju. Orang di kiri memberikan atau meminta maaf; seseorang tidak dapat muncul dua kali dalam satu panel. Menyunting panel menghitung ulang cerita. Kegagalan menjelaskan mengapa. Isi setiap panel dan memenuhi setiap tujuan untuk mengumpulkan cerita. Solusi yang sama dihitung.|Petunjuk 1 · Tujuannya|Petunjuk 2 · Penyebab dan akibat|Petunjuk 3 · Satu cerita yang mungkin|Mengungkapkan petunjuk lain|Semua petunjuk terungkap|Semua orang kering dan tidak akrab. Payung tidak diminta; lampu sorot rusak.|Mira dan Noa mulai basah. Bantu mereka untuk memanas dulu.|Mira punya payung. Ella punya lampu yang diperbaiki. Belum ada teman.|Bab {chapter} · {n}/6|Pratinjau · {n}/{total}|Gol dengan {n}/{total}|Pertama cobalah untuk membuat ini terjadi:|Keyboard: Tab untuk fokus, Enter untuk bertindak; ← → pilih panel; Ctrl+Z membatalkan; Esc menutup lembar.|Cerita ini sudah di-reset. Mulai mengatur lagi.|Delapan belas cerita kota kecil. Selesai satu untuk mendapatkan stempelnya. Kau bisa mencoba cerita apapun.|Kebenaran: angin merusak lantern. Arsip juga menyimpan rencana perbaikannya.|Pralihat dihentikan|Atur ulang|Semua delapan belas cerita dikumpulkan. Kota ini bersinar dengan setiap kebaikan yang kau tulis.",
+    "names": ["Lihat","Noah","Ella"],
+    "chapters": ["Sedikit meminjam matahari","Apa yang angin tinggalkan di belakang","Halaman yang bersinar"],
+    "titles": [
+      "Di bawah satu payung", "Dua cangkir teh terlambat", "Meminjamkan sinar matahari", "Sepatu basah, teman baru", "Satu payung, dua pertemuan", "Sunshine untuk yang ketiga",
+      "Sebuah retakan di bangku", "Itu angin", "Saksi ketiga", "Kebenaran mengambil jalan yang panjang", "Kita berdua salah", "Setelah pakaian kering", "Lantern untuk dua orang",
+      "Sehari kerja yang basah", "Pembuat tetap di belakang", "Cahaya setelah permintaan maaf", "Lantern mengambil jalan pintas", "Halaman terakhir kota"
+    ],
+    "scenes": ["Hilang & Ditemukan","Rain Grove","Pinjaman payung","Teh hangat","Kursi","Salahkan","Arsip","Maafkan aku","Workshop kecil","Lampunya mati","Lantern malam"],
+    "rules": [
+      "Satu orang mengklaim payung satu-satunya. Tidak ada yang terjadi jika sudah dimiliki.", "Dua orang bertemu hujan. Payung melindungi keduanya dan membuat mereka menjadi teman kecuali rasa bersalah tetap ada. Pakaian yang basah tetap basah. Tanpa payung, keduanya basah.",
+      "Orang di kiri memberikan payung mereka kepada orang di kanan.", "Satu orang minum teh dan menjadi kering.", "Dua orang kering tanpa ada salahnya di antara mereka menjadi teman. Jika satu orang tahu kebenaran, mereka memberitahu yang lain.",
+      "Orang kiri menyalahkan orang kanan karena merusak lantern, mengakhiri persahabatan mereka. Salah adalah arah; keduanya dapat menyalahkan satu sama lain.",
+      "Satu orang mengetahui bahwa angin merusak lantern, dan belajar bagaimana memperbaiki itu.", "Orang kiri harus tahu kebenaran dan keduanya harus kering untuk meminta maaf karena menyalahkan kanan. Hanya arah yang menyalahkan jelas.",
+      "Dua teman kering, setidaknya satu yang tahu rencananya, memperbaiki satu-satunya lantern. Orang kiri mengambilnya.", "Orang kiri memberikan lantern mereka ke kanan. Persahabatan tidak diperlukan.",
+      "Dua teman kering bisa menyalakan festival jika salah satunya memegang lentera yang diperbaiki."
+    ],
+    "events": [
+      "Panel ini butuh setting dan jumlah orang yang tepat.", "{a} menemukan payung di lost & found.", "Payung itu sudah diminta.", "{a} tempat perlindungan {b}. Pakaian basah masih butuh teh.",
+      "Tanpa payung: {a} dan {b} keduanya basah.", "{a} meminjamkan payung ke {b}.", "{a} tidak punya payung untuk dipinjamkan.", "Secangkir teh meninggalkan {a} kering.",
+      "{a} dan {b} menjadi teman di bangku.", "Pakaian basah membuat ini sulit. Minum teh dulu.", "Kesalahpahaman masih ada di antara mereka. Belum ada percakapan.",
+      "{a} memberitahu {b} kebenaran dan rencana perbaikan.", "{a} menyalahkan {b}; persahabatan mereka putus.", "{a} menemukan kebenaran tentang angin dan rencana perbaikan.",
+      "{a} meminta maaf kepada {b}; arah ini dari kesalahan jelas.", "{a} tidak menyalahkan {b}; tidak ada yang perlu diminta maaf.", "{a} belum tahu kebenaran. Permintaan maaf terhenti.",
+      "Mereka memperbaiki lantern. {a} mengambilnya.", "Mereka harus terlebih dahulu menjadi teman tanpa ada kesalahan antara mereka.", "Setidaknya satu harus belajar rencana perbaikan dari arsip.",
+      "Lantern satu-satunya sudah diperbaiki.", "{a} melewati lampu ke {b}.", "{a} tidak memiliki lampu lalu lintas.", "{a} dan {b} menyalakan festival bersama-sama.",
+      "Salah satunya harus memegang lampu yang diperbaiki."
+    ],
+    "goals": [
+      "{a} telah melindungi {b}", "{a} telah dihujani", "{a} berakhir kering", "{a} mengklaim payung hilang", "{a} berakhir dengan payung", "{a} dan {b} berakhir sebagai teman",
+      "{a} berakhir basah", "{a} dan {b} telah bertemu di bangku", "{a} masih menyalahkan {b}", "{a} dan {b} berakhir terpisah", "{a} berhasil meminta maaf pada {b}",
+      "{a} mengunjungi arsip secara pribadi", "{a} telah memberitahu {b} kebenaran", "Tak ada rasa bersalah yang tersisa di akhir", "{a} memperbaiki dan pertama memegang lantern",
+      "{a} dan {b} menyala festival terakhir", "{a} berakhir dengan lantern", "{a} telah melewati lantern ke {b}", "Semua tiga berakhir sebagai teman sejati"
+    ]
+  },
+"zh-TW": {
+    "ui": "紙頁故事家|故事收藏|玩法|目標 · {n} 條|編排第 {n} 格|第 {n} 格|場景|左側人物／行動者|右側人物／接受者|空白頁|復原|重置|提示|逐格預演|關閉|上一格|下一格|播放|暫停|檢視結局|故事完成|還差一點|下一篇|回到書頁|已收藏 {n}/18|已儲存|儲存不可用，本次仍可遊玩|淋溼|乾爽|知道真相|傘|燈籠|朋友|未解的誤會|無|開場狀態|向前交換|向後交換|清空此格|先選漫畫格，再放入場景和人物。|從左到右閱讀漫畫。每一格繼承前格的友情、記憶與物品。左側人物發起贈送或道歉；每人每格只能出現一次。改變任意一格，會重新計算之後的故事。無效事件會解釋原因。全部格子填好並滿足每條目標即可收藏，不要求唯一答案。|線索一 · 看目標|線索二 · 找因果|線索三 · 一個可行故事|再看一層|提示已全部展開|大家都乾爽，互不相識。傘在失物處，燈籠還沒修好。|米拉和諾亞一開始都淋溼了。先讓他們暖和起來。|米拉帶傘，艾拉拿著修好的燈籠。大家還不是朋友。|第 {chapter} 章 · {n}/6|預演 · {n}/{total}|目標完成 {n}/{total}|先試著讓故事滿足這一條：|鍵盤：Tab 選擇，Enter 操作；← → 選擇漫畫格；Ctrl+Z 復原；Esc 關閉彈層。|本篇已重置，可以重新編排。|十八張小鎮故事，寫完一篇就蓋一枚收藏章。所有篇目都可自由嘗試。|真相：燈籠是被風吹壞的，檔案裡也有修理圖。|預演已暫停|重新編排|十八篇都已收藏。小鎮的燈光，來自你寫下的每一次善意。",
+    "names": ["米拉","諾亞","艾拉"],
+    "chapters": ["借一把晴天","風留下的誤會","燈亮的那一頁"],
+    "titles": ["同一把傘","遲來的兩杯茶","轉借的晴天","溼鞋與新朋友","一把傘，兩次相遇","晴天傳到第三人","長椅上的裂縫","風才是搗蛋鬼","第三人的證詞","繞過沉默的真相","我們都誤會了","等衣服晾乾以後","兩個人的燈","溼漉漉的開工日","制燈人沒去點燈","道歉以後有光","燈籠繞了個圈","全鎮的最後一頁"],
+    "scenes": ["失物處","雨巷","借傘","熱茶","長椅","誤會","舊檔案","道歉","修燈工坊","交燈","燈會"],
+    "rules": [
+      "一人取走唯一的傘。傘已被領走時無事發生。", "兩人遇雨。有人帶傘時，兩人不再淋雨，併成為朋友（仍有誤會時除外）；已有的溼衣服不會自動變幹。無人帶傘則兩人淋溼。", "左側把自己持有的傘交給右側。", "一人喝茶，衣服變幹。", "兩人都乾爽且沒有彼此的誤會時成為朋友；知道真相的人也會告訴另一人。",
+      "左側誤以為右側弄壞燈籠，友情中斷。誤會有方向，雙方可能都怪對方。", "一人查到風吹壞燈籠的真相，同時學會修燈。", "左側先知道真相、兩人都乾爽，才能為自己對右側的誤會道歉。僅清除這個方向的誤會。", "兩位乾爽的朋友，至少一人會修燈，即可修好唯一的燈籠。左側拿走燈籠。", "左側將持有的燈籠交給右側；不要求兩人是朋友。",
+      "兩位乾爽的朋友中有人持有修好的燈籠，就能一起點亮燈會。"
+    ],
+    "events": [
+      "這一格還沒有完整的人物與場景。", "{a}在失物處找到一把傘。", "傘已經被領走了。", "{a}為{b}撐傘。溼衣服仍需熱茶。", "沒有傘，{a}和{b}都淋溼了。", "{a}把傘借給{b}。", "{a}手中沒有傘，無法借出。", "{a}喝了一杯茶，衣服幹了。", "{a}和{b}在長椅上成為朋友。",
+      "溼衣服讓人坐立不安。先去喝茶。", "誤會還在，兩人不願交談。", "{a}把風的真相和修燈方法告訴了{b}。", "{a}誤會了{b}，友情暫時中斷。", "{a}查到了風的真相和修燈圖。", "{a}向{b}道歉，這個方向的誤會解開了。", "{a}沒有怪過{b}，沒有可道歉的事。", "{a}還不知道真相，道歉沒有說出口。",
+      "兩人修好了燈籠，由{a}拿著。", "兩人需要先成為沒有誤會的朋友。", "至少一人要先在檔案中學會修燈。", "唯一的燈籠已經修好了。", "{a}把燈籠交給{b}。", "{a}沒有拿著燈籠，無法交出。", "{a}和{b}一起點亮了燈會。", "兩人之中必須有人拿著修好的燈籠。"
+    ],
+    "goals": ["{a}曾為{b}撐傘","{a}曾淋過雨","{a}最後乾爽","{a}從失物處取傘","傘最後歸{a}","{a}與{b}最後是朋友","{a}最後仍淋溼","{a}與{b}曾在長椅結交","{a}最後仍誤會{b}","{a}與{b}最後不是朋友","{a}曾向{b}成功道歉","{a}親自查過檔案","{a}曾把真相告訴{b}","最後所有誤會消除","{a}修燈並最先拿燈","{a}與{b}最後一起點燈","燈籠最後歸{a}","{a}曾把燈籠交給{b}","最後三人兩兩是朋友"]
+  },
+"ru": {
+    "ui": "Бумажные истории|Сборник рассказов|Как играть|Цели · {n}|Панель редактирования {n}|Группа {n}|Настройка|Левый человек / актер|Право лицо/получатель|Пустая страница|Отмена|Сброс|Подсказки|Панели предварительного просмотра|Закрыть|Назад|Следующая панель|Смотреть|Пауза|См. окончание|История закончена|Почти готово|Следующая история|Вернуться к страницам|Собранные {n}/18|Сохранено|Хранение недоступно; Вы все еще можете играть|Влажность|Сухие|Знает правду|Зонтики|Фонарь|Друзья|Неразрешённая вина|Нет|Открытие состояния|Обмен раньше|Обмен позже|Очистить панель|Выберите панель, затем добавьте настройку и людей.|Читайте панели слева направо. Дружба, воспоминания и предметы переносятся вперед. Левый человек дает или извиняется; человек не может появиться дважды в одной панели. Редактирование панели пересчитывает сюжет. Неудачные события объясняют почему. Заполните каждую панель и удовлетворить каждую цель, чтобы собрать историю. Эквивалентные решения считаются.|Подсказка 1 · Цель|Подсказка 2 · Причина и следствие|Подсказка 3 · Одна возможная история|Открыть еще один подсказку|Все подсказки раскрыты|Все сухи и незнакомы. Золотой зонтик не отобран, фонарь сломан.|Мира и Ноа начинают мочить. Помогите им сначала разогреться.|У Миры зонтик. У Эллы отремонтированный фонарь. Никто еще не друзья.|Глава {chapter} · {n}/6|Просмотр · {n}/{total}|Цели достигнуты {n}/{total}|Сначала попробуйте сделать это:|Клавиатура: Tab, чтобы сосредоточиться, Enter, чтобы действовать; ← → выбирает панели; Ctrl+Z отменяет; Esc закрывает лист.|Эта история сброшена. Начните снова.|18 рассказов о маленьких городах. Завершите один, чтобы заработать свою печать. Вы можете попробовать любую историю.|Правда: ветер сломал фонарь. Архив также имеет свой план ремонта.|Просмотр приостановлен|Переупорядочить|Все восемнадцать историй собраны в одном сборнике. Город светится от каждой доброты, которую ты написал.",
+    "names": ["Мира","Ноа","Элла"],
+    "chapters": ["Немного заимствованного солнца","Что оставил за собой ветер","Страница, которая светится"],
+    "titles": [
+      "Под одним крылом", "Две поздние чашки чая", "Заимствованный солнечный свет", "Мокрая обувь, новые друзья", "Один зонтик, два заседания", "Солнечный свет для третьего",
+      "Трещина в стене", "Это был ветер", "Третий свидетель", "Правда идет длинным путём", "Мы оба ошиблись", "Как только одежда высохнет", "Фонарь для двоих",
+      "Промытый рабочий день", "Творец остается позади", "Свет после извинений", "Фонарь делает обход", "Последняя страница города"
+    ],
+    "scenes": ["Утерянные и найденные","Дождевая полоса","Одиночный зонтик","Горячий чай","Скамья","Вина","Архив","Извинись","Семинар","Лампа перехода","Ночь фонарей"],
+    "rules": [
+      "Один человек требует единственный зонтик. Ничего не происходит, если он уже принадлежит.", "Два человека встречают дождь. Зона защиты защищает обоих и делает их друзьями, если только вина не остается. Уже влажная одежда остается влажной. Без зонтика оба сморщятся.",
+      "Левый человек дает свой зонтик правому человеку.", "Один человек выпивает чай и становится сухим.", "Два сухих человека, не имеющих ничего общего между собой, становятся друзьями. Если один знает правду, они говорят друг другу.",
+      "Левый человек обвиняет правого в разбиении фонаря, прервав их дружбу. Обвинение направлено; оба могут обвинять друг друга.", "Один человек узнает, что ветер сломал фонарь, и узнает, как его поправить.",
+      "Левый человек должен знать правду, и оба должны быть сухими, чтобы извиниться за обвинение правого. Только это направление вины ясно.", "Два сухих друга, по крайней мере один из которых знает план, ремонтируют единственный фонарь. Левый человек берет его.",
+      "Левый человек отдает свой фонарь правому. Дружба не требуется.", "Два сухих друга могут осветить праздник, если кто-то из них держит отремонтированный фонарь."
+    ],
+    "events": [
+      "Эта группа нуждается в определении и правильном количестве людей.", "{a} находит зонтик в потерянном и найденном.", "Золотой зонтик уже отобран.",
+      "{a} приюта {b}. Мокрая одежда все еще нуждается в чае.", "Без зонтика: {a} и {b} оба влажные.", "{a} дает зонтик {b}.", "У {a} нет зонтика, который можно было бы одолжить.",
+      "Чаша чая оставляет {a} сухих.", "{a} и {b} становятся друзьями на скамейке.", "Мокрая одежда затрудняет это. Сначала выпьем чая.", "Обвинение по-прежнему стоит между ними. Пока не разговаривали.",
+      "{a} рассказывает {b} правду и план ремонта.", "{a} обвиняет {b}; их дружба разрушается.", "{a} узнаёт правду о ветре и плане ремонта.", "{a} извиняется перед {b}; это направление вины ясно.",
+      "{a} не обвинил {b}; нет за что извиняться.", "{a} еще не знает правды. Извинения застопорились.", "Они ремонтируют фонарь. {a} берет его.", "Они должны быть друзьями, не имеющими никаких претензий друг к другу.",
+      "По крайней мере, один должен узнать план ремонта из архива.", "Единственный фонарь уже отремонтирован.", "{a} передает фонарь {b}.", "{a} не имеет фонаря, чтобы пройти.",
+      "{a} и {b} освещают фестиваль вместе.", "Один из них должен держать отремонтированный фонарь."
+    ],
+    "goals": [
+      "{a} приютили {b}", "{a} дождя", "{a} конца сухие", "{a} требования потерянного зонтика", "{a} заканчивается зонтиком", "{a} и {b} остаются друзьями",
+      "{a} кончает влажной", "{a} и {b} встретились на скамье подсудимых", "{a} еще обвиняет {b}", "{a} и {b} заканчиваются отдельно", "{a} успешно извинились перед {b}",
+      "{a} посетителей лично", "{a} сказала {b} правду", "Никаких вины не остается в конце", "{a} ремонт и первый держит фонарь", "{a} и {b} свет финальный фестиваль",
+      "{a} заканчивается фонарем", "{a} прошел фонарь на {b}", "Все трое оказываются общими друзьями"
+    ]
+  },
+"it": {
+    "ui": "Storie di carta|Raccolta di storie|Come si gioca|Obiettivi · {n}|Modificare il pannello {n}|Pannello {n}|Impostazione|Persona / attore di sinistra|Persona giusta / destinatario|Pagina in bianco|Annulla|Azzera|Suggerimenti|Pannelli di anteprima|Chiudi|Indietro|Pannello successivo|Riproduci|Pausa|Vedi fine|La storia completa|Quasi lì|Prossima storia|Torna alle pagine|Raccolto {n}/18|Salvato|Spazio di archiviazione non disponibile; puoi comunque giocare|Bagnato|Secco|Conosce la verità|Ombrello|Luce|Amici|Una colpa irrisolta|Nessuno|Stato di apertura|Swap in precedenza|Scambia più tardi|Pannello trasparente|Scegli un pannello, quindi aggiungi un'impostazione e le persone.|Leggere i pannelli da sinistra a destra. Amicizia, ricordi e oggetti portano avanti. La persona a sinistra dà o si scusa; una persona non può apparire due volte in un pannello. La modifica di un pannello ricalcola il racconto. Eventi falliti spiegano perché. Riempire ogni pannello e soddisfare ogni obiettivo per raccogliere una storia. Le soluzioni equivalenti contano.|Suggerimento 1 · L'obiettivo|Suggerimento 2 · Causa ed effetto|Suggerimento 3 · Una storia possibile|Rivela un altro suggerimento|Tutti i suggerimenti rivelati|Tutti sono asciutti e non conoscono. L'ombrello non è stato rivendicato; la lanterna è rotta.|Mira e Noa iniziano bagnati. Aiutali a riscaldarsi prima.|Mira ha l'ombrello. Ella ha la lanterna riparata. Nessuno è ancora amico.|Capitolo {chapter} · {n}/6|Anteprima · {n}/{total}|Obiettivi con {n}/{total}|Prima provare a farlo accadere:|Tastiera: Tab per concentrarsi, Invio per agire; ← → selezionare i pannelli; Ctrl+Z annulla; Esc chiude un foglio.|Questa storia è resettata. Inizia a organizzare di nuovo.|Diciotto storie di piccole città. Finirne uno per guadagnare il suo timbro. Puoi provare qualsiasi storia.|La verità: il vento ha rotto la lanterna. L'archivio detiene anche il suo piano di riparazione.|Anteprima in pausa|Disponi di nuovo|Tutte le diciotto storie sono raccolte. La città brilla con ogni gentilezza che hai scritto.",
+    "names": ["Mira","Noah","Ella"],
+    "chapters": ["Un po' di sole preso in prestito","Quello che il vento ha lasciato dietro","La pagina che brilla"],
+    "titles": [
+      "Sotto un unico ombrello", "Due tazze di tè tardive", "Prendendo in prestito il sole", "Scarpe bagnate, nuovi amici", "Un ombrello, due incontri",
+      "Sole per un terzo", "Una crepa nella panchina", "Era il vento", "Un terzo testimone", "La verità prende la lunga strada", "Entrambi abbiamo sbagliato",
+      "Una volta che i vestiti sono asciutti", "Una lanterna per due", "Una bagnata giornata di lavoro", "Il creatore rimane dietro", "Luce dopo una scusa",
+      "La lanterna fa una deviazione", "L’ultima pagina della città"
+    ],
+    "scenes": ["Ufficio oggetti smarriti","Corridoio piovoso","Presto ombrello","Tè caldo","Banco","Colpa","Archivio","Scusa","Laboratorio","Cambia luce","Lanterna di notte"],
+    "rules": [
+      "Una persona rivendica l'unico ombrello. Non succede nulla se è già posseduto.", "Due persone incontrano la pioggia. Un ombrello protegge entrambi e li rende amici a meno che non rimanga la colpa. I vestiti già bagnati rimangono bagnati. Senza ombrello, entrambi si bagnano.",
+      "La persona di sinistra dà il suo ombrello alla persona di destra.", "Una persona ha il tè e diventa secco.", "Due persone secche senza colpa tra loro diventano amici. Se uno conosce la verità, lo dice all'altro.",
+      "La persona di sinistra incolpa la destra per aver rotto la lanterna, mettendo fine alla loro amicizia. La colpa è direzionale; entrambi possono incolparsi a vicenda.",
+      "Una persona impara che il vento ha rotto la lanterna, e impara come ripararlo.", "La persona sinistra deve conoscere la verità e entrambi devono essere asciutti per scusarsi per aver incolpato la destra. Solo quella direzione di colpa chiarisce.",
+      "Due amici secchi, almeno uno che conosce il piano, riparano l'unica lanterna. La persona sinistra lo prende.", "La persona di sinistra dà la lanterna a destra. L'amicizia non è richiesta.",
+      "Due amici asciutti possono illuminare il festival se uno di loro tiene la lanterna riparata."
+    ],
+    "events": [
+      "Questo pannello ha bisogno di un ambiente e del giusto numero di persone.", "{a} trova un ombrello al negozio di oggetti smarriti.", "L'ombrello è già stato reclamato.",
+      "{a} rifugi {b}. I vestiti bagnati hanno ancora bisogno di tè.", "Senza ombrello: {a} e {b} si bagnano entrambi.", "{a} presta l'ombrello a {b}.",
+      "{a} non ha ombrello da prestare.", "Una tazza di tè lascia {a} secchi.", "{a} e {b} diventano amici in panchina.", "I vestiti bagnati rendono questo difficile. Prendi il tè prima.",
+      "La colpa è ancora tra loro. Nessuna conversazione ancora.", "{a} dice a {b} la verità e il piano di riparazione.", "{a} accusa {b}; la loro amicizia si rompe.",
+      "{a} scopre la verità sul vento e sul piano di riparazione.", "{a} si scusa con {b}; questa direzione di colpa è chiara.", "{a} non ha incolpato {b}; non c'è nulla di cui scusarsi.",
+      "{a} non conosce ancora la verità. Le scuse si fermano.", "Riparano la lanterna. {a} la prende.", "Devono prima essere amici senza colpe tra di loro.",
+      "Almeno uno deve imparare il piano di riparazione dall'archivio.", "L'unica lanterna è già riparata.", "{a} passa la lanterna a {b}.", "{a} non ha lanterna da passare.",
+      "{a} e {b} illuminano insieme la festa.", "Uno di loro deve tenere la lanterna riparata."
+    ],
+    "goals": [
+      "{a} ha ospitato {b}", "{a} è stato piovuto su", "{a} estremità asciutte", "{a} rivendica l'ombrello perduto", "{a} termina con l'ombrello", "{a} e {b} finiscono come amici",
+      "{a} estremità bagnate", "{a} e {b} si sono incontrati in panchina", "{a} ancora incolpa {b}", "{a} e {b} terminano separatamente", "{a} ha chiesto scusa con successo a {b}",
+      "{a} visita personalmente l'archivio", "{a} ha detto a {b} la verità", "Nessuna colpa rimane alla fine", "{a} riparazioni e prima tiene la lanterna",
+      "{a} e {b} illuminano la festa finale", "{a} termina con la lanterna", "{a} ha passato la lanterna a {b}", "Tutti e tre finiscono come amici comuni"
+    ]
+  }
 };
 const dictionaries={};
 for(const [lang,d] of Object.entries(data)){

@@ -65,10 +65,55 @@
       'Toque na seta para combinar símbolos','Troque antes que a locomotiva passe','As duas estações com o mesmo símbolo valem','Acerte {n} para passar','Estação errada. Veja a locomotiva','Acerte tudo em até {n} trocas',
       'Toque na seta amarela para mudar de via antes que a locomotiva passe.','Os trens vêm na ordem abaixo. O dourado mostra a rota. Diminua a velocidade quando quiser.','Com {n} acertos você ganha uma estrela. Sem erros, ganha duas. Sem erros e com até {par} trocas, ganha três.',
       'Escolher turno','{n} estrelas','flor','gota','estrela','folha'
+    ],
+    "vi": [
+      "Gác ghi thị trấn", "Lịch trình", "Cách chơi", "Tạm dừng", "Đóng", "Thay đổi tốc độ", "Đi thôi", "Tiếp tục", "Thử lại", "Tàu tiếp theo", "Thử lại", "Đường đi hoàn hảo!",
+      "Shift hoàn tất", "Một vòng nữa?", "Mọi đường mở!", "Đã giao năm {n}/{total}", "Chuyển đổi {n}/{par}", "Thứ tự tàu", "Chuyển từ {n} sang {station}",
+      "Nhấn mũi tên để kết hợp các ký hiệu", "Đổi trước khi động cơ đến", "Hoặc là kết hợp dừng lại", "Đưa {n} cho người đi qua", "Đi sai chỗ. Coi chừng động cơ",
+      "Trùng khớp tất cả trong {n} bộ chuyển đổi hoặc ít hơn", "Nhấn vào mũi tên vàng để chuyển đường trước khi động cơ đến.", "Các chuyến tàu đến theo thứ tự được thể hiện dưới đây. Vàng đánh dấu đường đi. Chậm lại đi.",
+      "Đưa {n} cho một ngôi sao. Chọn tất cả cho hai, hoặc chọn tất cả trong tối đa {par} phím cho ba.", "Chọn một ca", "{n} ngôi sao", "hoa", "rơi", "sao",
+      "lá"
+    ],
+    "tr": [
+      "Tren makasları", "Takvim", "Nasıl oynanır", "Duraklat", "Kapat", "Hız değiştir", "Git", "Devam et", "Tekrar dene", "Bir sonraki tren", "Tekrar dene", "Mükemmel yol!",
+      "Değişim tamamlandı", "Bir daha mı?", "Tüm hatlar açık!", "{n}/{total}'te teslim edildi", "{n}/{par}'i değiştir", "Trenin düzeni", "{n}'den {station}'e geçiş",
+      "Semboller eşleştirmek için ok'a dokun", "Motor gelmeden önce değiştir", "Ya eşleşen durma işe yarar", "{n}'yi gönderin", "Yanlış durakta. Motora dikkat et",
+      "{n} veya daha az anahtarla bütün eşleşenleri bul", "Motor ona ulaşmadan önce, istasyonları değiştirmek için sarı bir ok tuşuna basın.", "Trenler aşağıda gösterildiği gibi sırayla gelir. Altın yol gösteriyor. Yavaşla.",
+      "Bir yıldız için {n}'yi teslim et. İki için bütün eşleyicileri, ya da üç için en fazla {par} anahtar için tüm eşleyicileri.", "Bir vardiya seçin",
+      "{n} yıldız", "çiçek", "bırak", "yıldız", "yaprak"
+    ],
+    "id": [
+      "Wesel Kota", "Jadwal", "Cara bermain", "Jeda", "Tutup", "Ubah kecepatan", "Keluar", "Lanjutkan", "Coba lagi", "Kereta berikutnya", "Coba lagi", "Rute yang sempurna!",
+      "Shift selesai", "Satu lagi?", "Semua jalur terbuka!", "Diberikan {n}/{total}", "Dial {n}/{par}", "Perintah kereta", "Ganti {n} menjadi {station}", "Tekan panah untuk cocokkan simbol",
+      "Switch sebelum mesin tiba", "Apakah cocok menghentikan kerja", "Berikan {n} untuk lulus", "Salah berhenti. Perhatikan mesinnya", "Sesuai semua dalam {n} switch atau kurang",
+      "Tekan panah kuning untuk mengganti jalur sebelum mesin mencapainya.", "Kereta datang dalam urutan yang ditunjukkan di bawah ini. Emas menandai rute. Perlahan-lahan kapanpun.",
+      "Berikan {n} untuk satu bintang. Match semua untuk dua, atau match semua dalam paling banyak {par} switch untuk tiga.", "Pilih shift", "{n} bintang",
+      "bunga", "jatuh", "bintang", "daun"
+    ],
+    "zh-TW": [
+      "小鎮道岔", "班次表", "怎麼玩", "暫停", "關閉", "切換車速", "發車", "繼續", "重試", "下一班", "再試一次", "完美排程！", "順利收班", "再來一趟吧", "全線通車！", "送達 {n}/{total}", "撥岔 {n}/{par}", "來車順序", "道岔 {n}，通往{station}",
+      "點黃箭頭，送到同圖案車站", "車頭到達黃箭頭前撥岔", "同圖案的車站任選其一", "送對 {n} 輛就過關", "進錯站了，注意車頭方向", "全送對，撥岔不超過 {n} 次", "點黃箭頭改變路線。車頭經過道岔時鎖定方向。", "按下方順序來車。金色軌跡顯示當前路線，可隨時調慢車速。", "送對 {n} 輛得一星。全對得兩星，全對且撥岔最多 {par} 次得三星。",
+      "選班次", "{n} 星", "花朵", "水滴", "星星", "葉子"
+    ],
+    "ru": [
+      "Стрелки городка", "Расписание", "Как играть", "Пауза", "Закрыть", "Изменение скорости", "Отъезд", "Продолжить", "Ещё раз", "Следующий поезд", "Ещё раз",
+      "Идеальное маршрутизация!", "Смена завершена", "Еще один пробег?", "Все линии открыты!", "Поставлено {n}/{total}", "Коммутаторы {n}/{par}", "Поездный порядок",
+      "Переключить с {n} на {station}", "Нажмите на стрелку, чтобы соответствовать символы", "Переключатель перед прибытием двигателя", "Либо соответствующие работы остановка",
+      "Доставьте {n}, чтобы пройти", "Неправильная остановка. Смотрите на двигатель", "Соответствие всех в {n} коммутаторах или меньше", "Нажмите желтую стрелку, чтобы переключить треки, прежде чем двигатель достигает его.",
+      "Поезда следуют в порядке, указанном ниже. Золото отмечает маршрут. Замедли в любое время.", "Доставьте {n} за одну звезду. Согласовать все для двух или сопоставить все в максимуме {par} переключателей для трех.",
+      "Выберите смену", "Звёзды созвездия {n}", "цветок", "капля", "звезда", "лист"
+    ],
+    "it": [
+      "Scambi in città", "Orari", "Come si gioca", "Pausa", "Chiudi", "Cambiare la velocità", "Partenza", "Riprendi", "Riprova", "Il prossimo treno", "Riprova",
+      "Perfetto il routing!", "Shift completato", "Un'altra corsa?", "Tutte le linee aperte!", "Consegnato nel {n}/{total}", "Interruttori di corrente {n}/{par}",
+      "Ordine del treno", "Passare da {n} a {station}", "Toccare la freccia per abbinare i simboli", "Interruttore prima che arrivi il motore", "Sia la corrispondenza di arresto funziona",
+      "Consegna {n} per passare", "Fermata sbagliata. Guarda il motore", "Corrispondenza di tutti in {n} switch o meno", "Toccare una freccia gialla per cambiare binari prima che il motore lo raggiunga.",
+      "I treni arrivano nell'ordine indicato di seguito. L’oro segna il percorso. Rallenta in qualsiasi momento.", "Consegna {n} per una stella. Abbina tutto per due, o abbina tutto in un massimo di {par} switch per tre.",
+      "Scegli un turno", "{n} stelle", "fiore", "goccia", "stella", "foglia"
     ]
   };
   for(const lang in text)text[lang]=Object.fromEntries(keys.map((k,i)=>[k,text[lang][i]]));
-  const mix={'zh-CN':'本班换序',en:'Remix shift',ja:'順番を変える',ko:'순서 섞기',fr:'Mélanger',de:'Neu mischen',es:'Mezclar', 'pt-BR':'Misturar'};
+  const mix={'zh-CN':'本班换序',en:'Remix shift',ja:'順番を変える',ko:'순서 섞기',fr:'Mélanger',de:'Neu mischen',es:'Mezclar', 'pt-BR':'Misturar', "vi": "Chuyển đổi Remix", "tr": "Remix değişimi", "id": "Penggantian kelas", "zh-TW": "本班換序", "ru": "Ремикс-схема", "it": "Aggiungi alla lista"};
   for(const lang in text)text[lang].mix=mix[lang];
   BooplandI18n.register('switchyard',text);
 }

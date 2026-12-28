@@ -117,7 +117,7 @@ let succeeded=false;
     for(const [w,h] of [[320,568],[568,320]]){await resize(w,h);for(let u=0;u<3;u++){await click('#next-unit');const r=await bounds();assert(r.inspectorOverflow<=2,lang+' '+w+'x'+h+' unit panel overflow '+r.inspectorOverflow);assert(r.scrollWidth<=w+1&&r.scrollHeight<=h+1);}}
     await click('#wait-unit');for(const [w,h] of [[320,568],[568,320]]){await resize(w,h);const r=await bounds();assert(r.inspectorOverflow<=2,lang+' '+w+'x'+h+' resting unit overflow '+r.inspectorOverflow);}
   }
-  report.checks.push('72 city layout checks plus 64 unit/resting panels: 8 languages, 9 viewports, no document/inspector scroll');
+  report.checks.push('72 city layout checks plus 64 unit/resting panels: 14 languages, 9 viewports, no document/inspector scroll');
   await resize(1280,720);await navigate('zh-CN');await start(20261201);await screen('desktop-1280x720.png');report.screenshots.push('desktop-1280x720.png');
   const policyStart=await snapshot();
   await click('#agenda');await click('.agenda-list button');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].research);await click('#dialog-close');
@@ -137,7 +137,7 @@ let succeeded=false;
     }
   }
   await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));await resize(1280,720);
-  report.checks.push('Policy tradeoffs, once-per-turn lock, exact undo, actionable agenda and 32 small-screen policy/agenda dialogs across all 8 languages');
+  report.checks.push('Policy tradeoffs, once-per-turn lock, exact undo, actionable agenda and 32 small-screen policy/agenda dialogs across all 14 languages');
   await click('#research');await click('#tech-agriculture');assert.equal((await snapshot()).players[0].research,'agriculture');
   await tile(E.idx(2,4));await click('#city-production');
   await evaluate(async()=>{await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));});
@@ -167,7 +167,7 @@ let succeeded=false;
   await resize(390,844);await click('#project-scout',true);assert.equal((await snapshot()).cities[0].project,'scout');
   await click('#city-production',true);assert(await evaluate(()=>document.querySelector('#project-scout').getAttribute('aria-pressed')==='true'));
   await click('#dialog-close',true);await resize(1280,720);
-  report.checks.push('Production cards: 8 languages and 5 sizes, disabled requirements, touch selection and queue highlight');
+  report.checks.push('Production cards: 14 languages and 5 sizes, disabled requirements, touch selection and queue highlight');
   const before=await snapshot();await tile(E.idx(3,4));await tile(E.idx(4,4));assert.equal((await snapshot()).units[0].tile,E.idx(4,4));await click('#undo');assert.deepEqual(await snapshot(),before);
   await tile(E.idx(3,4));await call('Runtime.evaluate',{expression:'document.querySelector("#map").focus()'});await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});assert.equal((await snapshot()).units[0].tile,E.idx(4,4));
   await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'AI round ended');assert(await evaluate(()=>document.querySelector('#undo').disabled));const resume=await snapshot();

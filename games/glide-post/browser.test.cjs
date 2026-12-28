@@ -45,13 +45,13 @@ async function main(){
   result.checks.push('Last level completed via real keyboard input (three couriers, 18 moves)');
   await choose(28);
   const sizes=[[320,568],[375,667],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
    await c.val(l=>BooplandI18n.setLanguage(l),lang);const prev=(await save()).state;
    for(const [w,h] of sizes){await c.size(w,h);await layout(lang);}
    await c.size(320,568);await c.click('#hint');await sleep(80);assert.ok(!/^glide\./.test(await c.val('document.querySelector("#status").textContent')));await c.click('#help');assert.ok((await c.val('document.querySelector("#dialog-body").innerText')).length>200);await c.click('#close');await c.click('#journey');assert.equal(await c.val('document.querySelectorAll("[data-level]").length'),48);await c.click('#close');assert.deepEqual((await save()).state.positions,prev.positions);assert.ok((await c.val('document.querySelector(".back").href')).includes('lang='+lang));
   }
   await c.size(568,320);await c.val(()=>BooplandI18n.setLanguage('de'));await shot('short-landscape-de');await c.size(320,568);await shot('small-phone-de');
-  result.checks.push('8 languages × 9 viewports; live language changes preserve state; translated hints/help/menu and return links');
+  result.checks.push('14 languages × 9 viewports; live language changes preserve state; translated hints/help/menu and return links');
   await c.size(1280,720);await c.click('#journey');await c.click('#daily');const daily=(await save()).state,dl=E.generate(Number(daily.id.slice(2)),6,2,9,12);assert.deepEqual(daily.positions,dl.start);let route=E.search(dl).route;
   for(const m of route){await c.key(String(m.who+1),'Digit'+(m.who+1));await c.key(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][m.dir],['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][m.dir]);}
   await sleep(300);assert.ok((await save()).records[daily.id]);await c.click('#view-board');await c.click('#journey');await c.click('#random');const random=(await save()).state;assert.equal(random.id[0],'r');await c.nav(url+'?lang=en');assert.deepEqual((await save()).state,random);

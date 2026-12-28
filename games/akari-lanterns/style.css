@@ -1,11 +1,11 @@
 @font-face {
   font-family: Huiwen;
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=1a3c93525e0c") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: Huiwen;
-  src: url("../../assets/fonts/huiwen-lobby-introductions.woff2") format("woff2");
+  src: url("huiwen-introductions.woff2?v=008888c366bc") format("woff2");
   unicode-range: U+65B9;
   font-display: swap;
 }

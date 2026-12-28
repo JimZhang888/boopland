@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Badminton na ponta dos dedos",
       "description": "Mande o rival para o fundo e surpreenda com um drop ou smash."
+    },
+    "vi": {
+      "title": "Cầu lông một chạm",
+      "description": "Đẩy đối thủ của bạn trở lại với một khoảng trống, ném nó ngắn hoặc nhảy để đánh bại."
+    },
+    "tr": {
+      "title": "Parmak badmintonu",
+      "description": "Rakiplerinizi temiz bir vuruşla geri it, kısa bir vuruşla düşürün ya da bir vuruş için atlayın."
+    },
+    "id": {
+      "title": "Bulu Tangkis Mini",
+      "description": "Tolak lawanmu kembali dengan jelas, jatuhkan pendek atau lompat untuk menghancurkan."
+    },
+    "zh-TW": {
+      "title": "指尖羽毛球",
+      "description": "高遠球調開對手，網前輕吊，抓住高點扣殺。"
+    },
+    "ru": {
+      "title": "Мини-бадминтон",
+      "description": "Оттолкните вашего соперника назад с ясным, падение его коротким или прыгать для разбивания."
+    },
+    "it": {
+      "title": "Badminton in punta di dita",
+      "description": "Spingi indietro il tuo avversario con un clear, lascialo cadere o salta per uno smash."
     }
   }
 }

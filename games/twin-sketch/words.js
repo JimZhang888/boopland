@@ -24,7 +24,28 @@ const lines = {
  'Panadería|Marinero|Zanahorias|Día de nieve|Ramen|Acampada|Arrecife|En globo|Estanque|Tren|Correos|Lanas|Correo aéreo|Estrellas|Pícnic|Baño de espuma|Taller|En la Luna'],
  'pt-BR': [
  'Jogo das diferenças|Álbum|Ampliar|Dica|Jogar de novo|Próxima|Fechar|Primeira cena|Segunda cena|Toque nas {n} diferenças em qualquer cena|Olhe dentro do círculo pontilhado|Olhe bem aqui|Arraste para mover as duas cenas|Falta encontrar: {n}|Aqui é igual|Você encontrou tudo!|★ Sem erros!|Álbum completo!|★ Encontre tudo sem dicas nem erros para ganhar uma estrela dourada.|Toque no mesmo ponto na outra imagem|Marque uma diferença nas duas imagens',
- 'Padaria|Marinheiro|Cenouras|Dia de neve|Lámen|Acampamento|Recife|Balão|Lagoa|Trenzinho|Correio|Novelos|Correio aéreo|Estrelas|Piquenique|Banho|Ateliê|Na Lua']
+ 'Padaria|Marinheiro|Cenouras|Dia de neve|Lámen|Acampamento|Recife|Balão|Lagoa|Trenzinho|Correio|Novelos|Correio aéreo|Estrelas|Piquenique|Banho|Ateliê|Na Lua'],
+ "vi": [
+    "Tìm điểm khác|Bộ sưu tập|Phóng to|Gợi ý|Đổi bộ|Tiếp|Đóng|Bức ảnh đầu tiên|Bức ảnh thứ hai|Nhấn vào {n} sự khác biệt trong bất kỳ hình ảnh nào|Nhìn vào trong vòng tay bị vỡ|Nhìn gần đây một chút|Kéo để di chuyển cả hai hình ảnh|Còn {n}|Tôi cũng vậy! Thử chỗ khác đi|Tìm được hết rồi!|★ Vòng hoàn hảo!|Album hoàn tất!|★ Tìm thấy tất cả chúng mà không có gợi ý hoặc lỗi để kiếm được một ngôi sao vàng.|Nhấn vào cùng một điểm trong bức ảnh khác|So sánh và nhấn vào sự khác biệt giữa hai",
+    "Bánh mì|Thủy thủ nhỏ|Cà rốt|Ngày tuyết rơi|Thanh Ramen|Lửa trại|Rạn san hô|Đi khí cầu|Hồng Kông|Tàu điện ngầm địa phương|Thư rừng|Cửa hàng sợi tơ|Hàng không|Ngắm sao|Ăn trưa|Đến giờ tắm rồi|Phòng vẽ|Đi bộ trên mặt trăng"
+  ],
+ "tr": [
+    "Farkları bul|Albüm|Yakınlaştır|İpucu|Karıştır|İleri|Kapat|İlk resim|İkinci resim|Her iki resimde de {n} farklılığı bul|Yüzüklerin içine bak|Biraz daha yakından bak|Her iki resimde de hareket etmek için çek|{n} kalıyor|Ben de öyle! Başka bir yere git|Hepsini buldum!|Mükemmel tur!|Albüm tamamlandı!|★ Altın yıldız kazanmak için ipuçları veya hatalar olmadan hepsini bul.|Diğer resimdeki aynı noktaya dokun|Karşılaştır ve ikisinin arasındaki farkı bul",
+    "Fırıncı|Küçük denizci|Havuç|Karlı bir gün|Evet, evet|Kamp ateşi|Mercan Resifi|Balon yolculuğu|Lily göl|Yerel tren|Orman posta|İpek dükkanı|Hava posta|Yıldızları izle|Piknik|Banyo zamanı|Sanat stüdyosu|Ay yürüyüşü"
+  ],
+ "id": [
+    "Cari Perbedaan|Album|Perbesar|Tips|Acak lagi|Lanjut|Tutup|Gambar pertama|Gambar kedua|Tekan {n} perbedaan di salah satu gambar|Lihat di dalam cincin yang terpotong|Lihat lebih dekat di sini|Seret untuk memindahkan kedua gambar|{n} tersisa|Sama di sini! Coba tempat lain|Temukan mereka semua!|Ya, benar.|Album selesai!|★ Temukan mereka semua tanpa petunjuk atau kesalahan untuk mendapatkan bintang emas.|Tekan titik yang sama di gambar lain|Bandingkan dan tap perbedaan di keduanya",
+    "Bakery|Pelaut kecil|Lobak|Hari salju|Rumah makan|Api Kamp|Terumbu karang|Perjalanan balon|Holetown|Kereta lokal|Pos hutan|Toko Yarn|Surat udara|Melihat bintang|Piknik|Waktu mandi|Studio seni|Moonwalk"
+  ],
+ "zh-TW": ["畫裡找不同|畫冊|放大|提示|再玩一次|下一幅|關閉|第一幅畫|第二幅畫|點出兩幅畫裡的 {n} 處不同|看看虛線圈裡|再仔細看看這裡|拖曳畫面，兩幅一起移動|還剩 {n} 處|這裡一樣，再找找|全部找到了！|★ 一次不差！|畫冊集齊了！|★ 不用提示、沒有點錯，就能收集金星。|請在另一幅畫點同一處|對照找一處，兩幅都點一下","麵包店|小水手|蘿蔔園|雪中禮物|拉麵屋|林間露營|珊瑚海|乘風去|荷塘|小火車|森林郵局|毛線鋪|空中信使|觀星夜|野餐|泡泡浴|小畫室|月球漫步"],
+ "ru": [
+    "Найди отличия|Альбом|Увеличить|Совет|Новый набор|Далее|Закрыть|Первая картина|Вторая картина|Нажмите {n} различия в любом изображении|Посмотри внутрь пропущенного кольца|Посмотрите немного ближе|Перетащите, чтобы переместить обе картинки|{n} оставшихся|И здесь тоже! Попробуйте другое место|Нашел их всех!|★ Идеальный круг!|Альбом готов!|★ Найти их всех без подсказок или ошибок, чтобы заработать золотую звезду.|Нажмите на то же место в другой картине|Сравнить и нажмите разницу в обоих",
+    "Пекарня|Морячок|Морковь|Снежный день|Рамэн-бар|Лагерный костёр|Коралловый риф|Полёт на воздушном шаре|Лилия пруд|Местный поезд|Лесная должность|Магазин пряжи|Авиапочта|Звёздные смотры|Пикник|Время ванны|Художественная студия|Лунная ходьба"
+  ],
+ "it": [
+    "Trova le differenze|Album|Ingrandisci|Aiuto|Cambia set|Avanti|Chiudi|La prima foto|Seconda foto|Toccare le {n} differenze in entrambe le immagini|Guarda dentro l'anello tratteggiato|Guarda un po' più da vicino qui|Trascinare per spostare entrambe le immagini|{n} a sinistra|Anche qui! Prova un altro posto|Li ho trovati tutti!|★ perfetto round!|Album completo!|★ Trova tutti senza suggerimenti o errori per guadagnare una stella d'oro.|Toccare lo stesso punto nell'altra immagine|Confronta e toccare una differenza in entrambi",
+    "Il panificio|Piccolo marinaio|Carote|Giornata di neve|Il Ramen bar|Fuoco da campo|Barriera corallina|Giro in mongolfiera|Laghi di fiume|Treno locale|Posta forestale|Negozio di filati|Posta aerea|Notte delle stelle|Picnic|Tempo di bagno|Studio d'arte|Passeggiata sulla Luna"
+  ]
 };
 const messages={};
 for(const [lang,[words,names]] of Object.entries(lines)){

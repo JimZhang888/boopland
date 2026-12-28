@@ -71,6 +71,40 @@
       'Sua primeira pulseira aparecerá aqui quando você a fechar.|Toque em uma das suas últimas {n} pulseiras para vê-la.|Guardada no porta-joias|Só nesta sessão',
       'Pôr do sol|Luar|Oceano|Menta|Glicínia|Âmbar',
       'Estrela-do-mar|Concha|Gota|Flor|Lua crescente|Coração'
+    ],
+    "vi": [
+      "Xâu vòng ngọc trai|Hộp trang sức|Đóng|Trước|Tiếp|Tắt âm|Bật âm|Hoàn tác|Đóng|Sơ đồ mới|Giới hạn|Quay lại làm việc đi", "Chọn vỏ|Cọ sạch cát đi|Đan ngọc trai|Chọn một cái|Tất cả đều bị kẹt!|Băng tay của tôi",
+      "Nhấn vào vỏ để mở nó.|Đánh cát đi để tìm một ngọc hoa.|Đưa hoặc nhấn vào ngọc trai theo bất kỳ thứ tự nào.|Kéo để trao đổi ngọc trai. Chọn một cái và buộc nó lại.|Đưa vòng tay quay để thấy nó lấp lánh.|Kéo để xoay vòng tay.|Nhấn vào ngọc trai cuối cùng để hoàn thành sợi dây.",
+      "Băng tay đầu tiên của anh sẽ xuất hiện ở đây khi anh thắt nó lại.|Nhấn để xem bất kỳ {n} vòng tay cuối cùng của bạn.|Giữ trong hộp trang sức của anh|Chỉ phiên này",
+      "Mặt trời lặn|Ánh trăng|Đại dương|Hồng|Cá hồi|Đào Hồng", "Đại dương|Cá chép|Giọt sương|Hoa hồng|Hạng|Tình yêu"
+    ],
+    "tr": [
+      "İnci bileklik|Mücevher kutusu|Kapat|Önceki|İleri|Sesi kapat|Sesi aç|Geri al|Kapat|Yeni Shell|Kısıtlama|İşe dön", "Bir kabuk seç|Kumları temizle|İncileri bağla|Bir büyü seç|Hepsi kapalı!|Bilekliğim",
+      "Açmak için kabuk üzerinde yukarı kaydırın.|Çiçek incisini bulmak için kumları sil.|İncileri herhangi bir sırayla kaydır veya dokun.|İncileri değiştirmek için çek. Bir büyü seç ve kapağı bağla.|Bilezik döndükçe parlıyor.|Bilezik dönmek için çek.|İpliği tamamlamak için son inciyi vur.",
+      "İlk bileziğini taktığında burada görünecek.|Son {n} bileziğinizin herhangi birini görmek için dokun.|Mücevher kutusunda saklı|Bu oturumda", "Günbatımı|Ay ışığı|Okyanus|Zeytin mavisi|Moğollar|Fuji-Yama",
+      "Deniz yıldızı|Kabuk|Buz damlası|Çiçek ağacı|Yarımküre|Kalp"
+    ],
+    "id": [
+      "Gelang Mutiara|Kotak perhiasan|Tutup|Kembali|Lanjut|Matikan suara|Aktifkan suara|Urung|Pegang|Shell Baru|Batasan|Kembali bekerja", "Pilih shell|Bersihkan pasirnya|Membungkus mutiara|Pilihlah sebuah charm|Semuanya terkunci!|Bracelet saya",
+      "Seret ke atas pada shell untuk membukanya.|Gosok pasir untuk menemukan mutiara bunga.|Seret atau ketuk mutiara dalam urutan apapun.|Seret untuk menukar mutiara. Pilih sebuah charm dan pasang klipnya.|Berikan gelang putaran untuk melihatnya berkilau.|Seret untuk memutar gelangmu.|Tekan mutiara terakhir untuk menyelesaikan untaian.",
+      "Bracelet pertamamu akan muncul di sini setelah kau menyesuaikannya.|Tekan untuk melihat {n} gelang terakhirmu.|Di simpan di kotak perhiasanmu|Hanya sesi ini",
+      "Matahari Terbenam|Moonlight|Lautan|Mint|Kerang ungu|Fu Yun", "Bintang laut|Terumbu karang|Tetesan Debu|Pohon|Bulan sabit|Cinta"
+    ],
+    "zh-TW": [
+      "開蚌串手鍊|首飾盒|關閉|上一頁|下一頁|關閉音效|開啟音效|退一顆|扣好手鍊|再開一隻|重新串|回到工坊", "挑一隻貝殼|拂去細沙|串起珍珠|配個吊墜|手鍊扣好了|我的手鍊", "按住貝殼，向上推開。|來回輕擦，找找藏在沙裡的花紋珠。|按喜歡的順序劃過珍珠，也可以一顆顆點。|拖曳兩顆珠子換位，選好吊墜再合扣。|輕輕撥動手鍊，看看珍珠的光澤。|用手指轉動手鍊。|還有一顆，輕點它就能串好。",
+      "扣好第一條手鍊，就能在這裡看到它。|輕點欣賞最近的 {n} 條手鍊。|已收進首飾盒|僅本次有效", "晚霞貝|月白貝|海藍貝|薄荷貝|紫藤貝|琥珀貝", "小海星|珊瑚貝|水滴|櫻花|新月|愛心"
+    ],
+    "ru": [
+      "Жемчужный браслет|Ювелирная коробка|Закрыть|Назад|Далее|Выключить звук|Включить звук|Отмена|Пост|Новая оболочка|Перестроение|Возвращение к работе",
+      "Выберите раковину|Сбрось песок|Натянуть жемчужины|Выберите шарм|Все заперты!|Мой браслет", "Проведите пальцем вверх по оболочке, чтобы открыть ее.|Потереть песок, чтобы найти цветок жемчуга.|Перетащить или нажмите жемчужины в любом порядке.|Перетащите, чтобы поменять жемчуга. Выберите шарм и закрепите застежку.|Дайте браслет вращаться, чтобы увидеть его мерцание.|Перетащите, чтобы вращать браслет.|Нажмите на последнюю жемчужину, чтобы завершить нить.",
+      "Ваш первый браслет появится здесь, как только вы застегнете его.|Нажмите, чтобы просмотреть любой из ваших последних {n} браслетов.|Сохранено в вашей ювелирной коробке|Только сейчас",
+      "Закат|Лунный свет|Океан|Мятный|Вистра|Янтарь", "Морская звезда|Гель|Капля росы|Цветок|Полумесяц|Сердце"
+    ],
+    "it": [
+      "Bracciale di perle|Scatola di gioielli|Chiudi|Indietro|Avanti|Disattiva audio|Attiva audio|Annulla|Digiuno|Nuova shell|Restrizione|Torna al lavoro",
+      "Scegli una conchiglia|Spazzola via la sabbia|Infila le perle|Scegli un fascino|Tutti chiusi!|Il mio bracciale", "Scorri verso l'alto sulla shell per aprirla.|Strofina la sabbia per trovare una perla di fiori.|Scorrere o toccare le perle in qualsiasi ordine.|Trascinare per scambiare le perle. Scegli un charm e allaccia la chiusura.|Dare il braccialetto un giro per vederlo scintillare.|Trascina per far girare il braccialetto.|Toccare l'ultima perla per completare il filo.",
+      "Il tuo primo bracciale apparirà qui una volta che lo avrai fissato.|Tocca per visualizzare uno qualsiasi dei tuoi ultimi {n} braccialetti.|Salvato nel tuo portagioie|Solo per questa sessione",
+      "Tramonto|Luce della luna|Blu marino|Menta|Glicine|Ambra", "Stella di mare|Capesante|Goccia di rugiada|Fiore|Curva lunare|Cuore"
     ]
   };
   const discoveries = {
@@ -81,7 +115,13 @@
     fr:'Fleur de jade|Fleur lilas|Fleur de miel|Fleur de nuit|Fleur de pêcher|Fleur de mer',
     de:'Jadeblüte|Fliederblüte|Honigblüte|Nachtblüte|Pfirsichblüte|Meeresblüte',
     es:'Flor de jade|Flor lila|Flor de miel|Flor nocturna|Flor de durazno|Flor de mar',
-    'pt-BR':'Flor de jade|Flor lilás|Flor de mel|Flor da noite|Flor de pêssego|Flor do mar'
+    'pt-BR':'Flor de jade|Flor lilás|Flor de mel|Flor da noite|Flor de pêssego|Flor do mar',
+    "vi": "Hoa hồng|Hoa lilac|Hoa mật ong|Hoa nửa đêm|Hoa đào|Hoa biển",
+    "tr": "Mavi porselen|Evet, evet|Bal çiçekleri|Gece yarısı çiçekleri|Şeftali çiçekleri|Deniz çiçekleri",
+    "id": "Manik-manik|Bunga lilac|Bunga madu|Star Night Flower|Bunga peach|Bunga pasang surut",
+    "zh-TW": "青瓷花珠|丁香花珠|金蜜花珠|星夜花珠|桃花珠|潮汐花珠",
+    "ru": "Нефритовый цветок|Лиловый цветок|Медоносная роза|Полночь цветения|Цветок персика|Морской цветок",
+    "it": "Fiore di giada|Fiore di lilla|Miele in fiore|Fioritura di mezzanotte|Fiore di pesca|Fiore di mare"
   };
   keys.push('rare3','rare4','rare5','rare6','rare7','rare8');
   const entries=Object.entries(words).map(([locale,groups])=>{

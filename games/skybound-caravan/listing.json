@@ -13,6 +13,12 @@
     "fr": {"title": "La Caravane des îles", "description": "Tracez votre route, échangez et agencez votre aéronef. Chaque module façonne vos cartes pour traverser trois ciels."},
     "de": {"title": "Karawane der Himmelsinseln", "description": "Plane Routen, handle mit Fracht und baue dein Luftschiff um. Module formen dein Kartendeck auf der Reise durch drei Himmel."},
     "es": {"title": "Caravana entre islas", "description": "Traza rutas, comercia y equipa tu aeronave. Cada módulo forma tu mazo para superar tres cielos y flotas de tormenta."},
-    "pt-BR": {"title": "Caravana das ilhas", "description": "Trace rotas, negocie e equipe sua aeronave. Cada módulo forma seu baralho para atravessar três céus e frotas da tempestade."}
+    "pt-BR": {"title": "Caravana das ilhas", "description": "Trace rotas, negocie e equipe sua aeronave. Cada módulo forma seu baralho para atravessar três céus e frotas da tempestade."},
+    "vi": {"title":"Đoàn buôn trên mây","description":"Bản đồ ba bầu trời, giao dịch hàng hóa và trang bị cho con tàu. Mỗi module tạo nên sàn tàu cho các cuộc đối đầu chiến thuật."},
+    "tr": {"title":"Gök kervanı","description":"Üç gökyüzünü haritalandır, yük ticareti yap ve hava gemisini hazırla. Her modül taktik filo karşılaşmaları için güvertenizi şekillendirir."},
+    "id": {"title":"Kafilah Awan","description":"Peta tiga langit, perdagangan kargo dan sesuai kapal udara Anda. Setiap modul membentuk dek Anda untuk pertemuan armada taktis."},
+    "zh-TW": {"title":"浮島商旅","description":"在浮島之間規劃航線、交易貨物、拼裝貨艙，用模組組成卡牌，挑戰三幕天空與風暴艦隊。"},
+    "ru": {"title":"Небесный караван","description":"Диаграмма три небеса, торговля груза и подходит для вашего дирижабля. Каждый модуль формирует вашу палубу для тактических встреч флота."},
+    "it": {"title":"Carovana del cielo","description":"Mappa tre cieli, scambia carichi e monta la tua dirigenza. Ogni modulo modella il tuo ponte per gli incontri tattici della flotta."}
   }
 }

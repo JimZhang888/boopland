@@ -31,6 +31,30 @@
     "pt-BR": {
       "title": "Brigada da mata",
       "description": "Observe o vento e envie o caminhão ou o avião para proteger as casas e os cervos."
+    },
+    "vi": {
+      "title": "Đội cứu hỏa rừng",
+      "description": "Đọc gió, gửi xe cứu hỏa hay gọi một giọt nước để bảo vệ nhà cửa và hươu."
+    },
+    "tr": {
+      "title": "Orman itfaiyesi",
+      "description": "Rüzgarı oku, itfaiye aracını gönder veya evleri ve geyikleri korumak için bir damla su çağır."
+    },
+    "id": {
+      "title": "Pemadam Hutan",
+      "description": "Baca angin, kirimkan mobil pemadam kebakaran atau panggillah air untuk melindungi rumah dan rusa."
+    },
+    "zh-TW": {
+      "title": "山林消防隊",
+      "description": "順著風向預判火勢，派消防車和飛機灑水，守住村舍和小鹿。"
+    },
+    "ru": {
+      "title": "Лесные пожарные",
+      "description": "Читайте ветер, отправьте пожарную машину или вызовите каплю воды, чтобы защитить дома и оленей."
+    },
+    "it": {
+      "title": "Pompieri del bosco",
+      "description": "Leggi il vento, invia un camion dei pompieri o chiama una goccia d'acqua per proteggere case e cervi."
     }
   },
   "title": "山林消防队",

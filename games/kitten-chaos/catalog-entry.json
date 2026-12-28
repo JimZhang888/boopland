@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Gatinho levado",
       "description": "Pule nas prateleiras e derrube tudo em sequência antes que voltem para casa."
+    },
+    "vi": {
+      "title": "Mèo quậy phá",
+      "description": "Nhảy lên kệ và bắt đầu phản ứng chuỗi. Đánh đổ nó trước khi chúng về nhà!"
+    },
+    "tr": {
+      "title": "Yaramaz kediler",
+      "description": "Raflara atla ve zincirleme bir reaksiyon başlat. Eve gelmeden önce her şeyi yık!"
+    },
+    "id": {
+      "title": "Kucing Berulah",
+      "description": "Lompat ke rak dan mulai reaksi berantai. Bunuh semuanya sebelum mereka pulang!"
+    },
+    "zh-TW": {
+      "title": "貓咪拆家",
+      "description": "躍上桌面，揮爪撞出連鎖，在主人回來前把東西全推下去。"
+    },
+    "ru": {
+      "title": "Кошачий погром",
+      "description": "Прыжок на полках и начать цепную реакцию. Всё разрушить, прежде чем они придут домой!"
+    },
+    "it": {
+      "title": "Gatti scatenati",
+      "description": "Salta sugli scaffali e inizia una reazione a catena. Abbattere tutto prima che arrivino a casa!"
     }
   }
 }

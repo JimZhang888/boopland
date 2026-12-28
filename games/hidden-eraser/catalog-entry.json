@@ -12,6 +12,12 @@
     "fr": { "title": "La gomme disparue", "description": "Gommez la serviette pour débusquer le chaton. Un coup de gomme change tout dans ces 24 énigmes illustrées." },
     "de": { "title": "Der verschwundene Radierer", "description": "Radiere das Handtuch weg und finde das Kätzchen. In 24 gezeichneten Rätseln ändert ein Strich die Geschichte." },
     "es": { "title": "La goma perdida", "description": "Borra la toalla y encuentra al gatito. Un trazo cambia la historia en 24 acertijos ilustrados." },
-    "pt-BR": { "title": "A borracha perdida", "description": "Apague a toalha e encontre o gatinho. Um traço muda a história em 24 enigmas ilustrados." }
+    "pt-BR": { "title": "A borracha perdida", "description": "Apague a toalha e encontre o gatinho. Um traço muda a história em 24 enigmas ilustrados." },
+    "vi": {"title":"Cục tẩy biến mất","description":"Chỉ cần một vài cú chạm cẩn thận là có thể thay đổi câu chuyện trong 24 câu đố được minh họa."},
+    "tr": {"title":"Kaybolan silgi","description":"Kedi bulmak için havluyu sil, birkaç dikkatli vuruşla 24 resimli bulmacanın hikayesini değiştir."},
+    "id": {"title":"Penghapus Ajaib","description":"Gosokkan handuk untuk menemukan kucing. beberapa gerakan hati-hati mengubah cerita dalam 24 teka-teki yang diilustrasikan."},
+    "zh-TW": {"title":"消失的橡皮擦","description":"擦開衣籃裡的毛巾，找出偷懶的小貓。24 幅手繪謎題，看看哪一筆能讓故事反轉。"},
+    "ru": {"title":"Исчезающий ластик","description":"Потерьте полотенце, чтобы найти котенка. Несколько осторожных ударов изменить историю в 24 иллюстрированных головоломок."},
+    "it": {"title":"Gomma che svanisce","description":"Strofina un asciugamano per trovare un gattino e con pochi colpi cambia la storia in 24 puzzle illustrati."}
   }
 }

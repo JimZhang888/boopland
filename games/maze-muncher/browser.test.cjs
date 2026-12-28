@@ -63,7 +63,7 @@ let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages
     await reload();const restored=await state();check(restored.remaining===moved.remaining&&restored.lives===moved.lives,'reload retains current beans and lives');
     check(await evaluate('!document.getElementById("overlay").hidden'),'reload requires explicit resume');
     const viewports=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
-    const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+    const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
     for(const lang of languages){
       await evaluate(`BooplandI18n.setLanguage(${JSON.stringify(lang)},false)`);
       for(const [width,height] of viewports){

@@ -1,9 +1,9 @@
 (function () {
   'use strict';
   const extraText = {
-    repair: ["危桥抢修","Bridge rescue","橋の応急修理","다리 긴급 수리","Dépannage","Brückenrettung","Reparaciones","Reparos"],
-    rule: ["仅可补一根{item}，换位置先撤销。","Add one {item}. Undo to reposition.","{item}を1本だけ追加。戻して再配置。","{item} 하나만 추가. 취소 후 재배치.","Ajoutez 1 {item}. Annulez pour déplacer.","Nur 1 × {item}. Zum Versetzen rückgängig machen.","Añade 1 {item}. Deshaz para mover.","Adicione 1 {item}. Desfaça para mover."],
-    heavy: ["极限试载","Load test","限界試験","한계 시험","Surcharge","Lasttest","Sobrecarga","Sobrecarga"]
+    repair: ["危桥抢修","Bridge rescue","橋の応急修理","다리 긴급 수리","Dépannage","Brückenrettung","Reparaciones","Reparos", "Cầu cứu hộ", "Köprü kurtarma", "Penyelamatan Jembatan", "危橋搶修", "Спасение моста", "Ponte di soccorso"],
+    rule: ["仅可补一根{item}，换位置先撤销。","Add one {item}. Undo to reposition.","{item}を1本だけ追加。戻して再配置。","{item} 하나만 추가. 취소 후 재배치.","Ajoutez 1 {item}. Annulez pour déplacer.","Nur 1 × {item}. Zum Versetzen rückgängig machen.","Añade 1 {item}. Deshaz para mover.","Adicione 1 {item}. Desfaça para mover.", "Thêm 1 chiếc {item}. Hủy để thay đổi vị trí.", "Bir {item} ekle. Geri al, yeniden konumlandır.", "Tambahkan satu {item}. Undo untuk reposition.", "僅可補一根{item}，換位置先復原。", "Добавить один {item}. Отмена для перемещения.", "Aggiungi un {item}. Annulla per riposizionare."],
+    heavy: ["极限试载","Load test","限界試験","한계 시험","Surcharge","Lasttest","Sobrecarga","Sobrecarga", "Thử tải", "Yükleme testi", "Uji muatan", "極限試載", "Испытание на нагрузку", "Prova di carico"]
   };
   BooplandI18n.register('paper-bridgePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));

@@ -12,7 +12,11 @@ header,.row{display:flex;justify-content:space-between;align-items:center}
 header{font-size:15px;color:#66624e;border-bottom:1px solid #91724933}
 h1,h2{font-family:Georgia,KaiTi,STKaiti,"Kaiti SC",serif;margin:0;text-align:center;font-weight:500;text-wrap:balance;line-height:1.23}
 h1{font-size:clamp(17px,4.9vw,24px);letter-spacing:.02em}
-header a span{position:absolute;left:38px;white-space:nowrap}
+@media(min-width:751px) and (min-height:511px){
+ header{display:grid;grid-template-columns:1fr auto 1fr}
+ header a{justify-self:start;white-space:nowrap}
+ #help{justify-self:end}
+}
 #help{font:bold 24px Georgia}
 #help:after{content:'';width:25px;height:26px;border-radius:48% 55% 47% 50%;border:1.8px solid;position:absolute;transform:rotate(7deg)}
 section{text-align:center;padding-top:clamp(0px,2.2vh,29px)}

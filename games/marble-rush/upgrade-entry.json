@@ -7,6 +7,12 @@
     "fr": { "description": "Visez et relâchez ! Brisez les perles grâce aux moulins et portails, tentez le défi du jour et revoyez vos enchaînements." },
     "de": { "description": "Zielen und loslassen! Nutze Räder und Tore, knacke Perlen, spiele die Tagesrunde und sieh dir deine Ketten noch mal an." },
     "es": { "description": "Apunta y suelta. Rompe perlas con molinos y portales, prueba la mesa del día y revive tus cadenas." },
-    "pt-BR": { "description": "Mire e solte. Use moinhos e portais para quebrar pérolas, encare a mesa do dia e reveja as reações em cadeia." }
+    "pt-BR": { "description": "Mire e solte. Use moinhos e portais para quebrar pérolas, encare a mesa do dia e reveja as reações em cadeia." },
+    "vi": {"description":"Nhắm và thả. Nổi qua máy xoay và cổng, phá vỡ ngọc trai, đuổi theo điểm số hàng ngày và chơi lại chuỗi của bạn."},
+    "tr": {"description":"Nişan al ve bırak. Döngülerden ve kapıdan sıçra, incileri kır, günlük puanı kovala ve zincirlerinizi tekrar oyna."},
+    "id": {"description":"Aim dan lepaskan. Lompat melalui spinner dan gerbang, crack mutiara, mengejar skor harian dan bermain kembali rantai Anda."},
+    "zh-TW": {"description":"拖曳瞄準，鬆手連發。借風輪和傳送門擊碎珍珠，衝刺每日盤，回看精彩連鎖。"},
+    "ru": {"description":"Нацелиться и отпустить. Отскочить через спиннеры и ворота, взлом жемчуга, погоня ежедневный счет и переиграть ваши цепи."},
+    "it": {"description":"Mirare e rilasciare. Rimbalza attraverso spinner e cancelli, crack perle, inseguire il punteggio giornaliero e rigiocare le catene."}
   }
 }

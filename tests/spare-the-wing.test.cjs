@@ -103,10 +103,10 @@ test('反击预览遵守最后一击、两层零件、举盾与上一场减伤',
   assert.match(draw(s, 1).art, /−4/);
 });
 
-test('八语引导和预警都有对应的占位符', () => {
+test('14 语引导和预警都有对应的占位符', () => {
   const zh = words['zh-CN'];
   const slots = text => (text.match(/\{\w+\}/g) || []).sort();
-  assert.equal(Object.keys(words).length, 8);
+  assert.equal(Object.keys(words).length, 14);
   for (const [language, dict] of Object.entries(words)) {
     for (const key of Object.keys(zh)) {
       assert.ok(dict[key]?.trim(), language + ' ' + key);

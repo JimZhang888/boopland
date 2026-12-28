@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Teatro de sombras",
       "description": "Mova e articule os bonecos à luz de uma lâmpada para encenar seis peças de teatro de sombras."
+    },
+    "vi": {
+      "title": "Rạp bóng múa",
+      "description": "Di chuyển con rối, điều chỉnh ánh sáng và cặp thanh trong 24 cảnh bóng tối."
+    },
+    "tr": {
+      "title": "Gölge tiyatrosu",
+      "description": "Kuklaları hareket ettirin, ışığı ayarlayın ve 24 gölge sahnesinde çubukları çiftleştirin."
+    },
+    "id": {
+      "title": "Teater Bayangan",
+      "description": "Memindahkan boneka, mengatur cahaya dan pasangan batang di 24 adegan bayangan."
+    },
+    "zh-TW": {
+      "title": "皮影戲班",
+      "description": "拖影偶、調燈距，雙杆合演狐兔鬧燈、梁祝化蝶等二十四幕紙影戲。"
+    },
+    "ru": {
+      "title": "Театр теней",
+      "description": "Перемещайте куклы, регулируйте свет и соединяйте стержни в 24 сценах теней."
+    },
+    "it": {
+      "title": "Teatro d’ombre",
+      "description": "Muovi i burattini, regola la luce e accoppi le aste in 24 scene di ombre."
     }
   }
 }

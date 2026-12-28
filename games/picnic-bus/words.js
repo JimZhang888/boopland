@@ -48,6 +48,40 @@
       'Toque no ônibus do coelho na frente|Embarque por ordem. O ônibus cheio parte.|Mova o ônibus que está na frente|Guarde uma vaga para o primeiro da fila|Sem vagas. Desfaça a última jogada.|Volte {n} jogadas com Desfazer|Só o primeiro ônibus de cada fila pode sair|Tente o ônibus destacado|A bordo {n}/{total}|Fila {i}, {name}, {n} lugares',
       'Toque no primeiro ônibus de uma fila para levá-lo a uma vaga livre.|Os bichos embarcam por ordem conforme a figura. O ônibus que chegou antes tem prioridade. Toque na fila para ver todos.|O ônibus cheio parte. Se travar, desfaça a jogada ou peça uma dica.|Faça {n} ônibus partirem em uma jogada e conclua a viagem sem dicas nem desfazer para ganhar uma estrela de ouro.',
       'Coelho|Urso|Gato|Sapo|Panda|Na fila · {n}|Viagens feitas · {n}|Estrelas de ouro · {n}|Reiniciar a viagem?|Cancelar|Continuar'
+    ],
+    "vi": [
+      "Xe buýt dã ngoại|Cách chơi|Chọn một chuyến đi|Thứ tự lên tàu|Hoàn tác|Gợi ý|Chơi lại|Đóng|Chuyến đi tiếp theo|Chơi lại|Tất cả lên tàu!|Tất cả 48 chuyến bay đã hoàn tất!|Sao vàng|Chuỗi tốt nhất ×{n}|Bật âm|Tắt âm",
+      "Nhấn vào xe thỏ phía trước|Đầu tiên là những người có mặt. Xe buýt đầy người.|Đưa xe buýt ra trước để dọn đường|Giữ một khe cho cái đầu tiên trong hàng|Không có chỗ trống. Hủy và thử xe khác.|Quay lại {n} nước với chức năng Hủy|Chỉ có xe buýt phía trước trong mỗi làn xe có thể di chuyển|Thử xe buýt được tô sáng|Trên tàu {n}/{total}|Đường {i}, {name}, chỗ ngồi {n}",
+      "Nhấn vào xe buýt trước trong một làn để gửi nó đến một bãi đỗ xe trống.|Cùng mặt với mặt trước của hàng. Xe buýt sớm hơn sẽ đầy trước. Nhấn vào đường để xem mọi người.|Xe buýt đầy người. Nếu các khe đầy, hủy hoặc yêu cầu gợi ý.|Gửi {n} xe buýt đi trong một bước mà không dùng Undo hay Hint trong chuyến đi này để nhận được một ngôi sao vàng.",
+      "Thỏ|Gấu|Mèo|Ếch|Gấu trúc|Đang chờ · {n}|Đã đi hết · {n}|Sao vàng · {n}|Đầu tư lại chuyến đi này?|Hủy|Tiếp tục"
+    ],
+    "tr": [
+      "Piknik minibüsü|Nasıl oynanır|Bir yolculuk seç|Gemilere binme emri|Geri al|İpucu|Baştan|Kapat|Bir sonraki sefere|Tekrar oyna|Hepiniz binin!|48 yolculuk tamamlandı!|Altın yıldız|En iyi zincir ×{n}|Sesi aç|Sesi kapat",
+      "Öndeki tavşan otobüsünü vur|Önce sıraya girenler. Otobüsler doluyor.|Otobüs öne doğru hareket etsin|Kuyruktaki ilk kişi için bir yer ayır|Bedava konak yok. Geri al ve başka bir otobüs dene.|Geri al tuşuna basarak {n} hamle geri git|Her şeritte sadece öndeki otobüs hareket edebilir|İzlenen otobüsle deneyin|{n}/{total}'te|{i}. şerit, {name}. koltuk, {n}",
+      "Öndeki otobüse bir şeritte dokun, onu boş bir şerite gönder.|Öndeki yüzle eşleşir. Daha erken otobüsler önce doluyor. Herkesi görmek için çizgiye dokun.|Otobüsler doluyor. Eğer boşluklar dolduysa, geri al veya ipucu iste.|Bu yolculukta altın yıldız kazanmak için, geri al veya ipucu kullanmadan tek bir hareketle {n} otobüs gönderin.",
+      "Tavşan|Ayı|Kedi|Kurbağa|Panda|Bekliyor · {n}|Yolculuk tamamlandı · {n}|Altın yıldızlar · {n}|Bu yolculuğu tekrar başlatmak mı?|İptal|Devam"
+    ],
+    "id": [
+      "Bus Piknik|Cara bermain|Pilih perjalanan|Perintah pendaratan|Urung|Tips|Ulang|Tutup|Perjalanan berikutnya|Main lagi|Semua naik!|Semua 48 perjalanan selesai!|Bintang emas|Rantai terbaik ×{n}|Aktifkan suara|Matikan suara",
+      "Ketuk bus kelinci di depan|Pertama di papan garis pertama. Bus penuh pergi.|Pergikan bus di depan untuk membersihkan jalan|Simpan sebuah bay untuk yang pertama dalam baris|Tidak ada tempat bebas. Undo dan coba bus lain.|Kembali {n} gerakan dengan Undo|Hanya bus depan di setiap jalur bisa bergerak|Coba bus yang ditandai|Di kapal {n}/{total}|Lane {i}, {name}, kursi {n}",
+      "Ketuk bus depan di jalur untuk mengirimkannya ke pelabuhan bebas.|Sesuai dengan wajah di depan garis. Bus yang lebih awal penuh dulu. Tekan garis untuk melihat semua orang.|Bus penuh pergi. Jika lubangnya penuh, hapus atau minta petunjuk.|Kirim {n} bus dalam satu gerakan tanpa menggunakan Undo atau Hint pada perjalanan ini untuk mendapatkan bintang emas.",
+      "Bunny|Beruang|Grey Cat|Kadal|Panda|Menanti · {n}|Perjalanan selesai · {n}|Bintang emas · {n}|Memulai kembali perjalanan ini?|Batal|Lanjut"
+    ],
+    "zh-TW": [
+      "郊遊小巴|怎麼玩|選擇班次|候車順序|復原|提示|重來|關閉|下一班|再玩一次|全員出發！|48 班全部出發！|金星班次|最多連發 {n} 輛|開啟聲音|關閉聲音", "點前排的兔子車，接兔子上車|隊首先上，滿座發車|先調走擋在前面的車|給隊首留個車位|車位已滿，復原換輛車吧|需要退回 {n} 步，點復原|只能調每列最前面的車|試試亮起的這輛車|已上車 {n}/{total}|第 {i} 列，{name}，{n} 座",
+      "點每列最前面的小巴，駛入空車位。|按隊伍順序上車。找頭像相同的小巴，先到的車先坐滿。點隊伍看全員。|滿座就發車。車位堵住時，可以復原或看提示。|一次調車讓 {n} 輛車連發，全程不用提示和復原，贏得金星。", "兔子|小熊|小貓|青蛙|熊貓|等車中 · {n}|完成 {n} 班|金星 {n}|重新開始這班車？|取消|繼續"
+    ],
+    "ru": [
+      "Автобус на пикник|Как играть|Выберите поездку|Ордер на посадку|Отмена|Совет|Заново|Закрыть|Следующая поездка|Ещё раз|Все на борт!|Все 48 поездок завершены!|Золотая звезда|Лучшая цепь ×{n}|Включить звук|Выключить звук",
+      "Нажмите на автобус кролика впереди|Первый в линии доски первым. Полные автобусы уезжают.|Перемещение автобуса впереди, чтобы очистить путь|Сохранить место для первого в очереди|Нет свободных мест. Отменить и попробовать другую шину.|Вернитесь назад {n} хода с отменой|Только передний автобус в каждой полосе может двигаться|Попробуйте выделенный автобус|На борту {n}/{total}|Поле {i}, {name}, места {n}",
+      "Нажмите передний автобус в полосе, чтобы отправить его на свободное место.|Соответствие лица в передней части линии. Ранние автобусы заполняются первыми. Нажмите на линию, чтобы увидеть всех.|Полные автобусы уезжают. Если пространство заполнится, отмените действия или попросите подсказку.|Отправьте {n} автобуса за один ход без использования команды Отмена или Подсказки в этом путешествии, чтобы получить золотую звезду.",
+      "Кролик|Медведь|Кот|Лягушка|Панда|Ожидание · {n}|Поездки сделаны · {n}|Золотые звезды · {n}|Перезапустить поездку?|Отмена|Продолжить"
+    ],
+    "it": [
+      "Pulmino da picnic|Come si gioca|Scegli un viaggio|Ordine di imbarco|Annulla|Aiuto|Riavvia|Chiudi|Prossimo viaggio|Rigioca|Tutti a bordo!|Tutti i 48 viaggi completati!|Stella d'oro|Migliore catena ×{n}|Attiva audio|Disattiva audio",
+      "Toccare il coniglietto bus davanti|Primo in linee di schede prima. Gli autobus pieni partono.|Spostare l'autobus davanti per liberare la strada|Risparmia un posto per il primo in fila|Nessuna baia libera. Annulla e prova un altro bus.|Torna indietro {n} mosse con Annulla|Solo il bus anteriore in ogni corsia può muoversi|Prova l'autobus evidenziato|A bordo {n}/{total}|Corridoio {i}, {name}, posti {n}",
+      "Toccare l'autobus anteriore in una corsia per inviarlo a una baia libera.|Corrispondere il volto alla parte anteriore della linea. Gli autobus più presto si riempiono per primi. Toccare la linea per vedere tutti.|Gli autobus pieni partono. Se le baie si riempiono, annullare o chiedere un suggerimento.|Invia {n} autobus in una mossa senza usare Annulla o Suggerimento in questo viaggio per guadagnare una stella d'oro.",
+      "Bunny|Orso|Gatto|Rana|Panda|Aspettando · {n}|Viaggi fatti · {n}|Stelle d'oro · {n}|Ricominciare questo viaggio?|Annulla|Continua"
     ]
   };
   const catalog={};

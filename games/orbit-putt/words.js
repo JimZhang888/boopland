@@ -65,13 +65,69 @@
       'Puxe a bola no sentido oposto ao alvo e solte. Quanto mais puxar, mais forte será a tacada. Volte até a bola para cancelar.','Arraste fora da bola para girar o planeta. Centrar ajusta a visão. Desfazer cancela a última tacada.','Cumpra a meta para ganhar três estrelas. Uma tacada a mais vale duas. Terminar garante uma. A bola muito rápida passa por cima do buraco.',
       'A areia freia a bola. Bata mais forte','Evite a água. Cair custa uma tacada','O gelo é liso. Bata de leve','A bola faz a curva descendo a colina','Os discos laranja rebatem a bola','Os portais roxos estão conectados','Acerte a estrela dourada para mudar de planeta','Só nesta sessão','Toque na bola na borda para voltar',
       'Colina ao sol|Areia em flor|Baía de Menta|Lago de gelo|As colinas|Pomar elástico|Portais gêmeos|Curva de neve|Trilha de bordo|Primeiro voo|Maré dupla|Órbita final'
+    ],
+    "vi": [
+      "Một gậy quanh sao", "Cách chơi", "Kéo bóng về phía cờ", "Chọn một lỗ", "Đóng", "Đường nét", "≤ {n}", "Tìm bóng", "Hoàn tác", "Chơi lại", "Kéo bóng lại và thả ra",
+      "Kéo tới nơi khác để xoay", "Thử lại", "Lỗ tiếp theo", "Điện", "Quay lại để hủy bỏ", "Đã bắn trúng mục tiêu!", "Đưa lại cho một cú nữa", "Đi xuống nước! Quay lại chỗ cuối cùng của anh",
+      "Quá nhanh! Thử giảm tốc độ", "Đi tới hành tinh khác", "Trong cốc!", "Lỗ trong một!", "Lỗ {n} · Đầu {s}", "Điểm cao nhất {n}", "{n} trong 36 ngôi sao",
+      "Bật âm", "Tắt âm", "Kéo bóng ra khỏi mục tiêu, rồi thả ra, kéo lâu hơn sẽ tăng sức mạnh. Quay lại quả bóng để hủy bỏ.", "Kéo đến bất kỳ nơi nào khác để xoay hành tinh. Tìm bóng sẽ khởi động lại. Undo lấy lại cú putt cuối cùng của anh.",
+      "Đánh trúng mục tiêu cho 3 sao. Một cú đánh quá sẽ có hai điểm, kết thúc sẽ có ít nhất một điểm, một quả bóng nhanh sẽ vượt qua cốc.", "Cát làm bạn chậm lại. Đánh mạnh hơn một chút",
+      "Tránh nước, một lần đổ nước sẽ gây chấn thương", "Băng trượt. Thử một cú đánh nhẹ nhàng đi", "Đỉnh núi bẻ cong, bắn xuống", "Người đạp bóng màu cam đạp bóng đi",
+      "Cổng Violet đã được kết nối. Đánh một cái đi", "Đánh vào ngôi sao vàng để bay đến hành tinh kế tiếp", "Chỉ phiên này", "Đánh bóng ở rìa để quay lại",
+      "Sunset|Cát Apricot|Vịnh Mint|Hồ Crystal|Ngọn đồi lộn xộn|Vườn quả|Cổng đôi|Đường cong tuyết|Hành lang Lá Maple|Chuyến bay đầu tiên|Twin Tide|Quỹ đạo cuối cùng"
+    ],
+    "tr": [
+      "Gezegende golf", "Nasıl oynanır", "Bayrak yönünde put yapmak için topu geri çek", "Bir delik seçin", "Kapat", "Atış", "≤ {n}", "Topu bul", "Geri al",
+      "Baştan", "Topu geri çek ve bırak", "Çevirmek için başka bir yere çekin", "Tekrar dene", "Sıradaki delik", "Güç", "İptal için geri dön", "Hedef!", "Bir dahaki vuruş için geri çekil",
+      "Suya! Son yere dön", "Çok hızlı! Daha az güç kullan", "Bir sonraki gezegene uçmak", "Kupaya!", "Bir delik!", "Delik {n} · {s} vuruş", "En iyi puan {n}",
+      "36 yıldızdan {n}'si", "Sesi aç", "Sesi kapat", "Topu hedeften uzaklaştır, sonra bırak. İptal etmek için topa dön.", "Gezegeni döndürmek için başka bir yere çekin. Topu bul, görüntüyü yeniden başlat. Geri al, son vuruşunu geri alır.",
+      "Üç yıldız için hedefe ulaş. Bir vuruşla iki puan kazanırsın, bitirmek en azından bir puan kazanır.Hızlı bir top kupanın üstünden atlamış olur.",
+      "Kum yavaşlatıyor. Biraz daha sert vur", "Sudan kaçının, bir sıçrama bir darbeye neden olur", "Buz kaygan. Nazik bir vuruş yap", "Tepeler, atışın aşağıya doğru eğilmesini sağlar",
+      "Turuncu lastikler topu uzaklaştırıyor", "Mor portallar bağlandı. Bir tane hedefle", "Bir sonraki gezegene uçmak için altın yıldıza vur", "Bu oturumda",
+      "Topu geri dönmek için kenarından vur", "Sunnyside|Apricot kumları|Mint Bay|Kristal göl|Yükselen tepeler|Meyve bahçesi|İkiz Portallar|Kar eğrisi|Maple Leaf Koridoru|İlk uçuş|İkiz Geçitler|Son Yörünge"
+    ],
+    "id": [
+      "Golf Planet Mini", "Cara bermain", "Tarik bola kembali untuk putt ke arah bendera", "Pilih lubang", "Tutup", "Stroke", "≤ {n}", "Cari bola", "Urung",
+      "Ulang", "Tarik bola kembali dan lepaskan", "Seret ke tempat lain untuk memutar", "Coba lagi", "Lubang berikutnya", "Daya", "Kembali untuk membatalkan",
+      "Target!", "Tarik kembali untuk putt lain", "Di air! Kembali ke tempat terakhirmu", "Terlalu cepat! Coba kurangi daya", "Terbang ke planet berikutnya",
+      "Di dalam cangkir!", "Lubang di satu!", "Lubang {n} · Stroke {s}", "Skor terbaik {n}", "{n} dari 36 bintang", "Aktifkan suara", "Matikan suara", "Tarik bola dari target, lalu lepaskan. tarik lebih lama menambah kekuatan. Kembali ke bola untuk membatalkan.",
+      "Seret ke manapun untuk memutar planet. Temukan bola memulihkan pandangan. Undo mengambil kembali putt terakhir Anda.", "Menemukan target untuk tiga bintang. Satu pukulan lebih mendapatkan dua, menyelesaikan mendapatkan setidaknya satu bola cepat melewati cangkir.",
+      "Pasir memperlambatmu. Pukul sedikit lebih keras", "Hindari air. Sebuah semprotan biaya stroke", "Esnya licin. Cobalah putt lembut", "Bukit membengkokkan tembakanmu ke bawah",
+      "Bumper oranye menendang bola jauh", "Portal Violet terhubung. Aim untuk satu", "Hit bintang emas untuk terbang ke planet berikutnya", "Hanya sesi ini",
+      "Sentuh bola di tepi untuk kembali", "Sunset|Almond Grove|Minto Bay|Ice Lake|Menggulung bukit|Pohon buah|Portal kembar|Kurva Salju|Maple Leaf Corridor|Penerbangan Pertama|Kembar pasang surut|Orbit Akhir"
+    ],
+    "zh-TW": [
+      "一杆小星球", "怎麼玩", "球面高爾夫，拉白球擊向紅旗", "選擇球洞", "關閉", "杆數", "≤ {n} 杆", "找球", "重打一杆", "重開", "拉白球，鬆手擊球", "拖空地轉動", "再試一次", "下一洞", "力度", "拉回球心取消", "瞄準了！", "再次拉球，繼續擊球", "掉進水裡，回到原位",
+      "球太快，試著輕推", "飛往下一顆星球", "進洞了！", "一桿進洞！", "第 {n} 洞 · {s} 杆", "最佳 {n} 杆", "共 {n} / 36 顆星", "開啟音效", "關閉音效", "按住白球，朝目標的反方向拉，鬆手擊球。拉得越遠，力度越大。拉回球心即可取消。", "拖曳球外的區域轉動星球。點“找球”回到擊球視角，點“重打一杆”可撤回上一杆。",
+      "在三星目標杆數內進洞得三顆星，多一杆得兩顆星，完成至少得一顆星。球太快會滑過洞口。", "沙坑會減速，穿過時多用點力", "繞開水塘，落水算一杆", "冰面很滑，輕輕推一下", "草丘會讓球順坡拐彎", "橙色彈射墊會把球彈開", "紫色漩渦互通，試著打進去", "先擊中金星，飛到下一顆星球",
+      "進度僅本次有效", "點邊緣的白球，回到擊球視角", "向陽草坡|杏花沙洲|薄荷灣|冰糖湖|起伏山丘|彈彈果園|雙生漩渦|雪頂曲線|楓葉迴廊|初次飛躍|雙星水道|環星決賽"
+    ],
+    "ru": [
+      "Гольф на планете", "Как играть", "Оттянуть мяч назад, чтобы путь к флагу", "Выберите лунку", "Закрыть", "Инсульты", "≤ {n}", "Найти мяч", "Отмена", "Заново",
+      "Оттянуть мяч назад и отпустить", "Перетащите в другое место для вращения", "Ещё раз", "Следующая лунка", "Мощность", "Вернуться к отмене", "На цель!",
+      "Оттянуть назад для еще одного патта", "В воду! Вернуться к вашему последнему месту", "Слишком быстро! Попробуйте меньше мощности", "Полёт на следующую планету",
+      "В чашку!", "Отверстие в одном!", "Дупка {n} · Удары {s}", "Лучший результат {n}", "{n} из 36 звезд", "Включить звук", "Выключить звук", "Вытяните мяч от цели, а затем отпустите. Длительное вытягивание добавляет силы. Вернитесь к мячу, чтобы отменить.",
+      "Перетащите в любое другое место, чтобы вращать планету. Найти шарик сбросить вид. Отмена возвращает ваш последний патт.", "Встретите цель для трех звезд. Один удар зарабатывает два, завершение зарабатывает по крайней мере один. Быстрый мяч перепрыгивает через чашку.",
+      "Песок замедляет вас. Удар немного сильнее", "Избегайте воды. Вспышка стоит удар", "Лед скользкий. Попробуйте нежный патт", "Холмы изгибают ваш выстрел вниз",
+      "Оранжевые бампера ударить мяч", "Фиолетовые порталы связаны. Стремитесь к одному", "Hit золотой звезды, чтобы лететь на следующую планету", "Только сейчас",
+      "Нажмите на мяч на краю, чтобы вернуться", "Санни-Кнолл|Абрикосовые пески|Минт-Бей|Кристал-Лейк|Ролинг-Хиллз|Баунс-Гров|Порталы-близнецы|Сноуи-Бенд|Мейпл-Пэсс|Первый полёт|Приливы-близнецы|Конечная орбита"
+    ],
+    "it": [
+      "Golf sul pianeta", "Come si gioca", "Tirare indietro la palla per putt verso la bandiera", "Scegli un buco", "Chiudi", "Ictus", "≤ {n}", "Trova la palla",
+      "Annulla", "Riavvia", "Tirare indietro la palla e rilasciare", "Trascina altrove per girare", "Riprova", "Il prossimo foro", "Potenza", "Clicca qui per annullare",
+      "Bersaglio!", "Tira indietro per un altro putt", "In acqua! Torna al tuo ultimo spot", "Troppo veloce! Prova meno potenza", "Volare verso il prossimo pianeta",
+      "Nella tazza!", "Buco in uno!", "Buco {n} · Ictus {s}", "Miglior punteggio {n}", "{n} di 36 stelle", "Attiva audio", "Disattiva audio", "Tira la palla lontano dal bersaglio, poi rilasciala. Una trazione più lunga aggiunge potenza. Torna alla palla per annullare.",
+      "Trascinare ovunque per ruotare il pianeta. Trova palla resetta la vista. Undo riporta indietro il tuo ultimo putt.", "Incontrare il bersaglio per tre stelle. Un colpo in più ne vale due, finire ne vale almeno uno. Una palla veloce salta sopra la coppa.",
+      "La sabbia ti rallenta. Colpisci un po' più forte", "Evitare l'acqua. Uno spruzzo costa un colpo", "Il ghiaccio è scivoloso. Prova un putt delicato",
+      "Colline piegano il tuo colpo in discesa", "I paraurti arancioni calciano la palla via", "I portali viola sono collegati. Mirare per uno", "Colpisci la stella d'oro per volare al prossimo pianeta",
+      "Solo per questa sessione", "Toccare la palla al bordo per tornare", "Attività a Sunset Beach|Mappa di Almond Blossom|Guida di Mentha Bay|Hotel a Glacier Lake|La collina in bilico|Giardino di frutta|Portali gemelli|Snowy curve|Info su Maple Pass|Primo volo|Doppie maree|Orbita finale"
     ]
   };
   const status={
     'zh-CN':['白球滚动中','全场满星！'],en:['Ball in motion','All 36 stars!'],
     ja:['ボールが転がっています','星をすべて獲得！'],ko:['공이 구르는 중','별을 모두 모았어요!'],
     fr:['Balle en mouvement','Les 36 étoiles !'],de:['Der Ball rollt','Alle 36 Sterne!'],
-    es:['Bola en movimiento','¡Las 36 estrellas!'],'pt-BR':['Bola em movimento','Todas as 36 estrelas!']
+    es:['Bola en movimiento','¡Las 36 estrellas!'],'pt-BR':['Bola em movimento','Todas as 36 estrelas!'], "vi": ["Bóng đang di chuyển","Tất cả 36 ngôi sao!"], "tr": ["Top hareket ediyor","Tüm 36 yıldız!"], "id": ["Bola bergerak","Semua 36 bintang!"], "zh-TW": ["白球滾動中","全場滿星！"], "ru": ["Мяч в движении","Все 36 звезд!"], "it": ["Palla in movimento","Tutte le 36 stelle!"]
   };
   const words={};
   for(const [lang,list] of Object.entries(languages)) {

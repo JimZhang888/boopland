@@ -1,0 +1,65 @@
+{
+  "title": "撕条河，搭座桥",
+  "description": "左右挪动河弯，撕下的纸带转个直角就成了桥。让小船过浮标，兔子碰金铃，两边都要绕开小屋。",
+  "path": "./games/river-ribbon/index.html",
+  "category": "解谜",
+  "genres": [
+    "连线铺路"
+  ],
+  "cover": "./games/river-ribbon/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "Tear a River, Build a Bridge",
+      "description": "Bend the river and turn the strip a quarter turn to make a bridge. Sail through buoys, hop to bells and keep the cottages clear."
+    },
+    "ja": {
+      "title": "川をちぎって橋にしよう",
+      "description": "川を曲げ、ちぎった紙を90度回して橋にしよう。船はブイ、うさぎは鈴を通り、家をよけよう。"
+    },
+    "ko": {
+      "title": "강을 뜯어 다리 놓기",
+      "description": "강을 구부리고 종이를 90도 돌려 다리를 놓아요. 배는 부표를, 토끼는 종을 지나고 둘 다 집을 피해요."
+    },
+    "fr": {
+      "title": "Une rivière pour un pont",
+      "description": "Plie la rivière et tourne la bande de papier pour former un pont. Vise les bouées en bateau et les cloches avec le lapin. Évite les maisons !"
+    },
+    "de": {
+      "title": "Vom Fluss zur Brücke",
+      "description": "Biege den Fluss und drehe den Papierstreifen zur Brücke. Das Boot muss zu den Bojen, der Hase zu den Glocken. Lass die Häuser frei."
+    },
+    "es": {
+      "title": "Un río hecho puente",
+      "description": "Dobla el río y gira el papel un cuarto de vuelta para formar un puente. Lleva el barco a las boyas y el conejo a las campanas sin tocar las casas."
+    },
+    "pt-BR": {
+      "title": "Um rio que vira ponte",
+      "description": "Curve o rio e gire o papel um quarto de volta para criar a ponte. Leve o barco às boias e o coelho aos sinos, sem passar pelas casas."
+    },
+    "vi": {
+      "title": "Xé sông, bắc cầu",
+      "description": "Uốn dòng sông rồi xoay dải giấy 90° để bắc cầu. Đưa thuyền qua phao và thỏ tới chuông mà không chạm nhà."
+    },
+    "tr": {
+      "title": "Nehirden Köprüye",
+      "description": "Nehri kıvır, kâğıdı 90° döndürüp köprü kur. Tekne şamandıralara, tavşan çanlara ulaşsın. Evlere dikkat!"
+    },
+    "id": {
+      "title": "Dari Sungai Jadi Jembatan",
+      "description": "Tekuk sungai dan putar kertas 90° menjadi jembatan. Arahkan perahu ke pelampung dan kelinci ke lonceng tanpa menyentuh rumah."
+    },
+    "zh-TW": {
+      "title": "撕條河，搭座橋",
+      "description": "左右移動河彎，把撕下的紙帶轉 90° 就成了橋。讓小船過浮標、兔子碰金鈴，兩邊都要繞開小屋。"
+    },
+    "ru": {
+      "title": "Из реки в мост",
+      "description": "Изогни реку и поверни полоску бумаги на 90°, чтобы сделать мост. Веди лодку к буйкам, зайчика — к колокольчикам. Обойди дома!"
+    },
+    "it": {
+      "title": "Un fiume per un ponte",
+      "description": "Piega il fiume e ruota la striscia di 90° per fare un ponte. Guida la barca alle boe e il coniglio alle campane evitando le case."
+    }
+  }
+}

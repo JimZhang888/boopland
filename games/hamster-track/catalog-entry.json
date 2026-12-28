@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Pista a lápis",
       "description": "Desenhe a pista com um só traço. Ajude o hamster a saltar, pegar três estrelas e pousar junto à bandeira."
+    },
+    "vi": {
+      "title": "Vẽ đường trượt",
+      "description": "Vẽ một đường dốc trong một cú đánh. Hãy giúp chú hamster nhảy qua khoảng trống, lấy ba ngôi sao và hạ cánh ở cờ."
+    },
+    "tr": {
+      "title": "Kaydırağı çiz",
+      "description": "Bir vuruşla bir rampa çizin. Hamster boşluklar atlayarak, üç yıldız yakalamak ve bayrağa inmek için yardım."
+    },
+    "id": {
+      "title": "Gambar Seluncuran",
+      "description": "Menggambar sebuah ramping dalam satu stroke. Bantu hamster melompat celah, mengambil tiga bintang dan mendarat oleh bendera."
+    },
+    "zh-TW": {
+      "title": "一筆畫滑道",
+      "description": "一筆畫出滑道，讓倉鼠小車飛過斷口，摘齊三顆星，落在終點旗旁。"
+    },
+    "ru": {
+      "title": "Нарисуй спуск",
+      "description": "Нарисуйте рампу одним движением. Помощь хомяка прыгать пробелы, захватить три звезды и земли по флагу."
+    },
+    "it": {
+      "title": "Disegna lo scivolo",
+      "description": "Disegna una rampa in un solo tratto. Aiuta il criceto a saltare le lacune, afferrare tre stelle e atterrare dalla bandiera."
     }
   }
 }

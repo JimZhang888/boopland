@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Os segredos de Gusu",
       "description": "Percorra um canal pintado de Suzhou. Chame o barco, afaste os galhos do salgueiro e encontre oito tesouros."
+    },
+    "vi": {
+      "title": "Tìm đồ ở Cô Tô",
+      "description": "Gọi thuyền và theo bướm từ ngày đến đêm. Khám phá ba cuộn giấy Suzhou trong 24 yêu cầu hoặc một cuộc săn ngẫu nhiên."
+    },
+    "tr": {
+      "title": "Gusu’da saklı",
+      "description": "Bir tekne çağır ve geceden gündüze kelebekleri takip et. 24 talep veya rastgele bir avda üç Suzhou sayfasını keşfedin."
+    },
+    "id": {
+      "title": "Tersembunyi di Gusu",
+      "description": "Panggil kapal dan ikuti kupu-kupu dari siang hingga malam. Menjelajahi tiga gulungan Suzhou dalam 24 permintaan atau berburu acak."
+    },
+    "zh-TW": {
+      "title": "姑蘇尋物記",
+      "description": "搖鈴喚船，追蝶換晝夜。逛三幅姑蘇畫卷，解開二十四封委託，或挑戰隨機尋物。"
+    },
+    "ru": {
+      "title": "Тайны Гусу",
+      "description": "Вызовем лодку и следуем за бабочками с утра до вечера. Исследуйте три свитка Сучжоу в 24 запросах или случайной охоте."
+    },
+    "it": {
+      "title": "Nascosto a Gusu",
+      "description": "Chiama una barca e segui le farfalle dal giorno alla notte. Esplora tre rotoli di Suzhou in 24 richieste o una caccia casuale."
     }
   }
 }

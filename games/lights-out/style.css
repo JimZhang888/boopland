@@ -43,7 +43,7 @@ main {
 }
 .stage { grid-area:stage; min-width:0; min-height:0; display:grid; place-items:center; container-type:size; align-self:center; height:100% }
 .frame {
-  width:min(96cqw,98cqh,600px); aspect-ratio:1; position:relative; border:1.5px solid #83532e; padding:clamp(10px,3.2cqmin,19px);
+  --board-side:min(96cqw,98cqh,600px); width:var(--board-side); height:var(--board-side); position:relative; border:1.5px solid #83532e; padding:clamp(10px,3.2cqmin,19px);
   background:url("../../assets/desk-timber.svg"),url("../../assets/game-grain.svg"),linear-gradient(170deg,#eac18a,#cd925c 60%,#e5b178);
   border-radius:4.6% 4% 4.5% 3.8%;
   box-shadow:inset 0 0 0 2px #ffdfabac,inset 0 0 9px #75412470,0 3px #865230,0 5px #6d432925,0 10px 18px #854c2425;
@@ -158,7 +158,7 @@ dialog p { margin:12px 0; font-size:14px; line-height:1.55 }
   .help-open span { display:none }
   main { grid-template:"modes" auto "note" auto "stage" minmax(0,1fr) "legend" auto "meters" auto "actions" auto / minmax(0,1fr); max-height:none; padding:var(--space) 0 0; align-content:stretch }
   .stage { height:auto; align-self:stretch }
-  .frame { width:min(98cqw,96cqh) }
+  .frame { --board-side:min(98cqw,96cqh) }
   .legend { grid-area:legend; translate:0; font-size:12px }
   .legend img { width:17px }
   .modes { gap:6px }
@@ -220,7 +220,7 @@ dialog p { margin:12px 0; font-size:14px; line-height:1.55 }
     align-content:center; gap:var(--space) clamp(6px,2vw,32px); padding:0;
   }
   .stage { align-self:stretch; height:auto }
-  .frame { width:min(96cqw,96cqh) }
+  .frame { --board-side:min(96cqw,96cqh) }
   .legend { display:none }
   .legend:has(#volatile:not([hidden])) { display:flex; grid-area:stage; align-self:start; background:#fff8df; border-radius:4px; padding:1px 4px; pointer-events:none; translate:0 }
   .legend:has(#volatile:not([hidden])) :not(#volatile) { display:none }
@@ -283,7 +283,7 @@ dialog p { margin:12px 0; font-size:14px; line-height:1.55 }
   .meters b { font-size:20px }
   .note { min-height:48px }
   .note .owl { width:48px }
-  .frame { width:min(97cqw,97cqh) }
+  .frame { --board-side:min(97cqw,97cqh) }
 }
 @media(max-height:630px) and (max-width:499px), (max-height:350px) and (orientation:landscape) {
   .actions button#hint.applying span { display:block; font-size:12px }
@@ -304,14 +304,14 @@ dialog p { margin:12px 0; font-size:14px; line-height:1.55 }
 /* Reserve the same place for the board while the owl switches to a hint. */
 @media(max-width:499px) and (max-height:630px) {
   .note { min-height:69px; font-size:12.5px }
-  .frame { padding:8px; width:min(99cqw,98cqh) }
+  .frame { padding:8px; --board-side:min(99cqw,98cqh) }
   .meters { padding:1px 0 }
   .shell { --space:3px }
   .meters div { gap:0 }
   .modes { gap:3px }
 }
 @media(max-width:499px) and (min-height:631px) and (max-height:710px) {
-  .frame { padding:8px; width:min(98cqw,98cqh) }
+  .frame { padding:8px; --board-side:min(98cqw,98cqh) }
   .note { min-height:70px }
   main { grid-template-rows:auto auto minmax(0,1fr) auto auto; grid-template-areas:"modes" "note" "stage" "meters" "actions" }
 }

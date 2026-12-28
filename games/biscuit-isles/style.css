@@ -251,3 +251,6 @@ dialog{max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,en
   #stage{grid-area:auto;position:absolute;inset:0 calc(clamp(227px,37vw,320px) + 9px) 0 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

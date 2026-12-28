@@ -13,6 +13,12 @@
     "fr": {"title": "À toi ce coup", "description": "Lapin et Renard foncent vers l’autre rive. Chaque carte jouée passe à l’adversaire."},
     "de": {"title": "Dein Zug, mein Zug", "description": "Hase und Fuchs wollen ans andere Ufer. Jede gespielte Karte wechselt die Seite."},
     "es": {"title": "Te regalo la jugada", "description": "Conejo y Zorro corren a la otra orilla. Cada carta jugada pasa al rival."},
-    "pt-BR": {"title": "Essa jogada é sua", "description": "Coelho e Raposa correm até a outra margem. Cada carta usada passa para o rival."}
+    "pt-BR": {"title": "Essa jogada é sua", "description": "Coelho e Raposa correm até a outra margem. Cada carta usada passa para o rival."},
+    "vi": {"title":"Tặng bạn chiêu này","description":"Chạy đến bờ xa. Mỗi bước đi của anh đều đi thẳng đến đối thủ."},
+    "tr": {"title":"Bu hamle senin","description":"Uzak kıyıya koş. Yaptığın her hareket doğrudan rakiplerine gidiyor."},
+    "id": {"title":"Jurus untukmu","description":"Berlari ke tepi yang jauh. Setiap gerakan yang kau lakukan akan langsung ke lawanmu."},
+    "zh-TW": {"title":"這招送你了","description":"白兔和狐狸搶渡對岸，每走一步，剛用過的招式就送給對手。"},
+    "ru": {"title":"Приём в подарок","description":"Гонка к дальнему берегу. Каждый ход, который вы играете, идет прямо к вашему сопернику."},
+    "it": {"title":"Questa mossa è tua","description":"Corsa alla riva opposta. Ogni mossa che giochi va direttamente al tuo rivale."}
   }
 }

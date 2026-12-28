@@ -33,7 +33,33 @@
  'pt-BR':[
  'Cão pastor|Como jogar|Pausa|Fechar|Pastos|Contra o tempo|Treino|Repetir|Continuar|Próximo|Todos no cercado!|Tempo esgotado|Último pasto concluído!|Recorde|No cercado|Não será possível salvar.',
  'Arraste o cão para trás do rebanho. Guie as ovelhas devagar até a seta.|Se chegar perto demais, elas se espalham. Recue para juntá-las.|Que susto! Dê espaço.|Separe as ovelhas conforme as placas.|Alinhe o rebanho com a ponte antes de atravessar.|Ovelhas pretas se assustam fácil. Dê espaço.|Termine a tempo para ganhar uma estrela. Corra para ganhar mais.|Treino sem limite, estrelas ou recordes.|Trocar de modo reinicia o pasto.',
- 'Primeiros passos|A colina|Dois grupos|Sininho|O riacho|Rumo ao sul|Dois cercados|A curva|Cruzamento|Duas pontes|Norte e sul|Travessia final']
+ 'Primeiros passos|A colina|Dois grupos|Sininho|O riacho|Rumo ao sul|Dois cercados|A curva|Cruzamento|Duas pontes|Norte e sul|Travessia final'],
+ "vi": [
+     "Chó chăn cừu|Cách chơi|Tạm dừng|Đóng|Đất cỏ|Thời gian|Luyện tập|Thử lại|Tiếp tục|Tiếp|Tất cả đều được!|Thời gian đã hết|Đất chăn bò cuối cùng đã sạch!|Kỷ lục|Bằng bút|Tiến trình sẽ không được lưu trữ.",
+     "Kéo chó theo đàn. Đưa chúng đến mũi tên.|Quá gần thì chúng sẽ rời đi. Lùi lại để tập hợp lại.|Sợ hãi! Để họ đi.|Đặt mỗi con cừu với dấu hiệu trên bút của nó.|Đứng thẳng hàng với cầu trước khi đẩy qua.|Cừu đen dễ làm người ta sợ. Tránh ra.|Kết thúc đúng lúc cho ngôi sao. Đi nhanh hơn để có nhiều hơn.|Luyện tập không giới hạn, không ngôi sao hay kỷ lục.|Thay đổi chế độ sẽ khởi động lại trường này.",
+     "Bước đầu tiên|Đường dốc|Hai bầy|Chuông nhỏ|Đầm lầy|Đi về phía Nam|Bút đôi|Đường cong|Đường giao nhau|Hai cây cầu|Bắc và Nam|Phà cuối cùng"
+   ],
+ "tr": [
+     "Çoban köpeği|Nasıl oynanır|Duraklatıldı|Kapat|Çimler|Zamanlanmış|Alıştırma|Tekrar dene|Devam et|İleri|Hepsi yazılmıştır!|Zaman doldu|Son otlaklar temiz!|Rekor|Kalemin içinde|İlerleme kaybolmayacak.",
+     "Köpeği sürünün arkasına çek. Onları nazikçe oklara doğru yönlendir.|Çok yaklaştıklarında dağılır. Geri çekilin ve yeniden gruplanın.|Korkmuş! Onlara yer ver.|Her kuzuyu, kuyruğunun üzerindeki işarete göre eşleştir.|Köprüye doğru ilerlemeden önce köprüye doğru ilerleyin.|Siyah kuzular kolayca korkutuyor. Geri çekil.|Yıldız için zamanında bitir. Daha fazlası için daha hızlı git.|Pratikte sınır yok, yıldızlar ya da rekorlar.|Modları değiştirmek bu alanı yeniden başlatır.",
+     "İlk adımlar|Eğimli|İki sürü|Küçük çan|Sığ|Güney yönünde|İkiz kalemler|Eğri|Yol ayrımı|İki köprü|Kuzey ve güney|Son feribot"
+   ],
+ "id": [
+     "Anjing Gembala|Cara bermain|Dijeda|Tutup|Pasture|Dijadwalkan|Latihan|Coba lagi|Lanjutkan|Lanjut|Semuanya dicatat!|Waktu habis|Ladang terakhir aman!|Terbaik|Dalam pena|Kemajuan tidak akan terselamatkan.",
+     "Tarik anjing di belakang kawanan. Panduan mereka dengan lembut ke panah.|Terlalu dekat dan mereka tersebar. Mundur untuk berkumpul kembali.|Terkejut! Beri mereka ruang.|Sesuai setiap domba dengan tanda pada penanya.|Berbaris dengan jembatan sebelum melintasi.|Anak domba hitam mudah ditakuti. Mundur.|Selesai tepat waktu untuk bintang. Pergi lebih cepat untuk lebih banyak.|Latihan tidak ada batas, bintang atau rekor.|Mengubah mode akan memulai kembali bidang ini.",
+     "Langkah pertama|Slope|Dua kelompok|Lonceng kecil|Sempit|Selatan|Pen kembar|Bentuknya|Persimpangan|Dua jembatan|Utara & Selatan|Feri terakhir"
+   ],
+ "zh-TW": ["牧羊犬出動|怎麼玩|暫停|關閉|選擇牧場|計時|練習|重試|繼續|下一關|全員入欄！|時間到|最後一關完成！|最快|已入欄|本頁可玩，進度無法儲存","拖曳牧羊犬，繞到羊後方，慢慢趕進箭頭指向的羊圈。|貼太近會驚散羊群，退一步再圍攏。|羊受驚了，退開一點|看圈口的羊，黑白分開趕。|對準木橋再靠近，過河後繞到側面。|黑羊更膽小，留點距離。|限時內全入欄得一星，越快星越多。|練習不限時，不計星和紀錄。|換模式會重新開始本關。","初次放牧|斜坡|兩小群|鈴鐺聲|淺水橋|往南走|分羊圈|河灣|交錯小徑|雙橋|南北兩家|最後一渡"],
+ "ru": [
+     "Овчарка за работой|Как играть|Пауза|Закрыть|Пастбища|Временная|Тренировка|Ещё раз|Продолжить|Далее|Все запечатлено!|Время истекло|Последний пастбищный участок чист!|Рекорд|В ручке|Прогресс не будет сохранен.",
+     "Погоняй собаку за стадом. Руководство их осторожно к стрелке.|Слишком близко, и они рассеиваются. Отступите, чтобы перегруппироваться.|Удивлен! Дай им место.|Сопоставьте каждого ягненка с знаком на его перчатке.|Выравнивайтесь с мостом перед переходом.|Черные ягненки легко пугают. Отступайте.|Закончить во время для звезды. Быстрее, чтобы больше.|Практика не имеет границ, звезд или рекордов.|Изменение режимов перезапускает это поле.",
+     "Первые шаги|Хиллсайд|Две стаи|Колокольчик|Мелководье|Южный путь|Двойные коробки|Изгиб|Перекресток|Два моста|Север и юг|Последний паром"
+   ],
+ "it": [
+     "Cane pastore|Come si gioca|In pausa|Chiudi|Pascoli|A tempo|Prova|Riprova|Riprendi|Avanti|Tutto scritto!|Il tempo è scaduto|Ultimo pascolo libero!|Record|In penna|I progressi non verranno salvati.",
+     "Trascina il cane dietro il gregge. Guidalo con calma verso la freccia.|Troppo vicino e si disperdono. Indietro per riorganizzarsi.|Sorpreso! Date loro spazio.|Abbina ogni agnello al segno sul suo pennello.|Allinearsi con il ponte prima di spingere attraverso.|Gli agnelli neri spaventano facilmente. Stai indietro.|Finire in tempo per una stella. Vai più veloce per di più.|La pratica non ha limiti, stelle o record.|Cambiare modalità riavvia questo campo.",
+     "I primi passi|Pendenza|Due greggi di cavalli|Campanella piccola|Basso fondale|Sud|Penne gemellate|La curva|Crocevia|Due ponti di ferro|Nord & sud|L'ultimo traghetto"
+   ]
  };
  const all={};
  for(const [lang,[ui,hints,names]] of Object.entries(translations)){

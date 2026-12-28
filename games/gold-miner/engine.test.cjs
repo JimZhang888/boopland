@@ -120,10 +120,10 @@ test('a full six-mine journey is playable through real swing, collision, timer a
   }
   assert.equal(game.phase, 'won'); assert.equal(completed, 5); assert.ok(game.total >= LEVELS.reduce((sum, level) => sum + level.target, 0));
 });
-test('all eight dictionaries have every key, matching placeholders and no HTML', () => {
+test('all fourteen dictionaries have every key, matching placeholders and no HTML', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register: (_, messages) => { dictionaries = messages; } } });
-  assert.equal(Object.keys(dictionaries).length, 8); const keys = Object.keys(dictionaries.en).sort();
+  assert.equal(Object.keys(dictionaries).length, 14); const keys = Object.keys(dictionaries.en).sort();
   for (const [language, messages] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(messages).sort(), keys, language);
     for (const key of keys) {
@@ -138,7 +138,7 @@ test('lobby registers one translated entry, and every local HTML resource exists
   const root = path.resolve(__dirname, '../..'), context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), context);
   const entries = context.window.GAME_LIST.filter(entry => entry.path.includes('/gold-miner/'));
-  assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(entries.length, 1); assert.equal(Object.keys(entries[0].locales).length, 13);
   for (const reference of [entries[0].path, entries[0].cover]) assert.ok(fs.existsSync(path.resolve(root, reference)));
   for (const match of fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').matchAll(/(?:src|href)="([^"]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split(/[?#]/)[0])), match[1]);
 });
@@ -217,5 +217,5 @@ test('script count, all languages and upgrade copy match the loader and lobby co
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   assert.equal(+html.match(/data-scripts="(\d+)"/)[1],[...html.matchAll(/<script src=/g)].length-1);
   const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'upgrade-entry.json'),'utf8'));
-  for (const l of ['en','ja','ko','fr','de','es','pt-BR'])assert.ok(entry.locales[l].description.length>15);
+  for (const l of ['en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'])assert.ok(entry.locales[l].description.length>15);
 });

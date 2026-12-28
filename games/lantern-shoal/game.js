@@ -1118,7 +1118,7 @@
       hearts(43, 514, life, 3);
       track(148, 508, 208, 1 - now / limit, now > limit * 0.8 ? salmon : green);
       txt(404, 513, Math.ceil(limit - now) + ' s', 19);
-      el('act').disabled = total < quota;
+      el('act').toggleAttribute('disabled', total < quota);
       bar(
         '✓ ' + tally(total, quota),
         '↝ ' + glides + '  ·  ☼ ' + lamps,

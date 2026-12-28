@@ -26,7 +26,7 @@ test('3D collection • ten independent game roots, covers and localized lobby c
     assert.equal(path.dirname(g.cover),path.dirname(g.path));
     const image = fs.readFileSync(path.join(root,g.cover));
     assert.equal(image.toString('ascii',8,12),'WEBP',g.title);
-    for (const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']) {
+    for (const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']) {
       const localized = item => lang==='zh-CN'?item:item.locales?.[lang];
       const label = localized(g);
       assert(label?.title?.trim() && label.description?.trim(),g.title+' '+lang);

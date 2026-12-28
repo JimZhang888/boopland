@@ -159,7 +159,7 @@ test('each locale covers the same keys and values and the proposed descriptions 
   const BooplandI18n={register(scope,catalog){assert.equal(scope,'deskCurling');dict=catalog;}};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{window:{BooplandI18n},BooplandI18n});
   const entry=require('./upgrade-entry.json');
-  for(const k of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']) {
+  for(const k of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']) {
     assert.deepEqual(Object.keys(dict[k]).sort(),Object.keys(dict.en).sort());
     for(const [id,value] of Object.entries(dict[k])) {
       assert.ok(value.trim());

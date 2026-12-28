@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Notebook Title";
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=9df2eac7500e") format("woff2");
   font-display: swap;
   unicode-range: U+3400-9FFF;
 }

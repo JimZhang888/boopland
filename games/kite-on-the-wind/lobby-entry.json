@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Pipa ao vento",
       "description": "Controle a linha e aproveite as rajadas para levar uma pipa de andorinha por três portais em alturas diferentes."
+    },
+    "vi": {
+      "title": "Diều đuổi gió",
+      "description": "Đi theo đường 18 đường, thu thập 4 con diều và lặn và lăn giữa các lá cờ."
+    },
+    "tr": {
+      "title": "Rüzgârda uçurtma",
+      "description": "18 rota boyunca çizgiyi çalıştırın, dört uçurtma toplayın ve bayraklar arasında zincir atlayın ve dönün."
+    },
+    "id": {
+      "title": "Layang-layang Angin",
+      "description": "Jalankan garis melalui 18 rute, mengumpulkan empat layang-layang dan rantai menyelam dan gulung antara bendera."
+    },
+    "zh-TW": {
+      "title": "追風紙鳶",
+      "description": "收放線借風闖過 18 條航線，集齊四款紙鳶，串起俯衝與翻轉。"
+    },
+    "ru": {
+      "title": "Воздушный змей",
+      "description": "Работа линии через 18 маршрутов, собрать четыре воздушных змей и цепь ныряет и рулеток между флагами."
+    },
+    "it": {
+      "title": "Aquilone al vento",
+      "description": "Lavora la linea attraverso 18 percorsi, raccogli quattro aquiloni e tuffi a catena e rotoli tra le bandiere."
     }
   }
 }

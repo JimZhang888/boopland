@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Leia o primeiro passo e planeje três jogadas. Use as casas com estrela, desafie quatro figuras de papel e reveja suas escolhas."
+    },
+    "vi": {
+      "description": "Đọc bài mở đầu, lên kế hoạch 3 nước đi và dùng các viên sao để ghi điểm từ xa. Đối mặt với bốn đối thủ giấy và lặp lại các lựa chọn của bạn."
+    },
+    "tr": {
+      "description": "Açılış oyununu oku, üç hamle planla ve uzaktan skor almak için yıldız taşları kullan. Dört kâğıt rakipleriyle yüzleş ve seçimlerinizi tekrarlayın."
+    },
+    "id": {
+      "description": "Baca pembuka, rencanakan tiga gerakan dan gunakan ubin bintang untuk mencetak poin dari jauh. Berhadapan dengan empat lawan kertas dan ulangi pilihanmu."
+    },
+    "zh-TW": {
+      "description": "看準起手排三招，踩星隔格得分。挑戰四位紙偶，改招復盤。"
+    },
+    "ru": {
+      "description": "Прочитайте открывающий, план три хода и использовать звезды плитки, чтобы набрать очки с расстояния. Сторона четыре бумаги соперников и переиграть свой выбор."
+    },
+    "it": {
+      "description": "Leggi l'apertura, pianificare tre mosse e utilizzare le tessere stella per segnare da lontano. Affronta quattro rivali di carta e rigioca le tue scelte."
     }
   }
 }

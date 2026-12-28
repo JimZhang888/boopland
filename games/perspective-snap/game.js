@@ -177,7 +177,8 @@
   function size() {
     const parent = stage.parentElement.parentElement;
     const side = Math.floor(Math.min(parent.clientWidth, parent.clientHeight));
-    stage.parentElement.style.width = side + 'px';
+    // Set both outer dimensions so the padding stays inside the square on WebKit.
+    stage.parentElement.style.width = stage.parentElement.style.height = side + 'px';
     const px = Math.max(1, Math.min(1600, Math.round(stage.clientWidth * Math.max(1.4, devicePixelRatio))));
     if (stage.width !== px) stage.width = stage.height = px;
     if (initialized) evaluate();

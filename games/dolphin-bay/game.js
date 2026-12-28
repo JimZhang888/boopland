@@ -186,7 +186,7 @@
     const active=beat&&beat.start<s.t+.14;
     const now=active&&s.held&&s.t>beat.release-.09;
     const teach=s.index===0||s.index===1||(!s.chain&&s.misses);
-    prompt.hidden=!!panel||(!ready&&(!teach||state!=='playing'||s.flight||!active||innerHeight<420));
+    prompt.toggleAttribute('hidden', !!panel||(!ready&&(!teach||state!=='playing'||s.flight||!active||innerHeight<420)));
     if(!prompt.hidden){
       const value=t(ready?'ready':now?'up':'hold');
       if($('cue').textContent!==value)$('cue').textContent=value;

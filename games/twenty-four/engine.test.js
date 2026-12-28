@@ -89,13 +89,13 @@ test('new puzzles have a solution, change the hand, and have a bounded fallback'
   assert.deepEqual(engine.newPuzzle([2, 3, 4, 6], () => 0), [3, 3, 8, 8]);
 });
 
-test('all eight translations cover the same keys and interpolation values', () => {
+test('all fourteen translations cover the same keys and interpolation values', () => {
   let catalogue;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), {
     BooplandI18n: { register(scope, messages) { assert.equal(scope, 'twentyFour'); catalogue = messages; } }
   });
   const base = catalogue['zh-CN'];
-  assert.equal(Object.keys(catalogue).length, 8);
+  assert.equal(Object.keys(catalogue).length, 14);
   const variables = value => (value.match(/\{\w+\}/g) || []).sort();
   for (const [language, messages] of Object.entries(catalogue)) {
     assert.deepEqual(Object.keys(messages).sort(), Object.keys(base).sort(), language);

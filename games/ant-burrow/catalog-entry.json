@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Reino Formiga",
       "description": "Cave túneis e crie operárias para juntar comida e âmbar antes do inverno."
+    },
+    "vi": {
+      "title": "Vương quốc kiến",
+      "description": "Khắc hầm, nuôi người làm việc và mang hổ phách về nhà trước mùa đông."
+    },
+    "tr": {
+      "title": "Karınca krallığı",
+      "description": "Tüneller kaz, işçi yetiştir ve kışın gelmesinden önce amberleri eve götür."
+    },
+    "id": {
+      "title": "Kerajaan Semut",
+      "description": "Ukir terowongan, angkat pekerja dan bawa amber pulang sebelum musim dingin."
+    },
+    "zh-TW": {
+      "title": "螞蟻王國",
+      "description": "挖隧道、建菌圃，調派工蟻趕在入冬前運回琥珀、備足口糧。"
+    },
+    "ru": {
+      "title": "Муравьиное царство",
+      "description": "Вырезать тоннели, поднять рабочих и принести янтарь домой до зимы."
+    },
+    "it": {
+      "title": "Regno delle formiche",
+      "description": "Scava tunnel, alleva lavoratori e porta l'ambra a casa prima dell'inverno."
     }
   }
 }

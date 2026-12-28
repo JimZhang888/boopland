@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Golpe a Ponto",
       "description": "Leia os golpes do boneco e costure seus contra-ataques. Lance uma agulha ao bloquear e conserte o escudo ao acertar."
+    },
+    "vi": {
+      "title": "Hiệp sĩ ghép chiêu",
+      "description": "Đọc những cú đấm của mỗi con rối. Stitch kích hoạt các chuyển động để một khối bắn một cây kim và một cú đánh sửa lại khiên của anh."
+    },
+    "tr": {
+      "title": "Hamle ustası",
+      "description": "Her kuklanın vuruşlarını oku. Stitch hareketleri tetikler böylece bir blok iğneyi ateşler ve bir vuruş kalkanı tamir eder."
+    },
+    "id": {
+      "title": "Rangkai Jurus",
+      "description": "Bacalah pukulan masing-masing boneka. Stitch memicu gerakan jadi blok menembak jarum dan pukulan memperbaiki perisai Anda."
+    },
+    "zh-TW": {
+      "title": "拼招小俠",
+      "description": "格擋時發飛針，命中後補盾。看清木偶的拳路，把招式一半一半拼起來。"
+    },
+    "ru": {
+      "title": "Мастер приёмов",
+      "description": "Читайте удары каждой куклы. Стич запускает движения, так что блок стреляет иглой и удар исправляет ваш щит."
+    },
+    "it": {
+      "title": "Combina le mosse",
+      "description": "Leggi i pugni di ogni burattino. Stitch innesca mosse in modo che un blocco spara un ago e un colpo ripara il tuo scudo."
     }
   }
 }

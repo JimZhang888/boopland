@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Brinquedos a corda",
       "description": "Divida cinco voltas entre três brinquedos. Preveja as rotas rivais e traga a bandeira até a linha azul."
+    },
+    "vi": {
+      "title": "Cướp cờ dây cót",
+      "description": "Cho ba đồ chơi năm cơn gió. Đọc đường đi của đối thủ, lấy cờ và chạy trở lại đường xanh."
+    },
+    "tr": {
+      "title": "Kurmalı bayrak yarışı",
+      "description": "Üç oyuncağa beş rüzgar ver. Rakiplerinizin rotalarını okuyun, bayrağı kaçırın ve mavi çizgiye doğru yarış yapın."
+    },
+    "id": {
+      "title": "Rebut Bendera Pegas",
+      "description": "Berikan tiga mainan lima angin. Baca rute pesaingmu, ambil bendera dan berlomba kembali ke garis biru."
+    },
+    "zh-TW": {
+      "title": "發條奪旗賽",
+      "description": "把五圈發條分給三隻玩具，預判對手路線，搶下中央的旗，護送它回到藍線。"
+    },
+    "ru": {
+      "title": "Заводной захват флага",
+      "description": "Дайте трем игрушкам пять ветров. Читайте маршруты своих соперников, захватите флаг и гоняться обратно к синей линии."
+    },
+    "it": {
+      "title": "Bandiera a molla",
+      "description": "Dai a tre giocattoli cinque venti. Leggi i percorsi dei tuoi avversari, prendi la bandiera e torna alla linea blu."
     }
   }
 }

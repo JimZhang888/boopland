@@ -102,10 +102,10 @@ test('corrupted, incompatible or nonfinite stored ghosts are rejected', () => {
   assert.equal(E.validRecord(JSON.parse(JSON.stringify(good))), true);
 });
 
-test('all eight language dictionaries cover static and dynamic copy and match placeholders', () => {
+test('all fourteen language dictionaries cover static and dynamic copy and match placeholders', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { window: { BooplandI18n: { register(scope, value) { assert.equal(scope, 'deskDrift'); dictionaries = value; } } } });
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [language, dictionary] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(dictionary), Object.keys(dictionaries.en), language);
@@ -119,7 +119,7 @@ test('the lobby entry is unique and every file URL resolves without modules or n
   const root = path.resolve(__dirname, '../..'), sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), sandbox);
   const records = sandbox.window.GAME_LIST.filter(item => item.path === './games/desk-drift/index.html');
-  assert.equal(records.length, 1); assert.equal(Object.keys(records[0].locales).length, 7); assert.ok(fs.existsSync(path.resolve(root, records[0].cover)));
+  assert.equal(records.length, 1); assert.equal(Object.keys(records[0].locales).length, 13); assert.ok(fs.existsSync(path.resolve(root, records[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   assert.ok(html.includes('href="../../games.html"')); assert.ok(!/type="module"|https?:\/\//.test(html));
   for (const [, resource] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, resource.split(/[?#]/)[0])), resource);

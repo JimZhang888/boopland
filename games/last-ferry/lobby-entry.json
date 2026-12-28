@@ -14,6 +14,12 @@
     "fr": { "title": "Le dernier bac", "description": "Au crépuscule, il reste une barque. À chacune des six escales, décidez qui rame et qui attend pour faire passer voyageurs et bagages." },
     "de": { "title": "Die letzte Fähre", "description": "In der Abenddämmerung bleibt ein Boot. Entscheide an sechs Fährstellen, wer rudert und wer wartet, und bring alle mit ihrem Gepäck ans andere Ufer." },
     "es": { "title": "La última barca", "description": "Al anochecer queda una barca. Decide quién rema y quién espera para llevar a viajeros y equipaje a la otra orilla en seis embarcaderos." },
-    "pt-BR": { "title": "A última balsa", "description": "Ao anoitecer, resta um barco. Escolha quem rema e quem espera para levar viajantes e bagagens à outra margem em seis travessias." }
+    "pt-BR": { "title": "A última balsa", "description": "Ao anoitecer, resta um barco. Escolha quem rema e quem espera para levar viajantes e bagagens à outra margem em seis travessias." },
+    "vi": {"title":"Chuyến phà cuối","description":"Đọc thủy triều, chọn một người chèo thuyền và tiết kiệm dầu cho chuyến trở về. Tìm đường ngắn nhất ở 30 ngã tư và trong một câu đố hàng ngày."},
+    "tr": {"title":"Son vapur","description":"Gelgitleri oku, kürekçi seç ve dönüş için yakıt biriktir. Günlük bir puzzle'da 30 geçişte en kısa yolu bul."},
+    "id": {"title":"Feri Terakhir","description":"Baca pasang surut, pilih dayung dan simpan minyak untuk pulang. Cari rute terpendek di 30 persimpangan dan dalam teka-teki sehari-hari."},
+    "zh-TW": {"title":"最後一班渡船","description":"看潮汐，選掌舵人，給回程留點燈油。三十處渡口和每日一渡，等你找出最短航線。"},
+    "ru": {"title":"Последний паром","description":"Читайте прилив, выбирайте гребца и сохраняйте масло для возвращения. Найти кратчайший маршрут на 30 пересечениях и в ежедневной головоломке."},
+    "it": {"title":"L’ultimo traghetto","description":"Leggere la marea, scegliere un vogatore e risparmiare l'olio per il ritorno. Trova il percorso più breve a 30 incroci e in un puzzle giornaliero."}
   }
 }

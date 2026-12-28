@@ -193,8 +193,8 @@ test('browser UMD exports work without CommonJS, DOM, storage or network', () =>
   assert.equal(typeof sandbox.PencilKakuro.solve, 'function');
   assert.equal(sandbox.PencilKakuro.isComplete(fixture, fixture.solution), true);
 });
-test('all eight locales contain every key and identical interpolation parameters', () => {
-  assert.deepEqual(Object.keys(M).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen locales contain every key and identical interpolation parameters', () => {
+  assert.deepEqual(Object.keys(M).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const keys = Object.keys(M.en).sort(), variables = s => [...s.matchAll(/\{(\w+)\}/g)].map(x => x[1]).sort();
   for (const [locale, messages] of Object.entries(M)) {
     assert.deepEqual(Object.keys(messages).sort(), keys, locale);
@@ -205,7 +205,8 @@ test('entry point uses local scripts, all paths resolve, and static translations
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(x => x[1]);
   assert.equal(scripts.filter(s => s === '../../analytics.js').length, 1);
-  assert.ok(scripts.indexOf('../../i18n.js') < scripts.indexOf('game.js'));
+  const paths = scripts.map(src => src.split(/[?#]/)[0]);
+  assert.ok(paths.includes('../../i18n.js') && paths.indexOf('../../i18n.js') < paths.indexOf('game.js'));
   for (const file of scripts.concat('style.css')) assert.ok(fs.existsSync(path.resolve(__dirname, file.split('?')[0])));
   for (const [, key] of html.matchAll(/data-i18n(?:-label|-title)?="pencilKakuro\.([^"]+)"/g)) assert.ok(M.en[key], key);
   assert.ok(html.includes('href="../../games.html"'));

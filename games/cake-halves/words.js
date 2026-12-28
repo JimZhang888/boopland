@@ -48,6 +48,50 @@
       'Trace uma reta e solte para cortar. Volte ao início para cancelar.','Divida as áreas nas proporções indicadas, em qualquer ordem. Evite as estrelas de açúcar circuladas. Quanto mais precisão, mais estrelas!',
       'No modo aleatório, você tem um corte por bolo. Um erro ou um toque na estrela encerra a sequência.','Selecione o bolo. Use ← → para girar, ↑ ↓ para mover, Enter para cortar e Esc para cancelar.',
       'Receitas','Fase {n}','Aleatório','Sequência de {n}','Recorde','Melhor sequência de {n}','Repetir','Próximo','Jogar de novo','Na medida!','Muito bem!','Erro de {n}%','Tocou na estrela!','Deslize sobre o bolo','36 bolos servidos!','Ativar som','Silenciar','Solte para cortar','Último corte','Que precisão!'
+    ],
+    "vi": [
+      "Chia bánh kem", "Cách chơi", "Đóng", "Đưa tay ra để chia bánh", "Đừng nhìn vào những ngôi sao", "Lề ±{n}%", "Kéo một đường thẳng và thả để cắt. Quay lại bắt đầu để hủy bỏ.",
+      "Đặt hai vùng theo thứ tự trên, theo bất kỳ hướng nào. Đừng đến gần những ngôi sao đường. Cắt gần hơn sẽ có nhiều ngôi sao hơn!", "Trong Shuffle, mỗi bánh có một miếng, nếu bỏ lỡ hay bị vỡ ngôi sao đường thì sẽ kết thúc chuỗi.",
+      "Tập trung vào bánh. Dùng ← → để xoay, ↑ ↓ để dịch chuyển, Enter để cắt và Esc để hủy bỏ.", "Quyển bánh", "Màn {n}", "Trộn", "{n} lần", "Kỷ lục", "Điểm cao nhất {n}",
+      "Thử lại", "Bánh tiếp theo", "Chơi lại", "Đúng rồi!", "Cắt đẹp đấy!", "Tắt {n}%", "Sugar star bị trúng!", "Đẩy qua bánh", "Tất cả 36 người đã phục vụ!",
+      "Bật âm", "Tắt tiếng", "Thả ra để cắt", "Cắt cuối cùng của anh", "Đánh tốt lắm!"
+    ],
+    "tr": [
+      "Pastayı böl", "Nasıl oynanır", "Kapat", "Pastayı paylaşmak için kaydır", "Yıldızlardan kaçının", "Marjin ±% {n}", "Düz çizgi çiz ve parçalamak için bırak. İptal etmek için başlangıça dön.",
+      "İki alanı üstteki sıraya göre, her iki yönde de eşleştir. Çevrelenmiş şeker yıldızlarından uzak dur. Daha yakın kesikler daha fazla yıldız kazanır!",
+      "Shuffle'da her pasta için bir parça alırsın, kaçırdığın ya da kırdığın bir şeker yıldızı senin serini sonlandırır.", "Pastayı odakla. Kullan ← → döndürmek için, ↑ ↓ kaydırmak için, Enter kesmek için ve Esc iptal etmek için.",
+      "Pasta kitabı", "Bölüm {n}", "Karıştır", "{n}'yi vurun", "Rekor", "En iyi seri {n}", "Tekrar dene", "Sıradaki pasta", "Tekrar oyna", "Tam da doğru!", "Güzel kesti!",
+      "%{n}'lik bir azalma", "Şeker yıldızı vurdu!", "Pastayı kaydır", "36'nın hepsi servis edildi!", "Sesi aç", "Sessize al", "Kestirmek için bırak", "Son kesilin",
+      "İyi nişan aldın!"
+    ],
+    "id": [
+      "Bagi Kue", "Cara bermain", "Tutup", "Seret untuk membagi kue", "Hindari bintang-bintang", "Margin ±{n}%", "Seret garis lurus dan lepaskan untuk memotong. Kembali ke awal untuk membatalkan.",
+      "Sesuaikan dua area dengan urutan di atas, dalam kedua arah. Jauhi bintang gula yang berbentuk lingkaran. Cut yang lebih dekat mendapatkan lebih banyak bintang!",
+      "Di Shuffle, kau mendapatkan satu potongan per kue, jika kau melewatkan atau pecah, kau akan kehilangan.", "Fokus pada kue. Gunakan ← → untuk memutar, ↑ ↓ untuk memindahkan, Enter untuk memotong dan Esc untuk membatalkan.",
+      "Buku kue", "Level {n}", "Acak", "Streak {n}", "Terbaik", "Kemenangan beruntun tertinggi {n}", "Coba lagi", "Kue berikutnya", "Main lagi", "Tepat sekali!",
+      "Cut yang bagus!", "Dimatikan oleh {n}%", "Bintang gula tertembak!", "Seret melewati kue", "Semua 36 dilayani!", "Aktifkan suara", "Bisukan", "Lepaskan untuk memotong",
+      "Cut terakhir Anda", "Aim yang bagus!"
+    ],
+    "zh-TW": [
+      "蛋糕分一分", "怎麼玩", "關閉", "劃一刀，分給它們吧", "避開糖星", "允許誤差 ±{n}%", "按住拖出一條直線，鬆手切開。把手指移回起點就能取消。", "兩塊的面積要接近上方比例，哪塊大都行。避開帶虛線圈的糖星。誤差越小，星星越多！", "隨機連勝中，每盤只有一刀。切偏或碰到糖星，連勝就結束了。",
+      "選中蛋糕後，按 ← → 旋轉，↑ ↓ 平移，回車切開，Esc 取消。", "甜點冊", "第 {n} 關", "隨機連勝", "連勝 {n}", "最佳", "最高連勝 {n}", "再切一次", "下一盤", "再來一局", "分毫不差！", "切得好！", "差了 {n}%", "碰到糖星了", "劃過蛋糕再鬆手",
+      "36 盤全部完成！", "開啟聲音", "關閉聲音", "鬆手切開", "上次的切線", "好準！"
+    ],
+    "ru": [
+      "Раздели торт", "Как играть", "Закрыть", "Перетащить, чтобы поделиться торт", "Избегайте звезд", "Разница ±{n}%", "Перетащить прямую линию и отпустить, чтобы разрезать. Вернитесь в начало, чтобы отменить.",
+      "Сопоставьте две области по порядку выше, в любом направлении. Держитесь подальше от обтянутых звезд сахара. Более близкие сокращения зарабатывают больше звезд!",
+      "В Shuffle, вы получаете один кусок на торт. Промах или сломанный сахар звезда заканчивает свою серию.", "Сфокусировать торт. Извлечение ← → для поворота, ↑ ↓ для смещения, Enter для вырезания и Esc для отмены.",
+      "Торт-книга", "Уровень {n}", "Перемешать", "Стрик {n}", "Рекорд", "Лучшая серия {n}", "Ещё раз", "Следующий торт", "Ещё раз", "Точно!", "Хорошая резка!",
+      "Снижение на {n}%", "Сахарная звезда!", "Перетащить через торт", "Все 36 подано!", "Включить звук", "Без звука", "Отпуск для отрезки", "Ваш последний разрез",
+      "Отличная цель!"
+    ],
+    "it": [
+      "Taglia la torta", "Come si gioca", "Chiudi", "Scorri per condividere la torta", "Evitare le stelle", "Margine di ±{n}%", "Trascinare una linea retta e rilasciare per tagliare. Torna all'inizio per annullare.",
+      "Abbina le due aree all'ordine sopra, in entrambe le direzioni. Tenere lontano dalle stelle di zucchero cerchiato. Tagli più stretti guadagnano più stelle!",
+      "In Shuffle, si ottiene un taglio per torta.Un fallo o una stella di zucchero rotto termina la vostra striscia.", "Mettere a fuoco la torta. Uso ← → per ruotare, ↑ ↓ per spostare, Invio per tagliare e Esc per annullare.",
+      "Il libro dei dolci", "Livello {n}", "Mescola", "Streak {n}", "Record", "Migliore striscia {n}", "Riprova", "La prossima torta", "Rigioca", "Esatto!", "Bel taglio!",
+      "Sconto del {n}%", "Abbiamo trovato Sugar Star.", "Scorri attraverso la torta", "Tutti i 36 serviti!", "Attiva audio", "Silenzia", "Rilasciare per tagliare",
+      "Il tuo ultimo taglio", "Ottimo il tiro!"
     ]
   };
   BooplandI18n.register('cake-halves', Object.fromEntries(Object.entries(messages).map(

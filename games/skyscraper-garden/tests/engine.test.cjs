@@ -214,8 +214,8 @@ test('archive preserves different puzzles and filters foreign progress IDs', () 
   const result = E.restoreArchive(JSON.stringify(archive), levels);
   assert.equal(result.current, levels[8].id); assert.equal(result.sessions[levels[0].id].hints, 1); assert.equal(result.sessions[levels[8].id].hints, 1); assert.deepEqual(result.completed, [levels[0].id]);
 });
-test('all eight translations have identical keys, placeholders and nonempty values', () => {
-  assert.deepEqual(Object.keys(translations).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen translations have identical keys, placeholders and nonempty values', () => {
+  assert.deepEqual(Object.keys(translations).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const reference = translations.en, keys = Object.keys(reference).sort();
   for (const [lang, dict] of Object.entries(translations)) {
     assert.deepEqual(Object.keys(dict).sort(), keys, lang);

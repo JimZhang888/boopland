@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Ursinho garimpeiro",
       "description": "Gire a bateia e incline devagar. O que será que a última camada de areia esconde?"
+    },
+    "vi": {
+      "title": "Gấu con đãi vàng",
+      "description": "Đổ cát vào, đảo nồi và xem cái gì nằm dưới lớp cuối cùng."
+    },
+    "tr": {
+      "title": "Altın arayan ayıcık",
+      "description": "Kumu döndür, tavayı çevir ve son katmanın altında ne olduğunu gör."
+    },
+    "id": {
+      "title": "Beruang Mendulang Emas",
+      "description": "Lilin pasir, tiup pan dan lihat apa yang ada di bawah lapisan terakhir."
+    },
+    "zh-TW": {
+      "title": "小熊淘金記",
+      "description": "畫圈松沙，輕輕傾斜淘金盤，看看最後一層沙下藏著什麼。"
+    },
+    "ru": {
+      "title": "Мишка моет золото",
+      "description": "Поворачивайте песок, наклоняйте кастрюлю и посмотрите, что лежит под последним слоем."
+    },
+    "it": {
+      "title": "L’orsetto cerca l’oro",
+      "description": "Spingi la sabbia, capovolgi la pentola e guarda cosa c'è sotto l'ultimo strato."
     }
   }
 }

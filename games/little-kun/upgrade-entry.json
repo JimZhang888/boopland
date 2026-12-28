@@ -7,6 +7,12 @@
     "fr": { "description": "Chassez, choisissez deux talents et parcourez trois mers en Kun pour compléter votre carnet." },
     "de": { "description": "Jage im Sprint, wähle zwei Fähigkeiten und erkunde als Kun drei Meere für deinen Atlas." },
     "es": { "description": "Atrapa peces, elige dos rasgos y recorre tres mares como Kun para completar tu guía." },
-    "pt-BR": { "description": "Cace com impulso, escolha duas habilidades e percorra três mares como Kun para completar o guia." }
+    "pt-BR": { "description": "Cace com impulso, escolha duas habilidades e percorra três mares como Kun para completar o guia." },
+    "vi": {"description":"Đi theo con mồi, chọn hai tính cách và đi vòng quanh ba biển như Kun để làm hướng dẫn viên."},
+    "tr": {"description":"Avın peşine düş, iki özellik seç ve alan rehberinizi doldurmak için Kun olarak üç denizde dolaş."},
+    "id": {"description":"Dash setelah mangsa, pilih dua sifat dan berkeliling tiga laut sebagai Kun untuk mengisi panduan lapangan Anda."},
+    "zh-TW": {"description":"衝刺追魚，選兩次進化，化鯤後吞潮洄游，點亮三海圖鑑。"},
+    "ru": {"description":"Погоня за добычей, выбор двух характеристик и путешествие по трем морям в роли Кун, чтобы заполнить свой полевой гид."},
+    "it": {"description":"Inseguite le prede, scegliete due caratteristiche e vagate per tre mari come Kun per riempire la vostra guida sul campo."}
   }
 }

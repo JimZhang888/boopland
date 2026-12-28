@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Buraco voraz",
       "description": "Arraste o buraco negro e engula de lápis a torres. Persiga estrelas contra o tempo ou esvazie três bairros sem pressa."
+    },
+    "vi": {
+      "title": "Vòng xoáy bỏ túi",
+      "description": "Kéo hố đen đi nuốt mọi thứ, từ bút chì đến tháp đồng hồ. Đuổi theo sao vàng để ghi điểm trước khi hết giờ hoặc thong thả dọn sạch ba khu phố."
+    },
+    "tr": {
+      "title": "Cep girdabı",
+      "description": "Kara deliği sürükle, kalemden saat kulesine kadar her şeyi yut. Zamana karşı altın yıldızları kovala ya da üç mahalleyi keyfince dolaş."
+    },
+    "id": {
+      "title": "Pusaran Saku",
+      "description": "Geser lubang hitam dan telan apa saja, dari pensil hingga menara jam. Kejar bintang emas sebelum waktu habis atau habiskan isi tiga kawasan sesukamu."
+    },
+    "zh-TW": {
+      "title": "黑洞大吞噬",
+      "description": "拖曳黑洞，從鉛筆一路吞到鐘樓。追著金星挑戰限時連吞，或悠閒掃空三片街區。"
+    },
+    "ru": {
+      "title": "Карманный вихрь",
+      "description": "Води чёрную дыру по городу и поглощай всё, от карандаша до часовой башни. Гонись за золотыми звёздами на время или без спешки очисти три квартала."
+    },
+    "it": {
+      "title": "Vortice tascabile",
+      "description": "Trascina il buco nero e inghiotti tutto, dalle matite alla torre dell’orologio. Insegui le stelle dorate a tempo o svuota con calma tre quartieri."
     }
   }
 }

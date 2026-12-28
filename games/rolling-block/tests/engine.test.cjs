@@ -162,8 +162,8 @@ test('seeded differential walk: 12,000 transitions on 120 random worlds match th
     for(let i=0;i<100;i++){const d=E.DIRECTIONS[Math.floor(random()*4)];const nextA=E.step(l,a,d),nextB=O.step(l,b,d);assert.deepEqual(nextA,nextB,`world ${world}, step ${i}`);if(nextA.status==='playing'){a=nextA;b=nextB;}else if(random()<.3){a=E.initial(l);b=O.initial(l);}}
   }
 });
-test('eight complete dictionaries include identical keys and placeholder sets',()=>{
-  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];assert.deepEqual(Object.keys(M).sort(),languages.sort());
+test('fourteen complete dictionaries include identical keys and placeholder sets',()=>{
+  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];assert.deepEqual(Object.keys(M).sort(),languages.sort());
   const keys=Object.keys(M.en).sort(),slots=s=>(s.match(/\{\w+\}/g)||[]).sort();
   for(const [lang,m] of Object.entries(M)){assert.deepEqual(Object.keys(m).sort(),keys,lang);for(const k of keys){assert.ok(m[k].trim(),`${lang}.${k}`);assert.deepEqual(slots(m[k]),slots(M.en[k]),`${lang}.${k}`);}}
 });

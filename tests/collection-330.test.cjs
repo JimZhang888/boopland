@@ -29,7 +29,7 @@ test('collection 330 • playable entries, localized cards and matching startup 
     const html = read(item.path);
     assert.equal(path.dirname(item.cover), path.dirname(item.path));
     assert(fs.statSync(path.join(root, item.cover)).size > 0, item.title);
-    for (const lang of ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']) {
+    for (const lang of ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']) {
       const entry = item.locales[lang];
       assert(entry?.title.trim() && entry.description.trim(), item.title + ' ' + lang);
       const matches = window.GAME_LIST.filter(g => g.locales?.[lang]?.title === entry.title);

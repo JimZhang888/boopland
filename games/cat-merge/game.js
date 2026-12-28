@@ -1,12 +1,12 @@
 (() => {
   'use strict';
   const extraText = {
-    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico"],
-    paw: ["猫爪挑战","Paw challenge","肉球チャレンジ","냥발 도전","Défi patte","Pfotenmodus","Reto patita","Desafio da pata"],
-    replay: ["最佳连锁回放","Best chain","連鎖再生","최고 연쇄","Revoir la série","Beste Kette","Ver cadena","Ver sequência"],
-    again: ["同序再试","Same drops","同じ順で再挑戦","같은 순서","Même ordre","Gleiche Folge","Mismo orden","Mesma ordem"],
-    charge: ["合到 5 级或一投两合充能","Lv.5 or double merge to charge","Lv.5か1投2合成で充電","5단계 또는 한 번에 두 합체","Niv. 5 ou double fusion","Stufe 5 oder Doppelfusion","Nivel 5 o fusión doble","Nível 5 ou fusão dupla"],
-    ready: ["瞄准箱中猫，按箭头轻推","Aim at a cat, tap ← →","猫を狙い矢印で押す","조준 후 화살표로 밀기","Visez puis ← →","Zielen, dann ← →","Apunta y pulsa ← →","Mire e toque ← →"]
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"],
+    paw: ["猫爪挑战","Paw challenge","肉球チャレンジ","냥발 도전","Défi patte","Pfotenmodus","Reto patita","Desafio da pata", "Thử thách chân mèo", "Pati mücadelesi", "Tantangan cakar", "貓爪挑戰", "Лапки", "Sfida delle zampe di gatto"],
+    replay: ["最佳连锁回放","Best chain","連鎖再生","최고 연쇄","Revoir la série","Beste Kette","Ver cadena","Ver sequência", "Chuỗi tốt nhất", "En iyi zincir", "Rantai terbaik", "最佳連鎖回放", "Лучшая цепь", "La migliore catena"],
+    again: ["同序再试","Same drops","同じ順で再挑戦","같은 순서","Même ordre","Gleiche Folge","Mismo orden","Mesma ordem", "Cũng là giọt nước", "Aynı damlalar", "Drop yang sama", "同序再試", "Те же капли", "Le stesse gocce"],
+    charge: ["合到 5 级或一投两合充能","Lv.5 or double merge to charge","Lv.5か1投2合成で充電","5단계 또는 한 번에 두 합체","Niv. 5 ou double fusion","Stufe 5 oder Doppelfusion","Nivel 5 o fusión doble","Nível 5 ou fusão dupla", "Lần thứ 5 hay hợp nhất hai lần để tấn công", "Lv.5 ya da iki kez birleşerek yüklen", "Lv.5 atau double merger untuk mengisi", "合到 5 級或一投兩合充能", "Лв.5 или двойное слияние для зарядки", "Lv.5 o doppia fusione per caricare"],
+    ready: ["瞄准箱中猫，按箭头轻推","Aim at a cat, tap ← →","猫を狙い矢印で押す","조준 후 화살표로 밀기","Visez puis ← →","Zielen, dann ← →","Apunta y pulsa ← →","Mire e toque ← →", "Đánh con mèo, nhấn ← →", "Kediyi hedef al, dokun ← →", "Aim pada kucing, tap ← →", "瞄準箱中貓，按箭頭輕推", "Нацеливаться на кошку, нажмите ← →", "Mirare a un gatto, toccare ← →"]
   };
   BooplandI18n.register('cat-mergePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));

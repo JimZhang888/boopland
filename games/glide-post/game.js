@@ -1,9 +1,9 @@
 (function(){
 'use strict';
   const extraText = {
-    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico"],
-    stamp: ["集邮路","Stamp run","スタンプ便","우표 배달","Timbres","Stempeltour","Sellos","Selos"],
-    rule: ["先让 A 停在邮戳上，再全员到站。","Stop A on the stamp, then park everyone.","A をスタンプで止めてから全員を届けよう。","A를 도장에 멈춘 후 모두 도착하세요.","Arrêtez A sur le timbre, puis livrez tout.","Erst A auf dem Stempel anhalten, dann alle ans Ziel.","Para A en el sello y luego lleva a todos a su destino.","Pare A no selo e depois leve todos ao destino."]
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"],
+    stamp: ["集邮路","Stamp run","スタンプ便","우표 배달","Timbres","Stempeltour","Sellos","Selos", "Chạy tem", "Posta koleksiyonu", "Koleksi", "集郵路", "Марка", "Collezione di francobolli"],
+    rule: ["先让 A 停在邮戳上，再全员到站。","Stop A on the stamp, then park everyone.","A をスタンプで止めてから全員を届けよう。","A를 도장에 멈춘 후 모두 도착하세요.","Arrêtez A sur le timbre, puis livrez tout.","Erst A auf dem Stempel anhalten, dann alle ans Ziel.","Para A en el sello y luego lleva a todos a su destino.","Pare A no selo e depois leve todos ao destino.", "Dừng xe A trên dấu, sau đó đỗ mọi người.", "A'yı damga üzerinde durdur, sonra herkesi park et.", "Hentikan A di stamp, lalu parkir semua orang.", "先讓 A 停在郵戳上，再全員到站。", "Останови А на печати, а потом паркуй всех.", "Fermate A sul timbro, poi parcheggiate tutti."]
   };
   BooplandI18n.register('glide-postPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));

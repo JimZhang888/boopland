@@ -241,7 +241,7 @@ test('Translations provide matching placeholders and a label for each binding',(
   let labels;
   const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
   vm.runInNewContext(read('translations.js'),{BooplandI18n:{register:(k,d)=>{labels=d;}}});
-  assert.equal(Object.keys(labels).length,8);
+  assert.equal(Object.keys(labels).length,14);
   const args=s=>Array.from(s.matchAll(/\{\w+\}/g),m=>m[0]).sort();
   for(const d of Object.values(labels)){
     for(const m of T.types)assert.ok(d[m.name]);

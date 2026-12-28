@@ -10,8 +10,8 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf
   BooplandI18n: { register(scope, value) { assert.equal(scope, 'pancake'); translations = value; } }
 });
 
-test('every translated message exists in all eight languages with the same placeholders', () => {
-  assert.deepEqual(Object.keys(translations).sort(), ['de','en','es','fr','ja','ko','pt-BR','zh-CN']);
+test('every translated message exists in all fourteen languages with the same placeholders', () => {
+  assert.deepEqual(Object.keys(translations).sort(), ['de','en','es','fr','id','it','ja','ko','pt-BR','ru','tr','vi','zh-CN','zh-TW']);
   const keys = Object.keys(translations.en).sort();
   const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
   for (const [language, dictionary] of Object.entries(translations)) {

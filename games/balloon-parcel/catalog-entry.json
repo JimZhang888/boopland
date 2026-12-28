@@ -12,6 +12,12 @@
     "fr": {"title":"Livraison en ballon","description":"Ajoute ou lâche des ballons pour aider le corgi à survoler les toits et poser ses colis fragiles sur l’étoile."},
     "de": {"title":"Ballonpost","description":"Hilf dem Corgi mit mehr oder weniger Ballons über die Dächer und lande mit der zerbrechlichen Fracht sanft auf dem Stern."},
     "es": {"title":"Correo en globo","description":"Añade o suelta globos para que el corgi vuele sobre los tejados y deje los paquetes con cuidado en la estrella."},
-    "pt-BR": {"title":"Correio de balão","description":"Adicione ou solte balões para ajudar o corgi a passar pelos telhados e pousar os pacotes delicados na estrela."}
+    "pt-BR": {"title":"Correio de balão","description":"Adicione ou solte balões para ajudar o corgi a passar pelos telhados e pousar os pacotes delicados na estrela."},
+    "vi": {"title":"Giao hàng bằng bóng","description":"Thêm hoặc thả bóng bay để giúp một con corgi bay trên mái nhà và hạ cánh các gói dễ vỡ nhẹ nhàng trên ngôi sao."},
+    "tr": {"title":"Balonlu kurye","description":"Corgi'nin çatıların üstünde yüzmesine ve yıldıza nazikçe kırılgan paketleri indirmesine yardımcı olmak için balonları ekleyin veya bırakın."},
+    "id": {"title":"Kurir Balon","description":"Tambahkan atau lepaskan balon untuk membantu corgi berlayar di atas atap dan mendaratkan paket yang rapuh dengan lembut di bintang."},
+    "zh-TW": {"title":"氣球快遞員","description":"給柯基的包裹增減氣球，借風越過屋頂，把易碎品輕放在星星墊上。"},
+    "ru": {"title":"Курьер на шариках","description":"Добавьте или отпустите шары, чтобы помочь корги плавать над крышами и посадить хрупкие пакеты мягко на звезде."},
+    "it": {"title":"Corriere in pallone","description":"Aggiungi o rilascia palloncini per aiutare un corgi a navigare sui tetti e atterrare delicatamente pacchi fragili sulla stella."}
   }
 }

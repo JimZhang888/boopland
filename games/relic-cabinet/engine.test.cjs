@@ -143,13 +143,13 @@ test('notes are bounded; plain text survives save; malicious feedback cannot be 
   s=E.act(s,{type:'notes',text:'a'.repeat(5000)});assert.equal(s.notes.length,4000);
   s.feedback={kind:'success',item:999,html:'bad'};assert.equal(E.restore(E.serialize(s)).state.feedback,null);
 });
-test('all eight locales cover every key, content item and template placeholder',()=>{
-  assert.equal(Object.keys(L).length,8);const keys=Object.keys(L.en).sort();
+test('all fourteen locales cover every key, content item and template placeholder',()=>{
+  assert.equal(Object.keys(L).length,14);const keys=Object.keys(L.en).sort();
   const params=s=>(s.match(/\{\w+\}/g)||[]).sort();
   for(const [lang,d]of Object.entries(L)){
     assert.deepEqual(Object.keys(d).sort(),keys,lang);for(const key of keys){assert.ok(d[key].length,`${lang}.${key}`);assert.deepEqual(params(d[key]),params(L.en[key]),`${lang}.${key}`);}
     for(let i=0;i<30;i++)assert.ok(d['item'+i]);for(let i=0;i<24;i++)assert.ok(d['case'+i]);
-    if(!['zh-CN','ja'].includes(lang))for(const value of Object.values(d))assert.equal(/[\u3400-\u9fff]/.test(value),false,lang+': '+value);
+    if(!['zh-CN','zh-TW','ja'].includes(lang))for(const value of Object.values(d))assert.equal(/[\u3400-\u9fff]/.test(value),false,lang+': '+value);
   }
 });
 test('static package has local resources, both shared scripts and a complete integration record',()=>{
@@ -161,7 +161,7 @@ test('static package has local resources, both shared scripts and a complete int
   assert.ok(html.includes('../../i18n.js'));assert.ok(html.includes('../../analytics.js'));
   const entry=require('./catalog-entry.json');assert.equal(entry.category,'解谜');assert.match(entry.color,/^#[0-9a-f]{6}$/i);
   assert.equal(entry.path,'./games/relic-cabinet/index.html');assert.equal(entry.cover,'./games/relic-cabinet/cover-art-v2.webp');
-  assert.equal(Object.keys(entry.locales).length,7);for(const locale of Object.values(entry.locales)){assert.ok(locale.title.length>2);assert.ok(locale.description.length>20);}
+  assert.equal(Object.keys(entry.locales).length,13);for(const locale of Object.values(entry.locales)){assert.ok(locale.title.length>2);assert.ok(locale.description.length>20);}
   const cover=fs.readFileSync(path.join(__dirname,'cover-art-v2.webp'));
   assert.equal(cover.toString('ascii',0,4),'RIFF');assert.equal(cover.toString('ascii',8,12),'WEBP');
 });

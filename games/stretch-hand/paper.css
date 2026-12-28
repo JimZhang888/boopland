@@ -95,3 +95,9 @@ svg.empty{color:#af9d84;fill:#e6dcc9}
  .result svg,.result svg:nth-child(2){width:28px;height:28px;margin:0}
  .menu{grid-template-columns:repeat(8,1fr);margin:3px 0;gap:3px}
 }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}
+
+:root:lang(ru) header h1 { font-family: Georgia, serif; letter-spacing: normal; }

@@ -189,7 +189,7 @@ test('pre-fix v1 save remains byte-compatible and resumes all legal shop transac
   const actions=[s=>E.buyStamp(s,0),s=>E.sell(s,'graphite'),s=>E.lesson(s,'pair'),s=>E.editCard(s,s.deck[0].id,'etch'),s=>E.reroll(s),s=>E.next(s),s=>E.play(s,E.bestHand(s).ids)];
   for(const action of actions){const a=action(direct),b=action(restored);assert.equal(a.ok,true);assert.deepEqual(a,b);assert.deepEqual(restored,direct);assert.equal(E.validate(restored),true);assert.ok(Number.isFinite(restored.money));assert.deepEqual(E.deserialize(E.serialize(restored)),restored);}
 });
-test('all eight locales cover the same keys, hands, bosses and 26 stamp rules',()=>{
-  const keys=Object.keys(D.en).sort();assert.equal(Object.keys(D).length,8);
-  for(const [locale,dict] of Object.entries(D)){assert.deepEqual(Object.keys(dict).sort(),keys,locale);for(const value of Object.values(dict))assert.equal(typeof value,'string');for(const stamp of E.STAMPS){assert.ok(dict['stamp_'+stamp.id]);assert.ok(dict['desc_'+stamp.id]);}if(!['zh-CN','ja'].includes(locale))for(const [key,value] of Object.entries(dict))assert.equal(/[\u3400-\u9fff]/u.test(value),false,locale+':'+key);}
+test('all fourteen locales cover the same keys, hands, bosses and 26 stamp rules',()=>{
+  const keys=Object.keys(D.en).sort();assert.equal(Object.keys(D).length,14);
+  for(const [locale,dict] of Object.entries(D)){assert.deepEqual(Object.keys(dict).sort(),keys,locale);for(const value of Object.values(dict))assert.equal(typeof value,'string');for(const stamp of E.STAMPS){assert.ok(dict['stamp_'+stamp.id]);assert.ok(dict['desc_'+stamp.id]);}if(!['zh-CN','zh-TW','ja'].includes(locale))for(const [key,value] of Object.entries(dict))assert.equal(/[\u3400-\u9fff]/u.test(value),false,locale+':'+key);}
 });

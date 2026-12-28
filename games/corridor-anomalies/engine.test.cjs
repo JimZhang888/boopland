@@ -151,14 +151,14 @@ test('invalid actions and cross-chapter anomaly models are rejected immutably',(
   for(const action of ['forward','back','next','victory',null])assert.throws(()=>E.step(state,action));
   assert.equal(JSON.stringify(state),snapshot);assert.throws(()=>E.scene(0,'glass-1'));assert.throws(()=>E.scene(-1));
 });
-test('all eight complete dictionaries include all 32 truthful anomaly descriptions',()=>{
+test('all fourteen complete dictionaries include all 32 truthful anomaly descriptions',()=>{
   const keys=Object.keys(locales.en).sort();
-  assert.equal(Object.keys(locales).length,8);
+  assert.equal(Object.keys(locales).length,14);
   for(const [language,dict] of Object.entries(locales)){
     assert.deepEqual(Object.keys(dict).sort(),keys,language);
     for(const [key,value] of Object.entries(dict)){
       assert.equal(typeof value,'string');assert.ok(value.trim());
-      if(language!=='zh-CN'&&language!=='ja')assert.ok(!/[\u3400-\u9fff]/u.test(value),language+' '+key);
+      if(language!=='zh-CN'&&language!=='zh-TW'&&language!=='ja')assert.ok(!/[\u3400-\u9fff]/u.test(value),language+' '+key);
       assert.deepEqual((value.match(/\{\w+\}/g)||[]).sort(),(locales.en[key].match(/\{\w+\}/g)||[]).sort());
     }
     for(let i=0;i<32;i++)assert.ok(dict['a'+i].length>4);

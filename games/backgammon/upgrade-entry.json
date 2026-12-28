@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Dispute cinco pontos contra Lápis em três níveis. Veja as chances de captura, resolva 12 desafios e reveja as partidas."
+    },
+    "vi": {
+      "description": "Race Pencil đến năm trên ba mức độ khó khăn. Kiểm tra xác suất trúng, giải 12 câu đố và chơi lại mỗi ván."
+    },
+    "tr": {
+      "description": "Yarış Pencil beş üç zorluk seviyesinde. Hit şansını kontrol et, 12 puzzle çöz ve her oyunu tekrar oyna."
+    },
+    "id": {
+      "description": "Race Pencil ke lima pada tiga tingkat kesulitan. Periksa peluang, selesaikan 12 teka-teki dan mainkan kembali setiap permainan."
+    },
+    "zh-TW": {
+      "description": "和三檔鉛筆對手爭奪五分，推演打吃機率，挑戰 12 道殘局，逐局覆盤。"
+    },
+    "ru": {
+      "description": "Гонка карандаш до пяти на трех уровнях сложности. Проверьте шансы на попадание, решите 12 головоломок и повторите каждую игру."
+    },
+    "it": {
+      "description": "Matita di gara a cinque su tre livelli di difficoltà. Controlla le probabilità di colpire, risolvere 12 enigmi e rigiocare ogni partita."
     }
   }
 }

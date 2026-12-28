@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Segure para enrolar e solte no vermelho. Cumpra tarefas e encadeie esquivas no desafio diário."
+    },
+    "vi": {
+      "description": "Giữ cho tới khi mềm, thả khi đỏ. Thử làm việc văn phòng, tránh kiểm tra liên tục và đánh bại ngày."
+    },
+    "tr": {
+      "description": "Gevşemeye kadar tut, kırmızıda bırak. Masa görevleri dene, sırayla kontrollerden kaç ve günlükleri geç."
+    },
+    "id": {
+      "description": "Tahan untuk melepas, lepaskan pada merah. Cobalah tugas meja, menghindari cek berturut-turut dan mengalahkan harian."
+    },
+    "zh-TW": {
+      "description": "按住摸魚，紅燈鬆手。換工位做小任務，連躲巡查，挑戰每日目標。"
+    },
+    "ru": {
+      "description": "Держите, пока не расслабитесь, отпустите на красном. Попробуйте стол задачи, уклоняться от проверок в ряд и победить ежедневно."
+    },
+    "it": {
+      "description": "Tenere per allentare, rilasciare sul rosso. Prova compiti da scrivania, schivare i controlli in fila e battere il quotidiano."
     }
   }
 }

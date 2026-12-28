@@ -175,7 +175,7 @@ test('isolated headless browser acceptance', { skip: !chrome, timeout: 180000 },
       assert.equal(await evaluate(`localStorage.getItem('${saveKey}')`), before);
     });
 
-    await check('eight languages fit nine common portrait and landscape viewports', async () => {
+    await check('fourteen languages fit nine common portrait and landscape viewports', async () => {
       for (const [width, height] of [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]]) {
         await viewport(width, height);
         for (const language of report.languages) {

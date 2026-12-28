@@ -44,8 +44,11 @@ for remaining in range(6, 0, -1):
         pending.remove(code)
         group.add(code)
     groups.append(group)
-# Headings, translated strings and future titles keep all the other glyphs.
-groups.append(available - set(counts))
+# Menu headings and Japanese labels often need just one or two extra glyphs.
+# Keep the complete cmap, without fetching the whole remainder for one glyph.
+other = sorted(available - set(counts))
+for start in range(0, len(other), 40):
+    groups.append(set(other[start:start + 40]))
 
 faces = []
 seen = set()

@@ -12,6 +12,12 @@
     "fr": { "title": "La tour des nuages", "description": "Tracez des routes, réglez les vitesses et partagez deux pistes insulaires pour guider 78 vols au fil de six services entre vents et zones interdites." },
     "de": { "title": "Wolkenhafen-Tower", "description": "Zeichne Routen, regle das Tempo und teile zwei Inselbahnen: Leite 78 Flüge durch sechs Schichten mit wechselnden Winden und Sperrgebieten." },
     "es": { "title": "Torre del puerto nuboso", "description": "Dibuja rutas, ajusta velocidades y comparte dos pistas isleñas para guiar 78 vuelos en seis turnos de vientos cambiantes y zonas prohibidas." },
-    "pt-BR": { "title": "Torre do porto das nuvens", "description": "Desenhe rotas, ajuste velocidades e compartilhe duas pistas em ilhas para guiar 78 voos em seis turnos de ventos variáveis e zonas proibidas." }
+    "pt-BR": { "title": "Torre do porto das nuvens", "description": "Desenhe rotas, ajuste velocidades e compartilhe duas pistas em ilhas para guiar 78 voos em seis turnos de ventos variáveis e zonas proibidas." },
+    "vi": {"title":"Cảng mây","description":"Vẽ đường đi, điều chỉnh tốc độ và xem trước các đoạn đường. Đưa 78 chuyến bay qua sáu ca, hoặc thử đảo nhanh và thử thách hàng ngày."},
+    "tr": {"title":"Bulut limanı","description":"Yolları çiz, hızı ayarla ve geçişler önizle. Altı vardiya boyunca 78 uçağı yönet, ya da ada ekspresini ve günlük zorlukları dene."},
+    "id": {"title":"Pelabuhan Awan","description":"Gambar rute, atur kecepatan dan persimpangan pra-lihat. Memandu 78 penerbangan di enam shift, atau coba pulau ekspres dan tantangan sehari-hari."},
+    "zh-TW": {"title":"雲港指揮台","description":"畫航線、調速度，預演交會再放行。守好六班 78 架航班，也能挑戰雙島快線和每日郵航。"},
+    "ru": {"title":"Облачная гавань","description":"Рисуйте маршруты, регулируйте скорость и просматривайте пересечения. Направляйте 78 рейсов в течение шести смен или попробуйте островной экспресс и ежедневные вызовы."},
+    "it": {"title":"Porto tra le nuvole","description":"Disegna percorsi, regola la velocità e visualizza in anteprima gli incroci. Guida 78 voli in sei turni, o prova l'isola espressa e la sfida giornaliera."}
   }
 }

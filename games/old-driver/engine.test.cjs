@@ -129,10 +129,10 @@ test('release mark approximates coasting to a stop',()=>{
   run(game,1.2,{throttle:1});const mark=E.releasePose(game.car);
   run(game,1);assert(Math.hypot(game.car.x-mark.x,game.car.y-mark.y)<.01);
 });
-test('eight languages cover every static and dynamic key', () => {
+test('fourteen languages cover every static and dynamic key', () => {
   let messages;
   vm.runInNewContext(fs.readFileSync(`${__dirname}/translations.js`, 'utf8'), { BooplandI18n: { register: (scope, entries) => { assert.equal(scope, 'driver'); messages = entries; } } });
-  assert.equal(Object.keys(messages).length, 8);
+  assert.equal(Object.keys(messages).length, 14);
   const keys = Object.keys(messages['zh-CN']).sort();
   Object.entries(messages).forEach(([language, dictionary]) => {
     assert.deepEqual(Object.keys(dictionary).sort(), keys, language);

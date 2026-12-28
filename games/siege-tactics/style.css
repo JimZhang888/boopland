@@ -1,6 +1,6 @@
 @font-face {
   font-family: Huiwen;
-  src: url('../../assets/fonts/huiwen-lobby-later-titles.woff2') format('woff2');
+  src: url('huiwen-later-titles.woff2?v=e648b43008d5') format('woff2');
   font-display: swap;
 }
 :root {

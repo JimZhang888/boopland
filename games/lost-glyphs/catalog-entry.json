@@ -12,6 +12,12 @@
     "fr": { "title": "Le carnet des signes perdus", "description": "Déchiffrez 24 signes originaux grâce aux fresques et aux échanges silencieux de trois jardins, puis reliez leurs énigmes dans un final commun." },
     "de": { "title": "Das Buch der verlorenen Zeichen", "description": "Entschlüssle 24 eigene Zeichen anhand von Wandbildern und stummen Gesprächen in drei Gartenkapiteln und verbinde alles im Finale." },
     "es": { "title": "El cuaderno de los signos perdidos", "description": "Descifra 24 símbolos originales mediante murales y conversaciones silenciosas en tres capítulos de jardín y resuelve su final conectado." },
-    "pt-BR": { "title": "O caderno dos sinais perdidos", "description": "Decifre 24 símbolos originais em murais e conversas silenciosas, percorra três capítulos de jardim e reúna as pistas no desafio final." }
+    "pt-BR": { "title": "O caderno dos sinais perdidos", "description": "Decifre 24 símbolos originais em murais e conversas silenciosas, percorra três capítulos de jardim e reúna as pistas no desafio final." },
+    "vi": {"title":"Sổ chữ thất lạc","description":"Đọc tranh tường và các cuộc trò chuyện im lặng, giải mã 24 biểu tượng gốc trên ba chương vườn, và giải quyết một kết thúc kết nối."},
+    "tr": {"title":"Kayıp yazılar","description":"Duvar resimleri ve sessiz konuşmaları okuyun, üç bahçe bölümü boyunca 24 orijinal sembolü çözün ve bağlantılı bir final çözün."},
+    "id": {"title":"Aksara Hilang","description":"Baca lukisan dinding dan percakapan diam, decipher 24 simbol asli di tiga bab taman, dan menyelesaikan akhir yang terhubung."},
+    "zh-TW": {"title":"失落文字簿","description":"讀懂壁畫與無聲對話，破譯24個原創符號，穿過三章花園並解開跨章終局。"},
+    "ru": {"title":"Забытые знаки","description":"Читайте фрески и беседы, расшифруйте 24 оригинальных символа в трех главах сада и решите связанный финал."},
+    "it": {"title":"Segni perduti","description":"Leggi murales e conversazioni silenziose, decifra 24 simboli originali in tre capitoli del giardino e risolvi un finale connesso."}
   }
 }

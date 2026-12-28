@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Mergulho do Palito",
       "description": "Segure para girar e solte na hora certa para mergulhar sem espirrar água."
+    },
+    "vi": {
+      "title": "Người que nhảy cầu",
+      "description": "Giữ để xoay và xoay. Thả ra ngay lúc thích hợp để có một cái đổ nhỏ."
+    },
+    "tr": {
+      "title": "Çöp adam dalışı",
+      "description": "Tutarak döndür. Küçük bir sıçrama için doğru anda bırakın."
+    },
+    "id": {
+      "title": "Terjun Si Garis",
+      "description": "Pegang untuk tuck dan spin. Lepaskan di saat yang tepat untuk splash kecil."
+    },
+    "zh-TW": {
+      "title": "火柴人跳水",
+      "description": "按住團身翻轉，鬆開展體，看看幾圈之後還能壓住水花。"
+    },
+    "ru": {
+      "title": "Прыжки в воду",
+      "description": "Держите, чтобы свернуться и вернуться. Отпусти в нужный момент, чтобы взмахнуть."
+    },
+    "it": {
+      "title": "Tuffi stilizzati",
+      "description": "Tenere per piegare e girare. Lascia andare al momento giusto per un piccolo spruzzo."
     }
   }
 }

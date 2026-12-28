@@ -64,6 +64,54 @@
       'Toque no tubo para uma gota. Azul e amarelo dão verde. Vermelho e azul dão roxo. Branco clareia e tinta escurece. A mesma proporção dá a mesma cor.',
       'Treino concluído','Lave para tentar ★','Pinte a partir de 94%. Com dica ✓, com 100% sem dica ★. Desative as dicas e lave para tentar de novo. Até 12 gotas. Toque na amostra para trocar.',
       'Na pintura livre, toque em uma área ou amostra para preencher. Use o pincel para desenhar. Uma obra por desenho é salva automaticamente. Troque de folha no álbum.'
+    ],
+    "vi": [
+      "Xưởng pha màu", "Bộ sưu tập", "Cách chơi", "Mẫu", "Tập hợp của anh", "Gợi ý", "Hoàn tác", "Rửa sạch", "Sơn", "Sơn miễn phí", "Thách thức", "Đóng", "Lưu ảnh",
+      "Xem lại", "Bức ảnh kế tiếp", "Đẹp quá!", "Tất cả chín người!", "Đỏ", "Vàng", "Xanh dương", "Trắng", "Mực", "Đầu ống lên tới 94%", "Mỗi người một cái · Vàng + xanh",
+      "Sẵn sàng sơn", "Trùng hợp hoàn hảo!", "Toàn bộ · không làm lại", "Hủy bỏ giọt cuối cùng", "Thêm 1 x {c}", "Fill", "Chổi", "Trống", "Tiếp tục", "Xoá trang",
+      "Sơn", "{n} giọt", "Kỷ lục", "Xem", "Đã lưu", "Không thể lưu tiến trình", "Cỡ chổi", "Hủy vạch", "Đầu tiên thêm một giọt", "Đánh một ống để uống một giọt. Xanh và vàng tạo thành xanh lá. Đỏ và xanh tạo thành màu tím. Trắng sáng hơn, mực tối hơn. Tỷ lệ bằng nhau cho cùng một màu.",
+      "Luyện tập xong rồi", "Rửa sạch để thử ★", "Sơn 94%. Các hỗn hợp hướng dẫn nhận được ✓. Cùng 100% với ★. Tắt gợi ý và rửa lại để thử lại. Tới 12 giọt. Nhấn vào một mẫu để chuyển đổi.",
+      "Trong sơn tự do, nhấn vào một khu vực hoặc một mẫu để lấp nó. Chuyển sang cọ để vẽ. Một thiết kế cho mỗi hình ảnh được tự động lưu. Thay trang trong album."
+    ],
+    "tr": [
+      "Renk atölyesi", "Albüm", "Nasıl oynanır", "Örnek", "Senin karışımın", "İpucu", "Geri al", "Yıkama", "Boya", "Özgür boya", "Zorluklar", "Kapat", "Resim Kaydet",
+      "İzle", "Sonraki resim", "Güzel!", "Dokuz tane tamam!", "Kırmızı", "Sarı", "Mavi", "Beyaz", "Mürekkep", "%94'e ulaşacak", "Her biri birer tane · sarı + mavi",
+      "Boyamaya hazır", "Mükemmel eşleşme!", "Tam · bir düşüşü geri al", "Son damlayı geri al", "1 x {c} ekle", "Başlat", "Broşür", "Boş", "Devam et", "Sayfayı temizle",
+      "Boyanmış", "{n} damla", "Rekor", "Gör", "Kaydedildi", "İlerleme kaydedilemedi", "Broşür büyüklüğü", "Çekimleri geri al", "Önce bir damla ekle", "Bir damla için tüpünü sık. Mavi ve sarı yeşil yapıyor. Kırmızı ve mavi mor yapıyor. Beyaz aydınlatır, mürekkep koyulaştırır. Eşit oranlar aynı renk verir.",
+      "Pratik bitti", "Denemek için yıkayın", "Boya %94'e geldi. Guided mixtures kazanır ✓. 100% kendi başına ★ için eşleşir. İpuçları kapatın ve tekrar denemek için yıkayın. 12 damla kadar. Değiştirmek için bir örnekte dokun.",
+      "Özgür boya'da, bir alanı veya örnekleri doldurmak için dokun. Çizmek için fırçayı değiştir. Her resim için bir tasarım otomatik olarak kaydediliyor. Albümdeki sayfaları değiştir."
+    ],
+    "id": [
+      "Studio Warna", "Album", "Cara bermain", "Contoh", "Mix-mu", "Tips", "Urung", "Bersihkan", "Cat", "Warna bebas", "Tantangan", "Tutup", "Simpan gambar", "Putar",
+      "Gambar berikutnya", "Cantik!", "Semua sembilan lengkap!", "Merah", "Kuning", "Biru", "Putih", "Tinta", "Tap tubes untuk mencapai 94%", "Satu per satu · kuning + biru",
+      "Siap untuk melukis", "Pertandingan sempurna!", "Penuh · batalkan drop", "Batalkan drop terakhir", "Tambahkan 1 x {c}", "Penggantian", "Berus", "Kosong",
+      "Lanjutkan", "Kosongkan halaman", "Dilukis", "{n} drop", "Terbaik", "Lihat", "Tersimpan", "Progres tidak dapat disimpan", "Ukuran brush", "Batalkan stroke",
+      "Tambahkan drop pertama", "Ketuk tabung untuk satu tetes. Biru dan kuning membuat hijau. Merah dan biru membuat ungu. Putih terang, tinta gelap. Rasio yang sama memberikan warna yang sama.",
+      "Latihan selesai", "Rinse untuk mencoba ★", "Warna pada 94%. Mirip dengan IPA . Match 100% sendiri untuk ★. Matikan petunjuk dan bilas untuk mencoba lagi. Hingga 12 tetes. Tap sampel untuk beralih.",
+      "Dalam cat bebas, tekan area atau sampel untuk mengisi. Ganti ke kuas untuk menggambar. Satu desain per gambar disimpan secara otomatis. Ubah halaman dalam album."
+    ],
+    "zh-TW": [
+      "調色小畫室", "畫冊", "玩法", "樣本", "調色盤", "提示", "撤一滴", "洗盤", "上色", "自由創作", "配色挑戰", "關閉", "儲存圖片", "重畫", "下一幅", "畫好啦！", "九幅畫都完成啦！", "紅", "黃", "藍", "白", "墨", "點顏料管，調到 94%", "各一滴，黃 + 藍",
+      "可以上色了", "完全吻合！", "滿了，撤一滴試試", "撤掉最後一滴", "加一滴{c}", "填色", "畫筆", "白紙", "繼續", "清空畫紙", "已上色", "{n} 滴", "最佳", "欣賞", "已儲存", "無法儲存進度", "筆寬", "撤一筆", "先擠一滴顏料", "點顏料管擠一滴。藍和黃變綠，紅和藍變紫。白色提亮，墨色壓暗。比例一樣，顏色就一樣。",
+      "跟練完成", "洗盤再試可得星", "94% 可上色。跟練記 ✓，獨立調到 100% 得 ★。關掉提示，洗盤後再試。最多 12 滴，點色塊可換目標。", "自由創作時，點畫裡的區域或下方色塊填色。切到畫筆就能直接畫。每幅畫自動保留一份創作，點畫冊可以換紙。"
+    ],
+    "ru": [
+      "Смешай краски", "Альбом", "Как играть", "Образец", "Ваш микс", "Совет", "Отмена", "Промывка", "Краска", "Свободная краска", "Проблемы", "Закрыть", "Сохранить изображение",
+      "Повтор", "Следующее изображение", "Красиво!", "Все девять полны!", "Красный", "Желтый", "Синий", "Белый", "Чернила", "Насосные трубы достигают 94%", "По одному · желтый + синий",
+      "Готов к окраске", "Идеальное сочетание!", "Полный · отменить падение", "Отменить последнюю каплю", "Добавить 1 × {c}", "Заполнить", "Кисть", "Пусто",
+      "Продолжить", "Очистить страницу", "Покраска", "{n} капли", "Рекорд", "Смотреть", "Сохранено", "Прогресс не может быть спасен", "Размер кисти", "Отмена хода",
+      "Добавьте каплю сначала", "Нажмите трубку для одной капли. Синий и желтый делают зеленый. Красный и синий делают фиолетовый. Белый светит, чернила темнеют. Равные пропорции дают один и тот же цвет.",
+      "Практика завершена", "Промывка, чтобы попробовать ★", "Краска на 94%. Руководство смешивания получают ✓. Соответствие 100% на собственной за ★. Выключите подсказки и промыть, чтобы попробовать снова. До 12 капель. Нажмите на выборку, чтобы переключиться.",
+      "В свободной краске нажмите на область или образец, чтобы заполнить его. Переключитесь на кисть для рисования. Один дизайн на изображение сохраняется автоматически. Изменение страниц в альбоме."
+    ],
+    "it": [
+      "Mescola i colori", "Album", "Come si gioca", "Campione", "Il tuo mix", "Aiuto", "Annulla", "Risciacquare", "Pittura", "Vernice gratuita", "Sfide", "Chiudi",
+      "Salvare l'immagine", "Rivedi", "Prossima immagine", "Bellissimo!", "Tutti e nove completi!", "Rosso", "Giallo", "Blu", "Bianco", "Inchiostro", "Tubi di rubinetto per raggiungere il 94%",
+      "Uno ciascuno · Giallo + blu", "Pronto a dipingere", "La perfetta combinazione!", "Completo · Annullare una goccia", "Annullare l'ultima goccia", "Aggiungi 1 × {c}",
+      "Riempire", "Pennello", "Vuoto", "Riprendi", "Cancella pagina", "Dipinto", "{n} gocce", "Record", "Vedi", "Salvato", "I progressi non possono essere salvati",
+      "Dimensione del pennello", "Annullare il colpo", "Aggiungere una goccia prima", "Toccare un tubo per una goccia. Blu e giallo rendono verde. Rosso e blu fanno viola. Il bianco si schiarisce, l'inchiostro si scurisce. Rapporti uguali danno lo stesso colore.",
+      "La pratica completa", "Risciacquare per provare ★", "Vernice al 94%. I mix guidati guadagnano ✓. Corrispondenza 100% da soli per ★. Disattivare i suggerimenti e risciacquare per riprovare. Fino a 12 gocce. Tocca un campione per passare.",
+      "Nella pittura libera, tocca un'area o un campione per riempirlo. Passare al pennello per disegnare. Un disegno per immagine viene salvato automaticamente. Cambia le pagine dell'album."
     ]
   };
   const dict={};

@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Decifre as pistas em pares e leve luz e relíquias por cinco andares para descobrir três finais."
+    },
+    "vi": {
+      "description": "Đọc những manh mối trong sương mù. Mang ánh sáng và di vật qua 5 tầng để tìm ra 3 kết thúc."
+    },
+    "tr": {
+      "description": "Sis içinde çift işaretleri oku. Işık ve kalıntıları beş kat boyunca taşıyın ve üç son bulunuz."
+    },
+    "id": {
+      "description": "Baca petunjuk yang berpasangan di kabut. Bawa cahaya dan relik melalui lima lantai untuk menemukan tiga akhir."
+    },
+    "zh-TW": {
+      "description": "讀懂成對的霧中線索，帶著燈火和遺物穿過五層秘境，尋找三種結局。"
+    },
+    "ru": {
+      "description": "Читайте парные подсказки в тумане. Переносите свет и реликвии через пять этажей, чтобы найти три концовки."
+    },
+    "it": {
+      "description": "Leggere gli indizi accoppiati nella nebbia. Porta luce e reliquie attraverso cinque piani per trovare tre finali."
     }
   }
 }

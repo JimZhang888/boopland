@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Corrida nas costas",
       "description": "Divida os passos entre três amigos. Leve Gato de carona até o topo da pilha da frente."
+    },
+    "vi": {
+      "title": "Chạy tháp người",
+      "description": "Đặt mỗi bước cho một người chạy. Đưa Cat lên trên đỉnh của hàng đầu tiên."
+    },
+    "tr": {
+      "title": "İnsan kulesi yarışı",
+      "description": "Her hareketi bir koşucuya ver. Cat'i öndeki yığının tepesine götür."
+    },
+    "id": {
+      "title": "Balap Menara Manusia",
+      "description": "Tunjukkan setiap gerakan pada pelari. Berikan Cat lift ke atas tumpukan yang memimpin."
+    },
+    "zh-TW": {
+      "title": "疊羅漢賽跑",
+      "description": "輪流給三隻動物分步數，讓橘貓搭上順風車，在最前一摞的頂上奪冠。"
+    },
+    "ru": {
+      "title": "Гонка пирамид",
+      "description": "Назначить каждый ход бегуна. Давайте поднимем Кэт на вершину первого столба."
+    },
+    "it": {
+      "title": "Corsa in piramide",
+      "description": "Assegna ogni mossa a un corridore. Dai a Cat un sollevamento in cima alla pila principale."
     }
   }
 }

@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Patrulhe seis corredores ilustrados. Ache uma ou duas mudanças ou avance se tudo estiver igual."
+    },
+    "vi": {
+      "description": "Tuần tra 6 hành lang được minh họa. Đi tìm một hay hai thay đổi, hoặc đi tiếp khi mọi thứ im lặng."
+    },
+    "tr": {
+      "description": "Altı koridorda devriye gez. Bir ya da iki değişiklik fark et, ya da her şey sessiz olduğunda yürü."
+    },
+    "id": {
+      "description": "Patroli enam koridor yang digambarkan. Perhatikan satu atau dua perubahan, atau berjalan ketika semuanya tenang."
+    },
+    "zh-TW": {
+      "description": "巡過六座手繪迴廊，辨認晨昏裡的一處或兩處變化，也別錯過平靜無事的一輪。"
+    },
+    "ru": {
+      "description": "Патрулирование шести иллюстрированных коридоров. Отметьте одну или две изменения или продолжайте, когда все тихо."
+    },
+    "it": {
+      "description": "Pattuglia sei corridoi illustrati. Individua uno o due cambiamenti, o prosegui quando tutto è tranquillo."
     }
   }
 }

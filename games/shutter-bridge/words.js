@@ -49,6 +49,73 @@
       'Primeira foto','Dupla exposição','Vai e vem','Saltos desiguais','Três fotos','Correntezas',
       'Fotografe os peixes na altura da margem.','Ligue os degraus com duas fotos.','Fotografe o mesmo peixe em dois lugares.','Preencha os espaços com três fotos.','O papel fica. Mire no espaço vazio.','Alinhe os peixes com os traços dourados.','Desfaça a foto e mire em outro lugar.','Alto demais. Desfaça e tente de novo.','Baixo demais. Desfaça e tente de novo.','Longe demais. Desfaça e preencha o vão.','Ponte ligada!','Você atravessou!','Todos os rios vencidos!','Fotos {n} · Desfeitas {u}','Concluídas {n}/{m}  ·  ✦ {g}','Cenoura de ouro!','Ponte completa!',
       'Toque na cena ou no obturador. Cada peixe deixa um degrau de papel na altura do dorso e continua nadando.','O coelho só pisa no papel. Mantenha vãos curtos e desníveis de até uma marca da margem. O verde indica passos possíveis.','Dá para fotografar na pausa. O modo lento usa ¼ da velocidade. Avançar passa um quadro. Desfazer pausa a cena na última foto.','Atravesse sem dicas nem fotos desfeitas para ganhar uma cenoura de ouro.','Espaço para foto, P para pausa, S para câmera lenta, → para avançar, Z para desfazer, H para dica, R para reiniciar e L para fases.','Controle A para foto ou confirmar, B para desfazer ou voltar, X para câmera lenta, Y para avançar, Start para pausa, LB para ajuda e RB para dica. Use o direcional nos menus e pressione o analógico direito para reiniciar.'
+    ],
+    "vi": [
+      "Ghép cầu tí tách", "Thử lại", "Cách chơi", "Chọn màn", "Tăng hay giảm ≤ 1", "Cá nhảy giữa hai bờ. Nhấn để bắn.", "Chậm", "Tạm dừng", "Chơi", "Bước", "Hoàn tác",
+      "Đóng", "Gợi ý", "Đóng", "Màn tiếp", "Chơi lại", "Phim {n}/{m}", "Màn {n}", "Bắn lần đầu tiên", "Nhiệt độ", "Bên cạnh", "Cao và thấp", "Ba lần", "Đường sông",
+      "Bắn cá gần bờ để xây cầu.", "Dùng hai bức ảnh để liên kết các dấu vân tay ở độ cao khác nhau.", "Lại bắt cùng một con cá ở một nơi khác.", "Lấp đầy khoảng trống trong 3 đợt.",
+      "Dấu vân tay của anh ở lại. Đánh vào khoảng trống.", "Đặt cá với những đường chéo vàng.", "Thử hủy và bắn ở một chỗ khác.", "Quá cao. Hủy và thử lại.",
+      "Quá thấp. Hủy và thử lại.", "Quá xa. Hủy và lấp chỗ trống.", "Cây cầu kết nối!", "Qua sông!", "Tất cả sông đều vượt qua!", "Bắn {n} phát · {u} chiếc",
+      "Đã hoàn tất {n}/{m}  ·  ✦ {g}", "Cà rốt vàng!", "Cầu hoàn tất!", "Nhấn vào cảnh hoặc chụp. Mỗi con cá để lại một dấu chân trên giấy sau lưng, rồi bơi tiếp.",
+      "Bunny chỉ đi theo dấu vân tay. Giữ khoảng cách ngắn và thay đổi độ cao trong một dấu hiệu trên bờ. Các liên kết xanh biểu thị các bước có thể.",
+      "Anh có thể bắn khi đang tạm dừng. Chậm chạp chạy với tốc độ ¼. Step tiến một frame. Hủy bỏ các đoạn ngừng ở cảnh cuối.", "Giành được một quả cà rốt vàng mà không cần gợi ý hay hủy bỏ.",
+      "Space để bắn, P để tạm dừng, S để chậm lại, → để bước, Z để hủy, H cho gợi ý, R để thử lại, L cho các cấp độ.", "Gamepad A để bắn hoặc chọn, B để hủy hoặc trở lại, X để chậm lại, Y để bước, Start để tạm dừng, LB để giúp đỡ, RB để gợi ý. Dùng D-pad cho menu và nhấn đĩa phải để thử lại."
+    ],
+    "tr": [
+      "Çıtçıt köprü", "Tekrar dene", "Nasıl oynanır", "Bölümler", "Yükselme veya düşme ≤ 1", "İki kıyı arasında atlayan balık. Ateş etmek için dokun.", "Yavaş",
+      "Duraklat", "Oyna", "Adım", "Geri al", "Sıkıştır", "İpucu", "Kapat", "Sonraki bölüm", "Tekrar oyna", "Film {n}/{m}", "Bölüm {n}", "İlk atış", "Çift açıklık",
+      "Yan yana", "Yüksek ve düşük", "Üçlü çekim", "Balık sürüleri", "Köprü inşa etmek için kıyı yüksekliğine yakın balığı yakala.", "Farklı yükseklikte olan parmak izini birleştirmek için iki atış kullan.",
+      "Aynı balığı yeni bir yerde tekrar yakala.", "Boşlukları üç atışla doldur.", "Parmak izini bırakıyorum. Boşluk için hedef alın.", "Altın çizgilerle balıkları sırala.",
+      "Geri al ve başka bir yerde çek.", "Çok yüksek. Geri al ve tekrar dene.", "Çok düşük. Geri al ve tekrar dene.", "Çok uzak. Geri al ve boşluğu doldur.",
+      "Köprü bağlandı!", "Nehrin karşısında!", "Tüm nehirler geçildi!", "Atış {n} · NGC {u} için sonuçlar", "{n}/{m}'i temizledim  ·  ✦ {g}", "Altın havuç!",
+      "Köprü tamamlandı!", "Sahneye veya kapıya dokun. Her balık arkasında bir kağıt adım bırakır ve sonra yüzmeye devam eder.", "Bunny sadece parmak iziyle yürür. Araları kısa tutun ve yükseklik değişiklikleri kıyıdaki bir işaret içinde olsun. Yeşil bağlantılar olası adımları gösterir.",
+      "Durdurduğunuzda ateş edebilirsiniz. Yavaş hızda çalışır. Adım bir çerçeve ileri gider. Son atışta durdurma işlemini geri al.", "İpucu ve geri alma olmadan altın havuç kazan.",
+      "Atış için uzay, durdurmak için P, yavaşlamak için S → Adım için, Z geri almak için, H ipucu için, R tekrar denemek için, L seviyeler için.", "Gamepad A ateş etmek veya seçmek, B geri almak veya geri dönmek, X yavaşlamak, Y adım, Başlat durdurmak, LB yardım için, RB bir ipucu için. Menüler için D-pad'i kullan ve tekrar denemek için sağ çubuğa basın."
+    ],
+    "id": [
+      "Rakit Jembatan", "Coba lagi", "Cara bermain", "Level", "Naik atau turun ≤ 1", "Ikan melompat antara dua bank. Tekan untuk menembak.", "Lambat", "Jeda",
+      "Main", "Langkah", "Urung", "Adsorpsi", "Tips", "Tutup", "Level berikut", "Main lagi", "Film {n}/{m}", "Level {n}", "Tembak pertama", "Eksposisi ganda", "Dari sisi ke sisi",
+      "Tinggi dan rendah", "Tiga relay", "Ikan-ikan berpindah-pindah", "Snap ikan dekat bank tinggi untuk membangun jembatan.", "Gunakan dua tembakan untuk menghubungkan cetakan pada ketinggian yang berbeda.",
+      "Snap ikan yang sama lagi di tempat baru.", "Isi celah-celah dalam tiga tembakan.", "Sidik jarimu tetap ada. Arahkan ke celah.", "Jajarkan ikan dengan garis emas.",
+      "Cobalah membatalkan dan menembak di tempat lain.", "Terlalu tinggi. Batalkan dan coba lagi.", "Terlalu rendah. Batalkan dan coba lagi.", "Terlalu jauh. Undo dan mengisi celah.",
+      "Jembatan terhubung!", "Sebelah sungai!", "Semua sungai diseberangi!", "Tembak {n} · {u} Undos", "Dibebaskan {n}/{m}  ·  ✦ {g}", "Lobak emas!", "Jembatan selesai!",
+      "Tekan adegan atau penutup. Setiap ikan meninggalkan langkah kertas di belakangnya, lalu berenang.", "Bunny berjalan hanya dengan sidik jari. Jaga jarak pendek dan perubahan ketinggian dalam satu tanda di tepi. Link hijau menunjukkan langkah yang mungkin.",
+      "Kau bisa menembak saat dihentikan. Perlahan berjalan pada kecepatan ¼. Langkah maju satu frame. Undo pause pada shot terakhir.", "Menang wortel emas tanpa petunjuk atau undos.",
+      "Space untuk menembak, P untuk pause, S untuk memperlambat, → untuk langkah, Z untuk membatalkan, H untuk petunjuk, R untuk mencoba lagi, L untuk tingkat.",
+      "Gamepad A untuk menembak atau memilih, B untuk membatalkan atau kembali, X untuk memperlambat, Y untuk langkah, Mulai untuk pause, LB untuk bantuan, RB untuk petunjuk. Gunakan D-pad untuk menu dan tekan stick kanan untuk mencoba lagi."
+    ],
+    "zh-TW": [
+      "咔嚓搭橋", "重來", "玩法", "選關", "高差 ≤ 1 格", "躍出水面的魚和兩岸，點畫面拍照", "慢放", "暫停", "繼續", "逐幀", "撤回", "拍照", "提示", "關閉", "下一關", "從頭挑戰", "底片 {n}/{m}", "第 {n} 關", "初次合影", "兩次曝光", "來回穿梭",
+      "高低雙躍", "三段接力", "交錯的魚群", "等魚背接近岸高，拍照幫小兔過河。", "分兩次拍，把不同高度的紙影連起來。", "同一條魚，換個位置再拍一次。", "分三次拍，補上橋裡的空隙。", "紙影留下了，接著拍缺口。", "等魚背碰到金色虛線再拍。", "試試撤回，再換個位置拍。", "下一步太高，撤回再拍。",
+      "下一步太低，撤回再拍。", "中間隔太遠，撤回再拍。", "橋接上了！", "小兔過河啦！", "全部過河！", "用了 {n} 張底片 · 撤回 {u} 次", "已過河 {n}/{m}  ·  ✦ {g}", "金蘿蔔到手！", "紙影橋完成！", "點畫面或按快門。所有魚背都會留下一道紙影，真魚繼續遊。",
+      "小兔只踩紙影。上下不能超過岸邊標尺的一格，橫向要夠近。綠色連線表示這一步能走。", "暫停也能拍。慢放為原速的 ¼，逐幀向前一步。撤回會回到上一張拍攝時刻並暫停。", "不用提示或撤回就能贏得金蘿蔔。", "空格拍照，P 暫停，S 慢放，→ 逐幀，Z 撤回，H 提示，R 重來，L 選關。",
+      "手柄 A 拍照或確認，B 撤回或返回，X 慢放，Y 逐幀，Start 暫停，LB 玩法，RB 提示，方向鍵選選單，按右搖桿重來。"
+    ],
+    "ru": [
+      "Собери мост", "Ещё раз", "Как играть", "Уровни", "Повышение или понижение ≤ 1", "Рыба прыгает между двумя берегами. Нажмите, чтобы стрелять.", "Медленно",
+      "Пауза", "Играть", "Шаг", "Отмена", "Снап", "Совет", "Закрыть", "Дальше", "Ещё раз", "Фильм {n}/{m}", "Уровень {n}", "Первый выстрел", "Двойное воздействие",
+      "Сбоку в сторону", "Высокая и низкая", "Тройной взгляд", "Перекрестные течения", "Прицепить рыбу вблизи высоты банков, чтобы построить мост.", "Используйте два снимка, чтобы связать печати на разных высотах.",
+      "Снимите ту же рыбу снова в новом месте.", "Заполните пробелы в трех выстрелах.", "Твои отпечатки останутся. Цель для разрыва.", "Выравнивайте рыбу с золотыми тире.",
+      "Попробуйте отменить и снимать в другом месте.", "Слишком высокая. Отменить и попытаться снова.", "Слишком низко. Отменить и попытаться снова.",
+      "Слишком далеко. Отменить и заполнить пробел.", "Мост подключен!", "Через реку!", "Все реки пересечены!", "Выстрелы {n} · Незарегистрированные {u}",
+      "Расчищено {n}/{m}  ·  ✦ {g}", "Золотая морковь!", "Мост готов!", "Нажмите на сцену или затвор. Каждая рыба оставляет бумажный шаг на спине, а затем плавает дальше.",
+      "Кролик ходит только по отпечаткам. Зазоры должны быть небольшими, а изменения высоты должны быть в пределах одной отметки на берегу. Зеленые ссылки показывают возможные шаги.",
+      "Вы можете стрелять, пока приостановлен. Медленные движения на ¼ скорости. Шаг продвигает на один кадр. Отмена паузы на последнем кадре.", "Выиграйте золотой морковь без подсказок или отмены.",
+      "Пространство, чтобы стрелять, P, чтобы приостановить, S, чтобы замедлить, → шаг, Z, чтобы отменить, H для подсказки, R, чтобы повторить, L для уровней.",
+      "Геймпад A стрелять или выбрать, B отменить или вернуться, X, чтобы замедлить, Y, чтобы шаг, Начало, чтобы приостановить, LB для помощи, RB для подсказки. Используйте D-pad для меню и нажмите правый стержень, чтобы повторить."
+    ],
+    "it": [
+      "Ponte a incastro", "Riprova", "Come si gioca", "Livelli", "Aumento o diminuzione ≤ 1", "Pesce che salta tra due banche. Toccare per sparare.", "Lento",
+      "Pausa", "Gioca", "Passo", "Annulla", "Assorbimento", "Aiuto", "Chiudi", "Livello dopo", "Rigioca", "Foglio di supporto {n}/{m}", "Livello {n}", "Il primo colpo",
+      "Doppia esposizione", "Da lato a lato", "Alto e basso", "Tripla presa", "Correnti incrociate", "Snap il pesce vicino al livello della banca per costruire un ponte.",
+      "Utilizza due scatti per collegare stampe a altezze diverse.", "Scatta lo stesso pesce in un nuovo punto.", "Riempire le lacune in tre colpi.", "Le tue impronte rimangono. Mirare per il divario.",
+      "Allineare il pesce con i trattini d'oro.", "Prova a annullare e scattare in un altro punto.", "Troppo in alto. Annulla e riprova.", "Troppo basso. Annulla e riprova.",
+      "Troppo lontano. Annulla e riempi il vuoto.", "Bridge collegato!", "Dall'altra parte del fiume!", "Tutti i fiumi attraversati!", "Colpi {n} · Undos {u}",
+      "Cancellato {n}/{m}  ·  ✦ {g}", "Carota d'oro!", "Ponte completo!", "Toccare la scena o l'otturatore. Ogni pesce lascia un passo di carta sulla sua schiena, poi nuota.",
+      "Coniglio cammina su stampe solo. Mantenere gli spazi brevi e i cambiamenti di altezza entro un segno sulla banca. I collegamenti verdi mostrano i possibili passaggi.",
+      "Puoi sparare mentre sei in pausa. Lento corre a ¼ di velocità. Step avanza di un fotogramma. Annulla le pause all'ultimo scatto.", "Vinci una carota d'oro senza suggerimenti o disfare.",
+      "Spazio per sparare, P per mettere in pausa, S per rallentare, → Premere per passare, Z per annullare, H per un suggerimento, R per riprovare, L per i livelli.",
+      "Gamepad A per sparare o selezionare, B per annullare o tornare, X per rallentare, Y per passo, Start per mettere in pausa, LB per aiuto, RB per un suggerimento. Usa il D-pad per i menu e premi la levetta destra per riprovare."
     ]
   };
   const extra='stars classic toggle aim more link miss detour starClear starWin swap ready high low far pickInfo starRule'.split(' ');
@@ -100,6 +167,45 @@
       'Subida de {x} marcas. Desfaça e mire mais baixo.','Descida de {x} marcas. Desfaça e mire mais alto.','Distância de {x} vezes o limite. Desfaça e aproxime.',
       'Quatro variantes por fase. Toque de novo na fase atual para trocar os alvos. Os pontos mostram seu progresso.',
       'Em Estrelas, fotografe o ponto do dorso dentro de cada moldura. O coelho precisa pisar em todos os degraus com estrela. C ou RT troca de modo. Cada modo salva seu progresso.'
+    ],
+    "vi": [
+      "Đi săn sao", "Cổ điển", "Chuyển chế độ · C / RT", "Đặt một chấm ở bên trong mỗi hộp sao. Đưa chúng qua một con đường.", "Một hộp sao trống. Thử quay chậm đi.",
+      "Bây giờ liên kết các ngôi sao với hai bờ.", "Lỡ một cái hộp. Hủy và nhắm chấm.", "Đi ra khỏi đường đi. Hủy và kết nối lại.", "Bunny đã hạ cánh trên tất cả các ngôi sao ({n})!",
+      "Ngôi sao đã được thu thập!", "Mục tiêu mới", "Sẵn sàng vượt qua", "Trên {x} bậc thang. Hủy và thử xuống thấp hơn.", "Xuống {x} bậc thang. Hủy và thử cao hơn.",
+      "Khoảng cách là {x} lần giới hạn. Hủy và lấp đầy nó.", "Bốn bản vẽ mỗi cấp. Nhấn vào cấp độ hiện tại một lần nữa để thay đổi mục tiêu. Các chấm theo dõi mỗi bản vẽ.",
+      "Trong Star hunt, chụp ảnh một chấm lưng cá bên trong mỗi hộp sao. Bunny phải bước lên từng dấu chân có sao. C hay RT chuyển chế độ. Mỗi người giữ tiến trình riêng của mình."
+    ],
+    "tr": [
+      "Yıldız avcılığı", "Klasik", "Modları değiştir · C / RT", "Her yıldız kutusunun içine bir nokta yerleştir. Onların arasından bir yol yap.", "Yıldız kutusu boş. Yavaş çekim dene.",
+      "Şimdi yıldızları iki kıyıya bağla.", "Bir kutu kaçırdım. Geri al ve noktayı hedef al.", "Yoldan çekil. Geri al ve tekrar bağla.", "Bunny tüm yıldızlara inmiş ({n})!",
+      "Yıldızlar toplandı!", "Yeni hedefler", "Geçmeye hazırım", "{x} merdiven. Geri al ve aşağıya in.", "{x} merdiven. Geri al ve daha yüksekte dene.",
+      "Gap sınırın {x} katı. Geri al ve doldur.", "Her seviye için dört düzenleme. Hedefleri değiştirmek için mevcut seviyeye tekrar dokun. Noktalar her düzeni takip ediyor.",
+      "Star Hunt'ta, her yıldız kutusu içinde bir balığın arka noktasını fotoğraflayın. Bunny her yıldızlı iz üzerinde ayak bastı. C veya RT modu değiştirir. Her biri kendi ilerlemesini koruyor."
+    ],
+    "id": [
+      "Berburu bintang", "Klasik", "Mod switch · C / RT", "Snap titik balik di dalam setiap kotak bintang. Bangun jalan melalui mereka.", "Kotak bintang kosong. Coba slow motion.",
+      "Sekarang hubungkan bintang-bintang ke kedua tepi.", "Terlepas kotak. Undo dan aim titik.", "Star keluar dari jalan. Batalkan dan sambungkan kembali.",
+      "Bunny mendarat di semua bintang ({n})!", "Bintang dikumpulkan!", "Target baru", "Siap untuk menyeberangi", "{x} tangga. Undo dan coba lebih rendah.",
+      "Turun {x} tangga. Undo dan coba lebih tinggi.", "Gap adalah {x} kali batas. Undo dan mengisi itu.", "Empat tata letak per tingkat. Tekan tingkat saat ini lagi untuk mengubah target. Titik-titik melacak setiap tata letak.",
+      "Dalam Star Hunt, foto titik punggung ikan di dalam setiap kotak bintang. Bunny harus melangkah pada setiap cetakan bintang. C atau RT mengganti mode. Masing-masing menjaga kemajuannya sendiri."
+    ],
+    "zh-TW": [
+      "摘星", "普通", "切換普通與摘星模式 · C / RT", "魚背圓點進入星框時拍照，再連通兩岸。", "還有星框沒拍到，試試慢放。", "星臺拍齊了，讓小兔踩著星臺過河。", "沒拍進星框。撤回，對準魚背圓點。", "走不到星臺，撤回補橋。", "摘到 {n} 顆星，小兔過河啦！", "摘星成功！",
+      "換星位", "可以過河", "上坡太高（{x} 格），撤回再拍。", "下坡太低（{x} 格），撤回再拍。", "間距是步幅的 {x} 倍，撤回補橋。", "每關有四種星位。再點當前關可換題。小圓點記錄每種星位的成績。", "摘星時，把魚背圓點拍進每個星框。星星落在紙影上，小兔必須踩到它們才能過河。按 C 或手柄 RT 切換模式，各自保留進度。"
+    ],
+    "ru": [
+      "Охота на звезды", "Классика", "Переключатель режимов · C / RT", "Присоедините обратную точку внутри каждой звезды. Постройте путь через них.", "Звездная коробка пуста. Попробуйте замедленный режим.",
+      "Теперь связать звезды к обоим берегам.", "Пропустил коробку. Отменить и нацелиться на точку.", "Звезда с дороги. Отменить и повторно подключить его.",
+      "Кролик приземлился на все звезды ({n})!", "Звезды собраны!", "Новые целевые показатели", "Готов к пересечению", "Вверх {x} ступеньки. Отменить и попробовать ниже.",
+      "Спускается {x} ступеньки. Отменить и попробовать выше.", "Разрыв в {x} раза превышает предел. Отменить и заполнить его.", "Четыре макета на уровень. Нажмите текущий уровень снова, чтобы изменить цели. Точки отслеживают каждый макет.",
+      "В Star Hunt фотографируйте точку спины рыбы внутри каждого звездного ящика. Кролик должен ступить на каждом звездообразном печати. C или RT переключает режимы. Каждый сохраняет свой собственный прогресс."
+    ],
+    "it": [
+      "Caccia alle stelle", "Classico", "Commutare le modalità · C / RT", "Snap un punto posteriore all'interno di ogni scatola stella. Costruisci un percorso attraverso di loro.",
+      "Una scatola stella è vuota. Prova il rallentatore.", "Ora collega le stelle a entrambe le banche.", "Ho perso una scatola. Annulla e mirare il punto.",
+      "Star fuori dal sentiero. Annullare e riconnetterlo.", "Bunny è atterrato su tutte le stelle ({n})!", "Stelle raccolte!", "Nuovi obiettivi", "Pronto a attraversare",
+      "Su {x} gradini. Annulla e prova più in basso.", "Discendere {x} gradini. Annulla e prova più in alto.", "Gap è {x} volte il limite. Annulla e riempilo.",
+      "Quattro layout per livello. Toccare nuovamente il livello corrente per cambiare gli obiettivi. I punti tracciano ogni layout.", "In Star hunt, fotografa un punto sul dorso di un pesce all'interno di ogni scatola stella. Bunny deve calpestare ogni stampa stellata. C o RT cambiano le modalità. Ognuno mantiene il proprio progresso."
     ]
   };
   const aligned={
@@ -110,7 +216,13 @@
     fr:'Étoile en vue. Prenez la photo !',
     de:'Stern im Rahmen. Jetzt fotografieren!',
     es:'¡Estrella alineada! Haz la foto.',
-    'pt-BR':'Estrela alinhada. Tire a foto!'
+    'pt-BR':'Estrela alinhada. Tire a foto!',
+    "vi": "Sao sắp xếp. Bắn đi!",
+    "tr": "Yıldızlar sıraya girdi. Atış yap!",
+    "id": "Bintang berbaris. Tembak!",
+    "zh-TW": "星框對準了，可以拍照！",
+    "ru": "Звезда выстроилась. Выстрели!",
+    "it": "Stella allineata. Prendi un colpo!"
   };
   const starMedal={
     'zh-CN':'不用提示或撤回就能赢得金星。',
@@ -120,7 +232,13 @@
     fr:'Traversez sans indice ni annulation pour gagner une étoile en or.',
     de:'Für einen Goldstern brauchst du den Weg ohne Tipp und ohne Zurück.',
     es:'Cruza sin pistas ni deshacer fotos para ganar una estrella de oro.',
-    'pt-BR':'Atravesse sem dicas nem fotos desfeitas para ganhar uma estrela de ouro.'
+    'pt-BR':'Atravesse sem dicas nem fotos desfeitas para ganhar uma estrela de ouro.',
+    "vi": "Giành ngôi sao vàng mà không cần gợi ý hay hủy bỏ.",
+    "tr": "İpuçları ve geri almasız altın yıldız kazan.",
+    "id": "Menang bintang emas tanpa petunjuk atau undos.",
+    "zh-TW": "不用提示或撤回就能贏得金星。",
+    "ru": "Выиграйте золотую звезду без подсказок или отмены.",
+    "it": "Vinci una stella d'oro senza suggerimenti o disfare."
   };
   BooplandI18n.register('shutter-bridge',Object.fromEntries(Object.entries(lines).map(([lang,values])=>
     [lang,Object.fromEntries([...keys.map((key,i)=>[key,values[i]]),...extra.map((key,i)=>[key,starLines[lang][i]]),['starMedal',starMedal[lang]],['aligned',aligned[lang]]])])));

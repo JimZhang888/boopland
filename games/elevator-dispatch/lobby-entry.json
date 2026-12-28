@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "O ascensorista",
       "description": "Opere um elevador antigo de quatro lugares em um prédio de cinco andares. Planeje as paradas por três turnos antes que os passageiros percam a paciência."
+    },
+    "vi": {
+      "title": "Trực thang máy",
+      "description": "Kế hoạch dừng trên 5 tầng. Chọn khu vực lên tàu và tiết kiệm chỗ cho hành lý và những người đi bộ vội vã trong 5 ngày và một thử thách hàng ngày."
+    },
+    "tr": {
+      "title": "Asansör görevlisi",
+      "description": "Plan beş kat üzerinde durdu. Beş gün boyunca ve günlük bir zorlukla, binme bölgelerini seçin ve bagaj ve aceleci bisikletçiler için yer ayırın."
+    },
+    "id": {
+      "title": "Petugas Lift",
+      "description": "Rencana berhenti di lima lantai. Pilih zona pendaratan dan simpan ruang untuk bagasi dan pengendara yang terburu-buru selama lima hari dan tantangan sehari-hari."
+    },
+    "zh-TW": {
+      "title": "電梯值班員",
+      "description": "在五層老樓排好停靠順序，分割槽接客，為行李和急客留座。挑戰五天班表和每日客流。"
+    },
+    "ru": {
+      "title": "Лифтёр",
+      "description": "План остановок на пяти этажах. Выберите зоны посадки и сохраните место для багажа и спешивших гонщиков в течение пяти дней и ежедневного вызова."
+    },
+    "it": {
+      "title": "Ascensorista",
+      "description": "Piano ferma su cinque piani. Scegli le zone di imbarco e risparmia spazio per i bagagli e i ciclisti in fretta per cinque giorni e una sfida giornaliera."
     }
   }
 }

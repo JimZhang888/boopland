@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Pátio de trens",
       "description": "Engate vagões, use as linhas livres para mudar a ordem e leve-os até a bandeira. 72 fases e um desafio diário."
+    },
+    "vi": {
+      "title": "Ga điều phối tàu",
+      "description": "Lùi lại để thu thập xe ngựa, sử dụng đường ray dự phòng để phân loại chúng và giao mỗi đơn hàng cho cờ của nó. Thử 72 câu đố và chạy mỗi ngày."
+    },
+    "tr": {
+      "title": "Tren istasyonu",
+      "description": "Vagonları toplamak için geri çekil, onları ayırmak için yedek rayları kullan ve her emri bayrağına teslim et. 72 puzzle ve günlük bir koşu dene."
+    },
+    "id": {
+      "title": "Stasiun Langsir",
+      "description": "Back up untuk mengumpulkan kereta, gunakan rel cadangan untuk memisahkan mereka dan mengirimkan setiap pesanan ke benderanya. Coba 72 teka-teki dan lari sehari-hari."
+    },
+    "zh-TW": {
+      "title": "小小編組站",
+      "description": "倒車掛上彩色車廂，借空軌調換順序。把列車送到旗子下，挑戰 72 關和每日調車單。"
+    },
+    "ru": {
+      "title": "Сортировочная станция",
+      "description": "Задняя часть, чтобы собрать вагоны, использовать запасные треки, чтобы сортировать их и доставить каждый заказ к своему флагу. Попробуйте 72 головоломки и ежедневный запуск."
+    },
+    "it": {
+      "title": "Scalo ferroviario",
+      "description": "Fai marcia indietro per raccogliere i carri, usa i binari di scorta per ordinarli e consegnare ogni ordine alla sua bandiera. Prova 72 puzzle e una corsa giornaliera."
     }
   }
 }

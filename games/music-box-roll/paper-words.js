@@ -1,78 +1,78 @@
 (() => {
-  const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const dict = Object.fromEntries(languages.map(lang=>[lang,{}]));
-  const rows = `box|八音盒|Music box|オルゴール|오르골|Musique|Spieluhr|Caja|Caixinha
-repair|纸带修复|Repair|帯の修復|띠 수선|Réparer|Reparatur|Reparar|Reparar
-design|纸艺台|Paper art|紙あそび|종이 공방|Papier|Papier|Papel|Papel
-pause|暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausar
-resume|继续|Resume|続ける|계속|Reprendre|Weiter|Seguir|Continuar
-volatile|仅本次有效|Session only|一時保存のみ|임시 보관|Session seule|Nur temporär|Solo esta sesión|Só nesta sessão
-silent|无声纸艺|Silent paper craft|音のない紙工房|무음 종이 공방|Atelier silencieux|Stilles Basteln|Taller silencioso|Oficina silenciosa
-ch0|晨雀 · 直线|Sparrow · Lines|すずめと直線|참새와 직선|Moineau · Traits|Spatz · Linien|Gorrión · Líneas|Pardal · Linhas
-ch1|雨滴 · 折角|Rain · Corners|雨と角|빗방울과 모서리|Pluie · Angles|Regen · Ecken|Lluvia · Ángulos|Chuva · Cantos
-ch2|纸舟 · 铆钉|Boat · Rivets|小舟と留め具|종이배와 핀|Bateau · Rivets|Boot · Nieten|Barco · Remaches|Barco · Rebites
-ch3|星夜 · 镜像|Stars · Mirrors|星と鏡|별과 거울|Étoiles · Miroirs|Sterne · Spiegel|Estrellas · Espejos|Estrelas · Espelhos
-levels|图册|Cards|図案|도안|Cartes|Karten|Fichas|Cartas
-album|收藏|Album|作品集|보관함|Album|Album|Álbum|Álbum
-steps|压印 {n} / {m}|Stamps {n} / {m}|スタンプ {n} / {m}|도장 {n} / {m}|Tampons {n} / {m}|Stempel {n} / {m}|Sellos {n} / {m}|Carimbos {n} / {m}
-stamp|印章|Stamp|スタンプ|도장|Tampon|Stempel|Sello|Carimbo
-left|差 {n} 格|{n} left|残り {n} マス|{n}칸 남음|Écart · {n}|{n} übrig|Faltan {n}|Faltam {n}
-hole|孔|Hole|穴|구멍|Trou|Loch|Agujero|Furo
-empty|空白|Blank|空白|빈칸|Vide|Leer|Vacío|Vazio
-match|吻合|Match|一致|일치|Correct|Richtig|Correcto|Correto
-need|打孔|Punch|穴をあける|뚫기|Percer|Lochen|Perforar|Furar
-extra|补孔|Patch|ふさぐ|메우기|Boucher|Schließen|Tapar|Tapar
-pinned|铆钉固定，换个位置|Rivet in the way|留め具には押せません|핀 위는 불가|Un rivet bloque|Niete im Weg|Hay un remache|Há um rebite
-edge|印章超出纸边|Outside the paper|紙からはみ出します|종이 밖이에요|Hors du papier|Außerhalb|Fuera del papel|Fora do papel
-cancelled|镜像完全重合，换个位置|Mirrors cancel here|鏡と重なり変化なし|거울과 겹쳐요|Les reflets s’annulent|Spiegelungen heben sich auf|Los reflejos se anulan|Reflexos se anulam
-same|图案没有变化|No change|変化なし|변화 없음|Aucun changement|Unverändert|Sin cambios|Sem alterações
-undo|撤销|Undo|元に戻す|실행 취소|Annuler|Zurück|Deshacer|Desfazer
-redo|重做|Redo|やり直す|다시 실행|Rétablir|Wiederholen|Rehacer|Refazer
-retry|重试|Retry|再挑戦|재시도|Réessayer|Neustart|Reintentar|Tentar de novo
-hint|提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica
-result|查看成果|Result|結果|결과|Bilan|Ergebnis|Resultado|Resultado
-done|修复完成|Restored|修復完了|수선 완료|Réparation réussie|Repariert|¡Reparado!|Restaurado
-next|下一张|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima
-perfect|不用提示，拿到金星！|A gold star without hints!|ヒントなしで金の星！|힌트 없이 금별 획득!|Une étoile sans indice !|Goldstern ohne Tipp!|¡Estrella sin pistas!|Estrela sem dicas!
-custom|挑战此图|Puzzle|この絵で遊ぶ|도전|Défi|Rätsel|Reto|Desafio
-again|换一局|Remix|別の配置|새 배치|Nouveau|Neu|Otra|Outro
-draw|画笔|Pen|ペン|펜|Crayon|Stift|Lápiz|Lápis
-select|框选|Select|範囲選択|영역 선택|Sélection|Auswahl|Selección|Seleção
-fill|填满|Fill|埋める|채우기|Remplir|Füllen|Rellenar|Preencher
-erase|擦除|Erase|消す|지우기|Effacer|Löschen|Borrar|Apagar
-flip|左右翻转|Flip horizontally|左右反転|좌우 반전|Retourner|Spiegeln|Reflejar|Espelhar
-invert|反选孔位|Invert|白黒反転|반전|Inverser|Umkehren|Invertir|Inverter
-copy|复制|Copy|コピー|복사|Copier|Kopieren|Copiar|Copiar
-blank|新纸|New sheet|新しい紙|새 종이|Nouvelle feuille|Neues Blatt|Papel nuevo|Papel novo
-save|收藏新版|Save copy|版を保存|사본 저장|Enregistrer|Speichern|Guardar|Salvar
-sheet|整张纸|Whole sheet|紙全体|전체 종이|Feuille entière|Ganzes Blatt|Hoja entera|Folha inteira
-holes|{n} 个孔|{n} holes|穴 {n} 個|구멍 {n}개|Trous · {n}|Löcher · {n}|Agujeros · {n}|Furos · {n}
-name|作品名|Name|作品名|작품명|Nom|Name|Nombre|Nome
-rename|改名|Rename|改名|이름 변경|Renommer|Umbenennen|Renombrar|Renomear
-delete|删除|Delete|削除|삭제|Supprimer|Löschen|Eliminar|Excluir
-load|载入|Load|開く|불러오기|Charger|Laden|Abrir|Abrir
-pin|置顶|Pin|固定|고정|Épingler|Anheften|Fijar|Fixar
-draft|当前草稿|Draft|下書き|초안|Brouillon|Entwurf|Borrador|Rascunho
-compare|对比|Compare|比較|비교|Comparer|Vergleich|Comparar|Comparar
-diff|红框标出 {n} 处不同|{n} differences outlined in red|違う {n} マスを赤枠で表示|다른 {n}칸은 빨간 테두리|Écarts en rouge · {n}|Rot markierte Unterschiede · {n}|Diferencias en rojo · {n}|Diferenças em vermelho · {n}
-remove|删除「{name}」？|Delete “{name}”?|「{name}」を削除？|‘{name}’ 삭제할까요?|Supprimer « {name} » ?|„{name}“ löschen?|¿Eliminar «{name}»?|Excluir “{name}”?
-full|已满，请先删除一个版本。|Album full. Delete a copy first.|満杯です。先に一つ削除してください。|공간이 부족해요. 사본을 삭제하세요.|Album plein. Supprimez une copie.|Album voll. Lösche eine Kopie.|Álbum lleno. Elimina una copia.|Álbum cheio. Exclua uma cópia.
-straight|点三个圆环的中间，一次打三个孔。|Tap the middle of three rings to punch all three.|輪が3つ並んだ真ん中を押そう。|고리 세 개의 가운데를 눌러요.|Touchez l’anneau central des trois.|Tippe in die Mitte von drei Ringen.|Toca el centro de los tres aros.|Toque no meio dos três aros.
-rule|选印章，点格子落下红心。压两次会还原。|Pick a stamp. Tap to place its red dot. Twice cancels.|赤い点を置くマスをタップ。2回で元通り。|도장을 골라 빨간 점을 놓아요. 두 번 찍으면 원래대로!|Posez le point rouge. Deux passages s’annulent.|Setze den roten Punkt. Zweimal hebt sich auf.|Coloca el punto rojo. Dos pasadas se anulan.|Posicione o ponto vermelho. Duas vezes se anulam.
-rule2|在步数内消除所有圆环和叉。按住预览，拖出纸面取消。|Clear rings and crosses within the limit. Hold to preview, slide off to cancel.|回数内に輪と×を消そう。長押しで確認、紙の外で中止。|횟수 안에 고리와 ×를 없애세요. 길게 눌러 확인하고 종이 밖에서 취소하세요.|Effacez ronds et croix en respectant la limite. Maintenez pour voir, sortez pour annuler.|Entferne alle Kreise und Kreuze im Zuglimit. Halten zeigt die Vorschau, hinausziehen bricht ab.|Quita aros y cruces sin superar el límite. Mantén para ver y sal del papel para cancelar.|Remova aros e cruzes dentro do limite. Segure para ver e saia do papel para cancelar.
-bolts|绕开铜铆钉，印章不能盖住它。|Keep the stamp off brass rivets.|留め具を避けて押そう。|황동 핀을 피하세요.|Évitez les rivets en laiton.|Meide die Messingnieten.|Evita los remaches.|Evite os rebites.
-twin|沿中线同时镜印，重叠处抵消。|The fold mirrors stamps. Overlaps cancel.|中央で鏡写し。重なると消えます。|중심선 양쪽에 찍혀요. 겹치면 취소돼요.|Le pli reflète le motif. Les doubles s’annulent.|Die Falte spiegelt. Überlappungen heben sich auf.|El pliegue refleja. Lo superpuesto se anula.|A dobra espelha. Sobreposições se anulam.
-both|镜印重叠抵消，避开铆钉。|Mirror stamps cancel overlaps. Avoid rivets.|鏡と重なると相殺。留め具に注意。|겹치면 취소돼요. 핀을 피하세요.|Reflets doublés annulés. Évitez les rivets.|Doppelte Abdrücke entfallen. Meide Nieten.|Reflejos dobles se anulan. Evita remaches.|Reflexos duplos se anulam. Evite rebites.
-award|不用提示完成可得金星。可撤销或重试。|Finish without hints for a star. Undo or retry freely.|ヒントなしで星。やり直しは自由。|힌트 없이 별을 받아요. 취소와 재도전은 자유예요.|Une étoile sans indice. Annulation et nouvel essai libres.|Ohne Tipp gibt es einen Stern. Zurück und Neustart sind frei.|Gana una estrella sin pistas. Puedes deshacer o reintentar.|Ganhe uma estrela sem dicas. Pode desfazer ou recomeçar.
-aim|点高亮的红心。此局已使用提示。|Tap the highlighted dot. Hint used.|赤い点をタップ。ヒント使用済み。|빨간 점을 누르세요. 힌트 사용됨.|Touchez le point rouge. Indice utilisé.|Tippe auf den roten Punkt. Tipp genutzt.|Toca el punto rojo. Pista usada.|Toque no ponto vermelho. Dica usada.
-back|余下步数不够，请撤销一步再试。|Too few stamps left. Undo a move.|残り回数不足。一手戻そう。|남은 횟수가 부족해요. 한 수 되돌려요.|Plus assez de coups. Annulez un geste.|Zu wenige Züge. Gehe einen Zug zurück.|Faltan pasos. Deshaz un movimiento.|Faltam jogadas. Desfaça uma.
-failed|印章用完了，还有圆环或叉。撤销或重试。|Out of stamps. Undo or retry.|回数切れ。戻すか再挑戦。|도장을 다 썼어요. 취소하거나 다시 해요.|Plus de tampons. Annulez ou réessayez.|Keine Züge mehr. Zurück oder Neustart.|Sin sellos. Deshaz o reintenta.|Sem carimbos. Desfaça ou recomece.
-drawing|点或拖动打孔，从孔上起笔可擦除。|Tap or drag. Start on a hole to erase.|タップやドラッグで穴を開け、穴からなぞると消せます。|누르거나 드래그해요. 구멍에서 시작하면 지워져요.|Touchez ou glissez. Partez d’un trou pour effacer.|Tippen oder ziehen. Beginne am Loch zum Löschen.|Toca o arrastra. Empieza en un agujero para borrar.|Toque ou arraste. Comece em um furo para apagar.
-selecting|拖出选区，或依次点两个对角。|Drag a box or tap opposite corners.|ドラッグまたは対角を順にタップ。|드래그하거나 대각선 두 점을 눌러요.|Glissez ou touchez deux coins opposés.|Ziehe oder tippe zwei gegenüberliegende Ecken an.|Arrastra o toca dos esquinas opuestas.|Arraste ou toque em dois cantos opostos.
-other|再点对角确定选区。|Tap the opposite corner.|反対の角をタップ。|맞은편 모서리를 눌러요.|Touchez le coin opposé.|Tippe die gegenüberliegende Ecke an.|Toca la esquina opuesta.|Toque no canto oposto.
-batch|选区内可填、擦、反选、镜像或复制。|Fill, erase, invert, flip or copy the selection.|選択範囲を塗る、消す、反転、鏡写し、コピー。|선택 영역 채우기, 지우기, 반전, 대칭, 복사.|Remplir, effacer, inverser, retourner ou copier.|Füllen, löschen, umkehren, spiegeln oder kopieren.|Rellena, borra, invierte, refleja o copia.|Preencha, apague, inverta, espelhe ou copie.
-pasting|点目标左上角，连同空白一起粘贴。|Tap top left to paste, including blanks.|貼り先の左上をタップ。空白もコピー。|왼쪽 위를 눌러 빈칸까지 붙여요.|Touchez en haut à gauche pour coller, vides compris.|Tippe zum Einfügen oben links. Leere Felder zählen mit.|Toca arriba a la izquierda. Se pegan también los huecos.|Toque no canto superior esquerdo. Inclui os vazios.
-archive|收藏后可对比版本，或把图案变成一局四步谜题。|Save to compare versions or turn a print into a four-move puzzle.|保存すると版の比較や4手のパズルができます。|저장하면 비교하거나 네 수 퍼즐로 만들 수 있어요.|Enregistrez pour comparer ou créer un défi en quatre coups.|Speichere zum Vergleichen oder für ein Rätsel in vier Zügen.|Guarda para comparar o crear un reto de cuatro pasos.|Salve para comparar ou criar um desafio de quatro jogadas.`;
+  const rows = `box|八音盒|Music box|オルゴール|오르골|Musique|Spieluhr|Caja|Caixinha|Hộp nhạc|Müzik kutusu|Kotak musik|八音盒|Шкатулка|Scatola di musica
+repair|纸带修复|Repair|帯の修復|띠 수선|Réparer|Reparatur|Reparar|Reparar|Sửa chữa|Tamir et|Perbaiki|紙帶修復|Ремонт|Riparazione
+design|纸艺台|Paper art|紙あそび|종이 공방|Papier|Papier|Papel|Papel|Nghệ thuật giấy|Kağıt sanat|Seni kertas|紙藝臺|Оформление|Arte della carta
+pause|暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausar|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa
+resume|继续|Resume|続ける|계속|Reprendre|Weiter|Seguir|Continuar|Tiếp tục|Devam et|Lanjutkan|繼續|Продолжить|Riprendi
+volatile|仅本次有效|Session only|一時保存のみ|임시 보관|Session seule|Nur temporär|Solo esta sesión|Só nesta sessão|Chỉ phiên này|Bu oturumda|Hanya sesi ini|僅本次有效|Только сейчас|Solo per ora
+silent|无声纸艺|Silent paper craft|音のない紙工房|무음 종이 공방|Atelier silencieux|Stilles Basteln|Taller silencioso|Oficina silenciosa|Tự làm giấy im lặng|Sessiz kağıt el sanatları|Kertas yang diam|無聲紙藝|Безмолвный бумажный ремесленник|Silenzioso artigianato di carta
+ch0|晨雀 · 直线|Sparrow · Lines|すずめと直線|참새와 직선|Moineau · Traits|Spatz · Linien|Gorrión · Líneas|Pardal · Linhas|Chim ưng · Đường|Parşömen · Satırlar|Burung · Baris|晨雀 · 直線|Воробьёвы · Линии|Passeri · Linee
+ch1|雨滴 · 折角|Rain · Corners|雨と角|빗방울과 모서리|Pluie · Angles|Regen · Ecken|Lluvia · Ángulos|Chuva · Cantos|Mưa · Góc|Yağmur · Köşeler|Hujan · Posisi|雨滴 · 折角|Дождь · Уголки|Pioggia · Angoli
+ch2|纸舟 · 铆钉|Boat · Rivets|小舟と留め具|종이배와 핀|Bateau · Rivets|Boot · Nieten|Barco · Remaches|Barco · Rebites|Tàu · Điền|Bot · Rivets|Perahu · Rivets|紙舟 · 鉚釘|Лодка · Клевета|Barca · Rivetti
+ch3|星夜 · 镜像|Stars · Mirrors|星と鏡|별과 거울|Étoiles · Miroirs|Sterne · Spiegel|Estrellas · Espejos|Estrelas · Espelhos|Sao · Gương|Yıldızlar · Aynalar|Bintang · Cermin|星夜 · 映象|Звёзды · Зеркала|Stelle · Specchi
+levels|图册|Cards|図案|도안|Cartes|Karten|Fichas|Cartas|Thẻ|Kartlar|Kartu|圖冊|Картинки|Carte
+album|收藏|Album|作品集|보관함|Album|Album|Álbum|Álbum|Bộ sưu tập|Albüm|Album|收藏|Альбом|Album
+steps|压印 {n} / {m}|Stamps {n} / {m}|スタンプ {n} / {m}|도장 {n} / {m}|Tampons {n} / {m}|Stempel {n} / {m}|Sellos {n} / {m}|Carimbos {n} / {m}|In {n}/{m}|Pullar {n} / {m}|Templat:{n}/{m}|壓印 {n} / {m}|Марки {n} / {m}|Francobolli {n} / {m}
+stamp|印章|Stamp|スタンプ|도장|Tampon|Stempel|Sello|Carimbo|Đáy|Damga|Cetak|印章|Печать|Timbro
+left|差 {n} 格|{n} left|残り {n} マス|{n}칸 남음|Écart · {n}|{n} übrig|Faltan {n}|Faltam {n}|Còn {n}|{n} kalıyor|{n} tersisa|差 {n} 格|{n} оставшихся|{n} a sinistra
+hole|孔|Hole|穴|구멍|Trou|Loch|Agujero|Furo|Lỗ|Delik|Lubang|孔|Хоул|Buco
+empty|空白|Blank|空白|빈칸|Vide|Leer|Vacío|Vazio|Trống|Boş|Kosong|空白|Пусто|Vuoto
+match|吻合|Match|一致|일치|Correct|Richtig|Correcto|Correto|Trùng hợp|Uyumlu|Sesuai|吻合|Матч|Partita
+need|打孔|Punch|穴をあける|뚫기|Percer|Lochen|Perforar|Furar|Đánh|Çiçek|Floral|打孔|Пунш|Pugno
+extra|补孔|Patch|ふさぐ|메우기|Boucher|Schließen|Tapar|Tapar|Bộ nhớ|Parmaklıklar ardına|Berlayar|補孔|Патч|Patch
+pinned|铆钉固定，换个位置|Rivet in the way|留め具には押せません|핀 위는 불가|Un rivet bloque|Niete im Weg|Hay un remache|Há um rebite|Đầu nhọn trên đường|Yolda bir çivi var|Rivet di jalan|鉚釘固定，換個位置|Клепка на пути|Rivetto nel modo
+edge|印章超出纸边|Outside the paper|紙からはみ出します|종이 밖이에요|Hors du papier|Außerhalb|Fuera del papel|Fora do papel|Bên ngoài tờ giấy|Gazetenin dışında|Diluar kertas|印章超出紙邊|За пределами документа|Fuori dalla carta
+cancelled|镜像完全重合，换个位置|Mirrors cancel here|鏡と重なり変化なし|거울과 겹쳐요|Les reflets s’annulent|Spiegelungen heben sich auf|Los reflejos se anulan|Reflexos se anulam|Gương hủy ở đây|Aynalar burada iptal ediliyor|Cermin batal di sini|映象完全重合，換個位置|Зеркала отменить здесь|Annulla qui
+same|图案没有变化|No change|変化なし|변화 없음|Aucun changement|Unverändert|Sin cambios|Sem alterações|Không thay đổi|Değişmez|Tidak ada perubahan|圖案沒有變化|Без изменений|Nessuna modifica
+undo|撤销|Undo|元に戻す|실행 취소|Annuler|Zurück|Deshacer|Desfazer|Hoàn tác|Geri al|Urung|復原|Отмена|Annulla
+redo|重做|Redo|やり直す|다시 실행|Rétablir|Wiederholen|Rehacer|Refazer|Làm lại|Yinele|Ulangi|重做|Вернуть|Ripristina
+retry|重试|Retry|再挑戦|재시도|Réessayer|Neustart|Reintentar|Tentar de novo|Thử lại|Tekrar dene|Coba lagi|重試|Ещё раз|Riprova
+hint|提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica|Gợi ý|İpucu|Tips|提示|Совет|Aiuto
+result|查看成果|Result|結果|결과|Bilan|Ergebnis|Resultado|Resultado|Kết quả|Sonuç|Hasil|檢視成果|Итог|Risultato
+done|修复完成|Restored|修復完了|수선 완료|Réparation réussie|Repariert|¡Reparado!|Restaurado|Đã khôi phục|Geri döndü|Dipulihkan|修復完成|Восстановлен|Ripristinato
+next|下一张|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima|Tiếp|İleri|Lanjut|下一張|Далее|Avanti
+perfect|不用提示，拿到金星！|A gold star without hints!|ヒントなしで金の星！|힌트 없이 금별 획득!|Une étoile sans indice !|Goldstern ohne Tipp!|¡Estrella sin pistas!|Estrela sem dicas!|Một ngôi sao vàng không có gợi ý!|İpucu olmadan altın bir yıldız!|Bintang emas tanpa petunjuk!|不用提示，拿到金星！|Золотая звезда без намеков!|Una stella d'oro senza accenni!
+custom|挑战此图|Puzzle|この絵で遊ぶ|도전|Défi|Rätsel|Reto|Desafio|Đoán thùa|Jigsaw|Teka-teki|挑戰此圖|Паззл|Sfida il grafico
+again|换一局|Remix|別の配置|새 배치|Nouveau|Neu|Otra|Outro|Đổi bộ|Karıştır|Acak lagi|換一局|Новый набор|Cambia set
+draw|画笔|Pen|ペン|펜|Crayon|Stift|Lápiz|Lápis|Trên|Fırça|Kuas|畫筆|Пен|Penna
+select|框选|Select|範囲選択|영역 선택|Sélection|Auswahl|Selección|Seleção|Chọn|Seç|Pilih|框選|Выбрать|Seleziona
+fill|填满|Fill|埋める|채우기|Remplir|Füllen|Rellenar|Preencher|Fill|Başlat|Penggantian|填滿|Заполнить|Riempire
+erase|擦除|Erase|消す|지우기|Effacer|Löschen|Borrar|Apagar|Xoá|Sil|Hapus|擦除|Удаление|Cancella
+flip|左右翻转|Flip horizontally|左右反転|좌우 반전|Retourner|Spiegeln|Reflejar|Espelhar|Lật ngang|Yatay olarak çevir|Flip secara horizontal|左右翻轉|Перевернуть горизонтально|Capovolgi orizzontalmente
+invert|反选孔位|Invert|白黒反転|반전|Inverser|Umkehren|Invertir|Inverter|Lật|Ters|Baling-balik|反選孔位|Инверт|Inverti
+copy|复制|Copy|コピー|복사|Copier|Kopieren|Copiar|Copiar|& Sao chép|Kopyala|Salin|複製|Копия|Copia
+blank|新纸|New sheet|新しい紙|새 종이|Nouvelle feuille|Neues Blatt|Papel nuevo|Papel novo|Tờ mới|Yeni sayfa|Halaman Baru|新紙|Новый лист|Nuova carta
+save|收藏新版|Save copy|版を保存|사본 저장|Enregistrer|Speichern|Guardar|Salvar|Lưu bản sao|Bir kopya kaydet|Simpan salinan|收藏新版|Сохранить копию|Salva copia
+sheet|整张纸|Whole sheet|紙全体|전체 종이|Feuille entière|Ganzes Blatt|Hoja entera|Folha inteira|Toàn bộ trang|Tüm sayfa|Seluruh lembar|整張紙|Целый лист|Intero foglio
+holes|{n} 个孔|{n} holes|穴 {n} 個|구멍 {n}개|Trous · {n}|Löcher · {n}|Agujeros · {n}|Furos · {n}|{n} lỗ|{n} delik|{n} lubang|{n} 個孔|{n} отверстия|{n} fori
+name|作品名|Name|作品名|작품명|Nom|Name|Nombre|Nome|Tên|Ad|Nama|作品名|Имя|Nome
+rename|改名|Rename|改名|이름 변경|Renommer|Umbenennen|Renombrar|Renomear|Đổi tên|Adı Değiştir|Ubah nama|改名|Переименовать|Rinomina
+delete|删除|Delete|削除|삭제|Supprimer|Löschen|Eliminar|Excluir|Xoá|Sil|Hapus|刪除|Исключить|Cancella
+load|载入|Load|開く|불러오기|Charger|Laden|Abrir|Abrir|Tải|Yükle|Muat|載入|Загрузить|Carica
+pin|置顶|Pin|固定|고정|Épingler|Anheften|Fijar|Fixar|Đóng|Durun|Bertahanlah|置頂|Пинь|Fermo
+draft|当前草稿|Draft|下書き|초안|Brouillon|Entwurf|Borrador|Rascunho|Dự thảo|Taslak|Draf|當前草稿|Проект|Bozza
+compare|对比|Compare|比較|비교|Comparer|Vergleich|Comparar|Comparar|So sánh|Karşılaştır|Bandingkan|對比|Сравнить|Confronta
+diff|红框标出 {n} 处不同|{n} differences outlined in red|違う {n} マスを赤枠で表示|다른 {n}칸은 빨간 테두리|Écarts en rouge · {n}|Rot markierte Unterschiede · {n}|Diferencias en rojo · {n}|Diferenças em vermelho · {n}|{n} điểm khác biệt được tô đỏ|{n} farklılık kırmızı ile gösterilmiştir|{n} perbedaan digambarkan dengan warna merah|紅框標出 {n} 處不同|{n} различия выделены красным цветом|{n} differenze evidenziate in rosso
+remove|删除「{name}」？|Delete “{name}”?|「{name}」を削除？|‘{name}’ 삭제할까요?|Supprimer « {name} » ?|„{name}“ löschen?|¿Eliminar «{name}»?|Excluir “{name}”?|Xoá “ {name} ”?|{name}'yi siliyor musun?|Hapus "{name}"?|刪除「{name}」？|Исключить "{name}"?|Eliminare “{name}”?
+full|已满，请先删除一个版本。|Album full. Delete a copy first.|満杯です。先に一つ削除してください。|공간이 부족해요. 사본을 삭제하세요.|Album plein. Supprimez une copie.|Album voll. Lösche eine Kopie.|Álbum lleno. Elimina una copia.|Álbum cheio. Exclua uma cópia.|Album đầy. Xoá một bản sao trước.|Albüm dolu. Önce bir kopyayı sil.|Album penuh. Hapus salinan pertama.|已滿，請先刪除一個版本。|Альбом полный. Сначала удалите копию.|Album completo. Eliminare prima una copia.
+straight|点三个圆环的中间，一次打三个孔。|Tap the middle of three rings to punch all three.|輪が3つ並んだ真ん中を押そう。|고리 세 개의 가운데를 눌러요.|Touchez l’anneau central des trois.|Tippe in die Mitte von drei Ringen.|Toca el centro de los tres aros.|Toque no meio dos três aros.|Nhấn vào giữa ba vòng để đập cả ba.|Üç halkanın ortasına dokun, üçünü de vur.|Ketuk tengah dari tiga cincin untuk menembak ketiganya.|點三個圓環的中間，一次打三個孔。|Нажмите на середину трех колец, чтобы ударить все три.|Toccare il centro di tre anelli per perforare tutti e tre.
+rule|选印章，点格子落下红心。压两次会还原。|Pick a stamp. Tap to place its red dot. Twice cancels.|赤い点を置くマスをタップ。2回で元通り。|도장을 골라 빨간 점을 놓아요. 두 번 찍으면 원래대로!|Posez le point rouge. Deux passages s’annulent.|Setze den roten Punkt. Zweimal hebt sich auf.|Coloca el punto rojo. Dos pasadas se anulan.|Posicione o ponto vermelho. Duas vezes se anulam.|Chọn một con tem. Nhấn để đặt chấm đỏ của nó. Hai lần hủy.|Bir damga seç. Kırmızı noktasını yerleştirmek için dokun. İki kez iptal.|Pilih stempel. Tap untuk meletakkan titik merahnya. Dua kali dibatalkan.|選印章，點格子落下紅心。壓兩次會還原。|Выбери печать. Нажмите, чтобы поместить красную точку. Дважды отменяет.|Scegli un timbro. Toccare per posizionare il suo punto rosso. Due volte cancella.
+rule2|在步数内消除所有圆环和叉。按住预览，拖出纸面取消。|Clear rings and crosses within the limit. Hold to preview, slide off to cancel.|回数内に輪と×を消そう。長押しで確認、紙の外で中止。|횟수 안에 고리와 ×를 없애세요. 길게 눌러 확인하고 종이 밖에서 취소하세요.|Effacez ronds et croix en respectant la limite. Maintenez pour voir, sortez pour annuler.|Entferne alle Kreise und Kreuze im Zuglimit. Halten zeigt die Vorschau, hinausziehen bricht ab.|Quita aros y cruces sin superar el límite. Mantén para ver y sal del papel para cancelar.|Remova aros e cruzes dentro do limite. Segure para ver e saia do papel para cancelar.|Đi qua vòng và đường chéo trong giới hạn. Giữ để xem trước, trượt để hủy.|Haçlı ve halkalı sınırlar içinde temiz. Önizleme için tut, iptal etmek için kaldır.|Amankan cincin dan salib dalam batas. Tahan untuk pra-lihat, lepaskan untuk membatalkan.|在步數內消除所有圓環和叉。按住預覽，拖出紙面取消。|Очистить кольца и кресты в пределах лимита. Держите, чтобы просмотреть, скользите, чтобы отменить.|Cancellare anelli e croci entro il limite. Tenere premuto per visualizzare in anteprima, scorrere per annullare.
+bolts|绕开铜铆钉，印章不能盖住它。|Keep the stamp off brass rivets.|留め具を避けて押そう。|황동 핀을 피하세요.|Évitez les rivets en laiton.|Meide die Messingnieten.|Evita los remaches.|Evite os rebites.|Đừng để dấu trên những cái đũa.|Damgayı bakır perçinlerden uzak tut.|Jaga stempel dari rivet tembaga.|繞開銅鉚釘，印章不能蓋住它。|Держите печать от латунных заклепок.|Tenere il timbro fuori rivetti in ottone.
+twin|沿中线同时镜印，重叠处抵消。|The fold mirrors stamps. Overlaps cancel.|中央で鏡写し。重なると消えます。|중심선 양쪽에 찍혀요. 겹치면 취소돼요.|Le pli reflète le motif. Les doubles s’annulent.|Die Falte spiegelt. Überlappungen heben sich auf.|El pliegue refleja. Lo superpuesto se anula.|A dobra espelha. Sobreposições se anulam.|Cái gấp gương gương tem. Hủy các lớp chồng.|Katlanan aynalar pulları yansıtıyor. Geçenler iptal.|Lipatan cermin stamps. Tumpang tindih dibatalkan.|沿中線同時鏡印，重疊處抵消。|Складка зеркала марки. Перекрывающиеся отменить.|La piega riflette i francobolli. Le sovrapposizioni annullano.
+both|镜印重叠抵消，避开铆钉。|Mirror stamps cancel overlaps. Avoid rivets.|鏡と重なると相殺。留め具に注意。|겹치면 취소돼요. 핀을 피하세요.|Reflets doublés annulés. Évitez les rivets.|Doppelte Abdrücke entfallen. Meide Nieten.|Reflejos dobles se anulan. Evita remaches.|Reflexos duplos se anulam. Evite rebites.|Đáy gương hủy bỏ sự trùng lặp. Tránh những cái đinh.|Ayna damgaları örtüşmeleri iptal eder. Perçinlerden kaçının.|Stempel cermin membatalkan tumpang tindih. Hindari rivet.|鏡印重疊抵消，避開鉚釘。|Зеркальные печати отменяют перекрытия. Не применять заклепки.|I timbri a specchio annullano le sovrapposizioni. Evitare i rivetti.
+award|不用提示完成可得金星。可撤销或重试。|Finish without hints for a star. Undo or retry freely.|ヒントなしで星。やり直しは自由。|힌트 없이 별을 받아요. 취소와 재도전은 자유예요.|Une étoile sans indice. Annulation et nouvel essai libres.|Ohne Tipp gibt es einen Stern. Zurück und Neustart sind frei.|Gana una estrella sin pistas. Puedes deshacer o reintentar.|Ganhe uma estrela sem dicas. Pode desfazer ou recomeçar.|Kết thúc mà không có gợi ý cho một ngôi sao. Hủy hoặc thử lại tự do.|Yıldız için ipucu olmadan bitirin. Özgürce geri al veya tekrarla.|Akhir tanpa petunjuk untuk bintang. Batalkan atau coba lagi dengan bebas.|不用提示完成可得金星。可復原或重試。|Закончить без подсказок для звезды. Отменить или повторить свободно.|Finire senza suggerimenti per una stella. Annullare o riprovare liberamente.
+aim|点高亮的红心。此局已使用提示。|Tap the highlighted dot. Hint used.|赤い点をタップ。ヒント使用済み。|빨간 점을 누르세요. 힌트 사용됨.|Touchez le point rouge. Indice utilisé.|Tippe auf den roten Punkt. Tipp genutzt.|Toca el punto rojo. Pista usada.|Toque no ponto vermelho. Dica usada.|Nhấn vào chấm được tô đậm. Gợi ý đã được sử dụng.|İfade edilen noktaya dokun. İpucu kullanıldı.|Tekan titik yang ditandai. Petunjuk digunakan.|點高亮的紅心。此局已使用提示。|Нажмите выделенный пункт. Использованный намек.|Tocca il punto evidenziato. Il suggerimento usato.
+back|余下步数不够，请撤销一步再试。|Too few stamps left. Undo a move.|残り回数不足。一手戻そう。|남은 횟수가 부족해요. 한 수 되돌려요.|Plus assez de coups. Annulez un geste.|Zu wenige Züge. Gehe einen Zug zurück.|Faltan pasos. Deshaz un movimiento.|Faltam jogadas. Desfaça uma.|Còn quá ít tem. Lùi một bước.|Çok az pul kaldı. Bir hamle geri al.|Terlalu sedikit stempel yang tersisa. Mundur satu langkah.|餘下步數不夠，請復原一步再試。|Осталось слишком мало марок. Отмените ход.|Troppi pochi francobolli rimasti. Annulla una mossa.
+failed|印章用完了，还有圆环或叉。撤销或重试。|Out of stamps. Undo or retry.|回数切れ。戻すか再挑戦。|도장을 다 썼어요. 취소하거나 다시 해요.|Plus de tampons. Annulez ou réessayez.|Keine Züge mehr. Zurück oder Neustart.|Sin sellos. Deshaz o reintenta.|Sem carimbos. Desfaça ou recomece.|Không còn tem nữa. Hủy hoặc thử lại.|Pullar bitti. Geri al veya tekrarla.|Kehabisan stamp. Batalkan atau coba lagi.|印章用完了，還有圓環或叉。復原或重試。|Нет марок. Отменить или повторить.|Fuori di francobolli. Annulla o riprova.
+drawing|点或拖动打孔，从孔上起笔可擦除。|Tap or drag. Start on a hole to erase.|タップやドラッグで穴を開け、穴からなぞると消せます。|누르거나 드래그해요. 구멍에서 시작하면 지워져요.|Touchez ou glissez. Partez d’un trou pour effacer.|Tippen oder ziehen. Beginne am Loch zum Löschen.|Toca o arrastra. Empieza en un agujero para borrar.|Toque ou arraste. Comece em um furo para apagar.|Nhấn hoặc kéo. Bắt đầu từ một lỗ để xóa.|Dokun veya çek. Silmek için bir delik aç.|Tekan atau seret. Mulailah di lubang untuk menghapus.|點或拖曳打孔，從孔上起筆可擦除。|Нажмите или перетащите. Начните на отверстие, чтобы стереть.|Toccare o trascinare. Inizia su un foro da cancellare.
+selecting|拖出选区，或依次点两个对角。|Drag a box or tap opposite corners.|ドラッグまたは対角を順にタップ。|드래그하거나 대각선 두 점을 눌러요.|Glissez ou touchez deux coins opposés.|Ziehe oder tippe zwei gegenüberliegende Ecken an.|Arrastra o toca dos esquinas opuestas.|Arraste ou toque em dois cantos opostos.|Kéo một hộp hoặc chạm vào các góc đối diện.|Bir kutu çekin veya karşıt köşelere dokunun.|Seret kotak atau tap sudut yang berlawanan.|拖出選區，或依次點兩個對角。|Перетащите коробку или нажмите на противоположные углы.|Trascinare una casella o toccare gli angoli opposti.
+other|再点对角确定选区。|Tap the opposite corner.|反対の角をタップ。|맞은편 모서리를 눌러요.|Touchez le coin opposé.|Tippe die gegenüberliegende Ecke an.|Toca la esquina opuesta.|Toque no canto oposto.|Đánh vào góc đối diện.|Diğer köşeye dokun.|Tekan sudut yang berlawanan.|再點對角確定選區。|Нажмите на противоположный угол.|Toccare l'angolo opposto.
+batch|选区内可填、擦、反选、镜像或复制。|Fill, erase, invert, flip or copy the selection.|選択範囲を塗る、消す、反転、鏡写し、コピー。|선택 영역 채우기, 지우기, 반전, 대칭, 복사.|Remplir, effacer, inverser, retourner ou copier.|Füllen, löschen, umkehren, spiegeln oder kopieren.|Rellena, borra, invierte, refleja o copia.|Preencha, apague, inverta, espelhe ou copie.|Đổ đầy, xóa, đảo ngược, lật hoặc sao chép vùng chọn.|Seçimi doldur, sil, tersine çevir, çevir veya kopyala.|Isi, hapus, balikkan, balikkan atau salin seleksi.|選區內可填、擦、反選、映象或複製。|Заполнение, стирание, инвертирование, переворачивание или копирование выбора.|Riempire, cancellare, invertire, capovolgere o copiare la selezione.
+pasting|点目标左上角，连同空白一起粘贴。|Tap top left to paste, including blanks.|貼り先の左上をタップ。空白もコピー。|왼쪽 위를 눌러 빈칸까지 붙여요.|Touchez en haut à gauche pour coller, vides compris.|Tippe zum Einfügen oben links. Leere Felder zählen mit.|Toca arriba a la izquierda. Se pegan también los huecos.|Toque no canto superior esquerdo. Inclui os vazios.|Nhấn trái trên để dán, bao gồm cả chỗ trống.|Boşluklar dahil, yapıştırmak için sol üste dokun.|Tap kiri atas untuk menempel, termasuk ruang kosong.|點目標左上角，連同空白一起貼上。|Нажмите верхний левый, чтобы вставить, включая пробелы.|Toccare in alto a sinistra per incollare, inclusi gli spazi vuoti.
+archive|收藏后可对比版本，或把图案变成一局四步谜题。|Save to compare versions or turn a print into a four-move puzzle.|保存すると版の比較や4手のパズルができます。|저장하면 비교하거나 네 수 퍼즐로 만들 수 있어요.|Enregistrez pour comparer ou créer un défi en quatre coups.|Speichere zum Vergleichen oder für ein Rätsel in vier Zügen.|Guarda para comparar o crear un reto de cuatro pasos.|Salve para comparar ou criar um desafio de quatro jogadas.|Lưu để so sánh các phiên bản hoặc chuyển một bản in thành một câu đố bốn bước.|Versiyonları karşılaştırmak için kaydet veya bir baskı dört hamlelik bir puzzle'a dönüştür.|Simpan untuk membandingkan versi atau mengubah cetak menjadi teka-teki empat langkah.|收藏後可對比版本，或把圖案變成一局四步謎題。|Сохраните, чтобы сравнить версии или превратить печать в головоломку четырех ходов.|Salva per confrontare le versioni o trasforma una stampa in un puzzle a quattro mosse.`;
   for (const row of rows.split('\n')) {
     const [key,...values]=row.split('|');
     languages.forEach((lang,i)=>dict[lang][key]=values[i]);

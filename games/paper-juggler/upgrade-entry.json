@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Alterne lances altos e baixos com bolas, aros e lenços em oito atos."
+    },
+    "vi": {
+      "description": "Đánh bóng, nhẫn và khăn. Trộn lẫn những cú ném cao và thấp trong 8 màn."
+    },
+    "tr": {
+      "description": "Toplar, yüzükler ve şallar. Sekiz bölüm boyunca yüksek ve düşük atışları karıştır."
+    },
+    "id": {
+      "description": "Juggle bola, cincin dan scarf. Campurkan lemparan tinggi dan rendah melalui delapan aksi."
+    },
+    "zh-TW": {
+      "description": "雙手拋接花球、飛環和絲巾，練出高低連拋，挑戰八幕演出。"
+    },
+    "ru": {
+      "description": "Жунгли мячи, кольца и шарфы. Смешайте высокие и низкие броски через восемь актов."
+    },
+    "it": {
+      "description": "Giocoleria con palline, anelli e sciarpe. Mescolare alti e bassi lanci attraverso otto atti."
     }
   }
 }

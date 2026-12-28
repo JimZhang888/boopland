@@ -140,7 +140,7 @@ test('Disabled storage, corrupt saves and invalid match metadata leave a playabl
 });
 test('Eight locale dictionaries have identical keys, placeholders and translated game rules',()=>{
   const messages=require('./translations.js'),keys=Object.keys(messages.en).sort(),tokens=s=>(s.match(/\{\w+\}/g)||[]).sort();
-  assert.deepEqual(Object.keys(messages).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+  assert.deepEqual(Object.keys(messages).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   for(const [locale,entries] of Object.entries(messages)){
     assert.deepEqual(Object.keys(entries).sort(),keys,locale);
     for(const key of keys){assert.ok(typeof entries[key]==='string'&&entries[key].trim().length>0,locale+key);assert.deepEqual(tokens(entries[key]),tokens(messages.en[key]),locale+key);}

@@ -189,3 +189,7 @@ dialog{max-width:510px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);ov
   .tools:not(.reviewing) .journey .pilot{display:block;width:58px;height:43px;position:relative;z-index:1}
 }
 @media(hover:hover){#board [data-edge]:hover .bridge{stroke:#974321}#board [data-edge]:hover .bridge-echo{stroke:#ffe2ac}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

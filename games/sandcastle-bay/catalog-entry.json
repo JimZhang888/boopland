@@ -12,6 +12,12 @@
     "fr": {"title":"Château de sable","description":"Creuse des fossés et renforce les murs de coquillages pour aider le petit crabe à protéger le drapeau."},
     "de": {"title":"Sandburg","description":"Zieh Gräben und verstärke Wälle mit Muscheln. Hilf der kleinen Krabbe, die rote Fahne zu schützen."},
     "es": {"title":"Castillo de arena","description":"Cava canales y refuerza los muros con conchas para ayudar al cangrejo a proteger la bandera."},
-    "pt-BR": {"title":"Castelo de areia","description":"Cave canais e reforce os muros com conchas. Ajude o caranguejinho a proteger a bandeira."}
+    "pt-BR": {"title":"Castelo de areia","description":"Cave canais e reforce os muros com conchas. Ajude o caranguejinho a proteger a bandeira."},
+    "vi": {"title":"Lâu đài cát","description":"Đào kênh và phủ vỏ bọc lên tường để giúp con cua nhỏ giữ cờ đỏ bay."},
+    "tr": {"title":"Kumdan kale","description":"Kanal kaz ve duvarlarını kabuklarla kapla küçük bir yengeç için kırmızı bayrağı havada tutmaya yardımcı olmak için."},
+    "id": {"title":"Istana Pasir","description":"Gantung saluran dan dindingmu dengan cangkang untuk membantu kepiting kecil menjaga bendera merah tetap terbang."},
+    "zh-TW": {"title":"沙灘城堡","description":"挖溝分流，給沙牆嵌上貝殼，和小螃蟹一起守住浪尖上的紅旗。"},
+    "ru": {"title":"Замок из песка","description":"Копать каналы и линии ваших стен с раковинами, чтобы помочь немного краба держать красный флаг летает."},
+    "it": {"title":"Castello di sabbia","description":"Scava canali e rivesti le pareti con conchiglie per aiutare un piccolo granchio a tenere alta la bandiera rossa."}
   }
 }

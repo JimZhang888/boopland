@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Viagem da gotinha",
       "description": "Incline o vidro, junte o orvalho e divida as gotas para regar cada flor na medida certa."
+    },
+    "vi": {
+      "title": "Hành trình giọt mưa",
+      "description": "Ngả ly, thu thập sương mù và chia giọt nước để cho mỗi bông hoa đủ nước."
+    },
+    "tr": {
+      "title": "Yağmur damlası",
+      "description": "Bardağı çevir, duman topla ve damlaları her çiçek için yeterli su vermek için ayır."
+    },
+    "id": {
+      "title": "Perjalanan Tetes Hujan",
+      "description": "Miringkan kaca, kumpulkan debu dan belah tetesan untuk memberikan setiap bunga air yang cukup."
+    },
+    "zh-TW": {
+      "title": "雨滴旅行",
+      "description": "滑動玻璃窗，匯聚露珠，分給每盆花剛剛好的水。"
+    },
+    "ru": {
+      "title": "Путь капли",
+      "description": "Наклоните стекло, соберите росу и разделите капли, чтобы дать каждому цветку только достаточно воды."
+    },
+    "it": {
+      "title": "Viaggio di una goccia",
+      "description": "Inclina il bicchiere, raccogli la rugiada e dividi le gocce per dare a ogni fiore l'acqua giusta."
     }
   }
 }

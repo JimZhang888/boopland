@@ -12,6 +12,12 @@
     "fr": { "title": "Le Fort des ricochets", "description": "Longez le rempart, fusionnez huit types d’orbes et repoussez quatre chapitres d’ennemis pour bâtir votre fort de papier." },
     "de": { "title": "Die Murmelburg", "description": "Bewege dich an der Mauer, fusioniere acht Kugelarten und verteidige deine wachsende Papierburg durch vier Kapitel." },
     "es": { "title": "Fortín de rebotes", "description": "Muévete por la muralla, fusiona ocho tipos de esferas y supera cuatro capítulos de enemigos para ampliar tu fortín de papel." },
-    "pt-BR": { "title": "Forte dos ricochetes", "description": "Mova-se pela muralha, funda oito tipos de esferas e vença quatro capítulos de inimigos para ampliar seu forte de papel." }
+    "pt-BR": { "title": "Forte dos ricochetes", "description": "Mova-se pela muralha, funda oito tipos de esferas e vença quatro capítulos de inimigos para ampliar seu forte de papel." },
+    "vi": {"title":"Pháo đài bóng nảy","description":"Bỏ quầng quang khỏi chuông, lẩn qua cổng và hợp nhất phép thuật để bảo vệ bốn chương. Đối mặt với 4 boss hàng ngày."},
+    "tr": {"title":"Seken top kalesi","description":"Çanlardan banka kürelerini çıkar, portallardan sıçra ve dört bölümü korumak için büyü birleştirici kullan. Günlük 4 patronla karşılaş."},
+    "id": {"title":"Benteng Pantulan","description":"Bank orbs off bells, menyelinap melalui portal dan fuse sihir untuk mempertahankan empat bab. Berhadapan dengan empat bos sehari."},
+    "zh-TW": {"title":"彈球小堡","description":"借銅鈴反彈，穿摺頁門奇襲，融合魔法球守住四章小堡，再挑戰每日四首領。"},
+    "ru": {"title":"Крепость рикошетов","description":"Банк орбиты от колоколов, проскальзывать через порталы и сплав магии, чтобы защитить четыре главы. Четыре ежедневных босса."},
+    "it": {"title":"Forte dei rimbalzi","description":"Sfere di banca fuori campane, scivolare attraverso portali e fusione di magia per difendere quattro capitoli. Affronta quattro boss giornalieri."}
   }
 }

@@ -34,7 +34,64 @@ es:[
 'pt-BR':[
 'Disputa na panela','Solo','Dupla','Contra o tempo','Três rodadas','Vamos lá!','Como jogar','Fechar','Pausar','Pausa','Continuar','Repetir','Modos','Avançar','Recorde','Novo recorde','Rodada {n}','Você venceu!','Você perdeu','Empate','{name} venceu!','Total das três rodadas',
 'Gato','Coelho','Urso','Pato','Errou','Já foi','Cru','Passou','Arde!','Carne','Bolinho','Couve','Pimenta',
-'Faça mais pontos que os outros três. Na partida de três rodadas, vale a soma.','Arraste e solte na marca verde.','P1 começa à esquerda e P2 à direita. Podem cruzar o meio.','Mouse para P1. Para mover e pegar, P1 usa WASD e Espaço, P2 usa as setas e Enter. Esc pausa.','O coração indica o favorito, que vale 3 pontos extras. A cada três acertos seguidos, ganhe mais 4. Uma mordida ruim quebra a sequência.','Quando o aro claro enche, aparece a marca. Pegue antes que o aro verde acabe. Cru −2, passado −3, pimenta −6.','Os pontos positivos dobram nos últimos 6 segundos do desafio contra o tempo e da rodada 3.','Se pegarem juntos, ganha a ponta mais perto do centro do alimento. À mesma distância, a prioridade se alterna.','Rodada 1 · Procure marcas verdes','Rodada 2 · Fogo alto, favoritos +6','Rodada 3 · Giro inverso, pontos em dobro nos 6 s finais','Bons {g} · Favoritos {l} · Erros {b}','Recorde só nesta visita','Pronto']
+'Faça mais pontos que os outros três. Na partida de três rodadas, vale a soma.','Arraste e solte na marca verde.','P1 começa à esquerda e P2 à direita. Podem cruzar o meio.','Mouse para P1. Para mover e pegar, P1 usa WASD e Espaço, P2 usa as setas e Enter. Esc pausa.','O coração indica o favorito, que vale 3 pontos extras. A cada três acertos seguidos, ganhe mais 4. Uma mordida ruim quebra a sequência.','Quando o aro claro enche, aparece a marca. Pegue antes que o aro verde acabe. Cru −2, passado −3, pimenta −6.','Os pontos positivos dobram nos últimos 6 segundos do desafio contra o tempo e da rodada 3.','Se pegarem juntos, ganha a ponta mais perto do centro do alimento. À mesma distância, a prioridade se alterna.','Rodada 1 · Procure marcas verdes','Rodada 2 · Fogo alto, favoritos +6','Rodada 3 · Giro inverso, pontos em dobro nos 6 s finais','Bons {g} · Favoritos {l} · Erros {b}','Recorde só nesta visita','Pronto'],
+"vi": [
+      "Tranh đồ nhúng lẩu", "Đơn", "Hai", "Thử thách thời gian", "Ba vòng", "Đi vào đi", "Cách chơi", "Đóng", "Tạm dừng", "Đang nghỉ ngơi", "Tiếp tục", "Chơi lại",
+      "Chế độ", "Hộp kế tiếp", "Kỷ lục", "Kỷ lục mới", "Hộp {n}", "Anh thắng rồi!", "Anh thua rồi", "Đứng đầu cùng nhau", "{name} chiến thắng!", "Tổng ba", "Mèo",
+      "Dưới", "Gấu", "Vịt", "Cô", "Công việc", "Không quen", "Đã đốt", "Thật nóng bỏng.", "Bò", "Cá bóng", "Xanh lá cây", "Thụy Sĩ", "Đánh bại ba người khác trên điểm số. Trong một trận đấu, cả ba cốc đều được tính.",
+      "Kéo đũa đi. Thả ra khi có dấu xanh.", "Bắt đầu từ trái cho P1 hoặc phải cho P2. Kéo qua tự do.", "Chuột cho P1. Trên bàn phím, P1 di chuyển bằng WASD và bắt lấy bằng Space. P2 dùng mũi tên và Enter. Esc dừng.",
+      "Hearts đánh dấu người yêu thích, giá trị 3 thêm. Cứ 3 lần ăn liên tiếp thì được thêm 4 lần. Những cái cắn xấu sẽ phá vỡ chuỗi.", "Một vòng màu xám đầy đủ biến thành một con bọ xanh lá cây. Ăn trước khi vòng xanh hết. Raw -2, cháy -3, ớt -6.",
+      "Điểm tích cực được tăng gấp đôi trong 6 giây cuối cùng của một cuộc đua thời gian hoặc pot 3.", "Đồng thời, nắm lấy đầu gần nhất. Đúng là những cái dây liên kết.",
+      "Hộp 1 · Cẩn thận với những con bọ xanh", "Hộp 2 · Nấu nhanh hơn, món yêu thích +6", "Hộp 3 · Đi vòng ngược, điểm đôi trong 6 giây cuối cùng", "Tốt {g} · Faves {l} · Tệ {b}",
+      "Chỉ lưu tốt nhất cho lần này", "Sẵn sàng"
+    ],
+"tr": [
+      "Tencere kapışması", "Tek", "İkili", "Zaman yarışı", "Üç tur", "İçeri gir", "Nasıl oynanır", "Kapat", "Duraklat", "Ara verdim", "Devam et", "Tekrar oyna",
+      "Modlar", "Bir sonraki pot", "Rekor", "Yeni rekor", "{n} numara", "Kazandın!", "Kaybettin", "İlk sırada eşitlik", "{name} galibiyet!", "Üç pot toplamı",
+      "Kedi", "Alt", "Ayı", "Ördek", "Bayan", "Başka bir şey", "Ham", "Yanmış", "Sıcak!", "Et", "Balık topu", "Yeşiller", "Şili", "Diğer üç restoranı puanla yen. Maçta, üç pot da sayılır.",
+      "Çubukları çek. Yeşil işaretle serbest bırak.", "P1 için sola, P2 için sağa dön. Özgürce sürükle.", "P1 için fare. Klavyede, P1 WASD ile hareket eder ve Space ile tutar. P2 okları ve Enter'ı kullanır. Esc durdurur.",
+      "Kupalar favorileri gösteriyor, 3'e ek olarak. Arka arkaya üç iyi ısırma kazanıyorsun 4 Daha fazla. Kötü ısırmalar seriyi bozar.", "Tüm soluk halka yeşil bir çizgiye dönüşür. Yeşil halka bitmeden ye. Ham2, yakılmış -3, chili −6.",
+      "Pozitif puanlar, bir zaman yarışı veya pot 3'ün son 6 saniyelerinde ikiye katlanır.", "Eş zamanlı tutuş en yakın noktaya gider. Tam bağlar sırayla yapılır.",
+      "1. Kase · Yeşil kenelere dikkat et", "2. kase · Daha hızlı pişirme, favoriler +6", "3. kase · Ters döngü, son 6 saniyede çift nokta", "İyi {g} · NGC {l} için sonuçlar · Kötü {b}",
+      "Sadece bu ziyaret için kaydedilmiş en iyi", "Hazır"
+    ],
+"id": [
+      "Rebutan Hotpot", "Solo", "Dua", "Tes waktu", "Tiga putaran", "Masuk", "Cara bermain", "Tutup", "Jeda", "Di istirahat", "Lanjutkan", "Main lagi", "Mode", "Pot berikutnya",
+      "Terbaik", "Rekor baru", "Pot {n}", "Kau menang!", "Kau kalah", "Bertarung untuk pertama", "{name} menang!", "Total tiga pot", "Grey Cat", "Bawah", "Beruang",
+      "Bebek", "Nona", "Tugas", "Aku tidak tahu", "Dibakar", "Panas!", "Roti lapis daging", "Bola ikan", "Hijau", "Pepper", "Kalahkan tiga restoran lainnya dengan poin. Dalam pertandingan, semua tiga pot dihitung.",
+      "Tarik tongkatnya. Lepaskan pada tanda hijau.", "Mulai kiri untuk P1 atau kanan untuk P2. Seret dengan bebas.", "Tetikus untuk P1. Pada papan ketik, P1 bergerak dengan WASD dan mengambil dengan Space. P2 menggunakan panah dan Enter. Esc menghentikan.",
+      "Hearts mark favorit seharga 3 ekstra. Setiap tiga gigitan yang baik dalam satu baris mendapatkan 4 lagi. Gigitan buruk merusak garis.", "Cincin pucat penuh berubah menjadi kunang-kunang hijau. Makan sebelum cincin hijau habis. Raw -2, terbakar -3, chili -6.",
+      "Poin positif dilipatgandakan dalam 6 detik terakhir dari time trial atau pot 3.", "Pegangan bersamaan pergi ke ujung terdekat. Ikat pinggang yang tepat berturut-turut.",
+      "Pot 1 · Perhatikan tanda-tanda hijau", "Pot 2 · Memasak lebih cepat, favorit +6", "Pot 3 · Reverse swirl, poin ganda dalam 6 detik terakhir", "Bagus {g} · Faves {l} · Bad {b}",
+      "Yang terbaik disimpan hanya untuk kunjungan ini", "Siap"
+    ],
+"zh-TW": [
+      "火鍋爭奪戰", "單人", "雙人", "限時挑戰", "三輪賽", "開涮", "玩法", "關閉", "暫停", "暫停一下", "繼續", "再來一局", "選模式", "下一鍋", "最高分", "新紀錄", "第 {n} 鍋", "你贏了！", "惜敗", "並列第一", "{name} 獲勝", "三鍋總分",
+      "小橘", "小兔", "小熊", "小鴨", "夾空了", "被搶啦", "沒熟", "煮老了", "好辣", "肉卷", "魚丸", "青菜", "辣椒", "和三位對手搶菜，分數最高者獲勝。三輪賽看總分。", "等綠勾亮起，拖曳筷子，鬆手夾菜", "左半屏起手 P1，右半屏起手 P2，可跨鍋拖曳", "滑鼠控制 P1。鍵盤 P1 用 WASD 移動，空格夾菜。P2 用方向鍵和回車。按 Esc 暫停。",
+      "愛心標出每位食客的最愛，夾到多得 3 分。連夾三口熟菜再加 4 分，吃錯會中斷。", "淺圈長滿就熟了，綠勾旁的綠圈耗盡就煮老了。沒熟 −2，過熟 −3，辣椒 −6。", "限時挑戰和第三鍋的最後 6 秒，正分翻倍。", "同一瞬間爭搶，筷尖更靠近中心者得菜。一樣近則輪流優先。", "第一鍋 · 看準綠勾",
+      "第二鍋 · 火大熟得快，最愛多得 6 分", "第三鍋 · 反向急流，最後 6 秒正分翻倍", "熟菜 {g} · 最愛 {l} · 失誤 {b}", "紀錄僅本次有效", "正好"
+    ],
+"ru": [
+      "Битва за хот-пот", "Соло", "Дуэт", "Временная гонка", "Три раунда", "Включитесь", "Как играть", "Закрыть", "Пауза", "В перерыве", "Продолжить", "Ещё раз",
+      "Режимы", "Следующий банк", "Рекорд", "Новый рекорд", "Банк {n}", "Выиграл!", "Вы проиграли", "Равенство по очкам", "{name} победы!", "Всего по трем банкам",
+      "Кот", "Бун", "Медведь", "Утка", "Мисс", "Занят", "Сырое", "Сгорел", "Горячая!", "Говядина", "Рыба мяч", "Зеленые", "Чили", "Побеждайте остальных трех участников на очках. В матче учитываются все три банка.",
+      "Перетащите палочки. Отпустите на зеленый клещ.", "Начало влево для P1 или вправо для P2. Перетаскивайте свободно.", "Мышь для P1. На клавиатуре, P1 движется с WASD и захватывается с пробелом. P2 использует стрелки и Enter. ESC паузы.",
+      "Сердца обозначают фаворитов, которые стоят 3 дополнительных. Каждые три хороших укуса подряд зарабатывают 4 больше. Плохие укусы разрушают цепь.",
+      "Полное бледное кольцо превращается в зеленую клещ. Ешьте, пока зеленое кольцо не закончится. Сырое −2, жареное −3, чили −6.", "Положительные очки удвоились в последнем 6 секунды хронометража или пота 3.",
+      "Одновременные захваты идут к ближайшему наконечнику. Точное связывание по очереди.", "Банк 1 · Смотрите за зелеными клещами", "Банк 2 · Быстрее готовить, любимые +6",
+      "Банк 3 · Обратный вихрь, двойные точки в последние 6 с", "Хорошо {g} · Фавес {l} · Плохое {b}", "Лучшие сохранены только для этого посещения", "Готово"
+    ],
+"it": [
+      "Sfida in pentola", "Solo", "Doppia pioggia", "Prova a tempo", "Tre turni di gara", "Entra dentro", "Come si gioca", "Chiudi", "Pausa", "In una pausa",
+      "Riprendi", "Rigioca", "Modalità", "Prossimo piatto", "Record", "Nuovo best", "Vaso {n}", "Hai vinto!", "Hai perso", "Legato per primo", "{name} vittorie!",
+      "Totale di tre piatti", "Gatto", "In basso", "Orso", "Anatra", "Signorina", "Prende", "Non lo conosco", "Bruciato", "Caldo!", "Carne bovina", "Pallina di pesce",
+      "Verdi", "Cile", "Battere gli altri tre commensali sui punti. In una partita, tutti e tre i piatti contano.", "Trascina le bacchette. Rilasciare su un segno di spunta verde.",
+      "Inizia a sinistra per P1 o a destra per P2. Trascinare liberamente.", "Mouse per P1. Su una tastiera, P1 si muove con WASD e afferrare con lo spazio.P2 utilizza le frecce e Invio. Esc fa le pause.",
+      "I cuori segnano i favoriti valendo 3 extra. Ogni tre buoni morsi di fila guadagnano 4 più. I cattivi morsi rompono la striscia.", "Un anello pallido pieno si trasforma in una zecca verde. Mangia prima che l'anello verde si esaurisca. Crudo -2, bruciato -3, peperoncino -6.",
+      "I punti positivi raddoppiano negli ultimi 6 secondi di una prova a tempo o pot 3.", "Le afferrate simultanee vanno alla punta più vicina. I legami esatti si alternano.",
+      "Vassoio 1 · Guardare per le zecche verdi", "Vassoio 2 · Cottura più veloce, preferiti +6", "Vassoio 3 · Vortice inverso, doppi punti negli ultimi 6 s",
+      "Buono {g} · Faves {l} · Cattivo {b}", "I migliori salvati solo per questa visita", "Pronto"
+    ]
   };
   BooplandI18n.register('hotpot-party',Object.fromEntries(Object.entries(rows).map(([lang,row])=>
     [lang,Object.fromEntries(keys.map((key,i)=>[key,row[i]]))])));

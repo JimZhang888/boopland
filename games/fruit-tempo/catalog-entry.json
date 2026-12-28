@@ -37,6 +37,30 @@
     "pt-BR": {
       "title": "Quem é rápido repete",
       "description": "Divida frutas com a Raposa. O menor tempo total joga. Pontos ou um par?"
+    },
+    "vi": {
+      "title": "Nhanh tay chọn tiếp",
+      "description": "Chia trái cây với Fox. Thời gian ít hơn sẽ được chọn tiếp theo. Đánh điểm hay cứu đôi?"
+    },
+    "tr": {
+      "title": "Hızlı olan seçer",
+      "description": "Fox ile meyve paylaş. Daha az zaman harcayan bir sonraki seçimi alır. Puan mı alacaksın yoksa bir çift mi?"
+    },
+    "id": {
+      "title": "Tercepat Memilih",
+      "description": "Bagikan buah dengan Fox. Kurang waktu yang dihabiskan mendapatkan pilihan berikutnya. Mendapatkan poin atau menyelamatkan pasangan?"
+    },
+    "zh-TW": {
+      "title": "誰快誰再挑",
+      "description": "和狐狸分水果，累計用時少的先挑。搶高分，還是留一手湊對？"
+    },
+    "ru": {
+      "title": "Быстрый выбирает",
+      "description": "Поделитесь фруктами с Лисом. Меньше времени потрачено получает следующий выбор. Захватить очки или сохранить пару?"
+    },
+    "it": {
+      "title": "Sceglie il più veloce",
+      "description": "Condividi la frutta con Fox. Meno tempo trascorso ottiene la prossima scelta. Prendi punti o salva una coppia?"
     }
   }
 }

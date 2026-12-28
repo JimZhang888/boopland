@@ -10,7 +10,7 @@ Studio.card=function(k,i){
   if(k==='top'||k==='skirt')return img(Studio.separates[i+(k==='top'?0:8)]);
   const index=['pants','coat','shoe','bag'].indexOf(k);
   if(index>=0)return img(Studio.tailoring[index*4+i]);
-  if(k==='scene')return tile(img(Studio.scenes[i]));
+  if(k==='scene')return tile('<img draggable="false" alt="" data-scene="'+i+'">');
   if(k==='look'){
     const s=Studio.looks[i];
     return tile('<div class="outfit">'+(s.dress>=0?img(Studio.dressCards[s.dress]):img(Studio.separates[s.top]))+

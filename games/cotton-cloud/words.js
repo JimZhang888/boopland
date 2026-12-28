@@ -64,6 +64,50 @@
       'Escolha um enfeite e toque ou arraste para colocar','Toque ou deslize onde quiser morder','Acabou! A foto ficou no álbum.',
       'Salve os doces decorados para encher o álbum.','Toque na foto para provar de novo','Só nesta sessão',
       'Arco-íris|Morango|Manga|Menta|Refrigerante|Uva','Coelhinho|Ursinho|Gatinho|Cachorrinho|Coala|Panda','Olhos grandes|Piscadinha|Sorriso|Olhos de coração|Soninho|Surpresa','Granulado|Margarida|Estrela|Laço|Cerejas|Coração'
+    ],
+    "vi": [
+      "Kẹo bông mây", "Hoàn tác", "Album kẹo dẻo", "Đóng", "Đổi một cái khác", "Trang trí", "Lưu & kiểu", "Tiếp", "Điên cuồng", "Hình tai", "Thêm mặt", "Trang trí",
+      "Ăn một miếng đi", "Vẽ vòng tròn quanh cây gậy để xoay đường", "Tiếp tục quay. Thử một vị khác đi!", "Vỗ hai lần cho tai. Kéo để kéo dài chúng.",
+      "Nhấn ba lần để tạo mắt và mũi", "Kéo để điều chỉnh, rồi nhấn Next", "Chọn một món ăn, sau đó bấm hoặc kéo để đặt nó", "Nhấn hoặc lướt để ăn bất cứ nơi nào",
+      "Tất cả biến mất! Bánh kẹo của anh ở trong album.", "Cứ để kẹo trang trí để lấp đầy album.", "Nhấn vào một bức ảnh để thưởng thức một món khác",
+      "Chỉ phiên này", "Cầu vồng|Đậu Hà Lan|Mang|Hồng|Soda|Nho", "Thỏ|Gấu|Mèo con|Chó con|Koola|Gấu trúc", "Đôi mắt sáng chói|Cười lên|Cười lên|Mắt trái tim|Ngủ say|Ngạc nhiên quá",
+      "Splash|Daisy|Sao đường|Cúi xuống|Đu đủ|Tình yêu"
+    ],
+    "tr": [
+      "Bulut şekeri", "Geri al", "Şekerleme albümü", "Kapat", "Bir tane daha döndür", "Dekorasyon", "& Tadı kaydet", "İleri", "Şeker döndür", "Kulakları şekillendirin",
+      "Yüz ekle", "Dekorasyon", "Bir şeyler ye", "Şekeri döndürmek için çubuğun etrafında daire çizin", "Dönmeye devam et. Başka bir tat dene!", "Kulaklar için iki kez vur. Uzatmak için çekin.",
+      "Gözler ve bir burun için üç kez dokun", "Düzenlemek için çek, sonra Sonraki'ye dokla", "Bir katkı seç, sonra onu yerleştirmek için dokun veya çek",
+      "Herhangi bir yerde bir şeyler yemek için dokun veya kaydır", "Hepsi gitti! Şekerlemelerin albümde.", "Albümünüzü doldurmak için süslü şekerlemeleri saklayın.",
+      "Başka bir tat için fotoğrafa dokun", "Bu oturumda", "Gökkuşağı|Çilek|Mango|Zeytin mavisi|Soda|Üzüm", "Tavşan|Ayı|Kedicik|Köpek|Kaola|Panda", "Parlak gözler|Göz kırpma|Gülümse|Kalp gözleri|Uykusuz|Şaşırdım",
+      "Sürtük|Margot|Şeker yıldızı|Sağ ol|Kirş|Kalp"
+    ],
+    "id": [
+      "Gulali Awan", "Urung", "Album permen", "Tutup", "Putar lagi", "Dekorasi", "Simpan & rasa", "Lanjut", "Spin gula", "Bentuk telinga", "Tambahkan wajah", "Dekorasi",
+      "Ambil sepotong", "Gambar lingkaran di sekitar tongkat untuk memutar gula", "Terus berputar. Coba rasa lain!", "Tekan dua kali untuk telinga. Seret untuk meregangkan mereka.",
+      "Tekan tiga kali untuk mata dan hidung", "Seret untuk mengatur, lalu tap Berikutnya", "Pilih topping, lalu tap atau seret untuk meletakkannya", "Tap atau swipe untuk mengambil gigitan di manapun",
+      "Semuanya hilang! Permenmu ada di album.", "Simpan permen yang dihiasmu untuk mengisi albummu.", "Tap foto untuk rasa lain", "Hanya sesi ini", "Pelangi|Strawberi|Mango|Mint|Soda|Anggur",
+      "Bunny|Beruang|Kucing|Anjing|Kaua'i|Panda", "Mata yang cerah|Kedipkan matamu|Senyumlah|Mata hati|Tidur|Terkejut", "Jarum gula|Daisy|Bintang gula|Busur|Cherry|Cinta"
+    ],
+    "zh-TW": [
+      "雲朵棉花糖", "復原", "我的糖果相簿", "關閉", "再卷一支", "再裝飾", "收藏，開吃", "下一步", "卷糖絲", "捏耳朵", "點五官", "撒糖飾", "咬一口", "繞著紙棒畫圈，捲起糖絲", "繼續繞圈，中途可以換口味", "點兩下捏耳朵，拖曳可以拉長", "點三下，安上眼睛和小鼻子",
+      "拖曳調整，滿意就去下一步", "選一顆糖飾，點上去或拖著擺", "想咬哪裡就點哪裡，也可以划著吃", "甜甜的一支，收進相簿啦", "裝飾好再點收藏，小動物就會來這裡。", "點照片，再嘗一口", "僅本次有效", "彩虹糖|草莓|芒果|薄荷|蘇打|葡萄", "小兔|小熊|小貓|小狗|考拉|熊貓",
+      "圓溜溜|眨眨眼|笑眯眯|愛心眼|打瞌睡|好驚喜", "彩糖針|小雛菊|星星糖|蝴蝶結|櫻桃|愛心"
+    ],
+    "ru": [
+      "Облачная вата", "Отмена", "Альбомы Candy", "Закрыть", "Спин другой", "Украсить", "Сохранить и вкус", "Далее", "Спин-сахар", "Форма уши", "Добавить лицо",
+      "Украсить", "Кусок", "Нарисуйте круги вокруг палочки, чтобы спина сахара", "Продолжай крутить. Попробуйте другой вкус!", "Нажмите дважды для ушей. Перетащите, чтобы растянуть их.",
+      "Нажмите три раза для глаз и носа", "Перетащите, чтобы настроить, затем нажмите Далее", "Выберите покрытие, затем нажмите или перетащите, чтобы поместить его",
+      "Нажмите или перетащить, чтобы взять кусок в любом месте", "Все исчезли! Твои конфеты в альбоме.", "Сохраните украшенные конфеты, чтобы заполнить свой альбом.",
+      "Нажмите на фотографию для другого вкуса", "Только сейчас", "Радуга|Клубника|Манго|Мятный|Сода|Виноград", "Кролик|Медведь|Котёнок|Щенки|Коала|Панда",
+      "Яркие глаза|Винк|Гигглз|Сердце глаза|Сонный|Удивлённый", "Порошки|Дейзи|Сахарная звезда|Бок|Вишня|Сердце"
+    ],
+    "it": [
+      "Zucchero filato", "Annulla", "Istruzioni per l'uso", "Chiudi", "Gira un altro", "Decorare", "Salva & gusta", "Avanti", "Spin zucchero", "Formare le orecchie",
+      "Aggiungere un volto", "Decorare", "Prendi un boccone", "Disegnare cerchi intorno al bastone per girare lo zucchero", "Continua a girare. Prova un altro gusto!",
+      "Toccare due volte per le orecchie. Trascinare per allungarli.", "Toccare tre volte per gli occhi e un naso", "Trascina per regolare, quindi tocca Avanti",
+      "Scegli un topping, quindi tocca o trascina per posizionarlo", "Toccare o scorrere per prendere un boccone ovunque", "Tutto sparito! La tua caramella è nell'album.",
+      "Salvare la caramella decorata per riempire il vostro album.", "Tocca una foto per un altro gusto", "Solo per questa sessione", "Arcobaleno|Fragola|Mango|Menta|Soda|Uva",
+      "Bunny|Orso|Gattino|Cucciolo|Kaola|Panda", "Gli occhi luminosi|Battere gli occhi|Risate|Occhi del cuore|Sonnolento|Sorpreso", "Cospargere|Margherita|Stella di zucchero|Arco|Ciliegie|Cuore"
     ]
   };
   BooplandI18n.register('cotton',Object.fromEntries(Object.entries(strings).map(([lang,words])=>

@@ -88,7 +88,7 @@ test('all 1296 rolls and 81 allocations resolve exactly as previewed without inv
 });
 test('all languages cover every static/dynamic key and interpolation; lobby links stay local',()=>{
   let dict; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(_,d)=>dict=d}});
-  assert.equal(Object.keys(dict).length,8); const keys=Object.keys(dict.en).sort();
+  assert.equal(Object.keys(dict).length,14); const keys=Object.keys(dict.en).sort();
   for(const [lang,d] of Object.entries(dict)) {
     assert.deepEqual(Object.keys(d).sort(),keys);
     for(const key of keys) { assert.ok(typeof d[key]==='string'&&d[key].length,lang+'.'+key); assert.deepEqual((d[key].match(/\{\w+\}/g)||[]).sort(),(dict.en[key].match(/\{\w+\}/g)||[]).sort()); }
@@ -100,7 +100,7 @@ test('all languages cover every static/dynamic key and interpolation; lobby link
   for(const m of js.matchAll(/\bt\('([a-zA-Z]+)'[,)]/g)) assert.ok(dict.en[m[1]],m[1]);
   const context={window:{}}; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(g=>g.path.includes('dice-jianghu'));
-  assert.equal(entries.length,1); assert.equal(Object.keys(entries[0].locales).length,7);
+  assert.equal(entries.length,1); assert.equal(Object.keys(entries[0].locales).length,13);
 });
 
 test('schools respond to cross-lane pairs, carry, full guard and overheal',()=>{

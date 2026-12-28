@@ -12,9 +12,9 @@ vm.runInNewContext(read('gamelist.js'), { window });
 const catalogue = window.GAME_LIST;
 const group = catalogue.filter(g => g.searchAliases?.includes('噗通436'));
 const dir = n => path.resolve(root, path.dirname(catalogue[n - 1].path));
-const lang = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+const lang = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
 
-test('噗通436 能检索全部 30 款，入口、八语、脚本、封面和评分与清单一致', () => {
+test('噗通436 能检索全部 30 款，入口、14 语、脚本、封面和评分与清单一致', () => {
   assert.equal(group.length, 30);
   const report = read('docs/game-rating-reports/collection-436.md');
   const titles = new Set();

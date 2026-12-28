@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Na pista do último trem",
       "description": "Siga os bilhetes da raposa sem dar meia-volta. Qual é a única estação final possível?"
+    },
+    "vi": {
+      "title": "Tìm chuyến xe cuối",
+      "description": "Đi theo vé của con cáo mà không quay lại. Điểm dừng nào là điểm đến duy nhất?"
+    },
+    "tr": {
+      "title": "Son otobüsün izi",
+      "description": "Tilki'nin biletlerini doğrudan geri dönmeden takip et. Hangi durakta gidebiliriz?"
+    },
+    "id": {
+      "title": "Lacak Bus Terakhir",
+      "description": "Ikuti tiket rubah tanpa berbalik ke belakang. Perhentian mana satu-satunya tujuan yang mungkin?"
+    },
+    "zh-TW": {
+      "title": "末班車追蹤令",
+      "description": "按票根追蹤狐狸，不能立即折返。哪一站是它唯一的終點？"
+    },
+    "ru": {
+      "title": "За последним рейсом",
+      "description": "Следуйте за билетами лисицы, не поворачиваясь прямо назад. Какая остановка является единственным возможным пунктом назначения?"
+    },
+    "it": {
+      "title": "L’ultimo autobus",
+      "description": "Seguire i biglietti della volpe senza tornare indietro. Quale fermata è l'unica destinazione possibile?"
     }
   }
 }

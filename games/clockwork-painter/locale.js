@@ -1,211 +1,211 @@
 (() => {
-  const rows=`title|发条小画家|Clockwork Painter|ぜんまい画家|태엽 화가|Peintre à ressort|Aufziehmaler|Pintor de cuerda|Pintor de corda
-levels|画册|Sketchbook|スケッチ帳|스케치북|Carnet|Skizzenbuch|Cuaderno|Caderno
-help|玩法|How to draw|遊び方|그리는 법|Mode d’emploi|Anleitung|Cómo dibujar|Como desenhar
-tip|提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica
-undo|后退一步，撤销上次编辑|Undo last edit|直前の編集を取り消す|마지막 편집 취소|Annuler la dernière modification|Letzte Änderung rückgängig machen|Deshacer el último cambio|Desfazer a última edição
-undoBtn|后退|Undo|元に戻す|실행 취소|Annuler|Rückgängig|Deshacer|Desfazer
-eraseBtn|删除|Delete|削除|삭제|Effacer|Löschen|Borrar|Apagar
-clearBtn|清空|Clear all|全消去|전체 삭제|Tout vider|Leeren|Vaciar|Limpar
-resetBtn|回起点|Rewind|最初へ|처음|Début|Startpunkt|Inicio|Início
-clear|清空指令|Clear program|すべて消す|모두 지우기|Tout effacer|Alles leeren|Borrar todo|Limpar tudo
-erase|删除指令|Delete command|命令を削除|명령 삭제|Effacer une instruction|Befehl löschen|Borrar orden|Apagar comando
-reset|回到起点|Rewind|最初に戻る|처음으로|Revenir au début|Zum Start|Volver al inicio|Voltar ao início
-step|单步|Step|一歩|한 단계|Un pas|Schritt|Paso|Passo
-play|运行|Run|実行|실행|Lancer|Start|Iniciar|Iniciar
-pause|暂停|Pause|一時停止|일시정지|Pause|Pause|Pausa|Pausa
-speed|速度|Speed|速さ|속도|Vitesse|Tempo|Velocidad|Velocidade
-speedBtn|{n} 倍速|{n}×|{n} 倍速|{n}배속|{n}×|{n}×|{n}×|{n}×
-R|右转|Right|右向き|우회전|Droite|Rechts|Derecha|Direita
-L|左转|Left|左向き|좌회전|Gauche|Links|Izquierda|Esquerda
-F|前进|Forward|進む|전진|Avancer|Vor|Avanza|Avançar
-append|在末尾添加|Append|末尾に追加|끝에 추가|Ajouter à la fin|Am Ende anfügen|Añadir al final|Adicionar ao fim
-close|返回|Back|戻る|돌아가기|Retour|Zurück|Volver|Voltar
-canvas|在点阵纸上描虚线|Trace the dotted lines|点線をなぞろう|점선을 따라 그리세요|Suis les pointillés|Zeichne die Punktlinien nach|Repasa las líneas de puntos|Cubra as linhas pontilhadas
-count|{n} 条指令|{n} cmds|命令 {n}|명령 {n}개|{n} instr.|Befehle {n}|{n} órd.|{n} cmd.
-won|画好啦！|Picture complete!|完成！|그림 완성!|Dessin réussi !|Bild fertig!|¡Dibujo listo!|Desenho pronto!
-next|下一关|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima
-sample|一种画法|One solution|描き方の一例|한 가지 예시|Une solution|Ein Lösungsweg|Una solución|Uma solução
-volatile|无法本地保存，离开后进度可能丢失。|Storage unavailable. Progress may be lost.|保存できません。終了すると記録が消える場合があります。|저장할 수 없어 기록이 사라질 수 있어요.|Stockage indisponible. Progression non garantie.|Speichern nicht möglich. Fortschritt kann verloren gehen.|No se puede guardar. Puedes perder el progreso.|Não foi possível salvar. Você pode perder o progresso.
-full|纸带已满。先点要改的格子，再点新指令。|Strip full. Pick a slot, then a new command.|空きがないよ。枠を選び、新しい命令を押そう。|빈칸이 없어요. 바꿀 칸과 새 명령을 차례로 눌러요.|Ruban plein. Choisis une case puis un nouvel ordre.|Band voll. Wähle ein Feld und dann einen neuen Befehl.|Cinta llena. Elige una casilla y luego otra orden.|Fita cheia. Escolha um espaço e depois outro comando.
-book|机关画册|Clockwork book|からくり画集|태엽 화첩|Carnet mécanique|Uhrwerkbuch|Cuaderno mecánico|Álbum mecânico
-zoom|放大或缩小画纸|Zoom sheet in or out|用紙の拡大・縮小|그림 확대 또는 축소|Agrandir ou réduire|Blatt vergrößern oder verkleinern|Ampliar o reducir|Ampliar ou reduzir
-oneFix|换掉第 {n} 格就能画完，试试别的指令。|Just change slot {n}. Try another command.|{n} 番目だけ変えれば完成。別の命令を試そう。|{n}번 칸만 바꾸면 돼요. 다른 명령을 시도해요.|Il suffit de changer la case {n}. Essaie un autre ordre.|Ändere nur Feld {n}. Probiere einen anderen Befehl.|Solo cambia la casilla {n}. Prueba otra orden.|Basta trocar o espaço {n}. Tente outro comando.
-roundFix|走法对了，调一调循环次数。|The strip works. Adjust the repeat count.|命令は合っているよ。回数を調整しよう。|명령은 맞아요. 반복 횟수를 조절해요.|Le ruban est bon. Ajuste le nombre de tours.|Das Band stimmt. Ändere die Rundenzahl.|La cinta está bien. Ajusta las vueltas.|A fita está certa. Ajuste as voltas.
-strip|指令纸带|Command strip|命令テープ|명령 테이프|Ruban|Befehlsband|Cinta de órdenes|Fita de comandos
-slot|第 {n} 格|Slot {n}|{n} 番目|{n}번 칸|Case {n}|Feld {n}|Casilla {n}|Espaço {n}
-loop|整条循环 {n} 次|Repeat {n}×|くり返し {n} 回|전체 반복 {n}회|Répéter {n}×|Wiederholen {n}×|Repetir {n}×|Repetir {n}×
-loopLive|第 {i} / {n} 轮|Round {i} / {n}|{i} / {n} 回目|{i} / {n}회|Tour {i} / {n}|Runde {i} / {n}|Vuelta {i} / {n}|Volta {i} / {n}
-less|少一轮|One less round|1 回減らす|한 번 줄이기|Un tour de moins|Eine Runde weniger|Una vuelta menos|Uma volta a menos
-more|多一轮|One more round|1 回増やす|한 번 늘리기|Un tour de plus|Eine Runde mehr|Una vuelta más|Uma volta a mais
-par|{n} 格内得金星|Gold in {n} slots|{n} 枠以内で金星|{n}칸 이내 금별|Or en {n} cases|Gold mit {n} Feldern|Oro en {n} casillas|Ouro em {n} espaços
-basic|沿虚线画，每次前进一格。左转、右转只改变朝向。|Trace the dashes. Move one dot at a time. Turns only change direction.|点線をなぞろう。前進は1マス、左右の回転はその場で。|한 칸씩 점선을 그려요. 회전은 제자리에서 해요.|Suis les pointillés, un pas à la fois. Tourne sur place.|Zeichne die gestrichelten Linien nach. Gehe je einen Punkt weiter. Drehe auf der Stelle.|Sigue los trazos de punto en punto. Gira sin avanzar.|Siga o pontilhado de ponto em ponto. Vire sem avançar.
-edit|点空格添加，点已有指令再选新指令替换。整条重复运行，空格跳过。|Tap a blank to add, or pick a command to replace it. The whole strip repeats. Blanks are skipped.|空き枠に追加。命令を選んで差し替え。空欄を飛ばして全体を反復。|빈칸에 추가하거나 명령을 골라 바꿔요. 빈칸을 건너뛰며 전체를 반복해요.|Touche une case vide pour ajouter ou un ordre pour le remplacer. Le ruban se répète sans les cases vides.|Tippe zum Einfügen auf ein freies Feld oder ersetze einen Befehl. Das Band überspringt leere Felder.|Toca un hueco para añadir o una orden para cambiarla. Se repite la cinta sin los huecos.|Toque para adicionar ou substituir. A fita se repete pulando os espaços vazios.
-rules|同一条纸带要画完所有图。允许沿同色线折返，走错的图会停在第一处错笔。|One strip must finish every sheet. Retracing the same color is allowed. Each sheet stops at its first wrong stroke.|同じテープで全て描こう。同じ色なら重ね描きできる。失敗した絵はそこで停止。|테이프 하나로 모든 그림을 완성해요. 같은 색은 덧그려도 돼요. 틀린 그림만 멈춰요.|Un seul ruban pour tous les dessins. On peut repasser sur la même couleur. Chaque feuille s’arrête à sa première erreur.|Ein Band für alle Bilder. Dieselbe Farbe darfst du nachziehen. Jedes Blatt stoppt beim ersten Fehler.|Una cinta para todos los dibujos. Puedes repasar el mismo color. Cada hoja se detiene al primer error.|Uma fita para todos os desenhos. Pode refazer a mesma cor. Cada folha para no primeiro erro.
-sound|音效|Sound|効果音|효과음|Son|Ton|Sonido|Som
-C|换色|Swap ink|色替え|색 전환|Changer|Farbwechsel|Cambiar|Trocar cor
-l|星上左转|Star left|星で左|별에서 왼쪽|Étoile gauche|Stern links|Estrella izq.|Estrela esq.
-r|星上右转|Star right|星で右|별에서 오른쪽|Étoile droite|Stern rechts|Estrella der.|Estrela dir.
-stray|这一步走偏了，检查之前的转弯。|Off the line. Check earlier turns.|線を外れたよ。前の回転を確認しよう。|선을 벗어났어요. 앞의 회전을 확인해요.|Hors du tracé. Vérifie les virages précédents.|Neben der Linie. Prüfe frühere Drehungen.|Te desviaste. Revisa los giros anteriores.|Fora da linha. Confira as curvas anteriores.
-tint|笔色不对，检查换色时机。|Wrong ink. Check when you swap colors.|色が違うよ。色替えのタイミングを確認。|색이 달라요. 전환 시점을 확인해요.|Mauvaise couleur. Vérifie quand tu changes.|Falsche Farbe. Wann wechselst du sie?|Color incorrecto. Revisa cuándo cambias.|Cor errada. Confira quando trocar.
-short|还有虚线，检查指令和循环次数。|Some dashes remain. Check the strip and repeats.|点線が残っているよ。命令と回数を確認。|점선이 남았어요. 명령과 반복 횟수를 확인해요.|Il reste des pointillés. Vérifie le ruban et les tours.|Noch Lücken. Prüfe Band und Rundenzahl.|Quedan trazos. Revisa la cinta y las vueltas.|Ainda há traços. Confira a fita e as voltas.
-replace|选一个新指令替换第 {n} 格。|Pick a new command for slot {n}.|{n} 番目の命令を選び直そう。|{n}번 칸에 넣을 명령을 골라요.|Choisis un ordre pour la case {n}.|Neuer Befehl für Feld {n}.|Elige una orden para la casilla {n}.|Escolha um comando para o espaço {n}.
-again|再画一次|Replay|もう一度|다시 그리기|Rejouer|Nochmal|Repetir|Repetir
-finish|整本画册完成啦！|Sketchbook complete!|全ページ完成！|화첩 완성!|Carnet terminé !|Buch fertig!|¡Cuaderno completo!|Álbum completo!
-reveal|再看一格|Reveal one slot|次の1枠|한 칸 보기|Une case de plus|Ein Feld zeigen|Ver una más|Ver mais um
-n0|第一张邮票|First stamp|最初の切手|첫 우표|Premier timbre|Erste Marke|Primer sello|Primeiro selo
-n1|云朵阶梯|Cloud steps|雲の階段|구름 계단|Escalier céleste|Wolkentreppe|Escalera al cielo|Escada de nuvens
-n2|反向齿轮|Counterturn|逆回転|반대 회전|Sens inverse|Gegenlauf|Giro inverso|Giro inverso
-n3|穿过纸门|Paper portals|紙の扉|종이 문|Portes de papier|Papiertore|Portales de papel|Portais de papel
-n4|双色画框|Two-tone frame|二色の額|두 색 액자|Cadre bicolore|Zweifarbiger Rahmen|Marco bicolor|Moldura bicolor
-n5|一笔三画|Three in sync|一度に三枚|한 번에 세 장|Trois en un|Drei auf einmal|Tres a la vez|Três de uma vez
-n6|星星岔路|Star forks|星の分かれ道|별 갈림길|Chemins étoilés|Sternenwege|Rutas estelares|Rotas estelares
-n7|齿轮花|Gear flower|歯車の花|톱니 꽃|Fleur mécanique|Zahnradblüte|Flor de engranajes|Flor mecânica
-n8|跳色魔术|Color leap|色のジャンプ|색의 도약|Saut de couleur|Farbsprung|Salto de color|Salto de cor
-n9|风车转起来|Pinwheel|風車|바람개비|Moulin à vent|Windrad|Molinillo|Catavento
-n10|双色星轨|Star trails|二色の星跡|두 색 별길|Pistes bicolores|Sternenspuren|Estelas bicolor|Trilhas bicolores
-n11|发条大合奏|Grand finale|大合奏|태엽 합주|Grand final|Großes Finale|Gran final|Grande final
-glide|滑行 {n} 格|Glide {n} steps|{n}マス滑る|{n}칸 활주|Glisse de {n} cases|{n} Felder gleiten|Desliza {n} pasos|Deslize {n} casas
-skip|跳过|Skipped|スキップ|건너뜀|Passé|Übersprungen|Se omite|Pulou
-S|换笔|Swap pens|ペン交代|펜 교대|Relais|Stiftwahl|Relevo|Revezar
-pool|踩到双色墨滴会自动换色，下一笔用新颜色。|A drop swaps ink for the next stroke.|しずくに着くと、次の線から色が変わるよ。|물방울에 닿으면 다음 선부터 색이 바뀌어요.|La goutte change la couleur du trait suivant.|Am Tropfen wechselt die Farbe für den nächsten Strich.|La gota cambia el color del siguiente trazo.|A gota muda a cor do próximo traço.
-flip|遇到回头箭头就掉头 180°，可以沿原线返回。|A U-turn gear turns you 180°. Retrace the line.|U字の歯車で180°回って、線を戻れるよ。|U자 톱니에서 180° 돌아온 길을 되짚어요.|La flèche en U te retourne à 180°. Repasse sur la ligne.|Der U-Pfeil dreht dich um 180°. Fahre die Linie zurück.|La flecha en U gira 180°. Puedes volver por la línea.|A seta em U gira 180°. Pode voltar pela linha.
-ice|踩到冰晶会一直滑到下一个没有冰的点。|Glide over ice to the first dot without ice.|氷の上は滑って、氷のない点で止まるよ。|얼음이 없는 점까지 미끄러져요.|Glisse jusqu’au premier point sans glace.|Gleite bis zum ersten Punkt ohne Eis.|Deslízate hasta el primer punto sin hielo.|Deslize até o primeiro ponto sem gelo.
-mirror|画右半边，左边自动映出。影子不触发机关。|Draw on the right. The reflection ignores mechanisms.|右に描くと左にも映るよ。仕掛けは本物のペンだけに効くよ。|오른쪽을 그리면 왼쪽에 비쳐요. 진짜 펜만 장치를 켜요.|Dessine à droite. Le reflet ignore les mécanismes.|Zeichne rechts. Das Spiegelbild löst nichts aus.|Dibuja a la derecha. El reflejo no activa mecanismos.|Desenhe à direita. O reflexo não ativa mecanismos.
-relay|实心标记是当前画笔。点「换笔」交给另一支。|The solid badge marks the active pen. Swap to the other.|塗りつぶした印が今のペン。「ペン交代」で切り替えよう。|채운 표시가 현재 펜이에요. 펜을 교대해 보세요.|Le rond plein indique le crayon actif. Passe le relais.|Der volle Kreis zeigt den aktiven Stift. Wechsle ihn.|El círculo lleno indica el lápiz activo. Dale el relevo.|O círculo cheio indica o lápis ativo. Alterne os lápis.
-w0|纸上启程|First sketches|紙の旅立ち|종이 위 첫걸음|Premiers traits|Erste Striche|Primeros trazos|Primeiros traços
-w1|彩墨工坊|Ink workshop|インク工房|잉크 공방|Atelier des encres|Tintenwerkstatt|Taller de tinta|Ateliê de tintas
-w2|齿轮小镇|Gear town|歯車の町|톱니 마을|Ville des rouages|Zahnradstadt|Villa Engranaje|Vila das engrenagens
-w3|冰晶湖|Crystal lake|氷晶の湖|얼음 호수|Lac de cristal|Kristallsee|Lago de cristal|Lago de cristal
-w4|镜子森林|Mirror woods|鏡の森|거울 숲|Bois des miroirs|Spiegelwald|Bosque de espejos|Bosque de espelhos
-w5|星星剧场|Star theater|星の劇場|별빛 극장|Théâtre des étoiles|Sternentheater|Teatro estelar|Teatro das estrelas
-w6|双笔画室|Duet studio|ふたりのアトリエ|두 펜의 화실|Atelier en duo|Duo-Atelier|Estudio a dúo|Ateliê em dupla
-w7|发条奇迹|Clockwork wonders|ぜんまいの奇跡|태엽의 기적|Merveilles à ressort|Uhrwerkwunder|Magia de cuerda|Magia de corda
-n12|双轮小径|Twin gears|ふたつの歯車|쌍둥이 톱니|Deux roues|Doppelrad|Dos ruedas|Duas rodas
-n13|星门远足|Star portal|星の門|별의 문|Porte stellaire|Sternentor|Portal estelar|Portal estelar
-n14|亮灯小屋|Little cottage|灯りの家|불 켜진 집|Maisonnette|Häuschen|Casita|Casinha
-n15|第一滴墨|First drop|最初のしずく|첫 방울|Une goutte|Erster Tropfen|Primera gota|Primeira gota
-n16|两滴墨水|Two drops|ふたしずく|두 방울|Deux gouttes|Zwei Tropfen|Dos gotas|Duas gotas
-n17|染色齿轮|Ink wheel|色の歯車|잉크 톱니|Roue encrée|Farbrad|Rueda de tinta|Roda de tinta
-n18|换色弯道|Color turn|色のカーブ|색깔 굽이|Virage coloré|Farbkurve|Giro de color|Curva colorida
-n19|松绿缎带|Jade ribbon|翡翠のリボン|비취 리본|Ruban de jade|Jadeband|Cinta de jade|Fita de jade
-n20|门外一滴|Portal drop|門のしずく|문 앞의 잉크|Goutte au seuil|Tintentor|Gota y portal|Gota e portal
-n21|调色盘|Palette|パレット|팔레트|Palette|Palette|Paleta|Paleta
-n22|墨水星|Ink star|インクの星|잉크 별|Étoile d’encre|Tintenstern|Estrella de tinta|Estrela de tinta
-n23|星轮印记|Star wheel|星の車輪|별 바퀴|Roue étoilée|Sternenrad|Rueda estelar|Roda estelar
-n24|跳色长廊|Color hall|色の回廊|색의 회랑|Galerie colorée|Farbengang|Pasillo de color|Galeria de cores
-n25|双页调色|Two palettes|ふたつのパレット|두 팔레트|Deux palettes|Zwei Paletten|Dos paletas|Duas paletas
-n26|星墨对照|Twin ink stars|星とインク|잉크와 별|Étoiles jumelles|Zwillingssterne|Estrellas dobles|Estrelas duplas
-n27|彩色回旋|Color swirl|色の渦|색의 소용돌이|Tourbillon|Farbwirbel|Remolino|Redemoinho
-n28|穿门染色|Ink portal|インクの門|잉크 문|Porte d’encre|Farbportal|Portal de tinta|Portal de tinta
-n29|彩虹热气球|Balloon|気球|열기구|Montgolfière|Ballon|Globo|Balão
-n30|原路返回|Turn back|折り返し|되돌아가기|Demi-tour|Kehrtwende|Media vuelta|Meia-volta
-n31|弯道掉头|Hairpin|ヘアピン|급회전|Épingle|Haarnadel|Horquilla|Curva em U
-n32|铜轮巷|Brass alley|真鍮の路地|황동 골목|Rue de cuivre|Messinggasse|Calle de latón|Rua de latão
-n33|回头找星|Star return|星へ戻ろう|별로 돌아가요|Retour à l’étoile|Sternenkehr|Vuelta al astro|Volta à estrela
-n34|折返纸门|Return gate|帰りの門|귀환의 문|Porte retour|Rückkehrtor|Portal de vuelta|Portal de volta
-n35|双色发条|Two-tone spring|双色ばね|두 색 태엽|Ressort bicolore|Bunte Feder|Muelle bicolor|Mola bicolor
-n36|绕星小径|Star trail|星の小道|별 오솔길|Sentier étoilé|Sternenweg|Senda estelar|Trilha estelar
-n37|染坊来信|Ink letter|染め屋の手紙|잉크 편지|Lettre à l’encre|Tintenbrief|Carta de tinta|Carta de tinta
-n38|星门折返|Star crossing|星の渡り|별 건널목|Passage étoilé|Sternpass|Cruce estelar|Travessia
-n39|双重掉头|Two U-turns|二度の折り返し|두 번의 반환|Deux demi-tours|Doppelwende|Doble vuelta|Volta dupla
-n40|邮差捷径|Shortcut|近道|지름길|Raccourci|Abkürzung|Atajo|Atalho
-n41|绕城一圈|Town circuit|町めぐり|마을 한 바퀴|Tour de ville|Stadtrunde|Por la villa|Pela vila
-n42|双轮摆钟|Pendulums|ふりこ|진자|Pendules|Pendel|Péndulos|Pêndulos
-n43|对拍|Tick-tock|チクタク|똑딱|Tic-tac|Ticktack|Tictac|Tique-taque
-n44|小镇钟楼|Clock tower|時計塔|시계탑|Tour de l’horloge|Uhrturm|Torre del reloj|Torre do relógio
-n45|初次滑行|First glide|初すべり|첫 활주|Première glisse|Eisgleiten|Al hielo|No gelo
-n46|两段冰路|Ice tracks|氷の道|얼음 길|Pistes de glace|Eisspuren|Pistas de hielo|Pistas de gelo
-n47|冰上陀螺|Ice spinner|氷のこま|얼음 팽이|Toupie de glace|Eiskreisel|Peonza de hielo|Pião de gelo
-n48|绿墨冰河|Jade river|翡翠の川|비취 강|Rivière de jade|Jadefluss|Río de jade|Rio de jade
-n49|旋转冰桥|Ice bridge|氷の橋|얼음 다리|Pont de glace|Eisbrücke|Puente helado|Ponte de gelo
-n50|冰洞星光|Ice cave|氷の洞窟|얼음 동굴|Grotte de glace|Eishöhle|Cueva de hielo|Gruta de gelo
-n51|冰上掉头|Ice return|氷の折り返し|빙판 반환|Retour sur glace|Eiswende|Giro en hielo|Volta no gelo
-n52|珊瑚冰川|Coral glacier|珊瑚の氷河|산호 빙하|Glacier corail|Koralleneis|Glaciar coral|Geleira coral
-n53|追星滑道|Star slide|星のすべり台|별 미끄럼틀|Glissade étoilée|Sternenrutsche|Pista estelar|Rampa estelar
-n54|折返冰道|Frozen bend|凍ったカーブ|얼어붙은 굽이|Virage gelé|Eiskurve|Curva helada|Curva gelada
-n55|雪地隧道|Snow tunnel|雪のトンネル|눈 터널|Tunnel de neige|Schneetunnel|Túnel de nieve|Túnel de neve
-n56|双人滑|Skating pair|ペアスケート|짝 스케이트|Patinage en duo|Paarlauf|En pareja|Em dupla
-n57|竞速冰场|Ice race|氷上レース|빙상 경주|Course sur glace|Eisrennen|Carrera en hielo|Corrida no gelo
-n58|极光之舞|Aurora|オーロラ|오로라|Aurore|Polarlicht|Aurora|Aurora
-n59|冰晶雪花|Snow crystal|雪の結晶|눈 결정|Flocon|Schneekristall|Copo de nieve|Floco de neve
-n60|镜中画框|Twin frames|鏡の額縁|거울 액자|Cadres jumeaux|Doppelrahmen|Marcos dobles|Molduras duplas
-n61|镜里转角|Mirror turn|鏡の角|거울 모퉁이|Virage miroir|Spiegelkurve|Giro espejo|Curva refletida
-n62|双色倒影|Twin tones|二色の影|두 색 그림자|Deux reflets|Zwei Farben|Dos reflejos|Dois reflexos
-n63|墨池倒影|Ink pond|インクの池|잉크 연못|Mare d’encre|Tintenteich|Estanque|Lagoa de tinta
-n64|冰镜|Ice mirror|氷の鏡|얼음 거울|Miroir de glace|Eisspiegel|Espejo helado|Espelho de gelo
-n65|穿镜而过|Through glass|鏡の向こう|거울 너머|De l’autre côté|Hinterm Glas|Tras el espejo|Além do espelho
-n66|林间星轮|Forest stars|森の星|숲의 별|Astres des bois|Waldsterne|Astros del bosque|Estrelas da mata
-n67|冰面回声|Ice echo|氷のこだま|얼음 메아리|Écho de glace|Eisecho|Eco helado|Eco gelado
-n68|镜湖星影|Star lake|星の湖|별 호수|Lac étoilé|Sternensee|Lago estelar|Lago estelar
-n69|玻璃彩绘|Stained glass|色ガラス|색유리|Vitrail|Buntglas|Vidriera|Vitral
-n70|镜中迷宫|Mirror maze|鏡の迷路|거울 미로|Labyrinthe|Spiegellabyrinth|Laberinto|Labirinto
-n71|彩墨霜花|Frost flower|霜の花|서리꽃|Fleur de givre|Eisblume|Flor de hielo|Flor de gelo
-n72|双镜星光|Twin mirrors|双子の鏡|쌍둥이 거울|Deux miroirs|Doppelspiegel|Dos espejos|Dois espelhos
-n73|冰轮倒影|Ice wheels|氷の車輪|얼음 바퀴|Roues de glace|Eisräder|Ruedas de hielo|Rodas de gelo
-n74|蝴蝶振翅|Butterfly|羽ばたく蝶|나비|Papillon|Falter|Mariposa|Borboleta
-n75|两张舞台|Two stages|ふたつの舞台|두 무대|Deux scènes|Zwei Bühnen|Dos escenarios|Dois palcos
-n76|错拍|Offbeat|裏拍|엇박자|Contretemps|Gegentakt|Contratiempo|Contratempo
-n77|换景|Scene change|場面転換|장면 전환|Changement|Szenenwechsel|Cambio de escena|Troca de cena
-n78|三重奏|Trio|三重奏|삼중주|Trio|Trio|Trío|Trio
-n79|舞台灯光|Footlights|舞台灯|각광|Rampe|Rampenlicht|Candilejas|Ribalta
-n80|冰上圆舞曲|Ice waltz|氷のワルツ|얼음 왈츠|Valse sur glace|Eiswalzer|Vals en hielo|Valsa no gelo
-n81|镜中双舞|Mirror duet|鏡の二重奏|거울 이중주|Duo miroir|Spiegelduett|Dúo reflejado|Dueto refletido
-n82|转台|Turntable|回り舞台|회전 무대|Scène tournante|Drehbühne|Plataforma|Palco giratório
-n83|三幕戏|Three acts|三幕劇|삼 막극|Trois actes|Drei Akte|Tres actos|Três atos
-n84|节拍器|Metronome|メトロノーム|메트로놈|Métronome|Metronom|Metrónomo|Metrônomo
-n85|光影戏|Shadow play|影絵|그림자극|Théâtre d’ombres|Schattenspiel|Sombras|Sombras
-n86|星光巡演|Star tour|星の巡業|별빛 순회|Tournée|Sternentour|Gira estelar|Turnê estelar
-n87|幕后通道|Backstage|舞台裏|무대 뒤|Coulisses|Hinterbühne|Bastidores|Bastidores
-n88|谢幕合奏|Curtain call|カーテンコール|커튼콜|Rappel|Schlussapplaus|Ovación|Aplausos
-n89|星光城堡|Star castle|星の城|별빛 성|Château étoilé|Sternenburg|Castillo estelar|Castelo estelar
-n90|第一次接力|First relay|初めての交代|첫 교대|Premier relais|Erste Staffel|Primer relevo|Primeiro revezamento
-n91|齿轮搭档|Gear partners|歯車の相棒|톱니 짝꿍|Roues en duo|Zahnradduo|Ruedas amigas|Rodas amigas
-n92|交错转弯|Taking turns|交代で回ろう|교대 회전|À tour de rôle|Abwechselnd|Por turnos|Em turnos
-n93|蘸墨接力|Ink relay|インクのリレー|잉크 릴레이|Relais d’encre|Tintenstaffel|Relevo de tinta|Revezar a tinta
-n94|门的两边|Both sides|門の両側|문 양쪽|Deux côtés|Beide Seiten|Ambos lados|Dois lados
-n95|冰上接力|Ice relay|氷のリレー|얼음 릴레이|Relais sur glace|Eisstaffel|Relevo en hielo|Dupla no gelo
-n96|星光交接|Star relay|星のリレー|별 릴레이|Relais étoilé|Sternenstaffel|Relevo estelar|Dupla estelar
-n97|滑轮搭档|Skate mates|氷の仲間|스케이트 친구|Duo sur glace|Eispartner|Patinadores|Patinadores
-n98|墨色交错|Ink weave|インク織り|잉크 짜기|Tissage|Tintengewebe|Tejido|Trama
-n99|掉头交棒|Relay turn|折り返しリレー|반환 릴레이|Relais retour|Staffelwende|Relevo en U|Revezamento
-n100|隔门传星|Star pass|星の受け渡し|별 건네기|Passe d’étoile|Sternenpass|Pasa la estrella|Passe a estrela
-n101|滑向星星|Star glide|星へすべろう|별로 활주|Glisse astrale|Sternengleiten|Hacia el astro|Rumo à estrela
-n102|交换颜料|Ink trade|絵の具交換|물감 교환|Troc de couleurs|Farbentausch|Intercambio|Troca de tintas
-n103|双笔回旋|Duet spin|ふたりの回転|두 펜의 회전|Pirouette à deux|Doppeldrehung|Giro a dúo|Giro em dupla
-n104|拼色风筝|Patchwork kite|色とりどりの凧|조각 연|Cerf-volant|Bunter Drache|Cometa|Pipa
-n105|回转镜廊|Mirror hall|鏡の回廊|거울 회랑|Galerie miroir|Spiegelsaal|Galería espejo|Galeria espelhada
-n106|冰湖染彩|Lake colors|湖の彩り|호수의 빛깔|Lac coloré|Bunter See|Lago de colores|Lago colorido
-n107|星门急转|Sharp turn|急カーブ|급커브|Virage serré|Enge Kurve|Giro cerrado|Curva fechada
-n108|四笔同绘|Four pencils|四本のペン|네 자루의 펜|Quatre crayons|Vier Stifte|Cuatro lápices|Quatro lápis
-n109|彩镜迷阵|Kaleidoscope|万華鏡|만화경|Kaléidoscope|Kaleidoskop|Caleidoscopio|Caleidoscópio
-n110|冰舞四重奏|Ice quartet|氷の四重奏|얼음 사중주|Quatuor sur glace|Eisquartett|Cuarteto de hielo|Quarteto de gelo
-n111|换笔穿门|Portal relay|ワープリレー|문 릴레이|Relais portail|Torstaffel|Relevo y portal|Dupla no portal
-n112|三面镜子|Three mirrors|三枚の鏡|세 거울|Trois miroirs|Drei Spiegel|Tres espejos|Três espelhos
-n113|三路冰河|Three glaciers|三つの氷河|세 빙하|Trois glaciers|Drei Gletscher|Tres glaciares|Três geleiras
-n114|双线折返|Return duet|帰り道の二重奏|귀환 이중주|Duo retour|Doppelrückweg|Dúo de vuelta|Dupla de volta
-n115|纸门追星|Star chase|星を追って|별 쫓기|Chasse aux astres|Sternenjagd|Tras la estrella|Atrás da estrela
-n116|三棱镜|Prism|プリズム|프리즘|Prisme|Prisma|Prisma|Prisma
-n117|星夜接力|Night relay|夜のリレー|밤의 릴레이|Relais de nuit|Nachtstaffel|Relevo nocturno|Dupla noturna
-n118|终场合奏|Final chorus|最後の合唱|마지막 합창|Chœur final|Schlusschor|Coro final|Coro final
-n119|发条摩天轮|Ferris wheel|観覧車|관람차|Grande roue|Riesenrad|Noria|Roda-gigante
-guide0|前两格已填好。点「右转」补上第 3 格。|Two steps are set. Tap Right for slot 3.|前進は2つ入っているよ。3枠目に「右向き」を押そう。|두 칸은 채워졌어요. 우회전을 눌러 3번 칸을 채워요.|Deux pas sont prêts. Touche Droite pour la case 3.|Zwei Schritte sind gesetzt. Tippe für Feld 3 auf Rechts.|Ya hay dos pasos. Pulsa Derecha para la casilla 3.|Dois passos prontos. Toque em Direita para o espaço 3.
-firstSlot|第 {n} 格已选中，点「{key}」。|Slot {n} is selected. Tap {key}.|{n} 枠目を選択中。「{key}」を押そう。|{n}번 칸이 선택됐어요. {key} 버튼을 눌러요.|Case {n} sélectionnée. Touche {key}.|Feld {n} ist gewählt. Tippe auf {key}.|Casilla {n} elegida. Pulsa {key}.|Espaço {n} selecionado. Toque em {key}.
-firstRounds|正方形有四条边。点「＋」把循环调到 {n} 次。|Four sides. Tap + to repeat {n}×.|四辺を描こう。＋で {n} 回にしよう。|네 변을 그리려면 ＋로 {n}회까지 올려요.|Quatre côtés. Touche + pour régler sur {n}×.|Vier Seiten. Stelle mit + auf {n}×.|Cuatro lados. Pulsa + hasta llegar a {n}×.|Quatro lados. Toque em + até {n}×.
-firstRun|每轮画一条边。点「运行」画完整张邮票。|One side per round. Tap Run to draw the stamp.|1周で1辺。「実行」で切手を仕上げよう。|한 번에 한 변씩 그려요. 실행을 눌러 우표를 완성해요.|Un côté par tour. Touche Lancer pour finir le timbre.|Eine Seite pro Runde. Tippe auf Start für die Briefmarke.|Un lado por vuelta. Pulsa Ejecutar para dibujar el sello.|Um lado por volta. Toque em Iniciar para desenhar o selo.
-firstTip|前进两格，右转一次。把这三条指令循环 4 次，正好画完四条边。|Move forward twice and turn right. Repeat these three commands 4 times for all four sides.|2歩前進して右へ。この3つの命令を4回繰り返して四辺を描こう。|두 칸 전진하고 오른쪽으로 돌아요. 이 세 명령을 4번 반복하면 정사각형이 돼요.|Avance deux fois et tourne à droite. Répète ces trois ordres 4 fois pour les quatre côtés.|Gehe zwei Schritte und drehe dich nach rechts. Wiederhole die drei Befehle 4-mal für die vier Seiten.|Avanza dos veces y gira a la derecha. Repite las tres órdenes 4 veces para dibujar los cuatro lados.|Avance duas vezes e vire à direita. Repita os três comandos 4 vezes para desenhar os quatro lados.
-firstRestart|恢复开局|Reset strip|最初に戻す|초기화|Réinitialiser|Zurücksetzen|Restablecer|Restaurar
-guide1|找出一级台阶的走法，再调循环次数。|Build one stair, then set the repeats.|1段分を作り、繰り返す回数を決めよう。|한 계단을 만들고 반복 횟수를 정해요.|Trace une marche, puis règle les tours.|Baue eine Stufe und wähle die Rundenzahl.|Dibuja un escalón y ajusta las vueltas.|Faça um degrau e ajuste as voltas.
-gear|踩到齿轮，立刻沿箭头转 90°。|Gears turn you 90° on arrival.|歯車に着くと矢印の向きに90°回る。|톱니에 닿으면 화살표대로 90° 돌아요.|Un engrenage te fait tourner de 90° à l’arrivée.|Zahnräder drehen dich sofort um 90°.|El engranaje te gira 90° al llegar.|A engrenagem gira você 90° ao chegar.
-gate|进蓝门，从另一扇出来，朝向不变。|Blue doors teleport you without turning.|青い扉を通ると同じ向きで別の扉に出るよ。|파란 문에 들어가면 같은 방향으로 다른 문에서 나와요.|Les portes bleues téléportent sans tourner.|Blaue Tore versetzen dich ohne Drehung.|Las puertas azules te trasladan sin girar.|As portas azuis teleportam sem girar.
-ink|换色在珊瑚红 ● 和松绿 ▲ 之间切换。|Swap between coral ● and jade ▲.|赤 ● と緑 ▲ を切り替えよう。|빨강 ● 과 초록 ▲ 을 번갈아 써요.|Alterne corail ● et vert ▲.|Wechsle zwischen Koralle ● und Grün ▲.|Alterna entre coral ● y verde ▲.|Alterne entre coral ● e verde ▲.
-star|带星的指令只在星上转弯，其他地方跳过。|Star turns only work on stars. Elsewhere they skip.|星付きの回転は星の上だけで有効。|별 명령은 별 위에서만 돌아요.|Les virages étoilés ne marchent que sur une étoile.|Sternbefehle drehen nur auf Sternen.|Los giros con estrella solo se activan sobre una estrella.|Giros com estrela só funcionam sobre estrelas.
-sync|一条纸带要画完所有图。|Use one strip for every sheet.|1本で全部描こう。|한 줄로 모두 그려요.|Un seul ruban pour tout.|Ein Band für alle Bilder.|Una cinta para todas las hojas.|Uma fita para todas as folhas.
-fix|三幅图一起画。点第 2 格，换成星星指令。|Three at once. Replace slot 2 with a star turn.|3枚同時。2枠目を星の命令に変えよう。|세 장을 한 번에. 두 번째 칸을 별 명령으로 바꿔요.|Trois à la fois. Remplace la case 2 par un virage étoilé.|Drei auf einmal. Setze einen Sternbefehl in Feld 2.|Tres a la vez. Pon un giro de estrella en la casilla 2.|Três de uma vez. Use um giro de estrela no espaço 2.
-mill|让四片扇叶转起来。沿同色线可以折返。|Spin all four blades. You can retrace the same color.|4枚の羽を回そう。同じ色なら重ねて描けるよ。|네 날개를 돌려요. 같은 색은 덧그려도 돼요.|Fais tourner les quatre pales. Tu peux repasser sur la même couleur.|Drehe die vier Flügel. Gleiche Farben darfst du nachziehen.|Gira las cuatro aspas. Puedes repasar el mismo color.|Gire as quatro pás. Pode refazer a mesma cor.
-repeatTip|试着找出每一轮结束时，笔尖应该朝哪边。|Which way should the pencil face after one round?|1周したときのペン先の向きを考えよう。|한 바퀴 뒤 연필의 방향을 생각해요.|Dans quel sens finit chaque tour ?|Wohin zeigt der Stift nach einer Runde?|¿Hacia dónde apunta el lápiz tras una vuelta?|Para onde aponta o lápis ao fim de uma volta?
-starTip|比较各张纸的第一处分岔。哪种转弯需要星星？|Compare the first fork on each sheet. Which turn needs a star?|最初の分かれ道を比べよう。どの回転に星が必要？|첫 갈림길을 비교해요. 어떤 회전에 별이 필요할까요?|Compare les premières bifurcations. Quel virage exige une étoile ?|Vergleiche die erste Gabelung. Welche Drehung braucht einen Stern?|Compara la primera bifurcación. ¿Qué giro necesita estrella?|Compare a primeira bifurcação. Qual giro precisa de uma estrela?`;
-  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const rows=`title|发条小画家|Clockwork Painter|ぜんまい画家|태엽 화가|Peintre à ressort|Aufziehmaler|Pintor de cuerda|Pintor de corda|Họa sĩ dây cót|Kurmalı ressam|Pelukis Pegas|發條小畫家|Заводной художник|Pittore a molla
+levels|画册|Sketchbook|スケッチ帳|스케치북|Carnet|Skizzenbuch|Cuaderno|Caderno|Sổ vẽ|Katalog|Katalog|畫冊|Скитчер|Catalogo delle opere
+help|玩法|How to draw|遊び方|그리는 법|Mode d’emploi|Anleitung|Cómo dibujar|Como desenhar|Làm sao vẽ|Nasıl çizilir|Bagaimana menggambar|玩法|Как рисовать|Come disegnare
+tip|提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica|Gợi ý|İpucu|Tips|提示|Совет|Aiuto
+undo|后退一步，撤销上次编辑|Undo last edit|直前の編集を取り消す|마지막 편집 취소|Annuler la dernière modification|Letzte Änderung rückgängig machen|Deshacer el último cambio|Desfazer a última edição|Hủy sửa đổi cuối|Son düzenlemeyi geri al|Batalkan penyuntingan terakhir|後退一步，復原上次編輯|Отменить последнее изменение|Annulla l'ultima modifica
+undoBtn|后退|Undo|元に戻す|실행 취소|Annuler|Rückgängig|Deshacer|Desfazer|Hoàn tác|Geri al|Urung|後退|Отмена|Annulla
+eraseBtn|删除|Delete|削除|삭제|Effacer|Löschen|Borrar|Apagar|Xoá|Sil|Hapus|刪除|Исключить|Cancella
+clearBtn|清空|Clear all|全消去|전체 삭제|Tout vider|Leeren|Vaciar|Limpar|Xoá tất cả|Hepsini sil|Hapus semua|清空|Очистить все|Cancella tutto
+resetBtn|回起点|Rewind|最初へ|처음|Début|Startpunkt|Inicio|Início|& Lật lại|Geri dön|Ulangi|回起點|Перематывать|Riavvolgi
+clear|清空指令|Clear program|すべて消す|모두 지우기|Tout effacer|Alles leeren|Borrar todo|Limpar tudo|Xoá chương trình|Programı temizle|Hapus program|清空指令|Чистая программа|Programma chiaro
+erase|删除指令|Delete command|命令を削除|명령 삭제|Effacer une instruction|Befehl löschen|Borrar orden|Apagar comando|Lệnh xóa|Komut sil|Perintah Hapus|刪除指令|Команда удаления|Comando Delete
+reset|回到起点|Rewind|最初に戻る|처음으로|Revenir au début|Zum Start|Volver al inicio|Voltar ao início|& Lật lại|Geri dön|Ulangi|回到起點|Перематывать|Riavvolgi
+step|单步|Step|一歩|한 단계|Un pas|Schritt|Paso|Passo|Bước|Adım|Langkah|單步|Шаг|Passo
+play|运行|Run|実行|실행|Lancer|Start|Iniciar|Iniciar|Chạy đi|Koş|Jalankan|執行|Бег|Esegui
+pause|暂停|Pause|一時停止|일시정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa
+speed|速度|Speed|速さ|속도|Vitesse|Tempo|Velocidad|Velocidade|Tốc độ|Hız|Kecepatan|速度|Скорость|Velocità
+speedBtn|{n} 倍速|{n}×|{n} 倍速|{n}배속|{n}×|{n}×|{n}×|{n}×|{n}×|{n}×|{n}×|{n} 倍速|{n}×|{n}×
+R|右转|Right|右向き|우회전|Droite|Rechts|Derecha|Direita|Phải|Sağ|Kanan|右轉|Вправо|Destra
+L|左转|Left|左向き|좌회전|Gauche|Links|Izquierda|Esquerda|Trái|Sol|Kiri|左轉|Влево|Sinistra
+F|前进|Forward|進む|전진|Avancer|Vor|Avanza|Avançar|Tiếp tục|İleri|Maju|前進|Вперед|Avanti
+append|在末尾添加|Append|末尾に追加|끝에 추가|Ajouter à la fin|Am Ende anfügen|Añadir al final|Adicionar ao fim|Thêm|Ekle|Tambahkan|在末尾新增|Приложение|Aggiungi
+close|返回|Back|戻る|돌아가기|Retour|Zurück|Volver|Voltar|Về|Geri|Kembali|返回|Назад|Indietro
+canvas|在点阵纸上描虚线|Trace the dotted lines|点線をなぞろう|점선을 따라 그리세요|Suis les pointillés|Zeichne die Punktlinien nach|Repasa las líneas de puntos|Cubra as linhas pontilhadas|Điền các đường chấm|Noktalı çizgileri çiz|Melacak garis-garis bertitik|在點陣紙上描虛線|Проведите пунктирные линии|Traccia le linee tratteggiate
+count|{n} 条指令|{n} cmds|命令 {n}|명령 {n}개|{n} instr.|Befehle {n}|{n} órd.|{n} cmd.|{n} lệnh|{n} adet üretildi|{n} cmds|{n} 條指令|{n} смдс|{n} direttive
+won|画好啦！|Picture complete!|完成！|그림 완성!|Dessin réussi !|Bild fertig!|¡Dibujo listo!|Desenho pronto!|Bức tranh hoàn thành!|Resim tamamlandı!|Gambar lengkap!|畫好啦！|Картина закончена!|Il quadro completo!
+next|下一关|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima|Tiếp|İleri|Lanjut|下一關|Далее|Avanti
+sample|一种画法|One solution|描き方の一例|한 가지 예시|Une solution|Ein Lösungsweg|Una solución|Uma solução|Một giải pháp|Bir çözüm|Satu solusi|一種畫法|Одно решение|Una sola soluzione
+volatile|无法本地保存，离开后进度可能丢失。|Storage unavailable. Progress may be lost.|保存できません。終了すると記録が消える場合があります。|저장할 수 없어 기록이 사라질 수 있어요.|Stockage indisponible. Progression non garantie.|Speichern nicht möglich. Fortschritt kann verloren gehen.|No se puede guardar. Puedes perder el progreso.|Não foi possível salvar. Você pode perder o progresso.|Không thể lưu. Tiến trình có thể bị mất.|Kayıt yapılamıyor. İlerleme kaybedebilir.|Tidak dapat menyimpan. Kemajuan bisa hilang.|無法本地儲存，離開後進度可能丟失。|Не удалось сохранить. Прогресс может быть утрачен.|Salvataggio non disponibile. I progressi potrebbero andare persi.
+full|纸带已满。先点要改的格子，再点新指令。|Strip full. Pick a slot, then a new command.|空きがないよ。枠を選び、新しい命令を押そう。|빈칸이 없어요. 바꿀 칸과 새 명령을 차례로 눌러요.|Ruban plein. Choisis une case puis un nouvel ordre.|Band voll. Wähle ein Feld und dann einen neuen Befehl.|Cinta llena. Elige una casilla y luego otra orden.|Fita cheia. Escolha um espaço e depois outro comando.|Đồ cởi hết ra. Chọn một vị trí, rồi một lệnh mới.|Tüm kıyafetlerimi çıkar. Bir slot seçin, sonra yeni bir komut.|Strip penuh. Pilih slot, lalu perintah baru.|紙帶已滿。先點要改的格子，再點新指令。|Полный стриптиз. Выберите слот, затем новую команду.|Strip pieno. Scegli uno slot, poi un nuovo comando.
+book|机关画册|Clockwork book|からくり画集|태엽 화첩|Carnet mécanique|Uhrwerkbuch|Cuaderno mecánico|Álbum mecânico|Sách Clockwork|Saatli kitap|Buku jam tangan|機關畫冊|Часовой механизм|Il libro dei sogni
+zoom|放大或缩小画纸|Zoom sheet in or out|用紙の拡大・縮小|그림 확대 또는 축소|Agrandir ou réduire|Blatt vergrößern oder verkleinern|Ampliar o reducir|Ampliar ou reduzir|Phóng to hoặc thu nhỏ trang|Sayfayı büyüt veya küçült|Zum lembar ke dalam atau ke luar|放大或縮小畫紙|Увеличение или уменьшение размера листа|Zoom del foglio in avanti o indietro
+oneFix|换掉第 {n} 格就能画完，试试别的指令。|Just change slot {n}. Try another command.|{n} 番目だけ変えれば完成。別の命令を試そう。|{n}번 칸만 바꾸면 돼요. 다른 명령을 시도해요.|Il suffit de changer la case {n}. Essaie un autre ordre.|Ändere nur Feld {n}. Probiere einen anderen Befehl.|Solo cambia la casilla {n}. Prueba otra orden.|Basta trocar o espaço {n}. Tente outro comando.|Chỉ cần thay đổi chỗ {n}. Thử một lệnh khác.|Sadece slot {n}'yi değiştir. Başka bir komut deneyelim.|Ubah slot {n}. Coba perintah lain.|換掉第 {n} 格就能畫完，試試別的指令。|Просто смените слот {n}. Попробуйте другую команду.|Basta cambiare slot {n}. Provare un altro comando.
+roundFix|走法对了，调一调循环次数。|The strip works. Adjust the repeat count.|命令は合っているよ。回数を調整しよう。|명령은 맞아요. 반복 횟수를 조절해요.|Le ruban est bon. Ajuste le nombre de tours.|Das Band stimmt. Ändere die Rundenzahl.|La cinta está bien. Ajusta las vueltas.|A fita está certa. Ajuste as voltas.|Đường dây hoạt động. Điều chỉnh số lần lặp lại.|Strip çalışmaya başladı. Tekrar sayısını ayarla.|Strip bekerja. Atur jumlah pengulangan.|走法對了，調一調迴圈次數。|Стрип работает. Настроить количество повторений.|La striscia funziona. Regolare il conteggio delle ripetizioni.
+strip|指令纸带|Command strip|命令テープ|명령 테이프|Ruban|Befehlsband|Cinta de órdenes|Fita de comandos|Đường chỉ thị|Komut çubuğu|Tape perintah|指令紙帶|Командная полоса|Striscia di comando
+slot|第 {n} 格|Slot {n}|{n} 番目|{n}번 칸|Case {n}|Feld {n}|Casilla {n}|Espaço {n}|Ghế {n}|İmza {n}|Tanda tangan {n}|第 {n} 格|Газон {n}|Firma {n}
+loop|整条循环 {n} 次|Repeat {n}×|くり返し {n} 回|전체 반복 {n}회|Répéter {n}×|Wiederholen {n}×|Repetir {n}×|Repetir {n}×|Lặp lại {n}x|Tekrarla {n}x|Ulangi {n}x|整條迴圈 {n} 次|Повторение {n}×|Ripeti {n} volte
+loopLive|第 {i} / {n} 轮|Round {i} / {n}|{i} / {n} 回目|{i} / {n}회|Tour {i} / {n}|Runde {i} / {n}|Vuelta {i} / {n}|Volta {i} / {n}|Vòng {i} / {n}|{i}/{n} tur|{i} dari {n} putaran|第 {i} / {n} 輪|Раунд {i}/{n}|Rotondo {i} / {n}
+less|少一轮|One less round|1 回減らす|한 번 줄이기|Un tour de moins|Eine Runde weniger|Una vuelta menos|Uma volta a menos|Chỉ còn một vòng thôi|Bir tur daha az|Satu putaran kurang|少一輪|На один раунд меньше|Un round in meno
+more|多一轮|One more round|1 回増やす|한 번 늘리기|Un tour de plus|Eine Runde mehr|Una vuelta más|Uma volta a mais|Một vòng nữa|Bir tur daha|Satu putaran lagi|多一輪|Еще один раунд|Un altro giro
+par|{n} 格内得金星|Gold in {n} slots|{n} 枠以内で金星|{n}칸 이내 금별|Or en {n} cases|Gold mit {n} Feldern|Oro en {n} casillas|Ouro em {n} espaços|Vàng trong {n} khe|{n} slotta altın|Emas di slot {n}|{n} 格內得金星|Золото в {n} слотах|Oro in {n} slot
+basic|沿虚线画，每次前进一格。左转、右转只改变朝向。|Trace the dashes. Move one dot at a time. Turns only change direction.|点線をなぞろう。前進は1マス、左右の回転はその場で。|한 칸씩 점선을 그려요. 회전은 제자리에서 해요.|Suis les pointillés, un pas à la fois. Tourne sur place.|Zeichne die gestrichelten Linien nach. Gehe je einen Punkt weiter. Drehe auf der Stelle.|Sigue los trazos de punto en punto. Gira sin avanzar.|Siga o pontilhado de ponto em ponto. Vire sem avançar.|Đi theo dấu gạch ngang. Đi từng chấm một. Turns only change direction.|Dash'ı takip et. Bir noktayı bir kez hareket ettirin. Dönüşler sadece yön değiştirir.|Melacak garis-garis. Pergi satu titik per kalinya. Berbalik hanya mengubah arah.|沿虛線畫，每次前進一格。左轉、右轉只改變朝向。|Проследить тире. Перемещение точки в одно время. Повороты только меняют направление.|Traccia i trattini. Spostare un punto alla volta. Gira solo cambia direzione.
+edit|点空格添加，点已有指令再选新指令替换。整条重复运行，空格跳过。|Tap a blank to add, or pick a command to replace it. The whole strip repeats. Blanks are skipped.|空き枠に追加。命令を選んで差し替え。空欄を飛ばして全体を反復。|빈칸에 추가하거나 명령을 골라 바꿔요. 빈칸을 건너뛰며 전체를 반복해요.|Touche une case vide pour ajouter ou un ordre pour le remplacer. Le ruban se répète sans les cases vides.|Tippe zum Einfügen auf ein freies Feld oder ersetze einen Befehl. Das Band überspringt leere Felder.|Toca un hueco para añadir o una orden para cambiarla. Se repite la cinta sin los huecos.|Toque para adicionar ou substituir. A fita se repete pulando os espaços vazios.|Nhấn vào một ô trống để thêm, hoặc chọn một lệnh để thay thế nó. Toàn bộ đoạn phim lặp lại. Các ô trống được bỏ qua.|Eklemek için boş bir yere dokun, veya yerine koymak için bir komut seçin. Tüm çizgi tekrarlanır. Boşluklar atlatıldı.|Tap kosong untuk menambahkan, atau pilih perintah untuk menggantikannya. Seluruh strip mengulangi. Kosong dilepas.|點空格新增，點已有指令再選新指令替換。整條重複執行，空格跳過。|Нажмите на пустый, чтобы добавить, или выберите команду, чтобы заменить его. Вся полоса повторяется. Пропуски пропускаются.|Tocca un campo vuoto per aggiungerlo o scegli un comando per sostituirlo. L'intera striscia si ripete. Gli spazi vuoti vengono saltati.
+rules|同一条纸带要画完所有图。允许沿同色线折返，走错的图会停在第一处错笔。|One strip must finish every sheet. Retracing the same color is allowed. Each sheet stops at its first wrong stroke.|同じテープで全て描こう。同じ色なら重ね描きできる。失敗した絵はそこで停止。|테이프 하나로 모든 그림을 완성해요. 같은 색은 덧그려도 돼요. 틀린 그림만 멈춰요.|Un seul ruban pour tous les dessins. On peut repasser sur la même couleur. Chaque feuille s’arrête à sa première erreur.|Ein Band für alle Bilder. Dieselbe Farbe darfst du nachziehen. Jedes Blatt stoppt beim ersten Fehler.|Una cinta para todos los dibujos. Puedes repasar el mismo color. Cada hoja se detiene al primer error.|Uma fita para todos os desenhos. Pode refazer a mesma cor. Cada folha para no primeiro erro.|Một dải phải kết thúc mỗi trang. Để lại cùng một màu được cho phép. Mỗi tờ dừng lại ở lần đánh lầm đầu tiên.|Her sayfayı bir şerit bitirmeli. Aynı renkteki bir parçayı tekrarlamak izin verilmektedir. Her sayfa ilk yanlış vuruşunda durur.|Satu strip harus selesai setiap lembar. Melacak warna yang sama diizinkan. Setiap lembar berhenti pada stroke pertama yang salah.|同一條紙帶要畫完所有圖。允許沿同色線折返，走錯的圖會停在第一處錯筆。|Одна полоса должна закончить каждый лист. Разрешается пересечение одного и того же цвета. Каждый лист останавливается на своем первом неправильном ходу.|Una striscia deve finire ogni foglio. È consentito ritrarre lo stesso colore. Ogni foglio si ferma al primo colpo sbagliato.
+sound|音效|Sound|効果音|효과음|Son|Ton|Sonido|Som|Âm thanh|Ses|Suara|音效|Звук|Audio
+C|换色|Swap ink|色替え|색 전환|Changer|Farbwechsel|Cambiar|Trocar cor|Thay mực|Mürekkep değiştir|Swap tinta|換色|Сменить чернила|Cambia colore
+l|星上左转|Star left|星で左|별에서 왼쪽|Étoile gauche|Stern links|Estrella izq.|Estrela esq.|Sao bên trái|Yıldız sol|Bintang kiri|星上左轉|Звезда влево|Stella a sinistra
+r|星上右转|Star right|星で右|별에서 오른쪽|Étoile droite|Stern rechts|Estrella der.|Estrela dir.|Sao phải|Yıldız sağ|Bintang kanan|星上右轉|Звезда справа|Stella a destra
+stray|这一步走偏了，检查之前的转弯。|Off the line. Check earlier turns.|線を外れたよ。前の回転を確認しよう。|선을 벗어났어요. 앞의 회전을 확인해요.|Hors du tracé. Vérifie les virages précédents.|Neben der Linie. Prüfe frühere Drehungen.|Te desviaste. Revisa los giros anteriores.|Fora da linha. Confira as curvas anteriores.|Tránh xa ra. Kiểm tra các vòng trước.|Hayır, hayır. Önceki dönüşleri kontrol et.|Keluar dari garis. Periksa putaran sebelumnya.|這一步走偏了，檢查之前的轉彎。|Нет, не надо. Проверьте предыдущие повороты.|Fuori dalla linea. Controlla i turni precedenti.
+tint|笔色不对，检查换色时机。|Wrong ink. Check when you swap colors.|色が違うよ。色替えのタイミングを確認。|색이 달라요. 전환 시점을 확인해요.|Mauvaise couleur. Vérifie quand tu changes.|Falsche Farbe. Wann wechselst du sie?|Color incorrecto. Revisa cuándo cambias.|Cor errada. Confira quando trocar.|Nhầm mực. Kiểm tra khi đổi màu.|Yanlış mürekkep. Renkleri değiştirirken kontrol et.|Tinta yang salah. Periksa ketika Anda bertukar warna.|筆色不對，檢查換色時機。|Неправильные чернила. Проверьте, когда вы поменяете цвета.|Inchiostro sbagliato. Controlla quando scambi i colori.
+short|还有虚线，检查指令和循环次数。|Some dashes remain. Check the strip and repeats.|点線が残っているよ。命令と回数を確認。|점선이 남았어요. 명령과 반복 횟수를 확인해요.|Il reste des pointillés. Vérifie le ruban et les tours.|Noch Lücken. Prüfe Band und Rundenzahl.|Quedan trazos. Revisa la cinta y las vueltas.|Ainda há traços. Confira a fita e as voltas.|Một số dấu gạch vẫn còn. Kiểm tra dải và lặp lại.|Bazı çizgiler kalmıştır. Çizgiyi ve tekrarları kontrol et.|Beberapa garis tetap. Periksa strip dan ulangi.|還有虛線，檢查指令和迴圈次數。|Некоторые тире остаются. Проверьте полоску и повторы.|Alcuni trattini rimangono. Controlla la striscia e le ripetizioni.
+replace|选一个新指令替换第 {n} 格。|Pick a new command for slot {n}.|{n} 番目の命令を選び直そう。|{n}번 칸에 넣을 명령을 골라요.|Choisis un ordre pour la case {n}.|Neuer Befehl für Feld {n}.|Elige una orden para la casilla {n}.|Escolha um comando para o espaço {n}.|Chọn một lệnh mới cho khe {n}.|{n} numaralı slot için yeni bir komut seçin.|Pilih perintah baru untuk slot {n}.|選一個新指令替換第 {n} 格。|Выберите новую команду для слота {n}.|Scegli un nuovo comando per lo slot {n}.
+again|再画一次|Replay|もう一度|다시 그리기|Rejouer|Nochmal|Repetir|Repetir|Xem lại|İzle|Putar|再畫一次|Повтор|Rivedi
+finish|整本画册完成啦！|Sketchbook complete!|全ページ完成！|화첩 완성!|Carnet terminé !|Buch fertig!|¡Cuaderno completo!|Álbum completo!|Sổ vẽ xong rồi!|Sketchbook tamamlandı!|Buku sketsa selesai!|整本畫冊完成啦！|Скитбук закончен!|Il sketchbook è completo!
+reveal|再看一格|Reveal one slot|次の1枠|한 칸 보기|Une case de plus|Ein Feld zeigen|Ver una más|Ver mais um|Hãy cho tôi thấy một chỗ|Bir slotu göster|Mengungkapkan satu slot|再看一格|Открыть один слот|Rivelare uno slot
+n0|第一张邮票|First stamp|最初の切手|첫 우표|Premier timbre|Erste Marke|Primer sello|Primeiro selo|Đầu tiên|İlk damga|Stempel pertama|第一張郵票|Первая марка|Primo francobollo
+n1|云朵阶梯|Cloud steps|雲の階段|구름 계단|Escalier céleste|Wolkentreppe|Escalera al cielo|Escada de nuvens|Bước đám mây|Bulut adımları|Langkah awan|雲朵階梯|Облачные ступени|Passi della nuvola
+n2|反向齿轮|Counterturn|逆回転|반대 회전|Sens inverse|Gegenlauf|Giro inverso|Giro inverso|Đánh ngược|Karşı dön|Berbalik|反向齒輪|Контртур|Contrarivolta
+n3|穿过纸门|Paper portals|紙の扉|종이 문|Portes de papier|Papiertore|Portales de papel|Portais de papel|Cổng giấy|Kağıt portalları|Portal kertas|穿過紙門|Бумажные порталы|Portali di carta
+n4|双色画框|Two-tone frame|二色の額|두 색 액자|Cadre bicolore|Zweifarbiger Rahmen|Marco bicolor|Moldura bicolor|Biên bản|İki tonlu çerçeve|Bingkai dua-tone|雙色畫框|Двухцветная рамка|Telaio a due tonalità
+n5|一笔三画|Three in sync|一度に三枚|한 번에 세 장|Trois en un|Drei auf einmal|Tres a la vez|Três de uma vez|Ba người đồng bộ|Üç kişi aynı anda|Tiga dalam sinkron|一筆三畫|Трое в синхроне|Tre in sincronia
+n6|星星岔路|Star forks|星の分かれ道|별 갈림길|Chemins étoilés|Sternenwege|Rutas estelares|Rotas estelares|Stargate|Yıldız forkları|Stargate|星星岔路|Звёздные вилки|Forche a stella
+n7|齿轮花|Gear flower|歯車の花|톱니 꽃|Fleur mécanique|Zahnradblüte|Flor de engranajes|Flor mecânica|Hoa bánh răng|Çiçek|Bunga gear|齒輪花|Цветок шестерёнки|Ingranaggio di fiore
+n8|跳色魔术|Color leap|色のジャンプ|색의 도약|Saut de couleur|Farbsprung|Salto de color|Salto de cor|Đổi màu|Renk atlaması|Lompatan warna|跳色魔術|Цветовой переход|Salto di colore
+n9|风车转起来|Pinwheel|風車|바람개비|Moulin à vent|Windrad|Molinillo|Catavento|Động cơ|Rüzgar değirmeni|Windmill|風車轉起來|Шнек|Ruota dentata
+n10|双色星轨|Star trails|二色の星跡|두 색 별길|Pistes bicolores|Sternenspuren|Estelas bicolor|Trilhas bicolores|Dấu vết sao|Yıldız izleri|Jejak bintang|雙色星軌|Звёздные следы|I sentieri della stella
+n11|发条大合奏|Grand finale|大合奏|태엽 합주|Grand final|Großes Finale|Gran final|Grande final|Cuối cùng|Büyük Final|Grand Final|發條大合奏|Гранд-финал|Grande finale
+glide|滑行 {n} 格|Glide {n} steps|{n}マス滑る|{n}칸 활주|Glisse de {n} cases|{n} Felder gleiten|Desliza {n} pasos|Deslize {n} casas|Trượt {n} bước|{n} adım at|Terbang {n} langkah|滑行 {n} 格|Скольжение {n} ступени|Glide {n} gradini
+skip|跳过|Skipped|スキップ|건너뜀|Passé|Übersprungen|Se omite|Pulou|Bỏ qua|Atlatıldı|Dilewati|跳過|Пропущен|Saltato
+S|换笔|Swap pens|ペン交代|펜 교대|Relais|Stiftwahl|Relevo|Revezar|Thay đổi bút|Kalemleri değiştirin|Swap pen|換筆|Сменные ручки|Penne di scambio
+pool|踩到双色墨滴会自动换色，下一笔用新颜色。|A drop swaps ink for the next stroke.|しずくに着くと、次の線から色が変わるよ。|물방울에 닿으면 다음 선부터 색이 바뀌어요.|La goutte change la couleur du trait suivant.|Am Tropfen wechselt die Farbe für den nächsten Strich.|La gota cambia el color del siguiente trazo.|A gota muda a cor do próximo traço.|Một giọt mực thay thế cho dòng mực tiếp theo.|Bir damla mürekkep bir sonraki vuruş için mürekkep değiştirir.|Satu tetes mengganti tinta untuk stroke berikutnya.|踩到雙色墨滴會自動換色，下一筆用新顏色。|Капля меняет чернила для следующего хода.|Una goccia scambia l'inchiostro per il tratto successivo.
+flip|遇到回头箭头就掉头 180°，可以沿原线返回。|A U-turn gear turns you 180°. Retrace the line.|U字の歯車で180°回って、線を戻れるよ。|U자 톱니에서 180° 돌아온 길을 되짚어요.|La flèche en U te retourne à 180°. Repasse sur la ligne.|Der U-Pfeil dreht dich um 180°. Fahre die Linie zurück.|La flecha en U gira 180°. Puedes volver por la línea.|A seta em U gira 180°. Pode voltar pela linha.|Một chiếc U-turn gear sẽ quay 180 độ. Đi lại đường.|U-dönüş direği seni 180 derece döndürür. Çizgiyi tekrar çizin.|Sebuah U-turn gear berputar Anda 180 °. Telusuri kembali garisnya.|遇到回頭箭頭就掉頭 180°，可以沿原線返回。|У-поворотная передача поворачивает вас на 180°. Перепроверьте линию.|Un ingranaggio a U ti gira di 180°. Ritraccia la linea.
+ice|踩到冰晶会一直滑到下一个没有冰的点。|Glide over ice to the first dot without ice.|氷の上は滑って、氷のない点で止まるよ。|얼음이 없는 점까지 미끄러져요.|Glisse jusqu’au premier point sans glace.|Gleite bis zum ersten Punkt ohne Eis.|Deslízate hasta el primer punto sin hielo.|Deslize até o primeiro ponto sem gelo.|Trượt qua băng tới điểm đầu tiên không có băng.|Buzun üstünden buzsuz ilk noktaya kadar yüz.|Terbang di atas es ke titik pertama tanpa es.|踩到冰晶會一直滑到下一個沒有冰的點。|Скользите по льду до первой точки без льда.|Scivolare sul ghiaccio al primo punto senza ghiaccio.
+mirror|画右半边，左边自动映出。影子不触发机关。|Draw on the right. The reflection ignores mechanisms.|右に描くと左にも映るよ。仕掛けは本物のペンだけに効くよ。|오른쪽을 그리면 왼쪽에 비쳐요. 진짜 펜만 장치를 켜요.|Dessine à droite. Le reflet ignore les mécanismes.|Zeichne rechts. Das Spiegelbild löst nichts aus.|Dibuja a la derecha. El reflejo no activa mecanismos.|Desenhe à direita. O reflexo não ativa mecanismos.|Vẽ bên phải. Sự phản xạ bỏ qua cơ chế.|Sağa dön. Yansıma mekanizmaları göz ardı eder.|Tarik ke kanan. Refleksi mengabaikan mekanisme.|畫右半邊，左邊自動映出。影子不觸發機關。|Рисунок справа. В размышлении механизмы игнорируются.|Disegnare sulla destra. Il riflesso ignora i meccanismi.
+relay|实心标记是当前画笔。点「换笔」交给另一支。|The solid badge marks the active pen. Swap to the other.|塗りつぶした印が今のペン。「ペン交代」で切り替えよう。|채운 표시가 현재 펜이에요. 펜을 교대해 보세요.|Le rond plein indique le crayon actif. Passe le relais.|Der volle Kreis zeigt den aktiven Stift. Wechsle ihn.|El círculo lleno indica el lápiz activo. Dale el relevo.|O círculo cheio indica o lápis ativo. Alterne os lápis.|Biểu tượng chắc chắn đánh dấu bút hoạt động. Đổi sang cái kia.|Katı işaret aktif kalemleri gösteriyor. Diğerine geçin.|Lencana solid menandai pena aktif. Swap ke yang lain.|實心標記是當前畫筆。點「換筆」交給另一支。|Сложный значок обозначает активную ручку. Обменяйтесь на другого.|Il badge solido segna la penna attiva. Scambia con l'altro.
+w0|纸上启程|First sketches|紙の旅立ち|종이 위 첫걸음|Premiers traits|Erste Striche|Primeros trazos|Primeiros traços|Bản vẽ đầu tiên|İlk çizimler|Sketsa pertama|紙上啟程|Первые эскизы|I primi schizzi
+w1|彩墨工坊|Ink workshop|インク工房|잉크 공방|Atelier des encres|Tintenwerkstatt|Taller de tinta|Ateliê de tintas|Công ty mực|Mürekkep atölyesi|Workshop Ink|彩墨工坊|Мастерская чернил|Laboratorio di inchiostro
+w2|齿轮小镇|Gear town|歯車の町|톱니 마을|Ville des rouages|Zahnradstadt|Villa Engranaje|Vila das engrenagens|Thành phố Gear|Gear şehri|Gear City|齒輪小鎮|Пинквилл|Gear città
+w3|冰晶湖|Crystal lake|氷晶の湖|얼음 호수|Lac de cristal|Kristallsee|Lago de cristal|Lago de cristal|Hồ Crystal|Kristal göl|Ice Lake|冰晶湖|Хрустальное озеро|Lago di cristallo
+w4|镜子森林|Mirror woods|鏡の森|거울 숲|Bois des miroirs|Spiegelwald|Bosque de espejos|Bosque de espelhos|Gỗ gương|Ayna ağaçları|Cermin hutan|鏡子森林|Зеркальные деревья|Specchio di legno
+w5|星星剧场|Star theater|星の劇場|별빛 극장|Théâtre des étoiles|Sternentheater|Teatro estelar|Teatro das estrelas|Nhà hát Star|Yıldız tiyatrosu|Teater bintang|星星劇場|Звёздный театр|Teatro della stella
+w6|双笔画室|Duet studio|ふたりのアトリエ|두 펜의 화실|Atelier en duo|Duo-Atelier|Estudio a dúo|Ateliê em dupla|Căn phòng vẽ|Duet stüdyosu|Studio Duet|雙筆畫室|Дуэт-студия|Studio di due penne
+w7|发条奇迹|Clockwork wonders|ぜんまいの奇跡|태엽의 기적|Merveilles à ressort|Uhrwerkwunder|Magia de cuerda|Magia de corda|Cổ động viên của đội bóng|Saatli mucizeler|Keajaiban jam tangan|發條奇蹟|Часы чудес|Il miracolo delle trecce
+n12|双轮小径|Twin gears|ふたつの歯車|쌍둥이 톱니|Deux roues|Doppelrad|Dos ruedas|Duas rodas|Động cơ đôi|İkili dişliler|Jalur roda dua|雙輪小徑|Двойная шестерня|Doppi ingranaggi
+n13|星门远足|Star portal|星の門|별의 문|Porte stellaire|Sternentor|Portal estelar|Portal estelar|Cổng sao|Yıldız portalı|Portal bintang|星門遠足|Звёздный портал|Portale stellare
+n14|亮灯小屋|Little cottage|灯りの家|불 켜진 집|Maisonnette|Häuschen|Casita|Casinha|Căn nhà nhỏ|Küçük bir ev|Rumah kecil|亮燈小屋|Коттедж|Piccolo cottage in legno
+n15|第一滴墨|First drop|最初のしずく|첫 방울|Une goutte|Erster Tropfen|Primera gota|Primeira gota|Giọt đầu tiên|İlk damla|Drop pertama|第一滴墨|Первая капля|La prima goccia
+n16|两滴墨水|Two drops|ふたしずく|두 방울|Deux gouttes|Zwei Tropfen|Dos gotas|Duas gotas|Hai giọt|İki damla|Dua tetes|兩滴墨水|Две капли|Due gocce di sangue
+n17|染色齿轮|Ink wheel|色の歯車|잉크 톱니|Roue encrée|Farbrad|Rueda de tinta|Roda de tinta|Đĩa mực|Mürekkep tekerleği|Roda tinta|染色齒輪|Чернильный диск|Ruota dell'inchiostro
+n18|换色弯道|Color turn|色のカーブ|색깔 굽이|Virage coloré|Farbkurve|Giro de color|Curva colorida|Đổi màu|Renk dönüşü|Warna berputar|換色彎道|Цветовой поворот|Colore turn
+n19|松绿缎带|Jade ribbon|翡翠のリボン|비취 리본|Ruban de jade|Jadeband|Cinta de jade|Fita de jade|Răng ribbon|Jade kurdelesi|Pita Jade|松綠緞帶|Нефритовая лента|Nastro di giada
+n20|门外一滴|Portal drop|門のしずく|문 앞의 잉크|Goutte au seuil|Tintentor|Gota y portal|Gota e portal|Đổ cửa sổ|Portal düştü|Portal jatuh|門外一滴|Портал падения|Fuori dalla porta
+n21|调色盘|Palette|パレット|팔레트|Palette|Palette|Paleta|Paleta|Bảng màu|Palet|Palet|調色盤|Палитра|Tavolozza
+n22|墨水星|Ink star|インクの星|잉크 별|Étoile d’encre|Tintenstern|Estrella de tinta|Estrela de tinta|Sao mực|Mürekkep yıldızı|Bintang Ekonomis|墨水星|Звезда чернил|Inchiostro stella
+n23|星轮印记|Star wheel|星の車輪|별 바퀴|Roue étoilée|Sternenrad|Rueda estelar|Roda estelar|Động cơ sao|Yıldız tekerleği|Roda bintang|星輪印記|Звёздное колесо|Ruota a stella
+n24|跳色长廊|Color hall|色の回廊|색의 회랑|Galerie colorée|Farbengang|Pasillo de color|Galeria de cores|Màu sắc|Renk salonu|Warna Hall|跳色長廊|Цветовой зал|Sala di colore
+n25|双页调色|Two palettes|ふたつのパレット|두 팔레트|Deux palettes|Zwei Paletten|Dos paletas|Duas paletas|Hai bảng màu|İki palet|Dua palet|雙頁調色|Две палитры|Due palette di colori
+n26|星墨对照|Twin ink stars|星とインク|잉크와 별|Étoiles jumelles|Zwillingssterne|Estrellas dobles|Estrelas duplas|Sao mực đôi|İkiz mürekkep yıldızları|Bintang tinta kembar|星墨對照|Близнецы чернил|Contrasto stellare
+n27|彩色回旋|Color swirl|色の渦|색의 소용돌이|Tourbillon|Farbwirbel|Remolino|Redemoinho|Đường xoáy màu|Renk döngüsünü|Warna berputar|彩色迴旋|Цветовой вихрь|Colore del vortice
+n28|穿门染色|Ink portal|インクの門|잉크 문|Porte d’encre|Farbportal|Portal de tinta|Portal de tinta|Cổng mực|İnternet portalı|Portal Tinta|穿門染色|Портал:Чернило|Portale dell'inchiostro
+n29|彩虹热气球|Balloon|気球|열기구|Montgolfière|Ballon|Globo|Balão|Bóng đèn|Balon|Balon|彩虹熱氣球|Воздушный шар|Pallone
+n30|原路返回|Turn back|折り返し|되돌아가기|Demi-tour|Kehrtwende|Media vuelta|Meia-volta|Quay lại đi|Geri dön|Berbalik|原路返回|Повернитесь назад|Gira indietro
+n31|弯道掉头|Hairpin|ヘアピン|급회전|Épingle|Haarnadel|Horquilla|Curva em U|Đầu tóc|Saç bandı|Pintu|彎道掉頭|Заколка|Forcina
+n32|铜轮巷|Brass alley|真鍮の路地|황동 골목|Rue de cuivre|Messinggasse|Calle de latón|Rua de latão|Đường hầm|Bronz sokak|Copper Lane|銅輪巷|Латунная аллея|Vicolo di ottone
+n33|回头找星|Star return|星へ戻ろう|별로 돌아가요|Retour à l’étoile|Sternenkehr|Vuelta al astro|Volta à estrela|Sao trở lại|Yıldız dönüyor|Bintang kembali|回頭找星|Возвращение звезды|Star ritorno
+n34|折返纸门|Return gate|帰りの門|귀환의 문|Porte retour|Rückkehrtor|Portal de vuelta|Portal de volta|Cổng trở lại|Geri dönüş kapısı|Gerbang kembali|折返紙門|Возвратный клапан|Cancello di ritorno
+n35|双色发条|Two-tone spring|双色ばね|두 색 태엽|Ressort bicolore|Bunte Feder|Muelle bicolor|Mola bicolor|Mùa xuân hai màu|İki tonlu bahar|Spring dua-tone|雙色發條|Двухцветная пружинка|Due tonalità di primavera
+n36|绕星小径|Star trail|星の小道|별 오솔길|Sentier étoilé|Sternenweg|Senda estelar|Trilha estelar|Dấu chân sao|Yıldız izleri|Jejak bintang|繞星小徑|Звёздный след|Sentiero delle stelle
+n37|染坊来信|Ink letter|染め屋の手紙|잉크 편지|Lettre à l’encre|Tintenbrief|Carta de tinta|Carta de tinta|Thư mực|Mürekkep mektubu|Surat Tinta|染坊來信|Чернильный лист|Lettera di inchiostro
+n38|星门折返|Star crossing|星の渡り|별 건널목|Passage étoilé|Sternpass|Cruce estelar|Travessia|Sao băng qua|Yıldız geçişi|Stargate Returns|星門折返|Звёздный переход|Attraversamento della stella
+n39|双重掉头|Two U-turns|二度の折り返し|두 번의 반환|Deux demi-tours|Doppelwende|Doble vuelta|Volta dupla|Hai vòng quay|İki U-dönüşüm|Dua U-turn|雙重掉頭|Два поворота в сторону|Due inversioni a U
+n40|邮差捷径|Shortcut|近道|지름길|Raccourci|Abkürzung|Atajo|Atalho|Phím tắt|Kısayol|Jalan pintas|郵差捷徑|Горячий ключ|Scorciatoia
+n41|绕城一圈|Town circuit|町めぐり|마을 한 바퀴|Tour de ville|Stadtrunde|Por la villa|Pela vila|Đường tròn thành phố|Şehir çevresi|Sirkuit kota|繞城一圈|Городской круг|Circuito della città
+n42|双轮摆钟|Pendulums|ふりこ|진자|Pendules|Pendel|Péndulos|Pêndulos|Lắc|Sarkaçlar|Pendulum|雙輪擺鐘|Маятники|Pendoli
+n43|对拍|Tick-tock|チクタク|똑딱|Tic-tac|Ticktack|Tictac|Tique-taque|Đánh nhau đi|Tik-tak|Tik-tok|對拍|Тик-так|Tic-tac
+n44|小镇钟楼|Clock tower|時計塔|시계탑|Tour de l’horloge|Uhrturm|Torre del reloj|Torre do relógio|Tháp đồng hồ|Saat Kulesi|Menara jam|小鎮鐘樓|Часовая башня|Torre dell'orologio
+n45|初次滑行|First glide|初すべり|첫 활주|Première glisse|Eisgleiten|Al hielo|No gelo|Đầu tiên|İlk uçuş|Peluncuran pertama|初次滑行|Первый планёр|La prima planata
+n46|两段冰路|Ice tracks|氷の道|얼음 길|Pistes de glace|Eisspuren|Pistas de hielo|Pistas de gelo|Đường băng|Buzlu yol|Jejak es|兩段冰路|Ледовые трассы|Piste di ghiaccio
+n47|冰上陀螺|Ice spinner|氷のこま|얼음 팽이|Toupie de glace|Eiskreisel|Peonza de hielo|Pião de gelo|Đồ chơi băng|Buz döndürücü|Gyro di es|冰上陀螺|Ледяной спиннер|Spinner di ghiaccio
+n48|绿墨冰河|Jade river|翡翠の川|비취 강|Rivière de jade|Jadefluss|Río de jade|Rio de jade|Sông Hồng|Jade Nehri|Sungai Jade|綠墨冰河|Нефритовая река|Fiume di Jade
+n49|旋转冰桥|Ice bridge|氷の橋|얼음 다리|Pont de glace|Eisbrücke|Puente helado|Ponte de gelo|Cầu băng|Buz köprüsü|Jembatan es|旋轉冰橋|Ледовый мост|Ponte di ghiaccio
+n50|冰洞星光|Ice cave|氷の洞窟|얼음 동굴|Grotte de glace|Eishöhle|Cueva de hielo|Gruta de gelo|Hang băng|Buz mağarası|Gua es|冰洞星光|Ледовая пещера|Grotta di ghiaccio
+n51|冰上掉头|Ice return|氷の折り返し|빙판 반환|Retour sur glace|Eiswende|Giro en hielo|Volta no gelo|Băng quay lại|Buz geri dönüyor|Ice kembali|冰上掉頭|Возврат льда|Ritorno del ghiaccio
+n52|珊瑚冰川|Coral glacier|珊瑚の氷河|산호 빙하|Glacier corail|Koralleneis|Glaciar coral|Geleira coral|Băng San hô|Mermer buzul|Glaciar Coral|珊瑚冰川|Коралловый ледник|Ghiacciaio di corallo
+n53|追星滑道|Star slide|星のすべり台|별 미끄럼틀|Glissade étoilée|Sternenrutsche|Pista estelar|Rampa estelar|Trượt sao|Yıldız slayt|Bintang slide|追星滑道|Звёздный слайд|Scivolo della stella
+n54|折返冰道|Frozen bend|凍ったカーブ|얼어붙은 굽이|Virage gelé|Eiskurve|Curva helada|Curva gelada|Đóng băng|Donmuş bir eğri|Bengkok beku|折返冰道|Замороженный изгиб|Curva congelata
+n55|雪地隧道|Snow tunnel|雪のトンネル|눈 터널|Tunnel de neige|Schneetunnel|Túnel de nieve|Túnel de neve|Hầm tuyết|Kar tüneli|Terowongan salju|雪地隧道|Снежная туннель|Tunnel della neve
+n56|双人滑|Skating pair|ペアスケート|짝 스케이트|Patinage en duo|Paarlauf|En pareja|Em dupla|Cặp trượt băng|Paten çifti|Pasangan Skating|雙人滑|Пары на коньках|Coppia di pattinaggio
+n57|竞速冰场|Ice race|氷上レース|빙상 경주|Course sur glace|Eisrennen|Carrera en hielo|Corrida no gelo|Đua băng|Buz yarışı|Balapan es|競速冰場|Ледовые гонки|Corsa sul ghiaccio
+n58|极光之舞|Aurora|オーロラ|오로라|Aurore|Polarlicht|Aurora|Aurora|Điệu nhảy của Aurora|Aurora Borealis|Aurora Borealis|極光之舞|Аврора|Aurora
+n59|冰晶雪花|Snow crystal|雪の結晶|눈 결정|Flocon|Schneekristall|Copo de nieve|Floco de neve|Sóng tuyết|Kar kristali|Kristal Salju|冰晶雪花|Снежный кристалл|Cristallo di neve
+n60|镜中画框|Twin frames|鏡の額縁|거울 액자|Cadres jumeaux|Doppelrahmen|Marcos dobles|Molduras duplas|Bộ khung đôi|İkiz çerçeveler|Bingkai kembar|鏡中畫框|Близнецовые рамки|Doppi telai
+n61|镜里转角|Mirror turn|鏡の角|거울 모퉁이|Virage miroir|Spiegelkurve|Giro espejo|Curva refletida|Đổi góc|Ayna dönüyor|Cermin berputar|鏡裡轉角|Зеркальный поворот|Specchio di giro
+n62|双色倒影|Twin tones|二色の影|두 색 그림자|Deux reflets|Zwei Farben|Dos reflejos|Dois reflexos|Twin tone|İki tonlu|Twin tone|雙色倒影|Близнецы|I toni gemelli
+n63|墨池倒影|Ink pond|インクの池|잉크 연못|Mare d’encre|Tintenteich|Estanque|Lagoa de tinta|Hồ mực|Mürekkep havuzu|Kolam tinta|墨池倒影|Чернильный пруд|Stagno d'inchiostro
+n64|冰镜|Ice mirror|氷の鏡|얼음 거울|Miroir de glace|Eisspiegel|Espejo helado|Espelho de gelo|Gương băng|Buz aynası|Cermin es|冰鏡|Ледовое зеркало|Specchio di ghiaccio
+n65|穿镜而过|Through glass|鏡の向こう|거울 너머|De l’autre côté|Hinterm Glas|Tras el espejo|Além do espelho|Qua kính|Camdan|Melalui kaca|穿鏡而過|Через стекло|Attraverso il vetro
+n66|林间星轮|Forest stars|森の星|숲의 별|Astres des bois|Waldsterne|Astros del bosque|Estrelas da mata|Sao rừng|Orman yıldızları|Bintang hutan|林間星輪|Лесные звёзды|Stelle della foresta
+n67|冰面回声|Ice echo|氷のこだま|얼음 메아리|Écho de glace|Eisecho|Eco helado|Eco gelado|Điệu hồi băng|Buz yankısı|Echo es|冰面回聲|Ледовое эхо|Eco del ghiaccio
+n68|镜湖星影|Star lake|星の湖|별 호수|Lac étoilé|Sternensee|Lago estelar|Lago estelar|Hồ Star|Yıldız Gölü|Mirror Lake|鏡湖星影|Звёздное озеро|Lago della stella
+n69|玻璃彩绘|Stained glass|色ガラス|색유리|Vitrail|Buntglas|Vidriera|Vitral|Thép màu|Vitray|Kaca berwarna|玻璃彩繪|Витражи|Vetro colorato
+n70|镜中迷宫|Mirror maze|鏡の迷路|거울 미로|Labyrinthe|Spiegellabyrinth|Laberinto|Labirinto|Mơ ước gương|Ayna labirent|Labirin cermin|鏡中迷宮|Зеркальный лабиринт|Specchio del labirinto
+n71|彩墨霜花|Frost flower|霜の花|서리꽃|Fleur de givre|Eisblume|Flor de hielo|Flor de gelo|Hoa sương giá|Donmuş çiçek|Bunga es|彩墨霜花|Морозный цветок|Fiore di gelo
+n72|双镜星光|Twin mirrors|双子の鏡|쌍둥이 거울|Deux miroirs|Doppelspiegel|Dos espejos|Dois espelhos|Gương đôi|İkiz aynalar|Cermin kembar|雙鏡星光|Двойные зеркала|Specchio di collegamento
+n73|冰轮倒影|Ice wheels|氷の車輪|얼음 바퀴|Roues de glace|Eisräder|Ruedas de hielo|Rodas de gelo|Đĩa băng|Buz tekerlekleri|Roda es|冰輪倒影|Ледовые колеса|Ruote di ghiaccio
+n74|蝴蝶振翅|Butterfly|羽ばたく蝶|나비|Papillon|Falter|Mariposa|Borboleta|Bướm|Kelebek|Kupu-kupu|蝴蝶振翅|Бабочка|Farfalla
+n75|两张舞台|Two stages|ふたつの舞台|두 무대|Deux scènes|Zwei Bühnen|Dos escenarios|Dois palcos|Hai giai đoạn|İki aşamalı|Dua tahap|兩張舞臺|Два этапа|Due fasi
+n76|错拍|Offbeat|裏拍|엇박자|Contretemps|Gegentakt|Contratiempo|Contratempo|Không ổn định|Yanlış atış|Kesalahan|錯拍|Оффбит|Sbagliato
+n77|换景|Scene change|場面転換|장면 전환|Changement|Szenenwechsel|Cambio de escena|Troca de cena|Thay đổi cảnh|Sahne değişimi|Perubahan adegan|換景|Смена сцены|Cambio di scena
+n78|三重奏|Trio|三重奏|삼중주|Trio|Trio|Trío|Trio|Ba|Üçlü|Tiga Jembatan|三重奏|Трио|Trio di fiati
+n79|舞台灯光|Footlights|舞台灯|각광|Rampe|Rampenlicht|Candilejas|Ribalta|Đèn chân|Ayakkabı ışıkları|Cahaya panggung|舞臺燈光|Ножные фонари|Lampade da tavolo
+n80|冰上圆舞曲|Ice waltz|氷のワルツ|얼음 왈츠|Valse sur glace|Eiswalzer|Vals en hielo|Valsa no gelo|Waltz của băng|Buz valsi|Dancing on Ice|冰上圓舞曲|Ледовый вальс|Valzer del ghiaccio
+n81|镜中双舞|Mirror duet|鏡の二重奏|거울 이중주|Duo miroir|Spiegelduett|Dúo reflejado|Dueto refletido|Gương|Ayna çifti|Cermin duet|鏡中雙舞|Зеркальный дуэт|Specchio duetto
+n82|转台|Turntable|回り舞台|회전 무대|Scène tournante|Drehbühne|Plataforma|Palco giratório|Bộ đĩa|Dönüş|Berbalik|轉檯|Поворотный стол|Giradischi
+n83|三幕戏|Three acts|三幕劇|삼 막극|Trois actes|Drei Akte|Tres actos|Três atos|Ba màn|Üç perdelik|Tiga aksi|三幕戲|Три акта|Tre atti
+n84|节拍器|Metronome|メトロノーム|메트로놈|Métronome|Metronom|Metrónomo|Metrônomo|Đo nhịp|Metronom|Timer|節拍器|Метроном|Metronomo
+n85|光影戏|Shadow play|影絵|그림자극|Théâtre d’ombres|Schattenspiel|Sombras|Sombras|Bóng đèn|Gölge oyunu|Bayangan bermain|光影戲|Игра теней|Gioco di ombre
+n86|星光巡演|Star tour|星の巡業|별빛 순회|Tournée|Sternentour|Gira estelar|Turnê estelar|Tour sao|Yıldız turu|Starlight Tour|星光巡演|Звёздный тур|Tour delle stelle
+n87|幕后通道|Backstage|舞台裏|무대 뒤|Coulisses|Hinterbühne|Bastidores|Bastidores|Sau sân khấu|Sahne arkası|Backstage|幕後通道|За кулисами|Dietro le quinte
+n88|谢幕合奏|Curtain call|カーテンコール|커튼콜|Rappel|Schlussapplaus|Ovación|Aplausos|Tiếng gọi của bức màn|Perde çağrısı|Calling Curtain|謝幕合奏|Занавес|Chiamare il sipario
+n89|星光城堡|Star castle|星の城|별빛 성|Château étoilé|Sternenburg|Castillo estelar|Castelo estelar|Lâu đài sao|Yıldız Kalesi|Istana bintang|星光城堡|Звёздный замок|Castello della stella
+n90|第一次接力|First relay|初めての交代|첫 교대|Premier relais|Erste Staffel|Primer relevo|Primeiro revezamento|Truyền hình đầu tiên|İlk relay|Relay pertama|第一次接力|Первая эстафета|Primo staffetta
+n91|齿轮搭档|Gear partners|歯車の相棒|톱니 짝꿍|Roues en duo|Zahnradduo|Ruedas amigas|Rodas amigas|Cộng sự của tôi|Eşya ortakları|Partner gear|齒輪搭檔|Партнеры по оборудованию|Partner di equipaggiamento
+n92|交错转弯|Taking turns|交代で回ろう|교대 회전|À tour de rôle|Abwechselnd|Por turnos|Em turnos|Đổi lượt đi|Tur atıyoruz|Berturut-turut|交錯轉彎|Поочередно|Prendendo a turno
+n93|蘸墨接力|Ink relay|インクのリレー|잉크 릴레이|Relais d’encre|Tintenstaffel|Relevo de tinta|Revezar a tinta|Mực tiếp tục|Mürekkep relay|Tinta relay|蘸墨接力|Чернильный реле|Relè dell'inchiostro
+n94|门的两边|Both sides|門の両側|문 양쪽|Deux côtés|Beide Seiten|Ambos lados|Dois lados|Cả hai bên|Her iki taraf da|Kedua sisi|門的兩邊|Обе стороны|Da entrambi i lati
+n95|冰上接力|Ice relay|氷のリレー|얼음 릴레이|Relais sur glace|Eisstaffel|Relevo en hielo|Dupla no gelo|Băng|Buz relay|Relay|冰上接力|Ледовая эстафета|Rete di ghiaccio
+n96|星光交接|Star relay|星のリレー|별 릴레이|Relais étoilé|Sternenstaffel|Relevo estelar|Dupla estelar|Sao|Yıldız geçişi|Starlight Crossing|星光交接|Звёздная эстафета|La luce delle stelle
+n97|滑轮搭档|Skate mates|氷の仲間|스케이트 친구|Duo sur glace|Eispartner|Patinadores|Patinadores|Các bạn trượt băng|Paten arkadaşları|Pasangan roller|滑輪搭檔|Скейт-мат|Compagni di pattinaggio
+n98|墨色交错|Ink weave|インク織り|잉크 짜기|Tissage|Tintengewebe|Tejido|Trama|Đan mực|Mürekkep doku|Tinta|墨色交錯|Чернильная ткань|Tessuto di inchiostro
+n99|掉头交棒|Relay turn|折り返しリレー|반환 릴레이|Relais retour|Staffelwende|Relevo en U|Revezamento|Đi vòng quay|Çevirmen dönüyor|Relay belok|掉頭交棒|Эстафетный поворот|Gira la testa
+n100|隔门传星|Star pass|星の受け渡し|별 건네기|Passe d’étoile|Sternenpass|Pasa la estrella|Passe a estrela|Được rồi|Yıldız geçidi|Stargate|隔門傳星|Звёздный проход|La porta della verità
+n101|滑向星星|Star glide|星へすべろう|별로 활주|Glisse astrale|Sternengleiten|Hacia el astro|Rumo à estrela|Sao lướt qua|Yıldız kayışı|Menuju Bintang|滑向星星|Звёздный планёр|Glide della stella
+n102|交换颜料|Ink trade|絵の具交換|물감 교환|Troc de couleurs|Farbentausch|Intercambio|Troca de tintas|Thương mại mực|Mürekkep ticareti|Perdagangan tinta|交換顏料|Торговля чернилами|Scambio di pigmenti
+n103|双笔回旋|Duet spin|ふたりの回転|두 펜의 회전|Pirouette à deux|Doppeldrehung|Giro a dúo|Giro em dupla|Đoạn quay đôi|İkili dönme|Putar dua kali|雙筆迴旋|Дуэтный спин|Spin in duetto
+n104|拼色风筝|Patchwork kite|色とりどりの凧|조각 연|Cerf-volant|Bunter Drache|Cometa|Pipa|Diều đan lát|Patchwork uçağı|Lalat patchwork|拼色風箏|Пачворк|Kite di patchwork
+n105|回转镜廊|Mirror hall|鏡の回廊|거울 회랑|Galerie miroir|Spiegelsaal|Galería espejo|Galeria espelhada|Phòng gương|Ayna salonu|Ruang cermin|迴轉鏡廊|Зеркальный зал|Sala degli specchi
+n106|冰湖染彩|Lake colors|湖の彩り|호수의 빛깔|Lac coloré|Bunter See|Lago de colores|Lago colorido|Màu hồ|Göl rengi|Warna Danau|冰湖染彩|Цвета озера|Colori del lago
+n107|星门急转|Sharp turn|急カーブ|급커브|Virage serré|Enge Kurve|Giro cerrado|Curva fechada|Đường rẽ thẳng|Kısa bir dönüş|Belok tajam|星門急轉|Острое поворот|Una svolta brusca
+n108|四笔同绘|Four pencils|四本のペン|네 자루의 펜|Quatre crayons|Vier Stifte|Cuatro lápices|Quatro lápis|Bốn cây bút chì|Dört kalem|Empat pensil|四筆同繪|Четыре карандаша|Quattro matite di colore
+n109|彩镜迷阵|Kaleidoscope|万華鏡|만화경|Kaléidoscope|Kaleidoskop|Caleidoscopio|Caleidoscópio|Màu kính|Renkli gözlükler|Warna kacamata|彩鏡迷陣|Калейдоскоп|Caleidoscopio
+n110|冰舞四重奏|Ice quartet|氷の四重奏|얼음 사중주|Quatuor sur glace|Eisquartett|Cuarteto de hielo|Quarteto de gelo|Băng bốn|Buz dörtlüsü|Kuartet es|冰舞四重奏|Ледовый квартет|Quartetto di ghiaccio
+n111|换笔穿门|Portal relay|ワープリレー|문 릴레이|Relais portail|Torstaffel|Relevo y portal|Dupla no portal|Cổng tiếp nối|Portal rele|Penggantian pen|換筆穿門|Портальное реле|Relè del portale
+n112|三面镜子|Three mirrors|三枚の鏡|세 거울|Trois miroirs|Drei Spiegel|Tres espejos|Três espelhos|Ba tấm gương|Üç ayna|Tiga cermin|三面鏡子|Три зеркала|Tre specchi a parete
+n113|三路冰河|Three glaciers|三つの氷河|세 빙하|Trois glaciers|Drei Gletscher|Tres glaciares|Três geleiras|Ba sông băng|Üç buzul|Tiga gletser|三路冰河|Три ледника|Tre ghiacciai in Italia
+n114|双线折返|Return duet|帰り道の二重奏|귀환 이중주|Duo retour|Doppelrückweg|Dúo de vuelta|Dupla de volta|Trở lại đôi|Geri dönme düeti|Kembali duet|雙線折返|Возвратный дуэт|Duetto di ritorno
+n115|纸门追星|Star chase|星を追って|별 쫓기|Chasse aux astres|Sternenjagd|Tras la estrella|Atrás da estrela|Đuổi theo sao|Yıldız kovalamaca|Paper Door|紙門追星|Звёздная погоня|Inseguimento di stelle
+n116|三棱镜|Prism|プリズム|프리즘|Prisme|Prisma|Prisma|Prisma|Lăng kính|Prizma|Tetesan kaca|三稜鏡|Призма|Prisma
+n117|星夜接力|Night relay|夜のリレー|밤의 릴레이|Relais de nuit|Nachtstaffel|Relevo nocturno|Dupla noturna|Đêm quay lại|Gece geçişi|Malam relay|星夜接力|Ночная эстафета|Relè di notte
+n118|终场合奏|Final chorus|最後の合唱|마지막 합창|Chœur final|Schlusschor|Coro final|Coro final|Đoạn hát cuối|Son koro|Chorus akhir|終場合奏|Заключительный хор|Il coro finale
+n119|发条摩天轮|Ferris wheel|観覧車|관람차|Grande roue|Riesenrad|Noria|Roda-gigante|Xe đạp|Gökdelen|Roda Ferris|發條摩天輪|Колесо обозрения|Ruota panoramica
+guide0|前两格已填好。点「右转」补上第 3 格。|Two steps are set. Tap Right for slot 3.|前進は2つ入っているよ。3枠目に「右向き」を押そう。|두 칸은 채워졌어요. 우회전을 눌러 3번 칸을 채워요.|Deux pas sont prêts. Touche Droite pour la case 3.|Zwei Schritte sind gesetzt. Tippe für Feld 3 auf Rechts.|Ya hay dos pasos. Pulsa Derecha para la casilla 3.|Dois passos prontos. Toque em Direita para o espaço 3.|Hai bước đã được đặt. Nhấn phải cho khe 3.|İki adım atılmış. 3. slot için Sağa dokun.|Dua langkah telah ditetapkan. Tekan kanan untuk slot 3.|前兩格已填好。點「右轉」補上第 3 格。|Предусмотрены два шага. Нажмите на кнопку Право для слота 3.|Due passi sono impostati. Toccare Destra per lo slot 3.
+firstSlot|第 {n} 格已选中，点「{key}」。|Slot {n} is selected. Tap {key}.|{n} 枠目を選択中。「{key}」を押そう。|{n}번 칸이 선택됐어요. {key} 버튼을 눌러요.|Case {n} sélectionnée. Touche {key}.|Feld {n} ist gewählt. Tippe auf {key}.|Casilla {n} elegida. Pulsa {key}.|Espaço {n} selecionado. Toque em {key}.|Khoảng trống {n} đã được chọn. Đầu {key}.|Slot {n} seçildi. {key}'yi açın.|Slot {n} telah dipilih. Tap {key}.|第 {n} 格已選中，點「{key}」。|Выбран слот {n}. {key}-й кран.|Lo slot {n} è selezionato. Toccare {key}.
+firstRounds|正方形有四条边。点「＋」把循环调到 {n} 次。|Four sides. Tap + to repeat {n}×.|四辺を描こう。＋で {n} 回にしよう。|네 변을 그리려면 ＋로 {n}회까지 올려요.|Quatre côtés. Touche + pour régler sur {n}×.|Vier Seiten. Stelle mit + auf {n}×.|Cuatro lados. Pulsa + hasta llegar a {n}×.|Quatro lados. Toque em + até {n}×.|Bốn mặt. Nhấn + để lặp lại {n}×.|Dört tarafı. {n}× tekrarlamak için + tuşuna basın.|Empat sisi. Tap + untuk mengulangi {n}×.|正方形有四條邊。點「＋」把迴圈調到 {n} 次。|Четыре стороны. Нажмите +, чтобы повторить {n}×.|Quattro lati. Toccare + per ripetere {n}×.
+firstRun|每轮画一条边。点「运行」画完整张邮票。|One side per round. Tap Run to draw the stamp.|1周で1辺。「実行」で切手を仕上げよう。|한 번에 한 변씩 그려요. 실행을 눌러 우표를 완성해요.|Un côté par tour. Touche Lancer pour finir le timbre.|Eine Seite pro Runde. Tippe auf Start für die Briefmarke.|Un lado por vuelta. Pulsa Ejecutar para dibujar el sello.|Um lado por volta. Toque em Iniciar para desenhar o selo.|Một bên mỗi vòng. Nhấn Run để vẽ dấu.|Her turda bir taraf. Damgayı çizmek için Run'a dokun.|Satu sisi per putaran. Tap Run untuk menggambar stempel.|每輪畫一條邊。點「執行」畫完整張郵票。|Одна сторона в круг. Нажмите кнопку Run, чтобы нарисовать печать.|Un lato per giro. Tocca Esegui per disegnare il timbro.
+firstTip|前进两格，右转一次。把这三条指令循环 4 次，正好画完四条边。|Move forward twice and turn right. Repeat these three commands 4 times for all four sides.|2歩前進して右へ。この3つの命令を4回繰り返して四辺を描こう。|두 칸 전진하고 오른쪽으로 돌아요. 이 세 명령을 4번 반복하면 정사각형이 돼요.|Avance deux fois et tourne à droite. Répète ces trois ordres 4 fois pour les quatre côtés.|Gehe zwei Schritte und drehe dich nach rechts. Wiederhole die drei Befehle 4-mal für die vier Seiten.|Avanza dos veces y gira a la derecha. Repite las tres órdenes 4 veces para dibujar los cuatro lados.|Avance duas vezes e vire à direita. Repita os três comandos 4 vezes para desenhar os quatro lados.|Đi trước hai lần và rẽ phải. Lặp lại ba lệnh này 4 lần cho tất cả bốn mặt.|İki kez ileri ve sağa dön. Bu üç komutu tekrarla 4 Dört taraf için de 4 kez.|Maju dua kali dan belok kanan. Ulangi tiga perintah ini 4 kali untuk semua empat sisi.|前進兩格，右轉一次。把這三條指令迴圈 4 次，正好畫完四條邊。|Двигайся вперед дважды и поверни направо. Повторите эти три команды 4 раза для всех четырех сторон.|Muovetevi in avanti due volte e girate a destra. Ripetere questi tre comandi 4 volte per tutti e quattro i lati.
+firstRestart|恢复开局|Reset strip|最初に戻す|초기화|Réinitialiser|Zurücksetzen|Restablecer|Restaurar|Đặt lại dải|Stripi geri yükle|Kembali ke permainan|恢復開局|Сброс полосы|Reimposta la striscia
+guide1|找出一级台阶的走法，再调循环次数。|Build one stair, then set the repeats.|1段分を作り、繰り返す回数を決めよう。|한 계단을 만들고 반복 횟수를 정해요.|Trace une marche, puis règle les tours.|Baue eine Stufe und wähle die Rundenzahl.|Dibuja un escalón y ajusta las vueltas.|Faça um degrau e ajuste as voltas.|Xây một cái cầu thang, rồi lặp lại.|Bir merdiven inşa et, sonra tekrarları belirle.|Bangun satu tangga, lalu atur pengulangannya.|找出一級臺階的走法，再調迴圈次數。|Построить одну лестницу, а затем установить повторения.|Costruisci una scala, quindi imposta le ripetizioni.
+gear|踩到齿轮，立刻沿箭头转 90°。|Gears turn you 90° on arrival.|歯車に着くと矢印の向きに90°回る。|톱니에 닿으면 화살표대로 90° 돌아요.|Un engrenage te fait tourner de 90° à l’arrivée.|Zahnräder drehen dich sofort um 90°.|El engranaje te gira 90° al llegar.|A engrenagem gira você 90° ao chegar.|Máy quay 90 độ khi đến.|Dişliler geldiğinizde sizi 90 derece çevirir.|Gears berputar 90 derajat saat tiba.|踩到齒輪，立刻沿箭頭轉 90°。|Шестерня поворачивает вас на 90° по прибытии.|Gli ingranaggi ti girano di 90° all'arrivo.
+gate|进蓝门，从另一扇出来，朝向不变。|Blue doors teleport you without turning.|青い扉を通ると同じ向きで別の扉に出るよ。|파란 문에 들어가면 같은 방향으로 다른 문에서 나와요.|Les portes bleues téléportent sans tourner.|Blaue Tore versetzen dich ohne Drehung.|Las puertas azules te trasladan sin girar.|As portas azuis teleportam sem girar.|Cửa xanh chuyển cậu không quay lại.|Mavi kapı sizi dönmeden teleport eder.|Pintu biru teleport Anda tanpa berputar.|進藍門，從另一扇出來，朝向不變。|Синяя дверь телепортирует вас без поворота.|Le porte blu ti teletrasportano senza girare.
+ink|换色在珊瑚红 ● 和松绿 ▲ 之间切换。|Swap between coral ● and jade ▲.|赤 ● と緑 ▲ を切り替えよう。|빨강 ● 과 초록 ▲ 을 번갈아 써요.|Alterne corail ● et vert ▲.|Wechsle zwischen Koralle ● und Grün ▲.|Alterna entre coral ● y verde ▲.|Alterne entre coral ● e verde ▲.|Thay đổi giữa san hô ● và jade ▲.|Mermer ● ve jade ▲ arasında geçiş yap.|Swap antara koral ● dan jade ▲.|換色在珊瑚紅 ● 和松綠 ▲ 之間切換。|Переменять между коралловым ● и нефритовым ▲.|Cambiare tra corallo ● e giada ▲.
+star|带星的指令只在星上转弯，其他地方跳过。|Star turns only work on stars. Elsewhere they skip.|星付きの回転は星の上だけで有効。|별 명령은 별 위에서만 돌아요.|Les virages étoilés ne marchent que sur une étoile.|Sternbefehle drehen nur auf Sternen.|Los giros con estrella solo se activan sobre una estrella.|Giros com estrela só funcionam sobre estrelas.|Star turn chỉ làm việc với các ngôi sao. Ở nơi khác họ bỏ qua.|Yıldız döndürücüler sadece yıldızlar üzerinde çalışıyorlar. Başka yerlerde atladılar.|Bintang berputar hanya bekerja pada bintang. Di tempat lain mereka melewati.|帶星的指令只在星上轉彎，其他地方跳過。|Звездные повороты работают только на звездах. В других местах они пропускают.|Star gira solo il lavoro sulle stelle. Altrove saltano.
+sync|一条纸带要画完所有图。|Use one strip for every sheet.|1本で全部描こう。|한 줄로 모두 그려요.|Un seul ruban pour tout.|Ein Band für alle Bilder.|Una cinta para todas las hojas.|Uma fita para todas as folhas.|Dùng một dải cho mỗi tấm giấy.|Her yaprak için bir şerit kullan.|Gunakan satu strip untuk setiap lembaran.|一條紙帶要畫完所有圖。|Используйте одну полоску для каждого листа.|Usa una striscia per ogni foglio.
+fix|三幅图一起画。点第 2 格，换成星星指令。|Three at once. Replace slot 2 with a star turn.|3枚同時。2枠目を星の命令に変えよう。|세 장을 한 번에. 두 번째 칸을 별 명령으로 바꿔요.|Trois à la fois. Remplace la case 2 par un virage étoilé.|Drei auf einmal. Setze einen Sternbefehl in Feld 2.|Tres a la vez. Pon un giro de estrella en la casilla 2.|Três de uma vez. Use um giro de estrela no espaço 2.|Ba người cùng một lúc. Thay chỗ 2 bằng một vòng sao.|Bir anda üç tane. 2 numaralı slotu yıldız dönüşü ile değiştir.|Tiga dalam satu waktu. Ganti slot 2 dengan putaran bintang.|三幅圖一起畫。點第 2 格，換成星星指令。|Три сразу. Заменить слот 2 на звезду.|Tre in una volta. Sostituisci lo slot 2 con un giro stella.
+mill|让四片扇叶转起来。沿同色线可以折返。|Spin all four blades. You can retrace the same color.|4枚の羽を回そう。同じ色なら重ねて描けるよ。|네 날개를 돌려요. 같은 색은 덧그려도 돼요.|Fais tourner les quatre pales. Tu peux repasser sur la même couleur.|Drehe die vier Flügel. Gleiche Farben darfst du nachziehen.|Gira las cuatro aspas. Puedes repasar el mismo color.|Gire as quatro pás. Pode refazer a mesma cor.|Quay bốn lưỡi dao. Anh có thể tìm lại cùng một màu.|Dört bıçağı da döndür. Aynı renktekileri tekrarlayabilirsin.|Putar empat bilah. Kau bisa kembali ke warna yang sama.|讓四片扇葉轉起來。沿同色線可以折返。|Вращайте все четыре лопасти. Вы можете пересмотреть тот же цвет.|Gira tutte e quattro le lame. È possibile ripercorrere lo stesso colore.
+repeatTip|试着找出每一轮结束时，笔尖应该朝哪边。|Which way should the pencil face after one round?|1周したときのペン先の向きを考えよう。|한 바퀴 뒤 연필의 방향을 생각해요.|Dans quel sens finit chaque tour ?|Wohin zeigt der Stift nach einer Runde?|¿Hacia dónde apunta el lápiz tras una vuelta?|Para onde aponta o lápis ao fim de uma volta?|Bằng cách nào thì bút chì phải đối diện sau một vòng?|Bir turdan sonra kalem nereye doğru dönmeli?|Ke mana harus pensil berhadapan setelah satu putaran?|試著找出每一輪結束時，筆尖應該朝哪邊。|Каким образом карандаш должен быть обращен после одного раунда?|In quale direzione dovrebbe essere la matita dopo un giro?
+starTip|比较各张纸的第一处分岔。哪种转弯需要星星？|Compare the first fork on each sheet. Which turn needs a star?|最初の分かれ道を比べよう。どの回転に星が必要？|첫 갈림길을 비교해요. 어떤 회전에 별이 필요할까요?|Compare les premières bifurcations. Quel virage exige une étoile ?|Vergleiche die erste Gabelung. Welche Drehung braucht einen Stern?|Compara la primera bifurcación. ¿Qué giro necesita estrella?|Compare a primeira bifurcação. Qual giro precisa de uma estrela?|So sánh cái lưỡi dao đầu tiên trên mỗi tờ giấy. Đoạn nào cần ngôi sao?|Her sayfadaki ilk çubuğu karşılaştır. Hangi tur yıldıza ihtiyaç duyuyor?|Bandingkan garpu pertama pada setiap lembar. Turn yang mana yang butuh bintang?|比較各張紙的第一處分岔。哪種轉彎需要星星？|Сравнить первый вилкой на каждом листе. В каком повороте нужна звезда?|Confronta la prima forchetta su ogni foglio. Quale turno ha bisogno di una stella?`;
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const tables=Object.fromEntries(langs.map(l=>[l,{}]));
   for(const row of rows.split('\n')){
     const [key,...values]=row.split('|');

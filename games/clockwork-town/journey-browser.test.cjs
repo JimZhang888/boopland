@@ -58,7 +58,7 @@ async function main(){
   }
   // Eight locales, both smallest orientations, seven puzzle families plus all finale phases.
   const representatives=['windmill:0','bakery:0','harbor:0','music:0','cableway:0','postoffice:0','observatory:0','heart:0','heart:1','heart:2'];
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR'])for(const [w,h] of [[320,568],[568,320]]){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'])for(const [w,h] of [[320,568],[568,320]]){
    await c.size(w,h);
    for(const id of representatives){
     await seed(checkpoints.installed[id],lang);await obj('jMachine');await layout(id+'-localized-puzzle');await action('journeyNote');await layout(id+'-localized-clue');await close();await c.tap('#mobile-hint');await layout(id+'-hint1');await action('hint');await layout(id+'-hint2');
@@ -66,7 +66,7 @@ async function main(){
    await close();await obj('jMachine');for(const m of J.route(J.get('heart').phases[2],J.run(await state()).board))for(const i of m)await move(i);await layout('localized-finale');
    await seed(checkpoints.twentyFinishedSave,lang);await c.tap(w>=500?'#mobile-notebook':'#notebook');for(let page=0;page<4;page++){await c.tap(`[data-map-page="${page}"]`);await layout('map-'+page);}
   }
-  result.checks.push('eight languages at 320x568 and 568x320: seven puzzle families, three finale phases, clues, both hint levels and all four map pages; controls at least 44px');
+  result.checks.push('fourteen languages at 320x568 and 568x320: seven puzzle families, three finale phases, clues, both hint levels and all four map pages; controls at least 44px');
   // Every scene uses one character master and fits three representative viewport shapes.
   let earlier=E.fresh();const old=JSON.parse(legacy);checkpoints.entered.yard=E.serialize(earlier);
   for(const a of old.actions||old.history||[]){E.apply(earlier,a);if(!checkpoints.entered[earlier.room])checkpoints.entered[earlier.room]=E.serialize(earlier);}

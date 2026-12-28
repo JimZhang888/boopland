@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Siga ou inverta setas e cores. Lembre as cartas e escolha duas séries para dobrar os pontos."
+    },
+    "vi": {
+      "description": "Trộn hoặc lật mũi tên và màu sắc. Nhớ những lá bài ẩn và chọn hai bộ để tăng đôi."
+    },
+    "tr": {
+      "description": "Ok ve renkleri eşle veya tersine çevir. Gizli kartları hatırla ve çifte çıkarmak için iki set seç."
+    },
+    "id": {
+      "description": "Sesuai atau flip panah dan warna. Ingat kartu tersembunyi dan pilih dua set untuk melipatgandakan."
+    },
+    "zh-TW": {
+      "description": "箭頭和顏色，照著選還是反著選？記住藏起的牌，挑兩組衝雙倍。"
+    },
+    "ru": {
+      "description": "Матч или перевернуть стрелки и цвета. Запомните скрытые карты и выбрать два комплекта, чтобы удвоить."
+    },
+    "it": {
+      "description": "Abbina o capovolgi frecce e colori. Ricorda le carte nascoste e scegli due set per raddoppiare."
     }
   }
 }

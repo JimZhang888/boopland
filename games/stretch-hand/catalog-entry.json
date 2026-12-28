@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "O ladrão elástico",
       "description": "Contorne os biscoitos, desvie das balas que rolam e traga o doce de volta."
+    },
+    "vi": {
+      "title": "Trộm tay dài",
+      "description": "Đưa bánh quy, tránh kẹo cuộn và mang món ăn về nhà."
+    },
+    "tr": {
+      "title": "Uzun kollu hırsız",
+      "description": "Bisküvileri dağıt, şekerlemelerden kaç ve evde tatlı getir."
+    },
+    "id": {
+      "title": "Pencuri Tangan Panjang",
+      "description": "Rentangkan biskuit, menghindari permen dan bawa makanan ke rumah."
+    },
+    "zh-TW": {
+      "title": "小偷長長手",
+      "description": "伸長爪子繞開餅乾，等糖球滾過，把甜點帶回來。"
+    },
+    "ru": {
+      "title": "Длиннорукий вор",
+      "description": "Протяни лапку мимо печенья, дождись, пока прокатится леденец, и забери десерт."
+    },
+    "it": {
+      "title": "Ladro dalle lunghe braccia",
+      "description": "Stretch intorno biscotti, schivare la caramella rotolante e portare il trattamento a casa."
     }
   }
 }

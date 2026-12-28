@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "O corredor estranho",
       "description": "Explore quatro corredores desenhados à mão e perceba trinta e duas mudanças em detalhes familiares."
+    },
+    "vi": {
+      "title": "Hành lang kỳ lạ",
+      "description": "Tuần tra 6 hành lang được minh họa. Đi tìm một hay hai thay đổi, hoặc đi tiếp khi mọi thứ im lặng."
+    },
+    "tr": {
+      "title": "Tuhaf koridor",
+      "description": "Altı koridorda devriye gez. Bir ya da iki değişiklik fark et, ya da her şey sessiz olduğunda yürü."
+    },
+    "id": {
+      "title": "Lorong Aneh",
+      "description": "Patroli enam koridor yang digambarkan. Perhatikan satu atau dua perubahan, atau berjalan ketika semuanya tenang."
+    },
+    "zh-TW": {
+      "title": "異樣迴廊",
+      "description": "巡過六座手繪迴廊，辨認晨昏裡的一處或兩處變化，也別錯過平靜無事的一輪。"
+    },
+    "ru": {
+      "title": "Странный коридор",
+      "description": "Патрулирование шести иллюстрированных коридоров. Отметьте одну или две изменения или продолжайте, когда все тихо."
+    },
+    "it": {
+      "title": "Strano corridoio",
+      "description": "Pattuglia sei corridoi illustrati. Individua uno o due cambiamenti, o prosegui quando tutto è tranquillo."
     }
   }
 }

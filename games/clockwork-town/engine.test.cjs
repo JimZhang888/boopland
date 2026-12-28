@@ -248,9 +248,9 @@ test('hints follow durable progress, advance only to tier two and do not solve p
   click(s,'cord');click(s,'magnet');assert.equal(E.stage(s),'combine');
   select(s,'cord');select(s,'magnet');assert.equal(E.stage(s),'fish');click(s,'drain');assert.equal(E.stage(s),'fit');
 });
-test('all eight languages are complete, placeholders agree, and game resources and lobby entry exist',()=>{
-  const keys=Object.keys(translations.en), locales=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
-  assert.equal(Object.keys(translations).length,8);
+test('all fourteen languages are complete, placeholders agree, and game resources and lobby entry exist',()=>{
+  const keys=Object.keys(translations.en), locales=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
+  assert.equal(Object.keys(translations).length,14);
   for(const locale of locales){
     assert.deepEqual(Object.keys(translations[locale]),keys);
     for(const key of keys){
@@ -267,5 +267,5 @@ test('all eight languages are complete, placeholders agree, and game resources a
   const entries=context.window.GAME_LIST.filter(item=>item.path==='./games/clockwork-town/index.html');
   assert.equal(entries.length,1);assert.equal(entries[0].category,'解谜');
   assert.ok(fs.existsSync(path.resolve(__dirname,'../../',entries[0].cover)));
-  assert.equal(Object.keys(entries[0].locales).length,7);
+  assert.equal(Object.keys(entries[0].locales).length,13);
 });

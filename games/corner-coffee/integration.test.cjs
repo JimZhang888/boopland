@@ -7,8 +7,8 @@ const E = require('./engine.js');
 const root = path.resolve(__dirname, '../..');
 let translations;
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register(scope, value) { assert.equal(scope, 'coffee'); translations = value; } } });
-test('all eight dictionaries cover the UI, engine feedback and matching placeholders', () => {
-  assert.equal(Object.keys(translations).length, 8);
+test('all fourteen dictionaries cover the UI, engine feedback and matching placeholders', () => {
+  assert.equal(Object.keys(translations).length, 14);
   const keys = Object.keys(translations.en).sort();
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [lang, dict] of Object.entries(translations)) {

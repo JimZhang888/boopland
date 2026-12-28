@@ -81,9 +81,9 @@ test('a resource-conscious strategy can win 200 seeds with ordinary starting sta
     assert.equal(s.status,'won', 'seed '+seed);
   }
 });
-test('all eight dictionaries contain every key, parameter and used literal translation', () => {
+test('all fourteen dictionaries contain every key, parameter and used literal translation', () => {
   let dict; vm.runInNewContext(fs.readFileSync(__dirname+'/translations.js','utf8'),{BooplandI18n:{register:(_, d)=>dict=d}});
-  assert.equal(Object.keys(dict).length, 8); const keys = Object.keys(dict.en).sort();
+  assert.equal(Object.keys(dict).length, 14); const keys = Object.keys(dict.en).sort();
   for (const [lang, values] of Object.entries(dict)) {
     assert.deepEqual(Object.keys(values).sort(), keys);
     for (const key of keys) { assert.equal(typeof values[key], 'string', lang+'.'+key); assert.ok(values[key].length); assert.deepEqual((values[key].match(/\{\w+\}/g)||[]).sort(),(dict.en[key].match(/\{\w+\}/g)||[]).sort()); }

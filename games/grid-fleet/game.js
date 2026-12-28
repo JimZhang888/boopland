@@ -245,9 +245,11 @@
       if (notes.includes(c)) parts.push(t('mark'));
       if (possible && reachable.has(c)) parts.push(shipName(filter)+' ?');
       if (lines) parts.push(t('clues',{a:lines.rows[Math.floor(c/n)],b:lines.cols[c%n]}));
-      btn.setAttribute('aria-label',parts.join(' · '));
-      btn.setAttribute('aria-disabled',String(locked||rock||marks.has(c)));
-      btn.tabIndex=c===focusCell?0:-1;
+      const label=parts.join(' · '), disabled=String(locked||rock||marks.has(c));
+      if(btn.getAttribute('aria-label')!==label) btn.setAttribute('aria-label',label);
+      if(btn.getAttribute('aria-disabled')!==disabled) btn.setAttribute('aria-disabled',disabled);
+      const tab=c===focusCell?0:-1;
+      if(btn.tabIndex!==tab) btn.tabIndex=tab;
     });
   }
 

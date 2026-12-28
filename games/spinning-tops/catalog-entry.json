@@ -12,6 +12,12 @@
     "fr": {"title":"Duel de toupies","description":"Lancez votre toupie, jouez avec les pentes et foncez juste avant le choc. Battez huit rivaux pour la coupe."},
     "de": {"title":"Kreiselduell","description":"Starte mit einem Wisch, nutze das Gefälle und sprinte kurz vor dem Treffer. Besiege acht Gegner für den Pokal."},
     "es": {"title":"Duelo de peonzas","description":"Desliza para lanzar, aprovecha las pendientes y embiste justo antes del choque. Vence a ocho rivales y gana la copa."},
-    "pt-BR": {"title":"Duelo de piões","description":"Deslize para lançar, use as rampas e avance antes da colisão. Derrote oito rivais e conquiste a copa."}
+    "pt-BR": {"title":"Duelo de piões","description":"Deslize para lançar, use as rampas e avance antes da colisão. Derrote oito rivais e conquiste a copa."},
+    "vi": {"title":"Thi đấu con quay","description":"Nhấn để phóng, đi trên sườn dốc và chạy ngay trước khi va chạm. Vượt qua tám đối thủ để giành cúp."},
+    "tr": {"title":"Topaç turnuvası","description":"Başlatmak için kaydır, yamaçlara bin ve çarpışmadan hemen önce hızla ilerle. Kupayı kazanmak için sekiz rakipten daha hızlı dön."},
+    "id": {"title":"Turnamen Gasing","description":"Swipe untuk meluncurkan, naik bukit dan dash tepat sebelum tabrakan. Outspin delapan pesaing untuk memenangkan piala."},
+    "zh-TW": {"title":"陀螺大賽","description":"划動發射陀螺，借斜坡迴旋，在碰撞前衝刺迎擊。挑戰八位對手，奪下獎盃。"},
+    "ru": {"title":"Битва волчков","description":"Запусти волчок одним движением, используй склоны и ускоряйся перед столкновением. Победи восемь соперников и забери кубок."},
+    "it": {"title":"Gara di trottole","description":"Scorri per lanciare, guidare le piste e dash appena prima dell'impatto. Outspin otto rivali per vincere la coppa."}
   }
 }

@@ -97,13 +97,13 @@ async function main() {
     for (const [w, h] of [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]]) {
       await c.size(w, h); await layout('zh-CN'); if (w === 390) await shot('phone'); if (w === 568) await shot('landscape');
     }
-    for (const language of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']) {
+    for (const language of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']) {
       await c.nav(url + '?lang=' + language);
       for (const [w, h] of [[320,568],[568,320]]) { await c.size(w,h); await layout(language); }
       const untranslated = await c.val(() => { const I = window.BooplandI18n; return Array.from({ length: 72 }, (_, i) => ['level', 'hint'].map(k => k + (i + 1))).flat().filter(k => I.t('catSokoban.' + k).includes('catSokoban.')); });
       assert.deepEqual(untranslated, []); await c.click('#hint'); assert.ok((await c.val('document.querySelector(".hint-note").textContent')).length > 5); await c.click('#close-dialog');
     }
-    result.checks.push('Nine viewport sizes and all eight languages in small portrait and short landscape; hints remain localized');
+    result.checks.push('Nine viewport sizes and all fourteen languages in small portrait and short landscape; hints remain localized');
     await c.size(1280,800); await c.nav(url + '?lang=zh-CN'); await choose(20); await shot('bell-room');
     await c.click('#levels'); await shot('chapters'); await c.click('#close-dialog');
     await choose(12); await shot('moon-room');

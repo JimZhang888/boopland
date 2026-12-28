@@ -7,6 +7,12 @@
     "fr": { "description": "Trois échos par labyrinthe pour guider une chauve-souris à travers 60 grottes. Dans les 18 défis et le dédale du jour, découvrez lucioles, spirales et cristaux." },
     "de": { "description": "Führe eine Fledermaus mit je drei Echos durch 60 Labyrinthe. In 18 weiteren Höhlen und im Tagesrätsel warten Glühwürmchen, Wirbel und Kristalle." },
     "es": { "description": "Guía al murciélago por 60 laberintos con tres ecos en cada uno. Descubre luciérnagas, espirales y cristales en 18 cuevas extra y el reto diario." },
-    "pt-BR": { "description": "Guie o morcego por 60 labirintos com três ecos em cada um. Descubra vaga-lumes, espirais e cristais em 18 cavernas extras e no desafio diário." }
+    "pt-BR": { "description": "Guie o morcego por 60 labirintos com três ecos em cada um. Descubra vaga-lumes, espirais e cristais em 18 cavernas extras e no desafio diário." },
+    "vi": {"description":"Đưa một con dơi qua 60 mê cung với mỗi mê cung có ba tiếng vang. Lấy đom đóm, xoay qua các vòng xoắn và tinh thể ánh sáng trong 18 hang động và một mê cung hàng ngày."},
+    "tr": {"description":"Yarasayı her biri üç yankı olan 60 labirentten geçirin. Ateş böceği topla, spiraller ve ışık kristalleri içinde 18 ek mağara ve günlük labirent."},
+    "id": {"description":"Panduan kelelawar melalui 60 labirin dengan tiga gema masing-masing. Kumpulkan kunang-kunang, berputar melalui spiral dan kristal cahaya di 18 gua tambahan dan labirin harian."},
+    "zh-TW": {"description":"用三次回聲帶小蝙蝠飛出 60 座迷宮。再闖 18 關與每日洞穴，追螢火、穿渦洞、點亮晶石。"},
+    "ru": {"description":"Руководство летучей мыши через 60 лабиринты с тремя эхо каждый. Собирайте светушки, пробирайтесь через спирали и кристаллы света в 18 дополнительных пещерах и ежедневном лабиринте."},
+    "it": {"description":"Guida un pipistrello attraverso 60 labirinti con tre echi ciascuno. Raccogli lucciole, attraversa spirali e cristalli di luce in 18 grotte extra e un labirinto giornaliero."}
   }
 }

@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Duelo de papel",
       "description": "Um pequeno estouro de papel, um broche a menos. Conte o que resta e encontre sua hora em uma ordem escondida."
+    },
+    "vi": {
+      "title": "Đấu đạn giấy",
+      "description": "Một ít giấy, ít huy hiệu hơn. Đếm những gì còn lại và tìm ra thời điểm của mình trong một thứ tự ẩn."
+    },
+    "tr": {
+      "title": "Kâğıt mermi düellosu",
+      "description": "Kağıt parçası, bir plaket daha az. Geride ne olduğunu say ve gizli bir düzende anını bul."
+    },
+    "id": {
+      "title": "Duel Peluru Kertas",
+      "description": "Sedikit ledakan kertas, satu lencana kurang. Hitung apa yang tersisa dan temukan momenmu dalam urutan tersembunyi."
+    },
+    "zh-TW": {
+      "title": "紙彈對決",
+      "description": "與三位紙偶進行有限資訊機率對決，用窺看、換序和跳過闖過九場巡遊或挑戰無盡連勝。"
+    },
+    "ru": {
+      "title": "Бумажная дуэль",
+      "description": "Небольшой взрыв бумаги, на один значок меньше. Считай, что осталось, и найди свой момент в скрытом порядке."
+    },
+    "it": {
+      "title": "Duello di carta",
+      "description": "Un piccolo scatto di carta, un badge in meno. Conta quello che rimane e trova il tuo momento in un ordine nascosto."
     }
   }
 }

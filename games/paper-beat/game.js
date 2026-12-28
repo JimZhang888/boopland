@@ -218,7 +218,8 @@
     const time = now();
     setText('judgement', feedback && feedback.until > time ? t(feedback.key) : '');
     $('judgement').classList.toggle('show', !!feedback && feedback.until > time);
-    $('judgement').dataset.kind = feedback?.key || '';
+    const kind = feedback?.key || '';
+    if ($('judgement').dataset.kind !== kind) $('judgement').dataset.kind = kind;
     const message = milestone && milestone.until > time ? t(milestone.key, milestone.values) : '';
     if ($('milestone').textContent !== message) $('milestone').textContent = message;
   }
@@ -234,12 +235,15 @@
     raf = 0;
     if (document.hidden) return;
     if (mode === 'countdown') {
-      const remaining = resumeAt - now(); $('countdown').hidden = false; $('countdown').textContent = Math.max(1, Math.ceil(remaining / round.beat));
+      const remaining = resumeAt - now();
+      $('countdown').toggleAttribute('hidden', false);
+      setText('countdown', Math.max(1, Math.ceil(remaining / round.beat)));
       if (remaining <= 0) { clockStart = now() - round.time; nextStep = Math.ceil(round.time / (round.beat / 2)); mode = 'playing'; }
     }
     if (mode === 'playing') {
       const time = elapsed(); round.update(time); schedule(time); processEvents();
-      $('countdown').hidden = time >= 0; if (time < 0) $('countdown').textContent = Math.ceil(-time / round.beat);
+      $('countdown').toggleAttribute('hidden', time >= 0);
+      if (time < 0) setText('countdown', Math.ceil(-time / round.beat));
       const phase = Math.max(0, Math.min(3, Math.floor(time / (24 * round.beat))));
       if (phase !== lastPhase) { lastPhase = phase; if (time > 0) milestone = { key: 'phase' + phase, until: now() + 2.2 }; }
       const beatIndex = ((Math.floor(time / round.beat) % 4) + 4) % 4;

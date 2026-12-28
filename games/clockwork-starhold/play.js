@@ -186,7 +186,7 @@
     s.rings.forEach((r,i)=>{
       const b=$('#turn'+i);
       const msg=r.jam?t('jam',{s:(r.jam/60).toFixed(1)}):r.turn?t('turning'):t('turn'+i);
-      b.disabled=!!(r.jam||r.turn||done());
+      b.toggleAttribute('disabled', !!(r.jam||r.turn||done()));
       b.classList.toggle('jam',r.jam>0);
       const state=msg+r.axis;
       if(state!==b.dataset.state){

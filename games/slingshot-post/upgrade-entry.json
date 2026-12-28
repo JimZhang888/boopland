@@ -20,6 +20,24 @@
     },
     "pt-BR": {
       "description": "Use o vento, os saltos e os botões para fazer entregas em 24 paradas."
+    },
+    "vi": {
+      "description": "Đi qua dòng khí, dây chuyền và bắt được hộp thư di chuyển qua 24 trạm."
+    },
+    "tr": {
+      "description": "Hava akımlarına, zincirli anahtarlara bin ve 24 durakta hareket eden posta kutularını yakala."
+    },
+    "id": {
+      "description": "Berjalan di udara, rantai switch dan menangkap kotak surat bergerak di 24 stasiun."
+    },
+    "zh-TW": {
+      "description": "借風反彈、連開閘門，趕上會移動的郵箱，沿途收集 24 枚羽印。"
+    },
+    "ru": {
+      "description": "Езжайте по воздушным течениям, переключателям цепей и ловите движущиеся почтовые ящики на 24 остановках."
+    },
+    "it": {
+      "description": "Cavalca correnti d'aria, interruttori a catena e cattura cassette postali in movimento in 24 fermate."
     }
   },
   "description": "借风反弹、连开闸门，赶上会移动的邮箱，沿途收集 24 枚羽印。"

@@ -7,6 +7,12 @@
     "fr": { "description": "Esquivez et combinez vos talents. Tenez trois minutes, suivez les grues en papier ou jouez sans fin." },
     "de": { "description": "Weiche aus und kombiniere Talente. Halte drei Minuten durch, jage Papierkraniche oder spiele endlos." },
     "es": { "description": "Esquiva y combina mejoras. Aguanta tres minutos, sigue a las grullas de papel o juega sin fin." },
-    "pt-BR": { "description": "Desvie e combine melhorias. Resista três minutos, siga as garças de papel ou jogue sem fim." }
+    "pt-BR": { "description": "Desvie e combine melhorias. Resista três minutos, siga as garças de papel ou jogue sem fim." },
+    "vi": {"description":"Điên cuồng và nâng cấp. Tự sống sót trong 3 phút, đuổi theo sếu giấy trong chuyến đi hay thử Endless."},
+    "tr": {"description":"Kaç ve çift yükseltmeler. Üç dakika hayatta kalın, turda kâğıt çuvalları kovalayın ya da Endless'ı deneyin."},
+    "id": {"description":"Dodge dan pasangan upgrade. Tetap hidup selama 3 menit, mengejar burung kertas di tur atau mencoba Endless."},
+    "zh-TW": {"description":"飛葉繞身，撿綠晶配本領。選個夥伴守住三分鐘，或追紙鶴、轉風車，挑戰無盡草地。"},
+    "ru": {"description":"Собирай зелёные кристаллы и выбирай умения. Найди напарника и продержись три минуты среди кружащихся листьев или испытай себя на бескрайнем лугу."},
+    "it": {"description":"Schivare e accoppiare gli aggiornamenti. Sopravvivi tre minuti, inseguisci le gru di carta in tour o prova Endless."}
   }
 }

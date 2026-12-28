@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Atenda pedidos urgentes e duplos em duas chapas. Planeje o estoque e melhore a barraca em cinco noites."
+    },
+    "vi": {
+      "description": "Đánh bạc với hai cái bếp, đặt hàng nhanh và ăn cho hai người. Kế hoạch cung cấp và nâng cấp kho hàng trong 5 đêm."
+    },
+    "tr": {
+      "description": "İki fırın, acil sipariş ve iki kişilik yemek. Beş gece boyunca ihtiyaçlarınızı planlayın ve standınızı geliştirin."
+    },
+    "id": {
+      "description": "Juggle dua griddles, pesanan tergesa-gesa dan makanan untuk dua orang. Merencanakan persediaan dan meningkatkan stand Anda selama lima malam."
+    },
+    "zh-TW": {
+      "description": "雙鍋攤餅，趕急單、配雙份。備好五夜的食材，攢下升級小攤的錢。"
+    },
+    "ru": {
+      "description": "Жунгли две решетки, спешить заказы и еду для двух. Планируйте поставки и улучшайте свой киоск в течение пяти ночей."
+    },
+    "it": {
+      "description": "Giocare due griglie, ordini di corsa e pasti per due. Pianifica le forniture e aggiorna la tua bancarella in cinque notti."
     }
   }
 }

@@ -32,7 +32,7 @@ const swipe=async(a,b,mid)=>{
 };
 for(const [width,height] of dim){
   await p.setViewportSize({width,height});
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
     const problems=await p.evaluate(lang=>{
       BooplandI18n.setLanguage(lang,false);
       const off=[];

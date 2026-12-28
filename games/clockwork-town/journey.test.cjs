@@ -40,7 +40,7 @@ test('all puzzle families have independently checked reachable solutions',()=>{
  }
  assert.equal(kinds.size,7);
 });
-test('all twenty scenes and new labels exist in all eight languages',()=>{
+test('all twenty scenes and new labels exist in all fourteen languages',()=>{
  for(const room of E.rooms){const scene=A.scene({...E.fresh(),room});assert.ok(scene.includes('scene-robot'));assert.ok(!scene.includes('undefined'));for(const lang of Object.keys(messages)){assert.ok(messages[lang][room]);for(const [id] of A.spots[room])assert.ok(messages[lang][id]);}}
  for(const l of J.levels){const normalize=s=>s.replace(/cut-\d+-/g,'cut-');assert.equal(normalize(A.icon(J.part(l.id))),normalize(A.icon(l.icon)));assert.ok(A.icon(l.icon).length>300);for(const lang of Object.keys(messages))assert.ok(messages[lang][J.part(l.id)]);}
 });

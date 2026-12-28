@@ -7,6 +7,12 @@
     "fr": { "description": "Creusez quatre couches classiques ou partez en expédition aléatoire. Revenez par les cordes pour réunir les reliques de la serre et les sceaux de relevé." },
     "de": { "description": "Erkunde vier klassische Schichten oder eine zufällige Mine. Kehre am Seil zu den Adern zurück und sammle Gewächshausrelikte und Messsiegel." },
     "es": { "description": "Excava cuatro capas clásicas o prueba una expedición con semilla. Vuelve por las cuerdas para reunir reliquias del invernadero y sellos de sondeo." },
-    "pt-BR": { "description": "Escave quatro camadas clássicas ou explore uma mina gerada por semente. Volte pelas cordas e reúna relíquias da estufa e selos de pesquisa." }
+    "pt-BR": { "description": "Escave quatro camadas clássicas ou explore uma mina gerada por semente. Volte pelas cordas e reúna relíquias da estufa e selos de pesquisa." },
+    "vi": {"description":"Đào qua bốn lớp cổ điển hoặc thử một cuộc thám hiểm hạt giống. Đi lại đường dây của anh để thu thập di vật nhà kính và khảo sát hải cẩu."},
+    "tr": {"description":"Dört klasik katmanı kaz veya bir keşif gezisi yap. Sera kalıntıları toplamak ve fokları incelemek için ip rotalarınızı tekrar takip edin."},
+    "id": {"description":"Cari melalui empat lapisan klasik atau coba ekspedisi yang ditanam. Melacak kembali rute tali Anda untuk mengumpulkan relik rumah kaca dan menyelidiki anjing laut."},
+    "zh-TW": {"description":"挖通四層經典礦井，或帶上手記挑戰隨機遠征。沿繩回訪礦脈，集齊溫室遺物和勘測章。"},
+    "ru": {"description":"Прокопайте четыре классических слоя или попробуйте экспедицию с семенами. Перепроверьте маршруты веревочки, чтобы собрать реликвии теплицы и обследовать тюлени."},
+    "it": {"description":"Scava attraverso quattro strati classici o prova una spedizione seminata. Ripercorri i percorsi di corda per raccogliere i resti della serra e osservare le foche."}
   }
 }

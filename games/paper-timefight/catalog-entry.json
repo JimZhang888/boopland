@@ -12,6 +12,12 @@
     "fr": { "title": "Bataille de papier", "description": "Arrêtez-vous pour lire l’encre, bougez pour avancer le temps. Esquivez, lancez et déviez dans trois chapitres, puis revivez votre combat." },
     "de": { "title": "Papierzeit-Gefecht", "description": "Halte an, um Tinte zu lesen; bewege dich, um Zeit voranzutreiben. Weiche aus, wirf und wehre ab – in drei Papierkapiteln mit echter Wiedergabe." },
     "es": { "title": "Combate de papel", "description": "Detente para leer la tinta y muévete para avanzar el tiempo. Esquiva, lanza y desvía en tres capítulos de papel, y revive tu combate." },
-    "pt-BR": { "title": "Combate de Papel", "description": "Pare para ler a tinta e mova para avançar o tempo. Desvie, arremesse e rebata em três capítulos de papel; depois reveja seu combate." }
+    "pt-BR": { "title": "Combate de Papel", "description": "Pare para ler a tinta e mova para avançar o tempo. Desvie, arremesse e rebata em três capítulos de papel; depois reveja seu combate." },
+    "vi": {"title":"Đấu trường ngưng đọng","description":"Dừng lại để đọc mực, chuyển sang thời gian trước. Đi lạc, ném và lật qua ba chương giấy, sau đó chơi lại trận đấu của chính mình."},
+    "tr": {"title":"Duran zaman","description":"Mürekkebi okumak için dur, zamanı ileriye taşımak için hareket et. Üç kağıt bölümü boyunca kaç, at ve saptır, sonra da kendi savaşınızı tekrarlayın."},
+    "id": {"title":"Waktu Membeku","description":"Berhenti untuk membaca tinta, bergerak untuk maju waktu. Menghindari, melempar dan membelokkan melalui tiga bab kertas, kemudian bermain ulang pertarungan Anda sendiri."},
+    "zh-TW": {"title":"時停紙戰","description":"停步觀察墨跡，移動推進時間。在三章紙頁戰場中走位、投擲與反彈，再回放自己的精彩戰鬥。"},
+    "ru": {"title":"Бой вне времени","description":"Остановиться, чтобы прочитать чернила, перейти к продвижению времени. Уклоняться, бросать и отклонить через три главы бумаги, а затем переиграть свой собственный бой."},
+    "it": {"title":"Battaglia sospesa","description":"Fermati per leggere l'inchiostro, spostati per anticipare il tempo. Schiva, lancia e devia attraverso tre capitoli di carta, poi rigioca il tuo combattimento."}
   }
 }

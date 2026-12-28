@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Pequeno pintor de territórios",
       "description": "Desvie das manchas e faça sequências ou congele-as. Pinte 30 páginas, tente o desafio diário e reveja seus trajetos."
+    },
+    "vi": {
+      "title": "Tô màu lãnh thổ",
+      "description": "Cắt dây để nhận điểm thưởng hoặc đóng băng những vết bẩn. Hãy vẽ 30 trang, thử thách mỗi ngày và lặp lại đường đi của mình."
+    },
+    "tr": {
+      "title": "Alan boyama",
+      "description": "Bonus puanlar için zincir kesme ya da lekeleri dondurun. 30 sayfa boya, günlük zorlukları dene ve rotalarını tekrarla."
+    },
+    "id": {
+      "title": "Pelukis Wilayah",
+      "description": "Rantai potong untuk poin bonus atau membekukan blots. Warna 30 halaman, coba tantangan harian dan ulangi rute Anda."
+    },
+    "zh-TW": {
+      "title": "圈地小畫家",
+      "description": "繞開墨團圈出花園，連圈加分或定住墨團。挑戰 30 頁畫冊和每日頁，回看精彩路線。"
+    },
+    "ru": {
+      "title": "Закрась территорию",
+      "description": "Цепь сокращения для бонусных очков или заморозить пятна. Раскраска 30 страниц, попробуйте ежедневный вызов и переиграть свои маршруты."
+    },
+    "it": {
+      "title": "Dipingi il territorio",
+      "description": "Tagli a catena per punti bonus o congelare le macchie. Dipingi 30 pagine, prova la sfida giornaliera e rigioca i tuoi percorsi."
     }
   },
   "cover": "./games/ink-territory/cover-art-v2.webp"

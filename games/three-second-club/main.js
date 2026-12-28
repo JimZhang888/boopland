@@ -7,7 +7,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("clubDemo", {
   "fr": {"skip": "Passer la démo ›","wait":"Chargement…","failed":"Échec. Touchez à nouveau."},
   "de": {"skip": "Demo überspringen ›","wait":"Lade Requisiten…","failed":"Fehler. Erneut tippen."},
   "es": {"skip": "Omitir demo ›","wait":"Cargando objetos…","failed":"Error. Vuelve a tocar."},
-  "pt-BR": {"skip": "Pular exemplo ›","wait":"Carregando itens…","failed":"Falha. Toque de novo."}
+  "pt-BR": {"skip": "Pular exemplo ›","wait":"Carregando itens…","failed":"Falha. Toque de novo."},
+  "vi": {"skip": "Bỏ qua trình chiếu", "wait": "Đang tải...", "failed": "Tải lỗi. Đập lại."},
+  "tr": {"skip": "Demonu atla", "wait": "Resimler yükleniyor...", "failed": "Yükleme başarısız oldu. Tekrar vur."},
+  "id": {"skip": "Langsung demo", "wait": "Memuat props...", "failed": "Muat gagal. Ketuk lagi."},
+  "zh-TW": {"skip": "跳過示範 ›", "wait": "正在準備道具…", "failed": "載入失敗，請再點一次"},
+  "ru": {"skip": "Пропустить демо ›", "wait": "Загрузить реквизит…", "failed": "Загрузить не удалось. Нажмите еще раз."},
+  "it": {"skip": "Salta la demo ›", "wait": "Caricamento in corso...", "failed": "Caricamento non riuscito. Toccare di nuovo."}
 });
 const $=id=>document.getElementById(id);
 const text=(k,values)=>BooplandI18n.t('club.'+k,values);

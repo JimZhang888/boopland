@@ -9,7 +9,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
   "fr": {"guide": "Brisez la flèche pour toucher toute la ligne"},
   "de": {"guide": "Pfeilstein trifft die ganze Reihe in Pfeilrichtung"},
   "es": {"guide": "Rompe la flecha para dañar toda la línea"},
-  "pt-BR": {"guide": "Quebre a seta para atingir a linha inteira"}
+  "pt-BR": {"guide": "Quebre a seta para atingir a linha inteira"},
+  "vi": {"guide": "Đập vỡ mũi tên để xóa một lớp dọc theo mũi tên"},
+  "tr": {"guide": "Okların bir katmanı çıkarmak için okları kır"},
+  "id": {"guide": "Pecah panah untuk melepaskan satu lapisan di sepanjang panah"},
+  "zh-TW": {"guide": "擊碎箭頭磚，沿箭頭整排減一層"},
+  "ru": {"guide": "Прервать стрелки, чтобы снять один слой вдоль стрелок"},
+  "it": {"guide": "Rompere le frecce per rimuovere uno strato lungo le frecce"}
 });
   GamePace.mount(document.getElementById('help-content'));
   const E = window.PencilBreaker, I = window.BooplandI18n, $ = id => document.getElementById(id);

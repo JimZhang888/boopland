@@ -140,11 +140,11 @@ test('cup ties share the same score, unfinished rounds score zero',()=>{
   assert.deepEqual(W.totals([0,1,2].map(seat=>({...r,seat}))),[4,4,4]);
   assert.deepEqual(W.totals([{...r,log:r.log.slice(0,-1)}]),[0,0,0]);
 });
-test('all eight languages define every key and keep the same substitution fields',()=>{
+test('all fourteen languages define every key and keep the same substitution fields',()=>{
   let dict;
   global.BooplandI18n={register:(scope,d)=>{assert.equal(scope,'climbUp');dict=d;}};
   try { require('./translations.js'); } finally { delete global.BooplandI18n; }
-  assert.deepEqual(Object.keys(dict),['zh-CN','en','ja','ko','fr','de','es','pt-BR']);
+  assert.deepEqual(Object.keys(dict),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']);
   const vars=str=>(str.match(/{\w+}/g)||[]).sort();
   for(const lang of Object.values(dict)){
     assert.deepEqual(Object.keys(lang).sort(),Object.keys(dict.en).sort());

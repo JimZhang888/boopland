@@ -7,7 +7,7 @@ const http=require('node:http');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../..');
 const pagePath='games/paper-wardrobe/index.html';
-const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const sizes=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
 const types={'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.html':'text/html','.woff2':'font/woff2','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
@@ -45,7 +45,7 @@ async function check(browser){
   // Decode each pair from file:// as well as checking that the wearing layer really
   // leaves the instep and waist open to the mannequin underneath.
   const fitting=await p.evaluate(async()=>{
-    await Promise.all([...new Set(Object.values(WardrobeFiles))].map(loadWardrobeLayer));
+    await Promise.all([...new Set([...Object.values(WardrobeFiles),...Object.values(WardrobeCardFiles)])].map(loadWardrobeLayer));
     const image=async uri=>{const im=new Image();im.src=uri;await im.decode();return im;};
     const failures=[],images=new Map();
     for(const item of PaperWardrobe.items.filter(i=>i.category!=='scene')){
@@ -226,7 +226,7 @@ async function check(browser){
     await p.reload();
     assert.equal(await lang(),language);
     await click('#enter-link');
-    await p.waitForURL('**/games.html?lang=*');
+    await p.waitForURL(url=>url.pathname.endsWith('/games.html')&&url.searchParams.get('lang')===language);
     assert.equal(await lang(),language);
     const title=await p.evaluate(()=>{
       const game=GAME_LIST.find(g=>g.path.includes('paper-wardrobe/'));
@@ -237,7 +237,7 @@ async function check(browser){
     await p.waitForURL('**/paper-wardrobe/index.html?lang=*');
     assert.equal(await player.locator('html').getAttribute('lang'),language);
     await player.locator('a.back').click();
-    await p.waitForURL('**/games.html?lang=*');
+    await p.waitForURL(url=>url.pathname.endsWith('/games.html')&&url.searchParams.get('lang')===language);
     assert.equal(await lang(),language);
     await p.goto(home+'index.html');
   }
@@ -401,7 +401,7 @@ async function check(browser){
   await checkSeries(p,home,click,read);
   await context.close();
   assert.deepEqual(errors,[]);
-  console.log('PASS: file, HTTP subdirectory, lobby round trips, 8 languages × 9 viewports, sync, touch, drag, history, album, challenge, rewards, PNG');
+  console.log('PASS: file, HTTP subdirectory, lobby round trips, 14 languages × 9 viewports, sync, touch, drag, history, album, challenge, rewards, PNG');
 }
 async function checkSeries(p,home,click,read){
   // Start a separate, empty wardrobe after the album capacity exercise.

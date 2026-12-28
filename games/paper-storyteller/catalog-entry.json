@@ -12,6 +12,12 @@
     "fr": { "title": "Histoires de papier", "description": "Placez personnages et décors, transmettez amitiés, souvenirs et objets, et composez dix-huit énigmes en trois chapitres." },
     "de": { "title": "Papiergeschichten", "description": "Ordne Figuren und Schauplätze an. Freundschaften, Erinnerungen und Gegenstände verbinden achtzehn Comicrätsel in drei Kapiteln." },
     "es": { "title": "Cuentos de papel", "description": "Ordena personajes y escenarios para transmitir amistades, recuerdos y objetos en dieciocho enigmas de cómic y tres capítulos." },
-    "pt-BR": { "title": "Histórias de papel", "description": "Organize pessoas e cenários, levando amizades, lembranças e objetos por dezoito enigmas em quadrinhos e três capítulos." }
+    "pt-BR": { "title": "Histórias de papel", "description": "Organize pessoas e cenários, levando amizades, lembranças e objetos por dezoito enigmas em quadrinhos e três capítulos." },
+    "vi": {"title":"Kể chuyện trên giấy","description":"Tổ chức người và bối cảnh như tình bạn, ký ức và vật thể thực hiện qua mười tám câu đố hài hước nhân quả trong ba chương."},
+    "tr": {"title":"Kâğıt hikâyeler","description":"İnsanları ve ortamları arkadaşlıklar, hatıralar ve nesneler olarak düzenleyin, üç bölümde on sekiz nedensel komik puzzle'ı taşıyın."},
+    "id": {"title":"Kisah Kertas","description":"Atur orang dan setting sebagai persahabatan, kenangan dan objek membawa melalui delapan belas teka-teki komik kausal dalam tiga bab."},
+    "zh-TW": {"title":"紙頁故事家","description":"編排人物與場景，讓友情、記憶和物品逐格傳遞，寫完三章十八則有因有果的小鎮故事。"},
+    "ru": {"title":"Бумажные истории","description":"Организуйте людей и настройки, как дружба, воспоминания и объекты, которые проходят через восемнадцать причинно-следственных комичных головоломок в трех главах."},
+    "it": {"title":"Storie di carta","description":"Organizza persone e ambientazioni, amicizie, ricordi e oggetti attraverso diciotto enigmi comici causali in tre capitoli."}
   }
 }

@@ -128,3 +128,7 @@ h2{font-size:22px}
 
 .sr-only{top:0;left:0}
 #hint-cost{font-size:11px;color:#805125;border-left:1px solid #b89154;padding-left:7px;margin-left:3px}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

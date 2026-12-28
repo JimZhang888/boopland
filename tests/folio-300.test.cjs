@@ -57,6 +57,36 @@ function boot(num) {
   return (code) => vm.runInContext(code, ctx);
 }
 
+test('Folio draws new steps and input at 144 Hz, then sleeps on pause or page hide', () => {
+  const run = boot(281);
+  run(`
+    const dom = document;
+    document = { hidden: false, getElementById: dom.getElementById, createElement: dom.createElement };
+    let pending = [], steps = 0, paints = 0;
+    requestAnimationFrame = cb => pending.push(cb);
+    tick = () => steps++;
+    draw = () => paints++;
+    const advance = time => pending.splice(0).forEach(fn => fn(time));
+    queueFrame();
+    queueFrame();
+    for (let i = 0; i <= 144; ++i) advance(1000 + i * 1000 / 144);
+  `);
+  assert.equal(run('pending.length'), 1);
+  assert.ok([59, 60].includes(run('steps')));
+  assert.equal(run('paints'), run('steps'));
+  run('paintPending = true; advance(2000)');
+  assert.equal(run('paints'), run('steps + 1'));
+  run('modal("help"); advance(2010)');
+  assert.equal(run('pending.length'), 0);
+  const pausedAt = run('steps');
+  run('resume(); advance(9000)');
+  assert.equal(run('steps'), pausedAt);
+  assert.equal(run('pending.length'), 1);
+  run('document.hidden = true; advance(9020); queueFrame()');
+  assert.equal(run('pending.length'), 0);
+  assert.equal(run('steps'), pausedAt);
+});
+
 function exercise(num, fn) {
   let run = boot(num);
   return run(
@@ -70,20 +100,20 @@ function exercise(num, fn) {
 }
 
 const counts = [18, 18, 18, 12, 12, 12, 16, 12, 24, 10, 12, 15, 10, 8, 12, 20, 10, 6, 9, 12];
-test('all twenty entries and all eight locales', () => {
+test('all twenty entries and all fourteen locales', () => {
   const root = require('node:path').resolve(__dirname, '..');
   const w = {};
   vm.runInNewContext(fs.readFileSync(root + '/gamelist.js', 'utf8'), { window: w });
   for (const [i, id] of slugs.entries()) {
     const rows = w.GAME_LIST.filter((a) => a.path === './games/' + id + '/index.html');
     assert.equal(rows.length, 1);
-    assert.equal(Object.keys(rows[0].locales).length, 7);
+    assert.equal(Object.keys(rows[0].locales).length, 13);
     assert(fs.existsSync(root + '/' + rows[0].cover));
     let words = vm.runInNewContext(
       fs.readFileSync(root + '/games/' + id + '/words.js', 'utf8') + ';book.words',
     );
     for (let line of Object.values(words)) {
-      assert.equal(line.split('|').length, 8);
+      assert.equal(line.split('|').length, 14);
       assert(line.split('|').every((s) => s.trim()));
     }
     assert.equal(boot(281 + i)('G.count'), counts[i]);

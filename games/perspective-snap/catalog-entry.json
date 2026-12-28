@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Fotos com truque",
       "description": "Mova a câmera e ajuste o zoom para o gatinho morder o sol. Descubra 12 fotos em seis cenas."
+    },
+    "vi": {
+      "title": "Ảnh đánh lừa mắt",
+      "description": "Đưa máy quay và phóng to cho đến khi con mèo cắn mặt trời. Tìm 12 cảnh quay trong 6 cảnh."
+    },
+    "tr": {
+      "title": "Perspektif fotoğrafı",
+      "description": "Kamerayı hareket ettirin ve bir kedi güneşi ısırıncaya kadar yakınlaştırın. Altı sahnede 12 atış bul."
+    },
+    "id": {
+      "title": "Foto Ilusi",
+      "description": "Pindahkan kamera dan zoom sampai kucing menggigit matahari. Cari semua 12 tembakan di enam adegan."
+    },
+    "zh-TW": {
+      "title": "錯位攝影師",
+      "description": "移動鏡頭、調整焦距，讓貓咪一口吞下太陽。在六個場景裡拍齊十二張創意照。"
+    },
+    "ru": {
+      "title": "Фотоиллюзии",
+      "description": "Перемещение камеры и увеличение до котенка кусает солнце. Найти все 12 снимков в шести сценах."
+    },
+    "it": {
+      "title": "Foto in prospettiva",
+      "description": "Spostare la fotocamera e zoom fino a quando un gattino morde il sole. Trova tutti i 12 scatti in sei scene."
     }
   },
   "searchAliases": [

@@ -35,7 +35,13 @@ window.GAME_LIST = [
       fr: { title: "Vallée de mousse", description: "84 jours et quatre saisons pour cultiver, élever, pêcher, miner et fabriquer. Rencontrez vos voisins et restaurez le phare." },
       de: { title: "Mooslichttal", description: "84 Tage und vier Jahreszeiten: Ackerbau, Tierhaltung, Angeln, Bergbau und Handwerk. Finde Freunde und repariere den Leuchtturm." },
       es: { title: "Valle de musgo", description: "84 días y cuatro estaciones para cultivar, criar animales, pescar, minar y fabricar. Haz amigos y restaura el faro del valle." },
-      'pt-BR': { title: "Vale do Musgo", description: "84 dias e quatro estações para plantar, criar animais, pescar, minerar e produzir. Faça amizades e restaure o farol do vale." }
+      'pt-BR': { title: "Vale do Musgo", description: "84 dias e quatro estações para plantar, criar animais, pescar, minerar e produzir. Faça amizades e restaure o farol do vale." },
+      "vi": {"title": "Thung lũng Rêu Sáng", "description": "Tăng trưởng qua 84 ngày và bốn mùa. Nông nghiệp, nuôi trồng, cá, khai thác và chế tạo. Làm bạn với làng và khôi phục ngọn hải đăng."},
+      "tr": {"title": "Işıklı Vadi", "description": "84 gün ve dört mevsim boyunca büyür. Çiftlik, hayvan yetiştiriciliği, balıkçılık, maden ve el sanatları. Köyle dost ol ve ışığı yeniden kur."},
+      "id": {"title": "Lembah Lumut", "description": "Tumbuh selama 84 hari dan empat musim. Petani, peternak hewan, ikan, tambang dan kerajinan. Bersahabat dengan desa dan memulihkan lampunya."},
+      "zh-TW": {"title": "苔光山谷", "description": "走過84天四季，種植、養殖、釣魚與下礦，把收穫做成好物，結識鄰居，修復山谷的燈塔。"},
+      "ru": {"title": "Светлая долина", "description": "Растёт через 84 дня и четыре сезона. Ферма, разводить животных, рыбу, шахты и ремесла. Подружитесь с деревней и восстановите ее маяк."},
+      "it": {"title": "Valle di muschio", "description": "Cresce per 84 giorni e quattro stagioni. Fattoria, allevare animali, pesci, miniere e artigianato. Fate amicizia con il villaggio e ripristinate il suo faro."}
     }
   },
   {
@@ -55,7 +61,13 @@ window.GAME_LIST = [
       fr: { title: "Ferme de papier", description: "Alternez les cultures, élevez vos animaux et préparez les fêtes de saison. Tentez le défi de huit jours." },
       de: { title: "Papierfarm", description: "Wechsle die Saat, halte Tiere und plane für die Saisonfeste. Wage die Acht-Tage-Challenge." },
       es: { title: "Granja de papel", description: "Rota cultivos, cría animales y prepara las ferias de temporada. Prueba el reto de ocho días." },
-      'pt-BR': { title: "Fazenda de papel", description: "Alterne cultivos, crie animais e prepare as festas de cada estação. Encare o desafio de oito dias." }
+      'pt-BR': { title: "Fazenda de papel", description: "Alterne cultivos, crie animais e prepare as festas de cada estação. Encare o desafio de oito dias." },
+      "vi": {"title": "Nông trại giấy", "description": "Chuyển đổi cây trồng, nuôi thú và kế hoạch cho các hội chợ mùa. Thử thách tám ngày đi."},
+      "tr": {"title": "Kâğıt çiftlik", "description": "Ekinleri döndürün, hayvanları yetiştirin ve mevsimsel fuarlar için paketler planlayın. Sekiz günlük zorlukları dene."},
+      "id": {"title": "Kebun Kertas", "description": "Berputar tanaman, merawat hewan dan merencanakan batches untuk pameran musim. Cobalah tantangan delapan hari."},
+      "zh-TW": {"title": "紙上農場", "description": "看天氣輪作，養雞養牛，排好工坊的活。趕四季節慶，或試試八日經營考驗。"},
+      "ru": {"title": "Бумажная ферма", "description": "Ротация культур, разведение животных и планирование партий для сезонных ярмарок. Попробуйте восьмидневный вызов."},
+      "it": {"title": "Fattoria di carta", "description": "Rotazione delle colture, allevare animali e pianificare lotti per le fiere stagionali. Prova la sfida di otto giorni."}
     }
   },
   {
@@ -75,7 +87,13 @@ window.GAME_LIST = [
       fr: { title: "Petit poisson, grand Kun", description: "Chassez, choisissez deux talents et parcourez trois mers en Kun pour compléter votre carnet." },
       de: { title: "Kleiner Fisch, großer Kun", description: "Jage im Sprint, wähle zwei Fähigkeiten und erkunde als Kun drei Meere für deinen Atlas." },
       es: { title: "Pequeño pez, gran Kun", description: "Atrapa peces, elige dos rasgos y recorre tres mares como Kun para completar tu guía." },
-      'pt-BR': { title: "Pequeno peixe, grande Kun", description: "Cace com impulso, escolha duas habilidades e percorra três mares como Kun para completar o guia." }
+      'pt-BR': { title: "Pequeno peixe, grande Kun", description: "Cace com impulso, escolha duas habilidades e percorra três mares como Kun para completar o guia." },
+      "vi": {"title": "Cá nhỏ hóa Côn", "description": "Đi theo con mồi, chọn hai tính cách và đi vòng quanh ba biển như Kun để làm hướng dẫn viên."},
+      "tr": {"title": "Küçük balıktan Kun’a", "description": "Avın peşine düş, iki özellik seç ve alan rehberinizi doldurmak için Kun olarak üç denizde dolaş."},
+      "id": {"title": "Ikan Kecil Jadi Kun", "description": "Dash setelah mangsa, pilih dua sifat dan berkeliling tiga laut sebagai Kun untuk mengisi panduan lapangan Anda."},
+      "zh-TW": {"title": "小魚化鯤", "description": "衝刺追魚，選兩次進化，化鯤後吞潮洄游，點亮三海圖鑑。"},
+      "ru": {"title": "Как рыбка стала Кунем", "description": "Погоня за добычей, выбор двух характеристик и путешествие по трем морям в роли Кун, чтобы заполнить свой полевой гид."},
+      "it": {"title": "Da pesce a Kun", "description": "Inseguite le prede, scegliete due caratteristiche e vagate per tre mari come Kun per riempire la vostra guida sul campo."}
     }
   },
   {
@@ -95,7 +113,13 @@ window.GAME_LIST = [
       fr: { title: "Détective sur une page", description: "Six indices, deux contradictions. Résolvez douze mystères, puis tirez une affaire au hasard." },
       de: { title: "Ein-Seiten-Detektiv", description: "Sechs Beweise, zwei Widersprüche. Löse zwölf Rätsel und ziehe danach einen Zufallsfall." },
       es: { title: "Detective de una página", description: "Seis pistas, dos contradicciones. Resuelve doce misterios y prueba un caso al azar." },
-      'pt-BR': { title: "Detetive de uma página", description: "Seis pistas, duas contradições. Resolva doze mistérios e sorteie outro caso." }
+      'pt-BR': { title: "Detetive de uma página", description: "Seis pistas, duas contradições. Resolva doze mistérios e sorteie outro caso." },
+      "vi": {"title": "Thám tử một trang", "description": "Sáu manh mối, hai mâu thuẫn. Theo dấu bằng chứng qua 12 bí ẩn, sau đó vẽ một trường hợp ngẫu nhiên."},
+      "tr": {"title": "Tek sayfalık dedektif", "description": "Altı ipucu, iki çelişki. 12 gizemle kanıtları takip edin, sonra rastgele bir dava çıkarın."},
+      "id": {"title": "Detektif Satu Halaman", "description": "Enam petunjuk, dua kontradiksi. Ikuti bukti melalui 12 misteri, lalu ambil kasus acak."},
+      "zh-TW": {"title": "一頁偵探", "description": "查六件物證，找兩處矛盾。沿著推理鏈解開十二宗小案，再抽一份隨機案卷。"},
+      "ru": {"title": "Дело на одной странице", "description": "Шесть ключей, два противоречия. Следуйте за доказательствами через двенадцать загадок, а затем выберите случайное дело."},
+      "it": {"title": "Detective in una pagina", "description": "Sei indizi, due contraddizioni. Segui le prove attraverso dodici misteri, poi disegna un caso casuale."}
     }
   },
   {
@@ -114,7 +138,13 @@ window.GAME_LIST = [
       fr: { title: "Billard sur papier", description: "Un moment calme sur le tapis vert. Visez et dosez vos coups, en solo ou à deux au jeu de la 8." },
       de: { title: "Papierbillard", description: "Eine ruhige Runde auf grünem Tuch. Zielen, dosieren und versenken. Allein üben oder 8-Ball zu zweit spielen." },
       es: { title: "Billar de papel", description: "Un rato de calma sobre el tapete verde. Apunta y ajusta la potencia. Practica a solas o juega bola 8 con un amigo." },
-      'pt-BR': { title: "Bilhar de papel", description: "Um momento de calma no pano verde. Mire e ajuste a força. Treine sozinho ou jogue bola 8 com um amigo." }
+      'pt-BR': { title: "Bilhar de papel", description: "Um momento de calma no pano verde. Mire e ajuste a força. Treine sozinho ou jogue bola 8 com um amigo." },
+      "vi": {"title": "Bi-a trên giấy", "description": "Một khoảnh khắc yên lặng trên tấm vải xanh. Nhiệm vụ, đặt sức mạnh và bắn mỗi lần. Luyện tập một mình hoặc chơi 8-ball địa phương với bạn bè."},
+      "tr": {"title": "Kâğıt bilardo", "description": "Yeşil bir felt üzerinde sessiz bir an. Nişan al, gücünü belirle ve her atışını batır. Tek başına veya bir arkadaşla yerel 8-ball oyna."},
+      "id": {"title": "Biliar Kertas", "description": "Sebuah momen tenang di felt hijau. Aim, set kekuatan Anda dan tenggelam setiap tembakan. Berlatih solo atau bermain 8-ball lokal dengan teman."},
+      "zh-TW": {"title": "紙上臺球", "description": "一方綠絨，一段閒暇。瞄準、蓄力、落袋，獨自清檯或與朋友來一局八球。"},
+      "ru": {"title": "Бильярд на бумаге", "description": "Тихий момент на зеленом войлоке. Цель, установить свою власть и погрузить каждый выстрел. Практикуем в одиночку или играть местные 8-бол с другом."},
+      "it": {"title": "Biliardo di carta", "description": "Un momento di silenzio su feltro verde. Mira, imposta la tua potenza e affonda ogni colpo. Esercitati da solo o gioca a 8-ball con un amico."}
     }
   },
   {
@@ -133,7 +163,13 @@ window.GAME_LIST = [
       fr: { title: "Petite usine", description: "Posez des tapis, découpez, colorez et tournez les formes. Votre usine de papier réalise les commandes." },
       de: { title: "Kleine Fabrik", description: "Baue Förderbänder, schneide, färbe und drehe Formen. Deine Papierfabrik erfüllt kleine Aufträge von selbst." },
       es: { title: "Pequeña fábrica", description: "Construye cintas, corta, pinta y gira figuras. Tu pequeña fábrica de papel completará los pedidos." },
-      'pt-BR': { title: "Pequena fábrica", description: "Monte esteiras, corte, pinte e gire formas. Sua pequena fábrica de papel completa cada pedido sozinha." }
+      'pt-BR': { title: "Pequena fábrica", description: "Monte esteiras, corte, pinte e gire formas. Sua pequena fábrica de papel completa cada pedido sozinha." },
+      "vi": {"title": "Nhà máy tí hon", "description": "Xây dựng dây chuyền, cắt, sơn và xoay hình dạng. Để nhà máy giấy nhỏ của anh làm việc."},
+      "tr": {"title": "Minik fabrika", "description": "Konveyör bantları yap, kes, boya ve şekilleri döndür. Küçük kağıt fabrikan her siparişini yerine getirsin."},
+      "id": {"title": "Pabrik Mini", "description": "Bangun tali pengangkut, potong, cat dan putar bentuk. Biarkan pabrik kertas kecilmu memenuhi setiap pesanan."},
+      "zh-TW": {"title": "小小流水線", "description": "鋪設傳送帶，切割、染色與旋轉，讓紙上小工廠自動完成一張張訂單。"},
+      "ru": {"title": "Мини-фабрика", "description": "Строить конвейеры, вырезать, красить и поворачивать формы. Пусть ваш маленький бумажный завод выполнить каждый заказ."},
+      "it": {"title": "Piccola fabbrica", "description": "Costruisci nastri trasportatori, taglia, dipingi e ruota le forme. Lascia che la tua piccola fabbrica di carta soddisfi ogni ordine."}
     }
   },
   {
@@ -153,7 +189,13 @@ window.GAME_LIST = [
       fr: { title: "Dés du Jianghu", description: "Quatre dés, six duels. Choisissez votre école et votre voie, enchaînez les petits dés et rejouez les mêmes défis." },
       de: { title: "Würfel des Jianghu", description: "Vier Würfel, sechs Duelle. Wähle Schule und Weg, kombiniere kleine Würfe und wiederhole Prüfungen mit denselben Würfen." },
       es: { title: "Dados del Jianghu", description: "Cuatro dados, seis duelos. Elige escuela y ruta, combina tiradas bajas y repite retos con la misma semilla." },
-      'pt-BR': { title: "Dados do Jianghu", description: "Quatro dados, seis duelos. Escolha escola e caminho, combine valores baixos e repita desafios com a mesma semente." }
+      'pt-BR': { title: "Dados do Jianghu", description: "Quatro dados, seis duelos. Escolha escola e caminho, combine valores baixos e repita desafios com a mesma semente." },
+      "vi": {"title": "Xúc xắc giang hồ", "description": "Bốn con số, sáu trận đấu. Chọn một trường và một con đường, biến những cú ném thấp thành combo và chơi lại những thử thách."},
+      "tr": {"title": "Savaşçı zarları", "description": "Dört zarlar, altı düello. Bir okul ve yol seçin, düşük ruloları kombinasyonlara çevirin ve dağıtılmış denemeleri tekrarlayın."},
+      "id": {"title": "Dadu Pendekar", "description": "Empat dadu, enam duel. Pilih sekolah dan jalur, mengubah gulungan rendah menjadi combo dan bermain ulang percobaan yang ditanam."},
+      "zh-TW": {"title": "骰隱江湖", "description": "四骰闖六關。選流派、走岔路，借小點數打出連招，再用同局試煉挑戰自己。"},
+      "ru": {"title": "Кости странника", "description": "Четыре кости, шесть дуэлей. Выберите школу и путь, превратить низкие броски в комбинации и переиграть сеянные испытания."},
+      "it": {"title": "Dadi e guerrieri", "description": "Quattro dadi, sei duelli. Scegli una scuola e un percorso, trasforma i lanci bassi in combo e rigioca le prove con i seed."}
     }
   },
   {
@@ -173,7 +215,13 @@ window.GAME_LIST = [
       fr: { title: "Moi, hier", description: "Enregistrez vos échos pour porter des caisses, soutenir des ponts et franchir des portes minutées. Trouvez les 24 feuilles d’or." },
       de: { title: "Mein gestriges Ich", description: "Nimm dein früheres Ich auf. Tragt Kisten, stützt Brücken und passiert Zeittore. Auf jeder der 24 Seiten wartet ein goldenes Blatt." },
       es: { title: "Mi yo de ayer", description: "Graba a tu yo de ayer. Carguen cajas, sostengan puentes y crucen puertas a tiempo. Busquen una hoja dorada en cada una de las 24 páginas." },
-      'pt-BR': { title: "Meu eu de ontem", description: "Grave seu eu de ontem. Levem caixas, sustentem pontes e cruzem portões a tempo. Ache uma folha dourada em cada uma das 24 páginas." }
+      'pt-BR': { title: "Meu eu de ontem", description: "Grave seu eu de ontem. Levem caixas, sustentem pontes e cruzem portões a tempo. Ache uma folha dourada em cada uma das 24 páginas." },
+      "vi": {"title": "Tôi của hôm qua", "description": "Ghi lại quá khứ của mình. Cùng nhau mang hộp, giữ cây cầu và chạy qua cổng thời gian. Tìm một lá vàng trên mỗi trang trong 24 trang."},
+      "tr": {"title": "Dünkü ben", "description": "Geçmişteki kendini kaydet. Kutuları taşıyın, köprüleri tutun ve zamanlı kapılarla yarışın. 24 sayfanın her birinde birer altın yaprak bul."},
+      "id": {"title": "Aku Kemarin", "description": "Rekam dirimu di masa lalu. Mengangkat kotak, memegang jembatan dan berlomba di gerbang bersama. Cari daun emas di setiap 24 halaman."},
+      "zh-TW": {"title": "昨天的我", "description": "錄下昨天的自己，一起搬箱、託橋、趕上延時門。翻過 24 頁時間手記，找回每一片金葉。"},
+      "ru": {"title": "Вчерашний я", "description": "Записывайте свое прошлое я. Носите коробки, держите мосты и гонки по времени ворота вместе. Найти золотой лист на каждой из 24 страниц."},
+      "it": {"title": "Io, ieri", "description": "Registra il tuo passato. Portare scatole, tenere i ponti e gareggiare con i cancelli a tempo insieme. Trova una foglia d'oro su ciascuna delle 24 pagine."}
     }
   },
   {
@@ -193,7 +241,13 @@ window.GAME_LIST = [
       fr: { title: "Drift de bureau", description: "Réglez votre bolide sur six circuits de bureau. Suivez votre fantôme et enchaînez les dérapages pour remporter la coupe." },
       de: { title: "Schreibtisch-Drift", description: "Stimme dein Auto für sechs Tischkurse ab. Jage deinen Geist und drifte durch orange Kurven zum Pokal." },
       es: { title: "Derrape de escritorio", description: "Ajusta tu coche en seis circuitos de escritorio. Persigue a tu fantasma y encadena derrapes para ganar la copa." },
-      'pt-BR': { title: "Drift na mesa", description: "Ajuste o carrinho para seis pistas de mesa. Persiga seu fantasma e emende derrapagens para conquistar a copa." }
+      'pt-BR': { title: "Drift na mesa", description: "Ajuste o carrinho para seis pistas de mesa. Persiga seu fantasma e emende derrapagens para conquistar a copa." },
+      "vi": {"title": "Drift trên bàn", "description": "Đặt xe của anh vào 6 mạch bàn. Đuổi theo ma quỷ, chạy trên đường rẽ màu cam và đua cho cúp."},
+      "tr": {"title": "Masada drift", "description": "Arabanı altı masa devresine göre ayarla. Hayaletinizi kovalar, zincirler turuncu eğrilerde sürüklenir ve kupa için yarış."},
+      "id": {"title": "Drift di Meja", "description": "Tuning mobilmu untuk enam sirkuit meja. Mengejar hantu, rantai drift di belok oranye dan balapan untuk piala."},
+      "zh-TW": {"title": "桌面漂移", "description": "開著小車跑遍六條課桌賽道，換調校追幽靈，在橙色彎道連漂，捧走六站盃賽的獎盃。"},
+      "ru": {"title": "Дрифт на столе", "description": "Настройте свой автомобиль для шести столовых цепей. Гонитесь за призраком, цепь дрейфует на оранжевых изгибах и гонки за кубок."},
+      "it": {"title": "Drift da scrivania", "description": "Sintonizza la tua auto per sei circuiti da tavolo. Inseguire il tuo fantasma, catene di deriva su curve arancioni e corsa per la coppa."}
     }
   },
   {
@@ -213,7 +267,13 @@ window.GAME_LIST = [
       fr: { title: "Chat en douce", description: "Cachez-vous dans les cartons et lancez du papier pour rapporter poissons et pelotes. 24 puzzles et un mode en temps réel." },
       de: { title: "Leise Katzenpfoten", description: "Versteck dich im Karton und wirf Papierbälle. Hol Fisch und Wolle in 24 Rätseln. Oder spiele den Echtzeitklassiker." },
       es: { title: "Gato sigiloso", description: "Escóndete en cajas y lanza papel para llevar peces y ovillos a casa. Hay 24 puzles y un modo en tiempo real." },
-      'pt-BR': { title: "Gatinho furtivo", description: "Esconda-se em caixas e jogue papel para levar peixes e novelos para casa. São 24 enigmas e um modo em tempo real." }
+      'pt-BR': { title: "Gatinho furtivo", description: "Esconda-se em caixas e jogue papel para levar peixes e novelos para casa. São 24 enigmas e um modo em tempo real." },
+      "vi": {"title": "Mèo con rón rén", "description": "Trốn trong hộp và ném giấy để mang cá và sợi tơ về nhà qua 24 câu đố. Hoặc là lẻn vào thời gian thực."},
+      "tr": {"title": "Sinsi kedi", "description": "Kutulara saklanın ve 24 puzzle ile eve balık ve ip getirebilmek için kağıt atlayın. Ya da gerçek zamanlı gizlice."},
+      "id": {"title": "Kucing Mengendap", "description": "Sembunyi di kotak dan lempar kertas untuk membawa ikan dan benang pulang melalui 24 teka-teki. Atau menyelinap dalam waktu nyata."},
+      "zh-TW": {"title": "貓咪潛行", "description": "鑽紙箱、扔紙團，穿過 24 間魚鋪，把魚乾和毛線球帶回家。也能挑戰經典實時潛行。"},
+      "ru": {"title": "Кот крадётся", "description": "Скрывайтесь в коробках и бросайте бумагу, чтобы принести рыбу и пряжу домой через 24 головоломки. Или проникнуть в реальном времени."},
+      "it": {"title": "Gatto furtivo", "description": "Nasconditi nelle scatole e lancia la carta per portare a casa pesci e filati attraverso 24 puzzle. O intrufolarsi in tempo reale."}
     }
   },
   {
@@ -232,7 +292,13 @@ window.GAME_LIST = [
       fr: { title: "Petit pré hexagonal", description: "Reliez forêts, rivières et villages. Réalisez de petits souhaits et faites grandir un paysage paisible." },
       de: { title: "Kleine Sechseckwiese", description: "Verbinde Wälder, Flüsse und Dörfer. Erfülle kleine Wünsche und lass eine friedliche Landschaft wachsen." },
       es: { title: "Pequeño prado hexagonal", description: "Une bosques, ríos y pueblos. Cumple pequeños deseos y crea un paisaje tranquilo, pieza a pieza." },
-      'pt-BR': { title: "Pequeno campo hexagonal", description: "Una florestas, rios e vilas. Realize pequenos desejos e cultive uma paisagem tranquila, peça por peça." }
+      'pt-BR': { title: "Pequeno campo hexagonal", description: "Una florestas, rios e vilas. Realize pequenos desejos e cultive uma paisagem tranquila, peça por peça." },
+      "vi": {"title": "Đồng cỏ lục giác", "description": "Hãy cùng rừng, sông và làng. Hãy thực hiện những ước mơ nhỏ khi mỗi mảnh gạch phát triển thành một cảnh quan bình yên."},
+      "tr": {"title": "Altıgen çayır", "description": "Ormanlara, nehirlere ve köylere katıl. Her bir taş barış dolu bir manzaraya dönüştüğünde küçük dileği yerine getir."},
+      "id": {"title": "Padang Heksagon", "description": "Bergabunglah dengan hutan, sungai dan desa. Memenuhi keinginan kecil sebagai setiap ubin tumbuh menjadi lanskap yang damai."},
+      "zh-TW": {"title": "六角小田園", "description": "拼接森林、河流與村莊，完成相鄰組合的小心願，讓一塊塊地長成喜歡的風景。"},
+      "ru": {"title": "Луг из сот", "description": "Присоединяйтесь к лесам, рекам и деревням. Выполните маленькие желания, как каждая плитка растет в мирный пейзаж."},
+      "it": {"title": "Prato esagonale", "description": "Unisciti a foreste, fiumi e villaggi. Soddisfa i piccoli desideri mentre ogni tessera cresce in un paesaggio pacifico."}
     }
   },
   {
@@ -252,7 +318,13 @@ window.GAME_LIST = [
       fr: { title: "Gin Rami", description: "Formez vos suites, comparez les défausses et frappez. Visez 100 points, jouez la coupe et revoyez chaque tour." },
       de: { title: "Gin Rommé", description: "Bilde Folgen, vergleiche Ablagen und klopfe. Spiele bis 100 oder im Eichelcup und sieh jeden Zug noch mal an." },
       es: { title: "Gin Rummy", description: "Forma escaleras, compara descartes y cierra. Juega a 100 o disputa la Copa Bellota y repasa cada turno." },
-      'pt-BR': { title: "Gin Rummy", description: "Monte sequências, compare descartes e bata. Jogue até 100 ou dispute a Copa Bolota e reveja cada turno." }
+      'pt-BR': { title: "Gin Rummy", description: "Monte sequências, compare descartes e bata. Jogue até 100 ou dispute a Copa Bolota e reveja cada turno." },
+      "vi": {"title": "Gin Rummy", "description": "Tổ chức chạy, so sánh ném và đánh. Đua đến 100, chơi Acorn Cup và chơi lại mỗi vòng."},
+      "tr": {"title": "Gin Remi", "description": "Yarış düzenle, atışları karşılaştır ve vuruş yap. 100'e kadar yarış, Acorn Cup'ta oyna ve her turda tekrar oyna."},
+      "id": {"title": "Remi Gin", "description": "Atur run, bandingkan drop dan ketuk. Balap sampai 100, mainkan Piala Acorn dan mainkan lagi setiap putaran."},
+      "zh-TW": {"title": "金拉米", "description": "拖曳手牌湊順子，比較棄牌再敲牌。挑戰百分快局與松果杯，逐手覆盤學會防下扣。"},
+      "ru": {"title": "Джин-рамми", "description": "Собирай ряды карт, следи за сбросом и выбирай момент для стука. Играй до ста очков или поборись за Кубок жёлудя. Разбирай раздачи, чтобы избежать подрезки."},
+      "it": {"title": "Gin Rummy", "description": "Disporre le corse, confrontare scarti e bussare. Raggiungi i 100 punti, gioca la Coppa delle Ghiande e rigioca ogni turno."}
     }
   },
   {
@@ -271,7 +343,13 @@ window.GAME_LIST = [
       fr: { title: "Café du coin", description: "Prenez les commandes et préparez chaque tasse. Servez vos clients, faites les comptes et développez votre petit café." },
       de: { title: "Eckcafé", description: "Nimm Bestellungen an und bereite jede Tasse selbst zu. Bediene deine Gäste, rechne ab und lass dein kleines Café wachsen." },
       es: { title: "Café de la esquina", description: "Toma pedidos y prepara cada taza. Atiende a tus clientes, cierra las cuentas y haz crecer tu pequeño café." },
-      'pt-BR': { title: "Café da esquina", description: "Aceite pedidos e prepare cada xícara. Atenda os clientes, feche as contas e faça seu pequeno café crescer." }
+      'pt-BR': { title: "Café da esquina", description: "Aceite pedidos e prepare cada xícara. Atenda os clientes, feche as contas e faça seu pequeno café crescer." },
+      "vi": {"title": "Cà phê góc phố", "description": "Chấp nhận lệnh và làm mỗi chiếc cốc. Hãy phục vụ khách chờ, sắp xếp ngày và mở một quán cà phê nhỏ ở góc."},
+      "tr": {"title": "Köşe kafesi", "description": "Emri alır ve her bardağı yapar. Bekleyen misafirlerine hizmet et, gününü düzenle ve küçük bir köşe kafe aç."},
+      "id": {"title": "Kafe Sudut Jalan", "description": "Ambil pesanan dan buat setiap cangkir. Melayani tamu yang menunggu, menyelesaikan hari dan menumbuhkan kafe sudut kecil."},
+      "zh-TW": {"title": "街角咖啡店", "description": "接一張小票，親手做一杯咖啡。照看排隊的客人，打烊算賬，讓街角小店慢慢長大。"},
+      "ru": {"title": "Кафе на углу", "description": "Принимать заказы и ремесленных каждой чашки. Обслуживайте своих ждущих гостей, организуйте день и откройте небольшое угловое кафе."},
+      "it": {"title": "Caffè all’angolo", "description": "Prendi gli ordini e crea ogni tazza. Servi i tuoi ospiti in attesa, sistema la giornata e coltiva un piccolo caffè ad angolo."}
     }
   },
   {
@@ -291,7 +369,13 @@ window.GAME_LIST = [
       fr: { title: "Tractor de papier · Shengji", description: "Avec Trèfle, du 2 au-delà de l’as. Exercez-vous aux jets et aux bonus, puis rejouez un pli." },
       de: { title: "Papier-Tractor · Shengji", description: "Mit Klee von 2 bis über Ass. Übe Kombiwürfe und Stockboni und spiele Stiche erneut." },
       es: { title: "Tractor de papel · Shengji", description: "Con Trébol, del 2 hasta superar el as. Practica lanzamientos y bonos, y repite cualquier baza." },
-      'pt-BR': { title: "Tractor de papel · Shengji", description: "Com Trevo, vá do 2 além do ás. Treine lances mistos e bônus e refaça qualquer vaza." }
+      'pt-BR': { title: "Tractor de papel · Shengji", description: "Com Trevo, vá do 2 além do ás. Treine lances mistos e bônus e refaça qualquer vaza." },
+      "vi": {"title": "Bài Thăng Cấp", "description": "Chơi từ 2 đến Ace với Clover. Luyện tập ném và thêm tiền, sau đó lặp lại bất kỳ trò nào."},
+      "tr": {"title": "Şengci", "description": "Clover ile 2'den as'a kadar oyna. Atışları ve bonusları deneyin, sonra herhangi bir hileyi tekrarlayın."},
+      "id": {"title": "Kartu Shengji", "description": "Bermain dari 2 sampai ace dengan Clover. Lakukan latihan lempar dan bonus kucing, lalu ulangi trik apapun."},
+      "zh-TW": {"title": "紙間升級", "description": "和青禾搭檔，從 2 打過 A。練習甩牌與摳底，覆盤時換一手試試。"},
+      "ru": {"title": "Шэнцзи", "description": "Играть от 2 до туза с Клевер. Практика бросает и кот бонусы, а затем повторить любой трюк."},
+      "it": {"title": "Carte Shengji", "description": "Gioca da 2 a Asso con Clover. Pratica i lanci e i bonus, poi ripeti qualsiasi trucco."}
     }
   },
   {
@@ -311,7 +395,13 @@ window.GAME_LIST = [
       fr: { title: "Dou Dizhu", description: "Disputez trois manches, rejouez depuis une autre place et résolvez 12 fins de partie à découvert." },
       de: { title: "Dou Dizhu", description: "Spiele drei Runden, übernimm beim Rückblick einen anderen Platz und löse 12 offene Endspiele." },
       es: { title: "Dou Dizhu", description: "Juega una copa de tres rondas, repite jugadas desde otro asiento y resuelve 12 finales a cartas vistas." },
-      'pt-BR': { title: "Dou Dizhu", description: "Dispute três rodadas, refaça jogadas de outro lugar e resolva 12 finais com as mãos abertas." }
+      'pt-BR': { title: "Dou Dizhu", description: "Dispute três rodadas, refaça jogadas de outro lugar e resolva 12 finais com as mãos abertas." },
+      "vi": {"title": "Đấu địa chủ", "description": "Chơi một cốc ba vòng, chơi lại một vòng từ bất kỳ chỗ nào và giải quyết 12 trò chơi cuối tay mở."},
+      "tr": {"title": "Dou Dizhu", "description": "Üç turluk bir kupa oyna, herhangi bir koltuktan bir tur tekrar oyna ve 12 açık el son oyunu çöz."},
+      "id": {"title": "Kartu Dou Dizhu", "description": "Mainkan tiga putaran cangkir, bermain ulang turn dari kursi mana pun dan menyelesaikan 12 open-hand endgames."},
+      "zh-TW": {"title": "鬥地主", "description": "和小麥、阿慄打三盤賽，換座覆盤，再試試十二道明牌殘局。"},
+      "ru": {"title": "Доудичжу", "description": "Играйте в кубковые игры в три раунда, повторяйте ход с любого места и решайте 12 открытых эндов."},
+      "it": {"title": "Carte Dou Dizhu", "description": "Gioca una coppa di tre turni, rigioca un turno da qualsiasi posto e risolvi 12 endgame a mano aperta."}
     }
   },
   {
@@ -331,7 +421,13 @@ window.GAME_LIST = [
       fr: { title: "Dame de pique", description: "Évitez les points ou visez le grand chelem. Jouez six donnes, travaillez les fins de manche et comparez vos cartes pli par pli." },
       de: { title: "Hearts", description: "Meide Punkte oder wage den Durchmarsch. Spiele sechs Saisonblätter, löse Endspiele und vergleiche Karten Stich für Stich." },
       es: { title: "Corazones", description: "Evita puntos o alcanza la luna. Juega seis repartos de temporada, resuelve finales y prueba otras cartas al repasar las bazas." },
-      'pt-BR': { title: "Copas", description: "Evite pontos ou acerte a lua. Jogue seis rodadas da temporada, resolva finais e teste outras cartas ao rever as vazas." }
+      'pt-BR': { title: "Copas", description: "Evite pontos ou acerte a lua. Jogue seis rodadas da temporada, resolva finais e teste outras cartas ao rever as vazas." },
+      "vi": {"title": "Bài Cơ", "description": "Đi trốn hoặc bắn mặt trăng. Thử sáu mùa giải, giải quyết các trò chơi cuối cùng và chơi lại các trò với một lá bài khác."},
+      "tr": {"title": "Kupa kızı", "description": "Ya noktalardan kaç ya da aya ateş et. Altı sezonluk anlaşmalar deneyin, son oyunları çözün ve farklı bir kartla hileleri tekrarlayın."},
+      "id": {"title": "Kartu Hati", "description": "Menghindari poin atau menembak bulan. Coba enam musim kesepakatan, menyelesaikan akhir permainan dan bermain kembali trik dengan kartu yang berbeda."},
+      "zh-TW": {"title": "傷心小棧", "description": "和三位牌友避分、射月。練殘局，挑戰六副賽季牌，逐墩試算換張牌的結果。"},
+      "ru": {"title": "Червы", "description": "Избегай штрафных очков или собери все червы и пиковую даму. Решай задачи, сыграй сезон из шести раздач и проверь, как другая карта изменила бы ход игры."},
+      "it": {"title": "Cuori", "description": "Schivare punti o sparare la luna. Prova sei offerte stagionali, risolvi i finali e rigioca le prese con una carta diversa."}
     }
   },
   {
@@ -351,7 +447,13 @@ window.GAME_LIST = [
       fr: { title: "Cartes de Nantong", description: "Apprenez à lire les cartes et résolvez des fins de manche. Après le tournoi, comparez les défausses du dernier jeu." },
       de: { title: "Nantong-Langkarten", description: "Lerne die Langkarten kennen, löse Endspiele und spiele ein Turnier. Vergleiche danach deine Ablagen und Gewinnchancen." },
       es: { title: "Cartas de Nantong", description: "Aprende a leer las cartas, resuelve finales y disputa un torneo. Revisa tus descartes para encontrar más opciones de victoria." },
-      'pt-BR': { title: "Cartas de Nantong", description: "Aprenda a ler as cartas, resolva finais de rodada e dispute um torneio. Reveja os descartes e compare as saídas." }
+      'pt-BR': { title: "Cartas de Nantong", description: "Aprenda a ler as cartas, resolva finais de rodada e dispute um torneio. Reveja os descartes e compare as saídas." },
+      "vi": {"title": "Bài dài Nam Thông", "description": "Học bài, giải quyết trò chơi cuối và chơi một trận đấu với người bán hàng. Xem lại mỗi lần bỏ để tìm ra nhiều ván thắng hơn."},
+      "tr": {"title": "Nantong kartları", "description": "Kartları öğren, son oyunları çöz ve dönen değirmen maçı oyna. Daha fazla kazanan çekim bulmak için her atmayı inceleyin."},
+      "id": {"title": "Kartu Nantong", "description": "Pelajari kartu, selesaikan akhir permainan dan mainkan pertandingan dealer berputar. Lihat setiap lempar untuk menemukan lebih banyak draw menang."},
+      "zh-TW": {"title": "南通長牌", "description": "跟美侯、二候學認長牌，解殘局，打雙將輪莊賽。逐手覆盤，看看換張牌能多聽幾張。"},
+      "ru": {"title": "Карты Наньтуна", "description": "Узнайте карты, решите эндшпилы и играйте в матчи с ротирующимся дилером. Проверяйте каждый сброшенный ключ, чтобы найти больше выигрышных комбинаций."},
+      "it": {"title": "Carte di Nantong", "description": "Imparare le carte, risolvere gli endgame e giocare una partita con mazziere a rotazione. Rivedi ogni scarto per trovare più sorteggi vincenti."}
     }
   },
   {
@@ -371,7 +473,13 @@ window.GAME_LIST = [
       fr: { title: "Garde-robe de papier", description: "Habillez une poupée dessinée à la main, explorez des scènes et des commandes, puis gardez vos tenues en cartes postales." },
       de: { title: "Papierkleiderschrank", description: "Style eine gezeichnete Papierpuppe, erfülle Szenen und kleine Aufträge und bewahre Lieblingsoutfits als Postkarten." },
       es: { title: "Armario de papel", description: "Viste una muñeca dibujada a mano, explora escenas y pequeños encargos y guarda tus conjuntos favoritos como postales." },
-      'pt-BR': { title: "Guarda-roupa de papel", description: "Vista uma boneca desenhada à mão, explore cenas e pequenos pedidos e guarde seus looks favoritos como cartões-postais." }
+      'pt-BR': { title: "Guarda-roupa de papel", description: "Vista uma boneca desenhada à mão, explore cenas e pequenos pedidos e guarde seus looks favoritos como cartões-postais." },
+      "vi": {"title": "Tủ áo giấy", "description": "Phối đồ cho búp bê giấy vẽ tay. Tự do thử trang phục, nhận yêu cầu từ cửa tiệm và lưu những bộ đồ yêu thích thành bưu thiếp."},
+      "tr": {"title": "Kâğıt gardırop", "description": "Elle çizilmiş kâğıt bebeğe kıyafet seç. Kendi tarzını yarat, temalı görevleri ve dükkân siparişlerini tamamla. En sevdiğin görünümleri kartpostal olarak sakla."},
+      "id": {"title": "Lemari Kertas", "description": "Dandani boneka kertas gambar tangan. Padukan pakaian sesukamu, ikuti tantangan tema, dan selesaikan pesanan toko. Simpan gaya favorit sebagai kartu pos."},
+      "zh-TW": {"title": "紙間衣櫥", "description": "給手繪紙娃娃搭一身日常：自由穿搭、場景挑戰與小店委託，把喜歡的造型存成明信片。"},
+      "ru": {"title": "Бумажный гардероб", "description": "Подбирай наряды для бумажной куклы. Одевай её по настроению, выполняй тематические задания и заказы магазина, а любимые образы сохраняй на открытках."},
+      "it": {"title": "Guardaroba di carta", "description": "Vesti la bambola di carta disegnata a mano. Scegli gli abiti, affronta sfide a tema e completa gli ordini della bottega. Trasforma i tuoi abbinamenti preferiti in cartoline."}
     }
   },
   {
@@ -390,7 +498,13 @@ window.GAME_LIST = [
       fr: { title: "La ville mécanique", description: "20 chapitres illustrés, 18 missions et des plans variés. Explorez, assemblez les objets et réparez la ville en moins de coups." },
       de: { title: "Uhrwerkstädtchen", description: "20 illustrierte Kapitel, 18 Aufträge und wechselnde Baupläne. Erkunde Szenen, kombiniere Werkzeuge und repariere mit weniger Zügen." },
       es: { title: "Pueblo de cuerda", description: "20 capítulos ilustrados, 18 encargos y planos variables. Explora, combina objetos y repara el pueblo en menos pasos." },
-      'pt-BR': { title: "Vila de corda", description: "20 capítulos ilustrados, 18 pedidos e projetos variados. Explore, combine itens e conserte a vila em menos passos." }
+      'pt-BR': { title: "Vila de corda", description: "20 capítulos ilustrados, 18 pedidos e projetos variados. Explore, combine itens e conserte a vila em menos passos." },
+      "vi": {"title": "Thị trấn dây cót", "description": "20 chương minh họa, 18 nhiệm vụ và bản vẽ thay đổi. Khám phá các cảnh, kết hợp các vật phẩm và sửa chữa thị trấn trong ít chuyển động."},
+      "tr": {"title": "Kurmalı kasaba", "description": "20 resimli bölüm, 18 komisyon ve değişen planlar. Sahneleri keşfedin, eşyaları birleştirin ve daha az hareketle şehri onar."},
+      "id": {"title": "Kota Pegas", "description": "20 bab yang diilustrasikan, 18 komisi dan perubahan rancangan. Menjelajahi adegan, menggabungkan item dan memperbaiki kota dalam lebih sedikit gerakan."},
+      "zh-TW": {"title": "發條小鎮", "description": "20章手繪冒險，十八份機關委託與持續變化的新圖紙。觀察場景、組合道具，用更少步數修好小鎮。"},
+      "ru": {"title": "Заводной городок", "description": "20 иллюстрированных глав, 18 заказов и изменяющихся чертежей. Исследуйте сцены, сочетать элементы и ремонт города в меньшем количестве ходов."},
+      "it": {"title": "Città a molla", "description": "20 capitoli illustrati, 18 commissioni e disegni mutevoli. Esplora scene, combina oggetti e ripara la città in meno mosse."}
     }
   },
   {
@@ -410,7 +524,13 @@ window.GAME_LIST = [
       fr: { title: "Paperline TD", description: "Déployez votre équipe, tracez un labyrinthe et résistez à des vagues sans fin." },
       de: { title: "Paperline TD", description: "Platziere dein Team, baue ein Labyrinth und halte endlose Gegnerwellen auf." },
       es: { title: "Paperline TD", description: "Despliega tu equipo, crea un laberinto y resiste oleadas sin fin." },
-      'pt-BR': { title: "Paperline TD", description: "Posicione sua equipe, construa um labirinto e resista a ondas sem fim." }
+      'pt-BR': { title: "Paperline TD", description: "Posicione sua equipe, construa um labirinto e resista a ondas sem fim." },
+      "vi": {"title": "Phòng tuyến giấy", "description": "Đưa một đội quân, tạo ra một mê cung, và giữ vững tuyến đường qua những sóng vũ bão."},
+      "tr": {"title": "Kâğıt savunma", "description": "Bir takım oluştur, labirent oluştur ve sonsuz dalgalar arasında çizgiyi tut."},
+      "id": {"title": "Benteng Kertas", "description": "Kerahkan skuadron, bentuk labirin, dan pegang garis melalui gelombang tak berujung."},
+      "zh-TW": {"title": "紙上防線", "description": "部署小隊、搭起迷宮，在手繪沙盤上守住一波又一波。"},
+      "ru": {"title": "Бумажная оборона", "description": "Разверните отряд, создайте лабиринт и держите линию через бесконечные волны."},
+      "it": {"title": "Difesa di carta", "description": "Dispiega una squadra, crea un labirinto e tieni la linea attraverso infinite onde."}
     }
   },
   {
@@ -429,7 +549,13 @@ window.GAME_LIST = [
       fr: { title: "Petits accords", description: "Échangez des animaux dessinés à la main et alignez trois petits bonheurs." },
       de: { title: "Kleines Tierglück", description: "Tausche handgezeichnete Tierfreunde und verbinde drei kleine Freuden." },
       es: { title: "Pequeñas coincidencias", description: "Intercambia animales dibujados a mano y une tres pequeñas alegrías." },
-      'pt-BR': { title: "Pequenos encontros", description: "Troque bichinhos desenhados à mão e combine três pequenas alegrias." }
+      'pt-BR': { title: "Pequenos encontros", description: "Troque bichinhos desenhados à mão e combine três pequenas alegrias." },
+      "vi": {"title": "Ghép hình tí hon", "description": "Thay đổi những người bạn động vật vẽ tay và sắp xếp ba niềm vui nhỏ."},
+      "tr": {"title": "Minik eşleşmeler", "description": "El çizimli hayvan arkadaşlarını değiştir ve üç küçük mutluluğu sırala."},
+      "id": {"title": "Cocokkan Tiga", "description": "Tukar teman binatang yang digambar tangan dan beri tiga kebahagiaan kecil."},
+      "zh-TW": {"title": "一個消消樂", "description": "交換手繪小動物，把同色的小快樂，三個三個連起來。"},
+      "ru": {"title": "Три в ряд", "description": "Обменяйтесь друзьями животных, нарисованных вручную, и выстроите три маленьких радости."},
+      "it": {"title": "Piccoli abbinamenti", "description": "Scambia gli amici animali disegnati a mano e allinea tre piccole gioie."}
     }
   },
   {
@@ -449,7 +575,13 @@ window.GAME_LIST = [
       fr: { title: "Petite valise", description: "30 valises pour six étapes. Gardez les essentiels en haut, protégez les objets fragiles et essayez la liste du jour." },
       de: { title: "Kleine Kofferreise", description: "Packe 30 Koffer für sechs Reiseziele. Wichtiges nach oben, Zerbrechliches ans Polster. Jeden Tag eine neue Liste." },
       es: { title: "Pequeña maleta", description: "Prepara 30 maletas para seis destinos. Pon lo esencial arriba, protege lo frágil y prueba la lista diaria." },
-      'pt-BR': { title: "Pequena mala", description: "Arrume 30 malas para seis destinos. Deixe o essencial em cima, proteja os itens frágeis e experimente a lista diária." }
+      'pt-BR': { title: "Pequena mala", description: "Arrume 30 malas para seis destinos. Deixe o essencial em cima, proteja os itens frágeis e experimente a lista diária." },
+      "vi": {"title": "Xếp gọn hành lý", "description": "Dùng 30 cái hộp trong 6 trạm. Keep essentials on top and fragile items padded, then try the daily list."},
+      "tr": {"title": "Valiz düzeni", "description": "Altı durakta 30 valiz paketle. En önemli şeyleri üstte, kırılgan şeyleri ise altta tut, sonra günlük listeyi dene."},
+      "id": {"title": "Menata Koper", "description": "Paket 30 kasus di enam stasiun. Jaga barang-barang penting di atas dan barang-barang rapuh di bawah, lalu coba daftar harian."},
+      "zh-TW": {"title": "行李箱收納師", "description": "轉一轉，裝好六站旅途的 30 箱行李。常用的放上面，易碎的挨著軟墊，每天再試一張新清單。"},
+      "ru": {"title": "Собери чемодан", "description": "Упаковка 30 ящиков в шесть остановок. Держите основные вещи на вершине и хрупкие предметы пропитанные, а затем попробуйте ежедневный список."},
+      "it": {"title": "Valigia in ordine", "description": "Imballa 30 scatole in sei fermate. Tenere gli elementi essenziali in cima e gli oggetti fragili imbottiti, quindi provare la lista giornaliera."}
     }
   },
   {
@@ -468,7 +600,13 @@ window.GAME_LIST = [
       fr: { title: "Liens animaux", description: "Un petit détour réunit les amis. Reliez animaux et fruits dessinés à la main, à votre rythme." },
       de: { title: "Tierpaare", description: "Ein kleiner Umweg bringt Freunde zusammen. Verbinde handgezeichnete Tiere und Früchte in deinem Tempo." },
       es: { title: "Conecta animales", description: "Un pequeño rodeo reúne a los amigos. Conecta animales y frutas dibujados a mano, sin prisas." },
-      'pt-BR': { title: "Conecta bichinhos", description: "Uma pequena volta reúne os amigos. Conecte animais e frutas desenhados à mão no seu ritmo." }
+      'pt-BR': { title: "Conecta bichinhos", description: "Uma pequena volta reúne os amigos. Conecte animais e frutas desenhados à mão no seu ritmo." },
+      "vi": {"title": "Nối thú", "description": "Một chút lạc quan sẽ mang lại bạn bè phù hợp. Kết nối động vật vẽ tay và trái cây theo tốc độ của bạn."},
+      "tr": {"title": "Hayvanları eşleştir", "description": "Küçük bir yanlışlık eşleşen arkadaşları bir araya getirir. Kendi hızınızla el çizimli hayvanları ve meyveleri birleştirin."},
+      "id": {"title": "Pasangan Hewan", "description": "Sedikit pembelokan membawa teman yang cocok bersama. Hubungan tangan-digambar binatang dan buah-buahan pada kecepatan Anda sendiri."},
+      "zh-TW": {"title": "動物連連看", "description": "繞個小彎，讓相同的小夥伴相遇。動物與水果，兩套手繪圖案慢慢連。"},
+      "ru": {"title": "Пары зверят", "description": "Небольшой обход приводит соответствующие друзей вместе. Подключите рукой рисуются животные и фрукты в своем собственном темпе."},
+      "it": {"title": "Coppie di animali", "description": "Una piccola deviazione porta amici abbinati insieme. Collegare animali disegnati a mano e frutta al proprio ritmo."}
     }
   },
   {
@@ -488,7 +626,13 @@ window.GAME_LIST = [
       fr: { title: "Puzzle de papier · Taquin", description: "Glissez les pièces pour retrouver un paysage. Trois formats, des numéros et vos propres photos." },
       de: { title: "Papierpuzzle · Schiebespiel", description: "Schiebe kleine Papierteile zu einem Bild. Drei Größen, Zahlenhilfe und deine eigenen Fotos." },
       es: { title: "Piezas de papel · Puzzle", description: "Desliza las piezas para recomponer un paisaje. Tres tamaños, pistas numéricas y tus propias fotos." },
-      'pt-BR': { title: "Pedaços de papel · Quebra-cabeça", description: "Deslize as peças para montar uma paisagem. Três tamanhos, dicas numéricas e suas próprias fotos." }
+      'pt-BR': { title: "Pedaços de papel · Quebra-cabeça", description: "Deslize as peças para montar uma paisagem. Três tamanhos, dicas numéricas e suas próprias fotos." },
+      "vi": {"title": "Trượt ghép tranh", "description": "Đẩy những miếng giấy nhỏ để khôi phục cảnh quan. Ba kích cỡ, gợi ý số, và hình ảnh của chính anh."},
+      "tr": {"title": "Kayan parçalar", "description": "Manzarayı yeniden oluşturmak için küçük kağıt parçalarını kaydır. Üç boyutta, sayı ipuçları ve kendi fotoğraflarınız."},
+      "id": {"title": "Puzzle Geser", "description": "Seret ubin kertas kecil untuk mengembalikan bentang alam. Tiga ukuran, petunjuk angka, dan fotomu sendiri."},
+      "zh-TW": {"title": "紙間拼圖", "description": "滑動紙片，把風景慢慢拼回來。三種難度，也能用自己的照片挑戰數字滑塊。"},
+      "ru": {"title": "Сдвинь картинку", "description": "Скольжение немного бумаги плитки, чтобы восстановить пейзаж. Три размера, подсказки числа, и ваши собственные фотографии."},
+      "it": {"title": "Puzzle scorrevole", "description": "Fai scorrere piccole tessere di carta per ripristinare un paesaggio. Tre dimensioni, suggerimenti di numero, e le vostre fotografie."}
     }
   },
   {
@@ -508,7 +652,13 @@ window.GAME_LIST = [
       fr: { title: "Chat & cartons", description: "Faites glisser les cartons et sonner les cloches dans 72 pièces. Explorez le dépôt du jour ou créez votre énigme." },
       de: { title: "Katze & Kisten", description: "Schiebe Kisten übers Eis und läute Glocken in 72 Räumen. Löse das Tagesrätsel oder baue eigene Räume." },
       es: { title: "Gato y cajas", description: "Desliza cajas y toca campanas en 72 habitaciones. Prueba el almacén diario o crea tu propio reto." },
-      'pt-BR': { title: "Gato e caixas", description: "Deslize caixas no gelo e toque sinos em 72 quartos. Visite o depósito diário ou crie seu desafio." }
+      'pt-BR': { title: "Gato e caixas", description: "Deslize caixas no gelo e toque sinos em 72 quartos. Visite o depósito diário ou crie seu desafio." },
+      "vi": {"title": "Mèo đẩy thùng", "description": "Giúp mèo đẩy thùng qua đường băng và đè lên chuông để mở cửa. Khám phá 72 căn phòng, thử thách hằng ngày và tự tạo màn chơi."},
+      "tr": {"title": "Kedi ve kasalar", "description": "Kediyle kasaları buzda kaydırıp zillere bastırarak kapıları aç. 72 odayı keşfet, günlük bulmacayı çöz ya da kendi bölümünü tasarla."},
+      "id": {"title": "Kucing dan Peti", "description": "Bantu kucing mendorong peti melintasi es dan menekan bel untuk membuka pintu. Jelajahi 72 ruangan, mainkan tantangan harian, atau buat level sendiri."},
+      "zh-TW": {"title": "貓咪推箱子", "description": "陪小貓推箱過冰道、壓鈴開門。72 間小屋，還有每日倉庫和自編題。"},
+      "ru": {"title": "Кот и ящики", "description": "Помоги котёнку двигать ящики по льду и нажимать на звонки, чтобы открыть двери. Пройди 72 комнаты, решай задачи дня или придумай свою."},
+      "it": {"title": "Gatto e casse", "description": "Aiuta il gatto a spingere le casse sul ghiaccio e a far suonare i campanelli per aprire le porte. Esplora 72 stanze, risolvi la sfida del giorno o crea un livello."}
     }
   },
   {
@@ -528,7 +678,13 @@ window.GAME_LIST = [
       fr: { title: "Lettres des nuages · Sauts", description: "Maintenez puis relâchez pour sauter. Livrez le courrier en trois étapes, entre parapluies proches et timbres lointains." },
       de: { title: "Wolkenpost · Hüpfspiel", description: "Halten und loslassen zum Springen. Bring Briefe zu drei Stationen und wähle zwischen Windschutz und fernen Briefmarken." },
       es: { title: "Cartas de las nubes · Saltos", description: "Mantén y suelta para saltar. Reparte cartas en tres paradas y elige entre el refugio cercano o el sello lejano." },
-      'pt-BR': { title: "Cartas das nuvens · Saltos", description: "Segure e solte para pular. Entregue cartas em três paradas e escolha entre o abrigo próximo e o selo distante." }
+      'pt-BR': { title: "Cartas das nuvens · Saltos", description: "Segure e solte para pular. Entregue cartas em três paradas e escolha entre o abrigo próximo e o selo distante." },
+      "vi": {"title": "Thư từ mây", "description": "Giữ, sau đó thả để nhảy. Mang thư trên gió, tìm chỗ trú ẩn hay thu thập tem xa xôi trong một chuyến đi ba điểm."},
+      "tr": {"title": "Bulut mektupları", "description": "Tutun, sonra atlama için bırakın. Rüzgarda mektup taşıyın, sığınak edin veya üç durakta yapılan bir gezide uzak pullar toplayın."},
+      "id": {"title": "Surat dari Awan", "description": "Pegang, lalu lepaskan untuk melompat. Bawa surat di angin, mengambil tempat berlindung atau mengumpulkan stamp jauh di tiga-stop tur."},
+      "zh-TW": {"title": "雲間來信", "description": "按住蓄力，鬆手跳向花心。和小夏借風送信，選近雲避風或去遠島蓋戳，挑戰三站郵路巡迴賽。"},
+      "ru": {"title": "Письма с облаков", "description": "Удерживайте, затем отпустите, чтобы прыгать. Переносить письма на ветру, взять убежище или собирать далекие марки в трех остановках туре."},
+      "it": {"title": "Posta dalle nuvole", "description": "Tenere premuto, quindi rilasciare per saltare. Porta lettere al vento, prendi riparo o raccogli francobolli lontani in un tour a tre fermate."}
     }
   },
   {
@@ -548,7 +704,13 @@ window.GAME_LIST = [
       fr: { title: "Pause au bureau", description: "Maintenez pour flâner, relâchez au rouge. Enchaînez les esquives et les défis du jour." },
       de: { title: "Büro-Auszeit", description: "Halten zum Faulenzen, bei Rot loslassen. Meistere kleine Aufgaben und das Tagesziel." },
       es: { title: "Escapada de oficina", description: "Mantén para descansar y suelta en rojo. Cumple tareas y encadena esquivas en el reto diario." },
-      'pt-BR': { title: "Folga no escritório", description: "Segure para enrolar e solte no vermelho. Cumpra tarefas e encadeie esquivas no desafio diário." }
+      'pt-BR': { title: "Folga no escritório", description: "Segure para enrolar e solte no vermelho. Cumpra tarefas e encadeie esquivas no desafio diário." },
+      "vi": {"title": "Trốn việc văn phòng", "description": "Giữ cho tới khi mềm, thả khi đỏ. Thử làm việc văn phòng, tránh kiểm tra liên tục và đánh bại ngày."},
+      "tr": {"title": "Ofiste kaytarma", "description": "Gevşemeye kadar tut, kırmızıda bırak. Masa görevleri dene, sırayla kontrollerden kaç ve günlükleri geç."},
+      "id": {"title": "Santai di Kantor", "description": "Tahan untuk melepas, lepaskan pada merah. Cobalah tugas meja, menghindari cek berturut-turut dan mengalahkan harian."},
+      "zh-TW": {"title": "上班摸魚", "description": "按住摸魚，紅燈鬆手。換工位做小任務，連躲巡查，挑戰每日目標。"},
+      "ru": {"title": "Перерыв в офисе", "description": "Держите, пока не расслабитесь, отпустите на красном. Попробуйте стол задачи, уклоняться от проверок в ряд и победить ежедневно."},
+      "it": {"title": "Pausa in ufficio", "description": "Tenere per allentare, rilasciare sul rosso. Prova compiti da scrivania, schivare i controlli in fila e battere il quotidiano."}
     }
   },
   {
@@ -568,7 +730,13 @@ window.GAME_LIST = [
       fr: { title: "Neuf cases d’aventure", description: "Déchiffrez les paires dans la brume et emportez lampe et reliques sur cinq étages pour découvrir trois fins." },
       de: { title: "Neun-Felder-Abenteuer", description: "Deute die Zeichenpaare im Nebel. Nimm Licht und Relikte durch fünf Ebenen mit und finde drei Enden." },
       es: { title: "Aventura en nueve casillas", description: "Descifra las pistas por parejas y lleva luz y reliquias por cinco pisos para descubrir tres finales." },
-      'pt-BR': { title: "Aventura em nove casas", description: "Decifre as pistas em pares e leve luz e relíquias por cinco andares para descobrir três finais." }
+      'pt-BR': { title: "Aventura em nove casas", description: "Decifre as pistas em pares e leve luz e relíquias por cinco andares para descobrir três finais." },
+      "vi": {"title": "Phiêu lưu chín ô", "description": "Đọc những manh mối trong sương mù. Mang ánh sáng và di vật qua 5 tầng để tìm ra 3 kết thúc."},
+      "tr": {"title": "Dokuz kare", "description": "Sis içinde çift işaretleri oku. Işık ve kalıntıları beş kat boyunca taşıyın ve üç son bulunuz."},
+      "id": {"title": "Petualangan 9 Kotak", "description": "Baca petunjuk yang berpasangan di kabut. Bawa cahaya dan relik melalui lima lantai untuk menemukan tiga akhir."},
+      "zh-TW": {"title": "九宮格探險", "description": "讀懂成對的霧中線索，帶著燈火和遺物穿過五層秘境，尋找三種結局。"},
+      "ru": {"title": "Девять клеток", "description": "Читайте парные подсказки в тумане. Переносите свет и реликвии через пять этажей, чтобы найти три концовки."},
+      "it": {"title": "Avventura in 9 caselle", "description": "Leggere gli indizi accoppiati nella nebbia. Porta luce e reliquie attraverso cinque piani per trovare tre finali."}
     }
   },
   {
@@ -588,7 +756,13 @@ window.GAME_LIST = [
       fr: { title: "Fête des billes", description: "Visez et relâchez ! Brisez les perles grâce aux moulins et portails, tentez le défi du jour et revoyez vos enchaînements." },
       de: { title: "Murmelparty", description: "Zielen und loslassen! Nutze Räder und Tore, knacke Perlen, spiele die Tagesrunde und sieh dir deine Ketten noch mal an." },
       es: { title: "Fiesta de canicas", description: "Apunta y suelta. Rompe perlas con molinos y portales, prueba la mesa del día y revive tus cadenas." },
-      'pt-BR': { title: "Festa de bolinhas", description: "Mire e solte. Use moinhos e portais para quebrar pérolas, encare a mesa do dia e reveja as reações em cadeia." }
+      'pt-BR': { title: "Festa de bolinhas", description: "Mire e solte. Use moinhos e portais para quebrar pérolas, encare a mesa do dia e reveja as reações em cadeia." },
+      "vi": {"title": "Tiệc bi ve", "description": "Nhắm và thả. Nổi qua máy xoay và cổng, phá vỡ ngọc trai, đuổi theo điểm số hàng ngày và chơi lại chuỗi của bạn."},
+      "tr": {"title": "Bilye partisi", "description": "Nişan al ve bırak. Döngülerden ve kapıdan sıçra, incileri kır, günlük puanı kovala ve zincirlerinizi tekrar oyna."},
+      "id": {"title": "Pesta Kelereng", "description": "Aim dan lepaskan. Lompat melalui spinner dan gerbang, crack mutiara, mengejar skor harian dan bermain kembali rantai Anda."},
+      "zh-TW": {"title": "彈珠派對", "description": "拖曳瞄準，鬆手連發。借風輪和傳送門擊碎珍珠，衝刺每日盤，回看精彩連鎖。"},
+      "ru": {"title": "Праздник шариков", "description": "Нацелиться и отпустить. Отскочить через спиннеры и ворота, взлом жемчуга, погоня ежедневный счет и переиграть ваши цепи."},
+      "it": {"title": "Festa di biglie", "description": "Mirare e rilasciare. Rimbalza attraverso spinner e cancelli, crack perle, inseguire il punteggio giornaliero e rigiocare le catene."}
     }
   },
   {
@@ -608,7 +782,13 @@ window.GAME_LIST = [
       fr: { title: "Petite prairie", description: "Esquivez et combinez vos talents. Tenez trois minutes, suivez les grues en papier ou jouez sans fin." },
       de: { title: "Kleine Wiese", description: "Weiche aus und kombiniere Talente. Halte drei Minuten durch, jage Papierkraniche oder spiele endlos." },
       es: { title: "Mini pradera", description: "Esquiva y combina mejoras. Aguanta tres minutos, sigue a las grullas de papel o juega sin fin." },
-      'pt-BR': { title: "Mini campina", description: "Desvie e combine melhorias. Resista três minutos, siga as garças de papel ou jogue sem fim." }
+      'pt-BR': { title: "Mini campina", description: "Desvie e combine melhorias. Resista três minutos, siga as garças de papel ou jogue sem fim." },
+      "vi": {"title": "Cắt cỏ tí hon", "description": "Điên cuồng và nâng cấp. Tự sống sót trong 3 phút, đuổi theo sếu giấy trong chuyến đi hay thử Endless."},
+      "tr": {"title": "Mini çim biçme", "description": "Kaç ve çift yükseltmeler. Üç dakika hayatta kalın, turda kâğıt çuvalları kovalayın ya da Endless'ı deneyin."},
+      "id": {"title": "Potong Rumput Mini", "description": "Dodge dan pasangan upgrade. Tetap hidup selama 3 menit, mengejar burung kertas di tur atau mencoba Endless."},
+      "zh-TW": {"title": "迷你割草", "description": "飛葉繞身，撿綠晶配本領。選個夥伴守住三分鐘，或追紙鶴、轉風車，挑戰無盡草地。"},
+      "ru": {"title": "Мини-газон", "description": "Собирай зелёные кристаллы и выбирай умения. Найди напарника и продержись три минуты среди кружащихся листьев или испытай себя на бескрайнем лугу."},
+      "it": {"title": "Taglia il prato", "description": "Schivare e accoppiare gli aggiornamenti. Sopravvivi tre minuti, inseguisci le gru di carta in tour o prova Endless."}
     }
   },
   {
@@ -629,7 +809,13 @@ window.GAME_LIST = [
       fr: { title: "Faire 24", description: "Faites 24 avec quatre cartes. Entraînez-vous, relevez cinq défis par jour et revoyez vos erreurs." },
       de: { title: "Mach 24", description: "Bilde mit vier Karten 24. Übe nach Thema, löse täglich fünf Aufgaben und lerne aus Fehlern." },
       es: { title: "Haz 24", description: "Forma 24 con cuatro cartas. Practica por temas, supera cinco retos diarios y repasa tus errores." },
-      'pt-BR': { title: "Faça 24", description: "Faça 24 com quatro cartas. Treine por tema, resolva cinco desafios diários e reveja seus erros." }
+      'pt-BR': { title: "Faça 24", description: "Faça 24 com quatro cartas. Treine por tema, resolva cinco desafios diários e reveja seus erros." },
+      "vi": {"title": "Tính ra 24", "description": "Làm 24 với 4 lá bài. Học theo chủ đề, chạy qua 5 ván mỗi ngày và xem lại những lỗi lầm."},
+      "tr": {"title": "24’e ulaş", "description": "Dört kartla 24'e çıkar. Konulara göre eğitim al, günde beş el ile yarış ve hataları tekrarla."},
+      "id": {"title": "Hasilkan 24", "description": "Buat 24 dengan empat kartu. Latihan berdasarkan topik, balapan melalui lima tangan sehari dan melihat kesalahan."},
+      "zh-TW": {"title": "24 點", "description": "四張牌湊出 24。分層練習、每日五題，回看錯題找新解。"},
+      "ru": {"title": "Составь 24", "description": "Сделайте 24 с четырьмя картами. Тренируйтесь по темам, проигрывайте пять раз в день и повторяйте ошибки."},
+      "it": {"title": "Fai 24", "description": "Fai 24 con quattro carte. Allenati per argomento, gareggia con cinque mani al giorno e rivisita gli errori."}
     }
   },
   {
@@ -650,7 +836,13 @@ window.GAME_LIST = [
       fr: { title: "Vol de papier", description: "Filez dans le vent entre les étoiles. Évitez l’encre et gardez vos gommes." },
       de: { title: "Papierflug", description: "Flieg mit dem Wind durchs Sternentor. Weiche Tinte aus und spare Radierer." },
       es: { title: "Vuelo de papel", description: "Cruza portales de estrellas con el viento. Esquiva la tinta y reserva tus gomas." },
-      'pt-BR': { title: "Voo de papel", description: "Pegue o vento e passe pelos portais de estrelas. Desvie da tinta e poupe as borrachas." }
+      'pt-BR': { title: "Voo de papel", description: "Pegue o vento e passe pelos portais de estrelas. Desvie da tinta e poupe as borrachas." },
+      "vi": {"title": "Máy bay giấy", "description": "Đi theo gió qua các cổng sao, tránh mực và giữ lại những miếng dán."},
+      "tr": {"title": "Kâğıt uçak", "description": "Rüzgara bin, yıldız kapılarına bin, mürekkepten kaç ve silgilerini koru."},
+      "id": {"title": "Pesawat Kertas", "description": "Berlari dengan angin melalui gerbang bintang, menghindari tinta dan simpan penghapusmu."},
+      "zh-TW": {"title": "紙飛機", "description": "駕紙飛機借風穿星門，躲開彈幕，留好橡皮擦。"},
+      "ru": {"title": "Бумажный самолёт", "description": "Ездить на ветру через звездные ворота, додж чернил и сохранить ваши стержни."},
+      "it": {"title": "Aeroplano di carta", "description": "Cavalca il vento attraverso i cancelli stellari, schiva l'inchiostro e salva le tue gomme."}
     }
   },
   {
@@ -671,7 +863,13 @@ window.GAME_LIST = [
       fr: { title: "Limite verticale", description: "Récoltez des spécimens ou foncez dans les puits. Explorez 999 étages, en sprint ou sans fin." },
       de: { title: "Vertikales Limit", description: "Sammle Proben oder kürze durch Schächte ab. Erkunde 999 Ebenen, sprinte oder tauche endlos ab." },
       es: { title: "Límite vertical", description: "Recoge muestras o toma atajos por los pozos. Baja 999 pisos, corre contra el reloj o desciende sin fin." },
-      'pt-BR': { title: "Limite vertical", description: "Colete amostras ou corte caminho pelos poços. Desça 999 andares, corra contra o tempo ou siga sem fim." }
+      'pt-BR': { title: "Limite vertical", description: "Colete amostras ou corte caminho pelos poços. Desça 999 andares, corra contra o tempo ou siga sem fim." },
+      "vi": {"title": "Chinh phục độ cao", "description": "Lấy mẫu hoặc đi xuống các trục. Đánh bại 999 tầng, một cuộc đua hay một cuộc xuống dốc vô tận."},
+      "tr": {"title": "Dikey sınır", "description": "Örnekler topla ya da şaftlara doğru koş. 999 kat, bir sprint ya da sonsuz bir aşağıya doğru yürüyüş."},
+      "id": {"title": "Batas Ketinggian", "description": "Kumpulkan spesimen atau luncur ke bawah. Mengatasi 999 lantai, sprint atau turun tanpa akhir."},
+      "zh-TW": {"title": "垂直極限", "description": "踩準落點，收礦樣或衝進豎井，挑戰地心 999 層、限時賽與無盡下潛。"},
+      "ru": {"title": "Предел высоты", "description": "Собирать образцы или штрих вниз шахты. Перейдите 999 этажей, пробежите спринт или бесконечное спусковое колесо."},
+      "it": {"title": "Limite verticale", "description": "Raccogliere esemplari o dash giù alberi. Affronta 999 piani, uno sprint o una discesa infinita."}
     }
   },
   {
@@ -691,7 +889,13 @@ window.GAME_LIST = [
       fr: { title: "Serpent de papier", description: "Mangez des pommes et faites grandir un serpent au crayon sur du papier quadrillé." },
       de: { title: "Papierschlange", description: "Iss kleine Äpfel und lass eine Bleistiftschlange auf kariertem Papier wachsen." },
       es: { title: "Serpiente de papel", description: "Come manzanas y haz crecer una serpiente a lápiz en papel cuadriculado." },
-      'pt-BR': { title: "Cobrinha de papel", description: "Coma maçãs e faça uma cobrinha a lápis crescer no papel quadriculado." }
+      'pt-BR': { title: "Cobrinha de papel", description: "Coma maçãs e faça uma cobrinha a lápis crescer no papel quadriculado." },
+      "vi": {"title": "Rắn săn mồi", "description": "Ăn táo và nuôi một con rắn vẽ bằng bút chì trên giấy."},
+      "tr": {"title": "Kâğıt yılan", "description": "Küçük elma yiyor ve kağıt üzerinde kalemle çizilen bir yılan yetiştiriyor."},
+      "id": {"title": "Ular Kertas", "description": "Makan apel kecil dan tumbuh ular yang digambar dengan pensil di kertas grafik."},
+      "zh-TW": {"title": "紙上貪吃蛇", "description": "在方格紙上吃掉小蘋果，和鉛筆畫的小蛇一起慢慢長大。"},
+      "ru": {"title": "Бумажная змейка", "description": "Ешь маленькие яблоки и вырастить карандашом нарисованную змею на бумаге графики."},
+      "it": {"title": "Serpente di carta", "description": "Mangia mele piccole e coltiva un serpente disegnato a matita su carta da disegno."}
     }
   },
   {
@@ -711,7 +915,13 @@ window.GAME_LIST = [
       fr: { title: "Gomoku", description: "Posez vos pierres sur le papier et défiez trois niveaux d’IA." },
       de: { title: "Gomoku", description: "Setze Steine aufs Papier und spiele gegen drei KI-Stufen." },
       es: { title: "Gomoku", description: "Coloca piedras sobre papel y reta a tres niveles de IA." },
-      'pt-BR': { title: "Gomoku", description: "Coloque pedras no papel e desafie três níveis de IA." }
+      'pt-BR': { title: "Gomoku", description: "Coloque pedras no papel e desafie três níveis de IA." },
+      "vi": {"title": "Cờ ca rô", "description": "Đặt một viên đá lên giấy và thách thức AI ở ba cấp độ."},
+      "tr": {"title": "Beş taş diz", "description": "Kağıda bir taş koyun ve yapay zekanın üç seviyesine meydan okuyun."},
+      "id": {"title": "Lima Berjajar", "description": "Letakkan batu di kertas dan tantangan tiga tingkat AI."},
+      "zh-TW": {"title": "五子棋", "description": "在紙上落一顆棋子，和三檔 AI 慢慢過招。"},
+      "ru": {"title": "Пять в ряд", "description": "Поместите камень на бумаге и вызов три уровня AI."},
+      "it": {"title": "Cinque in fila", "description": "Posizionare una pietra su carta e sfidare tre livelli di IA."}
     }
   },
   {
@@ -732,7 +942,13 @@ window.GAME_LIST = [
       fr: { title: "Tour de papier", description: "Empilez sur le trait vert ou échangez une tranche contre un ticket. Réalisez neuf plans." },
       de: { title: "Papierturm", description: "Triff die grüne Linie oder tausche ein Stück gegen ein Ticket. Baue nach neun Plänen." },
       es: { title: "Torre de papel", description: "Apila en la línea verde o cambia un trozo por un billete. Completa nueve planos." },
-      'pt-BR': { title: "Torre de papel", description: "Empilhe na linha verde ou troque uma fatia por um bilhete. Complete nove plantas." }
+      'pt-BR': { title: "Torre de papel", description: "Empilhe na linha verde ou troque uma fatia por um bilhete. Complete nove plantas." },
+      "vi": {"title": "Xếp chồng", "description": "Đổi màu xanh hoặc đổi miếng bánh cho vé. Xây 9 tháp hay chơi vô tận."},
+      "tr": {"title": "Üst üste", "description": "Yeşil üzerinde yığılın ya da bir parçayı biletle değiştirin. Dokuz kule inşa et veya sonsuza kadar oyna."},
+      "id": {"title": "Tumpuk Tinggi", "description": "Tumpukan di hijau atau tukarkan potongan untuk tiket. Bangun sembilan menara atau bermain tanpa henti."},
+      "zh-TW": {"title": "疊疊高", "description": "點準綠線疊高樓，切邊換金票，巧用膠帶完成九張藍圖。"},
+      "ru": {"title": "Башня из блоков", "description": "Сток на зеленый или торговать кусок на билет. Построить девять башен или играть бесконечно."},
+      "it": {"title": "Pila di blocchi", "description": "Stack sul verde o scambiare una fetta per un biglietto. Costruisci nove torri o gioca senza fine."}
     }
   },
   {
@@ -753,7 +969,13 @@ window.GAME_LIST = [
       fr: { title: "Un lancer", description: "Avec le chat, choisissez où lancer, dosez la tension et complétez votre carnet sur quatre plans d’eau." },
       de: { title: "Ein Wurf", description: "Wähle mit der Katze eine Stelle, halte die Schnur auf Spannung und fülle dein Fischbuch an vier Gewässern." },
       es: { title: "Un lance", description: "Elige dónde lanzar con el gato, regula la tensión y llena tu diario en un torneo por cuatro aguas." },
-      'pt-BR': { title: "Uma fisgada", description: "Escolha onde lançar com o gato, controle a linha e complete seu diário em quatro locais de pesca." }
+      'pt-BR': { title: "Uma fisgada", description: "Escolha onde lançar com o gato, controle a linha e complete seu diário em quatro locais de pesca." },
+      "vi": {"title": "Câu cá một chạm", "description": "Chọn một chỗ với con mèo, chơi dây và lấp đầy nhật ký của bạn trong một chuyến đi đánh cá bốn nước."},
+      "tr": {"title": "Tek dokunuşla balık", "description": "Kedi ile bir yer seçin, çizgiyi oynayın ve dört su balıkçılık gezisinde günlüklerinizi doldurun."},
+      "id": {"title": "Sekali Pancing", "description": "Pilih tempat dengan kucing, mainkan garis dan isi jurnal Anda pada tur memancing empat air."},
+      "zh-TW": {"title": "一鍵釣魚", "description": "和草帽貓選點拋竿，收放魚線借力追魚，集齊圖鑑，挑戰四水巡迴賽。"},
+      "ru": {"title": "Рыбалка в одно касание", "description": "Выберите место с котом, играйте в линию и заполните свой журнал на рыбалке в четырех водах."},
+      "it": {"title": "Pesca in un tocco", "description": "Scegli un posto con il gatto, gioca la linea e riempi il tuo diario in un tour di pesca a quattro acque."}
     }
   },
   {
@@ -774,7 +996,13 @@ window.GAME_LIST = [
       fr: { title: "As du créneau", description: "Travaillez virages, marche arrière et créneaux. Choisissez un trajet de livraison et revoyez votre parcours pour battre votre record." },
       de: { title: "Parkprofi", description: "Übe Kurven, Rückwärtsfahren und Einparken. Wähle eine Lieferroute und sieh dir deine Fahrt an, um deinen Rekord zu knacken." },
       es: { title: "As del aparcamiento", description: "Practica giros, marcha atrás y aparcamiento en paralelo. Elige una ruta de reparto y repasa tu recorrido para batir tu récord." },
-      'pt-BR': { title: "Ás do volante", description: "Pratique curvas, ré e baliza. Escolha uma rota de entrega e reveja o percurso para superar seu recorde." }
+      'pt-BR': { title: "Ás do volante", description: "Pratique curvas, ré e baliza. Escolha uma rota de entrega e reveja o percurso para superar seu recorde." },
+      "vi": {"title": "Cao thủ đỗ xe", "description": "Luyện tập quay, lùi và đỗ song song. Chọn một tuyến đường vận chuyển và chơi lại để đánh bại những người tốt nhất."},
+      "tr": {"title": "Park ustası", "description": "Dönme, arkaya dönme ve paralel park uygulaması. Teslimat rotasını seç ve en iyisini yakalamak için sürüşünü tekrarla."},
+      "id": {"title": "Jago Parkir", "description": "Latihan putaran, memutar dan parkir paralel. Pilih rute pengiriman dan ulang drive Anda untuk mengalahkan yang terbaik Anda."},
+      "zh-TW": {"title": "我是老司機", "description": "握好方向盤，練轉彎、倒車和側方停車，再選條配送路線，回看車轍挑戰個人最佳。"},
+      "ru": {"title": "Мастер парковки", "description": "Практика поворотов, заднего хода и параллельной парковки. Выберите маршрут доставки и повторить ваш диск, чтобы победить свои лучшие."},
+      "it": {"title": "Asso del parcheggio", "description": "Esercitati con le curve, la retromarcia e il parcheggio parallelo. Scegli un percorso di consegna e rigioca il tuo drive per battere il tuo miglior tempo."}
     }
   },
   {
@@ -795,7 +1023,13 @@ window.GAME_LIST = [
       fr: { title: "Un seul chemin", description: "Reliez les maisons d’un trait. Clés, ponts, livraisons et défi du jour vous attendent dans 36 villages." },
       de: { title: "Ein Weg", description: "Verbinde alle Häuser in einem Zug. Entdecke Schlüssel, Brücken, Paketwege und das Tagesrätsel in 36 Dörfern." },
       es: { title: "Un solo camino", description: "Une las casas de un trazo. Busca llaves y cruza puentes en 36 aldeas, con entregas y un reto diario." },
-      'pt-BR': { title: "Um só caminho", description: "Ligue as casas com um só traço. Ache chaves e cruze pontes em 36 vilas, com entregas e um desafio diário." }
+      'pt-BR': { title: "Um só caminho", description: "Ligue as casas com um só traço. Ache chaves e cruze pontes em 36 vilas, com entregas e um desafio diário." },
+      "vi": {"title": "Vẽ đường một nét", "description": "Kết nối mọi nhà trong một cú đấm. Tìm chìa khóa, vượt cầu và giải quyết 36 ngôi làng, đường đi và một câu đố hàng ngày."},
+      "tr": {"title": "Tek çizgide yol", "description": "Her evi tek bir vuruşla bağla. Anahtarları bul, köprüleri geç ve 36 köy, paket rotaları ve günlük bir puzzle ile başa çık."},
+      "id": {"title": "Jalan Satu Garis", "description": "Koneksikan setiap rumah dengan satu pukulan. Cari kunci, menyeberangi jembatan dan mengatasi 36 desa, rute paket dan teka-teki sehari-hari."},
+      "zh-TW": {"title": "一筆修路", "description": "一筆串起家家戶戶，取鑰匙、過木橋。挑戰 36 座村莊、加送路線和每日題。"},
+      "ru": {"title": "Дорога одной линией", "description": "Подключите каждый дом одним движением. Найдите ключи, пересечь мосты и решить 36 деревень, маршруты посылки и ежедневные головоломки."},
+      "it": {"title": "Strada in un tratto", "description": "Collega ogni casa in un colpo solo. Trova le chiavi, attraversa ponti e affronta 36 villaggi, percorsi di pacchi e un puzzle giornaliero."}
     }
   },
   {
@@ -816,7 +1050,13 @@ window.GAME_LIST = [
       fr: { title: "Neuf petits pas", description: "Choisissez votre guide, sauvez les créatures avec la rosée et bâtissez votre camp. Cinq grilles, trois fins." },
       de: { title: "Neun kleine Schritte", description: "Wähle deine Figur, rette Wesen mit Tau und baue dein Lager aus. Fünf Waldkarten führen zu drei Enden." },
       es: { title: "Nueve pequeños pasos", description: "Elige viajero, rescata criaturas con rocío y mejora el campamento. Cinco tableros y tres finales." },
-      'pt-BR': { title: "Nove pequenos passos", description: "Escolha seu viajante, salve criaturas com orvalho e amplie o acampamento. Cinco tabuleiros e três finais." }
+      'pt-BR': { title: "Nove pequenos passos", description: "Escolha seu viajante, salve criaturas com orvalho e amplie o acampamento. Cinco tabuleiros e três finais." },
+      "vi": {"title": "Chín bước nhỏ", "description": "Chọn một người du lịch, cứu sinh vật với sương mù và xây trại trên năm mạng lưới nhánh với ba kết thúc."},
+      "tr": {"title": "Dokuz küçük adım", "description": "Bir yolcu seç, dumanla yaratıkları kurtar ve üç sonlu beş dallı çizgi üzerinde kamp kur."},
+      "id": {"title": "Sembilan Langkah", "description": "Pilih seorang penjelajah, penyelamatan makhluk dengan debu dan membangun kamp di lima grid bercabang dengan tiga akhir."},
+      "zh-TW": {"title": "九宮格探險", "description": "選旅伴走五層九宮格，採露解救生靈，建營地、走岔路，探尋三種結局。"},
+      "ru": {"title": "Девять шагов", "description": "Выберите путешественника, спасайте существа росой и постройте лагерь на пяти разветвленных сетях с тремя концовками."},
+      "it": {"title": "Nove passi", "description": "Scegli un viaggiatore, salva le creature con la rugiada e costruisci un campo su cinque griglie ramificate con tre finali."}
     }
   },
   {
@@ -837,7 +1077,13 @@ window.GAME_LIST = [
       fr: { title: "Le tri des colis", description: "Triez les colis, tamponnez les relais et enchaînez les livraisons sur la tournée du jour." },
       de: { title: "Paketpost", description: "Sortiere Pakete, stemple Weiterleitungen ab und liefere auf der täglichen Tour in der richtigen Reihenfolge." },
       es: { title: "Club de paquetes", description: "Clasifica paquetes y sella las escalas. Prueba la ruta diaria o gana estrellas para ascender." },
-      'pt-BR': { title: "Clube das encomendas", description: "Separe os pacotes e carimbe as escalas. Encare a rota diária ou ganhe estrelas para subir de cargo." }
+      'pt-BR': { title: "Clube das encomendas", description: "Separe os pacotes e carimbe as escalas. Encare a rota diária ou ganhe estrelas para subir de cargo." },
+      "vi": {"title": "Trạm chia bưu kiện", "description": "Xếp hàng, chuyển tiền và nhận tiền thưởng. Thử đường đi hàng ngày hoặc kiếm được sao trong các chuyến đi."},
+      "tr": {"title": "Paket ayırma", "description": "Paketleri düzenle, pul transferleri ve banka bonusları. Günlük rotayı deneyin veya kariyer değişimlerinde yıldızlar kazanın."},
+      "id": {"title": "Pilah Paket", "description": "Mengurutkan paket, transfer stamp dan bonus bank. Cobalah rute harian atau mendapatkan bintang dalam shift karier."},
+      "zh-TW": {"title": "快遞分揀局", "description": "認面單、蓋中轉章，按順序連投包裹。挑戰每日班，集滿星章晉升金牌局長。"},
+      "ru": {"title": "Сортировка посылок", "description": "Сортировка посылок, переводы марок и банковские бонусы. Попробуйте ежедневный маршрут или заработать звезды в карьере смены."},
+      "it": {"title": "Smista i pacchi", "description": "Ordina i pacchi, i trasferimenti di francobolli e i bonus di striscia bancaria. Prova il percorso giornaliero o guadagna stelle nei turni di carriera."}
     }
   },
   {
@@ -858,7 +1104,13 @@ window.GAME_LIST = [
       fr: { title: "À contre-sens", description: "Flèches et couleurs, à suivre ou à inverser. Mémorisez les cartes et doublez deux séries." },
       de: { title: "Genau andersherum", description: "Pfeile und Farben nachmachen oder umkehren. Merke dir die Karten und verdopple zwei Runden." },
       es: { title: "Al revés", description: "Copia o invierte flechas y colores. Recuerda las cartas y elige dos series para duplicar puntos." },
-      'pt-BR': { title: "Ao contrário", description: "Siga ou inverta setas e cores. Lembre as cartas e escolha duas séries para dobrar os pontos." }
+      'pt-BR': { title: "Ao contrário", description: "Siga ou inverta setas e cores. Lembre as cartas e escolha duas séries para dobrar os pontos." },
+      "vi": {"title": "Làm ngược lại", "description": "Trộn hoặc lật mũi tên và màu sắc. Nhớ những lá bài ẩn và chọn hai bộ để tăng đôi."},
+      "tr": {"title": "Tersini yap", "description": "Ok ve renkleri eşle veya tersine çevir. Gizli kartları hatırla ve çifte çıkarmak için iki set seç."},
+      "id": {"title": "Lakukan Sebaliknya", "description": "Sesuai atau flip panah dan warna. Ingat kartu tersembunyi dan pilih dua set untuk melipatgandakan."},
+      "zh-TW": {"title": "反著來", "description": "箭頭和顏色，照著選還是反著選？記住藏起的牌，挑兩組衝雙倍。"},
+      "ru": {"title": "Всё наоборот", "description": "Матч или перевернуть стрелки и цвета. Запомните скрытые карты и выбрать два комплекта, чтобы удвоить."},
+      "it": {"title": "Fai il contrario", "description": "Abbina o capovolgi frecce e colori. Ricorda le carte nascoste e scegli due set per raddoppiare."}
     }
   },
   {
@@ -878,7 +1130,13 @@ window.GAME_LIST = [
       fr: { title: "Tri aquarelle", description: "Versez entre les flacons et réunissez les mêmes couleurs dans 24 petits puzzles." },
       de: { title: "Wasserfarben", description: "Gieße zwischen kleinen Fläschchen und sammle gleiche Farben in 24 entspannten Rätseln." },
       es: { title: "Ordena colores", description: "Vierte entre frascos y reúne los mismos colores en 24 tranquilos rompecabezas." },
-      'pt-BR': { title: "Separe as cores", description: "Despeje entre frascos e reúna as mesmas cores em 24 quebra-cabeças tranquilos." }
+      'pt-BR': { title: "Separe as cores", description: "Despeje entre frascos e reúna as mesmas cores em 24 quebra-cabeças tranquilos." },
+      "vi": {"title": "Phân loại màu nước", "description": "Đổ vào giữa những chai thủy tinh nhỏ và mang những màu tương đồng đến với nhau qua 24 câu đố nhẹ nhàng."},
+      "tr": {"title": "Suluboya ayırma", "description": "Küçük cam şişeler arasına dökün ve 24 nazik puzzle ile renkleri bir araya getirin."},
+      "id": {"title": "Pilah Cat Air", "description": "Tuangkan di antara botol kaca kecil dan bawa warna yang cocok bersama-sama melalui 24 teka-teki lembut."},
+      "zh-TW": {"title": "水彩分類", "description": "在玻璃瓶之間輕輕倒水，把同色歸到一起，整理一小頁溫柔的顏色。"},
+      "ru": {"title": "Сортировка красок", "description": "Залейте между маленькими стеклянными бутылками и принести соответствующие цвета вместе через 24 нежные головоломки."},
+      "it": {"title": "Ordina i colori", "description": "Versare tra piccole bottiglie di vetro e portare i colori corrispondenti insieme attraverso 24 delicati puzzle."}
     }
   },
   {
@@ -898,7 +1156,13 @@ window.GAME_LIST = [
       fr: { title: "Démineur au crayon", description: "Suivez les chiffres et dessinez des drapeaux sur une page de démineur." },
       de: { title: "Bleistift-Minen", description: "Lies die Zahlen und zeichne kleine Flaggen auf dein Minenfeld aus Papier." },
       es: { title: "Minas a lápiz", description: "Sigue los números y dibuja banderitas para despejar un campo de minas de papel." },
-      'pt-BR': { title: "Minas a lápis", description: "Siga os números e desenhe bandeirinhas para desvendar um campo minado de papel." }
+      'pt-BR': { title: "Minas a lápis", description: "Siga os números e desenhe bandeirinhas para desvendar um campo minado de papel." },
+      "vi": {"title": "Dò mìn bút chì", "description": "Theo số, vẽ cờ nhỏ, và dọn sạch bãi mìn trên giấy vuông."},
+      "tr": {"title": "Kalemle mayın tarama", "description": "Sayıları takip et, küçük bayraklar çizin ve kare kağıt üzerinde mayın tarlasını temizleyin."},
+      "id": {"title": "Penyapu Ranjau", "description": "Ikuti angka, sketsa bendera kecil, dan bersihkan lapangan ranjau pada kertas persegi."},
+      "zh-TW": {"title": "鉛筆掃雷", "description": "在方格紙上讀懂數字、畫下小旗，慢慢解開一頁掃雷。"},
+      "ru": {"title": "Сапёр на бумаге", "description": "Следуйте номерам, нарисуйте маленькие флажки и очистите минное поле на квадратной бумаге."},
+      "it": {"title": "Campo minato", "description": "Segui i numeri, disegna bandierine e libera un campo minato su carta quadrata."}
     }
   },
   {
@@ -919,7 +1183,13 @@ window.GAME_LIST = [
       fr: { title: "Poste au lance-pierre", description: "Jouez avec le vent et les rebonds pour livrer 24 étapes aux boîtes mobiles." },
       de: { title: "Schleuderpost", description: "Mit Wind, Sprüngen und Schaltern an 24 Stationen zustellen." },
       es: { title: "Correo con tirachinas", description: "Usa el viento, los rebotes y los botones para entregar en 24 paradas." },
-      'pt-BR': { title: "Correio de estilingue", description: "Use o vento, os saltos e os botões para fazer entregas em 24 paradas." }
+      'pt-BR': { title: "Correio de estilingue", description: "Use o vento, os saltos e os botões para fazer entregas em 24 paradas." },
+      "vi": {"title": "Bưu điện ná cao su", "description": "Đi qua dòng khí, dây chuyền và bắt được hộp thư di chuyển qua 24 trạm."},
+      "tr": {"title": "Sapan postası", "description": "Hava akımlarına, zincirli anahtarlara bin ve 24 durakta hareket eden posta kutularını yakala."},
+      "id": {"title": "Pos Ketapel", "description": "Berjalan di udara, rantai switch dan menangkap kotak surat bergerak di 24 stasiun."},
+      "zh-TW": {"title": "彈弓快遞", "description": "借風反彈、連開閘門，趕上會移動的郵箱，沿途收集 24 枚羽印。"},
+      "ru": {"title": "Почта из рогатки", "description": "Езжайте по воздушным течениям, переключателям цепей и ловите движущиеся почтовые ящики на 24 остановках."},
+      "it": {"title": "Posta a fionda", "description": "Cavalca correnti d'aria, interruttori a catena e cattura cassette postali in movimento in 24 fermate."}
     }
   },
   {
@@ -939,7 +1209,13 @@ window.GAME_LIST = [
       fr: { title: "Chats à fusionner", description: "Lâchez des chats, fusionnez les paires et enchaînez les points dans un carton douillet." },
       de: { title: "Katzen vereinen", description: "Lass kleine Katzen fallen, vereine gleiche Paare und sammle Kettenpunkte in einem gemütlichen Karton." },
       es: { title: "Fusiona gatitos", description: "Deja caer gatitos, une parejas iguales y encadena puntos en una acogedora caja de cartón." },
-      'pt-BR': { title: "Junte os gatinhos", description: "Solte gatinhos, junte pares iguais e faça sequências de pontos em uma caixa aconchegante." }
+      'pt-BR': { title: "Junte os gatinhos", description: "Solte gatinhos, junte pares iguais e faça sequências de pontos em uma caixa aconchegante." },
+      "vi": {"title": "Ghép mèo con", "description": "Thả mèo con vào thùng giấy. Hai bé giống nhau chạm vào nhau sẽ lớn lên. Thử tạo một chuỗi ghép thật dài nhé!"},
+      "tr": {"title": "Kedileri birleştir", "description": "Yavru kedileri kutuya bırak. Aynı kediler birbirine değince büyür. Bakalım kaçını peş peşe birleştireceksin!"},
+      "id": {"title": "Gabung Kucing", "description": "Jatuhkan anak kucing ke dalam kardus. Dua kucing yang sama akan menyatu dan tumbuh besar. Coba buat rangkaian terpanjang!"},
+      "zh-TW": {"title": "合成小貓", "description": "投下小貓，碰一碰長大；擠擠碰碰連鎖合成，裝滿一紙箱的快樂。"},
+      "ru": {"title": "Слияние котят", "description": "Опускай котят в коробку. Когда два одинаковых котёнка встретятся, они станут одним большим. Попробуй собрать целую цепочку!"},
+      "it": {"title": "Unisci i gattini", "description": "Lascia cadere i gattini nella scatola. Quando due micetti uguali si toccano, si uniscono e crescono. Quanti ne riesci a unire di fila?"}
     }
   },
   {
@@ -960,7 +1236,13 @@ window.GAME_LIST = [
       fr: { title: "Chercheur d’or", description: "Lancez le crochet et accélérez dans le vert. Explorez six mines classiques ou cherchez dix objets dans quatre strates." },
       de: { title: "Goldgräber", description: "Wirf den Haken aus und gib im grünen Bereich Schub. Spiele sechs klassische Minen oder sammle zehn Fundstücke in vier Schichten." },
       es: { title: "Minero de oro", description: "Lanza el gancho y acelera en verde. Vuelve a seis minas clásicas o busca diez objetos en cuatro estratos." },
-      'pt-BR': { title: "Garimpeiro", description: "Lance o gancho e acelere no verde. Volte às seis minas clássicas ou busque dez itens em quatro camadas." }
+      'pt-BR': { title: "Garimpeiro", description: "Lance o gancho e acelere no verde. Volte às seis minas clássicas ou busque dez itens em quatro camadas." },
+      "vi": {"title": "Thợ đào vàng", "description": "Thời gian của móc và tăng tốc ở xanh. Tìm lại sáu mỏ cổ điển hoặc tìm mười đồ sưu tầm trên bốn tầng."},
+      "tr": {"title": "Altın madencisi", "description": "Kancayı ve yeşil hızlandırıcıyı tak. Altı klasik madenleri tekrar ziyaret edin veya dört katman boyunca on koleksiyoncu bul."},
+      "id": {"title": "Penambang Emas", "description": "Waktu kait dan dorongan di hijau. Revisit enam tambang klasik atau menemukan sepuluh koleksi di empat lapisan."},
+      "zh-TW": {"title": "黃金礦工", "description": "看準擺向出鉤，踩準綠區提速。重溫經典六關，或去四層礦脈裡尋齊十種藏品。"},
+      "ru": {"title": "Золотоискатель", "description": "Время ваш крючок и увеличить в зеленом. Пересмотрите шесть классических шахт или найдите десять коллекционных предметов в четырех слоях."},
+      "it": {"title": "Cercatore d’oro", "description": "Tempo il tuo gancio e spinta in verde. Rivisita sei miniere classiche o trova dieci oggetti da collezione in quattro strati."}
     }
   },
   {
@@ -980,7 +1262,13 @@ window.GAME_LIST = [
       fr: { title: "Zuma de papier", description: "Visez avec une grenouille, alignez trois billes de même couleur et créez des chaînes dans six jardins de papier." },
       de: { title: "Papier-Zuma", description: "Ziele mit dem kleinen Frosch, verbinde drei gleichfarbige Kugeln und starte Kettenreaktionen in sechs Papiergärten." },
       es: { title: "Zuma de papel", description: "Apunta con una ranita, junta tres canicas del mismo color y crea cadenas en seis jardines de papel." },
-      'pt-BR': { title: "Zuma de papel", description: "Mire com um sapinho, junte três bolinhas da mesma cor e crie sequências em seis jardins de papel." }
+      'pt-BR': { title: "Zuma de papel", description: "Mire com um sapinho, junte três bolinhas da mesma cor e crie sequências em seis jardins de papel." },
+      "vi": {"title": "Bắn bi trên giấy", "description": "Nhắm một con ếch nhỏ, kết hợp ba viên bi màu và tạo ra chuỗi vui vẻ trên sáu khu vườn giấy."},
+      "tr": {"title": "Kâğıt bilyeler", "description": "Küçük bir kurbağayı hedefle, üç renkli mermiyi eşleştir ve altı kâğıt bahçede neşeli zincirler oluştur."},
+      "id": {"title": "Tembak Kelereng", "description": "Arahkan seekor katak kecil, cocokkan tiga marmer berwarna dan letakkan rantai bahagia di enam taman kertas."},
+      "zh-TW": {"title": "紙間祖瑪", "description": "轉動小青蛙，串起三顆同色彩珠，讓連鎖消除開滿紙上的小花園。"},
+      "ru": {"title": "Цепочка шариков", "description": "Нацелите маленькую лягушку, сопоставьте три красочных шарика и создайте радостные цепи в шести бумажных садах."},
+      "it": {"title": "Biglie di carta", "description": "Mira una piccola rana, abbinare tre marmi colorati e lanciare gioiose catene attraverso sei giardini di carta."}
     }
   },
   {
@@ -1000,7 +1288,13 @@ window.GAME_LIST = [
       fr: { title: "Solitaire Spider", description: "Rassemblez huit suites du Roi à l’As dans un jeu de cartes aux doux traits de crayon." },
       de: { title: "Spider-Solitär", description: "Sammle acht Folgen vom König bis zum Ass in einem ruhigen Kartenspiel mit Papiercharme." },
       es: { title: "Solitario Spider", description: "Reúne ocho secuencias del rey al as en un tranquilo juego de cartas dibujado a mano." },
-      'pt-BR': { title: "Paciência Spider", description: "Reúna oito sequências do rei ao ás em um tranquilo jogo de cartas com traços de lápis." }
+      'pt-BR': { title: "Paciência Spider", description: "Reúna oito sequências do rei ao ás em um tranquilo jogo de cartas com traços de lápis." },
+      "vi": {"title": "Bài nhện", "description": "Lấy tám lá bài giống nhau từ King đến Ace trong một trò chơi bài tĩnh lặng, vẽ tay."},
+      "tr": {"title": "Örümcek falı", "description": "Sessiz, el ile çizilen bir kart oyununda Kral'dan As'a kadar sekiz eşli kart toplayın."},
+      "id": {"title": "Solitair Laba-laba", "description": "Kumpulkan delapan kartu yang sama dari Raja sampai As dalam permainan kartu yang tenang dan ditarik tangan."},
+      "zh-TW": {"title": "蜘蛛紙牌", "description": "一張張理順紙牌，把八組同花色從 K 排到 A，享受一局安靜的經典紙牌。"},
+      "ru": {"title": "Пасьянс «Паук»", "description": "Соберите восемь мастей от короля до туза в этой тихой карточной игре, созданной вручную."},
+      "it": {"title": "Solitario Spider", "description": "Raccogli otto corse di colore dal re all'asso in un gioco di carte tranquillo disegnato a mano."}
     }
   },
   {
@@ -1020,7 +1314,13 @@ window.GAME_LIST = [
       fr: { title: "Coupe et bonbon", description: "Coupez les cordes, cueillez les étoiles et offrez un bonbon au lapin dans 12 petits puzzles." },
       de: { title: "Seil & Süßes", description: "Schneide Seile, sammle Sterne und schwinge ein Bonbon zum Häschen in 12 süßen Rätseln." },
       es: { title: "Corta y endulza", description: "Corta cuerdas, recoge estrellas y lleva un caramelo al conejito en 12 dulces puzles." },
-      'pt-BR': { title: "Corte e doce", description: "Corte cordas, recolha estrelas e leve uma bala ao coelhinho em 12 doces desafios." }
+      'pt-BR': { title: "Corte e doce", description: "Corte cordas, recolha estrelas e leve uma bala ao coelhinho em 12 doces desafios." },
+      "vi": {"title": "Cắt dây lấy kẹo", "description": "Cắt dây thừng, thu thập các ngôi sao và ném kẹo cho một con thỏ nhỏ qua 12 câu đố ngọt ngào."},
+      "tr": {"title": "İpi kes", "description": "İpleri kesin, yıldızları toplayın ve 12 tatlı puzzle ile küçük bir tavşana şekerleme atlayın."},
+      "id": {"title": "Gunting Tali", "description": "Snipping tali, mengumpulkan bintang dan swing permen ke kelinci kecil melalui 12 teka-teki manis."},
+      "zh-TW": {"title": "割繩子", "description": "劃斷繩子，收集星星，讓糖果蕩進小兔子的嘴裡。翻開 12 頁甜甜的小冒險。"},
+      "ru": {"title": "Перережь верёвку", "description": "Снимать веревочки, собирать звезды и качать конфеты на маленький кролик через 12 сладких головоломок."},
+      "it": {"title": "Taglia la corda", "description": "Tagliare le corde, raccogliere stelle e oscillare una caramella a un piccolo coniglietto attraverso 12 puzzle dolci."}
     }
   },
   {
@@ -1040,7 +1340,13 @@ window.GAME_LIST = [
       fr: { title: "Crochet de papier", description: "Accrochez, balancez-vous et envolez-vous dans 12 aventures de papier à la recherche des étoiles." },
       de: { title: "Papierhaken", description: "Halten, einhaken, losfliegen. Schwinge durch 12 kleine Papierabenteuer und sammle Sternenlicht." },
       es: { title: "Gancho de papel", description: "Mantén para enganchar y suelta para volar. Recorre 12 aventuras de papel y recoge estrellas." },
-      'pt-BR': { title: "Gancho de papel", description: "Segure para prender e solte para voar. Atravesse 12 aventuras de papel e colete estrelas." }
+      'pt-BR': { title: "Gancho de papel", description: "Segure para prender e solte para voar. Atravesse 12 aventuras de papel e colete estrelas." },
+      "vi": {"title": "Móc bay", "description": "Giữ để móc, thả để bay. Đẩy một con vật nhỏ qua 12 cuộc phiêu lưu giấy và thu thập ánh sáng sao."},
+      "tr": {"title": "Uçan kanca", "description": "Kancayı tut, uçmak için bırak. Küçük bir çubuk figürünü 12 kâğıt macerasından geçir ve yıldız ışığı topla."},
+      "id": {"title": "Kait Terbang", "description": "Pegang untuk kait, lepaskan untuk terbang. Berputar dengan tongkat kecil melalui 12 petualangan kertas dan mengumpulkan cahaya bintang."},
+      "zh-TW": {"title": "紙間飛鉤", "description": "按住掛鉤，鬆手飛躍。帶著一條小圍巾，在十二頁紙間冒險裡收集星光。"},
+      "ru": {"title": "Летучий крюк", "description": "Держите, чтобы крюк, отпустить, чтобы летать. Скаттер небольшой фигуры палки через 12 бумажных приключений и собирать звездный свет."},
+      "it": {"title": "Gancio volante", "description": "Tenere premuto per agganciare, rilasciare per volare. Oscillare una piccola figura di bastone attraverso 12 avventure di carta e raccogliere la luce delle stelle."}
     }
   },
   {
@@ -1061,7 +1367,13 @@ window.GAME_LIST = [
       fr: { title: "Mini-golf de papier", description: "Tirez, relâchez et parcourez neuf trous de papier. Franchissez pentes, sable et mécanismes en un minimum de coups." },
       de: { title: "Papier-Minigolf", description: "Ziehen, loslassen und neun Papierbahnen meistern. Überwinde Hänge, Sand und kleine Mechanismen mit wenigen Schlägen." },
       es: { title: "Minigolf de papel", description: "Tira, suelta y recorre nueve hoyos de papel. Supera pendientes, arena y mecanismos con el mínimo de golpes." },
-      'pt-BR': { title: "Minigolfe de papel", description: "Puxe, solte e percorra nove buracos de papel. Supere ladeiras, areia e mecanismos com o mínimo de tacadas." }
+      'pt-BR': { title: "Minigolfe de papel", description: "Puxe, solte e percorra nove buracos de papel. Supere ladeiras, areia e mecanismos com o mínimo de tacadas." },
+      "vi": {"title": "Gôn mini trên giấy", "description": "Kéo lại, thả ra và lăn qua 9 lỗ giấy. Hãy làm chủ các sườn dốc, cát và các cơ cấu nhỏ trong ít cú đánh nhất có thể."},
+      "tr": {"title": "Kâğıt mini golf", "description": "Geri çek, bırak ve dokuz kağıt deliğine doğru sallanır. Yaylaları, kumları ve küçük mekanizmaları mümkün olduğunca az hareketle kontrol et."},
+      "id": {"title": "Golf Mini Kertas", "description": "Tarik kembali, lepaskan dan berputar di sembilan lubang kertas. Menguasai lereng, pasir dan mekanisme kecil dalam sejumlah stroke yang mungkin."},
+      "zh-TW": {"title": "紙上高爾夫", "description": "輕輕拖曳，鬆手揮杆。越過斜坡、沙坑和紙上機關，用最少的杆數走完九洞小旅程。"},
+      "ru": {"title": "Бумажный мини-гольф", "description": "Оттяните назад, отпустите и покатитесь через девять бумажных отверстий. Обладает способностью управлять склонами, песком и мелкими механизмами за минимальное количество движений."},
+      "it": {"title": "Minigolf di carta", "description": "Tira indietro, rilascia e oscilla attraverso nove fori di carta. Domina le piste, la sabbia e i piccoli meccanismi con il minor numero di colpi possibile."}
     }
   },
   {
@@ -1081,7 +1393,13 @@ window.GAME_LIST = [
       fr: { title: "La traversée du poussin", description: "Évitez les voitures, attendez le train et montez sur des rondins. Encore un petit saut dans un monde dessiné au crayon." },
       de: { title: "Küken auf Wanderschaft", description: "Lücken im Verkehr finden, auf Züge warten und auf Baumstämmen treiben. Noch ein Hüpfer durch eine gezeichnete Welt." },
       es: { title: "El paseo del pollito", description: "Busca huecos entre coches, espera al tren y viaja en troncos. Un saltito más por un mundo dibujado a mano." },
-      'pt-BR': { title: "A travessia do pintinho", description: "Ache brechas no trânsito, espere o trem e pegue carona em troncos. Mais um pulinho num mundo desenhado à mão." }
+      'pt-BR': { title: "A travessia do pintinho", description: "Ache brechas no trânsito, espere o trem e pegue carona em troncos. Mais um pulinho num mundo desenhado à mão." },
+      "vi": {"title": "Gà con qua đường", "description": "Tìm một chỗ trống trong giao thông, đợi tàu, và lái xe trên những cây gỗ trôi dạt. Chỉ một lần nữa trong thế giới vẽ tay."},
+      "tr": {"title": "Civciv karşıya geçiyor", "description": "Trafikte boşluk bul, tren bekle ve sürüklenen ağaçlara bin. El çizimli bir dünyada bir dahaki sefere."},
+      "id": {"title": "Ayam Menyeberang", "description": "Cari celah di lalu lintas, tunggu kereta, dan naik pohon yang melayang. Hanya satu lagi hop di dunia yang digambar tangan."},
+      "zh-TW": {"title": "小雞過馬路", "description": "找準空隙穿過車流，等火車走遠，踩著漂木再往前一步。一次小小的手繪出走。"},
+      "ru": {"title": "Цыплёнок на дороге", "description": "Найти разрыв в движении, ждать поезда, и ездить дрейфующих журналов. Еще один прыжок в мир, нарисованный вручную."},
+      "it": {"title": "Pulcino in strada", "description": "Trova un vuoto nel traffico, aspetta il treno e guida i tronchi alla deriva. Solo un altro salto in un mondo disegnato a mano."}
     }
   },
   {
@@ -1102,7 +1420,13 @@ window.GAME_LIST = [
       fr: { title: "Bombes en forêt", description: "Faites fleurir les bourgeons et créez des ponts de nénuphars. Résolvez les énigmes de douze îles ou défiez les animaux de la forêt." },
       de: { title: "Waldbomber", description: "Lass mit Fruchtwellen Knospen blühen und Blattbrücken wachsen. Löse zwölf Inselrätsel oder tritt gegen die Waldtiere an." },
       es: { title: "Bombas del bosque", description: "Haz florecer capullos y crea puentes de hojas con las ondas de las frutas. Resuelve doce islas o reta a los animales del bosque." },
-      'pt-BR': { title: "Bombas na floresta", description: "Use ondas de frutas para abrir botões de flores e criar pontes de folhas. Resolva doze ilhas ou desafie a turma da floresta." }
+      'pt-BR': { title: "Bombas na floresta", description: "Use ondas de frutas para abrir botões de flores e criar pontes de folhas. Resolva doze ilhas ou desafie a turma da floresta." },
+      "vi": {"title": "Bom trong rừng", "description": "Trồng trái cây để thức tỉnh hoa và làm cây cầu hoa hồng. Giải quyết mười hai hòn đảo hoặc đối mặt với những người bạn rừng trong vòng thời gian."},
+      "tr": {"title": "Ormanda bombalar", "description": "Meyve ekin, tomurcukları uyandır ve lilya köprüleri yetiştir. On iki adayı çözün veya orman arkadaşlarıyla zamanlı turlarda yüzleşin."},
+      "id": {"title": "Bom di Hutan", "description": "Tanam buah untuk bangun knop dan tumbuh jembatan lily. Selesai dua belas pulau atau menghadapi teman hutan dalam putaran waktu."},
+      "zh-TW": {"title": "森林炸彈人", "description": "種下果實，讓波紋喚醒花苞、鋪出浮葉橋。解開十二座花島，或和森林夥伴來場限時對決。"},
+      "ru": {"title": "Бомбы в лесу", "description": "Растение фрукты, чтобы проснуться побеги и растут мосты лилии. Решить двенадцать островов или лицо лесные друзей в временны́х раундах."},
+      "it": {"title": "Bombe nel bosco", "description": "Pianta frutta per svegliare i germogli e far crescere i ponti di gigli. Risolvi dodici isole o affronta gli amici della foresta in round cronometrati."}
     }
   },
   {
@@ -1123,7 +1447,13 @@ window.GAME_LIST = [
       fr: { title: "Crêpes de minuit", description: "Deux plaques pour les commandes express et les duos. Gérez vos stocks et améliorez le stand en cinq soirs." },
       de: { title: "Mitternachts-Crêpes", description: "Zwei Platten für Eil- und Doppelbestellungen. Plane Vorräte und baue deinen Stand in fünf Nächten aus." },
       es: { title: "Crepes de medianoche", description: "Atiende pedidos urgentes y dobles en dos planchas. Gestiona las provisiones y mejora tu puesto en cinco noches." },
-      'pt-BR': { title: "Crepes da meia-noite", description: "Atenda pedidos urgentes e duplos em duas chapas. Planeje o estoque e melhore a barraca em cinco noites." }
+      'pt-BR': { title: "Crepes da meia-noite", description: "Atenda pedidos urgentes e duplos em duas chapas. Planeje o estoque e melhore a barraca em cinco noites." },
+      "vi": {"title": "Quầy bánh đêm", "description": "Đánh bạc với hai cái bếp, đặt hàng nhanh và ăn cho hai người. Kế hoạch cung cấp và nâng cấp kho hàng trong 5 đêm."},
+      "tr": {"title": "Gece krepçisi", "description": "İki fırın, acil sipariş ve iki kişilik yemek. Beş gece boyunca ihtiyaçlarınızı planlayın ve standınızı geliştirin."},
+      "id": {"title": "Kios Panekuk Malam", "description": "Juggle dua griddles, pesanan tergesa-gesa dan makanan untuk dua orang. Merencanakan persediaan dan meningkatkan stand Anda selama lima malam."},
+      "zh-TW": {"title": "深夜煎餅攤", "description": "雙鍋攤餅，趕急單、配雙份。備好五夜的食材，攢下升級小攤的錢。"},
+      "ru": {"title": "Ночные блинчики", "description": "Жунгли две решетки, спешить заказы и еду для двух. Планируйте поставки и улучшайте свой киоск в течение пяти ночей."},
+      "it": {"title": "Crêpes di mezzanotte", "description": "Giocare due griglie, ordini di corsa e pasti per due. Pianifica le forniture e aggiorna la tua bancarella in cinque notti."}
     }
   },
   {
@@ -1144,7 +1474,13 @@ window.GAME_LIST = [
       fr: { title: "Nonogramme au crayon", description: "Révélez 48 dessins et coloriez votre album. Résolvez la rosace du jour ou créez vos grilles." },
       de: { title: "Bleistift-Nonogramm", description: "Löse 48 Bilderrätsel und male dein Album aus. Entdecke die tägliche Rosette oder gestalte eigene Rätsel." },
       es: { title: "Nonograma a lápiz", description: "Descubre 48 dibujos y colorea tu álbum. Resuelve la roseta diaria o crea tu propio puzle." },
-      'pt-BR': { title: "Nonograma a lápis", description: "Revele 48 desenhos e pinte seu álbum. Resolva a roseta diária ou crie seu próprio desafio." }
+      'pt-BR': { title: "Nonograma a lápis", description: "Revele 48 desenhos e pinte seu álbum. Resolva a roseta diária ou crie seu próprio desafio." },
+      "vi": {"title": "Ô số Nonogram", "description": "Giải quyết hình ảnh 48 điểm ảnh và tô màu album của bạn. Thử một cây hoa hồng hàng ngày hoặc vẽ câu đố của riêng bạn."},
+      "tr": {"title": "Kare karalamaca", "description": "48 piksellik resimleri çöz ve albümünüzü boyayın. Günlük bir rozete bak ya da kendi puzzle'ını çiz."},
+      "id": {"title": "Nonogram Pensil", "description": "Selesai 48 gambar pixel dan warna album Anda. Cobalah rosette harian atau menggambar teka-teki Anda sendiri."},
+      "zh-TW": {"title": "鉛筆數織", "description": "循著行列數字解開 48 幅小畫，給圖鑑上色。每天挑戰一枚窗花，也能自繪出題。"},
+      "ru": {"title": "Японский кроссворд", "description": "Решить 48 пикселей фотографий и цвета альбома. Попробуйте ежедневную розетку или нарисуйте свою собственную головоломку."},
+      "it": {"title": "Nonogram a matita", "description": "Risolvi 48 immagini pixel e colora il tuo album. Prova una rosetta giornaliera o disegna il tuo puzzle."}
     }
   },
   {
@@ -1165,7 +1501,13 @@ window.GAME_LIST = [
       fr: { title: "Ponts de papier", description: "Bois, cordes et fourgon postal. Relevez 54 défis et celui du jour, puis gardez vos plans les plus économiques." },
       de: { title: "Papierbrücken", description: "Baue mit Holz und Seilen für den Postwagen. Meistere 54 Brücken und die Tagesroute und sichere deine günstigsten Pläne." },
       es: { title: "Puentes de papel", description: "Tiende un puente de madera y cuerdas para el correo. Supera 54 cruces y la ruta diaria y guarda tus planos más económicos." },
-      'pt-BR': { title: "Pontes de papel", description: "Construa pontes de madeira e corda para o furgão postal. Encare 54 travessias e a rota diária e salve seus projetos mais baratos." }
+      'pt-BR': { title: "Pontes de papel", description: "Construa pontes de madeira e corda para o furgão postal. Encare 54 travessias e a rota diária e salve seus projetos mais baratos." },
+      "vi": {"title": "Cầu giấy", "description": "Vẽ cầu gỗ và căng dây cáp để xe thư chở đầy hàng qua sông. Chinh phục 54 màn và tuyến thư hằng ngày, rồi lưu bản vẽ tiết kiệm nhất."},
+      "tr": {"title": "Kâğıt köprü", "description": "Ahşap köprüyü çiz, halatları bağla ve yüklü posta aracını karşıya geçir. 54 bölümü ve günlük rotayı dene, en ucuz planlarını kaydet."},
+      "id": {"title": "Jembatan Kertas", "description": "Gambar jembatan kayu dan pasang kabel agar mobil pos yang penuh muatan bisa menyeberang. Coba 54 level dan rute harian, lalu simpan rancangan paling hemat."},
+      "zh-TW": {"title": "紙橋工程師", "description": "畫木橋，系吊索，讓郵車滿載過橋。挑戰 54 關和每日郵路，存下最省錢的藍圖。"},
+      "ru": {"title": "Бумажный мост", "description": "Нарисуй деревянный мост и закрепи тросы, чтобы по нему проехал гружёный почтовый фургон. Пройди 54 уровня и маршрут дня, сохрани самые выгодные чертежи."},
+      "it": {"title": "Ponte di carta", "description": "Disegna un ponte di legno e fissa i cavi per far passare il furgone della posta a pieno carico. Prova 54 livelli e il percorso del giorno, poi salva i progetti più economici."}
     }
   },
   {
@@ -1186,7 +1528,13 @@ window.GAME_LIST = [
       fr: { title: "Vers le sommet", description: "Glissez pour former des suites et finir en tête. Essayez 12 fins de partie, une coupe en trois manches et changez de place pour rejouer." },
       de: { title: "Ganz nach oben", description: "Wische für Folgen und lege zuerst alle Karten ab. Übe 12 Endspiele, spiele drei Pokalrunden oder wechsle beim Nachspielen den Platz." },
       es: { title: "A la cima", description: "Desliza para formar escaleras y termina primero. Prueba 12 finales, una copa de tres rondas y repite desde otro asiento." },
-      'pt-BR': { title: "Rumo ao topo", description: "Deslize para montar sequências e termine primeiro. Treine 12 finais, dispute uma copa de três rodadas e rejogue de outro lugar." }
+      'pt-BR': { title: "Rumo ao topo", description: "Deslize para montar sequências e termine primeiro. Treine 12 finais, dispute uma copa de três rodadas e rejogue de outro lugar." },
+      "vi": {"title": "Đánh bài leo hạng", "description": "Nhấn để xây dựng và hoàn thành trước. Thử 12 trò cuối cùng, một cốc 3 người và chơi lại từ bất kỳ chỗ nào."},
+      "tr": {"title": "Yükselen kartlar", "description": "Koşuları inşa etmek ve birinci olmak için kaydır. 12 final oyunu, üçlü kupa ve her yerden tekrarlar deneyin."},
+      "id": {"title": "Kartu Mendaki", "description": "Swipe untuk membangun run dan selesai pertama. Coba 12 akhir permainan, tiga-deal cangkir dan replays dari kursi mana pun."},
+      "zh-TW": {"title": "爭上游", "description": "滑選連牌，和兩位牌友爭上游。練十二道殘局，打三局積分賽，換座重走關鍵一手。"},
+      "ru": {"title": "Карточная лестница", "description": "Перетащить, чтобы построить запускает и закончить первым. Попробуйте 12 эндшпилей, кубки с тремя раздачами и повторы с любого места."},
+      "it": {"title": "Scala di carte", "description": "Swipe per costruire corse e finire primo. Prova 12 endgame, una coppa a tre mani e replay da qualsiasi posto."}
     }
   },
   {
@@ -1207,7 +1555,13 @@ window.GAME_LIST = [
       fr: { title: "Rythme de papier", description: "Attrapez les notes sur deux pistes et tenez les longues. En silence, repérez les haricots, évitez les pierres et revoyez vos essais." },
       de: { title: "Papiertakt", description: "Triff Noten auf zwei Spuren und halte lange Töne. Übe lautlos mit Bohnen und Steinen und sieh dir jeden Versuch an." },
       es: { title: "Ritmo de papel", description: "Atrapa las notas en dos carriles y mantén las largas. En silencio, distingue los brotes de las piedras y revisa cada intento." },
-      'pt-BR': { title: "Batida de papel", description: "Pegue as notas em duas pistas e segure as longas. No treino sem som, ache os feijões, evite as pedras e reveja cada tentativa." }
+      'pt-BR': { title: "Batida de papel", description: "Pegue as notas em duas pistas e segure as longas. No treino sem som, ache os feijões, evite as pedras e reveja cada tentativa." },
+      "vi": {"title": "Nhịp điệu giấy", "description": "Bắt nhạc và giữ những nhạc dài trên hai đường. Trong những cuộc tập luyện im lặng, tìm đậu, tránh đá và xem lại mỗi lần thử."},
+      "tr": {"title": "Kâğıt ritmi", "description": "Notlar al ve uzun notları iki şeritte tut. Sessiz bir şekilde, fasulyeleri tespit et, taşlardan kaç ve her deneyi gözden geçir."},
+      "id": {"title": "Irama Kertas", "description": "Tangkap catatan dan pegang yang panjang di dua jalur. Dalam latihan diam, spot kacang, menghindari batu dan menilai setiap upaya."},
+      "zh-TW": {"title": "紙間節拍", "description": "雙軌接音符，按住長音。也能無聲練眼力，認豆豆、躲石頭，雙指合按後逐題覆盤。"},
+      "ru": {"title": "Бумажный ритм", "description": "Поймать заметки и держать длинные на двух полосах. В тихих тренировках, месте бобы, уклоняться камни и пересмотреть каждую попытку."},
+      "it": {"title": "Ritmo di carta", "description": "Catturare note e tenere quelli lunghi su due corsie. In esercitazioni silenziose, spot fagioli, schivare le pietre e rivedere ogni tentativo."}
     }
   },
   {
@@ -1228,7 +1582,13 @@ window.GAME_LIST = [
       fr: { title: "Fils emmêlés", description: "Contournez les épingles, suivez les rails et déplacez les pelotes par deux dans 48 puzzles et un défi quotidien." },
       de: { title: "Wolle entwirren", description: "Entwirre 48 Knäuel und ein Tagesrätsel mit festen Nadeln, Gleitschienen und gekoppelten Wollpaaren." },
       es: { title: "Desenredar lana", description: "Rodea alfileres, desliza ovillos por carriles y mueve parejas en 48 rompecabezas y un enredo diario." },
-      'pt-BR': { title: "Desenrolar lã", description: "Contorne alfinetes, deslize pelos trilhos e mova novelos em dupla em 48 quebra-cabeças e um desafio diário." }
+      'pt-BR': { title: "Desenrolar lã", description: "Contorne alfinetes, deslize pelos trilhos e mova novelos em dupla em 48 quebra-cabeças e um desafio diário." },
+      "vi": {"title": "Gỡ rối len", "description": "Chuyển dọc đường ray, làm việc quanh các cây kim và di chuyển các quả bóng sợi cặp qua 48 câu đố và một mắc kẹt hàng ngày."},
+      "tr": {"title": "Yumak çözme", "description": "Rails boyunca kaydırın, pinlerin etrafında çalışın ve çiftleştirilmiş ip toplarını 48 puzzle ve günlük bir karmaşa içinde hareket ettiriniz."},
+      "id": {"title": "Urai Benang", "description": "Slide sepanjang rel, bekerja di sekitar pin dan bergerak bola benang berpasangan melalui 48 teka-teki dan kebingungan sehari-hari."},
+      "zh-TW": {"title": "毛線解結", "description": "拖曳毛線，沿滑軌繞過珠針，帶著成對的線團一起解結。挑戰 48 關和每日線團。"},
+      "ru": {"title": "Распутай пряжу", "description": "Скользите по рельсам, работайте вокруг штырей и перемещайте парные шарики пряжи через 48 головоломок и ежедневную запутанность."},
+      "it": {"title": "Sciogli i fili", "description": "Scivola lungo le rotaie, aggira i perni e sposta le palline di filato accoppiate attraverso 48 puzzle e un groviglio giornaliero."}
     }
   },
   {
@@ -1248,7 +1608,13 @@ window.GAME_LIST = [
       fr: { title: "Métro de papier", description: "Tracez des lignes, reliez les stations et répartissez les trains pour accompagner une ville qui grandit." },
       de: { title: "Papiermetro", description: "Zeichne Linien, verbinde Stationen und verteile kleine Züge. Halte die Fahrgäste einer wachsenden Stadt in Bewegung." },
       es: { title: "Metro de papel", description: "Dibuja líneas, une estaciones y asigna pequeños trenes. Mantén en marcha una ciudad que no deja de crecer." },
-      'pt-BR': { title: "Metrô de papel", description: "Desenhe linhas, conecte estações e distribua pequenos trens. Mantenha os passageiros de uma cidade crescente em movimento." }
+      'pt-BR': { title: "Metrô de papel", description: "Desenhe linhas, conecte estações e distribua pequenos trens. Mantenha os passageiros de uma cidade crescente em movimento." },
+      "vi": {"title": "Tàu điện giấy", "description": "Vẽ đường, kết nối các trạm và gửi các chuyến tàu nhỏ. Giữ cho hành khách của thành phố đang phát triển di chuyển."},
+      "tr": {"title": "Kâğıt metro", "description": "Çizgi çiz, istasyonları bağla ve küçük trenleri gönder. Büyüyen bir şehrin yolcularını harekete geçir."},
+      "id": {"title": "Metro Kertas", "description": "Menggambar garis, menghubungkan stasiun dan mengirim kereta kecil. Menjaga penumpang kota yang berkembang bergerak."},
+      "zh-TW": {"title": "紙上地鐵", "description": "畫線連線車站，調配小列車。隨城市與客流一起成長，把快堵住的網路重新理順。"},
+      "ru": {"title": "Метро на бумаге", "description": "Рисуйте линии, соединяйте станции и отправляйте поезда. Держите пассажиров растущего города в движении."},
+      "it": {"title": "Metro di carta", "description": "Disegna linee, collega stazioni e invia trenini. Mantieni in movimento i passeggeri di una città in crescita."}
     }
   },
   {
@@ -1269,7 +1635,13 @@ window.GAME_LIST = [
       fr: { title: "Plis et petit chat", description: "Pliez les rivières, reliez les toits et abaissez les ponts. Un chaton se cache sur chacune des 24 pages." },
       de: { title: "Faltpfade für die Katze", description: "Falte Flüsse, verbinde Dächer und senke Brücken. Auf jeder der 24 Seiten wartet ein Kätzchen." },
       es: { title: "Pliega y encuentra al gato", description: "Pliega ríos, une tejados y baja puentes. Hay un gatito escondido en cada una de las 24 páginas." },
-      'pt-BR': { title: "Dobre e encontre o gato", description: "Dobre rios, una telhados e baixe pontes. Há um gatinho escondido em cada uma das 24 páginas." }
+      'pt-BR': { title: "Dobre e encontre o gato", description: "Dobre rios, una telhados e baixe pontes. Há um gatinho escondido em cada uma das 24 páginas." },
+      "vi": {"title": "Gấp giấy tìm mèo", "description": "Gấp sông để kết nối mái nhà, hạ cầu và tìm chìa khóa. Một con mèo ẩn trên mỗi trang 24."},
+      "tr": {"title": "Katla ve kediyi bul", "description": "Nehirleri katla, çatıları birleştir, köprüleri indir ve anahtarları bul. 24 sayfanın her birinde bir kedi saklanıyor."},
+      "id": {"title": "Lipat dan Cari Kucing", "description": "Lipat sungai untuk bergabung atap, jembatan rendah dan menemukan kunci. Seorang kucing bersembunyi di setiap 24 halaman."},
+      "zh-TW": {"title": "摺頁尋貓", "description": "折起河道接通屋簷，放下吊橋找鑰匙。24 張謎頁，每頁都藏著一隻貓。"},
+      "ru": {"title": "Сложи и найди кота", "description": "Сложите реки, чтобы соединить крыши, снизить мосты и найти ключи. Котёнок прячется на каждой из 24 страниц."},
+      "it": {"title": "Piega e trova il gatto", "description": "Piega i fiumi per unire i tetti, abbassa i ponti e trova le chiavi.Un gattino si nasconde su ciascuna delle 24 pagine."}
     }
   },
   {
@@ -1290,7 +1662,13 @@ window.GAME_LIST = [
       fr: { title: "Curling de bureau", description: "Trois capsules chacun pour finir au plus près du centre. Jouez à deux ou affrontez trois adversaires virtuels. Entraînez-vous, relevez les défis et gagnez la coupe." },
       de: { title: "Tischcurling", description: "Schnippt je drei Deckel zur Mitte. Spielt zu zweit oder gegen drei Computergegner. Übe deine Technik, löse Rätsel und hol dir den Pokal." },
       es: { title: "Curling de escritorio", description: "Lanza tres chapas y acaba más cerca del centro. Juega a dúo o contra tres rivales virtuales, practica, resuelve retos y gana la copa." },
-      'pt-BR': { title: "Curling de mesa", description: "Lance três tampinhas e fique mais perto do centro. Jogue em dupla ou contra três rivais virtuais, treine, resolva desafios e conquiste a copa." }
+      'pt-BR': { title: "Curling de mesa", description: "Lance três tampinhas e fique mais perto do centro. Jogue em dupla ou contra três rivais virtuais, treine, resolva desafios e conquiste a copa." },
+      "vi": {"title": "Curling trên bàn", "description": "Mỗi người lần lượt búng ba nắp chai về phía hồng tâm. Chơi cùng bạn hoặc đấu với ba đối thủ máy, tập kỹ thuật, giải thế cờ và tranh cúp."},
+      "tr": {"title": "Masa körlingi", "description": "Sırayla üçer kapak fırlatın. Merkeze en yakın olan kazanır. Bir arkadaşınla oyna veya üç bilgisayar rakibine karşı antrenman yapıp kupa için yarış."},
+      "id": {"title": "Curling Meja", "description": "Jentikkan tiga tutup botol secara bergiliran. Siapa paling dekat ke tengah? Main berdua atau lawan tiga pemain komputer, berlatih, pecahkan tantangan, dan rebut piala."},
+      "zh-TW": {"title": "課桌冰壺", "description": "輪流彈出三枚瓶蓋，搶佔靶心。雙人同桌，或挑戰三位電腦對手，練技巧、解殘局、爭奪課桌杯。"},
+      "ru": {"title": "Кёрлинг на столе", "description": "По очереди запускайте по три крышки как можно ближе к центру. Играй с другом или против трёх компьютерных соперников, решай задачи и поборись за кубок."},
+      "it": {"title": "Curling da tavolo", "description": "A turno, lanciate tre tappi a testa verso il centro del bersaglio. Gioca con un amico o sfida tre avversari virtuali, allenati, risolvi i rompicapi e vinci la coppa."}
     }
   },
   {
@@ -1312,7 +1690,13 @@ window.GAME_LIST = [
       "fr": { title: "Flipper de papier", description: "Renvoyez trois météores, franchissez les portes marines et allumez LUNA pour doubler vos points." },
       "de": { title: "Papierflipper", description: "Spiele drei Meteore, nutze Gezeitentore und erleuchte LUNA für doppelte Punkte." },
       "es": { title: "Pinball de papel", description: "Devuelve tres meteoros, cruza portales de marea y enciende LUNA para duplicar puntos." },
-      "pt-BR": { title: "Pinball de papel", description: "Rebata três meteoros, atravesse portais da maré e acenda LUNA para dobrar os pontos." }
+      "pt-BR": { title: "Pinball de papel", description: "Rebata três meteoros, atravesse portais da maré e acenda LUNA para dobrar os pontos." },
+      "vi": {"title": "Pinball trên giấy", "description": "Lật ba thiên thạch, biến dạng qua cổng thủy triều và bắn LUNA để có điểm đôi."},
+      "tr": {"title": "Kâğıt langırtı", "description": "Üç meteoru çevir, gelgit kapılarının içinden geç ve çift puan için LUNA'yı yak."},
+      "id": {"title": "Pinball Kertas", "description": "Flip tiga meteor, warp melalui gerbang pasang dan cahaya LUNA untuk poin ganda."},
+      "zh-TW": {"title": "紙上彈珠檯", "description": "撥動鉛筆擋板，接住三顆流星，穿越潮汐之門，點亮 LUNA 賺雙倍分。"},
+      "ru": {"title": "Бумажный пинбол", "description": "Перевернуть три метеора, кривизна через приливные ворота и свет LUNA для двойных очков."},
+      "it": {"title": "Flipper di carta", "description": "Capovolgi tre meteore, attraversa i cancelli di marea e illumina LUNA per ottenere punti doppi."}
     }
   },
   {
@@ -1333,7 +1717,13 @@ window.GAME_LIST = [
       "fr": { title: "Encore une carte", description: "Piocher ou s’arrêter ? Surveillez la pioche, utilisez la lanterne et la plume, puis affrontez le renard en cinq manches ou relevez six défis." },
       "de": { title: "Noch eine Karte", description: "Noch eine Karte oder aufhören? Behalte den Stapel im Blick, nutze Laterne und Feder und fordere den Fuchs in fünf Runden heraus. Sechs Pfade warten." },
       "es": { title: "Una carta más", description: "¿Otra carta o te plantas? Estudia el mazo y usa el farol y la pluma. Compite con el zorro en cinco rondas o acepta seis retos." },
-      "pt-BR": { title: "Só mais uma carta", description: "Vira outra ou para por aqui? Observe o baralho, use a lanterna e a pena e dispute cinco rodadas com a raposa ou encare seis desafios." }
+      "pt-BR": { title: "Só mais uma carta", description: "Vira outra ou para por aqui? Observe o baralho, use a lanterna e a pena e dispute cinco rodadas com a raposa ou encare seis desafios." },
+      "vi": {"title": "Lật thêm một lá", "description": "Đặt hay cược? Đọc bản đồ, thắp sáng một cái đèn và dùng lông để tránh bẫy. Đối mặt Fox trong 5 vòng hoặc đi theo 6 đường mòn."},
+      "tr": {"title": "Bir kart daha", "description": "Çevir misin yoksa banka mı? Deck'i oku, fener yak ve tuzaklardan kaçmak için tüy kullan. Fox'la beş turda karşılaşırsın ya da altı iz bırakırsın."},
+      "id": {"title": "Satu Kartu Lagi", "description": "Draw atau bank? Baca dek, nyalakan lampu dan gunakan bulu untuk menghindari perangkap. Berhadapan dengan Fox selama lima putaran atau mengambil enam jejak."},
+      "zh-TW": {"title": "再翻一張", "description": "再翻一張，還是收手？看餘牌、點亮提燈、用護羽化險，和小狐比拼五輪尋寶，挑戰六條路線。"},
+      "ru": {"title": "Ещё одна карта", "description": "Обменять или банк? Читайте колоду, зажигайте фонарь и используйте перо, чтобы уклоняться от ловушек. Стойте лицом к лицу с Фоксом в течение пяти раундов или возьмите на шесть следов."},
+      "it": {"title": "Un’altra carta", "description": "Draw o banca? Leggi il mazzo, accendi una lanterna e usa una piuma per schivare le trappole. Affronta Fox in cinque round o affronta sei trail."}
     }
   },
   {
@@ -1355,7 +1745,13 @@ window.GAME_LIST = [
       "fr": { title: "Les secrets de Gusu", description: "Appelez la barque et suivez les papillons du jour à la nuit. Explorez trois vues de Suzhou en 24 missions ou en défi aléatoire." },
       "de": { title: "Verborgen in Gusu", description: "Rufe das Boot und folge Faltern durch Tag und Nacht. Erkunde drei Bilder von Suzhou in 24 Aufträgen oder auf Zufallssuche." },
       "es": { title: "Los secretos de Gusu", description: "Llama a la barca y sigue mariposas de día y de noche. Explora tres escenas de Suzhou con 24 encargos o una búsqueda al azar." },
-      "pt-BR": { title: "Os segredos de Gusu", description: "Chame o barco e siga borboletas de dia e à noite. Explore três cenas de Suzhou em 24 pedidos ou em uma busca aleatória." }
+      "pt-BR": { title: "Os segredos de Gusu", description: "Chame o barco e siga borboletas de dia e à noite. Explore três cenas de Suzhou em 24 pedidos ou em uma busca aleatória." },
+      "vi": {"title": "Tìm đồ ở Cô Tô", "description": "Gọi thuyền và theo bướm từ ngày đến đêm. Khám phá ba cuộn giấy Suzhou trong 24 yêu cầu hoặc một cuộc săn ngẫu nhiên."},
+      "tr": {"title": "Gusu’da saklı", "description": "Bir tekne çağır ve geceden gündüze kelebekleri takip et. 24 talep veya rastgele bir avda üç Suzhou sayfasını keşfedin."},
+      "id": {"title": "Tersembunyi di Gusu", "description": "Panggil kapal dan ikuti kupu-kupu dari siang hingga malam. Menjelajahi tiga gulungan Suzhou dalam 24 permintaan atau berburu acak."},
+      "zh-TW": {"title": "姑蘇尋物記", "description": "搖鈴喚船，追蝶換晝夜。逛三幅姑蘇畫卷，解開二十四封委託，或挑戰隨機尋物。"},
+      "ru": {"title": "Тайны Гусу", "description": "Вызовем лодку и следуем за бабочками с утра до вечера. Исследуйте три свитка Сучжоу в 24 запросах или случайной охоте."},
+      "it": {"title": "Nascosto a Gusu", "description": "Chiama una barca e segui le farfalle dal giorno alla notte. Esplora tre rotoli di Suzhou in 24 richieste o una caccia casuale."}
     }
   },
   {
@@ -1377,7 +1773,13 @@ window.GAME_LIST = [
       "fr": { title: "Théâtre d’ombres", description: "Maniez les figurines, la lumière et les deux tiges dans 24 scènes d’ombres." },
       "de": { title: "Schattentheater", description: "Führe Figuren mit zwei Stäben und spiele mit Licht in 24 Schattenszenen." },
       "es": { title: "Teatro de sombras", description: "Mueve las figuras, ajusta la luz y usa dos varillas en 24 escenas de sombras." },
-      "pt-BR": { title: "Teatro de sombras", description: "Mova os bonecos, ajuste a luz e use duas hastes em 24 cenas de sombras." }
+      "pt-BR": { title: "Teatro de sombras", description: "Mova os bonecos, ajuste a luz e use duas hastes em 24 cenas de sombras." },
+      "vi": {"title": "Rạp bóng múa", "description": "Di chuyển con rối, điều chỉnh ánh sáng và cặp thanh trong 24 cảnh bóng tối."},
+      "tr": {"title": "Gölge tiyatrosu", "description": "Kuklaları hareket ettirin, ışığı ayarlayın ve 24 gölge sahnesinde çubukları çiftleştirin."},
+      "id": {"title": "Teater Bayangan", "description": "Memindahkan boneka, mengatur cahaya dan pasangan batang di 24 adegan bayangan."},
+      "zh-TW": {"title": "皮影戲班", "description": "拖影偶、調燈距，雙杆合演狐兔鬧燈、梁祝化蝶等二十四幕紙影戲。"},
+      "ru": {"title": "Театр теней", "description": "Перемещайте куклы, регулируйте свет и соединяйте стержни в 24 сценах теней."},
+      "it": {"title": "Teatro d’ombre", "description": "Muovi i burattini, regola la luce e accoppi le aste in 24 scene di ombre."}
     }
   },
   {
@@ -1399,7 +1801,13 @@ window.GAME_LIST = [
       "fr": { title: "Duel en trois coups", description: "Lisez le premier geste, préparez trois coups et profitez des étoiles. Défiez quatre rivaux de papier et revoyez vos choix." },
       "de": { title: "Duell in drei Zügen", description: "Lies den ersten Zug und plane drei Schritte. Nutze Sternfelder, fordere vier Papierfiguren heraus und teste Varianten." },
       "es": { title: "Duelo en tres pasos", description: "Lee el inicio y planea tres pasos. Usa las casillas de estrella, reta a cuatro figuras de papel y revisa tus jugadas." },
-      "pt-BR": { title: "Duelo em três golpes", description: "Leia o primeiro passo e planeje três jogadas. Use as casas com estrela, desafie quatro figuras de papel e reveja suas escolhas." }
+      "pt-BR": { title: "Duelo em três golpes", description: "Leia o primeiro passo e planeje três jogadas. Use as casas com estrela, desafie quatro figuras de papel e reveja suas escolhas." },
+      "vi": {"title": "Đấu ba chiêu", "description": "Đọc bài mở đầu, lên kế hoạch 3 nước đi và dùng các viên sao để ghi điểm từ xa. Đối mặt với bốn đối thủ giấy và lặp lại các lựa chọn của bạn."},
+      "tr": {"title": "Üç hamlede düello", "description": "Açılış oyununu oku, üç hamle planla ve uzaktan skor almak için yıldız taşları kullan. Dört kâğıt rakipleriyle yüzleş ve seçimlerinizi tekrarlayın."},
+      "id": {"title": "Duel Tiga Jurus", "description": "Baca pembuka, rencanakan tiga gerakan dan gunakan ubin bintang untuk mencetak poin dari jauh. Berhadapan dengan empat lawan kertas dan ulangi pilihanmu."},
+      "zh-TW": {"title": "三招定勝負", "description": "看準起手排三招，踩星隔格得分。挑戰四位紙偶，改招復盤。"},
+      "ru": {"title": "Дуэль в три хода", "description": "Прочитайте открывающий, план три хода и использовать звезды плитки, чтобы набрать очки с расстояния. Сторона четыре бумаги соперников и переиграть свой выбор."},
+      "it": {"title": "Duello in tre mosse", "description": "Leggi l'apertura, pianificare tre mosse e utilizzare le tessere stella per segnare da lontano. Affronta quattro rivali di carta e rigioca le tue scelte."}
     }
   },
   {
@@ -1421,7 +1829,13 @@ window.GAME_LIST = [
       fr: { title: "Sudoku au crayon", description: "Du 4×4 au 9×9, éliminez les candidats à l’aide de schémas. Résolvez la grille du jour et revoyez vos erreurs." },
       de: { title: "Bleistift-Sudoku", description: "Von 4×4 bis 9×9 zeigen Skizzen, welche Zahlen wegfallen. Löse das Tagesrätsel und übe knifflige Felder erneut." },
       es: { title: "Sudoku a lápiz", description: "Del 4×4 al 9×9, aprende a descartar candidatos con diagramas. Resuelve el reto diario y repasa tus errores." },
-      "pt-BR": { title: "Sudoku a lápis", description: "Do 4×4 ao 9×9, aprenda a eliminar candidatos com diagramas. Resolva o desafio diário e reveja seus erros." }
+      "pt-BR": { title: "Sudoku a lápis", description: "Do 4×4 ao 9×9, aprenda a eliminar candidatos com diagramas. Resolva o desafio diário e reveja seus erros." },
+      "vi": {"title": "Sudoku bút chì", "description": "Đi từ 4×4 đến 9×9 với các phép trừ minh họa, câu đố hàng ngày và cơ hội để thử lại những sai lầm của bạn."},
+      "tr": {"title": "Kalemle sudoku", "description": "4×4'ten 9×9'a geçin, resimli çıkarımlar, günlük puzzle ve hatalarınızı tekrar denemek için bir şans."},
+      "id": {"title": "Sudoku Pensil", "description": "Pergi dari 4×4 ke 9×9 dengan pengurangan yang diilustrasikan, teka-teki sehari-hari dan kesempatan untuk mencoba kembali kesalahan Anda."},
+      "zh-TW": {"title": "鉛筆數獨", "description": "從四宮格練到九宮格，跟著圖解排除候選數。每天解一題，錯填的格子還能再練。"},
+      "ru": {"title": "Судоку карандашом", "description": "Перейти от 4 × 4 до 9 × 9 с иллюстрированными вычетов, ежедневные головоломки и шанс повторить свои ошибки."},
+      "it": {"title": "Sudoku a matita", "description": "Passa da 4×4 a 9×9 con deduzioni illustrate, puzzle giornalieri e la possibilità di riprovare i tuoi errori."}
     }
   },
   {
@@ -1443,7 +1857,13 @@ window.GAME_LIST = [
       "fr": { title: "Paysages en tangram", description: "Reconstituez 24 paysages ou créez vos propres silhouettes à résoudre." },
       "de": { title: "Tangram-Landschaften", description: "Lege 24 Motive oder speichere eigene Umrisse als Rätsel." },
       "es": { title: "Paisajes de tangram", description: "Monta 24 escenas o guarda tus propias siluetas para resolverlas." },
-      "pt-BR": { title: "Paisagens em tangram", description: "Monte 24 cenas ou salve suas próprias silhuetas como desafios." }
+      "pt-BR": { title: "Paisagens em tangram", description: "Monte 24 cenas ou salve suas próprias silhuetas como desafios." },
+      "vi": {"title": "Tranh ghép tangram", "description": "Đặt 24 cảnh lại với nhau hoặc lưu hình dáng của bạn để giải quyết lại."},
+      "tr": {"title": "Tangram manzaraları", "description": "24 sahneyi bir araya getirin veya tekrar çözmek için kendi siluetlerinizi kaydedin."},
+      "id": {"title": "Panorama Tangram", "description": "Bergabunglah 24 adegan atau simpan siluetmu sendiri untuk menyelesaikan lagi."},
+      "zh-TW": {"title": "七巧山河", "description": "七塊拼出二十四景，也能自創剪影，收藏再解。"},
+      "ru": {"title": "Пейзажи танграма", "description": "Соберите вместе 24 сцены или сохраните свои собственные силуэты, чтобы решить снова."},
+      "it": {"title": "Paesaggi tangram", "description": "Mettere insieme 24 scene o salvare le proprie sagome per risolvere di nuovo."}
     }
   },
   {
@@ -1465,7 +1885,13 @@ window.GAME_LIST = [
       "fr": { title: "Code couleur", description: "Déchiffrez trois à cinq tampons. Éliminez les couleurs et relevez le défi du jour ou 20 énigmes." },
       "de": { title: "Farbcode", description: "Knacke Codes aus drei bis fünf Stempeln. Streiche Farben und löse den Tagescode oder 20 Rätsel." },
       "es": { title: "Código de colores", description: "Descifra de tres a cinco sellos. Descarta colores y resuelve el código diario o 20 enigmas." },
-      "pt-BR": { title: "Código de cores", description: "Decifre de três a cinco carimbos. Elimine cores e resolva o código diário ou 20 enigmas." }
+      "pt-BR": { title: "Código de cores", description: "Decifre de três a cinco carimbos. Elimine cores e resolva o código diário ou 20 enigmas." },
+      "vi": {"title": "Mật mã màu", "description": "Đập 3 đến 5 con tem theo thứ tự. Đánh dấu màu và thử mã ngày hoặc 20 câu đố logic."},
+      "tr": {"title": "Renk şifresi", "description": "Üç ila beş pul sırayla kır. Renkleri çiz ve günlük kodu veya 20 mantık bulmacasını dene."},
+      "id": {"title": "Kode Warna", "description": "Merusak tiga sampai lima stamp dalam urutan. Memotong warna dan mencoba kode harian atau 20 teka-teki logika."},
+      "zh-TW": {"title": "猜色密碼", "description": "用六枚彩章破譯三至五位密碼，劃掉不可能的顏色，挑戰每日密信和二十道推理題。"},
+      "ru": {"title": "Цветовой код", "description": "Разбить три-пять марок в порядке. Вычеркните цвета и попробуйте ежедневный код или 20 логических головоломок."},
+      "it": {"title": "Codice a colori", "description": "Rompi da tre a cinque francobolli in ordine. Sbarra i colori e prova il codice giornaliero o 20 puzzle logici."}
     }
   },
   {
@@ -1486,7 +1912,13 @@ window.GAME_LIST = [
       "fr": { title: "Album de voyage", description: "Associez croquis, ombres et trios au fil de l’eau. Complétez douze pages et relevez le défi du jour." },
       "de": { title: "Reisealbum", description: "Finde passende Skizzen, Schatten und Trios. Fülle zwölf Reiseseiten und löse das Tagesrätsel." },
       "es": { title: "Álbum de viaje", description: "Empareja dibujos y siluetas o forma tríos. Llena doce páginas de viaje y prueba el reto diario." },
-      "pt-BR": { title: "Álbum de viagem", description: "Combine desenhos e silhuetas ou forme trios. Complete doze páginas de viagem e tente o desafio diário." }
+      "pt-BR": { title: "Álbum de viagem", description: "Combine desenhos e silhuetas ou forme trios. Complete doze páginas de viagem e tente o desafio diário." },
+      "vi": {"title": "Lật ảnh trí nhớ", "description": "Đặt tranh vẽ sông-thành phố, hình dáng và ba người. Lập 12 trang nhật ký và thử một câu đố hàng ngày."},
+      "tr": {"title": "Hafıza albümü", "description": "Nehir-şehir çizimlerini, siluetleri ve üçlüleri eşleştir. 12 sayfalık bir gazete doldur ve günlük bir puzzle çöz."},
+      "id": {"title": "Album Ingatan", "description": "Menyamakan sketsa sungai-kota, siluet dan trio. Isi 12 halaman jurnal dan coba teka-teki sehari-hari."},
+      "zh-TW": {"title": "相簿翻翻", "description": "翻找水鄉速寫，挑戰剪影、換位和三張配組。集齊十二頁旅途手記，每天再試一局。"},
+      "ru": {"title": "Альбом памяти", "description": "Сопоставьте эскизы реки и города, силуэты и трио. Заполните двенадцать страниц журнала и попробуйте ежедневную головоломку."},
+      "it": {"title": "Album dei ricordi", "description": "Abbina schizzi, sagome e trii di città-fiume. Riempire dodici pagine di diario e provare un puzzle quotidiano."}
     }
   },
   {
@@ -1507,7 +1939,13 @@ window.GAME_LIST = [
       fr: { title: "Tous feux éteints", description: "Changez les étoiles en croissants de lune en un minimum de coups. 40 enseignes, cinq règles et un défi par jour." },
       de: { title: "Lichter aus", description: "Verwandle Sterne mit möglichst wenigen Zügen in Mondsicheln. 40 Schilder, fünf Schaltregeln und ein tägliches Rätsel." },
       es: { title: "Luces apagadas", description: "Convierte estrellas en lunas con el mínimo de jugadas. Prueba cinco reglas en 40 letreros y un reto diario." },
-      'pt-BR': { title: "Luzes apagadas", description: "Transforme estrelas em luas com o mínimo de jogadas. Experimente cinco regras em 40 letreiros e um desafio diário." }
+      'pt-BR': { title: "Luzes apagadas", description: "Transforme estrelas em luas com o mínimo de jogadas. Experimente cinco regras em 40 letreiros e um desafio diário." },
+      "vi": {"title": "Sau khi tắt đèn", "description": "Đổi sao thành trăng. Kế hoạch ít chuyển động nhất trên 40 dấu hiệu, 5 quy tắc chuyển đổi và một câu đố hàng ngày."},
+      "tr": {"title": "Işıklar sönünce", "description": "Yıldızları hilal haline getir. 40 işaret, 5 değişim kuralı ve günlük bir puzzle üzerinde en az hareketi planlayın."},
+      "id": {"title": "Saat Lampu Padam", "description": "Berubah bintang menjadi bulan sabit. Merencanakan gerakan yang paling sedikit di 40 tanda, lima peraturan switching dan teka-teki sehari-hari."},
+      "zh-TW": {"title": "熄燈之後", "description": "把星燈翻成彎月。試走五種聯動燈陣，用最少步解開四十塊招牌和每日新題。"},
+      "ru": {"title": "Когда погас свет", "description": "Превратите звезды в полумесяцы. Планируйте наименьшее количество ходов по 40 знакам, пяти правилам переключения и ежедневной головоломке."},
+      "it": {"title": "A luci spente", "description": "Trasforma le stelle in mezzaluna. Pianifica il minor numero di mosse attraverso 40 segni, cinque regole di commutazione e un puzzle giornaliero."}
     }
   },
   {
@@ -1529,7 +1967,13 @@ window.GAME_LIST = [
       fr: { title: "Clôtures au crayon", description: "Reliez les clôtures en une boucle en suivant les chiffres. 36 champs et un défi par jour." },
       de: { title: "Bleistiftzäune", description: "Ziehe nach den Zahlen einen einzigen Zaunring. 36 Felder und ein tägliches Rätsel." },
       es: { title: "Cercas a lápiz", description: "Guíate por los números y cierra una sola cerca en 36 campos y un reto diario." },
-      'pt-BR': { title: "Cercas a lápis", description: "Siga os números e forme uma única cerca fechada em 36 campos e no desafio diário." }
+      'pt-BR': { title: "Cercas a lápis", description: "Siga os números e forme uma única cerca fechada em 36 campos e no desafio diário." },
+      "vi": {"title": "Vẽ rào một nét", "description": "Theo các con số để tạo một vòng tròn trong 36 ô và một câu đố hàng ngày."},
+      "tr": {"title": "Tek çizgide çit", "description": "36 alan ve günlük bir puzzle'da bir döngü yapmak için sayıları takip edin."},
+      "id": {"title": "Pagar Satu Garis", "description": "Ikuti angka untuk membuat satu lingkaran di 36 lapangan dan teka-teki sehari-hari."},
+      "zh-TW": {"title": "一筆圍欄", "description": "按數字把田埂連成一圈圍欄，挑戰 36 張謎田和每日一題。"},
+      "ru": {"title": "Забор одной линией", "description": "Следуйте номера, чтобы сделать один петля в 36 областях и ежедневной головоломки."},
+      "it": {"title": "Recinto in un tratto", "description": "Seguire i numeri per fare un ciclo in 36 campi e un puzzle giornaliero."}
     }
   },
   {
@@ -1551,7 +1995,13 @@ window.GAME_LIST = [
       "fr": { title: "Slalom alpin", description: "Slalomez sur 12 pistes, accélérez aux portes dorées et défiez votre fantôme en coupe ou sur le tracé du jour." },
       "de": { title: "Bergslalom", description: "Fahre auf 12 Pisten durch goldene Tore für mehr Tempo und jage deinen Geist im Pokal und im Tagesrennen." },
       "es": { title: "Eslalon de montaña", description: "Recorre 12 pistas, acelera en las puertas doradas y supera a tu fantasma en copas y carreras diarias." },
-      "pt-BR": { title: "Slalom na serra", description: "Desça 12 pistas, acelere nos portões dourados e desafie seu fantasma nas copas e na corrida diária." }
+      "pt-BR": { title: "Slalom na serra", description: "Desça 12 pistas, acelere nos portões dourados e desafie seu fantasma nas copas e na corrida diária." },
+      "vi": {"title": "Trượt dốc núi", "description": "Cắt qua 12 đường đua, lấy cổng vàng cho tốc độ và đuổi theo ma của bạn trong các cốc và cuộc đua hàng ngày."},
+      "tr": {"title": "Dağda slalom", "description": "12 pist boyunca kaydır, hız için altın kapılara ulaş ve kupalarda ve günlük yarışlarda hayaletinizi kovalayınız."},
+      "id": {"title": "Slalom Gunung", "description": "Memotong melalui 12 jalur, mengambil gerbang emas untuk kecepatan dan mengejar hantu Anda dalam piala dan balapan harian."},
+      "zh-TW": {"title": "山道速降", "description": "在十二條雪道間壓刃過門，搶穿金旗加速，和自己的影子競逐巡迴杯與每日賽。"},
+      "ru": {"title": "Горный слалом", "description": "Вырезать через 12 трасс, взять золотые ворота для скорости и преследовать свой призрак в чашки и ежедневные гонки."},
+      "it": {"title": "Slalom in discesa", "description": "Carve attraverso 12 piste, prendere porte d'oro per la velocità e inseguire il tuo fantasma in coppe e gare giornaliere."}
     }
   },
   {
@@ -1573,7 +2023,13 @@ window.GAME_LIST = [
       "fr": { title: "Gardien après la classe", description: "Dix tirs pour déjouer les feintes et les effets et remporter la coupe de l’école." },
       "de": { title: "Torwart nach Schulschluss", description: "Lies Finten und Drall, halte sechs von zehn und kämpfe um den Schulpokal." },
       "es": { title: "Portero después de clase", description: "Lee los amagos y el efecto en diez penaltis y lucha por la copa escolar." },
-      "pt-BR": { title: "Goleiro depois da aula", description: "Leia as fintas e as curvas em dez pênaltis e dispute a copa da escola." }
+      "pt-BR": { title: "Goleiro depois da aula", description: "Leia as fintas e as curvas em dez pênaltis e dispute a copa da escola." },
+      "vi": {"title": "Thủ môn tan học", "description": "Đọc những lời giả vờ, đánh giá những cú xoay và ghi 6 trong 10 điểm để tiến vào vòng chung kết."},
+      "tr": {"title": "Okul çıkışı kaleci", "description": "Okul kupasında ilerlemek için sahteleri oku, döngüleri değerlendir ve ondan altı tanesini kurtar."},
+      "id": {"title": "Kiper Sepulang Sekolah", "description": "Baca pertunjukan, menilai curl dan menyimpan enam dari sepuluh untuk maju di piala sekolah."},
+      "zh-TW": {"title": "放學守門員", "description": "十球定勝負。識破假動作，預判弧線，撲向校園杯冠軍。"},
+      "ru": {"title": "Вратарь после уроков", "description": "Читайте притворства, судить завитки и сохранить шесть из десяти, чтобы продвинуться в школьной чашке."},
+      "it": {"title": "Portiere dopo scuola", "description": "Leggere finte, giudicare il ricciolo e salvare sei su dieci per avanzare nella coppa della scuola."}
     }
   },
   {
@@ -1595,7 +2051,13 @@ window.GAME_LIST = [
       "fr": { title: "Au fil du vent", description: "Jouez du fil sur 18 parcours, collectionnez quatre cerfs-volants et enchaînez piqués et vrilles." },
       "de": { title: "Drachen im Wind", description: "Sammle vier Drachen und verbinde auf 18 Routen Sturzflüge und Rollen." },
       "es": { title: "Cometa al viento", description: "Ajusta el hilo en 18 rutas, reúne cuatro cometas y encadena picados y giros entre banderas." },
-      "pt-BR": { title: "Pipa ao vento", description: "Controle a linha em 18 rotas, colecione quatro pipas e combine mergulhos e giros entre as bandeiras." }
+      "pt-BR": { title: "Pipa ao vento", description: "Controle a linha em 18 rotas, colecione quatro pipas e combine mergulhos e giros entre as bandeiras." },
+      "vi": {"title": "Diều đuổi gió", "description": "Đi theo đường 18 đường, thu thập 4 con diều và lặn và lăn giữa các lá cờ."},
+      "tr": {"title": "Rüzgârda uçurtma", "description": "18 rota boyunca çizgiyi çalıştırın, dört uçurtma toplayın ve bayraklar arasında zincir atlayın ve dönün."},
+      "id": {"title": "Layang-layang Angin", "description": "Jalankan garis melalui 18 rute, mengumpulkan empat layang-layang dan rantai menyelam dan gulung antara bendera."},
+      "zh-TW": {"title": "追風紙鳶", "description": "收放線借風闖過 18 條航線，集齊四款紙鳶，串起俯衝與翻轉。"},
+      "ru": {"title": "Воздушный змей", "description": "Работа линии через 18 маршрутов, собрать четыре воздушных змей и цепь ныряет и рулеток между флагами."},
+      "it": {"title": "Aquilone al vento", "description": "Lavora la linea attraverso 18 percorsi, raccogli quattro aquiloni e tuffi a catena e rotoli tra le bandiere."}
     }
   },
   {
@@ -1617,7 +2079,13 @@ window.GAME_LIST = [
       "fr": { title: "Jongleur de papier", description: "Jonglez avec balles, anneaux et foulards. Variez les hauteurs au fil de huit actes." },
       "de": { title: "Papierjongleur", description: "Jongliere mit Bällen, Ringen und Tüchern. Wechsle in acht Akten die Wurfhöhe." },
       "es": { title: "Malabarista de papel", description: "Alterna lanzamientos altos y bajos con pelotas, aros y pañuelos en ocho actos." },
-      "pt-BR": { title: "Malabarista de papel", description: "Alterne lances altos e baixos com bolas, aros e lenços em oito atos." }
+      "pt-BR": { title: "Malabarista de papel", description: "Alterne lances altos e baixos com bolas, aros e lenços em oito atos." },
+      "vi": {"title": "Tung hứng giấy", "description": "Đánh bóng, nhẫn và khăn. Trộn lẫn những cú ném cao và thấp trong 8 màn."},
+      "tr": {"title": "Kâğıt hokkabaz", "description": "Toplar, yüzükler ve şallar. Sekiz bölüm boyunca yüksek ve düşük atışları karıştır."},
+      "id": {"title": "Pesulap Kertas", "description": "Juggle bola, cincin dan scarf. Campurkan lemparan tinggi dan rendah melalui delapan aksi."},
+      "zh-TW": {"title": "紙偶雜耍", "description": "雙手拋接花球、飛環和絲巾，練出高低連拋，挑戰八幕演出。"},
+      "ru": {"title": "Бумажный жонглёр", "description": "Жунгли мячи, кольца и шарфы. Смешайте высокие и низкие броски через восемь актов."},
+      "it": {"title": "Giocoliere di carta", "description": "Giocoleria con palline, anelli e sciarpe. Mescolare alti e bassi lanci attraverso otto atti."}
     }
   },
   {
@@ -1639,7 +2107,13 @@ window.GAME_LIST = [
       "fr": { title: "Sur un fil", description: "Lisez les fanions sur 30 fils. Baissez-vous dans les rafales et planez sur un pied dès que le vent tombe." },
       "de": { title: "Auf einem Seil", description: "Lies die Fahnen auf 30 Seilen. Duck dich in Böen und gleite bei Windstille auf einem Fuß." },
       "es": { title: "Sobre un alambre", description: "Lee los banderines en 30 alambres. Agáchate ante las ráfagas y planea a un pie cuando amaine." },
-      "pt-BR": { title: "Por um fio", description: "Leia as bandeiras em 30 fios. Agache nas rajadas e plane num pé só quando o vento parar." }
+      "pt-BR": { title: "Por um fio", description: "Leia as bandeiras em 30 fios. Agache nas rajadas e plane num pé só quando o vento parar." },
+      "vi": {"title": "Đi dây", "description": "Đọc cờ trên 30 dây. Đứng thẳng khi gió thổi và bay bằng một chân khi gió giảm."},
+      "tr": {"title": "Tel üstünde", "description": "30 kablodaki bayrakları oku. Rüzgarın estiği anda rüzgara doğru eğilir ve tek ayağının üzerinde yüzer."},
+      "id": {"title": "Seutas Kawat", "description": "Baca bendera di 30 kabel. Berbaring di angin dan melayang dengan satu kaki ketika angin turun."},
+      "zh-TW": {"title": "一根鋼絲", "description": "撐紙傘，讀風旗，走過三十段鋼絲。迎風蹲穩，風歇時來個燕式！"},
+      "ru": {"title": "На канате", "description": "Считайте флаги на 30 проводах. Упрыгните в порыва и двигайтесь на одной ноге, когда ветер падает."},
+      "it": {"title": "Sopra un filo", "description": "Leggi le bandiere su 30 fili. Adagiati nelle raffiche e scivola su un piede quando il vento cala."}
     }
   },
   {
@@ -1661,7 +2135,13 @@ window.GAME_LIST = [
       "fr": { title: "À l’affût", description: "Trois habitats et 18 oiseaux à saisir en plein geste. Six vues pour le défi du jour." },
       "de": { title: "Wald im Sucher", description: "18 Vogelarten in drei Lebensräumen. Erfülle den Tagesauftrag mit sechs Fotos." },
       "es": { title: "Aves en el visor", description: "Capta los gestos de 18 aves en tres hábitats. Tienes seis fotos para el encargo diario." },
-      "pt-BR": { title: "Aves em foco", description: "Registre 18 aves em ação em três habitats. Cumpra o pedido do dia em seis fotos." }
+      "pt-BR": { title: "Aves em foco", description: "Registre 18 aves em ação em três habitats. Cumpra o pedido do dia em seis fotos." },
+      "vi": {"title": "Chụp ảnh trong rừng", "description": "Tới thăm ba môi trường sống và bắt 18 con chim trong hành động. Sáu khung cho mỗi nhiệm vụ mỗi ngày."},
+      "tr": {"title": "Orman fotoğrafçısı", "description": "Üç yaşam alanı ziyaret edin ve 18 kuşu hareket halinde yakalayın. Her gün için altı kere."},
+      "id": {"title": "Potret Hutan", "description": "Kunjungi tiga habitat dan menangkap 18 burung dalam aksi. Enam frame untuk tugas setiap hari."},
+      "zh-TW": {"title": "林間快門", "description": "探訪三處棲地，給十八種鳥拍招牌動作，用六張底片完成今日委託。"},
+      "ru": {"title": "Снимки в лесу", "description": "Посетите три места обитания и поймаете 18 птиц в действии. Шесть кадров для каждого ежедневного задания."},
+      "it": {"title": "Scatti nel bosco", "description": "Visita tre habitat e cattura 18 uccelli in azione. Sei fotogrammi per ogni assegnazione giornaliera."}
     }
   },
   {
@@ -1683,7 +2163,13 @@ window.GAME_LIST = [
       "fr": { title: "Le phare aux miroirs", description: "Sur 42 cartes et un défi quotidien, divisez les rayons et ouvrez les portes pour éclairer les phares." },
       "de": { title: "Der Spiegelleuchtturm", description: "Teile Licht, öffne Tore und entzünde die Leuchtfeuer auf 42 Karten und im Tagesrätsel." },
       "es": { title: "El faro de los espejos", description: "Divide la luz y abre compuertas para encender todos los faros en 42 cartas y un reto diario." },
-      "pt-BR": { title: "O farol dos espelhos", description: "Divida a luz e abra comportas para acender os faróis em 42 cartas e um desafio diário." }
+      "pt-BR": { title: "O farol dos espelhos", description: "Divida a luz e abra comportas para acender os faróis em 42 cartas e um desafio diário." },
+      "vi": {"title": "Hải đăng gương", "description": "Đánh phá các tia, vượt qua các dòng thủy triều và mở cổng để thắp sáng các tín hiệu trên 42 bản đồ và một thử thách hàng ngày."},
+      "tr": {"title": "Aynalı deniz feneri", "description": "42 harita ve günlük bir zorlukta, ışıkların aydınlatılması için parçalanmış ışınlar, gelgitler ve açık kapılar."},
+      "id": {"title": "Mercusuar Cermin", "description": "Berkas terbagi, melintasi pasang surut dan gerbang terbuka untuk menyala beacon pada 42 peta dan tantangan sehari-hari."},
+      "zh-TW": {"title": "鏡面燈塔", "description": "在 42 張海圖和每日挑戰中轉鏡分光，穿過潮門、開啟水閘，點亮整片燈塔群。"},
+      "ru": {"title": "Зеркальный маяк", "description": "Разделите лучи, пересечь приливы и открытые ворота, чтобы осветить маяки на 42 графиков и ежедневный вызов."},
+      "it": {"title": "Faro di specchi", "description": "Dividi i raggi, attraversa le maree e apri i cancelli per illuminare i fari su 42 mappe e una sfida giornaliera."}
     }
   },
   {
@@ -1729,7 +2215,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "O ascensorista",
         "description": "Planeje paradas e zonas em cinco andares. Reserve espaço para malas e passageiros com pressa em cinco dias de turnos e um desafio diário."
-      }
+      },
+      "vi": {"title": "Trực thang máy", "description": "Kế hoạch dừng trên 5 tầng. Chọn khu vực lên tàu và tiết kiệm chỗ cho hành lý và những người đi bộ vội vã trong 5 ngày và một thử thách hàng ngày."},
+      "tr": {"title": "Asansör görevlisi", "description": "Plan beş kat üzerinde durdu. Beş gün boyunca ve günlük bir zorlukla, binme bölgelerini seçin ve bagaj ve aceleci bisikletçiler için yer ayırın."},
+      "id": {"title": "Petugas Lift", "description": "Rencana berhenti di lima lantai. Pilih zona pendaratan dan simpan ruang untuk bagasi dan pengendara yang terburu-buru selama lima hari dan tantangan sehari-hari."},
+      "zh-TW": {"title": "電梯值班員", "description": "在五層老樓排好停靠順序，分割槽接客，為行李和急客留座。挑戰五天班表和每日客流。"},
+      "ru": {"title": "Лифтёр", "description": "План остановок на пяти этажах. Выберите зоны посадки и сохраните место для багажа и спешивших гонщиков в течение пяти дней и ежедневного вызова."},
+      "it": {"title": "Ascensorista", "description": "Piano ferma su cinque piani. Scegli le zone di imbarco e risparmia spazio per i bagagli e i ciclisti in fretta per cinque giorni e una sfida giornaliera."}
     }
   },
   {
@@ -1774,7 +2266,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "A última balsa",
         "description": "Observe a maré, escolha quem rema e guarde óleo para a volta. Ache a rota mais curta em 30 travessias e no desafio diário."
-      }
+      },
+      "vi": {"title": "Chuyến phà cuối", "description": "Đọc thủy triều, chọn một người chèo thuyền và tiết kiệm dầu cho chuyến trở về. Tìm đường ngắn nhất ở 30 ngã tư và trong một câu đố hàng ngày."},
+      "tr": {"title": "Son vapur", "description": "Gelgitleri oku, kürekçi seç ve dönüş için yakıt biriktir. Günlük bir puzzle'da 30 geçişte en kısa yolu bul."},
+      "id": {"title": "Feri Terakhir", "description": "Baca pasang surut, pilih dayung dan simpan minyak untuk pulang. Cari rute terpendek di 30 persimpangan dan dalam teka-teki sehari-hari."},
+      "zh-TW": {"title": "最後一班渡船", "description": "看潮汐，選掌舵人，給回程留點燈油。三十處渡口和每日一渡，等你找出最短航線。"},
+      "ru": {"title": "Последний паром", "description": "Читайте прилив, выбирайте гребца и сохраняйте масло для возвращения. Найти кратчайший маршрут на 30 пересечениях и в ежедневной головоломке."},
+      "it": {"title": "L’ultimo traghetto", "description": "Leggere la marea, scegliere un vogatore e risparmiare l'olio per il ritorno. Trova il percorso più breve a 30 incroci e in un puzzle giornaliero."}
     }
   },
   {
@@ -1796,7 +2294,13 @@ window.GAME_LIST = [
       "fr": { title: "L’atelier d’horlogerie", description: "Reliez deux étages de roues et réglez le sens et les tours des aiguilles dans 30 réparations et un défi quotidien." },
       "de": { title: "Die Uhrmacherwerkstatt", description: "Verbinde zwei Zahnradebenen und stimme Richtung und Umdrehungen beider Zeiger ab. 30 Reparaturen und ein Tagesauftrag warten." },
       "es": { title: "El taller de relojería", description: "Conecta dos niveles de engranajes y ajusta el sentido y las vueltas de las dos agujas en 30 encargos y un reto diario." },
-      "pt-BR": { title: "Oficina de relojoaria", description: "Encaixe engrenagens em dois níveis e ajuste o sentido e as voltas dos ponteiros em 30 reparos e um desafio diário." }
+      "pt-BR": { title: "Oficina de relojoaria", description: "Encaixe engrenagens em dois níveis e ajuste o sentido e as voltas dos ponteiros em 30 reparos e um desafio diário." },
+      "vi": {"title": "Tiệm đồng hồ", "description": "Đặt bánh răng trên hai lớp và phù hợp với cả hai hướng của tay và chuyển trong 30 sửa chữa và một lệnh hàng ngày."},
+      "tr": {"title": "Saatçi dükkânı", "description": "İki katmanlı dişlileri tak ve her iki elin yönünü ve dönüşünü 30 tamir ve günlük bir emre göre eşleştir."},
+      "id": {"title": "Bengkel Jam", "description": "Menyesuaikan roda gigi di dua lapisan dan sesuaikan arah kedua tangan dan putaran dalam 30 perbaikan dan perintah sehari-hari."},
+      "zh-TW": {"title": "機械鐘錶鋪", "description": "挑齒輪、換層傳動，校準雙針的轉向和圈數。完成 30 張維修單，再試每日單。"},
+      "ru": {"title": "Часовая мастерская", "description": "Настройте колеса на двух слоях и соответствуйте направлениям и поворотам обеих рук в 30 ремонтах и ежедневном заказе."},
+      "it": {"title": "Bottega dell’orologiaio", "description": "Montare gli ingranaggi su due strati e abbinare le direzioni e le rotazioni di entrambe le mani in 30 riparazioni e un ordine giornaliero."}
     }
   },
   {
@@ -1818,7 +2322,13 @@ window.GAME_LIST = [
       "fr": { title: "Le labyrinthe des échos", description: "Trois échos par labyrinthe pour guider une chauve-souris à travers 60 grottes. Dans les 18 défis et le dédale du jour, découvrez lucioles, spirales et cristaux." },
       "de": { title: "Echolabyrinth", description: "Führe eine Fledermaus mit je drei Echos durch 60 Labyrinthe. In 18 weiteren Höhlen und im Tagesrätsel warten Glühwürmchen, Wirbel und Kristalle." },
       "es": { title: "El laberinto de los ecos", description: "Guía al murciélago por 60 laberintos con tres ecos en cada uno. Descubre luciérnagas, espirales y cristales en 18 cuevas extra y el reto diario." },
-      "pt-BR": { title: "Labirinto dos Ecos", description: "Guie o morcego por 60 labirintos com três ecos em cada um. Descubra vaga-lumes, espirais e cristais em 18 cavernas extras e no desafio diário." }
+      "pt-BR": { title: "Labirinto dos Ecos", description: "Guie o morcego por 60 labirintos com três ecos em cada um. Descubra vaga-lumes, espirais e cristais em 18 cavernas extras e no desafio diário." },
+      "vi": {"title": "Mê cung vọng âm", "description": "Đưa một con dơi qua 60 mê cung với mỗi mê cung có ba tiếng vang. Lấy đom đóm, xoay qua các vòng xoắn và tinh thể ánh sáng trong 18 hang động và một mê cung hàng ngày."},
+      "tr": {"title": "Yankı labirenti", "description": "Yarasayı her biri üç yankı olan 60 labirentten geçirin. Ateş böceği topla, spiraller ve ışık kristalleri içinde 18 ek mağara ve günlük labirent."},
+      "id": {"title": "Labirin Gema", "description": "Panduan kelelawar melalui 60 labirin dengan tiga gema masing-masing. Kumpulkan kunang-kunang, berputar melalui spiral dan kristal cahaya di 18 gua tambahan dan labirin harian."},
+      "zh-TW": {"title": "回聲迷宮", "description": "用三次回聲帶小蝙蝠飛出 60 座迷宮。再闖 18 關與每日洞穴，追螢火、穿渦洞、點亮晶石。"},
+      "ru": {"title": "Лабиринт эха", "description": "Руководство летучей мыши через 60 лабиринты с тремя эхо каждый. Собирайте светушки, пробирайтесь через спирали и кристаллы света в 18 дополнительных пещерах и ежедневном лабиринте."},
+      "it": {"title": "Labirinto degli echi", "description": "Guida un pipistrello attraverso 60 labirinti con tre echi ciascuno. Raccogli lucciole, attraversa spirali e cristalli di luce in 18 grotte extra e un labirinto giornaliero."}
     }
   },
   {
@@ -1864,7 +2374,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Ateliê de xilogravura",
         "description": "Misture tintas e alinhe as cruzes de 24 xilogravuras ou grave, sobreponha e guarde suas próprias estampas."
-      }
+      },
+      "vi": {"title": "Xưởng khắc gỗ", "description": "Trộn mực và xếp hàng các chữ thập cho 24 khắc gỗ, hoặc khắc, lớp và thu thập bản in của riêng bạn."},
+      "tr": {"title": "Ahşap baskı", "description": "Mürekkepleri karıştır ve 24 ahşap oyma için haçları sırala, ya da oyma, katman ve kendi baskılarınızı topla."},
+      "id": {"title": "Cetak Kayu", "description": "Campurkan tinta dan garis salib untuk 24 woodcuts, atau ukir, lapisan dan mengumpulkan cetakan Anda sendiri."},
+      "zh-TW": {"title": "木版套色", "description": "調出漸變墨色，對準十字印出 24 幅版畫。也能自由刻版、疊印，收藏自己的作品。"},
+      "ru": {"title": "Ксилография", "description": "Смешайте чернила и выстроить кресты для 24 деревопечати, или резьба, слои и собирать свои собственные отпечатки."},
+      "it": {"title": "Stampe su legno", "description": "Mescola gli inchiostri e allinea le croci per 24 xilografie, oppure intaglia, stratifica e colleziona le tue stampe."}
     }
   },
   {
@@ -1886,7 +2402,13 @@ window.GAME_LIST = [
       "fr": { title: "Bataille sur quadrillage", description: "Cachez vos bateaux entre les récifs. Jouez en solo, à deux sur le même écran ou relevez 12 défis." },
       "de": { title: "Flotte im Raster", description: "Verstecke Schiffe zwischen Riffen. Spiele gegen den Computer, zu zweit am selben Gerät oder löse 12 Rätsel." },
       "es": { title: "Flota en cuadrícula", description: "Esconde barcos de distintas formas entre arrecifes. Juega a solas, por turnos en pareja o resuelve 12 retos." },
-      "pt-BR": { title: "Frota na grade", description: "Esconda barcos entre recifes. Jogue contra o computador, reveze com um amigo ou resolva 12 desafios." }
+      "pt-BR": { title: "Frota na grade", description: "Esconda barcos entre recifes. Jogue contra o computador, reveze com um amigo ou resolva 12 desafios." },
+      "vi": {"title": "Hạm đội ô vuông", "description": "Giấu những con thuyền hình giữa những rạn san hô. Chơi máy tính, chuyển thiết bị cho bạn bè hoặc giải 12 câu đố."},
+      "tr": {"title": "Kareli filo", "description": "Resiflerin arasından tekneler sakla. Bilgisayarla oynayın, cihazı bir arkadaşa verin veya 12 puzzle çözün."},
+      "id": {"title": "Armada Petak", "description": "Sembunyikan perahu berbentuk di antara terumbu karang. Bermain dengan komputer, menyerahkan perangkat ke teman atau menyelesaikan 12 teka-teki."},
+      "zh-TW": {"title": "方格艦隊", "description": "在礁石間藏好異形小船，輪流翻格找齊船隊。可與好友同屏對局，或解開 12 道殘局。"},
+      "ru": {"title": "Морской бой", "description": "Скрыть формы лодок среди рифов. Играйте на компьютере, передайте устройство другу или решите 12 головоломок."},
+      "it": {"title": "Flotta a quadretti", "description": "Nascondi barche a forma di barca tra le barriere coralline. Gioca al computer, passa il dispositivo a un amico o risolvi 12 puzzle."}
     }
   },
   {
@@ -1908,7 +2430,13 @@ window.GAME_LIST = [
       "fr": { "title": "Reversi sur papier", "description": "Retournez les pions et prenez les coins. Quatre niveaux, duo et circuit. Testez des variantes en cours et en révision." },
       "de": { "title": "Reversi auf Papier", "description": "Drehe Steine und sichere Ecken. Spiele auf vier Stufen, zu zweit oder auf Tour. Teste Varianten in Kurs und Analyse." },
       "es": { "title": "Reversi de papel", "description": "Voltea fichas y gana esquinas. Juega en cuatro niveles, en pareja o de gira. Prueba variantes en clases y al repasar." },
-      "pt-BR": { "title": "Reversi de papel", "description": "Vire peças e dispute os cantos. Jogue em quatro níveis, em dupla ou no circuito. Teste variantes nas aulas e nas revisões." }
+      "pt-BR": { "title": "Reversi de papel", "description": "Vire peças e dispute os cantos. Jogue em quatro níveis, em dupla ou no circuito. Teste variantes nas aulas e nas revisões." },
+      "vi": {"title": "Cờ lật", "description": "Bẫy đĩa và chiếm góc. Đối mặt với bốn cấp CPU, chơi với bạn hoặc đi qua bốn bảng. Thử những câu mới trong bài học và lặp lại."},
+      "tr": {"title": "Kâğıt reversi", "description": "Diskleri yakala ve köşeleri al. Dört CPU seviyesine karşı, bir arkadaşla oyna veya dört tahta turu yap. Derslerde ve tekrarlarda yeni cümleler deneme."},
+      "id": {"title": "Reversi Kertas", "description": "Jebakan disk dan menuntut sudut. Berhadapan dengan empat tingkat CPU, bermain dengan teman atau tur empat papan. Cobalah baris baru dalam pelajaran dan replay."},
+      "zh-TW": {"title": "紙間黑白棋", "description": "夾子翻色，爭奪四角。挑戰四檔電腦和巡迴賽，或與好友同屏對弈，在棋課與覆盤中試走妙手。"},
+      "ru": {"title": "Реверси на бумаге", "description": "Захват дисков и углов. Сторона четыре уровня CPU, играть друг или тур четыре доски. Попробуйте новые строки в уроках и повторах."},
+      "it": {"title": "Reversi di carta", "description": "Trap dischi e rivendicare angoli. Affronta quattro livelli CPU, gioca con un amico o visita quattro tavole. Prova nuove frasi nelle lezioni e nei replay."}
     }
   },
   {
@@ -1929,7 +2457,13 @@ window.GAME_LIST = [
       "fr": { title: "Le carnet des cinq dés", description: "Gardez des dés, relancez et remplissez huit lignes. Affrontez Renard ou Hibou, ou résolvez des finales à jets visibles." },
       "de": { title: "Fünf Würfel im Heft", description: "Behalte Würfel, würfle erneut und fülle acht Zeilen. Spiele gegen Fuchs oder Eule oder löse Endspiele mit offenen Würfen." },
       "es": { title: "El cuaderno de cinco dados", description: "Guarda dados, vuelve a tirar y llena ocho casillas. Juega contra Zorro o Búho o resuelve finales con tiradas a la vista." },
-      "pt-BR": { title: "Caderno dos cinco dados", description: "Guarde dados, role de novo e preencha oito linhas. Enfrente Raposa ou Coruja ou resolva finais com jogadas à vista." }
+      "pt-BR": { title: "Caderno dos cinco dados", description: "Guarde dados, role de novo e preencha oito linhas. Enfrente Raposa ou Coruja ou resolva finais com jogadas à vista." },
+      "vi": {"title": "Năm viên xúc xắc", "description": "Giữ con đĩa, lăn lại và điền tám dòng mỗi lần. Đối mặt Fox hoặc Owl, hoặc kế hoạch trước trong các câu đố mở."},
+      "tr": {"title": "Beş zar", "description": "Zarı tut, tekrar at ve sekiz satırı bir kez doldur. Fox veya Owl ile yüzleş, veya açık-roll puzzle'larda ön planda planla."},
+      "id": {"title": "Lima Dadu", "description": "Pegang dadu, reroll dan isi delapan baris sekali setiap. Berhadapan dengan Fox atau Owl, atau merencanakan ke depan dalam teka-teki terbuka."},
+      "zh-TW": {"title": "五骰記分簿", "description": "留骰、重擲，八欄各記一次。和赤狐、夜梟比一局，或看準骰序破解殘局。"},
+      "ru": {"title": "Пять костей", "description": "Держите кости, перебросьте и заполните восемь линий один раз каждая. Стойте лицом к лицу с лисой или совой или планируйте вперед в открытых головоломках."},
+      "it": {"title": "Cinque dadi", "description": "Tenere i dadi, rilanciare e riempire otto linee una volta ciascuna. Affronta Fox o Owl, o pianifica in anticipo nei puzzle a rotazione libera."}
     }
   },
   {
@@ -1951,7 +2485,13 @@ window.GAME_LIST = [
       fr: { title: "La Pipopipette", description: "Fermez une case pour rejouer. Affrontez un ami ou l’ordinateur et maîtrisez les chaînes avec les leçons et le défi du jour." },
       de: { title: "Käsekästchen", description: "Schließe ein Kästchen und zieh erneut. Spiele zu zweit oder gegen den Computer und übe Ketten in Lektionen und Tagesrätseln." },
       es: { title: "Timbiriche", description: "Cierra una casilla para repetir turno. Juega contra un amigo o la computadora y domina las cadenas con lecciones y retos diarios." },
-      "pt-BR": { title: "Pontos e quadrados", description: "Feche um quadrado e jogue de novo. Enfrente um amigo ou o computador e domine as cadeias nas lições e nos desafios diários." }
+      "pt-BR": { title: "Pontos e quadrados", description: "Feche um quadrado e jogue de novo. Enfrente um amigo ou o computador e domine as cadeias nas lições e nos desafios diários." },
+      "vi": {"title": "Nối chấm tạo ô", "description": "Đóng một hộp để vẽ lại. Đối mặt với một người bạn hoặc máy tính, sau đó học cách chơi chuỗi trong các bài học và câu đố hàng ngày."},
+      "tr": {"title": "Noktalar ve kutular", "description": "Tekrar çizmek için kutuyu kapatın. Bir arkadaşla ya da bilgisayarla yüzleş, sonra derslerde zincirleri ve günlük puzzleları öğren."},
+      "id": {"title": "Titik dan Kotak", "description": "Tutup kotak untuk menggambar lagi. Berhadapan dengan teman atau komputer, lalu menguasainya dalam pelajaran dan teka-teki sehari-hari."},
+      "zh-TW": {"title": "點格成方", "description": "點線封格再走一筆。跟電腦或好友較量，在殘局課和每日挑戰裡學會留兩格、搶長鏈。"},
+      "ru": {"title": "Точки и квадраты", "description": "Закрыть коробку, чтобы нарисовать снова. Стойте лицом к лицу с другом или компьютером, а затем освоите цепи в уроках и ежедневных головоломках."},
+      "it": {"title": "Punti e quadrati", "description": "Chiudere una casella per disegnare di nuovo. Affronta un amico o il computer, poi padroneggia le catene nelle lezioni e nei puzzle quotidiani."}
     }
   },
   {
@@ -1972,7 +2512,13 @@ window.GAME_LIST = [
       "fr": { "title": "Solitaire à billes", "description": "Sautez par-dessus les pois pour n’en garder qu’un. Enchaînez les sauts et visez les étoiles dans 120 défis sur neuf plateaux, plus un défi quotidien." },
       "de": { "title": "Stecksolitär", "description": "Springe über Erbsen, bis nur eine bleibt. Verkette Sprünge und triff die Sterne in 120 Rätseln auf neun Brettern. Dazu gibt es ein Tagesrätsel." },
       "es": { "title": "Solitario de clavijas", "description": "Salta sobre los guisantes y deja solo uno. Encadena saltos y apunta a las estrellas en 120 retos en nueve tableros y un desafío diario." },
-      "pt-BR": { "title": "Resta Um", "description": "Pule sobre as ervilhas até sobrar uma. Emende saltos e mire nas estrelas em 120 desafios em nove tabuleiros, além do desafio diário." }
+      "pt-BR": { "title": "Resta Um", "description": "Pule sobre as ervilhas até sobrar uma. Emende saltos e mire nas estrelas em 120 desafios em nove tabuleiros, além do desafio diário." },
+      "vi": {"title": "Nhảy chốt", "description": "Nhảy qua đậu và để lại một cái. Link nhảy và hạ cánh trên các ngôi sao trong 120 câu đố trên chín bảng, cộng thêm một thử thách hàng ngày."},
+      "tr": {"title": "Tek taş", "description": "Bezelyeleri atla ve sadece bir tanesini bırak. Link atlayışlar ve yıldızlar üzerinde 120 puzzle dokuz tahta üzerinde, artı günlük bir zorluk."},
+      "id": {"title": "Pasak Tunggal", "description": "Hop di atas kacang dan tinggalkan hanya satu. Link melompat dan mendarat di bintang-bintang dalam 120 teka-teki di sembilan papan, plus tantangan sehari-hari."},
+      "zh-TW": {"title": "孤子跳棋", "description": "跳過相鄰的青豆，只留最後一顆。九種棋盤、120 局和每日一題，試試一手連跳，落進星孔。"},
+      "ru": {"title": "Солитер с фишками", "description": "Хоп через горох и оставить только один. Связать прыжки и посадку на звезды в 120 головоломок на девять досок, плюс ежедневный вызов."},
+      "it": {"title": "Solitario a pioli", "description": "Saltare sopra i piselli e lasciarne solo uno. Collega i salti e atterrare sulle stelle in 120 puzzle in nove tavole, più una sfida giornaliera."}
     }
   },
   {
@@ -1994,7 +2540,13 @@ window.GAME_LIST = [
       "fr": { title: "Sept jours sur l’île", description: "Trois dés par jour pour préparer le camp selon la météo. En sept jours, construisez un radeau ou allumez trois feux de détresse." },
       "de": { title: "Sieben Tage auf der Insel", description: "Plane mit drei Würfeln pro Tag und behalte das Wetter im Blick. Baue in sieben Tagen ein Floß oder entzünde drei Signalfeuer." },
       "es": { title: "Siete días en la isla", description: "Reparte tres dados al día según el clima y abastece el campamento. Tienes siete días para construir una balsa o encender tres hogueras de señal." },
-      "pt-BR": { title: "Sete dias na ilha", description: "Distribua três dados por dia conforme o clima e abasteça o acampamento. Em sete dias, faça uma jangada ou acenda três fogueiras de sinalização." }
+      "pt-BR": { title: "Sete dias na ilha", description: "Distribua três dados por dia conforme o clima e abasteça o acampamento. Em sete dias, faça uma jangada ou acenda três fogueiras de sinalização." },
+      "vi": {"title": "Bảy ngày trên đảo", "description": "Đặt 3 con số mỗi ngày, đọc thời tiết và chuẩn bị cho trại. Xây dựng một chiếc bè hoặc thắp sáng ba ngọn lửa trong bảy ngày."},
+      "tr": {"title": "Adada yedi gün", "description": "Günde üç zarf ver, hava durumu oku ve kampınızı doldur. Yedi gün içinde bir sal inşa et ya da üç sinyal ateşi yak."},
+      "id": {"title": "Tujuh Hari di Pulau", "description": "Berikan tiga dadu sehari, baca cuaca dan stok kampmu. Buatlah rakit atau nyalakan tiga api sinyal dalam tujuh hari."},
+      "zh-TW": {"title": "荒島七日", "description": "每天分配三枚骰子，預判風雨，搭營備糧。七天內造筏出海，或點燃三次信火等船來。"},
+      "ru": {"title": "Семь дней на острове", "description": "Назначайте три кости в день, читайте погоду и запасайтесь для лагеря. Постройте плот или зажигайте три сигнальных огня за семь дней."},
+      "it": {"title": "Sette giorni sull’isola", "description": "Assegna tre dadi al giorno, leggi il meteo e rifornisci il tuo campo. Costruisci una zattera o accendi tre fuochi di segnalazione in sette giorni."}
     }
   },
   {
@@ -2016,7 +2568,13 @@ window.GAME_LIST = [
       "fr": { title: "Fleurs de saison", description: "Adaptez vos achats à la météo et vos bouquets aux goûts des clients. Faites grandir votre boutique au fil des saisons." },
       "de": { title: "Blumen bei jedem Wetter", description: "Kaufe nach Wetterlage ein und binde Wunschsträuße. Baue deinen Laden über vier Jahreszeiten aus." },
       "es": { title: "Flores entre sol y lluvia", description: "Compra según el tiempo y prepara ramos al gusto de tus clientes. Haz crecer tu floristería en cuatro estaciones." },
-      "pt-BR": { title: "Floricultura Sol e Chuva", description: "Compre de acordo com o tempo e monte buquês ao gosto dos clientes. Expanda sua floricultura ao longo das quatro estações." }
+      "pt-BR": { title: "Floricultura Sol e Chuva", description: "Compre de acordo com o tempo e monte buquês ao gosto dos clientes. Expanda sua floricultura ao longo das quatro estações." },
+      "vi": {"title": "Tiệm hoa nắng mưa", "description": "Để sẵn sàng cho thời tiết và dệt hoa theo từng đơn hàng. Tăng trưởng cửa hàng của anh qua bốn mùa."},
+      "tr": {"title": "Dört mevsim çiçekçi", "description": "Havaya göre stok yapın ve her sipariş için buketler hazırlayın. Dört mevsim boyunca dükkanını büyüt."},
+      "id": {"title": "Toko Bunga Segala Cuaca", "description": "Stok untuk cuaca dan menyesuaikan buket untuk setiap pesanan. Perbanyak tokomu selama empat musim."},
+      "zh-TW": {"title": "晴雨花鋪", "description": "看晴雨備花，按客人喜好扎束。趕在花謝前接好訂單，擴建你的四季花鋪。"},
+      "ru": {"title": "Цветы в любую погоду", "description": "Запас для погоды и шить букеты для каждого заказа. Растите свой магазин через четыре сезона."},
+      "it": {"title": "Fiori con sole e pioggia", "description": "Fai scorta per il tempo e personalizza i bouquet per ogni ordine. Fai crescere il tuo negozio attraverso quattro stagioni."}
     }
   },
   {
@@ -2038,7 +2596,13 @@ window.GAME_LIST = [
       "fr": { title: "Carnet de l’estran", description: "Suivez les traces au fil des marées. Remplissez les missions des quatre saisons et notez 50 espèces." },
       "de": { title: "Watt-Tagebuch", description: "Lies die Spuren im Watt, erfülle Aufträge in vier Jahreszeiten und erfasse 50 Arten." },
       "es": { title: "Diario de la bajamar", description: "Sigue rastros y mareas, cumple encargos en las cuatro estaciones y anota 50 especies." },
-      "pt-BR": { title: "Diário da maré", description: "Siga rastros e marés, cumpra pedidos nas quatro estações e registre 50 espécies." }
+      "pt-BR": { title: "Diário da maré", description: "Siga rastros e marés, cumpra pedidos nas quatro estações e registre 50 espécies." },
+      "vi": {"title": "Nhật ký thủy triều", "description": "Theo dấu vết và sóng gió qua bốn mùa. Thời gian chuyến đi của anh để ghi lại 50 loài và đáp ứng yêu cầu bờ biển."},
+      "tr": {"title": "Gelgit günlüğü", "description": "Dört mevsim boyunca izleri ve dalgaları takip et. Yolculuklarınızı 50 tür kaydetmek ve kıyı taleplerini karşılamak için zamanlayın."},
+      "id": {"title": "Jurnal Pasang Surut", "description": "Ikuti jejak dan ripples melalui empat musim. Waktu perjalanan Anda untuk merekam 50 spesies dan memenuhi permintaan pantai."},
+      "zh-TW": {"title": "趕海日記", "description": "循著沙孔和水紋趕海，趁潮水合適完成四季委託，把 50 種海邊生物畫進圖鑑。"},
+      "ru": {"title": "Дневник отливов", "description": "Следуйте следам и волнам четырех сезонов. Время ваших поездок, чтобы записать 50 видов и заполнить береговые запросы."},
+      "it": {"title": "Diario delle maree", "description": "Segui le tracce e le onde attraverso quattro stagioni. Cronometra i tuoi viaggi per registrare 50 specie e soddisfare le richieste di sbarco."}
     }
   },
   {
@@ -2059,7 +2623,13 @@ window.GAME_LIST = [
       "fr": { title: "Les enchères du grenier", description: "Vérifiez les sceaux et devinez les limites de vos rivaux. Cinq jours pour réunir les objets commandés." },
       "de": { title: "Die Dachbodenauktion", description: "Prüfe die Siegel und schätze die Gebote deiner Rivalen. Erfülle in fünf Auktionstagen deine Sammelaufträge." },
       "es": { title: "Subasta en el desván", description: "Comprueba sellos y calcula hasta dónde pujarán tus rivales. Completa encargos en cinco días de subastas." },
-      "pt-BR": { title: "Leilão no sótão", description: "Confira os selos e descubra até onde seus rivais vão. Complete encomendas em cinco dias de leilões." }
+      "pt-BR": { title: "Leilão no sótão", description: "Confira os selos e descubra até onde seus rivais vão. Complete encomendas em cinco dias de leilões." },
+      "vi": {"title": "Đấu giá gác mái", "description": "Kiểm tra các con dấu và đọc các đối thủ của anh trong 5 ngày đấu giá. Đưa tiền của anh để hoàn thành một đơn hàng."},
+      "tr": {"title": "Tavan arası mezadı", "description": "Mühürleri kontrol et ve beş gün boyunca rakiplerinizi oku. Toptancıların siparişini doldurmak için çiplerinizi uzatın."},
+      "id": {"title": "Lelang Loteng", "description": "Periksa segel dan baca lawanmu selama lima hari lelang. Rentang chip Anda untuk mengisi pesanan kolektor."},
+      "zh-TW": {"title": "舊物拍賣會", "description": "核對落款與來源印記，揣摩兩位藏家的出價上限。在五天的拍賣中，用有限籌碼湊齊委託藏品。"},
+      "ru": {"title": "Аукцион на чердаке", "description": "Проверьте печати и прочитать своих соперников в течение пяти дней аукционов. Растяните свои фишки, чтобы заполнить заказ коллекционера."},
+      "it": {"title": "Asta in soffitta", "description": "Controlla i sigilli e leggi i tuoi rivali in cinque giorni di aste. Allungare le tue chips per riempire un ordine del collezionista."}
     }
   },
   {
@@ -2081,7 +2651,13 @@ window.GAME_LIST = [
       "fr": { title: "L’Auberge des cimes", description: "Attribuez six chambres, installez lucarnes et poêles, puis fidélisez vos clients pour payer le loyer." },
       "de": { title: "Bergherberge", description: "Vergib sechs Zimmer, baue Dachfenster und Öfen ein und gewinne Stammgäste für die Wochenmiete." },
       "es": { title: "Posada de montaña", description: "Asigna seis cuartos, instala tragaluces y estufas y gana clientes fieles para pagar el alquiler." },
-      "pt-BR": { title: "Pousada da Serra", description: "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel." }
+      "pt-BR": { title: "Pousada da Serra", description: "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel." },
+      "vi": {"title": "Quán trọ sườn núi", "description": "Lấp đầy sáu phòng, lắp cửa sổ và lò nướng, và thu hút khách hàng thường xuyên trước khi thuê nhà đến hạn."},
+      "tr": {"title": "Dağ hanı", "description": "Altı oda doldur, pencere ve mutfak tak ve kira ödenmeden önce düzenli müşterileri kazan."},
+      "id": {"title": "Penginapan Bukit", "description": "Isi enam kamar, pasang jendela langit-langit dan kompor, dan dapatkan pelanggan tetap sebelum sewa tiba."},
+      "zh-TW": {"title": "山間小旅館", "description": "為六間客房排房，改造天窗與暖爐，留住熟客，迎接週末賬單。"},
+      "ru": {"title": "Горная гостиница", "description": "Заполните шесть комнат, установите светильники и печи и завоевайте постоянных клиентов, прежде чем придется платить аренду."},
+      "it": {"title": "Locanda sul colle", "description": "Riempi sei stanze, monta lucernari e stufe e conquista i clienti abituali prima che l'affitto sia dovuto."}
     }
   },
   {
@@ -2103,7 +2679,13 @@ window.GAME_LIST = [
       "fr": { title: "Boîte à musique à manivelle", description: "Perforez la bande et tournez la manivelle. En silence, réparez 16 motifs et transformez vos dessins en énigmes." },
       "de": { title: "Die Kurbelspieluhr", description: "Stanze Löcher und drehe die Kurbel. Repariere in aller Ruhe 16 Papiermuster und verwandle eigene Bilder in Rätsel." },
       "es": { title: "Caja de música de manivela", description: "Perfora la tira y gira la manivela. Restaura 16 diseños en silencio y convierte los tuyos en rompecabezas." },
-      "pt-BR": { title: "Caixinha de música de manivela", description: "Perfure a tira e gire a manivela. Restaure 16 desenhos em silêncio e transforme os seus em quebra-cabeças." }
+      "pt-BR": { title: "Caixinha de música de manivela", description: "Perfure a tira e gire a manivela. Restaure 16 desenhos em silêncio e transforme os seus em quebra-cabeças." },
+      "vi": {"title": "Hộp nhạc quay tay", "description": "Đập một cuộn giấy và quay cái bánh xe, hoặc khôi phục 16 thiết kế giấy trong im lặng và biến nó thành câu đố của riêng bạn."},
+      "tr": {"title": "Kollu müzik kutusu", "description": "Bir ruloyu delip döndürebilirsin, ya da sessizce 16 kağıt tasarımı yeniden oluşturabilirsin ve kendi tasarımların puzzle'lara dönüşebilir."},
+      "id": {"title": "Kotak Musik Engkol", "description": "Punch roll dan putar crank, atau memulihkan 16 desain kertas dalam diam dan mengubah Anda sendiri menjadi teka-teki."},
+      "zh-TW": {"title": "手搖八音盒", "description": "對照參考譜打孔，搖動八音盒。也能靜靜修復十六張紙帶，把收藏的圖案變成謎題。"},
+      "ru": {"title": "Музыкальная шкатулка", "description": "Вы можете пробиваться в рулон и поворачивать ручку, или восстанавливать 16 бумажных дизайнов в тишине и превращать их в головоломки."},
+      "it": {"title": "Carillon a manovella", "description": "Perfora un rotolo e gira la manovella, oppure ripristina 16 disegni di carta in silenzio e trasformali in puzzle."}
     }
   },
   {
@@ -2125,7 +2707,13 @@ window.GAME_LIST = [
       "fr": { title: "Bureau de poste n° 99", description: "Suivez les indices dans quatre quartiers, collectionnez 24 timbres et livrez trois nouvelles lettres par jour." },
       "de": { title: "Postamt Nr. 99", description: "Folge den Hinweisen durch vier Viertel, sammle 24 Marken und stelle täglich drei neue Briefe zu." },
       "es": { title: "Oficina de Correos n.º 99", description: "Sigue las pistas por cuatro barrios, reúne 24 sellos y reparte tres cartas nuevas cada día." },
-      "pt-BR": { title: "Agência Postal Nº 99", description: "Siga as pistas por quatro bairros, colecione 24 selos e entregue três novas cartas por dia." }
+      "pt-BR": { title: "Agência Postal Nº 99", description: "Siga as pistas por quatro bairros, colecione 24 selos e entregue três novas cartas por dia." },
+      "vi": {"title": "Bưu điện số 99", "description": "Theo dấu những manh mối qua bốn quận, thu thập 24 tem và giải quyết ba giao hàng mới mỗi ngày."},
+      "tr": {"title": "99 No’lu Postane", "description": "Dört bölgede ipuçlarını takip edin, 24 pul toplayın ve her gün üç yeni teslimatla uğraşın."},
+      "id": {"title": "Kantor Pos 99", "description": "Ikuti petunjuk melalui empat distrik, mengumpulkan 24 stamp dan mengatasi tiga pengiriman baru setiap hari."},
+      "zh-TW": {"title": "九十九號郵局", "description": "讀信排郵路，穿過四個街區集齊 24 枚郵戳。每天還有三封新委託。"},
+      "ru": {"title": "Почта № 99", "description": "Следуйте за подсказками в четырех районах, собирайте 24 марки и ежедневно выполняйте три свежие доставки."},
+      "it": {"title": "Ufficio postale 99", "description": "Segui gli indizi attraverso quattro distretti, raccogli 24 francobolli e affronta tre nuove consegne ogni giorno."}
     }
   },
   {
@@ -2166,7 +2754,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Paciência de papel",
         "description": "Compre uma ou três cartas e monte cada naipe do ás ao rei. Experimente jogos com solução e desafios diários. Volte para testar outro caminho."
-      }
+      },
+      "vi": {"title": "Xếp bài Klondike", "description": "Chọn một hoặc ba và xây dựng mỗi bộ từ A đến K. Thử các giao dịch có thể giải quyết và thách thức hàng ngày, hoặc quay lại để khám phá một dòng khác."},
+      "tr": {"title": "Klondike falı", "description": "Bir veya üç çek ve as'tan kralına kadar her renk için bir kart oluştur. Çözülür anlaşmalar ve günlük zorlukları deneyin veya başka bir çizgiyi keşfetmek için geri dönün."},
+      "id": {"title": "Solitair Klondike", "description": "Draw satu atau tiga dan membangun setiap suit dari as ke raja. Cobalah kesepakatan yang dapat diselesaikan dan tantangan sehari-hari, atau kembali untuk menjelajahi garis lain."},
+      "zh-TW": {"title": "紙間接龍", "description": "紅黑相間，按花色從 A 收到 K。翻一張或三張，挑戰有解題庫和每日牌局，覆盤時換條路再試。"},
+      "ru": {"title": "Пасьянс «Косынка»", "description": "Нарисуйте одну или три карты и построите каждую масть от туза до короля. Попробуйте решаемые сделки и ежедневные вызовы, или перемотайте, чтобы исследовать другую линию."},
+      "it": {"title": "Solitario Klondike", "description": "Disegnane uno o tre e costruisci ogni seme dall'asso al re. Prova le offerte risolvibili e le sfide giornaliere, o torna indietro per esplorare un'altra linea."}
     },
     "order": 100
   },
@@ -2207,7 +2801,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "FreeCell",
         "description": "Organize as cartas com quatro células livres. Três partidas, sementes, dicas, desfazer e progresso salvo."
-      }
+      },
+      "vi": {"title": "Bài ô trống", "description": "Đổi lá bài với bốn ô trống. Ba lần giao dịch, thử thách, gợi ý, hủy và tiến trình lưu trữ."},
+      "tr": {"title": "Serbest hücre", "description": "Dört boş hücre ile yüzleri yukarıya doğru olan kartları çöz. Üç anlaşma, zorluklar, ipuçları, geri alma ve kaydedilmiş ilerleme."},
+      "id": {"title": "Sel Bebas", "description": "Ungkapkan kartu yang berbentuk terbuka dengan empat sel bebas. Tiga kesepakatan, tantangan yang ditanam, petunjuk, membatalkan dan menyimpan kemajuan."},
+      "zh-TW": {"title": "空當接龍", "description": "借四個空當理順明牌，在三局紙上挑戰中完成接龍。支援種子、提示、復原與續玩。"},
+      "ru": {"title": "Свободная ячейка", "description": "Развязать карты лицом вверх с четырьмя свободными клетками. Три сделки, семена вызовы, подсказки, отменить и сохраненный прогресс."},
+      "it": {"title": "Celle libere", "description": "Districare le carte scoperte con quattro celle libere. Tre trattative, sfide, suggerimenti, annullare e salvare i progressi."}
     },
     "order": 101
   },
@@ -2249,7 +2849,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Pares de papel",
         "description": "Encontre pares livres em 24 formatos, jogue o desafio diário e reveja suas jogadas."
-      }
+      },
+      "vi": {"title": "Ghép đôi quân bài", "description": "Đặt gạch miễn phí trong 24 bảng, thử giao dịch hàng ngày và chơi lại các bước để xem những gì mở ra."},
+      "tr": {"title": "Eşli taşlar", "description": "24 farklı düzenlemede ücretsiz taşlarla eşleşin, günlük anlaşmayı deneyin ve neyin açıldığını görmek için hareketleri tekrarlayın."},
+      "id": {"title": "Pasangan Ubin", "description": "Match ubin gratis di 24 tata letak, coba kesepakatan harian dan replay gerakan untuk melihat apa yang dibuka."},
+      "zh-TW": {"title": "疊牌尋對", "description": "在 24 種疊牌佈局裡找出自由對子，每天解一局，覆盤看看哪一步開啟了新牌。"},
+      "ru": {"title": "Пары плиток", "description": "Сопоставьте бесплатные плитки в 24 макетах, попробуйте ежедневную сделку и повторите ход, чтобы увидеть, что открылось."},
+      "it": {"title": "Coppie di tessere", "description": "Abbina piastrelle libere in 24 layout, prova l'affare giornaliero e rigioca le mosse per vedere cosa si è aperto."}
     },
     "order": 102
   },
@@ -2290,7 +2896,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Xiangqi de papel",
         "description": "Enfrente o computador num tabuleiro de papel, pratique finais e complete três partidas."
-      }
+      },
+      "vi": {"title": "Cờ tướng", "description": "Thách thức máy tính trên một bảng giấy, giải quyết các trò chơi cuối và chơi một trận đấu ba ván."},
+      "tr": {"title": "Çin satrancı", "description": "Kağıt bir tahtada bilgisayara meydan okuyun, son oyunları çözün ve üç maçlık bir maç oynayın."},
+      "id": {"title": "Catur Tiongkok", "description": "Tantang komputer di papan kertas, selesaikan akhir permainan dan mainkan pertandingan tiga permainan."},
+      "zh-TW": {"title": "紙上象棋", "description": "在紙紋棋盤上與電腦過招，練習殘局，完成三局挑戰。"},
+      "ru": {"title": "Китайские шахматы", "description": "Вызов компьютера на бумажной доске, решить концовки и играть матч три игры."},
+      "it": {"title": "Scacchi cinesi", "description": "Sfida il computer su una tavola di carta, risolvi gli endgame e gioca una partita a tre partite."}
     },
     "order": 103
   },
@@ -2331,7 +2943,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Xadrez de papel",
         "description": "Jogue três partidas contra o computador em um tabuleiro desenhado, com dois níveis, desfazer e salvamento automático."
-      }
+      },
+      "vi": {"title": "Cờ vua", "description": "Chơi một trận đấu ba ván với máy tính trên một bảng vẽ tay, với hai cấp độ, hủy và tự động lưu."},
+      "tr": {"title": "Kâğıt satranç", "description": "Bilgisayara karşı el çizimi bir tahta üzerinde üç maç oynayın, iki seviye, geri alma ve otomatik kaydetme."},
+      "id": {"title": "Catur Kertas", "description": "Mainkan pertandingan tiga-permainan melawan komputer pada papan yang digambar tangan, dengan dua tingkat, membatalkan dan autosave."},
+      "zh-TW": {"title": "紙上國際象棋", "description": "在手繪棋盤上與電腦對弈，輪換黑白完成三局棋會；兩檔難度，可悔棋與續玩。"},
+      "ru": {"title": "Шахматы на бумаге", "description": "Играть в три игры матч против компьютера на доске, нарисованной вручную, с двумя уровнями, отменить и автосохранения."},
+      "it": {"title": "Scacchi di carta", "description": "Gioca una partita di tre partite contro il computer su una scheda disegnata a mano, con due livelli, annullare e salvare automaticamente."}
     },
     "order": 104
   },
@@ -2373,7 +2991,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Damas de papel",
         "description": "Emende saltos e faça damas. Final diário, três níveis de IA, copa a dois com troca de cores e revisão lance a lance."
-      }
+      },
+      "vi": {"title": "Cờ đam", "description": "Chuỗi nhảy và vua vương miện. Giải quyết kết thúc hàng ngày, chơi ba cấp độ AI hoặc đổi màu trong một cốc địa phương. Kiểm tra mỗi bước đi."},
+      "tr": {"title": "Kâğıt dama", "description": "Zincir atlayışlar ve taç kralları. Günlük sonları çöz, üç AI seviyesi oyna veya yerel bir kupa renkleri değiştir. Her hareketi gözden geçir."},
+      "id": {"title": "Dam Kertas", "description": "Lompatan rantai dan raja mahkota. Selesai akhir hari, bermain tiga tingkat AI atau menukar warna di cangkir lokal. Tinjau setiap gerakan."},
+      "zh-TW": {"title": "紙上西洋跳棋", "description": "連跳升王，解每日殘局。挑戰三檔電腦或雙人換色盃賽，逐手覆盤。"},
+      "ru": {"title": "Шашки на бумаге", "description": "Цепные прыжки и короли короны. Решайте ежедневные концовки, играйте в три уровня AI или сменяйте цвета в местной чашке. Проверьте каждый ход."},
+      "it": {"title": "Dama di carta", "description": "Salti a catena e re coronati. Risolvi i finali giornalieri, gioca tre livelli AI o scambia i colori in una coppa locale. Rivedi ogni mossa."}
     },
     "order": 105
   },
@@ -2415,7 +3039,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Gamão de papel",
         "description": "Dispute cinco pontos contra Lápis em três níveis. Veja as chances de captura, resolva 12 desafios e reveja as partidas."
-      }
+      },
+      "vi": {"title": "Cờ thỏ cáo", "description": "Race Pencil đến năm trên ba mức độ khó khăn. Kiểm tra xác suất trúng, giải 12 câu đố và chơi lại mỗi ván."},
+      "tr": {"title": "Kâğıt tavla", "description": "Yarış Pencil beş üç zorluk seviyesinde. Hit şansını kontrol et, 12 puzzle çöz ve her oyunu tekrar oyna."},
+      "id": {"title": "Tavli Kertas", "description": "Race Pencil ke lima pada tiga tingkat kesulitan. Periksa peluang, selesaikan 12 teka-teki dan mainkan kembali setiap permainan."},
+      "zh-TW": {"title": "紙間雙陸棋", "description": "和三檔鉛筆對手爭奪五分，推演打吃機率，挑戰 12 道殘局，逐局覆盤。"},
+      "ru": {"title": "Нарды на бумаге", "description": "Гонка карандаш до пяти на трех уровнях сложности. Проверьте шансы на попадание, решите 12 головоломок и повторите каждую игру."},
+      "it": {"title": "Backgammon di carta", "description": "Matita di gara a cinque su tre livelli di difficoltà. Controlla le probabilità di colpire, risolvere 12 enigmi e rigiocare ogni partita."}
     },
     "order": 106
   },
@@ -2457,7 +3087,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Kalah",
         "description": "Combine turnos extras e capturas. Desafie o mestre, resolva o final do dia ou jogue seis rodadas com um amigo."
-      }
+      },
+      "vi": {"title": "Cờ Kalah", "description": "Chain quay lại và bắt được. Đánh bại Master, giải quyết một trò chơi cuối mỗi ngày hoặc chơi sáu vòng với bạn bè."},
+      "tr": {"title": "Kalah oyunu", "description": "Chain döner ve yakalar. Master'a karşı mücadele edin, günlük bir son oyunu çözün veya bir arkadaşınızla altı tur oynayın."},
+      "id": {"title": "Congklak Kalah", "description": "Rantai berputar dan menangkap. Bertarung dengan Master, selesaikan endgame sehari-hari atau mainkan enam putaran dengan teman."},
+      "zh-TW": {"title": "播種棋", "description": "逐顆播種，連走捕獲。挑戰棋師和每日殘局，或與朋友同屏賽六局。"},
+      "ru": {"title": "Калах", "description": "Цепочка поворачивается и захватывает. Сражайтесь с мастером, решайте ежедневные концовки или играйте в шесть раундов с другом."},
+      "it": {"title": "Gioco del Kalah", "description": "Catena gira e cattura. Affronta il Maestro, risolvi un endgame giornaliero o gioca sei round con un amico."}
     },
     "order": 107
   },
@@ -2499,7 +3135,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Kakuro a lápis",
         "description": "Cruze somas com os números de 1 a 9. Filtre combinações e reveja o raciocínio em 90 desafios e no problema do dia."
-      }
+      },
+      "vi": {"title": "Kakuro bút chì", "description": "Điền các tổng giao nhau với 1–9. Cấu trúc bộ lọc và theo dõi logic trong 90 câu đố và một thử thách hàng ngày."},
+      "tr": {"title": "Kalemle Kakuro", "description": "1-9 ile çarpma toplamlarını doldurun. Filtre kombinasyonları ve 90 puzzle ve günlük bir zorlukta mantıkı takip edin."},
+      "id": {"title": "Kakuro Pensil", "description": "Isi jumlah persimpangan dengan 1-9. Kombinasi filter dan kembali logika dalam 90 teka-teki dan tantangan sehari-hari."},
+      "zh-TW": {"title": "鉛筆數和", "description": "用 1–9 填出橫縱數和，在 90 道題和每日題裡篩組合、找交點，回看每一步推理。"},
+      "ru": {"title": "Какуро карандашом", "description": "Заполните пересекающиеся суммы с 1-9. Фильтр комбинации и проследить логику в 90 головоломок и ежедневный вызов."},
+      "it": {"title": "Kakuro a matita", "description": "Compila le somme incrociate con 1-9. Filtra combinazioni e ripercorri la logica in 90 puzzle e una sfida giornaliera."}
     },
     "order": 108
   },
@@ -2541,7 +3183,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Pontes das ilhas",
         "description": "Ligue ilhas com pontes simples e duplas. Resolva 84 mapas e o desafio diário ou confira se sua criação tem solução única."
-      }
+      },
+      "vi": {"title": "Nối cầu đảo", "description": "Vẽ cầu đơn và cầu đôi trên 84 biểu đồ, thử một câu đố hàng ngày hoặc thử nghiệm riêng của bạn cho một giải pháp độc đáo."},
+      "tr": {"title": "Ada köprüleri", "description": "84 çizimde tek ve çift köprüler çizin, günlük bir bulmaca deneyelim veya eşsiz bir çözüm için kendimizi test edelim."},
+      "id": {"title": "Jembatan Pulau", "description": "Gambar jembatan tunggal dan ganda di 84 grafik, coba teka-teki sehari-hari atau uji sendiri untuk solusi unik."},
+      "zh-TW": {"title": "小島連橋", "description": "拖出單雙橋，把群島連成一片。84 張航圖、每日一題，還能自制謎題檢驗唯一解。"},
+      "ru": {"title": "Мосты между островами", "description": "Нарисуйте одиночные и двойные мосты на 84 картах, попробуйте ежедневную головоломку или проверьте собственное уникальное решение."},
+      "it": {"title": "Ponti tra isole", "description": "Disegna ponti singoli e doppi su 84 tabelle, prova un puzzle giornaliero o prova il tuo per una soluzione unica."}
     },
     "order": 109
   },
@@ -2583,7 +3231,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Grade de lanternas",
         "description": "Ilumine cada casa entre muros. 60 fases e um desafio diário com testes, dicas passo a passo e revisão de jogadas."
-      }
+      },
+      "vi": {"title": "Ô đèn lồng", "description": "Đèn sáng mọi góc xung quanh tường. Thử ý tưởng, theo dõi suy luận và lặp lại các bước trong 60 câu đố cộng với một thử thách hàng ngày."},
+      "tr": {"title": "Fener kareleri", "description": "Duvarların etrafındaki her kareyi aydınlatın. 60 puzzle ve günlük bir zorlukta fikirler deneyin, çıkarımlar yapın ve hareketleri tekrarlayın."},
+      "id": {"title": "Petak Lentera", "description": "Nyalakan setiap kotak di sekitar dinding. Coba ide, ikuti deduksi dan replay gerakan dalam 60 teka-teki plus tantangan sehari-hari."},
+      "zh-TW": {"title": "燈影方格", "description": "沿橫豎光路放紙燈，繞過隔牆照亮每一格。60 關和每日一題，可試填、逐步推理與覆盤。"},
+      "ru": {"title": "Клетки с фонарями", "description": "Освещайте каждый квадрат вокруг стен. Попробуйте свои идеи, следуйте выводам и повторяйте ход в 60 головоломках плюс ежедневный вызов."},
+      "it": {"title": "Griglia di lanterne", "description": "Illumina ogni quadrato intorno alle pareti. Prova idee, segui deduzioni e rigioca mosse in 60 puzzle più una sfida giornaliera."}
     },
     "order": 110
   },
@@ -2625,7 +3279,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Futoshiki",
         "description": "Use os sinais para eliminar candidatos. São 72 desafios de solução única, além do desafio diário, dicas por etapas e revisão dos erros."
-      }
+      },
+      "vi": {"title": "Đố dấu lớn bé", "description": "Theo dấu hiệu để thu hẹp mỗi phòng. Giải quyết 72 câu đố giải pháp độc đáo, chơi thử thách hàng ngày và xem lại lỗi với gợi ý từng bước."},
+      "tr": {"title": "Eşitsizlik bulmacası", "description": "Her hücreyi daraltmak için işaretlere uy. 72 eşsiz çözümlü puzzle çöz, günlük zorlukları oynayın ve hataları adım adım ipuçları ile gözden geçirin."},
+      "id": {"title": "Puzzle Ketaksamaan", "description": "Ikuti tanda-tanda untuk menyempitkan setiap sel. Selesai 72 teka-teki solusi unik, bermain tantangan sehari-hari dan menilai kesalahan dengan petunjuk langkah demi langkah."},
+      "zh-TW": {"title": "不等號謎題", "description": "順著不等號逐格縮小候選。72 道唯一解謎題，另有日題、分步提示和錯步覆盤。"},
+      "ru": {"title": "Неравенства", "description": "Следуйте знакам, чтобы сузить каждую клетку. Решайте 72 головоломки с уникальными решениями, играйте в ежедневные задания и проверяйте ошибки с помощью пошаговых подсказок."},
+      "it": {"title": "Disuguaglianze", "description": "Seguire i segnali per restringere ogni cella. Risolvi 72 rompicapi con soluzioni uniche, affronta sfide giornaliere e rivedi gli errori con suggerimenti passo-passo."}
     },
     "order": 111
   },
@@ -2667,7 +3327,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Jardim de torres",
         "description": "Teste alturas e conte as torres visíveis em 72 jardins e no desafio diário."
-      }
+      },
+      "vi": {"title": "Vườn cao ốc", "description": "Xem từ mỗi cạnh và thử độ cao tháp trong 72 câu đố đường chân trời và một vườn hàng ngày."},
+      "tr": {"title": "Gökdelen bahçesi", "description": "Her bir kenardan bakın ve 72 gökyüzü puzzlesi ve günlük bir bahçede kule yüksekliklerini test edin."},
+      "id": {"title": "Taman Pencakar Langit", "description": "Lihat dari setiap tepi dan uji ketinggian menara di 72 teka-teki skyline dan kebun harian."},
+      "zh-TW": {"title": "樓影花園", "description": "從四面看高樓，試排樓高、推理遮擋，解開 72 座花園和每日一題。"},
+      "ru": {"title": "Сад небоскрёбов", "description": "Посмотрите с каждого края и проверьте высоту башни в 72 головоломках с изображением горизонта и ежедневном саду."},
+      "it": {"title": "Giardino di grattacieli", "description": "Guarda da ogni angolo e testa le altezze delle torri in 72 puzzle sullo skyline e un giardino quotidiano."}
     },
     "order": 112
   },
@@ -2709,7 +3375,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Barracas na floresta",
         "description": "Uma barraca por árvore. Siga as pistas em 60 clareiras e no desafio diário."
-      }
+      },
+      "vi": {"title": "Cắm trại trong rừng", "description": "Cặp lều với cây cối trong 60 khu rừng và một câu đố hàng ngày. Nhấn vào một gợi ý để khám phá các lựa chọn của bạn."},
+      "tr": {"title": "Orman çadırları", "description": "Çadırları 60 açıklıkta ağaçlarla eşleştir ve günlük bir puzzle yap. Seçeneklerinizi incelemek için bir ipucuna dokun."},
+      "id": {"title": "Tenda Hutan", "description": "Pair tenda dengan pohon di 60 clearings dan teka-teki sehari-hari. Tekan petunjuk untuk menjelajahi pilihan Anda."},
+      "zh-TW": {"title": "林間帳篷", "description": "一棵樹，一頂帳篷。圈出候選，沿行列線索解開 60 片林地，每天還有新營地。"},
+      "ru": {"title": "Палатки в лесу", "description": "Пары палаток с деревьями в 60 полянах и ежедневной головоломке. Нажмите на подсказку, чтобы изучить свои варианты."},
+      "it": {"title": "Tende nel bosco", "description": "Abbina le tende con gli alberi in 60 radure e un puzzle giornaliero. Tocca un indizio per esplorare le opzioni."}
     },
     "order": 113
   },
@@ -2750,7 +3422,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Estacionamento de bolso",
         "description": "Deslize os carros no sentido do comprimento e libere a saída em 99 quebra-cabeças."
-      }
+      },
+      "vi": {"title": "Bãi xe bỏ túi", "description": "Di chuyển từng xe tiến hoặc lùi để mở đường cho xe cần ra. Có 99 bãi đỗ đang chờ bạn!"},
+      "tr": {"title": "Cep otoparkı", "description": "Arabaları ileri geri kaydır ve hedefteki arabaya çıkış yolu aç. 99 otopark bulmacası seni bekliyor."},
+      "id": {"title": "Parkir Saku", "description": "Geser mobil maju mundur untuk membuka jalan keluar bagi mobil tujuan. Pecahkan 99 teka-teki parkir."},
+      "zh-TW": {"title": "口袋停車場", "description": "沿車身方向挪動車輛，解開 99 個停車場，給目標小車讓出一條路。"},
+      "ru": {"title": "Карманная парковка", "description": "Двигай машины вперёд и назад, чтобы освободить дорогу к выезду. Тебя ждут 99 головоломок на парковке."},
+      "it": {"title": "Parcheggio tascabile", "description": "Sposta le auto avanti e indietro per aprire un varco fino all’uscita. Ti aspettano 99 rompicapi nel parcheggio."}
     },
     "order": 114
   },
@@ -2792,7 +3470,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Bloco rolante",
         "description": "Cruze pontes de maré, viaje pelos anéis e junte joias. Caia em pé no buraco em 48 fases e um desafio diário."
-      }
+      },
+      "vi": {"title": "Lăn khối", "description": "Thời gian thủy triều, biến dạng qua vòng và thu thập đá quý. Đổ bộ thẳng đứng vào lỗ trên 48 cấp độ và một câu đố hàng ngày."},
+      "tr": {"title": "Yuvarlanan blok", "description": "Gelgitleri takvimle, halkalar arasından dön ve mucitleri topla. 48 seviye ve günlük bir puzzle boyunca delik içinde dik olarak inin."},
+      "id": {"title": "Balok Bergulir", "description": "Waktu pasang surut, warp melalui cincin dan mengumpulkan permata. Mendaratkan berdiri di lubang di 48 tingkat dan teka-teki sehari-hari."},
+      "zh-TW": {"title": "翻滾石塊", "description": "翻過潮橋，借雙環傳送，集齊晶石後直立落穴。48 關與每日一題等你解。"},
+      "ru": {"title": "Катящийся блок", "description": "Перекати блок через мост, пройди через парные порталы и собери кристаллы. Поставь блок вертикально над выходом. Впереди 48 уровней и задача дня."},
+      "it": {"title": "Blocco rotolante", "description": "Tempo le maree, deformazione attraverso gli anelli e raccogliere gemme. Atterra in posizione verticale nel buco attraverso 48 livelli e un puzzle giornaliero."}
     },
     "order": 115
   },
@@ -2833,7 +3517,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Oficina de Canos",
         "description": "Gire os canos de papel para ligar cada terminal à fonte. 99 plantas em cinco tamanhos de tabuleiro."
-      }
+      },
+      "vi": {"title": "Xưởng ống nước", "description": "Xoay các đoạn ống để nối tâm với mọi đầu ra. Thử sức với 99 bản vẽ thuộc năm kích thước khác nhau."},
+      "tr": {"title": "Boru atölyesi", "description": "Boruları çevirip merkezi tüm uçlara bağla. Beş farklı boyutta 99 çizim seni bekliyor."},
+      "id": {"title": "Bengkel Pipa", "description": "Putar potongan pipa untuk menghubungkan pusat dengan semua ujung. Selesaikan 99 denah dalam lima ukuran."},
+      "zh-TW": {"title": "管線工坊", "description": "旋轉紙上管件，接通中心與每個終端；五種尺寸、99 張圖紙等你修通。"},
+      "ru": {"title": "Мастерская труб", "description": "Поворачивай трубы, чтобы соединить центр со всеми выходами. Почини сеть на 99 чертежах пяти разных размеров."},
+      "it": {"title": "Officina dei tubi", "description": "Ruota i tubi per collegare il centro a tutte le uscite. Completa 99 schemi in cinque formati diversi."}
     },
     "order": 116
   },
@@ -2875,7 +3565,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Caderno de dominós",
         "description": "Una casas vizinhas e use cada peça uma vez. São 60 grades com solução única e um desafio diário. Reveja a lógica passo a passo."
-      }
+      },
+      "vi": {"title": "Ô số domino", "description": "Hãy cùng hàng xóm và dùng mỗi viên domino một lần. Giải quyết 60 lưới giải pháp độc đáo, thử một câu đố hàng ngày và lặp lại các suy luận."},
+      "tr": {"title": "Domino defteri", "description": "Komşulara katıl ve her dominoyu bir kez kullan. 60 eşsiz çözümlü ağ çöz, günlük bir puzzle dene ve çıkarımları tekrarla."},
+      "id": {"title": "Buku Domino", "description": "Bergabunglah dengan tetangga dan gunakan setiap domino sekali. Selesaikan 60 grid solusi unik, coba teka-teki sehari-hari dan ulangi pengurangan."},
+      "zh-TW": {"title": "多米諾數陣", "description": "橫豎劃兩格，每種骨牌恰好用一次。翻組合冊解開 60 道唯一解謎題，挑戰每日題，回看關鍵推理。"},
+      "ru": {"title": "Домино в клетку", "description": "Присоединяйтесь к соседям и использовать каждый домино один раз. Решайте 60 сеток с уникальными решениями, попробуйте ежедневную головоломку и повторите вычитания."},
+      "it": {"title": "Quaderno di domino", "description": "Unisciti ai vicini e usa ogni domino una volta. Risolvi 60 griglie con soluzioni uniche, prova un puzzle giornaliero e rigioca le deduzioni."}
     },
     "order": 117
   },
@@ -2916,7 +3612,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Quebra-blocos a lápis",
         "description": "Rebata com um lápis, pegue bônus de raquete e várias bolas e vença 24 páginas cada vez mais difíceis."
-      }
+      },
+      "vi": {"title": "Phá gạch bút chì", "description": "Bắt quả bóng với một cái đập bút chì, thu thập nhiều quả bóng và phần thưởng rộng, và làm sạch 24 trang ngày càng khó khăn."},
+      "tr": {"title": "Kalemle tuğla kır", "description": "Topu kalem kürekle yakalayın, multiball ve geniş kürek bonusları toplayın ve 24 giderek zorlaşan sayfayı temizleyin."},
+      "id": {"title": "Pecah Bata", "description": "Tangkap bola dengan dayung pensil, kumpulkan bonus multiball dan dayung lebar, dan bersihkan 24 halaman yang semakin sulit."},
+      "zh-TW": {"title": "鉛筆打磚塊", "description": "移動鉛筆擋板接住小球，收集多球與加長道具，挑戰 24 頁逐漸加難的磚陣。"},
+      "ru": {"title": "Разбей кирпичи", "description": "Отбивай мяч карандашом, лови бонусы для дополнительных мячей и удлиняй платформу. Разбей кирпичи на 24 страницах с растущей сложностью."},
+      "it": {"title": "Rompi i mattoni", "description": "Prendi la palla con una pagaia a matita, raccogli bonus multiball e wide-paddle e cancella 24 pagine sempre più difficili."}
     },
     "order": 119
   },
@@ -2957,7 +3659,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Labirinto de Feijões",
         "description": "Recolha feijões, vire o jogo contra os rabiscos e explore doze páginas de labirintos a lápis."
-      }
+      },
+      "vi": {"title": "Mê cung hạt đậu", "description": "Thu thập đậu, đuổi theo những kẻ thù vẽ, và khám phá mười hai trang mê cung bút chì."},
+      "tr": {"title": "Fasulye labirenti", "description": "Fasulye topla, karalama rakiplerini kovalay ve on iki sayfalık kalem labirentlerini keşfedin."},
+      "id": {"title": "Labirin Kacang", "description": "Kumpulkan kacang, berbalik mengejar pada rival doodle, dan menjelajahi dua belas halaman labirin pensil."},
+      "zh-TW": {"title": "豆豆迷宮", "description": "穿過鉛筆迷宮，收集豆子、反追塗鴉，走完十二頁冒險。"},
+      "ru": {"title": "Бобовый лабиринт", "description": "Собирайте бобы, поворачивайте погоню на соперников, и исследуйте двенадцать страниц карандашных лабиринт."},
+      "it": {"title": "Labirinto di fagioli", "description": "Raccogli i fagioli, inseguisci i rivali e esplora dodici pagine di labirinti a matita."}
     },
     "order": 120
   },
@@ -2999,7 +3707,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Patrulha estelar",
         "description": "Pilote com um dedo, quebre rochas e colete cristais. Melhore a nave de papel para 12 ondas, a rota diária ou a patrulha sem fim."
-      }
+      },
+      "vi": {"title": "Tuần tra bụi sao", "description": "Đưa một chiếc máy bay giấy bay với một ngón tay. Đá phân tán, tinh thể chuỗi và tái trang bị cho 12 làn sóng, đường đi hàng ngày hoặc tuần tra không ngừng."},
+      "tr": {"title": "Yıldız devriyesi", "description": "Bir parmakla kağıt planör uçurursun. Kayaları parçala, kristal zincirleri yap ve 12 dalga için yeniden düzenle, günlük rotalar veya sonsuz devriyeler."},
+      "id": {"title": "Patroli Bintang", "description": "Mendaratkan pesawat kertas dengan satu jari. Batuan terpecah, kristal rantai dan refit untuk 12 gelombang, rute harian atau patroli tak berakhir."},
+      "zh-TW": {"title": "星屑巡航", "description": "單指駕駛紙飛船，擊碎隕石、連收藍晶，改裝後挑戰十二波戰役、每日航程或無盡巡航。"},
+      "ru": {"title": "Звёздный патруль", "description": "Летает бумажный планер с одним пальцем. Разделенные скалы, цепи кристаллов и переоборудование для 12 волн, ежедневные маршруты или бесконечные патрули."},
+      "it": {"title": "Pattuglia stellare", "description": "Vola un aliante di carta con un dito. Rocce spaccate, cristalli a catena e refit per 12 onde, percorsi giornalieri o pattuglie infinite."}
     },
     "order": 121
   },
@@ -3041,7 +3755,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Escadas e tesouros",
         "description": "Suba escadas e cave para despistar guardas em 40 ruínas. Cristais azuis mantêm as saídas abertas por mais tempo."
-      }
+      },
+      "vi": {"title": "Leo thang tìm báu", "description": "Lên, đào và tránh lính gác trong 40 tàn tích. Đường đi cho tinh thể xanh để giữ các lối ra mở lâu hơn."},
+      "tr": {"title": "Merdiven ve hazine", "description": "40 harabe içinde tırman, kaz ve bekçilerden kaç. Mavi kristaller için bir yol. Zamanlı çıkışları daha uzun süre açık tutmak için."},
+      "id": {"title": "Tangga Harta", "description": "Mendaki, menggali dan menghindari penjaga di 40 reruntuhan. Penggantian kristal biru untuk menjaga keluaran terjadwal terbuka lebih lama."},
+      "zh-TW": {"title": "梯間尋寶", "description": "攀梯挖洞，繞過守衛。闖過四十座遺蹟，繞路取藍晶，為限時出口多爭幾秒。"},
+      "ru": {"title": "Лестницы и сокровища", "description": "Поднимайтесь, копайте и уклоняйтесь от охранников в 40 руинах. Обход для синих кристаллов, чтобы держать таймер выходов открытыми дольше."},
+      "it": {"title": "Scale e tesori", "description": "Arrampicati, scava e schiva le guardie in 40 rovine. Deviazione per cristalli blu per mantenere le uscite cronometrate aperte più a lungo."}
     },
     "order": 122
   },
@@ -3083,7 +3803,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Pequeno pintor de territórios",
         "description": "Desvie das manchas e faça sequências ou congele-as. Pinte 30 páginas, tente o desafio diário e reveja seus trajetos."
-      }
+      },
+      "vi": {"title": "Tô màu lãnh thổ", "description": "Cắt dây để nhận điểm thưởng hoặc đóng băng những vết bẩn. Hãy vẽ 30 trang, thử thách mỗi ngày và lặp lại đường đi của mình."},
+      "tr": {"title": "Alan boyama", "description": "Bonus puanlar için zincir kesme ya da lekeleri dondurun. 30 sayfa boya, günlük zorlukları dene ve rotalarını tekrarla."},
+      "id": {"title": "Pelukis Wilayah", "description": "Rantai potong untuk poin bonus atau membekukan blots. Warna 30 halaman, coba tantangan harian dan ulangi rute Anda."},
+      "zh-TW": {"title": "圈地小畫家", "description": "繞開墨團圈出花園，連圈加分或定住墨團。挑戰 30 頁畫冊和每日頁，回看精彩路線。"},
+      "ru": {"title": "Закрась территорию", "description": "Цепь сокращения для бонусных очков или заморозить пятна. Раскраска 30 страниц, попробуйте ежедневный вызов и переиграть свои маршруты."},
+      "it": {"title": "Dipingi il territorio", "description": "Tagli a catena per punti bonus o congelare le macchie. Dipingi 30 pagine, prova la sfida giornaliera e rigioca i tuoi percorsi."}
     },
     "order": 123
   },
@@ -3124,7 +3850,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Pomar de bolhas",
         "description": "Mire, use ricochetes e junte três frutas para colher cachos. Explore 24 níveis das estações ou o pomar infinito."
-      }
+      },
+      "vi": {"title": "Vườn bong bóng", "description": "Nhắm, nhảy và kết hợp ba để thu hoạch trái cây rơi. Khám phá 24 cấp độ theo mùa hoặc một vườn trái cây vô tận."},
+      "tr": {"title": "Baloncuk bahçesi", "description": "Nişan al, sıçra ve düşen meyveleri hasat etmek için üç eşle. 24 mevsimsel seviye veya sonsuz bir bahçeyi keşfedin."},
+      "id": {"title": "Kebun Gelembung", "description": "Aim, melompat dan match tiga untuk memanen buah jatuh. Jelajahi 24 tingkat musim atau kebun buah yang tak berakhir."},
+      "zh-TW": {"title": "泡泡果園", "description": "瞄準、反彈、三連採收，讓懸空果泡成串落下。漫遊四季 24 關，或挑戰無盡果園。"},
+      "ru": {"title": "Сад пузырьков", "description": "Цель, прыжок и матч три для сбора падающего фруктов. Исследуйте 24 сезонных уровней или бесконечный сад."},
+      "it": {"title": "Frutteto di bolle", "description": "Mira, rimbalza e abbinali tre per raccogliere i frutti che cadono. Esplora 24 livelli stagionali o un frutteto infinito."}
     },
     "order": 124
   },
@@ -3165,7 +3897,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Masmorra de papel",
         "description": "Explore quinze andares, antecipe ataques e use equipamentos, poções e fogueiras para derrotar o Rei Origami."
-      }
+      },
+      "vi": {"title": "Hầm ngục thành giấy", "description": "Khám phá mười lăm tầng giấy, đọc các cuộc tấn công của kẻ thù, và sử dụng thiết bị, thuốc và lửa trại để đánh bại Origami King."},
+      "tr": {"title": "Kâğıt zindan", "description": "On beş kâğıt katını keşfedin, düşman saldırılarını okuyun ve Origami Kralı'nı yenmek için ekipman, içkiler ve kamp ateşlerini kullanın."},
+      "id": {"title": "Penjara Kota Kertas", "description": "Menjelajahi lima belas lantai kertas, membaca serangan musuh, dan menggunakan peralatan, ramuan dan api unggun untuk mengalahkan Origami King."},
+      "zh-TW": {"title": "紙城地牢", "description": "提燈深入十五層紙城，在預告攻擊間閃避，用裝備、藥劑與營火戰勝摺紙之王。"},
+      "ru": {"title": "Бумажное подземелье", "description": "Исследуйте пятнадцать бумажных этажей, прочитайте атаки врагов и используйте снаряжение, зелья и костры, чтобы победить Короля Оригами."},
+      "it": {"title": "Segrete di carta", "description": "Esplora quindici pavimenti di carta, leggi gli attacchi nemici e usa attrezzi, pozioni e fuochi da campo per sconfiggere il Re Origami."}
     },
     "order": 125
   },
@@ -3206,7 +3944,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "A rota das caravanas",
         "description": "Negocie entre seis cidades, planeje rotas e entregue encomendas para transformar sua carroça em uma caravana próspera."
-      }
+      },
+      "vi": {"title": "Đoàn buôn phương xa", "description": "Thương mại giữa sáu thành phố, lên kế hoạch đường đi và thực hiện các lệnh khi xe ngựa nhỏ của bạn phát triển thành một đoàn xe ngựa thịnh vượng."},
+      "tr": {"title": "Ticaret kervanı", "description": "Altı şehir arasında ticaret yapın, rotalar planlayın ve küçük vagonunuz gelişen bir karavana dönüştükçe emri yerine getirin."},
+      "id": {"title": "Kafilah Pedagang", "description": "Perdagangan antara enam kota, merencanakan rute dan memenuhi perintah sebagai kereta kecil Anda tumbuh menjadi karavan yang berkembang."},
+      "zh-TW": {"title": "商隊遠行", "description": "穿行六城低買高賣，規劃商路、交付訂單，把一輛小車經營成遠行商隊。"},
+      "ru": {"title": "Торговый караван", "description": "Торгуйте между шестью городами, планируйте маршруты и выполняйте заказы, пока ваш маленький вагон превращается в процветающий караван."},
+      "it": {"title": "Carovana mercantile", "description": "Fai affari tra sei città, pianifica i percorsi e soddisfa gli ordini mentre il tuo piccolo carro diventa una fiorente carovana."}
     },
     "order": 126
   },
@@ -3247,7 +3991,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Civilização de bolso",
         "description": "Explore uma ilha de papel, funde cidades e conclua um Atlas estelar ou uma união de cinco cidades em 80 turnos."
-      }
+      },
+      "vi": {"title": "Văn minh bỏ túi", "description": "Tìm hiểu, định cư và nghiên cứu trên một hòn đảo giấy. Hoàn thành Star Atlas hoặc liên minh năm thành phố trong 80 lượt."},
+      "tr": {"title": "Cep uygarlığı", "description": "Kağıt adasında keşfedin, yerleşin ve araştırma yapın. 80 turda bir Star Atlas veya beş şehirli birliği tamamlayın."},
+      "id": {"title": "Peradaban Saku", "description": "Menjelajahi, menetap dan melakukan penelitian di pulau kertas. Selesaikan Star Atlas atau persatuan lima kota dalam 80 putaran."},
+      "zh-TW": {"title": "袖珍文明", "description": "在紙上島嶼探索、建城與研發，80 回合競逐星圖或五城聯盟。"},
+      "ru": {"title": "Карманная цивилизация", "description": "Исследуйте, поселяйтесь и проводите исследования на бумажном острове. Завершите Звездный атлас или союз пяти городов за 80 ходов."},
+      "it": {"title": "Civiltà tascabile", "description": "Esplora, insediati e fai ricerche su un'isola di carta. Completa un Atlante Stellare o un'unione di cinque città in 80 turni."}
     },
     "order": 127
   },
@@ -3288,7 +4038,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Táticas no Quadriculado",
         "description": "Comande infantaria, blindados e artilharia em doze batalhas de papel. Domine terreno, suprimentos e postos no combate por turnos."
-      }
+      },
+      "vi": {"title": "Chiến thuật ô vuông", "description": "Chỉ huy bộ binh, giáp và pháo binh trên 12 chiến trường giấy. Hãy kiểm soát địa hình, tiếp liệu và các đồn điền trong trận chiến theo lượt."},
+      "tr": {"title": "Kareli taktikler", "description": "12 kâğıt savaş alanında piyade, zırhlı ve topçu birliklerine komuta edin. Turn-based savaşta arazi, erzak ve öncü noktaları kontrol edin."},
+      "id": {"title": "Taktik Petak", "description": "Komando infanteri, pelindung dan artileri di sepanjang dua belas kertas medan perang. Menguasai medan, persediaan dan pos-pos di pertempuran berputar-putar."},
+      "zh-TW": {"title": "方格戰記", "description": "在紙上指揮步兵、裝甲與炮兵，巧用地形、補給和佔點，征服十二場回合制戰役。"},
+      "ru": {"title": "Бой по клеткам", "description": "Командуйте пехотой, бронетехникой и артиллерией на 12 бумажных полях сражений. Освоите местность, запасы и аванпосты в пошаговом бою."},
+      "it": {"title": "Tattiche a quadretti", "description": "Comandi fanteria, corazze e artiglieria su dodici campi di battaglia cartacei. Domina il terreno, le forniture e gli avamposti in combattimenti a turni."}
     },
     "order": 128
   },
@@ -3330,7 +4086,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Poliminós de canto",
         "description": "Una 21 peças pelos cantos. Experimente 4 tabuleiros, 3 níveis de IA e 12 finais. Reveja cada jogada."
-      }
+      },
+      "vi": {"title": "Xếp hình góc bàn", "description": "Gặp 21 mảnh ở góc. Thử 4 bảng, 3 cấp AI và 12 kết thúc, sau đó xem lại mỗi nước đi."},
+      "tr": {"title": "Köşe taşları", "description": "Köşelerde 21 parçayı birleştir. Dört tahta, üç yapay zeka seviyesi ve 12 son oyunu deneyin, sonra her hareketi gözden geçirin."},
+      "id": {"title": "Puzzle Sudut", "description": "Bergabung 21 bagian di sudut. Coba empat papan, tiga tingkat AI dan 12 akhir permainan, kemudian menilai setiap gerakan."},
+      "zh-TW": {"title": "角隅拼棋", "description": "讓 21 塊拼板只在角上相遇。挑戰四張棋盤、三檔鉛筆 AI 和 12 道殘局，逐手回看得失。"},
+      "ru": {"title": "Фигуры по углам", "description": "Присоединитесь 21 штук в углах. Попробуйте четыре доски, три уровня искусственного интеллекта и 12 концовок, а затем пересмотрите каждый ход."},
+      "it": {"title": "Tessere agli angoli", "description": "Unire 21 pezzi agli angoli. Prova quattro tavole, tre livelli AI e 12 endgame, poi rivedere ogni mossa."}
     },
     "order": 129
   },
@@ -3371,7 +4133,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Ateliê de tinta",
         "description": "Monte mãos de pôquer, combine selos e transforme seu baralho em 24 encomendas de impressão por oito etapas."
-      }
+      },
+      "vi": {"title": "Xưởng bài mực", "description": "Chế tạo bàn poker, kết hợp tem và tái tạo bộ bài của bạn thông qua 24 ủy ban in trên tám giai đoạn."},
+      "tr": {"title": "Mürekkep ve kartlar", "description": "Poker ellerini oluştur, damgaları birleştir ve sekiz aşamada 24 baskı komisyonu ile dekinizi yeniden biçimlendirin."},
+      "id": {"title": "Tinta dan Kartu", "description": "Buat tangan poker, kombinasi stempel dan bentuk ulang dek Anda melalui 24 komisi cetak di delapan tahap."},
+      "zh-TW": {"title": "墨牌工坊", "description": "挑選牌型、疊加印章、改造牌組，完成八個階段的二十四份印製委託。"},
+      "ru": {"title": "Карты и тушь", "description": "Создавайте покерные комбинации, комбинируйте карты и переделайте свою колоду, используя 24 печатных комиссии на восьми этапах."},
+      "it": {"title": "Inchiostro e carte", "description": "Crea mani da poker, combina timbri e rimodella il tuo mazzo attraverso 24 commissioni di stampa in otto fasi."}
     },
     "order": 130
   },
@@ -3412,7 +4180,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "A Torre de Papel",
         "description": "Monte seu baralho em três torres de livros acima das nuvens. Leia as intenções dos inimigos, escolha caminhos e use bem sua energia."
-      }
+      },
+      "vi": {"title": "Tháp bài giấy", "description": "Xây dựng một bệ trên ba tòa tháp sách mây. Đọc được ý định của kẻ thù, chọn đường đi, và sử dụng năng lượng của mình một cách khôn ngoan."},
+      "tr": {"title": "Kart kulesi", "description": "Üç bulut taşıyıcı kitap kulesinin üzerine bir depo inşa et. Düşmanların niyetini oku, dalgalı yolları seç ve enerjini akıllıca harca."},
+      "id": {"title": "Menara Kartu", "description": "Bangun dek di atas tiga menara buku awan. Baca niat musuh, pilih jalur yang bercabang, dan gunakan energimu dengan bijak."},
+      "zh-TW": {"title": "紙塔牌途", "description": "踏上三幕雲上書塔，在分岔路線中構築牌組、預讀敵意，用能量與紙藝點亮天穹。"},
+      "ru": {"title": "Карточный шпиль", "description": "Постройте колоду из трех облачных башен-книг. Читайте намерения врага, выбирайте разветвлённые пути и мудро тратьте свою энергию."},
+      "it": {"title": "Guglia di carte", "description": "Costruisci un mazzo su tre torri di libri nuvolose. Leggi le intenzioni del nemico, scegli percorsi di diramazione e spendi le tue energie con saggezza."}
     },
     "order": 131
   },
@@ -3453,7 +4227,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Expedição de mochila",
         "description": "Gire equipamentos, conecte estrelas e crie tesouros da trilha em dezesseis batalhas offline."
-      }
+      },
+      "vi": {"title": "Viễn chinh ba lô", "description": "Quay đồ chơi, kết nối các phần thưởng sao và làm kho báu trên đường đi qua mười sáu trận offline."},
+      "tr": {"title": "Çantalı sefer", "description": "On altı offline savaşta ekipmanları döndürün, yıldız bonuslarını bağlayın ve yol hazinelerini yapın."},
+      "id": {"title": "Ekspedisi Ransel", "description": "Putar gear, koneksi bonus bintang dan kerajinan jejak harta di sepanjang enam belas offline pertempuran."},
+      "zh-TW": {"title": "揹包遠征", "description": "旋轉裝備、連線星格、合成山野奇物，走完十六站單機揹包遠征。"},
+      "ru": {"title": "Поход с рюкзаком", "description": "Вращайте снаряжение, соединяйте звездные бонусы и создавайте сокровища в шестнадцати офлайн-сражениях."},
+      "it": {"title": "Spedizione con zaino", "description": "Ruota l'equipaggiamento, collega i bonus stellari e crea tesori in sedici battaglie offline."}
     },
     "order": 132
   },
@@ -3495,7 +4275,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "A caixa de amuletos",
         "description": "Guarde e troque símbolos para ligar linhas, colunas ou vizinhos. Ganhe estrelas e repita os doze capítulos com a mesma semente."
-      }
+      },
+      "vi": {"title": "Hộp bùa phép", "description": "Giữ và trao đổi các ký hiệu để liên kết hàng, cột hoặc hàng xóm. Thu thập các ngôi sao và chơi lại tất cả mười hai chương với cùng một hạt giống."},
+      "tr": {"title": "Tılsım kutusu", "description": "Satır, sütun veya komşuları bağlamak için simgeleri tut ve değiştir. Yıldızlar topla ve aynı tohum ile on iki bölümü tekrar oyna."},
+      "id": {"title": "Kotak Jimat", "description": "Pegang dan tukar simbol untuk menghubungkan baris, kolom atau tetangga. Kumpulkan bintang dan mainkan kembali semua 12 bab dengan benih yang sama."},
+      "zh-TW": {"title": "符號奇匣", "description": "保留、換位，沿橫排、縱列或相鄰格織出連鎖。收集支線星印，覆盤同種子的十二段挑戰。"},
+      "ru": {"title": "Шкатулка чар", "description": "Удерживайте и обменивайте символы, чтобы связать строки, столбцы или соседей. Собирать звезды и переиграть все двенадцать глав с тем же семенем."},
+      "it": {"title": "Scrigno di amuleti", "description": "Tenere premuto e scambiare simboli per collegare righe, colonne o vicini. Raccogliere le stelle e rigiocare tutti i dodici capitoli con lo stesso seme."}
     },
     "order": 133
   },
@@ -3536,7 +4322,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Jornada de bolinhas",
         "description": "Mire nos pinos estelares, transforme cada acerto em dano e monte sua bolsa por três regiões."
-      }
+      },
+      "vi": {"title": "Hành trình qua đinh", "description": "Nhắm vào một bảng đèn sao, biến mỗi viên đá trúng vào hư hại chiến đấu, và xây dựng túi của bạn trên ba vùng hoang dã."},
+      "tr": {"title": "Çivili yolculuk", "description": "Yıldızlı bir çubuk tahtayı hedef alın, her mermi vuruşunu savaş hasarına çevirin ve çantanızla üç vahşi bölgeyi keşfedin."},
+      "id": {"title": "Ekspedisi Pasak", "description": "Arahkan ke papan peg yang berbintang, mengubah setiap batu yang dihantam menjadi kerusakan pertempuran, dan bangun tasmu di tiga wilayah liar."},
+      "zh-TW": {"title": "釘陣旅人", "description": "瞄準星光釘陣，用彈珠的每次碰撞結算戰鬥，構築郵袋並穿過三幕山野。"},
+      "ru": {"title": "Путь среди колышков", "description": "Нацеливайтесь на звездообразную доску, превращайте каждый удар в боевой урон и собирайте свой мешок в трех диких регионах."},
+      "it": {"title": "Viaggio tra i pioli", "description": "Mira a una tavola di peg stellata, trasforma ogni marmo colpito in danni da battaglia e costruisci il tuo sacco in tre regioni selvagge."}
     },
     "order": 134
   },
@@ -3578,7 +4370,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Forte dos ricochetes",
         "description": "Rebata esferas nos sinos, use os portais e faça fusões para defender o forte. Quatro capítulos e quatro chefes por dia."
-      }
+      },
+      "vi": {"title": "Pháo đài bóng nảy", "description": "Bỏ quầng quang khỏi chuông, lẩn qua cổng và hợp nhất phép thuật để bảo vệ bốn chương. Đối mặt với 4 boss hàng ngày."},
+      "tr": {"title": "Seken top kalesi", "description": "Çanlardan banka kürelerini çıkar, portallardan sıçra ve dört bölümü korumak için büyü birleştirici kullan. Günlük 4 patronla karşılaş."},
+      "id": {"title": "Benteng Pantulan", "description": "Bank orbs off bells, menyelinap melalui portal dan fuse sihir untuk mempertahankan empat bab. Berhadapan dengan empat bos sehari."},
+      "zh-TW": {"title": "彈球小堡", "description": "借銅鈴反彈，穿摺頁門奇襲，融合魔法球守住四章小堡，再挑戰每日四首領。"},
+      "ru": {"title": "Крепость рикошетов", "description": "Банк орбиты от колоколов, проскальзывать через порталы и сплав магии, чтобы защитить четыре главы. Четыре ежедневных босса."},
+      "it": {"title": "Forte dei rimbalzi", "description": "Sfere di banca fuori campane, scivolare attraverso portali e fusione di magia per difendere quattro capitoli. Affronta quattro boss giornalieri."}
     },
     "order": 135
   },
@@ -3620,7 +4418,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "A equipe da madrugada",
         "description": "Jogue cinco noites ou o turno diário. Planeje a rota, proteja as peças frágeis e evite as patrulhas na volta à doca."
-      }
+      },
+      "vi": {"title": "Đội thu hồi ca đêm", "description": "Làm việc 5 đêm hoặc làm ca mỗi ngày. Kế hoạch một con đường xe ngựa, gói những thứ dễ vỡ và tránh những người tuần tra trên đường trở về."},
+      "tr": {"title": "Gece kurtarma ekibi", "description": "Beş gece çalışabilirsin ya da günlük vardiya alabilirsin. Arabanın rotasını planla, kırılgan bulguları sarkıt ve geri dönüşte devriyelerden kaç."},
+      "id": {"title": "Regu Daur Ulang Malam", "description": "Bekerja lima malam atau mengambil shift harian. Merencanakan rute kereta, membungkus penemuan yang rapuh dan menghindari patroli di jalan kembali."},
+      "zh-TW": {"title": "夜班回收隊", "description": "推車跑完經典五夜，或接下每日委託。規劃取貨路線，給金標珍物套上護套，避開巡邏準時回港。"},
+      "ru": {"title": "Ночная смена", "description": "Работать пять ночей или ежедневную смену. Планируйте маршрут тележки, оберните хрупкие находки и уклоняйтесь от патрулей на обратном пути."},
+      "it": {"title": "Recupero notturno", "description": "Lavora cinque notti o fai il turno giornaliero. Pianifica un percorso, avvolgi i reperti fragili e schiva le pattuglie sulla via del ritorno."}
     },
     "order": 136
   },
@@ -3662,7 +4466,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Diário do cume",
         "description": "Escolha agarras, apoios e equipamento para 60 trechos em três rotas. Colecione esboços e reveja suas escaladas."
-      }
+      },
+      "vi": {"title": "Nhật ký leo núi", "description": "Chọn vị trí và trang bị cho 60 đường băng trên 3 đường đi. Lấy bản vẽ và lặp lại những lần leo núi của anh."},
+      "tr": {"title": "Zirve günlüğü", "description": "Üç yol üzerinde 60 pist için tutma ve ekipman seç. Skiceler topla ve tırmanışlarını tekrarla."},
+      "id": {"title": "Jurnal Pendakian", "description": "Pilih pegangan dan peralatan untuk 60 lapangan di tiga jalur. Kumpulkan sketsa dan ulangi pendakianmu."},
+      "zh-TW": {"title": "攀峰手記", "description": "選手腳支點，配好行囊，沿三條峰線挑戰六十路段，收集拓片，回看自己的登頂路線。"},
+      "ru": {"title": "Дневник восхождения", "description": "Выберите хвата и снаряжение для 60 мест на трех тропах. Собирать эскизы и воспроизвести ваши подъемы."},
+      "it": {"title": "Diario di vetta", "description": "Scegliete le prese e l'attrezzatura per 60 piazzole su tre sentieri. Raccogliere schizzi e rigiocare le tue salite."}
     },
     "order": 137
   },
@@ -3703,7 +4513,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Mansão das portas",
         "description": "Construa uma mansão sala por sala entre três plantas giratórias. Gerencie chaves e passos e restaure três alas com pistas espalhadas pelos quartos."
-      }
+      },
+      "vi": {"title": "Dinh thự cửa trượt", "description": "Xây dựng một lâu đài một phòng một lúc từ ba kế hoạch quay. Quản lý chìa khóa và bậc thang, và khôi phục ba cánh với manh mối tìm thấy trong các phòng."},
+      "tr": {"title": "Kayar kapılı konak", "description": "Üç dönen plandan bir anda bir odadan bir saray inşa et. Anahtarları ve adımları yönetin ve odalarda bulunan ipuçları ile üç kanadı yeniden oluşturun."},
+      "id": {"title": "Wisma Pintu Geser", "description": "Bangun sebuah rumah satu kamar per satu dari tiga rencana berputar. Mengurus kunci dan langkah, dan memulihkan tiga sayap dengan petunjuk ditemukan di seluruh kamar."},
+      "zh-TW": {"title": "移門莊園", "description": "從三張可旋轉草圖中逐間建造莊園，管理鑰匙與腳步，用跨房線索修復三翼的機關。"},
+      "ru": {"title": "Усадьба сдвижных дверей", "description": "Постройте особняк комнату за комнатой из трех поворотных планов. Управление ключей и шагов, и восстановить три крыла с улики, найденные в комнатах."},
+      "it": {"title": "Villa dalle porte mobili", "description": "Costruisci un maniero una stanza alla volta da tre piani rotanti. Gestisci chiavi e passi e ripristina tre ali con indizi trovati in tutte le stanze."}
     },
     "order": 138
   },
@@ -3745,7 +4561,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "O corredor estranho",
         "description": "Patrulhe seis corredores ilustrados. Ache uma ou duas mudanças ou avance se tudo estiver igual."
-      }
+      },
+      "vi": {"title": "Hành lang kỳ lạ", "description": "Tuần tra 6 hành lang được minh họa. Đi tìm một hay hai thay đổi, hoặc đi tiếp khi mọi thứ im lặng."},
+      "tr": {"title": "Tuhaf koridor", "description": "Altı koridorda devriye gez. Bir ya da iki değişiklik fark et, ya da her şey sessiz olduğunda yürü."},
+      "id": {"title": "Lorong Aneh", "description": "Patroli enam koridor yang digambarkan. Perhatikan satu atau dua perubahan, atau berjalan ketika semuanya tenang."},
+      "zh-TW": {"title": "異樣迴廊", "description": "巡過六座手繪迴廊，辨認晨昏裡的一處或兩處變化，也別錯過平靜無事的一輪。"},
+      "ru": {"title": "Странный коридор", "description": "Патрулирование шести иллюстрированных коридоров. Отметьте одну или две изменения или продолжайте, когда все тихо."},
+      "it": {"title": "Strano corridoio", "description": "Pattuglia sei corridoi illustrati. Individua uno o due cambiamenti, o prosegui quando tutto è tranquillo."}
     },
     "order": 139
   },
@@ -3787,7 +4609,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "O livro dos visitantes",
         "description": "Confira cinquenta relatos no livro em dez noites. Marque contradições, distribua camas e reconstrua o mapa do cais."
-      }
+      },
+      "vi": {"title": "Sổ khách đêm", "description": "Kiểm tra 50 khách với các ghi chép cũ trong 10 đêm. Đánh dấu xung đột, phân bổ giường và sắp xếp bản đồ phà."},
+      "tr": {"title": "Gece konuk defteri", "description": "On gece boyunca elli ziyaretçiyi eski girişlerle karşılaştır. Çatışmaları işaretle, yatakları ayır ve feribot haritasını bir araya getir."},
+      "id": {"title": "Buku Tamu Malam", "description": "Periksa 50 pengunjung dengan catatan lama selama 10 malam. Tandai konflik, berikan tempat tidur dan buat peta feri."},
+      "zh-TW": {"title": "夜訪登記簿", "description": "守十夜，翻舊頁核對五十位雨客的證詞。標出矛盾、分配床位，拼回渡口的地圖。"},
+      "ru": {"title": "Ночные гости", "description": "Проверьте пятьдесят посетителей по старым записям за десять ночей. Отметьте конфликты, назначите кровати и составьте карту парома."},
+      "it": {"title": "Ospiti notturni", "description": "Controlla cinquanta visitatori contro vecchie voci in dieci notti. Segna i conflitti, assegna letti e metti insieme una mappa dei traghetti."}
     },
     "order": 140
   },
@@ -3829,7 +4657,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Central do bairro",
         "description": "Planeje turnos e retornos e treine a equipe. Após oito dias de revezamento, organize duas semanas de projetos ou tente o desafio diário."
-      }
+      },
+      "vi": {"title": "Điều phối khu phố", "description": "Kế hoạch ca, huấn luyện tình nguyện viên và so sánh thời gian trở lại. Kết thúc cuộc tiếp sức tám ngày, sau đó chạy thêm hai tuần hoặc thử thách mỗi ngày."},
+      "tr": {"title": "Mahalle merkezi", "description": "Vardiya planla, gönüllüleri eğit ve dönüş saatlerini karşılaştır. Sekiz günlük relay'i bitir, sonra iki hafta daha koş ya da günlük bir zorluk dene."},
+      "id": {"title": "Pusat Koordinasi", "description": "Merencanakan shift, melatih relawan dan membandingkan waktu kembali. Selesaikan relay delapan hari, lalu jalankan dua minggu lagi atau coba tantangan sehari-hari."},
+      "zh-TW": {"title": "街區排程局", "description": "搭配志願小隊，預估返程、排班育才，完成八日接力後續辦兩週街區計劃，另有每日挑戰。"},
+      "ru": {"title": "Диспетчер квартала", "description": "Планируйте смены, обучайте добровольцев и сравняйте время возвращения. Завершите восьмидневную эстафету, затем пробегите еще две недели или попробуйте ежедневный вызов."},
+      "it": {"title": "Centrale di quartiere", "description": "Pianifica i turni, forma i volontari e confronta i tempi di ritorno. Completa la staffetta di otto giorni, poi corri altre due settimane o prova una sfida giornaliera."}
     },
     "order": 141
   },
@@ -3870,7 +4704,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Aldeia de cartas",
         "description": "Empilhe pessoas, recursos e instalações para alimentar a aldeia, repelir ataques e restaurar o farol em doze dias."
-      }
+      },
+      "vi": {"title": "Làng thẻ bài", "description": "Tập hợp người, tài nguyên và cơ sở để nuôi một ngôi làng, đẩy lùi các cuộc tấn công và khôi phục đèn hiệu trong 12 ngày."},
+      "tr": {"title": "Kart köyü", "description": "İnsanları, kaynakları ve tesisleri bir köye beslemek, saldırıları geri püskürtmek ve 12 gün içinde ışık işaretlerini yeniden kurmak için yığ."},
+      "id": {"title": "Desa Kartu", "description": "Tumpukan orang, sumber daya dan fasilitas untuk memberi makan desa, menolak serangan dan memulihkan beaconnya selama dua belas hari."},
+      "zh-TW": {"title": "卡片聚落", "description": "拖疊人物、資源與設施，在十二天的河谷手記裡生產口糧、抵禦敵襲並修復信標。"},
+      "ru": {"title": "Карточная деревня", "description": "Собирайте людей, ресурсы и объекты, чтобы накормить деревню, отразить нападения и восстановить маяк в течение двенадцати дней."},
+      "it": {"title": "Villaggio di carte", "description": "Accumula persone, risorse e strutture per nutrire un villaggio, respingere le incursioni e ripristinare il suo faro in dodici giorni."}
     },
     "order": 142
   },
@@ -3912,7 +4752,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Torre do porto das nuvens",
         "description": "Trace rotas, ajuste a velocidade e antecipe cruzamentos. Guie 78 voos em seis turnos ou experimente o expresso das ilhas e o desafio diário."
-      }
+      },
+      "vi": {"title": "Cảng mây", "description": "Vẽ đường đi, điều chỉnh tốc độ và xem trước các đoạn đường. Đưa 78 chuyến bay qua sáu ca, hoặc thử đảo nhanh và thử thách hàng ngày."},
+      "tr": {"title": "Bulut limanı", "description": "Yolları çiz, hızı ayarla ve geçişler önizle. Altı vardiya boyunca 78 uçağı yönet, ya da ada ekspresini ve günlük zorlukları dene."},
+      "id": {"title": "Pelabuhan Awan", "description": "Gambar rute, atur kecepatan dan persimpangan pra-lihat. Memandu 78 penerbangan di enam shift, atau coba pulau ekspres dan tantangan sehari-hari."},
+      "zh-TW": {"title": "雲港指揮台", "description": "畫航線、調速度，預演交會再放行。守好六班 78 架航班，也能挑戰雙島快線和每日郵航。"},
+      "ru": {"title": "Облачная гавань", "description": "Рисуйте маршруты, регулируйте скорость и просматривайте пересечения. Направляйте 78 рейсов в течение шести смен или попробуйте островной экспресс и ежедневные вызовы."},
+      "it": {"title": "Porto tra le nuvole", "description": "Disegna percorsi, regola la velocità e visualizza in anteprima gli incroci. Guida 78 voli in sei turni, o prova l'isola espressa e la sfida giornaliera."}
     },
     "order": 143
   },
@@ -3954,7 +4800,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Cartas da esquina",
         "description": "Cuide da loja por 14 dias. Defina preços, monte exposições e troque cartas com seis clientes fiéis. Continue até o dia 28 para reunir as 48 cartas."
-      }
+      },
+      "vi": {"title": "Tiệm bài góc phố", "description": "Đi bán thẻ trong 14 ngày. Đặt giá, tổ chức các buổi diễn và giao dịch với sáu người thường xuyên. Cứ mở cửa cho đến ngày 28 để thu thập tất cả 48 lá bài."},
+      "tr": {"title": "Köşedeki kartçı", "description": "14 gün boyunca kart dükkanı işlet. Fiyatları belirle, gösterilere ev sahipliği yap ve altı düzenli müşteriyle ticaret yap. 48 kartını toplamak için 28. güne kadar açık kalın."},
+      "id": {"title": "Toko Kartu Sudut", "description": "Melakukan toko kartu selama 14 hari. Menetapkan harga, host pertunjukan dan perdagangan dengan enam reguler. Tetap terbuka sampai hari ke-28 untuk mengumpulkan semua 48 kartu."},
+      "zh-TW": {"title": "街角卡牌店", "description": "經營街角小店14天，進貨定價、辦展換卡，結識六位熟客。續開到第28天，集齊48種卡。"},
+      "ru": {"title": "Карты на углу", "description": "Запустите карточный магазин в течение 14 дней. Установить цены, провести шоу и торговать с шестью регулярных. Оставайтесь открытыми до 28-го дня, чтобы собрать все 48 карт."},
+      "it": {"title": "Bottega di carte", "description": "Gestisci un negozio di carte per 14 giorni. Imposta i prezzi, ospita spettacoli e commercia con sei clienti abituali. Rimani aperto fino al giorno 28 per raccogliere tutte le 48 carte."}
     },
     "order": 144
   },
@@ -3996,7 +4848,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Caderno do subsolo",
         "description": "Escave quatro camadas clássicas ou explore uma mina gerada por semente. Volte pelas cordas e reúna relíquias da estufa e selos de pesquisa."
-      }
+      },
+      "vi": {"title": "Nhật ký lòng đất", "description": "Đào qua bốn lớp cổ điển hoặc thử một cuộc thám hiểm hạt giống. Đi lại đường dây của anh để thu thập di vật nhà kính và khảo sát hải cẩu."},
+      "tr": {"title": "Yeraltı günlüğü", "description": "Dört klasik katmanı kaz veya bir keşif gezisi yap. Sera kalıntıları toplamak ve fokları incelemek için ip rotalarınızı tekrar takip edin."},
+      "id": {"title": "Jurnal Bawah Tanah", "description": "Cari melalui empat lapisan klasik atau coba ekspedisi yang ditanam. Melacak kembali rute tali Anda untuk mengumpulkan relik rumah kaca dan menyelidiki anjing laut."},
+      "zh-TW": {"title": "地底手記", "description": "挖通四層經典礦井，或帶上手記挑戰隨機遠征。沿繩回訪礦脈，集齊溫室遺物和勘測章。"},
+      "ru": {"title": "Подземный дневник", "description": "Прокопайте четыре классических слоя или попробуйте экспедицию с семенами. Перепроверьте маршруты веревочки, чтобы собрать реликвии теплицы и обследовать тюлени."},
+      "it": {"title": "Diario sotterraneo", "description": "Scava attraverso quattro strati classici o prova una spedizione seminata. Ripercorri i percorsi di corda per raccogliere i resti della serra e osservare le foche."}
     },
     "order": 145
   },
@@ -4037,7 +4895,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Linhagem de papel",
         "description": "Guie quatro criaturas em três gerações de expedições táticas e forme pares para transmitir habilidades e traços aos filhos."
-      }
+      },
+      "vi": {"title": "Gia phả thú giấy", "description": "Đưa bốn con thú giấy qua ba thế hệ của chiến thuật thám hiểm, sau đó kết hợp chúng để truyền kỹ năng và đặc điểm cho con cái của họ."},
+      "tr": {"title": "Kâğıt canavar soyu", "description": "Dört kâğıt hayvanı üç jenerasyonluk taktiksel keşif gezilerine götürün, sonra onları çiftleştirerek beceri ve özelliklerini çocuklarına aktarın."},
+      "id": {"title": "Silsilah Hewan Kertas", "description": "Memimpin empat binatang kertas melalui tiga generasi ekspedisi taktis, kemudian pasangan mereka untuk menyebarkan keterampilan dan sifat-sifat kepada anak-anak mereka."},
+      "zh-TW": {"title": "紙獸家譜", "description": "帶四隻紙獸走過三代戰術遠征，讀懂敵意、學習技能，再配對傳承下一代的構築。"},
+      "ru": {"title": "Род бумажных зверей", "description": "Ведите четырех бумажных зверей через три поколения тактических экспедиций, а затем соединяйте их в пары, чтобы передать навыки и черты своим детям."},
+      "it": {"title": "Stirpe di carta", "description": "Guida quattro bestie di carta attraverso tre generazioni di spedizioni tattiche, poi accoppiale per trasmettere abilità e tratti ai loro figli."}
     },
     "order": 146
   },
@@ -4079,7 +4943,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "O Gabinete de relíquias",
         "description": "Resolva 24 pedidos com quatro ferramentas. À noite, compare as etiquetas e encontre o saco certo com poucos testes."
-      }
+      },
+      "vi": {"title": "Phòng giám định", "description": "Hãy giải quyết 24 yêu cầu với 4 công cụ, sau đó làm việc trong ca đêm và tìm ra những di vật bị đóng gói với những thử nghiệm hạn chế."},
+      "tr": {"title": "Antika uzmanı", "description": "24 talep 4 araçla çözüldü, sonra gece vardiyası ve sınırlı testlerle mühürlenmiş kalıntıları takip et."},
+      "id": {"title": "Ruang Barang Antik", "description": "Selesai 24 permintaan dengan 4 alat, kemudian bekerja shift malam dan melacak relik tertutup dengan tes terbatas."},
+      "zh-TW": {"title": "奇物鑑定室", "description": "用四件工具解開霧灣的二十四份委託。夜班的封籤每批都變，靠有限幾次檢查詢出藏著奇物的布袋。"},
+      "ru": {"title": "Оценщик редкостей", "description": "Решите 24 задания с помощью четырех инструментов, а затем работайте в ночную смену и отыщите запечатанные реликвии с помощью ограниченных тестов."},
+      "it": {"title": "Gabinetto delle rarità", "description": "Risolvi 24 richieste con quattro strumenti, poi lavora nel turno notturno e rintraccia le reliquie sigillate con test limitati."}
     },
     "order": 147
   },
@@ -4120,7 +4990,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Trilha de Pipoca",
         "description": "Viaje com três tipos de onda, abra dobras de papel e explore 24 salas conectadas para levar a primavera ao farol."
-      }
+      },
+      "vi": {"title": "Lối nhỏ bỏng ngô", "description": "Đi trên ba loại bom, xé giấy và khám phá 24 phòng liên kết để mang mùa xuân đến một ngọn hải đăng."},
+      "tr": {"title": "Patlamış mısır yolu", "description": "Üç çeşit patlayıcıya bin, kağıt katlarını kır ve baharı bir deniz fenerine taşımak için 24 bağlantılı odayı keşfedin."},
+      "id": {"title": "Jalur Berondong", "description": "Berjalan tiga jenis ledakan, lipatan kertas terkoyak dan menjelajahi 24 kamar terhubung untuk membawa musim semi ke sebuah menara."},
+      "zh-TW": {"title": "爆米花小徑", "description": "用三種爆風跳過紙頁、撕開摺痕，走遍 24 間相連紙景，把春天送到燈塔。"},
+      "ru": {"title": "Тропа попкорна", "description": "Ездить три вида взрыва, разорвать бумажные складки и исследовать 24 связанных комнат, чтобы нести весну на маяк."},
+      "it": {"title": "Sentiero di popcorn", "description": "Guida tre tipi di esplosioni, strappa pieghe di carta ed esplora 24 stanze collegate per portare la primavera a un faro."}
     },
     "order": 148
   },
@@ -4161,7 +5037,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Pequenos desejos de lugar",
         "description": "Organize vizinhos, janelas e mesas compartilhadas em quatro pequenas jornadas com 32 desafios de lugares."
-      }
+      },
+      "vi": {"title": "Chỗ ngồi mơ ước", "description": "Tổ chức hàng xóm, chỗ ngồi cửa sổ và người cùng bàn qua bốn chuyến đi nhỏ và 32 câu đố ngồi suy nghĩ."},
+      "tr": {"title": "Hayalimdeki sıra", "description": "Komşuları, pencere koltuklarını ve masa arkadaşlarını dört küçük yolculuk ve 32 düşünsel oturuş puzzlesi boyunca düzenle."},
+      "id": {"title": "Kursi Impian", "description": "Atur tetangga, kursi jendela dan teman meja di empat perjalanan kecil dan 32 teka-teki duduk yang berpikiran."},
+      "zh-TW": {"title": "鄰座小心願", "description": "在四段小旅行中安排鄰座、窗邊與同桌關係，解開 32 張各有心願的座點陣圖。"},
+      "ru": {"title": "Место по душе", "description": "Организуйте соседей, окна и столики в четыре маленьких путешествия и 32 тщательно продуманные головоломки сидя."},
+      "it": {"title": "Il posto dei sogni", "description": "Disponi vicini, posti al finestrino e compagni di tavola in quattro piccoli viaggi e 32 puzzle di posti a sedere."}
     },
     "order": 149
   },
@@ -4203,7 +5085,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Caravana das ilhas",
         "description": "Trace rotas, negocie e equipe sua aeronave. Cada módulo forma seu baralho para atravessar três céus e frotas da tempestade."
-      }
+      },
+      "vi": {"title": "Đoàn buôn trên mây", "description": "Bản đồ ba bầu trời, giao dịch hàng hóa và trang bị cho con tàu. Mỗi module tạo nên sàn tàu cho các cuộc đối đầu chiến thuật."},
+      "tr": {"title": "Gök kervanı", "description": "Üç gökyüzünü haritalandır, yük ticareti yap ve hava gemisini hazırla. Her modül taktik filo karşılaşmaları için güvertenizi şekillendirir."},
+      "id": {"title": "Kafilah Awan", "description": "Peta tiga langit, perdagangan kargo dan sesuai kapal udara Anda. Setiap modul membentuk dek Anda untuk pertemuan armada taktis."},
+      "zh-TW": {"title": "浮島商旅", "description": "在浮島之間規劃航線、交易貨物、拼裝貨艙，用模組組成卡牌，挑戰三幕天空與風暴艦隊。"},
+      "ru": {"title": "Небесный караван", "description": "Диаграмма три небеса, торговля груза и подходит для вашего дирижабля. Каждый модуль формирует вашу палубу для тактических встреч флота."},
+      "it": {"title": "Carovana del cielo", "description": "Mappa tre cieli, scambia carichi e monta la tua dirigenza. Ogni modulo modella il tuo ponte per gli incontri tattici della flotta."}
     },
     "compositeScore": 94.3
   },
@@ -4225,7 +5113,13 @@ window.GAME_LIST = [
       fr: { title: "Réincarné en sage poète de Daqian", description: "Du banquet de la lune au mystère d’un mot disparu, découvrez neuf fins. Au cercle de poésie chinoise, corrigez et classez les vers." },
       de: { title: "Als Dichterweiser in Daqian", description: "Chinesische Verse beim Mondfest, ein fehlendes Zeichen und neun Ausgänge. Finde im Dichterkreis Druckfehler und ordne Verse." },
       es: { title: "Renací como poeta sabio de Daqian", description: "Recita poesía china en el banquete lunar. Sigue la pista de una palabra perdida hasta nueve finales y corrige versos en el círculo poético." },
-      'pt-BR': { title: "Renasci como poeta sábio de Daqian", description: "Leve versos chineses ao banquete da lua. Investigue uma palavra perdida, descubra nove finais e ponha versos em ordem no sarau." }
+      'pt-BR': { title: "Renasci como poeta sábio de Daqian", description: "Leve versos chineses ao banquete da lua. Investigue uma palavra perdida, descubra nove finais e ponha versos em ordem no sarau." },
+      "vi": {"title": "Thi thánh Đại Càn", "description": "Đem thơ Trung Quốc đến một bữa tiệc dưới ánh trăng. Đi tìm một từ thiếu đến chín kết thúc, sau đó sửa chữa lỗi in và sắp xếp lại các dòng trong vòng thơ."},
+      "tr": {"title": "Daqian şairi", "description": "Ay ışığında bir ziyafete Çin şiiri getir. Kayıp bir kelimeyi dokuz sonuna kadar takip et, sonra yazım hatalarını düzelt ve şiir çemberinde satırları yeniden düzenle."},
+      "id": {"title": "Pujangga Daqian", "description": "Bawa puisi Cina ke pesta bercahaya bulan. Melacak kata yang hilang ke sembilan akhiran, kemudian memperbaiki kesalahan cetak dan menyusun ulang baris dalam lingkaran puisi."},
+      "zh-TW": {"title": "大乾詩聖", "description": "攜唐宋詩詞赴中秋宴，和知己追查招生帖上消失的一個字。重走九種結局，來四時詩會校字、排詩、辨題。"},
+      "ru": {"title": "Поэт Дацяня", "description": "Принесите китайские стихи на лунный пир. Проследить недостающее слово до девяти окончаний, затем исправить ошибки и переупорядочить строки в поэтическом круге."},
+      "it": {"title": "Il poeta di Daqian", "description": "Portare il verso cinese a una festa al chiaro di luna. Traccia una parola mancante a nove finali, poi correggi errori di battitura e riordina le righe nel cerchio della poesia."}
     }
   },
   {
@@ -4266,7 +5160,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Correio deslizante",
         "description": "Deslize coelhos carteiros e use os amigos para parar. Entregue cartas em 48 desafios, uma rota diária e novas rotas sem fim."
-      }
+      },
+      "vi": {"title": "Bưu tá lướt gió", "description": "Đưa thỏ đi qua đường giấy và dùng bạn bè làm điểm dừng. Chuyển mỗi lá thư qua 48 câu đố, một lá thư mỗi ngày và những con đường mới không ngừng."},
+      "tr": {"title": "Süzülen postacı", "description": "Tavşan kuryelerini kağıt yolları boyunca sürükle ve arkadaşları durdurmak için kullan. Her mektubu 48 puzzle, günlük bir mektup ve sonsuz yeni rotalar üzerinden teslim et."},
+      "id": {"title": "Pos Meluncur", "description": "Slide kurir kelinci melalui jalur kertas dan menggunakan teman sebagai pemberhentian. Kirim setiap surat melalui 48 teka-teki, surat sehari-hari dan rute baru yang tak berakhir."},
+      "zh-TW": {"title": "滑行郵差", "description": "讓兔子郵差滑過紙上小巷，借同伴停靠，把每封信送到家。48關漸進謎題、每日來信與無限新路線。"},
+      "ru": {"title": "Скользящий почтальон", "description": "Слайд зайчик курьеров через бумажные полосы и использовать друзей, как остановить. Доставьте каждое письмо через 48 головоломок, ежедневное письмо и бесконечные свежие маршруты."},
+      "it": {"title": "Postino in volo", "description": "Fai scorrere i corrieri coniglietti attraverso corsie di carta e usa gli amici come fermate. Consegna ogni lettera attraverso 48 puzzle, una lettera al giorno e infiniti percorsi freschi."}
     }
   },
   {
@@ -4306,7 +5206,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Histórias de papel",
         "description": "Organize pessoas e cenários, levando amizades, lembranças e objetos por dezoito enigmas em quadrinhos e três capítulos."
-      }
+      },
+      "vi": {"title": "Kể chuyện trên giấy", "description": "Tổ chức người và bối cảnh như tình bạn, ký ức và vật thể thực hiện qua mười tám câu đố hài hước nhân quả trong ba chương."},
+      "tr": {"title": "Kâğıt hikâyeler", "description": "İnsanları ve ortamları arkadaşlıklar, hatıralar ve nesneler olarak düzenleyin, üç bölümde on sekiz nedensel komik puzzle'ı taşıyın."},
+      "id": {"title": "Kisah Kertas", "description": "Atur orang dan setting sebagai persahabatan, kenangan dan objek membawa melalui delapan belas teka-teki komik kausal dalam tiga bab."},
+      "zh-TW": {"title": "紙頁故事家", "description": "編排人物與場景，讓友情、記憶和物品逐格傳遞，寫完三章十八則有因有果的小鎮故事。"},
+      "ru": {"title": "Бумажные истории", "description": "Организуйте людей и настройки, как дружба, воспоминания и объекты, которые проходят через восемнадцать причинно-следственных комичных головоломок в трех главах."},
+      "it": {"title": "Storie di carta", "description": "Organizza persone e ambientazioni, amicizie, ricordi e oggetti attraverso diciotto enigmi comici causali in tre capitoli."}
     },
     "order": 156
   },
@@ -4347,7 +5253,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "A botica alquímica",
         "description": "Siga as curvas das ervas, descubra doze poções originais, registre receitas e cuide de uma lojinha de vento e orvalho."
-      }
+      },
+      "vi": {"title": "Tiệm giả kim thảo mộc", "description": "Theo dấu những con đường cỏ cong để khám phá 12 loại thuốc độc, ghi lại công thức và điều hành một cửa hàng nhỏ."},
+      "tr": {"title": "Bitki simyacısı", "description": "Eğimli bitki yollarını takip ederek 12 orijinal içki keşfedin, tarifleri kaydedin ve küçük bir rüzgar ve rüzgar dükkanı işletin."},
+      "id": {"title": "Alkimia Herba", "description": "Ikuti jejak herbal melengkung untuk menemukan 12 ramuan asli, rekaman resep dan menjalankan toko angin dan debu kecil."},
+      "zh-TW": {"title": "草藥鍊金鋪", "description": "循草藥的曲線探索鍊金地圖，調配十二種原創藥劑，記錄配方並經營風露小店。"},
+      "ru": {"title": "Травная алхимия", "description": "Следуйте за изогнутыми травяными тропами, чтобы открыть двенадцать оригинальных зелье, записать рецепты и запустить небольшой магазин ветра и росы."},
+      "it": {"title": "Alchimia delle erbe", "description": "Segui i sentieri curvi delle erbe per scoprire dodici pozioni originali, registrare ricette e gestire un piccolo negozio di vento e rugiada."}
     },
     "order": 157
   },
@@ -4388,7 +5300,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Vigia da vila",
         "description": "Divida o olhar entre fazendas, oficinas e defesas. Proteja a vila em três diários e um desafio aleatório."
-      }
+      },
+      "vi": {"title": "Quản đốc thị trấn", "description": "Đi lại giữa các trang trại, xưởng và phòng thủ. Bảo vệ một thị trấn nhỏ thông qua ba nhật ký và một thử thách ngẫu nhiên."},
+      "tr": {"title": "Kasaba ustabaşı", "description": "Gözlerini çiftlikler, atölye ve savunma arasında kaydırın. Üç günlük ve rastgele bir zorlukla küçük bir kasabayı koruyun."},
+      "id": {"title": "Mandor Kota", "description": "Pergikan pandanganmu antara peternakan, workshop dan pertahanan. Melindungi kota kecil melalui tiga jurnal dan tantangan acak."},
+      "zh-TW": {"title": "小鎮監工", "description": "移動視線框排程農田、工坊與防線，在三段守鎮日記和隨機挑戰中守住小鎮。"},
+      "ru": {"title": "Смотритель городка", "description": "Переместите свой взгляд между фермами, мастерскими и оборонительными сооружениями. Защитите маленький городок через три журнала и случайной задачи."},
+      "it": {"title": "Capomastro in città", "description": "Sposta lo sguardo tra fattorie, botteghe e difese. Proteggi una cittadina attraverso tre diari e una sfida casuale."}
     },
     "order": 158
   },
@@ -4430,7 +5348,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Oficina de novos brilhos",
         "description": "Limpe, encaixe, pinte e carimbe 27 objetos por encomenda. Colecione suas histórias."
-      }
+      },
+      "vi": {"title": "Tân trang đồ cũ", "description": "Dọn dẹp, sắp xếp, sơn lại và đúc 27 món quà lưu niệm cho khách hàng. Lấy những câu chuyện của họ."},
+      "tr": {"title": "Eskiyi yenile", "description": "Temizle, parçaları yerleştir, yeniden boya ve müşteriler için 27 hatırası bas. Hikayelerini topla."},
+      "id": {"title": "Benda Lama Bersemi", "description": "Bersihkan, sesuaikan bagian, cat ulang dan cetak 27 kenang-kenangan untuk pelanggan. Kumpulkan cerita mereka."},
+      "zh-TW": {"title": "舊物煥新所", "description": "洗淨、拼合、補色、壓印，接下顧客委託，收集 27 件舊物的故事。"},
+      "ru": {"title": "Вторая жизнь вещей", "description": "Чистые, подходят части, перекрасить и тиснением 27 сувениров для клиентов. Собирать их истории."},
+      "it": {"title": "Oggetti ritrovati", "description": "Pulire, adattare i pezzi, ridipingere e goffrare 27 souvenir per i clienti. Raccogliete le loro storie."}
     },
     "order": 159
   },
@@ -4471,7 +5395,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Duelo de papel",
         "description": "Um pequeno estouro de papel, um broche a menos. Conte o que resta e encontre sua hora em uma ordem escondida."
-      }
+      },
+      "vi": {"title": "Đấu đạn giấy", "description": "Một ít giấy, ít huy hiệu hơn. Đếm những gì còn lại và tìm ra thời điểm của mình trong một thứ tự ẩn."},
+      "tr": {"title": "Kâğıt mermi düellosu", "description": "Kağıt parçası, bir plaket daha az. Geride ne olduğunu say ve gizli bir düzende anını bul."},
+      "id": {"title": "Duel Peluru Kertas", "description": "Sedikit ledakan kertas, satu lencana kurang. Hitung apa yang tersisa dan temukan momenmu dalam urutan tersembunyi."},
+      "zh-TW": {"title": "紙彈對決", "description": "與三位紙偶進行有限資訊機率對決，用窺看、換序和跳過闖過九場巡遊或挑戰無盡連勝。"},
+      "ru": {"title": "Бумажная дуэль", "description": "Небольшой взрыв бумаги, на один значок меньше. Считай, что осталось, и найди свой момент в скрытом порядке."},
+      "it": {"title": "Duello di carta", "description": "Un piccolo scatto di carta, un badge in meno. Conta quello che rimane e trova il tuo momento in un ordine nascosto."}
     },
     "order": 160
   },
@@ -4512,7 +5442,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Guardião da luz profunda",
         "description": "Explore três minas variáveis, leve minério ao farol para melhorá-lo, resista aos ataques noturnos e recupere relíquias."
-      }
+      },
+      "vi": {"title": "Người giữ đèn ngầm", "description": "Khám phá ba mỏ chuyển động, mang quặng về nhà để nâng cấp đèn của bạn, đẩy lùi các cuộc tấn công ban đêm và lấy lại những di vật bị mất."},
+      "tr": {"title": "Yeraltı fenercisi", "description": "Üç değişen maden keşfedin, lambanızı geliştirmek için maden taşıyın, gece baskınlarını geri püskürtün ve kayıp kalıntıları geri getirin."},
+      "id": {"title": "Penjaga Pelita", "description": "Menjelajahi tiga tambang yang bergerak, membawa bijih rumah untuk meningkatkan lampu Anda, menekan serangan malam dan mendapatkan kembali peninggalan yang hilang."},
+      "zh-TW": {"title": "地底守燈人", "description": "深入三片隨機礦區，背礦歸來升級燈塔，親手擊退夜襲並找回遺物。"},
+      "ru": {"title": "Хранитель фонаря", "description": "Исследуйте три перемещающихся шахты, перевозите руду домой, чтобы улучшить свой светильник, отбивайте ночные набеги и восстанавливайте потерянные реликвии."},
+      "it": {"title": "Custode della luce", "description": "Esplora tre miniere, porta minerali a casa per potenziare la tua lampada, respingi le incursioni notturne e recupera le reliquie perdute."}
     },
     "order": 161
   },
@@ -4553,7 +5489,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Diário do Mar de Névoa",
         "description": "Explore quatro mares de papel, organize dezesseis espécies e decida quando voltar antes da névoa."
-      }
+      },
+      "vi": {"title": "Câu cá biển sương", "description": "Tìm hiểu bốn biển giấy, đóng gói mười sáu loài cá và chọn khi nào trở lại trước khi sương mù."},
+      "tr": {"title": "Sisli denizde balık", "description": "Kâğıttan dört denizi keşfet, on altı tür balığı çantana yerleştir ve sis çökmeden ne zaman döneceğine karar ver."},
+      "id": {"title": "Memancing di Kabut", "description": "Menjelajahi empat laut kertas, membungkus enam belas spesies ikan dan memilih kapan untuk kembali sebelum kabut."},
+      "zh-TW": {"title": "霧海漁記", "description": "駕駛小船探索四片紙繪海域，收納十六種魚，在霧起前決定返港時機。"},
+      "ru": {"title": "Рыбалка в тумане", "description": "Исследуйте четыре бумажных моря, упаковывайте шестнадцать видов рыб и выбирайте время возвращения до тумана."},
+      "it": {"title": "Pesca nella nebbia", "description": "Esplora quattro mari di carta, metti in valigia sedici specie di pesci e scegli quando tornare prima della nebbia."}
     },
     "order": 162
   },
@@ -4594,7 +5536,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "O caderno dos sinais perdidos",
         "description": "Decifre 24 símbolos originais em murais e conversas silenciosas, percorra três capítulos de jardim e reúna as pistas no desafio final."
-      }
+      },
+      "vi": {"title": "Sổ chữ thất lạc", "description": "Đọc tranh tường và các cuộc trò chuyện im lặng, giải mã 24 biểu tượng gốc trên ba chương vườn, và giải quyết một kết thúc kết nối."},
+      "tr": {"title": "Kayıp yazılar", "description": "Duvar resimleri ve sessiz konuşmaları okuyun, üç bahçe bölümü boyunca 24 orijinal sembolü çözün ve bağlantılı bir final çözün."},
+      "id": {"title": "Aksara Hilang", "description": "Baca lukisan dinding dan percakapan diam, decipher 24 simbol asli di tiga bab taman, dan menyelesaikan akhir yang terhubung."},
+      "zh-TW": {"title": "失落文字簿", "description": "讀懂壁畫與無聲對話，破譯24個原創符號，穿過三章花園並解開跨章終局。"},
+      "ru": {"title": "Забытые знаки", "description": "Читайте фрески и беседы, расшифруйте 24 оригинальных символа в трех главах сада и решите связанный финал."},
+      "it": {"title": "Segni perduti", "description": "Leggi murales e conversazioni silenziose, decifra 24 simboli originali in tre capitoli del giardino e risolvi un finale connesso."}
     },
     "order": 163
   },
@@ -4635,7 +5583,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "O retorno do verde",
         "description": "Restaure oito regiões áridas com solo limpo, água e habitats. Acolha a fauna, recicle as máquinas e deixe um ecossistema autossuficiente."
-      }
+      },
+      "vi": {"title": "Phủ xanh đất hoang", "description": "Tái tạo tám vùng hoang vu với đất sạch, nước và môi trường sống. Chào mừng động vật hoang dã, tái chế mọi máy móc và để lại một hệ sinh thái tự duy trì."},
+      "tr": {"title": "Çölü yeşert", "description": "Sekiz kurak bölgeyi temiz toprak, su ve yaşam alanlarıyla yeniden inşa etmek. Yaban hayatı hoşgeldin, her makineyi geri dönüştür ve kendi kendini destekleyen bir ekosistem bırak."},
+      "id": {"title": "Hijaukan Gurun", "description": "Memulihkan delapan wilayah yang tandus dengan tanah, air dan habitat yang bersih. Selamat datang hewan liar, daur ulang setiap mesin dan meninggalkan ekosistem yang mandiri."},
+      "zh-TW": {"title": "荒原復綠", "description": "在八片荒原規劃淨化、供水與群落，迎回動物，最後回收設施，讓生態獨立生長。"},
+      "ru": {"title": "Оживи пустошь", "description": "Восстановление восьми бесплодных районов с чистыми почвами, водой и средой обитания. Приветствуйте дикую природу, перерабатывайте каждую машину и оставляйте самодостаточную экосистему."},
+      "it": {"title": "Rinverdisci la terra", "description": "Ripristina otto regioni sterili con terreno, acqua e habitat puliti. Accogli la fauna selvatica, ricicla ogni macchina e lascia un ecosistema autosufficiente."}
     },
     "order": 164
   },
@@ -4676,7 +5630,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Paisagens de papel",
         "description": "Desenhe casas, muros e caminhos num campo de papel. Modele telhados e jardins, salve quatro paisagens e crie seus próprios cartões-postais."
-      }
+      },
+      "vi": {"title": "Tạo cảnh giấy", "description": "Vẽ nhà nghỉ, tường và đường đi trên một đồng cỏ giấy. Hình thành mái nhà, trồng vườn, cứu bốn cảnh quan và xuất bản bưu thiếp của riêng bạn."},
+      "tr": {"title": "Kâğıt manzaralar", "description": "Kağıt bir çayırda evler, duvarlar ve yollar çizin. Çatılar şekillendirin, bahçeler yetiştirin, dört manzarayı koruyun ve kendi kartpostallarınızı ihraç edin."},
+      "id": {"title": "Diorama Kertas", "description": "Gambar rumah, dinding dan jalan di padang rumput kertas. Bentuk atap, tumbuh kebun, selamatkan empat bentang alam dan ekspor kartu pos Anda sendiri."},
+      "zh-TW": {"title": "紙境造景師", "description": "拉出小屋與圍牆，鋪路種樹，讓門窗自然生長；收藏四片紙境，匯出自己的風景明信片。"},
+      "ru": {"title": "Бумажная диорама", "description": "Нарисуйте коттеджи, стены и тропы в бумажном луге. Формируйте крыши, выращивайте сады, сохраняйте четыре пейзажа и экспортируйте свои собственные открытки."},
+      "it": {"title": "Diorama di carta", "description": "Disegnare case, muri e sentieri in un prato di carta. Modella tetti, coltiva giardini, salva quattro paesaggi ed esporta le tue cartoline."}
     },
     "order": 165
   },
@@ -4717,7 +5677,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Combate de Papel",
         "description": "Pare para ler a tinta e mova para avançar o tempo. Desvie, arremesse e rebata em três capítulos de papel; depois reveja seu combate."
-      }
+      },
+      "vi": {"title": "Đấu trường ngưng đọng", "description": "Dừng lại để đọc mực, chuyển sang thời gian trước. Đi lạc, ném và lật qua ba chương giấy, sau đó chơi lại trận đấu của chính mình."},
+      "tr": {"title": "Duran zaman", "description": "Mürekkebi okumak için dur, zamanı ileriye taşımak için hareket et. Üç kağıt bölümü boyunca kaç, at ve saptır, sonra da kendi savaşınızı tekrarlayın."},
+      "id": {"title": "Waktu Membeku", "description": "Berhenti untuk membaca tinta, bergerak untuk maju waktu. Menghindari, melempar dan membelokkan melalui tiga bab kertas, kemudian bermain ulang pertarungan Anda sendiri."},
+      "zh-TW": {"title": "時停紙戰", "description": "停步觀察墨跡，移動推進時間。在三章紙頁戰場中走位、投擲與反彈，再回放自己的精彩戰鬥。"},
+      "ru": {"title": "Бой вне времени", "description": "Остановиться, чтобы прочитать чернила, перейти к продвижению времени. Уклоняться, бросать и отклонить через три главы бумаги, а затем переиграть свой собственный бой."},
+      "it": {"title": "Battaglia sospesa", "description": "Fermati per leggere l'inchiostro, spostati per anticipare il tempo. Schiva, lancia e devia attraverso tre capitoli di carta, poi rigioca il tuo combattimento."}
     },
     "order": 166
   },
@@ -4758,7 +5724,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Máquinas de papel",
         "description": "Construa com barras, rodas, molas e cordas. Dirija, entregue pacotes, atravesse valas e melhore sua máquina a cada teste."
-      }
+      },
+      "vi": {"title": "Xưởng máy giấy", "description": "Xây dựng một cỗ máy bằng gỗ giấy với thanh, bánh xe, lò xo và dây. Lái xe, giao hàng, vượt qua khoảng cách, sau đó thay đổi một thứ và thử lại."},
+      "tr": {"title": "Kâğıt makineler", "description": "Çubuk, tekerlek, yaprak ve iplerle bir kâğıt makinesi yap. Sürüş, teslimat, boşlukları aş, sonra bir şeyi değiştir ve tekrar dene."},
+      "id": {"title": "Mesin Kertas", "description": "Buat mesin dari kayu kertas dengan batang, roda, spring dan tali. Mengemudi, mengirim, melintasi celah, kemudian mengubah satu hal dan coba lagi."},
+      "zh-TW": {"title": "紙械試驗場", "description": "把木杆、輪軸、彈簧和繩索裝成會動的紙木機器，親自駕駛，送件、越溝、爬坡，再改一個地方。"},
+      "ru": {"title": "Бумажные машины", "description": "Постройте машину для изготовления бумаги из стержней, колес, пружины и верёвки. Двигайтесь, доставляйте, пересекайте пробелы, затем измените одну вещь и попробуйте снова."},
+      "it": {"title": "Macchine di carta", "description": "Costruisci una macchina per il cartone con aste, ruote, molle e corde. Guidare, consegnare, attraversare le lacune, poi cambiare una cosa e riprovare."}
     },
     "order": 167
   },
@@ -4800,7 +5772,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Guaxinim travesso",
         "description": "Troque placas, imprima pegadas roxas e envie pacotes em um barco de papel. Descubra 30 travessuras em cinco bairros."
-      }
+      },
+      "vi": {"title": "Gấu mèo tinh nghịch", "description": "Đổi biển hiệu, in dấu chân màu tím và gửi hàng bằng thuyền giấy. Khám phá 30 trò đùa trên 5 khu phố."},
+      "tr": {"title": "Yaramaz rakun", "description": "İmza değişimi, mor pençe izleri basımı ve paketleri kağıt tekne ile gönderme. Beş mahalleden 30 şaka keşfet."},
+      "id": {"title": "Rakun Usil", "description": "Tukar tanda, cetak tanda kaki ungu dan kirim paket dengan kapal kertas. Temukan 30 lelucon di lima lingkungan."},
+      "zh-TW": {"title": "搗蛋浣熊", "description": "在五個街區偷換招牌、套印紫爪印、用紙船給鄰居送包裹，寫滿30件惡作劇手記。"},
+      "ru": {"title": "Енот-проказник", "description": "Обмен знаками, печать фиолетовых следов лап и корабль пакеты на бумажной лодке. Откройте для себя 30 шуток в пяти районах."},
+      "it": {"title": "Procione birichino", "description": "Scambia i segni, stampa i segni delle zampe viola e spedisci i pacchi con la barca di carta. Scopri 30 scherzi in cinque quartieri."}
     },
     "order": 168
   },
@@ -4841,7 +5819,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Herói de duas teclas",
         "description": "Dois movimentos para iluminar a rua. Leia a distância, quebre guardas e devolva rodas de papel em três capítulos e 24 etapas."
-      }
+      },
+      "vi": {"title": "Hiệp sĩ hai phím", "description": "Hai bước, một anh hùng giấy và một đường đèn chiếu sáng. Đọc tầm, phá vỡ các vệ sĩ và quay lại bánh xe giấy trong ba chương và 24 giai đoạn."},
+      "tr": {"title": "İki tuşlu kahraman", "description": "İki hareket, kağıt bir kahraman ve fener ışığıyla aydınlatılmış bir yol. Üç bölüm ve 24 aşamada aralığı oku, bekçileri kır ve kağıt tekerlekleri geri getir."},
+      "id": {"title": "Pahlawan Dua Tombol", "description": "Dua langkah, pahlawan kertas dan jalur lampu latar. Baca jangkauan, mematahkan penjaga dan kembali kertas roda di tiga bab dan 24 tahap."},
+      "zh-TW": {"title": "雙鍵小俠", "description": "看準間距，左右出招。和紙偶小俠走過三章街巷，破架、追身、打回紙風輪，點亮二十四段燈火。"},
+      "ru": {"title": "Герой двух клавиш", "description": "Два хода, бумажный герой и фонарем освещённая полоса. Читайте диапазоны, разбивайте защиты и возвращайте бумажные колеса в трех главах и 24 этапах."},
+      "it": {"title": "Eroe a due tasti", "description": "Due mosse, un eroe di carta e una corsia illuminata da lanterne. Leggi la gamma, rompere le guardie e restituire ruote di carta in tre capitoli e 24 stadi."}
     },
     "order": 169
   },
@@ -4882,7 +5866,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Jornada entre duas portas",
         "description": "Conecte duas portas num instituto de papel desenhado à mão. Transforme quedas em voos, carregue caixas e entregue dezoito páginas."
-      }
+      },
+      "vi": {"title": "Phiêu lưu hai cổng", "description": "Kết nối hai cửa trong một viện giấy vẽ tay. Để biến một cơn rơi thành một chuyến bay, mang những cái hộp, và đưa 18 trang sách."},
+      "tr": {"title": "İkiz geçitler", "description": "El çizimi bir kağıt enstitüsünde iki kapıyı birleştir. Düşüşten uçuşa geçiş, sandık taşımak ve 18 sayfalık bir not defteri vermek."},
+      "id": {"title": "Dua Portal", "description": "Hubungan dua pintu di institut kertas yang digambar tangan. Mengubah jatuh menjadi terbang, membawa kotak, dan mengirimkan 18 halaman buku catatan."},
+      "zh-TW": {"title": "雙門奇旅", "description": "在手繪紙頁研究所展開兩扇相通的門，借下落的速度飛越紙縫，帶著木箱寄出十八頁手記。"},
+      "ru": {"title": "Два портала", "description": "Соедините две двери в руке рисуется бумаги института. Переверните падение в полет, носить ящики, и доставить восемнадцать страниц тетрадь."},
+      "it": {"title": "Portali gemelli", "description": "Collegare due porte in un istituto di carta disegnato a mano. Trasforma una caduta in volo, trasporta casse e consegna diciotto pagine di quaderno."}
     },
     "order": 170
   },
@@ -4923,7 +5913,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Artilharia de papel",
         "description": "Lidere batedores em doze batalhas por turnos. Leia o vento, transforme as colinas e escolha entre cinco ferramentas."
-      }
+      },
+      "vi": {"title": "Pháo chiến đồi giấy", "description": "Đưa các trinh sát giấy qua 12 trận chiến theo lượt. Đọc gió, biến đổi đồi núi và chọn giữa năm công cụ khác nhau."},
+      "tr": {"title": "Tepede top savaşı", "description": "Kağıt izcileri on iki sıralı savaşta yönetin. Rüzgarı oku, tepeleri yeniden şekillendirin ve beş farklı araç arasından seçim yapın."},
+      "id": {"title": "Meriam Bukit Kertas", "description": "Memimpin kertas penjelajah melalui dua belas turn-based pertempuran. Baca angin, bentuk kembali bukit dan pilih antara lima alat yang berbeda."},
+      "zh-TW": {"title": "紙丘炮戰", "description": "帶領紙偶小隊讀風瞄準、挖開山丘，用五種各有取捨的裝備完成十二場回合炮戰。"},
+      "ru": {"title": "Пушки на холмах", "description": "Ведите бумажные разведчики через двенадцать пошаговых сражений. Читайте ветер, переделайте холмы и выбирайте из пяти различных инструментов."},
+      "it": {"title": "Cannoni sulle colline", "description": "Guida gli esploratori di carta attraverso dodici battaglie a turni. Leggi il vento, rimodella le colline e scegli tra cinque strumenti distinti."}
     },
     "order": 171
   },
@@ -4944,7 +5940,13 @@ window.GAME_LIST = [
       fr: { title: "La Table des marées", description: "Transformez un vieux quai en café. Aménagez, adaptez le menu au temps et accueillez les clients pendant quatorze jours d’été." },
       de: { title: "Gezeitenküche", description: "Verwandle einen alten Pier in ein Café. Plane Küche und Speisekarte, bewirte Gäste und genieße vierzehn Sommertage." },
       es: { title: "Mesa de mareas", description: "Convierte un viejo muelle en un café. Diseña la cocina, adapta el menú al tiempo y recibe clientes durante catorce días de verano." },
-      'pt-BR': { title: "Mesa da Maré", description: "Transforme um velho cais em café. Organize a cozinha, adapte o cardápio ao clima e receba clientes por catorze dias de verão." }
+      'pt-BR': { title: "Mesa da Maré", description: "Transforme um velho cais em café. Organize a cozinha, adapte o cardápio ao clima e receba clientes por catorze dias de verão." },
+      "vi": {"title": "Quán thủy triều", "description": "Đổi một bến tàu cũ thành quán cà phê ven biển. Tổ chức bếp ăn, lên kế hoạch thực đơn theo mùa và chào đón khách trong 14 ngày hè."},
+      "tr": {"title": "Gelgit lokantası", "description": "Eski bir liman gemisini deniz kenarındaki bir kafeye dönüştür. Mutfağınızı düzenleyin, mevsimsel menüleri planlayın ve misafirleri 14 yaz günü boyunca karşılayın."},
+      "id": {"title": "Kedai Pasang Surut", "description": "Mengubah dermaga tua menjadi kafe pantai. Atur dapurmu, rencanakan menu musim dan sambut tamu selama empat belas hari musim panas."},
+      "zh-TW": {"title": "潮汐小館", "description": "把舊碼頭經營成海邊小館。佈置廚房與餐桌，看天氣備菜、迎客、擴建，在十四天的夏天裡摘下港灣之星。"},
+      "ru": {"title": "Таверна у моря", "description": "Превратите старый пирс в кафе на берегу моря. Организуйте кухню, планируйте сезонные меню и приветствуйте гостей в течение четырнадцати летних дней."},
+      "it": {"title": "Bistrot delle maree", "description": "Trasforma un vecchio molo in un caffè sul mare. Prepara la tua cucina, pianifica i menu stagionali e accoglie gli ospiti durante quattordici giorni estivi."}
     }
   },
   {
@@ -4983,7 +5985,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Klotski do jardim",
         "description": "Mova as jardineiras e guie um panda-vermelho pelo arco. Descubra os caminhos mais curtos em 72 jardins desenhados à mão."
-      }
+      },
+      "vi": {"title": "Trượt ô vườn hoa", "description": "Đẩy những cái chậu và dẫn một con gấu trúc đỏ qua cái vòm. Khám phá con đường ngắn nhất qua 72 vườn vẽ tay."},
+      "tr": {"title": "Çiçekli bloklar", "description": "Bitkileri yuvarla ve kırmızı pandayı kemerin içinden geçir. 72 el çizimi bahçede en kısa yolları keşfedin."},
+      "id": {"title": "Geser Taman Bunga", "description": "Selipkan tanaman dan pandu panda merah melalui lengkungan. Temukan jalur terpendek melalui 72 taman yang digambar tangan."},
+      "zh-TW": {"title": "花庭華容", "description": "挪開花箱，送小熊貓穿過拱門。六冊七十二庭，慢慢找到最短的小路。"},
+      "ru": {"title": "Цветочные блоки", "description": "Скользите цветники и руководство красной панды через арку. Откройте для себя самые короткие пути через 72 сада, созданных вручную."},
+      "it": {"title": "Blocchi in fiore", "description": "Fai scorrere le fioriere e guida un panda rosso attraverso l'arco. Scoprite i percorsi più brevi attraverso 72 giardini disegnati a mano."}
     },
     "compositeScore": 92,
     "order": 173
@@ -5024,7 +6032,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Riachos em Flor",
         "description": "Ligue flores iguais e preencha cada casa com riachos. Explore 72 jardins em seis cadernos botânicos."
-      }
+      },
+      "vi": {"title": "Nối hoa bên suối", "description": "Gặp hoa tương đồng và lấp đầy mỗi ô với dòng suối. Khám phá 72 kế hoạch vườn trong sáu cuốn sách thực vật."},
+      "tr": {"title": "Çiçek yolları", "description": "Maç çiçekleri katılın ve her kare akıntılarla doldurun. 72 bahçe planını altı botanik not defterinde keşfedin."},
+      "id": {"title": "Sambung Bunga", "description": "Bergabunglah dengan bunga yang cocok dan isi setiap kotak dengan aliran. Menjelajahi 72 rencana taman di enam buku catatan botani."},
+      "zh-TW": {"title": "花溪連線", "description": "牽起同形花朵，讓小溪鋪滿每一格。在六冊植物圖鑑中解開72張花園圖紙。"},
+      "ru": {"title": "Цветочные тропы", "description": "Присоединяйтесь соответствующие цветы и заполнить каждый квадрат с потоками. Исследуйте 72 плана садов в шести ботанических тетрадях."},
+      "it": {"title": "Sentieri di fiori", "description": "Unisciti ai fiori corrispondenti e riempi ogni quadrato con i flussi. Esplora 72 piani di giardino in sei quaderni botanici."}
     },
     "compositeScore": 92,
     "order": 174
@@ -5065,7 +6079,13 @@ window.GAME_LIST = [
       "pt-BR": {
         "title": "Luzes no jardim de neve",
         "description": "Guie um pequeno pinguim por 72 jardins de neve. Colha sementes de luz, planeje as paradas e encontre o caminho de casa."
-      }
+      },
+      "vi": {"title": "Tìm sáng trong tuyết", "description": "Đưa một con chim cánh cụt nhỏ qua 72 khu vườn tuyết phủ. Lấy tất cả hạt ánh sáng, lên kế hoạch dừng lại, và tìm đường về nhà."},
+      "tr": {"title": "Karda ışık", "description": "Küçük bir penguene 72 karlı bahçeyi göster. Her ışık tohumu topla, duraklarını planla ve eve giden yolu bul."},
+      "id": {"title": "Cahaya di Salju", "description": "Panduan penguin kecil di sepanjang 72 taman salju. Kumpulkan setiap benih cahaya, merencanakan pemberhentian Anda, dan menemukan jalan pulang."},
+      "zh-TW": {"title": "雪庭尋光", "description": "帶小企鵝滑過雪庭，收齊光籽再歸巢。六冊七十二庭，把每一次轉彎走成溫暖的回家路。"},
+      "ru": {"title": "Свет в снегу", "description": "Руководство немного пингвина через 72 заснеженных садов. Соберите все семена света, планировать свои остановки, и найти путь домой."},
+      "it": {"title": "Luce nella neve", "description": "Guida un piccolo pinguino attraverso 72 giardini innevati. Raccogli ogni seme di luce, pianifica le tue fermate e trova la strada di casa."}
     },
     "compositeScore": 92,
     "order": 175
@@ -5088,7 +6108,13 @@ window.GAME_LIST = [
       fr: { title: "Petits lapins", description: "Fusionnez les lapins dans quatre paniers. Suivez les commandes ou tentez les 30 lancers du jour." },
       de: { title: "Hasen-Mix", description: "Vereine Häschen in vier Körben. Erfülle Aufträge der Reihe nach oder versuche dich an den 30 Würfen des Tages." },
       es: { title: "Conejitos", description: "Junta conejitos en cuatro cestas, completa pedidos en orden o prueba los 30 lanzamientos del día." },
-      'pt-BR': { title: "Coelhinhos", description: "Junte coelhos em quatro cestas, complete pedidos em ordem ou tente as 30 jogadas do dia." }
+      'pt-BR': { title: "Coelhinhos", description: "Junte coelhos em quatro cestas, complete pedidos em ordem ou tente as 30 jogadas do dia." },
+      "vi": {"title": "Ghép thỏ con", "description": "Hãy kết hợp thỏ trong bốn cái rổ, hoàn thành các đơn hàng theo thứ tự hoặc thử cùng 30 giọt cả ngày."},
+      "tr": {"title": "Tavşanları birleştir", "description": "Tavşanları dört sepete yerleştir, siparişleri sırayla doldur veya bütün gün aynı 30 damlayı dene."},
+      "id": {"title": "Gabung Kelinci", "description": "Menggabungkan kelinci dalam empat keranjang, mengisi pesanan secara berurutan atau mencoba 30 drop yang sama sepanjang hari."},
+      "zh-TW": {"title": "合成小兔", "description": "在四種籃筐裡碰出月亮兔，按順序完成合成訂單，或挑戰每日同序的 30 投。"},
+      "ru": {"title": "Слияние крольчат", "description": "Объедините кроликов в четыре корзины, заполните заказы в последовательности или попробуйте одни и те же 30 капель весь день."},
+      "it": {"title": "Unisci i conigli", "description": "Unisci i coniglietti in quattro cestini, riempi gli ordini in sequenza o prova le stesse 30 gocce tutto il giorno."}
     }
   },
   {
@@ -5108,7 +6134,13 @@ window.GAME_LIST = [
       fr: { title: "Cirque de papier", description: "Cercles de feu, fil tendu, ballons et trapèze. Aidez le lapin à gagner des étoiles dans douze numéros." },
       de: { title: "Papierzirkus", description: "Feuerringe, Hochseil, Ballsprünge und Trapez. Sammle mit dem Hasen Sterne in zwölf Shows." },
       es: { title: "Circo de papel", description: "Aros de fuego, cuerda floja, pelotas y trapecio. Ayuda al conejo a ganar estrellas en doce funciones." },
-      'pt-BR': { title: "Circo de papel", description: "Aros de fogo, corda bamba, bolas e trapézio. Ajude o coelho a ganhar estrelas em doze apresentações." }
+      'pt-BR': { title: "Circo de papel", description: "Aros de fogo, corda bamba, bolas e trapézio. Ajude o coelho a ganhar estrelas em doze apresentações." },
+      "vi": {"title": "Xiếc giấy", "description": "Đi qua vòng lửa, đi qua dây cao, nhảy qua quả bóng và lật qua hình chữ nhật. Giành ngôi sao trong 12 buổi diễn."},
+      "tr": {"title": "Kâğıt sirk", "description": "Ateş halkaları arasından yürü, yüksek tel üzerinde yürü, topların üzerine zıpla ve trapezde dön. 12 gösteride yıldız kazan."},
+      "id": {"title": "Sirk Kertas", "description": "Berlari melalui api, berjalan di kawat tinggi, melompat melewati bola dan berputar di trapeze. Menang bintang di 12 acara."},
+      "zh-TW": {"title": "紙上馬戲團", "description": "騎獅子穿雙火圈，走鋼索、跳綵球，再來一場空中飛人。帶小兔在十二場演出中收集星星。"},
+      "ru": {"title": "Бумажный цирк", "description": "Ездить через огненные обручи, идти по высокой проволоке, прыгать через шары и переворачиваться на трапециевидной. Выиграть звезды в двенадцати шоу."},
+      "it": {"title": "Circo di carta", "description": "Cavalca attraverso cerchi di fuoco, cammina sul filo alto, salta attraverso le palle e capovolgi sul trapezio. Vinci stelle in dodici spettacoli."}
     }
   },
   {
@@ -5129,7 +6161,13 @@ window.GAME_LIST = [
       fr: { title: "Dressing de déesse", description: "Choisissez coiffure, maquillage et tenue puis posez dans huit décors à l’aquarelle." },
       de: { title: "Göttinnenschrank", description: "Wähle Frisur, Make-up und Mode und fotografiere deinen Look vor acht Aquarellkulissen." },
       es: { title: "Armario de diosa", description: "Elige peinado, maquillaje y ropa y saca fotos en ocho escenarios de acuarela." },
-      'pt-BR': { title: "Closet da deusa", description: "Escolha penteado, maquiagem e roupas e tire fotos em oito cenários de aquarela." }
+      'pt-BR': { title: "Closet da deusa", description: "Escolha penteado, maquiagem e roupas e tire fotos em oito cenários de aquarela." },
+      "vi": {"title": "Tủ đồ nữ thần", "description": "Kiểu tóc, trang điểm và trang phục, sau đó chụp chân dung trong tám bối cảnh màu nước."},
+      "tr": {"title": "Tanrıça gardırobu", "description": "Saç, makyaj ve kıyafetler stili, sonra sekiz su boya ayarlarında portreler alın."},
+      "id": {"title": "Lemari Sang Dewi", "description": "Gaya rambut, make up dan pakaian, kemudian mengambil potret dalam delapan pengaturan aquarel."},
+      "zh-TW": {"title": "女神的衣櫥", "description": "挑妝發，試衣裙，在八處水彩佈景裡拍下你的時裝寫真。"},
+      "ru": {"title": "Гардероб богини", "description": "Стиль волосы, макияж и одежды, а затем принять портреты в восьми акварельных настройках."},
+      "it": {"title": "Guardaroba della dea", "description": "Stile capelli, trucco e abiti, poi scattare ritratti in otto impostazioni di acquerello."}
     }
   },
   {
@@ -5149,7 +6187,13 @@ window.GAME_LIST = [
       fr: { title: "Volée d’oiseaux", description: "Suivez les becs du regard et touchez les oiseaux qui ont le champ libre." },
       de: { title: "Vogelparade", description: "Wohin zeigt der Schnabel? Tippe Vögel mit freier Flugbahn an." },
       es: { title: "Desfile de aves", description: "Fíjate en los picos y toca los pájaros que tengan el camino libre." },
-      'pt-BR': { title: "Desfile de aves", description: "Siga a direção dos bicos e toque nos passarinhos com o caminho livre." }
+      'pt-BR': { title: "Desfile de aves", description: "Siga a direção dos bicos e toque nos passarinhos com o caminho livre." },
+      "vi": {"title": "Chim ơi nhường lối", "description": "Theo mỏ. Nhấn vào một con chim với một con đường rõ ràng để để nó bay đi."},
+      "tr": {"title": "Yol ver kuşum", "description": "Bacakları izle. Kuşun uzaklaşabilmesi için açık bir yol olan bir kuşa dokun."},
+      "id": {"title": "Burung, Beri Jalan", "description": "Ikuti paruh. Ketuk burung dengan jalur yang jelas untuk membiarkannya terbang pergi."},
+      "zh-TW": {"title": "小鳥讓一讓", "description": "看鳥喙指向哪兒，點一下，讓前方空著的小鳥先飛走。"},
+      "ru": {"title": "Птички, расступитесь", "description": "Следуйте за клювами. Нажмите на птицу с ясным пути, чтобы позволить ему лететь."},
+      "it": {"title": "Largo agli uccellini", "description": "Segui i becchi. Toccare un uccello con un percorso chiaro per farlo volare via."}
     }
   },
   {
@@ -5170,7 +6214,13 @@ window.GAME_LIST = [
       fr: { title: "Fleurs d’encre", description: "Touchez une couleur pour la répandre de fleur en fleur. Unifiez le jardin en un minimum de coups." },
       de: { title: "Blütenfarben", description: "Wähle eine Farbe und färbe die Nachbarblüten mit. Wie wenige Züge brauchst du für den ganzen Garten?" },
       es: { title: "Flores de tinta", description: "Elige un color y extiéndelo de flor en flor. Tiñe el jardín en el menor número de pasos." },
-      'pt-BR': { title: "Flores de tinta", description: "Escolha uma cor e espalhe-a de flor em flor. Pinte o jardim com o mínimo de toques." }
+      'pt-BR': { title: "Flores de tinta", description: "Escolha uma cor e espalhe-a de flor em flor. Pinte o jardim com o mínimo de toques." },
+      "vi": {"title": "Tô màu đồng hoa", "description": "Nhấn vào một màu để lan rộng nó đến các bông hoa lân cận. Bao nhiêu cái vòi có thể làm sạch cả vườn?"},
+      "tr": {"title": "Çiçekleri boya", "description": "Komşu çiçeklere yaymak için bir rengi seçin. Kaç tane tuşla bütün bahçeyi boyayabilirsin?"},
+      "id": {"title": "Warnai Kebun Bunga", "description": "Tekan warna untuk menyebarkannya ke bunga tetangga. Berapa banyak keran yang bisa mewarnai seluruh taman?"},
+      "zh-TW": {"title": "染色花田", "description": "輕點色印，讓花田一圈圈鋪開。試試幾步能讓滿園花朵同色。"},
+      "ru": {"title": "Раскрась цветы", "description": "Нажмите цвет, чтобы распространить его на соседние цветы. Сколько кранов может затенить весь сад?"},
+      "it": {"title": "Colora i fiori", "description": "Toccare un colore per diffonderlo ai fiori vicini. Quanti rubinetti possono colorare l'intero giardino?"}
     }
   },
   {
@@ -5191,7 +6241,13 @@ window.GAME_LIST = [
       fr: { title: "Boucle de baies", description: "Reliez les baies voisines de même sorte. Fermez la boucle pour les cueillir toutes." },
       de: { title: "Beerenkreis", description: "Verbinde gleiche Beeren nebeneinander. Schließe den Kreis und pflücke alle dieser Sorte." },
       es: { title: "Aro de bayas", description: "Une bayas iguales que estén juntas. Cierra el círculo para recoger todas las de ese tipo." },
-      'pt-BR': { title: "Laço de frutas", description: "Ligue as frutinhas iguais que estão lado a lado. Feche o círculo e colha todas daquele tipo." }
+      'pt-BR': { title: "Laço de frutas", description: "Ligue as frutinhas iguais que estão lado a lado. Feche o círculo e colha todas daquele tipo." },
+      "vi": {"title": "Vòng quả mọng", "description": "Liên kết các loại quả láng giềng của cùng một loại. Đóng vòng để lấy tất cả những quả hạch đó."},
+      "tr": {"title": "Meyve halkaları", "description": "Bir tür komşu meyveleri birbirine bağla. Bu türden her meyveyi toplayıp bir döngü oluşturmak."},
+      "id": {"title": "Lingkar Buah", "description": "Link tetangga berry dari satu jenis. Tutup lingkaran untuk memilih setiap berry dari jenis itu."},
+      "zh-TW": {"title": "莓果圈圈", "description": "劃過相鄰的同種莓果，圍成一圈，就能收走整盤同款。"},
+      "ru": {"title": "Ягодные кольца", "description": "Связать соседние ягоды одного вида. Закройте петлю, чтобы собрать все ягоды этого вида."},
+      "it": {"title": "Anelli di bacche", "description": "Collegare bacche vicine di un tipo. Chiudi un anello per raccogliere ogni bacca di quel tipo."}
     }
   },
   {
@@ -5212,7 +6268,13 @@ window.GAME_LIST = [
       fr: { title: "Sources des dunes", description: "Creusez des rigoles dans le sable pour arroser les pots et faire éclore les fleurs." },
       de: { title: "Dünenquellen", description: "Grabe Rinnen in den Sand und leite das Wasser zu den Töpfen, bis die Blumen blühen." },
       es: { title: "Manantial de las dunas", description: "Cava canales en la arena y lleva el agua a las macetas para que florezcan." },
-      'pt-BR': { title: "Nascentes nas dunas", description: "Abra canais na areia e leve a água até os vasos para as flores desabrocharem." }
+      'pt-BR': { title: "Nascentes nas dunas", description: "Abra canais na areia e leve a água até os vasos para as flores desabrocharem." },
+      "vi": {"title": "Dẫn nước qua cát", "description": "Đào kênh trong cát và dẫn nước suối đến những cái bình để làm cho hoa nở rộ."},
+      "tr": {"title": "Kumda pınar", "description": "Kumda kanal kaz ve çiçeklerin çiçek açmasını sağlamak için kaynak suyunu çiçeklere yönlendir."},
+      "id": {"title": "Mata Air di Bukit Pasir", "description": "Menggali saluran di pasir dan mengarahkan air mata air ke pot untuk membuat bunga berbunga."},
+      "zh-TW": {"title": "沙丘引泉", "description": "用手指在沙裡挖條水渠，把清泉引到花盆裡，看小花綻放。"},
+      "ru": {"title": "Родник в дюнах", "description": "Выкопать каналы в песке и направлять родниковую воду в горшки, чтобы цветы расцвели."},
+      "it": {"title": "Sorgente tra le dune", "description": "Scava canali nella sabbia e guida l'acqua di sorgente ai vasi per far fiorire i fiori."}
     }
   },
   {
@@ -5233,7 +6295,13 @@ window.GAME_LIST = [
       fr: { title: "Paniers de rue", description: "Glissez vers le panier. Avec ou sans la planche, enchaînez les tirs réussis." },
       de: { title: "Gassenbasketball", description: "Wische zum Korb. Triff direkt oder über das Brett. Wie lang wird deine Serie?" },
       es: { title: "Canastas de calle", description: "Desliza hacia el aro. Con tablero o sin él, ¿cuántas seguidas puedes encestar?" },
-      'pt-BR': { title: "Basquete de rua", description: "Deslize em direção à cesta. Com ou sem tabela, quantas você acerta em sequência?" }
+      'pt-BR': { title: "Basquete de rua", description: "Deslize em direção à cesta. Com ou sem tabela, quantas você acerta em sequência?" },
+      "vi": {"title": "Ném rổ đầu ngõ", "description": "Đưa nó tới vòng tròn. Để nó vào trong hoặc đánh một cú sút để giữ được chuỗi trận."},
+      "tr": {"title": "Sokak basketi", "description": "Kolyeye doğru kaydır. Bankayı aç ya da seriyi devam ettirmek için temiz bir swish yap."},
+      "id": {"title": "Basket Gang", "description": "Seret ke arah lingkaran. Bank itu dalam atau memukul swish bersih untuk menjaga garis berjalan."},
+      "zh-TW": {"title": "巷口投籃", "description": "朝籃筐輕輕一劃，擦板也好，空心也好，看看能連進幾球。"},
+      "ru": {"title": "Баскетбол во дворе", "description": "Проведи пальцем к кольцу. Бросай с отскоком от щита или попадай прямо в сетку. Сколько раз подряд получится забить?"},
+      "it": {"title": "Canestri nel vicolo", "description": "Scorri verso il cerchio. Bank in o colpire un swish pulito per mantenere la striscia in corso."}
     }
   },
   {
@@ -5254,7 +6322,13 @@ window.GAME_LIST = [
       fr: { title: "Aiguillages du village", description: "Touchez les aiguillages pour guider chaque train vers la gare portant le même symbole." },
       de: { title: "Kleine Weichenstadt", description: "Tippe auf die Weichen und leite jeden Zug zum Bahnhof mit dem passenden Zeichen." },
       es: { title: "Vías del pueblo", description: "Toca los desvíos para guiar cada tren a la estación con el mismo símbolo." },
-      'pt-BR': { title: "Trilhos da vila", description: "Toque nos desvios para guiar cada trem até a estação com o mesmo símbolo." }
+      'pt-BR': { title: "Trilhos da vila", description: "Toque nos desvios para guiar cada trem até a estação com o mesmo símbolo." },
+      "vi": {"title": "Gác ghi thị trấn", "description": "Nhấn vào các nút để dẫn mỗi chuyến tàu nhỏ đến ga với biểu tượng tương ứng."},
+      "tr": {"title": "Tren makasları", "description": "Her küçük treni, uyumlu sembolü olan istasyona götürmek için düğmelere dokun."},
+      "id": {"title": "Wesel Kota", "description": "Tekan tombol untuk memandu setiap kereta kecil ke stasiun dengan simbol yang sesuai."},
+      "zh-TW": {"title": "小鎮道岔", "description": "輕點道岔改變路線，把一列列小火車送到標記相同的車站。"},
+      "ru": {"title": "Стрелки городка", "description": "Нажмите переключатели, чтобы направлять каждый маленький поезд на станцию с его соответствующим символом."},
+      "it": {"title": "Scambi in città", "description": "Toccare gli interruttori per guidare ogni piccolo treno alla stazione con il suo simbolo corrispondente."}
     }
   },
   {
@@ -5275,7 +6349,13 @@ window.GAME_LIST = [
       fr: { title: "Atelier de poterie", description: "Modelez l’argile du bout du doigt, choisissez un émail et faites cuire votre création." },
       de: { title: "Töpferstube", description: "Forme den Ton mit dem Finger, wähle eine Glasur und brenne dein eigenes Stück." },
       es: { title: "Taller de barro", description: "Moldea el barro con el dedo, elige un esmalte y hornea una pieza para tu colección." },
-      'pt-BR': { title: "Ateliê de barro", description: "Molde a argila com o dedo, escolha um esmalte e leve sua peça ao forno para a coleção." }
+      'pt-BR': { title: "Ateliê de barro", description: "Molde a argila com o dedo, escolha um esmalte e leve sua peça ao forno para a coleção." },
+      "vi": {"title": "Nặn gốm đầu ngón", "description": "Đổ đất sét vào với đầu ngón tay, chọn một loại men và đốt một mảnh mới cho bộ sưu tập của anh."},
+      "tr": {"title": "Çömlek atölyesi", "description": "Parmak uçlarınızla çamurdan şekiller oluşturun, bir glaze seçin ve koleksiyonunuz için yeni bir parçayı ateşe verin."},
+      "id": {"title": "Studio Gerabah", "description": "Bentuk tanah liat dengan ujung jarimu, pilih glaze dan asapkan potongan baru untuk koleksimu."},
+      "zh-TW": {"title": "指尖陶坊", "description": "指尖推一推，拉出喜歡的器形。挑好釉色，開窯收藏自己的陶器。"},
+      "ru": {"title": "Гончарная мастерская", "description": "Форма глины с кончиком пальца, выбрать глазурь и огонь новый кусок для вашей коллекции."},
+      "it": {"title": "Bottega di ceramica", "description": "Modella l'argilla con il polpastrello, scegli uno smalto e crea un nuovo pezzo per la tua collezione."}
     }
   },
   {
@@ -5296,7 +6376,13 @@ window.GAME_LIST = [
       fr: { title: "Atelier quilt", description: "Glissez les chutes dans le cadre. Complétez une ligne ou une colonne, ou les deux en croix." },
       de: { title: "Quiltstube", description: "Ziehe Stoffstücke in den Rahmen. Fülle Reihen oder Spalten und löse mit einem Kreuz beide auf." },
       es: { title: "Taller de retales", description: "Arrastra retales al bastidor. Completa filas o columnas para borrarlas, o forma una cruz." },
-      'pt-BR': { title: "Ateliê de quilt", description: "Arraste retalhos para o bastidor. Complete linhas ou colunas para removê-las, ou faça uma cruz." }
+      'pt-BR': { title: "Ateliê de quilt", description: "Arraste retalhos para o bastidor. Complete linhas ou colunas para removê-las, ou faça uma cruz." },
+      "vi": {"title": "Tiệm vải ghép", "description": "Kéo các phần mở rộng vào khung. Điền vào hàng hoặc cột để xóa chúng, hoặc ghép một chữ thập để xóa cả hai."},
+      "tr": {"title": "Kırkyama dükkânı", "description": "Çizgileri çerçeveye çek. Satır veya sütunları doldurarak temizleyin, ya da her ikisini de temizlemek için bir haç dikiniz."},
+      "id": {"title": "Toko Kain Perca", "description": "Seret patch ke dalam bingkai. Isi baris atau kolom untuk menghilangkannya, atau jahit salib untuk menghilangkan keduanya."},
+      "zh-TW": {"title": "拼布小鋪", "description": "把布片拖進繡框，拼滿整行或整列就能消去。試試一次縫出十字。"},
+      "ru": {"title": "Лоскутная лавка", "description": "Перетащите патчи в рамку. Заполните строки или столбцы, чтобы очистить их, или сшить крест, чтобы очиститься оба."},
+      "it": {"title": "Bottega di ritagli", "description": "Trascinate le patch nel fotogramma. Riempire righe o colonne per cancellarli, o cucire una croce per cancellare entrambi."}
     }
   },
   {
@@ -5317,7 +6403,13 @@ window.GAME_LIST = [
       fr: { title: "Jeu des différences", description: "Deux dessins presque identiques. Touchez les petits détails qui ont changé." },
       de: { title: "Finde die Unterschiede", description: "Zwei fast gleiche Bilder. Tippe auf die kleinen Unterschiede." },
       es: { title: "Busca las diferencias", description: "Dos dibujos casi idénticos. Toca los detalles que han cambiado." },
-      'pt-BR': { title: "Jogo das diferenças", description: "Dois desenhos quase iguais. Toque nos detalhes que mudaram." }
+      'pt-BR': { title: "Jogo das diferenças", description: "Dois desenhos quase iguais. Toque nos detalhes que mudaram." },
+      "vi": {"title": "Tìm điểm khác", "description": "Hai bức tranh này trông giống nhau. Nhìn những chi tiết nhỏ mà đã thay đổi."},
+      "tr": {"title": "Farkları bul", "description": "Bu iki çizim birbirine benziyor. Değişen küçük detayları dokun."},
+      "id": {"title": "Cari Perbedaan", "description": "Dua sketsa ini terlihat sama. Sentuh detail kecil yang berubah."},
+      "zh-TW": {"title": "畫裡找不同", "description": "兩幅小畫看起來一樣？點出悄悄變了樣的地方。"},
+      "ru": {"title": "Найди отличия", "description": "Эти два эскиза выглядят одинаково. Нажмите на маленькие детали, которые изменились."},
+      "it": {"title": "Trova le differenze", "description": "Questi due schizzi sembrano simili. Toccare i piccoli dettagli che sono cambiati."}
     }
   },
   {
@@ -5338,7 +6430,13 @@ window.GAME_LIST = [
       fr: { title: "Dauphin sur la vague", description: "Maintenez pour plonger, relâchez pour bondir et traversez les anneaux étoilés." },
       de: { title: "Delfinritt", description: "Halte zum Tauchen gedrückt und lass zum Springen los. Gleite durch die Sternenringe." },
       es: { title: "Delfín sobre las olas", description: "Mantén pulsado para bucear y suelta para saltar. Atraviesa los aros de estrellas." },
-      'pt-BR': { title: "Golfinho nas ondas", description: "Segure para mergulhar e solte para saltar. Passe pelos aros de estrelas." }
+      'pt-BR': { title: "Golfinho nas ondas", description: "Segure para mergulhar e solte para saltar. Passe pelos aros de estrelas." },
+      "vi": {"title": "Cá heo lướt sóng", "description": "Giữ để lặn và thả để nhảy. Đưa cá heo của bạn qua một chuỗi các vòng sao."},
+      "tr": {"title": "Dalgadaki yunus", "description": "Dalmak için tut ve zıplamak için bırak. Yunusunuzu yıldız halkaları zincirinin içinden geçirin."},
+      "id": {"title": "Lumba-Lumba Berselancar", "description": "Pegang untuk menyelam dan lepaskan untuk melompat. Panduan lumba-lumba Anda melalui serangkaian cincin bintang."},
+      "zh-TW": {"title": "海豚逐浪", "description": "按住下潛，鬆手躍出海面。帶小海豚一口氣穿過星環。"},
+      "ru": {"title": "Дельфин на волне", "description": "Удерживайте, чтобы погрузиться и освободить прыжок. Руководство ваш дельфин через строку звездных колец."},
+      "it": {"title": "Delfino sulle onde", "description": "Tenere premuto per immergersi e rilasciare per saltare. Guida il tuo delfino attraverso una serie di anelli stellari."}
     }
   },
   {
@@ -5359,7 +6457,13 @@ window.GAME_LIST = [
       fr: { title: "Atelier de boutons", description: "Touchez les vis pour les ranger par motif. Gardez de la place pour libérer chaque planche." },
       de: { title: "Knopfwerkstatt", description: "Tippe Schrauben an und sortiere sie nach Muster. Lass Platz, bis alle Brettchen fallen." },
       es: { title: "Taller de botones", description: "Toca los tornillos y guárdalos por dibujo. Deja huecos libres para soltar las tablas." },
-      'pt-BR': { title: "Ateliê de botões", description: "Toque nos parafusos e separe por estampa. Deixe espaços livres para soltar as tábuas." }
+      'pt-BR': { title: "Ateliê de botões", description: "Toque nos parafusos e separe por estampa. Deixe espaços livres para soltar as tábuas." },
+      "vi": {"title": "Gỡ cúc áo", "description": "Nhấn vào các thanh để sắp xếp chúng vào các hộp tương ứng. Giữ lại vài khoảng trống khi các tấm ván rơi ra."},
+      "tr": {"title": "Düğmeleri çöz", "description": "Maç kutularına sıralamak için vidaları bas. Tahtalar düştükçe biraz boşluk bırak."},
+      "id": {"title": "Lepas Kancing", "description": "Tap sekrup untuk menyusun mereka ke kotak yang cocok. Simpan beberapa ruang sebagai papan tumbang jauh."},
+      "zh-TW": {"title": "紐扣拆拆屋", "description": "點下螺釘，按花色裝進盒子。留好空位，讓木片一層層落下。"},
+      "ru": {"title": "Расстегни пуговицы", "description": "Нажмите винты, чтобы отсортировать их в соответствующих коробках. Сохраните несколько пространств, как доски падают в сторону."},
+      "it": {"title": "Stacca i bottoni", "description": "Toccare le viti per ordinarli in scatole corrispondenti. Salvare alcuni spazi come le schede cadono via."}
     }
   },
   {
@@ -5380,7 +6484,13 @@ window.GAME_LIST = [
       fr: { title: "Pause goûter", description: "Déplacez les goûters pour en emballer trois identiques et révéler la rangée suivante." },
       de: { title: "Naschladen", description: "Schiebe die Snacks ins Regal. Packe drei gleiche zusammen und entdecke, was dahinter liegt." },
       es: { title: "Dulce orden", description: "Mueve los dulces. Reúne tres iguales para empaquetarlos y descubrir la fila de atrás." },
-      'pt-BR': { title: "Loja de lanches", description: "Mova os doces. Junte três iguais para embalar e revelar o que ficou atrás." }
+      'pt-BR': { title: "Loja de lanches", description: "Mova os doces. Junte três iguais para embalar e revelar o que ficou atrás." },
+      "vi": {"title": "Xếp đồ ăn vặt", "description": "Đưa thức ăn qua kệ. Bỏ ba con cùng một loại vào cùng một ô để mở ra hàng tiếp theo."},
+      "tr": {"title": "Atıştırmalık rafı", "description": "Açığa çıkanları raflara yerleştir. Bir sonraki sırayı açmak için aynı türden üç tanesini bir araya getir."},
+      "id": {"title": "Rak Camilan", "description": "Pindah snack antara rak. Pack tiga dari jenis bersama-sama untuk mengungkap baris berikutnya."},
+      "zh-TW": {"title": "零食整理鋪", "description": "挪一挪架上的零食，湊齊三件同款就打包。看看後排還藏著什麼。"},
+      "ru": {"title": "Полка со сладостями", "description": "Перемещение закуски между полками. Пакеты три вида вместе, чтобы раскрыть следующий ряд."},
+      "it": {"title": "Scaffale degli snack", "description": "Spostare gli snack tra gli scaffali. Pack tre di un genere insieme per scoprire la riga successiva."}
     }
   },
   {
@@ -5401,7 +6511,13 @@ window.GAME_LIST = [
       fr: { title: "Bus pique-nique", description: "Appelez le bon bus pour le premier animal de la file. Les places sont rares et le bus part une fois plein." },
       de: { title: "Picknickbus", description: "Wer steht vorne? Hol den passenden Bus. Der Platz ist knapp und nur volle Busse fahren ab." },
       es: { title: "Bus de excursión", description: "Llama al autobús que necesita el primero de la fila. Hay pocas plazas y solo salen los autobuses llenos." },
-      'pt-BR': { title: "Ônibus de passeio", description: "Chame o ônibus certo para o primeiro da fila. Há poucas vagas e o ônibus só sai quando lota." }
+      'pt-BR': { title: "Ônibus de passeio", description: "Chame o ônibus certo para o primeiro da fila. Há poucas vagas e o ônibus só sai quando lota." },
+      "vi": {"title": "Xe buýt dã ngoại", "description": "Kiểm tra hàng đầu và gọi xe buýt tương ứng. Đường đỗ xe rất hẹp, và chỉ có xe buýt đầy mới đi."},
+      "tr": {"title": "Piknik minibüsü", "description": "Kuyruğun ön tarafını kontrol et ve uygun bir otobüs ara. Park alanları dar ve sadece dolu otobüsler gidiyor."},
+      "id": {"title": "Bus Piknik", "description": "Periksa barisan depan dan panggil bus yang sesuai. Parkirnya sempit, dan hanya bus penuh yang berangkat."},
+      "zh-TW": {"title": "郊遊小巴", "description": "看看誰排在隊首，點一輛小巴來接。車位有限，坐滿一車再走。"},
+      "ru": {"title": "Автобус на пикник", "description": "Проверьте, где находится очередь, и вызовите соответствующий автобус. Парковка очень узкая, и отправляются только полные автобусы."},
+      "it": {"title": "Pulmino da picnic", "description": "Controlla la parte anteriore della coda e chiama un autobus corrispondente. Il parcheggio è stretto, e solo gli autobus pieni partono."}
     }
   },
   {
@@ -5422,7 +6538,13 @@ window.GAME_LIST = [
       fr: { title: "Carrés potagers", description: "Tracez des rectangles avec un seul panneau chacun. Faites correspondre le nombre de cases au chiffre indiqué." },
       de: { title: "Beet für Beet", description: "Ziehe rechteckige Beete mit je einem Schild. Stimmt die Zahl der Felder, wächst Gemüse." },
       es: { title: "Huerto a cuadros", description: "Traza rectángulos con un solo cartel. Haz que el número de casillas coincida con el del cartel." },
-      'pt-BR': { title: "Horta em blocos", description: "Desenhe canteiros retangulares com uma placa em cada. O número da placa indica quantas casas usar." }
+      'pt-BR': { title: "Horta em blocos", description: "Desenhe canteiros retangulares com uma placa em cada. O número da placa indica quantas casas usar." },
+      "vi": {"title": "Khoanh vườn rau", "description": "Vẽ những giường hình chữ nhật với mỗi cái một dấu. Đặt số ô vuông với dấu hiệu để trồng rau."},
+      "tr": {"title": "Sebze bahçesi", "description": "Her biri bir işaretli dikdörtgen yataklar çizin. Sebze yetiştirmek için karelerin sayısını işaretle eşleştir."},
+      "id": {"title": "Petak Sayur", "description": "Gambarkan ranjang persegi panjang dengan satu tanda masing-masing. Sesuaikan jumlah kotak dengan tanda untuk menumbuhkan sayuran."},
+      "zh-TW": {"title": "圈塊菜園", "description": "拖出長方形菜畦，每塊只留一張數字牌。格數對上了，蔬菜就長出來。"},
+      "ru": {"title": "Грядки по клеткам", "description": "Нарисуйте прямоугольные кровати с одним знаком на каждой. Соответствие числа квадратов к знаку, чтобы выращивать овощи."},
+      "it": {"title": "Orto a riquadri", "description": "Disegna letti rettangolari con un segno ciascuno. Abbina il numero di quadrati al segno per coltivare verdure."}
     }
   },
   {
@@ -5443,7 +6565,13 @@ window.GAME_LIST = [
       fr: { title: "De feuille en feuille", description: "Touchez une feuille pour sauter. Elle coule après votre départ. Passez sur toutes les feuilles avant de rejoindre le lotus." },
       de: { title: "Frosch am Teich", description: "Tippe ein Blatt zum Springen an. Hinter dir sinkt es. Besuche alle Blätter und erreiche die Lotusblüte." },
       es: { title: "Saltos en el estanque", description: "Toca una hoja para saltar. Se hundirá al dejarla. Pasa por todas antes de llegar al loto." },
-      'pt-BR': { title: "Saltos na lagoa", description: "Toque numa folha para pular. Ela afunda quando você sai. Passe por todas antes de chegar à flor de lótus." }
+      'pt-BR': { title: "Saltos na lagoa", description: "Toque numa folha para pular. Ela afunda quando você sai. Passe por todas antes de chegar à flor de lótus." },
+      "vi": {"title": "Ếch nhảy lá sen", "description": "Nhấn vào một cây hoa hồng để nhảy. Mỗi cái đệm chìm sau lưng anh. Tới thăm tất cả trước khi hạ cánh xuống cây linh sam."},
+      "tr": {"title": "Nilüferde kurbağa", "description": "Zıplamak için bir güle dokun. Her bir yastık arkanızda batar. Lotus ağacına inmeden önce hepsini ziyaret et."},
+      "id": {"title": "Katak dan Teratai", "description": "Tekan pad lily untuk melompat. Setiap pad tenggelam di belakangmu. Kunjungi mereka semua sebelum mendarat di lotus."},
+      "zh-TW": {"title": "小蛙踏荷", "description": "點荷葉，讓小蛙跳過去。跳走後葉片會沉，踏遍荷塘再去找荷花。"},
+      "ru": {"title": "Лягушонок на листьях", "description": "Нажмите на лилии подушку, чтобы прыгать. Каждая подушка погружается за вами. Посетите их всех до посадки на лотос."},
+      "it": {"title": "Rana sulle ninfee", "description": "Toccare un giglio pad per saltare. Ogni pad affonda dietro di te. Visitateli tutti prima di atterrare sul loto."}
     }
   },
   {
@@ -5463,7 +6591,13 @@ window.GAME_LIST = [
       fr: { title: "Écho de luciole", description: "Regardez les lucioles allumer les lanternes, puis touchez-les dans le même ordre." },
       de: { title: "Leuchtecho", description: "Merke dir, wie die Glühwürmchen die Laternen anzünden. Tippe sie in derselben Reihenfolge an." },
       es: { title: "Eco de luciérnaga", description: "Mira cómo las luciérnagas encienden los faroles y tócalos en el mismo orden." },
-      'pt-BR': { title: "Eco do vagalume", description: "Veja os vaga-lumes acenderem as lanternas e toque nelas na mesma ordem." }
+      'pt-BR': { title: "Eco do vagalume", description: "Veja os vaga-lumes acenderem as lanternas e toque nelas na mesma ordem." },
+      "vi": {"title": "Tiếng vọng đom đóm", "description": "Xem đom đóm thắp sáng đèn. Nhấn chúng theo thứ tự."},
+      "tr": {"title": "Ateş böceği yankısı", "description": "Ateş böcekleri fenerleri yakıyor. Aynı sırayla vurun."},
+      "id": {"title": "Gema Kunang-Kunang", "description": "Lihatlah kunang-kunang menyalakan lampu. Ketuk mereka dalam urutan yang sama."},
+      "zh-TW": {"title": "螢火回聲", "description": "看螢火蟲把燈籠一盞盞點亮，再按剛才的順序點一遍。"},
+      "ru": {"title": "Эхо светлячков", "description": "Смотрите, как светлячки освещают фонари. Нажмите их в том же порядке."},
+      "it": {"title": "Eco di lucciole", "description": "Guarda le lucciole che accendono le lanterne. Toccali nello stesso ordine."}
     }
   },
   {
@@ -5484,7 +6618,13 @@ window.GAME_LIST = [
       fr: { title: "Bowling des bois", description: "Glissez pour donner de l’effet à la boule. Faites tomber toutes les quilles de la forêt en un lancer." },
       de: { title: "Eichel-Bowling", description: "Gib der Kugel mit einem Wisch etwas Drall. Triff alle Kegel auf der Waldbahn mit einem Wurf." },
       es: { title: "Bolos de bellota", description: "Desliza para lanzar con efecto y derriba todos los bolos del bosque de una sola tirada." },
-      'pt-BR': { title: "Boliche de bolotas", description: "Deslize para fazer uma curva e derrube todos os pinos da floresta de uma só vez." }
+      'pt-BR': { title: "Boliche de bolotas", description: "Deslize para fazer uma curva e derrube todos os pinos da floresta de uma só vez." },
+      "vi": {"title": "Bowling quả thông", "description": "Nhấn để lăn một đường cong qua các đường rừng. Xử lý các vị trí khó khăn trong một đợt bắn."},
+      "tr": {"title": "Kozalak bovlingi", "description": "Orman yolları boyunca bir eğri dönmek için kaydır. Tek bir vuruşla zorlu pin düzenlemelerini temizle."},
+      "id": {"title": "Boling Buah Pinus", "description": "Seret untuk menggulung kurva melalui jalur hutan. Menghilangkan pola pin yang rumit dalam satu tembakan."},
+      "zh-TW": {"title": "松果保齡球", "description": "向前一劃，滾出一記弧線球。挑戰林間殘局，試試一球全倒。"},
+      "ru": {"title": "Боулинг с шишками", "description": "Перетащить, чтобы прокатиться по кривой через лесные полосы. Очистить сложные схемы пин в одном выстреле."},
+      "it": {"title": "Bowling di pigne", "description": "Swipe per rotolare una curva attraverso i vicoli della foresta. Elimina i layout di pin complicati in un colpo solo."}
     }
   },
   {
@@ -5505,7 +6645,13 @@ window.GAME_LIST = [
       fr: { title: "Pattes sur glace", description: "Glissez la patte pour défendre le but et faites rebondir le palet sur les côtés pour marquer." },
       de: { title: "Pfotenhockey", description: "Ziehe die Pfote vor dein Tor und spiele den Puck über die Bande ins gegnerische Tor." },
       es: { title: "Hockey gatuno", description: "Arrastra la patita para defender y haz rebotar el disco en los laterales para marcar." },
-      'pt-BR': { title: "Hóquei felino", description: "Arraste a patinha para defender e rebata o disco nas laterais para fazer gol." }
+      'pt-BR': { title: "Hóquei felino", description: "Arraste a patinha para defender e rebata o disco nas laterais para fazer gol." },
+      "vi": {"title": "Khúc côn cầu mèo", "description": "Kéo chân của anh để bảo vệ mục tiêu. Đánh bóng ra ngoài để ghi bàn."},
+      "tr": {"title": "Pati hokeyi", "description": "Hedefi savunmak için pençeni çek. Puku yanlardan çek."},
+      "id": {"title": "Hoki Kucing", "description": "Seret kakimu untuk mempertahankan gol. Bank puck off sisi untuk mencetak gol."},
+      "zh-TW": {"title": "貓爪冰球", "description": "拖曳貓爪守住球門，借邊牆反彈，把冰球送進對面的球門。"},
+      "ru": {"title": "Хоккей лапками", "description": "Перетащите лапу, чтобы защитить цель. Банк рюкзак с боков, чтобы забить."},
+      "it": {"title": "Hockey felino", "description": "Trascinare la zampa per difendere la porta. Banca il disco fuori dai lati per segnare."}
     }
   },
   {
@@ -5526,7 +6672,13 @@ window.GAME_LIST = [
       fr: { title: "Livraison salto", description: "Touchez pour courir au plafond. Changez de côté pour éviter les obstacles et ramasser les colis." },
       de: { title: "Salto-Kurier", description: "Tippe, um an der Decke zu laufen. Wechsle die Seite, weiche Hindernissen aus und sammle Pakete." },
       es: { title: "Correo al revés", description: "Toca para correr por el techo. Cambia de lado, esquiva obstáculos y recoge paquetes." },
-      'pt-BR': { title: "Entrega de ponta-cabeça", description: "Toque para correr no teto. Alterne entre chão e teto para desviar dos obstáculos e coletar pacotes." }
+      'pt-BR': { title: "Entrega de ponta-cabeça", description: "Toque para correr no teto. Alterne entre chão e teto para desviar dos obstáculos e coletar pacotes." },
+      "vi": {"title": "Bưu kiện lật nhào", "description": "Nhấn để chạy trên trần nhà. Lật giữa sàn và trần nhà để tránh những trở ngại và thu thập các gói."},
+      "tr": {"title": "Takla atan paket", "description": "Tavan üzerinde koşmak için dokun. Engellerden kaçınmak ve paketleri toplamak için zemin ve tavan arasında dönün."},
+      "id": {"title": "Paket Berguling", "description": "Tekan untuk berlari di langit-langit. Flip antara lantai dan langit-langit untuk menghindari halangan dan mengumpulkan paket."},
+      "zh-TW": {"title": "翻轉小快遞", "description": "點一下就能跑上天花板。上下翻轉躲過路障，收齊沿路的小包裹。"},
+      "ru": {"title": "Кувырком по почте", "description": "Нажмите, чтобы запустить на потолке. Флип между полом и потолком, чтобы уклоняться от препятствий и собирать пакеты."},
+      "it": {"title": "Pacchi acrobatici", "description": "Toccare per correre sul soffitto. Flip tra pavimento e soffitto per schivare gli ostacoli e raccogliere pacchi."}
     }
   },
   {
@@ -5547,7 +6699,13 @@ window.GAME_LIST = [
       fr: { title: "Secours des nuages", description: "Dessinez un nuage sous chaque animal. Inclinez-le pour le faire rebondir jusqu’à sa maison." },
       de: { title: "Wolkenrettung", description: "Zeichne unter jedem Tier eine federnde Wolke. Mit dem richtigen Winkel springt es nach Hause." },
       es: { title: "Rescate en las nubes", description: "Dibuja una nube bajo cada animalito. Ajusta el ángulo para que rebote hasta su casa." },
-      'pt-BR': { title: "Resgate nas nuvens", description: "Desenhe uma nuvem sob cada bichinho. Acerte o ângulo para que ele quique até em casa." }
+      'pt-BR': { title: "Resgate nas nuvens", description: "Desenhe uma nuvem sob cada bichinho. Acerte o ângulo para que ele quique até em casa." },
+      "vi": {"title": "Đội cứu hộ mây", "description": "Vẽ một đám mây nổ dưới mỗi người bạn đang rơi. Đặt góc đúng để đẩy chúng về nhà."},
+      "tr": {"title": "Bulut kurtarma", "description": "Her düşen arkadaşın altında bir sıçrama bulutu çizin. Onları eve göndermek için doğru açı yap."},
+      "id": {"title": "Tim Penyelamat Awan", "description": "Gambar awan yang melompat di bawah setiap teman yang jatuh. Sudutnya tepat untuk mengirim mereka pulang."},
+      "zh-TW": {"title": "雲朵救援隊", "description": "在小動物腳下劃一道軟雲，調好角度，把它彈回浮島上的家。"},
+      "ru": {"title": "Спасатели облаков", "description": "Нарисуйте надувной облако под каждым падающим друга. Угол его как раз в правом, чтобы отскочить их домой."},
+      "it": {"title": "Soccorso tra le nuvole", "description": "Disegna una nuvola rimbalzante sotto ogni amico che cade. Angle appena giusto per rimbalzare a casa."}
     }
   },
   {
@@ -5568,7 +6726,13 @@ window.GAME_LIST = [
       fr: { title: "Atelier de découpe", description: "Tracez une découpe sur le papier plié et dépliez le motif. Conservez vos créations dans un album." },
       de: { title: "Kleine Papierkunst", description: "Zeichne einen Schnitt ins gefaltete Papier und klappe das Muster auf. Sammle eigene Entwürfe im Album." },
       es: { title: "Taller de papel", description: "Traza un corte en el papel doblado y despliega el dibujo. Guarda tus diseños en el álbum." },
-      'pt-BR': { title: "Ateliê de papel", description: "Trace um recorte no papel dobrado e abra para ver o desenho. Guarde suas criações no álbum." }
+      'pt-BR': { title: "Ateliê de papel", description: "Trace um recorte no papel dobrado e abra para ver o desenho. Guarde suas criações no álbum." },
+      "vi": {"title": "Cắt giấy nghệ thuật", "description": "Vẽ đường cắt trên tờ giấy đã gấp rồi mở ra xem hoa văn. Bạn cũng có thể tự thiết kế và lưu tác phẩm vào album."},
+      "tr": {"title": "Kâğıt kesme", "description": "Katlanmış kâğıda bir kesik çiz, sonra açıp desenine bak. Kendi tasarımlarını oluşturup albümüne ekleyebilirsin."},
+      "id": {"title": "Seni Gunting Kertas", "description": "Gambar garis potong pada kertas terlipat, lalu buka untuk melihat polanya. Buat motifmu sendiri dan simpan dalam album."},
+      "zh-TW": {"title": "小小剪紙鋪", "description": "沿摺好的紙畫一道剪口，展開看窗花。也可以自己設計，收進作品冊。"},
+      "ru": {"title": "Бумажные узоры", "description": "Наметь разрез на сложенном листе и разверни его, чтобы увидеть узор. Придумывай свои орнаменты и собирай их в альбоме."},
+      "it": {"title": "Ritagli di carta", "description": "Traccia un taglio sulla carta piegata e aprila per scoprire il disegno. Inventa nuovi motivi e conservali nel tuo album."}
     }
   },
   {
@@ -5589,7 +6753,13 @@ window.GAME_LIST = [
       fr: { title: "Gâteau à deux", description: "D’abord deux parts égales, puis des proportions à respecter. Évitez les étoiles en sucre !" },
       de: { title: "Kuchen für zwei", description: "Halbiere den Kuchen und triff dann die vorgegebenen Anteile mit einem Schnitt. Lass die Zuckersterne ganz!" },
       es: { title: "Pastel para dos", description: "Primero parte el pastel por la mitad. Luego sigue las proporciones indicadas sin cortar las estrellas de azúcar." },
-      'pt-BR': { title: "Bolo para dois", description: "Primeiro divida o bolo ao meio. Depois siga as proporções indicadas sem cortar as estrelas de açúcar." }
+      'pt-BR': { title: "Bolo para dois", description: "Primeiro divida o bolo ao meio. Depois siga as proporções indicadas sem cortar as estrelas de açúcar." },
+      "vi": {"title": "Chia bánh kem", "description": "Bắt đầu với những nửa bằng nhau, sau đó cắt để phù hợp với tỷ lệ mục tiêu. Cẩn thận với những ngôi sao đường!"},
+      "tr": {"title": "Pastayı böl", "description": "Eşit yarılarla başlayın, sonra hedef oranlara uygun şekilde kesin. Şeker yıldızlarına dikkat et!"},
+      "id": {"title": "Bagi Kue", "description": "Mulai dengan setengah yang sama, lalu potong untuk sesuai dengan proporsi target. Awas dengan bintang gula!"},
+      "zh-TW": {"title": "蛋糕分一分", "description": "先試試一刀平分，再按指定比例切出大小兩塊。小心別碰到糖星！"},
+      "ru": {"title": "Раздели торт", "description": "Начать с равных половинок, а затем разрезать на куски, чтобы соответствовать целевым пропорциям. Остерегайтесь сахара звезд!"},
+      "it": {"title": "Taglia la torta", "description": "Inizia con metà uguali, poi taglia per ottenere le proporzioni desiderate. Attenzione per le stelle di zucchero!"}
     }
   },
   {
@@ -5610,7 +6780,13 @@ window.GAME_LIST = [
       fr: { title: "Labyrinthe à bille", description: "Glissez pour incliner le plateau et relâchez pour freiner. Guidez la bille jusqu’à l’arrivée." },
       de: { title: "Kugellabyrinth", description: "Ziehe zum Neigen und lass zum Bremsen los. Rolle die Murmel durch die Kurven ins Ziel." },
       es: { title: "Laberinto de canicas", description: "Arrastra para inclinar el tablero y suelta para frenar. Lleva la canica hasta la meta." },
-      'pt-BR': { title: "Labirinto de bolinhas", description: "Arraste para inclinar o tabuleiro e solte para frear. Guie a bolinha até a chegada." }
+      'pt-BR': { title: "Labirinto de bolinhas", description: "Arraste para inclinar o tabuleiro e solte para frear. Guie a bolinha até a chegada." },
+      "vi": {"title": "Mê cung bi gỗ", "description": "Kéo để nghiêng bảng gỗ, thả để phanh và hướng dẫn viên bi quanh các góc để đến mục tiêu."},
+      "tr": {"title": "Ahşap bilye labirenti", "description": "Tahta tahtayı eğip bükmek için çek, frenlemek için bırak ve mermiyi hedefe doğru eğriler etrafında yönlendir."},
+      "id": {"title": "Labirin Kelereng", "description": "Seret untuk memutar papan kayu, lepaskan untuk rem dan pandu marmer di sekitar bengkok ke tujuan."},
+      "zh-TW": {"title": "滾珠木迷宮", "description": "拖曳手指傾斜木盤，讓玻璃珠滾過彎道，鬆手剎車，穩穩進洞。"},
+      "ru": {"title": "Лабиринт с шариком", "description": "Перетащите, чтобы наклонить деревянную доску, отпустите тормоз и направлять мрамор вокруг изгибов к цели."},
+      "it": {"title": "Labirinto di legno", "description": "Trascinare per inclinare la tavola di legno, rilasciare per frenare e guidare la marmellata intorno alle curve per l'obiettivo."}
     }
   },
   {
@@ -5631,7 +6807,13 @@ window.GAME_LIST = [
       fr: { title: "Pompons pop", description: "Touchez un groupe de pompons identiques pour le retirer. Anticipez les chutes pour former de grands groupes." },
       de: { title: "Wollknäuel", description: "Tippe gleiche Fellknäuel in Gruppen weg. Plane, wie die anderen fallen, und bilde größere Gruppen." },
       es: { title: "Bolas de lana", description: "Toca un grupo de pompones iguales para quitarlo. Anticipa cómo caerán los demás y forma grupos más grandes." },
-      'pt-BR': { title: "Pompom Pop", description: "Toque em grupos de pompons iguais para removê-los. Preveja onde os outros vão cair e forme grupos maiores." }
+      'pt-BR': { title: "Pompom Pop", description: "Toque em grupos de pompons iguais para removê-los. Preveja onde os outros vão cair e forme grupos maiores." },
+      "vi": {"title": "Chạm bóng bông", "description": "Nhấn vào một nhóm các hơi thở tương ứng để xóa nó. Kế hoạch cách những người khác sẽ rơi xuống để xây dựng nhóm lớn hơn."},
+      "tr": {"title": "Ponpon eşleştir", "description": "Bir grup eşleşen puff'ı temizlemek için dokun. Diğerlerinin nasıl düşeceğini planla, böylece daha büyük gruplar oluşturabilirsin."},
+      "id": {"title": "Cocokkan Pompon", "description": "Tap sebuah kelompok puffs yang cocok untuk menghilangkannya. Rencanakan bagaimana yang lain akan jatuh untuk membangun kelompok yang lebih besar."},
+      "zh-TW": {"title": "絨球碰碰消", "description": "點一點收走相鄰的同款絨球。看準落點，湊出更大一團再消。"},
+      "ru": {"title": "Шарики из пуха", "description": "Нажмите на группу соответствующих вздохов, чтобы очистить его. Планируйте, как другие будут падать, чтобы построить более крупные группы."},
+      "it": {"title": "Pompon in coppia", "description": "Toccare un gruppo di soffi corrispondenti per cancellarlo. Pianifica come cadranno gli altri per costruire gruppi più grandi."}
     }
   },
   {
@@ -5652,7 +6834,13 @@ window.GAME_LIST = [
       fr: { title: "Petit atelier", description: "Mélangez quelques gouttes de peinture pour retrouver la couleur du modèle et terminer chaque dessin." },
       de: { title: "Kleines Atelier", description: "Mische die Farbe Tropfen für Tropfen nach der Vorlage und gib jedem Bild den letzten Pinselstrich." },
       es: { title: "Mi taller de color", description: "Mezcla gotas de pintura hasta igualar la muestra y da el toque final a cada dibujo." },
-      'pt-BR': { title: "Ateliê de cores", description: "Misture gotas de tinta até chegar à cor da amostra e dê o toque final a cada desenho." }
+      'pt-BR': { title: "Ateliê de cores", description: "Misture gotas de tinta até chegar à cor da amostra e dê o toque final a cada desenho." },
+      "vi": {"title": "Xưởng pha màu", "description": "Trộn giọt sơn để phù hợp với mẫu và thêm các chi tiết cuối cùng vào mỗi bức ảnh."},
+      "tr": {"title": "Renk atölyesi", "description": "Swatch'a uygun boya damlaları karıştırın ve her resime son dokunuşu ekleyin."},
+      "id": {"title": "Studio Warna", "description": "Campurkan tetes cat untuk cocok dengan sampel dan tambahkan sentuhan akhir pada setiap gambar."},
+      "zh-TW": {"title": "調色小畫室", "description": "擠幾滴顏料，調出色樣裡的顏色，給一幅幅小畫添上最後一筆。"},
+      "ru": {"title": "Смешай краски", "description": "Смешайте капли краски, чтобы соответствовать образцу и добавить финишные штрихи к каждой картине."},
+      "it": {"title": "Mescola i colori", "description": "Mescolare le gocce di vernice per abbinare il campione e aggiungere i tocchi finali a ogni immagine."}
     }
   },
   {
@@ -5673,7 +6861,13 @@ window.GAME_LIST = [
       fr: { title: "Relais spatial", description: "Observez la direction du vaisseau. Touchez pour quitter l’orbite et rejoindre la planète suivante." },
       de: { title: "Planetenstaffel", description: "Achte auf die Flugrichtung. Tippe, um die Umlaufbahn zu verlassen und den nächsten Planeten zu erreichen." },
       es: { title: "Relevo estelar", description: "Observa el rumbo de la nave. Toca para salir de la órbita y dejar que te atraiga el siguiente planeta." },
-      'pt-BR': { title: "Salto orbital", description: "Observe a direção da nave. Toque para sair da órbita e aproveitar a gravidade do próximo planeta." }
+      'pt-BR': { title: "Salto orbital", description: "Observe a direção da nave. Toque para sair da órbita e aproveitar a gravidade do próximo planeta." },
+      "vi": {"title": "Tiếp sức hành tinh", "description": "Nhìn con tàu của anh quay. Nhấn để rời quỹ đạo và đi vòng quanh hành tinh kế tiếp."},
+      "tr": {"title": "Gezegen yarışı", "description": "Geminizin dönmesini izleyin. Yörüngeden çıkmak ve bir sonraki gezegenin etrafında bir yolculuk yapmak için dokun."},
+      "id": {"title": "Estafet Planet", "description": "Lihatlah kapalmu berputar. Tekan untuk meninggalkan orbit dan mengambil perjalanan di sekitar planet berikutnya."},
+      "zh-TW": {"title": "星球接力", "description": "看準飛船的朝向，點一下飛離軌道，借下一顆星球的引力繼續旅行。"},
+      "ru": {"title": "Планетная эстафета", "description": "Смотри, как корабль поворачивает. Нажмите, чтобы покинуть орбиту и поймать поездку вокруг следующей планеты."},
+      "it": {"title": "Staffetta planetaria", "description": "Guarda la tua nave girare. Tocca per lasciare l'orbita e prendere un giro intorno al prossimo pianeta."}
     }
   },
   {
@@ -5694,7 +6888,13 @@ window.GAME_LIST = [
       fr: { title: "Qui est différent ?", description: "Une oreille dressée ou une queue en boucle ? Touchez le seul animal différent des autres." },
       de: { title: "Wer ist anders?", description: "Ein schiefes Ohr oder ein Ringelschwanz? Tippe das eine Tier an, das anders aussieht." },
       es: { title: "¿Quién es diferente?", description: "¿Una oreja levantada o una cola rizada? Toca el único animal distinto de los demás." },
-      'pt-BR': { title: "Quem é diferente?", description: "Uma orelha em pé ou um rabo enrolado? Toque no único bichinho diferente dos outros." }
+      'pt-BR': { title: "Quem é diferente?", description: "Uma orelha em pé ou um rabo enrolado? Toque no único bichinho diferente dos outros." },
+      "vi": {"title": "Ai khác biệt?", "description": "Tai cong hay đuôi cong? Nhấn vào con vật có vẻ khác biệt với những con khác."},
+      "tr": {"title": "Farklı olan kim?", "description": "Eğri bir kulağı var mı, kıvrık bir kuyruğu var mı? Diğerlerinden farklı görünen bir hayvana dokun."},
+      "id": {"title": "Siapa yang Beda?", "description": "Telinga yang bengkok atau ekor yang kusam? Tekan satu binatang yang terlihat berbeda dari yang lainnya."},
+      "zh-TW": {"title": "誰不一樣", "description": "耳朵翹起來了，還是尾巴打了個卷？點出那隻與眾不同的小動物。"},
+      "ru": {"title": "Кто лишний?", "description": "Кривое ухо или завитый хвост? Нажмите на одно животное, которое выглядит иначе, чем остальные."},
+      "it": {"title": "Chi è diverso?", "description": "Un orecchio storto o una coda riccia? Toccare l'animale che sembra diverso dal resto."}
     }
   },
   // 精品十款 · 2026-12-15
@@ -5716,7 +6916,13 @@ window.GAME_LIST = [
       fr: { title: "Trou noir glouton", description: "Dirige un trou noir et avale tout, du crayon à la tour. Vise les étoiles contre la montre ou vide trois quartiers à ton rythme." },
       de: { title: "Alles im Sog", description: "Zieh das schwarze Loch von Stift zu Uhrturm. Jage Sterne gegen die Zeit oder leere drei Viertel in aller Ruhe." },
       es: { title: "Agujero voraz", description: "Arrastra el agujero negro y traga desde lápices hasta torres. Persigue estrellas a contrarreloj o vacía tres barrios sin prisa." },
-      "pt-BR": { title: "Buraco voraz", description: "Arraste o buraco negro e engula de lápis a torres. Persiga estrelas contra o tempo ou esvazie três bairros sem pressa." }
+      "pt-BR": { title: "Buraco voraz", description: "Arraste o buraco negro e engula de lápis a torres. Persiga estrelas contra o tempo ou esvazie três bairros sem pressa." },
+      "vi": {"title": "Vòng xoáy bỏ túi", "description": "Kéo hố đen đi nuốt mọi thứ, từ bút chì đến tháp đồng hồ. Đuổi theo sao vàng để ghi điểm trước khi hết giờ hoặc thong thả dọn sạch ba khu phố."},
+      "tr": {"title": "Cep girdabı", "description": "Kara deliği sürükle, kalemden saat kulesine kadar her şeyi yut. Zamana karşı altın yıldızları kovala ya da üç mahalleyi keyfince dolaş."},
+      "id": {"title": "Pusaran Saku", "description": "Geser lubang hitam dan telan apa saja, dari pensil hingga menara jam. Kejar bintang emas sebelum waktu habis atau habiskan isi tiga kawasan sesukamu."},
+      "zh-TW": {"title": "黑洞大吞噬", "description": "拖曳黑洞，從鉛筆一路吞到鐘樓。追著金星挑戰限時連吞，或悠閒掃空三片街區。"},
+      "ru": {"title": "Карманный вихрь", "description": "Води чёрную дыру по городу и поглощай всё, от карандаша до часовой башни. Гонись за золотыми звёздами на время или без спешки очисти три квартала."},
+      "it": {"title": "Vortice tascabile", "description": "Trascina il buco nero e inghiotti tutto, dalle matite alla torre dell’orologio. Insegui le stelle dorate a tempo o svuota con calma tre quartieri."}
     }
   },
   {
@@ -5737,7 +6943,13 @@ window.GAME_LIST = [
       fr: { title: "Un abri pour le chiot", description: "D’un trait, protégez le chiot des abeilles, des rochers et de l’eau. Économisez l’encre !" },
       de: { title: "Rette den Welpen", description: "Schütze den Welpen mit einem Strich vor Bienen, Steinen und Wasser. Wie wenig Tinte brauchst du?" },
       es: { title: "Protege al cachorro", description: "Con un trazo, protege al cachorro de las abejas, las rocas y el agua. ¿Puedes usar menos tinta?" },
-      "pt-BR": { title: "Salve o filhote", description: "Com um traço, proteja o filhote das abelhas, das pedras e da água. Tente usar menos tinta!" }
+      "pt-BR": { title: "Salve o filhote", description: "Com um traço, proteja o filhote das abelhas, das pedras e da água. Tente usar menos tinta!" },
+      "vi": {"title": "Vẽ đường cứu chó", "description": "Vẽ một đường để bảo vệ con non khỏi ong, đá và nước. Anh có thể dùng ít mực hơn không?"},
+      "tr": {"title": "Çiz ve köpeği kurtar", "description": "Çocukları arılardan, kayalardan ve sudan korumak için bir çizgi çiz. Daha az mürekkep kullanabilir misin?"},
+      "id": {"title": "Garis Penolong Anjing", "description": "Gambar satu garis untuk melindungi anak dari lebah, batu dan air. Bisakah kau menggunakan tinta yang lebih sedikit?"},
+      "zh-TW": {"title": "畫線救小狗", "description": "一筆搭個小窩，擋住蜜蜂、滾石和水流。試試用更少的墨救下小狗。"},
+      "ru": {"title": "Спаси щенка линией", "description": "Нарисуйте одну линию, чтобы защитить щенка от пчёл, камней и воды. Можно ли использовать меньше чернил?"},
+      "it": {"title": "Disegna e salva il cane", "description": "Disegna una linea per proteggere il cucciolo da api, massi e acqua. Si può usare meno inchiostro?"}
     }
   },
   {
@@ -5758,7 +6970,13 @@ window.GAME_LIST = [
       fr: { title: "Rubans de sable", description: "Les blocs se changent en sable. Reliez les deux bords avec une couleur pour effacer un ruban et déclencher une chaîne." },
       de: { title: "Sandbänder", description: "Die Blöcke zerfallen zu Sand. Verbinde beide Seiten mit einer Farbe, um ein Band aufzulösen und Ketten auszulösen." },
       es: { title: "Cintas de arena", description: "Los bloques se deshacen en arena. Une las dos orillas con un color para borrar una cinta y provocar una reacción en cadena." },
-      "pt-BR": { title: "Fitas de areia", description: "Os blocos viram areia. Ligue as duas margens com uma cor para apagar uma fita e começar uma cascata." }
+      "pt-BR": { title: "Fitas de areia", description: "Os blocos viram areia. Ligue as duas margens com uma cor para apagar uma fita e começar uma cascata." },
+      "vi": {"title": "Xóa tranh cát", "description": "Bỏ khối đá xuống và nó sẽ biến thành cát. Kết nối hai bên với một màu để xóa một dải ruy băng và bắt đầu một chuỗi."},
+      "tr": {"title": "Kum resmi", "description": "Kum haline gelen bloklar bırak. Bir kurdeleyi temizlemek ve zincir oluşturmak için her iki tarafı da aynı renkle bağlayın."},
+      "id": {"title": "Hapus Gambar Pasir", "description": "Drop blok yang runtuh menjadi pasir. Hidupkan kedua sisi dengan satu warna untuk menghilangkan pita dan mulai rantai."},
+      "zh-TW": {"title": "沙畫消除", "description": "讓彩砂塊落地散開，同色細沙連通兩岸就會消除。看準落點，接出連鎖！"},
+      "ru": {"title": "Песочная мозаика", "description": "Сбрасывай разноцветные блоки, чтобы они рассыпались в песок. Соедини края поля полоской одного цвета и запусти цепную реакцию."},
+      "it": {"title": "Quadri di sabbia", "description": "Blocchi di goccia che si sbriciolano in sabbia. Collegare entrambi i lati con un colore per cancellare un nastro e iniziare una catena."}
     }
   },
   {
@@ -5779,7 +6997,13 @@ window.GAME_LIST = [
       fr: { title: "Pince à chatons", description: "Stabilisez la pince et déposez les peluches à gauche. Retrouvez les couronnes étoilées dans trois machines." },
       de: { title: "Katzenkralle", description: "Bring die Kuscheltiere mit ruhiger Hand zum Schacht links. Sammle Sternenkronen an drei Automaten." },
       es: { title: "Garra gatuna", description: "Estabiliza la garra y lleva los peluches a la salida izquierda. Busca las coronas en tres máquinas." },
-      "pt-BR": { title: "Garra do gatinho", description: "Firme a garra e leve as pelúcias até a saída à esquerda. Encontre as coroas em três máquinas." }
+      "pt-BR": { title: "Garra do gatinho", description: "Firme a garra e leve as pelúcias até a saída à esquerda. Encontre as coroas em três máquinas." },
+      "vi": {"title": "Mèo gắp thú", "description": "Đặt móng vuốt vào vị trí và mang những người bạn bông đến cái hố bên trái. Tìm vương miện sao trên ba máy."},
+      "tr": {"title": "Kedi ve oyuncaklar", "description": "Pençeyi sabitle ve yünlü arkadaşları sol paraşüte götür. Üç makinede yıldız taçlarını bul."},
+      "id": {"title": "Capit Boneka Kucing", "description": "Tetapkan cakar dan bawa teman-teman pelukis ke landasan kiri. Cari mahkota bintang di tiga mesin."},
+      "zh-TW": {"title": "小貓抓娃娃", "description": "穩住貓爪，夾起布偶送到左邊出口。在三臺娃娃機裡集齊星冠夥伴。"},
+      "ru": {"title": "Кот и автомат игрушек", "description": "Устойчиво держать когти и нести плюшевые друзья к левой тропе. Найти звездные короны на трех машинах."},
+      "it": {"title": "Il micio e la gru", "description": "Stabilizza l'artiglio e porta gli amici di peluche alla discesa di sinistra. Trova corone stellari su tre macchine."}
     }
   },
   {
@@ -5800,7 +7024,13 @@ window.GAME_LIST = [
       fr: { title: "Tour de blocs", description: "Retirez des blocs pour guider les poussins dans les paniers étoilés. Protégez les maisons au fil des 30 niveaux." },
       de: { title: "Klotzmeister", description: "Entferne Klötze und lass die Küken in Sternkörbe purzeln. Schütze die Häuschen in 30 Rätseln." },
       es: { title: "Torres de cartón", description: "Quita bloques y lleva a los pollitos a las cestas con estrella. Protege las casitas en 30 niveles." },
-      "pt-BR": { title: "Torres de papelão", description: "Retire blocos e leve os pintinhos às cestas com estrela. Proteja as casinhas em 30 fases." }
+      "pt-BR": { title: "Torres de papelão", description: "Retire blocos e leve os pintinhos às cestas com estrela. Proteja as casinhas em 30 fases." },
+      "vi": {"title": "Cao thủ phá dỡ", "description": "Đánh đi khối và đẩy con gà vào trong rổ sao. Giữ cho những ngôi nhà nhỏ an toàn trong 30 câu đố."},
+      "tr": {"title": "Yıkım ustası", "description": "Blokları kaldır ve tavukları yıldız sepetlerine koy. 30 puzzle'da küçük evleri güvenli tutmak."},
+      "id": {"title": "Ahli Bongkar", "description": "Ketuk blok dan masukkan ayam ke dalam keranjang bintang. Jaga rumah-rumah kecil aman dalam 30 teka-teki."},
+      "zh-TW": {"title": "拆樓大師", "description": "點掉彩色積木，讓小雞滾進星星籃。30 座紙板塔，別碰倒小屋！"},
+      "ru": {"title": "Мастер сноса", "description": "Нажмите блоки и накладывайте цыплят в звездные корзины. Держите маленькие дома безопасными в 30 головоломках."},
+      "it": {"title": "Maestro di demolizioni", "description": "Toccare i blocchi e puntare i pulcini in cestini stella. Mantenere le piccole case al sicuro in 30 puzzle."}
     }
   },
   {
@@ -5821,7 +7051,13 @@ window.GAME_LIST = [
       fr: { title: "Royaume des fourmis", description: "Creusez des galeries et élevez des ouvrières pour rapporter vivres et ambre avant l’hiver." },
       de: { title: "Ameisenreich", description: "Grabe Gänge und ziehe Ameisen auf. Sichere Futter und Bernstein vor dem Winter." },
       es: { title: "Reino hormiga", description: "Cava túneles y cría obreras para reunir comida y ámbar antes del invierno." },
-      "pt-BR": { title: "Reino Formiga", description: "Cave túneis e crie operárias para juntar comida e âmbar antes do inverno." }
+      "pt-BR": { title: "Reino Formiga", description: "Cave túneis e crie operárias para juntar comida e âmbar antes do inverno." },
+      "vi": {"title": "Vương quốc kiến", "description": "Khắc hầm, nuôi người làm việc và mang hổ phách về nhà trước mùa đông."},
+      "tr": {"title": "Karınca krallığı", "description": "Tüneller kaz, işçi yetiştir ve kışın gelmesinden önce amberleri eve götür."},
+      "id": {"title": "Kerajaan Semut", "description": "Ukir terowongan, angkat pekerja dan bawa amber pulang sebelum musim dingin."},
+      "zh-TW": {"title": "螞蟻王國", "description": "挖隧道、建菌圃，調派工蟻趕在入冬前運回琥珀、備足口糧。"},
+      "ru": {"title": "Муравьиное царство", "description": "Вырезать тоннели, поднять рабочих и принести янтарь домой до зимы."},
+      "it": {"title": "Regno delle formiche", "description": "Scava tunnel, alleva lavoratori e porta l'ambra a casa prima dell'inverno."}
     }
   },
   {
@@ -5842,7 +7078,13 @@ window.GAME_LIST = [
       fr: { title: "La gomme disparue", description: "Gommez la serviette pour débusquer le chaton. Un coup de gomme change tout dans ces 24 énigmes illustrées." },
       de: { title: "Der verschwundene Radierer", description: "Radiere das Handtuch weg und finde das Kätzchen. In 24 gezeichneten Rätseln ändert ein Strich die Geschichte." },
       es: { title: "La goma perdida", description: "Borra la toalla y encuentra al gatito. Un trazo cambia la historia en 24 acertijos ilustrados." },
-      "pt-BR": { title: "A borracha perdida", description: "Apague a toalha e encontre o gatinho. Um traço muda a história em 24 enigmas ilustrados." }
+      "pt-BR": { title: "A borracha perdida", description: "Apague a toalha e encontre o gatinho. Um traço muda a história em 24 enigmas ilustrados." },
+      "vi": {"title": "Cục tẩy biến mất", "description": "Chỉ cần một vài cú chạm cẩn thận là có thể thay đổi câu chuyện trong 24 câu đố được minh họa."},
+      "tr": {"title": "Kaybolan silgi", "description": "Kedi bulmak için havluyu sil, birkaç dikkatli vuruşla 24 resimli bulmacanın hikayesini değiştir."},
+      "id": {"title": "Penghapus Ajaib", "description": "Gosokkan handuk untuk menemukan kucing. beberapa gerakan hati-hati mengubah cerita dalam 24 teka-teki yang diilustrasikan."},
+      "zh-TW": {"title": "消失的橡皮擦", "description": "擦開衣籃裡的毛巾，找出偷懶的小貓。24 幅手繪謎題，看看哪一筆能讓故事反轉。"},
+      "ru": {"title": "Исчезающий ластик", "description": "Потерьте полотенце, чтобы найти котенка. Несколько осторожных ударов изменить историю в 24 иллюстрированных головоломок."},
+      "it": {"title": "Gomma che svanisce", "description": "Strofina un asciugamano per trovare un gattino e con pochi colpi cambia la storia in 24 puzzle illustrati."}
     }
   },
   {
@@ -5863,7 +7105,13 @@ window.GAME_LIST = [
       fr: { title: "Sauvetage à goupilles", description: "Retirez les goupilles, refroidissez la lave et ramenez le panda roux chez lui avec une étoile." },
       de: { title: "Stiftrettung", description: "Zieh die Stifte, kühle die Lava ab und bring den Roten Panda mit einem Stern nach Hause." },
       es: { title: "Rescate con pasadores", description: "Quita los pasadores, enfría la lava y lleva al panda rojo a casa con una estrella." },
-      "pt-BR": { title: "Resgate com pinos", description: "Puxe os pinos, esfrie a lava e leve o panda-vermelho para casa com uma estrela." }
+      "pt-BR": { title: "Resgate com pinos", description: "Puxe os pinos, esfrie a lava e leve o panda-vermelho para casa com uma estrela." },
+      "vi": {"title": "Rút chốt cứu hộ", "description": "Kéo các cái gai, làm lạnh dung nham và đưa con gấu trúc đỏ về nhà với một ngôi sao."},
+      "tr": {"title": "Pimi çek", "description": "İğneleri çek, lavları soğut ve kırmızı pandayı yıldızla birlikte eve götür."},
+      "id": {"title": "Cabut Pin", "description": "Tarik pin, dinginkan lava dan apungkan panda merah ke rumah dengan bintang."},
+      "zh-TW": {"title": "拔針救援", "description": "拔出彩色插銷，放水凝住熔岩，托起小熊貓，摘顆星星再回家。"},
+      "ru": {"title": "Вытащи штифт", "description": "Вытяните штифты, охлаждать лавы и плавать красную панду домой со звездой."},
+      "it": {"title": "Togli lo spillo", "description": "Tira i perni, raffredda la lava e porta a casa il panda rosso con una stella."}
     }
   },
   {
@@ -5884,7 +7132,13 @@ window.GAME_LIST = [
       fr: { title: "Le petit plongeur", description: "Maintenez pour tourner, puis relâchez au bon moment pour plonger sans éclabousser." },
       de: { title: "Strichmännchen-Springen", description: "Zum Drehen gedrückt halten und rechtzeitig loslassen. Wie leise tauchst du ein?" },
       es: { title: "Clavados de palito", description: "Mantén para girar y suelta en el momento justo para entrar sin salpicar." },
-      "pt-BR": { title: "Mergulho do Palito", description: "Segure para girar e solte na hora certa para mergulhar sem espirrar água." }
+      "pt-BR": { title: "Mergulho do Palito", description: "Segure para girar e solte na hora certa para mergulhar sem espirrar água." },
+      "vi": {"title": "Người que nhảy cầu", "description": "Giữ để xoay và xoay. Thả ra ngay lúc thích hợp để có một cái đổ nhỏ."},
+      "tr": {"title": "Çöp adam dalışı", "description": "Tutarak döndür. Küçük bir sıçrama için doğru anda bırakın."},
+      "id": {"title": "Terjun Si Garis", "description": "Pegang untuk tuck dan spin. Lepaskan di saat yang tepat untuk splash kecil."},
+      "zh-TW": {"title": "火柴人跳水", "description": "按住團身翻轉，鬆開展體，看看幾圈之後還能壓住水花。"},
+      "ru": {"title": "Прыжки в воду", "description": "Держите, чтобы свернуться и вернуться. Отпусти в нужный момент, чтобы взмахнуть."},
+      "it": {"title": "Tuffi stilizzati", "description": "Tenere per piegare e girare. Lascia andare al momento giusto per un piccolo spruzzo."}
     }
   },
   {
@@ -5905,7 +7159,13 @@ window.GAME_LIST = [
       fr: { title: "Autos de papier", description: "Pilotez la voiture rouge. Relâchez à pleine charge pour éjecter vos rivaux de la table qui rétrécit." },
       de: { title: "Papierflitzer", description: "Lenke das rote Auto und lass bei voller Ladung los. Schubse die anderen vom schrumpfenden Papiertisch." },
       es: { title: "Coches de papel", description: "Conduce el coche rojo y suelta al cargar el turbo para sacar a tus rivales de la mesa menguante." },
-      "pt-BR": { title: "Carrinhos de papel", description: "Dirija o carro vermelho e solte com a carga cheia para tirar os rivais da mesa que encolhe." }
+      "pt-BR": { title: "Carrinhos de papel", description: "Dirija o carro vermelho e solte com a carga cheia para tirar os rivais da mesa que encolhe." },
+      "vi": {"title": "Xe điện đụng giấy", "description": "Đưa xe đỏ và thả nó khi đầy pin để đẩy đối thủ ra khỏi bàn giấy đang co lại."},
+      "tr": {"title": "Kâğıt çarpışan arabalar", "description": "Kırmızı arabayı yönlendir ve rakibi küçülen bir kâğıt masasından düşürmek için tam yükle serbest bırak."},
+      "id": {"title": "Bom-Bom Kertas", "description": "Memandu mobil merah dan melepaskan pada penuh tagihan untuk bump pesaing off sebuah meja kertas yang menyusut."},
+      "zh-TW": {"title": "紙上碰碰車", "description": "拖曳紅車，蓄滿鬆手衝刺，把對手撞下越縮越小的紙桌。"},
+      "ru": {"title": "Бумажный автодром", "description": "Руководство красный автомобиль и выпуск на полную зарядку, чтобы ударить соперников с уменьшающейся бумажной стол."},
+      "it": {"title": "Autoscontro di carta", "description": "Guida l'auto rossa e rilasciala a piena carica per far cadere i rivali da un tavolo di carta che si riduce."}
     }
   },
   // 新游十选 · 2026-12-15
@@ -5927,7 +7187,13 @@ window.GAME_LIST = [
       fr: { title: "Chien de berger", description: "Contournez le troupeau et guidez les agneaux sur le pont jusqu’à leur enclos." },
       de: { title: "Hütehund im Einsatz", description: "Lauf hinter die Herde und treib die Lämmer über die Brücke in ihre Pferche." },
       es: { title: "Perro pastor", description: "Rodea el rebaño y guía a los corderos por el puente hasta sus corrales." },
-      "pt-BR": { title: "Cão pastor", description: "Contorne o rebanho e guie as ovelhas pela ponte até seus cercados." }
+      "pt-BR": { title: "Cão pastor", description: "Contorne o rebanho e guie as ovelhas pela ponte até seus cercados." },
+      "vi": {"title": "Chó chăn cừu", "description": "Vòng quanh sau đàn và dẫn những con cừu qua cầu đến chỗ nuôi."},
+      "tr": {"title": "Çoban köpeği", "description": "Sürülerin arkasındaki çemberde kuşları köprüden geçerek kovanlarına götür."},
+      "id": {"title": "Anjing Gembala", "description": "Lingkaran di belakang kawanan dan memandu domba menyeberangi jembatan ke kandang mereka."},
+      "zh-TW": {"title": "牧羊犬出動", "description": "繞到羊群身後，領它們過橋，趕進各自的羊圈。"},
+      "ru": {"title": "Овчарка за работой", "description": "Круг за стадо и направлять ягнят через мост к их коровники."},
+      "it": {"title": "Cane pastore", "description": "Cerchiati dietro il gregge e guida gli agnelli attraverso il ponte fino ai loro recinti."}
     }
   },
   {
@@ -5948,7 +7214,13 @@ window.GAME_LIST = [
       fr: { title: "Défi en 3 secondes", description: "Attrapez les œufs et évitez la pluie avec un caneton dans 20 mini-jeux." },
       de: { title: "3-Sekunden-Club", description: "Fang Eier und weich dem Regen aus. 20 schnelle Spiele mit einem Entenküken." },
       es: { title: "Reto de 3 segundos", description: "Atrapa huevos y esquiva la lluvia con un patito en 20 minijuegos." },
-      "pt-BR": { title: "Desafio de 3 segundos", description: "Pegue ovos e fuja da chuva com um patinho em 20 minijogos." }
+      "pt-BR": { title: "Desafio de 3 segundos", description: "Pegue ovos e fuja da chuva com um patinho em 20 minijogos." },
+      "vi": {"title": "Thử thách ba giây", "description": "Bắt trứng, đánh muỗi và tránh mưa trong 20 trò chơi nhanh với một con vịt con."},
+      "tr": {"title": "Üç saniye", "description": "Yumurtaları yakala, sivrisinekleri öldür ve ördek yavrusuyla 20 hızlı oyunda yağmurdan kaç."},
+      "id": {"title": "Tantangan Tiga Detik", "description": "Tangkap telur, bunuh nyamuk dan menghindari hujan dalam 20 permainan cepat dengan anak bebek."},
+      "zh-TW": {"title": "三秒大挑戰", "description": "接蛋、拍蚊子、躲雨，和小鴨連闖 20 種生活小挑戰。"},
+      "ru": {"title": "Три секунды", "description": "Поймать яйца, ударить комаров и уклоняться от дождя в 20 быстрых игр с утёнком."},
+      "it": {"title": "Sfida in tre secondi", "description": "Cattura le uova, schiaccia le zanzare e schiva la pioggia in 20 giochi veloci con un anatroccolo."}
     }
   },
   {
@@ -5969,7 +7241,13 @@ window.GAME_LIST = [
       fr: { title: "Piste au crayon", description: "Tracez la piste d’un seul trait. Aidez le hamster à franchir les trous, à prendre trois étoiles et à atterrir au drapeau." },
       de: { title: "Hamsterbahn", description: "Zeichne die Bahn in einem Zug. Spring mit dem Hamster über Lücken, sammle drei Sterne und lande an der Fahne." },
       es: { title: "Pista a lápiz", description: "Dibuja una pista de un solo trazo. Ayuda al hámster a saltar, recoger tres estrellas y aterrizar junto a la bandera." },
-      "pt-BR": { title: "Pista a lápis", description: "Desenhe a pista com um só traço. Ajude o hamster a saltar, pegar três estrelas e pousar junto à bandeira." }
+      "pt-BR": { title: "Pista a lápis", description: "Desenhe a pista com um só traço. Ajude o hamster a saltar, pegar três estrelas e pousar junto à bandeira." },
+      "vi": {"title": "Vẽ đường trượt", "description": "Vẽ một đường dốc trong một cú đánh. Hãy giúp chú hamster nhảy qua khoảng trống, lấy ba ngôi sao và hạ cánh ở cờ."},
+      "tr": {"title": "Kaydırağı çiz", "description": "Bir vuruşla bir rampa çizin. Hamster boşluklar atlayarak, üç yıldız yakalamak ve bayrağa inmek için yardım."},
+      "id": {"title": "Gambar Seluncuran", "description": "Menggambar sebuah ramping dalam satu stroke. Bantu hamster melompat celah, mengambil tiga bintang dan mendarat oleh bendera."},
+      "zh-TW": {"title": "一筆畫滑道", "description": "一筆畫出滑道，讓倉鼠小車飛過斷口，摘齊三顆星，落在終點旗旁。"},
+      "ru": {"title": "Нарисуй спуск", "description": "Нарисуйте рампу одним движением. Помощь хомяка прыгать пробелы, захватить три звезды и земли по флагу."},
+      "it": {"title": "Disegna lo scivolo", "description": "Disegna una rampa in un solo tratto. Aiuta il criceto a saltare le lacune, afferrare tre stelle e atterrare dalla bandiera."}
     }
   },
   {
@@ -5990,7 +7268,13 @@ window.GAME_LIST = [
       fr: { title: "Bascule à chatons", description: "Posez les chatons un par un sans faire glisser les voisins endormis." },
       de: { title: "Katzenwippe", description: "Setze die Kätzchen einzeln auf die Wippe, ohne die schlafenden Nachbarn herunterzuschubsen." },
       es: { title: "Balancín de gatitos", description: "Coloca los gatitos uno a uno sin empujar al que duerme en el borde." },
-      "pt-BR": { title: "Gangorra de gatinhos", description: "Equilibre os gatinhos um por um. Cuidado para não empurrar quem está cochilando!" }
+      "pt-BR": { title: "Gangorra de gatinhos", description: "Equilibre os gatinhos um por um. Cuidado para não empurrar quem está cochilando!" },
+      "vi": {"title": "Đừng để mèo rơi", "description": "Để cân bằng con mèo con này. Để chỗ cho những con chân ngủ gần rìa!"},
+      "tr": {"title": "Kedi düşmesin", "description": "Kedi yavrularını birer birer dengele. Uykusuz pençeler için kenarlarda yer bırak!"},
+      "id": {"title": "Jangan Jatuhkan Kucing", "description": "Seimbangan kucing satu per satu. Tinggalkan ruang untuk kaki yang tertidur dekat tepi!"},
+      "zh-TW": {"title": "別讓小貓掉下去", "description": "看準重心，把小貓一隻只放上蹺蹺板。別把打盹的鄰座擠下去！"},
+      "ru": {"title": "Не дай коту упасть", "description": "Баланс котят один за другим. Оставить место для спящих лапок у края!"},
+      "it": {"title": "Non far cadere il gatto", "description": "Bilanciare i gattini uno per uno. Lascia spazio per le zampe sonnolenti vicino al bordo!"}
     }
   },
   {
@@ -6011,7 +7295,13 @@ window.GAME_LIST = [
       fr: { title: "Poissons de la foire", description: "Suivez le poisson et soulevez le filet quand le cercle vert est plein. Attrapez les douze poissons et décorez votre bocal." },
       de: { title: "Goldfischmarkt", description: "Folge dem Fisch und hebe das Netz bei vollem grünen Ring. Sammle zwölf Goldfische und schmücke dein Aquarium." },
       es: { title: "Peces de feria", description: "Sigue al pez y levanta la red al llenarse el aro verde. Colecciona doce peces y decora tu pecera." },
-      "pt-BR": { title: "Peixes da feira", description: "Siga o peixe e levante a rede quando o aro verde se completar. Colecione doze peixes e decore o aquário." }
+      "pt-BR": { title: "Peixes da feira", description: "Siga o peixe e levante a rede quando o aro verde se completar. Colecione doze peixes e decore o aquário." },
+      "vi": {"title": "Vớt cá đêm", "description": "Theo con cá và nâng lên khi vòng xanh đầy. Lấy 12 con cá vàng và trang trí cho bể cá của mình."},
+      "tr": {"title": "Gece balık avı", "description": "Balığı takip et ve yeşil halka dolduğunda kaldır. 12 altın balık topla ve akvaryumunu süsle."},
+      "id": {"title": "Serok Ikan Mas", "description": "Ikuti ikan dan angkat ketika cincin hijau penuh. Kumpulkan 12 ikan emas dan hias tangkimu."},
+      "zh-TW": {"title": "夜市撈金魚", "description": "順著魚遊，等綠圈蓄滿再輕輕抬網。集齊十二種金魚，佈置自己的魚缸。"},
+      "ru": {"title": "Рыбки на ярмарке", "description": "Следуйте за рыбой и поднимайтесь, когда зеленое кольцо заполнится. Соберите двенадцать золотых рыбок и украсить ваш танк."},
+      "it": {"title": "Pesci rossi alla fiera", "description": "Seguire il pesce e sollevare quando l'anello verde si riempie. Raccogliere dodici pesci rossi e decorare il vostro serbatoio."}
     }
   },
   {
@@ -6032,7 +7322,13 @@ window.GAME_LIST = [
       fr: { title: "Maître domino", description: "Complète le parcours et oriente les fourches pour faire sonner toutes les cloches. Résous 24 défis ou crée tes parcours." },
       de: { title: "Domino-Meister", description: "Setze Steine, drehe Verteiler und bring alle Glocken zum Läuten. Löse 24 Rätsel oder baue eigene Bahnen." },
       es: { title: "Maestro dominó", description: "Coloca las fichas y gira las bifurcaciones para tocar todas las campanas. Resuelve 24 niveles o crea tus recorridos." },
-      "pt-BR": { title: "Mestre do dominó", description: "Coloque as peças e gire as bifurcações para tocar todos os sinos. Resolva 24 fases ou crie seus percursos." }
+      "pt-BR": { title: "Mestre do dominó", description: "Coloque as peças e gire as bifurcações para tocar todos os sinos. Resolva 24 fases ou crie seus percursos." },
+      "vi": {"title": "Bậc thầy domino", "description": "Lấp đầy khoảng trống, quay các máy phân chia và đập cái domino đầu tiên để mọi chuông rung lên. Giải 24 câu đố hoặc xây dựng riêng của bạn."},
+      "tr": {"title": "Domino ustası", "description": "Boşlukları doldur, bölücüleri çevir ve her zilli çalmak için ilk dominoyu çevir. 24 puzzle çöz veya kendin yap."},
+      "id": {"title": "Ahli Domino", "description": "Isi celah, putar splitter dan tiup domino pertama untuk berdering setiap bel. Selesai 24 teka-teki atau membangun sendiri."},
+      "zh-TW": {"title": "多米諾大師", "description": "補上骨牌，轉好分岔，輕推第一塊，讓金鈴齊響。過完 24 關，還能自由搭建。"},
+      "ru": {"title": "Мастер домино", "description": "Заполните пробелы, поверните сплиттера и накладывайте первый домино, чтобы звонить все колокола. Решайте 24 головоломки или создайте свои собственные."},
+      "it": {"title": "Maestro di domino", "description": "Riempire le lacune, girare gli splitter e puntare il primo domino per suonare ogni campana. Risolvi 24 puzzle o costruiscine uno nuovo."}
     }
   },
   {
@@ -6053,7 +7349,13 @@ window.GAME_LIST = [
       fr: { title: "Village en perspective", description: "Faites pivoter le village de papier pour relier les toits et ramener la souris chez elle." },
       de: { title: "Blickwinkel-Dorf", description: "Drehe das Papierdorf und verbinde ferne Dächer zum Heimweg für die kleine Maus." },
       es: { title: "Villa en perspectiva", description: "Gira la villa de papel para unir techos lejanos y guiar al ratoncito a casa." },
-      "pt-BR": { title: "Vila em Perspectiva", description: "Gire a vila de papel para unir telhados distantes e guiar o ratinho até casa." }
+      "pt-BR": { title: "Vila em Perspectiva", description: "Gire a vila de papel para unir telhados distantes e guiar o ratinho até casa." },
+      "vi": {"title": "Thị trấn phối cảnh", "description": "Đổi ngôi làng giấy thành hàng mái nhà xa xôi và dẫn một chú chuột về nhà."},
+      "tr": {"title": "Bakış açısı kasabası", "description": "Kağıt köyü uzak çatıları sıralamak için çevir ve küçük bir fareyi eve yönlendir."},
+      "id": {"title": "Kota Perspektif", "description": "Putar desa kertas untuk berbaris di atap yang jauh dan mengarahkan tikus kecil pulang."},
+      "zh-TW": {"title": "透視小鎮", "description": "轉動紙藝小鎮，讓遠近的屋頂接成小路，陪小鼠回家。"},
+      "ru": {"title": "Город перспектив", "description": "Поверните бумажную деревню, чтобы выстроить дальние крыши и направлять маленькую мышь домой."},
+      "it": {"title": "Città in prospettiva", "description": "Gira il villaggio di carta per allineare i tetti lontani e guidare un piccolo topo a casa."}
     }
   },
   {
@@ -6074,7 +7376,13 @@ window.GAME_LIST = [
       fr: { title: "Badminton du bout des doigts", description: "Repoussez votre rival au fond, puis tentez un amorti ou un smash." },
       de: { title: "Fingerspitzen-Badminton", description: "Dränge den Gegner mit einem Clear zurück und punkte per Drop oder Smash." },
       es: { title: "Bádminton al toque", description: "Mueve al rival con un despeje y sorpréndelo con una dejada o un remate." },
-      "pt-BR": { title: "Badminton na ponta dos dedos", description: "Mande o rival para o fundo e surpreenda com um drop ou smash." }
+      "pt-BR": { title: "Badminton na ponta dos dedos", description: "Mande o rival para o fundo e surpreenda com um drop ou smash." },
+      "vi": {"title": "Cầu lông một chạm", "description": "Đẩy đối thủ của bạn trở lại với một khoảng trống, ném nó ngắn hoặc nhảy để đánh bại."},
+      "tr": {"title": "Parmak badmintonu", "description": "Rakiplerinizi temiz bir vuruşla geri it, kısa bir vuruşla düşürün ya da bir vuruş için atlayın."},
+      "id": {"title": "Bulu Tangkis Mini", "description": "Tolak lawanmu kembali dengan jelas, jatuhkan pendek atau lompat untuk menghancurkan."},
+      "zh-TW": {"title": "指尖羽毛球", "description": "高遠球調開對手，網前輕吊，抓住高點扣殺。"},
+      "ru": {"title": "Мини-бадминтон", "description": "Оттолкните вашего соперника назад с ясным, падение его коротким или прыгать для разбивания."},
+      "it": {"title": "Badminton in punta di dita", "description": "Spingi indietro il tuo avversario con un clear, lascialo cadere o salta per uno smash."}
     }
   },
   {
@@ -6095,7 +7403,13 @@ window.GAME_LIST = [
       fr: { title: "Sushis roulés", description: "Placez les ingrédients, roulez la natte et coupez pour retrouver le motif." },
       de: { title: "Sushirolle", description: "Belege die Matte, rolle das Sushi und schneide es passend zur Vorlage auf." },
       es: { title: "Sushi en rollo", description: "Coloca el relleno, enrolla y corta para reproducir el dibujo." },
-      "pt-BR": { title: "Rolo de sushi", description: "Distribua o recheio, enrole e corte para formar o desenho." }
+      "pt-BR": { title: "Rolo de sushi", description: "Distribua o recheio, enrole e corte para formar o desenho." },
+      "vi": {"title": "Cuộn sushi", "description": "Lớp các lớp bột, cuộn miếng và cắt để phù hợp với hình dạng."},
+      "tr": {"title": "Suşi sar", "description": "Dolguları katlayın, halıyı döndürün ve desenle uyumlu şekilde dilimleyin."},
+      "id": {"title": "Gulung Sushi", "description": "Lapisan isian, gulung mat dan potong untuk cocok dengan pola."},
+      "zh-TW": {"title": "卷卷壽司", "description": "鋪上彩色食材，捲起竹簾，切出食譜裡的花樣。"},
+      "ru": {"title": "Крутим суши", "description": "Слои начинки, завернуть мат и ломтик, чтобы соответствовать рисунку."},
+      "it": {"title": "Arrotola il sushi", "description": "Stendere i ripieni, arrotolare il tappetino e tagliare a formare il motivo."}
     }
   },
   {
@@ -6116,7 +7430,13 @@ window.GAME_LIST = [
       fr: { title: "Les bains du chat", description: "Accordez chambres, bains et repas pour attirer des visiteurs rares." },
       de: { title: "Katzen-Therme", description: "Locke mit Zimmern, Bädern und Speisen seltene Gäste an." },
       es: { title: "Termas del gato", description: "Combina habitaciones, baños y platos para atraer visitas especiales." },
-      "pt-BR": { title: "Termas do Gato", description: "Combine quartos, banhos e refeições para atrair hóspedes raros." }
+      "pt-BR": { title: "Termas do Gato", description: "Combine quartos, banhos e refeições para atrair hóspedes raros." },
+      "vi": {"title": "Suối nóng mèo", "description": "Cặp phòng, bồn tắm và bữa ăn để chào đón khách hiếm hoi."},
+      "tr": {"title": "Kedi kaplıcası", "description": "Nadir misafirleri karşılamak için çift odalar, banyolar ve yemek."},
+      "id": {"title": "Pemandian Kucing", "description": "Pair kamar, mandi dan makanan untuk menyambut tamu langka."},
+      "zh-TW": {"title": "貓咪溫泉旅館", "description": "配好房間、溫泉和飯菜，邀稀客來泡湯。"},
+      "ru": {"title": "Кошачий курорт", "description": "Пары комнат, ванных комнат и блюд, чтобы приветствовать редких гостей."},
+      "it": {"title": "Terme per gatti", "description": "Accoppia camere, bagni e pasti per accogliere ospiti rari."}
     }
   },
   // 新游第三辑 · 2026-12-15
@@ -6138,7 +7458,13 @@ window.GAME_LIST = [
       fr: { title: "Chaton en folie", description: "Bondis sur les étagères et déclenche des chutes en chaîne avant leur retour !" },
       de: { title: "Katzenchaos", description: "Spring aufs Regal und löse mit der Pfote eine Kettenreaktion aus. Räume alles ab, bevor jemand heimkommt!" },
       es: { title: "Gatito travieso", description: "Salta a los estantes y provoca caídas en cadena antes de que vuelvan a casa." },
-      "pt-BR": { title: "Gatinho levado", description: "Pule nas prateleiras e derrube tudo em sequência antes que voltem para casa." }
+      "pt-BR": { title: "Gatinho levado", description: "Pule nas prateleiras e derrube tudo em sequência antes que voltem para casa." },
+      "vi": {"title": "Mèo quậy phá", "description": "Nhảy lên kệ và bắt đầu phản ứng chuỗi. Đánh đổ nó trước khi chúng về nhà!"},
+      "tr": {"title": "Yaramaz kediler", "description": "Raflara atla ve zincirleme bir reaksiyon başlat. Eve gelmeden önce her şeyi yık!"},
+      "id": {"title": "Kucing Berulah", "description": "Lompat ke rak dan mulai reaksi berantai. Bunuh semuanya sebelum mereka pulang!"},
+      "zh-TW": {"title": "貓咪拆家", "description": "躍上桌面，揮爪撞出連鎖，在主人回來前把東西全推下去。"},
+      "ru": {"title": "Кошачий погром", "description": "Прыжок на полках и начать цепную реакцию. Всё разрушить, прежде чем они придут домой!"},
+      "it": {"title": "Gatti scatenati", "description": "Salta sugli scaffali e inizia una reazione a catena. Abbattere tutto prima che arrivino a casa!"}
     }
   },
   {
@@ -6159,7 +7485,13 @@ window.GAME_LIST = [
       fr: { title: "Chat liquide", description: "Guidez le chat dans les tuyaux, attrapez les poissons et remplissez le bol orné d’une patte." },
       de: { title: "Flüssigkätzchen", description: "Lenke das weiche Kätzchen durch die Rohre, sammle Fische und fülle den Pfotennapf." },
       es: { title: "Gatito líquido", description: "Guía al gatito por los tubos, atrapa peces y llena el cuenco con huella." },
-      "pt-BR": { title: "Gatinho líquido", description: "Guie o gatinho pelos tubos, pegue os peixes e encha a tigela com patinha." }
+      "pt-BR": { title: "Gatinho líquido", description: "Guie o gatinho pelos tubos, pegue os peixes e encha a tigela com patinha." },
+      "vi": {"title": "Mèo chất lỏng", "description": "Đưa một con mèo qua những ống xoắn, bắt cá và đổ đầy cốc dấu chân."},
+      "tr": {"title": "Sıvı kedi", "description": "Bir kediyi dönen tüplere götürün, balık yakalayın ve pençe izi bardağını doldurun."},
+      "id": {"title": "Kucing Cair", "description": "Panduan kucing squishy melalui tabung berputar, menangkap ikan dan mengisi cangkir kaki-print."},
+      "zh-TW": {"title": "液體貓咪", "description": "帶軟乎乎的貓咪擠過彎管，叼上小魚，裝滿爪印杯。"},
+      "ru": {"title": "Жидкий кот", "description": "Руководство мягкий кот через винтовые трубы, ловить рыбу и заполнить лап-отпечаток чашку."},
+      "it": {"title": "Gatto liquido", "description": "Guida un gatto squishy attraverso tubi tortuosi, cattura pesci e riempi la tazza di impronte di zampe."}
     }
   },
   {
@@ -6180,7 +7512,13 @@ window.GAME_LIST = [
       fr: { title: "Mini fête foraine", description: "Tracez les allées, installez la grande roue et gérez tarifs et files pour faire sourire les visiteurs." },
       de: { title: "Kleiner Jahrmarkt", description: "Baue Wege und ein Riesenrad. Halte die Gäste mit fairen Preisen und kurzen Schlangen bei Laune." },
       es: { title: "Mini feria", description: "Traza caminos, instala una noria y ajusta precios y colas para que todos sonrían." },
-      "pt-BR": { title: "Mini Parque", description: "Abra caminhos, monte a roda-gigante e ajuste preços e filas para ver os visitantes sorrirem." }
+      "pt-BR": { title: "Mini Parque", description: "Abra caminhos, monte a roda-gigante e ajuste preços e filas para ver os visitantes sorrirem." },
+      "vi": {"title": "Công viên tí hon", "description": "Đặt đường đi, xây một chiếc bánh xe và cân bằng giá vé và hàng đợi để giữ khách cười."},
+      "tr": {"title": "Minik lunapark", "description": "Yolları aç, bir Ferris Wheel yap ve misafirlerin gülümsemesini sağlamak için bilet ve kuyrukları dengele."},
+      "id": {"title": "Taman Hiburan Mini", "description": "Lay jalan, membangun Ferris wheel dan keseimbangan tarif dan baris untuk menjaga tamu tersenyum."},
+      "zh-TW": {"title": "小小遊樂園", "description": "鋪路搭起摩天輪，調票價、疏長隊，收集遊客的笑臉。"},
+      "ru": {"title": "Парк аттракционов", "description": "Прокладывайте дороги, строите колесо обозрения и балансируйте тарифы и очереди, чтобы гости улыбались."},
+      "it": {"title": "Piccolo luna park", "description": "Pianta sentieri, costruisci una ruota panoramica e bilancia tariffe e code per mantenere gli ospiti sorridenti."}
     }
   },
   {
@@ -6201,7 +7539,13 @@ window.GAME_LIST = [
       fr: { title: "Répare le temps", description: "Fais pousser les arbres et remonte le temps des ponts brisés pour ramener le panda roux chez lui." },
       de: { title: "Zeitwerkstatt", description: "Lass Bäume wachsen und dreh für kaputte Brücken die Zeit zurück. So findet der Rote Panda heim." },
       es: { title: "Repara el tiempo", description: "Haz crecer árboles y rebobina los puentes rotos para llevar al panda rojo a casa." },
-      "pt-BR": { title: "Conserte o tempo", description: "Faça as árvores crescerem e volte no tempo para reparar pontes e levar o panda-vermelho para casa." }
+      "pt-BR": { title: "Conserte o tempo", description: "Faça as árvores crescerem e volte no tempo para reparar pontes e levar o panda-vermelho para casa." },
+      "vi": {"title": "Thợ sửa thời gian", "description": "Trồng cây và quay lại những cây cầu bị hư để dẫn đường cho con gấu trúc đỏ về nhà, từng con một."},
+      "tr": {"title": "Zaman tamircisi", "description": "Kırmızı pandayı eve götürmek için ağaçlar yetiştirip kırık köprüleri geri çevir, bir anda bir çivi."},
+      "id": {"title": "Teknisi Waktu", "description": "Menumbuhkan pohon dan menggulung jembatan rusak untuk memandu pulang panda merah, satu kutu pada satu waktu."},
+      "zh-TW": {"title": "時間修理師", "description": "撥動懷錶催樹長高、讓斷橋復原，陪小熊貓踏準每一拍回家。"},
+      "ru": {"title": "Мастер времени", "description": "Растут деревья и перематывать сломанные мосты, чтобы направлять красную панду домой, один клещ в то время."},
+      "it": {"title": "Ripara il tempo", "description": "Fai crescere alberi e riavvolgi ponti rotti per guidare un panda rosso a casa, una zecca alla volta."}
     }
   },
   {
@@ -6222,7 +7566,13 @@ window.GAME_LIST = [
       fr: { title: "Bataille de crayons", description: "Guidez le chat étoilé et attrapez les éclairs pour élargir votre trait. Recouvrez les autres couleurs pour gagner !" },
       de: { title: "Farbstift-Rallye", description: "Lenke die Sternenkatze und sammle Blitze für breitere Spuren. Wer am Ende die größte Fläche hat, gewinnt!" },
       es: { title: "Duelo de ceras", description: "Guía al gato con estrella y recoge rayos para ensanchar el trazo. ¡Pinta sobre tus rivales y cubre más papel!" },
-      "pt-BR": { title: "Duelo de Giz de Cera", description: "Guie o gato da estrela e pegue raios para alargar o traço. Cubra as cores dos rivais e conquiste a maior área!" }
+      "pt-BR": { title: "Duelo de Giz de Cera", description: "Guie o gato da estrela e pegue raios para alargar o traço. Cubra as cores dos rivais e conquiste a maior área!" },
+      "vi": {"title": "Đại chiến bút màu", "description": "Đưa con mèo sao đi và lấy những cái búa để bắn xa hơn. Hãy vẽ lên đối thủ của bạn để giành nhiều giấy hơn!"},
+      "tr": {"title": "Boya kalemi savaşı", "description": "Yıldız kedisini yönlendir ve daha geniş vuruşlar için vidaları tut. En fazla kağıt almak için rakiplerinizin üzerine boya sür!"},
+      "id": {"title": "Perang Pensil Warna", "description": "Steer kucing bintang dan pegang bolt untuk stroke yang lebih luas. Warna di atas pesaing Anda untuk mengklaim kertas paling!"},
+      "zh-TW": {"title": "彩筆大作戰", "description": "拖曳星星貓，搶閃電加粗筆跡。蓋過對手的顏色，看看誰佔的紙面最大！"},
+      "ru": {"title": "Битва карандашей", "description": "Руководство звезды кота и захватить болты для более широких ударов. Краска над вашими соперниками, чтобы претендовать на наибольшее количество бумаги!"},
+      "it": {"title": "Battaglia di pastelli", "description": "Guida il gatto stella e afferrare bulloni per colpi più ampi. Dipingi sopra i tuoi rivali per rivendicare la maggior parte della carta!"}
     }
   },
   {
@@ -6243,7 +7593,13 @@ window.GAME_LIST = [
       fr: { title: "Le bras élastique", description: "Contournez les biscuits, évitez les bonbons qui roulent et ramenez le dessert." },
       de: { title: "Langfinger", description: "Greif um die Kekse herum, weiche rollenden Bonbons aus und hol den Nachtisch." },
       es: { title: "El ladrón elástico", description: "Rodea las galletas, esquiva los caramelos que ruedan y trae el postre." },
-      "pt-BR": { title: "O ladrão elástico", description: "Contorne os biscoitos, desvie das balas que rolam e traga o doce de volta." }
+      "pt-BR": { title: "O ladrão elástico", description: "Contorne os biscoitos, desvie das balas que rolam e traga o doce de volta." },
+      "vi": {"title": "Trộm tay dài", "description": "Đưa bánh quy, tránh kẹo cuộn và mang món ăn về nhà."},
+      "tr": {"title": "Uzun kollu hırsız", "description": "Bisküvileri dağıt, şekerlemelerden kaç ve evde tatlı getir."},
+      "id": {"title": "Pencuri Tangan Panjang", "description": "Rentangkan biskuit, menghindari permen dan bawa makanan ke rumah."},
+      "zh-TW": {"title": "小偷長長手", "description": "伸長爪子繞開餅乾，等糖球滾過，把甜點帶回來。"},
+      "ru": {"title": "Длиннорукий вор", "description": "Протяни лапку мимо печенья, дождись, пока прокатится леденец, и забери десерт."},
+      "it": {"title": "Ladro dalle lunghe braccia", "description": "Stretch intorno biscotti, schivare la caramella rotolante e portare il trattamento a casa."}
     }
   },
   {
@@ -6264,7 +7620,13 @@ window.GAME_LIST = [
       fr: { title: "Voyage d’une goutte", description: "Inclinez la vitre, recueillez la rosée et partagez l’eau entre les fleurs sans en perdre une goutte." },
       de: { title: "Reise des Tropfens", description: "Neige die Scheibe, sammle Tau und teile die Tropfen so auf, dass jede Blume genug Wasser bekommt." },
       es: { title: "Viaje de una gota", description: "Inclina el cristal, recoge el rocío y divide las gotas para regar cada flor con el agua justa." },
-      "pt-BR": { title: "Viagem da gotinha", description: "Incline o vidro, junte o orvalho e divida as gotas para regar cada flor na medida certa." }
+      "pt-BR": { title: "Viagem da gotinha", description: "Incline o vidro, junte o orvalho e divida as gotas para regar cada flor na medida certa." },
+      "vi": {"title": "Hành trình giọt mưa", "description": "Ngả ly, thu thập sương mù và chia giọt nước để cho mỗi bông hoa đủ nước."},
+      "tr": {"title": "Yağmur damlası", "description": "Bardağı çevir, duman topla ve damlaları her çiçek için yeterli su vermek için ayır."},
+      "id": {"title": "Perjalanan Tetes Hujan", "description": "Miringkan kaca, kumpulkan debu dan belah tetesan untuk memberikan setiap bunga air yang cukup."},
+      "zh-TW": {"title": "雨滴旅行", "description": "滑動玻璃窗，匯聚露珠，分給每盆花剛剛好的水。"},
+      "ru": {"title": "Путь капли", "description": "Наклоните стекло, соберите росу и разделите капли, чтобы дать каждому цветку только достаточно воды."},
+      "it": {"title": "Viaggio di una goccia", "description": "Inclina il bicchiere, raccogli la rugiada e dividi le gocce per dare a ogni fiore l'acqua giusta."}
     }
   },
   {
@@ -6285,7 +7647,13 @@ window.GAME_LIST = [
       fr: { title: "Une nouille", description: "Levez doucement les baguettes, évitez la garniture et défaites les nœuds pour sortir la nouille entière." },
       de: { title: "Eine Nudel", description: "Hebe die Stäbchen langsam an, weiche den Zutaten aus und löse die Knoten, bis die ganze Nudel draußen ist." },
       es: { title: "Un fideo", description: "Levanta los palillos despacio, esquiva los ingredientes y deshaz los nudos para sacar el fideo entero." },
-      "pt-BR": { title: "Um fio de massa", description: "Levante os hashis devagar, desvie dos ingredientes e desfaça os nós para tirar o fio inteiro." }
+      "pt-BR": { title: "Um fio de massa", description: "Levante os hashis devagar, desvie dos ingredientes e desfaça os nós para tirar o fio inteiro." },
+      "vi": {"title": "Một sợi mì", "description": "Nâng nhẹ nhàng, tránh những thứ ăn kèm và thả nút để kéo ra một miếng mì."},
+      "tr": {"title": "Tek bir erişte", "description": "Yavaşça kaldır, üstten kaç ve düğümleri çöz, bütün bir makarna çıkar."},
+      "id": {"title": "Sehelai Mi", "description": "Angkat dengan lembut, menghindari topping dan lepaskan simpul untuk menarik keluar satu mi instan."},
+      "zh-TW": {"title": "一根麵條", "description": "慢提筷子，繞過配菜，鬆開活結，把一整根面拉出碗。"},
+      "ru": {"title": "Одна лапшинка", "description": "Поднять осторожно, уклоняться начинки и ослабить узлы, чтобы вытащить один целый лапшу."},
+      "it": {"title": "Uno spaghetto", "description": "Sollevare delicatamente, schivare i condimenti e allentare i nodi per estrarre un intero noodle."}
     }
   },
   {
@@ -6306,7 +7674,13 @@ window.GAME_LIST = [
       fr: { title: "Fruits caramélisés", description: "Composez la brochette, surveillez le sirop et tournez les fruits pour les enrober de sucre croquant." },
       de: { title: "Zuckerfrüchte", description: "Spieße das gewünschte Obst auf, erhitze den Sirup und drehe den Spieß für eine knackige Zuckerhülle." },
       es: { title: "Fruta de cristal", description: "Ensarta la fruta que te pidan, controla el fuego y gira la brocheta para darle un baño crujiente." },
-      "pt-BR": { title: "Fruta de vidro", description: "Monte o espeto do pedido, acerte o ponto da calda e gire as frutas para criar uma casquinha crocante." }
+      "pt-BR": { title: "Fruta de vidro", description: "Monte o espeto do pedido, acerte o ponto da calda e gire as frutas para criar uma casquinha crocante." },
+      "vi": {"title": "Quầy kẹo hồ lô", "description": "Đặt trái cây theo thứ tự, đun sôi và đảo mỗi cái đĩa để có một cái bánh mềm như thủy tinh."},
+      "tr": {"title": "Şekerli meyveler", "description": "Meyveyi siparişe göre dizelim, şekeri zamanlayıp her bıçağı cam gibi bir kıvrılma için çevirelim."},
+      "id": {"title": "Kios Tanghulu", "description": "Jaring buah untuk memesan, waktu sirup dan putar setiap tongkat untuk kaca crunch."},
+      "zh-TW": {"title": "糖葫蘆小攤", "description": "照著點單串鮮果，掐準火候轉一圈，裹出晶亮的糖衣。"},
+      "ru": {"title": "Фрукты в карамели", "description": "Резина фруктов по заказу, время сиропа и повернуть каждый шпик для стеклянной хруста."},
+      "it": {"title": "Frutta caramellata", "description": "Infilare la frutta per ordinare, tempo lo sciroppo e girare ogni spiedino per una croccantezza vetrosa."}
     }
   },
   {
@@ -6327,7 +7701,13 @@ window.GAME_LIST = [
       fr: { title: "Cache-cache dans l’ombre", description: "Déplace la lanterne pour relier les ombres et guider le petit esprit vers la porte de lune." },
       de: { title: "Schattenspiel", description: "Verbinde mit der Laterne die Baumschatten und führe den kleinen Geist zum Mondtor." },
       es: { title: "Escondite en la sombra", description: "Mueve el farol para unir las sombras y guiar al pequeño espíritu hasta la puerta lunar." },
-      "pt-BR": { title: "Esconde-esconde na sombra", description: "Mova a lanterna para unir as sombras e guiar o pequeno espírito até o portal lunar." }
+      "pt-BR": { title: "Esconde-esconde na sombra", description: "Mova a lanterna para unir as sombras e guiar o pequeno espírito até o portal lunar." },
+      "vi": {"title": "Trốn tìm bóng", "description": "Đưa đèn lên để cùng với bóng tối và dẫn một linh hồn nhỏ đến cửa mặt trăng."},
+      "tr": {"title": "Gölge saklambacı", "description": "Feneri hareket ettir, gölgelere katıl ve küçük bir ruhu ay kapısına götür."},
+      "id": {"title": "Petak Umpet Bayangan", "description": "Pergikan lampu untuk bergabung dengan bayangan dan mengarahkan roh kecil ke pintu bulan."},
+      "zh-TW": {"title": "影子捉迷藏", "description": "轉動提燈，接起樹影，帶小精靈穿過月亮門。"},
+      "ru": {"title": "Прятки с тенями", "description": "Переместите фонарь, чтобы присоединиться к тени и направлять небольшой дух к двери луны."},
+      "it": {"title": "Nascondino d’ombre", "description": "Spostare la lanterna per unirsi alle ombre e guidare un piccolo spirito alla porta della luna."}
     }
   },
   // 新游第四辑 · 2026-12-16
@@ -6349,7 +7729,13 @@ window.GAME_LIST = [
       fr: { title: "Les manchots déménagent", description: "Aide deux manchots à faire pivoter les meubles et à les poser sur le tapis vert." },
       de: { title: "Pinguin-Umzug", description: "Dirigiere zwei Pinguine mit ihren Möbeln durch enge Türen bis zum grünen Teppich." },
       es: { title: "Mudanzas Pingüino", description: "Ayuda a dos pingüinos a girar los muebles y llevarlos hasta la alfombra verde." },
-      "pt-BR": { title: "Mudanças Pinguim", description: "Ajude dois pinguins a girar os móveis e passar por portas estreitas até o tapete verde." }
+      "pt-BR": { title: "Mudanças Pinguim", description: "Ajude dois pinguins a girar os móveis e passar por portas estreitas até o tapete verde." },
+      "vi": {"title": "Chim cánh cụt chuyển nhà", "description": "Đưa hai con chim cánh cụt mang đồ đạc qua những vòng xoay chặt và lên tấm thảm xanh."},
+      "tr": {"title": "Nakliyeci penguenler", "description": "Mobilya taşıyan iki pengueni dar döngülerden geçirip yeşil halıya doğru yönlendir."},
+      "id": {"title": "Pinguin Pindahan", "description": "Steer dua penguin membawa furniture melalui putaran ketat dan ke karpet hijau."},
+      "zh-TW": {"title": "企鵝搬家公司", "description": "拖傢俱，轉企鵝，抬著沙發擠過窄門，穩穩落在綠毯上。"},
+      "ru": {"title": "Пингвины-грузчики", "description": "Руководство двух пингвинов, несущих мебель через узкие повороты и на зеленый коврик."},
+      "it": {"title": "Pinguini traslocatori", "description": "Guida due pinguini che trasportano mobili attraverso curve strette e sul tappeto verde."}
     }
   },
   {
@@ -6370,7 +7756,13 @@ window.GAME_LIST = [
       fr: { title: "Ricochets", description: "Choisis un galet plat et trace une courbe pour le faire rebondir de cercle en cercle parmi les lotus." },
       de: { title: "Steine hüpfen", description: "Wähle einen flachen Kiesel und wische im Bogen. Triff die Ringe auf dem Lotusteich." },
       es: { title: "Saltos de piedra", description: "Elige una piedra plana y traza un arco para que rebote de aro en aro entre los lotos." },
-      "pt-BR": { title: "Pedrinhas", description: "Escolha uma pedra lisa e deslize em curva para fazê-la quicar de aro em aro no lago de lótus." }
+      "pt-BR": { title: "Pedrinhas", description: "Escolha uma pedra lisa e deslize em curva para fazê-la quicar de aro em aro no lago de lótus." },
+      "vi": {"title": "Ném đá lia thia", "description": "Chọn một viên sỏi phẳng và xoay ngón tay để nhảy nó từ vòng này sang vòng khác trên hồ hoa sen."},
+      "tr": {"title": "Taş sektirme", "description": "Düz bir kayacı seç ve lotus gölünün üzerinde halkadan halkaya atlamak için parmağını eğ."},
+      "id": {"title": "Lempar Batu Pipih", "description": "Pilih batu datar dan lengkungkan swipemu untuk melewatinya dari cincin ke cincin di sepanjang kolam lotus."},
+      "zh-TW": {"title": "打水漂", "description": "挑一顆扁石，劃個弧線，看它跳過荷花池、點中一圈圈漣漪。"},
+      "ru": {"title": "Камешки на воде", "description": "Выберите плоский камень и кривой ваш перемещение, чтобы пропустить его от кольца к кольцу через лотус пруд."},
+      "it": {"title": "Sassi sull’acqua", "description": "Scegli un ciottolo piatto e curvare la striscia per saltare da anello a anello attraverso lo stagno di loto."}
     }
   },
   {
@@ -6391,7 +7783,13 @@ window.GAME_LIST = [
       fr: { title: "Aquarium de poche", description: "Nourris tes poissons, décore leur bac et élève des petits étoilés pour bâtir un aquarium de rêve." },
       de: { title: "Taschenaquarium", description: "Füttere Fische, gestalte ihr Becken und züchte Sternmuster auf dem Weg zum Traumaquarium." },
       es: { title: "Acuario de bolsillo", description: "Alimenta a los peces, decora la pecera y cría peces estrellados hasta crear el acuario de tus sueños." },
-      "pt-BR": { title: "Aquário de bolso", description: "Alimente os peixes, decore o aquário e crie filhotes estrelados até ter o aquário dos sonhos." }
+      "pt-BR": { title: "Aquário de bolso", description: "Alimente os peixes, decore o aquário e crie filhotes estrelados até ter o aquário dos sonhos." },
+      "vi": {"title": "Bể cá bỏ túi", "description": "Cho cá ăn, trang trí nhà của chúng và nuôi các mẫu sao khi bạn nuôi một cái bể nhỏ thành một bể cá mơ ước."},
+      "tr": {"title": "Cep akvaryumu", "description": "Balıkları besleyin, evlerini süsleyin ve küçük bir tanktan rüya gibi bir akvaryuma büyürken yıldız desenleri yetiştirin."},
+      "id": {"title": "Akuarium Saku", "description": "Berikan makanan ikan, dekorasi rumah mereka dan berikan pola bintang saat Anda menumbuhkan tangki kecil menjadi akuarium mimpi."},
+      "zh-TW": {"title": "口袋水族館", "description": "餵魚造景，孵出星紋寶寶，把一口小魚缸擴建成夢幻水族館。"},
+      "ru": {"title": "Карманный аквариум", "description": "Кормить рыбу, украсить свой дом и породы звездные узоры, как вы вырастете крошечный танк в аквариум мечты."},
+      "it": {"title": "Acquario tascabile", "description": "Nutri i pesci, decora la loro casa e alleva modelli di stelle mentre coltivi un piccolo serbatoio in un acquario da sogno."}
     }
   },
   {
@@ -6412,7 +7810,13 @@ window.GAME_LIST = [
       fr: { title: "À vos baguettes !", description: "Guette la coche verte et attrape les bouchées avant les animaux. Gare au piment !" },
       de: { title: "Ran an den Topf!", description: "Warte auf das grüne Häkchen und schnapp dir die besten Happen vor den Tieren. Vorsicht vor Chilis!" },
       es: { title: "¡A la olla!", description: "Espera la marca verde y atrapa los bocados antes que los animales. ¡Cuidado con el chile!" },
-      "pt-BR": { title: "Disputa na panela", description: "Espere a marca verde e pegue a comida antes dos bichinhos. Cuidado com a pimenta!" }
+      "pt-BR": { title: "Disputa na panela", description: "Espere a marca verde e pegue a comida antes dos bichinhos. Cuidado com a pimenta!" },
+      "vi": {"title": "Tranh đồ nhúng lẩu", "description": "Cẩn thận với những con bọ xanh và đua với những người bạn lông mượt của mình để lấy thịt bò, cá và rau xanh. Cẩn thận với ớt!"},
+      "tr": {"title": "Tencere kapışması", "description": "Yeşil kenelere dikkat edin ve tüylü arkadaşlarınızla sığır eti, balık topları ve yeşillikler için yarışın. Çileklere dikkat et!"},
+      "id": {"title": "Rebutan Hotpot", "description": "Perhatikan kutu hijau dan berlomba teman bulu Anda untuk daging sapi, bola ikan dan hijau. Hati-hati dengan cabai!"},
+      "zh-TW": {"title": "火鍋爭奪戰", "description": "看準綠勾下筷，和小動物搶肉卷、丸子和青菜，小心夾到辣椒！"},
+      "ru": {"title": "Битва за хот-пот", "description": "Смотрите за зелеными клещами и гонки ваши пушистые друзья для говядины, рыбы шариков и зелени. Остерегайтесь перца!"},
+      "it": {"title": "Sfida in pentola", "description": "Guardare per le zecche verdi e la gara dei tuoi amici pelosi per carne di manzo, polpette di pesce e verdi. Attenzione ai peperoncini!"}
     }
   },
   {
@@ -6433,7 +7837,13 @@ window.GAME_LIST = [
       fr: { title: "Robots aimantés", description: "Le rouge repousse, le bleu attire. Passe les tourniquets et ramène ton robot et ses étoiles à la borne." },
       de: { title: "Magnetroboter", description: "Rot stößt ab, Blau zieht an. Gleite durch Drehtore, sammle Sterne und bring den Roboter zur Ladestation." },
       es: { title: "Robots magnéticos", description: "El rojo repele y el azul atrae. Cruza las barreras giratorias, recoge las estrellas y vuelve a la base de carga." },
-      "pt-BR": { title: "Robôs magnéticos", description: "Vermelho repele, azul atrai. Passe pelas catracas, pegue as estrelas e leve o robô à base de recarga." }
+      "pt-BR": { title: "Robôs magnéticos", description: "Vermelho repele, azul atrai. Passe pelas catracas, pegue as estrelas e leve o robô à base de recarga." },
+      "vi": {"title": "Biệt đội nam châm", "description": "Đỏ đẩy, xanh kéo. Trượt qua những cánh cổng xoay, thu thập những ngôi sao và mang robot về nhà để tấn công."},
+      "tr": {"title": "Mıknatıs takımı", "description": "Kırmızı itiyor, mavi çekiyor. Dönen kapılara doğru akıp yıldızları topla ve robotunu eve yükle."},
+      "id": {"title": "Pasukan Magnet", "description": "Merah mendorong, biru menarik. Terbang melewati gerbang berputar, mengumpulkan bintang dan membawa bot Anda pulang untuk membayar."},
+      "zh-TW": {"title": "磁鐵總動員", "description": "輕點磁鐵，紅推藍吸。借慣性穿過旋轉閘，帶小機器人收齊星星迴站充電。"},
+      "ru": {"title": "Команда магнитов", "description": "Красный толкает, синий тянет. Скользите мимо вращающихся ворот, собирать звезды и принести свой бот домой, чтобы заряжать."},
+      "it": {"title": "Squadra di calamite", "description": "Rosso spinge, blu tira. Scivola oltre i cancelli girevoli, raccogli le stelle e porta a casa il tuo bot per caricare."}
     }
   },
   {
@@ -6454,7 +7864,13 @@ window.GAME_LIST = [
       fr: { title: "Studio félin", description: "Agite une plume ou un grelot et prends la photo quand tous les chats te regardent." },
       de: { title: "Katzenfotostudio", description: "Wackle mit der Feder oder läute das Glöckchen. Drück ab, wenn alle Katzen in die Kamera schauen." },
       es: { title: "Estudio felino", description: "Agita una pluma o un cascabel y haz la foto cuando todos los gatos miren a cámara." },
-      "pt-BR": { title: "Estúdio felino", description: "Balance a pena ou o guizo e tire a foto quando todos os gatos olharem para a câmera." }
+      "pt-BR": { title: "Estúdio felino", description: "Balance a pena ou o guizo e tire a foto quando todos os gatos olharem para a câmera." },
+      "vi": {"title": "Tiệm ảnh mèo", "description": "Đánh lông hay đánh chuông. Bắt được khoảnh khắc mỗi con mèo nhìn về phía anh."},
+      "tr": {"title": "Kedi fotoğrafçısı", "description": "Tüy sallıyor ya da çan çalıyor. Her kedi yavrusunun sana baktığı anları yakala."},
+      "id": {"title": "Studio Foto Kucing", "description": "Bergetar bulu atau menggerakkan lonceng. Tangkap saat setiap kucing melihat ke arahmu."},
+      "zh-TW": {"title": "貓咪照相館", "description": "晃晃羽毛，搖響小鈴，趁貓咪們都看鏡頭拍張全家福。"},
+      "ru": {"title": "Кошачья фотостудия", "description": "Размахивай пером или тряси колокольчиком. Поймать момент каждый котенок смотрит ваш путь."},
+      "it": {"title": "Fotografo di gatti", "description": "Agitare una piuma o scuotere una campana. Cattura il momento in cui ogni gattino guarda verso di te."}
     }
   },
   {
@@ -6475,7 +7891,13 @@ window.GAME_LIST = [
       fr: { title: "Équipe de déneigement", description: "Pousse la neige, balaie les tas et rejoins la sortie à temps." },
       de: { title: "Schneeräumteam", description: "Schiebe Schnee, kehre Haufen weg und erreiche rechtzeitig die Ausfahrt." },
       es: { title: "Equipo quitanieves", description: "Empuja la nieve, barre los montones y llega a la salida a tiempo." },
-      "pt-BR": { title: "Equipe limpa-neve", description: "Empurre a neve, varra os montes e chegue à saída a tempo." }
+      "pt-BR": { title: "Equipe limpa-neve", description: "Empurre a neve, varra os montes e chegue à saída a tempo." },
+      "vi": {"title": "Đội dọn tuyết", "description": "Cắt tuyết trên đường phố, quét sạch những đường mòn và đến lối ra trước khi hết thời gian."},
+      "tr": {"title": "Kar küreme ekibi", "description": "Karlı sokakları sür, sürüklenmeyi süpür ve zaman tükenmeden çıkışa ulaş."},
+      "id": {"title": "Tim Penyapu Salju", "description": "Berburu jalan-jalan salju, menyedot drifts dan mencapai keluaran sebelum waktu habis."},
+      "zh-TW": {"title": "剷雪小隊", "description": "開著小黃車推開積雪，用滾刷清走雪堆，趕在倒計時結束前打通出口。"},
+      "ru": {"title": "Уборка снега", "description": "Плуг снежные улицы, заметные дрейфы и достичь выхода, прежде чем закончится время."},
+      "it": {"title": "Squadra spazzaneve", "description": "Arare strade innevate, spazzare via le derivazioni e raggiungere l'uscita prima che scada il tempo."}
     }
   },
   {
@@ -6496,7 +7918,13 @@ window.GAME_LIST = [
       fr: { title: "Livraison en ballon", description: "Ajoute ou lâche des ballons pour aider le corgi à survoler les toits et poser ses colis fragiles sur l’étoile." },
       de: { title: "Ballonpost", description: "Hilf dem Corgi mit mehr oder weniger Ballons über die Dächer und lande mit der zerbrechlichen Fracht sanft auf dem Stern." },
       es: { title: "Correo en globo", description: "Añade o suelta globos para que el corgi vuele sobre los tejados y deje los paquetes con cuidado en la estrella." },
-      "pt-BR": { title: "Correio de balão", description: "Adicione ou solte balões para ajudar o corgi a passar pelos telhados e pousar os pacotes delicados na estrela." }
+      "pt-BR": { title: "Correio de balão", description: "Adicione ou solte balões para ajudar o corgi a passar pelos telhados e pousar os pacotes delicados na estrela." },
+      "vi": {"title": "Giao hàng bằng bóng", "description": "Thêm hoặc thả bóng bay để giúp một con corgi bay trên mái nhà và hạ cánh các gói dễ vỡ nhẹ nhàng trên ngôi sao."},
+      "tr": {"title": "Balonlu kurye", "description": "Corgi'nin çatıların üstünde yüzmesine ve yıldıza nazikçe kırılgan paketleri indirmesine yardımcı olmak için balonları ekleyin veya bırakın."},
+      "id": {"title": "Kurir Balon", "description": "Tambahkan atau lepaskan balon untuk membantu corgi berlayar di atas atap dan mendaratkan paket yang rapuh dengan lembut di bintang."},
+      "zh-TW": {"title": "氣球快遞員", "description": "給柯基的包裹增減氣球，借風越過屋頂，把易碎品輕放在星星墊上。"},
+      "ru": {"title": "Курьер на шариках", "description": "Добавьте или отпустите шары, чтобы помочь корги плавать над крышами и посадить хрупкие пакеты мягко на звезде."},
+      "it": {"title": "Corriere in pallone", "description": "Aggiungi o rilascia palloncini per aiutare un corgi a navigare sui tetti e atterrare delicatamente pacchi fragili sulla stella."}
     }
   },
   {
@@ -6517,7 +7945,13 @@ window.GAME_LIST = [
       fr: { title: "Château de sable", description: "Creuse des fossés et renforce les murs de coquillages pour aider le petit crabe à protéger le drapeau." },
       de: { title: "Sandburg", description: "Zieh Gräben und verstärke Wälle mit Muscheln. Hilf der kleinen Krabbe, die rote Fahne zu schützen." },
       es: { title: "Castillo de arena", description: "Cava canales y refuerza los muros con conchas para ayudar al cangrejo a proteger la bandera." },
-      "pt-BR": { title: "Castelo de areia", description: "Cave canais e reforce os muros com conchas. Ajude o caranguejinho a proteger a bandeira." }
+      "pt-BR": { title: "Castelo de areia", description: "Cave canais e reforce os muros com conchas. Ajude o caranguejinho a proteger a bandeira." },
+      "vi": {"title": "Lâu đài cát", "description": "Đào kênh và phủ vỏ bọc lên tường để giúp con cua nhỏ giữ cờ đỏ bay."},
+      "tr": {"title": "Kumdan kale", "description": "Kanal kaz ve duvarlarını kabuklarla kapla küçük bir yengeç için kırmızı bayrağı havada tutmaya yardımcı olmak için."},
+      "id": {"title": "Istana Pasir", "description": "Gantung saluran dan dindingmu dengan cangkang untuk membantu kepiting kecil menjaga bendera merah tetap terbang."},
+      "zh-TW": {"title": "沙灘城堡", "description": "挖溝分流，給沙牆嵌上貝殼，和小螃蟹一起守住浪尖上的紅旗。"},
+      "ru": {"title": "Замок из песка", "description": "Копать каналы и линии ваших стен с раковинами, чтобы помочь немного краба держать красный флаг летает."},
+      "it": {"title": "Castello di sabbia", "description": "Scava canali e rivesti le pareti con conchiglie per aiutare un piccolo granchio a tenere alta la bandiera rossa."}
     }
   },
   {
@@ -6538,7 +7972,13 @@ window.GAME_LIST = [
       fr: { title: "Le fournil du renard", description: "Pétris, garnis et façonne des pains en forme d’animaux pour les gourmands de la forêt." },
       de: { title: "Fuchsbäckerei", description: "Knete, fülle und forme kleine Tierbrötchen und backe sie für deine Waldgäste goldbraun." },
       es: { title: "El horno del zorro", description: "Amasa, rellena y hornea panecillos con forma de animales al gusto de tus vecinos del bosque." },
-      "pt-BR": { title: "Padaria da Raposa", description: "Sove, recheie e asse pãezinhos em forma de bichos para os clientes da floresta." }
+      "pt-BR": { title: "Padaria da Raposa", description: "Sove, recheie e asse pãezinhos em forma de bichos para os clientes da floresta." },
+      "vi": {"title": "Tiệm bánh cáo", "description": "Nấu, đổ và tạo hình bánh cuốn động vật cho đám đông rừng. Kéo chúng ra ngay khi chúng chuyển sang màu vàng."},
+      "tr": {"title": "Tilkinin fırını", "description": "Orman halkı için küçük hayvanlar gibi kıyılmış, doldurulmuş ve şekillendirilmiş çömlekler yap. Altın rengine döndüklerinde çıkarın."},
+      "id": {"title": "Toko Roti Rubah", "description": "Mengukus, mengisi dan membentuk kue hewan kecil untuk kerumunan hutan. Tarik mereka keluar hanya ketika mereka berubah menjadi emas."},
+      "zh-TW": {"title": "狐狸麵包房", "description": "幫小狐狸揉麵、包餡、切花，烤一爐森林客人最愛的動物麵包。"},
+      "ru": {"title": "Лисья пекарня", "description": "Замешайте, заполните и оформите маленькие животные булочки для лесных толпы. Вытаскивайте их, как только они станут золотыми."},
+      "it": {"title": "Forno della volpe", "description": "Impastare, riempire e modellare piccoli panini animali per la folla del bosco. Tirateli fuori appena diventano dorati."}
     }
   },
   // 新游第五辑 · 2026-12-19
@@ -6560,7 +8000,13 @@ window.GAME_LIST = [
       fr: { title: "Verger boomerang", description: "Lancez en courbe, puis déplacez le renard pour cueillir une autre rangée au retour !" },
       de: { title: "Bumerang-Garten", description: "Wirf im Bogen und verschiebe den Fuchs, um auf dem Rückweg eine zweite Reihe zu ernten!" },
       es: { title: "Huerto bumerán", description: "Lanza en curva y mueve al zorro para recoger otra fila de fruta a la vuelta." },
-      "pt-BR": { title: "Pomar de bumerangues", description: "Lance em curva e mova a raposa para colher mais uma fileira na volta!" }
+      "pt-BR": { title: "Pomar de bumerangues", description: "Lance em curva e mova a raposa para colher mais uma fileira na volta!" },
+      "vi": {"title": "Vườn cây boomerang", "description": "Đưa con cáo đi lấy quả, rồi di chuyển con cáo để lấy một hàng khác trên đường về!"},
+      "tr": {"title": "Bumerang bahçesi", "description": "Meyvelerin arasından bir atla, sonra tilkiyi geri dönerken bir sıra daha seçmek için hareket et!"},
+      "id": {"title": "Kebun Bumerang", "description": "Bentuk lempar melalui buah, lalu pindahkan rubah untuk memilih baris lain di jalan kembali!"},
+      "zh-TW": {"title": "迴旋鏢果園", "description": "劃出弧線採果，再拖曳小狐狸，讓迴旋鏢回程再摘一排！"},
+      "ru": {"title": "Сад бумерангов", "description": "Кривая бросок через фрукты, а затем переместить лису, чтобы выбрать еще один ряд на обратном пути!"},
+      "it": {"title": "Frutteto boomerang", "description": "Lancia un tiro attraverso il frutto, poi sposta la volpe per raccogliere un'altra fila sulla via del ritorno!"}
     }
   },
   {
@@ -6581,7 +8027,13 @@ window.GAME_LIST = [
       fr: { title: "Dessins en sucre", description: "Dessine un papillon au sirop, soulève-le avec une pique et vends tes créations au stand." },
       de: { title: "Zuckerbilder", description: "Male einen Schmetterling mit Sirup und hebe ihn am Stiel an. Entwirf eigene Motive und leite deinen Stand." },
       es: { title: "Dibujos de azúcar", description: "Dibuja una mariposa con caramelo y levántala con un palito. Crea tus propios dulces y abre tu puesto." },
-      "pt-BR": { title: "Arte em açúcar", description: "Desenhe uma borboleta com calda e levante-a com um palito. Crie seus próprios doces e abra uma barraquinha." }
+      "pt-BR": { title: "Arte em açúcar", description: "Desenhe uma borboleta com calda e levante-a com um palito. Crie seus próprios doces e abra uma barraquinha." },
+      "vi": {"title": "Vẽ tranh đường", "description": "Đi tìm một con bướm trong nước sôi và nhấc nó lên trên một cái gậy. Bạn có thể vẽ bánh ngọt và mở một tiệm bán đường."},
+      "tr": {"title": "Şekerden resimler", "description": "Sıcak şeker içinde bir kelebek izleyebilir ve onu bir çubuğa kaldırabilirsiniz. Kendi şekerlemelerini çiz ve şeker dükkanı aç."},
+      "id": {"title": "Lukisan Gula", "description": "Jejak kupu-kupu di sirup hangat dan angkatnya di tongkat. Gambar permen sendiri dan jalankan sebuah gudang gula."},
+      "zh-TW": {"title": "一勺糖畫", "description": "沿著虛線澆糖，插根竹籤，試試能不能把整隻蝴蝶揭起來。也能自己畫，開個小糖攤。"},
+      "ru": {"title": "Карамельные узоры", "description": "Отследить бабочки в теплом сиропе и поднять его на палочку. Нарисуйте свои собственные сладости и запустить сахарный киоск."},
+      "it": {"title": "Disegni di zucchero", "description": "Tracciare una farfalla nello sciroppo caldo e sollevarla su un bastone. Disegna i tuoi dolci e gestisci una bancarella di zucchero."}
     }
   },
   {
@@ -6602,7 +8054,13 @@ window.GAME_LIST = [
       fr: { title: "Les lapins du lac", description: "Glissez pour ramener deux lapins chez eux. Jouez avec les rochers et la glace dans 100 défis ou créez les vôtres." },
       de: { title: "Hasen am Spiegelsee", description: "Wische und bring beide Häschen heim. Nutze Felsen und Eis in 100 Rätseln oder baue eigene." },
       es: { title: "Conejos del lago", description: "Desliza para llevar a los dos conejos a casa. Usa rocas y hielo en 100 retos o crea los tuyos." },
-      "pt-BR": { title: "Coelhos do lago", description: "Deslize para guiar os coelhos até suas casas. Use pedras e gelo em 100 desafios ou crie os seus." }
+      "pt-BR": { title: "Coelhos do lago", description: "Deslize para guiar os coelhos até suas casas. Use pedras e gelo em 100 desafios ou crie os seus." },
+      "vi": {"title": "Đôi thỏ hồ gương", "description": "Nhấn để dẫn hai con thỏ về nhà. Dùng đá để phá vỡ sự đối xứng của chúng, trượt trên băng và thử 100 câu đố hoặc tạo ra riêng của bạn."},
+      "tr": {"title": "Aynalı gölde tavşanlar", "description": "İki tavşanı eve götürmek için kaydır. Simetrilerini bozmak için kayaları kullanın, buz üzerinde kayın ve 100 puzzle deneyelim ya da kendimizi yapalım."},
+      "id": {"title": "Dua Kelinci Danau Cermin", "description": "Swipe untuk memandu dua kelinci pulang. Gunakan batu untuk merusak simetri mereka, slide di es dan coba 100 teka-teki atau membuat sendiri."},
+      "zh-TW": {"title": "鏡湖雙兔", "description": "劃一下，帶鏡湖兩岸的小兔一起回家。借石頭錯開腳步，滑過冰面，挑戰百關和自制謎題。"},
+      "ru": {"title": "Зайцы у зеркального озера", "description": "Перетащить, чтобы направлять два кролика дома. Используйте камни, чтобы нарушить их симметрию, скользите по льду и попробуйте 100 головоломок или создайте свои собственные."},
+      "it": {"title": "Conigli sul lago", "description": "Swipe per guidare due coniglietti a casa. Usa le rocce per rompere la loro simmetria, scivola sul ghiaccio e prova 100 puzzle o creane di tuoi."}
     }
   },
   {
@@ -6623,7 +8081,13 @@ window.GAME_LIST = [
       fr: { title: "Jardin des abeilles", description: "Tracez des trajets. Gagnez l’or avec 75 pots et les tampons de 3 saisons, ou cultivez les 13 fleurs." },
       de: { title: "Bienengarten", description: "Plane Flugrouten. Hol Gold mit 75 Gläsern und Stempeln aus 3 Jahreszeiten oder züchte alle 13 Blumen." },
       es: { title: "Jardín de abejas", description: "Traza rutas. Gana el oro con 75 tarros y sellos de 3 estaciones o cultiva las 13 flores." },
-      "pt-BR": { title: "Jardim das abelhas", description: "Trace rotas. Ganhe ouro com 75 potes e selos de 3 estações ou cultive as 13 flores." }
+      "pt-BR": { title: "Jardim das abelhas", description: "Trace rotas. Ganhe ouro com 75 potes e selos de 3 estações ou cultive as 13 flores." },
+      "vi": {"title": "Vườn ong mật", "description": "Vẽ đường đi của ong. Kiếm vàng với 75 bình và tem từ 3 mùa, hoặc trồng tất cả 13 bông hoa."},
+      "tr": {"title": "Arı bahçesi", "description": "Arılar için yol çiz. 3 mevsimden 75 jartiyer ve pul ile altın kazanın veya 13 çiçek yetiştirin."},
+      "id": {"title": "Taman Lebah", "description": "Menggambar rute lebah. Dapatkan emas dengan 75 gelas dan stempel dari 3 musim, atau tumbuh semua 13 bunga."},
+      "zh-TW": {"title": "蜜蜂花園", "description": "畫出採蜜路線，釀出 75 罐蜜並集齊三季花印，或培育 13 種花，贏得花園金獎。"},
+      "ru": {"title": "Пчелиный сад", "description": "Нарисуйте маршруты пчёл. Заработайте золото с 75 банками и печатями из 3 сезонов, или вырастить все 13 цветов."},
+      "it": {"title": "Giardino delle api", "description": "Disegna le rotte delle api. Guadagna oro con 75 vasi e francobolli di 3 stagioni, o coltiva tutti i 13 fiori."}
     }
   },
   {
@@ -6644,7 +8108,13 @@ window.GAME_LIST = [
       fr: { title: "Passe décisive", description: "Attire les renards, lance un chat en profondeur et enroule ta frappe. Relève 24 défis et gagne la Coupe des prés." },
       de: { title: "Letzter Pass", description: "Locke die Füchse weg, spiele steil und schieße mit Effet. Löse 24 Aufgaben und hol den Wiesenpokal." },
       es: { title: "Último pase", description: "Atrae a los zorros, pasa al hueco y tira con efecto. Supera 24 desafíos y gana la Copa del Prado." },
-      "pt-BR": { title: "Último passe", description: "Atraia as raposas, lance o gato e chute com efeito. Encare 24 desafios e levante a Copa do Prado." }
+      "pt-BR": { title: "Último passe", description: "Atraia as raposas, lance o gato e chute com efeito. Encare 24 desafios e levante a Copa do Prado." },
+      "vi": {"title": "Đường chuyền cuối", "description": "Đánh bóng, chuyền bóng qua những con cáo và bắn bóng vào lưới. Hãy giành 24 điểm và giành Cúp Meadow."},
+      "tr": {"title": "Son pas", "description": "Bir koşu yap, tilkilerin önünden bir pas geçir ve bir şut atıp ağlara gönder. 24 set parçasını başarıyla tamamla ve Meadow Cup'u kazan."},
+      "id": {"title": "Operan Terakhir", "description": "Menggambar lari, menyelipkan pas melewati Foxes dan melengkung tembakan ke dalam jaring. Menguasai 24 set dan memenangkan Piala Meadow."},
+      "zh-TW": {"title": "最後一傳", "description": "拖曳小貓引開防守，送出直塞，再劃一道弧線破門。挑戰 24 個殘局，帶隊捧起綠茵杯。"},
+      "ru": {"title": "Последний пас", "description": "Нарисуйте бег, промахнуться проход мимо лис и крутить удар в сети. Обучаетесь 24 установить части и выиграть Кубок луга."},
+      "it": {"title": "Ultimo passaggio", "description": "Disegna una corsa, passa un passaggio oltre le volpi e rigira un tiro in rete. Padroneggia 24 calci piazzati e vinci la Meadow Cup."}
     }
   },
   {
@@ -6665,7 +8135,13 @@ window.GAME_LIST = [
       fr: { title: "Feux en chaîne", description: "Touche le ciel au bon moment pour déclencher une cascade de feux. Relève 36 défis et compose ton spectacle." },
       de: { title: "Funkenstaffel", description: "Tippe im richtigen Moment und löse eine Kettenreaktion aus. Meistere 36 Level und gestalte dein eigenes Feuerwerk." },
       es: { title: "Relevo de luces", description: "Toca el cielo en el momento justo para encadenar fuegos artificiales. Supera 36 niveles y crea tu propio espectáculo." },
-      "pt-BR": { title: "Fogos em cadeia", description: "Toque na hora certa para acender os fogos em sequência. Vença 36 fases e crie seu próprio espetáculo." }
+      "pt-BR": { title: "Fogos em cadeia", description: "Toque na hora certa para acender os fogos em sequência. Vença 36 fases e crie seu próprio espetáculo." },
+      "vi": {"title": "Tiếp sức pháo hoa", "description": "Thời gian một cú nhấp để bắt đầu chuỗi pháo hoa. Đèn sáng 36 bầu trời, sau đó thiết kế chương trình của riêng bạn."},
+      "tr": {"title": "Havai fişek yarışı", "description": "Havai fişek zinciri başlatmak için bir dokunma zamanlayın. 36 gökyüzünü aydınlat, sonra da kendi şovuna tasarla."},
+      "id": {"title": "Estafet Kembang Api", "description": "Waktu satu tap untuk memulai rantai kembang api. Menyalakan 36 langit, kemudian merancang pertunjukan Anda sendiri."},
+      "zh-TW": {"title": "花火接力", "description": "選準時機，輕點一處，讓花火接力綻放。挑戰36關，再親手編排一場煙花秀。"},
+      "ru": {"title": "Эстафета огней", "description": "Время один кран, чтобы начать цепь фейерверков. Засветите 36 небес, а затем создайте свое собственное шоу."},
+      "it": {"title": "Staffetta di scintille", "description": "Tempo un tocco per avviare una catena di fuochi d'artificio. Illumina 36 cieli, poi progetta il tuo spettacolo."}
     }
   },
   {
@@ -6686,7 +8162,13 @@ window.GAME_LIST = [
       fr: { title: "Régate au vent", description: "Vire entre les bouées à bord de ton bateau en papier et bats ton record sur douze parcours." },
       de: { title: "Regatta im Wind", description: "Steuere dein Papierboot durch die Tore und schlage auf zwölf Strecken deine Bestzeit." },
       es: { title: "Regata al viento", description: "Guía tu barco de papel entre las boyas y supera tu mejor marca en doce recorridos." },
-      "pt-BR": { title: "Regata ao vento", description: "Veleje entre as boias com seu barco de papel e supere sua melhor marca em doze percursos." }
+      "pt-BR": { title: "Regata ao vento", description: "Veleje entre as boias com seu barco de papel e supere sua melhor marca em doze percursos." },
+      "vi": {"title": "Đua thuyền buồm", "description": "Đưa thuyền giấy qua cổng. Đi theo gió và đua xe tốt nhất của bạn trên 12 đường đua."},
+      "tr": {"title": "Yelken yarışı", "description": "Kağıt bir gemi kapıdan geçir. Rüzgara doğru dön ve 12 koşuda en iyi koşunuzu yaparak yarışa katılın."},
+      "id": {"title": "Lomba Layar", "description": "Memandu kapal kertas melalui gerbang. Tack ke angin dan balapan berjalan terbaik Anda di 12 jalur."},
+      "zh-TW": {"title": "借風帆船賽", "description": "駕駛紙帆船，借風帶換舷過標。在十二場巡迴賽中追上自己的最佳航跡。"},
+      "ru": {"title": "Парусная регата", "description": "Руководство бумажной лодки через ворота. Наклониться на ветер и гонки ваш лучший запуск на двенадцати курсах."},
+      "it": {"title": "Regata a vela", "description": "Guida una barca di carta attraverso i cancelli. Spingiti contro il vento e gareggia per il tuo miglior tempo su dodici piste."}
     }
   },
   {
@@ -6707,7 +8189,13 @@ window.GAME_LIST = [
       fr: { title: "Avions en papier", description: "Plie les ailes, ajoute un trombone et vise les cerceaux. Compare les vols dans le même vent." },
       de: { title: "Papierflieger-Labor", description: "Falte die Flügel, steck eine Büroklammer an und flieg durch die Ringe. Vergleiche Flüge bei gleichem Wind." },
       es: { title: "Alas de papel", description: "Dobla las alas, añade un clip y apunta a los aros. Compara tus vuelos con el mismo viento." },
-      "pt-BR": { title: "Asas de papel", description: "Dobre as asas, prenda um clipe e mire nos aros. Compare os voos com o mesmo vento." }
+      "pt-BR": { title: "Asas de papel", description: "Dobre as asas, prenda um clipe e mire nos aros. Compare os voos com o mesmo vento." },
+      "vi": {"title": "Thử cánh giấy", "description": "Gấp một chiếc máy bay, thêm một cái kẹp giấy và đưa nó qua vòng tròn. So sánh hai chuyến bay cùng một hướng gió."},
+      "tr": {"title": "Kâğıt kanat testi", "description": "Bir planör katla, bir kâğıt klipsi ekle ve onu halkalardan geçir. Aynı rüzgarda iki uçuş karşılaştır."},
+      "id": {"title": "Uji Sayap Kertas", "description": "Lipatkan sebuah glider, tambahkan klip kertas dan kirimkan melalui lingkaran. Bandingkan dua penerbangan di angin yang sama."},
+      "zh-TW": {"title": "紙翼試飛場", "description": "折一架紙飛機，夾上回形針。試試同一陣風裡，哪對翅膀飛得更遠？"},
+      "ru": {"title": "Испытание крыльев", "description": "Сложите планер, добавьте скрепку и отправьте его через обруч. Сравнить два полета в одном ветре."},
+      "it": {"title": "Ali di carta in prova", "description": "Piegare un aliante, aggiungere una graffetta e inviarlo attraverso i cerchi. Confronta due voli nello stesso vento."}
     }
   },
   {
@@ -6728,7 +8216,13 @@ window.GAME_LIST = [
       fr: { title: "Pompiers des bois", description: "Lis le vent et envoie camion ou avion protéger les maisons et les faons." },
       de: { title: "Waldfeuerwehr", description: "Beobachte den Wind und schütze Häuser und Rehe mit Löschzug und Flugzeug." },
       es: { title: "Brigada forestal", description: "Lee el viento y envía un camión o un avión para proteger las casas y los ciervos." },
-      "pt-BR": { title: "Brigada da mata", description: "Observe o vento e envie o caminhão ou o avião para proteger as casas e os cervos." }
+      "pt-BR": { title: "Brigada da mata", description: "Observe o vento e envie o caminhão ou o avião para proteger as casas e os cervos." },
+      "vi": {"title": "Đội cứu hỏa rừng", "description": "Đọc gió, gửi xe cứu hỏa hay gọi một giọt nước để bảo vệ nhà cửa và hươu."},
+      "tr": {"title": "Orman itfaiyesi", "description": "Rüzgarı oku, itfaiye aracını gönder veya evleri ve geyikleri korumak için bir damla su çağır."},
+      "id": {"title": "Pemadam Hutan", "description": "Baca angin, kirimkan mobil pemadam kebakaran atau panggillah air untuk melindungi rumah dan rusa."},
+      "zh-TW": {"title": "山林消防隊", "description": "順著風向預判火勢，派消防車和飛機灑水，守住村舍和小鹿。"},
+      "ru": {"title": "Лесные пожарные", "description": "Читайте ветер, отправьте пожарную машину или вызовите каплю воды, чтобы защитить дома и оленей."},
+      "it": {"title": "Pompieri del bosco", "description": "Leggi il vento, invia un camion dei pompieri o chiama una goccia d'acqua per proteggere case e cervi."}
     }
   },
   {
@@ -6749,7 +8243,13 @@ window.GAME_LIST = [
       fr: { title: "Jouets en piste", description: "Répartis cinq tours de clé entre trois jouets. Anticipe tes adversaires et ramène le drapeau au camp bleu." },
       de: { title: "Aufzieh-Rallye", description: "Verteile fünf Drehungen auf drei Figuren. Lies die gegnerischen Züge und hole die Flagge zur blauen Linie." },
       es: { title: "Banderas a cuerda", description: "Reparte cinco vueltas entre tres juguetes. Anticipa al rival y lleva la bandera a la línea azul." },
-      "pt-BR": { title: "Brinquedos a corda", description: "Divida cinco voltas entre três brinquedos. Preveja as rotas rivais e traga a bandeira até a linha azul." }
+      "pt-BR": { title: "Brinquedos a corda", description: "Divida cinco voltas entre três brinquedos. Preveja as rotas rivais e traga a bandeira até a linha azul." },
+      "vi": {"title": "Cướp cờ dây cót", "description": "Cho ba đồ chơi năm cơn gió. Đọc đường đi của đối thủ, lấy cờ và chạy trở lại đường xanh."},
+      "tr": {"title": "Kurmalı bayrak yarışı", "description": "Üç oyuncağa beş rüzgar ver. Rakiplerinizin rotalarını okuyun, bayrağı kaçırın ve mavi çizgiye doğru yarış yapın."},
+      "id": {"title": "Rebut Bendera Pegas", "description": "Berikan tiga mainan lima angin. Baca rute pesaingmu, ambil bendera dan berlomba kembali ke garis biru."},
+      "zh-TW": {"title": "發條奪旗賽", "description": "把五圈發條分給三隻玩具，預判對手路線，搶下中央的旗，護送它回到藍線。"},
+      "ru": {"title": "Заводной захват флага", "description": "Дайте трем игрушкам пять ветров. Читайте маршруты своих соперников, захватите флаг и гоняться обратно к синей линии."},
+      "it": {"title": "Bandiera a molla", "description": "Dai a tre giocattoli cinque venti. Leggi i percorsi dei tuoi avversari, prendi la bandiera e torna alla linea blu."}
     }
   },
   // 新游第六辑 · 2026-12-19
@@ -6771,7 +8271,13 @@ window.GAME_LIST = [
       fr: { title: "Ourson passe la rivière", description: "Récupérez la planche derrière vous pour franchir le prochain écart. Pieux flottants et ponts pivotants vous attendent dans 100 énigmes." },
       de: { title: "Bärchen baut Brücken", description: "Nimm das Brett hinter dir mit und überbrücke die nächste Lücke. Entdecke schwimmende Pfähle und Drehbrücken in 100 Rätseln." },
       es: { title: "Osito cruza el río", description: "Recoge la tabla que acabas de cruzar y colócala delante. Aprovecha postes flotantes y puentes giratorios en 100 retos." },
-      "pt-BR": { title: "O ursinho e o rio", description: "Pegue a tábua que acabou de cruzar e coloque-a à frente. Use postes flutuantes e pontes giratórias em 100 desafios." }
+      "pt-BR": { title: "O ursinho e o rio", description: "Pegue a tábua que acabou de cruzar e coloque-a à frente. Use postes flutuantes e pontes giratórias em 100 desafios." },
+      "vi": {"title": "Gấu con qua sông", "description": "Nắm lấy cái ván phía sau và vượt qua khoảng cách tiếp theo. Đi trên những cột nổi và cầu xoay trong 100 câu đố."},
+      "tr": {"title": "Ayıcığın köprüsü", "description": "Arkandaki tahtayı kaldır ve bir sonraki boşluğu doldur. 100 puzzle'da yüzen direklere bin ve köprüleri saldır."},
+      "id": {"title": "Beruang Menyeberang", "description": "Ambil papan di belakangmu dan dorong ke celah berikutnya. Berjalan di pos terapung dan jembatan swing di 100 teka-teki."},
+      "zh-TW": {"title": "小熊借木過河", "description": "走過木板，再收起來搭到前方。巧用浮樁和轉橋，挑戰百關最少搬運。"},
+      "ru": {"title": "Медвежонок у реки", "description": "Поднять доску за вами и распространить следующий разрыв. Езда плавающих постов и качели мосты в 100 головоломок."},
+      "it": {"title": "Orsetto sul fiume", "description": "Prendi la tavola dietro di te e attraversa il prossimo spazio. Cavalca i pali galleggianti e i ponti oscillanti in 100 puzzle."}
     }
   },
   {
@@ -6792,7 +8298,13 @@ window.GAME_LIST = [
       fr: { title: "Peintre à ressort", description: "Guide le robot entre engrenages et portails dans 120 défis. Peux-tu tracer trois dessins avec un seul programme ?" },
       de: { title: "Aufziehmaler", description: "Lenke den Roboter in 120 Rätseln durch Zahnräder und Portale. Schaffst du drei Bilder mit einem Programm?" },
       es: { title: "Pintor de cuerda", description: "Guía al robot entre engranajes y portales en 120 retos. ¿Puedes hacer tres dibujos con un solo programa?" },
-      "pt-BR": { title: "Pintor de corda", description: "Guie o robô por engrenagens e portais em 120 desafios. Consegue fazer três desenhos com um só programa?" }
+      "pt-BR": { title: "Pintor de corda", description: "Guie o robô por engrenagens e portais em 120 desafios. Consegue fazer três desenhos com um só programa?" },
+      "vi": {"title": "Họa sĩ dây cót", "description": "Đưa robot qua các bánh răng và cổng trong 120 câu đố. Một chương trình có thể vẽ ba bức ảnh cùng lúc không?"},
+      "tr": {"title": "Kurmalı ressam", "description": "120 puzzle'da döner robotu dişliler ve portallar üzerinden yönlendirin. Bir program aynı anda üç resim çizebilir mi?"},
+      "id": {"title": "Pelukis Pegas", "description": "Panduan wind-up robot melalui roda gigi dan portal di 120 teka-teki. Bisakah satu program menggambar tiga gambar sekaligus?"},
+      "zh-TW": {"title": "發條小畫家", "description": "給發條機器人排指令，巧用齒輪和傳送門闖過 120 關。試試用一套指令同時畫出三幅畫。"},
+      "ru": {"title": "Заводной художник", "description": "Руководство подъема робота через колеса и порталы в 120 головоломок. Может ли одна программа рисовать три картинки одновременно?"},
+      "it": {"title": "Pittore a molla", "description": "Guida un robot a caricamento automatico attraverso ingranaggi e portali in 120 rompicapi. Un programma può disegnare tre immagini contemporaneamente?"}
     }
   },
   {
@@ -6813,7 +8325,13 @@ window.GAME_LIST = [
       fr: { title: "Cap au sud", description: "Relayez-vous en tête, planez et choisissez vos escales. Guidez les oies et leur petit jusqu’au lac pour l’hiver." },
       de: { title: "Zug nach Süden", description: "Wechsle die Spitze, nutze Aufwinde und wähle Rastplätze. Bring das Küken und den ganzen Schwarm sicher zum Wintersee." },
       es: { title: "Rumbo al sur", description: "Alterna el liderazgo, aprovecha el viento y elige dónde descansar. Guía al pequeño y a toda la bandada hacia el sur." },
-      "pt-BR": { title: "Rumo ao sul", description: "Alterne a liderança, aproveite o vento e escolha onde descansar. Leve o filhote e todo o bando em segurança até o sul." }
+      "pt-BR": { title: "Rumo ao sul", description: "Alterne a liderança, aproveite o vento e escolha onde descansar. Leve o filhote e todo o bando em segurança até o sul." },
+      "vi": {"title": "Chim bay về nam", "description": "Đổi chỗ dẫn đầu, cưỡi gió và chọn một nơi để nghỉ ngơi. Đưa con gà con và cả đàn an toàn về phía nam."},
+      "tr": {"title": "Güneye göç", "description": "Öncülüğü değiştir, rüzgara bin ve dinlenmek için bir yer seç. Yavru kazık ve bütün sürüsünü güvenle güneye götür."},
+      "id": {"title": "Migrasi ke Selatan", "description": "Pertukaran kepemimpinan, mengendarai angin dan memilih tempat untuk beristirahat. Bawa anak ayam dan seluruh kawanan dengan aman ke selatan."},
+      "zh-TW": {"title": "候鳥南飛", "description": "輪換領飛，借氣流穿過風雨。沿途選好棲地，護送小雁一起飛到越冬地。"},
+      "ru": {"title": "Перелёт на юг", "description": "Торгуйте с ними, езжайте на ветру и выбирайте место для отдыха. Приведите гусеницы и всю стаю в безопасность на юг."},
+      "it": {"title": "In volo verso sud", "description": "Scambia il comando, cavalca il vento e scegli un posto dove riposare. Portate l'agnello e tutto il gregge in salvo a sud."}
     }
   },
   {
@@ -6834,7 +8352,13 @@ window.GAME_LIST = [
       fr: { title: "Le petit triage", description: "Attelez les wagons et garez-les dans le bon ordre au drapeau. 72 défis et une mission par jour." },
       de: { title: "Kleiner Rangierhof", description: "Rangiere die Wagen über freie Gleise in der richtigen Reihenfolge zur Fahne. 72 Rätsel und eine Tagesaufgabe." },
       es: { title: "Patio de trenes", description: "Engancha vagones, cambia el orden en las vías libres y llévalos hasta la bandera. 72 retos y un desafío diario." },
-      "pt-BR": { title: "Pátio de trens", description: "Engate vagões, use as linhas livres para mudar a ordem e leve-os até a bandeira. 72 fases e um desafio diário." }
+      "pt-BR": { title: "Pátio de trens", description: "Engate vagões, use as linhas livres para mudar a ordem e leve-os até a bandeira. 72 fases e um desafio diário." },
+      "vi": {"title": "Ga điều phối tàu", "description": "Lùi lại để thu thập xe ngựa, sử dụng đường ray dự phòng để phân loại chúng và giao mỗi đơn hàng cho cờ của nó. Thử 72 câu đố và chạy mỗi ngày."},
+      "tr": {"title": "Tren istasyonu", "description": "Vagonları toplamak için geri çekil, onları ayırmak için yedek rayları kullan ve her emri bayrağına teslim et. 72 puzzle ve günlük bir koşu dene."},
+      "id": {"title": "Stasiun Langsir", "description": "Back up untuk mengumpulkan kereta, gunakan rel cadangan untuk memisahkan mereka dan mengirimkan setiap pesanan ke benderanya. Coba 72 teka-teki dan lari sehari-hari."},
+      "zh-TW": {"title": "小小編組站", "description": "倒車掛上彩色車廂，借空軌調換順序。把列車送到旗子下，挑戰 72 關和每日調車單。"},
+      "ru": {"title": "Сортировочная станция", "description": "Задняя часть, чтобы собрать вагоны, использовать запасные треки, чтобы сортировать их и доставить каждый заказ к своему флагу. Попробуйте 72 головоломки и ежедневный запуск."},
+      "it": {"title": "Scalo ferroviario", "description": "Fai marcia indietro per raccogliere i carri, usa i binari di scorta per ordinarli e consegnare ogni ordine alla sua bandiera. Prova 72 puzzle e una corsa giornaliera."}
     }
   },
   {
@@ -6855,7 +8379,13 @@ window.GAME_LIST = [
       fr: { title: "Héros à six faces", description: "Anticipez le coup adverse, gardez vos dés et relancez les autres. Changez leurs faces pour gagner neuf combats." },
       de: { title: "Würfelheld", description: "Lies den nächsten Zug des Gegners und würfle gezielt nach. Tausche Würfelseiten aus und meistere neun Kämpfe." },
       es: { title: "Héroe de seis caras", description: "Anticipa al rival, guarda dados y vuelve a tirar el resto. Cambia sus caras para superar nueve combates." },
-      "pt-BR": { title: "Herói de seis faces", description: "Preveja o golpe inimigo, guarde dados e role os demais. Troque as faces para vencer nove batalhas." }
+      "pt-BR": { title: "Herói de seis faces", description: "Preveja o golpe inimigo, guarde dados e role os demais. Troque as faces para vencer nove batalhas." },
+      "vi": {"title": "Dũng sĩ sáu mặt", "description": "Đọc kẻ thù của anh, giữ con số và ném lại phần còn lại. Đặt những gương mặt mới giữa các trận chiến trong một cuộc thám hiểm 9 điểm."},
+      "tr": {"title": "Altı yüzlü kahraman", "description": "Düşmanınızı okuyun, zarları tutun ve geri kalanını tekrar atınız. Dokuz duraktan oluşan bir keşif gezisinde savaşlar arasında yeni yüzler yerleştir."},
+      "id": {"title": "Pahlawan Enam Sisi", "description": "Baca musuhmu, pegang dadu dan gosok lagi sisanya. Memasukkan wajah baru antara pertempuran dalam ekspedisi sembilan-stop."},
+      "zh-TW": {"title": "六面勇者", "description": "看穿怪物的下一招，留下好骰，重擲其餘。戰後親手換上新骰面，挑戰九站遠征。"},
+      "ru": {"title": "Герой с шестью гранями", "description": "Читайте врага, держите кости и перебросьте остальные. Внедряйте новые лица между битвами в экспедиции из девяти остановок."},
+      "it": {"title": "Eroe a sei facce", "description": "Leggi il tuo nemico, tenere i dadi e rilanciare il resto. Inserisci nuovi volti tra le battaglie in una spedizione di nove fermate."}
     }
   },
   {
@@ -6876,7 +8406,13 @@ window.GAME_LIST = [
       fr: { title: "Pistes de neige", description: "Comparez les traces et les témoignages pour retrouver l’ordre de départ. 72 enquêtes et une piste quotidienne." },
       de: { title: "Schneespuren", description: "Lies die Spuren im Schnee und bestimme die Startfolge der Tiere. 72 Fälle und eine tägliche Spur." },
       es: { title: "Huellas de nieve", description: "Combina huellas y testimonios para deducir el orden de salida. Resuelve 72 casos y un reto diario." },
-      "pt-BR": { title: "Rastros na neve", description: "Descubra a ordem de partida pelas pegadas e pelos relatos. Resolva 72 casos e um desafio diário." }
+      "pt-BR": { title: "Rastros na neve", description: "Descubra a ordem de partida pelas pegadas e pelos relatos. Resolva 72 casos e um desafio diário." },
+      "vi": {"title": "Dấu chân trên tuyết", "description": "Nghiên cứu dấu vết trùng lặp và bằng chứng để suy ra ai đã đi trước. Giải quyết 72 vụ án và một đường dây hàng ngày."},
+      "tr": {"title": "Karda izler", "description": "İlk kimin gittiğini anlamak için örtüşen izleri ve şahit ipuçlarını incele. 72 davayı çöz ve günlük bir iz bul."},
+      "id": {"title": "Jejak di Salju", "description": "Pelajari jejak tumpang tindih dan petunjuk saksi untuk menyimpulkan siapa yang pergi pertama. Selesai 72 kasus dan jejak sehari-hari."},
+      "zh-TW": {"title": "雪地尋蹤", "description": "雪地裡誰先出發？翻看交疊的腳印和目擊記錄，排出小動物的出發順序。挑戰 72 案與每日足跡。"},
+      "ru": {"title": "Следы на снегу", "description": "Изучите перекрывающиеся следы и свидетельские улики, чтобы выяснить, кто покинул первым. Разрешите 72 дела и ежедневный след."},
+      "it": {"title": "Tracce sulla neve", "description": "Studia le tracce sovrapposte e gli indizi dei testimoni per dedurre chi è partito per primo. Risolvi 72 casi e un percorso giornaliero."}
     }
   },
   {
@@ -6897,7 +8433,13 @@ window.GAME_LIST = [
       fr: { title: "Baseball de quartier", description: "Frappez quand les cercles se rejoignent. Affrontez six lanceurs et visez le circuit ou une base de plus." },
       de: { title: "Hofbaseball", description: "Schlag zu, wenn die Ringe sich decken. Spiele gegen sechs Werfer und versuche einen Homerun oder eine weitere Base." },
       es: { title: "Béisbol de barrio", description: "Batea al coincidir los aros. Enfréntate a seis lanzadores y busca el jonrón o arriesga una base más." },
-      "pt-BR": { title: "Beisebol de rua", description: "Rebata quando os anéis se juntarem. Enfrente seis arremessadores e tente um home run ou arrisque uma base extra." }
+      "pt-BR": { title: "Beisebol de rua", description: "Rebata quando os anéis se juntarem. Enfrente seis arremessadores e tente um home run ou arrisque uma base extra." },
+      "vi": {"title": "Bóng chày đầu ngõ", "description": "Đóng lại khi vòng tròn gặp nhau. Đối mặt với sáu tay đấm, dọn dẹp hàng rào hoặc mạo hiểm thêm một điểm để ghi bàn."},
+      "tr": {"title": "Sokak beyzbolu", "description": "Yüzükler bir araya geldiğinde sallanır. Altı atıcıyla karşılaş, çitleri temizle ya da skor için ekstra bir baz riskini al."},
+      "id": {"title": "Bisbol Gang", "description": "Bergoyang saat cincin bertemu. Berhadapan dengan enam pemain, bersihkan pagar atau risiko base tambahan untuk mencetak gol."},
+      "zh-TW": {"title": "巷口棒球社", "description": "圈合攏時揮棒，放過壞球。挑戰六位投手，衝全壘打，或靠安打和搶壘得分。"},
+      "ru": {"title": "Бейсбол во дворе", "description": "Скаттер, как кольца встречаются. Стойте перед шестью питчерами, очищайте забор или рискуйте дополнительной базой, чтобы забить."},
+      "it": {"title": "Baseball nel vicolo", "description": "Oscillare come gli anelli si incontrano. Affronta sei lanciatori, elimina la recinzione o rischia una base in più per segnare."}
     }
   },
   {
@@ -6918,7 +8460,13 @@ window.GAME_LIST = [
       fr: { title: "Duel de toupies", description: "Lancez votre toupie, jouez avec les pentes et foncez juste avant le choc. Battez huit rivaux pour la coupe." },
       de: { title: "Kreiselduell", description: "Starte mit einem Wisch, nutze das Gefälle und sprinte kurz vor dem Treffer. Besiege acht Gegner für den Pokal." },
       es: { title: "Duelo de peonzas", description: "Desliza para lanzar, aprovecha las pendientes y embiste justo antes del choque. Vence a ocho rivales y gana la copa." },
-      "pt-BR": { title: "Duelo de piões", description: "Deslize para lançar, use as rampas e avance antes da colisão. Derrote oito rivais e conquiste a copa." }
+      "pt-BR": { title: "Duelo de piões", description: "Deslize para lançar, use as rampas e avance antes da colisão. Derrote oito rivais e conquiste a copa." },
+      "vi": {"title": "Thi đấu con quay", "description": "Nhấn để phóng, đi trên sườn dốc và chạy ngay trước khi va chạm. Vượt qua tám đối thủ để giành cúp."},
+      "tr": {"title": "Topaç turnuvası", "description": "Başlatmak için kaydır, yamaçlara bin ve çarpışmadan hemen önce hızla ilerle. Kupayı kazanmak için sekiz rakipten daha hızlı dön."},
+      "id": {"title": "Turnamen Gasing", "description": "Swipe untuk meluncurkan, naik bukit dan dash tepat sebelum tabrakan. Outspin delapan pesaing untuk memenangkan piala."},
+      "zh-TW": {"title": "陀螺大賽", "description": "划動發射陀螺，借斜坡迴旋，在碰撞前衝刺迎擊。挑戰八位對手，奪下獎盃。"},
+      "ru": {"title": "Битва волчков", "description": "Запусти волчок одним движением, используй склоны и ускоряйся перед столкновением. Победи восемь соперников и забери кубок."},
+      "it": {"title": "Gara di trottole", "description": "Scorri per lanciare, guidare le piste e dash appena prima dell'impatto. Outspin otto rivali per vincere la coppa."}
     }
   },
   {
@@ -6939,7 +8487,13 @@ window.GAME_LIST = [
       fr: { title: "Atelier tie-dye", description: "Pliez, nouez et teignez le tissu. Reproduisez 36 modèles ou créez votre propre foulard." },
       de: { title: "Batikwerkstatt", description: "Falte, binde und färbe den Stoff. Probiere 36 Muster aus oder gestalte dein eigenes Tuch." },
       es: { title: "Taller de teñido", description: "Dobla, ata y tiñe la tela. Reproduce 36 modelos o diseña tu propio pañuelo." },
-      "pt-BR": { title: "Ateliê de tingir", description: "Dobre, amarre e tinja o tecido. Reproduza 36 modelos ou crie seu próprio lenço." }
+      "pt-BR": { title: "Ateliê de tingir", description: "Dobre, amarre e tinja o tecido. Reproduza 36 modelos ou crie seu próprio lenço." },
+      "vi": {"title": "Sân nhuộm vải", "description": "Xếp, buộc và nhuộm một mảnh vải vuông. Mở 36 mẫu hoặc tự làm một chiếc khăn choàng."},
+      "tr": {"title": "Batik avlusu", "description": "Bir kare kumaş katla, bağla ve boya. 36 deseni aç ya da kendi eşarbını yap."},
+      "id": {"title": "Halaman Celup Ikat", "description": "Lipat, ikat dan cetak kain persegi. Buka 36 pola atau buatkan sendiri."},
+      "zh-TW": {"title": "扎染小院", "description": "摺好布，紮上繩，滴幾滴染料。解開看花紋，臨摹 36 張樣稿，或自由創作自己的方巾。"},
+      "ru": {"title": "Мастерская батика", "description": "Сложите, связайте и покрасьте квадрат ткани. Разверните 36 рисунков или сделайте шарф самостоятельно."},
+      "it": {"title": "Cortile dei colori", "description": "Piegare, legare e tingere un quadrato di stoffa. Svolgi 36 modelli o crea una sciarpa da solo."}
     }
   },
   {
@@ -6960,7 +8514,13 @@ window.GAME_LIST = [
       fr: { title: "Bonsaï au fil des saisons", description: "Taillez, ligaturez et guidez les pousses vers la lumière. Revivez la croissance de votre bonsaï au fil des saisons." },
       de: { title: "Vier Jahreszeiten", description: "Beschneide und forme deinen Bonsai. Lenke die Triebe zum Licht und erlebe sein Wachstum im Zeitraffer." },
       es: { title: "Bonsái en cuatro estaciones", description: "Poda y dobla las ramas, guía los brotes hacia la luz y revive el crecimiento de tu bonsái estación tras estación." },
-      "pt-BR": { title: "Bonsai das estações", description: "Pode, curve os galhos e guie os brotos em direção à luz. Reveja seu bonsai crescer ao longo das estações." }
+      "pt-BR": { title: "Bonsai das estações", description: "Pode, curve os galhos e guie os brotos em direção à luz. Reveja seu bonsai crescer ao longo das estações." },
+      "vi": {"title": "Một cây bốn mùa", "description": "Cắt tỉa, dây và dẫn những chồi mới tới ánh sáng. Trồng cây bonsai qua các mùa và chơi lại mỗi lượt."},
+      "tr": {"title": "Bir ağaç dört mevsim", "description": "Yeni yaprakları ışığa doğru kesin, telleyin ve yönlendirin. Mevsimler boyunca bir bonsai yetiştirir ve her tur tekrar oynar."},
+      "id": {"title": "Satu Pohon Empat Musim", "description": "Potong, kabel dan panduan baru menumbuhkan ke arah cahaya. Tumbuhkan bonsai melalui musim dan bermain ulang setiap putaran."},
+      "zh-TW": {"title": "一樹四季", "description": "剪一枝，牽一彎，讓新芽追著光長。養出自己的四季盆景，回放它從幼苗長成的每一步。"},
+      "ru": {"title": "Дерево и времена года", "description": "Обрезать, провести провод и направить новые побеги к свету. Растут бонсай через сезоны и переиграть каждый ход."},
+      "it": {"title": "Un albero, quattro stagioni", "description": "Potare, filo e guidare nuovi germogli verso la luce. Fai crescere un bonsai attraverso le stagioni e rigioca ogni turno."}
     }
   },
 {
@@ -6981,7 +8541,13 @@ window.GAME_LIST = [
       fr: { title: "Jetons du hamster", description: "Faites tomber les jouets avec vos jetons. Les graines offrent des pièces bonus." },
       de: { title: "Hamsterkirmes", description: "Schiebe Münzen und Stofftiere über die Kante. Kerne bringen zusätzliche Münzen." },
       es: { title: "Fichas del hámster", description: "Empuja los juguetes con tus fichas. Las semillas sueltan monedas extra." },
-      "pt-BR": { title: "Fichas do hamster", description: "Empurre brinquedos com suas fichas. As sementes liberam moedas extras." }
+      "pt-BR": { title: "Fichas do hamster", description: "Empurre brinquedos com suas fichas. As sementes liberam moedas extras." },
+      "vi": {"title": "Máy đẩy xu hamster", "description": "Bỏ đồng xu chân và đẩy đồ chơi qua bờ. Thịt lợn sẽ cho tiền thưởng."},
+      "tr": {"title": "Hamsterin jetonları", "description": "Pençe paraları bırak ve oyuncakları kenarlardan yukarıya it. Tohumlar bonus paralar salıyor."},
+      "id": {"title": "Mesin Koin Hamster", "description": "Drop koin kaki dan mendorong mainan di atas tepi. Benih melepaskan koin bonus."},
+      "zh-TW": {"title": "倉鼠推幣機", "description": "投下爪印幣，推倒一排金幣和玩偶。瓜子掉下來，還有兩枚驚喜！"},
+      "ru": {"title": "Монетки хомяка", "description": "Падение лапы монет и толк игрушки через край. Семена дают бонусные монеты."},
+      "it": {"title": "Monete del criceto", "description": "Lascia cadere le monete delle zampe e spingi i giocattoli oltre il bordo. I semi scatenano monete bonus."}
     }
   },
   {
@@ -7002,7 +8568,13 @@ window.GAME_LIST = [
       fr: { title: "Bain de capybaras", description: "Plouf ! Portez les oranges sur la tête des capybaras au gré des vagues." },
       de: { title: "Capybara-Bad", description: "Lass Orangen mit kleinen Wellen auf den Köpfen der Capybaras landen." },
       es: { title: "Baño de capibaras", description: "Crea olas y lleva las naranjas hasta las cabezas de los capibaras." },
-      "pt-BR": { title: "Banho de capivaras", description: "Faça ondas para levar laranjas até as cabeças das capivaras." }
+      "pt-BR": { title: "Banho de capivaras", description: "Faça ondas para levar laranjas até as cabeças das capivaras." },
+      "vi": {"title": "Nhà tắm capybara", "description": "Đổ nước vào bồn tắm và để những làn sóng mang trái cây đến cho những con cá sấu hạnh phúc."},
+      "tr": {"title": "Kapibara banyosu", "description": "Banyoya sıçra ve dalgaların meyveleri mutlu kapybaralara taşımasına izin ver."},
+      "id": {"title": "Pemandian Kapibara", "description": "Menyiram ke dalam bak mandi dan biarkan gelombang membawa buah ke capybaras bahagia."},
+      "zh-TW": {"title": "水豚泡澡堂", "description": "噗通，水豚入浴！用層層水波把橘子送上小腦袋。"},
+      "ru": {"title": "Капибара в ванне", "description": "Впрыскивайте в ванну и пусть волны несут фрукты на счастливых капибар."},
+      "it": {"title": "Bagno di capibara", "description": "Spruzzare nella vasca e lasciare che le onde portino frutta sui felici capibaras."}
     }
   },
   {
@@ -7023,7 +8595,13 @@ window.GAME_LIST = [
       fr: { title: "Chat à sushis", description: "Rebondissez entre les sushis et tombez sur l’assiette pour doubler vos points." },
       de: { title: "Sushi-Kätzchen", description: "Hüpfe durch die Sushi-Kreisel und lande für doppelte Punkte auf dem Teller." },
       es: { title: "Gatito de sushi", description: "Rebota entre bandejas de sushi y cae en el plato móvil para puntuar doble." },
-      "pt-BR": { title: "Gatinho do sushi", description: "Pule entre bandejas de sushi e caia no prato móvel para ganhar pontos em dobro." }
+      "pt-BR": { title: "Gatinho do sushi", description: "Pule entre bandejas de sushi e caia no prato móvel para ganhar pontos em dobro." },
+      "vi": {"title": "Mèo mập ăn sushi", "description": "Nổi qua các khay sushi quay và hạ cánh trên đĩa di chuyển cho điểm đôi."},
+      "tr": {"title": "Suşici tombul kedi", "description": "Dönen suşi tabakları arasından sıçra ve çift puan için hareketli plakaya in."},
+      "id": {"title": "Kucing Gemuk dan Sushi", "description": "Lompat melalui sushi tray berputar dan mendarat di piring bergerak untuk poin ganda."},
+      "zh-TW": {"title": "壽司胖胖貓", "description": "讓小花貓在壽司轉盤間彈跳，越吃越圓。落進餐盤得雙倍分！"},
+      "ru": {"title": "Пухлый кот и суши", "description": "Отскок через вращающихся суши лотки и земли на движущейся плите для двойных очков."},
+      "it": {"title": "Gattone e sushi", "description": "Rimbalza attraverso i vassoi di sushi rotanti e atterrare sul piatto mobile per punti doppi."}
     }
   },
   {
@@ -7044,7 +8622,13 @@ window.GAME_LIST = [
       fr: { title: "Boule de poils", description: "Emportez boutons, pelotes et canapé, puis foncez en ville miniature !" },
       de: { title: "Fusselrolle", description: "Rolle Knöpfe, Wolle und das Sofa auf. Dann geht’s in die Spielstadt!" },
       es: { title: "Bola de pelo", description: "Recoge botones, ovillos y hasta el sofá. ¡Rueda hacia la ciudad de juguete!" },
-      "pt-BR": { title: "Bola de pelo", description: "Junte botões, novelos e até o sofá. Depois, role pela cidade de brinquedo!" }
+      "pt-BR": { title: "Bola de pelo", description: "Junte botões, novelos e até o sofá. Depois, role pela cidade de brinquedo!" },
+      "vi": {"title": "Cuộn lông mèo", "description": "Gấp lại nút, sợi tơ và cả chiếc ghế sofa. Vậy thì đánh vào Toy Town!"},
+      "tr": {"title": "Yuvarlanan tüyler", "description": "Düğmeleri, ipliği ve bütün bir kanapeyi topla. O zaman Oyuncak Şehri'ne git!"},
+      "id": {"title": "Bola Bulu Kucing", "description": "Gulung tombol, benang dan seluruh sofa. Lalu ambillah Toy Town!"},
+      "zh-TW": {"title": "貓毛滾滾", "description": "從一顆紐扣滾起，粘上毛線和靠墊。捲走沙發，滾進玩具街！"},
+      "ru": {"title": "Кошачий пух", "description": "Начни с маленькой пуговицы. Подбирай клубки пряжи и подушки, закати в ком целый диван и катись на улицу игрушек!"},
+      "it": {"title": "Gomitoli di pelo", "description": "Arrotolare bottoni, filati e un intero divano. Allora affronta Toy Town!"}
     }
   },
   {
@@ -7065,7 +8649,13 @@ window.GAME_LIST = [
       fr: { title: "Pluie de pop-corn", description: "Visez un groupe de grains et touchez le beurre pour prolonger la réaction." },
       de: { title: "Popcorn-Topf", description: "Erhitze viele Körner auf einmal. Triff die Butter für eine längere Kette." },
       es: { title: "Fiesta de palomitas", description: "Calienta un grupo de granos y apunta a la mantequilla para alargar la cadena." },
-      "pt-BR": { title: "Festa da pipoca", description: "Aqueça vários grãos e acerte a manteiga para estourar ainda mais pipoca." }
+      "pt-BR": { title: "Festa da pipoca", description: "Aqueça vários grãos e acerte a manteiga para estourar ainda mais pipoca." },
+      "vi": {"title": "Nổ bỏng ngô", "description": "Nhiệt một đống và nhìn nó nổ. Đánh bơ để kích hoạt một chuỗi lớn hơn."},
+      "tr": {"title": "Mısırlar patlıyor", "description": "Bir kümeyi ısıtın ve patlamasını izleyin. Daha büyük bir zincir oluşturmak için tereyağını vur."},
+      "id": {"title": "Letupkan Berondong", "description": "Panaskan cluster dan lihat itu meledak. Hit mentega untuk memulai rantai yang lebih besar."},
+      "zh-TW": {"title": "爆米花開鍋", "description": "找準玉米最密的地方，噼裡啪啦連爆一鍋。瞄準黃油還有驚喜！"},
+      "ru": {"title": "Попкорн готов", "description": "Нагрейте кластер и посмотрите, как он лопнет. Хит масло, чтобы начать более крупную цепь."},
+      "it": {"title": "Scoppia il popcorn", "description": "Riscalda un cluster e guardalo scoppiare. Colpisci il burro per creare una catena più grande."}
     }
   },
   {
@@ -7086,7 +8676,13 @@ window.GAME_LIST = [
       fr: { title: "Chats du canapé", description: "Lâchez vos chats. Trois chats identiques se blottissent pour en former un plus gros !" },
       de: { title: "Sofakatzen", description: "Lass Katzen fallen. Drei gleiche kuscheln sich zu einer dickeren zusammen!" },
       es: { title: "Gatos de sofá", description: "Suelta los gatos. ¡Tres iguales se acurrucan en un gato más gordito!" },
-      "pt-BR": { title: "Gatos no sofá", description: "Solte os gatos. Três iguais se juntam e viram um gatão!" }
+      "pt-BR": { title: "Gatos no sofá", description: "Solte os gatos. Três iguais se juntam e viram um gatão!" },
+      "vi": {"title": "Mèo chen ghế", "description": "Đưa mèo lên gối. Ba người cùng ôm nhau trong một quả bóng khổng lồ!"},
+      "tr": {"title": "Kanepede kediler", "description": "Kediler yastıkların üzerine at. Üç tane aynı şey bir dev tüy topu içinde!"},
+      "id": {"title": "Kucing Berebut Sofa", "description": "Drop kucing pada bantal. Tiga sama-sama bersandar ke dalam satu bola bulu raksasa!"},
+      "zh-TW": {"title": "胖貓擠沙發", "description": "鬆手放貓，三隻同款擠成一隻胖貓。誰能獨佔整張沙發？"},
+      "ru": {"title": "Коты на диване", "description": "Бросьте кошек на подушки. Три одинаково прижаться в один гигантский пуховик!"},
+      "it": {"title": "Gatti sul divano", "description": "Lascia cadere i gatti sui cuscini. Tre uguali si avvolgono in una gigantesca palla di peluche!"}
     }
   },
   {
@@ -7107,7 +8703,13 @@ window.GAME_LIST = [
       fr: { title: "Une goutte de plus", description: "Faites déborder les gouttes dans quatre directions pour fleurir tout l’étang." },
       de: { title: "Noch ein Tropfen", description: "Fülle Tropfen auf. Spritzer in vier Richtungen bringen den Teich zum Blühen." },
       es: { title: "Una gota más", description: "Llena las gotas y salpica en cuatro direcciones para llenar el estanque de flores." },
-      "pt-BR": { title: "Mais uma gota", description: "Encha as gotas e espalhe respingos em quatro direções para florir a lagoa." }
+      "pt-BR": { title: "Mais uma gota", description: "Encha as gotas e espalhe respingos em quatro direções para florir a lagoa." },
+      "vi": {"title": "Thêm một giọt", "description": "Đổ sương lên. Những giọt nước đổ xuống bốn hướng để tạo ra một hồ hoa hồng."},
+      "tr": {"title": "Son damla", "description": "Buzluktan su al. Dört yönde yarışan sıçramalar bir liana göletini çiçeklendiriyor."},
+      "id": {"title": "Setetes Lagi", "description": "Tambahkan debu. Splashes balapan di empat arah untuk berbunga kolam lili."},
+      "zh-TW": {"title": "一滴就滿", "description": "點滿水珠，水花向四方跳開。讓一整池荷花接連綻放！"},
+      "ru": {"title": "Ещё капля", "description": "Добавь росы. Брызги гонятся в четырех направлениях, чтобы расцвести пруд лилий."},
+      "it": {"title": "Ancora una goccia", "description": "Riempi la rugiada. Spruzzi corrono in quattro direzioni per fiorire uno stagno di gigli."}
     }
   },
   {
@@ -7128,7 +8730,13 @@ window.GAME_LIST = [
       fr: { title: "Jusqu’au centre", description: "Suivez les fissures vers des filons, des ruines et des animaux endormis." },
       de: { title: "Zum Erdkern", description: "Folge Rissen zu Erzadern, Ruinen und kleinen schlafenden Tieren." },
       es: { title: "Hasta el núcleo", description: "Sigue las grietas hasta vetas, ruinas y animales dormidos." },
-      "pt-BR": { title: "Até o núcleo", description: "Siga as rachaduras até veios, ruínas e bichinhos dormindo." }
+      "pt-BR": { title: "Até o núcleo", description: "Siga as rachaduras até veios, ruínas e bichinhos dormindo." },
+      "vi": {"title": "Đào tới tâm Trái Đất", "description": "Theo những vết nứt đến các mạch máu, những tàn tích chôn vùi và những sinh vật nhỏ bé ngủ trong đất."},
+      "tr": {"title": "Dünyanın merkezine", "description": "Çukurları takip ederek damarlara, gömülü kalıntılara ve toprakta uykuda olan küçük yaratıklara ulaş."},
+      "id": {"title": "Gali ke Inti Bumi", "description": "Ikuti retakan ke vena, reruntuhan terkubur dan makhluk kecil tidur di tanah."},
+      "zh-TW": {"title": "挖到地心去", "description": "順著裂紋挖礦，炸開遺蹟，別吵醒泥土裡打盹的小傢伙。"},
+      "ru": {"title": "К центру Земли", "description": "Следуйте за трещинами в жилах, захороненными руинами и крошечными существами, спящими в почве."},
+      "it": {"title": "Al centro della Terra", "description": "Segui le crepe fino alle vene, alle rovine sepolte e alle piccole creature che dormono nel terreno."}
     }
   },
   {
@@ -7149,7 +8757,13 @@ window.GAME_LIST = [
       fr: { title: "Folie fongique", description: "Plantez un champignon et croisez les couleurs pour découvrir des espèces rares." },
       de: { title: "Pilzwald", description: "Pflanze Pilze und kreuze Farben, um seltene Arten zu entdecken." },
       es: { title: "Bosque de setas", description: "Planta setas y cruza esporas de colores para descubrir especies raras." },
-      "pt-BR": { title: "Bosque de cogumelos", description: "Plante cogumelos e cruze as cores para descobrir espécies raras." }
+      "pt-BR": { title: "Bosque de cogumelos", description: "Plante cogumelos e cruze as cores para descobrir espécies raras." },
+      "vi": {"title": "Nấm mọc như điên", "description": "Trồng một cây nấm và nhìn những bào tử bay. Cross màu để khám phá các loài hiếm."},
+      "tr": {"title": "Çılgın mantarlar", "description": "Bir mantar ekil ve sporların uçmasını izle. Nadir türleri keşfetmek için renkleri çarpıştırın."},
+      "id": {"title": "Jamur Tumbuh Liar", "description": "Tanam jamur dan lihat spora terbang. Cross warna untuk menemukan spesies langka."},
+      "zh-TW": {"title": "蘑菇瘋長", "description": "點一下種蘑菇，看孢子飛舞。讓異色蘑菇相遇，收集奇妙新品種。"},
+      "ru": {"title": "Грибной бум", "description": "Посадите грибы и наблюдайте, как летают споры. Крест цветов, чтобы обнаружить редкие виды."},
+      "it": {"title": "Funghi scatenati", "description": "Pianta un fungo e guarda le spore volare. Incrocia i colori per scoprire specie rare."}
     }
   },
   {
@@ -7170,7 +8784,13 @@ window.GAME_LIST = [
       fr: { title: "Pain tout chaud", description: "Laissez les pâtons gonfler et fusionner. Sortez la fournée bien dorée !" },
       de: { title: "Frisch gebacken", description: "Lass Platz für den Teig zum Aufgehen und Verschmelzen. Hol alles goldbraun heraus!" },
       es: { title: "¡Pan al horno!", description: "Deja espacio para que las masas crezcan y se unan. ¡Saca una tanda dorada!" },
-      "pt-BR": { title: "Pão quentinho", description: "Deixe espaço para as massas crescerem e se juntarem. Tire uma fornada dourada!" }
+      "pt-BR": { title: "Pão quentinho", description: "Deixe espaço para as massas crescerem e se juntarem. Tire uma fornada dourada!" },
+      "vi": {"title": "Bánh mì ra lò", "description": "Để khoảng trống cho bột nở và hòa tan. Cùng nhau đánh dẹp một đám vàng!"},
+      "tr": {"title": "Fırından çıktı", "description": "Hamurun yükselip birleşmesi için yer bırak. Birlikte altın çıkaralım!"},
+      "id": {"title": "Roti Matang", "description": "Biarkan adonan naik dan bergabung. Keluarkan emas bersama-sama!"},
+      "zh-TW": {"title": "麵包出爐啦", "description": "烤盤裡留點空位，等麵糰擠成大面包。趁金黃一起出爐！"},
+      "ru": {"title": "Хлеб из печи", "description": "Оставить место для теста подняться и сливаться. Вытащить золотую партию вместе!"},
+      "it": {"title": "Pane appena sfornato", "description": "Lasciare spazio per l'impasto a lievitare e fondere. Prendere un lotto d'oro insieme!"}
     }
   },
   {
@@ -7190,7 +8810,13 @@ window.GAME_LIST = [
       fr: { title: "Bonne nuit, minous", description: "Tire la couette sur les ventres et les pattes. Endors huit chatons dans le même lit et collectionne leurs photos." },
       de: { title: "Katzen zudecken", description: "Zieh die Decke über Bäuche und Pfoten. Bring acht Kätzchen in einem Bett zum Schlafen und sammle ihre Fotos." },
       es: { title: "Arropa a los gatos", description: "Tira de la manta para tapar barrigas y patitas. Duerme a ocho gatitos en una cama y colecciona sus fotos." },
-      "pt-BR": { title: "Cubra os gatinhos", description: "Puxe a coberta para aquecer barrigas e patinhas. Faça oito gatinhos dormirem na mesma cama e colecione as fotos." }
+      "pt-BR": { title: "Cubra os gatinhos", description: "Puxe a coberta para aquecer barrigas e patinhas. Faça oito gatinhos dormirem na mesma cama e colecione as fotos." },
+      "vi": {"title": "Đắp chăn cho mèo", "description": "Kéo cái chăn lên trên bụng và chân nhỏ bé. Anh có thể nhốt tám con mèo con và thu thập những bức ảnh lúc ngủ của chúng không?"},
+      "tr": {"title": "Kediyi ört", "description": "Küçük karnını ve pençelerini örtün. Sekiz kedi yavrusunu alıp yatak fotoğraflarını toplayabiliyor musun?"},
+      "id": {"title": "Selimuti Kucing", "description": "Tarik selimut di atas perut dan kaki kecil. Bisakah kau memasukkan delapan kucing dan mengumpulkan foto waktu tidur mereka?"},
+      "zh-TW": {"title": "給貓蓋被子", "description": "拉起被角，蓋住肚皮和小爪子。試試哄睡一床八隻貓，收集它們的睡顏。"},
+      "ru": {"title": "Укрой котёнка", "description": "Положите одеяло на маленькие животики и лапки. Можете ли вы засунуть в восемь котят и собрать их фото перед сном?"},
+      "it": {"title": "Copri i gattini", "description": "Tirare la trapunta sopra piccole pance e zampe. Riesci a mettere otto gattini e a raccogliere le loro foto prima di andare a letto?"}
     }
   },
   {
@@ -7210,7 +8836,13 @@ window.GAME_LIST = [
       fr: { title: "Le tour de nappe", description: "Tire la nappe sans renverser les tasses ni le gâteau. Peux-tu faire tomber juste le pot de confiture sans réveiller le chat ?" },
       de: { title: "Tischtuchtrick", description: "Zieh das Tuch weg und rette Tassen und Torte. Fällt nur das Marmeladenglas, während die Katze weiterschläft?" },
       es: { title: "El truco del mantel", description: "Retira el mantel sin volcar las tazas ni el pastel. ¿Puedes tirar solo la mermelada sin despertar al gato?" },
-      "pt-BR": { title: "Truque da toalha", description: "Puxe a toalha sem derrubar as xícaras nem o bolo. Consegue derrubar só a geleia sem acordar o gato?" }
+      "pt-BR": { title: "Truque da toalha", description: "Puxe a toalha sem derrubar as xícaras nem o bolo. Consegue derrubar só a geleia sem acordar o gato?" },
+      "vi": {"title": "Kéo khăn trải bàn", "description": "Đập vải đi. Giữ cốc và bánh thẳng đứng, để mèo ngủ và chỉ quét cái lọ mứt thôi!"},
+      "tr": {"title": "Masa örtüsünü çek", "description": "Kağıdı kaldır. Bardakları ve kekleri dik tut, kedinin uyumasını bırak ve sadece reçel kavanozunu kaldır!"},
+      "id": {"title": "Tarik Taplak", "description": "Buang kain itu. Jaga cangkir dan kue tegak, biarkan kucing tidur dan hanya menyentuh jar jahe!"},
+      "zh-TW": {"title": "抽桌布大師", "description": "一把抽走桌布，穩住杯盤和三層蛋糕。別吵醒貓，試試只帶走果醬罐！"},
+      "ru": {"title": "Трюк со скатертью", "description": "Уберите тряпку. Держите чашки и торт вертикально, пусть кот спит и провести только джем банку!"},
+      "it": {"title": "Trucco della tovaglia", "description": "Sbattere via il panno. Mantenere le tazze e torta in posizione verticale, lasciare il gatto dormire e scorrere solo il barattolo di marmellata!"}
     }
   },
   {
@@ -7230,7 +8862,13 @@ window.GAME_LIST = [
       fr: { title: "Pattes en piste", description: "Dessine des pattes au petit monstre. Roule avec un cercle, grimpe avec un crochet et défie ton meilleur temps." },
       de: { title: "Kritzelbeine", description: "Zeichne dem Monster Beine. Rolle auf Kreisen, klettere mit Haken und schlag deinen eigenen Geist." },
       es: { title: "Patas a la carrera", description: "Dibuja patas para el monstruito. Rueda con círculos, trepa con ganchos y compite contra tu mejor carrera." },
-      "pt-BR": { title: "Pernas de rabisco", description: "Desenhe pernas para o monstrinho. Role com círculos, suba com ganchos e corra contra o fantasma do seu recorde." }
+      "pt-BR": { title: "Pernas de rabisco", description: "Desenhe pernas para o monstrinho. Role com círculos, suba com ganchos e corra contra o fantasma do seu recorde." },
+      "vi": {"title": "Vẽ chân chạy nhanh", "description": "Vẽ chân cho con quái vật nhỏ. Quay vòng, leo lên với móc và đua với bóng ma của cuộc đua tốt nhất của bạn."},
+      "tr": {"title": "Bacak çiz ve koş", "description": "Küçük bir canavar için bacaklar çiz. Döngüler üzerinde dön, kancalarla tırman ve en iyi koşumun hayaleti ile yarış."},
+      "id": {"title": "Gambar Kaki dan Lari", "description": "Gambar kaki untuk monster kecil. Roll pada loop, memanjat dengan kait dan balapan hantu dari lari terbaik Anda."},
+      "zh-TW": {"title": "畫腿快跑", "description": "給小怪獸畫雙腿！畫圈滾、畫鉤爬，隨時換腿跨溝，和自己的最佳影子賽跑。"},
+      "ru": {"title": "Нарисуй ноги и беги", "description": "Нарисуйте ноги для маленького монстра. Ролик на петлях, поднимается с крюками и гонки призрака вашего самого лучшего бег."},
+      "it": {"title": "Disegna le gambe e corri", "description": "Disegnare le gambe per un piccolo mostro. Rotolare sui loop, salire con ganci e correre il fantasma della tua corsa migliore."}
     }
   },
   {
@@ -7250,7 +8888,13 @@ window.GAME_LIST = [
       fr: { title: "Jeux de perspective", description: "Déplace la caméra et zoome pour que le chat croque le soleil. Trouve les 12 photos des six scènes." },
       de: { title: "Trickfotografie", description: "Bewege die Kamera und zoome, bis die Katze in die Sonne beißt. Entdecke zwölf Motive in sechs Szenen." },
       es: { title: "Fotos con truco", description: "Mueve la cámara y ajusta el zoom para que el gato muerda el sol. Descubre 12 fotos en seis escenas." },
-      "pt-BR": { title: "Fotos com truque", description: "Mova a câmera e ajuste o zoom para o gatinho morder o sol. Descubra 12 fotos em seis cenas." }
+      "pt-BR": { title: "Fotos com truque", description: "Mova a câmera e ajuste o zoom para o gatinho morder o sol. Descubra 12 fotos em seis cenas." },
+      "vi": {"title": "Ảnh đánh lừa mắt", "description": "Đưa máy quay và phóng to cho đến khi con mèo cắn mặt trời. Tìm 12 cảnh quay trong 6 cảnh."},
+      "tr": {"title": "Perspektif fotoğrafı", "description": "Kamerayı hareket ettirin ve bir kedi güneşi ısırıncaya kadar yakınlaştırın. Altı sahnede 12 atış bul."},
+      "id": {"title": "Foto Ilusi", "description": "Pindahkan kamera dan zoom sampai kucing menggigit matahari. Cari semua 12 tembakan di enam adegan."},
+      "zh-TW": {"title": "錯位攝影師", "description": "移動鏡頭、調整焦距，讓貓咪一口吞下太陽。在六個場景裡拍齊十二張創意照。"},
+      "ru": {"title": "Фотоиллюзии", "description": "Перемещение камеры и увеличение до котенка кусает солнце. Найти все 12 снимков в шести сценах."},
+      "it": {"title": "Foto in prospettiva", "description": "Spostare la fotocamera e zoom fino a quando un gattino morde il sole. Trova tutti i 12 scatti in sei scene."}
     }
   },
   {
@@ -7270,7 +8914,13 @@ window.GAME_LIST = [
       fr: { title: "Maille à maille", description: "Défais le pull et associe les pelotes de même couleur pour tricoter un panier au chaton." },
       de: { title: "Masche für Masche", description: "Zieh am Faden und sammle gleichfarbige Knäuel. Strick dem Kätzchen ein Körbchen." },
       es: { title: "Deshaz el jersey", description: "Tira de los hilos y junta ovillos del mismo color para tejer una cama para el gatito." },
-      "pt-BR": { title: "Desfaça o suéter", description: "Puxe os fios e junte novelos da mesma cor para tricotar uma caminha para o gatinho." }
+      "pt-BR": { title: "Desfaça o suéter", description: "Puxe os fios e junte novelos da mesma cor para tricotar uma caminha para o gatinho." },
+      "vi": {"title": "Tháo áo len", "description": "Kéo dây mềm và kết hợp màu sắc sợi để đan một chiếc giường ấm áp cho một con mèo con."},
+      "tr": {"title": "Kazağı sök", "description": "Gevşek ipleri çek ve tüy rengini eşleştir tabby kedi için rahat bir yatak örmek için."},
+      "id": {"title": "Urai Sweter", "description": "Tarik benang yang longgar dan warna benang yang cocok untuk menjahit tempat tidur yang nyaman untuk kucing berwarna."},
+      "zh-TW": {"title": "拆毛衣", "description": "點線頭拆掉舊毛衣，湊齊同色毛線，給小橘織個窩。"},
+      "ru": {"title": "Распусти свитер", "description": "Вытяните свободные нити и соответствующие цвета пряжи, чтобы вязать уютную кровать для таби котенка."},
+      "it": {"title": "Disfa il maglione", "description": "Tirare fili sciolti e abbinare i colori del filato per lavorare a maglia un letto accogliente per un gattino tabby."}
     }
   },
   {
@@ -7290,7 +8940,13 @@ window.GAME_LIST = [
       fr: { title: "Ourson cherche de l’or", description: "Fais tourner le sable et incline doucement la batée. Que cache la dernière couche ?" },
       de: { title: "Bärchens Goldsuche", description: "Kreise mit der Pfanne und kippe sie vorsichtig. Was liegt unter dem letzten Rest Sand?" },
       es: { title: "Osito busca oro", description: "Gira la batea e inclínala con cuidado. ¿Qué habrá bajo la última capa de arena?" },
-      "pt-BR": { title: "Ursinho garimpeiro", description: "Gire a bateia e incline devagar. O que será que a última camada de areia esconde?" }
+      "pt-BR": { title: "Ursinho garimpeiro", description: "Gire a bateia e incline devagar. O que será que a última camada de areia esconde?" },
+      "vi": {"title": "Gấu con đãi vàng", "description": "Đổ cát vào, đảo nồi và xem cái gì nằm dưới lớp cuối cùng."},
+      "tr": {"title": "Altın arayan ayıcık", "description": "Kumu döndür, tavayı çevir ve son katmanın altında ne olduğunu gör."},
+      "id": {"title": "Beruang Mendulang Emas", "description": "Lilin pasir, tiup pan dan lihat apa yang ada di bawah lapisan terakhir."},
+      "zh-TW": {"title": "小熊淘金記", "description": "畫圈松沙，輕輕傾斜淘金盤，看看最後一層沙下藏著什麼。"},
+      "ru": {"title": "Мишка моет золото", "description": "Поворачивайте песок, наклоняйте кастрюлю и посмотрите, что лежит под последним слоем."},
+      "it": {"title": "L’orsetto cerca l’oro", "description": "Spingi la sabbia, capovolgi la pentola e guarda cosa c'è sotto l'ultimo strato."}
     }
   },
   {
@@ -7310,7 +8966,13 @@ window.GAME_LIST = [
       fr: { title: "Cosmos de poche", description: "Glisse pour lancer des planètes autour du soleil. Regarde naître mers et villes, puis dessine des fleurs avec les orbites." },
       de: { title: "Taschenkosmos", description: "Schicke Planeten um eine kleine Sonne. Lass Meere und Städte entstehen und zeichne Blumen mit den Umlaufbahnen." },
       es: { title: "Cosmos de bolsillo", description: "Arrastra para lanzar planetas alrededor del sol. Mira cómo nacen mares y ciudades y dibuja flores con las órbitas." },
-      "pt-BR": { title: "Cosmos de bolso", description: "Arraste para lançar planetas em torno do sol. Veja mares e cidades surgirem e desenhe flores com as órbitas." }
+      "pt-BR": { title: "Cosmos de bolso", description: "Arraste para lançar planetas em torno do sol. Veja mares e cidades surgirem e desenhe flores com as órbitas." },
+      "vi": {"title": "Vũ trụ bỏ túi", "description": "Kéo để phóng các hành tinh xung quanh một mặt trời nhỏ. Xem biển và thành phố xuất hiện, rồi vẽ hoa với quỹ đạo của chúng."},
+      "tr": {"title": "Cep evreni", "description": "Küçük bir güneşin etrafında gezegenler başlatmak için çekin. Denizler ve şehirler ortaya çıkıyor, sonra çiçekler yörüngeleriyle çizildi."},
+      "id": {"title": "Semesta Saku", "description": "Seret untuk meluncurkan planet di sekitar matahari kecil. Lihatlah laut dan kota muncul, lalu gambar bunga dengan orbit mereka."},
+      "zh-TW": {"title": "口袋小宇宙", "description": "輕輕一拖，送行星繞著太陽轉。看海洋和小鎮長出來，用星軌畫一朵花。"},
+      "ru": {"title": "Карманная вселенная", "description": "Перетащите, чтобы запустить планеты вокруг крошечного солнца. Смотрите, как появляются моря и города, а затем рисуйте цветы своими орбитами."},
+      "it": {"title": "Universo tascabile", "description": "Trascina per lanciare pianeti intorno a un piccolo sole. Guarda apparire mari e città, poi disegna fiori con le loro orbite."}
     }
   },
   {
@@ -7329,7 +8991,13 @@ window.GAME_LIST = [
       fr: { title: "Découpages magiques", description: "Découpe une banane pour en faire un bateau ou déplace un nuage pour laisser passer le soleil. Trouve plusieurs solutions à 12 énigmes." },
       de: { title: "Zauber-Klebebuch", description: "Mach aus einer Banane ein Boot oder schieb eine Wolke zur Seite. Entdecke mehrere Lösungen für 12 Rätsel." },
       es: { title: "Álbum mágico", description: "Recorta un plátano para hacer un barco o mueve una nube para que pase el sol. Descubre varias soluciones en 12 puzles." },
-      "pt-BR": { title: "Álbum mágico", description: "Recorte uma banana para fazer um barco ou mova uma nuvem para deixar o sol passar. Descubra várias soluções em 12 desafios." }
+      "pt-BR": { title: "Álbum mágico", description: "Recorte uma banana para fazer um barco ou mova uma nuvem para deixar o sol passar. Descubra várias soluções em 12 desafios." },
+      "vi": {"title": "Sổ dán diệu kỳ", "description": "Đổi một quả chuối thành một chiếc thuyền hay di chuyển một đám mây để cho ánh nắng chiếu vào. Tìm ra cách mới để giải 12 câu đố cắt."},
+      "tr": {"title": "Sihirli albüm", "description": "Bir muzdan bir tekne yap ya da güneşin ışığının girmesine izin vermek için bir bulutu hareket ettir. 12 kesit bulmacasını çözmek için yeni yolları bul."},
+      "id": {"title": "Album Tempel Ajaib", "description": "Mengubah pisang menjadi perahu atau memindahkan awan untuk membiarkan sinar matahari masuk. Cari cara baru untuk menyelesaikan 12 teka-teki potongan."},
+      "zh-TW": {"title": "萬能剪貼簿", "description": "剪下香蕉給倉鼠當船，挪開雲朵讓花曬太陽。12 頁謎題，試試一題多解。"},
+      "ru": {"title": "Волшебный альбом", "description": "Поверните банан в лодку или переместить облако, чтобы солнце в. Найти новые способы решения 12 головоломок вырез."},
+      "it": {"title": "Album magico", "description": "Trasforma una banana in una barca o sposta una nuvola per far entrare il sole. Trova nuovi modi per risolvere 12 puzzle di ritaglio."}
     }
   },
   {
@@ -7349,7 +9017,13 @@ window.GAME_LIST = [
       fr: { title: "Duel de pattes", description: "Maintiens pour voler le poisson, lâche pour esquiver. Défie un ami sur le même écran ou affronte neuf chats." },
       de: { title: "Pfoten am Fisch", description: "Halte gedrückt und lass zum Ausweichen los. Spielt zu zweit an einem Bildschirm oder tritt gegen neun Katzen an." },
       es: { title: "Zarpas y peces", description: "Mantén pulsado para robar el pez y suelta para esquivar. Reta a un amigo en la misma pantalla o a nueve gatos." },
-      "pt-BR": { title: "Patas e peixes", description: "Segure para roubar o peixe e solte para desviar. Desafie um amigo na mesma tela ou enfrente nove gatos." }
+      "pt-BR": { title: "Patas e peixes", description: "Segure para roubar o peixe e solte para desviar. Desafie um amigo na mesma tela ou enfrente nove gatos." },
+      "vi": {"title": "Mèo giành cá khô", "description": "Giữ để ăn cắp cá, thả để tránh. Thách thức một người bạn trên một màn hình hoặc đối mặt với chín con mèo."},
+      "tr": {"title": "Pati ve balık", "description": "Balığı çalmak için tut, kaçmak için bırak. Bir ekranda bir arkadaşa meydan okuyun veya dokuz kediyle yüzleşin."},
+      "id": {"title": "Cakar Berebut Ikan", "description": "Pegang untuk mencuri ikan, lepaskan untuk menghindari. Tantang teman di satu layar atau menghadapi sembilan kucing."},
+      "zh-TW": {"title": "貓爪搶魚乾", "description": "按住偷魚，鬆手騙拍。和朋友同屏鬥爪，或連挑九隻貓咪。"},
+      "ru": {"title": "Лапки и рыбки", "description": "Держите, чтобы украсть рыбу, отпустите, чтобы уклониться. Вызов другу на одном экране или лицо девять кошек."},
+      "it": {"title": "Zampe e pesciolini", "description": "Tenere premuto per rubare il pesce, lasciare andare a schivare. Sfida un amico su uno schermo o affronta nove gatti."}
     }
   },
   {
@@ -7369,7 +9043,13 @@ window.GAME_LIST = [
       fr: { title: "Brigade du matin", description: "Revivez dix secondes en cuisine. Avec vos doubles ratons laveurs, préparez et servez le petit déjeuner." },
       de: { title: "Frühstück im Team", description: "Spule zehn Sekunden zurück. Bereite mit deinen Waschbär-Doppelgängern Toast und Spiegeleier zu und serviere das Frühstück." },
       es: { title: "Desayuno en bucle", description: "Retrocede diez segundos. Con tus dobles mapaches, prepara tostadas y huevos y entrega el desayuno." },
-      "pt-BR": { title: "Café em equipe", description: "Volte dez segundos e trabalhe com suas cópias de guaxinim para preparar e entregar o café da manhã." }
+      "pt-BR": { title: "Café em equipe", description: "Volte dez segundos e trabalhe com suas cópias de guaxinim para preparar e entregar o café da manhã." },
+      "vi": {"title": "Xe bánh phân thân", "description": "Lặp lại 10 giây nấu ăn. Cùng với những con rắn rỏi của anh nướng bánh, nướng, gói và phục vụ bữa sáng."},
+      "tr": {"title": "İkiz kahvaltı arabası", "description": "10 saniyelik pişirme süresini tekrarla. Rakun yankılarıyla birlikte kahvaltıyı pişirmek, kızartmak, paketlemek ve servis etmek için bir araya gelin."},
+      "id": {"title": "Gerobak Sarapan Kembar", "description": "Ulangi 10 detik memasak. Bergabunglah dengan echo rakunmu untuk menggoreng, menggoreng, mengemas dan menyajikan sarapan."},
+      "zh-TW": {"title": "分身早餐車", "description": "把十秒前的自己留在早餐車，和浣熊分身一起烤吐司、煎蛋、打包送餐。"},
+      "ru": {"title": "Завтраки с двойником", "description": "Повторите десять секунд приготовления. Вместе с эхами енота приготовьте, обжарьте, упаковайте и подавайте завтрак."},
+      "it": {"title": "Colazioni gemelle", "description": "Riprodurre dieci secondi di cottura. Collabora con i tuoi echi di procione per tostare, friggere, confezionare e servire la colazione."}
     }
   },
   {
@@ -7389,7 +9069,13 @@ window.GAME_LIST = [
       "fr": { title: "Bien arrimé !", description: "Reliez les crochets avec deux sangles et fixez chaque colis." },
       "de": { title: "Festgezurrt", description: "Verbinde die Haken mit zwei Gurten. Sichere die Ladung." },
       "es": { title: "¡Bien atado!", description: "Une los ganchos con dos correas y asegura la carga." },
-      "pt-BR": { title: "Tudo preso!", description: "Ligue os ganchos com duas cintas e prenda a carga." }
+      "pt-BR": { title: "Tudo preso!", description: "Ligue os ganchos com duas cintas e prenda a carga." },
+      "vi": {"title": "Buộc chắc rồi đi!", "description": "Điền vào móc với hai dây. Bảo đảm mọi hàng hóa trước khi lái xe."},
+      "tr": {"title": "Bağla da git!", "description": "İki kemerle kancaları birleştir. Sürüşmeden önce her yükünüzi sabitleyin."},
+      "id": {"title": "Ikat Dulu!", "description": "Bergabung kait dengan dua sabuk. Amankan setiap muatan sebelum mengemudi."},
+      "zh-TW": {"title": "綁好了再走！", "description": "把西瓜、冰箱和蛋糕綁上貨車。兩根帶子，能扛過一路顛簸嗎？"},
+      "ru": {"title": "Сначала пристегни!", "description": "Присоедините крючки с двумя ремнями. Закрепите каждый груз перед вождением."},
+      "it": {"title": "Allaccia e parti!", "description": "Unire i ganci con due cinghie. Fissare ogni carico prima di guidare."}
     }
   },
   {
@@ -7409,7 +9095,13 @@ window.GAME_LIST = [
       "fr": { title: "Parade rusée", description: "Échangez deux places pour viser le gong." },
       "de": { title: "Listige Klingen", description: "Tausche Plätze. Triff den Gong mit Pfeil oder Ansturm." },
       "es": { title: "Golpe prestado", description: "Cambia de sitio para golpear el gong con flechas o embestidas." },
-      "pt-BR": { title: "Golpe emprestado", description: "Troque de lugar para acertar o gongo com flechas ou investidas." }
+      "pt-BR": { title: "Golpe emprestado", description: "Troque de lugar para acertar o gongo com flechas ou investidas." },
+      "vi": {"title": "Hiệp sĩ mượn chiêu", "description": "Đổi với một miếng. Đánh vào cây đàn bằng mũi tên hoặc đạn."},
+      "tr": {"title": "Ödünç hamle", "description": "Bir parça ile değiştir. Gong'a ok veya yükle vur."},
+      "id": {"title": "Pinjam Jurus", "description": "Tukar dengan sepotong. Hantam gong dengan panah atau charge."},
+      "zh-TW": {"title": "借招小俠", "description": "點一下和敵人換位，借盾彈回飛箭，讓蠻牛撞響金鑼。"},
+      "ru": {"title": "Чужой приём", "description": "Обмен на кусок. Поразить гонг со стрелой или заряжать."},
+      "it": {"title": "Mosse in prestito", "description": "Scambia con un pezzo. Colpisci il gong con una freccia o una carica."}
     }
   },
   {
@@ -7429,7 +9121,13 @@ window.GAME_LIST = [
       "fr": { title: "Tous les canetons", description: "Touchez un groupe puis une île voisine. Laissez un canard sur le numéro du pont." },
       "de": { title: "Alle Enten heim", description: "Tippe Enten und Nachbarinsel an. Lass eine Ente auf der Brückennummer." },
       "es": { title: "Todos los patitos", description: "Toca un grupo y la isla vecina. Deja un pato en el número del puente." },
-      "pt-BR": { title: "Todos os patinhos", description: "Toque no grupo e na ilha vizinha. Deixe um pato no número da ponte." }
+      "pt-BR": { title: "Todos os patinhos", description: "Toque no grupo e na ilha vizinha. Deixe um pato no número da ponte." },
+      "vi": {"title": "Đủ đàn vịt con", "description": "Đánh một đàn rồi một hàng xóm. Để lại một con vịt trên số cầu tương ứng."},
+      "tr": {"title": "Tüm ördekler", "description": "Bir sürüye sonra da komşuya dokun. Köprü numarasına göre bir ördek bırak."},
+      "id": {"title": "Semua Anak Bebek", "description": "Ketuk kawanan kemudian tetangga. Tinggalkan bebek di nomor jembatan yang sesuai."},
+      "zh-TW": {"title": "小鴨一個都不能少", "description": "留一隻小鴨撐橋，再讓同伴到對岸換班。把最後一隻也接回家！"},
+      "ru": {"title": "Все утята в сборе", "description": "Нажмите стадо, а затем сосед. Оставить утки на соответствующий номер моста."},
+      "it": {"title": "Tutti gli anatroccoli", "description": "Toccare un gregge poi un vicino. Lascia un'anatra sul numero di ponte corrispondente."}
     }
   },
   {
@@ -7449,7 +9147,13 @@ window.GAME_LIST = [
       "fr": { title: "Au jeu d’anneaux", description: "Glissez un anneau vers les lots étoilés." },
       "de": { title: "Gänsewerfen", description: "Ziehe den Ring zu den Sternpreisen." },
       "es": { title: "Aros y gansos", description: "Arrastra el aro hacia los premios con estrella." },
-      "pt-BR": { title: "Argolas e gansos", description: "Arraste o aro até os prêmios com estrela." }
+      "pt-BR": { title: "Argolas e gansos", description: "Arraste o aro até os prêmios com estrela." },
+      "vi": {"title": "Ném vòng bắt ngỗng", "description": "Kéo vòng để nhắm. Bắt tất cả các giải thưởng sao."},
+      "tr": {"title": "Kaza halka at", "description": "Nişan almak için bir halka çek. Tüm yıldızlı ödülleri yakala."},
+      "id": {"title": "Gelang Angsa", "description": "Seret lingkaran untuk bertujuan. Tangkap semua hadiah bintang."},
+      "zh-TW": {"title": "夜市套大鵝", "description": "投出竹圈，預判大鵝的腳步。試試滾過擋板，一圈套倆！"},
+      "ru": {"title": "Кольца на гуся", "description": "Перетащите обруч, чтобы прицелиться. Поймать все звезды призов."},
+      "it": {"title": "Anelli per l’oca", "description": "Trascinare un cerchio per mirare. Prendi tutti i premi stellati."}
     }
   },
   {
@@ -7469,7 +9173,13 @@ window.GAME_LIST = [
       "fr": { title: "Loutres à la rame", description: "Touchez les rames pour franchir les portes et sauver les canards." },
       "de": { title: "Otter im Boot", description: "Rudere durch die Tore und sammle Enten ein." },
       "es": { title: "Nutrias al remo", description: "Toca los remos para cruzar puertas y rescatar patos." },
-      "pt-BR": { title: "Lontras a remo", description: "Toque nos remos para passar nas portas e salvar patos." }
+      "pt-BR": { title: "Lontras a remo", description: "Toque nos remos para passar nas portas e salvar patos." },
+      "vi": {"title": "Chung thuyền chung mái", "description": "Nhấn vào cánh tay trái và phải để lái qua cổng và cứu những con vịt."},
+      "tr": {"title": "Birlikte kürek çek", "description": "Sol ve sağ kürekleri kapılara doğru yönlendirmek ve ördekleri kurtarmak için bas."},
+      "id": {"title": "Dayung Bersama", "description": "Tap kiri dan kanan dayung untuk memandu melalui gerbang dan menyelamatkan bebek."},
+      "zh-TW": {"title": "同舟共槳", "description": "兩隻水獺共劃一條船，穿浮標、接小鴨。和朋友一人一槳，或獨自掌舵。"},
+      "ru": {"title": "Гребём вместе", "description": "Нажмите левый и правый весла, чтобы управлять через ворота и спасать уток."},
+      "it": {"title": "Remiamo insieme", "description": "Toccare le pagaie sinistra e destra per guidare attraverso i cancelli e salvare le anatre."}
     }
   },
   {
@@ -7489,7 +9199,13 @@ window.GAME_LIST = [
       "fr": { title: "Détective du temps", description: "Faites défiler le temps. Touchez l’objet indiqué à chaque passe, dans l’ordre." },
       "de": { title: "Zeitdetektiv", description: "Spule zurück. Tippe den gezeigten Gegenstand bei jeder Übergabe der Reihe nach an." },
       "es": { title: "Detective del tiempo", description: "Desliza el tiempo. Toca el objeto indicado en cada pase en orden." },
-      "pt-BR": { title: "Detetive do tempo", description: "Arraste o tempo. Toque no item indicado em cada passe na ordem." }
+      "pt-BR": { title: "Detetive do tempo", description: "Arraste o tempo. Toque no item indicado em cada passe na ordem." },
+      "vi": {"title": "Thám tử tua ngược", "description": "Đến giờ rửa mặt. Nhấn vào mục hình ảnh trong mỗi lần chuyển giao theo thứ tự."},
+      "tr": {"title": "Geri sar dedektif", "description": "Yıkama zamanı. Her bir el değiştirme sırasında sırayla resimdeki şeye dokun."},
+      "id": {"title": "Detektif Putar Balik", "description": "Waktunya mencuci. Tekan item yang digambarkan selama setiap handoff dalam urutan."},
+      "zh-TW": {"title": "倒帶偵探", "description": "倒回十秒鐘的畫面，追蹤草莓和密信，拍下每次交接的瞬間。"},
+      "ru": {"title": "Детектив и перемотка", "description": "Время чистить. Нажмите на изображение элемента во время каждой передачи в порядке."},
+      "it": {"title": "Detective a ritroso", "description": "E' ora di lavare. Toccare l'elemento nella foto durante ogni consegna in ordine."}
     }
   },
   {
@@ -7509,7 +9225,13 @@ window.GAME_LIST = [
       "fr": { title: "Échange de talents", description: "Échangez les pouvoirs de deux objets reliés pour toucher chaque étoile." },
       "de": { title: "Talente tauschen", description: "Tausche Kräfte verbundener Dinge. Erreiche jeden Stern." },
       "es": { title: "Cambio de poderes", description: "Intercambia poderes entre objetos unidos para tocar cada estrella." },
-      "pt-BR": { title: "Troca de talentos", description: "Troque poderes entre objetos ligados para pegar cada estrela." }
+      "pt-BR": { title: "Troca de talentos", description: "Troque poderes entre objetos ligados para pegar cada estrela." },
+      "vi": {"title": "Đổi kỹ năng", "description": "Thay thế hai năng lực của vật liên kết. Để mỗi người đạt được ngôi sao của mình."},
+      "tr": {"title": "Yetenek takası", "description": "İki bağlantılı nesnenin güçlerini değiştir. Her birini yıldızına ulaştır."},
+      "id": {"title": "Tukar Bakat", "description": "Tukar kekuatan dua objek yang terhubung. Biarkan masing-masing mencapai bintangnya."},
+      "zh-TW": {"title": "本領交換所", "description": "把氣球的輕和鐵砧的重換一換，讓每件東西都碰到自己的星星。"},
+      "ru": {"title": "Обмен умениями", "description": "Обменяйте силы двух связанных объектов. Пусть каждый из них достигает своей звезды."},
+      "it": {"title": "Scambio di talenti", "description": "Scambia i poteri di due oggetti collegati. Fate che ognuno raggiunga la sua stella."}
     }
   },
   {
@@ -7529,7 +9251,13 @@ window.GAME_LIST = [
       "fr": { title: "Boîte secrète", description: "Tournez le coffret, alignez les disques et ouvrez les trois verrous." },
       "de": { title: "Geheimkästchen", description: "Drehe die Schatulle, stelle Ringe ein und öffne drei Riegel." },
       "es": { title: "Caja secreta", description: "Gira la caja, alinea los aros y abre tres pestillos." },
-      "pt-BR": { title: "Caixa secreta", description: "Gire a caixa, alinhe os aros e abra os três trincos." }
+      "pt-BR": { title: "Caixa secreta", description: "Gire a caixa, alinhe os aros e abra os três trincos." },
+      "vi": {"title": "Hộp trong hộp", "description": "Quay cái hộp, sắp xếp vòng đồng và kéo ba cái chìa khóa ra."},
+      "tr": {"title": "Kutu içinde kutu", "description": "Kutuyu çevir, bronz halkaları doğrultun ve üç vidayı aç."},
+      "id": {"title": "Kotak dalam Kotak", "description": "Putar kotaknya, selaraskan cincin tembaga dan buka tiga bolt."},
+      "zh-TW": {"title": "盒裡還有盒", "description": "翻看木盒三面，循著刻痕轉動銅環，拉開相互牽動的鎖舌。"},
+      "ru": {"title": "Коробка в коробке", "description": "Поверните коробку, выравнить латунные кольца и сдвинуть три болта открыть."},
+      "it": {"title": "Scatola nella scatola", "description": "Girare la scatola, allineare gli anelli in ottone e far scorrere tre bulloni aperti."}
     }
   },
   {
@@ -7549,7 +9277,13 @@ window.GAME_LIST = [
       "fr": { title: "Broderie double", description: "Touchez les trous voisins en alternant les deux faces pointillées." },
       "de": { title: "Wendestich", description: "Tippe benachbarte Löcher an und nähe abwechselnd beide Seiten." },
       "es": { title: "Puntada doble", description: "Toca agujeros vecinos y alterna las caras hasta coser todas las líneas." },
-      "pt-BR": { title: "Ponto duplo", description: "Toque em furos vizinhos e alterne os lados até costurar todos os traços." }
+      "pt-BR": { title: "Ponto duplo", description: "Toque em furos vizinhos e alterne os lados até costurar todos os traços." },
+      "vi": {"title": "Một kim hai mặt", "description": "Đánh vào lỗ gần đó. Đổi mặt để khâu tất cả các đường chấm."},
+      "tr": {"title": "Çift taraflı dikiş", "description": "Komşu delikleri tıka. Tüm çizgileri dikmek için diğer tarafları değiştir."},
+      "id": {"title": "Jahit Dua Sisi", "description": "Ketuk lubang yang berdekatan. Berubah sisi untuk menjahit semua garis-garis terputus."},
+      "zh-TW": {"title": "一針兩面", "description": "正面一針，背面一針，用一根線繡出兩幅圖。"},
+      "ru": {"title": "Двусторонний стежок", "description": "Нажмите смежные отверстия. Попеременно с каждой стороны шить все пунктирные линии."},
+      "it": {"title": "Cucito a due lati", "description": "Toccare i fori adiacenti. Alterna i lati per cucire tutte le linee tratteggiate."}
     }
   },
   {
@@ -7569,7 +9303,13 @@ window.GAME_LIST = [
       "fr": { title: "Marron caché", description: "Touchez les hamsters pour choisir gauche, droite ou repos." },
       "de": { title: "Versteckte Nuss", description: "Tippe für links, rechts oder Pause. Wer versteckt die Nuss?" },
       "es": { title: "Castaña oculta", description: "Toca cada hámster para elegir izquierda, derecha o descanso." },
-      "pt-BR": { title: "Castanha secreta", description: "Toque para escolher esquerda, direita ou descanso." }
+      "pt-BR": { title: "Castanha secreta", description: "Toque para escolher esquerda, direita ou descanso." },
+      "vi": {"title": "Ai giấu hạt dẻ?", "description": "Nhấn vào hamster để quay trái, phải hoặc tắt. Tìm món ăn bí mật."},
+      "tr": {"title": "Kestaneyi kim sakladı?", "description": "Sol, sağ veya dışarı dönmek için hamsterleri dokun. Gizli yemek bul."},
+      "id": {"title": "Siapa Sembunyikan Kastanya?", "description": "Tap hamster untuk siklus kiri, kanan atau off. Cari makanan ringan rahasia."},
+      "zh-TW": {"title": "誰藏了栗子？", "description": "只用兩次天平，找出九隻倉鼠裡藏著栗子的那一隻。再來試試輕重未知的難題。"},
+      "ru": {"title": "Кто спрятал каштан?", "description": "Нажмите хомячки цикла влево, вправо или выключить. Найти секретный завтрак."},
+      "it": {"title": "Chi nasconde la castagna?", "description": "Toccare criceti per ciclare a sinistra, destra o fuori. Trova lo spuntino segreto."}
     }
   },
   {
@@ -7589,7 +9329,13 @@ window.GAME_LIST = [
       "fr": { title: "Coup de wok", description: "Balayez vers le haut pour dorer, puis visez l’assiette éclairée." },
       "de": { title: "Wok-Wurf", description: "Wische nach oben und wirf die goldene Seite auf den leuchtenden Teller." },
       "es": { title: "Salto de sartén", description: "Desliza hacia arriba y sirve el lado dorado en el plato iluminado." },
-      "pt-BR": { title: "Salto na panela", description: "Deslize para cima e sirva o lado dourado no prato iluminado." }
+      "pt-BR": { title: "Salto na panela", description: "Deslize para cima e sirva o lado dourado no prato iluminado." },
+      "vi": {"title": "Bậc thầy đảo chảo", "description": "Nhấn lên để nâu trên đỉnh, sau đó ném lên đĩa sáng."},
+      "tr": {"title": "Tava ustası", "description": "Üst kısmı kahverengi hale getirmek için yukarı doğru sürükle, sonra ışıklı tabağa at."},
+      "id": {"title": "Ahli Wajan", "description": "Swipe up untuk coklat di atas, kemudian melemparkan ke piring bercahaya."},
+      "zh-TW": {"title": "顛勺大師", "description": "手腕輕輕一抖，煎餃翻個面。看準落點，把金黃的一面朝上送進盤子。"},
+      "ru": {"title": "Мастер сковородки", "description": "Проведите пальцем вверх, чтобы закоренеть верх, а затем бросить на светящуюся плиту."},
+      "it": {"title": "Maestro di padella", "description": "Scorri verso l'alto per far dorare la parte superiore, poi getta sul piatto incandescente."}
     }
   },
   {
@@ -7609,7 +9355,13 @@ window.GAME_LIST = [
       "fr": { title: "Baie des perles", description: "Maintenez pour gonfler. Relâchez avant le poisson." },
       "de": { title: "Perlenbucht", description: "Halte zum Aufblasen. Lass vor dem Stachelfisch los." },
       "es": { title: "Bahía de perlas", description: "Mantén para inflar y suelta antes de que llegue el pez." },
-      "pt-BR": { title: "Baía das pérolas", description: "Segure para inflar e solte antes de o peixe chegar." }
+      "pt-BR": { title: "Baía das pérolas", description: "Segure para inflar e solte antes de o peixe chegar." },
+      "vi": {"title": "Chiếm vịnh bong bóng", "description": "Giữ để thổi bong bóng. Thả ra trước khi con cá gai đập vào chúng."},
+      "tr": {"title": "Köpük koyu", "description": "Balonları üflemek için tut. Dikenli bir balık onları patlatmadan önce bırakın."},
+      "id": {"title": "Teluk Gelembung", "description": "Tahan untuk meniup gelembung. Lepaskan sebelum ikan berduri menyerang mereka."},
+      "zh-TW": {"title": "泡泡佔海灣", "description": "按住吹泡泡，鬆手變珍珠。避開刺魚，給下一顆大泡泡留出地盤。"},
+      "ru": {"title": "Пузырьки в бухте", "description": "Держите, чтобы дуть пузыри. Отпустите, прежде чем колючая рыба поп их."},
+      "it": {"title": "Baia di bolle", "description": "Tenere premuto per soffiare bolle. Rilasciare prima di un pesce spinoso pops loro."}
     }
   },
   {
@@ -7629,7 +9381,13 @@ window.GAME_LIST = [
       "fr": { title: "Skate de bureau", description: "Glissez vers le haut. Touchez pour tourner puis roues en bas pour saisir." },
       "de": { title: "Tischskater", description: "Wische hoch. Tippe zum Drehen und fange mit Rädern nach unten." },
       "es": { title: "Skate de mesa", description: "Desliza arriba. Toca para girar y vuelve a tocar con las ruedas abajo." },
-      "pt-BR": { title: "Skate de mesa", description: "Deslize para cima. Toque para girar e toque com as rodas para baixo." }
+      "pt-BR": { title: "Skate de mesa", description: "Deslize para cima. Toque para girar e toque com as rodas para baixo." },
+      "vi": {"title": "Ván trượt ngón tay", "description": "Nhấn lên để nhảy. Nhấn để lật, sau đó nhấn bánh xe xuống để bắt."},
+      "tr": {"title": "Parmak kaykayı", "description": "Zıplamak için yukarı kaydır. Flip için dokun, sonra yakalamak için tekerlekleri aşağıya dokun."},
+      "id": {"title": "Papan Jari", "description": "Seret ke atas untuk melompat. Tap untuk flip, kemudian tap roda ke bawah untuk menangkap."},
+      "zh-TW": {"title": "指尖滑板", "description": "在課桌上起跳、翻板、接板。越過橡皮，沿直尺滑到底。"},
+      "ru": {"title": "Фингерборд", "description": "Перетащить вверх, чтобы прыгать. Нажмите, чтобы перевернуть, а затем нажмите колеса вниз, чтобы поймать."},
+      "it": {"title": "Skate da dita", "description": "Scorrere verso l'alto per saltare. Toccare per capovolgere, quindi toccare le ruote verso il basso per catturare."}
     }
   },
   {
@@ -7649,7 +9407,13 @@ window.GAME_LIST = [
       "fr": { title: "Duel de biscuits", description: "Tirez puis lâchez les biscuits par la porte. Videz votre camp." },
       "de": { title: "Keksduell", description: "Ziehe Kekse zurück und schieße sie durchs Tor. Leere deine Hälfte." },
       "es": { title: "Duelo de galletas", description: "Tira y suelta las galletas por la puerta. Vacía tu mitad." },
-      "pt-BR": { title: "Duelo de biscoitos", description: "Puxe e solte os biscoitos pelo portão. Esvazie seu lado." }
+      "pt-BR": { title: "Duelo de biscoitos", description: "Puxe e solte os biscoitos pelo portão. Esvazie seu lado." },
+      "vi": {"title": "Bánh quy qua cổng", "description": "Kéo một cái bánh và thả qua cổng. Đổ nước vào bên mình trước."},
+      "tr": {"title": "Kurabiye kapısı", "description": "Bir kurabiyeyi geri çek ve kapıdan bırak. Önce kendi tarafını boşalt."},
+      "id": {"title": "Gerbang Biskuit", "description": "Tarik kue kembali dan lepaskan melalui gerbang. Kosongkan sisimu dulu."},
+      "zh-TW": {"title": "餅乾穿門戰", "description": "拉開橡皮筋，把餅乾彈過小門。和朋友同屏對彈，看誰先清空半場。"},
+      "ru": {"title": "Печенье у ворот", "description": "Оттяните печенье назад и отпустите через ворота. Очистить свою сторону сначала."},
+      "it": {"title": "Biscotti al varco", "description": "Tirare un biscotto indietro e rilasciare attraverso il cancello. Svuota prima il tuo lato."}
     }
   },
   {
@@ -7669,7 +9433,13 @@ window.GAME_LIST = [
       "fr": { title: "Toutou farceur", description: "Touchez les photos pour récompenser les gestes demandés. Testez-le." },
       "de": { title: "Frecher Welpe", description: "Belohne passende Fotos für den Wunsch oben. Prüfe deinen Hund." },
       "es": { title: "Cachorro travieso", description: "Premia las fotos que cumplen el deseo. Pon al perro a prueba." },
-      "pt-BR": { title: "Filhote travesso", description: "Premie as fotos do pedido acima e teste seu cão." }
+      "pt-BR": { title: "Filhote travesso", description: "Premie as fotos do pedido acima e teste seu cão." },
+      "vi": {"title": "Chó con học nhầm", "description": "Đánh giá các bức ảnh hành động để phù hợp với mong muốn trên. Kiểm tra con chó của anh."},
+      "tr": {"title": "Şaşkın köpek", "description": "Yukarıdaki dileğe uygun olan aksiyon fotoğrafları ödüllendirilir. Köpeğini test et."},
+      "id": {"title": "Anjing Salah Belajar", "description": "Hadiah foto aksi untuk memenuhi keinginan di atas. Uji anak anjingmu."},
+      "zh-TW": {"title": "小狗學歪了", "description": "門鈴一響，小狗怎麼又鑽進了籃子？選對動作發餅乾，教它一套新本領。"},
+      "ru": {"title": "Щенок всё перепутал", "description": "Фотографии действий награды, чтобы соответствовать желанию выше. Проверьте своего щенка."},
+      "it": {"title": "Cucciolo pasticcione", "description": "Ricompensa foto d'azione per corrispondere al desiderio sopra. Testa il tuo cucciolo."}
     }
   },
   {
@@ -7689,7 +9459,13 @@ window.GAME_LIST = [
       "fr": { title: "Sculpteur de marées", description: "Déplacez la terre des collines vers l’eau. Reliez les deux drapeaux." },
       "de": { title: "Gezeiteninsel", description: "Bringe Erde vom Hügel ins tiefe Wasser. Erreiche beide Fahnen." },
       "es": { title: "Isla de mareas", description: "Pasa tierra de las colinas al agua profunda. Llega a ambas banderas." },
-      "pt-BR": { title: "Ilha das marés", description: "Leve terra dos morros à água funda. Alcance as duas bandeiras." }
+      "pt-BR": { title: "Ilha das marés", description: "Leve terra dos morros à água funda. Alcance as duas bandeiras." },
+      "vi": {"title": "Xây đảo thủy triều", "description": "Đưa đất từ vùng đất cao đến vùng nước sâu. Đưa cả hai người đến cờ của họ."},
+      "tr": {"title": "Gelgit adaları", "description": "Toprakları yüksek yerden derin suya taşıyın. Her iki yolcuyu da bayraklarına götürün."},
+      "id": {"title": "Perakit Pulau", "description": "Memindahkan tanah dari tanah tinggi ke air dalam. Bawa kedua pelancong ke bendera mereka."},
+      "zh-TW": {"title": "潮汐造島師", "description": "從山上挖一塊土填成淺灘。退潮讓小兔過河，漲潮給小船讓路。"},
+      "ru": {"title": "Острова прилива", "description": "Перенос почвы с высокой местности в глубокую воду. Отведите обоих путешественников к их флагам."},
+      "it": {"title": "Isole di marea", "description": "Spostare il terreno da terra alta a acqua profonda. Porta entrambi i viaggiatori alle loro bandiere."}
     }
   },
   {
@@ -7709,7 +9485,13 @@ window.GAME_LIST = [
       "fr": { title: "Étoiles aimantées", description: "Touchez un trou pour prévoir, puis poser. Attirez quatre étoiles." },
       "de": { title: "Magnetsterne", description: "Tippe einmal zur Vorschau, zweimal zum Legen. Sammle vier Sterne." },
       "es": { title: "Imán de estrellas", description: "Toca una ranura para prever y otra vez para colocar. Gana cuatro estrellas." },
-      "pt-BR": { title: "Ímãs de estrelas", description: "Toque para prever e de novo para colocar. Capture quatro estrelas." }
+      "pt-BR": { title: "Ímãs de estrelas", description: "Toque para prever e de novo para colocar. Capture quatro estrelas." },
+      "vi": {"title": "Nam châm hút sao", "description": "Nhấn vào một khe để xem trước, một lần nữa để đặt. Lấy bốn ngôi sao."},
+      "tr": {"title": "Yıldız mıknatısı", "description": "Önizlemek için bir soket vurun, yerleştirmek için tekrar. Dört yıldız topla."},
+      "id": {"title": "Magnet Bintang", "description": "Tap soket untuk melihat pra-lihat, lagi untuk meletakkan. Kumpulkan empat bintang."},
+      "zh-TW": {"title": "磁力奪星", "description": "輪流擺放磁鐵，合力改變七顆鐵星的去向。挑戰電腦或與朋友爭奪第四顆星。"},
+      "ru": {"title": "Магнит для звёзд", "description": "Нажмите на разъем для предварительного просмотра, снова, чтобы разместить. Соберите четыре звезды."},
+      "it": {"title": "Calamita di stelle", "description": "Toccare un socket per visualizzare in anteprima, di nuovo per posizionare. Raccogliere quattro stelle."}
     }
   },
   {
@@ -7729,7 +9511,13 @@ window.GAME_LIST = [
       "fr": { title: "La relève", description: "Touchez deux bêtes pour permuter votre équipe en bas. Combattez." },
       "de": { title: "Ersatzmonster", description: "Tippe zwei Tiere zum Tauschen in deinem unteren Team an. Kämpfe." },
       "es": { title: "Bestias de reserva", description: "Toca dos bestias de abajo para intercambiar antes de luchar." },
-      "pt-BR": { title: "Feras reservas", description: "Toque em duas feras abaixo para trocar antes da luta." }
+      "pt-BR": { title: "Feras reservas", description: "Toque em duas feras abaixo para trocar antes da luta." },
+      "vi": {"title": "Đội quái thú dự bị", "description": "Nhấn hai con quái vật để sắp xếp lại đội của bạn. Vậy thì chiến đấu đi."},
+      "tr": {"title": "Yedek canavarlar", "description": "Alt takımınızı yeniden düzenlemek için iki hayvana dokun. O zaman savaş."},
+      "id": {"title": "Monster Cadangan", "description": "Tekan dua binatang untuk menyusun ulang tim bawahmu. Lalu bertarunglah."},
+      "zh-TW": {"title": "小怪獸替補隊", "description": "小熊換位、刺蝟補位，排好隊伍打連招。招募新夥伴，挑戰五場連勝。"},
+      "ru": {"title": "Монстры на замену", "description": "Нажмите два зверя, чтобы переупорядочить свою нижнюю команду. Тогда сражайтесь."},
+      "it": {"title": "Mostri di riserva", "description": "Toccare due bestie per riordinare la squadra inferiore. Allora combatti."}
     }
   },
   {
@@ -7749,7 +9537,13 @@ window.GAME_LIST = [
       "fr": { title: "Club du folioscope", description: "Posez les pattes à chaque page. Lancez et tapez ensemble sur les étoiles." },
       "de": { title: "Daumenkino", description: "Ziehe die Pfoten je Bild. Spiele ab und klatsche bei den Sternen ab." },
       "es": { title: "Cine de bolsillo", description: "Mueve las patas en cada página y reproduce para chocar en las estrellas." },
-      "pt-BR": { title: "Clube de animação", description: "Mova as patas por quadro e toque para bater nas estrelas." }
+      "pt-BR": { title: "Clube de animação", description: "Mova as patas por quadro e toque para bater nas estrelas." },
+      "vi": {"title": "Câu lạc bộ lật trang", "description": "Đặt chân của cá sấu lên mỗi trang. Chơi và chào mừng các ngôi sao."},
+      "tr": {"title": "Hareketli defter", "description": "Her sayfada su aygırlarının pençelerini yerleştir. Oyna ve yıldızlara beşlik at."},
+      "id": {"title": "Klub Buku Gerak", "description": "Tetapkan kaki otters pada setiap halaman. Bermain dan high-five di bintang."},
+      "zh-TW": {"title": "翻頁動畫社", "description": "擺一擺水獺的爪子，調一調每格時長。讓它們擊掌，或創作自己的迴圈短片。"},
+      "ru": {"title": "Живой блокнот", "description": "Положите лапы выдры на каждой странице. Играйте и поднимайте пятку к звездам."},
+      "it": {"title": "Club delle pagine animate", "description": "Posiziona le zampe delle lontre su ogni pagina. Gioca e fai un high-five alle stelle."}
     }
   },
   {
@@ -7768,7 +9562,13 @@ window.GAME_LIST = [
       "fr": { title: "Parade de Boopland", description: "Tournez les flèches. Envoyez les chats au-dessus de la boîte aux lettres." },
       "de": { title: "Boopland-Parade", description: "Drehe Pfeile. Führe beide Katzen zur Kiste über dem Briefkasten." },
       "es": { title: "Desfile de Boopland", description: "Gira las flechas. Lleva los gatos a la caja encima del buzón." },
-      "pt-BR": { title: "Desfile Boopland", description: "Gire as setas. Leve os gatos à caixa acima do correio." }
+      "pt-BR": { title: "Desfile Boopland", description: "Gire as setas. Leve os gatos à caixa acima do correio." },
+      "vi": {"title": "Diễu hành Boopland", "description": "Nhấn mũi tên rồi đi. Gửi cả hai con mèo vào hộp bên trên hộp thư."},
+      "tr": {"title": "Boopland geçidi", "description": "Okları bas ve git. Her iki kediyi de posta kutusunun üstündeki kutuya gönder."},
+      "id": {"title": "Pawai Boopland", "description": "Tekan panah lalu pergi. Kirim kedua kucing ke kotak di atas kotak surat."},
+      "zh-TW": {"title": "噗通大串門", "description": "轉管道、合小貓、攔住滑行郵差。再用雙球推倒骨牌放下紙橋，集齊十二枚紀念郵票。"},
+      "ru": {"title": "Парад Boopland", "description": "Нажмите стрелки, а затем пойти. Отправьте обоих кошек в ящик над почтовым ящиком."},
+      "it": {"title": "Parata di Boopland", "description": "Toccare le frecce poi andare. Invia entrambi i gatti nella scatola sopra la cassetta postale."}
     }
   },
   // 噗通310 · 十款精选
@@ -7789,7 +9589,13 @@ window.GAME_LIST = [
       "fr": { title: "Joues de hamster", description: "Répartis les fruits entre les joues. Forme des paires près de la bouche et enchaîne quatre paires d’un coup !" },
       "de": { title: "Hamsterbacken", description: "Verteile das Obst auf beide Backen. Gleiche Früchte am Mund bilden Paare. Schaffst du vier auf einmal?" },
       "es": { title: "Mejillas de hámster", description: "Reparte las frutas entre las mejillas. Forma parejas junto a la boca y encadena cuatro de una vez." },
-      "pt-BR": { title: "Bochechas de hamster", description: "Divida as frutas entre as bochechas. Forme pares na boca e faça um combo de quatro pares!" }
+      "pt-BR": { title: "Bochechas de hamster", description: "Divida as frutas entre as bochechas. Forme pares na boca e faça um combo de quatro pares!" },
+      "vi": {"title": "Má phính của hamster", "description": "Chia trái cây vào hai bên má. Hai quả giống nhau ở gần miệng sẽ được cất thành một cặp. Thử ghép liền bốn cặp nhé!"},
+      "tr": {"title": "Hamster yanakları", "description": "Meyveleri iki yanağa paylaştır. Ağza en yakın meyveler aynıysa birlikte depoya gider. Tek hamlede dört çift yapabilir misin?"},
+      "id": {"title": "Pipi Hamster", "description": "Bagi buah ke pipi kiri dan kanan. Dua buah sama di dekat mulut akan masuk gudang. Bisakah kamu memasangkan empat pasang sekaligus?"},
+      "zh-TW": {"title": "倉鼠鼓鼓腮", "description": "把果子分進左右腮，嘴邊相同就成對入倉。試試一口連消四對！"},
+      "ru": {"title": "Щёчки хомяка", "description": "Раскладывай фрукты за щёки. Если у рта окажутся два одинаковых, они отправятся в кладовку. Сможешь собрать четыре пары за раз?"},
+      "it": {"title": "Guance di criceto", "description": "Dividi la frutta tra le due guance. Due frutti uguali vicino alla bocca finiscono nella dispensa. Riesci a fare quattro coppie in una volta?"}
     }
   },
   {
@@ -7809,7 +9615,13 @@ window.GAME_LIST = [
       "fr": { title: "Poulpe à reculons", description: "Éclate une bulle et recule de deux cases. Un tir dans le vide peut te faire atterrir sur un fruit à encre !" },
       "de": { title: "Krake rückwärts", description: "Lass eine Blase platzen und rutsche zwei Felder zurück. Ein Schuss ins Leere bringt dich zur Tintenfrucht!" },
       "es": { title: "Pulpo en reversa", description: "Rompe una burbuja y retrocede dos casillas. ¡Un disparo al vacío puede llevarte a una fruta de tinta!" },
-      "pt-BR": { title: "Polvo de ré", description: "Estoure uma bolha e recue duas casas. Um tiro no vazio pode levar você até uma fruta de tinta!" }
+      "pt-BR": { title: "Polvo de ré", description: "Estoure uma bolha e recue duas casas. Um tiro no vazio pode levar você até uma fruta de tinta!" },
+      "vi": {"title": "Bạch tuộc đi lùi", "description": "Bắn bong bóng và trượt về phía sau hai ô. Một phát vào khoảng trống có thể khiến bạn rơi vào quả mực!"},
+      "tr": {"title": "Geri giden ahtapot", "description": "Balonları patlat ve iki kare geri çekil. Boş alana atılan bir atış mürekkep meyvesi üzerine düşebilir!"},
+      "id": {"title": "Gurita Mundur", "description": "Pop a bubble and slide back two squares. / Tembak ke ruang kosong bisa mendaratkanmu pada buah tinta!"},
+      "zh-TW": {"title": "章魚倒著走", "description": "一噴打破泡泡，小章魚卻往後滑兩格。朝空處噴一發，正好退到墨果上！"},
+      "ru": {"title": "Осьминог пятится", "description": "Поп пузырь и скольжение назад две квадраты. Выстрел в пустом пространстве может приземлиться вас на чернила фруктов!"},
+      "it": {"title": "Polpo in retromarcia", "description": "Fai scoppiare una bolla e fai scorrere due quadrati indietro, un colpo nello spazio vuoto potrebbe farti atterrare su un frutto di inchiostro!"}
     }
   },
   {
@@ -7829,7 +9641,13 @@ window.GAME_LIST = [
       "fr": { title: "Biscuits de lune", description: "Avec un seul moule rond, découpez des lunes et des étoiles en chevauchant les trous." },
       "de": { title: "Mondbäckerei", description: "Stich mit einer runden Form überlappende Kreise aus und backe Monde und Sterne." },
       "es": { title: "Galletas de luna", description: "Superpón los cortes de un solo molde redondo para hornear lunas y estrellas." },
-      "pt-BR": { title: "Biscoitos da Lua", description: "Sobreponha os cortes de uma única forma redonda para assar luas e estrelas." }
+      "pt-BR": { title: "Biscoitos da Lua", description: "Sobreponha os cortes de uma única forma redonda para assar luas e estrelas." },
+      "vi": {"title": "Tiệm bánh trăng khuyết", "description": "Cắt chồng lên nhau với một cái cắt tròn để nướng những vệ tinh và sao nhỏ."},
+      "tr": {"title": "Hilal kurabiyeleri", "description": "Küçük aylar ve yıldızlar yapmak için bir yuvarlak kesme bıçağı ile kesileri ört."},
+      "id": {"title": "Biskuit Bulan Sabit", "description": "Tumpang tindih potongan dengan satu pemotongan bulat untuk memasak bulan dan bintang kecil."},
+      "zh-TW": {"title": "月牙餅乾鋪", "description": "用一隻圓模疊著切，借舊洞烤出月牙和小星星。"},
+      "ru": {"title": "Лунное печенье", "description": "Перекрывайте разрезы одним круглым резаком, чтобы выпекать маленькие луны и звезды."},
+      "it": {"title": "Biscotti a mezzaluna", "description": "Sovrapporre i tagli con un cutter rotondo per cuocere piccole lune e stelle."}
     }
   },
   {
@@ -7849,7 +9667,13 @@ window.GAME_LIST = [
       "fr": { title: "Retour de neige", description: "Touche Ours ou Renard quand la boule entre dans le cercle. Brise un mur, puis vise une écharpe pour 2 points ou bloque le double." },
       "de": { title: "Schneeball zurück!", description: "Ball im Ring? Tippe auf Bär oder Fuchs. Durchbrich die Mauer, triff den Schal für zwei Punkte oder stoppe den Doppelwurf." },
       "es": { title: "¡Ahí va la bola!", description: "Toca al oso o al zorro cuando la bola entre en el aro. Rompe el muro y apunta a la bufanda por dos puntos o frena el tiro doble." },
-      "pt-BR": { title: "Neve de volta", description: "Toque no urso ou na raposa quando a bola entrar no aro. Quebre o muro, acerte o cachecol para marcar dois pontos ou bloqueie a dupla." }
+      "pt-BR": { title: "Neve de volta", description: "Toque no urso ou na raposa quando a bola entrar no aro. Quebre o muro, acerte o cachecol para marcar dois pontos ou bloqueie a dupla." },
+      "vi": {"title": "Trả bạn bóng tuyết", "description": "Nhấn Bear hoặc Fox khi quả bóng vào vòng. Đập vỡ một bức tường, sau đó nhắm vào một chiếc khăn để giành hai điểm hoặc ngăn chặn một cú đôi."},
+      "tr": {"title": "Kartopunu geri al", "description": "Top ringe girdiğinde Ayı ya da Tilki'ye dokun. Duvarı kır, sonra iki puan için bir eşarp hedefle veya çifte bir vuruş durdur."},
+      "id": {"title": "Balas Bola Salju", "description": "Tap Bear atau Fox sebagai bola masuk ke cincin. Merusak dinding, kemudian bertujuan untuk scarf untuk dua poin atau menghentikan double."},
+      "zh-TW": {"title": "雪球還給你", "description": "雪球進圈時點小熊或狐狸回擊。破牆後，瞄準圍巾搶兩分，或打斷雙球保平安。"},
+      "ru": {"title": "Снежок обратно", "description": "Нажмите Медведь или лис, как мяч входит в кольцо. Разбить стену, а затем стремиться к шарф для двух пунктов или остановить двойной."},
+      "it": {"title": "Palla di neve al volo", "description": "Toccare Orso o Fox come la palla entra nel ring. Rompere un muro, poi mirare a una sciarpa per due punti o fermare un doppio."}
     }
   },
   {
@@ -7869,7 +9693,13 @@ window.GAME_LIST = [
       "fr": { title: "Bougie de nuit", description: "Chaque pas vous fait fondre. Passez les portes, ramassez la cire et allumez les lampes." },
       "de": { title: "Kleine Nachtkerze", description: "Jeder Schritt macht dich kleiner. Passiere Tore, sammle Wachs und zünde alle Lampen an." },
       "es": { title: "Velita nocturna", description: "Cada paso te encoge. Pasa bajo los arcos, recoge cera y enciende los faroles." },
-      "pt-BR": { title: "Velinha da noite", description: "Encolha a cada passo. Passe pelos arcos, pegue cera e acenda os lampiões." }
+      "pt-BR": { title: "Velinha da noite", description: "Encolha a cada passo. Passe pelos arcos, pegue cera e acenda os lampiões." },
+      "vi": {"title": "Nến nhỏ đi đêm", "description": "Thu nhỏ từng bước một. Đi vào dưới cổng, thu thập sáp và thắp sáng mọi đèn."},
+      "tr": {"title": "Gece mumu", "description": "Her adımla küçülüyorsun. Kapının altına girin, balmumu toplayın ve her lambayı yakın."},
+      "id": {"title": "Lilin di Malam Hari", "description": "Menurunkan dengan setiap langkah. Bersiap di bawah gerbang, kumpulkan lilin dan nyalakan setiap lampu."},
+      "zh-TW": {"title": "小蠟燭走夜路", "description": "繞幾步變矮過門，再撿蠟長高，點亮所有夜燈。"},
+      "ru": {"title": "Свечка в ночи", "description": "Сжимайтесь с каждым шагом. Подходит под воротами, собирает воск и освещает каждую лампу."},
+      "it": {"title": "Candela nella notte", "description": "Ridurre con ogni passo. Mettiti sotto i cancelli, raccogli la cera e accendi ogni lampada."}
     }
   },
   {
@@ -7889,7 +9719,13 @@ window.GAME_LIST = [
       "fr": { title: "Sandwich à la volée", description: "Retourne chaque pile sur une voisine. Coupe le sandwich pour vérifier chaque couche de la commande." },
       "de": { title: "Sandwich-Wende", description: "Kippe ganze Stapel auf benachbarte Zutaten. Schneide das Sandwich auf und prüfe, ob die Reihenfolge stimmt." },
       "es": { title: "Gira el sándwich", description: "Vuelca cada pila sobre la de al lado. Corta el sándwich y comprueba si cada capa coincide con el pedido." },
-      "pt-BR": { title: "Vira o sanduíche", description: "Vire uma pilha inteira sobre a vizinha. Corte o sanduíche para conferir se cada camada combina com o pedido." }
+      "pt-BR": { title: "Vira o sanduíche", description: "Vire uma pilha inteira sobre a vizinha. Corte o sanduíche para conferir se cada camada combina com o pedido." },
+      "vi": {"title": "Lật bánh kẹp", "description": "Lật toàn bộ đống lên các nguyên liệu lân cận. Cắt bánh sandwich để xem mỗi lớp có phù hợp với thứ tự không."},
+      "tr": {"title": "Sandviçi çevir", "description": "Bütün malzemeleri komşu malzemelere çevir. Sandviçi kesin ve her katmanın sırayla uyup uymadığını kontrol edin."},
+      "id": {"title": "Balik Roti Lapis", "description": "Balikkan tumpukan penuh ke bahan-bahan tetangga. Pecah sandwich untuk melihat apakah setiap lapisan sesuai dengan urutan."},
+      "zh-TW": {"title": "翻面三明治", "description": "把整疊食材翻到鄰格上，切開看看，每一層都和訂單一樣嗎？"},
+      "ru": {"title": "Переверни сэндвич", "description": "Флип целые стопки на соседних ингредиентов. Нарежьте сэндвич, чтобы увидеть, если каждый слой соответствует порядку."},
+      "it": {"title": "Gira il panino", "description": "Capovolgi intere pile sugli ingredienti vicini. Affetta il panino per vedere se ogni strato corrisponde all'ordine."}
     }
   },
   {
@@ -7909,7 +9745,13 @@ window.GAME_LIST = [
       "fr": { title: "Chats sur le toit", description: "Avancez de 1 à 3 cases en ligne droite. Les tuiles tombent derrière vous. Gardez une issue et bloquez l’autre chat." },
       "de": { title: "Dachpfoten", description: "Zieh 1 bis 3 Felder geradeaus. Hinter dir fallen die Ziegel. Sperr die andere Katze ein und halte dir einen Weg frei." },
       "es": { title: "Gatos en el tejado", description: "Avanza de 1 a 3 casillas en línea recta. Las tejas caen a tu paso. Deja una salida para ti y acorrala al otro gato." },
-      "pt-BR": { title: "Gatos no telhado", description: "Ande de 1 a 3 casas em linha reta. As telhas caem atrás de você. Garanta uma saída e encurrale o outro gato." }
+      "pt-BR": { title: "Gatos no telhado", description: "Ande de 1 a 3 casas em linha reta. As telhas caem atrás de você. Garanta uma saída e encurrale o outro gato." },
+      "vi": {"title": "Chừa một viên ngói", "description": "Đi từ 1 đến 3 ô theo đường thẳng. Những tấm gạch phía sau anh rơi ra. Bẫy con mèo kia trước khi anh hết tiền."},
+      "tr": {"title": "Son kiremit", "description": "Bir ile üç taş arasında doğru çizgide hareket et. Arkandaki taşlar düştü. Çatıya ulaşmadan önce diğer kediyi de tuzağa düşür."},
+      "id": {"title": "Genteng Terakhir", "description": "Pindahkan satu sampai tiga ubin dalam garis lurus. Ubin di belakangmu jatuh. Jebakan kucing lain sebelum Anda kehabisan atap."},
+      "zh-TW": {"title": "屋頂留一瓦", "description": "每步橫豎走一到三格，身後的瓦片隨即掉落。給自己留條路，先把對方的小貓困住。"},
+      "ru": {"title": "Последняя черепица", "description": "Перемещение от одного до трех плиток в прямой линии. Плитки за вами падают. Ловушка другой кот, прежде чем вы запустите крыши."},
+      "it": {"title": "L’ultima tegola", "description": "Spostare da una a tre tessere in linea retta. Le tessere dietro di te cadono via. Trappola l'altro gatto prima di esaurire il tetto."}
     }
   },
   {
@@ -7929,7 +9771,13 @@ window.GAME_LIST = [
       "fr": { title: "Un pont en photo", description: "Photographiez les poissons en plein saut pour créer un pont de papier et aider le lapin à traverser." },
       "de": { title: "Klick zur Brücke", description: "Fotografiere springende Fische. Auf den Papierstufen hüpft der Hase ans andere Ufer." },
       "es": { title: "Puente de fotos", description: "Fotografía a los peces que saltan para crear peldaños de papel y ayudar al conejo a cruzar el río." },
-      "pt-BR": { title: "Ponte de fotos", description: "Fotografe os peixes no ar e crie degraus de papel para o coelho atravessar o rio." }
+      "pt-BR": { title: "Ponte de fotos", description: "Fotografe os peixes no ar e crie degraus de papel para o coelho atravessar o rio." },
+      "vi": {"title": "Ghép cầu tí tách", "description": "Chụp ảnh cá nhảy để để lại những bậc thang giấy cho Bunny vượt sông."},
+      "tr": {"title": "Çıtçıt köprü", "description": "Tavşan'ın nehri geçmesi için kağıt adımlarını bırakmak için atlayan balıkları fotoğrafla."},
+      "id": {"title": "Rakit Jembatan", "description": "Foto ikan melompat untuk meninggalkan langkah kertas untuk Bunny menyeberangi sungai."},
+      "zh-TW": {"title": "咔嚓搭橋", "description": "拍下躍起的魚背，留下紙影當臺階，幫小兔一步步過河。"},
+      "ru": {"title": "Собери мост", "description": "Сфотографируй рыбку в прыжке. Её бумажный силуэт станет ступенькой, по которой кролик переберётся через реку."},
+      "it": {"title": "Ponte a incastro", "description": "Foto saltando pesci per lasciare passi di carta per Bunny per attraversare il fiume."}
     }
   },
   {
@@ -7949,7 +9797,13 @@ window.GAME_LIST = [
       "fr": { title: "Poisson-globe", description: "Maintenez pour gonfler et monter. Relâchez tôt pour glisser dans les anneaux étroits." },
       "de": { title: "Kugelfisch", description: "Halte gedrückt, um aufzusteigen. Lass früh los, um durch enge Ringe zu gleiten." },
       "es": { title: "Pez globo", description: "Mantén pulsado para inflarte y subir. Suelta antes para pasar por los aros estrechos." },
-      "pt-BR": { title: "Baiacu", description: "Segure para inflar e subir. Solte antes para deslizar pelos aros estreitos." }
+      "pt-BR": { title: "Baiacu", description: "Segure para inflar e subir. Solte antes para deslizar pelos aros estreitos." },
+      "vi": {"title": "Cá nóc qua vòng", "description": "Chờ để thổi lên và đứng dậy. Để cho nó bay qua những vòng cứng."},
+      "tr": {"title": "Balon balığı ve halkalar", "description": "Sıkışmak ve yükselmek için tut. Sıcak bir yerden geçmek için erken bırak."},
+      "id": {"title": "Ikan Buntal dan Cincin", "description": "Tahan untuk membesar dan naik. Lepaskan lebih awal untuk melesat melalui lingkaran yang ketat."},
+      "zh-TW": {"title": "河豚過圈", "description": "按住讓河豚鼓起上浮，提前鬆手，藉著衝勁鑽過窄環。"},
+      "ru": {"title": "Рыбка и кольца", "description": "Держите, чтобы надуть и подняться. Отпустите раньше, чтобы скользить через плотные обруч."},
+      "it": {"title": "Pesce palla nei cerchi", "description": "Tenere per gonfiare e salire. Lascia andare presto per scivolare attraverso cerchi stretti."}
     }
   },
   {
@@ -7968,7 +9822,13 @@ window.GAME_LIST = [
       "fr": { title: "À table !", description: "Ouvre une boîte qu’un seul chat éveillé voit dans sa ligne ou sa colonne. Une fois repu, il s’endort et bloque la vue." },
       "de": { title: "Futterzeit!", description: "Öffne eine Dose, die nur eine wache Katze in ihrer Zeile oder Spalte sieht. Satt schläft sie dort ein und versperrt die Sicht." },
       "es": { title: "¡A comer!", description: "Abre una lata que solo vea un gato despierto en su fila o columna. Cuando termina, se duerme allí y tapa la vista." },
-      "pt-BR": { title: "Hora do rango!", description: "Abra uma lata que só um gato acordado veja na linha ou na coluna. De barriga cheia, ele dorme ali e bloqueia a visão." }
+      "pt-BR": { title: "Hora do rango!", description: "Abra uma lata que só um gato acordado veja na linha ou na coluna. De barriga cheia, ele dorme ali e bloqueia a visão." },
+      "vi": {"title": "Mở nắp nào!", "description": "Mở một hộp mà chỉ có một con mèo tỉnh táo có thể thấy trong hàng hoặc cột của nó. Một con mèo đầy sẽ cuộn lại và chặn tầm nhìn."},
+      "tr": {"title": "Kavanozu aç!", "description": "Sadece bir uyanık kedinin sıra veya sütun içinde görebileceği bir kutu aç. Tam bir kutu, yuvarlanır ve görüntüyü engeller."},
+      "id": {"title": "Buka Stoples!", "description": "Buka sebuah tin yang hanya satu kucing yang bangun dapat melihatnya di baris atau kolomnya. Kucing penuh akan mengerut dan menghalangi pandangan."},
+      "zh-TW": {"title": "開罐啦！", "description": "點開罐頭，讓橫豎恰好一隻醒貓看見。吃飽的貓趴下了，誰的視線又被擋住了？"},
+      "ru": {"title": "Открой банку!", "description": "Откройте банку, в которой только один кот может видеть в своей строке или колонке. Полная кошка закручивается и блокирует вид."},
+      "it": {"title": "Apri il barattolo!", "description": "Apri una scatola che solo un gatto sveglio può vedere nella sua fila o colonna, un gatto pieno si arriccia e blocca la vista."}
     }
   },
   // 噗通320 · 十款精选
@@ -7989,7 +9849,13 @@ window.GAME_LIST = [
       "fr": { title: "Chats qui s’étirent", description: "Touchez les chats pour les étirer dans le sens des flèches. Dans quel ordre rempliront-ils tout le lit ?" },
       "de": { title: "Katzenstrecken", description: "Tippe die Katzen an, damit sie sich in Pfeilrichtung strecken. In welcher Reihenfolge füllen sie das ganze Bett?" },
       "es": { title: "Gatos de siesta", description: "Toca cada gato para que se estire siguiendo su flecha. ¿En qué orden ocuparán toda la cama?" },
-      "pt-BR": { title: "Gatos se espreguiçam", description: "Toque nos gatos para que se estiquem na direção das setas. Em que ordem eles vão ocupar a cama toda?" }
+      "pt-BR": { title: "Gatos se espreguiçam", description: "Toque nos gatos para que se estiquem na direção das setas. Em que ordem eles vão ocupar a cama toda?" },
+      "vi": {"title": "Mèo vươn vai", "description": "Nhấn vào mỗi con mèo để kéo dài theo mũi tên của nó. Ai đi trước để mọi người có thể ngồi trên giường?"},
+      "tr": {"title": "Gerinen kedi", "description": "Her bir kediyi ok boyunca uzatmak için dokun. Herkes yatağa sıkıca otursun diye önce kim gider?"},
+      "id": {"title": "Kucing Meregang", "description": "Tekan setiap kucing untuk meregang sepanjang anak panahnya. Siapa yang pergi pertama sehingga semua orang cocok dengan rapi di tempat tidur?"},
+      "zh-TW": {"title": "貓咪伸懶腰", "description": "點點小貓，順著箭頭伸懶腰。誰先伸、誰後伸，才能剛好鋪滿整張床？"},
+      "ru": {"title": "Кот потягивается", "description": "Нажмите на каждую кошку, чтобы растянуть вдоль ее стрелы. Кто идет первым, чтобы все могли спокойно лечь на кровать?"},
+      "it": {"title": "Il gatto si stira", "description": "Toccare ogni gatto per allungare lungo la sua freccia. Chi va per primo in modo che tutti si adatti bene sul letto?"}
     }
   },
   {
@@ -8009,7 +9875,13 @@ window.GAME_LIST = [
       "fr": { title: "Taupe et maillet", description: "Soulève une noix pour attirer le maillet. Au cercle rouge, file dans le trou voisin et attrape le cerneau au vol." },
       "de": { title: "Maulwurf & Hammer", description: "Locke den Hammer mit einer Walnuss an. Wird der Ring rot, husche ins Nachbarloch und schnapp dir den Kern." },
       "es": { title: "Topo y mazo", description: "Alza una nuez para atraer al mazo. Cuando el aro se ponga rojo, salta al hoyo vecino y atrapa la nuez al vuelo." },
-      "pt-BR": { title: "Toupeira e martelo", description: "Erga uma noz para atrair o martelo. Quando o aro ficar vermelho, pule para a toca ao lado e pegue a noz no ar." }
+      "pt-BR": { title: "Toupeira e martelo", description: "Erga uma noz para atrair o martelo. Quando o aro ficar vermelho, pule para a toca ao lado e pegue a noz no ar." },
+      "vi": {"title": "Chuột chũi mượn búa", "description": "Giơ một quả hạch lên để lôi kéo cái búa. Khi vòng tròn chuyển sang màu đỏ, nhảy đến lỗ tiếp theo và bắt lấy hạt nhân."},
+      "tr": {"title": "Köstebeğin çekici", "description": "Çekici çekmek için bir ceviz kaldır. Yüzük kırmızı olduğunda, bir sonraki delikten atla ve çekirdeği yakala."},
+      "id": {"title": "Palu Tikus Tanah", "description": "Angkat walnut untuk menarik palu. Ketika cincin berubah menjadi merah, lompat ke lubang berikutnya dan menangkap kernel."},
+      "zh-TW": {"title": "地鼠借錘子", "description": "頂起核桃引來木錘，紅圈一鎖就鑽進鄰洞，張嘴接住彈出的果仁。"},
+      "ru": {"title": "Молоток крота", "description": "Поднять орех, чтобы заманить молот. Когда кольцо станет красным, перейдите в следующую дыру и поймите ядра."},
+      "it": {"title": "Martello della talpa", "description": "Sollevare una noce per attirare il martello. Quando l'anello diventa rosso, salta al buco successivo e prendi il kernel."}
     }
   },
   {
@@ -8029,7 +9901,13 @@ window.GAME_LIST = [
       "fr": { title: "Bonbons en ligne", description: "Pousse un bonbon à gauche, puis joue celui qui sort à droite. Aligne trois bonbons et déclenche une cascade !" },
       "de": { title: "Bonbonschub", description: "Schieb links ein Bonbon hinein und spiel danach das rechte. Bilde Dreierreihen und löse Ketten aus!" },
       "es": { title: "Empuja dulces", description: "Mete un dulce por la izquierda y juega el que salga por la derecha. ¡Alinea tres y encadena jugadas!" },
-      "pt-BR": { title: "Empurra-doces", description: "Empurre um doce pela esquerda e jogue o que sair à direita. Alinhe três e faça combos!" }
+      "pt-BR": { title: "Empurra-doces", description: "Empurre um doce pela esquerda e jogue o que sair à direita. Alinhe três e faça combos!" },
+      "vi": {"title": "Ghép kẹo đậu", "description": "Đẩy một viên kẹo vào từ bên trái và bắt lấy viên bên phải. Đặt 3 người lên hàng và xem trận đấu tiếp theo diễn ra."},
+      "tr": {"title": "Şeker eşleştir", "description": "Sol taraftan bir şekerlemeyi içeriye sok ve sağ taraftaki şekeri yakala. Üç kişilik bir takım oluşturun ve bir sonraki maçın nasıl oynanacağını izleyin."},
+      "id": {"title": "Cocokkan Permen", "description": "Tolak permen dari kiri dan tangkap yang di sebelah kanan. Berbaris tiga dan lihat pertandingan berikutnya jatuh ke tempatnya."},
+      "zh-TW": {"title": "糖豆擠擠消", "description": "從左塞糖，右邊擠出的就是下一顆。算準落點，讓糖豆連著消！"},
+      "ru": {"title": "Конфетные пары", "description": "Нажмите конфеты в слева и поймать один на правом. Выстроить три и смотреть следующий матч падает на место."},
+      "it": {"title": "Confetti in coppia", "description": "Spingere una caramella da sinistra e prendere quello sulla destra. Allineare tre e guardare la prossima partita cadere a posto."}
     }
   },
   {
@@ -8049,7 +9927,13 @@ window.GAME_LIST = [
       "fr": { title: "Capy en vol", description: "Choisis qui saute sur la bascule pour propulser Capy au-dessus de la barre. Au tour suivant, celui qui a sauté s’envole !" },
       "de": { title: "Capy hebt ab", description: "Wer springt auf die Wippe und katapultiert Capy über die Latte? Wer gerade gelandet ist, fliegt als Nächstes!" },
       "es": { title: "Capibara al vuelo", description: "Elige quién salta en el balancín para lanzar al capibara por encima de la barra. ¡Quien aterriza en la tabla vuela después!" },
-      "pt-BR": { title: "Voa, capivara!", description: "Escolha quem pula na gangorra para lançar a capivara por cima da barra. Quem acabou de pular é o próximo a voar!" }
+      "pt-BR": { title: "Voa, capivara!", description: "Escolha quem pula na gangorra para lançar a capivara por cima da barra. Quem acabou de pular é o próximo a voar!" },
+      "vi": {"title": "Capybara bật cao", "description": "Chọn một người nhảy để phóng Capy qua hàng rào. Ai đậu trên cái đòn bẩy thì bay tiếp!"},
+      "tr": {"title": "Zıplayan kapibara", "description": "Capy'yi bardan atacak bir atıcı seçin. Sallantıya inen bir sonraki uçar!"},
+      "id": {"title": "Kapibara Melambung", "description": "Pilih jumper untuk meluncurkan Capy di atas bar. Siapapun yang mendarat di seesaw terbang berikutnya!"},
+      "zh-TW": {"title": "水豚彈上天", "description": "選個搭檔跳上蹺蹺板，把水豚彈過彩杆。下一棒，輪到剛跳下來的它飛了！"},
+      "ru": {"title": "Прыжок капибары", "description": "Выбери напарника и прыгни на качели, чтобы капибара перелетела через цветную планку. В следующем раунде напарники поменяются местами."},
+      "it": {"title": "Capibara in volo", "description": "Scegli un jumper per lanciare Capy sopra il bar. Chi atterra sull'altalena vola il prossimo!"}
     }
   },
   {
@@ -8069,7 +9953,13 @@ window.GAME_LIST = [
       "fr": { title: "Le pont du lapin", description: "Retire des poutres pour bâtir un pont vers le drapeau sans faire tomber la tour du lapin." },
       "de": { title: "Hasenbrücke", description: "Zieh Balken aus dem Turm und bau eine Brücke zur Fahne. Halte den Turm unter dem Häschen im Gleichgewicht." },
       "es": { title: "Puente de madera", description: "Saca vigas para construir un puente hasta la bandera sin derribar la torre del conejo." },
-      "pt-BR": { title: "Ponte do coelho", description: "Tire vigas da torre para montar uma ponte até a bandeira sem deixar o coelho cair." }
+      "pt-BR": { title: "Ponte do coelho", description: "Tire vigas da torre para montar uma ponte até a bandeira sem deixar o coelho cair." },
+      "vi": {"title": "Rút gỗ xây cầu", "description": "Kéo gỗ từ tháp để xây cầu. Giữ thỏ ở trên đỉnh!"},
+      "tr": {"title": "Tahta köprü", "description": "Köprü inşa etmek için kuleden ahşap çek. Tavşanı yukarıda sabit tut!"},
+      "id": {"title": "Tarik Balok Jembatan", "description": "Tarik kayu dari menara untuk membangun jembatan. Jaga kelinci tetap di atas!"},
+      "zh-TW": {"title": "抽木搭橋", "description": "抽出塔裡的木條鋪向小旗，別讓兔子腳下的塔歪了。"},
+      "ru": {"title": "Мост из брусков", "description": "Вытащить леса из башни, чтобы построить мост. Держите кролика стабильным на вершине!"},
+      "it": {"title": "Ponte di legno", "description": "Tirare legname dalla torre per costruire un ponte. Mantenere il coniglio stabile in cima!"}
     }
   },
   {
@@ -8089,7 +9979,13 @@ window.GAME_LIST = [
       "fr": { title: "Aigle et poussins", description: "Ramenez la poule pour bloquer trois piqués, ou jouez l’aigle et anticipez la course du dernier poussin." },
       "de": { title: "Adler und Küken", description: "Dreh mit der Henne um und wehre drei Angriffe ab. Als Adler musst du den Weg des letzten Kükens vorausahnen." },
       "es": { title: "Águila y pollitos", description: "Haz que la gallina vuelva para bloquear tres picados o juega como águila y anticipa el rumbo del último pollito." },
-      "pt-BR": { title: "Águia e pintinhos", description: "Faça a galinha voltar para bloquear três ataques ou jogue como águia e preveja o caminho do último pintinho." }
+      "pt-BR": { title: "Águia e pintinhos", description: "Faça a galinha voltar para bloquear três ataques ou jogue como águia e preveja o caminho do último pintinho." },
+      "vi": {"title": "Đại bàng bắt gà", "description": "Đưa con gà trở lại để ngăn cản ba cú nhảy, hoặc là đại bàng và dự đoán con gà cuối cùng sẽ đi đâu."},
+      "tr": {"title": "Kartal ve civcivler", "description": "Tavuğu geri çevir üç dalgayı engellemek için ya da kartal ol ve son tavuk nereye gidecek tahmin et."},
+      "id": {"title": "Elang dan Anak Ayam", "description": "Putar ayam kembali untuk menghalangi tiga penyelam, atau menjadi elang dan memprediksi di mana ayam terakhir akan pergi."},
+      "zh-TW": {"title": "老鷹抓小雞", "description": "拖著白母雞回身攔住三撲，或換當老鷹，沿著腳印預判隊尾。"},
+      "ru": {"title": "Орёл и цыплята", "description": "Поверните курицу назад, чтобы блокировать три погружения, или быть орлом и предсказать, где последний цыплёнок пойдет."},
+      "it": {"title": "Aquila e pulcini", "description": "Gira la gallina indietro per bloccare tre tuffi, o essere l'aquila e prevedere dove l'ultimo pulcino andrà."}
     }
   },
   {
@@ -8109,7 +10005,13 @@ window.GAME_LIST = [
       "fr": { title: "Fleurs de fil", description: "Tendez un fil entre 47 clous. Variez le pas et les couleurs pour reproduire un motif ou créer votre propre fleur." },
       "de": { title: "Fadenblüte", description: "Wickle bunte Fäden um 47 Nägel. Verändere den Abstand, folge einer Vorlage oder gestalte deine eigene Blüte." },
       "es": { title: "Flores de hilo", description: "Rodea 47 clavos con hilo. Cambia el salto y combina colores para seguir un patrón o crear tu propia flor." },
-      "pt-BR": { title: "Flores de linha", description: "Passe o fio por 47 pinos. Ajuste o salto e sobreponha cores para seguir um modelo ou criar sua própria flor." }
+      "pt-BR": { title: "Flores de linha", description: "Passe o fio por 47 pinos. Ajuste o salto e sobreponha cores para seguir um modelo ou criar sua própria flor." },
+      "vi": {"title": "Quấn chỉ nở hoa", "description": "Gió thổi qua 47 cái. Thay đổi khoảng cách, màu lớp và theo một mẫu hoặc lưu một bông hoa của riêng bạn."},
+      "tr": {"title": "İplikten çiçekler", "description": "Rüzgar 47 iplik etrafında dönüyor. Aralığı değiştirin, renkleri katlayın ve bir desen izleyin veya kendi çiçekinizi kaydedin."},
+      "id": {"title": "Bunga Benang", "description": "Angin berputar sekitar 47 pin. Ubah jarak, warna lapisan dan ikuti pola atau simpan bunga sendiri."},
+      "zh-TW": {"title": "繞線開花", "description": "在木板上繞過 47 枚釘子，調針距、疊綵線。照著花樣繞一圈，或收藏自己的小掛畫。"},
+      "ru": {"title": "Цветы из ниток", "description": "Ветровая нить около 47 штырей. Измените промежутки, слой цветов и следовать образцу или сохранить цветок вашей собственной."},
+      "it": {"title": "Fiori di filo", "description": "Filo di vento intorno a 47 pin. Cambia la spaziatura, i colori dei livelli e segui un motivo o salva un fiore personalizzato."}
     }
   },
   {
@@ -8129,7 +10031,13 @@ window.GAME_LIST = [
       "fr": { title: "Billes en course", description: "Maintiens pour briser les portes avec une bille de fer. Relâche pour flotter en bois. Plonge vers les flèches dorées pour doubler ton rival !" },
       "de": { title: "Kugelrennen", description: "Halte gedrückt, um als Eisenkugel Tore zu durchbrechen. Lass los, um auf dem Wasser zu rollen. Tauche zu den goldenen Pfeilen und überhole Grün!" },
       "es": { title: "Carrera de canicas", description: "Mantén pulsado para romper puertas con la canica de hierro y suelta para flotar con la de madera. ¡Busca las flechas doradas bajo el agua!" },
-      "pt-BR": { title: "Corrida de bolinhas", description: "Segure para quebrar portões com a bolinha de ferro e solte para flutuar com a de madeira. Mergulhe atrás das setas douradas e ultrapasse o rival!" }
+      "pt-BR": { title: "Corrida de bolinhas", description: "Segure para quebrar portões com a bolinha de ferro e solte para flutuar com a de madeira. Mergulhe atrás das setas douradas e ultrapasse o rival!" },
+      "vi": {"title": "Đua bi biến hình", "description": "Giữ để đập vỡ cổng như sắt, thả để bay như gỗ. Lặn xuống tìm mũi tên vàng để vượt qua đối thủ!"},
+      "tr": {"title": "Dönüşen bilyeler", "description": "Demir gibi kapıları kırmak için tut, ahşap gibi yüzmek için bırak. Rakiplerinizi geçebilmek için altın okları dalış!"},
+      "id": {"title": "Balap Kelereng Ajaib", "description": "Pegang untuk menghancurkan gerbang seperti besi, lepaskan untuk mengambang seperti kayu. Selam untuk panah emas untuk melewati pesaing Anda!"},
+      "zh-TW": {"title": "彈珠變身賽", "description": "按住變鐵球撞開木門，鬆手變木球漂過水麵。瞄準水底的金箭頭，抄近路超車！"},
+      "ru": {"title": "Гонка шариков", "description": "Держите, чтобы разрушить ворота, как железо, освободить, чтобы плавать, как дерево. Дайвинг для золотых стрел, чтобы обойти вашего соперника!"},
+      "it": {"title": "Biglie trasformiste", "description": "Tieni premuto per distruggere i cancelli come ferro, rilascia per galleggiare come legno. Tuffati per trovare frecce d'oro per sorpassare il tuo rivale!"}
     }
   },
   {
@@ -8149,7 +10057,13 @@ window.GAME_LIST = [
       "fr": { title: "Sumo de papier", description: "Tape sur la table pour sauter. Reprends ton équilibre et pousse ton rival hors du cercle quand il vacille !" },
       "de": { title: "Papier-Sumo", description: "Tippe auf den Tisch, um zu hüpfen. Steh fest und schieb deinen Gegner aus dem Ring, wenn er wankt!" },
       "es": { title: "Sumo de papel", description: "Toca la mesa para saltar. Recupera el equilibrio y saca del círculo a tu rival cuando se tambalee." },
-      "pt-BR": { title: "Sumô de papel", description: "Bata na mesa para saltar. Firme os pés e empurre o rival para fora do círculo quando ele balançar!" }
+      "pt-BR": { title: "Sumô de papel", description: "Bata na mesa para saltar. Firme os pés e empurre o rival para fora do círculo quando ele balançar!" },
+      "vi": {"title": "Sumo giấy", "description": "Nhấn vào bàn để nhảy. Tìm chỗ đứng, rồi đẩy đối thủ ra ngoài khi họ đang lắc lư!"},
+      "tr": {"title": "Kâğıt sumo", "description": "Zıplamak için masaya dokun. Ayaklarınızın üzerine oturun, sonra rakibiniz sallandığında onu dışarı itiniz!"},
+      "id": {"title": "Sumo Kertas", "description": "Tekan meja untuk melompat. Temukan tempatmu, lalu tolak lawanmu keluar sementara mereka goyang!"},
+      "zh-TW": {"title": "紙片相撲", "description": "敲桌讓紙人向前跳。等雙腳站穩，趁對手搖晃把它頂出圈！"},
+      "ru": {"title": "Бумажное сумо", "description": "Нажмите на таблицу, чтобы прыгать. Найти свою основу, а затем толкать вашего соперника, пока они колеблются!"},
+      "it": {"title": "Sumo di carta", "description": "Toccare il tavolo per saltare. Trova il tuo punto di forza, poi spingi fuori il tuo rivale mentre oscilla!"}
     }
   },
   {
@@ -8169,7 +10083,13 @@ window.GAME_LIST = [
       "fr": { title: "Savon en piste", description: "Chaque tache ne freine le savon qu’une fois. Nettoie le carrelage et rejoins le porte-savon vert." },
       "de": { title: "Seifenflitzer", description: "Jeder Fleck bremst die Seife nur einmal. Wisch alle Fliesen sauber und rutsch zurück in die grüne Schale." },
       "es": { title: "Jabón sobre hielo", description: "Cada mancha frena el jabón una sola vez. Limpia los azulejos y vuelve a la jabonera verde." },
-      "pt-BR": { title: "Sabonete no gelo", description: "Cada mancha só para o sabonete uma vez. Limpe o piso e volte à saboneteira verde." }
+      "pt-BR": { title: "Sabonete no gelo", description: "Cada mancha só para o sabonete uma vez. Limpe o piso e volte à saboneteira verde." },
+      "vi": {"title": "Sân trượt xà phòng", "description": "Mỗi vết bùn chỉ dừng xà phòng một lần. Rửa sạch gạch và bay trở lại cái đĩa xanh."},
+      "tr": {"title": "Sabun pisti", "description": "Her çamurlu yer sabunu sadece bir kez durdurur. Fayansları temizle ve yeşil tabağa geri dön."},
+      "id": {"title": "Arena Seluncur Sabun", "description": "Setiap titik lumpur menghentikan sabun hanya sekali. Singkirkan ubin dan kembali ke piring hijau."},
+      "zh-TW": {"title": "肥皂溜冰場", "description": "泥點能讓肥皂剎車，卻只能用一次。洗淨瓷磚，滑回綠皂盒。"},
+      "ru": {"title": "Мыльный каток", "description": "Каждое грязное место останавливает мыло только один раз. Протрите плитки чистыми и скольжение обратно к зеленой тарелке."},
+      "it": {"title": "Pista di sapone", "description": "Ogni punto fangoso ferma il sapone solo una volta. Pulire le piastrelle pulite e scivolare di nuovo al piatto verde."}
     }
   },
   // 噗通330 · 十款精选
@@ -8190,7 +10110,13 @@ window.GAME_LIST = [
       "fr": { title: "Chatons sous la pluie", description: "Incline les parapluies pour abriter les chatons et donner à chaque fleur juste assez de pluie." },
       "de": { title: "Kätzchen im Regen", description: "Kippe die Schirme, halte die Kätzchen trocken und gib jeder Blume genau genug Regen." },
       "es": { title: "Gatitos bajo la lluvia", description: "Inclina los paraguas para proteger a los gatitos y dar a cada flor las gotas que necesita." },
-      "pt-BR": { title: "Gatinhos na chuva", description: "Incline os guarda-chuvas para proteger os gatinhos e dar a cada flor a quantidade certa de chuva." }
+      "pt-BR": { title: "Gatinhos na chuva", description: "Incline os guarda-chuvas para proteger os gatinhos e dar a cada flor a quantidade certa de chuva." },
+      "vi": {"title": "Cho mèo mượn ô", "description": "Đưa dù xuống để giữ cho mèo con khô và cho mỗi bông hoa đủ mưa."},
+      "tr": {"title": "Kediye bir şemsiye", "description": "Kedi yavrularını kuru tutmak için şemsiyeleri eğip her çiçek için yeterli yağmur ver."},
+      "id": {"title": "Payung untuk Kucing", "description": "Miringkan payung untuk menjaga kucing kering dan memberi setiap bunga hanya cukup hujan."},
+      "zh-TW": {"title": "小貓借把傘", "description": "挪一挪傘，護住小貓，把雨滴沿著傘尖送進花盆，一滴不多，一滴不少。"},
+      "ru": {"title": "Зонтик для кота", "description": "Наклон зонтики, чтобы держать котят сухими и дать каждому цветку как раз достаточно дождя."},
+      "it": {"title": "Ombrello per il micio", "description": "Inclina gli ombrelli per mantenere i gattini asciutti e dare a ogni fiore la pioggia giusta."}
     }
   },
   {
@@ -8210,7 +10136,13 @@ window.GAME_LIST = [
       "fr": { title: "Les osselets", description: "Lance le galet blanc, ramasse le bon nombre de galets colorés et rattrape le blanc au vol." },
       "de": { title: "Steinchenspiel", description: "Wirf den weißen Stein hoch, sammle die richtige Zahl bunter Steine und fang den weißen wieder auf." },
       "es": { title: "Piedritas", description: "Lanza la piedra blanca, recoge la cantidad indicada de piedras de color y atrapa la blanca al caer." },
-      "pt-BR": { title: "Cinco Marias", description: "Jogue a pedra branca para o alto, pegue a quantidade certa de pedras coloridas e apanhe a branca na descida." }
+      "pt-BR": { title: "Cinco Marias", description: "Jogue a pedra branca para o alto, pegue a quantidade certa de pedras coloridas e apanhe a branca na descida." },
+      "vi": {"title": "Chơi chuyền sỏi", "description": "Ném sỏi trắng, lấy số đá đúng, rồi bắt nó trên đường xuống."},
+      "tr": {"title": "Beştaş", "description": "Beyaz kayacı at, doğru sayıda taş topla, sonra aşağı inerken onu yakala."},
+      "id": {"title": "Tangkap Kerikil", "description": "Lempar batu putih, ambil jumlah batu yang tepat, lalu tangkap di jalan turun."},
+      "zh-TW": {"title": "抓石子兒", "description": "拋起白石，趁它在空中抓夠彩石。等它落進綠帶，穩穩接住！"},
+      "ru": {"title": "Пять камешков", "description": "Бросьте белый камень, выкопать правильное количество камней, а затем поймать его на пути вниз."},
+      "it": {"title": "Gioco dei sassolini", "description": "Lancia il ciottolo bianco, raccogli il giusto numero di pietre e poi catturalo mentre scendi."}
     }
   },
   {
@@ -8230,7 +10162,13 @@ window.GAME_LIST = [
       "fr": { title: "Renard en cavale", description: "À chaque échec, le renard gagne un terrier voisin. Dans quel ordre les fouiller pour le coincer ?" },
       "de": { title: "Fuchs auf der Flucht", description: "Bei jedem Fehlgriff huscht der Fuchs zum Nachbarbau. In welcher Reihenfolge sperrst du alle Fluchtwege?" },
       "es": { title: "Zorro a la fuga", description: "Cada vez que fallas, el zorro salta a una madriguera vecina. Encuentra el orden que le cierre todas las salidas." },
-      "pt-BR": { title: "Raposa em fuga", description: "A cada erro, a raposa pula para uma toca vizinha. Descubra a ordem certa para fechar todas as saídas." }
+      "pt-BR": { title: "Raposa em fuga", description: "A cada erro, a raposa pula para uma toca vizinha. Descubra a ordem certa para fechar todas as saídas." },
+      "vi": {"title": "Cáo đổi hang", "description": "Mỗi cô gái gửi con cáo đến một cái hang gần đó. Anh có thể ngăn chặn mọi cuộc trốn thoát không?"},
+      "tr": {"title": "Tilki yuva değiştiriyor", "description": "Her kız tilkiyi komşu yuvasına gönderir. Her kaçışı engelleyebilir misin?"},
+      "id": {"title": "Rubah Pindah Sarang", "description": "Setiap miss mengirimkan rubah ke sarang tetangga. Bisakah kau menghentikan setiap pelarian?"},
+      "zh-TW": {"title": "狐狸換洞啦", "description": "每次查空，狐狸就跳到相鄰的洞。算好查洞順序，堵住所有逃跑路線！"},
+      "ru": {"title": "Лиса меняет норку", "description": "Каждая мисс отправляет лису в соседнюю нору. Можете ли вы блокировать каждый побег?"},
+      "it": {"title": "La volpe cambia tana", "description": "Ogni miss invia la volpe a una tana vicina. Riesci a bloccare ogni fuga?"}
     }
   },
   {
@@ -8250,7 +10188,13 @@ window.GAME_LIST = [
       "fr": { title: "Le ver à soie", description: "Croque le vert pour faire tomber le jaune sans faire tomber les coccinelles." },
       "de": { title: "Seidenraupe", description: "Knabbere am Grün, bis Gelb fällt. Lass die Käfer auf dem Blatt!" },
       "es": { title: "Gusanito de seda", description: "Muerde lo verde para que caiga lo amarillo sin que se caigan las mariquitas." },
-      "pt-BR": { title: "Bichinho-da-seda", description: "Morda o verde para derrubar o amarelo sem deixar as joaninhas caírem." }
+      "pt-BR": { title: "Bichinho-da-seda", description: "Morda o verde para derrubar o amarelo sem deixar as joaninhas caírem." },
+      "vi": {"title": "Tằm ăn lá", "description": "Cắn những mảng xanh để rơi những mảng vàng. Giữ con bọ cạp trên lá!"},
+      "tr": {"title": "İpekböceği", "description": "Yeşil lekeleri çiğneyerek sarı lekeleri düşür. Yapraklardaki kızılcıkları tut!"},
+      "id": {"title": "Ulat Makan Daun", "description": "Nibble patch hijau untuk melepaskan yang kuning. Jaga kupu-kupu di daun!"},
+      "zh-TW": {"title": "蠶寶啃樹葉", "description": "咬斷綠葉，讓黃葉掉下來喂蠶寶，給瓢蟲留條路。"},
+      "ru": {"title": "Голодный шелкопряд", "description": "Клепать зеленые пятна, чтобы сбросить желтые. Держите бобры на листе!"},
+      "it": {"title": "Baco da seta", "description": "Sniff le patch verdi per far cadere quelli gialli. Mantenere le coccinelle sulla foglia!"}
     }
   },
   {
@@ -8270,7 +10214,13 @@ window.GAME_LIST = [
       "fr": { title: "Marelle à la craie", description: "Lance ton sac, saute de case en case et ramasse-le au retour. Défie un ami au chrono !" },
       "de": { title: "Hüpfkästchen", description: "Wirf das Säckchen, hüpf die Kästchen ab und sammle es auf dem Rückweg ein. Wer ist schneller?" },
       "es": { title: "Rayuela de tiza", description: "Lanza el saquito, salta por las casillas y recógelo al volver. ¡Compite con un amigo!" },
-      "pt-BR": { title: "Amarelinha de giz", description: "Jogue o saquinho, pule pelas casas e pegue o saquinho na volta. Quem chega primeiro?" }
+      "pt-BR": { title: "Amarelinha de giz", description: "Jogue o saquinho, pule pelas casas e pegue o saquinho na volta. Quem chega primeiro?" },
+      "vi": {"title": "Nhảy lò cò", "description": "Quăng một cái túi đậu, nhảy lên những hình vuông và lấy nó lên trên đường về. Đua với bạn!"},
+      "tr": {"title": "Seksek", "description": "Bir fasulye torbası at, kireç karelerine tırman ve geri döndüğün zaman onu al. Arkadaşla yarış!"},
+      "id": {"title": "Engklek Kapur", "description": "Lemparkan tas beanbag, naik ke atas kapur persegi dan ambil di jalan kembali. Balas temanmu!"},
+      "zh-TW": {"title": "粉筆跳房子", "description": "投出沙包，單腳雙腳跳過粉筆格，折返撿包，和同桌比比誰更快。"},
+      "ru": {"title": "Классики мелом", "description": "Бросьте мешок, поднимитесь на квадраты из мела и поднимите его на обратном пути. Гонка друга!"},
+      "it": {"title": "Campana col gesso", "description": "Lancia un sacco di fagioli, salta sui quadrati di gesso e raccoglilo sulla via del ritorno. Gara un amico!"}
     }
   },
   {
@@ -8290,7 +10240,13 @@ window.GAME_LIST = [
       "fr": { title: "Cornet en équilibre", description: "Glisse le cornet sous les boules et garde l’équilibre une seconde pour la cerise !" },
       "de": { title: "Wackeleis!", description: "Fang die Kugeln auf dem wackelnden Eisturm. Halte ihn für die Kirsche eine Sekunde still!" },
       "es": { title: "¡Que no se caiga!", description: "Mueve el cono para atrapar las bolas de helado. ¡Mantén el equilibrio un segundo para poner la guinda!" },
-      "pt-BR": { title: "Segura o sorvete!", description: "Mova a casquinha para pegar as bolas de sorvete. Equilibre tudo por um segundo para ganhar a cereja!" }
+      "pt-BR": { title: "Segura o sorvete!", description: "Mova a casquinha para pegar as bolas de sorvete. Equilibre tudo por um segundo para ganhar a cereja!" },
+      "vi": {"title": "Kem đừng đổ!", "description": "Đẩy cái nón để bắt những con cá trên đống đồ bị rơi. Giữ nó yên cho một trái nho!"},
+      "tr": {"title": "Dondurma düşmesin!", "description": "Konusu kaydırarak, sarsılan yığındaki kaşıkları yakala. Kirş için sabit tut!"},
+      "id": {"title": "Es Krim Jangan Jatuh!", "description": "Slide kerucut untuk menangkap scoops pada tumpukan goncang. Tahan untuk ceri!"},
+      "zh-TW": {"title": "冰淇淋別倒！", "description": "拖曳甜筒，讓搖晃的塔頂接住冰淇淋。穩住一秒，添上櫻桃！"},
+      "ru": {"title": "Удержи мороженое!", "description": "Скользите конус, чтобы поймать лопатки на колебания стек. Держи его на вишне!"},
+      "it": {"title": "Non far cadere il gelato!", "description": "Fai scorrere il cono per prendere le palline sulla pila ondeggiante. Tenerlo fermo per una ciliegia!"}
     }
   },
   {
@@ -8310,7 +10266,13 @@ window.GAME_LIST = [
       "fr": { title: "Duel d’écureuils", description: "Choisis un tas sur ta ligne pour imposer une colonne à l’écureuil. Qui ramassera le plus de glands ?" },
       "de": { title: "Eichelduell", description: "Du wählst einen Haufen in deiner Reihe, das Hörnchen in derselben Spalte. Wer sammelt mehr Eicheln?" },
       "es": { title: "Duelo de bellotas", description: "Elige un montón de tu fila. La ardilla tendrá que jugar en esa columna. ¿Quién reunirá más bellotas?" },
-      "pt-BR": { title: "Duelo de bolotas", description: "Escolha uma pilha na sua linha. O esquilo joga na mesma coluna. Quem vai juntar mais bolotas?" }
+      "pt-BR": { title: "Duelo de bolotas", description: "Escolha uma pilha na sua linha. O esquilo joga na mesma coluna. Quem vai juntar mais bolotas?" },
+      "vi": {"title": "Giành quả thông", "description": "Chọn một đống trong hàng của bạn để đặt cột của sóc. Anh có thể thu thập thêm nhiều cây đậu không?"},
+      "tr": {"title": "Kozalak düellosu", "description": "Sincap sütununu belirlemek için satırın içinde bir yığın seçin. Daha fazla maden toplayabilir misin?"},
+      "id": {"title": "Rebutan Pinus", "description": "Pilih tumpukan di baris Anda untuk menetapkan kolom tupai. Bisakah kau mengumpulkan lebih banyak ekor kuda?"},
+      "zh-TW": {"title": "橫豎搶松果", "description": "你橫著拿一堆，松鼠就得從同一列拿。誰能把更多松果帶回家？"},
+      "ru": {"title": "Битва за шишки", "description": "Выберите стопку в вашем ряду, чтобы установить колонку белки. Можете ли вы собрать больше желудей?"},
+      "it": {"title": "Sfida di pigne", "description": "Scegli un mucchio nella tua fila per impostare la colonna dello scoiattolo. Riesci a raccogliere più ghiande?"}
     }
   },
   {
@@ -8330,7 +10292,13 @@ window.GAME_LIST = [
       "fr": { title: "Chat et souris", description: "Le chat chasse les souris, la souris vise le fromage. À chaque coup, le pion se retourne." },
       "de": { title: "Katz und Maus", description: "Katzen fangen Mäuse, Mäuse holen den Käse. Nach jedem Zug dreht sich der Stein um." },
       "es": { title: "Gato y ratón", description: "El gato atrapa ratones y el ratón busca el queso. La ficha se da la vuelta con cada jugada." },
-      "pt-BR": { title: "Gato e rato", description: "O gato pega ratos e o rato busca o queijo. A peça vira a cada jogada." }
+      "pt-BR": { title: "Gato e rato", description: "O gato pega ratos e o rato busca o queijo. A peça vira a cada jogada." },
+      "vi": {"title": "Cờ lật mèo chuột", "description": "Mèo bắt chuột. Chuột nhảy theo chiều chéo để lấy pho mát. Mỗi bước đi sẽ lật ngược quân của anh."},
+      "tr": {"title": "Kedi fare oyunu", "description": "Kediler fareleri yakalar. Fareler peynir için diagonal olarak zıplarlar. Her hareketle taşlarınızı çevirirsiniz."},
+      "id": {"title": "Papan Kucing Tikus", "description": "Kucing menangkap tikus. Tikus melompat diagonal untuk keju. Setiap gerakan merubah bagianmu."},
+      "zh-TW": {"title": "貓鼠翻翻棋", "description": "貓直走撲鼠，鼠斜跳拿乳酪，每走一步就翻面。"},
+      "ru": {"title": "Кошки-мышки", "description": "Кошки ловят мышей. Мыши скакать по диагонали для сыра. Каждый ход переворачивает вашу фигуру."},
+      "it": {"title": "Gatto e topo", "description": "I gatti catturano i topi. Topi hop diagonalmente per il formaggio. Ogni mossa capovolge il tuo pezzo."}
     }
   },
   {
@@ -8350,7 +10318,13 @@ window.GAME_LIST = [
       "fr": { title: "Gelées complices", description: "Fais glisser toutes les gelées d’une case. Aide-toi des rochers pour réunir chaque couleur." },
       "de": { title: "Geleefreunde", description: "Wische, um alle Gelees ein Feld zu bewegen. Nutze die Steine und verbinde gleiche Farben." },
       "es": { title: "Gelatinas amigas", description: "Desliza todas las gelatinas una casilla. Usa las rocas para juntar las del mismo color." },
-      "pt-BR": { title: "Gelatinas amigas", description: "Deslize todas as gelatinas uma casa. Use as pedras para juntar as da mesma cor." }
+      "pt-BR": { title: "Gelatinas amigas", description: "Deslize todas as gelatinas uma casa. Use as pedras para juntar as da mesma cor." },
+      "vi": {"title": "Thạch dẻo dính", "description": "Nhấn để di chuyển tất cả các viên kẹo một ô. Dùng đá để mang mỗi màu lại với nhau."},
+      "tr": {"title": "Yapışkan jöle", "description": "Tüm jelleri bir kare hareket ettirmek için kaydır. Her renk için taş kullan."},
+      "id": {"title": "Jeli Lengket", "description": "Seret untuk memindahkan semua jelly satu kotak. Gunakan batu untuk membawa setiap warna bersama-sama."},
+      "zh-TW": {"title": "果凍黏黏碰", "description": "滑一下，全體挪一格。借石頭擋一擋，讓同色果凍黏成一團。"},
+      "ru": {"title": "Липкое желе", "description": "Перетащить, чтобы переместить все желе один квадрат. Используйте камни, чтобы привести каждый цвет вместе."},
+      "it": {"title": "Gelatine appiccicose", "description": "Swipe per spostare tutte le gelatine di un quadrato. Usa le rocce per unire i colori."}
     }
   },
   {
@@ -8370,7 +10344,13 @@ window.GAME_LIST = [
       "fr": { title: "Atelier marbré", description: "Déposez l’encre sur l’eau, étirez les couleurs et créez un marque-page marbré." },
       "de": { title: "Marmorieratelier", description: "Tropfe Tusche aufs Wasser, kämme die Farben und gestalte ein marmoriertes Lesezeichen." },
       "es": { title: "Taller de jaspeado", description: "Deja caer tinta en el agua y peina los colores para crear un marcapáginas jaspeado." },
-      "pt-BR": { title: "Ateliê marmorizado", description: "Pingue tinta na água e penteie as cores para criar um marcador marmorizado." }
+      "pt-BR": { title: "Ateliê marmorizado", description: "Pingue tinta na água e penteie as cores para criar um marcador marmorizado." },
+      "vi": {"title": "In tranh mặt nước", "description": "Đổ mực lên nước, cạo sạch màu sắc và in một trang sách bằng đá cẩm thạch."},
+      "tr": {"title": "Ebru atölyesi", "description": "Suya mürekkep dök, renkleri ütüle ve mermer bir sayfaya bas."},
+      "id": {"title": "Seni Cetak Air", "description": "Tinggalkan tinta di air, sisir warnanya dan cetak bookmark marmer."},
+      "zh-TW": {"title": "水上拓畫鋪", "description": "在水上滴墨，梳開層層色環，把喜歡的花紋印成書籤。"},
+      "ru": {"title": "Узоры на воде", "description": "Капля чернил на воду, расчесать цвета и печатать мраморные закладки."},
+      "it": {"title": "Stampe sull’acqua", "description": "Gocciolare l'inchiostro sull'acqua, pettinare i colori e stampare un segnalibro marmorizzato."}
     }
   },
   // 噗通340 · 塔防十选
@@ -8391,7 +10371,13 @@ window.GAME_LIST = [
       "fr": { title: "Alerte au miel", description: "Les fourmis lâchent leur armure en emportant les pots. Place des arbalètes et de la cire pour récupérer le miel de l’ourson." },
       "de": { title: "Honig in Gefahr", description: "Mit Honig im Gepäck verlieren die Ameisen ihren Rüstungsschutz. Hol dem Bären mit Armbrüsten und Wachs die Töpfe zurück." },
       "es": { title: "¡A por la miel!", description: "Las hormigas dejan la armadura al cargar la miel. Coloca ballestas y cera para recuperar los tarros del osito." },
-      "pt-BR": { title: "Em defesa do mel", description: "Ao carregar o mel, as formigas largam a armadura. Use balestras e cera nas bifurcações para recuperar os potes do ursinho." }
+      "pt-BR": { title: "Em defesa do mel", description: "Ao carregar o mel, as formigas largam a armadura. Use balestras e cera nas bifurcações para recuperar os potes do ursinho." },
+      "vi": {"title": "Bảo vệ mật ong", "description": "Bộ giáp trên đường vào, dễ bị tổn thương trên đường ra. Đặt cung và bẫy sáp để lấy lại mật gấu."},
+      "tr": {"title": "Balı koru", "description": "Girdiği zaman zırhlı, çıktığı zaman savunmasız. Ayıların balı geri kazanmak için arpalık ve balmumu tuzaklar yerleştir."},
+      "id": {"title": "Lindungi Madu", "description": "Bersenjata di jalan masuk, rentan di jalan keluar. Tetapkan panah dan perangkap lilin untuk memenangkan kembali madu beruang."},
+      "zh-TW": {"title": "蜂蜜保衛戰", "description": "披甲進，背蜜逃！沿岔路佈下弩塔和蜜蠟，等螞蟻轉身，幫小熊奪回蜜罐。"},
+      "ru": {"title": "Защити мёд", "description": "Броневая на входе, уязвимая на выходе. Установите арбалеты и восковые ловушки, чтобы вернуть медведя меда."},
+      "it": {"title": "Difendi il miele", "description": "Armato sulla via d'ingresso, vulnerabile sulla via d'uscita. Imposta balestre e trappole di cera per riprenderti il miele dell'orso."}
     }
   },
   {
@@ -8411,7 +10397,13 @@ window.GAME_LIST = [
       "fr": { title: "Le petit train de nuit", description: "Un train pour trois cols. Choisis tes wagons et surveille les horaires pour arriver en gare avant les boules de suie." },
       "de": { title: "Nachtwache auf Schienen", description: "Ein Zug für drei Pässe. Wähle deine Waggons und lies den Fahrplan, um vor den Rußgeistern am Bahnhof zu sein." },
       "es": { title: "El tren de guardia", description: "Un tren para tres pasos de montaña. Elige tus vagones y consulta el horario para llegar antes que las bolitas de hollín." },
-      "pt-BR": { title: "O trem da vigília", description: "Um trem para três passos de montanha. Escolha os vagões e confira os horários para chegar antes das bolinhas de fuligem." }
+      "pt-BR": { title: "O trem da vigília", description: "Um trem para três passos de montanha. Escolha os vagões e confira os horários para chegar antes das bolinhas de fuligem." },
+      "vi": {"title": "Tàu gác đêm", "description": "Một chuyến tàu, ba đèo núi. Chọn xe và đọc lịch trình để đánh bại những con quái vật mùi khói đến mỗi trạm."},
+      "tr": {"title": "Gece nöbeti treni", "description": "Bir tren, üç dağ geçidi. Arabalarınızı seçin ve her durağa kadar soğuk spritler'i yenmek için zaman çizelgesini okuyun."},
+      "id": {"title": "Kereta Penjaga Malam", "description": "Satu kereta, tiga jalur gunung. Pilih mobilmu dan baca jadwal untuk mengalahkan sprite-sprite kotoran ke setiap halte."},
+      "zh-TW": {"title": "守夜小火車", "description": "一列炮車守三座山口。看好來襲時刻，換上合適的車廂，趕在小煤球前頭到站。"},
+      "ru": {"title": "Ночной поезд", "description": "Один поезд, три горных перевала. Выберите свои автомобили и прочитать расписание, чтобы победить сажи спиритов на каждой остановке."},
+      "it": {"title": "Trenino di guardia", "description": "Un treno, tre passi. Scegli le tue auto e leggere l'orario per battere gli sprite fuliggine ad ogni fermata."}
     }
   },
   {
@@ -8431,7 +10423,13 @@ window.GAME_LIST = [
       "fr": { title: "Les tisseuses de nuit", description: "Tends des fils au détour des sentiers avec deux araignées pour protéger le creux de l’arbre des papillons de nuit." },
       "de": { title: "Nachtwache im Spinnwald", description: "Spanne mit zwei kleinen Spinnen Fäden über kurvige Waldwege und halte die Motten von der leuchtenden Baumhöhle fern." },
       "es": { title: "Guardia de seda", description: "Tiende hilos por los senderos del bosque y ayuda a dos arañitas a proteger el refugio iluminado de las polillas." },
-      "pt-BR": { title: "Vigília de seda", description: "Estique fios nas curvas das trilhas e ajude duas aranhinhas a proteger o oco iluminado da árvore contra as mariposas." }
+      "pt-BR": { title: "Vigília de seda", description: "Estique fios nas curvas das trilhas e ajude duas aranhinhas a proteger o oco iluminado da árvore contra as mariposas." },
+      "vi": {"title": "Tơ nhện giữ rừng", "description": "Đưa tơ lụa qua những con đường vòng xoáy và giúp hai con nhện nhỏ giữ bướm khỏi cái hố đèn."},
+      "tr": {"title": "Ormanın ağı", "description": "Eğri çizgili yolların üzerinde ipek ör ve iki küçük örümceğin lambalı yuvadan keselileri uzak tutmasına yardım et."},
+      "id": {"title": "Jaring Penjaga Hutan", "description": "Merapatkan sutra melewati jalur yang melengkung dan membantu dua laba-laba kecil menjaga moth keluar dari lubang lampu."},
+      "zh-TW": {"title": "蛛絲守林夜", "description": "牽絲繞過彎彎林道，和兩隻小蜘蛛一起攔住夜蛾，守住亮燈的樹洞。"},
+      "ru": {"title": "Паутина над лесом", "description": "Протяните шелк через извилистые тропы и помочь двум маленьким паукам держать моли из лампа освещенная полости."},
+      "it": {"title": "Ragnatela nel bosco", "description": "Allunga la seta attraverso sentieri tortuosi e aiuta due piccoli ragni a tenere le falene fuori dalla cavità illuminata."}
     }
   },
   {
@@ -8451,7 +10449,13 @@ window.GAME_LIST = [
       "fr": { title: "Le col des esprits", description: "Bloquez les géants de pierre sous les flèches et envoyez du renfort ailleurs. Dans la brume, le roi change de piste !" },
       "de": { title: "Pass der Geister", description: "Halt Steinriesen im Pfeilhagel fest und schick Hilfe zum anderen Pfad. Im Nebel wechselt der König den Weg!" },
       "es": { title: "Paso de los espíritus", description: "Detén a las bestias de piedra bajo las flechas y refuerza la otra senda. ¡El rey cambia de ruta en la niebla!" },
-      "pt-BR": { title: "Passagem dos espíritos", description: "Segure as feras de pedra sob as flechas e reforce a outra trilha. O rei muda de rota na névoa!" }
+      "pt-BR": { title: "Passagem dos espíritos", description: "Segure as feras de pedra sob as flechas e reforce a outra trilha. O rei muda de rota na névoa!" },
+      "vi": {"title": "Đèo trấn yêu", "description": "Đánh chết những con quái vật đá dưới mũi tên và gửi anh hùng của anh đến đường mòn khác. Cẩn thận với vua trong sương mù!"},
+      "tr": {"title": "Canavar geçidi", "description": "Taş canavarları ok ateşine tutuştur ve kahramanını diğer izlere gönder. Sis içindeki kralı izle!"},
+      "id": {"title": "Benteng Penakluk Siluman", "description": "Pin binatang batu di bawah panah dan mengirim pahlawan Anda ke jejak yang lain. Perhatikan raja di kabut!"},
+      "zh-TW": {"title": "山海鎮妖關", "description": "盾兵把石甲妖攔在弓樓下，調劍客馳援另一路。霧起時，留心妖王換道！"},
+      "ru": {"title": "Застава духов", "description": "Прикрепите каменные звери под стрельбой и отправьте своего героя на другую тропу. Смотрите за королём в тумане!"},
+      "it": {"title": "Valico dei demoni", "description": "Pin bestie di pietra sotto il fuoco di freccia e inviare il vostro eroe per l'altro sentiero. Guarda per il re nella nebbia!"}
     }
   },
   {
@@ -8471,7 +10475,13 @@ window.GAME_LIST = [
       "fr": { title: "Les tours des marées", description: "Déplacez les canons sur leurs radeaux au gré des marées. Ouvrez la vanne quand les crabes se regroupent pour sauver le phare !" },
       "de": { title: "Gezeitenwacht", description: "Lass deine Kanonen mit der Flut ans andere Ufer treiben. Öffne die Schleuse, wenn sich die Krabben vor dem Leuchtturm sammeln!" },
       "es": { title: "Torres de marea", description: "Lleva los cañones en balsa con la marea. ¡Abre la compuerta cuando se junten los cangrejos y protege el faro!" },
-      "pt-BR": { title: "Torres da maré", description: "Mova os canhões de jangada com a maré. Quando os caranguejos se juntarem, abra a comporta para proteger o farol!" }
+      "pt-BR": { title: "Torres da maré", description: "Mova os canhões de jangada com a maré. Quando os caranguejos se juntarem, abra a comporta para proteger o farol!" },
+      "vi": {"title": "Tháp canh thủy triều", "description": "Đọc thủy triều và bảo vệ hải đăng. Đưa pháo qua vịnh và mở cửa khi con cua tụ tập!"},
+      "tr": {"title": "Gelgit kulesi", "description": "Gelgitleri oku ve deniz fenerini koru. Topları koyda yüzdür ve yengeçler bir araya geldiğinde kapıyı aç!"},
+      "id": {"title": "Menara Pasang", "description": "Baca pasang surut dan jaga lampu neon. Meriam mengambang di sepanjang teluk dan buka pintu air ketika kepiting berkumpul!"},
+      "zh-TW": {"title": "潮汐哨塔", "description": "看潮汐，守燈塔。讓木筏炮隨浪換岸，趁蟹群擠在一處時開閘！"},
+      "ru": {"title": "Башни прилива", "description": "Читайте приливы и охраняйте маяк. Плавать пушки через залив и открыть шлюз, когда крабы куча вверх!"},
+      "it": {"title": "Torri di marea", "description": "Leggere le maree e custodire il faro. Fai galleggiare i cannoni sulla baia e apri la chiusa quando i granchi si radunano!"}
     }
   },
   {
@@ -8491,7 +10501,13 @@ window.GAME_LIST = [
       "fr": { title: "L’arsenal des écureuils", description: "Aiguille les pommes de pin vers les canons. Gardes-en deux pour un obus perforant contre le roi des scarabées !" },
       "de": { title: "Zapfenarsenal", description: "Lenke die Zapfen zu den Kanonen. Presse zwei zu einem Panzerbrecher für den Käferkönig!" },
       "es": { title: "Arsenal de piñas", description: "Dirige las piñas hacia los cañones. ¡Reserva dos para fabricar un proyectil perforante contra el rey escarabajo!" },
-      "pt-BR": { title: "Arsenal de pinhas", description: "Envie pinhas aos canhões pelas esteiras. Guarde duas para fazer um projétil perfurante contra o rei dos besouros!" }
+      "pt-BR": { title: "Arsenal de pinhas", description: "Envie pinhas aos canhões pelas esteiras. Guarde duas para fazer um projétil perfurante contra o rei dos besouros!" },
+      "vi": {"title": "Kho vũ khí quả thông", "description": "Đưa những cái quả thông tới pháo của anh. Chỉ còn hai viên để bắn xuyên giáp khi Beetle King đến!"},
+      "tr": {"title": "Kozalak cephaneliği", "description": "Topunuza çam fıstığı yol ver. Böcek Kralı geldiğinde zırh kırıcı bir atış için ikisini sakla!"},
+      "id": {"title": "Gudang Senjata Pinus", "description": "Rute pinus ke meriam Anda. Simpan dua untuk peluru penembus perisai ketika Beetle King tiba!"},
+      "zh-TW": {"title": "松果兵工廠", "description": "撥動傳送帶岔口，把松果送上炮臺。留兩顆壓成穿甲彈，等甲蟲王露面！"},
+      "ru": {"title": "Арсенал шишек", "description": "Маршрут шишки к вашим пушкам. Сохраните два для бронебойного выстрела, когда придет Король Жуков!"},
+      "it": {"title": "Arsenale di pigne", "description": "Instradare pigne ai tuoi cannoni. Salvane due per un colpo che perfora le armature quando arriva il Re degli Scarafaggi!"}
     }
   },
   {
@@ -8511,7 +10527,13 @@ window.GAME_LIST = [
       "fr": { title: "Givre et tonnerre", description: "Placez vos talismans pour tremper, geler et briser les esprits. Le vent les repousse dans l’eau." },
       "de": { title: "Frost und Donner", description: "Stelle Türme auf, durchnässe und gefriere die Geister. Blitze zerschmettern das Eis, Wind treibt sie zurück." },
       "es": { title: "Hielo y trueno", description: "Coloca talismanes para empapar y congelar a los espíritus. Rompe el hielo con rayos o empújalos al agua." },
-      "pt-BR": { title: "Gelo e trovão", description: "Use talismãs para molhar e congelar os espíritos. Quebre o gelo com raios ou sopre os fugitivos de volta à água." }
+      "pt-BR": { title: "Gelo e trovão", description: "Use talismãs para molhar e congelar os espíritos. Quebre o gelo com raios ou sopre os fugitivos de volta à água." },
+      "vi": {"title": "Bùa băng sấm", "description": "Đặt lính gác dọc theo đường đi. Đun sôi, đông lạnh và đập nát linh hồn, hoặc thổi chúng trở lại hồ."},
+      "tr": {"title": "Buz ve yıldırım", "description": "Yol boyunca gözetleme kurmak. Ruhları ıslat, donduru ve parçala, ya da havuzun içine fırlat."},
+      "id": {"title": "Jimat Es dan Petir", "description": "Tetapkan penjaga di sepanjang jejak. Menghirup, membekukan dan menghancurkan roh, atau melempar mereka kembali ke kolam."},
+      "zh-TW": {"title": "冰雷符陣", "description": "沿路佈下符塔，水浸、冰封、落雷碎冰。換個陣形，借風把漏網的精怪吹回水潭。"},
+      "ru": {"title": "Лёд и молния", "description": "Поставьте охрану вдоль следа. Замочите, заморозите и разрушите духов или вдохните их обратно в бассейн."},
+      "it": {"title": "Gelo e fulmini", "description": "Impostare le guardie lungo il sentiero. Immergi, congela e distruggi gli spiriti, oppure riportali in piscina."}
     }
   },
   {
@@ -8531,7 +10553,13 @@ window.GAME_LIST = [
       "fr": { title: "Fort des étoiles", description: "Tourne les anneaux pour viser les bêtes des quatre points cardinaux. Gare au boss qui bloque les rouages !" },
       "de": { title: "Uhrwerk der Sterne", description: "Dreh die Ringe und wehre mit den Zwillingskanonen Sternentiere ab. Der Boss kann die Zahnräder blockieren!" },
       "es": { title: "Fortaleza estelar", description: "Gira los anillos y apunta los cañones gemelos a las bestias estelares. ¡El jefe puede atascar los engranajes!" },
-      "pt-BR": { title: "Fortaleza das Estrelas", description: "Gire os anéis e mire os canhões gêmeos nas feras estelares. Cuidado com o chefe que trava as engrenagens!" }
+      "pt-BR": { title: "Fortaleza das Estrelas", description: "Gire os anéis e mire os canhões gêmeos nas feras estelares. Cuidado com o chefe que trava as engrenagens!" },
+      "vi": {"title": "Thành sao dây cót", "description": "Quay vòng để nhắm súng đôi vào những con quái vật. Đi đúng giờ trước khi ông chủ hỏng bánh xe!"},
+      "tr": {"title": "Kurmalı yıldız kenti", "description": "Yüzükleri çevir, ikiz topları gelen yıldız canavarlarına doğrultun. Patron frenleri sıkıştırmadan önce dönmelerini zamanlayın!"},
+      "id": {"title": "Kota Bintang Pegas", "description": "Putar cincin untuk mengarahkan meriam kembar pada binatang bintang yang masuk. Waktu putaran Anda sebelum bos jam gear!"},
+      "zh-TW": {"title": "發條星城", "description": "轉動齒環，讓成對的星炮迎擊四方星獸。看準空隙換向，別讓首領咬住齒輪！"},
+      "ru": {"title": "Заводная крепость", "description": "Поворот кольца, чтобы нацелить двойные пушки на входящие звездные звери. Время ваши повороты, прежде чем босс засоряет колеса!"},
+      "it": {"title": "Città stellare a molla", "description": "Ruota gli anelli per mirare i cannoni gemelli alle bestie stellari in arrivo. Tempo i tuoi turni prima che il boss blocca gli ingranaggi!"}
     }
   },
   {
@@ -8551,7 +10579,13 @@ window.GAME_LIST = [
       "fr": { title: "Légion d’origami", description: "La grue garde le virage, le hérisson brise les carapaces. À toi de faire de chaque origami une tour ou un sort." },
       "de": { title: "Origami-Legion", description: "Der Kranich bewacht die Kurve, der Igel knackt Panzer. Falte deine Karten zu Türmen oder wirke Zauber." },
       "es": { title: "Legión de origami", description: "La grulla vigila la curva y el erizo rompe armaduras. Elige qué figuras de papel serán torres y cuáles serán hechizos." },
-      "pt-BR": { title: "Legião de origami", description: "A garça guarda a curva, o ouriço quebra armaduras. Colecione dobraduras e escolha quais viram torres ou feitiços." }
+      "pt-BR": { title: "Legião de origami", description: "A garça guarda a curva, o ouriço quebra armaduras. Colecione dobraduras e escolha quais viram torres ou feitiços." },
+      "vi": {"title": "Đội quân gấp giấy", "description": "Đưa một con cọp đến chỗ rẽ hay dùng một con nhện để phá vỡ giáp. Lấy đồng minh giấy làm tháp và phép thuật."},
+      "tr": {"title": "Origami ordusu", "description": "Bir vinçle dönüp zırhı kırmak için bir sinek ya da bir örümcek gönder. Kule ve büyüler olarak ikiye katlanan kağıt müttefikleri topla."},
+      "id": {"title": "Pasukan Origami", "description": "Postingkan kruk di bengkok atau menempatkan burung hantu untuk memecahkan armor. Kumpulkan sekutu kertas yang berlipat ganda sebagai menara dan mantra."},
+      "zh-TW": {"title": "摺紙軍團", "description": "紙鶴守彎道，刺蝟破重甲。一路收集摺紙，決定哪張駐守，哪張化作法術。"},
+      "ru": {"title": "Армия оригами", "description": "Поставьте крана на изгибе или запустите ежика, чтобы разорвать броню. Собирать бумажные союзники, которые двойной как башни и заклинания."},
+      "it": {"title": "Esercito origami", "description": "Invia una gru alla curva o lancia un riccio per rompere l'armatura. Raccogli gli alleati di carta che si trasformano in torri e incantesimi."}
     }
   },
   {
@@ -8571,7 +10605,13 @@ window.GAME_LIST = [
       "fr": { title: "La garde d’hier", description: "Les oiseaux canonniers d’hier reviennent à la même heure. Avec leur aide, défends les trois chemins du beffroi." },
       "de": { title: "Die Wache von gestern", description: "Die Vogeltürme von gestern kehren zur selben Zeit zurück. Verteidige mit deinem früheren Ich die drei Wege zum Uhrturm." },
       "es": { title: "La guardia de ayer", description: "Las aves artilleras de ayer vuelven a la misma hora. Colabora con tu yo del pasado para defender los tres caminos al reloj." },
-      "pt-BR": { title: "A guarda de ontem", description: "As aves artilheiras de ontem voltam na mesma hora. Junte-se ao seu eu de ontem e proteja os três caminhos até a torre do relógio." }
+      "pt-BR": { title: "A guarda de ontem", description: "As aves artilheiras de ontem voltam na mesma hora. Junte-se ao seu eu de ontem e proteja os três caminhos até a torre do relógio." },
+      "vi": {"title": "Phòng tuyến hôm qua", "description": "Tháp chim hôm qua trở lại đúng giờ. Hãy cùng với quá khứ của mình bảo vệ tháp đồng hồ trên ba mặt trận."},
+      "tr": {"title": "Dünün savunması", "description": "Dün geceki kuş kuleleri tam zamanında döndü. Saat kulesi'ni üç cepheden korumak için geçmişteki kendinle takım oluştur."},
+      "id": {"title": "Pertahanan Kemarin", "description": "Menara burung kemarin kembali tepat waktu. Bergabunglah dengan diri masa lalumu untuk mempertahankan menara jam di tiga front."},
+      "zh-TW": {"title": "昨日防線", "description": "昨天召喚的小鳥炮塔，今天會準時回來。和過去的自己分守三路，護住鐘樓。"},
+      "ru": {"title": "Вчерашний рубеж", "description": "Вчерашние птичьи башни возвращаются как раз вовремя. Вместе с вашим прошлым я защищайте часовую башню на трех фронтах."},
+      "it": {"title": "Difese di ieri", "description": "Le torri degli uccelli di ieri tornano giusto in tempo. Unisciti al tuo passato per difendere la torre dell'orologio su tre fronti."}
     }
   },
   // 塔防十选结束
@@ -8593,7 +10633,13 @@ window.GAME_LIST = [
       "fr": { title: "Atelier de billes", description: "Assemble rails et ressorts. Fais sonner la cloche et rejoins le bol avant que la porte se referme." },
       "de": { title: "Murmelwerkstatt", description: "Baue Holzbahnen mit Federn. Lass die Glocke läuten und erreiche die Schale, bevor das Tor zufällt." },
       "es": { title: "Taller de canicas", description: "Monta vías de madera y resortes. Toca la campana y llega al cuenco antes de que se cierre la puerta." },
-      "pt-BR": { title: "Oficina de bolinhas", description: "Monte trilhos de madeira e molas. Toque o sino e chegue à tigela antes que o portão feche." }
+      "pt-BR": { title: "Oficina de bolinhas", description: "Monte trilhos de madeira e molas. Toque o sino e chegue à tigela antes que o portão feche." },
+      "vi": {"title": "Xưởng bi ve", "description": "Ghép đường ray gỗ và đặt lò xo để viên bi chạm chuông đồng rồi lăn vào bát trước khi cổng đóng."},
+      "tr": {"title": "Bilye atölyesi", "description": "Ahşap rayları birleştirip yayları yerleştir. Bilye pirinç çanı çalsın ve kapı kapanmadan kâseye düşsün."},
+      "id": {"title": "Bengkel Kelereng", "description": "Rangkai rel kayu dan pasang pegas agar kelereng membunyikan lonceng dan masuk ke mangkuk sebelum gerbang tertutup."},
+      "zh-TW": {"title": "彈珠機關工坊", "description": "拼木軌，架彈簧，讓彈珠敲響銅鈴，趕在閘門落下前滾進小碗。"},
+      "ru": {"title": "Мастерская шариков", "description": "Собери деревянную дорожку и расставь пружины. Шарик должен задеть колокольчик и попасть в чашку, пока не закрылась заслонка."},
+      "it": {"title": "Officina delle biglie", "description": "Monta i binari di legno e sistema le molle. Fai suonare il campanello alla biglia e falla cadere nella ciotola prima che si chiuda il cancello."}
     }
   },
   {
@@ -8613,7 +10659,13 @@ window.GAME_LIST = [
       "fr": { title: "Golf en orbite", description: "Faites tourner la planète et tirez la balle en arrière pour viser le drapeau rouge." },
       "de": { title: "Planetengolf", description: "Dreh den kleinen Planeten und zieh den Ball zurück, um die rote Fahne anzupeilen." },
       "es": { title: "Golf en órbita", description: "Gira el planeta y tira de la bola hacia atrás para apuntar a la bandera roja." },
-      "pt-BR": { title: "Golfe em órbita", description: "Gire o planetinha e puxe a bola para trás para mirar na bandeira vermelha." }
+      "pt-BR": { title: "Golfe em órbita", description: "Gire o planetinha e puxe a bola para trás para mirar na bandeira vermelha." },
+      "vi": {"title": "Một gậy quanh sao", "description": "Đi vòng qua một hành tinh nhỏ, kéo bóng lại và đập vòng quanh đường cong tới cờ đỏ."},
+      "tr": {"title": "Gezegende golf", "description": "Küçük bir gezegen döndür, topu geri çek ve eğri etrafında kırmızı bayrağa doğru fırlat."},
+      "id": {"title": "Golf Planet Mini", "description": "Putar planet kecil, tarik bola dan putt di sekitar kurva ke bendera merah."},
+      "zh-TW": {"title": "一杆小星球", "description": "轉動小星球，拉回白球，沿著彎彎的球道推向紅旗。"},
+      "ru": {"title": "Гольф на планете", "description": "Спин крошечной планеты, оттянуть мяч и путь вокруг кривой к красному флагу."},
+      "it": {"title": "Golf sul pianeta", "description": "Gira un piccolo pianeta, tira indietro la palla e putt intorno alla curva alla bandiera rossa."}
     }
   },
   {
@@ -8633,7 +10685,13 @@ window.GAME_LIST = [
       "fr": { title: "Île de poche", description: "Choisissez une tuile sur trois pour agrandir votre île volante. Créez des cascades et faites tourner les moulins dans les blés." },
       "de": { title: "Tascheninsel", description: "Wähle eins von drei Plättchen für deine schwebende Insel. Baue Wasserfälle und lass Windmühlen im Kornfeld drehen." },
       "es": { title: "Isla de bolsillo", description: "Elige una de tres piezas para ampliar tu isla flotante. Crea cascadas y haz girar molinos entre los trigales." },
-      "pt-BR": { title: "Ilha de bolso", description: "Escolha uma de três peças para ampliar sua ilha flutuante. Crie cachoeiras e faça girar os moinhos nos campos de trigo." }
+      "pt-BR": { title: "Ilha de bolso", description: "Escolha uma de três peças para ampliar sua ilha flutuante. Crie cachoeiras e faça girar os moinhos nos campos de trigo." },
+      "vi": {"title": "Đảo tạo vật tí hon", "description": "Chọn một trong ba ô để phát triển hòn đảo nổi của bạn. Tập hợp các dòng suối thành thác và biến cối xay gió thành đồng vàng."},
+      "tr": {"title": "Avuç içi ada", "description": "Yüzen adanızın büyümesi için üç taştan birini seçin. Nehirleri şelalelere çevir ve rüzgar değirmenlerini altın tarlalara çevir."},
+      "id": {"title": "Pulau Kreasi Mini", "description": "Pilih satu dari tiga ubin untuk tumbuh pulau terapung Anda. Tumpukan aliran menjadi air terjun dan mengubah kincir angin menjadi ladang emas."},
+      "zh-TW": {"title": "掌心造物島", "description": "三選一拼起浮島，疊出瀑布，讓麥田裡的風車轉起來。"},
+      "ru": {"title": "Остров на ладони", "description": "Выберите один из трех плиток, чтобы вырастить ваш плавающий остров. Складируйте потоки в водопады и превращайте ветряные мельницы в золотые поля."},
+      "it": {"title": "Isola in miniatura", "description": "Scegli una delle tre tessere per far crescere la tua isola galleggiante. Impila i torrenti in cascate e trasforma i mulini a vento in campi dorati."}
     }
   },
   {
@@ -8653,7 +10711,13 @@ window.GAME_LIST = [
       "fr": { title: "Grues Jouets & Cie", description: "Faites pivoter la flèche et stabilisez la charge pour la poser sur un chariot en marche ou une pile de caisses." },
       "de": { title: "Spielzeugkran & Co.", description: "Schwenke den Ausleger, beruhige die Last und setze sie auf fahrende Wagen oder hohe Stapel." },
       "es": { title: "Grúas de juguete", description: "Gira el brazo, estabiliza la carga y déjala en un carro en marcha o sobre una pila de cajas." },
-      "pt-BR": { title: "Guindastes de brinquedo", description: "Gire a lança, controle o balanço e pouse a carga em um carrinho em movimento ou em uma pilha de caixas." }
+      "pt-BR": { title: "Guindastes de brinquedo", description: "Gire a lança, controle o balanço e pouse a carga em um carrinho em movimento ou em uma pilha de caixas." },
+      "vi": {"title": "Cần cẩu đồ chơi", "description": "Đẩy cánh quạt, giữ chặt tải trọng và hạ xuống xe đẩy và những đống cao."},
+      "tr": {"title": "Oyuncak vinç", "description": "Boom'u salla, yükünü sabitle ve hareket eden arabalara ve yüksek yığınlara indir."},
+      "id": {"title": "Derek Mainan", "description": "Swing boom, stabil beban dan mendaratkannya pada mobil bergerak dan tumpukan tinggi."},
+      "zh-TW": {"title": "玩具吊車公司", "description": "轉動吊臂，穩住搖擺的貨箱，瞄準小車和高高的貨堆。"},
+      "ru": {"title": "Игрушечный кран", "description": "Поворот бума, стабилизировать груз и посадить его на движущиеся тележки и высокие стоги."},
+      "it": {"title": "Gru giocattolo", "description": "Oscilla il braccio, stabilizza il carico e atterra su carrelli in movimento e pile alte."}
     }
   },
   {
@@ -8673,7 +10737,13 @@ window.GAME_LIST = [
       "fr": { title: "Valise parfaite", description: "Tournez et empilez vos affaires pour fermer la valise. Attention aux objets fragiles !" },
       "de": { title: "Kofferprofi", description: "Drehe und staple dein Gepäck, bis der Koffer zugeht. Zerbrechliches kommt nach oben!" },
       "es": { title: "Maleta perfecta", description: "Gira y apila tus cosas hasta que cierre la maleta. ¡Cuida lo frágil!" },
-      "pt-BR": { title: "Mala perfeita", description: "Gire e empilhe os objetos até a mala fechar. Deixe os itens frágeis por cima!" }
+      "pt-BR": { title: "Mala perfeita", description: "Gire e empilhe os objetos até a mala fechar. Deixe os itens frágeis por cima!" },
+      "vi": {"title": "Xếp hộp 3D", "description": "Quay và xếp kho báu đi du lịch vào trong hộp. Giữ cho những người yếu đuối an toàn!"},
+      "tr": {"title": "3B kutu ustası", "description": "Çevreyi çevir ve seyahat hazinelerini yığınla, böylece kasaya sığsın. Kırılganları koru!"},
+      "id": {"title": "Ahli Kemas 3D", "description": "Putar dan tumpukan harta perjalanan untuk cocok dengan kasus. Jaga yang rentan aman!"},
+      "zh-TW": {"title": "立體裝箱大師", "description": "轉一轉，疊一疊，把旅行小物裝進箱子，給易碎品留好位置。"},
+      "ru": {"title": "Упаковка в 3D", "description": "Поворот и стек путешествия сокровища, чтобы вписаться в дело. Держите хрупких в безопасности!"},
+      "it": {"title": "Imballaggio 3D", "description": "Gira e impila i tesori di viaggio per adattarli al caso. Mantieni al sicuro i fragili!"}
     }
   },
   {
@@ -8693,7 +10763,13 @@ window.GAME_LIST = [
       "fr": { title: "Tampon en balade", description: "Faites rouler le cube, changez d’encre et imprimez les motifs demandés." },
       "de": { title: "Stempelwürfel", description: "Rolle den Würfel über die Stempelkissen und drucke die passenden Motive." },
       "es": { title: "Sello rodante", description: "Haz rodar el sello de seis caras, recoge tinta y estampa los motivos indicados." },
-      "pt-BR": { title: "Carimbo rolante", description: "Role o carimbo de seis faces, pegue tinta e imprima os desenhos indicados." }
+      "pt-BR": { title: "Carimbo rolante", description: "Role o carimbo de seis faces, pegue tinta e imprima os desenhos indicados." },
+      "vi": {"title": "Lăn con dấu", "description": "Cuộn một con tem sáu mặt, lấy mực và kết hợp các mẫu trên đường đi."},
+      "tr": {"title": "Yuvarlanan mühür", "description": "Altı taraflı bir damgayı döndür, mürekkep al ve yol boyunca desenleri eşleştir."},
+      "id": {"title": "Cap Bergulir", "description": "Gulung stempel enam sisi, ambil tinta dan sesuaikan pola di sepanjang jalan."},
+      "zh-TW": {"title": "滾滾印章", "description": "翻滾六面印章，蘸上印泥，沿途蓋出指定的花紋。"},
+      "ru": {"title": "Катящаяся печать", "description": "Рулетка шести сторон печати, поднять чернила и соответствовать образцы по пути."},
+      "it": {"title": "Timbro a rullo", "description": "Rotolare un timbro a sei lati, raccogliere l'inchiostro e abbinare i modelli lungo la strada."}
     }
   },
   {
@@ -8713,7 +10789,13 @@ window.GAME_LIST = [
       "fr": { title: "Mini démolisseur", description: "Tournez la tour et retirez les poutres. Faites tomber l’horloge sur le tapis sans casser le vase." },
       "de": { title: "Mini-Abrissprofi", description: "Dreh den Turm und zieh die Balken heraus. Lass die Uhr auf der Matte landen und schone die Vase." },
       "es": { title: "Minidemolición", description: "Gira la torre y retira las vigas. Haz caer el reloj en la alfombra sin romper el jarrón." },
-      "pt-BR": { title: "Minidemolição", description: "Gire a torre e tire as vigas. Faça o relógio cair no tapete sem quebrar o vaso." }
+      "pt-BR": { title: "Minidemolição", description: "Gire a torre e tire as vigas. Faça o relógio cair no tapete sem quebrar o vaso." },
+      "vi": {"title": "Thợ phá dỡ tí hon", "description": "Quay tháp và kéo ra những thanh sắt. Đưa đồng hồ xuống sàn và để lại cái bình."},
+      "tr": {"title": "Minik yıkımcı", "description": "Kuleyi döndür ve çubukları çıkar. Saati halıya bırak ve vazoyu bırak."},
+      "id": {"title": "Peroboh Mini", "description": "Putar menara dan tarik keluar beam. Pendaratan jam di atas karpet dan menyimpan vase."},
+      "zh-TW": {"title": "小小拆遷師", "description": "轉動積木樓，抽走木柱，讓鐘樓倒向草墊，別碰碎花瓶。"},
+      "ru": {"title": "Юный сносчик", "description": "Поворот башни и вытащить лучи. Посадите часы на мат и оставьте вазу."},
+      "it": {"title": "Piccole demolizioni", "description": "Ruotare la torre e tirare fuori travi. Atterra l'orologio sul tappetino e risparmia il vaso."}
     }
   },
   {
@@ -8733,7 +10815,13 @@ window.GAME_LIST = [
       "fr": { title: "Galerie des ombres", description: "Tournez les sculptures pour aligner leurs ombres sur les pointillés. Réunissez les douze œuvres." },
       "de": { title: "Schattengalerie", description: "Drehe die kleinen Skulpturen, bis ihre Schatten in die Umrisse passen. Sammle alle zwölf Werke." },
       "es": { title: "Galería de sombras", description: "Gira las esculturas hasta encajar sus sombras en las líneas de puntos. Reúne las doce obras." },
-      "pt-BR": { title: "Galeria de sombras", description: "Gire as esculturas até encaixar as sombras nos contornos pontilhados. Colecione as doze obras." }
+      "pt-BR": { title: "Galeria de sombras", description: "Gire as esculturas até encaixar as sombras nos contornos pontilhados. Colecione as doze obras." },
+      "vi": {"title": "Bảo tàng bóng sáng", "description": "Quay những bức tượng nhỏ để phù hợp với đường viền chấm. Lấy tất cả 12 tác phẩm của ánh sáng và bóng tối."},
+      "tr": {"title": "Gölge müzesi", "description": "Küçük heykelleri noktalı çizgilere uydur. Işık ve gölgelerin 12 eserini topla."},
+      "id": {"title": "Museum Bayangan", "description": "Putar patung kecil untuk cocok dengan garis titik. Kumpulkan semua 12 karya cahaya dan bayangan."},
+      "zh-TW": {"title": "光影博物館", "description": "轉動掌心裡的小雕塑，讓牆上的影子落進虛線，收集十二件光影藏品。"},
+      "ru": {"title": "Музей теней", "description": "Поворот крошечные скульптуры, чтобы соответствовать пунктирные очертания. Соберите все двенадцать работ света и тени."},
+      "it": {"title": "Museo delle ombre", "description": "Gira le piccole sculture per abbinare i contorni punteggiati. Raccogliere tutte le dodici opere di luce e ombra."}
     }
   },
   {
@@ -8753,7 +10841,13 @@ window.GAME_LIST = [
       "fr": { title: "Le petit atelier", description: "Faites pivoter les mécanismes, ouvrez les boîtiers et ajustez les engrenages pour redonner vie aux jouets et aux montres." },
       "de": { title: "Kleine Werkstatt", description: "Drehe die kleinen Maschinen, öffne die Gehäuse und setze Zahnräder ein, bis Spielzeug und Taschenuhren wieder laufen." },
       "es": { title: "Taller en miniatura", description: "Gira las máquinas, abre las tapas y ajusta los engranajes para que los juguetes y relojes vuelvan a funcionar." },
-      "pt-BR": { title: "Oficina em miniatura", description: "Gire as máquinas, abra as tampas e ajuste as engrenagens para dar vida nova a brinquedos e relógios de bolso." }
+      "pt-BR": { title: "Oficina em miniatura", description: "Gire as máquinas, abra as tampas e ajuste as engrenagens para dar vida nova a brinquedos e relógios de bolso." },
+      "vi": {"title": "Tiệm sửa máy", "description": "Đổi máy nhỏ bé trong tay bạn, nâng nắp và lắp bánh răng để mang đồ chơi và đồng hồ túi trở lại cuộc sống."},
+      "tr": {"title": "Makine tamircisi", "description": "Ellerinizdeki küçük makineleri çevirin, kapıları açın ve oyuncakları ve cep saatlerini hayata geri getirmek için dişlileri yerleştirin."},
+      "id": {"title": "Bengkel Mesin", "description": "Mengubah mesin kecil di tangan Anda, angkat tutup dan sesuai gear untuk membawa mainan dan jam saku kembali ke kehidupan."},
+      "zh-TW": {"title": "機械修復所", "description": "轉動掌中小機械，拆開外殼，配好齒輪，讓發條玩具和懷錶重新動起來。"},
+      "ru": {"title": "Ремонт механизмов", "description": "Поверните крошечные машины в своих руках, поднимите крышки и установите шестерни, чтобы вернуть игрушки и карманные часы обратно в жизнь."},
+      "it": {"title": "Officina meccanica", "description": "Gira piccole macchine nelle tue mani, alza i coperchi e monta gli ingranaggi per riportare in vita giocattoli e orologi da tasca."}
     }
   },
   {
@@ -8773,7 +10867,13 @@ window.GAME_LIST = [
       "fr": { title: "Discrétion sur le bureau", description: "Cachez-vous derrière les tasses et traversez les règles pour rapporter les étoiles sans vous faire repérer." },
       "de": { title: "Schleichgang am Schreibtisch", description: "Husch hinter Tassen, überquere Linealbrücken und bring die Sterne unbemerkt zur grünen Matte." },
       "es": { title: "Sigilo de escritorio", description: "Escóndete tras las tazas y cruza puentes de reglas. Lleva las estrellas a la base sin que te vean." },
-      "pt-BR": { title: "Fuga na escrivaninha", description: "Esconda-se atrás das canecas e atravesse pontes de réguas. Leve as estrelas até a base sem ser visto." }
+      "pt-BR": { title: "Fuga na escrivaninha", description: "Esconda-se atrás das canecas e atravesse pontes de réguas. Leve as estrelas até a base sem ser visto." },
+      "vi": {"title": "Lén lút trên bàn", "description": "Trốn sau những cái cốc, vượt qua những cây cầu và lẻn qua những đèn tuần tra với những ngôi sao."},
+      "tr": {"title": "Masada gizlilik", "description": "Bardakların arkasına saklan, çizgi köprülerini geç ve yıldızlarla devriye ışıklarının ötesine gizlice geç."},
+      "id": {"title": "Penyusup Meja", "description": "Sembunyi di balik mug, melintasi jembatan dan menyelinap melewati lampu patroli dengan bintang."},
+      "zh-TW": {"title": "桌面潛行者", "description": "躲在杯子後，踩著尺橋收集星星，避開巡邏燈溜回綠墊。"},
+      "ru": {"title": "Лазутчик на столе", "description": "Скрывайтесь за кружками, пересекая мосты и проникая мимо патрульных огней со звездами."},
+      "it": {"title": "Furtivo sul tavolo", "description": "Nascondi dietro tazze, attraversa ponti e passa di nascosto le luci di pattuglia con le stelle."}
     }
   },
   // 立体十作结束
@@ -8795,7 +10895,13 @@ window.GAME_LIST = [
       "fr": { title: "Bubble tea maison", description: "Choisis ton thé, ajoute des perles et du lait, puis secoue. Colle un petit animal et aspire la dernière perle." },
       "de": { title: "Bubble-Tea-Bar", description: "Wähle Tee, gib Perlen und Milch dazu und schüttle den Becher. Kleb dein Lieblingstier auf und schlürf die letzte Perle." },
       "es": { title: "Té de burbujas", description: "Elige el té, añade perlas y leche y agita el vaso. Ponle una pegatina de animal y disfruta hasta la última perla." },
-      "pt-BR": { title: "Chá de bolinhas", description: "Escolha o chá, coloque as bolinhas, acrescente o leite e agite. Cole um bichinho no copo e saboreie até a última bolinha." }
+      "pt-BR": { title: "Chá de bolinhas", description: "Escolha o chá, coloque as bolinhas, acrescente o leite e agite. Cole um bichinho no copo e saboreie até a última bolinha." },
+      "vi": {"title": "Lắc trà trân châu", "description": "Chọn một ly trà, cho vào ngọc trai và lắc nó với sữa. Thêm một miếng dán động vật và uống hết ngọc trai."},
+      "tr": {"title": "İnci çayı", "description": "Bir çay seçersin, inciler koyarsın ve sütle karıştırırsın. Hayvan etiketi ekle ve son inci de yut."},
+      "id": {"title": "Kocok Teh Boba", "description": "Pilih teh, masukkan mutiara dan gosok dengan susu. Tambahkan stiker hewan dan minum setiap mutiara terakhir."},
+      "zh-TW": {"title": "珍珠搖搖茶", "description": "選茶底，撒珍珠，倒入牛奶搖一搖。貼上喜歡的小動物，一口氣喝光！"},
+      "ru": {"title": "Чай с шариками", "description": "Выберите чай, капли в жемчуга и встряхнуть его с молоком. Добавьте животных наклейки и глотать до последнего жемчуга."},
+      "it": {"title": "Tè con le perle", "description": "Scegli un tè, aggiungi le perle e agitalo con il latte. Aggiungi un adesivo animale e sorseggia ogni perla."}
     }
   },
   {
@@ -8815,7 +10921,13 @@ window.GAME_LIST = [
       "fr": { title: "Bain de chiots", description: "Fais mousser, rince et sèche ton chiot. Choisis un foulard et prends une photo." },
       "de": { title: "Welpenbad", description: "Schäume den Welpen ein, spül ihn ab und föhne ihn flauschig. Wähle ein Halstuch fürs Foto." },
       "es": { title: "Baño de perritos", description: "Enjabona, enjuaga y seca a tu perrito. Ponle un pañuelo y hazle una foto." },
-      "pt-BR": { title: "Banho de filhotes", description: "Ensaboe, enxágue e seque o filhote. Escolha um lenço e tire uma foto." }
+      "pt-BR": { title: "Banho de filhotes", description: "Ensaboe, enxágue e seque o filhote. Escolha um lenço e tire uma foto." },
+      "vi": {"title": "Tắm bọt cho chó", "description": "Để một con chó con bị bùn, rửa sạch và lông nó, sau đó lấy một cái khăn và chụp ảnh."},
+      "tr": {"title": "Köpek banyosu", "description": "Çamurlu bir yavru köpek köpürt, tüylerini yıka ve tüylerini çıkar, sonra bir eşarp seçer ve fotoğraf çeker."},
+      "id": {"title": "Mandi Busa Anjing", "description": "Buih anak kucing yang kotor, bilas dan keringkan bulunya, lalu ambilkan selendang dan ambil foto."},
+      "zh-TW": {"title": "小狗泡泡澡", "description": "給小狗搓出一身泡泡，沖洗吹乾，再戴上喜歡的領巾合個影。"},
+      "ru": {"title": "Щенок в пене", "description": "Впойте грязного щенка, промыть и пухнуть его мех, затем выбрать шарф и сделать фотографию."},
+      "it": {"title": "Bagnetto del cane", "description": "Schiuma un cucciolo fangoso, risciacqua e sfoglia il suo pelo, poi prendi una sciarpa e scatta una foto."}
     }
   },
   {
@@ -8835,7 +10947,13 @@ window.GAME_LIST = [
       "fr": { title: "Tapis tout doux", description: "Fais mousser, brosse la boue et passe la raclette pour trouver un petit compagnon." },
       "de": { title: "Kuschelteppiche", description: "Einschäumen, den Schlamm abbürsten und das Wasser abziehen. Wer versteckt sich im Flor?" },
       "es": { title: "Alfombras suaves", description: "Haz espuma, cepilla el barro y retira el agua para descubrir un pequeño amigo." },
-      "pt-BR": { title: "Tapetes fofinhos", description: "Faça espuma, escove a lama e passe o rodo para descobrir um amiguinho escondido." }
+      "pt-BR": { title: "Tapetes fofinhos", description: "Faça espuma, escove a lama e passe o rodo para descobrir um amiguinho escondido." },
+      "vi": {"title": "Giặt thảm thơm", "description": "Đi, cọ sạch bùn và quét sạch bọt để tìm một người bạn nhỏ."},
+      "tr": {"title": "Halı yıkama", "description": "Köpüklen, çamuru fırçala ve köpükleri süpür. Küçük bir arkadaş bulmak için."},
+      "id": {"title": "Cuci Karpet", "description": "Berbuih, sikat lumpur dan buang air kecil untuk menemukan teman kecil."},
+      "zh-TW": {"title": "地毯洗香香", "description": "噴上泡沫，刷掉泥印，一刮就露出藏在絨毛裡的小夥伴。"},
+      "ru": {"title": "Стирка ковров", "description": "Впяйте, вычистите грязь и отметните пену, чтобы найти маленького друга."},
+      "it": {"title": "Lava i tappeti", "description": "Schiuma, spazzolare via il fango e spazzare via le schiume per trovare un piccolo amico."}
     }
   },
   {
@@ -8855,7 +10973,13 @@ window.GAME_LIST = [
       "fr": { title: "Atelier de bonbons", description: "Enrobe et roule un bonbon rayé. Quel dessin apparaîtra à la première coupe ?" },
       "de": { title: "Bonbonwerkstatt", description: "Wickle die gestreifte Hülle um den Kern und rolle ihn aus. Welches Bild zeigt der erste Schnitt?" },
       "es": { title: "Taller de caramelos", description: "Envuelve el caramelo de rayas y hazlo rodar. ¿Qué dibujo aparecerá al cortar la primera rodaja?" },
-      "pt-BR": { title: "Oficina de balas", description: "Envolva o recheio com listras coloridas e faça um rolinho. Que desenho vai aparecer no primeiro corte?" }
+      "pt-BR": { title: "Oficina de balas", description: "Envolva o recheio com listras coloridas e faça um rolinho. Que desenho vai aparecer no primeiro corte?" },
+      "vi": {"title": "Xưởng cắt kẹo", "description": "Bọc và cuộn một cái gốc kẹo có đường viền. Bức tranh nhỏ nào sẽ được tiết lộ trong miếng đầu tiên?"},
+      "tr": {"title": "Şeker dilimleri", "description": "Çizgili şekerleme kağıdı sarılıp eğilir. İlk parça neyi ortaya çıkaracak?"},
+      "id": {"title": "Iris Permen", "description": "Kerupuk dan gulung permen bergaris. Gambar kecil apa yang akan diungkapkan potongan pertama?"},
+      "zh-TW": {"title": "切片糖工坊", "description": "裹上花糖衣，來回搓成長條。咔噠切下第一片，猜猜裡面藏著誰？"},
+      "ru": {"title": "Карамель в нарезке", "description": "Оберните и сверните полосатый журнал конфет. Какую картинку покажет первый кусочек?"},
+      "it": {"title": "Fette di caramella", "description": "Avvolgi e arrotola un tronco di caramelle a righe. Quale piccola immagine rivelerà la prima fetta?"}
     }
   },
   {
@@ -8875,7 +10999,13 @@ window.GAME_LIST = [
       "fr": { title: "Bracelets de perles", description: "Ouvre une coquille et enlève le sable. Enfile les perles dans l’ordre de ton choix et ajoute une breloque." },
       "de": { title: "Perlenarmbänder", description: "Öffne eine Muschel und wische den Sand weg. Fädle die Perlen nach Lust und Laune auf und wähle einen Anhänger." },
       "es": { title: "Pulseras de perlas", description: "Abre una concha y quita la arena. Ensarta las perlas en el orden que quieras y añade un dije." },
-      "pt-BR": { title: "Pulseiras de pérolas", description: "Abra uma concha e tire a areia. Enfie as pérolas na ordem que quiser e escolha um pingente." }
+      "pt-BR": { title: "Pulseiras de pérolas", description: "Abra uma concha e tire a areia. Enfie as pérolas na ordem que quiser e escolha um pingente." },
+      "vi": {"title": "Xâu vòng ngọc trai", "description": "Mở một cái vỏ và lau sạch cát. Cắm ngọc trai theo bất kỳ thứ tự nào và chọn một món đồ."},
+      "tr": {"title": "İnci bileklik", "description": "Bir kabuğu aç ve kumları temizle. Her türlü inciyi bağla ve bir takı seç."},
+      "id": {"title": "Gelang Mutiara", "description": "Buka cangkang dan gosok pasirnya. Jalin mutiara dalam urutan apapun dan pilih sebuah charm."},
+      "zh-TW": {"title": "開蚌串手鍊", "description": "推開貝殼，擦掉細沙。按喜歡的順序串起珍珠，配個小吊墜。"},
+      "ru": {"title": "Жемчужный браслет", "description": "Откройте раковину и вычистите песок. Натяните жемчужины в любом порядке и выберите шарм."},
+      "it": {"title": "Bracciale di perle", "description": "Apri un guscio e spazzola via la sabbia. Infila le perle in qualsiasi ordine e scegli un charm."}
     }
   },
   {
@@ -8895,7 +11025,13 @@ window.GAME_LIST = [
       "fr": { title: "Nuages en sucre", description: "Enroule le sucre filé, façonne deux oreilles et décore ton animal de petites étoiles. À croquer !" },
       "de": { title: "Zuckerwölkchen", description: "Wickle bunte Zuckerwatte auf, forme zwei Ohren und streue Sterne auf dein Tierchen. Beiß rein!" },
       "es": { title: "Nubes de azúcar", description: "Enrolla hilos de azúcar, moldea dos orejitas y adorna tu animalito con estrellas. ¡Dale un mordisco!" },
-      "pt-BR": { title: "Nuvens de açúcar", description: "Enrole fios de açúcar, modele duas orelhinhas e decore o bichinho com estrelas. Dê uma mordida!" }
+      "pt-BR": { title: "Nuvens de açúcar", description: "Enrole fios de açúcar, modele duas orelhinhas e decore o bichinho com estrelas. Dê uma mordida!" },
+      "vi": {"title": "Kẹo bông mây", "description": "Điền đường màu sắc, hình thành một đôi tai và rải lên người bạn nhỏ của bạn những ngôi sao. Cắn đi!"},
+      "tr": {"title": "Bulut şekeri", "description": "Renkli şeker döndür, bir çift kulağa şekil ver ve küçük arkadaşına yıldızlar serp. Bir şeyler ye!"},
+      "id": {"title": "Gulali Awan", "description": "Spin gula berwarna, membentuk sepasang telinga dan menumpahkan teman kecil Anda dengan bintang. Makan!"},
+      "zh-TW": {"title": "雲朵棉花糖", "description": "繞出彩色糖絲，捏一對耳朵，給小動物撒上糖星星。咬一口試試！"},
+      "ru": {"title": "Облачная вата", "description": "Спин красочные сахар, форма пара ушей и посыпать вашего маленького друга со звездами. Кусок!"},
+      "it": {"title": "Zucchero filato", "description": "Spin zucchero colorato, formare un paio di orecchie e cospargere il vostro piccolo amico con le stelle. Prendi un morso!"}
     }
   },
   {
@@ -8915,7 +11051,13 @@ window.GAME_LIST = [
       "fr": { title: "Atelier de cire", description: "Fais fondre la cire colorée, imprime un lapin ou un camélia et dore les reliefs au pinceau." },
       "de": { title: "Siegelwerkstatt", description: "Schmilz buntes Wachs, präge einen Mondhasen oder eine Kamelie hinein und vergolde das Relief." },
       "es": { title: "Taller de lacre", description: "Funde lacre de colores, estampa un conejo lunar o una camelia y pincela el relieve con oro." },
-      "pt-BR": { title: "Ateliê de lacres", description: "Derreta a cera colorida, carimbe um coelho ou uma camélia e passe pó de ouro no relevo." }
+      "pt-BR": { title: "Ateliê de lacres", description: "Derreta a cera colorida, carimbe um coelho ou uma camélia e passe pó de ouro no relevo." },
+      "vi": {"title": "Tiệm dấu sáp", "description": "Đun sôi sáp màu, in hình thỏ mặt trăng hay cây camellia, sau đó đánh vàng lên những đường cong nổi."},
+      "tr": {"title": "Mum mühürleri", "description": "Renkli balmumu erit, bir ay tavşanı ya da bir camellia damgasını bas, sonra yükselen çizgilerin üzerine altın sür."},
+      "id": {"title": "Segel Lilin", "description": "Mencairkan lilin berwarna, stamp kelinci bulan atau camellia, kemudian sikat emas di atas garis yang ditinggikan."},
+      "zh-TW": {"title": "火漆印章鋪", "description": "把彩蠟融成一片，壓出月兔或山茶，再給凸起的紋路掃上金粉。"},
+      "ru": {"title": "Сургучная печать", "description": "Расплавьте красочный воск, выделите лунного кролика или камелию, а затем покрасьте золотом поднятые линии."},
+      "it": {"title": "Sigilli di cera", "description": "Sciogliere la cera colorata, stampare un coniglio della luna o una camelia, quindi spazzolare l'oro sulle linee in rilievo."}
     }
   },
   {
@@ -8935,7 +11077,13 @@ window.GAME_LIST = [
       "fr": { title: "Slime tout doux", description: "Pétris du slime coloré avec des étoiles et des fleurs. Étire-le et fais éclater les bulles d’un seul geste." },
       "de": { title: "Knetschleim", description: "Knete Sterne und Blumen in bunten Schleim. Zieh ihn lang und lass die Blasen mit einem Wisch platzen." },
       "es": { title: "Slime blandito", description: "Amasa el slime de colores con estrellas y flores. Estíralo y revienta las burbujas de una pasada." },
-      "pt-BR": { title: "Slime fofinho", description: "Misture estrelas e flores no slime colorido, estique e estoure as bolhas de uma vez." }
+      "pt-BR": { title: "Slime fofinho", description: "Misture estrelas e flores no slime colorido, estique e estoure as bolhas de uma vez." },
+      "vi": {"title": "Nhào slime", "description": "Trộn ngôi sao và hoa vào nước bọt màu sắc, kéo nó ra và làm bong bóng một cách nhanh chóng."},
+      "tr": {"title": "Slaym yoğur", "description": "Yıldızlar ve çiçekleri renkli bir sıvıya karıştır, genişlet ve baloncukları tek bir vuruşla patlat."},
+      "id": {"title": "Remas Slime", "description": "Campurkan bintang dan bunga menjadi lumpur berwarna, perpanjang dan pop gelembung dalam satu swipe."},
+      "zh-TW": {"title": "史萊姆揉揉樂", "description": "撒上星星和小花，把彩色軟泥揉勻拉長，再一口氣戳破鼓起的泡泡。"},
+      "ru": {"title": "Мягкий слайм", "description": "Смешать звезды и цветы в красочные слизи, растянуть его и поп пузырьки в одном промахе."},
+      "it": {"title": "Impasta lo slime", "description": "Mescolare stelle e fiori in melma colorata, allungare e pop le bolle in un colpo."}
     }
   },
   {
@@ -8955,7 +11103,13 @@ window.GAME_LIST = [
       "fr": { title: "Fossile surprise", description: "Fends la roche, balaie la poussière et encadre tes fossiles pour ton petit musée." },
       "de": { title: "Fossilfund", description: "Klopfe den Stein auf, bürste den Staub weg und rahme deine Fossilien für dein kleines Museum ein." },
       "es": { title: "Fósil sorpresa", description: "Abre la roca, barre el polvo y enmarca cada fósil para tu pequeño museo." },
-      "pt-BR": { title: "Fóssil surpresa", description: "Quebre a pedra, varra a poeira e emoldure cada fóssil para o seu pequeno museu." }
+      "pt-BR": { title: "Fóssil surpresa", description: "Quebre a pedra, varra a poeira e emoldure cada fóssil para o seu pequeno museu." },
+      "vi": {"title": "Hộp hóa thạch", "description": "Cắt một tảng đá, cọ sạch bụi bẩn và sắp xếp từng hóa thạch cho bảo tàng nhỏ của mình."},
+      "tr": {"title": "Sürpriz fosiller", "description": "Kayaları kır, tozu temizle ve her fosili kendi küçük müzen için çerçevele."},
+      "id": {"title": "Kotak Fosil", "description": "Pecahkan batu, sikat debu dan bingkai setiap fosil untuk museum kecilmu sendiri."},
+      "zh-TW": {"title": "化石開盲盒", "description": "敲開石殼，刷去浮土，把新發現的化石裝進展框，開一家小小博物館。"},
+      "ru": {"title": "Ископаемые сюрпризы", "description": "Разбивайте камни, очищайте их от пыли и оформляйте каждую окаменелость для вашего собственного маленького музея."},
+      "it": {"title": "Fossili a sorpresa", "description": "Fai a pezzi una roccia, spazzola via la polvere e incornicia ogni fossile per il tuo piccolo museo."}
     }
   },
   {
@@ -8975,7 +11129,13 @@ window.GAME_LIST = [
       "fr": { title: "Carillons de verre", description: "Souffle une cloche en verre, décore-la de poissons ou de fleurs et fais-la tinter en effleurant son ruban." },
       "de": { title: "Glaswindspiel", description: "Blase eine Glasglocke, verziere sie mit Fischen oder Blüten und stupse das Papierband an. Wie klingt sie?" },
       "es": { title: "Campanas de cristal", description: "Sopla el vidrio, estampa flores o peces y ata una tira de papel. Un toquecito y sonará tu campana." },
-      "pt-BR": { title: "Sinos de vidro", description: "Sopre o vidro e decore o sino com peixinhos ou flores. Amarre uma tira de papel e dê um toque para ouvir o som." }
+      "pt-BR": { title: "Sinos de vidro", description: "Sopre o vidro e decore o sino com peixinhos ou flores. Amarre uma tira de papel e dê um toque para ouvir o som." },
+      "vi": {"title": "Chuông gió thủy tinh", "description": "Thổi một cái chuông thủy tinh, dán nó với cá vàng hay hoa, sau đó gắn vào một cái thẻ giấy và cho nó một cú xoay nhỏ."},
+      "tr": {"title": "Cam rüzgâr çanları", "description": "Cam bir çan üfle, altın balık ya da çiçeklerle damgalay, sonra kağıt bir etiket bağla ve biraz hareket ver."},
+      "id": {"title": "Lonceng Angin Kaca", "description": "Tiup lonceng kaca, stamp dengan ikan emas atau bunga, lalu ikat pada label kertas dan beri sedikit gerakan."},
+      "zh-TW": {"title": "玻璃風鈴鋪", "description": "吹出一隻玻璃風鈴，印上金魚或櫻花。繫好紙籤，輕輕撥一下，聽聽自己做的風鈴。"},
+      "ru": {"title": "Стеклянный перезвон", "description": "Выдувайте стеклянный колокол, печатайте его золотой рыбкой или цветками, затем привязайте бумажный ярлык и дайте ему небольшой рывок."},
+      "it": {"title": "Campanelle di vetro", "description": "Soffia una campana di vetro, timbrala con pesci rossi o fiori, poi attacca un tag di carta e fai un piccolo movimento."}
     }
   },
   // 慢慢做十作结束
@@ -8997,7 +11157,13 @@ window.GAME_LIST = [
       "fr": { title: "Pousse la maison", description: "Aide la souris à déplacer la maison en poussant les murs. Aligne la porte sur le drapeau et sors." },
       "de": { title: "Schieb das Häuschen", description: "Hilf der Maus, das Haus von innen zu verschieben. Zeigt die Tür zur roten Fahne, geht’s hinaus." },
       "es": { title: "Empuja la casita", description: "Ayuda al ratón a mover la casa empujando las paredes. Alinea la puerta con la bandera roja y sal." },
-      "pt-BR": { title: "Empurre a casinha", description: "Ajude o ratinho a mover a casa empurrando as paredes. Alinhe a porta com a bandeira vermelha e saia." }
+      "pt-BR": { title: "Empurre a casinha", description: "Ajude o ratinho a mover a casa empurrando as paredes. Alinhe a porta com a bandeira vermelha e saia." },
+      "vi": {"title": "Đẩy nhà đi nào", "description": "Hãy giúp con chuột đẩy tường để di chuyển nhà. Đặt cờ lên cửa và ra ngoài."},
+      "tr": {"title": "Yürüyen ev", "description": "Farenin duvarları itmesine ve kulübeyi hareket ettirmesine yardım et. Bayrakla kapıyı sırala ve dışarı çık."},
+      "id": {"title": "Rumah Berjalan", "description": "Bantuan tikus mendorong dinding untuk memindahkan pondok. Jajarkan pintu dengan bendera dan keluar."},
+      "zh-TW": {"title": "推著小屋走", "description": "幫小鼠繞過衣櫃，頂著牆挪動整座小屋。門一對準紅旗，就能走出去啦。"},
+      "ru": {"title": "Движущийся домик", "description": "Помощь мыши нажать стены, чтобы переместить коттедж. Выстроить дверь с флагом и выйти."},
+      "it": {"title": "Casetta in viaggio", "description": "Aiuta il mouse spingere le pareti per spostare il cottage. Allineate la porta con la bandiera e uscite."}
     }
   },
   {
@@ -9017,7 +11183,13 @@ window.GAME_LIST = [
       "fr": { title: "Poing cousu", description: "Lis les coups du pantin et assemble tes ripostes. Une parade lance l’aiguille, une touche répare ton bouclier." },
       "de": { title: "Stich für Stich", description: "Lies die Schläge der Holzpuppen und vernähe deine Konter. Beim Block fliegt die Nadel, beim Treffer flickst du den Schild." },
       "es": { title: "Puño a punto", description: "Anticipa los golpes del muñeco y cose tus respuestas. Lanza una aguja al bloquear y repara el escudo al acertar." },
-      "pt-BR": { title: "Golpe a Ponto", description: "Leia os golpes do boneco e costure seus contra-ataques. Lance uma agulha ao bloquear e conserte o escudo ao acertar." }
+      "pt-BR": { title: "Golpe a Ponto", description: "Leia os golpes do boneco e costure seus contra-ataques. Lance uma agulha ao bloquear e conserte o escudo ao acertar." },
+      "vi": {"title": "Hiệp sĩ ghép chiêu", "description": "Đọc những cú đấm của mỗi con rối. Stitch kích hoạt các chuyển động để một khối bắn một cây kim và một cú đánh sửa lại khiên của anh."},
+      "tr": {"title": "Hamle ustası", "description": "Her kuklanın vuruşlarını oku. Stitch hareketleri tetikler böylece bir blok iğneyi ateşler ve bir vuruş kalkanı tamir eder."},
+      "id": {"title": "Rangkai Jurus", "description": "Bacalah pukulan masing-masing boneka. Stitch memicu gerakan jadi blok menembak jarum dan pukulan memperbaiki perisai Anda."},
+      "zh-TW": {"title": "拼招小俠", "description": "格擋時發飛針，命中後補盾。看清木偶的拳路，把招式一半一半拼起來。"},
+      "ru": {"title": "Мастер приёмов", "description": "Читайте удары каждой куклы. Стич запускает движения, так что блок стреляет иглой и удар исправляет ваш щит."},
+      "it": {"title": "Combina le mosse", "description": "Leggi i pugni di ogni burattino. Stitch innesca mosse in modo che un blocco spara un ago e un colpo ripara il tuo scudo."}
     }
   },
   {
@@ -9037,7 +11209,13 @@ window.GAME_LIST = [
       "fr": { title: "Sprint dans le vent", description: "Restez dans la roue de vos rivaux pour garder des forces et les dépasser au sprint." },
       "de": { title: "Windschatten-Sprint", description: "Spare Kraft im Windschatten und zieh im richtigen Moment zum Zielsprint vorbei." },
       "es": { title: "Esprint al viento", description: "Ponte a rueda para ahorrar fuerzas y elige el momento de lanzar el esprint final." },
-      "pt-BR": { title: "Sprint ao Vento", description: "Pegue o vácuo dos rivais para poupar energia e arranque na hora certa para vencer." }
+      "pt-BR": { title: "Sprint ao Vento", description: "Pegue o vácuo dos rivais para poupar energia e arranque na hora certa para vencer." },
+      "vi": {"title": "Đua xe đạp đuổi gió", "description": "Tự tiết kiệm năng lượng trong dòng chảy của đối thủ, sau đó rút ra và chạy tới đường đua."},
+      "tr": {"title": "Bisiklet yarışı", "description": "Rakiplerin sızıntısında enerji tasarruf et, sonra da çizgiye doğru sprint yap."},
+      "id": {"title": "Balap Sepeda", "description": "Menabung energi di aliran slip rival, kemudian menarik dan sprint untuk garis."},
+      "zh-TW": {"title": "追風單車賽", "description": "跟進前車的綠色尾流，攢足體力，搶在最後一刻出列衝線。"},
+      "ru": {"title": "Велогонка", "description": "Сохраняйте энергию в скользящем потоке соперника, а затем вытащитесь и спринтуйте к линии."},
+      "it": {"title": "Corsa in bici", "description": "Risparmia energia nel flusso di un rivale, poi tira fuori e sprint per la linea."}
     }
   },
   {
@@ -9057,7 +11235,13 @@ window.GAME_LIST = [
       "fr": { title: "Monstres gourmands", description: "Propose un gâteau. Le monstre se lèche les babines ou secoue la tête ? À toi de deviner ses goûts." },
       "de": { title: "Naschmonster", description: "Gib dem Monster ein Stück Kuchen. Schleckt es sich die Lippen oder schüttelt es den Kopf? Finde heraus, was es mag." },
       "es": { title: "Monstruos golosos", description: "Ofrece un pastel. ¿Se relame el monstruo o niega con la cabeza? Descubre qué le gusta." },
-      "pt-BR": { title: "Monstrinhos gulosos", description: "Ofereça um doce. O monstrinho lambe os lábios ou balança a cabeça? Descubra do que ele gosta." }
+      "pt-BR": { title: "Monstrinhos gulosos", description: "Ofereça um doce. O monstrinho lambe os lábios ou balança a cabeça? Descubra do que ele gosta." },
+      "vi": {"title": "Quái thú nếm thử", "description": "Cho ăn và xem ai liếm môi hay lắc đầu. Anh có thể tìm ra sở thích của mỗi con quái vật không?"},
+      "tr": {"title": "Tadımcı canavarlar", "description": "Bir tatlı ver ve dudak yalama ya da baş sallayacak birini gözetle. Her canavarın zevkine göre bir şeyler yapabilir misin?"},
+      "id": {"title": "Monster Pencicip", "description": "Berikan hadiah dan perhatikan bibirnya atau kepalanya. Bisakah kau menemukan rasa setiap monster?"},
+      "zh-TW": {"title": "怪獸試吃會", "description": "挑一塊點心喂怪獸。看它舔嘴還是搖頭，試出它的口味。"},
+      "ru": {"title": "Монстры-дегустаторы", "description": "Предложите угощение и следите за тем, чтобы он лизнул губы или потрясал головой. Можете ли вы выяснить вкус каждого монстра?"},
+      "it": {"title": "Mostri golosi", "description": "Offri una ricompensa e osserva se il cane lecca le labbra o scuote la testa. Riesci a capire il gusto di ogni mostro?"}
     }
   },
   {
@@ -9077,7 +11261,13 @@ window.GAME_LIST = [
       "fr": { title: "D’ombre en ombre", description: "Quand les ombres se touchent, sautez de l’une à l’autre. Un parapluie express mènera la souris au fromage." },
       "de": { title: "Schirmsprung", description: "Springe von Schatten zu Schatten, sobald sie sich berühren. Mit dem schnellen Schirm kommt die Maus direkt zum Käse." },
       "es": { title: "De sombra en sombra", description: "Salta cuando se junten las sombras y sube al paraguas más rápido para llevar al ratoncito hasta el queso." },
-      "pt-BR": { title: "De sombra em sombra", description: "Pule quando as sombras se unirem e pegue carona no guarda-chuva mais rápido para levar o ratinho até o queijo." }
+      "pt-BR": { title: "De sombra em sombra", description: "Pule quando as sombras se unirem e pegue carona no guarda-chuva mais rápido para levar o ratinho até o queijo." },
+      "vi": {"title": "Mượn bóng ô", "description": "Nhảy giữa những bóng tối và bắt được một cái dù nhanh để đẩy con chuột nhỏ đến pho mát."},
+      "tr": {"title": "Şemsiye gölgesi", "description": "Dokunma gölgeleri arasında atla ve küçük fareyi peynire götürmek için hızlı bir şemsiye yakala."},
+      "id": {"title": "Bayang Payung", "description": "Hop antara menyentuh bayangan dan menangkap payung cepat untuk menggosok tikus kecil ke keju."},
+      "zh-TW": {"title": "借個傘影", "description": "趁傘影相接時跳過去，幫小鼠搭上快傘，抄近路拿乳酪。"},
+      "ru": {"title": "В тени зонта", "description": "Хоп между трогательных теней и поймать быстрый зонтик, чтобы взбить маленькую мышь к сыру."},
+      "it": {"title": "All’ombra dell’ombrello", "description": "Salta tra le ombre e prendi un ombrello veloce per far arrivare il topolino al formaggio."}
     }
   },
   {
@@ -9097,7 +11287,13 @@ window.GAME_LIST = [
       "fr": { title: "Double faim", description: "Rouge croque les pommes, Bleue les myrtilles. Et si la première bouchée pouvait attendre ?" },
       "de": { title: "Doppelhunger", description: "Rot mag Äpfel, Blau liebt Heidelbeeren. Manchmal muss der erste Bissen warten." },
       "es": { title: "Hambre doble", description: "Roja come manzanas y Azul, arándanos. A veces conviene esperar antes de dar el primer bocado." },
-      "pt-BR": { title: "Fome em dobro", description: "Vermelha come maçãs e Azul, mirtilos. Às vezes vale a pena adiar a primeira mordida." }
+      "pt-BR": { title: "Fome em dobro", description: "Vermelha come maçãs e Azul, mirtilos. Às vezes vale a pena adiar a primeira mordida." },
+      "vi": {"title": "Hai đầu tham ăn", "description": "Đỏ ăn táo, xanh ăn bưởi. Đôi khi, cái cắn đầu tiên tốt nhất có thể đợi."},
+      "tr": {"title": "İki aç uç", "description": "Kırmızı elma yiyor, mavi yaban mersini yiyor. Bazen en iyi ilk ısırığı beklemek gerekir."},
+      "id": {"title": "Dua Ujung Lapar", "description": "Merah makan apel, biru makan blueberry. Kadang-kadang gigitan pertama yang terbaik bisa menunggu."},
+      "zh-TW": {"title": "兩頭都饞", "description": "紅頭吃蘋果，藍頭吃藍莓。嘴邊這顆先別吃，給另一頭讓條路。"},
+      "ru": {"title": "Два обжоры", "description": "Красный ест яблоки, синий ест чернику. Иногда лучший первый кусок может подождать."},
+      "it": {"title": "Due golosoni", "description": "Rosso mangia mele, blu mangia mirtilli. A volte il miglior primo morso può aspettare."}
     }
   },
   {
@@ -9117,7 +11313,13 @@ window.GAME_LIST = [
       "fr": { title: "Ricochet luciole", description: "Emprunte la lumière de la luciole et rebondis vers le hérisson. Allumeras-tu toutes les lanternes en un tir ?" },
       "de": { title: "Leuchtflug", description: "Hol dir das Licht des Glühwürmchens und pralle von der Wand zum Igel. Schaffst du alle Laternen mit einem Schuss?" },
       "es": { title: "Rebote de luz", description: "Toma la luz de la luciérnaga y rebota hacia el erizo. ¿Puedes encender todos los faroles de un tiro?" },
-      "pt-BR": { title: "Salto de Luz", description: "Pegue a luz do vaga-lume e quique na parede até o ouriço. Dá para acender todas as lanternas de uma vez?" }
+      "pt-BR": { title: "Salto de Luz", description: "Pegue a luz do vaga-lume e quique na parede até o ouriço. Dá para acender todas as lanternas de uma vez?" },
+      "vi": {"title": "Đội đom đóm nảy", "description": "Bắt được ánh sáng của đom đóm và nhảy vào con nhện. Anh có thể thắp sáng tất cả đèn lồng một lần không?"},
+      "tr": {"title": "Zıpzıp ateş böcekleri", "description": "Ateş böceğinin ışığını yakala ve sedir ağacına doğru fırla. Tüm fenerleri tek bir vuruşla yakabilir misin?"},
+      "id": {"title": "Kunang-Kunang Memantul", "description": "Tangkap cahaya kunang-kunang dan melompat ke dalam puyuh. Bisakah kau menyalakan setiap lantern dengan satu tembakan?"},
+      "zh-TW": {"title": "螢火彈彈隊", "description": "小熊擦過螢火蟲，借牆彈向刺蝟。一杆能點亮幾盞燈？"},
+      "ru": {"title": "Прыгучие светлячки", "description": "Поймать свет светильника и прыгать в еж. Можете ли вы осветить все фонари в одном выстреле?"},
+      "it": {"title": "Lucciole rimbalzanti", "description": "Cattura il bagliore di una lucciola e rimbalza sul riccio. Riesci ad accendere ogni lanterna in un colpo solo?"}
     }
   },
   {
@@ -9137,7 +11339,13 @@ window.GAME_LIST = [
       "fr": { title: "Ping à effet", description: "Balayez de côté pour faire dévier la balle au rebond. Déplacez votre adversaire et jouez à contrepied." },
       "de": { title: "Drall-Pong", description: "Wische zur Seite, damit der Ball nach dem Aufprall abdreht. Lock deinen Gegner aus der Mitte und nutze die Lücke." },
       "es": { title: "Ping con efecto", description: "Desliza de lado para que la bola gire tras el bote. Mueve a tu rival y busca el hueco." },
-      "pt-BR": { title: "Pingue-pongue", description: "Deslize para o lado para a bola fazer uma curva depois do quique. Tire o adversário do centro e mire no espaço livre." }
+      "pt-BR": { title: "Pingue-pongue", description: "Deslize para o lado para a bola fazer uma curva depois do quique. Tire o adversário do centro e mire no espaço livre." },
+      "vi": {"title": "Bóng bàn cong", "description": "Nhấn vào bên phải để bẻ cong quả bóng sau khi nảy. Kéo đối thủ của anh ra xa, rồi đổi bên."},
+      "tr": {"title": "Falsolu masa tenisi", "description": "Topu sıçramadan sonra bükmek için yanlara doğru kaydırın. Rakiplerinizi genişçe çekin, sonra taraf değiştirin."},
+      "id": {"title": "Pingpong Melengkung", "description": "Seret ke samping untuk membengkokkan bola setelah tendangan. Tarik lawanmu ke depan, lalu ganti sisi."},
+      "zh-TW": {"title": "拐彎乒乓球", "description": "橫劃加點側旋，讓球落臺後拐進空當。接住對手的快球，再來一記變線。"},
+      "ru": {"title": "Кручёный пинг-понг", "description": "Перетащить в сторону, чтобы сгибать мяч после прыжка. Вытяните вашего соперника широко, а затем переключитесь стороны."},
+      "it": {"title": "Ping pong a effetto", "description": "Scorrere lateralmente per piegare la palla dopo il rimbalzo. Tirare il tuo rivale ampio, poi cambiare lato."}
     }
   },
   {
@@ -9157,7 +11365,13 @@ window.GAME_LIST = [
       "fr": { title: "Onde verte", description: "Règle les feux pour que les voitures dans les deux sens et les bus qui traversent passent sans s’arrêter." },
       "de": { title: "Grüne Welle", description: "Schalte die Ampeln so, dass Autos in beiden Richtungen und querende Busse ohne Halt durchkommen." },
       "es": { title: "Onda verde", description: "Ajusta los semáforos para que los coches de ida y vuelta y los buses que cruzan pasen sin parar." },
-      "pt-BR": { title: "Onda verde", description: "Acerte os semáforos para os carros nos dois sentidos e os ônibus que cruzam a rua passarem sem parar." }
+      "pt-BR": { title: "Onda verde", description: "Acerte os semáforos para os carros nos dois sentidos e os ônibus que cruzam a rua passarem sem parar." },
+      "vi": {"title": "Đèn xanh suốt lối", "description": "Thời gian đèn để xe trong cả hai hướng và xe buýt băng qua đường không bao giờ phải dừng lại."},
+      "tr": {"title": "Yeşil dalga", "description": "Her iki yönde de arabalar ve caddeyi geçen otobüsler durmak zorunda kalmadan ışıkları zamanlayın."},
+      "id": {"title": "Lampu Hijau", "description": "Waktu lampu sehingga mobil di kedua arah dan bus menyeberangi jalan tidak pernah harus berhenti."},
+      "zh-TW": {"title": "一路綠燈", "description": "點燈錯開放行時間，讓往返的小車和穿街的巴士一路不停。"},
+      "ru": {"title": "Зелёная волна", "description": "Время светов так, что автомобили в обоих направлениях и автобусы, пересекающие улицу никогда не должны останавливаться."},
+      "it": {"title": "Sempre verde", "description": "Tempo i semafori in modo che le auto in entrambe le direzioni e gli autobus che attraversano la strada non devono mai fermarsi."}
     }
   },
   {
@@ -9177,7 +11391,13 @@ window.GAME_LIST = [
       "fr": { title: "La patte, vite !", description: "Deux oursons s’élancent à tour de rôle vers le drapeau. Jouez à deux sur le même écran et tirez la corde pour attraper les cloches." },
       "de": { title: "Gib mir die Tatze!", description: "Zwei Bären schwingen abwechselnd von Ring zu Ring. Spielt zu zweit an einem Bildschirm und zieht das Seil für die Glocken ein." },
       "es": { title: "¡Dame la pata!", description: "Dos ositos se turnan para llegar a la bandera. Comparte la pantalla con un amigo y tira de la cuerda para recoger campanas." },
-      "pt-BR": { title: "Me dá a pata!", description: "Dois ursinhos se revezam nos aros até a bandeira. Jogue em dupla na mesma tela e puxe a corda para pegar os sinos." }
+      "pt-BR": { title: "Me dá a pata!", description: "Dois ursinhos se revezam nos aros até a bandeira. Jogue em dupla na mesma tela e puxe a corda para pegar os sinos." },
+      "vi": {"title": "Kéo tôi với!", "description": "Đưa hai con gấu tới cờ, từng vòng một. Chia sẻ màn hình với một người bạn và kéo dây thừng để thu thập chuông."},
+      "tr": {"title": "Beni çek!", "description": "Bayrağa iki ayı salla, bir kerede bir halka. Ekranı bir arkadaşla paylaşın ve çanları toplamak için ipleri çekin."},
+      "id": {"title": "Tarik Aku!", "description": "Swing dua beruang ke bendera, satu cincin di waktu. Bagikan layar dengan teman dan tarik tali untuk mengumpulkan bel."},
+      "zh-TW": {"title": "拉我一把！", "description": "兩隻小熊輪流抓環，盪到旗子下。和朋友一人管一隻，收緊繩子摘鈴鐺。"},
+      "ru": {"title": "Подтяни меня!", "description": "Покачивайте двух медведей к флагу, по одному кольцу в один момент. Поделитесь экраном с другом и потяните веревку, чтобы собрать колокола."},
+      "it": {"title": "Tirami su!", "description": "Swing due orsi alla bandiera, un anello alla volta. Condividi lo schermo con un amico e tirare la corda per raccogliere le campane."}
     }
   },
   // 五星十作结束
@@ -9210,7 +11430,13 @@ window.GAME_LIST.push({
     fr: { title: "Les Temps modernes", description: "Érigez une tour en bois, acier, câbles et béton. Augmentez la charge pour repérer la première rupture et mesurer sa résistance." },
     de: { title: "Moderne Zeiten", description: "Baue einen Turm mit Holz, Stahl, Seilen und Beton. Erhöhe die Last und finde die erste Schwachstelle und die maximale Traglast." },
     es: { title: "Tiempos modernos", description: "Levanta una torre con madera, acero, cables y hormigón. Aumenta el peso para descubrir el primer fallo y la carga máxima estable." },
-    "pt-BR": { title: "Tempos Modernos", description: "Erga uma torre com madeira, aço, cabos e concreto. Aumente o peso para descobrir a primeira falha e a carga máxima estável." }
+    "pt-BR": { title: "Tempos Modernos", description: "Erga uma torre com madeira, aço, cabos e concreto. Aumente o peso para descobrir a primeira falha e a carga máxima estável." },
+    "vi": {"title": "Thời hiện đại", "description": "Xây một tòa tháp bằng gỗ, thép, dây cáp và bê tông. Tăng trọng lượng để tìm điểm yếu đầu tiên và trọng lượng ổn định tối đa."},
+    "tr": {"title": "Modern zamanlar", "description": "Ahşap, çelik, kablo ve betonla bir kule inşa et. İlk zayıf noktayı bulmak için yükü artır ve maksimum sabit yükü bul."},
+    "id": {"title": "Zaman Modern", "description": "Bangun menara dengan kayu, baja, kabel dan beton. Naikkan beban untuk menemukan titik lemah pertama dan beban stabil maksimum."},
+    "zh-TW": {"title": "摩登時代", "description": "用木樑、鋼樑、拉索和混凝土搭高塔。逐步加重，看哪根杆件先斷，測出最大穩載。"},
+    "ru": {"title": "Новые времена", "description": "Построить башню с дерева, стали, кабелей и бетона. Увеличение нагрузки для определения первой слабой точки и максимальной стабильной нагрузки."},
+    "it": {"title": "Tempi moderni", "description": "Costruisci una torre con legno, acciaio, cavi e cemento. Aumentare il carico per trovare il primo punto debole e il carico stabile massimo."}
   }
 });
 
@@ -9232,7 +11458,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Rallye crayon","description":"Vise les points verts et freine avant les portes."},
     "de": {"title":"Bleistift-Rallye","description":"Wähle grüne Punkte und bremse vor den Toren."},
     "es": {"title":"Rally a lápiz","description":"Toca los puntos verdes y frena antes de las vallas."},
-    "pt-BR": {"title":"Rali a lápis","description":"Toque nos pontos verdes e freie antes das cercas."}
+    "pt-BR": {"title":"Rali a lápis","description":"Toque nos pontos verdes e freie antes das cercas."},
+    "vi": {"title": "Đua xe bút chì", "description": "Nhấn vào chấm xanh. Đừng có làm thế."},
+    "tr": {"title": "Kalem rallisi", "description": "Yeşil noktaları tıkla. Kapıdan geçmek için erken fren yap."},
+    "id": {"title": "Reli Pensil", "description": "Ketuk titik hijau. Rem lebih awal untuk menyelinap melalui gerbang."},
+    "zh-TW": {"title": "鉛筆拉力賽", "description": "點綠點穿過木欄，提前減速衝向格旗。"},
+    "ru": {"title": "Ралли карандашом", "description": "Нажмите зеленые точки. Тормоз раньше, чтобы проскользнуть через ворота."},
+    "it": {"title": "Rally a matita", "description": "Toccare punti verdi. Freno presto per scivolare attraverso i cancelli."}
   },
   color: "#fdf2df"
 },
@@ -9252,7 +11484,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Croque et change","description":"Mange une cible verte et adopte son mouvement. Vide le plateau."},
     "de": {"title":"Fressen und wandeln","description":"Friss ein grünes Ziel und übernimm seinen Zug. Räume alles ab."},
     "es": {"title":"Come y cambia","description":"Come un objetivo verde, copia su paso y vacía el tablero."},
-    "pt-BR": {"title":"Coma e vire","description":"Coma um alvo verde, copie seu movimento e limpe o tabuleiro."}
+    "pt-BR": {"title":"Coma e vire","description":"Coma um alvo verde, copie seu movimento e limpe o tabuleiro."},
+    "vi": {"title": "Ăn gì hóa nấy", "description": "Ăn một mục tiêu xanh và thừa hưởng chuyển động của nó. Dọn dẹp bàn."},
+    "tr": {"title": "Yediğine dönüş", "description": "Yeşil bir hedefi yiyin ve hareketini miras alın. Tahtayı temizle."},
+    "id": {"title": "Jadi yang Dimakan", "description": "Makan target hijau dan mewarisi gerakannya. Kosongkan papan."},
+    "zh-TW": {"title": "吃誰變誰", "description": "點綠框吃掉動物，接著用它的走法清盤。"},
+    "ru": {"title": "Съешь и превратись", "description": "Поедите зеленую цель и унаследуйте ее ход. Очистить доску."},
+    "it": {"title": "Diventa ciò che mangi", "description": "Mangia un bersaglio verde ed eredita la sua mossa. Cancella il tabellone."}
   },
   color: "#fdf2df"
 },
@@ -9272,7 +11510,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Partage royal","description":"Choisis en premier. Le roi suit la flèche. Une carte reste."},
     "de": {"title":"Karten für den König","description":"Wähle zuerst. Der König folgt dem Pfeil. Eine Karte bleibt."},
     "es": {"title":"Trato con el rey","description":"Elige antes. El rey sigue la flecha. Queda una carta."},
-    "pt-BR": {"title":"Pacto com o rei","description":"Escolha antes. O rei segue a seta. Uma carta fica."}
+    "pt-BR": {"title":"Pacto com o rei","description":"Escolha antes. O rei segue a seta. Uma carta fica."},
+    "vi": {"title": "Chia bài với quỷ vương", "description": "Chọn trước. Vua sẽ đi theo hướng được chỉ ra. Một lá bài còn lại."},
+    "tr": {"title": "Şeytanla kartlar", "description": "Önce sen seç. Kral gösterilmiş tarafı alır. Bir kart kalıyor."},
+    "id": {"title": "Kartu Raja Iblis", "description": "Pilih dulu. Raja mengambil sisi yang ditunjukkan. Satu kartu tetap."},
+    "zh-TW": {"title": "和魔王分牌", "description": "你先挑，魔王按箭頭取牌。留一張到下輪。"},
+    "ru": {"title": "Карты с демоном", "description": "Выбери первым. Король берёт указанную сторону. Одна карта остается."},
+    "it": {"title": "Carte col re dei demoni", "description": "Scegli per primo. Il re prende il lato indicato. Una carta rimane."}
   },
   color: "#fdf2df"
 },
@@ -9292,7 +11536,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Mes voitures en boucle","description":"Déplace le point médian. Les autres voitures repartent aussi."},
     "de": {"title":"Stadt der Echos","description":"Zieh den Halbzeitpunkt. Alle alten Autos fahren wieder mit."},
     "es": {"title":"Tráfico de ecos","description":"Arrastra el punto medio. Los coches anteriores vuelven a salir."},
-    "pt-BR": {"title":"Trânsito de ecos","description":"Arraste o ponto do meio. Os carros anteriores saem juntos."}
+    "pt-BR": {"title":"Trânsito de ecos","description":"Arraste o ponto do meio. Os carros anteriores saem juntos."},
+    "vi": {"title": "Khắp phố đều là tôi", "description": "Kéo điểm giữa. Tất cả xe trước đó sẽ được chơi lại khi bạn khởi động."},
+    "tr": {"title": "Her yerde ben", "description": "Orta noktayı çek. Başlattığınızda önceki arabaların hepsi tekrar oynanır."},
+    "id": {"title": "Aku di Segala Penjuru", "description": "Seret titik tengah. Semua mobil sebelumnya diputar kembali saat kau meluncurkan."},
+    "zh-TW": {"title": "滿街都是我", "description": "拖圓點定半程位置，發車時舊車會同時重跑。"},
+    "ru": {"title": "Я на каждом углу", "description": "Перетащите середину. Все предыдущие автомобили повторяют при запуске."},
+    "it": {"title": "Io in ogni strada", "description": "Trascinare il punto centrale. Tutte le vetture precedenti rigiocano quando si avvia."}
   },
   color: "#fdf2df"
 },
@@ -9312,7 +11562,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Trésors de marée","description":"Sonde la distance à la coquille la plus proche. Creuse les cercles dorés."},
     "de": {"title":"Muschelsuche","description":"Miss die Schritte zur nächsten Muschel. Grabe bei Goldringen."},
     "es": {"title":"Tesoros de marea","description":"Mide los pasos a la concha más cercana. Excava los aros dorados."},
-    "pt-BR": {"title":"Tesouros da maré","description":"Meça os passos até a concha mais próxima. Cave nos anéis dourados."}
+    "pt-BR": {"title":"Tesouros da maré","description":"Meça os passos até a concha mais próxima. Cave nos anéis dourados."},
+    "vi": {"title": "Săn báu bãi triều", "description": "Kiểm tra cho quả đạn gần nhất trong lưới. Đào nhẫn vàng."},
+    "tr": {"title": "Kıyı hazineleri", "description": "Grid adımlarında en yakın mermi için sonda. Altın yüzükler kaz."},
+    "id": {"title": "Harta Pantai", "description": "Probe untuk peluru terdekat dalam langkah grid. Menggali cincin emas."},
+    "zh-TW": {"title": "潮灘探寶隊", "description": "點沙格測最近貝殼的橫豎步數，金圈才能挖。"},
+    "ru": {"title": "Клады отлива", "description": "Пробка для ближайшего корпуса в шагах сетки. Копайте золотые кольца."},
+    "it": {"title": "Tesori di marea", "description": "Sonda per il guscio più vicino in gradini di griglia. Scava anelli d'oro."}
   },
   color: "#fdf2df"
 },
@@ -9332,7 +11588,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Rue des boutiques","description":"Échange les boutiques pour enchaîner les achats et atteindre le but."},
     "de": {"title":"Ladenstraße","description":"Tausche Läden, verbinde Wünsche und erreiche das Ziel."},
     "es": {"title":"Calle comercial","description":"Cambia tiendas para encadenar compras y alcanzar la meta."},
-    "pt-BR": {"title":"Rua das lojas","description":"Troque lojas para encadear compras e atingir a meta."}
+    "pt-BR": {"title":"Rua das lojas","description":"Troque lojas para encadear compras e atingir a meta."},
+    "vi": {"title": "Phố buôn bán", "description": "Đổi cửa hàng để đáp ứng nhu cầu của khách hàng và đánh trúng mục tiêu."},
+    "tr": {"title": "Ticaret sokağı", "description": "Müşteri ihtiyaçlarını karşılamak için dükkanları değiştir ve hedefe vur."},
+    "id": {"title": "Jalan Niaga", "description": "Swap toko untuk rantai kebutuhan pelanggan dan menembak target."},
+    "zh-TW": {"title": "生意一條街", "description": "點兩店交換，串起客人需求，賺到目標營業額。"},
+    "ru": {"title": "Торговая улица", "description": "Обмен магазинов на цепи потребностей клиентов и попасть в цель."},
+    "it": {"title": "Via del commercio", "description": "Scambia negozi per accoppiare le esigenze dei clienti e raggiungere il tuo obiettivo."}
   },
   color: "#fdf2df"
 },
@@ -9352,7 +11614,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Banquise à couper","description":"Découpe la glace pour éloigner les phoques. Garde les manchots ensemble."},
     "de": {"title":"Eisscholle teilen","description":"Schneide Robben ab und halte alle Pinguine zusammen."},
     "es": {"title":"Hielo partido","description":"Corta el hielo para alejar focas y reunir a los pingüinos."},
-    "pt-BR": {"title":"Divisa no gelo","description":"Corte o gelo e afaste as focas sem separar os pinguins."}
+    "pt-BR": {"title":"Divisa no gelo","description":"Corte o gelo e afaste as focas sem separar os pinguins."},
+    "vi": {"title": "Chia nhà trên băng", "description": "Bắt đầu và cắt bỏ những con hải cẩu. Giữ tất cả chim cánh cụt lại với nhau."},
+    "tr": {"title": "Buzda ayrılık", "description": "Başla ve fokları kesin. Penguenleri bir araya getirin."},
+    "id": {"title": "Berpisah di Es", "description": "Mulai dan potong anjing laut. Jaga semua penguin bersama-sama."},
+    "zh-TW": {"title": "冰上分家", "description": "開始後劃線送走海豹，把企鵝留在同一塊冰上。"},
+    "ru": {"title": "Раздел на льду", "description": "Начать и разрезать тюлени. Держите все пингвины вместе."},
+    "it": {"title": "Divisi sul ghiaccio", "description": "Inizia e taglia le foche. Tenere tutti i pinguini insieme."}
   },
   color: "#fdf2df"
 },
@@ -9372,7 +11640,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Rodéo lapin","description":"Place le lapin dans l’axe du taureau et des cloches, puis fais signe."},
     "de": {"title":"Hasenrodeo","description":"Richte den Hasen auf Stier und Glocken aus. Dann winke."},
     "es": {"title":"Rodeo conejil","description":"Alinea al conejo con el toro y las campanas. Haz una seña."},
-    "pt-BR": {"title":"Coelho no rodeio","description":"Alinhe o coelho, o touro e os sinos. Acene."}
+    "pt-BR": {"title":"Coelho no rodeio","description":"Alinhe o coelho, o touro e os sinos. Acene."},
+    "vi": {"title": "Thỏ đấu bò", "description": "Đặt con thỏ vào hàng với bò và chuông. Vậy thì vỗ tay."},
+    "tr": {"title": "Boğa güreşçisi tavşan", "description": "Tavşanı boğa ve çanların arasına koy. O zaman el salla."},
+    "id": {"title": "Kelinci Matador", "description": "Letakkan kelinci untuk menyatukan banteng dan lonceng. Lalu bersorak."},
+    "zh-TW": {"title": "鬥牛小兔", "description": "點地面放兔子，把牛和銅鈴串成線，再招手。"},
+    "ru": {"title": "Кролик-тореадор", "description": "Поместите кролика, чтобы выстроить быка и колокола. Тогда махни."},
+    "it": {"title": "Coniglio torero", "description": "Posizionare il coniglio per allineare il toro e campane. Poi saluta."}
   },
   color: "#fdf2df"
 },
@@ -9392,7 +11666,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Enchères félines","description":"Mise en secret. La plus forte patte gagne. Égalité, poissons reportés."},
     "de": {"title":"Pfotenauktion","description":"Biete verdeckt. Höher gewinnt. Gleichstand lässt den Topf wachsen."},
     "es": {"title":"Subasta gatuna","description":"Puja en secreto. La mayor gana. Los empates acumulan peces."},
-    "pt-BR": {"title":"Leilão felino","description":"Aposte em segredo. A maior leva os peixes. Empates acumulam."}
+    "pt-BR": {"title":"Leilão felino","description":"Aposte em segredo. A maior leva os peixes. Empates acumulam."},
+    "vi": {"title": "Đấu giá chân mèo", "description": "Bí mật đòi chân. Cá cao thắng. Cà vạt lăn qua."},
+    "tr": {"title": "Pati mezadı", "description": "Gizli bir şekilde bir pençe ver. Yüksek balık kazanır. Kravatlar dönüyor."},
+    "id": {"title": "Lelang Cakar Kucing", "description": "Menjual kakinya secara rahasia. Tinggi memenangkan ikan. Tie roll."},
+    "zh-TW": {"title": "貓爪競拍會", "description": "暗出爪牌爭魚，大點獲勝，同點滾到下輪。"},
+    "ru": {"title": "Кошачий аукцион", "description": "Тайно предлагать лапу. Выигрыш получает рыба. Гвозди перевернуть."},
+    "it": {"title": "Asta felina", "description": "Offri una zampa in segreto. L'alto vince il pesce. Le cravatte si ribaltano."}
   },
   color: "#fdf2df"
 },
@@ -9412,7 +11692,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Deux silhouettes","description":"Empile pour aligner les hauteurs des lignes et colonnes sur les pointillés."},
     "de": {"title":"Zwei Ansichten","description":"Stapele, bis die Höhen aller Reihen und Spalten die Striche treffen."},
     "es": {"title":"Dos siluetas","description":"Apila para ajustar la altura de filas y columnas al trazo."},
-    "pt-BR": {"title":"Duas silhuetas","description":"Empilhe até a altura das linhas e colunas seguir o tracejado."}
+    "pt-BR": {"title":"Duas silhuetas","description":"Empilhe até a altura das linhas e colunas seguir o tracejado."},
+    "vi": {"title": "Hai mặt khối gỗ", "description": "Nhấn để xây dựng. Đặt độ cao chấm dứt trong mỗi cột và hàng."},
+    "tr": {"title": "Çift yüzlü bloklar", "description": "Yapmak için dokun. Her sütun ve satırda çizgili yükseklikleri eşle."},
+    "id": {"title": "Balok Dua Sisi", "description": "Tekan untuk membangun. Sesuaikan tinggi garis di setiap kolom dan baris."},
+    "zh-TW": {"title": "積木兩面畫", "description": "點格子搭積木，讓每列和每行的最高點貼合虛線。"},
+    "ru": {"title": "Двусторонние кубики", "description": "Нажмите, чтобы построить. Сопоставьте пунктирные высоты в каждом столбце и строке."},
+    "it": {"title": "Cubi a due facce", "description": "Toccare per costruire. Abbina le altezze tratteggiate in ogni colonna e riga."}
   },
   color: "#fdf2df"
 }
@@ -9436,7 +11722,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Train réversible","description":"À chaque poussin, le train s’allonge et la queue passe en tête. Ramène tout le monde à la gare jaune au plus court."},
     "de": {"title":"Kehrtwende","description":"Mit jedem Küken wächst der Zug und das Ende wird zur Spitze. Bring alle auf kürzestem Weg zum gelben Bahnhof."},
     "es": {"title":"Tren reversible","description":"Con cada pollito, el tren crece y la cola pasa delante. Lleva a todos a la estación amarilla por la ruta más corta."},
-    "pt-BR": {"title":"Trem reversível","description":"A cada pintinho, o trem cresce e a cauda vira a frente. Leve todos à estação amarela pelo caminho mais curto."}
+    "pt-BR": {"title":"Trem reversível","description":"A cada pintinho, o trem cresce e a cauda vira a frente. Leve todos à estação amarela pelo caminho mais curto."},
+    "vi": {"title": "Đuôi xe dẫn đầu", "description": "Mỗi cô gái thêm một chiếc xe và đặt đuôi trước. Tìm đường ngắn nhất trở lại trạm vàng."},
+    "tr": {"title": "Arka taraf önde", "description": "Her kız bir araba ekleyip kuyruğunu öne koyar. Sarı istasyona en kısa yolu bul."},
+    "id": {"title": "Ekor Jadi Depan", "description": "Setiap gadis menambahkan mobil dan meletakkan ekor di depan. Cari jalan terpendek kembali ke stasiun kuning."},
+    "zh-TW": {"title": "車尾變車頭", "description": "接一隻小雞，多一節車廂，車尾變車頭。算好最短路，接齊回黃站。"},
+    "ru": {"title": "Хвост впереди", "description": "Каждая телка добавляет машину и ставит хвост вперед. Найти кратчайший путь обратно к желтой станции."},
+    "it": {"title": "La coda guida", "description": "Ogni pulcino aggiunge una macchina e mette la coda davanti. Trova il modo più breve per tornare alla stazione gialla."}
   },
   color: "#fcf2df"
 },
@@ -9456,7 +11748,13 @@ window.GAME_LIST.push(
     "fr": {"title":"À toi de croquer","description":"Partage les fruits avec Renard. Le temps total le plus court joue. Des points ou une paire ?"},
     "de": {"title":"Schnell geschnappt","description":"Teile Obst mit Fuchs. Wer weniger Zeit braucht, ist dran. Punkte sichern oder ein Paar bilden?"},
     "es": {"title":"El más rápido repite","description":"Comparte fruta con Zorro. El menor tiempo total elige. ¿Puntos o una pareja?"},
-    "pt-BR": {"title":"Quem é rápido repete","description":"Divida frutas com a Raposa. O menor tempo total joga. Pontos ou um par?"}
+    "pt-BR": {"title":"Quem é rápido repete","description":"Divida frutas com a Raposa. O menor tempo total joga. Pontos ou um par?"},
+    "vi": {"title": "Nhanh tay chọn tiếp", "description": "Chia trái cây với Fox. Thời gian ít hơn sẽ được chọn tiếp theo. Đánh điểm hay cứu đôi?"},
+    "tr": {"title": "Hızlı olan seçer", "description": "Fox ile meyve paylaş. Daha az zaman harcayan bir sonraki seçimi alır. Puan mı alacaksın yoksa bir çift mi?"},
+    "id": {"title": "Tercepat Memilih", "description": "Bagikan buah dengan Fox. Kurang waktu yang dihabiskan mendapatkan pilihan berikutnya. Mendapatkan poin atau menyelamatkan pasangan?"},
+    "zh-TW": {"title": "誰快誰再挑", "description": "和狐狸分水果，累計用時少的先挑。搶高分，還是留一手湊對？"},
+    "ru": {"title": "Быстрый выбирает", "description": "Поделитесь фруктами с Лисом. Меньше времени потрачено получает следующий выбор. Захватить очки или сохранить пару?"},
+    "it": {"title": "Sceglie il più veloce", "description": "Condividi la frutta con Fox. Meno tempo trascorso ottiene la prossima scelta. Prendi punti o salva una coppia?"}
   },
   color: "#fdf1dc"
 },
@@ -9476,7 +11774,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Coup de filet","description":"Entoure les poissons, évite les crabes rouges et lâche pour fermer le filet."},
     "de": {"title":"Ein Netz voll","description":"Umschließe den Schwarm, meide rote Krebse und lass los, um das Netz zuzuziehen."},
     "es": {"title":"De un lance","description":"Rodea los peces, esquiva los cangrejos rojos y suelta para cerrar la red."},
-    "pt-BR": {"title":"Uma só rede","description":"Cerque os peixes, desvie dos caranguejos vermelhos e solte para fechar a rede."}
+    "pt-BR": {"title":"Uma só rede","description":"Cerque os peixes, desvie dos caranguejos vermelhos e solte para fechar a rede."},
+    "vi": {"title": "Một lưới bắt hết", "description": "Đoạt dây quanh một đám cá, tránh con cua và thả ra để kéo nó vào."},
+    "tr": {"title": "Tek ağda hepsi", "description": "İpi bir balık kümesinin etrafında döndür, yengeçlerden kaç ve onu çekmek için bırak."},
+    "id": {"title": "Satu Jala", "description": "Lipat tali di sekitar kolam, menghindari kepiting dan lepaskan untuk menariknya."},
+    "zh-TW": {"title": "一網打盡", "description": "拖曳網繩圈住魚群，繞開紅蟹，鬆手一網收齊。"},
+    "ru": {"title": "Всех в одну сеть", "description": "Оберните веревку вокруг дна, уклоняйтесь от крабов и отпустите, чтобы затащить ее."},
+    "it": {"title": "Tutti nella rete", "description": "Avvolgi la corda intorno a uno scoglio, schiva i granchi e rilasciala per riportarla in acqua."}
   },
   color: "#fdf1da"
 },
@@ -9496,7 +11800,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Course à dos d’ami","description":"Distribue les pas aux trois amis. Fais grimper Minou au sommet de la pile de tête."},
     "de": {"title":"Huckepackrennen","description":"Verteile die Schritte auf drei Tiere. Lass Katze ganz vorn auf dem höchsten Platz mitreiten."},
     "es": {"title":"Carrera a cuestas","description":"Reparte los pasos entre tres amigos. Lleva a Gato a lo alto de la pila que va primera."},
-    "pt-BR": {"title":"Corrida nas costas","description":"Divida os passos entre três amigos. Leve Gato de carona até o topo da pilha da frente."}
+    "pt-BR": {"title":"Corrida nas costas","description":"Divida os passos entre três amigos. Leve Gato de carona até o topo da pilha da frente."},
+    "vi": {"title": "Chạy tháp người", "description": "Đặt mỗi bước cho một người chạy. Đưa Cat lên trên đỉnh của hàng đầu tiên."},
+    "tr": {"title": "İnsan kulesi yarışı", "description": "Her hareketi bir koşucuya ver. Cat'i öndeki yığının tepesine götür."},
+    "id": {"title": "Balap Menara Manusia", "description": "Tunjukkan setiap gerakan pada pelari. Berikan Cat lift ke atas tumpukan yang memimpin."},
+    "zh-TW": {"title": "疊羅漢賽跑", "description": "輪流給三隻動物分步數，讓橘貓搭上順風車，在最前一摞的頂上奪冠。"},
+    "ru": {"title": "Гонка пирамид", "description": "Назначить каждый ход бегуна. Давайте поднимем Кэт на вершину первого столба."},
+    "it": {"title": "Corsa in piramide", "description": "Assegna ogni mossa a un corridore. Dai a Cat un sollevamento in cima alla pila principale."}
   },
   color: "#faf2df"
 },
@@ -9516,7 +11826,13 @@ window.GAME_LIST.push(
     "fr": {"title":"À toi ce coup","description":"Lapin et Renard foncent vers l’autre rive. Chaque carte jouée passe à l’adversaire."},
     "de": {"title":"Dein Zug, mein Zug","description":"Hase und Fuchs wollen ans andere Ufer. Jede gespielte Karte wechselt die Seite."},
     "es": {"title":"Te regalo la jugada","description":"Conejo y Zorro corren a la otra orilla. Cada carta jugada pasa al rival."},
-    "pt-BR": {"title":"Essa jogada é sua","description":"Coelho e Raposa correm até a outra margem. Cada carta usada passa para o rival."}
+    "pt-BR": {"title":"Essa jogada é sua","description":"Coelho e Raposa correm até a outra margem. Cada carta usada passa para o rival."},
+    "vi": {"title": "Tặng bạn chiêu này", "description": "Chạy đến bờ xa. Mỗi bước đi của anh đều đi thẳng đến đối thủ."},
+    "tr": {"title": "Bu hamle senin", "description": "Uzak kıyıya koş. Yaptığın her hareket doğrudan rakiplerine gidiyor."},
+    "id": {"title": "Jurus untukmu", "description": "Berlari ke tepi yang jauh. Setiap gerakan yang kau lakukan akan langsung ke lawanmu."},
+    "zh-TW": {"title": "這招送你了", "description": "白兔和狐狸搶渡對岸，每走一步，剛用過的招式就送給對手。"},
+    "ru": {"title": "Приём в подарок", "description": "Гонка к дальнему берегу. Каждый ход, который вы играете, идет прямо к вашему сопернику."},
+    "it": {"title": "Questa mossa è tua", "description": "Corsa alla riva opposta. Ogni mossa che giochi va direttamente al tuo rivale."}
   },
   color: "#fdf2df"
 },
@@ -9536,7 +11852,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Bombe en jeu","description":"Envoie les bombes près des monstres et évite les explosions en croix."},
     "de": {"title":"Bombenkick","description":"Kick Bomben zu den Monstern und weiche den kreuzförmigen Explosionen aus."},
     "es": {"title":"Patea la bomba","description":"Chuta las bombas hacia los monstruos y esquiva las explosiones en cruz."},
-    "pt-BR": {"title":"Chute a bomba","description":"Chute as bombas para perto dos monstros e escape das explosões em cruz."}
+    "pt-BR": {"title":"Chute a bomba","description":"Chute as bombas para perto dos monstros e escape das explosões em cruz."},
+    "vi": {"title": "Đá bom đi", "description": "Kick bom bên cạnh quái vật và tránh những vụ nổ hình chữ thập."},
+    "tr": {"title": "Bombayı tekmele", "description": "Canavarların yanında bombalar at ve haç şeklindeki patlamalardan kaç."},
+    "id": {"title": "Tendang Bom", "description": "Tendang bom di samping monster dan menghindari ledakan berbentuk salib."},
+    "zh-TW": {"title": "踢走小炸彈", "description": "把炸彈踢到小怪身邊，趁十字火花炸開前躲到安全格。"},
+    "ru": {"title": "Отфутболь бомбу", "description": "Подтолкни бомбу ногой к монстрам и успей уйти на безопасную клетку до того, как огонь разлетится крестом."},
+    "it": {"title": "Calcia la bomba", "description": "Calcia le bombe vicino ai mostri e schiva le esplosioni a forma di croce."}
   },
   color: "#fdf2df"
 },
@@ -9556,7 +11878,13 @@ window.GAME_LIST.push(
     "fr": {"title":"À mes trousses","description":"Guide le lapin vers chaque étoile. Elle file dans ton élan et rebondit. Esquive-la !"},
     "de": {"title":"Sternenjagd","description":"Zieh den Hasen zum hellen Stern. Er fliegt in Laufrichtung davon und prallt zurück. Weiche aus!"},
     "es": {"title":"Me siguen las estrellas","description":"Guía al conejo hacia cada estrella. Saldrá en tu dirección y rebotará. ¡Esquívala!"},
-    "pt-BR": {"title":"Estrelas atrás de mim","description":"Leve o coelho até cada estrela. Ela segue sua direção e volta ao bater na parede. Desvie!"}
+    "pt-BR": {"title":"Estrelas atrás de mim","description":"Leve o coelho até cada estrela. Ela segue sua direção e volta ao bater na parede. Desvie!"},
+    "vi": {"title": "Sao đuổi theo tôi", "description": "Đưa con thỏ đến mỗi ngôi sao sáng. Nó bay về hướng của anh và nảy lên. Tránh ra!"},
+    "tr": {"title": "Yıldızlar peşimde", "description": "Tavşanı her parlak yıldıza yönlendir. Senin yönüne doğru uçar ve geri döner. Kaç!"},
+    "id": {"title": "Dikejar Bintang", "description": "Panduan kelinci ke setiap bintang terang. Itu terbang ke arahmu dan terbalik. Menjauh!"},
+    "zh-TW": {"title": "星星追著我", "description": "拖曳白兔收亮星，星星沿前進方向飛出。快躲開反彈回來的紅星！"},
+    "ru": {"title": "Звёзды вдогонку", "description": "Руководство кролика к каждой яркой звезды. Он летит в вашем направлении и отскакивает назад. Убегай!"},
+    "it": {"title": "Stelle all’inseguimento", "description": "Guida il coniglio a ogni stella luminosa. Vola via nella tua direzione e rimbalza indietro. Schivatelo!"}
   },
   color: "#fcf2df"
 },
@@ -9576,7 +11904,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Panneaux en balade","description":"Déplace les panneaux sans les tourner. Au croisement, guide chaque animal vers son repas."},
     "de": {"title":"Wegweiserwechsel","description":"Versetze Schilder, ohne sie zu drehen. Führe jedes Tier an der Kreuzung zu seinem Futter."},
     "es": {"title":"Señales viajeras","description":"Mueve las señales sin girarlas. Guía a cada animal por el cruce hasta su comida."},
-    "pt-BR": {"title":"Placas em viagem","description":"Mova as placas sem girá-las. Guie cada animal pelo cruzamento até sua comida."}
+    "pt-BR": {"title":"Placas em viagem","description":"Mova as placas sem girá-las. Guie cada animal pelo cruzamento até sua comida."},
+    "vi": {"title": "Dời biển báo", "description": "Điền các dấu hiệu mà không quay chúng. Đưa mỗi người đi qua con đường này đến chỗ ăn của họ."},
+    "tr": {"title": "Tabelaları taşı", "description": "İşaretleri çevirmeden hareket ettirin. Her yolcuya geçitten kendi yemeklerine kadar yol göster."},
+    "id": {"title": "Pindah Rambu", "description": "Memindahkan tanda-tanda tanpa memutar mereka. Panduan setiap pejalan kaki melalui persimpangan ke makanan mereka sendiri."},
+    "zh-TW": {"title": "路牌搬家", "description": "路牌只能搬，不能轉。挪一塊牌，讓交叉路口的小動物各自找到食物。"},
+    "ru": {"title": "Переставь знаки", "description": "Перемещение знаков без поворота их. Руководство каждого путешественника через пересечение к их собственной пищи."},
+    "it": {"title": "Sposta i cartelli", "description": "Spostare i segni senza girarli. Guida ogni viaggiatore attraverso l'attraversamento al proprio cibo."}
   },
   color: "#fdf2df"
 },
@@ -9596,7 +11930,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Attends-moi !","description":"Trace une courbe à travers les étoiles, lance le disque et fais sauter le chiot au bon moment !"},
     "de": {"title":"Warte, Scheibe!","description":"Wirf die Scheibe durch die Sterne und lass den Welpen im richtigen Moment springen!"},
     "es": {"title":"¡Espera, disco!","description":"Traza un arco entre las estrellas, lanza el disco y haz saltar al cachorro a tiempo."},
-    "pt-BR": {"title":"Espera, disco!","description":"Trace uma curva pelas estrelas, lance o disco e faça o cãozinho pular na hora certa!"}
+    "pt-BR": {"title":"Espera, disco!","description":"Trace uma curva pelas estrelas, lance o disco e faça o cãozinho pular na hora certa!"},
+    "vi": {"title": "Đĩa bay chờ tôi", "description": "Kéo một cung qua các ngôi sao. Bỏ đĩa ra và đo thời gian nhảy của con chó!"},
+    "tr": {"title": "Bekle frizbi", "description": "Yıldızların arasından bir yayı çek. Diski bırak ve yavruların atlamasını zamanla!"},
+    "id": {"title": "Tunggu Aku, Frisbi", "description": "Seret busur melewati bintang. Lepaskan cakram dan waktu lompatan anak anjingmu!"},
+    "zh-TW": {"title": "飛盤等我", "description": "拖出穿星弧線，鬆手投盤。看準時機，讓小狗躍起接住！"},
+    "ru": {"title": "Догони диск", "description": "Перетащить дугу через звезды. Отпустите диск и отсчитай время прыжка вашего щеночка!"},
+    "it": {"title": "Aspetta, frisbee", "description": "Trascinare un arco attraverso le stelle. Rilascia il disco e cronometra il salto del tuo cucciolo!"}
   },
   color: "#fdf2df"
 },
@@ -9616,7 +11956,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La piste du dernier train","description":"Suis les billets du renard sans faire demi-tour. Quelle est sa seule destination possible ?"},
     "de": {"title":"Spur zum letzten Zug","description":"Folge den Tickets des Fuchses, ohne direkt umzukehren. Welche Endstation kommt infrage?"},
     "es": {"title":"Tras el último tren","description":"Sigue los billetes del zorro sin dar media vuelta. ¿Cuál es la única parada final posible?"},
-    "pt-BR": {"title":"Na pista do último trem","description":"Siga os bilhetes da raposa sem dar meia-volta. Qual é a única estação final possível?"}
+    "pt-BR": {"title":"Na pista do último trem","description":"Siga os bilhetes da raposa sem dar meia-volta. Qual é a única estação final possível?"},
+    "vi": {"title": "Tìm chuyến xe cuối", "description": "Đi theo vé của con cáo mà không quay lại. Điểm dừng nào là điểm đến duy nhất?"},
+    "tr": {"title": "Son otobüsün izi", "description": "Tilki'nin biletlerini doğrudan geri dönmeden takip et. Hangi durakta gidebiliriz?"},
+    "id": {"title": "Lacak Bus Terakhir", "description": "Ikuti tiket rubah tanpa berbalik ke belakang. Perhentian mana satu-satunya tujuan yang mungkin?"},
+    "zh-TW": {"title": "末班車追蹤令", "description": "按票根追蹤狐狸，不能立即折返。哪一站是它唯一的終點？"},
+    "ru": {"title": "За последним рейсом", "description": "Следуйте за билетами лисицы, не поворачиваясь прямо назад. Какая остановка является единственным возможным пунктом назначения?"},
+    "it": {"title": "L’ultimo autobus", "description": "Seguire i biglietti della volpe senza tornare indietro. Quale fermata è l'unica destinazione possibile?"}
   },
   color: "#fbf0df"
 },
@@ -9636,7 +11982,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Îles biscuits","description":"Chaque bond brise un biscuit. Coupe la route au renard pour garder le chocolat sur ton île."},
     "de": {"title":"Keksinseln","description":"Bei jedem Hüpfer bricht ein Keks. Schneide dem Fuchs den Weg ab und behalte die Schokolade auf deiner Insel."},
     "es": {"title":"Islas de galleta","description":"Cada salto rompe una galleta. Corta el paso al zorro y deja el chocolate en tu isla."},
-    "pt-BR": {"title":"Ilhas de biscoito","description":"Cada salto quebra um biscoito. Corte o caminho da raposa e fique com o chocolate na sua ilha."}
+    "pt-BR": {"title":"Ilhas de biscoito","description":"Cada salto quebra um biscoito. Corte o caminho da raposa e fique com o chocolate na sua ilha."},
+    "vi": {"title": "Tranh đảo bánh quy", "description": "Mỗi lần nhảy là một cái bánh. Cắt con cáo và giữ sô-cô-la trên đảo của anh."},
+    "tr": {"title": "Kurabiye adaları", "description": "Her atlamada bir kurabiye kırılır. Tilkiyi öldür ve çikolatayı adanda tut."},
+    "id": {"title": "Rebut Pulau Biskuit", "description": "Setiap hop mematahkan biskuit. Potong rubah dan simpan coklat di pulaumu."},
+    "zh-TW": {"title": "餅乾島爭奪戰", "description": "白兔一跳，身後餅乾就碎了。搶在狐狸前斷橋，把巧克力留在自己的島上。"},
+    "ru": {"title": "Бисквитные острова", "description": "Каждый скачок разрушает печенье. Отрезать лису и держать шоколад на вашем острове."},
+    "it": {"title": "Isole di biscotti", "description": "Ogni hop rompe un biscotto. Tagliare la volpe e tenere il cioccolato sulla vostra isola."}
   },
   color: "#faf2df"
 },
@@ -9656,7 +12008,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Relais au panier","description":"Fais glisser le panier pour guider chaque rebond. Touche les étoiles dans l’ordre, puis rattrape le ballon."},
     "de": {"title":"Korb-Staffel","description":"Verschiebe den Korb und lenke jeden Sprung. Triff die Sterne der Reihe nach und fange den Ball zum Schluss."},
     "es": {"title":"Relevo de aros","description":"Mueve el aro para dirigir cada rebote. Toca las estrellas en orden y atrapa el balón al final."},
-    "pt-BR": {"title":"Revezamento de cestas","description":"Arraste a cesta para guiar cada rebote. Toque as estrelas em ordem e pegue a bola no fim."}
+    "pt-BR": {"title":"Revezamento de cestas","description":"Arraste a cesta para guiar cada rebote. Toque as estrelas em ordem e pegue a bola no fim."},
+    "vi": {"title": "Tiếp sức rổ bóng", "description": "Kéo vòng để điều khiển mỗi cú nảy. Đánh các ngôi sao theo thứ tự, rồi bắt một con cuối cùng."},
+    "tr": {"title": "Pota yarışı", "description": "Her bir sıçramayı yönetmek için halkayı çek. Yıldızlara sırayla vur, sonra son bir kez daha yakala."},
+    "id": {"title": "Estafet Ring Basket", "description": "Tarik hoop untuk memandu setiap tendangan. Hit bintang dalam urutan, lalu membuat satu tangkapan terakhir."},
+    "zh-TW": {"title": "籃筐接力", "description": "左右拖筐，用落點改變下一跳。依次碰亮金星，最後穩穩接住球。"},
+    "ru": {"title": "Эстафета корзин", "description": "Перетащите обруч, чтобы направлять каждый прыжок. Попасть звезды в порядке, а затем сделать один последний лов."},
+    "it": {"title": "Staffetta a canestro", "description": "Trascinare il cerchio per guidare ogni rimbalzo. Colpisci le stelle in ordine, poi fai un'ultima cattura."}
   },
   color: "#fcf2df"
 },
@@ -9676,7 +12034,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Fourmis gourmandes","description":"Une fourmi reste fixe, l’autre pivote d’un quart de tour. Évite les pierres, cueille les fraises et rapporte le biscuit."},
     "de": {"title":"Keksameisen","description":"Eine Ameise steht, die andere dreht sich um 90 Grad. Weiche Steinen aus, sammle Erdbeeren und bring den Keks heim."},
     "es": {"title":"Hormigas y galletas","description":"Fija una hormiga y gira la otra 90 grados. Evita las piedras, recoge las fresas y lleva la galleta a casa."},
-    "pt-BR": {"title":"Formigas e biscoitos","description":"Fixe uma formiga e gire a outra 90 graus. Desvie das pedras, colha os morangos e leve o biscoito para casa."}
+    "pt-BR": {"title":"Formigas e biscoitos","description":"Fixe uma formiga e gire a outra 90 graus. Desvie das pedras, colha os morangos e leve o biscoito para casa."},
+    "vi": {"title": "Kiến tha bánh", "description": "Giữ một con kiến yên lặng và xoay con kia một vòng tròn. Đi vòng qua đá, thu thập hạt và mang bánh về nhà."},
+    "tr": {"title": "Kurabiye taşıyan karıncalar", "description": "Bir karıncayı durdur ve diğerini çeyrek döngüde döndür. Kayalardan kaç, meyveleri topla ve kurabiyeyi eve götür."},
+    "id": {"title": "Semut Angkut Biskuit", "description": "Pegang satu semut tetap dan swing yang lain seperempat putaran. Menjauh dari batu, mengumpulkan berry dan membawa kue pulang."},
+    "zh-TW": {"title": "螞蟻搬餅乾", "description": "固定一隻螞蟻，讓另一端轉個直角。繞開石頭，摘齊草莓，把餅乾抬回家。"},
+    "ru": {"title": "Муравьи и печенье", "description": "Закрепи одного муравья и поверни другого на четверть оборота. Обойди камни, собери всю клубнику и донеси печенье домой."},
+    "it": {"title": "Formiche e biscotti", "description": "Mantieni ferma una formica e fai oscillare l'altra di un quarto di giro. Schivare le rocce, raccogliere le bacche e portare il biscotto a casa."}
   },
   color: "#fdf2df"
 },
@@ -9696,7 +12060,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Lapin météore","description":"Fais courir le lapin et vire sec pour allumer son fléau et balayer ses poursuivants."},
     "de": {"title":"Meteorhase","description":"Zieh den Hasen um enge Kurven. Mit der glühenden Kugel fegst du die Verfolger weg."},
     "es": {"title":"Conejo meteoro","description":"Arrastra al conejo y gira de golpe para encender la bola y barrer a tus perseguidores."},
-    "pt-BR": {"title":"Coelho meteoro","description":"Arraste o coelho e faça uma curva brusca para acender a bola e varrer os perseguidores."}
+    "pt-BR": {"title":"Coelho meteoro","description":"Arraste o coelho e faça uma curva brusca para acender a bola e varrer os perseguidores."},
+    "vi": {"title": "Thỏ vung chùy", "description": "Kéo để chạy. Quay nhanh để thắp sáng cái đũa và đuổi kẻ đuổi theo đi."},
+    "tr": {"title": "Gürzlü tavşan", "description": "Koşmak için çek. Ağır dön, ışığı aç ve takipçilerini uzaklaştır."},
+    "id": {"title": "Kelinci Bergada", "description": "Seret untuk lari. Berbalik tajam untuk menyalakan pisau dan menghalau pemburumu."},
+    "zh-TW": {"title": "流星錘小兔", "description": "拖著小兔跑，急轉彎甩亮鏈錘，一口氣掃掉追兵。"},
+    "ru": {"title": "Заяц с кистенём", "description": "Перетащите, чтобы запустить. Повернитесь резко, чтобы зажечь кнута и отбросить преследователей."},
+    "it": {"title": "Coniglio con mazza", "description": "Trascinare per eseguire. Gira bruscamente per accendere la mazza e spazzare via i tuoi inseguitori."}
   },
   color: "#fcf2df"
 },
@@ -9716,7 +12086,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Lame à zéro","description":"Bats les monstres voisins sans revenir sur tes pas. À zéro, change de lame."},
     "de": {"title":"Klinge auf null","description":"Besiege benachbarte Monster, ohne umzukehren. Bei null ziehst du die nächste Klinge."},
     "es": {"title":"Espada a cero","description":"Ataca a los monstruos vecinos sin volver atrás. Al llegar a cero sacas la siguiente espada."},
-    "pt-BR": {"title":"Espada a zero","description":"Ataque os monstros vizinhos sem voltar atrás. Ao zerar a força, saque a próxima espada."}
+    "pt-BR": {"title":"Espada a zero","description":"Ataque os monstros vizinhos sem voltar atrás. Ao zerar a força, saque a próxima espada."},
+    "vi": {"title": "Dùng kiếm về không", "description": "Đánh vào quái vật lân cận mà không quay lại. Đánh Zero để rút dao tiếp theo."},
+    "tr": {"title": "Kılıcı sıfırla", "description": "Geri dönmeden yakındaki canavarlara saldırın. Bir sonraki bıçağı çekmek için sıfıra bas."},
+    "id": {"title": "Pedang hingga Nol", "description": "Serang monster yang berdekatan tanpa mundur. Hit nol untuk menarik pisau berikutnya."},
+    "zh-TW": {"title": "寶劍用到零", "description": "點相鄰小怪，一路不回頭。劍力正好歸零，才能拔出下一把。"},
+    "ru": {"title": "Меч до нуля", "description": "Удар соседних монстров без обратного следования. Нажмите на ноль, чтобы нарисовать следующий лезвие."},
+    "it": {"title": "Spada a zero", "description": "Colpisci i mostri adiacenti senza tornare indietro. Colpire zero per disegnare la prossima lama."}
   },
   color: "#fdf2df"
 }
@@ -9741,7 +12117,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le chat renversant","description":"Accrochez-vous au tapis et faites basculer la pièce. Lâchez prise pour atterrir sur la commode et attraper le poisson."},
     "de": {"title":"Fisch im Drehzimmer","description":"Krall dich an der Matte fest und dreh das Zimmer. Lass den Schrank zuerst fallen und lande darauf, um den Fisch zu erwischen."},
     "es": {"title":"Gira y pesca","description":"Agárrate a la alfombra y gira la habitación. Deja caer la cómoda y suéltate para atrapar el pescado."},
-    "pt-BR": {"title":"Gire e pesque","description":"Segure o tapete e gire o quarto. Deixe a cômoda cair primeiro e solte as patas para pegar o peixe."}
+    "pt-BR": {"title":"Gire e pesque","description":"Segure o tapete e gire o quarto. Deixe a cômoda cair primeiro e solte as patas para pegar o peixe."},
+    "vi": {"title": "Lục nhà tìm cá", "description": "Đi vòng quanh phòng và nắm chặt cái thảm. Để cái tủ rơi xuống trước, rồi hạ cánh lên nó để ăn cá."},
+    "tr": {"title": "Kuru balığı bul", "description": "Odayı döndür ve halıya tutun. Önce kapıyı düşür, sonra da balık yemek için üzerine in."},
+    "id": {"title": "Cari Ikan Kering", "description": "Gulung kamar dan pegang karpet. Biarkan dresser jatuh pertama, kemudian mendarat di atasnya untuk makanan ikan."},
+    "zh-TW": {"title": "翻屋找魚乾", "description": "翻轉紙盒，抓住軟墊讓木櫃先落下。再鬆開貓爪，踩著櫃子吃魚乾。"},
+    "ru": {"title": "Найди сушёную рыбку", "description": "Скатьтесь по комнате и схватите мат. Пусть комод падает первым, а затем приземлиться на него для рыбы лечения."},
+    "it": {"title": "Cerca il pesce secco", "description": "Rotolare la stanza e afferrare il tappetino. Lascia cadere prima il comò, poi atterrare su di esso per un trattamento di pesce."}
   },
   color: "#faf2df"
 },
@@ -9761,7 +12143,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Piste de manchot","description":"Façonne des virages et des tremplins pour attraper tous les poissons avant les drapeaux rouges."},
     "de": {"title":"Pinguinpiste","description":"Forme Kurven, Mulden und Rampen aus Schnee. Sammle alle Fische und flitze zwischen den roten Fahnen hindurch."},
     "es": {"title":"Pista de pingüinos","description":"Moldea curvas y rampas en la nieve. Atrapa todos los peces y cruza entre las banderas rojas."},
-    "pt-BR": {"title":"Pista do Pinguim","description":"Molde curvas e rampas na neve. Pegue todos os peixes e passe entre as bandeiras vermelhas."}
+    "pt-BR": {"title":"Pista do Pinguim","description":"Molde curvas e rampas na neve. Pegue todos os peixes e passe entre as bandeiras vermelhas."},
+    "vi": {"title": "Chim cánh cụt làm dốc", "description": "Điêu khắc đường rẽ, đào lỗ và xây dựng đường dốc. Bắt hết cá trên đường đến cờ đỏ."},
+    "tr": {"title": "Penguen pisti", "description": "Dönüşümler yap, çukurlar kaz ve rampalar inşa et. Kırmızı bayraklara doğru giden yolda her balığı yakala."},
+    "id": {"title": "Lintasan Salju Pinguin", "description": "Melukis putaran, menggali lubang dan membangun ramping. Tangkap setiap ikan di jalan ke bendera merah."},
+    "zh-TW": {"title": "企鵝造雪道", "description": "堆起外彎、挖出雪槽，讓小企鵝躍過水窪，吃齊小魚穿過紅旗。"},
+    "ru": {"title": "Трасса пингвина", "description": "Вырезайте повороты, копайте канавки и строите пандусы. Поймать каждую рыбу на пути к красным флагам."},
+    "it": {"title": "Pista dei pinguini", "description": "Scolpisci curve, scava solchi e costruisci rampe. Catturare ogni pesce sulla strada per le bandiere rosse."}
   },
   color: "#fdeed6"
 },
@@ -9781,7 +12169,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Drôle de traversée","description":"Place les animaux à bord. Le bateau gardera-t-il son équilibre quand l’éléphant descendra ?"},
     "de": {"title":"Tiere an Bord","description":"Verteile die Tiere auf die Plätze. Bleibt das Boot im Gleichgewicht, wenn der Elefant aussteigt?"},
     "es": {"title":"Barquito animal","description":"Sienta a los animales. ¿Seguirá estable el barco cuando baje el elefante?"},
-    "pt-BR": {"title":"Barquinho animal","description":"Escolha os lugares dos bichos. O barco vai se equilibrar quando o elefante descer?"}
+    "pt-BR": {"title":"Barquinho animal","description":"Escolha os lugares dos bichos. O barco vai se equilibrar quando o elefante descer?"},
+    "vi": {"title": "Thuyền thú lắc lư", "description": "Đưa động vật xuống và giữ thuyền yên. Chuyện gì sẽ xảy ra khi Elephant rời đi?"},
+    "tr": {"title": "Sallanan hayvan teknesi", "description": "Hayvanları oturt ve gemileri sabit tut. Elephant'ın düştüğünde ne olur?"},
+    "id": {"title": "Kapal Hewan Goyang", "description": "Dudukkan hewan-hewan itu dan jaga kapal tetap stabil. Apa yang terjadi ketika Elephant turun?"},
+    "zh-TW": {"title": "搖搖動物船", "description": "給小動物排好座。下一站大象下船，小船還穩得住嗎？"},
+    "ru": {"title": "Звери в лодке", "description": "Усадите животных и держите лодку на месте. Что происходит, когда Слон сходит?"},
+    "it": {"title": "Barca degli animali", "description": "Mettere gli animali e mantenere la barca stabile. Cosa succede quando Elephant scende?"}
   },
   color: "#fcf1dd"
 },
@@ -9801,7 +12195,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Coup franc brossé","description":"Contournez le mur et trompez le renard dans les buts. À deux, placez le mur et tirez à tour de rôle."},
     "de": {"title":"Bananenfreistoß","description":"Dreh den Ball um die Mauer und am Fuchs vorbei ins Tor. Zu zweit stellt ihr abwechselnd die Mauer und schießt."},
     "es": {"title":"Tiro libre con efecto","description":"Rodea la barrera y bate al zorro portero. En pareja, tú y tu rival os turnáis para colocar la barrera y tirar."},
-    "pt-BR": {"title":"Falta com efeito","description":"Faça a curva contornar a barreira e vencer a raposa no gol. Em dupla, alternem entre montar a barreira e chutar."}
+    "pt-BR": {"title":"Falta com efeito","description":"Faça a curva contornar a barreira e vencer a raposa no gol. Em dupla, alternem entre montar a barreira e chutar."},
+    "vi": {"title": "Cú sút xoáy", "description": "Vuốt một đường cong để sút bóng vòng qua hàng rào và đánh bại thủ môn cáo. Hai người có thể thay nhau xếp hàng rào và sút bóng."},
+    "tr": {"title": "Falsolu frikik", "description": "Parmağını kaydırıp topu falsoyla barajın etrafından geçir ve tilki kaleciyi geç. İki kişi sırayla baraj kurup şut çekebilirsiniz."},
+    "id": {"title": "Tendangan Melengkung", "description": "Usap layar untuk menendang bola melengkung melewati pagar betis dan mengecoh kiper rubah. Main berdua dan bergantian menyusun pagar atau menendang."},
+    "zh-TW": {"title": "弧線任意球", "description": "一劃踢出弧線，繞開人牆攻破狐狸門將的十指關。也能兩人輪流擺牆、射門。"},
+    "ru": {"title": "Кручёный удар", "description": "Проведи по дуге, чтобы обвести стенку и перехитрить лиса в воротах. Вдвоём можно по очереди ставить стенку и бить по воротам."},
+    "it": {"title": "Punizione a effetto", "description": "Traccia una curva per aggirare la barriera e sorprendere la volpe in porta. In due potete alternarvi tra tiri e barriere."}
   },
   color: "#fcf0d9"
 },
@@ -9821,7 +12221,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le train des cimes","description":"Reliez les rampes et livrez les colis en surveillant le dernier wagon."},
     "de": {"title":"Baumhaus-Express","description":"Dreh die Gleise und bring Pakete zu den Baumhäusern. Behalte den letzten Wagen im Blick."},
     "es": {"title":"Tren del árbol","description":"Gira las vías y reparte paquetes sin perder de vista el último vagón."},
-    "pt-BR": {"title":"Trem da árvore","description":"Gire os trilhos e entregue encomendas sem perder de vista o último vagão."}
+    "pt-BR": {"title":"Trem da árvore","description":"Gire os trilhos e entregue encomendas sem perder de vista o último vagão."},
+    "vi": {"title": "Tàu nhà cây", "description": "Đi qua đường ray, đợi xe cuối cùng đi qua và giao hàng quanh cây."},
+    "tr": {"title": "Ağaç ev treni", "description": "İrtifasını çevir, son arabanın geçişine kadar bekle ve paketleri ağacın etrafında dağıt."},
+    "id": {"title": "Kereta Rumah Pohon", "description": "Putar rel, tunggu mobil terakhir untuk bersih dan mengirimkan paket di sekitar pohon."},
+    "zh-TW": {"title": "樹屋小火車", "description": "轉動木軌接上坡道，等車尾離開，再把包裹送到樹屋各站。"},
+    "ru": {"title": "Поезд на дереве", "description": "Поворачивайте колеса, ждите, пока последний автомобиль пройдет, и доставляйте посылки вокруг дерева."},
+    "it": {"title": "Treno sulla casa albero", "description": "Gira i binari, attendi che l'ultima macchina si allontani e consegna i pacchi intorno all'albero."}
   },
   color: "#fdf0de"
 },
@@ -9841,7 +12247,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Zoo en bois","description":"Un cran de plus et les oreilles du lapin se dressent. Tourne les animaux en bois, libère les tenons et remonte le tout."},
     "de": {"title":"Holztierpark","description":"Ein Ruck am Riegel und die Hasenohren stehen auf. Drehe die Holztiere, löse die Zapfen und füge sie wieder ein."},
     "es": {"title":"Zoo de madera","description":"Desliza el pestillo un punto para alzar las orejas del conejo. Gira los animales de madera, libera los encajes y vuelve a armarlos."},
-    "pt-BR": {"title":"Zoo de madeira","description":"Mova a trava uma marca para erguer as orelhas do coelho. Gire os bichos de madeira, solte os encaixes e monte tudo de novo."}
+    "pt-BR": {"title":"Zoo de madeira","description":"Mova a trava uma marca para erguer as orelhas do coelho. Gire os bichos de madeira, solte os encaixes e monte tudo de novo."},
+    "vi": {"title": "Vườn thú ghép gỗ", "description": "Đẩy cái khóa một cái để nâng tai thỏ lên. Đổi mỗi đồ chơi gỗ, giải phóng các khớp và gắn chúng lại với nhau."},
+    "tr": {"title": "Ahşap hayvanlar", "description": "Tavşanın kulaklarını kaldırmak için kilidi bir noktaya kadar kaldır. Her ahşap oyuncağı çevir, eklemleri aç ve tekrar bir araya getir."},
+    "id": {"title": "Kebun Binatang Kayu", "description": "Seret kunci satu inci untuk menaikkan telinga kelinci. Putar setiap mainan kayu, bebaskan sendi dan pasangkan kembali."},
+    "zh-TW": {"title": "榫卯動物園", "description": "橫栓挪半格，兔耳立起來。轉動木雕，解開咬合的榫齒，再試著裝回去。"},
+    "ru": {"title": "Деревянный зоопарк", "description": "Сдвиньте замок на один зубец, чтобы поднять уши кролика. Поверните каждую деревянную игрушку, освободите соединения и снова соедините их."},
+    "it": {"title": "Zoo di legno", "description": "Fai scorrere il fermo di una tacca per sollevare le orecchie del coniglio. Girare ogni giocattolo di legno, liberare le giunture e rimetterli insieme."}
   },
   color: "#fbf1de"
 },
@@ -9861,7 +12273,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Joaillier","description":"Faites tourner la pierre, ôtez les fissures et préservez les étoiles. Montez votre gemme en bijou."},
     "de": {"title":"Edelsteinschliff","description":"Drehe den Kristall und entferne die Risse. Bewahre die Sterne und fasse deinen Stein zu einem Schmuckstück."},
     "es": {"title":"Tallagemas","description":"Gira el cristal y corta las grietas sin tocar las estrellas. Engasta tu gema para crear una joya."},
-    "pt-BR": {"title":"Lapidador","description":"Gire o cristal e remova as fendas sem cortar as estrelas. Transforme a gema lapidada em uma joia."}
+    "pt-BR": {"title":"Lapidador","description":"Gire o cristal e remova as fendas sem cortar as estrelas. Transforme a gema lapidada em uma joia."},
+    "vi": {"title": "Thợ mài ngọc", "description": "Quay cái tinh thể, cắt bỏ những vết nứt và bảo vệ những ngôi sao của nó. Đặt viên đá hoàn thành của anh vào một miếng trang sức."},
+    "tr": {"title": "Mücevher ustası", "description": "Kristali çevir, çatlakları kesin ve yıldızlarını koru. Bittiğinde mücevherin içine koy."},
+    "id": {"title": "Pengasah Permata", "description": "Putar kristal, potong retakan dan lindungi bintangnya. Tetapkan permata yang sudah selesai di dalam perhiasan."},
+    "zh-TW": {"title": "寶石切磨師", "description": "轉動透明原石，切去裂紋、留下星芯，再把親手琢出的寶石鑲成首飾。"},
+    "ru": {"title": "Огранщик камней", "description": "Поворачивайте кристалл, отрежьте трещины и защитите его звезды. Установите свой готовый камень в ювелирных изделий."},
+    "it": {"title": "Tagliatore di gemme", "description": "Gira il cristallo, taglia via le crepe e proteggi le stelle. Inserisci la gemma finita in un gioiello."}
   },
   color: "#fdf0dd"
 },
@@ -9881,7 +12299,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Chat sur roulettes","description":"Filez sur les parois, sautez vers la patte et devancez votre fantôme."},
     "de": {"title":"Tunnelkater","description":"Folge der Tunnelwand, spring zur Pfotenspur und schlag deine Bestzeit."},
     "es": {"title":"Gato sobre ruedas","description":"Patina por las paredes del túnel, salta hasta la huella y adelanta a tu sombra."},
-    "pt-BR": {"title":"Gato no túnel","description":"Deslize pelas paredes do túnel, pule até a pegada e passe à frente da sua sombra."}
+    "pt-BR": {"title":"Gato no túnel","description":"Deslize pelas paredes do túnel, pule até a pegada e passe à frente da sua sombra."},
+    "vi": {"title": "Mèo trượt hầm", "description": "Khắc quanh đường hầm, nhảy tới dấu chân và đua với ma của chính mình."},
+    "tr": {"title": "Tünelde kaykaycı kedi", "description": "Tünelin etrafında oyma yap, ayak izine atla ve hayaletinle yarış."},
+    "id": {"title": "Kucing Papan Luncur", "description": "Ukir di sekitar terowongan, lompat ke jejak kaki dan balapan hantu Anda sendiri."},
+    "zh-TW": {"title": "隧道滑板貓", "description": "踩著滑板繞上管壁，瞄準爪印一躍，搶在自己的影子前衝過終點。"},
+    "ru": {"title": "Кот на скейте", "description": "Вырезать вокруг туннеля, прыгать на лапы отпечатка и гонки свой собственный призрак."},
+    "it": {"title": "Gatto in galleria", "description": "Scava intorno al tunnel, salta all'impronta della zampa e gareggia con il tuo fantasma."}
   },
   color: "#fdf0de"
 },
@@ -9901,7 +12325,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Atelier pop-up","description":"Installez le moulin et le beffroi, puis repliez toute la ville dans un livre."},
     "de": {"title":"Pop-up-Werkstatt","description":"Stelle Mühle und Uhrturm auf und falte die Papierstadt ins Buch."},
     "es": {"title":"Taller pop-up","description":"Coloca el molino y la torre y pliega todo el pueblo de papel dentro del libro."},
-    "pt-BR": {"title":"Ateliê pop-up","description":"Monte o moinho e a torre e dobre a vila de papel para caber no livro."}
+    "pt-BR": {"title":"Ateliê pop-up","description":"Monte o moinho e a torre e dobre a vila de papel para caber no livro."},
+    "vi": {"title": "Xưởng sách nổi", "description": "Đặt cối xay gió và tháp đồng hồ, sau đó gấp toàn bộ thị trấn giấy thành một cuốn sách."},
+    "tr": {"title": "Üç boyutlu kitap", "description": "Rüzgar değirmeni ve saat kulesini yerleştir, sonra bütün bir kağıt şehri bir kitapta katla."},
+    "id": {"title": "Bengkel Buku Timbul", "description": "Letakkan kincir angin dan menara jam, lalu lipat seluruh kota kertas menjadi buku."},
+    "zh-TW": {"title": "立體書工坊", "description": "裝上風車和鐘樓，調轉折痕，讓整座紙城藏進書裡。"},
+    "ru": {"title": "Мастерская книжек-раскладушек", "description": "Поместите ветряную мельницу и часовую башню, а затем сложите целый бумажный город в книгу."},
+    "it": {"title": "Libri pop-up", "description": "Posiziona il mulino a vento e la torre dell'orologio, quindi piega un'intera città di carta in un libro."}
   },
   color: "#fcf1de"
 },
@@ -9921,7 +12351,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le courrier du polatouche","description":"Traverse les arbres creux et profite des courants chauds pour livrer le courrier dans le cercle rouge."},
     "de": {"title":"Flughörnchenpost","description":"Flieg durch hohle Bäume und nutze den Aufwind, um die Post durch den roten Ring zu bringen."},
     "es": {"title":"Correo de la ardilla voladora","description":"Cruza troncos huecos y aprovecha las corrientes cálidas para llevar el correo al aro rojo."},
-    "pt-BR": {"title":"Correio do esquilo-voador","description":"Atravesse troncos ocos e aproveite as correntes de ar quente para levar a carta ao aro vermelho."}
+    "pt-BR": {"title":"Correio do esquilo-voador","description":"Atravesse troncos ocos e aproveite as correntes de ar quente para levar a carta ao aro vermelho."},
+    "vi": {"title": "Sóc bay đưa thư", "description": "Lặn qua những cây rỗng, cưỡi những con thuyền vàng và gửi thư qua vòng đỏ."},
+    "tr": {"title": "Postacı sincap", "description": "Ağaçların içine dal, altın renkli rüzgarlara bin ve postayı kırmızı halkadan gönder."},
+    "id": {"title": "Tupai Terbang Pos", "description": "Menyelam melalui pohon hollow, naik updraft emas dan mengirimkan surat melalui cincin merah."},
+    "zh-TW": {"title": "鼯鼠送信", "description": "收翼俯衝穿過樹洞，借暖流滑向樹屋，把信送進紅圈。"},
+    "ru": {"title": "Почтальон-летяга", "description": "Сложи крылья, нырни в дупло и поймай поток тёплого воздуха. Долети до домика на дереве и доставь письмо в красный круг."},
+    "it": {"title": "Scoiattolo postino", "description": "Tuffati tra alberi cavi, cavalca correnti d'aria dorate e consegna la posta attraverso l'anello rosso."}
   },
   color: "#fef4e0"
 }
@@ -9946,7 +12382,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Pain à toute vitesse","description":"Freine pour lancer le pain dans le panier. Anticipe dans les descentes."},
     "de": {"title":"Brot auf Tour","description":"Bremse, um Brot in den Korb zu werfen. Bergab früher bremsen!"},
     "es": {"title":"Pan a toda prisa","description":"Frena para lanzar el pan a la cesta. Frena antes en las bajadas."},
-    "pt-BR": {"title":"Pão a toda velocidade","description":"Freie para lançar o pão na cesta. Nas descidas, freie cedo."}
+    "pt-BR": {"title":"Pão a toda velocidade","description":"Freie para lançar o pão na cesta. Nas descidas, freie cedo."},
+    "vi": {"title": "Phanh gấp giao bánh", "description": "Brake để ném bánh mì từ mái nhà vào một cái giỏ. Đạp phanh sớm xuống dốc."},
+    "tr": {"title": "Fren yap, ekmek geldi!", "description": "Çatıdan ekmek atmaya çalışan fren. Tepeden aşağıya erken frenle."},
+    "id": {"title": "Rem! Roti Tiba", "description": "Brake untuk melempar roti dari atap ke keranjang. Rem lebih awal turun."},
+    "zh-TW": {"title": "急剎！麵包到了", "description": "一腳剎車，把車頂的麵包拋進籃子。下坡車速快，記得提前剎。"},
+    "ru": {"title": "Тормози, хлеб приехал!", "description": "Тормоз, чтобы бросить хлеб с крыши в корзину. Тормозите раньше в спуске."},
+    "it": {"title": "Frena, arriva il pane!", "description": "Freno a lanciare il pane dal tetto in un cesto. Frenare prima in discesa."}
   },
   color: "#fdf2df"
 },
@@ -9966,7 +12408,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La route en rouleau","description":"Enroule les dalles des deux bouts. Comble les trous pour atteindre le drapeau."},
     "de": {"title":"Weg von der Rolle","description":"Rolle Platten von beiden Enden auf. Fülle Lücken und lande genau an der Fahne."},
     "es": {"title":"Un camino enrollado","description":"Enrolla losas de ambos extremos y cubre los huecos para llegar justo a la bandera."},
-    "pt-BR": {"title":"Caminho em rolo","description":"Enrole peças das pontas e cubra os buracos para cair bem na bandeira."}
+    "pt-BR": {"title":"Caminho em rolo","description":"Enrole peças das pontas e cubra os buracos para cair bem na bandeira."},
+    "vi": {"title": "Cuộn một con đường", "description": "Gấp gạch từ hai đầu. Lấp đầy khoảng trống để hạ cánh tại cờ."},
+    "tr": {"title": "Yolu sar", "description": "Her iki ucunda da taşları yıka. Bayrağa inmek için boşlukları doldur."},
+    "id": {"title": "Gulung Jalan", "description": "Gulung ubin dari kedua ujungnya. Isi celah untuk mendarat di bendera."},
+    "zh-TW": {"title": "捲走一條路", "description": "從兩端把路板捲起來，最後卷的最先鋪。算準彈簧的落點，讓小鼠正好停在旗子下。"},
+    "ru": {"title": "Сверни дорогу", "description": "Свернуть плитки с любого конца. Заполните пробелы, чтобы приземлиться на флаге."},
+    "it": {"title": "Arrotola la strada", "description": "Arrotolare le piastrelle da entrambe le estremità. Riempire le lacune per atterrare alla bandiera."}
   },
   color: "#fcf1e0"
 },
@@ -9986,7 +12434,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Équipe le boss","description":"Équipe le boss, bats-le et récupère son trésor."},
     "de": {"title":"Rüste den Boss aus","description":"Gib dem Boss einen Schatz und gewinne ihn für den nächsten Kampf."},
     "es": {"title":"Equipa al jefe","description":"Equipa al jefe y gana su tesoro para el próximo duelo."},
-    "pt-BR": {"title":"Equipe o chefão","description":"Equipe o chefe e ganhe o tesouro para o próximo duelo."}
+    "pt-BR": {"title":"Equipe o chefão","description":"Equipe o chefe e ganhe o tesouro para o próximo duelo."},
+    "vi": {"title": "Chọn đồ cho quỷ vương", "description": "Thiết bị mỗi boss và giành được kho báu của nó cho cuộc đấu tiếp theo."},
+    "tr": {"title": "Canavarı donat", "description": "Her patronu takviye et ve bir sonraki düello için hazinesini kazan."},
+    "id": {"title": "Perlengkapan Raja Iblis", "description": "Perlengkapi setiap bos dan memenangkan harta untuk duel berikutnya."},
+    "zh-TW": {"title": "給魔王挑裝備", "description": "給魔王挑一件寶物，先打贏它，再帶著戰利品闖下一扇門。"},
+    "ru": {"title": "Снаряди демона", "description": "Оборудуйте каждого босса и выиграйте его сокровище для следующей дуэли."},
+    "it": {"title": "Equipaggia il demone", "description": "Equipaggia ogni boss e vinci il suo tesoro per il prossimo duello."}
   },
   color: "#fbeeda"
 },
@@ -10006,7 +12460,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le bond du lion","description":"Maintiens puis relâche pour bondir. Touche en l’air pour poser les pattes arrière sur le poteau bas."},
     "de": {"title":"Löwensprung","description":"Halten und loslassen zum Springen. Im Flug tippen, um die Hinterpfoten auf den niedrigen Pfahl zu setzen."},
     "es": {"title":"Salto del león","description":"Mantén y suelta para saltar. Toca en el aire para posar las patas traseras en el poste bajo."},
-    "pt-BR": {"title":"Salto do leão","description":"Segure e solte para saltar. Toque no ar para pousar as patas de trás no poste baixo."}
+    "pt-BR": {"title":"Salto do leão","description":"Segure e solte para saltar. Toque no ar para pousar as patas de trás no poste baixo."},
+    "vi": {"title": "Múa lân trên cọc", "description": "Giữ để tấn công và thả để nhảy. Đánh vào giữa không trung để mang chân sau lên trên cột trụ dưới."},
+    "tr": {"title": "Direkte aslan dansı", "description": "Saldırı için tut, atlama için bırak. Arka bacakları aşağıya doğru çekmek için havada dokun."},
+    "id": {"title": "Barongsai di Tiang", "description": "Pegang untuk mengisi daya dan lepaskan untuk melompat. Tekan di udara untuk membawa kaki belakang ke kutub bawah."},
+    "zh-TW": {"title": "醒獅上樁", "description": "按住蓄力，鬆手跳上高樁。半空中再點一下收身，讓後腳也站穩。"},
+    "ru": {"title": "Танец льва", "description": "Держите, чтобы заряжать и отпускать прыгать. Поткнитесь в воздухе, чтобы привести задние лапы на нижний столб."},
+    "it": {"title": "Danza del leone", "description": "Tenere premuto per caricare e rilasciare per saltare. Toccare in aria per portare le zampe posteriori sul palo inferiore."}
   },
   color: "#fdf2df"
 },
@@ -10026,7 +12486,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le chat invisible","description":"Observe les coussins et les perles. Pose la couverture au prochain pas du chat invisible."},
     "de": {"title":"Unsichtbare Katze","description":"Beobachte Kissen und Perlen. Lege die Decke dahin, wo die unsichtbare Katze als Nächstes hintritt."},
     "es": {"title":"El gato invisible","description":"Mira los cojines y las cortinas. Pon la manta donde pisará el gato invisible."},
-    "pt-BR": {"title":"O gato invisível","description":"Observe as almofadas e as cortinas. Coloque a manta onde o gato invisível vai pisar."}
+    "pt-BR": {"title":"O gato invisível","description":"Observe as almofadas e as cortinas. Coloque a manta onde o gato invisível vai pisar."},
+    "vi": {"title": "Mèo tàng hình trở lại", "description": "Coi chừng những cái gối và những hạt. Đặt một tấm chăn ở nơi con mèo vô hình sẽ bước tiếp."},
+    "tr": {"title": "Görünmez kedi döndü", "description": "Yastık ve boncuklara dikkat et. Görünmez kedinin bir sonraki adımını atacağı yere bir battaniye koy."},
+    "id": {"title": "Kucing Gaib Kembali", "description": "Lihatlah bantal dan manik-manik. Letakkan selimut di mana kucing tak terlihat akan berjalan selanjutnya."},
+    "zh-TW": {"title": "隱形貓又來了", "description": "貓咪隱身了。看坐墊和珠簾的動靜，把毯子鋪在它下一步要踩的地方。"},
+    "ru": {"title": "Кот-невидимка вернулся", "description": "Смотрите подушки и бусины. Положите одеяло на то место, где невидимка будет ступать следующей."},
+    "it": {"title": "Torna il gatto invisibile", "description": "Guarda i cuscini e le perline. Posiziona una coperta dove il gatto invisibile farà il suo prossimo passo."}
   },
   color: "#fdf2df"
 },
@@ -10046,7 +12512,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Un trait, deux visages","description":"Découpez de haut en bas en passant par les points. Déplacez ensuite les yeux des deux visages."},
     "de": {"title":"Ein Schnitt, zwei Gesichter","description":"Schneide von oben durch die Punkte nach unten. Verschiebe dann die Augen beider Gesichter."},
     "es": {"title":"Un corte, dos caras","description":"Corta de arriba abajo pasando por los puntos. Luego mueve los ojos de las dos caras."},
-    "pt-BR": {"title":"Um corte, dois rostos","description":"Corte de cima para baixo passando pelos pontos. Depois mova os olhos dos dois rostos."}
+    "pt-BR": {"title":"Um corte, dois rostos","description":"Corte de cima para baixo passando pelos pontos. Depois mova os olhos dos dois rostos."},
+    "vi": {"title": "Một nhát hai gương mặt", "description": "Cắt qua các chấm để tạo ra hai mặt. Đi mắt sau khi mở tờ giấy."},
+    "tr": {"title": "Tek kesik iki yüz", "description": "İki yüz yapmak için noktaları kesin. Gazeteyi açtıktan sonra gözlerini hareket ettirin."},
+    "id": {"title": "Sekali Gunting Dua Wajah", "description": "Potong melalui titik-titik untuk membuat dua wajah. Memindahkan mata mereka setelah membuka kertas."},
+    "zh-TW": {"title": "一剪兩張臉", "description": "從頂端一路剪到底，穿過圓點。展開看兩張小臉，再給它們挪挪眼睛。"},
+    "ru": {"title": "Два лица одним разрезом", "description": "Разрезать вниз через точки, чтобы сделать две лица. Движение глаз после открытия бумаги."},
+    "it": {"title": "Un taglio, due volti", "description": "Tagliare attraverso i punti per fare due facce. Muovi i loro occhi dopo aver aperto il foglio."}
   },
   color: "#fdf2df"
 },
@@ -10066,7 +12538,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Lames croisées","description":"Croise le trait d’encre. Frappe à l’intersection et laisse ta nouvelle ligne sur le chemin des renards."},
     "de": {"title":"Kreuzhieb","description":"Kreuze den Tintenstrich. Triff am Schnittpunkt und platziere die neue Linie im Weg der Füchse."},
     "es": {"title":"Filos cruzados","description":"Cruza la línea de tinta. Golpea en la intersección y deja tu nuevo trazo en la ruta de los zorros."},
-    "pt-BR": {"title":"Lâminas cruzadas","description":"Cruze a linha de tinta. Acerte na interseção e deixe o novo traço no caminho das raposas."}
+    "pt-BR": {"title":"Lâminas cruzadas","description":"Cruze a linha de tinta. Acerte na interseção e deixe o novo traço no caminho das raposas."},
+    "vi": {"title": "Kiếm sĩ chữ thập", "description": "Vượt qua đường mực với một cú chạm. Đánh vào ngã tư và để lại đường mới của anh trên đường đi của lũ cáo."},
+    "tr": {"title": "Çapraz kılıç", "description": "Mürekkep çizgisini bir tırmanışla geç. Karşılıklı geçişte saldırın ve yeni çizginizi tilkilerin yoluna bırakın."},
+    "id": {"title": "Pendekar Silang", "description": "Melintasi garis tinta dengan menyentuh. Serang di persimpangan dan tinggalkan garis barumu di jalur rubah."},
+    "zh-TW": {"title": "十字刀客", "description": "劃一刀與舊墨痕交叉，在交點綻開劍花。把下一刀留在狐狸的必經之路上。"},
+    "ru": {"title": "Крест клинков", "description": "Пересечь линию чернил с перемещением. Ударьте на пересечении и оставьте свою новую линию на пути лис."},
+    "it": {"title": "Lame incrociate", "description": "Attraversare la linea di inchiostro con uno swipe. Colpisci all'incrocio e lascia la tua nuova linea nel percorso delle volpi."}
   },
   color: "#fdf2df"
 },
@@ -10086,7 +12564,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Pas vu de chat","description":"Touche une case voisine. Mange le poisson, repasse sur tes traces et rentre."},
     "de": {"title":"Keine Katze hier","description":"Tippe aufs Nachbarfeld. Hol den Fisch, verwische alle Spuren und geh heim."},
     "es": {"title":"Aquí no hubo ningún gato","description":"Toca casillas vecinas, come el pescado, pisa cada huella de nuevo y vuelve a casa."},
-    "pt-BR": {"title":"Nenhum gato passou aqui","description":"Toque nas casas vizinhas, coma o peixe, pise de novo nas pegadas e volte à cama."}
+    "pt-BR": {"title":"Nenhum gato passou aqui","description":"Toque nas casas vizinhas, coma o peixe, pise de novo nas pegadas e volte à cama."},
+    "vi": {"title": "Mèo chưa từng đến", "description": "Nhấn vào các miếng gạch gần đó để ăn cá. Đi vào dấu vân tay và lẻn về nhà."},
+    "tr": {"title": "Kedi hiç gelmedi", "description": "Balığı yemek için yakındaki taşların üzerine dokun. Tekrar parmak izini atar ve eve gizlice girer."},
+    "id": {"title": "Kucing Tak Pernah Datang", "description": "Tap ubin di dekatnya untuk makan ikan. Melangkah di sidik jari lagi dan menyelinap pulang."},
+    "zh-TW": {"title": "小貓沒來過", "description": "偷吃小魚後再踩一遍地毯，抹掉爪印回窩。吃胖了可鑽不進原來的小洞。"},
+    "ru": {"title": "Кота здесь не было", "description": "Нажмите близлежащих плитки, чтобы съесть рыбу. Снова ступай на отпечатки и проваливайся домой."},
+    "it": {"title": "Il gatto non è mai venuto", "description": "Toccare le piastrelle vicine per mangiare il pesce. Passo su stampe di nuovo e si intrufola a casa."}
   },
   color: "#fcf1e0"
 },
@@ -10106,7 +12590,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Tire et feinte","description":"Maintiens pour tirer. Quand ton rival lève les talons, lâche puis tire le nœud rouge au-delà du drapeau."},
     "de": {"title":"Seiltricks","description":"Halte zum Ziehen. Hebt dein Gegner die Fersen, lass los und zieh den roten Knoten beim Sturz über die Linie."},
     "es": {"title":"Tira y engaña","description":"Mantén para tirar. Suelta cuando tu rival levante los talones y arrastra el nudo rojo hasta tu bandera."},
-    "pt-BR": {"title":"Cabo de guerra","description":"Segure para puxar. Solte quando o rival levantar os calcanhares e puxe o nó até sua bandeira."}
+    "pt-BR": {"title":"Cabo de guerra","description":"Segure para puxar. Solte quando o rival levantar os calcanhares e puxe o nó até sua bandeira."},
+    "vi": {"title": "Kéo co nhẹ thôi", "description": "Giữ để kéo. Thả ra khi đối thủ của anh nâng chân lên, sau đó kéo nút đỏ qua lá cờ của anh khi họ rơi."},
+    "tr": {"title": "Yavaşça çek", "description": "Tut, çek. Rakipleriniz ayak parmaklarını kaldırdığında bırakın, sonra düştükleri zaman kırmızı düğümü bayrağınızın üzerinden çekin."},
+    "id": {"title": "Tarik Perlahan", "description": "Pegang untuk menarik. Lepaskan ketika lawanmu mengangkat tumitnya, lalu tarik simpul merah melewati benderamu saat mereka jatuh."},
+    "zh-TW": {"title": "拔河別太用力", "description": "按住往後拉。對手腳跟抬起時突然鬆手，趁它坐倒再拉紅結過線。"},
+    "ru": {"title": "Тяни осторожно", "description": "Держите, чтобы вытащить. Отпустите, когда ваш соперник поднимает свои каблуки, а затем потяните красный узел мимо вашего флага, когда они падают."},
+    "it": {"title": "Tira piano", "description": "Tenere premuto per tirare. Rilascia quando il tuo avversario alza i tacchi, poi tira il nodo rosso oltre la tua bandiera mentre cadono."}
   },
   color: "#fdf2df"
 },
@@ -10126,7 +12616,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Sur la vague","description":"Glisse entre les anneaux. Écarte-toi puis recoupe vite la vague pour sauter dans les anneaux hauts."},
     "de": {"title":"Wellenritt","description":"Ziehe nach links und rechts durch Ringe. Hol außen Schwung und schneide die Welle für hohe Ringe."},
     "es": {"title":"Salto de estela","description":"Arrastra para cruzar aros. Sal de la estela y vuelve con rapidez para saltar por los altos."},
-    "pt-BR": {"title":"Salto na marola","description":"Arraste para passar pelos aros. Vá para fora da onda e volte rápido para saltar pelos aros altos."}
+    "pt-BR": {"title":"Salto na marola","description":"Arraste para passar pelos aros. Vá para fora da onda e volte rápido para saltar pelos aros altos."},
+    "vi": {"title": "Lướt sóng đuôi tàu", "description": "Kéo trái và phải qua các vòng. Đẩy rộng và cắt lại qua lưng để nhảy qua vòng cao."},
+    "tr": {"title": "Dalga sörfü", "description": "Sol ve sağa kaydır. Geniş bir salınım yap ve yüksek halkalardan atlamak için arkadaki çizgiyi kesin."},
+    "id": {"title": "Papan Ombak", "description": "Seret kiri dan kanan melalui hoops. Berputar lebar dan memotong kembali di sepanjang jalan untuk melompat melalui hoop tinggi."},
+    "zh-TW": {"title": "尾浪飛板", "description": "左右拖曳滑板穿環。先擺到浪外，再快速切回內側，借浪飛過高環。"},
+    "ru": {"title": "На волне за катером", "description": "Перетащите влево и вправо через обруч. Скаттер широко и отрезать назад через след, чтобы прыгать через высокие обручи."},
+    "it": {"title": "Sulla scia", "description": "Trascinare a sinistra ea destra attraverso cerchi. Oscillare ampiamente e tagliare indietro attraverso la scia per saltare attraverso cerchi alti."}
   },
   color: "#fdf2df"
 },
@@ -10146,7 +12642,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le raccourci de Taupe","description":"Fais le détour ou creuse un raccourci. La foreuse refroidit trois secondes, mais ton rival peut passer aussitôt."},
     "de": {"title":"Maulwurfs Abkürzung","description":"Umfahren oder graben? Der Bohrer kühlt drei Sekunden ab, doch wer hinter dir fährt, kann sofort durch."},
     "es": {"title":"Atajo del topo","description":"Rodea o abre un atajo. Tu taladro tarda tres segundos en enfriarse, pero tu rival puede pasar al instante."},
-    "pt-BR": {"title":"Atalho da toupeira","description":"Contorne ou abra um atalho. A broca esfria por três segundos, mas seu rival pode passar direto."}
+    "pt-BR": {"title":"Atalho da toupeira","description":"Contorne ou abra um atalho. A broca esfria por três segundos, mas seu rival pode passar direto."},
+    "vi": {"title": "Chuột chũi mở lối", "description": "Đi đường rẽ hay đào đường tắt. Máy khoan của anh cần 3 giây để nguội, nhưng một kẻ địch ở phía sau có thể xuyên qua."},
+    "tr": {"title": "Köstebeğin kestirmesi", "description": "Eğriyi al ya da kısa yolu kaz. Maşnanın soğuması üç saniye sürer ama arkadaki rakip doğrudan içeri girebiliyor."},
+    "id": {"title": "Pintas Tikus Tanah", "description": "Ambil bengkok atau menggali jalan pintas. Bormu butuh tiga detik untuk dingin, tapi lawan di belakang bisa melewatinya."},
+    "zh-TW": {"title": "鼴鼠開近道", "description": "選彎道繞行，或鑽開近道。鑽車要停三秒散熱，身後的對手卻能直接穿洞。"},
+    "ru": {"title": "Короткий путь крота", "description": "Возьмите изгиб или копать короткий путь. Ваша дрель должна остыть за три секунды, но соперник сзади может проехать прямо через неё."},
+    "it": {"title": "Scorciatoia della talpa", "description": "Prendi la curva o scava una scorciatoia. Il tuo trapano ha bisogno di tre secondi per raffreddarsi, ma un rivale dietro di te può passare dritto."}
   },
   color: "#fdf2df"
 },
@@ -10166,7 +12668,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Rebond à la craie","description":"Trace dans ton camp pour renvoyer la balle dans le but adverse. Deux traits chacun. Le troisième efface le plus ancien."},
     "de": {"title":"Kreideduell","description":"Zeichne in deiner Hälfte und lenke den Ball ins gegnerische Tor. Jeder behält zwei Linien. Die dritte ersetzt die älteste."},
     "es": {"title":"Rebote de tiza","description":"Dibuja en tu mitad para rebotar la pelota a la portería rival. Cada uno conserva dos líneas. La tercera borra la más antigua."},
-    "pt-BR": {"title":"Duelo de giz","description":"Desenhe no seu lado para rebater a bola no gol rival. Cada um mantém duas linhas. A terceira apaga a mais antiga."}
+    "pt-BR": {"title":"Duelo de giz","description":"Desenhe no seu lado para rebater a bola no gol rival. Cada um mantém duas linhas. A terceira apaga a mais antiga."},
+    "vi": {"title": "Vẽ một nét đỡ đòn", "description": "Ở giữa sân, vẽ bóng để bóng bật qua khung thành đối phương. Giữ hai hàng mỗi người. Thứ ba xóa cái lâu đời nhất của anh."},
+    "tr": {"title": "Tek çizgide savun", "description": "Topu karşı takım kalesine göndermek için yarı alanınıza vurun. Her biri iki satır tut. Üçüncüsünde en yaşlısını silersin."},
+    "id": {"title": "Tangkis Satu Garis", "description": "Menggambar di setengah Anda untuk melompat bola melalui target yang berlawanan. Pertahankan dua baris masing-masing. Yang ketiga menghapus yang tertua."},
+    "zh-TW": {"title": "一筆擋回去", "description": "在自己半場劃線把球彈進對面缺口。每人只留兩條擋板，第三筆會擦掉最早一筆。"},
+    "ru": {"title": "Отбей одной линией", "description": "Рисунок в вашей половине, чтобы отскочить мяч через противоположную цель. Держите две строки каждая. Третий стирает старейший."},
+    "it": {"title": "Para con un tratto", "description": "Disegnare nella vostra metà per rimbalzare la palla attraverso la porta opposta. Mantieni due righe ciascuna. Il terzo cancella il più vecchio."}
   },
   color: "#fdf2df"
 },
@@ -10186,7 +12694,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Porte ouverte, voie barrée","description":"Pousse le fromage dans le carré avec la porte. Guide la souris au nid."},
     "de": {"title":"Tür auf, Weg zu","description":"Schwenke den Käse ins Quadrat. Tippe die Maus von Feld zu Feld ins Nest."},
     "es": {"title":"Puerta abierta, paso cerrado","description":"Gira la puerta para llevar el queso al cuadro. Guía al ratón al nido."},
-    "pt-BR": {"title":"Porta aberta, caminho fechado","description":"Gire a porta para levar o queijo ao quadrado. Guie o rato ao ninho."}
+    "pt-BR": {"title":"Porta aberta, caminho fechado","description":"Gire a porta para levar o queijo ao quadrado. Guie o rato ao ninho."},
+    "vi": {"title": "Cửa mở đường biến mất", "description": "Đẩy pho mát lên hình vuông. Nhấn vào các ô gần đó để đưa chuột về nhà."},
+    "tr": {"title": "Kapı açık, yol yok", "description": "Peyniri kareye salın. Fareyi eve götürmek için yakındaki taşları tıklayınız."},
+    "id": {"title": "Pintu Buka, Jalan Hilang", "description": "Berputar keju ke kotak. Tekan ubin di dekatnya untuk membawa tetikus pulang."},
+    "zh-TW": {"title": "門開了，路沒了", "description": "門扇一轉，乳酪跟著拐彎。把乳酪掃進方框，還得給小鼠留一條回窩的路。"},
+    "ru": {"title": "Дверь есть, пути нет", "description": "Положите сыр на квадрат. Нажмите на близлежащих плитки, чтобы принести мыши домой."},
+    "it": {"title": "Porta aperta, strada sparita", "description": "Oscillare il formaggio sul quadrato. Toccare le piastrelle vicine per portare il mouse a casa."}
   },
   color: "#fcf1e0"
 },
@@ -10206,7 +12720,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Perles en chaîne","description":"Retire une perle et enchaîne les paires de même couleur."},
     "de": {"title":"Perlenkette","description":"Zieh eine Perle heraus. Neue gleiche Nachbarn platzen paarweise."},
     "es": {"title":"Cadena de perlas","description":"Quita una perla y encadena parejas nuevas del mismo color."},
-    "pt-BR": {"title":"Corrente de pérolas","description":"Retire uma pérola e combine novos pares da mesma cor."}
+    "pt-BR": {"title":"Corrente de pérolas","description":"Retire uma pérola e combine novos pares da mesma cor."},
+    "vi": {"title": "Rút một tan cả chuỗi", "description": "Cắt một hạt và tìm những người hàng xóm mới. Dọn dẹp vòng tròn trong ít bước."},
+    "tr": {"title": "Birini çek, hepsi gitsin", "description": "Bir tane çekip yeni komşuları bul. Daha az hareketle döngüden çık."},
+    "id": {"title": "Tarik Satu Lenyap Semua", "description": "Ambil satu manik dan pop tetangga baru yang cocok. Kosongkan loop dengan lebih sedikit gerakan."},
+    "zh-TW": {"title": "抽一顆，全串消", "description": "點走一顆，新碰頭的同色珠成對彈開。試試更少手數清空整串。"},
+    "ru": {"title": "Убери всю цепочку", "description": "Выберите один шарик и поп соответствующие новые соседи. Очистить петлю в меньшем количестве ходов."},
+    "it": {"title": "Togli uno, spariscono tutti", "description": "Scegli una perla e pop abbinando nuovi vicini. Cancellare il ciclo in meno mosse."}
   },
   color: "#fbeeda"
 },
@@ -10226,7 +12746,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Poupées en voyage","description":"Rejoins la dalle orange et pose ta coque dessus."},
     "de": {"title":"Reise der Holzpuppen","description":"Tippe dich zur orangen Platte und lege dort eine Hülle ab."},
     "es": {"title":"Muñecas de viaje","description":"Llega a la placa naranja y deja una capa encima."},
-    "pt-BR": {"title":"Bonecas viajantes","description":"Vá até a placa laranja e deixe uma camada sobre ela."}
+    "pt-BR": {"title":"Bonecas viajantes","description":"Vá até a placa laranja e deixe uma camada sobre ela."},
+    "vi": {"title": "Búp bê lồng đi xa", "description": "Nhấn vào các miếng gạch để đến được đĩa cam. Để lại một vỏ trên đó."},
+    "tr": {"title": "Matruşka yolda", "description": "Turuncu plakaya ulaşmak için taşların üzerine dokun. Üzerinde bir kabuğu bırak."},
+    "id": {"title": "Matryoshka Bepergian", "description": "Tekan ubin untuk mencapai piring oranye. Tinggalkan sebuah shell di atasnya."},
+    "zh-TW": {"title": "套娃出遠門", "description": "留一層外殼壓住踏板，鑽過小洞卡住閘門。回家時，三層娃娃得一個不少。"},
+    "ru": {"title": "Матрёшка в пути", "description": "Нажмите плитки, чтобы достичь оранжевого пластины. Оставьте на нем раковину."},
+    "it": {"title": "Matrioska in viaggio", "description": "Toccare le piastrelle per raggiungere il piatto arancione. Lascia un guscio su di esso."}
   },
   color: "#fcf1e0"
 },
@@ -10246,7 +12772,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Une échelle en BD","description":"Déplace la séparation puis touche un objet pour le garder en marge."},
     "de": {"title":"Leiter aus dem Comic","description":"Ziehe die Trennlinie. Tippe oben ein Objekt an, um es am Rand abzulegen."},
     "es": {"title":"Una escalera de cómic","description":"Mueve el divisor para cambiar el tamaño. Toca un objeto y guárdalo al margen."},
-    "pt-BR": {"title":"Escada de quadrinhos","description":"Mova a divisória para mudar o tamanho. Toque num objeto para guardá-lo na margem."}
+    "pt-BR": {"title":"Escada de quadrinhos","description":"Mova a divisória para mudar o tamanho. Toque num objeto para guardá-lo na margem."},
+    "vi": {"title": "Mượn thang truyện tranh", "description": "Kéo để thay đổi kích thước. Nhấn vào một đối tượng để lưu nó vào lề."},
+    "tr": {"title": "Çizgi roman merdiveni", "description": "Boyut değiştirmek için bölücüyü çekin. Bir nesneyi margin'de kaydetmek için ona dokun."},
+    "id": {"title": "Tangga dari Komik", "description": "Seret pemisah untuk mengubah ukuran. Tap sebuah objek untuk menyimpannya di margin."},
+    "zh-TW": {"title": "向漫畫借梯子", "description": "拖曳漫畫分格線，把鉛筆變成剛好跨河的橋。放在頁邊的東西會保留借出時的大小。"},
+    "ru": {"title": "Лестница из комикса", "description": "Перетащите разделитель, чтобы изменить размер. Нажмите на объект, чтобы сохранить его в поле."},
+    "it": {"title": "Scala dal fumetto", "description": "Trascinare il divisore per ridimensionare. Toccare un oggetto per salvarlo nel margine."}
   },
   color: "#fcf1e0"
 },
@@ -10266,7 +12798,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Raccourci dans le mur","description":"Les souris entrent à droite. Ressors à gauche un étage plus haut ou plus bas pour le fromage."},
     "de": {"title":"Abkürzung durch die Wand","description":"Beide Mäuse laufen rechts hinein. Finde links eine Etage höher oder tiefer den Käse."},
     "es": {"title":"Atajo por la pared","description":"Los ratones entran por la derecha. Sal por la izquierda un piso arriba o abajo para recoger queso."},
-    "pt-BR": {"title":"Atalho pela parede","description":"Os ratos entram pela direita. Saia pela esquerda um andar acima ou abaixo e pegue queijo."}
+    "pt-BR": {"title":"Atalho pela parede","description":"Os ratos entram pela direita. Saia pela esquerda um andar acima ou abaixo e pegue queijo."},
+    "vi": {"title": "Lối tắt ngoài tường", "description": "Cả hai con chuột đều vào tường bên phải. Rời khỏi bên trái một hàng lên hoặc xuống cho pho mát."},
+    "tr": {"title": "Duvarın ötesinde", "description": "Her iki fare de sağ duvara girer. Peynir için sol taraftaki çıkışta bir sıra yukarı ya da aşağı."},
+    "id": {"title": "Pintas di Balik Tembok", "description": "Kedua tikus masuk ke dinding kanan. Keluar di kiri satu baris ke atas atau ke bawah untuk keju."},
+    "zh-TW": {"title": "牆外是近路", "description": "兩隻小鼠鑽過右牆，從左邊不同樓層出來。算準各自出洞的時刻，吃掉全部乳酪。"},
+    "ru": {"title": "Короткий путь за стеной", "description": "Обе мыши входят в правую стену. Выход слева на один ряд вверх или вниз для сыра."},
+    "it": {"title": "Scorciatoia oltre il muro", "description": "Entrambi i topi entrano nella parete destra. Uscire sulla sinistra una fila in su o in giù per il formaggio."}
   },
   color: "#fcf1e0"
 },
@@ -10286,7 +12824,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La tête d’abord","description":"Vert pousse la base, orange lance le haut. Reproduis le bonhomme en bas."},
     "de": {"title":"Schneemann kopfüber","description":"Grün schiebt unten, Orange wirft oben. Baue den Schneemann wie im Bild."},
     "es": {"title":"Muñeco de nieve al vuelo","description":"Verde desliza la base y naranja lanza la cima. Copia el muñeco de abajo."},
-    "pt-BR": {"title":"Cabeça de neve","description":"Verde empurra a base e laranja lança o topo. Copie o boneco abaixo."}
+    "pt-BR": {"title":"Cabeça de neve","description":"Verde empurra a base e laranja lança o topo. Copie o boneco abaixo."},
+    "vi": {"title": "Đầu người tuyết đi trước", "description": "Green ném xuống căn cứ. Orange ném lên đỉnh. Trùng với người tuyết dưới đây."},
+    "tr": {"title": "Kardan adamın başı", "description": "Green, tabanını kaydırıyor. Portakal üste atıyor. Aşağıdaki kar adamı ile eşle."},
+    "id": {"title": "Kepala Manusia Salju", "description": "Hijau menyentuh basis. Orange melemparkan top. Tepat dengan orang salju di bawah."},
+    "zh-TW": {"title": "雪人的頭先走", "description": "先送頭上跳板，再推身體滑過矮門。接住落下的雪球，把圍巾和帽子還給原主。"},
+    "ru": {"title": "Снежная голова вперёд", "description": "Зеленый скользит по базе. Оранжевый бросает верхнюю. Соответствуют снеговика ниже."},
+    "it": {"title": "Testa di neve in testa", "description": "Verde fa scorrere la base. Arancione getta la cima. Abbina il pupazzo di neve qui sotto."}
   },
   color: "#fcf1e0"
 },
@@ -10306,7 +12850,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le buffet flottant","description":"Fais flotter les fruits et sers tout le monde."},
     "de": {"title":"Bambus-Bistro","description":"Lass Obst treiben und bewirte alle Gäste."},
     "es": {"title":"El menú flotante","description":"Suelta fruta en el canal y sirve a todos."},
-    "pt-BR": {"title":"Bufê flutuante","description":"Solte frutas no canal e alimente todos."}
+    "pt-BR": {"title":"Bufê flutuante","description":"Solte frutas no canal e alimente todos."},
+    "vi": {"title": "Quán ăn băng chuyền", "description": "Đem trái cây trôi trên tre và cho mọi người ăn, kể cả người cuối cùng."},
+    "tr": {"title": "Bantlı lokanta", "description": "Bambus üzerinde meyveleri yüzdürün ve sonuncu bile olsa her misafirinizi besleyin."},
+    "id": {"title": "Kantin Berjalan", "description": "Apungkan buah di bambu dan beri makan setiap tamu, bahkan yang terakhir."},
+    "zh-TW": {"title": "流水小食堂", "description": "順竹渠放水果，讓上游先吃好，也別漏了最後一桌。"},
+    "ru": {"title": "Кафе на ленте", "description": "Плавать фрукты вдоль бамбука и кормить каждого гостя, даже последний."},
+    "it": {"title": "Ristoro sul nastro", "description": "Galleggiare frutta lungo bambù e nutrire ogni ospite, anche l'ultimo."}
   },
   color: "#fbeeda"
 },
@@ -10326,7 +12876,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La ville escargot","description":"Emporte un verger ou allège ta ville pour passer le pont."},
     "de": {"title":"Schneckenstadt","description":"Lade Obst auf oder lass den Tank zurück, um die Brücke zu erreichen."},
     "es": {"title":"Ciudad caracol","description":"Carga el huerto o quita el tanque para llegar al puente."},
-    "pt-BR": {"title":"Vila caracol","description":"Leve a horta ou tire o tanque para alcançar a ponte."}
+    "pt-BR": {"title":"Vila caracol","description":"Leve a horta ou tire o tanque para alcançar a ponte."},
+    "vi": {"title": "Thành phố trên ốc sên", "description": "Dọn vườn hay dọn xe tăng để đến cầu đúng lúc."},
+    "tr": {"title": "Salyangoz şehri", "description": "Köprüye zamanında ulaşmak için bir bahçe hazırla ya da tankı yıkay."},
+    "id": {"title": "Kota di Atas Siput", "description": "Menyimpan kebun atau gudang tank untuk mencapai jembatan pada waktunya."},
+    "zh-TW": {"title": "蝸牛背上的城", "description": "在殼上添一間果園，還是卸下水箱趕過吊橋？帶著小城去旅行。"},
+    "ru": {"title": "Город на улитке", "description": "Паковать сад или кладбище танк, чтобы достичь моста во время."},
+    "it": {"title": "Città sulla lumaca", "description": "Prepara un giardino o un capannone per il carro armato per raggiungere il ponte in tempo."}
   },
   color: "#fbeeda"
 },
@@ -10346,7 +12902,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Vent commun","description":"Un vent pour deux bateaux. Bats un ami ou le jeu jusqu’au drapeau."},
     "de": {"title":"Geteilter Wind","description":"Ein Wind für beide Boote. Erreiche deine Fahne vor Freunden oder CPU."},
     "es": {"title":"Viento para dos","description":"Un viento para ambos. Llega a tu bandera antes que un amigo o la CPU."},
-    "pt-BR": {"title":"Vento a dois","description":"Um vento para dois barcos. Chegue à bandeira antes do amigo ou da CPU."}
+    "pt-BR": {"title":"Vento a dois","description":"Um vento para dois barcos. Chegue à bandeira antes do amigo ou da CPU."},
+    "vi": {"title": "Gió này của ai?", "description": "Đưa cả hai thuyền đi với một cơn gió. Đánh bại một người bạn hoặc máy tính để cờ của bạn."},
+    "tr": {"title": "Rüzgâr kimin?", "description": "Her iki tekneyi de tek bir fırtına ile harekete geçir. Bir arkadaş veya bilgisayarı bayrağınıza kadar yen."},
+    "id": {"title": "Angin Siapa?", "description": "Pergikan kedua perahu dengan satu angin. Kalahkan teman atau komputer untuk bendera Anda."},
+    "zh-TW": {"title": "這陣風歸誰", "description": "一陣風同時吹動兩艘船。借礁石擋風，和電腦或同桌搶先抵達自己的旗。"},
+    "ru": {"title": "Чей это ветер?", "description": "Передвигайте обе лодки одним порывом. Убить друга или компьютера к вашему флагу."},
+    "it": {"title": "Di chi è il vento?", "description": "Muovi entrambe le barche con una raffica. Battere un amico o il computer per la vostra bandiera."}
   },
   color: "#fbeeda"
 },
@@ -10366,7 +12928,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Radio du bourg","description":"Laisse passer un client puis annonce où aller pour éviter la foule."},
     "de": {"title":"Stadtradio","description":"Lass einen Gast vorbei und lenke dann die Menge um."},
     "es": {"title":"Radio del pueblo","description":"Deja pasar a uno y anuncia el destino antes de llenar las tiendas."},
-    "pt-BR": {"title":"Rádio da vila","description":"Deixe um passar e anuncie o destino antes que as lojas lotem."}
+    "pt-BR": {"title":"Rádio da vila","description":"Deixe um passar e anuncie o destino antes que as lojas lotem."},
+    "vi": {"title": "Đài phát thanh thị trấn", "description": "Cho một khách qua, rồi chuyển hướng đám đông trước khi cửa hàng đầy."},
+    "tr": {"title": "Kasaba radyosu", "description": "Bir misafirin geçmesine izin ver, sonra da dükkanlar dolmadan kalabalığı yönlendir."},
+    "id": {"title": "Radio Kota", "description": "Biarkan satu tamu lewat, lalu mengarahkan kerumunan sebelum toko-toko penuh."},
+    "zh-TW": {"title": "小鎮廣播站", "description": "等第一位走過路口，再廣播叫餘下幾位去喝茶，別讓小店擠滿。"},
+    "ru": {"title": "Городское радио", "description": "Пусть один гость пройдет, а затем перенаправьте толпу, прежде чем магазины заполнятся."},
+    "it": {"title": "Radio in città", "description": "Lascia passare un ospite, poi reindirizza la folla prima che i negozi si riempiano."}
   },
   color: "#fbeeda"
 },
@@ -10386,7 +12954,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Qui frappe en premier ?","description":"Échange les tours pour que seul le lapin reste."},
     "de": {"title":"Wer schlägt zuerst?","description":"Tausche die Zugfolge, damit nur der Hase bleibt."},
     "es": {"title":"¿Quién golpea primero?","description":"Cambia el orden de ataque para salvar solo al conejo."},
-    "pt-BR": {"title":"Quem ataca primeiro?","description":"Troque a ordem para que só o coelho sobreviva."}
+    "pt-BR": {"title":"Quem ataca primeiro?","description":"Troque a ordem para que só o coelho sobreviva."},
+    "vi": {"title": "Ai ra đòn trước?", "description": "Thay đổi lệnh tấn công để con thỏ là người duy nhất sống sót."},
+    "tr": {"title": "İlk yumruk kimin?", "description": "Saldırı emrini değiştirin ki tavşan tek hayatta kalan olsun."},
+    "id": {"title": "Siapa Memukul Dulu?", "description": "Tukar perintah serangan sehingga kelinci adalah satu-satunya yang selamat."},
+    "zh-TW": {"title": "誰先出拳", "description": "只換出手順序，讓弓手誤傷錘兵，最後只剩小兔。"},
+    "ru": {"title": "Кто ударит первым?", "description": "Обмен атаки порядок так крольчата является единственным выжившим."},
+    "it": {"title": "Il primo pugno", "description": "Scambia l'ordine di attacco in modo che il coniglio è l'unico sopravvissuto."}
   },
   color: "#fbeeda"
 },
@@ -10406,7 +12980,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Dragon en valise","description":"Tourne le dragon ou déplace un colis. Donne les fruits sans perdre la couronne."},
     "de": {"title":"Kofferdrache","description":"Drehe den Drachen oder versetze Gepäck. Füttere ihn und rette die Krone."},
     "es": {"title":"Dragón en la maleta","description":"Gira al dragón o mueve equipaje. Dale toda la fruta sin perder la corona."},
-    "pt-BR": {"title":"Dragão na mala","description":"Vire o dragão ou mova a bagagem. Dê as frutas e proteja a coroa."}
+    "pt-BR": {"title":"Dragão na mala","description":"Vire o dragão ou mova a bagagem. Dê as frutas e proteja a coroa."},
+    "vi": {"title": "Rồng nhỏ trong va li", "description": "Đổi rồng hay di chuyển túi. Đưa nó ăn hết trái cây mà không mất vương miện."},
+    "tr": {"title": "Valizdeki ejderha", "description": "Ejderhayı çevir ya da çantayı hareket ettirin. Taçını kaybetmeden bütün meyveleri ona ver."},
+    "id": {"title": "Naga dalam Koper", "description": "Putar naga atau pindahkan tas. Berikan semua buahnya tanpa kehilangan mahkotanya."},
+    "zh-TW": {"title": "行李箱裡的小龍", "description": "轉動龍頭或挪動一件行李。喂完小龍，別讓它吞下皇冠。"},
+    "ru": {"title": "Дракон в чемодане", "description": "Поверните дракона или переместить мешок. Кормить его все плоды, не теряя корону."},
+    "it": {"title": "Drago in valigia", "description": "Girare il drago o spostare un sacchetto. Nutrire tutto il frutto senza perdere la corona."}
   },
   color: "#fbeeda"
 },
@@ -10426,7 +13006,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Chatons en mousse","description":"Maintenez pour la mousse, glissez vite pour les oreilles. Douze modèles ou création libre."},
     "de": {"title":"Milchkätzchen","description":"Halte für Schaum, wische für spitze Ohren. Zwölf Vorlagen oder eigene Motive."},
     "es": {"title":"Gatitos de espuma","description":"Mantén para hacer espuma y desliza rápido para las orejas. Doce modelos o diseño libre."},
-    "pt-BR": {"title":"Gatinhos de espuma","description":"Segure para criar espuma e deslize rápido para as orelhas. Faça 12 modelos ou crie o seu."}
+    "pt-BR": {"title":"Gatinhos de espuma","description":"Segure para criar espuma e deslize rápido para as orelhas. Faça 12 modelos ou crie o seu."},
+    "vi": {"title": "Vẽ mèo bằng bọt sữa", "description": "Cầm lấy bọt, xoay lấy tai mũi. Tái tạo 12 thiết kế hoặc đổ riêng của bạn."},
+    "tr": {"title": "Süt köpüğünde kedi", "description": "Köpük için tut, keskin kulaklar için hareket et. 12 tasarımı yeniden yaratın ya da kendinizi dökün."},
+    "id": {"title": "Kucing Busa Susu", "description": "Tahan untuk busa, flick untuk telinga yang tajam. Buat ulang 12 desain atau tuangkan sendiri."},
+    "zh-TW": {"title": "奶泡畫小貓", "description": "停住鋪一團奶泡，快劃拉出尖耳朵。對照小樣做十二杯拉花，或畫自己的招牌。"},
+    "ru": {"title": "Кот на молочной пенке", "description": "Держите для пены, взмах для заостренных ушей. Воссоздать двенадцать дизайнов или вылить свой собственный."},
+    "it": {"title": "Gatti nella schiuma", "description": "Tenere premuto per schiuma, flick per orecchie appuntite. Ricrea dodici disegni o versa il tuo."}
   },
   color: "#fdf2df"
 },
@@ -10446,7 +13032,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Dessine un poisson","description":"Dessinez deux nageoires. La gauche plus grande fait tourner à droite, plus vite près de la queue. Visez les anneaux et collectionnez vos poissons."},
     "de": {"title":"Mein Fisch schwimmt","description":"Zeichne zwei Flossen. Links größer lenkt nach rechts, näher am Schwanz wird die Kurve enger. Schwimme durch Reifen und sammle deine Fische."},
     "es": {"title":"Mi pez sabe nadar","description":"Dibuja aletas. Una izquierda mayor gira a la derecha. Cerca de la cola giran más. Atraviesa los aros y colecciona peces."},
-    "pt-BR": {"title":"Meu peixe sabe nadar","description":"Desenhe nadadeiras. Uma esquerda maior vira à direita. Perto da cauda, vira mais. Passe pelos aros e colecione peixes."}
+    "pt-BR": {"title":"Meu peixe sabe nadar","description":"Desenhe nadadeiras. Uma esquerda maior vira à direita. Perto da cauda, vira mais. Passe pelos aros e colecione peixes."},
+    "vi": {"title": "Cá vẽ biết bơi", "description": "Vẽ một cái vây ở mỗi bên. Một cái vây lớn hơn ở bên trái sẽ quay về bên phải. Vây gần đuôi quay nhanh hơn. Bơi qua vòng và thu thập cá của bạn."},
+    "tr": {"title": "Çizdiğim balık yüzüyor", "description": "Her iki tarafa birer yüzgeç çizin. Daha büyük sol yüzgeç sağa döner. Kuyruğa yakın yüzgeçler daha hızlı döner. Koltukların arasından yüz ve balıklarını topla."},
+    "id": {"title": "Gambar Ikan Berenang", "description": "Gambarkan sirip di setiap sisi. Sirip kiri yang lebih besar berputar ke kanan. Sirip dekat ekor berputar lebih cepat. Berenang melalui lingkaran dan mengumpulkan ikan Anda."},
+    "zh-TW": {"title": "我畫的小魚會遊", "description": "在魚身兩側各畫一片鰭。左鰭越大越往右拐，靠尾巴轉得更急。試遊穿環，收藏自己的小魚。"},
+    "ru": {"title": "Рыбка с рисунка", "description": "Нарисуйте по плавнику с каждой стороны. Большой левый плавник поворачивает направо. Плавники у хвоста поворачиваются быстрее. Плыть через обруч и собирать рыбу."},
+    "it": {"title": "Pesci disegnati", "description": "Disegna una pinna su ogni lato. Una pinna sinistra più grande gira a destra. Le pinne vicino alla coda girano più velocemente. Nuotare attraverso cerchi e raccogliere il pesce."}
   },
   color: "#fdf2df"
 },
@@ -10466,7 +13058,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Les fleurs d’or","description":"Tournez et échangez les tessons pour relier le fond du bol aux boutons de fleurs."},
     "de": {"title":"Goldblüten","description":"Drehe und tausche Scherben, um Gold vom Schalenboden bis zu den Knospen zu leiten."},
     "es": {"title":"Flores de oro","description":"Gira o intercambia piezas para que el oro fluya del fondo del cuenco a los capullos."},
-    "pt-BR": {"title":"Flores de ouro","description":"Gire ou troque cacos para levar o ouro do fundo da tigela até os botões de flores."}
+    "pt-BR": {"title":"Flores de ouro","description":"Gire ou troque cacos para levar o ouro do fundo da tigela até os botões de flores."},
+    "vi": {"title": "Hoa từ mảnh sứ", "description": "Quay hoặc đổi miếng sứ để mang vàng từ đáy của một cái bát đến những bông hoa đang chờ đợi."},
+    "tr": {"title": "Porselen çiçekler", "description": "Porselen parçalarını çevirin ya da değiştirin. Altınları bir kavanozun altından bekleyen tomurcuklara taşımak için."},
+    "id": {"title": "Bunga Pecahan Porselen", "description": "Putar atau tukarkan porselin untuk membawa emas dari dasar mangkuk ke umbi yang menunggunya."},
+    "zh-TW": {"title": "碎瓷開花", "description": "轉動或交換瓷片，讓金線從碗底通向花苞，沿著舊裂紋開出一樹花。"},
+    "ru": {"title": "Цветы из осколков", "description": "Поворот или обмен фарфоровых кусков, чтобы перенести золото от основания чашки к его ожидающих побеги."},
+    "it": {"title": "Fiori di porcellana", "description": "Gira o scambia i pezzi di porcellana per trasportare l'oro dalla base di una ciotola ai suoi germogli in attesa."}
   },
   color: "#fdf2df"
 },
@@ -10486,7 +13084,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le salon des boucles","description":"Étirez une boucle, coupez en travers et comparez la frange de l’alpaga à sa photo."},
     "de": {"title":"Lockensalon","description":"Ziehe eine Locke lang, schneide quer und vergleiche den Pony des Alpakas mit dem Foto."},
     "es": {"title":"Peluquería de rizos","description":"Estira un rizo, corta de lado y compara el flequillo de tu alpaca con la foto."},
-    "pt-BR": {"title":"Salão dos cachos","description":"Estique um cacho, corte de lado e compare a franja da alpaca com a foto."}
+    "pt-BR": {"title":"Salão dos cachos","description":"Estique um cacho, corte de lado e compare a franja da alpaca com a foto."},
+    "vi": {"title": "Tiệm tóc xoăn", "description": "Style an alpaca's fringe. Kéo một vòng tròn, lướt qua để cắt, sau đó kết hợp với ảnh sau khi nó nhảy trở lại."},
+    "tr": {"title": "Kıvırcık kuaför", "description": "Alpaca saçını stilleştir. Bir kıvrımı uzat, kesmek için yukarı doğru kaydır, sonra geri döndükten sonra fotoğrafla eşle."},
+    "id": {"title": "Salon Keriting", "description": "Gaya an alpaca's fringe. Rentangkan keriting, swipe untuk memotong, lalu sesuaikan foto setelah itu kembali."},
+    "zh-TW": {"title": "捲毛理髮店", "description": "給小羊駝修劉海。拉一拉看卷度，橫劃剪毛，等捲毛彈回去再比對客人的照片。"},
+    "ru": {"title": "Кудрявая парикмахерская", "description": "Стиль алпаки. Растянуть кудри, перетащить через стрижки, а затем соответствовать фотографии после того, как он поднимается обратно."},
+    "it": {"title": "Salone dei ricci", "description": "Fai una frangia di alpaca. Allunga un ricciolo, scorri per tagliare, poi abbina la foto dopo che si riprende."}
   },
   color: "#fdf2df"
 },
@@ -10506,7 +13110,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Trente ans à la fenêtre","description":"Échangez quatre photos. Un arbre, une sonnette et une fleur relient huit histoires sans paroles."},
     "de": {"title":"Dreißig Jahre am Fenster","description":"Tausche vier Fotos. Ein Baum, eine Klingel und eine Blüte verbinden acht Geschichten ohne Worte."},
     "es": {"title":"Treinta años en la ventana","description":"Ordena cuatro fotos. Un árbol, un timbre y una flor unen ocho historias sin palabras."},
-    "pt-BR": {"title":"Trinta anos à janela","description":"Ordene quatro fotos. Uma árvore, uma campainha e uma flor ligam oito histórias sem palavras."}
+    "pt-BR": {"title":"Trinta anos à janela","description":"Ordene quatro fotos. Uma árvore, uma campainha e uma flor ligam oito histórias sem palavras."},
+    "vi": {"title": "Ba mươi năm bên cửa sổ", "description": "Thay đổi bốn bức ảnh cũ để phục hồi câu chuyện gia đình một cây, một chuông và một bông hoa liên kết tám album không lời."},
+    "tr": {"title": "Aynı pencerede 30 yıl", "description": "Ailenin hikayesini yeniden yaratmak için dört eski fotoğrafı değiştirin. bir ağaç, bir çan ve bir çiçek sekiz sözsüz albümü birleştirir."},
+    "id": {"title": "Satu Jendela, 30 Tahun", "description": "Tukar empat foto lama untuk mengembalikan kisah keluarga. pohon, lonceng dan bunga menghubungkan delapan album tanpa kata."},
+    "zh-TW": {"title": "同一扇窗，三十年", "description": "交換四張舊照片，拼回三十年的窗邊故事。一棵樹、一枚鈴鐺和一朵發花把八本無字相簿串了起來。"},
+    "ru": {"title": "Тридцать лет у окна", "description": "Обменяйте четыре старые фотографии, чтобы восстановить семейную историю. Дерево, колокол и цветок связывают восемь альбомов без слов."},
+    "it": {"title": "Trent’anni alla finestra", "description": "Un albero, una campana e un fiore collegano otto album senza parole, che si alternano in un’atmosfera di grande bellezza."}
   },
   color: "#fdf2df"
 },
@@ -10526,7 +13136,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Un nid à l’essai","description":"Croisez des branches, nouez les croisements, ajoutez de l’herbe et testez le nid avec les oiseaux."},
     "de": {"title":"Probeliegen im Nest","description":"Kreuze Zweige, binde Knoten und polstere mit Gras. Lass die Vögel testen, welcher Zweig kippt."},
     "es": {"title":"Nido a prueba","description":"Cruza ramitas, ata las uniones y añade hierba. Deja que las aves prueben el nido."},
-    "pt-BR": {"title":"Teste do ninho","description":"Cruze galhos, amarre as junções e forre com capim. As aves vão testar o ninho."}
+    "pt-BR": {"title":"Teste do ninho","description":"Cruze galhos, amarre as junções e forre com capim. As aves vão testar o ninho."},
+    "vi": {"title": "Ngủ thử tổ chim", "description": "Dệt cành cây, buộc các đoạn đường và cắt cỏ. Để chim nghỉ ngơi, rồi tìm ra cái cành nào có đầu."},
+    "tr": {"title": "Yuvayı dene", "description": "Dalları ör, geçitleri bağla ve çimleri ört. Kuşların oturmasını sağla, sonra hangi dalların uçtuğunu gör."},
+    "id": {"title": "Coba Sarang Burung", "description": "Menyambungkan ranting, mengikat persimpangan dan memasukkan rumput. Biarkan burung-burung berteduh, lalu cari tahu ranting mana yang akan tumbuh."},
+    "zh-TW": {"title": "鳥窩要試睡", "description": "拖枝搭窩，點交叉處繫緊，再鋪絨草。請小鳥試睡，找到會翹起的那根樹枝。"},
+    "ru": {"title": "Проверка гнезда", "description": "Сплетите ветки, связайте перекрёстки и закрепите траву. Пусть птицы успокоятся, а потом найдите, какая ветка поднимается."},
+    "it": {"title": "Prova il nido", "description": "Tessere ramoscelli, legare incroci e infilare in erba. Lascia che gli uccelli si accomodino, poi trova quale ramoscello punta verso l'alto."}
   },
   color: "#fdf2df"
 }
@@ -10551,7 +13167,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Épingle mon ombre","description":"Épingle l’ombre et tourne le soleil. Fais sauter le lapin par-dessus les fossés pour cueillir les étoiles et rejoindre le drapeau."},
     "de": {"title":"Schatten fest!","description":"Stecke den Schatten fest und drehe die Sonne. Schwinge den Hasen über Gräben, sammle Sterne und erreiche die Fahne."},
     "es": {"title":"Clava mi sombra","description":"Sujeta la sombra y gira el sol para que el conejo cruce los barrancos y lleve las estrellas a la bandera."},
-    "pt-BR": {"title":"Prenda minha sombra","description":"Prenda a sombra e gire o sol. Leve o coelho pelos abismos, pegue estrelas e chegue à bandeira."}
+    "pt-BR": {"title":"Prenda minha sombra","description":"Prenda a sombra e gire o sol. Leve o coelho pelos abismos, pegue estrelas e chegue à bandeira."},
+    "vi": {"title": "Ghim bóng tại đây", "description": "Đóng bóng và quay mặt trời. Đẩy thỏ qua các khoảng trống, thu thập các ngôi sao và đạt được lá cờ."},
+    "tr": {"title": "Gölgeyi sabitle", "description": "Gölgeyi çek ve güneşi çevir. Tavşanı boşluklar üzerinde saldır, yıldızları topla ve bayrağa ulaş."},
+    "id": {"title": "Sematkan Bayangan", "description": "Pin bayang-bayang dan putar matahari. Swing kelinci di atas celah, mengumpulkan bintang dan mencapai bendera."},
+    "zh-TW": {"title": "影子釘在這兒", "description": "釘住影子再轉動太陽，讓小兔繞著木釘摘星，越過溝壑落到旗子旁。"},
+    "ru": {"title": "Приколи тень", "description": "Прикрепите тень и поверните солнце. Скаттер кролика над пробелы, собирать звезды и достичь флага."},
+    "it": {"title": "Fissa l’ombra", "description": "Pin l'ombra e girare il sole. Oscillare il coniglio sopra le lacune, raccogliere le stelle e raggiungere la bandiera."}
   },
   color: "#fcf1e0"
 },
@@ -10571,7 +13193,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La laisse aux grelots","description":"Guide le chiot autour des arbres. Au drapeau, la laisse doit toucher tous les grelots."},
     "de": {"title":"Hund und Glöckchen","description":"Führe den Welpen um die Bäume. Am Ziel muss die Leine alle Glocken berühren."},
     "es": {"title":"Correa y cascabeles","description":"Guía al perro entre los árboles. En la bandera, la correa debe tocar todos los cascabeles."},
-    "pt-BR": {"title":"Coleira e sinos","description":"Guie o cão entre as árvores. Na bandeira, a coleira deve tocar todos os sinos."}
+    "pt-BR": {"title":"Coleira e sinos","description":"Guie o cão entre as árvores. Na bandeira, a coleira deve tocar todos os sinos."},
+    "vi": {"title": "Chó con quanh cây", "description": "Đưa con chó đi quanh cây tới cờ. Đánh tất cả các chuông cùng một lúc với dây buộc."},
+    "tr": {"title": "Ağacın etrafında", "description": "Köpeği ağaçların etrafında bayrağa doğru yönlendir. Tavşanla bütün çanlara birden dokun."},
+    "id": {"title": "Anjing Keliling Pohon", "description": "Panduan anak anjing di sekitar pohon ke bendera. Sentuh semua lonceng dengan kaitnya."},
+    "zh-TW": {"title": "小狗繞大樹", "description": "牽小狗繞過樹，帶它回到小旗旁。到達時，繩子要同時碰響所有鈴。"},
+    "ru": {"title": "Щенок вокруг дерева", "description": "Руководство щенка вокруг деревьев к флагу. Прикоснитесь ко всем колоколам сразу с поводком."},
+    "it": {"title": "Cucciolo intorno all’albero", "description": "Guida il cucciolo intorno agli alberi alla bandiera. Toccare tutte le campane in una volta con il guinzaglio."}
   },
   color: "#fdf2df"
 },
@@ -10591,7 +13219,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La souris championne","description":"Échange deux cartes de duels différents pour couronner la cible."},
     "de": {"title":"Maus im Finale","description":"Tausche zwei Karten aus verschiedenen Paaren. Kröne das Ziel."},
     "es": {"title":"El ratón campeón","description":"Cambia dos cartas de duelos distintos para coronar al favorito."},
-    "pt-BR": {"title":"Ratinho campeão","description":"Troque duas cartas de duelos diferentes e coroe o favorito."}
+    "pt-BR": {"title":"Ratinho campeão","description":"Troque duas cartas de duelos diferentes e coroe o favorito."},
+    "vi": {"title": "Chuột con vô địch", "description": "Nhấn hai lá bài trong cặp khác nhau để xem trước một thay đổi. Đánh mục tiêu."},
+    "tr": {"title": "Şampiyon fare", "description": "Değişimi önizlemek için farklı çiftlerde iki kart vurun. Hedefe taç giydir."},
+    "id": {"title": "Tikus Juara", "description": "Tekan dua kartu dalam pasangan yang berbeda untuk melihat pralihat pertukaran. Mahkota target."},
+    "zh-TW": {"title": "小鼠也能奪冠", "description": "點兩張不同組的籤預演交換，讓皇冠旁的選手奪冠。"},
+    "ru": {"title": "Мышь-чемпион", "description": "Нажмите две карты в разных парах, чтобы просмотреть обмен. Корона мишени."},
+    "it": {"title": "Topo campione", "description": "Tocca due carte in coppie diverse per visualizzare in anteprima uno scambio. Corona il bersaglio."}
   },
   color: "#fbeeda"
 },
@@ -10611,7 +13245,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Hérisson fruitier","description":"Tourne pour attraper les fruits sur tes piquants. Place-les en bas pour les lâcher dans un panier."},
     "de": {"title":"Igelernte","description":"Dreh dich, um Obst aufzufangen. Dreh volle Stacheln nach unten und lass die Früchte in den Korb fallen."},
     "es": {"title":"Erizo frutero","description":"Gira para atrapar fruta en las púas. Oriéntalas hacia abajo y suelta la fruta en una cesta."},
-    "pt-BR": {"title":"Colheita do ouriço","description":"Gire para pegar frutas nos espinhos. Aponte para baixo e solte a fruta na cesta que passa."}
+    "pt-BR": {"title":"Colheita do ouriço","description":"Gire para pegar frutas nos espinhos. Aponte para baixo e solte a fruta na cesta que passa."},
+    "vi": {"title": "Nhím đón trái cây", "description": "Quay để bắt quả trên lông của anh. Đổi một cái lông đầy xuống và thả quả vào một cái rổ."},
+    "tr": {"title": "Kirpi meyve topluyor", "description": "Meyveyi yakalamak için dön. Tam bir kalem aşağıya çevir ve meyveyi sepete bırak."},
+    "id": {"title": "Landak Tangkap Buah", "description": "Putar untuk menangkap buah di bulu Anda. Putar sebuah pena penuh ke bawah dan jatuhkan buah ke dalam keranjang yang melewati."},
+    "zh-TW": {"title": "刺蝟接果子", "description": "轉動刺蝟接住水果。把掛果的刺轉到下方，等籃子經過再卸下來。"},
+    "ru": {"title": "Ёжик ловит фрукты", "description": "Спин, чтобы поймать фрукты на ваших шипах. Поверните полный перо вниз и падение фруктов в проходящей корзины."},
+    "it": {"title": "Riccio acchiappafrutta", "description": "Spin per catturare frutta sulle vostre penne. Girare una penna piena verso il basso e lasciare cadere la frutta in un cestino di passaggio."}
   },
   color: "#fdf2df"
 },
@@ -10631,7 +13271,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Réception en bas","description":"Chaque déplacement du trou fait avancer le chariot en bas. Aligne-le pour rattraper chaque colis."},
     "de": {"title":"Unten auffangen","description":"Mit jeder Bewegung des Lochs fährt der Wagen unten weiter. Lasse alle Pakete genau hineinfallen."},
     "es": {"title":"¡Recógelo abajo!","description":"Cada movimiento del agujero hace avanzar el carro de abajo. Alinea la entrega de cada paquete."},
-    "pt-BR": {"title":"Pegue lá embaixo","description":"Cada movimento do buraco avança o carrinho de baixo. Alinhe-o para receber cada pacote."}
+    "pt-BR": {"title":"Pegue lá embaixo","description":"Cada movimento do buraco avança o carrinho de baixo. Alinhe-o para receber cada pacote."},
+    "vi": {"title": "Đỡ lấy ở dưới!", "description": "Mỗi lần di chuyển của lỗ sẽ tiến hành xe dưới. Đi theo hàng để bắt được từng gói."},
+    "tr": {"title": "Aşağıda yakala!", "description": "Deliğin her hareketi altındaki arabayı ileriye taşıyor. Her paketi yakalamak için sıraya gir."},
+    "id": {"title": "Tangkap di Bawah!", "description": "Setiap gerakan lubang maju kereta di bawah. Berbaris untuk menangkap setiap paket."},
+    "zh-TW": {"title": "樓下接好啦", "description": "樓上的洞挪一格，樓下的小車就前進一步。等它對準包裹再讓包裹落下。"},
+    "ru": {"title": "Лови внизу!", "description": "Каждое движение отверстия продвигает тележку ниже. Выстроить его, чтобы поймать каждый пакет."},
+    "it": {"title": "Prendi al volo!", "description": "Ogni movimento del foro avanza il carrello sottostante. Allineare per prendere ogni pacco."}
   },
   color: "#fcf1e0"
 },
@@ -10651,7 +13297,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Derrière l’objectif","description":"Agrandissez les reflets et les ombres. Deux indices révèlent qui a pris la photo de famille."},
     "de": {"title":"Hinter der Kamera","description":"Vergrößere Spiegelungen und Schatten. Finde zwei Spuren zur Person hinter der Kamera."},
     "es": {"title":"Tras el objetivo","description":"Amplía reflejos y sombras en las fotos familiares y descubre con dos pistas quién las tomó."},
-    "pt-BR": {"title":"Atrás da lente","description":"Amplie reflexos e sombras nas fotos da família e descubra por duas pistas quem as tirou."}
+    "pt-BR": {"title":"Atrás da lente","description":"Amplie reflexos e sombras nas fotos da família e descubra por duas pistas quem as tirou."},
+    "vi": {"title": "Ai sau ống kính?", "description": "Phóng to ảnh phản chiếu và bóng trong ảnh gia đình. Tìm hai manh mối xác định người chụp ảnh."},
+    "tr": {"title": "Kamera arkasında kim var?", "description": "Aile fotoğraflarında yansımaları ve gölgeleri büyütün. Fotoğrafçıyı tanımlayan iki ipucu bul."},
+    "id": {"title": "Siapa di Balik Kamera?", "description": "Memperbesar refleksi dan bayangan di foto keluarga. Cari dua petunjuk yang mengidentifikasi fotografer."},
+    "zh-TW": {"title": "誰在鏡頭後", "description": "放大全家福裡的反光和影子，用兩條線索認出拍照的人。"},
+    "ru": {"title": "Кто за камерой?", "description": "Увеличение отражений и теней в семейных фотографиях. Найдите две улики, которые идентифицируют фотографа."},
+    "it": {"title": "Chi è dietro l’obiettivo?", "description": "Ingrandisci riflessi e ombre nelle foto di famiglia. Trova due indizi che identificano il fotografo."}
   },
   color: "#fdf2df"
 },
@@ -10671,7 +13323,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Neuf méandres","description":"Plante ta perche dans les hauts-fonds. Fais pivoter le radeau et relâche pour filer."},
     "de": {"title":"Neun Flusskurven","description":"Halte eine flache Stelle gedrückt. Schwing das Floß um die Stange und lass los."},
     "es": {"title":"Nueve meandros","description":"Mantén pulsado un bajío para clavar la pértiga. Gira la balsa y suelta para deslizarte."},
-    "pt-BR": {"title":"Nove curvas","description":"Segure na parte rasa para fincar a vara. Faça a jangada girar e solte para deslizar."}
+    "pt-BR": {"title":"Nove curvas","description":"Segure na parte rasa para fincar a vara. Faça a jangada girar e solte para deslizar."},
+    "vi": {"title": "Một gậy chín khúc", "description": "Giữ một chỗ nông để đặt cây cột. Đẩy thuyền quay quanh nó, rồi thả nó ra để bay đi."},
+    "tr": {"title": "Tek vuruş dokuz viraj", "description": "Poleni yerleştirmek için sığ bir yere tutun. Salını etrafında döndür, sonra da uzaklaşmak için bırak."},
+    "id": {"title": "Satu Pukulan Sembilan Belokan", "description": "Pegang titik dangkal untuk menanam tiang Anda. Berputar rakit di sekitarnya, kemudian lepaskan untuk melaju."},
+    "zh-TW": {"title": "一竿過九彎", "description": "按住淺灘落竿，讓竹筏借水流轉彎。鬆手後，竹筏沿著轉彎時的方向滑出去。"},
+    "ru": {"title": "Девять поворотов", "description": "Держите мелкое место, чтобы посадить свой полюс. Поворачивайте плот вокруг него, затем отпустите, чтобы скользить."},
+    "it": {"title": "Nove curve in un colpo", "description": "Tieni un punto poco profondo per piantare il palo. Oscilla la zattera intorno ad essa, poi rilasciala per scivolare via."}
   },
   color: "#fdf2df"
 },
@@ -10691,7 +13349,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Emprunter demain","description":"Peins, laisse sécher la nuit, couds, répète au soleil et joue après midi. Emprunte un matin."},
     "de": {"title":"Morgen ausleihen","description":"Farbe über Nacht trocknen, nähen, bei Sonne proben, nachmittags spielen. Leihe einen Morgen."},
     "es": {"title":"Préstame mañana","description":"Pinta y seca de noche, cose, ensaya al sol y actúa por la tarde. Pide una mañana."},
-    "pt-BR": {"title":"Empreste amanhã","description":"Pinte e seque à noite, costure, ensaie ao sol e atue à tarde. Tome uma manhã emprestada."}
+    "pt-BR": {"title":"Empreste amanhã","description":"Pinte e seque à noite, costure, ensaie ao sol e atue à tarde. Tome uma manhã emprestada."},
+    "vi": {"title": "Mượn nửa ngày mai", "description": "Sơn khô qua đêm, may, tập dưới ánh nắng và trình diễn vào buổi chiều. Mượn sáng mai một lần."},
+    "tr": {"title": "Yarından yarım gün", "description": "Gece boyunca boya kurut, dikiş yap, güneşte prova yap ve öğleden sonra sahneye çık. Yarın sabah bir kere ödünç al."},
+    "id": {"title": "Pinjam Setengah Hari", "description": "Keringkan cat malam hari, jahit, latihan di bawah sinar matahari dan tampil di sore hari. Meminjam besok pagi sekali."},
+    "zh-TW": {"title": "明天借我半天", "description": "刷漆過夜、縫好戲服，晴天排練，下午演出。加班可借明早。"},
+    "ru": {"title": "Полдня взаймы", "description": "Сушить краску ночью, шить, репетировать на солнце и исполнять во второй половине дня. Однажды займи завтра утром."},
+    "it": {"title": "Mezza giornata in prestito", "description": "Lasciare asciugare la vernice durante la notte, cucire, provare al sole e eseguire nel pomeriggio. Prendi in prestito domani mattina una volta."}
   },
   color: "#fbeeda"
 },
@@ -10711,7 +13375,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Écluses du castor","description":"Ouvre une vanne pour abaisser une barque et soulever sa voisine. Rejoins les quais avec un minimum de remplissages."},
     "de": {"title":"Biberschleusen","description":"Öffne ein Ventil, um ein Boot zu senken und das andere zu heben. Bringe beide mit wenig Zusatzwasser an die Stege."},
     "es": {"title":"Esclusas del castor","description":"Abre una válvula para bajar una barca y elevar otra. Llega a ambos muelles con pocas recargas."},
-    "pt-BR": {"title":"Eclusas do castor","description":"Abra uma válvula para baixar um barco e levantar o outro. Chegue aos dois cais com poucas recargas."}
+    "pt-BR": {"title":"Eclusas do castor","description":"Abra uma válvula para baixar um barco e levantar o outro. Chegue aos dois cais com poucas recargas."},
+    "vi": {"title": "Hải ly mở cống", "description": "Mở van để hạ một con thuyền và nâng con thuyền kế bên. Đến cả hai bến tàu với ít xăng nhất có thể."},
+    "tr": {"title": "Kunduz barajı açıyor", "description": "Bir tekneyi aşağı indirmek ve komşusu yükseltmek için bir vanası aç. Her iki dokumacıya da mümkün olduğunca az dolumla ulaş."},
+    "id": {"title": "Berang-Berang Buka Bendung", "description": "Buka katup untuk menurunkan satu kapal dan menaikkan tetangganya. Mencapai kedua dermaga dengan setidaknya sedikit refills mungkin."},
+    "zh-TW": {"title": "河狸開閘", "description": "開啟橫閥，讓一隻船下降的水托起另一隻。儘量少補水，把船送回各自的碼頭。"},
+    "ru": {"title": "Бобр открывает шлюз", "description": "Откройте клапан, чтобы опустить одну лодку и поднять соседнюю. Достичь обе доки с как можно меньше заправки, как это возможно."},
+    "it": {"title": "Il castoro apre la chiusa", "description": "Apri una valvola per abbassare una barca e sollevare la vicina. Raggiungi entrambi i bacini con il minor numero di ricarica possibile."}
   },
   color: "#fcf1e0"
 },
@@ -10731,7 +13401,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Un cadeau pour toi","description":"Pose l’animal en bas à gauche puis offres-en un. Aligne trois oreilles ou écharpes identiques."},
     "de": {"title":"Ein Tier für dich","description":"Setze das Tier unten links und verschenke eins. Drei gleiche Ohren oder Schals in Reihe gewinnen."},
     "es": {"title":"Un regalo para ti","description":"Pon el de abajo a la izquierda y regala uno. Alinea tres orejas o bufandas iguales."},
-    "pt-BR": {"title":"Um presente para você","description":"Ponha o do canto esquerdo e ofereça um. Alinhe três orelhas ou cachecóis iguais."}
+    "pt-BR": {"title":"Um presente para você","description":"Ponha o do canto esquerdo e ofereça um. Alinhe três orelhas ou cachecóis iguais."},
+    "vi": {"title": "Chọn một tặng bạn", "description": "Đặt con vật bên trái dưới, rồi tặng một. Đặt ba cái tai hoặc khăn trùm đầu giống nhau."},
+    "tr": {"title": "Sana bir tane", "description": "Sol alttaki evcil hayvanı koy, sonra hediye bir tane. Üç eşleşen kulağı ya da eşarbı sırala."},
+    "id": {"title": "Pilih Satu untukmu", "description": "Letakkan hewan peliharaan kiri bawah, lalu hadiah satu. Jajarkan tiga telinga atau syal yang cocok."},
+    "zh-TW": {"title": "挑一隻送給你", "description": "先放左下角的動物，再送對手一隻。三隻排成線，耳形或圍巾相同就贏。"},
+    "ru": {"title": "Один в подарок", "description": "Поместите животное в левом нижнем углу, а затем подарите. Выстроить три соответствующих уши или шарфы."},
+    "it": {"title": "Uno per te", "description": "Posiziona l'animale in basso a sinistra, poi regalalo. Allineare tre orecchie o sciarpe corrispondenti."}
   },
   color: "#fbeeda"
 },
@@ -10751,7 +13427,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Garde ses ailes","description":"Arrête le dragon. Garde l’aile pour le pont ou le marteau pour le mur."},
     "de": {"title":"Lass den Flügel heil","description":"Stoppe den Drachen. Rette den Flügel für die Brücke oder den Hammer für die Mauer."},
     "es": {"title":"Cuida esas alas","description":"Detén al dragón. Conserva el ala para el puente o el martillo para el muro."},
-    "pt-BR": {"title":"Poupe as asas","description":"Pare o dragão. Guarde a asa para a ponte ou o martelo para o muro."}
+    "pt-BR": {"title":"Poupe as asas","description":"Pare o dragão. Guarde a asa para a ponte ou o martelo para o muro."},
+    "vi": {"title": "Đừng làm vỡ món cần", "description": "Chặn con rồng lại. Cứu cánh để vượt qua khoảng cách hay búa để phá vỡ bức tường."},
+    "tr": {"title": "İstediğini kırma", "description": "Ejderhayı durdur. Kanatları boşlukları geçmek için kullanın ya da çekiçle duvarı kırın."},
+    "id": {"title": "Jaga Barang Pilihan", "description": "Hentikan naga itu. Simpan sayap untuk menyeberangi celah atau palu untuk menghancurkan dinding."},
+    "zh-TW": {"title": "想要的別打壞", "description": "敲停機械龍，留翅膀飛過斷橋，留尾錘砸開石牆。"},
+    "ru": {"title": "Не разбей нужное", "description": "Остановить дракона. Сохранить крыло, чтобы пересечь разрыв или молотком, чтобы сломать стену."},
+    "it": {"title": "Salva quel che vuoi", "description": "Ferma il drago. Salvare l'ala per attraversare un divario o il martello per rompere un muro."}
   },
   color: "#fbeeda"
 },
@@ -10771,7 +13453,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La lanterne qui tourne","description":"Placez les silhouettes sur deux cylindres. Faites tourner la lanterne pour que le lapin rattrape la lune."},
     "de": {"title":"Schattenlaterne","description":"Klebe Figuren auf zwei Papierrollen. Drehe die Laterne, bis der Hase den Mond einholt."},
     "es": {"title":"Farol de sombras","description":"Pon siluetas en dos cilindros de papel y gira el farol hasta que el conejo alcance la luna."},
-    "pt-BR": {"title":"Lanterna de sombras","description":"Ponha silhuetas em dois cilindros de papel e gire a lanterna até o coelho alcançar a lua."}
+    "pt-BR": {"title":"Lanterna de sombras","description":"Ponha silhuetas em dois cilindros de papel e gire a lanterna até o coelho alcançar a lua."},
+    "vi": {"title": "Đèn kéo quân", "description": "Đặt các hình dáng trên hai trống giấy và quay đèn cho đến khi con thỏ bắt được mặt trăng."},
+    "tr": {"title": "Dönen fener", "description": "İki kâğıt davul üzerine siluetler yerleştirin ve tavşan ay'ı yakalayana kadar feneri döndürün."},
+    "id": {"title": "Lentera Berputar", "description": "Letakkan siluet pada dua drum kertas dan putar lantern sampai kelinci menangkap bulan."},
+    "zh-TW": {"title": "一盞走馬燈", "description": "把剪影貼上兩層紙筒，撥動燈座，讓小兔在窗前追上月亮。"},
+    "ru": {"title": "Вращающийся фонарь", "description": "Положите силуэты на два бумажных барабана и поворачивайте фонарь, пока кролик не поймет луну."},
+    "it": {"title": "Lanterna girevole", "description": "Posiziona le sagome su due tamburi di carta e gira la lanterna finché il coniglio non cattura la luna."}
   },
   color: "#fdf2df"
 },
@@ -10791,7 +13479,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Poussin esquive","description":"Fais glisser le poussin pour esquiver. Relâche pour ouvrir ses ailes. Une prise de face ramène un ami."},
     "de": {"title":"Kükenball","description":"Zieh das Küken aus dem Weg. Lass los, um die Flügel zu öffnen. Fang von vorn, um Freunde zurückzuholen."},
     "es": {"title":"Pollito esquiva","description":"Arrastra al pollito para esquivar y suelta para abrir las alas. Si atrapas de frente, recuperas un compañero."},
-    "pt-BR": {"title":"Pintinho na queimada","description":"Arraste o pintinho para desviar e solte para abrir as asas. Pegue de frente para trazer um amigo de volta."}
+    "pt-BR": {"title":"Pintinho na queimada","description":"Arraste o pintinho para desviar e solte para abrir as asas. Pegue de frente para trazer um amigo de volta."},
+    "vi": {"title": "Gà né bóng", "description": "Kéo con gà để tránh. Thả ra để mở cánh. Bắt một cái túi ngay để mang lại đồng đội."},
+    "tr": {"title": "Topa yakalanma", "description": "Çocukları kaçmak için çek. Kanatlarını açmak için bırak. Bir takım arkadaşını geri getirmek için bir çantayı kafadan yakala."},
+    "id": {"title": "Ayam Mengelak", "description": "Seret burung untuk menghindari. Lepaskan untuk menyebar sayapnya. Tangkap tas dengan kepala untuk membawa kembali rekan tim."},
+    "zh-TW": {"title": "小雞躲沙包", "description": "拖著小雞躲開沙包，鬆手張開翅膀。正面接穩一個，就能救回一個隊友。"},
+    "ru": {"title": "Цыплёнок уворачивается", "description": "Перетащите цыпленок, чтобы уклониться. Отпустите, чтобы раскрыть крылья. Поймать мешок головой, чтобы вернуть товарища по команде."},
+    "it": {"title": "Pulcino in fuga", "description": "Trascinare il pulcino per schivare. Rilasciare per aprire le ali. Prendi una borsa di testa per riportare un compagno di squadra."}
   },
   color: "#fdf2df"
 },
@@ -10811,7 +13505,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Tartines à la confiture","description":"Choisis deux toasts identiques sur une ligne pour prendre les fruits. Les ingrédients dégringolent. Évite les piments !"},
     "de": {"title":"Marmeladenbrot","description":"Wähle zwei gleiche Toasts einer Reihe und nimm die Früchte dazwischen. Zutaten rutschen nach. Vorsicht vor Chili!"},
     "es": {"title":"Sándwich de mermelada","description":"Toca dos tostadas iguales en una fila para recoger la fruta. Los ingredientes caen. ¡Cuidado con el chile!"},
-    "pt-BR": {"title":"Sanduíche de geleia","description":"Toque em duas torradas iguais na fileira para pegar as frutas. Os ingredientes caem. Cuidado com a pimenta!"}
+    "pt-BR": {"title":"Sanduíche de geleia","description":"Toque em duas torradas iguais na fileira para pegar as frutas. Os ingredientes caem. Cuidado com a pimenta!"},
+    "vi": {"title": "Ghép nhân mứt", "description": "Nhấn vào bánh mì nướng tương ứng trong một hàng để sandwich trái cây. Nguyên liệu rơi xuống. Đừng có cho ớt vào trong mỗi đơn hàng!"},
+    "tr": {"title": "Reçel eşleştir", "description": "Meyveyi sandviç yapmak için bir sırada eşleşen tostları tıkla. Malzemeler çöker. Her siparişten sonra çilekli bir şeyler ye!"},
+    "id": {"title": "Cocokkan Selai", "description": "Tekan roti panggang yang cocok dalam satu baris untuk sandwich buah. Bahan-bahannya jatuh. Jangan tambahkan cabai merah ke setiap pesanan!"},
+    "zh-TW": {"title": "果醬夾心消", "description": "點同排兩片一樣的吐司，夾走中間的水果。上面的食材會掉下來，別把辣椒夾進訂單。"},
+    "ru": {"title": "Пары с джемом", "description": "Нажмите соответствующие тосты в одном ряду, чтобы сэндвич фрукты. Ингредиенты падают. Держите перцы из каждого заказа!"},
+    "it": {"title": "Coppie alla marmellata", "description": "Toccare il pane tostato corrispondente in una fila per sandwich la frutta. Gli ingredienti cadono giù. Tenere peperoncini fuori di ogni ordine!"}
   },
   color: "#fcf1e0"
 },
@@ -10831,7 +13531,13 @@ window.GAME_LIST.push(
     "fr": {"title":"L’appât doré","description":"Appâte les héros sur les toboggans. Touche un héros et regarde qui prend l’or."},
     "de": {"title":"Gold als Köder","description":"Locke Helden auf Rutschen. Tippe auf Helden und prüfe, wer zuerst kassiert."},
     "es": {"title":"El cofre trampa","description":"Pon oro en los toboganes. Toca un héroe y mira quién lo recoge antes."},
-    "pt-BR": {"title":"Isca dourada","description":"Atraia para os escorregadores. Toque no herói e veja quem pega o ouro antes."}
+    "pt-BR": {"title":"Isca dourada","description":"Atraia para os escorregadores. Toque no herói e veja quem pega o ouro antes."},
+    "vi": {"title": "Rương là mồi nhử", "description": "Mồi nhử với đồng xu. Nhấn vào một anh hùng để xem đường đi. Xem ai lấy vàng trước."},
+    "tr": {"title": "Sandık bir tuzak", "description": "Sikkelerle yem sürüyor. Yolculuk için bir kahramana dokun. Altını ilk kim alacağına bakın."},
+    "id": {"title": "Peti Umpan", "description": "Bait slide dengan koin. Tekan pahlawan untuk melihat rute. Pra-lihat siapa yang mengambil emas pertama."},
+    "zh-TW": {"title": "寶箱是誘餌", "description": "點滑梯加金幣，把勇者引離寶庫。點勇者查路線，慢放看誰先拿走錢。"},
+    "ru": {"title": "Сундук-приманка", "description": "Приманка скользит с монетами. Нажмите на героя, чтобы увидеть маршрут. Предварительный просмотр, кто берет золото первым."},
+    "it": {"title": "Forziere esca", "description": "Esce con monete. Tocca un eroe per vedere il percorso. Anteprima chi prende l'oro per primo."}
   },
   color: "#fbeeda"
 },
@@ -10851,7 +13557,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Clinique des peluches","description":"Déplacez la ouate et ajustez les coutures pour que le lapin tienne assis et serre l’ourson."},
     "de": {"title":"Kuscheltierklinik","description":"Verteile Füllwatte und ändere Nähte, damit der Hase sitzen und den Bären umarmen kann."},
     "es": {"title":"Clínica de peluches","description":"Reparte el relleno y ajusta las puntadas para que el conejo se siente y abrace al oso."},
-    "pt-BR": {"title":"Clínica de pelúcias","description":"Distribua o enchimento e ajuste os pontos para o coelho se sentar e abraçar o urso."}
+    "pt-BR": {"title":"Clínica de pelúcias","description":"Distribua o enchimento e ajuste os pontos para o coelho se sentar e abraçar o urso."},
+    "vi": {"title": "Phòng khám thú bông", "description": "Điền vào và điều chỉnh các đường may để một con thỏ có thể ngồi lên và ôm một con gấu."},
+    "tr": {"title": "Oyuncak kliniği", "description": "Dokumacıya götür ve dikişleri düzelt ki, bir tavşan ayağa kalkıp bir ayıya sarılsın."},
+    "id": {"title": "Klinik Boneka", "description": "Pindahkan pengisi dan setel jahitannya sehingga kelinci floppy bisa duduk dan memeluk beruang."},
+    "zh-TW": {"title": "布偶小診所", "description": "挪棉花、改針腳，幫垂耳兔坐穩，再試試能不能抱緊小熊。"},
+    "ru": {"title": "Клиника игрушек", "description": "Перемещение начинки и регулировать стежки, так что дискретный кролик может сесть и обнять медведя."},
+    "it": {"title": "Clinica dei peluche", "description": "Spostare il ripieno e regolare i punti in modo che un coniglio floppy può sedersi e abbracciare un orso."}
   },
   color: "#fdf2df"
 },
@@ -10871,7 +13583,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Timbres en duo","description":"Touche les ciseaux. Prends le petit bloc. L’autre joue sur le grand et choisit en cas d’égalité."},
     "de": {"title":"Marken im Paar","description":"Schere antippen. Du nimmst das kleinere Stück. Dein Gegenüber spielt am größeren weiter und wählt bei Gleichstand."},
     "es": {"title":"Sellos en pareja","description":"Toca tijeras. Toma el trozo menor. El rival sigue con el mayor y elige si empatan."},
-    "pt-BR": {"title":"Selos em dupla","description":"Toque na tesoura. Pegue a parte menor. O rival segue na maior e escolhe se empatar."}
+    "pt-BR": {"title":"Selos em dupla","description":"Toque na tesoura. Pegue a parte menor. O rival segue na maior e escolhe se empatar."},
+    "vi": {"title": "Đừng xé rời tem", "description": "Nhấn kéo để xem trước. Lấy miếng nhỏ hơn đi. Kẻ thù của anh cứ cắt cái lớn hơn và chọn cái cắt ngang."},
+    "tr": {"title": "Pulları ayırma", "description": "Önizleme için makaslara dokun. Küçük parçayı al. Rakipiniz daha büyük olanını kesmeye devam ediyor ve beraberlikle sonuçlanıyor."},
+    "id": {"title": "Jangan Pisahkan Prangko", "description": "Tekan gunting untuk melihatnya. Ambil bagian yang lebih kecil. Saingannya terus memotong yang lebih besar dan memilih pada hubungan."},
+    "zh-TW": {"title": "郵票別撕散", "description": "點剪刀預演。小塊歸你，大塊留給對手繼續撕。平分時對方選。"},
+    "ru": {"title": "Не разорви марки", "description": "Нажмите ножницы для предварительного просмотра. Возьми меньший кусочек. Ваш соперник продолжает резать более крупный и выбирает на связи."},
+    "it": {"title": "Non separare i francobolli", "description": "Toccare forbici per visualizzare in anteprima. Prendi il pezzo più piccolo. Il tuo rivale continua a tagliare quello più grande e sceglie su legami."}
   },
   color: "#fbeeda"
 },
@@ -10891,7 +13609,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Sur la piste","description":"Touche pour parfumer, encore pour effacer. Les fourmis suivent et renforcent les pistes fructueuses."},
     "de": {"title":"Duftspur","description":"Tippe für Duft, erneut zum Löschen. Ameisen folgen stärkeren Spuren und verstärken sie bei Erfolg."},
     "es": {"title":"Rastro de hormigas","description":"Toca para perfumar y otra vez para borrar. Siguen el olor más fuerte y lo refuerzan al recoger fruta."},
-    "pt-BR": {"title":"Trilha de formigas","description":"Toque para perfumar e de novo para apagar. Seguem o cheiro forte e reforçam caminhos com fruta."}
+    "pt-BR": {"title":"Trilha de formigas","description":"Toque para perfumar e de novo para apagar. Seguem o cheiro forte e reforçam caminhos com fruta."},
+    "vi": {"title": "Kiến theo mùi", "description": "Nhấn vào đường dẫn để ngửi nó, một lần nữa để xóa. Kiến theo mùi mạnh hơn và củng cố các tuyến đường thành công."},
+    "tr": {"title": "Karıncanın koku izi", "description": "Koklamak için bir yolu seçin, silmek için tekrar seçin. Karıncalar daha güçlü kokuları takip eder ve başarılı rotaları güçlendirirler."},
+    "id": {"title": "Jalur Aroma Semut", "description": "Tekan jalur untuk mencium baunya, lagi untuk menghapus. Semut mengikuti bau yang lebih kuat dan memperkuat rute yang berhasil."},
+    "zh-TW": {"title": "螞蟻聞香路", "description": "點路加香，再點擦除。工蟻跟濃香，搬到果子會給回程補香。"},
+    "ru": {"title": "Муравьиный след", "description": "Нажмите на путь, чтобы запах его, снова, чтобы стереть. Муравьи следуют за более сильными запахами и усиливают успешные маршруты."},
+    "it": {"title": "Pista delle formiche", "description": "Toccare un percorso per profumarlo, di nuovo per cancellare. Le formiche seguono gli odori più forti e rafforzano le rotte di successo."}
   },
   color: "#fbeeda"
 },
@@ -10911,7 +13635,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Fleurs de crème","description":"Déplacez la douille sur un gâteau tournant pour tracer des pétales. Rejouez le geste dans une autre couleur."},
     "de": {"title":"Sahneblüten","description":"Ziehe die Tülle über den drehenden Kuchen. Wiederhole deine Blüten in einer zweiten Farbe."},
     "es": {"title":"Flores de crema","description":"Mueve la manga sobre la tarta giratoria y dibuja pétalos. Repite el gesto en otro color."},
-    "pt-BR": {"title":"Flores de glacê","description":"Mova o bico sobre o bolo giratório para desenhar pétalas. Repita o gesto em outra cor."}
+    "pt-BR": {"title":"Flores de glacê","description":"Mova o bico sobre o bolo giratório para desenhar pétalas. Repita o gesto em outra cor."},
+    "vi": {"title": "Xoay kem một vòng", "description": "Đẩy đầu ống qua một chiếc bánh xoay để vẽ cánh hoa. Lặp lại cử chỉ của anh bằng màu khác."},
+    "tr": {"title": "Krema spirali", "description": "Yapraklar çizmek için boru ucunu dönen bir kek üzerine sürükle. Jesteği başka bir renkte tekrarla."},
+    "id": {"title": "Putaran Krim", "description": "Seret ujung pipa melewati kue yang berputar untuk menggambar bunga. Ulangi gerakanmu dengan warna lain."},
+    "zh-TW": {"title": "奶油轉一圈", "description": "橫拖裱花嘴，在旋轉的蛋糕上擠出花瓣。換色重放手勢，再添一層。"},
+    "ru": {"title": "Вихрь крема", "description": "Скользите наконечник трубы через вращающийся торт, чтобы нарисовать лепестки. Повторите жест в другом цвете."},
+    "it": {"title": "Giro di panna", "description": "Fai scorrere la punta del piping su una torta rotante per disegnare i petali. Ripetere il gesto in un altro colore."}
   },
   color: "#fdf2df"
 },
@@ -10931,7 +13661,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Gare au grand écart !","description":"Les voitures sous tes pieds se séparent. Déplace une chaussure à la fois pour arriver au bout."},
     "de": {"title":"Spagat in Sicht!","description":"Die Autos unter deinen Füßen fahren auseinander. Zieh einen Schuh nach dem anderen zum Ziel."},
     "es": {"title":"¡Cuidado con el paso!","description":"Los coches bajo tus pies se separan. Arrastra un zapato cada vez hasta la meta."},
-    "pt-BR": {"title":"Cuidado com o passo!","description":"Os carros sob seus pés se afastam. Arraste um sapato de cada vez até a chegada."}
+    "pt-BR": {"title":"Cuidado com o passo!","description":"Os carros sob seus pés se afastam. Arraste um sapato de cada vez até a chegada."},
+    "vi": {"title": "Coi chừng xoạc chân!", "description": "Chân anh đang ở trên hai chiếc xe đang trôi ra xa. Kéo một đôi giày một lúc để đến đích."},
+    "tr": {"title": "Bacaklara dikkat!", "description": "Ayaklarımın altında iki araba var. Sonuna ulaşmak için bir ayakkabı bir kez çekin."},
+    "id": {"title": "Awas Kaki Terbelah!", "description": "Kaki Anda adalah di dua mobil yang terpisah. Seret satu sepatu pada satu waktu untuk mencapai finish."},
+    "zh-TW": {"title": "小心劈叉！", "description": "兩腳踩在不同的車頂，車卻越開越遠。一次拖曳一隻鞋，換車去終點。"},
+    "ru": {"title": "Осторожно, шпагат!", "description": "Ваши ноги на двух машинах, которые движутся в разные стороны. Перетащите одну обувь в то время, чтобы достичь финиша."},
+    "it": {"title": "Attento alla spaccata!", "description": "I tuoi piedi sono su due auto alla deriva lontano. Trascinare una scarpa alla volta per raggiungere il traguardo."}
   },
   color: "#fdf2df"
 },
@@ -10951,7 +13687,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Flans séparés","description":"Découpe le flan en deux parts. Glisse dans les passages étroits, active les dalles et réunis les parts sur le plat."},
     "de": {"title":"Pudding zu zweit","description":"Schneide den Pudding in zwei Teile. Passe durch Engstellen, beschwere Schalter und füge die Teile auf der Platte zusammen."},
     "es": {"title":"Flan en dos","description":"Divide el flan en dos partes. Cruza pasos estrechos, pulsa interruptores y reúne las partes en el plato."},
-    "pt-BR": {"title":"Pudim em partes","description":"Corte o pudim em duas partes. Passe pelas frestas, pressione botões e junte as partes no prato."}
+    "pt-BR": {"title":"Pudim em partes","description":"Corte o pudim em duas partes. Passe pelas frestas, pressione botões e junte as partes no prato."},
+    "vi": {"title": "Bánh pudding chia đường", "description": "Cắt 4 phần thành 2 miếng. Đi qua những khoảng trống, đẩy các nút và tái hợp trên đĩa."},
+    "tr": {"title": "Ayrılan pudingler", "description": "Dört porsiyonu iki parçaya ayırın. Boşluklardan kaç, düğmeleri bas ve tabak üzerinde tekrar bir araya gel."},
+    "id": {"title": "Puding Berpisah", "description": "Potong empat bagian menjadi dua bagian. Meluncur melalui celah, mengangkat saklar dan bersatu kembali di piring."},
+    "zh-TW": {"title": "布丁分頭走", "description": "切開四格布丁，分頭鑽窄縫、壓踏板。選好兩塊的分量，讓它們在拼盤上重新合體。"},
+    "ru": {"title": "Пудинги врозь", "description": "Разрезать четыре порции на две части. Скользите через пробелы, взвешивайте переключатели и воссоединяйтесь на тарелке."},
+    "it": {"title": "Budini separati", "description": "Tagliare quattro porzioni in due pezzi. Scivolare attraverso le lacune, pesare gli interruttori e riunirsi sul piatto."}
   },
   color: "#fcf1e0"
 },
@@ -10971,7 +13713,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Un seul arrêt","description":"Touche une caisse en vol pour en faire une marche. Fige un moulin et la caisse repart."},
     "de": {"title":"Nur eine Pause","description":"Halte eine fliegende Kiste als Stufe an. Stoppst du die Mühle, fliegt die Kiste weiter."},
     "es": {"title":"Una sola pausa","description":"Toca la caja para usarla como escalón. Detén el molino y la caja volverá a moverse."},
-    "pt-BR": {"title":"Uma única pausa","description":"Toque na caixa para usá-la como degrau. Pare o moinho e a caixa voltará a se mover."}
+    "pt-BR": {"title":"Uma única pausa","description":"Toque na caixa para usá-la como degrau. Pare o moinho e a caixa voltará a se mover."},
+    "vi": {"title": "Chỉ một nút dừng", "description": "Nhấn vào một hộp bay để đóng băng nó thành một bước. Đóng băng một cối xay gió và cái hộp bắt đầu di chuyển lại."},
+    "tr": {"title": "Tek duraklatma tuşu", "description": "Uçan bir sandığa dokunduğunda bir adım içinde dondurulur. Rüzgar değirmeni dondurun ve sandık tekrar hareket etmeye başlar."},
+    "id": {"title": "Satu Tombol Jeda", "description": "Tekan kotak terbang untuk membekukannya menjadi langkah. Membekukan kincir angin dan kotak mulai bergerak lagi."},
+    "zh-TW": {"title": "暫停鍵只有一顆", "description": "點一下，把飛過的箱子停成踏板。再點風車，腳下的箱子又會繼續飛。"},
+    "ru": {"title": "Одна кнопка паузы", "description": "Нажмите на летающий ящик, чтобы заморозить его в шаге. Заморозить ветряную мельницу и ящик начинает двигаться снова."},
+    "it": {"title": "Un solo tasto pausa", "description": "Toccare una cassa volante per congelare in un passo. Congela un mulino a vento e la cassa si muoverà di nuovo."}
   },
   color: "#fdf2df"
 },
@@ -10991,7 +13739,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Escalier de flèches","description":"Vise le bois et touche le bout de la flèche pour sauter dessus. Le quatrième tir retire la première marche."},
     "de": {"title":"Pfeiltreppe","description":"Schieße ins Holz und tippe zum Springen auf das Pfeilende. Beim vierten Schuss verschwindet die erste Stufe."},
     "es": {"title":"Escalera de flechas","description":"Arrastra para disparar a la madera y toca la cola para saltar. La cuarta flecha retira el primer peldaño."},
-    "pt-BR": {"title":"Escada de flechas","description":"Arraste para atirar na madeira e toque na cauda para saltar. A quarta flecha recolhe o primeiro degrau."}
+    "pt-BR": {"title":"Escada de flechas","description":"Arraste para atirar na madeira e toque na cauda para saltar. A quarta flecha recolhe o primeiro degrau."},
+    "vi": {"title": "Leo lên bằng tên", "description": "Kéo để bắn vào gỗ. Nhấn vào đuôi mũi tên để nhảy lên nó. Một cú bắn thứ tư sẽ rút lại bước cũ nhất."},
+    "tr": {"title": "Oklara bas ve çık", "description": "Ahşap'a ateş etmek için çek. Bir ok kuyruğuna tırmanmak için tıklayınız. Dördüncü bir vuruş en eski adımı geri alır."},
+    "id": {"title": "Naik Lewat Panah", "description": "Seret untuk menembak ke kayu. Tekan ekor panah untuk melompat ke atasnya. Tembak keempat akan menarik langkah tertua."},
+    "zh-TW": {"title": "踩著箭上去", "description": "拖曳瞄準，把箭釘進木牆。點箭尾跳上去。射出第四箭，最早的踏板就會縮回。"},
+    "ru": {"title": "Вверх по стрелам", "description": "Перетащите, чтобы стрелять в дерево. Нажмите на хвост стрелы, чтобы прыгать на нее. Четвертый выстрел отступает старейший шаг."},
+    "it": {"title": "Sali sulle frecce", "description": "Trascinare per sparare in legno. Tocca la coda di una freccia per saltare su di essa.Un quarto colpo ritrae il passo più vecchio."}
   },
   color: "#fdf2df"
 },
@@ -11011,7 +13765,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Un peu de neige","description":"Disposez les branches et inclinez le toit. Secouez la boule et gardez un chemin dans la neige."},
     "de": {"title":"Ein Hauch Schnee","description":"Setze Äste und neige das Dach. Schüttle die Kugel und lass einen Weg im Schnee frei."},
     "es": {"title":"Un poco de nieve","description":"Coloca ramas, gira el tejado y agita la bola para dejar un camino entre la nieve."},
-    "pt-BR": {"title":"Uma pequena nevasca","description":"Coloque galhos, gire o telhado e sacuda o globo para deixar um caminho na neve."}
+    "pt-BR": {"title":"Uma pequena nevasca","description":"Coloque galhos, gire o telhado e sacuda o globo para deixar um caminho na neve."},
+    "vi": {"title": "Lắc tuyết rơi", "description": "Đặt cành cây và quay mái nhà. Lắc trái đất và để lại một con đường qua tuyết."},
+    "tr": {"title": "Kar yağdır", "description": "Dalları yerleştir ve çatıyı çevir. Küreyi salla ve karın içinde bir yol bırak."},
+    "id": {"title": "Goyang Salju", "description": "Tetapkan cabang dan putar atap. Goncangkan bola dunia dan tinggalkan jalur melalui salju."},
+    "zh-TW": {"title": "搖一場小雪", "description": "擺樹枝、轉屋簷，撥動玻璃球，看雪花落在哪兒，給小動物留條路。"},
+    "ru": {"title": "Встряхни снег", "description": "Установите ветки и поверните крышу. Встряхните земной шар и оставить путь через снег."},
+    "it": {"title": "Scuoti la neve", "description": "Impostare i rami e girare il tetto. Scuotere il globo e lasciare un percorso attraverso la neve."}
   },
   color: "#fdf2df"
 },
@@ -11031,7 +13791,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le retour du trésor","description":"Chaque carte de terrain se retourne après ton passage. Préserve un chemin pour rapporter le lourd coffre au camp."},
     "de": {"title":"Mit Schatz ins Tal","description":"Jede Geländekarte dreht sich nach dem Verlassen um. Halte einen Rückweg mit der schweren Schatztruhe frei."},
     "es": {"title":"El tesoro de vuelta","description":"Cada carta de terreno se voltea al salir. Deja un camino de vuelta al campamento con el cofre a cuestas."},
-    "pt-BR": {"title":"O tesouro na volta","description":"Cada carta de terreno vira ao sair. Deixe um caminho de volta ao acampamento com o baú pesado."}
+    "pt-BR": {"title":"O tesouro na volta","description":"Cada carta de terreno vira ao sair. Deixe um caminho de volta ao acampamento com o baú pesado."},
+    "vi": {"title": "Vác rương xuống núi", "description": "Mỗi thẻ địa hình lật lại khi bạn bỏ nó. Để lại một con đường để quay lại trại khi anh lấy kho báu nặng nề."},
+    "tr": {"title": "Sandığı dağdan indir", "description": "Her arazi kartı bıraktığınızda ters döner. Ağır hazineyi aldıktan sonra kampın gerisine bir yol tut."},
+    "id": {"title": "Bawa Peti Turun", "description": "Setiap kartu tanah berbalik saat kau meninggalkannya. Jaga jarak kembali ke kamp saat kau mengambil harta yang berat."},
+    "zh-TW": {"title": "寶箱還得背下山", "description": "每走過一張地形牌，腳下的路就翻面。上山拿寶箱時，記得給負重的自己留條下山路。"},
+    "ru": {"title": "Спусти сундук с горы", "description": "Каждая карта местности переворачивается, когда вы оставляете ее. Держитесь в стороне от лагеря, когда вы принесете тяжелое сокровище."},
+    "it": {"title": "Porta il forziere a valle", "description": "Ogni carta del terreno si capovolge quando la lasci. Mantenete un percorso di ritorno al campo quando si recupera il tesoro pesante."}
   },
   color: "#fcf1e0"
 },
@@ -11051,7 +13817,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Buts en cavale","description":"Déplace ton but pour frapper la balle. Relâche pour ouvrir et attraper le rebond de face."},
     "de": {"title":"Laufende Tore","description":"Zieh dein Tor zum Schlagen. Lass los, um es zu öffnen und den Abpraller von vorn zu fangen."},
     "es": {"title":"Porterías a la carrera","description":"Arrastra tu portería para golpear. Suelta para abrirla y atrapa el rebote de frente."},
-    "pt-BR": {"title":"Gols em fuga","description":"Arraste o gol para rebater. Solte para abrir e pegue o rebote de frente."}
+    "pt-BR": {"title":"Gols em fuga","description":"Arraste o gol para rebater. Solte para abrir e pegue o rebote de frente."},
+    "vi": {"title": "Khung thành mọc chân", "description": "Kéo mục tiêu của bạn để đánh bóng. Thả ra để mở và bắt được cú đập từ phía trước."},
+    "tr": {"title": "Yürüyen kale", "description": "Topu vurmak için hedefinizi çekin. Açmak için bırak ve önden bir geri tepme yakala."},
+    "id": {"title": "Gawang Berkaki", "description": "Seret target Anda untuk memukul bola. Lepaskan untuk membuka dan menangkap tendangan dari depan."},
+    "zh-TW": {"title": "球門長腿了", "description": "拖曳球門把球頂走，鬆手才會開門。讓反彈的球從正面滾進自己的門裡。"},
+    "ru": {"title": "Ворота на ножках", "description": "Перетащите вашу цель, чтобы ударить мяч. Отпустите, чтобы открыть и поймать отскок от передней."},
+    "it": {"title": "Porta con le gambe", "description": "Trascinare il vostro obiettivo di colpire la palla. Rilasciare per aprire e prendere un rimbalzo dalla parte anteriore."}
   },
   color: "#fdf2df"
 },
@@ -11071,7 +13843,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La forge de l’ourson","description":"Martelez le fer vers la dent voisine et ouvrez deux serrures avec une clé à deux faces."},
     "de": {"title":"Bärchens Schmiede","description":"Schlage Eisen zum nächsten Zahn und öffne zwei Schlösser mit einem doppelseitigen Schlüssel."},
     "es": {"title":"La forja del osito","description":"Golpea el hierro hacia el diente vecino y abre dos cerraduras con una llave de dos caras."},
-    "pt-BR": {"title":"A forja do ursinho","description":"Martele o ferro para o dente vizinho e abra duas fechaduras com uma chave dupla."}
+    "pt-BR": {"title":"A forja do ursinho","description":"Martele o ferro para o dente vizinho e abra duas fechaduras com uma chave dupla."},
+    "vi": {"title": "Lò rèn gấu con", "description": "Đập búa sắt vào răng liền kề, sắp xếp các cây kim và mở hai khóa với một chìa khóa hai mặt."},
+    "tr": {"title": "Ayıcığın demirhanesi", "description": "Demiri komşu dişlere çarp, dişleri doğrul ve iki kilidi tek bir çift taraflı anahtarla aç."},
+    "id": {"title": "Pandai Besi Beruang", "description": "Hammer besi ke gigi tetangga, menyatukan pin dan membuka dua kunci dengan satu kunci dua sisi."},
+    "zh-TW": {"title": "小熊打鐵鋪", "description": "一錘把鐵擠向隔壁，對準鎖銷，試著用一把雙面鑰匙開兩把鎖。"},
+    "ru": {"title": "Кузница медвежонка", "description": "Ужесточить молотком в соседние зубы, выравнить штифты и открыть два замка с одним двусторонним ключом."},
+    "it": {"title": "Fucina dell’orsetto", "description": "Martello ferro nei denti vicini, allineare i perni e aprire due serrature con una chiave a doppia faccia."}
   },
   color: "#fdf2df"
 },
@@ -11091,7 +13869,13 @@ window.GAME_LIST.push(
     "fr": {"title":"J’ai mangé le chemin","description":"Saute du nombre indiqué en ligne ou en colonne. Compte les biscuits restants et finis dans le lait."},
     "de": {"title":"Weggeknabbert","description":"Springe waagerecht oder senkrecht nach Zahl. Zähle nur übrige Kekse und lande am Ende in der Milch."},
     "es": {"title":"Me comí el camino","description":"Salta en línea según el número. Cuenta solo las galletas restantes y termina en la leche."},
-    "pt-BR": {"title":"Comi o caminho","description":"Pule na horizontal ou vertical pelo número indicado. Conte apenas biscoitos restantes e termine no leite."}
+    "pt-BR": {"title":"Comi o caminho","description":"Pule na horizontal ou vertical pelo número indicado. Conte apenas biscoitos restantes e termine no leite."},
+    "vi": {"title": "Tôi ăn mất con đường", "description": "Nhảy số được hiển thị, chỉ đếm số cookie còn lại trong hàng hay cột. Dọn dẹp cái đĩa và hạ cánh xuống sữa."},
+    "tr": {"title": "Yolu yedim", "description": "Gösterilen sayıya atla, sadece bir satır veya sütun içinde kalan kurabiyeleri say. Tabak temizlenir ve sütle yıkanır."},
+    "id": {"title": "Kumakan Jalannya", "description": "Lompatkan jumlah yang ditampilkan, hanya menghitung kuliner yang tersisa di baris atau kolom. Kosongkan piring dan mendarat di susu."},
+    "zh-TW": {"title": "我把路吃掉了", "description": "沿橫豎方向按數字跳，只數剩下的餅乾。吃完整盤，最後一跳落進牛奶杯。"},
+    "ru": {"title": "Я съел дорогу", "description": "Перейти на число, показанное, считая только печенье осталось в строке или столбце. Очистить плиту и посадить в молоке."},
+    "it": {"title": "Ho mangiato la strada", "description": "Salta il numero mostrato, contando solo i biscotti lasciati in una riga o colonna. Libera il piatto e atterrare nel latte."}
   },
   color: "#fcf1e0"
 },
@@ -11111,7 +13895,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Éteins ta lampe !","description":"Guide les petits vers le corail. Quand le gros poisson approche, relâche pour les laisser glisser dans la grotte."},
     "de": {"title":"Licht aus, Fisch!","description":"Locke kleine Fische mit Licht. Lass los, wenn der große Fisch kommt, und lass die Kleinen ins Riff gleiten."},
     "es": {"title":"¡Apaga la luz, pez!","description":"Guía a los peces con luz. Cuando llegue el grande, suelta y deja que los pequeños se deslicen al coral."},
-    "pt-BR": {"title":"Apague a luz, peixinho!","description":"Guie os peixinhos com a luz. Quando o peixe grande vier, solte e deixe os pequenos deslizarem até o coral."}
+    "pt-BR": {"title":"Apague a luz, peixinho!","description":"Guie os peixinhos com a luz. Quando o peixe grande vier, solte e deixe os pequenos deslizarem até o coral."},
+    "vi": {"title": "Cá nhỏ tắt đèn mau", "description": "Đưa con cá nhỏ về nhà với ánh sáng của anh. Thả ra khi con mồi gần và để chúng bay vào san hô."},
+    "tr": {"title": "Işığı söndür balık", "description": "Küçük balığı ışığınla eve götür. Avcı yaklaştıkça bırak ve mercanların içine doğru kaymaya bırak."},
+    "id": {"title": "Ikan, Matikan Lampu", "description": "Bawa ikan kecil pulang dengan cahayamu. Lepaskan saat predator mendekat dan biarkan mereka melayang ke dalam karang."},
+    "zh-TW": {"title": "小魚快關燈", "description": "亮燈帶小魚游回珊瑚洞。大魚追來時鬆手關燈，讓小魚順勢滑進去。"},
+    "ru": {"title": "Рыбка, выключи свет", "description": "Приведите маленькую рыбку домой с вашим светом. Отпустите, когда хищник приближается, и позвольте им скользить в коралл."},
+    "it": {"title": "Pesciolino, spegni la luce", "description": "Guida il pesciolino a casa con la tua luce. Rilasciare come il predatore si avvicina e lasciarli scivolare nel corallo."}
   },
   color: "#fdf2df"
 },
@@ -11131,7 +13921,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Un parapluie pour hier","description":"Envoyez un cadeau à hier. Une fois le vœu réalisé, retrouverez-vous ce cadeau aujourd’hui ?"},
     "de": {"title":"Ein Schirm für gestern","description":"Schicke ein Geschenk ins Gestern. Findest du es heute noch, nachdem der Wunsch erfüllt wurde?"},
     "es": {"title":"Un paraguas para ayer","description":"Envía un regalo al ayer. Una vez cumplido el deseo, ¿puedes encontrar ese regalo hoy?"},
-    "pt-BR": {"title":"Um guarda-chuva para ontem","description":"Envie um presente para ontem. Depois de realizar o desejo, ainda encontrará o mesmo presente hoje?"}
+    "pt-BR": {"title":"Um guarda-chuva para ontem","description":"Envie um presente para ontem. Depois de realizar o desejo, ainda encontrará o mesmo presente hoje?"},
+    "vi": {"title": "Chiếc ô gửi hôm qua", "description": "Gửi một món quà về ngày hôm qua. Khi ước muốn thành hiện thực, hôm nay anh có thể tìm được món quà đó không?"},
+    "tr": {"title": "Düne bir şemsiye", "description": "Dün geceye bir hediye gönder. Dilek gerçekleşince, bugün hala aynı hediyeyi bulabiliyor musun?"},
+    "id": {"title": "Payung untuk Kemarin", "description": "Kirimkan hadiah kembali ke kemarin. Setelah keinginan itu terwujud, bisakah kau masih menemukan hadiah yang sama hari ini?"},
+    "zh-TW": {"title": "寄給昨天的傘", "description": "把禮物寄回昨天。願望實現後，今天還能找到同樣的禮物寄出去嗎？"},
+    "ru": {"title": "Зонт для вчерашнего дня", "description": "Подарок, который вернет вас в прошлое. Как только желание сбывается, вы все еще можете найти тот же подарок сегодня?"},
+    "it": {"title": "Ombrello per ieri", "description": "Invia un regalo di ritorno a ieri. Una volta che il desiderio si avvera, riesci ancora a trovare lo stesso regalo oggi?"}
   },
   color: "#fdf2df"
 }
@@ -11156,7 +13952,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Une allumette contre le dragon","description":"Déplacez une allumette entre la force du dragon, le bouclier et l’épée. Résistez pour riposter."},
     "de": {"title":"Ein Streichholz gegen den Drachen","description":"Versetze ein Streichholz zwischen Drachenangriff, Schild und Schwert. Halte durch und schlage zurück."},
     "es": {"title":"Una cerilla contra el dragón","description":"Mueve una cerilla entre el ataque del dragón, tu escudo y tu espada. Resiste y contraataca."},
-    "pt-BR": {"title":"Um fósforo contra o dragão","description":"Mova um fósforo entre o ataque do dragão, o escudo e a espada. Resista ao golpe e revide."}
+    "pt-BR": {"title":"Um fósforo contra o dragão","description":"Mova um fósforo entre o ataque do dragão, o escudo e a espada. Resista ao golpe e revide."},
+    "vi": {"title": "Một nét đánh quỷ vương", "description": "Đi một vòng giữa tấn công của rồng, khiên và kiếm của anh. Sống sót sau cú đấm để đánh trả."},
+    "tr": {"title": "Tek çizgide zafer", "description": "Ejderhanın saldırısı, kalkan ve kılıç arasında bir uyumlu hareket. Darbeden sağ kurtul ve karşı saldırı yap."},
+    "id": {"title": "Lawan Iblis Satu Garis", "description": "Pergi satu pertandingan antara serangan naga, perisai Anda dan pedang Anda. Tetap hidup untuk menyerang kembali."},
+    "zh-TW": {"title": "借一筆打魔王", "description": "從魔王的攻擊、你的盾和劍之間挪一根火柴。先扛住它的招式，再一劍反擊。"},
+    "ru": {"title": "Демон и одна черта", "description": "Переместите один матч между атакой дракона, щит и меч. Выжить удар, чтобы нанести ответный удар."},
+    "it": {"title": "Un tratto contro il demone", "description": "Sposta un match tra l'attacco del drago, il tuo scudo e la tua spada. Sopravvivere al colpo per colpire di nuovo."}
   },
   color: "#fdf2df"
 },
@@ -11176,7 +13978,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Canon à dos de scarabée","description":"Installe ton canon sur un scarabée ennemi. Il tire vers l’arrière. Change de monture dans les virages et protège la porte de l’ancienne."},
     "de": {"title":"Käferkanone","description":"Deine Kanone auf dem Rücken eines feindlichen Käfers schießt nur nach hinten. Wechsle in Kurven den Käfer und halte den alten vor dem Tor auf."},
     "es": {"title":"Cañón a lomos de escarabajo","description":"El cañón a lomos de un escarabajo enemigo solo dispara hacia atrás. Cambia de montura en las curvas y evita que la anterior derribe la puerta."},
-    "pt-BR": {"title":"Canhão de besouro","description":"O canhão nas costas de um besouro inimigo só dispara para trás. Troque de montaria nas curvas e impeça a antiga de derrubar o portão."}
+    "pt-BR": {"title":"Canhão de besouro","description":"O canhão nas costas de um besouro inimigo só dispara para trás. Troque de montaria nas curvas e impeça a antiga de derrubar o portão."},
+    "vi": {"title": "Pháo đài nhầm chỗ", "description": "Cắm một khẩu pháo hướng về phía sau trên một con bọ địch. Đổi xe khi rẽ và dừng xe cũ ở cổng."},
+    "tr": {"title": "Yanlış taret", "description": "Düşman bir böceğin üzerine arkaya bakan bir top tak. Dönüşlerde arabaları değiştir ve eski arabanı kapıda durdur."},
+    "id": {"title": "Salah Naik Meriam", "description": "Pasang meriam yang menghadap ke belakang pada kumbang musuh. Ganti kendaraan di belok dan hentikan kuda lamamu di gerbang."},
+    "zh-TW": {"title": "炮臺騎錯了", "description": "把炮架在敵方甲蟲背上，它只朝後開火。趁兩隻蟲在彎道並肩時換乘，別讓舊坐騎撞破城門。"},
+    "ru": {"title": "Не та турель", "description": "Установите пушку, обращенную назад, на жука противника. Переключите поездки на поворотах и остановить свой старый верх у ворот."},
+    "it": {"title": "Torretta sbagliata", "description": "Monta un cannone rivolto all'indietro su uno scarabeo nemico. Passare le corse sulle curve e fermare il vostro vecchio montare al gate."}
   },
   color: "#fdf2df"
 },
@@ -11196,7 +14004,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Raquette de travers","description":"Rattrape des briques en pente pour renvoyer la balle vers l’or. Vise et lance une brique pour alléger ta raquette."},
     "de": {"title":"Schiefer Schläger","description":"Fange Keile, um den Ball zu Goldsteinen zu lenken. Ziele und wirf einen Keil ab, dann ist dein Schläger wieder wendig."},
     "es": {"title":"Raqueta torcida","description":"Atrapa las cuñas para desviar la pelota hacia los ladrillos dorados. Apunta y lanza una cuña para recuperar la agilidad de tu raqueta."},
-    "pt-BR": {"title":"Raquete torta","description":"Pegue as rampas para rebater a bola em direção aos tijolos de ouro. Mire e arremesse uma rampa para recuperar a agilidade da raquete."}
+    "pt-BR": {"title":"Raquete torta","description":"Pegue as rampas para rebater a bola em direção aos tijolos de ouro. Mire e arremesse uma rampa para recuperar a agilidade da raquete."},
+    "vi": {"title": "Vợt cong", "description": "Bắt những cái nhọn để nảy bóng về phía những viên gạch vàng. Nhiệm vụ và ném một cái đĩa để lấy lại cái đĩa ngắn của anh."},
+    "tr": {"title": "Eğri raket", "description": "Topu altın tuğlalara doğru fırlatmak için çizgileri yakalayın. Nişan al ve kısa küreklerini geri almak için bir çubuğu fırlat."},
+    "id": {"title": "Bet Bengkok", "description": "Tangkap cunning untuk melompat bola ke batu bata emas. Arahkan dan lemparkan sebuah cunning untuk mendapatkan dayung pendek yang cepat kembali."},
+    "zh-TW": {"title": "球拍長歪了", "description": "接住掉下的斜磚，讓球換個角度彈向金磚。也可以瞄準後把磚甩出去，換回靈活的短拍。"},
+    "ru": {"title": "Кривая ракетка", "description": "Поймать клинья, чтобы отскочить мяч к золотым кирпичам. Цель и бросить клин, чтобы получить ваш ловкий короткий весло обратно."},
+    "it": {"title": "Racchetta storta", "description": "Catturare cunei per rimbalzare la palla verso mattoni d'oro. Mira e lancia un cuneo per riprendere la tua agile pagaia corta."}
   },
   color: "#fdf2df"
 },
@@ -11216,7 +14030,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La chaise qui ment","description":"Échange deux animaux pour obtenir une réponse différente par hypothèse. Retrouve la châtaigne et la chaise qui ment."},
     "de": {"title":"Welcher Stuhl lügt?","description":"Tausche zwei Tiere, damit jede Vermutung andere Antworten ergibt. Finde die Kastanie und den Lügenstuhl."},
     "es": {"title":"¿Qué silla miente?","description":"Intercambia dos animales para que cada hipótesis dé respuestas distintas. Encuentra la castaña y la silla que miente."},
-    "pt-BR": {"title":"Qual cadeira mente?","description":"Troque dois bichos de lugar para que as respostas distingam cada hipótese. Ache a castanha e a cadeira mentirosa."}
+    "pt-BR": {"title":"Qual cadeira mente?","description":"Troque dois bichos de lugar para que as respostas distingam cada hipótese. Ache a castanha e a cadeira mentirosa."},
+    "vi": {"title": "Ghế nào nói dối?", "description": "Thay đổi hai con vật để mỗi lý thuyết cho một câu trả lời khác nhau. Tìm cây dâu tây và cái ghế nằm."},
+    "tr": {"title": "Hangi sandalye yalan söylüyor?", "description": "İki hayvanı değiştirin böylece her teori farklı bir cevap verir. Kestaneyi ve yastıklı sandalyeyi bul."},
+    "id": {"title": "Kursi Mana Berbohong?", "description": "Tukar dua hewan sehingga setiap teori memberikan jawaban yang berbeda. Cari buah kasturi dan kursi yang berbaring."},
+    "zh-TW": {"title": "哪把椅子在撒謊", "description": "只換一次座，讓每種猜想都得到不同的回答，找出栗子和說反話的椅子。"},
+    "ru": {"title": "Какой стул врёт?", "description": "Поменяйте два животных так, чтобы каждая теория давала разный ответ. Найдите каштан и лежащий стул."},
+    "it": {"title": "Quale sedia mente?", "description": "Scambia due animali in modo che ogni teoria dia una risposta diversa. Trova la castagna e la sedia sdraiata."}
   },
   color: "#fcf1e0"
 },
@@ -11236,7 +14056,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Les cartes ripostent","description":"Jouez le recto et affrontez le verso à la manche suivante. Une châtaigne explosive devant une armure et un caillou suffit !"},
     "de": {"title":"Karten schlagen zurück","description":"Spiele die Vorderseite und bekämpfe danach die Rückseite. Vor einem Panzer reicht eine explosive Kastanie für einen Doppeltreffer."},
     "es": {"title":"Las cartas contraatacan","description":"Juega el anverso y enfréntate al reverso en la siguiente ronda. Una castaña explosiva delante de una armadura y basta una piedra."},
-    "pt-BR": {"title":"As cartas revidam","description":"Jogue a frente e enfrente o verso na próxima onda. Ponha uma castanha explosiva antes da armadura e vença com uma pedrinha."}
+    "pt-BR": {"title":"As cartas revidam","description":"Jogue a frente e enfrente o verso na próxima onda. Ponha uma castanha explosiva antes da armadura e vença com uma pedrinha."},
+    "vi": {"title": "Lá bài sống dậy", "description": "Đánh trước, đánh sau đợt tiếp theo. Đặt một cái hạt nổ trước một kẻ thù bọc thép để tiêu diệt cả hai với một viên đá."},
+    "tr": {"title": "Canlanan kartlar", "description": "Önde oyna, bir sonraki dalga için arkadakilerle savaş. Zırhlı bir düşman önünde patlayan bir çekirdeği sırala ikisini de tek bir taşla temizle."},
+    "id": {"title": "Kartu Hidup", "description": "Bermain di depan, melawan di belakang gelombang berikutnya. Jaga jarak dengan musuh yang bersenjata untuk memusnahkan keduanya dengan satu batu."},
+    "zh-TW": {"title": "打出去的牌成精了", "description": "牌面出招，牌背變成下一波怪物。把爆慄排在鐵甲前，一顆石子就能清場。"},
+    "ru": {"title": "Карты ожили", "description": "Играть впереди, сражаться сзади следующей волны. Выстроить взрывающийся орех перед бронированным противником, чтобы уничтожить их обоих одним камнем."},
+    "it": {"title": "Carte animate", "description": "Gioca la parte anteriore, combattere la parte posteriore prossima ondata. Allinea un dado esplosivo davanti a un nemico corazzato per eliminarli entrambi con un solo sassolino."}
   },
   color: "#fdf2df"
 },
@@ -11256,7 +14082,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Emprunte un bond","description":"Collez le saut de la grenouille sur un radeau pour transporter Lapin ou sur un caillou pour sonner la cloche."},
     "de": {"title":"Ein Sprung auf Leihbasis","description":"Leihe dir den Sprung des Froschs. Lass ein Floß den Hasen übersetzen oder einen Stein die Glocke läuten."},
     "es": {"title":"Un salto prestado","description":"Presta el salto de la rana a una balsa para cruzar con Conejo o a una piedra para tocar la campana."},
-    "pt-BR": {"title":"Um salto emprestado","description":"Empreste o salto do sapo à jangada para levar o coelho ao outro lado ou a uma pedra para tocar o sino."}
+    "pt-BR": {"title":"Um salto emprestado","description":"Empreste o salto do sapo à jangada para levar o coelho ao outro lado ou a uma pedra para tocar o sino."},
+    "vi": {"title": "Mượn ếch một bước nhảy", "description": "Lột vỏ nhảy của ếch và đưa nó cho một con bè để mang Bunny qua, hoặc gửi một viên sỏi lên để rung chuông."},
+    "tr": {"title": "Kurbağa sıçrayışı", "description": "Kurbağanın atlamasını çıkarıp Tavşan'ı taşımak için salına ver, ya da bir çubuk gönder de bir çan çalsın."},
+    "id": {"title": "Pinjam Lompatan Katak", "description": "Kulit off lompatan katak dan memberikannya ke rakit untuk membawa Bunny sepanjang, atau mengirim batu untuk berdering lonceng."},
+    "zh-TW": {"title": "跟青蛙借一跳", "description": "揭下青蛙的跳躍軌跡，貼給木筏載小兔過河，也能讓石子躍起敲鈴。"},
+    "ru": {"title": "Прыжок взаймы", "description": "Отделите прыжок лягушки и дайте его плоту, чтобы перенести Кролика через, или отправить галька, чтобы звонить в колокол."},
+    "it": {"title": "Salto in prestito", "description": "Stacca il salto di una rana e dallo a una zattera per trasportare Bunny, oppure invia un ciottolo per far suonare una campana."}
   },
   color: "#fdf2df"
 },
@@ -11276,7 +14108,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Le verger de travers","description":"Oriente les bandes de gravité pour dévier les fruits. Au bord, ils retombent. À chacun son panier !"},
     "de": {"title":"Obst fällt seitwärts","description":"Wende die Streifen, damit Obst seitwärts fällt. Am Rand geht es wieder abwärts. Triff jeden Korb!"},
     "es": {"title":"El huerto de lado","description":"Gira las tiras de gravedad. La fruta cae de lado y vuelve a bajar al salir. Lleva cada fruta a su cesta."},
-    "pt-BR": {"title":"Pomar de lado","description":"Vire as faixas de gravidade. As frutas caem de lado e voltam a descer ao sair. Acerte cada cesta."}
+    "pt-BR": {"title":"Pomar de lado","description":"Vire as faixas de gravidade. As frutas caem de lado e voltam a descer ao sair. Acerte cada cesta."},
+    "vi": {"title": "Đất rơi sang phải", "description": "Lật dải trọng lực để gửi trái cây bên cạnh. Nó lại rơi xuống ở rìa. Đưa từng quả vào trong giỏ."},
+    "tr": {"title": "Sağa düşen toprak", "description": "Meyveleri yanlara göndermek için kütleçekim şeritlerini çevir. Kenarlarında tekrar düşer. Her meyveyi sepete koy."},
+    "id": {"title": "Tanah Jatuh ke Kanan", "description": "Flip strip gravitasi untuk mengirim buah ke sisi. Dia jatuh lagi di tepi. Letakkan setiap buah di keranjangnya."},
+    "zh-TW": {"title": "這塊地往右掉", "description": "翻轉重力貼，讓水果橫著落，離開貼紙就往下掉。把每顆果子都送進自己的籃子。"},
+    "ru": {"title": "Земля падает вправо", "description": "Флип гравитации полосы, чтобы отправить фрукты в сторону. Он опять падает на краю. Посадка каждого плода в корзине."},
+    "it": {"title": "La terra cade a destra", "description": "Capovolgi le strisce di gravità per inviare frutta lateralmente. Si abbassa di nuovo al bordo. Atterrare ogni frutto nel suo cesto."}
   },
   color: "#fcf1e0"
 },
@@ -11296,7 +14134,13 @@ window.GAME_LIST.push(
     "fr": {"title":"La pince du duel","description":"Saisis deux coups voisins et laisse le reste au monstre. Les deux camps jouent en même temps, de gauche à droite."},
     "de": {"title":"Greifduell","description":"Greife zwei benachbarte Züge. Die übrigen bekommt das Monster. Beide spielen gleichzeitig von links nach rechts."},
     "es": {"title":"Duelo de pinzas","description":"Toma dos movimientos contiguos y deja el resto al monstruo. Ambos juegan a la vez de izquierda a derecha."},
-    "pt-BR": {"title":"Duelo de garras","description":"Pegue dois golpes vizinhos e deixe o resto para o monstro. Os dois agem ao mesmo tempo, da esquerda para a direita."}
+    "pt-BR": {"title":"Duelo de garras","description":"Pegue dois golpes vizinhos e deixe o resto para o monstro. Os dois agem ao mesmo tempo, da esquerda para a direita."},
+    "vi": {"title": "Gắp mất chiêu kế", "description": "Cầm hai quân kế tiếp và để cho quái vật làm việc còn lại. Cả hai bên đều hành động từ trái sang phải, một nhịp một lúc."},
+    "tr": {"title": "Sonraki hamleyi kap", "description": "İki yakın hareketi al ve gerisini canavar'a bırak. Her iki taraf da soldan sağa, bir anda bir vuruşla hareket eder."},
+    "id": {"title": "Capit Jurus Berikut", "description": "Ambil dua gerakan yang berdekatan dan tinggalkan sisanya untuk monster. Kedua pihak bertindak dari kiri ke kanan, satu pukulan pada satu waktu."},
+    "zh-TW": {"title": "夾走它的下一招", "description": "夾走相鄰兩招，剩下的全歸怪物。雙方從左到右同時出招，算準盾牌該擋哪一拍。"},
+    "ru": {"title": "Перехвати ход", "description": "Возьмите два смежных хода и оставьте остальное монстру. Обе стороны действуют слева направо, один удар в один момент времени."},
+    "it": {"title": "Ruba la prossima mossa", "description": "Prendi due mosse adiacenti e lascia il resto al mostro. Entrambi i lati agiscono da sinistra a destra, un battito alla volta."}
   },
   color: "#fcf1e0"
 },
@@ -11316,7 +14160,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Châteaux à la fronde","description":"Retirez une brique de votre château et lancez-la sur la couronne adverse. Vérifiez d’abord vos appuis !"},
     "de": {"title":"Burgschleuder","description":"Zieh einen Stein aus deiner Burg und wirf ihn gegen die andere Krone. Prüfe vorher die eigenen Stützen."},
     "es": {"title":"Castillos a pedradas","description":"Saca un ladrillo de tu castillo para derribar la corona rival. Comprueba antes tus propios pilares."},
-    "pt-BR": {"title":"Duelo de castelos","description":"Tire um bloco do seu castelo e derrube a coroa rival. Confira seus pilares antes de lançar."}
+    "pt-BR": {"title":"Duelo de castelos","description":"Tire um bloco do seu castelo e derrube a coroa rival. Confira seus pilares antes de lançar."},
+    "vi": {"title": "Phá nhà tôi, ném nhà bạn", "description": "Kéo một viên gạch từ lâu đài của mình và ném nó vào vương miện kia. Kiểm tra các thiết bị trước khi ném."},
+    "tr": {"title": "Sök ve fırlat", "description": "Kendi şatosundan bir tuğla çıkar ve onu diğer taç'a fırlat. Atmadan önce desteklerini kontrol et."},
+    "id": {"title": "Bongkar dan Lempar", "description": "Tarik batu bata dari kastilmu sendiri dan lemparkan ke mahkota yang lain. Periksa dukunganmu sebelum kau melempar."},
+    "zh-TW": {"title": "拆我家，砸你家", "description": "從自己的城堡抽磚投向對面。打落王冠前，先看腳下還剩幾根支柱。"},
+    "ru": {"title": "Разбери и брось", "description": "Вытащить кирпич из своего замка и бросить его в другую корону. Проверьте свои поддержки, прежде чем вы бросите."},
+    "it": {"title": "Smonta e lancia", "description": "Tirare un mattone dal proprio castello e lanciarlo alla corona dell'altro. Controlla i tuoi supporti prima di lanciare."}
   },
   color: "#fdf2df"
 },
@@ -11336,7 +14186,13 @@ window.GAME_LIST.push(
     "fr": {"title":"Une averse au soleil","description":"Guidez une goutte vers les fleurs et l’étang. Soleil et vent la ramènent à son nuage pour un tableau animé."},
     "de": {"title":"Ein Kreislauf im Sonnenregen","description":"Leite einen Tropfen über Blumen zum Teich. Sonne und Wind tragen ihn zur Wolke zurück. Sammle bewegte Regenbogenbilder."},
     "es": {"title":"Un ciclo de sol y lluvia","description":"Lleva una gota a las flores y al estanque. El sol y el viento la devolverán a su nube. Guarda un arcoíris animado."},
-    "pt-BR": {"title":"Um ciclo de sol e chuva","description":"Guie uma gota até as flores e a lagoa. Sol e vento levam a gota de volta à nuvem. Guarde um arco-íris animado."}
+    "pt-BR": {"title":"Um ciclo de sol e chuva","description":"Guie uma gota até as flores e a lagoa. Sol e vento levam a gota de volta à nuvem. Guarde um arco-íris animado."},
+    "vi": {"title": "Ghép cơn mưa nắng", "description": "Đưa giọt mưa qua hoa và ao. Để mặt trời và gió mang nó trở lại đám mây của nó cho một bức tranh cầu vồng sống."},
+    "tr": {"title": "Güneşli yağmur", "description": "Yağmur damlasını çiçek ve göle doğru yönlendir. Güneş ve rüzgar onu bulutlarına geri taşısın. Yaşayan bir gökkuşağı resmi olsun."},
+    "id": {"title": "Puzzle Hujan Panas", "description": "Panduan tetesan hujan melalui bunga dan kolam. Biarkan matahari dan angin membawanya kembali ke awannya untuk gambar pelangi hidup."},
+    "zh-TW": {"title": "拼一場太陽雨", "description": "讓一滴雨澆花、匯入池塘，借陽光和風回到原來的雲裡，留住會動的彩虹畫。"},
+    "ru": {"title": "Грибной дождь", "description": "Руководство капли дождя через цветы и пруд. Пусть солнце и ветер переносят его обратно в облако для живого изображения радужной радуги."},
+    "it": {"title": "Pioggia col sole", "description": "Guida una goccia di pioggia attraverso i fiori e uno stagno. Lascia che il sole e il vento lo portino di nuovo alla sua nuvola per un'immagine arcobaleno vivente."}
   },
   color: "#fdf2df"
 }
@@ -11359,6 +14215,927 @@ window.GAME_LIST.push({
     fr: { title: "Tir en vallée", description: "Estimez la distance et ajustez la hauteur. Tirez avant que la cible atteigne la ligne." },
     de: { title: "Talvisier", description: "Schätze die Entfernung und richte das Visier aus. Schieße, bevor das Ziel die Linie erreicht." },
     es: { title: "Tiro en el valle", description: "Calcula la distancia y ajusta la altura. Dispara antes de que la diana cruce la línea." },
-    "pt-BR": { title: "Tiro no vale", description: "Calcule a distância e ajuste a altura. Atire antes que o alvo cruze a linha." }
+    "pt-BR": { title: "Tiro no vale", description: "Calcule a distância e ajuste a altura. Atire antes que o alvo cruze a linha." },
+    "vi": {"title": "Xạ thủ thung lũng", "description": "Nhiệm vụ lên hay xuống và đánh giá khoảng cách. Thả ra trước khi mục tiêu chạy vượt qua đường."},
+    "tr": {"title": "Vadi nişancısı", "description": "Yukarı ya da aşağı hedef al ve mesafeyi hesapla. Koşan hedef çizgiyi geçmeden bırak."},
+    "id": {"title": "Penembak Lembah", "description": "Arahkan ke atas atau ke bawah dan tentukan jaraknya. Lepaskan sebelum target berjalan melewati garis."},
+    "zh-TW": {"title": "山谷狙擊", "description": "上下滑動，估算距離，在移動靶穿過準線前鬆手。"},
+    "ru": {"title": "Снайпер в долине", "description": "Нацеливайтесь вверх или вниз и оценивайте расстояние. Отпустить, прежде чем бегущая цель пересечет линию."},
+    "it": {"title": "Tiratore nella valle", "description": "Mirare su o giù e giudicare la distanza. Rilasciare prima che il bersaglio in esecuzione attraversi la linea."}
   }
 });
+
+// 噗通507 · 第二十二辑
+window.GAME_LIST.push(
+{
+  title: "把世界调糊一点",
+  description: "点九格中心，草多变岸，水多变河。让两只兔子和两艘小船各自碰面。",
+  path: "./games/fog-lens/index.html",
+  compositeScore: 93.8,
+  category: "解谜",
+  genres: ["连线铺路","数字逻辑"],
+  cover: "./games/fog-lens/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","478"],
+  locales: {
+    "en": {"title":"Blur the World","description":"Grass or water takes over nine squares. Reunite the rabbits and the boats."},
+    "ja": {"title":"世界をぼかそう","description":"9マスの多数派で陸と川を作り、ウサギ同士、船同士をつなごう。"},
+    "ko": {"title":"세상을 흐리게","description":"아홉 칸의 다수로 풀밭과 강을 만들고 토끼와 배를 만나게 해요."},
+    "fr": {"title":"Un monde flou","description":"L’herbe ou l’eau gagne les neuf cases. Relie les lapins et les bateaux."},
+    "de": {"title":"Die Fleckenlupe","description":"Gras oder Wasser gewinnt neun Felder. Verbinde die Hasen und die Boote."},
+    "es": {"title":"Desenfoca el mundo","description":"Hierba o agua gana las nueve casillas. Une los conejos y los barcos."},
+    "pt-BR": {"title":"Desfoque o mundo","description":"Grama ou água domina nove casas. Una os coelhos e os barcos."},
+    "vi": {"title": "Làm mờ thế giới", "description": "Cỏ hoặc nước chiếm 9 ô. Đưa thỏ và thuyền lại với nhau."},
+    "tr": {"title": "Dünyayı bulanıklaştır", "description": "Çim veya su dokuz kareyi kaplar. Tavşanları ve tekneleri bir araya getir."},
+    "id": {"title": "Kaburkan Dunia", "description": "Jagung atau air mengambil sembilan kotak. Reunikan kelinci dan perahu."},
+    "zh-TW": {"title": "把世界調糊一點", "description": "點九格中心，草多變岸，水多變河。讓兩隻兔子和兩艘小船各自碰面。"},
+    "ru": {"title": "Мир не в фокусе", "description": "Трава или вода занимает девять квадратов. Воссоедините кроликов и лодки."},
+    "it": {"title": "Mondo sfocato", "description": "Erba o acqua occupa nove quadrati. Riunisci i conigli e le barche."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "方向键也能卖",
+  description: "每过一间玩具屋，卖掉一个按键换本领。没了右键，就靠挥剑突进。",
+  path: "./games/key-bazaar/index.html",
+  compositeScore: 93.0,
+  category: "动作",
+  genres: ["跳跃闪避","冒险探索"],
+  cover: "./games/key-bazaar/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","479"],
+  locales: {
+    "en": {"title":"Keys for Sale","description":"Trade a control for a skill at each toy shop. Lose Right and dash with your sword."},
+    "ja": {"title":"方向キー売ります","description":"おもちゃの部屋で操作キーを売って技を覚えよう。右キーの代わりに剣で突進！"},
+    "ko": {"title":"방향키 팝니다","description":"장난감 방에서 키를 팔아 기술을 얻어요. 오른쪽 키 대신 검으로 돌진해요."},
+    "fr": {"title":"Touches à vendre","description":"Échange une touche contre un talent. Sans flèche droite, fonce à l’épée."},
+    "de": {"title":"Tasten zu verkaufen","description":"Tausche eine Taste gegen einen Trick. Ohne Rechtstaste geht’s per Schwert voran."},
+    "es": {"title":"Teclas en venta","description":"Cambia una tecla por una habilidad. Sin tecla derecha, avanza con la espada."},
+    "pt-BR": {"title":"Teclas à venda","description":"Troque uma tecla por uma habilidade. Sem a seta direita, avance com a espada."},
+    "vi": {"title": "Bán cả phím mũi tên", "description": "Đổi một cái điều khiển cho một kỹ năng ở mỗi cửa hàng đồ chơi. Bỏ tay phải ra và đẩy kiếm của anh."},
+    "tr": {"title": "Yön tuşları satılık", "description": "Her oyuncak mağazasında bir kontrolü bir beceri ile değiştir. Sağ tarafı kaybet ve kılıcını at."},
+    "id": {"title": "Jual Tombol Arah", "description": "Mengganti kontrol untuk keterampilan di setiap toko mainan. Kehilangan kanan dan dash dengan pedang Anda."},
+    "zh-TW": {"title": "方向鍵也能賣", "description": "每過一間玩具屋，賣掉一個按鍵換本領。沒了右鍵，就靠揮劍突進。"},
+    "ru": {"title": "Стрелки на продажу", "description": "Обменяйте контроль на умение в каждом магазине игрушек. Потеряйте право и взмахните мечом."},
+    "it": {"title": "Frecce in vendita", "description": "Scambia un controllo per un'abilità in ogni negozio di giocattoli. Perdere a destra e lanciare con la spada."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "三只钟都不准",
+  description: "拖动三条胶片，用闪光、飞帽和车门校准三只钟，找出谁换走了包裹。",
+  path: "./games/clock-clips/index.html",
+  compositeScore: 93.8,
+  category: "解谜",
+  genres: ["侦探推理","数字逻辑"],
+  cover: "./games/clock-clips/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","480"],
+  locales: {
+    "en": {"title":"Three Crooked Clocks","description":"Slide three filmstrips. Match the flash, flying hat and train doors to catch the parcel thief."},
+    "ja": {"title":"ずれた三つの時計","description":"3本のフィルムを動かし、光と帽子とドアで時刻を合わせて、荷物をすり替えた子を探そう。"},
+    "ko": {"title":"어긋난 시계 셋","description":"필름 세 줄을 끌어 섬광과 모자, 문이 맞는 시각을 찾고 누가 소포를 바꿨는지 알아내요."},
+    "fr": {"title":"Trois horloges décalées","description":"Aligne le flash, le chapeau et les portes sur trois films pour retrouver qui a échangé le colis."},
+    "de": {"title":"Drei verstellte Uhren","description":"Gleiche Blitz, Hut und Türen auf drei Filmstreifen ab. Wer hat das Paket vertauscht?"},
+    "es": {"title":"Tres relojes desajustados","description":"Alinea el destello, el sombrero y las puertas en tres películas. ¿Quién cambió el paquete?"},
+    "pt-BR": {"title":"Três relógios atrasados","description":"Alinhe o clarão, o chapéu e as portas em três filmes. Quem trocou a encomenda?"},
+    "vi": {"title": "Ba đồng hồ đều sai", "description": "Đưa ba cuộn phim. Đặt chớp, mũ bay và cửa tàu để bắt kẻ trộm hàng."},
+    "tr": {"title": "Üç yanlış saat", "description": "Üç film çek. Paket hırsızını yakalamak için flash, uçan şapka ve tren kapılarını eşleştir."},
+    "id": {"title": "Tiga Jam Keliru", "description": "Slide tiga film strip. Match flash, topi terbang dan pintu kereta untuk menangkap pencuri paket."},
+    "zh-TW": {"title": "三隻鍾都不準", "description": "拖曳三條膠片，用閃光、飛帽和車門校準三隻鍾，找出誰換走了包裹。"},
+    "ru": {"title": "Трое неверных часов", "description": "Скользите три ленты. Соответствие вспышки, летающая шляпа и двери поезда, чтобы поймать вора пакета."},
+    "it": {"title": "Tre orologi sbagliati", "description": "Fai scorrere tre strisce di pellicola. Abbina il flash, il cappello volante e le porte del treno per catturare il ladro di pacchi."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "这张牌有个洞",
+  description: "剪开招式牌，让底牌补位。保留空格给下一击蓄力，还是挖洞换弓挡住远敌？",
+  path: "./games/window-deck/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["卡牌构筑","回合战术"],
+  cover: "./games/window-deck/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","481"],
+  locales: {
+    "en": {"title":"Cutout Cards","description":"Cut windows to reveal moves underneath. Keep a blank to charge your next hit or make room for a bow?"},
+    "ja": {"title":"穴あきカード","description":"技のカードを切って下の技を使おう。空白で力をためる？ 弓に替える？"},
+    "ko": {"title":"구멍 난 카드","description":"카드에 창을 내면 아래 기술이 나와요. 빈칸으로 힘을 모을까요, 활로 바꿀까요?"},
+    "fr": {"title":"Cartes à découper","description":"Découpe une fenêtre pour révéler un coup. Garde une case vide pour charger ou découvre un arc."},
+    "de": {"title":"Karten mit Durchblick","description":"Schneide Fenster für neue Züge. Lässt du ein Feld zum Aufladen frei oder legst du den Bogen frei?"},
+    "es": {"title":"Cartas con ventana","description":"Recorta para revelar ataques. ¿Guardas un hueco para cargar o descubres un arco?"},
+    "pt-BR": {"title":"Cartas com janelas","description":"Recorte para revelar golpes. Guarde um espaço para carregar ou abra uma janela para o arco."},
+    "vi": {"title": "Lá bài có lỗ", "description": "Cắt cửa sổ để lộ ra những chuyển động bên dưới. Giữ một khoảng trống để bắn tiếp hay để có chỗ cho một cú?"},
+    "tr": {"title": "Delikli kart", "description": "Pencereleri kesip altındaki hareketleri ortaya çıkar. Bir sonraki vuruşun için boş bir yer mi bırakacaksın yoksa bir yay için mi?"},
+    "id": {"title": "Kartu Berlubang", "description": "Potong jendela untuk mengungkapkan gerakan di bawah. Simpan kosong untuk membayar pukulan berikutnya atau membuat ruang untuk busur?"},
+    "zh-TW": {"title": "這張牌有個洞", "description": "剪開招式牌，讓底牌補位。保留空格給下一擊蓄力，還是挖洞換弓擋住遠敵？"},
+    "ru": {"title": "Карта с дыркой", "description": "Вырезать окна, чтобы показать движения под. Сохранить пустый для зарядки следующего удара или сделать место для лука?"},
+    "it": {"title": "Carta bucata", "description": "Tagliare le finestre per rivelare le mosse sotto. Mantenere uno spazio vuoto per caricare il tuo prossimo colpo o fare spazio per un arco?"}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "给炮弹打个结",
+  description: "一笔划过两颗飞弹，借木桩甩动绳子，绕过木盾敲锣。",
+  path: "./games/comet-knot/index.html",
+  compositeScore: 93.0,
+  category: "动作",
+  genres: ["物理机关","瞄准弹射"],
+  cover: "./games/comet-knot/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","482"],
+  locales: {
+    "en": {"title":"Knot the Comets","description":"Swipe across two shots to tie them. Swing one around a post to ring the guarded gong."},
+    "ja": {"title":"砲弾を結んで","description":"弾を２つなぞって結び、杭にかけて盾の裏のどらを鳴らそう。"},
+    "ko": {"title":"포탄 매듭","description":"포탄 두 발을 그어 묶고 말뚝에 걸어 방패 뒤의 징을 쳐요."},
+    "fr": {"title":"Boulets liés","description":"Relie deux boulets d’un trait et fais-les pivoter autour du pieu pour sonner le gong."},
+    "de": {"title":"Kanonenknoten","description":"Verbinde zwei Kugeln mit einem Strich. Schwing sie am Pfosten zum Gong hinter dem Schild."},
+    "es": {"title":"Balas con nudo","description":"Une dos balas de un trazo. Gira alrededor del poste para golpear el gong tras el escudo."},
+    "pt-BR": {"title":"Balas em nó","description":"Una duas balas com um traço. Gire em torno do poste para bater no gongo atrás do escudo."},
+    "vi": {"title": "Thắt nút đạn pháo", "description": "Nhấn vào hai bức ảnh để kết hợp chúng. Đẩy một cái quanh một cái cột để rung chuông bảo vệ."},
+    "tr": {"title": "Gülleye düğüm at", "description": "İki atış arasında kaydırarak onları bağlayın. Bir tanesini bir direk etrafında savur ve korunan gongu çal."},
+    "id": {"title": "Ikat Peluru Meriam", "description": "Seret dua foto untuk menghubungkan mereka. Berputar satu di sekitar pos untuk berdering gong yang dijaga."},
+    "zh-TW": {"title": "給炮彈打個結", "description": "一筆劃過兩顆飛彈，借木樁甩動繩子，繞過木盾敲鑼。"},
+    "ru": {"title": "Узел для ядра", "description": "Перетащить через два выстрела, чтобы связать их. Поворачивайте один вокруг столба, чтобы позвонить в охраняемый гон."},
+    "it": {"title": "Nodo al proiettile", "description": "Scorri tra due colpi per legarli. Fatelo oscillare intorno a un palo per suonare il gong custodito."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "狐狸还没选好藏哪儿",
+  description: "先回答狐狸每晚在圈内还是圈外，最后才选逃跑路线。天亮前还能留下几个可能的终点？",
+  path: "./games/fox-alibi/index.html",
+  compositeScore: 95.0,
+  category: "解谜",
+  genres: ["侦探推理","数字逻辑"],
+  cover: "./games/fox-alibi/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","483"],
+  locales: {
+    "en": {"title":"Fox of Many Alibis","description":"Answer inside or out each night. Pick the fox’s route last. How many endings still fit?"},
+    "ja": {"title":"キツネの隠れ場所","description":"毎晩中か外かを答え、最後に道を選ぼう。行き先はいくつ残る？"},
+    "ko": {"title":"여우의 숨바꼭질","description":"밤마다 안팎을 답한 뒤 여우의 길을 골라요. 도착점은 몇 개 남을까요?"},
+    "fr": {"title":"Alibis de renard","description":"Dedans ou dehors chaque nuit ? Choisis ensuite la piste qui garde le plus de fins possibles."},
+    "de": {"title":"Fuchs mit Alibi","description":"Jede Nacht drin oder draußen? Lege den Fuchsweg erst am Ende fest. Wie viele Ziele bleiben?"},
+    "es": {"title":"Coartadas de zorro","description":"¿Dentro o fuera cada noche? Elige al final la ruta del zorro. ¿Cuántas metas quedan?"},
+    "pt-BR": {"title":"Álibis da raposa","description":"Dentro ou fora a cada noite? Escolha a rota no fim. Quantos destinos restam?"},
+    "vi": {"title": "Cáo trốn ở đâu?", "description": "Trả lời bên trong hay bên ngoài mỗi đêm. Chọn đường của con cáo cuối cùng. Bao nhiêu kết thúc vẫn còn phù hợp?"},
+    "tr": {"title": "Tilki nereye saklansın?", "description": "Her gece içeride ya da dışarıda cevap ver. Tilki'nin yolunu son seç. Kaç tane sonun daha uygun?"},
+    "id": {"title": "Rubah Bersembunyi di Mana?", "description": "Jawab di dalam atau di luar setiap malam. Pilih rute rubah terakhir. Berapa banyak akhiran yang masih cocok?"},
+    "zh-TW": {"title": "狐狸還沒選好藏哪兒", "description": "先回答狐狸每晚在圈內還是圈外，最後才選逃跑路線。天亮前還能留下幾個可能的終點？"},
+    "ru": {"title": "Куда спрятаться лисе?", "description": "Ответь внутри или снаружи каждую ночь. Выберите маршрут лисички в последний раз. Сколько концовок еще вписывается?"},
+    "it": {"title": "Dove si nasconde la volpe?", "description": "Rispondi dentro o fuori ogni sera. Scegli la rotta della volpe per ultimo. Quanti finali ci sono ancora?"}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "恐龙的脚步是西瓜",
+  description: "拍西瓜、抖湿布，把脚步和水花拖到无声电影里，放映你的拟音版。",
+  path: "./games/melon-foley/index.html",
+  compositeScore: 93.0,
+  category: "休闲",
+  genres: ["手工创作","解压"],
+  cover: "./games/melon-foley/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","484"],
+  locales: {
+    "en": {"title":"Watermelon Footsteps","description":"Thump a melon and shake a wet cloth. Drag footsteps and splashes into a silent film and play your own cut."},
+    "ja": {"title":"恐竜の足音はスイカ","description":"スイカを叩いて濡れ布を振ろう。足音と水しぶきを無声映画に重ねて上映！"},
+    "ko": {"title":"공룡의 발소리는 수박","description":"수박을 치고 젖은 천을 흔들어 무성 영화에 발걸음과 물소리를 넣어요."},
+    "fr": {"title":"Les pas du dinosaure","description":"Tapez sur une pastèque et secouez un chiffon mouillé pour bruiter les pas et les éclaboussures du film muet."},
+    "de": {"title":"Dino mit Melonenschritten","description":"Klopfe auf eine Melone und schüttle ein nasses Tuch. Vertone den Stummfilm mit Schritten und Spritzern."},
+    "es": {"title":"Pisadas de sandía","description":"Golpea una sandía y agita un paño húmedo. Pon pasos y salpicaduras en la película muda."},
+    "pt-BR": {"title":"Passos de melancia","description":"Bata na melancia e sacuda o pano molhado. Dê passos e respingos ao filme mudo."},
+    "vi": {"title": "Dưa hấu bước khủng long", "description": "Đập một quả dứa và lắc một tấm vải ướt. Kéo dấu chân và nước chảy vào một bộ phim câm và chơi đoạn của chính mình."},
+    "tr": {"title": "Karpuz adımları", "description": "Karpuzu yere vur ve ıslak bir bezi salla. Sessiz bir filmde adım ve sıçramaları çek ve kendi kesimini oynat."},
+    "id": {"title": "Langkah Semangka", "description": "Tampar melon dan goncangkan kain basah. Seret langkah kaki dan splashes ke film bisu dan bermain cut Anda sendiri."},
+    "zh-TW": {"title": "恐龍的腳步是西瓜", "description": "拍西瓜、抖溼布，把腳步和水花拖到無聲電影裡，放映你的擬音版。"},
+    "ru": {"title": "Арбузные шаги", "description": "Потрясите дыню и встряхните мокрый платок. Перетащите шаги и брызги в немое кино и играть свой собственный разрез."},
+    "it": {"title": "Passi d’anguria", "description": "Colpisci un melone e scuoti un panno umido. Trascina i passi e gli schizzi in un film muto e riproduci il tuo taglio."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "你开价，我选边",
+  description: "你开价，对手选买还是卖。留够装车费，看看最后谁的现金与货款更多。",
+  path: "./games/gear-bid/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["回合战术","双人同屏"],
+  cover: "./games/gear-bid/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","485"],
+  locales: {
+    "en": {"title":"Name Your Price","description":"Quote a price. Your rival buys or sells. Save assembly money and earn more in all."},
+    "ja": {"title":"言い値で勝負","description":"値段を決め、相手が売買を選ぶ。組立代を残して総額で勝とう。"},
+    "ko": {"title":"가격은 네가 선택은 내가","description":"가격을 정하면 상대가 사고팔아요. 조립비를 남기고 총액으로 이겨요."},
+    "fr": {"title":"À toi de fixer le prix","description":"Fixe le prix, ton rival achète ou vend. Garde les frais de montage et gagne au total."},
+    "de": {"title":"Nenn deinen Preis","description":"Bestimme einen Preis. Der Rivale kauft oder verkauft. Halte Geld für den Bau zurück."},
+    "es": {"title":"Tú pones el precio","description":"Fija el precio. Tu rival compra o vende. Reserva dinero para el montaje y gana en total."},
+    "pt-BR": {"title":"Você dá o preço","description":"Dê o preço. O rival compra ou vende. Guarde dinheiro para montar e ganhe no total."},
+    "vi": {"title": "Bạn ra giá, tôi chọn phe", "description": "Đưa ra giá. Kẻ thù của anh mua hay bán. Tiết kiệm tiền lắp ráp và kiếm được nhiều tiền hơn."},
+    "tr": {"title": "Fiyat senden, taraf benden", "description": "Fiyatı söyle. Rakipiniz satın alır ya da satar. Toplama parasını tasarruf et ve toplamda daha fazla kazan."},
+    "id": {"title": "Kau Menawar, Aku Memilih", "description": "Ubah harga. Saingannya membeli atau menjual. Simpan uang perkumpulan dan mendapatkan lebih banyak di semua."},
+    "zh-TW": {"title": "你開價，我選邊", "description": "你開價，對手選買還是賣。留夠裝車費，看看最後誰的現金與貨款更多。"},
+    "ru": {"title": "Твоя цена, мой выбор", "description": "Цена. Ваш соперник покупает или продает. Сохраните деньги сборки и заработайте больше в общем."},
+    "it": {"title": "Tu fai il prezzo, io scelgo", "description": "Citare un prezzo. Il tuo rivale compra o vende. Risparmia denaro per l'assemblaggio e guadagna di più in tutto."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "背包里有座地下城",
+  description: "用剑和盾铺一条寻宝路。药瓶桥只能过一次，别把回家的路喝掉了。",
+  path: "./games/pocket-vault/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["连线铺路","冒险探索"],
+  cover: "./games/pocket-vault/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","486"],
+  locales: {
+    "en": {"title":"Dungeon in a Backpack","description":"Make a path of swords and shields. A potion bridge lasts one crossing. Leave a way home with the treasure."},
+    "ja": {"title":"リュックの中の迷宮","description":"剣と盾を並べて宝を取ろう。薬の橋は一度だけ。帰り道を残してね。"},
+    "ko": {"title":"배낭 속 던전","description":"검과 방패로 보물길을 놓아요. 물약 다리는 한 번뿐이니 돌아올 길도 남겨요."},
+    "fr": {"title":"Donjon de poche","description":"Fais un chemin d’épées et de boucliers. La potion ne sert de pont qu’une fois. Prévois le retour."},
+    "de": {"title":"Das Rucksackverlies","description":"Baue einen Weg aus Schwertern und Schilden. Der Trank trägt nur einmal. Plane auch den Rückweg."},
+    "es": {"title":"Mazmorra de mochila","description":"Traza un camino con espadas y escudos. La poción solo sirve de puente una vez. Prevé la vuelta."},
+    "pt-BR": {"title":"Masmorra na mochila","description":"Monte um caminho com espadas e escudos. A ponte de poção só dura uma travessia. Planeje a volta."},
+    "vi": {"title": "Hầm ngục trong ba lô", "description": "Để một con đường bằng kiếm và khiên, một cây cầu thuốc bổ chỉ có một lối đi. Để lại một con đường về nhà với kho báu."},
+    "tr": {"title": "Çantadaki zindan", "description": "Kılıçlar ve kalkanlarla bir yol yap. Hazine ile eve bir yol bırak."},
+    "id": {"title": "Penjara di Ransel", "description": "Buat jalan dari pedang dan perisai jembatan ramuan bertahan satu perlintasan. Tinggalkan jalan pulang dengan harta."},
+    "zh-TW": {"title": "揹包裡有座地下城", "description": "用劍和盾鋪一條尋寶路。藥瓶橋只能過一次，別把回家的路喝掉了。"},
+    "ru": {"title": "Подземелье в рюкзаке", "description": "Создайте путь из мечей и щитов. Мост из зелья длится один переход. Оставить дорогу домой с сокровищами."},
+    "it": {"title": "Sotterraneo nello zaino", "description": "Crea un percorso di spade e scudi. Un ponte di pozioni dura un attraversamento. Lasciare un modo di casa con il tesoro."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "羊群里有个我",
+  description: "混在羊群里摘铃铛。学着大家低头、转身、奔跑，别让牧羊犬认出来。",
+  path: "./games/wool-disguise/index.html",
+  compositeScore: 94.3,
+  category: "动作",
+  genres: ["反应挑战"],
+  cover: "./games/wool-disguise/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","487"],
+  locales: {
+    "en": {"title":"One of the Flock","description":"Snatch bells among the sheep. Copy the flock’s grazing and running to fool the sheepdog."},
+    "ja": {"title":"ひつじにまぎれて","description":"群れにまぎれて鈴を集めよう。仲間に合わせて食べたり走ったりして牧羊犬をだまそう。"},
+    "ko": {"title":"양 떼 속의 나","description":"양 떼에 숨어 방울을 모아요. 풀을 뜯거나 달리는 모습을 따라 해서 목양견을 속이세요."},
+    "fr": {"title":"Parmi les moutons","description":"Ramasse les cloches en imitant les moutons. Broute et cours comme eux pour duper le chien."},
+    "de": {"title":"Mitten in der Herde","description":"Sammle Glocken in der Herde. Grase und renne wie die anderen, um den Hund zu täuschen."},
+    "es": {"title":"Una más del rebaño","description":"Recoge campanas entre las ovejas. Imita al rebaño para despistar al perro."},
+    "pt-BR": {"title":"No meio do rebanho","description":"Pegue sinos entre as ovelhas. Imite o rebanho para enganar o cão."},
+    "vi": {"title": "Tôi giữa đàn cừu", "description": "Cướp chuông giữa cừu. Lấy mẫu đàn bò chăn thả và chạy để lừa chó chăn cừu."},
+    "tr": {"title": "Sürüdeki ben", "description": "Koyunlar arasından çanları çal. Çoban köpeğini kandırmak için sürülerin otlamasını ve koşmasını kopyala."},
+    "id": {"title": "Aku di Kawanan Domba", "description": "Merampas lonceng di antara domba. Meniru kawanan yang berburu dan berlari untuk menipu anjing gembala."},
+    "zh-TW": {"title": "羊群裡有個我", "description": "混在羊群裡摘鈴鐺。學著大家低頭、轉身、奔跑，別讓牧羊犬認出來。"},
+    "ru": {"title": "Я среди овец", "description": "Похитите колокола среди овец. Копировать стадо пастбища и бегает, чтобы обмануть пастуха."},
+    "it": {"title": "Io nel gregge", "description": "Snatch campane tra le pecore. Copia il gregge che pascola e corre per ingannare il cane da pastore."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "药水别摇匀",
+  description: "倒出顶层，抽走底层，或把两层摇成一招。先浇水再放雷，让闪电沿水洼跳过去。",
+  path: "./games/layer-spells/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["回合战术"],
+  cover: "./games/layer-spells/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","488"],
+  locales: {
+    "en": {"title":"Don’t Shake It","description":"Pour, siphon or mix layers. Soak the row to chain lightning."},
+    "ja": {"title":"振らないで","description":"上から注ぐ、底から吸う、2層混ぜる。水たまりで雷をつなごう。"},
+    "ko": {"title":"흔들지 마세요","description":"윗층을 붓고 바닥을 뽑거나 섞어요. 물 위로 번개가 퍼져요."},
+    "fr": {"title":"Ne pas secouer","description":"Verse, aspire ou mélange. Mouille la rangée pour conduire la foudre."},
+    "de": {"title":"Nicht schütteln","description":"Gießen, absaugen oder mischen. Wasser leitet den Blitz weiter."},
+    "es": {"title":"No la agites","description":"Vierte, extrae o mezcla capas. Moja el suelo para encadenar rayos."},
+    "pt-BR": {"title":"Não agite","description":"Despeje, aspire ou misture. Molhe o chão para conduzir o raio."},
+    "vi": {"title": "Đừng lắc đều thuốc", "description": "Đổ, siphon hoặc trộn các lớp. Để cho hàng rào bị sấm sét."},
+    "tr": {"title": "İksiri karıştırma", "description": "Dökün, sifon veya katmanları karıştırın. Sırayı zincirleme bir şekilde ısıtın."},
+    "id": {"title": "Jangan Campur Ramuan", "description": "Tuangkan, siphon atau campuran lapisan. Melembapkan baris untuk petir rantai."},
+    "zh-TW": {"title": "藥水別搖勻", "description": "倒出頂層，抽走底層，或把兩層搖成一招。先澆水再放雷，讓閃電沿水窪跳過去。"},
+    "ru": {"title": "Не смешивай зелье", "description": "Залейте, сифоном или смешайте слои. Замочите ряд, чтобы цепь молнии."},
+    "it": {"title": "Non mescolare la pozione", "description": "Versare, sifonare o mescolare gli strati. Immergere la fila a catena fulmini."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "教外星人认雨伞",
+  description: "小外星人把红蘑菇当成了伞。挑几张正反例，看看它能不能认出陌生街区的伞。",
+  path: "./games/umbrella-class/index.html",
+  compositeScore: 94.3,
+  category: "益智",
+  genres: ["侦探推理","数字逻辑"],
+  cover: "./games/umbrella-class/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","489"],
+  locales: {
+    "en": {"title":"Umbrella Lessons","description":"A little alien bought a red mushroom. Pick examples and counterexamples so it can find an umbrella in a new town."},
+    "ja": {"title":"宇宙人の傘教室","description":"赤いキノコを傘だと思った宇宙人に、正例と反例を見せて傘を教えよう。"},
+    "ko": {"title":"외계인의 우산 수업","description":"빨간 버섯을 사 온 외계인에게 맞는 예와 틀린 예를 보여 우산을 가르쳐요."},
+    "fr": {"title":"Leçon de parapluies","description":"Il a acheté un champignon rouge. Choisis des exemples et des contre-exemples pour lui apprendre à reconnaître un parapluie."},
+    "de": {"title":"Schirmkunde fürs All","description":"Das kleine Alien hat einen roten Pilz gekauft. Zeige ihm mit Beispielen und Gegenbeispielen, wie man einen Schirm erkennt."},
+    "es": {"title":"Lección de paraguas","description":"El extraterrestre compró una seta roja. Enséñale a reconocer un paraguas con ejemplos y contraejemplos."},
+    "pt-BR": {"title":"Aula de guarda-chuvas","description":"O alienígena comprou um cogumelo vermelho. Ensine a reconhecer um guarda-chuva com exemplos e contraexemplos."},
+    "vi": {"title": "Dạy người ngoài hành tinh", "description": "Một con người ngoài hành tinh nhỏ bé mua một con nấm đỏ. Chọn ví dụ và phản ví dụ để nó có thể tìm thấy một cái dù trong một thị trấn mới."},
+    "tr": {"title": "Uzaylıya şemsiye dersi", "description": "Küçük bir uzaylı kırmızı bir mantar aldı. Örnekler ve karşı örnekler seç, böylece yeni bir şehirde şemsiye bulabilsin."},
+    "id": {"title": "Alien Belajar Payung", "description": "Seorang alien kecil membeli jamur merah. Pilih contoh dan contoh-contoh lain sehingga bisa menemukan payung di kota baru."},
+    "zh-TW": {"title": "教外星人認雨傘", "description": "小外星人把紅蘑菇當成了傘。挑幾張正反例，看看它能不能認出陌生街區的傘。"},
+    "ru": {"title": "Зонт для пришельца", "description": "Маленький инопланетянин купил красный гриб. Выберите примеры и контрпримеры, чтобы он мог найти зонтик в новом городе."},
+    "it": {"title": "Ombrelli per alieni", "description": "Un piccolo alieno ha comprato un fungo rosso. Scegli esempi e controesempi in modo che possa trovare un ombrello in una nuova città."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "七拍撞八拍",
+  description: "七拍走挡打，对手八拍落锤。每圈换一次位置，抢先打中还能推迟下一锤。",
+  path: "./games/seven-eight/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["回合战术","数字逻辑"],
+  cover: "./games/seven-eight/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","490"],
+  locales: {
+    "en": {"title":"Seven Meets Eight","description":"Your seven beats meet an eight-beat hammer. Swap once per loop or strike early to delay the blow."},
+    "ja": {"title":"7拍と8拍","description":"7拍の技で8拍のハンマーに挑もう。毎周1回入れ替え、先に打てばハンマーが遅れる。"},
+    "ko": {"title":"일곱 박자와 여덟 박자","description":"일곱 박자로 여덟 박자 망치에 맞서요. 한 바퀴에 한 번 바꾸고 먼저 치면 망치가 늦어져요."},
+    "fr": {"title":"Sept contre huit","description":"Sept temps contre un marteau à huit temps. Permute une fois par tour ou frappe en avance pour le retarder."},
+    "de": {"title":"Sieben gegen acht","description":"Sieben Schläge gegen den Achtertakt. Tausche einmal pro Runde oder verzögere den Hammer mit einem frühen Treffer."},
+    "es": {"title":"Siete contra ocho","description":"Siete tiempos contra un martillo de ocho. Cambia una vez por vuelta o golpea antes para retrasarlo."},
+    "pt-BR": {"title":"Sete contra oito","description":"Sete tempos contra um martelo de oito. Troque uma vez por volta ou ataque antes para atrasá-lo."},
+    "vi": {"title": "Bảy nhịp gặp tám", "description": "Bảy nhịp của anh gặp một cái búa tám nhịp. Thay đổi một lần trong vòng hoặc tấn công sớm để trì hoãn đòn đánh."},
+    "tr": {"title": "Yediye karşı sekiz", "description": "Yedi vuruşun sekiz vuruşlu bir çekiçle karşılaşıyor. Her döngüde bir kez değişim ya da darbeyi geciktirmek için erken vurun."},
+    "id": {"title": "Tujuh Lawan Delapan", "description": "Tujuh detakmu bertemu dengan delapan detak palu. Swap sekali per loop atau serangan awal untuk menunda pukulan."},
+    "zh-TW": {"title": "七拍撞八拍", "description": "七拍走擋打，對手八拍落錘。每圈換一次位置，搶先打中還能推遲下一錘。"},
+    "ru": {"title": "Семь против восьми", "description": "Ваши семь ударов встретят восьми ударный молоток. Обмен один раз в петле или удар раньше, чтобы отложить удар."},
+    "it": {"title": "Sette contro otto", "description": "I tuoi sette battiti incontrano un martello a otto battiti. Scambia una volta per ciclo o colpisci presto per ritardare il colpo."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "后坐力存钱罐",
+  description: "每发软木塞都能打靶，还能存一股反冲。合并三发以内的力气，弹上高台。",
+  path: "./games/recoil-jar/index.html",
+  compositeScore: 95.0,
+  category: "动作",
+  genres: ["瞄准弹射","物理机关"],
+  cover: "./games/recoil-jar/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","491"],
+  locales: {
+    "en": {"title":"Recoil Bank","description":"Fire corks at targets and bank the recoil. Combine up to three kicks to hop onto the ledge."},
+    "ja": {"title":"反動貯金箱","description":"コルクで的を撃って反動を貯金。３発までの力をまとめて高台へ飛び乗ろう。"},
+    "ko": {"title":"반동 저금통","description":"코르크로 과녁을 맞히고 반동을 모아요. 최대 세 발의 힘으로 뛰어올라요."},
+    "fr": {"title":"Tirelire à recul","description":"Tire des bouchons sur les cibles et cumule le recul de trois tirs pour bondir sur la plateforme."},
+    "de": {"title":"Rückstoßspardose","description":"Schieß mit Korken auf Ziele und sammle den Rückstoß von bis zu drei Schüssen zum Sprung."},
+    "es": {"title":"Hucha de retroceso","description":"Dispara corchos y acumula el retroceso de hasta tres tiros para saltar a la plataforma."},
+    "pt-BR": {"title":"Cofre de recuo","description":"Acerte os alvos com rolhas e junte o recuo de até três tiros para pular até a plataforma."},
+    "vi": {"title": "Heo đất giật lùi", "description": "Bắn các miếng đệm vào mục tiêu và ngăn chặn sự phản xạ. Cùng nhau đập 3 cái để nhảy lên cái bậc."},
+    "tr": {"title": "Geri tepme kumbarası", "description": "Hedeflere ateş et ve geri tepmeyi engelle. Üç tekme ile bir araya gelerek, çizgiye zıpla."},
+    "id": {"title": "Celengan Sentakan", "description": "Tembak target dan bank rebound. Kombinasikan hingga tiga tendangan untuk melompat ke atas lengkungan."},
+    "zh-TW": {"title": "後坐力存錢罐", "description": "每發軟木塞都能打靶，還能存一股反衝。合併三發以內的力氣，彈上高臺。"},
+    "ru": {"title": "Копилка отдачи", "description": "Огонь пробки на цели и банк отскока. Объединить до трех ударов, чтобы прыгать на полотнах."},
+    "it": {"title": "Salvadanaio a rinculo", "description": "Tappi di fuoco a bersagli e banca il rinculo. Combina fino a tre calci per saltare sul ripiano."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "偷走脚步声",
+  description: "瓶子只能装一声。把脚步声放到院角引开看守，再用空瓶吞掉门响。",
+  path: "./games/hush-bottle/index.html",
+  compositeScore: 93.0,
+  category: "解谜",
+  genres: ["冒险探索","回合战术"],
+  cover: "./games/hush-bottle/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","492"],
+  locales: {
+    "en": {"title":"A Bottle of Footsteps","description":"Your bottle holds one sound. Plant footsteps in a corner to lure guards away, then bottle the creaking door."},
+    "ja": {"title":"足音どろぼう","description":"瓶に入る音は１つ。足音を隅で放って見張りを誘い、空き瓶で扉の音を盗もう。"},
+    "ko": {"title":"발소리 도둑","description":"병에는 소리 하나만 들어가요. 구석에 발소리를 풀어 경비를 유인하고 빈 병에 문소리를 담아요."},
+    "fr": {"title":"Voleur de pas","description":"Un seul son par flacon. Attire les gardes avec des pas, puis capture le grincement de la porte."},
+    "de": {"title":"Gestohlene Schritte","description":"Ein Ton pro Flasche. Locke die Wachen mit Schritten weg und fange dann das Türknarren ein."},
+    "es": {"title":"Ladrón de pasos","description":"Solo cabe un sonido. Atrae a los guardias con pasos y captura el chirrido de la puerta."},
+    "pt-BR": {"title":"Ladrão de passos","description":"O frasco guarda um som. Atraia os guardas com passos e capture o rangido da porta."},
+    "vi": {"title": "Đánh cắp tiếng bước chân", "description": "Nước uống của anh chứa một âm thanh. Đưa dấu chân vào góc để lôi kéo lính gác ra, rồi đóng cửa lại."},
+    "tr": {"title": "Ayak sesini çal", "description": "Şişede bir ses var. Muhafızlar uzaklaştırmak için köşede ayak izi bırak, sonra da çığlık atan kapıyı şişele."},
+    "id": {"title": "Curi Suara Langkah", "description": "Botolmu berisi satu suara. Tanamkan jejak kaki di sudut untuk menarik penjaga, lalu tutup pintu yang berbunyi."},
+    "zh-TW": {"title": "偷走腳步聲", "description": "瓶子只能裝一聲。把腳步聲放到院角引開看守，再用空瓶吞掉門響。"},
+    "ru": {"title": "Укради звук шагов", "description": "В твоей бутылке один звук. Поставьте следы в углу, чтобы отвлечь охранников, а затем закройте скрежет двери."},
+    "it": {"title": "Ruba il rumore dei passi", "description": "La tua bottiglia contiene un suono. Pianta dei passi in un angolo per attirare le guardie, poi imbottiglia la porta scricchiolante."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "雾海描鲸师",
+  description: "用两艘船交叉定位水柱，算上海流，在鲸下次跃起前架好相机。",
+  path: "./games/whale-sight/index.html",
+  compositeScore: 93.0,
+  category: "解谜",
+  genres: ["侦探推理","冒险探索"],
+  cover: "./games/whale-sight/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","493"],
+  locales: {
+    "en": {"title":"Whales in the Mist","description":"Cross two boats’ sight lines, factor in the current and aim your camera before the whale surfaces again."},
+    "ja": {"title":"霧の海のクジラ観測","description":"二隻の視線から潮吹きの位置を割り出し、海流を読んで次のジャンプにカメラを向けよう。"},
+    "ko": {"title":"안갯속 고래 관찰","description":"두 배의 관측선을 교차해 물기둥을 찾고 해류를 읽어 고래가 다시 뛰어오를 곳에 카메라를 둬요."},
+    "fr": {"title":"Baleines dans la brume","description":"Croisez les visées de deux bateaux et tenez compte du courant pour photographier le prochain saut."},
+    "de": {"title":"Wale im Nebel","description":"Kreuze die Peillinien zweier Boote und beachte die Strömung, um den nächsten Sprung zu fotografieren."},
+    "es": {"title":"Ballenas en la niebla","description":"Cruza las líneas de dos barcos y calcula la corriente para fotografiar el próximo salto."},
+    "pt-BR": {"title":"Baleias na neblina","description":"Cruze as linhas de dois barcos e calcule a corrente para fotografar o próximo salto."},
+    "vi": {"title": "Vẽ cá voi trong sương", "description": "Băng qua hai con tàu, tính đến dòng nước và nhắm máy ảnh trước khi con cá voi xuất hiện."},
+    "tr": {"title": "Siste balina çiz", "description": "İki teknenin görüş çizgilerini geç, akımı dikkate al ve balina tekrar yüzeye çıkmadan önce kameranı hedef al."},
+    "id": {"title": "Gambar Paus di Kabut", "description": "Melintasi garis pandang dua kapal, faktor arus dan mengarahkan kamera Anda sebelum paus muncul lagi."},
+    "zh-TW": {"title": "霧海描鯨師", "description": "用兩艘船交叉定位水柱，算上海流，在鯨下次躍起前架好相機。"},
+    "ru": {"title": "Киты в тумане", "description": "Пересечь линии обзора двух лодок, учитывая течения и нацелить свой фотоаппарат, прежде чем кит снова поднимется на поверхность."},
+    "it": {"title": "Balene nella nebbia", "description": "Attraversa le linee di vista di due barche, considera la corrente e mira la tua fotocamera prima che la balena riemerga."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "禁令贴到哪儿好",
+  description: "把禁令贴给一整类物件。让苹果浮成桥，又要让另一头的苹果落下压住开关。",
+  path: "./games/rule-stickers/index.html",
+  compositeScore: 94.3,
+  category: "解谜",
+  genres: ["物理机关","冒险探索"],
+  cover: "./games/rule-stickers/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","494"],
+  locales: {
+    "en": {"title":"No Falling, Please","description":"A sticker affects every matching object. Keep apples afloat to cross, then let one fall onto a switch."},
+    "ja": {"title":"落ちるの禁止！","description":"同じ物に全部効く禁止シール。リンゴを浮かせて渡り、今度は落としてスイッチを押そう。"},
+    "ko": {"title":"떨어지면 안 돼","description":"같은 종류 모두에게 적용되는 금지 딱지로 사과 다리를 건너고 사과를 떨어뜨려 스위치를 눌러요."},
+    "fr": {"title":"Défense de tomber","description":"Un autocollant agit sur toute une famille. Fais flotter les pommes pour traverser puis tomber l’une d’elles sur le bouton."},
+    "de": {"title":"Fallen verboten","description":"Ein Verbot gilt für alle Objekte einer Art. Lass Äpfel als Brücke schweben und dann einen auf den Schalter fallen."},
+    "es": {"title":"Prohibido caer","description":"Una pegatina afecta a toda una clase. Cruza sobre manzanas flotantes y deja caer una en el botón."},
+    "pt-BR": {"title":"Proibido cair","description":"Um adesivo afeta toda uma categoria. Atravesse sobre maçãs flutuantes e solte uma no botão."},
+    "vi": {"title": "Dán lệnh cấm ở đâu?", "description": "Một nhãn dán ảnh hưởng đến mọi đối tượng tương ứng. Giữ táo nổi để vượt qua, sau đó để một cái rơi xuống một cái công tắc."},
+    "tr": {"title": "Yasak nereye?", "description": "Bir etiket her eşleşen nesneyi etkiler. Elmaları yüzerken tut, sonra bir tanesini bir anahtara düşür."},
+    "id": {"title": "Tempel Larangan di Mana?", "description": "Sebuah stiker mempengaruhi setiap objek yang cocok. Jaga apel tetap tenggelam untuk menyeberangi, lalu biarkan satu jatuh ke switch."},
+    "zh-TW": {"title": "禁令貼到哪兒好", "description": "把禁令貼給一整類物件。讓蘋果浮成橋，又要讓另一頭的蘋果落下壓住開關。"},
+    "ru": {"title": "Куда наклеить запрет?", "description": "Стикер влияет на каждый соответствующий объект. Держите яблоки на плаву, чтобы пересечь, а затем позволить одной упасть на переключатель."},
+    "it": {"title": "Dove metto il divieto?", "description": "Un adesivo colpisce ogni oggetto corrispondente. Mantenere le mele a galla per attraversare, poi lasciare cadere uno su un interruttore."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "缝一只会跳的气球",
+  description: "在布偶腿上缝出气室，接好粗细气管，捏动气囊试试能跳多远。",
+  path: "./games/puff-stitch/index.html",
+  compositeScore: 93.0,
+  category: "休闲",
+  genres: ["手工创作","物理机关"],
+  cover: "./games/puff-stitch/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","495"],
+  locales: {
+    "en": {"title":"Stitch & Bounce","description":"Sew air pockets into a toy’s legs, attach tubes of different widths and squeeze the bulb to see how far it jumps."},
+    "ja": {"title":"縫って跳ねる風船","description":"ぬいぐるみの脚に空気袋を縫い、太さの違う管をつないでポンプを握ろう。"},
+    "ko": {"title":"뛰는 풍선 바느질","description":"인형 다리에 공기 주머니를 꿰매고 굵기가 다른 관을 연결해 펌프를 눌러요."},
+    "fr": {"title":"Cousu pour sauter","description":"Cousez des poches dans les pattes, raccordez des tuyaux de différentes tailles et pressez la poire."},
+    "de": {"title":"Hüpfballon nähen","description":"Nähe Luftkammern in die Beine, schließe Schläuche an und drücke den Blasebalg für einen weiten Sprung."},
+    "es": {"title":"Cose un globo saltarín","description":"Cose bolsas de aire en las patas, conecta tubos de distinto grosor y aprieta la pera para saltar."},
+    "pt-BR": {"title":"Costure um balão saltitante","description":"Costure bolsas de ar nas patas, ligue tubos de espessuras diferentes e aperte a bomba para pular."},
+    "vi": {"title": "Khâu bóng biết nhảy", "description": "Xăm túi khí vào chân của đồ chơi, gắn ống có độ rộng khác nhau và ép bóng đèn để xem nó nhảy xa bao nhiêu."},
+    "tr": {"title": "Zıplayan balon dik", "description": "Oyuncak bacakları içine hava cepleri dik, farklı genişlikte tüpler tak ve ne kadar uzakta zıpladığını görmek için ampulü sık."},
+    "id": {"title": "Jahit Balon Melompat", "description": "Jahit kantong udara di kaki mainan, pasang tabung dengan lebar yang berbeda dan tekan bola lampu untuk melihat seberapa jauh ia melompat."},
+    "zh-TW": {"title": "縫一隻會跳的氣球", "description": "在布偶腿上縫出氣室，接好粗細氣管，捏動氣囊試試能跳多遠。"},
+    "ru": {"title": "Сшей прыгучий шарик", "description": "Сшить воздушные карманы в ножки игрушки, прикрепить трубки разной ширины и сжать лампу, чтобы посмотреть, как далеко она прыгает."},
+    "it": {"title": "Cuci un palloncino", "description": "Cuci delle sacche d’aria nelle gambe di un giocattolo, attacca tubi di larghezze diverse e schiaccia la lampadina per vedere quanto salterà."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "一拉就开演",
+  description: "给纸偶画好滑槽，拉动一根纸条，看看兔子能不能低头让帽子飞过。",
+  path: "./games/pull-the-show/index.html",
+  compositeScore: 93.0,
+  category: "休闲",
+  genres: ["手工创作","物理机关"],
+  cover: "./games/pull-the-show/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","496"],
+  locales: {
+    "en": {"title":"Pull the Show","description":"Draw slots for paper puppets. Pull one strip to make the rabbit duck under a flying hat."},
+    "ja": {"title":"引っぱる紙芝居","description":"紙人形の溝を描いて紙を引こう。飛んでくる帽子の下をウサギがくぐれるかな？"},
+    "ko": {"title":"당기면 시작하는 극장","description":"종이 인형의 홈을 그리고 종이띠를 당겨 토끼가 날아오는 모자를 피하게 해요."},
+    "fr": {"title":"Un théâtre à tirette","description":"Dessinez les glissières et tirez la languette pour que le lapin évite le chapeau qui vole."},
+    "de": {"title":"Bühne am Papierstreifen","description":"Zeichne Schlitze für Papierfiguren. Ziehe am Streifen, damit der Hase dem Hut ausweicht."},
+    "es": {"title":"Teatro de papel","description":"Dibuja ranuras y tira de la lengüeta para que el conejo esquive el sombrero volador."},
+    "pt-BR": {"title":"Teatro de puxar","description":"Desenhe as ranhuras e puxe a tira para o coelho desviar do chapéu voador."},
+    "vi": {"title": "Kéo màn khai diễn", "description": "Vẽ chỗ cho rối giấy. Kéo một dải để làm cho con thỏ bay dưới một cái mũ bay."},
+    "tr": {"title": "Çek ve başlat", "description": "Kağıt kuklalar için boşluklar çizin. Bir şeridi çek, tavşanı uçan şapkanın altına ördüğünü göster."},
+    "id": {"title": "Tarik untuk Tampil", "description": "Menggambar slot untuk boneka kertas. Tarik satu strip untuk membuat kelinci bebek di bawah topi terbang."},
+    "zh-TW": {"title": "一拉就開演", "description": "給紙偶畫好滑槽，拉動一根紙條，看看兔子能不能低頭讓帽子飛過。"},
+    "ru": {"title": "Потяни за занавес", "description": "Нарисуйте слоты для бумажных кукол. Вытяните одну полоску, чтобы сделать кролика утки под летающей шляпы."},
+    "it": {"title": "Tira il sipario", "description": "Disegnare slot per marionette di carta. Tirare una striscia per rendere il coniglio anatra sotto un cappello volante."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "沙漏里有只鼠",
+  description: "翻转沙漏，让流沙露出钥匙，再让它堆成送小鼠出门的楼梯。",
+  path: "./games/sandglass-mouse/index.html",
+  compositeScore: 95.0,
+  category: "益智",
+  genres: ["物理机关","冒险探索"],
+  cover: "./games/sandglass-mouse/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","497"],
+  locales: {
+    "en": {"title":"Hourglass Mouse","description":"Flip the hourglass to uncover the key and build sand steps to the mouse’s exit."},
+    "ja": {"title":"砂時計のネズミ","description":"砂時計をひっくり返し、鍵を掘り出して出口まで砂の階段を作ろう。"},
+    "ko": {"title":"모래시계 속 생쥐","description":"모래시계를 뒤집어 열쇠를 드러내고 출구까지 모래 계단을 쌓아요."},
+    "fr": {"title":"Souris du sablier","description":"Retourne le sablier pour dégager la clé et créer un escalier de sable vers la sortie."},
+    "de": {"title":"Sanduhrmaus","description":"Dreh die Sanduhr, leg den Schlüssel frei und baue der Maus eine Sandtreppe zum Ausgang."},
+    "es": {"title":"Ratón de arena","description":"Gira el reloj de arena para descubrir la llave y formar escalones hasta la salida."},
+    "pt-BR": {"title":"Ratinho na ampulheta","description":"Vire a ampulheta para descobrir a chave e criar degraus de areia até a saída."},
+    "vi": {"title": "Chuột trong đồng hồ cát", "description": "Lật chiếc đồng hồ đeo tay để khám phá chìa khóa và xây dựng những bậc thang cát để ra khỏi chuột."},
+    "tr": {"title": "Kum saatinde fare", "description": "Anahtarı açmak için saati çevirin ve farenin çıkışına kum adımlarını inşa edin."},
+    "id": {"title": "Tikus di Jam Pasir", "description": "Balikkan jam tangan untuk mengungkap kunci dan membangun langkah pasir ke keluaran mouse."},
+    "zh-TW": {"title": "沙漏裡有隻鼠", "description": "翻轉沙漏，讓流沙露出鑰匙，再讓它堆成送小鼠出門的樓梯。"},
+    "ru": {"title": "Мышь в песочных часах", "description": "Переверните песочные часы, чтобы обнаружить ключ и построить песок шаги к выходу мыши."},
+    "it": {"title": "Topo nella clessidra", "description": "Gira la clessidra per scoprire la chiave e costruire gradini di sabbia per l'uscita del mouse."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "三桌客人点三道菜",
+  description: "十五位客人不挪座。划出三张五人桌，多数票选菜。让三桌都能开席，还得各吃各的。",
+  path: "./games/fruit-banquet/index.html",
+  compositeScore: 95.0,
+  category: "益智",
+  genres: ["数字逻辑","双人同屏"],
+  cover: "./games/fruit-banquet/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","498"],
+  locales: {
+    "en": {"title":"Three Tables, Three Dishes","description":"Seat five neighbours at each table. Give three different dishes a majority."},
+    "ja": {"title":"三卓三品","description":"15人を5人ずつつなぎ、3卓で違う料理が多数になるように。"},
+    "ko": {"title":"세 테이블 세 메뉴","description":"다섯 명씩 이어 앉아 세 테이블 모두 다른 음식을 다수결로 정해요."},
+    "fr": {"title":"Trois tables, trois plats","description":"Relie les voisins par cinq. Trois tables, trois majorités différentes."},
+    "de": {"title":"Drei Tische, drei Gerichte","description":"Verbinde je fünf Nachbarn. Jeder Tisch braucht eine andere Mehrheit."},
+    "es": {"title":"Tres mesas, tres platos","description":"Une vecinos de cinco en cinco. Cada mesa necesita una mayoría distinta."},
+    "pt-BR": {"title":"Três mesas, três pratos","description":"Junte vizinhos de cinco em cinco. Cada mesa precisa de uma maioria diferente."},
+    "vi": {"title": "Ba bàn ba món", "description": "Ngồi 5 người hàng xóm ở mỗi bàn. Cho ba món ăn khác nhau phần đa số."},
+    "tr": {"title": "Üç masa üç yemek", "description": "Her masaya beş komşu otur. Üç farklı yemeğe çoğunluk ver."},
+    "id": {"title": "Tiga Meja Tiga Hidangan", "description": "Dudukkan lima tetangga di setiap meja. Berikan tiga hidangan berbeda mayoritas."},
+    "zh-TW": {"title": "三桌客人點三道菜", "description": "十五位客人不挪座。劃出三張五人桌，多數票選菜。讓三桌都能開席，還得各吃各的。"},
+    "ru": {"title": "Три стола, три блюда", "description": "За каждым столом расположите по пять соседей. Дайте три различных блюда большинство."},
+    "it": {"title": "Tre tavoli, tre piatti", "description": "Sedere cinque vicini a ogni tavolo. Dare tre piatti diversi una maggioranza."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "证据会化掉",
+  description: "拓印轮纹会染花车票，融冰取票又会毁掉压纹。先比对口供，再决定牺牲哪条线索。",
+  path: "./games/thaw-clues/index.html",
+  compositeScore: 93.8,
+  category: "解谜",
+  genres: ["侦探推理","数字逻辑"],
+  cover: "./games/thaw-clues/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","499"],
+  locales: {
+    "en": {"title":"Melting Evidence","description":"Casting a tyre track spoils the ticket. Thawing the ticket erases the track. Compare the statements before testing."},
+    "ja": {"title":"溶ける証拠","description":"タイヤ跡を写せば切符がにじみ、氷を溶かせば跡が消える。証言を比べて選ぼう。"},
+    "ko": {"title":"녹아내리는 증거","description":"바퀴 자국을 뜨면 표가 번지고 얼음을 녹이면 자국이 사라져요. 진술을 먼저 비교해요."},
+    "fr": {"title":"Preuves sur glace","description":"Le moulage tache le billet et le dégel efface la trace. Compare les témoignages avant de choisir."},
+    "de": {"title":"Spuren im Eis","description":"Ein Abdruck ruiniert die Fahrkarte, Auftauen löscht die Spur. Vergleiche zuerst die Aussagen."},
+    "es": {"title":"Pruebas en el hielo","description":"Copiar la huella mancha el billete y el deshielo borra la huella. Compara las declaraciones antes de elegir."},
+    "pt-BR": {"title":"Pistas no gelo","description":"Copiar a marca mancha a passagem e o degelo apaga a marca. Compare os relatos antes de escolher."},
+    "vi": {"title": "Chứng cứ tan chảy", "description": "Đổi lốp sẽ làm hỏng vé. Đóng băng vé sẽ xóa đi dấu vết. So sánh các tuyên bố trước khi kiểm tra."},
+    "tr": {"title": "Eriyen kanıt", "description": "Lastik izi bırakmak bileti mahvedecek. Bileti soğutma izi silmeye yarayacak. Testten önce ifadeleri karşılaştır."},
+    "id": {"title": "Bukti Mencair", "description": "Menyingkirkan jejak ban merusak tiket. Mencairkan tiket menghapus jejak. Bandingkan pernyataan sebelum pengujian."},
+    "zh-TW": {"title": "證據會化掉", "description": "拓印輪紋會染花車票，融冰取票又會毀掉壓紋。先比對口供，再決定犧牲哪條線索。"},
+    "ru": {"title": "Улики тают", "description": "Литье следа шины портит билет. Размораживание билета стирает след. Сравните заявления перед тестированием."},
+    "it": {"title": "Indizi che si sciolgono", "description": "Lanciare una pista di pneumatici rovina il biglietto. Scongelare il biglietto cancella la traccia. Confronta le dichiarazioni prima di testare."}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "只寄两枚图章",
+  description: "同桌两人只靠两枚图章传递目的地。换手后地图旋转，少了标记，还能看懂暗号吗？",
+  path: "./games/twin-stamps/index.html",
+  compositeScore: 95.0,
+  category: "益智",
+  genres: ["双人同屏","侦探推理"],
+  cover: "./games/twin-stamps/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","500"],
+  locales: {
+    "en": {"title":"Two Stamps Only","description":"Send a secret destination with two stamps. Pass the screen. Can your partner read a rotated map with missing landmarks?"},
+    "ja": {"title":"はんこは二つだけ","description":"はんこ二つで目的地を伝えよう。交代すると地図が回転し、目印も減るよ。"},
+    "ko": {"title":"도장은 두 개만","description":"도장 두 개로 목적지를 알려요. 기기를 넘기면 지도가 돌고 표식이 줄어요."},
+    "fr": {"title":"Deux timbres seulement","description":"Indique un lieu avec deux timbres. Passe l’écran à ton partenaire qui verra une carte tournée avec moins de repères."},
+    "de": {"title":"Nur zwei Stempel","description":"Übermittle dein Ziel mit zwei Stempeln. Dein Gegenüber bekommt eine gedrehte Karte mit weniger Merkmalen."},
+    "es": {"title":"Solo dos sellos","description":"Indica un destino con dos sellos. Pasa la pantalla. El mapa gira y pierde algunas señales."},
+    "pt-BR": {"title":"Só dois carimbos","description":"Indique o destino com dois carimbos. Passe a tela. O mapa gira e perde algumas referências."},
+    "vi": {"title": "Chỉ gửi hai dấu", "description": "Gửi một địa điểm bí mật với hai tem. Đưa màn hình qua. Cộng sự của anh có thể đọc bản đồ xoay mà thiếu các điểm dừng chân không?"},
+    "tr": {"title": "Sadece iki damga", "description": "Gizli bir yere iki damga ile gönder. Ekranı geç. Arkadaşın eksik noktaları olan döndürülmüş bir haritayı okuyabiliyor mu?"},
+    "id": {"title": "Dua Cap Saja", "description": "Kirim tujuan rahasia dengan dua stempel. Serahkan layarnya. Bisakah rekanmu membaca peta yang berputar dengan titik-titik penting yang hilang?"},
+    "zh-TW": {"title": "只寄兩枚圖章", "description": "同桌兩人只靠兩枚圖章傳遞目的地。換手後地圖旋轉，少了標記，還能看懂暗號嗎？"},
+    "ru": {"title": "Только две печати", "description": "Отправьте секретное назначение с двумя печатями. Пропусти экран. Может ли ваш партнер прочитать вращающийся карту с отсутствующими ориентирами?"},
+    "it": {"title": "Solo due timbri", "description": "Invia una destinazione segreta con due francobolli. Passare lo schermo. Il tuo partner riesce a leggere una mappa ruotata con punti di riferimento mancanti?"}
+  },
+  color: "#fcf1e0"
+},
+{
+  title: "小船不许碰",
+  description: "别碰纸船，点水面用波纹送它进港。靠岸前从前方推一波刹车。",
+  path: "./games/ripple-pier/index.html",
+  compositeScore: 94.3,
+  category: "休闲",
+  genres: ["物理机关","驾驶竞速"],
+  cover: "./games/ripple-pier/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","501"],
+  locales: {
+    "en": {"title":"Ripples Only","description":"Tap the water to steer a paper boat with ripples. Send a wave from ahead to brake at the pier."},
+    "ja": {"title":"舟にさわらないで","description":"舟に触れず水面をタップ。波で舟を進め、桟橋の手前で逆向きの波を起こして止めよう。"},
+    "ko": {"title":"배는 만지지 마","description":"수면을 눌러 물결로 종이배를 움직여요. 부두에 닿기 전에 앞에서 파도를 보내 멈춰요."},
+    "fr": {"title":"Ronds dans l’eau","description":"Touche l’eau pour guider le bateau en papier. Envoie une vague de face pour freiner au ponton."},
+    "de": {"title":"Nur mit Wellen","description":"Tippe aufs Wasser und lenke das Papierboot mit Wellen. Bremse vor dem Steg mit einer Gegenwelle."},
+    "es": {"title":"Solo con ondas","description":"Toca el agua para guiar el barco de papel. Frena con una onda frontal antes del muelle."},
+    "pt-BR": {"title":"Só com ondas","description":"Toque na água para guiar o barco de papel. Freie com uma onda de frente antes do cais."},
+    "vi": {"title": "Đừng chạm thuyền", "description": "Nhấn vào nước để điều khiển một chiếc thuyền giấy với những vết sóng. Gửi một tín hiệu từ phía trước để làm chậm tàu ở bến cảng."},
+    "tr": {"title": "Tekneye dokunma", "description": "Dalgalı bir kağıt teknesini yönetmek için suya dokun. Önden bir dalga gönder, demirliğe fren yapsın."},
+    "id": {"title": "Jangan Sentuh Perahu", "description": "Ketuk air untuk memandu perahu kertas dengan ombak. Kirimkan gelombang dari depan untuk rem di dermaga."},
+    "zh-TW": {"title": "小船不許碰", "description": "別碰紙船，點水面用波紋送它進港。靠岸前從前方推一波剎車。"},
+    "ru": {"title": "Не трогай лодку", "description": "Нажмите на воду, чтобы управлять бумажной лодки с волнами. Пошли сигнал спереди, чтобы тормозить на причале."},
+    "it": {"title": "Non toccare la barca", "description": "Toccare l'acqua per guidare una barca di carta con le onde. Manda un segnale da davanti per frenare al molo."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "种子去搭车",
+  description: "让种子借鹿毛、风和溪流迁徙，挑一件特征传给下一代。",
+  path: "./games/hitch-seed/index.html",
+  compositeScore: 93.0,
+  category: "策略",
+  genres: ["种植养成","冒险探索"],
+  cover: "./games/hitch-seed/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","502"],
+  locales: {
+    "en": {"title":"Hitch a Seed","description":"Travel by deer, breeze or stream. Choose one trait for the next generation of seeds."},
+    "ja": {"title":"種のヒッチハイク","description":"シカの毛や風、小川に乗って旅をしよう。次の種に一つだけ特徴を残せるよ。"},
+    "ko": {"title":"씨앗의 여행","description":"사슴 털과 바람, 시냇물을 타고 씨앗을 보내고 다음 세대에 한 가지 특성을 물려줘요."},
+    "fr": {"title":"Graine en stop","description":"Voyagez à dos de cerf, au vent ou sur l’eau. Transmettez un seul trait à la graine suivante."},
+    "de": {"title":"Samen auf Reisen","description":"Reise mit Hirsch, Wind oder Bach und vererbe dem nächsten Samen eine Eigenschaft."},
+    "es": {"title":"Semilla viajera","description":"Viaja en ciervo, brisa o arroyo. Elige un rasgo para la siguiente generación de semillas."},
+    "pt-BR": {"title":"Semente de carona","description":"Viaje de carona em um cervo, no vento ou no riacho. Deixe uma característica para a próxima geração."},
+    "vi": {"title": "Hạt giống đi nhờ", "description": "Du lịch bằng hươu, gió hay dòng suối. Chọn một đặc điểm cho thế hệ hạt giống tiếp theo."},
+    "tr": {"title": "Otostopçu tohum", "description": "Geyik, rüzgar veya akarsu ile seyahat edin. Bir sonraki tohum nesli için bir özellik seç."},
+    "id": {"title": "Benih Menumpang", "description": "Pergilah dengan rusa, angin atau aliran. Pilih satu sifat untuk generasi berikutnya dari benih."},
+    "zh-TW": {"title": "種子去搭車", "description": "讓種子借鹿毛、風和溪流遷徙，挑一件特徵傳給下一代。"},
+    "ru": {"title": "Семечко автостопом", "description": "Путешествие на олене, бриз или поток. Выберите один признак для следующего поколения семян."},
+    "it": {"title": "Seme in autostop", "description": "Viaggiare da cervo, brezza o torrente. Scegli un tratto per la prossima generazione di semi."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "等齐了再开球",
+  description: "双方轮流瞄准三枚冰壶，暗中调整一次出发时机。六壶齐滑，看谁留在圆心。",
+  path: "./games/curling-cues/index.html",
+  compositeScore: 95.0,
+  category: "策略",
+  genres: ["双人同屏","体育运动","瞄准弹射"],
+  cover: "./games/curling-cues/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","503"],
+  locales: {
+    "en": {"title":"Six Stones at Once","description":"Take turns aiming three stones each. Secretly retime one, then watch all six race for the centre."},
+    "ja": {"title":"せーのでカーリング","description":"交互に３個ずつ狙いを決め、１個だけこっそり時間をずらそう。６個同時に中心へ！"},
+    "ko": {"title":"다 같이 컬링","description":"번갈아 세 개씩 조준하고 하나의 출발 시각을 몰래 바꿔요. 여섯 개가 함께 출발해요!"},
+    "fr": {"title":"Six pierres d’un coup","description":"Visez trois pierres chacun à tour de rôle. Décalez un départ en secret et lancez les six vers le centre."},
+    "de": {"title":"Sechs auf einen Streich","description":"Zielt abwechselnd mit je drei Steinen. Ändert heimlich einen Start und lasst alle sechs gleichzeitig gleiten."},
+    "es": {"title":"Seis piedras a la vez","description":"Apuntad tres piedras por turnos. Cambiad una salida en secreto y lanzad las seis al centro."},
+    "pt-BR": {"title":"Seis pedras de uma vez","description":"Mirem três pedras por vez, em turnos. Mudem uma largada em segredo e lancem as seis rumo ao centro."},
+    "vi": {"title": "Đủ người mới phát bóng", "description": "Mỗi người nhắm 3 viên đá. Bí mật chỉnh lại thời gian một, rồi xem tất cả sáu người chạy về trung tâm."},
+    "tr": {"title": "Herkesi bekle", "description": "Her biri üç taş hedefleyen sırayla. Gizlice bir tanesini tekrar yap, sonra altı kişinin de merkeze doğru yarışmasını izle."},
+    "id": {"title": "Tunggu Semua Siap", "description": "Berturut-turut menargetkan tiga batu masing-masing. Sembunyikan satu, lalu lihat enam orang berlomba menuju pusat."},
+    "zh-TW": {"title": "等齊了再開球", "description": "雙方輪流瞄準三枚冰壺，暗中調整一次出發時機。六壺齊滑，看誰留在圓心。"},
+    "ru": {"title": "Все на поле", "description": "По очереди нацеливаются на три камня каждый. Тайно перезапустить один, а потом посмотреть, как все шесть гонятся за центром."},
+    "it": {"title": "Aspetta tutti in campo", "description": "A turno mirare tre pietre ciascuno. Ripeti segretamente il tempo di uno, poi guarda tutti e sei correre verso il centro."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "勇者，先欠着",
+  description: "最后一面盾借给谁？矿工带铁，探路兔修桥。安排归期，让小店收回足够货款。",
+  path: "./games/hero-credit/index.html",
+  compositeScore: 94.3,
+  category: "策略",
+  genres: ["模拟经营","回合战术"],
+  cover: "./games/hero-credit/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","504"],
+  locales: {
+    "en": {"title":"Shields on Credit","description":"Lend shields to miners, scouts or couriers. Time their returns to keep the shop open."},
+    "ja": {"title":"勇者のツケ","description":"最後の盾は誰に貸す？採掘、橋の修理、返済の日を計画しよう。"},
+    "ko": {"title":"용사의 외상","description":"광부와 정찰대에 방패를 빌려주고 돌아올 날을 계획해요."},
+    "fr": {"title":"Boucliers à crédit","description":"Prête tes boucliers et prévois les retours pour faire vivre ta boutique."},
+    "de": {"title":"Schilde auf Kredit","description":"Verleihe Schilde. Plane Rückkehr und Ausbau deiner Werkstatt."},
+    "es": {"title":"Escudos a crédito","description":"Presta escudos y planea las vueltas para mantener la tienda."},
+    "pt-BR": {"title":"Escudos a crédito","description":"Empreste escudos e planeje as voltas para manter a loja."},
+    "vi": {"title": "Dũng sĩ ghi nợ", "description": "Cho mượn khiên cho thợ mỏ, thám hiểm hay người chuyển phát. Thời gian quay lại để giữ cửa hàng mở."},
+    "tr": {"title": "Borçlu kahraman", "description": "Madencilere, izcilere veya kuryelere kalkanlar ödünç ver. Dönüşümlerini mağazayı açık tutmak için zamanlandır."},
+    "id": {"title": "Pahlawan Berutang", "description": "Meminjamkan perisai kepada penambang, pencari atau kurir. Waktu mereka kembali untuk menjaga toko tetap terbuka."},
+    "zh-TW": {"title": "勇者，先欠著", "description": "最後一面盾借給誰？礦工帶鐵，探路兔修橋。安排歸期，讓小店收回足夠貨款。"},
+    "ru": {"title": "Герой в долг", "description": "Окажите щиты шахтерам, разведчикам или курьерам. Время их возвращения, чтобы магазин был открыт."},
+    "it": {"title": "Eroe a credito", "description": "Presta scudi a minatori, esploratori o corrieri. Tempo i loro ritorni per mantenere il negozio aperto."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "最后一笔交给雨",
+  description: "用清水画路，趁纸还湿点下颜料，吸干一段，给月牙留一片白。",
+  path: "./games/rain-wash/index.html",
+  compositeScore: 94.3,
+  category: "休闲",
+  genres: ["手工创作","解压"],
+  cover: "./games/rain-wash/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","505"],
+  locales: {
+    "en": {"title":"Rain’s Last Brushstroke","description":"Draw paths in water, add pigment while the paper is wet and blot a gap to keep the crescent white."},
+    "ja": {"title":"最後のひと筆は雨に","description":"水で道を描き、紙が乾く前に絵の具を一滴。少し吸い取って三日月を白く残そう。"},
+    "ko": {"title":"마지막 붓질은 비에게","description":"물로 길을 그리고 젖은 종이에 물감을 떨어뜨려요. 물을 닦아 초승달을 하얗게 남겨요."},
+    "fr": {"title":"Le dernier trait de pluie","description":"Tracez des chemins d’eau, posez le pigment sur le papier humide et épongez pour préserver le croissant blanc."},
+    "de": {"title":"Der letzte Pinselstrich","description":"Male Wasserwege, tropfe Farbe aufs feuchte Papier und tupfe eine Lücke für die weiße Mondsichel."},
+    "es": {"title":"La pincelada de lluvia","description":"Traza caminos de agua, añade pigmento al papel húmedo y seca un tramo para conservar la luna blanca."},
+    "pt-BR": {"title":"A pincelada da chuva","description":"Trace caminhos de água, pingue tinta no papel molhado e seque um trecho para deixar a lua branca."},
+    "vi": {"title": "Nét cuối để mưa vẽ", "description": "Vẽ đường đi trong nước, thêm sắc tố trong khi giấy còn ướt và lau một khoảng trống để giữ cho hình lưỡi liềm trắng."},
+    "tr": {"title": "Son çizgi yağmurun", "description": "Suda yol çiz, kağıt ıslakken pigment ekle ve hilal beyaz kalsın diye bir boşluk bırak."},
+    "id": {"title": "Goresan Terakhir Hujan", "description": "Menggambar jalur di air, tambahkan pigmen saat kertas basah dan bersihkan celah untuk menjaga bulan sabit putih."},
+    "zh-TW": {"title": "最後一筆交給雨", "description": "用清水畫路，趁紙還溼點下顏料，吸乾一段，給月牙留一片白。"},
+    "ru": {"title": "Последний штрих дождя", "description": "Нарисуйте дорожки в воде, добавьте пигмент, пока бумага мокрая, и заполните пробел, чтобы полумесяц оставался белым."},
+    "it": {"title": "L’ultimo tratto alla pioggia", "description": "Disegnare percorsi in acqua, aggiungere pigmento mentre la carta è bagnata e coprire uno spazio per mantenere la mezzaluna bianca."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "小车只认脚下",
+  description: "小车只记得灯亮没亮。画一套看路标转弯的规则，跑通三张地图。",
+  path: "./games/lantern-rover/index.html",
+  compositeScore: 94.3,
+  category: "益智",
+  genres: ["数字逻辑","连线铺路"],
+  cover: "./games/lantern-rover/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507","506"],
+  locales: {
+    "en": {"title":"One-Light Rover","description":"The rover remembers just one light. Set its turns for each road sign and test one rulebook on three maps."},
+    "ja": {"title":"足元だけを見る車","description":"覚えられるのはライトの点灯だけ。標識ごとの曲がり方を決めて三つの地図を走ろう。"},
+    "ko": {"title":"발밑만 보는 자동차","description":"불이 켜졌는지만 기억하는 자동차에 표지판별 규칙을 정해 지도 세 장을 달려요."},
+    "fr": {"title":"Le petit robot à un phare","description":"La voiture ne retient que l’état de son phare. Choisissez ses virages et testez les mêmes règles sur trois cartes."},
+    "de": {"title":"Ein Licht fürs Auto","description":"Das Auto merkt sich nur den Lichtzustand. Lege die Regeln für jedes Schild fest und teste sie auf drei Karten."},
+    "es": {"title":"El coche de una luz","description":"El coche solo recuerda si la luz está encendida. Define los giros por señal y prueba las reglas en tres mapas."},
+    "pt-BR": {"title":"Carrinho de uma luz","description":"O carro só lembra se a luz está acesa. Defina as curvas de cada placa e teste as regras em três mapas."},
+    "vi": {"title": "Xe nhỏ nhìn đường", "description": "Rover chỉ nhớ một ánh sáng. Đặt hướng đi cho mỗi biển báo và kiểm tra một quy tắc trên ba bản đồ."},
+    "tr": {"title": "Yola bakan araba", "description": "Rover sadece bir ışığı hatırlar. Her bir yol işareti için dönüşlerini belirle ve üç harita üzerinde bir kural kitabı test et."},
+    "id": {"title": "Mobil Melihat Jalan", "description": "Rover hanya ingat satu cahaya. Tetapkan putaran untuk setiap tanda jalan dan uji satu buku aturan pada tiga peta."},
+    "zh-TW": {"title": "小車只認腳下", "description": "小車只記得燈亮沒亮。畫一套看路標轉彎的規則，跑通三張地圖。"},
+    "ru": {"title": "Машинка и дорога", "description": "Ровер помнит только один свет. Установите повороты для каждого дорожного знака и проверьте один правильный набор на трех картах."},
+    "it": {"title": "L’auto guarda in basso", "description": "Il rover ricorda solo una luce. Imposta le curve per ogni segnale stradale e testa un regolamento su tre mappe."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "下坡点亮夜市",
+  description: "白天借阳光拉车上坡，夜里放车发电，让烤箱和夜市灯火准时亮起。",
+  path: "./games/hill-lights/index.html",
+  compositeScore: 94.3,
+  category: "策略",
+  genres: ["模拟经营","建造规划"],
+  cover: "./games/hill-lights/cover.webp",
+  searchAliases: ["噗通507","噗通 507","Boopland 507","新游第二十二辑","507"],
+  locales: {
+    "en": {"title":"Downhill Lights","description":"Use sunlight to haul carts uphill. Release them at night to power the oven and market lights on time."},
+    "ja": {"title":"坂道で灯す夜市","description":"昼の太陽で車を坂の上へ。夜は下りながら発電し、オーブンと夜市を灯そう。"},
+    "ko": {"title":"내리막 야시장","description":"낮에는 햇빛으로 수레를 끌어 올리고 밤에는 내려보내 오븐과 야시장에 전기를 공급해요."},
+    "fr": {"title":"Le marché des lumières","description":"Montez les wagons au soleil. La nuit, leur descente alimente le four et les lampes du marché."},
+    "de": {"title":"Licht für den Nachtmarkt","description":"Ziehe Wagen mit Sonnenkraft bergauf. Nachts versorgt ihre Talfahrt den Ofen und die Marktlichter mit Strom."},
+    "es": {"title":"Luces cuesta abajo","description":"Usa el sol para subir los carros. De noche suéltalos para encender el horno y las luces del mercado."},
+    "pt-BR": {"title":"Luzes na descida","description":"Use o sol para puxar vagões ladeira acima. À noite, solte-os para acender o forno e o mercado."},
+    "vi": {"title": "Xuống dốc thắp chợ đêm", "description": "Dùng ánh sáng mặt trời để kéo xe lên đồi. Chúng được thả vào ban đêm để cung cấp điện cho lò nướng và đèn thị trường đúng giờ."},
+    "tr": {"title": "Gece pazarını aydınlat", "description": "Güneş ışığını arabaları tepeye çekmek için kullan. Geceleri fırın ve pazar ışıklarını zamanında çalıştırmak için onları serbest bırak."},
+    "id": {"title": "Nyalakan Pasar Malam", "description": "Gunakan cahaya matahari untuk menarik kereta ke atas bukit. Melepaskan mereka di malam hari untuk memasok listrik oven dan lampu pasar tepat waktu."},
+    "zh-TW": {"title": "下坡點亮夜市", "description": "白天借陽光拉車上坡，夜裡放車發電，讓烤箱和夜市燈火準時亮起。"},
+    "ru": {"title": "Огни ночного рынка", "description": "Используйте солнечный свет, чтобы поднимать тележки вверх. Выпустите их ночью, чтобы подключить печь и свет рынка вовремя."},
+    "it": {"title": "Luci al mercato notturno", "description": "Usa la luce del sole per trasportare i carrelli in salita. Rilasciarli di notte per alimentare il forno e le luci del mercato in tempo."}
+  },
+  color: "#fdf2df"
+}
+);
+// 第二十二辑结束
+
+// 第二十三辑 · 噗通512（第 508 至 512 款）
+window.GAME_LIST.push(
+{
+  title: "撕条河，搭座桥",
+  description: "左右挪动河弯，撕下的纸带转个直角就成了桥。让小船过浮标，兔子碰金铃，两边都要绕开小屋。",
+  path: "./games/river-ribbon/index.html",
+  category: "解谜",
+  genres: ["连线铺路"],
+  cover: "./games/river-ribbon/cover.webp",
+  searchAliases: ["噗通512","噗通 512","Boopland 512","新游第二十三辑","五星终选","508"],
+  locales: {
+    "en": {"title":"Tear a River, Build a Bridge","description":"Bend the river and turn the strip a quarter turn to make a bridge. Sail through buoys, hop to bells and keep the cottages clear."},
+    "ja": {"title":"川をちぎって橋にしよう","description":"川を曲げ、ちぎった紙を90度回して橋にしよう。船はブイ、うさぎは鈴を通り、家をよけよう。"},
+    "ko": {"title":"강을 뜯어 다리 놓기","description":"강을 구부리고 종이를 90도 돌려 다리를 놓아요. 배는 부표를, 토끼는 종을 지나고 둘 다 집을 피해요."},
+    "fr": {"title":"Une rivière pour un pont","description":"Plie la rivière et tourne la bande de papier pour former un pont. Vise les bouées en bateau et les cloches avec le lapin. Évite les maisons !"},
+    "de": {"title":"Vom Fluss zur Brücke","description":"Biege den Fluss und drehe den Papierstreifen zur Brücke. Das Boot muss zu den Bojen, der Hase zu den Glocken. Lass die Häuser frei."},
+    "es": {"title":"Un río hecho puente","description":"Dobla el río y gira el papel un cuarto de vuelta para formar un puente. Lleva el barco a las boyas y el conejo a las campanas sin tocar las casas."},
+    "pt-BR": {"title":"Um rio que vira ponte","description":"Curve o rio e gire o papel um quarto de volta para criar a ponte. Leve o barco às boias e o coelho aos sinos, sem passar pelas casas."},
+    "vi": {"title":"Xé sông, bắc cầu","description":"Uốn dòng sông rồi xoay dải giấy 90° để bắc cầu. Đưa thuyền qua phao và thỏ tới chuông mà không chạm nhà."},
+    "tr": {"title":"Nehirden Köprüye","description":"Nehri kıvır, kâğıdı 90° döndürüp köprü kur. Tekne şamandıralara, tavşan çanlara ulaşsın. Evlere dikkat!"},
+    "id": {"title":"Dari Sungai Jadi Jembatan","description":"Tekuk sungai dan putar kertas 90° menjadi jembatan. Arahkan perahu ke pelampung dan kelinci ke lonceng tanpa menyentuh rumah."},
+    "zh-TW": {"title":"撕條河，搭座橋","description":"左右移動河彎，把撕下的紙帶轉 90° 就成了橋。讓小船過浮標、兔子碰金鈴，兩邊都要繞開小屋。"},
+    "ru": {"title":"Из реки в мост","description":"Изогни реку и поверни полоску бумаги на 90°, чтобы сделать мост. Веди лодку к буйкам, зайчика — к колокольчикам. Обойди дома!"},
+    "it": {"title":"Un fiume per un ponte","description":"Piega il fiume e ruota la striscia di 90° per fare un ponte. Guida la barca alle boe e il coniglio alle campane evitando le case."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "松手，收剑！",
+  description: "拖小侠绕开木偶，松手让四剑回掌。多走一步，撤掉会穿灯的那把剑。",
+  path: "./games/sword-gather/index.html",
+  category: "动作",
+  genres: ["瞄准弹射","跳跃闪避"],
+  cover: "./games/sword-gather/cover.webp",
+  searchAliases: ["噗通512","噗通 512","Boopland 512","新游第二十三辑","五星终选","509"],
+  locales: {
+    "en": {"title":"Recall the Blades","description":"Dodge the dummies and recall four blades. Take one more step to spare a lantern."},
+    "ja": {"title":"ひと筆の飛剣","description":"木人をかわし、指を離すと4本の剣が戻る。もう一歩で灯りを守ろう。"},
+    "ko": {"title":"돌아오는 검","description":"인형을 피해 움직이다 손을 떼면 네 자루의 검이 돌아와요. 한 걸음 더 걸어 등불을 지켜요."},
+    "fr": {"title":"Lames en retour","description":"Esquivez les pantins et rappelez vos quatre lames. Un pas de plus peut sauver un lampion."},
+    "de": {"title":"Klingenruf","description":"Weiche den Puppen aus und ruf vier Klingen zurück. Ein Schritt mehr kann das Licht retten."},
+    "es": {"title":"Espadas de vuelta","description":"Esquiva los muñecos y llama a tus cuatro espadas. Un paso más puede salvar el farol."},
+    "pt-BR": {"title":"Espadas de volta","description":"Desvie dos bonecos e chame suas quatro espadas. Um passo a mais pode salvar a lanterna."},
+    "vi": {"title":"Gọi kiếm về","description":"Lách qua các hình nhân rồi thả tay để gọi bốn thanh kiếm về. Đi thêm một bước để giữ đèn sáng."},
+    "tr": {"title":"Kılıçları Çağır","description":"Kuklaların etrafından dolaş, parmağını kaldırıp dört kılıcı geri çağır. Bir adım daha atarak feneri koru."},
+    "id": {"title":"Pedang Kembali","description":"Hindari boneka kayu lalu angkat jari untuk memanggil kembali empat pedang. Satu langkah lagi bisa menyelamatkan lentera."},
+    "zh-TW": {"title":"鬆手，收劍！","description":"拖曳小俠繞過木偶，鬆手讓四把劍飛回掌心。多走一步，換掉會刺穿紙燈的那把劍。"},
+    "ru": {"title":"Мечи, ко мне!","description":"Обойди манекены и подними палец, чтобы вернуть четыре меча. Ещё один шаг может спасти фонарь."},
+    "it": {"title":"A me, spade!","description":"Aggira i fantocci e solleva il dito per richiamare le quattro spade. Un passo in più può salvare la lanterna."}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "一颗种子两头长",
+  description: "一粒种子，地上结果，地下长菜。选好落点，让两头一路合成，试试只换一粒种子的对照田。",
+  path: "./games/double-sprout/index.html",
+  category: "益智",
+  genres: ["合成"],
+  cover: "./games/double-sprout/cover.webp",
+  searchAliases: ["噗通512","噗通 512","Boopland 512","新游第二十三辑","五星终选","510"],
+  locales: {
+    "en": {"title":"One Seed, Two Sprouts","description":"Grow fruit above and roots below with one seed. Chain merges on both ends, then see how a single change upsets your plan."},
+    "ja": {"title":"ひと粒で上下にすくすく","description":"ひと粒の種から地上に果物、地中に根菜。上下で合体を連鎖させ、種がひと粒だけ違う双子の畑にも挑戦しよう。"},
+    "ko": {"title":"씨앗 하나, 위아래로 쑥쑥","description":"씨앗 하나에서 위로는 열매가, 아래로는 뿌리채소가 자라요. 양쪽을 연달아 합치고 씨앗 하나만 다른 쌍둥이 밭에도 도전해 보세요."},
+    "fr": {"title":"Une graine, deux pousses","description":"Une graine donne un fruit en haut et une racine en bas. Enchaîne les fusions, puis change une seule graine dans le champ jumeau."},
+    "de": {"title":"Ein Korn, zwei Triebe","description":"Oben Obst, unten Gemüse. Bilde auf beiden Seiten Ketten und finde heraus, wie ein einziges Korn im Zwillingsfeld deinen Plan verändert."},
+    "es": {"title":"Una semilla, dos brotes","description":"Una semilla da fruta arriba y raíces abajo. Encadena fusiones a ambos lados y prueba el campo gemelo, donde solo cambia una semilla."},
+    "pt-BR": {"title":"Uma semente, dois brotos","description":"Uma semente dá fruta em cima e raiz embaixo. Faça fusões dos dois lados e teste o campo gêmeo, onde só uma semente muda."},
+    "vi": {"title":"Một hạt, hai mầm","description":"Gieo một hạt, trên ra quả, dưới ra củ. Ghép liên tiếp ở cả hai đầu rồi thử ruộng song sinh chỉ khác một hạt."},
+    "tr": {"title":"Bir Tohum, İki Filiz","description":"Tek tohumdan üstte meyve, altta kök sebze yetiştir. İki uçta da zincirleme eşleştirmeler yap. İkiz tarlada sadece bir tohum değişiyor."},
+    "id": {"title":"Satu Biji, Dua Tunas","description":"Satu biji menghasilkan buah di atas dan umbi di bawah. Gabungkan keduanya secara berantai, lalu coba ladang kembar yang hanya berbeda satu biji."},
+    "zh-TW": {"title":"一顆種子兩頭長","description":"一顆種子，地上結果，地下長菜。選好落點，讓兩頭連鎖合成，再挑戰只換一顆種子的對照田。"},
+    "ru": {"title":"Одно семя, два ростка","description":"Из одного семени растут плод над землёй и корнеплод под ней. Собирайте цепочки пар с обеих сторон и сравните поля, где отличается лишь одно семя."},
+    "it": {"title":"Un seme, due germogli","description":"Da un seme crescono un frutto sopra e una radice sotto. Crea fusioni a catena su entrambi i lati e prova il campo gemello, dove cambia un solo seme."}
+  },
+  color: "#fbf2df"
+},
+{
+  title: "整条街都是我演的",
+  description: "小熊一人演遍整条街。备好帽子，借花车掩护抄近路，赶在小兔敲窗前换好装。",
+  path: "./games/street-standin/index.html",
+  category: "解谜",
+  genres: ["数字逻辑","剧情流"],
+  cover: "./games/street-standin/cover.webp",
+  searchAliases: ["噗通512","噗通 512","Boopland 512","新游第二十三辑","五星终选","511"],
+  locales: {
+    "en": {"title":"One Bear, Every Role","description":"One bear plays every part. Pack a spare hat, sprint behind a flower cart and change before Bunny arrives. Rewind to catch the bloopers!"},
+    "ja": {"title":"この街、全部ぼくの役","description":"クマが一人で街中の役を担当。次の帽子を詰め、花車に隠れて近道。ウサギが窓をたたく前に着替えよう。NGも巻き戻して楽しめます。"},
+    "ko": {"title":"온 거리의 배역은 다 내 거","description":"곰 한 마리가 거리의 모든 배역을 맡아요. 모자를 미리 챙기고 꽃수레 뒤로 달려 토끼가 오기 전에 변신하세요. 실수한 순간은 돌려 볼 수 있어요!"},
+    "fr": {"title":"Un ours pour toute la rue","description":"Ours joue tous les rôles. Emportez un chapeau et filez derrière un char fleuri. Changez-vous avant que Lapin ne frappe et revoyez les ratés au ralenti !"},
+    "de": {"title":"Ein Bär spielt die ganze Straße","description":"Ein Bär spielt alle Rollen. Pack den nächsten Hut ein, nimm hinter einem Blumenwagen die Abkürzung und zieh dich um, bevor Hase anklopft. Pannen lassen sich zurückspulen!"},
+    "es": {"title":"Un oso para toda la calle","description":"Un oso hace todos los papeles. Lleva el siguiente sombrero y corre tras una carroza de flores. ¡Cámbiate antes de que llegue Conejo y rebobina las tomas falsas!"},
+    "pt-BR": {"title":"Um urso para a rua toda","description":"Urso faz todos os papéis. Leve o próximo chapéu e corra atrás do carro de flores. Troque de roupa antes que Coelho chegue e reveja os erros de gravação!"},
+    "vi": {"title":"Một Gấu, mọi vai","description":"Gấu đóng mọi vai trên phố. Mang sẵn mũ, chạy tắt sau xe hoa và thay đồ trước khi Thỏ gõ cửa!"},
+    "tr": {"title":"Bir Ayı, Bütün Roller","description":"Sokaktaki her rolü Ayı oynuyor. Şapkanı al, çiçek arabasının arkasından kestir ve Tavşan gelmeden kostümünü değiştir!"},
+    "id": {"title":"Satu Beruang, Semua Peran","description":"Semua peran dimainkan Beruang. Bawa topi, ambil jalan pintas di balik kereta bunga, lalu ganti kostum sebelum Kelinci tiba!"},
+    "zh-TW": {"title":"整條街都是我演的","description":"小熊一人分飾整條街的角色。先帶好帽子，躲在花車後面抄捷徑，趕在小兔敲窗前換好裝。"},
+    "ru": {"title":"Один мишка на все роли","description":"На всей улице один актёр — Мишка. Возьми запасную шляпу, срежь путь за тележкой с цветами и переоденься до прихода Зайки!"},
+    "it": {"title":"Un orso per tutti i ruoli","description":"Orso interpreta tutti i ruoli. Prendi il cappello, corri dietro al carro di fiori e cambiati prima che arrivi Coniglio!"}
+  },
+  color: "#fdf2df"
+},
+{
+  title: "给楼下留点阳光",
+  description: "把顶楼搬到隔壁，给冰摊遮阴，给花苗留光。看看明天的愿望，过了今天，每天就只能搬一层。",
+  path: "./games/sunlit-neighbors/index.html",
+  category: "策略",
+  genres: ["建造规划","数字逻辑"],
+  cover: "./games/sunlit-neighbors/cover.webp",
+  searchAliases: ["噗通512","噗通 512","Boopland 512","新游第二十三辑","五星终选","512"],
+  locales: {
+    "en": {"title":"Sunlight for the Neighbors","description":"Move a floor next door. Shade the ice cream cart and let the flower bask. Peek at tomorrow’s wishes before the one-move limit kicks in."},
+    "ja": {"title":"下の階にひだまりを","description":"最上階を隣に移してアイス屋には日陰を、花には日差しを。明日から動かせるのは一日一階。先に願いを見ておこう。"},
+    "ko": {"title":"아랫집에 햇살을","description":"맨 위층을 옆으로 옮겨 아이스크림 가게엔 그늘을, 꽃엔 햇살을 주세요. 내일부터는 하루 한 층만 옮길 수 있어요."},
+    "fr": {"title":"Du soleil pour les voisins","description":"Déplace un étage pour abriter le glacier et éclairer la fleur. Regarde les souhaits de demain, tu ne pourras alors déplacer qu’un étage par jour."},
+    "de": {"title":"Sonne für die Nachbarn","description":"Versetze Etagen für Schatten am Eisstand und Sonne für die Blume. Prüfe die Wünsche für morgen, denn dann ist nur noch ein Zug pro Tag erlaubt."},
+    "es": {"title":"Sol para los vecinos","description":"Mueve un piso para dar sombra al carrito de helados y sol a la flor. Mira los deseos de mañana, cuando solo podrás mover un piso al día."},
+    "pt-BR": {"title":"Sol para os vizinhos","description":"Mova um andar para dar sombra ao carrinho de sorvete e sol à flor. Confira os pedidos de amanhã, quando só poderá mover um andar por dia."},
+    "vi": {"title":"Để nắng cho hàng xóm","description":"Dời tầng trên cùng để che nắng cho xe kem và cho hoa tắm nắng. Xem trước mong muốn ngày mai, khi chỉ được dời một tầng mỗi ngày."},
+    "tr": {"title":"Komşuya Güneş","description":"Üst katı taşı, dondurmacıya gölge, çiçeğe güneş ver. Yarının dileklerine bak. Yarın günde tek kat taşıyabileceksin."},
+    "id": {"title":"Mentari untuk Tetangga","description":"Pindahkan lantai teratas agar gerobak es krim teduh dan bunga mendapat sinar. Intip keinginan besok. Mulai besok hanya satu lantai per hari."},
+    "zh-TW": {"title":"給樓下留點陽光","description":"把頂樓搬到隔壁，給冰攤遮陰，給花苗留光。先看看明天的願望，過了今天，每天就只能搬一層。"},
+    "ru": {"title":"Солнце для соседей","description":"Перенеси этаж, чтобы цветку досталось солнце, а тележке с мороженым — тень. Узнай желания на завтра, когда останется лишь один ход в день."},
+    "it": {"title":"Sole per i vicini","description":"Sposta un piano per dare ombra ai gelati e sole al fiore. Guarda i desideri di domani, quando potrai spostare un solo piano al giorno."}
+  },
+  color: "#fdf2df"
+}
+);
+// 第二十三辑结束

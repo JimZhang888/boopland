@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Faça 24 com quatro cartas. Treine por tema, resolva cinco desafios diários e reveja seus erros."
+    },
+    "vi": {
+      "description": "Làm 24 với 4 lá bài. Học theo chủ đề, chạy qua 5 ván mỗi ngày và xem lại những lỗi lầm."
+    },
+    "tr": {
+      "description": "Dört kartla 24'e çıkar. Konulara göre eğitim al, günde beş el ile yarış ve hataları tekrarla."
+    },
+    "id": {
+      "description": "Buat 24 dengan empat kartu. Latihan berdasarkan topik, balapan melalui lima tangan sehari dan melihat kesalahan."
+    },
+    "zh-TW": {
+      "description": "四張牌湊出 24。分層練習、每日五題，回看錯題找新解。"
+    },
+    "ru": {
+      "description": "Сделайте 24 с четырьмя картами. Тренируйтесь по темам, проигрывайте пять раз в день и повторяйте ошибки."
+    },
+    "it": {
+      "description": "Fai 24 con quattro carte. Allenati per argomento, gareggia con cinque mani al giorno e rivisita gli errori."
     }
   }
 }

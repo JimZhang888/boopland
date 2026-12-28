@@ -353,7 +353,8 @@
   });
   window.addEventListener('pagehide',()=>{if(audio)audio.suspend().catch(()=>{});});
   window.addEventListener('boopland:languagechange',()=>{render();if(dialog.open)renderDialog();});
-  if(typeof ResizeObserver==='function')new ResizeObserver(sizeScene).observe($('stage'));
+  // The frame contributes to the grid row's height. Write it after the layout pass.
+  if(typeof ResizeObserver==='function')new ResizeObserver(() => requestAnimationFrame(sizeScene)).observe($('stage'));
   else window.addEventListener('resize',sizeScene);
   $('notebook-sketch').innerHTML=A.sketch();
   I.apply(); render();

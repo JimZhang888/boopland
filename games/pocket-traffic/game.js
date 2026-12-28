@@ -1,10 +1,10 @@
 (function () {
   'use strict';
   const extraText = {
-    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico"],
-    workshop: ["维修限行","Repair zone","修理中の車","수리 구역","En réparation","Werkstatt","En reparación","Em manutenção"],
-    stuck: ["{id} 车维修中，不能移动","Car {id} is out of service","{id} は修理中で動かせません","{id} 차량 수리 중 · 이동 불가","Voiture {id} immobilisée","Auto {id} ist gesperrt","Vehículo {id} inmovilizado","Carro {id} imobilizado"],
-    note: ["带 × 的车不能动。两种模式独立存档。","Cars marked × stay put. Separate saves.","×の車は動かせません。進行は別々に保存。","× 차량은 고정됩니다. 모드별 저장.","Les voitures × sont fixes. Sauvegardes séparées.","Autos mit × stehen fest. Getrennte Spielstände.","Los coches con × no se mueven. Guardado independiente.","Carros com × não se movem. Progresso separado."]
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"],
+    workshop: ["维修限行","Repair zone","修理中の車","수리 구역","En réparation","Werkstatt","En reparación","Em manutenção", "Khu vực sửa chữa", "Tamir bölgesi", "Zona perbaikan", "維修限行", "Ремонтная зона", "Zona di riparazione"],
+    stuck: ["{id} 车维修中，不能移动","Car {id} is out of service","{id} は修理中で動かせません","{id} 차량 수리 중 · 이동 불가","Voiture {id} immobilisée","Auto {id} ist gesperrt","Vehículo {id} inmovilizado","Carro {id} imobilizado", "Xe {id} đã ngừng hoạt động", "{id} numaralı araç hizmet dışı", "Mobil {id} tidak bisa digunakan", "{id} 車維修中，不能移動", "Вагон {id} не эксплуатируется", "Auto {id} è fuori servizio"],
+    note: ["带 × 的车不能动。两种模式独立存档。","Cars marked × stay put. Separate saves.","×の車は動かせません。進行は別々に保存。","× 차량은 고정됩니다. 모드별 저장.","Les voitures × sont fixes. Sauvegardes séparées.","Autos mit × stehen fest. Getrennte Spielstände.","Los coches con × no se mueven. Guardado independiente.","Carros com × não se movem. Progresso separado.", "Xe có dấu x ở lại. Để riêng.", "X işareti olan arabalar dursun. Farklı kaydetme.", "Mobil yang ditandai × tetap ditempatkan. Memisahkan simpanan.", "帶 × 的車不能動。兩種模式獨立存檔。", "Автомобили, отмеченные ×, остаются на месте». Раздельные сохранения.", "Le auto contrassegnate con × rimangono in piedi. Salvataggi separati."]
   };
   BooplandI18n.register('pocket-trafficPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));

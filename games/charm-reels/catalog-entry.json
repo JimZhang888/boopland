@@ -12,6 +12,12 @@
     "fr": {"title": "La boîte aux charmes", "description": "Gardez vos symboles et façonnez les probabilités. Combinez vingt symboles et dix-huit charmes pour atteindre douze quotas d’encre."},
     "de": {"title": "Die Zeichenkiste", "description": "Halte Papiersymbole und verändere die Chancen. Verbinde zwanzig Symbole und achtzehn Talismane für zwölf Tintenziele."},
     "es": {"title": "La caja de amuletos", "description": "Conserva símbolos de papel y cambia las probabilidades. Combina veinte símbolos y dieciocho amuletos para cumplir doce cuotas de tinta."},
-    "pt-BR": {"title": "A caixa de amuletos", "description": "Segure símbolos de papel e mude as chances. Combine vinte símbolos e dezoito amuletos para cumprir doze metas de tinta."}
+    "pt-BR": {"title": "A caixa de amuletos", "description": "Segure símbolos de papel e mude as chances. Combine vinte símbolos e dezoito amuletos para cumprir doze metas de tinta."},
+    "vi": {"title":"Hộp bùa phép","description":"Giữ và trao đổi các ký hiệu để liên kết hàng, cột hoặc hàng xóm. Thu thập các ngôi sao và chơi lại tất cả mười hai chương với cùng một hạt giống."},
+    "tr": {"title":"Tılsım kutusu","description":"Satır, sütun veya komşuları bağlamak için simgeleri tut ve değiştir. Yıldızlar topla ve aynı tohum ile on iki bölümü tekrar oyna."},
+    "id": {"title":"Kotak Jimat","description":"Pegang dan tukar simbol untuk menghubungkan baris, kolom atau tetangga. Kumpulkan bintang dan mainkan kembali semua 12 bab dengan benih yang sama."},
+    "zh-TW": {"title":"符號奇匣","description":"保留、換位，沿橫排、縱列或相鄰格織出連鎖。收集支線星印，覆盤同種子的十二段挑戰。"},
+    "ru": {"title":"Шкатулка чар","description":"Удерживайте и обменивайте символы, чтобы связать строки, столбцы или соседей. Собирать звезды и переиграть все двенадцать глав с тем же семенем."},
+    "it": {"title":"Scrigno di amuleti","description":"Tenere premuto e scambiare simboli per collegare righe, colonne o vicini. Raccogliere le stelle e rigiocare tutti i dodici capitoli con lo stesso seme."}
   }
 }

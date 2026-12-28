@@ -80,8 +80,8 @@ test('mouse drag, illegal drop, fast production, save, reload and restart use li
   }finally{await context.close();}
 });
 
-test('all eight languages render without fallback keys or page errors',async()=>{
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+test('all fourteen languages render without fallback keys or page errors',async()=>{
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
     const {context,page,errors}=await open({width:390,height:844},lang);
     try{assert.equal(await page.locator('html').getAttribute('lang'),lang);assert(!/stack-village\./.test(await page.locator('body').innerText()));assert.equal(await page.title(),await page.evaluate(()=>BooplandI18n.t('stack-village.title')));await page.locator('#modal-action').click();await page.locator('#book').click();assert(!/stack-village\./.test(await page.locator('#modal-content').innerText()));await noPageOverflow(page);assert.deepEqual(errors,[]);}finally{await context.close();}
   }

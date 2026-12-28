@@ -7,6 +7,12 @@
     "fr": { "description": "Glissez pour former des suites et finir en tête. Essayez 12 fins de partie, une coupe en trois manches et changez de place pour rejouer." },
     "de": { "description": "Wische für Folgen und lege zuerst alle Karten ab. Übe 12 Endspiele, spiele drei Pokalrunden oder wechsle beim Nachspielen den Platz." },
     "es": { "description": "Desliza para formar escaleras y termina primero. Prueba 12 finales, una copa de tres rondas y repite desde otro asiento." },
-    "pt-BR": { "description": "Deslize para montar sequências e termine primeiro. Treine 12 finais, dispute uma copa de três rodadas e rejogue de outro lugar." }
+    "pt-BR": { "description": "Deslize para montar sequências e termine primeiro. Treine 12 finais, dispute uma copa de três rodadas e rejogue de outro lugar." },
+    "vi": {"description":"Nhấn để xây dựng và hoàn thành trước. Thử 12 trò cuối cùng, một cốc 3 người và chơi lại từ bất kỳ chỗ nào."},
+    "tr": {"description":"Koşuları inşa etmek ve birinci olmak için kaydır. 12 final oyunu, üçlü kupa ve her yerden tekrarlar deneyin."},
+    "id": {"description":"Swipe untuk membangun run dan selesai pertama. Coba 12 akhir permainan, tiga-deal cangkir dan replays dari kursi mana pun."},
+    "zh-TW": {"description":"滑選連牌，和兩位牌友爭上游。練十二道殘局，打三局積分賽，換座重走關鍵一手。"},
+    "ru": {"description":"Перетащить, чтобы построить запускает и закончить первым. Попробуйте 12 эндшпилей, кубки с тремя раздачами и повторы с любого места."},
+    "it": {"description":"Swipe per costruire corse e finire primo. Prova 12 endgame, una coppa a tre mani e replay da qualsiasi posto."}
   }
 }

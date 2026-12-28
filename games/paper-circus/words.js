@@ -69,6 +69,55 @@
       'Toque ou aperte Espaço quando a estrela chegar aos seus pés para passar pelos aros e tambores.','Siga a seta. ↑ Toque ou aperte Espaço. ↓ Segure Abaixar ou a seta para baixo até o pássaro passar.','Segure a tela ou a barra de espaço. Solte quando a curva chegar ao topo da próxima bola.',
       'Uma estrela por concluir, outra por não errar e outra por acertar pelo menos 70% com perfeição.','Conclua uma apresentação para liberar a de baixo.',
       'Muito cedo, espere um pouco','Pule um pouco antes','Fique abaixado até o pássaro passar','Mire um pouco mais longe','Mire um pouco mais perto'
+    ],
+    "vi": [
+      "Xiếc giấy", "Bắt đầu trình chiếu", "Chương trình", "Cách chơi", "Tạm dừng", "Bật âm", "Tắt âm", "Nhà", "Tiếp tục", "Thử lại", "Tiếp theo", "Đã hiểu", "Bắn vòng",
+      "Đường dây cao tốc", "Bóng nhảy", "Nhảy đi", "Vịt", "Giữ để nhắm", "Hoàn hảo", "Đoạn tốt nhất", "Điểm tốt nhất", "Tốt lắm!", "Thử lại", "Tất cả 12 buổi diễn đã kết thúc!",
+      "Nhấn khi ngôi sao đến chân anh", "Đi theo mũi tên khi ngôi sao đến gần", "Giữ để nhắm. Thả ra trên quả bóng tiếp theo.", "Nhấn hoặc nhấn Space khi ngôi sao đến chân bạn để xóa vòng và trống.",
+      "Xem mũi tên ở mỗi con chim. ↑ Nhấn hoặc nhấn Space để nhảy. ↓ Giữ Duck hoặc nút xuống cho đến khi con chim đi qua.", "Nhấn nút màn hình hoặc Space. Để cung chấm đến đỉnh của quả bóng tiếp theo, sau đó thả ra.",
+      "Một ngôi sao cho mỗi lần hoàn thành, không lỡ và ít nhất 70% hoàn hảo.", "Xoá một chương trình để mở khóa chương trình bên dưới.", "Quá sớm. Nhảy sau đi!",
+      "Nhảy sớm một chút đi", "Đứng thấp xuống cho đến khi chim bay qua", "Quá ngắn. Mục tiêu xa hơn.", "Quá xa. Mục tiêu gần hơn."
+    ],
+    "tr": [
+      "Kâğıt sirk", "Gösteriyi başlat", "Program listesi", "Nasıl oynanır", "Duraklatıldı", "Ses açık", "Ses kapalı", "Ev", "Devam et", "Tekrar dene", "Bir sonraki gösteri",
+      "Anladım", "Ateş halkaları", "Yüksek tel", "Topu atla", "^ Zıpla", "Ördek", "Nişan almaya tutun", "Kusursuz", "En iyi seri", "En iyi puan", "Çok güzel.",
+      "Tekrar dene", "On iki gösteri tamamlandı!", "Yıldız ayağına ulaştığında dokun", "Yıldız sana ulaştığında okları takip et", "Nişan almaya tutun. Bir sonraki topu bırak.",
+      "Yıldız ayağınıza ulaştığında, halkaları ve davulları temizlemek için Uzay tuşuna dokunun veya basın.", "Her kuş tarafından ok izleyin. ↑ Zıplamak için dokun veya Space tuşuna basın. ↓ Duck veya aşağı tuşunu kuş geçene kadar tutun.",
+      "Ekranı ya da Uzayı tut. Noktalı yayı bir sonraki topun tepesine ulaştır ve sonra bırak.", "Her birine bir yıldız, kaçırma yok ve en az %70 mükemmel.",
+      "Alttakinin kilidini açmak için bir gösteriyi temizle.", "Çok erken. Sonra atla!", "Biraz daha erken atla", "Kuş geçinceye kadar aşağıda kal", "Çok kısa. Daha uzakta hedef al.",
+      "Çok uzak. Daha yakından nişan al."
+    ],
+    "id": [
+      "Sirk Kertas", "Mulai pertunjukan", "Daftar", "Cara bermain", "Dijeda", "Suara aktif", "Suara mati", "Rumah", "Lanjutkan", "Coba lagi", "Berikutnya", "Paham",
+      "Api hoops", "Kabel tinggi", "Bola melompat", "Lompat", "↓ Bebek", "Tahan untuk mengarahkan", "Sempurna", "Jalur terbaik", "Skor terbaik", "Bagus sekali!",
+      "Coba lagi", "Semua 12 pertunjukan selesai!", "Tekan saat bintang mencapai kakimu", "Ikuti panah sebagai bintang mencapai Anda", "Tahan untuk mengarahkan. Lepaskan bola berikutnya.",
+      "Tekan atau tekan Space saat bintang mencapai kaki Anda untuk menghilangkan lingkaran dan drum.", "Perhatikan panah di setiap burung. ↑ Tap atau tekan Space untuk melompat. ↓ Pegang Duck atau tombol ke bawah sampai burung melewati.",
+      "Tahan layar atau Space. Biarkan busur bertitik mencapai bagian atas bola berikutnya, lalu lepaskan.", "Satu bintang untuk setiap selesai, tidak ada kegagalan dan setidaknya 70% sempurna.",
+      "Kosongkan pertunjukan untuk membuka yang di bawahnya.", "Terlalu cepat. Lompat nanti!", "Lompat sedikit lebih awal", "Tetap rendah sampai burung melewati",
+      "Terlalu pendek. Aim jauh.", "Terlalu jauh. Aim lebih dekat."
+    ],
+    "zh-TW": [
+      "紙上馬戲團", "開始演出", "節目單", "玩法", "暫停", "開啟聲音", "關閉聲音", "回到開場", "繼續演出", "重新挑戰", "下一場", "知道了", "穿火圈", "走鋼索", "跳綵球", "↑ 起跳", "↓ 俯身", "按住蓄力", "完美", "最高連擊", "本場最佳", "演出成功",
+      "再來一次吧", "十二場圓滿謝幕", "星星到腳下，點一下起跳", "星星到腳下，按箭頭跳或俯身", "按住瞄準，落點對準球頂再鬆開", "星星到腳下時，輕點畫面或按空格跳過火圈和鼓。", "看飛鳥旁的箭頭。↑ 輕點或按空格起跳，↓ 按住俯身鍵或方向鍵 ↓，讓高飛的鳥過去。", "按住畫面或空格，虛線會來回伸縮。落點對準下一顆球的頂部時鬆開。",
+      "每項一星 · 完成演出、全程無失誤、至少七成完美。", "每列從上往下解鎖，過關後可重演。", "跳早了，晚一點起跳", "起跳要再早一點", "按住俯身，等飛鳥經過", "差一點，落點再遠些", "跳過頭了，落點再近些"
+    ],
+    "ru": [
+      "Бумажный цирк", "Начало шоу", "Программа", "Как играть", "Пауза", "Звук вкл.", "Звук выкл.", "Дом", "Продолжить", "Ещё раз", "Следующее шоу", "Понятно",
+      "Огненные обручи", "Высокая проводка", "Хоппер", "↑ Прыжок", "↓ Утка", "В разбивке по доходам", "Идеально", "Лучшая серия", "Лучший результат", "Браво!",
+      "Ещё раз", "Все двенадцать шоу закончены!", "Нажмите, когда звезда достигает ваших ног", "Следуйте стрелке, как звезда достигает вас", "Подержи, чтобы прицелиться. Отпустите над следующим мячом.",
+      "Нажмите или нажмите пробел, как звезда достигает ваших ног, чтобы очистить обруч и барабаны.", "Смотрите стрелку каждой птицы. ↑ Нажмите или нажмите пробел, чтобы прыгать. ↓ Держите Утка или вниз ключ, пока птица проходит.",
+      "Удерживайте экран или пробел. Пусть пунктирная дуга достигает вершины следующего шара, а затем отпустите.", "Одна звезда за каждое завершение, без промахов и по крайней мере 70% идеально.",
+      "Очистить шоу, чтобы разблокировать один под ним.", "Слишком рано. Прыгайте позже!", "Прыгай немного раньше", "Оставайтесь низко, пока птица не пройдет",
+      "Слишком коротко. Цель дальше.", "Слишком далеко. Прицеливайся ближе."
+    ],
+    "it": [
+      "Circo di carta", "Inizia lo spettacolo", "Programma", "Come si gioca", "In pausa", "Audio attivo", "Audio spento", "Casa", "Riprendi", "Riprova", "Prossimo spettacolo",
+      "Capito", "Cerchi di fuoco", "Alto filo metallico", "Salto di palla", "↑ Salta", "↓ Anatra", "Per potere d'acquisto", "Perfetto", "La migliore striscia",
+      "Miglior punteggio", "Man Dong-jae!", "Riprova", "Tutti i dodici spettacoli completi!", "Tocca quando la stella raggiunge i tuoi piedi", "Segui la freccia mentre la stella ti raggiunge",
+      "Tenere premuto per mirare. Rilasciare sopra la palla successiva.", "Toccare o premere Spazio come la stella raggiunge i piedi per cancellare cerchi e tamburi.",
+      "Guarda la freccia di ogni uccello. ↑ Toccare o premere Spazio per saltare. ↓ Tenere Duck o il tasto giù fino a quando l'uccello passa.", "Tenere premuto lo schermo o lo spazio. Lascia che l'arco puntinato raggiunga la parte superiore della palla successiva, poi rilascialo.",
+      "Una stella a testa per la finitura, nessuna mancanza e almeno il 70% perfetto.", "Cancella uno spettacolo per sbloccare quello sottostante.", "Troppo presto. Salta più tardi!",
+      "Salta un po' prima", "Resta basso finché l'uccello non passa", "Troppo breve. Mira più lontano.", "Troppo lontano. Mira più vicino."
     ]
   };
   const specials={
@@ -79,7 +128,13 @@
     fr:['Rappel','Trois vies, numéros aléatoires et séries sans fin.'],
     de:['Zugabe','Drei Herzen, endlose Zufallsfolgen. Deine Serie läuft weiter.'],
     es:['Otra ronda','Tres vidas y números aleatorios sin fin. Conserva la racha.'],
-    'pt-BR':['Bis','Três vidas e números aleatórios sem fim. Mantenha a sequência.']
+    'pt-BR':['Bis','Três vidas e números aleatórios sem fim. Mantenha a sequência.'],
+    "vi": ["Lại nữa","Ba trái tim, những hành động ngẫu nhiên vô tận. Giữ vững mạch lạc của mình."],
+    "tr": ["Yine","Üç kalp, sonsuz rastgele hareketler. Süreçlerinizi canlı tutun."],
+    "id": ["Lagi","Tiga hati, aksi acak tak berakhir. Jaga kelanjutanmu."],
+    "zh-TW": ["無盡加演","三顆心，隨機節目，連擊跨場累計。"],
+    "ru": ["Энкор","Три сердца, бесконечные случайные действия. Держи свою линию живым."],
+    "it": ["Ancora","Tre cuori, infiniti atti casuali. Mantieni viva la tua striscia."]
   };
   const aerial={
     'zh-CN':['空中飞人','虚线落在星台上时，点一下起跳','向右荡时，虚线落在星台上就点一下。腾空亮星时再点可翻身加 75 分，错过时机则失去本次完美。','过双环，星星到脚下时按住起跳','↑ 长按跳','翻身','向右荡时再跳','亮星了！再点翻身','翻身成功 +75','翻身没踩准','本场完美','全程最高连击'],
@@ -89,18 +144,50 @@
     fr:['Trapèze','Touchez quand la courbe atteint la barre','Vers la droite, touchez quand la courbe atteint la barre étoilée. Touchez encore à l’éclair pour un salto de 75 points. Un décalage coûte le parfait.','Double cercle ? Maintenez le saut à l’étoile.','↑ Saut long','Salto','Attendez le retour vers la droite','Touchez pour un salto !','Salto +75','Salto décalé','Parfaits du numéro','Série globale'],
     de:['Trapez','Tippe, wenn die Kurve die Sternstange trifft','Schwing nach rechts. Tippe, wenn die Kurve die Sternstange trifft. Tippe beim Aufblitzen für einen Salto mit 75 Punkten. Bei falschem Timing entfällt das Perfekt.','Doppelring? Am Stern gedrückt halten.','↑ Langsprung','Salto','Warte auf den Schwung nach rechts','Tippen für Salto!','Salto +75','Salto verpasst','Perfekt in dieser Show','Gesamtserie'],
     es:['Trapecio','Toca cuando la curva llegue a la barra','Al ir a la derecha, toca cuando la curva alcance la barra con estrella. Toca al destello para una voltereta de 75 puntos. Un fallo anula el perfecto.','En aros dobles, mantén pulsado al llegar la estrella.','↑ Salto largo','Girar','Espera el impulso hacia la derecha','¡Toca para girar!','Giro +75','Giro a destiempo','Perfectos del acto','Racha global'],
-    'pt-BR':['Trapézio','Toque quando a curva alcançar a barra','Ao ir para a direita, toque quando a curva chegar à barra com estrela. Toque no brilho para girar e ganhar 75 pontos. Errar o giro tira o perfeito.','Aros duplos? Segure o salto na estrela.','↑ Salto longo','Girar','Espere o balanço para a direita','Toque para girar!','Giro +75','Giro fora de hora','Perfeitos do ato','Série geral']
+    'pt-BR':['Trapézio','Toque quando a curva alcançar a barra','Ao ir para a direita, toque quando a curva chegar à barra com estrela. Toque no brilho para girar e ganhar 75 pontos. Errar o giro tira o perfeito.','Aros duplos? Segure o salto na estrela.','↑ Salto longo','Girar','Espere o balanço para a direita','Toque para girar!','Giro +75','Giro fora de hora','Perfeitos do ato','Série geral'],
+    "vi": [
+      "Đường thẳng", "Nhấn khi các chấm đến thanh sao", "Đi phải. Nhấn khi cung đổ xuống thanh sao. Nhấn lại vào đèn flash để lật 75 điểm. Không đúng lúc thì sẽ mất một cái hoàn hảo.",
+      "Băng ghế kết nối? Nhảy vào ngôi sao.", "Chờ chút", "Lật", "Chờ cho đến khi có cú ném đúng", "Nhấn để lật!", "Lật ngược +75", "Đi thôi", "Đạo diễn hoàn hảo",
+      "Chạy dòng"
+    ],
+    "tr": [
+      "Trapez", "Noktalar yıldız çubuğuna ulaştığında tıklayınız", "Sağa dön. Yay yıldız çubuğuna düştüğünde bas. 75 puanlık bir flip için flaş'a tekrar dokun. Yanlış zamanlama mükemmele mal oluyor.",
+      "Bağlantılı çubuk mu? Yıldıza atla.", "↑ Atlamayı durdur", "Dönüştür", "Doğru salınım için bekle", "Flip dokunmak!", "Ters +75", "Ritmi değiştir", "Aktris mükemmeldir",
+      "Çizgiyi yürüt"
+    ],
+    "id": [
+      "Trapezoid", "Tekan ketika titik-titik mencapai bar bintang", "Berbalik ke kanan. Tekan ketika busur jatuh di bar bintang. Tekan lagi pada flash untuk flip 75 poin. Kesalahan waktu akan membuatmu sempurna.",
+      "Terhubung hoops? Tahan Lompat ke bintang.", "↑ Tahan lompatan", "Ke dinding", "Tunggu untuk swing yang benar", "Tap untuk flip!", "Terbalik +75", "Aku tak bisa berbalik",
+      "Bertindak sempurna", "Jalankan garis"
+    ],
+    "zh-TW": ["空中飛人","虛線落在星臺上時，點一下起跳","向右蕩時，虛線落在星臺上就點一下。騰空亮星時再點可翻身加 75 分，錯過時機則失去本次完美。","過雙環，星星到腳下時按住起跳","↑ 長按跳","翻身","向右蕩時再跳","亮星了！再點翻身","翻身成功 +75","翻身沒踩準","本場完美","全程最高連擊"],
+    "ru": [
+      "Авиапилот", "Нажмите, когда точки достигают звезды бар", "Поворачивай направо. Нажмите, когда дуга приземляется на звезду бар. Нажмите еще раз на вспышку для 75-пункта флип. Неверное время стоит совершенства.",
+      "Связанные обручи? Удерживайте Перейти к звезде.", "Прыжок с удержанием", "Флип", "Ждать правильного поворота", "Нажмите, чтобы перевернуть!", "Переворот +75",
+      "Флип-оф-бит", "Акт перфекта", "Стрейк"
+    ],
+    "it": [
+      "Trapezio", "Toccare quando i punti raggiungono la barra stella", "Svolta a destra. Toccare quando l'arco atterra sulla barra stella. Tocca di nuovo il flash per un flip di 75 punti. Mistiming costa un perfetto.",
+      "Cerchi collegati? Salta alla stella.", "↑ tieni premuto jump", "Capovolgi", "Aspettare il momento giusto", "Toccare per capovolgere!", "Capovolgi +75",
+      "E' stato un errore", "L'atto perfetto", "Il massimo della potenza"
+    ]
   };
   for (const [lang,values] of Object.entries(words)) {
     const [encore,marathon]=specials[lang];
     const [act3,tip3,how3,longer,longJump,flipButton,returning,flipNow,flip,wobble,actPerfect,runCombo]=aerial[lang];
-    const encoreBest={'zh-CN':'加演纪录',en:'Encore best',ja:'アンコール最高点',ko:'앙코르 최고점',fr:'Record du rappel',de:'Zugaberekord',es:'Récord de rondas','pt-BR':'Recorde do bis'}[lang];
+    const encoreBest={'zh-CN':'加演纪录',en:'Encore best',ja:'アンコール最高点',ko:'앙코르 최고점',fr:'Record du rappel',de:'Zugaberekord',es:'Récord de rondas','pt-BR':'Recorde do bis', "vi": "Tốt nhất", "tr": "Daha iyi", "id": "Lebih baik lagi", "zh-TW": "加演紀錄", "ru": "Еще лучше", "it": "Ancora il migliore"}[lang];
     const [sooner,later,nearer,farther]={
       'zh-CN':['再早一点','再晚一点','再近一点','再远一点'],
       en:['Earlier','Later','Closer','Farther'],ja:['早めに','遅めに','手前へ','奥へ'],
       ko:['조금 빨리','조금 늦게','더 가깝게','더 멀리'],fr:['Plus tôt','Plus tard','Plus près','Plus loin'],
       de:['Früher','Später','Näher','Weiter'],es:['Antes','Después','Más cerca','Más lejos'],
-      'pt-BR':['Antes','Depois','Mais perto','Mais longe']
+      'pt-BR':['Antes','Depois','Mais perto','Mais longe'],
+      "vi": ["Trước đó","Sau","Gần hơn","Xa hơn"],
+      "tr": ["Daha önce","Daha sonra","Daha yakın","Daha uzak"],
+      "id": ["Sebelumnya","Nanti","Lebih dekat","Jauh"],
+      "zh-TW": ["再早一點","再晚一點","再近一點","再遠一點"],
+      "ru": ["Ранее","Позже","Ближе","Дальше"],
+      "it": ["Prima","Più tardi","Più vicino","Più lontano"]
     }[lang];
     words[lang]={sooner,later,nearer,farther,encoreBest,act3,tip3,how3,longer,longJump,flipButton,returning,flipNow,flip,wobble,actPerfect,runCombo,encore,marathon,...Object.fromEntries(keys.map((k,i)=>[k,values[i]]))};
   }

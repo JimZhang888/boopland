@@ -41,6 +41,54 @@
       'Nascentes nas dunas','Fases','Como jogar','Arraste para cavar até os vasos','Mostrar ou ocultar uma rota','Desfazer o último traço','Recomeçar','Recuperar','Fechar','Regar','Pausar','Continuar','Próxima',
       'Cave canais e solte a água. Encha cada vaso para as flores desabrocharem.','Regue também o botão dourado para ganhar uma estrela ao concluir a fase.','Recupere a água sem apagar os canais. Você pode cavar enquanto a água corre.','Toque na lâmpada para ver um caminho possível.','A água sai pelo fundo dos vasos cheios.','A água entra na concha sob a seta e sai por baixo da concha da mesma cor.',
       'Toque em Regar para soltar a água','Cave dos dois lados da pedra','Encha todos os vasos','Nascente bloqueada. Cave mais fundo.','Água parada. Cave ou recupere a água.','Faltou água. Recupere e tente de novo.','Floresceram!','Todas as dunas floriram!','Arraste para cavar até cada vaso','Pausa · Você ainda pode cavar','Concluída','Bloqueada'
+    ],
+    "vi": [
+      "Dẫn nước qua cát", "Chọn màn", "Cách chơi", "Kéo qua cát để tưới cho cây", "Bật/ tắt gợi ý đường", "Hủy vết chạm cuối", "Chơi lại", "& Lật lại", "Đóng",
+      "Lưu lượng", "Tạm dừng", "Tiếp tục", "Tiếp", "Đào một cái kênh, rồi để nước chảy. Lấy hết những cái bình để làm cho hoa nở.", "Đổ nước vào hoa vàng để có một ngôi sao khi anh xong việc.",
+      "Đưa nước về để giữ kênh của anh. Anh cũng có thể đào khi nước chảy.", "Nhấn vào bóng đèn để xem một con đường có thể.", "Nồi đầy nước thì đổ xuống dưới.",
+      "Nước vào vỏ dưới mũi tên và rời vỏ tương ứng.", "Nhấn Flow để tưới nước cho các chậu", "Đào dọc hai bên sườn núi", "Lấy hết vào", "Lưỡi cưa bị tắc. Đào sâu hơn.",
+      "Nước bị kẹt. Đào xuống hoặc quay lại.", "Không đủ nước. Quay lại để thử lại.", "Hoa nở!", "Tất cả cồn cát đều nở hoa!", "Kéo để đào kênh vào mỗi cái bình",
+      "Tạm dừng · Bạn vẫn có thể đào", "Đã qua", "Đã khóa"
+    ],
+    "tr": [
+      "Kumda pınar", "Bölümler", "Nasıl oynanır", "Kumları tırmanıp çuvalları sulamak için", "Yol işaretlerini değiştir", "Son vuruşu geri al", "Baştan", "Geri dön",
+      "Kapat", "Akış", "Duraklat", "Devam et", "İleri", "Bir kanal kaz, sonra suyun akmasına izin ver. Çiçeklerin çiçek açması için her bir kaptan doldur.",
+      "Bittiğinde yıldız için altın tomurcuğu da sulayacaksın.", "Kanallarınızı korumak için suyu geri çekin. Su aktığında da kazabilirsiniz.", "Bir olası rotayı görmek için ampulü dokun.",
+      "Tam kaplar alttan akıyor.", "Su ok altındaki kabuğa girer ve eşleşen kabuğu bırakır.", "Potları sulamak için Flow'a dokun", "Yaylanın her iki tarafında kaz",
+      "Her kapta doldur", "Yay bloklandı. Daha derine in.", "Su kapalı. İndir ya da geri dön.", "Çok az su. Tekrar denemek için geri dön.", "Çiçek açıyor!",
+      "Tüm kum tepeleri çiçeklendi!", "Her bir pot için bir kanal kazmak için çek", "Duraklatıldı · Hala kazabilirsin", "Geçildi", "Kilitli"
+    ],
+    "id": [
+      "Mata Air di Bukit Pasir", "Level", "Cara bermain", "Seret melalui pasir untuk memberi air pada pot", "Togol petunjuk rute", "Batalkan gerakan terakhir",
+      "Ulang", "Ulangi", "Tutup", "Aliran", "Jeda", "Lanjutkan", "Lanjut", "Gantung saluran, lalu biarkan air mengalir. Isi setiap pot untuk membuat bunga berbunga.",
+      "Airlah bunga emas juga untuk bintang ketika kau selesai.", "Rewind air untuk menjaga saluran Anda. Kau juga bisa menggali saat air mengalir.",
+      "Tekan bohlam untuk melihat satu rute yang mungkin.", "Pot penuh mengalir melalui dasar.", "Air masuk ke dalam cangkang di bawah panah dan meninggalkan cangkang yang sesuai.",
+      "Tap Flow untuk memberi air pada pot", "Gantung di kedua sisi bukit", "Isi setiap pot", "Spring terblokir. Cari lebih dalam.", "Air terperangkap. Digging down atau rewind.",
+      "Terlalu sedikit air. Ulangi untuk mencoba lagi.", "Berbunga!", "Semua bukit berbunga!", "Seret untuk menggali sebuah saluran ke setiap pot", "Dijeda · Kau masih bisa menggali",
+      "Selesai", "Terkunci"
+    ],
+    "zh-TW": [
+      "沙丘引泉", "選關", "玩法", "劃開沙土，把水引到花盆", "顯示或隱藏路線", "復原一筆", "重新挖", "收回泉水", "關閉", "放水", "暫停", "繼續", "下一關", "劃出水道，再放水。每盆都接滿水，花就開了。", "順路澆開金色花苞，過關多得一顆星。", "收回泉水，保留水道。也可以邊放水邊挖。",
+      "點燈泡看一條可行的路線。", "盆滿後，水從盆底流出。", "水從上方帶箭頭的貝殼進入，從同色貝殼下方流出。", "點放水，看看花開了嗎", "沿石尖兩邊挖，讓水分流", "澆滿所有花盆", "泉口堵住了，再挖深一點", "水積住了，向下挖或收回泉水", "水不夠了，收回泉水再試", "花開啦！",
+      "沙丘花園盛開了！", "劃出水道，澆開所有花", "已暫停，還可以挖沙", "已過關", "未解鎖"
+    ],
+    "ru": [
+      "Родник в дюнах", "Уровни", "Как играть", "Перетащите через песок, чтобы полить горшки", "Переключить подсказку маршрута", "Отменить последний ход",
+      "Заново", "Перематывать", "Закрыть", "Поток", "Пауза", "Продолжить", "Далее", "Выкопать канал, а потом позволить воде течь. Заполните каждый горшок, чтобы сделать цветы цветения.",
+      "Вода золотой бутоны тоже для звезды, когда вы закончите.", "Перематывать воду, чтобы сохранить ваши каналы. Вы также можете копать, как вода течет.",
+      "Нажмите на лампу, чтобы увидеть один возможный маршрут.", "Полные горшки сливаются через дно.", "Вода входит в раковину под стрелкой и выходит из соответствующей раковины.",
+      "Нажмите поток, чтобы полить горшки", "Копайте по обе стороны от хребта", "Заполнить каждый горшок", "Пружина заблокирована. Копайте глубже.", "Вода застряла. Копайте или перематривайте.",
+      "Слишком мало воды. Перемотайте назад, чтобы попытаться снова.", "В цвету!", "Все дюны в цвету!", "Перетащите, чтобы копать канал в каждом горшке",
+      "Пауза · Вы все еще можете копать", "Пройдено", "Заблокировано"
+    ],
+    "it": [
+      "Sorgente tra le dune", "Livelli", "Come si gioca", "Trascinare attraverso la sabbia per innaffiare i vasi", "Attivare un suggerimento di percorso",
+      "Annullare l'ultimo tratto", "Ricomincia", "Riavvolgi", "Chiudi", "Flusso", "Pausa", "Riprendi", "Avanti", "Scava un canale, poi lascia che l'acqua scorra. Riempire ogni vaso per rendere i fiori fiorire.",
+      "Innaffia anche il germoglio d'oro per una stella quando hai finito.", "Riavvolgi l'acqua per mantenere i tuoi canali. Puoi anche scavare mentre l'acqua scorre.",
+      "Toccare la lampadina per vedere un percorso possibile.", "I vasi pieni drenano attraverso il fondo.", "L'acqua entra nel guscio sotto la freccia e lascia il guscio corrispondente.",
+      "Toccare Flow per innaffiare i vasi", "Scava lungo entrambi i lati del crinale", "Riempi ogni vaso", "Molla bloccata. Scava più in profondità.", "Acqua intrappolata. Scava o riavvolgi.",
+      "Troppa poca acqua. Torna indietro per riprovare.", "In fiore!", "Tutte le dune in fiore!", "Trascinare per scavare un canale per ogni piatto", "In pausa · Puoi ancora scavare",
+      "Superato", "Bloccato"
     ]
   };
   BooplandI18n.register('sand-springs',Object.fromEntries(Object.entries(catalogue).map(([lang,row])=>

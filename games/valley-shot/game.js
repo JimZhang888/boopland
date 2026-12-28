@@ -225,7 +225,7 @@
         }
       }
       const last=shots.at(-1);
-      if(last&&clock>last.time+last.dt+1.15)$('feedback').hidden=true;
+      if(last&&clock>last.time+last.dt+1.15&&!$('feedback').hidden)$('feedback').hidden=true;
     }
     paint();frame=requestAnimationFrame(tick);
   }

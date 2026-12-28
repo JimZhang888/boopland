@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Empurre a casinha",
       "description": "Ajude o ratinho a mover a casa empurrando as paredes. Alinhe a porta com a bandeira vermelha e saia."
+    },
+    "vi": {
+      "title": "Đẩy nhà đi nào",
+      "description": "Hãy giúp con chuột đẩy tường để di chuyển nhà. Đặt cờ lên cửa và ra ngoài."
+    },
+    "tr": {
+      "title": "Yürüyen ev",
+      "description": "Farenin duvarları itmesine ve kulübeyi hareket ettirmesine yardım et. Bayrakla kapıyı sırala ve dışarı çık."
+    },
+    "id": {
+      "title": "Rumah Berjalan",
+      "description": "Bantuan tikus mendorong dinding untuk memindahkan pondok. Jajarkan pintu dengan bendera dan keluar."
+    },
+    "zh-TW": {
+      "title": "推著小屋走",
+      "description": "幫小鼠繞過衣櫃，頂著牆挪動整座小屋。門一對準紅旗，就能走出去啦。"
+    },
+    "ru": {
+      "title": "Движущийся домик",
+      "description": "Помощь мыши нажать стены, чтобы переместить коттедж. Выстроить дверь с флагом и выйти."
+    },
+    "it": {
+      "title": "Casetta in viaggio",
+      "description": "Aiuta il mouse spingere le pareti per spostare il cottage. Allineate la porta con la bandiera e uscite."
     }
   }
 }

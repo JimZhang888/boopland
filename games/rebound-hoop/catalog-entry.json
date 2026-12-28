@@ -37,6 +37,30 @@
     "pt-BR": {
       "title": "Revezamento de cestas",
       "description": "Arraste a cesta para guiar cada rebote. Toque as estrelas em ordem e pegue a bola no fim."
+    },
+    "vi": {
+      "title": "Tiếp sức rổ bóng",
+      "description": "Kéo vòng để điều khiển mỗi cú nảy. Đánh các ngôi sao theo thứ tự, rồi bắt một con cuối cùng."
+    },
+    "tr": {
+      "title": "Pota yarışı",
+      "description": "Her bir sıçramayı yönetmek için halkayı çek. Yıldızlara sırayla vur, sonra son bir kez daha yakala."
+    },
+    "id": {
+      "title": "Estafet Ring Basket",
+      "description": "Tarik hoop untuk memandu setiap tendangan. Hit bintang dalam urutan, lalu membuat satu tangkapan terakhir."
+    },
+    "zh-TW": {
+      "title": "籃筐接力",
+      "description": "左右拖筐，用落點改變下一跳。依次碰亮金星，最後穩穩接住球。"
+    },
+    "ru": {
+      "title": "Эстафета корзин",
+      "description": "Перетащите обруч, чтобы направлять каждый прыжок. Попасть звезды в порядке, а затем сделать один последний лов."
+    },
+    "it": {
+      "title": "Staffetta a canestro",
+      "description": "Trascinare il cerchio per guidare ogni rimbalzo. Colpisci le stelle in ordine, poi fai un'ultima cattura."
     }
   }
 }

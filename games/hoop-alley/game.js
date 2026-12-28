@@ -328,7 +328,7 @@ function tick(){
     }
   }
   bounce*=.9;
-  particles=particles.filter(p=>{p.x+=p.vx*STEP;p.y+=p.vy*STEP;p.vy+=620*STEP;p.life-=STEP;return p.life>0})
+  if(particles.length)particles=particles.filter(p=>{p.x+=p.vx*STEP;p.y+=p.vy*STEP;p.vy+=620*STEP;p.life-=STEP;return p.life>0})
 }
 function dot(x,y,r,color,edge){
   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
@@ -401,13 +401,20 @@ function draw(){
     ctx.fillStyle=p.color;ctx.fillRect(-3,-6,6,12);ctx.restore()
   }
 }
+let scheduled=false;
+function schedule(){
+  if(scheduled||overlay||document.hidden)return;
+  scheduled=true;
+  requestAnimationFrame(frame)
+}
 function frame(now){
+  scheduled=false;
   if(!overlay&&!document.hidden){
     acc+=Math.min(.2,Math.max(0,(now-(frameTime||now))/1000));
     while(acc>=STEP&&!overlay){tick();acc-=STEP}
     draw()
   }
-  frameTime=now;requestAnimationFrame(frame)
+  frameTime=now;schedule()
 }
 function launch(){
   if(!drag?.valid||shot||overlay){drag=null;hint();return}
@@ -458,7 +465,8 @@ function stars(n){
   return '<div class="stars">'+[1,2,3].map(j=>icon('star',j<=n?'':'dim')).join('')+'</div>'
 }
 function hide(){
-  overlay='';dialog.close();acc=0;frameTime=0;if(document.activeElement!==document.body)view.focus({preventScroll:true})
+  overlay='';dialog.close();acc=0;frameTime=0;schedule();
+  if(document.activeElement!==document.body)view.focus({preventScroll:true})
 }
 function action(name,svg,fn,main=false){
   const el=document.createElement('button');
@@ -531,6 +539,7 @@ function suspend(){
 }
 function wake(){
   frameTime=0;
+  schedule();
   if(data.sound&&!document.hidden&&audio)enableSound()
 }
 document.addEventListener('visibilitychange',()=>document.hidden?suspend():wake());
@@ -541,5 +550,5 @@ window.addEventListener('focus',wake);
 window.addEventListener('pagehide',suspend);
 window.addEventListener('pageshow',wake);
 window.addEventListener('boopland:languagechange',refresh);
-reset();new ResizeObserver(resize).observe(view);requestAnimationFrame(frame)
+reset();new ResizeObserver(resize).observe(view)
 })();

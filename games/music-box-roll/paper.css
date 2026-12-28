@@ -316,3 +316,7 @@ body[data-mode=design] #toolsRow {gap:3px}
 @media(min-width:921px) and (min-height:601px) {
  #friend[src="bird.webp"] {scale:-1 1}
 }
+
+@media (max-width: 480px) {
+  :lang(ru) #songTitle { font: bold 20px/1.1 Georgia, serif; letter-spacing: normal; }
+}

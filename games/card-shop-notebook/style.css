@@ -248,3 +248,7 @@ html body, body .modal, body button.primary:enabled:not(.paused) {background-ima
 @media(max-width:380px){.topbar:has(#club b) .back{max-width:24%}#club:has(b){gap:2px;font-size:.7rem;max-width:46%;white-space:normal}#club:has(b) svg{width:20px;flex:none}}
 
 .topbar .back, .modal-footer a { display:flex; align-items:center; min-height:40px; }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#stats .stat, #stats span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

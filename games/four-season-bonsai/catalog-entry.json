@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Bonsai das estações",
       "description": "Pode, curve os galhos e guie os brotos em direção à luz. Reveja seu bonsai crescer ao longo das estações."
+    },
+    "vi": {
+      "title": "Một cây bốn mùa",
+      "description": "Cắt tỉa, dây và dẫn những chồi mới tới ánh sáng. Trồng cây bonsai qua các mùa và chơi lại mỗi lượt."
+    },
+    "tr": {
+      "title": "Bir ağaç dört mevsim",
+      "description": "Yeni yaprakları ışığa doğru kesin, telleyin ve yönlendirin. Mevsimler boyunca bir bonsai yetiştirir ve her tur tekrar oynar."
+    },
+    "id": {
+      "title": "Satu Pohon Empat Musim",
+      "description": "Potong, kabel dan panduan baru menumbuhkan ke arah cahaya. Tumbuhkan bonsai melalui musim dan bermain ulang setiap putaran."
+    },
+    "zh-TW": {
+      "title": "一樹四季",
+      "description": "剪一枝，牽一彎，讓新芽追著光長。養出自己的四季盆景，回放它從幼苗長成的每一步。"
+    },
+    "ru": {
+      "title": "Дерево и времена года",
+      "description": "Обрезать, провести провод и направить новые побеги к свету. Растут бонсай через сезоны и переиграть каждый ход."
+    },
+    "it": {
+      "title": "Un albero, quattro stagioni",
+      "description": "Potare, filo e guidare nuovi germogli verso la luce. Fai crescere un bonsai attraverso le stagioni e rigioca ogni turno."
     }
   }
 }

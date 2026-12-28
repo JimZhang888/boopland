@@ -69,7 +69,7 @@ test('all locales translate dynamic screens, titles and links without resetting 
   try{
     await page.locator('[data-action="begin"]').click();await page.locator('[data-action="open"]').click();
     const snap=await state(page);
-    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']) {
+    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']) {
       await page.evaluate(lang=>BooplandI18n.setLanguage(lang),lang);assert.deepEqual(await state(page),snap);
       assert.equal(await page.title(),require('./texts.js')[lang].title);assert.equal(await page.locator('.pack-cards svg').count(),3);
       const body=await page.locator('body').innerText();assert(!body.includes('cardShop.')&&!body.includes('undefined'));

@@ -10,11 +10,11 @@ test('28 distinct room identities with resources, nine notes and three devices',
   assert.equal(E.NOTE_IDS.length,9);assert.equal(E.CHAPTERS.length,3);
   for(const room of E.ROOMS){assert.ok(room.steps>=0&&room.keys>=0&&room.cost>=0);for(const lang of Object.values(L))assert.ok(lang['room_'+room.id]);}
 });
-test('all eight languages have every key, without Chinese fallbacks',()=>{
-  const keys=Object.keys(L.en).sort();assert.equal(Object.keys(L).length,8);
+test('all fourteen languages have every key, without Chinese fallbacks',()=>{
+  const keys=Object.keys(L.en).sort();assert.equal(Object.keys(L).length,14);
   for(const [code,dict] of Object.entries(L)){
     assert.deepEqual(Object.keys(dict).sort(),keys);assert.ok(Object.values(dict).every(t=>typeof t==='string'&&t.length));
-    if(!['zh-CN','ja'].includes(code))assert.ok(Object.values(dict).every(t=>!/[\u4e00-\u9fff]/.test(t)),code);
+    if(!['zh-CN','zh-TW','ja'].includes(code))assert.ok(Object.values(dict).every(t=>!/[\u4e00-\u9fff]/.test(t)),code);
   }
 });
 test('rotation cycles and cardinal opposites are correct',()=>{

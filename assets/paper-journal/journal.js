@@ -1,0 +1,243 @@
+/* Shared bindings for the two illustrated puzzle books. No network or build step. */
+const Ink=(()=>{
+  const ink='#524636';
+  const paint=(f,s,w,a)=>`fill="${f}" stroke="${s}" stroke-width="${w}" ${a}`;
+  const P=(d,f='none',s=ink,w=2,a='')=>`<path d="${d}" ${paint(f,s,w,a)}/>`;
+  const E=(x,y,r,h,f,s='none',w=2,a='')=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" ${paint(f,s,w,a)}/>`;
+  const C=(x,y,r,...args)=>E(x,y,r,r,...args);
+  const R=(x,y,b,h,r,f,s='none',w=2,a='')=>`<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${r}" ${paint(f,s,w,a)}/>`;
+  const G=(t,body,a='')=>`<g transform="${t}" ${a}>${body}</g>`;
+  const at=(x,y,scale=1,rot=0)=>`translate(${x} ${y}) rotate(${rot}) scale(${scale})`;
+  const T=(x,y,size,text,col=ink,a='')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="600" text-anchor="middle" fill="${col}" ${a}>${text}</text>`;
+  const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const wash=(key,a,b,c)=>`<linearGradient id="${key}" x1="0%" x2="38%" y1="0%" y2="100%"><stop stop-color="${a}"/><stop offset=".56" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const defs=()=>wash('gold','#fff2af','#f6c255','#df9040')+wash('milk','#fffef3','#fff5de','#e8c59b')+wash('red','#f89d79','#e47753','#be543b')+
+    `<pattern id="etch" width="9" height="10" patternUnits="userSpaceOnUse">${P('M-1 9L5 1M3 11L10 2M8 11L11 7','none','#714820',.85,'opacity=".3"')}</pattern>
+    <radialGradient id="glint"><stop stop-color="#ffde76" stop-opacity=".72"/><stop offset="1" stop-color="#fff5b6" stop-opacity="0"/></radialGradient>`;
+  const tick=(x,y,k=1)=>G(at(x,y,k),C(0,0,13,'#517c56','#fffdf1',2.5)+P('M-6 0l4 4 8-9','none','#fff',3.8));
+  const shine=(x,y,k=1)=>G(at(x,y,k),P('M0-12Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-12Z','#ffda73','#b8823c',1.2));
+  const svg=(box,body,attr='')=>`<svg viewBox="${box}" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" ${attr}>${body}</svg>`;
+  return {P,E,C,R,G,at,T,many,wash,ink,defs,tick,shine,svg};
+})();
+const Journal=(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id),t=BooplandI18n.t;
+  const icons={
+    back:'M20 12H4m7-7-7 7 7 7',sound:'M4 9h4l5-4v14l-5-4H4zM16 9q3 3 0 6m3-9q5 6 0 12',mute:'M4 9h4l5-4v14l-5-4H4zM17 10l5 5m0-5-5 5',
+    help:'M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0zM9 9c0-4 7-4 6 0-.3 2.5-3 2-3 5m0 3v.2',
+    sheets:'M4 4H9V9H4zM15 4H20V9H15zM4 15H9V20H4zM15 15H20V20H15z',
+    daily:'M4 6Q4 5 5 5H19Q20 5 20 6V19Q20 20 19 20H5Q4 20 4 19ZM8 3V7M16 3V7M4 10H20M9 15l2 2 4-4',
+    undo:'M9 4 3 10l6 6M4 10h9q8 0 7 9',redo:'M15 4l6 6-6 6M20 10h-9q-8 0-7 9',
+    hint:'M9 17c0-4-4-4-3.5-9a6.6 6.6 0 0 1 13 0c.5 5-3.5 5-3.5 9zM10 21h4M10 9l2 2 2-2m-2 2v6',
+    restart:'M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6',watch:'M5 4v16l15-8Z',next:'M3 12h17m-7-7 7 7-7 7',close:'M6 6l12 12M18 6 6 18',
+    star:'M12 2l3.1 6.4 7 1.2-5.1 5 1.3 7-6.3-3.3-6.3 3.3 1.3-7-5.1-5 7-1.2Z',
+    done:'M4 12l5 5L20 6',tear:'M4 4h7L9 9l3 4-3 7H4zM15 4l-2 5 3 4-3 7h7V4Z'
+  };
+  const icon=(id,on=false)=>Ink.svg('0 0 24 24',Ink.P(icons[id],on?'#f7c362':'none',id==='star'?'#a46e2c':'currentColor',1.85),'class="icon" aria-hidden="true"');
+  const label=(el,title)=>{el.setAttribute('aria-label',title);el.title=title};
+  const button=(id,pic,title,text='')=>{
+    const el=$(id),token=[pic,title,text].join('\n');
+    if(el.rendered===token)return;
+    label(el,title);el.innerHTML=icon(pic)+(text?`<span>${text}</span>`:'');el.rendered=token;
+  };
+  const common={
+   mute:'关闭音效|Mute|音を消す|소리 끄기|Couper le son|Ton aus|Silenciar|Silenciar|Tắt âm|Sesi kapat|Matikan suara|關閉音效|Без звука|Disattiva audio',sound:'开启音效|Enable sound|音を出す|소리 켜기|Activer le son|Ton an|Activar sonido|Ativar som|Bật âm|Sesi aç|Nyalakan suara|開啟音效|Включить звук|Attiva audio',
+   help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielanleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır?|Cara bermain|怎麼玩|Как играть|Come si gioca',
+   recover:'找回重来前的进度|Restore previous attempt|やり直す前に戻す|다시 시작 전으로 복원|Restaurer la partie|Vorigen Versuch laden|Recuperar intento|Restaurar tentativa|Khôi phục lượt trước|Önceki denemeye dön|Pulihkan percobaan tadi|還原重玩前的進度|Вернуть прошлую попытку|Ripristina il tentativo',
+   pastBest:'最好成绩|Best|最高記録|최고 기록|Record|Rekord|Récord|Recorde|Kỷ lục|En iyi|Terbaik|最佳成績|Рекорд|Record',
+   offline:'本机存储不可用，离开后进度会丢失。|Storage is unavailable. Progress lasts only on this page.|保存できません。ページを離れると進み具合は失われます。|저장할 수 없어요. 페이지를 나가면 진행 상황이 사라져요.|Stockage indisponible. La partie sera perdue à la fermeture.|Speichern nicht möglich. Beim Verlassen geht der Fortschritt verloren.|Sin almacenamiento. Al salir perderás el progreso.|Sem armazenamento. O progresso será perdido ao sair.|Không thể lưu. Tiến độ sẽ mất khi rời trang.|Kayıt yapılamıyor. Sayfadan çıkınca ilerlemen kaybolur.|Progres akan hilang saat keluar karena penyimpanan tak tersedia.|無法儲存，離開網頁後進度會消失。|Сохранение недоступно. При выходе прогресс пропадёт.|Salvataggio non disponibile. Se esci, perderai i progressi.',
+   close:'合上|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar|Đóng|Kapat|Tutup|合上|Закрыть|Chiudi',sheets:'选关|Levels|ステージ|스테이지|Niveaux|Level|Niveles|Fases|Chọn màn|Bölümler|Pilih level|選關|Уровни|Livelli',
+   daily:'每日一题|Daily|今日の一問|오늘의 문제|Défi du jour|Tagesrätsel|Reto diario|Desafio diário|Câu đố hôm nay|Günün bulmacası|Teka-teki harian|每日一題|Задача дня|Sfida di oggi',
+   returnPage:'回主线|Story|本編へ|본편|Retour|Zurück|Volver|Voltar|Cốt truyện|Hikâye|Cerita|回主線|Сюжет|Storia',
+   count:'第 {n} 关|Level {n}|第 {n} 問|{n} 단계|Niveau {n}|Level {n}|Nivel {n}|Fase {n}|Màn {n}|Bölüm {n}|Level {n}|第 {n} 關|Уровень {n}|Livello {n}',
+   undo:'撤销|Undo|戻す|취소|Annuler|Zurück|Deshacer|Desfazer|Hoàn tác|Geri al|Urungkan|復原|Отмена|Annulla',redo:'重做|Redo|やり直す|다시|Rétablir|Vorwärts|Rehacer|Refazer|Làm lại|Yinele|Ulangi|重做|Повтор|Ripeti',
+   restart:'重来|Restart|最初から|처음부터|Rejouer|Neustart|Reiniciar|Reiniciar|Chơi lại|Baştan|Mulai lagi|重玩|Заново|Ricomincia',hint:'提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica|Gợi ý|İpucu|Petunjuk|提示|Подсказка|Indizio',
+   watch:'再看一遍|Watch again|もう一度見る|다시 보기|Revoir|Nochmal ansehen|Ver de nuevo|Ver de novo|Xem lại|Yeniden izle|Tonton lagi|再看一次|Посмотреть ещё|Rivedi',
+   next:'下一关|Next level|次の問題|다음 단계|Niveau suivant|Nächstes Level|Siguiente nivel|Próxima fase|Màn sau|Sonraki|Level lanjut|下一關|Дальше|Avanti',
+   complete:'全书 48 关都完成了！在选关册里可以补齐星星。|All 48 levels complete! Revisit the book to collect stars.|全48問クリア！ステージを選んで星を集めよう。|48단계 모두 완료! 다시 골라 별을 모아 보세요.|48 niveaux terminés ! Ouvre le carnet pour compléter tes étoiles.|48 Level geschafft! Sammle im Buch die letzten Sterne.|¡48 niveles completados! Abre el libro para reunir tus estrellas.|48 fases concluídas! Abra o livro para completar as estrelas.|Đã qua 48 màn! Mở sổ để kiếm thêm sao.|48 bölüm de tamam! Eksik yıldızlar için kitabı aç.|48 level selesai! Buka buku untuk melengkapi bintang.|全書 48 關都完成了！到選關簿補齊星星吧。|Все 48 уровней пройдены! Открой книгу и собери остальные звёзды.|Hai completato i 48 livelli! Riapri il libro per raccogliere le stelle mancanti.',
+   moves:'已走 {n} 步|Moves {n}|{n} 手|{n}회|Coups {n}|Züge {n}|Pasos {n}|Jogadas {n}|{n} bước|Hamle {n}|Langkah {n}|已走 {n} 步|Ходы {n}|Mosse {n}',
+   goal:'目标 {n} 步|Target {n}|目標 {n} 手|목표 {n}회|Objectif {n}|Ziel {n}|Meta {n}|Meta {n}|Mục tiêu {n}|Hedef {n}|Target {n}|目標 {n} 步|Цель {n}|Obiettivo {n}',
+   score:'{n} 颗星|{n} stars|星 {n} 個|별 {n}개|{n} étoiles|{n} Sterne|{n} estrellas|{n} estrelas|{n} sao|{n} yıldız|{n} bintang|{n} 顆星|Звёзды — {n}|Stelle {n}',
+   stars:'不用提示，目标步数内完成得三星，超出得两星。用过提示得一星，重来可以重新摘星。|Earn 3 stars within the target, 2 for extra moves, 1 with a hint. Restart to try again.|ヒントなしで目標以内なら星3つ、超えると2つ。ヒントを使うと1つ。最初から再挑戦できます。|목표 이내면 별 3개, 초과하면 2개, 힌트를 쓰면 1개예요. 처음부터 다시 도전할 수 있어요.|3 étoiles dans la limite, 2 au-delà, 1 avec indice. Rejouez pour faire mieux.|3 Sterne bis zum Ziel, 2 bei mehr Zügen, 1 mit Tipp. Ein Neustart gibt dir eine neue Chance.|Gana 3 estrellas dentro de la meta, 2 si la superas o 1 con pista. Reinicia para volver a intentarlo.|Ganhe 3 estrelas dentro da meta, 2 se passar ou 1 com dica. Reinicie para tentar de novo.|Đạt mục tiêu được 3 sao, vượt số bước được 2, dùng gợi ý được 1. Chơi lại để thử lần nữa.|Hedefi aşmazsan 3, aşarsan 2, ipucu alırsan 1 yıldız kazanırsın. Baştan başlayıp tekrar dene.|Dapatkan 3 bintang jika sesuai target, 2 bila melebihi target, atau 1 jika memakai petunjuk. Mulai lagi untuk mencoba kembali.|沒用提示且在目標步數內完成可得三星，超出得兩星。用過提示得一星，重玩可再挑戰。|Уложись в цель и получи 3 звезды. За лишние ходы дают 2, с подсказкой — 1. Начни заново, чтобы улучшить результат.|Entro il limite ottieni 3 stelle, oltre il limite 2, con un indizio 1. Ricomincia per riprovare.'
+  };
+  function register(words){
+    const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
+    const rows=Object.entries({...common,...words}).map(([k,v])=>[k,v.split('|')]);
+    BooplandI18n.register(document.documentElement.dataset.i18nScope,Object.fromEntries(langs.map((code,i)=>[code,Object.fromEntries(rows.map(([k,v])=>[k,v[i]]))])));
+  }
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const ease=x=>x*x*(3-2*x);
+  function tween(ms,frame){
+    return new Promise(resolve=>{
+      let elapsed=0,last=null;
+      function step(n){
+        if(last!==null&&!document.hidden)elapsed+=Math.min(100,n-last);
+        last=n;
+        const p=motion.matches?1:Math.min(1,elapsed/ms);
+        frame(p);
+        if(p<1)requestAnimationFrame(step);else resolve();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function point(e){
+    const svg=$('board').firstElementChild;
+    return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  }
+  function open(game){
+    const key='boopland:'+document.documentElement.dataset.i18nScope+':v1';
+    const feed=window.BooplandFeed;
+    const count=48, d=new Date(),stamp=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+    const daily=count+(stamp*37)%(game.levels.length-count);
+    let store,data,ctx;
+    try{store=feed?.storage??localStorage;data=JSON.parse(store.getItem(key))}catch{}
+    if(!data||!Number.isInteger(data.i)||data.i<0||data.i>=count||!Array.isArray(data.best)||!data.pages||typeof data.pages!=='object'||Array.isArray(data.pages))
+      data={i:feed?.pick(count)??0,best:[],pages:{},audio:true};
+    data.best=Array.from({length:count},(_,i)=>[1,2,3].includes(data.best[i])?data.best[i]:0);
+    if(data.stamp!==stamp){data.stamp=stamp;data.day=null;data.today=false}
+    let storageFailed=!store;
+    const save=()=>{try{store?.setItem(key,JSON.stringify(data))}catch{storageFailed=true}};
+    const a={get reduced(){return motion.matches},board:$('board'),strip:$('strip'),t,$,button,point,icon,tween,ease,save,
+      get state(){return this.p.history.at(-1).state},get done(){return this.p.done},
+      get steps(){return this.p.history.at(-1).n},get locked(){return this.done||this.busy},
+      note(k,kind='',args={}){$('message').textContent=t(k,args);$('message').dataset.kind=kind},
+      fx(freq=360,duration=.09,volume=.04,type='sine',end=freq*.52){
+        if(!data.audio||document.hidden)return;
+        try{
+          ctx??=new (window.AudioContext||window.webkitAudioContext)();
+          if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+          const at=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+          o.type=type;o.frequency.setValueAtTime(freq,at);o.frequency.exponentialRampToValueAtTime(end,at+duration);
+          g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(volume,at+.007);g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+          o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+duration+.02);
+        }catch{}
+      },
+      // Repeated arrow keys on one handle are a single gesture, just like a drag.
+      commit(state,cost=1,replace=false){
+        const p=this.p;
+        if(replace&&p.history.length>1)p.history.pop();
+        if(!replace||JSON.stringify(state)!==JSON.stringify(this.state))p.history.push({state,n:this.steps+cost});
+        if(p.history.length>180)p.history.shift();
+        p.future=[];delete p.previous;this.mark=null;save();draw();
+      },
+      rewind(count){history(false,count)},
+      async run(){
+        if(this.busy)return;
+        this.busy=true;this.mark=null;draw();
+        try{
+          const end=await game.animate(this);
+          if(end===true&&!this.done){
+            this.p.done=true;this.p.stars=this.p.used?1:this.steps<=this.level.par?3:2;
+            this.p.history.at(-1).finished=this.p.stars;
+            if(!data.today)data.best[data.i]=Math.max(this.p.stars,data.best[data.i]||0);
+            this.fx(680,.28,.045,'sine',1120);save();
+          }else if(end&&end!==true)this.commit(end,0);
+        }finally{this.busy=false;draw()}
+      }
+    };
+    const modal=$('modal');
+    function draw(){
+      const {p,done,busy,steps}=a;
+      button('back','back',t('common.back'),t('common.back'));
+      button('sound',data.audio?'sound':'mute',t(data.audio?'mute':'sound'));
+      button('help','help',t('help'));button('close','close',t('close'));
+      const chapter=data.today?t('daily'):t('c'+Math.floor(data.i/12));
+      $('chapter').textContent=chapter;
+      button('daily','daily',t(data.today?'returnPage':'daily'),t(data.today?'returnPage':'daily'));
+      $('daily').setAttribute('aria-pressed',String(!!data.today));
+      button('sheets','sheets',t('sheets'),data.today?`${d.getMonth()+1} / ${d.getDate()}`:t('count',{n:data.i+1}));
+      for(const id of ['undo','redo','restart','hint'])button(id,id,t(id),t(id));
+      if(p.previous)button('undo','undo',t('recover'),t('undo'));
+      $('undo').disabled=busy||p.history.length<2&&!p.previous;$('redo').disabled=busy||done||!p.future.length;
+      $('hint').disabled=busy||done;$('restart').disabled=$('daily').disabled=$('sheets').disabled=busy;
+      $('start').disabled=busy;$('watch').hidden=!done;$('watch').disabled=busy;
+      button('watch','watch',t('watch'));
+      a.board.classList.toggle('busy',busy);
+      a.board.setAttribute('aria-busy',String(busy));
+      const stars=done?p.stars:!data.today?data.best[data.i]:0;
+      const badge=stars?`<span class="badge${done?'':' previous'}" role="img" aria-label="${done?'':t('pastBest')+' '}${t('score',{n:stars})}">${done?'':t('pastBest')}${Ink.many(3,i=>icon('star',i<stars))}</span>`:'';
+      const stats=`<b>${t('moves',{n:steps})}</b>·<span>${t('goal',{n:a.level.par})}</span>`+badge;
+      if($('moves').rendered!==stats){$('moves').innerHTML=stats;$('moves').rendered=stats}
+      game.draw(a);
+      for(const el of a.strip.querySelectorAll('button'))el.disabled=busy||(done&&!game.review);
+      if(done){
+        const next=data.today?'returnPage':data.i===count-1?'sheets':'next';
+        button('start',next==='sheets'?'sheets':'next',t(next),t(next));
+        if(!busy&&!game.reviewing?.(a))a.note(!data.today&&data.best.filter(Boolean).length===count?'complete':'won','ok');
+      }
+    }
+    a.draw=draw;
+    function load(index,today=false,restart=false){
+      data.i=index;data.today=today;a.i=today?daily:index;a.level=game.levels[a.i];
+      let p=today?data.day:data.pages[index];
+      const valid=v=>Array.isArray(v?.history)&&v.history.length&&Array.isArray(v.future)&&
+        v.history.concat(v.future).every(x=>x&&Number.isInteger(x.n)&&x.n>=0&&game.valid(a.level,x.state));
+      if(restart||!valid(p)){
+        const old=p;
+        p={history:[{state:game.initial(a.level),n:0}],future:[],done:false,used:false};
+        // Keep just one attempt until the first new move so a stray tap is reversible.
+        if(restart&&valid(old)){
+          if(old.previous&&valid(old.previous))p.previous=old.previous;
+          else if(old.history.length>1||old.future.length||old.used||old.done)p.previous=old;
+        }
+        if(today)data.day=p;else data.pages[index]=p;
+      }
+      if(p.previous&&!valid(p.previous))delete p.previous;
+      a.p=p;a.mark=null;game.reset(a);draw();save();
+    }
+    function history(redo,count=1){
+      if(a.busy||$(redo?'redo':'undo').disabled)return;
+      if(!redo&&a.p.previous&&a.p.history.length===1){
+        if(data.today)data.day=a.p.previous;else data.pages[data.i]=a.p.previous;
+        load(data.i,data.today);a.fx(310);return;
+      }
+      const {history,future}=a.p;
+      if(redo)history.push(future.pop());
+      else for(let n=0;n<count&&history.length>1;n++)future.push(history.pop());
+      const finished=history.at(-1).finished;
+      a.p.done=!!finished;
+      if(finished)a.p.stars=finished;
+      a.mark=null;a.fx(280);game.reset(a,true);save();draw();
+    }
+    function dialog(view){
+      modal.dataset.view=view;$('d-title').textContent=t(view);
+      const feedNote=feed||storageFailed?`<p class="small">${feed?.saveNote||t('offline')}</p>`:'';
+      $('content').innerHTML=view==='help'?game.help(a)+`<p class="small">${t('stars')}</p>`+feedNote:
+        `<div class="index"><b>${icon('done')} ${data.best.filter(Boolean).length} / ${count}</b><b>${icon('star',true)} ${data.best.reduce((n,v)=>n+(v||0),0)} / ${count*3}</b></div>`+
+        Ink.many(4,c=>`<h3>${t('c'+c)}</h3><div class="album">${Ink.many(12,k=>{
+          const i=c*12+k,n=data.best[i]||0;
+          return `<button data-level="${i}" aria-current="${!data.today&&data.i===i}" aria-label="${t('count',{n:i+1})} · ${t('score',{n})}">${i+1}<small>${'★'.repeat(n)||'·'}</small></button>`;
+        })}</div>`)+feedNote;
+      if(!modal.open){
+        modal.showModal();modal.scrollTop=0;
+        if(view==='sheets')$('content').querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest'});
+      }
+    }
+    // Two fingers should not switch pages or spend a hint mid-drag.
+    document.addEventListener('click',e=>{
+      if(game.dragging()&&e.target.closest('button:not(#sound)')){e.preventDefault();e.stopPropagation()}
+    },true);
+    $('content').onclick=e=>{const el=e.target.closest('[data-level]');if(el){modal.close();load(+el.dataset.level)}};
+    $('close').onclick=()=>modal.close();
+    $('sheets').onclick=()=>dialog('sheets');$('help').onclick=()=>dialog('help');
+    $('sound').onclick=()=>{data.audio=!data.audio;save();a.fx();button('sound',data.audio?'sound':'mute',t(data.audio?'mute':'sound'))};
+    $('restart').onclick=()=>load(data.i,data.today,true);
+    $('undo').onclick=()=>history(false);$('redo').onclick=()=>history(true);
+    $('daily').onclick=()=>load(data.i,!data.today);
+    $('hint').onclick=()=>{a.mark=game.hint(a);if(a.mark)a.p.used=true;save();draw()};
+    $('start').onclick=()=>{if(!a.done)game.start(a);else if(data.today)load(data.i);else if(data.i<count-1)load(data.i+1);else dialog('sheets')};
+    $('watch').onclick=()=>a.run();
+    window.addEventListener('keydown',e=>{
+      if(modal.open||a.busy||e.altKey||e.isComposing||game.dragging())return;
+      let k=e.key.toLowerCase();
+      if(e.ctrlKey||e.metaKey){if(k!=='z')return;k=e.shiftKey?'y':'z'}
+      if((k==='enter'||k===' ')&&e.target.closest('button,a'))return;
+      const cmd={z:'undo',y:'redo',h:'hint',enter:'start','?':'help'}[k];
+      if(cmd){e.preventDefault();$(cmd).click()}
+      else if((!a.done||game.review)&&game.key(a,k))e.preventDefault();
+    });
+    window.addEventListener('boopland:languagechange',()=>{if(!a.busy)draw();if(modal.open)dialog(modal.dataset.view)});
+    game.bind(a);load(data.i,data.today);
+  }
+  return {register,open};
+})();

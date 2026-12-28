@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Leia as bandeiras em 30 fios. Agache nas rajadas e plane num pé só quando o vento parar."
+    },
+    "vi": {
+      "description": "Đọc cờ trên 30 dây. Đứng thẳng khi gió thổi và bay bằng một chân khi gió giảm."
+    },
+    "tr": {
+      "description": "30 kablodaki bayrakları oku. Rüzgarın estiği anda rüzgara doğru eğilir ve tek ayağının üzerinde yüzer."
+    },
+    "id": {
+      "description": "Baca bendera di 30 kabel. Berbaring di angin dan melayang dengan satu kaki ketika angin turun."
+    },
+    "zh-TW": {
+      "description": "撐紙傘，讀風旗，走過三十段鋼絲。迎風蹲穩，風歇時來個燕式！"
+    },
+    "ru": {
+      "description": "Считайте флаги на 30 проводах. Упрыгните в порыва и двигайтесь на одной ноге, когда ветер падает."
+    },
+    "it": {
+      "description": "Leggi le bandiere su 30 fili. Adagiati nelle raffiche e scivola su un piede quando il vento cala."
     }
   }
 }

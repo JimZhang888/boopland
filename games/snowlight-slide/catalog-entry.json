@@ -12,6 +12,12 @@
     "fr": {"title": "Lueurs sur la neige", "description": "Guidez un petit manchot dans 72 jardins enneigés. Récoltez les graines lumineuses et préparez votre retour au chalet."},
     "de": {"title": "Licht im Schneegarten", "description": "Begleite einen kleinen Pinguin durch 72 Schneegärten. Sammle Lichtsamen, plane deine Halte und finde den Weg nach Hause."},
     "es": {"title": "Luces en la nieve", "description": "Guía a un pequeño pingüino por 72 jardines nevados. Recoge semillas de luz, planea tus paradas y vuelve a casa."},
-    "pt-BR": {"title": "Luzes no jardim de neve", "description": "Guie um pequeno pinguim por 72 jardins de neve. Colha sementes de luz, planeje as paradas e encontre o caminho de casa."}
+    "pt-BR": {"title": "Luzes no jardim de neve", "description": "Guie um pequeno pinguim por 72 jardins de neve. Colha sementes de luz, planeje as paradas e encontre o caminho de casa."},
+    "vi": {"title":"Tìm sáng trong tuyết","description":"Đưa một con chim cánh cụt nhỏ qua 72 khu vườn tuyết phủ. Lấy tất cả hạt ánh sáng, lên kế hoạch dừng lại, và tìm đường về nhà."},
+    "tr": {"title":"Karda ışık","description":"Küçük bir penguene 72 karlı bahçeyi göster. Her ışık tohumu topla, duraklarını planla ve eve giden yolu bul."},
+    "id": {"title":"Cahaya di Salju","description":"Panduan penguin kecil di sepanjang 72 taman salju. Kumpulkan setiap benih cahaya, merencanakan pemberhentian Anda, dan menemukan jalan pulang."},
+    "zh-TW": {"title":"雪庭尋光","description":"帶小企鵝滑過雪庭，收齊光籽再歸巢。六冊七十二庭，把每一次轉彎走成溫暖的回家路。"},
+    "ru": {"title":"Свет в снегу","description":"Руководство немного пингвина через 72 заснеженных садов. Соберите все семена света, планировать свои остановки, и найти путь домой."},
+    "it": {"title":"Luce nella neve","description":"Guida un piccolo pinguino attraverso 72 giardini innevati. Raccogli ogni seme di luce, pianifica le tue fermate e trova la strada di casa."}
   }
 }

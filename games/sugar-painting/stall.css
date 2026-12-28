@@ -94,3 +94,6 @@ dialog p{line-height:1.6;margin-bottom:12px}dialog button{font-size:15px;line-he
 @media(max-height:519px) and (orientation:landscape){#name{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#fill{transition:none}}
 @media(max-height:295px){main{min-height:295px}}
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

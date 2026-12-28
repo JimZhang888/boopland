@@ -179,8 +179,8 @@ test('seeded independent cross-check of 288 partial-board solution counts', () =
     assert.equal(E.solve(p,board).length,independentSolve(p,board).length,`${p.id} trial ${run}`);
   }
 });
-test('eight complete dictionaries have matching interpolation fields and all UI keys', () => {
-  assert.deepEqual(Object.keys(messages),['zh-CN','en','ja','ko','fr','de','es','pt-BR']);
+test('fourteen complete dictionaries have matching interpolation fields and all UI keys', () => {
+  assert.deepEqual(Object.keys(messages),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']);
   const keys=Object.keys(messages.en).sort(),fields=s=>(s.match(/\{\w+\}/g)||[]).sort();
   for(const [lang,dict] of Object.entries(messages)){assert.deepEqual(Object.keys(dict).sort(),keys);for(const key of keys){assert.ok(typeof dict[key]==='string'&&dict[key].length,`${lang}.${key}`);assert.deepEqual(fields(dict[key]),fields(messages.en[key]),`${lang}.${key}`);}}
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');

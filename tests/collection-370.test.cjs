@@ -58,7 +58,7 @@ const feed = read('docs/feed-start.md').split(/\r?\n/);
 const report = read('docs/game-ratings.md').split(/\r?\n/)
   .filter(s=>/^\| \d+ \|/.test(s)).map(s=>s.split('|').map(cell=>cell.trim()));
 
-test('噗通 370 · 十个入口、八语标题和合集编号',()=>{
+test('噗通 370 · 十个入口、14 语标题和合集编号',()=>{
   assert.equal(games.length,10);
   for(const [i,[title,slug]] of expected.entries()){
     const game=games[i];
@@ -68,7 +68,7 @@ test('噗通 370 · 十个入口、八语标题和合集编号',()=>{
     assert.ok(game.searchAliases.includes(String(i+361)));
     assert.ok(game.searchAliases.includes('新游第十五辑'));
     assert.ok(game.genres.length>0);
-    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
       const words=x=>lang==='zh-CN'?x:x.locales?.[lang];
       const item=words(game);
       assert(item?.title.trim() && item.description.trim(),slug+' '+lang);

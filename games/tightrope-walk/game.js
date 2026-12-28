@@ -218,13 +218,15 @@
     if(document.hidden){change('paused');return;}
     if(last!==null)bank+=Math.min(.1,Math.max(0,(now-last)/1000));
     last=now;
+    const advanced=bank>=W.dt;
     while(bank>=W.dt){
       W.step(s,Number(has('right'))-Number(has('left')),has('brace'));
       bank-=W.dt;
       if(s.status!=='walking'){if(settle())return;}
       else logPractice();
     }
-    read();frame=requestAnimationFrame(tick);
+    if(advanced)read();
+    frame=requestAnimationFrame(tick);
   }
   function storeRun(){
     if(s.kind==='endless'&&!finalRun)R.run(total+s.distance,points+s.bonus);

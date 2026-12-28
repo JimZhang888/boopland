@@ -1,9 +1,9 @@
 (function () {
   'use strict';
   const extraText = {
-    gear: ["齿轮联动","Geared pipes","連動ギア","연동 기어","Engrenages","Zahnräder","Engranajes","Engrenagens"],
-    rule: ["同字母的管件反向联动，一起锁定。两个模式进度分开。","Matching letters turn in opposite directions and lock together. Progress is separate.","同じ文字は逆回転し、一緒にロック。記録は別です。","같은 글자는 반대로 돌고 함께 잠깁니다. 진행은 별도 저장됩니다.","Les mêmes lettres tournent en sens inverse et se bloquent ensemble. Suivi séparé.","Gleiche Buchstaben drehen gegenläufig und rasten zusammen ein. Getrennte Spielstände.","Letras iguales giran al revés entre sí y se fijan juntas. Progreso separado.","Letras iguais giram em sentidos opostos e travam juntas. Progresso separado."],
-    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico"]
+    gear: ["齿轮联动","Geared pipes","連動ギア","연동 기어","Engrenages","Zahnräder","Engranajes","Engrenagens", "Đường ống", "Dişli borular", "Pipa geared", "齒輪聯動", "Звеньевые трубы", "Tubi a ingranaggi"],
+    rule: ["同字母的管件反向联动，一起锁定。两个模式进度分开。","Matching letters turn in opposite directions and lock together. Progress is separate.","同じ文字は逆回転し、一緒にロック。記録は別です。","같은 글자는 반대로 돌고 함께 잠깁니다. 진행은 별도 저장됩니다.","Les mêmes lettres tournent en sens inverse et se bloquent ensemble. Suivi séparé.","Gleiche Buchstaben drehen gegenläufig und rasten zusammen ein. Getrennte Spielstände.","Letras iguales giran al revés entre sí y se fijan juntas. Progreso separado.","Letras iguais giram em sentidos opostos e travam juntas. Progresso separado.", "Các chữ cái tương ứng quay theo hướng ngược lại và khóa lại với nhau. Tiến trình là riêng biệt.", "Uyumlu harfler karşıt yönlere döner ve bir araya kilitlenir. İlerleme ayrı bir şey.", "Huruf yang cocok berputar ke arah yang berlawanan dan terkunci bersama-sama. Progres adalah terpisah.", "同字母的管件反向聯動，一起鎖定。兩個模式進度分開。", "Соответствующие буквы поворачивают в противоположных направлениях и запираются вместе. Progress is separate.", "Le lettere corrispondenti girano in direzioni opposte e si bloccano insieme. Il progresso è separato."],
+    classic: ["返回经典模式","Back to classic","通常モードに戻る","기본 모드로","Mode classique","Klassik spielen","Modo clásico","Modo clássico", "Quay lại cổ điển", "Klasik'e dön", "Kembali ke klasik", "返回經典模式", "Вернуться к классическому", "Torna al classico"]
   };
   BooplandI18n.register('pipe-workshopPlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));

@@ -37,6 +37,30 @@
     "pt-BR": {
       "title": "Chute a bomba",
       "description": "Chute as bombas para perto dos monstros e escape das explosões em cruz."
+    },
+    "vi": {
+      "title": "Đá bom đi",
+      "description": "Kick bom bên cạnh quái vật và tránh những vụ nổ hình chữ thập."
+    },
+    "tr": {
+      "title": "Bombayı tekmele",
+      "description": "Canavarların yanında bombalar at ve haç şeklindeki patlamalardan kaç."
+    },
+    "id": {
+      "title": "Tendang Bom",
+      "description": "Tendang bom di samping monster dan menghindari ledakan berbentuk salib."
+    },
+    "zh-TW": {
+      "title": "踢走小炸彈",
+      "description": "把炸彈踢到小怪身邊，趁十字火花炸開前躲到安全格。"
+    },
+    "ru": {
+      "title": "Отфутболь бомбу",
+      "description": "Подтолкни бомбу ногой к монстрам и успей уйти на безопасную клетку до того, как огонь разлетится крестом."
+    },
+    "it": {
+      "title": "Calcia la bomba",
+      "description": "Calcia le bombe vicino ai mostri e schiva le esplosioni a forma di croce."
     }
   }
 }

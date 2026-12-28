@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Espera, disco!",
       "description": "Trace uma curva pelas estrelas, lance o disco e faça o cãozinho pular na hora certa!"
+    },
+    "vi": {
+      "title": "Đĩa bay chờ tôi",
+      "description": "Kéo một cung qua các ngôi sao. Bỏ đĩa ra và đo thời gian nhảy của con chó!"
+    },
+    "tr": {
+      "title": "Bekle frizbi",
+      "description": "Yıldızların arasından bir yayı çek. Diski bırak ve yavruların atlamasını zamanla!"
+    },
+    "id": {
+      "title": "Tunggu Aku, Frisbi",
+      "description": "Seret busur melewati bintang. Lepaskan cakram dan waktu lompatan anak anjingmu!"
+    },
+    "zh-TW": {
+      "title": "飛盤等我",
+      "description": "拖出穿星弧線，鬆手投盤。看準時機，讓小狗躍起接住！"
+    },
+    "ru": {
+      "title": "Догони диск",
+      "description": "Перетащить дугу через звезды. Отпустите диск и отсчитай время прыжка вашего щеночка!"
+    },
+    "it": {
+      "title": "Aspetta, frisbee",
+      "description": "Trascinare un arco attraverso le stelle. Rilascia il disco e cronometra il salto del tuo cucciolo!"
     }
   }
 }

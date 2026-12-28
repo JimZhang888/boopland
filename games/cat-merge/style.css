@@ -41,3 +41,9 @@ h1{min-width:0;white-space:normal;text-align:center}h1>span{overflow-wrap:anywhe
 #end-clip{position:absolute;top:5px;right:5px;z-index:4;min-height:40px;padding:5px 10px}
 #paw-start,#replay,#repeat{display:block;margin:4px auto 0;font-size:14px;min-height:38px;color:#3d654e}
 #paw-start[hidden],#replay[hidden],#repeat[hidden],#end-clip[hidden]{display:none}
+
+:root:lang(ru) { --hand: Georgia, "Times New Roman", serif; }
+@media (min-width: 900px) and (max-height: 800px) {
+  :root:is(:lang(ru), :lang(id), :lang(tr), :lang(it), :lang(vi)) .left-margin h2 { font-size: 24px; line-height: 1.25; }
+  :root:is(:lang(ru), :lang(id), :lang(tr), :lang(it), :lang(vi)) .margin p { line-height: 1.45; }
+}

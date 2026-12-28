@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Pintor de corda",
       "description": "Guie o robô por engrenagens e portais em 120 desafios. Consegue fazer três desenhos com um só programa?"
+    },
+    "vi": {
+      "title": "Họa sĩ dây cót",
+      "description": "Đưa robot qua các bánh răng và cổng trong 120 câu đố. Một chương trình có thể vẽ ba bức ảnh cùng lúc không?"
+    },
+    "tr": {
+      "title": "Kurmalı ressam",
+      "description": "120 puzzle'da döner robotu dişliler ve portallar üzerinden yönlendirin. Bir program aynı anda üç resim çizebilir mi?"
+    },
+    "id": {
+      "title": "Pelukis Pegas",
+      "description": "Panduan wind-up robot melalui roda gigi dan portal di 120 teka-teki. Bisakah satu program menggambar tiga gambar sekaligus?"
+    },
+    "zh-TW": {
+      "title": "發條小畫家",
+      "description": "給發條機器人排指令，巧用齒輪和傳送門闖過 120 關。試試用一套指令同時畫出三幅畫。"
+    },
+    "ru": {
+      "title": "Заводной художник",
+      "description": "Руководство подъема робота через колеса и порталы в 120 головоломок. Может ли одна программа рисовать три картинки одновременно?"
+    },
+    "it": {
+      "title": "Pittore a molla",
+      "description": "Guida un robot a caricamento automatico attraverso ingranaggi e portali in 120 rompicapi. Un programma può disegnare tre immagini contemporaneamente?"
     }
   },
   "searchAliases": [

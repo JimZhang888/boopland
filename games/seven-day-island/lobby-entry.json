@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Sete dias na ilha",
       "description": "Distribua três dados por dia entre água, comida, madeira e construção. Parta na jangada até o sétimo pôr do sol."
+    },
+    "vi": {
+      "title": "Bảy ngày trên đảo",
+      "description": "Đặt 3 con số mỗi ngày, đọc thời tiết và chuẩn bị cho trại. Xây dựng một chiếc bè hoặc thắp sáng ba ngọn lửa trong bảy ngày."
+    },
+    "tr": {
+      "title": "Adada yedi gün",
+      "description": "Günde üç zarf ver, hava durumu oku ve kampınızı doldur. Yedi gün içinde bir sal inşa et ya da üç sinyal ateşi yak."
+    },
+    "id": {
+      "title": "Tujuh Hari di Pulau",
+      "description": "Berikan tiga dadu sehari, baca cuaca dan stok kampmu. Buatlah rakit atau nyalakan tiga api sinyal dalam tujuh hari."
+    },
+    "zh-TW": {
+      "title": "荒島七日",
+      "description": "每天分配三枚骰子，預判風雨，搭營備糧。七天內造筏出海，或點燃三次信火等船來。"
+    },
+    "ru": {
+      "title": "Семь дней на острове",
+      "description": "Назначайте три кости в день, читайте погоду и запасайтесь для лагеря. Постройте плот или зажигайте три сигнальных огня за семь дней."
+    },
+    "it": {
+      "title": "Sette giorni sull’isola",
+      "description": "Assegna tre dadi al giorno, leggi il meteo e rifornisci il tuo campo. Costruisci una zattera o accendi tre fuochi di segnalazione in sette giorni."
     }
   }
 }

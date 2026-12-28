@@ -16,8 +16,8 @@ test('saved game round-trips a live trap and continues deterministically',()=>{
   assert.equal(S.write(memory,S.blank(),s),true);const back=S.read(memory,levels).run;
   assert.deepEqual(E.snapshot(back),E.snapshot(s));assert.deepEqual(E.snapshot(E.step(back,'right')),E.snapshot(E.step(s,'right')));
 });
-test('all eight languages have every static, dynamic and accessibility message',()=>{
-  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];assert.deepEqual(Object.keys(locales).sort(),languages.sort());
+test('all fourteen languages have every static, dynamic and accessibility message',()=>{
+  const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];assert.deepEqual(Object.keys(locales).sort(),languages.sort());
   const keys=Object.keys(locales.en).sort();
   for(const lang of languages){assert.deepEqual(Object.keys(locales[lang]).sort(),keys);for(const key of keys){assert.ok(typeof locales[lang][key]==='string'&&locales[lang][key].length>0);assert.deepEqual((locales[lang][key].match(/\{\w+\}/g)||[]).sort(),(locales.en[key].match(/\{\w+\}/g)||[]).sort(),lang+':'+key);}}
 });

@@ -7,7 +7,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const entry=pathToFileURL(path.join(__dirname,'index.html')).href;
 const key='boopland:four-season-bonsai:1';
-const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const sizes=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
 (async()=>{
  const start=Date.now(),browser=await chromium.launch({channel:'chrome',headless:true});

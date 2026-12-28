@@ -94,7 +94,8 @@
     const length=q?.length||0;
     const ready=q && !status;
     const warn=q && status && !['tiny','short'].includes(status);
-    $('#objective').className=ready?'ready':warn?'warn':'';
+    const objectiveClass=ready?'ready':warn?'warn':'';
+    if($('#objective').className!==objectiveClass)$('#objective').className=objectiveClass;
     set('#signal',ready?'✓':warn?'×':'');
     set('#now',q?.total||0);
     set('#length',length+' / '+level.line);
@@ -105,7 +106,8 @@
       state.wave>0?'continueChain':level.roster?'valueHint':'guide';
     const values={n:Math.max(0,level.goal-(q?.total||0)),points:q?.score||0};
     set('#tip',t(key,values));
-    $('#tip').className=q && !status?'good':q && (effect || !['tiny','short'].includes(status))?'bad':'';
+    const tipClass=ready?'good':q && (effect || warn)?'bad':'';
+    if($('#tip').className!==tipClass)$('#tip').className=tipClass;
   }
   function fit(){
     const style=getComputedStyle(document.body);

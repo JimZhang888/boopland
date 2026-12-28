@@ -15,7 +15,13 @@ window.JoyPlay = (() => {
     'Score|Record|Règles|Pause|Rejouer|Reprendre|Suite|Niveaux|Bravo !|Réessayer|Activer le son|Couper le son|Recommencer ?|La manche repart à zéro. Le record reste.|Choisir un niveau lance une nouvelle partie.|Niveau|Toutes les étoiles !',
     'Punkte|Rekord|So geht’s|Pause|Neustart|Weiter|Nächste Runde|Rundenbuch|Geschafft!|Noch mal|Ton an|Stumm|Neu starten?|Diese Runde beginnt von vorn. Dein Rekord bleibt.|Wähle eine Runde für ein neues Spiel.|Runde|Alle Sterne gesammelt!',
     'Puntos|Récord|Cómo jugar|Pausa|Repetir|Continuar|Siguiente|Niveles|¡Muy bien!|Otra vez|Activar sonido|Silenciar|¿Reiniciar el nivel?|Perderás esta partida. El récord se conserva.|Elige un nivel para empezar otra partida.|Nivel|¡Todas las estrellas!',
-    'Pontos|Recorde|Como jogar|Pausa|Repetir|Continuar|Próxima|Fases|Muito bem!|Tente de novo|Ativar som|Silenciar|Reiniciar a fase?|A partida vai recomeçar. O recorde fica salvo.|Escolha uma fase para começar outra partida.|Fase|Todas as estrelas!'
+    'Pontos|Recorde|Como jogar|Pausa|Repetir|Continuar|Próxima|Fases|Muito bem!|Tente de novo|Ativar som|Silenciar|Reiniciar a fase?|A partida vai recomeçar. O recorde fica salvo.|Escolha uma fase para começar outra partida.|Fase|Todas as estrelas!',
+    "Điểm|Kỷ lục|Cách chơi|Tạm dừng|Chơi lại|Tiếp tục|Tiếp|Sách sân khấu|Giỏi lắm!|Thử lại|Bật âm|Tắt tiếng|Đánh dấu lại?|Việc chạy hiện tại sẽ được khởi động lại. Kỷ lục của anh vẫn còn.|Chọn một giai đoạn để bắt đầu chạy mới.|Giai đoạn|Tất cả các ngôi sao đã được thu thập!",
+    "Puan|Rekor|Nasıl oynanır|Duraklat|Tekrar oyna|Devam et|İleri|Sahne kitabı|Aferin!|Tekrar dene|Ses açık|Sessize al|Bu sahneyi yeniden başlatalım mı?|Mevcut çalışma yeniden başlatılacak. Kayıtlarınız kalacaktır.|Yeni bir oyun başlatmak için bir safha seçin.|Sahne|Tüm yıldızlar toplandı!",
+    "Skor|Terbaik|Cara bermain|Jeda|Main lagi|Lanjutkan|Lanjut|Buku Stage|Hebat!|Coba lagi|Suara aktif|Bisukan|Memulai kembali tahap ini?|Running saat ini akan di-reset. Rekormu tetap.|Pilih tahap untuk memulai jalankan baru.|Tahap|Semua bintang dikumpulkan!",
+    "得分|本關最佳|怎麼玩|暫停|重玩|繼續|下一關|關卡手冊|收穫滿滿！|再試一次|開聲音|關聲音|重新開始本關？|本局進度將重置，最佳成績會保留。|選一關開始，當前這局會結束。|關卡|全套集齊！",
+    "Счёт|Рекорд|Как играть|Пауза|Ещё раз|Продолжить|Далее|Сценарий|Отлично!|Ещё раз|Звук вкл.|Без звука|Перезапустить этот этап?|Текущий запуск будет сброшен. Ваш рекорд остается.|Выберите этап, чтобы начать новый запуск.|Этап|Все звезды собраны!",
+    "Punti|Record|Come si gioca|Pausa|Rigioca|Riprendi|Avanti|Manuale di livello|Ottimo!|Riprova|Audio attivo|Silenzia|Ricominciare questa fase?|La corsa corrente verrà reimpostata. Il tuo record rimane.|Scegli una tappa per iniziare una nuova corsa.|Fase|Tutte le stelle raccolte!"
   ];
   function words(rows, skills) {
     const buttons = [
@@ -26,7 +32,13 @@ window.JoyPlay = (() => {
       ['Défi du jour', 'Temps fort', 'Résultats'],
       ['Tagesrunde', 'Höhepunkt', 'Ergebnis'],
       ['Reto diario', 'Mejor momento', 'Resultados'],
-      ['Desafio diário', 'Destaque', 'Resultado']
+      ['Desafio diário', 'Destaque', 'Resultado'],
+      ["Chạy hàng ngày","Đặc trưng","Kết quả"],
+      ["Günlük çalışma","İfade Et","Sonuçlar"],
+      ["Jalankan setiap hari","Menonjolkan","Hasil"],
+      ["每日挑戰","精彩回放","返回成績"],
+      ["Ежедневный пробег","Выделение","Итоги"],
+      ["Corrida giornaliera","Evidenzia","Risultati"]
     ];
     const keys =
       'score best help pause retry resume next book win again unmute mute confirm warning choose stage complete title stock hint rules'.split(
@@ -41,7 +53,13 @@ window.JoyPlay = (() => {
       ['Autocollants', 'Nouvel autocollant !'],
       ['Sternsticker', 'Neuer Sticker!'],
       ['Pegatinas', '¡Nueva pegatina!'],
-      ['Adesivos', 'Novo adesivo!']
+      ['Adesivos', 'Novo adesivo!'],
+      ["Đánh dấu sao","Băng ghi mới!"],
+      ["Yıldız etiketleri","Yeni etiket!"],
+      ["Stiker bintang","Stiker baru!"],
+      ["集星貼紙","收到新貼紙！"],
+      ["Звездные наклейки","Новый наклейки!"],
+      ["Adesivi di stelle","Nuovo adesivo!"]
     ];
     rows.forEach((row, i) => {
       const values = (common[i] + '|' + row).split('|');
@@ -270,12 +288,15 @@ window.JoyPlay = (() => {
       tail--;
     }
   }
+  let replayImage;
   function replay(time) {
     const reel = $('film');
     if (!reel || !clip.length) return;
     if (!clipTime) clipTime = time;
     const pos = Math.floor((time - clipTime) / 135) % (clip.length + 6);
     const image = clip[Math.min(clip.length - 1, pos)];
+    if (image === replayImage) return;
+    replayImage = image;
     const ctx = reel.getContext('2d');
     ctx.clearRect(0, 0, 224, 288);
     ctx.drawImage(image.pic, 0, 0);
@@ -363,13 +384,17 @@ window.JoyPlay = (() => {
       root.append(b);
     });
   }
+  function labelValue(id, value) {
+    const node = $(id);
+    if (node.textContent !== String(value)) node.textContent = value;
+  }
   function hud() {
-    $('score').textContent = score;
-    $('left').textContent = game.left;
-    $('best').textContent = Math.max(score, best());
-    $('round').textContent = day
+    labelValue('score', score);
+    labelValue('left', game.left);
+    labelValue('best', Math.max(score, best()));
+    labelValue('round', day
       ? '☀ ' + String(day).slice(4, 6) + '/' + String(day).slice(6)
-      : level + 1 + ' / 12';
+      : level + 1 + ' / 12');
     const goals = config.goals(level);
     // Keep the star labels equally spaced even on very short landscape screens.
     function pct(n) {
@@ -379,18 +404,18 @@ window.JoyPlay = (() => {
       return ((k + (n - lo) / (goals[k] - lo)) * 100) / 3 + '%';
     }
     $('track').style.width = pct(score);
-    $('stars').innerHTML = goals
-      .map(
-        (v) =>
-          '<span style="left:' +
-          pct(v) +
-          '" class="' +
-          (score >= v ? 'earned' : '') +
-          '">★<em>' +
-          v +
-          '</em></span>'
-      )
-      .join('');
+    const stars = $('stars');
+    goals.forEach((value, index) => {
+      let marker = stars.children[index];
+      if (!marker) {
+        marker = document.createElement('span');
+        marker.append('★', document.createElement('em'));
+        stars.append(marker);
+      }
+      marker.style.left = pct(value);
+      if (marker.lastChild.textContent !== String(value)) marker.lastChild.textContent = value;
+      marker.classList.toggle('earned', score >= value);
+    });
     dirty = false;
   }
   function cancel() {
@@ -405,6 +430,7 @@ window.JoyPlay = (() => {
     if (focusBefore?.isConnected) focusBefore.focus({ preventScroll: true });
     if (audio && !muted && audio.state === 'suspended' && !document.hidden) audio.resume();
     previous = 0;
+    scheduleFrame();
   }
   function modal(mode) {
     cancel();
@@ -437,11 +463,13 @@ window.JoyPlay = (() => {
     };
     if (mode === 'clip') {
       clipTime = 0;
+      replayImage = null;
       const film = paragraph('', 'canvas');
       film.id = 'film';
       film.width = 224;
       film.height = 288;
       replay(0);
+      scheduleFrame();
       button('results', () => modal('result'));
     } else if (result) {
       if (day) paragraph(t('daily') + ' · ' + String(day).slice(4, 6) + '/' + String(day).slice(6), 'strong');
@@ -544,9 +572,17 @@ window.JoyPlay = (() => {
     c.globalAlpha = 1;
   }
   const step = 1 / 120;
+  let scheduled = false;
+  function scheduleFrame() {
+    if (scheduled || document.hidden || (dialog && dialog !== 'clip')) return;
+    scheduled = true;
+    requestAnimationFrame(frame);
+  }
   function frame(time) {
+    scheduled = false;
     if (!dialog && !document.hidden) {
       elapsed += previous ? Math.min(0.08, (time - previous) / 1000) : 0;
+      const redraw = elapsed >= step || dirty || active != null;
       while (elapsed >= step) {
         clock += step;
         elapsed -= step;
@@ -573,11 +609,13 @@ window.JoyPlay = (() => {
         }
       }
       if (dirty || $('left').textContent !== String(game.left)) hud();
-      draw();
-      capture();
+      if (redraw) {
+        draw();
+        capture();
+      }
     } else if (dialog === 'clip' && !document.hidden) replay(time);
     previous = time;
-    requestAnimationFrame(frame);
+    scheduleFrame();
   }
   function resize() {
     const { width, height } = $('stage').getBoundingClientRect(),
@@ -677,10 +715,13 @@ window.JoyPlay = (() => {
     }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) hidden();
-      else previous = 0;
+      else {
+        previous = 0;
+        scheduleFrame();
+      }
     });
     window.addEventListener('pagehide', hidden);
-    requestAnimationFrame(frame);
+    scheduleFrame();
   }
   function mount(spec) {
     const startup = setup(spec);

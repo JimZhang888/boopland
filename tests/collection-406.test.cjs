@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const game = file => require(path.join(root, 'games', file));
 
-test('立体十作第二辑 · 独立入口、启动脚本和八语卡片', () => {
+test('立体十作第二辑 · 独立入口、启动脚本和14 语卡片', () => {
   const window = {};
   vm.runInNewContext(read('gamelist.js'), {window});
   const list = window.GAME_LIST;
@@ -23,7 +23,7 @@ test('立体十作第二辑 · 独立入口、启动脚本和八语卡片', () =
     assert.equal(list.filter(x => x.path === g.path).length, 1);
     assert.equal(path.dirname(g.cover), path.dirname(g.path));
     assert.equal(fs.readFileSync(path.join(root, g.cover)).toString('ascii',8,12), 'WEBP');
-    for (const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']) {
+    for (const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']) {
       const card = lang === 'zh-CN' ? g : g.locales[lang];
       assert(card.title.trim() && card.description.trim(), g.title+' '+lang);
     }

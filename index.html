@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ed">
-  <meta name="description" data-i18n-content="description" content="噗通游戏门户收录了 390 多款免费网页游戏，既有《合成小猫》这样的休闲游戏，也有益智解谜、策略塔防和双人对战。手机或电脑打开即玩，无需下载。">
+  <meta name="description" data-i18n-content="description" content="噗通游戏门户收录了 500 多款免费网页游戏，既有《合成小猫》这样的休闲游戏，也有益智解谜、策略塔防和双人对战。手机或电脑打开即玩，无需下载。">
   <title data-i18n="title">噗通 Boopland｜免费在线小游戏平台</title>
   <link rel="icon" href="./favicon.png" type="image/png" sizes="300x300">
   <link rel="alternate" hreflang="zh-CN" href="https://www.boopland.com/?lang=zh-CN">
@@ -15,6 +15,12 @@
   <link rel="alternate" hreflang="de" href="https://www.boopland.com/?lang=de">
   <link rel="alternate" hreflang="es" href="https://www.boopland.com/?lang=es">
   <link rel="alternate" hreflang="pt-BR" href="https://www.boopland.com/?lang=pt-BR">
+  <link rel="alternate" hreflang="vi" href="https://www.boopland.com/?lang=vi">
+  <link rel="alternate" hreflang="tr" href="https://www.boopland.com/?lang=tr">
+  <link rel="alternate" hreflang="id" href="https://www.boopland.com/?lang=id">
+  <link rel="alternate" hreflang="zh-TW" href="https://www.boopland.com/?lang=zh-TW">
+  <link rel="alternate" hreflang="ru" href="https://www.boopland.com/?lang=ru">
+  <link rel="alternate" hreflang="it" href="https://www.boopland.com/?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://www.boopland.com/">
   <script type="application/ld+json">
     {
@@ -33,14 +39,14 @@
       font.as = 'font';
       font.type = 'font/woff2';
       font.crossOrigin = 'anonymous';
-      font.href = './assets/fonts/huiwen-welcome-ui.woff2?v=18643c42a864';
+      font.href = './assets/fonts/huiwen-welcome-ui.woff2?v=1095d410ac6e';
       document.head.append(font);
     }
   </script>
-  <link rel="preload" as="script" href="./i18n.js?v=20261213-history">
+  <link rel="preload" as="script" href="./i18n.js?v=20261228-langs14">
   <link rel="preload" href="./assets/welcome/paper-world-textured.webp" as="image" type="image/webp">
   <style>
-    @font-face { font-family: "Huiwen Mincho"; src: url("./assets/fonts/huiwen-welcome-ui.woff2?v=18643c42a864") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Huiwen Mincho"; src: url("./assets/fonts/huiwen-welcome-ui.woff2?v=1095d410ac6e") format("woff2"); font-display: swap; }
     :root {
       --serif: "Huiwen Mincho", "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
       --sans: "Huiwen Mincho", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -86,7 +92,7 @@
     .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     .chevron { width: 12px; height: 12px; transition: transform .25s; }
     [aria-expanded="true"] .chevron { transform: rotate(180deg); }
-    .language-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 280px; max-width: calc(100vw - 40px); max-height: calc(100svh - 90px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 90px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px 6px 16px 6px; background: #fcfaf3; padding: 12px 10px; box-shadow: 0 14px 38px #4b4a3217, 0 2px 3px #614f2b0b; animation: menu-in .2s ease both; }
+    .language-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 324px; max-width: calc(100vw - 32px); max-height: calc(100svh - 90px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 90px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px 6px 16px 6px; background: #fcfaf3; padding: 12px 10px; box-shadow: 0 14px 38px #4b4a3217, 0 2px 3px #614f2b0b; animation: menu-in .2s ease both; }
     .menu-heading { padding: 0 8px 10px; margin: 0; font-size: 11px; letter-spacing: .5px; color: var(--muted); border-bottom: 1px dashed var(--line); }
     .language-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
     .language-option { text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 8px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 12px; }
@@ -103,14 +109,14 @@
     .heading-line { display: block; }
     .heading-accent { color: var(--green); position: relative; width: fit-content; margin-top: .08em; }
     .heading-accent::after { content: ""; position: absolute; left: 2%; bottom: -7px; width: 86%; height: 7px; border-top: 1px solid #90a07f; border-radius: 50%; transform: rotate(-2deg); opacity: .64; }
-    html[lang="zh-CN"] .heading-brand { font-size: clamp(70px, min(8.15vw, 14svh), 122px); letter-spacing: .105em; line-height: 1.09; margin-left: -.06em; }
-    html[lang="zh-CN"] .heading-accent { margin-top: clamp(17px, 2.6svh, 30px); padding-bottom: 5px; font-size: clamp(18px, min(1.8vw, 3.4svh), 27px); line-height: 1.5; letter-spacing: .115em; }
+    html:lang(zh) .heading-brand { font-size: clamp(70px, min(8.15vw, 14svh), 122px); letter-spacing: .105em; line-height: 1.09; margin-left: -.06em; }
+    html:lang(zh) .heading-accent { margin-top: clamp(17px, 2.6svh, 30px); padding-bottom: 5px; font-size: clamp(18px, min(1.8vw, 3.4svh), 27px); line-height: 1.5; letter-spacing: .115em; }
     html[lang="ja"] h1, html[lang="ko"] h1 { font-size: clamp(32px, min(4.2vw, 6.5svh), 56px); }
-    html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .heading-accent { font-style: italic; }
+    html:not(:lang(zh)):not([lang="ja"]):not([lang="ko"]) .heading-accent { font-style: italic; }
     .entry-row { grid-area: entry; align-self: start; position: relative; z-index: 2; display: flex; }
     .enter-link { --arrow-rest: -18px; position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 34px; min-width: 0; min-height: 70px; max-width: 100%; padding: 8px 12px 8px 0; border-radius: 3px 44px 44px 3px; color: var(--ink); text-decoration: none; transition: transform .28s ease; }
     .enter-label { font-family: var(--serif); font-size: 23px; line-height: 1.2; letter-spacing: .23em; white-space: nowrap; transition: color .28s ease; }
-    html:not([lang="zh-CN"]) .enter-label { letter-spacing: .03em; }
+    html:not(:lang(zh)) .enter-label { letter-spacing: .03em; }
     .enter-arrow { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 54px; height: 54px; border-radius: 49% 51% 48% 52%; background: #dce4cf; color: #445e42; transition: background-color .32s ease, color .32s ease, box-shadow .32s ease; }
     .enter-orbit { position: absolute; width: 76px; height: 76px; fill: none; stroke: #869872; stroke-width: .85; stroke-linecap: round; overflow: visible; pointer-events: none; transition: transform .4s ease, opacity .32s ease; }
     .enter-orbit path:first-child { opacity: .75; }
@@ -181,8 +187,8 @@
       h1 { text-align: center; font-size: clamp(27px, min(9.4vw, 5.4svh), 52px); }
       .heading-accent { margin-inline: auto; }
       .heading-accent::after { width: 81%; left: 9%; }
-      html[lang="zh-CN"] .heading-brand { font-size: clamp(54px, min(20vw, 9.6svh), 100px); margin-left: .1em; }
-      html[lang="zh-CN"] .heading-accent { font-size: clamp(17px, min(4.9vw, 2.8svh), 24px); margin-top: clamp(11px, 1.9svh, 23px); }
+      html:lang(zh) .heading-brand { font-size: clamp(54px, min(20vw, 9.6svh), 100px); margin-left: .1em; }
+      html:lang(zh) .heading-accent { font-size: clamp(17px, min(4.9vw, 2.8svh), 24px); margin-top: clamp(11px, 1.9svh, 23px); }
       html[lang="ja"] h1, html[lang="ko"] h1 { font-size: clamp(24px, min(8vw, 4.7svh), 44px); }
       .artwork { max-width: 570px; width: 102%; }
       .entry-row { justify-content: center; }
@@ -215,8 +221,8 @@
       .artwork { width: 100%; }
       h1 { align-self: stretch; text-align: left; font-size: clamp(23px, min(4.3vw, 8svh), 39px); }
       .heading-accent { margin-inline: 0; }
-      html[lang="zh-CN"] .heading-brand { font-size: clamp(42px, min(9vw, 17svh), 80px); margin-left: -.06em; }
-      html[lang="zh-CN"] .heading-accent { margin-top: .4em; font-size: clamp(15px, min(2.5vw, 5svh), 22px); }
+      html:lang(zh) .heading-brand { font-size: clamp(42px, min(9vw, 17svh), 80px); margin-left: -.06em; }
+      html:lang(zh) .heading-accent { margin-top: .4em; font-size: clamp(15px, min(2.5vw, 5svh), 22px); }
       html[lang="ja"] h1, html[lang="ko"] h1 { font-size: clamp(22px, min(4vw, 8svh), 36px); }
       .entry-row { justify-content: flex-start; }
       .enter-link { --arrow-rest: -13px; min-height: 48px; padding: 4px 0; gap: 24px; }
@@ -282,6 +288,12 @@
             <a class="language-option" href="?lang=de" data-no-lang role="menuitemradio" aria-checked="false" data-lang="de" lang="de" tabindex="-1">Deutsch</a>
             <a class="language-option" href="?lang=es" data-no-lang role="menuitemradio" aria-checked="false" data-lang="es" lang="es" tabindex="-1">Español</a>
             <a class="language-option" href="?lang=pt-BR" data-no-lang role="menuitemradio" aria-checked="false" data-lang="pt-BR" lang="pt-BR" tabindex="-1">Português</a>
+            <a class="language-option" href="?lang=vi" data-no-lang role="menuitemradio" aria-checked="false" data-lang="vi" lang="vi" tabindex="-1">Tiếng Việt</a>
+            <a class="language-option" href="?lang=tr" data-no-lang role="menuitemradio" aria-checked="false" data-lang="tr" lang="tr" tabindex="-1">Türkçe</a>
+            <a class="language-option" href="?lang=id" data-no-lang role="menuitemradio" aria-checked="false" data-lang="id" lang="id" tabindex="-1">Bahasa Indonesia</a>
+            <a class="language-option" href="?lang=zh-TW" data-no-lang role="menuitemradio" aria-checked="false" data-lang="zh-TW" lang="zh-TW" tabindex="-1">繁體中文</a>
+            <a class="language-option" href="?lang=ru" data-no-lang role="menuitemradio" aria-checked="false" data-lang="ru" lang="ru" tabindex="-1">Русский</a>
+            <a class="language-option" href="?lang=it" data-no-lang role="menuitemradio" aria-checked="false" data-lang="it" lang="it" tabindex="-1">Italiano</a>
           </div>
         </div>
       </div>
@@ -328,7 +340,7 @@
   </div>
   <div class="page-wipe" aria-hidden="true"></div>
   <div class="sr-only" id="language-status" role="status" aria-live="polite"></div>
-  <script src="./i18n.js?v=20261213-history"></script>
+  <script src="./i18n.js?v=20261228-langs14"></script>
   <script>
     (() => {
       'use strict';
@@ -338,14 +350,20 @@
       const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
       const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ } } };
       const translations = {
-        'zh-CN': { name: '简体中文', contact: '联系我们', title: '噗通 Boopland｜免费在线小游戏平台', description: '噗通游戏门户收录了 390 多款免费网页游戏，既有《合成小猫》这样的休闲游戏，也有益智解谜、策略塔防和双人对战。手机或电脑打开即玩，无需下载。', chooseLanguage: '用熟悉的语言，遇见小美好', languageLabel: '选择语言，当前为', heading1: '噗通', heading2: '是快乐落进心里的声音', enter: '进入游戏', pause: '让风歇一会', resume: '让微风继续', reduced: '已跟随系统减少动态', home: 'Boopland 首页', artTitle: '一封装着小快乐的信', artDescription: '展开的纸信封里，山丘与树木环抱蓝色溪流，纸船轻轻摇晃。橙色风筝随风飘动，两枚棋子停在河岸的方格上。', changed: '语言已切换为简体中文' },
-        en: { name: 'English', contact: 'Contact us', title: 'Boopland · Free Online Mini Games & Puzzles', description: 'Boopland is a free game portal with 390+ browser games. Play casual favorites like Kitty Merge or try tower defense on mobile or desktop. No download needed.', chooseLanguage: 'A little joy, in your language', languageLabel: 'Choose language. Current language:', heading1: 'A moment for', heading2: 'little wonders.', enter: 'Play games', pause: 'Pause the breeze', resume: 'Let the breeze in', reduced: 'Reduced motion · system setting', home: 'Boopland home', artTitle: 'A letter full of little joys', artDescription: 'An open paper envelope holds hills, trees, and a blue stream with a gently rocking paper boat. An orange kite drifts above two playing pieces on the riverbank.', changed: 'Language changed to English' },
-        ja: { name: '日本語', contact: 'お問い合わせ', title: 'Boopland · 無料で遊べるミニゲームとパズル', description: '「ねこ合体」などのカジュアルゲームから謎解き、タワーディフェンスまで、390種類以上のゲームが無料。スマホやパソコンのブラウザですぐに遊べます。', chooseLanguage: 'いつもの言葉で、小さな幸せを', languageLabel: '言語を選択。現在：', heading1: 'ひとときを、', heading2: '小さな幸せに。', enter: 'ゲームで遊ぶ', pause: '風をひとやすみ', resume: 'もう一度、そよ風を', reduced: 'システム設定で動きを抑制中', home: 'Boopland ホーム', artTitle: '小さな幸せを詰めた手紙', artDescription: '開いた紙の封筒の中に、丘と木々、青い小川と揺れる紙の舟。オレンジ色の凧が風に揺れ、川岸のマス目には二つの駒が並んでいます。', changed: '日本語に切り替えました' },
-        ko: { name: '한국어', contact: '문의하기', title: 'Boopland · 무료 온라인 미니게임과 퍼즐', description: '고양이 합치기 같은 캐주얼 게임부터 퍼즐, 타워 디펜스까지 390개가 넘는 무료 게임을 만나 보세요. 휴대폰이나 컴퓨터에서 설치 없이 바로 즐길 수 있어요.', chooseLanguage: '익숙한 언어로 만나는 작은 기쁨', languageLabel: '언어 선택. 현재 언어:', heading1: '잠깐의 여유,', heading2: '작은 행복으로.', enter: '게임 시작', pause: '바람 잠시 멈추기', resume: '다시 산들바람', reduced: '시스템 설정에 따라 동작 줄임', home: 'Boopland 홈', artTitle: '작은 행복을 담은 편지', artDescription: '펼쳐진 종이 봉투 안에서 언덕과 나무가 푸른 시냇물을 감싸고 종이배가 살랑입니다. 주황색 연이 바람에 흔들리고 강가의 칸 위에 말 두 개가 놓여 있습니다.', changed: '한국어로 변경했어요' },
-        fr: { name: 'Français', contact: 'Nous contacter', title: 'Boopland · Mini-jeux et puzzles gratuits en ligne', description: 'Jouez à plus de 390 jeux gratuits sur mobile ou ordinateur, sans installation. Fusionnez des chats, résolvez des énigmes ou défiez un ami sur le même écran.', chooseLanguage: 'Les petits bonheurs dans votre langue', languageLabel: 'Choisir la langue. Langue actuelle :', heading1: 'Un instant de', heading2: 'douceur.', enter: 'Voir les jeux', pause: 'Suspendre la brise', resume: 'Retrouver la brise', reduced: 'Animations réduites · système', home: 'Accueil Boopland', artTitle: 'Une lettre pleine de petits bonheurs', artDescription: 'Une enveloppe ouverte abrite des collines, des arbres et un ruisseau bleu où se balance un bateau en papier. Un cerf-volant orange flotte au-dessus de deux pions sur la rive.', changed: 'La langue est maintenant le français' },
-        de: { name: 'Deutsch', contact: 'Kontakt', title: 'Boopland · Kostenlose Minispiele und Rätsel online', description: 'Entdecke über 390 kostenlose Spiele für Handy und Computer. Löse Rätsel, baue Türme oder fordere Freunde zum Duell am selben Bildschirm heraus. Kein Download nötig.', chooseLanguage: 'Kleine Freuden in deiner Sprache', languageLabel: 'Sprache auswählen. Aktuelle Sprache:', heading1: 'Zeit für', heading2: 'kleine Wunder.', enter: 'Zu den Spielen', pause: 'Wind anhalten', resume: 'Wind wehen lassen', reduced: 'Weniger Bewegung · System', home: 'Boopland Startseite', artTitle: 'Ein Brief voller kleiner Freuden', artDescription: 'Ein offener Papierumschlag birgt Hügel, Bäume und einen blauen Bach mit einem sanft schaukelnden Papierboot. Ein orangefarbener Drachen schwebt über zwei Spielfiguren am Ufer.', changed: 'Sprache auf Deutsch geändert' },
-        es: { name: 'Español', contact: 'Contacto', title: 'Boopland · Minijuegos y puzles gratis en línea', description: 'Disfruta de más de 390 juegos gratis en el móvil o el ordenador, sin descargar nada. Combina gatitos, resuelve puzles o juega con un amigo en la misma pantalla.', chooseLanguage: 'Pequeñas alegrías en tu idioma', languageLabel: 'Elegir idioma. Idioma actual:', heading1: 'Un momento', heading2: 'para sonreír.', enter: 'Ver juegos', pause: 'Pausar la brisa', resume: 'Dejar pasar la brisa', reduced: 'Movimiento reducido · sistema', home: 'Inicio de Boopland', artTitle: 'Una carta llena de pequeñas alegrías', artDescription: 'Un sobre de papel abierto guarda colinas, árboles y un arroyo azul donde se mece un barquito de papel. Una cometa naranja flota sobre dos fichas en la orilla.', changed: 'Idioma cambiado a español' },
-        'pt-BR': { name: 'Português', contact: 'Fale conosco', title: 'Boopland · Minijogos e quebra-cabeças grátis online', description: 'Jogue mais de 390 jogos grátis no celular ou no computador, sem baixar nada. Junte gatinhos, resolva quebra-cabeças ou desafie um amigo na mesma tela.', chooseLanguage: 'Pequenas alegrias no seu idioma', languageLabel: 'Escolher idioma. Idioma atual:', heading1: 'Um instante', heading2: 'de leveza.', enter: 'Ver jogos', pause: 'Pausar a brisa', resume: 'Deixar a brisa entrar', reduced: 'Movimento reduzido · sistema', home: 'Página inicial do Boopland', artTitle: 'Uma carta cheia de pequenas alegrias', artDescription: 'Um envelope de papel aberto abriga colinas, árvores e um riacho azul com um barquinho de papel que balança suavemente. Uma pipa laranja flutua sobre duas peças de jogo na margem.', changed: 'Idioma alterado para português' }
+        'zh-CN': { name: '简体中文', contact: '联系我们', title: '噗通 Boopland｜免费在线小游戏平台', description: '噗通游戏门户收录了 500 多款免费网页游戏，既有《合成小猫》这样的休闲游戏，也有益智解谜、策略塔防和双人对战。手机或电脑打开即玩，无需下载。', chooseLanguage: '用熟悉的语言，遇见小美好', languageLabel: '选择语言，当前为', heading1: '噗通', heading2: '是快乐落进心里的声音', enter: '进入游戏', pause: '让风歇一会', resume: '让微风继续', reduced: '已跟随系统减少动态', home: 'Boopland 首页', artTitle: '一封装着小快乐的信', artDescription: '展开的纸信封里，山丘与树木环抱蓝色溪流，纸船轻轻摇晃。橙色风筝随风飘动，两枚棋子停在河岸的方格上。', changed: '语言已切换为简体中文' },
+        en: { name: 'English', contact: 'Contact us', title: 'Boopland · Free Online Mini Games & Puzzles', description: 'Boopland is a free game portal with 500+ browser games. Play casual favorites like Kitty Merge or try tower defense on mobile or desktop. No download needed.', chooseLanguage: 'A little joy, in your language', languageLabel: 'Choose language. Current language:', heading1: 'A moment for', heading2: 'little wonders.', enter: 'Play games', pause: 'Pause the breeze', resume: 'Let the breeze in', reduced: 'Reduced motion · system setting', home: 'Boopland home', artTitle: 'A letter full of little joys', artDescription: 'An open paper envelope holds hills, trees, and a blue stream with a gently rocking paper boat. An orange kite drifts above two playing pieces on the riverbank.', changed: 'Language changed to English' },
+        ja: { name: '日本語', contact: 'お問い合わせ', title: 'Boopland · 無料で遊べるミニゲームとパズル', description: '「ねこ合体」などのカジュアルゲームから謎解き、タワーディフェンスまで、500種類以上のゲームが無料。スマホやパソコンのブラウザですぐに遊べます。', chooseLanguage: 'いつもの言葉で、小さな幸せを', languageLabel: '言語を選択。現在：', heading1: 'ひとときを、', heading2: '小さな幸せに。', enter: 'ゲームで遊ぶ', pause: '風をひとやすみ', resume: 'もう一度、そよ風を', reduced: 'システム設定で動きを抑制中', home: 'Boopland ホーム', artTitle: '小さな幸せを詰めた手紙', artDescription: '開いた紙の封筒の中に、丘と木々、青い小川と揺れる紙の舟。オレンジ色の凧が風に揺れ、川岸のマス目には二つの駒が並んでいます。', changed: '日本語に切り替えました' },
+        ko: { name: '한국어', contact: '문의하기', title: 'Boopland · 무료 온라인 미니게임과 퍼즐', description: '고양이 합치기 같은 캐주얼 게임부터 퍼즐, 타워 디펜스까지 500개가 넘는 무료 게임을 만나 보세요. 휴대폰이나 컴퓨터에서 설치 없이 바로 즐길 수 있어요.', chooseLanguage: '익숙한 언어로 만나는 작은 기쁨', languageLabel: '언어 선택. 현재 언어:', heading1: '잠깐의 여유,', heading2: '작은 행복으로.', enter: '게임 시작', pause: '바람 잠시 멈추기', resume: '다시 산들바람', reduced: '시스템 설정에 따라 동작 줄임', home: 'Boopland 홈', artTitle: '작은 행복을 담은 편지', artDescription: '펼쳐진 종이 봉투 안에서 언덕과 나무가 푸른 시냇물을 감싸고 종이배가 살랑입니다. 주황색 연이 바람에 흔들리고 강가의 칸 위에 말 두 개가 놓여 있습니다.', changed: '한국어로 변경했어요' },
+        fr: { name: 'Français', contact: 'Nous contacter', title: 'Boopland · Mini-jeux et puzzles gratuits en ligne', description: 'Jouez à plus de 500 jeux gratuits sur mobile ou ordinateur, sans installation. Fusionnez des chats, résolvez des énigmes ou défiez un ami sur le même écran.', chooseLanguage: 'Les petits bonheurs dans votre langue', languageLabel: 'Choisir la langue. Langue actuelle :', heading1: 'Un instant de', heading2: 'douceur.', enter: 'Voir les jeux', pause: 'Suspendre la brise', resume: 'Retrouver la brise', reduced: 'Animations réduites · système', home: 'Accueil Boopland', artTitle: 'Une lettre pleine de petits bonheurs', artDescription: 'Une enveloppe ouverte abrite des collines, des arbres et un ruisseau bleu où se balance un bateau en papier. Un cerf-volant orange flotte au-dessus de deux pions sur la rive.', changed: 'La langue est maintenant le français' },
+        de: { name: 'Deutsch', contact: 'Kontakt', title: 'Boopland · Kostenlose Minispiele und Rätsel online', description: 'Entdecke über 500 kostenlose Spiele für Handy und Computer. Löse Rätsel, baue Türme oder fordere Freunde zum Duell am selben Bildschirm heraus. Kein Download nötig.', chooseLanguage: 'Kleine Freuden in deiner Sprache', languageLabel: 'Sprache auswählen. Aktuelle Sprache:', heading1: 'Zeit für', heading2: 'kleine Wunder.', enter: 'Zu den Spielen', pause: 'Wind anhalten', resume: 'Wind wehen lassen', reduced: 'Weniger Bewegung · System', home: 'Boopland Startseite', artTitle: 'Ein Brief voller kleiner Freuden', artDescription: 'Ein offener Papierumschlag birgt Hügel, Bäume und einen blauen Bach mit einem sanft schaukelnden Papierboot. Ein orangefarbener Drachen schwebt über zwei Spielfiguren am Ufer.', changed: 'Sprache auf Deutsch geändert' },
+        es: { name: 'Español', contact: 'Contacto', title: 'Boopland · Minijuegos y puzles gratis en línea', description: 'Disfruta de más de 500 juegos gratis en el móvil o el ordenador, sin descargar nada. Combina gatitos, resuelve puzles o juega con un amigo en la misma pantalla.', chooseLanguage: 'Pequeñas alegrías en tu idioma', languageLabel: 'Elegir idioma. Idioma actual:', heading1: 'Un momento', heading2: 'para sonreír.', enter: 'Ver juegos', pause: 'Pausar la brisa', resume: 'Dejar pasar la brisa', reduced: 'Movimiento reducido · sistema', home: 'Inicio de Boopland', artTitle: 'Una carta llena de pequeñas alegrías', artDescription: 'Un sobre de papel abierto guarda colinas, árboles y un arroyo azul donde se mece un barquito de papel. Una cometa naranja flota sobre dos fichas en la orilla.', changed: 'Idioma cambiado a español' },
+        'pt-BR': { name: 'Português', contact: 'Fale conosco', title: 'Boopland · Minijogos e quebra-cabeças grátis online', description: 'Jogue mais de 500 jogos grátis no celular ou no computador, sem baixar nada. Junte gatinhos, resolva quebra-cabeças ou desafie um amigo na mesma tela.', chooseLanguage: 'Pequenas alegrias no seu idioma', languageLabel: 'Escolher idioma. Idioma atual:', heading1: 'Um instante', heading2: 'de leveza.', enter: 'Ver jogos', pause: 'Pausar a brisa', resume: 'Deixar a brisa entrar', reduced: 'Movimento reduzido · sistema', home: 'Página inicial do Boopland', artTitle: 'Uma carta cheia de pequenas alegrias', artDescription: 'Um envelope de papel aberto abriga colinas, árvores e um riacho azul com um barquinho de papel que balança suavemente. Uma pipa laranja flutua sobre duas peças de jogo na margem.', changed: 'Idioma alterado para português' },
+        vi: { name: 'Tiếng Việt', contact: 'Liên hệ', title: 'Boopland · Trò chơi nhỏ miễn phí', description: 'Hơn 500 trò chơi miễn phí cho điện thoại và máy tính. Ghép mèo, giải đố hay rủ bạn chơi cùng, không cần tải xuống.', chooseLanguage: 'Niềm vui nhỏ bằng ngôn ngữ của bạn', languageLabel: 'Chọn ngôn ngữ. Hiện tại là', heading1: 'Một phút cho', heading2: 'niềm vui nhỏ.', enter: 'Chơi ngay', pause: 'Tạm dừng gió', resume: 'Đón gió về', reduced: 'Đã giảm chuyển động theo hệ thống', home: 'Trang chủ Boopland', artTitle: 'Lá thư đầy niềm vui', artDescription: 'Trong phong thư mở là đồi cây, dòng suối xanh và chiếc thuyền giấy khẽ đung đưa. Diều cam bay trên hai quân cờ ven bờ.', changed: 'Đã chuyển sang tiếng Việt' },
+        tr: { name: 'Türkçe', contact: 'Bize yaz', title: 'Boopland · Ücretsiz mini oyunlar', description: 'Telefonunda veya bilgisayarında 500’den fazla ücretsiz oyun seni bekliyor. Kedileri birleştir, bulmaca çöz veya arkadaşınla oyna. İndirmeye gerek yok.', chooseLanguage: 'Kendi dilinde küçük mutluluklar', languageLabel: 'Dil seç. Geçerli dil', heading1: 'Küçük bir', heading2: 'mutluluk molası.', enter: 'Oyunlara gir', pause: 'Esintiyi durdur', resume: 'Rüzgâr essin', reduced: 'Sistem ayarıyla hareket azaltıldı', home: 'Boopland ana sayfası', artTitle: 'Neşe dolu bir mektup', artDescription: 'Açık zarfın içinde tepeler, ağaçlar ve mavi bir dere var. Kâğıt kayık hafifçe sallanıyor. Kıyıdaki iki oyun taşının üstünde turuncu bir uçurtma süzülüyor.', changed: 'Dil Türkçe olarak değiştirildi' },
+        id: { name: 'Bahasa Indonesia', contact: 'Hubungi kami', title: 'Boopland · Permainan mini gratis', description: 'Lebih dari 500 permainan gratis di ponsel dan komputer. Gabungkan kucing, pecahkan teka-teki, atau bermain bersama teman tanpa perlu mengunduh.', chooseLanguage: 'Keceriaan kecil dalam bahasamu', languageLabel: 'Pilih bahasa. Bahasa saat ini', heading1: 'Sejenak untuk', heading2: 'bahagia.', enter: 'Mulai bermain', pause: 'Hentikan angin', resume: 'Tiupkan angin', reduced: 'Gerakan dikurangi sesuai sistem', home: 'Beranda Boopland', artTitle: 'Surat penuh sukacita', artDescription: 'Dalam amplop terbuka ada bukit, pepohonan, dan perahu kertas yang bergoyang di sungai biru. Layang-layang jingga melayang di atas dua bidak di tepi sungai.', changed: 'Bahasa diubah ke bahasa Indonesia' },
+        'zh-TW': { name: '繁體中文', contact: '聯絡我們', title: '噗通 Boopland｜免費線上小遊戲', description: '噗通收錄了超過 500 款免費網頁遊戲，從《合成小貓》到益智解謎、策略塔防和雙人對戰。手機或電腦打開就能玩，無須下載。', chooseLanguage: '用熟悉的語言，遇見小美好', languageLabel: '選擇語言，目前為', heading1: '噗通', heading2: '是快樂落進心裡的聲音', enter: '進入遊戲', pause: '讓風歇一會兒', resume: '讓微風繼續', reduced: '已依照系統設定減少動態效果', home: '噗通 Boopland 首頁', artTitle: '一封裝著小快樂的信', artDescription: '攤開的紙信封裡，山丘與樹木環抱藍色溪流，紙船輕輕搖晃。橘色風箏隨風飄動，兩枚棋子停在河岸的方格上。', changed: '已切換為繁體中文' },
+        ru: { name: 'Русский', contact: 'Написать нам', title: 'Boopland · Бесплатные мини-игры', description: 'Более 500 бесплатных игр на телефоне и компьютере. Объединяйте котят, решайте головоломки или играйте с другом. Скачивать ничего не нужно.', chooseLanguage: 'Маленькие радости на вашем языке', languageLabel: 'Выберите язык. Текущий язык', heading1: 'Минутка для', heading2: 'маленьких чудес.', enter: 'К играм', pause: 'Остановить ветер', resume: 'Вернуть ветер', reduced: 'Движение ограничено в настройках системы', home: 'Главная страница Boopland', artTitle: 'Письмо с маленькими радостями', artDescription: 'В раскрытом конверте видны холмы и деревья. На голубом ручье качается бумажный кораблик. Над двумя фишками у берега парит оранжевый воздушный змей.', changed: 'Выбран русский язык' },
+        it: { name: 'Italiano', contact: 'Contattaci', title: 'Boopland · Minigiochi online gratis', description: 'Oltre 500 giochi gratuiti su smartphone e computer. Unisci i gattini, risolvi rompicapi o gioca con un amico. Non serve scaricare nulla.', chooseLanguage: 'Piccole gioie nella tua lingua', languageLabel: 'Scegli la lingua. Lingua attuale', heading1: 'Un attimo di', heading2: 'meraviglia.', enter: 'Vai ai giochi', pause: 'Ferma la brezza', resume: 'Fai soffiare il vento', reduced: 'Movimento ridotto dal sistema', home: 'Home di Boopland', artTitle: 'Una lettera piena di piccole gioie', artDescription: 'In una busta aperta, tra colline e alberi, una barchetta di carta dondola sul ruscello azzurro. Un aquilone arancione vola sopra due pedine sulla riva.', changed: 'Lingua impostata su italiano' }
       };
       const i18n = window.BooplandI18n;
       i18n.register('welcome', translations);
@@ -474,7 +492,7 @@
       // Warm the lobby cache only after the welcome artwork and fonts have finished.
       window.addEventListener('load', () => {
         if (!/^https?:$/.test(location.protocol) || navigator.connection?.saveData) return;
-        for (const href of ['./gamelist.js?v=a5abf507b10a', './games-i18n.js?v=5a507d4f062a']) {
+        for (const href of ['./gamelist.js?v=9f0cee4ea51f', './games-i18n.js?v=0defb44e2047']) {
           const link = document.createElement('link');
           link.rel = 'prefetch';
           link.href = href;

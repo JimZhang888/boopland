@@ -21,7 +21,13 @@
     const historyKey = 'boopland-feed-recent:' + new URL('.', location.href).pathname;
     const saveNotes = {
       'zh-CN': '进度仅本次有效', en: 'This session only', ja: '今回のみ保存', ko: '이번 플레이만 저장',
-      fr: 'Session en cours', de: 'Nur diese Sitzung', es: 'Solo esta sesión', 'pt-BR': 'Só nesta sessão'
+      fr: 'Session en cours', de: 'Nur diese Sitzung', es: 'Solo esta sesión', 'pt-BR': 'Só nesta sessão',
+      vi: 'Chỉ lưu trong phiên này',
+      tr: 'Yalnızca bu oturumda',
+      id: 'Hanya sesi ini',
+      'zh-TW': '進度僅本次有效',
+      ru: 'Только в этом сеансе',
+      it: 'Solo per questa sessione'
     };
     let start;
     window.BooplandFeed = Object.freeze({
@@ -65,7 +71,13 @@
     fr: ['Chargement', 'Retour aux jeux', 'Le chargement prend du temps', 'Chargement impossible', 'Réessayer', 'Retour aux jeux…', 'Un instant rien qu’à toi'],
     de: ['Wird geladen', 'Zurück zur Spielewelt', 'Das Laden dauert etwas länger', 'Laden fehlgeschlagen', 'Erneut versuchen', 'Zurück zur Spielewelt…', 'Ein Moment nur für dich'],
     es: ['Cargando', 'Volver a los juegos', 'La carga tarda más de lo habitual', 'No se pudo cargar el juego', 'Reintentar', 'Volviendo a los juegos…', 'Un momento solo para ti'],
-    'pt-BR': ['Carregando', 'Voltar aos jogos', 'O carregamento está demorando', 'Falha ao carregar o jogo', 'Tentar novamente', 'Voltando aos jogos…', 'Um momento só seu']
+    'pt-BR': ['Carregando', 'Voltar aos jogos', 'O carregamento está demorando', 'Falha ao carregar o jogo', 'Tentar novamente', 'Voltando aos jogos…', 'Um momento só seu'],
+    vi: ['Đang tải', 'Về sảnh', 'Tải lâu hơn dự kiến', 'Không tải được trò chơi', 'Thử lại', 'Đang về sảnh…', 'Một phút cho riêng bạn'],
+    tr: ['Yükleniyor', 'Lobiye dön', 'Yükleme uzun sürüyor', 'Oyun yüklenemedi', 'Tekrar dene', 'Lobiye dönülüyor…', 'Kendine bir an ayır'],
+    id: ['Memuat', 'Kembali ke lobi', 'Pemuatan lebih lama dari biasanya', 'Gagal memuat permainan', 'Coba lagi', 'Kembali ke lobi…', 'Sejenak untukmu'],
+    'zh-TW': ['正在準備', '返回大廳', '載入時間較長', '載入失敗', '重新載入', '正在返回大廳…', '這一刻，留給自己'],
+    ru: ['Загрузка', 'К играм', 'Загрузка занимает больше времени', 'Не удалось загрузить игру', 'Повторить', 'Возвращаемся к играм…', 'Минута для себя'],
+    it: ['Caricamento', 'Torna ai giochi', 'Il caricamento richiede più tempo', 'Impossibile caricare il gioco', 'Riprova', 'Ritorno ai giochi…', 'Un momento per te']
   };
 
   const hide = document.createElement('style');
@@ -139,7 +151,10 @@
       if (Object.hasOwn(words, saved)) return saved;
     } catch { /* Browser preferences still work without storage. */ }
     const preferred = navigator.language || navigator.languages?.[0] || '';
-    const base = preferred.toLowerCase().split(/[-_]/)[0];
+    const tag = preferred.toLowerCase().replaceAll('_', '-');
+    if (/^zh-(?:hant(?:-|$)|(?:tw|hk|mo)(?:-|$))/.test(tag)) return 'zh-TW';
+    const base = tag.split('-')[0];
+    if (base === 'in') return 'id';
     return Object.keys(words).find(code => code.split('-')[0] === base) || 'en';
   }
   let loadingLanguage;
@@ -148,14 +163,17 @@
     const i18n = window.BooplandI18n;
     const code = i18n?.language || (loadingLanguage ??= initialLanguage());
     const text = words[code];
-    host.lang = code;
-    lobby.searchParams.set('lang', code);
-    back.href = lobby.href;
-    back.querySelector('span').textContent = text[1];
-    retry.textContent = text[4];
+    if (host.lang !== code) {
+      host.lang = code;
+      lobby.searchParams.set('lang', code);
+      back.href = lobby.href;
+      back.querySelector('span').textContent = text[1];
+      retry.textContent = text[4];
+      title.textContent = note ? note(code) : text[6];
+    }
     retry.hidden = !slow && !failed;
-    title.textContent = note ? note(code) : text[6];
-    status.textContent = text[failed ? 3 : slow ? 2 : 0];
+    const message = text[failed ? 3 : slow ? 2 : 0];
+    if (status.textContent !== message) status.textContent = message;
     bar.setAttribute('aria-valuenow', progress);
     bar.style.setProperty('--progress', progress + '%');
     value.textContent = progress + '%';
@@ -164,6 +182,20 @@
   function show() {
     if (finished || host) return;
     note = window.pickBooplandNote?.();
+    // Fast direct entries never need this extra request or its font face.
+    // Slow and offline entries can already show the local fallback sentence.
+    if (!note) {
+      const notes = document.createElement('script');
+      notes.async = true;
+      notes.fetchPriority = 'low';
+      notes.src = new URL('loading-notes.js?v=14lang', entry.src).href;
+      notes.onload = () => {
+        if (finished || leaving) return;
+        note = window.pickBooplandNote?.();
+        if (note) title.textContent = note(host.lang);
+      };
+      document.head.append(notes);
+    }
     host = document.createElement('div');
     host.id = 'boopland-loader';
     const shadow = host.attachShadow({ mode: 'open' });
@@ -267,7 +299,8 @@
   }
 
   function advance(percent) {
-    progress = Math.max(progress, Math.round(percent));
+    if (leaving || Math.round(percent) <= progress) return;
+    progress = Math.round(percent);
     if (reportProgress) return reportProgress(progress);
     paint();
   }
@@ -370,12 +403,6 @@
   if (reportProgress) {
     reportProgress(progress);
   } else {
-    const notes = document.createElement('script');
-    notes.async = true;
-    // The dialog's CSS requests its font only if the dialog actually appears.
-    notes.fetchPriority = 'low';
-    notes.src = new URL('loading-notes.js?v=20261215', entry.src).href;
-    document.head.append(notes);
     delay = setTimeout(show, Math.max(0, 300 - (player ? player.elapsed() : performance.now())));
     timeout = setTimeout(() => { slow = true; paint(); }, 15000);
     window.addEventListener('boopland:languagechange', paint);

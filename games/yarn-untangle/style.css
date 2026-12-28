@@ -186,3 +186,7 @@ h3{font:18px var(--serif);margin:12px 0 6px}
 @media(max-width:370px){.album-row h3{font-size:15px}.level-tile.solo::after{font-size:8px;right:1px}}
 
 button{touch-action:manipulation}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .paper-heading > * { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

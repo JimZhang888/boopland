@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Salto de Luz",
       "description": "Pegue a luz do vaga-lume e quique na parede até o ouriço. Dá para acender todas as lanternas de uma vez?"
+    },
+    "vi": {
+      "title": "Đội đom đóm nảy",
+      "description": "Bắt được ánh sáng của đom đóm và nhảy vào con nhện. Anh có thể thắp sáng tất cả đèn lồng một lần không?"
+    },
+    "tr": {
+      "title": "Zıpzıp ateş böcekleri",
+      "description": "Ateş böceğinin ışığını yakala ve sedir ağacına doğru fırla. Tüm fenerleri tek bir vuruşla yakabilir misin?"
+    },
+    "id": {
+      "title": "Kunang-Kunang Memantul",
+      "description": "Tangkap cahaya kunang-kunang dan melompat ke dalam puyuh. Bisakah kau menyalakan setiap lantern dengan satu tembakan?"
+    },
+    "zh-TW": {
+      "title": "螢火彈彈隊",
+      "description": "小熊擦過螢火蟲，借牆彈向刺蝟。一杆能點亮幾盞燈？"
+    },
+    "ru": {
+      "title": "Прыгучие светлячки",
+      "description": "Поймать свет светильника и прыгать в еж. Можете ли вы осветить все фонари в одном выстреле?"
+    },
+    "it": {
+      "title": "Lucciole rimbalzanti",
+      "description": "Cattura il bagliore di una lucciola e rimbalza sul riccio. Riesci ad accendere ogni lanterna in un colpo solo?"
     }
   }
 }

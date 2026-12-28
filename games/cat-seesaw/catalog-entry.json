@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Gangorra de gatinhos",
       "description": "Equilibre os gatinhos um por um. Cuidado para não empurrar quem está cochilando!"
+    },
+    "vi": {
+      "title": "Đừng để mèo rơi",
+      "description": "Để cân bằng con mèo con này. Để chỗ cho những con chân ngủ gần rìa!"
+    },
+    "tr": {
+      "title": "Kedi düşmesin",
+      "description": "Kedi yavrularını birer birer dengele. Uykusuz pençeler için kenarlarda yer bırak!"
+    },
+    "id": {
+      "title": "Jangan Jatuhkan Kucing",
+      "description": "Seimbangan kucing satu per satu. Tinggalkan ruang untuk kaki yang tertidur dekat tepi!"
+    },
+    "zh-TW": {
+      "title": "別讓小貓掉下去",
+      "description": "看準重心，把小貓一隻只放上蹺蹺板。別把打盹的鄰座擠下去！"
+    },
+    "ru": {
+      "title": "Не дай коту упасть",
+      "description": "Баланс котят один за другим. Оставить место для спящих лапок у края!"
+    },
+    "it": {
+      "title": "Non far cadere il gatto",
+      "description": "Bilanciare i gattini uno per uno. Lascia spazio per le zampe sonnolenti vicino al bordo!"
     }
   }
 }

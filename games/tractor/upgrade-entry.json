@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Com Trevo, vá do 2 além do ás. Treine lances mistos e bônus e refaça qualquer vaza."
+    },
+    "vi": {
+      "description": "Chơi từ 2 đến Ace với Clover. Luyện tập ném và thêm tiền, sau đó lặp lại bất kỳ trò nào."
+    },
+    "tr": {
+      "description": "Clover ile 2'den as'a kadar oyna. Atışları ve bonusları deneyin, sonra herhangi bir hileyi tekrarlayın."
+    },
+    "id": {
+      "description": "Bermain dari 2 sampai ace dengan Clover. Lakukan latihan lempar dan bonus kucing, lalu ulangi trik apapun."
+    },
+    "zh-TW": {
+      "description": "和青禾搭檔，從 2 打過 A。練習甩牌與摳底，覆盤時換一手試試。"
+    },
+    "ru": {
+      "description": "Играть от 2 до туза с Клевер. Практика бросает и кот бонусы, а затем повторить любой трюк."
+    },
+    "it": {
+      "description": "Gioca da 2 a Asso con Clover. Pratica i lanci e i bonus, poi ripeti qualsiasi trucco."
     }
   }
 }

@@ -49,6 +49,37 @@
       'A brisa traz alegria', 'Deixe as preocupações de lado', 'Um tempinho para sonhar', 'Uma pequena surpresa para você',
       'Um abraço de boas-vindas', 'Um doce no bolso', 'Uma pausa ao sol', 'Um avião de papel cheio de alegria',
       'Cuide de você hoje', 'Bons sonhos na brisa da noite', 'Pequenas alegrias também contam', 'Que bom ter você aqui'
+    ],
+    "vi": [
+      "Một phút cho riêng bạn", "Hôm nay bạn đã cố gắng nhiều rồi", "Cứ từ từ nhé", "Chỗ bên cửa sổ dành cho bạn đấy",
+      "Gió mang niềm vui đến rồi", "Tạm gác những lo âu nhé", "Dành một phút để mơ màng", "Có bất ngờ nho nhỏ chờ bạn",
+      "Gửi bạn một cái ôm thật nhẹ", "Trong túi có chút ngọt ngào", "Nắng đẹp rồi, nghỉ một lát nhé", "Gấp niềm vui vào máy bay giấy",
+      "Hôm nay nhớ thương mình một chút", "Gió đêm mang theo giấc mơ đẹp", "Niềm vui nhỏ cũng đáng quý", "Mừng bạn đến chơi"
+    ],
+    "tr": [
+      "Kendine bir an ayır", "Bugün de çok emek verdin", "Acelen yok", "Cam kenarındaki yerin hazır",
+      "Rüzgâr neşe getirdi", "Dertleri biraz kenara bırak", "Hayal kurmaya vakit ayır", "Seni küçük bir sürpriz bekliyor",
+      "Sana kocaman bir kucak dolusu sevgi", "Cebinde tatlı bir sürpriz var", "Güneşte biraz dinlen", "Neşeni bir kâğıt uçağa katla",
+      "Bugün kendine iyi davran", "Akşam esintisi tatlı düşler getirsin", "Küçük sevinçler de değerli", "İyi ki geldin"
+    ],
+    "id": [
+      "Sejenak untukmu", "Hari ini kamu sudah berusaha keras", "Santai saja, tak perlu buru-buru", "Kursi dekat jendela khusus untukmu",
+      "Angin membawa kabar gembira", "Lupakan dulu beban pikiranmu", "Luangkan waktu untuk melamun", "Ada kejutan kecil menantimu",
+      "Peluk hangat untukmu", "Ada yang manis di sakumu", "Yuk, berjemur sebentar", "Selipkan senyum di pesawat kertas",
+      "Hari ini, sayangi dirimu juga", "Angin malam membawa mimpi indah", "Bahagia itu bisa sesederhana ini", "Senang kamu datang"
+    ],
+    "zh-TW": ["這一刻，留給自己","今天也辛苦啦","慢慢來，不著急","給你留了靠窗的位子","風把好心情捎來了","先把煩惱放一放","偷一點時間，做個夢","願你今天有個小驚喜","給你一個輕輕的擁抱","口袋裡藏了一點甜","陽光剛好，歇一會兒","把快樂折進紙飛機","今天也要對自己好一點","晚風會替你捎個好夢","小小的開心也算數","你來啦，真好"],
+    "ru": [
+      "Минута для себя", "Ты сегодня молодец", "Можно не спешить", "Твоё место у окна свободно",
+      "Ветер принёс хорошее настроение", "Пусть заботы немного подождут", "Найди минутку помечтать", "Тебя ждёт маленький сюрприз",
+      "Тихонько обнимаем тебя", "В кармане спрятана конфета", "Отдохни немного на солнце", "Отправь радость на бумажном самолётике",
+      "Побалуй себя сегодня", "Пусть ветер навеет добрые сны", "Маленькие радости тоже важны", "Как хорошо, что ты здесь"
+    ],
+    "it": [
+      "Un momento solo per te", "Oggi hai dato tanto", "Fai con calma", "Ti abbiamo tenuto il posto alla finestra",
+      "Il vento porta il buonumore", "Lascia da parte i pensieri per un po’", "Prenditi un minuto per sognare", "Ti aspetta una piccola sorpresa",
+      "Un abbraccio leggero per te", "Hai un dolcetto in tasca", "Riposati un po’ al sole", "Affida un sorriso a un aereo di carta",
+      "Oggi prenditi cura di te", "Il vento della sera porta bei sogni", "Anche le piccole gioie contano", "Che bello averti qui"
     ]
   };
 
@@ -73,7 +104,7 @@
   };
 
   if (window.FontFace && document.fonts) {
-    const url = new URL('assets/fonts/huiwen-loading.woff2?v=a85361fde530', document.currentScript.src);
+    const url = new URL('assets/fonts/huiwen-loading.woff2?v=b87b2af99299', document.currentScript.src);
     const font = new FontFace('Huiwen Loading', 'url("' + url.href + '")', { display: 'swap' });
     document.fonts.add(font);
   }

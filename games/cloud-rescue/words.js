@@ -48,6 +48,44 @@
       'Siga o tracejado para pular até a casa','Desenhe sob as patas. O pulo vai para o lado mais baixo','Segure para mirar e solte para desenhar','A ilha se move. Mire no círculo pontilhado','O vento desvia o salto','Dois de uma vez! Prepare duas nuvens','Rebata nas bordas para pegar as estrelas',
       'Desenhe outra nuvem para pegar o bichinho!','Deslize para desenhar uma nuvem','Caiu! Tentativas restantes · {n}',
       'Todos em casa','Um salto por bichinho, sem quedas','Todas as estrelas','Menos saltos · {n}','Ativar som','Silenciar','Estrelas {n} / 72','Até três nuvens por vez. Depois de três quedas, tente de novo.'
+    ],
+    "vi": [
+      "Đội cứu hộ mây", "Chọn màn", "Tạm dừng", "Tiếp tục", "Thử lại", "Tiếp", "Mọi người về nhà rồi!", "An toàn ở nhà!", "Thử lại đi", "Đi theo đám mây nghiêng để quay về nhà",
+      "Vẽ dưới chân. Nảy lên phía dưới", "Nhấn để nhắm, thả để vẽ", "Nhắm vào vòng chấm khi hòn đảo di chuyển", "Gió làm cong đường bay", "Hai người cùng lúc! Vẽ hai đám mây phía trước",
+      "Nổi lên từ các bên để đến các ngôi sao", "Bắt chúng với đám mây khác!", "Nhấn để vẽ đám mây", "Lỡ! Còn {n} lần thử", "Đưa mọi người về nhà", "Mỗi người một cú, không bị trượt",
+      "Lấy hết những ngôi sao", "Tối thiểu số lần nảy · {n}", "Bật âm", "Tắt tiếng", "Sao {n} / 72", "Có thể có tới ba đám mây cùng một lúc. Ba lần trượt thì kết thúc vòng."
+    ],
+    "tr": [
+      "Bulut kurtarma", "Bölümler", "Duraklat", "Devam et", "Tekrar dene", "İleri", "Herkes eve döndü!", "Evde güvendeyim!", "Bir daha dene", "Evlerine dönmek için eğik bulutu takip et",
+      "Pençelerin altından çizin. Alt tarafa dön", "Nişan almak için tut, çekmek için bırak", "Ada hareket ederken noktalı halkayı hedefle", "Rüzgar uçuşu eğriliyor",
+      "Bir anda iki! Önde iki bulut çizin", "Yıldızlara ulaşmak için yanlardan fırla", "Başka bir bulutla yakalayın onları!", "Bir yassı bulut çizmek için kaydır",
+      "Kaçırdın! {n} deneme kaldı", "Herkesi eve getirin", "Her biri bir atlama, kaçırma yok", "Her yıldızı topla", "En az geri dönme · {n}", "Ses açık",
+      "Sessize al", "Yıldızlar {n} / 72", "Birden üç bulut. Üç hata tur sonu demek."
+    ],
+    "id": [
+      "Tim Penyelamat Awan", "Level", "Jeda", "Lanjutkan", "Coba lagi", "Lanjut", "Semuanya pulang!", "Aman di rumah!", "Berikan lagi", "Jejak awan miring untuk melompat ke rumah",
+      "Gambar di bawah kaki. Lompat ke sisi bawah", "Pegang untuk mengarahkan, lepaskan untuk menggambar", "Arahkan cincin bertitik sebagai pulau bergerak",
+      "Angin membengkokkan jalur penerbangan", "Dua dalam satu waktu! Gambar dua awan di depan", "Tendang dari sisi untuk mencapai bintang", "Tangkap mereka dengan awan lain!",
+      "Seret untuk menggambar awan yang bergelombang", "Terlewat! {n} tries left", "Bawa semua orang pulang", "Satu lemparan masing-masing, tidak meleset",
+      "Kumpulkan setiap bintang", "Kembalian terendah · {n}", "Suara aktif", "Bisukan", "Bintang {n} / 72", "Hingga tiga awan sekaligus. Tiga kegagalan akan mengakhiri ronde."
+    ],
+    "zh-TW": [
+      "雲朵救援隊", "選關", "暫停", "繼續", "再來一次", "下一關", "全部到家啦！", "安全到家！", "再接一次吧", "沿虛線斜著畫雲，彈回小屋", "在腳下畫雲，向哪邊低就往哪邊彈", "按住慢瞄，鬆手成雲", "瞄準虛線圈，浮島會移動", "風會吹彎彈道", "兩隻一起落，提前畫兩朵雲",
+      "借兩側反彈，繞路摘星", "再畫一朵雲，接住它！", "劃一小段，畫出彈力雲", "落空了 · 還剩 {n} 次機會", "全部到家", "每隻只彈一次，不能落空", "摘齊星星", "最少彈跳 {n}", "開啟聲音", "關閉聲音", "星星 {n} / 72", "一次最多留三朵雲，落空三次就重試。"
+    ],
+    "ru": [
+      "Спасатели облаков", "Уровни", "Пауза", "Продолжить", "Ещё раз", "Далее", "Все дома!", "Безопасность дома!", "Давай еще раз", "Следовать наклонным облаком, чтобы отскочить домой",
+      "Нарисуйте под лапами. Отскок к нижней стороне", "Нажмите и держите, пока не появятся облака", "Цель для пунктирного кольца, как остров движется",
+      "Ветер изгибает траекторию полета", "Два сразу! Нарисовать два облака впереди", "Отскок от сторон, чтобы достичь звезд", "Поймай их с другим облаком!",
+      "Скольжение, чтобы нарисовать пружинящее облако", "Промахнулся! {n} попытки осталось", "Приведите всех домой", "По одному отскоку на каждого, без промахов",
+      "Соберите все звезды", "Наименьшее количество отбросов · {n}", "Звук вкл.", "Без звука", "Звезды {n} / 72", "До трех облаков одновременно. Три промахи заканчивают раунд."
+    ],
+    "it": [
+      "Soccorso tra le nuvole", "Livelli", "Pausa", "Riprendi", "Riprova", "Avanti", "Tutti a casa!", "Sicuro a casa!", "Dai un'altra possibilità", "Traccia la nuvola inclinata per rimbalzare a casa",
+      "Disegna sotto le zampe. Rimbalzo al lato inferiore", "Tenere premuto per mirare, rilasciare per disegnare", "Mirare per l'anello tratteggiato come l'isola si muove",
+      "Il vento piega la traiettoria del volo", "Due in una volta! Disegna due nuvole in avanti", "Rimbalza sui lati per raggiungere le stelle", "Prenderli con un'altra nuvola!",
+      "Scorri per disegnare una nuvola elastica", "Missed! {n} tentativi rimanenti", "Portare tutti a casa", "Un rimbalzo ciascuno, nessuna mancanza", "Raccogliere ogni stella",
+      "Meno rimbalzi · {n}", "Audio attivo", "Silenzia", "Numero di stelle {n} / 72", "Fino a tre nuvole contemporaneamente. Tre mancate terminano il round."
     ]
   }
   const dict={}

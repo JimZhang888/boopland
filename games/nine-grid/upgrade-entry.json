@@ -7,6 +7,12 @@
     "fr": { "description": "Choisissez votre guide, sauvez les créatures avec la rosée et bâtissez votre camp. Cinq grilles, trois fins." },
     "de": { "description": "Wähle deine Figur, rette Wesen mit Tau und baue dein Lager aus. Fünf Waldkarten führen zu drei Enden." },
     "es": { "description": "Elige viajero, rescata criaturas con rocío y mejora el campamento. Cinco tableros y tres finales." },
-    "pt-BR": { "description": "Escolha seu viajante, salve criaturas com orvalho e amplie o acampamento. Cinco tabuleiros e três finais." }
+    "pt-BR": { "description": "Escolha seu viajante, salve criaturas com orvalho e amplie o acampamento. Cinco tabuleiros e três finais." },
+    "vi": {"description":"Chọn một người du lịch, cứu sinh vật với sương mù và xây trại trên năm mạng lưới nhánh với ba kết thúc."},
+    "tr": {"description":"Bir yolcu seç, dumanla yaratıkları kurtar ve üç sonlu beş dallı çizgi üzerinde kamp kur."},
+    "id": {"description":"Pilih seorang penjelajah, penyelamatan makhluk dengan debu dan membangun kamp di lima grid bercabang dengan tiga akhir."},
+    "zh-TW": {"description":"選旅伴走五層九宮格，採露解救生靈，建營地、走岔路，探尋三種結局。"},
+    "ru": {"description":"Выберите путешественника, спасайте существа росой и постройте лагерь на пяти разветвленных сетях с тремя концовками."},
+    "it": {"description":"Scegli un viaggiatore, salva le creature con la rugiada e costruisci un campo su cinque griglie ramificate con tre finali."}
   }
 }

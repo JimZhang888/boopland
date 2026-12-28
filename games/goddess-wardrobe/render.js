@@ -1,6 +1,10 @@
 'use strict';
 // Preview, saved outfits and PNG portraits all use this single wearing pass.
-Studio.scenes.push(...Studio.moreScenes);
+Studio.sceneSource=async function(id){
+  if(!Studio.scenes[id])await loadWardrobeLayer(Studio.sceneFiles[id]);
+  if(!Studio.scenes[id])throw Error('Missing scene '+id);
+  return Studio.scenes[id];
+};
 Studio.figure=async function(state,target=null){
   const s=Studio.restore(state),plan=Studio.couture(s);
   const {head,piece,art,legLayer,draw,masked}=Studio.person;
@@ -114,7 +118,11 @@ Studio.picture=(()=>{
   const scenes=new Map();
   return async function(canvas,state,zoom=0){
     const s=Studio.restore(state);
-    if(!scenes.has(s.scene))scenes.set(s.scene,Studio.loadImage(Studio.scenes[s.scene]));
+    if(!scenes.has(s.scene)){
+      const task=Studio.sceneSource(s.scene).then(Studio.loadImage);
+      scenes.set(s.scene,task);
+      task.catch(()=>scenes.delete(s.scene));
+    }
     const bg=await scenes.get(s.scene);
     const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,side=Math.max(w,h);
     ctx.drawImage(bg,(w-side)/2,(h-side)/2,side,side);

@@ -12,6 +12,12 @@
     "fr": { "title": "Rubans de sable", "description": "Les blocs se changent en sable. Reliez les deux bords avec une couleur pour effacer un ruban et déclencher une chaîne." },
     "de": { "title": "Sandbänder", "description": "Die Blöcke zerfallen zu Sand. Verbinde beide Seiten mit einer Farbe, um ein Band aufzulösen und Ketten auszulösen." },
     "es": { "title": "Cintas de arena", "description": "Los bloques se deshacen en arena. Une las dos orillas con un color para borrar una cinta y provocar una reacción en cadena." },
-    "pt-BR": { "title": "Fitas de areia", "description": "Os blocos viram areia. Ligue as duas margens com uma cor para apagar uma fita e começar uma cascata." }
+    "pt-BR": { "title": "Fitas de areia", "description": "Os blocos viram areia. Ligue as duas margens com uma cor para apagar uma fita e começar uma cascata." },
+    "vi": {"title":"Xóa tranh cát","description":"Bỏ khối đá xuống và nó sẽ biến thành cát. Kết nối hai bên với một màu để xóa một dải ruy băng và bắt đầu một chuỗi."},
+    "tr": {"title":"Kum resmi","description":"Kum haline gelen bloklar bırak. Bir kurdeleyi temizlemek ve zincir oluşturmak için her iki tarafı da aynı renkle bağlayın."},
+    "id": {"title":"Hapus Gambar Pasir","description":"Drop blok yang runtuh menjadi pasir. Hidupkan kedua sisi dengan satu warna untuk menghilangkan pita dan mulai rantai."},
+    "zh-TW": {"title":"沙畫消除","description":"讓彩砂塊落地散開，同色細沙連通兩岸就會消除。看準落點，接出連鎖！"},
+    "ru": {"title":"Песочная мозаика","description":"Сбрасывай разноцветные блоки, чтобы они рассыпались в песок. Соедини края поля полоской одного цвета и запусти цепную реакцию."},
+    "it": {"title":"Quadri di sabbia","description":"Blocchi di goccia che si sbriciolano in sabbia. Collegare entrambi i lati con un colore per cancellare un nastro e iniziare una catena."}
   }
 }

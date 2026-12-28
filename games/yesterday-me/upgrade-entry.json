@@ -7,6 +7,12 @@
     "fr": { "description": "Enregistrez vos échos pour porter des caisses, soutenir des ponts et franchir des portes minutées. Trouvez les 24 feuilles d’or." },
     "de": { "description": "Nimm dein früheres Ich auf. Tragt Kisten, stützt Brücken und passiert Zeittore. Auf jeder der 24 Seiten wartet ein goldenes Blatt." },
     "es": { "description": "Graba a tu yo de ayer. Carguen cajas, sostengan puentes y crucen puertas a tiempo. Busquen una hoja dorada en cada una de las 24 páginas." },
-    "pt-BR": { "description": "Grave seu eu de ontem. Levem caixas, sustentem pontes e cruzem portões a tempo. Ache uma folha dourada em cada uma das 24 páginas." }
+    "pt-BR": { "description": "Grave seu eu de ontem. Levem caixas, sustentem pontes e cruzem portões a tempo. Ache uma folha dourada em cada uma das 24 páginas." },
+    "vi": {"description":"Ghi lại quá khứ của mình. Cùng nhau mang hộp, giữ cây cầu và chạy qua cổng thời gian. Tìm một lá vàng trên mỗi trang trong 24 trang."},
+    "tr": {"description":"Geçmişteki kendini kaydet. Kutuları taşıyın, köprüleri tutun ve zamanlı kapılarla yarışın. 24 sayfanın her birinde birer altın yaprak bul."},
+    "id": {"description":"Rekam dirimu di masa lalu. Mengangkat kotak, memegang jembatan dan berlomba di gerbang bersama. Cari daun emas di setiap 24 halaman."},
+    "zh-TW": {"description":"錄下昨天的自己，一起搬箱、託橋、趕上延時門。翻過 24 頁時間手記，找回每一片金葉。"},
+    "ru": {"description":"Записывайте свое прошлое я. Носите коробки, держите мосты и гонки по времени ворота вместе. Найти золотой лист на каждой из 24 страниц."},
+    "it": {"description":"Registra il tuo passato. Portare scatole, tenere i ponti e gareggiare con i cancelli a tempo insieme. Trova una foglia d'oro su ciascuna delle 24 pagine."}
   }
 }

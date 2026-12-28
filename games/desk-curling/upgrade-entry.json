@@ -7,6 +7,12 @@
     "fr": { "description": "Trois capsules chacun pour finir au plus près du centre. Jouez à deux ou affrontez trois adversaires virtuels. Entraînez-vous, relevez les défis et gagnez la coupe." },
     "de": { "description": "Schnippt je drei Deckel zur Mitte. Spielt zu zweit oder gegen drei Computergegner. Übe deine Technik, löse Rätsel und hol dir den Pokal." },
     "es": { "description": "Lanza tres chapas y acaba más cerca del centro. Juega a dúo o contra tres rivales virtuales, practica, resuelve retos y gana la copa." },
-    "pt-BR": { "description": "Lance três tampinhas e fique mais perto do centro. Jogue em dupla ou contra três rivais virtuais, treine, resolva desafios e conquiste a copa." }
+    "pt-BR": { "description": "Lance três tampinhas e fique mais perto do centro. Jogue em dupla ou contra três rivais virtuais, treine, resolva desafios e conquiste a copa." },
+    "vi": {"description":"Mỗi người lần lượt búng ba nắp chai về phía hồng tâm. Chơi cùng bạn hoặc đấu với ba đối thủ máy, tập kỹ thuật, giải thế cờ và tranh cúp."},
+    "tr": {"description":"Sırayla üçer kapak fırlatın. Merkeze en yakın olan kazanır. Bir arkadaşınla oyna veya üç bilgisayar rakibine karşı antrenman yapıp kupa için yarış."},
+    "id": {"description":"Jentikkan tiga tutup botol secara bergiliran. Siapa paling dekat ke tengah? Main berdua atau lawan tiga pemain komputer, berlatih, pecahkan tantangan, dan rebut piala."},
+    "zh-TW": {"description":"輪流彈出三枚瓶蓋，搶佔靶心。雙人同桌，或挑戰三位電腦對手，練技巧、解殘局、爭奪課桌杯。"},
+    "ru": {"description":"По очереди запускайте по три крышки как можно ближе к центру. Играй с другом или против трёх компьютерных соперников, решай задачи и поборись за кубок."},
+    "it": {"description":"A turno, lanciate tre tappi a testa verso il centro del bersaglio. Gioca con un amico o sfida tre avversari virtuali, allenati, risolvi i rompicapi e vinci la coppa."}
   }
 }

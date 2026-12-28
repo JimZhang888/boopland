@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Carrinhos de papel",
       "description": "Dirija o carro vermelho e solte com a carga cheia para tirar os rivais da mesa que encolhe."
+    },
+    "vi": {
+      "title": "Xe điện đụng giấy",
+      "description": "Đưa xe đỏ và thả nó khi đầy pin để đẩy đối thủ ra khỏi bàn giấy đang co lại."
+    },
+    "tr": {
+      "title": "Kâğıt çarpışan arabalar",
+      "description": "Kırmızı arabayı yönlendir ve rakibi küçülen bir kâğıt masasından düşürmek için tam yükle serbest bırak."
+    },
+    "id": {
+      "title": "Bom-Bom Kertas",
+      "description": "Memandu mobil merah dan melepaskan pada penuh tagihan untuk bump pesaing off sebuah meja kertas yang menyusut."
+    },
+    "zh-TW": {
+      "title": "紙上碰碰車",
+      "description": "拖曳紅車，蓄滿鬆手衝刺，把對手撞下越縮越小的紙桌。"
+    },
+    "ru": {
+      "title": "Бумажный автодром",
+      "description": "Руководство красный автомобиль и выпуск на полную зарядку, чтобы ударить соперников с уменьшающейся бумажной стол."
+    },
+    "it": {
+      "title": "Autoscontro di carta",
+      "description": "Guida l'auto rossa e rilasciala a piena carica per far cadere i rivali da un tavolo di carta che si riduce."
     }
   }
 }

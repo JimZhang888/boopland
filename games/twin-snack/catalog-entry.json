@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Fome em dobro",
       "description": "Vermelha come maçãs e Azul, mirtilos. Às vezes vale a pena adiar a primeira mordida."
+    },
+    "vi": {
+      "title": "Hai đầu tham ăn",
+      "description": "Đỏ ăn táo, xanh ăn bưởi. Đôi khi, cái cắn đầu tiên tốt nhất có thể đợi."
+    },
+    "tr": {
+      "title": "İki aç uç",
+      "description": "Kırmızı elma yiyor, mavi yaban mersini yiyor. Bazen en iyi ilk ısırığı beklemek gerekir."
+    },
+    "id": {
+      "title": "Dua Ujung Lapar",
+      "description": "Merah makan apel, biru makan blueberry. Kadang-kadang gigitan pertama yang terbaik bisa menunggu."
+    },
+    "zh-TW": {
+      "title": "兩頭都饞",
+      "description": "紅頭吃蘋果，藍頭吃藍莓。嘴邊這顆先別吃，給另一頭讓條路。"
+    },
+    "ru": {
+      "title": "Два обжоры",
+      "description": "Красный ест яблоки, синий ест чернику. Иногда лучший первый кусок может подождать."
+    },
+    "it": {
+      "title": "Due golosoni",
+      "description": "Rosso mangia mele, blu mangia mirtilli. A volte il miglior primo morso può aspettare."
     }
   }
 }

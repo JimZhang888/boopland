@@ -123,9 +123,9 @@ test('investigation near a shelf ends at a reachable position', () => {
   advance(s, 12); assert.equal(s.guards[0].mode, 'patrol');
 });
 
-test('all eight languages cover every key, placeholder and UI binding', () => {
+test('all fourteen languages cover every key, placeholder and UI binding', () => {
   let messages; vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register: (_, value) => messages = value } });
-  assert.equal(Object.keys(messages).length, 8); const expected = Object.keys(messages.en).sort();
+  assert.equal(Object.keys(messages).length, 14); const expected = Object.keys(messages.en).sort();
   for (const dictionary of Object.values(messages)) {
     assert.deepEqual(Object.keys(dictionary).sort(), expected);
     for (const key of expected) { assert.ok(dictionary[key]); assert.deepEqual((dictionary[key].match(/\{\w+\}/g) || []).sort(), (messages.en[key].match(/\{\w+\}/g) || []).sort()); }
@@ -134,11 +134,11 @@ test('all eight languages cover every key, placeholder and UI binding', () => {
   for (const [, key] of html.matchAll(/data-i18n(?:-label)?="([^"]+)"/g)) if (!key.includes('.')) assert.ok(messages.en[key], key);
 });
 
-test('lobby registration, eight-language card copy and relative assets are valid', () => {
+test('lobby registration, fourteen-language card copy and relative assets are valid', () => {
   const root = path.join(__dirname, '../..'), window = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), { window });
   const cards = window.GAME_LIST.filter(g => g.path === './games/cat-stealth/index.html'); assert.equal(cards.length, 1);
-  assert.equal(Object.keys(cards[0].locales).length, 7); assert.ok(fs.existsSync(path.join(root, cards[0].cover)));
+  assert.equal(Object.keys(cards[0].locales).length, 13); assert.ok(fs.existsSync(path.join(root, cards[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const [, asset] of html.matchAll(/(?:src|href)="(\.\.?\/[^"?#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, asset)), asset);
 });
@@ -246,7 +246,7 @@ test('v2 saves are verified by replay. Partial, stale and impossible paths canno
   assert.equal(P.clean({index: 0, path: 'UUR'}).path, 'UUR');
   assert.equal(P.clean({index: 99, path: 'UUR'}).path, '');
   const copy = require('./upgrade-entry.json');
-  assert.deepEqual(Object.keys(copy.locales).sort(), ['en','ja','ko','fr','de','es','pt-BR'].sort());
+  assert.deepEqual(Object.keys(copy.locales).sort(), ['en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   for (const v of [copy, ...Object.values(copy.locales)]) assert.match(v.description, /24/);
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]), [...html.matchAll(/<script src="(?![^"]*game-loader)/g)].length);

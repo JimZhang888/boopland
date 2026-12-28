@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Siga rastros e marés, cumpra pedidos nas quatro estações e registre 50 espécies."
+    },
+    "vi": {
+      "description": "Theo dấu vết và sóng gió qua bốn mùa. Thời gian chuyến đi của anh để ghi lại 50 loài và đáp ứng yêu cầu bờ biển."
+    },
+    "tr": {
+      "description": "Dört mevsim boyunca izleri ve dalgaları takip et. Yolculuklarınızı 50 tür kaydetmek ve kıyı taleplerini karşılamak için zamanlayın."
+    },
+    "id": {
+      "description": "Ikuti jejak dan ripples melalui empat musim. Waktu perjalanan Anda untuk merekam 50 spesies dan memenuhi permintaan pantai."
+    },
+    "zh-TW": {
+      "description": "循著沙孔和水紋趕海，趁潮水合適完成四季委託，把 50 種海邊生物畫進圖鑑。"
+    },
+    "ru": {
+      "description": "Следуйте следам и волнам четырех сезонов. Время ваших поездок, чтобы записать 50 видов и заполнить береговые запросы."
+    },
+    "it": {
+      "description": "Segui le tracce e le onde attraverso quattro stagioni. Cronometra i tuoi viaggi per registrare 50 specie e soddisfare le richieste di sbarco."
     }
   }
 }

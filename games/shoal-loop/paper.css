@@ -83,6 +83,10 @@ body{grid-template-columns:minmax(0,1fr)}
 #tip:lang(de),#tip:lang(fr){hyphens:auto}
 #controls{min-width:94px}
 #controls button{padding:4px 7px}
+@media(min-width:761px){
+  html:not(.wide) #controls{min-width:max-content}
+  html:not(.wide) #controls button{flex:1 0 auto;white-space:nowrap}
+}
 
 .wide .numbers{font-size:17px}
 .wide #meter{margin-top:4px}
@@ -174,3 +178,7 @@ footer button:last-child {color:white;background:#316b5e;border-color:#255749}
   #content .daily{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) #tip { line-height: 1.15; font-size: 12px; }
+}

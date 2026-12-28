@@ -184,12 +184,12 @@ test('14-day solvent but missed-goal campaign ends in a clear result', () => {
   const s=campaign(77,'album',false); assert.equal(s.day,14); assert.equal(s.outcome,'goals'); assert.equal(E.unique(s),0); assert(E.objectives(s).business);
 });
 
-test('all eight locales contain every interface key and all 48 distinct card names', () => {
-  const keys=Object.keys(translations.en).sort(); assert.equal(Object.keys(translations).length,8);
+test('all fourteen locales contain every interface key and all 48 distinct card names', () => {
+  const keys=Object.keys(translations.en).sort(); assert.equal(Object.keys(translations).length,14);
   for(const [lang,d] of Object.entries(translations)) {
     assert.deepEqual(Object.keys(d).sort(),keys,lang); assert(Object.values(d).every(s=>typeof s==='string'&&s.length));
     assert.equal(new Set(E.CARDS.map(c=>d['card'+c.id])).size,48);
-    if(!['zh-CN','ja'].includes(lang)) assert(!Object.values(d).some(s=>/[\u4e00-\u9fff]/.test(s)),lang+' contains Chinese fallback');
+    if(!['zh-CN','zh-TW','ja'].includes(lang)) assert(!Object.values(d).some(s=>/[\u4e00-\u9fff]/.test(s)),lang+' contains Chinese fallback');
     for(const k of keys) assert.deepEqual([...d[k].matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort(),[...translations.en[k].matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort(),lang+'.'+k);
   }
 });

@@ -7,9 +7,9 @@ const messages = require('../i18n.js');
 const { TYPES, Game } = require('../engine.js');
 const root = path.resolve(__dirname, '../../..');
 const gameRoot = path.resolve(__dirname, '..');
-const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
 
-test('all eight catalogues cover every message, unit and interpolation parameter', () => {
+test('all fourteen catalogues cover every message, unit and interpolation parameter', () => {
   assert.deepEqual(Object.keys(messages), languages);
   const keys = Object.keys(messages.en).sort();
   const params = value => [...value.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
@@ -56,7 +56,9 @@ test('lobby has one MaxTD entry with an existing cover and seven translated card
   context.window.BooplandI18n = { register(name, dictionary) { if (name === 'lobby') categories = dictionary; } };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'games-i18n.js'), 'utf8'), context);
   assert.equal(entries[0].category, '策略');
-  assert.match(fs.readFileSync(path.join(root, 'games.html'), 'utf8'), /\['策略',\s*'categoryStrategy'\]/);
+  const lobby = fs.readFileSync(path.join(root, 'games.html'), 'utf8');
+  const select = lobby.match(/<select id="category-filter"[^>]*>([\s\S]*?)<\/select>/)[1];
+  assert.match(select, /<option\b(?=[^>]*\bvalue="策略")(?=[^>]*\bdata-i18n="categoryStrategy")[^>]*>/);
   for (const code of languages.slice(1)) {
     for (const key of ['title', 'description']) assert.ok(entries[0].locales[code][key]?.trim(), `${code}.${key}`);
     assert.ok(categories[code].categoryStrategy.trim(), code);

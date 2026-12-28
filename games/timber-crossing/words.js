@@ -63,6 +63,93 @@
       'A fileira {r} tombou à esquerda. O peso passou da ponta esquerda.','A fileira {r} tombou à direita. O peso passou da ponta direita.','A fileira {r} ficou vazia. Deixe pelo menos um apoio.','A base cedeu! Há {a} vigas acima e o limite é {b}.','Falta {n}. Todas as vigas são longas demais.','Travessia em {a} jogadas! Tente em {b} para ganhar uma cenoura.','Perfeito! Cenoura conquistada em {n} jogadas.','Todas as pontes prontas! Cenouras {a}/{b}.',
       'Toque em uma viga para puxá-la e colocá-la rumo à bandeira. Complete a ponte sem derrubar a torre e o coelho vai passar.','A linha verde liga os apoios das pontas. O peso vermelho marca o centro de massa acima de cada fileira. Mantenha-o na linha.','O número da viga indica o comprimento e o peso. O círculo mostra quanto falta nesse trecho.','Toque na caixa azul para levá-la ao outro lado. O peso dela desloca todos os pesos vermelhos.','Complete cada trecho da esquerda para a direita. Uma viga não pode passar de um pilar.','Cada apoio com cinta de metal sustenta {n} vigas. O contador mostra a quantidade acima e o limite.','Em cada pilar com sino, a caixa rola para o lado oposto. Mantenha o equilíbrio antes e depois.','Atravesse com o mínimo de jogadas para ganhar uma cenoura. Mover a caixa conta como uma jogada. Desfazer devolve a jogada.','Setas selecionam, Espaço confirma. Z desfaz, R recomeça, H dá uma dica, P pausa.',
       'Fileira {r} de cima, viga {p} da esquerda, comprimento {n}','Mover a caixa azul','Jogadas {a}, meta {b}','Pontes {a}/{n} · Cenouras {b}/{n}','Travessia concluída','Cenoura conquistada','Tentar de novo'
+    ],
+    "vi": [
+      "Rút gỗ xây cầu", "Màn {n}", "Chọn một cấp độ", "Cách chơi · Tạm dừng", "Tắt âm", "Bật âm", "Hoàn tác", "Chơi lại", "Gợi ý", "Xem lại", "Tiếp", "Đóng", "Tiếp tục",
+      "Bắt đầu lại", "Nhấn vào một mảnh gỗ để xây dựng. Giữ chiếc Red Bob ở đường xanh.", "Giữ mọi người đỏ trong đường xanh.", "Gỗ dài hơn nặng hơn. Lấp đầy khoảng trống chính xác.",
+      "Nhấn vào hộp xanh để chuyển đổi cân bằng.", "Tạo ra mỗi bến cảng. Vòng tròn cho thấy khoảng trống còn lại.", "Mỗi cột cơ sở có {n} gỗ. Đèn tháp trước.",
+      "Đến một bến tàu và cái hộp lăn qua.", "Thử bước đi được đánh dấu bằng ánh sáng.", "Không thể qua được từ đây. Hủy {n} bước.", "Quá lâu rồi. Khoảng trống này cần {n}.",
+      "Tập {r} nghiêng sang trái. Bóng đã trượt qua bên trái.", "Tập {r} nghiêng về bên phải. Bóng đã trượt qua bên phải.", "Tập {r} không còn chỗ nào để đỡ nữa. Ít nhất giữ một cái đi.",
+      "{a} cây gỗ trên, nhưng chỉ có chỗ cho {b} cây.", "Một khoảng trống {n} vẫn còn tồn tại. Tất cả gỗ đều quá dài.", "Quay lại trong {a} bước! Đánh {b} để có cà rốt.",
+      "Đường đi hoàn hảo! Cà rốt được nhận trong {n} nước.", "Tất cả cầu được xây xong! Cây cà rốt thu hoạch {a}/{b}.", "Đánh một tảng gỗ để đặt nó về phía lá cờ. Xây xong cây cầu với tháp đứng và thỏ sẽ vượt qua.",
+      "Đường màu xanh liên kết các phần hỗ trợ bên ngoài. Đuôi đỏ đánh dấu trung tâm khối lượng trên mỗi hàng. Giữ nó trên đường dây.", "Số gỗ cho biết chiều dài và trọng lượng của nó. Vòng tròn cho thấy khoảng trống còn lại trong khoảng này.",
+      "Nhấn vào cái hộp xanh để lăn nó qua. Trọng lượng của nó làm thay đổi mọi thứ.", "Đổ đầy từ trái sang phải. Một mảnh gỗ không thể vượt qua một bến cảng.",
+      "Mỗi cột cơ sở kim loại có {n} tấm gỗ trên. Máy tính cho thấy số lượng và giới hạn của họ.", "Mỗi cổng chuông sẽ gửi cái hộp đến phía bên kia. Giữ thăng bằng trước và sau khi nó lăn.",
+      "Dùng ít động tác nhất để kiếm được cà rốt. Đi lại cái hộp thì phải đi lại. Undo cho phép quay lại.", "Mũi tên chọn, Space hoạt động. Z để hủy, R để bắt đầu lại, H cho gợi ý, P để tạm dừng.",
+      "Tập {r} từ trên xuống, gỗ {p} từ trái sang phải, chiều dài {n}", "Đi qua cái hộp xanh", "Di chuyển {a}, mục tiêu cà rốt {b}", "Crossings {a}/{n} · Cà rốt {b}/{n}",
+      "Đường thẳng", "Cà rốt được", "Thử lại"
+    ],
+    "tr": [
+      "Tahta köprü", "Bölüm {n}", "Bir seviye seç", "Nasıl oynanır · Duraklatıldı", "Sesi kapat", "Sesi aç", "Geri al", "Baştan", "İpucu", "İzle", "İleri", "Kapat",
+      "Devam", "Başka bir tane çal", "İnşa etmek için bir ahşap vurun. Kırmızı bob yeşil çizgide kalsın.", "Her kırmızı çizgiyi yeşil çizginin içinde tut.",
+      "Uzun keresteler daha ağırdır. Boşluğu tam olarak doldur.", "Dengeyi değiştirmek için mavi sandığa dokun.", "Her bir köprüye kadar inşa et. Daireler boşlukları gösteriyor.",
+      "Her bir temel posta {n} ahşap tutar. Önce kuleyi aydınlat.", "Çanlı bir limana ulaşın ve sandığın önüne dönün.", "Parlaklıkla işaretlenen hareketi dene.",
+      "Buradan geçemezsin. {n} hamleyi geri al.", "Çok uzun. Bu boşluk için {n}'ye ihtiyacın var.", "{r}. satır sola kaymış. Bob sol taraftan geçti.",
+      "{r}. satır sağ tarafa kaymıştır. Bob sağ taraftan geçti.", "{r}. safta artık destek yok. En azından bir tanesini tut.", "Üst katta {a} ağaç var ama sadece {b}'e yer var.",
+      "{n}'lik bir fark var. Tüm keresteler çok uzun.", "{a} hamlede! Havuç kazanmak için {b}'yi hedefle.", "Mükemmel bir geçiş! Havuç {n} hamlede kazanıldı.",
+      "Köprüler inşa edildi! Havuç toplama {a}/{b}.", "Bayrağa doğru koymak için bir ağaca dokun. Köprüyü kuleyle bitir ve tavşan da köprüden geçecek.",
+      "Yeşil çizgi dış destekleri birbirine bağlar. Kırmızı bob her satır üzerindeki kütle merkezini işaret ediyor. Hattı tut.", "Bir ağacın sayısı onun uzunluğunu ve ağırlığını verir. Çember bu aralığın geri kalan boşluğunu gösterir.",
+      "Mavi sandığa dokun, onu yukarı doğru döndür. Ağırlığı her hareketi değiştiriyor.", "Soldan sağa uzanan alanları doldur. Bir ağaç bir köprüden öteye çıkamaz.",
+      "Her metal bantlı temel posta, üzerinde {n} ahşap tutar. Sayıcı onların sayısını ve limitini gösteriyor.", "Her çan köprüsü, sandığı karşı tarafa gönderir. Dönüşmeden önce ve döndükten sonra dengesini koru.",
+      "Havuç kazanmak için en az hareketi kullan. Sandıkta hareket etmek bir harekete mal oluyor. Geri al hareketleri geri verir.", "Oklarla seç, boşlukla hareket et. Z geri al, R yeniden başlat, H ipucu, P durdur.",
+      "Tepeden {r}. sıra, soldan {p}. kereste, uzunluk {n}", "Mavi kutuyu hareket ettir", "Hareket {a}, havuç gol {b}", "{a}/{n} geçiş noktaları · Havuç {b}/{n}",
+      "Geçti", "Havuç kazanıldı", "Tekrar dene"
+    ],
+    "id": [
+      "Tarik Balok Jembatan", "Level {n}", "Pilih tingkat", "Cara bermain · Dijeda", "Matikan suara", "Aktifkan suara", "Urung", "Ulang", "Tips", "Putar", "Lanjut",
+      "Tutup", "Lanjut", "Mainkan yang lain", "Ketuk kayu untuk membangun. Jaga Bob merah di garis hijau.", "Jaga setiap garis merah di dalam garis hijaunya.",
+      "Kayu yang lebih panjang beratnya lebih. Isi celah itu dengan tepat.", "Tekan kotak biru untuk memindahkan keseimbangan.", "Bangun sampai setiap dermaga. Lingkaran menunjukkan celah yang tersisa.",
+      "Setiap pos basis memegang {n} kayu. Mencerahkan menara pertama.", "Mencapai dermaga lonceng dan kotak berputar di atas.", "Cobalah gerakan yang ditandai dengan percikan.",
+      "Tidak ada jalan di seberang dari sini. Batalkan {n} gerakan.", "Terlalu lama. Kesenjangan ini membutuhkan {n}.", "Baris {r} terbalik ke kiri. Bob melewati ujung kiri.",
+      "Baris {r} terbalik ke kanan. Bob melesat melewati ujung kanan.", "Baris {r} tidak ada dukungan yang tersisa. Simpan setidaknya satu.", "{a} kayu di atas, tapi hanya ada tempat untuk {b}.",
+      "Sebuah celah {n} masih tersisa. Semua kayu terlalu panjang.", "Sepanjang {a} gerakan! Arahkan untuk {b} untuk mendapatkan wortel.", "Perlintasan sempurna! Carrot didapat dalam {n} gerakan.",
+      "Semua jembatan dibangun! Lobak dikumpulkan {a}/{b}.", "Ketuk kayu untuk meletakkannya ke arah bendera. Selesai jembatan dengan menara berdiri dan kelinci akan menyeberangi.",
+      "Garis hijau menghubungkan dukungan luar. Bob merah menandai pusat massa di atas setiap baris. Tetap di garis.", "Nomor kayu memberi panjang dan beratnya. Lingkaran menunjukkan celah yang tersisa di span ini.",
+      "Tekan kotak biru untuk menggulungnya. Beratnya memindahkan setiap bob.", "Isi dari kiri ke kanan. Sebuah kayu tidak dapat melebihi sebuah tiang.",
+      "Setiap pos basis logam-banded memegang {n} kayu di atas. Penghitung menunjukkan jumlah mereka dan batasnya.", "Setiap dermaga lonceng mengirimkan kotak ke sisi yang berlawanan. Tetap seimbang sebelum dan sesudahnya.",
+      "Gunakan gerakan yang paling sedikit untuk mendapatkan wortel. Memindahkan kotak membutuhkan gerakan. Undo memberikan gerakan kembali.", "Panah memilih, Space bertindak. Z untuk membatalkan, R untuk memulai kembali, H untuk petunjuk, P untuk menghentikan.",
+      "Baris {r} dari atas, kayu {p} dari kiri, panjang {n}", "Pindahkan kotak biru", "Gerakan {a}, target wortel {b}", "Perlintasan {a}/{n} · Lobak {b}/{n}",
+      "Dilintasi", "Lobak yang didapatkan", "Coba lagi"
+    ],
+    "zh-TW": [
+      "抽木搭橋", "第 {n} 關", "選關", "玩法與暫停", "關閉音效", "開啟音效", "復原", "重來", "提示", "回放", "下一關", "關閉", "繼續", "再玩一關", "點木條搭橋，別讓紅墜滑出綠線。", "每層的紅墜都要留在綠線內。", "木條越長越重，剛好填滿缺口。", "點藍箱換邊，紅墜也會跟著移。",
+      "按橋墩分段鋪，圓圈裡是還差的長度。", "底柱各託 {n} 根上層木條，先給塔減重。", "接上鈴鐺橋墩，藍箱會自動換邊。", "試試星游標出的這一步。", "這條路走不通，先復原 {n} 步。", "這根太長了，這一段還差 {n}。", "第 {r} 層向左倒了，紅墜滑出了左端。", "第 {r} 層向右倒了，紅墜滑出了右端。",
+      "第 {r} 層抽空了，至少留一根支撐。", "底柱壓垮了！上面有 {a} 根，只能託 {b} 根。", "還差 {n}，剩下的木條都太長了。", "過橋啦！用了 {a} 步，{b} 步能拿蘿蔔。", "穩穩過橋！{n} 步拿到蘿蔔。", "全部過橋！收集了 {a} / {b} 根蘿蔔。", "點一下木條，把它抽出來鋪向小旗。橋搭通、塔站穩，兔子就會出發。",
+      "綠線連著最外側的支撐。紅墜是這層以上的重心，要落在綠線上。", "木條上的數字是長度，也是重量。圓圈顯示這段還缺多少。", "點藍箱讓小車換邊。它很重，會挪動每層的紅墜。", "從左到右逐段填滿，木條不能越過橋墩。", "帶鐵箍的底柱各託 {n} 根上層木條。塔底標著上層根數和承重上限。",
+      "每接到一個鈴鐺橋墩，箱子就自動滑到另一端。前後都要站穩。", "用最少的步數過橋就能拿到蘿蔔。移箱算一步，復原會退回步數。", "方向鍵選擇，空格抽木或移箱。Z 復原，R 重來，H 提示，P 暫停。", "從上數第 {r} 層，從左數第 {p} 根，長度 {n}", "移動藍箱", "已走 {a} 步，蘿蔔目標 {b} 步",
+      "過橋 {a}/{n}　蘿蔔 {b}/{n}", "已過橋", "已拿蘿蔔", "再試一次"
+    ],
+    "ru": [
+      "Мост из брусков", "Уровень {n}", "Выберите уровень", "Как играть · Пауза", "Выключить звук", "Включить звук", "Отмена", "Заново", "Совет", "Повтор", "Далее",
+      "Закрыть", "Продолжить", "Играть другой", "Нажмите на лес, чтобы построить. Держите красный боб на зеленой линии.", "Держите каждый красный боб в пределах его зеленой линии.",
+      "Более длинные бревна весят больше. Заполните пробел точно.", "Нажмите на синий ящик, чтобы сдвинуть баланс.", "Строить до каждого пирса. Круги показывают оставшиеся пробелы.",
+      "На каждом базовом посту находится {n} бревен. Сначала осветите башню.", "Достигните колокольни и ящик перекатится через неё.", "Попробуйте ход, отмеченный искрой.",
+      "Нет, не пересечь. Отменено {n} хода.", "Слишком долго. Для этого разрыва требуется {n}.", "{r}-й ряд наклонен влево. Боб прошел мимо левого конца.",
+      "Стр. {r} наклонена вправо. Боб прошел мимо правого конца.", "В строке {r} не осталось опоры. Держите хотя бы один.", "База разбита! {a} леса выше, но место только для {b}.",
+      "Разрыв составляет {n} человека. Все бревенчатые здания слишком длинные.", "Через {a} хода! Стремитесь к {b}, чтобы заработать морковку.", "Идеальный переход! Морковь заработанная в {n} ходах.",
+      "Все мосты построены! Морковь собрана {a}/{b}.", "Нажмите на дерево, чтобы положить его к флагу. Закончить мост с башней стоя и кролик будет пересекать.",
+      "Зеленая линия соединяет внешние опоры. Красный боб обозначает центр массы над каждым рядом. Держи на линии.", "Номер бруса указывает его длину и вес. Круг показывает разрыв, оставшийся в этом промежутке.",
+      "Нажмите на синий ящик, чтобы повернуть его через. Его вес смещает каждый боб.", "Заполнение проходит слева направо. Лес не может выходить за пределы пирса.",
+      "Каждый металлический базовый столб держится на {n} бревенках. Счетчик показывает их количество и предел.", "Каждый колокол отправляет ящик на противоположную сторону. Оставайтесь сбалансированным до и после того, как он катится.",
+      "Используйте наименьшее количество ходов, чтобы заработать морковь. Перемещение ящика стоит ход. Отмена дает ходы назад.", "Стрелки выбирают, пространство действия. Z, чтобы отменить, R, чтобы перезапустить, H для подсказки, P, чтобы приостановить.",
+      "Ряд {r} сверху, леса {p} слева, длина {n}", "Перемещение синий ящик", "Ходы {a}, морковный гол {b}", "Пересечения {a}/{n} · Морковь {b}/{n}", "Пересекаемые",
+      "Морковь заработанная", "Ещё раз"
+    ],
+    "it": [
+      "Ponte di legno", "Livello {n}", "Scegli un livello", "Come si gioca · In pausa", "Disattiva audio", "Attiva audio", "Annulla", "Riavvia", "Aiuto", "Rivedi",
+      "Avanti", "Chiudi", "Continua", "Gioca un altro", "Toccare un legname per costruire. Mantenere il bob rosso sulla linea verde.", "Mantenere ogni bob rosso entro la sua linea verde.",
+      "I legni più lunghi pesano di più. Riempire esattamente il vuoto.", "Toccare la cassa blu per spostare l'equilibrio.", "Costruire fino a ogni molo. I cerchi mostrano le lacune lasciate.",
+      "Ogni base contiene {n} legni. Alleggerisci prima la torre.", "Raggiungete un molo e la cassa rotola.", "Prova la mossa contrassegnata con una scintilla.",
+      "Non c'è modo di attraversare da qui. Annulla {n} mosse.", "Troppo a lungo. Questo gap ha bisogno di {n}.", "Fila {r} inclinata a sinistra. Il bob scivolò oltre l'estremità sinistra.",
+      "Fila {r} inclinata a destra. Il bob scivolò oltre l'estremità destra.", "La fila {r} non ha più supporti. Tenere almeno uno.", "{a} legni sopra, ma c'è spazio solo per {b}.",
+      "Rimane un divario di {n}. Tutti i legni sono troppo lunghi.", "Attraverso in {a} mosse! Mirare a {b} per guadagnare una carota.", "Perfetto attraversamento! Carota guadagnata in {n} mosse.",
+      "Tutti i ponti costruiti! Carote raccolte {a}/{b}.", "Toccare un legno per porlo verso la bandiera. Finire il ponte con la torre in piedi e il coniglio attraverserà.",
+      "La linea verde collega i supporti esterni. Il bob rosso segna il centro di massa sopra ogni riga. Mantienilo sulla linea.", "Il numero di un tronco indica la sua lunghezza e il suo peso. Il cerchio mostra lo spazio lasciato in questa fascia.",
+      "Toccare la cassa blu per rotolare attraverso. Il suo peso sposta ogni bob.", "Il riempimento si estende da sinistra a destra. Un tronco non può estendersi oltre un pilastro.",
+      "Ogni base metallica con bande metalliche contiene {n} legni sopra. Il contatore mostra il loro numero e il limite.", "Ogni campana invia la cassa al lato opposto. Rimanere in equilibrio prima e dopo che rotola.",
+      "Usa il minor numero di mosse per guadagnare una carota. Spostare la cassa costa una mossa. Undo dà mosse indietro.", "Frecce selezionare, Spazio agisce. Z per annullare, R per riavviare, H per un suggerimento, P per mettere in pausa.",
+      "Fila {r} dall'alto, legname {p} da sinistra, lunghezza {n}", "Spostare la cassa blu", "Move {a}, carrot goal {b}", "Attraversamenti {a}/{n} · Carote {b}/{n}",
+      "Incrociato", "Carota guadagnata", "Riprova"
     ]
   };
   const singular={
@@ -70,7 +157,13 @@
     fr:['Impossible de traverser. Annule un coup.','Bravo ! Carotte gagnée en un coup.'],
     de:['Hier geht es nicht weiter. Geh einen Zug zurück.','Perfekt! Karotte in einem Zug verdient.'],
     es:['Desde aquí no se puede cruzar. Retrocede un paso.','¡Perfecto! Zanahoria conseguida en un paso.'],
-    'pt-BR':['Não dá para cruzar daqui. Volte uma jogada.','Perfeito! Cenoura conquistada em uma jogada.']
+    'pt-BR':['Não dá para cruzar daqui. Volte uma jogada.','Perfeito! Cenoura conquistada em uma jogada.'],
+    "vi": ["Không thể qua được từ đây. Lùi một bước.","Đường đi hoàn hảo! Cà rốt được thu được trong một bước."],
+    "tr": ["Buradan geçemezsin. Bir hamle geri al.","Mükemmel bir geçiş! Havuç tek bir hamle ile kazanıldı."],
+    "id": ["Tidak ada jalan di seberang dari sini. Mundur satu langkah.","Perlintasan sempurna! Lobak diperoleh dalam satu gerakan."],
+    "zh-TW": ["這條路走不通，先復原一步。","穩穩過橋！一步拿到蘿蔔。"],
+    "ru": ["Нет, не пересечь. Отмените ход.","Идеальный переход! Морковь заработанная в одном движении."],
+    "it": ["Non c'è modo di attraversare da qui. Annulla una mossa.","Perfetto attraversamento! Carota guadagnata in una mossa."]
   };
   BooplandI18n.register('timber',Object.fromEntries(Object.entries(table).map(([lang,row])=>{
     const words=Object.fromEntries(names.map((key,i)=>[key,row[i]]));

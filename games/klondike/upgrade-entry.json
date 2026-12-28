@@ -7,6 +7,12 @@
     "fr": {"description":"Piochez une ou trois cartes et montez chaque couleur de l’as au roi. Tentez les défis résolubles et la donne du jour, puis explorez une autre piste."},
     "de": {"description":"Ziehe eine oder drei Karten und sammle jede Farbe vom Ass bis zum König. Löse Aufgaben und Tagesspiele und gehe zurück, um andere Züge zu testen."},
     "es": {"description":"Roba una o tres cartas y ordena cada palo del as al rey. Prueba los retos con solución y la partida diaria. Retrocede para explorar otra ruta."},
-    "pt-BR": {"description":"Compre uma ou três cartas e monte cada naipe do ás ao rei. Experimente jogos com solução e desafios diários. Volte para testar outro caminho."}
+    "pt-BR": {"description":"Compre uma ou três cartas e monte cada naipe do ás ao rei. Experimente jogos com solução e desafios diários. Volte para testar outro caminho."},
+    "vi": {"description":"Chọn một hoặc ba và xây dựng mỗi bộ từ A đến K. Thử các giao dịch có thể giải quyết và thách thức hàng ngày, hoặc quay lại để khám phá một dòng khác."},
+    "tr": {"description":"Bir veya üç çek ve as'tan kralına kadar her renk için bir kart oluştur. Çözülür anlaşmalar ve günlük zorlukları deneyin veya başka bir çizgiyi keşfetmek için geri dönün."},
+    "id": {"description":"Draw satu atau tiga dan membangun setiap suit dari as ke raja. Cobalah kesepakatan yang dapat diselesaikan dan tantangan sehari-hari, atau kembali untuk menjelajahi garis lain."},
+    "zh-TW": {"description":"紅黑相間，按花色從 A 收到 K。翻一張或三張，挑戰有解題庫和每日牌局，覆盤時換條路再試。"},
+    "ru": {"description":"Нарисуйте одну или три карты и построите каждую масть от туза до короля. Попробуйте решаемые сделки и ежедневные вызовы, или перемотайте, чтобы исследовать другую линию."},
+    "it": {"description":"Disegnane uno o tre e costruisci ogni seme dall'asso al re. Prova le offerte risolvibili e le sfide giornaliere, o torna indietro per esplorare un'altra linea."}
   }
 }

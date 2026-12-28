@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "A equipe da madrugada",
       "description": "Guie um carrinho por cinco locais noturnos. Proteja tesouros frágeis, cumpra metas de entrega e melhore suas ferramentas."
+    },
+    "vi": {
+      "title": "Đội thu hồi ca đêm",
+      "description": "Làm việc 5 đêm hoặc làm ca mỗi ngày. Kế hoạch một con đường xe ngựa, gói những thứ dễ vỡ và tránh những người tuần tra trên đường trở về."
+    },
+    "tr": {
+      "title": "Gece kurtarma ekibi",
+      "description": "Beş gece çalışabilirsin ya da günlük vardiya alabilirsin. Arabanın rotasını planla, kırılgan bulguları sarkıt ve geri dönüşte devriyelerden kaç."
+    },
+    "id": {
+      "title": "Regu Daur Ulang Malam",
+      "description": "Bekerja lima malam atau mengambil shift harian. Merencanakan rute kereta, membungkus penemuan yang rapuh dan menghindari patroli di jalan kembali."
+    },
+    "zh-TW": {
+      "title": "夜班回收隊",
+      "description": "推車跑完經典五夜，或接下每日委託。規劃取貨路線，給金標珍物套上護套，避開巡邏準時回港。"
+    },
+    "ru": {
+      "title": "Ночная смена",
+      "description": "Работать пять ночей или ежедневную смену. Планируйте маршрут тележки, оберните хрупкие находки и уклоняйтесь от патрулей на обратном пути."
+    },
+    "it": {
+      "title": "Recupero notturno",
+      "description": "Lavora cinque notti o fai il turno giornaliero. Pianifica un percorso, avvolgi i reperti fragili e schiva le pattuglie sulla via del ritorno."
     }
   }
 }

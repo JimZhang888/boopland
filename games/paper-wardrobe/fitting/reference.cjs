@@ -4,6 +4,7 @@ const [dir,...ids]=process.argv.slice(2);
 if(!dir||!ids.length)throw Error('Example: node fitting/reference.cjs samples roseBlouse sagePleats maryJanes');
 const context={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../wardrobe-art.js'),'utf8'),context);
+require('../../../scripts/wardrobe-packs.cjs').read(path.join(__dirname,'..'),vm.createContext(context),context.window.WardrobeCardFiles);
 const master=fs.readFileSync(path.join(__dirname,'master.svg'),'utf8');
 async function prepare(){
   const cards=await Promise.all(ids.map(async(id,index)=>{

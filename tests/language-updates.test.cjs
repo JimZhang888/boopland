@@ -4,6 +4,51 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
+test('The first pageshow preserves live text, while a cached page picks up the latest language', () => {
+  const events = [], attrs = {
+    'data-i18n': 'common.back', 'data-i18n-title': 'common.home',
+    'data-i18n-label': 'common.language', 'data-i18n-placeholder': 'common.back',
+    'data-i18n-content': 'common.home'
+  };
+  const control = {
+    getAttribute: key => attrs[key],
+    setAttribute(key, value) { attrs[key] = value; }
+  };
+  let passes = 0;
+  const window = {
+    addEventListener(type, fn) { if (type === 'pageshow') events.push(fn); },
+    dispatchEvent() {}
+  };
+  const document = {
+    currentScript: { src: 'https://example.test/i18n.js' },
+    documentElement: {},
+    addEventListener() {},
+    querySelectorAll(selector) {
+      if (selector === 'a[href]') return [];
+      passes++;
+      return [control];
+    }
+  };
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../i18n.js'), 'utf8'), {
+    window, document, URL, CustomEvent: class {},
+    location: new URL('https://example.test/games.html?lang=zh-CN'),
+    localStorage: { getItem: () => 'en' }
+  });
+  assert.equal(passes, 1);
+  assert.equal(control.textContent, '返回大厅');
+  control.textContent = '第 8 关';
+  events.forEach(fn => fn({ persisted: false }));
+  assert.equal(control.textContent, '第 8 关');
+  assert.equal(passes, 1);
+  events.forEach(fn => fn({ persisted: true }));
+  assert.equal(passes, 2);
+  assert.equal(control.textContent, 'Back to the lobby');
+  assert.equal(attrs.placeholder, control.textContent);
+  assert.equal(attrs['aria-label'], 'Choose language');
+  assert.equal(attrs.title, 'Back home ↗');
+  assert.equal(attrs.content, attrs.title);
+});
+
 test('Reapplying the same language leaves translated controls untouched, including after a language switch', () => {
   const window = { addEventListener() {}, dispatchEvent() {} };
   const location = new URL('https://example.test/games.html?lang=zh-CN');

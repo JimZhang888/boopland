@@ -330,8 +330,8 @@ test('80 seeds × 600 input frames preserve combat and serialization invariants'
   }
 });
 
-test('all eight dictionaries have complete matching keys and placeholders', () => {
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+test('all fourteen dictionaries have complete matching keys and placeholders', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const keys=Object.keys(messages.en).sort(), vars=s=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for (const [locale,dict] of Object.entries(messages)) {
     assert.deepEqual(Object.keys(dict).sort(),keys,locale);

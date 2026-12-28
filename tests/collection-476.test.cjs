@@ -12,9 +12,9 @@ vm.runInNewContext(read('gamelist.js'), { window });
 const catalogue = window.GAME_LIST;
 const group = catalogue.filter((g) => g.searchAliases?.includes('噗通476'));
 const dir = (n) => path.resolve(root, path.dirname(catalogue[n - 1].path));
-const lang = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+const lang = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
 
-test('噗通476 能检索全部 10 款，入口、八语、脚本、封面和评分与清单一致', () => {
+test('噗通476 能检索全部 10 款，入口、14 语、脚本、封面和评分与清单一致', () => {
   assert.equal(group.length, 10);
   const report = read('docs/game-rating-reports/collection-476.md');
   const titles = new Set();
@@ -58,7 +58,7 @@ const entries = (ids) =>
     n,
     slug: path.basename(dir(n)),
   }));
-test('噗通476 · 战局交互与八语对齐', () => {
+test('噗通476 · 战局交互与14 语对齐', () => {
   for (const { title, slug, locales, path: src } of entries([467, 471])) {
     const folder = path.dirname(src);
     const messages = {};
@@ -396,7 +396,7 @@ test('噗通476 · 战局交互与八语对齐', () => {
           },
         },
       });
-      assert.deepEqual(Object.keys(dict), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']);
+      assert.deepEqual(Object.keys(dict), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']);
       for (const [lang, words] of Object.entries(dict)) {
         assert.deepEqual(Object.keys(words), Object.keys(dict['zh-CN']));
         assert.equal(words.title, lang === 'zh-CN' ? row.title : row.locales[lang].title);

@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Labirinto dos Ecos",
       "description": "Guie um morcego por 60 labirintos de papel no escuro. Use três ecos por caverna para iluminar as paredes e encontrar a saída."
+    },
+    "vi": {
+      "title": "Mê cung vọng âm",
+      "description": "Đưa một con dơi qua 60 mê cung với mỗi mê cung có ba tiếng vang. Lấy đom đóm, xoay qua các vòng xoắn và tinh thể ánh sáng trong 18 hang động và một mê cung hàng ngày."
+    },
+    "tr": {
+      "title": "Yankı labirenti",
+      "description": "Yarasayı her biri üç yankı olan 60 labirentten geçirin. Ateş böceği topla, spiraller ve ışık kristalleri içinde 18 ek mağara ve günlük labirent."
+    },
+    "id": {
+      "title": "Labirin Gema",
+      "description": "Panduan kelelawar melalui 60 labirin dengan tiga gema masing-masing. Kumpulkan kunang-kunang, berputar melalui spiral dan kristal cahaya di 18 gua tambahan dan labirin harian."
+    },
+    "zh-TW": {
+      "title": "回聲迷宮",
+      "description": "用三次回聲帶小蝙蝠飛出 60 座迷宮。再闖 18 關與每日洞穴，追螢火、穿渦洞、點亮晶石。"
+    },
+    "ru": {
+      "title": "Лабиринт эха",
+      "description": "Руководство летучей мыши через 60 лабиринты с тремя эхо каждый. Собирайте светушки, пробирайтесь через спирали и кристаллы света в 18 дополнительных пещерах и ежедневном лабиринте."
+    },
+    "it": {
+      "title": "Labirinto degli echi",
+      "description": "Guida un pipistrello attraverso 60 labirinti con tre echi ciascuno. Raccogli lucciole, attraversa spirali e cristalli di luce in 18 grotte extra e un labirinto giornaliero."
     }
   }
 }

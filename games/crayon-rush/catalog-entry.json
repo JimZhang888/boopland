@@ -12,6 +12,12 @@
     "fr": {"title": "Bataille de crayons", "description": "Guidez le chat étoilé et attrapez les éclairs pour élargir votre trait. Recouvrez les autres couleurs pour gagner !"},
     "de": {"title": "Farbstift-Rallye", "description": "Lenke die Sternenkatze und sammle Blitze für breitere Spuren. Wer am Ende die größte Fläche hat, gewinnt!"},
     "es": {"title": "Duelo de ceras", "description": "Guía al gato con estrella y recoge rayos para ensanchar el trazo. ¡Pinta sobre tus rivales y cubre más papel!"},
-    "pt-BR": {"title": "Duelo de Giz de Cera", "description": "Guie o gato da estrela e pegue raios para alargar o traço. Cubra as cores dos rivais e conquiste a maior área!"}
+    "pt-BR": {"title": "Duelo de Giz de Cera", "description": "Guie o gato da estrela e pegue raios para alargar o traço. Cubra as cores dos rivais e conquiste a maior área!"},
+    "vi": {"title":"Đại chiến bút màu","description":"Đưa con mèo sao đi và lấy những cái búa để bắn xa hơn. Hãy vẽ lên đối thủ của bạn để giành nhiều giấy hơn!"},
+    "tr": {"title":"Boya kalemi savaşı","description":"Yıldız kedisini yönlendir ve daha geniş vuruşlar için vidaları tut. En fazla kağıt almak için rakiplerinizin üzerine boya sür!"},
+    "id": {"title":"Perang Pensil Warna","description":"Steer kucing bintang dan pegang bolt untuk stroke yang lebih luas. Warna di atas pesaing Anda untuk mengklaim kertas paling!"},
+    "zh-TW": {"title":"彩筆大作戰","description":"拖曳星星貓，搶閃電加粗筆跡。蓋過對手的顏色，看看誰佔的紙面最大！"},
+    "ru": {"title":"Битва карандашей","description":"Руководство звезды кота и захватить болты для более широких ударов. Краска над вашими соперниками, чтобы претендовать на наибольшее количество бумаги!"},
+    "it": {"title":"Battaglia di pastelli","description":"Guida il gatto stella e afferrare bulloni per colpi più ampi. Dipingi sopra i tuoi rivali per rivendicare la maggior parte della carta!"}
   }
 }

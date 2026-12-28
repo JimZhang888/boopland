@@ -279,3 +279,7 @@ button[aria-pressed=true]{background-color:#e6edd3!important;box-shadow:inset 0 
 }
 
 .dialog-actions > a { display:flex; align-items:center; justify-content:center; min-height:38px; }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

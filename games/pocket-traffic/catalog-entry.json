@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Estacionamento de bolso",
       "description": "Deslize os carros no sentido do comprimento e libere a saída em 99 quebra-cabeças."
+    },
+    "vi": {
+      "title": "Bãi xe bỏ túi",
+      "description": "Di chuyển từng xe tiến hoặc lùi để mở đường cho xe cần ra. Có 99 bãi đỗ đang chờ bạn!"
+    },
+    "tr": {
+      "title": "Cep otoparkı",
+      "description": "Arabaları ileri geri kaydır ve hedefteki arabaya çıkış yolu aç. 99 otopark bulmacası seni bekliyor."
+    },
+    "id": {
+      "title": "Parkir Saku",
+      "description": "Geser mobil maju mundur untuk membuka jalan keluar bagi mobil tujuan. Pecahkan 99 teka-teki parkir."
+    },
+    "zh-TW": {
+      "title": "口袋停車場",
+      "description": "沿車身方向挪動車輛，解開 99 個停車場，給目標小車讓出一條路。"
+    },
+    "ru": {
+      "title": "Карманная парковка",
+      "description": "Двигай машины вперёд и назад, чтобы освободить дорогу к выезду. Тебя ждут 99 головоломок на парковке."
+    },
+    "it": {
+      "title": "Parcheggio tascabile",
+      "description": "Sposta le auto avanti e indietro per aprire un varco fino all’uscita. Ti aspettano 99 rompicapi nel parcheggio."
     }
   },
   "cover": "./games/pocket-traffic/gatehouse.webp"

@@ -7,10 +7,10 @@ const translations = require('./translations.js');
 const catalogue = require('./catalog-entry.json');
 const html = fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const js = fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
-const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
 
-test('all eight languages provide every message and matching dynamic placeholders',()=>{
+test('all fourteen languages provide every message and matching dynamic placeholders',()=>{
   assert.deepEqual(Object.keys(translations).sort(),langs.slice().sort());
   const keys=Object.keys(translations['zh-CN']).sort();
   for(const lang of langs){
@@ -26,7 +26,7 @@ test('static, accessible and direct dynamic bindings exist in the dictionaries',
   for(const m of js.matchAll(/\bt\('([^']+)'(?:,|\))/g)) assert.ok(translations.en[m[1]],m[1]);
   for(let level=1;level<=30;level++) for(const lang of langs) assert.ok(translations[lang]['page'+level]);
 });
-test('catalogue has the requested identity and all seven localized records',()=>{
+test('catalogue has the requested identity and all thirteen localized records',()=>{
   assert.equal(catalogue.title,'圈地小画家'); assert.equal(catalogue.category,'动作');
   assert.equal(catalogue.path,'./games/ink-territory/index.html'); assert.match(catalogue.color,/^#[0-9a-fA-F]{6}$/);
   assert.deepEqual(Object.keys(catalogue.locales).sort(),langs.filter(x=>x!=='zh-CN').sort());

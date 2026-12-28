@@ -99,10 +99,10 @@ test('damaged storage falls back safely; records keep best stars and best time',
   assert.deepEqual(E.readProgress(JSON.stringify(p)), p);
 });
 
-test('eight languages have complete UI keys and matching placeholders', () => {
+test('fourteen languages have complete UI keys and matching placeholders', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register: (_, m) => { dictionaries = m; } } });
-  assert.deepEqual(Object.keys(dictionaries).sort(), ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+  assert.deepEqual(Object.keys(dictionaries).sort(), ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const keys = Object.keys(dictionaries.en).sort();
   for (const [lang, messages] of Object.entries(dictionaries)) {
     assert.deepEqual(Object.keys(messages).sort(), keys, lang);
@@ -119,7 +119,7 @@ test('lobby entry is unique and all local game resources exist', () => {
   const root = path.resolve(__dirname, '../..'), context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), context);
   const entries = context.window.GAME_LIST.filter(game => game.path === './games/paper-hook/index.html');
-  assert.equal(entries.length, 1); assert.equal(entries[0].category, '动作'); assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(entries.length, 1); assert.equal(entries[0].category, '动作'); assert.equal(Object.keys(entries[0].locales).length, 13);
   assert.ok(fs.existsSync(path.resolve(root, entries[0].cover)));
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   for (const [, url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, url.split(/[?#]/, 1)[0])), url);

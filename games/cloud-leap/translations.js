@@ -65,6 +65,78 @@
       'Um pouso bem suave','Um pouco mais perto das nuvens','O vento lembra seus passos','Até a próxima ilha','Segure um pouco mais para chegar','Para sua primeira aventura','Siga a brisa','01 Segure para carregar','Segure a cena, o botão ou Espaço. Quanto mais tempo, mais longe.','02 Solte para pular',
       'Ela pula em direção à flor iluminada. Observe a distância e a postura dela para decidir quando soltar.','03 Mire na flor','Pousar vale 1 ponto; a flor, 2. Flores seguidas rendem até 5 pontos por salto.','Vamos lá','R recomeçar · P pausar · Esc fechar/pausar','A brisa também descansa','Uma pausa nas nuvens','A viagem está pausada. Continue quando quiser.','Continuar viagem','Tudo bem ir devagar',
       'O vento guardou seu novo recorde','A brisa vai trazer você de volta','Pontos da viagem · {steps} ilhas cruzadas','Melhor viagem: {best} pontos','Respire e volte a explorar além das nuvens.','Mais uma viagem','Cada novo começo faz parte da aventura.'
+    ],
+    "vi": [
+      "Thư từ mây · Nhảy lên · Boopland", "Thư từ mây", "Thiết lập trò chơi", "Cách chơi", "Tạm dừng", "Chơi lại", "Trò chơi nhảy Thư từ mây",
+      "Hành trình", "điểm", "Kỷ lục", "Trò chơi nhảy: giữ Space hoặc chạm để tải, thả để nhảy.", "Rừng mù mịt", "Càng xuống thấp, cô ấy càng nhảy xa", "Để gió mang theo lòng dũng cảm nhỏ bé của con.",
+      "Điều khiển nhảy", "Chuột / chạm / khoảng trống", "Đổ bộ lên hoa để nhận điểm thưởng", "Chờ để sạc · thả để nhảy", "Thả ra và bắt lấy gió", "Bật âm",
+      "Tắt âm", "Chương 1 · Một cơn gió nhẹ nhàng", "Chương 2 · Hoa trên đường", "Chương 3 · Đuổi theo mặt trời lặn", "Chương 4 · Một ngôi nhà trên mây",
+      "Hoa hạ cánh +{points}", "Vạch hoa ×{combo} +{points}", "Một chuyến hạ cánh mềm mại", "Gần mây một chút", "Gió nhớ bước chân của anh", "Gặp lại anh trên đảo kế tiếp",
+      "Chờ thêm chút nữa để đến đảo kế tiếp", "Cho cuộc phiêu lưu đầu tiên của con", "Theo gió", "01 Chờ để sạc", "Nhấn nút Scene, nút Space. Giữ lâu hơn để nhảy xa hơn.",
+      "02 Thả ra nhảy", "Cô nhảy tới gần hoa nở rực. Đánh giá khoảng cách và thả khi cô ấy cảm thấy đúng.", "03 Đánh hoa đi", "Một lần hạ cánh có 1 điểm, một bông hoa có 2 điểm. Hoa liên tiếp kiếm được đến 5 cho mỗi lần nhảy.",
+      "Đi thôi", "R khởi động lại · Dừng lại · Esc đóng hoặc tạm dừng", "Để gió nghỉ ngơi", "Một khoảnh khắc giữa mây", "Chuyến đi của anh đã tạm dừng. Tiếp tục khi anh sẵn sàng.",
+      "Tiếp tục hành trình", "Cứ tự nhiên mà làm đi", "Gió đã giữ được kỷ lục mới của anh", "Gió sẽ mang anh trở lại", "Điểm của hành trình · {steps} hòn đảo đã vượt qua",
+      "Chuyến đi tốt nhất: {best} điểm", "Hít thở một hơi, rồi khám phá bên ngoài đám mây.", "Một chuyến đi nữa", "Mỗi lần bắt đầu mới là một phần của cuộc phiêu lưu."
+    ],
+    "tr": [
+      "Bulut mektupları · Zıpla · Boopland", "Bulut mektupları", "Oyun ayarları", "Nasıl oynanır", "Duraklat", "Baştan", "Bulut mektupları zıplama oyunu", "Yolculuk",
+      "nokta", "Rekor", "Jumping game: Space tuşunu tutarak veya yüklemek için dokun, zıplamak için bırak.", "Sisli ormanlar", "Ne kadar aşağıya eğilirse, o kadar ileri atlayabilir",
+      "Rüzgarın küçük cesaretini taşımasına izin ver.", "Atlama kontrolleri", "Fare / Dokun / Uzay", "Bonus puanlar için çiçek üzerine in", "Şarj için bekle · Zıplamak için bırak",
+      "# Bırak ve rüzgarı yakala #", "Sesi aç", "Sesi kapat", "Bölüm 1 · # Bir hafif rüzgar #", "Bölüm 2 · Yolda çiçekler", "Bölüm 3 · Gün batımına koşuyorum",
+      "Bölüm 4 · Bulutlarda bir ev", "Çiçekler düştü +{points}", "Çiçek çizgisi ×{combo} +{points}", "Güzel bir yumuşak iniş", "Bulutlara biraz daha yaklaş",
+      "Rüzgar adımlarınızı hatırlar", "Bir sonraki adada görüşürüz", "Bir sonraki adaya ulaşmak için biraz daha bekleyin", "İlk küçük macerası için", "Rüzgarı takip et",
+      "01 yüklemeye bekleyin", "Sahne, düğme veya boşluk tuşunu tut. Daha uzun tut, daha uzaklara atlayacaksın.", "Zıplamak için 02'yi bırak", "Parlayan çiçeklere doğru atlıyor. Boşluğu değerlendir ve eğilmesi doğru olduğunda bırak.",
+      "03 çiçek için hedef", "Bir yere inmek 1 puan, çiçek 2 puan. Sırasıyla çiçekler atlama başına 5'e kadar kazanır.", "Hadi gidelim", "R yeniden başlat · P durdur · Esc kapatmak veya durdurmak için",
+      "Rüzgara da dinlenme izin ver", "Bulutlarda bir an", "Yolculuğunuz durduruldu. Hazır olduğunda devam et.", "Yolculuğumuzu sürdürüyoruz", "Zamanını al, iyidir",
+      "Rüzgar yeni rekorunu tuttu", "Rüzgar seni geri getirecek", "Yolculuk puanı · {steps} adayı geçtim", "En iyi yolculuk: {best} puan", "Bir nefes al, sonra bulutların ötesindekileri keşfet.",
+      "Bir yolculuk daha", "Her yeni başlangıç maceranın bir parçası."
+    ],
+    "id": [
+      "Surat dari Awan · Lompat · Boopland", "Surat dari Awan", "Pengaturan permainan", "Cara bermain", "Jeda", "Ulang", "Permainan lompat Surat dari Awan", "Perjalanan",
+      "dpi", "Terbaik", "Permainan melompat: tahan Space atau sentuh untuk mengisi, lepaskan untuk melompat.", "Hutan kabut", "Semakin rendah dia berbaring, semakin jauh dia melompat",
+      "Biarkan angin membawa keberanian kecilmu.", "Kontrol lompatan", "Tetikus / sentuh / ruang", "Mendarat di bunga untuk poin bonus", "Tahan untuk mengisi daya · lepaskan untuk melompat",
+      "Lepaskan dan menangkap angin", "Aktifkan suara", "Matikan suara", "Bab 1 · Sebuah angin lembut", "Bab 2 · Bunga-bunga di sepanjang jalan", "Bab 3 · Memburu matahari terbenam",
+      "Bab 4 · Rumah di awan", "Flower landing +{points}", "Bunga garis ×{combo} +{points}", "Pendaratan lembut yang indah", "Sedikit lebih dekat dengan awan",
+      "Angin mengingat langkahmu", "Sampai jumpa di pulau berikutnya", "Tahan sedikit lebih lama untuk mencapai pulau berikutnya", "Untuk petualangan kecil pertamamu",
+      "Ikuti angin", "01 Tahan untuk mengisi daya", "Tahan scene, tombol, atau space. Tahan lebih lama untuk melompat lebih jauh.", "02 Lepaskan untuk melompat",
+      "Dia melompat ke bunga yang bersinar. Periksa celah dan lepaskan saat dia merasa benar.", "03 bertujuan untuk bunga", "Pendaratan mendapatkan 1 poin, bunga 2. Bunga berturut-turut mendapatkan hingga 5 per lompatan.",
+      "Ayo pergi", "R restart · Berhenti · Esc tutup atau jeda", "Biarkan angin beristirahat juga", "Sebuah saat di awan", "Perjalananmu terhenti. Teruskan ketika kau siap.",
+      "Teruskan perjalanan", "Menggunakan waktu Anda baik-baik saja", "Angin telah menjaga rekor baru Anda", "Angin akan membawamu kembali", "Skor perjalanan · {steps} pulau melewati",
+      "Perjalanan terbaik: {best} poin", "Ambil nafas, lalu jelajahi di luar awan.", "Satu perjalanan lagi", "Setiap permulaan baru adalah bagian dari petualangan."
+    ],
+    "zh-TW": [
+      "雲間來信 · 跳一跳 · Boopland", "雲間來信", "遊戲設定", "玩法說明", "暫停", "重新開始", "雲間來信跳躍遊戲", "本次旅程", "分", "最遠足跡", "跳一跳遊戲區：按住空格或觸控蓄力，鬆開跳躍。", "霧隱之森", "蹲得越低，跳得越遠", "每一個小小的勇敢，都有風接住。",
+      "起跳操作", "滑鼠 / 觸屏 / 空格", "落在花心，收穫額外分數", "按住蓄力 · 鬆開起跳", "鬆開，乘風起跳", "開啟音效", "關閉音效", "第一章 · 風起的地方", "第二章 · 路過一場花開", "第三章 · 追著晚風走", "第四章 · 雲那邊的家", "正中花心 +{points}",
+      "花心連跳 ×{combo} +{points}", "輕輕落下，剛剛好", "又靠近雲一點", "風記得你的腳步", "下一座島，見", "再多蓄一點力，就能出發", "寫給第一次出發的你", "跟著風，跳一跳", "01 按住蓄力", "按住畫面、按鈕或空格。時間越長，跳得越遠。", "02 鬆開起跳",
+      "小夏會朝花心發光的島跳。近島淺蹲就鬆手，遠島等她蹲得更低。", "03 尋找花心", "落島 +1 分，花心 +2 分；連續命中花心，最多每跳 +5 分。", "知道了，出發", "R 重開 · P 暫停 · Esc 關閉或暫停", "讓風也歇一會兒", "在雲邊，休息一下", "旅途已暫停，回來時接著跳。",
+      "繼續旅程", "慢一點，也沒關係", "新的足跡，已經被風收藏", "風會帶你再出發", "旅程得分 · 跨過 {steps} 座小島", "最遠足跡 {best} 分", "休息一下，再去看看雲那邊吧。", "再走一段", "旅途的意義，藏在每一次出發裡。"
+    ],
+    "ru": [
+      "Письма с облаков · Прыжок · Boopland", "Письма с облаков", "Настройки игры", "Как играть", "Пауза", "Заново", "Прыгалка «Письма с облаков»", "Путь", "пунктов",
+      "Рекорд", "Скача игра: держите космос или касание для того чтобы заряжать, отпускать для того чтобы прыгать.", "Мистичный лес", "Чем ниже она приседает, тем дальше она прыгает",
+      "Пусть ветер принесет тебе немного мужества.", "Управление прыжками", "Мышь / касание / пробел", "Земля на цветок для бонусных очков", "Задержка в зарядке · освобождение, чтобы прыгать",
+      "Отпусти и пойми ветер", "Включить звук", "Выключить звук", "Глава 1 · Нежный ветер", "Глава 2 · Цветы на пути", "Глава 3 · В погоне за закатами", "Глава 4 · Дом в облаках",
+      "Цветочная посадка +{points}", "Цветочный пробел ×{combo} +{points}", "Прекрасная мягкая посадка", "Немного ближе к облакам", "Ветер помнит твои шаги",
+      "Увидимся на следующем острове", "Держите немного дольше, чтобы добраться до следующего острова", "Для вашего первого маленького приключения", "Следуй за ветром",
+      "01 Задержка для зарядки", "Удерживайте сцену, кнопку или пробел. Держите дольше, чтобы прыгать дальше.", "02 Отпустите, чтобы прыгать", "Она прыгает к светящемуся цветку. Судите о разрыве и отпустите, когда ее приседания чувствуют себя правильно.",
+      "03 Цель для цветка", "За посадку дается 1 очко, за цветок - 2. Последовательные цветы зарабатывают до 5 за прыжок.", "Пойдём", "R перезапуск · Пауза P · Esc закрыть или приостановить",
+      "Пусть и ветер отдыхает", "Момент в облаках", "Ваше путешествие приостановлено. Продолжайте, когда будете готовы.", "Продолжить поездку", "Не торопитесь",
+      "Ветер сохранил твой новый рекорд", "Ветер вернёт тебя обратно", "Счёт в путешествии · {steps} острова пересечены", "Лучшее путешествие: {best} очка",
+      "Вдохните и исследуйте за пределами облаков.", "Еще одно путешествие", "Каждое новое начало является частью приключения."
+    ],
+    "it": [
+      "Posta dalle nuvole · Salta · Boopland", "Posta dalle nuvole", "Impostazioni di gioco", "Come si gioca", "Pausa", "Riavvia", "Nuvola Lettere saltando gioco",
+      "Viaggio", "Minuti", "Record", "Gioco di salto: tenere premuto lo spazio o toccare per caricare, rilasciare per saltare.", "Nebbioso bosco di neve",
+      "Più si accovaccia in basso, più salta lontano", "Lascia che la brezza porti il tuo piccolo coraggio.", "Controlli di salto", "Mouse / touch / spazio",
+      "Atterrare sul fiore per punti bonus", "Tenere per caricare · Rilasciare per saltare", "Libera e cattura la brezza", "Attiva audio", "Disattiva audio",
+      "Capitolo 1 · Una dolce brezza", "Capitolo 2 · Fiori lungo la strada", "Capitolo 3 · Inseguendo il tramonto", "Capitolo 4 · Una casa tra le nuvole",
+      "Sbarco di fiori +{points}", "Striscia di fiori ×{combo} +{points}", "Un delizioso atterraggio morbido", "Un po' più vicino alle nuvole", "Il vento ricorda i tuoi passi",
+      "Ci vediamo sulla prossima isola", "Tenere un po 'più a lungo per raggiungere la prossima isola", "Per la tua prima piccola avventura", "Segui la brezza",
+      "01 Tenere premuto per caricare", "Tenere premuto il pulsante scena, pulsante o Spazio. Tenere premuto più a lungo per saltare più lontano.", "02 Rilasciare per saltare",
+      "Salta verso il fiore incandescente. Giudica il divario e rilascia quando il suo accovacciamento si sente giusto.", "03 Mirare al fiore", "Un atterraggio guadagna 1 punto, un fiore 2. I fiori consecutivi guadagnano fino a 5 per salto.",
+      "Andiamo", "R riavvia · P pausa · Esc chiudere o mettere in pausa", "Lascia che la brezza riposi anche", "Un momento tra le nuvole", "Il tuo viaggio è in pausa. Continua quando sei pronto.",
+      "Continua il viaggio", "Prendersi il tuo tempo va bene", "Il vento ha conservato il tuo nuovo record", "La brezza ti riporterà indietro", "Punteggio del viaggio · {steps} isole attraversate",
+      "Miglior viaggio: {best} punti", "Prendi un respiro profondo, poi esplora oltre le nuvole.", "Un altro viaggio", "Ogni nuovo inizio è parte dell’avventura."
     ]
   };
   const postKeys='book|classic|tour|tourRules|round|badges|letter0|letter1|letter2|letter3|letter4|letter5|note0|note1|note2|note3|note4|note5|reply0|reply1|reply2|reply3|reply4|reply5|send|replace|delivered|champ|review|train|prev|next|trace|short|long|between|bull|safe|aim|fork|windRules|cloudRules|tail|head|calm|gust|lock|spring|rain|shelter|stampWin|local'.split('|');
@@ -133,6 +205,46 @@
       '“A primeira flor está no seu livro.”|“Olhe para cima! A fita faz círculos vermelhos.”|“Mesmo na neblina os barcos veem esse amarelo quente.”|“Metade chuva e metade nuvem.”|“Sinal recebido. Chegamos hoje à noite.”|“Luz acesa, sopa quente, porta aberta.”',
       'Levar carta|Substituir progresso e partir|Carta entregue|Circuito completo|Ver sombra|Treinar pulo|Pulo anterior|Próximo pulo|O tracejado mostra o salto anterior. O treino não vale pontos.|Curto demais. Segure mais.|Longe demais. Solte antes.|Entre as nuvens|Centro da flor|Pouso seguro',
       'Solte quando a sombra da carta tocar a flor|O guarda-chuva perto bloqueia o próximo vento. Selo distante +3.|Pressione para fixar o vento. A favor leva mais longe, contra reduz o alcance. Espere uma boa rajada.|Pule mais longe das nuvens laranja e mais perto das nuvens azuis de chuva.|A favor|Contra|Calma|Rajadas|Espere e pressione para fixar o vento|Mola ↑|Chuva ↓|Abrigo|Selo +{points}|Sem armazenamento. Vale só nesta sessão.'
+    ],
+    "vi": [
+      "Đường bưu điện|Cổ điển|Tour thư|Chọn một trong hai chữ cái ở mỗi điểm dừng. Giữ vững chuỗi 3 lần giao hàng, nếu rơi thì bắt đầu lại chuyến đi.|Dừng lại {n} · Chọn một chữ cái|✓ Đã giao　✿ Flower goal　✉ All far stamps",
+      "Hạt giống cho Gran|Diều trên mái nhà|Ánh sáng mưa|Để mưa|Đường biển trắng|Ánh sao cuối cùng", "Bà già, có hạt giống trong cái lỗ. Giữ cho tôi một bông hoa mùa xuân tới.|Anh trai, tôi đã gửi một chiếc dây đỏ để sửa đuôi diều của anh.|Cảnh sát, mưa đang đến. Xin mở đèn lên.|Hôm nay mây dày bao nhiêu? Có bao nhiêu mưa trong cái bình của anh?|Đại úy, thấy cái chớp sáng giữa mây không? Đó là tôi đang vỗ tay.|Mẹ, để cái đèn sao ở cửa sổ, con sẽ tìm đường.",
+      "Gran viết lại: \"Cành hoa đầu tiên được giấu trong cuốn sách của cô.|Nhìn lên! Diều của tôi đang vẽ vòng tròn đỏ cho anh.|\"Kể cả trong sương mù, thuyền cũng biết ánh sáng vàng ấm áp đó.\"|\"Nửa cái bình mưa và nửa cái bình mây.\"|“Thông báo nhận được. Chúng ta sẽ đậu tàu tối nay.|\"Đèn sáng, súp nóng, cửa mở.\"",
+      "Cầm thư này đi|Thay thế tiến trình và đi|Đã gửi|Tour hoàn tất|Đánh dấu|Luyện nhảy|Nhảy trước|Nhảy tiếp theo|Điểm dừng chỉ đường cũ. Thực hành không được xếp hạng.|Quá ngắn. Chờ chút.|Quá xa. Thả sớm đi.|Giữa mây|Trên hoa|Hạ cánh an toàn",
+      "Thả ra khi bóng chữ đến hoa|Gần cái dù ngăn gió tiếp theo. Điểm xa +3.|Gió đằng sau sẽ đưa anh đi xa hơn, gió đối diện sẽ cắt giảm tầm bay. Chờ gió quay lại.|Nhảy xa hơn từ mây mùa xuân màu cam và ngắn hơn từ mây mưa màu xanh.|Gió đằng sau|Gió đối diện|Bình tĩnh|Gió|Chờ gió, nhấn để khóa|Đường lên núi|Mưa|Nhà kho|Thư viện tem +{points}|Không thể lưu. Chỉ trong buổi này thôi."
+    ],
+    "tr": [
+      "Posta yolları|Klasik|Postal tur|Her durakta iki harften birini seç. Üç defa daha devam et, bir düşme turnuvaya yeniden başlar.|Dur {n} · Bir harf seç|✓ Teslim edildi　✿ Çiçek hedefi　✉ Tüm uzak pullar",
+      "Büyükanne için tohum|Çatı uçurumu|Yağmur ışığı|Yağmur tutucu|Beyaz yelkenler|Son yıldız ışığı", "Büyükanne, çuvallarda tohum var. Gelecek bahar bana bir çiçek bırak.|Küçük kardeşim, uçurtmanın kuyruğunu tamir etmek için sana bir kırmızı kurdele gönderdim.|Kaptan, yağmur geliyor. Lütfen ışığı aç.|Bugün bulutlar ne kadar ağır? Kavanozunda ne kadar yağmur var?|Kaptan, bulutların arasındaki bu ışığı görüyor musun? Bu ben sallıyorum.|Anne, yıldız lambasını pencerede bırak, ben yolunu bulurum.",
+      "Büyükanne cevap olarak, \"İlk çiçek kitapların içinde saklanıyor.\" diye yazmıştı.|\"Bak! Uçağım senin için kırmızı daire çiziyor.|\"Sis içinde bile gemilerin sıcak sarı ışığı var.\"|\"Yarı bir bardak yağmur ve yarı bir bardak bulut.\"|\"Sinyali aldım. Bu gece karaya varacağız.|\"Işıklar yanıyor, çorba sıcak, kapılar kilitsiz.\"",
+      "Bu mektubu al|İlerilemeyi değiştir ve git|Teslim edildi|Tur bitti|Gölge tekrarı|Atlama antrenmanı|Önceki atlama|Bir sonraki atlama|Çizgiler eski yolu gösteriyor. Sıralama yok.|Çok kısa. Daha fazla bekle.|Çok uzak. Daha erken serbest bırak.|Bulutlar arasında|Çiçek üzerinde|Güvenli iniş",
+      "Harfin gölgesi çiçekte göründüğünde bırak|Yakın şemsiye bir sonraki rüzgarı engeller. Uzaklık damgası +3.|Rüzgarı durdurmak için bas, arka rüzgar seni daha uzaklara götürür, karşı rüzgar mesafeyi kısaltır. Rüzgarın dönmesini bekle.|Turuncu bahar bulutlarından daha uzak ve mavi yağmur bulutlarından daha kısa atla.|Rüzgarın Yönü|Karşı rüzgar|Sakin ol|Rüzgarlar|Rüzgarı bekle, kilitle basın|Başakşehir|Yağmur|Sığınak|Pul toplama +{points}|Kayıt yapılamıyor. Sadece bu seans için."
+    ],
+    "id": [
+      "Rute surat|Klasik|Postal tour|Pilih satu dari dua huruf di setiap halte. Jaga ritmemu selama tiga pengiriman, jatuh akan memulai tur kembali.|Berhenti {n} · Pilih huruf|✓ Diantar　✿ Flower goal　✉ Semua stempel jauh",
+      "Benih untuk Gran|Kite rooftop|Hujan cahaya|Pemancar hujan|Layar putih|Cahaya bintang terakhir", "Nenek, ada benih di dalam fold. Simpankan bunga untukku musim semi mendatang.|Saudara kecil, aku mengirim pita merah untuk memperbaiki ekor layang-layangmu.|Keeper, hujan datang. Tolong nyalakan lampunya.|Berapa berat awan hari ini? Berapa banyak hujan di toplesmu?|Kapten, lihat flash di antara awan? Itu aku berteriak.|Ibu, tinggalkan lampu bintang di jendela. aku akan menemukan jalanku.",
+      "Nenek menjawabnya, “Buah pertama berada di dalam bukumu.|\"Lihatlah! Kuda saya menggambar lingkaran merah untuk Anda.|\"Bahkan dalam kabut kapal tahu bahwa cahaya kuning hangat.\"|\"Setengah gelas air hujan dan setengah gelas awan.\"|\"Sinyal diterima. Kita akan berlabuh malam ini.|\"Light on, sup hangat, pintu terbuka.\"",
+      "Ambil surat ini|Ganti kemajuan dan pergi|Diantarkan|Tour selesai|Bayang-bayang replay|Latihan lompatan|Jump sebelumnya|Lompatan berikutnya|Dashes menunjukkan jalur lama. Latihan tidak dinilai.|Terlalu pendek. Tahan lebih lama.|Terlalu jauh. Lepaskan lebih cepat.|Di antara awan|Di bunga|Pendaratan aman",
+      "Lepaskan ketika bayangan huruf mencapai bunga|Payung dekat menghalangi angin berikutnya. Stempel jauh +3.|Tekan untuk menutup angin angin samping membawamu lebih jauh, angin depan mengurangi jarak. Tunggu angin bertiup.|Lompat lebih jauh dari awan musim semi oranye dan lebih pendek dari awan hujan biru.|Angin belakang|Angin kencang|Tenang|Angin|Tunggu angin, tekan untuk mengunci|Spring|Hujan|Berhenti darurat|Stamp dikumpulkan +{points}|Tidak dapat menyimpan. Hanya sesi ini."
+    ],
+    "zh-TW": [
+      "郵路簿|經典漫遊|郵路巡迴賽|每站二選一，連送三封。連擊跨站保留，失足從首站重來。|第 {n} 站 · 選一封信|✓ 送達　✿ 花心達標　✉ 集齊遠島郵戳", "給阿婆的種子|屋頂風箏|雨裡的燈|小小氣象員|歸航的白帆|最後一盞星", "阿婆，花籽藏在信封折角裡。明年替我留一朵吧。|弟弟，屋頂的風箏斷了尾巴。我把紅絲帶寄給你。|守燈人，雨要來了。請把燈芯再挑高一點。|小雨，今天的雲很重。你的玻璃瓶接了多少雨？|船長，看見雲縫裡的白光了嗎？那是我在揮手。|媽媽，別等到天亮。點上窗邊的星燈，我就找得到家。",
+      "阿婆回信「第一朵已經夾在你的書裡了。」|弟弟回信「抬頭！紅尾巴正在給你畫圈。」|燈塔回信「霧再厚，船也認得這點暖黃。」|小雨回信「半瓶雨水，還有半瓶的雲。」|船長回信「收到了。白帆轉向，今晚靠岸。」|媽媽回信「燈亮著，湯還熱，門沒有鎖。」", "帶信出發|替換進度並出發|信已送達|三站完賽|影子回看|練這一跳|上一跳|下一跳|虛線是原軌跡，訓練不計分。|跳短了，再蹲低一點|跳遠了，早一點鬆手|落在兩雲之間了|正中花心|穩穩落島",
+      "信封下的影子到花心時鬆手|近傘避下陣風，遠島蓋戳 +3|按下鎖風。順風多飛，逆風少飛。變風時可等風向轉好。|從橙色彈雲跳得更遠，從藍色雨雲跳得更近。|順風|逆風|無風|變風|等風轉向，按下鎖風|彈雲 ↑|雨雲 ↓|傘下|郵戳到手 +{points}|儲存不可用，僅本次有效"
+    ],
+    "ru": [
+      "Почтовые маршруты|Классика|Почтовый тур|Выберите одну из двух букв на каждой остановке. Держите свой ряд через три доставки. Падение перезапускает тур.|Стоп {n} · Выберите букву|✓ Доставлено　✿ Цветок цель　✉ Все дальние марки",
+      "Семена для Гран|Воздушный змей|Дождевая лампа|Дождевик|Белые паруса|Последний звездный свет", "Бабушка, в кладке есть семена. Сохрани мне цветок следующей весной.|Маленький брат, я послал красную ленту, чтобы поправить хвост твоего воздушного змея.|Хранитель, дождь идет. Пожалуйста, включите свет.|Насколько тяжелыми являются сегодня облака? Сколько дождя в вашем стакане?|Капитан, видите эту вспышку между облаками? Это я махаю.|Мама, оставь звездную лампу в окне. Я найду свой путь.",
+      "Бабушка написала: «Первый цветок заперт в твоей книге».|– Посмотри вверх! Мой воздушный змей рисует для тебя красные круги.|Даже в тумане лодки знают этот теплый желтый свет.|«Половина чаши дождя и половина чаши облака».|– Сигнал получен. Мы пришвартуемся сегодня вечером.|– Свет включен, суп горячий, дверь открыта.",
+      "Возьми это письмо|Заменить прогресс и идти|Поставлено|Тур завершен|Тени повторяют|Практические прыжки|Предыдущий прыжок|Следующий прыжок|Трекеты показывают старый путь. Практика не ранжирована.|Слишком коротко. Держись дольше.|Слишком далеко. Отпустите быстрее.|Между облаками|На цветке|Безопасная посадка",
+      "Отпустите, когда тень буквы достигает цветка|Рядом зонтик блокирует следующий ветер. Дальнее печать +3.|Нажмите, чтобы заблокировать ветер. Попутный ветер уносит вас дальше, встречный ветер сокращает дальность. Ждите, пока порывы не изменятся.|Прыгать дальше от оранжевых весенних облаков и короче от голубых дождевых облаков.|Попутный ветер|Встречный ветер|Спокойствие|Порывы ветра|Дождитесь ветра, нажмите, чтобы заблокировать|Весна ↑|Дождь ↓|Убежище|Коллекционная марка +{points}|Не удалось сохранить. Только на эту сессию."
+    ],
+    "it": [
+      "Rotte postali|Classico|Tour postale|Scegli una delle due lettere ad ogni fermata. Mantieni la tua striscia di tre consegne. Una caduta riavvia il tour.|Fermata {n} · Scegli una lettera|✓ Consegnato　✿ Fiore goal　✉ Tutti i francobolli lontani",
+      "Semi per Gran|Kite sul tetto|Luce della pioggia|Catcher della pioggia|Vele bianche a vela|Ultima luce stellare", "Nonna, ci sono dei semi nella piega. Risparmiami un fiore la prossima primavera.|Fratellino, ti ho mandato un nastro rosso per riparare la coda del tuo aquilone.|Custode, sta arrivando la pioggia. Per favore, alza la luce.|Quanto pesanti sono le nuvole oggi? Quanta pioggia c'è nel tuo barattolo?|Capitano, vede quel lampo tra le nuvole? Quello sono io che saluto.|Mamma, lascia la lampada stellata alla finestra, troverò la mia strada.",
+      "La nonna rispose: “Il primo fiore è dentro il tuo libro”.|“Guardate in alto! Il mio aquilone sta disegnando cerchi rossi per te.|“Anche nella nebbia le barche conoscono quel caldo bagliore giallo.”|“Mezzo vaso di pioggia e mezzo vaso di nuvola.”|Segnale ricevuto. Ancoramo stasera.|“Luce accesa, zuppa calda, porta aperta.”",
+      "Prendi questa lettera|Sostituire il progresso e andare|Consegnato|Tour completo|Il ritorno dell'ombra|Praticare il salto|Salto precedente|Prossimo salto|I trattini mostrano il vecchio percorso. La pratica è unranked.|Troppo breve. Resta più a lungo.|Troppo lontano. Rilasciare prima.|Tra le nuvole|Sul fiore|Atterraggio sicuro",
+      "Rilascia quando l’ombra della lettera raggiunge il fiore|Vicino ombrello blocca il prossimo vento. Timbro lontano +3.|Un vento di fianco ti porta più lontano, un vento contrario riduce la distanza. Aspetta che le raffiche si rivolgano.|Salta più lontano dalle nuvole arancioni primaverili e più vicino alle nuvole blu della pioggia.|Vento di coda|Vento contrario|Calma|Raffiche|Aspetta il vento, premi per bloccare|Primavera ↑|Pioggia ↓|Rifugio|Francobollo raccolto +{points}|Salvataggio non disponibile. Solo questa sessione."
     ]
   };
   keys.push(...postKeys);

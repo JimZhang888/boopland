@@ -218,3 +218,8 @@ h2{font-size:26px;line-height:1.25}
   #praise{top:5%;bottom:auto;text-align:left;left:-91px;right:auto;max-width:130px;white-space:normal;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#praise.show{animation:none}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .mode button { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

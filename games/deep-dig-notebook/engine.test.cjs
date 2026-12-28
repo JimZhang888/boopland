@@ -67,8 +67,8 @@ test('restarting reconstructs the same untouched map and clears the ledger',()=>
 for(const seed of [E.DEFAULT_SEED,42,20261201])test('complete campaign through legal actions, with reloads at milestones: seed '+seed,()=>{
   let stages=0;const {state,actions}=makePilot(seed,{onStage:()=>stages++}).run();assert.equal(state.phase,'won');assert.equal(state.completed,12);assert.deepEqual(state.relics,[0,1,2,3]);assert.equal(state.y,0);assert(state.dug>=130);assert(E.soldValue(state)>=700);assert(state.trips>8);assert(actions>400);assert(stages>=8);assert(E.deserialize(E.serialize(state)).ok);assert.equal(E.perform(state,{type:'step',dx:0,dy:1}).code,'finished');
 });
-test('all eight languages cover every static and dynamic message',()=>{
-  assert.equal(Object.keys(text).length,8);for(const [lang,dict]of Object.entries(text)){assert.deepEqual(Object.keys(dict),Object.keys(text.en));for(const value of Object.values(dict)){assert.equal(typeof value,'string');assert(value.length);if(['en','fr','de','es','pt-BR'].includes(lang))assert(!/[\u4e00-\u9fff]/.test(value));}}
+test('all fourteen languages cover every static and dynamic message',()=>{
+  assert.equal(Object.keys(text).length,14);for(const [lang,dict]of Object.entries(text)){assert.deepEqual(Object.keys(dict),Object.keys(text.en));for(const value of Object.values(dict)){assert.equal(typeof value,'string');assert(value.length);if(['en','fr','de','es','pt-BR','vi','tr','id','ru','it'].includes(lang))assert(!/[\u4e00-\u9fff]/.test(value));}}
 });
 
 test('every diggable square and all checkpoints connect across 1024 seeded maps',()=>{

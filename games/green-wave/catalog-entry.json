@@ -34,6 +34,30 @@
     "pt-BR": {
       "title": "Onda verde",
       "description": "Acerte os semáforos para os carros nos dois sentidos e os ônibus que cruzam a rua passarem sem parar."
+    },
+    "vi": {
+      "title": "Đèn xanh suốt lối",
+      "description": "Thời gian đèn để xe trong cả hai hướng và xe buýt băng qua đường không bao giờ phải dừng lại."
+    },
+    "tr": {
+      "title": "Yeşil dalga",
+      "description": "Her iki yönde de arabalar ve caddeyi geçen otobüsler durmak zorunda kalmadan ışıkları zamanlayın."
+    },
+    "id": {
+      "title": "Lampu Hijau",
+      "description": "Waktu lampu sehingga mobil di kedua arah dan bus menyeberangi jalan tidak pernah harus berhenti."
+    },
+    "zh-TW": {
+      "title": "一路綠燈",
+      "description": "點燈錯開放行時間，讓往返的小車和穿街的巴士一路不停。"
+    },
+    "ru": {
+      "title": "Зелёная волна",
+      "description": "Время светов так, что автомобили в обоих направлениях и автобусы, пересекающие улицу никогда не должны останавливаться."
+    },
+    "it": {
+      "title": "Sempre verde",
+      "description": "Tempo i semafori in modo che le auto in entrambe le direzioni e gli autobus che attraversano la strada non devono mai fermarsi."
     }
   }
 }

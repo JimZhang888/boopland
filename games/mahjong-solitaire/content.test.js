@@ -5,9 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const translations = require('./translations.js');
 const E = require('./engine.js');
-const locales = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+const locales = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
 const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
-test('All eight languages cover every message and preserve interpolation fields', () => {
+test('All fourteen languages cover every message and preserve interpolation fields', () => {
   assert.deepEqual(Object.keys(translations), locales);
   const keys = Object.keys(translations['zh-CN']).sort();
   for (const locale of locales) {
@@ -30,7 +30,7 @@ test('Every static binding, dynamic literal and tile face has translations', () 
   }
   for (const locale of locales) for (const key of required) assert.ok(translations[locale][key], `${locale}.${key}`);
 });
-test('Catalog has the requested path, category and seven translated entries', () => {
+test('Catalog has the requested path, category and thirteen translated entries', () => {
   const entry = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalog-entry.json'), 'utf8'));
   assert.equal(entry.title, '叠牌寻对');
   assert.equal(entry.category, '棋牌');
@@ -46,7 +46,8 @@ test('The entry uses existing local resources, one analytics loader and shared i
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]);
   assert.equal(+html.match(/data-scripts="(\d+)"/)[1], scripts.length - 2);
   assert.equal(scripts.filter(src => src === '../../analytics.js').length, 1);
-  assert.ok(scripts.indexOf('../../i18n.js') < scripts.indexOf('game.js'));
+  const paths = scripts.map(src => src.split(/[?#]/)[0]);
+  assert.ok(paths.includes('../../i18n.js') && paths.indexOf('../../i18n.js') < paths.indexOf('game.js'));
   for (const src of scripts) assert.ok(fs.existsSync(path.resolve(__dirname, src.split('?')[0])), src);
   assert.match(html, /href="\.\.\/\.\.\/games\.html"/);
   assert.doesNotMatch(html, /type="module"|https?:\/\//);

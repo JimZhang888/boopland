@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Frota na grade",
       "description": "Esconda três navios na carta náutica. Siga as pistas de cada acerto e afunde a frota adversária antes que ela encontre a sua."
+    },
+    "vi": {
+      "title": "Hạm đội ô vuông",
+      "description": "Giấu những con thuyền hình giữa những rạn san hô. Chơi máy tính, chuyển thiết bị cho bạn bè hoặc giải 12 câu đố."
+    },
+    "tr": {
+      "title": "Kareli filo",
+      "description": "Resiflerin arasından tekneler sakla. Bilgisayarla oynayın, cihazı bir arkadaşa verin veya 12 puzzle çözün."
+    },
+    "id": {
+      "title": "Armada Petak",
+      "description": "Sembunyikan perahu berbentuk di antara terumbu karang. Bermain dengan komputer, menyerahkan perangkat ke teman atau menyelesaikan 12 teka-teki."
+    },
+    "zh-TW": {
+      "title": "方格艦隊",
+      "description": "在礁石間藏好異形小船，輪流翻格找齊船隊。可與好友同屏對局，或解開 12 道殘局。"
+    },
+    "ru": {
+      "title": "Морской бой",
+      "description": "Скрыть формы лодок среди рифов. Играйте на компьютере, передайте устройство другу или решите 12 головоломок."
+    },
+    "it": {
+      "title": "Flotta a quadretti",
+      "description": "Nascondi barche a forma di barca tra le barriere coralline. Gioca al computer, passa il dispositivo a un amico o risolvi 12 puzzle."
     }
   }
 }

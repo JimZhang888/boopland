@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Damas de papel",
       "description": "Enfrente três níveis de IA nas damas inglesas: capturas obrigatórias, coroação e três partidas num caderno desenhado a lápis."
+    },
+    "vi": {
+      "title": "Cờ đam",
+      "description": "Chuỗi nhảy và vua vương miện. Giải quyết kết thúc hàng ngày, chơi ba cấp độ AI hoặc đổi màu trong một cốc địa phương. Kiểm tra mỗi bước đi."
+    },
+    "tr": {
+      "title": "Kâğıt dama",
+      "description": "Zincir atlayışlar ve taç kralları. Günlük sonları çöz, üç AI seviyesi oyna veya yerel bir kupa renkleri değiştir. Her hareketi gözden geçir."
+    },
+    "id": {
+      "title": "Dam Kertas",
+      "description": "Lompatan rantai dan raja mahkota. Selesai akhir hari, bermain tiga tingkat AI atau menukar warna di cangkir lokal. Tinjau setiap gerakan."
+    },
+    "zh-TW": {
+      "title": "紙上西洋跳棋",
+      "description": "連跳升王，解每日殘局。挑戰三檔電腦或雙人換色盃賽，逐手覆盤。"
+    },
+    "ru": {
+      "title": "Шашки на бумаге",
+      "description": "Цепные прыжки и короли короны. Решайте ежедневные концовки, играйте в три уровня AI или сменяйте цвета в местной чашке. Проверьте каждый ход."
+    },
+    "it": {
+      "title": "Dama di carta",
+      "description": "Salti a catena e re coronati. Risolvi i finali giornalieri, gioca tre livelli AI o scambia i colori in una coppa locale. Rivedi ogni mossa."
     }
   },
   "cover": "./games/checkers/cover-art-v2.webp"

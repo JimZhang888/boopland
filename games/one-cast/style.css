@@ -229,3 +229,7 @@ small{display:block;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .spot.flag::after{box-shadow:0 0 0 3px #f6d783,0 0 0 4px #966827}.spot.flag::before{content:"⚑";position:absolute;left:-21px;top:-18px;font:20px Georgia;color:#87471d}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

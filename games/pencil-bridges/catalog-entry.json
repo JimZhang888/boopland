@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Pontes das ilhas",
       "description": "Ligue ilhas com pontes simples e duplas. Resolva 84 mapas e o desafio diário ou confira se sua criação tem solução única."
+    },
+    "vi": {
+      "title": "Nối cầu đảo",
+      "description": "Vẽ cầu đơn và cầu đôi trên 84 biểu đồ, thử một câu đố hàng ngày hoặc thử nghiệm riêng của bạn cho một giải pháp độc đáo."
+    },
+    "tr": {
+      "title": "Ada köprüleri",
+      "description": "84 çizimde tek ve çift köprüler çizin, günlük bir bulmaca deneyelim veya eşsiz bir çözüm için kendimizi test edelim."
+    },
+    "id": {
+      "title": "Jembatan Pulau",
+      "description": "Gambar jembatan tunggal dan ganda di 84 grafik, coba teka-teki sehari-hari atau uji sendiri untuk solusi unik."
+    },
+    "zh-TW": {
+      "title": "小島連橋",
+      "description": "拖出單雙橋，把群島連成一片。84 張航圖、每日一題，還能自制謎題檢驗唯一解。"
+    },
+    "ru": {
+      "title": "Мосты между островами",
+      "description": "Нарисуйте одиночные и двойные мосты на 84 картах, попробуйте ежедневную головоломку или проверьте собственное уникальное решение."
+    },
+    "it": {
+      "title": "Ponti tra isole",
+      "description": "Disegna ponti singoli e doppi su 84 tabelle, prova un puzzle giornaliero o prova il tuo per una soluzione unica."
     }
   },
   "cover": "./games/pencil-bridges/cover-art-v2.webp"

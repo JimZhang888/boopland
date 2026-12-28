@@ -8,7 +8,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
   "fr": {"gap": "Sans trajet", "change": "Transfert", "full": "Attente"},
   "de": {"gap": "Ohne Weg", "change": "Umstieg", "full": "Warten"},
   "es": {"gap": "Sin ruta", "change": "Cambio", "full": "Espera"},
-  "pt-BR": {"gap": "Sem rota", "change": "Baldeação", "full": "Espera"}
+  "pt-BR": {"gap": "Sem rota", "change": "Baldeação", "full": "Espera"},
+  "vi": {"gap": "Không được", "change": "Chuyển", "full": "Đang chờ"},
+  "tr": {"gap": "Yolu yok", "change": "Değiş", "full": "Bekliyor"},
+  "id": {"gap": "Tidak ada path", "change": "Ubah", "full": "Menanti"},
+  "zh-TW": {"gap": "未通", "change": "換乘", "full": "等車"},
+  "ru": {"gap": "Путь отсутствует", "change": "Передача", "full": "Ожидание"},
+  "it": {"gap": "Nessun percorso", "change": "Trasferimento", "full": "Aspettando"}
 });
   const $=id=>document.getElementById(id), I=window.BooplandI18n;
   const t=(key,values)=>I.t('metro.'+key,values);

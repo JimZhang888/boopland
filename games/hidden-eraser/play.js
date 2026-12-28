@@ -8,7 +8,43 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("eraserMix", {
   "fr": {"red": "Trouve le radis rouge", "white": "Trouve le radis blanc", "ring": "Efface juste la cloche qui sonne", "sound": "Repère les traits du son"},
   "de": {"red": "Finde das rote Radieschen", "white": "Finde den weißen Rettich", "ring": "Nur die klingelnde Glocke wegradieren", "sound": "Achte auf Schalllinien"},
   "es": {"red": "Busca el rábano rojo", "white": "Busca el rábano blanco", "ring": "Borra solo la campana que suena", "sound": "Busca las ondas de sonido"},
-  "pt-BR": {"red": "Ache o rabanete vermelho", "white": "Ache o rabanete branco", "ring": "Apague só o sino que toca", "sound": "Procure as ondas de som"}
+  "pt-BR": {"red": "Ache o rabanete vermelho", "white": "Ache o rabanete branco", "ring": "Apague só o sino que toca", "sound": "Procure as ondas de som"},
+  "vi": {
+    "red": "Tìm cây rau đỏ",
+    "white": "Tìm cây rau cải trắng",
+    "ring": "Chỉ xóa chuông đang reo",
+    "sound": "Tìm kiếm dấu hiệu âm thanh"
+  },
+  "tr": {
+    "red": "Kırmızı rezeneyi bul",
+    "white": "Beyaz rezeneyi bul",
+    "ring": "Sadece çalan zilli sil",
+    "sound": "Ses işaretlerine bak"
+  },
+  "id": {
+    "red": "Cari radish merah",
+    "white": "Cari radish putih",
+    "ring": "Hapus hanya lonceng yang berdering",
+    "sound": "Cari tanda suara"
+  },
+  "zh-TW": {
+    "red": "找出紅蘿蔔",
+    "white": "找出白蘿蔔",
+    "ring": "只擦響的那隻鈴",
+    "sound": "找找聲音線"
+  },
+  "ru": {
+    "red": "Найти красный редис",
+    "white": "Найти белый редис",
+    "ring": "Удалить только звонок",
+    "sound": "Поиск звуковой маркировки"
+  },
+  "it": {
+    "red": "Trova il ravanello rosso",
+    "white": "Trova il ravanello bianco",
+    "ring": "Cancella solo la campanella che suona",
+    "sound": "Cerca i segni sonori"
+  }
 });
 const $=id=>document.getElementById(id), art=window.Sketch, lang=window.BooplandI18n;
 const drawing=$('drawing'), effect=$('effect'), base=document.createElement('canvas'), panel=$('panel');

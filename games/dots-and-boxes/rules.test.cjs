@@ -103,11 +103,11 @@ test('200 seeded full matches conserve scores and select only legal edges', () =
   assert.equal(results.size, 2);
 });
 
-test('all eight dictionaries have the same keys and placeholders as the base, and match the lobby titles', () => {
+test('all fourteen dictionaries have the same keys and placeholders as the base, and match the lobby titles', () => {
   let words;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'words.js'), 'utf8'), { BooplandI18n: { register: (_, value) => { words = value; } } });
   const tokens = value => Array.from(value.matchAll(/\{(\w+)\}/g), m => m[1]).sort();
-  assert.deepEqual(Object.keys(words).sort(), ['zh-CN', 'en', 'es', 'de', 'fr', 'ko', 'ja', 'pt-BR'].sort());
+  assert.deepEqual(Object.keys(words).sort(), ['zh-CN', 'en', 'es', 'de', 'fr', 'ko', 'ja', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   for (const [lang, entries] of Object.entries(words)) {
     assert.equal(entries.title, locale.locales[lang].title);
     assert.deepEqual(Object.keys(entries).sort(), Object.keys(words.en).sort());

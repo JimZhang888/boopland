@@ -210,3 +210,7 @@ main{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:clamp(
 
 #after button:disabled{opacity:.68}
 #hint{touch-action:none;-webkit-tap-highlight-color:transparent}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#score, #score strong, header h1) { letter-spacing: normal; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

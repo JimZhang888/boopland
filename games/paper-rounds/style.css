@@ -52,3 +52,7 @@
 @media(min-height:680px){.backs i { width:34px; height:25px } .backs i.empty::after { line-height:22px }}
 
 .topbar .back, .dialog-nav a { display:flex; align-items:center; min-height:38px; }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header .brand { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: 16px; }
+}

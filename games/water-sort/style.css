@@ -1,6 +1,6 @@
 @font-face {
   font-family: Huiwen;
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=bc04233a5a9a") format("woff2");
   font-display: swap;
 }
 :root {
@@ -401,4 +401,9 @@ h2 { font: 600 26px/1.3 var(--hand); margin: 10px 22px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) .progress .stat span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 }

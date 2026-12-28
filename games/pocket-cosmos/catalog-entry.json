@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Cosmos de bolso",
       "description": "Arraste para lançar planetas em torno do sol. Veja mares e cidades surgirem e desenhe flores com as órbitas."
+    },
+    "vi": {
+      "title": "Vũ trụ bỏ túi",
+      "description": "Kéo để phóng các hành tinh xung quanh một mặt trời nhỏ. Xem biển và thành phố xuất hiện, rồi vẽ hoa với quỹ đạo của chúng."
+    },
+    "tr": {
+      "title": "Cep evreni",
+      "description": "Küçük bir güneşin etrafında gezegenler başlatmak için çekin. Denizler ve şehirler ortaya çıkıyor, sonra çiçekler yörüngeleriyle çizildi."
+    },
+    "id": {
+      "title": "Semesta Saku",
+      "description": "Seret untuk meluncurkan planet di sekitar matahari kecil. Lihatlah laut dan kota muncul, lalu gambar bunga dengan orbit mereka."
+    },
+    "zh-TW": {
+      "title": "口袋小宇宙",
+      "description": "輕輕一拖，送行星繞著太陽轉。看海洋和小鎮長出來，用星軌畫一朵花。"
+    },
+    "ru": {
+      "title": "Карманная вселенная",
+      "description": "Перетащите, чтобы запустить планеты вокруг крошечного солнца. Смотрите, как появляются моря и города, а затем рисуйте цветы своими орбитами."
+    },
+    "it": {
+      "title": "Universo tascabile",
+      "description": "Trascina per lanciare pianeti intorno a un piccolo sole. Guarda apparire mari e città, poi disegna fiori con le loro orbite."
     }
   }
 }

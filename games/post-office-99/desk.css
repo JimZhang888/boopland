@@ -266,7 +266,9 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
 
 .map-foot .closed{line-height:1;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 .dialog-card{scroll-padding-top:58px}
-#clues .clue{cursor:pointer}
+#clues .clue{cursor:pointer;min-height:24px}
+/* Include the clue number in the target, right up to the row boundary. */
+#clues .clue::after{content:"";position:absolute;inset:0}
 #clues .clue[aria-pressed=true]{box-shadow:-3px 0 var(--seal),0 0 0 2px #f7e9c8}
 @media(max-height:530px) and (orientation:landscape){
   .map-foot .closed{font-size:10px}

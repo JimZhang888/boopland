@@ -266,9 +266,9 @@ test('independent route planner collects all twelve maps through real movement a
   s.enemies.forEach(e=>{e.releaseMs=1000;});assert.equal(E.restore(E.serialize(s)).phase,'won');
   console.log('Independent collection-only solver: '+(times.reduce((a,b)=>a+b,0)/60000).toFixed(2)+' simulated minutes; no waits, no enemy pressure.');
 });
-test('all eight dictionaries have identical nonempty keys, interpolation slots, and HTML bindings',()=>{
+test('all fourteen dictionaries have identical nonempty keys, interpolation slots, and HTML bindings',()=>{
   const dictionaries=require('./translations.js'),keys=Object.keys(dictionaries['zh-CN']).sort();
-  assert.deepEqual(Object.keys(dictionaries).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+  assert.deepEqual(Object.keys(dictionaries).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const slots=s=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for(const [lang,dict] of Object.entries(dictionaries)){
     assert.deepEqual(Object.keys(dict).sort(),keys,lang);

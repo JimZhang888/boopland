@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Kalah",
       "description": "Semeie num tabuleiro de papel, combine capturas e turnos extras e desafie três níveis do computador em três rodadas."
+    },
+    "vi": {
+      "title": "Cờ Kalah",
+      "description": "Chain quay lại và bắt được. Đánh bại Master, giải quyết một trò chơi cuối mỗi ngày hoặc chơi sáu vòng với bạn bè."
+    },
+    "tr": {
+      "title": "Kalah oyunu",
+      "description": "Chain döner ve yakalar. Master'a karşı mücadele edin, günlük bir son oyunu çözün veya bir arkadaşınızla altı tur oynayın."
+    },
+    "id": {
+      "title": "Congklak Kalah",
+      "description": "Rantai berputar dan menangkap. Bertarung dengan Master, selesaikan endgame sehari-hari atau mainkan enam putaran dengan teman."
+    },
+    "zh-TW": {
+      "title": "播種棋",
+      "description": "逐顆播種，連走捕獲。挑戰棋師和每日殘局，或與朋友同屏賽六局。"
+    },
+    "ru": {
+      "title": "Калах",
+      "description": "Цепочка поворачивается и захватывает. Сражайтесь с мастером, решайте ежедневные концовки или играйте в шесть раундов с другом."
+    },
+    "it": {
+      "title": "Gioco del Kalah",
+      "description": "Catena gira e cattura. Affronta il Maestro, risolvi un endgame giornaliero o gioca sei round con un amico."
     }
   },
   "cover": "./games/mancala/cover-art-v2.webp"

@@ -131,9 +131,9 @@ test('legacy v1 progress survives allowlisted restore across every nested save o
   assert.equal(Object.prototype.tainted,undefined);
   assert.equal(E.serialize(completed),originalRaw);
 });
-test('eight complete dictionaries have matching placeholders and translated text', () => {
-  assert.equal(Object.keys(locales).length,8); const keys=Object.keys(locales.en);
-  for(const [lang,dict] of Object.entries(locales)){assert.deepEqual(Object.keys(dict),keys);for(const key of keys){assert.ok(dict[key].trim());assert.deepEqual((dict[key].match(/\{\w+\}/g)||[]).sort(),(locales.en[key].match(/\{\w+\}/g)||[]).sort());if(!['zh-CN','ja'].includes(lang))assert.equal(/[\u4e00-\u9fff]/.test(dict[key]),false);}}
+test('fourteen complete dictionaries have matching placeholders and translated text', () => {
+  assert.equal(Object.keys(locales).length,14); const keys=Object.keys(locales.en);
+  for(const [lang,dict] of Object.entries(locales)){assert.deepEqual(Object.keys(dict),keys);for(const key of keys){assert.ok(dict[key].trim());assert.deepEqual((dict[key].match(/\{\w+\}/g)||[]).sort(),(locales.en[key].match(/\{\w+\}/g)||[]).sort());if(!['zh-CN','zh-TW','ja'].includes(lang))assert.equal(/[\u4e00-\u9fff]/.test(dict[key]),false);}}
 });
 test('workshop spending is bounded, upgrades persist, and active shifts cannot buy', () => {
   const s=E.create(8);E.start(s);assert.equal(E.buy(s,'rack'),false);

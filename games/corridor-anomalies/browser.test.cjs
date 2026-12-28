@@ -160,7 +160,7 @@ test('real Chrome: layouts, rendering, complete UI playthrough and safe recovery
       await context.close();
     });
     await t.test('all eight UI languages localize titles, dialogue, actions and return links',async()=>{
-      for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+      for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
         const {context,page}=await open(320,568,lang);
         const title=await page.evaluate(l=>CorridorLocales[l].title,lang);assert.equal(await page.title(),title+' · Boopland');
         assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.ok(!(await page.locator('body').innerText()).includes('corridor.'));
@@ -178,7 +178,7 @@ test('real Chrome: layouts, rendering, complete UI playthrough and safe recovery
     });
     await t.test('original SVG cover renders and catalog metadata contains seven localized entries',async()=>{
       const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));
-      assert.equal(catalog.category,'解谜');assert.equal(Object.keys(catalog.locales).length,7);assert.equal(catalog.path,'./games/corridor-anomalies/index.html');
+      assert.equal(catalog.category,'解谜');assert.equal(Object.keys(catalog.locales).length,13);assert.equal(catalog.path,'./games/corridor-anomalies/index.html');
       const context=await browser.newContext({viewport:{width:660,height:400}}),page=await context.newPage();
       await page.goto(pathToFileURL(path.join(__dirname,'cover.svg')).href);
       assert.equal(await page.locator('svg').first().getAttribute('viewBox'),'0 0 660 400');

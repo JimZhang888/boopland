@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Pinball de papel",
       "description": "Acerte os três sinos estelares e acenda LUNA para marcar o dobro de pontos por quinze segundos."
+    },
+    "vi": {
+      "title": "Pinball trên giấy",
+      "description": "Lật ba thiên thạch, biến dạng qua cổng thủy triều và bắn LUNA để có điểm đôi."
+    },
+    "tr": {
+      "title": "Kâğıt langırtı",
+      "description": "Üç meteoru çevir, gelgit kapılarının içinden geç ve çift puan için LUNA'yı yak."
+    },
+    "id": {
+      "title": "Pinball Kertas",
+      "description": "Flip tiga meteor, warp melalui gerbang pasang dan cahaya LUNA untuk poin ganda."
+    },
+    "zh-TW": {
+      "title": "紙上彈珠檯",
+      "description": "撥動鉛筆擋板，接住三顆流星，穿越潮汐之門，點亮 LUNA 賺雙倍分。"
+    },
+    "ru": {
+      "title": "Бумажный пинбол",
+      "description": "Перевернуть три метеора, кривизна через приливные ворота и свет LUNA для двойных очков."
+    },
+    "it": {
+      "title": "Flipper di carta",
+      "description": "Capovolgi tre meteore, attraversa i cancelli di marea e illumina LUNA per ottenere punti doppi."
     }
   }
 }

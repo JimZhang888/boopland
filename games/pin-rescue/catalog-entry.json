@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Resgate com pinos",
       "description": "Puxe os pinos, esfrie a lava e leve o panda-vermelho para casa com uma estrela."
+    },
+    "vi": {
+      "title": "Rút chốt cứu hộ",
+      "description": "Kéo các cái gai, làm lạnh dung nham và đưa con gấu trúc đỏ về nhà với một ngôi sao."
+    },
+    "tr": {
+      "title": "Pimi çek",
+      "description": "İğneleri çek, lavları soğut ve kırmızı pandayı yıldızla birlikte eve götür."
+    },
+    "id": {
+      "title": "Cabut Pin",
+      "description": "Tarik pin, dinginkan lava dan apungkan panda merah ke rumah dengan bintang."
+    },
+    "zh-TW": {
+      "title": "拔針救援",
+      "description": "拔出彩色插銷，放水凝住熔岩，托起小熊貓，摘顆星星再回家。"
+    },
+    "ru": {
+      "title": "Вытащи штифт",
+      "description": "Вытяните штифты, охлаждать лавы и плавать красную панду домой со звездой."
+    },
+    "it": {
+      "title": "Togli lo spillo",
+      "description": "Tira i perni, raffredda la lava e porta a casa il panda rosso con una stella."
     }
   }
 }

@@ -74,10 +74,10 @@ test('persistent record sanitization rejects damaged and unbounded values', () =
   for (const value of [null, '100', {}, [], NaN, Infinity, -1]) assert.equal(cleanBest(value), 0);
   assert.equal(cleanBest(123.9), 123); assert.equal(cleanBest(1e20), 999999);
 });
-test('all eight translations have the same keys and placeholder contracts', () => {
+test('all fourteen translations have the same keys and placeholder contracts', () => {
   let catalog;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register: (scope, value) => { assert.equal(scope, 'slacker'); catalog = value; } } });
-  assert.equal(Object.keys(catalog).length, 8);
+  assert.equal(Object.keys(catalog).length, 14);
   const keys = Object.keys(catalog.en).sort();
   for (const [language, messages] of Object.entries(catalog)) {
     assert.deepEqual(Object.keys(messages).sort(), keys, language);
@@ -90,7 +90,7 @@ test('all eight translations have the same keys and placeholder contracts', () =
   }
   const registry = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), registry);
   const cards = registry.window.GAME_LIST.filter(g => g.path.includes('office-slacker'));
-  assert.equal(cards.length, 1); assert.equal(Object.keys(cards[0].locales).length, 7);
+  assert.equal(cards.length, 1); assert.equal(Object.keys(cards[0].locales).length, 13);
   for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.resolve(__dirname, match[1].split(/[?#]/)[0])), `Missing asset: ${match[1]}`);
 });
 
@@ -158,7 +158,7 @@ test('loader count, local files, and localized upgrade metadata',()=>{
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   assert.equal(Number(html.match(/data-scripts="(\d+)"/)[1]),[...html.matchAll(/<script src="[^"]+"/g)].length-1);
   const entry=require('./upgrade-entry.json');
-  assert.equal(Object.keys(entry.locales).length,7);
+  assert.equal(Object.keys(entry.locales).length,13);
   for (const v of [entry,...Object.values(entry.locales)])assert.ok(v.description.length>10);
   const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8');
   for(const [,url] of css.matchAll(/url\(["']?([^'")]+)["']?\)/g))assert.ok(fs.existsSync(path.resolve(__dirname,url)),url);

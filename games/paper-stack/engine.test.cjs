@@ -45,9 +45,9 @@ test('a tall tower remains finite and increments once per layer',()=>{
   assert.equal(game.score,500);assert.equal(game.blocks.length,501);assert.equal(game.blocks.at(-1).y,12000);
   for(const block of game.blocks)for(const key of ['x','z','w','d','y'])assert.ok(Number.isFinite(block[key]));
 });
-test('eight complete translations, placeholders, HTML bindings, local resources and one lobby card',()=>{
+test('fourteen complete translations, placeholders, HTML bindings, local resources and one lobby card',()=>{
   let catalogue;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register(scope,messages){assert.equal(scope,'paperStack');catalogue=messages;}}});
-  assert.equal(Object.keys(catalogue).length,8);const keys=Object.keys(catalogue.en).sort();
+  assert.equal(Object.keys(catalogue).length,14);const keys=Object.keys(catalogue.en).sort();
   for(const messages of Object.values(catalogue)){
     assert.deepEqual(Object.keys(messages).sort(),keys);
     for(const key of keys){assert.ok(messages[key].trim());assert.deepEqual(messages[key].match(/\{\w+\}/g)?.sort(),catalogue.en[key].match(/\{\w+\}/g)?.sort());}
@@ -56,7 +56,7 @@ test('eight complete translations, placeholders, HTML bindings, local resources 
   for(const match of html.matchAll(/data-i18n(?:-label)?="paperStack\.([^"]+)"/g))assert.ok(catalogue.en[match[1]],match[1]);
   for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split(/[?#]/)[0])),match[1]);
   const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
-  const cards=context.window.GAME_LIST.filter(card=>card.path==='./games/paper-stack/index.html');assert.equal(cards.length,1);assert.equal(Object.keys(cards[0].locales).length,7);
+  const cards=context.window.GAME_LIST.filter(card=>card.path==='./games/paper-stack/index.html');assert.equal(cards.length,1);assert.equal(Object.keys(cards[0].locales).length,13);
   assert.ok(fs.existsSync(path.resolve(__dirname,'../..',cards[0].cover)));
 });
 
@@ -143,7 +143,7 @@ test('recorded loader total and localized lobby text agree with actual resources
   assert.equal(scripts.filter(s=>s[1].includes('analytics.js')).length,1);
   assert.equal(+html.match(/data-scripts="(\d+)"/)[1],scripts.length-2);
   const card=require('./upgrade-entry.json');
-  assert.deepEqual(Object.keys(card.locales).sort(),['en','ja','ko','fr','de','es','pt-BR'].sort());
+  assert.deepEqual(Object.keys(card.locales).sort(),['en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   for(const row of [card,...Object.values(card.locales)])assert.ok(row.description.trim());
 });
 

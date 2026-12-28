@@ -8,7 +8,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("cardRead", {
   "fr": {"slide": "Glissez pour lire, relâchez pour choisir", "same": "Identiques"},
   "de": {"slide": "Zum Lesen streichen, zum Wählen loslassen", "same": "Gleich"},
   "es": {"slide": "Desliza para ver y suelta para elegir", "same": "Iguales"},
-  "pt-BR": {"slide": "Deslize para ver e solte para selecionar", "same": "Iguais"}
+  "pt-BR": {"slide": "Deslize para ver e solte para selecionar", "same": "Iguais"},
+  "vi": {"slide": "Chuyển để kiểm tra, thả để chọn", "same": "Trùng khớp"},
+  "tr": {"slide": "Gözlemlemek için sürükle, seçmek için bırak", "same": "Eşleşir"},
+  "id": {"slide": "Slide untuk memeriksa, lepaskan untuk memilih", "same": "Sesuai"},
+  "zh-TW": {"slide": "滑過手牌放大看，鬆手選中", "same": "同牌"},
+  "ru": {"slide": "Скольжение для проверки, отпустить, чтобы выбрать", "same": "Соответствие"},
+  "it": {"slide": "Scorrere per ispezionare, rilasciare per selezionare", "same": "Corrispondenza"}
 });
   const E = window.NantongEngine, A = window.NantongArt, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('nantong.' + key, values);

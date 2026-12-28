@@ -182,7 +182,7 @@ for(const [i,definition]of [...levels,...levels.daily].entries())test(`puzzle ${
   assert.equal(E.analyze(l,E.restoreState(l,JSON.parse(JSON.stringify(state))).cells).solved,true);
 });
 test('eight full dictionaries have identical keys and interpolation variables',()=>{
-  assert.deepEqual(Object.keys(dictionaries).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
+  assert.deepEqual(Object.keys(dictionaries).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].sort());
   const keys=Object.keys(dictionaries.en).sort(),tokens=s=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for(const [language,dict]of Object.entries(dictionaries)){
     assert.deepEqual(Object.keys(dict).sort(),keys,language);

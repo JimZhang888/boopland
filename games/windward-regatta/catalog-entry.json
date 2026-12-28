@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Regata ao vento",
       "description": "Veleje entre as boias com seu barco de papel e supere sua melhor marca em doze percursos."
+    },
+    "vi": {
+      "title": "Đua thuyền buồm",
+      "description": "Đưa thuyền giấy qua cổng. Đi theo gió và đua xe tốt nhất của bạn trên 12 đường đua."
+    },
+    "tr": {
+      "title": "Yelken yarışı",
+      "description": "Kağıt bir gemi kapıdan geçir. Rüzgara doğru dön ve 12 koşuda en iyi koşunuzu yaparak yarışa katılın."
+    },
+    "id": {
+      "title": "Lomba Layar",
+      "description": "Memandu kapal kertas melalui gerbang. Tack ke angin dan balapan berjalan terbaik Anda di 12 jalur."
+    },
+    "zh-TW": {
+      "title": "借風帆船賽",
+      "description": "駕駛紙帆船，借風帶換舷過標。在十二場巡迴賽中追上自己的最佳航跡。"
+    },
+    "ru": {
+      "title": "Парусная регата",
+      "description": "Руководство бумажной лодки через ворота. Наклониться на ветер и гонки ваш лучший запуск на двенадцати курсах."
+    },
+    "it": {
+      "title": "Regata a vela",
+      "description": "Guida una barca di carta attraverso i cancelli. Spingiti contro il vento e gareggia per il tuo miglior tempo su dodici piste."
     }
   }
 }

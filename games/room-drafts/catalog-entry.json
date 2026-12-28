@@ -12,6 +12,12 @@
     "fr": { "title": "Le Manoir mobile", "description": "Bâtissez un manoir pièce par pièce parmi trois plans orientables. Gérez clés et pas, puis restaurez trois ailes grâce aux indices dispersés." },
     "de": { "title": "Wandelndes Herrenhaus", "description": "Baue Raum für Raum mit drei drehbaren Entwürfen. Verwalte Schlüssel und Schritte und restauriere drei Flügel mit verteilten Hinweisen." },
     "es": { "title": "La mansión móvil", "description": "Construye una mansión sala por sala eligiendo entre tres planos giratorios. Administra llaves y pasos y restaura tres alas con pistas dispersas." },
-    "pt-BR": { "title": "Mansão das portas", "description": "Construa uma mansão sala por sala entre três plantas giratórias. Gerencie chaves e passos e restaure três alas com pistas espalhadas pelos quartos." }
+    "pt-BR": { "title": "Mansão das portas", "description": "Construa uma mansão sala por sala entre três plantas giratórias. Gerencie chaves e passos e restaure três alas com pistas espalhadas pelos quartos." },
+    "vi": {"title":"Dinh thự cửa trượt","description":"Xây dựng một lâu đài một phòng một lúc từ ba kế hoạch quay. Quản lý chìa khóa và bậc thang, và khôi phục ba cánh với manh mối tìm thấy trong các phòng."},
+    "tr": {"title":"Kayar kapılı konak","description":"Üç dönen plandan bir anda bir odadan bir saray inşa et. Anahtarları ve adımları yönetin ve odalarda bulunan ipuçları ile üç kanadı yeniden oluşturun."},
+    "id": {"title":"Wisma Pintu Geser","description":"Bangun sebuah rumah satu kamar per satu dari tiga rencana berputar. Mengurus kunci dan langkah, dan memulihkan tiga sayap dengan petunjuk ditemukan di seluruh kamar."},
+    "zh-TW": {"title":"移門莊園","description":"從三張可旋轉草圖中逐間建造莊園，管理鑰匙與腳步，用跨房線索修復三翼的機關。"},
+    "ru": {"title":"Усадьба сдвижных дверей","description":"Постройте особняк комнату за комнатой из трех поворотных планов. Управление ключей и шагов, и восстановить три крыла с улики, найденные в комнатах."},
+    "it": {"title":"Villa dalle porte mobili","description":"Costruisci un maniero una stanza alla volta da tre piani rotanti. Gestisci chiavi e passi e ripristina tre ali con indizi trovati in tutte le stanze."}
   }
 }

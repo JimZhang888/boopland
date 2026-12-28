@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Ajuste o carrinho para seis pistas de mesa. Persiga seu fantasma e emende derrapagens para conquistar a copa."
+    },
+    "vi": {
+      "description": "Đặt xe của anh vào 6 mạch bàn. Đuổi theo ma quỷ, chạy trên đường rẽ màu cam và đua cho cúp."
+    },
+    "tr": {
+      "description": "Arabanı altı masa devresine göre ayarla. Hayaletinizi kovalar, zincirler turuncu eğrilerde sürüklenir ve kupa için yarış."
+    },
+    "id": {
+      "description": "Tuning mobilmu untuk enam sirkuit meja. Mengejar hantu, rantai drift di belok oranye dan balapan untuk piala."
+    },
+    "zh-TW": {
+      "description": "開著小車跑遍六條課桌賽道，換調校追幽靈，在橙色彎道連漂，捧走六站盃賽的獎盃。"
+    },
+    "ru": {
+      "description": "Настройте свой автомобиль для шести столовых цепей. Гонитесь за призраком, цепь дрейфует на оранжевых изгибах и гонки за кубок."
+    },
+    "it": {
+      "description": "Sintonizza la tua auto per sei circuiti da tavolo. Inseguire il tuo fantasma, catene di deriva su curve arancioni e corsa per la coppa."
     }
   }
 }

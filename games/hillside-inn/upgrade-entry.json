@@ -7,6 +7,12 @@
     "fr": { "description": "Attribuez six chambres, installez lucarnes et poêles, puis fidélisez vos clients pour payer le loyer." },
     "de": { "description": "Vergib sechs Zimmer, baue Dachfenster und Öfen ein und gewinne Stammgäste für die Wochenmiete." },
     "es": { "description": "Asigna seis cuartos, instala tragaluces y estufas y gana clientes fieles para pagar el alquiler." },
-    "pt-BR": { "description": "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel." }
+    "pt-BR": { "description": "Distribua seis quartos, instale claraboias e aquecedores e conquiste hóspedes fiéis para pagar o aluguel." },
+    "vi": {"description":"Lấp đầy sáu phòng, lắp cửa sổ và lò nướng, và thu hút khách hàng thường xuyên trước khi thuê nhà đến hạn."},
+    "tr": {"description":"Altı oda doldur, pencere ve mutfak tak ve kira ödenmeden önce düzenli müşterileri kazan."},
+    "id": {"description":"Isi enam kamar, pasang jendela langit-langit dan kompor, dan dapatkan pelanggan tetap sebelum sewa tiba."},
+    "zh-TW": {"description":"為六間客房排房，改造天窗與暖爐，留住熟客，迎接週末賬單。"},
+    "ru": {"description":"Заполните шесть комнат, установите светильники и печи и завоевайте постоянных клиентов, прежде чем придется платить аренду."},
+    "it": {"description":"Riempi sei stanze, monta lucernari e stufe e conquista i clienti abituali prima che l'affitto sia dovuto."}
   }
 }

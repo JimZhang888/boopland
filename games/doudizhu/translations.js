@@ -24,74 +24,692 @@ const messages = {
   },
   'pt-BR': {
     title:'Dou Dizhu · Boopland',name:'Dou Dizhu',description:'Uma partida tranquila com dois amigos virtuais.',edition:'CARTAS DE PAPEL · MESA PARA TRÊS',base:'Base',multiplier:'Fator',total:'Total',table:'Mesa de Dou Dizhu',opponents:'Jogadores virtuais',controls:'Controles',hand:'Sua mão',bottom:'Cartas do senhorio',note:'Cada mão, no seu tempo.',player1:'Castanha',player2:'Trigo',you:'Você',landlord:'Senhorio',farmer:'Camponês',waiting:'Indefinido',cards:'{n} cartas',start:'Sentar e distribuir',newGame:'Nova mão',help:'Como jogar',close:'Fechar',noBid:'Passar',bid1:'1 ponto',bid2:'2 pontos',bid3:'3 pontos',bidAction:'Lance: {n}',pass:'Passar',hint:'Dica',clear:'Limpar',play:'Jogar',next:'Jogar de novo',handNote:'Escolha cartas e toque em Jogar',keyboard:'H dica · Enter jogar · Esc limpar',footer:'Uma pausa, uma mão de cada vez.',ready:'Um baralho, dois amigos e um tempinho para jogar.',emptyHand:'Seu lugar está esperando.',bidTurn:'Seu lance. O maior vira senhorio.',bidThinking:'{name} está pensando no lance…',playTurn:'Sua vez. Escolha a mesma combinação, mais alta.',leadTurn:'Você começa. Jogue qualquer combinação válida.',thinking:'{name} está escolhendo cartas…',noResponse:'Nenhuma combinação maior. Você pode passar.',selected:'{n} escolhidas · {type}',invalidSelection:'{n} escolhidas · combinação inválida',selectFirst:'Escolha cartas ou tente uma dica.',invalid:'Essa combinação não é válida.',tooSmall:'Jogue a mesma combinação mais alta, ou uma bomba.',cannotPass:'Ao abrir a rodada, você precisa jogar.',notYourTurn:'Aguarde sua vez.',lastPlay:'{name} · {type}',redeal:'Todos passaram. Vamos distribuir de novo.',restartTitle:'Distribuir uma nova mão?',restartCopy:'A rodada não terminou. Uma nova mão substitui a atual e mantém o total.',cancel:'Continuar',confirm:'Distribuir',won:'Você ganhou esta rodada',lost:'Até a próxima mão',landlordWon:'O senhorio esvaziou a mão e venceu.',farmersWon:'Um camponês terminou. Os dois camponeses venceram.',spring:'Primavera · mais ×2',antiSpring:'Contraprimavera · mais ×2',settlement:'Base {base} × fator {multi}. O senhorio conta em dobro.',review:'Ver a mesa',remaining:'Cartas restantes de {name}',cardLabel:'{rank} de {suit}',spades:'espadas',hearts:'copas',clubs:'paus',diamonds:'ouros',smallJoker:'Coringa menor',bigJoker:'Coringa maior',backCard:'Carta oculta',helpGoal:'Três à mesa',helpGoalText:'Cada um recebe 17 cartas. O maior lance vira senhorio, recebe as 3 cartas extras e começa. Os dois camponeses são uma equipe: se um terminar primeiro, ambos vencem.',helpBid:'Lances e turnos',helpBidText:'Passe ou dê um lance de 1, 2 ou 3, acima do atual. Um 3 encerra os lances. Se todos passarem, distribua de novo. Supere a jogada com o mesmo tipo e quantidade, mas valor maior. Após dois passes, quem jogou por último inicia livremente.',helpTypes:'Combinações',helpTypesText:'Carta, par, trinca, trinca + carta/par; sequência de 5+ cartas, 3+ pares consecutivos, avião de 2+ trincas consecutivas com asas opcionais de cartas ou pares; quadra + duas cartas ou dois pares. Sequências e corpos de avião não incluem 2 ou coringas.',helpDetails:'Regras desta mesa',helpDetailsText:'As asas não podem repetir valores do corpo. Asas simples podem formar pares, mas não trincas ou quadras. Quadra + duas cartas permite um par. Quadra acompanhada não é bomba. Ordem: 3 < … < K < A < 2 < coringa menor < coringa maior.',helpScore:'Bombas e pontos',helpScoreText:'Quatro iguais formam bomba; os dois coringas formam foguete. Vencem combinações normais, e o foguete é o maior. Cada um dobra. Dobra de novo se os camponeses perderem sem jogar, ou se o senhorio perder tendo jogado só uma vez. Pontos ficam no dispositivo.',helpControls:'Controles',helpControlsText:'Selecione e jogue. Repita Dica para alternar sugestões. Setas movem o foco; Enter/Espaço selecionam. Enter fora de botões joga, H dá dica e Esc limpa. Ajuda e abas ocultas pausam os computadores. Recarregue para continuar.',single:'Carta',pair:'Par',triple:'Trinca',tripleSingle:'Trinca + carta',triplePair:'Trinca + par',straight:'Sequência',pairRun:'Pares seguidos',airplane:'Avião',airplaneSingle:'Avião + cartas',airplanePair:'Avião + pares',fourSingle:'Quadra + 2 cartas',fourPair:'Quadra + 2 pares',bomb:'Bomba',rocket:'Foguete'
+  },
+  "vi": {
+    "title": "Đấu địa chủ · Boopland",
+    "name": "Đấu địa chủ",
+    "description": "Một trò chơi yên tĩnh của Dou Dizhu với hai người bạn máy tính.",
+    "edition": "TÁC PHÁP GIÁO · Ba người ngồi trên bàn",
+    "base": "Cơ bản",
+    "multiplier": "Bán số",
+    "total": "Tổng",
+    "table": "Bàn Dou Dizhu",
+    "opponents": "Người chơi máy tính",
+    "controls": "Bộ điều khiển chơi",
+    "hand": "Tay anh",
+    "bottom": "Thẻ chủ nhà",
+    "note": "Cứ chậm rãi với mỗi bàn.",
+    "player1": "Đá cẩm thạch",
+    "player2": "Lạc",
+    "you": "Bạn",
+    "landlord": "Chủ nhà",
+    "farmer": "Nông dân",
+    "waiting": "Không quyết định",
+    "cards": "{n} lá",
+    "start": "Ngồi xuống và chia bài",
+    "newGame": "Đổi lại",
+    "help": "Cách chơi",
+    "close": "Đóng",
+    "noBid": "Đi",
+    "bid1": "1 điểm",
+    "bid2": "2 điểm",
+    "bid3": "3 điểm",
+    "bidAction": "Đánh giá {n}",
+    "pass": "Đi",
+    "hint": "Gợi ý",
+    "clear": "Xóa",
+    "play": "Chơi",
+    "next": "Chơi lại",
+    "handNote": "Chọn lá bài, sau đó chọn chơi",
+    "keyboard": "H · Đi vào chơi · Esc xóa",
+    "footer": "Dừng lại một chút, mỗi tay một lần.",
+    "ready": "Một bộ bài. Hai người bạn, một chút thời gian để chơi đùa.",
+    "emptyHand": "Ghế của anh đang chờ.",
+    "bidTurn": "Đặt giá của anh. Người trả giá cao nhất sẽ là chủ nhà.",
+    "bidThinking": "{name} đang xem xét một cuộc đấu giá...",
+    "playTurn": "Đến lượt anh. Chọn một kết hợp tương ứng cao hơn.",
+    "leadTurn": "Anh dẫn đầu. Chơi bất kỳ cặp hợp lệ nào.",
+    "thinking": "{name} đang chọn lá bài...",
+    "noResponse": "Không có mệnh lệnh cao hơn. Anh có thể đi.",
+    "selected": "{n} đã chọn · {type}",
+    "invalidSelection": "{n} đã chọn · không kết hợp",
+    "selectFirst": "Chọn thẻ, hoặc thử Gợi ý.",
+    "invalid": "Mẫu mã đó không hợp lệ. Chọn lại đi.",
+    "tooSmall": "Đánh một cặp cao hơn, hoặc một quả bom.",
+    "cannotPass": "Anh dẫn đầu trò này và phải chơi.",
+    "notYourTurn": "Xin hãy chờ đến lượt của anh.",
+    "lastPlay": "{name} · {type}",
+    "redeal": "Mọi người đều vượt qua. Đến lúc phải thỏa thuận mới rồi.",
+    "restartTitle": "Đổi tay?",
+    "restartCopy": "Vòng này chưa kết thúc. Một ván bài mới sẽ thay thế và giữ lại tổng số điểm của bạn.",
+    "cancel": "Tiếp tục chơi đi",
+    "confirm": "Đổi lại",
+    "won": "Anh thắng vòng này rồi",
+    "lost": "Một tay khác đang chờ đợi",
+    "landlordWon": "Người chủ nhà rút tay ra và thắng.",
+    "farmersWon": "Một nông dân đã đổ tay ra. Cả hai người nông dân đều thắng.",
+    "spring": "Nhảy · gấp đôi lại",
+    "antiSpring": "Đóng · gấp đôi lại",
+    "settlement": "Căn cứ {base} × nhân {multi}. Người chủ nhà thắng hoặc thua gấp đôi số tiền này.",
+    "review": "Xem bảng",
+    "remaining": "Lá bài còn lại của {name}",
+    "cardLabel": "{rank} của {suit}",
+    "spades": "bích",
+    "hearts": "chuồn",
+    "clubs": "chuồn",
+    "diamonds": "hoa khoanh",
+    "smallJoker": "Đặc biệt nhỏ",
+    "bigJoker": "Đại hiệp",
+    "backCard": "Lá bài ẩn dưới",
+    "helpGoal": "Ba người trên bàn",
+    "helpGoalText": "Chơi với hai máy tính. Mỗi người chơi nhận 17 lá bài. Người đặt cược cao nhất là chủ nhà, lấy 3 lá bài dưới và dẫn đầu. Hai nông dân là một đội: bất kỳ nông dân nào ra ngoài đều thắng cho cả hai.",
+    "helpBid": "Đánh giá và chuyển",
+    "helpBidText": "Đưa hoặc đặt cược 1, 2 hoặc 3 lần lượt, luôn luôn cao hơn giá hiện tại. Một giá 3 sẽ kết thúc đặt cược. Nếu ai cũng bỏ, thì chia lại. Đánh bại trò chơi trước đó với cùng loại và độ dài ở cấp độ cao hơn. Sau hai lượt đi, người chơi cuối cùng dẫn đầu một cú đánh mới.",
+    "helpTypes": "Tập hợp",
+    "helpTypesText": "Singles, pairs, triples, triple + single/pair; straights of 5+ cards, runs of 3+ pairs, và aircrafts of 2+ consecutive triples with optional single or pair wings; four + two singles or two pairs. Runs và aircraft body không bao gồm 2s và jokers.",
+    "helpDetails": "Luật bảng",
+    "helpDetailsText": "Cánh máy bay không thể dùng cấp bậc cơ thể. Cánh đơn có thể tạo thành cặp, nhưng không phải ba cánh hay bom. Bốn + hai đơn có thể dùng một cặp. Bốn với phụ kiện không phải là bom. Bậc: 3 < … < 10 < J < Q < K < A < 2 < small joker < big joker.",
+    "helpScore": "Bom và điểm số",
+    "helpScoreText": "Bốn lá bài giống nhau là một quả bom; cả hai joker tạo thành một tên lửa. Những thứ này đánh bại những kết hợp bình thường, với tên lửa cao nhất. Mỗi lần đều gấp đôi điểm số. Gấp đôi lại nếu chủ nhà thắng trước khi bất kỳ người nông dân nào chơi, hoặc nông dân thắng sau khi chỉ có một người chủ nhà chơi. Điểm số là kỷ lục địa phương.",
+    "helpControls": "Điều khiển",
+    "helpControlsText": "Chọn thẻ và bấm Play. Lặp lại các gợi ý vòng tròn. Phím mũi tên di chuyển tập trung thẻ; Enter/Space chọn một thẻ. Enter bên ngoài nút chơi, H gợi ý, Esc xóa. Tạm dừng máy tính. Đổ lại để tiếp tục vòng chơi.",
+    "single": "Đơn",
+    "pair": "Cặp",
+    "triple": "Ba",
+    "tripleSingle": "Ba + một",
+    "triplePair": "Ba + cặp",
+    "straight": "Thẳng",
+    "pairRun": "Chạy cặp",
+    "airplane": "Máy bay",
+    "airplaneSingle": "Máy bay + đơn ca",
+    "airplanePair": "Máy bay + cặp",
+    "fourSingle": "Bốn + hai đơn",
+    "fourPair": "Bốn + hai cặp",
+    "bomb": "Bom",
+    "rocket": "Tên lửa nhỏ"
+  },
+  "tr": {
+    "title": "Dou Dizhu · Boopland",
+    "name": "Dou Dizhu",
+    "description": "İki bilgisayar arkadaşıyla oynanan Dou Dizhu'nun sessiz bir oyunu.",
+    "edition": "Kağıt Kartlar · Üç kişi masada",
+    "base": "Temel",
+    "multiplier": "Çiftleyici",
+    "total": "Toplam",
+    "table": "Dou Dizhu masası",
+    "opponents": "Bilgisayar oyuncuları",
+    "controls": "Oynatma kontrolleri",
+    "hand": "Elini",
+    "bottom": "Ev sahibinin kartları",
+    "note": "Her elin için zaman ayır.",
+    "player1": "Kestane",
+    "player2": "Buğday",
+    "you": "Sen",
+    "landlord": "Ev sahibi",
+    "farmer": "Çiftçi",
+    "waiting": "Kararsız",
+    "cards": "{n} kart",
+    "start": "Otur ve pay ver",
+    "newGame": "Yeni anlaşma",
+    "help": "Nasıl oynanır",
+    "close": "Kapat",
+    "noBid": "Geçti",
+    "bid1": "1 puan",
+    "bid2": "2 puan",
+    "bid3": "3 puan",
+    "bidAction": "Teklif {n}",
+    "pass": "Geçti",
+    "hint": "İpucu",
+    "clear": "Temizle",
+    "play": "Oyna",
+    "next": "Tekrar oyna",
+    "handNote": "Kartları seç, sonra oyna seç",
+    "keyboard": "H ipucu · Oyuna gir · Esc temizle",
+    "footer": "Biraz dur, bir el bir el.",
+    "ready": "Bir defter. İki arkadaş, biraz oyun oynamak için.",
+    "emptyHand": "Oturduğun yer bekler.",
+    "bidTurn": "Teklifiniz. En yüksek teklifi veren ev sahibi olur.",
+    "bidThinking": "{name} teklifi düşünüyor...",
+    "playTurn": "Sıra sende. Daha yüksek eşleşen bir kombinasyon seç.",
+    "leadTurn": "Sen önderlik et. Herhangi bir geçerli kombinasyonu oyna.",
+    "thinking": "{name} kart seçiyor...",
+    "noResponse": "Daha yüksek kombinasyon yok. Geçebilirsin.",
+    "selected": "{n} seçildi · {type}",
+    "invalidSelection": "{n} seçildi · kombinasyon yok",
+    "selectFirst": "Kartları seç, ya da İpucu'yu dene.",
+    "invalid": "Bu kombinasyon geçerli değil. Tekrar seç.",
+    "tooSmall": "Daha yüksek bir kombinasyon ya da bomba oyna.",
+    "cannotPass": "Bu hileye sen liderlik et ve oynamalısın.",
+    "notYourTurn": "Lütfen sıran gelsin.",
+    "lastPlay": "{name} · {type}",
+    "redeal": "Herkes geçti. Yeni bir anlaşma için zaman.",
+    "restartTitle": "Yeni el mi?",
+    "restartCopy": "Bu tur bitmedi. Yeni bir paylaşım yerine geçer ve toplam puanınızı korurlar.",
+    "cancel": "Oynamaya devam et",
+    "confirm": "Yeniden paylaştır",
+    "won": "Bu turu kazandın",
+    "lost": "Bir el daha bekliyor",
+    "landlordWon": "Ev sahibi ellerini boşaltmış ve kazanmış.",
+    "farmersWon": "Bir çiftçi ellerini boşaltmış. İki çiftçi kazanır.",
+    "spring": "Yavaş · İki katına çıkar",
+    "antiSpring": "Karşı-yayla · İki katına çıkar",
+    "settlement": "Temel {base} × çarpan {multi}. Ev sahibi bu miktarın iki katı kazanır veya kaybeder.",
+    "review": "Tabloyu görüntüle",
+    "remaining": "{name}'nin geri kalan kartları",
+    "cardLabel": "{rank}'den {suit}'e",
+    "spades": "maça",
+    "hearts": "kupa",
+    "clubs": "maç",
+    "diamonds": "karo",
+    "smallJoker": "Küçük joker",
+    "bigJoker": "Büyük joker",
+    "backCard": "Gizli alt kart",
+    "helpGoal": "Masada üç kişi var",
+    "helpGoalText": "İki bilgisayara karşı oyna. Her oyuncuya 17 kart verilir. En yüksek teklifi veren ev sahibi, alttaki 3 kartı alır ve öne geçer. İki çiftçi bir takımdır: her çiftçi çıkan her ikisini de kazanır.",
+    "helpBid": "Teklif ve dönüş",
+    "helpBidText": "Her zaman mevcut teklifin üzerinde 1, 2 veya 3'e sırayla pas veya teklif ver. 3'lük bir teklif teklifi sonlandırır. Herkes geçerse, tekrar dağıt. Aynı tür ve uzunlukta daha önceki oyunu daha yüksek bir sıralama ile yen. İki pas sonrasında, son oyuncu yeni bir hamle başlatır.",
+    "helpTypes": "Kombinasyonlar",
+    "helpTypesText": "Tek, çift, üçlü, üçlü + tek/çift; 5+ kart doğruları, 3+ çiftlerin yürüyüşleri ve 2+ sıralı üçlülerin uçakları seçenekli tek veya çift kanatlarla; dört + iki tek veya iki çift. Runlar ve uçak gövdeleri 2'ler ve jokerleri dışlamaktadır.",
+    "helpDetails": "Masa kuralları",
+    "helpDetailsText": "Uçak kanatlarında vücut sıraları kullanılamaz. Tek kanatlar çiftler oluşturabilir, ancak üçlü veya bombalar oluşturamaz. Dört + iki tek bir çift kullanabilir. Dört adet bağlantı ile bomba değil. Sıralar: 3 < … < 10 Evet 2 Küçük joker büyük joker.",
+    "helpScore": "Bombalar ve skorlama",
+    "helpScoreText": "Dört tane aynı türden bir bombadır; iki joker bir roket oluşturur. Bunlar normal kombinasyonları yendi, roket en yüksek olan. Her biri puanı iki katına çıkarıyor. Eğer çiftçi oynamadan önce ev sahibi kazanırsa veya çiftçiler sadece bir ev sahibi oynadıktan sonra kazanırsa, tekrar çifte yapılır. Puanlar yerel oyun rekorudur.",
+    "helpControls": "Kontroller",
+    "helpControlsText": "Kartları seç ve Play'e basın. Tekrarlanan ipuçları öneri döngüleri. Ok tuşları kart fokusunu hareket ettirir; Enter/Space bir kart seçer. Enter dış düğmeleri oynatır, H ipuçları verir, Esc temizler. Yardım ve arka plan sekmeleri bilgisayarları durdurur. Turnuvaya devam etmek için yeniden yükle.",
+    "single": "Tek",
+    "pair": "Çift",
+    "triple": "Üçlü",
+    "tripleSingle": "Üçlü + tek",
+    "triplePair": "Üçlü + çift",
+    "straight": "Doğru",
+    "pairRun": "İkili koş",
+    "airplane": "Uçak",
+    "airplaneSingle": "Uçak + single",
+    "airplanePair": "Uçak + çiftler",
+    "fourSingle": "Dört + iki tek",
+    "fourPair": "Dört + iki çift",
+    "bomb": "Bomba",
+    "rocket": "Rocket"
+  },
+  "id": {
+    "title": "Kartu Dou Dizhu · Boopland",
+    "name": "Kartu Dou Dizhu",
+    "description": "Sebuah permainan tenang Dou Dizhu dengan dua teman komputer.",
+    "edition": "KART KERTAS · Tiga di meja",
+    "base": "Dasar",
+    "multiplier": "Magnitudo",
+    "total": "Total",
+    "table": "Tabel Dou Dizhu",
+    "opponents": "Pemain Komputer",
+    "controls": "Kontrol mainkan",
+    "hand": "Tanganmu",
+    "bottom": "Kartu tuan rumah",
+    "note": "Ambil waktumu dengan setiap tangan.",
+    "player1": "Chester Brown",
+    "player2": "Kuning",
+    "you": "Kamu",
+    "landlord": "Pemilik",
+    "farmer": "Petani",
+    "waiting": "Tidak Terputus",
+    "cards": "{n} kartu",
+    "start": "Duduk dan bagi",
+    "newGame": "Perjanjian baru",
+    "help": "Cara bermain",
+    "close": "Tutup",
+    "noBid": "Tidak jelas",
+    "bid1": "1 poin",
+    "bid2": "2 poin",
+    "bid3": "3 poin",
+    "bidAction": "{n} poin",
+    "pass": "Tidak jelas",
+    "hint": "Tips",
+    "clear": "Bersihkan",
+    "play": "Main",
+    "next": "Main lagi",
+    "handNote": "Pilih kartu, lalu pilih Play",
+    "keyboard": "H petunjuk · Masukkan permainan · Esc bersihkan",
+    "footer": "Sedikit istirahat, satu tangan per kali.",
+    "ready": "Sebuah dek kartu. Dua teman, sedikit waktu untuk bermain.",
+    "emptyHand": "Tempatmu menunggu.",
+    "bidTurn": "Tawaranmu. Penjual yang paling tinggi menjadi pemilik tanah.",
+    "bidThinking": "{name} sedang mempertimbangkan penawaran...",
+    "playTurn": "Giliranmu. Pilih kombinasi yang lebih tinggi.",
+    "leadTurn": "Kau yang memimpin. Mainkan kombinasi yang valid.",
+    "thinking": "{name} memilih kartu...",
+    "noResponse": "Tidak ada kombinasi yang lebih tinggi. Kau bisa lewat.",
+    "selected": "{n} dipilih · {type}",
+    "invalidSelection": "{n} dipilih · tidak ada kombinasi",
+    "selectFirst": "Pilih kartu, atau coba petunjuk.",
+    "invalid": "Kombinasi itu tidak valid. Pilih lagi.",
+    "tooSmall": "Mainkan kombinasi yang lebih tinggi, atau bom.",
+    "cannotPass": "Kau memimpin trik ini dan harus bermain.",
+    "notYourTurn": "Tolong tunggu giliranmu.",
+    "lastPlay": "{name} · {type}",
+    "redeal": "Semua orang lulus. Waktunya untuk kesepakatan baru.",
+    "restartTitle": "Berikan tangan baru?",
+    "restartCopy": "Putaran ini belum selesai. sebuah tawar-menawar baru menggantikan dan menyimpan skor total Anda.",
+    "cancel": "Terus main",
+    "confirm": "Berikan lagi",
+    "won": "Kau menang putaran ini",
+    "lost": "Tangan lain menunggu",
+    "landlordWon": "Pemilik rumah mengosongkan tangan mereka dan menang.",
+    "farmersWon": "Seorang petani mengosongkan tangan mereka. Kedua petani menang.",
+    "spring": "Jump · ganda lagi",
+    "antiSpring": "Counter-spring · ganda lagi",
+    "settlement": "Basis {base} × multiplier {multi}. Pemilik rumah menang atau kalah dua kali jumlah ini.",
+    "review": "Lihat tabel",
+    "remaining": "Kartu yang tersisa {name}",
+    "cardLabel": "{rank} dari {suit}",
+    "spades": "Buang sekop",
+    "hearts": "Buang hati",
+    "clubs": "Club",
+    "diamonds": "Buang wajik",
+    "smallJoker": "Joker kecil",
+    "bigJoker": "Joker besar",
+    "backCard": "Kartu bawah tersembunyi",
+    "helpGoal": "Tiga di meja",
+    "helpGoalText": "Bermain melawan dua komputer. Setiap pemain mendapatkan 17 kartu. Penjual yang paling tinggi adalah pemilik rumah, mengambil 3 kartu bawah dan memimpin. Dua petani adalah tim: salah satu petani yang keluar menang untuk keduanya.",
+    "helpBid": "Tender dan turn",
+    "helpBidText": "Pass atau tawarkan 1, 2 atau 3 secara bergantian, selalu di atas penawaran saat ini. Penawaran 3 mengakhiri penawaran. Jika semua orang lulus, ulangi. Kalahkan permainan sebelumnya dengan jenis dan panjang yang sama pada peringkat yang lebih tinggi. Setelah dua pass, pemain terakhir memimpin trik baru.",
+    "helpTypes": "Kombinasi",
+    "helpTypesText": "Singles, pairs, triples, triple + single/pair; straights of 5+ cards, runs of 3+ pairs, dan pesawat dari 2+ triples berturut-turut dengan optional single atau pair wings; empat + dua single atau dua pair. Runs dan pesawat badan tidak termasuk 2s dan joker.",
+    "helpDetails": "Aturan tabel",
+    "helpDetailsText": "Sayap pesawat tidak bisa menggunakan pangkat tubuh. Sayap tunggal dapat membentuk pasangan, tetapi tidak tripel atau bom. Empat + dua single dapat menggunakan satu pasangan. Empat dengan perlengkapan bukan bom. Rangga: 3 < … < 10 < J < Q < K < A < 2 < small joker < big joker.",
+    "helpScore": "Bom dan skor",
+    "helpScoreText": "Empat jenis adalah bom; kedua joker membentuk roket. Ini mengalahkan kombinasi normal, dengan roket tertinggi. Setiap melipatgandakan skor. Double lagi jika tuan rumah menang sebelum salah satu petani bermain, atau petani menang setelah hanya satu tuan rumah bermain. Skor adalah rekor permainan lokal.",
+    "helpControls": "Kontrol",
+    "helpControlsText": "Pilih kartu dan tekan Play. Ulangan petunjuk siklus saran. Kunci panah memindahkan fokus kartu; Enter/Space memilih kartu. Enter di luar tombol bermain, H petunjuk, Esc bersih. Bantuan dan tab latar belakang menghentikan komputer. Isi ulang untuk melanjutkan putaran Anda.",
+    "single": "Single",
+    "pair": "Sama saja",
+    "triple": "Tiga kali",
+    "tripleSingle": "Triband",
+    "triplePair": "Triband II",
+    "straight": "Tegak",
+    "pairRun": "Run Pair",
+    "airplane": "Pesawat",
+    "airplaneSingle": "Pesawat + single",
+    "airplanePair": "Pesawat + pasangan",
+    "fourSingle": "Empat + dua single",
+    "fourPair": "Empat + dua pasangan",
+    "bomb": "Bom",
+    "rocket": "Roket kecil"
+  },
+  "zh-TW": {
+    "title": "鬥地主 · Boopland",
+    "name": "鬥地主",
+    "description": "與兩位電腦牌友，來一局紙上的鬥地主。",
+    "edition": "紙上牌友 · 三人一桌",
+    "base": "底分",
+    "multiplier": "倍數",
+    "total": "總分",
+    "table": "鬥地主牌桌",
+    "opponents": "電腦牌友",
+    "controls": "出牌操作",
+    "hand": "你的手牌",
+    "bottom": "地主底牌",
+    "note": "好牌壞牌，都慢慢來。",
+    "player1": "阿慄",
+    "player2": "小麥",
+    "you": "你",
+    "landlord": "地主",
+    "farmer": "農民",
+    "waiting": "待定",
+    "cards": "{n} 張",
+    "start": "坐下，發牌",
+    "newGame": "重新發牌",
+    "help": "玩法說明",
+    "close": "關閉",
+    "noBid": "不叫",
+    "bid1": "1 分",
+    "bid2": "2 分",
+    "bid3": "3 分",
+    "bidAction": "叫 {n} 分",
+    "pass": "不出",
+    "hint": "提示",
+    "clear": "重選",
+    "play": "出牌",
+    "next": "再來一局",
+    "handNote": "點選紙牌，再點「出牌」",
+    "keyboard": "H 提示 · Enter 出牌 · Esc 重選",
+    "footer": "不趕時間，打完這一手。",
+    "ready": "和小麥、阿慄來一局吧。",
+    "emptyHand": "洗好牌，就等你入座。",
+    "bidTurn": "輪到你叫分，最高分成為地主。",
+    "bidThinking": "{name} 正在考慮叫分…",
+    "playTurn": "輪到你，選一手能接上的牌。",
+    "leadTurn": "由你領出，可出任意合法牌型。",
+    "thinking": "{name} 正在出牌…",
+    "noResponse": "沒有能接上的牌，可以選擇「不出」。",
+    "selected": "已選 {n} 張 · {type}",
+    "invalidSelection": "已選 {n} 張 · 暫不成牌",
+    "selectFirst": "先選一手牌，或試試「提示」。",
+    "invalid": "這手牌型不成立，請重新選擇。",
+    "tooSmall": "請用同牌型、更大的牌接上，或使用炸彈。",
+    "cannotPass": "新一輪由你領出，不能不出。",
+    "notYourTurn": "稍等一下，還沒輪到你。",
+    "lastPlay": "{name} · {type}",
+    "redeal": "大家都不叫，重新發一副牌吧。",
+    "restartTitle": "重新發一副牌？",
+    "restartCopy": "這局尚未結束。重新發牌會放棄當前牌局，總分保留。",
+    "cancel": "繼續本局",
+    "confirm": "重新發牌",
+    "won": "這局你贏了",
+    "lost": "這局再接再厲",
+    "landlordWon": "地主先出完，地主獲勝。",
+    "farmersWon": "農民先出完，兩位農民共同獲勝。",
+    "spring": "春天 · 再翻一倍",
+    "antiSpring": "反春天 · 再翻一倍",
+    "settlement": "底分 {base} × 倍數 {multi}，地主按雙份結算。",
+    "review": "看看牌桌",
+    "remaining": "{name} 剩餘手牌",
+    "cardLabel": "{suit}{rank}",
+    "spades": "黑桃",
+    "hearts": "紅桃",
+    "clubs": "梅花",
+    "diamonds": "方塊",
+    "smallJoker": "小王",
+    "bigJoker": "大王",
+    "backCard": "未揭開的底牌",
+    "helpGoal": "三人一桌",
+    "helpGoalText": "你與兩名電腦對戰。每人先發 17 張，最高叫分者成為地主，獲得 3 張底牌並先出。兩名農民為同一隊，任意一名先出完即共同獲勝。",
+    "helpBid": "叫分與接牌",
+    "helpBidText": "按順序不叫或叫 1、2、3 分，只能叫更高分；3 分直接確定地主。全不叫則重新發牌。接牌須牌型相同、張數相同且點數更大；連續兩人不出，上一位出牌者重新領出。",
+    "helpTypes": "可以怎樣出牌",
+    "helpTypesText": "單張、對子、三張、三帶一、三帶二；順子至少 5 張，連對至少 3 對，飛機至少 2 組連續三張，可帶等量單張或對子；四帶二單或兩對。順子、連對、飛機的主體不能含 2 或王。",
+    "helpDetails": "本桌約定",
+    "helpDetailsText": "飛機翅膀不能與主體同點數；單張翅膀可以組成對子，但不能組成三張或炸彈。四帶二單可以帶一個對子。四帶二不是炸彈。點數：3 < … < 10 < J < Q < K < A < 2 < 小王 < 大王。",
+    "helpScore": "炸彈與積分",
+    "helpScoreText": "四張同點數為炸彈，雙王為火箭，可以壓普通牌；火箭最大。每次炸彈或火箭翻倍。地主獲勝且農民均未出過牌為春天；農民獲勝且地主僅出過一次為反春天，均再翻倍。積分僅為本地遊戲記錄。",
+    "helpControls": "輕鬆操作",
+    "helpControlsText": "點選紙牌選中，再點出牌。重複點選提示可輪換建議。方向鍵移動手牌焦點，Enter/空格選牌；焦點不在按鈕時 Enter 出牌，H 提示，Esc 重選。開啟說明或切到後臺會暫停電腦操作，重新整理可繼續本局。",
+    "single": "單張",
+    "pair": "對子",
+    "triple": "三張",
+    "tripleSingle": "三帶一",
+    "triplePair": "三帶二",
+    "straight": "順子",
+    "pairRun": "連對",
+    "airplane": "飛機",
+    "airplaneSingle": "飛機帶單",
+    "airplanePair": "飛機帶對",
+    "fourSingle": "四帶二單",
+    "fourPair": "四帶兩對",
+    "bomb": "炸彈",
+    "rocket": "火箭"
+  },
+  "ru": {
+    "title": "Доудичжу · Boopland",
+    "name": "Доудичжу",
+    "description": "Тихая игра Dou Dizhu с двумя компьютерными друзьями.",
+    "edition": "Бумажные карты · Трое за столом",
+    "base": "Базовая",
+    "multiplier": "Множитель",
+    "total": "Всего",
+    "table": "Доу Дичжу",
+    "opponents": "Компьютерные игроки",
+    "controls": "Управление воспроизведением",
+    "hand": "Ваша рука",
+    "bottom": "Карточки владельца",
+    "note": "Не торопитесь с каждой рукой.",
+    "player1": "Каштан",
+    "player2": "Пшеница",
+    "you": "Вы",
+    "landlord": "Арендатор",
+    "farmer": "Фермер",
+    "waiting": "Не приняли решения",
+    "cards": "Карт — {n}",
+    "start": "Садитесь и делите",
+    "newGame": "Новый курс",
+    "help": "Как играть",
+    "close": "Закрыть",
+    "noBid": "Пасс",
+    "bid1": "1 пункт",
+    "bid2": "2 пункта",
+    "bid3": "3 пункта",
+    "bidAction": "Тендер {n}",
+    "pass": "Пасс",
+    "hint": "Совет",
+    "clear": "Очистить",
+    "play": "Играть",
+    "next": "Ещё раз",
+    "handNote": "Выберите карты, затем выберите Играть",
+    "keyboard": "Подсказка H · Вход в игру · Esc очистить",
+    "footer": "Небольшая пауза, по одной руке за раз.",
+    "ready": "Колода карт. Два друга, немного времени для игры.",
+    "emptyHand": "Ваше место ждет.",
+    "bidTurn": "Ваша ставка. Кто предлагает наивысшую цену, тот становится землевладельцем.",
+    "bidThinking": "{name} рассматривает предложение…",
+    "playTurn": "Ваша очередь. Выберите более высокую комбинацию.",
+    "leadTurn": "Ты ведешь. Играть любую действительную комбинацию.",
+    "thinking": "{name} выбирает карты…",
+    "noResponse": "Никаких комбинаций выше. Вы можете пройти.",
+    "selected": "{n} выбраны · {type}",
+    "invalidSelection": "{n} выбраны · никакой комбинации",
+    "selectFirst": "Выберите карты, или попробуйте подсказку.",
+    "invalid": "Эта комбинация не является действительной. Выберите снова.",
+    "tooSmall": "Играть более высокую комбинацию соответствия, или бомбу.",
+    "cannotPass": "Вы ведущий этот трюк и должны играть.",
+    "notYourTurn": "Пожалуйста, подождите вашу очередь.",
+    "lastPlay": "{name} · {type}",
+    "redeal": "Все прошли. Время для новой сделки.",
+    "restartTitle": "Сдать новую руку?",
+    "restartCopy": "Этот раунд не закончен. Новая разданка заменяет его и сохраняет общий счет.",
+    "cancel": "Продолжайте играть",
+    "confirm": "Сдать еще раз",
+    "won": "Вы выиграли этот раунд",
+    "lost": "Другая рука ждет",
+    "landlordWon": "Хозяин опорожнил руку и выиграл.",
+    "farmersWon": "Фермер опорожнил их руку. Оба фермера выигрывают.",
+    "spring": "Весна · двойной снова",
+    "antiSpring": "Контрпружина · двойной снова",
+    "settlement": "Базовый показатель {base} х множитель {multi}. Арендатор выигрывает или теряет в два раза больше этой суммы.",
+    "review": "Посмотреть таблицу",
+    "remaining": "Оставшиеся карты {name}",
+    "cardLabel": "{rank} из {suit}",
+    "spades": "пики",
+    "hearts": "черви",
+    "clubs": "клубы",
+    "diamonds": "алмазы",
+    "smallJoker": "Малый джокер",
+    "bigJoker": "Большой джокер",
+    "backCard": "Скрытая нижняя карта",
+    "helpGoal": "Трое за столом",
+    "helpGoalText": "Играть против двух компьютеров. Каждый игрок получает 17 карт. Тот, кто сделал наибольшую ставку, является хозяином, берёт 3 нижних карты и ведёт. Два фермера являются командой: любой фермер, выходящий, выигрывает для обоих.",
+    "helpBid": "Заявки и повороты",
+    "helpBidText": "Пасс или ставить 1, 2 или 3 по очереди, всегда выше текущей ставки. Ставка 3 заканчивает торговлю. Если все проходят, пересдавайте. Победите предыдущую игру с тем же типом и длиной на более высоком уровне. После двух проходов последний игрок ведёт новый ход.",
+    "helpTypes": "Комбинации",
+    "helpTypesText": "Одиночные, пары, тройки, тройка + одиночная/пара; стрит 5+ карт, пробег 3+ пары, и самолеты 2+ последовательных тройки с опциональным одиночных или пары крылья; четыре + два одиночных или двух пар. В гонках и самолетах не принимаются 2-ки и джокеры.",
+    "helpDetails": "Правила таблицы",
+    "helpDetailsText": "Крылья самолета не могут использовать ранги тела. Одиночные крылья могут образовывать пары, но не тройки или бомбы. Четыре + два сингла могут использовать одну пару. Четыре с принадлежностями не бомбы. Звания: 3 < … < 10 < J < Q < K < A < 2 < small joker < big joker.",
+    "helpScore": "Бомбы и оценка",
+    "helpScoreText": "Четверка - это бомба, а два джокера - ракета. Эти побеждали обычные комбинации, с ракетой наивысшей. Каждый удвояет счет. Удвоение опять, если хозяин выигрывает до того, как фермер играет, или фермеры выигрывают после только одного хозяина играет. Результаты являются местными игровыми рекордами.",
+    "helpControls": "Контроль",
+    "helpControlsText": "Выберите карты и нажмите кнопку Play. Повторные подсказки цикла предложений. Стрелки перемещают фокус карты; Enter/Space выбирает карту. Ввод вне кнопки играет, H подсказки, Esc очищает. Вкладки Справка и Фон приостанавливают работу компьютеров. Перезарядка для возобновления раунда.",
+    "single": "Одинокие",
+    "pair": "Пары",
+    "triple": "Тройной",
+    "tripleSingle": "Трехместный + одиночный",
+    "triplePair": "Тройка + пара",
+    "straight": "Прямой",
+    "pairRun": "Парный забег",
+    "airplane": "Самолёт",
+    "airplaneSingle": "Самолёт + синглы",
+    "airplanePair": "Самолет + пары",
+    "fourSingle": "Четыре + два одиночных",
+    "fourPair": "Четыре + две пары",
+    "bomb": "Бомбы",
+    "rocket": "Ракета"
+  },
+  "it": {
+    "title": "Carte Dou Dizhu · Boopland",
+    "name": "Carte Dou Dizhu",
+    "description": "Un gioco tranquillo di Dou Dizhu con due amici di computer.",
+    "edition": "CARTE DI CARTA · TRE A UN TAVOLONE",
+    "base": "Punti di base",
+    "multiplier": "Moltiplicatore",
+    "total": "Totale",
+    "table": "Dou Dizhu tavolo",
+    "opponents": "Giocatori di computer",
+    "controls": "Controlli di riproduzione",
+    "hand": "La tua mano",
+    "bottom": "Carte del locatore",
+    "note": "Prendete il vostro tempo con ogni mano.",
+    "player1": "Castagne",
+    "player2": "Frumento",
+    "you": "Tu",
+    "landlord": "Proprietario",
+    "farmer": "Agricoltore",
+    "waiting": "Indeciso",
+    "cards": "{n} carte",
+    "start": "Siediti e tratta",
+    "newGame": "Nuovo accordo",
+    "help": "Come si gioca",
+    "close": "Chiudi",
+    "noBid": "Passa",
+    "bid1": "1 punto",
+    "bid2": "2 punti",
+    "bid3": "3 punti",
+    "bidAction": "Offerta {n}",
+    "pass": "Passa",
+    "hint": "Aiuto",
+    "clear": "Cancella",
+    "play": "Gioca",
+    "next": "Rigioca",
+    "handNote": "Seleziona le carte, quindi scegli Gioca",
+    "keyboard": "H suggerimento · Entra nel gioco · Esc cancella",
+    "footer": "Una piccola pausa, una mano alla volta.",
+    "ready": "Un mazzo di carte. Due amici, un po' di tempo per giocare.",
+    "emptyHand": "Il tuo posto ti aspetta.",
+    "bidTurn": "La tua offerta. L'offerente più alto diventa padrone di casa.",
+    "bidThinking": "{name} sta valutando un'offerta…",
+    "playTurn": "E' il tuo turno. Seleziona una combinazione di corrispondenza più alta.",
+    "leadTurn": "Tu guidi. Gioca qualsiasi combinazione valida.",
+    "thinking": "{name} sta scegliendo le carte…",
+    "noResponse": "Nessuna combinazione più alta. Puoi passare.",
+    "selected": "{n} selezionati · {type}",
+    "invalidSelection": "{n} selezionati · Nessuna combinazione",
+    "selectFirst": "Seleziona le carte, o provare Hint.",
+    "invalid": "Questa combinazione non è valida. Scegli di nuovo.",
+    "tooSmall": "Gioca una combinazione di corrispondenza più alta, o una bomba.",
+    "cannotPass": "Si conduce questo trucco e deve giocare.",
+    "notYourTurn": "Aspetta il tuo turno.",
+    "lastPlay": "{name} · {type}",
+    "redeal": "Tutti hanno superato. È tempo di un nuovo accordo.",
+    "restartTitle": "Dare una nuova mano?",
+    "restartCopy": "Questo round è incompleto, una nuova mano lo sostituisce e mantiene il tuo punteggio totale.",
+    "cancel": "Continua a giocare",
+    "confirm": "Distribuzione di nuovo",
+    "won": "Hai vinto questo round",
+    "lost": "Un'altra mano aspetta",
+    "landlordWon": "Il padrone di casa ha svuotato la mano e vince.",
+    "farmersWon": "Un contadino svuotò la mano. Entrambi i contadini vincono.",
+    "spring": "Primavera · Doppio di nuovo",
+    "antiSpring": "Contromolla · Doppio di nuovo",
+    "settlement": "Base {base} × moltiplicatore {multi}. Il padrone di casa vince o perde il doppio di questa somma.",
+    "review": "Vedi la tabella",
+    "remaining": "Carte rimanenti di {name}",
+    "cardLabel": "{rank} di {suit}",
+    "spades": "Picche",
+    "hearts": "cuori",
+    "clubs": "club",
+    "diamonds": "Diamanti",
+    "smallJoker": "Piccolo joker",
+    "bigJoker": "Il grande joker",
+    "backCard": "Carta di fondo nascosta",
+    "helpGoal": "Tre al tavolo",
+    "helpGoalText": "Gioca contro due computer. Ogni giocatore riceve 17 carte. L'offerente più alto è il padrone di casa, prende le 3 carte inferiori e conduce. I due contadini sono una squadra: uno dei due contadini che esce vince per entrambi.",
+    "helpBid": "Bidding e turn",
+    "helpBidText": "Pass o offerta 1, 2 o 3 a turno, sempre al di sopra dell'offerta corrente. un'offerta di 3 termina l'offerta. Se tutti passano, ridistribuisci. Battere la partita precedente con lo stesso tipo e lunghezza ad un livello più alto. Dopo due passaggi, l'ultimo giocatore conduce una nuova presa.",
+    "helpTypes": "Combinazioni",
+    "helpTypesText": "Singole, coppie, triple, triple + singola/coppia; scale di 5+ carte, corse di 3+ coppie, e aerei di 2+ triple consecutive con opzionale singola o coppia di ali; quattro + due singoli o due coppie. Runs e corpi di aerei escludono 2s e jolly.",
+    "helpDetails": "Regole della tabella",
+    "helpDetailsText": "Le ali degli aerei non possono usare i ranghi del corpo. Le ali singole possono formare coppie, ma non triple o bombe. Quattro + due singoli possono usare una coppia. Quattro con gli allegati non è una bomba. Gradi: 3 < … < 10 < J < Q < K < A < 2 < small joker < big joker.",
+    "helpScore": "Bombe e punteggio",
+    "helpScoreText": "Quattro di un genere è una bomba; entrambi i jolly formano un razzo. Questi battono le combinazioni normali, con il razzo più alto. Ognuno raddoppia il punteggio. Raddoppia di nuovo se il padrone di casa vince prima che entrambi i contadini giocano, o i contadini vincono dopo solo un gioco padrone di casa. I punteggi sono record di gioco locali.",
+    "helpControls": "Controlli",
+    "helpControlsText": "Selezionare le carte e premere Play. Suggerimenti ripetuti del ciclo di suggerimenti. I tasti freccia spostano lo stato attivo della scheda; Invio/Spazio seleziona una scheda. Inserisci fuori i pulsanti gioca, H suggerisce, Esc cancella. Le schede Aiuto e Sfondo mettono in pausa i computer. Ricarica per riprendere il tuo round.",
+    "single": "Singolo",
+    "pair": "Coppia",
+    "triple": "Tripla",
+    "tripleSingle": "Tripla + singola",
+    "triplePair": "Tripla + coppia",
+    "straight": "Dritto",
+    "pairRun": "Coppia di corsa",
+    "airplane": "Aereo",
+    "airplaneSingle": "Aereo + singoli",
+    "airplanePair": "Aereo + coppie",
+    "fourSingle": "Quattro + due singoli",
+    "fourPair": "Quattro + due coppie",
+    "bomb": "Bomba",
+    "rocket": "Piccolo razzo"
   }
 };
-const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
-const table = `book|牌局簿|Notebook|対局帳|대국장|Carnet|Spielheft|Cuaderno|Caderno
-lessons|明牌残局|Endgames|詰め問題|끝내기|Fins de partie|Endspiele|Finales|Finais
-easy|轻松|Easy|気軽|쉬움|Facile|Leicht|Fácil|Fácil
-normal|进阶|Regular|標準|보통|Normal|Mittel|Normal|Normal
-hard|高手|Expert|上級|고수|Expert|Profi|Experto|Avançado
-level0|先走长牌，通常给队友让牌。|Long plays first. Partners usually pass.|長い役を優先し、味方には譲ります。|긴 조합을 먼저 내고 동료에게 양보해요.|Priorité aux longues séries et au partenaire.|Lange Folgen zuerst. Partner passen meist.|Prioriza series largas y cede al compañero.|Prioriza sequências longas e dá vez à dupla.
-level1|留住大牌，给队友送牌，拦截报单。|Saves high cards, feeds a partner and blocks the last single.|大札を残し、味方を助け、相手の最後の一枚を防ぎます。|높은 패를 아끼고 동료를 도우며 마지막 한 장을 막아요.|Garde les cartes fortes, aide son allié et bloque la dernière carte.|Spart hohe Karten, hilft dem Partner und blockiert die letzte Karte.|Guarda cartas altas, ayuda al aliado y bloquea la última carta.|Guarda cartas altas, ajuda a dupla e bloqueia a última carta.
-level2|再算余牌最少手数，用已出牌判断大牌是否稳拿。|Also counts plays left and checks spent ranks for safe leads.|残りの最少手数を数え、既出札から確実な手を探します。|남은 최소 횟수와 나온 카드를 보고 주도권을 노려요.|Calcule aussi le minimum de coups et surveille les cartes déjà sorties.|Zählt auch Restzüge und prüft gespielte Karten für sichere Züge.|También cuenta las jugadas restantes y busca salidas seguras según las cartas vistas.|Também calcula as jogadas restantes e busca saídas seguras pelas cartas já vistas.
-fast|快速出牌|Fast turns|早送り|빠른 진행|Jeu rapide|Schnellspiel|Turnos rápidos|Turnos rápidos
-fair|对局只看自己的牌和公开信息。明牌残局双方都看全桌，按最优应对练习。|Bots use their own hand and public information. Endgames are open, with optimal replies.|通常は自分の札と公開情報のみ。詰め問題では全員の札を公開し、最善手で応じます。|컴퓨터는 자기 패와 공개 정보만 봐요. 끝내기는 전부 공개하고 최선으로 대응해요.|Chacun voit sa main et les infos publiques. Les fins de partie se jouent à découvert, avec des réponses optimales.|Nur eigene Karten und offene Infos. Im Endspiel sind alle Hände sichtbar und die Antworten optimal.|Solo ven su mano y datos públicos. En los finales se ven todas las cartas y se responde de forma óptima.|Só veem a própria mão e dados públicos. Nos finais as mãos são abertas e as respostas são ótimas.
-cup|三盘赛|Three-round cup|三局戦|세 판 승부|Coupe en 3 manches|Drei-Runden-Cup|Copa a 3 rondas|Copa de 3 rodadas
-lastCup|上届赛果|Last cup|前回の結果|지난 결과|Coupe précédente|Letzter Cup|Copa anterior|Copa anterior
-season|每打完三盘，累计分最高者夺冠，可并列。流局或重发不计盘数。|Highest score over three completed rounds wins. Ties share the cup. Redeals do not count.|三局の合計点で優勝を決めます。同点優勝あり。配り直しは対象外です。|세 판 합계가 가장 높으면 우승해요. 공동 우승 가능, 재분배는 제외해요.|Le meilleur total sur trois manches l’emporte. Ex æquo possibles. Redistribuer ne compte pas.|Nach drei Runden gewinnt die höchste Summe, auch bei Gleichstand. Neues Geben zählt nicht.|Gana el total más alto de tres rondas. Se admiten empates. Volver a repartir no cuenta.|Vence a maior soma em três rodadas. Empates são permitidos. Redistribuir não conta.
-free|练习不计分，保留原牌局。|Practice saves your match and awards no points.|練習は得点外。元の対局は保存します。|연습은 점수 없이 원래 판을 보관해요.|Entraînement sans points, partie conservée.|Üben ohne Punkte. Deine Partie bleibt erhalten.|Práctica sin puntos. Se conserva tu partida.|Treino sem pontos. A partida fica salva.
-openGoal|明牌挑战 · 让己方先出完|Open hands · Go out first as a team|全員公開 · 自分の側が先に上がろう|모든 패 공개 · 우리 편이 먼저 끝내기|Jeu ouvert · Finissez avant l’autre camp|Offene Karten · Als Team zuerst fertig werden|Manos abiertas · Que tu bando termine primero|Mãos abertas · Seu lado deve terminar primeiro
-blocked|无法存档，进度只在本页有效。|Storage unavailable. Progress lasts until you leave.|保存できません。このページ内のみ有効です。|저장할 수 없어요. 이 페이지에서만 유지돼요.|Sauvegarde indisponible. Progression limitée à cette page.|Speichern nicht möglich. Fortschritt nur bis zum Verlassen.|Sin almacenamiento. El progreso se perderá al salir.|Sem armazenamento. O progresso será perdido ao sair.
-resume|回到比赛|Back to match|対局に戻る|대국 복귀|Revenir au jeu|Zur Partie|Volver al juego|Voltar ao jogo
-retry|重试|Retry|再挑戦|재도전|Réessayer|Erneut|Reintentar|Repetir
-nextLesson|下一题|Next|次へ|다음|Suite|Weiter|Siguiente|Próximo
-summary|结算|Result|結果|결과|Résultat|Ergebnis|Resultado|Resultado
-replay|复盘|Replay|検討|복기|Revoir|Rückblick|Revisar|Rever
-prevStep|上一步|Previous turn|前の手|이전 수|Tour précédent|Voriger Zug|Turno anterior|Turno anterior
-nextStep|下一步|Next turn|次の手|다음 수|Tour suivant|Nächster Zug|Turno siguiente|Próximo turno
-fork|接手 · {name}|Play as {name}|{name}の番から|{name} 차례부터|Jouer pour {name}|Als {name} spielen|Jugar como {name}|Jogar como {name}
-forkNote|拖动查看行动前的手牌。接手该座位后你坐下方，按原顺序续打，不计分。|Slide to see hands before a move. Take that seat at the bottom and play on in order, without points.|スライドで行動前の札を確認。選んだ席を下にして同じ順で練習できます。得点外です。|슬라이더로 행동 전 패를 봐요. 해당 자리를 아래로 옮겨 같은 순서로 연습해요. 점수는 없어요.|Faites défiler les mains avant chaque coup. Prenez la place active en bas et poursuivez dans le même ordre, sans points.|Regler zeigt Hände vor dem Zug. Übernimm unten den aktiven Platz und spiele in gleicher Reihenfolge ohne Punkte weiter.|Desliza para ver las manos antes de jugar. Toma ese asiento abajo y sigue en orden, sin puntos.|Deslize para ver as mãos antes da jogada. Assuma o lugar abaixo e siga na mesma ordem, sem pontos.
-drag|点选或滑选，再点出牌|Tap or slide, then Play|タップかスライドで選んで出す|누르거나 밀어서 선택 후 내기|Toucher ou glisser puis jouer|Tippen oder ziehen, dann spielen|Toca o desliza y juega|Toque ou arraste e jogue
-bidGuide|最少 {turns} 手 · 2 和王共 {high} 张 · 炸弹及火箭 {bombs} 组 → {bid}|{turns} plays min · 2s & jokers {high} · Bombs + rockets {bombs} → {bid}|最短{turns}手 · 2と王 {high}枚 · 爆弾とロケット {bombs}組 → {bid}|최소 {turns}회 · 2와 조커 {high}장 · 폭탄과 로켓 {bombs}개 → {bid}|Min. {turns} coups · 2 et jokers {high} · Bombes et fusées {bombs} → {bid}|Min. {turns} Züge · 2er und Joker {high} · Bomben + Raketen {bombs} → {bid}|Mín. {turns} jugadas · 2 y comodines {high} · Bombas y cohetes {bombs} → {bid}|Mín. {turns} jogadas · 2 e curingas {high} · Bombas e foguetes {bombs} → {bid}
-match|需接 {type} · {n} 张，或用更强的炸弹 / 火箭|Need {type} · {n} cards, or a stronger bomb / rocket|{type} · {n}枚か、強い爆弾・ロケット|{type} · {n}장 또는 더 강한 폭탄이나 로켓|{type} · {n} cartes ou bombe plus forte / fusée|{type} · {n} Karten oder stärkere Bombe / Rakete|{type} · {n} cartas o bomba superior / cohete|{type} · {n} cartas ou bomba maior / foguete
-higher|主牌须大于 {rank}|Main rank must beat {rank}|主役は{rank}より上|주 숫자는 {rank}보다 커야 해요|Valeur principale supérieure à {rank}|Hauptrang muss über {rank} liegen|Valor principal superior a {rank}|Valor principal acima de {rank}
-finish|一手出完，直接获胜|Go out in one play|一手で上がれます|한 번에 끝내요|Finissez en un coup|In einem Zug fertig|Termina de una vez|Termine em uma jogada
-yield|建议不出，让队友掌握牌权|Pass to leave your partner in control|パスして味方に任せよう|패스로 동료에게 기회를 줘요|Passez pour laisser la main à votre allié|Passe und überlasse dem Partner das Spiel|Pasa para ceder el control al aliado|Passe e deixe sua dupla controlar
-reserve|建议不出，留住翻倍牌|Pass to keep your doubler|パスして倍札を残そう|패스하고 두 배 패를 아껴요|Passez pour garder votre doubleur|Passe und spare den Verdoppler|Pasa para guardar el multiplicador|Passe e guarde o multiplicador
-feed|送小牌，给下家队友出完的机会|Lead low so your partner can finish|低い札で次の味方を支援|작은 패로 다음 동료를 도와요|Jouez bas pour aider votre allié à finir|Spiele klein für den Partner am Zug|Sal bajo para que termine tu aliado|Saia baixo para ajudar a dupla a terminar
-block|对方只剩一两张，别轻易交出牌权|Only one or two left across the table. Keep control.|相手は残り一、二枚。主導権を守ろう|상대가 한두 장 남았어요. 주도권을 지켜요|Il reste une ou deux cartes en face. Gardez la main.|Gegner mit ein bis zwei Karten. Behalte die Führung.|Al rival le quedan una o dos. Mantén el control.|O rival tem uma ou duas. Mantenha o controle.
-combine|连成一手，减少余牌手数|Combine cards to save turns|まとめて手数を減らそう|조합으로 횟수를 줄여요|Regroupez pour économiser des tours|Kombinieren spart Züge|Combina para ahorrar turnos|Combine para poupar turnos
-saveHigh|兼顾牌权与余牌组合|Balance control and the cards left|主導権と残りの形を考えよう|주도권과 남은 패의 조합을 살펴요|Équilibrez contrôle et cartes restantes|Beachte Führung und Restblatt|Equilibra control y cartas restantes|Equilibre controle e cartas restantes
-force|必胜路线|Winning line|勝ち筋|필승 경로|Suite gagnante|Gewinnweg|Línea ganadora|Linha vencedora
-trouble|已无必胜路线，可重试|No forced win left. Try again.|勝ち筋なし。再挑戦できます|필승 경로가 없어요. 다시 도전해요|Victoire non garantie. Réessayez.|Kein sicherer Sieg mehr. Erneut versuchen.|Ya no hay victoria segura. Reintenta.|Não há mais vitória certa. Tente de novo.
-yourLine|你的走法|Your line|あなたの手順|내 진행|Votre suite|Deine Züge|Tus jugadas|Suas jogadas
-pitfall|这样会输|A losing line|負け筋|지는 경로|Suite perdante|Verlustweg|Línea perdedora|Linha perdedora
-sample|常见组合示例|Sample plays|役の例|조합 예시|Exemples|Beispiele|Ejemplos|Exemplos
-puzzle0|守住先手|Keep the lead|先手を守る|선수 지키기|Garder la main|Vorne bleiben|Mantén el turno|Mantenha a vez
-why0|K 大过 Q 和 7。两家都得让，你再走 3。|K beats Q and 7. Both must pass, so finish with 3.|KはQと7より上。二人のパス後に3。|K는 Q와 7보다 높아요. 둘 다 패스하면 3으로 끝내요.|Le K bat Q et 7. Deux passes, puis le 3.|K schlägt Q und 7. Nach zwei Pässen folgt die 3.|K supera Q y 7. Tras dos pases, termina con 3.|K supera Q e 7. Após dois passes, termine com 3.
-puzzle1|避开单张|Avoid singles|単札を避ける|한 장 피하기|Éviter les isolées|Keine Einzelnen|Evita las sueltas|Evite avulsas
-why1|对方各剩一张，接不住对 4。拆对会被 K 截走。|Neither rival can beat a pair of 4s. Split it and K wins.|二人とも一枚。4のペアなら通り、崩すとKが勝ちます。|둘 다 한 장뿐이라 44를 못 받아요. 나누면 K가 이겨요.|Personne ne bat la paire de 4. Séparez-la et le K gagne.|Niemand schlägt die 44. Trennst du sie, gewinnt K.|Nadie supera el par de 4. Si lo separas gana K.|Ninguém cobre o par de 4. Separando, o K vence.
-puzzle2|递给同伴|Set up a friend|味方に渡す|동료 돕기|Aider son allié|Vorlage geben|Ayuda al aliado|Ajude a dupla
-why2|右边队友先接。送 3 让 Q 直接走，出 A 会把机会送给地主的 2。|Your partner acts next. Lead 3 for their Q. An A lets the landlord finish with 2.|次は味方。3ならQで上がれます。Aだと地主が2で上がります。|다음은 동료예요. 3이면 Q로 끝내지만 A면 지주가 2로 끝내요.|Votre allié suit. Le 3 lui offre la victoire avec Q. Sur A le propriétaire finit avec 2.|Dein Partner folgt. Auf 3 gewinnt Q, auf A gewinnt der Grundherr mit 2.|Sigue tu aliado. Con 3 gana su Q. Con A gana el 2 del terrateniente.|Sua dupla joga a seguir. Com 3 vence a Q. Com A vence o 2 do senhorio.
-puzzle3|替队友拦牌|Cover a friend|味方を守る|동료 지키기|Couvrir son allié|Partner schützen|Cubre al aliado|Proteja a dupla
-why3|地主下家只剩 8。不能让过队友的 5，也不能垫 7，用 A 抢回牌权。|The next player holds just 8. Passing on 5 or playing 7 loses. Take control with A.|次の地主は8一枚。5をパスしても7でも負け。Aで取ります。|다음 지주는 8 한 장이에요. 5에 패스하거나 7을 내면 져요. A를 내요.|Le suivant a seulement 8. Passer sur 5 ou jouer 7 perd. Prenez avec A.|Der Nächste hat nur die 8. Auf 5 passen oder 7 spielen verliert. Nimm A.|Solo le queda 8 al siguiente. Pasar sobre 5 o jugar 7 pierde. Toma con A.|O próximo só tem 8. Passar no 5 ou jogar 7 perde. Use A.
-puzzle4|顺子留尾|One left over|一枚残す|한 장 남기기|Une en réserve|Eine übrig|Una de sobra|Uma de sobra
-why4|从 3 连到 8，跳过一张 7。五张顺子会留下两张散牌。|Run from 3 through 8, skipping one 7. A five-card run leaves two loose cards.|3から8まで、7は一枚だけ。五連番だと二枚ばらばらです。|3부터 8까지 7은 하나만 써요. 다섯 장만 내면 두 장이 흩어져요.|Suite de 3 à 8 avec un seul 7. Cinq cartes laisseraient deux isolées.|3 bis 8 mit nur einer 7. Eine Fünferstraße lässt zwei Einzelkarten.|Del 3 al 8 con un solo 7. Una escalera de cinco deja dos sueltas.|De 3 a 8 com só um 7. Sequência de cinco deixa duas avulsas.
-puzzle5|带谁走|Pick a kicker|添える一枚|붙일 패|Que joindre|Die Beikarte|Elige extra|Escolha a extra
-why5|三个 3 带 4 或 5 都行。只出三张，余下两张不能一起出。|Attach 4 or 5 to the three 3s. A bare triple leaves two different singles.|3三枚に4か5を添えます。三枚だけでは単札二枚が残ります。|333에 4나 5를 붙여요. 트리플만 내면 다른 두 장이 남아요.|Ajoutez 4 ou 5 au brelan de 3. Seul, il laisse deux cartes différentes.|Lege 4 oder 5 zu 333. Sonst bleiben zwei verschiedene Karten.|Añade 4 o 5 al trío de 3. Solo el trío deja dos sueltas.|Junte 4 ou 5 à trinca de 3. Só a trinca deixa duas avulsas.
-puzzle6|双王合力|Both jokers|二枚の王|조커 두 장|Deux jokers|Beide Joker|Dos comodines|Dois curingas
-why6|四个 2 是最大的普通炸弹，只有双王一起出才能压住。|Four 2s are the highest bomb. Only both jokers together beat it.|2四枚は最大の爆弾。両ジョーカーだけが勝てます。|2222는 가장 큰 폭탄이에요. 조커 둘을 같이 내야 해요.|Quatre 2 forment la plus forte bombe. Seuls les deux jokers ensemble la battent.|Vier Zweien sind die höchste Bombe. Nur beide Joker zusammen schlagen sie.|Cuatro doses son la bomba más alta. Solo ambos comodines juntos la superan.|Quatro 2 são a maior bomba. Só os dois curingas juntos vencem.
-puzzle7|四张的去处|Use all four|四枚の使い方|네 장 활용|Carré utile|Vier nutzen|Usa las cuatro|Use a quadra
-why7|四个 3 带两张，留下最后一张。单打炸弹会剩下对 4 和 5，对 A 能接。|Attach two cards to 3333 to leave one. A bomb alone leaves 44 and 5 exposed to AA.|3333に二枚添えて一枚残します。爆弾だけだと44と5が残り、AAが待ちます。|3333에 두 장을 붙여 한 장을 남겨요. 폭탄만 내면 44와 5가 AA에 막혀요.|Ajoutez deux cartes à 3333. La bombe seule laisse 44 et 5 face à AA.|Gib 3333 zwei Karten mit. Die Bombe allein lässt 44 und 5 gegen AA.|Añade dos cartas a 3333. La bomba sola deja 44 y 5 frente a AA.|Junte duas cartas a 3333. Só a bomba deixa 44 e 5 contra AA.
-puzzle8|连对接力|Pairs in a row|ペアの連続|연속 페어|Paires en série|Paarfolge|Pares seguidos|Pares seguidos
-why8|用 44、55、66 接三连对，主体同样三组，最高点 6 大过 5。|Use 44 55 66. Both runs have three pairs and 6 beats 5.|44・55・66。同じ三組で6が5を超えます。|44 55 66으로 받아요. 세 쌍으로 같고 6이 5보다 높아요.|44 55 66. Trois paires de chaque côté et 6 bat 5.|44 55 66. Je drei Paare, die 6 schlägt die 5.|44 55 66. Tres pares en ambas y 6 supera 5.|44 55 66. Três pares dos dois lados e 6 supera 5.
-puzzle9|飞机双翼|Double wings|ペアの翼|페어 날개|Ailes doubles|Doppelflügel|Alas dobles|Asas duplas
-why9|666、777 带对 8 和对 9。只比机身，翅膀比 J、Q 小也能接。|Play 666 777 with 88 99. Only the body counts, so weaker wings beat JJ QQ here.|666・777に88・99。胴体だけ比べるので翼はJJ・QQより弱くても大丈夫。|666 777에 88 99를 붙여요. 몸통만 비교하니 날개는 JJ QQ보다 작아도 돼요.|666 777 avec 88 99. Seul le corps compte, les ailes peuvent être plus faibles que JJ QQ.|666 777 mit 88 99. Nur der Körper zählt, die Flügel dürfen kleiner als JJ QQ sein.|666 777 con 88 99. Solo cuenta el cuerpo, las alas pueden ser menores que JJ QQ.|666 777 com 88 99. Só o corpo conta, as asas podem ser menores que JJ QQ.
-puzzle10|忍一手|Wait a turn|一手待つ|한 번 참기|Temporiser|Abwarten|Espera un turno|Espere a vez
-why10|先不出，让队友用 5 逼出地主的 8。再用 9 管住，送 3 给同伴。|Pass. Your partner’s 5 draws out 8. Take it with 9 and lead 3 for your partner.|パスして味方の5で8を誘い、9で取り、3を味方へ。|패스해 동료의 5로 8을 끌어내고 9로 잡아 3을 건네요.|Passez. Le 5 allié attire le 8. Prenez avec 9 et offrez le 3.|Passe. Die 5 des Partners lockt die 8. Nimm mit 9 und gib die 3 weiter.|Pasa. El 5 aliado atrae al 8. Toma con 9 y cede el 3.|Passe. O 5 da dupla atrai o 8. Cubra com 9 e ofereça o 3.
-puzzle11|两次收回|Take back twice|二度取り返す|두 번 되찾기|Deux reprises|Zweimal zurück|Recupera dos veces|Retome duas vezes
-why11|用 2 收回牌权，先放 3 或 4，留 8 压住对方的 6 或 7，再走最后一张。|Take with 2, lead 3 or 4 and keep 8 to beat 6 or 7. Then go out.|2で取り、3か4を出します。8を6や7に残して最後の一枚へ。|2로 잡고 3이나 4를 내요. 8로 6이나 7을 잡고 끝내요.|Prenez avec 2, jouez 3 ou 4 et gardez 8 pour battre 6 ou 7. Puis finissez.|Nimm mit 2, spiele 3 oder 4 und spare 8 für 6 oder 7. Dann ausspielen.|Toma con 2, sal con 3 o 4 y guarda 8 para el 6 o 7. Luego termina.|Cubra com 2, saia com 3 ou 4 e guarde 8 para 6 ou 7. Depois termine.`;
+const languages = ['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
+const table = `book|牌局簿|Notebook|対局帳|대국장|Carnet|Spielheft|Cuaderno|Caderno|Sổ tay|Defter|Catatan|牌局簿|Блокнот|Taccuino
+lessons|明牌残局|Endgames|詰め問題|끝내기|Fins de partie|Endspiele|Finales|Finais|Endgame|Sonuç|Sisanya|明牌殘局|Эндшпилы|Resto del mondo
+easy|轻松|Easy|気軽|쉬움|Facile|Leicht|Fácil|Fácil|Dễ|Kolay|Mudah|輕鬆|Легко|Facile
+normal|进阶|Regular|標準|보통|Normal|Mittel|Normal|Normal|Thường|Orta|Sedang|進階|Средний|Medio
+hard|高手|Expert|上級|고수|Expert|Profi|Experto|Avançado|Chuyên gia|Uzman|Pakar|高手|Эксперт|Esperto
+level0|先走长牌，通常给队友让牌。|Long plays first. Partners usually pass.|長い役を優先し、味方には譲ります。|긴 조합을 먼저 내고 동료에게 양보해요.|Priorité aux longues séries et au partenaire.|Lange Folgen zuerst. Partner passen meist.|Prioriza series largas y cede al compañero.|Prioriza sequências longas e dá vez à dupla.|Long chơi trước. Cộng sự thường bỏ qua.|Long ilk oynar. Ortakların genelde geçtiği olur.|Long bermain pertama. Pasangan biasanya melewati.|先走長牌，通常給隊友讓牌。|Лонг играет первым. Партнеры обычно проходят.|Gioca prima. I partner di solito passano.
+level1|留住大牌，给队友送牌，拦截报单。|Saves high cards, feeds a partner and blocks the last single.|大札を残し、味方を助け、相手の最後の一枚を防ぎます。|높은 패를 아끼고 동료를 도우며 마지막 한 장을 막아요.|Garde les cartes fortes, aide son allié et bloque la dernière carte.|Spart hohe Karten, hilft dem Partner und blockiert die letzte Karte.|Guarda cartas altas, ayuda al aliado y bloquea la última carta.|Guarda cartas altas, ajuda a dupla e bloqueia a última carta.|Giữ lại lá bài cao, cho một đồng đội ăn và chặn một lá bài cuối cùng.|Yüksek kartları saklar, bir arkadaşını besleyip son tekliyi engeller.|Menyelamatkan kartu tinggi, memberi makan rekan dan menghalangi single terakhir.|留住大牌，給隊友送牌，攔截報單。|Сохраняет высокие карты, кормит партнера и блокирует последний сингл.|Salva le carte alte, alimenta un partner e blocca l'ultimo singolo.
+level2|再算余牌最少手数，用已出牌判断大牌是否稳拿。|Also counts plays left and checks spent ranks for safe leads.|残りの最少手数を数え、既出札から確実な手を探します。|남은 최소 횟수와 나온 카드를 보고 주도권을 노려요.|Calcule aussi le minimum de coups et surveille les cartes déjà sorties.|Zählt auch Restzüge und prüft gespielte Karten für sichere Züge.|También cuenta las jugadas restantes y busca salidas seguras según las cartas vistas.|Também calcula as jogadas restantes e busca saídas seguras pelas cartas já vistas.|Cũng tính số lần chơi còn lại và kiểm tra các vị trí dành cho các đường dẫn an toàn.|Ayrıca geri kalan oyunları sayıyor ve güvenli önderlik için harcanmış sıraları kontrol ediyor.|Juga menghitung permainan yang tersisa dan memeriksa peringkat yang dihabiskan untuk arahan yang aman.|再算餘牌最少手數，用已出牌判斷大牌是否穩拿。|Также считает оставшиеся игры и проверяет потраченные ранги для безопасных лид.|Conta anche le partite rimaste e controlla i ranghi spesi per le guide sicure.
+fast|快速出牌|Fast turns|早送り|빠른 진행|Jeu rapide|Schnellspiel|Turnos rápidos|Turnos rápidos|Đi nhanh lên|Hızlı döner|Berputar cepat|快速出牌|Быстрые повороты|Turni veloci
+fair|对局只看自己的牌和公开信息。明牌残局双方都看全桌，按最优应对练习。|Bots use their own hand and public information. Endgames are open, with optimal replies.|通常は自分の札と公開情報のみ。詰め問題では全員の札を公開し、最善手で応じます。|컴퓨터는 자기 패와 공개 정보만 봐요. 끝내기는 전부 공개하고 최선으로 대응해요.|Chacun voit sa main et les infos publiques. Les fins de partie se jouent à découvert, avec des réponses optimales.|Nur eigene Karten und offene Infos. Im Endspiel sind alle Hände sichtbar und die Antworten optimal.|Solo ven su mano y datos públicos. En los finales se ven todas las cartas y se responde de forma óptima.|Só veem a própria mão e dados públicos. Nos finais as mãos são abertas e as respostas são ótimas.|Bots sử dụng tay của họ và thông tin công cộng. Endgames là mở, với những câu trả lời tối ưu.|Botlar kendi ellerini ve kamusal bilgiyi kullanırlar. Son oyunlar açıktır, optimal cevaplarla.|Bot menggunakan tangan mereka sendiri dan informasi publik. Endgames terbuka, dengan jawaban optimal.|對局只看自己的牌和公開資訊。明牌殘局雙方都看全桌，按最優應對練習。|Боты используют собственную руку и публичную информацию. Концовки открыты, с оптимальными ответами.|I bot usano la propria mano e le informazioni pubbliche. Gli endgame sono aperti, con risposte ottimali.
+cup|三盘赛|Three-round cup|三局戦|세 판 승부|Coupe en 3 manches|Drei-Runden-Cup|Copa a 3 rondas|Copa de 3 rodadas|Cốc ba vòng|Üçlü kupa|Tiga-round cup|三盤賽|Тройной кубок|Coppa a tre giri
+lastCup|上届赛果|Last cup|前回の結果|지난 결과|Coupe précédente|Letzter Cup|Copa anterior|Copa anterior|Cốc cuối cùng|Son bardak|Cangkir terakhir|上屆賽果|Последний кубок|L'ultima tazza
+season|每打完三盘，累计分最高者夺冠，可并列。流局或重发不计盘数。|Highest score over three completed rounds wins. Ties share the cup. Redeals do not count.|三局の合計点で優勝を決めます。同点優勝あり。配り直しは対象外です。|세 판 합계가 가장 높으면 우승해요. 공동 우승 가능, 재분배는 제외해요.|Le meilleur total sur trois manches l’emporte. Ex æquo possibles. Redistribuer ne compte pas.|Nach drei Runden gewinnt die höchste Summe, auch bei Gleichstand. Neues Geben zählt nicht.|Gana el total más alto de tres rondas. Se admiten empates. Volver a repartir no cuenta.|Vence a maior soma em três rodadas. Empates são permitidos. Redistribuir não conta.|Điểm số cao nhất trong 3 vòng đấu đã hoàn thành sẽ thắng. Cặp đôi chia cốc. Đổi tay không tính.|Üç turdan sonra en yüksek puanı alan kazanır. Bağlar kabı paylaşır. Yeniden anlaşmalar sayılmaz.|Skor tertinggi di atas tiga putaran selesai menang. Ties berbagi cangkir. Re-deal tidak dihitung.|每打完三盤，累計分最高者奪冠，可並列。流局或重發不計盤數。|Выигрывает команда, набравшая наибольшее количество очков за три раунда. Ливы делят кубок. Переделки не учитываются.|Il punteggio più alto su tre round completati vince. I legami condividono la coppa. Le rivendite non contano.
+free|练习不计分，保留原牌局。|Practice saves your match and awards no points.|練習は得点外。元の対局は保存します。|연습은 점수 없이 원래 판을 보관해요.|Entraînement sans points, partie conservée.|Üben ohne Punkte. Deine Partie bleibt erhalten.|Práctica sin puntos. Se conserva tu partida.|Treino sem pontos. A partida fica salva.|Luyện tập sẽ giúp bạn thắng trận và không được điểm.|Pratik maçınızı kurtarıyor ve puan vermez.|Latihan menyelamatkan pertandinganmu dan tidak memberikan poin.|練習不計分，保留原牌局。|Практика сохраняет ваш матч и не дает очков.|La pratica salva la partita e non assegna punti.
+openGoal|明牌挑战 · 让己方先出完|Open hands · Go out first as a team|全員公開 · 自分の側が先に上がろう|모든 패 공개 · 우리 편이 먼저 끝내기|Jeu ouvert · Finissez avant l’autre camp|Offene Karten · Als Team zuerst fertig werden|Manos abiertas · Que tu bando termine primero|Mãos abertas · Seu lado deve terminar primeiro|Mở tay ra · Đội đi trước đi|Açık eller · İlk olarak takım olarak çıkalım|Buka tanganmu · Keluar dulu sebagai tim|明牌挑戰 · 讓己方先出完|Открытые руки · Выйти первым как команда|Le mani aperte · Esci per primo come squadra
+blocked|无法存档，进度只在本页有效。|Storage unavailable. Progress lasts until you leave.|保存できません。このページ内のみ有効です。|저장할 수 없어요. 이 페이지에서만 유지돼요.|Sauvegarde indisponible. Progression limitée à cette page.|Speichern nicht möglich. Fortschritt nur bis zum Verlassen.|Sin almacenamiento. El progreso se perderá al salir.|Sem armazenamento. O progresso será perdido ao sair.|Không thể lưu. Tiến bộ kéo dài cho đến khi anh rời đi.|Kayıt yapılamıyor. İlerleme, sen ayrılana kadar devam eder.|Tidak dapat menyimpan. Progres berlangsung sampai kau pergi.|無法存檔，進度只在本頁有效。|Не удалось сохранить. Прогресс продолжается до тех пор, пока вы не уйдете.|Salvataggio non disponibile. Il progresso dura fino a quando non te ne vai.
+resume|回到比赛|Back to match|対局に戻る|대국 복귀|Revenir au jeu|Zur Partie|Volver al juego|Voltar ao jogo|Quay lại trận đấu|Maça dön|Kembali ke pertandingan|回到比賽|Вернуться к матчу|Torna alla partita
+retry|重试|Retry|再挑戦|재도전|Réessayer|Erneut|Reintentar|Repetir|Thử lại|Tekrar dene|Coba lagi|重試|Ещё раз|Riprova
+nextLesson|下一题|Next|次へ|다음|Suite|Weiter|Siguiente|Próximo|Tiếp|İleri|Lanjut|下一題|Далее|Avanti
+summary|结算|Result|結果|결과|Résultat|Ergebnis|Resultado|Resultado|Kết quả|Sonuç|Hasil|結算|Итог|Risultato
+replay|复盘|Replay|検討|복기|Revoir|Rückblick|Revisar|Rever|Xem lại|İzle|Putar|覆盤|Повтор|Rivedi
+prevStep|上一步|Previous turn|前の手|이전 수|Tour précédent|Voriger Zug|Turno anterior|Turno anterior|Lượt trước|Önceki tur|Turn sebelumnya|上一步|Предыдущий ход|Il turno precedente
+nextStep|下一步|Next turn|次の手|다음 수|Tour suivant|Nächster Zug|Turno siguiente|Próximo turno|Lượt tiếp theo|Bir sonraki tur|Turn berikutnya|下一步|Следующий ход|Il prossimo turno
+fork|接手 · {name}|Play as {name}|{name}の番から|{name} 차례부터|Jouer pour {name}|Als {name} spielen|Jugar como {name}|Jogar como {name}|Chơi như {name}|{name} olarak oyna|Mainkan sebagai {name}|接手 · {name}|Играть как {name}|Gioca come {name}
+forkNote|拖动查看行动前的手牌。接手该座位后你坐下方，按原顺序续打，不计分。|Slide to see hands before a move. Take that seat at the bottom and play on in order, without points.|スライドで行動前の札を確認。選んだ席を下にして同じ順で練習できます。得点外です。|슬라이더로 행동 전 패를 봐요. 해당 자리를 아래로 옮겨 같은 순서로 연습해요. 점수는 없어요.|Faites défiler les mains avant chaque coup. Prenez la place active en bas et poursuivez dans le même ordre, sans points.|Regler zeigt Hände vor dem Zug. Übernimm unten den aktiven Platz und spiele in gleicher Reihenfolge ohne Punkte weiter.|Desliza para ver las manos antes de jugar. Toma ese asiento abajo y sigue en orden, sin puntos.|Deslize para ver as mãos antes da jogada. Assuma o lugar abaixo e siga na mesma ordem, sem pontos.|Đưa vào để xem tay trước khi di chuyển. Hãy ngồi xuống dưới và chơi theo thứ tự, không điểm nào.|Hareket öncesi elleri görmek için kaydır. Alttaki o sandalyeyi al ve sırayla oynamaya devam et, puansız.|Slide untuk melihat tangan sebelum bergerak. Ambil kursi di bawah dan mainkan secara berurutan, tanpa poin.|拖曳檢視行動前的手牌。接手該座位後你坐下方，按原順序續打，不計分。|Скользите, чтобы увидеть руки перед ходом. Занимайте место в нижней части и играйте в порядке, без очков.|Scorri per vedere le mani prima di una mossa. Prendi quel posto in basso e gioca in ordine, senza punti.
+drag|点选或滑选，再点出牌|Tap or slide, then Play|タップかスライドで選んで出す|누르거나 밀어서 선택 후 내기|Toucher ou glisser puis jouer|Tippen oder ziehen, dann spielen|Toca o desliza y juega|Toque ou arraste e jogue|Nhấn hoặc kéo, rồi chơi|Tıkla veya kaydır, sonra oynat|Tap atau slide, lalu mainkan|點選或滑選，再點出牌|Нажмите или скользите, затем Play|Toccare o scorrere, quindi Riproduci
+bidGuide|最少 {turns} 手 · 2 和王共 {high} 张 · 炸弹及火箭 {bombs} 组 → {bid}|{turns} plays min · 2s & jokers {high} · Bombs + rockets {bombs} → {bid}|最短{turns}手 · 2と王 {high}枚 · 爆弾とロケット {bombs}組 → {bid}|최소 {turns}회 · 2와 조커 {high}장 · 폭탄과 로켓 {bombs}개 → {bid}|Min. {turns} coups · 2 et jokers {high} · Bombes et fusées {bombs} → {bid}|Min. {turns} Züge · 2er und Joker {high} · Bomben + Raketen {bombs} → {bid}|Mín. {turns} jugadas · 2 y comodines {high} · Bombas y cohetes {bombs} → {bid}|Mín. {turns} jogadas · 2 e curingas {high} · Bombas e foguetes {bombs} → {bid}|{turns} lần chơi · 2 và joker {high} · Bom + tên lửa {bombs} → {bid}|{turns} oynatma dakikası · 2'ler ve jokerler {high} · Bombalar + roketler {bombs} → {bid}|{turns} memainkan min · 2 & joker {high} · Bom + roket {bombs} → {bid}|最少 {turns} 手 · 2 和王共 {high} 張 · 炸彈及火箭 {bombs} 組 → {bid}|{turns} игры мин · 2Джокеры {high} · Бомбы + ракеты {bombs} → {bid}|{turns} riproduzioni min · 2s & jolly {high} · Bombe + razzi {bombs} → {bid}
+match|需接 {type} · {n} 张，或用更强的炸弹 / 火箭|Need {type} · {n} cards, or a stronger bomb / rocket|{type} · {n}枚か、強い爆弾・ロケット|{type} · {n}장 또는 더 강한 폭탄이나 로켓|{type} · {n} cartes ou bombe plus forte / fusée|{type} · {n} Karten oder stärkere Bombe / Rakete|{type} · {n} cartas o bomba superior / cohete|{type} · {n} cartas ou bomba maior / foguete|Cần {type} · {n} lá bài, hoặc bom/ tên lửa mạnh hơn|{type}'ye ihtiyacım var · {n} kart, ya da daha güçlü bir bomba/ roket|Perlu {type} · {n} kartu, atau bom/roket yang lebih kuat|需接 {type} · {n} 張，或用更強的炸彈 / 火箭|Потребности {type} · {n} карты, или более сильная бомба / ракета|Bisogno {type} · {n} carte, o una bomba / razzo più forte
+higher|主牌须大于 {rank}|Main rank must beat {rank}|主役は{rank}より上|주 숫자는 {rank}보다 커야 해요|Valeur principale supérieure à {rank}|Hauptrang muss über {rank} liegen|Valor principal superior a {rank}|Valor principal acima de {rank}|Đội trưởng phải đánh bại {rank}|Ana sıralama {rank}'yi geçmeli|Rangking utama harus mengalahkan {rank}|主牌須大於 {rank}|Главный ранг должен победить {rank}|Il rango principale deve battere {rank}
+finish|一手出完，直接获胜|Go out in one play|一手で上がれます|한 번에 끝내요|Finissez en un coup|In einem Zug fertig|Termina de una vez|Termine em uma jogada|Đi ra ngoài một lần|Bir oyunla çık|Keluarlah dalam satu permainan|一手出完，直接獲勝|Выйти в одном игры|Uscire in un solo gioco
+yield|建议不出，让队友掌握牌权|Pass to leave your partner in control|パスして味方に任せよう|패스로 동료에게 기회를 줘요|Passez pour laisser la main à votre allié|Passe und überlasse dem Partner das Spiel|Pasa para ceder el control al aliado|Passe e deixe sua dupla controlar|Đưa bóng để để cho đồng đội của anh kiểm soát|Pas vererek ortağının kontrolünü bırak|Pass untuk meninggalkan rekan Anda dalam kendali|建議不出，讓隊友掌握牌權|Передача, чтобы оставить партнера в контроле|Passare per lasciare il vostro partner in controllo
+reserve|建议不出，留住翻倍牌|Pass to keep your doubler|パスして倍札を残そう|패스하고 두 배 패를 아껴요|Passez pour garder votre doubleur|Passe und spare den Verdoppler|Pasa para guardar el multiplicador|Passe e guarde o multiplicador|Bỏ qua để giữ đôi của anh|Pasla ikiliğini tut|Pass untuk menjaga doubler Anda|建議不出，留住翻倍牌|Пасс, чтобы сохранить свой двойник|Passa per tenere il tuo doppio
+feed|送小牌，给下家队友出完的机会|Lead low so your partner can finish|低い札で次の味方を支援|작은 패로 다음 동료를 도와요|Jouez bas pour aider votre allié à finir|Spiele klein für den Partner am Zug|Sal bajo para que termine tu aliado|Saia baixo para ajudar a dupla a terminar|Đưa xuống để đồng đội của anh có thể kết thúc|Arkadaşının bitirebileceği kadar yavaş yürü|Menunjukkan rendah sehingga rekan Anda dapat menyelesaikan|送小牌，給下家隊友出完的機會|Ведите низкий, так что ваш партнер может закончить|Guida basso in modo che il tuo partner può finire
+block|对方只剩一两张，别轻易交出牌权|Only one or two left across the table. Keep control.|相手は残り一、二枚。主導権を守ろう|상대가 한두 장 남았어요. 주도권을 지켜요|Il reste une ou deux cartes en face. Gardez la main.|Gegner mit ein bis zwei Karten. Behalte die Führung.|Al rival le quedan una o dos. Mantén el control.|O rival tem uma ou duas. Mantenha o controle.|Chỉ còn một hay hai người ở bên kia bàn. Giữ kiểm soát.|Masanın diğer tarafında sadece bir ya da iki kişi kaldı. Kontrolü elinde tut.|Hanya satu atau dua yang tersisa di meja. Pegang kendali.|對方只剩一兩張，別輕易交出牌權|На столе остались только один или два. Держись в руках.|Solo uno o due rimasero sul tavolo. Mantieni il controllo.
+combine|连成一手，减少余牌手数|Combine cards to save turns|まとめて手数を減らそう|조합으로 횟수를 줄여요|Regroupez pour économiser des tours|Kombinieren spart Züge|Combina para ahorrar turnos|Combine para poupar turnos|Gộp các lá bài lại để giữ lại|Turları korumak için kartları birleştir|Kombinasikan kartu untuk menyimpan putaran|連成一手，減少餘牌手數|Комбинировать карты, чтобы сохранить ход|Combina le carte per salvare i turni
+saveHigh|兼顾牌权与余牌组合|Balance control and the cards left|主導権と残りの形を考えよう|주도권과 남은 패의 조합을 살펴요|Équilibrez contrôle et cartes restantes|Beachte Führung und Restblatt|Equilibra control y cartas restantes|Equilibre controle e cartas restantes|Kiểm soát cân bằng và các lá bài còn lại|Denge kontrolü ve kartların geri kalanı|Balance control dan kartu yang tersisa|兼顧牌權與餘牌組合|Баланс контроля и карты остались|Controllo del saldo e delle carte rimaste
+force|必胜路线|Winning line|勝ち筋|필승 경로|Suite gagnante|Gewinnweg|Línea ganadora|Linha vencedora|Đường thắng|Kazanan çizgi|Baris menang|必勝路線|Выигрышная линия|Linea di vincita
+trouble|已无必胜路线，可重试|No forced win left. Try again.|勝ち筋なし。再挑戦できます|필승 경로가 없어요. 다시 도전해요|Victoire non garantie. Réessayez.|Kein sicherer Sieg mehr. Erneut versuchen.|Ya no hay victoria segura. Reintenta.|Não há mais vitória certa. Tente de novo.|Không còn chiến thắng nào nữa. Thử lại đi.|Zorla kazanacak bir şey kalmadı. Tekrar deneyelim.|Tak ada lagi kemenangan paksa. Coba lagi.|已無必勝路線，可重試|Не осталось никаких принудительных побед. Попробуй еще раз.|Non c'è più vittoria forzata. Riprova.
+yourLine|你的走法|Your line|あなたの手順|내 진행|Votre suite|Deine Züge|Tus jugadas|Suas jogadas|Đường của anh|Senin satırın|Barismu|你的走法|Ваша линия|La tua linea
+pitfall|这样会输|A losing line|負け筋|지는 경로|Suite perdante|Verlustweg|Línea perdedora|Linha perdedora|Một đường thua|Kaybeden bir çizgi|A loss line|這樣會輸|Проигрышная линия|Una linea perdente
+sample|常见组合示例|Sample plays|役の例|조합 예시|Exemples|Beispiele|Ejemplos|Exemplos|Đánh dấu mẫu|Örnek oyunlar|Contoh main|常見組合示例|Примеры пьес|Esempio di giochi
+puzzle0|守住先手|Keep the lead|先手を守る|선수 지키기|Garder la main|Vorne bleiben|Mantén el turno|Mantenha a vez|Giữ lấy vị trí dẫn đầu|Önde ol|Tetaplah di depan|守住先手|Держите лидирующие позиции|Mantieni il vantaggio
+why0|K 大过 Q 和 7。两家都得让，你再走 3。|K beats Q and 7. Both must pass, so finish with 3.|KはQと7より上。二人のパス後に3。|K는 Q와 7보다 높아요. 둘 다 패스하면 3으로 끝내요.|Le K bat Q et 7. Deux passes, puis le 3.|K schlägt Q und 7. Nach zwei Pässen folgt die 3.|K supera Q y 7. Tras dos pases, termina con 3.|K supera Q e 7. Após dois passes, termine com 3.|K đánh bại Q và 7. Cả hai đều phải vượt qua, nên kết thúc với 3.|K, Q ve 7'yi yener. Her ikisi de geçmeli, bu yüzden 3 ile bitirin.|K mengalahkan Q dan 7. Keduanya harus lulus, jadi selesaikan dengan 3.|K 大過 Q 和 7。兩家都得讓，你再走 3。|К побеждает К и 7. Оба должны пройти, так что закончите с 3.|K batte Q e 7. Entrambi devono passare, quindi finire con 3.
+puzzle1|避开单张|Avoid singles|単札を避ける|한 장 피하기|Éviter les isolées|Keine Einzelnen|Evita las sueltas|Evite avulsas|Đừng có đơn độc|Tek kişiden kaçının|Hindari single|避開單張|Избегайте синглов|Evitare i single
+why1|对方各剩一张，接不住对 4。拆对会被 K 截走。|Neither rival can beat a pair of 4s. Split it and K wins.|二人とも一枚。4のペアなら通り、崩すとKが勝ちます。|둘 다 한 장뿐이라 44를 못 받아요. 나누면 K가 이겨요.|Personne ne bat la paire de 4. Séparez-la et le K gagne.|Niemand schlägt die 44. Trennst du sie, gewinnt K.|Nadie supera el par de 4. Si lo separas gana K.|Ninguém cobre o par de 4. Separando, o K vence.|Không ai có thể đánh bại một cặp 4. Chia ra và K thắng.|Hiçbir rakip 4'lü çifti yenemez. Bölün ve K kazanır.|Tidak ada rival yang bisa mengalahkan sepasang 4s. Bagi dan K menang.|對方各剩一張，接不住對 4。拆對會被 K 截走。|Ни один из соперников не может победить пару 4-х. Разделите его и K выигрывает.|Nessuno dei rivali può battere una coppia di 4. Dividerlo e K vince.
+puzzle2|递给同伴|Set up a friend|味方に渡す|동료 돕기|Aider son allié|Vorlage geben|Ayuda al aliado|Ajude a dupla|Đặt một người bạn|Bir arkadaşı ayarla|Tetapkan teman|遞給同伴|Настроить друга|Invita un amico
+why2|右边队友先接。送 3 让 Q 直接走，出 A 会把机会送给地主的 2。|Your partner acts next. Lead 3 for their Q. An A lets the landlord finish with 2.|次は味方。3ならQで上がれます。Aだと地主が2で上がります。|다음은 동료예요. 3이면 Q로 끝내지만 A면 지주가 2로 끝내요.|Votre allié suit. Le 3 lui offre la victoire avec Q. Sur A le propriétaire finit avec 2.|Dein Partner folgt. Auf 3 gewinnt Q, auf A gewinnt der Grundherr mit 2.|Sigue tu aliado. Con 3 gana su Q. Con A gana el 2 del terrateniente.|Sua dupla joga a seguir. Com 3 vence a Q. Com A vence o 2 do senhorio.|Cộng sự của anh tiếp theo. Đường dẫn 3 cho Q của họ. Một A cho phép chủ nhà kết thúc với 2.|Sırada ortağın var. Q'ya 3. öncü. A, ev sahibinin 2'yle bitirebileceği anlamına gelir.|Rekanmu bertindak selanjutnya. Menunjukkan 3 untuk Q mereka. A membuat pemilik rumah selesai dengan 2.|右邊隊友先接。送 3 讓 Q 直接走，出 A 會把機會送給地主的 2。|Ваш партнер делает следующий ход. Ведущий 3 за их Q. А позволяет владельцу закончить с 2.|Il tuo partner agisce dopo. Lead 3 per il loro Q. Un A permette al padrone di casa di finire con 2.
+puzzle3|替队友拦牌|Cover a friend|味方を守る|동료 지키기|Couvrir son allié|Partner schützen|Cubre al aliado|Proteja a dupla|Bảo vệ bạn|Bir arkadaşı koru|Lindungi temanmu|替隊友攔牌|Покрыть друга|Coprire un amico
+why3|地主下家只剩 8。不能让过队友的 5，也不能垫 7，用 A 抢回牌权。|The next player holds just 8. Passing on 5 or playing 7 loses. Take control with A.|次の地主は8一枚。5をパスしても7でも負け。Aで取ります。|다음 지주는 8 한 장이에요. 5에 패스하거나 7을 내면 져요. A를 내요.|Le suivant a seulement 8. Passer sur 5 ou jouer 7 perd. Prenez avec A.|Der Nächste hat nur die 8. Auf 5 passen oder 7 spielen verliert. Nimm A.|Solo le queda 8 al siguiente. Pasar sobre 5 o jugar 7 pierde. Toma con A.|O próximo só tem 8. Passar no 5 ou jogar 7 perde. Use A.|Người chơi tiếp theo chỉ có 8. Đánh 5 hoặc 7 thì thua. Kiểm soát với A.|Bir sonraki oyuncunun sadece 8'i var. 5'i paslamak ya da 7'yi oynamak kaybeder. A ile kontrolü ele al.|Pemain berikutnya hanya memiliki 8. Mengirimkan 5 atau bermain 7 kalah. Ambil kendali dengan A.|地主下家只剩 8。不能讓過隊友的 5，也不能墊 7，用 A 搶回牌權。|Следующий игрок держит только 8. Пасс на 5 или играя 7 проигрывает. Взять контроль с A.|Il giocatore successivo ha solo 8. Passare su 5 o giocare 7 perde. Prendi il controllo con A.
+puzzle4|顺子留尾|One left over|一枚残す|한 장 남기기|Une en réserve|Eine übrig|Una de sobra|Uma de sobra|Còn một người|Bir tane daha kaldı|Satu tersisa|順子留尾|Один остался|Uno rimasto sopra
+why4|从 3 连到 8，跳过一张 7。五张顺子会留下两张散牌。|Run from 3 through 8, skipping one 7. A five-card run leaves two loose cards.|3から8まで、7は一枚だけ。五連番だと二枚ばらばらです。|3부터 8까지 7은 하나만 써요. 다섯 장만 내면 두 장이 흩어져요.|Suite de 3 à 8 avec un seul 7. Cinq cartes laisseraient deux isolées.|3 bis 8 mit nur einer 7. Eine Fünferstraße lässt zwei Einzelkarten.|Del 3 al 8 con un solo 7. Una escalera de cinco deja dos sueltas.|De 3 a 8 com só um 7. Sequência de cinco deixa duas avulsas.|Chạy từ 3 đến 8, bỏ qua 1 7. Một vòng 5 lá bài để lại 2 lá bài trống.|3'ten 8'e kadar bir 7'yi atlayarak beş kartlı bir oyunda iki kart boş kalır.|Run dari 3 sampai 8, melewatkan 7.|從 3 連到 8，跳過一張 7。五張順子會留下兩張散牌。|Продолжение от 3 до 8, пропуская одну 7. Продолжение из пяти карт оставляет две свободные карты.|Eseguire dal 3 all'8, saltando un 7. Una sequenza di cinque carte lascia due carte libere.
+puzzle5|带谁走|Pick a kicker|添える一枚|붙일 패|Que joindre|Die Beikarte|Elige extra|Escolha a extra|Chọn một lá bài|Bir kicker seç|Pilih kicker|帶誰走|Выберите кикер|Scegli un kicker
+why5|三个 3 带 4 或 5 都行。只出三张，余下两张不能一起出。|Attach 4 or 5 to the three 3s. A bare triple leaves two different singles.|3三枚に4か5を添えます。三枚だけでは単札二枚が残ります。|333에 4나 5를 붙여요. 트리플만 내면 다른 두 장이 남아요.|Ajoutez 4 ou 5 au brelan de 3. Seul, il laisse deux cartes différentes.|Lege 4 oder 5 zu 333. Sonst bleiben zwei verschiedene Karten.|Añade 4 o 5 al trío de 3. Solo el trío deja dos sueltas.|Junte 4 ou 5 à trinca de 3. Só a trinca deixa duas avulsas.|Liên kết 4 hoặc 5 Với ba người 3s. Một bộ ba trống để lại hai đơn vị khác nhau.|Bağla 4 ya da 5 Üçlüye 3S. Çıplak üçlü iki farklı tek bırakır.|Tambahkan 4 atau 5 pada tiga 3. satu triple kosong meninggalkan dua single yang berbeda.|三個 3 帶 4 或 5 都行。只出三張，餘下兩張不能一起出。|Присоедините 4 или 5 к трем 3-х. Голый тройка оставляет два разных синглов.|Attacca 4 o 5 ai tre 3. Una tripla nuda lascia due singoli diversi.
+puzzle6|双王合力|Both jokers|二枚の王|조커 두 장|Deux jokers|Beide Joker|Dos comodines|Dois curingas|Cả hai đều là Joker|İkisi de joker|Kedua joker|雙王合力|Оба джокера|Entrambi i jolly
+why6|四个 2 是最大的普通炸弹，只有双王一起出才能压住。|Four 2s are the highest bomb. Only both jokers together beat it.|2四枚は最大の爆弾。両ジョーカーだけが勝てます。|2222는 가장 큰 폭탄이에요. 조커 둘을 같이 내야 해요.|Quatre 2 forment la plus forte bombe. Seuls les deux jokers ensemble la battent.|Vier Zweien sind die höchste Bombe. Nur beide Joker zusammen schlagen sie.|Cuatro doses son la bomba más alta. Solo ambos comodines juntos la superan.|Quatro 2 são a maior bomba. Só os dois curingas juntos vencem.|Bốn con 2 là bom cao nhất. Chỉ có hai người cùng nhau mới đánh bại được nó.|Dört 2 en yüksek bombadır. Sadece iki joker birlikte onu yenebilir.|Empat 2 adalah bom tertinggi. Hanya kedua joker bersama-sama mengalahkannya.|四個 2 是最大的普通炸彈，只有雙王一起出才能壓住。|Четыре 2С являются самой высокой бомбы. Только оба джокера вместе побеждают его.|Quattro 2 sono la bomba più alta. Solo entrambi i jolly insieme lo battono.
+puzzle7|四张的去处|Use all four|四枚の使い方|네 장 활용|Carré utile|Vier nutzen|Usa las cuatro|Use a quadra|Dùng cả bốn tay|Dörtünü kullan|Gunakan semua empat|四張的去處|Используйте все четыре|Usa tutti e quattro
+why7|四个 3 带两张，留下最后一张。单打炸弹会剩下对 4 和 5，对 A 能接。|Attach two cards to 3333 to leave one. A bomb alone leaves 44 and 5 exposed to AA.|3333に二枚添えて一枚残します。爆弾だけだと44と5が残り、AAが待ちます。|3333에 두 장을 붙여 한 장을 남겨요. 폭탄만 내면 44와 5가 AA에 막혀요.|Ajoutez deux cartes à 3333. La bombe seule laisse 44 et 5 face à AA.|Gib 3333 zwei Karten mit. Die Bombe allein lässt 44 und 5 gegen AA.|Añade dos cartas a 3333. La bomba sola deja 44 y 5 frente a AA.|Junte duas cartas a 3333. Só a bomba deixa 44 e 5 contra AA.|Đặt hai lá bài vào 3333 để để lại một lá, chỉ một quả bom là để lại 44 và 5 để AA.|3333'e iki kart takıp bir tane bırak. Tek bir bomba 44 ve 5'i AA'ya maruz bırakır.|Taruh dua kartu di 3333 untuk meninggalkan satu bom saja meninggalkan 44 dan 5 terpapar AA.|四個 3 帶兩張，留下最後一張。單打炸彈會剩下對 4 和 5，對 A 能接。|Прикрепите две карты к 3333, чтобы оставить одну. Одна бомба оставляет 44 и 5 открытыми для AA.|Attacca due carte a 3333 per lasciarne una sola, una bomba da sola lascia 44 e 5 esposte ad AA.
+puzzle8|连对接力|Pairs in a row|ペアの連続|연속 페어|Paires en série|Paarfolge|Pares seguidos|Pares seguidos|Cặp trong hàng|Sıradaki çiftler|Pair dalam sebuah baris|連對接力|Пары в ряду|Coppie in fila
+why8|用 44、55、66 接三连对，主体同样三组，最高点 6 大过 5。|Use 44 55 66. Both runs have three pairs and 6 beats 5.|44・55・66。同じ三組で6が5を超えます。|44 55 66으로 받아요. 세 쌍으로 같고 6이 5보다 높아요.|44 55 66. Trois paires de chaque côté et 6 bat 5.|44 55 66. Je drei Paare, die 6 schlägt die 5.|44 55 66. Tres pares en ambas y 6 supera 5.|44 55 66. Três pares dos dois lados e 6 supera 5.|Dùng 44 55 66. Cả hai run đều có 3 cặp và 6 đánh 5.|44 55 66'yı kullan. Her iki yürüyüşte de üç çift var ve 6 5'i yener.|Gunakan 44 55 66. Kedua run memiliki tiga pasangan dan 6 beat 5.|用 44、55、66 接三連對，主體同樣三組，最高點 6 大過 5。|Используйте 44 55 66. Оба пробега имеют три пары и 6 бьет 5.|Usa il 44 55 66. Entrambe le corse hanno tre coppie e 6 batte 5.
+puzzle9|飞机双翼|Double wings|ペアの翼|페어 날개|Ailes doubles|Doppelflügel|Alas dobles|Asas duplas|Cánh đôi|İkili kanat|Sayap ganda|飛機雙翼|Двойные крылья|Doppie ali a doppia
+why9|666、777 带对 8 和对 9。只比机身，翅膀比 J、Q 小也能接。|Play 666 777 with 88 99. Only the body counts, so weaker wings beat JJ QQ here.|666・777に88・99。胴体だけ比べるので翼はJJ・QQより弱くても大丈夫。|666 777에 88 99를 붙여요. 몸통만 비교하니 날개는 JJ QQ보다 작아도 돼요.|666 777 avec 88 99. Seul le corps compte, les ailes peuvent être plus faibles que JJ QQ.|666 777 mit 88 99. Nur der Körper zählt, die Flügel dürfen kleiner als JJ QQ sein.|666 777 con 88 99. Solo cuenta el cuerpo, las alas pueden ser menores que JJ QQ.|666 777 com 88 99. Só o corpo conta, as asas podem ser menores que JJ QQ.|Chơi 666 777 với 88 99. Chỉ có thân là được tính, vì vậy cánh yếu hơn đánh bại JJ QQ ở đây.|666 777'yi 88 99 ile oyna. Sadece beden değerlidir, bu yüzden zayıf kanatlar burada JJ QQ'yu yenebilir.|Mainkan 666 777 dengan 88 99. Hanya tubuh yang dihitung, jadi sayap yang lemah mengalahkan JJ QQ di sini.|666、777 帶對 8 和對 9。只比機身，翅膀比 J、Q 小也能接。|Играть 666 777 с 88 99. Только тело считается, так что слабые крылья побеждает JJ QQ здесь.|Gioca 666 777 con 88 99. Solo il corpo conta, quindi le ali più deboli battono JJ QQ qui.
+puzzle10|忍一手|Wait a turn|一手待つ|한 번 참기|Temporiser|Abwarten|Espera un turno|Espere a vez|Đợi một chút|Bir saniye bekle|Tunggu sebentar|忍一手|Подожди минутку|Aspetta un po'
+why10|先不出，让队友用 5 逼出地主的 8。再用 9 管住，送 3 给同伴。|Pass. Your partner’s 5 draws out 8. Take it with 9 and lead 3 for your partner.|パスして味方の5で8を誘い、9で取り、3を味方へ。|패스해 동료의 5로 8을 끌어내고 9로 잡아 3을 건네요.|Passez. Le 5 allié attire le 8. Prenez avec 9 et offrez le 3.|Passe. Die 5 des Partners lockt die 8. Nimm mit 9 und gib die 3 weiter.|Pasa. El 5 aliado atrae al 8. Toma con 9 y cede el 3.|Passe. O 5 da dupla atrai o 8. Cubra com 9 e ofereça o 3.|Đi. 5 của bạn của anh rút ra 8. Hãy chấp nhận với 9 và dẫn 3 cho đồng đội của anh.|Pas. Arkadaşının 5'i 8'i çıkarıyor. 9'la al ve ortağın için 3'ü öne geçir.|Pass. Pasangan Anda 5 menarik keluar 8. Ambil dengan 9 dan 3 untuk rekanmu.|先不出，讓隊友用 5 逼出地主的 8。再用 9 管住，送 3 給同伴。|Пропусти. 5 вашего партнера вытягивает 8. Примите это с 9 и ведущих 3 для вашего партнера.|Passa. Il 5 del tuo partner tira fuori 8. Prendi con 9 e guida 3 per il tuo partner.
+puzzle11|两次收回|Take back twice|二度取り返す|두 번 되찾기|Deux reprises|Zweimal zurück|Recupera dos veces|Retome duas vezes|Lấy lại hai lần|İki kez geri al|Ambil kembali dua kali|兩次收回|Дважды отозвать|Riprendi due volte
+why11|用 2 收回牌权，先放 3 或 4，留 8 压住对方的 6 或 7，再走最后一张。|Take with 2, lead 3 or 4 and keep 8 to beat 6 or 7. Then go out.|2で取り、3か4を出します。8を6や7に残して最後の一枚へ。|2로 잡고 3이나 4를 내요. 8로 6이나 7을 잡고 끝내요.|Prenez avec 2, jouez 3 ou 4 et gardez 8 pour battre 6 ou 7. Puis finissez.|Nimm mit 2, spiele 3 oder 4 und spare 8 für 6 oder 7. Dann ausspielen.|Toma con 2, sal con 3 o 4 y guarda 8 para el 6 o 7. Luego termina.|Cubra com 2, saia com 3 ou 4 e guarde 8 para 6 ou 7. Depois termine.|Đánh với 2, dẫn 3 hay 4 và giữ 8 để đánh bại 6 hay 7. Vậy thì ra ngoài đi.|2'ye karşı al, 3 veya 4'e karşı öne geç ve 6 veya 7'yi yenmek için 8'i tut. O zaman dışarı çık.|Ambil dengan 2, memimpin 3 atau 4 dan menjaga 8 untuk mengalahkan 6 atau 7. Kalau begitu keluarlah.|用 2 收回牌權，先放 3 或 4，留 8 壓住對方的 6 或 7，再走最後一張。|Берите с 2, ведущий 3 или 4 и держать 8, чтобы победить 6 или 7. Тогда уходи.|Prendere con 2, guidare 3 o 4 e mantenere 8 per battere 6 o 7. Poi uscite.`;
 for (const row of table.split('\n')) {
   const [key,...values] = row.split('|');
   languages.forEach((lang,i) => { messages[lang][key] = values[i]; });

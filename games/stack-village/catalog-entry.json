@@ -12,6 +12,12 @@
     "fr": {"title":"La vallée des cartes","description":"Empilez habitants, ressources et installations pour nourrir le village, repousser les raids et restaurer son phare en douze jours."},
     "de": {"title":"Kartensiedlung","description":"Staple Menschen, Ressourcen und Anlagen, versorge das Dorf und erneuere in zwölf Tagen sein Leuchtfeuer."},
     "es": {"title":"Aldea de cartas","description":"Apila personas, recursos e instalaciones para alimentar la aldea, repeler ataques y restaurar su faro en doce días."},
-    "pt-BR": {"title":"Aldeia de cartas","description":"Empilhe pessoas, recursos e instalações para alimentar a aldeia, repelir ataques e restaurar o farol em doze dias."}
+    "pt-BR": {"title":"Aldeia de cartas","description":"Empilhe pessoas, recursos e instalações para alimentar a aldeia, repelir ataques e restaurar o farol em doze dias."},
+    "vi": {"title":"Làng thẻ bài","description":"Tập hợp người, tài nguyên và cơ sở để nuôi một ngôi làng, đẩy lùi các cuộc tấn công và khôi phục đèn hiệu trong 12 ngày."},
+    "tr": {"title":"Kart köyü","description":"İnsanları, kaynakları ve tesisleri bir köye beslemek, saldırıları geri püskürtmek ve 12 gün içinde ışık işaretlerini yeniden kurmak için yığ."},
+    "id": {"title":"Desa Kartu","description":"Tumpukan orang, sumber daya dan fasilitas untuk memberi makan desa, menolak serangan dan memulihkan beaconnya selama dua belas hari."},
+    "zh-TW": {"title":"卡片聚落","description":"拖疊人物、資源與設施，在十二天的河谷手記裡生產口糧、抵禦敵襲並修復信標。"},
+    "ru": {"title":"Карточная деревня","description":"Собирайте людей, ресурсы и объекты, чтобы накормить деревню, отразить нападения и восстановить маяк в течение двенадцати дней."},
+    "it": {"title":"Villaggio di carte","description":"Accumula persone, risorse e strutture per nutrire un villaggio, respingere le incursioni e ripristinare il suo faro in dodici giorni."}
   }
 }

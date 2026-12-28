@@ -74,3 +74,7 @@ footer button{flex-direction:column;gap:1px;padding:0}
 #actions svg{width:30px;height:32px;stroke:none;fill:initial}
 @media(min-width:560px) and (max-height:540px){#order{gap:4px}.order b{font-size:12px;padding:2px}.order i{margin:0}.wagon{width:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+}

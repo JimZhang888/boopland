@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Escolha agarras, apoios e equipamento para 60 trechos em três rotas. Colecione esboços e reveja suas escaladas."
+    },
+    "vi": {
+      "description": "Chọn vị trí và trang bị cho 60 đường băng trên 3 đường đi. Lấy bản vẽ và lặp lại những lần leo núi của anh."
+    },
+    "tr": {
+      "description": "Üç yol üzerinde 60 pist için tutma ve ekipman seç. Skiceler topla ve tırmanışlarını tekrarla."
+    },
+    "id": {
+      "description": "Pilih pegangan dan peralatan untuk 60 lapangan di tiga jalur. Kumpulkan sketsa dan ulangi pendakianmu."
+    },
+    "zh-TW": {
+      "description": "選手腳支點，配好行囊，沿三條峰線挑戰六十路段，收集拓片，回看自己的登頂路線。"
+    },
+    "ru": {
+      "description": "Выберите хвата и снаряжение для 60 мест на трех тропах. Собирать эскизы и воспроизвести ваши подъемы."
+    },
+    "it": {
+      "description": "Scegliete le prese e l'attrezzatura per 60 piazzole su tre sentieri. Raccogliere schizzi e rigiocare le tue salite."
     }
   }
 }

@@ -156,10 +156,10 @@ test('new saves preserve one-spare-bottle games and reject invalid saved histori
   }
 });
 
-test('eight languages cover the same keys and placeholders, including HTML bindings', () => {
+test('fourteen languages cover the same keys and placeholders, including HTML bindings', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register(scope, values) { assert.equal(scope, 'waterSort'); dictionaries = values; } } });
-  assert.equal(Object.keys(dictionaries).length, 8);
+  assert.equal(Object.keys(dictionaries).length, 14);
   const keys = Object.keys(dictionaries.en).sort();
   const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
   for (const dictionary of Object.values(dictionaries)) {
@@ -180,7 +180,7 @@ test('static entry resources, lobby registration and seven card translations are
   const entries = context.window.GAME_LIST.filter(game => game.path === './games/water-sort/index.html');
   assert.equal(entries.length, 1);
   assert.equal(entries[0].category, '益智');
-  assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(Object.keys(entries[0].locales).length, 13);
   assert.ok(fs.existsSync(path.resolve(__dirname, '../..', entries[0].cover)));
 });
 

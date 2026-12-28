@@ -11,14 +11,14 @@ const window = {};
 vm.runInNewContext(read('gamelist.js'),{window});
 const all = Array.from(window.GAME_LIST);
 const selected = all.filter(item=>item.searchAliases?.includes('噗通360'));
-const locales = ['en','ja','ko','fr','de','es','pt-BR'];
+const locales = ['en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'];
 const slugs = [
  'bubble-tea','pup-spa','rug-rescue','sugar-slices','pearl-bracelet',
  'cotton-cloud','wax-letter','slime-lab','fossil-find','glass-chime'
 ];
 const rows = read('docs/game-ratings.md').split(/\r?\n/).filter(r=>/^\| \d+ \|/.test(r)).map(r=>r.split('|').map(v=>v.trim()));
 
-test('慢慢做 · 十款可按编号、合集、解压标签和八语标题查找',()=>{
+test('慢慢做 · 十款可按编号、合集、解压标签和14 语标题查找',()=>{
  assert.equal(selected.length,10);
  assert.equal(new Set(selected.map(x=>x.path)).size,10);
  for (const [i,slug] of slugs.entries()) {

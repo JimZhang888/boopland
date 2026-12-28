@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Peixes da feira",
       "description": "Siga o peixe e levante a rede quando o aro verde se completar. Colecione doze peixes e decore o aquário."
+    },
+    "vi": {
+      "title": "Vớt cá đêm",
+      "description": "Theo con cá và nâng lên khi vòng xanh đầy. Lấy 12 con cá vàng và trang trí cho bể cá của mình."
+    },
+    "tr": {
+      "title": "Gece balık avı",
+      "description": "Balığı takip et ve yeşil halka dolduğunda kaldır. 12 altın balık topla ve akvaryumunu süsle."
+    },
+    "id": {
+      "title": "Serok Ikan Mas",
+      "description": "Ikuti ikan dan angkat ketika cincin hijau penuh. Kumpulkan 12 ikan emas dan hias tangkimu."
+    },
+    "zh-TW": {
+      "title": "夜市撈金魚",
+      "description": "順著魚遊，等綠圈蓄滿再輕輕抬網。集齊十二種金魚，佈置自己的魚缸。"
+    },
+    "ru": {
+      "title": "Рыбки на ярмарке",
+      "description": "Следуйте за рыбой и поднимайтесь, когда зеленое кольцо заполнится. Соберите двенадцать золотых рыбок и украсить ваш танк."
+    },
+    "it": {
+      "title": "Pesci rossi alla fiera",
+      "description": "Seguire il pesce e sollevare quando l'anello verde si riempie. Raccogliere dodici pesci rossi e decorare il vostro serbatoio."
     }
   }
 }

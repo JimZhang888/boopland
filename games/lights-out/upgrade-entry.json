@@ -7,6 +7,12 @@
     "fr": {"description": "Changez les étoiles en croissants de lune en un minimum de coups. 40 enseignes, cinq règles et un défi par jour."},
     "de": {"description": "Verwandle Sterne mit möglichst wenigen Zügen in Mondsicheln. 40 Schilder, fünf Schaltregeln und ein tägliches Rätsel."},
     "es": {"description": "Convierte estrellas en lunas con el mínimo de jugadas. Prueba cinco reglas en 40 letreros y un reto diario."},
-    "pt-BR": {"description": "Transforme estrelas em luas com o mínimo de jogadas. Experimente cinco regras em 40 letreiros e um desafio diário."}
+    "pt-BR": {"description": "Transforme estrelas em luas com o mínimo de jogadas. Experimente cinco regras em 40 letreiros e um desafio diário."},
+    "vi": {"description":"Đổi sao thành trăng. Kế hoạch ít chuyển động nhất trên 40 dấu hiệu, 5 quy tắc chuyển đổi và một câu đố hàng ngày."},
+    "tr": {"description":"Yıldızları hilal haline getir. 40 işaret, 5 değişim kuralı ve günlük bir puzzle üzerinde en az hareketi planlayın."},
+    "id": {"description":"Berubah bintang menjadi bulan sabit. Merencanakan gerakan yang paling sedikit di 40 tanda, lima peraturan switching dan teka-teki sehari-hari."},
+    "zh-TW": {"description":"把星燈翻成彎月。試走五種聯動燈陣，用最少步解開四十塊招牌和每日新題。"},
+    "ru": {"description":"Превратите звезды в полумесяцы. Планируйте наименьшее количество ходов по 40 знакам, пяти правилам переключения и ежедневной головоломке."},
+    "it": {"description":"Trasforma le stelle in mezzaluna. Pianifica il minor numero di mosse attraverso 40 segni, cinque regole di commutazione e un puzzle giornaliero."}
   }
 }

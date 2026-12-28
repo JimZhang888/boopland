@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "FreeCell",
       "description": "Organize as cartas com quatro células livres. Três partidas, sementes, dicas, desfazer e progresso salvo."
+    },
+    "vi": {
+      "title": "Bài ô trống",
+      "description": "Đổi lá bài với bốn ô trống. Ba lần giao dịch, thử thách, gợi ý, hủy và tiến trình lưu trữ."
+    },
+    "tr": {
+      "title": "Serbest hücre",
+      "description": "Dört boş hücre ile yüzleri yukarıya doğru olan kartları çöz. Üç anlaşma, zorluklar, ipuçları, geri alma ve kaydedilmiş ilerleme."
+    },
+    "id": {
+      "title": "Sel Bebas",
+      "description": "Ungkapkan kartu yang berbentuk terbuka dengan empat sel bebas. Tiga kesepakatan, tantangan yang ditanam, petunjuk, membatalkan dan menyimpan kemajuan."
+    },
+    "zh-TW": {
+      "title": "空當接龍",
+      "description": "借四個空當理順明牌，在三局紙上挑戰中完成接龍。支援種子、提示、復原與續玩。"
+    },
+    "ru": {
+      "title": "Свободная ячейка",
+      "description": "Развязать карты лицом вверх с четырьмя свободными клетками. Три сделки, семена вызовы, подсказки, отменить и сохраненный прогресс."
+    },
+    "it": {
+      "title": "Celle libere",
+      "description": "Districare le carte scoperte con quattro celle libere. Tre trattative, sfide, suggerimenti, annullare e salvare i progressi."
     }
   },
   "cover": "./games/freecell/cover-art-v2.webp"

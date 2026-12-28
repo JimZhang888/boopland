@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Pares de papel",
       "description": "Encontre pares livres entre camadas de papel. Três formatos de 144 peças, com dicas, desfazer e progresso salvo."
+    },
+    "vi": {
+      "title": "Ghép đôi quân bài",
+      "description": "Đặt gạch miễn phí trong 24 bảng, thử giao dịch hàng ngày và chơi lại các bước để xem những gì mở ra."
+    },
+    "tr": {
+      "title": "Eşli taşlar",
+      "description": "24 farklı düzenlemede ücretsiz taşlarla eşleşin, günlük anlaşmayı deneyin ve neyin açıldığını görmek için hareketleri tekrarlayın."
+    },
+    "id": {
+      "title": "Pasangan Ubin",
+      "description": "Match ubin gratis di 24 tata letak, coba kesepakatan harian dan replay gerakan untuk melihat apa yang dibuka."
+    },
+    "zh-TW": {
+      "title": "疊牌尋對",
+      "description": "在 24 種疊牌佈局裡找出自由對子，每天解一局，覆盤看看哪一步開啟了新牌。"
+    },
+    "ru": {
+      "title": "Пары плиток",
+      "description": "Сопоставьте бесплатные плитки в 24 макетах, попробуйте ежедневную сделку и повторите ход, чтобы увидеть, что открылось."
+    },
+    "it": {
+      "title": "Coppie di tessere",
+      "description": "Abbina piastrelle libere in 24 layout, prova l'affare giornaliero e rigioca le mosse per vedere cosa si è aperto."
     }
   },
   "cover": "./games/mahjong-solitaire/cover-art-v2.webp"

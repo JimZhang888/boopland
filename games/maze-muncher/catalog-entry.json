@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Labirinto de Feijões",
       "description": "Recolha feijões, vire o jogo contra os rabiscos e explore doze páginas de labirintos a lápis."
+    },
+    "vi": {
+      "title": "Mê cung hạt đậu",
+      "description": "Thu thập đậu, đuổi theo những kẻ thù vẽ, và khám phá mười hai trang mê cung bút chì."
+    },
+    "tr": {
+      "title": "Fasulye labirenti",
+      "description": "Fasulye topla, karalama rakiplerini kovalay ve on iki sayfalık kalem labirentlerini keşfedin."
+    },
+    "id": {
+      "title": "Labirin Kacang",
+      "description": "Kumpulkan kacang, berbalik mengejar pada rival doodle, dan menjelajahi dua belas halaman labirin pensil."
+    },
+    "zh-TW": {
+      "title": "豆豆迷宮",
+      "description": "穿過鉛筆迷宮，收集豆子、反追塗鴉，走完十二頁冒險。"
+    },
+    "ru": {
+      "title": "Бобовый лабиринт",
+      "description": "Собирайте бобы, поворачивайте погоню на соперников, и исследуйте двенадцать страниц карандашных лабиринт."
+    },
+    "it": {
+      "title": "Labirinto di fagioli",
+      "description": "Raccogli i fagioli, inseguisci i rivali e esplora dodici pagine di labirinti a matita."
     }
   },
   "cover": "./games/maze-muncher/cover-art-v2.webp"

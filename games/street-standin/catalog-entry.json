@@ -1,0 +1,66 @@
+{
+  "title": "整条街都是我演的",
+  "description": "小熊一人演遍整条街。备好帽子，借花车掩护抄近路，赶在小兔敲窗前换好装。",
+  "path": "./games/street-standin/index.html",
+  "category": "解谜",
+  "genres": [
+    "数字逻辑",
+    "剧情流"
+  ],
+  "cover": "./games/street-standin/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "One Bear, Every Role",
+      "description": "One bear plays every part. Pack a spare hat, sprint behind a flower cart and change before Bunny arrives. Rewind to catch the bloopers!"
+    },
+    "ja": {
+      "title": "この街、全部ぼくの役",
+      "description": "クマが一人で街中の役を担当。次の帽子を詰め、花車に隠れて近道。ウサギが窓をたたく前に着替えよう。NGも巻き戻して楽しめます。"
+    },
+    "ko": {
+      "title": "온 거리의 배역은 다 내 거",
+      "description": "곰 한 마리가 거리의 모든 배역을 맡아요. 모자를 미리 챙기고 꽃수레 뒤로 달려 토끼가 오기 전에 변신하세요. 실수한 순간은 돌려 볼 수 있어요!"
+    },
+    "fr": {
+      "title": "Un ours pour toute la rue",
+      "description": "Ours joue tous les rôles. Emportez un chapeau et filez derrière un char fleuri. Changez-vous avant que Lapin ne frappe et revoyez les ratés au ralenti !"
+    },
+    "de": {
+      "title": "Ein Bär spielt die ganze Straße",
+      "description": "Ein Bär spielt alle Rollen. Pack den nächsten Hut ein, nimm hinter einem Blumenwagen die Abkürzung und zieh dich um, bevor Hase anklopft. Pannen lassen sich zurückspulen!"
+    },
+    "es": {
+      "title": "Un oso para toda la calle",
+      "description": "Un oso hace todos los papeles. Lleva el siguiente sombrero y corre tras una carroza de flores. ¡Cámbiate antes de que llegue Conejo y rebobina las tomas falsas!"
+    },
+    "pt-BR": {
+      "title": "Um urso para a rua toda",
+      "description": "Urso faz todos os papéis. Leve o próximo chapéu e corra atrás do carro de flores. Troque de roupa antes que Coelho chegue e reveja os erros de gravação!"
+    },
+    "vi": {
+      "title": "Một Gấu, mọi vai",
+      "description": "Gấu đóng mọi vai trên phố. Mang sẵn mũ, chạy tắt sau xe hoa và thay đồ trước khi Thỏ gõ cửa!"
+    },
+    "tr": {
+      "title": "Bir Ayı, Bütün Roller",
+      "description": "Sokaktaki her rolü Ayı oynuyor. Şapkanı al, çiçek arabasının arkasından kestir ve Tavşan gelmeden kostümünü değiştir!"
+    },
+    "id": {
+      "title": "Satu Beruang, Semua Peran",
+      "description": "Semua peran dimainkan Beruang. Bawa topi, ambil jalan pintas di balik kereta bunga, lalu ganti kostum sebelum Kelinci tiba!"
+    },
+    "zh-TW": {
+      "title": "整條街都是我演的",
+      "description": "小熊一人分飾整條街的角色。先帶好帽子，躲在花車後面抄捷徑，趕在小兔敲窗前換好裝。"
+    },
+    "ru": {
+      "title": "Один мишка на все роли",
+      "description": "На всей улице один актёр — Мишка. Возьми запасную шляпу, срежь путь за тележкой с цветами и переоденься до прихода Зайки!"
+    },
+    "it": {
+      "title": "Un orso per tutti i ruoli",
+      "description": "Orso interpreta tutti i ruoli. Prendi il cappello, corri dietro al carro di fiori e cambiati prima che arrivi Coniglio!"
+    }
+  }
+}

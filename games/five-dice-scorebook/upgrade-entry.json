@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Guarde dados, role de novo e preencha oito linhas. Enfrente Raposa ou Coruja ou resolva finais com jogadas à vista."
+    },
+    "vi": {
+      "description": "Giữ con đĩa, lăn lại và điền tám dòng mỗi lần. Đối mặt Fox hoặc Owl, hoặc kế hoạch trước trong các câu đố mở."
+    },
+    "tr": {
+      "description": "Zarı tut, tekrar at ve sekiz satırı bir kez doldur. Fox veya Owl ile yüzleş, veya açık-roll puzzle'larda ön planda planla."
+    },
+    "id": {
+      "description": "Pegang dadu, reroll dan isi delapan baris sekali setiap. Berhadapan dengan Fox atau Owl, atau merencanakan ke depan dalam teka-teki terbuka."
+    },
+    "zh-TW": {
+      "description": "留骰、重擲，八欄各記一次。和赤狐、夜梟比一局，或看準骰序破解殘局。"
+    },
+    "ru": {
+      "description": "Держите кости, перебросьте и заполните восемь линий один раз каждая. Стойте лицом к лицу с лисой или совой или планируйте вперед в открытых головоломках."
+    },
+    "it": {
+      "description": "Tenere i dadi, rilanciare e riempire otto linee una volta ciascuna. Affronta Fox o Owl, o pianifica in anticipo nei puzzle a rotazione libera."
     }
   }
 }

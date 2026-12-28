@@ -36,6 +36,30 @@
     "pt-BR": {
       "title": "Pingue-pongue",
       "description": "Deslize para o lado para a bola fazer uma curva depois do quique. Tire o adversário do centro e mire no espaço livre."
+    },
+    "vi": {
+      "title": "Bóng bàn cong",
+      "description": "Nhấn vào bên phải để bẻ cong quả bóng sau khi nảy. Kéo đối thủ của anh ra xa, rồi đổi bên."
+    },
+    "tr": {
+      "title": "Falsolu masa tenisi",
+      "description": "Topu sıçramadan sonra bükmek için yanlara doğru kaydırın. Rakiplerinizi genişçe çekin, sonra taraf değiştirin."
+    },
+    "id": {
+      "title": "Pingpong Melengkung",
+      "description": "Seret ke samping untuk membengkokkan bola setelah tendangan. Tarik lawanmu ke depan, lalu ganti sisi."
+    },
+    "zh-TW": {
+      "title": "拐彎乒乓球",
+      "description": "橫劃加點側旋，讓球落臺後拐進空當。接住對手的快球，再來一記變線。"
+    },
+    "ru": {
+      "title": "Кручёный пинг-понг",
+      "description": "Перетащить в сторону, чтобы сгибать мяч после прыжка. Вытяните вашего соперника широко, а затем переключитесь стороны."
+    },
+    "it": {
+      "title": "Ping pong a effetto",
+      "description": "Scorrere lateralmente per piegare la palla dopo il rimbalzo. Tirare il tuo rivale ampio, poi cambiare lato."
     }
   }
 }

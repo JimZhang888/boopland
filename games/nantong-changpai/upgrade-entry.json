@@ -7,6 +7,12 @@
     "fr": { "description": "Apprenez à lire les cartes et résolvez des fins de manche. Après le tournoi, comparez les défausses du dernier jeu." },
     "de": { "description": "Lerne die Langkarten kennen, löse Endspiele und spiele ein Turnier. Vergleiche danach deine Ablagen und Gewinnchancen." },
     "es": { "description": "Aprende a leer las cartas, resuelve finales y disputa un torneo. Revisa tus descartes para encontrar más opciones de victoria." },
-    "pt-BR": { "description": "Aprenda a ler as cartas, resolva finais de rodada e dispute um torneio. Reveja os descartes e compare as saídas." }
+    "pt-BR": { "description": "Aprenda a ler as cartas, resolva finais de rodada e dispute um torneio. Reveja os descartes e compare as saídas." },
+    "vi": {"description":"Học bài, giải quyết trò chơi cuối và chơi một trận đấu với người bán hàng. Xem lại mỗi lần bỏ để tìm ra nhiều ván thắng hơn."},
+    "tr": {"description":"Kartları öğren, son oyunları çöz ve dönen değirmen maçı oyna. Daha fazla kazanan çekim bulmak için her atmayı inceleyin."},
+    "id": {"description":"Pelajari kartu, selesaikan akhir permainan dan mainkan pertandingan dealer berputar. Lihat setiap lempar untuk menemukan lebih banyak draw menang."},
+    "zh-TW": {"description":"跟美侯、二候學認長牌，解殘局，打雙將輪莊賽。逐手覆盤，看看換張牌能多聽幾張。"},
+    "ru": {"description":"Узнайте карты, решите эндшпилы и играйте в матчи с ротирующимся дилером. Проверяйте каждый сброшенный ключ, чтобы найти больше выигрышных комбинаций."},
+    "it": {"description":"Imparare le carte, risolvere gli endgame e giocare una partita con mazziere a rotazione. Rivedi ogni scarto per trovare più sorteggi vincenti."}
   }
 }

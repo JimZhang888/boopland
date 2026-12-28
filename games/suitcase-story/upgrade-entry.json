@@ -7,6 +7,12 @@
     "fr": { "description": "30 valises pour six étapes. Gardez les essentiels en haut, protégez les objets fragiles et essayez la liste du jour." },
     "de": { "description": "Packe 30 Koffer für sechs Reiseziele. Wichtiges nach oben, Zerbrechliches ans Polster. Jeden Tag eine neue Liste." },
     "es": { "description": "Prepara 30 maletas para seis destinos. Pon lo esencial arriba, protege lo frágil y prueba la lista diaria." },
-    "pt-BR": { "description": "Arrume 30 malas para seis destinos. Deixe o essencial em cima, proteja os itens frágeis e experimente a lista diária." }
+    "pt-BR": { "description": "Arrume 30 malas para seis destinos. Deixe o essencial em cima, proteja os itens frágeis e experimente a lista diária." },
+    "vi": {"description":"Dùng 30 cái hộp trong 6 trạm. Keep essentials on top and fragile items padded, then try the daily list."},
+    "tr": {"description":"Altı durakta 30 valiz paketle. En önemli şeyleri üstte, kırılgan şeyleri ise altta tut, sonra günlük listeyi dene."},
+    "id": {"description":"Paket 30 kasus di enam stasiun. Jaga barang-barang penting di atas dan barang-barang rapuh di bawah, lalu coba daftar harian."},
+    "zh-TW": {"description":"轉一轉，裝好六站旅途的 30 箱行李。常用的放上面，易碎的挨著軟墊，每天再試一張新清單。"},
+    "ru": {"description":"Упаковка 30 ящиков в шесть остановок. Держите основные вещи на вершине и хрупкие предметы пропитанные, а затем попробуйте ежедневный список."},
+    "it": {"description":"Imballa 30 scatole in sei fermate. Tenere gli elementi essenziali in cima e gli oggetti fragili imbottiti, quindi provare la lista giornaliera."}
   }
 }

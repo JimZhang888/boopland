@@ -48,6 +48,39 @@
       'Alinhe a marca de distância à altura do centro do alvo. Solte antes que ele chegue à linha vertical. Quanto mais longe, mais cedo você deve disparar.',
       'Os alvos valem 100, 200 e 350 pontos, do mais perto ao mais longe. O centro vale o dobro. Acertos seguidos dão bônus.','↑ ↓ Mirar · Espaço Atirar · Esc Pausa',
       'Na mosca','Escolha um disparo para rever','Reiniciar','Continuar','Acertou','Cedo demais','Tarde demais','Muito alto','Muito baixo','Fim da rodada','Novo recorde'
+    ],
+    "vi": [
+      "Xạ thủ thung lũng", "10 viên đạn", "Cẩm nang", "Âm thanh", "Tạm dừng", "Điểm", "Kỷ lục", "Trúng", "Kéo dọc để nhắm, thả để bắn", "Đánh dấu", "Chậm", "Rời khỏi lặp lại",
+      "Đặt dấu hiệu cho tầm bắn của mục tiêu ở trung tâm. Thả nó ra trước khi nó đến đường thẳng. Để thêm thời gian cho mục tiêu xa.", "Mục tiêu gần, trung và xa có điểm 100, 200 và 350. Bullseyes tăng điểm gấp đôi. Những cú đánh liên tiếp sẽ tăng thêm điểm.",
+      "Đánh · Bắn không gian · Esc Ngừng", "Mục tiêu", "Chọn bức ảnh để chơi lại", "Chơi lại", "Tiếp tục", "Đánh", "Quá sớm", "Quá muộn", "Quá cao", "Quá thấp",
+      "Vòng xong rồi", "Kỷ lục mới"
+    ],
+    "tr": [
+      "Vadi nişancısı", "10 atış", "Kılavuz", "Ses", "Duraklat", "Puan", "Rekor", "İsabet", "Nişan almak için dikey olarak çek, ateş etmek için bırak", "Son vuruşu tekrarla",
+      "Yavaş hareketli", "Oyun bitti", "Hedef mesafesinin işaretini merkeze doğru doğrula. Dikey çizgiye ulaşmadan bırak. Uzak hedefler için daha fazla zaman ayırın.",
+      "Yakın, orta ve uzak hedefler 100, 200 ve 350 puan alıyor. Bullseyes puanları ikiye katlıyor. Hit serisi bonus verir.", "Nişan al · Uzay Ateşi · Esc Durdur",
+      "Hedef", "Yeniden oynanacak bir çekim seç", "Baştan", "Devam et", "Vur", "Çok erken", "Çok geç", "Çok yüksek", "Çok düşük", "Tur bitti", "Yeni kayıt"
+    ],
+    "id": [
+      "Penembak Lembah", "10 tembakan", "Panduan", "Suara", "Jeda", "Skor", "Terbaik", "Kena", "Seret vertikal untuk mengarahkan, lepaskan untuk menembak", "Mainkan ulang tembakan terakhir",
+      "Slow motion", "Keluarkan replay", "Jajarkan tanda untuk jarak target dengan pusatnya. Lepaskan sebelum mencapai garis vertikal. Berikan waktu lebih untuk target yang jauh.",
+      "Target dekat, menengah dan jauh skor 100, 200 dan 350. Bullseyes melipatgandakan poin. Hit streaks menambahkan bonus.", "Aim · Api luar angkasa · Esc Jeda",
+      "Target", "Pilih tembakan untuk dimainkan kembali", "Ulang", "Lanjutkan", "Serang", "Terlalu cepat", "Terlambat", "Terlalu tinggi", "Terlalu rendah", "Putaran selesai",
+      "Rekor Baru"
+    ],
+    "zh-TW": ["山谷狙擊","十發挑戰","射擊指南","音效","暫停","得分","最佳","命中","上下拖曳瞄準，鬆開射擊","上一發回放","慢動作回放","退出回放","把對應距離的刻度抬到靶心高度，靶子還沒跑到豎線時就鬆手。靶子越遠，開槍越要提前。","近、中、遠靶分別得 100、200、350 分。正中靶心翻倍，連續命中有加分。","方向鍵調高低 · 空格射擊 · Esc 暫停","靶心","選一發看慢動作回放","重新開始","繼續","命中","開早了","開晚了","打高了","打低了","十發成績","新紀錄"],
+    "ru": [
+      "Снайпер в долине", "10 выстрелов", "Справочник", "Звук", "Пауза", "Счёт", "Рекорд", "Попадания", "Перетащите вертикально, чтобы прицелиться, отпустите, чтобы стрелять",
+      "Повторить последний выстрел", "Замедленное движение", "Выход из переигровки", "Выравнивайте метку для диапазона цели с ее центром. Отпустите, прежде чем он достигнет вертикальной линии. Допустим, что у вас больше времени для отдаленных целей.",
+      "Ближайшие, средние и дальние цели оцениваются в 100, 200 и 350. Bullseyes удвоить очки. Стрелы добавляют бонус.", "↑ ↓ Цель · Космический огонь · Esc Пауза",
+      "Буллайф", "Выберите кадр для повтора", "Заново", "Продолжить", "Хит", "Рано", "Поздно", "Слишком высокая", "Слишком низкий", "Раунд завершен", "Новый рекорд"
+    ],
+    "it": [
+      "Tiratore nella valle", "10 colpi", "Guida", "Audio", "Pausa", "Punti", "Record", "Colpi", "Trascina verticalmente per mirare, rilascia per sparare", "Riproduci l'ultimo colpo",
+      "Al rallentatore", "Esci dal replay", "Allinea il segno di spunta per la portata del bersaglio con il suo centro. Rilasciare prima che raggiunga la linea verticale. Concedere più tempo per gli obiettivi distanti.",
+      "I bersagli vicini, medi e lontani hanno punteggi di 100, 200 e 350. Bullseyes raddoppiano i punti. Hit strie aggiungono un bonus.", "↑ ↓ Mirare · Fuoco dello spazio · Esc Pausa",
+      "Il bersaglio", "Scegli uno scatto da riproporre", "Riavvia", "Riprendi", "Colpo", "Troppo presto", "Troppo tardi", "Troppo alto", "Troppo basso", "Round completo",
+      "Nuovo record"
     ]
   };
   const words={};

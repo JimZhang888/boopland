@@ -12,6 +12,12 @@
     "fr": {"title":"Atelier tie-dye","description":"Pliez, nouez et teignez le tissu. Reproduisez 36 modèles ou créez votre propre foulard."},
     "de": {"title":"Batikwerkstatt","description":"Falte, binde und färbe den Stoff. Probiere 36 Muster aus oder gestalte dein eigenes Tuch."},
     "es": {"title":"Taller de teñido","description":"Dobla, ata y tiñe la tela. Reproduce 36 modelos o diseña tu propio pañuelo."},
-    "pt-BR": {"title":"Ateliê de tingir","description":"Dobre, amarre e tinja o tecido. Reproduza 36 modelos ou crie seu próprio lenço."}
+    "pt-BR": {"title":"Ateliê de tingir","description":"Dobre, amarre e tinja o tecido. Reproduza 36 modelos ou crie seu próprio lenço."},
+    "vi": {"title":"Sân nhuộm vải","description":"Xếp, buộc và nhuộm một mảnh vải vuông. Mở 36 mẫu hoặc tự làm một chiếc khăn choàng."},
+    "tr": {"title":"Batik avlusu","description":"Bir kare kumaş katla, bağla ve boya. 36 deseni aç ya da kendi eşarbını yap."},
+    "id": {"title":"Halaman Celup Ikat","description":"Lipat, ikat dan cetak kain persegi. Buka 36 pola atau buatkan sendiri."},
+    "zh-TW": {"title":"扎染小院","description":"摺好布，紮上繩，滴幾滴染料。解開看花紋，臨摹 36 張樣稿，或自由創作自己的方巾。"},
+    "ru": {"title":"Мастерская батика","description":"Сложите, связайте и покрасьте квадрат ткани. Разверните 36 рисунков или сделайте шарф самостоятельно."},
+    "it": {"title":"Cortile dei colori","description":"Piegare, legare e tingere un quadrato di stoffa. Svolgi 36 modelli o crea una sciarpa da solo."}
   }
 }

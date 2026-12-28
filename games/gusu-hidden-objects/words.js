@@ -98,13 +98,128 @@
         ['A andorinha de papel','As asas estão prontas. Só falta abrir a janela.','Depois do varal, uma janela de treliça dá para o canal.','Abra a janela quadrada de treliça no muro baixo da rua a leste.'],
         ['A lanterna de lótus','Entre pratos verdes flutua uma flor sem raízes.','A leste da ponte, procure as folhas de lótus na água, junto à margem próxima.','Afaste a folha redonda grande no centro do grupo de lótus.'],
         ['A carta em forma de carpa','Esse peixe guarda na barriga palavras para quem está longe.','Na ponta leste, um cesto de pesca está junto à escada da margem próxima.','Levante a tampa oval do cesto no extremo leste da margem próxima.']]
+    },
+    "vi": {
+      "ui": [
+        "Tìm đồ ở Cô Tô", "Kênh đào Bình Giang", "Bức tranh có thể kéo của kênh đào Gusu", "Ghi chú", "Tìm thấy", "Cách chơi", "Kéo để khám phá · nhấn để tìm",
+        "Nhìn về phía tây", "Nhìn về phía đông", "Vị trí cuộn", "Thu nhỏ", "Phóng to", "Clue {n}/08", "Để tôi gợi ý cho anh", "I · Đẩy một chút", "II · Xem kỹ hơn",
+        "Hiện chi tiết", "Đóng", "Quay lại cuộn giấy", "Có gì đó đang xảy ra. Nhìn gần hơn một chút.", "Tìm thấy · {name}", "Tất cả tám người đã tìm thấy",
+        "Kênh đào lại yên tĩnh. Tám câu chuyện nhỏ lấp đầy sổ tay của anh.", "Chơi lại", "Xem cuộn", "Kéo bức tranh để khám phá. Nhấn vào những thứ thu hút mắt anh. Tường, tấm che và cành cây đều có thể di chuyển.",
+        "Theo các manh mối theo bất kỳ thứ tự nào. Chọn một trong các ghi chú và mở một gợi ý. Trang thứ hai tròn quanh điểm tiếp theo để chạm.", "Nhấn vào tấm rèm vải trên thuyền được hiển thị trong chi tiết.",
+        "Nó đã được mở ra. Trở lại trang cuộn và nhấn vào vật thể tròn: {name}.", "Đi bộ qua kênh đào nữa à?", "Một bước đi mới sẽ xóa tám dấu hiệu trong những ghi chú này."
+      ],
+      "items": [
+        ["Con mèo khô","Cả hai bờ đều bị mưa lụt. Một cái áo khoác nhỏ vẫn còn khô.","Một chiếc thuyền được che chắn đang chờ ở cầu thang. Nó cần một cuộc gọi từ ngân hàng.","Đóng chuông đồng trên cột gỗ ở cuối phía đông của cây cầu."],
+        ["Quạt gập","Một người giữ mưa xa. Cái kia làm rung chuyển không khí.","Phía tây của cầu, một cái dù màu đỏ che một cái ghế.","Đánh vào cái ô giấy màu đỏ trên bờ bên kia, phía tây của cây cầu."],
+        ["Đính tóc đá quý","Một mảnh đá thạch anh ẩn giữa những lá cùng màu xanh.","Hãy tìm cây liễu già bên bờ sông, phía tây cầu.","Cắt phần lông treo trên cây liễu lớn ở bờ gần."],
+        ["Cốc trà sơn màu","Khách đã đi rồi, một ngọn đồi xanh vẫn còn trôi nổi trong trà.","Phía đông cầu, quán trà có một cái bàn nhỏ bên bờ sông.","Đưa cái mái vòm dệt ở giữa bàn trà lên."],
+        ["Đường tròn","Một sợi dây màu đỏ lộ ra từ dưới màu xanh.","Ở phía đông xa hơn, trên bờ xa, người nhuộm đã treo vải lên.","Đẩy cái vải xanh treo giữa hai cái cột gỗ."],
+        ["Điên cuồng","Cánh của nó đã sẵn sàng. Cửa sổ vẫn đóng.","Bên ngoài đường khô, một cửa sổ lưới đối diện với kênh đào.","Mở cửa sổ hình vuông ở tường thấp trên đường Đông Ngân hàng."],
+        ["Đèn chùm hoa sen","Trong những cái đĩa xanh, có một bông hoa không cần rễ.","Nhìn vào vết ố của hoa sen trên mặt nước gần bờ, phía đông của cây cầu.","Cắt lá tròn lớn ở giữa của vết xước của hoa sen."],
+        ["Chữ hình cá chép","Cá này có nhiều từ để nói với người xa xôi.","Ở cuối phía đông, một cái cột gỗ xoắn ốc nằm ở gần bậc thang bờ sông.","Đưa cái nắp hình oval lên trên cái tấm gỗ ở cuối phía đông của bờ gần."]
+      ]
+    },
+    "tr": {
+      "ui": [
+        "Gusu’da saklı", "Pingjiang Kanalı", "Gusu kanalı'nın çekilecek resimleri", "Alan notları", "Bulundu", "Nasıl oynanır", "Keşfetmek için çek · arama için tıklayınız",
+        "Batıya bak", "Doğuya bak", "Geri dönme konum", "Çözünürlüğü azalt", "Yaklaştır", "İpucu {n} / 08", "İpucu al", "I · Biraz itme", "II · Daha yakından bak",
+        "Detayları göster", "Kapat", "Kitapa geri dön", "Bir şeyler harekete geçti. Biraz daha yakından bak.", "Bulundu · {name}", "Sekiz tane de bulduk", "Kanalda sessizlik tekrar başladı. Not defterini sekiz küçük hikaye dolduruyor.",
+        "Tekrar oyna", "Geri dönme çubuğunu göster", "Resimde gezmek için çekin. Gözünü çeken şeylere dokun. Perdeler, örtü ve dalların hepsi hareket edebilir.",
+        "İpuçları istediğiniz sırayla takip edin. Notlarınızdan birini seç ve bir ipucu aç. İkinci sayfada dokunma noktası daire şeklindedir.", "Detaylarda görülen teknedeki kumaş perdeye dokun.",
+        "Bu açık. Geri dön ve çevrelenmiş objeye dokun: {name}.", "Kanalda yürümek mi?", "Yeni bir yürüyüş bu notlardaki sekiz işareti temizler."
+      ],
+      "items": [
+        ["Kuru kedi","Her iki kıyı da yağmuru yakaladı. Bir tane küçük palto kuru kaldı.","Köprü kemerinde kapalı bir tekne bekliyor. Bankadan bir telefon lazım.","Köprünün doğu ucunda ahşap bir direk üzerindeki bronz çanları çal."],
+        ["Katlanabilir fan","Yağmurdan koruyor. Diğeri havayı karıştırıyor.","Köprünün batısında, kırmızı bir şemsiye bir bankta yer alıyor.","Köprünün batısındaki uzak kıyıdaki kırmızı kağıt şemsiyeye dokun."],
+        ["Jade saç bandı","Bir parça jade aynı yeşil yapraklar arasında saklanıyor.","Köprünün batısındaki yakın kıyıda suyun yanındaki yaşlı bir ardıç ağacını ara.","Yakınlardaki kıyıdaki büyük bir ağacın asılı duran dallarını parçala."],
+        ["Boyanmış çay bardağı","Misafir gitti, çay içinde hala mavi bir tepe yüzüyor.","Köprünün doğusunda, çay dükkanı su kenarında küçük bir masaya sahip.","Çay masasının ortasındaki dokunmuş kubbeyi kaldır."],
+        ["Vermilion bobin","Mavinin altından kırmızı bir iplik gözüküyor.","Uzak kıyıda daha doğuda, boyacı elbiseleri asmış.","Mavi kumaşı iki ahşap direk arasından geçirin."],
+        ["Kağıt yuvarlak","Kanatları hazır. Pencere hala kapalı.","Kurutma hattının ötesinde, kanala bakan bir çatı penceresi var.","Doğu Bank Caddesi'ndeki düşük duvardaki kare örümcek perdesini aç."],
+        ["Lotus feneri","Yeşil yapraklar arasında köklere ihtiyacı olmayan bir çiçek yüzüyor.","Köprünün doğusunda, yakındaki kıyıda suyun içindeki lotus çiçeklerine bir bak.","Lotus yapraklarının ortasındaki büyük yuvarlak yaprakları parçala."],
+        ["Karpuz şeklinde harf","Bu balık uzaktaki biri için sözlerle dolu.","Doğu ucunda, bir örümcek ağacı kıyıya yakın merdivenlerde duruyor.","Yakın kıyıdaki en doğu ucundaki örümcek çubuğunun oval kapağını kaldırın."]
+      ]
+    },
+    "id": {
+      "ui": [
+        "Tersembunyi di Gusu", "Kanal Pingjiang", "Lukisan kanal Gusu yang bisa diseret", "Catatan lapangan", "Ditemukan", "Cara bermain", "Seret untuk mengeksplorasi · tap untuk mencari",
+        "Lihat ke barat", "Lihat ke timur", "Posisi scroll", "Zoom keluar", "Zum", "Clue {n}/08", "Dapatkan petunjuk", "I · Sedikit dorongan", "II · Lihat lebih dekat",
+        "Tunjukkan detail", "Tutup", "Kembali ke gulungan", "Sesuatu yang menggerakkan. Lihat lebih dekat.", "Ditemukan · {name}", "Semua delapan ditemukan",
+        "Kanal ini tenang lagi. Delapan cerita kecil mengisi buku catatanmu.", "Main lagi", "Lihat skrol", "Seret lukisan untuk mengeksplorasi. Tekan hal-hal yang menarik perhatianmu. Tirai, tutup dan cabang bisa bergerak.",
+        "Ikuti petunjuk dalam urutan apapun. Pilih satu di catatan Anda dan buka petunjuk. Halaman kedua melingkar titik berikutnya untuk menyentuh.",
+        "Tekan tirai kain di kapal yang ditunjukkan dalam detail.", "Ini tidak tertutup. Kembali ke gulungan dan tekan objek yang berbentuk lingkaran: {name}.",
+        "Jalan-jalan di kanal lagi?", "Sebuah jalan baru membersihkan delapan tanda di catatan ini."
+      ],
+      "items": [
+        ["Kucing kering","Kedua bank menangkap hujan. Satu mantel kecil tetap kering.","Sebuah kapal tertutup menunggu di lengkungan jembatan. Ini butuh panggilan dari bank.","Bersihkan bel perunggu di tiang kayu di ujung timur jembatan."],
+        ["Kipas yang melipat","Satu menahan hujan. Yang lain menggerakkan udara.","Barat dari jembatan, payung merah muda melindungi sebuah bangku.","Ketuk payung kertas merah di tepi pantai, sebelah barat jembatan."],
+        ["Willow","Sebuah serpihan jade tersembunyi di antara daun hijau yang sama.","Cari pohon willow tua di dekat air di tepi pantai, sebelah barat jembatan.","Bagian dari tuft tergantung pada willow besar di dekat bank."],
+        ["Cangkir teh yang digambar","Tamu sudah pergi, bukit biru masih terapung di teh.","Di sebelah timur jembatan, kedai teh memiliki meja kecil di dekat air.","Angkat kubah yang terbuat dari benang di tengah meja teh."],
+        ["Tangga","Sebuah benang merah mengintip dari bawah biru.","Lebih jauh ke timur di tepi pantai, tukang tenun telah menggantungkan kain.","Seret kain biru yang tergantung di antara dua tiang kayu."],
+        ["Telan kertas","Sayapnya sudah siap. Jendelanya masih tertutup.","Di luar garis pengeringan, jendela rantai menghadap kanal.","Buka jendela persegi di dinding rendah di East Bank Street."],
+        ["Lampu Lotus","Di antara piring hijau mengambang bunga yang tidak memerlukan akar.","Lihatlah pada patch lotus di air dekat dekat bank, timur dari jembatan.","Bagian daun bulat besar di tengah patch lotus."],
+        ["Huruf berbentuk karp","Ikan ini penuh dengan kata-kata untuk seseorang yang jauh.","Di ujung timur, sebuah creel wicker beristirahat oleh langkah dekat-bank.","Angkat tutup oval di atas ranting di ujung timur jauh dari bank dekat."]
+      ]
+    },
+    "zh-TW": {
+      "ui": [
+        "姑蘇尋物記", "平江河街", "可拖曳的姑蘇河街畫卷", "尋物手記", "已尋獲", "玩法", "拖曳畫卷，輕點尋物", "向西看", "向東看", "畫卷位置", "縮小", "放大", "線索 {n} / 08", "檢視提示", "一 · 尋個方向", "二 · 細看機關", "看機關位置", "合上",
+        "回到畫卷", "畫中有了動靜，再仔細看看。", "尋獲 · {name}", "八物齊了", "最後一筆落定，河街的八件小事都收進了手記。", "重遊河街", "賞畫", "拖曳畫卷逛河街，輕點可疑的物件。船簾、竹罩和柳枝都可以撥動。", "八條線索可以任意探索。點手記選一條，再翻開提示。第二頁會圈出下一步該碰的地方。",
+        "輕點放大圖所示烏篷船上的布簾。", "機關已經開啟。回到畫卷，輕點紅圈中的「{name}」。", "再走一遍？", "重遊會清空這一次手記中的八個印記。"
+      ],
+      "items": [
+        ["沒淋溼的貓","兩岸都落過雨，只有這團毛還是乾的。","橋洞裡泊著一葉烏篷，有人來喚，它才肯靠岸。","輕點石橋東頭木架上的銅鈴，等船劃出來。"], ["一柄摺扇","傘替它擋雨，它替人送風。","橋西的岸上，一把赭紅色紙傘遮住了長凳。","輕點石橋西邊的赭紅紙傘，讓它斜向一旁。"],
+        ["柳色玉簪","一抹青玉，藏在幾乎同色的枝條間。","到橋西的近岸，找一棵垂到水邊的老柳。","輕點近岸大柳樹垂下的那束柳條。"], ["青花茶盞","客人散了，一點山青還留在茶裡。","過橋向東，茶攤還留著一張臨水的小桌。","輕點茶桌中央的竹編罩。"], ["硃砂線軸","一抹硃紅從藍布下頭露了出來。","沿著遠岸往東走，染坊的布還掛在晾衣繩上。","輕點木杆之間的藍染布，把它推到旁邊。"],
+        ["紙燕子","它有一雙翅膀，卻一直在等人開窗。","染坊再往東，有一扇朝河的木格窗。","輕點東街臨水矮牆上的方格窗。"], ["蓮花燈","綠色的圓盤之間，有一瓣不用入泥的花。","看看石橋以東、近岸水面上的那一叢荷葉。","輕點荷葉叢中央最大的一片圓葉。"], ["魚形家書","這條魚肚子裡，裝的是想說的話。","沿河走到東頭，近岸有隻留在石階旁的竹簍。","輕點河街最東邊、近岸竹簍上的橢圓蓋子。"]
+      ]
+    },
+    "ru": {
+      "ui": [
+        "Тайны Гусу", "Пиндзянь-канал", "Перетаскиваемая картина канала Гусу", "Записки на местах", "Найдено", "Как играть", "Перетащите, чтобы исследовать · нажмите, чтобы искать",
+        "Посмотри на запад", "Посмотри на восток", "Положение прокрутки", "Уменьшить масштаб", "Увеличить", "Ключ {n}/08", "Получить подсказку", "I · Небольшое толкновение",
+        "II · Более подробно", "Показать детали", "Закрыть", "Вернуться к свитку", "Что-то вспыхнуло. Посмотри немного поближе.", "Найдено · {name}", "Все восемь обнаружены",
+        "Канал снова тихий. Восемь маленьких историй заполнят ваш блокнот.", "Ещё раз", "Просмотреть сверток", "Перетащите картину, чтобы исследовать. Нажмите вещи, которые привлекают ваше внимание. Занавески, крышки и ветки могут двигаться.",
+        "Следуйте за подсказками в любом порядке. Выберите один из ваших заметок и откройте подсказку. Вторая страница окружена следующим местом, которое нужно коснуться.",
+        "Нажмите на тканевую занавеску на лодке, показанной в деталях.", "Он открыт. Вернитесь к прокрутке и нажмите на обведенный объект: {name}.", "Опять пройтись по каналу?",
+        "Новая прогулка очищает восемь знаков в этих записях."
+      ],
+      "items": [
+        ["Сухая кошка","Оба берега поймали дождь. Один маленький пальто остался сухим.","В арке моста ожидает лодка с крышей. Ему нужен звонок из банка.","Позвоните в латунный колокол на деревянном столбе в восточном конце моста."],
+        ["Складной вентилятор","Одна из них защищает от дождя. Другой мешает воздуху.","К западу от моста, красноватый зонтик укрывает скамейку.","Нажмите на зонтик из красной бумаги на дальнем берегу, к западу от моста."],
+        ["Нефритовая заколка","Осколок нефрита прячется среди листьев того же зеленого цвета.","Ищите старую ивку у воды на близком берегу, к западу от моста.","Разделите висящий пучок на большой иве на близлежащем берегу."],
+        ["Расписанная чашка","Гость ушел. Голубой холм все еще плавал в чае.","К востоку от моста, чайная лавка имеет небольшой стол у воды.","Поднять тканый купол в середине чайного стола."],
+        ["Вермилион","Червонная нить подглядывает из-под голубого.","Дальше на восток, на дальнем берегу, краситель повесил на столе ткань.","Сдвиньте синюю ткань, подвешенную между двумя деревянными столбами."],
+        ["Бумажная ласточка","Его крылья готовы. Окно все еще закрыто.","За линией сушки находится решетчатый проем, выходящий на канал.","Откройте квадратный решетчатый затвор в низкой стене на улице Восточного Банка."],
+        ["Лотосовый фонарь","Среди зеленых тарелок плывет цветок, которому не нужны корни.","Посмотрите на лотосовое пятно в воде недалеко от берега, к востоку от моста.","Разделите большой круглый лист в середине лотоса."],
+        ["Карповая буква","Эта рыба полна слов для кого-то далеко.","В восточном конце, плетеный креел отдыхает у ступенек близко к берегу.","Поднимите овальный люк на плетёном мостике в дальнем восточном конце ближайшего берега."]
+      ]
+    },
+    "it": {
+      "ui": [
+        "Nascosto a Gusu", "Canale di Pingjiang", "Pittura trascinabile del canale Gusu", "Note sul campo", "Trovato", "Come si gioca", "Trascina per esplorare · Tocca per cercare",
+        "Guarda a ovest", "Guarda a est", "Posizione di scorrimento", "Riduci lo zoom", "Zoom in avanti", "Indizio {n} / 08", "Ottieni un suggerimento", "I · Un piccolo colpo",
+        "II · Uno sguardo più da vicino", "Mostra il dettaglio", "Chiudi", "Torna alla pagina principale", "Qualcosa si è agitato. Guardate un po' più da vicino.",
+        "Trovato · {name}", "Tutti e otto trovati", "Il canale è di nuovo tranquillo. Otto piccole storie riempiono il tuo taccuino.", "Rigioca", "Visualizza lo scroll",
+        "Trascinare il dipinto per esplorare. Toccare le cose che catturano la vostra attenzione. Tende, coperture e rami possono muoversi.", "Seguire gli indizi in qualsiasi ordine. Scegliene uno nelle note e apri un suggerimento. La seconda pagina cerchi il punto successivo da toccare.",
+        "Toccare la tenda di stoffa sulla barca mostrata nel dettaglio.", "È scoperto. Torna allo scorrimento e tocca l'oggetto cerchiato: {name}.", "Camminare di nuovo sul canale?",
+        "Una nuova passeggiata cancella gli otto segni in queste note."
+      ],
+      "items": [
+        ["Il gatto asciutto","Entrambe le banche hanno preso la pioggia. Un piccolo cappotto è rimasto asciutto.","Una barca coperta attende nell'arco del ponte. Ha bisogno di una chiamata dalla banca.","Suona la campana d'ottone sul palo di legno all'estremità orientale del ponte."],
+        ["Ventilatore pieghevole","Uno tiene lontano la pioggia. L'altro agita l'aria.","A ovest del ponte, un ombrellone rossetto ripara una panchina.","Tocca l'ombrellone di carta rosseggiante sulla riva opposta, ad ovest del ponte."],
+        ["Forcina di giada","Un pezzo di giada si nasconde tra foglie dello stesso verde.","Cerca il vecchio salice vicino all'acqua sulla riva vicina, ad ovest del ponte.","Parte il ciuffo appeso sul grande salice sulla banca vicina."],
+        ["Tazza di tè dipinta","L'ospite se n'è andato. Una collina blu galleggia ancora nel tè.","Ad est del ponte, la bancarella del tè ha un tavolino in riva al mare.","Sollevare la cupola tessuta nel mezzo del tavolo da tè."],
+        ["Asse di ghiaccio","Un filo scarlatto fa capolino da sotto il blu.","Più a est, sulla riva opposta, il tintore ha appeso il panno.","Fai scorrere il panno blu appeso tra i due pali di legno."],
+        ["Inghiottire di carta","Le sue ali sono pronte. La finestra è ancora chiusa.","Oltre la linea di essiccazione, una finestra a graticcio si affaccia sul canale.","Aprite la porta a graticcio quadrato nel muro basso sulla East Bank Street."],
+        ["Lanterna del loto","Tra piattini verdi galleggia un fiore che non ha bisogno di radici.","Guardate la macchia di loto nell'acqua vicino alla riva vicina, ad est del ponte.","Parte la grande foglia rotonda nel mezzo della patch di loto."],
+        ["Lettera a forma di carpa","Questo pesce è pieno di parole per qualcuno lontano.","All'estremità orientale, un creel di vimini riposa dai gradini vicino-banca.","Sollevate il coperchio ovale sulla cresta di vimini all'estremità orientale della banca vicina."]
+      ]
     }
   };
   const messages={};
   for(const [lang,{ui,items}] of Object.entries(books)){
     const book=Object.fromEntries(keys.map((k,i)=>[k,ui[i]]));
     items.forEach((row,i)=>['name','verse','nudge','precise'].forEach((field,j)=>book[ids[i]+'.'+field]=row[j]));
-    book.locate={'zh-CN':'移到此处',en:'Go to this spot',ja:'この場所へ',ko:'이곳으로 이동',fr:'Voir cet endroit',de:'Zur Fundstelle',es:'Ir a este punto','pt-BR':'Ir até aqui'}[lang];
+    book.locate={'zh-CN':'移到此处',en:'Go to this spot',ja:'この場所へ',ko:'이곳으로 이동',fr:'Voir cet endroit',de:'Zur Fundstelle',es:'Ir a este punto','pt-BR':'Ir até aqui', "vi": "Đi đến chỗ này", "tr": "Bu yere git", "id": "Pergi ke tempat ini", "zh-TW": "移到此處", "ru": "Перейти к этому месту", "it": "Vai a questo spot"}[lang];
     messages[lang]=book;
   }
   BooplandI18n.register('gusu',messages);

@@ -12,6 +12,12 @@
     "fr": { "title": "Sushis roulés", "description": "Placez les ingrédients, roulez la natte et coupez pour retrouver le motif." },
     "de": { "title": "Sushirolle", "description": "Belege die Matte, rolle das Sushi und schneide es passend zur Vorlage auf." },
     "es": { "title": "Sushi en rollo", "description": "Coloca el relleno, enrolla y corta para reproducir el dibujo." },
-    "pt-BR": { "title": "Rolo de sushi", "description": "Distribua o recheio, enrole e corte para formar o desenho." }
+    "pt-BR": { "title": "Rolo de sushi", "description": "Distribua o recheio, enrole e corte para formar o desenho." },
+    "vi": {"title":"Cuộn sushi","description":"Lớp các lớp bột, cuộn miếng và cắt để phù hợp với hình dạng."},
+    "tr": {"title":"Suşi sar","description":"Dolguları katlayın, halıyı döndürün ve desenle uyumlu şekilde dilimleyin."},
+    "id": {"title":"Gulung Sushi","description":"Lapisan isian, gulung mat dan potong untuk cocok dengan pola."},
+    "zh-TW": {"title":"卷卷壽司","description":"鋪上彩色食材，捲起竹簾，切出食譜裡的花樣。"},
+    "ru": {"title":"Крутим суши","description":"Слои начинки, завернуть мат и ломтик, чтобы соответствовать рисунку."},
+    "it": {"title":"Arrotola il sushi","description":"Stendere i ripieni, arrotolare il tappetino e tagliare a formare il motivo."}
   }
 }

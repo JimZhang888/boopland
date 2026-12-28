@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "A rota das caravanas",
       "description": "Negocie entre seis cidades, planeje rotas e entregue encomendas para transformar sua carroça em uma caravana próspera."
+    },
+    "vi": {
+      "title": "Đoàn buôn phương xa",
+      "description": "Thương mại giữa sáu thành phố, lên kế hoạch đường đi và thực hiện các lệnh khi xe ngựa nhỏ của bạn phát triển thành một đoàn xe ngựa thịnh vượng."
+    },
+    "tr": {
+      "title": "Ticaret kervanı",
+      "description": "Altı şehir arasında ticaret yapın, rotalar planlayın ve küçük vagonunuz gelişen bir karavana dönüştükçe emri yerine getirin."
+    },
+    "id": {
+      "title": "Kafilah Pedagang",
+      "description": "Perdagangan antara enam kota, merencanakan rute dan memenuhi perintah sebagai kereta kecil Anda tumbuh menjadi karavan yang berkembang."
+    },
+    "zh-TW": {
+      "title": "商隊遠行",
+      "description": "穿行六城低買高賣，規劃商路、交付訂單，把一輛小車經營成遠行商隊。"
+    },
+    "ru": {
+      "title": "Торговый караван",
+      "description": "Торгуйте между шестью городами, планируйте маршруты и выполняйте заказы, пока ваш маленький вагон превращается в процветающий караван."
+    },
+    "it": {
+      "title": "Carovana mercantile",
+      "description": "Fai affari tra sei città, pianifica i percorsi e soddisfa gli ordini mentre il tuo piccolo carro diventa una fiorente carovana."
     }
   },
   "cover": "./games/caravan-trader/cover-play.webp"

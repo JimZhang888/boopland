@@ -1,0 +1,66 @@
+{
+  "title": "松手，收剑！",
+  "description": "拖小侠绕开木偶，松手让四剑回掌。多走一步，撤掉会穿灯的那把剑。",
+  "path": "./games/sword-gather/index.html",
+  "category": "动作",
+  "genres": [
+    "瞄准弹射",
+    "跳跃闪避"
+  ],
+  "cover": "./games/sword-gather/cover.webp",
+  "color": "#fdf2df",
+  "locales": {
+    "en": {
+      "title": "Recall the Blades",
+      "description": "Dodge the dummies and recall four blades. Take one more step to spare a lantern."
+    },
+    "ja": {
+      "title": "ひと筆の飛剣",
+      "description": "木人をかわし、指を離すと4本の剣が戻る。もう一歩で灯りを守ろう。"
+    },
+    "ko": {
+      "title": "돌아오는 검",
+      "description": "인형을 피해 움직이다 손을 떼면 네 자루의 검이 돌아와요. 한 걸음 더 걸어 등불을 지켜요."
+    },
+    "fr": {
+      "title": "Lames en retour",
+      "description": "Esquivez les pantins et rappelez vos quatre lames. Un pas de plus peut sauver un lampion."
+    },
+    "de": {
+      "title": "Klingenruf",
+      "description": "Weiche den Puppen aus und ruf vier Klingen zurück. Ein Schritt mehr kann das Licht retten."
+    },
+    "es": {
+      "title": "Espadas de vuelta",
+      "description": "Esquiva los muñecos y llama a tus cuatro espadas. Un paso más puede salvar el farol."
+    },
+    "pt-BR": {
+      "title": "Espadas de volta",
+      "description": "Desvie dos bonecos e chame suas quatro espadas. Um passo a mais pode salvar a lanterna."
+    },
+    "vi": {
+      "title": "Gọi kiếm về",
+      "description": "Lách qua các hình nhân rồi thả tay để gọi bốn thanh kiếm về. Đi thêm một bước để giữ đèn sáng."
+    },
+    "tr": {
+      "title": "Kılıçları Çağır",
+      "description": "Kuklaların etrafından dolaş, parmağını kaldırıp dört kılıcı geri çağır. Bir adım daha atarak feneri koru."
+    },
+    "id": {
+      "title": "Pedang Kembali",
+      "description": "Hindari boneka kayu lalu angkat jari untuk memanggil kembali empat pedang. Satu langkah lagi bisa menyelamatkan lentera."
+    },
+    "zh-TW": {
+      "title": "鬆手，收劍！",
+      "description": "拖曳小俠繞過木偶，鬆手讓四把劍飛回掌心。多走一步，換掉會刺穿紙燈的那把劍。"
+    },
+    "ru": {
+      "title": "Мечи, ко мне!",
+      "description": "Обойди манекены и подними палец, чтобы вернуть четыре меча. Ещё один шаг может спасти фонарь."
+    },
+    "it": {
+      "title": "A me, spade!",
+      "description": "Aggira i fantocci e solleva il dito per richiamare le quattro spade. Un passo in più può salvare la lanterna."
+    }
+  }
+}

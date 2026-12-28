@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Álbum mágico",
       "description": "Recorte uma banana para fazer um barco ou mova uma nuvem para deixar o sol passar. Descubra várias soluções em 12 desafios."
+    },
+    "vi": {
+      "title": "Sổ dán diệu kỳ",
+      "description": "Đổi một quả chuối thành một chiếc thuyền hay di chuyển một đám mây để cho ánh nắng chiếu vào. Tìm ra cách mới để giải 12 câu đố cắt."
+    },
+    "tr": {
+      "title": "Sihirli albüm",
+      "description": "Bir muzdan bir tekne yap ya da güneşin ışığının girmesine izin vermek için bir bulutu hareket ettir. 12 kesit bulmacasını çözmek için yeni yolları bul."
+    },
+    "id": {
+      "title": "Album Tempel Ajaib",
+      "description": "Mengubah pisang menjadi perahu atau memindahkan awan untuk membiarkan sinar matahari masuk. Cari cara baru untuk menyelesaikan 12 teka-teki potongan."
+    },
+    "zh-TW": {
+      "title": "萬能剪貼簿",
+      "description": "剪下香蕉給倉鼠當船，挪開雲朵讓花曬太陽。12 頁謎題，試試一題多解。"
+    },
+    "ru": {
+      "title": "Волшебный альбом",
+      "description": "Поверните банан в лодку или переместить облако, чтобы солнце в. Найти новые способы решения 12 головоломок вырез."
+    },
+    "it": {
+      "title": "Album magico",
+      "description": "Trasforma una banana in una barca o sposta una nuvola per far entrare il sole. Trova nuovi modi per risolvere 12 puzzle di ritaglio."
     }
   }
 }

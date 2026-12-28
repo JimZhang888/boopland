@@ -35,7 +35,7 @@ test('collection 340 • each tower defense game is searchable, localized and pl
     const bytes = fs.readFileSync(path.join(root, item.cover));
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
     assert.equal(bytes.readUInt32LE(4) + 8, bytes.length);
-    for (const lang of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR']) {
+    for (const lang of ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it']) {
       const card = r => lang === 'zh-CN' ? r : r.locales?.[lang];
       const entry = card(item);
       assert(entry?.title.trim() && entry.description.trim(), slug + ' ' + lang);

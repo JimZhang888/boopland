@@ -207,12 +207,12 @@ test('fractional ticks cannot shorten or lose time from repeated jobs',()=>{
   E.tick(a,.1);E.tick(b,.1);assert.equal(E.count(a,'wood'),6);assert.equal(E.count(b,'wood'),6);
 });
 
-test('all eight locales have complete, non-placeholder dictionaries and catalog metadata',()=>{
+test('all fourteen locales have complete, non-placeholder dictionaries and catalog metadata',()=>{
   const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');let messages;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'i18n.js'),'utf8'),{StackVillage:E,window:{},BooplandI18n:{register:(_,d)=>messages=d}});
-  assert.equal(Object.keys(messages).length,8);
-  const keys=Object.keys(messages.en).sort();for(const [lang,dict]of Object.entries(messages)){assert.deepEqual(Object.keys(dict).sort(),keys);for(const text of Object.values(dict))assert.equal(typeof text,'string');if(!['zh-CN','ja'].includes(lang))assert(!/[\u3400-\u9fff]/.test(Object.values(dict).join('')),lang+' must not fall back to Chinese');}
-  const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));assert.equal(entry.category,'策略');assert.equal(Object.keys(entry.locales).length,7);assert.equal(entry.path,'./games/stack-village/index.html');
+  assert.equal(Object.keys(messages).length,14);
+  const keys=Object.keys(messages.en).sort();for(const [lang,dict]of Object.entries(messages)){assert.deepEqual(Object.keys(dict).sort(),keys);for(const text of Object.values(dict))assert.equal(typeof text,'string');if(!['zh-CN','zh-TW','ja'].includes(lang))assert(!/[\u3400-\u9fff]/.test(Object.values(dict).join('')),lang+' must not fall back to Chinese');}
+  const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));assert.equal(entry.category,'策略');assert.equal(Object.keys(entry.locales).length,13);assert.equal(entry.path,'./games/stack-village/index.html');
 });
 
 test('previewing every destination is read-only and agrees with committing a move',()=>{

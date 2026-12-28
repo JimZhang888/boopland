@@ -268,7 +268,7 @@ test('the illustrated deck loads and all three waste ranks remain visible after 
   await done();
 });
 
-test('nine viewports × eight languages fit the viewport and keep board controls visible', async () => {
+test('nine viewports × fourteen languages fit the viewport and keep board controls visible', async () => {
   const views = [[320, 568], [360, 640], [390, 844], [568, 320], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1920, 1080]];
   const { page, done } = await open({ session: E.createSession(29, 3) });
   for (const [width, height] of views) {

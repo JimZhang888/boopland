@@ -259,8 +259,8 @@ test('seeded random play preserves support, legal cells, terminal states and rec
     }
   }
 });
-test('all eight dictionaries have complete keys and identical dynamic placeholders', () => {
-  assert.deepEqual(Object.keys(locales).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen dictionaries have complete keys and identical dynamic placeholders', () => {
+  assert.deepEqual(Object.keys(locales).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const keys = Object.keys(locales.en).sort();
   for (const [language, dict] of Object.entries(locales)) {
     assert.deepEqual(Object.keys(dict).sort(), keys, language);

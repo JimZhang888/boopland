@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Desfaça o suéter",
       "description": "Puxe os fios e junte novelos da mesma cor para tricotar uma caminha para o gatinho."
+    },
+    "vi": {
+      "title": "Tháo áo len",
+      "description": "Kéo dây mềm và kết hợp màu sắc sợi để đan một chiếc giường ấm áp cho một con mèo con."
+    },
+    "tr": {
+      "title": "Kazağı sök",
+      "description": "Gevşek ipleri çek ve tüy rengini eşleştir tabby kedi için rahat bir yatak örmek için."
+    },
+    "id": {
+      "title": "Urai Sweter",
+      "description": "Tarik benang yang longgar dan warna benang yang cocok untuk menjahit tempat tidur yang nyaman untuk kucing berwarna."
+    },
+    "zh-TW": {
+      "title": "拆毛衣",
+      "description": "點線頭拆掉舊毛衣，湊齊同色毛線，給小橘織個窩。"
+    },
+    "ru": {
+      "title": "Распусти свитер",
+      "description": "Вытяните свободные нити и соответствующие цвета пряжи, чтобы вязать уютную кровать для таби котенка."
+    },
+    "it": {
+      "title": "Disfa il maglione",
+      "description": "Tirare fili sciolti e abbinare i colori del filato per lavorare a maglia un letto accogliente per un gattino tabby."
     }
   },
   "searchAliases": [

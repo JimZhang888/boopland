@@ -278,3 +278,8 @@ details small{display:block;color:#66634c}
 @media(max-width:380px){.mini b{font-family:Arial,sans-serif}.mini .across{top:4%;right:4%}.mini .down{left:4%;bottom:4%}}
 
 .dialog-back { display:flex; align-items:center; justify-content:center; min-height:36px; }
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header h1 { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: clamp(15px, 4.7vw, 22px); line-height: 1.08; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header :is(.heading, .brand) { min-width: 0; }
+}

@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Bloco rolante",
       "description": "Role por pontes de papel e pisos frágeis, acione interruptores e entre em pé no buraco em 24 desafios."
+    },
+    "vi": {
+      "title": "Lăn khối",
+      "description": "Thời gian thủy triều, biến dạng qua vòng và thu thập đá quý. Đổ bộ thẳng đứng vào lỗ trên 48 cấp độ và một câu đố hàng ngày."
+    },
+    "tr": {
+      "title": "Yuvarlanan blok",
+      "description": "Gelgitleri takvimle, halkalar arasından dön ve mucitleri topla. 48 seviye ve günlük bir puzzle boyunca delik içinde dik olarak inin."
+    },
+    "id": {
+      "title": "Balok Bergulir",
+      "description": "Waktu pasang surut, warp melalui cincin dan mengumpulkan permata. Mendaratkan berdiri di lubang di 48 tingkat dan teka-teki sehari-hari."
+    },
+    "zh-TW": {
+      "title": "翻滾石塊",
+      "description": "翻過潮橋，借雙環傳送，集齊晶石後直立落穴。48 關與每日一題等你解。"
+    },
+    "ru": {
+      "title": "Катящийся блок",
+      "description": "Перекати блок через мост, пройди через парные порталы и собери кристаллы. Поставь блок вертикально над выходом. Впереди 48 уровней и задача дня."
+    },
+    "it": {
+      "title": "Blocco rotolante",
+      "description": "Tempo le maree, deformazione attraverso gli anelli e raccogliere gemme. Atterra in posizione verticale nel buco attraverso 48 livelli e un puzzle giornaliero."
     }
   },
   "cover": "./games/rolling-block/cover-art-v2.webp"

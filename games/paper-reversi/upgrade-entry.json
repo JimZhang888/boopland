@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Vire peças e dispute os cantos. Jogue em quatro níveis, em dupla ou no circuito. Teste variantes nas aulas e nas revisões."
+    },
+    "vi": {
+      "description": "Bẫy đĩa và chiếm góc. Đối mặt với bốn cấp CPU, chơi với bạn hoặc đi qua bốn bảng. Thử những câu mới trong bài học và lặp lại."
+    },
+    "tr": {
+      "description": "Diskleri yakala ve köşeleri al. Dört CPU seviyesine karşı, bir arkadaşla oyna veya dört tahta turu yap. Derslerde ve tekrarlarda yeni cümleler deneme."
+    },
+    "id": {
+      "description": "Jebakan disk dan menuntut sudut. Berhadapan dengan empat tingkat CPU, bermain dengan teman atau tur empat papan. Cobalah baris baru dalam pelajaran dan replay."
+    },
+    "zh-TW": {
+      "description": "夾子翻色，爭奪四角。挑戰四檔電腦和巡迴賽，或與好友同屏對弈，在棋課與覆盤中試走妙手。"
+    },
+    "ru": {
+      "description": "Захват дисков и углов. Сторона четыре уровня CPU, играть друг или тур четыре доски. Попробуйте новые строки в уроках и повторах."
+    },
+    "it": {
+      "description": "Trap dischi e rivendicare angoli. Affronta quattro livelli CPU, gioca con un amico o visita quattro tavole. Prova nuove frasi nelle lezioni e nei replay."
     }
   }
 }

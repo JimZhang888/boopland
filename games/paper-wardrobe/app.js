@@ -1,12 +1,12 @@
 (() => {
   'use strict';
   const extraText = {
-    trip: ["旅行衣箱","Travel trunk","旅のトランク","여행 가방","Valise de voyage","Reisekoffer","Maleta de viaje","Mala de viagem"],
-    pack: ["点单品取出，再从列表补齐 8 件。带鞋和连衣裙或上下装。出发后只能重复搭配箱内衣物。","Tap to remove, then pack 8 items including shoes and a dress or separates. Reuse only these pieces on the road.","タップで外し、靴とワンピースか上下を含む8点を選択。旅行中はこの8点を着回します。","눌러 빼고 신발과 원피스 또는 상하의를 포함해 8개를 담으세요. 여행 중에는 이 옷만 입습니다.","Retirez au toucher. Prenez 8 pièces dont chaussures et robe ou haut et bas. Réutilisez-les en voyage.","Antippen zum Entfernen. Packe 8 Teile mit Schuhen und Kleid oder Ober- und Unterteil. Nur diese sind unterwegs verfügbar.","Toca para quitar. Lleva 8 prendas con zapatos y vestido o conjunto. Reutiliza solo esas prendas.","Toque para tirar. Leve 8 peças com sapatos e vestido ou conjunto. Use apenas essas peças na viagem."],
-    depart: ["出发","Depart","出発","출발","Partir","Los","Salir","Partir"],
-    repack: ["重新装箱","Repack","詰め直す","다시 싸기","Refaire","Neu packen","Rehacer","Refazer"],
-    confirm: ["重新装箱会清空本次三套搭配，保留最高分。继续吗？","Clear these three looks and keep your best score?","最高点を残して3コーデを消しますか？","최고점을 남기고 세 코디를 지울까요?","Effacer les trois tenues en gardant le record ?","Drei Looks löschen und Bestwert behalten?","¿Borrar los tres conjuntos y guardar el récord?","Apagar os três looks e manter o recorde?"],
-    print: ["三联明信片","Triptych","三連ポストカード","세 장 엽서","Carte triptyque","Dreierkarte","Tríptico","Tríptico"]
+    trip: ["旅行衣箱","Travel trunk","旅のトランク","여행 가방","Valise de voyage","Reisekoffer","Maleta de viaje","Mala de viagem", "Đồ đạc du lịch", "Seyahat bagajı", "Bagasi perjalanan", "旅行衣箱", "Дорожный багаж", "Tronco da viaggio"],
+    pack: ["点单品取出，再从列表补齐 8 件。带鞋和连衣裙或上下装。出发后只能重复搭配箱内衣物。","Tap to remove, then pack 8 items including shoes and a dress or separates. Reuse only these pieces on the road.","タップで外し、靴とワンピースか上下を含む8点を選択。旅行中はこの8点を着回します。","눌러 빼고 신발과 원피스 또는 상하의를 포함해 8개를 담으세요. 여행 중에는 이 옷만 입습니다.","Retirez au toucher. Prenez 8 pièces dont chaussures et robe ou haut et bas. Réutilisez-les en voyage.","Antippen zum Entfernen. Packe 8 Teile mit Schuhen und Kleid oder Ober- und Unterteil. Nur diese sind unterwegs verfügbar.","Toca para quitar. Lleva 8 prendas con zapatos y vestido o conjunto. Reutiliza solo esas prendas.","Toque para tirar. Leve 8 peças com sapatos e vestido ou conjunto. Use apenas essas peças na viagem.", "Nhấn để loại bỏ, sau đó gói 8 món đồ bao gồm giày và một chiếc váy hoặc tách biệt. Chỉ dùng lại những mảnh này trên đường.", "Çıkarmak için dokun, sonra ayakkabı ve elbise veya ayrı parçalar dahil 8 parçayı paketle. Yolda sadece bu parçaları tekrar kullan.", "Tap untuk menghilangkan, lalu kemasan 8 item termasuk sepatu dan gaun atau terpisah. Gunakan kembali hanya bagian-bagian ini di jalan.", "點單品取出，再從列表補齊 8 件。帶鞋和連衣裙或上下裝。出發後只能重複搭配箱內衣物。", "Нажмите, чтобы удалить, а затем упаковывать 8 предметов, включая обувь и платье или отдельно. Повторно использовать только эти части на дороге.", "Tocca per rimuovere, poi imballare 8 articoli tra cui scarpe e un vestito o separati. Riutilizzare solo questi pezzi sulla strada."],
+    depart: ["出发","Depart","出発","출발","Partir","Los","Salir","Partir", "Đi thôi", "Git", "Keluar", "出發", "Отъезд", "Partenza"],
+    repack: ["重新装箱","Repack","詰め直す","다시 싸기","Refaire","Neu packen","Rehacer","Refazer", "Đóng gói lại", "Yeniden paketle", "Diterima kembali", "重新裝箱", "Перепаковка", "Riconfezionare"],
+    confirm: ["重新装箱会清空本次三套搭配，保留最高分。继续吗？","Clear these three looks and keep your best score?","最高点を残して3コーデを消しますか？","최고점을 남기고 세 코디를 지울까요?","Effacer les trois tenues en gardant le record ?","Drei Looks löschen und Bestwert behalten?","¿Borrar los tres conjuntos y guardar el récord?","Apagar os três looks e manter o recorde?", "Để xong 3 cái này và giữ điểm số tốt nhất của mình?", "Bu üç bakışı temizleyip en iyi puanını tutabilir misin?", "Menghapus tiga penampilan ini dan menjaga skor terbaikmu?", "重新裝箱會清空本次三套搭配，保留最高分。繼續嗎？", "Очистить эти три вида и сохранить свой лучший результат?", "Cancellare questi tre look e mantenere il vostro punteggio migliore?"],
+    print: ["三联明信片","Triptych","三連ポストカード","세 장 엽서","Carte triptyque","Dreierkarte","Tríptico","Tríptico", "Ba phần", "Triptik", "Kartu pos tripleks", "三聯明信片", "Триптих", "Trittico"]
   };
   BooplandI18n.register('paper-wardrobePlus', Object.fromEntries(BooplandI18n.languages.map(({code}, i) =>
     [code, Object.fromEntries(Object.entries(extraText).map(([key, values]) => [key, values[i]]))])));
@@ -78,6 +78,20 @@
     bottom:['sagePleats','cuffJeans','cargoJeans','slimJeans','flareJeans','denimShorts','graphiteYoga','runShorts','denimMini','lilacYoga','courtSkirt','roseMini','trackPants','tierMini','latteMini'],
     accessory:['rubyHeart','jadeDrop','moonChain','daisyChain','pearlBangle','goldCuff','jadeBangle','silkBand','leatherWatch','petalWatch','sportWatch','goldWatch','crystalCrown','daisyCrown','roundSpecs','sunSpecs']
   };
+  function loadCards(container){
+    for(const image of container.querySelectorAll('image[data-sprite]')){
+      const id=image.dataset.sprite;
+      loadWardrobeLayer(window.WardrobeCardFiles[id]).then(()=>{
+        if(!image.isConnected)return;
+        const src=window.WardrobeSprites[id][2];
+        if(!src)throw Error('Missing card '+id);
+        image.setAttribute('href',src);
+        image.removeAttribute('data-sprite');
+      }).catch(()=>{
+        if(image.isConnected)image.ownerSVGElement.replaceWith(I.t('wardrobeLayers.failed'));
+      });
+    }
+  }
   function renderItems(){
     const scroll=$('closet-scroll').scrollTop;
     const first=featured[category]||[];
@@ -90,6 +104,7 @@
         ${A.thumbnail(item)}<span class="item-name">${escape(name(item.id))}</span><span class="item-tags">${escape(tags||t(item.category))}</span>
         <i class="mark">${A.icon(locked?'lock':'check')}</i><small class="used" hidden></small></button>`;
     }).join('');
+    loadCards($('items'));
     $('closet-scroll').scrollTop=scroll;
     updateItemBadges();
   }
@@ -216,6 +231,7 @@
     $('dialog').dataset.kind=view.type;
     $('dialog-title').textContent=title;
     $('dialog-content').innerHTML=content;
+    loadCards($('dialog-content'));
     // Saved looks can include pieces not yet tried during this session.
     for(const image of $('dialog-content').querySelectorAll('image[data-layer]')){
       const id=image.dataset.layer;

@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Leia as fintas e as curvas em dez pênaltis e dispute a copa da escola."
+    },
+    "vi": {
+      "description": "Đọc những lời giả vờ, đánh giá những cú xoay và ghi 6 trong 10 điểm để tiến vào vòng chung kết."
+    },
+    "tr": {
+      "description": "Okul kupasında ilerlemek için sahteleri oku, döngüleri değerlendir ve ondan altı tanesini kurtar."
+    },
+    "id": {
+      "description": "Baca pertunjukan, menilai curl dan menyimpan enam dari sepuluh untuk maju di piala sekolah."
+    },
+    "zh-TW": {
+      "description": "十球定勝負。識破假動作，預判弧線，撲向校園杯冠軍。"
+    },
+    "ru": {
+      "description": "Читайте притворства, судить завитки и сохранить шесть из десяти, чтобы продвинуться в школьной чашке."
+    },
+    "it": {
+      "description": "Leggere finte, giudicare il ricciolo e salvare sei su dieci per avanzare nella coppa della scuola."
     }
   }
 }

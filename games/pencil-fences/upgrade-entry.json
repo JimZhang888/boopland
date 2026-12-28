@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Siga os números e forme uma única cerca fechada em 36 campos e no desafio diário."
+    },
+    "vi": {
+      "description": "Theo các con số để tạo một vòng tròn trong 36 ô và một câu đố hàng ngày."
+    },
+    "tr": {
+      "description": "36 alan ve günlük bir puzzle'da bir döngü yapmak için sayıları takip edin."
+    },
+    "id": {
+      "description": "Ikuti angka untuk membuat satu lingkaran di 36 lapangan dan teka-teki sehari-hari."
+    },
+    "zh-TW": {
+      "description": "按數字把田埂連成一圈圍欄，挑戰 36 張謎田和每日一題。"
+    },
+    "ru": {
+      "description": "Следуйте номера, чтобы сделать один петля в 36 областях и ежедневной головоломки."
+    },
+    "it": {
+      "description": "Seguire i numeri per fare un ciclo in 36 campi e un puzzle giornaliero."
     }
   }
 }

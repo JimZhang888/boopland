@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Rebata três meteoros, atravesse portais da maré e acenda LUNA para dobrar os pontos."
+    },
+    "vi": {
+      "description": "Lật ba thiên thạch, biến dạng qua cổng thủy triều và bắn LUNA để có điểm đôi."
+    },
+    "tr": {
+      "description": "Üç meteoru çevir, gelgit kapılarının içinden geç ve çift puan için LUNA'yı yak."
+    },
+    "id": {
+      "description": "Flip tiga meteor, warp melalui gerbang pasang dan cahaya LUNA untuk poin ganda."
+    },
+    "zh-TW": {
+      "description": "撥動鉛筆擋板，接住三顆流星，穿越潮汐之門，點亮 LUNA 賺雙倍分。"
+    },
+    "ru": {
+      "description": "Перевернуть три метеора, кривизна через приливные ворота и свет LUNA для двойных очков."
+    },
+    "it": {
+      "description": "Capovolgi tre meteore, attraversa i cancelli di marea e illumina LUNA per ottenere punti doppi."
     }
   }
 }

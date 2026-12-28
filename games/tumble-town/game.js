@@ -305,7 +305,8 @@
     if($("#saved").textContent!==text){
       $("#saved").textContent=text;
     }
-    $("#goal").ariaLabel=t("goal",{n,m:total});
+    const goalText=t("goal",{n,m:total});
+    if($("#goal").ariaLabel!==goalText) $("#goal").ariaLabel=goalText;
     if($("#moves").textContent!==String(moves))$("#moves").textContent=moves;
   }
   function refresh(){

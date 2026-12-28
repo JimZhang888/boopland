@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Captions";
-  src: url("../../assets/fonts/huiwen-lobby-introductions.woff2") format("woff2");
+  src: url("huiwen-introductions.woff2?v=5dfd06da353a") format("woff2");
   font-display: swap;
   unicode-range: U+3400-9FFF;
 }
 @font-face {
   font-family: "Album";
-  src: url("../../assets/fonts/huiwen-lobby-later-titles.woff2") format("woff2");
+  src: url("huiwen-later-titles.woff2?v=947a7d53402b") format("woff2");
   font-display: swap;
   unicode-range: U+3400-9FFF;
 }

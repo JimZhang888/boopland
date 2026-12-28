@@ -13,10 +13,10 @@ test('24 authored, connected rooms have distinct geometry and bounded content',(
   assert.equal(E.stats(E.create()).total,74);
   for(const r of E.ROOMS){assert.ok(r.seals.length>=2);assert.ok(r.route.length>=3);assert.ok(r.stamp.y>=E.R);for(const b of [...r.platforms,...r.walls,...r.barriers])assert.ok(b.w>0&&b.h>0&&b.x>=0&&b.x+b.w<=E.W);}
 });
-test('all eight dictionaries cover every static and dynamic key without Chinese fallback',()=>{
-  assert.deepEqual(Object.keys(locales),['zh-CN','en','ja','ko','fr','de','es','pt-BR']);
+test('all fourteen dictionaries cover every static and dynamic key without Chinese fallback',()=>{
+  assert.deepEqual(Object.keys(locales),['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']);
   const keys=Object.keys(locales.en).sort();
-  for(const [lang,d]of Object.entries(locales)){assert.deepEqual(Object.keys(d).sort(),keys);for(const [key,value]of Object.entries(d)){assert.equal(typeof value,'string');assert.ok(value.length>0);if(['en','fr','de','es','pt-BR'].includes(lang))assert.ok(!/[\u3400-\u9fff]/.test(value),lang+'/'+key);}}
+  for(const [lang,d]of Object.entries(locales)){assert.deepEqual(Object.keys(d).sort(),keys);for(const [key,value]of Object.entries(d)){assert.equal(typeof value,'string');assert.ok(value.length>0);if(['en','fr','de','es','pt-BR','vi','tr','id','ru','it'].includes(lang))assert.ok(!/[\u3400-\u9fff]/.test(value),lang+'/'+key);}}
 });
 test('ground is stable for a full minute and input speed is bounded',()=>{
   const s=fixture();tick(s,7200);assert.equal(s.player.y,507);assert.equal(s.player.grounded,true);assert.equal(s.player.vy,0);assert.equal(s.deaths,0);

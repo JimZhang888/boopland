@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Jornada de bolinhas",
       "description": "Mire nos pinos estelares, transforme cada acerto em dano e monte sua bolsa por três regiões."
+    },
+    "vi": {
+      "title": "Hành trình qua đinh",
+      "description": "Nhắm vào một bảng đèn sao, biến mỗi viên đá trúng vào hư hại chiến đấu, và xây dựng túi của bạn trên ba vùng hoang dã."
+    },
+    "tr": {
+      "title": "Çivili yolculuk",
+      "description": "Yıldızlı bir çubuk tahtayı hedef alın, her mermi vuruşunu savaş hasarına çevirin ve çantanızla üç vahşi bölgeyi keşfedin."
+    },
+    "id": {
+      "title": "Ekspedisi Pasak",
+      "description": "Arahkan ke papan peg yang berbintang, mengubah setiap batu yang dihantam menjadi kerusakan pertempuran, dan bangun tasmu di tiga wilayah liar."
+    },
+    "zh-TW": {
+      "title": "釘陣旅人",
+      "description": "瞄準星光釘陣，用彈珠的每次碰撞結算戰鬥，構築郵袋並穿過三幕山野。"
+    },
+    "ru": {
+      "title": "Путь среди колышков",
+      "description": "Нацеливайтесь на звездообразную доску, превращайте каждый удар в боевой урон и собирайте свой мешок в трех диких регионах."
+    },
+    "it": {
+      "title": "Viaggio tra i pioli",
+      "description": "Mira a una tavola di peg stellata, trasforma ogni marmo colpito in danni da battaglia e costruisci il tuo sacco in tre regioni selvagge."
     }
   }
 }

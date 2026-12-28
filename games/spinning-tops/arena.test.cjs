@@ -62,7 +62,7 @@ test('Translations have all eight entries and match the catalogue',()=>{
   const vm=require('node:vm'),fs=require('node:fs'),cat=require('./catalog-entry.json');
   let rows;
   vm.runInNewContext(fs.readFileSync(require.resolve('./words.js'),'utf8'),{BooplandI18n:{register:(scope,dict)=>{rows=dict}}});
-  assert.equal(Object.keys(rows).length,8);
+  assert.equal(Object.keys(rows).length,14);
   for(const [lang,row] of Object.entries(rows)){
     for(const [id,v] of Object.entries(row))assert(v,lang+' '+id);
     assert.equal(row.title,lang==='zh-CN'?cat.title:cat.locales[lang].title);

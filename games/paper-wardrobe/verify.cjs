@@ -2,6 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const c={window:{BooplandI18n:{register:(_,messages)=>c.messages=messages}}};vm.createContext(c);
 for(const file of ['engine.js','scene-art.js','wardrobe-art.js','wear-art.js','model.js','art.js','translations.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),c);
 require('../../scripts/wardrobe-packs.cjs').read(__dirname,c,c.window.WardrobeFiles);
+require('../../scripts/wardrobe-packs.cjs').read(__dirname,c,c.window.WardrobeCardFiles);
 const E=c.window.PaperWardrobe,A=c.window.WardrobeArt,state=E.freshState();
 assert.equal(E.items.length,139);assert.equal(E.unlocked(state).length,127);assert.equal(E.tasks.length,12);
 assert.equal(new Set(E.items.map(x=>x.id)).size,E.items.length);

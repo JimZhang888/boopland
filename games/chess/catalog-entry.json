@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Xadrez de papel",
       "description": "Jogue três partidas contra o computador em um tabuleiro desenhado, com dois níveis, desfazer e salvamento automático."
+    },
+    "vi": {
+      "title": "Cờ vua",
+      "description": "Chơi một trận đấu ba ván với máy tính trên một bảng vẽ tay, với hai cấp độ, hủy và tự động lưu."
+    },
+    "tr": {
+      "title": "Kâğıt satranç",
+      "description": "Bilgisayara karşı el çizimi bir tahta üzerinde üç maç oynayın, iki seviye, geri alma ve otomatik kaydetme."
+    },
+    "id": {
+      "title": "Catur Kertas",
+      "description": "Mainkan pertandingan tiga-permainan melawan komputer pada papan yang digambar tangan, dengan dua tingkat, membatalkan dan autosave."
+    },
+    "zh-TW": {
+      "title": "紙上國際象棋",
+      "description": "在手繪棋盤上與電腦對弈，輪換黑白完成三局棋會；兩檔難度，可悔棋與續玩。"
+    },
+    "ru": {
+      "title": "Шахматы на бумаге",
+      "description": "Играть в три игры матч против компьютера на доске, нарисованной вручную, с двумя уровнями, отменить и автосохранения."
+    },
+    "it": {
+      "title": "Scacchi di carta",
+      "description": "Gioca una partita di tre partite contro il computer su una scheda disegnata a mano, con due livelli, annullare e salvare automaticamente."
     }
   },
   "cover": "./games/chess/cover-art-v2.webp"

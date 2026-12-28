@@ -12,6 +12,12 @@
     "fr": {"title":"Avions en papier","description":"Plie les ailes, ajoute un trombone et vise les cerceaux. Compare les vols dans le même vent."},
     "de": {"title":"Papierflieger-Labor","description":"Falte die Flügel, steck eine Büroklammer an und flieg durch die Ringe. Vergleiche Flüge bei gleichem Wind."},
     "es": {"title":"Alas de papel","description":"Dobla las alas, añade un clip y apunta a los aros. Compara tus vuelos con el mismo viento."},
-    "pt-BR": {"title":"Asas de papel","description":"Dobre as asas, prenda um clipe e mire nos aros. Compare os voos com o mesmo vento."}
+    "pt-BR": {"title":"Asas de papel","description":"Dobre as asas, prenda um clipe e mire nos aros. Compare os voos com o mesmo vento."},
+    "vi": {"title":"Thử cánh giấy","description":"Gấp một chiếc máy bay, thêm một cái kẹp giấy và đưa nó qua vòng tròn. So sánh hai chuyến bay cùng một hướng gió."},
+    "tr": {"title":"Kâğıt kanat testi","description":"Bir planör katla, bir kâğıt klipsi ekle ve onu halkalardan geçir. Aynı rüzgarda iki uçuş karşılaştır."},
+    "id": {"title":"Uji Sayap Kertas","description":"Lipatkan sebuah glider, tambahkan klip kertas dan kirimkan melalui lingkaran. Bandingkan dua penerbangan di angin yang sama."},
+    "zh-TW": {"title":"紙翼試飛場","description":"折一架紙飛機，夾上回形針。試試同一陣風裡，哪對翅膀飛得更遠？"},
+    "ru": {"title":"Испытание крыльев","description":"Сложите планер, добавьте скрепку и отправьте его через обруч. Сравнить два полета в одном ветре."},
+    "it": {"title":"Ali di carta in prova","description":"Piegare un aliante, aggiungere una graffetta e inviarlo attraverso i cerchi. Confronta due voli nello stesso vento."}
   }
 }

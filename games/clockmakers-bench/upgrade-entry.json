@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Encaixe engrenagens em dois níveis e ajuste o sentido e as voltas dos ponteiros em 30 reparos e um desafio diário."
+    },
+    "vi": {
+      "description": "Đặt bánh răng trên hai lớp và phù hợp với cả hai hướng của tay và chuyển trong 30 sửa chữa và một lệnh hàng ngày."
+    },
+    "tr": {
+      "description": "İki katmanlı dişlileri tak ve her iki elin yönünü ve dönüşünü 30 tamir ve günlük bir emre göre eşleştir."
+    },
+    "id": {
+      "description": "Menyesuaikan roda gigi di dua lapisan dan sesuaikan arah kedua tangan dan putaran dalam 30 perbaikan dan perintah sehari-hari."
+    },
+    "zh-TW": {
+      "description": "挑齒輪、換層傳動，校準雙針的轉向和圈數。完成 30 張維修單，再試每日單。"
+    },
+    "ru": {
+      "description": "Настройте колеса на двух слоях и соответствуйте направлениям и поворотам обеих рук в 30 ремонтах и ежедневном заказе."
+    },
+    "it": {
+      "description": "Montare gli ingranaggi su due strati e abbinare le direzioni e le rotazioni di entrambe le mani in 30 riparazioni e un ordine giornaliero."
     }
   }
 }

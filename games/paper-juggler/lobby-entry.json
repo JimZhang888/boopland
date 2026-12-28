@@ -38,6 +38,30 @@
     "pt-BR": {
       "title": "Malabarista de papel",
       "description": "Passe três bolas estampadas de uma mão à outra. Cada acerto em sequência vale um ponto a mais."
+    },
+    "vi": {
+      "title": "Tung hứng giấy",
+      "description": "Đánh bóng, nhẫn và khăn. Trộn lẫn những cú ném cao và thấp trong 8 màn."
+    },
+    "tr": {
+      "title": "Kâğıt hokkabaz",
+      "description": "Toplar, yüzükler ve şallar. Sekiz bölüm boyunca yüksek ve düşük atışları karıştır."
+    },
+    "id": {
+      "title": "Pesulap Kertas",
+      "description": "Juggle bola, cincin dan scarf. Campurkan lemparan tinggi dan rendah melalui delapan aksi."
+    },
+    "zh-TW": {
+      "title": "紙偶雜耍",
+      "description": "雙手拋接花球、飛環和絲巾，練出高低連拋，挑戰八幕演出。"
+    },
+    "ru": {
+      "title": "Бумажный жонглёр",
+      "description": "Жунгли мячи, кольца и шарфы. Смешайте высокие и низкие броски через восемь актов."
+    },
+    "it": {
+      "title": "Giocoliere di carta",
+      "description": "Giocoleria con palline, anelli e sciarpe. Mescolare alti e bassi lanci attraverso otto atti."
     }
   }
 }

@@ -130,10 +130,10 @@ test('invalid coordinates and difficulty cannot corrupt a board; seeded layouts 
   assert.equal(new Set(game.neighbors(9)).size, 8);
 });
 
-test('all eight translations have matching keys, interpolation fields and page bindings', () => {
+test('all fourteen translations have matching keys, interpolation fields and page bindings', () => {
   let dictionaries;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register(scope, data) { assert.equal(scope, 'pencilMines'); dictionaries = data; } } });
-  const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'];
+  const languages = ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'];
   assert.deepEqual(Object.keys(dictionaries), languages);
   const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
   for (const language of languages) {
@@ -161,7 +161,7 @@ test('entry assets are local, lobby entry is unique, and all card translations e
   assert.equal(entries.length, 1);
   assert.equal(entries[0].title, '铅笔扫雷');
   assert.ok(fs.existsSync(path.resolve(__dirname, '../..', entries[0].cover)));
-  assert.equal(Object.keys(entries[0].locales).length, 7);
+  assert.equal(Object.keys(entries[0].locales).length, 13);
 });
 
 test('daily openings at all sizes are logically solvable, deterministic and unspoiled', () => {

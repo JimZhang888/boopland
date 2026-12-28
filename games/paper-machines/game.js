@@ -7,7 +7,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("machineMedal", {
   "fr": {"solo": "Un moteur", "clean": "Sans casse"},
   "de": {"solo": "Ein Antriebsrad", "clean": "Ohne Bruch"},
   "es": {"solo": "Un motor", "clean": "Sin roturas"},
-  "pt-BR": {"solo": "Um motor", "clean": "Sem quebras"}
+  "pt-BR": {"solo": "Um motor", "clean": "Sem quebras"},
+  "vi": {"solo": "Một động cơ", "clean": "Không nghỉ"},
+  "tr": {"solo": "Bir motor", "clean": "Ara vermeyin"},
+  "id": {"solo": "Satu motor", "clean": "Tidak ada istirahat"},
+  "zh-TW": {"solo": "單動力輪", "clean": "零斷裂"},
+  "ru": {"solo": "Один мотор", "clean": "Без перерывов"},
+  "it": {"solo": "Un solo motore", "clean": "Nessuna pausa"}
 });
 const E=PaperMachine,$=id=>document.getElementById(id),t=(k,v)=>BooplandI18n.t('pm.'+k,v),C=$('canvas'),ctx=C.getContext('2d'),dlg=$('dialog');
 const KEY='boopland-paper-machines-v1';let storageOK=true,saveData={version:1,current:0,drafts:{},wins:{},medals:[],slots:[],intro:false};

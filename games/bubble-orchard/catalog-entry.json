@@ -32,6 +32,30 @@
     "pt-BR": {
       "title": "Pomar de bolhas",
       "description": "Mire, use ricochetes e junte três frutas para colher cachos. Explore 24 níveis das estações ou o pomar infinito."
+    },
+    "vi": {
+      "title": "Vườn bong bóng",
+      "description": "Nhắm, nhảy và kết hợp ba để thu hoạch trái cây rơi. Khám phá 24 cấp độ theo mùa hoặc một vườn trái cây vô tận."
+    },
+    "tr": {
+      "title": "Baloncuk bahçesi",
+      "description": "Nişan al, sıçra ve düşen meyveleri hasat etmek için üç eşle. 24 mevsimsel seviye veya sonsuz bir bahçeyi keşfedin."
+    },
+    "id": {
+      "title": "Kebun Gelembung",
+      "description": "Aim, melompat dan match tiga untuk memanen buah jatuh. Jelajahi 24 tingkat musim atau kebun buah yang tak berakhir."
+    },
+    "zh-TW": {
+      "title": "泡泡果園",
+      "description": "瞄準、反彈、三連採收，讓懸空果泡成串落下。漫遊四季 24 關，或挑戰無盡果園。"
+    },
+    "ru": {
+      "title": "Сад пузырьков",
+      "description": "Цель, прыжок и матч три для сбора падающего фруктов. Исследуйте 24 сезонных уровней или бесконечный сад."
+    },
+    "it": {
+      "title": "Frutteto di bolle",
+      "description": "Mira, rimbalza e abbinali tre per raccogliere i frutti che cadono. Esplora 24 livelli stagionali o un frutteto infinito."
     }
   },
   "cover": "./games/bubble-orchard/cover-art-v2.webp"

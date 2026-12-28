@@ -95,10 +95,10 @@ test('browser: static HTTP serving loads relative assets, skips local analytics 
  try{const context=await browser.newContext();const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});page.on('request',r=>requests.push(r.url()));await page.goto('http://127.0.0.1:'+server.address().port+'/games/charm-reels/index.html?lang=fr');await page.locator('#modal-actions .primary').click();await page.locator('#primary').click();assert.equal((await page.evaluate(()=>CharmApp.getState())).phase,'select');assert.equal(await page.locator('html').getAttribute('lang'),'fr');assert.ok(requests.every(u=>u.startsWith('http://127.0.0.1:')));assert.ok(!requests.some(u=>u.includes('/insights/')));assert.deepEqual(errors,[]);await context.close();}
  finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
-test('browser: all eight languages, save reload, damaged-save fallback and blocked storage',async()=>{
+test('browser: all fourteen languages, save reload, damaged-save fallback and blocked storage',async()=>{
  const browser=await chromium.launch({executablePath:CHROME,headless:true});
  try{
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
    const {context,page,errors}=await setup(browser,{width:1280,height:720},lang);await page.locator('#modal-actions .primary').click();await page.locator('#primary').click();await page.locator('.tile[data-index="1"]').click();
    const before=await page.evaluate(()=>CharmApp.getState());await page.reload();await page.locator('#modal-actions .primary').click();assert.deepEqual(await page.evaluate(()=>CharmApp.getState()),before);
    await page.locator('#secondary').click();const expected=E.reduce(before,{type:'reroll'});assert.deepEqual(await page.evaluate(()=>CharmApp.getState()),expected);

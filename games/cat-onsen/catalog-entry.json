@@ -33,6 +33,30 @@
     "pt-BR": {
       "title": "Termas do Gato",
       "description": "Combine quartos, banhos e refeições para atrair hóspedes raros."
+    },
+    "vi": {
+      "title": "Suối nóng mèo",
+      "description": "Cặp phòng, bồn tắm và bữa ăn để chào đón khách hiếm hoi."
+    },
+    "tr": {
+      "title": "Kedi kaplıcası",
+      "description": "Nadir misafirleri karşılamak için çift odalar, banyolar ve yemek."
+    },
+    "id": {
+      "title": "Pemandian Kucing",
+      "description": "Pair kamar, mandi dan makanan untuk menyambut tamu langka."
+    },
+    "zh-TW": {
+      "title": "貓咪溫泉旅館",
+      "description": "配好房間、溫泉和飯菜，邀稀客來泡湯。"
+    },
+    "ru": {
+      "title": "Кошачий курорт",
+      "description": "Пары комнат, ванных комнат и блюд, чтобы приветствовать редких гостей."
+    },
+    "it": {
+      "title": "Terme per gatti",
+      "description": "Accoppia camere, bagni e pasti per accogliere ospiti rari."
     }
   }
 }

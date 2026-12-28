@@ -285,9 +285,9 @@ test('corrupt, oversized, forged and future-version saves fail safely', () => {
   ];
   for (const change of cases) assert.equal(S.restore(JSON.stringify({ ...valid, ...change })), null, JSON.stringify(change));
 });
-test('eight dictionaries have every key, every placeholder and every static UI binding', () => {
+test('fourteen dictionaries have every key, every placeholder and every static UI binding', () => {
   const messages = require('./translations');
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const base = messages.en, names = Object.keys(base).sort(), placeholders = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [language, dict] of Object.entries(messages)) {
     assert.deepEqual(Object.keys(dict).sort(), names, language);

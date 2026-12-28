@@ -48,6 +48,35 @@
       'Segure para mergulhar · Solte e pule|Segure para mergulhar|Solte!',
       'Segure a tela ou a barra de espaço para mergulhar. Solte para pular. Quanto mais fundo, mais alto será o salto.|Solte na seta debaixo da água e siga os pontos pelos aros. Pressione no ar para descer mais rápido.|Alcance a meta de aros para avançar. Pegue todos para ganhar três estrelas. Passe pelo centro e faça sequências para marcar mais.|No modo sem fim, cada erro custa um coração. Recupere um a cada oito aros seguidos.',
       'Continuar|Repetir|Avançar|Entendi|Você chegou!|Tente de novo|Todos os aros!|Fim da viagem|Novo recorde|Pontos|Melhor série|No centro|Aros {n} / {max}|Faltam {n}|Recorde|Rota {n}|Mergulhe!|Mais fundo|Menos fundo|Cedo demais|Tarde demais'
+    ],
+    "vi": [
+      "Cá heo lướt sóng|Vịnh Beacon|Đảo Mill|Biển Mặt Trăng|Vô tận|Du lịch|Bật âm|Tắt tiếng|Cách chơi|Tạm dừng|Đóng", "Giữ để lặn · Thả để nhảy|Giữ để lặn|Thả ra!",
+      "Nhấn nút màn hình hoặc Space để lặn. Thả ra nhảy. Lặn sâu hơn để nhảy cao hơn.|Thả ở mũi tên dưới nước và theo dấu chấm qua vòng tròn. Giữ trong không khí để hạ nhanh hơn.|Đến mục tiêu vòng để đi qua. Cứ lấy mỗi chiếc nhẫn là 3 sao. Chains và center hit nhận thêm điểm.|Trong Endless, một sai lầm sẽ tốn một trái tim. Cứ mỗi tám vòng liên tiếp thì được một vòng.",
+      "Tiếp tục|Thử lại|Tiếp|Đã hiểu|Làm được rồi!|Thử lại|Tất cả các vòng!|Chuyến đi kết thúc|Kỷ lục mới|Điểm|Chuỗi tốt nhất|Trung tâm|Vòng {n} / {max}|Cần thêm {n} người|Điểm tốt nhất|Chuyến bay {n}|Lặn!|Lặn sâu hơn|Lặn ít đi|Quá sớm|Quá muộn"
+    ],
+    "tr": [
+      "Dalgadaki yunus|Lighthouse Cove|Windmill Adası|Ay Denizi|Sonsuz|Seyahat|Ses açık|Sessize al|Nasıl oynanır|Duraklat|Kapat", "Tut, dal · Bırak, sıçra|Tut, dal|Bırak!",
+      "Ekranı veya Uzayı dalmak için tut. Atlamak için bırak. Daha yüksek atlamak için daha derine dal.|Su altındaki okta bırak ve halkaların içindeki noktaları takip et. Havada dur, daha hızlı düşeceksin.|Pas vermek için ringe ulaş. Üç yıldız için her yüzüğü al. Zincirler ve merkez vuruşları ekstra puan kazanır.|Endless'ta, bir hata bir kalbe mal olur. Arka arkaya sekiz yüzük aldıkça bir tane geri alırsın.",
+      "Devam et|Tekrar dene|İleri|Anladım|Başardık!|Tekrar dene|Tüm halkalar!|Yolculuk bitti|Yeni kayıt|Puan|En iyi zincir|Merkezi vuruşlar|Yüzükler {n} / {max}|{n} daha lazım|En iyi puan|NGC {n} için sonuçlar|Dal!|Daha derine dal|Daha az dal|Çok erken|Çok geç"
+    ],
+    "id": [
+      "Lumba-Lumba Berselancar|Lighthouse Bay|Windmill Island|Bulan laut|Tanpa batas|Perjalanan|Suara aktif|Bisukan|Cara bermain|Jeda|Tutup", "Tahan untuk menyelam · Lepas untuk lompat|Tahan untuk menyelam|Lepaskan!",
+      "Tahan layar atau Space untuk menyelam. Lepaskan untuk melompat. Selam lebih dalam untuk melompat lebih tinggi.|Lepaskan pada panah bawah air dan ikuti titik-titik melalui cincin. Tahan di udara untuk jatuh lebih cepat.|Mencapai target cincin untuk melewati. Dapatkan setiap cincin untuk tiga bintang. Rantai dan pusat hits mendapatkan poin tambahan.|Di Endless, kegagalan akan menghabiskan hati. Dapatkan satu kembali untuk setiap delapan cincin berturut-turut.",
+      "Lanjutkan|Coba lagi|Lanjut|Paham|Berhasil!|Coba lagi|Semua cincin!|Perjalanan berakhir|Rekor Baru|Skor|Rantai terbaik|Tepat di tengah|{n} dari {max}|{n} lebih diperlukan|Skor terbaik|Prosedur {n}|Selam!|Selam lebih dalam|Selam kurang|Terlalu cepat|Terlambat"
+    ],
+    "zh-TW": [
+      "海豚逐浪|燈塔灣|風車島|月牙海|無盡連環|航程圖|開啟聲音|關閉聲音|怎麼玩|暫停|關閉", "按住下潛　鬆開躍起|按住下潛|鬆開！", "按住畫面或空格下潛，鬆開躍起。潛得越深，跳得越高。|在水下箭頭處鬆開，沿虛線穿環。空中再按可加快落水。|穿夠目標數就過關，全收集得三星。連穿和穿過環心得分更高。|無盡模式漏一環扣一顆心，每連穿八環補一顆。",
+      "繼續|重試|下一程|知道了|順利抵達|再試一次|完美穿環|航程結束|新紀錄|得分|最長連環|正中環心|穿環 {n} / {max}|還差 {n} 環|最高分|第 {n} 程|下潛！|再潛深點|潛淺一點|松早了|松晚了"
+    ],
+    "ru": [
+      "Дельфин на волне|Бикон-Бей|Милл-Айл|Лунное море|Без конца|Путевые расходы|Звук вкл.|Без звука|Как играть|Пауза|Закрыть", "Держи — нырок · Отпусти — прыжок|Держи — нырок|Отпусти!",
+      "Держите экран или пространство, чтобы погрузиться. Отпустите, чтобы прыгать. Погружение глубже, чтобы прыгать выше.|Отпустите на подводной стрелке и следуйте точкам через кольца. Держите в воздухе, чтобы падать быстрее.|Достичь кольцо цель, чтобы пройти. Получить каждое кольцо для трех звезд. Цепи и центр hits зарабатывают дополнительные очки.|В Endless, промах стоит сердца. Получите один обратно за каждые восемь колец подряд.",
+      "Продолжить|Ещё раз|Далее|Понятно|Сделал!|Ещё раз|Все кольца!|Путешествие по|Новый рекорд|Счёт|Лучшая цепь|Центральные удары|Кольца {n} / {max}|Необходимо еще {n}|Лучший результат|Поездка {n}|Дайв!|Погружение глубже|Дайв меньше|Рано|Поздно"
+    ],
+    "it": [
+      "Delfino sulle onde|Guida di Lighthouse Bay|Hotel a Mill Isle|Luna di Mare|Infinito|Viaggi|Audio attivo|Silenzia|Come si gioca|Pausa|Chiudi", "Tieni per tuffarti · Lascia per saltare|Tieni per tuffarti|Libera!",
+      "Tenere premuto lo schermo o lo spazio per immergersi. Rilasciare per saltare. Tuffati più in profondità per saltare più in alto.|Rilasciare alla freccia subacquea e seguire i punti attraverso gli anelli. Tenere in aria per cadere più velocemente.|Raggiungere l'obiettivo dell'anello per passare. Ottenere ogni anello per tre stelle. Catene e colpi di centro guadagnano punti extra.|In Endless, un errore costa un cuore. Ottieni uno indietro per ogni otto anelli di fila.",
+      "Riprendi|Riprova|Avanti|Capito|Ce l'ho fatta!|Riprova|Tutti gli anelli!|Il viaggio è finito|Nuovo record|Punti|La migliore catena|Hits del centro|Anelli {n} / {max}|{n} più necessari|Miglior punteggio|Viaggio {n}|Tuffati!|Più in profondità|Immergersi meno|Troppo presto|Troppo tardi"
     ]
   };
   const locales = {};

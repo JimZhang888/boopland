@@ -5,8 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const messages = require('./translations.js');
 
-test('all eight languages have the same complete message keys and interpolation fields', () => {
-  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR'].sort());
+test('all fourteen languages have the same complete message keys and interpolation fields', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['zh-CN', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'pt-BR', 'vi', 'tr', 'id', 'zh-TW', 'ru', 'it'].sort());
   const reference = Object.keys(messages.en).sort();
   const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
   for (const [language, catalogue] of Object.entries(messages)) {
@@ -36,7 +36,7 @@ test('static translated text and all local entry resources exist without modules
   assert.equal(/type="module"/.test(html), false);
 });
 
-test('catalog record uses the assigned path, category and seven complete locale pairs', () => {
+test('catalog record uses the assigned path, category and thirteen complete locale pairs', () => {
   const record = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalog-entry.json'), 'utf8'));
   assert.equal(record.title, '纸间接龙');
   assert.equal(record.category, '棋牌');

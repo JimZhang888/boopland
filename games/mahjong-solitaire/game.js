@@ -600,7 +600,14 @@
   const stopDrag = () => { if (drag?.moved) suppressClickUntil = performance.now() + 250; drag = null; };
   window.addEventListener('pointerup', stopDrag); window.addEventListener('pointercancel', stopDrag);
 
-  new ResizeObserver(layoutBoard).observe($('viewport'));
+  // The compact-tile hint can change the available height. Measure after layout.
+  let boardFrame = 0;
+  new ResizeObserver(() => {
+    if (!boardFrame) boardFrame = requestAnimationFrame(() => {
+      boardFrame = 0;
+      layoutBoard();
+    });
+  }).observe($('viewport'));
   window.addEventListener('boopland:languagechange', () => {
     render(); updateMode(); if ($('result-dialog').open) refreshResult(); $('close-help').textContent = t(helpReturn === 'menu' ? 'menu' : 'close');
   });

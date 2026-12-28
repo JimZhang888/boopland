@@ -141,9 +141,9 @@ test('every saved symbol or charm ID rejects coercible nested arrays and non-str
  }
  const invalidBoard=selecting.board.slice();invalidBoard[0]=['seed'];assert.throws(()=>E.evaluate(invalidBoard),/invalid board/);
 });
-test('all eight languages cover every UI, symbol and charm key with real localized values',()=>{
- const keys=Object.keys(L.dictionaries.en);assert.equal(L.languages.length,8);
- for(const lang of L.languages){assert.deepEqual(Object.keys(L.dictionaries[lang]),keys);for(const value of Object.values(L.dictionaries[lang])){assert.equal(typeof value,'string');assert.ok(value.length>0);if(['en','fr','de','es','pt-BR'].includes(lang))assert.ok(!/[\u3400-\u9fff]/.test(value),lang+': '+value);}}
+test('all fourteen languages cover every UI, symbol and charm key with real localized values',()=>{
+ const keys=Object.keys(L.dictionaries.en);assert.equal(L.languages.length,14);
+ for(const lang of L.languages){assert.deepEqual(Object.keys(L.dictionaries[lang]),keys);for(const value of Object.values(L.dictionaries[lang])){assert.equal(typeof value,'string');assert.ok(value.length>0);if(['en','fr','de','es','pt-BR','vi','tr','id','ru','it'].includes(lang))assert.ok(!/[\u3400-\u9fff]/.test(value),lang+': '+value);}}
  E.SYMBOLS.concat(E.CHARMS).forEach(s=>assert.ok(L.dictionaries.en['name_'+s.id]));
 });
 test('independent strategy completes twelve real chapters across twenty-four seeds with legal moves',()=>{

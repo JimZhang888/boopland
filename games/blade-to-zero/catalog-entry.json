@@ -37,6 +37,30 @@
     "pt-BR": {
       "title": "Espada a zero",
       "description": "Ataque os monstros vizinhos sem voltar atrás. Ao zerar a força, saque a próxima espada."
+    },
+    "vi": {
+      "title": "Dùng kiếm về không",
+      "description": "Đánh vào quái vật lân cận mà không quay lại. Đánh Zero để rút dao tiếp theo."
+    },
+    "tr": {
+      "title": "Kılıcı sıfırla",
+      "description": "Geri dönmeden yakındaki canavarlara saldırın. Bir sonraki bıçağı çekmek için sıfıra bas."
+    },
+    "id": {
+      "title": "Pedang hingga Nol",
+      "description": "Serang monster yang berdekatan tanpa mundur. Hit nol untuk menarik pisau berikutnya."
+    },
+    "zh-TW": {
+      "title": "寶劍用到零",
+      "description": "點相鄰小怪，一路不回頭。劍力正好歸零，才能拔出下一把。"
+    },
+    "ru": {
+      "title": "Меч до нуля",
+      "description": "Удар соседних монстров без обратного следования. Нажмите на ноль, чтобы нарисовать следующий лезвие."
+    },
+    "it": {
+      "title": "Spada a zero",
+      "description": "Colpisci i mostri adiacenti senza tornare indietro. Colpire zero per disegnare la prossima lama."
     }
   }
 }

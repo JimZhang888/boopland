@@ -184,7 +184,7 @@ async function main(){
       const r=document.querySelector('#board').getBoundingClientRect();
       return {viewport:[innerWidth,innerHeight],scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],bad,board:[r.width,r.height],tile:document.querySelector('.tile').getBoundingClientRect().width};
     }
-    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
       await c.val(l=>BooplandI18n.setLanguage(l,false),lang);
       assert.equal(await c.val('document.documentElement.lang'),lang);
       assert.ok((await c.val('document.querySelector("#back").href')).includes('lang='+lang));
@@ -226,7 +226,7 @@ async function main(){
       }
     }
     result.checks.push('72 viewport/language combinations at 7×7 with all main controls visible and no page overflow; localized help and language-preserving lobby link');
-    result.checks.push('eight languages: long check/lock/hint feedback and restart/level dialogs at 320×568 and 568×320');
+    result.checks.push('fourteen languages: long check/lock/hint feedback and restart/level dialogs at 320×568 and 568×320');
     // Language changes must not alter the running puzzle.
     assert.equal((await save()).state.level,98);assert.ok((await save()).completed['0']);
     const legacy=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/legacy-v1.json'),'utf8'));
@@ -243,7 +243,7 @@ async function main(){
       assert.equal(s.status,'solved');allCompleted[level.id]={moves:s.moves,hints:s.hints,elapsedMs:s.elapsedMs};finalState=s;
     }
     await seedSavedGame(JSON.parse(E.encode(finalState,allCompleted)));
-    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']){
       await c.val(l=>BooplandI18n.setLanguage(l,false),lang);
       const text=await c.val('document.querySelector("#win-copy").textContent');assert.ok(text.includes('99'));assert.ok(!text.includes('{'));
       assert.equal(await c.val('document.querySelector("#next-level").textContent===BooplandI18n.t("pipeWorkshop.chooseLevel")'),true,lang+' all-complete action label');

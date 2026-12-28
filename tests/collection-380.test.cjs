@@ -31,7 +31,7 @@ const root = path.join(__dirname, '..'),
   ];
 const range = (n) => Array.from({ length: n }, (_, i) => i),
   R = (i) => require('../games/' + slugs[i] + '/rules.js');
-test('噗通380 · 入口、加载、本地资源、独立词典和八语卡片', () => {
+test('噗通380 · 入口、加载、本地资源、独立词典和14 语卡片', () => {
   let window = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, 'gamelist.js'), 'utf8'), { window });
   let games = Array.from(window.GAME_LIST.filter((g) => g.searchAliases?.includes('噗通380')));
@@ -54,11 +54,11 @@ test('噗通380 · 入口、加载、本地资源、独立词典和八语卡片'
       Folio: { register: (v) => (words = v) },
     });
     for (let v of Object.values(words)) {
-      assert.equal(v.length, 8);
+      assert.equal(v.length, 14);
       assert(v.every((s) => s.trim()));
     }
     assert.equal(words.title[0], g.title);
-    assert.equal(Object.keys(g.locales).length, 7);
+    assert.equal(Object.keys(g.locales).length, 13);
   });
 });
 

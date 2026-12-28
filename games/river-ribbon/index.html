@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="river-ribbon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">撕条河，搭座桥</title>
+<script src="../../game-loader.js?v=2" data-scripts="7" data-random-start></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body class="river-ribbon">
+<link href="../../assets/game-paper.css" rel="stylesheet">
+  <link rel="stylesheet" href="titles.css?v=c332d80a0b12">
+<link href="../../assets/paper-journal/book.css" rel="stylesheet">
+<main>
+ <header class="topbar">
+  <a href="../../games.html" id="back" data-i18n-label="common.back" data-i18n-title="common.back"></a>
+  <h1 data-i18n="title">撕条河，搭座桥</h1>
+  <button id="sound"></button>
+  <button id="help"></button>
+ </header>
+ <section id="binding">
+  <div id="ribbon">
+   <button id="sheets"></button>
+   <div id="chapter"></div>
+   <button id="daily"></button>
+  </div>
+  <section class="frame">
+   <div id="board" style="--ratio:1" tabindex="0" role="application" data-i18n-label="title"></div>
+  </section>
+  <div id="moves"></div>
+  <section id="strip"></section>
+  <div id="message" role="status"></div>
+  <div id="row">
+    <button id="start" class="primary"></button>
+    <button id="watch" hidden></button>
+  </div>
+  <div id="tools">
+    <button id="undo"></button>
+    <button id="redo"></button>
+    <button id="hint"></button>
+    <button id="restart"></button>
+  </div>
+ </section>
+</main>
+<dialog aria-labelledby="d-title" id="modal">
+ <div class="bar"><h2 id="d-title"></h2><button id="close"></button></div>
+ <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="../../assets/paper-journal/journal.js"></script>
+<script src="words.js"></script>
+<script src="rules.js"></script>
+<script src="levels.js"></script>
+<script src="illustrate.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

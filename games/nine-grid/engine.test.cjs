@@ -69,10 +69,10 @@ test('1,000 generated stages retain all events, a connected map and reproducible
     }
   }
 });
-test('eight complete dictionaries share interpolation fields; all static resources and lobby entry exist', () => {
+test('fourteen complete dictionaries share interpolation fields; all static resources and lobby entry exist', () => {
   let catalogue;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8'), { BooplandI18n: { register: (_, value) => catalogue = value } });
-  assert.equal(Object.keys(catalogue).length, 8);
+  assert.equal(Object.keys(catalogue).length, 14);
   for (const messages of Object.values(catalogue)) for (const [key, value] of Object.entries(catalogue.en)) {
     assert.equal(typeof messages[key], 'string', key);
     assert.deepEqual((messages[key].match(/\{\w+\}/g) || []).sort(), (value.match(/\{\w+\}/g) || []).sort(), key);
@@ -82,7 +82,7 @@ test('eight complete dictionaries share interpolation fields; all static resourc
   for (const [, key] of html.matchAll(/data-i18n(?:-label)?="nineGrid\.([^"]+)"/g)) assert.ok(catalogue.en[key], key);
   const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../gamelist.js'), 'utf8'), sandbox);
   const records = sandbox.window.GAME_LIST.filter(row => row.path === './games/nine-grid/index.html');
-  assert.equal(records.length, 1); assert.equal(Object.keys(records[0].locales).length, 7); assert.ok(fs.existsSync(path.resolve(__dirname, '../../', records[0].cover)));
+  assert.equal(records.length, 1); assert.equal(Object.keys(records[0].locales).length, 13); assert.ok(fs.existsSync(path.resolve(__dirname, '../../', records[0].cover)));
 });
 
 test('restores the exact encounter and continued random floor layout from accepted input', () => {

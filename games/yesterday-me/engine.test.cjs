@@ -64,16 +64,16 @@ test('retry keeps echoes, undo removes only the latest, and clear resets all',()
 test('won and timeout states stop simulation',()=>{
   const g=new Game();solutions[0](g);const f=g.frame;tick(g,300,I.RIGHT);assert.equal(g.frame,f);
 });
-test('all eight languages cover the same keys and valid placeholders',()=>{
+test('all fourteen languages cover the same keys and valid placeholders',()=>{
   let messages;global.BooplandI18n={register:(scope,m)=>{assert.equal(scope,'yesterday');messages=m;}};
   require('./translations.js');delete global.BooplandI18n;
-  assert.equal(Object.keys(messages).length,8);
+  assert.equal(Object.keys(messages).length,14);
   for(const [lang,dict] of Object.entries(messages)){assert.deepEqual(Object.keys(dict).sort(),Object.keys(messages.en).sort());for(const [key,value] of Object.entries(dict)){assert.equal(typeof value,'string');assert.ok(value.trim(),`${lang}.${key}`);assert.deepEqual([...value.matchAll(/\{\w+\}/g)].map(x=>x[0]).sort(),[...messages.en[key].matchAll(/\{\w+\}/g)].map(x=>x[0]).sort());}}
 });
 test('lobby entry and local resources exist, with no build or network requirement',()=>{
   const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');const root=path.resolve(__dirname,'../..');
   const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'gamelist.js'),'utf8'),ctx);
-  const entries=ctx.window.GAME_LIST.filter(e=>e.path==='./games/yesterday-me/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);assert.ok(fs.existsSync(path.join(root,entries[0].cover)));
+  const entries=ctx.window.GAME_LIST.filter(e=>e.path==='./games/yesterday-me/index.html');assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,13);assert.ok(fs.existsSync(path.join(root,entries[0].cover)));
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){assert.ok(fs.existsSync(path.resolve(__dirname,match[1].split('?')[0])),match[1]);}assert.ok(!html.includes('type="module"'));
 });
 

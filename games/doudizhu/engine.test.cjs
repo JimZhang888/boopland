@@ -114,9 +114,9 @@ test('invalid saves cannot inject ownership, turns, duplicate cards or missing s
   assert.equal(E.restore({...saved,first:4}),null);
   assert.equal(E.restore({...saved,history:Array(501).fill({})}),null);
 });
-test('eight complete dictionaries, matching variables, bindings and lobby registration', () => {
+test('fourteen complete dictionaries, matching variables, bindings and lobby registration', () => {
   let messages; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(scope,value)=>{assert.equal(scope,'ddz');messages=value;}}});
-  assert.equal(Object.keys(messages).length,8);
+  assert.equal(Object.keys(messages).length,14);
   const keys=Object.keys(messages.en).sort();
   const vars=text=>[...text.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
   for(const [lang,dict] of Object.entries(messages)) { assert.deepEqual(Object.keys(dict).sort(),keys,lang); for(const key of keys) assert.deepEqual(vars(dict[key]),vars(messages.en[key]),`${lang}.${key}`); }
@@ -124,7 +124,7 @@ test('eight complete dictionaries, matching variables, bindings and lobby regist
   for(const [,key] of html.matchAll(/data-i18n(?:-label|-title|-content)?="([^"]+)"/g)) if(!key.startsWith('common.')) assert.ok(keys.includes(key),key);
   for(const [,file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) if(!file.startsWith('#')) assert.ok(fs.existsSync(path.resolve(__dirname,file.split(/[?#]/)[0])),file);
   const context={window:{}}; vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
-  const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/doudizhu/index.html'); assert.equal(entries.length,1); assert.equal(entries[0].category,'棋牌'); assert.equal(Object.keys(entries[0].locales).length,7);
+  const entries=context.window.GAME_LIST.filter(g=>g.path==='./games/doudizhu/index.html'); assert.equal(entries.length,1); assert.equal(entries[0].category,'棋牌'); assert.equal(Object.keys(entries[0].locales).length,13);
 });
 
 const S = require('./study.js');

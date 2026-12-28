@@ -12,6 +12,12 @@
     "fr": { "title": "Chat liquide", "description": "Guidez le chat dans les tuyaux, attrapez les poissons et remplissez le bol orné d’une patte." },
     "de": { "title": "Flüssigkätzchen", "description": "Lenke das weiche Kätzchen durch die Rohre, sammle Fische und fülle den Pfotennapf." },
     "es": { "title": "Gatito líquido", "description": "Guía al gatito por los tubos, atrapa peces y llena el cuenco con huella." },
-    "pt-BR": { "title": "Gatinho líquido", "description": "Guie o gatinho pelos tubos, pegue os peixes e encha a tigela com patinha." }
+    "pt-BR": { "title": "Gatinho líquido", "description": "Guie o gatinho pelos tubos, pegue os peixes e encha a tigela com patinha." },
+    "vi": {"title":"Mèo chất lỏng","description":"Đưa một con mèo qua những ống xoắn, bắt cá và đổ đầy cốc dấu chân."},
+    "tr": {"title":"Sıvı kedi","description":"Bir kediyi dönen tüplere götürün, balık yakalayın ve pençe izi bardağını doldurun."},
+    "id": {"title":"Kucing Cair","description":"Panduan kucing squishy melalui tabung berputar, menangkap ikan dan mengisi cangkir kaki-print."},
+    "zh-TW": {"title":"液體貓咪","description":"帶軟乎乎的貓咪擠過彎管，叼上小魚，裝滿爪印杯。"},
+    "ru": {"title":"Жидкий кот","description":"Руководство мягкий кот через винтовые трубы, ловить рыбу и заполнить лап-отпечаток чашку."},
+    "it": {"title":"Gatto liquido","description":"Guida un gatto squishy attraverso tubi tortuosi, cattura pesci e riempi la tazza di impronte di zampe."}
   }
 }

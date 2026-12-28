@@ -21,6 +21,24 @@
     },
     "pt-BR": {
       "description": "Monte sequências, compare descartes e bata. Jogue até 100 ou dispute a Copa Bolota e reveja cada turno."
+    },
+    "vi": {
+      "description": "Tổ chức chạy, so sánh ném và đánh. Đua đến 100, chơi Acorn Cup và chơi lại mỗi vòng."
+    },
+    "tr": {
+      "description": "Yarış düzenle, atışları karşılaştır ve vuruş yap. 100'e kadar yarış, Acorn Cup'ta oyna ve her turda tekrar oyna."
+    },
+    "id": {
+      "description": "Atur run, bandingkan drop dan ketuk. Balap sampai 100, mainkan Piala Acorn dan mainkan lagi setiap putaran."
+    },
+    "zh-TW": {
+      "description": "拖曳手牌湊順子，比較棄牌再敲牌。挑戰百分快局與松果杯，逐手覆盤學會防下扣。"
+    },
+    "ru": {
+      "description": "Собирай ряды карт, следи за сбросом и выбирай момент для стука. Играй до ста очков или поборись за Кубок жёлудя. Разбирай раздачи, чтобы избежать подрезки."
+    },
+    "it": {
+      "description": "Disporre le corse, confrontare scarti e bussare. Raggiungi i 100 punti, gioca la Coppa delle Ghiande e rigioca ogni turno."
     }
   }
 }

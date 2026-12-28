@@ -372,10 +372,10 @@
       if (aria !== lastAria) { canvas.setAttribute('aria-label', aria); lastAria = aria; }
     }
     if (toast && s.elapsed < toast.until && !panel) {
-      $('toast').hidden = false;
+      if ($('toast').hidden) $('toast').hidden = false;
       if (force) $('toast').textContent = t(toast.key, toast.values);
     }
-    else $('toast').hidden = true;
+    else if (!$('toast').hidden) $('toast').hidden = true;
   }
   function eventEffects() {
     for (const event of state.events) {

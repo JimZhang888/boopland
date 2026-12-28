@@ -73,12 +73,12 @@ test('corrupt, inconsistent and unavailable save inputs fail safely',()=>{
   for(const mutate of [s=>s.hp[0]=-1,s=>s.rounds=[2],s=>s.known=[2,null],s=>s.actor=4,s=>s.items[0].peek=999,s=>s.status='won',s=>s.turn=Infinity,s=>s.log[0].values={actor:'<script>'},s=>s.level=10,s=>s.rounds=[]]){const s=fixture();mutate(s);assert.equal(E.restore(s),null);}
   const s=fixture();E.act(s,0,{type:'peek'});assert.deepEqual(E.restore(JSON.stringify(s)),s);
 });
-test('all eight dictionaries, local asset paths and integration catalog are complete',()=>{
-  assert.equal(Object.keys(D).length,8);const keys=Object.keys(D.en).sort();
+test('all fourteen dictionaries, local asset paths and integration catalog are complete',()=>{
+  assert.equal(Object.keys(D).length,14);const keys=Object.keys(D.en).sort();
   for(const [lang,d] of Object.entries(D)){assert.deepEqual(Object.keys(d).sort(),keys,lang);for(const k of keys){assert.ok(d[k].length>0,lang+':'+k);assert.deepEqual((d[k].match(/\{\w+\}/g)||[]).sort(),(D.en[k].match(/\{\w+\}/g)||[]).sort(),lang+':'+k);}assert.ok(d.guide6.length>40);}
   const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,m[1].split(/[?#]/, 1)[0])),'Missing local file: '+m[1]);
-  const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));assert.equal(entry.category,'策略');assert.equal(Object.keys(entry.locales).length,7);assert.equal(entry.compositeScore,undefined);assert.ok(fs.existsSync(path.resolve(__dirname,'../..',entry.cover)));
+  const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog-entry.json'),'utf8'));assert.equal(entry.category,'策略');assert.equal(Object.keys(entry.locales).length,13);assert.equal(entry.compositeScore,undefined);assert.ok(fs.existsSync(path.resolve(__dirname,'../..',entry.cover)));
 });
 
 test('expert mode allows exactly two tools per shot even after reloading',()=>{

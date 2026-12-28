@@ -179,6 +179,6 @@ test('mid-battle resume replays every remaining action identically, including RN
 test('all eight locale dictionaries cover every UI key, card, relic and effect without fallback',()=>{
   const vm=require('node:vm'),fs=require('node:fs');let messages;
   const sandbox={PaperSpire:E,window:{},BooplandI18n:{register(_,m){messages=m;}}};vm.runInNewContext(fs.readFileSync(__dirname+'/locales.js','utf8'),sandbox);
-  assert.equal(Object.keys(messages).length,8);const keys=Object.keys(messages.en).filter(k=>typeof messages.en[k]==='string');
-  for(const [lang,pack] of Object.entries(messages)){for(const key of keys){assert.equal(typeof pack[key],'string',lang+' '+key);assert.ok(pack[key].length);if(!['zh-CN','ja'].includes(lang))assert.ok(!/[\u3400-\u9fff]/.test(pack[key]),lang+' '+key);}assert.equal(pack.cards.length,36);assert.equal(pack.relicNames.length,12);}
+  assert.equal(Object.keys(messages).length,14);const keys=Object.keys(messages.en).filter(k=>typeof messages.en[k]==='string');
+  for(const [lang,pack] of Object.entries(messages)){for(const key of keys){assert.equal(typeof pack[key],'string',lang+' '+key);assert.ok(pack[key].length);if(!['zh-CN','zh-TW','ja'].includes(lang))assert.ok(!/[\u3400-\u9fff]/.test(pack[key]),lang+' '+key);}assert.equal(pack.cards.length,36);assert.equal(pack.relicNames.length,12);}
 });

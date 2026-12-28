@@ -276,3 +276,9 @@ h2{font-size:1.65rem;line-height:1.22;margin:0}
 
 button[data-resume]{position:relative}
 button[data-resume]::before{content:"";position:absolute;top:0;left:6px;width:7px;height:11px;background:#aa592b;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);pointer-events:none}
+
+@media (max-width: 480px) {
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header :is(.heading, .brand) { min-width: 0; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) header .brand { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: 16px; }
+  :root:is(:lang(tr), :lang(vi), :lang(ru), :lang(it), :lang(id), :lang(zh-TW)) :is(#actions button, #actions span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

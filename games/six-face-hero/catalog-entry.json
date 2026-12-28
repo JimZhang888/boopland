@@ -12,6 +12,12 @@
     "fr":{"title":"Héros à six faces","description":"Anticipez le coup adverse, gardez vos dés et relancez les autres. Changez leurs faces pour gagner neuf combats."},
     "de":{"title":"Würfelheld","description":"Lies den nächsten Zug des Gegners und würfle gezielt nach. Tausche Würfelseiten aus und meistere neun Kämpfe."},
     "es":{"title":"Héroe de seis caras","description":"Anticipa al rival, guarda dados y vuelve a tirar el resto. Cambia sus caras para superar nueve combates."},
-    "pt-BR":{"title":"Herói de seis faces","description":"Preveja o golpe inimigo, guarde dados e role os demais. Troque as faces para vencer nove batalhas."}
+    "pt-BR":{"title":"Herói de seis faces","description":"Preveja o golpe inimigo, guarde dados e role os demais. Troque as faces para vencer nove batalhas."},
+    "vi": {"title":"Dũng sĩ sáu mặt","description":"Đọc kẻ thù của anh, giữ con số và ném lại phần còn lại. Đặt những gương mặt mới giữa các trận chiến trong một cuộc thám hiểm 9 điểm."},
+    "tr": {"title":"Altı yüzlü kahraman","description":"Düşmanınızı okuyun, zarları tutun ve geri kalanını tekrar atınız. Dokuz duraktan oluşan bir keşif gezisinde savaşlar arasında yeni yüzler yerleştir."},
+    "id": {"title":"Pahlawan Enam Sisi","description":"Baca musuhmu, pegang dadu dan gosok lagi sisanya. Memasukkan wajah baru antara pertempuran dalam ekspedisi sembilan-stop."},
+    "zh-TW": {"title":"六面勇者","description":"看穿怪物的下一招，留下好骰，重擲其餘。戰後親手換上新骰面，挑戰九站遠征。"},
+    "ru": {"title":"Герой с шестью гранями","description":"Читайте врага, держите кости и перебросьте остальные. Внедряйте новые лица между битвами в экспедиции из девяти остановок."},
+    "it": {"title":"Eroe a sei facce","description":"Leggi il tuo nemico, tenere i dadi e rilanciare il resto. Inserisci nuovi volti tra le battaglie in una spedizione di nove fermate."}
   }
 }

@@ -7,6 +7,12 @@
     "fr": { "description": "Reliez deux cases voisines et utilisez chaque domino une fois. 60 grilles à solution unique, un défi par jour et des solutions pas à pas." },
     "de": { "description": "Verbinde Nachbarfelder und nutze jedes Paar einmal. 60 eindeutig lösbare Rätsel, ein Tagesrätsel und Lösungen Schritt für Schritt." },
     "es": { "description": "Une casillas vecinas y usa cada ficha una vez. Resuelve 60 tableros de solución única y un reto diario. Repasa cada paso." },
-    "pt-BR": { "description": "Una casas vizinhas e use cada peça uma vez. São 60 grades com solução única e um desafio diário. Reveja a lógica passo a passo." }
+    "pt-BR": { "description": "Una casas vizinhas e use cada peça uma vez. São 60 grades com solução única e um desafio diário. Reveja a lógica passo a passo." },
+    "vi": {"description":"Hãy cùng hàng xóm và dùng mỗi viên domino một lần. Giải quyết 60 lưới giải pháp độc đáo, thử một câu đố hàng ngày và lặp lại các suy luận."},
+    "tr": {"description":"Komşulara katıl ve her dominoyu bir kez kullan. 60 eşsiz çözümlü ağ çöz, günlük bir puzzle dene ve çıkarımları tekrarla."},
+    "id": {"description":"Bergabunglah dengan tetangga dan gunakan setiap domino sekali. Selesaikan 60 grid solusi unik, coba teka-teki sehari-hari dan ulangi pengurangan."},
+    "zh-TW": {"description":"橫豎劃兩格，每種骨牌恰好用一次。翻組合冊解開 60 道唯一解謎題，挑戰每日題，回看關鍵推理。"},
+    "ru": {"description":"Присоединяйтесь к соседям и использовать каждый домино один раз. Решайте 60 сеток с уникальными решениями, попробуйте ежедневную головоломку и повторите вычитания."},
+    "it": {"description":"Unisciti ai vicini e usa ogni domino una volta. Risolvi 60 griglie con soluzioni uniche, prova un puzzle giornaliero e rigioca le deduzioni."}
   }
 }

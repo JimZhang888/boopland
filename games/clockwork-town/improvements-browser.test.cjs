@@ -65,7 +65,7 @@ async function main(){
   }
   assert.equal(await save(),mainBefore);result.checks.push('two generated tickets per type completed by touch with three stars; hints, undo, cancel/retry, next ticket, reload and separate drafts; adventure unchanged');
   await repair('close');
-  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR'])for(const [w,h] of [[320,568],[568,320]]){
+  for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'])for(const [w,h] of [[320,568],[568,320]]){
    await c.size(w,h);await seed(checkpoints.entered.workshop,lang);await c.tap('#inspect');await layout('localized-inspect');if(lang==='de'&&w===568)await shot('inspect-german-landscape');
    await seed(finished,lang);await c.tap('#repairs');await layout('localized-classic-list');await repair('mixes');await layout('localized-mix-list');
    for(const type of ['pipe','water','balance']){await c.tap(`[data-mix-type="${type}"]`);await layout('localized-'+type);await repair('hint');await layout('localized-'+type+'-hint');await repair('retry');await layout('localized-retry');await repair('cancel');await repair('list');}
@@ -75,7 +75,7 @@ async function main(){
    await c.size(w,h);await seed(finished);await layout('responsive-scene');await c.tap('#inspect');await layout('responsive-inspect');await c.tap('#close-dialog');await c.tap('#repairs');await layout('responsive-classic');await repair('mixes');await layout('responsive-mixes');
    for(const type of ['pipe','water','balance']){await c.tap(`[data-mix-type="${type}"]`);await layout('responsive-'+type);await repair('list');}await repair('close');
   }
-  result.checks.push('all twenty exploration menus; nine viewport sizes; eight locales at 320x568 and 568x320, classic list, mixed list, all three puzzles, hints and retry dialogs; new controls >=44px');
+  result.checks.push('all twenty exploration menus; nine viewport sizes; fourteen locales at 320x568 and 568x320, classic list, mixed list, all three puzzles, hints and retry dialogs; new controls >=44px');
   await c.size(568,320);await seed(finished);await c.tap('#repairs');await repair('mixes');await c.val(()=>document.querySelector('[data-mix-type="water"]').focus());await c.key('Enter','Enter');assert.equal(await c.val('document.querySelector("#repairs-dialog").dataset.view'),'play');await c.key('Escape','Escape');assert.equal(await c.val('document.activeElement.id'),'repairs');
   const injected=await c.call('Page.addScriptToEvaluateOnNewDocument',{source:'Storage.prototype.setItem=function(){throw new DOMException("blocked","SecurityError")};'});
   await c.nav(url+'?lang=zh-CN');await c.tap('#repairs');await repair('mixes');await c.tap('[data-mix-type="pipe"]');await repair('hint');assert.match(await c.val('document.querySelector("#repairs-dialog .dialog-footer").textContent'),/无法/);await c.call('Page.removeScriptToEvaluateOnNewDocument',{identifier:injected.identifier});

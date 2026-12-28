@@ -7,6 +7,12 @@
     "fr": { "description": "Triez les colis, tamponnez les relais et enchaînez les livraisons sur la tournée du jour." },
     "de": { "description": "Sortiere Pakete, stemple Weiterleitungen ab und liefere auf der täglichen Tour in der richtigen Reihenfolge." },
     "es": { "description": "Clasifica paquetes y sella las escalas. Prueba la ruta diaria o gana estrellas para ascender." },
-    "pt-BR": { "description": "Separe os pacotes e carimbe as escalas. Encare a rota diária ou ganhe estrelas para subir de cargo." }
+    "pt-BR": { "description": "Separe os pacotes e carimbe as escalas. Encare a rota diária ou ganhe estrelas para subir de cargo." },
+    "vi": {"description":"Xếp hàng, chuyển tiền và nhận tiền thưởng. Thử đường đi hàng ngày hoặc kiếm được sao trong các chuyến đi."},
+    "tr": {"description":"Paketleri düzenle, pul transferleri ve banka bonusları. Günlük rotayı deneyin veya kariyer değişimlerinde yıldızlar kazanın."},
+    "id": {"description":"Mengurutkan paket, transfer stamp dan bonus bank. Cobalah rute harian atau mendapatkan bintang dalam shift karier."},
+    "zh-TW": {"description":"認面單、蓋中轉章，按順序連投包裹。挑戰每日班，集滿星章晉升金牌局長。"},
+    "ru": {"description":"Сортировка посылок, переводы марок и банковские бонусы. Попробуйте ежедневный маршрут или заработать звезды в карьере смены."},
+    "it": {"description":"Ordina i pacchi, i trasferimenti di francobolli e i bonus di striscia bancaria. Prova il percorso giornaliero o guadagna stelle nei turni di carriera."}
   }
 }
