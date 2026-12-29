@@ -43,7 +43,7 @@
       document.head.append(font);
     }
   </script>
-  <link rel="preload" as="script" href="./i18n.js?v=e0f0a0ef4720">
+  <link rel="preload" as="script" href="./i18n.js?v=2ebdfa74a710">
   <link rel="preload" href="./assets/welcome/paper-world-textured.webp" as="image" type="image/webp">
   <style>
     @font-face { font-family: "Huiwen Mincho"; src: url("./assets/fonts/huiwen-welcome-ui.woff2?v=1095d410ac6e") format("woff2"); font-display: swap; }
@@ -344,7 +344,7 @@
   </div>
   <div class="page-wipe" aria-hidden="true"></div>
   <div class="sr-only" id="language-status" role="status" aria-live="polite"></div>
-  <script src="./i18n.js?v=e0f0a0ef4720"></script>
+  <script src="./i18n.js?v=2ebdfa74a710"></script>
   <script>
     (() => {
       'use strict';
@@ -376,7 +376,8 @@
       let paused = userPaused || reducedMotion.matches;
       const languageToggle = $('language-toggle');
       const languageMenu = $('language-menu');
-      const languageOptions = [...document.querySelectorAll('[data-lang]')];
+      const languageOptions = i18n.orderedLanguages().map(({ code }) => languageMenu.querySelector(`[data-lang="${code}"]`));
+      languageMenu.querySelector('.language-options').append(...languageOptions);
       function updateMotionLabel() {
         $('motion-button').setAttribute('aria-pressed', String(paused));
         $('motion-label').textContent = translations[language][reducedMotion.matches ? 'reduced' : paused ? 'resume' : 'pause'];
@@ -400,9 +401,6 @@
         if (restoreFocus) languageToggle.focus();
       }
       function openLanguages(last = false) {
-        const order = i18n.orderedLanguages().map(item => item.code);
-        languageOptions.sort((a, b) => order.indexOf(a.dataset.lang) - order.indexOf(b.dataset.lang));
-        languageMenu.querySelector('.language-options').append(...languageOptions);
         languageMenu.hidden = false;
         languageToggle.setAttribute('aria-expanded', 'true');
         (last ? languageOptions.at(-1) : languageOptions.find(option => option.dataset.lang === language)).focus();

@@ -22,7 +22,7 @@
   <link rel="alternate" hreflang="ru" href="https://www.boopland.com/games.html?lang=ru">
   <link rel="alternate" hreflang="it" href="https://www.boopland.com/games.html?lang=it">
   <link rel="alternate" hreflang="x-default" href="https://www.boopland.com/games.html">
-  <script defer src="./i18n.js?v=e0f0a0ef4720"></script>
+  <script defer src="./i18n.js?v=2ebdfa74a710"></script>
   <script defer src="./games-i18n.js?v=0defb44e2047"></script>
   <script defer src="./loading-notes.js?v=14lang"></script>
   <script defer fetchpriority="high" id="lobby-data" src="./assets/lobby/gamelist.js?v=a38c1ea822c1"></script>
@@ -138,8 +138,8 @@
       font: 500 14px var(--system-body); white-space: nowrap;
     }
     .language-picker svg { width: 19px; height: 19px; color: var(--olive); }
-    .language-code { display: none; }
-    @media (max-width: 767px), (min-width: 1081px) and (max-width: 1279px) {
+    .language-picker::before, .language-code { display: none; }
+    @media (min-width: 1081px) and (max-width: 1279px) {
       .language-picker { padding-inline: 2px; gap: 3px; }
       .language-name { display: none; }
       .language-code { display: inline; font-size: 12px; font-weight: 600; }
@@ -153,7 +153,7 @@
       appearance: none; cursor: pointer; background: transparent; color: transparent; -webkit-tap-highlight-color: transparent;
     }
     .language-picker option { color: var(--ink); font: 14px/1.4 var(--system-body); }
-    /* The closed control uses a globe. Each menu option has its own lang. */
+    /* The mobile flag inherits the page language. Each option has its own lang. */
     .flag:lang(zh) { --flag-row: 0; }
     .flag:lang(en) { --flag-row: 1; }
     .flag:lang(ja) { --flag-row: 2; }
@@ -406,6 +406,8 @@
       .pagination-top .page-button { min-width: 39px; }
     }
     @media (max-width: 767px), (max-width: 1023px) and (max-height: 500px) and (pointer: coarse) {
+      .language-picker svg, .language-name { display: none; }
+      .language-picker::before { display: block; }
       .game-grid { --columns: 2; gap: 14px 10px; }
       .game-card { --radius: 8px; box-shadow: -.4px .85px .85px #764f2324, -1px 2px 4px -1px #70461416, -2px 5px 12px -4px #77552421; }
       .cover { flex: none; aspect-ratio: 1.3; }
@@ -594,7 +596,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m4.5 10-.3 10q6.2.8 15.6.1l-.3-10" stroke="#8b6843" fill="#f6e4bb"/><path d="m2 11 10-9 10 9-1.7 1.5L12 5 3.6 12.4Z" fill="#d99360" stroke="#8c5938"/><path d="M9.3 20v-5.5q3-3 5.4 0v5.6" fill="#b4bd8a" stroke="#7b7249"/></svg>
             <span data-i18n="home">回到首页</span>
           </a>
-          <label class="language-picker">
+          <label class="language-picker flag">
             <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round">
               <circle cx="12" cy="12" r="9.6" fill="#e6ecd7"/>
               <ellipse cx="12" cy="12" rx="4.2" ry="9.6"/>
@@ -725,17 +727,6 @@
         option.className = 'flag';
         languageSelect.add(option);
       }
-      // Reorder before opening, never while the user is navigating with arrow keys.
-      function orderLanguageOptions() {
-        const options = new Map([...languageSelect.options].map(option => [option.value, option]));
-        const ordered = i18n.orderedLanguages().map(item => options.get(item.code));
-        if (ordered.some((option, index) => option !== languageSelect.options[index])) {
-          languageSelect.replaceChildren(...ordered);
-          languageSelect.value = i18n.language;
-        }
-      }
-      languageSelect.addEventListener('focus', orderLanguageOptions);
-      languageSelect.addEventListener('pointerdown', orderLanguageOptions);
       languageSelect.addEventListener('change', () => i18n.setLanguage(languageSelect.value));
       const categoryFilter = document.getElementById('category-filter');
       const empty = document.getElementById('empty-state');

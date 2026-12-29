@@ -42,24 +42,26 @@ test('System language, explicit selection and regional variants are resolved con
   }
 });
 
-test('Recent selections affect the menu only and ignore bad or inaccessible storage', () => {
-  const data = new Map([['boopland-recent-languages', 'invalid']]);
+test('Menus rank languages by total speakers regardless of current language, recent choices or storage', () => {
+  const expected = ['en', 'zh-CN', 'zh-TW', 'es', 'fr', 'pt-BR', 'id', 'ru', 'de', 'ja', 'vi', 'tr', 'ko', 'it'];
+  const data = new Map([['boopland-recent-languages', '["it","vi","tr"]']]);
   const storage = { getItem: k => data.get(k), setItem: (k, v) => data.set(k, v) };
   const api = languageApi('en', null, '', storage);
   const order = api => Array.from(api.orderedLanguages(), item => item.code);
-  assert.deepEqual(order(api), codes);
+  assert.deepEqual(order(api), expected);
   for (const language of ['it', 'vi', 'tr', 'ru', 'tr']) api.setLanguage(language);
-  assert.deepEqual(order(api).slice(0, 3), ['tr', 'ru', 'vi']);
+  assert.deepEqual(order(api), expected);
   assert.deepEqual(Array.from(api.languages, item => item.code), codes);
   const linked = languageApi('en', null, '?lang=ja', storage);
-  assert.deepEqual(order(linked).slice(0, 3), ['ja', 'tr', 'ru']);
+  assert.equal(linked.language, 'ja');
+  assert.deepEqual(order(linked), expected);
   assert.equal(data.get('boopland-language'), 'tr');
-  assert.equal(new Set(order(linked)).size, codes.length);
+  assert.deepEqual(new Set(expected), new Set(codes));
   const blocked = () => { throw Error('storage disabled'); };
   const privateTab = languageApi('en', null, '', { getItem: blocked, setItem: blocked });
   privateTab.setLanguage('vi');
   assert.equal(privateTab.language, 'vi');
-  assert.deepEqual(order(privateTab), codes);
+  assert.deepEqual(order(privateTab), expected);
 });
 
 test('Static lobby data is current and every description matches the unsorted registry', () => {

@@ -4,7 +4,6 @@
   'use strict';
   if (window.BooplandI18n) return;
   const key = 'boopland-language';
-  const recentKey = 'boopland-recent-languages';
   const fallback = 'en';
   const languages = Object.freeze([
     { code: 'zh-CN', name: '简体中文' }, { code: 'en', name: 'English' },
@@ -25,32 +24,18 @@
     return languages.find(item => item.code.toLowerCase().split('-')[0] === base)?.code || fallback;
   }
   const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
-  // Never reorder languages itself: games use its indices as dictionary columns.
-  function decodeRecent(text) {
-    try {
-      const values = JSON.parse(text);
-      if (Array.isArray(values)) return values.filter(valid).slice(0, 3);
-    } catch { /* Storage can be blocked or contain an old value. */ }
-    return [];
-  }
-  function recentChoices() {
-    try { return decodeRecent(localStorage.getItem(recentKey)); } catch { return []; }
-  }
   const save = value => {
-    const previous = read();
-    try {
-      localStorage.setItem(key, value);
-      const choices = decodeRecent(localStorage.getItem(recentKey));
-      const recent = [...new Set([value, ...choices, previous].filter(valid))].slice(0, 3);
-      localStorage.setItem(recentKey, JSON.stringify(recent));
-    } catch { /* URL propagation remains available. */ }
+    try { localStorage.setItem(key, value); } catch { /* URL propagation remains available. */ }
   };
   function orderedLanguages() {
-    const recent = recentChoices();
-    if (!recent.length) return languages;
-    const first = [...new Set([language, ...recent])].slice(0, 3);
-    return [...first.map(code => languages.find(item => item.code === code)),
-      ...languages.filter(item => !first.includes(item.code))];
+    // Ethnologue 200 (2026), L1 + L2 speakers in millions. Both Chinese scripts share one rank.
+    const speakers = {
+      en: 1493, zh: 1183, es: 561, fr: 334, pt: 269, id: 255, ru: 210,
+      de: 133, ja: 126, vi: 97, tr: 94, ko: 82, it: 66
+    };
+    const total = item => speakers[item.code.split('-')[0]] ?? 0;
+    // Only sort a copy. Games use the original indices as dictionary columns.
+    return [...languages].sort((a, b) => total(b) - total(a));
   }
   const siteRoot = new URL('./', document.currentScript.src);
   const catalogues = Object.create(null);

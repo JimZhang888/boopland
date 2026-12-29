@@ -332,7 +332,7 @@ html, body { margin: 0; width: 100%; }
 - 欢迎页、大厅和小游戏共用根目录的 `i18n.js`；不要各自维护不同的语言设置。支持 `zh-CN`、`en`、`ja`、`ko`、`fr`、`de`、`es`、`pt-BR`、`vi`、`tr`、`id`、`zh-TW`、`ru`、`it`。按此顺序维护数组和分隔符形式的翻译。繁体中文系统语言（含 zh-Hant、zh-HK、zh-MO）使用 `zh-TW`，其余中文默认使用 `zh-CN`。
 - 欢迎页和大厅提供语言切换入口，小游戏内不另设选择器。未手动选择时默认跟随浏览器提供的系统语言，地区变体匹配到已支持的语言。系统语言不可用或不支持时使用英文。在欢迎页或大厅手动选择后保存并全站沿用。链接中的有效 `lang` 参数优先，用于跨页面传递。
 - 每个游戏在自己的逻辑之前，以普通脚本引入 `../../i18n.js`。语言读取与保存由 `window.BooplandI18n` 负责，存储键为 `boopland-language`。
-- 语言菜单用 `orderedLanguages()` 将当前语言和最近选过的语言排在前面。`languages` 始终维持词典列顺序。最近三次不同的手动选择只保存在本机的 `boopland-recent-languages` 中。
+- 欢迎页和大厅的语言菜单用 `orderedLanguages()` 按全球使用人数（母语和第二语言合计）从多到少排列。简体中文和繁体中文共用中文排名，相邻显示。切换语言只更新选中标记，菜单顺序保持固定。`languages` 始终维持词典列顺序。
 - 运行 `node --test tests/fourteen-languages.test.cjs` 可检查清单同步及页面译文。在有 Chrome 和 Playwright Core 的开发环境中，运行 `node tests/game-languages-browser.cjs` 检查大厅搜索、简介加载，以及所有游戏的词典、变量、常见误译、返回链接和三种尺寸的首屏。命令末尾加 `--lobby` 可单独检查大厅，加游戏目录名可单独检查指定游戏。
 - 内部 HTML 链接自动携带 `lang` 参数，兼容本地文件存储隔离或存储不可用。程序化导航须使用 `BooplandI18n.withLanguage(relativeUrl)`；不要丢弃其他查询参数或锚点。
 - 静态文字用 `data-i18n="作用域.键名"`；占位提示、无障碍标签分别用 `data-i18n-placeholder`、`data-i18n-label`。内容通过 `textContent` 更新，翻译不能包含 HTML。

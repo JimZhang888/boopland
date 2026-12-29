@@ -55,7 +55,7 @@ test('The first pageshow preserves live text, while a cached page picks up the l
   assert.equal(control.textContent, 'Resume');
 });
 
-test('blocked reads preserve history and recent languages while an explicit choice still works', () => {
+test('blocked reads preserve play history and language changes leave legacy recent choices untouched', () => {
   const window = { addEventListener() {}, dispatchEvent() {} };
   const document = {
     currentScript: { src: 'https://example.test/i18n.js' },
@@ -83,9 +83,10 @@ test('blocked reads preserve history and recent languages while an explicit choi
   assert.equal(data.get('boopland-recent-languages'), '["en","fr","de"]');
   assert.equal(data.get(history.key), '{"rug-rescue":123}');
   denied = false;
-  i18n.setLanguage('ru');
+  i18n.setLanguage('it');
   history.record(location.href);
-  assert.equal(data.get('boopland-recent-languages'), '["ru","en","fr"]');
+  assert.equal(data.get('boopland-language'), 'it');
+  assert.equal(data.get('boopland-recent-languages'), '["en","fr","de"]');
   assert.equal(history.read()['rug-rescue'], 123);
   assert.ok(history.read()['river-ribbon'] > 0);
 });
