@@ -12,7 +12,7 @@
   let modal = 'welcome', returnModal = 'pause', frameId = null, lastTime = 0, accumulator = 0, pixels = 20, dpr = 1;
   let canSave = true, hasJourney = !!progress.run, pendingAction = null, hintTrail = null, notice = { key: 'statusStart', until: 70 };
   const inputs = new Map(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let practice=false, savedJourney=null, film=null, bookPractice=false, bookParent='welcome';
+  let practice=false, savedJourney=null, film=null, bookPractice=false, bookDetour=false, bookParent='welcome';
   let tape={start:state,trace:''}, history=[], prior=state, facing=1, spark=null, movement=1;
   const codes={L:'left',R:'right',U:'up',D:'down',Z:'digLeft',X:'digRight','.':'wait'};
   const encode=Object.fromEntries(Object.entries(codes).map(([k,v])=>[v,k]));
@@ -145,10 +145,11 @@
     if(changed||!reduced.matches)draw();
     if(!modal&&state.status==='running')frameId=requestAnimationFrame(frame);
   }
+  const currentBook=()=>state.level.detour?levels.detours:levels;
   function updateHUD(){
     const l=state.level;
     setText('chapter',t('chapter'+l.chapter));
-    setText('level-label',film?t('screening')+' '+l.id:practice?t('practice')+' '+l.id:t('level',{n:l.id,total:levels.length}));
+    setText('level-label',film?t('screening')+' '+l.id:practice?t(l.detour?'detour':'practice')+' '+l.id:t('level',{n:l.id,total:levels.length}));
     setText('gold-label',t('treasure',{got:l.gold.length-state.gold.length,total:l.gold.length}));
     setText('time-label',l.plate?formatTime(state.tick):t('time',{time:formatTime(state.tick)}));
     $('dial').hidden=!l.plate;
@@ -331,7 +332,7 @@
   function draw() {
     if(!ctx)return;
     ctx.setTransform(dpr*pixels,0,0,dpr*pixels,0,0);ctx.clearRect(0,0,23,17);ctx.lineCap='round';ctx.lineJoin='round';
-    const tileKey = [state.level.id,canvas.width,canvas.height,...state.holes.map(h=>h.x+','+h.y)].join(':');
+    const tileKey = [state.level.id,state.level.detour,canvas.width,canvas.height,...state.holes.map(h=>h.x+','+h.y)].join(':');
     if(tileKey!==cached){
       const screen=ctx;
       ground.width=canvas.width;ground.height=canvas.height;
@@ -402,7 +403,8 @@
   }
   function watch(demo){
     const start=demo?E.createState(state.level):tape.start;
-    film={trace:demo?window.LadderRoutes[state.level.id-1]:tape.trace,cursor:0,speed:1,back:checkpoint()};
+    const routes=state.level.detour?window.LadderDetourRoutes:window.LadderRoutes;
+    film={trace:demo?routes[state.level.id-1]:tape.trace,cursor:0,speed:1,back:checkpoint()};
     state=start;resetVisuals();resume();
   }
   function endFilm(take=false){
@@ -429,7 +431,7 @@
   }
   const inner=(k,h)=>button(k,h,false,true);
   function openHelp(){returnModal=modal||'pause';showModal('help');}
-  function book(training=practice){bookPractice=training;bookParent=modal||'pause';showModal('levels');}
+  function book(training=practice){bookPractice=training;bookDetour=training&&!!state.level.detour;bookParent=modal||'pause';showModal('levels');}
   function makeHint(side=false){
     const h=side?{target:state.level.blue,path:E.route(state,state.player,state.level.blue)}:E.hint(state);
     hintTrail=null;
@@ -445,17 +447,19 @@
   }
   function showBook(){
     paragraph(bookPractice?'practiceNote':'chooseText',null,'subtle');
-    paragraph('crystals',{n:progress.crystals.length},'counter');
-    for(let chapter=1;chapter<=8;chapter++){
+    const pages=bookDetour?levels.detours:levels;
+    if(bookDetour)paragraph('blue',null,'counter');
+    else paragraph('crystals',{n:progress.crystals.length},'counter');
+    for(let chapter=1;chapter<=pages.length/5;chapter++){
       const title=document.createElement('h3');title.className='level-chapter';title.textContent=t('chapter'+chapter);$('dialog-body').append(title);
       const grid=document.createElement('div');grid.className='level-grid';
       for(let i=(chapter-1)*5;i<chapter*5;i++){
-        const l=levels[i],b=document.createElement('button'),done=progress.completed.includes(l.id);
+        const l=pages[i],b=document.createElement('button'),done=!bookDetour&&progress.completed.includes(l.id);
         b.textContent=l.id;b.dataset.level=l.id;b.disabled=!window.BooplandFeed&&!bookPractice&&l.id>progress.completed.length+1;
-        b.setAttribute('aria-label',t(b.disabled?'locked':'levelChoice',{n:l.id})+(done?' · '+t('cleared'):'')+(progress.crystals.includes(l.id)?' · '+t('gemGot'):''));
-        if(done)b.classList.add('done');if(l.id===state.level.id)b.classList.add('current');
-        if(progress.crystals.includes(l.id))b.classList.add('crystal');
-        if(progress.best[l.id]){
+        b.setAttribute('aria-label',t(b.disabled?'locked':'levelChoice',{n:l.id})+(done?' · '+t('cleared'):'')+(!bookDetour&&progress.crystals.includes(l.id)?' · '+t('gemGot'):''));
+        if(done)b.classList.add('done');if(l===state.level)b.classList.add('current');
+        if(!bookDetour&&progress.crystals.includes(l.id))b.classList.add('crystal');
+        if(!bookDetour&&progress.best[l.id]){
           const v=document.createElement('small');v.textContent=formatTime(progress.best[l.id]);b.append(v);
           b.title=t('best',{time:v.textContent});
         }
@@ -464,15 +468,19 @@
       $('dialog-body').append(grid);
     }
     button('close',()=>showModal(bookParent),true);
-    if(!practice)button(bookPractice?'campaign':'practice',()=>{bookPractice=!bookPractice;renderModal();});
+    if(bookPractice)button(bookDetour?'original':'detour',()=>{
+      bookDetour=!bookDetour;renderModal();
+      $('dialog-actions').querySelector('[data-command="'+(bookDetour?'original':'detour')+'"]').focus({preventScroll:true});
+    });
+    if(!practice)button(bookPractice?'campaign':'practice',()=>{bookDetour=false;bookPractice=!bookPractice;renderModal();});
     else button('returnRun',leavePractice);
     if(state.level.id>10)$('dialog-body').querySelector('.current')?.scrollIntoView({block:'center'});
   }
   function renderModal(){
     $('overlay').hidden=false;$('dialog-body').replaceChildren();$('dialog-actions').replaceChildren();
     $('dialog').dataset.kind=modal;$('dialog-body').scrollTop=0;
-    setText('dialog-eyebrow',t('chapter'+state.level.chapter)+' · '+t('level',{n:state.level.id,total:levels.length}));
-    const heading={welcome:'title',pause:'paused',help:'howTitle',levels:bookPractice?'practice':'levels',lost:'loseTitle',won:'wonTitle',complete:'finishTitle',hint:'tipTitle',endFilm:'finishReplay'};
+    setText('dialog-eyebrow',t(state.level.detour?'detour':'chapter'+state.level.chapter)+' · '+t('level',{n:state.level.id,total:currentBook().length}));
+    const heading={welcome:'title',pause:'paused',help:'howTitle',levels:bookDetour?'detour':bookPractice?'practice':'levels',lost:'loseTitle',won:'wonTitle',complete:'finishTitle',hint:'tipTitle',endFilm:'finishReplay'};
     setText('dialog-title',t(heading[modal]));
     if(modal==='welcome'){
       paragraph('goal',null,'goal');paragraph('quick');paragraph('rule4');
@@ -522,7 +530,7 @@
       if(tape.trace)inner('replay',()=>watch(false));
       if(modal==='complete')paragraph('finishText');
       if(practice)button('returnRun',leavePractice,true);
-      if(state.level.id<levels.length)button('next',()=>begin(levels[state.level.id]),!practice);
+      if(state.level.id<currentBook().length)button('next',()=>begin(currentBook()[state.level.id]),!practice);
       else button('levels',()=>book(),true);
       button('retry',()=>begin(state.level));
     }else if(modal==='hint'){

@@ -246,7 +246,45 @@
   const local = s => s.mode === 'local' || s.mode === 'cup';
   const multi = s => s.mode === 'series' || s.mode === 'cup';
   const seat = (s, color) => color * (s.mode === 'cup' && s.results.length % 2 ? -1 : 1);
-  const task = s => s.mode === 'daily' ? deck[s.day % deck.length] : lessons[s.lesson];
+  // Daily construction uses a private deterministic stream. Exhaust both
+  // colours' legal replies; reject trivial, shorter and ambiguous solutions.
+  const generated = new Map();
+  function challenge(day, variant) {
+    const id=day*3+variant;
+    if(generated.has(id))return generated.get(id);
+    const random=rng(Math.imul(id,0x9e3779b1));
+    const goal=variant+1;
+    const squares=Array.from({length:32},(_,i)=>2*i+1-Math.floor(i/4)%2);
+    // Verified fallback keeps open time bounded on every device.
+    let selected=variant===1?[2,'bKe7 rd6 ra5 bKe5']:[3,'rf6 rKe5 be3 bh2'];
+    for(let attempt=0;attempt<160;attempt++){
+      const board=Array(64).fill(0),free=squares.slice();
+      const pieces=attempt%7===0?[1,1,-1,-1]:attempt%3===0?[1,1,1,-1]:[1,1,-1];
+      for(const color of pieces) {
+        const i=free.splice(Math.floor(random()*free.length),1)[0];
+        board[i]=color*(crowns(color,i)||random()<.42?2:1);
+      }
+      const state=position(board),moves=legalMoves(state);
+      if(moves.length<2)continue;
+      let winning=null;
+      for(const move of moves) {
+        const next=applyKnown(state,move);
+        if(!forced(next,goal*2-2)) continue;
+        if(winning||forced(next,goal*2-4)){winning=null;break;}
+        winning=next;
+      }
+      if(!winning)continue;
+      const notation=board.map((p,i)=>p?(p>0?'b':'r')+(Math.abs(p)===2?'K':'')+
+        String.fromCharCode(97+col(i))+(8-row(i)):'').filter(Boolean).join(' ');
+      selected=[goal,notation];
+      // Prefer a fork in the defence for the longer problem.
+      if(variant===1 || legalMoves(winning).length>=2 || attempt>60)break;
+    }
+    if(generated.size>=18)generated.delete(generated.keys().next().value);
+    generated.set(id,selected);
+    return selected;
+  }
+  const task = s => s.mode === 'daily' ? s.variant ? challenge(s.day,s.variant) : deck[s.day % deck.length] : lessons[s.lesson];
   const limit = s => task(s)[0];
   function opening(s) {
     if (!study(s)) return initial();
@@ -297,6 +335,9 @@
     if (mode === 'daily') {
       if (!Number.isInteger(options.day) || options.day < 0 || options.day > 3650000) throw new Error('Invalid date');
       s.day = options.day;
+      const variant=options.variant??0;
+      if(![0,1,2].includes(variant))throw new Error('Invalid daily variant');
+      if(variant)s.variant=variant;
     }
     s.game = opening(s);
     return s;
@@ -354,7 +395,7 @@
 
   function serialize(session) {
     return JSON.stringify({ version: 1, mode: session.mode, difficulty: session.difficulty, seed: session.seed,
-      lesson: session.lesson, day: session.day, results: session.results, moves: session.moves, pending: session.pending });
+      lesson: session.lesson, day: session.day, variant: session.variant, results: session.results, moves: session.moves, pending: session.pending });
   }
 
   function restore(raw) {
@@ -364,7 +405,8 @@
       if (!d || d.version !== 1 || typeof d.mode !== 'string' || !LEVELS.includes(d.difficulty) || !Number.isInteger(d.seed) || d.seed < 0 || d.seed > 4294967295 ||
           !Array.isArray(d.results) || d.results.length > (multi(d) ? 2 : 0) || !d.results.every(v => [-1, 0, 1].includes(v)) ||
           !Array.isArray(d.moves) || d.moves.length > 1200 || !Array.isArray(d.pending) || d.pending.length > 13) return null;
-      let session = createSession(d);
+      // Older replays always refer to the authored daily pack.
+      let session = createSession({...d,variant:d.variant??0});
       session = { ...session, results: d.results.slice(), moves: d.moves.map(p => {
         if (!Array.isArray(p) || p.length < 2 || p.length > 13 || !p.every(n => Number.isInteger(n) && n >= 0 && n < 64)) throw new Error('Invalid replay');
         return p.slice();

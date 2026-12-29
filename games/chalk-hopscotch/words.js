@@ -1,5 +1,8 @@
 BooplandI18n.register('chalk-hopscotch', {
   "zh-CN": {
+    "marks": "换脚挑战",
+    "markedHint": "单格按箭头落脚，回程箭头反向。",
+    "bad_mark": "看清单格的箭头",
     "title": "粉笔跳房子",
     "guide": "玩法手帖",
     "pause": "暂停",
@@ -82,6 +85,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "顺利往返得一星，越快星越多。各投点分别计时，路线取最快成绩。"
   },
   "en": {
+    "marks": "Switch feet",
+    "markedHint": "Follow the arrows on singles. They flip on return.",
+    "bad_mark": "Check the arrow",
     "title": "Chalk Hopscotch",
     "guide": "How to play",
     "pause": "Pause",
@@ -164,6 +170,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Finish for one star. Faster runs earn more. Each throw has a record. The route uses the best one."
   },
   "ja": {
+    "marks": "踏み替え挑戦",
+    "markedHint": "1マスは矢印の足で。帰りは矢印が逆。",
+    "bad_mark": "矢印を見よう",
     "title": "チョークけんけんぱ",
     "guide": "遊び方",
     "pause": "一時停止",
@@ -246,6 +255,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "完走で星1つ。速いほど星が増えます。投げたマスごとに記録し、最速がコース記録に。"
   },
   "ko": {
+    "marks": "발 바꾸기",
+    "markedHint": "한 칸은 화살표 쪽 발로. 돌아올 때 반대예요.",
+    "bad_mark": "화살표를 봐요",
     "title": "분필 사방치기",
     "guide": "놀이 방법",
     "pause": "일시 정지",
@@ -328,6 +340,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "완주하면 별 하나, 빠를수록 더 받아요. 칸마다 기록이 남고 가장 빠른 기록이 코스 기록이 돼요."
   },
   "fr": {
+    "marks": "Pieds inversés",
+    "markedHint": "Cases simples : suis les flèches. Elles s’inversent au retour.",
+    "bad_mark": "Regarde la flèche",
     "title": "Marelle à la craie",
     "guide": "Règles du jeu",
     "pause": "Pause",
@@ -410,6 +425,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Un aller-retour vaut une étoile, la vitesse en rapporte plus. Chaque cible a son chrono. Le meilleur compte pour le parcours."
   },
   "de": {
+    "marks": "Fußwechsel",
+    "markedHint": "Einzelfeld nach Pfeil. Zurück dreht er sich um.",
+    "bad_mark": "Achte auf den Pfeil",
     "title": "Hüpfkästchen",
     "guide": "Spielanleitung",
     "pause": "Pause",
@@ -492,6 +510,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Eine Runde bringt einen Stern, Tempo bringt mehr. Jedes Wurfziel hat seine Bestzeit. Die schnellste zählt für die Strecke."
   },
   "es": {
+    "marks": "Cambia de pie",
+    "markedHint": "En casillas simples sigue la flecha. Se invierte al volver.",
+    "bad_mark": "Mira la flecha",
     "title": "Rayuela de tiza",
     "guide": "Cómo jugar",
     "pause": "Pausa",
@@ -574,6 +595,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Completa la ruta para ganar una estrella. Más rapidez da más estrellas. Se guarda un tiempo por objetivo y el mejor cuenta para la ruta."
   },
   "pt-BR": {
+    "marks": "Troca de pé",
+    "markedHint": "Siga a seta nas casas simples. Ela muda na volta.",
+    "bad_mark": "Olhe a seta",
     "title": "Amarelinha de giz",
     "guide": "Como jogar",
     "pause": "Pausa",
@@ -656,6 +680,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Complete o trajeto para ganhar uma estrela. Quanto mais rápido, mais estrelas. Cada alvo tem um tempo. O melhor vale para o percurso."
   },
   "vi": {
+    "marks": "Đổi chân",
+    "markedHint": "Ô đơn theo mũi tên. Lượt về mũi tên đổi chiều.",
+    "bad_mark": "Xem mũi tên",
     "title": "Nhảy lò cò",
     "guide": "Cách chơi",
     "pause": "Tạm dừng",
@@ -738,6 +765,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Đi và về thành công được một sao. Càng nhanh càng nhiều sao. Mỗi điểm ném tính giờ riêng, lộ trình lấy thành tích nhanh nhất."
   },
   "tr": {
+    "marks": "Ayak değiştir",
+    "markedHint": "Tek karede oku izle. Dönüşte ok tersine döner.",
+    "bad_mark": "Oka dikkat",
     "title": "Seksek",
     "guide": "Nasıl oynanır",
     "pause": "Duraklat",
@@ -820,6 +850,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Gidip dönerek bir yıldız al. Hızlandıkça daha çok yıldız kazanırsın. Her atış yerinin süresi ayrıdır. En hızlısı parkur rekorun olur."
   },
   "id": {
+    "marks": "Ganti kaki",
+    "markedHint": "Ikuti panah di petak tunggal. Saat balik, panah berbalik.",
+    "bad_mark": "Lihat panah",
     "title": "Engklek Kapur",
     "guide": "Cara bermain",
     "pause": "Jeda",
@@ -902,6 +935,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "Selesaikan perjalanan pergi pulang untuk satu bintang. Makin cepat, makin banyak bintang. Waktu dicatat per sasaran, dan yang tercepat menjadi rekor lintasan."
   },
   "zh-TW": {
+    "marks": "換腳挑戰",
+    "markedHint": "單格按箭頭落腳，回程箭頭反向。",
+    "bad_mark": "看清單格的箭頭",
     "title": "粉筆跳房子",
     "guide": "玩法手帖",
     "pause": "暫停",
@@ -984,6 +1020,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "順利往返得一星，越快星越多。各投點分別計時，路線取最快成績。"
   },
   "ru": {
+    "marks": "Смена ноги",
+    "markedHint": "На одной клетке шагай по стрелке. Назад она сменит курс.",
+    "bad_mark": "Смотри на стрелку",
     "title": "Классики мелом",
     "guide": "Как играть",
     "pause": "Пауза",
@@ -1066,6 +1105,9 @@ BooplandI18n.register('chalk-hopscotch', {
     "medals": "За путь туда и обратно даётся звезда. Чем быстрее, тем больше звёзд. Время для каждой цели хранится отдельно. Рекорд маршрута — лучшее из них."
   },
   "it": {
+    "marks": "Cambia piede",
+    "markedHint": "Nelle caselle singole segui la freccia. Al ritorno si inverte.",
+    "bad_mark": "Guarda la freccia",
     "title": "Campana col gesso",
     "guide": "Come si gioca",
     "pause": "Pausa",

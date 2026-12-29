@@ -19,10 +19,10 @@
     {seed:2975, start:10, test:s => s.result.moon === -1},
     {seed:2623, start:9, test:season[5].test}
   ];
-  function respond(s) {
+  function respond(s,level=1) {
     while (s.phase === 'collect' || s.phase === 'play' && s.turn !== 0) {
       if (s.phase === 'collect') E.collect(s);
-      else E.play(s, s.turn, S.bot(s,1));
+      else E.play(s, s.turn, S.bot(s,level));
     }
   }
   function puzzle(index, moves = []) {
@@ -62,5 +62,29 @@
       return {card,winner:E.trickWinner(plays),points:plays.reduce((n,p) => n+E.points(p.card),0)};
     });
   }
-  return Object.freeze({season, lessons, puzzle, solve, alternatives});
+  // Reconstruct the post-pass hands from an entirely finished round. Replay
+  // only through the last actual card before the chosen decision. From there
+  // every bot follows the new lead and recalculates its own legal response.
+  function branch(tricks,index,choices=[],level=1) {
+    if(tricks.length!==13 || !Number.isInteger(index) || index<0 || index>=13)
+      throw Error('A full hand is required');
+    const s=E.create(0);
+    s.hands=[0,1,2,3].map(p=>E.sort(tricks.map(t=>t.plays.find(m=>m.player===p).card)));
+    if(new Set(s.hands.flat()).size!==52)throw Error('Duplicate card');
+    s.phase='play';
+    s.turn=s.hands.findIndex(h=>h.includes('C2'));
+    for(let n=0;n<=index;n++) {
+      for(const {player,card} of tricks[n].plays) {
+        if(n===index && player===0)break;
+        E.play(s,player,card);
+      }
+      if(n<index)E.collect(s);
+    }
+    for(const card of choices) {
+      E.play(s,0,card);
+      respond(s,level);
+    }
+    return s;
+  }
+  return Object.freeze({season, lessons, puzzle, solve, alternatives, branch});
 });

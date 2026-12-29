@@ -3,7 +3,9 @@
   const $=id=>document.getElementById(id);
   const {begin,advance,forecast,trace,distance,clamp,step,cursor,editable,windows,pack,unpack,
     railLength,railAt,distanceAt}=window.GatherEngine;
-  const levels=window.GatherLevels, story=48, dailyCount=5;
+  const story=48, dailyCount=5, ringsStart=window.GatherLevels.length;
+  const levels=window.GatherLevels.concat(window.GatherRings);
+  const selectable=n=>Number.isInteger(n)&&n>=0&&(n<story||n>=ringsStart&&n<levels.length);
   const board=$('board'), book=$('book'), list=$('list'), seek=$('seek');
   const view=window.GatherView(board,$('meter'));
   const feed=window.BooplandFeed, storeKey='boopland:sword-gather:v1';
@@ -40,7 +42,7 @@
     return {...memory,records};
   }
   const memory=read()||{}, progress=memory.records||{};
-  let index=feed?.pick(story) ?? (Number.isInteger(memory.index)&&memory.index>=0&&memory.index<story?memory.index:0);
+  let index=feed?.pick(story) ?? (selectable(memory.index)?memory.index:0);
   let plan=memory.plan===true, audible=memory.sound!==false;
   function localDay() {
     const today=new Date();
@@ -94,7 +96,7 @@
         if(d>0 && (!history.best[i] || d<history.best[i]))history.best[i]=d;
       });
     } else if(other.daily?.date>date)newerDay=other.daily;
-    if(Number.isInteger(other.index)&&other.index>=0&&other.index<story)latest.index=other.index;
+    if(selectable(other.index))latest.index=other.index;
     if(typeof other.plan==='boolean')latest.plan=other.plan;
     if(typeof other.sound==='boolean')latest.sound=other.sound;
   }
@@ -225,14 +227,14 @@
     index=num; day=trial;activeDate=date;
     id=day>=0?daily[day]:index;
     level=levels[id];
-    redraw((id===0||id===8) && !best());
+    redraw((id===0||id===8||id===ringsStart) && !best());
     save(day<0?'index':null);
   }
   function next() {
     if(day>=0) {
       if(day===dailyCount-1||activeDate!==localDay()) openPanel('daily');
       else pickLevel(index,day+1);
-    } else if(index===story-1) openPanel('levels');
+    } else if(index===story-1||index===levels.length-1) openPanel('levels');
     else pickLevel(index+1);
   }
   function walk(p,source) {
@@ -479,6 +481,7 @@
   }
   function advice() {
     if(v.ask>now) return t('start');
+    if(level.rings) return t('ringHint');
     if(tapMode()) return t('tapHint');
     if(id===0 && v.guide)return t('firstHint');
     if(level.flip) return t('flipHint');
@@ -503,7 +506,7 @@
       else if(!f.reason) {
         message=t(n>1?'combo':'won',{n})+' · '+(v.newRecord?t('record'):t('clear'));
         style='good';
-      } else if(v.spans?.length && f.reason!=='bump') {
+      } else if(v.spans?.length && f.reason!=='bump' && f.reason!=='shield') {
         message=t(f.reason==='lit'?'litRange':'missRange');
       } else message=t(f.reason,{n:goal});
       if(f.reason) style='bad';
@@ -517,7 +520,8 @@
       message=t('bump');style='bad';
     } else if(f.reason==='lit' && s.d>0) {
       message=t('danger');style='bad';
-    } else if(phase==='movie') message=t(preview==='foil'?'foil':'replaying');
+    } else if(f.reason==='shield'){message=t('shield');style='bad';}
+    else if(phase==='movie') message=t(preview==='foil'?'foil':'replaying');
     else if(phase==='idle') message=advice();
     else if(v.edit) message=t(v.spans.length?'rewind':'redrawFrom');
     else if(v.keyboard) message=t('keyHint');
@@ -538,10 +542,10 @@
   function sync() {
     const {phase,s,f,preview}=v;
     const d=measure(s.d), idle=phase==='idle', end=phase==='end', locked=phase==='fly'||phase==='movie';
-    const n=day<0?index+1:day+1;
-    const chapter=t(day<0?'chapter'+Math.floor(index/8):'daily');
+    const n=level.rings?index-ringsStart+1:day<0?index+1:day+1;
+    const chapter=t(level.rings?'rings':day<0?'chapter'+Math.floor(index/8):'daily');
     const reducedStage=matchMedia('(orientation:landscape) and (max-height:580px) and (max-width:690px)').matches;
-    const number=reducedStage?String(n):n+' / '+(day<0?story:dailyCount);
+    const number=reducedStage?String(n):n+' / '+(level.rings?levels.length-ringsStart:day<0?story:dailyCount);
     const stars=end&&f.reason?'☆':'★'.repeat(end?grade(d,level.par):1);
     const dist=idle?'≤ '+level.par:d+' / '+level.par;
     const change=(name,value)=>{if($(name).textContent!==value)$(name).textContent=value;};
@@ -574,7 +578,7 @@
       button('mode',end?'replay':'tap',end?'replay':'plan',locked);
       if(!end&&tapMode()) $('mode').title=t('drag');
     }
-    button('action',preview?'back':end?f.reason?'retry':day===4||day>=0&&activeDate!==date||day===-1&&index===story-1?'levels':'next'
+    button('action',preview?'back':end?f.reason?'retry':day===4||day>=0&&activeDate!==date||day===-1&&(index===story-1||index===levels.length-1)?'levels':'next'
       :idle?'demo':phase==='fly'?'recall':tapMode()||v.keyboard?'recall':'letGo',null,!preview&&locked);
     const key=audible?'silence':'soundOn';
     if($('audio').title!==t(key)) {
@@ -772,6 +776,8 @@
     merge();
     list.replaceChildren();
     $('heading').textContent=t(panel);
+    $('extra').hidden=panel==='help';
+    $('extra').textContent=t(panel==='rings'?'levels':'rings');
     if(panel==='help') {
       const rules=[['hero.run','rule1'],['sword','rule2'],['lamp.on','rule3'],['post.armor','rule4'],['post.run','rule5']];
       for(const [pic,key] of rules) {
@@ -781,6 +787,7 @@
         window.GatherArt.draw(icon.getContext('2d'),pic,pic==='sword'?78:65,64,pic.startsWith('hero')?.64:pic==='sword'?.86:1.12,pic==='sword'?-.82:0);
         element('p',t(key),'',item);
       }
+      element('p',t('ringRule'),'note');
       element('p',t('parHint'),'note');
       element('p',t('railHelp'),'note');
       element('p',t('keys'),'note');
@@ -788,10 +795,22 @@
       if(level.foil) option(options,t(compareKey(true)),()=>watch('foil'));
       option(options,t(level.foil?compareKey(false):'demo'),()=>watch('demo'),'primary');
       if(best()?.path) option(options,t('myBest'),()=>watch('best'));
+    } else if(panel==='rings') {
+      element('p',t('ringRule'),'note');
+      const earned=levels.slice(ringsStart).reduce((n,o,i)=>n+(progress[ringsStart+i]?grade(progress[ringsStart+i].d,o.par):0),0);
+      element('p','★ '+earned+' / '+(levels.length-ringsStart)*3);
+      if(level.rings&&best()?.path)option(element('div','','options'),t('myBest')+' · '+best().d,()=>watch('best'));
+      const row=element('div','','levels rings');
+      for(let i=ringsStart;i<levels.length;i++){
+        const number=i-ringsStart+1;
+        const b=option(row,String(number),()=>pickLevel(i),day<0&&i===index?'current':'');
+        if(progress[i])element('small','★'.repeat(grade(progress[i].d,levels[i].par)),'',b);
+        b.setAttribute('aria-label',t('rings')+' '+number+(progress[i]?' · '+t('record')+' '+progress[i].d:''));
+      }
     } else {
       const earned=levels.slice(0,story).reduce((n,o,i)=>n+(progress[i]?grade(progress[i].d,o.par):0),0);
       element('p',t(storyDone()?'allClear':'levels')+'  ·  ★ '+earned+' / '+story*3);
-      if(best()?.path) {
+      if(!level.rings&&best()?.path) {
         const bar=element('div','','options');
         option(bar,t('myBest')+' · '+best().d,()=>watch('best'));
       }
@@ -808,7 +827,7 @@
         if(val) element('small','★'.repeat(grade(val,levels[k].par)),'',b);
         b.setAttribute('aria-label',t('daily')+' '+(i+1)+(val?' · '+val:''));
       });
-      if(day>=0) option(element('div','','options'),t('returnStory'),()=>pickLevel(index));
+      if(day>=0) option(element('div','','options'),t(index>=ringsStart?'rings':'returnStory'),()=>pickLevel(index));
       for(let c=0;c<6;c++) {
         element('h3',t('chapter'+c));
         const row=element('div','','levels');
@@ -827,7 +846,7 @@
   }
   function openPanel(name) {
     interruptDrag();
-    keys.clear();brief.clear();panel=name;drawPanel();book.showModal();list.scrollTop=0;
+    keys.clear();brief.clear();panel=name==='levels'&&level.rings?'rings':name;drawPanel();book.showModal();list.scrollTop=0;
     if(name==='levels'){
       const current=list.querySelector('.current');
       if(current && current.getBoundingClientRect().bottom>list.getBoundingClientRect().bottom)
@@ -836,6 +855,12 @@
   }
   $('help').onclick=()=>openPanel('help');
   $('pick').onclick=()=>openPanel('levels');
+  $('extra').onclick=()=>{
+    panel=panel==='rings'?'levels':'rings';drawPanel();list.scrollTop=0;
+    const choice=list.querySelector('.current')||list.querySelector('.levels button');
+    choice?.focus({preventScroll:true});
+    choice?.scrollIntoView({block:'nearest'});
+  };
   $('close').onclick=()=>book.close();
   book.onclick=e=>{
     if(e.target!==book) return;

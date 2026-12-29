@@ -37,7 +37,7 @@ const BayCourse = (() => {
   ];
   function create(index) {
     const endless = index === -1;
-    const [pattern, goal, tempo, radius] = endless ? ['cbf i', Infinity, .91,41] : routes[index];
+    const [pattern, goal, tempo, radius] = endless ? ['cpb f', Infinity, .91,41] : routes[index];
     const s = {index, endless, goal, tempo, radius, t:0, y:-idle, held:false,
       steps:[], rings:[], cursor:0, count:0, taken:0, misses:0, chain:0, longest:0, close:0,
       score:0, lives:3, flight:null, dive:0, finished:false, recovery:0, phase:0};
@@ -47,6 +47,7 @@ const BayCourse = (() => {
   function add(s, pattern) {
     for (const key of pattern) {
       if (key === ' ') {s.cursor += .27; continue}
+      if(key==='p'){fork(s);continue}
       const [hold, times, submerged] = notes[key];
       const j = jump(depth(hold)), start = s.cursor, release = start + hold;
       const end = release + j.duration;
@@ -64,6 +65,33 @@ const BayCourse = (() => {
       }
       s.cursor = tuck ? release+j.breach+1.55*j.peak : end + (s.index >= 0 && s.index < 4 ? .34 : .23);
     }
+  }
+  // A shared crossing counts exactly once. The first gate chooses a
+  // single long dive, or two short jumps with a new takeoff between gates.
+  function fork(s){
+    const start=s.cursor;
+    const make=(offset,hold)=>{
+      const j=jump(depth(hold)),release=start+offset+hold;
+      return {start:start+offset,hold,release,end:release+j.duration,j,tuck:0};
+    };
+    const beat=make(0,.72),short=[make(0,.145),make(1.26,.145)];
+    beat.split={short,side:null};
+    s.steps.push(beat);
+    for(const [i,offset] of [.59,1.82].entries()){
+      const at=start+offset,quick=short[i];
+      const y=i===0?-depth(offset):altitude(beat.j,at-beat.release);
+      const altY=altitude(quick.j,at-quick.release);
+      s.rings.push({at,y,altY,r:Math.min(36,s.radius),status:0,order:s.count++,beat});
+    }
+    s.cursor=Math.max(beat.end,short[1].end)+.23;
+  }
+  function guidance(s){
+    if(!s.endless)return s.steps;
+    return s.steps.flatMap(b=>{
+      if(!b.split||b.split.side==='deep')return b;
+      const {short,side}=b.split;
+      return side==='quick'?short:[short[0],b,short[1]];
+    });
   }
   function press(s) {
     s.held = true;
@@ -87,7 +115,7 @@ const BayCourse = (() => {
       const pool = ['gad','ibi','lbe','mcf','ajg','han','efa','lic','bkh','jml','kag','hoj'];
       const choice = Math.floor(Math.random() * Math.min(12,5+s.phase));
       s.radius = Math.max(32,40 - Math.floor(s.phase / 2));
-      add(s,pool[choice]+ ' ');
+      add(s,pool[choice]+(s.phase%2===1?' p ':' '));
       s.phase++;
     }
     s.t += dt;
@@ -119,10 +147,19 @@ const BayCourse = (() => {
       if (r.status) continue;
       const dx = (r.at - s.t) * pace;
       if (dx > 25) break;
-      const dist = Math.hypot((s.y - r.y) / r.r, dx / 23);
-      r.best = Math.min(r.best ?? Infinity, dist);
+      const split=r.beat.split;
+      const quick=split&&(split.side==='quick'||(!split.side&&Math.abs(s.y-r.altY)<Math.abs(s.y-r.y)));
+      const dist = Math.hypot((s.y - (quick?r.altY:r.y)) / r.r, dx / 23);
+      if(dist<(r.best??Infinity)){
+        r.best=dist;
+        if(split)r.side=quick?'quick':'deep';
+      }
       // Wait for closest approach, so a centered pass earns its bonus.
       if (dx <= 0 && (dist > r.best || dx < -22 || dist < .08)) {
+        if(split){
+          split.side=r.side;
+          if(r.side==='quick')r.y=r.altY;
+        }
         r.when = s.t;
         r.status = r.best <= 1 ? 1 : -1;
         if (r.status > 0) {
@@ -151,5 +188,5 @@ const BayCourse = (() => {
     }
   }
   const stars = s => s.taken < s.goal ? 0 : !s.misses ? 3 : s.taken >= Math.ceil((s.goal + s.count)/2) ? 2 : 1;
-  return {create,press,release,advance,stars,pace,depth,altitude,jump,routes};
+  return {create,press,release,advance,stars,pace,guidance,depth,altitude,jump,routes};
 })();

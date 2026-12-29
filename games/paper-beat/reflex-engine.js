@@ -6,7 +6,12 @@
     { cases: { L_:4, _S:4 }, limit:1950, fast:750 },
     { cases: { LX:3, XS:3, X_:1, _X:1, XX:2 }, limit:1750, fast:800 },
     { cases: { L_:2, _S:2, LS:6 }, limit:1800, fast:850 },
-    { cases: { XL:2, SX:2, LX:1, XS:1, XX:2, SL:2, LS:2 }, limit:1550, fast:800 }
+    { cases: { XL:2, SX:2, LX:1, XS:1, XX:2, SL:2, LS:2 }, limit:1550, fast:800 },
+    // A memory card holds two or three snapshots. Collect the union of
+    // symbols, including those which have disappeared in the last snapshot.
+    { cases:{ L_XX:1, _SXX:1, XXL_:1, XX_S:1, L__S:2, _SL_:2, XXXX:1, X__X:1 }, limit:1800, fast:900 },
+    { cases:{ LXXXXS:1, XSXXLX:1, LXSLXX:1, XLXXLX:1, SXXSXX:1, XXXLXX:1,
+       XXXX_S:1, XXLSXX:1, XXSL_S:1, L_XXXL:1, XXXX_X:1, _XXXXX:1 }, limit:1550, fast:800 }
   ];
   levels.forEach(level => {
     level.total = Object.values(level.cases).reduce((a,b) => a+b, 0);
@@ -63,10 +68,24 @@
       this.target = answer(this.card);
       this.first = null;
       this.phase = 'wait';
-      this.until = now + 450 + Math.floor(this.random()*950);
-      if (this.learn) this.reveal(now);
+      this.frames=this.card.length/2;
+      this.frame=0;
+      this.started=now;
+      const memory=this.frames>1;
+      this.until = now + (memory?1150:450) + Math.floor(this.random()*(memory?250:950));
+      if (this.learn && !memory) this.reveal(now);
+    }
+    flip(now) {
+      if (!this.learn || this.phase!=='wait' || this.frames<2) return;
+      if (++this.frame===this.frames-1) this.reveal(now);
+    }
+    get visible() {
+      if (this.phase==='done') return this.card;
+      if (this.phase==='wait' && this.frames===1) return '__';
+      return this.card.slice(this.frame*2,this.frame*2+2);
     }
     reveal(now) {
+      this.frame=this.frames-1;
       this.phase='show';
       this.opened=now;
       this.until= this.learn ? Infinity : now + this.level.limit;
@@ -77,7 +96,10 @@
       this.until=now + (reason==='ok' ? 720 : 1250);
     }
     tick(now, held=false) {
-      if (this.phase==='wait' && now>=this.until) this.reveal(now);
+      if (this.phase==='wait' && !this.learn) {
+        if (now>=this.until) this.reveal(now);
+        else if (this.frames===3 && now-this.started>=(this.until-this.started)/2) this.frame=1;
+      }
       else if (this.phase==='show') {
         if (this.first && now>this.first.at+this.tolerance) {
           this.settle('split',this.first.bit,this.first.at+this.tolerance);
@@ -88,6 +110,7 @@
     }
     press(bit,now) {
       // An unseen stimulus cannot be scored by pressing during a delayed frame.
+      if (this.phase==='wait' && this.learn) return;
       if (this.phase==='wait') return this.settle('early',bit,now);
       if (this.phase!=='show') return;
       this.tick(now);

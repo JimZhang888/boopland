@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const $=s=>document.querySelector(s), {orders,fresh,phase,stock,solve,spin,fault,restore}=Workshop;
+  const $=s=>document.querySelector(s), {variant,fresh,phase,stock,solve,spin,fault,restore}=Workshop;
   const I=BooplandI18n,t=(key,args)=>I.t('little-fix.'+key,args);
   const canvas=$('#bench'), dlg=$('dialog');
   const icons={
@@ -34,6 +34,7 @@
   let storage,data={},volatile=false;
   try{storage=window.BooplandFeed?.storage??window.BooplandStorage??localStorage;data=JSON.parse(storage.getItem(key))||{}}
   catch{volatile=!storage}
+  const orders=Workshop.orders.map((_,i)=>variant(i,data.jobs?.[i]?.variant));
   const states=orders.map((l,i)=>restore(l,data.jobs?.[i]));
   const records=orders.map((_,i)=>[1,2,3].includes(data.stars?.[i])?data.stars[i]:0);
   const saved=Number.isInteger(data.current)&&orders[data.current]?data.current:0;
@@ -236,6 +237,8 @@
     document.body.dataset.step=step;
     $('#journal b').textContent=total()+'/10';
     iconBtn('#sound',muted?'listen':'mute');iconBtn('#zoom',v.zoom?'far':'zoom');
+    $('#reset').title=records[level.i]?t('reset')+' · '+t('remix'):t('reset');
+    $('#reset').setAttribute('aria-label',$('#reset').title);
     $('#serial').textContent=String(level.i+1).padStart(2,'0');
     $('article h2').textContent=t(level.shape);
     $('#fault').textContent=step==='done'?(total()===10?t('all'):t('book')+'  ·  '+total()+' / 10'):t(level.shape+'F');
@@ -394,9 +397,18 @@
       }
     }else{
       const p=document.createElement('p');p.textContent=t('confirm');body.append(p);
-      for(const k of ['cancel','reset']){
+      const actions=['cancel','reset'];
+      if(records[level.i])actions.push('remix');
+      if(level.variant)actions.push('original');
+      for(const k of actions){
         const b=document.createElement('button');b.textContent=t(k);b.onclick=()=>{
-          dlg.close();if(k==='reset'){states[level.i]=fresh(level);load(level.i)}
+          dlg.close();
+          if(k==='cancel')return;
+          const i=level.i;
+          if(k==='remix')orders[i]=variant(i,(level.variant||0)%1e6+1);
+          if(k==='original')orders[i]=Workshop.orders[i];
+          states[i]=fresh(orders[i]);
+          load(i);
         };body.append(b);
       }
     }
@@ -419,7 +431,10 @@
     try{
       const other=JSON.parse(e.newValue);
       orders.forEach((l,i)=>{
-        if(i!==level.i)states[i]=restore(l,other.jobs?.[i]);
+        if(i!==level.i) {
+          orders[i]=variant(i,other.jobs?.[i]?.variant);
+          states[i]=restore(orders[i],other.jobs?.[i]);
+        }
         const n=other.stars?.[i];
         if([1,2,3].includes(n))records[i]=Math.max(n,records[i]);
       });

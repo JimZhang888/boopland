@@ -63,6 +63,21 @@ main{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:clamp(
 .pad svg{width:34px;height:34px;stroke-width:2.1}
 .pad:after{position:absolute;content:"";inset:auto 0 0;height:4px;background:var(--mark);opacity:.8;transform:scaleX(var(--fill,1));transform-origin:left}
 .pad.busy{background:#f8f0df;color:#755c47;border-color:#bd9e80}
+.guard{flex:none;width:68px;height:52px;gap:4px;touch-action:none;border:1.5px solid var(--mark);color:var(--color);background:var(--pale);border-radius:44% 45% 48% 50%;font-size:13px}
+.guard svg{width:26px;height:28px;stroke-width:2}
+.guard:disabled{opacity:.48}
+.guard.active:disabled{background:#ffe49b;opacity:1;border-color:#b57921}
+@media(max-width:610px),(max-height:510px){
+ .guard{width:44px;height:44px}
+ .guard kbd,#pads.split .pad svg{display:none}
+ #pads.split{gap:5px}
+ #pads.split .pad{min-width:0;max-width:105px;padding-inline:4px;font-size:15px}
+}
+@media(max-height:510px) and (min-width:520px){
+ #pads.split .pad{width:16vw}
+ #pads.split .pad.blue{margin-right:auto}
+ #foot:has(.split) #hint{max-width:42%;font-size:13px}
+}
 .pad.flash{transform:translateY(2px);box-shadow:none}
 .pad kbd{font:500 13px/1.2 "Segoe UI",sans-serif;padding:3px 7px;border:1px solid currentColor;border-radius:5px;opacity:.85}
 .primary,.plain{--pale:#5d7656;--color:#fffef6;--mark:#445f3c;min-width:130px;font-size:17px}

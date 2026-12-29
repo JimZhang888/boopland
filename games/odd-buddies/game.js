@@ -1,20 +1,20 @@
 (() => {
   'use strict'
 if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
-  "zh-CN": {"zoom": "按住拖动放大"},
-  "en": {"zoom": "Hold and slide to zoom"},
-  "ja": {"zoom": "長押しして拡大"},
-  "ko": {"zoom": "길게 눌러 확대"},
-  "fr": {"zoom": "Maintenir pour agrandir"},
-  "de": {"zoom": "Gedrückt halten für Lupe"},
-  "es": {"zoom": "Mantén para ampliar"},
-  "pt-BR": {"zoom": "Segure para ampliar"},
-  "vi": {"zoom": "Giữ và trượt để phóng to"},
-  "tr": {"zoom": "Yakınlaştırmak için basılı tut ve kaydır"},
-  "id": {"zoom": "Tahan dan seret untuk memperbesar"},
-  "zh-TW": {"zoom": "按住拖曳放大"},
-  "ru": {"zoom": "Зажми и веди для увеличения"},
-  "it": {"zoom": "Tieni premuto e scorri per ingrandire"}
+  "zh-CN": {"zoom": "按住滑向另一只对比"},
+  "en": {"zoom": "Hold and slide to compare"},
+  "ja": {"zoom": "長押しして別の子と比較"},
+  "ko": {"zoom": "길게 눌러 옆으로 밀어 비교"},
+  "fr": {"zoom": "Maintiens et glisse pour comparer"},
+  "de": {"zoom": "Zum Vergleichen halten und ziehen"},
+  "es": {"zoom": "Mantén y desliza para comparar"},
+  "pt-BR": {"zoom": "Segure e arraste para comparar"},
+  "vi": {"zoom": "Giữ và trượt để so sánh"},
+  "tr": {"zoom": "Karşılaştırmak için tutup kaydır"},
+  "id": {"zoom": "Tahan dan geser untuk membandingkan"},
+  "zh-TW": {"zoom": "按住滑向另一隻比較"},
+  "ru": {"zoom": "Зажми и веди для сравнения"},
+  "it": {"zoom": "Tieni e scorri per confrontare"}
 });
   const $=s=>document.querySelector(s)
   const t=(key,values)=>BooplandI18n.t('odd-buddies.'+key,values)
@@ -88,8 +88,16 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     }
     // On repeat visits, alternate two scarf colours independently of the
     // answer. Both colours recur, so the face or paws still decide the round.
+    // In replay rounds a face and a scarf can both be common but their
+    // combination unique. Preserve the complete deal across reloads.
+    let pairs=null
+    if(repeat&&!timed&&!group.length&&page>=4&&['eyes','mouth'].includes(key)){
+      base.neck=pick([1,3]);base.bib=0
+      const bag=Array.from({length:count-1},(_,i)=>i%3)
+      pairs=Array.from({length:count},(_,i)=>i===odd?3:bag.splice(rand(bag.length),1)[0])
+    }
     const scarves=!group.length&&repeat&&!timed&&page>=2&&['mouth','eyes','paw','ear'].includes(key);
-    return {a,key,group,scarves,common:{...base,[key]:x},different:{...base,[key]:y},odd,count}
+    return {a,key,group,scarves,pairs,common:{...base,[key]:x},different:{...base,[key]:y},odd,count}
   }
   const storeKey='boopland.odd-buddies.v1'
   const blank=()=>({page:0,index:0,stars:Array(12).fill(0),perfect:true,best:0,chain:0,first:0,question:null})
@@ -169,11 +177,12 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
   function showPrompt(){
     let text
     if(message==='right'){
-      text='✓ '+t(q.key)
+      text='✓ '+t(q.key)+(q.pairs?' + '+t('neck'):'')
       const streak=timed?run.streak:state.first
       if(streak>1)text+=' · '+t('streak',{n:streak})
       if(timed&&run.streak%5===0)text+='  '+t('plus')
-    }else if(message==='hint')text=(clue===2?t('look')+' · ':'')+t(q.key)
+    }else if(message==='hint')text=(clue===2?t('look')+' · ':'')+t(q.key)+(q.pairs?' + '+t('neck'):'')
+    else if(message==='ask'&&q?.pairs)text=t('pairing')
     else if(message==='ask'&&!timed&&q?.group?.length)text=t('unique')
     else if(message==='ask'&&!timed&&state.first>1)text='★ '+t('streak',{n:state.first})
     else if(message==='ask'&&timed&&run.streak)text=t('streak',{n:run.streak})
@@ -234,13 +243,23 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
   function magnify(x,y){
     const tile=document.elementFromPoint(x,y)?.closest('.tile')
     if(!tile||!board.contains(tile))return
+    const first=hold?.first
+    const compare=!!first&&first!==tile
+    const width=compare?720:360
+    if(lens.width!==width)lens.width=width
+    lens.classList.toggle('compare',compare)
     const ctx=lens.getContext('2d')
-    ctx.clearRect(0,0,360,360)
-    ctx.drawImage(tile.firstChild,31,31,298,298)
+    ctx.clearRect(0,0,width,360)
+    if(compare){
+      ctx.drawImage(first.firstChild,16,16,328,328)
+      ctx.fillStyle='#d1bc94';ctx.fillRect(359,58,2,244)
+    }
+    ctx.drawImage(tile.firstChild,compare?376:16,16,328,328)
     lens.hidden=false
-    const size=lens.offsetWidth
-    lens.style.left=Math.max(2,Math.min(innerWidth-size-2,x-size/2))+'px'
-    lens.style.top=(y>size+42?y-size-34:y+34)+'px'
+    const w=lens.offsetWidth,h=lens.offsetHeight
+    lens.style.left=Math.max(2,Math.min(innerWidth-w-2,x-w/2))+'px'
+    const top=y>innerHeight/2?y-h-30:y+30
+    lens.style.top=Math.max(2,Math.min(innerHeight-h-2,top))+'px'
   }
   function releaseLens(){
     clearTimeout(hold?.timer);hold=null;lens.hidden=true
@@ -248,7 +267,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
   board.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button||modal||phase!=='play')return
     releaseLens();suppress=false
-    hold={x:e.clientX,y:e.clientY,id:e.pointerId}
+    hold={x:e.clientX,y:e.clientY,id:e.pointerId,first:e.target.closest('.tile')}
     hold.timer=setTimeout(()=>{suppress=true;magnify(hold.x,hold.y)},260)
   })
   window.addEventListener('pointermove',e=>{
@@ -260,6 +279,8 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     if(e.pointerId===hold?.id)releaseLens()
   })
   window.addEventListener('blur',releaseLens)
+  window.addEventListener('keyup',e=>{if(e.key==='Shift'&&hold?.id==='keyboard')releaseLens()})
+  board.addEventListener('focusout',e=>{if(!board.contains(e.relatedTarget)&&hold?.id==='keyboard')releaseLens()})
   board.addEventListener('click',e=>{
     if(suppress&&e.detail){e.stopPropagation();suppress=false}
   },true)
@@ -287,13 +308,17 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
       const third=[0,1,2,3].find(v=>v!==q.common[q.key]&&v!==q.different[q.key])
       images.push(Sketch.paint(q.a,{...q.common,[q.key]:third}))
     }
-    const alternate=q.scarves&&!timed?[q.common,q.different].map(s=>
+    if(q.pairs&&(!Array.isArray(q.pairs)||q.pairs.length!==q.count||
+      q.pairs.some((v,i)=>!Number.isInteger(v)||v<0||v>3||(v===3)!==(i===q.odd))||
+      [0,1,2].some(v=>q.pairs.filter(x=>x===v).length<2)))q.pairs=null
+    const alternate=(q.scarves||q.pairs)&&!timed?[q.common,q.different].map(s=>
       Sketch.paint(q.a,{...s,neck:s.neck===1?3:1})):null
     tiles=Array.from({length:q.count},(_,i)=>{
       const b=document.createElement('button'),canvas=document.createElement('canvas')
       canvas.width=canvas.height=images[0].width
-      const face=Number(i===q.odd)
-      canvas.getContext('2d').drawImage(group.has(i)?images[2]:alternate&&i%2?alternate[face]:images[face],0,0)
+      const face=q.pairs?q.pairs[i]%2:Number(i===q.odd)
+      const secondScarf=q.pairs?q.pairs[i]>=2:i%2
+      canvas.getContext('2d').drawImage(group.has(i)?images[2]:alternate&&secondScarf?alternate[face]:images[face],0,0)
       b.className='tile'
       b.append(canvas)
       b.addEventListener('click',()=>choose(i))
@@ -341,7 +366,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
       return
     }
     const finished=!timed&&state.index===5
-    phase='reveal'
+    releaseLens();phase='reveal'
     if(timed){
       cancelAnimationFrame(frame)
       run.score++;run.streak++
@@ -384,7 +409,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key]
     if(!step)return
     e.preventDefault()
-    tiles[(i+step+q.count)%q.count].focus()
+    const next=tiles[(i+step+q.count)%q.count]
+    if(e.shiftKey&&phase==='play'&&!modal&&!hold)hold={id:'keyboard',first:tiles[i]}
+    next.focus({preventScroll:true})
+    if(hold?.id==='keyboard'){
+      const rect=next.getBoundingClientRect()
+      magnify(rect.x+rect.width/2,rect.y+rect.height/2)
+    }
   }
 
   function paintTime(){
@@ -397,7 +428,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
     run.ms-=now-run.at;run.at=now
     paintTime()
     if(run.ms>0)return false
-    phase='over';cancelAnimationFrame(frame)
+    releaseLens();phase='over';cancelAnimationFrame(frame)
     const latest=load()
     if(latest)records(state,latest)
     run.record=run.score>state.best
@@ -539,7 +570,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("oddLens", {
       case 'help':
         pic.append(Sketch.paint(0,{ear:1,neck:1},300))
         line('ask',null,'strong')
-        line('calmRule');line('perfect');line('rushRule')
+        line('calmRule');line('compare');line('perfect');line('rushRule')
         button('resume',resume,true)
         break
       case 'ready':

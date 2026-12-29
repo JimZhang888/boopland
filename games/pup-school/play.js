@@ -53,6 +53,10 @@
     flash(204, 192);
     s.moves++;
   }
+  function advanceFilm() {
+    s.phase = 0;
+    s.roll.unshift(s.roll.pop());
+  }
   function test() {
     s.order = shuffle(seq(s.goal.length), R);
     s.wrong = s.goal.map(() => []);
@@ -63,13 +67,20 @@
     s.good = 0;
     s.which = 0;
   }
+  const tipKey = () => s.testing ? 'watch' :
+    s.replace >= 0 || s.mem[s.i].length === s.goal[s.i].length ? 'revise' :
+    s.backward[s.i] ? 'mirror' : L > 0 ? 'film' : 'tip';
   mount({
     count: 12,
     live: true,
     running: () => s.testing,
     animating: () => true,
     init() {
-      s.goal = seq(min(3, 1 + floor(L / 3)), (_, j) => shuffle(seq(6), R).slice(0, min(3, 1 + (L % 3))));
+      // Keep each first lesson reproducible. Graduates get fresh routines on replay.
+      const roll = data.grades?.[L] ? Math.random : R;
+      s.goal = seq(min(3, 1 + floor(L / 3)), () => shuffle(seq(6), roll).slice(0, 1 + (L % 3)));
+      // A backwards cue changes the reading order of the wish, not the memory slots.
+      s.backward = s.goal.map((row, i) => L >= 4 && row.length > 1 && (i + L) % 2 === 0);
       s.mem = s.goal.map(() => []);
       select(0);
       s.phase = 0;
@@ -78,9 +89,8 @@
       s.roll = seq(6);
       s.errors = 0;
     },
-    help: () => t('select'),
-    tip: () =>
-      t(s.testing ? 'watch' : s.replace >= 0 || s.mem[s.i].length === s.goal[s.i].length ? 'revise' : 'tip'),
+    help: () => ['select', 'film', 'mirror'].filter(key => key !== tipKey()).map(key => t(key)).join(' '),
+    tip: () => t(tipKey()),
     buttons: () =>
       s.testing
         ? []
@@ -107,6 +117,9 @@
       if (y >= 8 && y <= 105) {
         const i = s.goal.findIndex((_, j) => abs(x - signalX(j)) <= 67);
         if (i >= 0) select(i);
+      } else if (y > 105 && y < 271 && abs(x - 210) <= 97) {
+        advanceFilm();
+        flash(278, 236, honey, 4);
       } else if (y >= 271 && y <= 335) {
         const i = s.mem[s.i].findIndex((_, j) => abs(x - slotX(s.i, j)) <= 35);
         s.replace = i === s.replace ? -1 : i;
@@ -118,10 +131,7 @@
     step(d) {
       if (!s.testing) {
         s.phase += d;
-        if (s.phase > 1.15) {
-          s.phase = 0;
-          s.roll.unshift(s.roll.pop());
-        }
+        if (s.phase > 1.15) advanceFilm();
         return;
       }
       s.at += d;
@@ -156,10 +166,15 @@
         tile(x - 65, 10, 130, 91, i === j ? '#ffdda4' : paper, i === j ? red : oak);
         cue(j, x, 33);
         if (!s.testing && s.wrong?.[j].length) token(x + 46, 31, 13, '!', '#ffada1');
-        row.forEach((v, k) => task(x + (k - (row.length - 1) / 2) * 40, 77, 22, v));
+        if (s.backward[j]) txt('←', x - 44, 33, 29, red, 37, 800);
+        row.forEach((v, k) => {
+          const col = s.backward[j] ? row.length - 1 - k : k;
+          task(x + (col - (row.length - 1) / 2) * 40, 77, 22, v);
+        });
       });
       shade(210, 265, 94);
       dog(210, 204, s.testing ? s.mem[i][s.which] : T - s.praise < 0.7 ? s.praised : s.roll[0]);
+      if (!s.testing) token(282, 240, 19, '↻', '#fff0bb', oak);
       for (let j = 0; j < s.goal[i].length; j++) {
         const x = slotX(i, j);
         const chosen = !s.testing && s.replace === j;

@@ -250,10 +250,17 @@ const Rules = (() => {
     const next = elapsed + speed * dt;
     return next <= start ? next : next <= end + extra ? start + (next - start) * pace : next - extra;
   }
-  function result(s, shot, dodge) {
-    let bells = dodge ? s.bells.filter((p) => shot.contact(p) > shot.limit) : s.bells;
-    return { origin: shot.end, bells, hearts: s.hearts - +!dodge, left: s.left - 1 };
+  const precise = (distance, traveled) => Math.abs(distance - traveled - 88) <= 18;
+  function swap(s) {
+    return s.alternate ? { ...s, origin: s.alternate, alternate: s.origin } : s;
   }
-  return { levels, dist, aim, phase, advance, result };
+  function result(s, shot, dodge, jumpAt) {
+    let bells = dodge ? s.bells.filter((p) => shot.contact(p) > shot.limit) : s.bells;
+    const next = { origin: shot.end, bells, hearts: s.hearts - +!dodge, left: s.left - 1 };
+    if (dodge && precise(shot.distance, jumpAt) && bells.length && next.left)
+      next.alternate = s.origin;
+    return next;
+  }
+  return { levels, dist, aim, phase, advance, precise, swap, result };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

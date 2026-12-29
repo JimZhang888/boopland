@@ -74,7 +74,9 @@ dialog:has(.book){width:min(94vw,960px)}
 #inside small{grid-column:1/-1;display:block;color:var(--sienna)}
 #inside p{display:flex;gap:15px;margin:0 0 18px;align-items:center}
 #inside p svg{color:var(--olive);width:28px;height:28px}
-.reset button{margin:0 5px}
+.reset{display:flex;gap:9px;flex-wrap:wrap}
+.reset p{width:100%}
+.reset button{margin:0;flex:1 1 130px;overflow-wrap:anywhere}
 .book{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .book button{display:flex;flex-direction:column;overflow-wrap:anywhere;hyphens:auto;min-width:0;border:1px solid #dac6a8;padding:5px;background:#fff6e6;line-height:1.15;font-size:14px;font-weight:600}
 .book canvas{width:100%}

@@ -240,7 +240,7 @@ function workshop(){
   const log=element('div',undefined,'mini-log');
   for(const i of s.ids){
    const card=S.deck(s.mode,s.seed)[i],p=E.byPoem[card.id];
-   log.append(element('p',(s.missed.includes(i)?'↺ ':'✓ ')+p.title+' · '+t(card.mode)));
+   log.append(element('p',(s.missed.includes(i)?'↺ ':'✓ ')+(card.pairs?card.pairs.map(l=>E.byPoem[l.id].title).join(' · '):p.title)+' · '+t(card.mode)));
   }
   task.append(log);
   add('leave',leaveSalon);if(s.missed.length)add('retry',()=>begin(S.start(s.mode,s.seed,s.missed)));
@@ -248,15 +248,16 @@ function workshop(){
  }
  const p=E.byPoem[c.id];
  function update(key){
-  const keyboard=document.activeElement.matches(':focus-visible');
+  const keyboard=document.activeElement.matches(':focus-visible'),scroll=task.scrollTop;
   if(!S.play(c,a,key))return;
   if(s)persist();else autosave();
   workshop();
-  if(keyboard)(task.querySelector('button:enabled')||foot.querySelector('.primary'))?.focus({preventScroll:true});
+  if(c.pairs&&Number.isInteger(key))task.scrollTop=scroll;
+  if(keyboard)(task.querySelectorAll('.couplets button')[key]||task.querySelector('button:enabled')||foot.querySelector('.primary'))?.focus({preventScroll:true});
  }
- const title=c.mode==='theme'?t('find',{tag:t('tag.'+c.tag)}):p.title+' · '+p.author;
+ const title=c.pairs?t('couplets'):c.mode==='theme'?t('find',{tag:t('tag.'+c.tag)}):p.title+' · '+p.author;
  task.append(element('h2',title));
- const prompt=a.done?'right':c.mode==='check'?(a.found?'replace':'proof'):c.mode==='order'?'sort':null;
+ const prompt=a.done?'right':c.pairs?'swapLines':c.mode==='check'?(a.found?'replace':'proof'):c.mode==='order'?'sort':null;
  if(prompt)task.append(element('p',(a.done?'✓ ':'')+t(prompt)+(a.help||a.miss?' · '+t('practice'):''),'prompt'));
  const options=element('div',undefined,'options '+c.mode);
  if(c.mode==='check'){
@@ -270,6 +271,14 @@ function workshop(){
    const choices=s?c.options:[c.options[2],c.options[0],c.options[1]];
    for(const v of choices)options.append(button(v,()=>update(v)));
   }
+ }else if(c.pairs&&!a.done){
+  const order=a.pick?.length?a.pick:c.options;
+  c.pairs.forEach(({open},i)=>{
+   const v=order[i],b=button(c.pairs[v].close,()=>update(i));
+   b.setAttribute('aria-pressed',String(a.selected===i));
+   if(a.message)b.className=v===i?'matched':'unmatched';
+   options.append(element('span',open+'，'),b);
+  });
  }else if(!a.done){
   for(const key of c.options){
    const b=button('',()=>update(key));
@@ -288,13 +297,21 @@ function workshop(){
  if(a.message&&!a.done)task.append(element('p',t(a.message),'wrong'));
  if(a.help||a.done){
   const text=element('article',undefined,'source');
-  text.append(element('strong',p.title+' · '+tags(p.tags)),element('p',p.body));
-  if(I.language==='zh-CN')text.append(element('small',p.note));
+  if(c.pairs){
+   for(const {id,open,close} of c.pairs){
+    const src=E.byPoem[id];
+    text.append(element('strong',src.title+' · '+src.author),element('p',open+'，'+close+'。'));
+   }
+  }else{
+   text.append(element('strong',p.title+' · '+tags(p.tags)),element('p',p.body));
+   if(I.language==='zh-CN')text.append(element('small',p.note));
+  }
   task.append(text);
  }
  if(s)add('pause',salonMenu);
  if(!a.done){
   add('source',()=>update('help')).disabled=!!a.help;
+  if(c.pairs)add('submit',()=>update('submit'),'primary');
   if(c.mode==='order')add('submit',()=>update('submit'),'primary').disabled=a.pick?.length!==4;
  }else add('next',()=>{
   if(!s){if(engine.finishProof())advance();return;}

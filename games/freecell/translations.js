@@ -596,6 +596,23 @@
       "noCards": "Questa colonna è vuota."
     }
   };
+  const parking = {
+    "zh-CN": {"parkRule":"绿色选项会把挡牌逐张寄放到空当，每张计一步。可一次撤回。","covered":"{card} · 还有 {n} 张挡牌","uncover":"{card} · 暂存 {n} 张后选中"},
+    "en": {"parkRule":"Green options park blocking cards in free cells. Each move counts. Undo them together.","covered":"{card} · {n} in the way","uncover":"{card} · Park {n} and select"},
+    "ja": {"parkRule":"緑の選択肢は手前のカードを空き枠へ移します。1枚1手で、一括で戻せます。","covered":"{card} · 手前に{n}枚","uncover":"{card} · {n}枚を退避して選択"},
+    "ko": {"parkRule":"초록색을 누르면 가린 카드를 빈 칸에 한 장씩 옮겨요. 각 이동이 계산되고 한 번에 취소돼요.","covered":"{card} · 앞에 {n}장","uncover":"{card} · {n}장 옮긴 후 선택"},
+    "fr": {"parkRule":"En vert, les cartes qui bloquent vont dans les cases libres. Chaque coup compte. Annulez le tout en une fois.","covered":"{card} · {n} devant","uncover":"{card} · Libérer et choisir ({n} cases)"},
+    "de": {"parkRule":"Grün legt störende Karten in freie Felder. Jeder Zug zählt. Gemeinsam rückgängig machen.","covered":"{card} · {n} davor","uncover":"{card} · Freilegen ({n} Felder)"},
+    "es": {"parkRule":"En verde, las cartas que tapan van a celdas libres. Cada paso cuenta. Deshaz todo a la vez.","covered":"{card} · {n} encima","uncover":"{card} · Liberar y elegir ({n} celdas)"},
+    "pt-BR": {"parkRule":"Em verde, as cartas que cobrem vão para células livres. Cada passo conta. Desfaça tudo de uma vez.","covered":"{card} · {n} por cima","uncover":"{card} · Liberar e escolher ({n} células)"},
+    "vi": {"parkRule":"Màu xanh gửi từng lá chắn vào ô trống. Mỗi lá tính một bước. Có thể hoàn tác cả lượt.","covered":"{card} · Bị che bởi {n} lá","uncover":"{card} · Cất {n} lá rồi chọn"},
+    "tr": {"parkRule":"Yeşil seçenekler engelleyen kartları boş hücrelere koyar. Her hamle sayılır. Tek seferde geri al.","covered":"{card} · Önünde {n} kart","uncover":"{card} · {n} kartı taşı ve seç"},
+    "id": {"parkRule":"Opsi hijau memindahkan kartu penghalang ke sel kosong. Tiap langkah dihitung dan bisa diurungkan sekaligus.","covered":"{card} · Tertutup {n} kartu","uncover":"{card} · Simpan {n} lalu pilih"},
+    "zh-TW": {"parkRule":"綠色選項會把擋牌逐張寄放到空當，每張計一步。可一次撤回。","covered":"{card} · 還有 {n} 張擋牌","uncover":"{card} · 暫存 {n} 張後選取"},
+    "ru": {"parkRule":"Зелёным отмечен перенос мешающих карт в ячейки. Каждый ход считается. Отмена всей серии за раз.","covered":"{card} · Карт сверху {n}","uncover":"{card} · Открыть и выбрать (ячеек {n})"},
+    "it": {"parkRule":"In verde le carte che coprono vanno nelle celle libere. Ogni mossa conta. Annullale insieme.","covered":"{card} · {n} sopra","uncover":"{card} · Scopri e seleziona ({n} celle)"}
+  };
+  for (const [code, words] of Object.entries(parking)) Object.assign(messages[code], words);
   if (typeof module === 'object' && module.exports) module.exports = messages;
   else { root.FreeCellMessages = messages; root.BooplandI18n.register('freecell', messages); }
 }(typeof globalThis === 'object' ? globalThis : this));

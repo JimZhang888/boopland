@@ -2,7 +2,7 @@ Folio(
   {
     art: 'bunny bull bell', icon: 'bull', h: 591, drag: true, onPress: ['dodge', 'now'],
     accepts({ state, target, run }, level, { list, point, index }) {
-      return point(state?.origin) && list(state.bells, point) && point(target) &&
+      return point(state?.origin) && (!state.alternate || point(state.alternate)) && list(state.bells, point) && point(target) &&
         index(state.left, level.left + 1) && index(state.hearts, level.hearts + 1) &&
         (!run || (Number.isFinite(run.v) && Number.isFinite(run.wind) && Number.isFinite(run.jumpAt)));
     },
@@ -51,6 +51,12 @@ Folio(
       shot = R.aim(s.origin, p);
       target = shot.target;
       notice = shot.distance < 170 ? 'near' : 'intro';
+    }
+    function swapStart() {
+      if (run || ended() || !s.alternate) return;
+      s = R.swap(s);
+      aim(target);
+      if (notice !== 'near') notice = 'precision';
     }
     function act() {
       if (ended()) return;
@@ -102,14 +108,14 @@ Folio(
       if (run.v < shot.limit) return;
       let good = run.choice === 'safe';
       lastMark = { distance: shot.distance, at: notice === 'late' ? shot.distance - 43 : run.jumpAt, good };
-      s = R.result(s, shot, good);
+      s = R.result(s, shot, good, run.jumpAt);
       if (good) target = shot.jump;
       run = null;
       shot = R.aim(s.origin, target);
       target = shot.target;
       if (!s.bells.length) finish(true, l.left - s.left);
       else if (!s.left || !s.hearts) finish(false, l.left - s.left, null, null, good ? 'few' : notice);
-      else if (good) notice = 'intro';
+      else if (good) notice = s.alternate ? 'precision' : 'intro';
       refresh();
     }
     function paint() {
@@ -131,6 +137,11 @@ Folio(
           stroke([s.origin, end], '#a96f44', 3, [8, 10]);
         }
         circle(...end, 15, null, rust, 4);
+        if (!run && s.alternate) {
+          const [x, y] = s.alternate;
+          circle(x, y, 27, '#fff3be', '#b47923', 3, [5, 4]);
+          F.text('⇄', x, y, 30, '#7c5016');
+        }
         c.save();
         c.beginPath();
         c.rect(17, 17, 566, 466);
@@ -197,6 +208,8 @@ Folio(
       box(104, 541, 451, 16, '#ead7b9', null);
       if (show) {
         box(at(134), 535, at(43) - at(134), 28, '#7fba81', green, 9);
+        if (s.left > 1 || marker && s.alternate)
+          box(at(106), 536, at(70) - at(106), 26, '#ffdd74', '#b77323', 6);
         const dx = at(clamp(marker ? marker.distance - marker.at : shot.distance - d, 0, range));
         const color = marker ? (marker.good ? green : rust) : now ? green : rust;
         if (marker) {
@@ -225,17 +238,20 @@ Folio(
           notice === 'now' ? 'rush' : 'prime',
           !paused && run?.choice,
         ],
-        !ended() && ['pause', () => (paused = true), '', !run || paused],
+        !ended() && (!run && s.alternate
+          ? ['swap', swapStart]
+          : ['pause', () => (paused = true), '', !run || paused]),
       );
     }
     return {
       keys: [
         ['← ↑ ↓ →', 'aimKey'], ['Shift', 'adjustKey'],
-        ['Space', 'wave', 'dodge'], ['P', 'pause', 'resume'],
+        ['B', 'swap'], ['Space', 'wave', 'dodge'], ['P', 'pause', 'resume'],
       ],
       key(code, { confirm, fine }) {
         if (ended()) return;
         if (confirm) act();
+        else if (code === 'KeyB' && !run && s.alternate) swapStart();
         else if (code === 'Escape' && run && !paused) paused = true;
         else if (code === 'KeyP') return F.activate('pause', 'resume');
         else if (!run && F.direction(code)) {
@@ -247,6 +263,11 @@ Folio(
       inProgress: () => run || s.left !== l.left || F.dist(target, index === 0 ? [445, 151] : [320, 254]) > 0.01,
       save: () => ({ state: s, target, run, notice, lastMark }),
       down(p) {
+        if (!run && s.alternate && R.dist(p,s.alternate)<32) {
+          tappedRun = true;
+          swapStart();
+          return;
+        }
         tappedRun = !!run;
         if (tappedRun) {
           if (!paused) {

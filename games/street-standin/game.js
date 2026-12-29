@@ -2,19 +2,23 @@
   'use strict';
   // A missing startup script leaves the shared loader in charge of retry.
   if(typeof StreetArt==='undefined'||typeof StreetShow==='undefined'||!window.BooplandI18n) return;
-  const {scripts,jobs,choice,take,hint} = StreetShow;
+  const {jobs,choice,take,hint} = StreetShow;
+  const feed=window.BooplandFeed, localCuts=new Map();
+  let detour=!feed && location.hash==='#detour';
+  let scripts=detour?StreetShow.detours:StreetShow.scripts;
   const $ = id => document.getElementById(id);
   const t = (key,values) => BooplandI18n.t('streetStandin.'+key,values);
   const write = (node,str) => { if (node.textContent!==str) node.textContent=str; };
   const label = (node,str) => { node.title=str; node.setAttribute('aria-label',str); };
-  const key = 'boopland-street-standin-v1';
+  const slot=()=>detour?'boopland-street-standin-detour-v1':'boopland-street-standin-v1';
+  let key=slot();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const renderer = StreetArt.stage($('stage'));
   const N=scripts.length;
   let storage, unavailable=false;
   try { storage=window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage; }
   catch { unavailable=true; }
-  const valid=(p,i)=>Number.isInteger(p) && p>=0 && p<scripts[i].limit;
+  const valid=(p,i)=>Number.isInteger(p) && p>=0 && p<scripts[i].limit && (!detour || !(p&choice(scripts[i].closed)));
   function clean(seq,i,current) {
     const stack=[];
     if(Array.isArray(seq))for(let k=seq.length-1;k>=0&&stack.length<32;k--) {
@@ -42,12 +46,18 @@
     }
     return {index:raw.index,complete:raw.complete,plans,history,future};
   }
-  const saved=read();
-  const plans=scripts.map((_,i)=>valid(saved.plans?.[i],i)?saved.plans[i]:0);
-  const complete=scripts.map((_,i)=>saved.complete?.[i]===true);
-  const history=saved.history||scripts.map(()=>[]);
-  const future=saved.future||scripts.map(()=>[]);
-  let index=window.BooplandFeed?.pick(N) ?? (Number.isInteger(saved?.index)&&scripts[saved.index]?saved.index:0);
+  let plans,complete,history,future,index;
+  function openCut(){
+    scripts=detour?StreetShow.detours:StreetShow.scripts;
+    key=slot();
+    const saved=localCuts.get(key)||read();
+    plans=scripts.map((_,i)=>valid(saved.plans?.[i],i)?saved.plans[i]:0);
+    complete=scripts.map((_,i)=>saved.complete?.[i]===true);
+    history=saved.history||scripts.map(()=>[]);
+    future=saved.future||scripts.map(()=>[]);
+    index=feed?.pick(N) ?? (Number.isInteger(saved.index)&&scripts[saved.index]?saved.index:0);
+  }
+  openCut();
   let show, scene, rows=[], state, time, preview, highlight;
   // A pickup can reuse only the unchanged prefix of an actual take.
   // It is deliberately local to this visit to the current scene.
@@ -134,7 +144,8 @@
     else if(f.type!=='late') {
       const q=show.shots[f.i];
       setNote(q.busy?'rest':'risk',{n:q.i+1},'bad');
-    } else if(!plans[index]&&index<5) setNote('lesson'+index);
+    } else if(detour&&!plans[index]) setNote('roadwork',{n:scene.closed+1});
+    else if(!plans[index]&&index<5) setNote('lesson'+index);
     else if(scene.returns&&!plans[index]) setNote('rest');
     else {
       const q=show.shots[f.i];
@@ -202,6 +213,10 @@
       write(labelA,t('alley')); write(a.lastChild,sec(q.walk+allowance)+' s');
       write(labelB,t('street')); write(b.lastChild,sec(q.walk+allowance-q.cut)+' s');
       StreetArt.icon(icon,'cart');
+      if(q.closed){
+        b.disabled=true;write(labelB,t('closed'));write(b.lastChild,'—');
+        label($('compare'),t('roadwork',{n:q.i+1}));a.className='chosen';return;
+      }
       (q.front?b:a).className=q.exposed?'cost':'chosen';
       label($('compare'),t('faster',{n:sec(q.cut)}));
     }
@@ -266,12 +281,13 @@
       write(rate.children[1],' / '+args.cue);
       write(rate.lastChild,(q.late>0?'+':q.late<0?'−':'')+sec(Math.abs(q.late))+' s');
       route.classList.toggle('exposed',q.exposed);
-      const way=t(q.front?'street':'alley');
+      route.classList.toggle('closed',q.closed);
+      const way=t(q.closed?'closed':q.front?'street':'alley');
       route.firstChild.hidden=!q.front;
       write(route.children[1],way+(q.exposed?' !':''));
       write(route.lastChild,sec(q.at-q.depart)+' s');
-      route.setAttribute('aria-pressed',q.front); route.disabled=locked;
-      label(route,job+' · '+way+' · '+t('faster',{n:sec(q.cut)}));
+      route.setAttribute('aria-pressed',q.front); route.disabled=locked||q.closed;
+      label(route,q.closed?t('roadwork',{n:i+1}):job+' · '+way+' · '+t('faster',{n:sec(q.cut)}));
       if(hat) {
         label(hat,t('carry',{job:t(jobs[q.next]),now:sec(q.cost),later:sec(show.shots[i+1].ready)}));
         hat.setAttribute('aria-pressed',q.pack); hat.disabled=locked;
@@ -289,7 +305,7 @@
     $('redo').disabled=locked||!future[index].length;
     write($('scenes').querySelector('span'),(index+1)+' / '+N);
     label($('scenes'),t('scenes')+' · '+(index+1)+' / '+N);
-    write($('chapter'),act(index));
+    write($('chapter'),detour?t('detour'):act(index));
   }
   function updateCamera() {
     $('behind').setAttribute('aria-pressed',behind);
@@ -316,7 +332,7 @@
     show=take(scene,plans[index]);
     state=complete[index]&&!show.fail&&!reset?'clear':'edit';
     pickup=0; preview=-1; current=-1; slow=false; lensSet=false; behind=true; rehearsal=null;
-    const lesson=state==='edit'&&index<=1&&plans[index]===0;
+    const lesson=!detour&&state==='edit'&&index<=1&&plans[index]===0;
     highlight=lesson&&index===1?0:show.fail?.i??0;
     comparison=lesson&&index===1?'hat':'route';
     time=state==='clear'?show.stop:0;
@@ -327,6 +343,7 @@
   }
   function toggle(i,hat) {
     if(state==='playing'||!show.shots[i]||(hat&&!rows[i].hat)) return;
+    if(!hat&&scene.closed===i){setNote('roadwork',{n:i+1});return}
     remember(plans[index]^choice(i,hat));
     previewEdit(i,hat);
   }
@@ -431,7 +448,9 @@
   function dialogContents() {
     merge();
     const list=modal==='scenes';
-    write($('heading'),t(modal)+(list?' · '+complete.filter(Boolean).length+' / '+N:''));
+    $('cut').hidden=!!feed;$('cutTip').hidden=!!feed;
+    write($('cut'),t(detour?'original':'detour'));
+    write($('heading'),t(detour&&list?'detour':modal)+(list?' · '+complete.filter(Boolean).length+' / '+N:''));
     $('tips').hidden=list; $('reels').hidden=!list;
     if(list) {
       $('reels').replaceChildren();
@@ -513,6 +532,16 @@
   $('replay').onclick=()=>shoot(true);
   $('help').onclick=()=>open('help');
   $('scenes').onclick=()=>open('scenes');
+  $('cut').onclick=()=>{
+    if(feed)return;
+    localCuts.set(key,{plans,complete,history,future,index});
+    const sameScene=index;
+    detour=!detour;openCut();
+    const url=new URL(location.href);url.hash=detour?'detour':'';
+    try{window.history.replaceState(window.history.state,'',url)}catch{}
+    $('dialog').close();load(sameScene);
+    $('go').focus({preventScroll:true});
+  };
   $('close').onclick=()=>$('dialog').close();
   $('dialog').addEventListener('click',e=>{
     if(e.target!==$('dialog'))return;

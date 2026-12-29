@@ -116,6 +116,10 @@ h1:lang(zh) { font-size:clamp(26px,4dvh,42px); letter-spacing:.045em; white-spac
   width:min(490px,94vw); max-height:90vh; max-height:90dvh; color:var(--deep);
 }
 #book[open] { display:flex; flex-direction:column; }
+#extra{margin-left:auto;background:#f9e8bf;border:1px solid #c69553;color:#724924;max-width:48%;font-size:15px;overflow-wrap:anywhere}
+#extra::before{content:"⇄";margin-right:5px}
+#heading{min-width:0;overflow-wrap:anywhere}
+@media(max-width:430px){#heading{font-size:17px}#extra{font-size:13px;padding:5px}}
 #book header { padding:10px 15px; justify-content:space-between; border-bottom:1px dashed var(--tan); }
 h2 { font-size:23px; }
 #list { min-height:0; overflow:auto; overscroll-behavior:contain; padding:12px 16px 18px; }

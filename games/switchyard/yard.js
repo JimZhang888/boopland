@@ -42,8 +42,12 @@ function mixedOrder(index, previous, random = Math.random) {
   return queue.join('');
 }
 
-function buildYard(index, order = shifts[index][1]) {
-  const [platforms,,initial,speed,gap] = shifts[index];
+function buildYard(index, order = shifts[index][1], variant=0) {
+  const [base,,initial,speed,gap] = shifts[index];
+  // Pair each station rotation with both branch layouts, even on
+  // shifts with an even number of stops.
+  const offset=variant?Math.ceil(variant/2)%base.length:0;
+  const platforms=base.slice(offset)+base.slice(0,offset);
   const junctions=[], tracks=[], stops=[];
   // Stable coordinates and arc lengths keep all decision times unchanged on resize.
   function link(parent,end,side){
@@ -94,6 +98,34 @@ function buildYard(index, order = shifts[index][1]) {
       tree=mirror ? [[570,139,[stop(0,72),stop(1,187)]],[520,403,[stop(2,300),[703,472,[stop(3,413),stop(4,528)]]]]]
                   : [[520,197,[[703,128,[stop(0,72),stop(1,187)]],stop(2,300)]],[570,461,[stop(3,413),stop(4,528)]]]; break;
   }
+  if(variant){
+    // Reroutes keep the timetable and departure spacing. A through line
+    // can now bypass two switches, and a formerly shared fork can split.
+    const reverse=nodes=>nodes.slice().reverse().map(([x,y,next])=>
+      [x,600-y,typeof next==='number'?platforms.length-1-next:reverse(next)]);
+    const odd=variant%2===1;
+    switch(platforms.length){
+      case 2:
+        rootX=odd?535:355;
+        tree=[stop(0,108),stop(1,454)];break;
+      case 3:
+        rootX=odd?418:334;
+        tree=[[664,190,[stop(0,88),stop(1,300)]],stop(2,512)];
+        if(odd!==mirror)tree=reverse(tree);
+        break;
+      case 4:
+        rootX=341;
+        tree=[[515,174,[stop(0,85),[697,300,[stop(1,233),stop(2,367)]]]],stop(3,515)];
+        if(!odd)tree=reverse(tree);
+        break;
+      case 5:
+        rootX=330;
+        tree=[stop(0,72),[505,400,[[691,252,[stop(1,187),stop(2,300)]],
+                                      [704,479,[stop(3,413),stop(4,528)]]]]];
+        if(!odd)tree=reverse(tree);
+        break;
+    }
+  }
   const root={x:rootX,y:300,out:[]};
   const entry=link(origin,root,0);
   branch(root,tree,0,0);
@@ -117,7 +149,7 @@ function buildYard(index, order = shifts[index][1]) {
     if(id) distance-=Array.isArray(gap)?gap[(id-1)%gap.length]:gap;
     return {id,symbol,road:[entry],distance,done:false};
   });
-  return {index,order,season:Math.floor(index/6),initial,state:initial,stops,tracks,junctions,trains,
+  return {index,order,variant,season:Math.floor(index/6),initial,state:initial,stops,tracks,junctions,trains,
     origin,speed,par:Math.min(...costs.values()),taps:0,good:0,bad:0,need:Math.ceil(order.length*.7)};
 }
 

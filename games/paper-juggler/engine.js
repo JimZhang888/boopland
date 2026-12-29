@@ -24,6 +24,10 @@ class JugglingAct {
     this.time=this.catches=this.drops=this.longest=this.streak=this.score=0;
     this.tricks={perfect:0, pairs:0, high:0, switches:0, weave:0};
     this.ended=this.won=false;
+    if(mode==='encore'){
+      this.sets=this.beat=0;
+      this.order=['high','weave','perfect'];
+    }
     this.pair=null;
     this.balls=[];
     const props=this.sheet?.props || ['ball'];
@@ -32,6 +36,21 @@ class JugglingAct {
       // Stagger mixed entries. A duet explicitly opens in unison.
       this.balls.push(this.newBall(id,from,this.sheet?.duet?0:id*.48,type));
     });
+  }
+
+  get request() { return this.order?.[this.beat]; }
+
+  advanceOrder(flags) {
+    if(!this.order || !flags[this.request])return;
+    if(++this.beat<this.order.length)return;
+    this.beat=0;
+    this.sets++;
+    // Finish a phrase before changing it, even when another prop joins.
+    const opening=[['high','weave','perfect'],['perfect','high','weave']];
+    const trio=[['switches','weave','perfect'],['high','perfect','weave'],
+      ['switches','perfect','switches'],['weave','high','perfect']];
+    const phrases=this.balls.length<3?opening:trio;
+    this.order=phrases[this.sets%phrases.length];
   }
 
   get tempo() {
@@ -118,6 +137,7 @@ class JugglingAct {
     const gain=this.streak+(this.mode==='classic'?0:bonus);
     this.score+=gain;
     this.last={side,gain,flags};
+    this.advanceOrder(flags);
     Object.assign(b,this.newBall(b.id,side,0,b.type,high));
     if(this.sheet?.duet && paired && !high) {
       const other=this.balls.find(p=>p!==b);
@@ -152,6 +172,7 @@ class JugglingAct {
         const overdue=b.age-b.duration-b.window;
         if(overdue<0) continue;
         this.streak=0;
+        if(this.order)this.beat=0;
         this.pair=null;
         this.drops++;
         b.phase='dropped';

@@ -330,6 +330,36 @@
       }
     }
 
+    chick(x, y, s) {
+      const c = this.ctx;
+      c.save(); c.translate(x, y); c.scale(s, s);
+      oval(c, 0, .32, .31, .09, '#78532e55');
+      for (const sign of [-1, 1]) stroke(c, sign * .1, .16, sign * .14, .31, '#af581f', .07);
+      for (const [r, fill] of [[.29, '#855021'], [.245, '#ffe060']]) {
+        oval(c, 0, .045, r, r * .83, fill);
+        oval(c, -.04, -.14, r * .9, r * .9, fill);
+      }
+      oval(c, -.14, -.16, .033, .044, '#4b351b');
+      oval(c, .055, -.16, .033, .044, '#4b351b');
+      oval(c, -.04, -.065, .07, .04, '#d6672b');
+      oval(c, .135, .085, .087, .064, '#fff4bf');
+      c.restore();
+    }
+
+    nest(row, col) {
+      const c = this.ctx, s = this.unit;
+      c.save(); c.translate(this.x(col), this.y(row)); c.scale(s, s);
+      oval(c, 0, .09, .46, .26, '#8e522b');
+      oval(c, 0, .025, .435, .218, '#f5b950');
+      oval(c, 0, .02, .31, .14, '#a4672d');
+      for (let i = -2; i <= 2; i++) {
+        const x = i * .14, y = .25 - x * x;
+        stroke(c, x - .08, y + .02, x + .06, y - .06, '#ffda7f', .044);
+      }
+      for (const sign of [-1, 1]) stroke(c, sign * .15, -.33, 0, -.17, '#b7442d', .082);
+      c.restore();
+    }
+
     chicken(game) {
       const c = this.ctx, s = this.unit, p = game.player;
       const x = this.x(p.x), y = this.y(p.visualRow);
@@ -351,6 +381,7 @@
       c.stroke();
       const hop = this.reduced.matches ? 0 : lift * .28 * s;
       this.sprite(key, x, y + feet - size / 2 - hop, width, size, p.facing === 'left' ? -1 : 1);
+      if (game.escort) this.chick(x + (p.x < 5 ? .37 : -.37) * s, y + feet - .24 * s - hop, s * .69);
       if (game.score === 0 && !p.hop && p.row === 0) {
         const tip = this.y(1) - .48 * s;
         for (const sign of [-1, 1]) stroke(c, x + sign * .15 * s, tip + .16 * s, x, tip, '#738346', .076 * s);
@@ -391,7 +422,10 @@
           case 'road': this.traffic(lane); break;
           case 'river': this.river(lane, game.time); break;
           case 'rail': this.railway(lane, game.time); break;
-          default: this.meadow(row, lane);
+          default:
+            this.meadow(row, lane);
+            if (lane?.chick) this.chick(this.x(lane.chick.x), this.y(row), this.unit * 1.2);
+            if (game.escort?.row === row) this.nest(row, game.escort.x);
         }
       }
       this.chicken(game);

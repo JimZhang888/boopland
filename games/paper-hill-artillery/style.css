@@ -117,6 +117,11 @@
   .weapon { padding-inline:2px; font-size:10px; }
 }
 #dialogTitle { overflow-wrap: anywhere; }
+.team-label.in-turn{background:#edf3d8;box-shadow:0 0 0 2px #778656;border-radius:10px}
+.team-label.in-turn:last-child{background:#ffead5;box-shadow:0 0 0 2px #b4774c}
+.difficulty #duel{background:#edf1dc;border-color:#829164}
+#dialogBody .duel-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#dialogBody .duel-fields button{min-height:46px;overflow-wrap:anywhere;padding:5px;white-space:normal;font-size:13px}
 :root:is(:lang(ru), :lang(tr), :lang(it), :lang(fr), :lang(de), :lang(es), :lang(pt-BR)) :is(h1, h2, h3, .turn-ribbon) { font-family: Georgia, serif; }
 :root:lang(vi) :is(h1, h2, h3, .turn-ribbon) { font-family: "Palatino Linotype", "Times New Roman", serif; }
 @media (max-width: 360px) and (min-height: 480px) and (max-height: 640px) {

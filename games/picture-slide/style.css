@@ -685,6 +685,34 @@ dialog[data-kind="reference"] { width: min(660px, 96vw, 100dvh - 150px) }
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
 
+#pins {
+  min-height: 40px;
+  min-width: 48px;
+  flex-shrink: 0;
+  padding: 2px 9px;
+  font-size: max(12px, .95em);
+}
+#pins[aria-pressed=true] { background-color: #f9d1a9; border-color: #915338; color: #703a21 }
+#pins::before, .tile.pinned::after {
+  content: "";
+  border-radius: 50%;
+  border: 1px solid #7b3b25;
+  background: radial-gradient(circle at 34% 28%, #fff3cd 0 10%, #db724c 20%, #ac432e 75%);
+  box-shadow: 0 2px 1px #5e371957, 0 0 0 2px #fff2c9;
+}
+#pins::before { display: inline-block; width: .65em; height: .65em; margin-right: .5em }
+.tile.pinned::after {
+  position: absolute;
+  top: 9%;
+  right: 9%;
+  width: calc(var(--badge) * .67);
+  aspect-ratio: 1;
+}
+.tile.pinned::before { border: 2px dashed #91442a; background: #b14a2824 }
+@container (max-width: 280px) {
+  #pins { padding: 0 5px; font-size: 11px }
+  #pins::before { display: none }
+}
 #moves.over-par {color:#a24d2b}
 #moves.daily-par {font-size:clamp(14px,3.7vmin,21px);white-space:nowrap}
 :root:lang(vi) { --hand:"Boopland Titles",Album,Captions,"Palatino Linotype","Times New Roman",serif; }

@@ -29,6 +29,8 @@
   try{stored=JSON.parse(gallery.getItem(key))||{}}catch{unsaved=true;}
   let state=D.restore(stored.state),album=Array.isArray(stored.album)?stored.album.slice(0,24).map(D.restore):[];
   let done=new Set(Array.isArray(stored.done)?stored.done:[]),task=-1;
+  let campaign=Number.isInteger(stored.campaign)&&D.series[stored.campaign]?stored.campaign:-1;
+  let shots=D.restoreShots(stored.shots);
   let group='fashion',slot='dress',zoom=0,modal='',undo=[],redo=[],timer,toastKeys=[],version=0,photoUrl='';
   const dialog=$('dialog'),box=$('#content'),rack=$('#rack'),stage=$('#model');
   let firstPaint;
@@ -47,16 +49,26 @@
       const current=JSON.parse(gallery.getItem(key));
       album=Array.isArray(current?.album)?current.album.slice(0,24).map(D.restore):[];
       done=new Set(Array.isArray(current?.done)?current.done:[]);
+      // An edit in another tab can still add to the other lookbooks.
+      const saved=D.restoreShots(current?.shots);
+      saved.forEach((set,i)=>{if(i!==campaign)shots[i]=set;});
     }catch{unsaved=true;}
   }
   function persist(fromGallery=false){
     if(!fromGallery)readGallery();
-    try{gallery.setItem(key,JSON.stringify({state,album,done:[...done]}));unsaved=false;return true;}
+    try{gallery.setItem(key,JSON.stringify({state,album,done:[...done],campaign,shots}));unsaved=false;return true;}
     catch{unsaved=true;toast('fail');return false;}
   }
   function score([k,scene,j]){return Number(state[k]>=0)+Number(state.scene===scene)+Number(state[j]>=0)}
   function check(){
-    const btn=$('#mission');btn.hidden=task<0;
+    const btn=$('#mission');btn.hidden=task<0&&campaign<0;
+    if(campaign>=0){
+      const poses=shots[campaign],rules=D.brief(campaign,poses,state);
+      btn.textContent=rules.length?'◎ '+(poses.length+1)+'/3 · ✓ '+rules.filter(r=>r.ok).length+'/4':t('series')+' ✓';
+      btn.setAttribute('aria-label',t('series')+' '+btn.textContent);
+      return;
+    }
+    btn.setAttribute('aria-label',t('task'));
     if(task>=0){
       const q=quests[task],n=score(q);
       btn.textContent=t('scene'+q[1])+' · '+n+'/3';
@@ -140,11 +152,51 @@
     zoom=g==='beauty'||g==='salon'||['ear','neck','glasses'].includes(k)?2:k==='pin'?1:0;
     shelf();
   }
+  function seriesPanel(){
+    const i=campaign,set=D.series[i],poses=shots[i],rules=D.brief(i,poses,state);
+    box.innerHTML='<div class="series-tabs">'+D.series.map((s,n)=>
+      '<button data-series="'+n+'" aria-pressed="'+(n===i)+'">'+t(s.keep)+' · '+shots[n].length+'/3</button>').join('')+'</div>'+
+      '<p>'+t('brief')+'</p><div class="proofs">'+set.sets.map(([scene],j)=>
+        '<button data-proof="'+j+'" '+(poses[j]?'':'disabled')+'><img alt="" '+(poses[j]?'':'data-scene="'+scene+'"')+'><span>'+(j+1)+' · '+t('scene'+scene)+'</span></button>'
+      ).join('')+'</div>';
+    sceneCards(box);
+    // Repaint from the saved selections, never store image data in a save.
+    const thumbs=box.querySelectorAll('.proofs img');
+    (async()=>{
+      for(const [j,look] of poses.entries()){
+        if(!thumbs[j].isConnected)return;
+        const pic=document.createElement('canvas');pic.width=272;pic.height=340;
+        try{await D.picture(pic,look);thumbs[j].src=pic.toDataURL();}
+        catch{thumbs[j].alt=t('wardrobeLayers.failed');}
+      }
+    })();
+    const sheet=document.createElement('div');
+    sheet.className='brief';
+    sheet.innerHTML=rules.map(({slot:k,allowed,ok},j)=>{
+      const name=(j===1?t('keep')+' · ':j>1?t('different')+' · ':'')+t(k);
+      const list=allowed?allowed.map(v=>t(k+v)).join(' / '):'';
+      return '<button data-guide="'+k+'" class="'+(ok?'ready':'')+'"><b>'+(ok?'✓ ':'○ ')+name+'</b><span>'+list+'</span>›</button>';
+    }).join('')+'<div class="series-actions">'+
+      (poses.length?'<button data-retake>'+icon('undo')+t('undo')+'</button>':'')+
+      (rules.length?'<button data-shoot class="primary" '+(rules.every(r=>r.ok)?'':'disabled')+'>'+icon('photo')+t('shoot')+'</button>':
+        '<strong>✓ '+t('done')+'</strong>')+
+      '<button data-task="-1">'+t('off')+'</button></div>';
+    box.append(sheet);
+  }
+  function nextScene(){
+    const poses=shots[campaign],set=D.series[campaign].sets[poses.length];
+    if(set){
+      const next=D.select(state,'scene',set[0]);
+      if(!D.same(next,state))change(next);
+    }
+    persist();check();open('series');
+  }
   function open(name){
     if(name==='album'||name==='task')readGallery();
     modal=name;dialog.querySelector('h2').textContent=t(name);box.replaceChildren();
     if(!dialog.open)dialog.showModal();
-    if(name==='photo'){
+    if(name==='series')seriesPanel();
+    else if(name==='photo'){
       const pic=document.createElement('canvas');
       pic.width=1600;pic.height=2000;
       D.picture(pic,state,zoom).then(()=>{
@@ -166,8 +218,8 @@
         }
       })();
     }else{
-      box.innerHTML='<p>'+t('match')+'</p>'+quests.map((q,i)=>'<button class="quest '+(i===task?'active':'')+'" data-task="'+i+'"><img alt="" data-scene="'+q[1]+'"><span>'+t('scene'+q[1])+' · '+score(q)+'/3 '+(done.has(i)?'✓ '+t('done'):'')+'<small>'+[t(q[0]),t('scene'+q[1]),t(q[2])].join(' + ')+'</small></span></button>').join('')+
-        (task>=0?'<button data-task="-1">'+t('off')+'</button>':'');
+      box.innerHTML='<button class="primary" data-series="'+Math.max(0,campaign)+'">'+t('series')+' · '+shots.reduce((sum,set)=>sum+set.length,0)+'/9 ›</button><p>'+t('match')+'</p>'+quests.map((q,i)=>'<button class="quest '+(i===task?'active':'')+'" data-task="'+i+'"><img alt="" data-scene="'+q[1]+'"><span>'+t('scene'+q[1])+' · '+score(q)+'/3 '+(done.has(i)?'✓ '+t('done'):'')+'<small>'+[t(q[0]),t('scene'+q[1]),t(q[2])].join(' + ')+'</small></span></button>').join('')+
+        (task>=0||campaign>=0?'<button data-task="-1">'+t('off')+'</button>':'');
       sceneCards(box);
     }
   }
@@ -200,7 +252,32 @@
       const i=Number(d.item);
       change(D.select(state,slot,D.optional.includes(slot)&&state[slot]===i?-1:i));
     }
-    if(d.action)act(d.action);
+    if(btn=== $('#mission')&&campaign>=0)open('series');
+    else if(d.action)act(d.action);
+    if(d.series!==undefined){
+      const index=Number(d.series);
+      if(index===campaign)open('series');
+      else{campaign=index;task=-1;nextScene();}
+    }
+    if(d.guide){
+      dialog.close();
+      browse(Object.keys(D.groups).find(g=>D.groups[g].includes(d.guide)),d.guide);
+    }
+    if(d.shoot!==undefined&&campaign>=0){
+      const poses=shots[campaign];
+      if(poses.length<3&&D.brief(campaign,poses,state).every(rule=>rule.ok)){
+        poses.push({...state});nextScene();
+      }
+    }
+    if(d.retake!==undefined&&campaign>=0){
+      const prev=shots[campaign].pop();
+      if(prev)change(prev);
+      nextScene();
+    }
+    if(d.proof!==undefined&&campaign>=0){
+      const look=shots[campaign][Number(d.proof)];
+      if(look){zoom=0;change(look);refresh();dialog.close();}
+    }
     if(d.wear!==undefined){zoom=0;change(album[d.wear]);refresh();dialog.close();}
     if(d.remove!==undefined){
       const index=Number(d.remove),focus=btn===document.activeElement;
@@ -210,7 +287,7 @@
       if(focus)($('[data-wear="'+Math.min(index,album.length-1)+'"]')||$('dialog [data-action=close]')).focus();
     }
     if(d.task!==undefined){
-      task=Number(d.task);dialog.close();
+      campaign=-1;task=Number(d.task);persist();dialog.close();
       if(task>=0){browse('fashion',quests[task][0]);change(D.select(state,'scene',quests[task][1]));}
       check();
     }

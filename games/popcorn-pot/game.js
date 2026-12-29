@@ -59,7 +59,61 @@
       beams = [];
     let touch = null,
       swipe = null;
-    let precise = false;
+    let precise = false, deflected = false, steer = null;
+    // Only a hot, moving piece can transfer heat. Freeze the whole pan
+    // together so choosing a direction never changes the collision clock.
+    const hot = p => p.energy > 0 && p.t + .02 < p.travel;
+    function pick(x, y) {
+      let dist = Infinity, selected;
+      for (const p of flying) {
+        if (!hot(p)) continue;
+        const d = Math.hypot(x - p.x, y - p.y);
+        if (d < dist) { dist = d; selected = p; }
+      }
+      return selected;
+    }
+    function hold(x, y, key = false) {
+      steer = { x, y, key, p: deflected ? null : pick(x, y), angle: null };
+    }
+    function direct(p, angle) {
+      const speed = Math.hypot(p.vx, p.vy);
+      p.vx = Math.cos(angle) * speed;
+      p.vy = Math.sin(angle) * speed;
+    }
+    function turn() {
+      if (steer.p && steer.angle != null && !deflected) {
+        direct(steer.p, steer.angle);
+        deflected = true;
+      }
+      steer = null;
+    }
+    function bounce(p, dt) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      const dx = p.x - cx,
+        dy = p.y - cy,
+        d = Math.hypot(dx, dy),
+        v = (dx * p.vx + dy * p.vy) / d;
+      if (d > pan - 11 && v > 0) {
+        p.vx -= (2 * v * dx) / d;
+        p.vy -= (2 * v * dy) / d;
+      }
+    }
+    function forecast() {
+      const p = { ...steer.p };
+      if (steer.angle != null) direct(p, steer.angle);
+      const path = [p.x, p.y];
+      // Stop at the first impact. Later motion depends on the rest of
+      // the chain and must not consume randomness while aiming.
+      for (let t = p.t + 1 / 120; t < p.travel; t += 1 / 120) {
+        bounce(p, 1 / 120);
+        path.push(p.x, p.y);
+        if (grains.some(b => !b.heat && Math.hypot(b.x - p.x, b.y - p.y) < 28)) break;
+      }
+      line(path, '#703b2a', 6);
+      line(path, '#fff6a2', 3);
+      oval(p.x, p.y, 6, 6, '#fff4b5', ink, 2);
+    }
     let combo = 0,
       rest = 0,
       aim = null,
@@ -159,6 +213,11 @@
       return grains.filter(o => o.butter && inBeam(pepper, o));
     }
     function tap(x, y) {
+      if (steer) {
+        game.move(x, y);
+        turn();
+        return;
+      }
       if (touch) {
         pointPepper(x, y);
         // Only the initial shot can earn the precision bonus.
@@ -174,6 +233,7 @@
       busy = true;
       rest = 0;
       combo = 0;
+      deflected = false;
       const start = nearest(x, y);
       if (start.butter && Math.hypot(x - start.x, y - start.y) < 20) start.direct = true;
       precise = grains.some(o => o.direct);
@@ -222,12 +282,18 @@
       left: 6,
       feat: 0,
       down(x, y) {
-        if (busy || done) return;
+        if (done) return;
+        if (busy) { hold(x, y); return; }
         touch = grains.find((o) => o.pepper && Math.hypot(o.x - x, o.y - y) < 24);
         if (touch) swipe = { x, y, axis: touch.axis };
         this.move(x, y);
       },
       move(x, y) {
+        if (steer) {
+          steer.angle = Math.hypot(x - steer.x, y - steer.y) < 12 ? null :
+            Math.atan2(y - steer.y, x - steer.x);
+          return;
+        }
         if (busy) return;
         if (touch) {
           pointPepper(x, y);
@@ -236,11 +302,26 @@
       },
       cancel() {
         if (touch) touch.axis = swipe.axis;
-        touch = aim = swipe = null;
+        steer = touch = aim = swipe = null;
       },
       up: tap,
       key(k) {
-        if (busy) return;
+        if (busy) {
+          if (deflected) return;
+          if (!steer) {
+            if (k === ' ' || k === 'Enter') hold(cx, cy, true);
+          } else if (k === ' ' || k === 'Enter') {
+            turn();
+          } else if (steer.p && (k === 'ArrowUp' || k === 'ArrowDown')) {
+            const options = flying.filter(hot), i = options.indexOf(steer.p);
+            steer.p = options[(i + (k === 'ArrowUp' ? 1 : -1) + options.length) % options.length];
+            steer.angle = null;
+          } else if (steer.p) {
+            steer.angle = (steer.angle ?? Math.atan2(steer.p.vy, steer.p.vx)) +
+              (k === 'ArrowLeft' ? -1 : 1) * Math.PI / 18;
+          }
+          return;
+        }
         const { x, y } = aim || { x: cx, y: cy };
         if (k === ' ' || k === 'Enter') tap(x, y);
         else
@@ -250,6 +331,10 @@
           );
       },
       update(dt) {
+        if (steer && !deflected) {
+          steer.p ||= pick(steer.x, steer.y);
+          if (steer.p) return;
+        }
         beat -= dt;
         for (let i = beams.length - 1; i >= 0; i--) if ((beams[i].t += dt) > 0.47) beams.splice(i, 1);
         for (let i = rings.length - 1; i >= 0; i--) if ((rings[i].t += dt) > 0.39) rings.splice(i, 1);
@@ -265,16 +350,7 @@
           p.t += dt;
           p.angle += dt * 5;
           if (p.t < p.travel) {
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            const dx = p.x - cx,
-              dy = p.y - cy,
-              d = Math.hypot(dx, dy),
-              v = (dx * p.vx + dy * p.vy) / d;
-            if (d > pan - 11 && v > 0) {
-              p.vx -= (2 * v * dx) / d;
-              p.vy -= (2 * v * dy) / d;
-            }
+            bounce(p, dt);
             if (p.energy > 0)
               for (const b of grains) {
                 if (!b.heat && Math.hypot(b.x - p.x, b.y - p.y) < 28) {
@@ -291,6 +367,7 @@
           }
         }
         if (busy && !flying.length && !grains.some((o) => o.heat > 0)) {
+          if (steer?.key) steer = null;
           if (!game.left || !grains.length) {
             done = true;
             busy = false;
@@ -378,8 +455,23 @@
           const u = clamp((p.t - p.travel) / 0.42, 0, 1),
             x = p.x * (1 - u) + 210 * u,
             y = p.y * (1 - u) + 451 * u - Math.sin(u * Math.PI) * 52;
+          const active = hot(p);
+          c.save();
+          if (active && !deflected) oval(x, y, 22, 22, '#beebbb80', '#205b48', 2.5);
+          if (!active) c.globalAlpha = steer?.p ? .19 : .63;
+          else if (steer?.p && p !== steer.p) c.globalAlpha = .35;
           shadow(x, y + 15, 16);
-          sprite(14, x, y, 39 + 10 * Math.sin(p.t * 8), p.angle);
+          sprite(14, x, y, (active ? 39 : 27) + 7 * Math.sin(p.t * 8), p.angle);
+          c.restore();
+        }
+        if (steer?.p) {
+          const p = steer.p;
+          oval(p.x, p.y, 24, 24, '#fffbe73d', '#fffbe7', 4);
+          forecast();
+          J.label('Ⅱ', 104, 478, 25, ink);
+        } else if (busy && !deflected && flying.some(hot)) {
+          box(61, 458, 84, 40, 18, '#eff5cd', '#32664d', 2);
+          J.label('↗ ×1', 103, 478, 21, '#275443');
         }
         if (!busy) for (const o of grains) if (o.butter) star(o.x + 14, o.y - 15, 6 + Math.sin(t * 3) * 2);
       }

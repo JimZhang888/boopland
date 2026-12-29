@@ -2,6 +2,8 @@
   'use strict';
   const messages = {
   "zh-CN": {
+    "relay": "追环接力",
+    "relayDesc": "替换下区任务。18 秒内追上 3 枚移动星环，重置护盾冷却并减慢陨石 8 秒。",
     "pageTitle": "星屑巡航 · Boopland",
     "name": "星屑巡航",
     "arena": "巡航星图",
@@ -111,6 +113,8 @@
     "motion": "拖动继续追踪"
   },
   "en": {
+    "relay": "Ring chase",
+    "relayDesc": "Replaces the next survey. Catch 3 moving rings in 18 s to reset the shield and slow rocks for 8 s.",
     "pageTitle": "Stardust Patrol · Boopland",
     "name": "Stardust Patrol",
     "arena": "Patrol chart",
@@ -220,6 +224,8 @@
     "motion": "Drag to track"
   },
   "ja": {
+    "relay": "リング追跡",
+    "relayDesc": "次の任務を変更。18秒で動く輪を3つ追えばシールド再使用可、岩は8秒間減速。",
     "pageTitle": "星くずパトロール · Boopland",
     "name": "星くずパトロール",
     "arena": "巡航星図",
@@ -329,6 +335,8 @@
     "motion": "ドラッグで再開"
   },
   "ko": {
+    "relay": "고리 추격",
+    "relayDesc": "다음 임무 변경. 18초 안에 움직이는 고리 3개를 통과하면 보호막 재사용 가능, 8초간 운석 감속.",
     "pageTitle": "별가루 순찰 · Boopland",
     "name": "별가루 순찰",
     "arena": "순찰 성도",
@@ -438,6 +446,8 @@
     "motion": "끌어서 재개"
   },
   "fr": {
+    "relay": "Poursuite",
+    "relayDesc": "Remplace la mission. Attrapez 3 anneaux mobiles en 18 s pour recharger le bouclier et ralentir les rochers 8 s.",
     "pageTitle": "Patrouille stellaire · Boopland",
     "name": "Patrouille stellaire",
     "arena": "Carte de patrouille",
@@ -547,6 +557,8 @@
     "motion": "Glissez pour viser"
   },
   "de": {
+    "relay": "Ringjagd",
+    "relayDesc": "Ersetzt den nächsten Auftrag. Erreiche 3 bewegte Ringe in 18 s. Schild bereit und Felsen 8 s langsamer.",
     "pageTitle": "Sternenstaub-Patrouille · Boopland",
     "name": "Sternenstaub-Patrouille",
     "arena": "Sternenkarte",
@@ -656,6 +668,8 @@
     "motion": "Ziehen zum Zielen"
   },
   "es": {
+    "relay": "Caza de aros",
+    "relayDesc": "Sustituye la próxima misión. Cruza 3 aros móviles en 18 s para recargar el escudo y frenar rocas 8 s.",
     "pageTitle": "Patrulla estelar · Boopland",
     "name": "Patrulla estelar",
     "arena": "Carta de patrulla",
@@ -765,6 +779,8 @@
     "motion": "Arrastra para apuntar"
   },
   "pt-BR": {
+    "relay": "Caça aos anéis",
+    "relayDesc": "Troca a próxima missão. Alcance 3 anéis móveis em 18 s para recarregar o escudo e frear rochas por 8 s.",
     "pageTitle": "Patrulha estelar · Boopland",
     "name": "Patrulha estelar",
     "arena": "Mapa de patrulha",
@@ -874,6 +890,8 @@
     "motion": "Arraste para mirar"
   },
   "vi": {
+    "relay": "Đuổi vòng",
+    "relayDesc": "Thay nhiệm vụ tới. Đuổi kịp 3 vòng di động trong 18 giây để hồi khiên và làm chậm đá 8 giây.",
       "pageTitle": "Tuần tra bụi sao · Boopland",
       "name": "Tuần tra bụi sao",
       "arena": "Bản đồ sao",
@@ -983,6 +1001,8 @@
       "motion": "Kéo để bám tiếp"
     },
   "tr": {
+    "relay": "Halka avı",
+    "relayDesc": "Sıradaki görev değişir. 18 sn içinde 3 hareketli halkayı yakala. Kalkan yenilenir ve kayalar 8 sn yavaşlar.",
       "pageTitle": "Yıldız devriyesi · Boopland",
       "name": "Yıldız devriyesi",
       "arena": "Yıldız haritası",
@@ -1092,6 +1112,8 @@
       "motion": "Takip için sürükle"
     },
   "id": {
+    "relay": "Kejar cincin",
+    "relayDesc": "Ganti misi berikut. Lewati 3 cincin bergerak dalam 18 dtk agar perisai siap dan batu melambat 8 dtk.",
       "pageTitle": "Patroli Bintang · Boopland",
       "name": "Patroli Bintang",
       "arena": "Peta bintang",
@@ -1201,6 +1223,8 @@
       "motion": "Seret untuk membidik"
     },
   "zh-TW": {
+    "relay": "追環接力",
+    "relayDesc": "替換下區任務。18 秒內追上 3 枚移動星環，重設護盾冷卻並減慢隕石 8 秒。",
       "pageTitle": "星屑巡航 · Boopland",
       "name": "星屑巡航",
       "arena": "巡航星圖",
@@ -1310,6 +1334,8 @@
       "motion": "拖曳繼續追蹤"
     },
   "ru": {
+    "relay": "Погоня",
+    "relayDesc": "Заменяет следующее задание. Поймайте 3 движущихся кольца за 18 с, чтобы зарядить щит и замедлить камни на 8 с.",
       "pageTitle": "Звёздный патруль · Boopland",
       "name": "Звёздный патруль",
       "arena": "Карта звёзд",
@@ -1419,6 +1445,8 @@
       "motion": "Ведите для прицела"
     },
   "it": {
+    "relay": "Caccia agli anelli",
+    "relayDesc": "Sostituisce la missione. Raggiungi 3 anelli mobili in 18 s per ricaricare lo scudo e rallentare le rocce per 8 s.",
       "pageTitle": "Pattuglia stellare · Boopland",
       "name": "Pattuglia stellare",
       "arena": "Mappa stellare",

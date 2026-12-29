@@ -141,6 +141,20 @@
     }
     return result;
   }
+  // Expose a chosen card by spending one real free cell per blocker. Never
+  // borrow a foundation or displace an occupied cell. playTurn checks each leg.
+  function park(board, column, depth) {
+    if (!Number.isInteger(column) || !Number.isInteger(depth) || depth < 0) return [];
+    const cards = board.columns[column];
+    if (!cards || depth >= cards.length - 1) return [];
+    const needed = cards.length - depth - 1;
+    const empty = board.cells.flatMap((c, index) => c === null ? [index] : []);
+    if (empty.length < needed) return [];
+    return empty.slice(0, needed).map(index => ({
+      from: { type: 'column', index: column }, to: { type: 'cell', index }, count: 1
+    }));
+  }
+
   function hints(board, previousMove) {
     const moves = listMoves(board, true);
     const score = m => {
@@ -196,5 +210,5 @@
       return { ok: true, game };
     } catch { return { ok: false, error: 'save' }; }
   }
-  return Object.freeze({ VERSION, MAX_SEED, rank, suit, red, card, seedValid, deal, validBoard, clone, isWon, capacity, runLength, movingCards, checkMove, applyMove, listMoves, safeFoundation, collectMoves, hints, newGame, play, playTurn, undo, serialize, deserialize });
+  return Object.freeze({ VERSION, MAX_SEED, rank, suit, red, card, seedValid, deal, validBoard, clone, isWon, capacity, runLength, movingCards, checkMove, applyMove, listMoves, safeFoundation, collectMoves, park, hints, newGame, play, playTurn, undo, serialize, deserialize });
 }));

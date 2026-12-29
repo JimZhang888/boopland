@@ -290,7 +290,8 @@
     const {pos,anchor,target,phase,move,fork,t,result}=s;
     const ready=phase==='ready',wind=phase==='wind',lock=phase==='lock',fly=phase==='fly',react=phase==='react'||phase==='end';
     const color=teal, bounce=calm?0:Math.sin(time*4.2);
-    const u=wind?t/s.wind:0, f=fly?t/s.flight:0;
+    const bonus=MoleRun.returning(s);
+    const u=wind?t/s.wind:0, f=bonus?(t-s.flight)/MoleRun.returnTime(s):fly?t/s.flight:0;
     const hop=1-move/MoleRun.moveTime;
     const a=X(anchor), z=X(target), player=X(pos), returning=anchor===target;
     const drift=wind&&move?mix(X(s.from),a,hop):a;
@@ -348,7 +349,12 @@
         path('M-116 -16L-97 0L-117 14Z',red,'#fff4da',2);
       },side);
     } else if(fly&&t<.4) fade(1-t/.4,()=>ring(a,104,45,red,6));
-    if (fly) {
+    if (bonus) {
+      ring(z,103,43,teal,5);
+      ring(a,107,47,ochre,5,[10,7]);
+      if(a!==player) targetMark(a,ochre,'double',bob);
+      if(z!==player) targetMark(z,teal,'chain',bob);
+    } else if (fly) {
       const dest=fork?[z,-z]:[z];
       for(const end of dest) {
         const col=end===z?teal:ochre;
@@ -366,7 +372,7 @@
     }
     const dive=move?Math.sin(Math.PI*hop):0;
     const px=hop<.5?X(s.from):player;
-    const dine=fly && (player===z || (fork&&player===-z));
+    const dine=fly && (player===z || (bonus&&player===a) || (fork&&player===-z));
     const face=hit?'bonk':react&&happy?'chew':react?'sad':lock?'alert':'wait';
     let mouth=fly ? .48+.52*clamp(f*2) : lock&&pos!==anchor ? .57 : happy?1-clamp(t*9):0;
     if(fly&&!dine)mouth=.3;
@@ -408,7 +414,12 @@
         for(const side of [-1,1]) at(0,0,1,0,()=>stroke('M70 -7L108 -22M77 5L114 7M66 16L90 32','#dd8e2e',5),side);
       }));
     }
-    if(fly) {
+    if(bonus) {
+      const [x,y]=arc(z,a,f);
+      fade(.65,()=>trace(z,a,f,ochre));
+      at(x,y,1.04,f*6.5,()=>kernel(true));
+      if(!calm)at(x-31,y-30,.63,f*3,star);
+    } else if(fly) {
       for(const end of fork?[z,-z]:[z]) {
         const [x,y]=arc(a,end,f);
         const k=.91+Math.sin(f*Math.PI)*.22-.42*clamp((f-.86)*7);

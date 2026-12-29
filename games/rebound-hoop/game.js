@@ -25,15 +25,15 @@
   let sound=saved.sound!==false, audio=null;
   let level,s,phase='ready',modal='',options={},turns=[],countdown=0,settle=0;
   let duo=false,connected=false,lastFrame=0,handle=0,dirty=true;
-  let pointer=null,held='',keyTime=0,priorHint='',priorState='',lastPreview=null;
+  let pointer=null,queued=null,held='',keyTime=0,priorHint='',priorState='',lastPreview=null;
   function save(setting){
     const data={id:level.id,mirror:level.mirror,lap:level.lap,duo,sound,best,awards,
-      used:s.used,turns,hoop:s.hoop,time:s.t,phase:phase==='over'||s.outcome?'over':phase};
+      used:s.used,turns,queued,hoop:s.hoop,time:s.t,phase:phase==='over'||s.outcome?'over':phase};
     try{(feed?.storage??localProgress).setItem(key,JSON.stringify(data),setting)}catch{}
   }
   // Reconstruct from legal catches. A stored arbitrary trajectory is never trusted.
   function restore(list,time,hoop,used){
-    s=fresh(level);turns=[];
+    s=fresh(level);turns=[];queued=null;
     if(!Array.isArray(list)||list.length>level.limit||!Number.isFinite(time)||time<0||time>1||
       !Number.isFinite(hoop))return false;
     for(const x of list){
@@ -52,9 +52,10 @@
     level=stage(id,saved.mirror===true,integer(saved.lap,1e6)?saved.lap:0);
     duo=saved.duo===true;
     if(!restore(saved.turns,saved.time,saved.hoop,saved.used)){
-      s=fresh(level);turns=[];
+      s=fresh(level);turns=[];queued=null;
     }
     phase=s.outcome?'over':saved.phase==='play'?'play':'ready';
+    if(canQueue()&&Number.isFinite(saved.queued))queued=center(level,saved.queued);
     if(phase==='play')open('pause');
     if(phase==='over')open('result');
   }
@@ -84,7 +85,7 @@
     pointer=null;
   }
   function reset(id=level.id,mirror=level.mirror,lap=level.lap){
-    stopInput();level=stage(id,mirror,lap);s=fresh(level);turns=[];
+    stopInput();level=stage(id,mirror,lap);s=fresh(level);turns=[];queued=null;
     phase='ready';countdown=0;settle=0;HoopArt.reset();close();save();
   }
   function run(lap){
@@ -116,6 +117,8 @@
   function event(name,p){
     if(name==='launch'){
       turns.push(s.hoop);
+      // Commit only after the old rim determined the bounce and entered the replay.
+      if(queued!=null){s.hoop=queued;queued=null}
       if(duo)stopInput();
       save();return;
     }
@@ -130,7 +133,17 @@
     }
     phase='over';settle=won ? .73 : .48;save();
   }
+  function canQueue(){
+    return !duo&&phase==='play'&&!s.outcome&&s.jumps<level.limit&&
+      Court.landingScore(s)<level.goals.length&&zone(level,s.flight.to,s.hoop)!=null;
+  }
+  function stageNext(){
+    if(modal||!canQueue())return;
+    stopInput();queued=queued==null?s.hoop:null;
+    field.focus({preventScroll:true});hud();save();update();
+  }
   function hint(){
+    if(queued!=null)return 'place';
     if(s.outcome)return s.outcome==='won'?'won':s.outcome==='empty'?'empty':'miss';
     if(zone(level,s.flight.to,s.hoop)==null)return 'outside';
     if(s.score===level.goals.length)return 'last';
@@ -162,6 +175,11 @@
     setText($('turn'),s.jumps%2?'P2':'P1');
     $('turn').classList.toggle('second',s.jumps%2===1);
     $('main').hidden=phase!=='ready';setText($('main'),t(s.used?'resume':'start'));
+    $('queue').hidden=duo||phase!=='play'||s.jumps>=level.limit||Court.landingScore(s)>=level.goals.length;
+    $('queue').disabled=!canQueue();
+    $('queue').setAttribute('aria-pressed',String(queued!=null));
+    setText($('queue'),t(queued==null?'queue':'cancel'));
+    label($('queue'),'prep');
     $('sound').setAttribute('aria-pressed',String(sound));label($('sound'),sound?'quiet':'sound');
     const name=hint();
     const text=t(name);
@@ -212,7 +230,7 @@
       title('how');
       const diagram=node('canvas','','scheme');diagram.width=440;diagram.height=123;HoopArt.diagram(diagram);
       const ul=node('ul');
-      for(let key of ['rule1','rule2','rule3','rescue','medal','coop'])node('li',t(key),'',ul);
+      for(let key of ['rule1','rule2','rule3','prep','rescue','medal','coop'])node('li',t(key),'',ul);
       back();
     }else if(which==='select'){
       title('select');
@@ -281,7 +299,8 @@
   }
   function move(x){
     if(modal||s.outcome)return;
-    s.hoop=center(level,x);update();
+    if(queued==null)s.hoop=center(level,x);else queued=center(level,x);
+    update();
   }
   function drag(e){
     if(e.pointerId!==pointer)return;
@@ -302,6 +321,7 @@
     });
   }
   $('main').onclick=go;
+  $('queue').onclick=stageNext;
   $('help').onclick=()=>open('how');
   $('select').onclick=()=>open('select');
   $('pause').onclick=()=>open('pause');
@@ -315,6 +335,9 @@
       return;
     }
     if(modal||s.outcome)return;
+    if(e.code==='Enter'&&e.target===field&&canQueue()){
+      e.preventDefault();if(!e.repeat)stageNext();return;
+    }
     if(['Space','KeyP'].includes(e.code)&&!(e.code==='Space'&&e.target.closest('a,button'))){
       e.preventDefault();
       if(!e.repeat){if(phase==='ready')go();else open('pause')}
@@ -325,7 +348,7 @@
     if(e.repeat||duo&&e.code.startsWith('Arrow')!==!!(s.jumps%2))return;
     if(e.target!==field)field.focus({preventScroll:true});
     unlock();held=e.code;keyTime=0;
-    move(s.hoop+sign(held)*level.half/3);
+    move((queued??s.hoop)+sign(held)*level.half/3);
   });
   window.addEventListener('keyup',e=>{if(e.code===held)held=''});
   function suspend(){
@@ -368,7 +391,7 @@
     if(!modal){
       if(held){
         keyTime+=dt;
-        if(keyTime>.14)move(s.hoop+sign(held)*dt*.7);
+        if(keyTime>.14)move((queued??s.hoop)+sign(held)*dt*.7);
       }
       if(countdown>0)countdown=Math.max(0,countdown-dt*1.65);
       else if(phase==='play'){
@@ -382,7 +405,7 @@
       }
     }
     if(dirty)hud();
-    HoopArt.draw(level,s,modal?0:dt,phase==='ready',countdown);
+    HoopArt.draw(level,s,modal?0:dt,phase==='ready',countdown,queued);
     if(!modal&&!handle&&(phase!=='ready'||held||!reduced.matches))handle=requestAnimationFrame(frame);
   }
   const ready=HoopArt.ready.then(()=>{

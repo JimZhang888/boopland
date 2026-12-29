@@ -505,9 +505,58 @@
     else dialogButton('retry',()=>{moves=[];suggested=null;renderDialog();},!success);
     if (success && lesson < 3) dialogButton('next',()=>{lesson++;moves=[];suggested=null;renderDialog();},true);
   }
-  function review(round = state.round) {
+  let branchMoves=[];
+  function branchReview(content) {
+    const original=state.history[reviewRound-1],tricks=original.tricks;
+    const s=P.branch(tricks,reviewIndex,branchMoves,level),n=s.completed.length;
+    content.append(node('p','aside',t('branchNote')));
+    if(branchMoves.length) {
+      const last=s.completed.at(-1);
+      content.append(rowView(last,true),node('p','aside',takeaway(last)));
+    }
+    if(!s.result) {
+      const shown=s.trick.map(p=>names(p.player)+' '+label(p.card)).join(' → ');
+      content.append(node('strong','goal',(n+1)+' / 13 · '+(shown||t('openLead'))));
+      const cards=node('div','strip'),legal=E.legalCards(s);
+      const actual=tricks[n].plays.find(p=>p.player===0).card;
+      for(const card of s.hands[0]) {
+        const b=button((card===actual?'✓ ':'')+label(card),()=>{branchMoves.push(card);renderDialog();});
+        b.disabled=!legal.includes(card);
+        b.dataset.branchCard=card;
+        b.title=cardName(card);
+        cards.append(b);
+      }
+      content.append(cards);
+    }else if (s.result.moon>=0) content.append(node('p','goal',t('moon',{player:names(s.result.moon)})));
+    const scores=node('div','open-hands');
+    const raw=[0,0,0,0];
+    for(const tr of tricks.slice(0,n))raw[tr.winner]+=tr.points;
+    const before=s.result?original.delta:raw,after=s.result?s.result.delta:s.roundPoints;
+    for (let p=0;p<4;p++) {
+      const row=node('div','');
+      row.append(node('b','',names(p)),node('span','', '+'+before[p]+' → +'+after[p]));
+      scores.append(row);
+    }
+    content.append(scores);
+    dialogButton('review',()=>showDialog('last'));
+    if(branchMoves.length)dialogButton('undo',()=>{branchMoves.pop();renderDialog();});
+    if(s.result)dialogButton('retry',()=>{branchMoves=[];renderDialog();},true);
+  }
+  function review(round = state.round, findChoice = true) {
     reviewRound = round;
-    reviewIndex = (round===state.round?state.completed:state.history[round-1].tricks).length-1;
+    const tricks=round===state.round?state.completed:state.history[round-1].tricks;
+    reviewIndex=tricks.length-1;
+    // A final trick has only one card per hand. After settlement, open a
+    // decision point, preferring a trick where the player took penalties.
+    if(findChoice && tricks.length===13 && state.history[round-1]){
+      let fallback;
+      for(let i=11;i>=0;--i){
+        if(E.legalCards(P.branch(tricks,i,[],level)).length<2)continue;
+        fallback??=i;
+        if(tricks[i].winner===0&&tricks[i].points){fallback=i;break;}
+      }
+      reviewIndex=fallback??reviewIndex;
+    }
     compare = null; showDialog('last');
   }
   function showReview(content) {
@@ -542,7 +591,12 @@
         strip.append(b);
       }
       content.append(strip);
-    } else content.append(node('small','',t(options.length?'forced':'leadChange')));
+    } else if(options.length || tricks.length<13) content.append(node('small','',t(options.length?'forced':'leadChange')));
+    if(tricks.length===13){
+      const replay=button(t('branch'),()=>{branchMoves=compare?[compare]:[];showDialog('branch');},'primary-button');
+      replay.id='branch';
+      content.append(replay);
+    }
     dialogButton('scores',()=>showDialog('scores'));
     dialogButton(state.result?'results':'resume',state.result?()=>showDialog('result'):closeDialog,true);
   }
@@ -595,6 +649,8 @@
       if (!state.history.length && !activeQuest()) content.append(node('p','',t('emptyScores')));
       if (state.completed.length) dialogButton('review',()=>review());
       dialogButton('resume', closeDialog, true);
+    } else if (dialogKind === 'branch') {
+      title=t('branch');branchReview(content);
     } else if (dialogKind === 'last') {
       title = t('review') + ' · ' + t('round',{n:reviewRound}) + ' · ' + t('trick',{n:reviewIndex+1});
       showReview(content);
@@ -664,7 +720,7 @@
   $('help').addEventListener('click', () => showDialog('help'));
   $('pause').addEventListener('click', () => showDialog('pause'));
   $('scores').addEventListener('click', () => showDialog('scores'));
-  $('last-trick').addEventListener('click', () => review());
+  $('last-trick').addEventListener('click', () => review(state.round,false));
   $('new-game').addEventListener('click', () => showDialog(activeQuest()?'season':'new'));
   $('close-dialog').addEventListener('click', closeDialog);
   $('dialog').addEventListener('close', () => {

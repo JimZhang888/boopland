@@ -64,6 +64,7 @@ h1,h2 {font:700 clamp(21px,3vw,29px)/1.22 var(--hand);text-align:center}
 .plan-bottom {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
 .mode-best,.rank {font-weight:600;color:#7a5733; font-size:14px}
 .tag-options,.ranks {grid-template-columns:repeat(3,minmax(0,1fr))}
+.tag-options #tag-mix {grid-column:1/-1; flex-direction:row; gap:8px}
 .tag-options b {font:bold 18px Georgia;color:#865331}
 .levels {grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .levels small {color:#945f17;letter-spacing:-1px}
@@ -156,6 +157,8 @@ dialog::backdrop {background:#42352266}
 .tag {position:absolute;right:-3%;top:-6%;line-height:1.12;font:bold clamp(13px,20cqw,22px)/1.1 Georgia,serif;background:#8d4839; color:#fffdf1;padding:2px 6px;border:1px solid #783725;border-radius:5px;transform:rotate(4deg)}
 .tag:empty {display:none}
 [data-tag=fast] .tag {background:#68655b}
+[data-tag=flip] .tag {background:#4a607c;border-color:#334c69}
+[data-tag=flip].gold .tag {background:#ffd879;color:#472d14;border-color:#885523}
 .lit .tag {background:#ffda7c;color:#542c11}
 .stamped .tag {background:#4d703b}
 .selected {outline:2px dashed #665033;outline-offset:3px;z-index:1}

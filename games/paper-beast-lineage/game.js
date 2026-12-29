@@ -67,9 +67,13 @@
       const threats = b.intents.filter(i => { const e = E.unitById(state, i.id); return e.hp > 0 && !e.stun && i.tiles.some(p => p.x === x && p.y === y); });
       const destination = b.intents.some(i => { const e = E.unitById(state, i.id); return e.hp > 0 && !e.stun && !e.root && i.dest.x === x && i.dest.y === y && (e.x !== x || e.y !== y); });
       const reachable = mode === 'move' && u && u.ap > 0 && !unit && E.pathTo(b, u, x, y, u.speed);
-      const targetable = mode === 'skill' && u && chosenSkill && !E.canUse(state, u.id, chosenSkill, x, y);
+      const swapping = chosenSkill === 'relay';
+      const targetable = mode === 'skill' && u && chosenSkill &&
+        !(swapping ? E.canRelay(state, u.id, x, y) : E.canUse(state, u.id, chosenSkill, x, y));
       let impact = '';
-      if (targetable && unit && E.SKILLS[chosenSkill].type === 'hit') {
+      if (targetable && unit && swapping) {
+        impact = '+' + Math.min(18 - unit.shield, E.relayGuard(state, u.id, unit.id));
+      } else if (targetable && unit && E.SKILLS[chosenSkill].type === 'hit') {
         // Use the battle rules on a copy so cover, armor, shields, pushes
         // and terrain damage are all reflected in the target's HP preview.
         const trial = E.clone(state);
@@ -78,8 +82,8 @@
         impact = '−' + (unit.hp - remaining);
       }
       const danger = threats.reduce((n, i) => n + i.power, 0);
-      const label = [t('tile', { x: x + 1, y: y + 1 }), terrainName(kind), unit ? name(unit) + ' ' + t('hp') + ' ' + unit.hp + '/' + unit.maxHp : '', danger ? t('intent', { n: danger }) : '', destination ? t('enemyMove') : '', impact ? t('hp')+' '+impact : ''].filter(Boolean).join(' · ');
-      cells += `<button class="cell ${unit?.team || ''} ${unit?.id === selected ? 'selected' : ''} ${reachable ? 'reachable' : ''} ${targetable ? 'targetable' : ''} ${danger ? 'danger' : ''}" data-x="${x}" data-y="${y}" data-terrain="${kind}" aria-label="${esc(label)}" title="${esc(label)}">${A.terrain(kind)}${impact ? `<span class="impact">${impact}</span>` : ''}${destination ? '<span class="destination" aria-hidden="true"></span>' : ''}${unit ? A.svg(unit.job || unit.kind) + `<span class="unit-id">${unit.id > 0 ? unit.id : unit.stun ? '×' : unit.root ? '⌘' : ''}</span><span class="hp-track"><i style="width:${unit.hp / unit.maxHp * 100}%"></i></span>` : ''}${danger ? `<span class="intent-damage">!${danger}</span>` : ''}</button>`;
+      const label = [t('tile', { x: x + 1, y: y + 1 }), terrainName(kind), unit ? name(unit) + ' ' + t('hp') + ' ' + unit.hp + '/' + unit.maxHp : '', danger ? t('intent', { n: danger }) : '', destination ? t('enemyMove') : '', impact ? t(swapping?'shield':'hp')+' '+impact : ''].filter(Boolean).join(' · ');
+      cells += `<button class="cell ${unit?.team || ''} ${unit?.id === selected ? 'selected' : ''} ${reachable ? 'reachable' : ''} ${targetable ? 'targetable' : ''} ${danger ? 'danger' : ''}" data-x="${x}" data-y="${y}" data-terrain="${kind}" aria-label="${esc(label)}" title="${esc(label)}">${A.terrain(kind)}${impact ? `<span class="impact${swapping ? ' relay' : ''}">${impact}</span>` : ''}${destination ? '<span class="destination" aria-hidden="true"></span>' : ''}${unit ? A.svg(unit.job || unit.kind) + `<span class="unit-id">${unit.id > 0 ? unit.id : unit.stun ? '×' : unit.root ? '⌘' : ''}</span><span class="hp-track"><i style="width:${unit.hp / unit.maxHp * 100}%"></i></span>` : ''}${danger ? `<span class="intent-damage">!${danger}</span>` : ''}</button>`;
     }
     const skills = u.skills.map(k => `<option value="${k}" ${chosenSkill === k && mode === 'skill' ? 'selected' : ''}>${esc(t('skill_' + k))} · ${E.SKILLS[k].cost} ${t('ap')}</option>`).join('');
     $('stage').innerHTML = `
@@ -94,9 +98,9 @@
         </div>
         <div class="mode-row">
           <button id="move-mode" class="move-button ${mode === 'move' ? 'mode-active' : ''}" aria-pressed="${mode === 'move'}">${icon('steps')}${t('move')}</button>
-          <select id="skill-select" class="${mode === 'skill' ? 'mode-active' : ''}" aria-label="${esc(t('cast'))}"><option value="" ${mode === 'move' ? 'selected' : ''}>${t('cast')}</option>${skills}</select>
+          <select id="skill-select" class="${mode === 'skill' ? 'mode-active' : ''}" aria-label="${esc(t('cast'))}"><option value="" ${mode === 'move' ? 'selected' : ''}>${t('cast')}</option>${skills}<option value="relay" ${chosenSkill === 'relay' && mode === 'skill' ? 'selected' : ''} ${b.relayUsed ? 'disabled' : ''}>${esc(t('relay'))} · 1 ${t('ap')}${b.relayUsed ? ' ✓' : ''}</option></select>
         </div>
-        <p class="skill-info" id="skill-info">${esc(mode === 'move' ? t('moveTip', { n: u.speed }) : description(chosenSkill, u))}</p>
+        <p class="skill-info" id="skill-info">${esc(mode === 'move' ? t('moveTip', { n: u.speed }) : chosenSkill === 'relay' ? t('relayTip') : description(chosenSkill, u))}</p>
         ${legend()}
       </aside>`;
     $('skill-select').onchange = event => { chosenSkill = event.target.value; mode = chosenSkill ? 'skill' : 'move'; notice = ''; render(); };
@@ -159,7 +163,7 @@
     document.title = t('title');
     if (!state.roster.includes(selected)) selected = state.roster[0];
     if (state.phase === 'battle' && !E.unitById(state, selected)?.hp) selected = state.battle.units.find(u => u.team === 'ally' && u.hp > 0)?.id || selected;
-    const u = current(); if (u && !u.skills.includes(chosenSkill)) chosenSkill = u.skills[0];
+    const u = current(); if (u && chosenSkill !== 'relay' && !u.skills.includes(chosenSkill)) chosenSkill = u.skills[0];
     document.body.dataset.phase = state.phase;
     $('chapter').innerHTML = icon('leaf') + esc(t('chapter' + state.generation)) +
       (state.phase === 'battle' ? `<small> · ${esc(t('location' + (state.cleared % 4)))}</small>` : '');
@@ -218,7 +222,7 @@
   }
   function guide() {
     const marks = [A.svg('boss'), icon('steps'), icon('star'), '<i class="warning-sample"></i>', icon('book'), icon('tree')];
-    return marks.map((mark, i) => `<div class="tutorial-row"><b>${mark}</b><p>${t('tut' + (i + 1))}</p></div>`).join('') + legend();
+    return marks.map((mark, i) => `<div class="tutorial-row"><b>${mark}</b><p>${t('tut' + (i + 1))}</p></div>`).join('') + '<div class="tutorial-row"><b>⇄</b><p>' + t('relay') + ' · ' + t('relayTip') + '</p></div>' + legend();
   }
   function openModal(kind, data) {
     $('modal').dataset.kind = kind;
@@ -277,7 +281,13 @@
       else if (u) openModal('enemy', u.id);
       else act(() => E.move(state, selected, x, y));
     } else {
-      if (u?.team === 'ally' && E.SKILLS[chosenSkill]?.type === 'hit') { selected = u.id; mode = 'move'; render(); }
+      if (chosenSkill === 'relay') {
+        act(() => {
+          const r = E.relay(state, selected, x, y);
+          if (r.ok) { chosenSkill = ''; mode = 'move'; }
+          return r;
+        });
+      } else if (u?.team === 'ally' && E.SKILLS[chosenSkill]?.type === 'hit') { selected = u.id; mode = 'move'; render(); }
       else act(() => E.useSkill(state, selected, chosenSkill, x, y));
     }
   });

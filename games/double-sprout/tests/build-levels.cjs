@@ -58,8 +58,27 @@ for(let i = 1; i < 12; i++){
   }
   if (pairs.length !== i+1) throw Error('pair '+i);
 }
+// In every rotation puzzle the best unrestricted strategy would re-use a
+// plot immediately. Retain multiple finishes but only one maximum route.
+const rotation=[],random=S.rng(301138);
+for(let i=0;i<36;i++){
+  const steps=3+Math.floor(i/8);
+  for(let k=0;k<5000;k++){
+    const level=S.generate(random,steps,i<8?1:2,i<12?3:4);
+    const run=S.solve({...level,rotation:true});
+    if(run.count<2||run.ways!==1||run.best<steps*1.3||!diverse(level,run))continue;
+    const base=S.solve(level);
+    if(base.best<=run.best||i>=12&&!S.replay(level,run.route).baskets)continue;
+    if(i>=20&&i%3===0&&(firstSteps(level)[run.route[0]-1]===Math.max(...firstSteps(level))))continue;
+    const code=S.encode(level);
+    if(rotation.includes(code)||campaign.includes(code))continue;
+    rotation.push(code);break;
+  }
+  if(rotation.length!==i+1)throw Error('rotation '+i);
+}
 fs.writeFileSync(require('node:path').join(__dirname, '../levels.js'),
   '// Built by tests/build-levels.cjs. Each A/B pair edits exactly one seed end.\n' +
   'const Gardens = {\n  campaign: [\n    ' + campaign.map(s => JSON.stringify(s)).join(',\n    ') +
   '\n  ],\n  pairs: [\n    ' + pairs.map(s => JSON.stringify(s)).join(',\n    ') +
+  '\n  ],\n  rotation: [\n    ' + rotation.map(s => JSON.stringify(s)).join(',\n    ') +
   '\n  ]\n};\nif (typeof module === "object") module.exports = Gardens;\n');

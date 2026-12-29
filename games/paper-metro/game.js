@@ -1,20 +1,20 @@
 (() => {
   'use strict';
 if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
-  "zh-CN": {"gap": "未通", "change": "换乘", "full": "等车"},
-  "en": {"gap": "No path", "change": "Transfer", "full": "Waiting"},
-  "ja": {"gap": "未接続", "change": "乗換", "full": "乗車待ち"},
-  "ko": {"gap": "미연결", "change": "환승", "full": "대기"},
-  "fr": {"gap": "Sans trajet", "change": "Transfert", "full": "Attente"},
-  "de": {"gap": "Ohne Weg", "change": "Umstieg", "full": "Warten"},
-  "es": {"gap": "Sin ruta", "change": "Cambio", "full": "Espera"},
-  "pt-BR": {"gap": "Sem rota", "change": "Baldeação", "full": "Espera"},
-  "vi": {"gap": "Chưa nối", "change": "Đổi tàu", "full": "Chờ tàu"},
-  "tr": {"gap": "Hat yok", "change": "Aktarma", "full": "Bekleyen"},
-  "id": {"gap": "Terputus", "change": "Transit", "full": "Menunggu"},
-  "zh-TW": {"gap": "未通", "change": "換乘", "full": "等車"},
-  "ru": {"gap": "Нет пути", "change": "Пересадка", "full": "Ждут"},
-  "it": {"gap": "Senza linea", "change": "Cambio", "full": "In attesa"}
+  "zh-CN": {"gap": "未通", "change": "换乘", "full": "等车", "open": "点环线首站可断开末段，接入新站。", "loop": "连满三站后回到起点，列车沿画线方向绕行。"},
+  "en": {"gap": "No path", "change": "Transfer", "full": "Waiting", "open": "Tap the first stop to reopen the loop and extend it.", "loop": "Return to the first stop after 3+ stations for a one-way loop."},
+  "ja": {"gap": "未接続", "change": "乗換", "full": "乗車待ち", "open": "起点をタップで環状線を開き、駅を追加。", "loop": "3駅以上つないで起点に戻すと、描いた向きの環状線に。"},
+  "ko": {"gap": "미연결", "change": "환승", "full": "대기", "open": "첫 역을 눌러 순환선을 열고 역을 추가하세요.", "loop": "세 역 이상 잇고 출발역으로 돌아오면 그린 방향으로 순환해요."},
+  "fr": {"gap": "Sans trajet", "change": "Transfert", "full": "Attente", "open": "Touchez le départ pour ouvrir et prolonger la boucle.", "loop": "Après 3 arrêts, revenez au départ pour une boucle à sens unique."},
+  "de": {"gap": "Ohne Weg", "change": "Umstieg", "full": "Warten", "open": "Tippe auf den Start, um den Ring zu öffnen und zu erweitern.", "loop": "Nach 3 Stationen zum Start zurück für eine Ringlinie in Zeichenrichtung."},
+  "es": {"gap": "Sin ruta", "change": "Cambio", "full": "Espera", "open": "Toca el inicio para abrir y alargar el circuito.", "loop": "Tras 3 paradas, vuelve al inicio para crear un circuito de sentido único."},
+  "pt-BR": {"gap": "Sem rota", "change": "Baldeação", "full": "Espera", "open": "Toque no início para abrir e ampliar o circuito.", "loop": "Após 3 estações, volte ao início para um circuito de mão única."},
+  "vi": {"gap": "Chưa nối", "change": "Đổi tàu", "full": "Chờ tàu", "open": "Chạm ga đầu để mở vòng rồi nối thêm ga.", "loop": "Nối ít nhất 3 ga rồi về ga đầu để tạo vòng một chiều."},
+  "tr": {"gap": "Hat yok", "change": "Aktarma", "full": "Bekleyen", "open": "Halkayı açıp uzatmak için ilk durağa dokun.", "loop": "3 duraktan sonra başa dönerek tek yönlü bir halka çiz."},
+  "id": {"gap": "Terputus", "change": "Transit", "full": "Menunggu", "open": "Ketuk halte awal untuk membuka dan memperpanjang jalur.", "loop": "Setelah 3 stasiun, kembali ke awal untuk jalur melingkar satu arah."},
+  "zh-TW": {"gap": "未通", "change": "換乘", "full": "等車", "open": "點環線首站可斷開末段，接入新站。", "loop": "連滿三站後回到起點，列車沿畫線方向繞行。"},
+  "ru": {"gap": "Нет пути", "change": "Пересадка", "full": "Ждут", "open": "Нажми на первую станцию, чтобы разомкнуть и продлить линию.", "loop": "Соедините от 3 станций и вернитесь к первой для кольца в одну сторону."},
+  "it": {"gap": "Senza linea", "change": "Cambio", "full": "In attesa", "open": "Tocca la partenza per aprire e allungare l’anello.", "loop": "Dopo 3 fermate, torna alla prima per creare un anello a senso unico."}
 });
   const $=id=>document.getElementById(id), I=window.BooplandI18n;
   const t=(key,values)=>I.t('metro.'+key,values);
@@ -103,6 +103,14 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
   function atSegment(a,b,progress){const pts=segment(a,b),first=Math.hypot(pts[1].x-pts[0].x,pts[1].y-pts[0].y),second=Math.hypot(pts[2].x-pts[1].x,pts[2].y-pts[1].y),distance=(first+second)*progress;
     const [p,q,f]=distance<=first&&first>.01?[pts[0],pts[1],distance/first]:[pts[1],pts[2],second>.01?(distance-first)/second:0];
     return{x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f,angle:Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI};}
+  function loopArrows(route,weight) {
+    if(!game.loop(route))return '';
+    return route.slice(1).map((id,i)=>{
+      const p=atSegment(route[i],id,.5);
+      return `<path d="M-4 -4L1 0L-4 4" stroke="#fffce9" stroke-width="2.4"
+        transform="translate(${p.x} ${p.y}) rotate(${p.angle}) scale(${weight/9})"/>`;
+    }).join('');
+  }
   function resize(){const rect=stage.getBoundingClientRect();width=Math.max(80,rect.width);height=Math.max(80,rect.height);svg.setAttribute('viewBox',`0 0 ${width} ${height}`);mapVersion='';stationVersion='';
     renderMap();}
   function renderMap(){
@@ -119,6 +127,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
             <path d="${d}" stroke="${l.color}" stroke-width="${weight}"/>
             <path d="${d}" stroke="#fff4d9" stroke-width="1.4" opacity=".54" transform="translate(0 -1.9)"/>
           </g>
+          ${loopArrows(l.route,weight)}
         </g>`;
       }).join('');
       $('draft-track').innerHTML=draft?.length>1?`<path d="${routePath(draft)}" fill="none" stroke="${game.lines[selected].color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 5"/>`:'';
@@ -187,8 +196,9 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
     setText('week',t('week',{n:game.week}));$('week-progress').style.width=((game.time%60)/60*100)+'%';
     setText('line-count',game.unlocked+' / 5');setText('selected-line',t('line',{name:letters[selected]}));
     const route=draft||line.route;
-    const cycle=2*route.slice(1).reduce((n,id,i)=>n+game.edgeTime(route[i],id),0);
-    setText('route-count',t('stops',{n:route.length})+(cycle?' · ↔ '+Math.round(cycle)+'s':''));
+    const loop=game.loop(route);
+    const cycle=(loop?1:2)*route.slice(1).reduce((n,id,i)=>n+game.edgeTime(route[i],id),0);
+    setText('route-count',t('stops',{n:route.length-Number(loop)})+(cycle?(loop?' · ↻ ':' · ↔ ')+Math.round(cycle)+'s':''));
     setText('train-count',line.trains.length);
     setText('fleet-note',t('fleet',{n:game.freeTrains}));setText('capacity',t('capacity',{n:game.capacity}));setText('mode-label',game.calm?t('calm'):'');
     $('remove-train').disabled=!started||!!draft||!line.trains.length||game.gameOver;
@@ -200,7 +210,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
     $('pause-badge').hidden=!started||(!draft&&!paused)||game.gameOver;setText('pause-badge',t(draft?'editing':'paused'));
     document.querySelector('.workspace').style.setProperty('--route',line.color);
     $('status').classList.toggle('danger',!draft&&!game.calm&&game.stations.some(s=>s.pressure>3));
-    for(const l of game.lines){const b=$('line-'+l.id);b.classList.toggle('selected',l.id===selected);b.classList.toggle('locked',l.id>=game.unlocked);b.disabled=l.id>=game.unlocked||!started||game.gameOver;b.setAttribute('aria-pressed',String(l.id===selected));b.setAttribute('aria-label',l.id>=game.unlocked?t('locked'):t('lineLabel',{name:letters[l.id],stops:l.route.length,trains:l.trains.length}));setText('line-trains-'+l.id,l.trains.length);}
+    for(const l of game.lines){const b=$('line-'+l.id);b.classList.toggle('selected',l.id===selected);b.classList.toggle('locked',l.id>=game.unlocked);b.disabled=l.id>=game.unlocked||!started||game.gameOver;b.setAttribute('aria-pressed',String(l.id===selected));b.setAttribute('aria-label',l.id>=game.unlocked?t('locked'):t('lineLabel',{name:letters[l.id],stops:l.route.length-Number(game.loop(l.route)),trains:l.trains.length}));setText('line-trains-'+l.id,l.trains.length);}
     const report=game.demand();
     const sum=(rows,k)=>rows.reduce((n,row)=>n+row[k],0);
     const label=k=>I.t('metroPlan.'+k);
@@ -209,12 +219,15 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
     if(draft?.length>=2){
       const next=game.demand(selected,draft);
       const preview=['gap','change'].map(k=>label(k)+' '+sum(report,k)+'→'+sum(next,k));
-      setText('status',preview.join(' · '));
+      const canClose=draft.length>=3&&!game.loop(draft);
+      setText('status',canClose&&!sum(report,'gap')&&!sum(report,'change')&&!sum(next,'gap')&&!sum(next,'change')
+        ? label('loop') : preview.join(' · '));
     }
     else if(draft)setText('status',t(draft.length?'draft':'planHelp',{n:draft.length}));
     else{const danger=game.stations.filter(s=>s.pressure>3).sort((a,b)=>b.pressure-a.pressure)[0];
       if(danger&&!game.calm)setText('status',t('danger',{n:danger.id+1,seconds:Math.ceil(18-danger.pressure)})+' · '+reason(report.find(r=>r.station===danger.id)));
       else if(worst&&game.stations[worst.station].queue.length>=3)setText('status','#'+(worst.station+1)+' · '+reason(worst));
+      else if(loop&&(message.key==='extend'||message.until<=performance.now()))setText('status',label('open'));
       else if(message.until>performance.now())setText('status',t(message.key,message.values));
       else setText('status',t(line.route.length?'extend':'ready'));
     }
@@ -236,13 +249,15 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
     const route=game.lines[selected].route;
     if(!draft){
       if(!route.length)draft=[id];
+      else if(game.loop(route)&&id===route[0])draft=route.slice(0,-1);
       else if(id===route[route.length-1])draft=[...route];
       else if(id===route[0])draft=[...route].reverse();
       else{say('extend');return false;}
     }else if(!draft.length)draft=[id];
     else if(id===draft[draft.length-1])return false;
     else if(id===draft[draft.length-2])draft.pop();
-    else if(!draft.includes(id))draft.push(id);
+    else if(game.loop(draft))return false;
+    else if(!draft.includes(id)||(draft.length>=3&&id===draft[0]))draft.push(id);
     else return false;
     mapVersion='';refreshUI();renderMap();return true;
   }
@@ -327,6 +342,9 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("metroPlan", {
     }else if(type==='help'){
       setText('dialog-title',t('helpTitle'));
       $('dialog-body').innerHTML=`<div class="instructions">${['draw','travel','train','crowd','edit'].map((kind,i)=>`<p>${illustration(kind)}<span>${esc(t('help'+(i+1)))}</span></p>`).join('')}</div>`;
+      const loopHelp=document.createElement('p');
+      loopHelp.textContent=I.t('metroPlan.loop');
+      $('dialog-body').append(loopHelp);
       action(t('close'),()=>{if(started)closeDialog();else openDialog('intro');},true);
     }else if(type==='restart'){
       setText('dialog-title',t('restartTitle'));$('dialog-body').innerHTML=paragraph('restartText');action(t('cancel'),closeDialog);action(t('confirmRestart'),()=>start(game.calm),true);

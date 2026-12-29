@@ -9,7 +9,7 @@
   let mode = 'reveal', paused = false, elapsed = 0, clockStart = null, clockInterval = null;
   let cellButtons = [], focusIndex = 0, pendingLevel = 'easy', newBest = false;
   let touch = null, holdTimer = null, suppressedClick = null;
-  let hint = null, clue = -1;
+  let hint = null, clue = -1, other = -1;
 
   const pendingTimes = new Map();
   const bestKey = () => 'boopland-pencil-mines-best-v1-' + PaperTrial.suffix + game.level;
@@ -91,12 +91,14 @@
     board.classList.toggle('is-ended', game.finished);
     board.classList.toggle('is-won', game.status === 'won');
     const around = hint === 'chordHint' ? game.neighbors(clue) : [];
+    const diff = around.length ? game.difference(game.constraint(other),game.constraint(clue)) : null;
     game.cells.forEach((cell, index) => {
       const button = cellButtons[index];
       const mineVisible = game.status === 'lost' && cell.mine;
       const wrongFlag = game.status === 'lost' && cell.flag && !cell.mine;
       button.className = 'cell' + (cell.open ? ' is-open' : '') + (cell.flag ? ' is-flagged' : '') + (mineVisible ? ' is-mine' : '') + (wrongFlag ? ' is-wrong' : '') + (index === game.exploded ? ' is-exploded' : '');
-      if (around.includes(index) && !cell.open) button.classList.add('inspected');
+      if (diff && index===other) button.classList.add('clue');
+      if (diff ? diff.rest.includes(index) : around.includes(index) && !cell.open) button.classList.add('inspected');
       if (around.length && index === clue) button.classList.add('clue');
       button.dataset.number = cell.open && !cell.mine ? cell.adjacent : '';
       let content = '';
@@ -117,7 +119,9 @@
     $('progress-fill').style.width = (game.opened / game.totalSafe * 100) + '%';
     const status = hint || (paused ? 'paused' : game.finished ? game.status : mode === 'flag' ? 'flagging' : game.status === 'ready' ? 'ready' : 'playing');
     const count = around.filter(i => game.cells[i].flag).length;
-    $('status').textContent = around.length ? t(status, { count, total: game.cells[clue].adjacent }) : t(status);
+    $('status').textContent = diff ? t('difference',{count:diff.left,total:diff.rest.length}) : around.length ? t(status, { count, total: game.cells[clue].adjacent }) : t(status);
+    $('board-instructions').textContent = t(game.status==='playing' && mode==='reveal' && !paused &&
+      (around.length || game.level!=='easy') ? 'compareClues' : 'controlHint');
     $('pause').disabled = game.status !== 'playing';
     $('pause').setAttribute('aria-pressed', String(paused));
     $('pause').title = t('pause');
@@ -159,6 +163,7 @@
   }
   function act(index, action = mode) {
     if (!interactive() || !game.valid(index)) return;
+    other = hint==='chordHint' ? clue : -1;
     hint = null;
     let changed;
     if (action === 'flag') {

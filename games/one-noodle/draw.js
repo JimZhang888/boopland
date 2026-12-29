@@ -179,7 +179,9 @@ const Painter = (() => {
    stick(x,y-gap,rot-.09,len,true);
    oval(x,y,7,7,'#fff0a6','#975229',1.7);
    stick(x+1,y+gap,rot+.06,len+6,false);
-   if(!win&&!lost&&!s.lock&&s.hit===-1&&next){
+   if(!win&&!lost&&s.held&&s.speed<0) {
+     arrow(x,y+37,pi,.95);
+   }else if(!win&&!lost&&!s.lock&&s.hit===-1&&next){
        const dir=-next.side||Math.sign(x-next.cx)||1;
        const ax=clamp(next.cx+dir*(next.side?25:next.r+20),-145,145);
        arrow(ax,-next.h+12,dir*.52,held?.84:1);

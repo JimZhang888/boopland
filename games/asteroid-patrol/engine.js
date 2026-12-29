@@ -34,19 +34,33 @@
   const MODULES = ['echo', 'magnet', 'prism'];
   const EVENTS = ['gates', 'rescue', 'bloom'];
   const goals = [3, 2, 1];
+  // Replace the next survey with a timed moving relay. It uses the one
+  // optional purchase slot, so the pilot keeps their current equipment.
+  const relayFee = s => s.mode!=='daily' && s.wave>=3 ? Math.min(28,6+s.wave) : 0;
+  const RELAY_TIME = 18;
   function sector(s, wave = s.wave) {
     if (s.mode !== 'daily') return waveSpec(wave);
     return { roots: wave + 1, speed: 35 + wave * 5, saucers: wave === 3 ? 1 : 0, small: false };
   }
   function mission(s, wave = s.wave) {
+    if (wave === s.wave && s.route?.relay) return 'relay';
     if (wave === 1 && s.mode !== 'daily') return 'calm';
     return EVENTS[(s.seed % 3 + wave - 1) % 3];
   }
   function beacon(s) {
     const kind = mission(s), i = s.route.step;
-    const total = goals[EVENTS.indexOf(kind)] || 0;
+    const total = kind==='relay' ? 3 : goals[EVENTS.indexOf(kind)] || 0;
     if (i >= total) return null;
     const turn = (s.seed + 137 * s.wave) % 360 * Math.PI / 180;
+    if (kind==='relay') {
+      const left=RELAY_TIME-s.waveElapsed;
+      if (left<=0) return null;
+      const sign=(s.seed+s.wave)%2 ? 1 : -1;
+      const angle=turn+TAU*i/3+sign*s.waveElapsed*(.23+Math.min(s.wave,16)*.011);
+      const rx=s.width*.29, ry=s.height*.31;
+      return { kind,total,left,radius:52,x:s.width/2+rx*Math.cos(angle),y:s.height/2+ry*Math.sin(angle),
+        heading:Math.atan2(sign*ry*Math.cos(angle),-sign*rx*Math.sin(angle)) };
+    }
     const a = turn + (kind === 'rescue' ? Math.PI : TAU / 3) * i;
     return { x: s.width * (.5 + Math.cos(a) * .29), y: s.height * (.5 + Math.sin(a) * .31),
       radius: kind === 'bloom' ? 90 : 52, kind, total };
@@ -82,6 +96,7 @@
         const done = r.step === mark.total;
         if (done) { s.routes++; s.score += 450; }
         if (mark.kind === 'bloom') r.slow = 8;
+        if (mark.kind === 'relay' && done) { r.slow = 8; p.shieldCooldown = 0; }
         if (mark.kind === 'rescue' && done) s.lives = Math.min(5, s.lives + 1);
         p.invulnerable = Math.max(p.invulnerable, 2);
         collect(s, done ? 3 : 1);
@@ -188,10 +203,11 @@
       angle: -Math.PI / 2, invulnerable: 3.5, respawn: 0, fireCooldown: 0, shieldCooldown: 0 });
     emit(s, 'respawn');
   }
-  function beginWave(s) {
+  function beginWave(s, relay = false) {
     const spec = sector(s);
     if (s.mode === 'daily') s.rng = (s.seed + Math.imul(s.wave, 0x9e3779b1)) >>> 0;
     s.route = newRoute(); s.gems = []; s.comboTime = s.chain = 0;
+    if (relay) s.route.relay = true;
     s.phase = 'playing'; s.paused = false;
     s.waveElapsed = 0; s.waveKills = 0;
     s.rootsLeft = spec.roots; s.saucersLeft = spec.saucers;
@@ -428,7 +444,11 @@
     if (available.length && !available.includes(upgrade)) return false;
     if (!available.length && upgrade !== 'repair') return false;
     if (mod) {
-      if (mod === 'patch') {
+      if (mod === 'relay') {
+        const fee=relayFee(s);
+        if (!fee || s.wallet<fee) return false;
+        s.wallet-=fee;
+      } else if (mod === 'patch') {
         if (s.wallet < 6 || s.lives >= 5) return false;
         s.lives++; s.wallet -= 6;
       } else {
@@ -438,7 +458,7 @@
     }
     if (upgrade === 'repair') s.lives = Math.min(5, s.lives + 1);
     else s.upgrades[upgrade]++;
-    s.wave++; s.events = []; beginWave(s); return true;
+    s.wave++; s.events = []; beginWave(s, mod==='relay'); return true;
   }
   function continueEndless(s) {
     if (s.phase !== 'won' || s.mode !== 'campaign') return false;
@@ -477,7 +497,7 @@
       if ((s.phase === 'lost') !== (s.lives === 0) || (s.phase === 'won' && !(s.mode === 'campaign' && s.wave === 12 || s.mode === 'daily' && s.wave === 3)) ||
         (s.mode === 'daily' && (s.wave > 3 || (s.wave === 3 && s.phase === 'intermission'))) ||
         (s.mode === 'campaign' && (s.wave > 12 || (s.wave === 12 && s.phase === 'intermission')))) return null;
-      const validRoute = r => r && finite(r.idle,0,2.5) && integer(r.step,0,3) && finite(r.charge,0,.46) && finite(r.slow,0,8) &&
+      const validRoute = r => r && (r.relay===undefined || (r.relay===true && s.mode!=='daily' && s.wave>=4)) && finite(r.idle,0,2.5) && integer(r.step,0,3) && finite(r.charge,0,.46) && finite(r.slow,0,8) &&
         ['ore','hits','losses'].every(k => integer(r[k],0,1e12));
       const validModule = m => m === '' || MODULES.includes(m);
       if (!validRoute(s.route) || !validModule(s.module) || !integer(s.ore,0,1e12) ||
@@ -485,9 +505,9 @@
         !integer(s.chain,0,s.record) || !finite(s.comboTime,0,3) || !['','enemyBullet','rock','saucer'].includes(s.cause) ||
         !Array.isArray(s.log) || s.log.length > 12 || s.log.some(r => !validRoute(r) || !validModule(r.module) ||
           !integer(r.wave,1,s.wave) || !integer(r.hull,0,5) || !integer(r.time,0,1e9) ||
-          !integer(r.score,0,s.score) || !['calm', ...EVENTS].includes(r.kind))) return null;
+          !integer(r.score,0,s.score) || !['calm','relay', ...EVENTS].includes(r.kind) || (r.kind==='relay')!==!!r.relay)) return null;
       if (s.rootsLeft > sector(s).roots || s.saucersLeft > sector(s).saucers ||
-        (s.phase !== 'playing' && s.paused) || s.route.step > (goals[EVENTS.indexOf(mission(s))] || 0)) return null;
+        (s.phase !== 'playing' && s.paused) || s.route.step > (s.route.relay ? 3 : goals[EVENTS.indexOf(mission(s))] || 0)) return null;
       if (!s.upgrades || !UPGRADES.every(k => integer(s.upgrades[k], 0, 4)) || !s.stats ||
         !['shots', 'rocks', 'saucers', 'losses', 'shields'].every(k => integer(s.stats[k], 0, 1e12))) return null;
       const position = a => a && finite(a.x, 0, s.width) && finite(a.y, 0, s.height) &&
@@ -520,6 +540,6 @@
     } catch { return null; }
   }
   return Object.freeze({ VERSION, STEP, RADII, POINTS, UPGRADES, wrap, delta, distance, sweep,
-    waveSpec, sector, mission, beacon, guidance, entry, MODULES, createGame, advance, setPaused, availableUpgrades, chooseUpgrade, continueEndless,
+    waveSpec, sector, mission, beacon, relayFee, guidance, entry, MODULES, createGame, advance, setPaused, availableUpgrades, chooseUpgrade, continueEndless,
     restart, resize, safePosition, serialize, restore });
 });

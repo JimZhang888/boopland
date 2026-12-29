@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const stages=window.KittenLevels, engine=window.KittenRain;
+  const stages=window.KittenLevels.concat(window.KittenWind), engine=window.KittenRain;
   const $=id=>document.getElementById(id);
   const t=(key,data)=>BooplandI18n.t('kitten-umbrella.'+key,data);
   const canvas=$('board'), chart=KittenStage.chart(canvas), dialog=$('dialog');
@@ -33,7 +33,7 @@
       })):[],won:draft.won===true&&engine.simulate(level,draft.rows).ok};
   });
   const done=new Set(Array.isArray(data.done)?data.done.filter(validIndex):[]);
-  let index=window.BooplandFeed?.pick(stages.length) ?? (validIndex(data.index)?data.index:0);
+  let index=window.BooplandFeed?.pick(window.KittenLevels.length) ?? (validIndex(data.index)?data.index:0);
   let state, history, drag=null, time=0, last=null, frame=0, lastPaint=0, sheet='';
   const snapshot=()=>({rows:engine.copy(state.rows),selected:state.selected});
   function save() {
@@ -61,6 +61,7 @@
     render();
   }
   function ruleKey(){
+    if(state.level.wind)return 'wind';
     if(index===0)return 'intro';
     if(index===2||index===7)return 'double';
     if(index===3)return 'choose';
@@ -110,7 +111,7 @@
     const row=rows[selected], dir=nextDirection();
     $('number').textContent=(index+1)+' / '+stages.length;
     $('levels').setAttribute('aria-label',t('levels')+' '+$('number').textContent);
-    $('mode').textContent=t(phase);
+    $('mode').textContent=(level.wind?'→ ':'')+t(phase);
     $('message').textContent=message();
     $('message').dataset.kind=hint?'hint':phase;
     $('cycle').hidden=rows.length===1;
@@ -217,6 +218,7 @@
     $('heading').textContent=t(sheet);
     $('book').hidden=sheet!=='levels';
     $('instructions').hidden=sheet==='levels';
+    $('splitRule').textContent=t(state.level.wind?'wind':'split');
     if(sheet!=='levels')return;
     $('progress').textContent=t('progress',{n:done.size,total:stages.length});
     $('save').textContent=window.BooplandFeed?.saveNote??(storageOK?'':t('temporary'));
@@ -236,12 +238,16 @@
       };
       return b;
     }));
-    if(focused)$('choices').children[Number(focused)-1]?.focus();
+    const note=document.createElement('p');
+    note.className='windRule';
+    note.textContent='→ '+t('wind');
+    $('choices').children[window.KittenLevels.length].before(note);
+    if(focused)$('choices').querySelector('[data-stage="'+focused+'"]')?.focus();
   }
   function openSheet(id){
     pause();sheet=id;updateDialog();dialog.showModal();
     dialog.scrollTop=0;
-    if(id==='levels')$('choices').children[index].focus();
+    if(id==='levels')$('choices').querySelector('[data-stage="'+(index+1)+'"]').focus();
   }
   $('help').onclick=()=>openSheet('help');
   $('levels').onclick=()=>openSheet('levels');

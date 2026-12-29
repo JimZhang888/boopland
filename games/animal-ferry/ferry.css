@@ -36,7 +36,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(328px,34%,410px);fle
 #plan>svg{width:16px;color:var(--soft)}
 #stop,#out,#weather{display:flex;flex-direction:column;align-items:center;min-width:0;gap:3px;font-size:13px;font-weight:600;color:var(--soft)}
 #stop b,#weather b,#out b{display:flex;align-items:center;min-height:30px;color:var(--green);font-size:19px}
-#stop{padding-right:10px;border-right:1px solid var(--line)}
+#stop{padding:3px 8px;border:1px solid var(--line);background:#fff2c9;color:var(--green);border-radius:9px;overflow-wrap:anywhere}
 #weather b{color:#447888;gap:2px}
 #weather b em{font-style:normal;font-size:13px}
 .portrait{width:32px;height:32px;display:block;pointer-events:none}
@@ -60,6 +60,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(328px,34%,410px);fle
 #tools button span{line-height:1.2}
 @media(min-width:981px) and (min-height:541px){
   :root:lang(ru) #hint{min-width:72px}
+  :root:lang(es) #restart,:root:lang(es) #undoOp{min-width:56px}
 }
 .primary,#sheetFoot button{font-weight:650;border-radius:16px 19px 14px 18px;padding:6px 12px}
 .primary,#sheetFoot .primary{color:#fffdf1;background:var(--green);box-shadow:0 3px 0 #224d44}
@@ -86,6 +87,20 @@ dialog{scroll-padding-top:50px}
 #levelList button{display:flex;flex-direction:column;padding:8px 2px;border:1px solid var(--line);font-weight:bold}
 #levelList button[aria-current=true]{background:var(--pale);border-color:var(--green);color:var(--green)}
 #levelList .stars svg{width:14px;height:14px}
+.plan-seats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.rehearsal button{position:relative;border:1px solid #cabea1;gap:2px;min-height:44px;padding:4px 2px;border-radius:9px}
+.rehearsal button[aria-pressed=true]{background:#cee7dd;border-color:var(--green)}
+.rehearsal button:disabled{opacity:.55}
+.rehearsal .portrait{width:30px;height:30px}
+.rehearsal p.faces{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;font-size:14px}
+.plan-seats button{font-size:14px;background:#fff5df}
+.plan-seats small{position:absolute;top:0;left:0;color:white;font-size:12px;border-radius:8px;padding:1px 4px}
+.plan-seats .low{background:#a34330}
+.plan-seats .safe{background:#357357}
+.plan-buttons,.plan-queue{display:flex;gap:6px;margin:6px 0 12px;justify-content:center}
+.plan-queue button{padding:3px 9px;background:#fff1c9;border-style:dashed}
+.plan-buttons button{flex:1;font-size:13px;overflow-wrap:anywhere}
+#plan-useSeats{background:var(--green);color:white}
 .chart{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:5px 6px;align-items:center;text-align:center;font-size:14px}
 .chart>div{display:flex;justify-content:center;align-items:center;min-height:46px;border-top:1px solid var(--line)}
 .chart .current{color:var(--green);font-weight:700;background:#e8efdf}
@@ -163,12 +178,13 @@ dialog{scroll-padding-top:50px}
   main{grid-template-columns:minmax(0,1fr) clamp(253px,39%,346px);gap:5px}
   #ticket{padding:5px 8px 9px}
   #plan{padding:0 0 3px;font-size:12px;gap:3px}
-  #stop,#weather,#out{font-size:12px;gap:0}
+  #stop,#weather,#out{font-size:12px;gap:0;line-height:1.2}
+  #stop{padding:1px 4px}
   #stop b,#weather b,#out b{min-height:25px;font-size:15px}
   #plan .portrait{width:22px;height:22px}
-  #speech{margin:4px 0;font-size:13px;min-height:3.4em;padding:4px}
+  #speech{margin:4px 0;font-size:13px;min-height:3.3em;line-height:1.28;padding:4px}
   .manifest{font-size:12px}
-  #passengers{min-height:52px;margin:4px 0 8px;gap:5px}
+  #passengers{min-height:52px;margin:4px 0 6px;gap:5px}
   .rider{padding:1px}
   .rider .portrait{width:min(96%,40px)}
   .rider b{font-size:14px}

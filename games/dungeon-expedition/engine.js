@@ -113,6 +113,19 @@
       if(choices.length&&field[index(choices[0].x,choices[0].y)]<field[index(e.x,e.y)]){e.x=choices[0].x;e.y=choices[0].y;}
     }
   }
+  function vaults(s) {
+    const p=s.player,here=index(p.x,p.y);
+    if(s.status!=='playing'||p.focus<2||here===s.map.camp||here===s.map.exit)return [];
+    const seen=visible(s),targets=[];
+    for(const [dx,dy] of DIRS) {
+      const x=p.x+dx*2,y=p.y+dy*2,mx=p.x+dx,my=p.y+dy;
+      if(!walkable(s,mx,my)||!walkable(s,x,y)||!seen[index(x,y)]||getEnemy(s,x,y))continue;
+      if(getEnemy(s,mx,my)?.type==='boss')continue;
+      const danger=s.enemies.some(e=>seen[index(e.x,e.y)]&&e.intent?.tiles.includes(index(x,y)));
+      targets.push({x,y,dx,dy,danger});
+    }
+    return targets;
+  }
   function invalid(state,reason) { return {state,accepted:false,reason}; }
   function step(state,action) {
     if(state.status!=='playing')return invalid(state,'finished');
@@ -121,6 +134,9 @@
     if(action.type==='move') {
       if(!DIRS.some(([x,y])=>x===action.dx&&y===action.dy))return invalid(state,'invalid');
       if(!walkable(state,p.x+action.dx,p.y+action.dy))return invalid(state,'wall');
+    } else if(action.type==='vault') {
+      if(p.focus<2)return invalid(state,'noFocus');
+      if(!vaults(state).some(t=>t.dx===action.dx&&t.dy===action.dy))return invalid(state,'jumpPrompt');
     } else if(action.type==='potion') {if(!p.potions)return invalid(state,'noPotion');if(p.hp===st.maxHP)return invalid(state,'fullHealth');}
     else if(action.type==='bomb') {if(!p.bombs)return invalid(state,'noBomb');const v=visible(state);target=state.enemies.find(e=>e.id===action.target&&distance(p,e)<=4&&v[index(e.x,e.y)]);if(!target)return invalid(state,'noTarget');}
     else if(action.type==='sweep') {if(p.focus<2)return invalid(state,'noFocus');if(!state.enemies.some(e=>distance(e,p)===1))return invalid(state,'noAdjacent');}
@@ -129,6 +145,7 @@
     else if(action.type!=='guard')return invalid(state,'invalid');
     const s=clone(state),q=s.player;s.turn++;
     if(action.type==='move') {const x=q.x+action.dx,y=q.y+action.dy,e=getEnemy(s,x,y);if(e)hit(s,e,stats(s).attack);else{q.x=x;q.y=y;collect(s);}q.focus=Math.min(st.maxFocus,q.focus+1);}
+    if(action.type==='vault'){q.x+=action.dx*2;q.y+=action.dy*2;q.focus-=2;collect(s);}
     if(action.type==='guard'){q.focus=Math.min(st.maxFocus,q.focus+1);log(s,'guard');}
     if(action.type==='potion'){q.potions--;const heal=Math.min(st.maxHP-q.hp,st.heal);q.hp+=heal;log(s,'heal',{amount:heal});}
     if(action.type==='bomb'){q.bombs--;const center={x:target.x,y:target.y};for(const e of [...s.enemies])if(distance(center,e)<=1)hit(s,e,st.bomb+e.defense);log(s,'bomb');}
@@ -161,5 +178,5 @@
   }
   function serialize(s) {if(!validate(s))throw new Error('Invalid state');const payload=JSON.stringify(s);return JSON.stringify({version:1,payload,checksum:hash(payload)});}
   function deserialize(raw) {try{if(typeof raw!=='string'||raw.length>150000)return null;const pack=JSON.parse(raw);if(pack.version!==1||typeof pack.payload!=='string'||hash(pack.payload)!==pack.checksum)return null;const s=JSON.parse(pack.payload);return validate(s)?s:null;}catch{return null;}}
-  return Object.freeze({W,H,LAST,DIRS,ROLES,DIFFICULTIES,index,xy,distance,walkable,paths,stats,visible,lineOfSight,newGame,step,validate,serialize,deserialize});
+  return Object.freeze({W,H,LAST,DIRS,ROLES,DIFFICULTIES,index,xy,distance,walkable,paths,stats,visible,lineOfSight,newGame,vaults,step,validate,serialize,deserialize});
 });

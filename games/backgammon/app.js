@@ -259,7 +259,7 @@
     if(second)alternatives.push(second);
     const third=ranked.find(o=>!alternatives.includes(o)&&o.path[0]?.from!==ranked[0].path[0]?.from)||ranked.find(o=>!alternatives.includes(o));
     if(third)alternatives.push(third);
-    candidate=0;metric=1;openModal('analysis');
+    candidate=0;metric=1;replyRoll=null;openModal('analysis');
   };
   function openReview(){
     reviewIndex=records.length-1;cursor=records.at(-1)?.turns.length-1;
@@ -319,7 +319,7 @@
     return true;
   }
   const riskText=n=>t('risk')+' '+Math.round(n*100/36)+'%';
-  let expanded=false,lesson=0;
+  let expanded=false,lesson=0,replyRoll=null;
   function renderAnalysis(){
     const p=match.player, foe=match.turn?1-p:p, current=alternatives[candidate];
     headline(t('analysis')+' · '+playerName(foe));
@@ -339,16 +339,54 @@
     panel.open=expanded;
     panel.ontoggle=()=>{if(panel.isConnected)expanded=panel.open};
     panel.append(tabs);
-    for(const [name,bit] of [['hit',1],['bear',2],['win',4],['pass',8]]){
+    const metrics=[['hit',1],['bear',2],['win',4],['pass',8]];
+    for(const [name,bit] of metrics){
       const b=choice(tabs,t(name),()=>{metric=bit;renderModal();},metric===bit);
       element('strong',b,o[name]+'/36');
     }
+    element('p',panel,t('tryRoll'),'rule-lead');
     const grid=element('div',panel,undefined,'chance-grid');
+    const reply=element('div',panel,undefined,'reply');
+    const eventName=t(metrics.find(([,bit])=>bit===metric)[0]);
     for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){
-      const mark=i*j && o.grid[(i-1)*6+j-1]&metric;
-      const cell=element('span',grid,i*j?mark?'✓':'·':i||j||'',mark?'possible':'');
-      if(i*j)cell.title=i+' + '+j;
+      if(!i || !j){element('span',grid,i||j||'');continue;}
+      const mark=o.grid[(i-1)*6+j-1]&metric;
+      const cell=choice(grid,mark?'✓':'·',()=>{
+        replyRoll=[i,j];
+        showReply();
+        reply.scrollIntoView({block:'nearest'});
+      });
+      if(mark)cell.className='possible';
+      cell.title=i+' + '+j+' · '+eventName+' '+(mark?'✓':'–');
+      cell.setAttribute('aria-label',cell.title);
     }
+    // Keep the chosen dice across plans so exposure can be compared directly.
+    function showReply(){
+      const [i,j]=replyRoll;
+      [...grid.querySelectorAll('button')].forEach((b,n)=>
+        b.setAttribute('aria-pressed',String(n===(i-1)*6+j-1)));
+      const rows=S.replies(current.end,foe,i,j,metric);
+      let index=0, before=false;
+      reply.replaceChildren();
+      const line=element('p',reply);
+      line.setAttribute('aria-live','polite');
+      const controls=element('div',reply,undefined,'switch');
+      const flip=choice(controls,'',()=>{before=!before;draw();});
+      const other=choice(controls,t('other'),()=>{index=(index+1)%rows.length;before=false;draw();});
+      other.disabled=rows.length===1;
+      const board=element('div',reply);
+      function draw(){
+        const row=rows[index];
+        const tags=metrics.filter(([,bit])=>bit!==8 && row.events&bit).map(([name])=>t(name));
+        line.textContent=[playerName(foe)+' '+i+' + '+j,label(row.path),...tags].join(' · ');
+        flip.textContent=t(before?'after':'before');
+        other.textContent=t('other')+' '+(index+1)+'/'+rows.length;
+        board.replaceChildren();
+        diagram(before?current.end:row.end,board);
+      }
+      draw();
+    }
+    if(replyRoll)showReply();
     element('p',panel,t('oddsText'));
     modalButton('close',closeModal);
   }
@@ -364,14 +402,14 @@
     const scores=[0,0];for(const row of rows)scores[row.p]+=hits(row);
     return t('turn',{n:rows.length})+' · '+t('hit')+' '+playerName(0)+' '+scores[0]+' / '+playerName(1)+' '+scores[1];
   }
-  function diagram(board){
-    const paper=element('div',body(),undefined,'diagram');
+  function diagram(board,host=body()){
+    const paper=element('div',host,undefined,'diagram');
     for(let n=0;n<24;n++){
       const i=n>=12?23-n:n+12, count=board.points[i];
       const cell=element('span',paper,i+1);
       if(count)element('b',cell,Math.abs(count),count>0?'green':'blue');
     }
-    element('small',body(),t('bar')+' '+board.bar.join(' / ')+' · '+t('off')+' '+board.off.join(' / ')+' · '+t('pips',{n:[0,1].map(p=>E.pipCount(board,p)).join(' / ')}));
+    element('small',host,t('bar')+' '+board.bar.join(' / ')+' · '+t('off')+' '+board.off.join(' / ')+' · '+t('pips',{n:[0,1].map(p=>E.pipCount(board,p)).join(' / ')}));
   }
   function renderReview(){
     headline(t('review'));

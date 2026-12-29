@@ -100,9 +100,11 @@
   function hint(){
     const b=game.ground;
     if(game.ride)return t('shaft')+' ↓';
+    if(b?.pressed)return t('readyDash');
     if(b?.type==='shaft')return t(game.charges?'shaftHint':'empty');
     if(game.floor===0)return t('walk');
     const next=game.platforms.find(v=>v.row>game.landedRow&&v.type!=='spike');
+    if(next && game.charges && game.platforms.some(v=>v.row===next.row&&v.type==='spike'))return t('spikeHint');
     if(next?.type==='shaft')return t('cacheHint');
     if(b&&['crumble','ember','belt','spike','rail'].includes(b.type))return t(b.type+'Hint');
     if(next&&['prism','ember','rail','wind','spring'].includes(next.type))return t(next.type+'Hint');
@@ -225,6 +227,7 @@
         camp(game.snapshot());saveLive();
       }
       if(event.type==='cache'){saveBest();toast('samples',{},.65);}
+      if(event.type==='stomp')toast('stomp',{},.7);
       if(event.type==='block')toast('shield',{},.6);
       if(event.type==='milestone')toast('milestone',{floor:event.floor},1.15);
       if(event.type==='over'||event.type==='won'){

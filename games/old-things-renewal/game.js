@@ -21,7 +21,7 @@ const pictures=await Promise.all(paths.map((_,i)=>new Promise((resolve,reject)=>
  const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=A.uri(i);
 })));
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const modes=['free','commission','day'],days=Array.from({length:9},(_,i)=>E.queue(i));
+const modes=['free','commission','day','atelier'],days=Array.from({length:9},(_,i)=>E.queue(i));
 const dayOf=id=>days.findIndex(q=>q.includes(id));
 const slot=id=>days[dayOf(id)].indexOf(id);
 if(!window.BooplandBook||!window.BooplandProgress)return;
@@ -53,7 +53,7 @@ function read(){
   }else recovered=true;
   book.seen=v.seen===true;
   for(const k of ['collected','stamps'])if(Array.isArray(v[k]))v[k].slice(0,n).forEach((x,i)=>book[k][i]=x===true);
-  if(Array.isArray(v.lastMode))v.lastMode.slice(0,n).forEach((m,i)=>{if(modes.includes(m))book.lastMode[i]=m;});
+  if(Array.isArray(v.lastMode))v.lastMode.slice(0,n).forEach((m,i)=>{if(m!=='atelier'&&modes.includes(m))book.lastMode[i]=m;});
   if(Array.isArray(v.best))v.best.slice(0,9).forEach((x,i)=>{if(Number.isInteger(x)&&x>=0&&x<=3)book.best[i]=x;});
   for(let i=0;i<n;i++)for(const mode of modes){
    const key=i+'-'+mode,job=v.jobs[key];if(!job)continue;
@@ -61,8 +61,9 @@ function read(){
    const restored=E.restore(job,clone(i,mode));
    if(!restored.started&&(job.started||job.done||job.step||job.values?.length!==samples[i].length))recovered=true;
    book.jobs[key]=E.pack(restored);
-   if(restored.done){book.collected[i]=true;if(mode==='commission')book.stamps[i]=true;}
+   if(restored.done&&mode!=='atelier'){book.collected[i]=true;if(mode==='commission')book.stamps[i]=true;}
   }
+  if(book.mode==='atelier'&&!book.collected[book.current])book.mode='free';
   if(book.mode==='day'){
    const q=days[dayOf(book.current)];
    if(q.slice(0,slot(book.current)).some(i=>!book.jobs[i+'-day']?.done))book.current=q.find(i=>!book.jobs[i+'-day']?.done);
@@ -126,7 +127,9 @@ function ui(){
   put('item-number',t('itemNo',{n:String(state.id+1).padStart(2,'0')}));
   put('mode-label',state.mode==='day'?t('day',{n:dayOf(state.id)+1})+' · '+t('order',{n:slot(state.id)+1}):t(state.mode));
   $('customer').className='guest';customer($('customer'),state,state.done);
-  $('steps').replaceChildren(...['wash',...E.tasks(state)].map((k,i)=>element('span',k===p?'now':i<state.step?'past':'',(i<state.step?'✓ ':'')+t(k))));
+  const practice=state.mode==='atelier',step=state.step-Number(practice);
+  const phases=practice?[...E.tasks(state)]:['wash',...E.tasks(state)];
+  $('steps').replaceChildren(...phases.map((k,i)=>element('span',k===p?'now':i<step?'past':'',(i<step?'✓ ':'')+t(k))));
   document.querySelector('.tools').hidden=!wash;$('residue').hidden=!wash;$('choices').hidden=wash||state.done;
   put('reveal',state.done||state.failed?t('finish'):wash?t('reveal'):t('guide'));
   $('reveal').setAttribute('aria-pressed',String(guide));setChoices();
@@ -251,7 +254,7 @@ function feedback(key,point){
  }
 }
 function finish(){
- book.collected[state.id]=true;book.lastMode[state.id]=state.mode;
+ if(state.mode!=='atelier'){book.collected[state.id]=true;book.lastMode[state.id]=state.mode;}
  if(state.mode==='commission')book.stamps[state.id]=true;
  book.jobs[state.id+'-'+state.mode]=E.pack(state);
  if(state.mode==='day'&&slot(state.id)===2){
@@ -391,7 +394,9 @@ document.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&handledPointer
 function start(id,mode,reset=false){
  if(dirty)save();
  if(!reset)read();
- state=reset?clone(id,mode):loadJob(id,mode);template=clone(id,mode);base=E.total(template);
+ state=reset?clone(id,mode):loadJob(id,mode);
+ if(reset&&mode==='atelier')state.variant=((book.jobs[id+'-atelier']?.variant??-1)+1)%6;
+ template=clone(id,mode);base=E.total(template);
  guide=false;if(dialog.open)dialog.close();modalKind='';paused=false;stopInput();particles=[];pending=false;schedule();
  Object.assign(cursor,{x:300,y:215,visible:false});notice='';uiKey='';tool=mode==='day'?E.customer(id):0;choice=0;
  if(state.step&&!state.done)nextChoice();
@@ -476,7 +481,9 @@ function renderModal(){
  }else if(modalKind==='detail'){
   title=t('item'+id);const img=picture(id);img.className='story-art';
   const guest=element('div','guest');customer(guest,{id,mode:'commission'});
-  body.append(img,guest,paragraph(t(book.collected[id]?'story'+id:'storyLocked')),paragraph(t('target',{time:time(E.LIMITS[id])})+' · '+t('commissionInfo'),'detail-note'));
+  body.append(img,guest,paragraph(t(book.collected[id]?'story'+id:'storyLocked')));
+  if(book.collected[id])body.append(button('atelierEntry',()=>start(id,'atelier',book.jobs[id+'-atelier']?.done===true),false,'start-atelier'));
+  body.append(paragraph(t('target',{time:time(E.LIMITS[id])})+' · '+t('commissionInfo'),'detail-note'));
   action('shelf',()=>openModal('shelf'));action('startFree',()=>start(id,'free'),true,'start-free');action('startCommission',()=>start(id,'commission'),false,'start-commission');
  }else if(modalKind==='album'){
   const saved=book.collected.map((yes,i)=>yes?i:-1).filter(i=>i>=0);
@@ -506,6 +513,12 @@ function renderModal(){
   title=t('restartDay');body.append(paragraph(t('dayPrompt')));action('cancel',()=>openModal('days'));action('restartDay',()=>replay(id),true,'confirm-day');
  }else if(modalKind==='restart'){
   title=t('restartTitle');body.append(paragraph(t('restartInfo')));action('cancel',closeModal);action('restart',()=>start(state.id,state.mode,true),true,'confirm-restart');
+ }else if(modalKind==='complete'&&state.mode==='atelier'){
+  title=t('atelier')+' · '+t('complete');
+  const art=element('canvas');art.width=600;art.height=440;art.className='story-art';
+  const g=art.getContext('2d');g.drawImage(pictures[id],0,0,600,440);R.tag(g,state,true);
+  body.append(art,paragraph(t('elapsed',{time:time(state.elapsed)})+' · '+t('mistakes',{n:state.errors}),'score'));
+  action('shelf',()=>openModal('shelf'));action('again',()=>start(id,'atelier',true),true,'again');
  }else if(modalKind==='complete'){
   const daily=state.mode==='day',final=daily&&slot(id)===2;
   title=t(final?'dayDone':state.mode==='commission'?'success':'complete');
@@ -520,6 +533,7 @@ function renderModal(){
    if(final)action('restartDay',()=>openModal('replay',day),true,'repeat-day');
    else action('next',()=>openDay(day),true,'next-object');
   }else{
+   body.append(button('atelierEntry',()=>start(id,'atelier',book.jobs[id+'-atelier']?.done===true),false,'start-atelier'));
    action('shelf',()=>openModal('shelf'));action('again',()=>start(id,state.mode,true),false,'again');action('next',()=>start((id+1)%E.count,state.mode),true,'next-object');
   }
  }else if(modalKind==='failed'){

@@ -59,6 +59,7 @@ button.close:not(.primary){position:absolute;right:8px;top:9px}
 .primary{display:flex;margin:auto;min-width:130px}
 #progress{text-align:center;color:#537048;font-weight:600}
 #list{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 7px}
+.twinNote{grid-column:1/-1;margin:.5em 0 .2em;color:#52653f;font-size:14px;line-height:1.4}
 #list button{padding:0;min-width:0;min-height:45px;position:relative;box-shadow:0 2px 0 #d8d5bc}
 #list button[aria-current=true]{background:#566f47;color:#fffef2;border-color:#405735}
 #list button.done{border-color:#8d9f67}

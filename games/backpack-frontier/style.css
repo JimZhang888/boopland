@@ -212,6 +212,12 @@ dialog::backdrop { background: #38423061; backdrop-filter: blur(5px) }
 .modal-body { overflow: auto; padding: 18px 2px; min-height: 0; overscroll-behavior: contain; line-height: 1.7; overflow-wrap: anywhere }
 .modal-body h3 { font-size: 19px; margin: 17px 0 6px }
 .modal-body p + p { margin-top: 9px }
+#budget {cursor:pointer;background:#fbefd5;border:1px solid #cfb480;padding:3px 6px;border-radius:8px}
+#budget::after {content:" ›";font-weight:800}
+@media(max-width:540px),(max-height:540px){#budget{padding:3px 4px}}
+.reserve-panel button {display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:7px 12px;margin-top:6px;text-align:left;min-height:44px}
+.reserve-panel button b {white-space:nowrap}
+.reserve-panel button[aria-pressed=true] {background:#e1edcd;border-color:var(--green);color:#284937}
 .modal-actions { padding: 13px 0; display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; border-top: 1px dashed var(--line) }
 .modal-actions button { flex: 1 1 108px; font-size: 16px; min-height: 45px }
 .modal-back { font-size: 13px; text-align: center; color: var(--green); padding: 2px 12px 13px; flex: none; align-self: center; text-underline-offset: 3px }

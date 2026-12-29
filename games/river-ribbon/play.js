@@ -39,8 +39,18 @@
     const {t,level:l,board,done,busy,mark}=a,s=drag?.draft||a.state;
     const q=check(l,s),{water,ok,blocked,buoys,bells}=q,flip=s.at(-1),ys=levelRows(l);
     const river=water.map(pos),edit=!busy&&!done;
+    // A chain on the left marks the immediate follower, not the entire river.
+    const chain=edit&&l.linked?ys.slice(0,-1).map((y,i)=>{
+      const rowY=pos([0,y])[1],active=i===selected;
+      const cy=rowY<300?Math.min(rowY,209):Math.max(rowY,378);
+      const color=active?'#296957':'#98794e';
+      return G(at(62,cy),
+        C(0,0,17,active?'#e2f4dc':'#fff7df',color,2)+
+        P('M-4 -1v-5a4 4 0 0 1 8 0v5M0-4v8M-4 1v5a4 4 0 0 0 8 0v-5','none',color,3)+
+        P('M0 18v12m-6-6 6 6 6-6','none',color,3));
+    }).join(''):'';
     const rail=edit?ys.map((y,i)=>{
-      const on=selected===i&&(keyboard||!!drag);
+      const on=(selected===i||l.linked&&selected+1===i)&&(keyboard||!!drag);
       return P(line([pos([.68,y]),pos([5.32,y])]),'none',on?'#5b897e':'#a0977d',on?3:1.8,'stroke-dasharray="2 9" opacity=".76"')+
         points([1,2,3,4,5].map(x=>[x,y]),()=>C(0,0,6.5,'#fffdfa','#a39b80',1.7)+C(0,0,2,'#baac89'));
     }).join(''):'';
@@ -101,7 +111,7 @@
       G('translate(300 541)',P('M-41-6Q-53 10-35 17Q-20 27 29 21Q52 18 40-5','none','#89b9b8',2)+P('M-25 30q15 6 36 0m7-1 9-2','none','#6ea9ae',2.2));
     board.innerHTML=svg('0 0 600 600',defs()+bank+channel(river)+G(at(300,carrotEnd?543:54,1.16),G('',ship(),edit?'class="boat-rock"':''),'id="ship"')+
       G(busy?'':`rotate(${flip?90:-90} 300 300)`,bridge(river),'id="bridge"')+
-      rail+ruler+(failed&&!drag&&!mark&&edit?guide(l,q):'')+marks+pins+G(at(543,299,1.13),carrot(),carrotEnd?'opacity="0" id="carrot"':'id="carrot"')+
+      rail+chain+ruler+(failed&&!drag&&!mark&&edit?guide(l,q):'')+marks+pins+G(at(543,299,1.13),carrot(),carrotEnd?'opacity="0" id="carrot"':'id="carrot"')+
       G(at(carrotEnd?529:55,294,1.23),rabbit(busy),'id="bunny"')+
       (carrotEnd?shine(493,231,1.15)+shine(573,256,.95)+shine(476,265,.67)+G(at(564,290,.64,-12),carrot()):'')+
       grips+(busy?G('','','id="sparks"'):''),'id="map"');
@@ -117,9 +127,11 @@
     if(busy)a.note('tearing');
     else if(drag?.mode==='outside')a.note('cancel','bad');
     else if(ok)a.note('ready','ok');
+    else if(l.linked&&drag)a.note(selected===ys.length-1?'linkedFree':'linkedHint');
     else if(drag?.mode==='bridge')a.note('slide');
     else if(mark)a.note(mark.i===ys.length?'flipTip':'follow');
     else if(failed)a.note(blocked.some(Boolean)?'hit':buoys.includes(false)?'missB':'missG','bad');
+    else if(l.linked&&(!a.steps||a.i<=2))a.note(selected===ys.length-1?'linkedFree':'linkedHint');
     else if(a.i<=2)a.note('teach'+a.i);
     else if(a.i===12||a.i===13)a.note('paired');
     else if(l.flip&&a.i===24)a.note('flipTip');
@@ -177,7 +189,7 @@
       const x=clamp(Math.round(value),1,5);
       if(!initial&&x===d.draft[i])return;
       if(a.mark&&x!==a.state[i])a.mark=null;
-      d.draft[i]=x;draw(a);
+      d.draft=RiverRules.slide(a.state,i,x,a.level.linked);draw(a);
     }
     board.onpointermove=e=>preview(e);
     board.onpointerup=e=>{
@@ -201,9 +213,8 @@
     if(k==='arrowup'||k==='arrowdown'){
       lastArrow=null;selected=(selected+(k==='arrowup'?-1:1)+n)%n;a.draw();
     }else{
-      const s=a.state.slice();
-      s[selected]=Number(k)||clamp(s[selected]+(k==='arrowleft'?-1:1),1,5);
-      move(a,s,true);
+      const x=Number(k)||clamp(a.state[selected]+(k==='arrowleft'?-1:1),1,5);
+      move(a,RiverRules.slide(a.state,selected,x,a.level.linked),true);
     }
     return true;
   }
@@ -272,9 +283,10 @@
     ['guide1','guide2','guide3','keys'].map(key=>`<p>${a.t(key)}</p>`).join('');
   Journal.open({
     dragging:()=>!!drag,
+    supplement:{id:'linked',levels:linkedLevels.map(l=>({...l,linked:true}))},
     levels:riverLevels,draw,bind,key,help,animate,
     initial:l=>l.start.slice(),valid:(l,s)=>Array.isArray(s)&&s.length===l.start.length&&s.every((v,i)=>Number.isInteger(v)&&(i===s.length-1?v>=0&&v<=+l.flip:v>=1&&v<=5)),
-    cost:(_,from,to)=>RiverRules.moves(from,to)===1?1:null,
+    cost:(l,from,to)=>(l.linked?RiverRules.linkedMoves:RiverRules.moves)(from,to)===1?1:null,
     solved:(l,s)=>check(l,s).ok,
     reset(){drag=null;lastArrow=null;failed=false;selected=0;keyboard=false},
     hint(a){

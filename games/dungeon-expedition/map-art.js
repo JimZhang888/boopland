@@ -210,7 +210,7 @@
         return;
       }
       if (!last) lastTime = performance.now();
-      path.push({from,to,start,end,walk,bump,direction,seen,actors,duration:walk?192:144});
+      path.push({from,to,start,end,walk,bump,direction,seen,actors,vault:action.type==='vault',duration:action.type==='vault'?268:walk?192:144});
     }
 
     function sample(state) {
@@ -225,7 +225,7 @@
           if (!reduced.matches && !document.hidden && delta<remaining) {
             progress += delta/duration;
             const t = smooth(Math.min(1,progress*1.19));
-            const lift = Math.sin(t*Math.PI);
+            const lift = Math.sin(t*Math.PI)*(step.vault?2.9:1);
             const hero = between(step.from.player,step.to.player,t);
             if (step.bump) {
               hero.x += .21*step.bump.dx*lift;
@@ -323,7 +323,7 @@
     const motion = createMotion();
     const grain = makeGrain(ctx);
 
-    function paint(current, overview, aim, walk=[]) {
+    function paint(current, overview, aim, walk=[], landings=[]) {
       const { width, height } = canvas.getBoundingClientRect();
       if (width < 1 || height < 1) return null;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -439,6 +439,17 @@
         ctx.beginPath();
         ctx.arc(px,py,cell*.73,0,2*Math.PI);
         ctx.stroke();
+      }
+      for (const option of landings) {
+        ctx.save();
+        ctx.translate(left(option.x+.5),top(option.y+.5));ctx.scale(cell,cell);
+        ctx.rotate(Math.atan2(option.dy,option.dx));
+        ctx.beginPath();ctx.arc(0,0,.41,0,Math.PI*2);
+        ctx.fillStyle=option.danger?'#9f3b27':'#1f675b';ctx.fill();
+        ctx.lineWidth=.045;ctx.strokeStyle='#f8eab8';ctx.stroke();
+        ctx.beginPath();ctx.moveTo(-.23,0);ctx.lineTo(.22,0);
+        ctx.moveTo(.035,-.18);ctx.lineTo(.22,0);ctx.lineTo(.035,.18);
+        ctx.lineWidth=.078;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();ctx.restore();
       }
       view.moving = !!step;
       return view;

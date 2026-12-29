@@ -1,4 +1,9 @@
 'use strict';
+{
+  const captions='每日蝶园|Daily butterfly garden|今日の蝶の庭|오늘의 나비 정원|Jardin du jour|Schmetterlingsgarten des Tages|Jardín diario de mariposas|Jardim de borboletas do dia|Vườn bướm hôm nay|Günün kelebek bahçesi|Taman kupu-kupu harian|每日蝶園|Сад бабочек дня|Giardino delle farfalle di oggi'.split('|');
+  const links='同色蝴蝶成对相连，染到一朵就能飞到对岸|Match a butterfly flower to reach its twin across the gap.|同じ色の蝶の花は対岸までつながるよ|같은 색 나비 꽃은 건너편까지 이어져요|Les fleurs à papillon de même couleur sont reliées.|Gleichfarbige Schmetterlingsblüten verbinden die Inseln.|Las flores con mariposa del mismo color unen las islas.|Flores da mesma cor com borboletas ligam as ilhas.|Hoa có bướm cùng màu nối hai đảo.|Aynı renkteki kelebekli çiçekler adaları bağlar.|Bunga kupu-kupu sewarna menghubungkan kedua pulau.|同色蝴蝶成對相連，染到一朵就能飛到對岸|Цветы одного цвета с бабочками соединяют острова.|I fiori dello stesso colore con una farfalla collegano le isole.'.split('|');
+  BooplandI18n.register('inkButterfly',Object.fromEntries(BooplandI18n.languages.map(({code},i)=>[code,{daily:captions[i],link:links[i]}])));
+}
 BooplandI18n.register('ink-bloom', {
   'zh-CN': {
     title:'染色花田', map:'花田图册', level:'第 {n} 关', moves:'步数', reset:'重来', undo:'撤销', hint:'提示', help:'怎么玩', close:'关闭', on:'开启声音', off:'关闭声音',

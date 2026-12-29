@@ -1,5 +1,7 @@
 BooplandI18n.register('five-pebbles', {
   "zh-CN": {
+    "sweepStart": "抛起白石，点或划过 {n} 颗彩石。",
+    "sweep": "从一颗彩石滑向另一颗可连抓，划过多余的也算失手。",
     "title": "抓石子儿",
     "modes": "玩法",
     "tour": "闯关",
@@ -62,6 +64,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "开始对战"
   },
   "en": {
+    "sweepStart": "Toss, then tap or swipe over {n} stones.",
+    "sweep": "Slide from stone to stone to scoop several. Skimming an extra one counts too.",
     "title": "Pebble Toss",
     "modes": "Modes",
     "tour": "Levels",
@@ -124,6 +128,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Start match"
   },
   "ja": {
+    "sweepStart": "投げてから{n}個をタップかスワイプ。",
+    "sweep": "石から石へなぞってまとめ取り。余分な石を通ると失敗。",
     "title": "石拾い",
     "modes": "遊び方を選ぶ",
     "tour": "チャレンジ",
@@ -186,6 +192,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "対戦スタート"
   },
   "ko": {
+    "sweepStart": "던진 뒤 {n}개를 누르거나 쓸어요.",
+    "sweep": "돌 사이를 쓸어 여러 개를 잡아요. 너무 많이 잡으면 실패해요.",
     "title": "공기놀이",
     "modes": "모드",
     "tour": "도전",
@@ -248,6 +256,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "대결 시작"
   },
   "fr": {
+    "sweepStart": "Lance, puis touche ou balaie {n} pierres.",
+    "sweep": "Glisse de pierre en pierre. Une de trop et c’est raté.",
     "title": "Les osselets",
     "modes": "Modes",
     "tour": "Niveaux",
@@ -310,6 +320,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Commencer"
   },
   "de": {
+    "sweepStart": "Wirf und tippe oder streiche über {n} Steine.",
+    "sweep": "Streiche von Stein zu Stein. Auch ein gestreifter Stein zählt.",
     "title": "Steinchenspiel",
     "modes": "Spielmodi",
     "tour": "Level",
@@ -372,6 +384,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Spiel starten"
   },
   "es": {
+    "sweepStart": "Lanza y toca o desliza sobre {n} piedras.",
+    "sweep": "Desliza de piedra en piedra. Si rozas una de más, fallas.",
     "title": "Piedritas",
     "modes": "Modos",
     "tour": "Niveles",
@@ -434,6 +448,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Empezar"
   },
   "pt-BR": {
+    "sweepStart": "Lance e toque ou deslize sobre {n} pedras.",
+    "sweep": "Deslize de pedra em pedra. Se pegar uma a mais, errou.",
     "title": "Cinco Marias",
     "modes": "Modos",
     "tour": "Fases",
@@ -496,6 +512,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Começar"
   },
   "vi": {
+    "sweepStart": "Tung lên rồi chạm hoặc vuốt qua {n} viên.",
+    "sweep": "Vuốt qua nhiều viên để nhặt. Lướt qua viên thừa cũng tính là trượt.",
     "title": "Chơi chuyền sỏi",
     "modes": "Chế độ",
     "tour": "Chọn màn",
@@ -558,6 +576,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Bắt đầu trận đấu"
   },
   "tr": {
+    "sweepStart": "At, sonra {n} taşa dokun ya da üzerlerinden kaydır.",
+    "sweep": "Taşların üzerinde kaydır. Bir fazlasına dokunursan kaçırırsın.",
     "title": "Beştaş",
     "modes": "Modlar",
     "tour": "Bölümler",
@@ -620,6 +640,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Maçı başlat"
   },
   "id": {
+    "sweepStart": "Lempar, lalu ketuk atau sapu {n} batu.",
+    "sweep": "Geser dari batu ke batu. Menyentuh satu batu ekstra juga gagal.",
     "title": "Tangkap Kerikil",
     "modes": "Mode",
     "tour": "Level",
@@ -682,6 +704,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Mulai pertandingan"
   },
   "zh-TW": {
+    "sweepStart": "拋起白石，點或劃過 {n} 顆彩石。",
+    "sweep": "從一顆彩石滑向另一顆可連抓，劃過多餘的也算失手。",
     "title": "抓石子兒",
     "modes": "玩法",
     "tour": "闖關",
@@ -744,6 +768,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "開始對戰"
   },
   "ru": {
+    "sweepStart": "Подбрось и коснись {n} камней или проведи по ним.",
+    "sweep": "Проведи от камня к камню. Если заденешь лишний, попытка сорвётся.",
     "title": "Пять камешков",
     "modes": "Режимы",
     "tour": "Уровни",
@@ -806,6 +832,8 @@ BooplandI18n.register('five-pebbles', {
     "begin": "Начало матча"
   },
   "it": {
+    "sweepStart": "Lancia e tocca o sfiora {n} sassi.",
+    "sweep": "Scorri da un sasso all’altro. Se ne sfiori uno di troppo, sbagli.",
     "title": "Gioco dei sassolini",
     "modes": "Modalità",
     "tour": "Livelli",

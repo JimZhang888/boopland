@@ -1,5 +1,8 @@
 (() => {
   const terms={
+    return:'回程挑战|Return trip|帰り道に挑戦|돌아오는 길|Trajet retour|Rückweg|Viaje de vuelta|Viagem de volta|Đường về|Dönüş yolu|Perjalanan pulang|回程挑戰|Обратный путь|Viaggio di ritorno',
+    outward:'去程|Outward trip|行き道|가는 길|Trajet aller|Hinweg|Viaje de ida|Viagem de ida|Đường đi|Gidiş yolu|Perjalanan pergi|去程|Путь туда|Viaggio di andata',
+    valve:'金色箭头处只能顺流走|Follow the gold arrows on one-way tubes.|金の矢印は一方通行|금빛 화살표는 일방통행이에요|Suivez le sens des flèches dorées.|Goldene Pfeile zeigen die einzige Richtung.|Sigue las flechas doradas de sentido único.|Siga o sentido das setas douradas.|Đi một chiều theo mũi tên vàng.|Altın okların tersine gidemezsin.|Ikuti arah panah emas di pipa satu arah.|金色箭頭處只能順流走|Золотые стрелки указывают единственный путь по трубе.|Segui le frecce dorate nei tubi a senso unico.',
     title:'液体猫咪|Liquid Kitty|液体ねこ|액체 고양이|Chat liquide|Flüssigkätzchen|Gatito líquido|Gatinho líquido|Mèo chất lỏng|Sıvı kedi|Kucing Cair|液體貓咪|Жидкий кот|Gatto liquido',
     help:'怎么玩|How to play|遊び方|게임 방법|Règles|Anleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|怎麼玩|Как играть|Come si gioca',
     pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa|Tạm dừng|Duraklat|Jeda|暫停|Пауза|Pausa',

@@ -208,6 +208,7 @@ window.SnakeArt = (() => {
   function pieces(c, game, cell) {
     const centers = game.snake.map(p => [(p.x + .5) * cell, (p.y + .5) * cell]);
     snake(c, centers, game.direction, cell * .77, game.status);
+    if (game.partner) apple(c, (game.partner.x + .5) * cell, (game.partner.y + .5) * cell, cell);
     if (game.food) apple(c, (game.food.x + .5) * cell, (game.food.y + .5) * cell, cell);
   }
 

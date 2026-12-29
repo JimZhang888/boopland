@@ -126,6 +126,25 @@ window.GatherView = function (board, meter) {
       c.restore();
     }
   }
+  function jadeRing(o,p,n,lit,small=false) {
+    const [x,y]=o,ink=lit?jade:n?'#874870':'#346b9a';
+    if(!small){
+      // Number and colour both identify the pair, even when puppets move.
+      line([o,p],ink+'80',1.6,[2,6]);
+      circle(o,E.ringRadius,ink+'18',parchment,6);
+      circle(o,E.ringRadius,null,ink,3.4);
+      arc(o,E.ringRadius-4,-2.7,-1.85,'#fffdef',2);
+      for(const sign of [-1,1])circle([x+sign*E.ringRadius,y],3.5,'#ffe8a5',ink,1.25);
+    }
+    text(String(n+1),[x,y+1],ink,small?13:17);
+  }
+  function guardMark(p,n,ok) {
+    const [x,y]=p,ink=ok?jade:n?'#874870':'#346b9a';
+    const edge=[[x-32,y-29],[x-21,y-33],[x-10,y-29],[x-11,y-14],[x-21,y-7],[x-31,y-14],[x-32,y-29]];
+    line(edge,parchment,5);c.fillStyle=ink;c.fill();line(edge,ink,1.4);
+    c.fillStyle=parchment;c.textAlign='center';c.textBaseline='middle';
+    c.font='bold 15px system-ui';c.fillText(String(n+1),x-21,y-20);
+  }
   function puppet(o,p,hits,KO,bump,now,shake) {
     const runner=o.length>3, armor=o[2]===2, r=armor?32:30;
     const ok=hits >= (o[2] || 1), x=p[0], y=p[1];
@@ -208,7 +227,7 @@ window.GatherView = function (board, meter) {
   function loupe(v,progress) {
     const {s,f}=v,hero=s.hero;
     const r=54;
-    const obstacles=f.posts.concat(s.level.lamps,s.swords.filter(p=>distance(p,hero)>35));
+    const obstacles=f.posts.concat(s.level.lamps,s.level.rings||[],s.swords.filter(p=>distance(p,hero)>35));
     let score=Infinity, center, choice;
     for(let i=0;i<36;i++) {
       const a=i*TAU/12-Math.PI/2, reach=i<12?122:i<24?175:218;
@@ -237,6 +256,12 @@ window.GatherView = function (board, meter) {
       if(near<80) {
         circle(p,E.gap,'#d8856333',near<46?vermilion:'#cb996e',1.5);
         circle(p,21,'#efbb74','#8d6248',1.7);
+      }
+    });
+    s.level.rings?.forEach((p,i)=>{
+      if(distance(p,hero)<72){
+        circle(p,E.ringRadius,'#fcf5d6',i?'#874870':'#346b9a',2.8);
+        jadeRing(p,f.posts[p[2]],i,f.hits[p[2]].length>0,true);
       }
     });
     s.level.lamps.forEach((p,i)=>{
@@ -339,6 +364,11 @@ window.GatherView = function (board, meter) {
       }
       c.restore();
     });
+    level.rings?.forEach((o,i)=>{
+      const row=f.hits[o[2]],lit=!crash&&row.some(h=>!nearEnd||h.through<=q);
+      jadeRing(o,f.posts[o[2]],i,lit);
+      if(flight&&lit)sparkle(o[0]+15,o[1]-14,6);
+    });
     level.lamps.forEach((o,i)=>{
       const warn=!crash && f.burns[i].length>0;
       const burnt=nearEnd && warn && f.burns[i].some(x=>x.t<=q);
@@ -347,6 +377,8 @@ window.GatherView = function (board, meter) {
     level.posts.forEach((o,i)=>{
       const hits=crash?0:nearEnd?f.hits[i].filter(x=>x.t<=q).length:f.hits[i].length;
       puppet(o,f.posts[i],hits,nearEnd && hits>=(o[2]||1),s.crash===i,now,v.shake[i]?time-v.shake[i]:0);
+      const shield=level.rings?.findIndex(r=>r[2]===i);
+      if(shield>=0&&(!nearEnd||!hits))guardMark(f.posts[i],shield,hits>0);
     });
     s.swords.forEach((p,i)=>{
       const from=distance(p,hero);

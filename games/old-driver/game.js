@@ -20,7 +20,7 @@
   const routeKey = (level,i) => level.id + (level.gates ? 'AB'[Math.max(0,i)] : '');
   const currentKey = () => routeKey(game.level,game.branch);
   let slow=false, lock=0, drag=0, guide=1, previewBranch=0, tab='classic';
-  let history=[], replay=false, recordChanged=false, sessionOnly=false, previousBest;
+  let history=[], replay=false, rehearsal=false, recordChanged=false, sessionOnly=false, previousBest;
   let lines=[], lastEvent='', lastSample=0;
   const validNumber = (n,max) => Number.isFinite(n) && n>=0 && n<=max;
   function readRecords(){
@@ -83,7 +83,8 @@
     if(!force && lastEvent===event && game.elapsed-lastSample<.08)return;
     lastEvent=event;lastSample=game.elapsed;
     history.push({...game.car,time:game.elapsed,hits:game.hits,shifts:game.shifts,branch:game.branch,delivered:game.delivered,
-      distance:game.distance,impact:game.contact?.impact});
+      distance:game.distance,impact:game.contact?.impact,contact:game.contact,
+      dwell:game.dwell,hold:game.hold,detent:game.detent,flash:game.flash,slow,lock,started:game.started});
   }
   function meter(car) {
     const {along,lateral,yaw}=E.offset(car,game.level.target);
@@ -127,6 +128,8 @@
   }
   function reviewFrame(){
     const p=history[+$('scrub').value];
+    $('rehearse').disabled=+$('scrub').value===history.length-1;
+    $('rehearse').title=t('rehearsal');
     $('readout').textContent=p.time.toFixed(2)+' s · '+(p.lastDirection<0?'R':'D')+' · '+Math.round(Math.abs(p.speed)*3.6/14)+' km/h';
     $('timer').textContent=formatTime(p.time);$('hits').textContent=p.hits+' / 5';
     $('driving-tip').textContent=metrics(p);
@@ -138,6 +141,28 @@
   }
   $('scrub').oninput=reviewFrame;
   $('review').onclick=showReplay;
+  // Re-enter a recorded manoeuvre with its actual momentum and deliveries.
+  // A rehearsal never replaces a personal best or unlocks a course.
+  $('rehearse').onclick=()=>{
+    const index=+$('scrub').value;
+    if(!replay||index>=history.length-1)return;
+    const point=history[index];
+    clearInput();
+    history.length=index+1;
+    replay=false;rehearsal=true;resetControls();
+    game.reset(game.index);
+    for(const key of Object.keys(game.car))game.car[key]=point[key];
+    for(const key of ['started','hits','shifts','distance','branch','delivered','dwell','hold','contact','detent','flash'])game[key]=point[key];
+    game.elapsed=lastSample=point.time;
+    slow=point.slow;lock=point.lock;
+    previousHits=point.hits;lastEvent='';lastStatus='playing';lastTip='';
+    trails=history.slice(-240);lastTrail=point;
+    if(guide===2&&!records[currentKey()]?.trace)guide=1;
+    game.start();lastTime=performance.now();
+    updateLabels();draw();toast('rehearsal',3);wake();
+    canvas.focus({preventScroll:true});
+    if(sound && audioContext)audioContext.resume().catch(()=>{});
+  };
   $('exit-replay').onclick=()=>{replay=false;resetControls();lastTip='';showDialog(game.status);draw();};
   function tone(frequency, duration, type = 'sine', delay = 0) {
     if (!sound || !audioContext || document.hidden) return;
@@ -165,10 +190,10 @@
   }
   function startLevel(index) {
     if (locked(index)) return;
-    clearInput();game.reset(index);game.start();dialog='';$('overlay').hidden=true;
+    rehearsal=false;clearInput();game.reset(index);game.start();dialog='';$('overlay').hidden=true;
     trails=[];lastTrail=null;previousHits=0;lastStatus='playing';lastTip='';toastTime=0;
-    history=[];sample(true);lastTime=performance.now();
     if(tab!==game.level.mode || index!==activeIndex)slow=game.level.mode!=='classic';
+    history=[];sample(true);lastTime=performance.now();
     tab=game.level.mode;activeIndex=index;
     previewBranch=0;lines=game.level.lines.map((_,i)=>E.routeLine(game.level,i));
     if(guide===2)guide=1;
@@ -206,7 +231,7 @@
     $('mode').textContent=t(game.level.mode);
     $('level-name').textContent=levelName(game.level);
     $('pocket-note').textContent=$('mission-note').textContent=t(game.level.id+'Hint');
-    $('par-note').textContent=t('par',{seconds:game.level.par});
+    $('par-note').textContent=rehearsal?t('rehearse'):t('par',{seconds:game.level.par});
     $('task').textContent=t(game.level.gates?'routeTask':game.level.target.reverse?'needReverse':'check1');
     const stars=Object.values(records).reduce((sum,record)=>sum+record.stars,0);
     $('total-stars').textContent=stars+' / '+starLimit+' ★';
@@ -234,7 +259,7 @@
   }
   function addHelp(content,full) {
     const lines=element('div','help-lines');
-    for(const key of full?['controls1','drag','controls2','controls3','controls4','preciseHelp','lineHelp','routeTask','reviewHelp']:['drag','controls3']){
+    for(const key of full?['controls1','drag','controls2','controls3','controls4','preciseHelp','lineHelp','routeTask','reviewHelp','rehearsal']:['drag','controls3']){
       lines.append(element('p','',t(key)));
     }
     content.append(lines);
@@ -292,7 +317,13 @@
         const item=element('div');item.append(element('strong','',value),element('span','',t(key)));grid.append(item);
       }
       content.append(grid);
-      if(win){
+      if(rehearsal){
+        art.textContent=win?'✓':'↺';
+        title.textContent=t(win?'winTitle':'failedTitle');
+        content.append(element('p','best-row',t('rehearsal')));
+        primary.textContent=t('again');primary.onclick=retry;
+        extra('allCourses',courses);
+      }else if(win){
         const delta=previousBest?game.result.score-previousBest.score:null;
         content.append(element('p','best-row',(recordChanged?'★ ':'')+personal(records[currentKey()])+
           (delta===null?'':'  ('+(delta>0?'+':'')+delta+')')));
@@ -810,7 +841,7 @@
     if (toastTime > 0) { toastTime -= dt; if (toastTime <= 0) $('toast').hidden = true; }
     if (game.status !== lastStatus) {
       lastStatus = game.status;
-      if (game.status === 'won') { saveResult(); updateLabels(); tone(523, 0.18); tone(659, 0.18, 'sine', 0.13); tone(784, 0.3, 'sine', 0.26); showDialog('won'); }
+      if (game.status === 'won') { if(!rehearsal)saveResult(); updateLabels(); tone(523, 0.18); tone(659, 0.18, 'sine', 0.13); tone(784, 0.3, 'sine', 0.26); showDialog('won'); }
       else if (game.status === 'failed') { tone(150, 0.25, 'triangle'); showDialog('failed'); }
     }
     if (Math.abs(game.car.speed) > 5 && (!lastTrail || Math.hypot(game.car.x - lastTrail.x, game.car.y - lastTrail.y) > 6)) {

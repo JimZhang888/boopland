@@ -7,8 +7,9 @@ Folio({
         !point(s.score) || !list(s.log, point) || s.log.length + s.a.length !== n ||
         s.a.length !== s.b.length || s.style !== style || !Number.isFinite(s.pot)) return false;
       if (!s.hot && s.a.length && (!s.b.includes(s.bid) || !cards(s.range))) return false;
-      if ((turn === 1 || turn === 2) && !s.a.includes(secret)) return false;
-      return index(turn, s.hot ? 4 : 1) && (sel == null || (turn === 2 ? s.b : s.a).includes(sel));
+      const lead = Rules.orangeFirst(s) ? s.b : s.a;
+      if ((turn === 1 || turn === 2) && !lead.includes(secret)) return false;
+      return index(turn, s.hot ? 4 : 1) && (sel == null || (Rules.orangeTurn(s, turn) ? s.b : s.a).includes(sel));
     }
     return session(data) && (!data.other || (session(data.other) && data.other.s.hot !== data.s.hot));
   },
@@ -46,9 +47,9 @@ Folio({
   const session = () => ({ s, turn, secret, sel, hot: s.hot });
   const played = () => !ended() && (s.log.length > 0 || !!turn || sel !== null);
   let n = l[0],
-    second = () => turn === 2,
+    orange = () => R.orangeTurn(s, turn),
     cover = () => turn === 1 || turn === 3,
-    hand = () => (second() ? s.b : s.a);
+    hand = () => (orange() ? s.b : s.a);
   let width = n > 5 ? 110 : 111,
     xy = (i) => [
       300 + ((i % 5) - (Math.min(5, n - Math.floor(i / 5) * 5) - 1) / 2) * width,
@@ -72,8 +73,8 @@ Folio({
       turn = 1;
       return;
     }
-    let a = s.hot ? secret : sel,
-      b = s.hot ? sel : s.bid;
+    const a = s.hot && !R.orangeFirst(s) ? secret : sel,
+      b = !s.hot ? s.bid : R.orangeFirst(s) ? secret : sel;
     s = R.reveal(s, a, b);
     secret = sel = null;
     burst(a > b ? 103 : a < b ? 495 : 300, 100);
@@ -152,7 +153,7 @@ Folio({
         }
         text(prev[0] === prev[1] ? '=' : prev[0] > prev[1] ? '>' : '<', 300, 546, 44, ink);
         text('+' + prev[2], 300, 414, 36, prev[0] === prev[1] ? green : color[+(prev[0] < prev[1])]);
-      } else pic('orange', 300, 477, 205);
+      } else pic(R.orangeFirst(s)?'blue':'orange', 300, 477, 205);
       return;
     }
     if (ended()) {
@@ -160,7 +161,7 @@ Folio({
       if (prev?.[0] === prev?.[1]) text(t('split'), 300, 552, 26, green, 548);
       return;
     }
-    let options = !s.hot && !s.style ? s.range : second() ? s.a : s.b;
+    let options = !s.hot && !s.style ? s.range : orange() ? s.a : s.b;
     text(
       (s.hot ? t('rival') : !s.style ? t('locked') : t('locked') + ' · ' + t('remaining')) +
         '   ' +
@@ -168,7 +169,7 @@ Folio({
       300,
       355,
       28,
-      second() ? color[0] : color[1],
+      orange() ? color[0] : color[1],
       543,
     );
     for (let i = 0; i < n; i++) {
@@ -176,7 +177,7 @@ Folio({
         h = n > 5 ? 110 : 170,
         yes = hand().includes(i + 1),
         on = sel === i + 1,
-        col = second() ? color[1] : color[0];
+        col = orange() ? color[1] : color[0];
       if (on) y -= 9;
       box(x - 50, y - h / 2 + 5, 100, h, '#d5c2a4', null, 18);
       box(
@@ -184,7 +185,7 @@ Folio({
         y - h / 2,
         100,
         h,
-        !yes ? '#ede6d7' : on ? '#ffdfa0' : second() ? '#fce1b5' : '#d6eaf0',
+        !yes ? '#ede6d7' : on ? '#ffdfa0' : orange() ? '#fce1b5' : '#d6eaf0',
         on ? rust : yes ? col : line,
         17,
         on ? 5 : 2,
@@ -218,7 +219,9 @@ Folio({
             ? 'blue'
             : s.score[0] === s.score[1] ? 'tie' : 'orange'
         : s.hot
-          ? ['pick', 'give', 'pick2', 'return'][turn]
+          ? !s.relay ? ['pick', 'give', 'pick2', 'return'][turn] :
+            R.orangeFirst(s) ? ['pick2','giveBlue','blueTurn','leadOrange'][turn]
+              : ['pick','give','pick2','leadBlue'][turn]
           : tied
             ? 'roll'
             : prev
@@ -243,7 +246,7 @@ Folio({
       ],
       !ended() &&
         (cover()
-          ? ['pass', () => (turn = turn === 1 ? 2 : 0), 'prime']
+          ? [turn===3 && s.relay ? 'continueBid' : 'pass', () => (turn = turn === 1 ? 2 : 0), 'prime']
           : ['bid', bid, 'prime', sel === null]),
     );
   }
@@ -254,7 +257,7 @@ Folio({
     keys: [['← → · 1–' + n, 'chooseKey'], ['Enter', 'bid', 'pass']],
     key(code, { confirm, digit }) {
       if (ended()) return;
-      if (cover()) return confirm && F.activate('pass');
+      if (cover()) return confirm && F.activate('pass','continueBid');
       const cards = hand();
       if (digit && digit <= n) sel = cards.includes(digit) ? digit : null;
       else if (code === 'ArrowLeft' || code === 'ArrowRight') {

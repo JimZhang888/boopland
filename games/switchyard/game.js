@@ -41,7 +41,7 @@ const unlocked=()=>scores.includes(0)?scores.indexOf(0):scores.length-1;
 const view=makeView($('field'),$('points'));
 let yard,mode,panel=null,previousFocus,now,finishTime,errorUntil,frame=0,last,pace=1,coasting,returnToPause;
 function refresh(){
-  $('number').textContent=String(yard.index+1).padStart(2,'0');
+  $('number').textContent=String(yard.index+1).padStart(2,'0')+(yard.variant?'·'+String.fromCharCode(64+yard.variant):'');
   const n=yard.good,total=yard.trains.length,par=yard.par;
   for(const [id,key,val,label] of [['good','arrive',n,total],['cost','taps',yard.taps,par]]){
     const el=$(id);
@@ -92,9 +92,9 @@ function resize(){
   document.querySelector('main').style.setProperty('--head',$('stage').offsetTop+'px');
   view.resize(yard);draw();
 }
-function loadShift(index,order){
+function loadShift(index,order,variant=0){
   cancelAnimationFrame(frame);
-  yard=buildYard(index,order);
+  yard=buildYard(index,order,variant);
   now=errorUntil=0;finishTime=Infinity;mode='ready';coasting=returnToPause=false;
   $('points').replaceChildren(...yard.junctions.map(node=>{
     const button=elem('button');
@@ -197,7 +197,12 @@ function show(name){
     btn.setAttribute('aria-label',t(key));btn.title=t(key);
     btn.onclick=action;actions.append(btn);
   };
-  const reset=()=>loadShift(yard.index,yard.order);
+  const reset=()=>loadShift(yard.index,yard.order,yard.variant);
+  const remixes=()=>{
+    if(!scores[yard.index])return;
+    add('mix',null,()=>loadShift(yard.index,mixedOrder(yard.index,yard.order),yard.variant));
+    add('reroute',null,()=>loadShift(yard.index,yard.order,yard.variant%(yard.stops.length*2)+1));
+  };
   const list=()=>show('shifts');
   const stat=()=>{
     const line=elem('div',null,'summary');
@@ -214,7 +219,7 @@ function show(name){
       if(!b.disabled)b.append(stars(score));
       b.onclick=()=>loadShift(i);grid.append(b);
     });
-    if(scores[yard.index])add('mix',null,()=>loadShift(yard.index,mixedOrder(yard.index,yard.order)));
+    remixes();
     body.append(elem('strong','★ '+scores.reduce((a,b)=>a+b,0)+' / '+scores.length*3),grid);
   }else if(name==='help'){
     const pic=elem('canvas');
@@ -244,7 +249,7 @@ function show(name){
     body.append(elem('p',note));
     add('shifts','grid',list,end&&n>0,true);
     add(n?'retry':'again','retry',reset,!n||end);
-    if(scores[yard.index])add('mix',null,()=>loadShift(yard.index,mixedOrder(yard.index,yard.order)));
+    remixes();
     if(n&&!end)add('next','next',()=>loadShift(yard.index+1),true);
   }
   $('heading').textContent=t(title);
@@ -253,7 +258,7 @@ function show(name){
 }
 $('levels').onclick=()=>show('shifts');
 $('help').onclick=()=>show('help');
-$('reset').onclick=()=>mode==='run'?show('pause'):loadShift(yard.index,yard.order);
+$('reset').onclick=()=>mode==='run'?show('pause'):loadShift(yard.index,yard.order,yard.variant);
 $('close').onclick=dismiss;
 $('go').onclick=depart;
 $('speed').onclick=()=>{

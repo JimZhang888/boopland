@@ -115,7 +115,8 @@
     const reserve=state.items.filter(i=>i.x===null);
     $('stash').innerHTML=reserve.map(i=>'<button class="stash-item '+(selected===i.uid?'active':'')+'" data-stash="'+i.uid+'" aria-label="'+esc(name(i.type)+' · '+footprintSize(i.type))+'">'+A.icon(i.type)+'</button>').join('')+'<span class="stash-empty" aria-hidden="true"></span>'.repeat(8-reserve.length);
     $('stash').setAttribute('aria-label',reserve.length?t('stash'):t('emptyStash'));
-    const p=E.profile(state.items,state.round);$('packStats').textContent=t('stats',{hp:p.hp,shield:p.shield,links:p.links.length});$('budget').textContent=t('budget',{s:fmt(p.regen),d:fmt(p.demand)});$('budget').classList.toggle('over',p.demand>p.regen);$('budget').title=t(p.demand>p.regen?'overload':'balanced');
+    const p=E.profile(state.items,state.round);$('packStats').textContent=t('stats',{hp:p.hp,shield:p.shield,links:p.links.length});$('budget').textContent=(p.reserve?'◆ ':'')+t('budget',{s:fmt(p.regen),d:fmt(p.demand)});$('budget').classList.toggle('over',p.demand>p.regen);$('budget').title=t('reserve')+' · '+t(p.demand>p.regen?'overload':'balanced');
+    $('budget').setAttribute('aria-label',t('reserve')+' · '+$('budget').textContent);
     const item=state.items.find(i=>i.uid===selected);if(!item)selected=null;
     $('selectedIcon').classList.toggle('idle',!item);
     $('selectedIcon').innerHTML=item?'<div class="selection-art">'+A.icon(item.type)+'<div class="selected-footprint">'+shapePreview(item.type,rotation)+'<span>'+esc(footprintSize(item.type))+'</span></div></div>':'<div class="trail-study"><img class="traveller" src="assets/traveller.webp" alt=""></div>'+A.icon('map');
@@ -170,9 +171,35 @@
       actions.push({text:t(o.locked?'unlock':'lock'),id:'lockButton',disabled:state.phase!=='shop',run:()=>{E.lock(state,i);mutateSave();render();showItem(type,{offer:i});}});
     }else actions.push({text:t('close'),primary:true,run:closeModal});
     openModal('item',name(type),body,actions,{type,options});
+    if(effective)showReserve(p);
   }
   function linksHtml(links){return '<ul class="result-links">'+(links.length?links.map(l=>'<li>'+esc(t('linkLine',{source:name(l.sourceType),target:name(l.targetType),effect:effectText(l.effect,l.amount)}))+'</li>').join(''):'<li>'+esc(t('noLinks'))+'</li>')+'</ul>';}
-  function showStats(){const p=E.profile(state.items,state.round);openModal('stats',t('backpack'),'<p>'+esc(t('stats',{hp:p.hp,shield:p.shield,links:p.links.length}))+'</p><p>'+esc(t('budget',{s:fmt(p.regen),d:fmt(p.demand)}))+'</p><p>'+esc(t(p.demand>p.regen?'overload':'balanced'))+'</p>'+linksHtml(p.links),[{text:t('close'),run:closeModal}]);}
+  function showReserve(p) {
+    if(state.phase!=='shop'||!p.weapons.length)return;
+    const host=document.createElement('section');
+    host.className='reserve-panel';
+    const summary=$('modalBody').querySelector('.result-links');
+    if(summary&&modalKind==='stats')summary.before(host);else $('modalBody').append(host);
+    function refresh(){
+      const plan=E.profile(state.items,state.round);
+      const normal=E.drill(plan,null),now=E.drill(plan);
+      host.innerHTML='<h3>'+esc(t('reserve'))+'</h3><p class="fine">'+esc(t('reserveInfo'))+'</p>'+
+        plan.weapons.map(w=>{
+          const item=state.items.find(i=>i.uid===w.uid),active=plan.reserve===w.uid;
+          return '<button data-reserve="'+w.uid+'" aria-pressed="'+active+'"><span>'+
+            (active?'◆ ':'◇ ')+esc(name(w.type))+' · '+(item.x+1)+','+(item.y+1)+
+            '</span><b>'+normal[w.uid]+' → '+now[w.uid]+'</b></button>';
+        }).join('');
+    }
+    host.addEventListener('click',ev=>{
+      const b=ev.target.closest('[data-reserve]');
+      if(!b||!E.setReserve(state,+b.dataset.reserve))return;
+      mutateSave();render();refresh();
+      host.querySelector('[data-reserve="'+b.dataset.reserve+'"]').focus({preventScroll:true});
+    });
+    refresh();
+  }
+  function showStats(){const p=E.profile(state.items,state.round);openModal('stats',t('backpack'),'<p>'+esc(t('stats',{hp:p.hp,shield:p.shield,links:p.links.length}))+'</p><p>'+esc(t('budget',{s:fmt(p.regen),d:fmt(p.demand)}))+'</p><p>'+esc(t(p.demand>p.regen?'overload':'balanced'))+'</p>'+linksHtml(p.links),[{text:t('close'),run:closeModal}]);showReserve(p);}
   function showRecipes(){
     const body='<p class="craft-hint">'+esc(t('craftHint'))+'</p>'+E.RECIPES.map((r,i)=>'<div class="recipe-entry"><div class="recipe-row"><div class="recipe-parts">'+r.map((type,j)=>'<div class="recipe-part">'+A.icon(type)+'<span>'+esc(name(type))+'</span></div>'+(j===0?'<span>+</span>':j===1?'<span>→</span>':'')).join('')+'</div><button data-craft="'+i+'" '+(!E.craftable(state,i)||state.phase!=='shop'?'disabled':'')+'>'+esc(t('craft'))+'</button></div><p class="fine">'+esc(itemDescription(r[2]))+'</p></div>').join('');
     openModal('recipes',t('recipes'),body,[{text:t('close'),run:closeModal}]);
@@ -241,6 +268,8 @@
   $('sell').onclick=()=>{if(!selected)return;const r=E.sell(state,selected);if(!r.ok)return notify(r.error,{},true);selected=null;mutateSave();notify('sold',{n:r.price});render();};
   $('refresh').onclick=()=>{const r=E.refresh(state);if(!r.ok)return notify(r.error,{},true);mutateSave();notify('refreshed');render();};
   $('fight').onclick=()=>{if(state.phase==='finished')return showFinal();if(state.phase==='report')return showResult();const r=E.runRound(state);if(!r.ok)return notify(r.error,{},true);selected=null;mutateSave();render();showBattle();};
+  $('budget').onclick=showStats;
+  $('budget').addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();showStats();}});
   $('details').onclick=()=>{const item=state.items.find(i=>i.uid===selected);if(item)showItem(item.type,{uid:item.uid});else showStats();};
   $('guideButton').onclick=()=>showGuide();$('restartButton').onclick=confirmRestart;$('recipes').onclick=showRecipes;$('scout').onclick=showEnemy;$('modalClose').onclick=closeModal;
   $('modal').addEventListener('cancel',e=>{if(modalKind==='battle'){e.preventDefault();showResult();}else{stopReplay();modalKind=null;}});

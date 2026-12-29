@@ -216,7 +216,7 @@
     stroke(c,'M-19 4L14 2','#45896766',1);
     c.restore();
   }
-  function draw(s,now){
+  function draw(s,now,dir=0){
     if(!W||!H)return;
     const rest=s.phase==='ready', spill=s.phase==='spill'||s.phase==='lost';
     const serve=s.phase==='serve', crowned=s.phase==='cherry'||s.phase==='win';
@@ -325,6 +325,17 @@
         stroke(c,'M-24 0Q0 7 24 0','#fffcdf',5.3);
         stroke(c,'M-24 0Q0 7 24 0','#468154',3);c.restore();
       }
+    }
+    if(s.phase==='fall' && s.k>=1) {
+      const drift=ConePhysics.forecast(s,dir);
+      const x=drift.x*unit, y=floor-2, r=Math.min(8,Math.max(4,w*.07));
+      const color=drift.fall?accent:drift.aligned?'#36705b':'#98602c';
+      c.save();
+      c.lineWidth=2.8;c.strokeStyle='#427962';
+      c.beginPath();c.moveTo(px-reach(s)*unit,y);c.lineTo(px+reach(s)*unit,y);c.stroke();
+      c.translate(x,y-r);c.scale(r/6,r/6);
+      stroke(c,'M-6 0L0 -7L6 0L0 7Z','#fffcef',1.7,color);
+      c.restore();
     }
     if(high&&!spill){
       c.save();c.translate(tx,topY-w*.53);c.scale(w/100,w/100);

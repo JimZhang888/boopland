@@ -267,6 +267,22 @@ const Rules = (() => {
     routes.sort((a, b) => swaps(order, a) - swaps(order, b));
     return { high, routes, min: swaps(order, routes[0]) };
   }
-  return { levels, shops, sale, swaps, best };
+  function swapped(order, [a, b]) {
+    const result = order.slice();
+    [result[a], result[b]] = [result[b], result[a]];
+    return result;
+  }
+  function project(level, order, moves) {
+    const layout = moves.reduce(swapped, order);
+    const { rows, total } = sale(level, layout);
+    const old = sale(level, order);
+    const changes = rows.map(({ cash, steps }, i) => ({
+      cash: cash - old.rows[i].cash,
+      // A shop may have moved and still have served exactly the same guests.
+      steps: steps.map(({ price, id }) => price - old.rows[i].steps[order.indexOf(id)].price),
+    }));
+    return { layout, rows, total, delta: total - old.total, changes };
+  }
+  return { levels, shops, sale, swaps, best, swapped, project };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

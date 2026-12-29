@@ -136,6 +136,16 @@ const painter = (() => {
         scale=1.02;
       }
       at(g,x,y,scale,rotate,g=>flower(g,k));
+      if(c.butterfly&&!mine) {
+        at(g,x,y,1,-.12,()=>{
+          oval(g,0,0,22,22,'#fffbea',ink,1.5);
+          for(const s of [-1,1]){
+            oval(g,s*8,-5,6,10,'#97b9c8',ink,1.8,s*.64);
+            oval(g,s*6,6,5,7,'#e6a360',ink,1.6,-s*.5);
+          }
+          oval(g,0,0,2.3,10,ink);
+        });
+      }
       if(c.mark) {
         oval(g,x,y,17,17,'#fffbea',ink,1.5);
         star(g,x,y,15.5);

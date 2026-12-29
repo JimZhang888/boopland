@@ -360,5 +360,9 @@ if (globalThis.BooplandFeed) {
     };
   }
 }
+const atelierNames='修补练习|Practice|修復練習|수선 연습|Exercice|Übung|Práctica|Treino|Luyện tập|Alıştırma|Latihan|修補練習|Практика|Prova'.split('|');
+const atelierEntry='免清洗 · 练习拼合、补色、压印|Skip cleaning · Fit, paint and stamp|洗浄なしで接合・彩色・刻印を練習|세척 없이 조립·채색·각인 연습|Sans lavage · Assembler, peindre et graver|Ohne Waschen · Fügen, färben und prägen|Sin lavar · Encaja, pinta y estampa|Sem lavar · Encaixe, pinte e carimbe|Bỏ qua vệ sinh · Ghép, tô và dập dấu|Yıkamadan birleştir, boya ve damgala|Tanpa mencuci · Rangkai, cat dan cap|免清洗 · 練習拼合、補色、壓印|Без мойки · Сборка, окраска и тиснение|Senza lavare · Assembla, dipingi e imprimi'.split('|');
+const mistakes='失误 {n}|Mistakes {n}|ミス {n}|실수 {n}|Erreurs {n}|Fehler {n}|Errores {n}|Erros {n}|Lỗi {n}|Hata {n}|Kesalahan {n}|失誤 {n}|Ошибки {n}|Errori {n}'.split('|');
+Object.values(dictionaries).forEach((d,i)=>Object.assign(d,{atelier:atelierNames[i],atelierEntry:atelierEntry[i],mistakes:mistakes[i]}));
 if(typeof module!=='undefined')module.exports=dictionaries;else{root.RenewalTexts=dictionaries;root.BooplandI18n.register('renewal',dictionaries);}
 })(typeof window==='undefined'?globalThis:window);

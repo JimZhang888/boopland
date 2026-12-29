@@ -30,6 +30,8 @@ help|修理手册|Repair guide|修理の手引き|수리 안내서|Guide de rép
 close|关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar|Đóng|Kapat|Tutup|關閉|Закрыть|Chiudi
 mute|关闭音效|Mute|消音|소리 끄기|Couper le son|Ton aus|Silenciar|Silenciar|Tắt âm|Sesi kapat|Matikan suara|關閉音效|Выключить звук|Disattiva audio
 listen|开启音效|Enable sound|効果音をオン|소리 켜기|Activer le son|Ton an|Activar sonido|Ativar som|Bật âm|Sesi aç|Aktifkan suara|開啟音效|Включить звук|Attiva audio
+remix|换组故障|New faults|別の故障|새로운 고장|Autres pannes|Neue Defekte|Nuevas averías|Novos defeitos|Đổi lỗi hỏng|Yeni arızalar|Kerusakan baru|換組故障|Новые поломки|Nuovi guasti
+original|原始工单|Original job|初めの依頼|원래 작업|Commande initiale|Originalauftrag|Pedido original|Serviço original|Đơn ban đầu|İlk sipariş|Tugas awal|原始工單|Исходный заказ|Lavoro originale
 reset|重新维修|Start over|やり直す|다시 수리|Recommencer|Neu anfangen|Reiniciar|Recomeçar|Sửa lại|Baştan onar|Ulangi servis|重新維修|Починить заново|Ripara da capo
 confirm|重做这一件？图鉴里的最佳记录会保留。|Restart this repair? Your best record will stay in the journal.|この修理をやり直しますか？最高記録は残ります。|이 수리를 다시 할까요? 최고 기록은 남아요.|Recommencer cette réparation ? Le meilleur résultat sera conservé.|Diese Reparatur neu beginnen? Dein bester Eintrag bleibt erhalten.|¿Reiniciar esta reparación? Conservarás tu mejor marca.|Recomeçar este reparo? Seu melhor resultado será mantido.|Sửa lại món này? Thành tích tốt nhất trong sổ sẽ được giữ lại.|Bu onarıma yeniden başlamak ister misin? Günlükteki en iyi sonuç korunur.|Ulangi servis ini? Rekor terbaik di buku servis tetap tersimpan.|重做這一件？圖鑑裡的最佳記錄會保留。|Начать ремонт заново? Лучший результат сохранится в журнале.|Vuoi ripetere questa riparazione? Il miglior risultato resterà nel diario.
 cancel|取消|Cancel|キャンセル|취소|Annuler|Abbrechen|Cancelar|Cancelar|Hủy|İptal|Batal|取消|Отмена|Annulla

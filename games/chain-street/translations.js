@@ -1,4 +1,9 @@
 Folio.register({
+  plan: ["试排","Plan","試算","가배치","Essai","Plan","Plan","Plano","Thử","Dene","Coba","試排","Проба","Prova"],
+  cancel: ["放弃","Discard","破棄","취소","Jeter","Zurück","Dejar","Sair","Bỏ","Vazgeç","Batal","放棄","Отказ","Scarta"],
+  adopt: ["采用","Apply","反映","적용","Valider","Anwenden","Aplicar","Aplicar","Áp dụng","Uygula","Pakai","採用","Принять","Applica"],
+  tryTwo: ["先试换一到两次，采用才计步。","Try up to two swaps. Only applied swaps count.","2回まで試し、反映すると手数に入る。","두 번까지 시험해요. 적용해야 횟수에 들어가요.","Essaie 2 échanges. Seuls ceux validés comptent.","Teste bis zu 2 Tausche. Erst Anwenden zählt.","Prueba 2 cambios. Solo cuentan al aplicar.","Teste até 2 trocas. Só contam ao aplicar.","Thử 2 lần đổi, chỉ tính khi áp dụng.","En fazla 2 takas dene. Uygulananlar sayılır.","Coba 2 tukar. Hanya yang dipakai dihitung.","先試換一到兩次，採用才計步。","Пробуй до 2 обменов. Считаются принятые.","Prova fino a 2 scambi. Contano solo se li applichi."],
+  compare: ["合计 {delta}。绿格新增成交，红格损失原订单。","Net {delta}. Green gains a sale, red loses one.","合計 {delta}。緑は新規、赤は失った売上。","합계 {delta}. 초록은 새 매출, 빨강은 놓친 매출.","Bilan {delta}. Vert, ventes gagnées. Rouge, perdues.","Bilanz {delta}. Grün zeigt neue, Rot verlorene Käufe.","Neto {delta}. Verde suma ventas, rojo las pierde.","Saldo {delta}. Verde ganha vendas, vermelho perde.","Tổng {delta}. Xanh thêm đơn, đỏ mất đơn.","Net {delta}. Yeşil yeni satış, kırmızı kayıp.","Total {delta}. Hijau laku, merah kehilangan pembeli.","合計 {delta}。綠格新增成交，紅格損失原訂單。","Итог {delta}. Зелёный — новые продажи, красный — потери.","Totale {delta}. Verde per nuove vendite, rosso per quelle perse."],
   walk: ['跟客人走', 'Follow', '追う', '따라가기', 'Suivre', 'Folgen', 'Seguir', 'Seguir', "Theo khách", "Müşteriyi izle", "Ikuti pembeli", "跟客人走", "За покупателем", "Segui il cliente"],
   lowest: ['最少换店', 'Min. swaps', '最少交換', '최소 교환', 'Minimum', 'Minimum', 'Mínimo', 'Mínimo', "Ít lần đổi nhất", "En az takas", "Tukar min.", "最少換店", "Мин. обменов", "Scambi min."],
   delta: [

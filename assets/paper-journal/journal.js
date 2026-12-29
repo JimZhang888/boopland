@@ -41,6 +41,7 @@ const Journal=(()=>{
     label(el,title);el.innerHTML=icon(pic)+(text?`<span>${text}</span>`:'');el.rendered=token;
   };
   const common={
+   standard:"原册|Original|通常編|기본편|Classique|Original|Original|Original|Bản gốc|Klasik|Asli|原冊|Обычная|Originale",
    mute:'关闭音效|Mute|音を消す|소리 끄기|Couper le son|Ton aus|Silenciar|Silenciar|Tắt âm|Sesi kapat|Matikan suara|關閉音效|Без звука|Disattiva audio',sound:'开启音效|Enable sound|音を出す|소리 켜기|Activer le son|Ton an|Activar sonido|Ativar som|Bật âm|Sesi aç|Nyalakan suara|開啟音效|Включить звук|Attiva audio',
    help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielanleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır?|Cara bermain|怎麼玩|Как играть|Come si gioca',
    recover:'找回重来前的进度|Restore previous attempt|やり直す前に戻す|다시 시작 전으로 복원|Restaurer la partie|Vorigen Versuch laden|Recuperar intento|Restaurar tentativa|Khôi phục lượt trước|Önceki denemeye dön|Pulihkan percobaan tadi|還原重玩前的進度|Вернуть прошлую попытку|Ripristina il tentativo',
@@ -85,8 +86,13 @@ const Journal=(()=>{
     return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
   }
   function open(game){
-    const key='boopland:'+document.documentElement.dataset.i18nScope+':v1';
     const feed=window.BooplandFeed;
+    // Both books keep their own stars, undo stack and daily page. Random
+    // entries always start in the original book with the feed's own storage.
+    const extra=!feed&&game.supplement, cache=new Map();
+    let second=!!extra&&location.hash==='#'+extra.id;
+    const slot=()=>'boopland:'+document.documentElement.dataset.i18nScope+(second?':'+extra.id:'')+':v1';
+    let key=slot(),levels=second?extra.levels:game.levels;
     const count=48,dayNumber=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
     let store,ctx,seen,d=new Date(),stamp=dayNumber(d);
     try{store=feed?.storage??window.BooplandStorage??localStorage}catch{}
@@ -148,7 +154,7 @@ const Journal=(()=>{
         if(!Number.isInteger(v.i)||v.i<0||v.i>=count)v.i=0;
         const pages={};
         for(let i=0;i<count;i++){
-          const p=restorePage(game.levels[i],v.pages?.[i]);
+          const p=restorePage(levels[i],v.pages?.[i]);
           if(p)pages[i]=p;
         }
         v.pages=pages;
@@ -158,12 +164,13 @@ const Journal=(()=>{
         if(!Number.isSafeInteger(v.stamp)||v.stamp<0||v.stamp>1e8){
           v.stamp=stamp;v.day=null;v.today=false;
         }
-        v.day=restorePage(game.levels[count+(v.stamp*37)%(game.levels.length-count)],v.day)||null;
+        v.day=restorePage(levels[count+(v.stamp*37)%(levels.length-count)],v.day)||null;
         seen=raw;
         return v;
       }catch{}
     }
-    const data=read()||{i:feed?.pick(count)??0,best:Array(count).fill(0),pages:{},audio:true};
+    const blank=()=>({i:feed?.pick(count)??0,best:Array(count).fill(0),pages:{},audio:true});
+    let data=read()||blank();
     if(data.stamp!==stamp){data.stamp=stamp;data.day=null;data.today=false}
     // The open page is a live drawing. Keep it in a.p until the player edits or
     // changes pages, even when another window has saved a newer copy.
@@ -251,7 +258,7 @@ const Journal=(()=>{
       button('sound',data.audio?'sound':'mute',t(data.audio?'mute':'sound'));
       button('help','help',t('help'));button('close','close',t('close'));
       const chapter=data.today?t('daily'):t('c'+Math.floor(data.i/12));
-      $('chapter').textContent=chapter;
+      $('chapter').textContent=second&&!data.today?t('edition')+' · '+(1+Math.floor(data.i/12)):chapter;
       button('daily','daily',t(data.today?'returnPage':'daily'),t(data.today?'returnPage':'daily'));
       $('daily').setAttribute('aria-pressed',String(!!data.today));
       button('sheets','sheets',t('sheets'),data.today?`${d.getMonth()+1} / ${d.getDate()}`:t('count',{n:data.i+1}));
@@ -286,8 +293,8 @@ const Journal=(()=>{
         d=new Date();stamp=dayNumber(d);
         if(data.stamp!==stamp){data.stamp=stamp;data.day=null}
       }
-      const daily=count+(stamp*37)%(game.levels.length-count);
-      data.i=index;data.today=today;a.i=today?daily:index;a.level=game.levels[a.i];
+      const daily=count+(stamp*37)%(levels.length-count);
+      data.i=index;data.today=today;a.i=today?daily:index;a.level=levels[a.i];
       let p=recover||(restart?a.p:today?data.day:data.pages[index]);
       if(restart||!p){
         const old=p;
@@ -319,8 +326,14 @@ const Journal=(()=>{
       sync();
       const selected=modal.open?document.activeElement?.dataset.level:null,scroll=modal.scrollTop;
       modal.dataset.view=view;$('d-title').textContent=t(view);
+      if(extra){
+        const choice=$('edition');
+        choice.textContent=t(second?'standard':'edition');
+        choice.title=t('editionTip');
+        if(second&&view==='sheets')$('d-title').textContent=t('edition');
+      }
       const feedNote=feed||storageFailed?`<p class="small">${feed?.saveNote||t('offline')}</p>`:'';
-      $('content').innerHTML=view==='help'?game.help(a)+`<p class="small">${t('stars')}</p>`+feedNote:
+      $('content').innerHTML=view==='help'?game.help(a)+(extra?`<p><b>${t('edition')}</b> · ${t('editionTip')}</p>`:'')+`<p class="small">${t('stars')}</p>`+feedNote:
         `<div class="index"><b>${icon('done')} ${data.best.filter(Boolean).length} / ${count}</b><b>${icon('star',true)} ${data.best.reduce((n,v)=>n+(v||0),0)} / ${count*3}</b></div>`+
         Ink.many(4,c=>`<h3>${t('c'+c)}</h3><div class="album">${Ink.many(12,k=>{
           const i=c*12+k,n=data.best[i]||0;
@@ -339,6 +352,26 @@ const Journal=(()=>{
       if(game.dragging()&&e.target.closest('button:not(#sound)')){e.preventDefault();e.stopPropagation()}
     },true);
     $('content').onclick=e=>{const el=e.target.closest('[data-level]');if(el){modal.close();load(+el.dataset.level)}};
+    if(extra){
+      const choice=document.createElement('button');
+      choice.id='edition';$('close').before(choice);
+      choice.onclick=()=>{
+        if(a.busy||game.dragging())return;
+        modal.close();
+        // Switching is also reversible when the browser blocks storage.
+        const {audio}=data;
+        cache.set(key,data);
+        second=!second;key=slot();levels=second?extra.levels:game.levels;
+        const url=new URL(location.href);url.hash=second?extra.id:'';
+        try{window.history.replaceState(window.history.state,'',url)}catch{}
+        seen=undefined;
+        data=(storageFailed&&cache.get(key))||read()||cache.get(key)||blank();
+        data.audio=audio;
+        cursor={i:data.i,today:data.today};
+        load(data.i,data.today);
+        a.board.focus({preventScroll:true});
+      };
+    }
     $('close').onclick=()=>modal.close();
     $('sheets').onclick=()=>dialog('sheets');$('help').onclick=()=>dialog('help');
     $('sound').onclick=()=>{data.audio=!data.audio;save(true);a.fx();button('sound',data.audio?'sound':'mute',t(data.audio?'mute':'sound'))};

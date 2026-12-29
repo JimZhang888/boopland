@@ -46,6 +46,8 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("eraserMix", {
     "sound": "Cerca i segni sonori"
   }
 });
+const extraHints='算式里有一笔多余的线|One stroke too many in the equation.|式のどこかに線が一本多いよ|식에 선 하나가 더 있어요|Un trait de trop dans le calcul.|Ein Strich zu viel in der Rechnung.|Sobra una línea en la operación.|Há um traço a mais na conta.|Phép tính thừa một nét.|İşlemde bir çizgi fazla.|Ada satu garis berlebih dalam hitungan.|算式裡有一筆多餘的線|В примере одна лишняя черта.|Un tratto di troppo nel calcolo.'.split('|');
+BooplandI18n.register('eraserSums',Object.fromEntries(BooplandI18n.languages.map(({code},i)=>[code,{extra:extraHints[i]}])));
 const $=id=>document.getElementById(id), art=window.Sketch, lang=window.BooplandI18n;
 const drawing=$('drawing'), effect=$('effect'), base=document.createElement('canvas'), panel=$('panel');
 drawing.before(base);base.setAttribute('aria-hidden','true');
@@ -75,7 +77,8 @@ const num=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max?x:0;
 function T(key,args={}){
  if(v>=6&&n===2&&key==='q2')return lang.t(v%2?'eraserMix.white':'eraserMix.red');
  if(v>=6&&n===3&&['q3','h3'].includes(key))return lang.t(key==='q3'?'eraserMix.ring':'eraserMix.sound');
- return lang.t(key,{hour:v%2?9:3,...args});
+ if(v>=12&&n===11&&key==='h11')return lang.t('eraserSums.extra');
+ return lang.t(key,{hour:art.clockFace(v)[0],...args});
 }
 const icon='<svg aria-hidden="true"><use href="#award"/></svg>';
 const budget=4400;
@@ -87,7 +90,7 @@ function load(){
   if(!file||typeof file!=='object')return;
   best=best.map((_,i)=>num(file.best?.[i],2));
   visits=visits.map((_,i)=>num(file.visits?.[i],99999));
-  n=num(file.n,23);v=num(file.v,11);hint=num(file.hint,2);used=!!file.used||!!hint;
+  n=num(file.n,23);v=num(file.v,11+(art.variations[n]||0));hint=num(file.hint,2);used=!!file.used||!!hint;
   const paths=file.paths;
   if(Array.isArray(paths)&&paths.length<=240&&paths.reduce((amount,p)=>amount+(p?.length||0),0)<48000&&paths.every(p=>Array.isArray(p)&&p.length>=2&&p.length<=12000&&!(p.length%2)&&p.every((z,i)=>Number.isInteger(z)&&z>=0&&z<=(i%2?H:W))))saved=paths
  }catch(error){if(!(error instanceof SyntaxError))storage=false}
@@ -163,7 +166,9 @@ function prepare(){
  if(n===19){
   // Remove 1 of the pair and 2 of the triple.
   ways=[];
-  const a=v%2?[3,4]:[0,1],b=v%2?[0,1,2]:[2,3,4];
+  const counts=art.toppings(v);
+  const tripleFirst=counts.indexOf(3)<counts.indexOf(2);
+  const a=tripleFirst?[3,4]:[0,1],b=tripleFirst?[0,1,2]:[2,3,4];
   for(const i of a)for(const j of b)ways.push([i,...b.filter(k=>k!==j)])
  }
  if(n===22)ways=[[0],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]
@@ -228,6 +233,12 @@ function replay(){
  judge()
 }
 function remix(index){
+ if(visits[index]&&art.variations[index]){
+  const versions=Array.from({length:art.variations[index]},(_,i)=>12+i)
+   .filter(id=>index!==n||id!==v);
+  if(index===15)return v<12||v===12?13:12;
+  return versions[Math.floor(Math.random()*versions.length)]
+ }
  if(!visits[index]||![2,3,20].includes(index))return visits[index]%6;
  // Use new IDs so a saved stroke always replays against its original mask.
  const options=Array.from({length:6},(_,i)=>6+i).filter(id=>index!==n||
@@ -350,6 +361,7 @@ function advice(now,level){
  if(level===1){
   
   let clue=[ [119,102,61,64],[307,135,206,90],[299,237,230,41],[207,131,171,103],[302,219,143,51],[299,253,235,66],[405,234,132,122],[300,274,167,56],[300,183,211,62],[431,194,118,87],[300,371,180,58],[124,200,77,111],[300,238,117,92],[301,212,187,107],[414,279,68,97],[299,214,231,108],[292,216,140,141],[217,211,136,75],[299,266,132,118],[287,221,167,164],[130+(2-v%2*2)*170,111,72,70],[299,228,245,104],[296,77,132,68],[230,315,102,29] ][n];
+  if(n===11&&v>=12)clue=[[124,295,474][art.equation(v).i],204,61,88];
   if(clue){
    fx.beginPath();fx.ellipse(...clue,-.04,0,Math.PI*2);fx.strokeStyle='#fffbed';fx.lineWidth=6;fx.stroke();fx.strokeStyle='#447061';fx.lineWidth=3;fx.stroke()
   }

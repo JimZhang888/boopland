@@ -25,7 +25,7 @@
   const actions=(...buttons)=>'<div class="choices">'+buttons.join('')+'</div>';
   const symbol={L:'leaf-bean',S:'star-bean',X:'stone'};
   function picture(card, mood='') {
-    return '<div class="twins '+mood+'" aria-hidden="true">'+[...card].map((item,i)=>
+    return '<div class="twins '+mood+(card.length>2?' roll':'')+'" aria-hidden="true">'+[...card].map((item,i)=>
       '<svg viewBox="0 0 160 160"><use href="#pocket"/>'+
       (symbol[item]?'<use class="bud" href="#'+symbol[item]+'"/>':mood==='waiting'?'<text x="80" y="91">?</text>':'')+
       '</svg>').join('')+'</div>';
@@ -41,7 +41,7 @@
     const rec=record(),i=profile.index;
     return '<section class="catalog paper-panel"><div class="sheets">'+levels.map((_,j)=>
       '<button data-act="pick'+j+'" aria-pressed="'+(i===j)+'"><span>0'+(j+1)+'</span><b>'+t('level'+j)+'</b>'+stars(profile.records[j].stars)+'</button>'
-    ).join('')+'</div><div class="preview">'+picture(['LS','LX','LS','SL'][i],'sample')+
+    ).join('')+'</div><div class="preview">'+picture(['LS','LX','LS','SL','L__S','XSXXLX'][i],'sample')+
       '<h2>'+levelName()+'</h2><p>'+t('tip'+i)+'</p>'+goals(rec.stars)+
       '<div class="ledger">'+t('record')+' '+(rec.best||'—')+(temporary?' · '+t('unsaved'):'')+'</div>'+
       actions(btn('study',t('study')),btn('test',t('test'),'primary'))+'</div>'+
@@ -63,7 +63,7 @@
   }
   function drawTrial() {
     const s=session, last=s.log.at(-1);
-    const key=[s.phase,s.first?.bit,s.log.length,held.size>0,hint].join('/');
+    const key=[s.phase,s.frame,s.first?.bit,s.log.length,held.size>0,hint].join('/');
     if (painted===key) return;
     painted=key;
     const waiting=s.phase==='wait', done=s.phase==='done';
@@ -76,16 +76,17 @@
     $('bean-count').innerHTML='<b>'+ (s.learn?t('study'):levelName()) +'</b><b>'+
       Math.min(s.total,s.log.length+Number(!done))+'/'+s.total+'</b><span>✓ '+stats.hits+
       (s.learn?'':' · '+t('beat.combo')+' '+stats.streak)+'</span>';
-    $('scene').innerHTML=picture(waiting?'__':s.card,waiting?'waiting':done?(last.reason==='ok'?'happy':'sad'):'shown');
+    $('scene').innerHTML=picture(s.visible,waiting?(s.frames>1?'memory':'waiting'):done?(last.reason==='ok'?'happy':'sad'):'shown');
     const signal=$('signal');
     signal.className=done?last.reason==='ok'?'yes':'no':'';
-    signal.textContent=waiting?t('ready'):done?
+    signal.textContent=waiting?(s.frames>1?'◷ '+(s.frame+1)+'/'+s.frames+' · '+t('remember'):t('ready')):done?
       (last.reason==='ok'?'✓ ':'× ')+t(last.reason)+' · '+(last.reason==='ok'&&s.target?ms(last.ms):t('answer')+' '+label(s.target)):
-      s.first?t('pair'):t('go');
+      s.first?t('pair'):(s.frames>1?s.frames+'/'+s.frames+' · ':'')+t('go');
     const coach=$('coach');
     if (s.learn) {
       const helper=hint?'<span>'+t('answer')+' · '+label(s.target)+'</span>':btn('hint',t('hint'));
-      const canPass=profile.index===1 || profile.index===3;
+      if(waiting){ coach.innerHTML=btn('flip',t('flip'),'primary');return; }
+      const canPass=profile.index===1 || profile.index>=3;
       coach.innerHTML=(done ? btn('next',s.log.length===s.total?t('result'):t('next'),'primary'):
         helper+(canPass?btn('pass',label(0)):''));
     } else {
@@ -100,7 +101,8 @@
       session.tick(now,held.size>0);
       if (session.phase==='finish') return finish();
       drawTrial();
-      const progress=session.phase==='show' ? Math.max(0,(session.until-now)/level().limit) : 0;
+      const progress=session.phase==='show' ? Math.max(0,(session.until-now)/level().limit) :
+        session.phase==='wait'&&session.frames>1?(session.until-now)/(session.until-session.started):0;
       $('sand').style.transform='scaleX('+progress+')';
       schedule();
     });
@@ -108,7 +110,7 @@
   function start(kind, cards=[]) {
     mode=kind;
     focusCards=cards;
-    hint=!cards.length;
+    hint=!cards.length&&profile.index<4;
     session=new Session(profile.index,profile.tolerance,kind==='study',cards);
     origin=performance.now();
     pausedAt=null;
@@ -137,12 +139,12 @@
       '</div><p class="error-list">'+(errorText||'✓ '+t('perfect'))+'</p>'+
       actions(btn('review',t('review')),errorText?btn('train',t('train')):'')+
       actions(back(),btn('retry',t('retry'),'primary'),
-        (practice?btn('test',t('test')):s.stars&&profile.index<3?btn('advance',t('advance')):''))+
+        (practice?btn('test',t('test')):s.stars&&profile.index<levels.length-1?btn('advance',t('advance')):''))+
       '</div></section>';
   }
   function review() {
     const entry=log[cursor], success=entry.reason==='ok';
-    const advice={early:'fixEarly',split:'fixPair',stone:'fixStone',late:'fixLate'};
+    const advice={early:entry.card.length>2?'remember':'fixEarly',split:'fixPair',stone:'fixStone',late:'fixLate'};
     const list=log.map((item,i)=>errorsOnly&&item.reason==='ok'?'':'<button data-act="card'+i+
       '" class="'+(item.reason==='ok'?'yes':'no')+'" aria-pressed="'+(cursor===i)+'">'+
       (i+1)+(item.reason==='ok'?'✓':'×')+'</button>').join('');
@@ -226,9 +228,12 @@
       case 'train': start('study',log.filter(e=>e.reason!=='ok').map(e=>e.card)); break;
       case 'next':
         if(held.size) return;
-        hint=!focusCards.length;
+        hint=!focusCards.length&&profile.index<4;
         session.next(time());
         if(session.phase==='finish') finish(); else drawTrial();
+        break;
+      case 'flip':
+        if(!held.size){session.flip(time());drawTrial();}
         break;
       case 'pass': session.press(0,time()); drawTrial(); break;
       case 'hint': hint=true; drawTrial(); break;

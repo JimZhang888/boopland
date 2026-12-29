@@ -3,6 +3,9 @@
   'use strict';
   const messages = {
     'zh-CN': {
+      findCapture: "试吃刚走的子，让对方无法原位回吃",
+      noReply: "无法原位回吃",
+      retryCapture: "换一步试试",
       riskGuide: "红色虚线框表示走到这里后，对方下一步可以吃掉这枚棋子。",
       risk: "此处可能被吃",
       title:'纸上象棋',history:'棋谱',board:'象棋棋盘，红方在下',river:'楚 河     汉 界',
@@ -23,6 +26,9 @@
       square:'{coord}，{piece}',empty:'空位',legalTarget:'合法落点',red:'红方',black:'黑方',pieceK:'将帅',pieceA:'士仕',pieceE:'象相',pieceH:'马',pieceR:'车',pieceC:'炮',pieceP:'兵卒'
     },
     en: {
+      findCapture: "Take the last piece moved without allowing recapture",
+      noReply: "No immediate recapture",
+      retryCapture: "Try another move",
       riskGuide: "A red dashed outline means your piece can be captured on the next move.",
       risk: "Can be captured here",
       title:'Paper Xiangqi',history:'Moves',board:'Xiangqi board, Red at the bottom',river:'R I V E R',
@@ -43,6 +49,9 @@
       square:'{coord}, {piece}',empty:'empty',legalTarget:'legal destination',red:'Red',black:'Black',pieceK:'general',pieceA:'advisor',pieceE:'elephant',pieceH:'horse',pieceR:'rook',pieceC:'cannon',pieceP:'pawn'
     },
     ja: {
+      findCapture: "直前の駒を取り、取り返されない手を探そう",
+      noReply: "取り返せない",
+      retryCapture: "別の手を試そう",
       riskGuide: "赤い破線のマスに動くと、次の手で相手に取られる可能性があります。",
       risk: "ここで取られる可能性あり",
       title:'紙のシャンチー',history:'棋譜',board:'シャンチー盤、下側が赤',river:'河 界',
@@ -63,6 +72,9 @@
       square:'{coord}、{piece}',empty:'空き',legalTarget:'合法な移動先',red:'赤',black:'黒',pieceK:'将帥',pieceA:'士仕',pieceE:'象相',pieceH:'馬',pieceR:'車',pieceC:'炮',pieceP:'兵卒'
     },
     ko: {
+      findCapture: "방금 움직인 말을 되잡히지 않게 잡으세요",
+      noReply: "바로 되잡을 수 없어요",
+      retryCapture: "다른 수를 시도하세요",
       riskGuide: "빨간 점선 칸으로 이동하면 다음 수에 잡힐 수 있어요.",
       risk: "잡힐 수 있는 자리",
       title:'종이 샹치',history:'기보',board:'샹치판, 아래쪽이 홍',river:'강 경 계',
@@ -83,6 +95,9 @@
       square:'{coord}, {piece}',empty:'빈자리',legalTarget:'이동 가능',red:'홍',black:'흑',pieceK:'장수',pieceA:'사',pieceE:'상',pieceH:'마',pieceR:'차',pieceC:'포',pieceP:'병졸'
     },
     fr: {
+      findCapture: "Prends la pièce jouée sans permettre la reprise",
+      noReply: "Reprise impossible",
+      retryCapture: "Essaie un autre coup",
       riskGuide: "Un cadre rouge en pointillés indique que votre pièce pourra être prise au prochain coup.",
       risk: "Prise possible ici",
       title:'Xiangqi sur papier',history:'Coups',board:'Plateau de xiangqi, rouges en bas',river:'R I V I È R E',
@@ -103,6 +118,9 @@
       square:'{coord}, {piece}',empty:'vide',legalTarget:'destination légale',red:'Rouge',black:'Noir',pieceK:'général',pieceA:'conseiller',pieceE:'éléphant',pieceH:'cheval',pieceR:'chariot',pieceC:'canon',pieceP:'pion'
     },
     de: {
+      findCapture: "Schlage die gezogene Figur ohne Rückschlag",
+      noReply: "Kein Rückschlag",
+      retryCapture: "Versuche einen anderen Zug",
       riskGuide: "Bei rot gestrichelten Feldern kann deine Figur im nächsten Zug geschlagen werden.",
       risk: "Hier schlagbar",
       title:'Papier-Xiangqi',history:'Züge',board:'Xiangqi-Brett, Rot unten',river:'F L U S S',
@@ -123,6 +141,9 @@
       square:'{coord}, {piece}',empty:'leer',legalTarget:'legales Ziel',red:'Rot',black:'Schwarz',pieceK:'General',pieceA:'Berater',pieceE:'Elefant',pieceH:'Pferd',pieceR:'Wagen',pieceC:'Kanone',pieceP:'Bauer'
     },
     es: {
+      findCapture: "Captura la última pieza movida sin recaptura",
+      noReply: "Sin recaptura inmediata",
+      retryCapture: "Prueba otra jugada",
       riskGuide: "Un borde rojo discontinuo indica que tu pieza puede ser capturada en la próxima jugada.",
       risk: "Puede ser capturada aquí",
       title:'Xiangqi de papel',history:'Jugadas',board:'Tablero de xiangqi, rojas abajo',river:'R Í O',
@@ -143,6 +164,9 @@
       square:'{coord}, {piece}',empty:'vacío',legalTarget:'destino legal',red:'Rojo',black:'Negro',pieceK:'general',pieceA:'consejero',pieceE:'elefante',pieceH:'caballo',pieceR:'carro',pieceC:'cañón',pieceP:'peón'
     },
     'pt-BR': {
+      findCapture: "Capture a última peça movida sem recaptura",
+      noReply: "Sem recaptura imediata",
+      retryCapture: "Tente outra jogada",
       riskGuide: "A borda vermelha tracejada indica que sua peça pode ser capturada na próxima jogada.",
       risk: "Pode sofrer captura aqui",
       title:'Xiangqi de papel',history:'Lances',board:'Tabuleiro de xiangqi, vermelhas embaixo',river:'R I O',
@@ -163,6 +187,9 @@
       square:'{coord}, {piece}',empty:'vazio',legalTarget:'destino legal',red:'Vermelho',black:'Preto',pieceK:'general',pieceA:'conselheiro',pieceE:'elefante',pieceH:'cavalo',pieceR:'torre',pieceC:'canhão',pieceP:'peão'
     },
     "vi": {
+      findCapture: "Ăn quân vừa đi sao cho không bị ăn lại",
+      noReply: "Không thể ăn lại ngay",
+      retryCapture: "Thử nước khác",
       "riskGuide": "Viền đỏ nét đứt cho biết đối thủ có thể ăn quân này ở nước tiếp theo nếu bạn đi đến đây.",
       "risk": "Có thể bị ăn",
       "title": "Cờ tướng",
@@ -254,6 +281,9 @@
       "pieceP": "tốt"
     },
     "tr": {
+      findCapture: "Son taşını karşılık vermesine izin vermeden al",
+      noReply: "Anında geri alamaz",
+      retryCapture: "Başka bir hamle dene",
       "riskGuide": "Kırmızı kesik çizgi, buraya gidersen rakibin bir sonraki hamlede bu taşı alabileceğini gösterir.",
       "risk": "Taş alınabilir",
       "title": "Çin satrancı",
@@ -345,6 +375,9 @@
       "pieceP": "piyon"
     },
     "id": {
+      findCapture: "Makan buah yang baru bergerak tanpa dimakan balik",
+      noReply: "Tidak bisa langsung membalas",
+      retryCapture: "Coba langkah lain",
       "riskGuide": "Garis merah putus-putus berarti lawan bisa memakan buah ini pada langkah berikutnya jika kamu pindah ke sini.",
       "risk": "Bisa dimakan",
       "title": "Catur Tiongkok",
@@ -436,6 +469,9 @@
       "pieceP": "pion"
     },
     "zh-TW": {
+      findCapture: "試吃剛走的子，讓對方無法原位回吃",
+      noReply: "無法原位回吃",
+      retryCapture: "換一步試試",
       "riskGuide": "紅色虛線框表示走到這裡後，對方下一步可以吃掉這枚棋子。",
       "risk": "此處可能被吃",
       "title": "紙上象棋",
@@ -527,6 +563,9 @@
       "pieceP": "兵卒"
     },
     "ru": {
+      findCapture: "Возьми последнюю ходившую фигуру без ответного взятия",
+      noReply: "Ответного взятия нет",
+      retryCapture: "Попробуй другой ход",
       "riskGuide": "Красный пунктир означает, что после этого хода соперник сможет взять фигуру следующим ходом.",
       "risk": "Под боем",
       "title": "Китайские шахматы",
@@ -618,6 +657,9 @@
       "pieceP": "пешка"
     },
     "it": {
+      findCapture: "Cattura l’ultimo pezzo mosso senza ricattura",
+      noReply: "Nessuna ricattura immediata",
+      retryCapture: "Prova un’altra mossa",
       "riskGuide": "Il bordo rosso tratteggiato indica che, se muovi qui, l’avversario potrà catturare il pezzo alla prossima mossa.",
       "risk": "A rischio di cattura",
       "title": "Scacchi cinesi",

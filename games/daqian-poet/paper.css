@@ -218,3 +218,12 @@ button:active{translate:0 1px}
 }
 @media(max-width:374px){.choice-area button:has(small){padding:7px 9px}.choice-area button small{font-size:12px}}
 @media(max-height:470px){.choice-area button:has(small){padding:6px 10px}.choice-area button small{font-size:12px}}
+
+.options.couplets{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7px;max-width:505px}
+.options.couplets span,.options.couplets button{font:clamp(14px,4.2vw,21px)/1.35 KaiTi,STKaiti,serif;white-space:nowrap}
+.options.couplets span{text-align:right}
+.options.couplets button{padding:6px 2px;min-height:44px}
+.options.couplets button[aria-pressed=true]{background:#d5e4d7;border-color:#427261;box-shadow:inset 0 0 0 2px #427261}
+.options.couplets button.matched{background:#d5e4d7;border-color:#427261}
+.options.couplets button.unmatched{background:#ffe6d5;border-color:#903d24;border-style:dashed}
+@media(max-height:470px){.options.couplets{gap:3px}.options.couplets button,.options.couplets span{font-size:15px}}

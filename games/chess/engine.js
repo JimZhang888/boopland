@@ -226,6 +226,21 @@
     }
     return score;
   }
+  // Six one-move studies, including castling, en passant and underpromotion.
+  const studies=Object.freeze([
+    '6k1/5ppp/8/8/8/8/4R3/6K1 w - - 0 1',
+    '6k1/8/8/6q1/8/5b2/5PPP/5RK1 b - - 0 1',
+    '6k1/8/8/8/4n3/8/6PP/6RK b - - 0 1',
+    '8/8/8/8/4p1p1/4pkp1/8/2N1K2R w K - 0 1',
+    '8/4N3/7p/R2pP2k/7p/4N3/8/K7 w - d6 0 1',
+    '8/1P6/kBK5/8/8/8/8/8 w - - 0 1'
+  ]);
+  function review(s,keys=[]) {
+    const moves=legalMoves(s), result=outcome(s,keys,moves);
+    // The search's static board heuristic in pawns, always from White's side.
+    const balance=result.over?null:(s.turn==='w'?1:-1)*evaluate(s)/100;
+    return {moves:result.over?[]:moves, result, balance};
+  }
   function chooseMove(game,level='easy',options={}) {
     const state=game instanceof Game?game.state:game,keys=game instanceof Game?game.keys.slice():[positionKey(state)];
     if(outcome(state,keys).over)return null;
@@ -276,5 +291,5 @@
     }
     return best;
   }
-  return {START,Game,fromFEN,toFEN,legalMoves,apply,inCheck,attacked,color,other,square,index,uci,positionKey,insufficient,outcome,perft,chooseMove};
+  return {START,Game,fromFEN,toFEN,legalMoves,apply,inCheck,attacked,color,other,square,index,uci,positionKey,insufficient,outcome,perft,studies,review,chooseMove};
 });

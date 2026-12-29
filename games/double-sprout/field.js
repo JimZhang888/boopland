@@ -151,7 +151,10 @@ const FieldArt = (() => {
     c.fillStyle=blocked?'#94694a':'#734e2c';
     c.font='700 24px Georgia, serif'; c.textAlign='center'; c.textBaseline='middle';
     c.fillText(j+1,0,1.3);
-    if(blocked){
+    if(blocked===4){
+      oval(15,-13,10,10,'#41635a');
+      line('M12-17v8m6-8v8','#fff4cd',2.8);
+    }else if(blocked){
       oval(15,-13,7.6,7.6,'#b7543e');
       line('M12-16l6 6m-6 0 6-6','#fff4d7',1.9);
     }

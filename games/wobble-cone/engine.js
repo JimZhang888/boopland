@@ -118,7 +118,16 @@
     }
   }
 
-  function step(s,dir=0){
+  // Project the top under the current steering input. Stop before resolving
+  // the catch so a preview can never generate another drop or consume RNG.
+  function forecast(s,dir=0) {
+    const sim={...s,layers:s.layers.map(a=>({...a}))};
+    for(let i=0; i<30 && sim.phase==='fall' && sim.time<sim.duration; i++)
+      step(sim,dir,true);
+    const x=tip(sim);
+    return {x,fall:sim.phase==='spill',aligned:Math.abs(x-s.lane)<=reach(s)};
+  }
+  function step(s,dir=0,preview=false){
     s.event='';
     if(['win','lost','ready'].includes(s.phase))return;
     const h=STEP*(s.slow?.66:1);
@@ -172,7 +181,7 @@
     if(s.danger>=1){fail(s,'tip',Math.sign(tilt));return}
     if(s.phase==='fall'){
       s.time+=h;
-      if(s.time>=s.duration)land(s);
+      if(!preview && s.time>=s.duration)land(s);
       return;
     }
     const inPlate=s.phase==='hold'||(Math.abs(s.x-row.plate)<=26&&s.mark===row.bumps.length);
@@ -203,5 +212,5 @@
     if(!s.endless && s.phase==='fall' && (s.lane!==row.lanes[s.k]||s.flavour!==row.flavours[s.k]))return null;
     return {...s,target:num(s.target,51,349)?s.target:s.x,event:''};
   }
-  window.ConePhysics={STEP,orders,fresh,move,tip,jointX,lean,reach,step,restore,clamp};
+  window.ConePhysics={STEP,orders,fresh,move,tip,jointX,lean,reach,step,restore,forecast,clamp};
 })();

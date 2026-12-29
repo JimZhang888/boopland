@@ -355,6 +355,7 @@ select {
   font-size: 16px;
   width: 100%;
 }
+[data-i18n="xiangqi.notation"] { overflow-wrap: anywhere; }
 .field-note { color: var(--muted); margin-bottom: 10px; font-size: 14px; }
 .text-button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
 dialog > p { margin: 12px 0; }
@@ -385,6 +386,16 @@ dialog > p { margin: 12px 0; }
   border-top: 1px dashed var(--edge);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+}
+#move-list .capture-study {
+  grid-column: 1 / -1;
+  padding: 6px 9px;
+  min-height: 36px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #794123;
+  border-color: #ba906a;
+  background: #fff0d8;
 }
 #move-list li::before { counter-increment: ply; content: counter(ply) "."; color: var(--muted); }
 

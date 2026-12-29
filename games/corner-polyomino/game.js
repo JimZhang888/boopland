@@ -6,7 +6,7 @@
   if (!window.BooplandProgress || !window.BooplandBook) return;
   const storage = window.BooplandBook(key => key === BOOK_KEY ? {
     merge(next, other, before, { pages }) {
-      // A fresh tab has twelve empty move lists even before its first save.
+      // A fresh tab has empty move lists even before its first save.
       const incoming = L.restore(JSON.stringify(other));
       pages(next.lines, incoming.lines, before.lines || L.empty().lines);
       next.best = next.best.map((line, i) => line.length ? line : incoming.best[i]);
@@ -18,7 +18,10 @@
   let size = 400, timer = null, notice = null, storageOK = true, restored = false, corrupt = false;
   let focusBeforeDialog = null, pointerDown = null, fresh = true;
   const studying = () => book.current !== null;
-  const lesson = () => L.lessons[book.current];
+  const lesson = () => L.courses[book.current];
+  const duel = () => studying() && lesson().duel;
+  const courseName = i => L.courses[i].duel?'duel':'lesson'+i;
+  const objective = (i,n) => t(L.courses[i].duel?'margin':'goal',{n,total:L.courses[i].target});
   const gain = () => L.gain(book.current,session.game);
   const live = () => review?.game || session.game;
   const cache = new WeakMap();
@@ -63,6 +66,7 @@
     fresh = !restored;
   }
   function save(manual = false) {
+    book.activeDuel=!!duel();
     if (studying()) {
       const i = book.current;
       book.lines[i] = L.progress(i,session.game);
@@ -156,7 +160,7 @@
     const current = area(game,0), projected = after ? area(after,0) : current;
     const idx = options.findIndex(m=>same(m,currentMove()));
     $('you-left').textContent = score.remaining[0]; $('ai-left').textContent = score.remaining[1];
-    $('round').textContent = studying() ? t('goal',{n:L.gain(book.current,game),total:lesson().target}) :
+    $('round').textContent = studying() ? objective(book.current,L.gain(book.current,game)) :
       t('round',{n:(review?.index ?? session.finished.length)+1,total:session.rounds});
     $('match-score').textContent = studying() ? t('courses')+' '+(book.current+1) :
       review ? t('map'+game.map) : t('points',{you:standings.points[0],ai:standings.points[1]});
@@ -180,7 +184,7 @@
     $('space').textContent = t('space')+'  '+current.cells.size+(after?' → '+projected.cells.size:'');
     $('space').setAttribute('aria-pressed',String(heat));
     $('space').disabled = !human;
-    $('board-help').textContent = heat && human ? t('wash') : studying() ? t('lesson'+book.current) :
+    $('board-help').textContent = heat && human ? t('wash') : studying() ? t(courseName(book.current)) :
       t('boardTip');
     $('preview-status').textContent = human ? !options.length ? t('noFit') : verdict.ok ?
       t('r_valid')+' · '+t('corners')+' '+current.corners.length+' → '+projected.corners.length :
@@ -194,10 +198,10 @@
     $('watch').disabled = !(session.finished.length || session.game.history.length>(studying()?lesson().history.length:0));
     $('new').textContent = t(studying()?'match':'new');
     $('turn-status').textContent = notice ? t(notice.key, notice.key==='passed' ? {who:t(notice.player===0?'you':'ai')} : notice.values) :
-      t(game.status==='over'?'ended':human ? studying()?'lesson'+book.current:game.used[0].length?'yourTurn':'r_start':'thinking');
+      t(game.status==='over'?'ended':human ? studying()?courseName(book.current):game.used[0].length?'yourTurn':'r_start':'thinking');
     $('save').title = t(storageOK?'saveText':'storageUnavailable');
     $('save-notice').textContent = !storageOK?t('storageUnavailable'):corrupt?t('damaged'):match.game.history.length||restored?t('replaceNotice'):'';
-    $('paused-mode').textContent = t('map'+game.map)+' · '+(studying()?t('lesson'+book.current):t(session.difficulty));
+    $('paused-mode').textContent = t('map'+game.map)+' · '+(studying()?t(courseName(book.current)):t(session.difficulty));
     $('resume').hidden = fresh;
     document.body.dataset.turn = review?'review':game.status==='over'?'over':human?'you':'ai';
     if ($('result-dialog').open) renderResults();
@@ -441,7 +445,7 @@
     timer=setTimeout(()=>{
       timer=null;
       if (review || isOpen() || document.hidden || session.game.turn!==1 || session.game.status!=='playing') return;
-      const move=S.chooseAI(session);
+      const move=duel()?L.reply(session.game):S.chooseAI(session);
       if(move) session=S.play(session,move);
       else session={...session,game:E.settle(session.game)};
       afterMove();
@@ -459,7 +463,7 @@
     let move;
     if (studying()) {
       const plan=E.solve(session.game);
-      if (plan.value+E.remaining(session.game,0)-E.remaining(session.game,1)+gain()<lesson().target) {
+      if (!plan || (duel()?plan.value:plan.value+E.remaining(session.game,0)-E.remaining(session.game,1)+gain())<lesson().target) {
         notice={key:'backtrack'};renderText();return;
       }
       move=plan.line[0];
@@ -476,11 +480,11 @@
     $('overall').hidden=!studying() && session.rounds===1;
     if (studying()) {
       const solved=gain()===lesson().target;
-      $('result-title').textContent=t(solved?'solved':'short');
-      $('result-kicker').textContent=t('courses')+' '+(book.current+1)+' / 12 · '+t('map'+lesson().map);
-      $('result-detail').textContent=t('goal',{n:gain(),total:lesson().target})+' · '+t('lesson'+book.current);
-      $('overall').textContent=solved?'✓ '+book.best.filter(a=>a.length).length+' / 12':t('backtrack');
-      $('next').hidden=!solved || book.current+1===L.lessons.length;
+      $('result-title').textContent=t(solved?(duel()?'won':'solved'):'short');
+      $('result-kicker').textContent=t('courses')+' '+(book.current+1)+' / '+L.courses.length+' · '+t('map'+lesson().map);
+      $('result-detail').textContent=objective(book.current,gain())+' · '+t(courseName(book.current));
+      $('overall').textContent=solved?'✓ '+book.best.filter(a=>a.length).length+' / '+L.courses.length:t('backtrack');
+      $('next').hidden=!solved || book.current+1===L.courses.length;
       return;
     }
     const result = E.score(session.game), match = S.standings(session), complete = S.complete(session);
@@ -516,18 +520,28 @@
     book.current=null;session=match;activate();
   }
   function renderCourses() {
-    $('course-title').textContent=t('courses')+' · '+book.best.filter(a=>a.length).length+' / 12';
+    $('course-title').textContent=t('courses')+' · '+book.best.filter(a=>a.length).length+' / '+L.courses.length;
+    $('duel-jump').textContent='↓ '+t('duel')+' · '+(L.lessons.length+1)+'–'+L.courses.length;
+    $('duel-jump').onclick=()=>{
+      const duel=$('lessons-list').querySelector('.duel');
+      duel.focus({preventScroll:true});duel.scrollIntoView({block:'center'});
+    };
     $('lessons-list').replaceChildren();
-    L.lessons.forEach(({map,target},i)=>{
+    L.courses.forEach(({map,duel},i)=>{
+      if(i===L.lessons.length){
+        const divider=document.createElement('p');divider.className='duel-intro';divider.textContent=t('duelInfo');
+        $('lessons-list').append(divider);
+      }
       const b=document.createElement('button');
       b.dataset.lesson=i;
+      if(duel)b.className='duel';
       b.setAttribute('aria-pressed',String(book.current===i));
-      const line=book.lines[i], played=line.reduce((n,m)=>n+E.BY_ID[m.piece].size,0);
+      const played=L.measure(i,book.lines[i]);
       const complete=book.best[i].length>0;
       const heading=document.createElement('strong');
       heading.textContent=(complete?'✓ ':'')+String(i+1).padStart(2,'0')+' · '+t('map'+map);
-      const sub=document.createElement('small');sub.textContent=t('goal',{n:played,total:target});
-      b.append(heading,t('lesson'+i),sub);
+      const sub=document.createElement('small');sub.textContent=objective(i,played);
+      b.append(heading,t(courseName(i)),sub);
       b.onclick=()=>startLesson(i);
       $('lessons-list').append(b);
     });

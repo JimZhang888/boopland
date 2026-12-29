@@ -228,7 +228,24 @@
     const content = $('dialog-content'); content.replaceChildren();
     $('dialog-title').textContent = t(dialogKind === 'help' ? 'helpTitle' : dialogKind === 'end' ? 'endTitle' : 'newTitle');
     const paragraph = (text, cls) => { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; content.append(p); };
-    if (dialogKind === 'help') {
+    if (dialogKind === 'swap') {
+      $('dialog-title').textContent = t('swap', { n: state.swaps });
+      paragraph(t('tradeRule'));
+      const queue = document.createElement('div');
+      queue.className = 'trade-options';
+      content.append(queue);
+      state.queue.forEach((item, index) => {
+        const tile = E.tile(item.index, index ? 0 : rotation, item.variant);
+        const option = document.createElement(index ? 'button' : 'div');
+        option.innerHTML = A.preview(tile);
+        const caption = document.createElement('span');
+        caption.textContent = (index ? t('next') + ' ' + index : t('current')) + ' · ' + t(tile.type + 'Short');
+        option.append(caption);
+        if (index) option.onclick = () => swapTile(index);
+        queue.append(option);
+      });
+      addButton(content, t('discard'), () => swapTile(0));
+    } else if (dialogKind === 'help') {
       // The two examples differ only in the rotation of the right-hand river.
       const pair = turn => A.art(E.tile(6, 0, 1)) +
         `<g transform="translate(${A.position(1, 0)})">${A.art(E.tile(6, turn, 3))}</g>`;
@@ -240,7 +257,7 @@
           <path d="M263 65L272 74 287 55" stroke="#547a41"/>
         </g></svg>`;
       const list = document.createElement('ol');
-      ['help1','help2','help3','help4','help5'].forEach(key => { const li = document.createElement('li'); li.textContent = t(key); list.append(li); });
+      ['help1','help2','help3','help4','tradeRule','help5'].forEach(key => { const li = document.createElement('li'); li.textContent = t(key); list.append(li); });
       content.append(list); paragraph(t('inspired'), 'help-key');
     } else {
       if (dialogKind === 'end') {
@@ -291,11 +308,14 @@
     setTimeout(()=>URL.revokeObjectURL(url),1500);setStatus('postcardSaved');
   }
   $('hint').addEventListener('click',hint);$('postcard').addEventListener('click',downloadPostcard);
-  $('swap').addEventListener('click', () => {
-    if (!E.apply(state, { kind: 'swap' }).ok) return;
+  $('swap').addEventListener('click', () => openDialog('swap'));
+  function swapTile(index) {
+    const action = index ? { kind: 'trade', index } : { kind: 'swap' };
+    if (!E.apply(state, action).ok) return;
+    closeDialog();
     rotation = 0; renderUI(); renderGhost(); save(); if (!selected) setStatus('swapped');
     if (state.ended) { renderBoard(); setStatus('limitStatus'); openDialog('end'); }
-  });
+  }
   $('fit').addEventListener('click', fit); $('zoom-in').addEventListener('click', () => zoom(1.2)); $('zoom-out').addEventListener('click', () => zoom(1 / 1.2));
   $('sound').addEventListener('click', () => { sound = !sound; if (!sound && audio) audio.suspend().catch(() => {}); renderUI(); chime(); });
   function pointerCell(event) {

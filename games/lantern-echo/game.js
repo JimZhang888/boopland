@@ -55,6 +55,7 @@
   if(!window.BooplandProgress)return;
   function merge(next,other){
     if(Number.isSafeInteger(other.best))next.best=Math.max(next.best,other.best);
+    if(Number.isSafeInteger(other.mirrorBest))next.mirrorBest=Math.max(next.mirrorBest,other.mirrorBest);
     next.earned=next.earned.map((v,i)=>[1,2].includes(other.earned?.[i])?Math.max(v,other.earned[i]):v);
   }
   const book=window.BooplandFeed?.storage ?? window.BooplandProgress({merge,settings:{slow:[false,true]}});
@@ -62,6 +63,7 @@
   try {saved=JSON.parse(book.getItem(key))} catch {}
   const data={
     earned:songs.map((_,i)=>[1,2].includes(saved?.earned?.[i])?saved.earned[i]:0),
+    mirrorBest:Number.isSafeInteger(saved?.mirrorBest)&&saved.mirrorBest>0?saved.mirrorBest:0,
     best:Number.isSafeInteger(saved?.best)&&saved.best>0?saved.best:0,
     slow:saved?.slow===true,sound:saved?.sound!==false
   };
@@ -69,6 +71,34 @@
   const resume=()=>data.earned.includes(0)?data.earned.indexOf(0):songs.length-1;
   let level=window.BooplandFeed?.pick(songs.length) ?? resume(), endless=false, round=0, record=false, guided=false, used=false;
   let order=[], route=[], rests=[], lamps=[], points=[], home, size, chapter, pos=0, state, current=-1, panel;
+  let mirror = false, rule = '', answer = [];
+  const bestKey = () => mirror ? 'mirrorBest' : 'best';
+  // A row is mirrored in place. Reversing time is a separate operation.
+  function reflection(i) { return i + 2 - 2 * (i % 3); }
+  function response(notes, mode) {
+    const copy = notes.slice();
+    if (mode === 'backward' || mode === 'both') copy.reverse();
+    return mode === 'reflection' || mode === 'both' ? copy.map(reflection) : copy;
+  }
+  function weave(round, random = Math.random) {
+    // Pick endpoints so all four answers (including a straight echo) start
+    // differently. A lucky palindrome cannot bypass a change of rule.
+    const notes = [], length = Math.min(12, 4 + Math.floor(round / 3));
+    for (let i = 0; i < length; i++) {
+      const options = [0,1,2,3,4,5].filter(k =>
+        (i !== 0 || k % 3 !== 1) &&
+        (i !== length-1 || (k % 3 !== 1 && Math.floor(k/3) !== Math.floor(notes[0]/3))) &&
+        (k !== notes.at(-1) || k !== notes.at(-2)));
+      notes.push(options[Math.floor(random()*options.length)] ?? options[0]);
+    }
+    return notes;
+  }
+  function mirrorRound() {
+    rule = ['backward','reflection','both'][round % 3];
+    route = weave(round);
+    rests = [3,6,9].filter(i => i < route.length);
+    setup();
+  }
   let audio;
   function wake(){
     if(!data.sound||sheet.open||document.hidden) return;
@@ -198,20 +228,25 @@
   }
   function dots(){
     const num=state==='watch'?pos+Number(current>=0&&lamps[current].classList.contains('lit')):pos;
-    $('score').innerHTML=route.map((index,i)=>{
+    const watching = state === 'watch';
+    const gaps = watching || rule !== 'backward' && rule !== 'both' ? rests : rests.map(i => route.length - i);
+    $('score').innerHTML=(watching ? route : answer).map((index,i)=>{
       const stamped=state!=='watch'&&i<num;
       const bad=state==='lost'&&i===pos;
       const cls=stamped?'done':bad?'done miss':i<num?'mark':state==='turn'&&i===pos?'current':'';
-      return `<span class="dot ${cls} ${rests.includes(i)?'break':''}">${stamped?svg('-24 -24 48 48',badge(order[index],true)):bad?icon('close'):''}</span>`;
+      return `<span class="dot ${cls} ${gaps.includes(i)?'break':''}">${stamped?svg('-24 -24 48 48',badge(order[index],true)):bad?icon('close'):''}</span>`;
     }).join('');
     $('score').setAttribute('aria-label',Math.min(num,route.length)+' / '+route.length);
   }
   function sync(){
     page.dataset.state=state;
+    page.dataset.rule=rule;
     const won=state==='won', lost=state==='lost', done=won||lost;
     const text=won?(endless?(record?'record':'cleared'):level===29?'finish':!used&&!guided?'perfect':'clear'):
       lost?(endless?'over':'wrong'):state;
-    $('instruction').textContent=t(text,{n:round});
+    $('instruction').textContent=mirror&&!done
+      ? (state==='watch'?t('watch')+' · ':'')+t(rule)
+      : t(text,{n:round});
     $('stateIcon').innerHTML=won?(!used&&!guided&&!endless?flower:icon('check')):icon(lost?'close':state);
     const label=endless?t('round',{n:round+Number(!won)}):t('level',{n:level+1});
     $('levels').querySelector('span').textContent=endless?'∞ '+(round+Number(!won)):(level+1)+' / 30';
@@ -221,8 +256,8 @@
     $('slow').setAttribute('aria-pressed',data.slow);
     $('slow').hidden=done;
     $('infinite').setAttribute('aria-pressed',endless);
-    $('infinite').querySelector('span').textContent=endless&&lost?t('best',{n:data.best}):t('infinite');
-    $('infinite').setAttribute('aria-label',t('infinite')+(endless?' · '+t('best',{n:data.best}):''));
+    $('infinite').querySelector('span').textContent=endless&&lost?t('best',{n:data[bestKey()]}):t(mirror?'mirror':'infinite');
+    $('infinite').setAttribute('aria-label',t(mirror?'mirror':'infinite')+(endless?' · '+t('best',{n:data[bestKey()]}):''));
     $('replay').hidden=done&&endless;
     $('replay').classList.toggle('primary',lost&&!endless);
     $('action').classList.toggle('guide',lost&&!endless);
@@ -237,7 +272,7 @@
       a.setAttribute('aria-disabled',state!=='turn');
       a.tabIndex=state==='turn'?0:-1;
       a.setAttribute('aria-label',t(names[order[i]])+' · '+(i+1));
-      a.classList.toggle('hint',(lost||state==='turn'&&!endless&&(guided||level===0&&!data.earned[0]))&&i===route[pos]);
+      a.classList.toggle('hint',(lost||state==='turn'&&!endless&&(guided||level===0&&!data.earned[0]))&&i===answer[pos]);
     });
     dots();
   }
@@ -265,6 +300,7 @@
     later(beat,!endless&&level===0&&!data.earned[0]?740:420);
   }
   function setup(){
+    answer=response(route,rule);
     stage.querySelectorAll('.petal').forEach(bit=>bit.remove());
     chapter=endless?Math.min(4,Math.floor(round/3)):Math.floor(level/6);
     page.style.setProperty('--sky',['#fcf2df','#faf0d0','#eff0dc','#ffe4cd','#eee7dc'][chapter]);
@@ -282,7 +318,7 @@
     demonstrate();
   }
   function start(i,help=false){
-    level=i; endless=false; used=false; guided=help;
+    level=i; endless=mirror=false; rule=''; used=false; guided=help;
     const [line,notes]=songs[i];
     order=Array.from(line,Number);
     route=[];rests=[];
@@ -294,20 +330,20 @@
   }
   function randomNote(){
     const last=route.at(-1);
-    let k;
-    do{k=Math.floor(Math.random()*order.length)}
-    while(k===last&&last===route.at(-2));
-    route.push(k);
+    const options=order.map((_,i)=>i).filter(k=>k!==last||last!==route.at(-2));
+    route.push(options[Math.floor(Math.random()*options.length)]);
     if(route.length>12)route.shift();
     rests=route.length>5?[3,6,9]:[];
   }
-  function challenge(){
+  function challenge(variant=false){
+    mirror=variant;rule='';
     endless=true;round=0;used=guided=record=false;
     order=[0,1,2,3,4,5];
     for(let i=5;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [order[i],order[j]]=[order[j],order[i]];
     }
+    if(mirror){mirrorRound();return;}
     route=[];
     for(let i=0;i<3;i++)randomNote();
     setup();
@@ -340,11 +376,11 @@
     }
     if(state!=='turn')return;
     stop();
-    if(i!==route[pos]){
+    if(i!==answer[pos]){
       
       state='lost';
       lamps[i].classList.add('wrong');
-      shine(route[pos]);chime(0,0,.5);
+      shine(answer[pos]);chime(0,0,.5);
     } else {
       shine(i);
       pulse(lamps[i],'right',330);
@@ -352,8 +388,9 @@
       if(pos===route.length){
         state='won';
         if(endless){
-          record=++round>data.best;
-          data.best=Math.max(round,data.best);
+          const key=bestKey();
+          record=++round>data[key];
+          data[key]=Math.max(round,data[key]);
         }else data.earned[level]=Math.max(data.earned[level],used||guided?1:2);
         save();
         lamps.forEach(a=>a.classList.add('lit'));
@@ -389,7 +426,12 @@
       });
       content.querySelector('.primary').onclick=()=>{panel='infinite';drawPanel()};
     }else if(panel==='infinite'){
-      content.innerHTML=line('rule')+'<strong></strong><br>'+primary('start','infinite')+(endless?'<p><button id="return" data-i18n="back"></button></p>':'');
+      content.innerHTML=line('rule')+'<strong></strong><br>'+primary('start','infinite')+
+        '<section class="variant">'+line('mirrorRule')+'<strong id="mirrorBest"></strong><br>'+
+        '<button class="primary" id="mirror"><span>↔</span><span data-i18n="mirror"></span></button></section>'+
+        (endless?'<p><button id="return" data-i18n="back"></button></p>':'');
+      $('mirrorBest').textContent=t('best',{n:data.mirrorBest});
+      $('mirror').onclick=()=>{sheet.close();challenge(true)};
       content.querySelector('strong').textContent=t('best',{n:data.best});
       content.querySelector('.primary').onclick=()=>{sheet.close();challenge()};
       if(endless)$('return').onclick=()=>{sheet.close();start(level)};
@@ -397,7 +439,7 @@
       content.innerHTML='<div class="demo">'+svg('0 0 305 86',
         [0,2,1].map((j,i)=>group('translate('+(40+110*i)+' 42)',badge(j,true))+(i<2?group('translate('+(81+110*i)+' 32)',path(icons.next,'none','#71664f',2)):'')).join('')+
         group('translate(250 41) scale(.61)',Ink.hand.replace('<svg ','<svg x="-27" y="-28" width="66" height="75" ')))+'</div>'+
-        line('how')+line(endless?'rule':'earn')+primary('ok','check');
+        (mirror?line('mirrorRule'):line('how')+line(endless?'rule':'earn'))+primary('ok','check');
       content.querySelector('.primary').onclick=()=>sheet.close();
     }
     BooplandI18n.apply(content);
@@ -420,7 +462,8 @@
   };
   $('action').onclick=()=>{
     if(endless){
-      if(state==='lost') challenge();
+      if(state==='lost') challenge(mirror);
+      else if(mirror)mirrorRound();
       else{randomNote();setup()}
     }else if(state==='lost')start(level,true);
     else if(level===29)launch('levels');

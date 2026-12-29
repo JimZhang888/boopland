@@ -9,7 +9,7 @@
   const stageOK=n=>inRange(n,D.total-1);
   const normal=()=>({stage:0,duo:false,stamps:Array(D.total).fill(0),best:0,streak:0,sound:true});
   const newMatch=(duo,stage)=>({score:[0,0],phase:'ready',g:D.create(stage,duo),medal:false});
-  const poses=['stand','hop','hurt','drive','recoil','slip'];
+  const poses=['stand','hop','hurt','drive','recoil','slip','parry'];
   function validMatch(m,duo,stage){
     if(!m || !Array.isArray(m.score)||m.score.length!==2||!m.score.every(n=>inRange(n,2))||m.score[0]+m.score[1]>3)return false;
     const g=m.g;
@@ -73,6 +73,7 @@
     syncOtherMatch();
     try{storage.setItem(storeKey,JSON.stringify(profile),setting);}catch{}
   };
+  const guards=[...document.querySelectorAll('.guard')];
   const pads=[$('left'),$('right')], marks=[...document.querySelectorAll('.marks')];
   let match=profile.matches[+profile.duo],g=match.g;
   let screen='',dialogOrigin=null,ready=0,count=0,mask=0,elapsed=0,lastTime=0,bank=0,saveIn=0;
@@ -133,6 +134,12 @@
     $('next').disabled=$('again').disabled=ended&&elapsed<.46;
     $('pads').classList.toggle('split',duo);
     $('right').hidden=!duo;
+    for(const [i,b] of guards.entries()){
+      b.hidden=!!i&&!duo;
+      b.disabled=match.phase!=='playing'||!D.ready(g.f[i]);
+      b.classList.toggle('active',D.parrying(g.f[i]));
+      b.setAttribute('aria-label',t(i?'red':'blue')+' · '+t('parry'));
+    }
     $('left').querySelector('kbd').textContent=duo?'F':t('space');
     for(const [i,b] of pads.entries()){
       const standingBy=duo && match.phase==='ready';
@@ -226,6 +233,10 @@
     }
     mask|=1<<i;
   }
+  function defend(i){
+    if(screen||document.hidden||match.phase!=='playing'||(!profile.duo&&i)||!D.ready(g.f[i]))return;
+    unlock();mask|=4<<i;wake();
+  }
   function processEvents(){
     for(const e of g.events){
       view.emit(e);fx(e.kind,e.i);
@@ -260,6 +271,8 @@
     for(let i=0;i<2;i++){
       const f=g.f[i],steady=D.ready(f);
       flash[i]=Math.max(0,flash[i]-dt);
+      guards[i].disabled=match.phase!=='playing'||!steady;
+      guards[i].classList.toggle('active',D.parrying(f));
       pads[i].classList.toggle('busy',!steady);
       pads[i].classList.toggle('flash',flash[i]>0);
       const value=steady?'1':(f.age/f.life).toFixed(3);
@@ -315,7 +328,7 @@
       PaperInk.figure(i===2?g.stage+1:0,i===2?1:0)(ctx);
       row.append(sample,element('span',t('help'+(i+1))));details.append(row);
     }
-    details.append(element('p',t('keys'),'note'));
+    details.append(element('p',t('parryHelp')),element('p',t('keys'),'note'));
     action('ok','primary');
   }
   function roster(details){
@@ -374,6 +387,12 @@
     el.addEventListener('pointerdown',pointer);
     el.addEventListener('contextmenu',event=>event.preventDefault());
   }
+  guards.forEach((b,i)=>{
+    b.addEventListener('pointerdown',e=>{
+      if(e.button===0){e.preventDefault();defend(i);}
+    });
+    b.onclick=e=>{if(!e.detail)defend(i);};
+  });
   pads.forEach((b,i)=>b.onclick=e=>{if(!e.detail)strike(i);});
   $('pads').addEventListener('pointerdown',e=>{if(e.target===$('pads'))pointer(e);});
   $('next').onclick=next;
@@ -403,6 +422,10 @@
       return;
     }
     if(screen)return;
+    if(e.code==='KeyD'||e.code==='KeyK'){
+      if(!e.repeat)defend(+(e.code==='KeyK'));
+      return;
+    }
     if(!['Space','KeyF','KeyJ','ArrowLeft','ArrowRight'].includes(e.code))return;
     if(e.code==='Space' && e.target.closest('a,button')&&!e.target.closest('.pad'))return;
     e.preventDefault();

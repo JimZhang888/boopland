@@ -28,7 +28,7 @@
       this.charges=2; this.shield=false; this.samples=0; this.shortcuts=0;
       this.chain=0; this.longest=0; this.ride=null; this.dashes=0;
       this.player={x:240,y:START-15,vy:0,vx:0,half:12,height:30,invincible:0,standing:0,
-        facing:-1,boost:0,dashDir:0,used:false};
+        facing:-1,boost:0,dashDir:0,used:false,stomp:false};
       this.platforms=[{id:0,row:0,index:0,x:177,y:START,w:126,type:'normal',visited:true,timer:null}];
       this.generate();
     }
@@ -100,7 +100,7 @@
     hurt(reason){
       const p=this.player;
       if(p.invincible>0||this.mode!=='playing')return;
-      p.invincible=1.15; this.chain=0;
+      p.invincible=1.15; p.stomp=false; this.chain=0;
       if(this.shield){this.shield=false;this.emit('block');return;}
       this.hp=Math.max(0,this.hp-2); this.emit('hurt');
       if(!this.hp)this.finish('over',reason);
@@ -119,6 +119,7 @@
         this.ride={id:dest.id,x:p.x,y:p.y,camera:this.camera,t:0};
         p.standing=null; this.shortcuts++; this.emit('ride');
       }else{
+        p.stomp=true;
         p.dashDir=Math.sign(direction)||p.facing;
         p.facing=p.dashDir; p.boost=.16; p.vy=Math.min(0,p.vy); this.emit('dash');
       }
@@ -128,7 +129,13 @@
       const p=this.player;
       this.landedRow=b.row;
       p.y=b.y-p.height/2; p.vy=0; p.standing=b.id; p.boost=0;
-      if(b.type==='spike')this.hurt('spikes');
+      // Only the first landing after a dash can press down a spike bed.
+      // It becomes a foothold, not a healing or precision platform.
+      if(b.type==='spike'&&!b.pressed){
+        if(p.stomp){b.pressed=true;this.emit('stomp',p.x,b.y);}
+        else this.hurt('spikes');
+      }
+      p.stomp=false;
       if(!b.visited){
         b.visited=true; p.used=false;
         if(b.type==='normal'&&this.hp<6){this.hp++;this.emit('heal');}
@@ -204,7 +211,7 @@
         if(ground&&(p.x+p.half<ground.x||p.x-p.half>ground.x+ground.w))ground=null;
         if(ground){
           p.y=ground.y-15;
-          if(ground.type==='spike')this.hurt('spikes');
+          if(ground.type==='spike'&&!ground.pressed)this.hurt('spikes');
           if(ground.type==='ember'&&ground.timer===0)this.hurt('heat');
         }else{
           p.standing=null;
@@ -265,8 +272,10 @@
     if(!p||!between(p.x,27,453)||!between(p.y,s.camera+39,s.camera+H+15)||!between(p.vy,-336,490)||
       !between(p.vx,-535,535)||!between(p.boost,0,.16)||!between(p.invincible,0,1.15)||
       p.height!==30||p.half!==12||![1,-1].includes(p.facing)||typeof p.used!=='boolean'||
+      (p.stomp!==undefined && (typeof p.stomp!=='boolean'||(p.stomp&&!p.used)))||
       ![-1,0,1].includes(p.dashDir)||!Array.isArray(boards)||boards.length<1||boards.length>40)return false;
     if(!boards.every(b=>b&&groundTypes.includes(b.type)&&integer(b.row,0,limit)&&
+      (b.pressed===undefined || (b.pressed===true && b.type==='spike' && b.visited===true))&&
       (b.id===b.row*2||b.id===b.row*2+1)&&integer(b.index,0,s.index)&&
       between(b.w,80,210)&&between(b.x,25,W-b.w-25)&&b.y===START+b.row*GAP+(b.type==='spike'?8:0)&&
       (b.timer===null||between(b.timer,0,1.05))&&(b.type!=='rail'||between(b.base,53,330))&&

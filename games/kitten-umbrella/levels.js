@@ -1,6 +1,13 @@
 // Columns are numbered from the left starting at 1. Rows run top to bottom.
 // Each entry contains rainfall, kittens, [pot column, quota], initial rows and the verified solution.
-// L and R tip to a side. A level canopy (=) gives the extra drop to the left.
+// L and R tip to a side. A flat canopy (=) sends the extra drop with the wind.
+function kittenStage([rain,cats,pots,initial,target], split, wind) {
+  const rows = layout => layout.match(/../g).map(([x,d]) => ({x:Number(x),d:'L=R'.indexOf(d)-1}));
+  return {
+    rain:[...rain].map(Number), cats:[...cats].map(Number), pots, split, wind,
+    start: rows(initial), target: rows(target)
+  };
+}
 window.KittenLevels = [
   // Single spout, then a second row.
   ['1111111','34', [[6,4]], '2L', '4R'],
@@ -41,10 +48,23 @@ window.KittenLevels = [
   ['121111112','2389', [[1,4],[5,4],[7,3]], '5=6L4R6=', '8L5=2R3='],
   ['221111211','258', [[1,4],[3,2],[7,3],[9,3]], '5L3R6L7=', '3=5=7=5R'],
   ['212121212','268', [[1,4],[3,3],[5,4],[9,3]], '6R4L5=3R', '3=5=8L7=']
-].map(([rain,cats,pots,initial,target], index) => {
-  const rows = layout => layout.match(/../g).map(([x,d]) => ({x:Number(x),d:'L=R'.indexOf(d)-1}));
-  return {
-    rain:[...rain].map(Number), cats:[...cats].map(Number), pots, split:index>=6,
-    start: rows(initial), target: rows(target)
-  };
-});
+].map((stage,index) => kittenStage(stage,index>=6,false));
+
+// Bonus showers have one verified solution each, all using a rightward split.
+window.KittenWind = [
+  ['1111111','234', [[1,2],[5,3],[6,1],[7,1]], '6=', '3='],
+  ['1222100','45', [[1,1],[2,2],[3,3],[7,2]], '2=', '5='],
+  ['021112101','345', [[2,3],[6,4],[7,1],[9,1]], '3L', '4='],
+  ['1002112','15', [[4,2],[6,3],[7,2]], '2=6L', '4=2R'],
+  ['2122122','2456', [[1,4],[3,6],[7,2]], '2R5=', '3=5L'],
+  ['2222212','2346', [[1,5],[5,3],[7,5]], '2=5L', '5=3='],
+  ['111212121','3468', [[1,1],[2,3],[5,3],[9,5]], '8L4L', '4=7='],
+  ['111122110','2346', [[1,5],[7,4],[8,1]], '2L8=', '5=3L'],
+  ['1201211','2456', [[1,2],[3,3],[7,3]], '5L5=4=', '3=6L5='],
+  ['1121221','3456', [[1,2],[2,2],[7,6]], '6R4L3=', '5R3=4L'],
+  ['022021111','6789', [[2,2],[3,3],[5,5]], '2L2L3=', '5=8L7L'],
+  ['201220102','579', [[1,2],[3,3],[4,1],[6,4]], '3R7R7L', '5=6=8L'],
+  ['1122022','234', [[1,1],[6,2],[7,7]], '2=6L5L4=', '5=3R5=4R'],
+  ['211220202','2579', [[1,6],[3,1],[4,2],[8,3]], '3R5L6L2=', '3L5=8L6='],
+  ['121221210','5678', [[1,1],[2,5],[3,1],[9,5]], '2=2L6R6R', '5L4=5=7R']
+].map(stage => kittenStage(stage,true,true));

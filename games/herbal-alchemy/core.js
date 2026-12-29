@@ -49,6 +49,29 @@ function brew(s){const hit=result(s);if(!hit)return {ok:false,key:s.batch.failed
  if(!old||hit.grade>old.grade||hit.grade===old.grade&&b.cost<old.cost)s.recipes[hit.id]=rec;
  s.bottles.push({id:hit.id,grade:hit.grade});s.totalMade++;s.batch=blank();checkWin(s);return {ok:true,key:discovered?'discovered':'bottled',...hit};}
 function discard(s){const b=s.batch;b.used.forEach((n,i)=>s.stock[i]+=Math.floor(n/2));s.batch=blank();return {ok:true,key:'composted'};}
+// Simulate with the ordinary actions so a branch can be saved and replayed verbatim.
+function plan(s,count,id){
+ const recipe=id!==undefined;
+ const route=recipe?s.recipes[id]?.log:s.batch.queue;
+ if(!Number.isInteger(count)||!route||count<1||count>route.length)return {ok:false,key:'invalid'};
+ if(recipe&&s.batch.log.length)return {ok:false,key:'finishBatch'};
+ const copy=clone(s);
+ const actions=[];
+ if(recipe)actions.push(...route.slice(0,count));
+ else if(count===route.length)actions.push({type:'stir',n:200});
+ else for(let n=count;n>0;){const step=n>=5?5:1;actions.push({type:'stir',n:step});n-=step;}
+ for(const a of actions){
+   const r=act(copy,a);
+   if(!r.ok)return r;
+   if(copy.batch.failed)return {ok:false,key:'fogAhead',batch:copy.batch};
+ }
+ return {ok:true,key:recipe?'adapted':'stirred',batch:copy.batch,hit:result(copy),stock:copy.stock,seen:copy.seen};
+}
+function applyPlan(s,count,id){
+ const r=plan(s,count,id);if(!r.ok)return {ok:false,key:r.key};
+ s.batch=r.batch;s.stock=r.stock;s.seen=r.seen;
+ return {ok:true,key:r.key};
+}
 function replay(s,id){const r=s.recipes[id];if(!r)return {ok:false,key:'invalid'};if(s.batch.log.length)return {ok:false,key:'finishBatch'};if(r.used.some((n,i)=>s.stock[i]<n))return {ok:false,key:'noHerb'};const copy=clone(s);for(const a of r.log){const out=act(copy,a);if(!out.ok||copy.batch.failed)return {ok:false,key:'invalid'};}const out=brew(copy);if(!out.ok)return out;Object.assign(s,copy);return out;}
 function sell(s,index){const b=s.bottles[index];if(!b)return {ok:false,key:'invalid'};const amount=NODES[b.id].value+b.grade*3;s.coins+=amount;s.earnings+=amount;s.bottles.splice(index,1);return {ok:true,key:'sold',amount};}
 function fulfill(s,slot){const o=orders(s)[slot];if(!o||s.done.includes(slot))return {ok:false,key:'invalid'};const index=s.bottles.findIndex(b=>b.id===o.id&&b.grade>=o.grade);if(index<0)return {ok:false,key:'needBottle'};s.bottles.splice(index,1);s.coins+=o.reward;s.earnings+=o.reward;s.served++;s.done.push(slot);checkWin(s);return {ok:true,key:'delivered',amount:o.reward};}
@@ -70,6 +93,6 @@ function validate(raw){
   const clean=clone(x);clean.batch=sim.batch;clean.batch.cost=x.batch.cost;clean.won=false;checkWin(clean);return clean;
  }catch{return null;}
 }
-const api={HERBS,NODES,HAZARDS,DAYS,clone,fresh,blank,path,unsafe,price,orders,result,act,brew,discard,replay,sell,fulfill,forage,nextDay,buy,validate};
+const api={HERBS,NODES,HAZARDS,DAYS,clone,fresh,blank,path,unsafe,price,orders,result,act,brew,discard,plan,applyPlan,replay,sell,fulfill,forage,nextDay,buy,validate};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.AlchemyCore=api;
 })(typeof window==='object'?window:globalThis);

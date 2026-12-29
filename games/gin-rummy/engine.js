@@ -391,6 +391,28 @@
     }
     return null;
   }
+  // Keep a replayable prefix only through the last completed hand. Do not
+  // carry hidden draws, preferences or nested archives from the next hand.
+  function archive(match) {
+    if(!match?.state.history.length)return null;
+    const {seed,cup,actions}=match.record;
+    const end=match.state.result?actions.length:actions.findLastIndex(a=>a.type==='nextRound');
+    if(end<=0)return null;
+    const record={version:1,seed,actions:actions.slice(0,end).map(a=>({...a}))};
+    if(cup)record.cup=true;
+    return record;
+  }
+  function decisions(replay) {
+    const list=[];
+    for(const [i,f] of replay.frames.entries()){
+      if(f.player!==0||f.action.type!=='discard')continue;
+      const value=c=>analyze(f.before.filter(v=>v!==c)).points;
+      const played=value(f.action.card);
+      const best=Math.min(...f.before.filter(c=>c!==f.forbidden).map(value));
+      list.push({i,gap:played-best});
+    }
+    return list.sort((a,b)=>b.gap-a.gap||b.i-a.i);
+  }
   function act(state, action) {
     if (action.type === 'pass') pass(state);
     else if (action.type === 'draw') draw(state, action.source);
@@ -447,5 +469,5 @@
     return {hand,other:parse(other),selectLayout:i === 10};
   });
 
-  return Object.freeze({ lessons, rank, suit, value, points, bySuit, byRank, meldCandidates, analyze, canLayoff, layoff, defend, settle, declarations, options, waits, exposed, review, createGame, pass, draw, discard, nextRound, bestDiscard, wantsUpcard, chooseAction, act, Match });
+  return Object.freeze({ lessons, rank, suit, value, points, bySuit, byRank, meldCandidates, analyze, canLayoff, layoff, defend, settle, declarations, options, waits, exposed, review, archive, decisions, createGame, pass, draw, discard, nextRound, bestDiscard, wantsUpcard, chooseAction, act, Match });
 });

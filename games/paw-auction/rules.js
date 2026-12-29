@@ -22,7 +22,7 @@ const Rules = (() => {
   // Score each bid against policies inferred only from previously revealed bids.
   // The prize strip and both remaining sets are public. A tied pot follows a
   // rollout to the next fish, and is split if the last turn also ties.
-  function readBid({ a, b, pot, prizes, log }, rng) {
+  function readBid({ a, b, pot, prizes, log, score }, rng) {
     const policies = [
       (h) => h[0],
       (h) => h.at(-1),
@@ -59,7 +59,10 @@ const Rules = (() => {
         me = without(me, y);
         them = without(them, x);
       }
-      return diff;
+      // A reader protects a winning line and takes risks when behind.
+      // Only public scores and simulated bids enter this calculation.
+      const finalLead = score[1] - score[0] + diff;
+      return diff + Math.sign(finalLead) * Math.max(0, 5 - a.length) * 2;
     }
     let best = -Infinity,
       chosen = 0;
@@ -106,7 +109,7 @@ const Rules = (() => {
   function start([n, style], hot = false, rng = Math.random) {
     let a = Array.from({ length: n }, (_, i) => i + 1),
       prizes = shuffle(a, rng);
-    return commit({ a, b: a.slice(), prizes, score: [0, 0], pot: prizes[0], log: [], style, hot }, rng);
+    return commit({ a, b: a.slice(), prizes, score: [0, 0], pot: prizes[0], log: [], style, hot, relay: hot }, rng);
   }
   function reveal(s, x, y, rng = Math.random) {
     if (!s.hot) y = s.bid;
@@ -134,6 +137,10 @@ const Rules = (() => {
       rng,
     );
   }
-  return { levels, start, commit, reveal };
+  // On new local tables the second bidder keeps the device after reveal.
+  // Old saves have no relay flag and retain their original turn order.
+  const orangeFirst = s => s.hot && s.relay && s.log.length % 2 === 1;
+  const orangeTurn = (s, turn) => orangeFirst(s) ? turn !== 2 : turn === 2;
+  return { levels, start, commit, reveal, orangeFirst, orangeTurn };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

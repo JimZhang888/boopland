@@ -1,9 +1,10 @@
 (() => {
   'use strict';
-  // Each row is one message in the same eight languages as the lobby.
+  // Each row is one message in the same fourteen languages as the lobby.
   const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const messages=Object.fromEntries(langs.map(l=>[l,{}]));
   const rows={
+    fine:"底部菱形预示塔顶的去向。叠满两球后，捏住筒底慢拖可微调。|The diamond predicts the tip. With two scoops or more, drag the base for finer control.|下のひし形は先端の予測位置。２段からはコーンの下側をドラッグして微調整。|아래 마름모는 꼭대기의 예상 위치예요. 두 단부터 밑부분을 끌면 미세 조정돼요.|Le losange indique où va le sommet. Dès deux boules, glisse la base pour ajuster.|Die Raute zeigt, wohin die Spitze schwingt. Ab zwei Kugeln unten ziehen für feine Bewegungen.|El rombo anticipa la cima. Con dos bolas o más, arrastra la base para afinar.|O losango prevê o topo. A partir de duas bolas, arraste a base para ajustar.|Hình thoi dự báo vị trí đỉnh. Từ hai viên, kéo phần đáy để chỉnh nhẹ.|Baklava işareti tepenin gideceği yeri gösterir. İki toptan sonra ince ayar için tabanı sürükle.|Wajik menunjukkan arah puncak. Mulai dua bola, seret bagian bawah untuk gerak halus.|底部菱形預示塔頂的去向。疊滿兩球後，捏住筒底慢拖可微調。|Ромб внизу показывает, куда качнётся верхушка. От двух шариков тяни за низ для точной настройки.|Il rombo prevede lo spostamento della cima. Da due palline in poi trascina la base per movimenti fini.",
     title:'冰淇淋别倒！|Wobble Cone!|ぐらぐらアイス！|아이스크림 지키기|Cornet en équilibre|Wackeleis!|¡Que no se caiga!|Segura o sorvete!|Kem đừng đổ!|Dondurma düşmesin!|Es Krim Jangan Jatuh!|冰淇淋別倒！|Удержи мороженое!|Non far cadere il gelato!',
     help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielanleitung|Cómo jugar|Como jogar|Cách chơi|Nasıl oynanır|Cara bermain|怎麼玩|Как играть|Come si gioca',
     field:'左右拖动，也可以用方向键移动甜筒|Drag or use the arrow keys to move the cone|ドラッグか矢印キーでコーンを移動|드래그하거나 방향키로 콘을 옮기세요|Déplace le cornet en glissant ou avec les flèches|Die Waffel ziehen oder mit Pfeiltasten bewegen|Arrastra el cono o usa las flechas|Arraste a casquinha ou use as setas|Kéo ngang hoặc dùng phím mũi tên để di chuyển ốc quế|Külahı yana sürükle veya yön tuşlarıyla taşı|Geser kerucut es krim ke samping atau gunakan tombol panah|左右拖曳，也可以用方向鍵移動甜筒|Двигай рожок влево и вправо пальцем или стрелками|Trascina il cono a destra o sinistra oppure usa le frecce',

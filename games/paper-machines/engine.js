@@ -20,7 +20,11 @@ const levelData=[
  {budget:50,goal:1440,points:[[0,470],[490,470],[720,410],null,[865,470],[1700,470]]},
  {budget:50,goal:1460,points:[[0,470],[540,470],[580,446],[620,446],[660,470],[730,470],[775,432],[825,432],[870,470],[970,470],[1010,452],[1060,452],[1110,470],[1740,470]]},
  {budget:52,goal:1500,cargo:true,points:[[0,470],[540,470],[800,420],[940,420],[1190,470],[1800,470]],blocks:[[1260,450],[1302,450]]},
- {budget:100,goal:1900,sandbox:true,points:[[0,470],[650,470],[800,425],[950,470],[1100,470],null,[1200,470],[2200,470]],blocks:[[1520,450],[1520,410],[1562,450]]}
+ {budget:100,goal:1900,sandbox:true,points:[[0,470],[650,470],[800,425],[950,470],[1100,470],null,[1200,470],[2200,470]],blocks:[[1520,450],[1520,410],[1562,450]]},
+ // Independent component trials follow the original twelve courses and the sandbox.
+ {budget:25,goal:1180,lab:'rope',bay:[960,1142],points:[[0,470],[480,470],[640,450],[730,450],[890,470],[1570,470]]},
+ {budget:28,goal:1230,lab:'spring',gates:[[625,306,26],[915,315,26]],points:[[0,470],[510,470],[625,445],[720,470],[845,470],[915,452],[1020,470],[1560,470]]},
+ {budget:19,goal:1240,lab:'ballast',plate:[674,796],points:[[0,470],[515,470],[615,470],[845,470],[950,445],[1070,470],[1600,470]]}
 ];
 function cab(){return{id:1,type:'cab',x:220,y:384,a:0,len:120};}
 function example(type='rover'){
@@ -64,6 +68,29 @@ function validParts(raw){
  for(const p of raw.filter(p=>linkTypes.includes(p.type)))if(p.aid===p.bid||!ids.has(p.aid)||!ids.has(p.bid)||!raw.some(b=>b.id===p.aid&&!linkTypes.includes(b.type))||!raw.some(b=>b.id===p.bid&&!linkTypes.includes(b.type)))return null;
  return copy(raw);
 }
+// Validate a real load path. An ornamental cable between two already joined
+// pieces cannot tow a wheel or support a suspended mass.
+function instrument(parts,lab){
+ if(!lab)return null;
+ const frame=graph(parts.filter(p=>!linkTypes.includes(p.type)));
+ for(const p of parts){
+  if(lab==='ballast'){
+   if(p.type==='ballast'&&frame.seen.has(p.id))return p;
+   continue;
+  }
+  if(p.type!==(lab==='rope'?'wheel':'ballast'))continue;
+  if(frame.conn.some(c=>c.a.id===p.id||c.b.id===p.id))continue;
+  const links=parts.filter(l=>l.aid===p.id||l.bid===p.id);
+  if(!links.length||links.some(l=>l.type!==lab))continue;
+  const anchors=new Set();
+  for(const l of links){
+   const id=l.aid===p.id?l.bid:l.aid,point=l.aid===p.id?l.pb:l.pa;
+   if(frame.seen.has(id))anchors.add(id+':'+point.x+':'+point.y);
+  }
+  if(anchors.size>=(lab==='rope'?1:2))return p;
+ }
+ return null;
+}
 class Simulation{
  constructor(parts,index){
  this.parts=copy(parts);this.level=levelData[index];this.engine=Engine.create({positionIterations:10,velocityIterations:8,constraintIterations:6});this.engine.gravity.y=1;
@@ -79,6 +106,10 @@ class Simulation{
  b.gameId=p.id;b.design=p;this.bodies.set(p.id,add(b));
  }
  this.cab=this.bodies.get(1);
+ if(this.level.lab){
+  const part=instrument(parts,this.level.lab);
+  this.sensor={id:part?.id,passed:0,hold:0,ready:false};
+ }
  const local=(b,p)=>({x:p.x-b.position.x,y:p.y-b.position.y});
  for(const c of connections(parts)){
  const a=this.bodies.get(c.a.id),b=this.bodies.get(c.b.id),pt={x:(c.a.x+c.b.x)/2,y:(c.a.y+c.b.y)/2};
@@ -94,6 +125,26 @@ class Simulation{
  if(this.level.bridge){const[x,y,w]=this.level.bridge,b=add(Bodies.rectangle(x,y,w,18,{density:.003,friction:1,label:'bridge'}));this.bridge=b;this.terrain.push(b);add(Constraint.create({bodyA:b,pointA:{x:0,y:0},pointB:{x,y},length:0,stiffness:1}));}
  for(const [x,y]of this.level.blocks||[]){const b=add(Bodies.rectangle(x,y,38,38,{friction:.3,density:.0008,chamfer:{radius:2},label:'crate'}));this.blocks.push(b);}
  if(this.level.cargo){this.cargo=add(Bodies.rectangle(220,339,32,32,{density:.003,friction:.7,frictionStatic:1,frictionAir:.003,chamfer:{radius:2},label:'cargo'}));}
+ }
+ // Sample the actual part in world space at the same 120 Hz as the engine.
+ trial(dt){
+  const sensor=this.sensor,part=this.bodies.get(sensor.id);
+  if(!part||this.broken){this.status='assembly'+levelData.indexOf(this.level);return;}
+  const {x,y}=part.position,{bay,gates,plate}=this.level;
+  if(bay){
+   sensor.ready=x>=bay[0]&&x<=bay[1]&&y<470&&part.speed<2;
+  }else if(gates){
+   const gate=gates[sensor.passed];
+   if(gate&&x>=gate[0]){
+    if(Math.abs(y-gate[1])>gate[2]){this.status=y<gate[1]?'tooHigh':'tooLow';return;}
+    sensor.passed++;
+   }
+   sensor.ready=sensor.passed===gates.length;
+  }else if(!sensor.ready){
+   const stopped=x>=plate[0]&&x<=plate[1]&&this.brake&&part.speed<1&&this.cab.speed<1;
+   sensor.hold=stopped?sensor.hold+dt/1000:0;
+   if(sensor.hold>=.6)sensor.ready=true;
+  }
  }
  step(dt=1000/120){
  if(this.status!=='run')return;const ratio=dt/(1000/60);
@@ -114,11 +165,13 @@ class Simulation{
  }
  if(this.cab.position.y>760||this.cab.position.x>2400||this.cab.position.x<-50){this.status='fallen';return;}
  if(this.cargo&&this.cargo.position.y>730){this.status='cargoLost';return;}
+ if(this.sensor){this.trial(dt);if(this.status!=='run')return;}
  if(!this.level.sandbox){const c=this.cab.position;let done=c.x>=this.level.goal&&c.x<this.level.goal+250&&c.y<550&&Math.abs(Math.atan2(Math.sin(this.cab.angle),Math.cos(this.cab.angle)))<1.2&&this.cab.speed<3;
+ if(this.sensor)done=done&&this.sensor.ready;
  if(this.cargo)done=done&&this.cargo.position.x>this.level.goal-35&&this.cargo.position.x<this.level.goal+250&&this.cargo.position.y<530;
  this.goalHold=done?this.goalHold+dt/1000:0;if(this.goalHold>.6)this.status='win';}
  }
- snapshot(){return{t:this.t,status:this.status,x:this.cab.position.x,y:this.cab.position.y,angle:this.cab.angle,broken:this.broken,cargo:this.cargo?copy(this.cargo.position):null,bodies:[...this.bodies.values()].map(b=>({id:b.gameId,x:b.position.x,y:b.position.y,a:b.angle,v:b.speed}))};}
+ snapshot(){return{...(this.sensor?{sensor:copy(this.sensor)}:{}),t:this.t,status:this.status,x:this.cab.position.x,y:this.cab.position.y,angle:this.cab.angle,broken:this.broken,cargo:this.cargo?copy(this.cargo.position):null,bodies:[...this.bodies.values()].map(b=>({id:b.gameId,x:b.position.x,y:b.position.y,a:b.angle,v:b.speed}))};}
 }
 const missions=[
  ['solo'],['cost',9],['time',8],['solo'],['time',8],['cost',18],
@@ -132,6 +185,6 @@ function medal(level,parts,run){
  if(kind==='clean')return run.broken===0;
  return parts.filter(p=>p.type==='motor').length===1;
 }
-const api={missions,medal,kinds,linkTypes,levels:levelData,cab,example,sockets,cost,anchors,connections,graph,validParts,Simulation,copy,dist,clamp};
+const api={instrument,missions,medal,kinds,linkTypes,levels:levelData,cab,example,sockets,cost,anchors,connections,graph,validParts,Simulation,copy,dist,clamp};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PaperMachine=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -35,7 +35,7 @@
   let s=saved||fresh(pick,data.endless,data.slow);
   let active=false,panel='',pending,frame=0,last=0,lag=0,time=0,grace=0;
   const panelHistory=[];
-  let pointer=null, held=0,keyboard=0,context,status='';
+  let pointer=null, grip=null, held=0,keyboard=0,context,status='';
   const playing=()=>['fall','hold','serve'].includes(s.phase);
   const turning=()=>['spill','cherry'].includes(s.phase);
   const finished=()=>['lost','win'].includes(s.phase);
@@ -115,7 +115,7 @@
   function clearInput(){
     held=keyboard=0;
     if(pointer!==null && game.hasPointerCapture(pointer))game.releasePointerCapture(pointer);
-    pointer=null;
+    pointer=grip=null;
     $('left').classList.remove('down');$('right').classList.remove('down');
   }
   function stop(){
@@ -124,7 +124,7 @@
   }
   function refresh(){
     if(!active)return;
-    art.draw(s,time);
+    art.draw(s,time,held||keyboard);
     setHint();
     if(!panel&&!document.hidden&&!frame&&!finished()&&(playing()||turning()||!reduced.matches))frame=requestAnimationFrame(tick);
   }
@@ -172,6 +172,7 @@
     const box=game.getBoundingClientRect();
     return (e.clientX-box.left)/box.width*400;
   }
+  const steering=e=>grip ? grip.base+(currentX(e)-grip.start)*.55 : currentX(e);
   const accepts=()=>active&&!panel&&(playing()||s.phase==='ready')&&!document.hidden;
   game.addEventListener('pointerdown',e=>{
     if(!accepts()||!e.isPrimary||e.button!==0||pointer!==null)return;
@@ -179,15 +180,18 @@
     keyboard=held=0;
     pointer=e.pointerId;game.setPointerCapture(pointer);
     game.focus({preventScroll:true});
-    initInput(currentX(e));
+    const start=currentX(e),box=game.getBoundingClientRect();
+    grip=s.k>=2&&Math.abs(start-s.x)<=32&&e.clientY>=box.bottom-box.height*.21
+      ?{start,base:s.x}:null;
+    initInput(steering(e));
   });
   game.addEventListener('pointermove',e=>{
-    if(pointer===e.pointerId&&accepts())move(s,currentX(e));
+    if(pointer===e.pointerId&&accepts())move(s,steering(e));
   });
   function release(e){
     if(e.pointerId!==pointer)return;
-    if(e.type==='pointerup'&&accepts())move(s,currentX(e));
-    pointer=null;
+    if(e.type==='pointerup'&&accepts())move(s,steering(e));
+    pointer=grip=null;
   }
   for(const k of ['pointerup','pointercancel','lostpointercapture'])game.addEventListener(k,release);
   game.addEventListener('contextmenu',e=>e.preventDefault());
@@ -258,6 +262,7 @@
       action('return',t('close'),exitPanel,true);
     }else if(panel==='help'){
       for(let i=1;i<=3;i++)paragraph(t('how'+i),'explain').dataset.num=i;
+      paragraph(t('fine'),'explain').dataset.num=4;
       paragraph(t('practice'),'muted');
       action('return',t('close'),exitPanel,true);
     }else if(panel==='confirm'){

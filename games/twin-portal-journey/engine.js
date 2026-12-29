@@ -18,6 +18,33 @@ class World{
  this.portals[index]=c.p;this.placements++;this.emit('placed',{index});return c;}
  jump(){this.jumpBuffer=.12;}
  grab(){if(this.held>=0){const b=this.boxes[this.held];const choices=[{x:this.player.x+this.face*34,y:this.player.y},{x:this.player.x,y:this.player.y-38}];const pos=choices.find(p=>!this.solids().some(r=>overlap({...b,...p},r)));if(!pos){this.emit('invalid',{reason:'drop'});return false;}Object.assign(b,pos,{held:false,vx:this.player.vx,vy:Math.min(0,this.player.vy)});this.held=-1;this.emit('drop');return true;}let index=this.boxes.findIndex(b=>Math.hypot(b.x-this.player.x,b.y-this.player.y)<65);if(index<0){this.emit('invalid',{reason:'near'});return false;}this.held=index;this.boxes[index].held=true;this.emit('grab');return true;}
+ toss(power){
+  if(this.held<0||!Number.isFinite(power)||power<0||power>1||this.won)return false;
+  const box=this.boxes[this.held];
+  if(!this.grab())return false; // Identical clearance checks to a short drop.
+  box.vx+=this.face*(95+205*power);
+  box.vy-=140+110*power;
+  box.lock=null;box.ground=false;
+  return true;
+ }
+ flight(power){
+  if(this.held<0)return [];
+  // Sample a separate world so the trail includes door exits, friction and collisions.
+  const ghost=new World(this.level);
+  if(!ghost.restore(this.snapshot()))return [];
+  ghost.gateOpen=this.gateOpen;ghost.input={...this.input};
+  ghost.coyote=this.coyote;ghost.jumpBuffer=this.jumpBuffer;
+  const b=ghost.boxes[this.held],path=[];
+  if(!ghost.toss(power))return [];
+  for(let i=0;i<=200;i++){
+   const rest=b.ground&&Math.abs(b.vx)<2;
+   if(i%5===0||rest||ghost.won)path.push({x:b.x,y:b.y,rest});
+   if(rest||ghost.won)break;
+   ghost.step();
+   if(ghost.events.at(-1)?.type==='boxReset')break;
+  }
+  return path;
+ }
  solids(){return this.gateOpen||!this.level.gate?this.level.solids:[...this.level.solids,this.level.gate];}
  openAt(b,p){if(!this.portals[0]||!this.portals[1])return false;const t={x:-p.n.y,y:p.n.x};return Math.abs(dot(b.x-p.x,b.y-p.y,t))+extent(b,t)<=R+.1;}
  skip(b,r,index){return this.portals.some((p,i)=>p&&p.solid===index&&this.openAt(b,p)&&dot(b.x-p.x,b.y-p.y,p.n)>-extent(b,p.n)-4&&(b.lock===i||this.exitClear(b,this.portals[1-i])));}

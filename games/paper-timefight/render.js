@@ -25,12 +25,12 @@ class Renderer{
  line(points,color=colors.ink,width=1.5,dash=[]){const c=this.ctx;c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.setLineDash([]);}
  poly(points,fill,stroke=colors.ink,width=1.5){const c=this.ctx;c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill();c.lineWidth=width;c.strokeStyle=stroke;c.stroke();}
  circle(x,y,r,fill,stroke=colors.ink,width=1.4){const c=this.ctx;c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
- draw(state,level,index,aim=true){
+ draw(state,level,index,aim=true,bend=null){
   // The simulation stops while the player aims. A new engine or replay
   // snapshot can share the previous timestamp but contain a different board.
   if(!this.dirty && state===this.lastState && state.time===this.lastTick &&
-     state.p.angle===this.lastAngle && aim===this.lastAim)return;
-  this.dirty=false;this.lastState=state;this.lastAngle=state.p.angle;this.lastAim=aim;
+     state.p.angle===this.lastAngle && aim===this.lastAim && bend===this.lastBend)return;
+  this.dirty=false;this.lastState=state;this.lastAngle=state.p.angle;this.lastAim=aim;this.lastBend=bend;
   if(this.lastTick!==state.time){
    this.lastTick=state.time;
    this.hand.setAttribute('transform','rotate('+state.time*6+' 51 62)');
@@ -68,12 +68,16 @@ class Renderer{
   }
   const p=state.p;
   if(aim&&state.status==='play'){
-   let x=p.x,y=p.y,vx=Math.cos(p.angle),vy=Math.sin(p.angle);
+   const moving=bend===null?null:state.turnable?.();
+   const origin=moving||p,angle=moving?bend:p.angle;
+   let x=origin.x,y=origin.y,vx=Math.cos(angle),vy=Math.sin(angle);
+   const radius=moving?.r??(p.held==='eraser'?7:4);
+   if(moving)this.circle(x,y,15,'#c2e7e66e','#387876',2.5);
    const edge=[{x:0,y:0,w:24,h:480},{x:696,y:0,w:24,h:480},{x:0,y:0,w:720,h:24},{x:0,y:456,w:720,h:24}];
    for(let bounce=0;bounce<2;bounce++){
-    let best=1,hit=null;for(const wall of [...level.walls,...edge]){const h=PaperFight.segmentBox(x,y,vx*900,vy*900,wall,4);if(h&&h.t<best){best=h.t;hit={...h,wall};}}
+    let best=1,hit=null;for(const wall of [...level.walls,...edge]){const h=PaperFight.segmentBox(x,y,vx*900,vy*900,wall,radius);if(h&&h.t<best){best=h.t;hit={...h,wall};}}
     const tx=x+vx*900*best,ty=y+vy*900*best;
-    this.line([[x,y],[tx,ty]],bounce?'#34768ac0':'#4b755f9e',1.65,[2,6]);
+    this.line([[x,y],[tx,ty]],moving?'#296e77':bounce?'#34768ac0':'#4b755f9e',moving?2.3:1.65,[2,6]);
     if(hit?.wall.kind==='mirror'&&bounce===0){this.circle(tx,ty,4,null,'#628d9c90',1);if(hit.nx)vx=-vx;if(hit.ny)vy=-vy;x=tx+vx*.2;y=ty+vy*.2;}
     else{this.line([[tx-3,ty-3],[tx+3,ty+3]],'#58796680',1);this.line([[tx+3,ty-3],[tx-3,ty+3]],'#58796680',1);break;}
    }

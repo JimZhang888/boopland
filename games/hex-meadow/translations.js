@@ -543,5 +543,22 @@
   Object.entries(compact).forEach(([locale, values]) => ['scoreShort','remainingShort','questDoneFree'].forEach((key,i) => { messages[locale][key]=values[i]; }));
   const terrainNames = {'zh-CN':['森林','村庄','河流','麦田'],en:['Forest','Village','River','Fields'],ja:['森','村','川','麦畑'],ko:['숲','마을','강','밀밭'],fr:['Forêt','Village','Rivière','Champs'],de:['Wald','Dorf','Fluss','Felder'],es:['Bosque','Aldea','Río','Campos'],'pt-BR':['Bosque','Vila','Rio','Campos'], "vi": ["Rừng","Làng","Sông","Lúa mì"], "tr": ["Orman","Köy","Nehir","Buğday"], "id": ["Hutan","Desa","Sungai","Gandum"], "zh-TW": ["森林","村莊","河流","麥田"], "ru": ["Лес","Деревня","Река","Пшеница"], "it": ["Foresta","Villaggio","Fiume","Grano"]};
   Object.entries(terrainNames).forEach(([locale,values]) => ['forestShort','villageShort','riverShort','meadowShort'].forEach((key,i) => {messages[locale][key]=values[i];}));
+  const trade = {
+    'zh-CN': ['点选后面的一块与手牌互换，也可以弃掉手牌补一块。两种操作都用掉一次换牌。','弃掉手牌，补一块'],
+    en: ['Trade your tile with either upcoming tile, or discard it and draw a new one. Each option costs one swap.','Discard and draw'],
+    ja: ['手元のタイルを次の2枚のどちらかと交換するか、捨てて引き直せます。どちらも交換を1回使います。','捨てて引き直す'],
+    ko: ['다음 두 타일 중 하나와 바꾸거나 손에 든 타일을 버리고 새로 뽑으세요. 둘 다 교환 1회를 써요.','버리고 다시 뽑기'],
+    fr: ['Échangez votre tuile avec une des deux suivantes ou défaussez-la pour en piocher une autre. Chaque choix coûte un échange.','Défausser et piocher'],
+    de: ['Tausche mit einem der nächsten beiden Plättchen oder wirf das aktuelle ab und ziehe nach. Beides kostet einen Tausch.','Abwerfen und nachziehen'],
+    es: ['Cambia tu ficha por una de las dos siguientes o descártala y roba otra. Ambas opciones gastan un cambio.','Descartar y robar'],
+    'pt-BR': ['Troque sua peça por uma das próximas duas ou descarte para comprar outra. As duas opções gastam uma troca.','Descartar e comprar'],
+    vi: ['Đổi ô đang cầm với một trong hai ô tiếp theo hoặc bỏ đi để rút ô mới. Mỗi cách tốn một lượt đổi.','Bỏ và rút ô mới'],
+    tr: ['Elindeki parçayı sıradaki iki parçadan biriyle değiştir veya atıp yenisini çek. İki işlem de bir değişim hakkı kullanır.','At ve yenisini çek'],
+    id: ['Tukar ubin di tangan dengan salah satu dari dua ubin berikutnya, atau buang dan ambil yang baru. Keduanya memakai satu kesempatan tukar.','Buang dan ambil lagi'],
+    'zh-TW': ['點選後面的一塊與手牌互換，也可以棄掉手牌補一塊。兩種操作都用掉一次換牌。','棄掉手牌，補一塊'],
+    ru: ['Поменяйте свою плитку на одну из двух следующих или сбросьте и возьмите новую. На любой вариант уходит один обмен.','Сбросить и взять новую'],
+    it: ['Scambia la tessera con una delle prossime due o scartala e pescane una nuova. Entrambe le opzioni costano uno scambio.','Scarta e pesca']
+  };
+  for (const [locale, [tradeRule, discard]] of Object.entries(trade)) Object.assign(messages[locale], { tradeRule, discard });
   BooplandI18n.register('hex', messages);
 })();

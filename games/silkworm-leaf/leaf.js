@@ -3,6 +3,7 @@
   'use strict';
   function design(rows, limit) {
     const w = rows[0].length, h = rows.length, start = rows.join(''), stem = start.indexOf('S');
+    const stems = Array.from(start, (v,i) => v === 'S' ? i : -1).filter(i => i >= 0);
     const edges = Array.from(start, (_, i) => {
       const a = [];
       if (i % w) a.push(i - 1);
@@ -15,8 +16,8 @@
     const bugs = count(start, 'R'), gold = count(start, 'Y');
 
     function flood(board, origin, visited, parent) {
-      const group = [origin];
-      visited[origin] = 1;
+      const group = Array.isArray(origin) ? origin.slice() : [origin];
+      for (const i of group) visited[i] = 1;
       for (const i of group) {
         for (const j of edges[i]) {
           if (board[j] !== '.' && !visited[j]) {
@@ -32,7 +33,7 @@
       if (board[i] !== 'g') return null;
       const cells = board.split(''), seen = new Uint8Array(cells.length);
       cells[i] = '.';
-      flood(cells, stem, seen);
+      flood(cells, stems, seen);
       const falling = [];
       cells.forEach((c, j) => {
         if (c === '.' || seen[j]) return;
@@ -47,11 +48,11 @@
     // An essential cut may be moved first: earlier removals cannot restore a
     // severed route, and a cut that already fell is redundant.
     function path(board) {
-      const parent = [], group = flood(board, stem, [], parent);
+      const parent = [], group = flood(board, stems, [], parent);
       let j = group.find(i => board[i] === 'Y');
       if (j == null) return [];
       const trail = [j];
-      while (j !== stem) trail.push(j = parent[j]);
+      while (board[j] !== 'S') trail.push(j = parent[j]);
       return trail;
     }
     function solve(board, left) {
@@ -76,7 +77,7 @@
       if (!board.includes('Y')) return 'won';
       return used >= limit ? 'empty' : 'play';
     }
-    return {w, h, start, stem, edges, bugs, gold, limit, bite, solve, path, outcome, count};
+    return {w, h, start, stem, stems, edges, bugs, gold, limit, bite, solve, path, outcome, count};
   }
   host.SilkLeaf = {design};
 })(globalThis);

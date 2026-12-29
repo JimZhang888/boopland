@@ -156,7 +156,8 @@ button:enabled:active,.round:active { transform:translateY(1.7px); box-shadow:no
 #contents p { text-wrap:pretty }
 #contents .foot { color:#786747; font-size:13px }
 #contents .example { width:100%; max-width:340px; justify-self:center }
-.tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+.tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+@media (max-width:540px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tabs button { font-size:14px; padding:6px; line-height:1.2; overflow-wrap:anywhere }
 .tabs button[aria-pressed=true] { background-color:#617b52; color:#fffef4; border-color:#516d48 }
 .level-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px }

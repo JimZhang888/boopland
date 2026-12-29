@@ -129,6 +129,16 @@
   }
   function apply(state, action) {
     if (!action || state.ended || state.actions.length >= 2000) return { ok: false };
+    if (action.kind === 'trade') {
+      const i = action.index;
+      if (state.swaps <= 0 || (i !== 1 && i !== 2)) return { ok: false };
+      // A trade spends one swap but keeps all three tiles and the draw order.
+      [state.queue[0], state.queue[i]] = [state.queue[i], state.queue[0]];
+      state.swaps--;
+      state.actions.push({ kind: 'trade', index: i });
+      state.ended = state.actions.length >= 2000;
+      return { ok: true, swapped: true };
+    }
     if (action.kind === 'swap') {
       if (state.swaps <= 0) return { ok: false };
       state.swaps--; state.queue.shift(); state.queue.push(draw(state));

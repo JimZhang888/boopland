@@ -4,6 +4,12 @@
   const t = (key,data) => BooplandI18n.t('doubleSprout.'+key,data);
   const key = 'boopland.doubleSprout.v1';
   const rows = Gardens.campaign.length, pairCount = Gardens.pairs.length*2;
+  const sizes=[rows,pairCount,Infinity,Gardens.rotation.length];
+  function fixedField(mode,id){
+    if(mode===1)return twinLevel(id);
+    if(mode===3)return {...Sprout.parse(Gardens.rotation[id]),rotation:true};
+    return Sprout.parse(Gardens.campaign[id]);
+  }
   const dateID = () => {
     const d = new Date();
     return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
@@ -47,20 +53,20 @@
     }
     data.unseen = prior.unseen===true;
     if(Array.isArray(prior.recent))data.recent=[...new Set(prior.recent.filter(i=>Number.isInteger(i)&&i>=0&&i<8))];
-    if(data.mode>2 || data.id >= [rows,pairCount,Infinity][data.mode]) { data.id=0; data.mode=0; }
+    if(data.mode>=sizes.length || data.id >= sizes[data.mode]) { data.id=0; data.mode=0; }
     // V1 kept only the latest attempt. A verified finish can also restore
     // a missing rating. Keep the best twin independent of a replay in progress.
-    for(let mode=0;mode<2;mode++)for(let i=0;i<(mode?pairCount:rows);i++) {
+    for(const mode of [0,1,3])for(let i=0;i<sizes[mode];i++) {
       const code=mode+'-'+i, n=prior.records?.[code];
       if([1,2,3].includes(n))data.records[code]=n;
-      if(prior.paths?.[code]===undefined&&(!mode||prior.bestTwins?.[code]===undefined))continue;
-      const board=mode?twinLevel(i):Sprout.parse(Gardens.campaign[i]);
+      if(prior.paths?.[code]===undefined&&(mode!==1||prior.bestTwins?.[code]===undefined))continue;
+      const board=fixedField(mode,i);
       const run=restoreField(data,prior,code,board);
-      const best=mode&&Sprout.replay(board,prior.bestTwins?.[code]);
+      const best=mode===1&&Sprout.replay(board,prior.bestTwins?.[code]);
       let win=best&&!best.seed?best:null;
       if(run&&!run.seed&&(!win||run.score>win.score))win=run;
       if(!win)continue;
-      if(mode)data.bestTwins[code]=win.path;
+      if(mode===1)data.bestTwins[code]=win.path;
       if(data.records[code]!==3) {
         if(!goals.has(code))goals.set(code,Sprout.solve(board).best);
         data.records[code]=Math.max(data.records[code]||0,Sprout.stars(win.score,goals.get(code)));
@@ -138,11 +144,11 @@
   const cropName=(side,value)=>t('names').split('|')[side*4+value];
   const join=stack=>stack.join(' → ') || '–';
   const laneText=ends=>t('pairLabel',{up:join(ends[0].map(v=>cropName(0,v))), down:join(ends[1].map(v=>cropName(1,v)))});
-  const modeNames=['fields','pairs','daily'];
+  const modeNames=['fields','pairs','daily','rotation'];
   let level,state,goal,code,change,dialog,modeTab,result,callout,accent,recovery;
   let future='', activeDay;
   let dragging=null, held=-1, freshInBook=[];
-  const fieldLabel=(mode,id)=>mode===0?t('bed',{n:id+1}):mode===1?t('twin',{n:Math.floor(id/2)+1,letter:id%2?'B':'A'}):t('day',{n:id+1});
+  const fieldLabel=(mode,id)=>mode===0?t('bed',{n:id+1}):mode===1?t('twin',{n:Math.floor(id/2)+1,letter:id%2?'B':'A'}):mode===3?t('rotation')+' '+(id+1):t('day',{n:id+1});
   const counters=()=>{
     const count=(mode,n,threshold)=>Array.from({length:n},(_,i)=>(data.records[mode+'-'+i] || 0)>=threshold).filter(Boolean).length;
     let twinWins=0;
@@ -160,12 +166,8 @@
       if (data.day!==was) id=0;
     }
     data.mode=mode; data.id=id; code=mode+'-'+id; change=null;
-    if(mode===0) level=Sprout.parse(Gardens.campaign[id]);
-    if(mode===1) {
-      level=twinLevel(id);
-      change=Gardens.pairs[Math.floor(id/2)].slice(1,3);
-    }
-    if(mode===2) level=Sprout.daily(data.day + id*218525);
+    level=mode===2?Sprout.daily(data.day + id*218525):fixedField(mode,id);
+    if(mode===1)change=Gardens.pairs[Math.floor(id/2)].slice(1,3);
     goal=Sprout.solve(level).best;
     activeDay=data.day;
     state=restoreField(data,data,code,level)||Sprout.replay(level);
@@ -282,6 +284,7 @@
     let {mode,id}=data;
     if(mode===0 && id+1===rows) setLevel(1,0);
     else if(mode===1 && id+1===pairCount) setLevel(2,dailyIndex());
+    else if(mode===3 && id+1===sizes[3])open('choose');
     else if(mode===2) {
       delete data.paths[code];delete data.guides[code];delete data.future[code];
       setLevel(mode,id+1);
@@ -302,7 +305,8 @@
       $('variety').setAttribute('aria-label',values.map((v,k)=>(k?'B':'A')+' '+cropName(s,v)).join(' · '));
       FieldArt.varieties($('variety'),s,values,data.id%2);
       note={key:'contrast',vars:{n:i+1,arrow:s?'↓':'↑'}};
-    } else if(data.mode===0 && data.id===0 && state.path==='2') note={key:'again'};
+    } else if(data.mode===3)note={key:'rotateTip'};
+    else if(data.mode===0 && data.id===0 && state.path==='2') note={key:'again'};
     else if(data.mode===0 && data.id===0 && !state.path) note={key:'lesson'};
     else if(data.mode===0 && data.id===1 && !state.path) note={key:'chainGoal'};
     else note={key:'guide'};
@@ -347,6 +351,9 @@
     $('hint').querySelector('use').setAttribute('href',recovery?'#branch':'#bulb');
     $('hint').lastElementChild.textContent=recovery?t('backSteps',{n:recovery.rewind}):t('hint');
     $('next').hidden=!result;
+    const nextKey=mode===3&&id+1===sizes[3]?'choose':'next';
+    $('next').firstElementChild.dataset.i18n=nextKey;
+    $('next').firstElementChild.textContent=t(nextKey);
     $('queue').setAttribute('aria-label',level.seeds.map((pair,i)=>t('seedLabel',{n:i+1})+' '+laneText(pair.map(v=>[v]))+
       (state.path[i]?' → '+t('plot',{n:state.path[i]}):'')).join('. '));
     $('ranks').setAttribute('aria-label',laneText([[0,1,2,3],[0,1,2,3]]));
@@ -375,7 +382,7 @@
       tab.onclick=()=>{modeTab=index;fillSheet();content.querySelectorAll('.tabs button')[modeTab].focus({preventScroll:true});};
     });
   }
-  const fieldSize=(m,i)=>(m===0?Sprout.parse(Gardens.campaign[i]):twinLevel(i)).seeds.length;
+  const fieldSize=(m,i)=>fixedField(m,i).seeds.length;
   function refreshDailyEntry() {
     const start=content.querySelector('button.primary');
     if(!start || dialog!=='choose' || modeTab!==2)return;
@@ -394,12 +401,12 @@
       refreshDailyEntry();
       start.onclick=()=>{sheet.close(); sync(); setLevel(2,dailyIndex());};
     } else {
-      append('p',t(modeTab===0?'fieldNote':'twinNote'));
+      append('p',t(modeTab===0?'fieldNote':modeTab===3?'rotateTip':'twinNote'));
       const group=append('div',null,'level-grid'+(modeTab===1?' twins':''));
-      const len=modeTab===0?rows:pairCount;
+      const len=sizes[modeTab];
       for(let i=0;i<len;i++) {
         if(modeTab===0 && i%12===0) append('h3',t('chapters').split('|')[i/12],'',group);
-        const label=modeTab===0?i+1:(Math.floor(i/2)+1)+(i%2?'B':'A');
+        const label=modeTab!==1?i+1:(Math.floor(i/2)+1)+(i%2?'B':'A');
         const button=append('button',label,'',group);
         const rating=data.records[modeTab+'-'+i]||0, resume=data.paths[modeTab+'-'+i];
         button.setAttribute('aria-current',String(selected&&data.id===i));
@@ -421,7 +428,7 @@
     canvas.width=560; canvas.height=226;
     canvas.setAttribute('role','img'); canvas.setAttribute('aria-label',$('ranks').getAttribute('aria-label'));
     FieldArt.ranks(canvas);
-    for(const key of ['chain','limit','scoring','keys']) append('p',t(key),key==='keys'?'foot':'');
+    for(const key of ['chain','limit','rotateTip','scoring','keys']) append('p',t(key),key==='keys'?'foot':'');
     append('p',saveNote(),'foot');
   }
   function journal() {

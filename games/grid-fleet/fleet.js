@@ -192,6 +192,45 @@ const GridFleet = (() => {
     }
     return {rows,cols};
   }
+  // Build a fresh chart with a proof of a no-guess route. The simulated
+  // solver only uses public information. When it stalls, add a water clue
+  // to the opening, never a free hit or a solution marker for the player.
+  function practice(level,seed) {
+    const [map]=puzzles[level], b=boards[map], n=b.size;
+    const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const fleet=b.randomFleet(random).map(({bow,r})=>({bow,r}));
+    const trial=b.createMatch(fleet,fleet,true), known=[];
+    const hull=fleet.flatMap(b.body);
+    const clue=cell=>{known.push(cell);trial.fire(cell);};
+    for (let k=0; k<3-level%3; k++) clue(pick(hull.filter(c=>!known.includes(c)),random));
+    while (trial.winner===null) {
+      const log=trial.history(0), seen=new Set(log.map(h=>h.cell));
+      const lines=remaining(b,fleet,log);
+      const open=new Set(), sure=new Set();
+      for (const i of b.names.keys()) {
+        const fits=b.fits(log,i,lines);
+        for (const p of fits) for (const c of p.cells) if (!seen.has(c)) open.add(c);
+        for (const c of fits[0]?.cells || []) {
+          if (!seen.has(c) && fits.every(p=>p.cells.includes(c))) sure.add(c);
+        }
+      }
+      let narrow=null, gap=Infinity;
+      for (let axis=0; axis<2; axis++) for (let i=0; i<n; i++) {
+        const need=(axis ? lines.cols : lines.rows)[i];
+        if (!need) continue;
+        const cells=[...open].filter(c=>(axis ? c%n : Math.floor(c/n))===i);
+        if (cells.length===need) cells.forEach(c=>sure.add(c));
+        else if (cells.length-need<gap) { narrow=cells;gap=cells.length-need; }
+      }
+      if (sure.size) {
+        for (const c of sure) trial.fire(c);
+      } else {
+        // A line with the least slack needs the fewest extra clues.
+        clue(pick(narrow.filter(c=>!hull.includes(c)),random));
+      }
+    }
+    return {fleet,known};
+  }
   // Medals are independent of the current fleet, shot transcript and pencil notes.
   function records(raw) {
     const valid = (n,max)=>Number.isInteger(n) && n>=0 && n<max;
@@ -204,5 +243,5 @@ const GridFleet = (() => {
     return [0,1].map(i=>Array.isArray(raw?.[i])
       ? [...new Set(raw[i].slice(0,board.size**2).filter(c=>board.water.includes(c)))] : []);
   }
-  return Object.freeze({...boards[0],boards,puzzles,remaining,records,notes});
+  return Object.freeze({...boards[0],boards,puzzles,remaining,practice,records,notes});
 })();

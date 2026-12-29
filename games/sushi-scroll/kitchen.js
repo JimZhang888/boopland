@@ -114,5 +114,46 @@
     return level;
   });
   const studio={id:levels.length,rows:2,start:blank,tools:[0,0,0,0,0,0],limit:Infinity};
-  root.SushiKitchen={levels,studio,blank,shapes,paint,slice,rotate,footprint,compare,solve};
+  // Build a fresh two-ring order by actually stamping the strips. The
+  // solver then sets the budget after considering both rolling directions.
+  // Album rolls can also become puzzles, even when single stamps are needed.
+  function order(seed,design) {
+    let state=seed>>>0;
+    function pick(n){
+      state=(Math.imul(state,1664525)+1013904223)>>>0;
+      return Math.floor(state/4294967296*n);
+    }
+    const tools=design?Array(5).fill(0):Array.from({length:4},()=>1+pick(5));
+    const level={id:studio.id+1,rows:2,start:blank,target:design,tools,seed,design};
+    if(design){
+      const colors=[...new Set(design)].filter(v=>v!=='0');
+      for(const color of colors){
+        const first=pick(5);
+        for(let i=0;i<5;i++){
+          tools[color-1]=1+(first+i)%5;
+          if(solve(level,blank))break;
+          tools[color-1]=0;
+        }
+      }
+    }else{
+      // Reduced patterns with only a couple of fillings are too close to
+      // the introductory recipes. Keep the most layered of this small batch.
+      let depth=-1;
+      for(let attempt=0;attempt<10;attempt++){
+        let strip=blank;
+        for(let j=0;j<8;j++) strip=paint(level,strip,1+pick(4),pick(6)+(j%2)*6);
+        level.target=slice(strip,!!pick(2));
+        const {moves}=solve(level,blank);
+        const ink=moves.reduce((n,[c])=>n+shapes[tools[c-1]].length,0);
+        const layers=ink-strip.replaceAll('0','').length;
+        const quality=moves.length+Math.min(layers,3)+new Set(strip.replaceAll('0','')).size;
+        if(quality>depth){depth=quality;design=level.target}
+        if(quality>=13)break;
+      }
+      level.target=design;
+    }
+    level.limit=solve(level,blank).moves.length;
+    return level;
+  }
+  root.SushiKitchen={levels,studio,blank,shapes,paint,slice,rotate,footprint,compare,solve,order};
 })(typeof window==='undefined'?module.exports:window);

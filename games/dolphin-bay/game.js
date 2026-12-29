@@ -192,15 +192,16 @@
 
   function cue(){
     const ready=state==='ready', prompt=$('prompt');
-    const beat=s.steps.find(b=>b.release>=s.t-.21);
+    const split=!ready&&state==='playing'&&s.steps.some(b=>b.split&&!b.split.side&&b.start<s.t+1.32);
+    const beat=course.guidance(s).find(b=>b.release>=s.t-.21);
     const active=beat&&beat.start<s.t+.14;
     const now=active&&s.held&&s.t>beat.release-.09;
     const teach=s.index===0||s.index===1||(!s.chain&&s.misses);
-    prompt.toggleAttribute('hidden', !!panel||(!ready&&(!teach||state!=='playing'||s.flight||!active||innerHeight<420)));
+    prompt.toggleAttribute('hidden', !!panel||(!ready&&!split&&(!teach||state!=='playing'||s.flight||!active||innerHeight<420)));
     if(!prompt.hidden){
-      const value=t(ready?'ready':now?'up':'hold');
+      const value=t(split?'split':ready?'ready':now?'up':'hold');
       if($('cue').textContent!==value)$('cue').textContent=value;
-      prompt.classList.toggle('now',!!now);
+      prompt.classList.toggle('now',!split&&!!now);
     }
   }
   function down(id){
@@ -315,7 +316,7 @@
   }
   function guide(time){
     const ready=state==='ready';
-    for(const beat of s.steps){
+    for(const beat of course.guidance(s)){
       const x=X(beat.release),y=sea+beat.j.d;
       if(x>w+30)break;
       if(beat.tuck&&s.t>beat.tuck-.28&&s.t<beat.tuck+.23&&!s.held){
@@ -361,16 +362,26 @@
   }
   function rings(front,time){
     for(const r of s.rings){
-      const x=X(r.at),y=sea-r.y;
+      const x=X(r.at);
       if(x>w+52)break;
       if(r.status||x<0)continue;
+      const split=r.beat.split;
+      if(split&&!split.side){
+        if(!front){
+          ctx.save();ctx.setLineDash([4,6]);
+          art.line('M'+x+' '+(sea-Math.max(r.y,r.altY)+r.r)+'V'+(sea-Math.min(r.y,r.altY)-r.r),'#fff7d8',3);
+          ctx.restore();
+        }
+        art.ring(x,sea-r.altY,r.r,front,x-anchor<25,false);
+      }
+      const height=split?.side==='quick'?r.altY:r.y,y=sea-height;
       if(!front){
         const pulse=.5+.5*Math.sin(time*4+r.order);
         art.oval(x,y,r.r*.82,r.r*1.22,'#fff3ad36');
         art.glint(x+30,y-22,.8+pulse*.54,'#eca747');
         art.glint(x-34,y+11,.45+pulse*.4,'#fff7d6');
       }
-      art.ring(x,y,r.r,front,x-anchor<25,r.y<0);
+      art.ring(x,y,r.r,front,x-anchor<25,height<0);
     }
   }
   function effects(){

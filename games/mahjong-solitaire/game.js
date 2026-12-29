@@ -302,6 +302,7 @@
   }
   let previousZoom = false;
   function render() {
+    endTrial();
     const state = currentGame(), active = session || savedSession;
     buildBoard(state);
     if (previousZoom !== zoomed) { previousZoom = zoomed; layoutBoard(); }
@@ -390,6 +391,53 @@
       $('result-dialog').scrollTop = 0;
     }
   }
+  // Hold a candidate to compare what it would open. No moves, hints or
+  // undo entries are recorded. A short tap still commits immediately.
+  let trial = null;
+  function endTrial(event) {
+    if (!trial || (event?.pointerId != null && trial.pointer !== event.pointerId)) return;
+    clearTimeout(trial.timer);
+    if (trial.shown) {
+      if (trial.pointer != null) panPointer = trial.pointer;
+      for (const id of trial.pair) tileElements[id].classList.remove('lifted');
+      for (const id of trial.opens) tileElements[id].classList.remove('uncovered');
+      updateMessage();
+    }
+    trial = null;
+  }
+  function tryPair(id, pointer = null) {
+    if (trial || !session || selected === null || review || anyDialog()) return;
+    const game = session.game, pair = [selected, id];
+    const after = E.removePair(game, ...pair);
+    if (!after.ok) return;
+    trial = { pair, pointer };
+    const show = () => {
+      trial.shown = true;
+      trial.opens = E.released(game, pair);
+      for (const n of pair) tileElements[n].classList.add('lifted');
+      for (const n of trial.opens) tileElements[n].classList.add('uncovered');
+      $('message').textContent = t('opens', { n: trial.opens.length }) +
+        ' · ' + t('available') + ' ' + E.pairs(game).length + ' → ' + E.pairs(after.state).length;
+    };
+    if (pointer === null) show();
+    else trial.timer = setTimeout(show, 320);
+  }
+  $('board').addEventListener('pointerdown', event => {
+    const tile = event.target.closest('.tile');
+    if (tile && event.button === 0 && event.isPrimary) tryPair(+tile.dataset.id, event.pointerId);
+  });
+  $('board').addEventListener('contextmenu', event => {
+    if (trial) event.preventDefault();
+  });
+  window.addEventListener('pointerup', endTrial);
+  window.addEventListener('pointercancel', endTrial);
+  window.addEventListener('blur', endTrial);
+  $('board').addEventListener('keydown', event => {
+    if (event.key === 'Shift' && !event.repeat) tryPair(focused);
+  });
+  window.addEventListener('keyup', event => {
+    if (event.key === 'Shift' && trial?.pointer === null) endTrial();
+  });
   function choose(id) {
     if (!session || anyDialog() || review) return;
     const game = session.game, tile = game.tiles[id], availability = E.access(game,id);
@@ -619,6 +667,7 @@
     if (!drag || event.pointerId !== drag.pointer) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    endTrial(event);
     drag.moved = true;
     $('viewport').scrollLeft = drag.left - dx; $('viewport').scrollTop = drag.top - dy;
   });

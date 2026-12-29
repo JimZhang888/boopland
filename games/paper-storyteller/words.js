@@ -531,9 +531,25 @@ goals:['{a} já abrigou {b}','{a} já se molhou na chuva','{a} termina com a rou
     ]
   }
 };
+const variants={
+  'zh-CN': {"original":"原篇","rewrite":"改写篇","rewriteRule":"改写同一篇故事。每格都要有用，删掉任意一格都应让至少一个目标落空。"},
+  'en': {"original":"Originals","rewrite":"Rewrites","rewriteRule":"Rewrite the story. Every panel must matter. Removing any one must break at least one goal."},
+  'ja': {"original":"本編","rewrite":"別の結末","rewriteRule":"同じ物語を書き換えよう。どのコマを抜いても、目標が一つ以上達成できなくなるように。"},
+  'ko': {"original":"원작","rewrite":"다시 쓰기","rewriteRule":"이야기를 바꿔 보세요. 어느 한 칸을 빼도 목표를 하나 이상 놓쳐야 해요."},
+  'fr': {"original":"Originaux","rewrite":"Variantes","rewriteRule":"Réécris l’histoire. Chaque case doit compter. En retirer une doit faire échouer au moins un objectif."},
+  'de': {"original":"Originale","rewrite":"Varianten","rewriteRule":"Schreibe die Geschichte um. Jedes Bild muss nötig sein. Ohne ein beliebiges Bild soll mindestens ein Ziel scheitern."},
+  'es': {"original":"Originales","rewrite":"Variantes","rewriteRule":"Reescribe el cuento. Cada viñeta debe importar. Al quitar cualquiera debe fallar al menos un objetivo."},
+  'pt-BR': {"original":"Originais","rewrite":"Reescritas","rewriteRule":"Reescreva a história. Cada quadro é essencial. Tirar qualquer um deve impedir pelo menos uma meta."},
+  'vi': {"original":"Bản gốc","rewrite":"Viết lại","rewriteRule":"Viết lại câu chuyện. Mỗi khung đều cần thiết. Bỏ bất kỳ khung nào cũng phải làm hỏng ít nhất một mục tiêu."},
+  'tr': {"original":"Özgün","rewrite":"Yeni öykü","rewriteRule":"Öyküyü yeniden yaz. Her kare gerekli olsun. Hangi kareyi çıkarırsan çıkar en az bir hedef bozulmalı."},
+  'id': {"original":"Asli","rewrite":"Versi lain","rewriteRule":"Tulis ulang kisahnya. Setiap panel harus penting. Menghapus satu panel mana pun harus menggagalkan setidaknya satu tujuan."},
+  'zh-TW': {"original":"原篇","rewrite":"改寫篇","rewriteRule":"改寫同一篇故事。每格都要有用，刪掉任意一格都應讓至少一個目標落空。"},
+  'ru': {"original":"Оригиналы","rewrite":"Варианты","rewriteRule":"Перепиши историю. Каждый кадр нужен. Если убрать любой из них, хотя бы одна цель должна стать недостижимой."},
+  'it': {"original":"Originali","rewrite":"Varianti","rewriteRule":"Riscrivi la storia. Ogni vignetta deve contare. Togliendone una qualsiasi deve saltare almeno un obiettivo."}
+};
 const dictionaries={};
 for(const [lang,d] of Object.entries(data)){
- const out={};const ui=d.ui.split('|');
+ const out={...variants[lang]};const ui=d.ui.split('|');
  if(ui.length!==uiKeys.length)throw new Error('UI dictionary mismatch '+lang+' '+ui.length+'/'+uiKeys.length);
  uiKeys.forEach((k,i)=>out[k]=ui[i]);
  ['m','n','e'].forEach((k,i)=>out['name_'+k]=d.names[i]);

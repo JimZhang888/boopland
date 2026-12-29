@@ -31,6 +31,27 @@
     L(16,'gift rain handoff festival bench', ['handoff:e:m','rain:m:n','gift:m:n','rain:n:e','handoff:m:e','festival:e:n'],[R('passed','e','m'),R('passed','m','e'),R('help','n','e'),R('umbrella','n'),R('lit','e','n')], {umbrella:'m', lantern:'e'}),
     L(17,'rumor archive bench apology workshop handoff festival', ['rumor:m:n','archive:e','bench:e:m','apology:m:n','workshop:m:n','handoff:m:e','bench:e:n','festival:e:n'],[R('archived','e'),R('learned','e','m'),R('forgave','m','n'),R('made','m'),R('lantern','e'),R('lit','e','n'),R('allfriends'),R('peace')])
   ];
+  // An independent second draft of each story. The sample boards only drive hints.
+  const rewrites = [
+    L(0,'umbrella rain gift', ['umbrella:e','rain:e:m','rain:e:n'],[R('help','e','m'),R('help','e','n')]),
+    L(1,'rain tea bench', ['rain:m:n','tea:m','rain:n:e','tea:e'],[R('rained','m'),R('rained','e'),R('wet','n'),R('dry','m'),R('dry','e')]),
+    L(2,'umbrella gift rain', ['umbrella:n','gift:n:m','rain:m:e','gift:m:e'],[R('found','n'),R('help','m','e'),R('umbrella','e')]),
+    L(3,'rain tea bench archive', ['rain:m:e','tea:e','archive:n','bench:n:e'],[R('rained','e'),R('wet','m'),R('learned','n','e')]),
+    L(4,'umbrella rain gift bench', ['umbrella:e','rain:e:m','gift:e:n','rain:n:m','bench:e:n'],[R('allfriends'),R('help','e','m'),R('help','n','m')]),
+    L(5,'umbrella rain gift tea', ['umbrella:n','rain:n:e','gift:n:e','rain:e:m','gift:e:m','rain:m:n'],[R('help','n','e'),R('help','e','m'),R('help','m','n')]),
+    L(6,'bench rumor', ['bench:m:n','rumor:n:m','bench:m:e','bench:n:e'],[R('met','m','n'),R('blame','n','m'),R('friend','m','e'),R('friend','n','e')]),
+    L(7,'rumor archive apology bench', ['rumor:e:m','archive:n','bench:n:e','apology:e:m'],[R('learned','n','e'),R('forgave','e','m')]),
+    L(8,'rumor archive bench apology', ['rumor:n:e','archive:e','bench:e:m','bench:m:n','apology:n:e','rumor:e:m'],[R('learned','e','m'),R('learned','m','n'),R('forgave','n','e'),R('blame','e','m')]),
+    L(9,'rumor archive bench apology', ['rumor:n:e','archive:m','bench:m:e','bench:m:n','apology:n:e'],[R('learned','m','e'),R('learned','m','n'),R('forgave','n','e'),R('allfriends')]),
+    L(10,'rumor archive apology bench', ['rumor:m:n','rumor:n:e','archive:m','apology:m:n','bench:m:n','apology:n:e'],[R('forgave','m','n'),R('learned','m','n'),R('forgave','n','e'),R('peace')]),
+    L(11,'rain tea rumor archive apology', ['rain:e:n','rumor:e:m','archive:e','tea:e','apology:e:m'],[R('rained','e'),R('wet','n'),R('dry','e'),R('forgave','e','m')]),
+    L(12,'archive bench workshop festival', ['archive:n','bench:n:m','bench:m:e','workshop:e:m','festival:e:m'],[R('learned','n','m'),R('learned','m','e'),R('made','e'),R('lit','m','e')]),
+    L(13,'tea archive bench workshop festival', ['tea:m','archive:e','bench:e:m','workshop:e:m','festival:e:m'],[R('wet','n'),R('learned','e','m'),R('made','e'),R('lit','e','m')],{wet:['m','n']}),
+    L(14,'archive bench workshop handoff festival', ['archive:m','bench:m:n','workshop:n:m','handoff:n:e','bench:n:e','festival:n:e'],[R('made','n'),R('passed','n','e'),R('learned','n','e'),R('lit','n','e')]),
+    L(15,'rumor archive apology workshop handoff festival', ['rumor:n:e','archive:n','apology:n:e','workshop:e:n','handoff:e:n','festival:n:e'],[R('forgave','n','e'),R('passed','e','n'),R('lit','n','e')]),
+    L(16,'gift rain handoff festival bench', ['gift:m:e','rain:e:n','handoff:e:n','gift:e:n','rain:n:m','festival:n:m'],[R('help','e','n'),R('help','n','m'),R('passed','e','n'),R('umbrella','n'),R('lit','n','m')],{umbrella:'m',lantern:'e'}),
+    L(17,'rumor archive bench apology workshop handoff festival', ['rumor:e:m','archive:e','apology:e:m','rumor:e:n','apology:e:n','workshop:m:e','handoff:m:n','festival:n:e'],[R('forgave','e','m'),R('forgave','e','n'),R('made','m'),R('passed','m','n'),R('lit','n','e'),R('peace')])
+  ].map(l=>({...l,rewrite:true}));
   function initialState(level) {
     const s = {people:{},friends:[],blames:[],umbrella:level.initial.umbrella || null,lantern:{owner:level.initial.lantern || null,fixed:!!level.initial.lantern,lit:false},history:[],festival:[]};
     PEOPLE.forEach(p=>s.people[p]={wet:(level.initial.wet || []).includes(p),knows:false});
@@ -120,18 +141,32 @@
     let s=initialState(level);const frames=[];
     for(let i=0;i<level.size;i++){const result=step(s,board[i],level);s=result.state;frames.push(result);}
     const goals=level.goals.map(r=>satisfies(s,r));
-    return {state:s,frames,goals,complete:frames.every(f=>f.valid)&&goals.every(Boolean)};
+    const full=frames.every(f=>f.valid)&&goals.every(Boolean);
+    const spare=[];
+    // Omit one event at a time and replay the consequences, without matching an answer key.
+    if(level.rewrite && full) for(let i=0;i<level.size;i++){
+      const trimmed=board.slice();
+      trimmed[i]=null;
+      if(simulate({...level,rewrite:false},trimmed).goals.every(Boolean))spare.push(i+1);
+    }
+    return {state:s,frames,goals,spare,complete:full&&!spare.length};
   }
   function sanitizeSave(raw){
-    const fresh={version:1,level:0,completed:[],boards:{},hints:{}};
+    const fresh={version:1,level:0,completed:[],boards:{},hints:{},rewrite:false,rewritten:[],drafts:{},draftHints:{}};
     if(!raw||raw.version!==1)return fresh;
     if(Number.isInteger(raw.level)&&raw.level>=0&&raw.level<levels.length)fresh.level=raw.level;
     if(Array.isArray(raw.completed))fresh.completed=[...new Set(raw.completed.filter(x=>Number.isInteger(x)&&x>=0&&x<levels.length))];
+    fresh.rewrite=raw.rewrite===true;
+    if(Array.isArray(raw.rewritten))fresh.rewritten=[...new Set(raw.rewritten.filter(x=>Number.isInteger(x)&&x>=0&&x<rewrites.length))];
+    rewrites.forEach(l=>{
+      if(Array.isArray(raw.drafts?.[l.id]))fresh.drafts[l.id]=Array.from({length:l.size},(_,i)=>validFrame(l,raw.drafts[l.id][i])?copy(raw.drafts[l.id][i]):null);
+      if(Number.isInteger(raw.draftHints?.[l.id]))fresh.draftHints[l.id]=Math.max(0,Math.min(3,raw.draftHints[l.id]));
+    });
     levels.forEach(l=>{
       if(Array.isArray(raw.boards?.[l.id]))fresh.boards[l.id]=Array.from({length:l.size},(_,i)=>validFrame(l,raw.boards[l.id][i])?copy(raw.boards[l.id][i]):null);
       if(Number.isInteger(raw.hints?.[l.id]))fresh.hints[l.id]=Math.max(0,Math.min(3,raw.hints[l.id]));
     });return fresh;
   }
-  const api={PEOPLE,SCENES,levels,copy,frame,initialState,validFrame,place,step,simulate,satisfies,sanitizeSave,friends};
+  const api={PEOPLE,SCENES,levels,rewrites,copy,frame,initialState,validFrame,place,step,simulate,satisfies,sanitizeSave,friends};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.StoryEngine=api;
 })(typeof window!=='undefined'?window:globalThis);

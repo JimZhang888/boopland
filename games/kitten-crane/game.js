@@ -29,7 +29,12 @@
       best=best.map((_,i)=>num(data.best?.[i],C.limits[i%4]) && data.best[i]>=C.orders[Math.floor(i/4)][i%4].length?data.best[i]:0);
       const r=data.record;
       if(!r||!num(r.machine,2)||!Number.isInteger(r.order)||!num(r.order+1,4)||!num(r.rack,3)||!num(r.moves,999999))return;
-      const s=C.make(r.machine,r.order,r.rack);
+      const s=C.make(r.machine,r.order,r.rack,r.pairs);
+      if(r.pairs&&!s.pairs)return;
+      if(s.pairs){
+        if(!Array.isArray(r.won)||r.moves>=C.pairBudget)return;
+        for(let j=1;j<r.won.length;j+=2)if(C.partner(s.pairs,r.won[j-1])!==r.won[j])return;
+      }
       if(s.rack!==r.rack || !Array.isArray(r.won)||!Array.isArray(r.toys)||!r.toys.length)return;
       const ids=r.toys.map(p=>p.id).concat(r.won);
       if(ids.length!==s.toys.length||!s.toys.every(p=>ids.includes(p.id))||r.moves<r.won.length)return;
@@ -55,7 +60,7 @@
   }
   function save() {
     const {machine,order,rack,moves,won,toys,time,x,phase}=game;
-    if(phase==='aim'||phase==='reward')record={machine,order,rack,moves,won:[...won],toys:toys.map(({id,x,y})=>({id,x,y})),time,x};
+    if(phase==='aim'||phase==='reward')record={machine,order,rack,pairs:game.pairs,moves,won:[...won],toys:toys.map(({id,x,y})=>({id,x,y})),time,x};
     if(phase==='end')record=null;
     try {localProgress.setItem(key,JSON.stringify({book,best,record}));offline=false;}
     catch {offline=true;}
@@ -72,10 +77,14 @@
   function label(node,msg) {node.setAttribute('aria-label',msg);}
   function add(...children){body.append(...children);}
   function stars(i) {const n=best[i];return n?'★'.repeat(Math.max(1,3-(n-(C.orders[Math.floor(i/4)][i%4].length)))):'☆';}
-  function start(m,o,r=0) {
-    game=C.make(m,o,r);lastWin=-1;fresh=false;lastId='';save();close();update();
+  function start(m,o,r=0,pairs=null) {
+    game=C.make(m,o,r,pairs);lastWin=-1;fresh=false;lastId='';save();close();update();
   }
-  function again() {start(game.machine,game.order,game.rack);}
+  function again() {start(game.machine,game.order,game.rack,game.pairs);}
+  function deal(rack){
+    start(0,-1,rack,C.pairTray(rack));
+    open('pairs');
+  }
   function close() {
     if(game.result && dialog!=='result') {open('result');return;}
     dialog='';sheet.close();stop();last=0;wake();
@@ -93,6 +102,19 @@
       add(el('small',t('keys')),button(t('resume'),close,'primary'));
     } else if(kind==='again'){
       add(el('p',t('confirm')),button(t('again'),again,'primary'),button(t('resume'),close));
+    } else if(kind==='pairs'){
+      add(el('p',t('pairRule')));
+      for(let j=0;j<s.pairs.length;j+=2){
+        const row=el('div','','partners');
+        const ids=s.pairs.slice(j,j+2);
+        for(const id of ids){
+          const delivered=s.won.includes(id);
+          const cell=el('span',(delivered?'✓ ':'')+name(id),delivered?'delivered':C.waiting(s)===id?'due':'');
+          cell.prepend(Atelier.icon(id));row.append(cell);
+        }
+        add(row);
+      }
+      add(button(t('resume')+' · '+t('tries',{n:C.pairBudget-s.moves}),close,'primary'));
     } else if(kind==='choose') {
       const tabs=el('div','','tabs');
       for(let i=0;i<3;i++){
@@ -105,7 +127,9 @@
         const b=button((i?'★ ':'')+(i+1),()=>start(tab,-1,i));
         label(b,t('practice')+' '+(i+1)+(i?' · '+name(8+tab*4+i):''));row.append(b);
       }
-      add(el('h3',t('practice')+'  ∞'),row,el('h3',t('challenge')),el('small',t('rule')));
+      add(el('h3',t('practice')+'  ∞'),row);
+      if(tab===0)add(button(t('pairs')+'  ·  3 × 2',()=>deal(Math.floor(Math.random()*4)),'option pairs'));
+      add(el('h3',t('challenge')),el('small',t('rule')));
       C.orders[tab].forEach((task,i)=>{
         const b=button('',()=>start(tab,i),i===3?'option expert':'option');
         b.append(el('b','0'+(i+1)),...task.map(id=>Atelier.icon(id)),el('span',t('tries',{n:C.limits[i]})),el('em',stars(tab*4+i)));
@@ -133,10 +157,10 @@
       for(let id of s.won)box.append(Atelier.icon(id));
       if(!s.won.length && o>=0)box.append(Atelier.icon(C.orders[m][o][s.step],true));
       add(box,el('h3',t('score',{n:s.moves,k:s.won.length})));
-      if(s.result==='lost') add(el('p',t(s.tip==='wrong'?'wrong':'limit')),el('small',t('rule')));
+      if(s.result==='lost') add(el('p',t(s.tip==='wrong'?'wrong':'limit')),el('small',t(s.pairs?'pairRule':'rule')));
       if(s.result==='win') add(el('p',stars(i)+'  '+t('best',{n:best[i]})),el('small',t('medal')));
       const next=(i+1)%12;
-      if(s.result==='clear') add(button(t('next'),()=>start(m,-1,(s.rack+1)%4),'primary'));
+      if(s.result==='clear') add(button(t('next'),()=>s.pairs?deal((s.rack+1)%4):start(m,-1,(s.rack+1)%4),'primary'));
       if(s.result==='win') add(button(next?t('next'):'↻ '+t('challenge')+' 1',()=>start(Math.floor(next/4),next%4),'primary'));
       const row=el('div','','row');
       row.append(button(t('again'),again,s.result==='lost'?'primary':''),button(t('choose'),()=>{tab=m;open('choose')}));
@@ -154,6 +178,9 @@
     let status=s.tip;
     if(carry) status=C.dropX(s)<=C.lip-12?'release':s.grip<.4?'danger':'carry';
     else if(status==='caught'&&fresh)status='new';
+    const due=C.waiting(s);
+    if(s.pairs&&carry&&!C.eligible(s,s.hold.id))status='returnToy';
+    if(s.pairs&&s.phase==='aim'&&due!=null&&['aim','caught','new'].includes(status))status='partner';
     const id=[s.phase,s.step,s.moves,s.won.length,status].join('/');
     const pos=Math.round((s.goal-80)/4.43);
     const pointed=carry?s.hold:C.first(s);
@@ -171,7 +198,14 @@
     const count=book.filter(Boolean).length+'/18';
     $('count').textContent=count;label($('book'),t('album')+' '+count);
     const target=$('goal');target.replaceChildren();
-    if(task){
+    if(s.pairs){
+      const b=button('',()=>open('pairs'));
+      if(due!=null)b.append(Atelier.icon(due));
+      else b.append(el('span',t('pairs')));
+      b.append(el('b',Math.floor(s.won.length/2)+'/3'),el('span','· '+t('tries',{n:C.pairBudget-s.moves})));
+      label(b,t('pairs')+(due!=null?' · '+name(due):'')+' · '+t('tries',{n:C.pairBudget-s.moves}));
+      target.append(b);
+    }else if(task){
       const b=button('',choose);
       const remaining=C.limits[o]-s.moves,id=task[s.step];
       if(id!=null)b.append(Atelier.icon(id));
@@ -183,8 +217,8 @@
       label(b,t('challenge')+' '+task.slice(s.step,s.step+2).map(name).join(' → ')+' '+s.step+'/'+task.length+' · '+t('tries',{n:remaining}));
       target.append(b);
     } else target.append(el('b',s.won.length+'/'+C.layouts[s.machine][s.rack].length),button(t('challenge'),choose));
-    hint.toggleAttribute('data-alert',['danger','slip','outside','miss','edge','wrong'].includes(status));
-    hint.textContent=t(status,{name:lastWin>=0?name(lastWin):''});
+    hint.toggleAttribute('data-alert',['danger','slip','outside','miss','edge','wrong','returnToy'].includes(status));
+    hint.textContent=t(status,{name:status==='partner'?name(due):lastWin>=0?name(lastWin):''});
   }
   function resize() {
     const {width:w,height:h}=$('stage').getBoundingClientRect();

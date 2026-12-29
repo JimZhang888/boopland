@@ -62,7 +62,8 @@
     $('dialog-eyebrow').textContent = t(isDead && game.score > startingBest ? 'newBest' : 'eyebrow');
     $('dialog-title').textContent = t(isIntro ? 'name' : isHelp ? 'help' : isDead ? 'deathTitle' : 'pauseTitle');
     $('dialog-description').textContent = t(isIntro || isHelp ? 'intro' : isDead ? game.reason === 'idle' ? 'idleReason' : game.reason : 'pauseText');
-    $('result').hidden = !isDead; $('result-score').textContent = game.score; $('result-best').textContent = t('record', { score: best });
+    $('result').hidden = !isDead; $('result-score').textContent = game.score; $('result-best').textContent = t('record', { score: best }) +
+      (game.rescued ? ' · ' + t('rescued', { n: game.rescued }) : '');
     $('help-content').hidden = !isHelp; $('intro-controls').hidden = !isIntro;
     if (isHelp) $('help-content').scrollTop = 0;
     $('primary').textContent = t(isIntro ? 'start' : isDead ? 'again' : 'resume');
@@ -166,6 +167,11 @@
       if (event.type === 'score' && game.score > best) {
         best = game.score;
         try { pageStorage().setItem(storageKey, String(best)); } catch { /* Keep the record in memory. */ }
+      }
+      if (notice?.key !== 'warning') {
+        if (event.type === 'score' && game.lane(event.score)?.chick) notify('chick', 1.7);
+        if (event.type === 'escort') notify('nest', 2.3);
+        if (event.type === 'rescued') notify('rescued', 2, { n: event.n });
       }
       if (event.type === 'blocked') notify('blocked', 1.4);
       if (event.type === 'milestone') { notify('milestone', 2.2, { score: event.score }); tone(650, .12); tone(850, .16, .025, .12); }

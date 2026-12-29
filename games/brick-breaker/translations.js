@@ -422,6 +422,12 @@
       };
     }
   }
+  const sideGuide = '加长板两端红区接球会消耗 3 秒加长时间。下次撞砖还会向对应一侧打中同排最近的砖。|Catch on a red tip to spend 3 s of wide paddle. The next hit also strikes the nearest brick on that side of its row.|長いパドルの赤い端で拾うと延長を3秒消費。次の命中時に同じ列のその側の最寄りのブロックも叩きます。|긴 패들의 빨간 끝으로 받으면 확장 3초를 소모해요. 다음 타격 때 그쪽 같은 줄의 가장 가까운 벽돌도 맞아요.|Attrapez sur une extrémité rouge pour dépenser 3 s de raquette large. Le prochain choc touche aussi la brique la plus proche de ce côté sur la ligne.|Fange am roten Ende für 3 s Breite. Der nächste Treffer trifft in der Reihe auch den nächsten Stein auf dieser Seite.|Recoge con un extremo rojo para gastar 3 s de pala ancha. El próximo golpe también alcanza el ladrillo más cercano de ese lado en la fila.|Pegue na ponta vermelha para gastar 3 s de barra larga. O próximo golpe também acerta o tijolo mais próximo desse lado na fileira.|Đỡ ở đầu đỏ tốn 3 giây thanh rộng. Cú tiếp theo đánh thêm viên gạch gần nhất cùng hàng về phía đó.|Kırmızı uçta yakala ve 3 sn genişlik harca. Sonraki vuruş aynı sırada o taraftaki en yakın tuğlaya da değer.|Tangkap di ujung merah untuk memakai 3 dtk papan lebar. Pukulan berikut juga mengenai bata terdekat di sisi itu pada baris yang sama.|加長板兩端紅區接球會消耗 3 秒加長時間。下次撞磚還會向對應一側擊中同排最近的磚。|Поймайте мяч красным краем за 3 с расширения. Следующий удар заденет и ближайший кирпич с этой стороны в том же ряду.|Prendi la palla con la punta rossa per spendere 3 s di barra larga. Il colpo successivo tocca anche il mattone più vicino da quel lato sulla stessa fila.'.split('|');
+  const edgeHint='红边横击 −3秒|Red edge shot −3s|赤端で横撃 −3秒|빨간 끝 옆치기 −3초|Tir latéral au bord rouge −3 s|Roter Rand, Seitentreffer −3 s|Borde rojo, tiro lateral −3 s|Ponta vermelha, tiro lateral −3 s|Mép đỏ đánh ngang −3 giây|Kırmızı uç, yan vuruş −3 sn|Ujung merah, pukul samping −3 dtk|紅邊橫擊 −3秒|Красный край, боковой удар −3 с|Bordo rosso, colpo laterale −3 s'.split('|');
+  Object.values(messages).forEach((d,i)=>{
+    d.rulePower += ' ' + sideGuide[i];
+    d.gotWide += ' · '+edgeHint[i];
+  });
   if (typeof module === 'object' && module.exports) module.exports = messages;
   if (root.BooplandI18n) root.BooplandI18n.register('brickBreaker', messages);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

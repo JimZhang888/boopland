@@ -1,4 +1,4 @@
-const Levels = [
+const Chambers = [
   // Gravity and cooling
   ['Pa1 Sa2 Hb3', 'a1A2b2b3', 'pull'],
   ['Pc1 Sb2 Ha3', 'c1C2B2b3a3', 'side'],
@@ -27,4 +27,15 @@ const Levels = [
   ['Pa1 Wb1 Lc1 Wd4 Kb3 Sa4 Hd3 Xc5', 'a1A2A3a4B4 b1B2b3b4 c1C2c3c4C5 d4C4 b3!c3D3 a2B2', 'bridge'],
   ['Pb4 Wa1 Wa4 Kb3 Lc1 Sc2 Hd3 Wd4', 'a1!a2a3B3 b2b3b4 b2C2C3 c1!c2 c3c4 a4B4 b3C3 c3D3 d4C4 a3A4', 'stack'],
   ['Pa1 Wb1 Lc1 Wd4 Kb4 Sa3 Hd3 Xc5', 'a1A2A3a4B4 b1B2b3b4 c1!c2c3c4C5 d4C4 b3!c3D3 a2B2 b4C4', 'key'],
-].map(Rescue.compile);
+];
+const Levels = Chambers.map(Rescue.compile);
+// These rooms become timing puzzles when two pins release before gravity
+// acts. The numbers name the original room and its two zero-based handles.
+const Tandem = [
+  [3,0,1], [5,0,1], [6,0,2], [8,2,3],
+  [9,0,3], [14,0,1], [17,0,1], [19,0,2],
+  [11,0,7], [22,0,5], [23,0,4], [24,0,7]
+].map(([room,a,b])=>{
+  const [layout,paths]=Chambers[room-1];
+  return Rescue.compile([layout,paths,'linked',[a,b]]);
+});

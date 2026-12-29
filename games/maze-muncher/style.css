@@ -161,6 +161,10 @@ progress { width: 80px; height: 9px; accent-color: #467b98 }
 [data-dir="up"] svg { transform: rotate(90deg) }
 [data-dir="down"] svg { transform: rotate(-90deg) }
 [data-dir="right"] svg { transform: rotate(180deg) }
+.tricks { display:flex; gap:6px }
+#lure { font-weight:600; background-color:#ebf1d2; border-color:#768851; min-width:65px; padding-inline:8px }
+#lure:disabled { color:#625f55; background-color:#f2ead7; border-color:#b1aa98; cursor:default }
+#lure.active { background-color:#9edcdb; color:#1e5546; border-color:#478d82 }
 .route-button[aria-pressed="true"] { background-color: #d1e9e8; border-color: #50849b; box-shadow: inset 0 -3px #abcaca }
 
 /* Title spread and single-page dialogs */
@@ -350,7 +354,10 @@ progress { width: 80px; height: 9px; accent-color: #467b98 }
   [data-dir="left"] { grid-column: 1; grid-row: 2 }
   [data-dir="down"] { grid-column: 2; grid-row: 2 }
   [data-dir="right"] { grid-column: 3; grid-row: 2 }
-  .route-button { width: 140px; font-size: 13px }
+  .tricks { width:140px }
+  .tricks .route-text {display:none}
+  .tricks .route-button { width:56px; font-size:13px }
+  #lure { flex:1; font-size:13px; min-width:0; padding:2px }
   .caption:has(.power-strip:not([hidden])) { display: flex; position: fixed; top: max(var(--pad),env(safe-area-inset-top)); left: 50%; height: 44px; transform: translateX(-50%) }
   .caption #save-state, .game-shell:has(.power-strip:not([hidden])) h1 { display: none }
   .paper-card h2, [data-view="ready"] h2 { font-size: 21px; margin-bottom: 6px }
@@ -389,3 +396,13 @@ progress { width: 80px; height: 9px; accent-color: #467b98 }
   * { transition: none !important }
 }
 :root:lang(vi) { --hand: "Palatino Linotype", "Times New Roman", serif; }
+@media (max-width:550px) {
+  .tricks .route-text {display:none}
+  .controlbar {gap:8px}
+  #lure {font-size:13px;min-width:60px;padding-inline:2px}
+}
+@media (max-width:352px) {
+  .controlbar,.tricks,.dpad {gap:3px}
+  #lure {min-width:53px;font-size:12px}
+  .tricks .route-button,.dpad button {padding:4px}
+}

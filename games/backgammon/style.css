@@ -141,7 +141,11 @@ mask:radial-gradient(circle,#000 45%,transparent 50%) 0 0/14px 14px}
 .metrics,.switch,.scrub{display:flex;gap:5px;margin:9px 0}
 .metrics button,.switch button{flex:1;padding:4px;font-size:13px}
 .metrics strong{display:block;color:#3c6248;font-size:16px}
-.chance-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:min(235px,90%);margin:auto;text-align:center;color:#856341}
+.chance-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:min(326px,100%);margin:auto;text-align:center;color:#856341}
+.chance-grid button{padding:0;min-width:0;min-height:0;aspect-ratio:1;color:#7e694f;background:#f5efde;font-size:17px;line-height:1}
+.dialog-body .chance-grid button[aria-pressed=true]{outline:2px solid #924d23;outline-offset:0;color:#75391a;background:#ffe5ab;box-shadow:none}
+.reply .switch button{min-height:40px}
+.reply p{font-variant-numeric:tabular-nums}
 .chance-grid span{border-radius:7px;background:#efe5cf}
 .chance-grid .possible{color:#fff;background:#567444}
 .history{width:100%;padding:9px;border-radius:6px;background:#fffaee;border:1px solid #ba9f76;color:inherit;font:inherit;margin-top:8px}

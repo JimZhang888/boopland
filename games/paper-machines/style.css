@@ -81,6 +81,13 @@ header .brand b:lang(ru) { font-family:"Segoe UI",sans-serif; }
 @media (max-height:430px) and (min-width:721px) {
   #selection { line-height:1.15; min-width:0; max-height:42px; overflow:auto; overflow-wrap:anywhere; }
 }
+.cards button[data-lab] { border-color:#869570; background-color:#f4f6e5; height:auto; padding-block:10px; }
+.cards button[data-lab] small { white-space:normal; line-height:1.2; overflow-wrap:anywhere; }
+@media (orientation:landscape) and (max-height:480px) {
+  :root:lang(de) #tools { width:134px; }
+  :root:lang(de) #palette button span { white-space:nowrap; font-size:10px; }
+}
+.modal-head { box-shadow: 0 -20px #fffdf4; }
 .modal-head h2 { min-width: 0; overflow-wrap: anywhere; }
 :root:is(:lang(ru), :lang(fr), :lang(es), :lang(pt-BR)) :is(.brand b, .brief h1, .modal-head h2) { font-family: Georgia, serif; }
 :root:lang(vi) :is(.brand b, .brief h1, .modal-head h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }

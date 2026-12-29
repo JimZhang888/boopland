@@ -65,3 +65,4 @@
 }
 :root:lang(vi) :is(h1, .hud strong, .modal h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
 :root:lang(de) :is(h1,h2,h3) { font-family:Georgia,serif; }
+#throw.folding {background:#d5ebe5;border-color:#4d8881;color:#285c56;box-shadow:inset 0 -3px #a4cec6}

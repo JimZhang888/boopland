@@ -1,7 +1,8 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const {levels,art} = SilkLeaf;
+  const {art} = SilkLeaf;
+  const levels = SilkLeaf.levels.concat(SilkLeaf.twins);
   const t=(key,args)=>BooplandI18n.t('silkworm-leaf.'+key,args);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const view=art.render($('board'));
@@ -19,7 +20,7 @@
   try {data=JSON.parse(tabSave.getItem(saveKey))||{};}catch{data={};}
   const indexOk=i=>Number.isInteger(i)&&i>=0&&i<levels.length;
   const completed=new Set(Array.isArray(data.done)?data.done.filter(indexOk):[]);
-  let no=feed?.pick(levels.length)??(indexOk(data.no)?data.no:0);
+  let no=feed?.pick(SilkLeaf.levels.length)??(indexOk(data.no)?data.no:0);
   let sound=data.sound!==false,testing=data.testing===true;
   const logs=levels.map((l,i)=>{
     let state=l.start;
@@ -185,6 +186,7 @@
     if(pm?.lost) return ['danger',{},'bad'];
     if(selected>=0)return [pm?.fed?'confirm':'safe',{n:pm?.fed}];
     if(notice)return notice;
+    if(l.stems.length>1&&!used())return ['twins'];
     return [testing?'ask':l.bugs>1?'more':'start'];
   }
   function refresh(){
@@ -344,6 +346,12 @@
     $('list').replaceChildren();
     levels.forEach((_,i)=>{
       const b=document.createElement('button');
+      if(i===SilkLeaf.levels.length){
+        const note=document.createElement('p');
+        note.className='twinNote';
+        note.textContent=t('twins');
+        $('list').appendChild(note);
+      }
       b.dataset.level=i+1;
       b.textContent=String(i+1);
       b.setAttribute('aria-current',String(no===i));

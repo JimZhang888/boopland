@@ -146,6 +146,7 @@ h2 { font: bold 30px/1.25 var(--hand); text-wrap: balance; }
 #help-content p:nth-child(2) { background-image: url(art/side.webp); background-size: 34px auto; }
 #help-content p:nth-child(3) { background-image: url(art/engine.webp); }
 #help-content p:nth-child(4) { background-image: url(art/log.webp); }
+#help-content p:nth-child(6) { background-image: url(art/front.webp); background-size: 34px auto; }
 #help-content p:nth-child(5) { background-image: url(art/daisies.webp); }
 
 /* The title spread shares the same controls and language as the game. */

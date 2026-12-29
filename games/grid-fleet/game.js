@@ -14,7 +14,12 @@
   let filter=null, review=null, noteMode=false, focusCell=0, animate=null, unavailable=false;
   const coord=c=>labels[c%n]+(1+Math.floor(c/n));
   const puzzle=()=>state.mode===2, pair=()=>state.mode===1;
-  const opening=()=>puzzle()?puzzles[state.level][2]:[];
+  let challenge;
+  const opening=()=>puzzle()?challenge.known:[];
+  const chart=(level,seed)=>seed?GridFleet.practice(level,seed):{
+    fleet:puzzles[level][1].map(([bow,r])=>({bow,r})), known:puzzles[level][2]
+  };
+  const newSeed=()=>1+Math.floor(Math.random()*2147483646);
   const moves=()=>state.steps.length;
   const left=()=>state.limit-moves();
   const ended=()=>!!match && (match.winner!==null || (puzzle() && !left()));
@@ -25,13 +30,9 @@
   const shipName=i=>t(board.names[i]);
   const stats=()=>t('record',{wins:state.wins,n:state.played});
   const bounded=(v,max)=>Number.isInteger(v) && v>=0 && v<max;
-  const fleetAt=level=>puzzles[level][1].map(([bow,r])=>({bow,r}));
-  const budget=level=>{
-    const [map,,known]=puzzles[level];
-    return fleetAt(level).flatMap(boards[map].body).filter(c=>!known.includes(c)).length+1;
-  };
+  const budget=()=>challenge.fleet.flatMap(board.body).filter(c=>!opening().includes(c)).length+1;
   const base=()=>({mode:0,map:0,level:0,skill:1});
-  const settings=s=>({mode:s.mode,map:s.map,level:s.level,skill:s.skill});
+  const settings=s=>({mode:s.mode,map:s.map,level:s.level,skill:s.skill,seed:s.mode===2?s.seed||0:0});
 
   function save() {
     try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storageKey,JSON.stringify(state)); unavailable=false; }
@@ -45,7 +46,8 @@
     if (s?.v!==1) return false;
     state=GridFleet.records(s);
     if (!bounded(s.map,boards.length) || !bounded(s.level,puzzles.length) ||
-        !bounded(s.skill,3) || !bounded(s.mode,3)) return false;
+        !bounded(s.skill,3) || !bounded(s.mode,3) ||
+        (s.seed!==undefined && (!bounded(s.seed,2147483647) || (s.seed && s.mode!==2)))) return false;
     restartConfig=settings(s);
     if (!bounded(s.player,2) || !Array.isArray(s.fleets) || !Array.isArray(s.steps) || s.steps.length>162 ||
         typeof s.started!=='boolean' || typeof s.paused!=='boolean') return false;
@@ -54,8 +56,11 @@
     if (!bounded(s.selected,board.names.length) || (!pair() && s.player!==0) ||
         s.fleets.length!==(s.started?2:s.player+1) || !s.fleets.every(f=>board.valid(f)&&f.every(p=>Number.isInteger(p.r))) ||
         (!s.started && s.steps.length)) return false;
-    if (puzzle() && (!s.started || s.map!==puzzles[s.level][0] ||
-        s.limit!==budget(s.level) || JSON.stringify(s.fleets[1])!==JSON.stringify(fleetAt(s.level)))) return false;
+    if (puzzle()) {
+      if (!s.started || s.map!==puzzles[s.level][0]) return false;
+      challenge=chart(s.level,s.seed);
+      if (s.limit!==budget() || JSON.stringify(s.fleets[1])!==JSON.stringify(challenge.fleet)) return false;
+    }
     if (s.started) {
       setupMatch();
       for (const c of s.steps) {
@@ -78,9 +83,10 @@
     board=boards[state.map]; n=board.size;
     match=null;
     if (puzzle()) {
-      const fleet=fleetAt(state.level);
+      challenge=chart(state.level,state.seed);
+      const {fleet}=challenge;
       state.fleets=[fleet,fleet];
-      state.limit=budget(state.level);
+      state.limit=budget();
       state.started=true;
       setupMatch();
     } else {
@@ -140,7 +146,7 @@
     state.steps.push(report.cell);
     animate=report.cell; notice=filter=null;
     if (ended()) {
-      if (puzzle() && match.winner===0) {
+      if (puzzle() && !state.seed && match.winner===0) {
         state.stars[state.level]=Math.max(state.stars[state.level],1+left());
       } else if (state.mode===0) {
         state.played++;
@@ -287,7 +293,7 @@
     $('combat').hidden=!match;
     document.querySelector('.map').classList.toggle('clued',puzzle());
     let phase,hint,mood='idle';
-    const badge=pair()?t('duo')+' · '+person(player):puzzle()?t('puzzle')+' '+(state.level+1)+' / '+puzzles.length:t('solo')+' · '+t('skill'+state.skill);
+    const badge=pair()?t('duo')+' · '+person(player):puzzle()?(state.seed?t('fresh'):t('puzzle'))+' '+(state.level+1)+' / '+puzzles.length:t('solo')+' · '+t('skill'+state.skill);
     put('badge',badge);
     if (!match) {
       phase=t('deploy');
@@ -312,7 +318,7 @@
       } else if (done) {
         mood=won||pair()?'win':'loss';
         phase=pair()?t('wins',{who:person(match.winner)}):t(puzzle()?(won?'solved':'failed'):won?'win':'loss');
-        hint=puzzle()?(won?t(left()?'perfect':'cleared'):t('failedHint')):t(pair()||won?'winHint':'lossHint');
+        hint=puzzle()?(won?t(state.seed?'freshGuide':left()?'perfect':'cleared'):t('failedHint')):t(pair()||won?'winHint':'lossHint');
       } else {
         phase=puzzle()?t('left',{n:left()}):t('round',{n:Math.floor(count/2)+1});
         hint=t(notice || (match.turn!==player?'wait':showHome?'inspect':noteMode?'noteHelp':puzzle()?'puzzleHint':'aim'));
@@ -338,13 +344,14 @@
       put('outgoing',reportText(mine.at(-1)));
       const need=puzzle()?state.limit-1-mine.slice(opening().length).filter(p=>p.kind!=='miss').length:0;
       put('incoming',puzzle()?need:reportText(other.at(-1)));
-      put('afloat',puzzle()?(done?t('best')+' '+('★'.repeat(state.stars[state.level])||'—'):t('margin',{n:left()-need})):
+      put('afloat',puzzle()?(done?(state.seed?t('fresh'):t('best')+' '+('★'.repeat(state.stars[state.level])||'—')):t('margin',{n:left()-need})):
         done&&!pair()?stats():pair()?'P1 · '+afloat(history(1))+'   /   P2 · '+afloat(history(0)):t('balance',{home:afloat(other),away:afloat(mine)}));
       $('mark').hidden=done;
       $('mark').disabled=showHome || match.turn!==player;
       $('mark').setAttribute('aria-pressed',noteMode&&!showHome);
       $('replay').hidden=!done;
-      $('advance').hidden=!(done && puzzle() && won && state.level+1<puzzles.length);
+      $('advance').hidden=!(done && puzzle() && won && (state.seed || state.level+1<puzzles.length));
+      put('advance',t(state.seed?'fresh':'advance'));
       $('again').classList.toggle('primary',done && $('advance').hidden);
       put('again',t(puzzle()?'retry':'again'));
       $('timeline').hidden=review===null;
@@ -394,8 +401,10 @@
     if (config) {
       options(['solo','duo','puzzle'].map(k=>t(k)),'mode');
       if (draft.mode===2) {
-        options(state.stars.map((stars,i)=>(i+1)+' '+('★'.repeat(stars)||'·')),'level');
-        copy=chartName(puzzles[draft.level][0])+' · '+t('puzzleGuide');
+        options([t('puzzle'),t('fresh')],'practice');
+        options(state.stars.map((stars,i)=>draft.practice?String(i+1):(i+1)+' '+('★'.repeat(stars)||'·')),'level');
+        copy=chartName(puzzles[draft.level][0])+' · '+t(draft.practice?'puzzleHint':'puzzleGuide');
+        if (draft.practice) copy+='\n'+t('margin',{n:1})+' · '+t('freshGuide');
       } else {
         options(boards.map((_,i)=>chartName(i)),'map');
         if (draft.mode===0) options([0,1,2].map(i=>t('skill'+i)),'skill');
@@ -411,7 +420,7 @@
     put('confirm',t(config?'open':puzzle()?'retry':'again'));
   }
   function openDialog(kind) {
-    stopTimer(); modal=kind; draft=settings(state);
+    stopTimer(); modal=kind; draft=settings(state); draft.practice=Number(!!state.seed);
     if (kind==='pause') {
       state.paused=true; save();
       if (pair()&&!ended()) { shield();render(); }
@@ -422,7 +431,7 @@
   }
   $('close').onclick=()=>dialog.close();
   $('confirm').onclick=()=>{
-    const config=modal==='modes'?draft:settings(state);
+    const config=modal==='modes'?{...draft,seed:draft.practice?newSeed():0}:settings(state);
     dialog.close();
     reset(config);
   };
@@ -435,7 +444,7 @@
   $('help').onclick=()=>openDialog('help');
   $('pause').onclick=()=>openDialog('pause');
   $('again').onclick=()=>ended()?reset(settings(state)):openDialog('restart');
-  $('advance').onclick=()=>reset({...settings(state),level:state.level+1});
+  $('advance').onclick=()=>reset({...settings(state),...(state.seed?{seed:newSeed()}:{level:state.level+1})});
   $('start').onclick=start;
   $('ready').onclick=()=>{
     covered=false; showHome=!match; state.paused=false; update();

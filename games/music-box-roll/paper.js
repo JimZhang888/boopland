@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {levels, stamp, choices, solve, patterns, bit, has, count, cells, inside} = PaperPuzzle;
+  const {levels, stamp, choices, solve, patterns, bit, has, count, cells, inside, packs, personal, scramble} = PaperPuzzle;
   const $ = id => document.getElementById(id);
   const t = (key,v) => BooplandI18n.t('paperRoll.'+key,v);
   const hex = m => m.toString(16);
@@ -113,23 +113,21 @@
   }
   const runs=levels.map((c,i)=>restore(c,raw.runs?.[i]));
   run=runs[index];
-  function customCard(entry) {
-    return {art:'pen',target:mask(entry.art),shapes:'havp',par:4,pins:0n};
-  }
-  // Resume a personal challenge only if its start really is four moves away.
+  // Existing personal puzzles used the mixed pack and exactly four moves.
   if(valid(raw.custom?.start)&&valid(raw.custom?.art)&&typeof raw.custom?.name==='string') {
-    const card=customCard(raw.custom);
-    card.start=mask(raw.custom.start);
-    if(solve(card,card.target^card.start,4)?.length===4) {
+    const card=personal(mask(raw.custom.art),raw.custom.pack,raw.custom.par);
+    if(card && solve(card,card.target^mask(raw.custom.start),card.par)?.length===card.par) {
+      card.start=mask(raw.custom.start);
       custom={name:raw.custom.name.slice(0,32),art:raw.custom.art};
       level=card;
       run=restore(card,raw.custom.run);
     }
   }
+  let pack=level.pack??0, budget=custom?level.par:4;
   let shape=level.shapes[0];
   function save() {
     try {
-      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify({mode,custom:custom?{art:custom.art,name:custom.name,start:hex(level.start),run}:null,index,runs,stars,album,sketch,pos}));
+      (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(key,JSON.stringify({mode,custom:custom?{art:custom.art,name:custom.name,start:hex(level.start),pack:level.pack,par:level.par,run}:null,index,runs,stars,album,sketch,pos}));
       $('volatile').hidden=true;
     } catch { $('volatile').hidden=false; }
   }
@@ -559,7 +557,7 @@
     body.append(finishedArt,seal,node('p','',t(run.helped?'award':'perfect')));
     footer.append(button('retry',retry));
     if(custom) {
-      footer.append(button('again',()=>challenge(custom),'primary'),button('design',()=>{close();switchMode('design')}));
+      footer.append(button('again',()=>{pack=level.pack;budget=level.par;challenge(custom)},'primary'),button('design',()=>{close();switchMode('design')}));
     } else if(index===15) {
       body.append(node('p','',t('levels')+' · '+stars.filter(Boolean).length+'/16'));
       footer.append(button('levels',()=>show(directory),'primary'));
@@ -637,22 +635,23 @@
       },'primary'));
     })));
     body.append(menu);
+    const rules=node('div','customRules');
+    const presets=node('select'), steps=node('select');
+    presets.id='stampPack';steps.id='stampBudget';
+    packs.forEach(([key],i)=>presets.add(new Option(t(key),i,false,i===pack)));
+    for(let n=3;n<=6;n++) steps.add(new Option(String(n),n,false,n===budget));
+    presets.onchange=()=>{pack=Number(presets.value);};
+    steps.onchange=()=>{budget=Number(steps.value);};
+    const set=node('label','',t('stamp')), limit=node('label','',t('moves'));
+    set.append(presets);limit.append(steps);
+    rules.append(set,limit);body.append(rules);
     footer.append(button('album',()=>show(collection)),button('custom',()=>challenge(entry)),button('load',()=>{
       close();pickTool('draw');change(mask(entry.art));
     },'primary'));
   }
-  // A saved picture can become a four-stamp puzzle. Keep it separate from
-  // chapter records. Check the scramble distance before offering it.
   function challenge(entry) {
-    const card=customCard(entry);
-    const moves=choices(card);
-    let delta, attempts=0;
-    do {
-      delta=0n;
-      for(let j=0;j<4;j++) delta^=moves[Math.floor(Math.random()*moves.length)].mask;
-      if(++attempts>40) {delta=moves[0].mask^moves[3].mask^moves[12].mask^moves[23].mask;break}
-    } while(solve(card,delta,3));
-    card.start=card.target^delta;
+    const card=personal(mask(entry.art),pack,budget);
+    card.start=scramble(card);
     custom=entry;
     run=fresh(card);
     level=card;

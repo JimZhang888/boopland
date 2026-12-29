@@ -132,6 +132,14 @@ softPlay((ui) => {
     else for (let j of group) for (let n of neighbors(j)) if (s.a[n] === k) group.add(n);
     return { group, k, points: group.size ** 2 * 5 * (1 + Math.floor(k / 3)) };
   }
+  // Keep one transplant from a patch, never a lone crown or the final species.
+  const hybrid = (k) => Number.isInteger(k) && k >= 3 && k <= 8;
+  const transplant = (group, k) => group.size >= 2 && hybrid(k);
+  function nextSeed(s) {
+    if (s.seed < 2) return s.seed + 1;
+    if (s.seed === 2 && hybrid(s.cutting)) return s.cutting;
+    return 0;
+  }
   function harvest(s, i) {
     const { group, k, points } = harvestGroup(s, i);
     for (let j of group) {
@@ -141,7 +149,10 @@ softPlay((ui) => {
     }
     s.p = 0;
     gain(points, X(i), Y(i));
-    tell('harvest', { n: group.size });
+    if (transplant(group, k)) {
+      s.cutting = s.seed = k;
+      tell('cutting', {}, 2.6);
+    } else tell('harvest', { n: group.size });
   }
   function step(s, dt) {
     s.p += dt;
@@ -179,6 +190,10 @@ softPlay((ui) => {
   function draw(s) {
     for (let i = 0; i < 10; i++) {
       let x = 29 + i * 38;
+      if (s.cutting === i) {
+        oval(x, 26, 18, 20, '#fff9d5', '#407354', 1.8);
+        oval(x + 11, 12, 6, 3, '#669352', '#407354', 1, -0.6);
+      }
       if ((ui.found | 7) & (1 << i)) plant(x, 29, i, 0.48);
       else {
         oval(x, 29, 13, 13, '#f2ebd3', '#c6b88e');
@@ -285,12 +300,14 @@ softPlay((ui) => {
     valid: (s) => Array.isArray(s.a) && s.a.length === 30 && s.a.every(k => Number.isInteger(k) && k >= -1 && k <= 9) &&
       Array.isArray(s.flight) && s.flight.every(b => crop(b) && cell(b.i)) &&
       Array.isArray(s.growing) && s.growing.every(cell) && Array.isArray(s.harvest) && s.harvest.every(crop) &&
-      [0,1,2].includes(s.seed) && Number.isFinite(s.p),
+      (s.cutting == null || hybrid(s.cutting)) &&
+      ([0,1,2].includes(s.seed) || (hybrid(s.seed) && s.seed === s.cutting)) && Number.isFinite(s.p),
     preview(s, { x, y }) {
       if (active(s)) return '';
       const i = target(x, y);
       if (i < 0 || s.a[i] < 0) return '';
-      const { group, points } = harvestGroup(s, i);
+      const { group, points, k } = harvestGroup(s, i);
+      if (transplant(group, k)) return t('saveSeed', { n: group.size, v: points });
       return t('pickValue', { n: group.size, v: points });
     },
     tap(s, x, y) {
@@ -303,19 +320,21 @@ softPlay((ui) => {
       }
       s.a[i] = s.seed;
       s.turn++;
-      s.seed = (s.seed + 1) % 3;
+      if (s.seed === s.cutting) s.cutting = null;
+      s.seed = nextSeed(s);
       s.growing = [i];
       s.round = 0;
       s.p = 0;
       gain(1);
     },
     action(s) {
-      s.seed = (s.seed + 1) % 3;
+      s.seed = nextSeed(s);
     },
     hud: (s) => [
       t('next'),
       s.seed,
-      t(s.a.filter((k) => k < 0).length <= 4 ? 'pick' : 'hint'),
+      t(s.seed === s.cutting ? 'cutting' : s.a.filter((k) => k < 0).length <= 4 ? 'pick' :
+        (s.a.some(hybrid) && s.cutting == null ? 'patch' : 'hint')),
       t('change'),
       false
     ],

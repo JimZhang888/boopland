@@ -75,7 +75,8 @@ test('all fourteen dictionaries are complete, localized and title-linked', async
     return { count:keys.length, issues };
   });
   assert.deepEqual(report.issues, []);
-  assert.equal(report.count, 144);
+  assert.equal(report.count, 147); // 144 original entries and three coordinated swap messages
+  assert.ok(await page.evaluate(() => Object.values(PaperBeastMessages).every(d => d.relay && d.relayTip && d.err_relay)));
   for (const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it']) {
     await page.evaluate(lang => BooplandI18n.setLanguage(lang,false), lang);
     assert.equal(await page.title(), await page.evaluate(lang => PaperBeastMessages[lang].title, lang));
@@ -265,7 +266,8 @@ test('illustrated guide keeps the seed and the start action accessible', async (
     await page.locator('.welcome-art').evaluate(img => img.decode());
     await page.fill('#seed-input', '17');
     await page.click('#guide-toggle');
-    assert.equal(await page.locator('#intro-guide .tutorial-row').count(), 6);
+    assert.equal(await page.locator('#intro-guide .tutorial-row').count(), 7);
+    assert.match(await page.locator('#intro-guide').textContent(), /换位互护/);
     assert.ok(await page.locator('#intro-guide').isVisible());
     await fits(page, ['#modal-action', '#modal-close', '#guide-toggle']);
     await page.click('#guide-toggle');

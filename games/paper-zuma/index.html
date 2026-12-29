@@ -11,7 +11,7 @@
 </head>
 <body>
   <link rel="stylesheet" href="../../assets/game-pace.css">
-  <link rel="stylesheet" href="style.css?v=3e67e2ea4ddb">
+  <link rel="stylesheet" href="style.css?v=d74a8720f8f4">
   <main id="shell" data-phase="ready">
     <header class="topbar">
       <a class="back" href="../../games.html">
@@ -21,6 +21,7 @@
       <h1 data-i18n="paperZuma.name">纸间祖玛</h1>
       <div class="record" id="record" hidden><span data-i18n="paperZuma.best">最佳</span> <strong id="record-score"></strong></div>
       <div class="top-actions">
+        <button class="icon-button" id="bank" aria-pressed="false" disabled data-i18n-label="paperZuma.bank" data-i18n-title="paperZuma.ruleBank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4H22 M4 20 12 6 20 20 M13 18l7 2 1-7"/></svg></button>
         <button class="icon-button" id="pause" disabled data-i18n-label="paperZuma.pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-mark" d="M8 5v14M16 5v14"/></svg></button>
         <button class="icon-button" id="sound" aria-pressed="false" data-i18n-label="paperZuma.soundOn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path id="sound-mark" d="m17 9 5 6m0-6-5 6"/></svg></button>
         <button class="icon-button" id="help" data-i18n-label="paperZuma.help">?</button>
@@ -89,6 +90,7 @@
     <p data-i18n="paperZuma.ruleAim">鼠标移动瞄准、点击发射；触屏按住拖动瞄准、松手发射。也可用左右方向键转向、Enter 发射。</p>
     <p data-i18n="paperZuma.ruleMatch">凑齐至少三颗相邻同色彩珠即可消除。断开的珠串会回吸，接上的同色还能再次消除，连锁倍数越高，加分越多。</p>
     <p data-i18n="paperZuma.ruleSwap">点击彩珠按钮或按空格交换当前与下一颗彩珠。每种颜色还有独立图案，方便辨认。</p>
+    <p data-i18n="paperZuma.ruleBank"></p>
     <p data-i18n="paperZuma.ruleSlow">每消除 12 颗彩珠可充满减速技能。点击「慢一点点」或按 F，让珠串减速 7 秒。</p>
     <p data-i18n="paperZuma.ruleGoal">清空本关所有彩珠即可过关，共 6 关；珠串进入树洞则本关结束，可以重试并保留此前关卡的得分。</p>
     <p data-i18n="paperZuma.rulePause">P / Esc 暂停。切换标签页或离开窗口时自动暂停；音效可用右上角按钮开启。</p>
@@ -96,10 +98,10 @@
   </dialog>
   <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script src="translations.js?v=bf9c227f90c1"></script>
-  <script src="engine.js?v=1e1daea08a58"></script>
+  <script src="translations.js?v=b7dd2bec8cd0"></script>
+  <script src="engine.js?v=b944a7628694"></script>
   <script src="art.js"></script>
   <script src="../../assets/game-pace.js?v=d99ee3326310"></script>
-  <script src="game.js?v=251d8441cdd3"></script>
+  <script src="game.js?v=f03afdc32f87"></script>
 </body>
 </html>

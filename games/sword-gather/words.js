@@ -1,5 +1,9 @@
 window.BooplandI18n.register("sword-gather", {
   "zh-CN": {
+    "rings": "穿环阵",
+    "ringHint": "让飞剑先穿环，再击中同号木偶。",
+    "shield": "盾挡住了！让同一把剑先穿过对应的环。",
+    "ringRule": "穿环阵中，飞剑从落剑点飞向小侠。让同一把剑先穿过数字环，再碰同号盾牌。环变绿就对了。",
     "speed": "切换回放速度",
     "pastGreen": "刚错过绿勾？松手后能拖回绿段。",
     "seek": "拖动刻度回看剑路",
@@ -91,6 +95,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "蓝带木偶沿短轨移动。它们只跟随你走过的距离，停下来就能安心瞄准。"
   },
   "en": {
+    "rings": "Hoops",
+    "ringHint": "Go through a hoop before hitting its matching shield.",
+    "shield": "Blocked! The same sword must cross the matching hoop first.",
+    "ringRule": "In Hoops, swords fly back to the hero. The same blade must cross the numbered hoop before touching the matching shield. A green hoop confirms it.",
     "speed": "Change playback speed",
     "pastGreen": "Missed the ticks? Release, then rewind to green.",
     "seek": "Scrub through your route",
@@ -182,6 +190,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Blue dummies roll along the short tracks. They move with your steps, so stop to aim."
   },
   "ja": {
+    "rings": "輪の陣",
+    "ringHint": "輪を通ってから同じ番号の盾を狙おう。",
+    "shield": "盾に弾かれた！同じ剣で先に対応する輪を通ろう。",
+    "ringRule": "剣は主人公へ戻ります。同じ剣が数字の輪を通った後に同じ番号の盾に当たれば、輪が緑になります。",
     "speed": "再生速度を変更",
     "pastGreen": "印を通り過ぎたら、離して緑まで戻そう。",
     "seek": "目盛りで剣の道を確認",
@@ -273,6 +285,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "青い木人は短いレールを走る。歩いた距離に合わせて動くので、止まって狙おう。"
   },
   "ko": {
+    "rings": "고리진",
+    "ringHint": "고리를 지나 같은 번호의 방패를 맞혀요.",
+    "shield": "막혔어요! 같은 검이 맞는 고리를 먼저 지나야 해요.",
+    "ringRule": "검은 주인공에게 돌아와요. 한 검이 먼저 고리를 지나 같은 번호의 방패를 맞히면 고리가 초록색이 돼요.",
     "speed": "재생 속도 변경",
     "pastGreen": "체크를 놓쳤다면 손을 떼고 초록 구간으로 돌아가요.",
     "seek": "눈금으로 경로 확인",
@@ -364,6 +380,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "파란 띠 인형은 짧은 선로를 따라 굴러요. 걸은 만큼 움직이니 멈춰서 겨누세요."
   },
   "fr": {
+    "rings": "Anneaux",
+    "ringHint": "Traverse l’anneau avant de toucher le bon bouclier.",
+    "shield": "Bloqué ! La même épée doit d’abord traverser le bon anneau.",
+    "ringRule": "Les épées reviennent vers le héros. Une même lame doit traverser l’anneau avant de toucher le bouclier du même numéro. L’anneau devient vert.",
     "speed": "Vitesse de lecture",
     "pastGreen": "Trop loin ? Lâchez puis revenez au vert.",
     "seek": "Parcourez le trajet",
@@ -455,6 +475,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Les pantins bleus roulent sur les rails au rythme de vos pas. Arrêtez-vous pour viser."
   },
   "de": {
+    "rings": "Ringe",
+    "ringHint": "Erst durch den Ring, dann auf das passende Schild.",
+    "shield": "Geblockt! Dieselbe Klinge muss zuerst durch den passenden Ring.",
+    "ringRule": "Die Klingen fliegen zum Helden zurück. Dieselbe Klinge muss erst durch den Ring und dann den Schild mit gleicher Nummer treffen. Der Ring wird grün.",
     "speed": "Tempo wechseln",
     "pastGreen": "Zu weit? Loslassen und zurück ins Grün.",
     "seek": "Weg durchsehen",
@@ -546,6 +570,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Blaue Puppen rollen auf kurzen Bahnen mit deinen Schritten. Bleib zum Zielen stehen."
   },
   "es": {
+    "rings": "Aros",
+    "ringHint": "Pasa por el aro y luego golpea el escudo de igual número.",
+    "shield": "¡Bloqueo! La misma espada debe cruzar antes el aro correcto.",
+    "ringRule": "Las espadas vuelven al héroe. La misma hoja debe cruzar el aro y luego tocar el escudo del mismo número. El aro se vuelve verde.",
     "speed": "Velocidad de reproducción",
     "pastGreen": "¿Te pasaste? Suelta y vuelve al verde.",
     "seek": "Recorre tu ruta",
@@ -637,6 +665,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Los muñecos azules ruedan por vías cortas según tus pasos. Párate para apuntar."
   },
   "pt-BR": {
+    "rings": "Aros",
+    "ringHint": "Passe pelo aro antes de acertar o escudo de mesmo número.",
+    "shield": "Bloqueio! A mesma espada deve passar primeiro pelo aro certo.",
+    "ringRule": "As espadas voltam ao herói. A mesma lâmina deve cruzar o aro e só depois tocar o escudo com o mesmo número. O aro fica verde.",
     "speed": "Velocidade da reprodução",
     "pastGreen": "Passou do ponto? Solte e volte ao verde.",
     "seek": "Percorra a rota",
@@ -728,6 +760,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Os bonecos azuis rolam em pistas curtas conforme seus passos. Pare para mirar."
   },
   "vi": {
+    "rings": "Vòng ngọc",
+    "ringHint": "Xuyên vòng trước rồi chạm khiên cùng số.",
+    "shield": "Bị chặn! Chính thanh kiếm đó phải xuyên vòng đúng trước.",
+    "ringRule": "Kiếm bay về hiệp sĩ. Cùng một thanh kiếm phải xuyên vòng trước khi chạm khiên cùng số. Đúng thì vòng chuyển xanh.",
     "speed": "Đổi tốc độ phát lại",
     "pastGreen": "Vừa lỡ dấu tích? Thả tay rồi tua về đoạn xanh.",
     "seek": "Kéo thanh trượt để xem lại đường đi",
@@ -819,6 +855,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Hình nhân đai xanh di chuyển trên đường ray ngắn. Chúng đi theo số bước của bạn, nên cứ dừng lại để ngắm."
   },
   "tr": {
+    "rings": "Halkalar",
+    "ringHint": "Önce halka, sonra aynı numaralı kalkan.",
+    "shield": "Engellendi! Aynı kılıç önce doğru halkadan geçmeli.",
+    "ringRule": "Kılıçlar kahramana döner. Aynı kılıç önce halkadan geçip aynı numaralı kalkanı vurmalı. Halka yeşile döner.",
     "speed": "Tekrar hızını değiştir",
     "pastGreen": "Onayı kaçırdın mı? Bırak ve yeşile dön.",
     "seek": "Yolu izlemek için kaydır",
@@ -910,6 +950,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Mavi kuşaklı kuklalar kısa raylarda ilerler. Yalnızca sen yürüdükçe hareket ederler. Nişan almak için durabilirsin."
   },
   "id": {
+    "rings": "Cincin",
+    "ringHint": "Lewati cincin lalu kenai perisai bernomor sama.",
+    "shield": "Terhalang! Pedang yang sama harus melewati cincin yang cocok dulu.",
+    "ringRule": "Pedang terbang kembali ke pahlawan. Pedang yang sama harus melalui cincin sebelum mengenai perisai bernomor sama. Cincin berubah hijau.",
     "speed": "Ubah kecepatan tayangan ulang",
     "pastGreen": "Terlewat tanda centang? Lepas, lalu kembali ke bagian hijau.",
     "seek": "Geser untuk melihat kembali rute",
@@ -1001,6 +1045,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Boneka bersabuk biru meluncur di rel pendek. Mereka bergerak mengikuti langkahmu. Berhenti untuk membidik."
   },
   "zh-TW": {
+    "rings": "穿環陣",
+    "ringHint": "讓飛劍先穿環，再擊中同號木偶。",
+    "shield": "盾擋住了！讓同一把劍先穿過對應的環。",
+    "ringRule": "穿環陣中，飛劍從落劍點飛向小俠。讓同一把劍先穿過數字環，再碰同號盾牌。環變綠就對了。",
     "speed": "切換重播速度",
     "pastGreen": "錯過綠勾了嗎？鬆手後可以拉回綠色區段。",
     "seek": "拖曳刻度回看劍路",
@@ -1092,6 +1140,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "藍帶木偶沿著短軌移動，只跟著你走過的距離前進。停下來就能安心瞄準。"
   },
   "ru": {
+    "rings": "Кольца",
+    "ringHint": "Сначала кольцо, затем щит с тем же номером.",
+    "shield": "Щит! Тот же меч должен сперва пройти через нужное кольцо.",
+    "ringRule": "Мечи летят к герою. Один и тот же меч должен пройти через кольцо и затем задеть щит с тем же номером. Кольцо станет зелёным.",
     "speed": "Сменить скорость повтора",
     "pastGreen": "Пропустил галочки? Отпусти и вернись к зелёной полосе.",
     "seek": "Прокрути маршрут",
@@ -1183,6 +1235,10 @@ window.BooplandI18n.register("sword-gather", {
     "rule5": "Манекены с синим поясом катятся по коротким рельсам. Они движутся только вместе с тобой. Остановись, чтобы прицелиться."
   },
   "it": {
+    "rings": "Anelli",
+    "ringHint": "Prima l’anello, poi lo scudo con lo stesso numero.",
+    "shield": "Bloccata! La stessa spada deve prima passare per l’anello giusto.",
+    "ringRule": "Le spade tornano all’eroe. La stessa lama deve passare nell’anello e poi colpire lo scudo dello stesso numero. L’anello diventa verde.",
     "speed": "Cambia velocità di riproduzione",
     "pastGreen": "Hai perso le spunte? Rilascia e torna al verde.",
     "seek": "Scorri per rivedere il percorso",

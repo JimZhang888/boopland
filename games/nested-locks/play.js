@@ -20,6 +20,41 @@
     });
   }
   let pull = 0;
+  function setBox(randomise) {
+    if (randomise) {
+      const previous = data.boxTurns?.[L];
+      const turns = Number.isSafeInteger(previous) && previous>0 && previous<1000000 ? previous+1 : 1;
+      if (!data.boxTurns || typeof data.boxTurns !== 'object') data.boxTurns = {};
+      data.boxTurns[L] = turns;
+      data.gearLevel = L;
+      save();
+    }
+    const turns = data.boxTurns?.[L];
+    s.gears = data.gearLevel === L && Number.isSafeInteger(turns) && turns > 0;
+    R = random(719 + L * 2503 + (s.gears ? 2903 * turns : 0));
+    s.n = min(6, 4 + floor(L / 4));
+    s.face = 0;
+    s.done = [false, false, false];
+    s.code = shuffle(seq(s.n), R).slice(0, 3);
+    s.d = s.code.map((v) => (v + 1 + floor(R() * (s.n - 1))) % s.n);
+    s.tries = 0;
+    s.chain = [-1, -1, -1];
+    let [a, b, j] = shuffle([0, 1, 2], R);
+    if (L > 1) s.chain[b] = a;
+    if (L > 4) s.chain[j] = b;
+    s.direction = R() < .5 ? 1 : -1;
+    s.touched = false;
+    pull = 0;
+  }
+  const neighbour = i => (i + s.direction + 3) % 3;
+  function rotate(i) {
+    if (s.done[i]) return;
+    s.d[i] = (s.d[i] + 1) % s.n;
+    const j = neighbour(i);
+    if (s.gears && !s.done[j]) s.d[j] = (s.d[j] + s.n - 1) % s.n;
+    s.touched = true;
+    s.click = T;
+  }
   function nested() {
     let a = s.order[s.slot],
       q = s.done.filter(Boolean).length;
@@ -64,28 +99,43 @@
     count: 12,
     animating: () => T - s.bad < 0.32 || T - s.flip < 0.18,
     init() {
-      s.n = min(6, 4 + floor(L / 4));
-      s.face = 0;
-      s.done = [false, false, false];
-      s.code = shuffle(seq(s.n), R).slice(0, 3);
-      s.d = s.code.map((v) => (v + 1 + floor(R() * (s.n - 1))) % s.n);
-      s.tries = 0;
-      s.chain = [-1, -1, -1];
-      let [a, b, j] = shuffle([0, 1, 2], R);
-      if (L > 1) s.chain[b] = a;
-      if (L > 4) s.chain[j] = b;
-      pull = 0;
+      setBox(false);
     },
-    tip: () => (s.inside ? t('keys') : t('tip')),
+    tip: () => (s.inside ? t('keys') : t(s.gears ? 'gears' : 'tip')),
     buttons: () =>
       s.inside
         ? []
         : [
             ['left', '‹  ' + (((s.face + 2) % 3) + 1)],
+            !s.touched && !s.tries && ['shuffle', t(s.gears ? 'classic' : 'gearBox'), 'secondary'],
             ['right', ((s.face + 1) % 3) + 1 + '  ›'],
           ],
+    key(e) {
+      if (e.repeat || e.target.closest?.('button,a')) return;
+      if (s.inside) {
+        if (/^[1-3]$/.test(e.key)) {this.down(130+(Number(e.key)-1)*80,352);display();}
+        return;
+      }
+      if (e.key==='ArrowLeft' || e.key==='ArrowRight') this.act(e.key==='ArrowLeft'?'left':'right');
+      else if (e.code==='Space') rotate(s.face);
+      else if (e.key==='Enter') open(s.face);
+      else return;
+      e.preventDefault();
+      display();
+    },
     act(k) {
       pull = 0;
+      if (k === 'shuffle') {
+        if (!s.touched && !s.tries && !s.inside) {
+          if (s.gears) {
+            delete data.gearLevel;
+            save();
+            setBox(false);
+          } else setBox(true);
+          flash(206,218);
+        }
+        return;
+      }
       s.face = (s.face + (k === 'left' ? 2 : 1)) % 3;
       s.flip = T;
     },
@@ -101,8 +151,7 @@
       let i = s.face;
       if (s.done[i]) return;
       if (near(x, y, 206, 218, 94)) {
-        s.d[i] = (s.d[i] + 1) % s.n;
-        s.click = T;
+        rotate(i);
       }
       if (y >= 310 && y < 387 && x >= 78 && x < 210) pull = 1;
     },
@@ -141,6 +190,12 @@
         rect(179, 69, 143, 44, tan);
         txt(j + 1 + '   →   ' + sig[s.code[j]], 249, 91, 24);
         dial(206, 218, i);
+        if (s.gears && !s.done[i]) {
+          const k = neighbour(i);
+          tile(53, 174, 56, 87, s.done[k] ? leaf : tan, oak, 9);
+          txt(k + 1 + (s.done[k] ? ' ✓' : ' ↶'), 81, 196, 18);
+          token(81, 231, 19, sig[s.d[k]], paper);
+        }
         rect(86, 315, 235, 53, '#875331');
         line(126, 341, 280, 341, ink, 12);
         arrow(183, 340, 223, 340, paper);

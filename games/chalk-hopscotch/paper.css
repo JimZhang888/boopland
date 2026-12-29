@@ -105,6 +105,9 @@ kbd { font:600 13px/1.5 "Segoe UI",sans-serif; border:1px solid #9993798c; backg
 #pad button.result { font-size:clamp(14px,1.9vmin,17px); overflow-wrap:anywhere; text-wrap:balance }
 #note { text-align:center; color:#675f50; font-size:var(--small); margin:auto; line-height:1.42; text-wrap:balance }
 #note button { color:#4c664d; font-weight:bold; text-decoration:underline; text-underline-offset:4px; min-height:40px; padding-inline:8px }
+#note button.marks { display:block; min-height:34px; padding-inline:16px; border:1px dashed #789180; background:#f1f5e3; text-decoration:none }
+#note button.marks[aria-pressed=true] { background:#406650; color:#fffdf4; border-style:solid }
+@media(min-height:700px) { #note button.marks { min-height:40px } }
 #layer { display:grid; place-items:center; position:fixed; inset:calc(var(--nav) + max(var(--margin), env(safe-area-inset-top))) 0 0; z-index:3; padding:8px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); background:#3a453749; backdrop-filter:blur(2px) }
 #dialog { max-height:100%; overflow:auto; background-color:#fffaf0; width:min(100%,488px); border:1.5px solid var(--edge); border-radius:18px 16px 21px 15px; padding:0 22px 20px; box-shadow:0 9px 24px #30231530; overscroll-behavior:contain }
 .bar { position:sticky; top:0; z-index:2; background:var(--grain),#fffaf0; border-bottom:1px solid var(--line); padding-block:8px; margin-bottom:12px }

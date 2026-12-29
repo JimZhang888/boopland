@@ -50,13 +50,24 @@
     s.a = 0;
     s.flipping = false;
     s.grind = false;
-    s.hit = false;
+    s.heldCatch = false;
+    s.popped = false;
     s.spin = 0;
     s.fly = false;
     s.start = false;
     origin = null;
   }
   const canCatch = () => s.a >= 5.33 && cos(s.a) >= 0.58;
+  // Holding the amber sector queues only the next upright position.
+  // Lifting or losing contact before it arrives cancels the catch.
+  const approaching = () => s.a % tau >= tau - 1.96 && !canCatch();
+  const onRail = () => s.grind && !s.fly && !s.popped && s.u <= 254;
+  function catchBoard() {
+    s.spin += round(s.a / tau);
+    s.flipping = s.heldCatch = false;
+    s.a = 0;
+    flash(114, 317 - s.h, pine);
+  }
   function miss() {
     s.falls++;
     tell('miss', '', 0.8);
@@ -76,32 +87,33 @@
       }));
       obstacle();
     },
-    help: () => t('aim'),
-    tip: () => (s.list[s.i].rail ? t('grind') : L >= 4 ? t('trick') : t('tip')),
+    help: () => t('aim') + ' ' + t('catch') + ' ' + t('pop'),
+    tip: () => s.flipping ? t('catch') : onRail() ? t('pop') : (s.list[s.i].rail ? t('grind') : L >= 4 ? t('trick') : t('tip')),
     hud: () => s.i + 1 + ' / ' + s.list.length + '    ·    ★ ' + s.pts + '   ·   × ' + s.falls,
     down(x, y) {
       if (!s.start) {
         origin = y;
         lift = 0;
+      } else if (onRail()) {
+        // A player who has banked a grind can risk the landing on a flip out.
+        s.popped = s.fly = s.flipping = true;
+        s.v = 395;
       } else if (s.fly) {
-        if (s.flipping) {
-          if (!canCatch()) {
-            miss();
-            return;
-          }
-          s.spin += round(s.a / tau);
-          s.flipping = false;
-          s.a = 0;
-        } else s.flipping = true;
+        if (!s.flipping) s.flipping = true;
+        else if (canCatch()) catchBoard();
+        else if (approaching()) s.heldCatch = true;
+        else miss();
       }
     },
     move(x, y) {
       if (origin != null) lift = origin - y;
     },
     cancel() {
+      s.heldCatch = false;
       origin = null;
     },
     up(x, y) {
+      s.heldCatch = false;
       if (origin != null && origin - y > 20) {
         s.start = s.fly = true;
         s.v = impulse(origin - y);
@@ -116,7 +128,10 @@
       if (s.fly) {
         s.v -= 930 * d;
         s.h += s.v * d;
-        if (s.flipping) s.a += d * 8.7;
+        if (s.flipping) {
+          s.a += d * 8.7;
+          if (s.heldCatch && canCatch()) catchBoard();
+        }
         if (s.h <= 0) {
           if (s.flipping) {
             miss();
@@ -181,11 +196,16 @@
         dash(() => arrow(116, 270, 116, 108, oak, 4));
         star(116, 86, 20);
       }
+      if (onRail()) {
+        token(334, 58, 25, '↻', '#c5de91');
+        line(304, 94, 304 + 60 * (254 - s.u) / 153, 94, pine, 5);
+      }
       if (s.flipping) {
         arc(335, 63, 33, 0, tau, oak, 4);
         const ready = canCatch();
+        arc(335, 63, 33, -1.96, -0.95, s.heldCatch ? blue : honey, 6);
         arc(335, 63, 33, -0.95, 0.95, s.a >= PI ? pine : tan, 6);
-        token(335, 63, 19, ready ? '✓' : '↻', ready ? '#b8dc9a' : paper);
+        token(335, 63, 19, ready ? '✓' : s.heldCatch ? '‖' : '↻', ready ? '#b8dc9a' : s.heldCatch ? blue : paper);
         dot(335 + 33 * cos(s.a), 63 + 33 * sin(s.a), 7, ready ? leaf : honey);
       }
       txt('★ ' + (s.spin + (s.grind ? 1 : 0)), 60, 47, 22, pine);

@@ -1,6 +1,7 @@
 /* Shared site language, with no separate in-game language setting. */
 window.BooplandI18n.register('paperZuma', {
   'zh-CN': {
+    bank:"反弹一次 · B", ruleBank:"点上方折线箭头或按 B 开关反弹。朝绿色边框瞄准，让珠子反弹一次，绕到珠串另一侧。",
     name:'纸间祖玛', pageTitle:'纸间祖玛 · Boopland', description:'转动小青蛙，消除彩珠，在纸上的小花园里玩一局祖玛。',
     score:'得分', best:'最佳', chapter:'今日的小花园', palette:'手边的颜色', marginLabel:'花园观察手记', margin:'让颜色，\n轻轻相遇。', marginTip:'三颗相遇，就有小小的好事发生。',
     stamp:'宜 · 好好玩', footnote:'把匆忙放下，让颜色碰个面。', kicker:'一只青蛙，一小园颜色', ready:'来，串起一点快乐。', intro:'发射彩珠，连起三颗同色。别让珠串溜进树洞。', start:'开始游玩 →', startHint:'移动瞄准 · 点击发射 / 触屏松手发射',
@@ -18,6 +19,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'当前：{current}；下一颗：{next}。点击交换。', color0:'珊瑚菱形', color1:'草绿圆环', color2:'灰蓝三角', color3:'金黄十字', color4:'紫色方块'
   },
   en: {
+    bank:"One bounce · B", ruleBank:"Toggle the angled arrow or press B. Aim at the green rail to bounce once and reach the other side of a chain.",
     name:'Paper Zuma', pageTitle:'Paper Zuma · Boopland', description:'Aim a little frog, match colorful marbles and play Zuma in a paper garden.',
     score:'Score', best:'Best', chapter:'A little garden', palette:'Your colors', marginLabel:'Garden field notes', margin:'A little color,\na little connection.', marginTip:'Three together, and something lovely happens.',
     stamp:'Time to play', footnote:'Slow down. Let the colors meet.', kicker:'One little frog, a garden of colors', ready:'String together a little joy.', intro:'Shoot marbles and match three of a color. Keep the chain out of the tree hollow.', start:'Let’s play →', startHint:'Aim and click / drag and release on touchscreens',
@@ -35,6 +37,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'Current: {current}; next: {next}. Click to swap.', color0:'coral diamond', color1:'green ring', color2:'blue triangle', color3:'gold cross', color4:'purple square'
   },
   ja: {
+    bank:"1回反射 · B", ruleBank:"上の折れ矢印かBで反射を切り替え。緑の枠で1回跳ね返し、列の裏を狙えます。",
     name:'紙のズーマ', pageTitle:'紙のズーマ · Boopland', description:'小さなカエルで色玉をつなげて消す、紙の庭のズーマ。',
     score:'得点', best:'ベスト', chapter:'今日の小さな庭', palette:'手元の色', marginLabel:'庭の観察ノート', margin:'同じ色を、\nそっとつなごう。', marginTip:'三つが出会うと、ちょっといいこと。',
     stamp:'遊び日和', footnote:'急ぐのをやめて、色を出会わせよう。', kicker:'一匹のカエルと、色の庭', ready:'小さな幸せをつなごう。', intro:'色玉を放ち、同じ色を三つそろえよう。木の穴に入る前に消してね。', start:'遊びはじめる →', startHint:'マウスで狙ってクリック / タッチは離して発射',
@@ -52,6 +55,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'今：{current}。次：{next}。押すと交換。', color0:'珊瑚のひし形', color1:'緑の輪', color2:'青い三角', color3:'黄色の十字', color4:'紫の四角'
   },
   ko: {
+    bank:"한 번 반사 · B", ruleBank:"위의 꺾인 화살표나 B로 반사를 켜세요. 초록 테두리에 한 번 튕겨 구슬 줄 반대편을 노리세요.",
     name:'종이 주마', pageTitle:'종이 주마 · Boopland', description:'작은 개구리로 구슬을 쏘고 같은 색을 모으는 종이 정원의 주마.',
     score:'점수', best:'최고', chapter:'오늘의 작은 정원', palette:'손안의 색', marginLabel:'정원 관찰 노트', margin:'같은 색을,\n살며시 이어 봐요.', marginTip:'셋이 만나면 작은 기쁨이 생겨요.',
     stamp:'놀기 좋은 날', footnote:'서두르지 말고, 색들을 만나게 해요.', kicker:'작은 개구리와 색깔 정원', ready:'작은 기쁨을 이어 봐요.', intro:'구슬을 쏘아 같은 색 셋을 모아요. 나무 구멍에 들어가기 전에 지워요.', start:'놀러 가요 →', startHint:'마우스로 조준 후 클릭 / 터치는 손을 떼면 발사',
@@ -69,6 +73,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'현재: {current}. 다음: {next}. 누르면 교환.', color0:'산호색 마름모', color1:'초록 고리', color2:'파랑 삼각형', color3:'노랑 십자', color4:'보라 사각형'
   },
   fr: {
+    bank:"Un rebond · B", ruleBank:"Touchez la flèche coudée ou appuyez sur B. Visez le bord vert pour rebondir une fois et atteindre l’autre côté de la chaîne.",
     name:'Zuma de papier', pageTitle:'Zuma de papier · Boopland', description:'Visez avec une petite grenouille et associez les billes dans un jardin de papier.',
     score:'Score', best:'Record', chapter:'Un petit jardin', palette:'Vos couleurs', marginLabel:'Notes du jardin', margin:'Une couleur,\nun petit lien.', marginTip:'Trois billes ensemble, un petit bonheur.',
     stamp:'Place au jeu', footnote:'Ralentissez. Laissez les couleurs se rencontrer.', kicker:'Une grenouille, un jardin de couleurs', ready:'Reliez de petits bonheurs.', intro:'Tirez et alignez trois billes de même couleur avant le creux de l’arbre.', start:'Jouer →', startHint:'Visez et cliquez / glissez puis relâchez au toucher',
@@ -86,6 +91,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'Actuelle : {current} ; suivante : {next}. Cliquez pour échanger.', color0:'losange corail', color1:'anneau vert', color2:'triangle bleu', color3:'croix dorée', color4:'carré violet'
   },
   de: {
+    bank:"Eine Bande · B", ruleBank:"Knickpfeil oder B schaltet den Abpraller ein und aus. Ziele auf den grünen Rand, um über eine Bande die Rückseite der Kette zu treffen.",
     name:'Papier-Zuma', pageTitle:'Papier-Zuma · Boopland', description:'Ziele mit dem kleinen Frosch und verbinde bunte Kugeln in einem Papiergarten.',
     score:'Punkte', best:'Rekord', chapter:'Ein kleiner Garten', palette:'Deine Farben', marginLabel:'Gartennotizen', margin:'Ein wenig Farbe,\neine kleine Verbindung.', marginTip:'Drei zusammen ergeben ein kleines Glück.',
     stamp:'Zeit zum Spielen', footnote:'Lass dir Zeit. Lass die Farben zusammenfinden.', kicker:'Ein Frosch, ein Garten voller Farben', ready:'Verbinde ein wenig Glück.', intro:'Schieße und verbinde drei gleichfarbige Kugeln, bevor sie das Astloch erreichen.', start:'Losspielen →', startHint:'Zielen und klicken / auf Touchscreens ziehen und loslassen',
@@ -103,6 +109,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'Aktuell: {current}; danach: {next}. Klicken zum Tauschen.', color0:'korallfarbene Raute', color1:'grüner Ring', color2:'blaues Dreieck', color3:'goldenes Kreuz', color4:'violettes Quadrat'
   },
   es: {
+    bank:"Un rebote · B", ruleBank:"Toca la flecha en ángulo o pulsa B. Apunta al borde verde para rebotar una vez y llegar al otro lado de la cadena.",
     name:'Zuma de papel', pageTitle:'Zuma de papel · Boopland', description:'Apunta con una ranita y une canicas de colores en un jardín de papel.',
     score:'Puntos', best:'Récord', chapter:'Un pequeño jardín', palette:'Tus colores', marginLabel:'Notas del jardín', margin:'Un poco de color,\nun pequeño encuentro.', marginTip:'Tres juntas y ocurre algo bonito.',
     stamp:'Hora de jugar', footnote:'Sin prisas. Deja que se encuentren los colores.', kicker:'Una ranita, un jardín de colores', ready:'Une pequeñas alegrías.', intro:'Dispara y junta tres canicas del mismo color antes de que lleguen al hueco del árbol.', start:'A jugar →', startHint:'Apunta y haz clic / arrastra y suelta en pantalla táctil',
@@ -120,6 +127,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'Actual: {current}; siguiente: {next}. Haz clic para cambiar.', color0:'rombo coral', color1:'anillo verde', color2:'triángulo azul', color3:'cruz dorada', color4:'cuadrado morado'
   },
   'pt-BR': {
+    bank:"Um rebote · B", ruleBank:"Toque na seta dobrada ou pressione B. Mire na borda verde para rebater uma vez e alcançar o outro lado da fila.",
     name:'Zuma de papel', pageTitle:'Zuma de papel · Boopland', description:'Mire com um sapinho e junte bolinhas coloridas num jardim de papel.',
     score:'Pontos', best:'Recorde', chapter:'Um pequeno jardim', palette:'Suas cores', marginLabel:'Anotações do jardim', margin:'Um pouco de cor,\num pequeno encontro.', marginTip:'Três juntas e algo bonito acontece.',
     stamp:'Hora de brincar', footnote:'Sem pressa. Deixe as cores se encontrarem.', kicker:'Um sapinho, um jardim de cores', ready:'Junte pequenas alegrias.', intro:'Dispare e junte três bolinhas da mesma cor antes que entrem no buraco da árvore.', start:'Vamos brincar →', startHint:'Mire e clique / arraste e solte na tela sensível ao toque',
@@ -137,6 +145,7 @@ window.BooplandI18n.register('paperZuma', {
     ammo:'Atual: {current}; próxima: {next}. Clique para trocar.', color0:'losango coral', color1:'anel verde', color2:'triângulo azul', color3:'cruz dourada', color4:'quadrado roxo'
   },
   "vi": {
+    bank:"Nảy một lần · B", ruleBank:"Chạm mũi tên gấp khúc hoặc nhấn B. Nhắm vào viền xanh để nảy một lần và bắn từ phía bên kia.",
     "name": "Bắn bi trên giấy",
     "pageTitle": "Bắn bi trên giấy · Boopland",
     "description": "Xoay chú ếch, bắn bi và nối ba viên cùng màu trong khu vườn giấy.",
@@ -210,6 +219,7 @@ window.BooplandI18n.register('paperZuma', {
     "color4": "hình vuông tím"
   },
   "tr": {
+    bank:"Tek sekme · B", ruleBank:"Kırık oka dokun veya B ile sekmeyi aç. Yeşil kenara nişan alıp bir kez sektirerek zincirin öbür yanına ulaş.",
     "name": "Kâğıt bilyeler",
     "pageTitle": "Kâğıt bilyeler · Boopland",
     "description": "Kâğıt bahçede kurbağayı döndür, bilye at ve aynı renkten üç bilyeyi yan yana getir.",
@@ -283,6 +293,7 @@ window.BooplandI18n.register('paperZuma', {
     "color4": "mor kare"
   },
   "id": {
+    bank:"Satu pantulan · B", ruleBank:"Ketuk panah bersudut atau tekan B. Bidik tepi hijau agar memantul sekali dan mencapai sisi lain rantai.",
     "name": "Tembak Kelereng",
     "pageTitle": "Tembak Kelereng · Boopland",
     "description": "Putar si katak dan tembak kelereng untuk menyambung tiga kelereng sewarna di taman kertas.",
@@ -356,6 +367,7 @@ window.BooplandI18n.register('paperZuma', {
     "color4": "persegi ungu"
   },
   "zh-TW": {
+    bank:"反彈一次 · B", ruleBank:"點上方折線箭頭或按 B 開關反彈。朝綠色邊框瞄準，讓珠子反彈一次，繞到珠串另一側。",
     "name": "紙間祖瑪",
     "pageTitle": "紙間祖瑪 · Boopland",
     "description": "轉動小青蛙，消除彩珠，在紙上的小花園裡玩一局祖瑪。",
@@ -429,6 +441,7 @@ window.BooplandI18n.register('paperZuma', {
     "color4": "紫色方塊"
   },
   "ru": {
+    bank:"Один отскок · B", ruleBank:"Нажмите угловую стрелку или B. Цельтесь в зелёную рамку, чтобы шар отскочил один раз и попал в цепочку с другой стороны.",
     "name": "Цепочка шариков",
     "pageTitle": "Цепочка шариков · Boopland",
     "description": "Разворачивайте лягушку и стреляйте шариками. Соберите в бумажном саду по три шарика одного цвета.",
@@ -502,6 +515,7 @@ window.BooplandI18n.register('paperZuma', {
     "color4": "фиолетовый квадрат"
   },
   "it": {
+    bank:"Un rimbalzo · B", ruleBank:"Tocca la freccia piegata o premi B. Mira al bordo verde per rimbalzare una volta e colpire la fila dall’altro lato.",
     "name": "Biglie di carta",
     "pageTitle": "Biglie di carta · Boopland",
     "description": "Gira la ranocchia e lancia le biglie nel giardino di carta. Uniscine tre dello stesso colore.",

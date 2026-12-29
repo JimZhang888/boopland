@@ -74,6 +74,18 @@ const Rules = (() => {
     visit(0);
     return { best, answer };
   }
-  return { levels, measure, solve };
+  // 0..n-1 are the front silhouettes, n..2n-1 the side silhouettes.
+  // The chosen outline decides the height, even when the other side is taller.
+  function plan(l, h, outline, cell) {
+    const n = l.f.length, x = cell % n, y = Math.floor(cell / n);
+    if (cell < 0 || cell >= n * n || (outline !== x && outline !== n + y)) return { error: 'cross' };
+    if (l.block.includes(cell)) return { error: 'blocked' };
+    const height = outline < n ? l.f[x] : l.s[y], cost = height - h[cell];
+    if (height > Math.min(l.f[x], l.s[y])) return { error: 'clash' };
+    if (cost < 0) return { error: 'over' };
+    if (cost + measure(l, h).total > l.limit) return { error: 'short' };
+    return { cell, height, cost };
+  }
+  return { levels, measure, solve, plan };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

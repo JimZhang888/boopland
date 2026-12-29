@@ -86,6 +86,18 @@
     return null;
   }
 
+  // A handwritten itinerary reuses the normal move and sailing rules.
+  // It never spends moves on the real boat until a stop is accepted.
+  function rehearse(route,state,ops) {
+    if (!Array.isArray(ops) || ops.length>300) return null;
+    const states=[state];
+    for(const op of ops){
+      const next=play(route,states.at(-1),op);
+      if(!next || next.step>=route.legs.length)return null;
+      states.push(next);
+    }
+    return states;
+  }
   // Search permutations of newcomers after each possible transfer of old riders.
   // Remove incoming riders first: they can move freely among the other seats.
   // Cache failed sub-voyages so a dead end is never offered as a hint.
@@ -139,7 +151,7 @@
     }
     return visit(start);
   }
-  const api = { weights, seats, X, Z, corners, routes, begin, legOf, waiting, balance, move, sail, play, solve };
+  const api = { weights, seats, X, Z, corners, routes, begin, legOf, waiting, balance, move, sail, play, rehearse, solve };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.Ferry = api;
 })();

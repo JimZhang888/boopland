@@ -60,7 +60,13 @@
   const book=read();
   // v1 photos stay readable. The optional watch is a checkpoint, independent
   // of the album. Reconstruct the pose from the schedule, never from wall time.
-  let mode='guard',plan,clock,slide,portrait;
+  let mode='guard',plan,clock,slide,portrait,braces=[];
+  function shufflePlan(previous=0){
+    const choices=[1,2,3,4,5,6].filter(i=>i!==previous);
+    return W.plan(level,choices[Math.floor(Math.random()*choices.length)]);
+  }
+  const nextMove=()=>plan.events.findIndex(e=>e.start>clock.time);
+  const tug=(from,event)=>W.tug(level,from,event,braces.includes(plan.events.indexOf(event)));
   const warm=()=>stats.every(s=>s.warm);
   const guarding=()=>!!clock&&!won;
   const currentEvent=()=>plan.events.find(e=>clock.time>=e.at&&clock.time<e.stop);
@@ -72,10 +78,12 @@
   function remember(){
     if(!clock||!warm()||moving()||gesture)return;
     portrait={grid:pack(sheet),pose:plan.events.filter(e=>clock.time>=e.stop).length};
+    if(plan.variant)portrait.variant=plan.variant;
   }
   function save(){
     try {
       const current={id:level.id,grid:pack(gesture?.cancel||gesture?.start||sheet),pulls,won,mode};
+      if(plan.variant){current.variant=plan.variant;current.braces=braces;}
       if(clock){
         current.watch=clock;
         current.portrait=portrait;
@@ -99,13 +107,21 @@
     abort();
     for(const animation of bed.getAnimations())animation.cancel();
     level=Q.level(id);level.pillows=level.cats;
-    plan=W.plan(level);slide=portrait=null;
+    const prior=plan?.variant;
+    plan=W.plan(level,record?.variant);
+    if(mode==='mix'&&!record)plan=shufflePlan(prior);
+    if(mode==='mix'&&!plan.variant)mode='guard';
+    braces=[];slide=portrait=null;
     const grid=unpack(record?.grid);
     sheet=grid||level.rest;
     pulls=valid(record?.pulls)?record.pulls:0;
     clock=grid&&W.restore(record.watch,plan.end);
     if(clock){
-      mode='guard';
+      mode=plan.variant?'mix':'guard';
+      if(plan.variant&&Array.isArray(record.braces)){
+        braces=[...new Set(record.braces.filter(i=>Number.isInteger(i)&&i>=0&&i<plan.events.length))]
+          .slice(0,plan.braces);
+      }
       const photo=record.portrait;
       if(valid(photo?.pose)&&photo.pose<=plan.events.length&&unpack(photo.grid))portrait=photo;
       for(const e of plan.events){
@@ -113,7 +129,7 @@
         else if(clock.time>=e.start){
           level.cats=W.pose(e,reduced.matches?Number(progress(e)>=.5):progress(e));
           const from=unpack(record.from);
-          if(from)slide={from,...W.tug(level,from,e)};
+          if(from)slide={from,...tug(from,e)};
         }
       }
     }
@@ -153,13 +169,20 @@
     say('count',won&&clock?t('exposed',{n:Math.round(clock.loss*10)/10}):t(clock?'warmCount':'count',{x,n}));
     if(won)return;
     if(!clock){
-      if(warm()&&gesture)message(mode==='guard'?'begin':'release','warm');
+      if(warm()&&gesture)message(mode==='easy'?'release':'begin','warm');
+      else if(mode==='mix'&&!pulls)message('mixIntro');
       else if(!level.id&&!pulls)message('start');
       else message(grips.length&&pulls?'paw':pulls>=3?'tip':'pull');
       return;
     }
     const event=currentEvent(),left=Math.ceil(plan.end-clock.time);
     say('timer',t('timer',{n:left}));
+    if(plan.variant){
+      const next=nextMove(),reserved=braces.includes(next);
+      $('brace').disabled=next<0||moving()||(!reserved&&braces.length===plan.braces);
+      $('brace').setAttribute('aria-pressed',String(reserved));
+      say('brace',reserved?t('unbrace'):t('brace',{n:plan.braces-braces.length}));
+    }
     $('elapsed').style.width=(clock.time/plan.end*100)+'%';
     if(event&&(warm()||moving()||!clock.cold))message(event.kind,'alert');
     else if(!warm()){
@@ -177,6 +200,7 @@
     $('score').hidden=!won||!clock;
     $('modes').hidden=won||!!clock;
     $('watch').hidden=!guarding();
+    $('brace').hidden=!guarding()||!plan.variant;
     if(!guarding())say('timer','');
     if(!won)say('goodnight','');
     if(!won||!clock)say('score','');
@@ -186,7 +210,7 @@
     $('next').hidden=!won;
     $('next').firstElementChild.textContent=t(level.id+1>=Q.nights?'extra':'next');
     say('guard',t('guard',{n:plan.end}));
-    for(const id of ['guard','easy'])$(id).setAttribute('aria-pressed',String(mode===id));
+    for(const id of ['guard','mix','easy'])$(id).setAttribute('aria-pressed',String(mode===id));
     feedback();
     if(won){
       const kept=book.photos.some(p=>p.id===level.id&&p.starred);
@@ -269,7 +293,7 @@
           gesture.cancel=null;
         }
         if(gesture)gesture.drop=null;
-        slide={from:sheet,...W.tug(level,sheet,event)};
+        slide={from:sheet,...tug(sheet,event)};
       }
       const u=Math.min(1,(after-event.start)/(event.stop-event.start));
       const progress=reduced.matches?Number(u>=.5):u;
@@ -364,9 +388,20 @@
     sheet=undo.pop();pulls--;startedAt=seconds;
     check();label();save();invalidate();
   };
-  for(const id of ['guard','easy'])$(id).onclick=()=>{
+  for(const id of ['guard','mix','easy'])$(id).onclick=()=>{
     if(clock||won)return;
-    mode=id;save();label();
+    if(id!==mode){
+      plan=id==='mix'?shufflePlan():W.plan(level);
+      braces=[];mode=id;save();label();
+    }
+  };
+  $('brace').onclick=()=>{
+    if(!guarding()||!plan.variant||moving())return;
+    const next=nextMove();
+    if(next<0)return;
+    if(braces.includes(next))braces=braces.filter(i=>i!==next);
+    else if(braces.length<plan.braces)braces.push(next);
+    save();feedback();invalidate();
   };
   function start(id){openNight(id);invalidate();}
   $('reset').onclick=()=>start(level.id);
@@ -384,7 +419,7 @@
     const l=Q.level(id),s=unpack(photo.grid);
     if(photo.pose){
       l.pillows=l.cats;
-      l.cats=W.plan(l).events[photo.pose-1]?.to||l.cats;
+      l.cats=W.plan(l,photo.variant).events[photo.pose-1]?.to||l.cats;
     }
     const poly=Q.outline(s),status=l.cats.map(c=>Q.coverage(c,poly));
     BedtimeArt.render(g,l,s,status,Q.grips(l,s,status),0,null,null,true);
@@ -407,7 +442,7 @@
         element('p',t('timer',{n:Math.ceil(plan.end-clock.time)})+' · '+t('score',result()));
         action('resume',()=>modal.close()).classList.add('resume');
       }
-      ['how','pull','paw','rules','rating','relax'].forEach((key,i)=>{
+      ['how','pull','paw','rules','mixGuide','rating','relax'].forEach((key,i)=>{
         const p=element('p');p.className='rule';
         element('b',i+1,p);p.append(t(key));
       });
@@ -477,7 +512,7 @@
   }
   tc.putImageData(grain,0,0);
   document.documentElement.style.setProperty('--texture','url('+tile.toDataURL()+')');
-  if(book.current?.mode==='easy')mode='easy';
+  if(['easy','mix'].includes(book.current?.mode))mode=book.current.mode;
   openNight(valid(book.current?.id)?book.current.id:0,book.current);
   fit();invalidate();
   if(guarding())dialog('pause');

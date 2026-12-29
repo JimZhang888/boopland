@@ -83,6 +83,11 @@
       const signal=!g.duo && f.side && g.plan-g.tick<17 && g.tick>0;
       a=signal?.055:.007*(reduced.matches?0:Math.sin(clock*3+f.side));
       if(signal)s=1-.082*clamp(1-(g.plan-g.tick)/17);
+    } else if(f.pose==='parry'){
+      const guard=PaperDuel.parrying(f);
+      a=guard?.07:-.16*(1-phase);
+      s=guard?.86:1-.19*(1-phase);
+      face=+!guard; unstable=!guard;
     } else if(f.pose==='hop'){
       a=.137*flight;
       z=flight*48;
@@ -155,6 +160,12 @@
           c.globalAlpha=1-f.age/24;
           oval(0,0,93+f.age*1.3,18+f.age*.56,0,TAU,col,3);
         }
+      }
+      if(PaperDuel.parrying(f)){
+        c.save();c.scale(f.dir,1);
+        oval(0,0,113,26,-PI/2,-PI/2+TAU*(1-f.age/29),'#c38324',8);
+        pencil('M89 -170 Q141 -111 91 -61 M105 -160 Q145 -111 108 -71','#b77926',6);
+        c.restore();
       }
       if(stable){
         c.save();c.scale(f.dir,1);

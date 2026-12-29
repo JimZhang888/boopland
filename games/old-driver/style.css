@@ -230,3 +230,9 @@
   #readout { flex:none; width:88px; }
 }
 #overlay-art { pointer-events:none; }
+
+#rehearse{min-height:44px;line-height:1.15;color:#36553a;background:#edf2db;border:1px solid #9eae8c;padding:5px 9px}
+@media(max-width:720px),(max-height:480px){
+  #replay #rehearse,#replay #exit-replay{padding:4px;font-size:12px;max-width:24%;white-space:normal;overflow-wrap:anywhere}
+  #replay #readout{flex:none;width:76px;font-size:11px;line-height:1.18}
+}

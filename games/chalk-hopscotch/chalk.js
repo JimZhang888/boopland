@@ -307,8 +307,8 @@
       const g=ctx;
       g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(base,0,0);
       g.scale(dpr,dpr);g.lineCap=g.lineJoin='round';
-      const goal=Hop.step(course,run.bag,run.k);
-      const after=Hop.step(course,run.bag,run.k+1);
+      const goal=Hop.step(course,run.bag,run.k,run.marks);
+      const after=Hop.step(course,run.bag,run.k+1,run.marks);
       const lost=run.phase==='lost',won=run.phase==='won',toss=run.phase==='toss';
       const r=rand(90);
       const p=flight?Math.max(0,Math.min(1,(t-flight.time)/flight.duration)):1;
@@ -340,6 +340,17 @@
         const standing=run.k>0 && j===course.way[run.k-1] && 
           (run.foot==='both'||course.rows[j].cells.length===1||n!==run.bag);
         if(!standing || p<.55) digit(g,n,x,y,toss&&hit?hNum*.86:hNum,color);
+        if(run.marks && !won && !standing && course.rows[j].cells.length===1) {
+          const returning=run.k>=course.rows.length && j<course.rows.length-1;
+          const mark=Hop.step(course,run.bag,returning?course.way.length-1-j:j,run.marks);
+          const dir=mark.need==='left'?-1:1;
+          g.save();
+          g.translate(x+dir*dx*.33,y);
+          const s=Math.min(dx*.009,dy*.016);
+          g.scale(s*dir,s);
+          chalk(g,'M-9 0L9 0M1 -8L10 0 0 9',j===goal?.index&&!toss?'#71411f':gold,3.9,r);
+          g.restore();
+        }
       });
       if(!toss && !won) {
         // Point into the open square, never at the beanbag.
@@ -348,12 +359,12 @@
         const x=grid[goal.cells.at(side===1?-1:0)].x+side*(dx*.5+32);
         const y=Y(goal.index);
         g.save();g.translate(x,y);g.scale(-side*Math.min(1,dy/65),Math.min(1,dy/65));
-        if(!lost) {
+        if(!lost && !goal.marked) {
           chalk(g,'M-21 1 13 0M0 -14 16 0 0 14',gold,5,r);
 
-        } else chalk(g,'M-12 -13 13 14 M13 -13 -12 14',red,6,r);
+        } else if(lost) chalk(g,'M-12 -13 13 14 M13 -13 -12 14',red,6,r);
         g.restore();
-        if(after && !lost) {
+        if(after && !lost && !after.marked) {
           const dir=sideFor(after),target=grid[after.cells.at(dir===1?-1:0)];
           const xx=target.x+dir*(dx/2+21);
           chalk(g,`M${xx+dir*6} ${target.y-8}l${-dir*8} 8 ${dir*8} 8`,mint,3.4,r);

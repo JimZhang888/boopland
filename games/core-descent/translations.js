@@ -96,6 +96,20 @@
     return [lang,Object.fromEntries(keys.map((key,index)=>[key,values[index]]))];
   }));
   const terms = {
+    spikeHint: [
+      '尖刺伤人，冲刺后第一落可踩平。','Spikes hurt. First landing after a dash flattens them.',
+      'トゲに注意。ダッシュ直後の着地ならつぶせる。','가시는 위험해요. 돌진 후 첫 착지로 눌러요.',
+      'Les pics blessent. Le premier atterrissage après un élan les écrase.',
+      'Spitzen verletzen. Erste Landung nach einem Spurt drückt sie flach.',
+      'Los pinchos dañan. Aplástalos al aterrizar tras un impulso.',
+      'Espinhos ferem. Amasse-os no primeiro pouso após o impulso.',
+      'Gai gây đau. Lần đáp đầu sau khi lướt sẽ ép phẳng gai.',
+      'Dikenler acıtır. Atıldıktan sonraki ilk iniş onları ezer.',
+      'Duri melukai. Pendaratan pertama setelah melesat meratakannya.',
+      '尖刺傷人，衝刺後第一落可踩平。','Шипы ранят. Первая посадка после рывка их сплющит.',
+      'Le spine feriscono. Il primo atterraggio dopo uno scatto le schiaccia.'
+    ],
+    stomp: ['尖刺已压平','Spikes flattened','トゲをつぶした','가시를 눌렀어요','Pics écrasés','Spitzen platt','Pinchos aplastados','Espinhos achatados','Đã ép phẳng gai','Dikenler ezildi','Duri rata','尖刺已壓平','Шипы сплющены','Spine schiacciate'],
     journey: ["探险", "Expedition", "探検", "탐험", "Voyage", "Reise", "Viaje", "Viagem", "Thám hiểm", "Keşif", "Ekspedisi", "探險", "Поход", "Spedizione"],
     sprint: ["限时", "Sprint", "タイム", "타임런", "Sprint", "Sprint", "Reloj", "Corrida", "Tính giờ", "Süreli", "Sprint", "限時", "Спринт", "Sprint"],
     endless: ["无尽", "Endless", "無限", "무한", "Infini", "Endlos", "Sin fin", "Infinito", "Vô tận", "Sonsuz", "Tanpa batas", "無盡", "Без конца", "Infinito"],

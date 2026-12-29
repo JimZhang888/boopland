@@ -41,6 +41,26 @@ const RiverRules = (() => {
     build([]);return out;
   }
   const moves=(a,b)=>a.filter((v,i)=>v!==b[i]).length;
-  return {rows,geometry,check,all,distance,project,moves};
+  // In the linked book a fold carries only its immediate downstream neighbour.
+  // Wrap the neighbour through the five columns. The selected fold still stops
+  // at the paper edge, so touching a column always means that exact column.
+  function slide(s,i,x,linked){
+    const next=s.slice();
+    if(linked&&i<s.length-2)next[i+1]=1+(s[i+1]-1+x-s[i]+5)%5;
+    next[i]=x;
+    return next;
+  }
+  // The topmost changed fold can only be corrected by moving that fold.
+  // All translations commute modulo five, so combining its moves into one
+  // before handling the next fold gives a shortest route, including the flip.
+  function linkedMoves(a,b){
+    let n=0,carry=0;
+    for(let i=0;i<a.length-1;i++){
+      carry=(b[i]-a[i]-carry)%5;
+      if(carry)n++;
+    }
+    return n+Number(a.at(-1)!==b.at(-1));
+  }
+  return {rows,geometry,check,all,distance,project,moves,slide,linkedMoves};
 })();
 if(typeof module!=='undefined')module.exports=RiverRules;

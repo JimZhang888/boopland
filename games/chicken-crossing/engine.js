@@ -15,7 +15,7 @@
       this.status = 'ready'; this.reason = ''; this.hitColor = null; this.time = 0; this.score = 0;
       this.idle = 0; this.camera = 0; this.events = []; this.lanes = new Map();
       this.player = { x: 5, row: 0, visualRow: 0, hop: null, facing: 'up' };
-      this.lastRow = -1;
+      this.lastRow = -1; this.nextChick = 2; this.escort = null; this.rescued = 0;
       const opening = ['grass', 'grass', 'grass', 'road', 'road', 'grass', 'river', 'river', 'grass', 'rail', 'grass'];
       for (const type of opening) this.addLane(type);
       this.ensure(36);
@@ -41,6 +41,24 @@
         // A permanently open middle corridor prevents solid, unpassable grass bands.
         for (let col = 0; col < COLS; col++) {
           if (Math.abs(col - 5) > 1 && r() < 0.19) lane.blocks.push({ x: col, kind: r() < 0.7 ? 'tree' : 'rock' });
+        }
+      }
+      // Pair two banks across a stretch of danger. Use the existing lane
+      // seeds, leaving the traffic and log sequence completely unchanged.
+      if (type === 'grass' && row > this.nextChick + 1) {
+        let from = row - 1;
+        while (from >= this.nextChick && this.lane(from)?.type !== 'grass') from--;
+        if (from >= this.nextChick && from < row - 1) {
+          const source = this.lane(from);
+          const side = bank => {
+            const sign = bank.seed < 500 ? -1 : 1;
+            let x = 5 + sign;
+            const steps = 2 + Math.floor(bank.seed % 3);
+            while (Math.abs(x - 5) < steps && !bank.blocks.some(b => b.x === x + sign)) x += sign;
+            return x;
+          };
+          source.chick = { x: side(source), nest: { row, x: side(lane) } };
+          this.nextChick = row + 5;
         }
       }
       if (type === 'rail') { lane.timer = 3.5 + r() * 4; lane.train = null; lane.cycle = 0; }
@@ -134,6 +152,19 @@
         if (Math.floor(old / 25) !== Math.floor(this.score / 25)) this.events.push({ type: 'milestone', score: this.score });
         this.ensure(this.score + 36);
         for (const key of this.lanes.keys()) if (key < this.score - 10) this.lanes.delete(key);
+      }
+      if (landed) {
+        const bank = this.lane(p.row);
+        // Going back is possible until the nest leaves the normal travel range.
+        if (this.escort && this.score - 5 > this.escort.row) this.escort = null;
+        if (this.escort?.row === p.row && p.x === this.escort.x) {
+          this.events.push({ type: 'rescued', n: ++this.rescued });
+          this.escort = null;
+        } else if (!this.escort && bank.chick?.x === p.x) {
+          this.escort = bank.chick.nest;
+          delete bank.chick;
+          this.events.push({ type: 'escort' });
+        }
       }
       this.camera += (Math.max(0, this.score - 1) - this.camera) * Math.min(1, dt * 8);
       if (this.idle >= 18) this.fail('idle');

@@ -84,5 +84,22 @@
     const values = rows.join('|').split('|');
     locales[lang] = Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
   }
+  const split={
+    'zh-CN':['深潜一次，或短跃两次','无尽的双环岔路只取一路。先走水下环，深潜后跃过高环；先走水上环，再短跃一次。'],
+    en:['One deep dive or two short leaps','In Endless, choose one path at linked rings. Dive through the lower ring and leap high, or jump twice through the low air rings.'],
+    ja:['深く一度、または短く二度','エンドレスの二連分岐は片方だけ。水中の輪から高く跳ぶか、低い輪を二度続けて跳びます。'],
+    ko:['깊게 한 번 또는 짧게 두 번','무한 모드의 연결된 고리는 한 길만 선택하세요. 물속 고리에서 높이 뛰거나 낮게 두 번 뛰어요.'],
+    fr:['Une plongée ou deux petits sauts','En mode infini, choisissez une voie aux anneaux reliés. Plongez puis sautez haut, ou enchaînez deux petits sauts.'],
+    de:['Einmal tief oder zweimal kurz','Wähle im Endlosmodus bei verbundenen Ringen einen Weg. Tauche ab und spring hoch oder spring zweimal flach.'],
+    es:['Una inmersión o dos saltos','En Infinito, elige una ruta entre los aros unidos. Bucea y salta alto o da dos saltos bajos.'],
+    'pt-BR':['Um mergulho ou dois saltos','No infinito, escolha uma rota nos aros ligados. Mergulhe e salte alto ou dê dois saltos baixos.'],
+    vi:['Lặn sâu hoặc nhảy ngắn hai lần','Ở chế độ vô tận, chọn một đường tại các vòng nối nhau. Lặn rồi nhảy cao hoặc nhảy thấp hai lần.'],
+    tr:['Tek dalış veya iki kısa sıçrayış','Sonsuz modda bağlı halkalarda bir yol seç. Dalıp yükseğe sıçra ya da iki kısa sıçrayış yap.'],
+    id:['Sekali menyelam atau dua lompatan','Di mode tanpa akhir pilih satu jalur di cincin terhubung. Menyelam lalu melompat tinggi atau melompat rendah dua kali.'],
+    'zh-TW':['深潛一次，或短躍兩次','無盡的雙環岔路只取一路。先走水下環，深潛後躍過高環；先走水上環，再短躍一次。'],
+    ru:['Нырок или два прыжка','В бесконечном режиме выбирайте один путь у связанных колец. Нырните и прыгните высоко или сделайте два низких прыжка.'],
+    it:['Un tuffo o due salti brevi','In modalità infinita scegli un percorso agli anelli collegati. Tuffati e salta in alto oppure fai due salti bassi.']
+  };
+  for(const [lang,row] of Object.entries(split))[locales[lang].split,locales[lang].splitHelp]=row;
   BooplandI18n.register('dolphin-bay',locales);
 })();

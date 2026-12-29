@@ -19,6 +19,7 @@
       this.elapsed = 0;
       this.status = 'ready';
       this.reason = null;
+      this.partner = null;
       this.food = this.placeFood();
     }
     start(speed = this.speed) {
@@ -26,14 +27,19 @@
       this.reset();
       this.status = 'playing';
     }
-    placeFood() {
+    placeFood(awayFrom = null) {
       const occupied = new Set(this.snake.map(p => p.y * this.size + p.x));
       const free = [];
+      if (awayFrom) occupied.add(awayFrom.y * this.size + awayFrom.x);
       for (let y = 0; y < this.size; y++) for (let x = 0; x < this.size; x++) {
         if (!occupied.has(y * this.size + x)) free.push({ x, y });
       }
       if (!free.length) return null;
-      return free[Math.min(free.length - 1, Math.max(0, Math.floor(this.random() * free.length)))];
+      // Make both approaches matter. On a crowded board use any free cell.
+      const distant = awayFrom && free.filter(p =>
+        Math.abs(p.x - awayFrom.x) + Math.abs(p.y - awayFrom.y) >= this.size / 2);
+      const choices = distant?.length ? distant : free;
+      return choices[Math.min(choices.length - 1, Math.max(0, Math.floor(this.random() * choices.length)))];
     }
     turn(next) {
       if (this.status !== 'playing' || !Object.hasOwn(DIRECTIONS, next) || this.queue.length >= 2) return false;
@@ -57,7 +63,8 @@
       this.direction = this.queue.shift() || this.direction;
       const vector = DIRECTIONS[this.direction], head = this.snake[0];
       const next = { x: head.x + vector.x, y: head.y + vector.y };
-      const eats = this.food && next.x === this.food.x && next.y === this.food.y;
+      const second = this.partner && next.x === this.partner.x && next.y === this.partner.y;
+      const eats = second || (this.food && next.x === this.food.x && next.y === this.food.y);
       // The tail leaves its cell in this same step unless an apple is eaten.
       const body = eats ? this.snake : this.snake.slice(0, -1);
       const wall = next.x < 0 || next.y < 0 || next.x >= this.size || next.y >= this.size;
@@ -69,7 +76,17 @@
       this.snake.unshift(next);
       if (!eats) { this.snake.pop(); return 'move'; }
       this.score += 10;
-      this.food = this.placeFood();
+      if (this.partner) {
+        // Keep the uneaten apple where it was. No free reroll by picking
+        // the easy side of a pair, and both still cost one growth step.
+        if (!second) this.food = this.partner;
+        this.partner = null;
+      } else {
+        this.food = this.placeFood();
+        if (this.food && this.speed === 'rush' && this.score % 30 === 20) {
+          this.partner = this.placeFood(this.food);
+        }
+      }
       if (!this.food) { this.status = 'won'; return 'won'; }
       return 'eat';
     }

@@ -66,6 +66,10 @@ header h1{grid-column:2;align-self:center;text-align:center;font-size:clamp(20px
 #tools button:not(:disabled):hover,#strip button:not(:disabled):hover,#ribbon button:hover{background:#f2eedf}
 dialog{background-image:url("../game-grain.svg");width:min(92vw,500px);max-height:90dvh;max-height:min(90dvh,740px);padding:0 20px 19px;border:1px solid;border-radius:17px;color:var(--ink);overscroll-behavior:contain}
 .bar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line);margin-bottom:15px;padding:8px 0}
+#edition{margin-left:auto;background:#ffedc3;border:1px solid #d6b571;color:#74491d;font-size:15px;font-weight:600;max-width:48%;padding:6px 12px;overflow-wrap:anywhere}
+#edition::before{content:"⇄";font-size:19px}
+#d-title{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){#edition{padding:5px;gap:3px;font-size:13px}#d-title{font-size:18px}}
 h2{font-size:24px}h3{font-size:19px;color:var(--key);margin:18px 0 7px}
 #content p{margin-block:10px;line-height:1.6}
 #content .small{font-size:14px;color:var(--sub)}

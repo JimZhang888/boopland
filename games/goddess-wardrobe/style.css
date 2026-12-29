@@ -73,7 +73,7 @@ dialog::backdrop{background:#44273164;backdrop-filter:blur(4px)}
 .gallery .card{padding:5px;width:100%}
 .gallery img{height:auto;mix-blend-mode:normal}
 .quest{display:flex;text-align:left;gap:12px;border:1px solid var(--border);margin:10px 0;border-radius:14px;justify-content:flex-start;width:100%;padding:10px}
-.quest img{width:66px;border-radius:10px}
+.quest img{width:66px;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .quest small{display:block;margin-top:5px}
 .quest.active{border-color:var(--wine);background:var(--blush)}
 #toast{background:#563842ee;border-radius:22px;color:white;position:fixed;bottom:10%;left:50%;transform:translateX(-50%);padding:12px 22px;pointer-events:none;text-align:center;max-width:90%;width:max-content}
@@ -146,3 +146,19 @@ dialog::backdrop{background:#44273164;backdrop-filter:blur(4px)}
 :root:lang(vi) { --book: "Palatino Linotype", "Times New Roman", serif; }
 @media(max-width:360px){ :root:lang(de) h1{letter-spacing:0;font-size:14px} }
 @media(max-width:380px), (max-height:480px){ :root:lang(ru) .card span{font-size:12px;letter-spacing:-.025em} }
+
+.series-tabs,.proofs,.series-actions{display:flex;gap:6px;justify-content:center}
+.series-tabs button,.proofs button{flex:1;min-width:0;padding:5px;border-radius:13px;border:1px solid var(--border);overflow-wrap:anywhere}
+.series-tabs [aria-pressed=true]{background:var(--wine);color:white}
+.proofs button{flex-direction:column;font-size:13px}
+.proofs img{aspect-ratio:4/5;object-fit:cover;display:block;width:100%;border-radius:10px}
+.proofs button:disabled{opacity:.79}
+.proofs button:disabled img{opacity:.55}
+.brief{margin-top:12px}
+.brief>button{width:100%;display:flex;justify-content:space-between;text-align:left;padding:8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.brief>button.ready{background:#eef5ed;color:#385844}
+.brief>button b{font-size:14px;flex:0 1 35%}
+.brief>button span{flex:1;font-size:13px}
+.series-actions{margin-top:12px;align-items:center;flex-wrap:wrap}
+.series-actions button{padding-inline:9px}
+@media (max-width:420px){.series-tabs,.series-actions{font-size:13px}.series-actions svg{display:none}}

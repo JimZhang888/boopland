@@ -99,6 +99,7 @@
   function resetActors(state) {
     state.player = actor(state.map.spawn, 'left');
     state.queued = null;
+    state.lure = null;
     state.path = null;
     state.invincibleMs = 2600;
     state.powerMs = 0; state.chain = 0;
@@ -107,6 +108,7 @@
   }
   function installLevel(state, level) {
     state.level = level;
+    state.bait = true;
     state.map = buildLevel(state.seed, level);
     state.pellets = state.map.pellets.slice();
     state.remaining = state.map.total;
@@ -181,8 +183,19 @@
     return result;
   }
   const corners = [{ x: 1, y: 1 }, { x: 21, y: 1 }, { x: 21, y: 21 }, { x: 1, y: 21 }];
+  function dropLure(state) {
+    if (state.phase !== 'playing' || !state.bait || state.lure || state.powerMs) return false;
+    const { x, y } = state.player;
+    state.bait = false;
+    state.lure = { x, y, ms: 4000 };
+    return true;
+  }
+  function distracted(state, enemy) {
+    return !!state.lure && !enemy.releaseMs && enemy.mode === 'hunt' && (enemy.id === 1 || enemy.id === 2);
+  }
   function enemyTarget(state, enemy) {
     if (enemy.mode === 'return') return state.map.homes[enemy.id];
+    if (distracted(state, enemy)) return { x: state.lure.x, y: state.lure.y };
     if (state.levelMs % 26000 < 5500) return corners[enemy.id];
     if (enemy.id === 0) return { x: state.player.x, y: state.player.y };
     if (enemy.id === 1) return project(state, 4);
@@ -224,7 +237,12 @@
     const i = index(state.player.x, state.player.y), value = state.pellets[i];
     if (!value) return;
     state.pellets[i] = 0; state.remaining--; state.score += value === 2 ? 50 : 10;
+    if (!state.bait && (state.map.total - state.remaining) % 64 === 0) {
+      state.bait = true;
+      events.push('recharge');
+    }
     if (value === 2) {
+      state.lure = null;
       state.powerMs = 8600 - (state.level - 1) * 150; state.chain = 0;
       state.enemies.filter(e => e.mode === 'hunt' && !e.releaseMs).forEach(reverse);
       events.push('power');
@@ -274,6 +292,7 @@
     }
   }
   function tick(state, events) {
+    if (state.lure && (state.lure.ms -= STEP) <= 0) state.lure = null;
     state.totalMs += STEP; state.levelMs += STEP;
     state.powerMs = Math.max(0, state.powerMs - STEP);
     state.invincibleMs = Math.max(0, state.invincibleMs - STEP);
@@ -343,6 +362,13 @@
         !number(data.remainder, 0, STEP) || !['ready', 'playing', 'paused', 'clear', 'lost', 'won'].includes(data.phase) ||
         (data.queued !== null && !ORDER.includes(data.queued))) return null;
       const state = createGame(data.seed); installLevel(state, data.level);
+      if (data.bait !== undefined && typeof data.bait !== 'boolean') return null;
+      state.bait = data.bait ?? true;
+      if (data.lure != null) {
+        const { x, y, ms } = data.lure;
+        if (data.powerMs || !walkable(state.map, x, y) || !integer(ms, 1, 4000)) return null;
+        state.lure = { x, y, ms };
+      }
       if (!Array.isArray(data.pellets) || data.pellets.length !== WIDTH * HEIGHT || data.pellets.some((value, i) =>
         value !== 0 && value !== state.map.pellets[i])) return null;
       const remaining = data.pellets.filter(Boolean).length;
@@ -371,5 +397,5 @@
   }
   return Object.freeze({ WIDTH, HEIGHT, TUNNEL_Y, LEVELS, STEP, DIRS, index, buildLevel, walkable, nextCell,
     neighbors, distances, shortestPath, nearestCell, createGame, start, pause, queueTurn, walkTo, nextLevel, restart,
-    playerSpeed, enemySpeed, position, enemyTarget, enemyDirection, advance, escapePath, serialize, restore });
+    playerSpeed, enemySpeed, position, enemyTarget, enemyDirection, dropLure, distracted, advance, escapePath, serialize, restore });
 });

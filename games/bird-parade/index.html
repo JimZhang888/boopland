@@ -8,9 +8,9 @@
 <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css?v=44e108db1cf3">
+<link rel="stylesheet" href="style.css?v=7044d3aefe3a">
 <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-<script src="words.js?v=e3b456d78f01"></script>
+<script src="words.js?v=5f33f79bca0f"></script>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
  <symbol id="help" viewBox="0 0 24 24"><path d="M7 7C7 1 17 1 17 7C17 11 12 11 12 15M12 20v.2" stroke-width="2.5"/></symbol>
@@ -46,6 +46,7 @@
   <p id="tip" role="status"></p>
   <div class="actions">
    <button id="reset"><svg><use href="#retry"/></svg><span data-i18n="reset"></span></button>
+   <button id="undo" class="round" data-i18n-label="undo" data-i18n-title="undo"><svg viewBox="0 0 24 24"><path d="M9 4L3 10L9 16M4 10H14Q21 10 21 16Q21 20 17 20H13"/></svg></button>
    <button id="hint" class="yellow"><svg><use href="#bulb"/></svg><span data-i18n="hint"></span></button>
   </div>
  </footer>
@@ -55,6 +56,7 @@
  <h2 id="heading"></h2>
  <section id="book" hidden>
   <div class="chain earned"><svg><use href="#gold"/></svg><b id="collection"></b></div>
+  <button id="shuffle" data-i18n="shuffle"></button>
   <div id="choices"></div>
   <div class="pages">
    <button id="prev" class="round" data-i18n-label="prev"><svg><use href="#arrow"/></svg></button>
@@ -74,6 +76,7 @@
    <button id="again" data-i18n="reset"></button>
    <button id="next" class="green"></button>
   </div>
+  <button id="remix" data-i18n="shuffle"></button>
   <button id="album"><svg><use href="#grid"/></svg><span data-i18n="levels"></span></button>
  </section>
 </dialog>
@@ -82,6 +85,6 @@
 <script src="scene.js"></script>
 <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
 <script src="../../assets/game-book.js?v=ead58a2472f9"></script>
-<script src="game.js?v=98f7ffef9185"></script>
+<script src="game.js?v=91a982414ff9"></script>
 </body>
 </html>

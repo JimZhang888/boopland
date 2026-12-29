@@ -505,5 +505,21 @@
     "Белый край|Позолота|Бордо|Цвет сакуры",
     "Bordo bianco|Dorata|Bordeaux|Rosa ciliegio"
   );
+  add(['series','brief','keep','different','shoot'],
+    '三景连拍|每组连拍三套造型。首张自选一件标志配饰，后两张沿用它。其余指定单品不能重复。|沿用|换款|定格',
+    'Lookbook|Style three portraits. Choose a signature accessory for the first and keep it for all three. Never repeat the other requested pieces.|Keep|New piece|Capture',
+    '三景撮影|最初の一枚で選んだアクセサリーを三枚とも使います。他の指定アイテムは毎回変えてください。|共通|別の品|撮影',
+    '세 장의 화보|첫 사진의 포인트 액세서리를 세 장 모두에 쓰세요. 나머지 지정 아이템은 한 번씩만 써요.|유지|새 아이템|촬영',
+    'Triptyque|Créez trois portraits. Gardez le même accessoire choisi pour le premier. Changez les autres pièces demandées à chaque pose.|Garder|Changer|Photographier',
+    'Fotoserie|Wähle für das erste Bild ein Accessoire und behalte es für alle drei Fotos. Die übrigen gewünschten Teile dürfen sich nicht wiederholen.|Behalten|Wechseln|Aufnehmen',
+    'Tríptico|Elige un accesorio en la primera foto y mantenlo en las tres. No repitas las demás prendas y accesorios indicados.|Conservar|Cambiar|Capturar',
+    'Ensaio|Escolha um acessório na primeira foto e use-o nas três. Não repita as demais peças pedidas.|Manter|Trocar|Fotografar',
+    'Bộ ba ảnh|Chọn phụ kiện ở ảnh đầu và giữ nó cho cả ba ảnh. Không lặp lại các món được yêu cầu khác.|Giữ|Đổi món|Chụp',
+    'Üç kare|İlk fotoğrafta seçtiğin aksesuarı üçünde de kullan. İstenen diğer parçaları tekrarlama.|Koru|Değiştir|Çek',
+    'Tiga potret|Pilih satu aksesori pada foto pertama dan pertahankan di ketiganya. Jangan ulangi item lain yang diminta.|Tetap|Ganti|Potret',
+    '三景連拍|每組連拍三套造型。首張自選一件標誌配飾，後兩張沿用它。其餘指定單品不能重複。|沿用|換款|定格',
+    'Три кадра|Выберите аксессуар для первого кадра и сохраните его на всех трёх фото. Остальные указанные вещи не повторяйте.|Сохранить|Сменить|Снять',
+    'Tre scatti|Scegli un accessorio per la prima foto e tienilo per tutte e tre. Non ripetere gli altri capi richiesti.|Mantieni|Cambia|Scatta'
+  );
   BooplandI18n.register('goddess',words);
 })();

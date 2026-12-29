@@ -362,7 +362,16 @@
     function layer(s,main){
       const a=surface((w+235)*zoom,(h+220)*zoom),p=pen(a);
       p.scale(zoom,zoom);p.translate(135,110);
-      if(main) stalk(p,geo.cells[l.stem].center);
+      if(main) {
+        stalk(p,geo.cells[l.stem].center);
+        if(l.stems.length>1) {
+          p.save();
+          p.translate(...geo.cells[l.stems[1]].center);
+          p.scale(-.88,1);
+          stalk(p,[0,0]);
+          p.restore();
+        }
+      }
       pigment(p,geo,s);
       if(main) {
         const shadow=surface(a.width,a.height),b=pen(shadow);
@@ -389,8 +398,8 @@
       geo=geometry(l,stretch);h=l.h*100*stretch;
       wormSize=1+.31*spare;
       head=[w*.5+37,h+122+spare*104];
-      scale=min(pw/(w+175),ph/(h+252+135*spare),1.44);
-      ox=pw/2-(w-68)*scale/2; oy=ph/2-(h+119+spare*135)*scale/2;
+      scale=min(pw/(w+(l.stems.length>1?220:175)),ph/(h+252+135*spare),1.44);
+      ox=pw/2-(w-(l.stems.length>1?0:68))*scale/2; oy=ph/2-(h+119+spare*135)*scale/2;
       zoom=min(2.2,max(.91,scale*dpr*1.2));
       if(board)paintLeaf();
       return geo.cells.map(({center:[x,y]})=>({x:ox+x*scale,y:oy+y*scale,r:scale*50}));

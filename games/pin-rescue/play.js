@@ -4,11 +4,12 @@
   const t = (key,args)=>BooplandI18n.t('rescue.'+key,args);
   const storage='boopland-pin-rescue-v1', reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const canvas=$('drawing'), board=$('board');
-  const total=Levels.length;
+  const rooms=Levels.concat(Tandem), total=rooms.length;
+  const chapterEnd=i=>i===Levels.length-1||i===total-1;
   let index=0, level, geometry, state, path=[], history=[], par;
   const targets=[];
-  const minimum=i=>targets[i]??(targets[i]=Rescue.solve(Levels[i],Levels[i].initial).length);
-  let records=Levels.map(()=>({})), mode='', notice='', hint=-1, drag=null;
+  const minimum=i=>targets[i]??(targets[i]=Rescue.solve(rooms[i],rooms[i].initial).length);
+  let records=rooms.map(()=>({})), mode='', notice='', hint=-1, drag=null;
   let frames=[], elapsed=0, last=0, clock=0, facing=false, raf=0, hover=-1;
   const durations={pull:155,fall:168,walk:195,rise:245,flow:165,win:465,cool:365,hot:320,burn:320,key:325,star:285,drain:220};
   const number=n=>String(n).padStart(2,'0');
@@ -41,19 +42,19 @@
         if(r&&data.layout!==2){
           r.best=upgrade(i,r.best);r.star=upgrade(i,r.star);
         }
-        if(replay(Levels[i],r?.best)?.s.end!=='win')break;
+        if(!unlocked(i)||replay(rooms[i],r?.best)?.s.end!=='win')continue;
         if(!records[i].best||records[i].best.length>r.best.length)records[i].best=r.best;
-        const star=replay(Levels[i],r.star)?.s;
+        const star=replay(rooms[i],r.star)?.s;
         if(star?.end==='win'&&star.star&&(!records[i].star||records[i].star.length>r.star.length))records[i].star=r.star;
       }
       if(!merge&&Number.isInteger(data.index)&&data.index>=0&&data.index<total&&unlocked(data.index)){
         index=data.index;
         const steps=data.layout===2?data.path:upgrade(index,data.path);
-        if(replay(Levels[index],steps))path=steps;
+        if(replay(rooms[index],steps))path=steps;
       }
     }catch{}
   }
-  function unlocked(i){return !!window.BooplandFeed || i===0||!!records[i-1]?.best}
+  function unlocked(i){return !!window.BooplandFeed || i===0||!!records[i===Levels.length?0:i-1]?.best}
   function save(){
     try{(window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(storage,JSON.stringify({layout:2,index,path,records}))}catch{}
   }
@@ -84,7 +85,7 @@
   }
   function start(i,steps=[]){
     interrupt();
-    index=i;level=Levels[i];geometry=Paint.layout(level);par=minimum(index);
+    index=i;level=rooms[i];geometry=Paint.layout(level);par=minimum(index);
     path=steps.slice();
     const data=replay(level,path);
     history=data.past;state=data.s;
@@ -153,7 +154,10 @@
   function wake(){
     if(!raf && !document.hidden&&!dialog.open&&(frames.length||!reduced.matches))raf=requestAnimationFrame(tick);
   }
-  function pinName(e){return t('pin',{a:coordinate(e.a),b:coordinate(e.b)})}
+  function pinName(e){
+    const label=p=>t('pin',{a:coordinate(p.a),b:coordinate(p.b)});
+    return e.partner===undefined?label(e):label(e)+' + '+label(level.pins[e.partner]);
+  }
   function describe(){
     const things=[[level.home,'home'],[state.p,'panda'],...state.liquid.map(v=>[v.p,v.type]),
       ...state.stones.map(p=>[p,'rock']),...level.drains.map(p=>[p,'drainName'])];
@@ -180,10 +184,10 @@
     $('hint').hidden=won;
     $('hint').disabled=lost||frames.length>0;
     $('next').hidden=!won;
-    $('next').querySelector('span').textContent=t(index===total-1?'map':'next');
+    $('next').querySelector('span').textContent=t(chapterEnd(index)?'map':'next');
     const msg=$('message');
     msg.className=lost?'bad':won?'good':'';
-    msg.textContent=won?[t(index===total-1?'finish':'win'),state.star?'★':'☆',path.length===par?'✓ '+t('perfect'):''].join('  '):
+    msg.textContent=won?[t(records.every(r=>r.best)?'finish':'win'),state.star?'★':'☆',path.length===par?'✓ '+t('perfect'):''].join('  '):
       lost?t(state.end):notice?t(notice)+(hint>=0?'  '+pinName(level.pins[hint]):''):t(level.lesson);
     canvas.ariaLabel=describe();
     const container=$('pins');
@@ -225,6 +229,7 @@
         if(k==='pull')p.textContent+=(BooplandI18n.language==='zh-CN'?'。':' ')+t('preview');
         row.append(p);content.append(row);
       }
+      paragraph(t('linked'));
       paragraph(t('tips'));
     } else {
       const stars=records.filter(r=>r.star).length;
@@ -234,8 +239,23 @@
         const span=document.createElement('span');span.textContent=label;score.append(span);
       }
       content.append(score);
-      const map=document.createElement('div');map.className='map';
+      const jump=document.createElement('button');
+      jump.id='pairs';
+      jump.textContent=unlocked(Levels.length)?'↓ '+t('pairs')+' · 25–36':t('openPairs');
+      jump.disabled=!unlocked(Levels.length);
+      jump.onclick=()=>{
+        const target=map.querySelector('[aria-current]')||map.querySelector('button:enabled');
+        target?.focus({preventScroll:true});
+        target?.scrollIntoView({block:'center'});
+      };
+      content.append(jump);
+      let map=document.createElement('div');map.className='map';
       records.forEach((r,i)=>{
+        if(i===Levels.length){
+          content.append(map);
+          paragraph(t('linked'));
+          map=document.createElement('div');map.className='map';
+        }
         const b=document.createElement('button'), awards=document.createElement('small');
         b.textContent=number(i+1);
         b.disabled=!unlocked(i);
@@ -311,7 +331,7 @@
   $('undo').onclick=undo;
   $('reset').onclick=()=>start(index);
   $('hint').onclick=showHint;
-  $('next').onclick=()=>index===total-1?modal('map'):start(index+1);
+  $('next').onclick=()=>chapterEnd(index)?modal('map'):start(index+1);
   $('levels').onclick=()=>modal('map');
   $('help').onclick=()=>modal('help');
   $('close').onclick=()=>dialog.close();
@@ -333,7 +353,7 @@
   });
   window.addEventListener('pageshow',e=>{last=0;if(e.persisted)read(true);wake()});
   reduced.addEventListener('change',()=>{render();wake()});
-  read();start(window.BooplandFeed?.pick(total) ?? index,path);
+  read();start(window.BooplandFeed?.pick(Levels.length) ?? index,path);
   new ResizeObserver(resize).observe($('stage'));
   $('art').addEventListener('load',render);
 })();

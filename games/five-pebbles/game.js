@@ -131,6 +131,7 @@
       cue=t(s.back?'readyBack':s.count===1?'one':'ready',{n:s.count});
       if(duel()) label=t('player',{p:s.player+1})+' · '+t('throw');
     }
+    if(g.phase==='ready'&&!duel()&&s.count>1&&!s.back)cue=t('sweepStart',{n:s.count});
     $('cue').textContent=cue;
     $('cue').dataset.tone=tone;
     action.dataset.state=air?(ready?'go':'wait'):'idle';
@@ -159,7 +160,7 @@
   }
   function paint() {Art.draw(game(),spec(),clock);}
   function render(layout=false) {
-    if(layout) Art.layout(game());
+    if(layout){sweep=null;Art.layout(game());}
     ledger(game(),spec());
     instructions(game(),spec());
     soundIcon();
@@ -231,10 +232,40 @@
   }
   // Pointer-down keeps touch latency out of the catch window. Click with detail 0
   // still supports keyboard activation and assistive technology.
+  let sweep=null;
+  const field=$('field');
+  function gather(e) {
+    if(!sweep || sweep.id!==e.pointerId) return;
+    if(panel.open || game()!==sweep.g || game().phase!=='air' || game().step!==sweep.step) {
+      sweep=null;return;
+    }
+    const to={x:e.clientX,y:e.clientY};
+    for(const i of R.crossed(sweep.from,to,sweep.discs)){
+      if(game().phase!=='air')break;
+      if(!dots[i].disabled)input('pick',i);
+    }
+    sweep.from=to;
+  }
+  field.addEventListener('pointermove',gather);
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])field.addEventListener(name,e=>{
+    if(sweep?.id!==e.pointerId || (name==='lostpointercapture'&&e.target!==field))return;
+    if(name==='pointerup')gather(e);
+    sweep=null;
+  });
   function wire(el,type,index) {
     el.addEventListener('pointerdown',e=>{
       if(e.button!==0||!e.isPrimary||el.disabled)return;
-      e.preventDefault();input(type,index);
+      e.preventDefault();
+      const g=game(),old=g.picks.length;
+      input(type,index);
+      if(type==='pick' && g.phase==='air' && g.picks.length>old && g.picks.length<spec().count){
+        const discs=dots.map((dot,i)=>{
+          const b=dot.getBoundingClientRect();
+          return {i,x:b.left+b.width/2,y:b.top+b.height/2,r:b.width*.37};
+        });
+        sweep={id:e.pointerId,g,step:g.step,from:{x:e.clientX,y:e.clientY},discs};
+        field.setPointerCapture(e.pointerId);
+      }
     });
     el.onclick=e=>{if(e.detail===0||!window.PointerEvent)input(type,index);};
   }
@@ -274,7 +305,7 @@
       return;
     }
     if(page==='help') {
-      ['how1','how2','how3'].forEach((k,i)=>{
+      ['how1','sweep','how2','how3'].forEach((k,i)=>{
         const row=add('div','','guide');
         const num=document.createElement('strong');
         num.textContent=i+1;
@@ -345,6 +376,7 @@
   };
   modes.forEach(el=>el.onclick=()=>{
     const mode=el.dataset.mode;
+    sweep=null;
     if(mode===book.mode) {openPanel(duel()?'duo':'map');return;}
     sync();
     // On a first visit to practice, start with the level the player is learning.
@@ -371,6 +403,7 @@
     } else if(e.code==='KeyF'){e.preventDefault();input('flip');}
   });
   function freeze() {
+    sweep=null;
     if(game().phase==='air'&&!panel.open)openPanel('pause',true);
     context?.suspend().catch(()=>{});
     cancelAnimationFrame(frame);frame=0;
@@ -388,7 +421,7 @@
     render(true);
     if(panel.open)modalContent();
   });
-  new ResizeObserver(()=>{Art.layout(game());paint();}).observe($('field'));
+  new ResizeObserver(()=>{sweep=null;Art.layout(game());paint();}).observe($('field'));
   $('art').addEventListener('load',paint);
   render(true);
   if(game().phase==='air')openPanel('pause',true);

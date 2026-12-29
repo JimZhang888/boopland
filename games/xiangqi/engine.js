@@ -160,6 +160,15 @@
     if (status(state, legal).over || !move || !legal.some(m => m.from === move.from && m.to === move.to)) throw new Error('Illegal move');
     return advance(state, move);
   }
+  // Look for a capture on the last landing square that admits no legal recapture.
+  // This is a two-ply observation, not an evaluation of the whole exchange.
+  function looseCaptures(state, to) {
+    if (!state.board[to] || state.board[to][0] === state.turn) return [];
+    if (!state.board.some((p, i) => p?.[0] === state.turn && targets(state.board, i).includes(to))) return [];
+    const moves = legalMoves(state);
+    if (status(state, moves).over) return [];
+    return moves.filter(m => m.to === to && !legalMoves(advance(state, m, false)).some(reply => reply.to === to));
+  }
   const values = { K: 20000, R: 900, C: 450, H: 420, E: 200, A: 200, P: 110 };
   function evaluate(board, side) {
     let score = 0;
@@ -219,5 +228,5 @@
     }
     return { ...bestMove, score: bestScore, depth: reached, nodes };
   }
-  return Object.freeze({ W, H, index, inside, palace, crossed, opposite, key, position, stateFromBoard, initial, scenario, targets, inCheck, legalMoves, status, play, chooseMove, seeded, evaluate });
+  return Object.freeze({ W, H, index, inside, palace, crossed, opposite, key, position, stateFromBoard, initial, scenario, targets, inCheck, legalMoves, status, play, looseCaptures, chooseMove, seeded, evaluate });
 });

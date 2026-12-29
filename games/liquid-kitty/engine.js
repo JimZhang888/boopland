@@ -25,8 +25,27 @@ const Kitty = (() => {
     ["O","K","Tb","OEA AZdO FJ PT UY Ba CW DX KN","MR","GQ","HN","L","Va"],
     ["A","d","JP","AEY AZb FJ KO PT UY Ba Cb Dc cd","GL","aL","HGW","NI","STc"]
   ];
-  function build(index) {
-    const [start,goal,fish,runs,narrow='',keys='',levers='',sun='',moon='']=levels[index];
+  // On the return journey the cup and source trade places. Each pair is
+  // an oriented edge, e.g. LM allows L -> M and seals M -> L.
+  const returns=[
+    ['NL','LM','GI IS GQ QS MH'],['RL','ML','MR QVWX XS'],['LO','KL'],
+    ['IN','ON'],['LR','QR'],['OH','HC GF'],
+    ['FT','HM'],['VL','LK IH'],['LB','IH ML'],
+    ['LV','VU CH'],['KQ','FG LQ HI'],['QX','IH QR WX'],
+    ['HK','KL GB MH'],['TR','RM TS HG'],['VH','NO VQ GH'],
+    ['RD','SR DC OJ FG'],['JP','NS MR HG XW'],['RO','WR NM VQ GL']
+  ];
+  function build(index,reverse=false) {
+    let [start,goal,fish,runs,narrow='',keys='',levers='',sun='',moon='']=levels[index];
+    const valves=[];
+    if(reverse){
+      const [catchOfDay,arrows,extra]=returns[index];
+      [start,goal]=[goal,start];
+      fish=catchOfDay;
+      if(extra)runs+=' '+extra;
+      if(index!==15)[sun,moon]=[moon,sun];
+      valves.push(...arrows.split(' '));
+    }
     const nodes={}, edges=[];
     function point(c) {
       const n=alphabet.indexOf(c);
@@ -45,12 +64,13 @@ const Kitty = (() => {
         a=b;
       }
     }
-    return {index,start,goal,fish,keys,levers,sun,moon,nodes,edges,shape:index%6};
+    return {index,start,goal,fish,keys,levers,sun,moon,nodes,edges,reverse,valves,shape:index%6};
   }
   function count(items,path){let n=0;for(const c of items)if(path.includes(c))n++;return n}
   function block(g,path,c){
     if(!g.nodes[path.at(-1)].adj.includes(c))return 'wall';
     if(path.includes(c))return 'ice';
+    if(g.valves.includes(c+path.at(-1)))return 'valve';
     if(c===g.goal && count(g.keys,path)<g.keys.length)return 'key';
     if((count(g.levers,path)%2?g.sun:g.moon).includes(c))return 'gate';
     return '';

@@ -95,6 +95,10 @@ canvas:focus-visible {outline-offset:-3px}
 .below #return::before {background-position:66.667% 0}
 #workshop::before {background-position:100% 100%}
 .raid #workshop::before {background-position:0 66.667%}
+.below #workshop::before {background-position:100% 100%}
+.below #workshop:enabled {background:#ceece6}
+#return.urgent {background:#f8ccaf;color:#6a2617}
+.below #return,.below #workshop {overflow-wrap:anywhere;line-height:1.15}
 button:disabled .icon,.controls>button:disabled::before {opacity:.58;filter:saturate(.5)}
 
 /* The chapter selection lives on its own page of the field journal. */

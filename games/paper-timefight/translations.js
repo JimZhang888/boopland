@@ -153,5 +153,22 @@ es:[
     "Linee di pioggia", "Scale a spirale", "Quattro angoli al tramonto", "Costellazione", "Finale in bianco"
   ]};
 const dictionaries={};for(const [lang,values] of Object.entries(rows)){if(values.length!==keys.length)throw Error(lang+' translation count '+values.length+'/'+keys.length);dictionaries[lang]=Object.fromEntries(keys.map((k,i)=>[k,values[i]]));}
+const variants={
+  'zh-CN': {"bend":"折投","bendHelp":"投出后重新瞄准，再按折投或 Q 改向一次，时间推进 0.2 秒。"},
+  'en': {"bend":"Bend","bendHelp":"Aim again after throwing. Bend or Q redirects once and advances 0.2 s."},
+  'ja': {"bend":"折り返し","bendHelp":"投げた後に狙い直し、折り返しまたはQで1回だけ方向を変える。0.2秒進む。"},
+  'ko': {"bend":"꺾기","bendHelp":"던진 뒤 다시 조준해 꺾기나 Q로 한 번 방향을 바꿔요. 0.2초 진행돼요."},
+  'fr': {"bend":"Dévier","bendHelp":"Après le lancer, vise à nouveau. Dévier ou Q dévie une fois et avance de 0,2 s."},
+  'de': {"bend":"Umlenken","bendHelp":"Nach dem Wurf neu zielen. Umlenken oder Q ändert einmal die Richtung und kostet 0,2 s."},
+  'es': {"bend":"Desviar","bendHelp":"Tras lanzar, apunta de nuevo. Desviar o Q cambia el rumbo una vez y avanza 0,2 s."},
+  'pt-BR': {"bend":"Desviar","bendHelp":"Após lançar, mire de novo. Desviar ou Q muda a direção uma vez e avança 0,2 s."},
+  'vi': {"bend":"Đổi hướng","bendHelp":"Ném rồi ngắm lại. Đổi hướng hoặc Q bẻ đường bay một lần và tiến 0,2 giây."},
+  'tr': {"bend":"Çevir","bendHelp":"Fırlatıp tekrar nişan al. Çevir veya Q bir kez yönü değiştirir, süre 0,2 sn ilerler."},
+  'id': {"bend":"Belok","bendHelp":"Bidik lagi setelah melempar. Belok atau Q mengubah arah sekali dan memajukan waktu 0,2 dtk."},
+  'zh-TW': {"bend":"折投","bendHelp":"投出後重新瞄準，再按折投或 Q 改向一次，時間推進 0.2 秒。"},
+  'ru': {"bend":"Поворот","bendHelp":"После броска прицелься снова. Поворот или Q меняет курс один раз и сдвигает время на 0,2 с."},
+  'it': {"bend":"Devia","bendHelp":"Dopo il lancio mira di nuovo. Devia o Q cambia rotta una volta e fa avanzare di 0,2 s."}
+};
+for(const lang in variants)Object.assign(dictionaries[lang],variants[lang]);
 BooplandI18n.register('paperTime',dictionaries);window.PaperTranslations=dictionaries;
 })();

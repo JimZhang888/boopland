@@ -12,7 +12,7 @@
 <body>
   <link rel="stylesheet" href="../../assets/paper-trial.css">
   <link rel="stylesheet" href="../../assets/game-pace.css">
-  <link rel="stylesheet" href="style.css?v=9afc2c1db301">
+  <link rel="stylesheet" href="style.css?v=580f55686b57">
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back" title="返回大厅"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13"/></svg><span data-i18n="common.back">返回大厅</span></a>
@@ -26,7 +26,7 @@
     <section class="scoreboard" data-i18n-label="billiards.scoreboard">
       <picture class="club-art"><source media="(orientation: portrait), (max-width: 700px)" srcset="study.webp"><img class="club-room" src="club-room.webp" alt="" width="1080" height="720"></picture>
       <div class="score-heading"><h2 data-i18n="billiards.scoreboard">记分板</h2><button id="restart" class="icon-button" data-i18n-label="billiards.restart" data-i18n-title="billiards.restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7.4 7.4 0 1 1 1 7M5 4.5V10h5.5"/></svg></button></div>
-      <div class="mode-control"><label class="sr-only" for="mode" data-i18n="billiards.mode">玩法</label><select id="mode"><option value="solo" data-i18n="billiards.solo">清台练习</option><option value="daily" data-i18n="billiards.daily">每日六球</option><option value="versus" data-i18n="billiards.versus">双人八球</option></select><span id="mode-caption" class="mode-caption"></span></div>
+      <div class="mode-control"><label class="sr-only" for="mode" data-i18n="billiards.mode">玩法</label><select id="mode"><option value="solo" data-i18n="billiards.solo">清台练习</option><option value="daily" data-i18n="billiards.daily">每日六球</option><option value="versus" data-i18n="billiards.versus">双人八球</option><option value="computer" data-i18n="billiards.computer">电脑八球</option></select><span id="mode-caption" class="mode-caption"></span></div>
       <div class="score-stats"><div><small data-i18n="billiards.pots">进球</small><strong><span id="pots">0</span><i>/15</i></strong></div><div><small data-i18n="billiards.shots">杆数</small><strong id="shots">0</strong></div><div class="best-stat"><small data-i18n="billiards.best">最佳杆数</small><strong id="best">—</strong></div></div>
     </section>
     <section class="stage" id="stage" data-i18n-label="billiards.table">
@@ -58,12 +58,12 @@
       <p id="tip-help" data-i18n="billiards.tipHint"></p>
       <div class="dialog-actions"><button class="secondary" id="tip-reset" data-i18n="billiards.center">中心</button><button class="primary" id="tip-done" data-i18n="billiards.done">完成</button></div>
     </div>
-    <div id="help-content"><img class="aim-example" src="cover-play.webp" alt=""><h3 data-i18n="billiards.controls"></h3><p data-i18n="billiards.helpGuide"></p><p data-i18n="billiards.helpAim"></p><p data-i18n="billiards.helpTip"></p><p data-i18n="billiards.helpKeys"></p><h3 data-i18n="billiards.solo"></h3><p data-i18n="billiards.helpSolo"></p><h3 data-i18n="billiards.versus"></h3><p data-i18n="billiards.helpVersus"></p><p data-i18n="billiards.helpFoul"></p><p data-i18n="billiards.helpEight"></p></div>
+    <div id="help-content"><img class="aim-example" src="cover-play.webp" alt=""><h3 data-i18n="billiards.controls"></h3><p data-i18n="billiards.helpGuide"></p><p data-i18n="billiards.helpAim"></p><p data-i18n="billiards.helpTip"></p><p data-i18n="billiards.helpKeys"></p><h3 data-i18n="billiards.solo"></h3><p data-i18n="billiards.helpSolo"></p><h3 data-i18n="billiards.versus"></h3><p data-i18n="billiards.helpVersus"></p><p data-i18n="billiards.helpFoul"></p><p data-i18n="billiards.helpEight"></p><h3 data-i18n="billiards.computer"></h3><p data-i18n="billiards.helpComputer"></p></div>
     <div id="confirm-content" hidden><p data-i18n="billiards.confirmText"></p><div class="dialog-actions"><button class="secondary" id="cancel" data-i18n="billiards.cancel"></button><button class="primary" id="confirm" data-i18n="billiards.newGame"></button></div></div>
   </dialog>
-  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="translations.js?v=6f82757f66fe"></script><script src="engine.js"></script><script src="scene.js"></script><script src="../../assets/game-pace.js?v=d99ee3326310" data-shot="stroke"></script>
+  <script src="../../i18n.js?v=e0f0a0ef4720"></script><script src="translations.js?v=dba6681d9314"></script><script src="engine.js?v=6efa565cece5"></script><script src="scene.js"></script><script src="../../assets/game-pace.js?v=d99ee3326310" data-shot="stroke"></script>
   <script src="../../assets/paper-trial.js?v=875f0c099681"></script>
   <script src="../../assets/game-progress.js?v=0e5e654076b3"></script>
-  <script src="game.js?v=cf2e367e80d9"></script>
+  <script src="game.js?v=2f280dee5199"></script>
 </body>
 </html>

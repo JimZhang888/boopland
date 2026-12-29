@@ -2,6 +2,8 @@
   'use strict';
   const order = ['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const rows = {
+    relay:"先接绿果，再看金果回弹|Catch green first. Gold bounces back.|まず緑、次に金が跳ね返るよ|초록을 먼저 받고 금색이 튕겨 와요|Attrape le vert. L’or rebondit.|Erst Grün. Gold springt zurück.|Primero verde. El oro rebota.|Pegue a verde. A dourada volta.|Đón hạt xanh trước. Hạt vàng bật lại.|Önce yeşili yakala. Altın geri seker.|Tangkap hijau dulu. Emas memantul balik.|先接綠果，再看金果回彈|Лови зелёное. Золотое отскочит назад.|Prima il verde. L’oro rimbalza indietro.",
+    returnGold:"留在绿圈保连击，回金圈拿双份|Stay for the streak or hop back for two.|緑で連続、金へ戻れば２つ|남아서 콤보, 돌아가면 두 배|Reste pour la série ou reviens pour deux.|Bleib für die Serie oder zurück für zwei.|Sigue la racha o vuelve por dos.|Fique pela série ou volte por duas.|Ở lại giữ chuỗi, quay lại nhận đôi.|Seri için kal, çift için geri dön.|Tetap untuk kombo, kembali untuk dua.|留在綠圈保連擊，回金圈拿雙份|Останься для серии или вернись за двумя.|Resta per la serie o torna per due.",
     title:'地鼠借锤子|Mole & Mallet|モグラと木づち|두더지와 망치|Taupe et maillet|Maulwurf & Hammer|Topo y mazo|Toupeira e martelo|Chuột chũi mượn búa|Köstebeğin çekici|Palu Tikus Tanah|地鼠借錘子|Молоток крота|Martello della talpa',
     practice:'练习|Practice|練習|연습|Essai|Üben|Práctica|Treino|Luyện tập|Alıştırma|Latihan|練習|Тренировка|Allenamento',
     stages:'闯关|Stages|ステージ|스테이지|Niveaux|Level|Niveles|Fases|Vượt ải|Bölümler|Level|闖關|Уровни|Livelli',

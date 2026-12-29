@@ -87,9 +87,19 @@
     ]
   };
   const keys = 'title help sound close levels slow replay infinite level round watch turn wrong perfect clear finish next retry again continue guide how earn rule ok count gold cleared best record start back over flower moon leaf star heart drop here step first clean passed show'.split(' ');
+  const modes = {
+    mirror: ["镜中接力","Mirror run","鏡リレー","거울 도전","Miroir","Spiegellauf","Espejo","Espelho","Chơi gương","Ayna","Cermin","鏡中接力","Зеркало","Specchio"],
+    backward: ["倒序点灯","Tap last to first","逆順にタップ","역순으로 누르기","À l’envers","Rückwärts tippen","Pulsa al revés","Toque ao contrário","Chạm từ cuối","Tersten dokun","Ketuk terbalik","倒序點燈","В обратном порядке","Tocca al contrario"],
+    reflection: ["左右对调点灯","Swap left and right","左右を入れ替える","좌우 바꿔 누르기","Inverse gauche et droite","Links und rechts tauschen","Cambia izquierda y derecha","Troque esquerda e direita","Đổi trái và phải","Sağ ile solu değiştir","Tukar kiri dan kanan","左右對調點燈","Поменяй лево и право","Scambia destra e sinistra"],
+    both: ["倒序并左右对调","Reverse and swap sides","逆順で左右も入れ替え","역순과 좌우 바꾸기","À l’envers et en miroir","Rückwärts und gespiegelt","Al revés y en espejo","Inverta e espelhe","Đảo thứ tự và trái phải","Tersten ve aynalı","Balik urutan dan sisi","倒序並左右對調","Наоборот и зеркально","Al contrario e a specchio"],
+    mirrorRule: ["每轮轮换规则。先倒序，再左右对调，第三轮两者一起用。对调时同排左右互换，中间不动。每局可重播一次。","Rules cycle each round. Start with the last light first, then swap left and right, then do both. Swap within each row and leave the middle in place. One replay per run.","逆順、左右入れ替え、両方の順に毎回交代。左右は同じ段で入れ替え、中央はそのまま。リプレイは１ゲーム１回。","역순, 좌우 바꾸기, 두 가지 모두 순서로 매번 바뀌어요. 같은 줄에서 좌우만 바꾸고 가운데는 그대로 둬요. 한 게임에 다시 보기 한 번.","Les règles alternent. Ordre inverse, puis miroir, puis les deux. Échange la gauche et la droite dans chaque rangée sans changer le milieu. Une rediffusion par partie.","Die Regeln wechseln. Erst rückwärts, dann links und rechts tauschen, dann beides. Jede Reihe bleibt zusammen, die Mitte bleibt gleich. Eine Wiederholung pro Spiel.","Las reglas rotan. Primero al revés, luego cambia izquierda y derecha y después haz ambas cosas. Se intercambian los extremos de cada fila, el centro queda igual. Una repetición por partida.","Alterne entre ordem inversa, espelho e os dois juntos. Troque esquerda e direita na mesma fileira, mantendo o centro. Uma repetição por partida.","Mỗi vòng đổi luật. Đầu tiên đảo thứ tự, sau đó đổi trái phải, rồi làm cả hai. Đổi trong từng hàng, giữ nguyên đèn giữa. Xem lại một lần mỗi lượt chơi.","Kural her tur değişir. Önce sondan başa, sonra sağ ve sol yer değiştirir, ardından ikisi birden. Aynı sırada ortadaki sabit kalır. Oyun başına bir tekrar.","Aturan bergilir. Urutan terbalik, tukar kiri dan kanan, lalu keduanya. Tukar di baris yang sama, biarkan tengah tetap. Satu tayangan ulang per permainan.","每輪輪換規則。先倒序，再左右對調，第三輪兩者一起用。對調時同排左右互換，中間不動。每局可重播一次。","Правила меняются. Сначала обратный порядок, затем меняй лево и право, потом оба сразу. Меняй края каждого ряда, центр остаётся на месте. Один повтор за игру.","Le regole cambiano a ogni turno. Prima in ordine inverso, poi a specchio, poi entrambi. Scambia destra e sinistra nella stessa fila, il centro resta fermo. Una ripetizione a partita."],
+  };
   const dict = {};
+  let language = 0;
   for(const [lang,values] of Object.entries(rows)) {
     dict[lang] = Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
+    for(const [key,row] of Object.entries(modes))dict[lang][key]=row[language];
+    language++;
   }
   BooplandI18n.register('lantern-echo',dict);
 })();

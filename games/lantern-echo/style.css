@@ -90,6 +90,11 @@ dialog::backdrop {background:#51473350}
 .grid .earned {background:#e2edce}
 .grid button[aria-current=true] {outline:2px solid var(--grass);outline-offset:1px}
 .grid .seal {position:absolute;width:18px;height:18px;right:-3px;top:-4px}
+#content .variant { margin-top: 17px; border-top: 1px dashed var(--line); }
+#mirror.primary { background-color:#655675; border-color:#4b3652; }
+#page:is([data-rule=both],[data-rule=reflection]) #infinite[aria-pressed=true],
+#page[data-rule=backward] #infinite[aria-pressed=true] { background-color:#655675; border-color:#4b3652; color:white; }
+#page[data-rule]:not([data-rule=""]) #status h2 { color:#594569; font-size:clamp(17px,3vh,29px) }
 #content .primary {margin-top:8px}
 #content .primary svg {width:24px}
 @keyframes ding {30%{transform:scale(1.12) rotate(-6deg)}70%{transform:rotate(4deg)}}

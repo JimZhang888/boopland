@@ -70,7 +70,7 @@
   function move(state,uid,x,y,rot) {
     if(state.phase!=='shop') return {ok:false,error:'phase'};
     const item=state.items.find(i=>i.uid===uid); if(!item||!isItemType(item.type)) return {ok:false,error:'missing'};
-    if(x===null) { if(item.x!==null&&state.items.filter(i=>i.x===null).length>=8) return {ok:false,error:'stashFull'}; item.x=null; item.y=null; if(integer(rot,0,3))item.rot=rot; return {ok:true}; }
+    if(x===null) { if(item.x!==null&&state.items.filter(i=>i.x===null).length>=8) return {ok:false,error:'stashFull'}; item.x=null; item.y=null; delete item.reserve; if(integer(rot,0,3))item.rot=rot; return {ok:true}; }
     if(!canPlace(state.items,item.type,x,y,rot,uid)) return {ok:false,error:'blocked'};
     Object.assign(item,{x,y,rot}); return {ok:true};
   }
@@ -104,6 +104,8 @@
       if(d.tag==='weapon')result.weapons.push({uid:item.uid,type:item.type,...s,cooldown:Math.max(.45,s.cooldown),crit:Math.min(.75,s.crit||0)});
       if(s.heal)result.healers.push({uid:item.uid,type:item.type,...s});
     }
+    const reserved=items.find(i=>i.reserve===true && i.x!==null);
+    if(reserved)result.reserve=reserved.uid;
     result.demand=result.weapons.reduce((n,w)=>n+w.cost/w.cooldown,0);
     return result;
   }
@@ -167,6 +169,42 @@
     fillShop(s); s.shop[0]={type:'staff',locked:false};s.shop[1]={type:'resin',locked:false};s.shop[2]={type:'herb',locked:false};s.shop[3]={type:'buckler',locked:false};
     s.enemy=generateEnemy(s);return s;
   }
+  function setReserve(state,uid) {
+    if(state.phase!=='shop')return false;
+    const item=state.items.find(i=>i.uid===uid&&i.x!==null&&ITEMS[i.type].tag==='weapon');
+    if(!item)return false;
+    const active=item.reserve===true;
+    for(const i of state.items)delete i.reserve;
+    if(!active)item.reserve=true;
+    return true;
+  }
+  // Preserve enough stamina for the selected weapon at its next ready tick.
+  // It still pays full cost, so a faster main arm can starve a slower one.
+  function swings(p,a,t,onSwing) {
+    const priority=p.reserve?p.weapons.findIndex(w=>w.uid===p.reserve):-1;
+    for(let i=0;i<p.weapons.length;i++)if(t+1e-7>=a.next[i]) {
+      const w=p.weapons[i];
+      let keep=0;
+      if(priority>=0&&priority!==i) {
+        const ticks=Math.max(0,Math.ceil((a.next[priority]-t)*10-1e-7));
+        keep=Math.max(0,p.weapons[priority].cost-p.regen*ticks*.1);
+      }
+      if(a.stamina+1e-7<w.cost+keep){a.starved++;continue;}
+      a.stamina-=w.cost;
+      a.next[i]=t+w.cooldown;
+      onSwing(w);
+    }
+  }
+  function drill(profile,priority=profile.reserve) {
+    const p={...profile,reserve:priority};
+    const a={stamina:p.capacity,next:p.weapons.map(w=>w.cooldown),starved:0};
+    const counts=Object.fromEntries(p.weapons.map(w=>[w.uid,0]));
+    for(let tick=1;tick<=120;tick++){
+      a.stamina=Math.min(p.capacity,a.stamina+p.regen*.1);
+      swings(p,a,tick/10,w=>counts[w.uid]++);
+    }
+    return counts;
+  }
   function fight(playerItems,enemyItems,round=1,seed=1,options={}) {
     const ctx={rng:seedNumber(seed)},profiles=[profile(playerItems,round,options.playerStars!==false),profile(enemyItems,round)];
     const actors=profiles.map(p=>({hp:p.hp,shield:p.shield,stamina:p.capacity,poison:0,attacks:0,damage:0,healing:0,starved:0,next:p.weapons.map(w=>w.cooldown),healNext:p.healers.map(w=>w.period),perItem:{}}));
@@ -179,10 +217,10 @@
       for(let side=0;side<2;side++) {
         const a=actors[side],p=profiles[side]; a.stamina=Math.min(p.capacity,a.stamina+p.regen*.1);
         for(let i=0;i<p.healers.length;i++)if(t+1e-7>=a.healNext[i]) {const h=p.healers[i],heal=Math.max(0,Math.min(h.heal,p.hp-a.hp));a.hp+=heal;a.healing+=heal;a.poison=Math.max(0,a.poison-(h.cleanse||0));a.healNext[i]+=h.period;if(heal)events.push({t,side,type:'heal',item:h.type,amount:heal});}
-        for(let i=0;i<p.weapons.length;i++)if(t+1e-7>=a.next[i]) {
-          const w=p.weapons[i]; if(a.stamina+1e-7<w.cost){a.starved++;continue;}
-          a.stamina-=w.cost;a.next[i]=t+w.cooldown;const critical=random(ctx)<w.crit;queued.push({side,w,damage:w.damage*(critical?1.6:1),critical});
-        }
+        swings(p,a,t,w=>{
+          const critical=random(ctx)<w.crit;
+          queued.push({side,w,damage:w.damage*(critical?1.6:1),critical});
+        });
       }
       // Both sides commit attacks before applying them: simultaneous knockouts are draws.
       for(const {side,w,damage,critical} of queued) {
@@ -220,6 +258,8 @@
   }
   function validateItems(items,limit=38) {
     if(!Array.isArray(items)||items.length>limit)return false;
+    if(items.filter(i=>i?.reserve===true).length>1)return false;
+    for(const i of items)if(i?.reserve!==undefined&&(i.reserve!==true||i.x===null||itemDefinition(i.type)?.tag!=='weapon'))return false;
     const seen=new Set(),placed=[];
     for(const i of items){if(!i||!isItemType(i.type)||!integer(i.uid,1,1000000)||seen.has(i.uid)||!integer(i.rot,0,3))return false;seen.add(i.uid);
       if(i.x===null){if(i.y!==null)return false;}else {if(!canPlace(placed,i.type,i.x,i.y,i.rot))return false;placed.push(i);}}
@@ -246,5 +286,5 @@
   }
   function serialize(s){if(!validate(clone(s)))throw new Error('invalid state');return JSON.stringify(s);}
   function restore(raw,fallbackSeed=Date.now()){try{if(typeof raw!=='string'||raw.length>1000000)throw new Error('save');const s=JSON.parse(raw);if(!validate(s))throw new Error('save');return {state:s,recovered:false};}catch{return {state:newGame(fallbackSeed),recovered:!!raw};}}
-  return Object.freeze({W,H,ROUNDS,TARGET,VERSION,ITEMS,RECIPES,newGame,geometry,cells,at,canPlace,move,adjacent,links,profile,buy,sell,refresh,lock,craftable,craft,fight,runRound,nextRound,validate,serialize,restore,seedNumber,generateEnemy});
+  return Object.freeze({W,H,ROUNDS,TARGET,VERSION,ITEMS,RECIPES,newGame,geometry,cells,at,canPlace,move,adjacent,links,profile,setReserve,drill,buy,sell,refresh,lock,craftable,craft,fight,runRound,nextRound,validate,serialize,restore,seedNumber,generateEnemy});
 });

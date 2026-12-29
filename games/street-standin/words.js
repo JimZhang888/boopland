@@ -1,5 +1,10 @@
 BooplandI18n.register('streetStandin', {
   "zh-CN": {
+    "detour": "封街改拍",
+    "original": "原片",
+    "closed": "封街",
+    "roadwork": "第 {n} 趟大街封路，只能走后巷。试试提前带帽，或把车留给另一趟。",
+    "cutTip": "在选场中切换「封街改拍」。原班人马要按新时刻拍摄，每场有一趟大街封路。两版进度分开保存。",
     "title": "整条街都是我演的",
     "scenes": "选场",
     "help": "怎么玩",
@@ -81,6 +86,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "带帽"
   },
   "en": {
+    "detour": "Detours",
+    "original": "Original",
+    "closed": "Closed",
+    "roadwork": "Street closed on trip {n}. Take the alley. Try packing ahead or use a cart on another trip.",
+    "cutTip": "Choose Detours in the scene list. Same cast, new cues and one street closure per scene. Progress saves separately.",
     "title": "One Bear, Every Role",
     "scenes": "Scenes",
     "help": "How to play",
@@ -162,6 +172,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Pack"
   },
   "ja": {
+    "detour": "通行止め編",
+    "original": "通常編",
+    "closed": "通行止",
+    "roadwork": "{n}便は通行止めで裏道のみ。帽子を先に用意するか、別の便で荷車を使おう。",
+    "cutTip": "場面選択で通行止め編へ。同じ配役で時間が変わり、各場面に一度通行止めがあります。記録は別です。",
     "title": "この街、全部ぼくの役",
     "scenes": "シーン選択",
     "help": "遊び方",
@@ -243,6 +258,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "持参"
   },
   "ko": {
+    "detour": "우회 촬영",
+    "original": "원본",
+    "closed": "통제",
+    "roadwork": "{n}번째는 큰길이 막혀 골목으로만 가요. 모자를 미리 챙기거나 다른 때 수레를 써요.",
+    "cutTip": "장면 목록에서 우회 촬영을 고르세요. 배역은 같고 시간이 바뀌며 장면마다 한 번 큰길이 막혀요. 별도로 저장해요.",
     "title": "온 거리의 배역은 다 내 거",
     "scenes": "장면 선택",
     "help": "게임 방법",
@@ -324,6 +344,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "챙기기"
   },
   "fr": {
+    "detour": "Déviations",
+    "original": "Original",
+    "closed": "Fermé",
+    "roadwork": "Trajet {n} par la ruelle uniquement. Prépare le chapeau ou garde la charrette pour un autre trajet.",
+    "cutTip": "Choisis Déviations dans la liste. Même troupe, nouveaux horaires et une fermeture par scène. Sauvegardes séparées.",
     "title": "Un ours pour toute la rue",
     "scenes": "Scènes",
     "help": "Comment jouer",
@@ -405,6 +430,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Prépa."
   },
   "de": {
+    "detour": "Umleitung",
+    "original": "Original",
+    "closed": "Gesperrt",
+    "roadwork": "Fahrt {n} nur durch die Gasse. Nimm den Hut vorher mit oder nutze den Wagen auf einem anderen Weg.",
+    "cutTip": "Wähle Umleitung in der Szenenliste. Gleiche Rollen, neue Zeiten und eine Sperrung pro Szene. Getrennte Spielstände.",
     "title": "Ein Bär spielt die ganze Straße",
     "scenes": "Szenen",
     "help": "Spielanleitung",
@@ -486,6 +516,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Packen"
   },
   "es": {
+    "detour": "Desvíos",
+    "original": "Original",
+    "closed": "Cerrado",
+    "roadwork": "Viaje {n} solo por el callejón. Prepara el sombrero o usa el carro en otro viaje.",
+    "cutTip": "Elige Desvíos en la lista. Mismo reparto, nuevos horarios y un corte por escena. Progreso independiente.",
     "title": "Un oso para toda la calle",
     "scenes": "Escenas",
     "help": "Cómo jugar",
@@ -567,6 +602,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Llevar"
   },
   "pt-BR": {
+    "detour": "Desvios",
+    "original": "Original",
+    "closed": "Fechada",
+    "roadwork": "Na viagem {n}, só o beco está livre. Prepare o chapéu ou use a carroça em outra viagem.",
+    "cutTip": "Escolha Desvios na lista. Mesmo elenco, novos horários e uma interdição por cena. Progresso separado.",
     "title": "Um urso para a rua toda",
     "scenes": "Cenas",
     "help": "Como jogar",
@@ -648,6 +688,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Levar"
   },
   "vi": {
+    "detour": "Đường vòng",
+    "original": "Bản gốc",
+    "closed": "Chặn",
+    "roadwork": "Chuyến {n} chỉ đi được ngõ sau. Mang mũ trước hoặc để xe cho chuyến khác.",
+    "cutTip": "Chọn Đường vòng trong danh sách cảnh. Cùng vai, giờ mới và mỗi cảnh chặn một chuyến. Lưu riêng.",
     "title": "Một Gấu, mọi vai",
     "scenes": "Chọn cảnh",
     "help": "Cách chơi",
@@ -729,6 +774,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Mang mũ"
   },
   "tr": {
+    "detour": "Sapaklar",
+    "original": "Orijinal",
+    "closed": "Kapalı",
+    "roadwork": "{n}. seferde ana yol kapalı. Ara sokaktan git. Şapkayı önce al veya arabayı başka sefere sakla.",
+    "cutTip": "Sahne listesinden Sapaklar’ı seç. Aynı roller, yeni saatler ve her sahnede bir kapalı yol. Ayrı kaydedilir.",
     "title": "Bir Ayı, Bütün Roller",
     "scenes": "Sahneler",
     "help": "Nasıl oynanır",
@@ -810,6 +860,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Şapka"
   },
   "id": {
+    "detour": "Jalan memutar",
+    "original": "Asli",
+    "closed": "Tutup",
+    "roadwork": "Jalan utama ditutup pada perjalanan {n}. Lewat gang. Siapkan topi atau pakai gerobak di perjalanan lain.",
+    "cutTip": "Pilih Jalan memutar di daftar adegan. Pemeran sama, jadwal baru, dan jalan ditutup sekali tiap adegan. Progres terpisah.",
     "title": "Satu Beruang, Semua Peran",
     "scenes": "Adegan",
     "help": "Cara bermain",
@@ -891,6 +946,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Bawa"
   },
   "zh-TW": {
+    "detour": "封街改拍",
+    "original": "原片",
+    "closed": "封街",
+    "roadwork": "第 {n} 趟大街封路，只能走後巷。試試提前帶帽，或把車留給另一趟。",
+    "cutTip": "在選場中切換「封街改拍」。原班人馬要按新時刻拍攝，每場有一趟大街封路。兩版進度分開儲存。",
     "title": "整條街都是我演的",
     "scenes": "選場",
     "help": "怎麼玩",
@@ -972,6 +1032,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "帶帽"
   },
   "ru": {
+    "detour": "Объезды",
+    "original": "Оригинал",
+    "closed": "Закрыто",
+    "roadwork": "Рейс {n} только по переулку. Захвати шляпу заранее или оставь тележку на другой рейс.",
+    "cutTip": "Выбери «Объезды» в списке сцен. Те же роли, новое расписание и одна перекрытая улица в каждой сцене. Прогресс раздельный.",
     "title": "Один мишка на все роли",
     "scenes": "Сцены",
     "help": "Как играть",
@@ -1053,6 +1118,11 @@ BooplandI18n.register('streetStandin', {
     "nowCost": "Шляпа"
   },
   "it": {
+    "detour": "Deviazioni",
+    "original": "Originale",
+    "closed": "Chiusa",
+    "roadwork": "Tragitto {n} solo per il vicolo. Prepara il cappello o usa il carro per un altro tragitto.",
+    "cutTip": "Scegli Deviazioni nell’elenco. Stesse parti, orari nuovi e una strada chiusa per scena. Progressi separati.",
     "title": "Un orso per tutti i ruoli",
     "scenes": "Scene",
     "help": "Come si gioca",

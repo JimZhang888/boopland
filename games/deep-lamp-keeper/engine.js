@@ -9,10 +9,10 @@ function makeMap(scene,seed){const cfg=SCENES[scene],r=rng(seed),map=[];for(let 
 // A central soft seam and reachable side veins guarantee a useful opening.
 for(let y=1;y<cfg.depth;y++){if(y<=7){map[y*W+4]=2;map[y*W+6]=2;}if(y%4===0)map[y*W+BASE]=2;}
 const rx=scene===1?2:8,ry=cfg.depth-2;map[ry*W+rx]=4;map[ry*W+rx-1]=0;map[(ry-1)*W+rx]=3;return {map,relic:{x:rx,y:ry}};}
-function create(scene=0,seed=Date.now()){scene=Math.max(0,Math.min(2,scene|0));const world=makeMap(scene,seed);return {version:VERSION,scene,seed:seed>>>0,map:world.map,relic:world.relic,x:BASE,y:0,face:'down',cargo:0,carrying:false,delivered:false,bank:4,hp:100,phase:'calm',wave:0,timer:SCENES[scene].interval,raidTime:0,queue:[],enemies:[],angle:-Math.PI/2,shootCD:0,moveCD:0,dig:null,returning:false,route:[],upgrades:{drill:0,pack:0,lens:0,branch:''},mode:'playing',paused:false,elapsed:0,mined:0,kills:0,shots:0,nextId:0,events:[],beam:null,pulse:0};}
+function create(scene=0,seed=Date.now()){scene=Math.max(0,Math.min(2,scene|0));const world=makeMap(scene,seed);return {version:VERSION,scene,seed:seed>>>0,map:world.map,track:world.map.map(()=>false),relic:world.relic,x:BASE,y:0,face:'down',cargo:0,carrying:false,delivered:false,bank:4,hp:100,phase:'calm',wave:0,timer:SCENES[scene].interval,raidTime:0,queue:[],enemies:[],angle:-Math.PI/2,shootCD:0,moveCD:0,dig:null,returning:false,route:[],upgrades:{drill:0,pack:0,lens:0,branch:''},mode:'playing',paused:false,elapsed:0,mined:0,kills:0,shots:0,nextId:0,events:[],beam:null,pulse:0};}
 const capacity=s=>7+s.upgrades.pack*4;
 const weight=s=>s.cargo+(s.carrying?3:0);
-const delay=s=>(.18+.035*weight(s))/(1+s.upgrades.pack*.10);
+const delay=(s,i=s.y*W+s.x)=>(.18+.035*weight(s))/(1+s.upgrades.pack*.10)*(s.track[i] ? .5 : 1);
 function hardness(s,x,y){return x===BASE?1:1+Math.floor((y-1)/(SCENES[s.scene].depth/3));}
 function emit(s,key,data={}){s.events.push({key,...data});if(s.events.length>16)s.events.shift();}
 function surface(s){return s.y===0;}
@@ -22,8 +22,48 @@ function inside(s,x,y){return x>=0&&x<W&&y>=0&&y<=SCENES[s.scene].depth&&(y!==0|
 function go(s,dir,dt){const d=dirs[dir];if(!d)return;s.face=dir;const x=s.x+d[0],y=s.y+d[1];if(!inside(s,x,y)){s.dig=null;return;}const idx=y*W+x,t=s.map[idx];if(t){const gain=t===3?2:t===2?1:t===4?3:0;if(weight(s)+gain>capacity(s)){s.dig=null;if(s.moveCD<=0){emit(s,'full');s.moveCD=.7;}return;}
 if(!s.dig||s.dig.idx!==idx)s.dig={idx,progress:0};s.dig.progress+=dt*(1+s.upgrades.drill*.8);if(s.dig.progress>=.65*hardness(s,x,y)){s.map[idx]=0;s.dig=null;s.cargo+=t===3?2:t===2?1:0;if(t===4){s.carrying=true;emit(s,'relicFound');}if(t===2||t===3)s.mined+=t===3?2:1;s.x=x;s.y=y;s.moveCD=delay(s);}return;}
 s.dig=null;if(s.moveCD>0)return;s.x=x;s.y=y;s.moveCD=delay(s);if(y===0){s.returning=false;s.route=[];unload(s);}}
-function pathTo(s,target){const from=s.y*W+s.x,q=[from],prev=new Map([[from,-1]]);let at=0;while(at<q.length){const n=q[at++];if(n===target)break;for(const d of Object.values(dirs)){const x=n%W+d[0],y=Math.floor(n/W)+d[1],i=y*W+x;if(inside(s,x,y)&&s.map[i]===0&&!prev.has(i)){prev.set(i,n);q.push(i);}}}if(!prev.has(target))return[];const path=[];for(let i=target;i!==from;i=prev.get(i))path.push(i);return path.reverse();}
+// Each excavated square has a traversal cost. A longer route on rails
+// can beat an unassisted shortcut, especially with a full pack.
+function pathTo(s,target){
+  const from=s.y*W+s.x, q=[from], cost=new Map([[from,0]]), prev=new Map();
+  while(q.length){
+    q.sort((a,b)=>cost.get(a)-cost.get(b));
+    const n=q.shift();
+    if(n===target) break;
+    for(const [dx,dy] of Object.values(dirs)){
+      const x=n%W+dx,y=Math.floor(n/W)+dy,i=y*W+x;
+      if(!inside(s,x,y)||s.map[i]!==0) continue;
+      const time=cost.get(n)+(s.track[i]?1:2);
+      if(time>=(cost.get(i)??Infinity))continue;
+      if(!cost.has(i))q.push(i);
+      cost.set(i,time);prev.set(i,n);
+    }
+  }
+  if(!prev.has(target))return [];
+  const path=[];
+  for(let i=target;i!==from;i=prev.get(i))path.push(i);
+  return path.reverse();
+}
 function pathHome(s){return pathTo(s,BASE);}
+function commute(s){
+  const route=pathHome(s);
+  const build=[s.y*W+s.x,...route.slice(0,-1)].filter(i=>!s.track[i]);
+  const seconds=route.length ? route.slice(0,-1).reduce((n,i)=>n+delay(s,i)+1/60,s.moveCD+1/60) : 0;
+  const canBuild=!!route.length && build.length>=3 && s.phase==='calm' && s.bank>=3 && s.mode==='playing';
+  return {route,build,seconds,canBuild};
+}
+function layTrack(s){
+  if(s.paused)return false;
+  const {build,canBuild}=commute(s);
+  if(!canBuild)return false;
+  s.bank-=3;
+  s.track=s.track.slice();
+  for(const i of build)s.track[i]=true;
+  s.moveCD=Math.min(s.moveCD,delay(s));
+  if(s.returning&&s.route.length)s.route=pathTo(s,s.route.at(-1));
+  emit(s,'built',{n:build.length});
+  return true;
+}
 function walkTo(s,x,y){
   if(s.mode!=='playing'||!inside(s,x,y))return false;
   const target=y*W+x;
@@ -51,6 +91,8 @@ function snapshot(s){const copy=JSON.parse(JSON.stringify(s));copy.events=[];cop
 const finite=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
 const integer=(x,min,max)=>Number.isInteger(x)&&finite(x,min,max);
 function restore(raw){try{const s=typeof raw==='string'?JSON.parse(raw):JSON.parse(JSON.stringify(raw));if(!s||s.version!==VERSION||!integer(s.scene,0,2))return null;const depth=SCENES[s.scene].depth;if(!Array.isArray(s.map)||s.map.length!==(depth+1)*W||s.map.some(n=>!integer(n,0,4)))return null;if(!integer(s.x,0,10)||!integer(s.y,0,depth)||!inside(s,s.x,s.y)||s.map[s.y*W+s.x]!==0)return null;
+if(s.track===undefined)s.track=s.map.map(()=>false);
+if(!Array.isArray(s.track)||s.track.length!==s.map.length||s.track.some((v,i)=>typeof v!=='boolean'||v&&(i<W||s.map[i]!==0)))return null;
 if(!s.upgrades||!['drill','pack','lens'].every(k=>integer(s.upgrades[k],0,2))||!['','lance','scatter'].includes(s.upgrades.branch))return null;
 if(!['carrying','delivered'].every(k=>typeof s[k]==='boolean')||!integer(s.cargo,0,capacity(s))||weight(s)>capacity(s)||!finite(s.hp,0,100)||!integer(s.bank,0,100000)||!['calm','raid'].includes(s.phase)||!['playing','won','lost'].includes(s.mode))return null;
 if(!['timer','raidTime','elapsed','shootCD','moveCD','pulse'].every(k=>finite(s[k],0,10000000))||!['wave','mined','kills','shots','nextId','seed'].every(k=>integer(s[k],0,4294967295))||s.wave>10000||!finite(s.angle,-Math.PI,0)||!dirs[s.face])return null;
@@ -59,6 +101,6 @@ if(!Array.isArray(s.queue)||s.queue.length>1000||s.queue.some(q=>!q||!finite(q.a
 if(!Array.isArray(s.enemies)||s.enemies.length>1000||s.enemies.some(e=>!e||!integer(e.id,0,4294967295)||!integer(e.type,0,2)||!integer(e.side,0,1)||!finite(e.x,-30,1030)||!finite(e.y,0,180)||!finite(e.hp,.01,10000)||!finite(e.max,.01,10000)||!finite(e.attackCD,-.1,10)))return null;
 const relicCount=s.map.filter(t=>t===4).length;if(relicCount+(s.carrying?1:0)+(s.delivered?1:0)!==1||!pathHome(s).length&&!surface(s))return null;
 return snapshot(s);}catch{return null;}}
-return {W,BASE,VERSION,SCENES,dirs,create,makeMap,capacity,weight,delay,hardness,surface,inside,tick,walkTo,returnHome,pathHome,startWave,aim,fire,pulse,buy,price,snapshot,restore};
+return {W,BASE,VERSION,SCENES,dirs,create,makeMap,capacity,weight,delay,hardness,surface,inside,tick,walkTo,commute,layTrack,returnHome,pathHome,startWave,aim,fire,pulse,buy,price,snapshot,restore};
 });
 

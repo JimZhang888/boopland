@@ -213,6 +213,10 @@
     const y = restY + (stop*.16-lift*.34)*white + 1.4*Math.sin(clock/580)*motion;
     const recoil=miss?ease(age/330):0;
     if(!pick) hand(back && (!turning||age>90)?1:hit?3:0,track+recoil*.38*white,y-recoil*.22*white,.105*lift-.05*stop,1,flipScale);
+    if(g.phase==='air'&&g.picks.length>1) {
+      ctx.save();ctx.setLineDash([4,6]);
+      path('#54816890',2,g.picks.map(i=>points[i]));ctx.restore();
+    }
     for(let i=0;i<5;i++) {
       const [x,cy]=points[i];
       if(g.removed.includes(i)) continue;

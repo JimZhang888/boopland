@@ -31,3 +31,19 @@ SilkLeaf.levels = [
   [7, '.ggR.gg./.Ygggggg/.ggggg.g/SgggggR./.ggYg.g./.Yg..gg.'],
   [7, '.YgRgg../.gggggRg/..RgY.g./SgggggYg/..ggggYg/..ggggg.'],
 ].map(([limit, map]) => SilkLeaf.design(map.split('/'), limit));
+
+// Each side has a stem. A piece falls only when it loses both routes.
+SilkLeaf.twins = [
+  [2, '..gY.g./.g.g.gg/SggYggS/gR..gg./.gg.Rg.'],
+  [2, '.R..gg./gg.ggg./SgYgRgS/.gYg.../...ggg.'],
+  [3, '...g.gg./RgYg..gg/SgYggggS/gg.ggR../.g.ggg..'],
+  [3, '.ggggg../.g.gg.gR/SRgYgYgS/.gg.gg../.ggg....'],
+  [3, '.Rg.gY../g.ggg.Rg/SgggYggS/.ggg..../.ggggg..'],
+  [4, '.gggggg./ggggg..R/SRgYYggS/..Yggggg/..g.ggg.'],
+  [4, '.R.Y..g./gg.gggg./SgYgggRS/ggggYg../..gggg..'],
+  [4, '.g...gg./.gg.gggg/SggYgggS/Rgg.Y.g./.gY.ggR.'],
+  [5, '.ggYgg../RgggYg../SggYgggS/...ggRg./.ggggg../.g.gggg.'],
+  [5, '..gg..g./..gggggg/SgRgYggS/gggg..Rg/.g.Y.gg./.ggY..g.'],
+  [6, '..Ygggg./.ggg..gg/SggYgRgS/gRggggg./.gg.YYg./..g.g.g.'],
+  [6, '...Yggg./.Rgg..gR/SgggYYgS/gg.ggggg/.g..ggg./.gY.ggg.']
+].map(([limit, map]) => SilkLeaf.design(map.split('/'), limit));

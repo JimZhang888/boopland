@@ -131,6 +131,7 @@ dialog p { white-space:pre-line;font-size:15px;line-height:1.48;margin:12px 0; }
 .dialog-actions button { min-width:68px; }
 .dialog-actions a { display:grid;place-items:center;width:40px;min-height:44px;margin-right:auto; }
 .choices { display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px; }
+.choices.practice { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .choices:is(.level,.map) { grid-template-columns:repeat(4,minmax(0,1fr));width:auto;aspect-ratio:auto;margin:10px 0 0; }
 .choices.map button { flex-direction:column; }
 .choices.map svg { width:54px; }

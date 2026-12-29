@@ -1,7 +1,7 @@
 /* Shared by play, hints, route replays and the offline course validator. */
 (function (root) {
   "use strict";
-  const step = 146, gap = 33, target = 24, glow = 22;
+  const step = 146, gap = 33, target = 24, glow = 22, ringRadius = 22;
   const clamp = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
   const distance = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
   const mix = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
@@ -65,11 +65,21 @@
   function forecast(s) {
     const posts = s.level.posts.map(o => patrol(o, s.d));
     const hits = posts.map(() => []), burns = s.level.lamps.map(() => []);
+    const rings=s.level.rings, denied=new Set();
     const rays = s.swords.map((p, i) => {
       const list = [];
       posts.forEach((o,j) => {
         const t = contact(p, s.hero, o, target);
-        if (isFinite(t)) { list.push(j); hits[j].push({ i, t }); }
+        if (!isFinite(t)) return;
+        // The same blade must pass through the matching ring before its
+        // first contact with the shield. Another blade cannot prime it.
+        const gate=rings?.find(r=>r[2]===j);
+        if(gate){
+          const through=contact(p,s.hero,gate,ringRadius);
+          if(through>=t){denied.add(j);return}
+          hits[j].push({i,t,through});
+        }else hits[j].push({i,t});
+        list.push(j);
       });
       const burning = [];
       s.level.lamps.forEach((o,j) => {
@@ -82,6 +92,7 @@
     const caught = hits.filter((h,i) => h.length >= (s.level.posts[i][2] || 1)).length;
     const pierce = Math.max(...rays.map(r => r.list.length));
     const reason = s.crash >= 0 ? 'bump' : burns.some(h=>h.length) ? 'lit'
+      : rings?.some(r=>denied.has(r[2])&&!hits[r[2]].length) ? 'shield'
       : caught !== posts.length ? (hits.some((h,i) => h.length === 1 && s.level.posts[i][2] === 2) ? 'armor' : 'miss')
       : pierce < (s.level.chain || 1) ? 'chain' : '';
     return { posts, hits, burns, rays, caught, pierce, reason };
@@ -204,7 +215,7 @@
     } else s=trace(level,path);
     return !forecast(s).reason && Math.ceil(s.d-1e-6)===record.d?s:null;
   }
-  const api = { step, gap, target, glow, clamp, distance, mix, nearest, bound, contact,
+  const api = { step, gap, target, glow, ringRadius, clamp, distance, mix, nearest, bound, contact,
     patrol, liveLight, begin, advance, forecast, trace, cursor, editable, trail, windows, pack, unpack,
     railLength,railAt,distanceAt };
   if (typeof module === 'object') module.exports = api;

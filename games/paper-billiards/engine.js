@@ -78,7 +78,7 @@
       // A tight rack transmits the break through neighbors already in contact.
       balls.push(ball(order[i++],695+col*R*Math.sqrt(3),310+(row-col/2)*2*R));
     }
-    return { mode:mode==='versus'?'versus':'solo',balls,phase:'aim',shots:0,fouls:0,player:0,
+    return { mode:mode==='versus'||mode==='computer'?'versus':'solo',...(mode==='computer'?{computer:true}:{}),balls,phase:'aim',shots:0,fouls:0,player:0,
       groups:[null,null],potted:[],events:[],shot:null,winner:null,reason:'ready',lastPots:[],time:0 };
   }
   function remaining(s,g) { return s.balls.filter(b=>b.active&&group(b.n)===g).length; }
@@ -334,10 +334,14 @@
     return left;
   }
 
+  function copyTable(s) {
+    const balls=s.balls.map(b=>({...b,orientation:b.orientation.slice()}));
+    return {...s,balls,potted:s.potted.slice(),groups:s.groups.slice(),events:[]};
+  }
+
   function contactGuide(s,angle,power,tip,path) {
     if(!path.hit) return [];
-    const balls=s.balls.map(b=>({...b,orientation:b.orientation.slice()}));
-    const preview={...s,balls,potted:s.potted.slice(),groups:s.groups.slice(),events:[]};
+    const preview=copyTable(s),balls=preview.balls;
     if(!shoot(preview,angle,power,tip)) return [];
     const cue=balls[0],target=balls.find(b=>b.n===path.hit.n);
     // Only the cue moves before first contact. Keep that part of long or soft shots cheap.
@@ -424,5 +428,133 @@
     }
     return guide;
   }
-  return {W,H,R,STEP,FIELD,POCKETS,SEGMENTS,MAX_TIP_OFFSET,clamp,limitTip,group,create,shoot,tick,finishShot,canPlace,placeCue,freeSpot,legalTarget,remaining,aim,contactGuide,isBreak,directPot,shotGuide};
+  // The cue can curve briefly after it leaves a cushion. Trace its sliding
+  // phase in short chords, then use the normal ray once it rolls freely.
+  function kickTarget(table,cue) {
+    for(let i=0;i<20;i++){
+      if(Math.hypot(cue.vx-R*cue.wy,cue.vy+R*cue.wx)<1e-6)break;
+      const from={...cue};
+      for(let j=0;j<12;j++){
+        cue.x+=cue.vx*STEP;cue.y+=cue.vy*STEP;
+        clothStep(cue,STEP);
+      }
+      const dx=cue.x-from.x,dy=cue.y-from.y;
+      const segment=aim(table,Math.atan2(dy,dx),from);
+      if(segment.distance<=Math.hypot(dx,dy))return segment.hit;
+    }
+    return aim(table,Math.atan2(cue.vy,cue.vx),cue).hit;
+  }
+
+  // Plan on a private table. The real cue is placed only after a route is chosen.
+  function computerOptions(s) {
+    const table=copyTable(s),cue=table.balls[0],placing=table.phase==='placing';
+    const targets=table.balls.filter(b=>b.active&&legalTarget(table,b.n));
+    if(!targets.length){
+      // An unsettled open table can have only the eight left after fouls.
+      // It is still the player's turn, with the normal early-eight penalty.
+      const only=table.balls.find(b=>b.n&&b.active);
+      if(only)targets.push(only);
+    }
+    const pots=[],taps=[];
+    const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    const place=point=>{
+      if(!placing)return true;
+      table.phase='placing';
+      return !!point&&placeCue(table,point.x,point.y);
+    };
+    // For ball in hand, try to get behind a clear pocket line before resorting
+    // to the general free spot. These are ordinary legal cue placements.
+    for(const b of targets)for(const [index,pocket] of POCKETS.entries()) {
+      const toPocket=distance(b,pocket);
+      const ux=(pocket.x-b.x)/toPocket,uy=(pocket.y-b.y)/toPocket;
+      let spot=null;
+      if(placing){
+        spot=[148,86,212,49].map(r=>({x:b.x-ux*r,y:b.y-uy*r}))
+          .find(p=>canPlace(table,p.x,p.y)&&aim(table,Math.atan2(uy,ux),{...p,n:0}).hit===b);
+        if(!place(spot))continue;
+      }
+      const toBall=distance(cue,b);
+      const cut=(ux*(b.x-cue.x)+uy*(b.y-cue.y))/toBall;
+      if(cut<.24)continue;
+      const power=clamp(.28+toBall*.00032+toPocket*.00035+(1-cut)*.46,.32,.93);
+      const plan=directPot(table,b,index,power);
+      if(!plan)continue;
+      const cost=toBall*.65+toPocket+620*(1-cut);
+      pots.push({angle:plan.angle,power,spot,target:b.n,cost});
+      // Try to stop the cue following a straight shot into the pocket.
+      if(cut>.85&&toBall<450){
+        const tip=limitTip(0,-.35),draw=directPot(table,b,index,power,tip);
+        if(draw)pots.push({angle:draw.angle,power,spot,target:b.n,cost:cost+1,tip});
+      }
+    }
+    pots.sort((a,b)=>a.cost-b.cost);
+    const spot=placing?freeSpot(table):null;
+    place(spot);
+    targets.sort((a,b)=>distance(a,cue)-distance(b,cue));
+    for(const offset of [0,.58,-.58])for(const b of targets){
+      const d=distance(cue,b);
+      const angle=Math.atan2(b.y-cue.y,b.x-cue.x)+Math.asin(offset*2*R/d);
+      if(aim(table,angle).hit===b)taps.push({angle,power:clamp(.39+d*.00036,.44,.82),spot,target:b.n});
+    }
+    // A snookered cue can still reach its group off a cushion. Check the
+    // actual rebound, including rail friction, before simulating the stroke.
+    if(!pots.length&&taps.length<2) {
+      for(let i=0;i<240&&taps.length<6;i++){
+        const angle=i*Math.PI/120,power=.73,path=aim(table,angle);
+        if(!path.rail)continue;
+        const probe={...cue};
+        launch(probe,angle,power,limitTip(),false);
+        if(approach(probe,path.distance,angle)>0)continue;
+        probe.x=path.x;probe.y=path.y;
+        bounce({shot:{first:null},events:[]},probe,path.rail);
+        const hit=kickTarget(table,probe);
+        if(hit&&legalTarget(s,hit.n))taps.push({angle,power,spot,target:hit.n});
+      }
+    }
+    // If there is no visible lane the opponent may still foul, exactly like a player.
+    if(!taps.length)for(const b of targets.slice(0,3)){
+      taps.push({angle:Math.atan2(b.y-cue.y,b.x-cue.x),power:.57,spot,target:b.n});
+    }
+    return [...pots.slice(0,5),...taps.slice(0,5)];
+  }
+
+  // A legal miss that leaves the other group behind blockers is preferable
+  // to a miss exposing several short shots.
+  function exposed(s){
+    const cue=s.balls[0];
+    let risk=0;
+    for(const b of s.balls){
+      if(!b.active||!legalTarget(s,b.n))continue;
+      const path=aim(s,Math.atan2(b.y-cue.y,b.x-cue.x));
+      if(path.hit===b)risk+=2+4*(1-Math.min(1,path.distance/650));
+    }
+    return risk;
+  }
+
+  // A generator keeps calculation interruptible by pause, mode changes and
+  // hidden tabs. Every candidate is checked with the normal rules and time step.
+  function* opponent(s) {
+    if(s.mode!=='versus'||!['aim','placing'].includes(s.phase))return null;
+    let best=null,value=-Infinity;
+    for(const option of computerOptions(s)){
+      const test=copyTable(s);
+      if(option.spot&&!placeCue(test,option.spot.x,option.spot.y))continue;
+      if(!shoot(test,option.angle,option.power,option.tip))continue;
+      if(!best)best=option;
+      for(let i=0;i<3600&&test.phase==='moving';i++){
+        tick(test);
+        if(i%200===199)yield;
+      }
+      if(test.phase==='moving')continue;
+      if(test.phase==='over'&&test.winner===s.player)return option;
+      const ours=test.lastPots.filter(n=>group(n)===test.groups[s.player]).length;
+      const theirs=test.lastPots.length-ours;
+      const score=test.phase==='over'?-1000:test.phase==='placing'?-100:
+        100*ours-38*theirs-option.power*3-(test.player===s.player?0:exposed(test));
+      if(score>value){best=option;value=score;}
+      if(value>90)break;
+    }
+    return best;
+  }
+  return {opponent,W,H,R,STEP,FIELD,POCKETS,SEGMENTS,MAX_TIP_OFFSET,clamp,limitTip,group,create,shoot,tick,finishShot,canPlace,placeCue,freeSpot,legalTarget,remaining,aim,contactGuide,isBreak,directPot,shotGuide};
 });

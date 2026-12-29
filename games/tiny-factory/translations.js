@@ -130,5 +130,106 @@
     messages[lang] = Object.fromEntries(keys.map((key, i) => [key, values[i]]));
     messages[lang].pageTitle = values[0] + ' · Boopland';
   }
+  const paired={
+ "zh-CN": {
+  "duo": "双线合单",
+  "single": "单线订单",
+  "pairGoal": "交付 {n} 对圆形与方形。",
+  "pairHint": "从两侧送货，点样品看配方。",
+  "pairRules": "双线合单有 8 张独立订单。让圆形和方形从交付口的两侧进入，先到的合格件会在带尾等另一件。点两个样品可分别查看配方。进度单独保存，可在订单手册切换。"
+ },
+ "en": {
+  "duo": "Twin orders",
+  "single": "Single orders",
+  "pairGoal": "Deliver {n} circle and square pairs.",
+  "pairHint": "Use two entrances. Tap a sample for its recipe.",
+  "pairRules": "Twin orders add 8 jobs with separate saves. Feed circles and squares into different sides of the hub. The first correct piece waits on its belt. Tap either sample for its recipe. Switch back in Orders."
+ },
+ "ja": {
+  "duo": "ペア注文",
+  "single": "通常注文",
+  "pairGoal": "丸と四角を{n}組納品。",
+  "pairHint": "別々の入口へ。見本を押すとレシピ。",
+  "pairRules": "ペア注文は別保存の全8件。丸と四角を別の方向から納品口へ。先に着いた正しい部品はベルトの端で待ちます。見本でレシピを確認し、注文帳から切り替えます。"
+ },
+ "ko": {
+  "duo": "짝 주문",
+  "single": "일반 주문",
+  "pairGoal": "원과 사각형 {n}쌍을 납품하세요.",
+  "pairHint": "다른 입구로 보내세요. 견본을 눌러 제조법을 보세요.",
+  "pairRules": "짝 주문 8개는 별도 저장됩니다. 원과 사각형을 납품구의 서로 다른 쪽으로 보내세요. 먼저 도착한 완성품은 벨트 끝에서 기다립니다. 견본으로 제조법을 보고 주문서에서 전환하세요."
+ },
+ "fr": {
+  "duo": "Commandes duo",
+  "single": "Commandes solo",
+  "pairGoal": "Livrez {n} paires cercle et carré.",
+  "pairHint": "Deux entrées. Touchez un modèle pour sa recette.",
+  "pairRules": "8 commandes duo, sauvegardées à part. Envoyez le cercle et le carré par deux côtés du dépôt. La première pièce conforme attend sur son tapis. Touchez un modèle pour sa recette. Changez de mode dans le carnet."
+ },
+ "de": {
+  "duo": "Doppelauftrag",
+  "single": "Einzelauftrag",
+  "pairGoal": "Liefere {n} Kreis-Quadrat-Paare.",
+  "pairHint": "Zwei Eingänge. Muster antippen für das Rezept.",
+  "pairRules": "8 Doppelaufträge mit eigenem Speicherstand. Kreis und Quadrat an verschiedene Seiten der Abgabe liefern. Das erste passende Stück wartet auf dem Band. Muster zeigen Rezepte. Im Auftragsbuch wechseln."
+ },
+ "es": {
+  "duo": "Pedidos dobles",
+  "single": "Pedidos simples",
+  "pairGoal": "Entrega {n} pares de círculo y cuadrado.",
+  "pairHint": "Usa dos entradas. Toca una muestra para ver la receta.",
+  "pairRules": "8 pedidos dobles con guardado propio. Lleva el círculo y el cuadrado a lados distintos del centro. La primera pieza correcta espera en su cinta. Toca una muestra para ver la receta. Cambia en Pedidos."
+ },
+ "pt-BR": {
+  "duo": "Pedidos duplos",
+  "single": "Pedidos simples",
+  "pairGoal": "Entregue {n} pares de círculo e quadrado.",
+  "pairHint": "Use duas entradas. Toque na amostra para ver a receita.",
+  "pairRules": "8 pedidos duplos com progresso separado. Envie o círculo e o quadrado a lados diferentes da entrega. A peça correta espera na esteira. Toque na amostra para ver a receita. Alterne no livro de pedidos."
+ },
+ "vi": {
+  "duo": "Đơn đôi",
+  "single": "Đơn đơn",
+  "pairGoal": "Giao {n} cặp tròn và vuông.",
+  "pairHint": "Dùng hai cửa. Chạm mẫu xem công thức.",
+  "pairRules": "8 đơn đôi được lưu riêng. Đưa hình tròn và hình vuông vào hai phía khác nhau của kho. Món đúng đến trước sẽ đợi trên băng chuyền. Chạm mẫu để xem công thức. Đổi chế độ trong sổ đơn."
+ },
+ "tr": {
+  "duo": "Çift sipariş",
+  "single": "Tek sipariş",
+  "pairGoal": "{n} daire ve kare çifti teslim et.",
+  "pairHint": "İki giriş kullan. Tarif için örneğe dokun.",
+  "pairRules": "8 çift sipariş ayrı kaydedilir. Daire ve kareyi teslim noktasının farklı yanlarına gönder. İlk doğru parça bantta bekler. Tarif için örneğe dokun. Sipariş defterinden geçiş yap."
+ },
+ "id": {
+  "duo": "Pesanan ganda",
+  "single": "Pesanan biasa",
+  "pairGoal": "Kirim {n} pasang lingkaran dan persegi.",
+  "pairHint": "Pakai dua pintu. Ketuk contoh untuk resep.",
+  "pairRules": "8 pesanan ganda disimpan terpisah. Kirim lingkaran dan persegi ke sisi berbeda pusat pengiriman. Komponen benar yang tiba lebih dulu menunggu di sabuk. Ketuk contoh untuk resep. Ganti mode di buku pesanan."
+ },
+ "zh-TW": {
+  "duo": "雙線合單",
+  "single": "單線訂單",
+  "pairGoal": "交付 {n} 對圓形與方形。",
+  "pairHint": "從兩側送貨，點樣品看配方。",
+  "pairRules": "雙線合單有 8 張獨立訂單。讓圓形和方形從交付口的兩側進入，先到的合格件會在帶尾等另一件。點兩個樣品可分別查看配方。進度單獨儲存，可在訂單手冊切換。"
+ },
+ "ru": {
+  "duo": "Парный заказ",
+  "single": "Одинарный заказ",
+  "pairGoal": "Сдайте {n} пар из круга и квадрата.",
+  "pairHint": "Два входа. Нажмите на образец, чтобы узнать рецепт.",
+  "pairRules": "8 парных заказов сохраняются отдельно. Подведите круг и квадрат с разных сторон приёмника. Первая подходящая деталь ждёт на ленте. Нажмите на образец для рецепта. Режим меняется в книге заказов."
+ },
+ "it": {
+  "duo": "Ordini doppi",
+  "single": "Ordini singoli",
+  "pairGoal": "Consegna {n} coppie di cerchi e quadrati.",
+  "pairHint": "Usa due ingressi. Tocca un campione per la ricetta.",
+  "pairRules": "8 ordini doppi con salvataggi separati. Porta cerchi e quadrati su lati diversi del centro. Il primo pezzo corretto attende sul nastro. Tocca il campione per la ricetta. Cambia modalità nel registro."
+ }
+};
+  for(const [lang,words] of Object.entries(paired))Object.assign(messages[lang],words);
   BooplandI18n.register('factory', messages);
 })();

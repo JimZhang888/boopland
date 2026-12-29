@@ -53,19 +53,22 @@
       return {chapter,period:(i+seed)%3,mask:(key>>>6)&4095,rows:shuffle(rows,key^0x519bb12)};
     });
   }
-  function create(seed){
-    return {seed,route:route(seed),phase:'baseline',stop:0,index:0,correct:0,streak:0,
+  function create(seed,arranged=true){
+    return {seed,arranged,route:route(seed),phase:'baseline',stop:0,index:0,correct:0,streak:0,
       mistakes:0,totalRounds:0,last:null,actions:[]};
   }
   const current=s=>s.route[s.stop];
   function card(s){
     const {chapter,period,mask,rows}=current(s);
-    return {chapter,period,mask,ids:rows[s.index],round:s.totalRounds+(s.phase==='decision'?1:0),seed:s.seed};
+    return {chapter,period,mask,arranged:s.arranged,ids:rows[s.index],round:s.totalRounds+(s.phase==='decision'?1:0),seed:s.seed};
   }
   function model(c,reference=false){
     const result=c.chapter<4?E.scene(c.chapter):{chapter:c.chapter};
     if(c.period!=null){
       result.period=c.period;
+      // The reference and all returns share a floor plan. Legacy patrols
+      // and their recorded mistakes keep the original arrangement.
+      if(c.arranged===true)result.layout=Math.imul(c.seed+131*(c.chapter+1),0x9e3779b1)>>>29;
       additions[c.chapter].forEach(([name],i)=>{result[name]=!!(c.mask&(1<<i));});
     }
     if(!reference)for(const id of c.ids){
@@ -115,13 +118,13 @@
       if(data.run){
         const {seed,actions}=data.run;
         if(!Array.isArray(actions)||actions.length>78)throw Error();
-        run=actions.reduce(step,create(seed));
+        run=actions.reduce(step,create(seed,data.run.arranged===true));
       }else if(active)throw Error();
       return {active,run,notes,errors,best};
     }catch{return {...read(null),corrupt:true};}
   }
   function save({active,run,notes,errors,best}){
-    return JSON.stringify({version:1,active,run:run?{seed:run.seed,actions:run.actions}:null,notes,errors,best});
+    return JSON.stringify({version:1,active,run:run?{seed:run.seed,arranged:run.arranged,actions:run.actions}:null,notes,errors,best});
   }
   return Object.freeze({all,sets,byId,validSeed,route,create,current,card,model,answers,step,read,save});
 });

@@ -51,6 +51,20 @@
     g.ms = Math.min(g.ms + Math.max(0, delta), length);
     if (g.ms >= length) return miss(g, 'late');
   }
+  // Visit discs in the order crossed even when a quick swipe produces
+  // only two events. Tangent passes count; empty space never picks a stone.
+  function crossed(a,b,discs) {
+    const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+    if (!d2) return [];
+    const hits=[];
+    for(const {i,x,y,r} of discs) {
+      const u=((x-a.x)*dx+(y-a.y)*dy)/d2;
+      const t=Math.max(0,Math.min(1,u));
+      const gap=(a.x+dx*t-x)**2+(a.y+dy*t-y)**2;
+      if(gap<=r*r) hits.push({i,t});
+    }
+    return hits.sort((a,b)=>a.t-b.t).map(h=>h.i);
+  }
   function take(book, index) {
     const g = book[book.mode];
     if (g.phase !== 'air' || !inRange(index, 4) || g.picks.includes(index) || g.removed.includes(index)) return;
@@ -138,5 +152,5 @@
     book.sound = saved.sound !== false;
     return book;
   }
-  window.Pebbles = { levels, total, match, empty, newBook, spec, advance, take, flip, press, restore };
+  window.Pebbles = { levels, total, match, empty, newBook, spec, advance, crossed, take, flip, press, restore };
 })();

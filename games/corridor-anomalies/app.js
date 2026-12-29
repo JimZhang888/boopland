@@ -72,7 +72,7 @@
   function sceneRender(){
     const {chapter,phase,card,feedback}=snapshot();
     const base=reference||phase==='baseline'||phase==='victory';
-    const highlights=!base&&feedback?card.ids.map(id=>P.byId[id].region):[];
+    const highlights=!base&&feedback?card.ids.map(id=>S.anchor(P.model(card),P.byId[id].region)):[];
     $('scene').innerHTML=S.render(P.model(card,base),{prefix:'main',viewBox:camera?.join(' '),highlights});
     $('scene').classList.toggle('zoomed',!!camera);
     $('scene').setAttribute('aria-label',t('c'+chapter)+' · '+t('zoomHint'));
@@ -149,7 +149,7 @@
     if(backKind==='review')content.append(paragraph((isPatrol?'#'+c.seed:t('classic'))+' · '+c.round+'   /   '+t('yourChoice')+' · '+
       t(isPatrol?['same','one','pair'][P.answers.indexOf(c.choice)]:c.choice)));
     const list=document.createElement('div');list.className='comparison';
-    const views=c.ids.length?c.ids.map(id=>P.byId[id].region):[null];
+    const views=c.ids.length?c.ids.map(id=>S.anchor(P.model(c),P.byId[id].region)):[null];
     for(const region of views){
       for(const base of [true,false]){
         const item=document.createElement('div');
@@ -202,7 +202,8 @@
           const entry=c?button('detail',()=>showCard(c,kind)):document.createElement('div');
           entry.className='entry';
           if(c){
-            const box=clampCamera(a.region[0]-200,a.region[1]-120).join(' ');
+            const [x,y]=S.anchor(P.model(c),a.region);
+            const box=clampCamera(x-200,y-120).join(' ');
             entry.innerHTML=S.render(P.model(c),{prefix:'book-'+a.id,viewBox:box});
             entry.querySelector('svg').setAttribute('aria-hidden','true');entry.append(paragraph(anomalyText(a.id)));
           }else {entry.classList.add('unknown');entry.append(paragraph('?'),paragraph(t('unknown')));}

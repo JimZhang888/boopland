@@ -80,3 +80,18 @@ dialog[data-view="intro"] #dialog-body::before,dialog[data-view="help"] #dialog-
 :root:lang(vi) :is(h1, .map-top, .bench-title strong, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
 @media (max-width:360px){ nav button{padding-inline:1px} }
 @media (max-height:460px) and (min-width:480px){ #add{padding-inline:4px} }
+#measure { font-weight:600; line-height:1.15; font-size:12px; letter-spacing:0; color:#fff9e9; background:#497053; }
+#measure[hidden] { display:none }
+.trial-chart { display:block; width:100%; height:min(30dvh,238px); background:#fcf2d9; border:1px solid #d3bc8b; border-radius:10px; pointer-events:none }
+.trial-label,.trial-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.trial-label { margin-top:8px; font-size:14px }
+.trial-label strong { white-space:nowrap; font-variant-numeric:tabular-nums }
+.trial-controls { margin:4px 0 }
+.trial-controls input { flex:1; width:0; min-width:0; height:42px; accent-color:#486946 }
+.trial-controls button { width:44px; min-height:44px; padding:0; font-size:18px }
+.trial-readout { color:#3a5835; font-size:13px; min-height:2.6em; text-align:center; font-variant-numeric:tabular-nums; }
+.trial-readout.risk { color:#8e3620 }
+.recipe-steps { max-height:none; overflow:visible }
+.recipe-steps button { width:100%; min-height:44px; font-size:13px; text-align:left; margin-bottom:3px; }
+.recipe-steps .included button { background:#d7e5c9; border-color:#81955d }
+@media(max-height:420px) { .trial-chart { float:left; width:34%; margin-right:10px; height:36dvh; } .trial-label { margin-top:0 } .recipe-steps {clear:both} }

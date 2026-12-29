@@ -137,5 +137,22 @@ for(const [lang,lines] of Object.entries(rows)){
 }
 Object.entries({'zh-CN':'球用完了',en:'Out of shots',ja:'残り 0 球',ko:'공을 다 썼어요',fr:'Plus de tirs',de:'Keine Würfe mehr',es:'Sin tiros', 'pt-BR':'Acabaram os arremessos', "vi": "Hết bóng rồi", "tr": "Toplar bitti", "id": "Bola habis", "zh-TW": "球用完了", "ru": "Мячи закончились", "it": "Palloni esauriti"})
   .forEach(([lang,text])=>dict[lang].lost=text);
+const gates={
+ 'zh-CN':['双路连投','越过红带上方、下方各进一球。碰红带或投失就重新配对。','碰到红带'],
+ en:['Split shots','Score above and below the red band in either order. A miss or red crossing resets the pair.','Red crossing'],
+ ja:['上下シュート','赤い帯の上下を通して一本ずつ決めよう。外すか赤い帯に当たるとやり直し。','赤い帯に接触'],
+ ko:['위아래 슛','빨간 띠 위와 아래로 한 번씩 넣으세요. 빗나가거나 띠에 닿으면 다시 시작해요.','띠에 닿았어요'],
+ fr:['Tirs croisés','Marquez une fois au-dessus et une fois sous la bande rouge. Un raté ou un contact annule la paire.','Bande touchée'],
+ de:['Doppelwurf','Triff einmal über und einmal unter dem roten Band. Bei Kontakt oder Fehlwurf beginnt das Paar neu.','Band berührt'],
+ es:['Tiro doble','Encesta por encima y por debajo de la franja roja. Un fallo o tocar la franja reinicia el par.','Franja tocada'],
+ 'pt-BR':['Dupla de arremessos','Marque acima e abaixo da faixa vermelha. Um erro ou toque na faixa reinicia a dupla.','Tocou a faixa'],
+ vi:['Ném đôi','Ghi điểm một lần trên và một lần dưới dải đỏ. Trượt hoặc chạm dải đỏ thì bắt đầu lại cặp.','Chạm dải đỏ'],
+ tr:['Çift atış','Kırmızı şeridin üstünden ve altından birer basket at. Iska veya şeride temas çifti sıfırlar.','Şeride temas'],
+ id:['Tembakan ganda','Cetak angka di atas dan di bawah pita merah. Meleset atau menyentuh pita mengulang pasangan.','Pita tersentuh'],
+ 'zh-TW':['雙路連投','越過紅帶上方、下方各進一球。碰紅帶或投失就重新配對。','碰到紅帶'],
+ ru:['Два броска','Забросьте мяч над красной полосой и под ней. Промах или касание полосы сбрасывает пару.','Касание полосы'],
+ it:['Doppio tiro','Segna sopra e sotto la fascia rossa. Un errore o un contatto azzera la coppia.','Fascia toccata']
+};
+for(const [lang,text] of Object.entries(gates))[dict[lang].gate,dict[lang].gateTip,dict[lang].red]=text;
 BooplandI18n.register('hoop',dict);
 })();

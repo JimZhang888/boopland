@@ -261,7 +261,7 @@
     for (const r of logs.reverse()) {
       const line = document.createElement('div');
       line.className = 'route-row';
-      const total = {calm:0, gates:3, rescue:2, bloom:1}[r.kind];
+      const total = {calm:0, gates:3, rescue:2, bloom:1, relay:3}[r.kind];
       const title = document.createElement('strong'), body = document.createElement('span');
       title.textContent = '#' + r.wave + ' · ' + timeText(r.time) + ' · ' + t('score') + ' ' + r.score;
       body.textContent = t(r.kind) + (total ? ' '+r.step+'/'+total : '') + '\n' +
@@ -277,8 +277,9 @@
     const note = document.createElement('p');
     note.textContent = t('ore')+' ◆ '+state.wallet+'  ·  '+t('mod')+'  '+(state.module ? t(state.module) : '—');
     list.append(note);
-    for (const key of [...E.MODULES, 'patch']) {
-      const el = document.createElement('button'), cost = key === 'patch' ? 6 : 3;
+    const fee = E.relayFee(state);
+    for (const key of [...E.MODULES, 'patch', ...(fee ? ['relay'] : [])]) {
+      const el = document.createElement('button'), cost = key === 'relay' ? fee : key === 'patch' ? 6 : 3;
       const current = key === state.module;
       el.textContent = (current ? '✓ ' : '') + t(key) + (current ? '' : ' ◆'+cost);
       el.dataset.module = key;
@@ -292,6 +293,8 @@
       };
       list.append(el);
     }
+    $('panel-body').textContent = t('waveBody', { next: state.wave + 1 }) + (state.wave % 3 === 0 ? '\n' + t('repairBonus') : '') +
+      '\n↗ '+t(selected==='relay'?'relay':E.mission(state,state.wave+1));
     const desc = document.createElement('small');
     desc.textContent = selected ? t(selected === 'patch' ? selected : selected+'Desc') : t('modHint');
     list.append(desc);
@@ -358,10 +361,8 @@
       button('cancel', () => showPanel(confirmReturn), 'primary'); button('startOver', () => confirmAction());
     } else if (panel === 'intermission') {
       $('panel-title').textContent = t('waveTitle', { wave: state.wave });
-      $('panel-body').textContent = t('waveBody', { next: state.wave + 1 }) + (state.wave % 3 === 0 ? '\n' + t('repairBonus') : '');
       $('panel-kicker').textContent = (state.mode === 'daily' ? dateLabel(state.seed) + ' · ' : '') +
         t('hulls')+' '+state.lives+' · '+t('ore')+' +'+state.route.ore+' · '+timeText(state.waveElapsed);
-      $('panel-body').textContent += '\n↗ '+t(E.mission(state,state.wave+1));
       modules();
       const choices = E.availableUpgrades(state);
       (choices.length ? choices : ['repair']).forEach(upgradeButton);
@@ -404,7 +405,7 @@
     const out = stick && !E.guidance(s).near;
     const cool = Math.ceil(s.ship.shieldCooldown), active = s.ship.invulnerable > 0 && s.ship.respawn <= 0;
     const protection = active ? Math.ceil(s.ship.invulnerable) : 0;
-    const signature = [s.wave, s.score, s.lives, n, Math.floor(s.elapsed), panel, I.language, s.wallet, s.chain, s.route.step, Math.ceil(s.route.slow), !!stick, out, idle, cool, protection, ...Object.values(s.upgrades)].join('|');
+    const signature = [s.wave, s.score, s.lives, n, Math.floor(s.elapsed), panel, I.language, s.wallet, s.chain, s.route.step, s.route.relay && Math.floor(s.waveElapsed), Math.ceil(s.route.slow), !!stick, out, idle, cool, protection, ...Object.values(s.upgrades)].join('|');
     if (signature !== lastHud || force) {
       lastHud = signature;
       $('wave').textContent = String(s.wave).padStart(2, '0') + (s.mode === 'campaign' ? ' / 12' : s.mode === 'daily' ? ' / 3' : ' / ∞');
@@ -412,8 +413,8 @@
       $('targets').textContent = n; $('time').textContent = timeText(s.elapsed);
       const mark = E.beacon(s), kind = E.mission(s);
       $('ore').textContent = s.wallet;
-      $('objective').textContent = mark ? t(kind)+' '+s.route.step+'/'+mark.total :
-        kind === 'calm' ? t('calm') : '✓ '+t('complete') + (s.route.slow ? ' · '+Math.ceil(s.route.slow) : '');
+      $('objective').textContent = mark ? t(kind)+' '+s.route.step+'/'+mark.total + (mark.left ? ' · '+Math.ceil(mark.left)+'s' : '') :
+        kind === 'relay' && s.route.step<3 ? '× '+t('relay')+' '+s.route.step+'/3' : kind === 'calm' ? t('calm') : '✓ '+t('complete') + (s.route.slow ? ' · '+Math.ceil(s.route.slow) : '');
       $('upgrade-status').textContent = idle ? t('motion') : out ? t('closer') : s.chain ? '◆ ×'+s.chain : s.module ? t(s.module) : '↔ ↕';
       $('shield-status').hidden = !state || !active || !!panel;
       if (active) {
@@ -574,6 +575,12 @@
     const r = mark.radius, ink = '#597d63', t = reducedMotion.matches ? 0 : s.elapsed;
     circle(0,0,r,ink,'#9bd1aa24',2.7);
     ctx.save();ctx.rotate(t*.46);ctx.setLineDash([12,11]);circle(0,0,r-7,'#769454',null,2);ctx.restore();
+    if (mark.kind === 'relay') {
+      ctx.save();ctx.rotate(mark.heading);
+      ctx.lineWidth=4;ctx.strokeStyle='#b36534';
+      pencilPath([[r-7,-10],[r+6,0],[r-7,10]]);ctx.stroke();
+      ctx.setLineDash([5,6]);pencilPath([[-r-34,0],[-r+5,0]]);ctx.stroke();ctx.restore();
+    }
     if (mark.kind === 'bloom') {
       ctx.save();ctx.rotate(-t*.19);
       for(let i=0;i<7;i++){

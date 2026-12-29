@@ -21,30 +21,44 @@
     return {id, chapter: Math.floor(id/4), rows, bags, way, goals};
   });
 
-  function step(course, bag, k) {
+  // Each bit represents one chalk mark. Keep the drawing for retries and
+  // both runners, and flip it only after the turn, never on the bag row.
+  function markings(course, previous=0) {
+    const singles = course.rows.filter(row => row.cells.length === 1).length;
+    const limit = (1 << singles) - 2;
+    const index = 1 + Math.floor(Math.random() * limit);
+    return index === previous ? index % limit + 1 : index;
+  }
+  function step(course, bag, k, marks=0) {
     const index = course.way[k];
     if (index === undefined) return null;
     const {cells} = course.rows[index];
     const blocked = cells.includes(bag);
     const back = k >= course.rows.length;
-    const need = cells.length === 1 ? 'one' : !blocked ? 'both' : bag === cells[0] ? 'right' : 'left';
-    return {index, cells, blocked, need, back, pickup: blocked && back, turn: k === course.rows.length - 1};
+    let need = cells.length === 1 ? 'one' : !blocked ? 'both' : bag === cells[0] ? 'right' : 'left';
+    const marked = !!marks && need === 'one';
+    if (marked) {
+      const bit = course.rows.slice(0,index).filter(r => r.cells.length === 1).length;
+      need = !!(marks & (1 << bit)) !== back ? 'right' : 'left';
+    }
+    return {index, cells, blocked, need, marked, back, pickup: blocked && back, turn: k === course.rows.length - 1};
   }
   function rating(course, ms) {
     return !ms ? 0 : ms <= course.goals[1] ? 3 : ms <= course.goals[0] ? 2 : 1;
   }
-  function round(id, bag = 0) {
+  function round(id, bag = 0, marks = 0) {
     const route = courses[id];
     const row = route.rows.findIndex(r => r.cells.includes(bag));
     return {
-      id, bag, k: 0, foot: '', miss: '', ms: 0, phase: bag ? 'play' : 'toss',
+      id, bag, marks, k: 0, foot: '', miss: '', ms: 0, phase: bag ? 'play' : 'toss',
       pickupAt: route.way.length - row, record: false
     };
   }
   function land(run, foot) {
     if (run.phase !== 'play') return;
     const course = courses[run.id];
-    const goal = step(course, run.bag, run.k);
+    if (!['left','right','both'].includes(foot)) return;
+    const goal = step(course, run.bag, run.k, run.marks);
     if (goal.need === 'one' ? foot === 'both' : foot !== goal.need) {
       run.miss = foot;
       run.phase = 'lost';
@@ -62,6 +76,8 @@
   function valid(run) {
     if (!run || !Number.isInteger(run.id) || !courses[run.id]) return false;
     const c = courses[run.id];
+    if (run.marks !== undefined && (!Number.isInteger(run.marks) || run.marks < 0 ||
+        run.marks >= (1 << c.rows.filter(row => row.cells.length === 1).length) - 1)) return false;
     if (!Number.isInteger(run.k) || run.k < 0 || run.k > c.way.length ||
         !Number.isSafeInteger(run.ms) || run.ms < 0) return false;
     if (run.phase === 'toss') return run.bag === 0 && !run.k;
@@ -70,5 +86,5 @@
     const feet = ['left','right','both'];
     return (!run.k || feet.includes(run.foot)) && (run.phase !== 'lost' || feet.includes(run.miss));
   }
-  window.Hop = {courses, step, rating, round, land, winner, valid};
+  window.Hop = {courses, step, rating, round, land, winner, valid, markings};
 })();

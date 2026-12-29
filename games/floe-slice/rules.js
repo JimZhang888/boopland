@@ -444,6 +444,7 @@ const Rules = (() => {
       ice: l.poly.map((p) => p.slice()),
       animals: l.animals.map((p) => p.slice()),
       left: l.cuts,
+      steered: false,
       rings: l.rings || [],
     };
   }
@@ -474,7 +475,7 @@ const Rules = (() => {
     if (!leave.length) return { error: 'empty' };
     let len = dist(a, b);
     return {
-      state: { rings: s.rings, ice: clip(s.ice, a, b), animals: keep, left: s.left - 1 },
+      state: { rings: s.rings, steered: !!s.steered, ice: clip(s.ice, a, b), animals: keep, left: s.left - 1 },
       piece: clip(s.ice, b, a),
       leave,
       normal: [(b[1] - a[1]) / len, (a[0] - b[0]) / len],
@@ -509,6 +510,31 @@ const Rules = (() => {
       }
     }
   }
-  return { levels, radius, ringRadius, start, side, area, clip, cut, tick };
+  function steer(s, a, b) {
+    if (s.steered || !s.left) return null;
+    const len = dist(a,b);
+    if (len < 25 || !Number.isFinite(len)) return null;
+    let id = -1, closest = radius + 10;
+    s.animals.forEach((p,i) => {
+      const gap = dist(p,a);
+      if (!p[4] && gap < closest) { id = i; closest = gap; }
+    });
+    if (id < 0) return null;
+    const animals = s.animals.map(v => v.slice()), p = animals[id];
+    const speed = Math.hypot(p[2],p[3]);
+    p[2] = (b[0]-a[0])*speed/len;
+    p[3] = (b[1]-a[1])*speed/len;
+    return { id, state: { ...s, animals, steered:true } };
+  }
+  function trail(s, id) {
+    const p = s.animals[id].slice(), ghost = { ice:s.ice, animals:[p] };
+    const route = [p.slice(0,2)];
+    for (let i = 1; i <= 240; i++) {
+      tick(ghost,1/120);
+      if (i%10===0) route.push(p.slice(0,2));
+    }
+    return route;
+  }
+  return { levels, radius, ringRadius, start, side, area, clip, cut, tick, steer, trail };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

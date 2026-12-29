@@ -171,3 +171,9 @@ canvas:focus-visible { outline:2px dashed #54776690; outline-offset:-3px }
 }
 :root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es)) :is(h1, h2, #feedback) { font-family: Georgia, serif; }
 :root:lang(vi) :is(h1, h2, #feedback) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+main:has(#practice:not([hidden]) #gate[aria-pressed=true]) #feedback{left:24%;top:46%;max-width:45%;font-size:clamp(15px,2.5vh,24px)}
+@media(max-height:460px) and (min-width:610px){
+  main:has(#practice:not([hidden]) #gate[aria-pressed=true]) #stats{width:36%}
+  main:has(#practice:not([hidden]) #gate[aria-pressed=true]) #hint{left:21%;max-width:40%;bottom:3%}
+}

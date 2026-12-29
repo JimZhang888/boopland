@@ -1,6 +1,9 @@
 (()=>{
   const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const data={
+order:'委托|Order|注文|주문|Commande|Auftrag|Pedido|Pedido|Đơn|Sipariş|Pesanan|委託|Заказ|Ordine',
+drawOrder:'随机新委托|New random order|おまかせ注文|무작위 새 주문|Commande surprise|Zufallsauftrag|Pedido al azar|Pedido aleatório|Đơn ngẫu nhiên|Rastgele sipariş|Pesanan acak|隨機新委託|Случайный заказ|Ordine a sorpresa',
+challenge:'挑战复刻这卷|Recreate this roll|この巻きを再現|이 초밥 재현하기|Reproduire ce rouleau|Diese Rolle nachbauen|Recrear este rollo|Recriar este rolo|Làm lại cuộn này|Bu ruloyu yeniden yap|Buat ulang gulungan ini|挑戰重現這卷|Повторить этот ролл|Ricrea questo rotolo',
 title:'卷卷寿司|Sushi Scroll|くるり寿司|돌돌 초밥|Sushis roulés|Sushirolle|Sushi en rollo|Rolo de sushi|Cuộn sushi|Suşi sar|Gulung Sushi|卷卷壽司|Крутим суши|Arrotola il sushi',
 menu:'食谱|Recipes|レシピ|레시피|Recettes|Rezepte|Recetas|Receitas|Công thức|Tarifler|Resep|食譜|Рецепты|Ricette',
 help:'玩法|Help|遊び方|도움말|Aide|Hilfe|Ayuda|Ajuda|Trợ giúp|Yardım|Bantuan|玩法|Помощь|Aiuto',

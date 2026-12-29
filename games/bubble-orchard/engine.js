@@ -66,13 +66,23 @@
     }
     return cells(grid, phase).filter(p => !supported.has(p.r * COLS + p.c));
   }
-  function settle(grid, phase, cell, color) {
+  function settle(grid, phase, cell, color, exchange = null) {
     if (!cell || !validCell(cell.r, cell.c, phase) || grid[cell.r][cell.c] !== -1 || !Number.isInteger(color) || color < 0 || color > 5) return null;
     if (cell.r !== 0 && !neighbors(cell.r, cell.c, phase).some(([r, c]) => grid[r][c] >= 0)) return null;
     const next = grid.map(row => row.slice());
-    next[cell.r][cell.c] = color;
-    const connected = cluster(next, cell.r, cell.c, phase);
-    const matched = connected.length >= 3 ? connected : [];
+    if (exchange) {
+      if (!neighbors(cell.r, cell.c, phase).some(([r,c])=>r===exchange.r && c===exchange.c) ||
+          next[exchange.r][exchange.c] < 0 || next[exchange.r][exchange.c] === color) return null;
+      next[cell.r][cell.c] = next[exchange.r][exchange.c];
+      next[exchange.r][exchange.c] = color;
+    } else next[cell.r][cell.c] = color;
+    // Resolve both differently coloured roots before detaching unsupported
+    // fruit. Removing one group early can turn the other into a false drop.
+    const matched = [];
+    for (const p of exchange ? [cell,exchange] : [cell]) {
+      const group = cluster(next, p.r, p.c, phase);
+      if (group.length >= 3) matched.push(...group);
+    }
     for (const p of matched) next[p.r][p.c] = -1;
     const dropped = matched.length ? floating(next, phase) : [];
     for (const p of dropped) next[p.r][p.c] = -1;
@@ -104,7 +114,7 @@
       grid[r][c] = color;
       if (r === cfg.rows - 1 && (c + state.level + state.wave) % 5 === 0) grid[r][c] = -1;
     }
-    state.grid = grid;
+    state.grid = grid; state.graft = false;
     state.current = pickColor(state); state.next = pickColor(state);
   }
   function createGame(options = {}) {
@@ -164,14 +174,18 @@
   function snapshot(state) {
     const next = copy(state); next.history = null; return next;
   }
-  function shoot(state, angle) {
+  function shoot(state, angle, graft = false) {
     if (state.status !== 'playing') return { state, accepted: false };
     const trace = traceShot(state, angle);
     if (!trace || !trace.cell) return { state, accepted: false, trace };
-    const result = settle(state.grid, state.phase, trace.cell, state.current);
+    const exchange = graft && state.graft && trace.target && trace.target.color !== state.current ? trace.target : null;
+    const result = settle(state.grid, state.phase, trace.cell, state.current, exchange);
     if (!result) return { state, accepted: false, trace };
     const next = snapshot(state);
     next.history = snapshot(state);
+    // Store one graft per successful bank shot. A graft cannot recharge itself.
+    if (exchange) next.graft=false;
+    else if (trace.bounces && result.matched.length) next.graft=true;
     next.grid = result.grid; next.shots++; next.turnShots++;
     next.removed += result.matched.length; next.fallen += result.dropped.length;
     next.score += result.matched.length * 10 + result.dropped.length * 20;
@@ -186,7 +200,7 @@
       next.current = available.has(state.next) ? state.next : pickColor(next);
       next.next = pickColor(next);
     }
-    return { state: next, accepted: true, trace, matched: result.matched, dropped: result.dropped, descended };
+    return { state: next, accepted: true, trace, grafted:!!exchange, matched: result.matched, dropped: result.dropped, descended };
   }
   function swap(state) {
     if (state.status !== 'playing') return state;
@@ -215,6 +229,7 @@
       const data = typeof value === 'string' ? JSON.parse(value) : copy(value);
       function valid(s, history = false) {
         if (!s || s.version !== 1 || !['campaign', 'endless'].includes(s.mode) || !['playing', 'paused', 'won', 'lost'].includes(s.status)) return false;
+        if (s.graft!==undefined && typeof s.graft!=='boolean') return false;
         const integer = (k, low, high) => Number.isSafeInteger(s[k]) && s[k] >= low && s[k] <= high;
         if (!integer('level', 1, 24) || !integer('wave', 1, 100000) || !integer('phase', 0, 1) || !integer('seed', 1, 0xffffffff) || !integer('rng', 1, 0xffffffff)) return false;
         if (!['score', 'shots', 'removed', 'fallen'].every(k => integer(k, 0, 1000000000)) || !integer('turnShots', 0, config(s).descent) || !integer('undos', 0, 2)) return false;

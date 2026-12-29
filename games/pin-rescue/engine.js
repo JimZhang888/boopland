@@ -3,7 +3,7 @@
 const Rescue = (() => {
   const below = p => p + 10;
   const point = s => 10 * (+s[1] - 1) + s.toLowerCase().charCodeAt(0) - 97;
-  function compile([layout, paths, lesson]) {
+  function compile([layout, paths, lesson, linked]) {
     const rooms = new Set(), edges = [], down = {}, side = {}, pins = [];
     const initial = {mask:0, star:false, key:false, end:'', liquid:[], stones:[]};
     const level = {rooms, edges, down, side, pins, initial, lesson, drains:[]};
@@ -41,6 +41,12 @@ const Rescue = (() => {
         a = b;
       }
     }
+    if(linked){
+      const [a,b]=linked;
+      if(!pins[a]||!pins[b]||a===b)throw Error('Invalid pin link');
+      pins[a].partner=b;
+      pins[b].partner=a;
+    }
     level.w = Math.max(...Array.from(rooms,p=>p%10))+1;
     level.h = Math.floor(Math.max(...rooms)/10)+1;
     return level;
@@ -56,6 +62,8 @@ const Rescue = (() => {
     if (start.end || !lvl.pins[pin] || start.mask & 1<<pin) return start;
     const s = copy(start);
     s.mask |= 1<<pin;
+    const partner=lvl.pins[pin].partner;
+    if(partner!==undefined)s.mask|=1<<partner;
     function record(kind,from,to,type) {
       if (frames) frames.push({state:copy(s),kind,from,to,type});
     }

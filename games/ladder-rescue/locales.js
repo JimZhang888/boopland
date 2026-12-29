@@ -658,6 +658,8 @@
   };
   const additions = {
   "zh-CN": {
+    "detour": "支线",
+    "original": "原图",
     "chapter5": "鸣钟长廊",
     "chapter6": "黏土洼地",
     "chapter7": "风轮栈道",
@@ -690,6 +692,8 @@
     "newRules": "第 21 关起"
   },
   "en": {
+    "detour": "Detours",
+    "original": "Originals",
     "chapter5": "Bell Gallery",
     "chapter6": "Clay Basin",
     "chapter7": "Windwalk",
@@ -722,6 +726,8 @@
     "newRules": "From level 21"
   },
   "ja": {
+    "detour": "寄り道",
+    "original": "通常マップ",
     "chapter5": "鐘の回廊",
     "chapter6": "粘土の窪地",
     "chapter7": "風車の桟道",
@@ -754,6 +760,8 @@
     "newRules": "ステージ21から"
   },
   "ko": {
+    "detour": "샛길",
+    "original": "기본 지도",
     "chapter5": "종의 회랑",
     "chapter6": "진흙 골짜기",
     "chapter7": "바람길",
@@ -786,6 +794,8 @@
     "newRules": "21단계부터"
   },
   "fr": {
+    "detour": "Détours",
+    "original": "Plans initiaux",
     "chapter5": "Galerie des cloches",
     "chapter6": "Bassin d’argile",
     "chapter7": "Passage du vent",
@@ -818,6 +828,8 @@
     "newRules": "Dès le niveau 21"
   },
   "de": {
+    "detour": "Umwege",
+    "original": "Originale",
     "chapter5": "Glockengang",
     "chapter6": "Lehmgrube",
     "chapter7": "Windstege",
@@ -850,6 +862,8 @@
     "newRules": "Ab Level 21"
   },
   "es": {
+    "detour": "Desvíos",
+    "original": "Originales",
     "chapter5": "Galería de campanas",
     "chapter6": "Cuenca de arcilla",
     "chapter7": "Paso del viento",
@@ -882,6 +896,8 @@
     "newRules": "Desde el nivel 21"
   },
   "pt-BR": {
+    "detour": "Desvios",
+    "original": "Originais",
     "chapter5": "Galeria dos sinos",
     "chapter6": "Bacia de argila",
     "chapter7": "Passagem do vento",
@@ -914,6 +930,8 @@
     "newRules": "A partir da fase 21"
   },
   "vi": {
+    "detour": "Đường phụ",
+    "original": "Bản gốc",
       "chapter5": "Hành lang chuông",
       "chapter6": "Vũng đất sét",
       "chapter7": "Lối đi cối gió",
@@ -946,6 +964,8 @@
       "newRules": "Từ màn 21"
     },
   "tr": {
+    "detour": "Yan yollar",
+    "original": "Asıl harita",
       "chapter5": "Çan koridoru",
       "chapter6": "Kil çukuru",
       "chapter7": "Yel değirmeni yolu",
@@ -978,6 +998,8 @@
       "newRules": "21. bölümden itibaren"
     },
   "id": {
+    "detour": "Jalur lain",
+    "original": "Peta asli",
       "chapter5": "Lorong lonceng",
       "chapter6": "Cekungan tanah liat",
       "chapter7": "Titian kincir angin",
@@ -1010,6 +1032,8 @@
       "newRules": "Dari level 21"
     },
   "zh-TW": {
+    "detour": "支線",
+    "original": "原圖",
       "chapter5": "鳴鐘長廊",
       "chapter6": "黏土窪地",
       "chapter7": "風輪棧道",
@@ -1042,6 +1066,8 @@
       "newRules": "第 21 關起"
     },
   "ru": {
+    "detour": "Обходы",
+    "original": "Оригиналы",
       "chapter5": "Галерея колоколов",
       "chapter6": "Глиняная низина",
       "chapter7": "Мостки у мельницы",
@@ -1074,6 +1100,8 @@
       "newRules": "С уровня 21"
     },
   "it": {
+    "detour": "Deviazioni",
+    "original": "Originali",
       "chapter5": "Galleria delle campane",
       "chapter6": "Conca d’argilla",
       "chapter7": "Passerella del mulino",

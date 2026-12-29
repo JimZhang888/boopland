@@ -24,13 +24,14 @@
   let hintPath = [], notice = null, saveState = 'saved', loadIssue = false;
   let aiTimer = null, generation = 0, returnToSetup = false;
   let tab = 'matches', lesson = 0, flipped = false, timeline = null, cursor = 0;
+  let variant=1;
   let book = {}, usedHelp = false, suggestion = null;
   const day = () => {
     const d = new Date();
     return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
   };
   const dateLabel = n => new Date(n * 86400000).toISOString().slice(0,10);
-  const mark = s => s.mode === 'daily' ? 'd' + s.day : 'l' + s.lesson;
+  const mark = s => s.mode === 'daily' ? s.variant?'g'+(s.day*2+s.variant):'d'+s.day : 'l' + s.lesson;
   const symbols = ['', '✓', '★'];
   const notation = m => m.path.map(E.squareName).join(m.captures.length ? ' × ' : ' → ') + (m.promotes ? ' ♛' : '');
   const player = (s, side) => E.seat(s, side) === 1 ? 'A' : 'B';
@@ -46,7 +47,7 @@
     if (badges && badges.length < 100000) {
       try {
         for (const [key,value] of Object.entries(JSON.parse(badges))) {
-          if (/^[ld]\d{1,7}$/.test(key) && [1,2].includes(value)) book[key] = value;
+          if (/^[ldg]\d{1,7}$/.test(key) && [1,2].includes(value)) book[key] = value;
         }
       } catch { /* A damaged badge list cannot invalidate a legal replay. */ }
     }
@@ -313,12 +314,19 @@
     $('match-settings').hidden = !matches;
     $('study-settings').hidden = matches;
     $('lesson-grid').hidden = daily;
+    $('variants').hidden = !daily;
+    if(daily){
+      for(const [i,button] of [...$('variants').children].entries()){
+        button.textContent=(i===0?t('classicDaily'):t('goal',{n:i+1}))+' '+(symbols[book[mark({mode:'daily',day:day(),variant:i})]]||'');
+        button.setAttribute('aria-pressed',String(variant===i));
+      }
+    }
     $('difficulty').disabled = E.local({mode});
     $('intro').textContent = t(matches ? E.local({mode}) ? 'localChoose' : 'setupIntro' : 'studyNote');
     $('mode-note').textContent = E.local({mode}) ? t(mode+'Note') :
       t($('difficulty').value+'Note') + (mode==='series' ? ' '+t('modeNote') : '');
     if (matches) return;
-    const s = E.createSession({ mode:daily?'daily':'lesson',lesson,day:day() });
+    const s = E.createSession({ mode:daily?'daily':'lesson',lesson,variant,day:day() });
     $('lesson-info').textContent = (daily ? dateLabel(s.day)+' '+(symbols[book[mark(s)]] || '') : t('lesson'+lesson))+' · '+t('goal',{n:E.limit(s)});
     Array.from($('lesson-grid').children).forEach((button,i)=>{
       button.textContent = (i+1)+' '+(symbols[book['l'+i]] || '');
@@ -327,6 +335,7 @@
       button.setAttribute('aria-label',(i+1)+' '+button.title);
     });
   }
+  [...$('variants').children].forEach((button,i)=>button.onclick=()=>{variant=i;settings();});
   for (let i=0;i<E.lessonCount;i++) {
     const button = document.createElement('button');
     button.onclick = () => {lesson=i; settings();};
@@ -338,6 +347,7 @@
     cancelAI();
     tab = E.study(session) ? session.mode==='daily'?'daily':'lessons' : 'matches';
     lesson = session.lesson ?? 0;
+    variant = session.mode==='daily' ? session.variant??0 : 1;
     $('mode').value = E.study(session) ? 'series' : session.mode;
     $('difficulty').value = session.difficulty;
     render(); settings(); $('setup-dialog').showModal();
@@ -348,7 +358,7 @@
   $('start').onclick = () => {
     const mode = tab==='matches' ? $('mode').value : tab==='daily' ? 'daily' : 'lesson';
     flipped = false; usedHelp = false;
-    change(E.createSession({ mode, lesson, day:day(), difficulty:$('difficulty').value, seed:newSeed() }));
+    change(E.createSession({ mode, lesson, variant, day:day(), difficulty:$('difficulty').value, seed:newSeed() }));
     $('setup-dialog').close();
   };
   for (const id of ['continue','setup-close']) $(id).onclick = () => $('setup-dialog').close();

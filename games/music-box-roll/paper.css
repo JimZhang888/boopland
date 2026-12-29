@@ -218,6 +218,9 @@ body[data-mode=design] #toolsRow {gap:3px}
 .pair .mini {width:100%}
 .manage {justify-content:flex-end;margin-top:8px}
 .manage button {font-size:14px}
+.customRules {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;text-align:left;margin-top:10px}
+.customRules label {min-width:0;font-size:14px}
+.customRules select {display:block;margin-top:3px}
 @media(max-width:920px),(max-height:600px) {
   #atelier {height:calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:'info' 'board' 'key' 'kit';gap:6px;max-width:600px}
   #atelier button {font-size:14px}

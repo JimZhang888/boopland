@@ -134,7 +134,19 @@
       const gap=(this.walk-this.tailS-64)/max(1,this.count-1);
       for(let i=0;i<this.count;i++)this.chicks[i]=this.sample(64+i*gap);
     }
+    // One burst per actual dive. A feint does not replenish it.
+    dash(){
+      if(this.hunting||this.phase==='ready'||!this.control||this.spent)return false;
+      this.spent=true;
+      this.burst=.52;
+      return true;
+    }
+    get pace(){
+      return SPEED*(this.burst>.32?1.92:this.burst>0?.48:1);
+    }
     plan(){
+      this.spent=false;
+      this.burst=0;
       const [,warning,fakes,side]=this.tune;
       const f=fakes[this.shots%3];
       this.fake=f==='1'||(f==='?'&&this.rand()<.62);
@@ -291,7 +303,8 @@
         return;
       }
       if(!this.hunting){
-        this.move(this.target,SPEED*dt);
+        this.move(this.target,this.pace*dt);
+        this.burst=max(0,this.burst-dt);
         // Keep the locked chick planted. The front of the line still
         // walks every bend while the hen rushes across to intercept.
         this.follow(min(dt,dist(this.hen,prev)/196));

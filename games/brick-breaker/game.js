@@ -35,7 +35,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
   try { saved = E.restore(storage.getItem(storeKey)); } catch { storageOK = false; }
   let state = saved || E.create({ seed: (Date.now() ^ 718391) >>> 0, level: 1 + (window.BooplandFeed?.pick(E.LEVELS) ?? 0) });
   let screen = 'intro', priorScreen = null, restoreFocus = null, toastKey = null, toastValues = {}, toastTimer;
-  let keys = new Set(), holds = new Map(), dragging = false, previousFrame = null, particles = [], trails = new Map();
+  let keys = new Set(), holds = new Map(), dragging = false, previousFrame = null, particles = [], beams = [], trails = new Map();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const color = ['#b6c879', '#81b9cd', '#efa571', '#cca1ba', '#e8c074', '#80bb9e', '#a6afd2'];
   const fmtTime = n => `${Math.floor(n / 60).toString().padStart(2, '0')}:${Math.floor(n % 60).toString().padStart(2, '0')}`;
@@ -55,7 +55,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
   function focusGame() { canvas.focus({ preventScroll: true }); }
   function show(mode, focus = true) {
     if (focus) restoreFocus = document.activeElement;
-    screen = mode; keys.clear(); holds.clear(); dragging = false;
+    screen = mode; beams = []; keys.clear(); holds.clear(); dragging = false;
     $('overlay').hidden = !mode;
     $('board').tabIndex = mode ? -1 : 0;
     renderUI();
@@ -339,10 +339,26 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
     ctx.fillStyle = '#c1b79a'; ctx.fillRect(9,0,8,h);
     ctx.strokeStyle = '#6f634e'; ctx.strokeRect(9,0,8,h);
     ctx.fillStyle = '#fff2cc'; ctx.fillRect(3,2,w-25,1.35);
+    if (E.canCharge(state)) {
+      const side = w*(1-E.EDGE)/2;
+      for (const d of [-1,1]) {
+        ctx.save();ctx.translate(d===1?w:0,h/2);ctx.scale(d,1);
+        ctx.fillStyle='#ce553e';ctx.fillRect(-side,-h/2,side,h);
+        ctx.strokeStyle='#fff4d2';ctx.lineWidth=2.4;ctx.beginPath();
+        ctx.moveTo(-16,-4);ctx.lineTo(-10,0);ctx.lineTo(-16,4);ctx.stroke();
+        ctx.restore();
+      }
+    }
     ctx.restore();
   }
   function draw() {
     const w = state.width, h = state.height;
+    const banner = $('toast');
+    if (!banner.hidden) {
+      // A power-up message must never cover a ball crossing mid-court.
+      const crosses = state.status === 'playing' && state.balls.some(b => Math.abs(b.y / h - .48) < .16);
+      banner.style.opacity = crosses ? '.12' : '';
+    }
     paintPage(w, h);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(page, 0, 0);
@@ -354,11 +370,19 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
       ctx.fillText(p.type === 'wide' ? '↔' : p.type === 'multi' ? '••' : '◷', p.x, p.y);
     }
     pencil(state.paddle);
+    for (const v of beams) {
+      ctx.save();ctx.globalAlpha=v.life;ctx.strokeStyle='#d25938';ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(v.from,v.y);ctx.lineTo(v.x,v.y);ctx.stroke();ctx.restore();
+    }
     for (const b of state.balls) {
       const path = trails.get(b.id) || [];
       if (!screen && state.status === 'playing' && !reducedMotion) { path.push({x:b.x,y:b.y}); if (path.length > 7) path.shift(); trails.set(b.id,path); }
       if (!reducedMotion && path.length) {
         ctx.strokeStyle = '#427464b5'; ctx.lineWidth = 2.6; ctx.setLineDash([3,6]); ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); path.forEach(v => ctx.lineTo(v.x, v.y)); ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (b.shot) {
+        ctx.save();ctx.translate(b.x,b.y);ctx.scale(b.shot,1);ctx.strokeStyle='#ba452d';ctx.lineWidth=3;
+        ctx.beginPath();ctx.moveTo(10,-6);ctx.lineTo(17,0);ctx.lineTo(10,6);ctx.stroke();ctx.restore();
       }
       const jade = ctx.createRadialGradient(b.x-2,b.y-3,1,b.x,b.y,state.radius);
       jade.addColorStop(0,'#8bbbab'); jade.addColorStop(.6,'#397766'); jade.addColorStop(1,'#225045');
@@ -379,6 +403,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
   }
   function processEvents() {
     for (const event of state.events) {
+      if (event.type === 'beam') beams.push({...event,life:1});
       if (event.type === 'hit' && !reducedMotion) {
         const brick = state.bricks.find(b => Math.abs(b.y + b.h/2 - event.y) <= b.h/2 + state.radius &&
           Math.abs(b.x + b.w/2 - event.x) <= b.w/2 + state.radius);
@@ -408,6 +433,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("brickAxis", {
       const direction = holds.size ? [...holds.values()].at(-1) : (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
       if (direction) E.setPaddle(state, state.paddle.x + direction * 670 * dt);
       E.tick(state, now, GamePace.rate); processEvents();
+      beams = beams.filter(v=>(v.life-=dt*3.5)>0);
       particles.forEach(v => { v.x += v.vx * dt; v.y += v.vy * dt; v.life -= dt * 2.8; }); particles = particles.filter(v => v.life > 0);
       if (!screen) renderUI();
       draw();

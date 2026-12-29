@@ -20,7 +20,21 @@ const Crane = (() => {
     [[8,3],[4,15,7],[5,16,1,3],[1,0,17,7,4,2]]
   ];
   const limits = [5,6,7,8];
-  function make(machine = 0, order = -1, rack = 0) {
+  const pairBudget=8;
+  function pairTray(rack) {
+    const ids=layouts[0][rack].slice();
+    for(let i=ids.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [ids[i],ids[j]]=[ids[j],ids[i]];
+    }
+    return ids;
+  }
+  // Either member may lead. Only after it enters the chute is its
+  // partner required. Putting a blocker back on the pile is always legal.
+  const partner=(pairs,id)=>pairs[pairs.indexOf(id)^1];
+  const waiting=s=>s.pairs&&s.won.length%2?partner(s.pairs,s.won.at(-1)):null;
+  const eligible=(s,id)=>waiting(s)==null||waiting(s)===id;
+  function make(machine = 0, order = -1, rack = 0, pairs=null) {
     if(order >= 0) rack = order;
     const ids = layouts[machine][rack], belt = machine === 1;
     const toys = ids.map((id,i) => {
@@ -29,7 +43,8 @@ const Crane = (() => {
       return {id,r,b:b+(id>=9?5:0),mass:m+(id>=9?.12:0),x,
         y:floor-r-(high?84:0),vx:0,vy:0,a:0};
     });
-    const s = {machine,order,rack,toys,won:[],step:0,moves:0,time:0,phase:'aim',t:0,
+    if(machine!==0||order!==-1||!Array.isArray(pairs)||pairs.length!==ids.length||!ids.every(n=>pairs.includes(n)))pairs=null;
+    const s = {machine,order,rack,pairs,toys,won:[],step:0,moves:0,time:0,phase:'aim',t:0,
       x:toys[ids.length-2].x,goal:0,v:0,sway:0,sv:0,y:home,shut:0,grip:0,
       hold:null,fall:null,off:0,error:0,tip:'aim',result:'',belt:0};
     for(let i=0;i<140;i++) settle(s,0);
@@ -169,7 +184,11 @@ const Crane = (() => {
   function finish(s) {
     phase(s,'aim');
     const task=orders[s.machine][s.order];
-    if(task) {
+    if(s.pairs){
+      if(s.tip==='wrong')s.result='lost';
+      else if(!s.toys.length)s.result='clear';
+      else if(s.moves>=pairBudget)s.result='lost';
+    }else if(task) {
       if(s.step===task.length) s.result='win';
       else if(s.moves>=limits[s.order] || task.slice(s.step).some(id=>!s.toys.some(p=>p.id===id))) s.result='lost';
     } else if(!s.toys.length) s.result='clear';
@@ -216,8 +235,8 @@ const Crane = (() => {
           if(p.y>floor-128) p.x+=(bin-p.x)*.17;
           if(p.y>=floor+4) {
             const task=orders[s.machine][s.order];
+            s.tip=eligible(s,p.id)?'caught':'wrong';
             s.won.push(p.id);
-            s.tip='caught';
             if(task && task[s.step]===p.id) s.step++;
             else if(task) s.tip=task.includes(p.id)?'wrong':'other';
             s.fall=null;
@@ -245,5 +264,5 @@ const Crane = (() => {
         break;
     }
   }
-  return {dt,home,reach,floor,bin,lip,layouts,orders,limits,make,move,action,tick,head,pivot,first,dropX,wind,clamp};
+  return {dt,home,reach,floor,bin,lip,layouts,orders,limits,pairTray,pairBudget,waiting,partner,eligible,make,move,action,tick,head,pivot,first,dropX,wind,clamp};
 })();

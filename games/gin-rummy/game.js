@@ -25,6 +25,12 @@
   const cup = prefs.event?.cup === true && E.Match.restore(prefs.event);
   if (prefs.event && !cup) storageIssue = 'damaged';
   const games = [classic || new E.Match(), cup || null];
+  const past=[];
+  if(Array.isArray(prefs.past))for(const record of prefs.past.slice(0,3)){
+    const old=E.Match.restore(record);
+    if(old?.state.result)past.push(E.archive(old));
+  }
+  let drillIndex=0,drillChoice=null,drillLayout=0,decisions=[];
   const modes = [prefs.classicOrder,prefs.eventOrder].map(x => ({
     mode:bounded(x?.mode,3), cards:Array.isArray(x?.cards) ? [...new Set(x.cards.filter(c => Number.isInteger(c) && c >= 0 && c < 52))] : []
   }));
@@ -40,7 +46,7 @@
   const levelName = i => t(['easy','regular','expert'][i]);
   const sorted = () => modes[slot];
   function save() {
-    const club = {event:games[1]?.record,active:slot,level:difficulty,classicOrder:modes[0],eventOrder:modes[1],stats,solved};
+    const club = {event:games[1]?.record,active:slot,level:difficulty,classicOrder:modes[0],eventOrder:modes[1],stats,solved,past};
     try { (window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage).setItem(saveKey, JSON.stringify({...games[0].record,club})); if (storageIssue === 'unsaved') storageIssue = ''; }
     catch { storageIssue = 'unsaved'; }
   }
@@ -274,6 +280,8 @@
     stopTimer();
     slot = index;
     if (fresh || !games[index]) {
+      const previous=E.archive(games[index]);
+      if(previous){past.unshift(previous);past.splice(3);}
       games[index] = new E.Match(undefined,index===1);
       modes[index]={mode:0,cards:[]};
     }
@@ -423,20 +431,32 @@
   }
   function archive(content) {
     $('dialog-title').textContent=t('review');
-    if (!state.history.length) para(content,t('afterHand'));
+    if (!state.history.length&&!past.length) para(content,t('afterHand'));
     for (const item of [...state.history].reverse()) {
       const el=button(t('round',{n:item.round})+'   ·   '+(item.winner===null?t('noWinner'):who(item.winner)+' +'+item.points)+'   ·   '+item.scores.join(' – ')+'  ›',()=>startReview(item.round));
       el.classList.add('archive');
       content.append(el);
     }
+    for(const [i,record] of past.entries()){
+      const prior=E.Match.restore(record).state;
+      const folder=node('details');
+      folder.append(node('summary','',t('pastMatch')+' '+(i+1)+' · '+t(record.cup?'cup':'classic')+' · '+prior.scores.join(' – ')));
+      for(const h of [...prior.history].reverse()){
+        const b=button(t('round',{n:h.round})+' · '+(h.winner===null?t('noWinner'):who(h.winner)+' +'+h.points)+'  ›',
+          ()=>startReview(h.round,record));
+        b.classList.add('archive');folder.append(b);
+      }
+      content.append(folder);
+    }
     addDialogAction('club',()=>openDialog('club'));
     if (ended()) addDialogAction('viewResult',()=>openDialog('result'),true);
   }
-  function startReview(round) {
+  function startReview(round,record=match.record) {
     reviewRound=round;
-    replay=E.review(match.record,round);
+    replay=E.review(record,round);
     if (!replay) return;
     step=replay.frames.length;
+    decisions=E.decisions(replay);
     openDialog('replay');
   }
   // Only completed hands reach this view. Track the ten-card position
@@ -568,10 +588,57 @@
       }
     }
     update(step);
+    if(decisions.length)addDialogAction('tryDiscard',()=>startDrill(0),true);
     addDialogAction('roundHistory',()=>openDialog('archive'));
     if (ended()) addDialogAction('viewResult',()=>openDialog('result'),true);
   }
 
+  function startDrill(i){
+    drillIndex=i;drillChoice=null;drillLayout=0;
+    openDialog('drill');
+  }
+  function drillDialog(content){
+    const frame=decisions[drillIndex].i,f=replay.frames[frame];
+    $('dialog-title').textContent=t('tryDiscard')+' · '+(drillIndex+1)+' / '+decisions.length;
+    para(content,t('drillInfo'));
+    const deck=node('div','quiz-hand');
+    for(const c of [...f.before].sort(E.bySuit)) {
+      const b=button('',()=>{drillChoice=c;drillLayout=0;openDialog('drill');});
+      b.className='card'+([1,2].includes(E.suit(c))?' red':'')+(drillChoice===c?' selected':'');
+      b.disabled=c===f.forbidden;b.dataset.practice=c;
+      b.setAttribute('aria-label',cardName(c));b.append(face(c));deck.append(b);
+    }
+    content.append(deck);
+    if(f.forbidden!=null)para(content,shortCard(f.forbidden)+' · '+t('lockedLabel'));
+    if(drillChoice!==null){
+      const options=E.options(f.before,f.forbidden,f.out,f.known);
+      const before=options.find(o=>o.card===f.action.card);
+      const current=options.find(o=>o.card===drillChoice);
+      const stat=o=>shortCard(o.card)+' · '+t('deadwoodPoints',{n:o.analysis.points});
+      para(content,t('compare')+' · '+stat(before)+' → '+stat(current),'flag');
+      for(const row of [before,current]) {
+        para(content,shortCard(row.card)+' · '+t('waits')+' '+codes(row.waits)+' / '+t('risk')+' '+codes(row.risk));
+        if(before===current)break;
+      }
+      const hand=f.before.filter(c=>c!==current.card);
+      const layouts=E.declarations(hand);
+      if(layouts.length){
+        if(layouts.length>1){
+          const select=node('select');
+          select.setAttribute('aria-label',t('knock'));
+          layouts.forEach((layout,i)=>select.append(new Option(layout.melds.map(codes).join(' / '),i,false,i===drillLayout)));
+          select.onchange=()=>{drillLayout=+select.value;openDialog('drill');};
+          content.append(select);
+        }
+        const score=E.settle(hand,f.hands[1],drillLayout);
+        para(content,t('ifKnock')+' · '+t('winnerPoints',{who:who(score.winner),n:score.points}),'flag');
+        content.append(resultHand(0,score.knocker,true));
+      }else content.append(resultHand(0,current.analysis,false));
+    }
+    addDialogAction('review',()=>{step=frame+1;openDialog('replay');});
+    if(drillIndex>0)addDialogAction('previous',()=>startDrill(drillIndex-1));
+    if(drillIndex+1<decisions.length)addDialogAction('next',()=>startDrill(drillIndex+1),true);
+  }
   function startStudy(i) {
     lesson=i; answer=null; openDialog('lesson');
   }
@@ -731,6 +798,7 @@
     else if (dialogMode==='club') menu(content);
     else if (dialogMode==='archive') archive(content);
     else if (dialogMode==='replay') reviewDialog(content);
+    else if (dialogMode==='drill') drillDialog(content);
     else if (dialogMode==='declare') declareDialog(content);
     else if (dialogMode==='school') school(content);
     else if (dialogMode==='lesson') lessonDialog(content);

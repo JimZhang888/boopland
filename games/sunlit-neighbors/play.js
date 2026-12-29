@@ -3,6 +3,7 @@
   const {P,C,G,R,E,at,T,svg,many,shine,tick}=Ink;
   const {defs,sun,parasol,cart,flower,quilt,pup,books,roof,floor,roofs}=StreetArt;
   const {satisfied,possible,steps,shadow,futures}=StreetRules;
+  const allowed=(l,from,to)=>!l.adjacent||Math.abs(from-to)===1;
   const residents=n=>n===3?[cart,flower,quilt,pup]:[cart,flower,books,quilt,pup];
   let time=0,peek=0,reader=-1,src=-1,hover=-1,focus=-1,drag=null,note='',plans,last=-1;
   const names=new Map([[cart,'ice'],[flower,'sunflower'],[books,'cat'],[quilt,'laundry'],[pup,'dog']]);
@@ -29,7 +30,7 @@
   }
   function destination(a){
     if(a.locked||peek!==a.state.day||src<0||!canMove(a.state))return -1;
-    return hover!==src&&hover>=0&&a.state.h[hover]<a.level.max?hover:-1;
+    return hover!==src&&hover>=0&&allowed(a.level,src,hover)&&a.state.h[hover]<a.level.max?hover:-1;
   }
   function heights(a){
     const to=destination(a);
@@ -90,7 +91,7 @@
     let towers='',people='',wishes='',shadows='',hits='',signs='';
     for(let j=0;j<n;j++){
       const height=h[j],x=lot(j),k=scale,grab=src===j,marked=!preview&&(mark?.from===j||mark?.to===j);
-      const legal=edit&&src!==-1&&!grab&&s.h[j]<l.max;
+      const legal=edit&&src!==-1&&!grab&&allowed(l,src,j)&&s.h[j]<l.max;
       const atBase=G(at(x,base),E(0,5,46*k,8,'#6b4e272c')+P(`M${-42*k} 0h${84*k}`,'none','#987a4b',4));
       const length=gap*(long?2:1)*height*(time?1:-1);
       const dx=Math.min(753,Math.max(17,x+length));
@@ -180,15 +181,17 @@
     else if(peek<s.day)a.note('review','ok',{n:peek+1});
     else if(drag?.outside)a.note('cancel');
     else if(preview)a.note('preview',all?'ok':'',{from:src+1,to:to+1,count:group,total:n+1});
+    else if(hover>=0&&hover!==src&&src!==-1&&!allowed(l,src,hover))a.note('nearby','bad');
     else if(hover>=0&&hover!==src&&src!==-1&&s.h[hover]>=l.max)a.note('full','bad',{n:l.max});
     else if(future)a.note('looking','',{n:peek+1});
     else if(note)a.note(note,'bad',{n:l.max});
     else if(mark?.back)a.note(mark.days?'dead':'again','bad',{n:s.day+1-mark.days});
     else if(mark)a.note('follow');
     else if(ready(s,l))a.note('good','ok');
-    else if(src>=0)a.note('drop','',{n:l.max});
+    else if(src>=0)a.note(l.adjacent?'nearby':'drop','',{n:l.max});
     else if(!canMove(s))a.note('one','bad');
     else if(s.day)a.note('later');
+    else if(l.adjacent)a.note('nearby');
     else if(a.i===0&&match(s,l.start))a.note('teach');
     else if(a.i===1)a.note('teach2');
     else if(day.sun.includes(1))a.note('doubled');
@@ -219,6 +222,7 @@
     const s=a.state;last=hover=-1;
     if(src===j||j<0){src=-1;note='';a.draw();return}
     if(src<0||!canMove(s))return;
+    if(!allowed(a.level,src,j)){note='nearby';a.fx(160,.14);a.draw();return}
     if(s.h[j]>=a.level.max){note='full';a.fx(160,.14);a.draw();return}
     const from=src,h=transfer(s.h,from,j);src=-1;note='';last=j;
     a.fx(320,.19,.07,'triangle',83);a.commit({...s,h});
@@ -321,8 +325,9 @@
   function hint(a){
     const s=a.state;peek=s.day;reader=src=hover=focus=-1;note='';
     if(ready(s,a.level)&&plans[s.day].some(v=>match(s,v)))return null;
-    const options=state=>plans[state.day].filter(v=>!state.day||steps(v,state.base)===1);
-    const pool=options(s).sort((x,y)=>steps(x,s.h)-steps(y,s.h));
+    const distance=(a1,b1)=>StreetRules.distance(a.level,a1,b1);
+    const options=state=>plans[state.day].filter(v=>!state.day||distance(v,state.base)===1);
+    const pool=options(s).sort((x,y)=>distance(x,s.h)-distance(y,s.h));
     if(!pool.length||!canMove(s)){
       // Walk back to the latest morning from which a complete schedule exists.
       // This also handles an unwinnable day 3 that was caused on day 1.
@@ -333,7 +338,7 @@
       }
       return null;
     }
-    return {from:pool[0].findIndex((v,i)=>v<s.h[i]),to:pool[0].findIndex((v,i)=>v>s.h[i])};
+    return StreetRules.nextLift(a.level,s.h,pool[0]);
   }
   function start(a){
     if(drag)return;
@@ -371,16 +376,17 @@
   }
   Journal.open({
     dragging:()=>!!drag,review:true,reviewing:a=>reader>=0||peek<a.state.day,
+    supplement:{id:'adjacent',levels:adjacentLevels},
     levels:streetLevels,bind,draw,key,help,animate,start,hint,
     initial:l=>({day:0,h:l.start.slice(),base:l.start.slice()}),
     valid(l,s){
       if(!s||!Number.isInteger(s.day)||!l.days[s.day])return false;
       if(![s.h,s.base].every(h=>Array.isArray(h)&&h.length===l.start.length&&h.every(n=>Number.isInteger(n)&&n>=0&&n<=l.max)&&StreetRules.total(h)===StreetRules.total(l.start)))return false;
-      return s.day?possible(s.base,l.days[s.day-1])&&steps(s.base,s.h)<=1:steps(s.base,l.start)===0;
+      return s.day?possible(s.base,l.days[s.day-1])&&StreetRules.distance(l,s.base,s.h)<=1:steps(s.base,l.start)===0;
     },
     cost(l,from,to){
       if(from.day===to.day)
-        return canMove(from)&&steps(from.base,to.base)===0&&steps(from.h,to.h)===1?1:null;
+        return canMove(from)&&steps(from.base,to.base)===0&&StreetRules.distance(l,from.h,to.h)===1?1:null;
       return to.day===from.day+1&&ready(from,l)&&match(to,from.h)&&canMove(to)?0:null;
     },
     solved:(l,s)=>s.day===l.days.length-1&&ready(s,l),

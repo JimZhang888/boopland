@@ -24,27 +24,67 @@
       player:+s[0],piece:s.slice(1,3),orientation:+s[3],x:parseInt(s[4],16),y:parseInt(s[5],16)
     }))
   }));
+  // These positions retain both players. Their targets are final margins
+  // against an exact reply, not additional green squares.
+  const duels = [
+    [1, 5, "0L5231 1N5498 0Z4014 1F56ab 0Y5245 1Y5196 0L4100 1I21c9 0F5029 1V3184 0N5006 1V50a1 0P510c 1T4070 0I305a 1I10d2 0I100a 1Z4253 0V304c 1L5315 0T4387 1Z5312"],
+    [2, 4, "0L5644 1I4198 0L4517 1F5785 0T5162 1V327c 0N5521 1T5058 0Y5003 1Z5039 0V3009 1U52b7 0I4091 1O402c 0I1010 1N50c9 0O4060 1L460b 0T41c2 1I3055 0Z50a4 1P53ac"],
+    [1, 3, "0W5124 1N5188 0Y5753 1Z5285 0N5312 1I1076 0I3104 1T5346 0V5100 1P5429 0I2137 1V51b2 0L4549 1L47ba 0F5091 1V314c 0I1017 1T400c 0Z4308 1F558b 0T4070 1L54c4"],
+    [3, 7, "0W5332 1N5589 0L4363 1I4175 0Z5105 1T53b6 0P5620 1L4349 0T4302 1I213b 0T5227 1L561a 0V3060 1W516b 0Z4092 1F55ab 0N52c0 1Z4294 0I2058 1I10c3"],
+    [2, 1, "0L5441 1F5089 0L4260 1L515c 0F5314 1N57ac 0I5183 1Z50b8 0T4207 1I3149 0Z4168 1Y5245 0P5001 1Z41a5 0V3220 1V3093 0I207b 1I10c4 0V5190 1I21d6 0I10c1 1V501a"],
+    [0, 8, "0Z5234 1Y5799 0I2057 1N54ca 0T5203 1V3377 0L5073 1F5148 0F5181 1W5216 0P5150 1L5595 0Y5101 1P563a 0I10b4 1T407b 0I30a0 1I3009 0U5297 1I106c 0V33c2 1V5133 0L42c5 1I2183 0Z4079 1L4454"],
+    [3, 9, "0U5224 1V3289 0F5301 1F5058 0V3242 1L51a7 0L5264 1W532a 0L4130 1I2138 0Z5382 1T400a 0Z40b2 1P5306 0Y5790 1I10b9 0I1004 1U51ca 0T42a5 1Z416b"],
+    [1, 8, "0V5144 1F5797 0V3222 1I31b4 0L4720 1V32aa 0W5015 1P5291 0T4108 1V508a 0P5048 1L4474 0I1052 1I10c3 0U515b 1T4246 0T510b 1W52b0 0I2001 1Y5428 0Y5070 1I21cc 0N5677 1I51d7"],
+    [2, 2, "0Y5642 1I3197 0T5361 1F5469 0F5164 1T4194 0P5636 1N5681 0I1059 1V30b7 0L4510 1U508c 0Z5104 1L42c5 0L5407 1V504a 0I2102 1Y52c9 0I3070 1I103d 0T42a0 1Z420c"],
+    [1, 7, "0P5333 1Y5788 0V3115 1F55a9 0Z5261 1T439b 0W5102 1L5349 0L4391 1T51a5 0U5027 1I31db 0I2100 1Z4383 0I10c3 1N50c1 0T5319 1V31a0 0F513b 1I10b3 0Z4340 1L462b 0O40a4 1I2029"],
+    [0, 5, "0F5234 1I5079 0N5215 1Z51aa 0Y5050 1Y56c5 0T5163 1T5094 0T4291 1L5658 0W52b0 1X5065 0I5120 1I21dc 0I21c3 1P552c 0Z4009 1T427c 0I1072 1O400b 0U5339 1I10d9 0I31b5 1V3137 0L415c 1Z4124 0P517a 1N5030"],
+    [3, 5, "0T4033 1O4089 0L5414 1V3168 0Y5454 1V535b 0I3038 1L47ab 0W5301 1P573a 0I4030 1I201c 0N5372 1T53a6 0T5109 1Y52a2 0X50b0 1T4274 0I103c 1L5770 0V3100 1I103d"],
+    [0, 8, "0P5724 1I3198 0Y5454 1F5395 0U5106 1P556b 0N5328 1L513a 0T5351 1V30ab 0V3078 1N521a 0I3020 1V53b8 0O4001 1T5092 0I2180 1I2183 0L4085 1I10c3 0T40a8 1T41c4"],
+    [0, 4, "0Z5224 1P5178 0P5747 1L42a7 0L4119 1F50ba 0T5274 1V30ac 0F5771 1W515a 0I1065 1Z41c4 0V3204 1Y531c 0Z43a0 1I107c 0W53a3 1I21d7 0T402b 1L5008 0L5530 1Z5316 0I3002 1N5643"],
+    [3, 7, "0F5032 1P5297 0L4362 1Z516a 0I3124 1L4248 0Z4293 1Y50ba 0T4011 1N5625 0W50b5 1F532a 0V3103 1V3066 0X50b0 1I307d 0I4070 1I204d 0I2075 1I1055"],
+    [2, 1, "0L5434 1L5179 0Z5105 1L44b6 0F5148 1Y556b 0W533b 1V31b4 0I4118 1T5385 0P5441 1I4171 0Y5100 1I1060 0V3003 1I31d9 0I102c 1N52c0 0I210c 1I5190"],
+  ].map(([map,target,tokens]) => ({
+    map,target,duel:true,history:tokens.split(' ').map(s => ({
+      player:+s[0],piece:s.slice(1,3),orientation:+s[3],x:parseInt(s[4],16),y:parseInt(s[5],16)
+    }))
+  }));
+  const courses = [...lessons,...duels];
+  function reply(game) {
+    if(game.status!=='playing'||game.turn!==1)return null;
+    return E.solve(game,600)?.line[0]||null;
+  }
   function start(index, moves = []) {
-    const {map,history} = lessons[index];
+    const {map,history,duel} = courses[index];
     const game = E.replay(history,{map});
     let session = {...S.create({rounds:1,map}),game};
     if (!Array.isArray(moves) || moves.length>21) throw Error('moves');
     for (const m of moves) {
-      if (m.player !== 0) throw Error('turn');
+      if (m.player !== session.game.turn || (m.player !== 0 && !duel)) throw Error('turn');
+      if(m.player===1){
+        const exact=reply(session.game);
+        if(!exact || ['piece','x','y','orientation'].some(k=>m[k]!==exact[k]))throw Error('reply');
+      }
       session = S.play(session,m);
     }
     return session;
   }
-  const progress = (index,game) => game.history.slice(lessons[index].history.length);
-  const gain = (index,game) => progress(index,game).reduce((n,m)=>n+E.BY_ID[m.piece].size,0);
-  function empty() { return {current:null, lines:lessons.map(()=>[]), best:lessons.map(()=>[])}; }
+  const progress = (index,game) => game.history.slice(courses[index].history.length);
+  function measure(index,line) {
+    const {duel,history}=courses[index];
+    return (duel?[...history,...line]:line).reduce((n,m)=>n+(m.player===0?1:-1)*E.BY_ID[m.piece].size,0);
+  }
+  const gain = (index,game) => measure(index,progress(index,game));
+  function empty() { return {current:null, activeDuel:false, lines:courses.map(()=>[]), best:courses.map(()=>[])}; }
   function restore(text) {
     const book = empty();
     if (!text || text.length > 60000) return book;
     try {
       const data = JSON.parse(text);
-      if (Number.isInteger(data.current) && lessons[data.current]) book.current = data.current;
-      lessons.forEach(({target},i) => {
+      if (Number.isInteger(data.current) && (lessons[data.current] || data.activeDuel===true && courses[data.current])) {
+        book.current=data.current;
+        book.activeDuel=!!courses[data.current].duel;
+      }
+      courses.forEach(({target},i) => {
         for (const field of ['lines','best']) {
           const moves = data[field]?.[i];
           if (!moves?.length) continue;
@@ -58,5 +98,5 @@
     } catch {}
     return book;
   }
-  return Object.freeze({lessons,start,progress,gain,restore,empty});
+  return Object.freeze({lessons,courses,reply,start,progress,measure,gain,restore,empty});
 });

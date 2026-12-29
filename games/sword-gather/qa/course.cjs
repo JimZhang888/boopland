@@ -147,11 +147,49 @@ function fit([n, l=0, shell=0, movers=0, chain=0, flip=0], i, attempt) {
   }
   return level;
 }
-const out = [];
-[...lesson,...bonus.map(k=>lesson[k])].forEach((spec,i)=>{
+function addRings(l,count){
+  const s=trace(l),f=forecast(s),rings=[];
+  // Place each hoop between a sword and the protected puppet. Keep clear
+  // of the entire patrol, all lamps, the start, and every final blade.
+  const used=new Set();
+  for(let j=0;j<l.posts.length&&rings.length<count;j++){
+    if(l.posts[j][2]===2)continue;
+    for(const hit of f.hits[j]){
+      const p=s.swords[hit.i],total=distance(p,s.hero);
+      if(used.has(hit.i)||hit.t*total<105)continue;
+      for(const frac of [.45,.6,.35,.7,.25]){
+        const ring=mix(p,s.hero,hit.t*frac).map(Math.round);
+        if(!inside(ring)||[...s.swords,s.hero,...rings,...l.lamps,l.route[0]].some(q=>distance(ring,q)<58))continue;
+        if(l.posts.some(q=>nearest(ring,patrol(q,0),patrol(q,2*step))<67))continue;
+        rings.push([...ring,j]);used.add(hit.i);break;
+      }
+      if(rings.at(-1)?.[2]===j)break;
+    }
+  }
+  if(rings.length!==count)return;
+  l.rings=rings;
+  if(forecast(trace(l)).reason)return;
+  for(let k=0;k<20;k++){
+    const route=l.route.map((p,i)=>i?p.map(v=>v+range(-5,5)):p);
+    if(forecast(trace(l,route)).reason)return;
+  }
+  return l;
+}
+const out = [],gated=process.argv.includes('--rings');
+const ringLessons=[
+  [1],[2],[2],[3],[2,1],[3,0,0,0,2],[3,1],[3,1,0,0,2],
+  [2],[3],[3,1],[3,0,0,1],[3,1,0,1],[4,1],[3,2],[4,1,0,0,2],
+  [3,0,1],[3,1,1],[4,1,1],[3,1,0,2],[4,1,0,1],[3,2,0,1,0,1],[3,1,1,1],[4,1,0,1,2]
+];
+if(gated)seed=9343177;
+const specs=gated?ringLessons:[...lesson,...bonus.map(k=>lesson[k])];
+specs.forEach((spec,i)=>{
   let course = spec.route && spec;
   let j = 0;
-  while (!course && j < 50000) course = fit(spec,i,j++);
+  while (!course && j < 50000){
+    course=fit(spec,i,j++);
+    if(course&&gated)course=addRings(course,i<8?1:2);
+  }
   if (!course) throw Error('No layout for '+i);
   const s = trace(course), f = forecast(s);
   if (f.reason) throw Error('Guide failed '+i);
@@ -159,4 +197,5 @@ const out = [];
   out.push(course);
   console.log(i+1, 'attempts',j, 'par',course.par, 'pierce', f.pierce);
 });
-fs.writeFileSync(path.join(__dirname,'../levels.js'), '// First 48 story boards, then 32 challenge boards. See qa/course.cjs.\nwindow.GatherLevels = [\n  '+out.map(s=>JSON.stringify(s)).join(',\n  ')+'\n];\n');
+if(gated)fs.writeFileSync(path.join(__dirname,'../rings.js'), '// Offline board design · qa/course.cjs --rings\nwindow.GatherRings = [\n  '+out.map(s=>JSON.stringify(s)).join(',\n  ')+'\n];\n');
+else fs.writeFileSync(path.join(__dirname,'../levels.js'), '// First 48 story boards, then 32 challenge boards. See qa/course.cjs.\nwindow.GatherLevels = [\n  '+out.map(s=>JSON.stringify(s)).join(',\n  ')+'\n];\n');

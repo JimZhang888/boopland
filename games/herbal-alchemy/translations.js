@@ -85,5 +85,134 @@ const mapWords={'zh-CN':['切换地图缩放；拖动地图查看四周','回到
   "it": ["Cambia lo zoom. Trascina la mappa per guardarti intorno.","Torna alla bottiglia"]};
 for(const lang of Object.keys(dict)){dict[lang].zoom=mapWords[lang][0];dict[lang].center=mapWords[lang][1];}dict.de.add='Zugeben';
 const allWords={'zh-CN':'搅拌至待走路径末端',en:'Stir to the end of the queued route',ja:'待機中の道筋の最後まで混ぜる',ko:'대기 경로 끝까지 젓기',fr:'Remuer jusqu’au bout du trajet en attente',de:'Bis zum Ende des geplanten Wegs rühren',es:'Remover hasta el final de la ruta pendiente','pt-BR':'Mexer até o fim da rota na fila', "vi": "Khuấy đến hết đường chờ", "tr": "Kalan yolun sonuna kadar karıştır", "id": "Aduk hingga antrean habis", "zh-TW": "攪拌至待走路徑末端", "ru": "Размешать до конца пути", "it": "Mescola fino alla fine della coda"};for(const lang of Object.keys(dict))dict[lang].routeAll=allWords[lang];
+const plans={
+ "zh-CN": {
+  "try": "试搅",
+  "trial": "试搅步数",
+  "adapt": "沿用前几步",
+  "stirHere": "搅到这里",
+  "useSteps": "按选中步骤调制",
+  "adapted": "已按所选步骤调制，还能继续改方。",
+  "fogAhead": "这段路线会毁掉药液，请缩短步数。"
+ },
+ "en": {
+  "try": "Plan",
+  "trial": "Preview stir steps",
+  "adapt": "Start from these steps",
+  "stirHere": "Stir to here",
+  "useSteps": "Apply steps",
+  "adapted": "Steps applied. Adjust the brew as you like.",
+  "fogAhead": "This route spoils the brew. Try fewer steps."
+ },
+ "ja": {
+  "try": "試す",
+  "trial": "混ぜる歩数を試す",
+  "adapt": "途中まで再現",
+  "stirHere": "ここまで混ぜる",
+  "useSteps": "選んだ手順で調合",
+  "adapted": "途中まで調合しました。続きを変えられます。",
+  "fogAhead": "薬が傷みます。歩数を減らしましょう。"
+ },
+ "ko": {
+  "try": "시험",
+  "trial": "저을 단계 미리 보기",
+  "adapt": "처음 몇 단계만 사용",
+  "stirHere": "여기까지 젓기",
+  "useSteps": "단계 적용",
+  "adapted": "선택한 단계까지 만들었어요. 계속 조정해 보세요.",
+  "fogAhead": "약이 상해요. 단계를 줄여 보세요."
+ },
+ "fr": {
+  "try": "Essai",
+  "trial": "Aperçu du mélange",
+  "adapt": "Reprendre les premières étapes",
+  "stirHere": "Remuer jusque-là",
+  "useSteps": "Appliquer",
+  "adapted": "Étapes appliquées. Ajustez la potion.",
+  "fogAhead": "La potion se gâterait. Réduisez les étapes."
+ },
+ "de": {
+  "try": "Test",
+  "trial": "Rührschritte testen",
+  "adapt": "Erste Schritte übernehmen",
+  "stirHere": "Bis hier rühren",
+  "useSteps": "Schritte ausführen",
+  "adapted": "Schritte ausgeführt. Passe den Trank weiter an.",
+  "fogAhead": "Der Trank verdirbt. Wähle weniger Schritte."
+ },
+ "es": {
+  "try": "Probar",
+  "trial": "Simular pasos de mezcla",
+  "adapt": "Usar los primeros pasos",
+  "stirHere": "Mezclar hasta aquí",
+  "useSteps": "Aplicar pasos",
+  "adapted": "Pasos aplicados. Sigue ajustando la poción.",
+  "fogAhead": "La poción se echará a perder. Reduce los pasos."
+ },
+ "pt-BR": {
+  "try": "Teste",
+  "trial": "Simular a mistura",
+  "adapt": "Usar os primeiros passos",
+  "stirHere": "Mexer até aqui",
+  "useSteps": "Aplicar passos",
+  "adapted": "Etapas aplicadas. Ajuste a poção.",
+  "fogAhead": "A poção vai estragar. Use menos passos."
+ },
+ "vi": {
+  "try": "Thử",
+  "trial": "Thử số bước khuấy",
+  "adapt": "Dùng các bước đầu",
+  "stirHere": "Khuấy đến đây",
+  "useSteps": "Áp dụng",
+  "adapted": "Đã thực hiện các bước. Bạn có thể sửa công thức.",
+  "fogAhead": "Thuốc sẽ hỏng. Hãy giảm số bước."
+ },
+ "tr": {
+  "try": "Dene",
+  "trial": "Karıştırma adımını dene",
+  "adapt": "İlk adımları kullan",
+  "stirHere": "Buraya kadar karıştır",
+  "useSteps": "Adımları uygula",
+  "adapted": "Adımlar uygulandı. İksiri değiştirebilirsin.",
+  "fogAhead": "İksir bozulur. Adımları azalt."
+ },
+ "id": {
+  "try": "Uji",
+  "trial": "Simulasikan adukan",
+  "adapt": "Gunakan langkah awal",
+  "stirHere": "Aduk sampai sini",
+  "useSteps": "Terapkan",
+  "adapted": "Langkah diterapkan. Ubah ramuan sesukamu.",
+  "fogAhead": "Ramuan akan rusak. Kurangi langkah."
+ },
+ "zh-TW": {
+  "try": "試攪",
+  "trial": "試攪步數",
+  "adapt": "沿用前幾步",
+  "stirHere": "攪到這裡",
+  "useSteps": "依所選步驟調製",
+  "adapted": "已依所選步驟調製，還能繼續改方。",
+  "fogAhead": "這段路線會毀掉藥液，請縮短步數。"
+ },
+ "ru": {
+  "try": "Тест",
+  "trial": "Пробное смешивание",
+  "adapt": "Взять первые шаги",
+  "stirHere": "Мешать досюда",
+  "useSteps": "Выполнить шаги",
+  "adapted": "Шаги выполнены. Теперь можно изменить зелье.",
+  "fogAhead": "Зелье испортится. Уменьшите число шагов."
+ },
+ "it": {
+  "try": "Prova",
+  "trial": "Simula la mescolata",
+  "adapt": "Usa i primi passaggi",
+  "stirHere": "Mescola fin qui",
+  "useSteps": "Applica",
+  "adapted": "Passaggi eseguiti. Puoi modificare la pozione.",
+  "fogAhead": "La pozione si rovinerà. Riduci i passaggi."
+ }
+};
+for(const [lang,words] of Object.entries(plans))Object.assign(dict[lang],words);
 if(typeof module==='object'&&module.exports)module.exports=dict;else {window.HerbalMessages=dict;BooplandI18n.register('herbal',dict);}
 })();

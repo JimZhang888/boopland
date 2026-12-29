@@ -99,5 +99,9 @@
   };
   const dictionary={};
   for(const [lang,texts] of Object.entries(entries))dictionary[lang]=Object.fromEntries(keys.map((k,i)=>[k,texts[i]]));
+  const shuffle='换个鸟群|Reshuffle flock|鳥を並べ替える|새 무리|Nouvelle volée|Neuer Schwarm|Nueva bandada|Novo bando|Đổi đàn chim|Yeni sürü|Kawanan baru|換個鳥群|Новая стая|Nuovo stormo'.split('|');
+  const undo='撤销|Undo|戻す|무르기|Annuler|Zurück|Deshacer|Desfazer|Hoàn tác|Geri al|Urung|撤銷|Отменить|Annulla'.split('|');
+  const practiceWin='新鸟群连飞达标！|New flock target reached!|新しい群れの目標達成！|새 무리 목표 달성!|Objectif de la volée atteint !|Ziel im neuen Schwarm erreicht!|¡Meta de la bandada alcanzada!|Meta do bando atingida!|Đạt mục tiêu của đàn mới!|Yeni sürünün hedefi tamam!|Target kawanan tercapai!|新鳥群連飛達標！|Цель новой стаи достигнута!|Obiettivo del nuovo stormo raggiunto!'.split('|');
+  BooplandI18n.languages.forEach(({code},i)=>Object.assign(dictionary[code],{shuffle:shuffle[i],undo:undo[i],practiceWin:practiceWin[i]}));
   BooplandI18n.register('bird-parade',dictionary)
 })();

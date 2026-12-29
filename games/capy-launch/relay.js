@@ -32,34 +32,35 @@
   }
   function state(level, moves = []) {
     let { fly, crew, gates, fixed } = level;
-    let count = 0;
+    let count = 0, locked = false;
     const history = [];
     for (const [key, spot] of moves) {
-      if (!crew.includes(key) || (fixed && !spot) || !gates[history.length]) return null;
+      if (!crew.includes(key) || (locked && spot) || (fixed && !spot) || !gates[history.length]) return null;
       const jump = inspect(fly, key, spot, gates[history.length]);
       if (jump.result !== 'ok') return null;
       history.push(jump);
       count += +jump.caught;
+      locked = !!(level.spring && spot);
       fly = key;
       crew = crew.replace(key, '');
     }
-    return { fly, crew, history, count, gate: gates[history.length] };
+    return { fly, crew, history, count, locked, gate: gates[history.length] };
   }
   // Only proved, playable prefixes reach this solver. One state for each
   // remaining multiset and current passenger, regardless of the path to it.
   function advice(level, s) {
     const memo = new Map();
-    function best(fly, crew) {
+    function best(fly, crew, locked) {
       if (!crew) return { score: 0 };
-      const id = fly + crew;
+      const id = fly + crew + (locked ? '!' : '');
       if (memo.has(id)) return memo.get(id);
       const gate = level.gates[level.gates.length - crew.length];
       let answer = null;
       for (const key of choices(crew)) {
-        for (const spot of level.fixed ? [1] : [1, 0]) {
+        for (const spot of level.fixed ? [1] : locked ? [0] : [1, 0]) {
           const jump = inspect(fly, key, spot, gate);
           if (jump.result !== 'ok') continue;
-          const rest = best(key, crew.replace(key, ''));
+          const rest = best(key, crew.replace(key, ''), level.spring && spot);
           if (!rest) continue;
           const score = rest.score + jump.caught;
           if (!answer || score > answer.score) answer = { key, spot, score };
@@ -68,7 +69,7 @@
       memo.set(id, answer);
       return answer;
     }
-    return best(s.fly, s.crew);
+    return best(s.fly, s.crew, s.locked);
   }
   // Gate tuples are [bar, optional underside of canopy, optional mandarin].
   const courses = [
@@ -112,25 +113,32 @@
   const levels = courses.map(([fly, crew, gates, fixed = false]) => ({ fly, crew, gates, fixed }));
   // Free relays are built forwards from one valid flight sequence. Keep its
   // seed in the save rather than trusting a stored board or solution.
-  function mix(seed) {
+  function mix(seed, spring=false) {
     let n=seed;
     const pick=arr=>{
       n=(Math.imul(n,1664525)+1013904223)>>>0;
       return arr[Math.floor(n/4294967296*arr.length)];
     };
     const length=pick([5,6,7]), fly=pick(order);
-    let from=fly, crew='';
+    let from=fly, crew='', locked=false;
     const gates=[];
     for(let i=0;i<length;i++){
       const options=[];
       for(const key of order){
         if(key===from||crew.split(key).length>2)continue;
-        for(const spot of [0,1]){
+        for(const spot of locked?[0]:[0,1]){
           const h=height(from,key,spot);
           if(h>=137&&h+tall[from]<453)options.push({key,spot,h});
         }
       }
-      const {key,h}=pick(options);
+      // If the board must rest and the heaviest remaining partner is
+      // light, build a lower bar around a valid inner jump.
+      if(!options.length)for(const key of order){
+        if(key!==from && crew.split(key).length<=2)
+          options.push({key,spot:0,h:height(from,key,0)});
+      }
+      const {key,h,spot}=pick(options);
+      locked=!!(spring && spot);
       const top=h+tall[from];
       let roof=top+pick([14,22,38,51]);
       if(roof>448||pick([0,1,2,3])===0)roof=0;
@@ -140,7 +148,7 @@
       crew+=key;
       from=key;
     }
-    return {fly,crew,gates,fixed:false};
+    return {fly,crew,gates,fixed:false,spring};
   }
   root.Relay = { mix, order, mass, tall, stations, angle, pivot, seatX, seatY, pad, padY, pole,
     choices, height, arc, inspect, state, advice, levels };

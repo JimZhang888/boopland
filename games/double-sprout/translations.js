@@ -1,6 +1,10 @@
 'use strict';
 BooplandI18n.register('doubleSprout', {
   'zh-CN': {
+    rotation:"轮作",
+    over4:"休耕一轮",
+    room4:"这块地要歇一轮。可种 {plots} 号地。",
+    rotateTip:"轮作时，刚播过的地要歇一轮。先种别处，再回来接着合成。",
     lesson:'按住 2 号地，看两头会长什么。松开就能播种。', release:'松开播种，滑到田外取消。', confirmKey:'回车播种，方向键换地。',
     previewGuide:'按住一列预看合成后的落点。滑到别列可以比较，移到田外松开就能取消。卡住时，金色回退键能回到最近还能种完的一步。',
     room1:'地上放不下。可种 {plots} 号地。', room2:'地下放不下。可种 {plots} 号地。', room3:'两头都满了。可种 {plots} 号地。',
@@ -29,6 +33,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'种完一块四季田|一粒两头都合成|一粒合成 5 次|一局收获 3 次|12 块四季田得三星|一对田都得三星|种完全部四季田|一天完成 3 块每日田'
   },
   en: {
+    rotation:"Rotation",
+    over4:"Resting one turn",
+    room4:"Let this plot rest. Try {plots}.",
+    rotateTip:"In Rotation, the last plot rests for one turn. Plant elsewhere before coming back to merge.",
     lesson:'Hold plot 2 to see both sprouts. Release to plant.', release:'Release to plant. Slide out to cancel.', confirmKey:'Enter to plant. Arrows to move.',
     previewGuide:'Hold a plot to preview both stacks after merging. Slide to compare plots or release outside to cancel. When stuck, the gold button takes you to the last move where finishing was possible.',
     room1:'Full above. Try {plots}.', room2:'Full below. Try {plots}.', room3:'Both full. Try {plots}.',
@@ -57,6 +65,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Finish a seasonal field|Merge on both ends at once|5 merges with one seed|3 harvests in one field|12 perfect seasonal fields|Perfect both twins|Finish all seasons|3 daily fields in a day'
   },
   ja: {
+    rotation:"輪作",
+    over4:"一回休み",
+    room4:"ここは一回休み。{plots} 番にまこう。",
+    rotateTip:"輪作では直前の畑は一回休み。別の畑にまいてから戻ろう。",
     lesson:'2 番を長押しして上下を確認。離すと植えられるよ。', release:'離すと植える。畑の外でキャンセル。', confirmKey:'矢印で移動、Enter で植える。',
     previewGuide:'長押しで合体後の配置を確認。指を滑らせて区画を比べ、畑の外で離すとキャンセル。行き詰まったら金色のボタンでクリア可能な直近の手に戻れます。',
     room1:'地上がいっぱい。{plots} 番に植えよう。', room2:'地中がいっぱい。{plots} 番に植えよう。', room3:'上下とも満杯。{plots} 番に植えよう。',
@@ -85,6 +97,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'四季の畑を 1 つクリア|上下同時に合体|1 粒で 5 回合体|1 つの畑で 3 回収穫|四季の畑 12 個で星 3 つ|双子の両方で星 3 つ|四季の畑を全クリア|今日の畑を 1 日に 3 つクリア'
   },
   ko: {
+    rotation:"돌려짓기",
+    over4:"한 턴 휴식",
+    room4:"여긴 한 번 쉬어요. {plots}번에 심어요.",
+    rotateTip:"돌려짓기에서는 방금 심은 밭은 한 번 쉬어요. 다른 밭에 심고 돌아와요.",
     lesson:'2번을 길게 눌러 위아래를 확인하고 손을 떼어 심으세요.', release:'손을 떼면 심고 밭 밖으로 빼면 취소해요.', confirmKey:'방향키로 이동, Enter로 심기.',
     previewGuide:'길게 누르면 합친 뒤의 위치가 보여요. 손을 옮겨 구역을 비교하거나 밭 밖에서 손을 떼어 취소하세요. 막히면 금색 버튼으로 끝까지 심을 수 있는 가장 가까운 지점까지 돌아가요.',
     room1:'위가 꽉 찼어요. {plots}번에 심어 보세요.', room2:'아래가 꽉 찼어요. {plots}번에 심어 보세요.', room3:'양쪽 다 찼어요. {plots}번에 심어 보세요.',
@@ -114,6 +130,10 @@ BooplandI18n.register('doubleSprout', {
   },
 
   fr: {
+    rotation:"Rotation",
+    over4:"Repos un tour",
+    room4:"La parcelle se repose. Essaie {plots}.",
+    rotateTip:"En rotation, la dernière parcelle se repose un tour. Plante ailleurs avant de revenir.",
     lesson:'Maintiens le 2 pour voir les deux pousses. Relâche pour planter.', release:'Relâche pour planter ou sors du champ.', confirmKey:'Entrée pour planter, flèches pour choisir.',
     previewGuide:'Garde le doigt sur une parcelle pour voir le résultat. Glisse pour comparer ou relâche hors du champ pour annuler. Si tu es bloqué, le bouton doré te ramène au dernier choix qui permet de finir.',
     room1:'Plein en haut. Essaie {plots}.', room2:'Plein en bas. Essaie {plots}.', room3:'Tout est plein ici. Essaie {plots}.',
@@ -142,6 +162,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Finir un champ de saison|Fusionner des deux côtés|5 fusions avec une graine|3 récoltes dans un champ|12 champs de saison parfaits|Un duo parfait|Finir les quatre saisons|3 champs du jour en un jour'
   },
   de: {
+    rotation:"Fruchtfolge",
+    over4:"Eine Runde Pause",
+    room4:"Hier ist Pause. Wähle {plots}.",
+    rotateTip:"Bei Fruchtfolge ruht das letzte Beet eine Runde. Pflanze erst woanders.",
     lesson:'Halte Beet 2 gedrückt, um beide Triebe zu sehen. Zum Säen loslassen.', release:'Zum Säen loslassen. Abbruch außerhalb.', confirmKey:'Enter zum Säen, Pfeile zum Wechseln.',
     previewGuide:'Halte ein Beet gedrückt, um das Ergebnis zu sehen. Ziehe zum Vergleichen weiter oder lasse außerhalb los, um abzubrechen. In einer Sackgasse führt dich der goldene Knopf zum letzten lösbaren Zug zurück.',
     room1:'Oben voll. Versuche {plots}.', room2:'Unten voll. Versuche {plots}.', room3:'Beide Seiten voll. Versuche {plots}.',
@@ -170,6 +194,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Ein Saisonfeld abschließen|Beidseitig Paare bilden|5 Paare mit einem Korn|3 Ernten in einem Feld|12 perfekte Saisonfelder|Beide Zwillinge perfekt|Alle Saisons abschließen|3 Tagesfelder an einem Tag'
   },
   es: {
+    rotation:"Rotación",
+    over4:"Un turno en reposo",
+    room4:"Esta parcela descansa. Prueba {plots}.",
+    rotateTip:"En rotación, la última parcela descansa un turno. Planta en otra antes de volver.",
     lesson:'Mantén pulsado el 2 para ver los dos brotes. Suelta para plantar.', release:'Suelta para plantar. Sal para cancelar.', confirmKey:'Intro para plantar. Flechas para cambiar.',
     previewGuide:'Mantén pulsada una parcela para ver el resultado. Desliza para comparar o suelta fuera del campo para cancelar. Si te atascas, el botón dorado te lleva al último punto donde aún podías terminar.',
     room1:'Sin sitio arriba. Prueba {plots}.', room2:'Sin sitio abajo. Prueba {plots}.', room3:'Todo lleno aquí. Prueba {plots}.',
@@ -198,6 +226,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Completa un campo de estación|Une ambos lados a la vez|5 fusiones con una semilla|3 cosechas en un campo|12 campos de estación perfectos|Un dúo perfecto|Completa las cuatro estaciones|3 campos diarios en un día'
   },
   'pt-BR': {
+    rotation:"Rotação",
+    over4:"Uma rodada de pausa",
+    room4:"Este canteiro descansa. Tente {plots}.",
+    rotateTip:"Na rotação, o último canteiro descansa uma rodada. Plante em outro antes de voltar.",
     lesson:'Segure o 2 para ver os dois brotos. Solte para plantar.', release:'Solte para plantar ou saia para cancelar.', confirmKey:'Enter para plantar, setas para mudar.',
     previewGuide:'Segure um canteiro para ver o resultado. Deslize para comparar ou solte fora do campo para cancelar. Se ficar sem saída, o botão dourado leva você à última jogada em que ainda podia concluir.',
     room1:'Sem espaço em cima. Tente {plots}.', room2:'Sem espaço embaixo. Tente {plots}.', room3:'Sem espaço dos dois lados. Tente {plots}.',
@@ -226,6 +258,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Conclua um campo de estação|Una os dois lados de uma vez|5 fusões com uma semente|3 colheitas em um campo|12 campos de estação perfeitos|Uma dupla perfeita|Conclua as quatro estações|3 campos diários em um dia'
   },
   vi: {
+    rotation:"Luân canh",
+    over4:"Nghỉ một lượt",
+    room4:"Ô này nghỉ một lượt. Thử ô {plots}.",
+    rotateTip:"Khi luân canh, ô vừa gieo nghỉ một lượt. Gieo ô khác rồi quay lại.",
     lesson:'Nhấn giữ ô 2 để xem cả hai mầm. Thả tay để gieo.', release:'Thả để gieo. Kéo ra ngoài để hủy.', confirmKey:'Enter để gieo, phím mũi tên để đổi ô.',
     previewGuide:'Nhấn giữ một ô để xem kết quả sau khi ghép. Kéo sang ô khác để so sánh hoặc thả ngoài ruộng để hủy. Khi hết đường, nút vàng đưa bạn về bước gần nhất còn có thể gieo hết hạt.',
     room1:'Phía trên đã đầy. Thử ô {plots}.', room2:'Phía dưới đã đầy. Thử ô {plots}.', room3:'Cả hai đầu đã đầy. Thử ô {plots}.',
@@ -254,6 +290,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Hoàn thành một ruộng bốn mùa|Ghép cả hai đầu cùng lúc|Ghép 5 lần với một hạt|Thu hoạch 3 lần trong một ruộng|Đạt ba sao ở 12 ruộng bốn mùa|Đạt ba sao ở cả hai ruộng song sinh|Hoàn thành cả bốn mùa|Hoàn thành 3 ruộng hằng ngày trong một ngày'
   },
   tr: {
+    rotation:"Nöbet",
+    over4:"Bir tur dinlenir",
+    room4:"Bu tarla dinleniyor. Şunu dene: {plots}.",
+    rotateTip:"Nöbette son tarla bir tur dinlenir. Önce başka tarlaya ek, sonra dön.",
     lesson:'İki filizi görmek için 2’ye basılı tut. Ekmek için bırak.', release:'Ekmek için bırak, iptal için dışarı çek.', confirmKey:'Enter ile ek, oklarla yer seç.',
     previewGuide:'Bir bölmeye basılı tutarak eşleşme sonucunu gör. Diğerlerine kaydırarak karşılaştır veya tarla dışında bırakarak iptal et. Çıkmaza girersen altın düğme seni tüm tohumları ekebileceğin en yakın hamleye döndürür.',
     room1:'Üst taraf dolu. {plots} uygun.', room2:'Alt taraf dolu. {plots} uygun.', room3:'İki uç da dolu. {plots} uygun.',
@@ -282,6 +322,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Bir mevsim tarlasını bitir|İki ucu aynı anda eşleştir|Tek tohumla 5 eşleşme yap|Tek tarlada 3 hasat yap|12 mevsim tarlasında üç yıldız al|İki ikiz tarlada da üç yıldız al|Tüm mevsimleri bitir|Bir günde 3 günlük tarla bitir'
   },
   id: {
+    rotation:"Rotasi",
+    over4:"Istirahat satu giliran",
+    room4:"Petak ini istirahat. Coba {plots}.",
+    rotateTip:"Saat rotasi, petak terakhir beristirahat satu giliran. Tanam di tempat lain sebelum kembali.",
     lesson:'Tahan petak 2 untuk melihat kedua tunas. Lepas untuk menanam.', release:'Lepas untuk tanam. Geser keluar untuk batal.', confirmKey:'Enter untuk tanam, panah untuk pindah.',
     previewGuide:'Tahan petak untuk melihat hasil penggabungan. Geser ke petak lain untuk membandingkan atau lepas di luar ladang untuk membatalkan. Jika buntu, tombol emas membawa kamu ke langkah terakhir yang masih bisa dituntaskan.',
     room1:'Bagian atas penuh. Coba {plots}.', room2:'Bagian bawah penuh. Coba {plots}.', room3:'Kedua sisi penuh. Coba {plots}.',
@@ -310,6 +354,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Selesaikan satu ladang musim|Gabungkan kedua sisi sekaligus|5 gabungan dengan satu biji|3 panen di satu ladang|Tiga bintang di 12 ladang musim|Tiga bintang di kedua ladang kembar|Selesaikan semua musim|3 ladang harian dalam sehari'
   },
   'zh-TW': {
+    rotation:"輪作",
+    over4:"休耕一輪",
+    room4:"這塊地要歇一輪。可種 {plots} 號地。",
+    rotateTip:"輪作時，剛播過的地要歇一輪。先種別處，再回來接著合成。",
     lesson:'按住 2 號地，看看上下兩頭會長什麼。放開就能播種。', release:'放開播種，滑到田外取消。', confirmKey:'按 Enter 播種，方向鍵換地。',
     previewGuide:'按住一塊地預覽合成後的位置。滑到別塊地就能比較，移到田外放開即可取消。卡關時，按金色按鈕可以回到最近還能種完的那一步。',
     room1:'地上放不下。可以種在 {plots} 號地。', room2:'地下放不下。可以種在 {plots} 號地。', room3:'兩頭都滿了。可以種在 {plots} 號地。',
@@ -338,6 +386,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'完成一塊四季田|一顆種子兩頭都合成|一顆種子合成 5 次|一局收穫 3 次|12 塊四季田獲得三星|一對田都獲得三星|完成所有四季田|一天完成 3 塊每日田'
   },
   ru: {
+    rotation:"Севооборот",
+    over4:"Отдых на ход",
+    room4:"Грядка отдыхает. Выбери {plots}.",
+    rotateTip:"В севообороте грядка отдыхает ход. Посади на другой, затем вернись.",
     lesson:'Удерживайте грядку 2, чтобы увидеть ростки. Отпустите, чтобы посеять.', release:'Отпустите для посева. За полем — отмена.', confirmKey:'Enter для посева, стрелки для выбора.',
     previewGuide:'Удерживайте грядку, чтобы увидеть результат слияний. Проведите пальцем по грядкам для сравнения или отпустите за полем для отмены. В тупике золотая кнопка вернёт вас к ближайшему ходу, после которого ещё можно закончить посев.',
     room1:'Нет места сверху. Попробуйте {plots}.', room2:'Нет места снизу. Попробуйте {plots}.', room3:'Обе стороны заняты. Попробуйте {plots}.',
@@ -366,6 +418,10 @@ BooplandI18n.register('doubleSprout', {
     badges:'Пройти сезонное поле|Собрать пары с обеих сторон|5 слияний от одного семени|3 урожая на одном поле|Три звезды на 12 сезонных полях|Три звезды на обоих полях пары|Завершить все сезоны|Пройти 3 поля дня за сутки'
   },
   it: {
+    rotation:"Rotazione",
+    over4:"Riposo per un turno",
+    room4:"La terra riposa. Prova {plots}.",
+    rotateTip:"In rotazione l’ultimo campo riposa un turno. Pianta altrove prima di tornare.",
     lesson:'Tieni premuta la zolla 2 per vedere i germogli. Rilascia per seminare.', release:'Rilascia per seminare. Esci per annullare.', confirmKey:'Invio per seminare, frecce per scegliere.',
     previewGuide:'Tieni premuta una zolla per vedere il risultato delle fusioni. Scorri per confrontare le zolle o rilascia fuori dal campo per annullare. Se resti senza mosse, il pulsante dorato ti riporta all’ultima scelta da cui puoi ancora finire.',
     room1:'Spazio esaurito sopra. Prova {plots}.', room2:'Spazio esaurito sotto. Prova {plots}.', room3:'Entrambi i lati pieni. Prova {plots}.',

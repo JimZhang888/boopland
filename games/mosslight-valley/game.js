@@ -87,6 +87,27 @@
   function open(type,sub){if(!modal){previousFocus=document.activeElement;clearTimeout(toastTimer);$('#toast').classList.remove('show');}if(type==='journal'&&sub)tab=sub;if(type==='shop'&&sub)shopTab=sub;modal=type;message='';renderModal();wake();}
   function close(){if(modal==='fish'&&state.fishing){act({type:'fishFinish',quality:0},{keep:false});fish=null;}modal=null;$('#modal-root').innerHTML='';$('.game-shell').inert=false;previousFocus?.isConnected&&previousFocus.focus();if(!previousFocus?.isConnected)$('#world').focus();wake();}
   function tabs(keys,current,action){return `<div class="tabs">${keys.map(k=>button(action,t(k),`data-id="${k}" aria-pressed="${k===current}"`,current===k?'active':'')).join('')}</div>`;}
+  function fieldButton(){
+    if(!E.fieldRows(state).length)return '';
+    return '<div class="menu-row">'+button('fieldwork',t('fieldwork'))+'</div>';
+  }
+  function fieldCards(){
+    const rows=E.fieldRows(state);
+    let html='<p class="muted">'+t('fieldTip')+'</p>';
+    html+='<p>'+t('energy')+' '+state.energy+' · '+$('#clock').textContent+' · '+t('seasonWarning',{n:22-E.seasonDay(state)})+'</p>';
+    if(!rows.length)return html+'<p>'+t('nothing')+'</p>';
+    if(!rows.some(r=>r.n))return html+'<p>'+t(state.energy<1?'tired':'tooLate')+'</p>';
+    return html+'<div class="cards">'+rows.map(row=>{
+      const {id,inside,harvest,beds,n}=row;
+      const title=t(id)+' · '+t(inside?'greenhouse':'farm');
+      const detail=harvest?t('ready')+' ×'+beds.length:t('seeds')+' ×'+state.seeds[id]+' · '+E.byCrop[id].days+' '+t('dayLabel');
+      const actions=(n>3?[3,n]:[n]).map(count=>{
+        const attrs='data-id="'+id+'" data-inside="'+inside+'" data-harvest="'+harvest+'" data-n="'+count+'"';
+        return button('field',t(harvest?'harvest':'plant')+' ×'+count,attrs);
+      });
+      return card(id,title,'<small>'+detail+'</small>',actions.join(''));
+    }).join('')+'</div>';
+  }
   function renderModal(){if(!modal)return;const oldScroll=$('.modal-body')?.scrollTop||0,oldFocus=document.activeElement?.dataset;let title=t(modal==='welcome'?'welcomeTitle':modal),body='',foot=button('close',t('close')),cls='';
     if(modal==='welcome'){
       cls='welcome';body=`<div class="eyebrow">MOSSLIGHT VALLEY</div><h1>${t('title')}</h1><p class="intro">${t('intro')}</p><div class="welcome-art" aria-hidden="true"></div><div class="welcome-list"><span>${t('spring')} · ${t('summer')} · ${t('autumn')} · ${t('winter')}</span><span>84 ${t('dayLabel')}</span></div>${button('start',t(saved?'continue':'start'),'','primary start-button')}<p class="welcome-tip">${t('welcomeTip')}</p>`;foot=`<a href="${BooplandI18n.withLanguage('../../games.html')}">${BooplandI18n.t('common.back')}</a>`;
@@ -99,8 +120,12 @@
       const crops=state.plots.filter((p,i)=>E.needsWater(state,i)).length;body=`<div class="season-banner">${t('date',{year:E.year(state),season:t(['spring','summer','autumn','winter'][E.season(state)]),day:E.seasonDay(state)})}</div><p>${t('sleepHint')}</p><div class="summary-grid"><div><b>${crops}</b><small>${t('dry')}</small></div><div><b>${state.jobs.length}</b><small>${t('processing')}</small></div><div><b>${t(E.weather(state,1))}</b><small>${t('forecast')}</small></div></div>${state.animals.length&&state.fed!==state.day?`<p class="missing-info">${t('feed')} · ${state.animals.length*8} G</p>`:''}`;foot=button('close',t('stay'))+button('sleepNow',t('sleepNow'),'','primary');
     }else if(modal==='morning'){
       title=t('date',{year:E.year(state),season:t(['spring','summer','autumn','winter'][E.season(state)]),day:E.seasonDay(state)});const log=state.log[0];body=`<div class="dialogue">${t('newDay',{animals:log?.animals||0,products:log?.products||0})}</div><div class="summary-grid"><div><b>${log?.animals||0}</b><small>${t('livestock')}</small></div><div><b>${log?.products||0}</b><small>${t('craft')}</small></div><div><b>${fmt(state.money)}</b><small>G</small></div></div><p>${t('seasonWarning',{n:22-E.seasonDay(state)})}</p>`;foot=button('close',t('continue'),'','primary');
+      body+=fieldButton();
+    }else if(modal==='fieldwork'){
+      body=fieldCards();
     }else if(modal==='bag'){
       const items=Object.entries(state.inv).filter(([id,n])=>n>0);body=`<div class="cards">${items.map(([id,n])=>card(id,`${t(id)} ×${n}`,`<small>${t('sell')}: ${E.sellPrice(state,id)} G</small>`,button('sell',t('sell'),`data-id="${id}"`)+button('sellAll',t('sellAll'),`data-id="${id}"`)+(['berry','herb','mushroom','bread','soup'].includes(id)?button('eat',t('eat'),`data-id="${id}"`):''))).join('')}</div>${items.length?'':`<p>${t('noItems')}</p>`}<h3>${t('seeds')}</h3><div class="resource-list">${Object.entries(state.seeds).filter(x=>x[1]>0).map(([id,n])=>`<span>${t(id)} ×${n}</span>`).join('')}</div>`;
+      body=fieldButton()+body;
     }else if(modal==='chooseSeed'){
       title=t('selectSeed');body=`<div class="cards">${E.crops.filter(c=>(state.seeds[c.id]||0)>0).map(c=>card(c.id,t(c.id)+` ×${state.seeds[c.id]}`,`<small>${t(['spring','summer','autumn','winter'][c.season])} · ${c.days} ${t('dayLabel')}</small>`,button('seed',t('confirm'),`data-id="${c.id}"`,seed===c.id?'primary':''))).join('')}</div>`;foot=button('shop',t('shop'))+button('close',t('close'));
     }else if(modal==='shop'){
@@ -157,6 +182,11 @@
     if(a==='beginPlot'){
       const index=firstPlot();
       if(index>=0){selectPlot(index);act({type:'plot',index,crop:seed});}
+      return;
+    }
+    if(a==='fieldwork'){open('fieldwork');return;}
+    if(a==='field'){
+      act({type:'field',id,inside:el.dataset.inside==='true',harvest:el.dataset.harvest==='true',n:+el.dataset.n});
       return;
     }
     if(a==='work'){act({type:'plot',index:i,crop:seed});return;}

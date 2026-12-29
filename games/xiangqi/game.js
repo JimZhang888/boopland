@@ -173,12 +173,37 @@
     document.title=t('title');
     updateDescriptions();
   }
-  document.querySelector('[data-review]').onclick=()=>PaperReview.open({
-    cols:9, states:session.states, moves:session.moves, coord, name:pieceName,
-    side:turn=>t(turn==='r'?'red':'black'),
-    legal:s=>E.status(s).over?[]:E.legalMoves(s), apply:E.play,
-    mark:p=>p?'<span class="piece '+(p[0]==='r'?'red':'black')+'">'+glyphs[p]+'</span>':''
-  });
+  const findings = new WeakMap();
+  function looseAt(index) {
+    const pos = session.states[index];
+    if (!findings.has(pos)) findings.set(pos, E.looseCaptures(pos,session.moves[index-1].to));
+    return findings.get(pos);
+  }
+  function openReview(at, quiz=false) {
+    const start = quiz && session.states[at];
+    const answers = quiz && looseAt(at);
+    const feedback = new WeakMap();
+    let note = '';
+    PaperReview.open({
+      cols:9, states:session.states, moves:session.moves, coord, name:pieceName,
+      side:turn=>t(turn==='r'?'red':'black') + (note?' · '+note:''),
+      legal:s=>{
+        note = s===start ? t('findCapture') : feedback.get(s) || '';
+        const moves = E.legalMoves(s);
+        return E.status(s,moves).over ? [] : moves;
+      },
+      apply:(s,m)=>{
+        const next=E.play(s,m);
+        if (s===start) {
+          const solved=answers.some(a=>a.from===m.from&&a.to===m.to);
+          feedback.set(next,solved?'✓ '+t('noReply'):'↶ '+t('retryCapture'));
+        }
+        return next;
+      },
+      mark:p=>p?'<span class="piece '+(p[0]==='r'?'red':'black')+'">'+glyphs[p]+'</span>':''
+    },at);
+  }
+  document.querySelector('[data-review]').onclick=()=>openReview(session.moves.length);
   function renderHistory(){
     const last=session.moves.at(-1);
     $('last-move').hidden=!last;
@@ -196,6 +221,14 @@
       const label=document.createElement('span');
       label.textContent=letters[board[from][1]]+' · '+pieceName(board[from]);
       item.append(token,label,coord(from)+(board[to]?' × ':' → ')+coord(to));
+      if (looseAt(n+1).length) {
+        const retry=document.createElement('button');
+        retry.type='button';
+        retry.className='capture-study';
+        retry.textContent=t('findCapture')+'  →';
+        retry.onclick=()=>openReview(n+1,true);
+        item.append(retry);
+      }
       list.append(item);
     });
     $('move-list').replaceChildren(list);

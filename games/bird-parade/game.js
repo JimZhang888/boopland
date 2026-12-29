@@ -26,6 +26,46 @@
     return {list,w:rows[0].length,h:rows.length,goal:flocks[level][1],task:level>=30?Math.ceil(flocks[level][1]*.6):0}
   }
   const boards=flocks.map((_,i)=>flock(i));
+
+  // Pick a bird and a clear ray, remove it, and continue. Reversing that
+  // construction leaves a solvable dependency graph on the same perches.
+  function reshuffle(level,seed){
+    const base=boards[level],available=new Set(base.list.map(b=>b.id));
+    let state=seed;
+    const rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+    const list=base.list.map(b=>({...b,options:[]}));
+    for(const b of list){
+      for(let d=0;d<8;d+=level<17?2:1){
+        const path=[];
+        for(let n=1;n<=7;n++){
+          const c=list.find(a=>a.x===b.x+n*dx[d]&&a.y===b.y+n*dy[d]);
+          if(c)path.push(c.id)
+        }
+        b.options.push({path,d,angle:d*Math.PI/4});
+      }
+    }
+    const order=[];
+    while(available.size){
+      let choice,score=-1;
+      for(const id of available)for(const ray of list[id].options){
+        if(ray.path.some(k=>available.has(k)))continue;
+        const rank=rand()*2+.55*ray.path.length+(ray.path.includes(order.at(-1))?.8:0);
+        if(rank>score){choice={id,ray};score=rank}
+      }
+      Object.assign(list[choice.id],choice.ray);
+      delete list[choice.id].options;
+      order.push(choice.id);available.delete(choice.id);
+    }
+    // For each possible relay start, clear all birds that don't depend on
+    // it. The longest continuation in the remaining group is attainable.
+    let goal=1;
+    for(const b of list){
+      const forced=new Set([b.id]);
+      for(const id of order)if(list[id].path.some(k=>forced.has(k)))forced.add(id);
+      goal=Math.max(goal,continuation(b.id,forced,list).length);
+    }
+    return {...base,list,goal,seed,task:0}
+  }
   if(!window.BooplandProgress||!window.BooplandBook)return;
   const progress=window.BooplandBook({pages:['moves'],merge(next,other){
     for(let i=0;i<boards.length;i++){
@@ -39,7 +79,7 @@
   function read(){
     let raw;
     try{raw=JSON.parse(progress.getItem(storage))}catch{unsaved=true}
-    const data={level:0,open:0,best:[],moves:{},sound:raw?.sound!==false};
+    const data={level:0,open:0,best:[],moves:{},practice:null,sound:raw?.sound!==false};
     if(!raw)return data;
     for(let i=0;i<boards.length;i++){
       const best=raw.best?.[i];
@@ -47,6 +87,11 @@
       data.best.push(best);data.open=Math.min(i+1,boards.length-1)
     }
     if(Number.isInteger(raw.level)&&raw.level>=0&&raw.level<=data.open)data.level=raw.level;
+    const practice=raw.practice;
+    if(Number.isInteger(practice?.seed)&&practice.seed>0&&practice.seed<=4294967295&&
+       Array.isArray(practice.moves)&&practice.moves.length<=boards[data.level].list.length){
+      data.practice=practice
+    }
     for(let i=0;i<=data.open;i++){
       const moves=raw.moves?.[i];
       if(Array.isArray(moves)&&moves.length<=boards[i].list.length)data.moves[i]=moves
@@ -79,13 +124,13 @@
   }
   // A relay starting at k can be prepared by flying out everyone who does
   // not depend on k. Find its longest continuation among those still blocked.
-  function continuation(k,pool){
+  function continuation(k,pool,list=board.list){
     let best=[k];
     const next=new Set(pool);next.delete(k);
     for(const id of next){
-      const p=board.list[id].path;
+      const p=list[id].path;
       if(!p.includes(k)||p.some(i=>next.has(i)))continue;
-      const path=continuation(id,next);
+      const path=continuation(id,next,list);
       if(path.length+1>best.length)best=[k,...path]
     }
     return best
@@ -156,7 +201,8 @@
     return t('bird',{r:b.y+1,c:b.x+1,d:t('directions').split(' ')[b.d]})
   }
   function refresh(){
-    $('number').textContent=t('level',{n:level+1});
+    $('number').textContent=(board.seed?'↻ ':'')+t('level',{n:level+1});
+    $('undo').disabled=!history.length||!remaining.size;
     $('picker').setAttribute('aria-label',t('levels')+' · '+$('number').textContent);
     $('sent').textContent=history.length+' / '+board.list.length;
     $('bar').max=board.list.length;$('bar').value=history.length;
@@ -166,28 +212,34 @@
     $('hint').disabled=$('reset').disabled=!remaining.size;
     updateTip()
   }
-  function enter(index,retry=false,initial=false){
+  function enter(index,retry=false,initial=false,seed=0,restored=null){
     if(!initial&&!unsaved&&!window.BooplandFeed){
       const latest=read();
       if(!unsaved){Object.assign(data,latest);soundIcon();}
     }
     if(sheet.open)sheet.close();
-    panel='';level=data.level=index;board=boards[level];relay=[];combo=longest=0;
+    panel='';level=data.level=index;
+    board=seed?reshuffle(level,seed):boards[level];
+    if(!seed)data.practice=null;
+    else if(data.practice?.seed!==seed)data.practice={seed,best:0,moves:[]};
+    if(seed&&(!Number.isInteger(data.practice.best)||data.practice.best<0||data.practice.best>board.goal))data.practice.best=0;
+    relay=[];combo=longest=0;
     history=[];remaining=new Set(board.list.map(b=>b.id));
     flights=[];bumps=[];press=hover=hint=null;finishAt=0;
-    if(!retry)for(const id of data.moves[level]||[]){
+    if(!retry)for(const id of restored||(seed?data.practice.moves:data.moves[level])||[]){
       const b=accessible().find(b=>b.id===id);
       if(!b)break;
       release(b)
     }
-    data.moves[level]=history;
+    if(seed)data.practice.moves=history;
+    else data.moves[level]=history;
     $('targets').replaceChildren();
     for(const id of remaining){
       const b=board.list[id],el=document.createElement('button');
       el.className='bird';el.dataset.id=id;el.setAttribute('aria-label',label(b));
       $('targets').append(el)
     }
-    if(!level&&!history.length)hint=board.list[0];
+    if(!level&&!seed&&!history.length)hint=board.list[0];
     say(hint?'start':'');
     refresh();resize();
     if(!remaining.size){recordClear();finish(false)}
@@ -214,7 +266,7 @@
       const tag=$('combo').parentElement;
       tag.classList.remove('pop');void tag.offsetWidth;tag.classList.add('pop')
     }
-    const milestone=combo===board.goal?'golden':combo===board.task?'task':'';
+    const milestone=combo===board.goal?(board.seed?'practiceWin':'golden'):combo===board.task?'task':'';
     say(milestone,milestone?1500:0);
     refresh();chirp('fly');
     if(!remaining.size){
@@ -431,6 +483,7 @@
     (which==='manual'?$('okay'):which==='finish'?$('next'):$('exit')).focus({preventScroll:true})
   }
   function recordClear(){
+    if(board.seed){data.practice.best=Math.max(data.practice.best,longest);return}
     data.best[level]=Math.max(data.best[level]||0,longest);
     data.open=Math.min(boards.length-1,Math.max(level+1,data.open))
   }
@@ -440,16 +493,17 @@
   }
   function translatePanel(){
     if(!panel)return;
-    const gold=longest>=board.goal,last=level===boards.length-1;
-    $('heading').textContent=t(panel==='manual'?'how':panel==='book'?'levels':last?'all':gold?'golden':'win');
+    const gold=longest>=board.goal,last=!board.seed&&level===boards.length-1;
+    $('heading').textContent=t(panel==='manual'?'how':panel==='book'?'levels':last?'all':gold?(board.seed?'practiceWin':'golden'):'win');
     if(panel==='manual')Orchard.vignette($('demo'),false);
     if(panel==='book')album();
     if(panel==='finish'){
       Orchard.vignette($('prize'),true,gold);
       $('result').textContent=t('best',{n:longest,goal:board.goal});
-      $('record').textContent=t('personal',{n:data.best[level]})+
+      $('record').textContent=t('personal',{n:board.seed?data.practice.best:data.best[level]})+
         (board.task?' · '+(longest>=board.task?'✓ ':'○ ')+t('task',{n:board.task}):'');
-      $('next').textContent=t(last?'levels':'next');
+      $('next').textContent=t(board.seed?'shuffle':last?'levels':'next');
+      $('remix').hidden=!!board.seed;
       $('album').style.display=last?'none':'inline-flex'
     }
   }
@@ -486,12 +540,31 @@
   $('rules').onclick=()=>show('manual');
   $('prev').onclick=()=>{page--;album()};
   $('more').onclick=()=>{page++;album()};
-  $('reset').onclick=$('again').onclick=()=>enter(level,true);
-  $('next').onclick=()=>level+1===boards.length?show('book'):enter(level+1,data.moves[level+1]?.length===boards[level+1].list.length);
+  function mix(){
+    let seed=1+Math.floor(Math.random()*4294967295);
+    // Even a tiny flock should change its flight paths on a new deal.
+    for(let attempt=0;attempt<8;attempt++){
+      const next=reshuffle(level,seed);
+      if(next.goal>=3&&next.list.some((b,i)=>b.d!==board.list[i].d))break;
+      seed=seed%4294967295+1
+    }
+    enter(level,true,false,seed)
+  }
+  function undo(){
+    if(sheet.open||!history.length||!remaining.size)return;
+    enter(level,false,false,board.seed,history.slice(0,-1))
+  }
+  $('undo').onclick=undo;
+  window.addEventListener('keydown',e=>{
+    if(e.key.toLowerCase()==='z'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.repeat)undo()
+  });
+  $('shuffle').onclick=$('remix').onclick=mix;
+  $('reset').onclick=$('again').onclick=()=>enter(level,true,false,board.seed);
+  $('next').onclick=()=>board.seed?mix():level+1===boards.length?show('book'):enter(level+1,data.moves[level+1]?.length===boards[level+1].list.length);
   $('exit').onclick=$('okay').onclick=()=>sheet.close();
   sheet.onclose=()=>{
     panel='';invalidate();
-    if(!remaining.size)enter(level,true)
+    if(!remaining.size)enter(level,true,false,board.seed)
   };
   $('audio').onclick=()=>{data.sound=!data.sound;soundIcon();save('sound');chirp('hint')};
   $('hint').onclick=()=>{
@@ -510,5 +583,5 @@
   });
   if (window.BooplandFeed) data.level = data.open = window.BooplandFeed.pick(boards.length);
   reduced.addEventListener('change',invalidate);
-  soundIcon();enter(data.level,false,true)
+  soundIcon();enter(data.level,false,true,data.practice?.seed)
 })();

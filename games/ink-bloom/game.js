@@ -2,12 +2,16 @@
 (() => {
   const $=s=>document.querySelector(s), t=(key,vars)=>BooplandI18n.t('ink-bloom.'+key,vars);
   const {at,star,flower,ink,bee,stamp}=Art;
+  const date=new Date(),today=10000*date.getFullYear()+100*(date.getMonth()+1)+date.getDate();
+  const daily=gardens.length, plots=gardens.concat([butterflyGarden(today)]);
+  const dailyText=k=>BooplandI18n.t('inkButterfly.'+k);
   const dialog=$('dialog'), panel=$('#panel'), palette=$('#stamps');
   const key='boopland-ink-bloom-v1', count=bits=>bits.toString(2).replaceAll('0','').length;
   document.documentElement.style.setProperty('--paper','url('+Art.paper()+')');
   if(!window.BooplandProgress)return;
   const progress=window.BooplandFeed?.storage ?? window.BooplandProgress({merge(next,other,before){
     next.records.forEach((entry,i)=>{
+      if(i===daily&&other.today!==today)return;
       const theirs=other.records?.[i];
       if(!theirs)return;
       if(Number.isInteger(theirs.best)&&theirs.best>0&&theirs.best<70)entry.best=Math.min(entry.best??Infinity,theirs.best);
@@ -16,10 +20,10 @@
   }});
   let saved,unsaved=false;
   try {saved=JSON.parse(progress.getItem(key))} catch {unsaved=true}
-  let index=Number.isInteger(saved?.index)&&gardens[saved.index]?saved.index:0;
+  let index=Number.isInteger(saved?.index)&&plots[saved.index]?saved.index:0;
   let muted=saved?.muted===true, audio;
-  function parseRecords(source){return gardens.map((_,i)=>{
-    const data=source?.records?.[i];
+  function parseRecords(source){return plots.map((_,i)=>{
+    const data=i===daily&&source?.today!==today?null:source?.records?.[i];
     return {best:Number.isInteger(data?.best)&&data.best>0&&data.best<70?data.best:null,
       path:typeof data?.path==='string'&&/^[0-4]{0,64}$/.test(data.path)?data.path:''};
   });}
@@ -29,16 +33,16 @@
     try{records=parseRecords(JSON.parse(progress.getItem(key)))}catch{unsaved=true}
   }
   function save(setting) {
-    try {progress.setItem(key,JSON.stringify({index,muted,records}),setting);unsaved=false}catch{unsaved=true}
+    try {progress.setItem(key,JSON.stringify({index,muted,records,today}),setting);unsaved=false}catch{unsaved=true}
   }
   const fields=new Map();
   function field(i) {
-    if(!fields.has(i))fields.set(i,makeField(gardens[i]));
+    if(!fields.has(i))fields.set(i,makeField(plots[i]));
     return fields.get(i);
   }
   const target=i=>field(i).solve(field(i).initial).length;
   const grade=(i,n=records[i].best)=>n?Math.max(1,3-Math.max(0,n-target(i))):0;
-  const stars=()=>records.reduce((a,_,i)=>a+grade(i),0);
+  const stars=()=>records.slice(0,daily).reduce((a,_,i)=>a+grade(i),0);
   let game,history,state,options,mode,page,winTimer,preview=-1,advice=-1,tutorial=false,notice='',record=false;
   const cleared=()=>state.mask===game.full;
   const steps=()=>history.length-1;
@@ -98,7 +102,7 @@
     const k=advice>=0?advice:preview;
     if(cleared()) {
       info.replaceChildren();
-      button(info,'primary',t(index===gardens.length-1?'map':'next'),advance);
+      button(info,'primary',t(index>=gardens.length-1?'map':'next'),advance);
     } else if(tutorial&&k<0){
       info.textContent=t('start');
     } else if(k>=0) {
@@ -106,6 +110,7 @@
     } else if(notice) {
       info.textContent=t(notice,{n:steps()?count(state.mask^history.at(-2).mask):0});
     } else if(!steps()) {
+      if(index===daily){info.textContent=dailyText('link');return}
       const twin=gardens[index][1].length===2;
       info.textContent=t(twin?'twin':index===16?'island':index===0?'start':'tip');
     } else if(steps()>=target(index)) info.textContent=t('extra');
@@ -129,8 +134,8 @@
     $('#growth span').textContent=n+'/'+total;
     $('#growth b').style.width=(n/total*100)+'%';
     $('.bloom').style.backgroundPosition=['0 0','50% 0','100% 0','0 50%','50% 50%'][state.color];
-    $('#choose span').textContent=t('level',{n:index+1});
-    label($('#choose'),t('map')+' · '+t('level',{n:index+1}));
+    $('#choose span').textContent=index===daily?'☀ '+date.getDate():t('level',{n:index+1});
+    label($('#choose'),t('map')+' · '+(index===daily?dailyText('daily'):t('level',{n:index+1})));
     $('#score strong').textContent=moves;
     $('#score b').textContent=par;
     $('#score').classList.toggle('over',moves>par);
@@ -223,7 +228,7 @@
     if(!cleared())guide(Number(game.solve(state.mask)[0]),true);
   }
   function advance() {
-    if(index===gardens.length-1)open('map');
+    if(index>=gardens.length-1)open('map');
     else select(index+1);
   }
   $('#undo').onclick=undo;
@@ -280,6 +285,8 @@
       for(let j=0;j<3;j++)star(ctx,21+j*18,8,7,j<grade(i)?null:'#efece1','#c8bfaa');
     }
     node(panel,'p','', '★ '+stars()+' / '+gardens.length*3);
+    const result=records[daily].best?' · '+t('best',{n:records[daily].best}):'';
+    button(panel,'secondary',dailyText('daily')+result,()=>select(daily));
   }
   function select(i) { begin(i,false,true); }
   function rules() {
@@ -292,6 +299,7 @@
     Art.shape(ctx,'M101 45Q147 60 197 43m-9 -4 9 4-6 8',null,ink,1.7);
     at(ctx,150,26,.51,.05,g=>stamp(g,2));
     for(const key of ['rule','rule2','rule3'])node(panel,'p','rule',t(key));
+    if(index===daily)node(panel,'p','rule',dailyText('link'));
     button(panel,'primary',t('play'),()=>dialog.close());
   }
   function results() {
@@ -310,11 +318,11 @@
     node(panel,'b','',(record?t('record')+' · ':'')+t('best',{n:records[index].best}));
     const buttons=node(panel,'div','row');
     button(buttons,'secondary',t('retry'),()=>begin(index,true));
-    button(buttons,'primary',t(index===gardens.length-1?'map':'next'),advance);
+    button(buttons,'primary',t(index>=gardens.length-1?'map':'next'),advance);
   }
   function renderPanel() {
     panel.replaceChildren();
-    const heading=mode==='win'?(records.every(r=>r.best)?'all':grade(index,steps())===3?'perfect':'win'):mode;
+    const heading=mode==='win'?(index!==daily&&records.slice(0,daily).every(r=>r.best)?'all':grade(index,steps())===3?'perfect':'win'):mode;
     $('#heading').textContent=t(heading);
     if(mode==='map')album();
     if(mode==='help')rules();
@@ -322,7 +330,7 @@
   }
   function open(type) {
     if(type==='map')readGardens();
-    clearTimeout(winTimer);mode=type;page=Math.floor(index/8);
+    clearTimeout(winTimer);mode=type;page=index===daily?0:Math.floor(index/8);
     renderPanel();
     if(!dialog.open)dialog.showModal();
     if(mode!=='map')$('#panel .primary').focus({preventScroll:true});

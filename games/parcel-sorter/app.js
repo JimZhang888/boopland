@@ -108,7 +108,7 @@
         el('b',t(m),'',b);
         el('small',t('seconds',{n:m==='easy'?90:60}),'',b);
       }
-      el('p',t('plainTip'),'brief',panel);
+      el('p',t(mode==='rush'?'flipTip':'plainTip'),'brief',panel);
     } else if (game.training) {
       const group = el('div','','tag-options',panel);
       for (const key of ['mix',...Object.keys(TAGS)]) {
@@ -206,7 +206,8 @@
     btn(actions,t('change'),()=>{date=dayKey();menu();$('#start').focus();},'secondary-button','change');
     actions.firstChild.focus({preventScroll:true});
   }
-  function marker(p) { return p.stamped?'✓ +1':TAGS[p.tag]; }
+  function marker(p) { return p.redirected?TAGS.plus:p.stamped?'✓ +1':TAGS[p.tag]; }
+  const beforeLine = p => p?.tag==='flip' && !p.redirected;
   // If the last delivery changes the screen, a compatibility click can land
   // on a newly revealed replay/change button under the finger.
   document.addEventListener('touchend',e=>{
@@ -222,15 +223,15 @@
     // Commit on release to the same bin and the same selected parcel.
     b.addEventListener('pointerdown',e=>{
       if (e.pointerType!=='touch' || !e.isPrimary || drag) return;
-      press = {pointer:e.pointerId,id:game.selected};
+      press = {pointer:e.pointerId,id:game.selected,early:beforeLine(game.current)};
       e.preventDefault();
     });
     b.addEventListener('pointercancel',()=>{press=null;});
     b.addEventListener('pointerup',e=>{
       if (press?.pointer!==e.pointerId) return;
-      const {id} = press;
+      const {id,early} = press;
       press = null;
-      if (!drag && game.selected===id && binAt(e)===b) send(i,id);
+      if (!drag && game.selected===id && binAt(e)===b) send(i,id,early);
     });
     b.dataset.destination = i;
     b.dataset.i18nLabel = 'parcelSorter.bin'+i;
@@ -246,7 +247,7 @@
     b.addEventListener('pointerdown',e=>{
       if (drag || !e.isPrimary || e.button || game.status!=='running') return;
       b.setPointerCapture(e.pointerId);
-      drag = {id:p.id, pointer:e.pointerId, x:e.clientX, y:e.clientY};
+      drag = {id:p.id, pointer:e.pointerId, x:e.clientX, y:e.clientY, early:beforeLine(p)};
       game.select(p.id);
       render();
     });
@@ -324,7 +325,7 @@
       b.classList.toggle('selected',game.selected===p.id);
       b.classList.toggle('stamped',p.stamped);
       b.setAttribute('aria-pressed',p.id===game.selected);
-      b.setAttribute('aria-label',t('parcelLabel',{id:p.id,name:station(p.label)})+' '+t(p.stamped?'stamp':p.tag));
+      b.setAttribute('aria-label',t('parcelLabel',{id:p.id,name:station(p.label)})+' '+t(p.redirected?'plus':p.stamped?'stamp':p.tag));
       b.style.top = (trackCount===2?(p.id%2?25:75):50)+'%';
     }
     bins.forEach((b,i)=>{
@@ -351,10 +352,14 @@
       $('#cash').textContent = t('cash')+' +'+game.pot;
       if (game.pot) el('small','✓ '+(game.pot+(game.stake+1)*30)+'  /  × 0','risk',$('#cash'));
     }
-    const p = game.current;
-    $('#guide').textContent = p ? t(p.stamped?'stamp':p.tag==='plain' && game.challenge?'chainTip':p.tag+'Tip') : '';
-    if (p && game.training) $('#guide').textContent += '  ·  '+station(p.label)+' → '+station(p.destination);
+    updateGuide();
     position();
+  }
+  function updateGuide() {
+    const p = game.current;
+    const held = p && drag?.id===p.id && drag.early && p.redirected;
+    $('#guide').textContent = p ? t(held?'plainTip':p.redirected?'plusTip':p.stamped?'stamp':p.tag==='plain' && game.challenge?'chainTip':p.tag+'Tip') : '';
+    if (p && game.training) $('#guide').textContent += '  ·  '+station(p.label)+' → '+station(p.destination);
   }
   function start(drill) {
     clearDrag();
@@ -437,6 +442,7 @@
     const messages = [];
     let bad = false;
     for (const e of game.takeEvents()) {
+      if (e.type==='redirect') continue; // render() updates the tag without interrupting an active drag.
       if (e.type==='finished') {
         clearDrag();
         save();
@@ -469,8 +475,8 @@
     }
     if (messages.length) flash(messages.join(' · '),bad);
   }
-  function send(dest,id) {
-    if (game.sort(dest,id)) {
+  function send(dest,id,early) {
+    if (game.sort(dest,id,early)) {
       hintId = null;
       events();
       render();
@@ -483,6 +489,7 @@
       const b = nodes.get(drag.id);
       if (b) b.style.opacity = '';
       drag = null;
+      if (game.status==='running') updateGuide();
     }
     bins.forEach(bin=>bin.classList.remove('drag-over'));
   }
@@ -492,6 +499,7 @@
     if (!drag.ghost && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6) {
       const b = nodes.get(drag.id);
       const f = drag.ghost = b.cloneNode(true);
+      if (drag.early) f.querySelector('.tag').textContent = TAGS.flip;
       f.removeAttribute('data-id');
       f.classList.add('dragging');
       f.setAttribute('aria-hidden','true');
@@ -510,7 +518,7 @@
     if (drag?.pointer!==e.pointerId) return;
     const {ghost,id} = drag;
     const bin = ghost && binAt(e);
-    if (bin) send(Number(bin.dataset.destination),id);
+    if (bin) send(Number(bin.dataset.destination),id,drag.early);
     clearDrag();
   });
   for (const type of ['pointercancel','lostpointercapture']) document.addEventListener(type,e=>{

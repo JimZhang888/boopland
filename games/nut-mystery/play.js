@@ -6,8 +6,26 @@
   ];
   const value = (h, a) => Math.sign(h) * a[abs(h) - 1];
   const split = (set, a, v) => set.filter((h) => value(h, a) === v);
-  function layout() {
-    return [s.a.filter((x) => x === 1).length, s.a.filter((x) => x === -1).length];
+  const signs = [1, 0, -1];
+  function layout(group = s.a) {
+    return [group.filter((x) => x === 1).length, group.filter((x) => x === -1).length];
+  }
+  // One optional next weighing per hypothetical result. No secret is consulted.
+  function resetPlans() {
+    s.plans = {};
+    s.preview = null;
+  }
+  function canExplore() {
+    const [a, b] = layout();
+    return !s.held && a > 0 && a === b && s.left > 0 && s.set.length > 1;
+  }
+  const candidates = () => s.preview == null ? s.set : split(s.set, s.a, s.preview);
+  const group = () => s.preview == null ? s.a : s.plans[s.preview];
+  const canPlan = () => s.left > 1 && candidates().length > 1;
+  function choose(sign) {
+    if (!split(s.set, s.a, sign).length) return;
+    s.preview = s.preview === sign ? null : sign;
+    if (s.preview != null) s.plans[sign] ??= s.a.map(() => 0);
   }
   function hints(set, n) {
     if (set.length <= 1) return [];
@@ -54,6 +72,7 @@
     revise: true,
     restore() {
       s.hints++;
+      resetPlans();
       s.a.fill(0);
       s.held = false;
     },
@@ -68,25 +87,33 @@
       while (3 ** s.left < s.set.length) s.left++;
       s.dir = s.hints = 0;
       s.log = [];
+      resetPlans();
     },
-    help: () => t('hintStars'),
-    buttons: () => [
+    help: () => t('branch') + ' ' + t('plan') + ' ' + t('hintStars'),
+    buttons: () => s.preview != null ? ['backToScale', canPlan() && 'clear'] : [
       ['weigh', t(s.held ? 'continue' : 'weigh')],
       s.risky ? ['undo', t('retry'), 'on'] : 'hint',
       'clear',
     ],
-    tip: () => t(s.risky ? 'uncertain' : 'tip'),
+    tip: () => t(s.preview != null ? (canPlan() ? 'plan' : 'see')
+      : s.risky ? 'uncertain' : canExplore() ? 'branch' : s.held && s.a.some(Boolean) ? 'carry' : 'tip'),
     act(id) {
       noticeTime = 0;
+      if (s.preview != null) {
+        if (id === 'backToScale') s.preview = null;
+        if (id === 'clear') group().fill(0);
+        return;
+      }
       if (s.held && id === 'weigh') {
         s.held = false;
         return;
       }
       if (id !== 'weigh') s.held = false;
-      if (id === 'clear') s.a.fill(0);
+      if (id === 'clear') { s.a.fill(0); resetPlans(); }
       if (id === 'hint') {
         let h = hints(s.set, s.left);
         if (h) {
+          if (h.some((v, i) => v !== s.a[i])) resetPlans();
           s.a = h;
           // Reopening the same recommendation is still one hint.
           if (s.hintedTurn !== s.log.length) s.hints++;
@@ -113,7 +140,8 @@
       s.log.push({ dir: s.dir, group: s.a.slice() });
       s.set = remaining;
       s.last = s.a.slice();
-      s.a.fill(0);
+      s.a = s.plans[s.dir]?.slice() || s.a.map(() => 0);
+      resetPlans();
       s.held = true;
       if (!s.left || s.set.length === 1)
         end(
@@ -126,23 +154,45 @@
         );
     },
     down(x, y) {
+      if (canExplore() && y >= 67 && y <= 115 && x >= 7 && x < 412) {
+        choose(signs[floor((x - 7) / 135)]);
+        return;
+      }
+      if (s.preview != null && !canPlan()) return;
       let i = s.a.findIndex((_, i) => near(x, y, ...xy(i), 42));
       if (i < 0) return;
       noticeTime = 0;
       s.held = false;
-      s.a[i] = s.a[i] === 1 ? -1 : s.a[i] === -1 ? 0 : 1;
+      if (s.preview == null) resetPlans();
+      const v = group();
+      v[i] = v[i] === 1 ? -1 : v[i] === -1 ? 0 : 1;
     },
-    hud: () => t('weigh') + ' × ' + s.left + '   ·   ? × ' + s.set.length,
+    hud: () => t('weigh') + ' × ' + s.left + '   ·   ? × ' + s.set.length +
+      (s.preview != null ? ' → ' + candidates().length : ''),
     draw() {
-      let [a, b] = layout();
+      const explore = canExplore(), set = candidates(), slots = group();
+      const [a, b] = layout(slots);
       scale(
         210,
-        64,
-        1,
+        explore ? 34 : 64,
+        explore ? 0.59 : 1,
         s.held ? s.dir : 0,
         s.held ? s.last.filter((v) => v === 1).length : a,
         s.held ? s.last.filter((v) => v === -1).length : b,
       );
+      if (explore) {
+        signs.forEach((sign, j) => {
+          const n = split(s.set, s.a, sign).length;
+          const x = 75 + j * 135, active = s.preview === sign;
+          const tooMany = n > 3 ** (s.left - 1);
+          const drafted = s.plans[sign]?.some(Boolean);
+          rect(x - 63, 68, 126, 46, active ? '#cde3c4' : n ? paper : '#e6deca',
+            active ? pine : oak, 9, active ? 3 : 1.6);
+          txt(['>', '=', '<'][j], x - 32, 91, 27, ink);
+          txt(n + (tooMany ? ' !' : ''), x + 11, 91, 23, tooMany ? red : pine, 52);
+          if (drafted) dot(x + 49, 80, 5, pine);
+        });
+      }
       s.log.forEach(({ dir, group }, j) => {
         let x = 210 + (j - (s.log.length - 1) / 2) * 135;
         rect(x - 62, 118, 124, 38, paper, oak, 6);
@@ -153,12 +203,12 @@
           if (nums.length > 3) txt(nums.slice(3).join(' '), x + d * 33, 145, 15, ink, 49);
         }
       });
-      s.a.forEach((v, i) => {
+      slots.forEach((v, i) => {
         if (s.held) v = s.last[i];
         let [x, y] = xy(i),
           q = i + 1,
-          up = s.set.includes(q),
-          down = s.set.includes(-q);
+          up = set.includes(q),
+          down = set.includes(-q);
         tile(x - 43, y - 40, 86, 81, v === 1 ? '#f7c296' : v === -1 ? '#b7dae7' : '#fff6df', ink);
         fade(up || down ? 1 : 0.42, () => sticker(x + 3, y - 3, 25, 'pup'));
         dot(x - 28, y - 25, 13, up || down ? paper : '#e6deca', oak, 1.3);

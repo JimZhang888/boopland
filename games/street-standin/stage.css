@@ -97,6 +97,10 @@ main { display:grid; gap:var(--gap); grid-template-columns:minmax(0,1fr) minmax(
 .row .hat span { color:#866442; font-size:1.2em; }
 .row .hat[aria-pressed=true] { background:#f7dfac; border-color:#c89142; }
 .row .route[aria-pressed=true] { background:#dbead9; color:#34533d; border-color:#839c77; }
+.row .route.closed:disabled { background:#f6e7d7; border:1px dashed #ad7542; color:#85461e; opacity:1; }
+#cut { background:#fff0cc; color:#774923; border:1px solid #d7b374; padding:5px 10px; min-width:0; max-width:47%; overflow-wrap:anywhere; }
+#cut::before { content:"⇄"; margin-right:4px; }
+@media(max-width:430px){#cut { font-size:13px; padding:5px; } #heading { font-size:16px; overflow-wrap:anywhere; } }
 .row .route.exposed { background:#f5d8c8; color:#8e3d2b; border-color:#bd684c; }
 .row .role { border:0; background:none; box-shadow:none; gap:1px; padding:0; }
 .row small { display:none; }

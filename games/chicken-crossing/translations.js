@@ -1,5 +1,6 @@
 BooplandI18n.register('crossing', {
   'zh-CN': {
+    chick: "绕路去接小黄鸡。", nest: "送到对岸的草窝。", rescued: "已送回 {n} 只",
     pageTitle: '小鸡过马路 · Boopland', name: '小鸡过马路', intro: '穿过车流，等火车走远，踩着漂木，再往前一步。',
     distance: '走过的路', steps: '步', best: '最远', soundOn: '开启音效', soundOff: '关闭音效', help: '怎么玩', pause: '暂停', canvas: '小鸡过马路。方向键或 WASD 移动；点画面前进，滑动转向。',
     sceneNote: '往前一点，风景就不一样。', eyebrow: '一场小小的出走', start: '出发吧 ↗', again: '重新出发', introControls: '方向键 / WASD · 轻点前进，滑动转向',
@@ -9,6 +10,7 @@ BooplandI18n.register('crossing', {
     resume: '继续走 ↗', pauseTitle: '歇一小会儿', pauseText: '风景和车流都在等你。准备好了，再继续。', deathTitle: '这次，走到这里。', car: '没躲过这辆小车。下一次，留一点空隙。', train: '火车来了！看到红灯，先停在草地上。', water: '扑通！下一步，记得落在木头上。', drift: '木头漂得太远了。下次早点跳回岸边。', idleReason: '小鸡打了个盹。下一次，别忘了继续向前。', newBest: '新纪录！又走远了一点。', record: '最远纪录 · {score} 步', warning: '火车将至 · 先等一等', hurry: '继续向前 · {seconds} 秒', milestone: '{score} 步！下一个路口见。', roadTip: '车流有空隙，等一等再跳。', riverTip: '踩稳木头，别漂出边界。', railTip: '红灯亮起时，先在岸边等。', grassTip: '在草地上，看看前面的路。', pausedStatus: '已暂停', readyStatus: '准备好一场小小的冒险。', deadStatus: '再试一次，走得更远。', blocked: '前面有树或石头，绕一下。'
   },
   en: {
+    chick: "Hop over to the yellow chick.", nest: "Bring it to the nest across the way.", rescued: "Home safe × {n}",
     pageTitle: 'Little Chicken Crossing · Boopland', name: 'Little Chicken Crossing', intro: 'Find a gap, let the train pass, ride a drifting log. Just one more hop.',
     distance: 'Distance', steps: 'steps', best: 'Best', soundOn: 'Turn sound on', soundOff: 'Turn sound off', help: 'How to play', pause: 'Pause', canvas: 'Chicken crossing game. Move with arrows or WASD; tap to hop forward, swipe to turn.',
     sceneNote: 'A little further, a new little view.', eyebrow: 'A tiny adventure outdoors', start: 'Let’s wander ↗', again: 'Start again', introControls: 'Arrows / WASD · Tap forward, swipe to turn',
@@ -18,6 +20,7 @@ BooplandI18n.register('crossing', {
     resume: 'Keep wandering ↗', pauseTitle: 'A little breather', pauseText: 'The scenery and traffic can wait. Carry on when you’re ready.', deathTitle: 'A good little journey.', car: 'That car was a little too close. Leave a bigger gap next time.', train: 'Here comes the train! Wait on the grass when the red lights flash.', water: 'Splash! Make sure the next hop lands on a log.', drift: 'That log drifted too far. Hop back to shore a little sooner.', idleReason: 'Our chicken had a little nap. Keep exploring next time.', newBest: 'A new best! A little further again.', record: 'Personal best · {score} steps', warning: 'Train approaching · Please wait', hurry: 'Keep moving forward · {seconds}s', milestone: '{score} steps! On to the next crossing.', roadTip: 'Wait for a gap in the traffic.', riverTip: 'Stay on the logs, away from the edges.', railTip: 'Red lights? Wait on the grass.', grassTip: 'A quiet spot to look ahead.', pausedStatus: 'Paused', readyStatus: 'Ready for a little adventure.', deadStatus: 'One more try. A little further.', blocked: 'A tree or rock is in the way. Go around.'
   },
   ja: {
+    chick: "ひよこを迎えに行こう。", nest: "向こう岸の巣へ届けよう。", rescued: "お届け {n} 羽",
     pageTitle: 'ひよこの道わたり · Boopland', name: 'ひよこの道わたり', intro: '車のすき間を見つけ、電車を待ち、丸太に乗って。もう一歩だけ。',
     distance: '歩いた道', steps: '歩', best: '最高', soundOn: '音をオン', soundOff: '音をオフ', help: '遊び方', pause: '一時停止', canvas: 'ひよこの道わたり。矢印キーか WASD で移動。タップで前進、スワイプで方向を選択。',
     sceneNote: 'もう少し先には、新しい景色。', eyebrow: '小さなおでかけ', start: '出発しよう ↗', again: 'もう一度', introControls: '矢印 / WASD · タップで前進、スワイプで方向転換',
@@ -27,6 +30,7 @@ BooplandI18n.register('crossing', {
     resume: '続きを歩こう ↗', pauseTitle: 'ちょっとひと休み', pauseText: '景色も車も待っています。準備ができたら続きを。', deathTitle: '今日はここまで。', car: '車が近すぎたみたい。次はもう少し待ってみよう。', train: '電車が来た！赤い点滅を見たら草地で待とう。', water: 'ぽちゃん！次は丸太の上に着地しよう。', drift: '丸太が遠くへ流れたよ。少し早めに岸へ戻ろう。', idleReason: 'ひよこがうとうと。次は忘れずに前へ進もう。', newBest: '新記録！また少し遠くへ。', record: '最高記録 · {score} 歩', warning: '電車が来ます · 待ちましょう', hurry: '前へ進もう · あと {seconds} 秒', milestone: '{score} 歩！次の道へ。', roadTip: '車のすき間を待とう。', riverTip: '丸太に乗って、端に注意。', railTip: '赤い点滅なら草地で待とう。', grassTip: '草地で先の道を見てみよう。', pausedStatus: '一時停止中', readyStatus: '小さな冒険へ出かけよう。', deadStatus: 'もう一度、少し遠くへ。', blocked: '木か岩があるよ。回り道しよう。'
   },
   ko: {
+    chick: "노란 병아리를 데려가요.", nest: "건너편 둥지까지 데려다줘요.", rescued: "귀가한 병아리 {n}마리",
     pageTitle: '병아리 길 건너기 · Boopland', name: '병아리 길 건너기', intro: '차 사이를 지나고, 기차를 기다리고, 통나무를 타고. 한 걸음만 더.',
     distance: '걸어온 길', steps: '걸음', best: '최고', soundOn: '소리 켜기', soundOff: '소리 끄기', help: '게임 방법', pause: '일시정지', canvas: '병아리 길 건너기. 방향키나 WASD로 이동, 탭으로 전진, 스와이프로 방향 선택.',
     sceneNote: '조금만 더 가면 새로운 풍경.', eyebrow: '아주 작은 나들이', start: '출발해요 ↗', again: '다시 출발', introControls: '방향키 / WASD · 탭으로 전진, 스와이프로 방향 전환',
@@ -36,6 +40,7 @@ BooplandI18n.register('crossing', {
     resume: '계속 걸어요 ↗', pauseTitle: '잠깐 쉬어가요', pauseText: '풍경도 차도 기다리고 있어요. 준비되면 다시 출발해요.', deathTitle: '이번 여행은 여기까지.', car: '차와 너무 가까웠어요. 다음에는 틈을 더 기다려봐요.', train: '기차가 왔어요! 빨간불이 깜박이면 풀밭에서 기다려요.', water: '풍덩! 다음에는 통나무 위에 착지해요.', drift: '통나무가 너무 멀리 갔어요. 조금 더 일찍 강가로 뛰어요.', idleReason: '병아리가 졸았어요. 다음에는 계속 앞으로 가요.', newBest: '새 기록! 조금 더 멀리 왔어요.', record: '최고 기록 · {score}걸음', warning: '기차가 와요 · 잠깐 기다려요', hurry: '앞으로 가요 · {seconds}초', milestone: '{score}걸음! 다음 길로 가요.', roadTip: '차 사이의 틈을 기다려요.', riverTip: '통나무 위에서 가장자리를 조심해요.', railTip: '빨간불에는 풀밭에서 기다려요.', grassTip: '풀밭에서 앞길을 살펴봐요.', pausedStatus: '일시정지', readyStatus: '작은 모험을 떠날 준비.', deadStatus: '한 번 더, 조금 더 멀리.', blocked: '나무나 바위가 있어요. 돌아가요.'
   },
   fr: {
+    chick: "Va chercher le poussin.", nest: "Ramène-le au nid en face.", rescued: "À l’abri × {n}",
     pageTitle: 'La traversée du poussin · Boopland', name: 'La traversée du poussin', intro: 'Trouvez un passage, laissez passer le train, montez sur un rondin. Encore un petit saut.',
     distance: 'Parcours', steps: 'pas', best: 'Record', soundOn: 'Activer le son', soundOff: 'Couper le son', help: 'Comment jouer', pause: 'Pause', canvas: 'Jeu de traversée. Flèches ou WASD pour bouger ; touchez pour avancer, glissez pour tourner.',
     sceneNote: 'Un peu plus loin, un nouveau paysage.', eyebrow: 'Une toute petite escapade', start: 'En route ↗', again: 'Recommencer', introControls: 'Flèches / WASD · Touchez pour avancer, glissez pour tourner',
@@ -45,6 +50,7 @@ BooplandI18n.register('crossing', {
     resume: 'On continue ↗', pauseTitle: 'Une petite pause', pauseText: 'Le paysage et les voitures vous attendent. Reprenez quand vous voulez.', deathTitle: 'Un joli petit voyage.', car: 'Cette voiture était un peu trop près. Attendez une plus grande ouverture.', train: 'Le train arrive ! Au feu rouge, attendez sur l’herbe.', water: 'Plouf ! Au prochain saut, visez un rondin.', drift: 'Ce rondin est parti trop loin. Rejoignez la rive plus tôt.', idleReason: 'Le poussin s’est assoupi. N’oubliez pas d’avancer.', newBest: 'Nouveau record ! Encore un peu plus loin.', record: 'Record personnel · {score} pas', warning: 'Un train approche · Patientez', hurry: 'Continuez à avancer · {seconds} s', milestone: '{score} pas ! En route pour la suite.', roadTip: 'Attendez une ouverture entre les voitures.', riverTip: 'Restez sur les rondins, loin des bords.', railTip: 'Feux rouges ? Attendez sur l’herbe.', grassTip: 'Un coin tranquille pour regarder devant.', pausedStatus: 'En pause', readyStatus: 'Prêt pour une petite aventure.', deadStatus: 'Un nouvel essai, un peu plus loin.', blocked: 'Un arbre ou un rocher bloque le passage.'
   },
   de: {
+    chick: "Hol das gelbe Küken ab.", nest: "Bring es zum Nest gegenüber.", rescued: "Gerettet × {n}",
     pageTitle: 'Küken auf Wanderschaft · Boopland', name: 'Küken auf Wanderschaft', intro: 'Eine Lücke finden, den Zug vorbeilassen, auf Baumstämmen treiben. Noch ein kleiner Hüpfer.',
     distance: 'Strecke', steps: 'Schritte', best: 'Rekord', soundOn: 'Ton einschalten', soundOff: 'Ton ausschalten', help: 'Spielanleitung', pause: 'Pause', canvas: 'Küken-Spiel. Pfeiltasten oder WASD zum Bewegen. Tippen zum Vorwärtshüpfen, Wischen für die Richtung.',
     sceneNote: 'Ein Stück weiter wartet eine neue Aussicht.', eyebrow: 'Ein kleiner Ausflug', start: 'Los geht’s ↗', again: 'Neu anfangen', introControls: 'Pfeile / WASD · Tippen nach vorne, Wischen zum Lenken',
@@ -54,6 +60,7 @@ BooplandI18n.register('crossing', {
     resume: 'Weiterwandern ↗', pauseTitle: 'Eine kleine Verschnaufpause', pauseText: 'Landschaft und Verkehr warten auf dich. Weiter geht’s, wenn du bereit bist.', deathTitle: 'Eine schöne kleine Reise.', car: 'Das Auto war etwas zu nah. Nächstes Mal eine größere Lücke abwarten.', train: 'Der Zug ist da! Bei blinkendem Rot auf dem Gras warten.', water: 'Platsch! Beim nächsten Sprung auf einem Stamm landen.', drift: 'Der Stamm trieb zu weit. Nächstes Mal früher ans Ufer springen.', idleReason: 'Das Küken ist eingenickt. Vergiss nicht, weiterzugehen.', newBest: 'Neuer Rekord! Wieder etwas weiter.', record: 'Eigener Rekord · {score} Schritte', warning: 'Zug nähert sich · Bitte warten', hurry: 'Weiter nach vorne · {seconds} s', milestone: '{score} Schritte! Weiter zur nächsten Straße.', roadTip: 'Eine Lücke zwischen den Autos abwarten.', riverTip: 'Auf den Stämmen bleiben, weg vom Rand.', railTip: 'Rotes Licht? Auf dem Gras warten.', grassTip: 'Ein ruhiger Ort, um vorauszuschauen.', pausedStatus: 'Pausiert', readyStatus: 'Bereit für ein kleines Abenteuer.', deadStatus: 'Noch ein Versuch. Ein Stück weiter.', blocked: 'Ein Baum oder Stein steht im Weg.'
   },
   es: {
+    chick: "Recoge al pollito.", nest: "Llévalo al nido del otro lado.", rescued: "A salvo × {n}",
     pageTitle: 'El paseo del pollito · Boopland', name: 'El paseo del pollito', intro: 'Busca un hueco, deja pasar el tren y súbete a un tronco. Solo un saltito más.',
     distance: 'Recorrido', steps: 'pasos', best: 'Récord', soundOn: 'Activar sonido', soundOff: 'Silenciar', help: 'Cómo jugar', pause: 'Pausa', canvas: 'Juego del pollito. Flechas o WASD para moverte; toca para avanzar y desliza para girar.',
     sceneNote: 'Un poco más lejos, un nuevo paisaje.', eyebrow: 'Una pequeña escapada', start: '¡En marcha! ↗', again: 'Volver a empezar', introControls: 'Flechas / WASD · Toca para avanzar, desliza para girar',
@@ -63,6 +70,7 @@ BooplandI18n.register('crossing', {
     resume: 'Seguir paseando ↗', pauseTitle: 'Un pequeño descanso', pauseText: 'El paisaje y los coches pueden esperar. Continúa cuando quieras.', deathTitle: 'Un bonito paseo.', car: 'Ese coche estaba demasiado cerca. Espera un hueco mayor la próxima vez.', train: '¡Llega el tren! Con luces rojas, espera en la hierba.', water: '¡Plaf! En el próximo salto, aterriza sobre un tronco.', drift: 'El tronco se fue muy lejos. Salta a la orilla un poco antes.', idleReason: 'El pollito se quedó dormido. No olvides seguir avanzando.', newBest: '¡Nuevo récord! Un poco más lejos.', record: 'Récord personal · {score} pasos', warning: 'Se acerca un tren · Espera', hurry: 'Sigue avanzando · {seconds} s', milestone: '¡{score} pasos! Al siguiente cruce.', roadTip: 'Espera un hueco entre los coches.', riverTip: 'Sigue en los troncos, lejos del borde.', railTip: '¿Luz roja? Espera en la hierba.', grassTip: 'Un rincón tranquilo para mirar adelante.', pausedStatus: 'En pausa', readyStatus: 'Todo listo para una pequeña aventura.', deadStatus: 'Otro intento. Un poco más lejos.', blocked: 'Un árbol o una roca bloquea el camino.'
   },
   'pt-BR': {
+    chick: "Busque o pintinho.", nest: "Leve-o ao ninho do outro lado.", rescued: "A salvo × {n}",
     pageTitle: 'A travessia do pintinho · Boopland', name: 'A travessia do pintinho', intro: 'Ache uma brecha, espere o trem e pegue carona num tronco. Só mais um pulinho.',
     distance: 'Caminho', steps: 'passos', best: 'Recorde', soundOn: 'Ligar som', soundOff: 'Desligar som', help: 'Como jogar', pause: 'Pausar', canvas: 'Jogo de travessia. Setas ou WASD para mover; toque para avançar e deslize para virar.',
     sceneNote: 'Um pouco adiante, uma nova paisagem.', eyebrow: 'Uma pequena escapada', start: 'Vamos passear ↗', again: 'Recomeçar', introControls: 'Setas / WASD · Toque para avançar, deslize para virar',
@@ -72,6 +80,7 @@ BooplandI18n.register('crossing', {
     resume: 'Continuar o passeio ↗', pauseTitle: 'Uma pequena pausa', pauseText: 'A paisagem e o trânsito esperam. Continue quando estiver pronto.', deathTitle: 'Um belo pequeno passeio.', car: 'Esse carro estava perto demais. Espere uma brecha maior na próxima.', train: 'O trem chegou! Com a luz vermelha, espere na grama.', water: 'Tchibum! No próximo pulo, caia sobre um tronco.', drift: 'O tronco foi longe demais. Pule para a margem um pouco antes.', idleReason: 'O pintinho cochilou. Não esqueça de seguir em frente.', newBest: 'Novo recorde! Um pouco mais longe.', record: 'Recorde pessoal · {score} passos', warning: 'O trem está chegando · Espere', hurry: 'Continue avançando · {seconds} s', milestone: '{score} passos! Vamos para a próxima rua.', roadTip: 'Espere uma brecha entre os carros.', riverTip: 'Fique nos troncos, longe das bordas.', railTip: 'Luz vermelha? Espere na grama.', grassTip: 'Um cantinho tranquilo para olhar adiante.', pausedStatus: 'Em pausa', readyStatus: 'Tudo pronto para uma pequena aventura.', deadStatus: 'Mais uma tentativa. Um pouco mais longe.', blocked: 'Uma árvore ou pedra está no caminho.'
   },
   "vi": {
+    chick: "Đón gà con màu vàng.", nest: "Đưa về tổ bên kia.", rescued: "Đã về tổ × {n}",
     "pageTitle": "Gà con qua đường · Boopland",
     "name": "Gà con qua đường",
     "intro": "Né xe, chờ tàu đi qua rồi nhảy lên khúc gỗ trôi.",
@@ -135,6 +144,7 @@ BooplandI18n.register('crossing', {
     "blocked": "Gặp cây hoặc đá. Hãy đi vòng."
   },
   "tr": {
+    chick: "Sarı civcivi al.", nest: "Karşıdaki yuvaya götür.", rescued: "Kurtarılan × {n}",
     "pageTitle": "Civciv karşıya geçiyor · Boopland",
     "name": "Civciv karşıya geçiyor",
     "intro": "Trafiği geç, treni bekle, yüzen kütüklere atla.",
@@ -198,6 +208,7 @@ BooplandI18n.register('crossing', {
     "blocked": "Yolda ağaç veya taş var. Etrafından dolaş."
   },
   "id": {
+    chick: "Jemput anak ayam kuning.", nest: "Antar ke sarang di seberang.", rescued: "Selamat × {n}",
     "pageTitle": "Ayam Menyeberang · Boopland",
     "name": "Ayam Menyeberang",
     "intro": "Hindari mobil, tunggu kereta lewat, lalu lompat ke batang kayu.",
@@ -261,6 +272,7 @@ BooplandI18n.register('crossing', {
     "blocked": "Ada pohon atau batu. Cari jalan memutar."
   },
   "zh-TW": {
+    chick: "繞路去接小黃雞。", nest: "送到對岸的草窩。", rescued: "已送回 {n} 隻",
     "pageTitle": "小雞過馬路 · Boopland",
     "name": "小雞過馬路",
     "intro": "穿過車流，等火車走遠，踩著漂木，再往前一步。",
@@ -324,6 +336,7 @@ BooplandI18n.register('crossing', {
     "blocked": "前面有樹或石頭，繞一下。"
   },
   "ru": {
+    chick: "Подбери цыплёнка.", nest: "Отнеси его в гнездо напротив.", rescued: "Спасено × {n}",
     "pageTitle": "Цыплёнок на дороге · Boopland",
     "name": "Цыплёнок на дороге",
     "intro": "Пропустите машины и поезд, затем прыгайте по брёвнам.",
@@ -387,6 +400,7 @@ BooplandI18n.register('crossing', {
     "blocked": "Впереди дерево или камень. Обойди его."
   },
   "it": {
+    chick: "Raggiungi il pulcino.", nest: "Portalo al nido di fronte.", rescued: "In salvo × {n}",
     "pageTitle": "Pulcino in strada · Boopland",
     "name": "Pulcino in strada",
     "intro": "Evita le auto, aspetta il treno e salta sui tronchi.",

@@ -200,6 +200,32 @@
     if (!route) return fail('path');
     u.ap--; moveUnit(b, u, route.path); outcome(s); return ok();
   }
+  // A single coordinated swap belongs to the squad, outside the inherited skill pool.
+  function relayGuard(s, id, partner) {
+    const a = beastById(s, id), b = beastById(s, partner);
+    return a.parents.some(p => b.parents.includes(p)) ? 3 : 1;
+  }
+  function canRelay(s, id, x, y) {
+    const e = checkActor(s, id); if (e) return e;
+    const b = s.battle, u = unitById(s, id), other = occupied(b, x, y);
+    if (b.relayUsed) return 'relay';
+    if (u.ap < 1) return 'ap';
+    if (!other || other.team !== 'ally' || other === u) return 'target';
+    if (u.root || other.root) return 'root';
+    return dist(u, other) === 1 ? null : 'range';
+  }
+  function relay(s, id, x, y) {
+    const e = canRelay(s, id, x, y); if (e) return fail(e);
+    const b = s.battle, u = unitById(s, id), other = occupied(b, x, y);
+    const from = { x: u.x, y: u.y }, guard = relayGuard(s, id, other.id);
+    b.relayUsed = true; u.ap--;
+    moveUnit(b, u, [{ x, y }]); moveUnit(b, other, [from]);
+    for (const unit of [u, other]) if (unit.hp > 0) {
+      const value = Math.min(18 - unit.shield, guard);
+      unit.shield += value; event(b, 'shield', id, unit.id, value);
+    }
+    outcome(s); return ok();
+  }
   function canUse(s, id, skill, x, y) {
     const e = checkActor(s, id); if (e) return e;
     if (!skillId(skill)) return 'skill';
@@ -260,7 +286,7 @@
     if (outcome(s)) return ok();
     s.turns++;
     if (b.round >= 30) { s.phase = 'defeat'; return ok(); }
-    b.round++;
+    b.round++; delete b.relayUsed;
     for (const u of b.units.filter(u => u.team === 'ally' && u.hp > 0)) {
       u.ap = u.maxAp; u.shield = has(u, 'guardian') ? 2 : 0;
       if (has(u, 'mossy')) u.hp = Math.min(u.maxHp, u.hp + 1);
@@ -330,6 +356,7 @@
     if (s.battle === null) return ['camp', 'breed'].includes(s.phase);
     const b = s.battle;
     if (!b || !int(b.round, 1, 30) || !int(b.stage, 0, 3) || b.generation !== s.generation || !Array.isArray(b.map) || b.map.length !== H || b.map.some(r => !Array.isArray(r) || r.length !== W || r.some(v => !enumId(v, ['.', '#', 'c', 'i', 'n'])))) return false;
+    if (b.relayUsed !== undefined && typeof b.relayUsed !== 'boolean') return false;
     if (!Array.isArray(b.units) || b.units.length < 7 || b.units.length > 9 || !unique(b.units.map(u => u?.id)) || b.units.filter(u => u?.team === 'ally').length !== 4) return false;
     const cells = new Set();
     for (const u of b.units) {
@@ -357,6 +384,6 @@
     } catch { return null; }
   }
   return Object.freeze({ VERSION, W, H, JOBS, TRAITS, SKILLS, STARTERS, MAPS, newGame, stats, beastById, unitById,
-    occupied, pathTo, lineOfSight, effectiveRange, startBattle, move, canUse, useSkill, endTurn, chooseReward,
+    occupied, pathTo, lineOfSight, effectiveRange, startBattle, move, relayGuard, canRelay, relay, canUse, useSkill, endTurn, chooseReward,
     offspring, pairings, breed, retry, serialize, restore, validate, dist, inside, clone });
 });

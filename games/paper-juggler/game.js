@@ -10,6 +10,7 @@
   const pointers=new Map(), keys=new Map();
   const oldKey='boopland.paper-juggler.best.v1', storeKey='boopland.paper-juggler.shows.v2';
   const modes=['challenge','practice','free'];
+  const shows=['classic','mixed','encore'];
   const count=Act.acts.length;
   const number=n=>Number.isSafeInteger(n)&&n>=0?n:0;
   const safe=r=>({score:number(r?.score),streak:number(r?.streak),stars:r?.stars<=3?number(r?.stars):0});
@@ -24,13 +25,14 @@
     } catch {temporary=true}
     const classic=safe(data.classic);
     classic.score=Math.max(legacy,classic.score);
-    return {classic,mixed:safe(data.mixed),acts:Act.acts.map((_,i)=>safe(data.acts?.[i]))};
+    return {classic,mixed:safe(data.mixed),encore:safe(data.encore),sets:number(data.sets),acts:Act.acts.map((_,i)=>safe(data.acts?.[i]))};
   }
   const book=read();
   function save(){
     if(!act || act.practice) return;
     const newer=read();
-    for(const k of ['classic','mixed']) book[k]=merge(book[k],newer[k]);
+    book.sets=Math.max(book.sets,newer.sets,act.sets||0);
+    for(const k of shows) book[k]=merge(book[k],newer[k]);
     book.acts.forEach((r,i)=>book.acts[i]=merge(r,newer.acts[i]));
     const r=record();
     r.score=Math.max(act.score,r.score);
@@ -64,7 +66,7 @@
     $('selection').textContent=program();
     const r=record();
     $('record').textContent=(mode==='challenge'?stars(r.stars)+'  ·  ':'')+
-      (mode==='practice'?t('unlimited'):t('best')+' '+r.score+' · ×'+r.streak);
+      (mode==='practice'?t('unlimited'):mode==='free'&&free==='encore'?t('mostSets')+' '+book.sets:t('best')+' '+r.score+' · ×'+r.streak);
     $('task').textContent=mode==='practice'?t('drill')+' · '+t('name'+index):target();
     $('hint').textContent=t(mode==='free'?free+'Hint':'hint'+index);
     $('speed').hidden=mode!=='practice';
@@ -76,6 +78,7 @@
     $('act-number').textContent=mode==='free'?['Ⅰ','Ⅱ','Ⅲ'][act.balls.length-1]:(index+1);
     $('act-name').textContent=mode==='challenge'?target(true):
       mode==='practice'?speedText()+' · '+t('catches')+' '+act.catches:
+      act.order?'✓ '+act.sets+'  ·  '+(act.beat+1)+'/3  '+t(act.request):
       (free==='classic'?t('act'+act.balls.length):t('mixed'))+' · '+t('best')+' '+record().score;
     $('score').textContent=String(act.score).padStart(4,'0');
     $('streak').textContent='×'+act.streak;
@@ -103,7 +106,7 @@
     body.replaceChildren();
     if(help){
       for(const [label,text] of [['stageLabel','controls'],['high','moves'],['challenge','challengeHelp'],
-        ['practice','practiceHelp'],['free','freeHelp'],['score','points']]) {
+        ['practice','practiceHelp'],['free','freeHelp'],['encore','encoreHint'],['score','points']]) {
         const p=document.createElement('p'), b=document.createElement('strong');
         b.textContent=t(label)+'  ';
         p.append(b,t(text));body.append(p);
@@ -111,6 +114,10 @@
     }else {
       const r=record(), lines=[program()];
       if(mode==='challenge') lines.push(target(true));
+      if(act.order) {
+        lines.push('✓ '+act.sets+' · '+t('mostSets')+' '+book.sets);
+        if(paused) lines.push(act.order.map((k,i)=>(i<act.beat?'✓ ':'')+t(k)).join(' → '));
+      }
       if(finale) lines[0]+='   ·   ★ '+book.acts.reduce((n,r)=>n+r.stars,0)+' / '+count*3;
       lines.push(t('score')+' '+act.score+'  ·  '+t('streak')+' ×'+act.longest+'  ·  '+t('perfect')+' '+act.tricks.perfect);
       if(!act.practice)lines.push(t('best')+' '+r.score+'  ·  ×'+r.streak);
@@ -153,7 +160,7 @@
     stage.innerHTML=Art.print(L);
     stage.classList.toggle('preview',!act);
     if(!act){
-      const types=mode==='free'?(free==='mixed'?['ring','ball','scarf']:['ball','ball','ball']):
+      const types=mode==='free'?(free!=='classic'?['ring','ball','scarf']:['ball','ball','ball']):
         index===0||index===1||index===4?['ball','ball','ball']:
         index===2?['ring','ball','ring']:index<6?['ball','scarf','ball']:['ring','ball','scarf'];
       $('props').innerHTML=Art.preview(L,types);
@@ -248,7 +255,7 @@
     feedback[side]={at:act.time,good:true,gain,perfect:flags.perfect};
     const key=['switches','weave','pairs','high'].find(k=>flags[k]);
     if(key)announce(key,.58);
-    else if(!act.sheet && [4,12].includes(act.catches))announce(free==='mixed'?'mixed':'act'+act.balls.length);
+    else if(!act.sheet && [4,12].includes(act.catches))announce(free!=='classic'?'mixed':'act'+act.balls.length);
     hud();render();
     if(act.ended)end();
   }
@@ -303,7 +310,7 @@
     (state==='ended'||state==='paused'?$('primary'):$('help')).focus({preventScroll:true});
   }
   function change(by){
-    if(mode==='free')free=free==='classic'?'mixed':'classic';
+    if(mode==='free')free=shows[(shows.indexOf(free)+by+shows.length)%shows.length];
     else index=(index+by+count)%count;
     briefing();drawSet();
   }

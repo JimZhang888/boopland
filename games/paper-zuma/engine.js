@@ -78,6 +78,7 @@
       this.score = this.entryScore = score;
       this.elapsed = this.accumulator = this.cooldown = this.slowTime = 0;
       this.charge = 0;
+      this.bank = false;
       this.cleared = this.shotsFired = this.maxCombo = 0;
       this.chain = [];
       this.shots = [];
@@ -136,11 +137,15 @@
       this.events.push({ type: 'slow' });
       return true;
     }
+    toggleBank() {
+      if (this.phase !== 'playing') return false;
+      this.bank = !this.bank; return true;
+    }
     fire(angle) {
       if (this.phase !== 'playing' || this.cooldown > 0 || !Number.isFinite(angle)) return false;
       const dx = Math.cos(angle), dy = Math.sin(angle);
       this.shots.push({ x: this.origin.x + dx * 48, y: this.origin.y + dy * 48,
-        vx: dx * 1000, vy: dy * 1000, color: this.current });
+        vx: dx * 1000, vy: dy * 1000, color: this.current, bank: this.bank });
       this.current = this.next;
       this.next = this.pickColor();
       this.cooldown = 0.23;
@@ -159,6 +164,24 @@
         if (t !== null && (!hit || t < hit.t)) hit = { index: i, t, point };
       }
       return hit;
+    }
+    // The guide and the live shot share a swept test on each side of the reflection.
+    travel(shot, dt, points) {
+      const tx = shot.vx ? ((shot.vx > 0 ? WIDTH - RADIUS : RADIUS) - shot.x) / shot.vx : Infinity;
+      const ty = shot.vy ? ((shot.vy > 0 ? HEIGHT - RADIUS : RADIUS) - shot.y) / shot.vy : Infinity;
+      const edge = Math.min(tx, ty);
+      const reflect = shot.bank && edge >= 0 && edge <= dt;
+      const span = reflect ? edge : dt;
+      const dx = shot.vx * span, dy = shot.vy * span;
+      const hit = span > 0 ? this.trace(shot.x, shot.y, dx, dy) : null;
+      shot.x += dx * (hit ? hit.t : 1);
+      shot.y += dy * (hit ? hit.t : 1);
+      if (points) points.push({ x: shot.x, y: shot.y });
+      if (hit || !reflect) return hit;
+      if (tx <= ty + 1e-9) shot.vx *= -1;
+      if (ty <= tx + 1e-9) shot.vy *= -1;
+      shot.bank = false;
+      return dt > span ? this.travel(shot, dt - span, points) : null;
     }
     insert(hitIndex, color, x, y) {
       const target = this.chain[hitIndex];
@@ -232,14 +255,13 @@
       }
       if (this.phase !== 'playing') return;
       for (let i = this.shots.length - 1; i >= 0; i--) {
-        const shot = this.shots[i], dx = shot.vx * dt, dy = shot.vy * dt;
-        const hit = this.trace(shot.x, shot.y, dx, dy);
+        const shot = this.shots[i];
+        const hit = this.travel(shot, dt);
         if (hit) {
           this.shots.splice(i, 1);
-          this.insert(hit.index, shot.color, shot.x + dx * hit.t, shot.y + dy * hit.t);
+          this.insert(hit.index, shot.color, shot.x, shot.y);
           if (this.phase !== 'playing') break;
         } else {
-          shot.x += dx; shot.y += dy;
           if (shot.x < -40 || shot.x > WIDTH + 40 || shot.y < -40 || shot.y > HEIGHT + 40) {
             this.shots.splice(i, 1);
           }

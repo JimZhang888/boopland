@@ -534,6 +534,6 @@ button:enabled:not(.cell):active { transform: translateY(1px) }
 h1::after { inset-inline: 0; }
 dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 @media (min-width: 721px) and (min-height: 481px) {
-  .mode-switch button:is(:lang(ru), :lang(it)) { gap: 3px; font-size: 15px; padding-inline: 3px; }
-  .mode-switch button:is(:lang(ru), :lang(it)) .icon { width: 19px; height: 19px; }
+  .mode-switch button:is(:lang(ru), :lang(it), :lang(id)) { gap: 3px; font-size: 15px; padding-inline: 3px; }
+  .mode-switch button:is(:lang(ru), :lang(it), :lang(id)) .icon { width: 19px; height: 19px; }
 }

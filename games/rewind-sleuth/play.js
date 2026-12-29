@@ -16,6 +16,21 @@
       p = clamp((s.u - times[j] + 0.66) / 1.32) || 0;
     return [mix(a[0], b[0], p) + 16, mix(a[1], b[1], p) - 12 - 70 * sin(p * PI), j, p];
   }
+  function film(twins) {
+    const remix=twins||data.grades[L];
+    const roll=remix?Math.random:R;
+    s.k=remix?floor(roll()*3):L%3;
+    s.twins=twins;
+    s.u=s.errors=0;
+    s.stamps=[];
+    s.route=shuffle(seq(6),roll);
+    s.times=seq(2+floor(L/4), i=>1.6+7*i/(1+floor(L/4))+(roll()-.5)*.6);
+    // Simultaneous parcels never have the same sender or recipient. At mid-flight
+    // the column shift keeps their centres at least 42 sketch units apart.
+    const offset=roll()<.5?1:2;
+    s.decoy=twins?s.route.map(i=>3*floor(i/3)+(i+offset)%3):shuffle(seq(6),roll);
+    drag=false;
+  }
   function seek(x) {
     s.u = clamp((x - 34) / 352) * 10;
   }
@@ -28,21 +43,22 @@
     live: true,
     running: () => s.auto,
     init() {
-      s.k = L % 3;
-      s.u = s.errors = 0;
-      s.auto = true;
-      s.stamps = [];
-      s.route = shuffle(seq(6), R);
-      s.times = seq(2 + floor(L / 4), (i) => 1.6 + (7 * i) / (1 + floor(L / 4)) + (R() - 0.5) * 0.6);
-      s.decoy = shuffle(seq(6), R);
-      drag = false;
+      film(Boolean(data.grades[L]));
+      s.auto=true;
     },
+    tip: () => t(s.twins?'twinsTip':'tip'),
+    help: () => t('twinsGuide'),
     buttons: () => [
       ['play', s.auto ? 'Ⅱ' : '▶'],
       ['slow', t('slow'), rate < 1 ? 'on' : ''],
       ['back', '↶ 0s'],
+      ['twins', t('twins'), s.stamps.length?'disabled':s.twins?'on':''],
     ],
     act(i) {
+      if (i==='twins'&&!s.stamps.length) {
+        film(!s.twins);
+        s.auto=false;
+      }
       if (i === 'play') {
         if (s.u >= 10) s.u = 0;
         s.auto = !s.auto;
@@ -69,8 +85,20 @@
         seek(x);
         return;
       }
+      const stamp=s.stamps.findIndex((u,i)=>abs(x-168-61*i)<=24&&y>=22&&y<=61);
+      if(stamp>=0){s.u=s.stamps[stamp];s.auto=false;return;}
       let [a, b, j, p] = point(s.route, s.times);
+      if(s.twins){
+        const [u,v]=point(s.decoy,s.times);
+        if(hypot(a-u,b-v)<30&&near(x,y,a,b,42)){
+          tell('overlap','',.55);return;
+        }
+        if(hypot(x-u,y-v)<hypot(x-a,y-b)){
+          s.errors++;tell('wrong','',.7);return;
+        }
+      }
       if (near(x, y, a, b, 42) && j === s.stamps.length && p > 0.04 && p < 0.96) {
+        noticeTime=0;
         s.stamps.push(s.u);
         flash(a, b);
         if (s.stamps.length === s.times.length)
@@ -102,16 +130,20 @@
       for (let j of [0, 1, 2]) {
         let x = 77 + 133 * j;
         rect(x - 25, 187, 50, 8, '#f2cab3');
-        if (L % 3 === 0) {
+        if (s.k === 0) {
           rect(x - 18, 171, 36, 16, paper, oak, 3);
           rect(x - 18, 173, 36, 5, pink, null);
           if (j === 0) fruit(x, 166, 8);
-        } else if (L % 3 === 1) {
+        } else if (s.k === 1) {
           letter(x, 174, 18);
         } else gift(x, 174, 15);
       }
       token(56, 49, 30, '', paper);
       prop(s.k, 56, 49, 21);
+      if(s.twins){
+        token(112,46,24,'',sky);
+        sticker(112,45,21,kinds[s.route[0]]);
+      }
       s.times.forEach((_, i) => {
         let x = 168 + 61 * i;
         tile(x - 22, 24, 47, 43, paper, oak, 4);
@@ -120,7 +152,10 @@
           txt(s.stamps[i].toFixed(1) + '″', x, 57, 11, pine);
         } else txt(i + 1, x, 46, 15);
       });
-      if (L) {
+      if(s.twins){
+        const [a,b]=point(s.decoy,s.times);
+        prop(s.k,a,b,22);
+      }else if (L) {
         let [a, b] = point(s.decoy, [1.9, 4, 6, 8.3]);
         prop((s.k + 1) % 3, a - 22, b, 19);
       }

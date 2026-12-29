@@ -32,6 +32,7 @@
       return true;
     }
     get freeTrains() { return this.fleet - this.lines.reduce((n,l) => n+l.trains.length, 0); }
+    loop(route) { return route.length>=4 && route[0]===route.at(-1); }
     edgeTime(a,b) {
       const s=this.stations[a], t=this.stations[b];
       return Math.hypot((s.x-t.x)*950,(s.y-t.y)*650)/115 + .65;
@@ -62,7 +63,9 @@
       for (const l of this.lines) if (l.trains.length) {
         for (let i=1;i<l.route.length;i++) {
           const a=l.route[i-1], b=l.route[i], w=this.edgeTime(a,b);
-          edges[a].push([b,w]); edges[b].push([a,w]);
+          // Search backwards from the destination. Circular lines are one-way.
+          edges[b].push([a,w]);
+          if (!this.loop(l.route)) edges[a].push([b,w]);
         }
       }
       for (let i=0;i<d.length;i++) {
@@ -91,7 +94,7 @@
     setRoute(id, route) {
       const line=this.lines[id];
       if (!line || id>=this.unlocked || !Array.isArray(route) || route.length<2 ||
-          new Set(route).size!==route.length || route.some(s => !Number.isInteger(s) || !this.stations[s])) return false;
+          new Set(route).size!==route.length-Number(this.loop(route)) || route.some(s => !Number.isInteger(s) || !this.stations[s])) return false;
       let count=line.trains.length;
       line.trains.forEach(t => this.evacuate(line,t));
       line.trains=[]; line.route=[...route];
@@ -180,7 +183,11 @@
         } else {
           const from=line.route[train.index], to=line.route[train.index+train.dir];
           train.progress+=dt/(this.edgeTime(from,to)-.65);
-          if (train.progress>=1) {train.index+=train.dir; train.progress=0; train.dwell=.65;}
+          if (train.progress>=1) {
+            train.index+=train.dir;
+            if (this.loop(line.route) && train.index===line.route.length-1) train.index=0;
+            train.progress=0; train.dwell=.65;
+          }
         }
       }
       for (const s of this.stations) {

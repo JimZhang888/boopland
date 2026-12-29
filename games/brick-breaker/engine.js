@@ -126,6 +126,20 @@
       strike(s,other);
     }
   }
+  const EDGE = .72, COST = 3;
+  function canCharge(s) { return s.effects.wide >= COST; }
+  function sideShot(s, brick, dir) {
+    let target = null, gap = Infinity;
+    for (const other of s.bricks) {
+      const d = (other.x - brick.x) * dir;
+      if (other.row !== brick.row || !other.hp || d <= 0 || d >= gap) continue;
+      gap = d; target = other;
+    }
+    if (!target) return;
+    const x = target.x + target.w / 2, y = target.y + target.h / 2;
+    s.events.push({type:'beam', from:brick.x + brick.w / 2, x, y}, {type:'hit',x,y});
+    strike(s,target);
+  }
   function travel(s, b, dt) {
     let left = dt, guard = 0;
     while (left > EPS && guard++ < 100) {
@@ -156,6 +170,11 @@
         b.vx = Math.sin(angle) * speed; b.vy = -Math.cos(angle) * speed;
         if (Math.abs(offset) < 0.11) b.vx = (offset < 0 ? -1 : 1) * speed * 0.12;
         normalizeBall(s, b); b.y = s.paddle.y - s.radius - PUSH;
+        // Charge one ball only. Keep the paddle geometry fixed for simultaneous contacts.
+        if (Math.abs(offset) >= EDGE && !b.shot && canCharge(s)) {
+          b.shot = Math.sign(offset);
+          s.effects.wide -= COST;
+        }
         s.events.push({ type: 'paddle', x: b.x, y: b.y });
       } else {
         // Reflect once for each independent contact normal, not once per adjacent brick.
@@ -163,6 +182,10 @@
         for (const c of contacts) {
           if (c.kind === 'brick' && c.object.hp > 0) {
             strike(s,c.object);
+            if (b.shot) {
+              sideShot(s,c.object,b.shot);
+              b.shot = 0;
+            }
             s.events.push({ type: 'hit', x: b.x, y: b.y });
           }
           if (!normals.some(n => Math.abs(n.nx - c.nx) < 0.001 && Math.abs(n.ny - c.ny) < 0.001)) normals.push(c);
@@ -212,6 +235,7 @@
       }
     }
     s.balls = s.balls.filter(b => travel(s, b, dt));
+    if (s.effects.wide === 0) s.paddle.w = 112;
     if (s.bricks.every(b => b.hp <= 0)) {
       s.score += 500 + Math.max(0, Math.round(180 - s.levelTime)) * 5;
       s.status = s.level === LEVELS ? 'won' : 'cleared';
@@ -302,5 +326,5 @@
       setupLevel(s); return s;
     } catch { return null; }
   }
-  return { LEVELS, create, makeBricks, launch, setPaddle, pause, resume, advance, tick, nextLevel, restart, retry, resize, save, restore, collect, sweepCircle };
+  return { LEVELS, EDGE, canCharge, create, makeBricks, launch, setPaddle, pause, resume, advance, tick, nextLevel, restart, retry, resize, save, restore, collect, sweepCircle };
 });

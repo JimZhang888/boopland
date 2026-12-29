@@ -37,7 +37,16 @@ class Engine{
   this.reflected++;
   if(this.level.counter && this.p.held==='pencil')this.p.ammo=Math.min(3,this.p.ammo+1);
  }
- act(action){
+ // Empty hands let the player fold the path of a thrown object once.
+ turnable(){
+  if(this.p.held||this.p.cool>0)return null;
+  for(let i=this.bullets.length-1;i>=0;i--){
+   const b=this.bullets[i];
+   if(b.team==='friend'&&b.kind==='throw'&&!b.bent)return b;
+  }
+  return null;
+ }
+ act(action,direction){
   if(this.status!=='play')return 'inactive';
   const p=this.p,a=p.angle;
   if(action==='fire'){
@@ -48,6 +57,12 @@ class Engine{
   }else if(action==='throw'){
    if(!p.held)return 'empty';if(p.cool>0)return 'cool';
    this.projectile(p.x,p.y,a,390,'friend','throw');p.held=null;p.ammo=0;p.cool=.22;this.budget=Math.max(this.budget,30);this.throws++;
+  }else if(action==='bend'){
+   const b=this.turnable();
+   if(!b||!Number.isFinite(direction))return 'empty';
+   b.vx=390*Math.cos(direction);b.vy=390*Math.sin(direction);b.bent=true;
+   this.budget=Math.max(this.budget,24);
+   this.effects.push({x:b.x,y:b.y,t:.3,kind:'reflect'});
   }else if(action==='grab'){
    const item=this.nearestItem();if(!item)return 'nothing';
    this.items.splice(this.items.indexOf(item),1);if(p.held)this.items.push({x:p.x,y:p.y,kind:p.held,ammo:p.ammo});
@@ -55,7 +70,7 @@ class Engine{
   }else if(action==='guard'){
    if(p.guardCool>0)return 'cool';p.guard=.26;p.guardCool=.55;this.budget=Math.max(this.budget,30);
   }else return 'inactive';
-  this.log.push(['a',action,p.angle]);return 'ok';
+  this.log.push(action==='bend'?['a',action,p.angle,direction]:['a',action,p.angle]);return 'ok';
  }
  kill(e){if(!e.alive)return;e.alive=false;this.effects.push({x:e.x,y:e.y,t:.42,kind:'burst'});this.items.push({x:e.x,y:e.y,kind:'pencil',ammo:3});}
  fail(reason,x,y){if(this.status!=='play')return;this.status='dead';this.reason=reason;this.effects.push({x,y,t:1,kind:'hit'});}
@@ -127,7 +142,7 @@ class Engine{
   const e=new Engine(levels[data.index],data.index);let ticks=0;
   for(const c of data.log){
    if(!Array.isArray(c))throw Error('Invalid command');
-   if(c[0]==='a'){if(!Number.isFinite(c[2])||!['fire','throw','grab','guard'].includes(c[1]))throw Error('Invalid action');e.p.angle=c[2];if(e.act(c[1])!=='ok')throw Error('Illegal action');}
+   if(c[0]==='a'){if(!Number.isFinite(c[2])||!['fire','throw','grab','guard','bend'].includes(c[1]))throw Error('Invalid action');e.p.angle=c[2];if(e.act(c[1],c[3])!=='ok')throw Error('Illegal action');}
    else if(c[0]==='s'){
     if(!Number.isInteger(c[1])||c[1]<1||c[1]>36000||![c[2],c[3],c[4]].every(Number.isFinite)||Math.hypot(c[2],c[3])>1.0001)throw Error('Invalid step');
     ticks+=c[1];if(ticks>36000)throw Error('Save too long');e.p.angle=c[4];for(let i=0;i<c[1];i++)e.tick(c[2],c[3]);

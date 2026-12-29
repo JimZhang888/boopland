@@ -1,7 +1,7 @@
 /* The simulation has no wall clock or DOM dependencies. All times in seconds. */
 (() => {
   'use strict';
-  // N: neighbour, F: fork, L: long pass, R: rebound, ?: shuffle.
+  // N: neighbour, F: fork, L: long pass, R: rebound, T: return for gold, ?: shuffle.
   // From an outer hole a fork feeds the centre, so both branches stay adjacent.
   const courses = [
     [4, 0, 'NNNNNNN', 1.00],
@@ -9,13 +9,13 @@
     [6, 4, 'NNFNNNFNN', .88],
     [6, 0, 'NLNNLNLNN', .88],
     [11, 0,'FNFNLNLNFN', .82],
-    [8, 5, 'NLNFNNLNFLN', .78],
-    [7, 0, 'NRNNRNNRNN', .86],
-    [11, 7,'FNRNNFRLNFR', .79],
-    [8, 5, 'NRLNRNNRNLN', .74],
-    [13, 0,'FNF?R?LN?FNN', .70],
-    [11, 7,'NL?RF?L?NF?RN', .66],
-    [16, 8,'F?R?LNF?RL?F?NN', .62]
+    [8, 5, 'NLNFTNLNFLN', .78],
+    [7, 0, 'NRNTRNNRTN', .86],
+    [11, 7,'FNRTNFRLTFR', .79],
+    [8, 5, 'NRLTRNNRTLN', .74],
+    [13, 0,'FNF?R?LT?FNN', .70],
+    [11, 7,'NL?RF?L?TF?RN', .66],
+    [16, 8,'F?R?LTF?RL?F?TN', .62]
   ].map(([goal, chain, route, pace]) => ({goal, chain, route, pace}));
   const speeds = [.78, 1, 1.24], clocks = [30, 45, 60];
   const modes = ['practice','stages','arcade'];
@@ -40,10 +40,10 @@
     const course = courses[s.level], fixed = s.mode==='stages';
     s.guided = s.mode==='practice' || (fixed && !s.level && s.n===0);
     let type = fixed ? course.route[s.n] :
-      s.mode==='practice' ? 'NNFNNLNRFNLN'[s.n%12] : (s.n<2?'N':s.n===2?'F':'?');
+      s.mode==='practice' ? 'NNFNTLNRFTLN'[s.n%12] : (s.n<2?'N':s.n===2?'F':'?');
     if (type==='?') {
       const r=rand(s);
-      type = r<.28?'F':r<.48?'R':r<.8?'L':'N';
+      type = r<.28?'F':r<.48?'R':r<.8?'L':r<.93&&s.mode==='arcade'?'T':'N';
     }
     s.type=type;
     s.side = !s.n && type==='N' ? 2 : rand(s)<.5?0:2;
@@ -61,6 +61,10 @@
     s.fork=s.type==='F' && middle;
     s.target=s.type==='R'?a : middle?s.side : s.type==='L'?2-a:1;
   }
+  // The first catch is checked at the instant of impact. The second half
+  // offers the ordinary streak at the green hole or two nuts back at gold.
+  const returnTime = s => [.56,.49,.42][s.speed];
+  const returning = s => s.type==='T' && s.phase==='fly' && s.t>=s.flight;
   const buffer = s => Math.min(.205, s.wind*.28);
   const tracking = s => s.phase==='wind' && s.t < s.wind-buffer(s);
   const waiting = s => s.phase==='lock' && s.guided && s.pos===s.anchor && s.t===0;
@@ -144,7 +148,11 @@
         break;
       case 'fly':
         if (s.t>=s.flight) {
-          settle(s,s.pos===s.target?'catch':s.fork&&s.pos===2-s.target?'double':'miss');
+          if (s.type==='T') {
+            if (s.t-dt<s.flight && s.pos!==s.target) settle(s,'miss');
+            else if (s.t>=s.flight+returnTime(s))
+              settle(s,s.pos===s.target?'catch':s.pos===s.anchor?'double':'miss');
+          } else settle(s,s.pos===s.target?'catch':s.fork&&s.pos===2-s.target?'double':'miss');
         }
         break;
       case 'react':
@@ -173,7 +181,7 @@
     const whole=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
     if (![s.anchor,s.pos,s.from,s.target].every(v=>whole(v,0,2)) ||
       ![0,2].includes(s.side)||!whole(s.queued,-1,2)||!whole(s.bad,-1,2)||
-      !['N','F','L','R'].includes(s.type) || s.t<0||s.t>2||s.left<0||s.left>clocks[s.clock]||
+      !['N','F','L','R','T'].includes(s.type) || s.t<0||s.t>2||s.left<0||s.left>clocks[s.clock]||
       ![s.wind,s.lock,s.flight].every(v=>v>=.45&&v<=1.9) || s.move<0||s.move>moveTime ||
       ![s.n,s.total,s.combo,s.best,s.hits,s.misses,s.score,s.gain,s.early].every(v=>whole(v,0,1e8)) ||
       s.best<s.combo||s.best>s.n||s.total>s.n*2||s.score>s.n*30||s.gain>2||
@@ -182,5 +190,5 @@
     aim(s);
     return s;
   }
-  globalThis.MoleRun={courses,clocks,modes,moveTime,create,start,tracking,waiting,tap,tick,active,restore,validConfig};
+  globalThis.MoleRun={courses,clocks,modes,moveTime,create,start,tracking,waiting,returning,returnTime,tap,tick,active,restore,validConfig};
 })();

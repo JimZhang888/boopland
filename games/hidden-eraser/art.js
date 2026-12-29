@@ -184,6 +184,37 @@ function balance(y,angle,fn){
  }
 }
 let variant=0;
+// Keep the original variant IDs intact so an old saved stroke always
+// erases the same picture. New arithmetic boards have one valid deletion.
+const digits=['012345','12','01346','01236','1256','02356','023456','012','0123456','012356'];
+const deletions=digits.map(s=>digits.flatMap((t,j)=>
+ t.length===s.length-1&&[...t].every(z=>s.includes(z))?[[j,+[...s].find(z=>!t.includes(z))]]:[]));
+const sums=[];
+for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)for(let c=1;c<=9;c++){
+ if(a-b===c)continue;
+ const nums=[a,b,c],answers=[];
+ for(let i=0;i<3;i++)for(const [replacement,stroke] of deletions[nums[i]]){
+  const copy=nums.slice();copy[i]=replacement;
+  if(copy[0]-copy[1]===copy[2])answers.push({nums,i,stroke})
+ }
+ if(answers.length===1)sums.push(answers[0])
+}
+function equation(id){
+ if(id<12)return {nums:[8,3,id%2?6:3],i:0,stroke:id%2?4:1};
+ return sums[(id-12)%sums.length]
+}
+function clockFace(id){
+ if(id<12)return [id%2?9:3,6];
+ const hour=1+(id-12)%11;
+ const spare=[2,3,4,5,6,7,8,9,10].filter(h=>Math.abs(h-hour)>=2);
+ return [hour,spare[(id+Math.floor(id/11))%spare.length]]
+}
+function toppings(id){
+ if(id<12)return id%2?[1,3,2,1]:[2,1,1,3];
+ const a=id%4,b=(a+1+Math.floor(id/4)%3)%4;
+ return [0,1,2,3].map(j=>j===a?3:j===b?2:1)
+}
+const variations={11:sums.length,15:2,16:33,18:6,19:12};
 const pages=[
  // A tuft of striped tail and two ears betray the laundry thief.
  function basket(){
@@ -375,16 +406,17 @@ const pages=[
   },k*.72-.72)
  },
  function sum(){
-  const m=variant%2;
+  const formula=equation(variant);
   ground(356);b(42,83,516,263,16,sand);
   b(56,98,488,230,10,'#4e7365');
   for(let j=0;j<4;j++)dot(54+j%2*491,96+(j>>1)*235,4);
   const segment=(x,i,f=white)=>local(x,204,1,()=>line(['M-30 -64h60','M36 -57v50','M36 7v50','M-30 64h60','M-36 7v50','M-36 -57v50','M-30 0h60'][i],f,10));
-  for(let i=0;i<7;i++){
-   if(i===(m?4:1))cel(()=>segment(124,i));else segment(124,i);
-   if([0,1,2,3,6].includes(i))segment(295,i);
-   if((m?[0,2,3,4,5,6]:[0,1,2,3,6]).includes(i))segment(474,i)
-  }
+  formula.nums.forEach((digit,j)=>{
+   for(const stroke of digits[digit]){
+    const draw=()=>segment([124,295,474][j],+stroke);
+    if(j===formula.i&&+stroke===formula.stroke)cel(draw);else draw();
+   }
+  });
   line('M194 205h31M366 194h42M366 216h42',white,9);
   b(234,315,67,13,3,white);head('bun',122,378-14*t,.66,-.13);paw(170,391,.85);
   finish(256,351)
@@ -449,7 +481,7 @@ const pages=[
    const x=300+i*131;
    b(x-124,94,248,270,12,sand);b(x-110,108,220,240,6,cream);
    head('cat',x,229,1.13,t*i*.2);
-   if(i===1)cel(()=>local(x-49,157,1,()=>{
+   if(i===(variant>=12&&variant%2?-1:1))cel(()=>local(x-49,157,1,()=>{
      d('M0 0Q-69 -43 -43 24Q-22 35 0 0Q54 51 49 -14Q45 -36 0 0Z',red);e(0,0,11,15,rose)
    },-.26));
    else cel(()=>local(x,260,1,()=>d('M0 -5C-31 -37 -44 16 -68 -6Q-60 30 0 8Q60 30 68 -6C44 16 31 -37 0 -5Z','#624a3d')))
@@ -458,7 +490,7 @@ const pages=[
  },
  function time(){
   ground(393);
-  const hour=variant%2?9:3;
+  const [hour,extra]=clockFace(variant);
   e(291,223,175,176,teal);e(291,223,156,158,white);
   for(let j=0;j<12;j++){
    local(291,223,1,()=>{
@@ -467,7 +499,7 @@ const pages=[
    },j*TAU/12)
   }
   const arm=(j,length)=>local(291,223,1,()=>{d(`M-6 0L-5 -${length-12}H-13L0 -${length}L13 -${length-12}H5L6 0Z`,gold)},j*TAU/12);
-  arm(0,114);arm(hour,85);cel(()=>arm(6,89));
+  arm(0,114);arm(hour,85);cel(()=>arm(extra,89));
   e(291,223,12,12,red);
   head('duck',469,318-t*31,.8,.25-.33*t);finish(509,219)
  },
@@ -495,10 +527,11 @@ const pages=[
    d('M0 0C134 -89 202 194 8 218Z',red);
    line('M34 2q45 -9 66 43','#ffd496',5)
   },-i*.21*t,1);
-  for(let i=0;i<5;i++){
+  for(let i=0;i<6;i++){
    const s=i<3?1:-1,h=i%3,x=299+s*(h===1?83:51),y=207+h*65;
    const spot=()=>local(299,166,1,()=>e(x-299,y-166,21,22,dark),-s*t*.21);
-   if(h===variant%3&&s===1)cel(spot);else if(h!==variant%3)spot()
+   const side=variant>=12&&variant%2?-1:1;
+   if(h===variant%3&&s===side)cel(spot);else if(h!==variant%3)spot()
   }
   finish(445,103)
  },
@@ -509,7 +542,7 @@ const pages=[
    d('M97 90q-32 -3 -22 -31Q99 60 97 90Z',green);
    for(let j of [30,66,108])dot(j,45+8*Math.sin(j),4,'#df9141')
   },i*TAU/4);
-  const counts=variant%2?[1,3,2,1]:[2,1,1,3];
+  const counts=toppings(variant);
   let index=0;
   counts.forEach((count,i)=>{
    for(let j=0;j<count;j++){
@@ -547,7 +580,7 @@ const pages=[
    const draw=()=>local(x,y,1,()=>{
     b(-71,-10,142,20,8,sand);line('M-49 -4h84','#ffe9ae',2);dot(-60,0,5,wood);dot(59,0,5,wood)
    },a);
-   if(i===7||i===8)draw();else if(!t)cel(draw);else if(pick!==i-(i>6?1:0))draw()
+   if(i===7||i===8)draw();else if(!t)cel(draw);else if(pick!==i-(i>6?2:0))draw()
   });
   head('duck',295,91,.69,-.15);paw(244,142,.71);paw(344,142,.71);finish(402,61)
  },
@@ -589,7 +622,7 @@ const pages=[
   finish(442,88)
  }
 ];
-return {scene,eraser,setVariant(n){variant=n}};
+return {scene,eraser,variations,clockFace,equation,toppings,setVariant(n){variant=n}};
 })();
 
 

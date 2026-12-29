@@ -332,3 +332,7 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
 }
 :root:is(:lang(ru), :lang(fr)) :is(.topbar h1, h2) { font-family: Georgia, serif; }
 :root:lang(vi) :is(.topbar h1, h2) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+.board .tile.lifted{opacity:.16}
+.board .tile.uncovered{outline:2px dashed #3b765d;outline-offset:-2px;background-color:#e7f4cf}
+.board .tile.uncovered .rank,.board .tile.uncovered .motif{opacity:1;filter:none}

@@ -2,6 +2,8 @@
   'use strict';
   const messages = {
     'zh-CN': {
+      lureTitle: "诱饵",
+      lureBody: "点诱饵或按 B 留下替身，引开风筝和条纹 4 秒。每吃 64 颗豆补一枚，最多留一枚。能量效果会取消诱饵。",
       pageTitle:'豆豆迷宫 · Boopland', title:'豆豆迷宫', level:'页码', beans:'余豆', lives:'生命', score:'得分', statusLabel:'游戏状态',
       help:'玩法说明', pause:'暂停', resume:'继续', start:'翻开第一页', continue:'继续存档', next:'翻到下一页', restart:'从头再来', cancel:'取消', close:'回到游戏',
       route:'路线', routeLabel:'显示或隐藏通往能量豆的路线（H）', directionPad:'方向按钮', left:'向左', up:'向上', down:'向下', right:'向右',
@@ -25,6 +27,8 @@
       readyHint:'吃豆 · 转弯 · 穿过隧道', levelAnnounce:'开始第 {level} 关。', pauseAnnounce:'游戏已暂停。'
     },
     en: {
+      lureTitle: "Decoy",
+      lureBody: "Tap Decoy or press B to distract Kite and Stripe for 4 s. Every 64 beans refill one slot. Power cancels it.",
       pageTitle:'Bean Maze · Boopland', title:'Bean Maze', level:'Page', beans:'Beans left', lives:'Lives', score:'Score', statusLabel:'Game status',
       help:'How to play', pause:'Pause', resume:'Resume', start:'Open page one', continue:'Continue saved game', next:'Next page', restart:'Start over', cancel:'Cancel', close:'Back to game',
       route:'Route', routeLabel:'Show or hide the route to a power bean (H)', directionPad:'Direction buttons', left:'Left', up:'Up', down:'Down', right:'Right',
@@ -48,6 +52,8 @@
       readyHint:'Gather · Turn · Take the tunnel', levelAnnounce:'Level {level} begins.', pauseAnnounce:'Game paused.'
     },
     ja: {
+      lureTitle: "おとり",
+      lureBody: "おとりか B で凧としまを4秒引きつける。豆64個で1回分補充、最大1回。パワーで解除。",
       pageTitle:'おまめ迷路 · Boopland', title:'おまめ迷路', level:'ページ', beans:'残りの豆', lives:'ライフ', score:'得点', statusLabel:'ゲーム状況',
       help:'遊び方', pause:'一時停止', resume:'つづける', start:'1ページ目を開く', continue:'保存からつづける', next:'次のページへ', restart:'最初から', cancel:'キャンセル', close:'ゲームに戻る',
       route:'道しるべ', routeLabel:'パワー豆への道を表示・非表示（H）', directionPad:'方向ボタン', left:'左', up:'上', down:'下', right:'右',
@@ -71,6 +77,8 @@
       readyHint:'集める · 曲がる · トンネルへ', levelAnnounce:'第 {level} ステージ開始。', pauseAnnounce:'ゲームを一時停止しました。'
     },
     ko: {
+      lureTitle: "미끼",
+      lureBody: "미끼나 B로 연과 줄무늬를 4초 유인해요. 콩 64개마다 하나씩 최대 하나만 보관해요. 힘을 얻으면 사라져요.",
       pageTitle:'콩콩 미로 · Boopland', title:'콩콩 미로', level:'페이지', beans:'남은 콩', lives:'생명', score:'점수', statusLabel:'게임 상태',
       help:'게임 방법', pause:'일시 정지', resume:'계속하기', start:'첫 장 펼치기', continue:'저장한 게임 계속', next:'다음 장으로', restart:'처음부터', cancel:'취소', close:'게임으로',
       route:'길 안내', routeLabel:'파워 콩까지의 길 표시 또는 숨기기 (H)', directionPad:'방향 버튼', left:'왼쪽', up:'위', down:'아래', right:'오른쪽',
@@ -94,6 +102,8 @@
       readyHint:'모으기 · 회전 · 터널 통과', levelAnnounce:'{level}단계 시작.', pauseAnnounce:'게임이 일시 정지되었습니다.'
     },
     fr: {
+      lureTitle: "Leurre",
+      lureBody: "Leurre ou B attire Cerf-volant et Rayures 4 s. Une charge tous les 64 grains, une seule en réserve. Le pouvoir l’annule.",
       pageTitle:'Le labyrinthe des haricots · Boopland', title:'Le labyrinthe des haricots', level:'Page', beans:'Restants', lives:'Vies', score:'Score', statusLabel:'État du jeu',
       help:'Règles du jeu', pause:'Pause', resume:'Reprendre', start:'Ouvrir la première page', continue:'Continuer la sauvegarde', next:'Page suivante', restart:'Recommencer', cancel:'Annuler', close:'Retour au jeu',
       route:'Chemin', routeLabel:'Afficher ou masquer le chemin vers un haricot magique (H)', directionPad:'Boutons de direction', left:'Gauche', up:'Haut', down:'Bas', right:'Droite',
@@ -117,6 +127,8 @@
       readyHint:'Récolter · Tourner · Prendre le tunnel', levelAnnounce:'Début du niveau {level}.', pauseAnnounce:'Jeu en pause.'
     },
     de: {
+      lureTitle: "Köder",
+      lureBody: "Köder oder B lenkt Drachen und Streifen 4 s ab. Alle 64 Bohnen ein Köder, Vorrat eins. Energie hebt ihn auf.",
       pageTitle:'Bohnenlabyrinth · Boopland', title:'Bohnenlabyrinth', level:'Seite', beans:'Bohnen übrig', lives:'Leben', score:'Punkte', statusLabel:'Spielstand',
       help:'Spielanleitung', pause:'Pause', resume:'Weiterspielen', start:'Erste Seite öffnen', continue:'Spielstand fortsetzen', next:'Nächste Seite', restart:'Von vorne', cancel:'Abbrechen', close:'Zurück zum Spiel',
       route:'Weg', routeLabel:'Weg zur Kraftbohne ein- oder ausblenden (H)', directionPad:'Richtungstasten', left:'Links', up:'Oben', down:'Unten', right:'Rechts',
@@ -140,6 +152,8 @@
       readyHint:'Sammeln · Abbiegen · Tunnel nehmen', levelAnnounce:'Level {level} beginnt.', pauseAnnounce:'Spiel pausiert.'
     },
     es: {
+      lureTitle: "Cebo",
+      lureBody: "Cebo o B distrae a Cometa y Rayas 4 s. Una carga cada 64 granos, máximo una. El poder lo anula.",
       pageTitle:'Laberinto de frijoles · Boopland', title:'Laberinto de frijoles', level:'Página', beans:'Restantes', lives:'Vidas', score:'Puntos', statusLabel:'Estado de la partida',
       help:'Cómo jugar', pause:'Pausa', resume:'Continuar', start:'Abrir la primera página', continue:'Continuar partida guardada', next:'Página siguiente', restart:'Desde el principio', cancel:'Cancelar', close:'Volver al juego',
       route:'Ruta', routeLabel:'Mostrar u ocultar la ruta a un frijol de poder (H)', directionPad:'Botones de dirección', left:'Izquierda', up:'Arriba', down:'Abajo', right:'Derecha',
@@ -163,6 +177,8 @@
       readyHint:'Recoge · Gira · Cruza el túnel', levelAnnounce:'Empieza el nivel {level}.', pauseAnnounce:'Partida en pausa.'
     },
     'pt-BR': {
+      lureTitle: "Isca",
+      lureBody: "Isca ou B distrai Pipa e Listras por 4 s. Uma carga a cada 64 grãos, máximo uma. O poder anula a isca.",
       pageTitle:'Labirinto de Feijões · Boopland', title:'Labirinto de Feijões', level:'Página', beans:'Restantes', lives:'Vidas', score:'Pontos', statusLabel:'Estado do jogo',
       help:'Como jogar', pause:'Pausar', resume:'Continuar', start:'Abrir a primeira página', continue:'Continuar jogo salvo', next:'Próxima página', restart:'Do começo', cancel:'Cancelar', close:'Voltar ao jogo',
       route:'Caminho', routeLabel:'Mostrar ou ocultar o caminho até um feijão de poder (H)', directionPad:'Botões de direção', left:'Esquerda', up:'Cima', down:'Baixo', right:'Direita',
@@ -186,6 +202,8 @@
       readyHint:'Recolha · Vire · Cruze o túnel', levelAnnounce:'A fase {level} começou.', pauseAnnounce:'Jogo pausado.'
     },
     "vi": {
+      lureTitle: "Mồi",
+      lureBody: "Mồi hoặc B để dụ Diều và Sọc trong 4 giây. Cứ 64 hạt lại có một mồi, tối đa một. Năng lượng hủy mồi.",
       "pageTitle": "Mê cung hạt đậu · Boopland",
       "title": "Mê cung hạt đậu",
       "level": "Trang",
@@ -270,6 +288,8 @@
       "pauseAnnounce": "Trò chơi tạm dừng."
     },
     "tr": {
+      lureTitle: "Yem",
+      lureBody: "Yem veya B ile Uçurtma ve Çizgili’yi 4 saniye oyala. Her 64 fasulye bir yemi doldurur, en fazla bir. Güç yemi iptal eder.",
       "pageTitle": "Fasulye labirenti · Boopland",
       "title": "Fasulye labirenti",
       "level": "Sayfa",
@@ -354,6 +374,8 @@
       "pauseAnnounce": "Oyun durduruldu."
     },
     "id": {
+      lureTitle: "Umpan",
+      lureBody: "Umpan atau B mengecoh Layang dan Belang selama 4 dtk. Isi satu tiap 64 biji, maksimal satu. Daya membatalkannya.",
       "pageTitle": "Labirin Kacang · Boopland",
       "title": "Labirin Kacang",
       "level": "Halaman",
@@ -438,6 +460,8 @@
       "pauseAnnounce": "Permainan dihentikan."
     },
     "zh-TW": {
+      lureTitle: "誘餌",
+      lureBody: "點誘餌或按 B 留下替身，引開風箏和條紋 4 秒。每吃 64 顆豆補一枚，最多留一枚。能量效果會取消誘餌。",
       "pageTitle": "豆豆迷宮 · Boopland",
       "title": "豆豆迷宮",
       "level": "頁碼",
@@ -522,6 +546,8 @@
       "pauseAnnounce": "遊戲已暫停。"
     },
     "ru": {
+      lureTitle: "Приманка",
+      lureBody: "Приманка или B отвлекает Змея и Полосатика на 4 с. Одна приманка за 64 боба, запас одна. Сила отменяет её.",
       "pageTitle": "Бобовый лабиринт · Boopland",
       "title": "Бобовый лабиринт",
       "level": "Стр.",
@@ -606,6 +632,8 @@
       "pauseAnnounce": "Игра приостановлена."
     },
     "it": {
+      lureTitle: "Esca",
+      lureBody: "Esca o B distrae Aquilone e Strisce per 4 s. Una carica ogni 64 chicchi, al massimo una. Il potere annulla l’esca.",
       "pageTitle": "Labirinto di fagioli · Boopland",
       "title": "Labirinto di fagioli",
       "level": "Pagina",

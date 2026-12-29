@@ -17,10 +17,14 @@ const Sprout = (() => {
     return { field: next, merges, gain: blocked ? 0 : merges[0] + merges[1], harvests, blocked };
   }
 
+  // A resting plot becomes available again as soon as a different plot is
+  // planted. Derive this from the path so redo and recovery need no flags.
+  const resting = (level, path, j) => level.rotation && Number(path.at(-1)) === j + 1;
   function replay(level, path = '') {
     let field = level.field, score = 0, peak = 0, doubles = 0, baskets = 0;
     if (typeof path !== 'string' || path.length > level.seeds.length || /[^1234]/.test(path)) return null;
     for (let i = 0; i < path.length; i++) {
+      if (level.rotation && i && path[i] === path[i-1]) return null;
       const step = grow(field, level.seeds[i], path[i] - 1);
       if (step.blocked) return null;
       field = step.field;
@@ -30,7 +34,9 @@ const Sprout = (() => {
       baskets += step.harvests.filter(Boolean).length;
     }
     const seed = level.seeds[path.length];
-    const moves = seed ? field.map((_, col) => grow(field, seed, col)) : [];
+    const moves = seed ? field.map((_, col) => resting(level,path,col)
+      ? { field, blocked:4, merges:[0,0], harvests:[false,false], gain:0 }
+      : grow(field,seed,col)) : [];
     return { field, path, score, peak, doubles, baskets, seed, moves, stuck: !!seed && moves.every(m => m.blocked) };
   }
 
@@ -50,6 +56,7 @@ const Sprout = (() => {
         return;
       }
       for (let j = 0; j < 4; j++) {
+        if (resting(level,path,j)) continue;
         const move = grow(field, pair, j);
         if (!move.blocked) visit(move.field, path + (j + 1), score + move.gain);
       }

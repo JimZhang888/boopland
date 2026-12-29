@@ -76,11 +76,41 @@
   function checkpoint(s){return Math.floor(s.mine.best/5)*5;}
   function mineGate(s,floor){return floor>35&&!s.buildings.includes('observatory')?'observatory':floor>25&&!s.buildings.includes('greenhouse')?'greenhouse':floor>10&&!s.buildings.includes('mill')?'mill':null;}
   function buildReady(s,b){return b.need.every(id=>s.buildings.includes(id))&&(b.bundle===undefined||s.bundles[b.bundle])&&(b.id!=='lighthouse'||s.mine.best>=40)&&(b.id!=='observatory'||Object.values(s.friends).some(f=>f.xp>=160));}
+  // Batch only jobs the farmer can perform manually right now. Keep outdoor
+  // and greenhouse beds separate so a scarce seed isn't spent in the wrong plot.
+  function fieldRows(s) {
+    if(s.zone!=='farm')return [];
+    const rows=[], budget=Math.max(0,Math.floor(Math.min(s.energy,(1380-s.time)/5)));
+    for(const inside of [false,true]){
+      const beds=s.plots.map((_,i)=>i).filter(i=>plotOpen(s,i) && (i>=36)===inside);
+      const vacant=beds.filter(i=>s.plots[i].tilled && !s.plots[i].crop);
+      for(const c of crops){
+        const ready=beds.filter(i=>s.plots[i].crop===c.id && s.plots[i].growth>=c.days);
+        if(ready.length)rows.push({id:c.id,inside,harvest:true,beds:ready,n:Math.min(ready.length,budget)});
+        // Harvest happens the morning *after* the final watered night. Crops
+        // are already returned to seed on the first day of the next season.
+        if(!inside && (season(s)!==c.season || seasonDay(s)+c.days>DAYS))continue;
+        const count=Math.min(vacant.length,s.seeds[c.id]||0);
+        if(count)rows.push({id:c.id,inside,harvest:false,beds:vacant,n:Math.min(count,budget)});
+      }
+    }
+    return rows;
+  }
   function dispatch(s,a){
     if(!a||typeof a.type!=='string')return result(false,'invalid');
     let r;const idx=a.index;
     switch(a.type){
       case 'travel':if(!['farm','village','forest','mine'].includes(a.zone))return result(false,'invalid');if(a.zone==='mine'&&!s.buildings.includes('bridge'))return result(false,'needBridge');if(s.zone!==a.zone){r=act(s,0,12);if(r)return r;s.zone=a.zone;s.player={x:248,y:244};}return result(true,'arrived',{place:a.zone});
+      case 'field':{
+        const row=fieldRows(s).find(r=>r.id===a.id && r.inside===a.inside && r.harvest===a.harvest);
+        if(!row || !Number.isInteger(a.n) || a.n<1 || a.n>row.n)return result(false,'invalid');
+        let n=0;
+        for(const index of row.beds.slice(0,a.n)){
+          const work=dispatch(s,{type:'plot',index,crop:row.id});
+          n+=work.values.n||1;
+        }
+        return result(true,row.harvest?'harvested':'sown',{item:row.id,n});
+      }
       case 'plot':{
         if(!plotOpen(s,idx))return result(false,'lockedPlot');const p=s.plots[idx],c=byCrop[p.crop];
         if(c&&p.growth>=c.days){r=act(s,1,5);if(r)return r;const count=p.fertilized?2:1;add(s,c.id,count);s.stats.harvest+=count;xp(s,'farm',3*count);if(c.regrow){p.growth=c.days-c.regrow;p.water=weather(s)==='rain'||idx>=36&&s.buildings.includes('greenhouse');}else Object.assign(p,{crop:null,growth:0,water:false,fertilized:false});return result(true,'harvested',{item:c.id,n:count});}
@@ -154,5 +184,5 @@
     return true;
   }
   function decode(raw){try{if(typeof raw!=='string'||raw.length>200000)return null;const p=JSON.parse(raw);if(p.format!=='mosslight-valley'||p.version!==VERSION||typeof p.data!=='string'||checksum(p.data)!==p.checksum)return null;const s=JSON.parse(p.data);return validate(s)?s:null;}catch{return null;}}
-  return {VERSION,DAYS,crops,byCrop,prices,buildings,recipes,machines,animals,npc,favorites,milestones,create,season,seasonDay,year,weather,level,maxEnergy,isWatered,needsWater,fishWidth,fishPosition,fishQuality,qty,enough,sellPrice,order,nextGoal,bundleCost,checkpoint,mineGate,buildReady,plotOpen,dispatch,encode,decode,validate,hash};
+  return {VERSION,DAYS,crops,byCrop,prices,buildings,recipes,machines,animals,npc,favorites,milestones,create,season,seasonDay,year,weather,level,maxEnergy,isWatered,needsWater,fishWidth,fishPosition,fishQuality,qty,enough,sellPrice,order,nextGoal,bundleCost,checkpoint,mineGate,buildReady,plotOpen,fieldRows,dispatch,encode,decode,validate,hash};
 });

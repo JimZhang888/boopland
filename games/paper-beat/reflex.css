@@ -254,6 +254,13 @@
 }
 
 #trail {min-width:0;}
+#studio .twins.roll {gap:0;}
+#studio .twins.roll svg {flex:1 1 0;min-width:0;max-width:none;}
+#studio .twins.roll svg:nth-child(odd) {color:#b4ca75;}
+#studio .twins.roll svg:nth-child(2n+3) {margin-left:3%;border-left:2px dashed #c5b99d;padding-left:3%;}
+#studio .twins.memory {background:#f4eacc;border-radius:10px;}
+@media(min-width:661px) and (min-height:461px) {#studio .sheets {gap:4px;}#studio .sheets button{padding:8px;}}
+@media(max-height:460px) {#studio .sheets button {padding:1px;}#studio .sheets .stars {font-size:13px;}}
 @media(max-width:360px) { #trail i {width:18px;height:18px;font-size:14px;line-height:16px;} }
 
 @media(min-height:461px) and (max-height:660px) and (max-width:660px) {

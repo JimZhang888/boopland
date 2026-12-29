@@ -307,5 +307,25 @@
     "it": "Per 3 stelle mantieni almeno il 90% di calore senza risvegli. Tira quante volte vuoi."
   };
   for(const [lang,text] of Object.entries(goals))messages[lang].goal=text;
+  const remix={
+    "zh-CN": ["变奏夜","按被 ×{n}","松开","拉被盖好猫。翻身顺序会变，可提前按被减轻下一次拉扯。","变奏夜有六种翻身安排。按被只减轻下一次拉扯，猫照常翻身。次数有限，动作开始前可松开。"],
+    "en": ["Shuffle","Brace ×{n}","Release","Tuck them in. Turns vary. Brace early to soften the next tug.","Shuffle has six schedules per night. Brace reduces one tug but the cat still moves. Uses are limited. Release before movement to cancel."],
+    "ja": ["気まぐれ","押さえる ×{n}","離す","ふとんをかけよう。寝返りの順は毎回変化。先に押さえて次の引きを弱めよう。","気まぐれは一晩に6通り。押さえると次の引きだけが弱まり、猫は動きます。回数制限あり。動く前に離せば取り消せます。"],
+    "ko": ["변주","잡기 ×{n}","놓기","이불을 덮어 주세요. 뒤척이는 순서가 달라요. 미리 잡으면 다음 당김이 약해져요.","변주에는 밤마다 여섯 순서가 있어요. 잡아도 고양이는 움직이고 다음 당김만 약해져요. 횟수는 제한되며 움직이기 전 놓으면 취소돼요."],
+    "fr": ["Surprise","Tenir ×{n}","Lâcher","Borde les chats. L’ordre change. Tiens avant le prochain tirage pour l’adoucir.","Surprise a six ordres par nuit. Tenir atténue un seul tirage. Le chat bouge quand même. Essais limités. Lâche avant le mouvement pour annuler."],
+    "de": ["Zufall","Halten ×{n}","Loslassen","Deck alle zu. Die Reihenfolge wechselt. Halten mildert den nächsten Ruck.","Zufall hat sechs Abläufe je Nacht. Halten dämpft nur den nächsten Ruck. Die Katze bewegt sich trotzdem. Begrenzte Einsätze. Vor der Bewegung loslassen zum Abbrechen."],
+    "es": ["Azar","Sujetar ×{n}","Soltar","Arrópalos. Los giros cambian de orden. Sujeta antes del tirón para suavizarlo.","Azar tiene seis secuencias por noche. Sujetar suaviza un tirón, pero el gato se mueve. Usos limitados. Suelta antes del movimiento para cancelar."],
+    "pt-BR": ["Sorteio","Segurar ×{n}","Soltar","Cubra os gatos. A ordem muda. Segure antes para suavizar o próximo puxão.","Sorteio tem seis ordens por noite. Segurar reduz um puxão e o gato ainda se mexe. Usos limitados. Solte antes do movimento para cancelar."],
+    "vi": ["Đổi lượt","Giữ ×{n}","Thả","Đắp cho mèo. Thứ tự trở mình đổi. Giữ trước để giảm lực kéo tiếp theo.","Đổi lượt có sáu thứ tự mỗi đêm. Giữ chỉ giảm một lần kéo, mèo vẫn động đậy. Số lần có hạn. Thả trước khi mèo động để hủy."],
+    "tr": ["Karışık","Tut ×{n}","Bırak","Üstlerini ört. Dönüş sırası değişir. Sonraki çekişi hafifletmek için önceden tut.","Her gece altı farklı sıra var. Tutmak sadece bir çekişi hafifletir, kedi yine döner. Haklar sınırlı. İptal etmek için hareketten önce bırak."],
+    "id": ["Acak","Tahan ×{n}","Lepas","Selimuti kucing. Urutannya berubah. Tahan dulu untuk meredam tarikan berikutnya.","Ada enam urutan tiap malam acak. Tahan meredam satu tarikan saja, kucing tetap bergerak. Kesempatan terbatas. Lepas sebelum gerakan untuk membatalkan."],
+    "zh-TW": ["變奏夜","按被 ×{n}","鬆開","拉被蓋好貓。翻身順序會變，可提前按被減輕下一次拉扯。","變奏夜有六種翻身安排。按被只減輕下一次拉扯，貓照常翻身。次數有限，動作開始前可鬆開。"],
+    "ru": ["Сюрприз","Держать ×{n}","Отпустить","Укрой котят. Порядок меняется. Удержи одеяло заранее, чтобы смягчить рывок.","В режиме «Сюрприз» шесть вариантов на ночь. Удержание смягчает один рывок, но котёнок двигается. Попытки ограничены. Отпусти до движения, чтобы отменить."],
+    "it": ["Casuale","Tieni ×{n}","Lascia","Coprili. L’ordine cambia. Tieni la coperta in anticipo per ridurre lo strattone.","Casuale ha sei sequenze per notte. Tieni attenua un solo strattone. Il gatto si muove comunque. Usi limitati. Lascia prima del movimento per annullare."]
+  };
+  for(const [lang,row] of Object.entries(remix)){
+    const text=messages[lang];
+    [text.mix,text.brace,text.unbrace,text.mixIntro,text.mixGuide]=row;
+  }
   BooplandI18n.register('cozy-cat-quilt',messages);
 })();

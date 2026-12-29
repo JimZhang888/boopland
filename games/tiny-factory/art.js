@@ -143,7 +143,7 @@
       }
       if(!sheet.naturalWidth)return;
       state.board.forEach((tile,i)=>{if(tile)this.tile(ctx,tile,i%E.W,Math.floor(i/E.W));});
-      if(hint) for(const p of E.blueprint(state.level)){
+      if(hint) for(const p of E.blueprint(state.level, state.paired)){
         const tile=state.board[E.at(p.x,p.y)];
         if(tile?.type===p.type&&tile.dir===p.dir&&tile.color===p.color)continue;
         ctx.save();

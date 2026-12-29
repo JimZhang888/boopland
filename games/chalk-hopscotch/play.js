@@ -7,10 +7,16 @@
   const slot='boopland.chalk-hopscotch.v1';
   let run=round(0),duel=false,first=null,sound=true,saving=true;
   const records={};
+  function* recordKeys() {
+    for(const c of courses) for(const n of c.bags) {
+      yield c.id+'-'+n;
+      yield 'm'+c.id+'-'+n;
+    }
+  }
   const tabSave = window.BooplandFeed?.storage ?? window.BooplandProgress({
     merge(next, other, before) {
-      for (const c of courses) for (const n of c.bags) {
-        const key = c.id+'-'+n, ms = other.records?.[key];
+      for (const key of recordKeys()) {
+        const ms = other.records?.[key];
         if (Number.isSafeInteger(ms) && ms > 0)
           next.records[key] = Math.min(ms,next.records[key] || Infinity);
       }
@@ -23,17 +29,17 @@
       const saved=JSON.parse(tabSave.getItem(slot));
       if(!saved) return;
       sound=saved.sound!==false;
-      for(const c of courses) for(const n of c.bags) {
-        const key=c.id+'-'+n, ms=saved.records?.[key];
+      for(const key of recordKeys()) {
+        const ms=saved.records?.[key];
         if(Number.isSafeInteger(ms)&&ms>0) records[key]=ms;
       }
       if(valid(saved.run)) {
         const s=saved.run;
-        run=Object.assign(round(s.id,s.bag),{k:s.k,foot:s.foot,ms:s.ms,miss:s.miss,
+        run=Object.assign(round(s.id,s.bag,s.marks),{k:s.k,foot:s.foot,ms:s.ms,miss:s.miss,
           phase:s.phase,record:s.record===true});
         duel=saved.duel===true;
         if(duel && valid(saved.first) && ['won','lost'].includes(saved.first.phase) &&
-            saved.first.id===s.id && s.bag===saved.first.bag) first=saved.first;
+            saved.first.id===s.id && s.bag===saved.first.bag && (s.marks||0)===(saved.first.marks||0)) first=saved.first;
       }
     } catch(err) { if(!(err instanceof SyntaxError)) saving=false; }
   }
@@ -52,7 +58,7 @@
   const player=()=>t('player',{p:first?2:1});
   const time=ms=>(ms/1000).toFixed(2).replace('.',/^(de|es|fr|pt)/.test(BooplandI18n.language)?',':'.');
   const stamp=ms=>ms?time(ms)+' s':'—';
-  const keyFor=(c,n)=>c.id+'-'+n;
+  const keyFor=(c,n)=>(run.marks?'m':'')+c.id+'-'+n;
   function best(c,n) {
     if(n)return records[keyFor(c,n)];
     const times=c.bags.map(v=>records[keyFor(c,v)]).filter(Boolean);
@@ -130,14 +136,16 @@
     } catch { /* Silent mode on browsers without Web Audio. */ }
   }
   function prepare(id=run.id) {
-    stopClock();first=null;run=round(id);until=0;
+    stopClock();first=null;
+    const marks=run.marks?Hop.markings(courses[id],run.id===id?run.marks:0):0;
+    run=round(id,0,marks);until=0;
     hideOverlay();save();render();
   }
   function toss(n,second=false) {
     if(!course().bags.includes(n) || document.hidden) return;
     if(!second) first=null;
-    const start=round(run.id);
-    run=round(run.id,n);until=0;
+    const start=round(run.id,0,run.marks);
+    run=round(run.id,n,run.marks);until=0;
     hideOverlay();render(start);resumeClock();save();fx('toss');
   }
   function jump(foot) {
@@ -218,6 +226,7 @@
     $('pad').append(b);
   }
   function guideFor(goal) {
+    if(goal.marked) return 'markedHint';
     if(goal.blocked) return goal.pickup?'pickupHint':'bagHint';
     if(run.k===run.pickupAt) return 'got';
     if(run.k===course().rows.length) return 'turned';
@@ -229,7 +238,7 @@
   function results(c,goal) {
     const won=run.phase==='won',end=duel&&first;
     const tag=duel?player():level(c);
-    const reason=won?'win':goal.blocked?'bad_bag':'bad_'+goal.need;
+    const reason=won?'win':goal.marked?'bad_mark':goal.blocked?'bad_bag':'bad_'+goal.need;
     const correction=won?'':t('missed',{a:t(run.miss),b:t(goal.need)});
     const outcome=end?winner(first,run):null;
     const allClear=courses.every(v=>best(v));
@@ -257,13 +266,13 @@
       resultButton('again',()=>toss(run.bag),!won);
       resultButton('change',()=>prepare());
     }
-    $('note').textContent=won?goals(c):end?t(reason)+' · '+correction:t(goal.blocked?'bagHint':goal.need==='one'?'singleHint':'pairHint',{n:run.bag});
+    $('note').textContent=won?goals(c):end?t(reason)+' · '+correction:t(goal.marked?'markedHint':goal.blocked?'bagHint':goal.need==='one'?'singleHint':'pairHint',{n:run.bag});
   }
   function render(before=null) {
-    const c=course(),goal=step(c,run.bag,run.k),next=step(c,run.bag,run.k+1);
+    const c=course(),goal=step(c,run.bag,run.k,run.marks),next=step(c,run.bag,run.k+1,run.marks);
     const tossPhase=run.phase==='toss';
     const pb=best(c,run.bag);
-    $('routeName').textContent=level(c);
+    $('routeName').textContent=(run.marks?'⇄ ':'')+level(c);
     $('routes').setAttribute('aria-label',t('routes')+' · '+level(c));
     $('race').querySelector('span').textContent=t(duel?'solo':'duel');
     $('race').setAttribute('aria-pressed',String(duel));
@@ -277,9 +286,15 @@
     board.show(run,before);
     if(!tossPhase)$('hits').replaceChildren();
     if(tossPhase) {
-      display(duel?player():t('area'+c.chapter)+' · '+t('hops',{n:c.way.length}),t('toss'),t('intro'),'bag');
+      display(window.BooplandFeed?.saveNote||(!saving?t('session'):duel?player():t('area'+c.chapter)+' · '+t('hops',{n:c.way.length})),t('toss'),t(run.marks?'markedHint':'intro'),'bag');
       buildThrows(c);
-      $('note').textContent=duel?t('p1'):window.BooplandFeed?.saveNote||(!saving?t('session'):t('startNote'));
+      const toggle=button((run.marks?'✓ ':'⇄ ')+t('marks'),()=>{
+        run.marks=run.marks?0:Hop.markings(c);
+        save();render();$('note').querySelector('button').focus({preventScroll:true});
+      },'marks');
+      toggle.setAttribute('aria-pressed',String(!!run.marks));
+      toggle.title=t('markedHint');
+      $('note').replaceChildren(toggle);
     } else if(run.phase==='play') {
       let tag=t(goal.back?'back':'up')+(goal.back?' ↓':' ↑');
       if(duel)tag=player()+' · '+tag;
@@ -332,6 +347,7 @@
       row.append(label,stars(rating(c,record)));page.append(row);
     }
     const sum=courses.reduce((total,c)=>total+rating(c,best(c)),0);
+    if(run.marks) page.append(el('p','small','⇄ '+t('marks')));
     page.append(el('p','small',sum+' / 36 · '+t('medals')));
     if(run.phase==='play'||first)page.append(el('p','small',t('switch')));
   }
@@ -340,6 +356,7 @@
       const line=el('div','guideRow');
       line.append(picture(art),el('p','',t(key)));page.append(line);
     }
+    page.append(el('h3','',t('marks')),el('p','',t('markedHint')),el('p','',t('startNote')));
     page.append(el('h3','',level(course())),el('p','',goals(course())),el('p','',t('medals')),
       el('h3','',t('duel')),el('p','',t('raceHelp')),el('p','small',t('keys')));
     actions([guideParent?'close':'resume',hideOverlay,true]);

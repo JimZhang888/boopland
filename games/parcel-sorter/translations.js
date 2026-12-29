@@ -345,6 +345,8 @@ mix|混合|Mix|混合|혼합|Mixte|Mix|Mixto|Misto|Hỗn hợp|Karışık|Campur
 plain|同站|Match|通常|일반|Direct|Direkt|Directo|Direto|Trùng hình|Eşleştir|Cocok|同站|По знаку|Uguale
 plus|顺延|Forward|次へ|다음|Suivant|Weiter|Avanza|Avanço|Tiến|İleri|Maju|順延|Вперёд|Avanti
 minus|回退|Back|前へ|이전|Retour|Zurück|Atrás|Volta|Lùi|Geri|Mundur|回退|Назад|Indietro
+flip|改址|Reroute|転送|주소 변경|Déviation|Umleitung|Desvío|Desvio|Đổi trạm|Yön değişimi|Alih rute|改址|Переадресация|Deviazione
+flipTip|⇢ 件按原站送，进金区改为 +1 站|⇢ Use the label. In gold, go +1 station.|⇢ は表示の駅へ。金色に入ると +1 駅|⇢ 표시된 역으로, 금색 구간에서는 +1 역|⇢ Suivez l’étiquette. En zone dorée, +1 station.|⇢ Etikett beachten. In Gold eine Station weiter.|⇢ Sigue la etiqueta. En zona dorada, +1 estación.|⇢ Siga a etiqueta. Na área dourada, +1 estação.|⇢ Theo nhãn. Vào vùng vàng đi thêm 1 trạm.|⇢ Etikete göre gönder. Altın bölgede +1 durak.|⇢ Ikuti label. Di zona emas, maju 1 pos.|⇢ 件按原站送，進金區改為 +1 站|⇢ По метке. В золотой зоне на станцию дальше.|⇢ Segui l’etichetta. In zona oro, +1 stazione.
 relay|中转|Relay|中継|경유|Relais|Umstieg|Escala|Escala|Chuyển tiếp|Aktarma|Transit|中轉|Пересылка|Transito
 fast|闪送|Express|速達|특급|Express|Eilpost|Exprés|Expresso|Hỏa tốc|Ekspres|Kilat|閃送|Экспресс|Rapido
 plainTip|看箱上图案，点同图分拣口|Tap the bin with the same symbol.|同じマークの箱をタップ|같은 그림의 분류함을 누르세요|Touchez le bac du même symbole.|Tippe auf das gleiche Symbol.|Toca el mismo símbolo.|Toque no símbolo igual.|Chạm trạm có cùng biểu tượng.|Aynı simgeli durağa dokun.|Ketuk pos dengan simbol yang sama.|看箱上圖案，點同圖分揀口|Нажми на такой же знак.|Tocca la stazione con lo stesso simbolo.

@@ -37,21 +37,24 @@ Folio({
 
   let route = data || [R.start(l)],
     par = R.solve(l).length,
+    plan = null,
     probe = null,
     tip = null,
     elapsed = 1;
-  let last = () => route.at(-1),
+  const last = () => plan?.at(-1) || route.at(-1),
     options = () => R.moves(l, last()),
     xy = ([x, y]) => [46 + 46 * x, 57 + y * 46];
   const pad = (i) => [367 + (i % 3) * 82, 526 + Math.floor(i / 3) * 80];
   function candidate(p) {
-    if (ended()) return;
+    if (ended() || plan?.length === 3 || last()[0] === 11) return;
     if (p[0] > 325 && p[1] > 485) {
       let i = [0, 1, 2, 3, 4, 5, 6, 7, 8].find((j) =>
         pad(j).every((v, k) => Math.abs(v - p[k]) <= (k ? 40 : 41)),
       );
       if (i != null) return i;
     }
+    // Keep a small amount of finger drift from switching adjacent targets.
+    if (probe?.move && dist(p, xy(probe.move)) < 27) return probe.i;
     return options()
       .sort((a, b) => dist(p, xy(a)) - dist(p, xy(b)))
       .find((a) => dist(p, xy(a)) < 31)?.[4];
@@ -73,14 +76,28 @@ Folio({
   }
   function pick(i) {
     probe = null;
-    if (ended() || i == null) return;
+    if (ended() || i == null || plan?.length === 3) return;
     const m = R.trace(l, last(), i).move;
     if (!m) return;
-    route.push(m);
+    if (plan) plan.push(m);
+    else drive([m]);
+  }
+  function sketch() {
+    plan = [];
+    probe = tip = null;
+    elapsed = 1;
+  }
+  function discard() {
+    plan = probe = null;
+  }
+  function drive(moves) {
+    if (!moves.length) return;
+    route.push(...moves);
+    discard();
     tip = null;
     elapsed = reduce.matches ? 1 : 0;
-    burst(...xy(m));
-    if (m[0] === 11) finish(true, route.length - 1, route);
+    burst(...xy(last()));
+    if (last()[0] === 11) finish(true, route.length - 1, route);
   }
   function hint() {
     probe = null;
@@ -90,11 +107,13 @@ Folio({
   function ui() {
     let [x, y, u, v] = last(),
       opts = options();
-    stats(['steps', route.length - 1], ['goal', par], ['best', best()?.value ?? '–']);
+    stats(['steps', plan?.length ? (route.length - 1) + '+' + plan.length : route.length - 1], ['goal', par], ['best', best()?.value ?? '–']);
     if (ended()) say('won', 'good');
     else if (probe?.hit) say('blockedPath', 'warn');
     else if (probe?.move) say(probe.move[0] < 11 && !probe.after.length ? 'trap' : 'nextDots');
+    else if (plan && (x === 11 || plan.length === 3 && opts.length)) say('planReady', 'good');
     else if (tip === false || !opts.length) say('stuck', 'warn');
+    else if (plan) say('plot', '', { n: plan.length });
     else
       say(
         tip
@@ -105,6 +124,14 @@ Folio({
               ? 'brake'
               : 'intro',
       );
+    if (plan) {
+      tools(
+        ['undo', () => { plan.pop(); probe = null; }, '', !plan.length],
+        ['erase', discard],
+        ['drive', () => drive(plan), 'prime', !plan.length],
+      );
+      return;
+    }
     tools(
       [
         'undo',
@@ -118,6 +145,7 @@ Folio({
         route.length === 1,
       ],
       !ended() && ['hint', hint],
+      !ended() && ['sketch', sketch],
     );
   }
   function drawBoard() {
@@ -163,7 +191,13 @@ Folio({
     }
     stroke(trailer, '#af5c44', 5);
     for (let p of trailer) circle(...p, 5, ink);
-    if (!ended() && (u || v)) {
+    if (plan?.length) {
+      const path = [route.at(-1), ...plan].map(xy);
+      stroke(path, '#276c8c', 5, [9, 5]);
+      for (const point of path) circle(...point, 7, paper, '#276c8c', 3);
+      pos = a;
+    }
+    if (!ended() && x < 11 && (u || v)) {
       c.save();
       c.beginPath();
       c.rect(10, 10, 580, 457);
@@ -171,6 +205,7 @@ Folio({
       stroke([a, xy([x + u, y + v])], green, 3, [6, 7]);
       c.restore();
     }
+    if (plan?.length === 3) opts = [];
     for (let q of opts) {
       let pt = xy(q);
       circle(...pt, 16, '#b5d9ac', green, 2.6);
@@ -200,6 +235,7 @@ Folio({
       v = probe.move[3];
     }
     pic('pencil', 75, 573, 99);
+    if (plan) text(plan.length + ' / 3', 75, 673, 33, '#276c8c');
     text(t('speed'), 209, 534, 29, ink, 122);
     text('→ ' + u + '   ' + (v <= 0 ? '↑ ' : '↓ ') + Math.abs(v), 208, 604, 41, green);
     for (let j = 0; j < 9; j++) {
@@ -220,10 +256,13 @@ Folio({
     F.mark(pad(probe?.i ?? tip?.[4] ?? 4), 65);
   }
   return {
-    keys: [['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'], ['789 / 456 / 123', 'speed']],
+    keys: [['P', 'sketch', 'drive'], ['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'], ['789 / 456 / 123', 'speed']],
     key(code, { confirm, digit }) {
       if (ended()) return;
-      if (digit) {
+      if (code === 'KeyP') {
+        if (plan) drive(plan);
+        else sketch();
+      } else if (digit) {
         pick([6, 7, 8, 3, 4, 5, 0, 1, 2][digit - 1]);
       } else if (F.direction(code)) {
         preview(pad(F.choose(code, probe?.i ?? 4, 3, 3)));
@@ -231,7 +270,7 @@ Folio({
         const i = probe?.i ?? tip?.[4];
         if (i == null) preview(pad(4));
         else pick(i);
-      } else if (code === 'Escape') probe = null;
+      } else if (code === 'Escape') discard();
       else return false;
       return true;
     },

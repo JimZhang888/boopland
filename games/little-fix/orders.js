@@ -15,7 +15,8 @@ const Workshop = (() => {
     ['sub',    [8,12,16,8,8],    [0,2,4],   4, 4, [1,0,1,1,0]],
     ['car',    [12,8,12,8,16],   [0,1,3,4], 3, 4, [1,2,1,0,2]],
     ['bot',    [16,12,8,12,8],   [0,1,2,3], 4, 4, [2,1,2,1,2]]
-  ].map(([shape,teeth,cracks,dust,screws,moves],i) => {
+  ].map(order);
+  function order([shape,teeth,cracks,dust,screws,moves],i) {
     const unit = 99 / teeth.reduce((a,b) => a+b);
     let x = -99;
     const wheels = teeth.map(n => {
@@ -28,9 +29,24 @@ const Workshop = (() => {
     const dirt = [[-55,-18],[52,20],[25,-30],[-22,28]].slice(0,dust);
     const dials = moves.map((n,k) => (12-n-(moves[k-1]||0)-(moves[k+1]||0))%4);
     return {i,shape,teeth,cracks,unit,wheels,links,bolts,dirt,dials};
-  });
+  }
+
+  // Shift the gear train and the damaged axles in opposite directions.
+  // The intact wheels are anchors. Scramble the dials by legal turns only.
+  function variant(i, number) {
+    const l=orders[i];
+    if (!Number.isSafeInteger(number)||number<1||number>1e6) return l;
+    const count=l.teeth.length;
+    const teeth=l.teeth.map((_,j)=>l.teeth[(j+number)%count]);
+    const cracks=l.cracks.map(j=>(j+number)%count).sort((a,b)=>a-b);
+    const turns=l.dials.map((_,j)=>(Math.floor(number/3**j)+i+j*2)%3);
+    const job=order([l.shape,teeth,cracks,l.dirt.length,l.bolts.length,turns],i);
+    if(job.dials.length&&!job.dials.some(Boolean))job.dials=spin(job.dials,0,3);
+    job.variant=number;
+    return job;
+  }
   function fresh(l) {
-    return {out:0,open:false,clean:0,parts:l.teeth.map((n,i)=>l.cracks.includes(i)?-1:n),
+    return {variant:l.variant||0,out:0,open:false,clean:0,parts:l.teeth.map((n,i)=>l.cracks.includes(i)?-1:n),
       locked:false,dials:l.dials.slice(),lid:false,done:false,hints:0,errors:0,turns:0};
   }
   function phase(l,s) {
@@ -60,7 +76,7 @@ const Workshop = (() => {
     const fallback=fresh(l);
     const range=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
     const mask=(1<<l.bolts.length)-1;
-    if(!s||!range(s.out,mask)||!range(s.clean,(1<<l.dirt.length)-1)||
+    if(!s||(s.variant??0)!==(l.variant||0)||!range(s.out,mask)||!range(s.clean,(1<<l.dirt.length)-1)||
        !['open','locked','lid','done'].every(k=>typeof s[k]==='boolean')||
        !['hints','errors','turns'].every(k=>range(s[k],1e8))||
        !Array.isArray(s.parts)||s.parts.length!==l.teeth.length||
@@ -71,5 +87,5 @@ const Workshop = (() => {
        (s.lid&&(!s.locked||s.dials.some(Boolean)))||(s.done&&(!s.lid||s.out))) return fallback;
     return s;
   }
-  return {orders,stock,fresh,phase,fault,spin,solve,restore};
+  return {orders,stock,variant,fresh,phase,fault,spin,solve,restore};
 })();

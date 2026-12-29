@@ -41,7 +41,18 @@
   }
   const ready = f => f.pose === 'stand';
   const attacking = f => f.pose==='hop' && f.age<=f.air-5;
-  const exposed = f => !ready(f) && !attacking(f);
+  const parrying = f => f.pose==='parry' && f.age<29;
+  const exposed = f => !ready(f) && !attacking(f) && !parrying(f);
+  // A planted stance blocks indefinitely. Committing to a parry trades
+  // that safety for a brief reversal and a punishable recovery on a miss.
+  function parry(g,i){
+    const f=g.f[i];
+    if(!ready(f) || g.tick-f.last<11)return;
+    f.last=g.tick;
+    pose(f,'parry',70,0);
+    event(g,'tap',i);
+    if(i===1&&!g.duo)schedule(g);
+  }
   function schedule(g){
     const [beats,spread,error] = tour[g.stage], b=g.f[1];
     const delay=beats[g.beat++ % beats.length] + Math.round((2*random(g)-1)*spread);
@@ -81,7 +92,10 @@
     if(ready(b) && g.stage>=4 && g.tick>95 && a.pose==='hop' && a.age===5 &&
        b.x-a.x > PALMS+59 && (g.stage===5 || g.stage===7 || g.beat%2))
       g.plan=g.tick+react-6;
-    if(g.tick>=g.plan) tap(g,1);
+    if(ready(b) && g.stage>=4 && attacking(a) && a.age===5 &&
+       b.x-a.x<PALMS+64 && b.x-a.x>PALMS+22 && random(g)<.15+(g.stage-4)*.06){
+      parry(g,1);
+    } else if(g.tick>=g.plan) tap(g,1);
   }
   function move(g,f) {
     if(ready(f)){f.age++;return;}
@@ -126,6 +140,8 @@
     if(!left && !right) return;
     const reach=f=>attacking(f) ? Math.min(1,f.age/10)*18 : 0;
     if(b.x-a.x>PALMS+reach(a)+reach(b)) return;
+    if(left && parrying(b)) return shove(g,1,true);
+    if(right && parrying(a)) return shove(g,0,true);
     if(attacking(a) && attacking(b)){
       // Fresh lift beats the descending hand. Similar steps rebound evenly.
       if(Math.abs(a.age-b.age)<=12) bounce(g);
@@ -136,8 +152,12 @@
     if(g.result!==null) return;
     if(g.freeze>0){g.freeze--;return;}
     g.tick++;
-    if(mask&1) tap(g,0);
-    if(g.duo){ if(mask&2) tap(g,1); }
+    if(mask&4) parry(g,0);
+    else if(mask&1) tap(g,0);
+    if(g.duo){
+      if(mask&8) parry(g,1);
+      else if(mask&2) tap(g,1);
+    }
     else cpu(g);
     for(const f of g.f) move(g,f);
     collision(g);
@@ -147,5 +167,5 @@
       event(g,'out',left?0:1);
     }
   }
-  globalThis.PaperDuel = {create,step,ready,attacking,exposed,HZ,LIMIT,PALMS,total:tour.length};
+  globalThis.PaperDuel = {create,step,ready,attacking,parrying,exposed,HZ,LIMIT,PALMS,total:tour.length};
 })();

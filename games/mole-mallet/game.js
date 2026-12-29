@@ -85,6 +85,7 @@
   }
   function hint() {
     const {phase,pos,target,anchor,fork,result}=s;
+    if(run.returning(s))return ['returnGold'];
     const rebound=target===anchor, long=Math.abs(anchor-target)>1;
     if(phase==='ready')return [cfg.mode==='practice'?'guided':fork?'choose':'ready'];
     if(phase==='react'||phase==='end')return [result,s.gain?'':'red'];
@@ -92,7 +93,7 @@
     if(phase==='wind') {
       if(s.queued!==-1)return ['queued'];
       if(s.flash>0)return ['early','brown'];
-      return [fork?'choose':'hold'];
+      return [s.type==='T'?'relay':fork?'choose':'hold'];
     }
     if (phase==='lock') {
       if(pos===anchor)return [rebound?'rebound':long?'long':'dodge','red'];
@@ -217,6 +218,7 @@
       art.use(cv.getContext('2d'));art.at(80,70,1.55,0,sketch);
       child('span','',t('g'+(i+1)),row);
     });
+    line('',t('relay')+' · '+t('returnGold'));
     if(!touch.matches)child('small','',t('keys'));
   }
   function summary() {

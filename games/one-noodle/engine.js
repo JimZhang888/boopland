@@ -96,10 +96,22 @@ const Noodle = (() => {
     const lift=s.held ? Math.max(0,s.th-s.draw) : 0;
     const parSpeed=94*b.flow;
     const rate=Math.min(parSpeed,lift*3.2);
-    let next=Math.min(top,s.draw+(s.lock?0:rate*dt));
+    // A short downward motion still just unloads tension. Push past the slack
+    // to feed the strand back through the soup and choose another passage.
+    const returning=s.held&&!s.lock&&s.draw>0&&s.draw-s.th>=21;
+    let next=returning?Math.max(0,s.draw-65*b.flow*dt):Math.min(top,s.draw+(s.lock?0:rate*dt));
+    if(returning)while(s.knot>0&&next<b.knots[s.knot-1])s.knot--;
     s.hit=-1;
     for(let i=0;i<s.items.length;i++){
       const o=s.items[i];
+      if(returning){
+        // Stay on the current side until the tips are clear of the food.
+        const r=radius(o,next);
+        const side=o.pass||-o.side||Math.sign(s.x-o.cx)||1;
+        if(r>=0&&(x-o.cx)*side<r)x=o.cx+side*r;
+        if(next<o.h)o.pass=0;
+        continue;
+      }
       if(o.pass){
         const wall=edge(o,next);
         if(wall!==null&&(x-wall)*o.pass<0)x=wall;
@@ -117,7 +129,7 @@ const Noodle = (() => {
     const turn=Math.abs(x-s.x);
     s.x=clamp(x,-limit,limit);
     // A loose loop goes through cleanly at low tension. A fast pull cinches it.
-    if(!s.lock&&next>=b.knots[s.knot]){
+    if(!returning&&!s.lock&&next>=b.knots[s.knot]){
       if(s.tension>.36){s.lock=2;next=s.draw;s.snags++}
       else s.knot++;
     }

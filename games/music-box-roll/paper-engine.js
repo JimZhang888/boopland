@@ -72,8 +72,12 @@
             if(other.length<depth) return [...ids,...other].map(k=>moves[k]);
             best=[...ids,...other];
           }
-          seen.set(n,ids);
-          next.push([n,ids]);
+          // At odd budgets the deepest layer only probes the smaller
+          // half. Keeping that final layer would never yield a legal join.
+          if (depth*2<=budget) {
+            seen.set(n,ids);
+            next.push([n,ids]);
+          }
         }
       }
       if(best) return best.map(k=>moves[k]);
@@ -89,6 +93,35 @@
     const pins=pinList.reduce((m,i)=>m|bit(i),0n);
     return {art,shapes,par,target,pins,mirror,index,start:BigInt("0x"+starts[index])};
   });
-  window.PaperPuzzle={levels,stamp,choices,solve,patterns,bit,has,count,cells,inside};
+  // The target is a player's existing piece. Scramble only with legal
+  // stamps, so a pin can never hide a difference and a fold always works.
+  // Each preset carries a verified six-step path for deterministic fallback.
+  const packs=[
+    ['mix','havp',0n,false,'p22 h31 v26 v21 a28 p9'],
+    ['ch0','hv',0n,false,'h21 v6 h13 h14 h32 v13'],
+    ['ch1','abcd',0n,false,'c26 c22 a10 c13 b27 b21'],
+    ['ch2','abcd',levels[11].pins,false,'d25 b3 c21 c25 d24 c13'],
+    ['ch3','olr',0n,true,'o25 o19 l14 o7 o18 l7']
+  ];
+  function personal(target,pack=0,par=4) {
+    if (!Number.isInteger(pack) || !packs[pack] || !Number.isInteger(par) || par<3 || par>6) return null;
+    const [,shapes,pins,mirror]=packs[pack];
+    return {art:'pen',target,shapes,pins,mirror,par,pack};
+  }
+  function scramble(card,random=Math.random) {
+    const pool=choices(card);
+    for(let attempt=0;attempt<12;attempt++) {
+      let delta=0n;
+      for(let i=0;i<card.par;i++) {
+        const j=i+Math.floor(random()*(pool.length-i));
+        [pool[i],pool[j]]=[pool[j],pool[i]];
+        delta^=pool[i].mask;
+      }
+      if (!solve(card,delta,card.par-1)) return card.target^delta;
+    }
+    return packs[card.pack][4].split(' ').slice(0,card.par)
+      .reduce((piece,step)=>piece^stamp(card,step[0],Number(step.slice(1))).mask,card.target);
+  }
+  window.PaperPuzzle={levels,stamp,choices,solve,patterns,bit,has,count,cells,inside,packs,personal,scramble};
 })();
 

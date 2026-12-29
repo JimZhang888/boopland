@@ -28,15 +28,32 @@ function schedule(level,difficulty,mode,seed){
  at+=(base+(hits-1)*.95)*d.gap+(i%8===7?1.1:0);
  });return out;
 }
+// Rehearse the same approach and follow-up at the original cadence. Only
+// practice runs can replace the schedule, never a scored stage or survival run.
+function drill(options,origin,missAt){
+ const wave=schedule(options.level,options.difficulty,origin,options.seed);
+ const start=Math.max(0,Math.min(wave.length-5,missAt-2));
+ const group=wave.slice(start,start+5);
+ const last=group.at(-1),period=last.at-group[0].at+(last.hits-1)*.95+3;
+ return Array.from({length:15},(_,id)=>{
+  const e=group[id%5],at=3+e.at-group[0].at+Math.floor(id/5)*period;
+  return {...e,id,at,center:at};
+ });
+}
 class Run{
- constructor(options={}){this.options={level:Math.max(0,Math.min(23,options.level|0)),difficulty:DIFF[options.difficulty]?options.difficulty:'flow',mode:['campaign','practice','survival','tutorial'].includes(options.mode)?options.mode:'campaign',seed:Number.isInteger(options.seed)?options.seed:1729};this.d=DIFF[this.options.difficulty];this.enemies=schedule(this.options.level,this.options.difficulty,this.options.mode,this.options.seed);if(this.options.mode==='tutorial'){this.enemies=schedule(0,'calm','practice',1).slice(0,6);this.enemies.forEach((e,i)=>{e.at=3+i*4;e.center=e.at;});}this.time=0;this.hp=this.d.hp;this.score=0;this.combo=0;this.maxCombo=0;this.hits=0;this.perfect=0;this.misses=0;this.kills=0;this.weapon=0;this.lastInput=-99;this.ended=false;this.won=false;this.events=[];this.history=[];this.index=0;this.duration=this.enemies.at(-1).at+(this.enemies.at(-1).hits-1)*.95+2;}
+ constructor(options={}){this.options={level:Math.max(0,Math.min(23,options.level|0)),difficulty:DIFF[options.difficulty]?options.difficulty:'flow',mode:['campaign','practice','survival','tutorial'].includes(options.mode)?options.mode:'campaign',seed:Number.isInteger(options.seed)?options.seed:1729};this.d=DIFF[this.options.difficulty];this.focus=-1;
+ if(this.options.mode==='practice'&&['survival','campaign'].includes(options.origin)&&Number.isInteger(options.missAt)&&options.missAt>=0&&options.missAt<1110){
+   this.options.origin=options.origin;this.options.missAt=options.missAt;
+   this.enemies=drill(this.options,options.origin,options.missAt);
+ }else this.enemies=schedule(this.options.level,this.options.difficulty,this.options.mode,this.options.seed);
+ if(this.options.mode==='tutorial'){this.enemies=schedule(0,'calm','practice',1).slice(0,6);this.enemies.forEach((e,i)=>{e.at=3+i*4;e.center=e.at;});}this.time=0;this.hp=this.d.hp;this.score=0;this.combo=0;this.maxCombo=0;this.hits=0;this.perfect=0;this.misses=0;this.kills=0;this.weapon=0;this.lastInput=-99;this.ended=false;this.won=false;this.events=[];this.history=[];this.index=0;this.duration=this.enemies.at(-1).at+(this.enemies.at(-1).hits-1)*.95+2;}
  get active(){return this.enemies.filter(e=>!e.done&&e.at-this.time<2.8&&e.at-this.time>-8);}
  side(e){return e.type==='s'||e.type==='m'?e.side*(e.step%2?-1:1):e.side;}
  open(e){return e.step?e.lastHit+.18:e.center-this.d.window-(this.weapon>0?.1:0);}
  close(e){return e.step?e.lastHit+.86:e.center+this.d.late;}
  emit(type,values={}){this.events.push({type,t:this.time,...values});if(this.events.length>60)this.events.shift();}
- damage(reason,side){this.misses++;this.combo=0;if(this.options.mode!=='practice'&&this.options.mode!=='tutorial')this.hp--;this.emit('miss',{reason,side});if(this.hp<=0){this.ended=true;this.emit('end');}}
- advance(t){if(this.ended||!Number.isFinite(t)||t<this.time)return;const end=Math.min(t,36000);for(const e of this.enemies){if(e.done)continue;if(this.close(e)<end-1e-8){this.time=this.close(e);e.done=true;e.missed=true;this.damage('late',this.side(e));if(this.ended)return;}else if(e.at>end+3)break;}this.time=end;this.index=this.enemies.findIndex(e=>!e.done);if(this.index<0&&!this.ended){this.ended=true;this.won=true;this.emit('end');}}
+ damage(reason,side,id){this.focus=id??this.enemies.find(e=>!e.done)?.id??this.focus;this.misses++;this.combo=0;if(this.options.mode!=='practice'&&this.options.mode!=='tutorial')this.hp--;this.emit('miss',{reason,side});if(this.hp<=0){this.ended=true;this.emit('end');}}
+ advance(t){if(this.ended||!Number.isFinite(t)||t<this.time)return;const end=Math.min(t,36000);for(const e of this.enemies){if(e.done)continue;if(this.close(e)<end-1e-8){this.time=this.close(e);e.done=true;e.missed=true;this.damage('late',this.side(e),e.id);if(this.ended)return;}else if(e.at>end+3)break;}this.time=end;this.index=this.enemies.findIndex(e=>!e.done);if(this.index<0&&!this.ended){this.ended=true;this.won=true;this.emit('end');}}
  press(side,t=this.time){if(side!==1&&side!==-1)return{result:'invalid'};this.advance(t);if(this.ended)return{result:'ended'};if(t-this.lastInput<.105-1e-8)return{result:'ignored'};this.history.push([t,side]);
  const available=this.enemies.filter(e=>!e.done&&this.time>=this.open(e)-1e-8&&this.time<=this.close(e)+1e-8);
  const target=available.find(e=>this.side(e)===side);

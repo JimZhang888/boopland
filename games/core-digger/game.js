@@ -20,7 +20,7 @@ softPlay((ui) => {
   const ink = '#744736',
     X = (i) => 40 + 64 * (i % 6),
     Y = (i) => 86 + Math.floor(i / 6) * 65;
-  const treasures = ['', 'ore', 'chest', 'bomb', 'drill', 'fossil', 'ruin', 'pet', 'core'];
+  const treasures = ['', 'ore', 'chest', 'bomb', 'drill', 'fossil', 'ruin', 'pet', 'core', 'bend', 'bend'];
   const layer = (n) => Math.floor(((n - 1) % 100) / 25);
   const strata = [
     ['#f4cea0', '#ca8a59', '#955c3f'],
@@ -28,7 +28,23 @@ softPlay((ui) => {
     ['#b7dce2', '#799db0', '#486080'],
     ['#eda271', '#b0594b', '#783943']
   ];
+  const isDrill = (k) => k === 4 || k === 9 || k === 10;
+  // A slanted bit moves over one lane as it enters the next row.
+  function nextCell(i, k) {
+    return i + 6 + (k === 9 && i % 6 > 0 ? -1 : k === 10 && i % 6 < 5 ? 1 : 0);
+  }
   function treasure(k, awake = false) {
+    if (k === 9 || k === 10) {
+      const side = k === 9 ? -1 : 1;
+      local(0, -3, 0.83, -side * Math.PI / 4, () => treasure(4));
+      local(side * 17, 15, 1, 0, () => {
+        oval(0, 0, 11, 11, '#fff7d4', ink, 1.5);
+        line(-side * 5, -5, side * 5, 5, ink, 2.6);
+        line(-side * 3, 5, side * 5, 5, ink, 2.6);
+        line(side * 5, -3, side * 5, 5, ink, 2.6);
+      });
+      return;
+    }
     if (k === 1 || k === 8) {
       for (let i of [-1, 1, 0])
         local(i * 10, 7, i ? 0.65 : 1, i * 0.59, () => {
@@ -122,6 +138,11 @@ softPlay((ui) => {
     if (n % 5 === 0) r[rand(6)] = [2, 5, 6, 3][layer(n)];
     // A burrow changes lanes every five metres. No permanent safe column.
     if (n % 5 === 3) r[Math.floor(n / 5) % 6] = 7;
+    // Two early bends teach the rule. Deeper veins can weave twice in one dig.
+    if (n === 18 || n === 74 || (n > 100 && n % 4 === 2)) {
+      const left = rand(2) === 0;
+      r[rand(5) + Number(left)] = left ? 9 : 10;
+    }
     if (n % 100 === 0) r.fill(8);
     return r;
   }
@@ -137,12 +158,12 @@ softPlay((ui) => {
     const cells = [];
     if (x < 8 || x >= 392 || y < 53 || y > 509) return cells;
     let drill = false;
-    for (let i = Math.floor((x - 8) / 64); i < 42; i += 6) {
+    for (let i = Math.floor((x - 8) / 64); i < 42; i = nextCell(i, s.a[i])) {
       if (s.a[i] < 0) continue;
       if (!drill && cells.length && Y(i) > y + 32.5) break;
       cells.push(i);
       if (s.a[i] === 7) break;
-      if (s.a[i] === 4) drill = true;
+      if (isDrill(s.a[i])) drill = true;
     }
     return cells;
   }
@@ -150,6 +171,8 @@ softPlay((ui) => {
     s.quake = quake;
     s.woke = false;
     s.waves = waves;
+    // Keep the route chosen at release even if a chain reaction clears a bend.
+    s.shaft = quake ? [] : waves.flat();
     s.chain = 0;
     s.wait = 0.01;
   }
@@ -220,11 +243,11 @@ softPlay((ui) => {
         s.reached = true;
       }
       s.chain++;
-      let v = [2, 12, 85, 16, 22, 50, 65, 0, 180][k] + Math.min(15, s.chain - 1);
+      let v = [2, 12, 85, 16, 22, 50, 65, 0, 180, 22, 22][k] + Math.min(15, s.chain - 1);
       gain(v);
       burst(X(i), Y(i), k === 1 ? '#61d4cf' : '#edbb75', k ? 10 : 5);
       if (k) {
-        ui.collect(k);
+        ui.collect(isDrill(k) ? 4 : k);
         s.pop.push({ i, k });
         if (v > bonus) {
           best = k;
@@ -232,7 +255,9 @@ softPlay((ui) => {
         }
       }
       // Collateral effects never break into a burrow outside the selected route.
-      if (k === 4) for (let j = i + 6; j < 42 && s.a[j] !== 7; j += 6) extra.add(j);
+      if (isDrill(k) && !s.shaft?.includes(i)) {
+        for (let j = nextCell(i, k); j < 42 && s.a[j] !== 7; j = nextCell(j, s.a[j])) extra.add(j);
+      }
       if (k === 1 || k === 3 || k === 6)
         for (let j = 0; j < 42; j++) {
           let dx = Math.abs((i % 6) - (j % 6)),
@@ -286,7 +311,7 @@ softPlay((ui) => {
             1.7
           )
         );
-        if (i - before.length >= 24 && k !== 8 && k !== 7) {
+        if (i - before.length >= 24 && k < 7) {
           let hue = ['', '#89f2dc', '#ffe26b', '#473841', '#f9b937', '#fff5ca', '#f8d893', '#d9b397'][k];
           path('M' + (x - 14) + ' ' + (y - 1) + 'l9 -10 9 5 8 -2 1 9 -10 9 -13 -4Z', strata[l][2]);
           local(x, y, 0.68, 0, () => sprite('loot' + k, 0, 0, 60, 60, () => treasure(k)));
@@ -296,7 +321,7 @@ softPlay((ui) => {
             oval(-15, -7, 2, 2, hue);
           });
         } else
-          local(x, y, 0.93 + 0.02 * Math.sin(i + ui.time * 2), k === 4 ? 0 : v * 0.07 - 0.1, () =>
+          local(x, y, 0.93 + 0.02 * Math.sin(i + ui.time * 2), isDrill(k) ? 0 : v * 0.07 - 0.1, () =>
             sprite('loot' + k, 0, 0, 60, 60, () => treasure(k))
           );
         if (k === 2 || k === 1 || k === 8) star(x - 19, y - 14, 3.7 + 2 * Math.sin(ui.time * 3 + i));
@@ -324,7 +349,7 @@ softPlay((ui) => {
     }
   }
   const cell = i => Number.isInteger(i) && i >= 0 && i < 42;
-  const block = k => Number.isInteger(k) && k >= -1 && k <= 8;
+  const block = k => Number.isInteger(k) && k >= -1 && k <= 10;
   const active = (s) => s.wait > 0 || s.slide > 0 || s.celebration > 0 || s.waves.length > 0;
   return {
     height: 530,
@@ -333,6 +358,7 @@ softPlay((ui) => {
     draw,
     active,
     valid: (s) => Array.isArray(s.a) && s.a.length === 42 && s.a.every(block) &&
+      (!s.shaft || (Array.isArray(s.shaft) && s.shaft.every(cell))) &&
       Array.isArray(s.waves) && s.waves.every(wave => Array.isArray(wave) && wave.every(cell)) &&
       Array.isArray(s.pop) && s.pop.every(b => b && cell(b.i) && block(b.k)) &&
       (!s.previous || (Array.isArray(s.previous) && s.previous.every(block))) &&
@@ -353,11 +379,16 @@ softPlay((ui) => {
     hud: (s) => [
       s.depth + ' m',
       layer(s.depth || 1),
-      t('hint'),
+      t(s.a.some(k => k === 9 || k === 10) ? 'bend' : 'hint'),
       t('quake') + ' ' + s.charge + '/12',
       active(s) || s.charge < 12
     ],
-    preview: (s, aim) => !active(s) && shaft(s, aim.x, aim.y).some((i) => s.a[i] === 7) ? t('danger') : '',
+    preview(s, aim) {
+      if (active(s)) return '';
+      const route = shaft(s, aim.x, aim.y);
+      if (route.some(i => s.a[i] === 7)) return t('danger');
+      return route.some(i => s.a[i] === 9 || s.a[i] === 10) ? t('bend') : '';
+    },
     icon: () => local(20, 20, 0.73, 0, () => treasure(4)),
     ribbon: () => {
       for (let k = 1; k <= 8; k++)

@@ -1,5 +1,7 @@
 BooplandI18n.register('gridFleet', {
   "zh-CN": {
+    "fresh": "新题练习",
+    "freshGuide": "重新布舰，每题都能凭线索解出。练习不记星。",
     "title": "方格舰队",
     "help": "玩法",
     "home": "我方海图",
@@ -101,6 +103,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship}有 {n} 种摆法，亮格仅供参考。"
   },
   "en": {
+    "fresh": "Fresh chart",
+    "freshGuide": "New placements, solvable by deduction. Practice earns no stars.",
     "title": "Grid Fleet",
     "help": "How to play",
     "home": "Your waters",
@@ -202,6 +206,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} · {n} possible fits. Lit cells are guesses."
   },
   "ja": {
+    "fresh": "新しい練習問題",
+    "freshGuide": "配置を毎回変更。推理だけで解けます。練習では星はつきません。",
     "title": "方眼艦隊",
     "help": "遊び方",
     "home": "自軍の海図",
@@ -303,6 +309,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship}は{n}通り。明るいマスは候補。"
   },
   "ko": {
+    "fresh": "새 문제 연습",
+    "freshGuide": "새 배치마다 단서로 풀 수 있어요. 연습에는 별이 없어요.",
     "title": "격자 함대",
     "help": "게임 방법",
     "home": "아군 해도",
@@ -404,6 +412,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} 배치 {n}가지. 밝은 칸은 후보예요."
   },
   "fr": {
+    "fresh": "Nouvelle grille",
+    "freshGuide": "Nouvelles positions, solution par déduction. Entraînement sans étoiles.",
     "title": "Bataille sur quadrillage",
     "help": "Règles",
     "home": "Mes eaux",
@@ -505,6 +515,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} · {n} positions. Cases claires possibles."
   },
   "de": {
+    "fresh": "Neue Übung",
+    "freshGuide": "Neue Schiffe, rein logisch lösbar. Übung ohne Sterne.",
     "title": "Flotte im Raster",
     "help": "Spielregeln",
     "home": "Eigene Gewässer",
@@ -606,6 +618,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} · {n} Lagen. Helle Felder sind möglich."
   },
   "es": {
+    "fresh": "Nuevo reto",
+    "freshGuide": "Nuevas posiciones. Se resuelve por deducción. Práctica sin estrellas.",
     "title": "Flota en cuadrícula",
     "help": "Cómo jugar",
     "home": "Tus aguas",
@@ -707,6 +721,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} · {n} posiciones. Las zonas claras son posibles."
   },
   "pt-BR": {
+    "fresh": "Novo desafio",
+    "freshGuide": "Novas posições. É possível deduzir a solução. Treino sem estrelas.",
     "title": "Frota na grade",
     "help": "Como jogar",
     "home": "Suas águas",
@@ -808,6 +824,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} · {n} posições. Casas claras são possíveis."
   },
   "vi": {
+    "fresh": "Bài tập mới",
+    "freshGuide": "Vị trí mới, đủ manh mối để suy luận. Tập không nhận sao.",
     "title": "Hạm đội ô vuông",
     "help": "Cách chơi",
     "home": "Biển ta",
@@ -909,6 +927,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} có {n} cách đặt. Ô sáng chỉ để tham khảo."
   },
   "tr": {
+    "fresh": "Yeni alıştırma",
+    "freshGuide": "Yeni dizilim ipuçlarıyla çözülebilir. Alıştırma yıldız vermez.",
     "title": "Kareli filo",
     "help": "Nasıl oynanır",
     "home": "Bizim sular",
@@ -1010,6 +1030,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} için {n} olası konum var. Işıklı kareler sadece öneri."
   },
   "id": {
+    "fresh": "Latihan baru",
+    "freshGuide": "Posisi baru bisa ditebak dengan logika. Latihan tanpa bintang.",
     "title": "Armada Petak",
     "help": "Cara bermain",
     "home": "Laut kita",
@@ -1111,6 +1133,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} punya {n} kemungkinan posisi. Sorotan hanya panduan."
   },
   "zh-TW": {
+    "fresh": "新題練習",
+    "freshGuide": "重新佈艦，每題都能憑線索解出。練習不記星。",
     "title": "方格艦隊",
     "help": "玩法",
     "home": "我方海圖",
@@ -1212,6 +1236,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship}有 {n} 種擺法，亮格僅供參考。"
   },
   "ru": {
+    "fresh": "Новая задача",
+    "freshGuide": "Новую расстановку можно вычислить по уликам. Тренировка без звёзд.",
     "title": "Морской бой",
     "help": "Как играть",
     "home": "Наши воды",
@@ -1313,6 +1339,8 @@ BooplandI18n.register('gridFleet', {
     "possible": "{ship} · вариантов размещения — {n}. Подсветка для справки."
   },
   "it": {
+    "fresh": "Nuovo schema",
+    "freshGuide": "Nuove posizioni deducibili dagli indizi. Allenamento senza stelle.",
     "title": "Flotta a quadretti",
     "help": "Come si gioca",
     "home": "Nostre acque",

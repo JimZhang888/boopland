@@ -1,4 +1,6 @@
 Folio.register({
+  swap: ["换起点","Swap start","出発点を替える","출발점 교대","Autre départ","Start tauschen","Cambiar salida","Mudar início","Đổi điểm đầu","Başlangıcı değiştir","Tukar titik awal","換起點","Сменить старт","Cambia partenza"],
+  precision: ["金区闪身！下一趟可从围栏任一标记出发。","Gold dodge! Choose either marked start for the next run.","金で回避！次は柵の二つの印から選べるよ。","금색 회피! 다음엔 두 표시 중 하나에서 출발해요.","Esquive dorée ! Choisis entre les deux départs marqués.","Gold! Starte als Nächstes an einer der beiden Marken.","¡Esquiva dorada! Elige una de las dos salidas marcadas.","Desvio dourado! Escolha uma das duas marcas de partida.","Né trúng vàng! Chọn một trong hai điểm xuất phát.","Altın kaçış! Sonraki koşu için iki işaretten birini seç.","Hindar emas! Pilih satu dari dua titik awal berikutnya.","金區閃身！下一趟可從圍欄任一標記出發。","Золотой рывок! Теперь можно выбрать одну из двух точек старта.","Schivata d’oro! Scegli da quale dei due punti partire."],
   title: [
     '斗牛小兔',
     'Bunny Rodeo',
@@ -46,7 +48,7 @@ Folio.register({
     "等牛進入綠圈，碰兔子前閃身，也能按空格。每趟只有一次機會。被撞扣心，整趟鈴聲作廢。牛停在圍欄邊，從那裡再衝。",
     "Дождись, пока бык войдёт в зелёный круг, и уклонись до столкновения. Можно нажать пробел. На каждый рывок даётся одна попытка. При ударе теряешь сердечко, а все звонки за этот рывок сгорают. Бык остановится у ограды и побежит оттуда.",
     "Aspetta che il toro entri nel cerchio verde e schiva prima che tocchi il coniglio. Puoi anche premere Spazio. Hai una sola schivata per carica. Se ti colpisce, perdi un cuore e i campanelli suonati in quella carica non contano. Il toro si ferma alla staccionata e riparte da lì.",
-  ],
+  ].map((rule, i) => rule + ' ' + ["金区闪身后，下趟也可从上个起点出发。","Dodge in gold to reuse the previous starting point next run.","金色でよけると、次は前の出発点からも走れます。","금색에서 피하면 다음엔 직전 출발점도 쓸 수 있어요.","Esquive dans l’or pour pouvoir repartir du point précédent.","Im Goldfeld kannst du für den nächsten Lauf auch den alten Start freischalten.","Esquiva en la zona dorada para poder repetir la salida anterior.","Desvie no dourado para poder usar o ponto de partida anterior.","Né ở vùng vàng để có thể dùng lại điểm xuất phát cũ.","Altında kaçarsan bir sonraki koşuda eski başlangıcı da seçebilirsin.","Hindari di zona emas agar bisa memakai titik awal sebelumnya.","金區閃身後，下趟也可從上個起點出發。","Уклонись в золотой зоне, чтобы снова выбрать прежнюю точку старта.","Schiva nella zona dorata per poter ripartire dal punto precedente."][i]),
   wave: ['招手', 'Wave', '呼ぶ', '손짓', 'Appeler', 'Winken', 'Llamar', 'Acenar', "Vẫy tay", "El salla", "Panggil", "招手", "Помахать", "Fai cenno"],
   dodge: ['闪身', 'Dodge', '回避', '회피', 'Esquive', 'Ausweichen', 'Esquiva', 'Desviar', "Né", "Kaç", "Menghindar", "閃身", "Уклониться", "Schiva"],
   wait: [

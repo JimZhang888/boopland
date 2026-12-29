@@ -392,3 +392,29 @@ dialog[open] { display:flex; flex-direction:column; gap:12px }
   button:enabled:hover,button:enabled:active { transform:none }
 }
 dialog:modal { inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#pair-samples[hidden],.paired #target-art { display:none }
+#pair-samples { display:flex; align-items:center; justify-content:center; gap:6px; }
+#pair-samples button { position:relative; padding:2px; width:clamp(44px,22cqw,68px); min-width:44px; aspect-ratio:1; border-radius:13px; background:#fff6e4; }
+#pair-samples button[aria-pressed=true] { border-color:var(--green); box-shadow:inset 0 0 0 1.5px var(--green); background:#e9f1de }
+#pair-samples button.waiting::after { content:'✓'; position:absolute; right:-3px; top:-3px; border-radius:50%; background:#386341; color:#fff; font:700 14px/19px system-ui; width:19px }
+.paired .target-row { flex-direction:column; text-align:center; gap:6px }
+.paired .order-list li { grid-template-columns:75px minmax(0,1fr) auto }
+.pair-art { display:flex; align-items:center; gap:2px }
+.pair-art svg { width:36px }
+.paired .completion-art .sample { max-width:45% }
+.paired .completion-art .sample:first-of-type { right:auto; left:-10px }
+dialog[data-mode=duo] .completion-art { gap:8px; align-items:center; width:min(240px,82%); font-size:clamp(54px,10vh,90px); justify-content:center }
+dialog[data-mode=duo] .completion-art .sample { position:static; width:27%; }
+dialog[data-mode=duo] .completion-art .factory-art { flex-shrink:1 }
+.paired .order-heading>span { display:none }
+.paired .order-heading { justify-content:center }
+#dialog-actions #switch-contracts { color:var(--green); border-color:#7b965b; font-weight:600; background:#eef2dd }
+@media(max-aspect-ratio:10/11),(max-width:700px) and (min-height:551px),(max-width:479px),(max-height:590px) {
+  .paired .target-row>div:last-child { display:none }
+  .paired .target-row { justify-content:center; flex-direction:row }
+  .paired #pair-samples button { width:44px; height:44px }
+  .paired .order-heading { justify-content:flex-start }
+  .paired .order-list li { grid-template-columns:60px minmax(0,1fr) auto; padding-inline:4px; gap:5px }
+  .pair-art svg { width:29px }
+}
+@media(max-width:370px){ #dialog-actions button { padding-inline:6px; min-width:70px; overflow-wrap:anywhere } }

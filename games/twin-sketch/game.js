@@ -31,6 +31,7 @@ function read(initial=false){
    if(!r||!valid(r.targets,count)||r.targets.length!==goal(i)||!valid(r.hits,count)||
     !r.hits.every(x=>r.targets.includes(x))||!valid(r.swap,count)||!r.swap.every(x=>r.targets.includes(x)))continue;
    if(!r.targets.includes(r.hint)||r.hits.includes(r.hint))r.hint=null;
+   if(!valid(r.shared,count)||r.shared.some(id=>r.targets.includes(id)))r.shared=[];
    if (!valid(r.recent,count)) r.recent=r.targets.slice();
    if(!Number.isInteger(r.misses)||r.misses<0||r.misses>3)r.misses=0;
    if(r.misses!==3||!r.targets.includes(r.pending?.id)||r.hits.includes(r.pending.id)||![0,1].includes(r.pending.side))r.pending=null;
@@ -56,7 +57,11 @@ function startRound(i,old){
   first[i]||shuffle(ids).slice(0,goal(i));
  const recent=[...history.filter(id=>!targets.includes(id)),...shuffle(targets.slice())];
  const swap=!old&&i===0?[]:targets.filter(id=>old?.targets.includes(id)?!old.swap.includes(id):Math.random()<.5);
- return {targets,recent,hits:[],swap,hint:null,misses:0,pending:null,clean:true,best:old?.best||0};
+ // A variant seen before can now be identical on both sheets. Keeping
+ // the same shared ink across reloads is essential for an honest comparison.
+ const spare=ids.filter(id=>!targets.includes(id));
+ const shared=old?shuffle(spare).slice(0,Math.ceil(spare.length/2)):[];
+ return {targets,recent,hits:[],swap,shared,hint:null,misses:0,pending:null,clean:true,best:old?.best||0};
 }
 const src=body=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Sketch.svg(body));
 function load(i,remix=false){
@@ -68,7 +73,7 @@ function load(i,remix=false){
  feedback='';zoom=false;cursor=pointer=null;center={x:240,y:180};
  const sides=[round.swap,round.targets.filter(id=>!round.swap.includes(id))];
  sheets.forEach((s,k)=>{
-  s.querySelector('img').src=src(Sketch.make(i,sides[k]).body);
+  s.querySelector('img').src=src(Sketch.make(i,[...round.shared,...sides[k]]).body);
   inks[k].replaceChildren();
  });
  save();update();redraw();resize();

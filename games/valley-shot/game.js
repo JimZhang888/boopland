@@ -25,6 +25,7 @@
   }
   let score=0,hits=0,streak=0,best=savedBest()??0,previous=best,unsaved=0;
   let clock=0,aim=-.051,holding=null,pending=null,review=null,dialog='',enabled=load('sound','1')==='1';
+  let drill=null;
   let timeStamp=0,frame=0,nextBird=5,ready=false;
   for(let i=0;i<10;i++)$('mag').append(document.createElement('span'));
   for(const label of document.querySelectorAll('[data-flight]')){
@@ -37,7 +38,7 @@
     $('combo').textContent=streak>1?'×'+streak:'';
     [...$('mag').children].forEach((el,i)=>el.classList.toggle('spent',i>=10-shots.length));
     $('guide').hidden=shots.length>0||!!holding;
-    $('replay').hidden=!shots.length||!!pending||!!holding;
+    $('actions').hidden=!!drill||!shots.length||!!pending||!!holding;
     $('sound').classList.toggle('off',!enabled);
     $('sound').setAttribute('aria-pressed',String(enabled));
   }
@@ -61,7 +62,7 @@
     }
   });
   function description(s){
-    if(s.hit)return t(s.reason)+'  +'+s.points;
+    if(s.hit)return t(s.reason)+(s.points==null?'':'  +'+s.points);
     if(s.grounded)return t('low');
     const timeError=Math.abs(s.time+s.dt-s.target.cross);
     const diff=s.reason==='early'||s.reason==='late'
@@ -86,11 +87,11 @@
     holding=null;keys.clear();stats();
     $('overlay').hidden=!name;$('game').inert=!!name;
     $('manual').hidden=name!=='how';$('results').hidden=name!=='results';
-    $('paused').hidden=name!=='pause';$('reset').hidden=name==='how';
+    $('paused').hidden=name!=='pause';$('reset').hidden=name==='how'||!!drill;
     $('resume').hidden=name==='results';
     if(name){
       $('heading').textContent=t(name==='results'?(score>previous?'record':'finish'):name);
-      $('status').textContent=t('score')+' '+score+'   ·   '+t('hits')+' '+hits+' / '+shots.length;
+      $('status').textContent=drill?t('unranked'):t('score')+' '+score+'   ·   '+t('hits')+' '+hits+' / '+shots.length;
       if(name==='results'){
         $('total').textContent=score;$('hitTotal').textContent=hits+' / 10';
         $('bullTotal').textContent=shots.filter(s=>s.bull).length;$('record').textContent=best;
@@ -124,7 +125,7 @@
     $('feedback').hidden=true;panel('');
   }
   function play(s,fromEnd){
-    if(!s||pending)return;
+    if(!s||pending||drill)return;
     const travel=1.62/R.flightRate+s.dt*.8;
     review={s,elapsed:0,fromEnd,travel,duration:.22+travel+1.01};
     $('cinema').hidden=false;$('game').classList.add('playback');
@@ -138,11 +139,38 @@
     review=null;$('cinema').hidden=true;$('game').classList.remove('playback');
     paint();panel(back?'results':'',index);
   }
+  // Practice runs on a copy of the field immediately before the selected shot.
+  // Keep the round clock, ammunition, shot log and broken targets untouched.
+  function practice(s,fromEnd){
+    if(!s||pending||drill||holding||dialog)return;
+    drill={source:s,fromEnd,aim,clock,nextBird};
+    review=null;$('cinema').hidden=true;$('game').classList.remove('playback');
+    $('game').classList.add('drilling');$('drillBar').hidden=false;
+    $('source').textContent='#'+(shots.indexOf(s)+1)+' '+t(s.reason);
+    aim=s.pitch;rewind();
+  }
+  function rewind(){
+    if(!drill)return;
+    drill.shot=null;drill.before=new Set(drill.source.before);
+    pending=null;clock=drill.source.time-3;nextBird=Infinity;
+    $('feedback').hidden=true;
+    panel('');paint();
+  }
+  function returnToRound(){
+    if(!drill)return;
+    const {fromEnd,source}=drill;
+    ({aim,clock,nextBird}=drill);
+    pending=drill=null;$('game').classList.remove('drilling');
+    $('drillBar').hidden=$('feedback').hidden=true;
+    paint();panel(fromEnd?'results':'',shots.indexOf(source));
+  }
   function fire(){
-    if(!ready||pending||dialog||review||shots.length>=10)return;
+    if(!ready||pending||dialog||review||(!drill&&shots.length>=10))return;
     audio.start();audio.shot();
-    const s=R.fire(clock,aim,broken);
-    shots.push(s);pending=s;
+    const s=R.fire(clock,aim,drill?drill.before:broken);
+    if(drill)drill.shot=s;
+    else shots.push(s);
+    pending=s;
     if(!reduced.matches){
       $('optic').animate([
         {transform:'scale(1)'},{transform:'scale(1.03)',offset:.18},
@@ -153,6 +181,13 @@
   }
   function resolve(s){
     s.done=true;
+    if(drill){
+      if(s.hit){
+        drill.before.add(s.target.d+'/'+s.target.id);
+        audio.hit(s.bull);
+      }
+      feedback(s);return;
+    }
     if(s.hit){
       broken.add(s.target.d+'/'+s.target.id);
       hits++;streak++;
@@ -194,6 +229,7 @@
     if(e.key==='Escape'&&!e.repeat){
       e.preventDefault();
       if(review)leave();
+      else if(drill&&!dialog)returnToRound();
       else if(dialog!=='results')panel(dialog?'':'pause');
       return;
     }
@@ -213,11 +249,15 @@
     stats();world.focus({preventScroll:true});
   };
   $('reset').onclick=reset;$('resume').onclick=()=>panel('');
+  $('tryLast').onclick=()=>practice(shots.at(-1),false);
+  $('tryFilm').onclick=()=>{if(review)practice(review.s,review.fromEnd)};
+  $('return').onclick=returnToRound;$('rewind').onclick=rewind;
   $('replay').onclick=()=>play(shots.at(-1),false);$('exit').onclick=leave;
   addEventListener('boopland:languagechange',()=>{
     if(dialog)panel(dialog);
     if(review)replayData(review.s,review.shown);
-    if(!$('feedback').hidden)feedback(shots.at(-1));
+    if(drill)$('source').textContent='#'+(shots.indexOf(drill.source)+1)+' '+t(drill.source.reason);
+    if(!$('feedback').hidden)feedback(drill?drill.shot:shots.at(-1));
   });
 
   function replayData(s,showResult){
@@ -241,7 +281,11 @@
       }
       return;
     }
-    const s=shots.at(-1);
+    const s=drill?drill.shot:shots.at(-1);
+    if(drill){
+      const delta=(s?s.time:clock)-drill.source.time;
+      $('offset').textContent=(delta>=0?'+':'')+delta.toFixed(2)+' s';
+    }
     const dt=s?clock-s.time:10;
     const cycle=pending?dt/(s.dt+.6):1;
     if(pending||$('ammo').classList.contains('loading')){
@@ -249,7 +293,7 @@
       $('ammo').classList.toggle('loading',cycle<1);
     }
     const kick=!reduced.matches&&dt<.39 ? .026*Math.sin(dt*25)*Math.exp(-dt*11) : 0;
-    view.render(aim+kick,clock,broken,s,dt,false,reduced.matches);
+    view.render(aim+kick,clock,drill?drill.before:broken,s,dt,false,reduced.matches);
   }
   function tick(now){
     frame=0;
@@ -263,6 +307,7 @@
       clock+=dt;
       if(clock>nextBird){audio.bird();nextBird=clock+8+Math.random()*11}
       if(!pending){
+        if(drill&&clock>drill.source.time+3&&!holding){rewind();return}
         const step=Number(keys.has('ArrowUp'))-Number(keys.has('ArrowDown'));
         adjust(aim+step*dt*.079);
       }else{
@@ -270,13 +315,15 @@
         if(age>=0&&!s.done)resolve(s);
         if(age>.15&&!s.bolt){s.bolt=true;audio.bolt()}
         if(age>.6){
-          if(shots.length===10){
+          if(drill){
+            if(age>1.75){rewind();return}
+          }else if(shots.length===10){
             if(age>1.12){pending=null;$('feedback').hidden=true;panel('results');return}
           }else{pending=null;stats()}
         }
       }
       const last=shots.at(-1);
-      if(last&&clock>last.time+last.dt+1.15&&!$('feedback').hidden)$('feedback').hidden=true;
+      if(!drill&&last&&clock>last.time+last.dt+1.15&&!$('feedback').hidden)$('feedback').hidden=true;
     }
     paint();frame=requestAnimationFrame(tick);
   }

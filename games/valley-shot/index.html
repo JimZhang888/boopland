@@ -8,7 +8,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-<link rel="stylesheet" href="style.css?v=cd57d17b106c">
+<link rel="stylesheet" href="style.css?v=f6f419e487a5">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="back" viewBox="0 0 24 24"><path d="M13 5 6 12l7 7M6 12h14"/></symbol>
@@ -46,10 +46,19 @@
     <div id="mag"></div>
   </div>
   <div id="guide"><svg><use href="#vertical"/></svg><span data-i18n="guide"></span></div>
-  <button id="replay" hidden><svg><use href="#replayIcon"/></svg><span data-i18n="replay"></span></button>
+  <div id="actions" hidden>
+    <button id="replay"><svg><use href="#replayIcon"/></svg><span data-i18n="replay"></span></button>
+    <button id="tryLast" data-i18n="practice"></button>
+  </div>
+  <div id="drillBar" hidden>
+    <button id="rewind" class="round" data-i18n-label="rewind" data-i18n-title="rewind"><svg><use href="#replayIcon"/></svg></button>
+    <div><strong data-i18n="unranked"></strong><div><span id="source"></span> · <b id="offset"></b></div></div>
+    <button id="return" class="round" data-i18n-label="back" data-i18n-title="back"><svg><use href="#closeIcon"/></svg></button>
+  </div>
   <div id="feedback" role="status" aria-live="polite" hidden><b></b><span></span></div>
   <section id="cinema" hidden>
     <div class="film"><i></i><span data-i18n="film"></span></div>
+    <button id="tryFilm" data-i18n="practice"></button>
     <div id="data"></div>
     <button class="round" id="exit" data-i18n-label="exit" data-i18n-title="exit"><svg><use href="#closeIcon"/></svg></button>
     <div id="progress"></div>
@@ -79,6 +88,7 @@
         <div>150 m<b data-flight="150"></b></div><div>300 m<b data-flight="300"></b></div><div>500 m<b data-flight="500"></b></div>
       </div>
       <p data-i18n="bonus"></p>
+      <p data-i18n="drillTip"></p>
       <small data-i18n="keys"></small>
     </section>
     <section id="results" hidden>
@@ -99,11 +109,11 @@
 </div>
 <a id="lobby" class="round" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
 <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-<script src="words.js?v=cbaff5d3fefe"></script>
+<script src="words.js?v=cd2f69b23026"></script>
 <script src="range.js"></script>
 <script src="sound.js"></script>
 <script src="optic.js"></script>
-<script src="view.js"></script>
-<script src="game.js?v=110dcbddfa33"></script>
+<script src="view.js?v=f19f199db64a"></script>
+<script src="game.js?v=6e22e79b59fb"></script>
 </body>
 </html>

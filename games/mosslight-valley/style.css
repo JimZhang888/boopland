@@ -186,3 +186,5 @@ button:focus-visible, a:focus-visible { outline-color: #bc7835; }
   .dialogue + .summary-grid div{padding:5px;line-height:1.3}
   .dialogue + .summary-grid + p{margin:0;line-height:1.4}
 }
+
+.item-card .actions button[data-action="field"]{min-height:44px;white-space:normal}

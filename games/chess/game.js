@@ -84,6 +84,53 @@
   function openDialog(kind,data=null){
     stopAI();dialogKind=kind;dialogData=data;buildDialog();render();if(!modal.open)modal.showModal();requestAnimationFrame(fit);
   }
+  const drills=window.BooplandProgress({scores:{done:'flags'}});
+  const drillKey='paper-chess-studies-v1';
+  const done=E.studies.map(()=>0);
+  try {
+    const data=JSON.parse(drills.getItem(drillKey));
+    done.forEach((_,n)=>{if (data?.done?.[n]===1) done[n]=1;});
+  } catch { /* The current session still tracks solved positions. */ }
+  function reviewBoard(study=-1) {
+    const training=study>=0;
+    const states=training?[E.fromFEN(E.studies[study])]:
+      [...match.game.history.map(row=>row.state),match.game.state];
+    const lines=new WeakMap(), main=new Map(states.map((p,n)=>[p,n]));
+    let note='';
+    const keys=p=>lines.get(p) || (training?[E.positionKey(p)]:match.game.keys.slice(0,main.get(p)+1));
+    PaperReview.open({
+      cols:8,flip:training?states[0].turn==='b':flipped,
+      states, moves:training?[]:match.game.history.map(row=>row.move), coord:E.square,
+      name:p=>p?t(p.toLowerCase()):t('empty'), side:()=>note,
+      legal:p=>{
+        const {moves,result,balance}=E.review(p,keys(p));
+        const side=t(p.turn==='w'?'white':'black');
+        if (training) {
+          note=side+' · '+t('mateInOne')+' '+(study+1);
+          if(p!==states[0]) {
+            note=result.reason==='checkmate'?'✓ '+t('mateInOne'):'↶ '+t('retryStudy');
+            return [];
+          }
+        } else {
+          note=result.over ? (result.winner?t(result.winner==='w'?'white':'black')+' #':t('draw')) :
+            side+' · '+t('estimate')+' '+(balance>0?'+':'')+balance.toFixed(2)+(result.check?'  +':'');
+        }
+        return moves;
+      },
+      apply:(p,m)=>{
+        const next=E.apply(p,m);
+        lines.set(next,keys(p).concat(E.positionKey(next)));
+        if (training && E.outcome(next).reason==='checkmate') {
+          done[study]=1;
+          try { drills.setItem(drillKey,JSON.stringify({done})); } catch { /* Session only. */ }
+          const b=content.querySelector('[data-study="'+study+'"]');
+          if(b)b.textContent=(study+1)+' ✓';
+        }
+        return next;
+      },
+      mark:p=>p?pieceSvg(p):''
+    });
+  }
   function buildDialog(){
     content.replaceChildren();
     const titleKey={help:'help',new:'newTitle',promotion:'promote',resign:'resignTitle',result:match.round===3?'matchOver':'result'}[dialogKind];
@@ -91,15 +138,20 @@
     if(dialogKind==='help'){
       const review=el('button');
       review.dataset.review='';
-      review.onclick=()=>PaperReview.open({
-        cols:8,flip:flipped,
-        states:[...match.game.history.map(row=>row.state),match.game.state],
-        moves:match.game.history.map(row=>row.move), coord:E.square,
-        name:p=>p?t(p.toLowerCase()):t('empty'),side:turn=>t(turn==='w'?'white':'black'),
-        legal:E.legalMoves,apply:E.apply,mark:p=>p?pieceSvg(p):''
-      });
+      review.onclick=()=>reviewBoard();
       content.append(review);
       PaperReview.label();
+      paragraph('reviewHelp','review-info');
+      const drills=el('div',undefined,'mate-studies');
+      drills.append(el('strong',t('mateInOne')));
+      E.studies.forEach((_,n)=>{
+        const b=el('button',(n+1)+(done[n]?' ✓':''));
+        b.type='button';
+        b.dataset.study=n;
+        b.onclick=()=>reviewBoard(n);
+        drills.append(b);
+      });
+      content.append(drills);
       for(const key of ['helpIntro','riskGuide','helpPieces','helpSpecial','helpDraw','helpInput','helpMatch','helpTips'])paragraph(key,key==='helpTips'?'rules-note':undefined);
       const actions=el('div',undefined,'dialog-actions');actions.append(button('continue',()=>closeDialog(),'primary'));content.append(actions);
     }else if(dialogKind==='new'){

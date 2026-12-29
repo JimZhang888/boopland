@@ -64,6 +64,42 @@ const Studio = (() => {
     next.skin=s.skin; next.face=s.face;
     return restore(next);
   }
+  // Each editorial keeps one signature accessory. Reusing another
+  // requested piece is disallowed, including across nonadjacent shots.
+  const series=[
+    {keep:'neck',sets:[
+      [0,'dress',[0,5,7],'flowers',[0,2,3]],
+      [2,'dress',[0,7,8],'flowers',[0,1,2]],
+      [4,'dress',[1,7,8],'flowers',[0,2,3]]]},
+    {keep:'hat',sets:[
+      [3,'skirt',[2,3,5],'top',[0,2,3]],
+      [5,'skirt',[0,2,7],'top',[0,2,4]],
+      [6,'skirt',[0,4,6],'top',[0,5,6]]]},
+    {keep:'bag',sets:[
+      [1,'pants',[0,2,3],'coat',[0,2,3]],
+      [6,'pants',[0,1,2],'coat',[0,1,2]],
+      [7,'pants',[0,1,3],'coat',[0,2,3]]]}
+  ];
+  function brief(i,shots,s){
+    const {keep,sets}=series[i];
+    if(shots.length>=sets.length)return [];
+    const [scene,k,choices,j,props]=sets[shots.length];
+    return [['scene',[scene]],[keep,shots.length?[shots[0][keep]]:null],[k,choices],[j,props]].map(([slot,items])=>{
+      const allowed=items&&items.filter(v=>slot===keep||!shots.some(previous=>previous[slot]===v));
+      return {slot,allowed,ok:allowed?allowed.includes(s[slot]):s[slot]>=0};
+    });
+  }
+  function restoreShots(raw){
+    return series.map((_,i)=>{
+      const shots=[];
+      if(Array.isArray(raw?.[i]))for(const item of raw[i].slice(0,3)){
+        const s=restore(item);
+        if(!brief(i,shots,s).every(rule=>rule.ok))break;
+        shots.push(s);
+      }
+      return shots;
+    });
+  }
   const same=(a,b)=>Object.keys(base).every(k=>a[k]===b[k]);
-  return {groups,counts,palettes,optional,base,looks,select,restore,shuffle,same};
+  return {groups,counts,palettes,optional,base,looks,select,restore,shuffle,same,series,brief,restoreShots};
 })();

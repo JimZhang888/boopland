@@ -230,7 +230,8 @@ const Atelier = (() => {
     const carry=s.phase==='carry';
     if(!carry && s.phase!=='aim') return;
     const x=C.dropX(s),p=carry?null:C.first(s,x);
-    const good=carry?x<=C.lip-12:p&&Math.abs(C.pivot(p)-x)<p.r*.36;
+    const good=carry?x<=C.lip-12&&C.eligible(s,s.hold.id):
+      p&&C.eligible(s,p.id)&&Math.abs(C.pivot(p)-x)<p.r*.36;
     const target=p?p.y-p.r-(p.id>=9?28:13):x<145?C.floor-134:C.floor-19;
     const color=good?'#487953':'#b06035',y=target+ext;
     const start=carry?cy+137:cy+64;
@@ -275,7 +276,7 @@ const Atelier = (() => {
     if(s.phase==='carry')guide(s,cy);
     for(let p of [...s.toys].sort((a,b)=>b.y-a.y)) plush(p.id,p.x,p.y+ext,p.r,p.a);
     if(s.phase==='aim')guide(s,cy);
-    const good=s.phase==='carry' && C.dropX(s)<=C.lip-12;
+    const good=s.phase==='carry' && C.dropX(s)<=C.lip-12 && C.eligible(s,s.hold.id);
     if(good || s.phase==='carry') {
       const a=good?0:reduced?0:4*sin(s.time*7);
       stamp(C.bin,C.floor+ext-113+a,()=>{

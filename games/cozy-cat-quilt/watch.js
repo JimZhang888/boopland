@@ -15,22 +15,40 @@ const NightWatch = ((Q) => {
     cats.forEach((c,k)=>{if(k!==i&&Q.dist(c,cats[i])<Q.dist(cats[j],cats[i]))j=k;});
     return j;
   }
-  function plan(lvl) {
+  function plan(lvl, variant = 0) {
+    if(!Number.isInteger(variant)||variant<1||variant>6)variant=0;
     const {id,cats}=lvl, end=duration(id);
     const moves=['roll','kick','stretch','steal','burrow','cuddle'];
     const n=id<2?3:id<5?4:id<8?5:6;
+    // Six reproducible schedules per bed. Each uses different postures and
+    // rotates through the cats without repeating a mover on consecutive cues.
+    let seed=Math.imul(id+397,71147)+variant*4951;
+    const random=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+    const sequence=moves.slice(),actors=cats.map((_,i)=>i);
+    if(variant){
+      sequence.splice(variant-1,1);
+      for(const list of [sequence,actors])for(let k=list.length-1;k>0;k--){
+        const j=Math.floor(random()*(k+1));
+        [list[k],list[j]]=[list[j],list[k]];
+      }
+      sequence.unshift(moves[variant-1]);
+      if(!sequence.slice(0,n).some(k=>k==='steal'||k==='stretch')){
+        const a=sequence.indexOf('stretch');
+        [sequence[1],sequence[a]]=[sequence[a],sequence[1]];
+      }
+    }
     let last=cats.map(flat);
     const events=[];
     for(let m=0;m<n;m++) {
-      const kind=id===0?moves[m]:m===0?'roll':moves[1+(m+id-2)%5];
-      const i=id===0?[0,1,0][m]:(id+m)%cats.length;
+      const kind=variant?sequence[m]:id===0?moves[m]:m===0?'roll':moves[1+(m+id-2)%5];
+      const i=variant?actors[m%cats.length]:id===0?[0,1,0][m]:(id+m)%cats.length;
       const j=neighbor(cats,i), c=cats[i],other=cats[j];
       const dir=c.x<320?1:-1;
       // Return toward the pillow instead of accumulating displacement.
       const to=last.slice();
       if(kind==='roll'){
         to[i]=place(c,c.x-dir*21*c.s,c.y+14*c.s,-dir*.18,dir,-12);
-        if(!id)to[j]=place(other,464,250,-.14,0,7);
+        if(!id&&!variant)to[j]=place(other,464,250,-.14,0,7);
       }else if(kind==='kick'){
         const p=Q.local(c,0,-10);
         to[i]=place(c,p.x,p.y,.12*dir,0,23);
@@ -47,11 +65,12 @@ const NightWatch = ((Q) => {
         to[i]=place(c,c.x+x,c.y+y,.09*dir,dir,-12);
         to[j]=place(other,other.x-x,other.y-y,-.09*dir,-dir,-7);
       }
-      const at=1.8+m*(end-13.2)/(n-1);
-      events.push({kind,i,j,at,start:at+warning,stop:at+warning+motion,from:last,to});
+      const drift=variant&&m>0&&m<n-1?(random()-.5)*.8:0;
+      const at=1.8+m*(end-13.2)/(n-1)+drift;
+      events.push({kind,i,j,at,variant,start:at+warning,stop:at+warning+motion,from:last,to});
       last=to;
     }
-    return {end,events};
+    return {end,events,variant,braces:variant?(n>=5?2:1):0};
   }
 
   function pose(event,progress) {
@@ -74,7 +93,7 @@ const NightWatch = ((Q) => {
 
   // Move a real hem vertex with the same constraints and limits as a drag.
   // Try smaller tugs if too many other kittens would be uncovered.
-  function tug(lvl,sheet,event){
+  function tug(lvl,sheet,event,braced=false){
     const {kind,i,j,to}=event, c=to[i], other=to[j];
     const rim=Q.outline(sheet);
     const wasWarm=event.from.map(cat=>Q.coverage(cat,rim).warm);
@@ -90,7 +109,7 @@ const NightWatch = ((Q) => {
       d=kind==='cuddle'?32:Math.min(185,r*.85);
     }
     if(kind==='burrow'){dx=-Math.sin(c.a+.63);dy=Math.cos(c.a+.63);d=99;}
-    if(!lvl.id&&kind==='roll'){
+    if(!lvl.id&&!event.variant&&kind==='roll'){
       // Pull the other kitten's corner across the bed. Keep the orange
       // kitten tucked even if the player initially pulled very high.
       const a=sheet[Q.N];
@@ -110,7 +129,8 @@ const NightWatch = ((Q) => {
       if(score>high){best=next;high=score;}
       if(exposed===desired)break;
     }
-    return {k,to:best};
+    // Bracing softens only the pull on the quilt. The cat still turns fully.
+    return {k,to:braced&&event.variant?drape(sheet,best,.48):best};
   }
   function drape(start,end,progress){
     const t=smooth(progress);

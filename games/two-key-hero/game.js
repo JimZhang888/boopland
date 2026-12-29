@@ -62,13 +62,20 @@ function showResult(manual=false,redraw=false){if(finished)return;resultManual=m
  if(run.options.mode==='tutorial'){saved.tutorial=true;if(!redraw)store();open('tutorialDone');actions([['begin',()=>start({mode:'campaign',level:0}),true,'next']]);$('close').hidden=true;return;}
  if(run.won&&run.options.mode==='campaign'){const key=run.options.level+'-'+run.options.difficulty,old=saved.records[key]||{score:0,stars:0};saved.records[key]={score:Math.max(old.score,run.score),stars:Math.max(old.stars,run.stars())};saved.unlocked=Math.min(23,Math.max(saved.unlocked,run.options.level+1));}
  if(run.options.mode==='survival')saved.survival[run.options.difficulty]=Math.max(Number(saved.survival[run.options.difficulty])||0,run.score);if(!redraw)store();
- const campaign=run.options.mode==='campaign',won=run.won;open(manual?run.options.mode:won&&campaign&&run.options.level===23?'allDone':won?'cleared':'failed');
+ const campaign=run.options.mode==='campaign',won=run.won;open(run.options.origin?'drill':manual?run.options.mode:won&&campaign&&run.options.level===23?'allDone':won?'cleared':'failed');
  const seal=el('div','seal',campaign&&won?'●'.repeat(run.stars()):String(run.kills));seal.setAttribute('aria-label',campaign&&won?T('done')+' · '+run.stars()+' / 3':T('progress',{n:run.kills,total:run.enemies.length}));body.append(seal);
  body.append(el('p','eyebrow',campaign?T('stage',{n:run.options.level+1})+' · '+T('level'+run.options.level):T(run.options.mode)));
- const metrics=el('div','results');for(const [key,value]of [['score',run.score],['accuracy',Math.round(run.perfect/Math.max(1,run.hits)*100)+'%'],['maxCombo',run.maxCombo]]){const d=el('div');d.append(el('strong','',value),el('small','',T(key)));metrics.append(d);}body.append(metrics,el('p','minor',T('misses')+' '+run.misses+' · '+T(campaign?'resultHint':run.options.mode+'Help')));
+ const metrics=el('div','results');for(const [key,value]of [['score',run.score],['accuracy',Math.round(run.perfect/Math.max(1,run.hits)*100)+'%'],['maxCombo',run.maxCombo]]){const d=el('div');d.append(el('strong','',value),el('small','',T(key)));metrics.append(d);}body.append(metrics,el('p','minor',T('misses')+' '+run.misses+' · '+T(run.options.origin?'drillHelp':campaign?'resultHint':run.options.mode+'Help')));
  const best=campaign?saved.records[run.options.level+'-'+run.options.difficulty]?.score:run.options.mode==='survival'?saved.survival[run.options.difficulty]:null;if(best)body.append(el('p','minor',T(run.options.difficulty)+' · '+T('best',{n:best})));
  if(campaign&&won){body.append(el('p','unlock',(run.options.level%8===7?T('chapter'+Math.floor(run.options.level/8)):T('stage',{n:run.options.level+1}))+' · '+T('done')));actions([[run.options.level<23?'next':'chapters',()=>run.options.level<23?start({...run.options,level:run.options.level+1}):showChapters(),true,'next'],['retry',()=>start(run.options),false,'retry']]);}
- else actions([['retry',()=>start(run.options),true,'retry']]);actions([['home',showHome,false,'home']]);const dock=el('div','result-actions');for(const row of body.querySelectorAll('.actions'))dock.append(row);panel.append(dock);$('close').hidden=false;updateHUD();}
+ else actions([['retry',()=>start(run.options),true,'retry']]);
+ const extra=[];
+ if((campaign||run.options.mode==='survival')&&run.focus>=0)
+  extra.push(['drill',()=>start({...run.options,mode:'practice',origin:run.options.mode,missAt:run.focus}),false,'drill']);
+ if(run.options.origin)
+  extra.push(['returnRun',()=>start({...run.options,mode:run.options.origin}),false,'return-run']);
+ actions([...extra,['home',showHome,false,'home']]);
+ const dock=el('div','result-actions');for(const row of body.querySelectorAll('.actions'))dock.append(row);panel.append(dock);$('close').hidden=false;updateHUD();}
 function report(key,seconds,values,error=false){
  feedback={key,values}; feedbackUntil=run.time+seconds;
  $('feedback').classList.toggle('error',error);put('feedback',T(key,values));
@@ -86,7 +93,7 @@ function setLabel(id,label){
  const el=$(id);
  if(el.getAttribute('aria-label')!==label)el.setAttribute('aria-label',label);
 }
-function updateHUD(){const mode=run?.options.mode||'campaign',level=run?.options.level??saved.unlocked;put('stage-name',mode==='campaign'?T('stage',{n:level+1}):T(mode));put('chapter-name',mode==='campaign'?T('level'+level):T('chapter'+Math.floor(level/8)));put('score',run?.score||0);put('combo',run?.combo||0);put('life',run?run.options.mode==='practice'||run.options.mode==='tutorial'?'∞':'◆'.repeat(Math.max(0,run.hp))+'◇'.repeat(Math.max(0,run.d.hp-run.hp)):'◇◇◇◇◇');setLabel('life',T('spirit')+' '+(run?.hp??5));setLabel('scene',T('canvas'));put('weapon',run?.weapon?T('bamboo',{n:run.weapon}):'');
+function updateHUD(){const mode=run?.options.mode||'campaign',level=run?.options.level??saved.unlocked;put('stage-name',run?.options.origin?T('drill'):mode==='campaign'?T('stage',{n:level+1}):T(mode));put('chapter-name',mode==='campaign'?T('level'+level):T('chapter'+Math.floor(level/8)));put('score',run?.score||0);put('combo',run?.combo||0);put('life',run?run.options.mode==='practice'||run.options.mode==='tutorial'?'∞':'◆'.repeat(Math.max(0,run.hp))+'◇'.repeat(Math.max(0,run.d.hp-run.hp)):'◇◇◇◇◇');setLabel('life',T('spirit')+' '+(run?.hp??5));setLabel('scene',T('canvas'));put('weapon',run?.weapon?T('bamboo',{n:run.weapon}):'');
  if(run){const e=run.enemies.find(e=>!e.done),typeKey={n:'normal',g:'guardType',s:'flipType',p:'projectile',h:'heavy',m:'master'};let cue=e?T(typeKey[e.type]):T('done');if(mode==='tutorial')cue=T(run.time>=(e?run.open(e):Infinity)?'cueReady':'cueWait')+' · '+cue;put('cue',cue);$('progress').firstElementChild.style.width=(run.enemies.filter(e=>e.done).length/run.enemies.length*100)+'%';}else put('cue',T('objective'));
  if(run&&run.time>feedbackUntil){
    if(feedback){feedback=null;$('feedback').classList.remove('error');}

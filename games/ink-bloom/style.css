@@ -112,6 +112,7 @@ h2{margin:0 22px 14px;font:600 25px var(--pen)}
  #tools:has(.stamp:nth-child(5)){flex-wrap:wrap;column-gap:20px;row-gap:12px}
  #stamps:has(.stamp:nth-child(5)){order:-1;width:100%;gap:4px}
  .stamp{width:16vw}
+ #stamps:has(.stamp:nth-child(4):last-child) .stamp{width:15vw}
  #stamps:has(.stamp:nth-child(3):last-child) .stamp{width:min(20vw,76px)}
 }
 @media(max-height:620px){

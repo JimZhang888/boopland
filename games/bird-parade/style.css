@@ -58,6 +58,10 @@ dialog canvas{width:100%;max-width:310px;display:block;margin:auto}
 #okay{margin:6px auto 0;min-width:130px}
 #result{font-weight:bold;font-size:1.2rem;color:#8c5725}
 #record{font-size:.96rem;margin:5px 0 18px}
+#undo{min-width:44px;min-height:44px;flex:none;padding:0}
+#shuffle,#remix{margin-top:10px}
+#remix[hidden]{display:none}
+@media(max-width:400px){footer .actions{gap:7px}footer .actions button{min-width:0;padding-inline:8px;overflow-wrap:anywhere}}
 #album{margin:14px auto -6px;background:none;border:none;box-shadow:none;color:var(--sage)}
 #choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:19px 0}
 #choices button{display:flex;flex-direction:column-reverse;gap:2px;font-size:.91rem;height:clamp(57px,13vh,80px);padding:3px 0;border-radius:14px 16px 13px 15px;position:relative}

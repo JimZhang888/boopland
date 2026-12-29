@@ -640,3 +640,7 @@ body:has(.overlay:not([hidden])[data-kind="intro"]) .game-shell { visibility: hi
 }
 :root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)) { --heading: Georgia, serif; }
 :root:lang(vi) { --heading: "Palatino Linotype", "Times New Roman", serif; }
+.aim-controls.gust-controls { grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr); color:#385848; }
+.aim-controls.gust-controls button { font-size:22px; height:44px; min-height:44px; min-width:44px; padding:0; line-height:1 }
+.aim-controls.gust-controls strong { font-size:clamp(12px,2vmin,16px); font-variant-numeric:tabular-nums; }
+.aim-controls.gust-controls button:disabled { opacity:.56; }

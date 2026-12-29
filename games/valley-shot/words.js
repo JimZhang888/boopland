@@ -83,9 +83,25 @@
       "Nuovo record"
     ]
   };
+  const practice={
+    "zh-CN": {"practice":"练这一发","unranked":"重练 · 不计分","rewind":"倒回三秒重练","back":"退出练习","drillTip":"点「练这一发」回到原来出手前三秒，反复试同一段。计时归零就是上次出手的时刻。点 × 回到本局。"},
+    "en": {"practice":"Practice shot","unranked":"Practice · No score","rewind":"Rewind for another try","back":"Leave practice","drillTip":"Practice loops the same pass from three seconds before your shot. Zero marks your original release. Tap × to return."},
+    "ja": {"practice":"この一発を練習","unranked":"練習・得点なし","rewind":"3秒前から練習","back":"練習を終了","drillTip":"練習は元の発射の3秒前から繰り返します。0が前回撃った瞬間。×で戻れます。"},
+    "ko": {"practice":"한 발 연습","unranked":"연습 · 점수 없음","rewind":"3초 전으로","back":"연습 종료","drillTip":"연습은 원래 쏘기 3초 전부터 반복해요. 0이 이전 발사 시점이에요. ×로 돌아가세요."},
+    "fr": {"practice":"S’entraîner","unranked":"Essai sans points","rewind":"Revenir au début","back":"Quitter l’essai","drillTip":"L’essai reprend trois secondes avant le tir. Zéro marque le tir initial. Touchez × pour revenir."},
+    "de": {"practice":"Schuss üben","unranked":"Übung ohne Punkte","rewind":"Zurückspulen","back":"Übung beenden","drillTip":"Die Übung startet immer drei Sekunden vor dem Schuss. Bei null hast du zuletzt geschossen. Mit × zurück."},
+    "es": {"practice":"Practicar","unranked":"Sin puntos","rewind":"Rebobinar","back":"Salir de práctica","drillTip":"La práctica se repite desde tres segundos antes del tiro. El cero marca tu disparo original. Pulsa × para volver."},
+    "pt-BR": {"practice":"Treinar tiro","unranked":"Treino sem pontos","rewind":"Voltar ao início","back":"Sair do treino","drillTip":"O treino se repete a partir de três segundos antes do tiro. Zero marca o disparo original. Toque em × para voltar."},
+    "vi": {"practice":"Tập bắn lại","unranked":"Tập · Không tính điểm","rewind":"Tua lại","back":"Thoát tập","drillTip":"Tập lại từ ba giây trước khi bắn. Mốc 0 là lúc bạn đã bắn. Chạm × để quay lại."},
+    "tr": {"practice":"Atışı çalış","unranked":"Puansız deneme","rewind":"Geri sar","back":"Denemeden çık","drillTip":"Deneme atıştan üç saniye öncesini tekrarlar. Sıfır ilk atış anıdır. Dönmek için × işaretine dokun."},
+    "id": {"practice":"Latih tembakan","unranked":"Latihan tanpa skor","rewind":"Putar ulang","back":"Keluar latihan","drillTip":"Latihan diulang dari tiga detik sebelum tembakan. Nol menandai saat tembakan awal. Ketuk × untuk kembali."},
+    "zh-TW": {"practice":"練這一發","unranked":"重練 · 不計分","rewind":"倒回三秒重練","back":"退出練習","drillTip":"點「練這一發」回到原來出手前三秒，反覆試同一段。計時歸零就是上次出手的時刻。點 × 回到本局。"},
+    "ru": {"practice":"Повторить","unranked":"Без очков","rewind":"Перемотать","back":"Завершить тренировку","drillTip":"Тренировка повторяется с трёх секунд до выстрела. Ноль отмечает исходный выстрел. Нажмите ×, чтобы вернуться."},
+    "it": {"practice":"Prova il tiro","unranked":"Prova senza punti","rewind":"Riavvolgi","back":"Esci dalla prova","drillTip":"La prova riparte tre secondi prima del tiro. Lo zero indica il momento dello sparo originale. Tocca × per tornare."},
+  };
   const words={};
   for(const [language,row] of Object.entries(rows)){
-    words[language]=Object.fromEntries(keys.map((key,i)=>[key,row[i]]));
+    words[language]={...Object.fromEntries(keys.map((key,i)=>[key,row[i]])),...practice[language]};
   }
   BooplandI18n.register('valley-shot',words);
 })();

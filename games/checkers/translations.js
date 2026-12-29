@@ -1318,6 +1318,8 @@
       "lesson11": "Arretra fino all’ultima traversa per provocare un salto, poi alterna le due dame."
     }
 };
+  const classicDaily='经典题|Classic|定番|기본|Classique|Klassisch|Clásico|Clássico|Cổ điển|Klasik|Klasik|經典題|Классика|Classico'.split('|');
+  ['zh-CN','en','ja','ko','fr','de','es','pt-BR','vi','tr','id','zh-TW','ru','it'].forEach((key,i)=>messages[key].classicDaily=classicDaily[i]);
   for (const [locale, words] of Object.entries(extras)) Object.assign(messages[locale],words);
   if (typeof module === 'object' && module.exports) module.exports = messages;
   else root.BooplandI18n.register('checkers', messages);

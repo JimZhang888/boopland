@@ -217,7 +217,7 @@
       c.restore();
     }
 
-    badge(x, y, enemy, side, ready, size) {
+    badge(x, y, enemy, side, ready, size, elapsed) {
       const c = this.ctx;
       const r = Math.max(11, Math.min(19, size * .124));
       const swap = enemy.type === 's' || enemy.type === 'm';
@@ -239,6 +239,20 @@
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText(label, 0, 0);
+      // Follow-ups initially have to recover. Show the remaining window and
+      // its precise middle band even when the opponent is standing still.
+      if (enemy.step) {
+        const y = r + 3, span = 2 * width;
+        const tick = Math.max(0, Math.min(1, (elapsed - .18) / .68));
+        c.fillStyle = paper;
+        c.fillRect(-width, y, span, 5);
+        c.fillStyle = '#bc842d';
+        c.fillRect(-width + span * .10 / .68, y, span * .28 / .68, 5);
+        c.strokeStyle = '#65432f'; c.lineWidth = 1;
+        c.strokeRect(-width, y, span, 5);
+        c.fillStyle = green;
+        c.fillRect(-width + span * tick - 1.5, y - 2, 3, 9);
+      }
       c.restore();
     }
 
@@ -271,7 +285,7 @@
         this.sprite(enemy.type, x, y, size, -side, angle);
       }
       if (!flip) {
-        this.badge(x, y - size * (wheel ? .86 : enemy.type === 'm' ? 1.06 : 1), enemy, side, ready, size);
+        this.badge(x, y - size * (wheel ? .86 : enemy.type === 'm' ? 1.06 : 1), enemy, side, ready, size, t - enemy.lastHit);
         // Wide stances and flying pinwheels share the same ground marker.
         const c = this.ctx, r = Math.min(6, size * .06);
         c.beginPath();

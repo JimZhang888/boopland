@@ -114,6 +114,7 @@
   };
   for(const lang in text)text[lang]=Object.fromEntries(keys.map((k,i)=>[k,text[lang][i]]));
   const mix={'zh-CN':'本班换序',en:'Remix shift',ja:'順番を変える',ko:'순서 섞기',fr:'Mélanger',de:'Neu mischen',es:'Mezclar', 'pt-BR':'Misturar', "vi": "Đổi thứ tự", "tr": "Sırayı değiştir", "id": "Acak urutan", "zh-TW": "本班換序", "ru": "Перемешать", "it": "Mescola treni"};
-  for(const lang in text)text[lang].mix=mix[lang];
+  const reroute={'zh-CN':'改线',en:'Reroute',ja:'配線変更',ko:'선로 변경',fr:'Autres voies',de:'Gleiswechsel',es:'Cambiar vías','pt-BR':'Mudar vias',vi:'Đổi đường ray',tr:'Hat değiştir',id:'Ubah jalur','zh-TW':'改線',ru:'Смена путей',it:'Cambia binari'};
+  for(const lang in text)Object.assign(text[lang],{mix:mix[lang],reroute:reroute[lang]});
   BooplandI18n.register('switchyard',text);
 }

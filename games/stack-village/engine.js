@@ -59,7 +59,38 @@
   const capacity = s => Math.min(9,3+2*count(s,'hut'));
   const enemies = s => all(s).filter(c=>TYPES[c.type].group==='enemy');
   const needFood = s => people(s).length * ([5,9].includes(s.day) ? 3 : 2);
-  const availableFood = s => s.stacks.filter(x=>!x.job).flatMap(x=>x.cards).reduce((n,c)=>n+(TYPES[c.type].food||0),0);
+  const FOODS = Object.freeze(['berry','fish','bread','stew']);
+  const availableFood = s => meal(s).available;
+  function validRation(plan) {
+    return record(plan) && (plan.first===''||FOODS.includes(plan.first)) && record(plan.keep) &&
+      Object.entries(plan.keep).every(([t,n])=>FOODS.includes(t)&&integer(n,0,20000));
+  }
+  function setRation(s,plan) {
+    if(s.status!=='playing'||!validRation(plan))return false;
+    if(plan.first||Object.values(plan.keep).some(n=>n>0))s.ration={first:plan.first,keep:{...plan.keep}};
+    else delete s.ration;
+    return true;
+  }
+  // Both the supper preview and the night settlement use these exact unlocked cards.
+  function meal(s,plan=s.ration||{first:'',keep:{}}) {
+    const stock={},byType={},used={},cards=[],demand=needFood(s);
+    for(const t of FOODS){byType[t]=[];used[t]=0;}
+    for(const st of s.stacks)if(!st.job)for(const c of st.cards)if(TYPES[c.type].food)byType[c.type].push(c);
+    let available=0,eaten=0;
+    const order=plan.first?[plan.first,...FOODS.filter(t=>t!==plan.first)]:FOODS;
+    for(const t of order){
+      const row=byType[t],value=TYPES[t].food;
+      stock[t]=row.length;
+      const count=Math.max(0,row.length-(plan.keep[t]||0));
+      available+=count*value;
+      if(count&&eaten<demand){
+        used[t]=Math.min(count,Math.ceil((demand-eaten)/value));
+        eaten+=used[t]*value;
+        cards.push(...row.sort((a,b)=>a.id-b.id).slice(0,used[t]));
+      }
+    }
+    return {stock,used,cards,available,eaten,demand,missing:Math.max(0,demand-eaten)};
+  }
   function random(s) {
     s.rng=(s.rng+0x6D2B79F5)>>>0;
     let t=s.rng; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61);
@@ -222,15 +253,11 @@
   const REWARDS=[null,{berry:4},{fiber:4},{seed:2},{bread:2},{berry:4},{grain:4},{bandage:2},{coal:2},{crystal:1},{bread:4},{iron:2},{}];
   function settle(s) {
     const day=s.day, demand=needFood(s), done=quest(s), reward=s.mode==='story'&&done?REWARDS[day]||{}:{};
-    // Food reserved in active jobs cannot also feed the village.
-    let missing=demand, eaten=0;
-    const food=s.stacks.filter(x=>!x.job).flatMap(x=>x.cards).filter(c=>TYPES[c.type].food).sort((a,b)=>TYPES[a.type].food-TYPES[b.type].food||a.id-b.id);
-    for(const c of food) {
-      if(missing<=0)break;
+    const {cards,eaten,missing}=meal(s);
+    delete s.ration; // A reserve is a one-night decision.
+    for(const c of cards) {
       const st=locate(s,c.id);st.cards=st.cards.filter(k=>k.id!==c.id);
-      eaten+=TYPES[c.type].food;missing-=TYPES[c.type].food;
     }
-    missing=Math.max(0,missing);
     if(missing>0) {
       s.stats.hungry++;
       const damage=Math.ceil(missing/Math.max(1,people(s).length));
@@ -288,6 +315,7 @@
   const LOG_KEYS={arrival:true,capacity:true,crafted:true,caveFound:true,ambush:true,defeated:true,raid:true,night:true,hungry:true,incoming:true};
   function validate(s) {
     if(!record(s)||s.version!==VERSION||!integer(s.seed,0,4294967295)||!integer(s.rng,0,4294967295)||!integer(s.day,1,9999)||!Number.isFinite(s.time)||s.time<0||s.time>DAY||!enumId(s.status,['playing','won','lost'])||!enumId(s.mode,['story','free'])||typeof s.paused!=='boolean'||![1,2,4].includes(s.speed)||!enumId(s.reason,['','people','beacon','population','enemies']))return false;
+    if(s.ration!==undefined&&!validRation(s.ration))return false;
     if(s.mode==='story'&&s.day>12||s.mode==='free'&&s.day<13||s.status==='playing'&&s.time>=DAY)return false;
     if(!integer(s.nextCard,1,1e9)||!integer(s.nextStack,1,1e9)||!Array.isArray(s.stacks)||s.stacks.length>5000)return false;
     const ids=new Set(),stIds=new Set();let total=0;
@@ -330,5 +358,5 @@
     try {if(typeof raw!=='string'||raw.length>4000000)throw Error();const s=JSON.parse(raw);if(!validate(s))throw Error();s.paused=true;return {ok:true,state:s};}
     catch {return {ok:false,state:create(seed)};}
   }
-  return Object.freeze({DAY,VERSION,TYPES,RECIPES,RECIPE,create,previewMove,move,cancel,repeat,tick,pause,speed,free,snapshot,restore,validate,people,enemies,count,capacity,needFood,availableFood,candidates,locate,quest});
+  return Object.freeze({DAY,VERSION,TYPES,RECIPES,RECIPE,create,previewMove,move,cancel,repeat,tick,pause,speed,free,snapshot,restore,validate,people,enemies,count,capacity,needFood,availableFood,FOODS,meal,setRation,candidates,locate,quest});
 });

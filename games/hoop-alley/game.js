@@ -13,6 +13,7 @@ const icons={
   cup:'M6 4h12v3q0 8 -6 8T6 7zM6 6H2q0 6 6 6m10-6h4q0 6 -6 6m-4 3v5m-4 0h8',
   sun:'M17 12a5 5 0 1 1 -10 0a5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
   distance:'M2 12h20M6 8l-4 4 4 4m12-8 4 4 -4 4M3 20h18M3 4h18',
+  gate:'M3 12h18M12 9V2m-4 4 4-4 4 4M12 15v7m-4-4 4 4 4-4',
   moving:'M3 7h17l-4 -4M21 17H4l4 4',
   star:'M12 2l3.1 6.5L22 9.4l-5 5 1.3 7.2L12 18l-6.4 3.5L7 14.4l-5-5 7-.9Z',
   ball:'M22 12a10 10 0 1 1 -20 0 10 10 0 1 1 20 0M12 2v20M2 12h20M5 5q6 7 0 14M19 5q-6 7 0 14',
@@ -79,7 +80,7 @@ const challenges=[
   ['pure',2,9,[.89,.64,.98],.36,.55,1.6],['run',5,10,[1,.71,.87,.68],.59,.93,2.36]
 ];
 const unlocked=()=>{let first=data.stars.indexOf(0);return first<0?11:first};
-let level=window.BooplandFeed?.pick(data.stars.length) ?? Math.min(data.level,unlocked()),mode=0,practice={scene:0,dist:1,move:false};
+let level=window.BooplandFeed?.pick(data.stars.length) ?? Math.min(data.level,unlocked()),mode=0,practice={scene:0,dist:1,move:false,gate:false};
 let W,H,scale,ox,oy,ground,layout,frameTime=0,acc=0,clock=0,stamp=0,overlay='';
 let state,drag,shot,spawn,trail=[],particles=[],bounce=0,flash,readyTime=0;
 const STEP=1/180,R=30,G=2090;
@@ -96,7 +97,7 @@ function id(){return mode?11+mode:level}
 function reset(m=mode,l=level,initial=false){
   hide();mode=m;level=l;
   if(!mode){data.level=l;if(!initial)persist()}
-  state={tries:0,hits:0,swish:0,bank:0,run:0,pure:0,high:0,longest:0,score:0,time:30,started:false,old:data.best[id()]};
+  state={side:0,pairs:0,tries:0,hits:0,swish:0,bank:0,run:0,pure:0,high:0,longest:0,score:0,time:30,started:false,old:data.best[id()]};
   clock=0;particles=[];bounce=0;flash=null;drag=null;shot=null;
   $('practice').hidden=mode!==2;resize();refresh()
 }
@@ -111,9 +112,19 @@ function prepare(repainting=false){
     cx:right,cy:H*(.45+.04*Math.sin(d*8+state.tries*1.9)*(mode===2||(!mode&&!level)?0:1)),
     ax:dx,ay:ay*Math.min(62,H*.097),speed
   };
+  if(gated()){
+    // Centre the band on an ordinary shot for the current aspect ratio.
+    // Place its line before even the closest point of a travelling hoop.
+    const f=.48*(1-dx/(right-spawn.x)),rise=spawn.y-spawn.cy;
+    const t=Math.sqrt(2*(rise+113)/G)+Math.sqrt(226/G);
+    spawn.gx=spawn.x+f*(right-spawn.x);
+    spawn.gy=spawn.y-f*rise-G*t*t*f*(1-f)/2;
+  }
   shot=null;trail=[];readyTime=clock;drag=null;
   if(!repainting&&layout!==scene())paintStreet()
 }
+function gated(){return mode===2&&practice.gate}
+function band(t){return spawn.gy+76*Math.sin(t*(2.15+.21*practice.dist)+practice.scene*2)}
 function hoop(t){
   const {cx,cy,ax,ay,speed}=spawn,p=t*speed;
   return {x:cx+ax*Math.sin(p),y:cy+ay*Math.sin(p*1.23+.5),vx:ax*speed*Math.cos(p),vy:ay*speed*1.23*Math.cos(p*1.23+.5)}
@@ -162,8 +173,17 @@ function impact(b,kind){
   burst(b.x+R*.6,b.y+R*.4,5,false)
 }
 // Integrate against the translating board and circular rim ends in their local frame.
-function advance(b,h,dt){
+function advance(b,h,dt,now=clock){
   b.age+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt+.5*G*dt*dt;b.vy+=G*dt;b.spin-=dt*(3+b.vx*.005);
+  if(gated()&&b.side==null&&b.x>=spawn.gx&&b.vx>0){
+    // Interpolate the crossing, including the travel of the band, before
+    // any backboard response. A bank shot cannot change its route twice.
+    const back=(b.x-spawn.gx)/b.vx;
+    b.cross=b.y-b.vy*back+.5*G*back*back;
+    const dy=b.cross-band(now-back);
+    b.side=Math.abs(dy)<=R+7?0:dy<0?1:2;
+    if(b===shot)burst(spawn.gx,b.cross,6,!!b.side);
+  }
   let x=b.x-h.x,y=b.y-h.y;
   if(!b.scored){
     const by=clamp(-130,y,5);
@@ -235,6 +255,13 @@ function score(){
   state.score+=add;
   const goal=rule()[0],wrong=!mode&&((goal==='bank'&&!shot.board)||(['pure','swish'].includes(goal)&&!clean));
   notify(clean?'swish':shot.board?'bank':'in',wrong?(goal==='bank'?'needBank':'needPure'):state.pure>1?'hot':state.run>1?'combo':'',add);
+  if(gated()){
+    if(!shot.side){state.side=0;notify('red','',add)}
+    else if(state.side&&state.side!==shot.side){
+      state.pairs++;state.side=0;
+      notify('gate','',add);burst(spawn.gx,shot.cross,21,true)
+    }else state.side=shot.side;
+  }
   if(state.score>data.best[id()]){data.best[id()]=state.score;persist()}
   const freq=440*Math.pow(2,Math.min(7,state.run)/12);
   sound(freq,freq,.09,.22);sound(freq*1.5,freq*1.5,.08,.3,.065);
@@ -243,7 +270,7 @@ function score(){
   hud()
 }
 function missed(){
-  state.run=state.pure=0;
+  state.side=0;state.run=state.pure=0;
   notify(shot.tip);hud()
 }
 function hud(){
@@ -257,13 +284,15 @@ function hud(){
   $('dist').title=T('dist');$('scene').title=T('scene')+' · '+T('s'+practice.scene);
   $('scene').setAttribute('aria-label',$('scene').title);
   $('moving').setAttribute('aria-pressed',practice.move);
-  $('progress').textContent=mode?T('hit'):T(goal);
+  $('gate').setAttribute('aria-pressed',practice.gate);
+  $('progress').textContent=gated()?T('gate'):mode?T('hit'):T(goal);
   const b=document.createElement('b');
-  b.textContent=mode?state.hits+' / '+state.tries:progress()+' / '+need;
+  b.textContent=gated()?'× '+state.pairs:mode?state.hits+' / '+state.tries:progress()+' / '+need;
   $('progress').append(b);
   $('shots').innerHTML=mode?'':Array.from({length:total},(_,i)=>icon('ball',i<total-state.tries?'':'out')).join('');
   if(mode)$('shots').textContent=T('combo',{n:state.run});
-  const shots=mode?T('hot',{n:state.pure}):T('left',{n:total-state.tries});
+  if(gated())$('shots').textContent=(state.side===1?'✓':'○')+' ↑　'+(state.side===2?'✓':'○')+' ↓';
+  const shots=gated()?T('gateTip'):mode?T('hot',{n:state.pure}):T('left',{n:total-state.tries});
   $('shots').title=shots;$('shots').setAttribute('aria-label',shots);
   $('score').textContent=state.score;$('score').title=T('score');
   $('best').innerHTML=icon('cup')+data.best[id()];$('best').title=T('best');
@@ -286,6 +315,7 @@ function hint(){
       else if(rule()[0]==='pure'&&!state.pure)key='needPure'
     }
   }
+  if(gated()&&!drag&&!shot&&!state.pairs&&!state.side)key='gateTip';
   $('hint').textContent=key?T(key):''
 }
 function settle(){
@@ -344,7 +374,7 @@ function preview(){
   const b=aim();let next=0,landing,mark;
   for(let i=1;i<=280;i++){
     const h=hoop(clock+i*STEP);
-    advance(b,h,STEP);
+    advance(b,h,STEP,clock+i*STEP);
     if(!landing&&b.vy>0&&b.y>h.y-12)landing=h;
     if(b.board&&!mark)mark={x:b.x+R,y:b.y};
     if(b.age>=next){
@@ -353,19 +383,44 @@ function preview(){
     }
     if(b.scored||b.done||b.y>h.y+68&&b.vy>0)break
   }
+  if(b.side!=null){
+    dot(spawn.gx,b.cross,10,b.side?'#34786c':'#ae3324','#fffdeb');
+    ctx.save();ctx.translate(spawn.gx,b.cross);ctx.lineWidth=2;ctx.strokeStyle='#fffdeb';
+    ctx.stroke(new Path2D(b.side?'M-5 0l3 4L5-4':'M-4-4L4 4M-4 4L4-4'));ctx.restore();
+  }
   if(mark)dot(mark.x,mark.y,7,'#e07331','#fff1cd');
   if(landing&&(spawn.ax||spawn.ay)){
     ctx.save();ctx.setLineDash([6,6]);ctx.lineWidth=3;
     ctx.strokeStyle='#476957';ctx.beginPath();
     ctx.ellipse(landing.x,landing.y,54,10,0,0,2*Math.PI);ctx.stroke();ctx.restore()
   }
-  if(b.scored){
+  if(b.scored&&(!gated()||b.side)){
     const x=spawn.x,y=spawn.y-64;
     const perfect=!b.board&&!b.rim;
     dot(x,y,17,b.board?'#a84c29':'#36634e','#fff7d9');
     ctx.save();ctx.translate(x-12,y-12);ctx.strokeStyle='#fff8e6';ctx.lineWidth=3;
     ctx.stroke(new Path2D(perfect?icons.star:'M4 13l5 5L20 6'));ctx.restore()
   }
+}
+function drawGate(){
+  const x=spawn.gx,y=band(clock);
+  ctx.save();ctx.translate(x,y);
+  ctx.strokeStyle='#fff7df';ctx.lineWidth=4;ctx.setLineDash([3,6]);
+  ctx.beginPath();ctx.moveTo(0,-70);ctx.lineTo(0,70);ctx.stroke();ctx.setLineDash([]);
+  ctx.lineJoin=ctx.lineCap='round';
+  ctx.strokeStyle='#903c2e';ctx.lineWidth=15;ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(0,6);ctx.stroke();
+  ctx.strokeStyle='#e3613a';ctx.lineWidth=11;ctx.stroke();
+  for(const sign of [-1,1]){
+    const side=sign<0?1:2;
+    const complete=state.side===side;
+    ctx.save();ctx.translate(0,sign*54);
+    dot(0,0,14,complete?'#31705a':'#fff8e5','#65452e');
+    ctx.strokeStyle=complete?'#fffde8':'#376959';ctx.lineWidth=3;
+    if(!complete)ctx.scale(1,-sign);
+    ctx.stroke(new Path2D(complete?'M-6 0l4 5L7 -6':'M0 7V-7M-6-1L0-7 6-1'));
+    ctx.restore();
+  }
+  ctx.restore();
 }
 function draw(){
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bg,0,0);
@@ -375,6 +430,7 @@ function draw(){
   const d=f?shot.age-shot.netTime:0;
   const stretch=f?Math.sin(Math.min(1,d/.32)*Math.PI):0;
   const sway=f?clamp(-22,(b.x-h.x)*.95+Math.sin(d*18)*6,22):bounce*2;
+  if(gated())drawGate();
   Alley.board(ctx,h.x,h.y,ground,bounce);
   Alley.net(ctx,h.x,h.y,false,stretch,sway);
   if(drag&&drag.valid)preview();
@@ -421,7 +477,7 @@ function frame(now){
     draw()
   }
   const active=!reduce.matches||drag||shot||flash||particles.length||Math.abs(bounce)>.01||
-    spawn.ax||spawn.ay||(mode===1&&state.started);
+    gated()||spawn.ax||spawn.ay||(mode===1&&state.started);
   frameTime=active?now:0;
   if(active)schedule()
 }
@@ -509,7 +565,7 @@ function show(key){
     const article=document.createElement('article');box.append(article);
     const legend=document.createElement('div');legend.className='legend';
     legend.textContent='☆ '+T('swish')+'　✓ '+T('hit')+'　● '+T('bank');article.append(legend);
-    for(const k of ['guide','skills','points','keys']){
+    for(const k of ['guide','skills','points','keys','gateTip']){
       const p=document.createElement('p');p.textContent=T(k);article.append(p)
     }
     action('resume','next',hide,true)
@@ -540,9 +596,12 @@ $('close').onclick=()=>{if(state.ended&&overlay==='levels')show('result');else h
 dialog.oncancel=e=>{e.preventDefault();if(overlay!=='result')$('close').click()};
 $('pause').onclick=()=>show('pause');$('help').onclick=()=>show('help');$('map').onclick=()=>show('levels');
 modes.forEach((btn,i)=>btn.onclick=()=>{if(mode!==i)reset(i);else show(!mode?'levels':'pause')});
-for(let k of ['scene','dist','moving'])$(k).onclick=()=>{
+for(let k of ['scene','dist','moving','gate'])$(k).onclick=()=>{
   if(shot)return;
-  if(k==='moving')practice.move=!practice.move;else practice[k]=(practice[k]+1)%3;
+  if(k==='gate')practice.gate=!practice.gate;
+  else if(k==='moving')practice.move=!practice.move;
+  else practice[k]=(practice[k]+1)%3;
+  state.side=0;
   cancel();prepare();hud()
 };
 function suspend(){

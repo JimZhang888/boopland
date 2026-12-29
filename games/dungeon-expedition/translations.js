@@ -793,6 +793,79 @@ const inventoryNotes={
  "it": ["Zaino pieno. Scorta in eccesso convertita in 6 monete.","Puoi portare fino a 5 pozioni e 3 bombe. L’Alchimista ne porta 7 e 5. Ogni scorta in eccesso vale 6 monete."]
 };
 for(const [lang,[full,note]]of Object.entries(inventoryNotes)){messages[lang].packFull=full;messages[lang].rulesItems+=' '+note;}
+const jumps={
+ "zh-CN": {
+  "vault": "跃步",
+  "jumpPrompt": "点箭头跃两格 · 2 ◆",
+  "vaultRules": "在营火和楼梯以外点「跃步」或按 E，再点箭头或按方向键。花 2 专注跃两格，可越过普通敌人，不能越墙或首领。红箭头仍有危险。只拾取落点物品。"
+ },
+ "en": {
+  "vault": "Vault",
+  "jumpPrompt": "Pick an arrow to leap 2 tiles · 2 ◆",
+  "vaultRules": "Away from camps and stairs, tap Vault or press E, then choose an arrow. Spend 2 focus to leap two tiles over open ground or a regular foe. Walls and bosses block you. Red arrows are threatened. Only the landing tile yields loot."
+ },
+ "ja": {
+  "vault": "跳躍",
+  "jumpPrompt": "矢印で2マス跳ぶ · 2 ◆",
+  "vaultRules": "焚き火と階段以外で跳躍かEを押し、矢印を選択。集中2で2マス跳び、通常の敵を越せます。壁とボスは越せません。赤矢印は危険。拾えるのは着地点のみ。"
+ },
+ "ko": {
+  "vault": "도약",
+  "jumpPrompt": "화살표로 두 칸 도약 · 2 ◆",
+  "vaultRules": "모닥불과 계단 밖에서 도약이나 E를 누르고 화살표를 고르세요. 집중 2로 두 칸을 뜁니다. 일반 적만 넘을 수 있고 벽과 보스는 못 넘습니다. 빨간 화살표는 위험하며 착지한 곳의 물건만 줍습니다."
+ },
+ "fr": {
+  "vault": "Saut",
+  "jumpPrompt": "Flèche pour sauter 2 cases · 2 ◆",
+  "vaultRules": "Hors du camp et des escaliers, touchez Saut ou E puis une flèche. Sautez deux cases pour 2 de concentration. Les ennemis ordinaires se franchissent, les murs et boss bloquent. Flèches rouges en danger. Seule la case d’arrivée donne du butin."
+ },
+ "de": {
+  "vault": "Sprung",
+  "jumpPrompt": "Pfeil für 2 Felder · 2 ◆",
+  "vaultRules": "Abseits von Lager und Treppe Sprung oder E drücken, dann einen Pfeil wählen. Für 2 Fokus zwei Felder weit über normale Gegner springen. Wände und Bosse blockieren. Rote Pfeile zeigen Gefahr. Beute gibt es nur am Ziel."
+ },
+ "es": {
+  "vault": "Salto",
+  "jumpPrompt": "Flecha para saltar 2 casillas · 2 ◆",
+  "vaultRules": "Fuera del campamento y las escaleras, pulsa Salto o E y elige una flecha. Gasta 2 de enfoque para saltar dos casillas sobre enemigos comunes. Muros y jefes bloquean. El rojo indica peligro. Solo recoges objetos al caer."
+ },
+ "pt-BR": {
+  "vault": "Salto",
+  "jumpPrompt": "Seta para saltar 2 casas · 2 ◆",
+  "vaultRules": "Fora do acampamento e da escada, toque em Salto ou E e escolha uma seta. Gaste 2 de foco para saltar duas casas sobre inimigos comuns. Muros e chefes impedem o salto. Vermelho indica perigo. Só recolhe itens na chegada."
+ },
+ "vi": {
+  "vault": "Nhảy",
+  "jumpPrompt": "Chọn mũi tên nhảy 2 ô · 2 ◆",
+  "vaultRules": "Ngoài lửa trại và cầu thang, chọn Nhảy hoặc E rồi chọn mũi tên. Tốn 2 tập trung để nhảy hai ô qua địch thường. Không vượt được tường hay trùm. Mũi tên đỏ báo nguy hiểm. Chỉ nhặt đồ ở điểm đến."
+ },
+ "tr": {
+  "vault": "Atla",
+  "jumpPrompt": "Okla 2 kare atla · 2 ◆",
+  "vaultRules": "Kamp ve merdiven dışında Atla veya E tuşuna basıp ok seç. 2 odakla sıradan düşmanın üzerinden iki kare atla. Duvar ve patron engeldir. Kırmızı ok tehlike bildirir. Sadece iniş yerinden eşya alınır."
+ },
+ "id": {
+  "vault": "Lompat",
+  "jumpPrompt": "Pilih panah untuk lompat 2 petak · 2 ◆",
+  "vaultRules": "Di luar kemah dan tangga, pilih Lompat atau E lalu panah. Gunakan 2 fokus untuk melompati musuh biasa sejauh dua petak. Dinding dan bos menghalangi. Panah merah berbahaya. Hanya ambil barang di tujuan."
+ },
+ "zh-TW": {
+  "vault": "躍步",
+  "jumpPrompt": "點箭頭躍兩格 · 2 ◆",
+  "vaultRules": "在營火和樓梯以外點「躍步」或按 E，再點箭頭或按方向鍵。花 2 專注躍兩格，可越過普通敵人，不能越牆或首領。紅箭頭仍有危險。只拾取落點物品。"
+ },
+ "ru": {
+  "vault": "Прыжок",
+  "jumpPrompt": "Стрелка для прыжка на 2 клетки · 2 ◆",
+  "vaultRules": "Вне костра и лестницы нажмите «Прыжок» или E и укажите стрелку. За 2 концентрации перепрыгните две клетки через обычного врага. Стены и боссы преграждают путь. Красные стрелки опасны. Добыча только на месте посадки."
+ },
+ "it": {
+  "vault": "Balzo",
+  "jumpPrompt": "Freccia per saltare 2 caselle · 2 ◆",
+  "vaultRules": "Fuori da accampamento e scale, premi Balzo o E e scegli una freccia. Spendi 2 concentrazione per saltare due caselle oltre i nemici normali. Muri e boss bloccano il salto. Le frecce rosse indicano pericolo. Raccogli oggetti solo all’arrivo."
+ }
+};
+for(const [lang,words] of Object.entries(jumps)){Object.assign(messages[lang],words);messages[lang].rulesMove+=' '+words.vaultRules;}
 if(typeof module==='object'&&module.exports)module.exports=messages;
 else{root.DungeonMessages=messages;root.BooplandI18n.register('dungeon',messages);}
 })(typeof globalThis!=='undefined'?globalThis:this);

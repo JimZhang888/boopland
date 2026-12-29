@@ -3,6 +3,22 @@
   const languages=['zh-CN','en','ja','ko','fr','de','es','pt-BR', "vi", "tr", "id", "zh-TW", "ru", "it"];
   const dict=Object.fromEntries(languages.map(l=>[l,{}]));
   function group(keys,rows){rows.forEach((row,i)=>row.split('|').forEach((value,j)=>dict[languages[i]][keys[j]]=value));}
+  group(['fieldwork','fieldTip','sown'],[
+    '批量收种|每块田用 1 点体力和 5 分钟。先从编号小的田开始，露天只播本季来得及收的种子。|播下 {item} ×{n}',
+    'Field batches|Each plot costs 1 energy and 5 minutes, lowest plot number first. Only sow outdoors if there is time to harvest this season.|Sowed {item} ×{n}',
+    'まとめて農作業|番号の小さい畑から、1区画につき体力1と5分を使います。露地では今季中に収穫できる種だけまきます。|{item}を{n}個まきました',
+    '한꺼번에 농사짓기|번호가 작은 밭부터 한 칸에 기력 1과 5분을 써요. 노지에는 이번 계절에 수확 가능한 씨앗만 심어요.|{item} 씨앗 {n}개를 심었어요',
+    'Travaux groupés|Chaque parcelle coûte 1 énergie et 5 minutes, par ordre de numéro. Dehors, ne semez que si la récolte est possible cette saison.|Semis de {item} ×{n}',
+    'Feldarbeit bündeln|Pro Beet 1 Energie und 5 Minuten, niedrige Nummern zuerst. Im Freien nur aussäen, wenn die Ernte noch in dieser Saison möglich ist.|Gesät — {item} ×{n}',
+    'Trabajo por lotes|Cada parcela cuesta 1 de energía y 5 minutos, por orden numérico. Al aire libre solo se siembra si da tiempo a cosechar esta temporada.|Siembra de {item} ×{n}',
+    'Tarefas em lote|Cada canteiro custa 1 de energia e 5 minutos, em ordem numérica. Ao ar livre, só plante se der tempo de colher nesta estação.|Plantio de {item} ×{n}',
+    'Làm ruộng hàng loạt|Mỗi ô tốn 1 thể lực và 5 phút, bắt đầu từ số nhỏ nhất. Ngoài trời chỉ gieo hạt kịp thu hoạch trong mùa.|Đã gieo {item} ×{n}',
+    'Toplu tarla işleri|En küçük numaradan başlayarak her tarla 1 enerji ve 5 dakika alır. Dışarıda sadece bu mevsime yetişecek tohumlar ekilir.|Ekildi — {item} ×{n}',
+    'Berkebun sekaligus|Tiap petak memakan 1 energi dan 5 menit, mulai dari nomor terkecil. Di luar, hanya benih yang sempat dipanen musim ini yang ditanam.|Ditanam — {item} ×{n}',
+    '批次收種|每塊田用 1 點體力和 5 分鐘。先從編號小的田開始，露天只播本季來得及收的種子。|播下 {item} ×{n}',
+    'Работа на грядках|На грядку уходит 1 ед. энергии и 5 минут, по порядку номеров. Снаружи сеем только то, что успеет созреть до конца сезона.|Посев — {item} ×{n}',
+    'Lavori in gruppo|Ogni aiuola costa 1 energia e 5 minuti, in ordine numerico. All’aperto si semina solo se si può raccogliere entro questa stagione.|Semina di {item} ×{n}'
+  ]);
   group(['move','up','left','down','right'],['移动|向上|向左|向下|向右','Move|Up|Left|Down|Right','移動|上|左|下|右','이동|위|왼쪽|아래|오른쪽','Déplacer|Haut|Gauche|Bas|Droite','Bewegen|Oben|Links|Unten|Rechts','Mover|Arriba|Izquierda|Abajo|Derecha','Mover|Cima|Esquerda|Baixo|Direita', "Bước|Lên|Trái|Xuống|Phải", "Hamle|Yukarı|Sol|Aşağı|Sağ", "Langkah|Atas|Kiri|Bawah|Kanan", "移動|向上|向左|向下|向右", "Ход|Вверх|Влево|Вниз|Вправо", "Mossa|Su|Sinistra|Giù|Destra"]);
   group(['title','farm','village','forest','mine','spring','summer','autumn','winter','sun','rain','wind','snow'],[
     '苔光山谷|苔光农场|风铃镇|萤火森林|旧矿洞|春|夏|秋|冬|晴朗|下雨|微风|飘雪',

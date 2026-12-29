@@ -248,6 +248,18 @@ window.MazeArt = (() => {
       ring(c,x,y,.49,'#e2a543',.038);
       piece(c,'star',x,y,.84+pulse*.05);
     }
+    if (state.lure) {
+      const x=state.lure.x+.5,y=state.lure.y+.5;
+      oval(c,x,y,.54,.54,'#d0f3ec');
+      ring(c,x,y,.58,'#267974',.095,[.19,.14]);
+      c.save();
+      c.globalAlpha=.7;
+      piece(c,'bean',x,y,.88);
+      c.restore();
+      c.beginPath();
+      c.arc(x,y,.76,-Math.PI/2,Math.PI*(state.lure.ms/2000-.5));
+      c.lineWidth=.12;c.strokeStyle='#166c76';c.stroke();
+    }
     function actor(a,paint) {
       const {x,y} = E.position(a);
       paint(x+.5,y+.5);
@@ -258,6 +270,7 @@ window.MazeArt = (() => {
       if (enemy.releaseMs>0) c.globalAlpha=.74;
       oval(c,x,y+.424,.39,.084,'#68402a32');
       piece(c,state.powerMs ? 'flee'+enemy.id : rivals[enemy.id],x,y,1.02);
+      if (E.distracted(state,enemy)) ring(c,x,y,.56,'#267974',.085,[.18,.13]);
       if (state.powerMs>0 && state.powerMs<1800) ring(c,x,y,.51,'#c16c40',.06,[.13,.14]);
       c.globalAlpha=1;
     });

@@ -460,10 +460,27 @@ const rangeMessages={
  "ru":{"far":"Стена слишком далеко от Ростка. Подойдите ближе, чтобы поставить портал.","reach":"Карандаш достаёт только до пунктирного круга. Ставьте портал внутри него."},
  "it":{"far":"La parete è troppo lontana da Germoglio. Avvicinati per piazzare il portale.","reach":"La matita ha portata limitata. Piazza i portali dentro il cerchio tratteggiato dell’anteprima."},
 };
+const variants={
+  'zh-CN': {"tossTip":"轻点放箱，按住 ▣ 或 E 蓄力，松手抛出。"},
+  'en': {"tossTip":"Tap to drop. Hold ▣ or E, release to toss."},
+  'ja': {"tossTip":"タップで置く。▣かEを長押しして離すと投げる。"},
+  'ko': {"tossTip":"탭해서 놓기. ▣ 또는 E를 길게 눌렀다 놓아 던지세요."},
+  'fr': {"tossTip":"Touche pour poser. Maintiens ▣ ou E puis relâche pour lancer."},
+  'de': {"tossTip":"Tippen zum Ablegen. ▣ oder E halten und zum Werfen loslassen."},
+  'es': {"tossTip":"Toca para soltar. Mantén ▣ o E y suelta para lanzar."},
+  'pt-BR': {"tossTip":"Toque para soltar. Segure ▣ ou E e solte para lançar."},
+  'vi': {"tossTip":"Chạm để đặt. Giữ ▣ hoặc E rồi thả để ném."},
+  'tr': {"tossTip":"Dokun ve bırak. Fırlatmak için ▣ veya E’yi basılı tutup bırak."},
+  'id': {"tossTip":"Ketuk untuk menaruh. Tahan ▣ atau E lalu lepas untuk melempar."},
+  'zh-TW': {"tossTip":"輕點放箱，按住 ▣ 或 E 蓄力，鬆手拋出。"},
+  'ru': {"tossTip":"Коснись, чтобы положить. Зажми ▣ или E и отпусти для броска."},
+  'it': {"tossTip":"Tocca per posare. Tieni ▣ o E e rilascia per lanciare."}
+};
+for(const lang in variants)Object.assign(texts[lang],variants[lang]);
 for(const [lang,d] of Object.entries(texts)){
  const {far,reach}=rangeMessages[lang];
  d.far=far;
- d.rule+=' '+reach;
+ d.rule+=' '+reach+' '+d.tossTip;
 }
 for(const d of Object.values(texts))for(const key of ['chapterNames','names','hintsLink','hintsFling','hintsRelay']){d[key].forEach((v,i)=>d[key+i]=v);delete d[key];}window.TwinTexts=texts;BooplandI18n.register('twin',texts);
 })();

@@ -202,7 +202,11 @@
     if (type === 'foundation') { say('askSelect'); return; }
     const count = type === 'column' ? depth === undefined ? 1 : board.columns[index].length - depth : 1;
     if ((type === 'column' && !board.columns[index].length) || (type === 'cell' && board.cells[index] === null)) { say('askSelect'); return; }
-    if (type === 'column' && count > E.runLength(board.columns[index])) { say('errorSequence', {}, true); return; }
+    if (type === 'column' && count > E.runLength(board.columns[index])) {
+      if (E.park(board, index, depth).length) showDialog('inspect', index);
+      else say('errorSequence', {}, true);
+      return;
+    }
     const same = selected && selected.type === type && selected.index === index && selected.count === count;
     selected = same ? null : { type, index, count }; hintMove = null;
     message = { key: selected ? 'selected' : 'ready', values: { n: count } }; render();
@@ -301,14 +305,29 @@
       const actions = document.createElement('div'); actions.className = 'dialog-actions';
       dialogAction(actions, 'confirmRestart', () => start(game.board.seed, mode, page), true); dialogAction(actions, 'continue', closeDialog); body.append(actions);
     } else if (type === 'inspect') {
-      body.append(paragraph('inspectBody', 'note'));
+      body.append(paragraph('inspectBody', 'note'), paragraph('parkRule', 'note'));
       const cards = game.board.columns[inspectIndex], length = E.runLength(cards);
       if (!cards.length) body.append(paragraph('noCards'));
       const list = document.createElement('div'); list.className = 'inspect-list';
       cards.forEach((c, depth) => {
         const count = cards.length - depth;
-        const b = makeButton(E.red(c) ? 'red' : '', t('inspectCard', { card: `${SYMBOLS[E.suit(c)]} ${cardName(c)}`, n: count <= length ? count : 0 }), () => { closeDialog(); selected = null; choose('column', inspectIndex, depth); });
-        b.disabled = count > length;
+        const park = count > length ? E.park(game.board, inspectIndex, depth) : [];
+        const label = t(park.length ? 'uncover' : count > length ? 'covered' : 'inspectCard', {
+          card: `${SYMBOLS[E.suit(c)]} ${cardName(c)}`, n: count > length ? count - 1 : count
+        });
+        const b = makeButton(E.red(c) ? 'red' : '', label, () => {
+          closeDialog();
+          if (park.length) {
+            const result = E.playTurn(game, park);
+            if (!result.ok) { explainError(result); return; }
+            commit(result.game, 'moveDone', { n: park.length });
+            if ($('dialog').open) return;
+          }
+          selected = null;
+          choose('column', inspectIndex, depth);
+        });
+        b.classList.toggle('park', !!park.length);
+        b.disabled = count > length && !park.length;
         b.classList.toggle('selected', selected?.type === 'column' && selected.index === inspectIndex && count <= selected.count);
         list.append(b);
       }); body.append(list);

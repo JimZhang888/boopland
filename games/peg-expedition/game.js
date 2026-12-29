@@ -80,6 +80,7 @@
       cover.src = './study.webp'; cover.alt = '';
       const ul = node('ol');
       for (let i = 1; i <= 5; i++) ul.append(node('li', t('intro' + i)));
+      ul.append(node('li', t('gustTip')));
       body.append(cover, ul, node('p', t('duration'), 'duration'));
     }, [{ text: t('close'), fn: started ? closeDialog : () => introduction(true), primary: true }], 'help');
   }
@@ -190,7 +191,20 @@
       const selectedOrb = state.shot?.orb || E.orbFor(state, state.hand[selected]);
       panel.append(node('p', selectedOrb ? orbDescription(selectedOrb) : '', 'orb-desc'));
       const controls = node('div', null, 'aim-controls'), slider = node('input'); slider.type = 'range'; slider.min = '-112'; slider.max = '112'; slider.step = '1'; slider.value = String(Math.round(angle * 100)); slider.id = 'aim'; slider.setAttribute('aria-label', t('aim')); slider.disabled = state.phase !== 'combat'; slider.addEventListener('input', () => setAim(+slider.value / 100));
-      const fire = button(t(state.phase === 'combat' ? 'fire' : state.phase), fireShot, 'primary', state.phase !== 'combat'); fire.id = 'fire'; controls.append(slider, fire); panel.append(controls);
+      const fire = button(t(state.phase === 'combat' ? 'fire' : state.phase), fireShot, 'primary', state.phase !== 'combat'); fire.id = 'fire';
+      if (state.phase === 'shot') {
+        controls.classList.add('gust-controls');
+        const meter = node('strong', t('gust')+' ×'+(state.shot.gust ? 0 : 1));
+        meter.setAttribute('role','status');
+        for (const dir of [-1,1]) {
+          const arrow = dir<0 ? '←' : '→';
+          const push = button(arrow, () => useGust(dir), 'primary', !!state.shot.gust);
+          push.setAttribute('aria-label', t('gust')+' '+arrow);
+          push.title = t('gustTip'); push.dataset.gust = dir;
+          controls.append(push); if (dir<0) controls.append(meter);
+        }
+      } else controls.append(slider, fire);
+      panel.append(controls);
       const legend = node('div', null, 'legend');
       for (const [kind, key] of [['normal', 'normal'], ['crit', 'critical'], ['refresh', 'refresh']]) {
         const label = node('span');
@@ -247,6 +261,10 @@
     trail = []; lastShotTime = -1; lastTime = 0; schedule();
     save(); render();
   }
+  function useGust(direction) {
+    if (!overlay.hidden || !started || document.hidden || !E.gust(state,direction)) return;
+    save(); renderPanel(); draw();
+  }
   function setAim(value) {
     angle = Math.max(-1.12, Math.min(1.12, value));
     $('aim').value = Math.round(angle * 100);
@@ -271,6 +289,10 @@
       return;
     }
     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') { e.preventDefault(); pauseMenu(); return; }
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key) && state.phase === 'shot') {
+      e.preventDefault(); if (!e.repeat) useGust(e.key === 'ArrowRight' ? 1 : -1);
+      return;
+    }
     if (['ArrowLeft', 'ArrowRight'].includes(e.key) && state.phase === 'combat') { e.preventDefault(); setAim(angle + (e.key === 'ArrowRight' ? .035 : -.035)); }
     if (e.code === 'Space' && !['BUTTON', 'A'].includes(document.activeElement.tagName)) { e.preventDefault(); fireShot(); }
   });
@@ -412,6 +434,15 @@
       ctx.restore();
     }
     if (trail.length > 1) pencil(trail, ball.crit ? '#efa222ad' : '#ac643785', 2.8);
+    if (ball.gust && ball.time-ball.gust.time < .36 && !reduceMotion.matches) {
+      const fade = 1 - (ball.time-ball.gust.time)/.36;
+      ctx.save(); ctx.globalAlpha = fade;
+      for (const i of [-1,0,1]) {
+        const x=ball.x-12*ball.gust.direction, y=ball.y+i*5;
+        pencil([[x, y], [x-ball.gust.direction*(i ? 14 : 24)*fade, y+2]], '#28726f', 2.2);
+      }
+      ctx.restore();
+    }
     disc(ball.x, ball.y, 9, '#fff9ed', ball.crit ? '#de8d12' : '#69462b', 1);
     art.bead(ctx, ball.orb.type, ball.x, ball.y, 7);
   }

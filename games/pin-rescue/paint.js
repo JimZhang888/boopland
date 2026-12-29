@@ -47,7 +47,7 @@ const Paint = (() => {
         const dx=e.vertical?sign:0,dy=e.vertical?0:sign;
         const rim=e.vertical?(sign<0?e.a%10===0:e.a%10===l.w-1):(sign<0?e.a<10:Math.floor(e.a/10)===l.h-1);
         const reach=rim?66:32;
-        return {x,y,dx,dy,reach,rx:x+dx*reach,ry:y+dy*reach,rim,id:e.id};
+        return {x,y,dx,dy,reach,partner:e.partner,rx:x+dx*reach,ry:y+dy*reach,rim,id:e.id};
       });
     });
     function pick(list,score){
@@ -131,7 +131,8 @@ const Paint = (() => {
     path('M'+x+' '+(y+2)+' v7',null,'#896039',4);
   }
   function pin(h,slide=0,highlight=false,pulse=0) {
-    const [edge,base,light]=palette[h.id%palette.length];
+    const linked=h.partner!==undefined;
+    const [edge,base,light]=linked?['#4b3c71','#9d8ac0','#e7daf5']:palette[h.id%palette.length];
     place(h.x+h.dx*slide,h.y+h.dy*slide,Math.atan2(h.dy,h.dx),()=>{
       const n=h.reach;
       if (highlight) {
@@ -148,7 +149,11 @@ const Paint = (() => {
       path('M-47 -6L-47 6',null,edge,1);
       place(n,0,0,()=>{
         path('M-15 -8 Q-7 -21 5 -17',null,'#fff8ddc9',2.6);
-        path('M-2 -5L4 0L-2 5',null,edge,3);
+        if(linked){
+          ellipse(-5,0,4,6,null,edge,2.6);
+          ellipse(5,0,4,6,null,edge,2.6);
+          path('M-4 0H4',null,edge,2.5);
+        }else path('M-2 -5L4 0L-2 5',null,edge,3);
         path('M11 14 L14 11',null,edge,1.2);
       });
     });
@@ -252,11 +257,12 @@ const Paint = (() => {
       c.restore();
     }
     for(const h of g.handles){
-      if(f?.kind==='pull' && h.id===f.id) {
+      const linkedTo=id=>h.id===id||h.partner!==undefined&&h.partner===id;
+      if(f?.kind==='pull' && linkedTo(f.id)) {
         c.globalAlpha=1-u;
         pin(h,f.slide+u*85);
         c.globalAlpha=1;
-      }else if(!(s.mask&1<<h.id))pin(h,drag?.id===h.id?drag.slide:0,focus===h.id,pulse);
+      }else if(!(s.mask&1<<h.id))pin(h,drag&&linkedTo(drag.id)?drag.slide:0,linkedTo(focus),pulse);
     }
     if(f && ['cool','key','star','win','drain','hot','burn','rise'].includes(f.kind)){
       const p=f.kind==='burn'?l.home:f.to;

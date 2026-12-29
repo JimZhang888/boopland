@@ -99,6 +99,7 @@ dialog::backdrop {background:#44382346}
 aside {font-size:14px;color:#5e6d52;border-top:1px dashed var(--line);padding-top:11px}
 .summary {margin:4px 0 16px;color:var(--green);flex-wrap:wrap;font-size:15px}
 #choices {display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.windRule {grid-column:1/-1;color:var(--green);margin:.5em 0 0;font-size:15px}
 #choices button {min-width:0;position:relative;min-height:45px}
 #choices .solved {background:#e3ecd9;color:#456a40;border-color:#a9bd9b}
 #choices button[aria-current] {outline:2px solid var(--green);outline-offset:1px}

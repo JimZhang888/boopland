@@ -20,6 +20,7 @@
       if(next.number===before.number&&other.number===next.number&&next.assisted===before.assisted&&
           JSON.stringify(next.log)===JSON.stringify(before.log)&&Array.isArray(other.log)&&other.log.length<=10000){
         next.log=other.log;
+        next.planned=other.planned;
         next.assisted=other.assisted===true;
       }
     }
@@ -33,15 +34,16 @@
   let number=window.BooplandFeed?.pick(count) ?? (Number.isInteger(saved.number)&&routes[saved.number]?saved.number:0);
   let route=routes[number], s=begin(route), history=[],log=[], assisted=false, sound=saved.sound!==false;
   let leg,values,pending,selected='',tip=-1,over=-1,keyboard=-1,note=null,drag=null;
+  let planned=[],draft=[],cursor=0,rider='';
   let modal='',trip=null,jump=null,pose=null,clock=0,frameId=0,previous=0,actx;
   function completed(){return s.step===route.legs.length;}
   const drafts=routes.map((_,i)=>{
     const d=saved.drafts?.[i];
-    return Array.isArray(d?.log)&&d.log.length<=10000?{log:d.log,assisted:d.assisted===true}:null;
+    return Array.isArray(d?.log)&&d.log.length<=10000?{log:d.log,assisted:d.assisted===true,planned:d.planned}:null;
   });
   function save(setting) {
-    drafts[number]=!completed()&&(log.length||assisted)?{log,assisted}:null;
-    try{storage().setItem(key,JSON.stringify({number,log,stars:score,sound,assisted,drafts}),setting);memoryOnly=false;}
+    drafts[number]=!completed()&&(log.length||assisted||planned.length)?{log,assisted,planned}:null;
+    try{storage().setItem(key,JSON.stringify({number,log,planned,stars:score,sound,assisted,drafts}),setting);memoryOnly=false;}
     catch{memoryOnly=true;}
   }
   function restore(source) {
@@ -52,6 +54,7 @@
       log.push(op);history.push(s);s=next;
     }
     assisted=source.assisted===true;
+    if(Ferry.rehearse(route,s,source.planned))planned=source.planned.slice();
   }
   // Small, non-musical contact sounds.
   function tick(type=0) {
@@ -89,7 +92,7 @@
   }
   function paintPanel() {
     updateHeader();
-    $('stop').innerHTML=t('stop')+'<b>'+Math.min(s.step+1,route.legs.length)+' / '+route.legs.length+'</b>';
+    $('stop').innerHTML=(planned.length?'✓ ':'✎ ')+t('plan')+'<b>'+Math.min(s.step+1,route.legs.length)+' / '+route.legs.length+'</b>';
     $('out').innerHTML=t('off')+'<b></b>';
     faces($('out').lastChild,leg.off);
     $('weather').innerHTML=t('wave')+'<b>'+weather(leg)+'</b>';
@@ -142,7 +145,7 @@
   }
   function start(i,draft) {
     close();number=i;route=routes[i];s=begin(route);
-    log=[];history=[];assisted=false;trip=null;pose=null;jump=null;keyboard=-1;
+    log=[];history=[];planned=[];assisted=false;trip=null;pose=null;jump=null;keyboard=-1;
     restore(draft);
     sync();
   }
@@ -162,6 +165,7 @@
     }
     const from={[a]:s.board.indexOf(a)};
     if(s.board[i]!=='.')from[s.board[i]]=i;
+    planned=[];
     jump={from,p:0};history.push(s);log.push(a+i);s=next;
     sync();tick(values.min<0?0:1);
   }
@@ -175,7 +179,7 @@
   function undo() {
     if(trip||modal)return;
     if(history.length){
-      s=history.pop();log.pop();jump=null;
+      s=history.pop();log.pop();jump=null;planned=[];
     }
     tick();sync();
   }
@@ -203,6 +207,7 @@
     trip=null;
     const next=sail(route,s);
     if(!next){paintPanel();open('wet');return;}
+    planned=planned[0]==='>'?planned.slice(1):[];
     history.push(s);log.push('>');s=next;
     if(completed()) {
       score[number]=Math.max(score[number],stars());
@@ -217,7 +222,76 @@
     const el=document.createElement('button');el.textContent=t(text);
     if(main)el.className='primary';el.onclick=fn;$('sheetFoot').append(el);
   }
+  const endOfLeg=(ops,from=0)=>{
+    const stop=ops.indexOf('>',from);
+    return stop<0?ops.length:stop;
+  };
+  function planner(parent){
+    const chart=document.createElement('section');
+    chart.className='rehearsal';parent.append(chart);
+    const demo=Ferry.rehearse(route,s,draft)[cursor],leg=legOf(route,demo);
+    const values=balance(leg,demo.board),pending=waiting(leg,demo.board);
+    const info=document.createElement('p');
+    info.className='faces';
+    info.innerHTML='<strong>'+t('stop')+' '+(demo.step+1)+'/'+route.legs.length+'</strong> '+weather(leg)+' · '+t(demo.step?'moves':'free',{n:leg.limit-demo.used})+' · '+t('off');
+    faces(info,leg.off);chart.append(info);
+    const board=document.createElement('div');board.className='plan-seats';
+    function refresh(){open('plan');}
+    function choose(a){rider=rider===a?'':a;refresh();}
+    for(const i of seats){
+      const a=demo.board[i],seat=document.createElement('button');
+      seat.dataset.seat=i;seat.setAttribute('aria-pressed',String(rider===a));
+      label(seat,t('place',{i:i+1,a:a==='.'?t('empty'):t(a)+' '+weights[a]}));
+      if(a==='.')seat.textContent='·';
+      else if(a==='x')seat.textContent='▣ 3';
+      else seat.append(face(a),String(weights[a]));
+      const corner=Ferry.corners.indexOf(i);
+      if(corner!==-1){
+        const mark=document.createElement('small');mark.textContent=values.heights[corner];
+        mark.className=values.heights[corner]<0?'low':'safe';seat.append(mark);
+      }
+      const next=rider&&move(route,demo,rider,i);
+      seat.disabled=a==='x'||!!rider&&a!==rider&&!next;
+      seat.onclick=()=>{
+        if(next&&cursor<300){draft=draft.slice(0,cursor);draft.push(rider+i);cursor++;rider='';refresh();}
+        else if(a!=='.'&&a!=='x')choose(a);
+      };
+      board.append(seat);
+    }
+    chart.append(board);
+    const queue=document.createElement('div');queue.className='plan-queue';
+    for(const a of pending){
+      const b=document.createElement('button');b.dataset.rider=a;
+      b.append(face(a),String(weights[a]));b.setAttribute('aria-pressed',String(rider===a));
+      b.onclick=()=>choose(a);queue.append(b);
+    }
+    if(pending.length)chart.append(queue);
+    const text=document.createElement('p');text.className='note';text.textContent=t('planInfo');chart.append(text);
+    const buttons=document.createElement('div');buttons.className='plan-buttons';chart.append(buttons);
+    function command(key,fn,locked){
+      const b=document.createElement('button');b.id='plan-'+key;b.disabled=locked;b.textContent=t(key);b.onclick=fn;buttons.append(b);
+    }
+    command('undo',()=>{
+      if(rider)rider='';
+      else {cursor--;draft=draft.slice(0,cursor);}
+      refresh();
+    },!rider&&!cursor);
+    if(demo.step+1<route.legs.length)command('simulate',()=>{
+      if(cursor===draft.length)draft.push('>');
+      cursor=endOfLeg(draft,cursor+1);rider='';refresh();
+    },cursor>=300||!sail(route,demo));
+    command('useSeats',()=>{
+      const n=endOfLeg(draft);
+      const states=Ferry.rehearse(route,s,draft);
+      // Apply only submitted seat moves. The player still launches every leg.
+      history.push(...states.slice(0,n));log.push(...draft.slice(0,n));s=states[n];
+      planned=draft.slice(n);jump=null;close();sync();tick();
+    },false);
+  }
   function open(mode) {
+    if(mode==='plan'&&modal!=='plan'){
+      draft=planned.slice();cursor=endOfLeg(draft);rider='';
+    }
     modal=mode;drag=null;over=-1;$('ghost').hidden=true;
     const body=$('sheetBody');
     body.replaceChildren();$('sheetFoot').replaceChildren();
@@ -228,6 +302,7 @@
       body.innerHTML=['how1','how2','how3','how4'].map(k=>'<p>'+t(k)+'</p>').join('')+
         '<h3>'+t('badges')+'</h3><p>'+['arrive','margin','alone'].map(k=>t(k)).join(' · ')+'</p><p class="note">'+t('keys')+'</p>';
     }else if(mode==='plan'){
+      planner(body);
       const grid=document.createElement('div');grid.className='chart';
       for(const title of ['stop','on','off','wave']){
         const b=document.createElement('b');b.textContent=t(title);grid.append(b);
@@ -236,7 +311,7 @@
         const cells=Array.from({length:4},()=>document.createElement('div'));
         cells[0].textContent=i+1;
         faces(cells[1],l.on);faces(cells[2],l.off);cells[3].innerHTML=weather(l);
-        cells.forEach(el=>el.className='faces'+(i===s.step?' current':''));
+        cells.forEach(el=>el.className='faces'+(i===s.step+draft.slice(0,cursor).filter(op=>op==='>').length?' current':''));
         grid.append(...cells);
       });
       body.append(grid);

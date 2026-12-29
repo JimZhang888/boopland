@@ -51,13 +51,21 @@ function terrain(shape,seed){const a=new Uint8Array(W*H);for(let x=0;x<W;x++){
 }
 function surface(s,x){for(let y=20;y<WATER;y++)if(solid(s,x,y))return y;return WATER+20;}
 function create(options={}){
- const mission=clamp(Math.trunc(options.mission||0),0,11),m=MISSIONS[mission],mode=['campaign','quick','range'].includes(options.mode)?options.mode:'campaign';
+ const mission=clamp(Math.trunc(options.mission||0),0,11),m=MISSIONS[mission],mode=['campaign','quick','range','duel'].includes(options.mode)?options.mode:'campaign';
  const seed=(options.seed>>>0)||m.seed,shape=options.shape==null?m.shape:clamp(options.shape|0,0,11);
  const s={version:VERSION,mode,mission,shape,seed,rng:seed,terrain:terrain(shape,seed),revision:1,tick:0,turn:1,team:0,active:0,next:[0,0],phase:'aim',wind:0,windMax:mode==='range'?0:m.wind,move:84,weapon:0,angle:45,power:62,projectile:null,settle:0,result:null,units:[],ammo:[[ -1,4,3,3,2],[-1,4,3,3,2]],events:[],lastShot:null,stats:{shots:0,hits:0,damage:0,falls:0,turns:0},ai:clamp(options.ai==null?m.ai:options.ai|0,0,2),aiWait:0,tide:0};
- const count=mode==='quick'?2:m.team,enemy=mode==='range'?3:mode==='quick'?2:m.enemy;
+ const duel=mode==='duel',pairs=mode==='quick'||duel;
+ const count=pairs?2:m.team,enemy=mode==='range'?3:pairs?2:m.enemy;
+ if(duel){
+   // Mirror the left bank including any break in the bridge, so both
+   // players start with the same cover and the same route to the centre.
+   for(let y=0;y<H;y++)for(let x=0;x<W/2;x++)s.terrain[y*W+W-1-x]=s.terrain[y*W+x];
+   s.first=options.first===1?1:0;
+   s.team=s.first;s.active=s.team*count;s.angle=s.team?135:45;
+ }
  const xs=[[145,250,340],[805,710,600]];
  for(let team=0;team<2;team++)for(let i=0;i<(team?enemy:count);i++){
-  const x=mode==='range'&&team?[510,670,820][i]:xs[team][i],y=surface(s,x)-13;
+  const x=mode==='range'&&team?[510,670,820][i]:duel&&team?W-1-xs[0][i]:xs[team][i],y=surface(s,x)-13;
   s.units.push({id:s.units.length,team,x,y,vx:0,vy:0,hp:team&&mode==='campaign'?(m.enemyHP||100):100,maxHP:team&&mode==='campaign'?(m.enemyHP||100):100,ground:true,fallFrom:y,dead:false});
  }
  s.history=[null,null];s.wind=Math.round((random(s)*2-1)*s.windMax);return s;
@@ -113,7 +121,7 @@ function unitStep(s,u){if(u.hp<=0){kill(s,u,'damage');return;}if(u.y+7>=WATER-s.
 }
 function resultCheck(s){const a=s.units.some(u=>u.team===0&&u.hp>0),b=s.units.some(u=>u.team===1&&u.hp>0);if(!a||!b){s.result=!a&&!b?'draw':a?'win':'loss';s.phase='over';emit(s,'result',{result:s.result});return true;}return false;}
 function nextTurn(s){if(resultCheck(s))return;if(s.mode!=='range')s.team=1-s.team;else s.team=0;s.turn++;if(s.team===0)s.stats.turns++;const teamUnits=s.units.filter(u=>u.team===s.team&&u.hp>0);s.next[s.team]=(s.next[s.team]+1)%teamUnits.length;s.active=teamUnits[s.next[s.team]].id;
- s.move=84;s.angle=s.history[s.team]?.angle??(s.team?135:45);s.weapon=0;s.power=s.history[s.team]?.power??62;s.wind=Math.round((random(s)*2-1)*s.windMax);s.phase='aim';s.aiWait=0;
+ s.move=84;s.angle=s.history[s.team]?.angle??(s.team?135:45);s.weapon=0;s.power=s.history[s.team]?.power??62;s.wind=s.mode==='duel'&&s.turn%2===0?(-s.wind||0):Math.round((random(s)*2-1)*s.windMax);s.phase='aim';s.aiWait=0;
  if(s.mode==='range')s.ammo[0]=[-1,99,99,99,99];
  if(s.turn>=41){s.tide=Math.min(250,s.tide+5);emit(s,'tide',{value:s.tide});}
  emit(s,'turn',{team:s.team,active:s.active});
@@ -142,13 +150,14 @@ function plan(s,level=s.ai){const u=current(s);let best={score:-1e9,angle:s.team
 function applyPlan(s,p){return aim(s,p.angle,p.power,p.weapon)&&fire(s);}
 // Called once per AI turn. Movement budget itself is the durable guard against
 // repeating this optional relocation after reload; no hidden AI state is needed.
-function prepareAI(s){if(s.team!==1||s.phase!=='aim'||s.move!==84)return 0;if(s.ai>0&&s.turn%3===0){const u=current(s);return move(s,u.x>480?-1:1,8);}return 0;}
+function prepareAI(s){if(s.mode==='duel'||s.team!==1||s.phase!=='aim'||s.move!==84)return 0;if(s.ai>0&&s.turn%3===0){const u=current(s);return move(s,u.x>480?-1:1,8);}return 0;}
 function encodeMask(a){let bit=0,n=0,r=[];for(const b of a){if(b===bit)n++;else{r.push(n);n=1;bit=b;}}r.push(n);return r;}
 function serialize(s){const copy={...s,terrain:encodeMask(s.terrain),events:[]};return JSON.stringify(copy);}
 function restore(raw){try{const v=typeof raw==='string'?JSON.parse(raw):JSON.parse(JSON.stringify(raw));const finite=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b,integer=(n,a,b)=>Number.isInteger(n)&&finite(n,a,b);
- if(!v||v.version!==VERSION||!['campaign','quick','range'].includes(v.mode)||!integer(v.mission,0,11)||!integer(v.shape,0,11)||!integer(v.seed,1,4294967295)||!integer(v.rng,0,4294967295)||!integer(v.tick,0,1e9)||!integer(v.turn,1,1e7)||!integer(v.team,0,1)||!integer(v.active,0,5)||!['aim','move','flight','settle','over'].includes(v.phase)||!finite(v.move,0,84)||!finite(v.angle,5,175)||!finite(v.power,15,100)||!integer(v.weapon,0,4)||!integer(v.wind,-5,5)||!integer(v.windMax,0,5)||!integer(v.ai,0,2)||!finite(v.tide,0,250)||!integer(v.settle,0,1000)||!integer(v.revision,0,1e8)||!['win','loss','draw',null].includes(v.result))return null;
+ if(!v||v.version!==VERSION||!['campaign','quick','range','duel'].includes(v.mode)||!integer(v.mission,0,11)||!integer(v.shape,0,11)||!integer(v.seed,1,4294967295)||!integer(v.rng,0,4294967295)||!integer(v.tick,0,1e9)||!integer(v.turn,1,1e7)||!integer(v.team,0,1)||!integer(v.active,0,5)||!['aim','move','flight','settle','over'].includes(v.phase)||!finite(v.move,0,84)||!finite(v.angle,5,175)||!finite(v.power,15,100)||!integer(v.weapon,0,4)||!integer(v.wind,-5,5)||!integer(v.windMax,0,5)||!integer(v.ai,0,2)||!finite(v.tide,0,250)||!integer(v.settle,0,1000)||!integer(v.revision,0,1e8)||!['win','loss','draw',null].includes(v.result))return null;
  if((v.phase==='over')!==!!v.result||!Array.isArray(v.units)||v.units.length<2||v.units.length>6||v.active>=v.units.length)return null;
  for(let i=0;i<v.units.length;i++){const u=v.units[i];if(u.id!==i||!integer(u.team,0,1)||!finite(u.x,0,W)||!finite(u.y,-1000,H+100)||!finite(u.vx,-1000,1000)||!finite(u.vy,-1000,1000)||!finite(u.hp,0,100)||!finite(u.maxHP,1,100)||typeof u.ground!=='boolean'||typeof u.dead!=='boolean'||!finite(u.fallFrom,-1000,H))return null;}
+ if(v.mode==='duel'&&(!integer(v.first,0,1)||v.team!==(v.first+v.turn-1)%2||v.units.length!==4||v.units.some((u,i)=>u.team!==Math.floor(i/2))))return null;
  if(v.units[v.active].team!==v.team||!Array.isArray(v.next)||v.next.length!==2||v.next.some(n=>!integer(n,0,5)))return null;
  if(!Array.isArray(v.ammo)||v.ammo.length!==2||v.ammo.some(a=>!Array.isArray(a)||a.length!==5||a[0]!==-1||a.slice(1).some(n=>!integer(n,0,99))))return null;
  if(!v.stats||Object.keys(v.stats).length!==5||['shots','hits','damage','falls','turns'].some(k=>!integer(v.stats[k],0,1e9)))return null;

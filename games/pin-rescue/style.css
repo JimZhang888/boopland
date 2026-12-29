@@ -47,6 +47,8 @@ h2{font-size:1.3rem}
 .guide{display:flex;align-items:center;gap:12px}
 .guide canvas{position:static;flex:0 0 54px;width:54px;height:54px}
 #content .album{color:var(--moss);text-align:center;display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:center;margin:14px 0;font-size:.94rem}
+#content #pairs{width:100%;margin-bottom:10px;color:#704990;background:#f1e8fb;font-weight:600}
+#content #pairs:disabled{opacity:1;color:#655171;font-weight:400}
 .map{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 #content .map button{padding:5px 0;min-height:50px;flex-direction:column;gap:1px;font-weight:bold;font-variant-numeric:tabular-nums}
 .map small{line-height:1;height:14px;font-size:12px;color:#7f6125}

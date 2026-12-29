@@ -21,11 +21,20 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
   const board = $('board'), dialog = $('dialog'), storageKey = 'boopland-picture-slide-v1' + PaperTrial.suffix;
   const levels = document.querySelectorAll('input[name="size"]');
   const pictures = { cottage: './assets/cottage-boop.webp', coast: './assets/coast-boop.webp', garden: './assets/garden-boop.webp' };
+  const recordKeys = E.SIZES.concat(E.SIZES.map(n => 'pins' + n));
+  const recordKey = () => state.pins.length ? 'pins' + state.size : state.size;
+  const pinsButton = element('button');
+  if (!PaperTrial.active) {
+    pinsButton.id = 'pins';
+    pinsButton.type = 'button';
+    pinsButton.onclick = () => confirmAction(() => newGame(state.size, !state.pins.length));
+    document.querySelector('.board-caption > svg').replaceWith(pinsButton);
+  }
   const validRecord = r => Number.isSafeInteger(r?.moves) && r.moves > 0 && Number.isFinite(r.time) && r.time >= 0;
   const storage = window.BooplandProgress({
     settings:{numbers:[false,true]},
     merge(next, other) {
-      for (const n of E.SIZES) {
+      for (const n of recordKeys) {
         const a = next.records[n], b = other.records?.[n];
         if (validRecord(b) && (!a || b.moves < a.moves || (b.moves === a.moves && b.time < a.time)))
           next.records[n] = {moves:b.moves, time:b.time};
@@ -38,7 +47,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
     if (saved && typeof saved === 'object') {
       showNumbers = saved.numbers !== false;
       if (E.SIZES.includes(saved.size)) size = saved.size;
-      E.SIZES.forEach(n => {
+      recordKeys.forEach(n => {
         const record = saved.records?.[n];
         if (validRecord(record)) {
           records[n] = { moves: record.moves, time: record.time };
@@ -49,13 +58,13 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
 
   const raceText=k=>BooplandI18n.t('slideRace.'+k);
   let race=null;
-  function deal(n){
-    const board=E.create(n,PaperTrial.active?PaperTrial.random(n):Math.random);
-    board.goal=n===3&&!PaperTrial.active?E.shortest(board.tiles):board.par;
+  function deal(n, pinned = false){
+    const board=E.create(n,PaperTrial.active?PaperTrial.random(n):Math.random,pinned && !PaperTrial.active);
+    board.goal=n===3&&!PaperTrial.active?E.shortest(board.tiles,board.pins):board.par;
     return board;
   }
   function rating(){
-    const remaining=state.size===3?E.shortest(state.tiles):E.distance(state.tiles,state.size);
+    const remaining=state.size===3?E.shortest(state.tiles,state.pins):E.distance(state.tiles,state.size);
     const projected=state.moves+remaining;
     return projected<=state.goal?3:projected<=Math.ceil(state.goal*1.5)?2:1;
   }
@@ -119,17 +128,23 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
     document.querySelectorAll('[data-image]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.image === imageId)));
   }
   function render() {
+    const pinned = state.pins.length > 0;
+    pinsButton.textContent = t('pins');
+    pinsButton.title = t('pinsHelp');
+    pinsButton.setAttribute('aria-pressed', String(pinned));
     let placed = 0;
     state.tiles.forEach((value, index) => {
       if (!value) return;
       const tile = tileNodes[value - 1], canMove = !state.won && !!E.lineStep(state, index);
       position(tile, index); tile.dataset.index = index;
       tile.classList.toggle('movable', canMove);
+      const fixed = state.pins.includes(index);
+      tile.classList.toggle('pinned', fixed);
       if (canMove) tile.dataset.direction = Math.abs(E.lineStep(state, index)) === 1
         ? (index < state.blank ? 'right' : 'left') : (index < state.blank ? 'down' : 'up');
       tile.setAttribute('aria-disabled', String(!canMove));
       tile.tabIndex = canMove ? 0 : -1;
-      tile.setAttribute('aria-label', t('tileLabel', { value, row: Math.floor(index / state.size) + 1, col: index % state.size + 1 }) + ' ' + t(canMove ? 'movable' : 'notMovable'));
+      tile.setAttribute('aria-label', t('tileLabel', { value, row: Math.floor(index / state.size) + 1, col: index % state.size + 1 }) + ' ' + t(fixed ? 'fixed' : canMove ? 'movable' : 'notMovable'));
       if (value === index + 1) placed++;
     });
     position(blankNode, state.blank);
@@ -143,26 +158,30 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
     $('status').textContent = t(state.won ? 'solved' : statusKey);
     const target=state.size===3&&!PaperTrial.active?raceText('best'):PaperTrial.t('target');
     if(statusKey==='playing'||statusKey==='ready'){
-      $('status').textContent=(race?race.round+'/3 · ':'')+'★'.repeat(rating())+'☆'.repeat(3-rating())+' · '+target+' '+state.goal;
+      const stars = rating();
+      $('status').textContent=(race?race.round+'/3 · ':'')+'★'.repeat(stars)+'☆'.repeat(3-stars)+' · '+target+' '+state.goal;
     }
     $('undo').disabled = state.won || state.history.length === 0;
     $('restart').disabled = !started;
     $('pause').disabled = state.won;
     $('numbers').checked = showNumbers;
     levels.forEach(input => { input.checked = Number(input.value) === state.size; });
-    const record = records[state.size];
+    const record = records[recordKey()];
     $('best').textContent = record ? t('bestValue', { moves: record.moves, time: formatTime(record.time) }) : t('noRecord');
     renderTime();
   }
   function rememberWin() {
-    const previous = records[state.size];
+    const previous = records[recordKey()];
     newBest = !previous || state.moves < previous.moves || (state.moves === previous.moves && elapsed < previous.time);
-    if (newBest) records[state.size] = { moves: state.moves, time: Math.round(elapsed) };
+    if (newBest) records[recordKey()] = { moves: state.moves, time: Math.round(elapsed) };
     save();
+  }
+  function blockedReason(index) {
+    return state.pins.includes(index) || (state.pins.length && E.lineStep({...state,pins:[]},index)) ? 'fixed' : 'blocked';
   }
   function slide(index) {
     if (dialog.open || document.hidden || state.won) return false;
-    if (!E.slideLine(state, index)) { statusKey = 'blocked'; render(); return false; }
+    if (!E.slideLine(state, index)) { statusKey = blockedReason(index); render(); return false; }
     started = true; statusKey = 'playing'; startClock();
     if (state.won) {
       if(race)race.stars+=rating();
@@ -176,7 +195,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
     statusKey = 'undone'; render();
   }
   function resetClock() { runningSince = null; elapsed = 0; started = false; newBest = false; statusKey = 'ready'; clearTimeout(winTimer); pointer = null; }
-  function newGame(nextSize = state.size) { race=null;resetClock(); state = deal(nextSize); buildBoard(); save(); }
+  function newGame(nextSize = state.size, pinned = !!state.pins.length) { race=null;resetClock(); state = deal(nextSize,pinned); buildBoard(); save(); }
   function restart() { if(race&&state.won)race.stars-=rating(); resetClock(); E.restart(state); render(); }
   function confirmAction(action) {
     if (started && !state.won) { pendingAction = action; openDialog('confirm'); }
@@ -223,6 +242,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
       content.append(example);
       const list = element('ol', 'rules');
       ['helpGoal', 'helpMove', 'helpNumbers', 'helpUndo', 'helpImage'].forEach(key => list.append(element('li', '', t(key))));
+      if (!PaperTrial.active) list.append(element('li','',t('pinsHelp')));
       content.append(list); actions.append(dialogButton('gotIt', 'close', true));
     } else if (dialogKind === 'reference') {
       const img = element('img', 'dialog-picture'); img.src = imageUrl; img.alt = t(imageId); content.append(img);
@@ -233,7 +253,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
       content.append(element('p', '', t('confirmCopy')));
       actions.append(dialogButton('cancel', 'close'), dialogButton('confirm', 'confirm', true));
     } else if (dialogKind === 'win') {
-      content.append(element('p', '', t(newBest ? 'newBest' : 'winCopy')));
+      content.append(element('p', '', (state.pins.length ? t('pins')+' · ' : '') + t(newBest ? 'newBest' : 'winCopy')));
       const stats = element('div', 'win-stats');
       [['moves', state.moves], ['time', formatTime(elapsed)]].forEach(([key, value]) => {
         const stat = element('div'); stat.append(element('span', '', t(key)), element('strong', '', value)); stats.append(stat);
@@ -292,7 +312,7 @@ if (typeof BooplandI18n !== "undefined") BooplandI18n.register("slideRace", {
     const index = E.directionalIndex(state, direction);
     const from = gesture.value ? state.tiles.indexOf(gesture.value) : index;
     if (index !== -1 && E.lineStep(state, from) === index - state.blank) slide(from);
-    else { statusKey = 'blocked'; render(); }
+    else { statusKey = blockedReason(from); render(); }
   });
   for (const type of ['pointercancel', 'lostpointercapture']) {
     board.addEventListener(type, event => { if (pointer?.id === event.pointerId) pointer = null; });

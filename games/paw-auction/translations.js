@@ -1,4 +1,9 @@
 Folio.register({
+  giveBlue: ["牌已藏好，交给蓝猫。","Card hidden. Pass to Blue.","札を隠しました。青に交代。","패를 숨겼어요. 파랑에게 넘기세요.","Carte cachée. Passe à Bleu.","Karte verdeckt. An Blau geben.","Carta oculta. Pasa a Azul.","Carta oculta. Passe ao Azul.","Đã úp bài. Chuyển cho mèo xanh.","Kart kapalı. Maviye ver.","Kartu disembunyikan. Berikan ke Biru.","牌已藏好，交給藍貓。","Карта скрыта. Передай синему.","Carta coperta. Passa al blu."],
+  leadBlue: ["亮牌！蓝猫接着先选。","Reveal! Blue opens next.","公開！次は青から。","공개! 다음은 파랑부터.","Révélation ! Bleu commence.","Aufgedeckt! Blau beginnt.","¡Cartas arriba! Empieza Azul.","Revelado! Azul começa.","Lật bài! Mèo xanh chọn trước.","Kartlar açık! Sıra mavide.","Buka! Biru mulai berikutnya.","亮牌！藍貓接著先選。","Вскрытие! Теперь начинает синий.","Carte scoperte! Ora inizia il blu."],
+  leadOrange: ["亮牌！橘猫接着先选。","Reveal! Orange opens next.","公開！次は橙から。","공개! 다음은 주황부터.","Révélation ! Orange commence.","Aufgedeckt! Orange beginnt.","¡Cartas arriba! Empieza Naranja.","Revelado! Laranja começa.","Lật bài! Mèo cam chọn trước.","Kartlar açık! Sıra turuncuda.","Buka! Jingga mulai berikutnya.","亮牌！橘貓接著先選。","Вскрытие! Теперь начинает рыжий.","Carte scoperte! Ora inizia l’arancione."],
+  continueBid: ["接着选","Keep playing","次の札","계속","Continuer","Weiter","Seguir","Continuar","Chơi tiếp","Devam","Lanjut","接著選","Продолжить","Continua"],
+  blueTurn: ["蓝猫选牌，橘猫请转身。","Blue picks. Orange, look away.","青の番。橙は見ないで。","파랑이 골라요. 주황은 뒤돌아요.","Bleu choisit. Orange, tourne-toi.","Blau wählt. Orange, wegsehen.","Elige Azul. Naranja, no mires.","Azul escolhe. Laranja, não olhe.","Mèo xanh chọn. Mèo cam quay đi.","Mavi seçiyor. Turuncu arkanı dön.","Biru memilih. Jingga, lihat ke arah lain.","藍貓選牌，橘貓請轉身。","Выбирает синий. Рыжий, отвернись.","Sceglie il blu. Arancione, girati."],
   title: [
     '猫爪竞拍会',
     'Paw Auction',

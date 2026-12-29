@@ -1,18 +1,31 @@
 /* Offline puzzle editor: intersect the legal channels, crossings and landmarks.
    Every exported page is then checked against all its possible shapes. */
 const fs=require('node:fs'),assert=require('node:assert/strict'),R=require('./rules.js');
-let seed=20936201;
+const linked=process.argv.includes('--linked');
+const moves=linked?R.linkedMoves:R.moves;
+let seed=linked?852174:20936201;
 function rnd(n){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed*n/4294967296)}
 const pick=a=>a[rnd(a.length)], shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const seen=new Set(),levels=[];
+const layout=(h,b,g)=>JSON.stringify([h,b,g].map(points=>points.slice().sort()));
+const original=linked?JSON.parse(fs.readFileSync(__dirname+'/levels.js','utf8').split('=')[1].split(';')[0]):[];
+const known=new Set(original.map(l=>layout(l.h,l.b,l.g)));
 function emit(start,h,b,g,flip){
+  assert(!known.has(layout(h,b,g)));
+  known.add(layout(h,b,g));
   const l={start,h,b,g,flip},valid=R.all(start.length-1,flip).filter(s=>R.check(l,s).ok);
-  assert.equal(valid.length,1,JSON.stringify(l));l.answer=valid[0];l.par=R.moves(l.start,l.answer);
+  assert.equal(valid.length,1,JSON.stringify(l));l.answer=valid[0];l.par=moves(l.start,l.answer);
   assert(l.par>=1);levels.push(l);seen.add(l.answer.join(''));
 }
-emit([3,0],[],[[1,3]],[],false);
+if(linked){
+  emit([3,3,0],[],[[1,2],[1,4]],[],false);
+  emit([2,4,0],[],[[5,2]],[[4,4]],false);
+  emit([4,3,0],[],[[3,2]],[[4,1]],false);
+}else{
+  emit([3,0],[],[[1,3]],[],false);
 emit([2,0],[],[],[[3,1]],false);
 emit([4,0],[[3,3]],[[2,3]],[],false);
+}
 const memo={};
 function library(n,flip){
   const key=n+':'+flip;
@@ -64,20 +77,25 @@ function generate(n,flip,counts,par){
     if(n>=3&&(!all.some(i=>i.what==='b')||!all.some(i=>i.what==='g')))continue;
     const keep=all.every((obj,k)=>states.some((_,j)=>!obj.set[j]&&all.every((i,z)=>k===z||i.set[j])));
     if(!keep||states.some((v,j)=>j!==id&&all.every(i=>i.set[j])))continue;
-    let positions=states.filter(s=>R.moves(s,goal)===par&&s[n]===0);
+    let positions=states.filter(s=>moves(s,goal)===par&&s[n]===0&&(!linked||s[0]!==goal[0]));
     if(!positions.length)continue;
     const initial=positions.find(s=>s.slice(0,n).every(x=>x===3))||pick(positions);
     const pts=t=>all.filter(i=>i.what===t).map(i=>i.p);
+    if(known.has(layout(pts('h'),pts('b'),pts('g'))))continue;
     emit(initial,pts('h'),pts('b'),pts('g'),flip);
     return;
   }
   throw Error([levels.length,n,flip,counts,par])
 }
 for(let j=3;j<9;j++)generate(2,false,['hhbg','bbh','hgg'],j<5?1:2);
+if(linked){
+  for(let j=9;j<14;j++)generate(2,false,['hhbg','bbg','hgg'],2);
+}else{
 emit([3,3,0],[[4,3],[5,4.5],[1,3.5]],[],[],false);
 emit([4,4,0],[[5,5],[2.5,1.5],[2.5,4.5]],[],[],false);
 emit([2,1,0],[[3,3],[4.5,1],[3,5]],[],[],false);
 for(let y of [2.5,3.5])emit([3,3,0],[[4,1],[1,5]],[[2,3]],[[5,y]],false);
+}
 for(let i=14;i<144;i++){
  let chapter=i<48?Math.floor(i/12):1+(i%3);
  let n=chapter===1?3:chapter===2?i<28?2:3:4;
@@ -85,5 +103,6 @@ for(let i=14;i<144;i++){
  generate(n,flip,['hbbgg','hhbgg','hhbbg','hhbgbg'],flip&&i%4===3?n+1:n-(i%6===2?1:0));
 }
 assert.equal(new Set(levels.map(l=>JSON.stringify([l.h,l.b,l.g]))).size,levels.length);
-fs.writeFileSync(__dirname+'/levels.js','const riverLevels = [\n'+levels.map(l=>'  '+JSON.stringify(l)).join(',\n')+'\n];\n');
+const dest=linked?'/linked.js':'/levels.js',name=linked?'linkedLevels':'riverLevels';
+fs.writeFileSync(__dirname+dest,'const '+name+' = [\n'+levels.map(l=>'  '+JSON.stringify(l)).join(',\n')+'\n];\n');
 console.log(levels.length,'unique puzzles',seen.size,'distinct solutions');

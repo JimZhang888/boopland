@@ -36,6 +36,10 @@ button { box-shadow: 0 2px 0 #92653d29; }
 #board:focus-visible { outline: 2px solid #937541; }
 #fire-button { font-weight: bold; }
 .feedback { display: grid; place-items: center; min-height: 32px; }
+#graft-button {grid-area:1 / 1;min-height:44px;min-width:44px;padding:4px 9px;font-size:13px}
+#graft-button[aria-pressed=true] {background:#526e4d;color:#fffdf1;border-color:#3e583b}
+.feedback:has(#graft-button:not([hidden])) {grid-template-columns:auto minmax(0,1fr);gap:8px}
+#graft-button:not([hidden]) ~ p {grid-area:1 / 2}
 .hint, .toast { grid-area: 1/1; margin: 0; text-align: center; line-height: 1.4; }
 .toast { color: #96482d; font-weight: bold; font-size: 13px; }
 .toast:not(:empty) + .hint { visibility: hidden; }

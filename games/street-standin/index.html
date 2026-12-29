@@ -11,7 +11,7 @@
 <body>
   <link rel="stylesheet" href="../../assets/game-paper.css?v=e3ce9ccac623">
   <link rel="stylesheet" href="titles.css?v=7ff7061c2d3c">
-  <link rel="stylesheet" href="stage.css?v=19ca6b80917c">
+  <link rel="stylesheet" href="stage.css?v=c171da3fbf65">
   <svg aria-hidden="true" style="position:absolute;width:0;height:0">
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17"/></symbol>
     <symbol id="i-scenes" viewBox="0 0 24 24"><path d="M4 10v10h17V9H4L2 5l17-3 1 4-16 3M7 5l3 2m3-3 3 2M7 12h11M7 16h5"/></symbol>
@@ -76,13 +76,14 @@
     </main>
   </div>
   <dialog id="dialog" class="modal" aria-labelledby="heading">
-    <header><h2 id="heading"></h2><button id="close" data-i18n-label="streetStandin.close"><svg><use href="#i-close"/></svg></button></header>
+    <header><h2 id="heading"></h2><button id="cut" hidden></button><button id="close" data-i18n-label="streetStandin.close"><svg><use href="#i-close"/></svg></button></header>
     <div id="tips">
       <p data-i18n="streetStandin.intro"></p>
       <ol>
         <li data-i18n="streetStandin.routes"></li>
         <li data-i18n="streetStandin.pack"></li>
         <li data-i18n="streetStandin.returns"></li>
+        <li id="cutTip" data-i18n="streetStandin.cutTip"></li>
         <li data-i18n="streetStandin.reels"></li>
       </ol>
       <p id="keys" data-i18n="streetStandin.keys"></p>
@@ -92,9 +93,9 @@
     <p id="saved"></p>
   </dialog>
   <script src="../../i18n.js?v=e0f0a0ef4720"></script>
-  <script src="words.js?v=284895859d9e"></script>
-  <script src="script.js"></script>
+  <script src="words.js?v=9554db3fbea3"></script>
+  <script src="script.js?v=bc0de91b792b"></script>
   <script src="art.js"></script>
-  <script src="game.js?v=1c27f7acad16"></script>
+  <script src="game.js?v=5e893612c7ff"></script>
 </body>
 </html>

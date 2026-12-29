@@ -131,7 +131,8 @@
         const foot=(pitch-floorAngles[t.lane])*F0;
         // Fine dust kicked up by running feet.
         if(scope)for(let i=0;i<6;i++){
-          const a=(time*2+i/6)%1;
+          // Practice may begin before the first pass on the round clock.
+          const phase=time*2+i/6,a=phase-Math.floor(phase);
           dot(c,x-t.dir*rad*(.32+a*1.36),foot-rad*a*(.27+.29*sin(i*4)),rad*(.03+.09*a),'rgba(255,236,172,'+(.5*(1-a))+')');
         }
         if(!scope)c.globalAlpha=R.smooth((.60-abs(t.x)/t.d)/.055);

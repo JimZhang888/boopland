@@ -32,7 +32,8 @@ const StreetShow = (() => {
       const front = !!(plan & choice(i)), pack = !!(plan & choice(i, true));
       const reuse = i > 0 && !!(plan & choice(i - 1, true));
       const busy = !!(front && script.returns && i && (plan & choice(i - 1)));
-      const exposed = front && (++carts > script.carts || busy);
+      const closed = i === script.closed;
+      const exposed = front && (++carts > script.carts || busy || closed);
       const depart = Math.max(at, cue);
       const run = depart + 47 + (pack ? leg.cost : 0);
       at = depart + leg.walk - (front ? leg.cut : 0) + (pack ? leg.cost : 0) - (reuse ? leg.ready : 0);
@@ -43,10 +44,10 @@ const StreetShow = (() => {
         // A missing cart is visible as soon as Bear enters the street.
         // Freeze mid-stride, or on the cue if Bunny gets there first.
         const caught = exposed && run < cue;
-        fail = { i, type: caught ? (busy ? 'busy' : 'caught') : 'late',
+        fail = { i, type: caught ? (closed ? 'roadwork' : busy ? 'busy' : 'caught') : 'late',
           stop: caught ? Math.min((run + at) / 2, cue) : cue };
       }
-      return { ...leg, i, front, pack, reuse, exposed, busy, start, depart, run, at, cue, late };
+      return { ...leg, i, front, pack, reuse, exposed, busy, closed, start, depart, run, at, cue, late };
     });
     return { shots, fail, carts, stop: fail ? fail.stop : cue + 95 };
   }
@@ -95,6 +96,44 @@ const StreetShow = (() => {
     scene('42152', [364, 286, 148, 500], 2, true),
     scene('01240', [347, 369, 385, 228], 2, true),
   ];
+  // The same cast returns on a street repair day. Entries are the closed
+  // leg (zero-based), the new cue gaps, and how many carts are available.
+  // Each revised call sheet has one solution. None accepts the original take.
+  const detours = [
+    [1, [334, 292], 1],
+    [1, [256, 421], 2],
+    [0, [323, 308], 2],
+    [1, [339, 281], 2],
+    [1, [360, 223], 2],
+    [2, [397, 255, 290], 1],
+    [1, [360, 286, 241], 2],
+    [2, [349, 168, 368], 3],
+    [0, [427, 293, 170], 2],
+    [2, [280, 331, 244], 2],
+    [0, [459, 250, 311], 2],
+    [2, [278, 257, 521], 3],
+    [0, [365, 438, 249], 1],
+    [1, [424, 245, 250], 1],
+    [0, [450, 211, 347], 3],
+    [0, [428, 436, 213], 2],
+    [1, [401, 250, 255], 1],
+    [2, [310, 305, 378], 2],
+    [2, [263, 408, 220], 2],
+    [0, [424, 309, 252], 1],
+    [0, [345, 374, 194, 359], 2],
+    [1, [354, 429, 141, 383], 4],
+    [2, [251, 254, 525, 186], 4],
+    [1, [488, 251, 296, 353], 2],
+    [3, [257, 302, 317, 290], 3],
+    [0, [376, 358, 221, 299], 2],
+    [3, [247, 362, 348, 437], 2],
+    [2, [500, 334, 303, 343], 1],
+    [0, [423, 264, 428, 206], 2],
+    [3, [320, 305, 522, 381], 2],
+  ].map(([closed,slots,carts],i)=>{
+    const original=scripts[i];
+    return {...original,closed,carts,legs:original.legs.map((leg,j)=>({...leg,slot:slots[j]}))};
+  });
   function hint(script, plan) {
     let diff = 0, best = Infinity;
     for (const sol of solutions(script)) {
@@ -105,5 +144,5 @@ const StreetShow = (() => {
     const bit = diff & -diff, index = Math.log2(bit);
     return { i: index >> 1, hat: !!(index & 1), on: !(bit & plan) };
   }
-  return { scripts, jobs, take, hint, solutions, choice };
+  return { scripts, detours, jobs, take, hint, solutions, choice };
 })();

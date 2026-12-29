@@ -68,6 +68,7 @@ const Kitchen = (() => {
    if(s.status==='ready')return s.practice?'free':near?(near.side?'cross':'steer'):'start';
    if(s.lock)return 'snag';
    if(!s.held)return 'again';
+   if(s.speed<0)return 'returning';
    if(s.hit>=0&&s.tension<.84)return 'steer';
    if(s.tension>.84)return s.practice?'safe':'slow';
    
@@ -133,7 +134,7 @@ const Kitchen = (() => {
    element('h2',T(name)).id='heading';
    if(name==='help'){
      const tips=element('div','','tips');
-     ['↑','↔','∞','★'].forEach((icon,i)=>{
+     ['↑','↔','∞','★','↓'].forEach((icon,i)=>{
        const p=element('p','','',tips);element('b',icon,'',p).setAttribute('aria-hidden','true');
        element('span',T('tip'+(i+1)),'',p);
      });

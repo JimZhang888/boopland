@@ -72,12 +72,15 @@
     if(!frameId&&!document.hidden) frameId=requestAnimationFrame(frame);
   }
   function setTip(side=0,high=0) { showOutcome=false;tip=E.limitTip(side,high);showTip();invalidate(); }
-  const currentMode=()=>state.mode==='versus'?'versus':PaperTrial.active?'daily':'solo';
+  let opponent=null,humanAim=null;
+  const computerTurn=()=>state.computer&&state.player===1&&['aim','placing'].includes(state.phase);
+  const currentMode=()=>state.computer?'computer':state.mode==='versus'?'versus':PaperTrial.active?'daily':'solo';
   function setupShot() {
     const opening=E.isBreak(state);
     angle=opening?1.3*Math.PI/180:0;
     power=opening ? .9 : .5;
     $('mode').value=currentMode();
+    opponent=humanAim=null;
     selection=null;message='';showOutcome=false;fast=false;run=longest=0;guide=null;stroke=null;
   }
 
@@ -162,14 +165,21 @@
     const total=$('pots').nextElementSibling;
     if(total.textContent!==(drill?'/6':'/15'))total.textContent=drill?'/6':'/15';
     const versus=state.mode==='versus';
-    setText('mode-caption',versus?t('versusCaption',{player:state.player+1,group:groupName()}):drill?PaperTrial.t('pool'):t('soloCaption'));
+    const caption=state.computer?t(state.player?'robot':'you')+' · '+groupName():null;
+    setText('mode-caption',caption||(versus?t('versusCaption',{player:state.player+1,group:groupName()}):drill?PaperTrial.t('pool'):t('soloCaption')));
     document.querySelector('.best-stat').hidden=versus;
     let reason=state.reason==='aim'?'aimState':state.reason;
     if(enabled) reason=aimMessage(reason);
     if(state.phase==='moving'&&state.shot.pots.length) reason='potted';
     if(state.phase==='over') reason=versus?'win':'cleared';
+    if(state.computer) {
+      if(computerTurn())reason=opponent?.plan?'robotShot':'robotTurn';
+      else if(state.phase==='over')reason=state.winner?'robotWins':'youWin';
+      else if(state.phase==='placing')reason='placing';
+      else if(reason==='turn'||reason==='again')reason='pick';
+    }
     if(paused) reason='paused';
-    const values={count:state.shot?.pots.length??state.lastPots.length,player:(state.winner??state.player)+1,group:groupName(),n:selection?.ball.n??guide?.path.hit?.n};
+    const values={count:state.shot?.pots.length??state.lastPots.length,player:(state.winner??state.player)+1,group:groupName(),n:opponent?.plan?.target??selection?.ball.n??guide?.path.hit?.n};
     setStatus(t(reason,values));
     $('status').parentNode.classList.toggle('warn',['weak','illegal','scratchRisk','blocked','noLane','scratch','wrongHit','noRail','noHit'].includes(reason));
     $('run').hidden=versus||run<2;
@@ -177,11 +187,11 @@
     renderAim();
     for(const id of ['tip-open','power','aim-left','aim-right']) $(id).disabled=!enabled;
     const moving=state.phase==='moving';
-    $('strike').disabled=paused||$('dialog').open||state.phase==='over'||fast||!!stroke;
+    $('strike').disabled=!!computerTurn()||paused||$('dialog').open||state.phase==='over'||fast||!!stroke;
     $('strike').classList.toggle('rolling',moving);
     $('strike').classList.toggle('placing',state.phase==='placing');
     $('strike-label').removeAttribute('data-i18n');
-    setText('strike-label',t(state.phase==='placing'?'place':moving?'fast':E.isBreak(state)?'breakShot':'strike'));
+    setText('strike-label',t(computerTurn()?'robot':state.phase==='placing'?'place':moving?'fast':E.isBreak(state)?'breakShot':'strike'));
     $('pause').disabled=state.phase==='over';$('pause').textContent=paused?'▶':'Ⅱ';
     $('pause').setAttribute('aria-label',t(paused?'resume':'pause'));$('pause').title=t(paused?'resume':'pause');
     $('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',t(sound?'soundOn':'soundOff'));$('sound').title=t(sound?'soundOn':'soundOff');
@@ -195,7 +205,7 @@
     const overlay=paused||state.phase==='over';$('overlay').hidden=!overlay;
     if(overlay) {
       setText('result-kicker',t(paused?'name':saveFailed?'storageUnavailable':newRecord?'newRecord':'session'));
-      setText('result-title',t(paused?'paused':state.mode==='solo'?'cleared':'win',{player:state.winner+1}));
+      setText('result-title',t(paused?'paused':state.computer?(state.winner?'robotWins':'youWin'):state.mode==='solo'?'cleared':'win',{player:state.winner+1}));
       setText('result-description',t(paused?'pauseDesc':state.mode==='solo'?'clearedDesc':state.reason==='eightWin'?'winDesc':'lossDesc',{shots:state.shots,fouls:state.fouls}));
       $('result-run').hidden=paused||versus;
       setText('result-run',t('longest',{count:longest}));
@@ -204,16 +214,17 @@
   }
   function start(mode=currentMode()) {
     cancelDrag();stopRepeat();
-    if(mode!=='versus'&&(mode==='daily')!==PaperTrial.active) {
+    if(mode!=='versus'&&mode!=='computer'&&(mode==='daily')!==PaperTrial.active) {
       // The shared trial link preserves query parameters and keeps records separate.
       document.querySelector('.trial-card a').click();
       return;
     }
-    setTip();state=rack(mode==='versus'?mode:'solo');setupShot();
+    setTip();state=rack(mode==='daily'?'solo':mode);setupShot();
     paused=false;placement=null;effects=[];accumulator=0;lastTime=0;
     handledResult=false;newRecord=false;saveFailed=false;sync();
   }
-  function strike(pulled=false) {
+  function strike(pulled=false,automatic=false) {
+    if(computerTurn()&&!automatic)return;
     if(paused||$('dialog').open||drag||stroke) return;
     if(state.phase==='moving') {fast=true;sync();return;}
     wakeAudio();stopRepeat();
@@ -242,7 +253,7 @@
     drag=null;placement=null;invalidate();
     if(canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
   }
-  function canInput(){return !paused&&!$('dialog').open&&['aim','placing'].includes(state.phase);}
+  function canInput(){return !computerTurn()&&!paused&&!$('dialog').open&&['aim','placing'].includes(state.phase);}
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const hitRadius=touch=>Math.max(E.R+2,(touch?17:9)/scene.scale);
   function nearestBall(p,touch) {
@@ -434,6 +445,29 @@
   new ResizeObserver(()=>{
     cancelDrag();stopRepeat();scene.resize();sync();draw();
   }).observe($('stage'));
+  // All work belongs to the current frame loop. Pausing freezes both planning
+  // and the visible aiming stroke, and reracking discards any pending plan.
+  function playOpponent(dt) {
+    if(!opponent){
+      opponent={search:E.opponent(state),age:0,plan:null};
+      humanAim??={angle,power};
+    }
+    if(!opponent.plan) {
+      const step=opponent.search.next();
+      if(!step.done)return;
+      const plan=opponent.plan=step.value;
+      if(!plan)return;
+      if(plan.spot)E.placeCue(state,plan.spot.x,plan.spot.y);
+      angle=plan.angle;
+      power=plan.power;
+      setTip(plan.tip?.side,plan.tip?.high);
+      guide=E.shotGuide(state,angle,power,tip);
+      sync();
+    } else if((opponent.age+=dt)>=.82) {
+      opponent=null;
+      strike(false,true);
+    }
+  }
   function frame(now) {
     frameId=0;
     const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
@@ -444,7 +478,10 @@
       } else if(state.phase==='moving') {
         accumulator+=dt*GamePace.rate*(fast?4:1);
         while(accumulator>=E.STEP&&state.phase==='moving'){E.tick(state);accumulator-=E.STEP;}
-      } else accumulator=0;
+      } else {
+        accumulator=0;
+        if(computerTurn())playOpponent(dt);
+      }
       if(effects.length){
         for(const e of effects)e.age+=dt;
         effects=effects.filter(e=>e.age<e.duration);
@@ -454,6 +491,10 @@
       for(const event of state.events){
         if(event.type==='settled') {
           fast=false;setTip();showOutcome=true;
+          if(humanAim&&state.player===0) {
+            ({angle,power}=humanAim);
+            humanAim=null;
+          }
           if(state.shots===1&&!(PaperTrial.active&&state.mode==='solo')) power=.5;
           run=state.lastPots.length&&!event.scratch?run+1:0;
           longest=Math.max(longest,run);
@@ -470,7 +511,7 @@
       state.events.length=0;
     }
     draw();
-    if(!paused&&!$('dialog').open&&(state.phase==='moving'||effects.length)) invalidate();
+    if(!paused&&!$('dialog').open&&(state.phase==='moving'||computerTurn()||effects.length)) invalidate();
   }
   setupShot();showTip();sync();
 })();

@@ -67,7 +67,7 @@
       const data = JSON.parse(raw), s = E.restore(data.game);
       if (![1,2].includes(data.version) || !s || s.width !== E.WIDTH || s.height !== E.HEIGHT) throw Error();
       if (key === SAVE_KEY) {
-        if (!Array.isArray(data.records) || data.records.length !== (data.version===1?12:COUNT) || !data.records.every(validRecord)) throw Error();
+        if (s.dailyMap || !Array.isArray(data.records) || data.records.length !== (data.version===1?12:COUNT) || !data.records.every(validRecord)) throw Error();
         for (let i=0;i<s.level-1;i++) if (!data.records[i]) throw Error();
         data.records = data.records.concat(Array(COUNT-data.records.length).fill(null));
       } else {
@@ -318,7 +318,8 @@
     attribute($('draw'), 'aria-pressed',String(game.armed));
     disable($('draw'), !started || paused || drawing);
     writeLabel('hint', t(drawing?'hintDrawing':game.armed?'hintArmed':game.chain?'spend':'touch'));
-    if (game.legacy) writeLabel('page-tip', t('tip'+Math.ceil(game.level/3)));
+    if (game.dailyMap && !game.cuts) writeLabel('page-tip', t('bridge'));
+    else if (game.legacy) writeLabel('page-tip', t('tip'+Math.ceil(game.level/3)));
     else writeLabel('page-tip', t(game.level===1 && !game.cuts?'lesson':game.level===1?'rule6':game.level<4?'tape':game.level<7?'bridge':game.level<13?'wet':game.level<19?'wax':'both'));
     writeLabel('save-notice', !replay && mode==='daily' && date!==today() ? I.t('common.sessionOnly') : t(replay?'replay':mode==='practice'?'practice':saveMessage));
     writeLabel('board-page', replay?'▷ '+pad(game.level):mode==='daily'?'☀ '+pad(game.level):pad(game.level)+' / '+COUNT);

@@ -46,6 +46,31 @@ Folio({
   const limit = (i) => Math.min(l.f[i % n], l.s[Math.floor(i / n)]);
   const sameLine = (i) =>
     selected >= 0 && (selected % n === i % n || Math.floor(selected / n) === Math.floor(i / n));
+  let section = -1, draft;
+  const visible = (i, focus = draft?.source ?? section) =>
+    focus < 0 || focus === i % n || focus === n + Math.floor(i / n);
+  const gridIndex = (p) => h.findIndex((_, i) => xy(i).every((a, k) => Math.abs(a - p[k]) < width * 0.5));
+  function outline([x, y]) {
+    if (zoom || y < 48 || y > 317) return -1;
+    const base = x >= 300 ? 310 : 20;
+    if (x < base || x >= base + 268) return -1;
+    return Math.floor((x - base) * n / 268) + (base === 310 ? n : 0);
+  }
+  function inspect(source) {
+    section = source === section ? -1 : source;
+    notice = section < 0 ? '' : 'cross';
+    tip = -1;
+    zoom = false;
+  }
+  function aim(p) {
+    const dest = outline(p), src = draft.source;
+    const crossed = dest >= 0 && (src < n) !== (dest < n);
+    const cell = crossed ? Math.min(src, dest) + (Math.max(src, dest) - n) * n : gridIndex(p);
+    draft.p = p;
+    draft.dest = dest;
+    draft.cell = cell;
+    draft.plan = cell >= 0 ? R.plan(l, h, src, cell) : null;
+  }
   function hitFace(p) {
     // Evaluate in reverse paint order so an occluded square cannot steal a tap.
     for (let j = faces.length - 1; j >= 0; j--) {
@@ -87,7 +112,10 @@ Folio({
       let x = base + i * u + 4,
         a = actual[i],
         target = selected >= 0 && (k ? Math.floor(selected / n) : selected % n) === i;
-      if (target) box(x, 57, u - 6, 206, k ? '#ffe8c6' : '#dfedf2', null, 9);
+      const id = i + k * n;
+      if (id === (draft?.source ?? section) || id === draft?.dest)
+        box(x - 1, 53, u - 5, 262, k ? '#ffe8c6' : '#dfedf2', col, 9, 3);
+      else if (target) box(x, 57, u - 6, 206, k ? '#ffe8c6' : '#dfedf2', null, 9);
       for (let j = 0; j < a; j++)
         box(x + 4, 229 - (j + 1) * 42, u - 16, 40, j >= v ? '#d88466' : k ? '#f4c48a' : '#a4c7d8', col, 4);
       box(x, 229 - v * 42, u - 7, v * 42, null, col, 5, 3, [7, 6]);
@@ -118,6 +146,10 @@ Folio({
           [x + 1, y + 1],
           [x, y + 1],
         ].map((a) => proj(...a, z));
+      if (!visible(i)) {
+        poly(square(0), null, '#ad9a7b77', 1.3, [5, 3]);
+        continue;
+      }
       faces.push([i, square(0)]);
       poly(
         square(0),
@@ -244,12 +276,42 @@ Folio({
             3,
           );
       } else text(v || '·', x, y, 36, v > Math.min(l.f[i % n], l.s[Math.floor(i / n)]) ? rust : ink);
+      if (!visible(i)) box(x - b, y - b, 2 * b, 2 * b, '#fff9e9aa', null, 11);
+      else if (draft || section >= 0) box(x - b, y - b, 2 * b, 2 * b, null,
+        (draft?.source ?? section) < n ? blue : orange, 11, 3);
+      if (i === draft?.cell) {
+        const bad = draft.plan.error;
+        box(x - b, y - b, 2 * b, 2 * b, bad ? '#ffe4da' : '#deeadb', bad ? rust : green, 11, 3);
+        text(bad ? '×' : '+' + draft.plan.cost, x, y, 32, bad ? rust : green);
+      }
       if (tip === i) circle(x, y, b - 3, null, '#d68d18', 5);
     });
     F.mark(xy(cursor), width * 0.86);
     c.restore();
+    if (draft && draft.p) {
+      const color = draft.plan?.error ? rust : green;
+      stroke([draft.from, draft.p], color, 4, [8, 6]);
+      circle(...draft.from, 6, color);
+      circle(...draft.p, 14, paper, color, 4);
+    }
+  }
+  function build(plan) {
+    if (plan.error) { notice = plan.error; return; }
+    const { cell, height, cost } = plan;
+    selected = cursor = cell;
+    tip = section = -1;
+    notice = '';
+    if (cost) commit(cell, height, xy(cell));
   }
   function up(p) {
+    if (draft) {
+      aim(p);
+      const { source, dest, plan } = draft;
+      draft = null;
+      if (dest === source) inspect(source);
+      else if (plan) build(plan);
+      return;
+    }
     const start = grip;
     grip = null;
     if (start?.dragged) {
@@ -264,13 +326,14 @@ Folio({
     if (ended()) return;
     let i = start
       ? hitFace(p)
-      : h.findIndex((_, j) => xy(j).every((a, k) => Math.abs(a - p[k]) < width * 0.5));
+      : gridIndex(p);
     if (i < 0 || (start && start.i !== i)) return;
     if (l.block.includes(i)) {
       notice = 'blocked';
       return;
     }
     selected = cursor = i;
+    if (!visible(i)) section = -1;
     tip = -1;
     notice = '';
     if (sign > 0 && measure().total === l.limit) {
@@ -278,16 +341,20 @@ Folio({
       return;
     }
     if (h[i] + sign < 0 || h[i] + sign > 4) return;
+    commit(i, h[i] + sign, start ? p : xy(i));
+  }
+  function commit(i, height, q) {
     history.push([i, h[i]]);
-    h[i] += sign;
-    let q = start ? p : xy(i);
+    h[i] = height;
     burst(...(zoom ? [q[0] * 1.48 - 292, q[1] * 1.42 - 282] : q));
     if (measure().match) {
+      section = -1;
       zoom = false;
       finish(true, measure().total);
     }
   }
   function hint() {
+    section = -1;
     let { answer } = R.solve(l, h);
     tip = h.findIndex((v, i) => v > answer[i]);
     sign = tip >= 0 ? -1 : 1;
@@ -330,6 +397,7 @@ Folio({
           let [i, v] = history.pop();
           h[i] = v;
           review();
+          section = -1;
           tip = -1;
           selected = cursor = i;
           notice = '';
@@ -343,13 +411,21 @@ Folio({
   return {
     keys: [
       ['← ↑ ↓ →', 'chooseKey'], ['Enter', 'confirmKey'],
+      ['F', 'front'], ['S', 'side'], ['B', 'buildStack'],
       ['+ / −', 'add', 'minus'], ['R', 'turn'], ['M', 'zoomKey'],
     ],
     key(code, { confirm }) {
       if (code === 'KeyR') rotate(1);
       else if (code === 'KeyM') zoom = !zoom;
-      else if (code === 'Escape') zoom = false;
+      else if (code === 'Escape') { zoom = false; section = -1; notice = ''; }
       else if (ended()) return;
+      else if (code === 'KeyF') inspect(cursor % n);
+      else if (code === 'KeyS') inspect(n + Math.floor(cursor / n));
+      else if (code === 'KeyB') {
+        const x = cursor % n, y = Math.floor(cursor / n);
+        const src = section >= 0 ? section : l.f[x] <= l.s[y] ? x : n + y;
+        build(R.plan(l, h, src, cursor));
+      }
       else if (F.direction(code)) cursor = F.choose(code, cursor, n, n);
       else if (['NumpadAdd', 'Equal', 'NumpadSubtract', 'Minus'].includes(code)) {
         sign = code === 'Equal' || code === 'NumpadAdd' ? 1 : -1;
@@ -365,11 +441,19 @@ Folio({
     save: () => ({ heights: h, history, turn, sign, selected }),
     draw: paint,
     down(p) {
+      const source = outline(p);
+      if (source >= 0 && !ended()) {
+        draft = { source, from: p };
+        notice = '';
+        say('cross');
+        return;
+      }
       if (!zoom && p[0] < 284 && p[1] > 330 && !(p[0] < 104 && p[1] < 412)) {
         grip = { x: p[0], i: hitFace(p), base: angle, dragged: false };
       }
     },
     drag(p) {
+      if (draft) aim(p);
       if (grip && (grip.dragged || Math.abs(p[0] - grip.x) > 15)) {
         phase = 1;
         grip.dragged = true;
@@ -377,6 +461,7 @@ Folio({
       }
     },
     cancel() {
+      draft = null;
       if (grip) {
         grip = null;
         rotate(0);

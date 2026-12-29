@@ -17,6 +17,7 @@
   let state = progress.game || E.createGame(), angle = 0, flight = null, particles = [];
   let dialogType = null, helpReturn = 'home', lastTime = 0, frameId = 0, toastTimer = 0, pointerId = null;
   const aimHolds = new Map();
+  let grafting = false;
   let toastKey = null, toastValues = {}, scale = 1, pixelRatio = 1;
   const { outlines } = OrchardArt;
   function save() {
@@ -39,14 +40,18 @@
     $('descent-stat').classList.toggle('urgent', cfg.descent - state.turnShots <= 2);
     canvas.setAttribute('aria-label', t('canvasLabel') + ' ' + t('boardSummary', { count: left, fruit: t('fruit' + state.current), next: t('fruit' + state.next), turns: cfg.descent - state.turnShots }));
     document.title = t('title');
-    $('hint').textContent = t(storageIssue === 'storageOff' ? 'storageOff' : 'aimHint');
+    $('hint').textContent = t(storageIssue === 'storageOff' ? 'storageOff' : state.graft ? grafting ? 'graftAim' : 'graftReady' : 'aimHint');
     const blocked = state.status !== 'playing' || !!dialogType || !!flight;
     ['left-button', 'right-button', 'swap-button', 'fire-button'].forEach(id => { $(id).disabled = blocked; });
+    $('graft-button').hidden = !state.graft;
+    $('graft-button').disabled = blocked;
+    $('graft-button').title = t('graftRule');
+    $('graft-button').setAttribute('aria-pressed',String(grafting));
     $('pause-button').disabled = !!dialogType || !['playing', 'paused'].includes(state.status);
     requestFrame();
   }
   function start(game) {
-    state = game; hasGame = true; flight = null; particles = []; angle = 0;
+    grafting = false; state = game; hasGame = true; flight = null; particles = []; angle = 0;
     closeDialog(); save(); update(); say('readyToast');
   }
   function resume() {
@@ -117,7 +122,7 @@
       action(t('backMenu'), () => showDialog('home'));
     } else if (type === 'help') {
       title = t('helpTitle'); const list = node('ol', null, 'help-list');
-      ['ruleAim', 'ruleMatch', 'ruleDrop', 'ruleDescent', 'ruleKeys', 'ruleUndo', 'ruleSave'].forEach(k => list.append(node('li', t(k))));
+      ['ruleAim', 'ruleMatch', 'ruleDrop', 'graftRule', 'ruleDescent', 'ruleKeys', 'ruleUndo', 'ruleSave'].forEach(k => list.append(node('li', t(k))));
       body.append(list);
       const legend = node('div', null, 'fruit-key');
       for (let i = 0; i < 6; i++) {
@@ -144,21 +149,21 @@
     if (!keepFocus) { body.scrollTop = 0; $('dialog').focus({ preventScroll: true }); }
   }
   function doUndo() {
-    state = E.undo(E.pause(state, false)); flight = null; particles = []; closeDialog(); update(); save();
+    grafting = false; state = E.undo(E.pause(state, false)); flight = null; particles = []; closeDialog(); update(); save();
   }
   function fire() {
     if (dialogType || flight || state.status !== 'playing') return;
     const trace = E.traceShot(state, angle);
     if (!trace?.cell) { say('noShot'); return; }
     const distances = trace.points.slice(1).map((p, i) => Math.hypot(p.x - trace.points[i].x, p.y - trace.points[i].y));
-    flight = { angle, trace, distances, length: distances.reduce((a, b) => a + b, 0), distance: 0, color: state.current };
+    flight = { angle, trace, grafting, distances, length: distances.reduce((a, b) => a + b, 0), distance: 0, color: state.current };
     aimHolds.clear(); update();
   }
   function resolveFlight() {
-    const result = E.shoot(state, flight.angle); flight = null;
+    const result = E.shoot(state, flight.angle, flight.grafting); flight = null;
     if (!result.accepted) { update(); return; }
     const phase = state.phase;
-    state = result.state;
+    state = result.state; grafting = false;
     if (!reducedMotion.matches) {
       particles = [...result.matched.map(p => ({ ...p, fall: false })), ...result.dropped.map(p => ({ ...p, fall: true }))]
         .map((p, i) => ({ ...E.center(p.r, p.c, phase), color: p.color, fall: p.fall, age: 0, vx: ((i % 5) - 2) * 21 }));
@@ -169,6 +174,13 @@
     save(); update();
     if (state.status === 'won' || state.status === 'lost') showDialog('result');
   }
+  function toggleGraft() {
+    if (!state.graft || dialogType || flight || state.status!=='playing') return;
+    grafting = !grafting;
+    clearTimeout(toastTimer); toastKey=null; $('toast').textContent='';
+    update(); canvas.focus({preventScroll:true});
+  }
+  $('graft-button').addEventListener('click',toggleGraft);
   function swap() {
     if (dialogType || flight || state.status !== 'playing') return;
     state = E.swap(state); save(); update();
@@ -219,14 +231,22 @@
     const label = Math.min(19, Math.max(13, Math.ceil(10 / scale)));
     ctx.font = label + 'px "Segoe UI",sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = '#995336'; ctx.fillText(t('danger'), 347, dangerY + label + 4, 126);
     const trace = !flight && !dialogType && state.status === 'playing' ? E.traceShot(state, angle) : null;
+    const exchange = grafting && trace?.cell && trace.target && state.current!==trace.target.color ? trace.target : null;
     if (trace?.cell) {
       ctx.strokeStyle = outlines[state.current]; ctx.lineWidth = 1.8; ctx.setLineDash([3, 7]); ctx.lineCap = 'round';
       ctx.beginPath(); trace.points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke(); ctx.setLineDash([]);
-      const ghost = E.center(trace.cell.r, trace.cell.c, state.phase); fruit(ghost.x, ghost.y, state.current, E.R, .42);
+      const ghost = E.center(trace.cell.r, trace.cell.c, state.phase); fruit(ghost.x, ghost.y, exchange ? exchange.color : state.current, E.R, .55);
       ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.arc(ghost.x, ghost.y, E.R - 1, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     }
     for (const p of E.cells(state.grid, state.phase)) { const q = E.center(p.r, p.c, state.phase); fruit(q.x, q.y, p.color); }
+    if (exchange) {
+      const q = E.center(exchange.r,exchange.c,state.phase);
+      ctx.strokeStyle = '#954525'; ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(q.x,q.y,E.R-1,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle = '#fff9e6';ctx.beginPath();ctx.arc(q.x,q.y,E.R-3,0,Math.PI*2);ctx.fill();
+      fruit(q.x,q.y,state.current,E.R-3);
+    }
     for (const p of particles) fruit(p.x + p.vx * p.age, p.y + (p.fall ? 180 * p.age * p.age : -40 * p.age), p.color, p.fall ? E.R : E.R * (1 - p.age * .8), Math.max(0, 1 - p.age * 1.7));
     OrchardArt.basket(ctx);
     ctx.save(); ctx.translate(E.SHOOTER.x, E.SHOOTER.y); ctx.rotate(angle); ctx.strokeStyle = '#667d53'; ctx.lineWidth = 2;
@@ -291,6 +311,7 @@
     }
     if (['ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); if (!flight) { aimHolds.set(e.key, e.key === 'ArrowLeft' ? -1 : 1); requestFrame(); } }
     else if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); fire(); }
+    else if (e.key.toLowerCase() === 'g' && !e.repeat) { e.preventDefault(); toggleGraft(); }
     else if (e.key.toLowerCase() === 'x' && !e.repeat) { e.preventDefault(); swap(); }
     else if (['p', 'P', 'Escape'].includes(e.key) && !e.repeat) { e.preventDefault(); openPause(); }
   });

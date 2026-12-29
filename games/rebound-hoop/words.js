@@ -1,6 +1,10 @@
 'use strict';
 BooplandI18n.register('hoop', {
   "zh-CN": {
+    "queue": "预摆",
+    "cancel": "取消",
+    "place": "拖动蓝框预摆下一跳",
+    "prep": "单人预摆（Enter）锁住当前筐。拖动蓝框，接球后自动换位。",
     "title": "篮筐接力",
     "how": "怎么玩",
     "pause": "暂停",
@@ -48,6 +52,10 @@ BooplandI18n.register('hoop', {
     "rescue": "普通关每局可救球一次，退回最近仍能通关的一跳。"
   },
   "en": {
+    "queue": "Set next",
+    "cancel": "Cancel",
+    "place": "Drag the blue rim for the next catch",
+    "prep": "Solo · Set next (Enter) locks this catch. Drag the blue rim to move there after impact.",
     "title": "Hoop Relay",
     "how": "How to play",
     "pause": "Pause",
@@ -95,6 +103,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Once per level attempt, recover to the last catch from which you can still win."
   },
   "ja": {
+    "queue": "先置き",
+    "cancel": "取消",
+    "place": "次の位置へ青枠をドラッグ",
+    "prep": "1人用の先置き（Enter）で今のカゴを固定。青枠を動かすと接球後に移動。",
     "title": "バスケリレー",
     "how": "遊び方",
     "pause": "一時停止",
@@ -142,6 +154,10 @@ BooplandI18n.register('hoop', {
     "rescue": "通常の面では一度だけ、まだクリアできる直前のジャンプに戻れます。"
   },
   "ko": {
+    "queue": "선배치",
+    "cancel": "취소",
+    "place": "파란 틀로 다음 위치 잡기",
+    "prep": "혼자 할 때 선배치(Enter)로 지금 고리를 고정하세요. 공을 받으면 파란 틀로 이동해요.",
     "title": "바구니 릴레이",
     "how": "게임 방법",
     "pause": "일시 정지",
@@ -189,6 +205,10 @@ BooplandI18n.register('hoop', {
     "rescue": "일반 레벨에서는 한 판에 한 번, 아직 성공할 수 있는 가장 가까운 지점으로 돌아가요."
   },
   "fr": {
+    "queue": "Préplacer",
+    "cancel": "Annuler",
+    "place": "Place le cadre bleu pour le prochain rebond",
+    "prep": "En solo, Préplacer (Entrée) fixe le panier. Fais glisser le cadre bleu où aller après le rebond.",
     "title": "Relais au panier",
     "how": "Comment jouer",
     "pause": "Pause",
@@ -236,6 +256,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Une fois par partie normale, reviens au dernier rebond qui permet encore de gagner."
   },
   "de": {
+    "queue": "Vorsetzen",
+    "cancel": "Abbruch",
+    "place": "Blauen Ring fürs nächste Mal ziehen",
+    "prep": "Solo · Vorsetzen (Enter) fixiert den Korb. Zieh den blauen Ring auf die Position nach dem Aufprall.",
     "title": "Korb-Staffel",
     "how": "Spielregeln",
     "pause": "Pause",
@@ -283,6 +307,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Je normaler Runde kannst du einmal zum letzten noch lösbaren Sprung zurück."
   },
   "es": {
+    "queue": "Preparar",
+    "cancel": "Cancelar",
+    "place": "Arrastra el aro azul para el próximo bote",
+    "prep": "En solitario, Preparar (Intro) fija el aro. Mueve el marco azul adonde irá tras el bote.",
     "title": "Relevo de aros",
     "how": "Cómo jugar",
     "pause": "Pausa",
@@ -330,6 +358,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Una vez por partida normal, vuelve al último salto desde el que aún puedas ganar."
   },
   "pt-BR": {
+    "queue": "Preparar",
+    "cancel": "Cancelar",
+    "place": "Arraste o aro azul para o próximo salto",
+    "prep": "Solo · Preparar (Enter) trava o aro. Arraste o quadro azul para onde ele vai após o salto.",
     "title": "Revezamento de cestas",
     "how": "Como jogar",
     "pause": "Pausa",
@@ -377,6 +409,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Uma vez por partida normal, volte ao último salto em que ainda dá para vencer."
   },
   "vi": {
+    "queue": "Đặt trước",
+    "cancel": "Hủy",
+    "place": "Kéo vòng xanh cho lần bắt tới",
+    "prep": "Chơi đơn · Đặt trước (Enter) khóa vòng. Kéo khung xanh đến vị trí sau khi bắt bóng.",
     "title": "Tiếp sức rổ bóng",
     "how": "Cách chơi",
     "pause": "Tạm dừng",
@@ -424,6 +460,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Mỗi ván thường được cứu bóng một lần. Bạn sẽ quay về lần nảy gần nhất vẫn còn cơ hội qua màn."
   },
   "tr": {
+    "queue": "Ön ayar",
+    "cancel": "İptal",
+    "place": "Sonraki için mavi çemberi sürükle",
+    "prep": "Tekli · Ön ayar (Enter) çemberi sabitler. Mavi çerçeveyi top sektiğinde gidilecek yere çek.",
     "title": "Pota yarışı",
     "how": "Nasıl oynanır",
     "pause": "Duraklat",
@@ -471,6 +511,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Normal bölümlerde her denemede bir kez topu kurtarıp kazanmanın hâlâ mümkün olduğu son sekmeye dönebilirsin."
   },
   "id": {
+    "queue": "Siapkan",
+    "cancel": "Batal",
+    "place": "Geser ring biru untuk tangkapan berikutnya",
+    "prep": "Solo · Siapkan (Enter) mengunci ring. Geser bingkai biru ke posisi setelah pantulan.",
     "title": "Estafet Ring Basket",
     "how": "Cara bermain",
     "pause": "Jeda",
@@ -518,6 +562,10 @@ BooplandI18n.register('hoop', {
     "rescue": "Di level biasa, sekali tiap percobaan kamu bisa menyelamatkan bola dan kembali ke pantulan terakhir yang masih memungkinkan kemenangan."
   },
   "zh-TW": {
+    "queue": "預擺",
+    "cancel": "取消",
+    "place": "拖動藍框預擺下一跳",
+    "prep": "單人預擺（Enter）鎖住當前籃框。拖動藍框，接球後自動換位。",
     "title": "籃筐接力",
     "how": "怎麼玩",
     "pause": "暫停",
@@ -565,6 +613,10 @@ BooplandI18n.register('hoop', {
     "rescue": "普通關每局可救球一次，退回最近仍能通關的一跳。"
   },
   "ru": {
+    "queue": "Заранее",
+    "cancel": "Отмена",
+    "place": "Двигай синее кольцо для следующего отскока",
+    "prep": "Один игрок · «Заранее» (Enter) фиксирует кольцо. Сдвинь синюю рамку на место после отскока.",
     "title": "Эстафета корзин",
     "how": "Как играть",
     "pause": "Пауза",
@@ -612,6 +664,10 @@ BooplandI18n.register('hoop', {
     "rescue": "На обычном уровне один раз за попытку можно спасти мяч и вернуться к последнему отскоку, с которого ещё можно пройти уровень."
   },
   "it": {
+    "queue": "Prepara",
+    "cancel": "Annulla",
+    "place": "Trascina il cerchio blu per il prossimo salto",
+    "prep": "In singolo, Prepara (Invio) fissa il cesto. Sposta il bordo blu dove andrà dopo il rimbalzo.",
     "title": "Staffetta a canestro",
     "how": "Come si gioca",
     "pause": "Pausa",

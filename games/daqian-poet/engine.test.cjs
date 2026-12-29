@@ -91,6 +91,20 @@ test('exact slips, all routes, theme labels and exercises are solvable',()=>{
    if(c.mode==='check'){S.play(c,a,c.pos);S.play(c,a,c.original[c.pos]);}
    if(c.mode==='theme'){assert.deepEqual(c.options.filter(id=>E.byPoem[id].tags.includes(c.tag)),[c.id]);S.play(c,a,c.id);}
    if(c.mode==='order'){assert.notEqual(c.options.join(''),'0123');for(let i=0;i<4;i++)S.play(c,a,i);S.play(c,a,'submit');}
+   if(c.mode==='couplets'){
+    assert.equal(c.options.length,c.pairs.length);
+    assert.ok(c.options.every((v,i)=>v!==i));
+    const order=c.options.slice();
+    for(const [i,pair] of c.pairs.entries()){
+     const verse=S.lines(E.byPoem[pair.id]);
+     assert.equal(verse[verse.indexOf(pair.open)+1],pair.close);
+     if(order[i]===i)continue;
+     const j=order.indexOf(i);
+     S.play(c,a,i);S.play(c,a,j);
+     [order[i],order[j]]=[order[j],order[i]];
+    }
+    S.play(c,a,'submit');
+   }
    assert.ok(S.next(s));cards++;
   }
   assert.equal(s.index,6);assert.deepEqual(s.missed,[]);assert.ok(S.restore(s));

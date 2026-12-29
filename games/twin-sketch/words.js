@@ -53,5 +53,15 @@ for(const [lang,[words,names]] of Object.entries(lines)){
  messages[lang]=Object.fromEntries(keys.map((key,i)=>[key,list[i]]));
  names.split('|').forEach((name,i)=>messages[lang]['s'+i]=name);
 }
+const extras={
+ 'zh-CN':'山坡风车|修钟铺|花灯夜渡|化石小队',en:'Hillside mill|Clock repair|Lantern ferry|Fossil hunt',
+ ja:'丘の風車|時計修理店|灯籠の渡し船|化石探し',ko:'언덕 풍차|시계 수리점|등불 나룻배|화석 탐사',
+ fr:'Moulin des collines|Horlogerie|Barque aux lanternes|Chasse aux fossiles',de:'Hügelmühle|Uhrmacherei|Laternenfähre|Fossiliensuche',
+ es:'El molino|Relojería|Barca de faroles|Busca fósiles','pt-BR':'Moinho na colina|Relojoaria|Barco das lanternas|Caça aos fósseis',
+ vi:'Cối xay trên đồi|Tiệm sửa đồng hồ|Thuyền hoa đăng|Tìm hóa thạch',tr:'Yel değirmeni|Saatçi|Fenerli kayık|Fosil avı',
+ id:'Kincir di bukit|Bengkel jam|Perahu lampion|Berburu fosil','zh-TW':'山坡風車|修鐘鋪|花燈夜渡|化石小隊',
+ ru:'Мельница на холме|Часовщик|Лодка с фонарями|Раскопки',it:'Mulino sul colle|Orologeria|Barca delle lanterne|Caccia ai fossili'
+};
+for(const [lang,names] of Object.entries(extras))names.split('|').forEach((name,i)=>messages[lang]['s'+(18+i)]=name);
 BooplandI18n.register('twin',messages);
 })();

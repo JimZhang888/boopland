@@ -34,7 +34,7 @@
   function visibleEnemies(){const vis=E.visible(state);return state.enemies.filter(e=>vis[E.index(e.x,e.y)]).sort((a,b)=>E.distance(a,state.player)-E.distance(b,state.player));}
   function selectedEnemy(list=visibleEnemies()){return list.find(e=>e.id===aim)||list[0]||null;}
   function announce(text){$('live').textContent=text;}
-  let walk=[],walkTimer;
+  let walk=[],walkTimer,vaultMode=false;
   function stopWalk(){
     clearTimeout(walkTimer);
     if(walk.length){walk=[];draw();}
@@ -66,6 +66,7 @@
     if(!started||dialog.open)return;
     const oldStatus=state.status,result=E.step(state,action);
     if(!result.accepted){announce(t(result.reason));return;}
+    vaultMode=false;
     mapRenderer.transition(state,result.state,action);
     const beforeLog=state.log.map(message).join('|');state=result.state;aim=state.enemies.some(e=>e.id===aim)?aim:null;
     const won=state.status==='won'&&oldStatus!=='won';
@@ -80,7 +81,13 @@
     if(state.status!=='playing')showResult();
   }
   function useBomb(){const st=selectedEnemy();act({type:'bomb',target:st?.id});}
-  function interact(){if(!started||dialog.open)return;const pos=E.index(state.player.x,state.player.y);if(pos===state.map.camp)showCamp();else act({type:'descend'});}
+  function interact(){if(!started||dialog.open)return;const pos=E.index(state.player.x,state.player.y);if(pos===state.map.camp)showCamp();
+    else if(pos===state.map.exit)act({type:'descend'});
+    else if(vaultMode||E.vaults(state).length){
+      stopWalk();vaultMode=!vaultMode;overview=false;render();
+      announce(vaultMode?t('jumpPrompt'):message(state.log.at(-1)));
+      board.focus({preventScroll:true});
+    }}
   function setText(id,key,values){$(id).textContent=t(key,values);}
   function render(){
     const p=state.player,st=E.stats(state);document.title=t('title');
@@ -92,10 +99,13 @@
     const journal=$('journal');journal.replaceChildren();for(const entry of state.log.slice(-6)){const li=document.createElement('li');li.textContent=message(entry);journal.append(li);}
     const visible=visibleEnemies(), near=selectedEnemy(visible);$('nearby').textContent=near?t('enemyReadout',{name:t(near.type),hp:near.hp,intent:t(near.intent?'dangerNow':'approaching')}):t('noThreat');
     const pos=E.index(p.x,p.y),onCamp=pos===state.map.camp,onStairs=pos===state.map.exit;
-    setText('interact-label',onCamp?'camp':onStairs?'descendPrompt':'hoverPrompt');
+    setText('interact-label',onCamp?'camp':onStairs?'descendPrompt':vaultMode?'cancel':'vault');
+    $('interact').classList.toggle('vault',!onCamp&&!onStairs);
+    $('interact').setAttribute('aria-pressed',String(vaultMode));
+    $('interact').title=onCamp||onStairs?'':t('vaultRules');
     updateMark($('interact'),onStairs?'stairs':'camp');
     $('interact').classList.toggle('ready',onCamp&&!state.map.campUsed||onStairs&&state.key);
-    $('interact').disabled=!started||state.status!=='playing'||!onCamp&&!onStairs;
+    $('interact').disabled=!started||state.status!=='playing'||!onCamp&&!onStairs&&!E.vaults(state).length;
     $('guard').disabled=!started||state.status!=='playing';
     $('potion').disabled=!started||state.status!=='playing'||!p.potions||p.hp===st.maxHP;
     $('bomb').disabled=!started||state.status!=='playing'||!p.bombs||!near||E.distance(p,near)>4;
@@ -128,12 +138,13 @@
   }
   function draw(){
     cancelAnimationFrame(animationFrame);
-    view=mapRenderer.paint(state,overview,aim,walk);
+    view=mapRenderer.paint(state,overview,aim,walk,vaultMode?E.vaults(state):[]);
     animationFrame=view?.moving?requestAnimationFrame(draw):0;
   }
   function el(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
   function button(key,fn,primary=false){const b=el('button',t(key),primary?'primary':'');b.addEventListener('click',fn);return b;}
   function openDialog(title,kind,canClose=true){
+    if(vaultMode){vaultMode=false;render();announce(message(state.log.at(-1)));}
     stopWalk();dialogView=kind;
     dialog.dataset.page=kind;
     dialog.dataset.canClose=String(canClose);
@@ -257,7 +268,7 @@
     const actions=el('div',undefined,'dialog-actions');actions.append(button('newRun',showSetup,true),button('map',()=>{overview=true;closeDialog();render();}));body.append(actions);fitDialog(body);
   }
   $('guard').addEventListener('click',()=>act({type:'guard'}));$('sweep').addEventListener('click',()=>act({type:'sweep'}));$('potion').addEventListener('click',()=>act({type:'potion'}));$('bomb').addEventListener('click',useBomb);$('interact').addEventListener('click',interact);
-  $('overview').addEventListener('click',()=>{stopWalk();overview=!overview;render();});$('help').addEventListener('click',showHelp);$('menu').addEventListener('click',()=>state.status!=='playing'&&started?showResult():showMenu());$('dialog-close').addEventListener('click',closeDialog);
+  $('overview').addEventListener('click',()=>{stopWalk();vaultMode=false;overview=!overview;render();announce(message(state.log.at(-1)));});$('help').addEventListener('click',showHelp);$('menu').addEventListener('click',()=>state.status!=='playing'&&started?showResult():showMenu());$('dialog-close').addEventListener('click',closeDialog);
   dialog.addEventListener('cancel',e=>{if(dialog.dataset.canClose==='false')e.preventDefault();else dialogView=null;});
   board.addEventListener('pointerdown',event=>{
     if(dialog.open||!started||!view||!event.isPrimary||event.button!==0)return;
@@ -265,6 +276,12 @@
     const r=board.getBoundingClientRect();
     const x=(event.clientX-r.left-view.ox)/view.cell;
     const y=(event.clientY-r.top-view.oy)/view.cell;
+    if(vaultMode){
+      const dx=(Math.floor(x)-state.player.x)/2,dy=(Math.floor(y)-state.player.y)/2;
+      if(!dx&&!dy)interact();
+      else act({type:'vault',dx,dy});
+      return;
+    }
     const actor=view.actors.find(e=>x>=e.x&&x<e.x+1&&y>=e.y&&y<e.y+1);
     const enemy=actor&&visibleEnemies().find(e=>e.id===actor.id);
     if(enemy&&E.distance(state.player,enemy)===1&&(!state.player.bombs||aim===enemy.id)){
@@ -280,8 +297,8 @@
     }
     board.focus({preventScroll:true});
   });
-  document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,select,textarea')||(event.key===' '&&event.target.closest?.('button,a')))return;const k=event.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowright:[1,0],d:[1,0],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0]};if(dirs[k]||['g',' ','h','b','x','e','m','?'].includes(k)){event.preventDefault();if(event.repeat)return;if(dirs[k]){const[dx,dy]=dirs[k];act({type:'move',dx,dy});}else if(k==='g'||k===' ')act({type:'guard'});else if(k==='h')act({type:'potion'});else if(k==='b')useBomb();else if(k==='x')act({type:'sweep'});else if(k==='e')interact();else if(k==='m'){stopWalk();overview=!overview;render();}else showHelp();}});
-  window.addEventListener('boopland:languagechange',()=>{const active=dialogView;render();announce(message(state.log.at(-1)));if(active)({setup:showSetup,menu:showMenu,help:showHelp,camp:showCamp,result:showResult})[active]();});
+  document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,select,textarea')||(event.key===' '&&event.target.closest?.('button,a')))return;const k=event.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowright:[1,0],d:[1,0],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0]};if(dirs[k]||['g',' ','h','b','x','e','m','?'].includes(k)){event.preventDefault();if(event.repeat)return;if(dirs[k]){const[dx,dy]=dirs[k];act({type:vaultMode?'vault':'move',dx,dy});}else if(k==='g'||k===' ')act({type:'guard'});else if(k==='h')act({type:'potion'});else if(k==='b')useBomb();else if(k==='x')act({type:'sweep'});else if(k==='e')interact();else if(k==='m')$('overview').click();else showHelp();}});
+  window.addEventListener('boopland:languagechange',()=>{const active=dialogView;render();announce(vaultMode?t('jumpPrompt'):message(state.log.at(-1)));if(active)({setup:showSetup,menu:showMenu,help:showHelp,camp:showCamp,result:showResult})[active]();});
   new ResizeObserver(draw).observe(board.parentElement);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWalk();draw();});
   window.addEventListener('blur',stopWalk);

@@ -6,7 +6,7 @@
     { name: '日落站', color: 'coral', icon: 'sun' }
   ];
   const MODES = { easy: { duration: 90, interval: 2.65, speed: .068 }, rush: { duration: 60, interval: 1.9, speed: .105 } };
-  const TAGS = { plain: '', plus: '+1', minus: '−1', fast: 'ϟ', relay: '① +1' };
+  const TAGS = { plain: '', plus: '+1', minus: '−1', fast: 'ϟ', relay: '① +1', flip: '⇢' };
   const GOLD = .72, FAST = .58, EXIT = 1.12;
   const routes = [
     // Three tags in belt order for every batch. Each final station appears once.
@@ -59,7 +59,8 @@
   }
   function practice(tag) {
     return Array.from({length: 6}, (_,i) => ({
-      label: (i * 2 + 2) % 3, tag: tag === 'mix' ? ['plain','plus','minus','fast','relay','plus'][i] : tag
+      label: (i * 2 + 2) % 3, tag: tag === 'mix' ? ['plain','plus','minus','fast','relay','flip'][i] : tag,
+      redirected: i%2===1
     }));
   }
   class SortingGame {
@@ -111,7 +112,7 @@
       this.link = 0;
       this.broken = false;
       const batch = this.plan[this.wave++];
-      if (this.training) this.spawn(.36,batch);
+      if (this.training) this.spawn(batch.tag==='flip' && batch.redirected ? .78 : .36,batch);
       else {
         this.order = batch.order;
         for (const spec of batch.parcels) this.spawn(spec.x,spec);
@@ -120,8 +121,10 @@
     }
     spawn(x = -.1, spec = {}) {
       const label = spec.label ?? Math.min(2, Math.floor(this.random() * 3));
-      const tag = spec.tag || 'plain', stamped = !!spec.stamped;
-      const p = { id: this.nextId++, label, tag, stamped, x, origin:x, destination: target(label,tag,stamped) };
+      const tag = spec.tag || (this.mode==='rush' && this.nextId%3===0 ? 'flip' : 'plain');
+      const stamped = !!spec.stamped, redirected = tag==='flip' && (spec.redirected ?? x>=GOLD);
+      const p = { id: this.nextId++, label, tag, stamped, redirected, x, origin:x,
+        destination: target(label,redirected ? 'plus' : tag,stamped) };
       this.parcels.push(p);
       if (!this.selected) this.selected = p.id;
       return p;
@@ -144,10 +147,13 @@
       this.pot = this.stake = 0;
       this.broken = true;
     }
-    sort(destination, id = this.selected) {
+    sort(destination, id = this.selected, pickedEarly = false) {
       if (this.status !== 'running' || ![0,1,2].includes(destination)) return false;
-      const p = this.parcels.find(item => item.id === id);
+      let p = this.parcels.find(item => item.id === id);
       if (!p) return false;
+      // A package picked up before the gold line keeps its old address
+      // for that gesture. Waiting with it in hand cannot earn a late bonus.
+      if (pickedEarly && p.tag==='flip' && p.redirected) p = {...p,destination:p.label,redirected:false};
       if (p.destination !== destination) {
         this.mistake('wrong',p,destination);
         if (this.training) return true;
@@ -161,7 +167,7 @@
         this.combo++;
         this.maxCombo = Math.max(this.combo,this.maxCombo);
         this.delivered++;
-        const late = p.x >= GOLD, express = p.tag === 'fast' && p.x < FAST && !this.training;
+        const late = p.x >= GOLD && (p.tag!=='flip' || p.redirected), express = p.tag === 'fast' && p.x < FAST && !this.training;
         if (late) this.late++;
         if (express) this.express++;
         const points = (10 + (late ? 5 : express ? 12 : 0)) * this.multiplier;
@@ -204,6 +210,11 @@
       this.spawnClock += step;
       for (const p of [...this.parcels]) {
         p.x += this.classic ? step*this.config.speed*(1+progress*.4) : step*EXIT/this.config.duration;
+        if (p.tag==='flip' && !p.redirected && p.x>=GOLD) {
+          p.redirected = true;
+          p.destination = target(p.label,'plus');
+          this.events.push({type:'redirect',parcel:{...p}});
+        }
         if (p.x > EXIT || (this.challenge && !this.remaining)) {
           this.mistake('missed',p);
           this.remove(p);

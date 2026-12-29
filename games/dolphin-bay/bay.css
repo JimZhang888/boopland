@@ -153,3 +153,5 @@ svg.empty{color:#e1d9c9!important;opacity:.55}
   footer button svg { width:18px; height:18px; }
 }
 @media(max-width:360px){ :root:lang(id) #level{font-size:12px} }
+
+#stage.playing #prompt{white-space:normal;width:max-content;max-width:94%;text-align:center}

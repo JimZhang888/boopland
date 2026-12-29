@@ -33,7 +33,15 @@ function renderHerbs(){const box=$('#herbs');box.replaceChildren();C.HERBS.forEa
 function svg(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
 function draw(){
  const root=$('#map');root.replaceChildren();const span=[20,12,7][zoom];root.setAttribute('viewBox',`${camera.x-span/2} ${camera.y-span/2} ${span} ${span}`);$('#zoom').textContent=zoom===2?'−':'＋';
- const defs=svg('defs');const pat=svg('pattern',{id:'hatch',width:.35,height:.35,patternUnits:'userSpaceOnUse',patternTransform:'rotate(35)'});pat.append(svg('path',{d:'M0 0V.35',stroke:'#9f9385','stroke-width':.035}));defs.append(pat);root.append(defs);
+ plot(root,state.batch,span,false);
+ const b=state.batch;
+ $('#measure').hidden=b.failed||!b.queue.length;
+ $('#coordinates').textContent=`${b.x.toFixed(1)}, ${(-b.y).toFixed(1)}`;
+ const hit=C.result(state);$('#map-note').textContent=hit?t('ready',{name:name(hit.id),stars:stars(hit.grade)}):t('mapHint');
+}
+function plot(root,b,span,preview){
+ const hatch=preview?'trial-hatch':'hatch';
+ const defs=svg('defs');const pat=svg('pattern',{id:hatch,width:.35,height:.35,patternUnits:'userSpaceOnUse',patternTransform:'rotate(35)'});pat.append(svg('path',{d:'M0 0V.35',stroke:'#9f9385','stroke-width':.035}));defs.append(pat);root.append(defs);
  // Dilute ink rings on the paper chart, centred on the mixing well.
  const chart=svg('g',{'pointer-events':'none'});
  for(const radius of [2.5,5.5,8.5]){
@@ -42,13 +50,12 @@ function draw(){
  root.append(chart);
  const grid=svg('g',{stroke:'#cbd1bf','stroke-width':.025,'stroke-dasharray':'.08 .2'});for(let n=-8;n<=8;n+=2){grid.append(svg('path',{d:`M${n} -9V9 M-9 ${n}H9`}));}root.append(grid);
  root.append(svg('path',{d:'M-9.4-9.1 Q0-9.4 9.2-9.2 L9.3 9.2 Q0 9.4-9.2 9.2Z',fill:'none',stroke:'#b6bda9','stroke-width':.045}));
- C.HAZARDS.forEach((h,i)=>{root.append(svg('path',{d:`M${h.x-h.r} ${h.y} Q${h.x-h.r-.2} ${h.y-h.r} ${h.x} ${h.y-h.r} Q${h.x+h.r+.2} ${h.y-h.r-.1} ${h.x+h.r} ${h.y} Q${h.x+h.r} ${h.y+h.r+.2} ${h.x} ${h.y+h.r} Q${h.x-h.r-.15} ${h.y+h.r} ${h.x-h.r} ${h.y}`,fill:'#ebc5a9',stroke:'#b36849','stroke-width':.04}));root.append(svg('circle',{cx:h.x,cy:h.y,r:h.r,fill:'url(#hatch)'}));root.append(svg('text',{x:h.x,y:h.y+.2,'text-anchor':'middle','font-size':.55,fill:'#8c7766'},'×'));});
+ C.HAZARDS.forEach((h,i)=>{root.append(svg('path',{d:`M${h.x-h.r} ${h.y} Q${h.x-h.r-.2} ${h.y-h.r} ${h.x} ${h.y-h.r} Q${h.x+h.r+.2} ${h.y-h.r-.1} ${h.x+h.r} ${h.y} Q${h.x+h.r} ${h.y+h.r+.2} ${h.x} ${h.y+h.r} Q${h.x-h.r-.15} ${h.y+h.r} ${h.x-h.r} ${h.y}`,fill:'#ebc5a9',stroke:'#b36849','stroke-width':.04}));root.append(svg('circle',{cx:h.x,cy:h.y,r:h.r,fill:'url(#'+hatch+')'}));root.append(svg('text',{x:h.x,y:h.y+.2,'text-anchor':'middle','font-size':.55,fill:'#8c7766'},'×'));});
  root.append(svg('circle',{cx:0,cy:0,r:.5,fill:'#dce6e6',stroke:'#94a8a3','stroke-width':.05}));root.append(svg('path',{d:'M-.2 .1Q0-.6.2.1Q0 .4-.2.1',fill:'none',stroke:'#809791','stroke-width':.06}));
  const line=(points,attrs)=>root.append(svg('path',{d:points.map((p,i)=>(i?'L':'M')+p.x.toFixed(3)+' '+p.y.toFixed(3)).join(' '),fill:'none','stroke-linejoin':'round','stroke-linecap':'round',...attrs}));
- const b=state.batch;
  line(b.trail,{stroke:'#587f55','stroke-width':.09});
  if(b.queue.length)line([{x:b.x,y:b.y},...b.queue],{stroke:'#306949','stroke-width':.11,'stroke-dasharray':'.17 .13'});
- if(!b.failed){
+ if(!b.failed&&!preview){
    const from=b.queue.at(-1)||b, route=C.path(selected,grind,from);
    const danger=b.queue.find(C.unsafe)||route.find(C.unsafe);
    line([from,...route],{stroke:'#a7512a','stroke-width':.095,opacity:.86});
@@ -63,13 +70,13 @@ function draw(){
  const radius=compact?1.02:.72;
  C.NODES.forEach(n=>{
    const known=state.found.includes(n.id),seen=state.seen.includes(n.id);
-   const g=svg('g',{'class':'node','data-node':n.id,transform:'translate('+n.x+' '+n.y+')'});
+   const g=svg('g',{'class':preview?'seal':'node',...(preview?{}:{'data-node':n.id}),transform:'translate('+n.x+' '+n.y+')'});
    g.append(svg('circle',{r:radius,fill:known?'#bfda9f':seen?'#f6c37e':'#fff8df',
      stroke:marked===n.id?'#aa5537':'#8d8f63','stroke-width':marked===n.id?.14:.06,
      'stroke-dasharray':seen||known?'none':'.15 .08'}));
    if(known)g.append(svg('image',{href:'elixir.webp',x:-radius*.8,y:-radius*.8,width:radius*1.6,height:radius*1.6}));
    else g.append(svg('text',{y:radius*.35,'text-anchor':'middle','font-size':radius*1.1,'font-weight':600,fill:'#493a24'},String(n.id+1)));
-   g.onclick=e=>{if(e.detail&&suppressClick)return;marked=n.id;render();open('node',n.id);};
+   if(!preview)g.onclick=e=>{if(e.detail&&suppressClick)return;marked=n.id;render();open('node',n.id);};
    root.append(g);
  });
  const bottle=svg('g',{transform:`translate(${b.x} ${b.y})`,'pointer-events':'none'});bottle.append(svg('circle',{r:.7,fill:'none',stroke:b.failed?'#ae7968':'#5b7352','stroke-width':.04}));bottle.append(svg('path',{d:'M-.18-.45H.18V-.12L.35.16Q.42.48 0 .5Q-.42.48-.35.16L-.18-.12Z',fill:b.failed?'#d9b4a5':'#a8c7bd',stroke:'#4f6557','stroke-width':.07}));bottle.append(svg('path',{d:'M-.27 .18Q-.03 .1 .27 .18L.31 .32Q.2 .51 0 .47Q-.27 .49-.31 .31Z',fill:b.failed?'#ba8271':'#729c8e',opacity:.7}));
@@ -77,8 +84,6 @@ function draw(){
  bottle.append(svg('path',{d:'M-.15-.45l.05 .06m.04-.06 .06 .06m.06-.06 .06 .06M-.21 .03Q-.29 .14-.24 .24M-.18 .31q.11 .05.25 .04',fill:'none',stroke:'#fff4dc','stroke-width':.035,'stroke-linecap':'round'}));
  if (!b.failed) bottle.append(svg('image',{href:'elixir.webp',x:-.65,y:-.66,width:1.3,height:1.3}));
  root.append(bottle);
- $('#coordinates').textContent=`${b.x.toFixed(1)}, ${(-b.y).toFixed(1)}`;
- const hit=C.result(state);$('#map-note').textContent=hit?t('ready',{name:name(hit.id),stars:stars(hit.grade)}):t('mapHint');
 }
 function render(){document.title=t('title');I.apply();$('#stats').replaceChildren(...[['dayStat',state.day],['coinStat',state.coins],['foundStat',state.found.length],['servedStat',state.served]].map(([k,n])=>el('strong',t(k,{n}))));
  renderHerbs();$('#selected-name').textContent=herb(selected);$('#grind-label').textContent=t('grindValue',{n:grind*100});$('#grind').value=grind*100;$('#batch-cost').textContent=t('batchCost',{n:state.batch.cost});
@@ -94,9 +99,48 @@ $('#dialog').addEventListener('close',()=>{
 });
 function open(type,data){modal={type,data};renderDialog();if(!$('#dialog').open)$('#dialog').showModal();}
 function dialogAction(fn,refresh){const r=notify(fn());if(state.won&&!wonShown)return;if(refresh&&modal&&modal.type!=='victory')renderDialog();return r;}
+function showPlan(body,foot,id,list){
+ const recipe=id!==undefined,max=recipe?state.recipes[id].log.length:state.batch.queue.length;
+ const chart=svg('svg',{viewBox:'-10 -10 20 20',class:'trial-chart','aria-hidden':true});
+ const line=el('div',undefined,'trial-readout'),label=el('label'),value=el('strong'),slider=el('input');
+ slider.type='range';slider.id='trial-range';slider.min=1;slider.max=max;slider.value=recipe?max:Math.min(5,max);
+ label.htmlFor=slider.id;label.textContent=t(recipe?'adapt':'trial');label.className='trial-label';label.append(value);
+ const ok=button(t(recipe?'useSteps':'stirHere'),()=>{
+   const r=C.applyPlan(state,Number(slider.value),id);
+   if(r.ok)close();notify(r);
+ },false,'primary');
+ ok.id='apply-plan';
+ const show=()=>{
+  const n=Number(slider.value),r=C.plan(state,n,id);
+  value.textContent=n+' / '+max;
+  chart.replaceChildren();chart.style.visibility=r.batch?'':'hidden';ok.disabled=!r.ok;
+  if(r.batch)plot(chart,r.batch,20,true);
+  line.classList.toggle('risk',!r.ok);line.replaceChildren();
+  if(!r.ok)line.textContent=t(r.key);
+  else{
+    const b=r.batch,info=r.hit?t('ready',{name:state.seen.includes(r.hit.id)||state.found.includes(r.hit.id)?name(r.hit.id):'#'+(r.hit.id+1),stars:stars(r.hit.grade)}):t('batchCost',{n:b.cost});
+    line.textContent=b.x.toFixed(2)+', '+(-b.y).toFixed(2)+' · '+info;
+  }
+  if(list)Array.from(list.children).forEach((li,i)=>{
+   li.classList.toggle('included',i<n);li.firstChild.setAttribute('aria-pressed',i<n);
+  });
+ };
+ if(list)Array.from(list.children).forEach((li,i)=>{
+   const step=button(li.textContent,()=>{slider.value=i+1;show();});li.replaceChildren(step);
+ });
+ slider.oninput=show;
+ const controls=el('div',undefined,'trial-controls');
+ const move=delta=>{slider.value=Number(slider.value)+delta;show();};
+ controls.append(button('−',()=>move(-1)),slider,button('+',()=>move(1)));
+ line.setAttribute('role','status');
+ controls.firstChild.setAttribute('aria-label',t(recipe?'adapt':'trial')+' −1');
+ controls.lastChild.setAttribute('aria-label',t(recipe?'adapt':'trial')+' +1');
+ body.append(chart,label,controls,line);
+ foot.append(button(t(recipe?'book':'cancel'),()=>recipe?open('book'):close()),ok);show();
+}
 function renderDialog(){
  const {type,data}=modal,body=$('#dialog-body'); $('#dialog').dataset.view=type;const foot=$('#dialog-foot');body.replaceChildren();foot.replaceChildren();
- const titles={intro:'welcome',help:'help',pause:'paused',orders:'orders',book:'book',market:'market',day:'dayTitle',restart:'restart',discard:'resetBatch',victory:'victory',node:'mapTitle',recipe:'recipeDetail'};$('#dialog-title').textContent=t(titles[type]);
+ const titles={intro:'welcome',help:'help',pause:'paused',orders:'orders',book:'book',market:'market',day:'dayTitle',restart:'restart',discard:'resetBatch',victory:'victory',node:'mapTitle',recipe:'recipeDetail',measure:'trial'};$('#dialog-title').textContent=t(titles[type]);
  const action=(key,fn,primary=false)=>foot.append(button(t(key),fn,false,primary?'primary':''));
  if(type==='intro'||type==='help'){
   if(type==='intro'){body.append(p('intro'),p('goal',{},'goal'));}else body.append(p('goal',{},'goal'));
@@ -119,8 +163,10 @@ function renderDialog(){
  }else if(type==='book'){
   body.append(p('bookIntro'));if(!state.found.length)body.append(p('noRecipe'));
   state.found.slice().sort((a,b)=>a-b).forEach(id=>{const r=state.recipes[id],cost=r.used.reduce((v,n,i)=>v+n*C.price(state.day,i),0),c=card(name(id),t('recipeLine',{stars:stars(r.grade),n:r.used.reduce((a,b)=>a+b,0),cost})),row=el('div',undefined,'card-row');const repeat=button(t('repeat'),()=>{const out=dialogAction(()=>C.replay(state,id),true);if(!out.ok){body.prepend(p(out.key,{},'goal'));}},state.batch.log.length>0||r.used.some((n,i)=>state.stock[i]<n),'primary');repeat.dataset.repeat=id;row.append(button(t('recipeDetail'),()=>open('recipe',id)),repeat);c.append(row);body.append(c);});body.append(p('costHint',{},'subtitle'));
+ }else if(type==='measure'){
+  showPlan(body,foot);
  }else if(type==='recipe'){
-  const r=state.recipes[data];body.append(el('h3',name(data)+' '+stars(r.grade)));const list=el('ol',undefined,'recipe-steps');r.log.forEach(a=>list.append(el('li',a.type==='herb'?t('routeHerb',{name:herb(a.id),n:a.g*100}):a.type==='stir'?(a.n===200?t('routeAll'):t('routeStir',{n:a.n})):t('routeWater'))));body.append(list);action('book',()=>open('book'),true);
+  const r=state.recipes[data];body.append(el('h3',name(data)+' '+stars(r.grade)));const list=el('ol',undefined,'recipe-steps');r.log.forEach(a=>list.append(el('li',a.type==='herb'?t('routeHerb',{name:herb(a.id),n:a.g*100}):a.type==='stir'?(a.n===200?t('routeAll'):t('routeStir',{n:a.n})):t('routeWater'))));showPlan(body,foot,data,list);body.append(list);
  }
 }
 $('#grind').oninput=e=>{grind=Number(e.target.value)/100;render();};
@@ -149,6 +195,7 @@ $('#map').addEventListener('pointerdown',e=>{if($('#dialog').open)return;suppres
 $('#map').addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=(e.clientX-drag.x)/drag.scale,dy=(e.clientY-drag.y)/drag.scale;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>5){suppressClick=true;$('#map').setPointerCapture(e.pointerId);}if(suppressClick){camera={x:Math.max(-9,Math.min(9,drag.cx-dx)),y:Math.max(-9,Math.min(9,drag.cy-dy))};draw();}});
 const stopDrag=()=>{drag=null;};$('#map').addEventListener('pointerup',stopDrag);$('#map').addEventListener('pointercancel',stopDrag);
 $('#add').onclick=()=>operate(()=>C.act(state,{type:'herb',id:selected,g:grind}));
+$('#measure').onclick=()=>open('measure');
 $('#nudge').onclick=()=>operate(()=>C.act(state,{type:'stir',n:1}));
 $('#stir').onclick=()=>operate(()=>C.act(state,{type:'stir',n:200}));
 $('#water').onclick=()=>operate(()=>C.act(state,{type:'water'}));

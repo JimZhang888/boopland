@@ -192,9 +192,15 @@
     for (const { pile, atBottom } of columns) if (atBottom) pile.scrollTop = pile.scrollHeight;
   }
 
+  function canTransfer(from, start, to) {
+    return E.canMove(state, from, start, to) || E.relay(state, from, start, to).length > 0;
+  }
+  function canPick(from, start) {
+    return E.isRun(state.columns[from], start) || state.columns.some((_, to) => canTransfer(from, start, to));
+  }
   function decorateSelection() {
     $('tableau').querySelectorAll('.column').forEach((column, col) => {
-      const legal = !!selected && E.canMove(state, selected.from, selected.start, col);
+      const legal = !!selected && canTransfer(selected.from, selected.start, col);
       column.classList.toggle('target', legal);
       column.classList.toggle('same-suit', legal && state.columns[col].at(-1)?.suit === state.columns[selected.from][selected.start].suit);
       column.classList.toggle('hint-target', hintTarget === col);
@@ -226,6 +232,9 @@
 
   function perform(action) {
     accountTime();
+    if (action.type === 'move' && !E.canMove(state, action.from, action.start, action.to)) {
+      action = { ...action, type: 'relay' };
+    }
     const next = E.apply(state, action);
     if (!next) return false;
     const before = state;
@@ -233,10 +242,11 @@
     selected = null; hintTarget = -1; hintIndex = 0;
     if (PaperTrial.active && state.completed.length > before.completed.length) dailyRecord();
     if (state.completed.length > before.completed.length) message('collectedMessage', { n: state.completed.length });
+    else if (action.type === 'relay') message('relayCost', { n: state.moves - before.moves });
     else if (action.type === 'move') message('moved', { from: action.from + 1, to: action.to + 1 });
     else message('dealt');
     save(); render();
-    const columns = action.type === 'move' ? [action.from, action.to] : Array.from({ length: 10 }, (_, i) => i);
+    const columns = action.type !== 'deal' ? [action.from, action.to] : Array.from({ length: 10 }, (_, i) => i);
     columns.forEach(index => { const pile = $('tableau').children[index].querySelector('.pile'); pile.scrollTop = pile.scrollHeight; });
     if (E.won(state)) { PaperTrial.win(); openDialog('win'); }
     return true;
@@ -251,10 +261,12 @@
       return;
     }
     if (index < 0 || !state.columns[column][index]?.faceUp) return;
-    if (!E.isRun(state.columns[column], index)) { message('invalidRun', {}, true); return; }
+    if (!canPick(column, index)) { message('invalidRun', {}, true); return; }
     if (selected?.from === column && selected.start === index) { clearSelection(); message('ready'); return; }
     selected = { from: column, start: index }; hintTarget = -1;
-    message('selected', { n: state.columns[column].length - index }); decorateSelection();
+    if (E.isRun(state.columns[column], index)) message('selected', { n: state.columns[column].length - index });
+    else message('relayRule');
+    decorateSelection();
   }
 
   function dealCards() {
@@ -317,6 +329,7 @@
       $('dialog-art').replaceChildren(...sample);
       const list = makeElement('ol');
       for (let i = 1; i <= 5; i++) list.append(makeElement('li', '', t(`rule${i}`)));
+      list.append(makeElement('li', '', t('relayRule')));
       $('dialog-copy').append(list); paragraph('keyboard'); dialogButton('resume', closeDialog, true);
     } else if (dialogMode === 'new') {
       paragraph('newCopy');
@@ -341,7 +354,7 @@
       dialogButton('close', closeDialog);
       dialogButton('newGame', () => { dialogMode = 'new'; pendingDifficulty = state.difficulty; renderDialog(); }, true);
     } else if (dialogMode === 'inspect') {
-      paragraph('inspectCopy');
+      paragraph(state.difficulty > 1 && state.columns.some(column => !column.length) ? 'relayRule' : 'inspectCopy');
       const cards = state.columns[dialogColumn], hidden = cards.filter(card => !card.faceUp).length;
       if (hidden) paragraph('hiddenCards', { n: hidden });
       if (!cards.length) paragraph('emptyColumn', { n: dialogColumn + 1 });
@@ -350,9 +363,14 @@
         if (!card.faceUp) return;
         const button = makeElement('button', `inspect-card${card.suit % 2 ? ' red' : ''}`, `${ranks[card.rank]} ${E.SUITS[card.suit]}`);
         button.setAttribute('aria-label', cardLabel(card, dialogColumn, index));
-        button.disabled = !E.isRun(cards, index) || E.won(state);
+        button.disabled = !canPick(dialogColumn, index) || E.won(state);
         if(!button.disabled){
-          const destinations=state.columns.flatMap((pile,to)=>E.canMove(state,dialogColumn,index,to)?[String(to+1).padStart(2,'0')]:[]);
+          const destinations=state.columns.flatMap((_,to)=>{
+            const n=String(to+1).padStart(2,'0');
+            if(E.canMove(state,dialogColumn,index,to)) return [n];
+            const cost=E.relay(state,dialogColumn,index,to).length;
+            return cost ? [n+' ('+t('relayCost',{n:cost})+')'] : [];
+          });
           const detail=makeElement('small','', '×'+(cards.length-index)+' → '+(destinations.join(' · ')||'—'));
           button.append(detail);
           button.setAttribute('aria-label',button.getAttribute('aria-label')+' '+detail.textContent);
@@ -414,7 +432,7 @@
       openDialog('inspect',from);
       $('dialog-options').querySelectorAll('.inspect-card')[state.columns[from].slice(0,start).filter(c=>c.faceUp).length]?.scrollIntoView({block:'nearest'});
     },380);
-    if (!E.isRun(state.columns[from], start)) return;
+    if (!canPick(from, start)) return;
     const rect = card.getBoundingClientRect();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: event.clientX - rect.left, dy: event.clientY - rect.top, from, start, width: rect.width, height: rect.height, active: false };
   });
@@ -447,7 +465,7 @@
     event.preventDefault();
     $('drag-layer').firstChild.style.transform = `translate(${event.clientX - drag.dx}px, ${event.clientY - drag.dy}px)`;
     const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.column');
-    $('tableau').querySelectorAll('.column').forEach(column => column.classList.toggle('drop-target', column === target && E.canMove(state, drag.from, drag.start, Number(column.dataset.column))));
+    $('tableau').querySelectorAll('.column').forEach(column => column.classList.toggle('drop-target', column === target && canTransfer(drag.from, drag.start, Number(column.dataset.column))));
   });
 
   // Window blur is handled below. Capturing element blur here would

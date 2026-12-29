@@ -20,7 +20,12 @@
     }
   });
   const key='boopland:sushi-scroll:1', studio=K.studio.id;
-  const recipes=[...K.levels,K.studio];
+  const recipes=[...K.levels,K.studio],orderId=studio+1;
+  const onOrder=()=>current===orderId;
+  function newOrder(design) {
+    recipes[orderId]=K.order(Math.floor(Math.random()*4294967296),design);
+    switchTo(orderId,true);
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let loaded=false,volatile=false,busy=false,drag=null,anim=null,page='',selected=0;
   let info='',guide=null,errors=[],hover=null;
@@ -65,6 +70,10 @@
       let v;
       try{v=JSON.parse(raw)}catch{return}
       if(!v || typeof v!=='object') return;
+      const order=v.drafts?.[orderId];
+      if(Number.isInteger(order?.seed)&&order.seed>=0&&order.seed<=4294967295&&
+         (order.design===undefined||validSaved({board:order.design,reverse:false})))
+        recipes[orderId]=K.order(order.seed,order.design);
       if(Number.isInteger(v.current) && recipes[v.current]) current=v.current;
       if(Array.isArray(v.album)) album=v.album.filter(validSaved).slice(0,48).map(({board,reverse})=>({board,reverse}));
       if(Array.isArray(v.cleared)) cleared=new Set(v.cleared.filter(n=>Number.isInteger(n)&&K.levels[n]));
@@ -74,8 +83,8 @@
   function save(){
     drafts[current]=s;
     const snapshot={};
-    for(const [i,{phase,history,color,reverse,origin}] of Object.entries(drafts))
-      snapshot[i]={phase,history,color,reverse,origin};
+    for(const [i,{phase,history,color,reverse,origin,level}] of Object.entries(drafts))
+      snapshot[i]={phase,history,color,reverse,origin,seed:level.seed,design:level.design};
     try{(window.BooplandFeed?.storage ?? localProgress).setItem(key,JSON.stringify({current,cleared:[...cleared],album,drafts:snapshot}));volatile=false;}
     catch{volatile=true}
     $('#warn').hidden=!volatile;
@@ -91,7 +100,7 @@
     resetGuide();s.phase=p;
     if(p===4) {
       Object.assign(s,outcome(s));
-      if(!free()&&!s.wrong.length)cleared.add(current);
+      if(!free()&&!onOrder()&&!s.wrong.length)cleared.add(current);
     }
     update();
   }
@@ -169,6 +178,7 @@
     else if(s.phase===3) cut(0);
     else if(free())storeRoll();
     else if(s.wrong.length) edit();
+    else if(onOrder())newOrder();
     else if(current===studio-1)openDialog('menu');
     else switchTo(current+1);
   }
@@ -227,7 +237,7 @@
     if(info)return t(info);
     if(s.phase===4){
       if(free())return t(isSaved()?'saved':'created');
-      if(!s.wrong.length)return t(cleared.size===studio?'all':'win');
+      if(!s.wrong.length)return t(!onOrder()&&cleared.size===studio?'all':'win');
       if(K.compare(K.slice(s.board,!s.reverse),s.level.target).wrong.length===0)return t('reverse');
       return t('wrong',{n:s.wrong.length});
     }
@@ -264,7 +274,7 @@
     }
     const line=node('div','caption');
     if(s.phase===4){
-      line.append(document.createTextNode(free()?t('studio'):t('done')+'  '+cleared.size+' / '+studio));
+      line.append(document.createTextNode(free()?t('studio'):onOrder()?t('order'):t('done')+'  '+cleared.size+' / '+studio));
     }else if(s.phase===3){
       line.append(document.createTextNode(t('cutNote')));
     }else{
@@ -290,7 +300,7 @@
     const chef=$('#guide i');sprite(chef,p===4?(bad?5:4):p===2&&s.history.length===s.level.limit?3:p);
     $('#recipe').textContent=t(free()?'live':'goal');
     name($('#target'),$('#recipe').textContent+' '+preview(free()?K.slice(s.board,s.reverse):s.level.target));
-    $('#menu span').textContent=free()?t('studio'):id(current)+' / 24';
+    $('#menu span').textContent=free()?t('studio'):onOrder()?t('order'):id(current)+' / 24';
     name($('#menu'),t('menu')+' · '+$('#menu span').textContent);
     $('#moves').replaceChildren(node('span','',t(free()?'album':'moves')),document.createTextNode(' '),
       node('b','',free()?album.length:s.history.length+' / '+s.level.limit));
@@ -430,7 +440,7 @@
         }),resume);
     }else if(page==='item'){
       const roll=album[selected],pic=node('canvas');pic.style.cssText='width:min(180px,28vh);margin:auto';
-      body.append(pic,btn(t('remix'),()=>{
+      body.append(pic,btn(t('challenge'),()=>newOrder(K.slice(roll.board,roll.reverse))),btn(t('remix'),()=>{
         drafts[studio]=Object.assign(fresh(K.studio),{origin:roll.board,board:roll.board,reverse:roll.reverse,phase:2});
         switchTo(studio);
       },'chip green'),btn(t('delete'),()=>openDialog('delete')),btn(t('album'),()=>openDialog('album')));
@@ -440,7 +450,14 @@
       const tabs=node('div','tabs');
       tabs.append(btn(t('studio'),()=>switchTo(studio),'chip green'),
         btn(t(page==='menu'?'album':'menu'),()=>openDialog(page==='menu'?'album':'menu')));
-      body.append(tabs,list);
+      body.append(tabs);
+      if(page==='menu'){
+        const options=node('div','tabs');
+        if(drafts[orderId])options.append(btn(t('resume')+' · '+t('order'),()=>switchTo(orderId)));
+        options.append(btn(t('drawOrder'),()=>newOrder()));
+        body.append(options);
+      }
+      body.append(list);
       const items=page==='menu'?K.levels:album;
       if(!items.length)body.append(node('p','',t('none')));
       items.forEach((v,i)=>{

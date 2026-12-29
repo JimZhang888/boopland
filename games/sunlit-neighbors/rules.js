@@ -26,17 +26,40 @@ const StreetRules=(()=>{
   }
   const steps=(a,b)=>a.reduce((n,v,i)=>n+Math.max(0,v-b[i]),0);
   const possible=(h,day)=>satisfied(h,day).every(Boolean);
+  // Each floor crossing a boundary costs one lift in the alley book.
+  // A surplus across a boundary must travel right (a deficit must come left).
+  function adjacentSteps(a,b){
+    let sum=0,cost=0;
+    for(let i=0;i<a.length-1;i++){
+      sum+=a[i]-b[i];cost+=Math.abs(sum);
+    }
+    return cost;
+  }
+  const distance=(l,a,b)=>(l.adjacent?adjacentSteps:steps)(a,b);
+  function nextLift(l,h,goal){
+    if(!l.adjacent)return {from:h.findIndex((v,i)=>v>goal[i]),to:h.findIndex((v,i)=>v<goal[i])};
+    const here=adjacentSteps(h,goal);
+    for(let from=0;from<h.length;from++){
+      if(!h[from])continue;
+      for(const to of [from-1,from+1]){
+        if(to<0||to>=h.length||h[to]>=l.max)continue;
+        const trial=h.slice();trial[from]--;trial[to]++;
+        if(adjacentSteps(trial,goal)<here)return {from,to};
+      }
+    }
+    return null;
+  }
   function futures(l){
     const forms=splits(l.start.length,l.max,total(l.start)),ok=[];
     for(let i=l.days.length-1;i>=0;i--){
-      ok[i]=forms.filter(h=>possible(h,l.days[i])&&(!ok[i+1]||ok[i+1].some(g=>steps(h,g)===1)));
+      ok[i]=forms.filter(h=>possible(h,l.days[i])&&(!ok[i+1]||ok[i+1].some(g=>distance(l,h,g)===1)));
     }
     return ok;
   }
   function plan(l){
     const paths=futures(l);
-    return Math.min(...paths[0].map(g=>steps(l.start,g)))+l.days.length-1;
+    return Math.min(...paths[0].map(g=>distance(l,l.start,g)))+l.days.length-1;
   }
-  return {total,splits,shadow,blockers,satisfied,steps,possible,futures,plan};
+  return {total,splits,shadow,blockers,satisfied,steps,possible,futures,plan,adjacentSteps,distance,nextLift};
 })();
 if(typeof module!=='undefined')module.exports=StreetRules;

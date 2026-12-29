@@ -138,3 +138,10 @@ h2{text-align:center;flex:auto;font-size:20px;padding:10px 0;color:#715034}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 :root:lang(vi) :is(h1, .rule b) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+
+#body .pairs{background:#f5e3bd;border-color:#d4aa68}
+.partners{display:flex;gap:10px;align-items:center;padding:6px;border:1px solid #d5c6a9;border-radius:14px;background:#fff9ea}
+.partners span{flex:1;min-width:0;display:flex;align-items:center;gap:4px;text-align:left;font-size:14px;overflow-wrap:anywhere}
+.partners canvas{width:clamp(35px,10vw,54px);height:auto}
+.partners .delivered{opacity:.65}
+.partners .due{font-weight:bold;color:#285838;background:#dce8d1;border-radius:8px}

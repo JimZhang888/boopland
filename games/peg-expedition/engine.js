@@ -85,6 +85,15 @@
     s.shot = { x: W / 2, y: 26, vx: Math.sin(angle) * 430, vy: Math.cos(angle) * 430, time: 0, hits: 0, crit: false, bonus: 0, refreshes: 0, contacts: [], orb, trail: [], stall: 0, prevX: W / 2, prevY: 26 };
     s.phase = 'shot'; s.accumulator = 0; s.stats.shots++; return true;
   }
+  function gust(s, direction) {
+    const b = s.shot;
+    if (s.phase !== 'shot' || !b || b.gust || ![-1, 1].includes(direction)) return false;
+    b.gust = { direction, time: b.time };
+    b.vx += direction * 250; b.vy -= 70;
+    const speed = Math.hypot(b.vx, b.vy);
+    if (speed > 760) { b.vx *= 760 / speed; b.vy *= 760 / speed; }
+    return true;
+  }
   function hitPeg(s, peg) {
     const b = s.shot; if (!b || !peg.active) return false;
     peg.active = false; b.hits++; s.stats.hits++;
@@ -259,6 +268,7 @@
     }
     if (s.phase === 'shot') {
       const b = s.shot;
+      if (b && b.gust !== undefined && (!b.gust || ![-1,1].includes(b.gust.direction) || !finite(b.gust.time,0,b.time))) return false;
       if (!b || !finite(b.x, -20, W + 20) || !finite(b.y, -20, H + 20) || !finite(b.vx, -1000, 1000) || !finite(b.vy, -1000, 1000) || !finite(b.time, 0, MAX_SHOT + .1) || !Number.isInteger(b.hits) || !finite(b.hits, 0, 1000) || !Array.isArray(b.contacts) || b.contacts.some(x => !Number.isInteger(x)) || !b.orb || !TYPES.includes(b.orb.type) || ![1, 2, 3].includes(b.orb.level) || !finite(b.bonus, 0, 1000) || !finite(b.refreshes, 0, 56) || !finite(b.stall, 0, 1) || !finite(b.prevX, -20, W + 20) || !finite(b.prevY, -20, H + 20) || typeof b.crit !== 'boolean') return false;
     } else if (s.shot !== null) return false;
     if (['map', 'won', 'lost'].includes(s.phase)) return true;
@@ -266,5 +276,5 @@
   }
   function serialize(s) { const data = clone(s); return JSON.stringify({ version: 1, checksum: hash(JSON.stringify(data)), data }); }
   function restore(raw) { try { if (typeof raw !== 'string' || raw.length > 200000) return null; const x = JSON.parse(raw); if (x.version !== 1 || hash(JSON.stringify(x.data)) !== x.checksum || !valid(x.data)) return null; return clone(x.data); } catch (_) { return null; } }
-  return { W, H, DT, MAX_SHOT, TYPES, RELICS, PRICES, newRun, routeOptions, chooseRoute, orbFor, orbPower, launch, hitPeg, shotDamage, advance, intent, takeReward, rest, buy, leaveShop, eventChoice, serialize, restore, valid, clone };
+  return { W, H, DT, MAX_SHOT, TYPES, RELICS, PRICES, newRun, routeOptions, chooseRoute, orbFor, orbPower, launch, gust, hitPeg, shotDamage, advance, intent, takeReward, rest, buy, leaveShop, eventChoice, serialize, restore, valid, clone };
 });

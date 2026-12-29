@@ -35,6 +35,10 @@ Folio(
 
     let { order, history, who, col } = data || { order: l.order, history: [], who: 0, col: 0 },
       sel = data?.sel ?? -1,
+      plan = Array.isArray(data?.plan) && data.plan.length <= 2 && data.plan.every(
+        (p) => Array.isArray(p) && p.length === 2 && p[0] !== p[1] &&
+          p.every((i) => Number.isInteger(i) && i >= 0 && i < l.order.length)
+      ) ? data.plan : null,
       hint = [],
       inspected = !!data?.inspected,
       walking = false,
@@ -51,7 +55,29 @@ Folio(
       shops = ['noodle', 'tea', 'arcade', 'grill', 'candy', 'cream'];
     let cursor = sel >= 0 ? sel : inspected ? (who + 1) * n + col : 0;
     const pointAt = (i) => [X(i % n), i < n ? 87 : Y(Math.floor(i / n) - 1)];
-    const bill = () => R.sale(l, order);
+    const bill = () => plan ? R.project(l, order, plan) : { layout: order, ...R.sale(l, order) };
+    const sign = (n) => (n > 0 ? '+' : '') + n;
+    function setPlan(active) {
+      walking = stopped = inspected = false;
+      plan = active ? [] : null;
+      sel = -1;
+      hint = last = [];
+    }
+    function commit(pair) {
+      history.push(order.slice());
+      order = R.swapped(order, pair);
+      if (bill().total >= l.target) finish(true, history.length);
+    }
+    function adopt() {
+      const pairs = plan;
+      setPlan(false);
+      for (const pair of pairs) {
+        last = pair;
+        commit(pair);
+        if (ended()) break;
+      }
+      burst(X(last[1]), 70);
+    }
     const min = R.best(l).min;
     const dir = () => (l.guests[who][1] ? -1 : 1);
     function walk() {
@@ -101,6 +127,7 @@ Folio(
         return;
       }
       if (ended() || x < 53 || x > 546) return;
+      if (plan && (plan.length === 2 || bill().total >= l.target)) return;
       inspected = false;
       cursor = k;
       if (sel < 0) {
@@ -108,14 +135,12 @@ Folio(
         return;
       }
       if (sel !== k) {
-        history.push(order.slice());
         last = [sel, k];
-        order = order.slice();
-        [order[k], order[sel]] = [order[sel], order[k]];
+        if (plan) plan.push(last);
+        else commit(last);
         hint = [];
         flash = reduce.matches ? 1 : 0;
         burst(X(k), 70);
-        if (bill().total >= l.target) finish(true, history.length);
       }
       sel = -1;
     }
@@ -129,8 +154,8 @@ Folio(
       inspected = false;
     }
     function paint() {
-      let { rows, total } = bill();
-      order.forEach((id, i) => {
+      let { rows, total, layout, changes } = bill();
+      layout.forEach((id, i) => {
         let x = X(i),
           [from, to] = R.shops[id],
           a = sel === i || hint.includes(i);
@@ -150,8 +175,7 @@ Folio(
         pic(icons[to], x + w * 0.28, 110, w * 0.34);
         text('+' + l.prices[id], x, 147, 27, rust);
         if (sel >= 0 && i !== sel) {
-          const other = order.slice();
-          [other[i], other[sel]] = [order[sel], order[i]];
+          const other = R.swapped(layout, [i, sel]);
           const delta = R.sale(l, other).total - total;
           const col = delta === 0 ? ink : delta > 0 ? green : rust;
           box(x - 25, 8, 57, 36, delta > 0 ? '#dff3d6' : paper, col, 13, 2);
@@ -176,7 +200,9 @@ Folio(
           (stopped || walking) && i === who
             ? steps.reduce((v, p, k) => v + ((k - col) * dir() <= 0 ? p.price : 0), 0)
             : cash;
-        text(subtotal, reverse ? 34 : 566, y, 28, (stopped || walking) && i === who ? green : ink, 48);
+        const compare = !!plan?.length, diff = changes?.[i].cash;
+        text(subtotal, reverse ? 34 : 566, y - (compare ? 13 : 0), 28, (stopped || walking) && i === who ? green : ink, 48);
+        if (compare) text(sign(diff), reverse ? 34 : 566, y + 15, 22, diff > 0 ? green : diff ? rust : ink, 50);
         steps.forEach(({ price, before }, k) => {
           let x = X(k);
           if ((walking || stopped) && i === who && (k - col) * dir() > 0) {
@@ -185,8 +211,13 @@ Folio(
           }
           if (dy > 90) pic(icons[before], x, y - 27, 30);
           let yy = dy > 90 ? y + 18 : y;
-          if (i === who && k === col) box(x - w * 0.43, yy - 22, w * 0.86, 44, '#fff9eb', green, 11, 3);
-          text(price ? '+' + price : '·', x, yy, price ? 30 : 41, price ? rust : '#9a896f');
+          const delta = changes?.[i].steps[k];
+          const picked = i === who && k === col;
+          if (delta || picked) box(x - w * 0.43, yy - 22, w * 0.86, 44,
+            delta > 0 ? '#d2efc2' : delta < 0 ? '#ffe0ce' : '#fff9eb',
+            picked ? ink : delta > 0 ? green : rust, 11, picked ? 3 : 1);
+          if (delta) text(sign(delta), x, yy, 30, delta > 0 ? green : rust);
+          else text(price ? '+' + price : '·', x, yy, price ? 30 : 41, price ? rust : '#9a896f');
         });
       });
       let { id, before, need, price, wants } = rows[who].steps[col];
@@ -214,7 +245,17 @@ Folio(
       F.mark(pointAt(cursor), w * 0.87, cursor < n ? 144 : Math.min(95, dy * 0.78));
     }
     function ui() {
-      let { total, rows } = bill();
+      let { total, rows, delta } = bill();
+      if (plan) {
+        stats(['plan', total], ['goal', l.target], ['swaps', history.length + ' + ' + plan.length]);
+        say(!plan.length ? 'tryTwo' : 'compare', total >= l.target ? 'good' : '', { delta: sign(delta) });
+        tools(
+          ['undo', () => { plan.pop(); sel = -1; last = []; }, '', !plan.length],
+          ['cancel', () => setPlan(false)],
+          ['adopt', adopt, 'prime', !plan.length],
+        );
+        return;
+      }
       stats(['cash', total], ['goal', l.target], ['swaps', history.length + ' / ' + min]);
       say(
         inspected
@@ -246,18 +287,21 @@ Folio(
           !history.length,
         ],
         [walking ? 'pause' : stopped ? 'resume' : 'walk', walk, walking ? 'prime' : ''],
+        !ended() && ['plan', () => setPlan(true)],
         !ended() && ['hint', recommend],
       );
     }
     return {
       ui,
-      keys: [['← ↑ ↓ → · 1–' + n, 'chooseKey'], ['Enter', 'confirmKey'], ['W', 'walk', 'pause']],
+      keys: [['← ↑ ↓ → · 1–' + n, 'chooseKey'], ['Enter', 'confirmKey'], ['W', 'walk', 'pause'], ['P', 'plan', 'adopt']],
       key(code, { confirm, digit }) {
+        if (code === 'KeyP') return F.activate('plan', 'adopt');
         if (code === 'KeyW') return F.activate('walk', 'pause', 'resume');
         if (F.direction(code)) cursor = F.choose(code, cursor, n, l.guests.length + 1);
         else if (digit && digit <= n) cursor = digit - 1;
         else if (confirm) up(pointAt(cursor));
         else if (code === 'Escape') {
+          if (sel < 0 && plan) setPlan(false);
           sel = -1;
           hint = [];
           inspected = false;
@@ -265,8 +309,8 @@ Folio(
         } else return false;
         return true;
       },
-      inProgress: () => history.length || inspected || sel >= 0,
-      save: () => ({ order, history, who, col, inspected, sel, stopped: walking || stopped, stepTime }),
+      inProgress: () => !!plan || history.length || inspected || sel >= 0,
+      save: () => ({ order, history, plan, who, col, inspected, sel, stopped: walking || stopped, stepTime }),
       up,
       draw: paint,
       moving: () => flash < 1 || walking,

@@ -16,7 +16,7 @@
     const touched = Array(n + 2).fill(0), flows = [];
     for (const {x, d} of rows) {
       const count = water[x - 1] + water[x] + water[x + 1];
-      const left = d === -1 ? count : d === 0 ? Math.ceil(count / 2) : 0;
+      const left = d === -1 ? count : d === 0 ? Math.floor((count + (level.wind ? 0 : 1)) / 2) : 0;
       if (log) flows.push({count, left, right:count-left, incoming: water.slice(x-1, x+2)});
       for (let i=x-1; i<=x+1; ++i) water[i] = touched[i] = 0;
       water[x-2] += left;

@@ -244,7 +244,7 @@ dialog p { margin: 7px 0; }
   .mode-control { margin: 0; padding: 0; gap: 0; grid-column: 2; grid-row: 1; }
   select { min-height: 44px; font-size: 13px; padding: 0 2px; background: transparent; border-color: transparent; }
   .mode-caption { font-size: 11px; }
-  .mode-control:not(:has(option[value=versus]:checked)) .mode-caption { display: none; }
+  .mode-control:not(:has(option:is([value=versus],[value=computer]):checked)) .mode-caption { display: none; }
   .score-stats { grid-column: 3; grid-row: 1; display: flex; gap: 12px; margin: 0; padding: 0; border: 0; }
   .score-stats > div { gap: 1px; }
   .score-stats > div + div { border: 0; }
@@ -336,7 +336,7 @@ dialog p { margin: 7px 0; }
   .mode-control { grid-row: 1; grid-column: 1; margin: 0; padding: 0; gap: 0; }
   select { min-height: 44px; padding: 0; font-size: 12px; border: 0; background: transparent; }
   .mode-caption { font-size: 11px; }
-  .mode-control:not(:has(option[value=versus]:checked)) .mode-caption { display: none; }
+  .mode-control:not(:has(option:is([value=versus],[value=computer]):checked)) .mode-caption { display: none; }
   .score-stats { grid-column: 1/-1; grid-row: 2; display: flex; justify-content: space-around; gap: 5px; margin: 0; padding-top: 3px; border-top: 1px dashed var(--line); }
   .score-stats > div { gap: 0; }
   .score-stats > div + div { border: 0; }

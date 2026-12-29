@@ -211,7 +211,7 @@ const HoopArt = (() => {
       c.restore();
     }
   }
-  function draw(level,s,dt,readyState,countdown=0) {
+  function draw(level,s,dt,readyState,countdown=0,queued=null) {
     if(!back||!art.pup)return;
     time+=dt;
     c.clearRect(0,0,W,H);c.drawImage(back,0,0,W,H);
@@ -287,6 +287,22 @@ const HoopArt = (() => {
       const x=X(a.to),y=rim-12*k;
       oval(x,y,7.2*k,7.2*k,dot,'#fffbed',2*k);
       path(dot,2*k,[x-4*k,y-15*k,x,y-11*k,x+4*k,y-15*k]);
+    }
+    if(candidate&&queued!=null){
+      const x=queued*W,y=rim-44*k,hit=X(candidate.to);
+      const offset=zone(level,candidate.to,queued),ink='#415c92';
+      c.save();
+      c.setLineDash([4*k,3*k]);
+      path(ink,2*k,[x-half,y-7*k,x+half,y-7*k,x+half,y+7*k,x-half,y+7*k,x-half,y-7*k],'#f4f6ffff');
+      path(ink,1.6*k,[hit,y+8*k,hit,rim]);
+      c.setLineDash([]);
+      for(const d of [-1,0,1]){
+        const middle=x+d*2*half/3;
+        c.fillStyle=offset===d?ink:'#d1dbef';
+        c.fillRect(middle-half/3+2*k,y-4*k,half*2/3-4*k,8*k);
+      }
+      oval(hit,y,6*k,6*k,offset==null?'#bd4529':ink,'white',2*k);
+      c.restore();
     }
     sprite(art.ball,bx,by+fall,ballR*2,reduced.matches?0:s.t*(a.dx<0?-pi:pi)*1.2);
     const settle=won&&n>=level.goals.length;

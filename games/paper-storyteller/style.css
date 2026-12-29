@@ -51,3 +51,8 @@
 dialog { background:#fff8ea url("../../assets/game-grain.svg"); border-color:#bc9367 }
 :root:is(:lang(ru), :lang(tr), :lang(fr), :lang(es), :lang(pt-BR)) :is(h1, h2, h3) { font-family: Georgia, serif; }
 :root:lang(vi) :is(h1, h2, h3) { font-family: "Palatino Linotype", "Times New Roman", serif; }
+.story-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.story-tabs button,.rewrite-now{font-size:14px;overflow-wrap:anywhere;min-width:0;padding:6px 10px}
+.story-tabs [aria-pressed="true"],.rewrite-now{background:#e0ecd8;color:#34593f;border-color:#53704a}
+.rewrite-now{width:100%}
+.goal-changes{color:#325345;background:#edf1dd;border-radius:7px;padding:7px 12px;font-size:14px;line-height:1.45}

@@ -67,8 +67,11 @@
     $('help').title=threats.length?T('incoming',{count:threats.length}):T('help');
     $('help').setAttribute('aria-label',$('help').title);$('help').classList.toggle('threat',!!threats.length);
     $('population').textContent=T('pop',{n:E.people(state).length,cap:E.capacity(state)});
-    $('food').textContent=T('food',{n:E.availableFood(state),need:E.needFood(state)});
-    $('food').classList.toggle('warning',E.availableFood(state)<E.needFood(state));
+    const meal=E.meal(state);
+    $('food').textContent=T('food',{n:meal.available,need:meal.demand});
+    $('food').classList.toggle('warning',meal.missing>0);
+    $('rations').classList.toggle('planned',!!state.ration);
+    $('rations').setAttribute('aria-label',T('rations')+' · '+$('food').textContent);
     const sec=Math.max(0,Math.ceil(E.DAY-state.time));$('clock').textContent=`${state.paused?'Ⅱ ':''}${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
     $('clock').title=[5,9].includes(state.day)?T('weather'):T('duration',{n:E.DAY});
     $('day-fill').style.width=`${state.time/E.DAY*100}%`;
@@ -161,6 +164,11 @@
   $('cancel').onclick=()=>{if(E.cancel(state,selectedStack()?.id)){toast(T('repeatHint'));save();render();}};
   $('repeat').onclick=()=>{if(E.repeat(state,selectedStack()?.id)){save();render();}};
   $('help').onclick=()=>{const foe=E.enemies(state)[0];if(foe){page=Math.floor(state.stacks.indexOf(E.locate(state,foe.id))/capacity);render();}else openModal('help');};
+  let mealDraft;
+  $('rations').onclick=()=>{
+    mealDraft={first:state.ration?.first||'',keep:{...state.ration?.keep}};
+    openModal('rations');
+  };
   $('book').onclick=()=>openModal('book');$('menu').onclick=()=>openModal('menu');$('mission').onclick=()=>openModal('goal');$('inspect').onclick=()=>openModal('inspect');
   function tutorialHTML(){
     const demo=(type,count='')=>`<span class="sample" data-sample="${type}">${CardArt(type)}<b>${escape(C(type))}</b>${count?`<strong class="stack-quantity">${count}</strong>`:''}</span>`;
@@ -181,6 +189,22 @@
     const used=E.RECIPES.filter(r=>r.need[c.type]||E.TYPES[c.type].group==='person'&&r.need.person).map(r=>R(r.id)).join(' · ');
     return `<div class="card-inspector">${CardArt(c.type)}<div><p>${escape(T(typesForDescription[E.TYPES[c.type].group]))}</p>${c.hp?`<p>${escape(T('power',{hp:c.hp,max:E.TYPES[c.type].hp,atk:E.TYPES[c.type].attack}))}</p>`:''}${E.TYPES[c.type].food?`<p>${escape(T('foodValue',{n:E.TYPES[c.type].food}))}</p>`:''}</div></div><p class="tip">${escape(st.job?.recipe==='combat'?T('battleHint'):T('selectedHint'))}</p><p>${escape(T('stockCount',{n:st.cards.length}))}</p><div class="inspect-grid">${st.cards.map(c=>`<button data-pick="${c.id}">${CardArt(c.type)}${escape(C(c.type))}${c.hp?' ♡'+c.hp:''}</button>`).join('')}</div><p class="meta-note">${escape(T('usedIn',{names:used||T('nothing')}))}</p>`;
   }
+  function mealHTML(){
+    const m=E.meal(state,mealDraft);
+    const hp=Math.ceil(m.missing/Math.max(1,E.people(state).length));
+    const row=type=>{
+      const n=mealDraft.keep[type]||0,label=escape(C(type));
+      return `<div class="meal-row">
+        <button class="meal-first" data-meal="${type}" aria-pressed="${mealDraft.first===type}" aria-label="${escape(T('first'))} · ${label}">${CardArt(type)}<span>${label} ×${m.stock[type]}<small>${escape(T('foodValue',{n:E.TYPES[type].food}))}</small></span></button>
+        <strong>×${m.used[type]}</strong>
+        <div class="meal-step"><button data-minus="${type}" aria-label="${escape(T('keep'))} · ${label} −1" ${n?'':'disabled'}>−</button><output>${n}</output><button data-plus="${type}" aria-label="${escape(T('keep'))} · ${label} +1" ${n>=Math.max(9,m.stock[type])?'disabled':''}>+</button></div>
+      </div>`;
+    };
+    return `<p class="meal-note">${escape(T('mealHint'))}</p>
+      <div class="meal-row headings"><span>${escape(T('first'))}</span><span>${escape(T('eat'))}</span><span>${escape(T('keep'))}</span></div>
+      ${E.FOODS.map(row).join('')}
+      <p id="meal-preview" role="status" class="${m.missing?'short':''}">${escape(T('food',{n:m.available,need:m.demand}))} · ${m.missing?'−'+hp:'+'+1} ♥</p>`;
+  }
   function nightHTML(){
     const n=state.lastNight;if(!n)return '';
     const peopleAtNight=Math.max(1,Math.round(n.demand/([5,9].includes(n.day)?3:2)));
@@ -198,6 +222,10 @@
       if(!started){
         button=T(loaded?'continue':'start');action=begin;
       }
+    }
+    if(type==='rations'){
+      title=T('rations');html=mealHTML();button=T('serve');
+      action=()=>{if(E.setRation(state,mealDraft))closeModal();};
     }
     if(type==='book'){title=T('book');html=`<p>${escape(T('recipeIntro'))}</p><div class="recipe-legend"><span>${escape(T('kept'))}</span><span>${escape(T('spent'))}</span></div><div class="recipe-list">${E.RECIPES.map(recipeHTML).join('')}</div>`;}
     if(type==='goal'){title=T('goal');html=goalHTML();}
@@ -235,6 +263,16 @@
   $('modal-action').onclick=()=>action();$('modal-close').onclick=closeModal;
   $('modal').addEventListener('cancel',event=>{event.preventDefault();if(started&&modalType!=='night'&&modalType!=='result')closeModal();});
   $('modal-content').addEventListener('click',event=>{
+    const mealControl=event.target.closest('[data-meal],[data-minus],[data-plus]');
+    if(mealControl&&modalType==='rations'){
+      const {meal,plus,minus}=mealControl.dataset,type=meal||plus||minus;
+      if(meal)mealDraft.first=mealDraft.first===type?'':type;
+      else mealDraft.keep[type]=Math.max(0,(mealDraft.keep[type]||0)+(plus?1:-1));
+      const body=$('modal-content'),top=body.scrollTop;
+      body.innerHTML=mealHTML();body.scrollTop=top;
+      body.querySelector('[data-'+(meal?'meal':plus?'plus':'minus')+'="'+type+'"]')?.focus({preventScroll:true});
+      return;
+    }
     const menu=event.target.closest('[data-menu]');
     if(menu){if(menu.dataset.menu==='save')$('save-status').textContent=T(save(true)?'saveOk':'saveFail');else openModal(menu.dataset.menu,true);}
     const pick=event.target.closest('[data-pick]');if(pick){selected=Number(pick.dataset.pick);closeModal();}

@@ -186,7 +186,7 @@ async function desktop(b,url) {
 }
 async function loading(b,url) {
   const p=await b.newPage();
-  await p.route('**/levels.js',async r=>{await new Promise(d=>setTimeout(d,1000));await r.continue();},{times:1});
+  await p.route(url=>url.pathname.endsWith('/levels.js'),async r=>{await new Promise(d=>setTimeout(d,1000));await r.continue();},{times:1});
   const wait=p.goto(url.replace('zh-CN','fr'));
   await at(p,'#boopland-loader .track').waitFor();
   const pct=Number(await at(p,'#boopland-loader .track').getAttribute('aria-valuenow'));
@@ -194,7 +194,7 @@ async function loading(b,url) {
   assert.match(await at(p,'#boopland-loader a').getAttribute('href'),/games\.html\?lang=fr$/);
   await wait;
   await at(p,'#boopland-loader').waitFor({state:'hidden'});
-  await p.route('**/game.js',r=>r.abort(),{times:1});
+  await p.route(url=>url.pathname.endsWith('/game.js'),r=>r.abort(),{times:1});
   await p.reload();
   await at(p,'#boopland-loader button').click();
   await at(p,'#boopland-loader').waitFor({state:'hidden'});

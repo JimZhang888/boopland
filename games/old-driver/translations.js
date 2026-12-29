@@ -545,7 +545,25 @@
       "masterHint": "Aggira le due aiuole e parcheggia in retro. Pianifica il percorso e curva lentamente."
     }
   };
-  const additions = {"classic":["驾校","Lessons","教習","기본","Leçons","Kurse","Clases","Aulas", "Bài học", "Dersler", "Pelajaran", "駕校", "Уроки", "Lezioni"],
+  const additions = {
+    rehearse:['从这练','Try here','ここから','여기서 연습','Essayer ici','Ab hier','Desde aquí','Daqui','Tập từ đây','Buradan','Coba di sini','從這練','Отсюда','Prova qui'],
+    rehearsal:[
+      '回放中选一处重新练习。练习不记纪录，也不解锁关卡。',
+      'Try again from a point in the replay. Practice is unranked and unlocks no levels.',
+      'リプレイで選んだ地点から練習。記録やステージ解放には反映されません。',
+      '다시 보기에서 고른 지점부터 연습해요. 기록과 잠금 해제에 반영되지 않아요.',
+      'Repartez d’un point de la vidéo. Cet essai ne compte pas pour les records ni les déblocages.',
+      'Übe ab einem Punkt der Wiederholung. Keine Rekorde oder Freischaltungen.',
+      'Practica desde un punto de la repetición. No guarda récords ni desbloquea niveles.',
+      'Treine a partir de um ponto da repetição. Sem recordes ou desbloqueios.',
+      'Chọn điểm trong bản phát lại để tập. Không lưu kỷ lục hay mở khóa màn.',
+      'Tekrarda bir nokta seç ve çalış. Rekor kaydedilmez, bölüm açılmaz.',
+      'Berlatih dari titik di tayangan ulang. Tanpa rekor atau pembukaan level.',
+      '從回放中選一處重新練習。練習不記紀錄，也不解鎖關卡。',
+      'Тренировка с выбранного момента повтора. Без рекордов и открытия уровней.',
+      'Allenati dal punto scelto nel replay. Niente record o sblocco di livelli.'
+    ],
+    "classic":["驾校","Lessons","教習","기본","Leçons","Kurse","Clases","Aulas", "Bài học", "Dersler", "Pelajaran", "駕校", "Уроки", "Lezioni"],
     "drills":["专项","Drills","特訓","특훈","Ateliers","Übungen","Práctica","Treino", "Luyện tập", "Alıştırma", "Latihan", "專項", "Тренировка", "Esercizi"],
     "routes":["配送","Delivery","配達","배송","Livraisons","Lieferung","Reparto","Entregas", "Giao hàng", "Teslimat", "Pengiriman", "配送", "Доставка", "Consegna"],
     "precise":["精调","Fine","微調整","미세","Précis","Fein","Fino","Fino", "Chính xác", "Hassas", "Presisi", "精調", "Точно", "Preciso"],

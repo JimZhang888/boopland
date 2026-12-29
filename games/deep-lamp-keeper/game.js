@@ -103,7 +103,7 @@ function renderDialog() {
       list.append(li);
     });
     actions.append(button(t('close'),()=>previousView==='game'?hide():show(previousView),'primary','close'));
-    host.append(title,list,el('p',t('tip'),'hint'),actions);
+    host.append(title,list,el('p',t('railHelp')),el('p',t('tip'),'hint'),actions);
   }
   if(view==='pause'||view==='result'){
     const paused=view==='pause', hero=el('div',undefined,'outcome');
@@ -136,7 +136,7 @@ function updateHUD(){
   if(!s) return;
   const cfg=E.SCENES[s.scene], calm=s.phase==='calm', surface=s.y===0;
   const hp=Math.ceil(s.hp), count=calm?Math.ceil(s.timer):s.enemies.length+s.queue.length;
-  const signature=[I.language,s.scene,s.y,hp,s.wave,s.phase,count,E.weight(s),E.capacity(s),s.bank,s.carrying,s.delivered].join('/');
+  const signature=[I.language,s.scene,s.x,s.y,Math.ceil(s.moveCD*5),hp,s.wave,s.phase,count,E.weight(s),E.capacity(s),s.bank,s.carrying,s.delivered].join('/');
   if(lastHUD===signature) return;
   lastHUD=signature;
   document.title=t('title');
@@ -149,10 +149,13 @@ function updateHUD(){
   $('cargo').textContent=t('cargo',{n:E.weight(s),max:E.capacity(s)});
   $('bank').textContent=t('bank',{n:s.bank});
   $('tool').textContent=t(surface?'beam':'tool');
-  $('return').textContent=t(surface?'dusk':'return');
+  const trip=surface?null:E.commute(s);
+  $('return').textContent=surface?t('dusk'):t('return')+' ≈'+Math.ceil(trip.seconds)+'s';
+  $('return').classList.toggle('urgent',!surface&&(!calm||s.timer<trip.seconds+3));
   $('return').disabled=surface&&!calm;
-  $('workshop').textContent=t(calm?'workshop':'flash');
-  $('workshop').disabled=!surface||(!calm&&s.bank<3);
+  $('workshop').textContent=t(surface?(calm?'workshop':'flash'):'rail');
+  $('workshop').title=surface?'':t('railHelp');
+  $('workshop').disabled=surface?!calm&&s.bank<3:!trip.canBuild;
   const layer=Math.max(0,Math.floor((s.y-1)*3/cfg.depth));
   $('depth').textContent=t('depth',{n:s.y,layer:t('layer'+layer)});
   $('mine').textContent=t('scene'+s.scene);
@@ -212,9 +215,9 @@ canvas.addEventListener('pointerdown',ev=>{
 canvas.addEventListener('pointermove',ev=>{if(skyPointer===ev.pointerId)aimAt(ev);});for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,ev=>{if(skyPointer===ev.pointerId)skyPointer=null;});
 window.addEventListener('keydown',ev=>{
   if(ev.ctrlKey||ev.altKey||ev.metaKey||ev.target.closest?.('input,select,textarea')||(ev.code==='Space'&&ev.target.closest?.('button,a')))return;
-  if(ev.key==='Escape'||ev.key.toLowerCase()==='p'){ev.preventDefault();if(ev.repeat)return;if(view==='game'&&s)show('pause');else if(view==='pause'||view==='shop')hide();else if(view==='help')previousView==='game'?hide():show(previousView);return;}if(view!=='game'){if(ev.key==='Tab'){const bs=[...$('dialogBody').querySelectorAll('button:not(:disabled),a')],first=bs[0],end=bs.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();end.focus();}else if(!ev.shiftKey&&document.activeElement===end){ev.preventDefault();first.focus();}}return;}const key=ev.key.length===1?ev.key.toLowerCase():ev.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d',' '].includes(key)){ev.preventDefault();keys.add(key);}if(key==='r')E.returnHome(s);if(key==='e'&&s.y===0&&s.phase==='calm')show('shop');});
+  if(ev.key==='Escape'||ev.key.toLowerCase()==='p'){ev.preventDefault();if(ev.repeat)return;if(view==='game'&&s)show('pause');else if(view==='pause'||view==='shop')hide();else if(view==='help')previousView==='game'?hide():show(previousView);return;}if(view!=='game'){if(ev.key==='Tab'){const bs=[...$('dialogBody').querySelectorAll('button:not(:disabled),a')],first=bs[0],end=bs.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();end.focus();}else if(!ev.shiftKey&&document.activeElement===end){ev.preventDefault();first.focus();}}return;}const key=ev.key.length===1?ev.key.toLowerCase():ev.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d',' '].includes(key)){ev.preventDefault();keys.add(key);}if(key==='r')E.returnHome(s);if(key==='e'&&!ev.repeat&&s.phase==='calm'){if(s.y===0)show('shop');else if(E.layTrack(s))save();}});
 window.addEventListener('keyup',ev=>keys.delete(ev.key.length===1?ev.key.toLowerCase():ev.key));
-$('return').onclick=()=>{if(view!=='game')return;if(s.y>0)E.returnHome(s);else E.startWave(s);save();};$('workshop').onclick=()=>{if(view!=='game')return;if(s.phase==='raid')E.pulse(s);else show('shop');};$('pause').onclick=()=>{if(!s||s.mode!=='playing')return;if(view==='game')show('pause');else if(view==='pause')hide();};$('help').onclick=()=>{if(view==='help'){previousView==='game'?hide():show(previousView);return;}previousView=view;show('help');};
+$('return').onclick=()=>{if(view!=='game')return;if(s.y>0)E.returnHome(s);else E.startWave(s);save();};$('workshop').onclick=()=>{if(view!=='game')return;if(s.y>0){if(E.layTrack(s))save();}else if(s.phase==='raid')E.pulse(s);else show('shop');};$('pause').onclick=()=>{if(!s||s.mode!=='playing')return;if(view==='game')show('pause');else if(view==='pause')hide();};$('help').onclick=()=>{if(view==='help'){previousView==='game'?hide():show(previousView);return;}previousView=view;show('help');};
 function background(){clearInput();if(s&&view==='game'&&s.mode==='playing')show('pause');else if(s)save(true);}window.addEventListener('blur',background);document.addEventListener('visibilitychange',()=>{if(document.hidden)background();});window.addEventListener('pagehide',background);
 window.addEventListener('boopland:languagechange',()=>{I.apply();updateHUD();if(view!=='game')renderDialog();if(noticeKey)$('notice').textContent=t(noticeKey,noticeData);});
 // Read-only observation for repeatable browser QA; all play actions use normal inputs.

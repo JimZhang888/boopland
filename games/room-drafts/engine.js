@@ -138,6 +138,13 @@
     if(chapter===1)return a.length===3&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=4)&&a[0]+a[1]+a[2]===6&&a[0]===2*a[2]&&a[1]===a[2]+2;
     return a.length===16&&a.every((n,i)=>n===WINDOW[i]);
   }
+  function sideDoors(s,index) {
+    const p=s.pending,card=p?.cards[index];
+    if(!card||!Number.isInteger(index))return [];
+    const mask=rotate(card.mask,card.rotation);
+    if(!canPlace(s,p.to,mask,card.type))return [];
+    return [0,1,2,3].filter(d=>!(mask&(1<<d))&&!s.map[neighbor(p.to,d)]&&canPlace(s,p.to,mask|(1<<d),card.type));
+  }
   function action(state,a) {
     const fail=error=>({ok:false,error,state});
     // Validate before cloning or doing arithmetic, including callers that bypass
@@ -170,11 +177,16 @@
       s.answer=a.answer.slice();s.solved=true;s.steps=Math.min(99,s.steps+8);s.keys=Math.min(99,s.keys+2);event='solved';
     } else if(a.type==='choose') {
       if(!s.pending||!Number.isInteger(a.index)||!s.pending.cards[a.index])return fail('invalid');
-      const card=s.pending.cards[a.index],r=BY_ID[card.type],mask=rotate(card.mask,card.rotation);
+      const card=s.pending.cards[a.index],r=BY_ID[card.type];
+      let mask=rotate(card.mask,card.rotation),cost=r.cost;
+      if(Object.hasOwn(a,'side')){
+        if(!sideDoors(s,a.index).includes(a.side))return fail('badDoors');
+        mask|=1<<a.side;cost++;
+      }
       if(!canPlace(s,s.pending.to,mask,r.id))return fail('badDoors');
-      if(s.keys<r.cost)return fail('needKeys');
+      if(s.keys<cost)return fail('needKeys');
       if(s.steps<2)return fail('needSteps');
-      s.pos=s.pending.to;s.map[s.pos]={type:r.id,mask};s.keys=Math.min(99,s.keys-r.cost+r.keys);
+      s.pos=s.pending.to;s.map[s.pos]={type:r.id,mask};s.keys=Math.min(99,s.keys-cost+r.keys);
       s.steps=Math.min(99,s.steps-2+r.steps);s.drafted++;s.moves+=2;
       if(NOTE_IDS.includes(r.id)&&!s.notes.includes(r.id)){s.notes.push(r.id);event='note';}
       s.pending=null;
@@ -243,5 +255,5 @@
   function serialize(s) {const data=JSON.stringify(s);return JSON.stringify({version:1,data,checksum:hash(data)});}
   function restore(text) {try{if(typeof text!=='string'||text.length>200000)return null;const box=JSON.parse(text);if(box.version!==1||typeof box.data!=='string'||hash(box.data)!==box.checksum)return null;const s=JSON.parse(box.data);return validate(s)?s:null;}catch{return null;}}
   function restoreNotes(text) {try{const n=JSON.parse(text);return n.version===1&&Array.isArray(n.notes)&&n.notes.length<=9&&n.notes.every(id=>NOTE_IDS.includes(id))?[...new Set(n.notes)]:[];}catch{return [];}}
-  return Object.freeze({SIZE,START,GOAL,SURVEY,DIRS,ROOMS,BY_ID,CHAPTERS,NOTE_IDS,WINDOW,newGame,rotate,neighbor,connections,path,frontier,reachableEmpty,needed,canPlace,masks,requirements,gateReady,puzzleCheck,action,validate,serialize,restore,restoreNotes});
+  return Object.freeze({SIZE,START,GOAL,SURVEY,DIRS,ROOMS,BY_ID,CHAPTERS,NOTE_IDS,WINDOW,newGame,rotate,neighbor,connections,path,frontier,reachableEmpty,needed,canPlace,masks,requirements,gateReady,puzzleCheck,sideDoors,action,validate,serialize,restore,restoreNotes});
 });

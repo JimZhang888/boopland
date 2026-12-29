@@ -144,7 +144,7 @@ function createLampArt(canvas, geometry) {
     rock.stroke();
     for(let row=0;row<depth;row++) for(let x=0;x<E.W;x++) {
       const tile=a.map[(row+1)*E.W+x];
-      rock.fillStyle=['#4f453e','#d1c4a4','#be7643','#547e8a','#e0a123'][tile];
+      rock.fillStyle=a.track[(row+1)*E.W+x]?'#69ced6':['#4f453e','#d1c4a4','#be7643','#547e8a','#e0a123'][tile];
       rock.fillRect(x*unit,row*unit,unit-.8,unit-.8);
     }
     // Mark the visible levels like a window cut through a folded field map.
@@ -174,6 +174,17 @@ function createLampArt(canvas, geometry) {
       for(let x=0;x<E.W;x++) {
         const tile=a.map[y*E.W+x], px=mx+x*cell;
         if(!tile) {
+          if(a.track[y*E.W+x]){
+            const center=[px+cell/2,py+cell/2];
+            for(const [dx,dy] of Object.values(E.dirs)){
+              const next=(y+dy)*E.W+x+dx;
+              if(E.inside(a,x+dx,y+dy)&&(a.track[next]||next===E.BASE)){
+                const edge=[center[0]+dx*cell/2,center[1]+dy*cell/2];
+                stroke(rock,[center,edge],'#80d1d0',cell*.22);
+                stroke(rock,[center,edge],'#326d70',cell*.09);
+              }
+            }
+          }
           // Excavated tunnels retain their dark cut edges and a few loose chips.
           const edge=a.map[(y-1)*E.W+x];
           if(y>1 && edge) stroke(rock,[[px,py+2],[px+cell*.48,py+cell*.1],[px+cell,py+2]],'#35271e94',cell*.11);
@@ -280,7 +291,8 @@ function createLampArt(canvas, geometry) {
     playerY+=(a.y-playerY)*.5;
     // The map can only change when the player moves into a freshly mined cell.
     const index=a.y*E.W+a.x;
-    const changed=drawn!==a || cached!==index;
+    const changed=drawn!==a || cached!==index || lastTrack!==a.track;
+    lastTrack=a.track;
     const time=a.elapsed;
     if(changed || a.phase==='raid' || a.beam || a.pulse || lastBeam || lastPhase!==a.phase || lastAngle!==a.angle) surface(a,time);
     lastBeam=!!(a.beam||a.pulse);
@@ -319,7 +331,7 @@ function createLampArt(canvas, geometry) {
     if(a.carrying) sprite(ctx,6+a.scene,px-cell*.32,py+cell*.2,cell*.44);
     ctx.restore();
   }
-  let lastPhase, lastBeam, lastAngle;
+  let lastPhase, lastBeam, lastAngle, lastTrack;
   new ResizeObserver(resize).observe(canvas);
   resize();
   return draw;

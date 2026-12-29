@@ -1,6 +1,10 @@
 const book = {
   id: 'pup-school',
   words: {
+    film:
+      "点小狗换照片，点照片教动作。|Tap the dog for new photos. Tap a photo to teach.|犬をタップで写真を送り、写真をタップで教えよう。|강아지를 눌러 사진을 넘기고 사진으로 가르쳐요.|Touchez le chien pour changer de photos, puis une photo pour enseigner.|Hund antippen für neue Bilder, Bild antippen zum Üben.|Toca al perro para cambiar de foto y una foto para enseñar.|Toque no cão para trocar as fotos e na foto para ensinar.|Chạm chó để đổi ảnh, chạm ảnh để dạy.|Fotoğrafı değiştirmek için köpeğe, öğretmek için fotoğrafa dokun.|Ketuk anjing untuk mengganti foto. Ketuk foto untuk mengajari.|點小狗換照片，點照片教動作。|Коснись щенка для смены фото, затем фото для обучения.|Tocca il cane per cambiare foto e una foto per insegnare.",
+    mirror:
+      "← 信号要从右往左教。|Teach ← cues from right to left.|←の合図は右から左へ教えよう。|← 신호는 오른쪽부터 가르쳐요.|Pour ←, enseignez de droite à gauche.|Bei ← von rechts nach links üben.|Enseña las señales ← de derecha a izquierda.|Ensine os sinais ← da direita para a esquerda.|Với ←, dạy từ phải sang trái.|← işaretini sağdan sola öğret.|Untuk ←, ajari dari kanan ke kiri.|← 訊號要從右往左教。|Для ← учи справа налево.|Con ← insegna da destra a sinistra.",
     revise:
       '点已学的动作，再点下方照片替换。|Tap a learned move, then a photo below to replace it.|覚えた動作を選び、下の写真で入れ替えよう。|배운 동작을 누르고 아래 사진을 골라 바꿔요.|Touchez un geste appris puis une photo pour le remplacer.|Tippe auf eine Übung und dann auf das neue Foto unten.|Toca un gesto aprendido y luego una foto para cambiarlo.|Toque no gesto aprendido e na nova foto abaixo.|Chọn động tác đã học rồi chạm ảnh dưới để thay.|Öğrenilen harekete, sonra alttaki yeni fotoğrafa dokun.|Ketuk gerakan yang dipelajari, lalu foto penggantinya.|點已學的動作，再點下方照片替換。|Выбери действие и замени его, нажав на фото внизу.|Tocca un gesto appreso e poi una foto per sostituirlo.',
     watch:

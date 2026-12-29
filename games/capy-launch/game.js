@@ -7,14 +7,14 @@
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const KEY='boopland.capy-launch.1';
   const storage = ()=>window.BooplandFeed?.storage ?? window.BooplandStorage ?? localStorage;
-  let seed=0, index=0, marks=levels.map(()=>0), moves=[], spot=1, partner='b';
+  let spring=false, seed=0, index=0, marks=levels.map(()=>0), moves=[], spot=1, partner='b';
   let level, s, j, error='', hinted=false, elapsed=null, page='', geometry, lastFocus;
   let frame=0, lastTime=0, lastDraw=0, clock=0;
   const free=()=>index===levels.length;
-  const currentLevel=()=>free()?Relay.mix(seed):levels[index];
-  const label=()=>free()?t('mix'):t('level',{n:index+1});
+  const currentLevel=()=>free()?Relay.mix(seed,spring):levels[index];
+  const label=()=>free()?t(spring?'spring':'mix'):t('level',{n:index+1});
   const nextLabel=()=>t(free()?'shuffle':index===levels.length-1?'book':'next');
-  function fresh(){seed=1+Math.floor(Math.random()*0xfffffffe);begin(levels.length);}
+  function fresh(withSpring=false){spring=withSpring;seed=1+Math.floor(Math.random()*0xfffffffe);begin(levels.length);}
   // Keep only completed jumps. The board and the remaining crew are replayed on return.
   const relays=levels.map(()=>null);
   function validMoves(l,log){
@@ -40,7 +40,7 @@
       if(!Number.isInteger(data.index))return;
       if(!levels[data.index]){
         if(data.index!==levels.length||!Number.isInteger(data.seed)||data.seed<1||data.seed>0xffffffff)return;
-        seed=data.seed;
+        seed=data.seed;spring=data.spring===true;
       }
       index=data.index;
       mergeRelays(data);
@@ -64,7 +64,7 @@
           marks=marks.map((value,i)=>Math.max(value,[1,2].includes(previous.marks[i])?previous.marks[i]:0));
       }catch{}
       if(!free())relays[index]=moves.length&&!cleared()?{moves:moves.slice(),spot,partner}:null;
-      const snapshot=JSON.stringify({v:1,index,marks,moves,spot,partner,relays,seed:free()?seed:0});
+      const snapshot=JSON.stringify({v:1,index,marks,moves,spot,partner,relays,seed:free()?seed:0,spring:free()&&spring});
       area.setItem(KEY,snapshot);lastSaved=snapshot;
     }catch{}
   }
@@ -76,6 +76,7 @@
     level=currentLevel();s=state(level,moves);
     if(!options().includes(partner))partner=options()[0] || '';
     if(level.fixed)spot=1;
+    if(s.locked)spot=0;
     if(!free()&&cleared()) marks[index]=Math.max(marks[index],s.count===fruitTotal(level)?2:1);
     error='';hinted=false;elapsed=null;
     update(true);save();wake();
@@ -95,6 +96,7 @@
   }
   function select(key,where) {
     if(!idle()||!s.crew.includes(key))return;
+    if(s.locked&&where){error='cool';describeStage();return;}
     partner=key;spot=level.fixed?1:where;error='';hinted=false;
     update();save();
   }
@@ -122,11 +124,13 @@
     if(index===0&&moves.length===0)return 'first';
     if(index===0&&s.fly==='b')return 'bear';
     if(j.result!=='ok'&&moves.length&&!options().some(k=>
-      (level.fixed?[1]:[0,1]).some(where=>inspect(s.fly,k,where,s.gate).result==='ok')))return 'stuck';
+      (level.fixed?[1]:s.locked?[0]:[0,1]).some(where=>inspect(s.fly,k,where,s.gate).result==='ok')))return 'stuck';
     if(j.result!=='ok'&&index===3)return 'roof';
     if(j.result!=='ok')return j.result;
     if(index===0)return 'nextFly';
     if(index<3&&moves.length===0)return 'fixed';
+    if(s.locked)return 'cool';
+    if(level.spring&&!moves.length)return 'springRule';
     if(s.gate[2]&&index<=8)return 'bonus';
     if(s.gate[2]&&j.caught)return 'bonus';
     return s.gate[1]?'slot':'turn';
@@ -168,7 +172,7 @@
     }
   }
   function next() {
-    if(free())fresh();
+    if(free())fresh(spring);
     else if(index===levels.length-1)openSheet('book');
     else begin(index+1);
   }
@@ -191,7 +195,8 @@
     $('spots').hidden=level.fixed||done;
     for(const [value,id] of ['inner','outer'].entries()) {
       $(id).setAttribute('aria-pressed',spot===value);
-      $(id).disabled=busy;
+      $(id).disabled=busy||!!(s.locked&&value);
+      if(value)$(id).title=s.locked?t('cool'):t('outer');
     }
     $('launch').disabled=busy;
     $('launch').lastElementChild.textContent=done?nextLabel():t('go');
@@ -273,7 +278,7 @@
     pages.replaceChildren();actions.replaceChildren();
     $('heading').textContent=t(page==='win'?(!free()&&marks.every(Boolean)?'all':'clear'):page);
     if(page==='help'){
-      pages.append(poster(false));['h1','h2','h3'].forEach(key=>textBlock(t(key)));
+      pages.append(poster(false));['h1','h2','h3','springRule'].forEach(key=>textBlock(t(key)));
       if(matchMedia('(pointer:fine)').matches)textBlock(t('keys'),true);
     }
     if(page==='book'){
@@ -299,7 +304,8 @@
       });
       pages.append(grid);
       if(window.BooplandFeed)textBlock(window.BooplandFeed.saveNote,true);
-      button(t('shuffle'),fresh,actions);
+      button(t('shuffle'),()=>fresh(),actions);
+      button(t('spring'),()=>fresh(true),actions,'primary').title=t('springRule');
     } else if(page==='win') {
       pages.append(poster(true));
       const n=fruitTotal(level);

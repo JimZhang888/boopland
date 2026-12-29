@@ -7,7 +7,7 @@
   let saved=null,notebook=[],saveBlocked=false,recovered=false;
   try{saved=localStore().getItem(RUN);}catch{saveBlocked=true;}
   try{notebook=E.restoreNotes(localStore().getItem(NOTES));}catch{saveBlocked=true;}
-  let state=E.restore(saved),modalType=null,lastMessage='',puzzleMessage='',lastFocus=null,selectedDraft=0;
+  let state=E.restore(saved),modalType=null,lastMessage='',puzzleMessage='',lastFocus=null,selectedDraft=0,side=null;
   const resumed=!!state;
   function dailyRun(chapter,notes,attempt) {
     const run = E.newGame(PaperTrial.seed(chapter), notes, chapter, attempt);
@@ -93,7 +93,7 @@
     if(['note','solved','lost'].includes(out.event))lastMessage=t(out.event==='note'?'noteFound':out.event);
     else if(!['rotate','hint','edit'].includes(out.event))lastMessage='';
     render();
-    if(out.event==='draft'||out.event==='rotate'){selectedDraft=out.event==='rotate'?a.index:0;show('draft');}
+    if(out.event==='draft'||out.event==='rotate'){side=null;selectedDraft=out.event==='rotate'?a.index:0;show('draft');}
     else if(out.event==='hint'||out.event==='edit'){puzzleMessage='';show('puzzle');}
     else if(out.event==='solved'){puzzleMessage=t('solved');show('puzzle');}
     else if(['chapter','won','lost'].includes(out.event))show('ending');
@@ -114,18 +114,19 @@
   $('board').addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-cell]');if(g){e.preventDefault();tapCell(g.dataset.cell);}}});
   $('book').onclick=()=>show('notebook');$('help').onclick=()=>show('help');$('restart').onclick=()=>show('restart');$('resume-draft').onclick=()=>show('draft');
   function noteHtml(id){const found=state.notes.includes(id);return `<div class="note ${found?'':'missing'}">${picture(id)}<b>${esc(roomName(id))}</b><p>${esc(t(found?'note_'+id:'missingNote'))}</p></div>`;}
-  function close(){if($('modal').open)$('modal').close();modalType=null;lastFocus?.focus?.();}
+  function close(){side=null;if($('modal').open)$('modal').close();modalType=null;lastFocus?.focus?.();}
   $('modal').addEventListener('cancel',e=>{e.preventDefault();close();});
   function symbol(n){
     const drawings=['<path d="M23 73Q9 28 82 15Q84 88 23 73Z" stroke="#586c3c" stroke-width="3" fill="#94b472"/><path d="M15 85L72 27M33 66l1-25m12 12 21-2" fill="none" stroke="#526c35" stroke-width="3"/>','<path d="M50 17q-2 12-19 34c-21 33 58 45 42 1Q54 27 50 17z" fill="#bdd5d7" stroke="#64766a" stroke-width="2"/><path d="M39 57q-7 13 7 16" fill="none" stroke="#edf2e7" stroke-width="3"/>','<circle cx="50" cy="50" r="23" fill="#e4cc91" stroke="#91855f" stroke-width="2"/><path d="M50 13v8m0 58v8M13 50h8m58 0h8M24 24l6 6m40 40 6 6M24 76l6-6m40-40 6-6" stroke="#91855f" stroke-width="2"/>','<path d="M61 14A37 37 0 1 0 86 65Q37 65 61 14Z" fill="#ddae59" stroke="#967035" stroke-width="3"/><path d="m75 21 4 10 10 3-10 4-4 11-4-11-10-4 10-3Z" fill="#967035"/>'];
     return `<svg viewBox="0 0 100 100" aria-hidden="true">${drawings[n]}</svg>`;
   }
-  function draftInfo(card){
-    const room=E.BY_ID[card.type],mask=E.rotate(card.mask,card.rotation);
+  function draftInfo(card,index){
+    const extra=index===selectedDraft&&side!==null;
+    const room=E.BY_ID[card.type],mask=E.rotate(card.mask,card.rotation)|(extra?1<<side:0),cost=room.cost+Number(extra);
     const fits=E.canPlace(state,state.pending.to,mask,card.type);
-    const problem=!fits?'badDoors':state.keys<room.cost?'needKeys':'';
+    const problem=!fits?'badDoors':state.keys<cost?'needKeys':'';
     const turns=[0,1,2,3].find(n=>E.canPlace(state,state.pending.to,E.rotate(mask,n),card.type));
-    return {room,mask,fits,problem,turns};
+    return {room,mask,fits,problem,turns,cost};
   }
   // A small section of the plan gives the rotation a fixed frame of reference.
   function placementPreview({room,mask,fits}){
@@ -152,7 +153,7 @@
       const help=type==='help'||type==='guide';
       title=help?t('help'):t('title');
       body=help
-        ? `<img class="intro-art" src="cover-art-v2.webp" alt=""><ol class="help-list">${[1,2,3,4,5].map(n=>`<li>${esc(t('help'+n))}</li>`).join('')}</ol>`
+        ? `<img class="intro-art" src="cover-art-v2.webp" alt=""><ol class="help-list">${[1,2,3,4,5].map(n=>`<li>${esc(t('help'+n))}</li>`).join('')}<li>${esc(t('sideTip'))}</li></ol>`
         : `<img class="sketchbook" src="art/sketchbook.webp" alt="">
           <div class="chapter"><span>${esc(t('chapter',{n:state.chapter+1}))}</span><h3>${esc(t('chapter'+state.chapter))}</h3></div>
           <p>${esc(t('mission'))}</p><p class="first-step">${esc(t('firstMove'))}</p>`;
@@ -164,20 +165,22 @@
     }else if(type==='draft'){
       if(!state.pending)return;title=t('draftTitle');
       const cards=state.pending.cards.map(draftInfo),selected=cards[selectedDraft];
+      const directions=E.sideDoors(state,selectedDraft);
       conflict=selected.problem?t(selected.problem):'';
       body=`<div class="draft-context">${placementPreview(selected)}<div>
         <div class="balance">${picture('boots')}${state.steps} ${picture('brass')}${state.keys}</div>
         <p class="draft-copy"><span class="draft-copy-full">${esc(t('draftIntro'))}</span><span class="draft-copy-short">${esc(t('draftShort'))}</span></p>
+        <button id="side-door" aria-pressed="${side!==null}" title="${esc(t('sideTip'))}" ${directions.length?'':'disabled'}>${esc(t('side'))} ${side===null?'+':'↑→↓←'[side]} ${picture('brass')}1</button>
         <p id="conflict" role="status">${esc(conflict)}</p>
-        </div></div><div class="drafts">${cards.map(({room:r,mask,problem,turns},i)=>{
+        </div></div><div class="drafts">${cards.map(({room:r,mask,problem,turns,cost},i)=>{
         const feedback=t(problem||'doorsFit');
         return `<article class="draft-card ${selectedDraft===i?'selected':''}" data-card="${i}"><h3><button data-select="${i}" aria-pressed="${selectedDraft===i}">${esc(roomName(r.id))}</button></h3><svg viewBox="0 0 100 100" aria-label="${esc(roomName(r.id))}">${roomSvg(r.id,mask)}</svg>
-          <p class="card-label" title="${esc(t('cost',{n:r.cost}))}">${picture('brass')}<span class="cost-text">${esc(t('cost',{n:r.cost}))}</span><span class="cost-short" aria-hidden="true">${r.cost?'−'+r.cost:0}</span></p>
+          <p class="card-label" title="${esc(t('cost',{n:cost}))}">${picture('brass')}<span class="cost-text">${esc(t('cost',{n:cost}))}</span><span class="cost-short" aria-hidden="true">${cost?'−'+cost:0}</span></p>
           <p class="card-reward" title="${esc(t('reward',{s:r.steps,k:r.keys}))}" aria-label="${esc(t('reward',{s:r.steps,k:r.keys}))}">${picture('boots')}+${r.steps} ${picture('brass')}+${r.keys}</p>
           <p class="fit ${problem?'bad':''}" title="${esc(feedback)}">${glyph(problem?'cross':'check')}<span class="fit-text">${esc(feedback)}</span></p>
           <button data-rotate="${i}">${glyph('rotate')}${esc(t('rotate'))}${turns?' ×'+turns:''}</button></article>`;
       }).join('')}</div>`;
-      actionLabel=t('choose');onAction=()=>dispatch({type:'choose',index:selectedDraft});
+      actionLabel=t('choose');onAction=()=>dispatch({type:'choose',index:selectedDraft,...(side===null?{}:{side})});
     }else if(type==='notebook'){
       title=t('notebook');body=`<p>${esc(t('notesEmpty'))}</p>`+E.CHAPTERS.map((c,i)=>`<section class="notebook-chapter"><h3>${esc(t('chapter',{n:i+1}))} · ${esc(t('chapter'+i))}</h3>${c.clues.map(noteHtml).join('')}</section>`).join('');
     }else if(type==='newNote'){
@@ -219,8 +222,14 @@
     $('modal').dataset.view=type;$('modal-action').disabled=!!conflict;
     $('modal-action').title=conflict||actionLabel;
     if(type==='draft'){
+      $('side-door').onclick=()=>{
+        const dirs=E.sideDoors(state,selectedDraft);
+        side=dirs[dirs.indexOf(side)+1]??null;
+        show('draft');$('side-door').focus({preventScroll:true});
+      };
       for(const card of document.querySelectorAll('[data-card]'))card.onclick=e=>{
         if(e.target.closest('[data-rotate]'))return;
+        if(selectedDraft!==Number(card.dataset.card))side=null;
         selectedDraft=Number(card.dataset.card);show('draft');
         document.querySelector(`[data-select="${selectedDraft}"]`).focus({preventScroll:true});
       };

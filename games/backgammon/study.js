@@ -63,6 +63,18 @@
     }
     return [...seen.values()].sort((a,b)=>b.value-a.value);
   }
+  // Distinct legal reply boards, with a witness for the selected event first.
+  // A hit and a bear-off can both be possible without occurring on the same line.
+  function replies(pos,p,a,b,metric){
+    const paths=E.legalTurns(pos,p,E.expandDice(a,b));
+    const rows=options(pos,p,paths);
+    for(const row of rows){
+      const {end,path}=row;
+      row.events=(end.bar[1-p]>pos.bar[1-p]?1:0) |
+        (end.off[p]>pos.off[p]?2:0) | (end.off[p]===15?4:0) | (!path.length?8:0);
+    }
+    return rows.sort((x,y)=>(y.events&metric)-(x.events&metric));
+  }
   function plan(pos,p,paths,level){
     if(level===0){
       // A learner races the rearmost runner and takes immediate bear-offs.
@@ -111,5 +123,5 @@
     const off=[0,1].map(p=>15-bar[p]-points.reduce((sum,n)=>sum+Math.max(0,n*s(p)),0));
     return E.roll({...E.createMatch(),phase:'roll',player:0,position:{points,bar,off}},a,b);
   }
-  return {after,events,odds,options,plan,puzzle,count:puzzles.length,solved:(i,end)=>puzzles[i][3](end)};
+  return {after,events,odds,options,replies,plan,puzzle,count:puzzles.length,solved:(i,end)=>puzzles[i][3](end)};
 });

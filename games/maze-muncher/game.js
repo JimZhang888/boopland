@@ -40,6 +40,7 @@
   }
   function modeText() {
     if (state.phase === 'ready') return t('readyHint');
+    if (state.lure) return t('lureTitle')+' · '+Math.ceil(state.lure.ms/1000);
     if (routeShown) return t('routeActive');
     if (state.powerMs > 0) return t('powerText', { seconds: Math.ceil(state.powerMs / 1000) });
     return t(state.levelMs % 26000 < 5500 ? 'scatter' : 'hunt');
@@ -65,6 +66,11 @@
     $('help').setAttribute('aria-label', t(currentDialog === 'help' ? 'close' : 'help'));
     $('help').title = t(currentDialog === 'help' ? 'close' : 'help');
     $('route').disabled = state.phase !== 'playing';
+    const lure=$('lure');
+    lure.disabled=state.phase!=='playing'||!!state.lure||!state.bait||state.powerMs>0;
+    lure.classList.toggle('active',!!state.lure);
+    lure.textContent=state.lure?'◷ '+Math.ceil(state.lure.ms/1000):
+      state.bait?t('lureTitle'):((state.map.total-state.remaining)%64)+'/64';
     document.querySelectorAll('[data-dir]').forEach(b => { b.disabled = state.phase !== 'playing'; });
     canvas.setAttribute('aria-label', t('canvasState', { level: state.level, beans: state.remaining,
       lives: state.lives, score: state.score, mode: modeText() }));
@@ -111,7 +117,7 @@
     } else if (kind === 'help') {
       title.textContent = t('helpTitle'); body.textContent = t('helpBody');
       const instructions = document.createElement('div'); instructions.className = 'instructions';
-      ['goal', 'move', 'power', 'rivals', 'save', 'score'].forEach(key => {
+      ['goal', 'move', 'power', 'rivals', 'lure', 'save', 'score'].forEach(key => {
         const section = document.createElement('section'), h = document.createElement('h3'), p = document.createElement('p');
         h.textContent = t(key + 'Title'); p.textContent = t(key + 'Body'); section.append(h, p); instructions.append(section);
       });
@@ -198,6 +204,11 @@
   $('pause').addEventListener('click',togglePause);
   $('help').addEventListener('click',openHelp);
   $('route').addEventListener('click',routeToggle);
+  function decoy() {
+    if(!E.dropLure(state))return;
+    announce('lureTitle');save();draw();
+  }
+  $('lure').addEventListener('click',decoy);
   document.querySelectorAll('[data-dir]').forEach(button => {
     button.addEventListener('pointerdown',event => { if (state.phase==='playing') {event.preventDefault();turn(button.dataset.dir);} });
     button.addEventListener('click',event => {if(event.detail===0)turn(button.dataset.dir);});
@@ -212,7 +223,8 @@
       if(currentDialog==='help')showDialog(previousDialog||phaseDialog());
       else if(currentDialog==='confirm')showDialog('pause');
       else togglePause();
-    } else if(!event.repeat && (event.key==='h'||event.key==='H'))routeToggle();
+    } else if(!event.repeat && (event.key==='b'||event.key==='B'))decoy();
+    else if(!event.repeat && (event.key==='h'||event.key==='H'))routeToggle();
   });
   canvas.addEventListener('pointerdown', event => {
     if (state.phase !== 'playing' || !event.isPrimary || event.button !== 0 || pointer) return;

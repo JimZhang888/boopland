@@ -56,11 +56,64 @@
     [[8,19,24,19,39,19,24,33], [12,8,4,23,32,8,4,23], [1,10,8,2,39,28,8,2,21,12,6,2,21,25,6,2], [4,13,6,14,38,13,6,14], [18,16,12,7]],
     [[9,8,38,8,9,31,38,31,24,20], [12,11,9,3,27,11,9,3,12,26,9,3,27,26,9,3], [1,19,14,2,33,19,14,2,23,1,2,9,23,30,2,9], [4,5,6,12,38,23,6,12], [4,23,6,12,38,5,6,12,18,16,12,8]]
   ];
-  const cache = new Map();
+  // Compose a daily sheet independently of the blot RNG. Additional strips
+  // have a clear approach on every open side. The green one touches a safe
+  // border, while the striped island makes a direct line bend around it.
+  function dailyPage(level,seed) {
+    const rng={rng:seed}, roll=n=>Math.floor(random(rng)*n);
+    const flipX=roll(2), flipY=roll(2);
+    const source=BOOK[level-1], rectangles=[[],[],[],[],[]];
+    for(let type=1;type<=4;type++) {
+      const input=source[type] || [];
+      for(let i=0;i<input.length;i+=4) {
+        let [x,y,w,h]=input.slice(i,i+4);
+        if(flipX) x=WIDTH-x-w;
+        if(flipY) y=HEIGHT-y-h;
+        rectangles[type].push({x,y,w,h});
+      }
+    }
+    const fits=(box,pad)=>{
+      const {x,y,w,h}=box;
+      return !rectangles[1].concat(rectangles[2]).some(r=>
+        r.x<x+w+pad && r.x+r.w>x-pad && r.y<y+h+pad && r.y+r.h>y-pad);
+    };
+    for(const type of [2,1]) for(let trial=0;trial<96;trial++) {
+      const side=roll(4), span=(type===2?6:4)+roll(6);
+      const w=side<2?span:2, h=side<2?2:span;
+      let x=3+roll(WIDTH-w-5), y=3+roll(HEIGHT-h-5);
+      if(type===2) {
+        if(side<2) x=side===0?1:WIDTH-w-1;
+        else y=side===2?1:HEIGHT-h-1;
+      }
+      if(y+h>34 && x<28 && x+w>20) continue;
+      const box={x,y,w,h};
+      if(!fits(box,2)) continue;
+      rectangles[type].push(box);
+      break;
+    }
+    // Relocate each flower independently, keeping its original region and
+    // count. Rejection sampling is bounded even on the densest page.
+    const buds=[];
+    for(let i=0;i<source[0].length;i+=2) {
+      const cx=flipX?WIDTH-1-source[0][i]:source[0][i];
+      const cy=flipY?HEIGHT-1-source[0][i+1]:source[0][i+1];
+      for(let attempt=0;attempt<WIDTH*HEIGHT+40;attempt++) {
+        const x=attempt<40 ? cx+roll(9)-4 : (attempt-40)%WIDTH;
+        const y=attempt<40 ? cy+roll(9)-4 : Math.floor((attempt-40)/WIDTH);
+        if(x<3 || y<3 || x>=WIDTH-3 || y>=HEIGHT-3 || !fits({x,y,w:1,h:1},1)) continue;
+        if(buds.some(p=>Math.hypot(p.x-x,p.y-y)<6)) continue;
+        buds.push({x,y});break;
+      }
+    }
+    return [buds.flatMap(p=>[p.x,p.y]),...rectangles.slice(1).map(list=>list.flatMap(r=>[r.x,r.y,r.w,r.h]))];
+  }
+  const cache = new Map(), dailyCache = new WeakMap();
   function layout(s) {
     const key = s.width === WIDTH && s.height === HEIGHT && !s.legacy ? s.level : 0;
-    if (cache.has(key)) return cache.get(key);
-    const [flowers = [], tape = [], ledges = [], wet = [], wax = []] = BOOK[key-1] || [];
+    const daily=key && s.dailyMap===1;
+    if(daily && dailyCache.has(s)) return dailyCache.get(s);
+    if(!daily && cache.has(key)) return cache.get(key);
+    const [flowers = [], tape = [], ledges = [], wet = [], wax = []] = daily ? dailyPage(key,s.seed) : BOOK[key-1] || [];
     const mask = new Uint8Array(WIDTH * HEIGHT), zones = [], buds = [];
     for (const [type, list] of [[3,wet],[4,wax],[1,tape],[2,ledges]]) {
       for (let i = 0; i < list.length; i += 4) {
@@ -71,13 +124,14 @@
     }
     for (let i=0;i<flowers.length;i+=2) buds.push(flowers[i]+flowers[i+1]*WIDTH);
     const data = { zones, buds, mask };
-    cache.set(key,data);
+    if(daily) dailyCache.set(s,data);
+    else cache.set(key,data);
     return data;
   }
   function daily(date) {
     let seed = 2166136261;
     for (const c of date) seed = Math.imul(seed ^ c.charCodeAt(0), 16777619) >>> 0;
-    return { seed: seed || 1, level: 7 + (seed % 24) };
+    return { seed: seed || 1, level: 7 + (seed % 24), dailyMap:1 };
   }
   function random(s) {
     let n = s.rng >>> 0;
@@ -98,6 +152,8 @@
       status: 'playing', elapsed: 0, cuts: 0, deaths: 0, captured: 0,
       lastGain: 0, cause: '', enemies: []
     };
+    // An absent marker preserves every pre-existing save and replay.
+    if(options.dailyMap===1 && width===WIDTH && height===HEIGHT && level===7+seed%24) s.dailyMap=1;
     for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
       if (x === 0 || y === 0 || x === width - 1 || y === height - 1) s.cells[index(s, x, y)] = 1;
     }
@@ -265,7 +321,7 @@
     return { type: 'tick' };
   }
   function restart(s) {
-    return create({ level: s.level, seed: s.seed, width: s.width, height: s.height });
+    return create({ level: s.level, seed: s.seed, width: s.width, height: s.height, dailyMap:s.dailyMap });
   }
   function next(s) {
     if (s.status !== 'won' || s.level >= TARGETS.length) return null;
@@ -276,6 +332,8 @@
     if (!s || typeof s !== 'object' || s.version !== 2 || !integer(s.level, 1, TARGETS.length)) return false;
     const w = s.width, h = s.height;
     if (!integer(w, 8, 80) || !integer(h, 8, 80)) return false;
+    if (s.dailyMap!==undefined && (s.dailyMap!==1 || s.legacy || w!==WIDTH || h!==HEIGHT ||
+      !integer(s.seed,1,4294967295) || s.level!==7+s.seed%24)) return false;
     if (typeof s.legacy !== 'boolean' || (s.legacy && s.level>12) || !integer(s.chain,0,4) || !integer(s.peak,s.chain,4)
       || !finite(s.frost,0,12) || !integer(s.bonus,0,w*h*2)) return false;
     const mask = layout(s).mask;

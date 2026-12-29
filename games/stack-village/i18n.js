@@ -317,6 +317,121 @@
     dict.quests.forEach((value,i)=>messages[lang]['quest_'+(i+1)]=value);
     dict.chapters.forEach((value,i)=>messages[lang]['chapter_'+(i+1)]=value);
   }
+  const meals={
+ "zh-CN": {
+  "rations": "今晚的口粮",
+  "first": "优先吃",
+  "eat": "吃",
+  "keep": "至少留",
+  "serve": "安排晚餐",
+  "mealHint": "点食物设为优先，再点取消。只算空闲卡。预留的食物今晚不吃，即使会挨饿。"
+ },
+ "en": {
+  "rations": "Tonight’s meal",
+  "first": "Eat first",
+  "eat": "Eat",
+  "keep": "Keep",
+  "serve": "Plan dinner",
+  "mealHint": "Tap a food to eat it first. Tap again to reset. Only idle cards count. Reserves stay untouched tonight, even if people go hungry."
+ },
+ "ja": {
+  "rations": "今夜の食事",
+  "first": "優先",
+  "eat": "食事",
+  "keep": "残す",
+  "serve": "決定",
+  "mealHint": "食材を押して優先、再度押すと解除。作業中のカードは除外。空腹でも取り置きは今夜使いません。"
+ },
+ "ko": {
+  "rations": "오늘 저녁",
+  "first": "먼저 먹기",
+  "eat": "식사",
+  "keep": "보관",
+  "serve": "저녁 정하기",
+  "mealHint": "음식을 눌러 우선순위를 정하고 다시 눌러 해제하세요. 사용 중인 카드는 제외되며 오늘 밤엔 굶어도 보관분을 먹지 않습니다."
+ },
+ "fr": {
+  "rations": "Repas du soir",
+  "first": "Priorité",
+  "eat": "Pris",
+  "keep": "Garder",
+  "serve": "Valider",
+  "mealHint": "Touchez un aliment pour le servir en premier ou annuler. Seules les cartes libres comptent. La réserve reste intacte ce soir, même en cas de faim."
+ },
+ "de": {
+  "rations": "Abendessen",
+  "first": "Zuerst",
+  "eat": "Essen",
+  "keep": "Behalten",
+  "serve": "Bestätigen",
+  "mealHint": "Tippe auf ein Essen, um es zu bevorzugen oder abzuwählen. Nur freie Karten zählen. Vorräte bleiben heute auch bei Hunger liegen."
+ },
+ "es": {
+  "rations": "Cena de hoy",
+  "first": "Primero",
+  "eat": "Uso",
+  "keep": "Guardar",
+  "serve": "Confirmar",
+  "mealHint": "Toca un alimento para darle prioridad o quitarla. Solo cuentan las cartas libres. La reserva se guarda esta noche aunque falte comida."
+ },
+ "pt-BR": {
+  "rations": "Jantar de hoje",
+  "first": "Primeiro",
+  "eat": "Uso",
+  "keep": "Guardar",
+  "serve": "Confirmar",
+  "mealHint": "Toque na comida para priorizar ou cancelar. Só contam as cartas livres. A reserva fica guardada esta noite mesmo se faltar comida."
+ },
+ "vi": {
+  "rations": "Bữa tối nay",
+  "first": "Ăn trước",
+  "eat": "Ăn",
+  "keep": "Để lại",
+  "serve": "Xác nhận",
+  "mealHint": "Chạm món ăn để ưu tiên hoặc hủy. Chỉ tính thẻ rảnh. Phần để lại tối nay sẽ được giữ kể cả khi đói."
+ },
+ "tr": {
+  "rations": "Akşam yemeği",
+  "first": "Önce",
+  "eat": "Ye",
+  "keep": "Sakla",
+  "serve": "Onayla",
+  "mealHint": "Öncelik vermek veya kaldırmak için yemeğe dokun. Yalnız boş kartlar sayılır. Aç kalsanız bile bu gece ayırdıklarınız yenmez."
+ },
+ "id": {
+  "rations": "Makan malam",
+  "first": "Dahulukan",
+  "eat": "Pakai",
+  "keep": "Simpan",
+  "serve": "Terapkan",
+  "mealHint": "Ketuk makanan untuk memilih atau membatalkan prioritas. Hanya kartu bebas yang dihitung. Cadangan tetap disimpan malam ini walau warga lapar."
+ },
+ "zh-TW": {
+  "rations": "今晚的口糧",
+  "first": "優先吃",
+  "eat": "吃",
+  "keep": "至少留",
+  "serve": "安排晚餐",
+  "mealHint": "點食物設為優先，再點取消。只算空閒卡。預留的食物今晚不吃，即使會挨餓。"
+ },
+ "ru": {
+  "rations": "Сегодняшний ужин",
+  "first": "Сначала",
+  "eat": "Еда",
+  "keep": "Оставить",
+  "serve": "Применить",
+  "mealHint": "Нажмите на еду, чтобы дать или снять приоритет. Учитываются только свободные карты. Сегодня запас не тронут даже при голоде."
+ },
+ "it": {
+  "rations": "Cena di stasera",
+  "first": "Prima",
+  "eat": "Uso",
+  "keep": "Conserva",
+  "serve": "Conferma",
+  "mealHint": "Tocca un cibo per dargli o togliere priorità. Contano solo le carte libere. La riserva resta intatta stasera, anche se manca il cibo."
+ }
+};
+  for(const [lang,fields] of Object.entries(meals))Object.assign(messages[lang],fields);
   BooplandI18n.register('stack-village',messages);
   window.StackVillageMessages=messages;
 })();
